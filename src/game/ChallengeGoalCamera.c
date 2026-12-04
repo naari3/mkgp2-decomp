@@ -103,20 +103,17 @@ ChallengeGoalCamera::~ChallengeGoalCamera()
 #include "game/DemoKartScene.h"
 
 extern "C" {
-extern const float lbl_806D6EA8;
-extern const float lbl_806D6EAC;
-extern const float lbl_806D6EB0;
 extern const char lbl_80355978[];
 }
 
 ChallengeGoalCamera::ChallengeGoalCamera()
 {
     ChallengeGoalCamera *self = this;
-    self->scene = new clACamera(lbl_80355978, lbl_806D6EAC, lbl_806D6EA8);
+    self->scene = new clACamera(lbl_80355978, (-1.0f), 0.0f);
     clACamera *s = self->scene;
     if (s != 0) {
-        s->Start(lbl_806D6EA8, lbl_806D6EB0);
+        s->Start(0.0f, 1.0f);
     }
-    self->t = lbl_806D6EA8;
+    self->t = 0.0f;
 }
 

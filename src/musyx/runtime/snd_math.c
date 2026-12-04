@@ -1,13 +1,4 @@
-typedef struct SND_FVECTOR {
-    float x;
-    float y;
-    float z;
-} SND_FVECTOR;
-
-typedef struct SND_FMATRIX {
-    float m[3][3];
-    float t[3];
-} SND_FMATRIX;
+#include "musyx/musyx.h"
 
 extern const float lbl_806DCAF0;
 extern const double lbl_806DCAF8;

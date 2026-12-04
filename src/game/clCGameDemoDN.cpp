@@ -6,20 +6,9 @@
 #include "game/DemoKartScene.h"
 #include "game/types/clCGameDemoDN.h"
 
-struct clDNFlash : DemoObj {
-    char pad[0x1300 - 4];
-    clDNFlash(HSD_JObj *joint);
-};
-
-struct clDNLensflare : DemoObj {
-    char pad[0x14 - 4];
-    clDNLensflare();
-};
-
-struct clDNStartCamera : DemoObj {
-    char pad[0x158 - 4];
-    clDNStartCamera(HSD_JObj *joint);
-};
+#include "game/types/clDNFlash.h"
+#include "game/types/clDNLensflare.h"
+#include "game/types/clDNStartCamera.h"
 
 extern "C" {
 extern const char lbl_803C36A8[] = "challenge_demo_dn.dat";
@@ -112,7 +101,7 @@ clCGameDemoDN::~clCGameDemoDN() {
     }
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
-    for (DemoObj **o = objs.begin(); o != objs.end(); o++) {
+    for (clMapEffectParts **o = objs.begin(); o != objs.end(); o++) {
         delete *o;
     }
     for (clNormal3D **m = models.begin(); m != models.end(); m++) {
@@ -190,7 +179,7 @@ int clCGameDemoDN::Update() {
         clNormal3D_Exec(*m);
         Object_DriveAnimMatrix(*m);
     }
-    for (DemoObj **o = objs.begin(); o != objs.end(); o++) {
+    for (clMapEffectParts **o = objs.begin(); o != objs.end(); o++) {
         (*o)->Update();
     }
     return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 0xF : -2;
@@ -206,7 +195,7 @@ void clCGameDemoDN::Draw() {
         for (clNormal3D **m = models.begin(); m != models.end(); m++) {
             Object_RenderJObjTree(*m, 7);
         }
-        for (DemoObj **o = objs.begin(); o != objs.end(); o++) {
+        for (clMapEffectParts **o = objs.begin(); o != objs.end(); o++) {
             (*o)->Draw();
         }
         KartDriver_RenderTimed(driver, 0, 1);

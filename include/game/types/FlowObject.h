@@ -3,8 +3,8 @@
 
 class FlowObject {
 public:
-    virtual void v0();
-    virtual void v1();
+    virtual void Init();
+    virtual void Draw();  /* Scene_Draw */
     virtual ~FlowObject();
 };
 

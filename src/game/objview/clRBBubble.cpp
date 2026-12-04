@@ -70,7 +70,6 @@ void SoundMgr_SetPos(int, const Vec3 *);
 void *AllocArray(unsigned long);
 void MemoryManager_Free(void *p);
 void DebugPrintf(const char *fmt, ...);
-extern const float lbl_806D93E8, lbl_806D93EC;
 extern const float lbl_806D93F0, lbl_806D93F4, lbl_806D93F8;
 extern const float lbl_806D940C, lbl_806D9410, lbl_806D9414, lbl_806D9418, lbl_806D941C;
 extern float g_randTable64[64], g_randTable48[48];

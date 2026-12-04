@@ -65,7 +65,8 @@ struct KartDriver {
     /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
     /* 0x1C0 */ unsigned char pad_1C0[0xC];
     /* 0x1CC */ float dt;  /* added to the item timers each tick */
-    /* 0x1D0 */ unsigned char pad_1D0[0xC];
+    /* 0x1D0 */ unsigned char pad_1D0[0x8];
+    /* 0x1D8 */ float speed;  /* the jump gauge scales it by its step (clCGameDN) */
     /* 0x1DC */ float a1DC;  /* set when the equip timer runs out (AnimState_UpdateEquipped) */
     /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by dt */
     /* 0x1E4 */ float a1E4;
@@ -86,8 +87,8 @@ struct KartDriver {
     /* 0x23C */ int airState;  /* also: slot; RaceScene reads it as the final race position */
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char pad_244[0x4];
-    /* 0x248 */ void *raceSlot;  /* also: link, slot */
-    /* 0x24C */ int a24C;
+    /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
+    /* 0x24C */ int a24C;  /* RivalRun reads it as the rival's lap */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */
@@ -139,13 +140,14 @@ struct KartDriver {
     /* 0x370 */ int spinFrame;
     /* 0x374 */ int rubDispId;
     /* 0x378 */ struct KartHelper *rubDisp;  /* clRubDisp, drawn while rubDispId != -1 */
-    /* 0x37C */ unsigned char pad_37C[0x4];
+    /* 0x37C */ float scale37C;  /* set with dt by the jump gauge, reset to 1 on landing */
     /* 0x380 */ struct KartHelper *rubStar;  /* clRubStar */
 #ifdef __cplusplus
     /* KartDriver_New_Full; start is the start matrix. */
     KartDriver(int disp, int chara, void *start, int a, int b, int c);
     ~KartDriver(); /* KartDriver_Dtor */
     int GetSlot() const { return slot; }
+    float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
 #endif
 };
 

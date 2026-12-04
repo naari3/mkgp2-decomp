@@ -26,10 +26,7 @@ short g_namCamPhotoPosX = 305;
 short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;
 
-struct NamCamTexture {
-    char data[0x4C];
-    NamCamTexture();
-};
+#include "game/types/NamCamTexture.h"
 
 static inline void NamCamAddCountdown(clYTaskManager<clMnTaskInterface> *list, int id, int number) {
     list->Add(new clEzNamCamCount(id, number), 0);

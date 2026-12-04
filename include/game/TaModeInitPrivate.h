@@ -6,18 +6,8 @@ void *operator new(size_t);
 void operator delete(void *);
 #include "game/types/RaceParams.h"
 
-struct clGameWorld {
-    clGameWorld() {}
-    virtual ~clGameWorld() {}
-#ifdef __MWERKS__
-    /* The base vtable is owned by the VS mode unit. A key function declared
-     * out of line prevents CodeWarrior from appending a weak copy here. */
-    virtual int Update();
-#else
-    virtual int Update() = 0;
-#endif
-    virtual void Draw() = 0;
-};
+#define CLGAMEWORLD_VTABLE_ELSEWHERE
+#include "game/types/clGameWorld.h"
 
 #include "game/types/CourseEnvironment.h"
 

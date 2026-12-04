@@ -322,8 +322,6 @@ C_REGION_BEGIN
 /* AnimState pool management, 0x800AF240..0x800AF4F8. */
 extern void MemoryManager_TimedFree(void*);
 extern unsigned int g_animStatePool[];
-extern const float lbl_806D4FC8;
-extern const float lbl_806D4FCC;
 
 C_REGION_END
 #pragma cplusplus on
@@ -343,18 +341,18 @@ struct PoolAnimState {
     PoolAnimState(void* data) {
         key44 = -1;
         for (int i = 0; i < 4; ++i) {
-            position[i][0] = lbl_806D4FC8;
-            position[i][1] = lbl_806D4FC8;
-            position[i][2] = lbl_806D4FC8;
-            rotation[i][0] = lbl_806D4FC8;
-            rotation[i][1] = lbl_806D4FC8;
-            rotation[i][2] = lbl_806D4FC8;
-            scale[i][0] = lbl_806D4FCC;
-            scale[i][1] = lbl_806D4FCC;
-            scale[i][2] = lbl_806D4FCC;
-            weight[i] = lbl_806D4FCC;
+            position[i][0] = 0.0f;
+            position[i][1] = 0.0f;
+            position[i][2] = 0.0f;
+            rotation[i][0] = 0.0f;
+            rotation[i][1] = 0.0f;
+            rotation[i][2] = 0.0f;
+            scale[i][0] = 1.0f;
+            scale[i][1] = 1.0f;
+            scale[i][2] = 1.0f;
+            weight[i] = 1.0f;
         }
-        speed = lbl_806D4FCC;
+        speed = 1.0f;
         AnimState_Init((AnimState *)this, (AnimEntry *)data);
     }
 };

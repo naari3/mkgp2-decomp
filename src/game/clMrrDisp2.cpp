@@ -287,7 +287,7 @@ public:
     VHolder<clFloatCounter> fade;
     RivalPath *path;
     int order[8];
-    RivalRender *karts[8];
+    KartDriver *karts[8];
     clMrrFace *markers[8];
     clMrrDisp2(int layer_) : layer(layer_), state(-1), active(1),
         fade(new clFloatCounter(lbl_806DBE64)), path(0) {
@@ -462,7 +462,7 @@ extern "C" void clMrrDisp2_Load(void) {
 extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
     if (path) {
         self->path = path;
-        RivalRender *kart;
+        KartDriver *kart;
         for (int i = 0; i < 8; ++i) {
             RivalPathEntry *entry = PathManager_GetEntrySubStruct(path, i);
             if (!entry || entry->id == -1) continue;
@@ -471,7 +471,7 @@ extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
             int slot = kart->slot;
             if (slot == GetDisplayBufferIndex()) continue;
             self->karts[i] = kart;
-            if (kart->character > -1 && kart->character < 13) {
+            if (kart->chara > -1 && kart->chara < 13) {
                 self->markers[i] = new clMrrFace(kart, self->layer);
             }
         }
@@ -522,13 +522,14 @@ extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
                 delta[i] = nearest - otherNearest;
                 while (delta[i] >= total) delta[i] -= total;
                 while (delta[i] <= -total) delta[i] += total;
-                if (CarObject_GetRenderObj(player)->lap < self->karts[i]->lap && delta[i] < 0) delta[i] += total;
+                /* 0x23C (KartDriver::airState) compared as a lap count */
+                if (CarObject_GetRenderObj(player)->airState < self->karts[i]->airState && delta[i] < 0) delta[i] += total;
                 float ratio = (120.0f - (otherDistance - playerDistance)) / 120.0f;
                 float scale = ScaleFromOffset((float)(delta[i] - 1), 29.0f, 0.6f, 0.4f);
                 float x = 261.0f * ratio;
                 x += 46.0f;
                 self->markers[i]->scale = scale;
-                if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && self->karts[i]->active != 0) active = 1;
+                if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && self->karts[i]->visible != 0) active = 1;
                 SetPosition(self->markers[i], x, y);
                 if (!self->active) active = 0;
                 self->markers[i]->active = active;

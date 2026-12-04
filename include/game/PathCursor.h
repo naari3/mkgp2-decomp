@@ -3,17 +3,7 @@
 
 #include "game/types/Vec3.h"
 
-typedef struct Waypoint {
-    int flag;
-    float x, y, z;
-} Waypoint;
-
-typedef struct PathCursor {
-    int count;
-    int cursor;
-    unsigned char pad_08[4];
-    Waypoint *points;
-} PathCursor;
+#include "game/types/PathCursor.h"
 
 extern Vec3 Path_CountWaypointsAndSnapGround_rodata_802EAF00;
 extern const float lbl_806D2660;

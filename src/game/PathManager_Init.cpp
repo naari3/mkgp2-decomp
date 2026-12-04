@@ -2,20 +2,13 @@
  * manager embeds the path cursor at offset 0 (PathCursor_InitFromPath /
  * PathCursor_Free); its destructor is PathParticipantArray_Dtor. */
 
-class PathCursor {
-public:
-    PathCursor(void *path);
-    ~PathCursor();
-    void ResetToPath(void *path);
-
-    unsigned char pad_0[0x10];
-};
+#include "game/types/PathCursor.h"
 
 #include "game/types/PathEntry.h"
 
 class PathManager {
 public:
-    PathManager(void *path, int c, int d, void *car, int a, int b);
+    PathManager(Waypoint *path, int c, int d, void *car, int a, int b);
     void RegisterCarObject(void *car, int a, int b, int c, int d, int e);
 
     void DetachAll()
@@ -34,7 +27,7 @@ public:
 };
 
 
-PathManager::PathManager(void *path, int c, int d, void *car, int a, int b) : cursor(0)
+PathManager::PathManager(Waypoint *path, int c, int d, void *car, int a, int b) : cursor(0)
 {
     DetachAll();
     DetachAll();

@@ -46,20 +46,8 @@ template <class T> struct Own {
     ~Own() throw() { delete p; }
 };
 
-#include "game/types/PtrVec.h"
 
-/* 0x230-byte text sprite (ctor TexMgr_Init). */
-struct TextSprite {
-    char pad000[0x18];
-    int font;     /* the TextManager members; a separate name keeps
-                   * the weak destructor where the original has it */
-    char pad01C[4];
-    unsigned int color;
-    char pad024[0x22C - 0x24];
-    float advance;
-    TextSprite();
-    ~TextSprite() {}
-};
+#include "game/types/TextSprite.h"
 
 /* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor dtor_800869D0). */
 #include "game/types/TextManager.h"

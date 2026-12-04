@@ -25,10 +25,7 @@ public:
     virtual ~clMenuInput();
 };
 
-struct ServiceMenu {
-    unsigned char opaque[0x28C];
-    ServiceMenu(int param);
-};
+#include "game/types/ServiceMenu.h"
 
 clMenuInput::~clMenuInput() {}
 

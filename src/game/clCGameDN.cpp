@@ -158,20 +158,8 @@ struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 #include "game/types/ChallengeGoalCamera.h"
-/* The 0x324-byte copy of the kart movement that PredictLanding steps. */
-struct KartMovement {
-    unsigned char pad_000[0x40];
-    float pos[3];
-    unsigned char pad_04C[0x1F8];
-    unsigned char gate244;
-    unsigned char pad_245[0x78];
-    unsigned char airborne;
-    unsigned char pad_2BE[0x16];
-    float steer2d4;
-    unsigned char pad_2D8[0x4C];
-    KartMovement(const KartMovement &src);
-    ~KartMovement();
-};
+/* PredictLanding steps a copy of the kart movement. */
+#include "game/KartMovement.h"
 #include "game/types/HUD.h"
 struct SpriteHandle;
 extern "C" void SpriteHandle_Destroy(SpriteHandle *);
@@ -514,19 +502,6 @@ clCGameDN::~clCGameDN() {
     g_drawManager = 0;
 }
 
-struct KartRender {
-    char pad000[0x20];
-    void *jobj;
-    char pad024[0x1CC - 0x24];
-    float scale1CC;
-    char pad1D0[0x1D8 - 0x1D0];
-    float speed;
-    float GetSpeed() const { return speed; }
-    char pad1DC[0x320 - 0x1DC];
-    float lift;
-    char pad324[0x37C - 0x324];
-    float scale37C;
-};
 
 
 
@@ -547,7 +522,7 @@ float TornadoEffect_GetField114(void *t);
 void CarObject_FrameUpdate(CarObject *car, int a);
 unsigned char CarObject_IsAirborne(CarObject *car);
 void CarObject_SetMatrix(CarObject *car, float *mtx);
-void KartDriver_TickAction_79244(KartRender *r, float t);
+void KartDriver_TickAction_79244(KartDriver *r, float t);
 void Object_SetField14_IfValid(void *jobj, float v);
 }
 
@@ -558,25 +533,25 @@ static inline float MultiplySpeed(float factor, float speed) {
 }
 
 static inline void AddLift(CarObject *car, float lift) {
-    ((KartRender *)CarObject_GetRenderObj(car))->lift += lift;
+    CarObject_GetRenderObj(car)->swayPhase += lift;
 }
 
 extern "C" void JumpGauge_Update(JumpGauge *g, CarObject *car) {
     if ((g->running || g->start) && car != 0) {
         KartPos pos;
-        float *m = KartDriver_GetKartRootMtx(((KartRender *)CarObject_GetRenderObj(car)));
+        float *m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
         pos.Set(m[3], m[7], m[11]);
         if (g->start == 1) {
             g->start = 0;
             if (!g->running && !g->landed) {
                 g->running = 1;
-                ((KartRender *)CarObject_GetRenderObj(car))->scale37C = g->step;
-                ((KartRender *)CarObject_GetRenderObj(car))->scale1CC = g->step;
+                CarObject_GetRenderObj(car)->scale37C = g->step;
+                CarObject_GetRenderObj(car)->dt = g->step;
                 {
-                    float speed = ((KartRender *)CarObject_GetRenderObj(car))->GetSpeed();
+                    float speed = CarObject_GetRenderObj(car)->GetSpeed();
                     float factor = g->step;
                     factor = MultiplySpeed(factor, speed);
-                    ((KartRender *)CarObject_GetRenderObj(car))->speed = factor;
+                    CarObject_GetRenderObj(car)->speed = factor;
                 }
                 g->lift = -(98.67f * (1.0f - g->step));
             }
@@ -586,16 +561,16 @@ extern "C" void JumpGauge_Update(JumpGauge *g, CarObject *car) {
             g->running = 0;
             g->landed = 0;
             car->stepping = 1;
-            { KartRender *r = ((KartRender *)CarObject_GetRenderObj(car)); r->scale37C = 1.0f; }
-            { KartRender *r = ((KartRender *)CarObject_GetRenderObj(car)); r->scale1CC = 1.0f; }
+            { KartDriver *r = CarObject_GetRenderObj(car); r->scale37C = 1.0f; }
+            { KartDriver *r = CarObject_GetRenderObj(car); r->dt = 1.0f; }
             {
-                float speed = ((KartRender *)CarObject_GetRenderObj(car))->GetSpeed();
+                float speed = CarObject_GetRenderObj(car)->GetSpeed();
                 float factor = g->div;
                 factor = MultiplySpeed(factor, speed);
-                ((KartRender *)CarObject_GetRenderObj(car))->speed = factor;
+                CarObject_GetRenderObj(car)->speed = factor;
             }
-            if (((KartRender *)CarObject_GetRenderObj(car))->jobj != 0) {
-                Object_SetField14_IfValid(((KartRender *)CarObject_GetRenderObj(car))->jobj, 1.0f);
+            if (CarObject_GetRenderObj(car)->ponytail != 0) {
+                Object_SetField14_IfValid(CarObject_GetRenderObj(car)->ponytail, 1.0f);
             }
             return;
         }
@@ -612,7 +587,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, CarObject *car) {
                 }
                 g->landed = 1;
             }
-            m = KartDriver_GetKartRootMtx(((KartRender *)CarObject_GetRenderObj(car)));
+            m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
             float x = m[3];
             float y = m[7];
             float z = m[11];
@@ -627,16 +602,16 @@ extern "C" void JumpGauge_Update(JumpGauge *g, CarObject *car) {
             g->spin = g->step * (TornadoEffect_GetField114(KartItem_GetCarObjectSoundCh(car)) - h);
             {
                 float lift = g->lift;
-                KartRender *r = ((KartRender *)CarObject_GetRenderObj(car));
-                r->lift += lift;
+                KartDriver *r = CarObject_GetRenderObj(car);
+                r->swayPhase += lift;
             }
-            if (((KartRender *)CarObject_GetRenderObj(car))->jobj != 0) {
-                Object_SetField14_IfValid(((KartRender *)CarObject_GetRenderObj(car))->jobj, g->step);
+            if (CarObject_GetRenderObj(car)->ponytail != 0) {
+                Object_SetField14_IfValid(CarObject_GetRenderObj(car)->ponytail, g->step);
             }
         }
         float lift = g->lift;
-        KartRender *r = ((KartRender *)CarObject_GetRenderObj(car));
-        r->lift += lift;
+        KartDriver *r = CarObject_GetRenderObj(car);
+        r->swayPhase += lift;
         g->mtx[12] = pos.x;
         g->mtx[13] = pos.y;
         g->mtx[14] = pos.z;
@@ -644,7 +619,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, CarObject *car) {
             g->mtx[i] += g->delta[i];
         }
         CarObject_SetMatrix(car, g->mtx);
-        KartDriver_TickAction_79244(((KartRender *)CarObject_GetRenderObj(car)), g->spin * g->count);
+        KartDriver_TickAction_79244(CarObject_GetRenderObj(car), g->spin * g->count);
     }
 }
 
@@ -1479,9 +1454,9 @@ extern "C" void JumpDistanceMode_PredictLanding(clCGameDN *self) {
             break;
         }
     }
-    land.x = self->sim->pos[0];
-    land.y = self->sim->pos[1];
-    land.z = self->sim->pos[2];
+    land.x = self->sim->posXYZ.x;
+    land.y = self->sim->posXYZ.y;
+    land.z = self->sim->posXYZ.z;
     m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
     root.x = m[3];
     root.y = m[7];

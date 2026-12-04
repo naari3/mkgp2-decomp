@@ -1,12 +1,7 @@
 #ifndef GAME_TYPES_CLGAMETIMEATTACK_H
 #define GAME_TYPES_CLGAMETIMEATTACK_H
 
-/* TaMode_FrameUpdate.cpp declares its own clGameWorld (Update out of line,
- * so that unit emits no weak copy of the base vtable); every other user
- * gets the shared one. */
-#ifndef GAME_TA_MODE_INIT_PRIVATE_H
 #include "game/types/clGameWorld.h"
-#endif
 
 struct LakituStart; struct JyugemuFlag; struct JyugemuReverseFlag;
 struct FinalLapBanner; struct CourseEnvironment; struct clCamera;

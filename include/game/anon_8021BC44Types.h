@@ -32,15 +32,7 @@ template <class T> struct Own {
 
 #include "game/types/PtrVec.h"
 
-/* 0x230-byte text sprite (ctor TexMgr_Init). */
-struct TextSprite {
-    char pad000[0x18];
-    int font;     /* TextManager.font */
-    char pad01C[0x22C - 0x1C];
-    float advance;
-    TextSprite();
-    ~TextSprite() {}
-};
+#include "game/types/TextSprite.h"
 
 /* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor dtor_800869D0). */
 #define TEXTMANAGER_EXTERN_DTOR

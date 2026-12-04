@@ -36,111 +36,12 @@ static inline bool KartHidden(KartDriver *k) {
     return (k->itemBus->mask & 0x8000000000ULL) != 0;
 }
 
-struct PathEntry {
-    char pad0[4];
-    int id;
-    char pad8[0x90 - 8];
-    KartDriver *kart;
-};
 
 #include "game/types/TireSprite.h"
 
 #include "game/types/FaceSprite.h"
 
-struct FaceIcon : FaceSprite {
-    virtual ~FaceIcon();
-    FaceIcon(KartDriver *kart, int param);
-    void Reset();
-    void Place(Vec3c *screen);
-    void Update();
-};
-
-struct FaceRing : FaceSprite {
-    virtual ~FaceRing();
-    FaceRing(KartDriver *kart, int param);
-    void Reset();
-    void Place(Vec3c *screen);
-    void Update();
-};
-
-#include "game/types/FaceModelSub.h"
-
-struct clNormal3D;
-
-struct clEFaceModel {
-    virtual ~clEFaceModel();
-    char pad04[0x14 - 4];
-    float x, y, z;
-    float scale;
-    char pad24[0x2C - 0x24];
-    FaceModelSub *sub;
-    clNormal3D *models[2];
-    int state;
-
-    clEFaceModel(KartDriver *kart, int a, int b, int c);
-    void Draw();
-    void Update();
-    void Trigger(int arg);
-};
-
-struct clEFace3D {
-    virtual ~clEFace3D();
-    KartDriver *kart;
-    float x, y, z;
-    float scale;
-    int param;
-    int slot;
-    int a, b, c;
-    clEFaceModel *model;
-
-    clEFace3D(KartDriver *k, int p) {
-        kart = k;
-        x = y = z = 0.0f;
-        scale = 1.0f;
-        param = p;
-        c = -1;
-        slot = kart->slot;
-        c = -1;
-        a = -1;
-        b = -1;
-    }
-};
-
-#include "game/types/FaceHolder.h"
-
-#include "game/types/clCDispInterface.h"
-
-struct clEnemyFace : clCDispInterface {
-#ifdef ENEMYFACE_INLINE_VEC_DTOR
-    virtual void _EnemyFaceKey();
-#endif
-    virtual void Update();
-    int state;
-    int param;
-    FaceHolder holder;
-    FaceIcon *icons[8];
-    FaceRing *rings[8];
-    clEFace3D *faces[8];
-    KartDriver *karts[8];
-    Vec3c screen[8];
-    float dist[8];
-    int order[8];
-    float iconScale[8];
-    Vec3c world[8];
-    float faceScale[8];
-    char pad1D4[0x1DC - 0x1D4];
-
-    clEnemyFace(void *path, int param);
-    virtual ~clEnemyFace();
-    virtual void Draw();
-    virtual void Enable(int on);
-    void Sort();
-};
-
-struct FaceRequest {
-    KartDriver *kart;
-    int arg;
-};
+#include "game/EnemyFaceClasses.h"
 
 extern "C" {
 extern void *g_tireSpriteTextures[2];
