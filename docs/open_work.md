@@ -2283,7 +2283,8 @@ piece of the port's C++ ABI bridge) and from typed members.
     docs/notes/port_abi.md). `rename_order.py -v` prints 0 targets.
   - Hand-written `.ctors` initializers that only copy another unit's
     constant are dynamic consts with the compiler's own `__sinit`:
-    clMnCardRenewFadeLength, BattleContinueSceneTimer, ContinueSceneTimer,
+    clMnCardRenewFadeLength, BattleContinueSceneTimer, ContinueSceneTimer
+    (both folded into their files 12-04),
     clCSSceneNextRaceBTTimer, PathFollowerCooldown (after
     clMnCardFadeLength). Evidence for a header constant: the six
     initializers copy only lbl_806DA848 or lbl_806DA85C, each sits right
