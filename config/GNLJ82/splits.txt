@@ -302,27 +302,17 @@ sound/SoundChannels.c:
 	.text       start:0x8003AD4C end:0x8003ADFC
 
 game/MemoryManager_Alloc.cpp:
-	extab       start:0x80005F74 end:0x80005FDC
-	extabindex  start:0x8001FC1C end:0x8001FC34
-	.text       start:0x8003ADFC end:0x8003AFB8
-	.rodata     start:0x802E9D90 end:0x802E9DF8
-
-game/autodata/rodata_802E9EB8.c:
-	.rodata     start:0x802E9EB8 end:0x802E9F7C
-
-game/MemoryManager_TimedFree.cpp:
-	extab       start:0x80005FDC end:0x8000602C
-	extabindex  start:0x8001FC34 end:0x8001FC40
-	.text       start:0x8003AFB8 end:0x8003B120
+	extab       start:0x80005F74 end:0x8000605C
+	extabindex  start:0x8001FC1C end:0x8001FC58
+	.text       start:0x8003ADFC end:0x8003B2D8
+	.rodata     start:0x802E9D90 end:0x802E9E08
 	.sdata2     start:0x806D24D8 end:0x806D24E8
 
 game/autodata/sdata2_806D24E8.c:
 	.sdata2     start:0x806D24E8 end:0x806D2510
 
-game/MemoryManager_New.cpp:
-	extab       start:0x8000602C end:0x8000605C
-	extabindex  start:0x8001FC40 end:0x8001FC58
-	.text       start:0x8003B120 end:0x8003B2D8
+game/autodata/rodata_802E9EB8.c:
+	.rodata     start:0x802E9EB8 end:0x802E9F7C
 
 game/SceneFlow.c:
 	.text       start:0x8003B2D8 end:0x8003B314

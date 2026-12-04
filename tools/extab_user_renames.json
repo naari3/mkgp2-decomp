@@ -1,4 +1,11 @@
 {
+  "src/game/MemoryManager_Alloc.cpp": {
+    "__nw__FUlPc": "MemoryManager_AllocTagged",
+    "__dla__FPv": "MemoryManager_Free",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__nwa__FUl": "AllocArray",
+    "__nw__FUl": "Alloc"
+  },
   "src/game/clNormal3D.cpp": {
     "@264": "@etb_80005960",
     "@265": "@eti_8001F61C",
