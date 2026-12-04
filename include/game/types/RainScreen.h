@@ -7,8 +7,8 @@ struct clNormal3D;
 struct HSD_DObj;
 
 /* rain_l.dat: the rain overlay clDKRain draws in front of the camera when
- * it is outside the covered zones (0x1C bytes). The constructor is
- * fn_8018D82C.cpp; RainScreen_Update places it on the camera's axis and
+ * it is outside the covered zones (0x1C bytes), game/misc3d/RainScreen.cpp.
+ * RainScreen_Update places it on the camera's axis and
  * scrolls its texture, RainScreen_Draw draws it, RainScreen_Dtor frees it. */
 typedef struct RainScreen {
     struct clNormal3D *model;   /* 0x00 */

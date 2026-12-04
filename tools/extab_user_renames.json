@@ -6019,7 +6019,7 @@
     "@440": "@etb_80017B24",
     "@441": "@eti_800292B8"
   },
-  "src/game/objview/RainScreen_Ctor.cpp": {
+  "src/game/misc3d/RainScreen.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
