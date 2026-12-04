@@ -644,8 +644,6 @@ config.libs = [
             Object(Matching, "game/CardCreditFlow.cpp", mw_version="GC/1.3.2", extab_padding=b"\xC7\x02" * 2, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
             Object(Matching, "game/SpritePairOwner.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartVariantBindings.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/ItemAliasSpriteDraw.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/ItemAliasSprite.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clMnCardRenewFadeLength.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/clMrrDisp2.cpp", mw_version="GC/2.6", extab_padding=b"\x00\x00" * 3, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
 
@@ -653,7 +651,7 @@ config.libs = [
             Object(Matching, "game/ShadowTree_Counts.c"),
             Object(Matching, "game/CreditHud_SetActiveSlot.c"),
             Object(Matching, "game/clMslDisp_Draw.c"),
-            Object(Matching, "game/ItemAliasSprite_Render.c"),
+            Object(Matching, "game/ItemAliasSprite_Render.c", extab_padding=b""),
             Object(Matching, "game/FaceIcon_Reset.c"),
             Object(Matching, "game/clCSPartsYNWindow.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/ItemObject_NullTick.c"),

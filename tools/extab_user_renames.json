@@ -4194,9 +4194,6 @@
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy"
   },
-  "src/game/ItemAliasSprite.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init"
-  },
   "src/game/CardPrintFlowErrors.cpp": {
     "CheckErrors__10clRsCardT1Fv": "clRsCardT1_CheckErrors"
   },
@@ -10542,5 +10539,8 @@
   "src/game/ItemModelSet_Destroy.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc"
+  },
+  "src/game/ItemAliasSprite_Render.c": {
+    "__ct__7ResCtrlFv": "ResCtrl_Init"
   }
 }

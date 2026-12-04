@@ -5115,17 +5115,9 @@ game/KartVariantBindings.cpp:
 	.data       start:0x804EE5D8 end:0x804EE618
 
 game/ItemAliasSprite_Render.c:
-	.text       start:0x8023D2B4 end:0x8023D2B8
-
-game/ItemAliasSpriteDraw.cpp:
-	extab       start:0x8001CB3C end:0x8001CB44
-	extabindex  start:0x8002AE00 end:0x8002AE0C
-	.text       start:0x8023D2B8 end:0x8023D458
-
-game/ItemAliasSprite.cpp:
-	extab       start:0x8001CB44 end:0x8001CB6C
-	extabindex  start:0x8002AE0C end:0x8002AE30
-	.text       start:0x8023D458 end:0x8023D6D4
+	extab       start:0x8001CB3C end:0x8001CB6C
+	extabindex  start:0x8002AE00 end:0x8002AE30
+	.text       start:0x8023D2B4 end:0x8023D6D4
 
 game/GetCourseSectionType.c:
 	extab       start:0x8001CB6C end:0x8001CB74
