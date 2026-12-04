@@ -1,9 +1,27 @@
 /*
- * UI sound-effect helpers @ 0x801FE1D0..0x801FE3BC.
- * Small SoundMgr_Play wrappers used by menu / result scenes.
+ * UI sound-effect helpers @ 0x801FE150..0x801FE3BC: small SoundMgr_Play
+ * wrappers used by the menu and result scenes, one unit.
  */
 
 extern void SoundMgr_Play(int id);
+extern void ClSound_Stop(int id);
+
+void UI_PlaySeToggle(int flag) {
+    if (flag == 0) {
+        SoundMgr_Play(0x4E);
+    } else {
+        SoundMgr_Play(0x4F);
+    }
+}
+
+void UI_PlaySeClSound4D(void) {
+    ClSound_Stop(0x4D);
+}
+
+void UI_PlaySeDecide(void) {
+    SoundMgr_Play(0x4D);
+}
+
 extern int isJapanese(void);
 
 /* Hooks with no sound left in them. */

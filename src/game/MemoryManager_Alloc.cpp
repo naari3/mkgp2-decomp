@@ -1,66 +1,52 @@
 /*
- * MemoryManager_Alloc @ 0x8003ADFC - 0x8003AFB8 (2 fns, 1 TU).
+ * The game's operator new and operator delete, 0x8003ADFC..0x8003B2D8.
+ * Every one of them times itself with a ScopedTimer (profiler slot 0x13)
+ * and hangs after a message when the manager is not ready or the heap is
+ * empty.
  *
- *   0x8003ADFC MemoryManager_AllocTagged (size 0xEC)
- *   0x8003AEE8 MemoryManager_Free        (size 0xD0)
+ * The file is compiled with -inline deferred, so the functions are written
+ * here in the reverse of their order in the binary. What that explains:
+ *  - ScopedTimer's destructor calls operator delete, which itself holds a
+ *    ScopedTimer. With every body known before code generation the
+ *    destructor counts as recursive and is called out of line everywhere
+ *    except inside operator delete (one level is still expanded there).
+ *  - The messages sit in .rodata in the order of code generation.
  *
- * Same family as MemoryManager_TimedFree.cpp / Alloc (0x8003B1FC). Both
- * functions time themselves with a stack ScopedTimer (slot 0x13) and bail
- * to an infinite loop on "memory manager no init" / "memory empty".
+ * The messages of the two plain operator new are swapped in the original:
+ * the one every `new` expression calls (0x8003B1FC) says "operator new[]".
  *
- * Unlike MemoryManager_TimedFree, the ScopedTimer destructor is NOT inlined
- * here: both functions call the canonical out-of-line __dt__11ScopedTimerFv
- * (0x8002CCD8, owned by game/FlowDispatcher.cpp), so the class only
- * declares the destructor in this TU.
- *
- * Exception metadata (auto-emitted by CW with -Cpp_exceptions on):
- *  - MemoryManager_AllocTagged: DESTROYLOCAL only, no FP (extab 0x18080000)
- *  - MemoryManager_Free: throw() spec -> SPECIFICATION + ACTIVECATCHBLOCK,
- *    frame pointer in r31 (extab 0x10180000)
- *
- * This TU also owns the .rodata message pool at 0x802E9D90 (see the
- * definitions below). MemoryManager_AllocTagged addresses all four of its
- * strings off a single section base cached in r31 (+0x00 fmt, +0x20 stop
- * request, +0x30 memory empty, +0x58 operator new).
+ * .rodata goes on behind "operator new[]" with six messages no code refers
+ * to (" broken before memory", " broken tail memory", "broken memory",
+ * "multi free", "arry block free to delete. or one block free to
+ * delete[]", "can't memory allocate\nmessage:%s"): a checking heap whose
+ * functions the linker dropped. They would stand at the top of this file.
+ * They are not reconstructed; their bytes stay in the auto-generated data.
  */
-
-extern "C" unsigned long OSGetTick(void);
-extern "C" void DebugPrintf(const char *fmt, ...);
-extern "C" void *OSAllocFromHeap(void *heap, unsigned int size);
-extern "C" void OSFreeToHeap(void *heap, void *ptr);
-extern "C" int snprintf(char *, unsigned long, const char *, ...);
-
-extern "C" unsigned char g_memoryManagerReady;
-extern "C" void *__OSCurrHeap;
-/*
- * Message string pool at 0x802E9D90, owned by this TU (the original
- * MemoryManager TU defined these literals; CW addresses them
- * section-relatively, which is why MemoryManager_AllocTagged forms a single
- * ...rodata.0 base in r31 and uses raw addi offsets 0x0/0x20/0x30/0x58,
- * while MemoryManager_Free (one use per string) rematerializes per-symbol
- * lis/addi pairs. Defining them as named const arrays reproduces both
- * addressing shapes and exports the symbols other TUs reference
- * (MemoryManager_TimedFree.cpp externs lbl_802E9DB0/lbl_802E9DD0).
- */
-extern "C" const char lbl_802E9D90[0x20] = "memory manager no init\nmes:%s\n";
-extern "C" const char lbl_802E9DB0[0x10] = "stop request\n";
-extern "C" const char lbl_802E9DC0[0x10] = "memory empty\n";
-extern "C" const char lbl_802E9DD0[0x18] = "memory manager no init\n";
-extern "C" const char lbl_802E9DE8[0x10] = "operator new\n";
-
-#define SCOPEDTIMER_OUTOFLINE_DTOR
 #include "game/types/ScopedTimer.h"
 
-extern "C" void *MemoryManager_AllocTagged(unsigned int size, char *tag)
+extern "C" {
+void DebugPrintf(const char *fmt, ...);
+void *OSAllocFromHeap(void *heap, unsigned long size);
+void OSFreeToHeap(void *heap, void *ptr);
+int snprintf(char *, unsigned long, const char *, ...);
+
+extern unsigned char g_memoryManagerReady;
+extern void *__OSCurrHeap;
+}
+
+void *operator new(unsigned long size, char *tag);
+void *MemoryManager_AllocMessage(unsigned long size, char *tag);
+
+void *operator new(unsigned long size)
 {
     ScopedTimer timer(0x13);
     char buf[0x200];
     void *ptr;
 
     if (g_memoryManagerReady == 0) {
-        snprintf(buf, 0x200, lbl_802E9D90, tag);
+        snprintf(buf, 0x200, "memory manager no init\n");
         DebugPrintf(buf);
-        DebugPrintf(lbl_802E9DB0);
+        DebugPrintf("stop request\n");
         for (;;) {}
     }
 
@@ -70,24 +56,52 @@ extern "C" void *MemoryManager_AllocTagged(unsigned int size, char *tag)
 
     ptr = OSAllocFromHeap(__OSCurrHeap, size);
     if (ptr == 0) {
-        DebugPrintf(lbl_802E9DC0);
-        DebugPrintf(lbl_802E9DE8);
-        DebugPrintf(lbl_802E9DB0);
+        DebugPrintf("memory empty\n");
+        DebugPrintf("operator new[]\n");
+        DebugPrintf("stop request\n");
         for (;;) {}
     }
 
     return ptr;
 }
 
-extern "C" void MemoryManager_Free(void *ptr) throw()
+void *operator new[](unsigned long size)
+{
+    ScopedTimer timer(0x13);
+    char buf[0x200];
+    void *ptr;
+
+    if (g_memoryManagerReady == 0) {
+        snprintf(buf, 0x200, "memory manager no init\n");
+        DebugPrintf(buf);
+        DebugPrintf("stop request\n");
+        for (;;) {}
+    }
+
+    if (size == 0) {
+        size += 1;
+    }
+
+    ptr = OSAllocFromHeap(__OSCurrHeap, size);
+    if (ptr == 0) {
+        DebugPrintf("memory empty\n");
+        DebugPrintf("operator new\n");
+        DebugPrintf("stop request\n");
+        for (;;) {}
+    }
+
+    return ptr;
+}
+
+void operator delete(void *ptr) throw()
 {
     ScopedTimer timer(0x13);
     char buf[0x200];
 
     if (g_memoryManagerReady == 0) {
-        snprintf(buf, 0x200, lbl_802E9DD0);
+        snprintf(buf, 0x200, "memory manager no init\n");
         DebugPrintf(buf);
-        DebugPrintf(lbl_802E9DB0);
+        DebugPrintf("stop request\n");
         for (;;) {}
     }
 
@@ -96,4 +110,83 @@ extern "C" void MemoryManager_Free(void *ptr) throw()
     }
 
     OSFreeToHeap(__OSCurrHeap, ptr);
+}
+
+void operator delete[](void *ptr) throw()
+{
+    ScopedTimer timer(0x13);
+    char buf[0x200];
+
+    if (g_memoryManagerReady == 0) {
+        snprintf(buf, 0x200, "memory manager no init\n");
+        DebugPrintf(buf);
+        DebugPrintf("stop request\n");
+        for (;;) {}
+    }
+
+    if (ptr == 0) {
+        return;
+    }
+
+    OSFreeToHeap(__OSCurrHeap, ptr);
+}
+
+void *operator new(unsigned long size, char *tag)
+{
+    ScopedTimer timer(0x13);
+    char buf[0x200];
+    void *ptr;
+
+    if (g_memoryManagerReady == 0) {
+        snprintf(buf, 0x200, "memory manager no init\nmes:%s\n", tag);
+        DebugPrintf(buf);
+        DebugPrintf("stop request\n");
+        for (;;) {}
+    }
+
+    if (size == 0) {
+        size += 1;
+    }
+
+    ptr = OSAllocFromHeap(__OSCurrHeap, size);
+    if (ptr == 0) {
+        DebugPrintf("memory empty\n");
+        DebugPrintf("operator new\n");
+        DebugPrintf("stop request\n");
+        for (;;) {}
+    }
+
+    return ptr;
+}
+
+/* ASSUMED: a function the linker dropped. "memory manager no init\n" stands
+ * in .rodata in front of "operator new\n", so something that holds the
+ * first three messages and a ScopedTimer was generated before the tagged
+ * operator new (the destructor copy that follows it brings operator
+ * delete's message). Its name and exact body are not known. */
+void *MemoryManager_AllocMessage(unsigned long size, char *tag)
+{
+    ScopedTimer timer(0x13);
+    char buf[0x200];
+    void *ptr;
+
+    if (g_memoryManagerReady == 0) {
+        snprintf(buf, 0x200, "memory manager no init\nmes:%s\n", tag);
+        DebugPrintf(buf);
+        DebugPrintf("stop request\n");
+        for (;;) {}
+    }
+
+    if (size == 0) {
+        size += 1;
+    }
+
+    ptr = OSAllocFromHeap(__OSCurrHeap, size);
+    if (ptr == 0) {
+        DebugPrintf("memory empty\n");
+        DebugPrintf("stop request\n");
+        for (;;) {}
+    }
+
+    return ptr;
 }

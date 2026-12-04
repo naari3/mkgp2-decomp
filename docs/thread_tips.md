@@ -1467,6 +1467,25 @@ DbgScene_InitAnimSlotArray.cpp + DbgScene_CopyMatrix3x4Transpose.c (the first
 is DbgMenu.cpp's static initializer, the end of that file, so the boundary is
 real); nokonoko/BBox_HideAll.c + bbox/BBox.c (inline flags differ).
 
+Lane 1 batch (2026-12-04, .text 0x800A0000..0x80140000): ItemAlias.c (+
+ItemObject_NullTick, ItemAliasTable_LookupSlotIndex,
+ItemTable_PopulateAliasedSlots), ItemTracker.c (+ ItemObject_GetByteAt0xEC,
+WriteVectors, SetByte18c), HandOverItem.c (HandToHandTick + Tick),
+ItemObject_Tick.c (+ AwaitInitThenFree), BombItem.c (+
+DropAndSpawnExplosionTick), Terrain_FlagsToTypeId.c (+ FlagsToDebugString),
+and the Item_Tick_* units into the item file in front of them:
+Item_RarryX (+ BikuuriBallBurst), Item_BossGaraga (+ Killer2Shot, Hou2),
+Item_BikuuriBall (+ Bero), Item_PumpShot (+ Pump), Item_GunyaGummi (+
+EiyoDrink), Item_BikuriHako (+ Magnet, BananaTrain), Item_Kamen (+
+MameDrink). What had to be fixed was always the same: a second copy of the
+inline ItemObject_TickTimer, prototypes that disagree (float * against Vec
+*, float[16] against Mtx44), and the PC-only `_ByValue` wrappers of
+Mtx44_TransformVec3 / SpriteSlot_SetTransform: a by-value call written as
+explicit copies passed by address gives the same code when the copies are
+declared in the order of their stack slots. Item_Tick_Triple.c is not
+joined to Item_BikuuriBall.c: its .data does not follow on (autodata gap at
+0x80421D64).
+
 "Different mw_version" between adjacent units is a hint, not a wall
 (2026-12-04): try the whole group with the other compiler before giving up.
 - PlayStats.c: PlayStats.c and PlayStats_Clear.c were built with GC/1.3.2,
@@ -1614,8 +1633,8 @@ decide). Making them `static inline` instead changes the literal pool order
   countdown compare the same variable lbl_806CEDBC.
 - InputCmd.cpp (cmd.cpp of the original) = InputCmdDetect.c +
   InputCmdLifetime.cpp + InputCmdLeaf.c.
-Still not joined: MemoryManager_Alloc / TimedFree / New (see "Not joined,
-with the reason" below).
+MemoryManager_Alloc / TimedFree / New are joined too (see "The allocator
+file").
 
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
@@ -1627,10 +1646,8 @@ check's section sizes catch it.
 More of 12-04: ZoneVisibility.cpp = ZoneVisibilityUpdate.cpp +
 ZoneVisibility.cpp (one prototype of ResolveJointByName too many). Not
 joined, with the reason:
-- MemoryManager_Alloc + TimedFree + New: Alloc is built with
-  SCOPEDTIMER_OUTOFLINE_DTOR (the timer's destructor is called), TimedFree
-  expands the same destructor inline; one file cannot have both as the
-  header is written.
+- MemoryManager_Alloc + TimedFree + New: joined later the same day, see
+  "The allocator file".
 - InputCmdDetect.c + InputCmdLifetime.cpp: the first is C, the second
   derives a C++ struct from the C view. The original is one C++ file
   (cmd.cpp); joining means making the whole file C++ and adding the mangled
@@ -1729,3 +1746,51 @@ joined, with the reason:
   (the strings say clLibrary::backupBuffer) with out-of-line wrappers behind
   BackupBuffer_InitAsTexture, and what makes MWCC pool an inline member's
   literals before its first instance.
+
+## The allocator file: game/MemoryManager_Alloc.cpp (2026-12-04, fable thread)
+
+MemoryManager_Alloc.cpp + MemoryManager_TimedFree.cpp + MemoryManager_New.cpp
+are one file, 0x8003ADFC..0x8003B2D8, and its five functions are the real
+`operator new(size, char *)`, `operator delete[]`, `operator delete`,
+`operator new[]` and `operator new` (the unit's rename entry maps the
+mangled names to MemoryManager_AllocTagged, MemoryManager_Free,
+MemoryManager_TimedFree, AllocArray, Alloc). Flags: `-Cpp_exceptions on
+-rostr -inline deferred`; SCOPEDTIMER_OUTOFLINE_DTOR and the named string
+objects are gone.
+
+What was learned:
+- A destructor is not expanded inline where the compiler knows it is
+  recursive. ~ScopedTimer calls `operator delete`, and this file's
+  `operator delete` holds a ScopedTimer. Once the body of `operator delete`
+  is known, every later function calls the destructor out of line
+  (`li r4, -1; bl __dt__11ScopedTimerFv`); `operator delete` itself still
+  gets one level expanded. Without -inline deferred only the functions
+  after `operator delete` in the file call it; with it all of them do,
+  which is the target (new(tag) and delete[] stand in front of delete).
+  A unit that defines the real operator needs no out-of-line switch.
+- The weak destructor copy in this object has `operator delete` expanded in
+  it (0x1DC); the linker keeps the first copy (0x8002CCD8), so that does
+  not show.
+- Without string pooling, string literals reach .rodata in the order of
+  code generation, not of parsing; a function that is not generated leaves
+  no strings. With `-str pool` they are packed without alignment (not what
+  the game has).
+- Pending inline functions are generated right after the function that
+  referred to them, last referred first.
+- "memory manager no init\n" stands in front of "operator new\n" although
+  the tagged operator new (first in the text) only uses the second: a
+  function with the first three messages and a ScopedTimer was generated
+  in front of it and dropped by the linker (its destructor copy brings
+  operator delete's message). It is in the file as
+  MemoryManager_AllocMessage, marked ASSUMED.
+- .rodata 0x802E9E08..0x802E9EB8 holds six messages of a checking heap that
+  no code refers to (dropped functions of this file; with -inline deferred
+  they stand at its top). Not reconstructed.
+- The messages of the plain operators are swapped in the original: the
+  function all `new` expressions call says "operator new[]".
+- The rename entry of a unit is only applied when its Object has an
+  `extab_padding` argument (that routes it through the rule with the
+  postprocess step); without it the link fails with undefined Alloc etc.
+- tools/postprocess_extab_user.py no longer patches the extab word of
+  MemoryManager_TimedFree: GC/2.6 writes 0x101A0000 by itself (bit 0x0002
+  is set for about half of the game's functions, the ones that use floats).

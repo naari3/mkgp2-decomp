@@ -302,27 +302,17 @@ sound/SoundChannels.c:
 	.text       start:0x8003AD4C end:0x8003ADFC
 
 game/MemoryManager_Alloc.cpp:
-	extab       start:0x80005F74 end:0x80005FDC
-	extabindex  start:0x8001FC1C end:0x8001FC34
-	.text       start:0x8003ADFC end:0x8003AFB8
-	.rodata     start:0x802E9D90 end:0x802E9DF8
-
-game/autodata/rodata_802E9EB8.c:
-	.rodata     start:0x802E9EB8 end:0x802E9F7C
-
-game/MemoryManager_TimedFree.cpp:
-	extab       start:0x80005FDC end:0x8000602C
-	extabindex  start:0x8001FC34 end:0x8001FC40
-	.text       start:0x8003AFB8 end:0x8003B120
+	extab       start:0x80005F74 end:0x8000605C
+	extabindex  start:0x8001FC1C end:0x8001FC58
+	.text       start:0x8003ADFC end:0x8003B2D8
+	.rodata     start:0x802E9D90 end:0x802E9E08
 	.sdata2     start:0x806D24D8 end:0x806D24E8
 
 game/autodata/sdata2_806D24E8.c:
 	.sdata2     start:0x806D24E8 end:0x806D2510
 
-game/MemoryManager_New.cpp:
-	extab       start:0x8000602C end:0x8000605C
-	extabindex  start:0x8001FC40 end:0x8001FC58
-	.text       start:0x8003B120 end:0x8003B2D8
+game/autodata/rodata_802E9EB8.c:
+	.rodata     start:0x802E9EB8 end:0x802E9F7C
 
 game/SceneFlow.c:
 	.text       start:0x8003B2D8 end:0x8003B314
@@ -2108,19 +2098,9 @@ game/Item_NiseMarioCoin.c:
 	.text       start:0x80117E08 end:0x80118858
 
 game/Item_BikuriHako.c:
-	extab       start:0x8000BA54 end:0x8000BA64
-	extabindex  start:0x80024494 end:0x800244AC
-	.text       start:0x80118858 end:0x80119234
-
-game/Item_Tick_Magnet.c:
-	extab       start:0x8000BA64 end:0x8000BA6C
-	extabindex  start:0x800244AC end:0x800244B8
-	.text       start:0x80119234 end:0x801193F4
-
-game/Item_Tick_BananaTrain.c:
-	extab       start:0x8000BA6C end:0x8000BA84
-	extabindex  start:0x800244B8 end:0x800244DC
-	.text       start:0x801193F4 end:0x80119F80
+	extab       start:0x8000BA54 end:0x8000BA84
+	extabindex  start:0x80024494 end:0x800244DC
+	.text       start:0x80118858 end:0x80119F80
 	.data       start:0x804220C8 end:0x80422188
 
 game/Item_OjamaFrame.c:
@@ -2130,15 +2110,10 @@ game/Item_OjamaFrame.c:
 	.data       start:0x80422188 end:0x804221A8
 
 game/Item_Kamen.c:
-	extab       start:0x8000BA9C end:0x8000BAB4
-	extabindex  start:0x80024500 end:0x80024524
-	.text       start:0x8011AD98 end:0x8011BE4C
+	extab       start:0x8000BA9C end:0x8000BABC
+	extabindex  start:0x80024500 end:0x80024530
+	.text       start:0x8011AD98 end:0x8011C008
 	.data       start:0x804221A8 end:0x804221C8
-
-game/Item_Tick_MameDrink.c:
-	extab       start:0x8000BAB4 end:0x8000BABC
-	extabindex  start:0x80024524 end:0x80024530
-	.text       start:0x8011BE4C end:0x8011C008
 
 game/Item_TibikkoGusuri.c:
 	extab       start:0x8000BABC end:0x8000BAD4
@@ -3537,13 +3512,11 @@ game/clFlowKart_Init.c:
 game/autodata/sdata_806CFED0.c:
 	.sdata      start:0x806CFED0 end:0x806CFED8
 
-game/autodata/rodata_8039E9F8.c:
-	.rodata     start:0x8039E9F8 end:0x8039EA10
-
 game/KartInfoPanel.cpp:
 	extab       start:0x80015474 end:0x800154D0
 	extabindex  start:0x80028178 end:0x8002819C
 	.text       start:0x801D878C end:0x801D8D3C
+	.rodata     start:0x8039E9F8 end:0x8039EA10
 
 game/CourseUiTables.c:
 	.text       start:0x801D8D3C end:0x801D8DF8
@@ -3946,25 +3919,10 @@ game/clCardErrCheck.cpp:
 game/autodata/rodata_803BFF40.c:
 	.rodata     start:0x803BFF40 end:0x803BFF68
 
-ui/UI_PlaySeToggle.c:
-	extab       start:0x80017CD4 end:0x80017CDC
-	extabindex  start:0x8002939C end:0x800293A8
-	.text       start:0x801FE150 end:0x801FE188
-
-ui/UISoundClSound4D.c:
-	extab       start:0x80017CDC end:0x80017CE4
-	extabindex  start:0x800293A8 end:0x800293B4
-	.text       start:0x801FE188 end:0x801FE1AC
-
-ui/UI_PlaySeDecide.c:
-	extab       start:0x80017CE4 end:0x80017CEC
-	extabindex  start:0x800293B4 end:0x800293C0
-	.text       start:0x801FE1AC end:0x801FE1D0
-
 game/UISeHelpers.c:
-	extab       start:0x80017CEC end:0x80017D3C
-	extabindex  start:0x800293C0 end:0x80029438
-	.text       start:0x801FE1D0 end:0x801FE3BC
+	extab       start:0x80017CD4 end:0x80017D3C
+	extabindex  start:0x8002939C end:0x80029438
+	.text       start:0x801FE150 end:0x801FE3BC
 
 game/clMnSetting.cpp:
 	extab       start:0x80017D3C end:0x80017D98
@@ -4576,45 +4534,10 @@ game/ItemAliasSprite.c:
 	extabindex  start:0x8002AE00 end:0x8002AE30
 	.text       start:0x8023D2B4 end:0x8023D6D4
 
-game/GetCourseSectionType.c:
-	extab       start:0x8001CB6C end:0x8001CB74
-	extabindex  start:0x8002AE30 end:0x8002AE3C
-	.text       start:0x8023D6D4 end:0x8023D710
-
-game/ItemUnlockGrid.c:
-	extab       start:0x8001CB74 end:0x8001CB7C
-	extabindex  start:0x8002AE3C end:0x8002AE48
-	.text       start:0x8023D710 end:0x8023D8F8
-
-game/ItemRes_GetDatPathByKey.c:
-	extab       start:0x8001CB7C end:0x8001CB8C
-	extabindex  start:0x8002AE48 end:0x8002AE60
-	.text       start:0x8023D8F8 end:0x8023D938
-
-game/ItemAliasLocalizedVariant.c:
-	extab       start:0x8001CB8C end:0x8001CB94
-	extabindex  start:0x8002AE60 end:0x8002AE6C
-	.text       start:0x8023D938 end:0x8023D9F0
-
-game/ItemLocalized.c:
-	extab       start:0x8001CB94 end:0x8001CBA4
-	extabindex  start:0x8002AE6C end:0x8002AE84
-	.text       start:0x8023D9F0 end:0x8023DB24
-
-game/Item_GetDescriptor.c:
-	extab       start:0x8001CBA4 end:0x8001CBB4
-	extabindex  start:0x8002AE84 end:0x8002AE9C
-	.text       start:0x8023DB24 end:0x8023DBEC
-
-game/ItemDescriptorField4.c:
-	extab       start:0x8001CBB4 end:0x8001CBBC
-	extabindex  start:0x8002AE9C end:0x8002AEA8
-	.text       start:0x8023DBEC end:0x8023DC50
-
-game/Item_GetDescriptorField0.c:
-	extab       start:0x8001CBBC end:0x8001CBC4
-	extabindex  start:0x8002AEA8 end:0x8002AEB4
-	.text       start:0x8023DC50 end:0x8023DCEC
+game/ItemTables.c:
+	extab       start:0x8001CB6C end:0x8001CBC4
+	extabindex  start:0x8002AE30 end:0x8002AEB4
+	.text       start:0x8023D6D4 end:0x8023DCEC
 
 game/ItemSelectChildSprite.cpp:
 	extab       start:0x8001CBC4 end:0x8001CD94
