@@ -289,15 +289,15 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     rc.resId = 0x192A;
     rc.Show(lbl_806DB09C, lbl_806DB140, lbl_806DB07C);
     label = new SpriteBox(&rc, 6);
-    if (label->id >= 0) {
-        SpriteHandle_SetActiveFlag(label->id, 0);
+    if (label->handle >= 0) {
+        SpriteHandle_SetActiveFlag(label->handle, 0);
     }
     ResCtrl_Clear(&rc);
     rc.resId = 0x1D08;
     rc.Show(lbl_806DB144, lbl_806DB148, lbl_806DB07C);
     glow = new SpriteBox(&rc, 6);
-    if (glow->id >= 0) {
-        SpriteHandle_SetActiveFlag(glow->id, 0);
+    if (glow->handle >= 0) {
+        SpriteHandle_SetActiveFlag(glow->handle, 0);
     }
     ResCtrl_Clear(&rc);
     rc.mode = 2;
@@ -314,20 +314,20 @@ void RecordBanner::Update() {
         if (a >= 128) {
             a = 128;
         }
-        if (back->id >= 0) {
-            SpriteHandle_SetCornerAlpha(back->id, a);
+        if (back->handle >= 0) {
+            SpriteHandle_SetCornerAlpha(back->handle, a);
         }
         if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
-            if (glow->id >= 0) {
-                SpriteHandle_SetActiveFlag(glow->id, 1);
+            if (glow->handle >= 0) {
+                SpriteHandle_SetActiveFlag(glow->handle, 1);
             }
-            if (label->id >= 0) {
-                SpriteHandle_SetActiveFlag(label->id, 1);
+            if (label->handle >= 0) {
+                SpriteHandle_SetActiveFlag(label->handle, 1);
             }
             timer = 0;
-            if (back->id >= 0) {
-                SpriteHandle_SetCornerAlpha(back->id, 128);
+            if (back->handle >= 0) {
+                SpriteHandle_SetCornerAlpha(back->handle, 128);
             }
         }
         break;
@@ -341,11 +341,11 @@ void RecordBanner::Update() {
         if (in->held == 1 || timer >= 240) {
             state++;
             timer = 0;
-            if (glow->id >= 0) {
-                SpriteHandle_SetActiveFlag(glow->id, 0);
+            if (glow->handle >= 0) {
+                SpriteHandle_SetActiveFlag(glow->handle, 0);
             }
-            if (label->id >= 0) {
-                SpriteHandle_SetActiveFlag(label->id, 0);
+            if (label->handle >= 0) {
+                SpriteHandle_SetActiveFlag(label->handle, 0);
             }
             Sprite_SetupAnim(flash.p, 0x48, 1, 0);
         }
@@ -360,8 +360,8 @@ void RecordBanner::Update() {
         if (a < 0) {
             a = 0;
         }
-        if (back->id >= 0) {
-            SpriteHandle_SetCornerAlpha(back->id, a);
+        if (back->handle >= 0) {
+            SpriteHandle_SetCornerAlpha(back->handle, a);
         }
         if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
@@ -373,14 +373,14 @@ void RecordBanner::Update() {
     case 3:
         return;
     }
-    if (label->id >= 0) {
-        SpriteHandle_RecomputeCull(label->id);
+    if (label->handle >= 0) {
+        SpriteHandle_RecomputeCull(label->handle);
     }
-    if (glow->id >= 0) {
-        SpriteHandle_RecomputeCull(glow->id);
+    if (glow->handle >= 0) {
+        SpriteHandle_RecomputeCull(glow->handle);
     }
-    if (back->id >= 0) {
-        SpriteHandle_RecomputeCull(back->id);
+    if (back->handle >= 0) {
+        SpriteHandle_RecomputeCull(back->handle);
     }
     Sprite_AdvanceAnim(flash.p, lbl_806DB0E4);
     timer++;

@@ -50,36 +50,7 @@ void TexMgr_SetTextureW(TextManager *tm, const unsigned short *text, ...);
 void DebugPrintf(const char *fmt, ...);
 }
 
-struct SpriteBox {
-    int handle;
-    SpriteBox(ResCtrl *rc, int layer) { handle = SpriteHandle_CreateDefault(rc, layer); }
-    ~SpriteBox() {
-        if (handle >= 0) {
-            SpriteHandle_Destroy(handle);
-            handle = -1;
-        }
-    }
-    void SetResource(int id) {
-        if (handle >= 0) {
-            SpriteLayer_SetResource(handle, id);
-        }
-    }
-    void SetActive(unsigned char on) {
-        if (handle >= 0) {
-            SpriteHandle_SetActiveFlag(handle, on);
-        }
-    }
-    void SetAlpha(int a) {
-        if (handle >= 0) {
-            SpriteHandle_SetCornerAlpha(handle, a);
-        }
-    }
-    void Cull() {
-        if (handle >= 0) {
-            SpriteHandle_RecomputeCull(handle);
-        }
-    }
-};
+#include "game/types/SpriteBox.h"
 
 #include "game/types/TextManager.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; here the destructor is inlined. */
