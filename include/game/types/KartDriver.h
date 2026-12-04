@@ -98,7 +98,8 @@ struct KartDriver {
     /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
     /* 0x2A0 */ float timer2A0;  /* item effect stage timer, advanced by dt */
     /* 0x2A4 */ int hitDir;
-    /* 0x2A8 */ unsigned char pad_2A8[0x4];
+    /* 0x2A8 */ unsigned char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
+    /* 0x2A9 */ unsigned char pad_2A9[0x3];
     /* 0x2AC */ int participantIndex;
     /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartMovement_CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;
@@ -106,10 +107,12 @@ struct KartDriver {
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
     /* 0x2B4 */ int effectPhase;
     /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
-    /* 0x2B9 */ unsigned char pad_2B9[0x7];
+    /* 0x2B9 */ unsigned char pad_2B9[0x3];
+    /* 0x2BC */ float a2BC;  /* set when an item is equipped (KartMovement_EquipItem) */
     /* 0x2C0 */ long currentItemId;
     /* 0x2C4 */ signed char itemKind;
-    /* 0x2C5 */ unsigned char pad_2C5[0x3];
+    /* 0x2C5 */ unsigned char finished;
+    /* 0x2C6 */ unsigned char pad_2C6[0x2];
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;  /* also: section */
     /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, WeatherSystem: player */
