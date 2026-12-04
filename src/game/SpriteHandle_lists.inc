@@ -13,7 +13,7 @@ public:
     }
     inline ~AccumTimer() {
         g_spriteProfileTimes[m_slot] += (float)(((OSGetTick() - m_startTick) * 8) /
-            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
+            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / 16666.666f;
     }
 
 private:

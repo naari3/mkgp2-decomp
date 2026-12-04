@@ -71,10 +71,10 @@ int Resource_LoadTexUV(int id, float *uv, float *uv2)
     }
     GXLoadTexObj(&slot->texObjs[idx], 0);
     ResourceTable_GetOffsetXY(id, &uv[0], &uv[1]);
+    uv[0] += 0.5f;
+    uv[0] += 0.5f;
     fx = 1.0f / w;
     fy = 1.0f / h;
-    uv[0] += 0.5f;
-    uv[0] += 0.5f;
     uv[0] = fx * uv[0];
     uv[1] = fy * uv[1];
     uv[2] = fx * (sx - 1.0f) + uv[0];
@@ -100,10 +100,10 @@ int Resource_LoadTexUV(int id, float *uv, float *uv2)
         GXLoadTexObj(&slot->texObjs[idx], 1);
         if (uv2) {
             ResourceTable_GetOffsetXY(next, &uv2[0], &uv2[1]);
+            uv2[0] += 0.5f;
+            uv2[0] += 0.5f;
             fx = 1.0f / w;
             fy = 1.0f / h;
-            uv2[0] += 0.5f;
-            uv2[0] += 0.5f;
             uv2[0] = fx * uv2[0];
             uv2[1] = fy * uv2[1];
             uv2[2] = fx * (sx - 1.0f) + uv2[0];
@@ -327,8 +327,6 @@ static inline void GXTexCoord2f32(float s, float t) { GXWGFifo.f32 = s; GXWGFifo
 static inline void GXColor1u32(unsigned int c) { GXWGFifo.u32 = c; }
 
 extern "C" {
-extern const float lbl_806D6D98;
-extern const float lbl_806D6D9C;
 extern float g_spriteProfileTimes[];
 }
 
@@ -719,20 +717,6 @@ void GXGetViewportv(float *);
 void GXLoadPosMtxImm(float (*)[4], unsigned int);
 void GXSetCurrentMtx(unsigned int);
 void GXSetProjection(float (*)[4], int);
-extern float g_glyphClipMaxX;
-extern float g_glyphClipMaxY;
-extern const float g_glyphClipMinXY;
-extern const float lbl_806D6D8C;
-extern const float lbl_806D6DAC;
-extern const float lbl_806D6DB0;
-extern const float lbl_806D6DB4;
-extern const float lbl_806D6DB8;
-extern const float lbl_806D6DBC;
-extern const float lbl_806D6DC0;
-extern const float lbl_806D6DC4;
-extern const float lbl_806D6DC8;
-extern const float lbl_806D6DCC;
-extern const float lbl_806D6DD0;
 extern unsigned int SpriteHandle_bss_80657360[];
 extern SpriteHandle g_SpriteHandlePool[];
 unsigned char IsValidResourceId(int id);
@@ -742,12 +726,8 @@ void ResourceTable_GetOffsetXY(int id, float *x, float *y);
 void ResourceTable_GetSizeXY(int id, float *x, float *y);
 int ResourceTable_GetSlotIndex(int id);
 TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
-extern const float lbl_806D6D88;
-extern unsigned int lbl_806D6D90;
 extern ResEntry g_spriteResSlots[600];
 extern SpriteList *g_spriteList;
-extern const float lbl_806D6D98;
-extern const float lbl_806D6D9C;
 extern float g_spriteProfileTimes[];
 void MemoryManager_Free(void *p);
 extern int g_spriteResRefCounts[600];
@@ -915,26 +895,26 @@ extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     GXGetViewportv(SpriteHandle_bss_806573A0.viewport);
     GXGetScissor(&SpriteHandle_bss_806573A0.scissor[0], &SpriteHandle_bss_806573A0.scissor[1], &SpriteHandle_bss_806573A0.scissor[2], &SpriteHandle_bss_806573A0.scissor[3]);
     GXSetCullMode(0);
-    GXSetViewport(g_glyphClipMinXY, g_glyphClipMinXY, g_glyphClipMaxX, g_glyphClipMaxY, g_glyphClipMinXY, lbl_806D6D8C);
+    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     if (!a) {
-        n = lbl_806D6DAC;
-        f = lbl_806D6DB0;
+        n = 100.0f;
+        f = 1000.0f;
     } else {
-        n = lbl_806D6DB4;
-        f = lbl_806D6DB8;
+        n = 300.0f;
+        f = 301.0f;
     }
-    C_MTXOrtho(proj, lbl_806D6DBC, lbl_806D6DC0, lbl_806D6DC4, lbl_806D6DC8, n, f);
+    C_MTXOrtho(proj, 240.0f, -240.0f, -320.0f, 320.0f, n, f);
     GXSetProjection(proj, 1);
     GXSetScissor(0, 0, 640, 480);
-    up.x = g_glyphClipMinXY;
-    up.y = lbl_806D6DCC;
-    up.z = g_glyphClipMinXY;
-    pos.x = lbl_806D6DC8 - up.y * up.x;
-    pos.y = lbl_806D6DBC - up.y * up.x;
-    pos.z = lbl_806D6DD0;
+    up.x = 0.0f;
+    up.y = -1.0f;
+    up.z = 0.0f;
+    pos.x = 320.0f - up.y * up.x;
+    pos.y = 240.0f - up.y * up.x;
+    pos.z = -300.0f;
     at.x = pos.x;
     at.y = pos.y;
-    at.z = g_glyphClipMinXY;
+    at.z = 0.0f;
     C_MTXLookAt(view, &pos, &up, &at);
     GXLoadPosMtxImm(view, 0);
     GXSetCurrentMtx(0);
@@ -987,16 +967,16 @@ extern "C" void SpriteHandle_RecomputeCull(int h) {
                 }
             }
             s->callbackOn = 1;
-            if (g_glyphClipMaxX < minX) {
+            if (640.0f < minX) {
                 s->callbackOn = 0;
             }
-            if (maxX < g_glyphClipMinXY) {
+            if (maxX < 0.0f) {
                 s->callbackOn = 0;
             }
-            if (g_glyphClipMaxY < minY) {
+            if (480.0f < minY) {
                 s->callbackOn = 0;
             }
-            if (maxY < g_glyphClipMinXY) {
+            if (maxY < 0.0f) {
                 s->callbackOn = 0;
             }
             s->dirty = 0;
@@ -1367,12 +1347,12 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
         h->flip |= 2;
     }
     h->hasUV = 0;
-    h->uv[0] = lbl_806D6D8C;
-    h->uv[1] = g_glyphClipMinXY;
-    h->uv[2] = g_glyphClipMinXY;
-    h->uv[3] = g_glyphClipMinXY;
-    h->uv[4] = lbl_806D6D8C;
-    h->uv[5] = g_glyphClipMinXY;
+    h->uv[0] = 1.0f;
+    h->uv[1] = 0.0f;
+    h->uv[2] = 0.0f;
+    h->uv[3] = 0.0f;
+    h->uv[4] = 1.0f;
+    h->uv[5] = 0.0f;
     if (a->blendMode == 1) {
         h->blendType = 1;
         h->blendSrc = a->blendSrc;
@@ -1388,14 +1368,16 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
         float tw = d0->tex->width;
         float th = d0->tex->height;
         ResourceTable_GetOffsetXY(baseId, &h->texUV[0][0], &h->texUV[0][1]);
-        float iw = lbl_806D6D8C / tw;
-        float ih = lbl_806D6D8C / th;
-        h->texUV[0][0] += lbl_806D6D88;
-        h->texUV[0][1] += lbl_806D6D88;
+        float iw;
+        float ih;
+        h->texUV[0][0] += 0.5f;
+        h->texUV[0][1] += 0.5f;
+        iw = 1.0f / tw;
+        ih = 1.0f / th;
         h->texUV[0][0] = iw * h->texUV[0][0];
         h->texUV[0][1] = ih * h->texUV[0][1];
-        h->texUV[1][0] = iw * (h->texW - lbl_806D6D8C) + h->texUV[0][0];
-        h->texUV[1][1] = ih * (h->texH - lbl_806D6D8C) + h->texUV[0][1];
+        h->texUV[1][0] = iw * (h->texW - 1.0f) + h->texUV[0][0];
+        h->texUV[1][1] = ih * (h->texH - 1.0f) + h->texUV[0][1];
         if (h->flip & 1) {
             float t = h->texUV[0][0];
             h->texUV[0][0] = h->texUV[1][0];
@@ -1437,14 +1419,16 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
                 float tw2 = d2->tex->width;
                 float th2 = d2->tex->height;
                 ResourceTable_GetOffsetXY(resId, &uv[0][0], &uv[0][1]);
-                float iw2 = lbl_806D6D8C / tw2;
-                float ih2 = lbl_806D6D8C / th2;
-                uv[0][0] += lbl_806D6D88;
-                uv[0][1] += lbl_806D6D88;
+                float iw2;
+                float ih2;
+                uv[0][0] += 0.5f;
+                uv[0][1] += 0.5f;
+                iw2 = 1.0f / tw2;
+                ih2 = 1.0f / th2;
                 uv[0][0] = iw2 * uv[0][0];
                 uv[0][1] = ih2 * uv[0][1];
-                uv[1][0] = iw2 * (w2 - lbl_806D6D8C) + uv[0][0];
-                uv[1][1] = ih2 * (h2 - lbl_806D6D8C) + uv[0][1];
+                uv[1][0] = iw2 * (w2 - 1.0f) + uv[0][0];
+                uv[1][1] = ih2 * (h2 - 1.0f) + uv[0][1];
                 if (a->flipX) {
                     float t = uv[0][0];
                     uv[0][0] = uv[1][0];
@@ -1489,16 +1473,16 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
             }
         }
         h->callbackOn = 1;
-        if (g_glyphClipMaxX < minX) {
+        if (640.0f < minX) {
             h->callbackOn = 0;
         }
-        if (maxX < g_glyphClipMinXY) {
+        if (maxX < 0.0f) {
             h->callbackOn = 0;
         }
-        if (g_glyphClipMaxY < minY) {
+        if (480.0f < minY) {
             h->callbackOn = 0;
         }
-        if (maxY < g_glyphClipMinXY) {
+        if (maxY < 0.0f) {
             h->callbackOn = 0;
         }
     }
@@ -1509,7 +1493,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
 
 extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
     if (!IsValidResourceId(id)) {
-        float v = g_glyphClipMinXY;
+        float v = 0.0f;
         *y = v;
         *x = v;
     } else {
@@ -1656,10 +1640,10 @@ extern "C" void SpriteHandle_UpdateClipFlags(SpriteHandle *s) {
     ResourceTable_GetScaleXY(s->resId, &sx, &sy);
     signed char kind = ResourceTable_GetFlagsByte(s->resId);
     s->clipFlags = 0;
-    if (s->scaleX < g_glyphClipMinXY) {
+    if (s->scaleX < 0.0f) {
         s->clipFlags |= 1;
     }
-    if (s->scaleY < g_glyphClipMinXY) {
+    if (s->scaleY < 0.0f) {
         s->clipFlags |= 2;
     }
     float w = sx * (s->texW * (float)__fabs(s->scaleX));
@@ -1675,8 +1659,8 @@ extern "C" void SpriteHandle_UpdateClipFlags(SpriteHandle *s) {
                 s->corner[i][0] += s->x;
                 s->corner[i][1] += s->y;
             } else {
-                s->corner[i][0] += s->texW * lbl_806D6D88 + s->x;
-                s->corner[i][1] += s->texH * lbl_806D6D88 + s->y;
+                s->corner[i][0] += s->texW / 2.0f + s->x;
+                s->corner[i][1] += s->texH / 2.0f + s->y;
             }
         }
     } else if (s->hasUV) {
@@ -1774,10 +1758,10 @@ extern "C" unsigned char ResCtrl_IsOnScreen(ResCtrl *r) {
     maxY += ey;
     SortPair(minX, maxX);
     SortPair(minY, maxY);
-    if (minX >= g_glyphClipMaxX || maxX < g_glyphClipMinXY) {
+    if (minX >= 640.0f || maxX < 0.0f) {
         return 0;
     }
-    if (minY >= g_glyphClipMaxY || maxY < g_glyphClipMinXY) {
+    if (minY >= 480.0f || maxY < 0.0f) {
         return 0;
     }
     return 1;
