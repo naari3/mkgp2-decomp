@@ -8,9 +8,9 @@
 /* ---- PcbConn_GetStateName.c ---- */
 extern const char *PcbConnStateIdToName(int state_id);
 
-const char *PcbConn_GetStateName(void *self)
+const char *PcbConn_GetStateName(TCPConn *self)
 {
-    return PcbConnStateIdToName(((int *)self)[3]);
+    return PcbConnStateIdToName(self->state);
 }
 
 /* ---- TCPConnRecv.c ---- */

@@ -1,26 +1,21 @@
 /* PcbListener: the listening socket of the cabinet link (former units
  * joined by tools/join_units.py; the block comments name them). */
 
+#include "game/TCPListenPoll.h"
+
 /* ---- PcbListener_GetStateName.c ---- */
 extern const char *PcbConnStateIdToName(int state_id);
 
-const char *PcbListener_GetStateName(void *self)
+const char *PcbListener_GetStateName(TCPListenState *self)
 {
-    return PcbConnStateIdToName(((int *)self)[1]);
+    return PcbConnStateIdToName(self->state);
 }
 
 /* ---- PcbListenerAccept.c ---- */
 #pragma push
 #pragma exceptions off
-/* Minimal word layout observed in the two leaf functions. */
-typedef struct PcbListenerAcceptView {
-    int socket;
-    int state;
-    int pending;
-    int acceptedSocket;
-} PcbListenerAcceptView;
 
-int PcbListener_TakeAcceptedSocket(PcbListenerAcceptView* self)
+int PcbListener_TakeAcceptedSocket(TCPListenState* self)
 {
     if (self->state != 6) {
         return -1;
@@ -28,7 +23,7 @@ int PcbListener_TakeAcceptedSocket(PcbListenerAcceptView* self)
     return self->acceptedSocket;
 }
 
-int PCBCheck_StateSet(PcbListenerAcceptView* self)
+int PCBCheck_StateSet(TCPListenState* self)
 {
     if (self->socket < 0) {
         return 0;
@@ -45,7 +40,6 @@ int PCBCheck_StateSet(PcbListenerAcceptView* self)
 #pragma pop
 
 /* ---- TCPListen_Poll.c ---- */
-#include "game/TCPListenPoll.h"
 
 static inline unsigned char closeListener(TCPListenState *self)
 {
@@ -58,7 +52,7 @@ static inline unsigned char closeListener(TCPListenState *self)
         if (self->retries < 8) return 0;
     }
     if (++self->portCycle > 8) self->portCycle = 0;
-    *(unsigned short *)(self->address + 2) = 5000 + self->portCycle;
+    self->port = 5000 + self->portCycle;
     self->socket = -1;
     self->state = 2;
     self->pending = 0;
@@ -84,7 +78,7 @@ static inline unsigned char bindListener(TCPListenState *self)
 {
     int result;
     if (self->socket < 0) return 0;
-    result = acBind(self->socket, self->address, 16);
+    result = acBind(self->socket, &self->addressLength, 16);
     if (result < 0) {
         TCPConn_LogError(result, self->socket, lbl_806D3238);
         self->state = 1;
@@ -110,8 +104,8 @@ static inline unsigned char acceptListener(TCPListenState *self)
     if (self->socket < 0) return 0;
     if (self->state == 6) return 1;
     if (self->pending == 0) {
-        memset(self->acceptedAddress, 0, 16);
-        acAccept(self->socket, self->acceptedAddress, &self->addressSize);
+        memset(&self->acceptedLength, 0, 16);
+        acAccept(self->socket, &self->acceptedLength, &self->addressSize);
         ++self->pending;
     }
     if (self->pending == 1) {
