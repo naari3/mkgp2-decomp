@@ -1446,6 +1446,31 @@ real); nokonoko/BBox_HideAll.c + bbox/BBox.c (inline flags differ).
   --wrapper build/tools/wibo`) before trusting tools/own_pool.py trial
   compiles: they take the command line from ninja.
 
+### One compiler for the game (2026-12-04)
+
+Adjacent units with different `mw_version` could not be joined, and the game
+had 66 such boundaries below 0x801D0000. Scan: every game unit compiled with
+GC/2.6 instead of its own version and its .text compared with the built
+object (scratch script, 8 jobs, about ten minutes). Result: 616 of 627
+GC/1.3.2 units identical, also both GC/2.5, both GC/2.7, 3 of 7 GC/2.0 and 1
+of 2 GC/1.3 units. The runtime (Runtime.PPCEABI.H) is GC/2.6 as well. So the
+five game lib blocks now default to GC/2.6, the per-unit `mw_version="GC/2.6"`
+is gone (136 lines) and the clean build is byte-identical.
+
+Units that still need another version (explicit in configure.py). Each is a
+place where the source is probably shaped for the wrong compiler:
+- GC/1.3.2: JointTracks.cpp, clCamera.c, GameMode_TitleSelect.cpp,
+  JumpDistanceMode_CopyKartMovement.c, clTimeupDisp.cpp, clCTaskManager.cpp,
+  clCGameKP.cpp, NamCamFlow.cpp, mapobject/mapobject.cpp,
+  miyazakishare/DListUtil.c, objview/clWater.cpp
+- GC/2.0: STLContainer.cpp, CarBodyDamage.cpp, MathLib.c, clItemBoxManager.cpp
+- GC/1.3: Cull_SphereInFrustum.cpp; GC/1.2.5n: PlayerData_AllCupsCleared3rd.c
+- The explicit GC/2.0 on SpriteSlot.c, StrPcbDevice.c and misc3d/Draw2D.cpp,
+  GC/2.5 on PlayerData_RecordRoundClear.c and PtrVector_ConstructFill.cpp,
+  GC/2.7 on ZoneList.c and ZoneList_Attract.cpp and GC/1.3 on
+  CollisionFile_Load.cpp are gone too: same object under GC/2.6.
+The resource / util / sound lib blocks and HSD were not scanned.
+
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
 and one copy of each pool value, the target has two of each (.sdata 0x48
