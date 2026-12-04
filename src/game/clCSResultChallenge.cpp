@@ -147,12 +147,7 @@ inline ResTrio::~ResTrio() {}
 
 
 
-class clCSModel : public VObj {
-public:
-    char pad4[0x1C];
-    clCSModel(const char *file, int flag);
-    virtual void Draw();
-};
+#include "game/types/clCSModel.h"
 
 #include "game/types/ConfettiField.h"
 
@@ -414,7 +409,7 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
             clCSModel_SetAlpha((self->sparkModel.p), a);
             float sc = lbl_806D7C8C * a;
             clCSModel_SetScale((self->sparkModel.p), sc, sc, sc);
-            ((clCSModel *)self->sparkModel.p)->Draw();
+            self->sparkModel.p->Draw();
         }
     }
 }
@@ -437,7 +432,7 @@ void clCSResultChallenge::Draw() {
     HudResSet_Draw(this->step.p);
     clCSModel_SetScreenPos((this->coinModel.p), this->cx, this->cy);
     clCSModel_SetRotationY((this->coinModel.p), lbl_806D7C84 * this->rot);
-    ((clCSModel *)this->coinModel.p)->Draw();
+    this->coinModel.p->Draw();
     Record_DrawSparks(this);
 }
 #pragma use_lmw_stmw reset
@@ -671,7 +666,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
 #pragma use_lmw_stmw on
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
     : clCTaskInterface(id), active(act), layer(ly), state(0), t(lbl_806D7C2C), mode(md),
-      coinModel(new clCSModel(sRecordCoinModel, 0)), sparkModel(new clCSModel(sRecordKiraModel, 1)),
+      coinModel(new clCSModel((void *)sRecordCoinModel, 0)), sparkModel(new clCSModel((void *)sRecordKiraModel, 1)),
       confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
     int i;
     glow = 0;

@@ -1,11 +1,12 @@
 #ifndef GAME_TYPES_PTRHOLDER_H
 #define GAME_TYPES_PTRHOLDER_H
 
-/* Declare before including (each user already does): VObj */
+#include "game/types/clCSModel.h"
 
+/* Owns one result-screen model (clCSResultChallenge's coin and spark). */
 struct PtrHolder {
-    VObj *p;
-    PtrHolder(VObj *q) : p(q) {}
+    clCSModel *p;
+    PtrHolder(clCSModel *q) : p(q) {}
     ~PtrHolder() throw();
 };
 
