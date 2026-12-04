@@ -2,8 +2,8 @@
  * contact and the physics step, then the car object and speed curve code.
  * One translation unit: the functions share one float literal pool
  * (tools/float_pool_bounds.py). The C++ headers come first, so the C parts
- * below find their types already defined. */
-#pragma auto_inline off
+ * below find their types already defined. Built with -inline noauto: the
+ * physics step calls the parts above instead of inlining them. */
 #include "game/kartmove/carobject_init_private.h"
 #include "game/kartmove/rotation_private.h"
 #include "game/kartmove/collision_private.h"

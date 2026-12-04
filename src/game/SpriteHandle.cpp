@@ -1,46 +1,386 @@
 /*
- * 0x8011EB1C..0x801223E8: sprite handles (creation, per-handle setters,
- * resource preload and pool GC) and the ResCtrl resource list.
+ * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
+ * (Resource_LoadTexUV, ResEntry_Release, ResourceSlot_Load,
+ * ResourceSlot_Clear), the handle pool's draw functions and the handle API.
+ * One float pool (0x806D6D88..) proves the four former units are one file.
+ * Most of the file is C; the parts that need classes are C++ regions.
  */
-#include "game/types/size_t.h"
-
-struct TexObjData {
-    unsigned int words[8];
+/* ---- texture UV loading ---- */
+#pragma push
+#pragma use_lmw_stmw on
+/* --- owned .data 0x804221C8..0x80422208 (tools/own_data.py) --- */
+/* element type read off the values (all small integers), not from code */
+int g_tlutNameIds[16] = {
+    0, 1, 2, 3, 4, 5, 6, 7,
+    8, 9, 10, 11, 12, 13, 14, 15
 };
+#include "game/types/GXTexObj.h"
+#include "game/types/GXTlutObj.h"
+#include "game/types/TEXHeader.h"
+#include "game/types/TEXDescriptor.h"
 
-struct TlutObjData {
-    unsigned int words[3];
-};
+#include "game/types/ResourceSlot.h"
 
-struct ResEntry {
-    int id;
-    int prev;
-    void *palette;
-    int fC;
-    TexObjData *data0;
-    TlutObjData *data1;
-    unsigned char *data2;
-};
+extern unsigned char IsValidResourceId(int id);
+extern int ResourceTable_GetSlotIndex(int id);
+extern void ResourceTable_GetSizeXY(int id, float *x, float *y);
+extern int ResourceTable_GetGroupKey(int id);
+extern void ResourceTable_GetOffsetXY(int id, float *x, float *y);
+extern int ResourceTable_GetChainNextId(int id);
+extern TEXDescriptor *TEXGetPaletteEntry(void *palette, unsigned int index);
+extern void GXLoadTlut(GXTlutObj *obj, unsigned int name);
+extern void GXLoadTexObj(GXTexObj *obj, int map);
 
+extern ResourceSlot g_spriteResSlots[600];
+
+static inline ResourceSlot *FindSlot(int group)
+{
+    int i;
+    for (i = 0; i < 600; i++) {
+        if (group == g_spriteResSlots[i].group) {
+            return &g_spriteResSlots[i];
+        }
+    }
+    return 0;
+}
+
+int Resource_LoadTexUV(int id, float *uv, float *uv2)
+{
+    float sx, sy;
+    float w, h;
+    float fx, fy;
+    int idx;
+    int next;
+    ResourceSlot *slot;
+    TEXDescriptor *d;
+
+    if (!IsValidResourceId(id)) {
+        return 0;
+    }
+    idx = ResourceTable_GetSlotIndex(id);
+    ResourceTable_GetSizeXY(id, &sx, &sy);
+    slot = FindSlot(ResourceTable_GetGroupKey(id));
+    if (!slot) {
+        return 0;
+    }
+    d = TEXGetPaletteEntry(slot->palette, idx);
+    w = d->tex->width;
+    h = d->tex->height;
+    if (d->clut) {
+        GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
+    }
+    GXLoadTexObj(&slot->texObjs[idx], 0);
+    ResourceTable_GetOffsetXY(id, &uv[0], &uv[1]);
+    fx = 1.0f / w;
+    fy = 1.0f / h;
+    uv[0] += 0.5f;
+    uv[0] += 0.5f;
+    uv[0] = fx * uv[0];
+    uv[1] = fy * uv[1];
+    uv[2] = fx * (sx - 1.0f) + uv[0];
+    uv[3] = fy * (sy - 1.0f) + uv[1];
+
+    next = ResourceTable_GetChainNextId(id);
+    if (next != -1) {
+        if (!IsValidResourceId(next)) {
+            return 0;
+        }
+        idx = ResourceTable_GetSlotIndex(next);
+        ResourceTable_GetSizeXY(next, &sx, &sy);
+        slot = FindSlot(ResourceTable_GetGroupKey(next));
+        if (!slot) {
+            return 0;
+        }
+        d = TEXGetPaletteEntry(slot->palette, idx);
+        w = d->tex->width;
+        h = d->tex->height;
+        if (d->clut) {
+            GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
+        }
+        GXLoadTexObj(&slot->texObjs[idx], 1);
+        if (uv2) {
+            ResourceTable_GetOffsetXY(next, &uv2[0], &uv2[1]);
+            fx = 1.0f / w;
+            fy = 1.0f / h;
+            uv2[0] += 0.5f;
+            uv2[0] += 0.5f;
+            uv2[0] = fx * uv2[0];
+            uv2[1] = fy * uv2[1];
+            uv2[2] = fx * (sx - 1.0f) + uv2[0];
+            uv2[3] = fy * (sy - 1.0f) + uv2[1];
+        }
+    }
+    return 1;
+}
+#pragma pop
+
+/* ---- resource slots ---- */
+#pragma push
+#pragma use_lmw_stmw on
+/*
+ * 0x8011DC20..0x8011DF98: ResourceSlot, a loaded texture palette (TPL) with
+ * one GXTexObj per texture, a GXTlutObj per CI texture and the TLUT slot it
+ * was assigned. Ids from 0x2B00 up name display buffers instead of files.
+ */
+#include "game/types/GXTexObj.h"
+
+#include "game/types/GXTlutObj.h"
+
+extern void GXInitTlutObj(GXTlutObj *obj, void *lut, unsigned int fmt, unsigned short n);
+extern void GXInitTexObj(GXTexObj *obj, void *image, unsigned short w, unsigned short h, unsigned int fmt,
+                         unsigned int wrapS, unsigned int wrapT, unsigned char mipmap);
+extern void GXInitTexObjCI(GXTexObj *obj, void *image, unsigned short w, unsigned short h, unsigned int fmt,
+                           unsigned int wrapS, unsigned int wrapT, unsigned char mipmap, unsigned int tlut);
+extern void GXInitTexObjLOD(GXTexObj *obj, unsigned int minFilt, unsigned int magFilt, float minLOD, float maxLOD,
+                            float lodBias, unsigned char clamp, unsigned char edgeLOD, unsigned int aniso);
 
 #include "game/types/TEXHeader.h"
 
+typedef struct CLUTHeader {
+    unsigned short numEntries;
+    unsigned char pad[2];
+    unsigned int format;
+    void *data;
+} CLUTHeader;
+
 #include "game/types/TEXDescriptor.h"
 
-#include "game/types/SavedGXState.h"
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/types/TEXPalette.h"
 
-#include "game/types/Vec3.h"
+#include "game/types/ResourceSlot.h"
 
-#include "game/types/LNode.h"
+extern void TEXReleasePalette(TEXPalette **palette);
+extern void TEXLoadPalette_Retry(TEXPalette **palette, const char *path);
+extern const char *ResourceTable_GetFilePathPtr(int id);
+extern TEXPalette *DisplayBuffer_GetByIndex(int index);
+extern void *AllocArray(unsigned int size);
+extern void MemoryManager_Free(void *p);
 
-#include "game/types/LList.h"
+extern signed char g_nextTlutName;
 
-struct ProfTimer {
-    int slot;
-    unsigned int start;
-};
+/* Stub_NoOp_80121c34 is an identity inline; ReleaseResource (below) inlines
+ * this function into itself's levels and calls the stub out of line where the
+ * depth runs out. */
+#pragma cplusplus on
+extern "C" inline int Stub_NoOp_80121c34(int x) { return x; }
+#pragma cplusplus reset
 
+void ResEntry_Release(ResourceSlot *slot) {
+    if (slot->palette && Stub_NoOp_80121c34(slot->id) < 0x2B00) {
+        TEXReleasePalette(&slot->palette);
+    }
+    MemoryManager_Free(slot->texObjs);
+    MemoryManager_Free(slot->tlutObjs);
+    MemoryManager_Free(slot->tlutNames);
+    slot->id = 0;
+    slot->group = -1;
+    slot->palette = 0;
+    slot->count = 0;
+    slot->texObjs = 0;
+    slot->tlutObjs = 0;
+    slot->tlutNames = 0;
+}
+
+static inline void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id) {
+    TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
+    unsigned char mipMap;
+
+    if (tdp->tex->minLOD == tdp->tex->maxLOD) {
+        mipMap = 0;
+    } else {
+        mipMap = 1;
+    }
+    GXInitTexObj(to, tdp->tex->data, tdp->tex->width, tdp->tex->height, tdp->tex->format, tdp->tex->wrapS,
+                 tdp->tex->wrapT, mipMap);
+    GXInitTexObjLOD(to, tdp->tex->minFilter, tdp->tex->magFilter, tdp->tex->minLOD, tdp->tex->maxLOD,
+                    tdp->tex->lodBias, 0, tdp->tex->edgeLODEnable, 0);
+}
+
+static inline void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut,
+                                        unsigned int id) {
+    TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
+    unsigned char mipMap;
+
+    if (tdp->tex->minLOD == tdp->tex->maxLOD) {
+        mipMap = 0;
+    } else {
+        mipMap = 1;
+    }
+    GXInitTlutObj(tlo, tdp->clut->data, tdp->clut->format, tdp->clut->numEntries);
+    GXInitTexObjCI(to, tdp->tex->data, tdp->tex->width, tdp->tex->height, tdp->tex->format, tdp->tex->wrapS,
+                   tdp->tex->wrapT, mipMap, tlut);
+    GXInitTexObjLOD(to, tdp->tex->minFilter, tdp->tex->magFilter, tdp->tex->minLOD, tdp->tex->maxLOD,
+                    tdp->tex->lodBias, 0, tdp->tex->edgeLODEnable, 0);
+}
+
+/* FAKEMATCH: `auto_inline off` only keeps PreloadResource (below) from
+ * inlining this function. The target calls it out of line at all four of
+ * PreloadResource's self-inlined levels, although it is defined in the same
+ * unit in front of it; no source arrangement found gives that (see
+ * docs/thread_tips.md, "SpriteHandle.cpp"). The two TEX helpers are spelled
+ * `inline` because of the pragma. */
+#pragma push
+#pragma auto_inline off
+unsigned char ResourceSlot_Load(ResourceSlot *slot, int id) {
+    int group;
+    int i;
+
+    group = ResourceTable_GetGroupKey(id);
+    if (id < 0x2B00) {
+        const char *path = ResourceTable_GetFilePathPtr(id);
+        if (!path) {
+            return 0;
+        }
+        TEXLoadPalette_Retry(&slot->palette, path);
+    } else {
+        slot->palette = DisplayBuffer_GetByIndex(id - 0x2B00);
+    }
+    if (!slot->palette) {
+        return 0;
+    }
+    slot->group = group;
+    slot->id = id;
+    slot->count = slot->palette->numDescriptors;
+    slot->texObjs = AllocArray(slot->count << 5);
+    slot->tlutObjs = AllocArray(slot->count * 0xC);
+    slot->tlutNames = AllocArray(slot->count);
+    for (i = 0; i < slot->count; i++) {
+        if (TEXGetPaletteEntry(slot->palette, i)->clut) {
+            slot->tlutNames[i] = g_nextTlutName;
+            g_nextTlutName++;
+            if (g_nextTlutName >= 0x10) {
+                g_nextTlutName = 0;
+            }
+            TEXGetGXTexObjFromPaletteCI(slot->palette, &slot->texObjs[i], &slot->tlutObjs[i], 0, i);
+        } else {
+            TEXGetGXTexObjFromPalette(slot->palette, &slot->texObjs[i], i);
+        }
+    }
+    return 1;
+}
+#pragma pop
+
+void ResourceSlot_Clear(ResourceSlot *slot) {
+    slot->id = -1;
+    slot->group = -1;
+    slot->palette = 0;
+    slot->count = 0;
+    slot->texObjs = 0;
+    slot->tlutObjs = 0;
+    slot->tlutNames = 0;
+}
+#pragma pop
+
+/* ---- handle pool drawing ---- */
+#include "game/types/c_region.h"
+C_REGION_BEGIN
+/*
+ * 0x8011DF98..0x8011EB1C: sprite handle pool. Drawing a handle runs its draw
+ * callback (or the default quad), frees a one-frame handle's pool slot and
+ * walks the chain of linked handles (the self-recursion is inlined four
+ * levels deep). SpriteHandle_DrawLayer draws every live handle of one type
+ * under the frame profiler.
+ */
+C_REGION_END
+#pragma cplusplus on
+extern "C" {
+void GXBegin(int type, int vtxfmt, unsigned short nverts);
+void GXClearVtxDesc(void);
+void GXSetAlphaCompare(int comp0, unsigned char ref0, int op, int comp1, unsigned char ref1);
+void GXSetBlendMode(int type, int src, int dst, int op);
+void GXSetChanCtrl(int chan, unsigned char enable, int amb, int mat, unsigned int mask, int diff, int attn);
+void GXSetCullMode(int mode);
+void GXSetNumChans(unsigned char n);
+void GXSetNumTevStages(unsigned char n);
+void GXSetNumTexGens(unsigned char n);
+void GXSetProjectionv(const float *p);
+void GXSetScissor(unsigned int left, unsigned int top, unsigned int wd, unsigned int ht);
+void GXSetTevAlphaIn(int stage, int a, int b, int c, int d);
+void GXSetTevAlphaOp(int stage, int op, int bias, int scale, unsigned char clamp, int reg);
+void GXSetTevColorIn(int stage, int a, int b, int c, int d);
+void GXSetTevColorOp(int stage, int op, int bias, int scale, unsigned char clamp, int reg);
+void GXSetTevOp(int stage, int mode);
+void GXSetTevOrder(int stage, int coord, int map, int color);
+void GXSetTexCoordGen2(int dst, int func, int src, unsigned int mtx, unsigned char normalize, unsigned int ptmtx);
+void GXSetViewport(float x, float y, float w, float h, float nearz, float farz);
+void GXSetVtxAttrFmt(int vtxfmt, int attr, int cnt, int type, unsigned char frac);
+void GXSetVtxDesc(int attr, int type);
+void GXSetZCompLoc(unsigned char before);
+void GXSetZMode(unsigned char compare, int func, unsigned char update);
+}
+
+
+/* GXVert.h's write-gather inlines, spelled out here: the dolphin headers
+ * would clash with the game's GXTexObj / GXTlutObj views used above. */
+typedef union {
+    unsigned char u8;
+    unsigned short u16;
+    unsigned int u32;
+    float f32;
+} SHWGPipe;
+volatile SHWGPipe GXWGFifo : 0xCC008000;
+static inline void GXPosition2f32(float x, float y) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; }
+static inline void GXPosition3f32(float x, float y, float z) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z; }
+static inline void GXTexCoord2f32(float s, float t) { GXWGFifo.f32 = s; GXWGFifo.f32 = t; }
+static inline void GXColor1u32(unsigned int c) { GXWGFifo.u32 = c; }
+
+extern "C" {
+extern const float lbl_806D6D98;
+extern const float lbl_806D6D9C;
+extern float g_spriteProfileTimes[];
+}
+
+/* This part keeps its own view of the pool entries (types/SpriteHandle.h
+ * spells several fields differently). */
+#include "game/types/SpriteHandle.h"
+extern "C" SpriteHandle g_SpriteHandlePool[];
+#define SpriteHandle SpriteHandlePoolView
+#define POOL_ENTRY(i) (&((SpriteHandlePoolView *)g_SpriteHandlePool)[i])
+typedef struct SpriteHandle {
+    signed char active;
+    char pad1[3];
+    int type;
+    int next;
+    unsigned char keep;
+    unsigned char released;
+    char padE[0x14 - 0xE];
+    void *texObj;
+    void *tlut;
+    char pad1C[0x24 - 0x1C];
+    signed char tevMode;
+    unsigned char posMode;
+    char pad26[0x30 - 0x26];
+    float z;
+    char pad34[0x48 - 0x34];
+    signed char uvFlip;
+    char pad49[0x64 - 0x49];
+    unsigned int color[4];
+    char pad74[4];
+    int blendType;
+    int blendSrc;
+    int blendDst;
+    int blendOp;
+    float corner[4][2];
+    float uv[2][2];
+    unsigned char hasTex2;
+    char padB9[0xC0 - 0xB9];
+    void *texObj2;
+    void *tlut2;
+    float uv2[2][2];
+    unsigned char hasCallback;
+    unsigned char callbackOn;
+    char padDA[2];
+    void (*callback)(void *arg);
+    void *callbackArg;
+} SpriteHandle;
+
+extern "C" {
+extern int g_spriteHandleTypeCounts[];
+}
+
+#include "game/types/SpriteNode.h"
+
+#include "game/types/size_t.h"
 #include "game/types/SpriteNode.h"
 void *operator new(size_t size);
 void *operator new[](size_t size);
@@ -82,22 +422,288 @@ struct SpriteList {
     }
 };
 
+extern "C" SpriteList *g_spriteList;
+
+#include "game/types/ScopedTimer.h"
+
+#define SH_LIST_PART 0
+#include "src/game/SpriteHandle_lists.inc"
+#undef SH_LIST_PART
+
+struct SpriteUVTable {
+    int idx[4][4][2];
+};
+
+#include "game/types/SavedGXState.h"
+
+extern "C" {
+void SpriteHandle_Begin2D(unsigned char a);
+void HSD_StateInvalidate(int state);
+extern unsigned char g_spriteCachedPosMode;
+extern unsigned char g_spriteCachedTevMode;
+extern unsigned int g_spriteCachedTexObj;
+extern unsigned int g_spriteCachedTexObj2;
+extern unsigned char g_spriteCachedUseTex2;
+extern const SpriteUVTable SpriteHandlePool_rodata_803325D0;
+extern SavedGXState SpriteHandle_bss_806573A0;
+void SpriteHandle_DrawDefault(SpriteHandle *h);
+}
+
+extern "C" void SpriteHandle_Draw(SpriteHandle *h) {
+    if (h && h->active && !h->released) {
+        if (h->hasCallback == 1 && h->callbackOn == 1) {
+            if (h->callback) {
+                h->callback(h->callbackArg);
+            } else {
+                SpriteHandle_DrawDefault(h);
+            }
+        }
+        h->released = 1;
+        if (!h->keep) {
+            h->active = 0;
+            g_spriteHandleTypeCounts[h->type]--;
+        }
+        if (h->next != -1) {
+            SpriteHandle_Draw(POOL_ENTRY(h->next));
+        }
+    }
+}
+
+#pragma use_lmw_stmw on
+extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
+    int is3D = 0;
+    int useColor = 0;
+    int useTex = 0;
+    int useTex2 = 0;
+    int modeChanged = 0;
+    int tevChanged = 0;
+    SpriteUVTable tbl = SpriteHandlePool_rodata_803325D0;
+    int i;
+    int coord;
+    int map;
+
+    if (g_spriteCachedPosMode != h->posMode) {
+        modeChanged = 1;
+    }
+    g_spriteCachedPosMode = h->posMode;
+    if (h->tevMode != (signed char)g_spriteCachedTevMode) {
+        tevChanged = 1;
+    }
+    g_spriteCachedTevMode = h->tevMode;
+    if (h->posMode == 1) {
+        is3D = 1;
+    }
+    if (h->tevMode != 1) {
+        useColor = 1;
+    }
+    if (h->tevMode != 2) {
+        useTex = 1;
+    }
+    if (h->hasTex2 != 0) {
+        useTex2 = 1;
+    }
+    if (useTex2 != (signed char)g_spriteCachedUseTex2) {
+        tevChanged = 1;
+    }
+    g_spriteCachedUseTex2 = useTex2;
+
+    if (modeChanged) {
+        GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
+        GXSetAlphaCompare(7, 0, 0, 7, 0);
+        GXSetZCompLoc(1);
+        GXSetZMode(1, 3, 1);
+        GXSetScissor(SpriteHandle_bss_806573A0.scissor[0], SpriteHandle_bss_806573A0.scissor[1], SpriteHandle_bss_806573A0.scissor[2], SpriteHandle_bss_806573A0.scissor[3]);
+        GXSetViewport(SpriteHandle_bss_806573A0.viewport[0], SpriteHandle_bss_806573A0.viewport[1], SpriteHandle_bss_806573A0.viewport[2],
+            SpriteHandle_bss_806573A0.viewport[3], SpriteHandle_bss_806573A0.viewport[4], SpriteHandle_bss_806573A0.viewport[5]);
+        GXSetProjectionv(SpriteHandle_bss_806573A0.proj);
+        GXSetCullMode(SpriteHandle_bss_806573A0.cullMode);
+        HSD_StateInvalidate(-1);
+        SpriteHandle_Begin2D(h->posMode);
+    }
+    GXSetBlendMode(h->blendType, h->blendSrc, h->blendDst, h->blendOp);
+
+    if (tevChanged) {
+        if (useTex2) {
+            GXSetNumTexGens(2);
+            GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+            GXSetTexCoordGen2(1, 1, 5, 0x3C, 0, 0x7D);
+        } else if (useTex) {
+            GXSetNumTexGens(1);
+            GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+        } else {
+            GXSetNumTexGens(0);
+        }
+    }
+    if (tevChanged) {
+        if (!useColor) {
+            GXSetNumChans(0);
+        } else {
+            GXSetNumChans(1);
+        }
+    }
+    if (tevChanged) {
+        if (useTex2) {
+            GXSetNumTevStages(2);
+        } else {
+            GXSetNumTevStages(1);
+        }
+        if (!useTex) {
+            coord = 0xFF;
+            map = 0xFF;
+        } else {
+            coord = 0;
+            map = 0;
+        }
+        GXSetTevOrder(0, coord, map, useColor ? 4 : 0xFF);
+        if (useTex2) {
+            GXSetTevOrder(1, 1, 1, 0xFF);
+        }
+        switch (h->tevMode) {
+        case 1:
+            GXSetTevOp(0, 3);
+            break;
+        case 2:
+            GXSetTevOp(0, 4);
+            break;
+        case 3:
+            GXSetTevColorIn(0, 8, 9, 0xB, 0xA);
+            GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+            break;
+        case 4:
+            GXSetTevColorIn(0, 8, 0xF, 0xF, 0xA);
+            GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+            break;
+        default:
+            GXSetTevOp(0, 0);
+            break;
+        }
+        if (useTex2) {
+            GXSetTevColorIn(1, 0, 0xF, 0xF, 0xF);
+            GXSetTevColorOp(1, 0, 0, 0, 1, 0);
+            GXSetTevAlphaIn(1, 7, 4, 0, 7);
+            GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
+        }
+    }
+
+    if (tevChanged || modeChanged) {
+        GXClearVtxDesc();
+        GXSetVtxDesc(9, 1);
+        if (!is3D) {
+            GXSetVtxAttrFmt(0, 9, 0, 4, 0);
+        } else {
+            GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+        }
+        if (useColor) {
+            GXSetVtxDesc(0xB, 1);
+            GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+        }
+    }
+    if (useTex) {
+        if (h->texObj != (void *)g_spriteCachedTexObj) {
+            if (h->tlut != 0) {
+                GXLoadTlut((GXTlutObj *)h->tlut, 0);
+            }
+            GXLoadTexObj((GXTexObj *)h->texObj, 0);
+            g_spriteCachedTexObj = (unsigned int)h->texObj;
+        }
+        if (tevChanged || modeChanged) {
+            GXSetVtxDesc(0xD, 1);
+            GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+        }
+    }
+    if (useTex2) {
+        if (h->tlut2 != 0) {
+            GXLoadTlut((GXTlutObj *)h->tlut2, 1);
+        }
+        GXLoadTexObj((GXTexObj *)h->texObj2, 1);
+        g_spriteCachedTexObj2 = (unsigned int)h->texObj2;
+        GXSetVtxDesc(0xE, 1);
+        GXSetVtxAttrFmt(0, 0xE, 1, 4, 0);
+    }
+
+    GXBegin(0x80, 0, 4);
+    for (i = 0; i < 4; i++) {
+        if (!is3D) {
+            GXPosition2f32(h->corner[i][0], h->corner[i][1]);
+        } else {
+            GXPosition3f32(h->corner[i][0], h->corner[i][1], h->z);
+        }
+        if (useColor) {
+            GXColor1u32(h->color[i]);
+        }
+        if (useTex) {
+            GXTexCoord2f32(h->uv[tbl.idx[h->uvFlip][i][0]][0], h->uv[tbl.idx[h->uvFlip][i][1]][1]);
+        }
+        if (useTex2) {
+            GXTexCoord2f32(h->uv2[tbl.idx[h->uvFlip][i][0]][0], h->uv2[tbl.idx[h->uvFlip][i][1]][1]);
+        }
+    }
+}
+
+extern "C" void SpriteHandle_DrawLayer(int type) {
+    AccumTimer accum(1);
+    ScopedTimer timer(13);
+    SpriteNode *node;
+    SpriteNode *next;
+    SpriteHandle *h;
+
+    for (node = g_spriteList->head; node; node = next) {
+        next = node->next;
+        h = POOL_ENTRY(node->index);
+        if (type == h->type) {
+            SpriteHandle_Draw(h);
+        }
+    }
+}
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+#undef SpriteHandle
+#undef POOL_ENTRY
+
+/* ---- handle API ---- */
+#pragma cplusplus on
+/*
+ * 0x8011EB1C..0x801223E8: sprite handles (creation, per-handle setters,
+ * resource preload and pool GC) and the ResCtrl resource list.
+ */
+#include "game/types/size_t.h"
+
+struct TexObjData {
+    unsigned int words[8];
+};
+
+struct TlutObjData {
+    unsigned int words[3];
+};
+
+typedef ResourceSlot ResEntry;
+
+#include "game/types/TEXHeader.h"
+
+#include "game/types/TEXDescriptor.h"
+
+#include "game/types/SavedGXState.h"
+extern "C" void MemoryManager_TimedFree(void *p);
+
+#include "game/types/Vec3.h"
+
+#include "game/types/LNode.h"
+
+#include "game/types/LList.h"
+
+
 
 #include "game/types/ResCtrl.h"
 
-
 #include "game/types/SpriteHandle.h"
 
-
 extern "C" {
-void GXSetAlphaCompare(int, int, int, int, int);
-void GXSetChanCtrl(int, int, int, int, int, int, int);
 void GXSetCullMode(int);
 void GXSetProjectionv(const float *p);
 void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
 void GXSetViewport(float, float, float, float, float, float);
-void GXSetZCompLoc(int);
-void GXSetZMode(int, int, int);
 void HSD_StateInvalidate(int);
 void SpriteHandle_DrawLayer(int type);
 extern unsigned char g_spriteCachedPosMode;
@@ -114,10 +720,6 @@ void GXSetProjection(float (*)[4], int);
 extern float g_glyphClipMaxX;
 extern float g_glyphClipMaxY;
 extern const float g_glyphClipMinXY;
-extern unsigned char g_spriteCachedTevMode;
-extern unsigned int g_spriteCachedTexObj;
-extern unsigned int g_spriteCachedTexObj2;
-extern unsigned char g_spriteCachedUseTex2;
 extern const float lbl_806D6D8C;
 extern const float lbl_806D6DAC;
 extern const float lbl_806D6DB0;
@@ -145,17 +747,11 @@ extern SpriteList *g_spriteList;
 extern const float lbl_806D6D98;
 extern const float lbl_806D6D9C;
 extern float g_spriteProfileTimes[];
-extern void __dt__11ScopedTimerFv();
 void MemoryManager_Free(void *p);
-void TEXReleasePalette(void **pal);
 extern int g_spriteResRefCounts[600];
-void ResEntry_Release(ResEntry *e);
-unsigned char ResourceSlot_Load(ResEntry *e, int id);
 extern void Alloc();
-extern void AllocArray();
 void MemoryManager_TimedFree(void *p);
 void DisplayBuffers_Reset(void);
-extern unsigned char g_nextTlutName;
 float LUT_Cosine(float);
 float LUT_Sine(float);
 signed char ResourceTable_GetFlagsByte(int id);
@@ -167,7 +763,6 @@ void DoublyLinkedList_Init(void *);
 extern unsigned int SpriteHandle_bss_80657234[];
 void __construct_array(void *, void *, void *, unsigned long, unsigned long);
 void *__register_global_object(void *, void *, void *);
-extern unsigned int ResourceSlot_Clear[];
 extern unsigned int SpriteHandle_bss_80657228[];
 /* .bss 0x80657228..0x80677C38 is owned by this unit (definition order). */
 unsigned int SpriteHandle_bss_80657228[3];
@@ -208,35 +803,12 @@ LList *LList_Delete(LList *l, short flag);
 LListImp *LList_Init(LListImp *l);
 void LListImp_Reset(LListImp *l);
 void __sinit_SpriteHandle_cpp(void);
-ProfTimer *dtor_80122068(ProfTimer *t, short flag);
 
-#pragma section R ".extab_user"
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; unsigned int f13; unsigned int f14; unsigned int f15; unsigned int f16; unsigned int f17; unsigned int f18; unsigned int f19; unsigned int f20; unsigned int f21; unsigned int f22; void *f23; unsigned int f24; void *f25; } extab_SpriteHandle_CreateEx = { 0x488A0000, 0x00000048, 0x001C0060, 0x00000138, 0x00150060, 0x00000210, 0x00000058, 0x0000021C, 0x00150060, 0x0000030C, 0x00000058, 0x00000318, 0x00150060, 0x000003E8, 0x00190058, 0x00000458, 0x00150060, 0x00000528, 0x01600058, 0x00000CCC, 0x00150060, 0x00000000, 0x02000010, (void *)&__dt__11ScopedTimerFv, 0x82000018, (void *)&dtor_80122068 };
-
-#pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_SpriteHandle_CreateEx = {
-    (void *)&SpriteHandle_CreateEx, 0x00000DB4, (void *)&extab_SpriteHandle_CreateEx
-};
 
 }
 
 #include "game/types/ScopedTimer.h"
 
-class AccumTimer {
-public:
-    inline AccumTimer(int slot) {
-        m_slot = slot;
-        m_startTick = OSGetTick();
-    }
-    inline ~AccumTimer() {
-        g_spriteProfileTimes[m_slot] += (float)(((OSGetTick() - m_startTick) * 8) /
-            ((*(unsigned int *)0x800000F8 / 4) / 125000)) / lbl_806D6D9C;
-    }
-
-private:
-    volatile int m_slot;
-    unsigned int m_startTick;
-};
 
 inline void SpriteList_Release(SpriteList *l, SpriteNode *n) {
     if (n->prev != 0) {
@@ -302,12 +874,7 @@ static inline SpriteHandle *GetHandle(int h) {
     return &g_SpriteHandlePool[(h - 1) % 500];
 }
 
-
 #pragma auto_inline off
-#define SH_LIST_PART 0
-#include "src/game/SpriteHandle_lists.inc"
-#undef SH_LIST_PART
-
 extern "C" void SpriteHandle_DrawAllLayers(void) {
     int i;
     SpriteHandle_Begin2D(g_spriteCachedPosMode);
@@ -447,7 +1014,7 @@ static inline ResEntry *FindResEntry(int id) {
     int key = ResourceTable_GetGroupKey(id);
     int i;
     for (i = 0; i < 600; i++) {
-        if (key == g_spriteResSlots[i].prev) {
+        if (key == g_spriteResSlots[i].group) {
             return &g_spriteResSlots[i];
         }
     }
@@ -474,13 +1041,13 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
             s->resId = id;
             slot = ResourceTable_GetSlotIndex(id);
             d = TEXGetPaletteEntry(e->palette, slot);
-            s->texObj = &e->data0[slot];
+            s->texObj = &e->texObjs[slot];
             if (d->clut != 0) {
-                s->tlut = &e->data1[slot];
+                s->tlut = &e->tlutObjs[slot];
             } else {
                 s->tlut = 0;
             }
-            s->texFmt = e->data2[slot];
+            s->texFmt = e->tlutNames[slot];
             ResourceTable_GetSizeXY(id, &s->texW, &s->texH);
             unsigned int texSlot = ResourceTable_GetSlotIndex(id);
             d = TEXGetPaletteEntry(e->palette, texSlot);
@@ -522,9 +1089,9 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
                     s->resId2 = id;
                     unsigned int slot2 = ResourceTable_GetSlotIndex(id);
                     d = TEXGetPaletteEntry(e2->palette, slot2);
-                    s->texObj2 = &e2->data0[slot2];
+                    s->texObj2 = &e2->texObjs[slot2];
                     if (d->clut != 0) {
-                        s->tlut2 = &e2->data1[slot2];
+                        s->tlut2 = &e2->tlutObjs[slot2];
                     } else {
                         s->tlut2 = 0;
                     }
@@ -722,13 +1289,6 @@ static inline int MakeHandleId(int type, int idx) {
     return type * 500 + idx + 1;
 }
 
-/* exceptions off: the extab entry above (actions for the two timers) stays
- * manual. With exceptions on this compiles to the same code, but the action
- * then names the weak ~AccumTimer, and SpriteHandlePool.c's weak copy (linked
- * first) wins over this unit's; the target keeps this unit's dtor_80122068
- * (rank 0 in extab, so a non-inline definition the original compiler still
- * inlined here; GC/2.5-3.0a5 all call it instead, 12-02). */
-#pragma exceptions off
 #pragma use_lmw_stmw on
 extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     AccumTimer total(0);
@@ -773,13 +1333,13 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     h->resId = resId;
     int slot = ResourceTable_GetSlotIndex(baseId);
     TEXDescriptor *d = TEXGetPaletteEntry(e->palette, slot);
-    h->texObj = &e->data0[slot];
+    h->texObj = &e->texObjs[slot];
     if (d->clut != 0) {
-        h->tlut = &e->data1[slot];
+        h->tlut = &e->tlutObjs[slot];
     } else {
         h->tlut = 0;
     }
-    h->texFmt = e->data2[slot];
+    h->texFmt = e->tlutNames[slot];
     h->tevMode = a->mode;
     h->posMode = a->textMode != 0;
     h->posMode_026 = a->flag;
@@ -867,9 +1427,9 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
                 h->resId2 = resId;
                 int slot2 = ResourceTable_GetSlotIndex(resId);
                 TEXDescriptor *d2 = TEXGetPaletteEntry(e2->palette, slot2);
-                h->texObj2 = &e2->data0[slot2];
+                h->texObj2 = &e2->texObjs[slot2];
                 if (d2->clut != 0) {
-                    h->tlut2 = &e2->data1[slot2];
+                    h->tlut2 = &e2->tlutObjs[slot2];
                 } else {
                     h->tlut2 = 0;
                 }
@@ -945,7 +1505,6 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     h->dirty = 0;
     return MakeHandleId(b, index);
 }
-#pragma exceptions reset
 #pragma use_lmw_stmw reset
 
 extern "C" void SpriteHandle_GetResourceSize(int id, float *x, float *y) {
@@ -965,16 +1524,16 @@ extern "C" void ResEntry_ReleaseAll(void) {
         if (e->palette != 0 && e->id < 0x2B00) {
             TEXReleasePalette(&e->palette);
         }
-        MemoryManager_Free(e->data0);
-        MemoryManager_Free(e->data1);
-        MemoryManager_Free(e->data2);
+        MemoryManager_Free(e->texObjs);
+        MemoryManager_Free(e->tlutObjs);
+        MemoryManager_Free(e->tlutNames);
         e->id = 0;
-        e->prev = -1;
+        e->group = -1;
         e->palette = 0;
-        e->fC = 0;
-        e->data0 = 0;
-        e->data1 = 0;
-        e->data2 = 0;
+        e->count = 0;
+        e->texObjs = 0;
+        e->tlutObjs = 0;
+        e->tlutNames = 0;
         g_spriteResRefCounts[i] = 0;
     }
 }
@@ -982,24 +1541,12 @@ extern "C" void ResEntry_ReleaseAll(void) {
 /*
  * ReleaseResource is a self-recursive inline: MWCC expands it into itself three
  * levels deep and only calls itself at the fourth. Stub_NoOp_80121c34 (an
- * identity) and ResEntry_Release (the slot release, strong copy in ResourceSlot.c)
- * are inlines that hit the depth limit in the inner levels, so their weak
- * out-of-line copies are emitted here and folded by the linker.
+ * identity) and ResEntry_Release (the slot release, defined above) hit the
+ * depth limit in the inner levels and are called there.
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
  * functions that -inline auto expands into themselves.
  */
 #pragma use_lmw_stmw on
-extern "C" inline int Stub_NoOp_80121c34(int x) { return x; }
-extern "C" inline void ResEntry_Release(ResEntry *r) {
-    if (r->palette != 0 && Stub_NoOp_80121c34(r->id) < 0x2B00) {
-        TEXReleasePalette(&r->palette);
-    }
-    MemoryManager_Free(r->data0);
-    MemoryManager_Free(r->data1);
-    MemoryManager_Free(r->data2);
-    r->id = 0; r->prev = -1; r->palette = 0; r->fC = 0;
-    r->data0 = 0; r->data1 = 0; r->data2 = 0;
-}
 extern "C" int ReleaseResource(int id) {
     int a = Stub_NoOp_80121c34(id);
     int n = ResourceTable_GetChainNextId(a);
@@ -1009,7 +1556,7 @@ extern "C" int ReleaseResource(int id) {
     int key = ResourceTable_GetGroupKey(Stub_NoOp_80121c34(a));
     ResEntry *e = g_spriteResSlots;
     for (int i = 0; i < 600; e++, i++) {
-        if (key == e->prev) {
+        if (key == e->group) {
             g_spriteResRefCounts[i]--;
             if (g_spriteResRefCounts[i] == 0) {
                 ResEntry_Release(&g_spriteResSlots[i]);
@@ -1032,13 +1579,13 @@ extern "C" unsigned char PreloadResource(int id) {
     int key = ResourceTable_GetGroupKey(a);
     int i;
     for (i = 0; i < 600; i++) {
-        if (key == g_spriteResSlots[i].prev) {
+        if (key == g_spriteResSlots[i].group) {
             g_spriteResRefCounts[i]++;
             return 1;
         }
     }
     for (i = 0; i < 600; i++) {
-        if (g_spriteResSlots[i].prev == -1) {
+        if (g_spriteResSlots[i].group == -1) {
             unsigned char ok = ResourceSlot_Load(&g_spriteResSlots[i], id);
             if (ok == 1) {
                 g_spriteResRefCounts[i]++;
@@ -1161,7 +1708,6 @@ extern "C" void SpriteHandle_UpdateClipFlags(SpriteHandle *s) {
     }
 }
 
-
 static inline void SortPair(float &a, float &b) {
     if (a > b) {
         float t = a;
@@ -1279,3 +1825,8 @@ extern "C" LList *LListImp_Delete(LList *l, short flag) {
 #undef SH_LIST_PART
 
 __declspec(section ".ctors") static void *const __sinit_SpriteHandle_cpp_ref = (void *)__sinit_SpriteHandle_cpp;
+#pragma cplusplus reset
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+

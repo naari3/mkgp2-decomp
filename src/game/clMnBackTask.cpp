@@ -1,7 +1,8 @@
 /*
- * Countdown banner, gauge and character-class model tasks @ 0x80200240..0x80202148.
+ * Countdown banner, gauge and character-class model tasks @ 0x80200240..0x80202180.
  */
 
+#define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
 

@@ -1,5 +1,5 @@
 /*
- * Mini-game setup (.text 0x80122E80..0x8012347C): the per-course tables and
+ * Mini-game setup (.text 0x80122BB0..0x8012347C): the per-course tables and
  * their lookups, the mini-game base class clCGame, the factory
  * MiniGame_CreateByCourseid and the timer lookup. One translation unit: its
  * static initializer (__sinit_MiniGame_c, the last function) fills the last entry of
@@ -407,3 +407,127 @@ struct CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
  * from the stmw and the prologue comes out in another order
  * (docs/regalloc_patterns.md section 121). */
 #pragma use_lmw_stmw on
+
+/* The challenge helpers at the start of the file's .text (0x80122BB0..0x80122E80),
+ * written last because of -inline deferred: the result handlers, the scene
+ * transition and the brake-hold timer every mini-game uses. The timer's
+ * literals (.sdata2 0x806D6E40..0x806D6E4C) follow the four end markers
+ * above, which puts the timer in this file. */
+/* They were written in C, like the rest of the challenge code. */
+#pragma cplusplus off
+#include "game/types/PlayerData.h"
+#include "game/types/RoundResult.h"
+#include "game/singleton.h"
+
+extern int g_characterId;
+extern PlayerData g_playerData;
+extern void *g_rankLog[2];
+
+extern void SoundMgr_PlaySE(int);
+extern void WeatherSystem_OnFinish(int);
+extern void ClSound_StopGroup(int);
+extern unsigned char RoundCupIsCompleted(void *, int, int, int);
+extern void PlayerData_RecordCupClear(void *, int, int, int);
+extern void PlayStats_OnMissionResult_Stub(void);
+extern void Empty_NokoNokoHook(int, int, int);
+extern void SetSyncTarget(int);
+
+int NokoNokoChallenge_TransitionToResult(void) {
+    SetSyncTarget(0x34);
+    return 0xD;
+}
+
+/* Cup number -> index within its group (cups 9+ are the second group). */
+static inline int CupIndexOf(int cup) {
+    if (cup >= 9) {
+        cup -= 9;
+    } else {
+        cup -= 1;
+    }
+    return cup;
+}
+/* The same index, taken from where the cup is stored. The pointer comes in
+ * untyped: the conversion keeps this read apart from the caller's own reads
+ * of the cup (the target loads g_cupId again right after the test) and the
+ * index is computed in a second register, both arms kept. */
+static inline int CupIndexAt(const void *cup) {
+    int idx = *(const int *)cup;
+    if (idx >= 9) {
+        idx -= 9;
+    } else {
+        idx -= 1;
+    }
+    return idx;
+}
+static inline void CheckCard(int round, int cc, int cup) {
+    if (cup >= 0 && round >= 0 && cc >= 0) {
+        IsCardValid();
+    }
+}
+int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
+    void *hook = SINGLETON_INSTANCE(g_rankLog[0]);
+    int result = 0;
+    int afterFinal = g_roundIndex > 3;
+    if (goal) {
+        if (CupIndexAt(&g_cupId) >= 0) {
+            if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, afterFinal) == 1) {
+                result = 1;
+            }
+            PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 1);
+        }
+        PlayStats_OnMissionResult_Stub();
+        CheckCard(g_roundIndex > 3, g_ccClass, CupIndexOf(g_cupId));
+        if (hook != 0) {
+            Empty_NokoNokoHook((int)hook, 0, text);
+        }
+    } else {
+        PlayerData_RecordCupClear(&g_playerData, g_cupId, afterFinal, 0);
+        if (hook != 0) {
+            Empty_NokoNokoHook((int)hook, -1, text);
+        }
+    }
+    RoundResult_GetInstance()->challengeGoal = goal;
+    return result;
+}
+
+/* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
+const int NokoNokoChallenge_SaveResult_rodata_80355840[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
+
+void NokoNokoChallenge_SaveResult(void *param_1, int param_2, unsigned int param_3) {
+    int characterId = g_characterId;
+    if (IsCardValid() == 1) {
+        param_3 = ((unsigned int)(-param_2 & ~param_2)) >> 31;
+    }
+    if ((param_3 & 0xff) == 1) {
+        WeatherSystem_OnFinish(1);
+        if (g_cupId == 0xe) {
+            ClSound_StopGroup(g_characterId + 9);
+        }
+        SoundMgr_PlaySE(NokoNokoChallenge_SaveResult_rodata_80355840[characterId][0]);
+    } else {
+        WeatherSystem_OnFinish(0);
+        if (g_cupId == 0xe) {
+            ClSound_StopGroup(g_characterId + 9);
+        }
+        SoundMgr_PlaySE(NokoNokoChallenge_SaveResult_rodata_80355840[characterId][1]);
+    }
+}
+
+typedef struct BrakeHoldState {
+    char pad00[0x4];
+    float holdTime; /* 0x04 */
+} BrakeHoldState;
+
+unsigned char NokoNokoChallenge_HandleBrakeInput(BrakeHoldState *self, unsigned char brake) {
+    if (!brake || g_ccClass == 2) {
+        self->holdTime = 0.0f;
+        return 0;
+    }
+    self->holdTime += 0.016666668f;
+    if (self->holdTime >= 4.0f) {
+        self->holdTime = 4.0f;
+        return 1;
+    }
+    return 0;
+}
+#pragma cplusplus reset
