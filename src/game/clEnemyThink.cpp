@@ -72,7 +72,7 @@ public:
     int timer52, timer1B, timer23, timer1D, timer1C;   /* 0xAC */
     int timer1A, timer22, timer55, timer75, speedTimer; /* 0xC0 */
     int timer26, timer99, timer9A, timer8C, timer9B, timer9D; /* 0xD4 */
-    int restoreCookie;                    /* 0xEC: fn_801DD1B0 result */
+    int restoreCookie;                    /* 0xEC: EnemyParam_RollRandRange result */
     int ff0;
 };
 
@@ -171,7 +171,7 @@ extern "C" {
 extern void PhysicsState_SetMatrixYaw(void *phys, float v);
 extern void PhysicsState_SetYaw(void *phys, float v);
 extern void PhysicsState_SetPosition(void *phys, float *pos);
-extern int fn_801DD1B0(void *self);
+extern int EnemyParam_RollRandRange(void *self);
 extern void PhysicsState_SetAvoidance(void *phys, int v);
 extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
 extern float PhysicsState_GetMatrixYaw(void *phys);
@@ -710,7 +710,7 @@ void AI_SetItemRestore(clEnemyThink *self, int enable) {
     self->restoreItem = enable;
     if (enable != 0) {
         self->restoreTimer = 120;
-        self->restoreCookie = fn_801DD1B0(self);
+        self->restoreCookie = EnemyParam_RollRandRange(self);
     }
 }
 

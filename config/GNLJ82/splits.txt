@@ -4012,22 +4012,14 @@ game/clFlowFigure.cpp:
 	.data       start:0x8049BBE8 end:0x8049BC1C
 	.sdata      start:0x806CFED8 end:0x806CFEE8
 
-game/LampTester_Draw.c:
-	extab       start:0x8001566C end:0x80015674
-	extabindex  start:0x80028244 end:0x80028250
-	.text       start:0x801DAA84 end:0x801DAAA4
-
-game/LampTester_Update.cpp:
-	extab       start:0x80015674 end:0x8001568C
-	extabindex  start:0x80028250 end:0x8002825C
-	.text       start:0x801DAAA4 end:0x801DAB18
+game/LampTester.c:
+	extab       start:0x8001566C end:0x8001568C
+	extabindex  start:0x80028244 end:0x8002825C
+	.text       start:0x801DAA84 end:0x801DAB20
 	.sdata2     start:0x806DA250 end:0x806DA260
 
 game/autodata/sdata2_806DA260.c:
 	.sdata2     start:0x806DA260 end:0x806DA290
-
-game/LampTester_Select.c:
-	.text       start:0x801DAB18 end:0x801DAB20
 
 game/clAdjustment.cpp:
 	extab       start:0x8001568C end:0x8001569C
@@ -4068,17 +4060,9 @@ game/DisplayContext.c:
 	.rodata     start:0x8039FD18 end:0x8039FD8C
 
 game/EnemyItemTable.c:
-	.text       start:0x801DB800 end:0x801DB8BC
-
-game/EnemyItemTable_Release.c:
-	extab       start:0x800156EC end:0x800156F4
-	extabindex  start:0x800282D4 end:0x800282E0
-	.text       start:0x801DB8BC end:0x801DB8F0
-
-game/EnemyItemTable_Get.c:
-	extab       start:0x800156F4 end:0x800156FC
-	extabindex  start:0x800282E0 end:0x800282EC
-	.text       start:0x801DB8F0 end:0x801DB928
+	extab       start:0x800156EC end:0x800156FC
+	extabindex  start:0x800282D4 end:0x800282EC
+	.text       start:0x801DB800 end:0x801DB928
 
 game/EnemyItemTable_ReleaseAux.c:
 	extab       start:0x800156FC end:0x80015704
@@ -4117,15 +4101,9 @@ game/PathFollower_EnsureAuxAlloc.c:
 	.text       start:0x801DC664 end:0x801DC69C
 
 game/AIItemSlot.c:
-	.text       start:0x801DC69C end:0x801DC740
-
-game/AIItemSlot_SetPosition.c:
 	extab       start:0x80015930 end:0x80015938
 	extabindex  start:0x800283B8 end:0x800283C4
-	.text       start:0x801DC740 end:0x801DC774
-
-game/AIItemSlot_ResetAll.c:
-	.text       start:0x801DC774 end:0x801DC888
+	.text       start:0x801DC69C end:0x801DC888
 
 game/AI_GetHitCooldown.c:
 	extab       start:0x80015938 end:0x80015940
@@ -4133,12 +4111,9 @@ game/AI_GetHitCooldown.c:
 	.text       start:0x801DC888 end:0x801DC9AC
 
 game/PathRule.c:
-	.text       start:0x801DC9AC end:0x801DC9FC
-
-game/PathRule_FindNext.c:
 	extab       start:0x80015940 end:0x80015948
 	extabindex  start:0x800283D0 end:0x800283DC
-	.text       start:0x801DC9FC end:0x801DCB18
+	.text       start:0x801DC9AC end:0x801DCB18
 
 game/PathVariant_Select.c:
 	extab       start:0x80015948 end:0x80015950
@@ -4389,30 +4364,20 @@ game/CollisionFile_Load.cpp:
 	extabindex  start:0x800290F0 end:0x800290FC
 	.text       start:0x801F9954 end:0x801F9AAC
 
-game/ModelBank_Destroy.cpp:
-	extab       start:0x800176F8 end:0x80017700
-	extabindex  start:0x800290FC end:0x80029108
-	.text       start:0x801F9AAC end:0x801F9B64
-
-game/ModelBank_GetInstance.cpp:
-	extab       start:0x80017700 end:0x80017738
-	extabindex  start:0x80029108 end:0x80029114
-	.text       start:0x801F9B64 end:0x801F9CA8
+game/ModelBank.cpp:
+	extab       start:0x800176F8 end:0x80017738
+	extabindex  start:0x800290FC end:0x80029114
+	.text       start:0x801F9AAC end:0x801F9CA8
 	.rodata     start:0x803BF440 end:0x803BFB30
 
-game/ItemModelSet_Destroy.cpp:
-	extab       start:0x80017738 end:0x80017740
-	extabindex  start:0x80029114 end:0x80029120
-	.text       start:0x801F9CA8 end:0x801F9DA4
+game/ItemModelSet.cpp:
+	extab       start:0x80017738 end:0x80017790
+	extabindex  start:0x80029114 end:0x8002912C
+	.text       start:0x801F9CA8 end:0x801F9F04
 	.rodata     start:0x803BFB30 end:0x803BFB90
 
 game/autodata/rodata_803BFB90.c:
 	.rodata     start:0x803BFB90 end:0x803BFC24
-
-game/ItemModelSet_GetInstance.cpp:
-	extab       start:0x80017740 end:0x80017790
-	extabindex  start:0x80029120 end:0x8002912C
-	.text       start:0x801F9DA4 end:0x801F9F04
 
 game/clMnCardT0.cpp:
 	extab       start:0x80017790 end:0x80017914
@@ -5149,31 +5114,20 @@ game/KartVariantBindings.cpp:
 	.text       start:0x8023D1B4 end:0x8023D2B4
 	.data       start:0x804EE5D8 end:0x804EE618
 
-game/ItemAliasSprite_Render.c:
-	.text       start:0x8023D2B4 end:0x8023D2B8
-
-game/ItemAliasSpriteDraw.cpp:
-	extab       start:0x8001CB3C end:0x8001CB44
-	extabindex  start:0x8002AE00 end:0x8002AE0C
-	.text       start:0x8023D2B8 end:0x8023D458
-
-game/ItemAliasSprite.cpp:
-	extab       start:0x8001CB44 end:0x8001CB6C
-	extabindex  start:0x8002AE0C end:0x8002AE30
-	.text       start:0x8023D458 end:0x8023D6D4
+game/ItemAliasSprite.c:
+	extab       start:0x8001CB3C end:0x8001CB6C
+	extabindex  start:0x8002AE00 end:0x8002AE30
+	.text       start:0x8023D2B4 end:0x8023D6D4
 
 game/GetCourseSectionType.c:
 	extab       start:0x8001CB6C end:0x8001CB74
 	extabindex  start:0x8002AE30 end:0x8002AE3C
 	.text       start:0x8023D6D4 end:0x8023D710
 
-game/ItemUnlockGridResolve.c:
+game/ItemUnlockGrid.c:
 	extab       start:0x8001CB74 end:0x8001CB7C
 	extabindex  start:0x8002AE3C end:0x8002AE48
-	.text       start:0x8023D710 end:0x8023D7A8
-
-game/ItemUnlockGrid.c:
-	.text       start:0x8023D7A8 end:0x8023D8F8
+	.text       start:0x8023D710 end:0x8023D8F8
 
 game/ItemRes_GetDatPathByKey.c:
 	extab       start:0x8001CB7C end:0x8001CB84
@@ -5190,15 +5144,10 @@ game/ItemAliasLocalizedVariant.c:
 	extabindex  start:0x8002AE60 end:0x8002AE6C
 	.text       start:0x8023D938 end:0x8023D9F0
 
-game/ItemLocalizedAsset.c:
-	extab       start:0x8001CB94 end:0x8001CB9C
-	extabindex  start:0x8002AE6C end:0x8002AE78
-	.text       start:0x8023D9F0 end:0x8023DAA8
-
-game/ItemLocalizedName.c:
-	extab       start:0x8001CB9C end:0x8001CBA4
-	extabindex  start:0x8002AE78 end:0x8002AE84
-	.text       start:0x8023DAA8 end:0x8023DB24
+game/ItemLocalized.c:
+	extab       start:0x8001CB94 end:0x8001CBA4
+	extabindex  start:0x8002AE6C end:0x8002AE84
+	.text       start:0x8023D9F0 end:0x8023DB24
 
 game/Item_GetDescriptor.c:
 	extab       start:0x8001CBA4 end:0x8001CBB4
@@ -6613,10 +6562,7 @@ sysdolphin/baselib/cobj_constants.c:
 	.sdata2     start:0x806DCC08 end:0x806DCC58
 
 sysdolphin/baselib/lobj.c:
-	.text       start:0x802C4010 end:0x802C40A4
-
-sysdolphin/baselib/lobj_nm1.c:
-	.text       start:0x802C40A4 end:0x802C6430
+	.text       start:0x802C4010 end:0x802C6430
 	.rodata     start:0x803F2BB8 end:0x803F2BD0
 	.data       start:0x804FC368 end:0x804FC4C8
 	.bss        start:0x806CD080 end:0x806CD0A4
@@ -6794,25 +6740,10 @@ sysdolphin/baselib/texp_compile.c:
 	.text       start:0x802E1488 end:0x802E17DC
 
 sysdolphin/baselib/texpdag.c:
-	.text       start:0x802E17DC end:0x802E1BC4
-	.sbss2      start:0x806DCF88 end:0x806DCF90
-
-sysdolphin/baselib/texpdag_nm1.c:
-	.text       start:0x802E1BC4 end:0x802E34EC
+	.text       start:0x802E17DC end:0x802E51F4
 	.data       start:0x804FDCF0 end:0x804FDDA8
 	.sdata      start:0x806D0F60 end:0x806D0F70
-
-sysdolphin/baselib/texpdag_merge_nm.c:
-	.text       start:0x802E34EC end:0x802E4CB4
-
-sysdolphin/baselib/texpdag_range.c:
-	.text       start:0x802E4CB4 end:0x802E4F68
-
-sysdolphin/baselib/texpdag_nm2.c:
-	.text       start:0x802E4F68 end:0x802E4FF8
-
-sysdolphin/baselib/texpdag_tail.c:
-	.text       start:0x802E4FF8 end:0x802E51F4
+	.sbss2      start:0x806DCF88 end:0x806DCF90
 
 sysdolphin/baselib/debug.c:
 	.text       start:0x802E51F4 end:0x802E5380
