@@ -1007,7 +1007,6 @@ config.libs = [
             Object(Matching, "game/Item_Tick_EiyoDrink.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_Tick_Magnet.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_Tick_MameDrink.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Item_Tick_Pump.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_UsaMimi.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Item_OjamaFrame.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_SuperStar.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),

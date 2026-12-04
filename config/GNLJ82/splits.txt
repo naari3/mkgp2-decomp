@@ -2090,14 +2090,9 @@ game/Item_HigeMissile.c:
 	.text       start:0x80113114 end:0x80113F30
 
 game/Item_PumpShot.c:
-	extab       start:0x8000B9AC end:0x8000B9CC
-	extabindex  start:0x80024398 end:0x800243C8
-	.text       start:0x80113F30 end:0x801152B0
-
-game/Item_Tick_Pump.c:
-	extab       start:0x8000B9CC end:0x8000B9D4
-	extabindex  start:0x800243C8 end:0x800243D4
-	.text       start:0x801152B0 end:0x80115474
+	extab       start:0x8000B9AC end:0x8000B9D4
+	extabindex  start:0x80024398 end:0x800243D4
+	.text       start:0x80113F30 end:0x80115474
 	.data       start:0x80421DC8 end:0x80421F20
 
 game/autodata/data_80421F20.c:
