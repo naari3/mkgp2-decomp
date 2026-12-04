@@ -4841,7 +4841,7 @@ extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, g_syncCupId;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
 extern unsigned char g_noCreditAtTitle, RaceContext_InitDefaults_bss_806D1259, g_autoAccelerate;
-extern unsigned char g_playConfirmed, lbl_806D12E1, lbl_806D12E2;
+extern unsigned char g_playConfirmed, g_attractKind13Seen, lbl_806D12E2;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -4914,7 +4914,7 @@ clGame::clGame() {
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
-    lbl_806D12E1 = 0;
+    g_attractKind13Seen = 0;
     g_noCreditAtTitle = noCredit;
     lbl_806D12E2 = 0;
     g_allCupsComplete[0] = 0;
@@ -4987,7 +4987,7 @@ extern unsigned char g_playConfirmed;
 extern int g_raceCounter;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
-extern volatile unsigned char SetCourseParams_bss_806D1258;
+extern volatile unsigned char g_courseRanksInitialized;
 extern void *volatile g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
@@ -5159,7 +5159,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     }
     ResetCourseKarts(cup, longRound, variant, reverse, i);
     SetCourseParams_data_806CF10C = 0;
-    if (!SetCourseParams_bss_806D1258) {
+    if (!g_courseRanksInitialized) {
         RankSlot *rank = g_rankSlots;
         volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
         float limit, zero;
@@ -5188,7 +5188,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         g_latestRaceResult.entry.score = zero;
         g_latestRaceResult.entry.time = limit;
         g_raceResultLatest = (void *)4;
-        SetCourseParams_bss_806D1258 = enabled;
+        g_courseRanksInitialized = enabled;
         ResetCourseRanks(rank, zero, enabled);
     }
     return 1;
@@ -5211,7 +5211,7 @@ static inline void SetDefaultCourseParameters(void)
 
     ResetCourseKarts(1, 0, 0, 0, i);
     SetCourseParams_data_806CF10C = 0;
-    if (!SetCourseParams_bss_806D1258) {
+    if (!g_courseRanksInitialized) {
         volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
         RankSlot *rank = g_rankSlots;
         float zero, limit;
@@ -5231,7 +5231,7 @@ static inline void SetDefaultCourseParameters(void)
         }
         ResetDefaultLap(&g_latestRaceResult.entry, 0, zero, limit);
         g_raceResultLatest = (void *)4;
-        SetCourseParams_bss_806D1258 = enabled;
+        g_courseRanksInitialized = enabled;
         ResetCourseRanks(rank, zero, 1);
     }
 }

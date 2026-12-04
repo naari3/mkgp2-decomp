@@ -41,7 +41,7 @@ extern void *memset(void *dst, int c, unsigned int n);
 
 extern NamCam *g_namCam;
 extern int NamCam_GetImageHandle_bss_806D1074;
-extern char NamCam_GetImageHandle_bss_806D1078;
+extern char g_namCamInitialized;
 extern const NamCamTimeout lbl_806DCF00;
 extern const NamCamTimeout lbl_806DCF08;
 
@@ -58,9 +58,9 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
     NamCamRequest request = lbl_802EB4E0.request;
     int n;
 
-    if (!NamCam_GetImageHandle_bss_806D1078) {
+    if (!g_namCamInitialized) {
         NamCam_GetImageHandle_bss_806D1074 = 0;
-        NamCam_GetImageHandle_bss_806D1078 = 1;
+        g_namCamInitialized = 1;
     }
     switch (NAMCAM_CONN->state) {
     case 0:

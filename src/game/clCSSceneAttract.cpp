@@ -151,7 +151,7 @@ extern void NamCamTexture_ctor(void *p);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
 extern struct TitleDB *g_rankLog;
-extern unsigned char lbl_806D12E1;
+extern unsigned char g_attractKind13Seen;
 unsigned char Sprite_AdvanceAnim(void *s, float dt);
 extern const float lbl_806D8060;
 void CreditMgr_SetActiveSlot(int slot);
@@ -4038,10 +4038,10 @@ void clCSSceneAttract::Update() {
         do {
             index++;
             if (g_attractStatusEntries[index].kind == 13) {
-                if (lbl_806D12E1 == 1) {
+                if (g_attractKind13Seen == 1) {
                     index = index + 1;
                 }
-                lbl_806D12E1 = 1;
+                g_attractKind13Seen = 1;
             }
             if (g_attractStatusEntries[index].kind >= 15) {
                 index = 1;

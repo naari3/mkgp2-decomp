@@ -10,7 +10,7 @@ extern "C" {
 extern const char lbl_806D308C[7], lbl_806D3094[5], lbl_80311DFC[];
 extern const char lbl_80311E24[];
 extern const float lbl_806D3078, lbl_806D307C, lbl_806D3080, lbl_806D3084, lbl_806D3088, lbl_806D309C, lbl_806D30A0, lbl_806D30A4;
-extern unsigned char Jyugemu_ReverseFlag_data_806CEFC0[8];
+extern unsigned char g_jyugemuReverseFlagEnabled[8];
 void __assert(const char *, int, const char *);
 HSD_JObj *Archive_GetRootJObj(void *);
 float (*KartDriver_GetKartRootMtx(void *))[4];
@@ -88,12 +88,12 @@ static inline void SetScale(HSD_JObj *j, ReverseVec3 *scale) {
 static inline float FlagHeight(float y, float bob) { return y + bob; }
 
 void JyugemuReverseFlag::SetEnable(unsigned char enable) {
-    Jyugemu_ReverseFlag_data_806CEFC0[0] = enable;
+    g_jyugemuReverseFlagEnabled[0] = enable;
 }
 
 JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     ReverseVec3 scale;
-    Jyugemu_ReverseFlag_data_806CEFC0[0] = 1;
+    g_jyugemuReverseFlagEnabled[0] = 1;
     this->model = 0;
     this->phase = lbl_806D3078;
     this->timer = 180;
@@ -119,7 +119,7 @@ int JyugemuReverseFlag::Tick() {
     Vec3 target, eye, direction;
     if (!this->model) return 0;
     if (!this->driver) return 0;
-    if (!Jyugemu_ReverseFlag_data_806CEFC0[0]) return 0;
+    if (!g_jyugemuReverseFlagEnabled[0]) return 0;
     if (this->state == 1) {
         if (this->phase > lbl_806D307C) {
             float phase = this->phase - lbl_806D3080;
@@ -160,7 +160,7 @@ int JyugemuReverseFlag::Render() {
     if (this->phase >= lbl_806D3078) {
         return 0;
     }
-    if (Jyugemu_ReverseFlag_data_806CEFC0[0] == 0) {
+    if (g_jyugemuReverseFlagEnabled[0] == 0) {
         return 0;
     }
     Object_RenderJObjTree(model, 7);

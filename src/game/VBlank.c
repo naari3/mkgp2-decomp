@@ -3,8 +3,8 @@ extern unsigned char Boot_bss_806D0FA0;
 extern unsigned char g_serviceButtonExtra;
 extern unsigned char g_serviceEnable;
 extern unsigned char vblank_flag;
-extern unsigned char lbl_806D0F96;
-extern unsigned char lbl_806D0F97;
+extern unsigned char g_serviceLatchAux96;
+extern unsigned char g_serviceLatchAux97;
 extern unsigned char g_serviceValue;
 extern unsigned char g_vblankValue;
 extern unsigned char g_bootState[0x60];
@@ -36,7 +36,7 @@ void VBlankValue_Set(unsigned char value) {
 }
 
 void ServiceLatchAux97_Set(unsigned char value) {
-    lbl_806D0F97 = value;
+    g_serviceLatchAux97 = value;
 }
 
 void VBlankEnable_Set(unsigned char enable) {
@@ -63,7 +63,7 @@ void ServiceValue_Set(unsigned char value) {
 }
 
 void ServiceLatchAux96_Set(unsigned char value) {
-    lbl_806D0F96 = value;
+    g_serviceLatchAux96 = value;
 }
 
 void ServiceEnable_Set(unsigned char enable) {
