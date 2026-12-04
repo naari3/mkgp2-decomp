@@ -8,7 +8,7 @@ same compiler. Each former unit becomes a block of the first file between
 `#pragma push` and `#pragma pop`, with the settings of its own command line
 that differ from the first unit's (`exceptions`, `use_lmw_stmw`,
 `readonly_strings`; a C++ unit joined into a C file gets `#pragma cplusplus
-on`). Any other difference in flags stops the
+on`, a C unit joined into a C++ file is wrapped in `extern "C" { }`). Any other difference in flags stops the
 tool. splits.txt, configure.py and tools/extab_user_renames.json follow.
 
 `--reverse` writes the blocks last unit first, for units built with
@@ -88,7 +88,6 @@ def main():
         i['st'] = st; i['other'] = sorted(other)
     if any(i['other'] != first['other'] for i in info):
         die('flags differ beyond the pragma switches: ' + '; '.join('%s %s' % (i['unit'], i['other']) for i in info))
-    if first['cpp'] and not all(i['cpp'] for i in info): die('a C unit cannot be joined into a C++ first unit: put a C unit first or convert by hand')
     # sections must be contiguous
     merged = {}
     order = []
@@ -115,6 +114,8 @@ def main():
         if i['cpp'] and not first['cpp']: prag.append('#pragma cplusplus on')
         head = ['/* ---- %s ---- */' % os.path.basename(i['unit'])]
         if prag: head += ['#pragma push'] + prag
+        # a C unit in a C++ file: its functions keep their unmangled names
+        if first['cpp'] and not i['cpp']: body = 'extern "C" {\n' + body + '}\n'
         parts.append('\n'.join(head) + '\n' + body + ('#pragma pop\n' if prag else ''))
     if rev: parts.reverse()   # -inline deferred: the file is generated last function first
     open(os.path.join(ROOT, 'src', first['unit']), 'w').write('\n'.join(parts))

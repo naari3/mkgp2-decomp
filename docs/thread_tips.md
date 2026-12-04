@@ -1416,6 +1416,17 @@ declared with its real `void *` return and cast where the array runtime wants
 a destructor), KartPreviewObj.c (+ KartPreview_Draw). join_units.py did not
 see configure lines that end in a comment (`#g2`): fixed.
 
+Fourth batch (2026-12-04): EffectState.cpp (+ EffectState_HasContent.c) and
+CoinEvent.cpp (+ CoinEvent_PlaySE_0x13.c). join_units.py now takes a C unit
+into a C++ first unit (the block goes inside `extern "C" { }`). Not joined:
+DbgScene_InitAnimSlotArray.cpp + DbgScene_CopyMatrix3x4Transpose.c (the first
+is DbgMenu.cpp's static initializer, the end of that file, so the boundary is
+real); AssocTree_FreeAll / AssocTree / AssocTree_DeallocateNode and PlayStats /
+PlayStats_CopyStatsBlock / PlayStats_Clear (matched with different compiler
+versions: first find one version for all); cLNormal3DWrap_Mgr_GetPeakActiveCount.c
++ cLNormal3DWrap.cpp and nokonoko/BBox_HideAll.c + bbox/BBox.c (inline flags
+differ).
+
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
 and one copy of each pool value, the target has two of each (.sdata 0x48
