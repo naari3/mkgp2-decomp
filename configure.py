@@ -1229,7 +1229,6 @@ config.libs = [
             Object(Matching, "game/clEnemyItemDegu.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-inline deferred", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/PlayerData_GrantSpecialItems.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/AI_GetHitCooldown.c"),
-            Object(Matching, "game/PathRule_FindNext.c"),
             Object(Matching, "game/PathVariant_Select.c"),
             Object(Matching, "game/clEnemyParam_FillItemListIds.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/AI_GetItemList.c"),

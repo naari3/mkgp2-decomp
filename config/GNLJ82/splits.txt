@@ -4111,12 +4111,9 @@ game/AI_GetHitCooldown.c:
 	.text       start:0x801DC888 end:0x801DC9AC
 
 game/PathRule.c:
-	.text       start:0x801DC9AC end:0x801DC9FC
-
-game/PathRule_FindNext.c:
 	extab       start:0x80015940 end:0x80015948
 	extabindex  start:0x800283D0 end:0x800283DC
-	.text       start:0x801DC9FC end:0x801DCB18
+	.text       start:0x801DC9AC end:0x801DCB18
 
 game/PathVariant_Select.c:
 	extab       start:0x80015948 end:0x80015950
