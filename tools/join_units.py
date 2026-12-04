@@ -11,6 +11,9 @@ that differ from the first unit's (`exceptions`, `use_lmw_stmw`,
 on`). Any other difference in flags stops the
 tool. splits.txt, configure.py and tools/extab_user_renames.json follow.
 
+`--reverse` writes the blocks last unit first, for units built with
+`-inline deferred` (generated in the reverse of the source order).
+
 It does not build. Afterwards: fix what does not compile (two blocks that
 define the same static function, typedef or macro), `bash tools/helpers/b.sh
 12` twice, `cmp` the dol. The blocks are a starting point: the pragmas say
@@ -61,7 +64,8 @@ def split_block(sp, unit):
 
 
 def main():
-    units = sys.argv[1:]
+    rev = '--reverse' in sys.argv
+    units = [a for a in sys.argv[1:] if a != '--reverse']
     if len(units) < 2: die(__doc__)
     conf = open(os.path.join(ROOT, 'configure.py')).read()
     sp = open(op.SPLITS).read()
@@ -112,6 +116,7 @@ def main():
         head = ['/* ---- %s ---- */' % os.path.basename(i['unit'])]
         if prag: head += ['#pragma push'] + prag
         parts.append('\n'.join(head) + '\n' + body + ('#pragma pop\n' if prag else ''))
+    if rev: parts.reverse()   # -inline deferred: the file is generated last function first
     open(os.path.join(ROOT, 'src', first['unit']), 'w').write('\n'.join(parts))
     for i in info[1:]: os.remove(os.path.join(ROOT, 'src', i['unit']))
     # configure.py: the first line stays, with the last unit's extab padding
