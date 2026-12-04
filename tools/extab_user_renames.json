@@ -9427,7 +9427,7 @@
     "__dt__13DriveBehaviorFv": "DriveBehavior_dtor",
     "__ct__13DriveBehaviorFPvPv": "DriveBehavior_ctor",
     "__dt__8SteerMgrFv": "SteerMgr_dtor",
-    "__ct__8SteerMgrFP7KartRefPv": "SteeringMgr_Init",
+    "__ct__8SteerMgrFP10KartDriverPv": "SteeringMgr_Init",
     "__dt__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>Fv": "dtor_801E2BD0",
     "tear_down__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>Fv": "DriveStepDeque_tear_down",
     "clear__Q23std47deque<9DriveStep,Q23std21allocator<9DriveStep>>Fv": "DriveStepDeque_clear",
