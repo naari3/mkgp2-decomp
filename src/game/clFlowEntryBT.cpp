@@ -46,7 +46,7 @@ float PcbSyncTable_GetMyValue(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
-void PcbScratchFlag_Set(void);
+void PCBComm_SetEntryPressed(void);
 void FlowTimer_Set(float v);
 void SetupBgSprites(int arg);
 unsigned char ServiceEnable_Get(void);
@@ -221,7 +221,7 @@ int clFlowEntryBT::Update() {
     }
     if (sync > lbl_806DACCC && in->GetPressed(0x2000)) {
         SetRumbleMode(0, 1, 1);
-        PcbScratchFlag_Set();
+        PCBComm_SetEntryPressed();
     }
     return -1;
 }

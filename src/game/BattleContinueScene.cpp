@@ -42,7 +42,7 @@ extern "C" {
 extern clTimerDisp *g_flowCardFader;
 extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
-extern int lbl_806D11A8;
+extern int g_pcbCreditChanged;
 extern RankLog *g_rankLog;
 extern int g_localPcbRole;
 extern const float lbl_806DC038;
@@ -102,7 +102,7 @@ void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
-void PcbScratchFlag_Set(void);
+void PCBComm_SetEntryPressed(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
@@ -273,7 +273,7 @@ void clRsContinueTaskBT::Select() {
         c = CreditMgr_GetCoinCount(0, -1);
         if (coins != c) {
             if (coins < CreditMgr_GetCoinsPerCredit(-1)) {
-                lbl_806D11A8 = 1;
+                g_pcbCreditChanged = 1;
             }
             if (coins == CreditMgr_GetCoinsPerCredit(-1) - 1) {
                 ChoicePanel_Update(detail, 0, 0);
@@ -404,7 +404,7 @@ void clRsContinueTaskBT::Update() {
         break;
     case 3:
         if (InputMgr_GetPlayer(GetInputManager(), 0)->GetPressed(0x2000)) {
-            PcbScratchFlag_Set();
+            PCBComm_SetEntryPressed();
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
         UiSE_CountdownTick((int)timeLeft);

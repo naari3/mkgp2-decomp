@@ -18,7 +18,7 @@ struct HeaderByte {
     BITFIELDS5(unsigned char active:1, unsigned char role:3, unsigned char host:1, unsigned char flag2:1, unsigned char low:2)
 };
 struct StateByte {
-    BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char flag5:1, unsigned char unused4:1, unsigned char active:1, unsigned char scratch:1, unsigned char scratchNext:1, unsigned char flag0:1)
+    BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char flag5:1, unsigned char unused4:1, unsigned char active:1, unsigned char entryPressed:1, unsigned char creditChanged:1, unsigned char flag0:1)
 };
 struct StatusByte {
     BITFIELDS8(unsigned char flag7:1, unsigned char card:1, unsigned char confirmed:1, unsigned char display:1, unsigned char unused3:1, unsigned char flag2:1, unsigned char host:1, unsigned char displayLow:1)
@@ -62,7 +62,7 @@ extern unsigned char g_confirmFlag, g_isCommHost, PCBComm_BuildBroadcastSlot_bss
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_806D12AE, g_isPcbHost;
 extern unsigned char g_roundItemChoices[3];
 extern int g_localPcbRole, lbl_806D129C, g_currentSceneState;
-extern unsigned int lbl_806D11A4, lbl_806D11A8, g_syncCupId;
+extern unsigned int g_pcbEntryPressed, g_pcbCreditChanged, g_syncCupId;
 extern int lbl_806D12BC;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern int g_consecutiveWinsTier, g_ringReadIdx, g_ringWriteIdx;
@@ -96,8 +96,8 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->header.bytes.state.flag5 = lbl_806D129C;
     PCB_HDR_SET_SCENE(slot->header, g_currentSceneState);
     slot->header.bytes.state.raceEnded = g_raceEnded;
-    slot->header.bytes.state.scratch = lbl_806D11A4;
-    slot->header.bytes.state.scratchNext = lbl_806D11A8;
+    slot->header.bytes.state.entryPressed = g_pcbEntryPressed;
+    slot->header.bytes.state.creditChanged = g_pcbCreditChanged;
     slot->header.bytes.state.flag0 = lbl_806D12AE;
     slot->header.bytes.status.flag7 = g_cardUse;
     slot->header.bytes.status.card = card;
@@ -827,17 +827,17 @@ int PCBComm_UpdateSyncPhase5(void)
             if (first == -1) first = i;
             *phase = 5;
             ++roleCount;
-            if (slot->hdr.bytes.state.scratch == 1) {
-                slot->hdr.bytes.state.scratch = 0;
+            if (slot->hdr.bytes.state.entryPressed == 1) {
+                slot->hdr.bytes.state.entryPressed = 0;
                 truncate = 1;
             }
-            if (slot->hdr.bytes.state.scratchNext == 1) {
-                slot->hdr.bytes.state.scratchNext = 0;
+            if (slot->hdr.bytes.state.creditChanged == 1) {
+                slot->hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
         } else {
-            if (slot->hdr.bytes.state.scratchNext == 1 && role == 5) {
-                slot->hdr.bytes.state.scratchNext = 0;
+            if (slot->hdr.bytes.state.creditChanged == 1 && role == 5) {
+                slot->hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
             if (PCB_HDR_SCENE(slot->hdr.word) == 48) *phase = 5;
@@ -911,17 +911,17 @@ int PCBComm_UpdateSyncPhase1(void)
             if (first == -1) first = i;
             *phase = 1;
             ++roleCount;
-            if (slot->hdr.bytes.state.scratch == 1) {
-                slot->hdr.bytes.state.scratch = 0;
+            if (slot->hdr.bytes.state.entryPressed == 1) {
+                slot->hdr.bytes.state.entryPressed = 0;
                 truncate = 1;
             }
-            if (slot->hdr.bytes.state.scratchNext == 1) {
-                slot->hdr.bytes.state.scratchNext = 0;
+            if (slot->hdr.bytes.state.creditChanged == 1) {
+                slot->hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
         } else {
-            if (slot->hdr.bytes.state.scratchNext == 1 && role == 0) {
-                slot->hdr.bytes.state.scratchNext = 0;
+            if (slot->hdr.bytes.state.creditChanged == 1 && role == 0) {
+                slot->hdr.bytes.state.creditChanged = 0;
                 reset = 1;
             }
             if (PCB_HDR_SCENE(slot->hdr.word) == 6) *phase = 1;
@@ -1255,10 +1255,10 @@ C_REGION_BEGIN
 #undef PCBCheckRecv_bss_806D11BC
 
 /* ==== SetPcbScratchFlag_806d11a4.c ==== */
-extern unsigned int lbl_806D11A4;
+extern unsigned int g_pcbEntryPressed;
 
-void PcbScratchFlag_Set(void) {
-    lbl_806D11A4 = 1;
+void PCBComm_SetEntryPressed(void) {
+    g_pcbEntryPressed = 1;
 }
 
 /* ==== PCBCommSnapshot.c ==== */
@@ -2040,8 +2040,8 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define g_pcbLinkError g_pcbLinkError
 #define g_flowTitleActive g_flowTitleActive
 #define g_ringWriteIdx lbl_806D11A0_p23
-#define lbl_806D11A4 lbl_806D11A4
-#define lbl_806D11A8 lbl_806D11A8
+#define g_pcbEntryPressed g_pcbEntryPressed
+#define g_pcbCreditChanged g_pcbCreditChanged
 #define PCBComm_Init_bss_806D11AC lbl_806D11AC_p23
 #define g_localDisplayContext lbl_806D11B0_p23
 #define PCBCheckRecv_bss_806D11C0 lbl_806D11C0_p23
@@ -2081,7 +2081,7 @@ extern u8 g_pcbCommEnabled, g_pcbLinkError, g_pcbSyncReady;
 extern u8 PCBCheckRecv_data_806CEFC8, g_flowTitleActive, g_confirmFlag, PCBComm_Init_bss_806D11AC;
 extern u8 g_isCommHost;
 extern int g_gameMode, g_myPcbId, g_ringReadIdx, g_ringWriteIdx;
-extern u32 PCBCheckRecv_bss_806D1188, lbl_806D11A4, lbl_806D11A8;
+extern u32 PCBCheckRecv_bss_806D1188, g_pcbEntryPressed, g_pcbCreditChanged;
 extern void *g_localDisplayContext;
 extern LifecycleListener *g_pcbListener;
 extern float PCBCheckRecv_bss_806D11C0[2];
@@ -2179,8 +2179,8 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef g_pcbLinkError
 #undef g_flowTitleActive
 #undef g_ringWriteIdx
-#undef lbl_806D11A4
-#undef lbl_806D11A8
+#undef g_pcbEntryPressed
+#undef g_pcbCreditChanged
 #undef PCBComm_Init_bss_806D11AC
 #undef g_localDisplayContext
 #undef PCBCheckRecv_bss_806D11C0
@@ -2222,8 +2222,8 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define g_pcbLinkError g_pcbLinkError
 #define g_flowTitleActive g_flowTitleActive
 #define g_ringWriteIdx lbl_806D11A0_p23
-#define lbl_806D11A4 lbl_806D11A4
-#define lbl_806D11A8 lbl_806D11A8
+#define g_pcbEntryPressed g_pcbEntryPressed
+#define g_pcbCreditChanged g_pcbCreditChanged
 #define PCBComm_Init_bss_806D11AC lbl_806D11AC_p23
 #define g_localDisplayContext lbl_806D11B0_p23
 #define PCBCheckRecv_bss_806D11C0 lbl_806D11C0_p23
@@ -2316,8 +2316,8 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
         PCBComm_ComputeSyncState();
         if (send) {
             PCBComm_SendToAllPeers();
-            lbl_806D11A4 = 0;
-            lbl_806D11A8 = 0;
+            g_pcbEntryPressed = 0;
+            g_pcbCreditChanged = 0;
         }
     }
     PCBCheck_RecvLinkData(receive);
@@ -2363,8 +2363,8 @@ extern "C" int PCBComm_Init(void)
     g_myPcbId = myId;
     g_pcbListener = new LifecycleListener;
     g_localDisplayContext = 0;
-    lbl_806D11A4 = 0;
-    lbl_806D11A8 = 0;
+    g_pcbEntryPressed = 0;
+    g_pcbCreditChanged = 0;
     PCBComm_Init_bss_806D11AC = 0;
     PCBCheckRecv_bss_806D1188 = OSGetTick();
     PCBCheckRecv_bss_806D11C0[0] = lbl_806D316C;
@@ -2436,8 +2436,8 @@ extern "C" int PCBComm_Init(void)
 #undef g_pcbLinkError
 #undef g_flowTitleActive
 #undef g_ringWriteIdx
-#undef lbl_806D11A4
-#undef lbl_806D11A8
+#undef g_pcbEntryPressed
+#undef g_pcbCreditChanged
 #undef PCBComm_Init_bss_806D11AC
 #undef g_localDisplayContext
 #undef PCBCheckRecv_bss_806D11C0
