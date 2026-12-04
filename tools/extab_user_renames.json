@@ -315,7 +315,7 @@
   "src/game/DMAChannelManager_Init.c": {
     "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry"
   },
-  "src/game/TexMgr_Apply.c": {
+  "src/game/TexMgr.cpp": {
     "extab_TexMgr_Apply": "@etb_800176C8",
     "extabindex_TexMgr_Apply": "@eti_800290B4"
   },
@@ -338,14 +338,6 @@
     "@57": "@eti_80021A4C",
     "@82": "@etb_80008F2C",
     "@83": "@eti_80021A58"
-  },
-  "src/game/PathCursor_ResetToPath.c": {
-    "@11": "@etb_800066C8",
-    "@12": "@eti_80020000"
-  },
-  "src/game/PathCursor_InitFromPath.c": {
-    "@11": "@etb_800066D8",
-    "@12": "@eti_80020018"
   },
   "src/game/FreeMediaBuffers.c": {
     "@11": "@etb_80008EA4",
@@ -426,9 +418,13 @@
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "dtor_800869D0"
   },
-  "src/game/SpriteAnimParamBlock.c": {
+  "src/game/SpriteAnimParamBlock.cpp": {
     "extab_SpriteAnimParamBlock_Reload": "@etb_8001CDA4",
-    "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C"
+    "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__ct__16SpriteAnimHandleFi": "SpriteAnimHandle_Create"
   },
   "src/game/Tachometer.c": {
     "extab_Tachometer_UpdateDisplaySpeed": "@etb_8000A074",
@@ -1400,7 +1396,7 @@
     "@8": "@etb_80008320",
     "@9": "@eti_80021260"
   },
-  "src/game/Backup_ClearBookkeeping.c": {
+  "src/game/Backup_Clear.c": {
     "@9": "@etb_80008310",
     "@10": "@eti_80021248"
   },
@@ -6166,12 +6162,6 @@
     "mixDepthS56": "lbl_803BEFA0",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/SpriteAnimHandleCtor.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__ct__16SpriteAnimHandleFi": "SpriteAnimHandle_Create"
-  },
   "src/game/SpriteGroupCreate.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -9919,7 +9909,7 @@
     "@19": "@etb_800058A8",
     "@20": "@eti_8001F508"
   },
-  "src/game/PlayStats_Accumulate.c": {
+  "src/game/PlayStats.c": {
     "@601": "@etb_80009280",
     "@602": "@eti_80021D4C"
   },
@@ -10672,20 +10662,6 @@
     "@192": "@etb_8001CAF4",
     "@193": "@eti_8002ADDC"
   },
-  "src/game/SoundMgr_SE.c": {
-    "@12": "@etb_8000B4CC",
-    "": "@eti_80023C48",
-    "@23": "@etb_8000B4D4",
-    "@24": "@eti_80023C54"
-  },
-  "src/game/SoundMgr_PlaySE_Positional.c": {
-    "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
-    "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60"
-  },
-  "src/game/SoundMgr_CountActiveSEInstances.c": {
-    "@eti_80023C6C": "@etb_8000B4E4",
-    "@16": "@eti_80023C6C"
-  },
   "src/game/SuikaBallObj.c": {
     "__nw__FUl": "Alloc",
     "@105": "@etb_8000BE90",
@@ -10694,5 +10670,21 @@
     "@119": "@eti_80024884",
     "@144": "@etb_8000BEA0",
     "@145": "@eti_80024890"
+  },
+  "src/game/SoundMgr_SE.c": {
+    "@12": "@etb_8000B4CC",
+    "": "@eti_80023C48",
+    "@23": "@etb_8000B4D4",
+    "@24": "@eti_80023C54",
+    "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
+    "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60",
+    "@eti_80023C6C": "@etb_8000B4E4",
+    "@76": "@eti_80023C6C"
+  },
+  "src/game/PathCursor.c": {
+    "@280": "@etb_800066C8",
+    "@281": "@eti_80020000",
+    "@301": "@etb_800066D8",
+    "@302": "@eti_80020018"
   }
 }

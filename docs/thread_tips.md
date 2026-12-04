@@ -1367,3 +1367,26 @@ csAnim.c + csAnim_Reset.c, RainScreen.c + objview/RainScreen_Ctor.cpp.
 PathCursor.c + ResetToPath + Free + InitFromPath compiles but the check
 has no address for the stripped static `PathCursor_Sqrt` (teach
 batchjoin's check about stripped locals, then it probably joins).
+
+Hand-fixed joins (12-04): CourseBgm.c (Free + Load; the two blocks typed
+`g_courseBgm` differently), Backup_Clear.c (ClearBookkeeping + ClearHiScores
++ ClearAll), PlayStats_Clear.c (+ ShutdownStub + LoadOrInitForBoot),
+PlayStats.c (Accumulate + Counters + Session; the `BackupShadow` view of
+g_backupData became `(PlayStats *)g_backupData.stats`), NamCam.c (+
+GetImageHandle; the callers passed `int *` for its `char **`),
+SoundMgr_SE.c (+ PlaySE_Positional + CountActiveSEInstances), PathCursor.c
+(+ ResetToPath + Free + InitFromPath).
+
+A unit that has an extab range in splits.txt but no `-Cpp_exceptions on`
+(Backup_ClearHiScores, SoundMgr_PlaySE_Positional) got its table some other
+way; join_units.py now treats such a block as `exceptions on` and the
+compiler makes the entry. That was the cause of the SoundMgr_SE failure
+above.
+
+Left for lane 2: Backup_LoadFromMemoryOrInit + PublishShadowCopy +
+GetMinutesSinceBoot (the `BackupWords` word view of g_backupData in
+game/BackupShadowCopy.h against BackupData). Tried and not possible as is: csAnim.c +
+csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
+compiler's own out-of-line copy of the inline stand puts that copy right
+after its first caller (after CSAnim_ResetTrack), the target has it as the
+last function of the file after the constructor.

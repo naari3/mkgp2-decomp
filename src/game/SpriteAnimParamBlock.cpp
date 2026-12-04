@@ -1,23 +1,21 @@
 /*
- * SpriteAnimParamBlock key/param cache (GitHub claim issue #9)
+ * SpriteAnimParamBlock / SpriteAnimHandle (0x8023EF38..0x8023F444): a Sprite
+ * with a cached copy of its animation parameters. One C++ file (GC/1.3.2,
+ * -Cpp_exceptions on): the three C-linkage ParamBlock functions, then
+ * SpriteAnimHandle's Flush, deleting destructor and constructor (joined
+ * 12-04 from SpriteAnimParamBlock.c, SpriteAnimHandleFlush.cpp,
+ * SpriteAnimHandleDestroy.cpp and SpriteAnimHandleCtor.cpp).
  *
  * SpriteAnimParamBlock_SetKey             @ 0x8023EF38 (size 0x8C)
  * SpriteAnimParamBlock_SetAnimParamCached @ 0x8023EFC4 (size 0x98)
  * SpriteAnimParamBlock_Reload             @ 0x8023F05C (size 0x16C)
- *
- * Three adjacent single-fn reversed-extab groups merged into one TU
- * (extab 0x8001CD94..0x8001CDAC, extabindex 0x8002AF14..0x8002AF38,
- * .text 0x8023EF38..0x8023F1C8). Built with CW 1.3.2 +
- * `-Cpp_exceptions on` so all three extab/extabindex pairs are
- * auto-emitted in fn definition order.
  *
  * SpriteAnimParamBlock:
  *   +0x00 : Sprite* sprite (0 = unbound)
  *   +0x04 : s16 keys[50]   (-1 terminated)
  *   +0x68 : s16 params[50] (cached anim params, mirrors keys layout)
  *
- * All three functions are C with CW auto-emitted extab (#pragma exceptions
- * on). In Reload the flush and template-copy loops are inline helpers; the
+ * In Reload the flush and template-copy loops are inline helpers; the
  * copy loop is a flat 50-element loop that CW unrolls 5x (ctr=10), which
  * leaves the dead `li r4,0` / `addi r4,r4,4` index update seen in the
  * target (the same fragment appears in SpriteAnimHandle_Create /
@@ -33,6 +31,10 @@ typedef struct SpriteAnimRes {
 #include "game/types/Sprite.h"
 
 #include "game/types/SpriteAnimParamBlock.h"
+#define SPRITE_HANDLE_OUTLINE
+#include "game/SpriteAnimHandle_private.h"
+
+extern "C" {
 
 extern void Sprite_SetAnimParam(Sprite *sprite, short oldParam, short newParam);
 extern void SpriteAnim_Release(Sprite *sprite);
@@ -111,4 +113,41 @@ void SpriteAnimParamBlock_Reload(SpriteAnimParamBlock *block, int arg) {
         SpriteAnimParamBlock_LoadKeys(block);
     }
 }
+}
 
+extern "C" void SpriteAnimHandle_Flush(SpriteAnimHandle *self) {
+    if (self->sprite) {
+        SpriteAnimHandle *cursor;
+        int i;
+        for (i = 0, cursor = self; i < 50; ++i, cursor = (SpriteAnimHandle *)((char *)cursor + 2)) {
+            if (cursor->keys[0] == -1) break;
+            if (cursor->params[0] != cursor->keys[0]) {
+                Sprite_SetAnimParam(self->sprite, cursor->params[0], cursor->keys[0]);
+                cursor->params[0] = cursor->keys[0];
+            }
+        }
+        SpriteAnim_Release(self->sprite);
+    }
+}
+
+extern "C" SpriteAnimHandle *SpriteAnimHandle_Destroy(SpriteAnimHandle *self, short flag) {
+    if (self) {
+        self->Flush();
+        if (self->sprite) {
+            Sprite_Destroy(self->sprite, 1);
+            self->sprite = 0;
+        }
+        if (flag > 0) MemoryManager_TimedFree(self);
+    }
+    return self;
+}
+
+SpriteAnimHandle::SpriteAnimHandle(int resource) : sprite(0) {
+        sprite = new Sprite(resource, 1, 0);
+        short *src = ((HandleSpriteView *)sprite)->res->params;
+        for (int i = 0; i < 50; ++i) {
+            keys[i] = src[i];
+            params[i] = src[i];
+            if (src[i] == -1) break;
+        }
+    }

@@ -1,3 +1,19 @@
+/* ---- CourseBgm_Free.c ---- */
+extern void MemoryManager_Free(void *p);
+
+extern int  *g_courseBgm;                /* .sbss 0x806D10E8 */
+extern int  *g_courseBgmSize;            /* .sbss 0x806D10EC (ptr companion) */
+
+#pragma exceptions on
+void CourseBgm_Free(void) {
+    MemoryManager_Free(g_courseBgm);
+    g_courseBgm = 0;
+    g_courseBgmSize = 0;
+}
+
+/* ---- CourseBgm_Load.c ---- */
+#pragma push
+#pragma exceptions on
 /*
  * CourseBgm_Load @ 0x80064ED0 (size 0x88).
  *
@@ -31,8 +47,6 @@
 extern char *GetCourseBgmFilePath(void);          /* GetCourseBgmFilePath */
 extern int  *DVDFile_LoadSync(char *path);    /* DVDFile_LoadSync */
 
-extern int  *g_courseBgm;                /* .sbss 0x806D10E8 */
-extern int  *g_courseBgmSize;            /* .sbss 0x806D10EC (ptr companion) */
 extern int   CourseBgm_Load_bss_806D10E0;               /* .sbss 0x806D10E0 (skip count) */
 extern int   g_soundDirPoint;               /* .sbss 0x806D10E4 (cursor reset) */
 extern int   g_soundDirLookahead;               /* .sdata 0x806CEEF8 (state) */
@@ -59,3 +73,4 @@ void CourseBgm_Load(void) {
     g_soundDirLastSegment = -1;
     g_soundDirPoint = 0;
 }
+#pragma pop
