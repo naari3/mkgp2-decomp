@@ -1,4 +1,89 @@
-/* ---- PlayerData_GrantItem.c ---- */
+/*
+ * PlayerData, 0x801D5D68..0x801D67F4: the coin mileage and counters, the
+ * item grants with their message pool (.rodata 0x8039C718), and the course
+ * progress marks. The PlayerData units from 0x801D4DC0 read the same pool,
+ * so they are probably one file in the original; the GC/1.2.5n unit before
+ * this one and PlayerData_Construct's typed view of the pool (PlayerData.c)
+ * keep them apart for now.
+ */
+#include "game/types/PlayerData.h"
+
+int GetCoinMilage(PlayerData *p) {
+    return p->coinMilage;
+}
+
+void AddCoinMilage(PlayerData *p, int n) {
+    p->coinMilage += n;
+    if (p->coinMilage >= 99999) {
+        p->coinMilage = 99999;
+    }
+}
+
+void SetKartVariantOnPlayer(PlayerData *p, int v) {
+    if (v < 0 || v >= 4) {
+        v = 0;
+    }
+    p->kartVariant = v;
+}
+
+void PlayerData_SetVariant(PlayerData *p, int v) {
+    if (v < 0 || v >= 13) {
+        v = 0;
+    }
+    p->variant = v;
+}
+
+void PlayerData_IncPlayCount(PlayerData *p) {
+    if (p->playCount < 50) {
+        p->playCount++;
+    }
+}
+
+#define PAIR(a, b) (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1)
+
+static inline int ExcludePairs(PlayerData *p, int n) {
+    if (PAIR(0x3D, 0x3E)) {
+        n--;
+    }
+    if (PAIR(0x3F, 0x40)) {
+        n--;
+    }
+    if (PAIR(0x41, 0x42)) {
+        n--;
+    }
+    if (PAIR(0x43, 0x44)) {
+        n--;
+    }
+    if (PAIR(0x64, 0x65)) {
+        n--;
+    }
+    return n;
+}
+
+int PlayerData_GetItemTotal(PlayerData *p) {
+    return ExcludePairs(p, 0x79);
+}
+
+int PlayerData_CountItems(PlayerData *p) {
+    int n = 0;
+    int i;
+    for (i = 0; i < 0x79; i++) {
+        if (p->unlockFlags[i] == 1) {
+            n++;
+        }
+    }
+    return ExcludePairs(p, n);
+}
+
+int PlayerData_HasExtraItem(PlayerData *p) {
+    if (p->extraFlags[0] == 1 || p->extraFlags[1] == 1 || p->extraFlags[2] == 1) {
+        return 1;
+    }
+    return 0;
+}
+
+#pragma push
+#pragma exceptions on
 #include "game/PlayerData_GrantItemPrivate.h"
 #include "game/types/shared_data.h"
 /* Shared player-card constant pool, 0x8039C718..0x8039D8C0. */
@@ -219,7 +304,7 @@ SHARED_STATIC const UnlockGrant kItemUnlockGrants[120] = {
     {47, 59, 48, -1, -1},
 };
 extern void PlayStats_OnAllItemsUnlocked_Stub(void);
-static inline int ExcludePairs(PlayerData *p, int n) {
+static inline int ExcludePairsFlags(PlayerData *p, int n) {
     if (p->unlockFlags[0x3D] == 1 && p->unlockFlags[0x3E] == 1) n--;
     if (p->unlockFlags[0x3F] == 1 && p->unlockFlags[0x40] == 1) n--;
     if (p->unlockFlags[0x41] == 1 && p->unlockFlags[0x42] == 1) n--;
@@ -230,7 +315,7 @@ static inline int ExcludePairs(PlayerData *p, int n) {
 static inline int CountUnlocked(PlayerData *p) {
     int n = 0, i;
     for (i = 0; i < 0x79; i++) if (p->unlockFlags[i] == 1) n++;
-    return ExcludePairs(p, n);
+    return ExcludePairsFlags(p, n);
 }
 static inline int CheckRemap(PlayerData *p, const UnlockRemap *r, int id) {
     if (r->baseId == id && p->extraFlags[r->flagIdx] == 1) return r->resultId;
@@ -267,14 +352,13 @@ void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
             if (id == Resolve(p, i)) { p->lastGetItem = i; break; }
         }
         after = CountUnlocked(p);
-        if (before != after && after == ExcludePairs(p, 0x79)) {
+        if (before != after && after == ExcludePairsFlags(p, 0x79)) {
             p->allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
     }
 }
 
-/* ---- PlayerData_ResolveUnlockedIdByIndex.c ---- */
 #pragma push
 #pragma exceptions off
 /* The same lookup as Resolve above, reading the extra flags as bytes of
@@ -308,7 +392,6 @@ int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
 }
 #pragma pop
 
-/* ---- PlayerData_GrantSpecialItems.c ---- */
 #pragma push
 #pragma use_lmw_stmw on
 extern void SoundMgr_Play(int id);
@@ -338,7 +421,6 @@ void PlayerData_GrantSpecialItems(PlayerData *self, unsigned char a, unsigned ch
 }
 #pragma pop
 
-/* ---- PlayerData_RecordCupClear.c ---- */
 #pragma push
 #pragma use_lmw_stmw on
 #include "game/PlayerDataProgressPrivate.h"
@@ -364,6 +446,36 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
             }
             if (self->cupRank[cc][normalized - 1] < 10) self->cupRank[cc][normalized - 1] = 10;
         }
+    }
+}
+#pragma pop
+#pragma pop
+
+#pragma push
+#pragma exceptions on
+#include "game/PlayerDataProgressPrivate.h"
+void PlayerProgress_MarkCourseVisited(PlayerProgress *self) {
+    int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
+    int cc = g_ccClass;
+    if (cc <= 0 || cc > 2) return;
+    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
+    self = (PlayerProgress *)((unsigned char *)self + index);
+    if (self->visited[0][0] == 0) {
+        self->visited[0][0] = 1;
+    }
+}
+
+#include "game/PlayerDataProgressPrivate.h"
+void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
+    int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
+    int cc = g_ccClass;
+    if (cc <= 0 || cc > 2) return;
+    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
+    self = (PlayerProgress *)((unsigned char *)self + index);
+    if (self->completed[0][0] == 0) {
+        RoundResult *result = RoundResult_GetInstance();
+        result->firstClear = 1;
+        self->completed[0][0] = 1;
     }
 }
 #pragma pop

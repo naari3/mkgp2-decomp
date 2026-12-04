@@ -402,7 +402,7 @@ game/NamCam.c:
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
 game/autodata/sdata2_806D26C8.c:
-	.sdata2     start:0x806D26C8 end:0x806D28A8
+	.sdata2     start:0x806D26C8 end:0x806D2890
 
 game/ISESlot.c:
 	extab       start:0x80006888 end:0x800068D0
@@ -466,6 +466,7 @@ game/KartEffectFadeTransit.c:
 	extab       start:0x8000754C end:0x80007564
 	extabindex  start:0x800206E4 end:0x80020708
 	.text       start:0x80056150 end:0x80056388
+	.sdata2     start:0x806D2890 end:0x806D28A8
 
 game/KartItemRender.c:
 	extab       start:0x80007564 end:0x800075FC
@@ -884,13 +885,14 @@ game/clPlaneHitManager.cpp:
 	.sdata      start:0x806CEF88 end:0x806CEF98
 	.sdata2     start:0x806D2F60 end:0x806D2F80
 
-game/autodata/sdata2_806D2F80.c:
-	.sdata2     start:0x806D2F80 end:0x806D2FC8
-
 game/DrawNamCamImage.c:
 	extab       start:0x80008798 end:0x800087A0
 	extabindex  start:0x8002156C end:0x80021578
 	.text       start:0x8007CC9C end:0x8007D0D4
+	.sdata2     start:0x806D2F80 end:0x806D2FB0
+
+game/autodata/sdata2_806D2FB0.c:
+	.sdata2     start:0x806D2FB0 end:0x806D2FB8
 
 game/extlib.cpp:
 	extab       start:0x800087A0 end:0x800087D8
@@ -899,6 +901,7 @@ game/extlib.cpp:
 	.rodata     start:0x80311C50 end:0x80311CA0
 	.data       start:0x803FE0C8 end:0x803FE0F0
 	.sdata      start:0x806CEF98 end:0x806CEFA0
+	.sdata2     start:0x806D2FB8 end:0x806D2FC8
 
 game/autodata/sdata_806CEFA0.c:
 	.sdata      start:0x806CEFA0 end:0x806CEFA8
@@ -3228,21 +3231,16 @@ game/kartmove/KartMovement.cpp:
 	extabindex  start:0x800273D4 end:0x800274E8
 	.text       start:0x801999E0 end:0x8019F5BC
 
-game/sprite/Sprite.c:
-	extab       start:0x80012980 end:0x80012A50
-	extabindex  start:0x800274E8 end:0x80027620
-	.text       start:0x8019F5BC end:0x801A1714
+game/sprite/Sprite.cpp:
+	extab       start:0x80012980 end:0x80012A60
+	extabindex  start:0x800274E8 end:0x80027638
+	.text       start:0x8019F5BC end:0x801A1798
+	.ctors      start:0x802E8914 end:0x802E8918
+	.bss        start:0x80678970 end:0x80678A0C
 	.sdata2     start:0x806D97D8 end:0x806D97E8
 
 game/autodata/sdata2_806D97E8.c:
 	.sdata2     start:0x806D97E8 end:0x806D9848
-
-game/sprite/SprMgr_global.cpp:
-	extab       start:0x80012A50 end:0x80012A60
-	extabindex  start:0x80027620 end:0x80027638
-	.text       start:0x801A1714 end:0x801A1798
-	.ctors      start:0x802E8914 end:0x802E8918
-	.bss        start:0x80678970 end:0x80678A0C
 
 game/voice/RaceVoice.c:
 	extab       start:0x80012A60 end:0x80012BA8
@@ -3453,19 +3451,11 @@ game/PlayerData_CupRank.c:
 game/PlayerData_AllCupsCleared3rd.c:
 	.text       start:0x801D5C88 end:0x801D5D68
 
-game/GetCoinMilage.c:
-	.text       start:0x801D5D68 end:0x801D5F74
-
 game/PlayerData_GrantItem.c:
-	extab       start:0x800152F4 end:0x8001530C
-	extabindex  start:0x800280D0 end:0x800280F4
-	.text       start:0x801D5F74 end:0x801D670C
+	extab       start:0x800152F4 end:0x80015314
+	extabindex  start:0x800280D0 end:0x80028100
+	.text       start:0x801D5D68 end:0x801D67F4
 	.rodata     start:0x8039C718 end:0x8039D8C0
-
-game/PlayerProgress_MarkCourse.c:
-	extab       start:0x8001530C end:0x80015314
-	extabindex  start:0x800280F4 end:0x80028100
-	.text       start:0x801D670C end:0x801D67F4
 
 game/PlayerData.c:
 	extab       start:0x80015314 end:0x80015334
@@ -3543,15 +3533,10 @@ game/autodata/data_8049BC30.c:
 game/autodata/rodata_8039FCF0.c:
 	.rodata     start:0x8039FCF0 end:0x8039FD18
 
-game/StatusOutput_Update.c:
-	extab       start:0x8001569C end:0x800156A4
-	extabindex  start:0x80028274 end:0x80028280
-	.text       start:0x801DABFC end:0x801DAE54
-
-game/PcbLink.cpp:
-	extab       start:0x800156A4 end:0x800156C4
-	extabindex  start:0x80028280 end:0x80028298
-	.text       start:0x801DAE54 end:0x801DAF38
+game/clButtonLamp.cpp:
+	extab       start:0x8001569C end:0x800156C4
+	extabindex  start:0x80028274 end:0x80028298
+	.text       start:0x801DABFC end:0x801DAF38
 
 game/TextRenderer_DrawEntry.c:
 	extab       start:0x800156C4 end:0x800156CC
@@ -3774,15 +3759,10 @@ game/TextRenderer_GetInstance.c:
 	extabindex  start:0x80029078 end:0x80029084
 	.text       start:0x801F8E58 end:0x801F8E90
 
-game/TexMgr_ApplyAlign.c:
-	extab       start:0x800176A8 end:0x800176B0
-	extabindex  start:0x80029084 end:0x80029090
-	.text       start:0x801F8E90 end:0x801F8FCC
-
 game/TexMgr.cpp:
-	extab       start:0x800176B0 end:0x800176D0
-	extabindex  start:0x80029090 end:0x800290C0
-	.text       start:0x801F8FCC end:0x801F9518
+	extab       start:0x800176A8 end:0x800176D0
+	extabindex  start:0x80029084 end:0x800290C0
+	.text       start:0x801F8E90 end:0x801F9518
 
 game/TextDraw_ReleaseGlyphs.cpp:
 	extab       start:0x800176D0 end:0x800176E0

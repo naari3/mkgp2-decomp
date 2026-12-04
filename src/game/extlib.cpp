@@ -50,7 +50,10 @@ typedef enum PObjSetupFlag {
 #define GX_TEXMTX0 30
 #define GX_MTX3x4 0
 
-/* SETUP_NORMAL, kept as a shared .sdata2 constant by the original build. */
+/* 1 (SETUP_NORMAL), read from memory: a constant another file defines. It
+ * stands with a second one (lbl_806D2FB0, read by texPalette.cpp) between
+ * the pools of DrawNamCamImage.c and of this file, so they are probably the
+ * data of a file without code. */
 extern const PObjSetupFlag lbl_806D2FB4;
 
 extern void PSMTXCopy(Mtx src, Mtx dst);
@@ -165,8 +168,6 @@ extern void GXPixModeSync(void);
 extern void GXSetTevColor(int id, GXColor color);
 extern void GXSetTevKColor(int id, GXColor color);
 extern void HSD_StateInvalidate(int state);
-extern const float lbl_806D2FB8;   /* 255.0f */
-extern const double lbl_806D2FC0;  /* 255.0 */
 int g_tevKColorIds[4] = { 0, 1, 2, 3 }; /* GX_KCOLOR0..3 */
 
 /* --- function index (1 fns, .text 0x8007D2AC..0x8007D7BC) ---
@@ -227,16 +228,16 @@ void GXChannel_PushChannelColors(TECnst *clist)
                     }
                     case 3: {
                         float *ptr = (float *)clist->val;
-                        r = lbl_806D2FB8 * ptr[0];
-                        g = lbl_806D2FB8 * ptr[1];
-                        b = lbl_806D2FB8 * ptr[2];
+                        r = 255.0f * ptr[0];
+                        g = 255.0f * ptr[1];
+                        b = 255.0f * ptr[2];
                         break;
                     }
                     default: {
                         double *ptr = (double *)clist->val;
-                        r = lbl_806D2FC0 * ptr[0];
-                        g = lbl_806D2FC0 * ptr[1];
-                        b = lbl_806D2FC0 * ptr[2];
+                        r = 255.0 * ptr[0];
+                        g = 255.0 * ptr[1];
+                        b = 255.0 * ptr[2];
                         break;
                     }
                     }
@@ -262,11 +263,11 @@ void GXChannel_PushChannelColors(TECnst *clist)
                     val = (x > 0xFF ? 0xFF : x < 0 ? 0 : x) & 0xFF;
                     break;
                 case 3:
-                    x = lbl_806D2FB8 * *(float *)clist->val;
+                    x = 255.0f * *(float *)clist->val;
                     val = (x > 0xFF ? 0xFF : x < 0 ? 0 : x) & 0xFF;
                     break;
                 default:
-                    x = lbl_806D2FC0 * *(double *)clist->val;
+                    x = 255.0 * *(double *)clist->val;
                     val = (x > 0xFF ? 0xFF : x < 0 ? 0 : x) & 0xFF;
                     break;
                 }

@@ -1428,6 +1428,39 @@ ItemLocalized, CardChar, RaceDigitList, lobj, texpdag). What came up:
   are probably one file in the original; the GC/1.2.5n unit in the middle
   stops that join for now.
 
+Lane 2, second round (12-04): EnemyItemTableAux.c / PathFollowerAux.c /
+EnemyParamAux.c, KartInfoPanel.cpp (5 units, owns its kinds table now),
+UISeHelpers.c (+ the three UI_PlaySe units), ItemTables.c (8 item table
+accessors), CoinMilage.cpp (CoinBonus, AddCoinsFromExtraStage, CoinReward,
+CoinMilestoneTable: imamura/CoinMilage.cpp by its debug string), clCpop.cpp
+(+ TextRow_SetAlpha, FlowFaderI_ctor), SpriteGroupCreate.cpp (+ CreateOnce,
+IsCardValid, CardSlotFlag), RaceDigitList.cpp (+ RaceFloatListInsert,
+RaceDigitPositions), CupRoundTable.c (its getters moved out of
+GlyphLookup.c), CollisionFile.cpp, clButtonLamp.cpp (StatusOutput_Update +
+PcbLink), TexMgr.cpp (+ TexMgr_ApplyAlign), PlayerData_GrantItem.c
+(+ GetCoinMilage, PlayerProgress_MarkCourse). What came up:
+
+- A singleton release/get pair with nothing else is still a unit when its
+  pointer sits alone in an 8-byte .sbss slot (the aux singletons); a pair
+  after a class's methods ends that class's unit (clButtonLamp,
+  CupRoundTable).
+- Without `-rostr` a string literal goes to .data; CoinMilage.cpp needed it
+  to own its debug string in .rodata.
+- Under `-sym on` a function defined in another file (an .inc) gets its own
+  .text section after the main file's; with `-inline deferred` the one
+  first in the source comes last. clCpop.cpp's out-of-line clIntCounter
+  constructor sits in clCpop_counterctor.inc for that.
+- configure.py's `_inject_jvs_metrics_ctor_bridge` was gated on the
+  CoinReward_fader edge; once that unit was gone, jvsio lost its renames
+  and the link failed (undefined g_jvsCmd). It gates on jvsio now.
+- Weak inline copies that land in the middle of a joined unit's .text are
+  fine: the linker drops them (KartInfoPanel's TextManager dtor).
+- Not joined: clMnCardFadeLength (clMnCardT02's inline Finish comes before
+  the initializer, so the initializer is a unit of its own),
+  clMnCardRenewFadeLength (same shape), TaskBucket_Init (JointTracks),
+  FaceIcon_Reset (nothing ties it to EName3D), PlayerData.c into
+  PlayerData_GrantItem.c (Construct's typed pool view changes its code).
+
 Left for lane 2: Backup_LoadFromMemoryOrInit + PublishShadowCopy +
 GetMinutesSinceBoot (the `BackupWords` word view of g_backupData in
 game/BackupShadowCopy.h against BackupData). Tried and not possible as is: csAnim.c +
@@ -1835,9 +1868,19 @@ the literals compile to the same code but reach .sdata2 in another order.
   (and is the natural class order: constructor, destructor, Init, ...), but
   pools 1, 10, 0, 8, -1. ISESlot functions in an included file under -sym
   on would give text and pool, not extab.
-- Same sign (0.0f first although its user is generated later) in
-  KartEffectFadeTransit.c, CourseEnvironment.cpp, QuadFrame.cpp; not looked
-  into yet. tools/extab_renumber.py renews a unit's `@N -> @etb_/@eti_`
+- A pool that starts with constants the first function of the text only
+  meets later (or never): something was generated in front of it and
+  dropped by the linker, as in the allocator file. KartEffectFadeTransit.c
+  (0.0f first): solved with an ASSUMED dropped function that clears the
+  state through the same inline helper Init and Tick use; the helper alone
+  does not move the constant (a literal in an inlined body is pooled where
+  the inlined statement is generated). QuadFrame.cpp has 0.0f and 1.0f in
+  front of its first real constant (0.5f) and the square root's doubles
+  behind it, so the dropped code used 0 and 1 without a square root; not
+  reconstructed. CourseEnvironment.cpp (0.0f first), Camera_Create.cpp,
+  EffectSpeedAction_SpeedScale_Dtor.cpp (60 first), PcbListener.c: not
+  looked into. The constant of a comparison is pooled after the constants
+  of the statement it guards. tools/extab_renumber.py renews a unit's `@N -> @etb_/@eti_`
   keys after its functions were reordered.
 - JyugemuFlag.cpp / JyugemuReverseFlag.cpp are two files (each has its own
   "!(jobj->flags & JOBJ_USE_QUATERNION)"; a string twice in a candidate
@@ -1847,4 +1890,38 @@ the literals compile to the same code but reach .sdata2 in another order.
   needs the constant in a local (`float step = 0.012f; phase + step`).
   A local `Vec3 scale = { 0.75f, 0.75f, 0.75f };` declared at the point of
   use replaces the union copy from a named .rodata object.
+- tools/own_pool_manual.py UNIT LO HI: the carve step of own_pool.py for a
+  unit whose literals were restored by hand (checks the compiled .sdata2
+  against the target run first).
+- DrawNamCamImage.c: the white GXColor at the head of the pool is a
+  function-local `static const GXColor` (emitted where it is defined, in
+  front of the function's literals; a local initialiser copies at the
+  declaration, too early). `tan(0.7853982f)` folds the argument to a double
+  constant; the target keeps the float, which a local variable gives
+  (`halfFovy = 0.7853982f; tan(halfFovy)`); an inline tanf() still folds.
+- extlib.cpp owns 0x806D2FB8..0x806D2FC8 only. In front of it stand a
+  `const unsigned char` 1 (read by texPalette.cpp) and a `const` int 1
+  (read by extlib.cpp from memory). Defined in extlib.cpp in front of the
+  use, either as plain consts or as static class members, the int is
+  folded into the code; so they are another file's data, probably one
+  without code (left in autodata).
+- ItemEffectBus.c (0x806D34B0..0x806D3578), not done: its pool is not
+  literals but named constants. 64-bit masks, several of them 0, are
+  `static const unsigned long long` objects (C does not fold those: they
+  are loaded from .sdata2; an array of them would be over 8 bytes and land
+  in .rodata). The four 32-bit ones (1, 0x80, 0x20, 0x10) are loaded from
+  memory too, which a `static const unsigned int` is not (folded to `li`);
+  two 2-element arrays would fit. Names and grouping are not known.
+  ShadowBillboard.c has the same kind of pool (labels declared unsigned).
 
+
+### A dol that is 0x20 short after turning labels into literals
+
+`tools/data_order.json` names anonymous objects by their `@N` number. New
+literals in the file renumber them (game/extlib.cpp: the two assert strings
+went from `@183`/`@184` to `@181`/`@182`), the reorder step then finds no run
+and silently leaves the object as compiled. Symptom: every function matches,
+`main.dol` FAILED, and a section ends up shorter or longer. Find it by
+comparing the section sizes of `build/GNLJ82/src/<unit>.o` and
+`build/GNLJ82/obj/<unit>.o`, then fix the numbers from `nm` of the built
+object.
