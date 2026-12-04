@@ -21,7 +21,7 @@ void clStartNum_Unload(void);
 void clStartGo_Unload(void);
 void clRaceCountNum_Unload(void);
 }
-struct clTimeupDisp { static void Unload(); };
+#include "game/types/clTimeupDisp.h"
 
 extern "C" void HudManager_ShowTimeUp(HudManager *self) {
     if (!FlowSceneList_Contains(self->list.p, 0x13)) {

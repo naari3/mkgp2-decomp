@@ -64,22 +64,12 @@ public:
     VHolder<clFloatCntScheduler> seq3;
 };
 
-class clTimeupDisp : public clCTaskInterface {
-public:
-    clTimeupDisp(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), list(new clCTaskManager) {
-        clCTaskManager *l = list.p;
-        l->Add(new clTimeupTime(layer_, 0), 0);
-    }
-    virtual ~clTimeupDisp();
-    virtual void Finish();
-    virtual void Update();
-    virtual void Draw();
-    static void Unload();
-    static void Preload();
+#include "game/types/clTimeupDisp.h"
 
-    int layer;
-    VHolder<clCTaskManager> list;
-};
+inline clTimeupDisp::clTimeupDisp(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), list(new clCTaskManager) {
+    clCTaskManager *l = list.p;
+    l->Add(new clTimeupTime(layer_, 0), 0);
+}
 
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
     key1.Reset(new clFloatCntSchedule(11, lbl_806DACE0, lbl_806DACE4));
