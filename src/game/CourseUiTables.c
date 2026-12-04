@@ -17,7 +17,7 @@ int Round_GetLabelAnimId(int i) {
     return lbl_8039EC54[i];
 }
 
-int Cup_GetPanelSpriteId(int i) {
+short Cup_GetPanelSpriteId(int i) {
     return g_cupPanelSpriteIds[i];
 }
 

@@ -6,8 +6,6 @@
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 
-#pragma auto_inline off
-
 #include "game/types/Sprite.h"
 
 #include "game/types/ChoicePanel.h"

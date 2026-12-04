@@ -394,6 +394,28 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
 - SpecialFaceMesh_Raycast X bound: without the `(double)` conversion (plain
   `firstX = ray.endpoints[0].x`, or the endpoint read directly) 18 more lines
   differ. Kept.
+- Deeper tries (12-04, coordinator's request):
+  - PCBComm_Process: 36 layouts of the first phase store (where `phases` is
+    set, `phases[0]`/`*phases`/global, store before or after the copy), all 6
+    orders of the slots/sync/phases assignments, the copy written out with
+    the store in each position, `phases` initialised at its declaration, the
+    later `phase` cursor taken from the global: best is still the plain loop
+    from 0 (4 lines: the target creates the zero before the table address,
+    `lwz; li r8,0; lbz; li r29,sym`, the plain loop the other way round).
+  - EffectItemChainIndicator_Tick: the loop written out in the caller with
+    `&ec[1]` (or `ec + 1`, or Chain_UpdateEnds taking only `ends` and using
+    `&ends[1]` itself) is 2 lines off: the preheader is cursor, right, index;
+    the target has right, cursor, index. Any named `right` in the caller
+    (block, top of function, before or after `i`) moves `c` to another
+    register (139-149 lines); `right` passed into the helper, or the helper
+    with its own index, is 20-292. Passing the index as `int &` matches but is
+    the same fake as the pointer.
+    Also tried: a named `right` local inside Chain_UpdateEnds (taking only
+    `ends`) with the caller loop (5 lines), and the helper taking the index
+    by value (0 or the caller's `i`, 20 lines: index/cursor/right rotate).
+    Only the caller's own `i` gets r29, so the index has to be the caller's,
+    and a named `right` has to be a helper's local; no natural form found
+    that has both.
 - Left without a new idea (shapes from the permuter or traced passes, see their
   comments): clGame (5: ctor slot/rank temporaries, lap resets with
   opt_dead_assignments, shared loop index), CarBodyDamage ArmCrossCopy
@@ -2019,6 +2041,18 @@ piece of the port's C++ ABI bridge) and from typed members.
   clDN*) now take KartDriver; the mangled names became ...P10KartDriver...
   and the by-value KartStatus copy is ItemEffectBus's C++ copy ctor (its
   dtor is dtor_80091284). clCGameDN.cpp and RivalRun.c keep local views.
+  nsMenuUtil::clSpriteNode (12-04): one types/nsMenuUtilNodes.h for
+  clCSPartsTARanking, clFlowGpPlease, clFlowBtPlease and clFlowCard; one
+  constructor (x, y, id, layer, delay, flip), callers pass layer 7 and delay
+  20 or 30. Cup_GetPanelSpriteId returns short (lha; the short id parameter
+  then needs no extsh). clFlowBtPlease reads its own labels for the track
+  constants (MENUNODE_ZERO/ONE). Left: clFilterNode, whose inline Draw is
+  emitted in clFlowGpPlease and csSceneCoinMilage with each unit's own
+  constants (six labels; one body would need a macro for each); clStringNode
+  (clFlowBtPlease vs clFlowCard, different constructors and TU constants);
+  clCSPartsTARanking, whose full class needs MenuNodeVector.h's PtrVector
+  and types/PtrVec.h's PtrVec unified first (both define PtrVecBase; sharing
+  PtrVec's base leaves PtrVecData's dtor out of line).
   std::exception / logic_error / length_error (7) differ only in
   the message holder (WarpErrorString, RingShared, ClStr, SceneString, all
   MSL's _RefCountedPtr<char>); one <stdexcept> header needs those holders

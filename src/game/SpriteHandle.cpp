@@ -876,7 +876,6 @@ static inline SpriteHandle *GetHandle(int h) {
     return &g_SpriteHandlePool[(h - 1) % 500];
 }
 
-#pragma auto_inline off
 extern "C" void SpriteHandle_DrawAllLayers(void) {
     int i;
     SpriteHandle_Begin2D(g_spriteCachedPosMode);
@@ -893,7 +892,6 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
     GXSetCullMode(SpriteHandle_bss_806573A0.cullMode);
     HSD_StateInvalidate(-1);
 }
-#pragma auto_inline reset
 
 extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     float proj[4][4];

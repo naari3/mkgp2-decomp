@@ -23,22 +23,8 @@ inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
 static inline void FadeNodeIn(nsMenuUtil::clMenuNode *n) {
     n->tracks[0].SetAll(lbl_806D9E20, lbl_806D9E24, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
 }
+#include "game/types/nsMenuUtilNodes.h"
 namespace nsMenuUtil {
-
-/* Defined in game/clCSPartsTARanking.cpp. */
-class clSpriteNode : public clMenuNode {
-public:
-    clSpriteNode(int id, float x, float size) : clMenuNode(0, 20) {
-        text = id; layer = 7; flip = 0;
-        tracks[3].SetAll(x, x, lbl_806D9E24, lbl_806D9E20, x);
-        tracks[4].SetAll(size, size, lbl_806D9E24, lbl_806D9E20, size);
-    }
-    virtual ~clSpriteNode();
-    virtual void Draw();
-    short text;
-    int layer;
-    unsigned char flip;
-};
 
 class clFilterNode : public clMenuNode {
 public:

@@ -75,6 +75,9 @@ void CObj_DebugVizPathFlush(clCamera *);
 #define MENUNODE_SPRITE Sprite
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
+#define MENUNODE_ZERO lbl_806D9FA8
+#define MENUNODE_ONE lbl_806D9FAC
+#include "game/types/nsMenuUtilNodes.h"
 namespace nsMenuUtil {
 
 /* One line of text. */
@@ -98,21 +101,6 @@ public:
     unsigned char red, green, blue;
     char pad2BF;
     float scale;
-};
-
-/* One resource label. */
-class clSpriteNode : public clMenuNode {
-public:
-    clSpriteNode(short id, float y) : clMenuNode(0, 20), resource(id), layer(7), flag(0) {
-        tracks[3].SetAll(lbl_806D9FC8, lbl_806D9FC8, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FC8);
-        tracks[4].SetAll(y, y, lbl_806D9FAC, lbl_806D9FA8, y);
-    }
-    virtual ~clSpriteNode();
-    virtual void Draw();
-    short resource;
-    short pad8A;
-    int layer;
-    unsigned char flag;
 };
 
 /* A full-screen colour filter. */
@@ -600,10 +588,10 @@ clFlowBtPlease::clFlowBtPlease() {
         SetTrack(&entry->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
         RankingAdd(&list, entry);
     }
-    entry = new nsMenuUtil::clSpriteNode(Cup_GetPanelSpriteId(g_cupId), lbl_806D9FD8);
+    entry = new nsMenuUtil::clSpriteNode(lbl_806D9FC8, lbl_806D9FD8, Cup_GetPanelSpriteId(g_cupId), 7, 20);
     SetTrack(&entry->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
     RankingAdd(&list, entry);
-    entry = new nsMenuUtil::clSpriteNode(0x17AE, lbl_806D9FDC);
+    entry = new nsMenuUtil::clSpriteNode(lbl_806D9FC8, lbl_806D9FDC, 0x17AE, 7, 20);
     SetTrack(&entry->tracks[1], lbl_806D9FA8, lbl_806D9FE0, lbl_806D9FE4);
     nsMenuUtil::clMenuNode *trackOwner = entry;
     SetTrack(&trackOwner->tracks[2], lbl_806D9FAC, lbl_806D9FAC, lbl_806D9FAC);
