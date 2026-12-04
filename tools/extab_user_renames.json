@@ -1391,14 +1391,34 @@
   },
   "src/game/ItemObjectManager.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "@48": "@etb_8000B2FC",
-    "@49": "@eti_800239D8",
-    "@71": "@etb_8000B314",
-    "@72": "@eti_800239E4",
-    "@82": "@etb_8000B31C",
-    "@83": "@eti_800239F0",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@32": "@etb_8000B2C4",
+    "@33": "@eti_80023984",
+    "@80": "@etb_8000B2CC",
+    "@81": "@eti_80023990",
+    "@86": "@etb_8000B2D4",
+    "@87": "@eti_8002399C",
+    "@103": "@etb_8000B2DC",
+    "@104": "@eti_800239A8",
+    "@214": "@etb_8000B2E4",
+    "@215": "@eti_800239B4",
+    "@224": "@etb_8000B2EC",
+    "@225": "@eti_800239C0",
+    "@243": "@etb_8000B2F4",
+    "@244": "@eti_800239CC",
+    "@265": "@etb_8000B2FC",
+    "@266": "@eti_800239D8",
+    "@288": "@etb_8000B314",
+    "@289": "@eti_800239E4",
+    "@299": "@etb_8000B31C",
+    "@300": "@eti_800239F0",
+    "@320": "@etb_8000B334",
+    "@321": "@eti_800239FC",
+    "@399": "@etb_8000B34C",
+    "@400": "@eti_80023A08",
+    "@484": "@etb_8000B354",
+    "@485": "@eti_80023A14"
   },
   "src/game/BombItem_DropAndSpawnExplosionTick.c": {
     "extab_BombItem_DropAndSpawnExplosionTick": "@etb_8000B75C",
@@ -1413,10 +1433,6 @@
     "extabindex_BombItem_TickActive": "@eti_80023F90",
     "extab_BombItem_Update": "@etb_8000B704",
     "extabindex_BombItem_Update": "@eti_80023F9C"
-  },
-  "src/game/ItemObject_SpawnWithAlias.c": {
-    "@9": "@etb_8000B2EC",
-    "@10": "@eti_800239C0"
   },
   "src/game/VSModeIntro.cpp": {
     "__RTTI__11clJobRunner": "clJobRunner_RTTI_806CF1B0",
