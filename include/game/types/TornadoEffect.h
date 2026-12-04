@@ -68,6 +68,7 @@ struct TornadoEffect {
     int secondaryItem;
     TornadoEffect(unsigned char mode, KartDriver *driver, float x, float y, int chara,
                   unsigned char tires, float z);
+    ~TornadoEffect(); /* VisualEffectHolder_Dtor */
 };
 
 #endif

@@ -36,12 +36,9 @@ static inline int remap_item(int id) {
     return result;
 }
 
-/* fakematch (pragma): auto_inline off keeps ItemSpawner_TimedRemapAndSpawn
- * out of ISESlot_FrameUpdate, which calls it later in this unit.
- * natural: the plain definition, if the original form that is not
- * auto-inlined is found. */
-#pragma push
-#pragma auto_inline off
+/* The unit is built with -inline noauto (configure.py): only functions
+ * declared inline (remap_item) are expanded, so ISESlot_FrameUpdate keeps
+ * its call to this one. */
 void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     int itemId;
 
@@ -59,7 +56,6 @@ void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
         slot->subState++;
     }
 }
-#pragma pop
 
 #include "game/types/KartDriver.h"
 

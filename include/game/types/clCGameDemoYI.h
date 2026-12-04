@@ -8,7 +8,7 @@ struct clACamera;
 struct clNormal3D;
 struct CollisionFile;
 struct DemoDriver;
-struct DemoTornado;
+struct TornadoEffect;
 struct HSD_JObj;
 typedef float Mtx[3][4];
 
@@ -28,7 +28,7 @@ struct clCGameDemoYI : clCGameDemo {
     clNormal3D *normal;
     CollisionFile *collision;
     DemoDriver *driver;
-    DemoTornado *tornado;
+    TornadoEffect *tornado;
     Mtx matrix;
     HSD_JObj *joint;
     DemoCoinSet coins;

@@ -331,6 +331,14 @@ refuses a split there anyway.
   18eaab40a); clMnYesNoWindow, FaceEffect and BBox are false positives
   (docs/thread_tips.md).
 
+Lane 1's own fakematch marks (2026-12-04):
+- clFlowEntry_Poll: removed (76edf61e1). The unit is now built with
+  `-inline deferred,noauto` instead of an `auto_inline off` pragma around Poll.
+- clMnYesNoWindow_Create: kept. With `-inline deferred,noauto` the unit stops
+  inlining its implicit and template destructors (clMnSelYes/clMnSelNo dtors,
+  the VHolder and counter dtors come out of line), so `deferred,auto` and the
+  pragma around Create stay.
+
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
 ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written
@@ -1302,6 +1310,21 @@ Tried without result this round:
     middle; the old entry had all three last. mwld 1.3.2 seems to need every
     dropped entry after the kept ones, and which weak copies get dropped is
     not visible in the object. Reverted.
+    (12-04, lane 3) Two more tries, both reverted. (a) ~clMapAnimBase as
+    an ordinary definition in an .inc included at the END of the file, with
+    -sym on and no order entry: links, extab and .text come out in the
+    target order, but the three vtables (.data) and RTTI (.sdata) come out
+    reversed (Base, HSD, clMapAnim; target clMapAnim, HSD, Base): a vtable
+    is emitted when its key function is generated, so the target's Base
+    vtable being last means ~clMapAnimBase had no key function, i.e. the
+    in-class inline model is right. (b) In-class ~clMapAnimBase plus a
+    non-static `inline` AddAnimated: AddAnimated is no longer emitted,
+    .data/.sdata match, extab order is AddInstances, ~ChildVector (weak,
+    not in the target), ~clMapAnimBase, AddTracks (dropped), ...; mwld
+    still stops with ELF_gen.c 819 although the first entry is kept, so
+    819 is about dropped entries before kept ones in general. Next idea:
+    find why our build emits an out-of-line ~ChildVector (the target has
+    none in this unit's extab) and keep AddTracks from being emitted.
   - StrPcb_Lifetime_nm1: SOLVED (12-02) with ~StrPcbBuffer defined in a
     header included after StrPcb_Shutdown and -sym on. Same for
     clFlowCourse (fn_801D1684). A function whose extab entry is earlier than

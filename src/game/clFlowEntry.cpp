@@ -200,10 +200,8 @@ void SetRumbleMode(int a, int b, int c);
 void SetPcbScratchFlag_806d11a4(void);
 }
 
-/* fakematch (pragma): Update calls this, the deferred inliner would inline it.
- * natural: no pragma; the joined unit then inlines the call (Update 0x444 bytes). */
-#pragma push
-#pragma auto_inline off
+/* Update calls this and does not inline it: the unit is built with
+ * -inline deferred,noauto, so only functions marked inline are inlined. */
 extern "C" int clFlowEntry_Poll(clFlowEntry *self) {
     InputPlayer *pad;
     int peers;
@@ -235,4 +233,3 @@ extern "C" int clFlowEntry_Poll(clFlowEntry *self) {
     }
     return self->next;
 }
-#pragma pop
