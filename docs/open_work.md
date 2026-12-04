@@ -394,6 +394,22 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
 - SpecialFaceMesh_Raycast X bound: without the `(double)` conversion (plain
   `firstX = ray.endpoints[0].x`, or the endpoint read directly) 18 more lines
   differ. Kept.
+- Deeper tries (12-04, coordinator's request):
+  - PCBComm_Process: 36 layouts of the first phase store (where `phases` is
+    set, `phases[0]`/`*phases`/global, store before or after the copy), all 6
+    orders of the slots/sync/phases assignments, the copy written out with
+    the store in each position, `phases` initialised at its declaration, the
+    later `phase` cursor taken from the global: best is still the plain loop
+    from 0 (4 lines: the target creates the zero before the table address,
+    `lwz; li r8,0; lbz; li r29,sym`, the plain loop the other way round).
+  - EffectItemChainIndicator_Tick: the loop written out in the caller with
+    `&ec[1]` (or `ec + 1`, or Chain_UpdateEnds taking only `ends` and using
+    `&ends[1]` itself) is 2 lines off: the preheader is cursor, right, index;
+    the target has right, cursor, index. Any named `right` in the caller
+    (block, top of function, before or after `i`) moves `c` to another
+    register (139-149 lines); `right` passed into the helper, or the helper
+    with its own index, is 20-292. Passing the index as `int &` matches but is
+    the same fake as the pointer.
 - Left without a new idea (shapes from the permuter or traced passes, see their
   comments): clGame (5: ctor slot/rank temporaries, lap resets with
   opt_dead_assignments, shared loop index), CarBodyDamage ArmCrossCopy
