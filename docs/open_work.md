@@ -1922,7 +1922,8 @@ piece of the port's C++ ABI bridge) and from typed members.
   card/menu units were renamed after their RTTI class (see git log). When
   renaming a unit, configure.py's DATA_ALIGN4*_TUS lists name it without
   the extension, and `_inject_jvs_metrics_ctor_bridge` names
-  `CoinReward_fader` bare too. configure.py only emits units that the last
+  `triforce/jvsio` too (it gated on CoinReward_fader until that unit was
+  joined into clCpop.cpp, 12-04). configure.py only emits units that the last
   `dtk dol split` produced, so after a unit rename that touches one of
   these hard-coded lists run `build/tools/dtk dol split
   config/GNLJ82/config.yml build/GNLJ82` before configure, or its asserts

@@ -907,9 +907,7 @@ config.libs = [
             Object(Matching, "game/clCGameDN.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/clRaceCountNum.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clCoinDisp.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-RTTI on", "-inline deferred", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/TextRow_SetAlpha.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clCpop.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"], extab_padding=b"\x00\x00"),
-            Object(Matching, "game/CoinReward_fader.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clCrsDisp.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/FlashFx.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/clCSOrgKartModel.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto", "-RTTI on"]),
@@ -1739,7 +1737,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     text = build_ninja.read_text(encoding="utf-8")
     # The first configure after adding a split has no source edge yet. Ninja
     # runs SPLIT and regenerates this file before compiling the new object.
-    if "CoinReward_fader.o:" not in text:
+    if "jvsio.o:" not in text:
         return
     start = text.index("rule mwcc_sjis\n")
     end = text.index("\nrule ", start + 1)
@@ -1748,15 +1746,6 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     hook = " && $python tools/postprocess_sdata2.py $out $out"
     assert hook in rule
     rule = rule.replace(hook, " && $python tools/postprocess_extab_user.py $out" + hook, 1)
-    # EH-free TUs that only need the symbol renames (no `dtk extab clean`).
-    for tu in ("CoinReward_fader",):
-        target = f"build build\\GNLJ82\\src\\game\\{tu.replace('/', chr(92))}.o: mwcc_sjis_extab"
-        if sys.platform != "win32":
-            target = f"build build/GNLJ82/src/game/{tu}.o: mwcc_sjis_extab"
-        if _no_source_edge_yet(text, tu):
-            continue
-        assert target in text, target
-        text = text.replace(target, target.replace("mwcc_sjis_extab", "mwcc_sjis_ctor_bridge"), 1)
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
     for tu in ("triforce/jvsio",):

@@ -4196,19 +4196,13 @@ game/autodata/sdata2_806DAEC0.c:
 game/autodata/rodata_803C4B90.c:
 	.rodata     start:0x803C4B90 end:0x803C4BA8
 
-game/TextRow_SetAlpha.cpp:
-	.text       start:0x802170F0 end:0x8021713C
-
 game/clCpop.cpp:
 	extab       start:0x8001A53C end:0x8001A8D4
 	extabindex  start:0x8002A0B0 end:0x8002A1A0
-	.text       start:0x8021713C end:0x80218B28
+	.text       start:0x802170F0 end:0x80218B5C
 	.rodata     start:0x803C4BA8 end:0x803C4BF8
 	.data       start:0x804EDB90 end:0x804EDC20
 	.sdata      start:0x806D0450 end:0x806D0478
-
-game/CoinReward_fader.cpp:
-	.text       start:0x80218B28 end:0x80218B5C
 
 game/CreditHud.cpp:
 	extab       start:0x8001A8D4 end:0x8001A940

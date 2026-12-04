@@ -4426,6 +4426,7 @@
     "@92": "@eti_8002906C"
   },
   "src/game/clCpop.cpp": {
+    "__ct__12clIntCounterFv": "FlowFaderI_ctor",
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nwa__FUl": "AllocArray",
@@ -4516,9 +4517,6 @@
     "__dt__9PopupRootFv": "__dt__16clYTaskInterfaceFv",
     "__dt__17VHolder<7FadeKey>Fv": "__dt__29VHolder<18clFloatCntSchedule>Fv",
     "__dt__17VHolder<7FadeSeq>Fv": "__dt__30VHolder<19clFloatCntScheduler>Fv"
-  },
-  "src/game/CoinReward_fader.cpp": {
-    "__ct__12clIntCounterFv": "FlowFaderI_ctor"
   },
   "src/game/clDNFlash.cpp": {
     "@233": "sdata_806D0540_data_804EE068",
