@@ -467,6 +467,20 @@ Left separate, with why:
 - SND_AUX_REVERBHI, SND_AUX_CHORUS, SND_HOOKS (clsound_s25_private.h for
   ClSound/ClStream): same libc reason with musyx/musyx.h. snd_math.c and
   HSD_DObj (GXChannelPrivate.h) and DestructorChain did unify.
+Lane 1 second round (12-04, the clCSScene* names lane 2 handed over):
+  unified clCSSceneAttract + its nested clTaskInterface (types/
+  clCSSceneAttract.h, shared with clCSPartsPlayDemo, whose overrides are
+  Release/IsDone), clACamera, clLensFlare, clCSModel (clCSResultChallenge;
+  PtrHolder holds a clCSModel), clMenuInput (types/clMenuInput.h; users get
+  the inline dtor, clMenuInput.cpp defines CLMENUINPUT_DTOR_DEFINED) and the
+  teSingleton copies of clGame, RankLog and clItemBoxManager (types/
+  teSingleton.h with TESINGLETON_DTOR_SPECIALIZED; ms_instance renamed to the
+  old global in extab_user_renames.json). Not copies: clCSSceneEnding (one
+  definition) and nsEffectSteering::clAction vs nsEffectSpeed::clAction.
+  Left: clNormal3D in clCSOrgKartModel.cpp and KartPreview.c (the real
+  (const char *, int) constructor widens their unsigned char flag: clrlwi
+  diffs), clCSPartsTARanking (the PtrVecBase clash above), and
+  auto_ONKARTHIT's teSingleton (deferred unit).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
