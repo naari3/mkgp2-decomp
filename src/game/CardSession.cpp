@@ -1,6 +1,7 @@
 /*
- * 0x8020F290..0x8020F44C: card session steps (read/write kick, print and
- * eject) and the service trigger checks.
+ * 0x8020F220..0x8020F44C: card session flag reset and getters, the
+ * session steps (read/write kick, print and eject) and the service trigger
+ * checks.
  */
 
 #include "game/types/PlayerData.h"
@@ -24,6 +25,40 @@ int Sci2Card_GetUnpackStatusCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
 void card_eject_init(void);
 void CardSession_OnServiceTriggerAbort(void);
+void card_ping_clear_pending_flag(void);
+
+void CardSession_Reset(void) {
+    g_cardSessionAborted = 0;
+    g_cardSessionActive = 0;
+    g_cardSessionRwDone = 0;
+    g_cardSessionRwStarted = 0;
+    g_cardSessionFinished = 0;
+    g_cardSessionEjectRequested = 0;
+    g_cardSessionEjectStarted = 0;
+    g_cardSessionRwError = 0;
+    g_cardSessionEjectError = 0;
+    card_ping_clear_pending_flag();
+}
+
+int CardSession_GetEjectError(void) {
+    return g_cardSessionEjectError;
+}
+
+int CardSession_GetRwError(void) {
+    return g_cardSessionRwError;
+}
+
+unsigned char CardSession_IsFinished(void) {
+    return g_cardSessionFinished;
+}
+
+unsigned char CardSession_IsRwDone(void) {
+    return g_cardSessionRwDone;
+}
+
+unsigned char CardSession_IsRwStarted(void) {
+    return g_cardSessionRwStarted;
+}
 
 void CardSession_Step(void) {
     if (g_cardSessionActive && g_cardSessionFinished != 1) {

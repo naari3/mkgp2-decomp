@@ -1,3 +1,4 @@
+/* ---- PlayerData_GrantItem.c ---- */
 #include "game/PlayerData_GrantItemPrivate.h"
 #include "game/types/shared_data.h"
 /* Shared player-card constant pool, 0x8039C718..0x8039D8C0. */
@@ -272,3 +273,97 @@ void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
         }
     }
 }
+
+/* ---- PlayerData_ResolveUnlockedIdByIndex.c ---- */
+#pragma push
+#pragma exceptions off
+/* The same lookup as Resolve above, reading the extra flags as bytes of
+ * the card record. */
+static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int id) {
+    if (r->baseId == id && self[r->flagIdx + 0x121] == 1) {
+        return r->resultId;
+    }
+    return -1;
+}
+
+int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
+    int id;
+    int i;
+    int r;
+    const UnlockRemap *remap;
+
+    if (idx < 0 || (unsigned int)idx >= 0x79) {
+        return 0;
+    }
+    id = kItemBaseIdTable[idx];
+    remap = kItemUnlockRemap;
+    for (i = 0; i < 3; i++, remap++) {
+        r = CheckRemapBytes(self, remap, id);
+        if (r >= 0) {
+            id = r;
+            break;
+        }
+    }
+    return id;
+}
+#pragma pop
+
+/* ---- PlayerData_GrantSpecialItems.c ---- */
+#pragma push
+#pragma use_lmw_stmw on
+extern void SoundMgr_Play(int id);
+extern void SetCardVolumeFlagByte(unsigned char flag);
+
+void PlayerData_GrantSpecialItems(PlayerData *self, unsigned char a, unsigned char b, unsigned char c, int d) {
+    if (a == 1) {
+        PlayerData_GrantItem(self, 0x3A, 1);
+    }
+    if (b == 1) {
+        PlayerData_GrantItem(self, 0x3F, 1);
+    }
+    if (c == 1) {
+        PlayerData_GrantItem(self, 0x33, 1);
+    }
+    if (a == 1 || b == 1 || c == 1) {
+        SoundMgr_Play(1);
+        if (self->title == 0) {
+            self->title = 0x72;
+        }
+    }
+    self->volumeFlag = 1;
+    SetCardVolumeFlagByte(self->volumeFlag);
+    if (d == 0) {
+        return;
+    }
+}
+#pragma pop
+
+/* ---- PlayerData_RecordCupClear.c ---- */
+#pragma push
+#pragma use_lmw_stmw on
+#include "game/PlayerDataProgressPrivate.h"
+extern int g_pendingEnding;
+void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update) {
+    int pending = g_pendingEnding;
+    RoundResult *result = RoundResult_GetInstance();
+    result->ending = pending;
+    g_pendingEnding = -1;
+    if (update) {
+        PlayerData old = *self;
+        int normalized = cup;
+        int cc = g_ccClass;
+        if (cup >= 9 && cup <= 16) normalized = cup - 8;
+        if (mode == 0) {
+            if (CupRank(&old, cc, normalized) < 5) {
+                RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
+            }
+            if (self->cupRank[cc][normalized - 1] < 5) self->cupRank[cc][normalized - 1] = 5;
+        } else {
+            if (CupRank(&old, cc, normalized) < 10) {
+                RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
+            }
+            if (self->cupRank[cc][normalized - 1] < 10) self->cupRank[cc][normalized - 1] = 10;
+        }
+    }
+}
+#pragma pop

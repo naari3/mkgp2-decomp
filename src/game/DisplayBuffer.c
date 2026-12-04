@@ -1,4 +1,5 @@
-/* Four display-buffer descriptors, their links, and render state.
+/* Four display-buffer descriptors, their links, and render state, and the
+ * lookup of one descriptor by index.
  * The TU owns the three .bss arrays, so the loop addresses them from one pooled base.
  * Built as C++: C++ lays out the uninitialized arrays in definition order (C uses first-use order). */
 typedef struct DisplayBufferState {
@@ -16,6 +17,16 @@ BufferEntry g_displayBufferEntries[4];
 BufferLink g_displayBufferLinks[4];
 DisplayBufferState g_displayBufferStates[4];
 }
+extern "C" int GetDisplayBufferIndex(void);
+
+/* Out of range [0, 3]: the current display buffer. */
+extern "C" int *DisplayBuffer_GetByIndex(int idx) {
+    if (idx < 0 || idx > 3) {
+        idx = GetDisplayBufferIndex();
+    }
+    return &g_displayBufferEntries[idx].a;
+}
+
 extern "C" void *GetDisplayContext(int);
 extern "C" void DisplayBuffers_Reset(void) {
     DisplayBufferState *state;

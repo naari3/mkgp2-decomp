@@ -8,4 +8,9 @@ typedef struct AnimRow {
     void **shape;
 } AnimRow;
 
+/* The public symbol of a model archive: the rows of the file. */
+typedef struct AnimRows {
+    AnimRow **rows;
+} AnimRows;
+
 #endif /* GAME_TYPES_ANIMROW_H */
