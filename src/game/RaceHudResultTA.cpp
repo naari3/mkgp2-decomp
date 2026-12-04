@@ -58,7 +58,7 @@ struct clCSPartsAppearGhost;
 
 struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     clCSPartsAppearGhost() : clCSPartsMsgWindow() {}
-    virtual void m20();
+    virtual void DrawMessage();
     virtual ~clCSPartsAppearGhost();
     void PrintClassNames();
 };
@@ -127,7 +127,7 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
 
 
 
-void clCSPartsAppearGhost::m20() {
+void clCSPartsAppearGhost::DrawMessage() {
     Put(0x580, 0, 134.0f, lbl_806D7D68, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60);
     if (isJapanese() == 1) {
         Print(-212.0f, -52.0f, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, "Staff ghost car");

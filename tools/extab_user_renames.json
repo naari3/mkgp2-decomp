@@ -2693,7 +2693,6 @@
     "@183": "@eti_80025088"
   },
   "src/game/PushPrompt.c": {
-    "m20__18clCSPartsMsgWindowFv": "fn_80141A6C",
     "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
     "extab_fn_80141B08": "@etb_8000D7EC",
     "extabindex_fn_80141B08": "@eti_800250AC",
@@ -7953,7 +7952,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
-    "m20__20clCSPartsAppearGhostFv": "fn_8014AC48",
     "__RTTI__18clCSPartsMsgWindow": "data_8048EEE8_data_806CF800",
     "__RTTI__17clCSPartsInerface": "lbl_806CF7F8",
     "@207": "@etb_8000E2A8",
