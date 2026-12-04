@@ -5,7 +5,6 @@
 #include "game/Scene_80163C68Private.h"
 
 struct Checkpoint163 { int pad0; float x, y, z; };
-struct ResultKart163 { char pad0[0x23c]; int position; };
 
 extern "C" {
 extern int g_raceFrameCounterLo2digits, g_finalRacePosition, g_raceResultCode;

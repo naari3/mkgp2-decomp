@@ -1,7 +1,7 @@
 #include "game/Scene_80164614Private.h"
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
-#include "game/types/CarObjectView.h"
+#include "game/types/CarObject.h"
 #include "game/types/DemoRace.h"
 #include "game/types/clShadow.h"
 namespace DeleteView {
@@ -308,7 +308,7 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
             KartItem_OnFallOffOrDeath(g_carObjects[0]);
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
             ItemSelect_Reset(g_itemSelects[0], 0);
-            g_finalRacePosition = ((ResultKart163 *)g_playerRenderObj)->position;
+            g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(s->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(s->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
@@ -482,7 +482,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     variant[0x2d0] = 1;
     void *select = new ItemSelect(s->slot, 0);
     g_itemSelects[0] = select;
-    ((CarObjectView *)g_carObjects[0])->itemSelect = select;
+    ((CarObject *)g_carObjects[0])->itemSelect = select;
     ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->itemSelect = g_itemSelects[0];
     if (g_itemChoiceMode == 1) {
         ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
