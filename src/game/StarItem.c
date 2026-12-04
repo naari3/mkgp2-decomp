@@ -121,14 +121,8 @@ void StarItem_BoundToVictimTick(Item *, StarWork *);
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 
 /* --- asm function bodies (.text order = fn address order) --- */
-typedef struct StarDriverFlags {
-    unsigned char pad0[0x10];
-    unsigned long long bits;
-} StarDriverFlags;
-typedef struct StarDriver {
-    unsigned char pad0[0x304];
-    StarDriverFlags *flags;
-} StarDriver;
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
 
 void StarItem_BoundToVictimTick(Item *item, StarWork *work)
 {
@@ -209,7 +203,7 @@ void StarItem_BoundToVictimTick(Item *item, StarWork *work)
             Item_SpawnHitBurstParticles((void *)item, (void *)work, 3, lbl_806D63F8);
             work->timer2 = 10;
         }
-        if (work->timer3 == 0 && (((StarDriver *)work->target)->flags->bits & 0x10000ULL)) {
+        if (work->timer3 == 0 && (((KartDriver *)work->target)->itemBus->mask & 0x10000ULL)) {
             if (work->target != 0) Mtx44_GetTranslation_RowMajor(&work->delta, KartDriver_GetKartRootMtx(work->target));
             JointByName_GetMatrix4x4Transposed(spriteMtx, item->sprite, lbl_80330380);
             Mtx44_GetTranslation_ColMajor(&item->pos, spriteMtx);

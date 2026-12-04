@@ -1,12 +1,5 @@
-typedef struct ItemFlags {
-    unsigned char pad[0x10];
-    unsigned long long flags;
-} ItemFlags;
-
-typedef struct KartMovementView {
-    unsigned char pad[0x304];
-    ItemFlags *itemFlags;
-} KartMovementView;
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
 
 typedef struct ItemGuardHolder {
     unsigned char pad[4];
@@ -17,7 +10,7 @@ typedef struct KartItemUser {
     unsigned char pad_00[0x10];
     int player;
     unsigned char pad_14[0x18];
-    KartMovementView *movement;
+    KartDriver *movement;
     unsigned char pad_30[0x10];
     ItemGuardHolder *guards;
     unsigned char pad_44[0xC];
@@ -34,10 +27,10 @@ extern unsigned char RenderObj_UseItem(void *, unsigned char, unsigned char);
 extern signed char ItemClass_GetFlagByte1(int);
 extern void RankLog_OnPlayerVictory(void *, int, int);
 
-static inline unsigned char has_flag(ItemFlags *flags, unsigned long long mask) {
+static inline unsigned char has_flag(ItemEffectBus *flags, unsigned long long mask) {
     unsigned char result;
 
-    if ((flags->flags & mask) == 0) {
+    if ((flags->mask & mask) == 0) {
         result = 0;
     } else {
         result = 1;
@@ -63,7 +56,7 @@ int ItemUse_Gateway(KartItemUser *kart, int item, float distance) {
     if (Field4NotMinusOne(kart->slot) == 1) {
         return 0;
     }
-    if (has_flag(kart->movement->itemFlags, 0x40000000) == 1) {
+    if (has_flag(kart->movement->itemBus, 0x40000000) == 1) {
         return 0;
     }
     if (ItemStateGuard_IsActive(kart->guards->guard) == 1) {
