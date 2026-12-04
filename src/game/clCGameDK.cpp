@@ -712,7 +712,7 @@ clCGameDK::clCGameDK() {
     }
     {
         KartDriver *r = CarObject_GetRenderObj(car);
-        r->forceDraw = 1;
+        r->localPlayer = 1;
     }
     SetPlayerCarObject(car);
     KartMovement_EquipItem(CarObject_GetRenderObj(car), 6);

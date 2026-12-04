@@ -111,7 +111,7 @@ struct KartDriver {
     /* 0x2C5 */ unsigned char pad_2C5[0x3];
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;  /* also: section */
-    /* 0x2D0 */ unsigned char forceDraw;  /* also: mode2Enabled, sound, special, startSlot; WeatherSystem and HitMessageOverlay read it as "this is a player's kart" */
+    /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, WeatherSystem: player */
     /* 0x2D1 */ unsigned char pad_2D1[0xB];
     /* 0x2DC */ void *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
@@ -131,8 +131,8 @@ struct KartDriver {
     /* 0x344 */ struct ItemUseStats *itemStats;
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
     /* 0x349 */ unsigned char pad_349[0x13];
-    /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (forceDraw == 1 only) */
-    /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (forceDraw == 1 only) */
+    /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (localPlayer == 1 only) */
+    /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (localPlayer == 1 only) */
     /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */
     /* 0x368 */ unsigned char freezeAnim;
     /* 0x369 */ unsigned char pad_369[0x3];

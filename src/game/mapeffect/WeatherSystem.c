@@ -368,7 +368,7 @@ void WeatherSystem_Update(WeatherSystem *w) {
         for (i=0;i<8;++i) {
             KartDriver *k=GetKartSlotKartVariant(i);
             if (k) {
-                if (k->forceDraw) w->player=i;
+                if (k->localPlayer) w->player=i;
                 PSMTXCopy(KartDriver_GetKartRootMtx(k), &w->matrix[i][0][0]);
             }
         }

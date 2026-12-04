@@ -255,10 +255,10 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     if (g_hitMessageActive == 0) {
         return 0;
     }
-    if (dst->forceDraw == 0) {
+    if (dst->localPlayer == 0) {
         return 0;
     }
-    if (src->forceDraw == 1) {
+    if (src->localPlayer == 1) {
         return 0;
     }
     if (playSe == 1) {

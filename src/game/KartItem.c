@@ -2305,7 +2305,7 @@ unsigned char pad_2B2[0xE];
 long currentItemId;
 unsigned char pad_2C4[0x8];
 int coins;
-unsigned char forceDraw;
+unsigned char localPlayer;
 unsigned char pad_2D1[0xB];
 void *seSlots[10];
 struct ItemEffectBus *itemBus;
@@ -2905,7 +2905,7 @@ int KartDriver_Render(KartDriverView *self, int mode)
 Vec pos;
 Vec camPos;
 float dist;
-if (self->forceDraw == 0 && KartDriver_IsHidden(self) == 1) {
+if (self->localPlayer == 0 && KartDriver_IsHidden(self) == 1) {
 return 1;
 }
 if (self->visible == 0) {
@@ -3541,7 +3541,7 @@ self->other=new Normal3D((void *)character->other,0);
 self->rank=slot; self->raceSlot=slot;
 if (!self->model || !self->driver || !self->animation || !self->other) return 0;
 RaceSlot_SetDriverPtr(self->raceSlot,self);
-if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
+if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->localPlayer=1; else self->localPlayer=0;
 self->matrixSource=matrix;
 self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
 Object_BindMatrixSource(self->model,(float (*)[4])matrix,0);
@@ -3665,7 +3665,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     if (mode==2 || mode==3) { self->lodMid=0; self->lodFar=0; }
     else { self->lodMid=new Normal3D((void *)model->mid,0); self->lodFar=new Normal3D((void *)model->low,0); }
     RaceSlot_SetDriverPtr(self->raceSlot,self);
-    if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
+    if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->localPlayer=1; else self->localPlayer=0;
     self->matrixSource=matrix;
     self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
     Object_BindMatrixSource(self->model,(float (*)[4])matrix,0);
@@ -3771,7 +3771,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
         self->bazookaDashMushroomJoint=ResolveJointByName(self->accessory,lbl_802EAD80);
         self->bazookaKillerJoint=ResolveJointByName(self->accessory,lbl_802EADA0);
     }
-    if (self->forceDraw==1) {
+    if (self->localPlayer==1) {
         self->fAllDisp=(struct KartHelper *)new HUD28();
         self->mslDisp=(struct KartHelper *)new HUD16();
         HUD28 *h28=(HUD28 *)self->fAllDisp;
@@ -3783,7 +3783,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
     self->effectState=new EffectState(self);
     self->itemStats=new ItemUseStats(self);
-    if (self->forceDraw!=0) { self->rubDisp=(struct KartHelper *)new HUD12(); self->rubStar=(struct KartHelper *)new HUD36(); }
+    if (self->localPlayer!=0) { self->rubDisp=(struct KartHelper *)new HUD12(); self->rubStar=(struct KartHelper *)new HUD36(); }
     else { self->rubDisp=0; self->rubStar=0; }
     self->rubDispId=-1;
     return 1;

@@ -1225,7 +1225,7 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
             }
         } }
     }
-    if (g_gameMode == 2 && payload->kart->forceDraw == 0) return;
+    if (g_gameMode == 2 && payload->kart->localPlayer == 0) return;
     if (enabled && edge) {
         { int variant; for (variant = 0; variant < 2; ++variant) {
             if (variant != 0 && payload->kart->visible_238 == 0) continue;
