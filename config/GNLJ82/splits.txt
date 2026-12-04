@@ -3229,21 +3229,16 @@ game/kartmove/KartMovement.cpp:
 	extabindex  start:0x800273D4 end:0x800274E8
 	.text       start:0x801999E0 end:0x8019F5BC
 
-game/sprite/Sprite.c:
-	extab       start:0x80012980 end:0x80012A50
-	extabindex  start:0x800274E8 end:0x80027620
-	.text       start:0x8019F5BC end:0x801A1714
+game/sprite/Sprite.cpp:
+	extab       start:0x80012980 end:0x80012A60
+	extabindex  start:0x800274E8 end:0x80027638
+	.text       start:0x8019F5BC end:0x801A1798
+	.ctors      start:0x802E8914 end:0x802E8918
+	.bss        start:0x80678970 end:0x80678A0C
 	.sdata2     start:0x806D97D8 end:0x806D97E8
 
 game/autodata/sdata2_806D97E8.c:
 	.sdata2     start:0x806D97E8 end:0x806D9848
-
-game/sprite/SprMgr_global.cpp:
-	extab       start:0x80012A50 end:0x80012A60
-	extabindex  start:0x80027620 end:0x80027638
-	.text       start:0x801A1714 end:0x801A1798
-	.ctors      start:0x802E8914 end:0x802E8918
-	.bss        start:0x80678970 end:0x80678A0C
 
 game/voice/RaceVoice.c:
 	extab       start:0x80012A60 end:0x80012BA8
