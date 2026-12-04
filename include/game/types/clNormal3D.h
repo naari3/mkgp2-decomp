@@ -2,11 +2,11 @@
 #define GAME_TYPES_CLNORMAL3D_H
 
 struct HSD_JObj;
-struct AnimRow;
+#include "game/types/AnimRow.h"
 struct Quat;
 
 /* A model loaded from a .dat archive (clNormal3D_Load). 0x5C bytes. The
- * constructor is in clNormal3D_Construct.c; the destructor is
+ * class file is src/game/clNormal3D.cpp; the destructor there is
  * Object_DtorWithGXSync. */
 struct clNormal3D {
     unsigned char _pad_00;        /* +0x00 */
@@ -18,11 +18,11 @@ struct clNormal3D {
     float y;              /* +0x0c */
     float z;              /* +0x10 */
     float x;              /* +0x14 */
-    int   pos_18;         /* +0x18 */
+    void *mtx_18;         /* +0x18: when set, the getters use this matrix, not the root joint */
     int   pos_1c;         /* +0x1c */
     Quat *savedRotation;  /* +0x20: joint rotations kept across Exec */
     void *archive;        /* +0x24 */
-    void *sceneData;      /* +0x28 */
+    AnimRows *sceneData;  /* +0x28: the archive's public symbol */
     HSD_JObj *root;       /* +0x2c */
     void *model;          /* +0x30 */
     AnimRow *row;         /* +0x34: the attached animation */
@@ -34,10 +34,10 @@ struct clNormal3D {
     int   count;          /* +0x44: entries in table, -1 before Load */
     unsigned char enabled;        /* +0x48 */
     unsigned char _pad_49[3];     /* +0x49 */
-    float alpha_4c;       /* +0x4c */
-    float alpha_50;       /* +0x50 */
-    float alpha_54;       /* +0x54 */
-    float alpha_58;       /* +0x58 */
+    float colorR;       /* +0x4c */
+    float colorG;       /* +0x50 */
+    float colorB;       /* +0x54 */
+    float colorA;       /* +0x58 */
     clNormal3D(const char *file, int useSkinModel);
     ~clNormal3D();
 };

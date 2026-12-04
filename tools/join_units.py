@@ -11,6 +11,11 @@ that differ from the first unit's (`exceptions`, `use_lmw_stmw`,
 on`, a C unit joined into a C++ file is wrapped in `extern "C" { }`). Any other difference in flags stops the
 tool. splits.txt, configure.py and tools/extab_user_renames.json follow.
 
+`--cpp game/Name.cpp` writes the joined file under that new name as C++: for
+a C unit followed by the C++ unit of the same class. C units go inside
+`extern "C" { }`; fix what C++ refuses (a `void *` assigned to a typed
+pointer), keep plain `static` helpers plain (docs/thread_tips.md).
+
 `--reverse` writes the blocks last unit first, for units built with
 `-inline deferred` (generated in the reverse of the source order).
 
@@ -65,7 +70,12 @@ def split_block(sp, unit):
 
 def main():
     rev = '--reverse' in sys.argv
-    units = [a for a in sys.argv[1:] if a != '--reverse']
+    args = [a for a in sys.argv[1:] if a != '--reverse']
+    cpp = None   # --cpp game/Name.cpp: the joined file, C units inside extern "C"
+    if '--cpp' in args:
+        k = args.index('--cpp'); cpp = args[k + 1]; del args[k:k + 2]
+        if not cpp.endswith('.cpp') or os.path.exists(os.path.join(ROOT, 'src', cpp)): die('--cpp wants a new .cpp path')
+    units = args
     if len(units) < 2: die(__doc__)
     conf = open(os.path.join(ROOT, 'configure.py')).read()
     sp = open(op.SPLITS).read()
@@ -111,13 +121,19 @@ def main():
         body = open(os.path.join(ROOT, 'src', i['unit'])).read().rstrip('\n') + '\n'
         # only what differs from the command line the joined file keeps (the first unit's)
         prag = ['#pragma %s %s' % (k, i['st'][k]) for k in ('exceptions', 'use_lmw_stmw', 'readonly_strings') if i['st'][k] != first['st'][k]]
-        if i['cpp'] and not first['cpp']: prag.append('#pragma cplusplus on')
+        if i['cpp'] and not first['cpp'] and not cpp: prag.append('#pragma cplusplus on')
         head = ['/* ---- %s ---- */' % os.path.basename(i['unit'])]
         if prag: head += ['#pragma push'] + prag
         # a C unit in a C++ file: its functions keep their unmangled names
-        if first['cpp'] and not i['cpp']: body = 'extern "C" {\n' + body + '}\n'
+        if (first['cpp'] or cpp) and not i['cpp']: body = 'extern "C" {\n' + body + '}\n'
         parts.append('\n'.join(head) + '\n' + body + ('#pragma pop\n' if prag else ''))
     if rev: parts.reverse()   # -inline deferred: the file is generated last function first
+    old_first = first['unit']
+    if cpp:
+        os.remove(os.path.join(ROOT, 'src', old_first))
+        conf = conf.replace('"%s"' % old_first, '"%s"' % cpp)
+        sp = re.sub(r'^%s:\n' % re.escape(old_first), cpp + ':\n', sp, flags=re.M)
+        first['was'] = old_first; first['unit'] = cpp
     open(os.path.join(ROOT, 'src', first['unit']), 'w').write('\n'.join(parts))
     for i in info[1:]: os.remove(os.path.join(ROOT, 'src', i['unit']))
     # configure.py: the first line stays, with the last unit's extab padding
@@ -162,7 +178,7 @@ def main():
                 exn[('extabindex', fn)] = nat.get(('extabindex', off))
                 if tb: exn[('extab', fn)] = tb
             for i in info:
-                u = i['unit']
+                u = i.get('was', i['unit'])
                 if u not in old: continue
                 eo = op.Elf(old[u])
                 orl = {off: eo.syms[ri >> 8][0] for off, ri, add in eo.relocs('extabindex')}
@@ -188,8 +204,8 @@ def main():
                     keys[nk] = val
     # text edit of the json (never json.dump: the file's layout is kept)
     t = ren_text
-    for i in info:
-        a = t.find('  "src/%s": {\n' % i['unit'])
+    for name in [old_first] + [i['unit'] for i in info[1:]]:
+        a = t.find('  "src/%s": {\n' % name)
         if a < 0: continue
         b = t.index('\n  }', a) + len('\n  }')
         if t[b:b + 1] == ',': b += 1
