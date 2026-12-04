@@ -310,6 +310,27 @@ rename sections). What it showed:
   marked fakematch is left (`auto_inline off` around ResourceSlot_Load) and
   the float pool is not owned yet; docs/thread_tips.md, "Sprite handle TU".
 
+Units that span a float pool boundary (`float_pool_bounds.py --check`, lane 1
+below 0x80180000, 2026-12-04). Most of the 44 hits are false positives: the
+check counts a read of any earlier pool entry. /mnt/project-files/decomp/tools/realspan.py
+restarts the scan at each unit's start and keeps only repeats inside the unit
+(6 hits). Before splitting, check the extab order: an entry of a late function
+sitting among early ones (a "reversed extab group") proves one TU, and dtk
+refuses a split there anyway.
+- ResourceTable_GetFlagsByte.c: real. NokoNokoChallenge_HandleBrakeInput reads
+  .sdata2 0x806D6E40, after MiniGame.c's named step-table end markers, so it,
+  NokoNokoChallenge.c and NokoNokoChallenge_TransitionToResult.c joined
+  MiniGame.c (3e541db30; the C pieces under `#pragma cplusplus off`).
+- clCpop.cpp: one TU. clCpopSuccess::Finish's extab entry (0x8001A56C) lies
+  between ~TextRow's and clCpop's, so TextRow is generated inside clCpop.cpp;
+  the 1.0f at 0x806DAED0 and again at 0x806DAED8 is not a TU boundary.
+- clCSSceneAttract.cpp: one TU. The extab entries for clTaskInterface's dtor
+  and CardBrowseList_ctor (the last functions) sit at 0x8000E8D4..0x8000E8EC,
+  among the first functions' entries.
+- Lane 2 did the rest: clMnLabel (FlowFaderF_ctor moved to clMnBackTask,
+  18eaab40a); clMnYesNoWindow, FaceEffect and BBox are false positives
+  (docs/thread_tips.md).
+
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
 ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written
