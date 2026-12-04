@@ -36,23 +36,12 @@ static inline bool KartHidden(KartDriver *k) {
     return (k->itemBus->mask & 0x8000000000ULL) != 0;
 }
 
-struct PathEntry {
-    char pad0[4];
-    int id;
-    char pad8[0x90 - 8];
-    KartDriver *kart;
-};
 
 #include "game/types/TireSprite.h"
 
 #include "game/types/FaceSprite.h"
 
 #include "game/EnemyFaceClasses.h"
-
-struct FaceRequest {
-    KartDriver *kart;
-    int arg;
-};
 
 extern "C" {
 extern void *g_tireSpriteTextures[2];
