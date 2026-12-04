@@ -948,7 +948,7 @@ extern "C" unsigned char PathFollower_IsItemLocked(DriveBehavior *self) {
     return self->itemLocked;
 }
 
-extern "C" unsigned char fn_801DEC5C(DriveBehavior *self) {
+extern "C" unsigned char DriveBehavior_GetWpType9Flag(DriveBehavior *self) {
     return self->flag15;
 }
 

@@ -1,6 +1,6 @@
 #ifndef GAME_THINKBOXSINIT_H
 #define GAME_THINKBOXSINIT_H
-void fn_801EC3DC(void) {
-lbl_806D1920 = fn_801DE7C4() * 0x3C;
+void __sinit_ThinkBoxCreate_cpp(void) {
+lbl_806D1920 = EnemyParam_GetStartPhaseSeconds() * 0x3C;
 }
 #endif

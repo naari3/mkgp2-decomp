@@ -1311,7 +1311,8 @@ Not done, with what is known:
   `__sinit`: BattleContinueSceneTimer.cpp and clCSSceneNextRaceBTTimer.cpp
   are folded into their files (define the dynamic const in the file, give
   the unit the `.ctors` and `.sbss` ranges, rename `__sinit_<old>_cpp` in
-  symbols.txt). Left: PathFollowerCooldown.cpp (lane 3) and the clMnCard
+  symbols.txt). PathFollowerCooldown.cpp is folded into PathFollower.cpp
+  (12-04). Left: the clMnCard
   ones (lane 2; CardCreditFlow needs `-sym on`, see docs/open_work.md).
 
 ### Batch joins (2026-12-04)
@@ -1390,3 +1391,37 @@ csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the
 last function of the file after the constructor.
+
+DrawEffect*Fx (7 units, `-inline deferred`, .text 0x800B510C..): not joined.
+The pools of SmokeFx .. CoinFx are contiguous (0x806D53E0..0x806D5850), but
+between KartFx's owned piece (0x806D51A0..51BC) and SmokeFx lie two autodata
+files (0x806D51BC..0x806D53E0) that only KartFx reads: they are the rest of
+KartFx's pool. KartFx's compiled pool has the same 143 values as the target
+run in another order from the 8th word on (target: 2, 0, 1, 0.1, 5, 3, 0.2,
+0.05, 15, 500, -20 ..; ours: 15, 0, 500, -20, 5, 0.2, 1, 0.5 ..), hidden so
+far because postprocess_sdata2 turns the literals into the labels. So
+something that uses 2.0, 0.0, 1.0, 0.1 is generated before the function
+that uses 15.0 / 500.0 / -20.0. Fix that order first, then KartFx can own
+0x806D51A0..0x806D53E0 and the seven units join with `join_units.py
+--reverse`.
+
+ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
+joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
+and one copy of each pool value, the target has two of each (.sdata 0x48
+against 0x38, .sdata2 0x78 against 0x48). Duplicate RTTI objects or pool
+values inside a candidate range are the sign of a file boundary; the batch
+check's section sizes catch it.
+
+More of 12-04: ZoneVisibility.cpp = ZoneVisibilityUpdate.cpp +
+ZoneVisibility.cpp (one prototype of ResolveJointByName too many). Not
+joined, with the reason:
+- MemoryManager_Alloc + TimedFree + New: Alloc is built with
+  SCOPEDTIMER_OUTOFLINE_DTOR (the timer's destructor is called), TimedFree
+  expands the same destructor inline; one file cannot have both as the
+  header is written.
+- InputCmdDetect.c + InputCmdLifetime.cpp: the first is C, the second
+  derives a C++ struct from the C view. The original is one C++ file
+  (cmd.cpp); joining means making the whole file C++ and adding the mangled
+  names of its functions to the rename table.
+- QuadFrame_FromPackedCorners.c + QuadFrame_FromCornerPtrs.c: the second is
+  C++ in a .c file and the first calls it with `float *` arguments.

@@ -1844,7 +1844,7 @@ void PhysicsState_SetYaw(clEnemyRunInterface *self, float v) { self->yaw = v; }
 void PhysicsState_SetMatrixYaw(clEnemyRunInterface *self, float v) { self->matrixYaw = v; }
 void PhysicsState_SetCollidedObject(clEnemyRunInterface *self, void *obj) { self->collidedObject = obj; }
 void PhysicsState_SetAvoidance(clEnemyRunInterface *self, unsigned char v) { self->avoidanceEnabled = v; }
-void fn_801EC7F0(clEnemyRunInterface *self, unsigned char flag) {
+void PhysicsState_SetItemHitMode(clEnemyRunInterface *self, unsigned char flag) {
     if (flag) {
         self->fieldC4 = 2;
     } else {

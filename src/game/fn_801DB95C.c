@@ -1,7 +1,7 @@
 extern void *Alloc(int size);
 extern void *lbl_806D1890;
 
-void *fn_801DB95C(void) {
+void *EnemyItemTable_GetAux(void) {
     if (lbl_806D1890 == 0) {
         lbl_806D1890 = Alloc(1);
     }

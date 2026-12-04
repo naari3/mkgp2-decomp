@@ -1,6 +1,50 @@
-#include <game/PathFollowerPrivate.h>
-
+/*
+ * The AI path follower @ 0x801DB994..0x801DC510: the small accessors, the
+ * update and init, and the static initializer of the two cooldown
+ * constants that closes the unit.
+ */
+#include "game/PathFollowerPrivate.h"
 #include "game/types/AIPairRecord.h"
+
+extern "C" {
+int Path_GetTotalCount(PathCursor *path);
+void *Path_GetWaypointPtr(PathCursor *path, int idx);
+int Path_GetCurrentIndex(PathCursor *path);
+}
+
+extern "C" void PathFollower_RequestPath(PathFollower *self, int value) {
+    self->requested = value;
+}
+
+extern "C" int PathFollower_FindNearestWaypoint(PathFollower *self, float x, float y, float z, float maxDist) {
+    return Waypoint_FindNearest(self->cursor.p, 0, x, y, z, maxDist);
+}
+
+extern "C" void *PathFollower_GetWaypointAhead(PathFollower *self, int offset) {
+    FollowerCursor *path = self->cursor.p;
+    int total = Path_GetTotalCount(path);
+    return Path_GetWaypointPtr(path, (offset + Path_GetTotalCount(path)) % total);
+}
+
+extern "C" FollowerCursor *PathFollower_GetCursor(PathFollower *self) {
+    return self->cursor.p;
+}
+
+extern "C" int PathFollower_GetWaypointIndex(const PathFollower *self) {
+    return Path_GetCurrentIndex(self->cursor.p);
+}
+
+extern "C" int PathFollower_GetPath(PathFollower *self) {
+    return self->path;
+}
+
+extern "C" void PathFollower_SetWaypointIndex(PathFollower *self, int index) {
+    PathCursor_SetIndex(self->cursor.p, index);
+}
+
+extern "C" void PathFollower_AdvanceWaypoint(PathFollower *self) {
+    Waypoint_Advance(self->cursor.p);
+}
 extern "C" {
 extern int g_gameMode, g_totalLaps;
 extern const int g_pathFollowerCooldown;
@@ -173,3 +217,17 @@ PathFollower::PathFollower(KartDriver *owner, int id)
     requested = -1;
 }
 
+/*
+ * The two cooldown lengths of the path follower in frames (static
+ * initializer at 0x801DC4DC, after PathFollower_Init and its destructor).
+ * PathFollower_Update reads the first one across stores, which only a
+ * const object allows: constants initialised from calls the compiler could
+ * not fold. Nothing reads the second.
+ */
+extern "C" {
+int PathFollower_GetCooldownSeconds(void);
+int PathFollower_GetCooldown2Seconds(void);
+}
+
+extern const int g_pathFollowerCooldown = PathFollower_GetCooldownSeconds() * 60;
+extern const int lbl_806D189C = PathFollower_GetCooldown2Seconds() * 60;

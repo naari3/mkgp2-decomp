@@ -3321,15 +3321,10 @@ game/HomingMarker.cpp:
 game/FloatClampWrap.cpp:
 	.text       start:0x80173F5C end:0x80173FA4
 
-game/ZoneVisibilityUpdate.cpp:
-	extab       start:0x80010A4C end:0x80010A54
-	extabindex  start:0x8002651C end:0x80026528
-	.text       start:0x80173FA4 end:0x80174090
-
 game/ZoneVisibility.cpp:
-	extab       start:0x80010A54 end:0x80010A94
-	extabindex  start:0x80026528 end:0x80026558
-	.text       start:0x80174090 end:0x80174698
+	extab       start:0x80010A4C end:0x80010A94
+	extabindex  start:0x8002651C end:0x80026558
+	.text       start:0x80173FA4 end:0x80174698
 	.rodata     start:0x8036E978 end:0x80370858
 	.data       start:0x804912F8 end:0x804914B8
 
@@ -4110,15 +4105,10 @@ game/StatusOutput_Update.c:
 	extabindex  start:0x80028274 end:0x80028280
 	.text       start:0x801DABFC end:0x801DAE54
 
-game/PcbLink_Destroy.c:
-	extab       start:0x800156A4 end:0x800156AC
-	extabindex  start:0x80028280 end:0x8002828C
-	.text       start:0x801DAE54 end:0x801DAEC0
-
-game/PcbLink_GetInstance.cpp:
-	extab       start:0x800156AC end:0x800156C4
-	extabindex  start:0x8002828C end:0x80028298
-	.text       start:0x801DAEC0 end:0x801DAF38
+game/PcbLink.cpp:
+	extab       start:0x800156A4 end:0x800156C4
+	extabindex  start:0x80028280 end:0x80028298
+	.text       start:0x801DAE54 end:0x801DAF38
 
 game/TextRenderer_DrawEntry.c:
 	extab       start:0x800156C4 end:0x800156CC
@@ -4154,73 +4144,21 @@ game/fn_801DB95C.c:
 	extabindex  start:0x800282F8 end:0x80028304
 	.text       start:0x801DB95C end:0x801DB994
 
-game/PathFollower_RequestPath.c:
-	.text       start:0x801DB994 end:0x801DB99C
-
-game/PathFollower_FindNearestWaypoint.c:
-	extab       start:0x8001570C end:0x80015714
-	extabindex  start:0x80028304 end:0x80028310
-	.text       start:0x801DB99C end:0x801DB9C4
-
-game/PathFollower_GetWaypointAhead.c:
-	extab       start:0x80015714 end:0x8001571C
-	extabindex  start:0x80028310 end:0x8002831C
-	.text       start:0x801DB9C4 end:0x801DBA2C
-
-game/PathFollower_GetCursor.c:
-	.text       start:0x801DBA2C end:0x801DBA34
-
-game/PathFollower_GetWaypointIndex.c:
-	extab       start:0x8001571C end:0x80015724
-	extabindex  start:0x8002831C end:0x80028328
-	.text       start:0x801DBA34 end:0x801DBA58
-
-game/PathFollower_GetPath.c:
-	.text       start:0x801DBA58 end:0x801DBA60
-
-game/PathFollower_SetWaypointIndex.c:
-	extab       start:0x80015724 end:0x8001572C
-	extabindex  start:0x80028328 end:0x80028334
-	.text       start:0x801DBA60 end:0x801DBA84
-
-game/PathFollower_AdvanceWaypoint.c:
-	extab       start:0x8001572C end:0x80015734
-	extabindex  start:0x80028334 end:0x80028340
-	.text       start:0x801DBA84 end:0x801DBAA8
-
 game/PathFollower.cpp:
-	extab       start:0x80015734 end:0x80015900
-	extabindex  start:0x80028340 end:0x80028370
-	.text       start:0x801DBAA8 end:0x801DC4DC
+	extab       start:0x8001570C end:0x80015908
+	extabindex  start:0x80028304 end:0x8002837C
+	.text       start:0x801DB994 end:0x801DC510
+	.ctors      start:0x802E891C end:0x802E8920
+	.sbss       start:0x806D1898 end:0x806D18A0
 	.sdata2     start:0x806DA290 end:0x806DA298
 
 game/autodata/sdata2_806DA298.c:
 	.sdata2     start:0x806DA298 end:0x806DA550
 
-game/PathFollowerCooldown.cpp:
-	extab       start:0x80015900 end:0x80015908
-	extabindex  start:0x80028370 end:0x8002837C
-	.text       start:0x801DC4DC end:0x801DC510
-	.ctors      start:0x802E891C end:0x802E8920
-	.sbss       start:0x806D1898 end:0x806D18A0
-
-game/PathFollower_Render.c:
-	.text       start:0x801DC510 end:0x801DC514
-
-game/PathData_GetByContext.c:
-	extab       start:0x80015908 end:0x80015910
-	extabindex  start:0x8002837C end:0x80028388
-	.text       start:0x801DC514 end:0x801DC5C0
-
-game/PathFollower_ReleaseGlobalAlloc.c:
-	extab       start:0x80015910 end:0x80015918
-	extabindex  start:0x80028388 end:0x80028394
-	.text       start:0x801DC5C0 end:0x801DC5F8
-
-game/PathFollower_EnsureGlobalAlloc.c:
-	extab       start:0x80015918 end:0x80015920
-	extabindex  start:0x80028394 end:0x800283A0
-	.text       start:0x801DC5F8 end:0x801DC630
+game/PathData.c:
+	extab       start:0x80015908 end:0x80015920
+	extabindex  start:0x8002837C end:0x800283A0
+	.text       start:0x801DC510 end:0x801DC630
 
 game/fn_801DC630.c:
 	extab       start:0x80015920 end:0x80015928
@@ -4490,13 +4428,10 @@ game/TextDraw_ReleaseNormalGlyphs.cpp:
 game/GlyphLookup.c:
 	.text       start:0x801F9628 end:0x801F9888
 
-game/CupRoundTable_Destroy.c:
+game/CupRoundTable.c:
 	extab       start:0x800176E0 end:0x800176E8
 	extabindex  start:0x800290D8 end:0x800290E4
-	.text       start:0x801F9888 end:0x801F98CC
-
-game/CupRoundTable_GetInstance.c:
-	.text       start:0x801F98CC end:0x801F98E8
+	.text       start:0x801F9888 end:0x801F98E8
 
 game/HeapBuffer_Destroy.c:
 	extab       start:0x800176E8 end:0x800176F0
@@ -5713,79 +5648,10 @@ game/autodata/rodata_803F11A0.c:
 	.rodata     start:0x803F11A0 end:0x803F1208
 
 game/HudManager.cpp:
-	extab       start:0x8001F078 end:0x8001F090
-	extabindex  start:0x8002B988 end:0x8002B9AC
-	.text       start:0x80253294 end:0x80253658
+	extab       start:0x8001F078 end:0x8001F184
+	extabindex  start:0x8002B988 end:0x8002BA6C
+	.text       start:0x80253294 end:0x80254398
 	.data       start:0x804F20B4 end:0x804F2110
-
-game/HUD_FrameUpdate.c:
-	extab       start:0x8001F090 end:0x8001F098
-	extabindex  start:0x8002B9AC end:0x8002B9B8
-	.text       start:0x80253658 end:0x802537E8
-
-game/HudManagerHide.cpp:
-	extab       start:0x8001F098 end:0x8001F0A0
-	extabindex  start:0x8002B9B8 end:0x8002B9C4
-	.text       start:0x802537E8 end:0x80253B14
-
-game/HUD_RegisterOverlay.c:
-	extab       start:0x8001F0A0 end:0x8001F0A8
-	extabindex  start:0x8002B9C4 end:0x8002B9D0
-	.text       start:0x80253B14 end:0x80253BE4
-
-game/HudManagerModes.cpp:
-	extab       start:0x8001F0A8 end:0x8001F0F8
-	extabindex  start:0x8002B9D0 end:0x8002BA00
-	.text       start:0x80253BE4 end:0x80253DF0
-
-game/HudManager_ShowFinalLap.c:
-	extab       start:0x8001F0F8 end:0x8001F100
-	extabindex  start:0x8002BA00 end:0x8002BA0C
-	.text       start:0x80253DF0 end:0x80253E18
-
-game/HudManagerDisp.cpp:
-	extab       start:0x8001F100 end:0x8001F108
-	extabindex  start:0x8002BA0C end:0x8002BA18
-	.text       start:0x80253E18 end:0x80253E68
-
-game/HUD_SetRacePosition.c:
-	extab       start:0x8001F108 end:0x8001F110
-	extabindex  start:0x8002BA18 end:0x8002BA24
-	.text       start:0x80253E68 end:0x80253EB8
-
-game/HudManager_SetScale.c:
-	.text       start:0x80253EB8 end:0x80253EC4
-
-game/HudManagerLap.cpp:
-	extab       start:0x8001F110 end:0x8001F118
-	extabindex  start:0x8002BA24 end:0x8002BA30
-	.text       start:0x80253EC4 end:0x80253F2C
-
-game/HudManager_SetBestLapTime.c:
-	.text       start:0x80253F2C end:0x80253F34
-
-game/HUD_SetTotalLaps.c:
-	extab       start:0x8001F118 end:0x8001F120
-	extabindex  start:0x8002BA30 end:0x8002BA3C
-	.text       start:0x80253F34 end:0x80253F84
-
-game/HUD_SetCurrentLap.c:
-	extab       start:0x8001F120 end:0x8001F128
-	extabindex  start:0x8002BA3C end:0x8002BA48
-	.text       start:0x80253F84 end:0x80253FD8
-
-game/HudManagerLife.cpp:
-	extab       start:0x8001F128 end:0x8001F158
-	extabindex  start:0x8002BA48 end:0x8002BA60
-	.text       start:0x80253FD8 end:0x8025421C
-
-game/HUD_Init.c:
-	extab       start:0x8001F158 end:0x8001F184
-	extabindex  start:0x8002BA60 end:0x8002BA6C
-	.text       start:0x8025421C end:0x80254330
-
-game/HudFind.cpp:
-	.text       start:0x80254330 end:0x80254398
 
 game/ItemViewer.cpp:
 	extab       start:0x8001F184 end:0x8001F218

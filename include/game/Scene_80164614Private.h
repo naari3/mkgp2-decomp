@@ -39,7 +39,7 @@ extern RaceLimits163 DEMO[6][6];
 extern float g_currentLapTime, g_lapBonusTimeDelta;
 void SpriteHandle_ResetAll();
 #include "game/types/reg_args.h"
-void fn_801E93A0();
+void EnemyItemDegu_ResetItemCycle();
 void ReplayRandCursor_Reset(REG_ARGS1(void *)); /* the callee ignores its parameter */
 void srand(unsigned int);
 void Rand_SetSeedDebug(int);

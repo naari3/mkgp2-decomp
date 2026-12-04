@@ -54,10 +54,10 @@ public:
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 typedef int s32;
-s32 fn_801DE7C4();
+s32 EnemyParam_GetStartPhaseSeconds();
 extern int lbl_806D1920;
 #include "game/ThinkBoxSinit.h"
-__declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = fn_801EC3DC;
+__declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __sinit_ThinkBoxCreate_cpp;
 C_REGION_END
 #pragma cplusplus reset
 
@@ -177,9 +177,9 @@ extern void *Read_U32[8];
 void *GetEnemyParam();
 void fn_801DE1B0_p16();
 void PathFollower_EnsureGlobalAlloc();
-void fn_801DC664();
-void fn_801DB95C();
-void fn_801DE810();
+void PathFollower_EnsureAuxAlloc();
+void EnemyItemTable_GetAux();
+void EnemyParam_GetAux();
 void ProcessSystemTick(int);
 int RaceSlot_GetDriverId(int);
 int GetKartSlotCharId(int);
@@ -256,9 +256,9 @@ g_aiCollisionMgr = coll;
 GetEnemyParam();
 fn_801DE1B0_p16();
 PathFollower_EnsureGlobalAlloc();
-fn_801DC664();
-fn_801DB95C();
-fn_801DE810();
+PathFollower_EnsureAuxAlloc();
+EnemyItemTable_GetAux();
+EnemyParam_GetAux();
 for (int i = 0; i < 8; ++i) InitializeSlot(i, flag);
 box.reset(ThinkBox_Create_p16());
 } else {
@@ -278,9 +278,9 @@ public:
 struct AISystemOwner { void *storage; };
 extern "C" {
 extern void *g_aiCollisionMgr;
-void fn_801DE7DC();
-void fn_801DB928();
-void fn_801DC630();
+void EnemyParam_ReleaseAux();
+void EnemyItemTable_ReleaseAux();
+void PathFollower_ReleaseAuxAlloc();
 void PathFollower_ReleaseGlobalAlloc();
 void clEnemyParam4Player_Release();
 void clEnemyParam_Release();
@@ -323,9 +323,9 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
         for (unsigned int offset = 0; offset < sizeof(g_aiPairRecords); offset += sizeof(AIPairRecord)) {
             ResetRecordSlot((AIPairRecord *)((char *)&g_aiPairRecords + offset));
         }
-        fn_801DE7DC();
-        fn_801DB928();
-        fn_801DC630();
+        EnemyParam_ReleaseAux();
+        EnemyItemTable_ReleaseAux();
+        PathFollower_ReleaseAuxAlloc();
         PathFollower_ReleaseGlobalAlloc();
         clEnemyParam4Player_Release();
         clEnemyParam_Release();
@@ -391,7 +391,7 @@ struct RankingManager { RankingThinkBox *box; };
 extern "C"{
 unsigned char IsRaceStarted();
 void *GetPlayerCarBySlot(int);
-void fn_801DC774();
+void AIItemSlot_UpdateAll();
 int AI_GetCollidedObject(void *);
 void CollisionMgr_Add(void *, int, int);
 }
@@ -444,7 +444,7 @@ RankingThinkBox *box = GetThinkBox(self);
 box->lastCar = FindLast();
 box->firstCar = FindFirst();
 self->box->Update();
-fn_801DC774();
+AIItemSlot_UpdateAll();
 }
 UpdateAll(self);
 }

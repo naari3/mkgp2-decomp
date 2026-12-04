@@ -93,7 +93,7 @@ extern void ItemEffectBus_ApplyItemConfirm(void *, int);
 extern void ItemEffectBus_ApplyItemEventClear(void *, int);
 extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
-extern void fn_801EC7F0(void *, int);
+extern void PhysicsState_SetItemHitMode(void *, int);
 extern void PhysicsState_SetScale(void *, float);
 extern void SteerMgr_ClearItem(void *);
 void AI_UpdateItemEffects(class clEnemyThink *self);
@@ -227,7 +227,7 @@ struct KCMatrix {
 };
 extern "C" {
 extern void *g_shadowAreaMgr;
-unsigned char SteerMgr_IsBlocking(void *),SteerMgr_IsDone(void *),fn_801DEC5C(void *),DriveBehavior_ShouldSpin(void *);
+unsigned char SteerMgr_IsBlocking(void *),SteerMgr_IsDone(void *),DriveBehavior_GetWpType9Flag(void *),DriveBehavior_ShouldSpin(void *);
 float SteerMgr_GetScale(void *),DriveBehavior_GetSpeedFactor(void *),DriveBehavior_GetSpeedScale(void *),DriveBehavior_GetAcceleration(void *);
 int SteerMgr_GetState(void *),SteerMgr_GetPush(void *),PhysicsState_IsColliding(void *);
 void PhysicsState_SetAccel(void *,int),PhysicsState_SetBrake(void *,int);
@@ -488,7 +488,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     physics=self->run.p;
     PhysicsState_SetField94(physics,DriveBehavior_GetAcceleration(self->aux.p));
     int grounded=0;
-    if(SteerMgr_GetState(self->steering.p)==0 && !fn_801DEC5C(self->aux.p)) grounded=1;
+    if(SteerMgr_GetState(self->steering.p)==0 && !DriveBehavior_GetWpType9Flag(self->aux.p)) grounded=1;
     PhysicsState_SetGrounded(self->run.p,grounded);
     PhysicsState_SetFlag188(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
@@ -787,7 +787,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     case 1:
         ItemEffectBus_ApplyItemConfirm(bus, item);
         TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, item, 1);
-        fn_801EC7F0(self->run.p, 1);
+        PhysicsState_SetItemHitMode(self->run.p, 1);
         return 1;
     case 2:
         Cancel__15clEnemyItemDeguFv(self->item.p);
@@ -949,7 +949,7 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
             ResetEffects(self, -1);
             ItemEffectBus_ApplyItemConfirm(bus, 0x17);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 0x17, 1);
-            fn_801EC7F0(self->run.p, 1);
+            PhysicsState_SetItemHitMode(self->run.p, 1);
             break;
         case 24:
             SteerMgr_ClearItem(self->steering.p);
