@@ -46,7 +46,6 @@ template <class T> struct Own {
     ~Own() throw() { delete p; }
 };
 
-#include "game/types/PtrVec.h"
 
 /* 0x230-byte text sprite (ctor TexMgr_Init). */
 struct TextSprite {
