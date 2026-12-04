@@ -839,7 +839,7 @@ config.libs = [
             Object(Matching, "game/WarpDashMgr.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/WarpZone_Dtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
-            Object(Matching, "ui/UI_PlaySeToggle.c", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/UISeHelpers.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CarObject_SetReverse.c"),
             Object(Matching, "game/CoinEvent.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/DebugOverlay_KartPhysicsForLocalPlayer.c", extra_cflags=["-Cpp_exceptions on"]),

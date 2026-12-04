@@ -1,7 +1,11 @@
-/* ---- UI_PlaySeToggle.c ---- */
-extern void SoundMgr_Play(int);
+/*
+ * UI sound-effect helpers @ 0x801FE150..0x801FE3BC: small SoundMgr_Play
+ * wrappers used by the menu and result scenes, one unit.
+ */
 
-#pragma exceptions on
+extern void SoundMgr_Play(int id);
+extern void ClSound_Stop(int id);
+
 void UI_PlaySeToggle(int flag) {
     if (flag == 0) {
         SoundMgr_Play(0x4E);
@@ -10,31 +14,14 @@ void UI_PlaySeToggle(int flag) {
     }
 }
 
-/* ---- UISoundClSound4D.c ---- */
-extern void ClSound_Stop(int id);
-
-#pragma exceptions on
 void UI_PlaySeClSound4D(void) {
     ClSound_Stop(0x4D);
 }
 
-/* ---- UI_PlaySeDecide.c ---- */
-extern void SoundMgr_Play(int);
-
-#pragma exceptions on
 void UI_PlaySeDecide(void) {
     SoundMgr_Play(0x4D);
 }
 
-/* ---- UISeHelpers.c ---- */
-#pragma push
-#pragma use_lmw_stmw on
-/*
- * UI sound-effect helpers @ 0x801FE1D0..0x801FE3BC.
- * Small SoundMgr_Play wrappers used by menu / result scenes.
- */
-
-extern void SoundMgr_Play(int id);
 extern int isJapanese(void);
 
 /* Hooks with no sound left in them. */
@@ -104,4 +91,3 @@ void UiSE_SelectChange(void) {
 void clMnSetting_SetCup(char *self, int value) {
     *(int *)(self + 0x174) = value;
 }
-#pragma pop
