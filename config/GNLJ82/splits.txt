@@ -4540,28 +4540,10 @@ game/clCpop.cpp:
 game/CoinReward_fader.cpp:
 	.text       start:0x80218B28 end:0x80218B5C
 
-game/CreditHud_Draw.c:
-	extab       start:0x8001A8D4 end:0x8001A8DC
-	extabindex  start:0x8002A1A0 end:0x8002A1AC
-	.text       start:0x80218B5C end:0x80218B80
-
-game/CreditHud_Update.cpp:
-	extab       start:0x8001A8DC end:0x8001A8E4
-	extabindex  start:0x8002A1AC end:0x8002A1B8
-	.text       start:0x80218B80 end:0x80218D90
-
-game/CreditHud_SetActiveSlot.c:
-	.text       start:0x80218D90 end:0x80218D98
-
 game/CreditHud.cpp:
-	extab       start:0x8001A8E4 end:0x8001A938
-	extabindex  start:0x8002A1B8 end:0x8002A1D0
-	.text       start:0x80218D98 end:0x80218F1C
-
-game/CreditHud_Load.c:
-	extab       start:0x8001A938 end:0x8001A940
-	extabindex  start:0x8002A1D0 end:0x8002A1DC
-	.text       start:0x80218F1C end:0x80218F40
+	extab       start:0x8001A8D4 end:0x8001A940
+	extabindex  start:0x8002A1A0 end:0x8002A1DC
+	.text       start:0x80218B5C end:0x80218F40
 
 game/clCrsDisp.cpp:
 	extab       start:0x8001A940 end:0x8001AA90

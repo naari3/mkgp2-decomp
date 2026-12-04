@@ -3065,20 +3065,6 @@
     "@126": "@etb_8001A524",
     "@127": "@eti_8002A08C"
   },
-  "src/game/CreditHud_Update.cpp": {
-    "Update__9CreditHudFv": "CreditHud_Update",
-    "@27": "@etb_8001A8DC"
-  },
-  "src/game/CreditHud.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "Update__9CreditHudFv": "CreditHud_Update",
-    "__dt__9CreditHudFv": "CreditHud_dtor",
-    "__ct__9CreditHudFi": "CreditHud_ctor",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__dt__6SpriteFv": "Sprite_Destroy",
-    "__dt__15OwnPtr<6Sprite>Fv": "__dt__12SpriteHolderFv"
-  },
   "src/game/clCrsDisp.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nwa__FUl": "AllocArray",
@@ -10546,5 +10532,16 @@
   "src/game/RaceDigitList.cpp": {
     "@70": "@etb_8001DA3C",
     "@71": "@eti_8002B2F8"
+  },
+  "src/game/CreditHud.cpp": {
+    "Update__9CreditHudFv": "CreditHud_Update",
+    "@32": "@etb_8001A8DC",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__dt__9CreditHudFv": "CreditHud_dtor",
+    "__ct__9CreditHudFi": "CreditHud_ctor",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "__dt__15OwnPtr<6Sprite>Fv": "__dt__12SpriteHolderFv"
   }
 }
