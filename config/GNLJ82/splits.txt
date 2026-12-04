@@ -885,13 +885,14 @@ game/clPlaneHitManager.cpp:
 	.sdata      start:0x806CEF88 end:0x806CEF98
 	.sdata2     start:0x806D2F60 end:0x806D2F80
 
-game/autodata/sdata2_806D2F80.c:
-	.sdata2     start:0x806D2F80 end:0x806D2FC8
-
 game/DrawNamCamImage.c:
 	extab       start:0x80008798 end:0x800087A0
 	extabindex  start:0x8002156C end:0x80021578
 	.text       start:0x8007CC9C end:0x8007D0D4
+	.sdata2     start:0x806D2F80 end:0x806D2FB0
+
+game/autodata/sdata2_806D2FB0.c:
+	.sdata2     start:0x806D2FB0 end:0x806D2FB8
 
 game/extlib.cpp:
 	extab       start:0x800087A0 end:0x800087D8
@@ -900,6 +901,7 @@ game/extlib.cpp:
 	.rodata     start:0x80311C50 end:0x80311CA0
 	.data       start:0x803FE0C8 end:0x803FE0F0
 	.sdata      start:0x806CEF98 end:0x806CEFA0
+	.sdata2     start:0x806D2FB8 end:0x806D2FC8
 
 game/autodata/sdata_806CEFA0.c:
 	.sdata      start:0x806CEFA0 end:0x806CEFA8

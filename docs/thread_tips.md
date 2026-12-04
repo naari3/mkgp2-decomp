@@ -1857,3 +1857,38 @@ the literals compile to the same code but reach .sdata2 in another order.
   needs the constant in a local (`float step = 0.012f; phase + step`).
   A local `Vec3 scale = { 0.75f, 0.75f, 0.75f };` declared at the point of
   use replaces the union copy from a named .rodata object.
+- tools/own_pool_manual.py UNIT LO HI: the carve step of own_pool.py for a
+  unit whose literals were restored by hand (checks the compiled .sdata2
+  against the target run first).
+- DrawNamCamImage.c: the white GXColor at the head of the pool is a
+  function-local `static const GXColor` (emitted where it is defined, in
+  front of the function's literals; a local initialiser copies at the
+  declaration, too early). `tan(0.7853982f)` folds the argument to a double
+  constant; the target keeps the float, which a local variable gives
+  (`halfFovy = 0.7853982f; tan(halfFovy)`); an inline tanf() still folds.
+- extlib.cpp owns 0x806D2FB8..0x806D2FC8 only. In front of it stand a
+  `const unsigned char` 1 (read by texPalette.cpp) and a `const` int 1
+  (read by extlib.cpp from memory). Defined in extlib.cpp in front of the
+  use, either as plain consts or as static class members, the int is
+  folded into the code; so they are another file's data, probably one
+  without code (left in autodata).
+- ItemEffectBus.c (0x806D34B0..0x806D3578), not done: its pool is not
+  literals but named constants. 64-bit masks, several of them 0, are
+  `static const unsigned long long` objects (C does not fold those: they
+  are loaded from .sdata2; an array of them would be over 8 bytes and land
+  in .rodata). The four 32-bit ones (1, 0x80, 0x20, 0x10) are loaded from
+  memory too, which a `static const unsigned int` is not (folded to `li`);
+  two 2-element arrays would fit. Names and grouping are not known.
+  ShadowBillboard.c has the same kind of pool (labels declared unsigned).
+
+
+### A dol that is 0x20 short after turning labels into literals
+
+`tools/data_order.json` names anonymous objects by their `@N` number. New
+literals in the file renumber them (game/extlib.cpp: the two assert strings
+went from `@183`/`@184` to `@181`/`@182`), the reorder step then finds no run
+and silently leaves the object as compiled. Symptom: every function matches,
+`main.dol` FAILED, and a section ends up shorter or longer. Find it by
+comparing the section sizes of `build/GNLJ82/src/<unit>.o` and
+`build/GNLJ82/obj/<unit>.o`, then fix the numbers from `nm` of the built
+object.

@@ -7,7 +7,7 @@
   "src/game/extlib.cpp": {
     "_align8": ["id2"],
     ".data": ["__vt__16clSceneInterface", "g_tevKColorIds"],
-    ".rodata": ["lbl_80311C50", "id2", "@183", "@184"]
+    ".rodata": ["lbl_80311C50", "id2", "@181", "@182"]
   },
   "src/game/clYokome.cpp": {
     ".rodata": ["lbl_803C2D90", "lbl_803C2D9C", "rodata_803C2DA8", "lbl_803C2DE8", "lbl_803C2E04", "lbl_803C2E20", "lbl_803C2E34"]
