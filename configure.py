@@ -1547,7 +1547,6 @@ config.libs = [
             Object(Matching, "game/bbox/clPacnflower.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/bitread/TaPassword_Read.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/bitread/TaPassword_Build.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/misc3d/Float_Abs.c"),
             Object(Matching, "game/misc3d/RainScreen_Draw.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/objview/RainScreen_Update.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/objview/RainScreen_Dtor.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
