@@ -4365,14 +4365,9 @@ game/CollisionFile_Load.cpp:
 	.text       start:0x801F9954 end:0x801F9AAC
 
 game/ModelBank_Destroy.cpp:
-	extab       start:0x800176F8 end:0x80017700
-	extabindex  start:0x800290FC end:0x80029108
-	.text       start:0x801F9AAC end:0x801F9B64
-
-game/ModelBank_GetInstance.cpp:
-	extab       start:0x80017700 end:0x80017738
-	extabindex  start:0x80029108 end:0x80029114
-	.text       start:0x801F9B64 end:0x801F9CA8
+	extab       start:0x800176F8 end:0x80017738
+	extabindex  start:0x800290FC end:0x80029114
+	.text       start:0x801F9AAC end:0x801F9CA8
 	.rodata     start:0x803BF440 end:0x803BFB30
 
 game/ItemModelSet_Destroy.cpp:
