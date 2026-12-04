@@ -289,7 +289,7 @@ clCGameYI::clCGameYI() {
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(CarObject*)new CICar(&x,&z); car->fd=0; car->fe=0;
     {KartDriver*r=CarObject_GetRenderObj(car); r->visible_238=1;}
-    {KartDriver*r=CarObject_GetRenderObj(car); r->forceDraw=1;}
+    {KartDriver*r=CarObject_GetRenderObj(car); r->localPlayer=1;}
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
     scene=new clCamera(*GetKartModelNameEntry(g_characterId,-1)); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
