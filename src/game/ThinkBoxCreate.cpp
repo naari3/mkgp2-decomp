@@ -149,7 +149,7 @@ struct AIKart : AIResponder, AIWarpResponder {
 AIOwn<KartDriver> driver;
 AIOwn<TornadoEffect> tornado;
 AIOwn<KartAudioChannel> audio;
-AIOwn<AIExtra> extra;
+AIOwn<CollisionObject> extra;
 AIOwn<AIRun> run;
 AIOwn<AIItem> item;
 AIOwn<AISteering> steering;
@@ -522,21 +522,6 @@ void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 float Vec3_Magnitude(const Vec *v);
 float Vec3_Dot(const Vec *a, const Vec *b);
 }
-struct CollisionObject {
-unsigned char hit;
-CollisionObject *other;
-float depth;
-Vec normal;
-Vec contact;
-CollisionObject *next;
-int type;
-int playerDistance;
-float radius;
-Vec half;
-Vec rot;
-Vec pos;
-~CollisionObject();
-};
 struct AIFrameOwner : AISpeedOwner {
 char opaque10[8];
 unsigned char flag18, flag19;

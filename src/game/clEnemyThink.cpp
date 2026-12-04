@@ -70,7 +70,7 @@ public:
     AIOwn<KartDriver> driver;               /* 0x10 */
     AIOwn<TornadoEffect> tornado;             /* 0x14 */
     AIOwn<KartAudioChannel> audio;                 /* 0x18 */
-    AIOwn<AIExtra> extra;                 /* 0x1C */
+    AIOwn<CollisionObject> extra;                 /* 0x1C */
     AIOwn<AIRun> run;                     /* 0x20 */
     AIOwn<clEnemyItemInterface> item;     /* 0x24 */
     AIOwn<AISteering> steering;           /* 0x28 */
@@ -342,7 +342,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
     tornado.reset(new TornadoEffect(0, driver.p, 0.0f, 0.0f, chara, 0, 0.0f));
     audio.reset(new KartAudioChannel(chara, 0, 1, id, matrix));
-    extra.reset(new AIExtra(1, id));
+    extra.reset(new CollisionObject(1, id));
     run.reset(0);
     item.reset(0);
     steering.reset(new AISteering(driver.p, tornado.p));

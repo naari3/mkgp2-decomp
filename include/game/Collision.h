@@ -18,22 +18,6 @@ float Vec3_Magnitude(const Vec *v);
 float Vec3_Dot(const Vec *a, const Vec *b);
 }
 
-/* Type 0 objects are spheres of the given radius, type 1 objects are rotated boxes. */
-struct CollisionObject {
-    unsigned char hit;
-    CollisionObject *other;
-    float depth;
-    Vec normal;
-    Vec contact;
-    CollisionObject *next;
-    int type;
-    int field2C;
-    float radius;
-    Vec half;
-    Vec rot;
-    Vec pos;
-    CollisionObject(int type, int field2C);
-    ~CollisionObject();
-};
+#include "game/types/CollisionObject.h"
 
 #endif

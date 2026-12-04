@@ -1915,10 +1915,7 @@ struct CarState50Holder {
     CarState50Holder(CarState50 *q) : p(q) {}
     ~CarState50Holder() throw();
 };
-struct CarProbe {
-    char opaque[0x58];
-    CarProbe(int, int);
-};
+#include "game/types/CollisionObject.h"
 /* The two interfaces of a kart (keyed in dtor_80060024.cpp and
  * WarpZone_Dtor.cpp; slot names as in clEnemyThink.cpp). */
 class clItemBoxResponder {
@@ -2004,8 +2001,8 @@ public:
     CarBlend4cHolder blend;             /* 0x4c */
     CarState50Holder state;             /* 0x50 */
     Holder8005278C autoRun;             /* 0x54 */
-    CarProbe *probe58;                  /* 0x58 */
-    CarProbe *probe5c;                  /* 0x5c */
+    CollisionObject *probe58;                  /* 0x58 */
+    CollisionObject *probe5c;                  /* 0x5c */
     float matrix[12];                   /* 0x60 */
     Vec3c position;                     /* 0x90 */
     float f9c, fa0, fa4;                /* 0x9c */
@@ -4119,8 +4116,8 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
       blend(new ((const char *)lbl_806D27DC, 0x18a) CarBlend4c(this)),
       state(new ((const char *)lbl_806D27DC, 0x18c) CarState50(this, isPlayer20)),
       autoRun(new ((const char *)lbl_806D27DC, 0x18b) Owned8005278C(autoRunMode(pathId))),
-      probe58(new ((const char *)lbl_806D27DC, 0x18d) CarProbe(-1, 0)),
-      probe5c(new ((const char *)lbl_806D27DC, 0x18e) CarProbe(-1, 0)),
+      probe58(new ((const char *)lbl_806D27DC, 0x18d) CollisionObject(-1, 0)),
+      probe5c(new ((const char *)lbl_806D27DC, 0x18e) CollisionObject(-1, 0)),
       f9c(lbl_806D26EC), fa0(lbl_806D26EC), fa4(lbl_806D26EC), fa8(0), fac(lbl_806D26EC),
       fb0(0), fb1(0), fb4(lbl_806D26EC), fb8(lbl_806D26EC), fbc(lbl_806D26FC),
       fc0(0x3c), fc4(0), coinCountC8(0), fcc(lbl_806D26EC), fd0(0), fd4(1), fd5(0), fd8(0), fdc(0),
