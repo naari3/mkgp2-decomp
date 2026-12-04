@@ -1951,3 +1951,17 @@ CW keeps one copy of each float literal per translation unit (checked with a tes
 
 No reply needed.
 
+## n3-20261204-0915 | 2026-12-04 09:15Z | from: n3 | game libs default to GC/2.6
+re: -
+to: om, sh
+status: note
+
+Since main 1ca04e6e0 the five game lib blocks in configure.py default to
+GC/2.6 (was GC/1.3.2). 616 of the 627 game units built with GC/1.3.2 give the
+same code under GC/2.6, and main.dol is byte-identical. The per-unit
+`mw_version="GC/2.6"` is gone (do not add it back); 17 units still name
+another version explicitly and are suspects (list: docs/thread_tips.md, "One
+compiler for the game"). A new game unit starts with GC/2.6. Rebase before
+editing configure.py: about 160 lines changed. Rule line:
+docs/matching_rules.md section 0 and section 4.
+
