@@ -130,7 +130,7 @@ float g_enemyAvoidSteer = lbl_806DA538;
 float g_enemySlipMaxSpeed = lbl_806DA53C;
 float g_enemyImpactLimit = lbl_806DA540;
 float g_enemyPushLimit = lbl_806DA544;
-float lbl_806D1948 = lbl_806DA548;
+float g_enemyType2SteerGain = lbl_806DA548;
 }
 
 /* 0x801F0BD4 */
@@ -1985,7 +1985,7 @@ float clEnemyRunType2::CalcSteering(float input) {
         gain = 0.0f;
     }
     gain *= 0.01f;
-    result = lbl_806D1948 * gain;
+    result = g_enemyType2SteerGain * gain;
     result -= 0.25f * input;
     if (avoiding) {
         result *= 0.15f;

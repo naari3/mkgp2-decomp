@@ -6828,3 +6828,5 @@ lbl_806D19C0	g_cardT02PopupAlt
 lbl_806D19C4	g_cardT02WaitStep
 lbl_806D14A0	g_yesNoHideButtonText
 ItemHolder_SetItem_data_804E4B10	g_deguItemCooldownSecs
+Race_PerFrameTickAndAudio_data_80496DC4	g_goalFanfareTriggerLines
+lbl_806D1948	g_enemyType2SteerGain
