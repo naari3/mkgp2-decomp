@@ -8,7 +8,6 @@
 #include "game/CSParts.h"
 #include "game/types/clCSKartModel.h"
 
-
 /* clCSPartsGoal (types/clCSPartsGoal.h) under another name: this unit's
  * `new` must see no class operator delete, or the constructor's EH cleanup
  * calls a weak clCTaskInterface::operator delete the target does not have. */
@@ -18,7 +17,6 @@
 
 #include "game/types/clCSResultGP.h"
 #include "game/clCSResultGP_Finish.h"
-
 
 extern const float clCSResultChallenge_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
 extern "C" void clCSResultGP_DrawModels(clCSResultGP *self) {
@@ -75,7 +73,7 @@ void clCSResultGP::Update() {
                     continue;
                 }
                 slot = RankSlot_GetByIndex(i);
-                off = lbl_806D7CE8;
+                off = 0.0f;
                 if (i < this->highlight) {
                     off = -25.0f;
                 }
@@ -86,15 +84,15 @@ void clCSResultGP::Update() {
                 case 1:
                     if (i == 0) {
                         this->e[i].count++;
-                        this->e[i].t = lbl_806D7CE8;
+                        this->e[i].t = 0.0f;
                     } else if (this->e[i - 1].count == 2) {
                         if (-18.0f * this->e[i - 1].t + 718.0f < 510.0f) {
                             this->e[i].count++;
-                            this->e[i].t = lbl_806D7CE8;
+                            this->e[i].t = 0.0f;
                         }
                     } else if (this->e[i - 1].count > 2) {
                         this->e[i].count++;
-                        this->e[i].t = lbl_806D7CE8;
+                        this->e[i].t = 0.0f;
                     }
                     x = 718.0f;
                     y = 350.0f;
@@ -103,12 +101,12 @@ void clCSResultGP::Update() {
                     this->e[i].t += 1.0f;
                     x = -18.0f * this->e[i].t + 718.0f;
                     y = 350.0f + LUT_Sin12Bit(45.0f * this->e[i].t);
-                    sy = lbl_806D7CE8;
+                    sy = 0.0f;
                     sx = -1.570796f;
                     if (x < off + clCSResultChallenge_rodata_80362858[i]) {
                         x = off + clCSResultChallenge_rodata_80362858[i];
                         this->e[i].count++;
-                        this->e[i].t = lbl_806D7CE8;
+                        this->e[i].t = 0.0f;
                     }
                     break;
                 case 3: {
@@ -126,7 +124,7 @@ void clCSResultGP::Update() {
                     Draw2D_SpriteScaled(this->layer + 1, -20.0f + x, 380.0f, s, s, i + 0x96B, 0);
                     if (this->e[i].t >= 10.0f) {
                         this->e[i].count++;
-                        this->e[i].t = lbl_806D7CE8;
+                        this->e[i].t = 0.0f;
                         if (i == 0) {
                             clCSKartModel_PlayWinAnim(this->e[i].obj);
                         } else {
@@ -151,10 +149,10 @@ void clCSResultGP::Update() {
                     nx = -20.0f + x;
                     Draw2D_Sprite(this->layer + 1, nx, 380.0f, i + 0x96B, 0);
                     if (slot->active) {
-                        Draw2D_SpriteRGBA(this->layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f, 0.8f * LUT_Sin12Bit(lbl_806D7D4C * this->e[i].t), i + 0x96B, 2);
+                        Draw2D_SpriteRGBA(this->layer + 1, nx, 380.0f, 1.0f, 1.0f, 1.0f, 0.8f * LUT_Sin12Bit(2.0f * this->e[i].t), i + 0x96B, 2);
                     }
-                    if (this->e[i].t >= lbl_806D7D50) {
-                        this->e[i].t = lbl_806D7CE8;
+                    if (this->e[i].t >= 90.0f) {
+                        this->e[i].t = 0.0f;
                     }
                     break;
                 }
@@ -187,7 +185,7 @@ clCSResultGP::~clCSResultGP() {
 clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
-    t = lbl_806D7CE8;
+    t = 0.0f;
     countText = new clCSPartsGoal(ly, 0);
     gauge = new clCSPartsResultRank;
     gauge->SetLayer(ly);
@@ -195,7 +193,7 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
     f28 = 0;
     for (i = 0; i < 6; i++) {
         e[i].count = 0;
-        e[i].t = lbl_806D7CE8;
+        e[i].t = 0.0f;
         e[i].obj = 0;
     }
     highlight = 6;

@@ -1,5 +1,12 @@
 #include "game/NetJoin_private.h"
 
+/* The countdown length (read + 1 below): a dynamic const, so the file ends
+ * with its static initializer. */
+extern "C" {
+extern const int lbl_806DA85C;
+extern const int lbl_806D1A78 = lbl_806DA85C;
+}
+
 void clCSSceneNextRaceBT::Draw() {
     waiter->Draw();
     FlowPanel_Draw(panel);
@@ -47,7 +54,7 @@ void clCSSceneNextRaceBT::Update() {
     case 1:
         if (pressed) {
             SetPcbMode(4);
-            SetPcbScratchFlag_806d11a4();
+            PCBComm_SetEntryPressed();
         }
         if (in->held == 3 && t >= 1.5f && timing == 0) {
             SetPcbSub(4);

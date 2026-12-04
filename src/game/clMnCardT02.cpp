@@ -11,8 +11,8 @@ void TweenI_Set(clIntCounter *, int, int, int);
 int MsgPopup_GetCurrent();
 }
 extern "C" {
-extern unsigned char lbl_806D19C0;
-extern int lbl_806D19C4;
+extern unsigned char g_cardT02PopupAlt;
+extern int g_cardT02WaitStep;
 extern PlayerData g_playerData;
 extern int g_currentSceneState;
 void MsgPopup_Open(int);
@@ -109,7 +109,7 @@ void clMnCardT02::Select() {
             PlayerData_ResetForFlow();
             clMnSetting_Destroy();
             clMnSetting_GetInstance();
-            lbl_806D19C0 = 0;
+            g_cardT02PopupAlt = 0;
             this->state = 8;
             this->subState = 0;
         }
@@ -131,7 +131,7 @@ void clMnCardT02::Select() {
             this->state = 8;
             this->subState = 0;
         }
-        lbl_806D19C0 = 0;
+        g_cardT02PopupAlt = 0;
     }
     this->creditUnavailable = unavailable;
 }
@@ -142,8 +142,8 @@ void clMnCardT02::Eject() {
     case 0:
         if (MsgPopup_GetCurrent() == -1) {
             this->subState = 1;
-            TweenI_Set(this->fader.p, 0, lbl_806D19C8, (short)lbl_806D19C8);
-            if (lbl_806D19C0 == 1) MsgPopup_Open(20);
+            TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
+            if (g_cardT02PopupAlt == 1) MsgPopup_Open(20);
             else MsgPopup_Open(1);
             card_eject_init();
             PlayerData_Reset(&g_playerData, 1);
@@ -153,7 +153,7 @@ void clMnCardT02::Eject() {
         if (card_eject_state_machine()) {
             switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
             case 0:
-                TweenI_Set(this->fader.p, 0, lbl_806D19C8, (short)lbl_806D19C8);
+                TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
                 this->subState = 2;
                 break;
             case 6: case 7:
@@ -189,8 +189,8 @@ void clMnCardT02::Save() {
             card_save_trigger(1);
             MsgPopup_Open(8);
             this->subState = 5;
-            lbl_806D19C0 = 1;
-            lbl_806D19C4 = 0;
+            g_cardT02PopupAlt = 1;
+            g_cardT02WaitStep = 0;
         }
         break;
     case 5:
@@ -198,7 +198,7 @@ void clMnCardT02::Save() {
             switch (CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
             case 0:
                 this->subState = 6;
-                TweenI_Set(this->fader.p, 0, lbl_806D19C8, (short)lbl_806D19C8);
+                TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
                 break;
             case 6: case 7:
                 MsgPopup_Finish();
@@ -207,15 +207,15 @@ void clMnCardT02::Save() {
                 break;
             }
         } else {
-            if (lbl_806D19C4 == 0) {
+            if (g_cardT02WaitStep == 0) {
                 if (CardRW_GetSubState() == 1) {
                     MsgPopup_Open(1);
-                    lbl_806D19C4 = 1;
+                    g_cardT02WaitStep = 1;
                 }
-            } else if (lbl_806D19C4 == 1) {
+            } else if (g_cardT02WaitStep == 1) {
                 if (CardRW_GetSubState() == 2) {
                     MsgPopup_Finish();
-                    lbl_806D19C4 = 2;
+                    g_cardT02WaitStep = 2;
                 }
             }
         }
@@ -268,7 +268,7 @@ void clMnCardT02::Update() {
             }
         }
         CreditMgr_SetActiveSlot(this->slot);
-        TweenI_Set(this->fader.p, 0, lbl_806D19C8, (short)lbl_806D19C8);
+        TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
         this->state = 1;
         break;
     case 1:
@@ -278,7 +278,7 @@ void clMnCardT02::Update() {
         if (this->fader.p->frame >= this->fader.p->duration || input->IsPressed(lbl_806DA860)) {
             if (Sci2Card_GetReceiptTestFlag()) {
                 MsgPopup_Open(10);
-                TweenI_Set(this->fader.p, 0, lbl_806D19C8, (short)lbl_806D19C8);
+                TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
                 this->waitTimer = 180;
                 this->state = 2;
             } else {
@@ -297,7 +297,7 @@ void clMnCardT02::Update() {
             PlayerData_ResetForFlow();
             clMnSetting_Destroy();
             clMnSetting_GetInstance();
-            lbl_806D19C0 = 0;
+            g_cardT02PopupAlt = 0;
             this->state = 8;
             this->subState = 0;
         }

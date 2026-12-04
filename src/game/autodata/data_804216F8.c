@@ -7,10 +7,10 @@
 #include "game/types/Vec3.h"
 
 
-Vec3 HeartCompoundItem_TickCarryPhase_data_804216F8[1] = {
+Vec3 g_heartCarryOffset[1] = {
     { 0.0f, 1.0f, 0.0f }
 };
-Vec3 HeartCompoundItem_TickCarryPhase_data_80421704[1] = {
+Vec3 g_heartCarryRot[1] = {
     { 0.0f, 2.8797927f, 0.0f }
 };
 

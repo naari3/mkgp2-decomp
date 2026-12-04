@@ -27,8 +27,6 @@ typedef struct SpriteAnimSample {
 
 extern double cos(double);
 extern double sin(double);
-extern const float lbl_806D97D8;
-extern const float lbl_806D97DC;
 extern unsigned char SpriteAnim_SampleTree(SpriteAnim *, SpriteAnimFrame *, short, short, short, short, int, SpriteAnimSample *, float, float, float, float, float, float);
 extern void SpriteAnim_DrawFrames(SpriteAnim *, SpriteAnimFrame *, float *, int, int, int, int, float);
 

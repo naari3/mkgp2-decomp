@@ -10,8 +10,6 @@
 #include "game/types/clKPCandle.h"
 
 extern "C" {
-extern char lbl_806D8B48[7];
-extern char lbl_806D8B50[5];
 void __assert(char *, int, char *);
 unsigned char Cull_SphereVisible(Vec3f *, float);
 void Object_SetJObjPositionVec(void *, Vec3f *);
@@ -27,7 +25,7 @@ void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 
 static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *out) {
     if (jobj == 0) {
-        __assert(lbl_806D8B48, 0x3E4, lbl_806D8B50);
+        __assert("jobj.h", 0x3E4, "jobj");
     }
     out->x = jobj->translate.x;
     out->y = jobj->translate.y;
@@ -48,7 +46,6 @@ clKPCandle::clKPCandle(HSD_JObj *src) {
     Object_SetJObjScaleXYZ(model, 1.5f, 1.5f, 1.5f);
     chain = src == 0 ? 0 : src->child;
 }
-
 
 clKPCandle::~clKPCandle() {
     if (model) {

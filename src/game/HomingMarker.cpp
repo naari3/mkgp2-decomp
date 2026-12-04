@@ -4,6 +4,7 @@
 #include "game/types/SharedRef.h"
 #include "game/types/Vec2f.h"
 #include "game/types/EffectHandle.h"
+#include "game/types/KartDriver.h"
 
 extern "C" {
 extern const char *g_homingMarkerTextures[2];
@@ -497,14 +498,10 @@ inline SharedRef::~SharedRef() {
 
 
 
-struct Driver {
-    char pad000[0x2D0];
-    unsigned char sound;
-};
 
 struct HomingMarker {
     SharedRef *ref;
-    Driver *driver;
+    KartDriver *driver;
     void *kart;
     Vec3f target;
     Vec3f cur;
@@ -512,7 +509,7 @@ struct HomingMarker {
     unsigned int wobble;
     float blend;
 
-    HomingMarker(Driver *driver);
+    HomingMarker(KartDriver *driver);
     ~HomingMarker();
 };
 
@@ -651,7 +648,7 @@ void HomingMarker_Update(HomingMarker *self) {
     }
     self->ref->SetPos(self->cur.x, self->cur.y, self->cur.z);
     HomingTargetRef_Update(self->ref);
-    if (self->driver->sound) {
+    if (self->driver->localPlayer) {
         if (state == 3) {
             if (!SoundMgr_IsActive(0x6B)) {
                 SoundMgr_PlaySE(0x6B);
@@ -679,7 +676,7 @@ void HomingMarker_Stop(HomingMarker *self) {
     if (self->ref->id != -1) {
         self->ref->id = -1;
     }
-    if (self->driver->sound) {
+    if (self->driver->localPlayer) {
         SoundMgr_Stop(0x6B);
     }
 }
@@ -702,7 +699,7 @@ HomingMarker::~HomingMarker() {
     SoundMgr_Stop(0x6B);
 }
 
-HomingMarker::HomingMarker(Driver *driver) {
+HomingMarker::HomingMarker(KartDriver *driver) {
     ref = new SharedRef();
     this->driver = driver;
     kart = 0;

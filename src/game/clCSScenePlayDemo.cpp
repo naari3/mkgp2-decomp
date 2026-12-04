@@ -1,7 +1,7 @@
 #include "game/Scene_80164614Private.h"
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
-#include "game/types/CarObjectView.h"
+#include "game/types/CarObject.h"
 #include "game/types/DemoRace.h"
 #include "game/types/clShadow.h"
 namespace DeleteView {
@@ -128,7 +128,7 @@ extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
         delete s->reverseFlag;
         delete s->banner;
         delete s->paths;
-        SceneFlow_SetFlag1048(0);
+        SceneFlow_SetPlayDemoActive(0);
         ProcessSystemTick(0);
         delete (DeleteCar162 *)g_carObjects[0];
         if (s->shadow) delete s->shadow;
@@ -308,7 +308,7 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
             KartItem_OnFallOffOrDeath(g_carObjects[0]);
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
             ItemSelect_Reset(g_itemSelects[0], 0);
-            g_finalRacePosition = ((ResultKart163 *)g_playerRenderObj)->position;
+            g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(s->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(s->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
@@ -452,7 +452,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     SetPlayerCarObject(g_carObjects[0]);
     ProcessSystemTick(0);
     float *matrix = CarObject_GetTransformMatrix(g_carObjects[0]);
-    SceneFlow_SetFlag1048(1);
+    SceneFlow_SetPlayDemoActive(1);
     s->paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), (CarObject *)g_carObjects[0], CarObject_GetRenderObj(g_carObjects[0]), matrix + 12, matrix + 13, matrix + 14);
     s->scene = new clCamera((const char *)*GetKartModelNameEntry(GetKartSlotCharId(s->slot), -1));
     float nearPlane, farPlane;
@@ -482,7 +482,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     variant[0x2d0] = 1;
     void *select = new ItemSelect(s->slot, 0);
     g_itemSelects[0] = select;
-    ((CarObjectView *)g_carObjects[0])->itemSelect = select;
+    ((CarObject *)g_carObjects[0])->itemSelect = select;
     ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->itemSelect = g_itemSelects[0];
     if (g_itemChoiceMode == 1) {
         ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);

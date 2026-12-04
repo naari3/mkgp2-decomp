@@ -253,30 +253,30 @@ const AIBaseSpeed kAIBaseSpeedTable_Race[192] = {
     { 285.0f, 295.0f },
     { 285.0f, 295.0f },
 };
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2030[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2040[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2050[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2060[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2070[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2080[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2090[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E20A0[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E20B0[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E20C0[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E20D0[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E20E0[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E20F0[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2100[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2110[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2120[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2130[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2140[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2150[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2160[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2170[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2180[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E2190[16];
-extern unsigned char AI_CalcLapSpeedBonus_data_804E21A0[16];
+extern unsigned char g_aiBattleTaItemList00[16];
+extern unsigned char g_aiBattleTaItemList01[16];
+extern unsigned char g_aiBattleTaItemList02[16];
+extern unsigned char g_aiBattleTaItemList03[16];
+extern unsigned char g_aiBattleTaItemList04[16];
+extern unsigned char g_aiBattleTaItemList05[16];
+extern unsigned char g_aiBattleTaItemList06[16];
+extern unsigned char g_aiBattleTaItemList07[16];
+extern unsigned char g_aiBattleTaItemList08[16];
+extern unsigned char g_aiBattleTaItemList09[16];
+extern unsigned char g_aiBattleTaItemList10[16];
+extern unsigned char g_aiBattleTaItemList11[16];
+extern unsigned char g_aiBattleTaItemList12[16];
+extern unsigned char g_aiBattleTaItemList13[16];
+extern unsigned char g_aiBattleTaItemList14[16];
+extern unsigned char g_aiBattleTaItemList15[16];
+extern unsigned char g_aiBattleTaItemList16[16];
+extern unsigned char g_aiBattleTaItemList17[16];
+extern unsigned char g_aiBattleTaItemList18[16];
+extern unsigned char g_aiBattleTaItemList19[16];
+extern unsigned char g_aiBattleTaItemList20[16];
+extern unsigned char g_aiBattleTaItemList21[16];
+extern unsigned char g_aiBattleTaItemList22[16];
+extern unsigned char g_aiBattleTaItemList23[16];
 typedef struct AINonRaceParameters {
     AIBaseSpeed speeds[24];
     const void *itemLists[24];
@@ -309,12 +309,12 @@ const AINonRaceParameters kAIBaseSpeedTable_BattleTimeAttack = {
     { 235.0f, 245.0f },
   },
   {
-    AI_CalcLapSpeedBonus_data_804E2030, AI_CalcLapSpeedBonus_data_804E2040, AI_CalcLapSpeedBonus_data_804E2050, AI_CalcLapSpeedBonus_data_804E2060,
-    AI_CalcLapSpeedBonus_data_804E2070, AI_CalcLapSpeedBonus_data_804E2080, AI_CalcLapSpeedBonus_data_804E2090, AI_CalcLapSpeedBonus_data_804E20A0,
-    AI_CalcLapSpeedBonus_data_804E20B0, AI_CalcLapSpeedBonus_data_804E20C0, AI_CalcLapSpeedBonus_data_804E20D0, AI_CalcLapSpeedBonus_data_804E20E0,
-    AI_CalcLapSpeedBonus_data_804E20F0, AI_CalcLapSpeedBonus_data_804E2100, AI_CalcLapSpeedBonus_data_804E2110, AI_CalcLapSpeedBonus_data_804E2120,
-    AI_CalcLapSpeedBonus_data_804E2130, AI_CalcLapSpeedBonus_data_804E2140, AI_CalcLapSpeedBonus_data_804E2150, AI_CalcLapSpeedBonus_data_804E2160,
-    AI_CalcLapSpeedBonus_data_804E2170, AI_CalcLapSpeedBonus_data_804E2180, AI_CalcLapSpeedBonus_data_804E2190, AI_CalcLapSpeedBonus_data_804E21A0,
+    g_aiBattleTaItemList00, g_aiBattleTaItemList01, g_aiBattleTaItemList02, g_aiBattleTaItemList03,
+    g_aiBattleTaItemList04, g_aiBattleTaItemList05, g_aiBattleTaItemList06, g_aiBattleTaItemList07,
+    g_aiBattleTaItemList08, g_aiBattleTaItemList09, g_aiBattleTaItemList10, g_aiBattleTaItemList11,
+    g_aiBattleTaItemList12, g_aiBattleTaItemList13, g_aiBattleTaItemList14, g_aiBattleTaItemList15,
+    g_aiBattleTaItemList16, g_aiBattleTaItemList17, g_aiBattleTaItemList18, g_aiBattleTaItemList19,
+    g_aiBattleTaItemList20, g_aiBattleTaItemList21, g_aiBattleTaItemList22, g_aiBattleTaItemList23,
   }
 };
 const AICourseTuning g_aiCourseTuning[192] = {

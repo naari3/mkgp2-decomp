@@ -23,7 +23,7 @@ const unsigned int data_8049B530_rodata_8039D98C[6] = { TEXT_WORD(0x82, 0x8D, 0x
 extern int isJapanese(void);
 extern char *strcpy(char *, const char *);
 extern int rand(void);
-extern const char *PlayerData_Construct_data_8049B608[][2];
+extern const char *g_defaultPlayerNames[][2];
 extern PlayerData g_playerData;
 extern int g_roundIndex;
 extern void CardReward_RollRandomItem(void);
@@ -53,7 +53,7 @@ void PlayerData_Construct(PlayerData *self, int character, int count, int b, int
     unsigned char freePlay, unsigned char allRare, unsigned char special,
     int value, int coins, unsigned char allItems) {
     const ConstructPool *pool = &lbl_8039C718;
-    strcpy((char *)self->name, PlayerData_Construct_data_8049B608[character][isJapanese()]);
+    strcpy((char *)self->name, g_defaultPlayerNames[character][isJapanese()]);
     self->wins = value;
     self->coinMilage = coins;
     self->special = special;

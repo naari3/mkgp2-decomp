@@ -3,7 +3,6 @@
  * (mapobject.cpp) reaches its .rodata from its own section start. */
 #include "game/mapobject/mapobject.h"
 
-
 #include "game/types/SwitchList.h"
 extern "C" {
 void *GetCourseScene3D();
@@ -12,11 +11,10 @@ unsigned char Cull_SphereInFrustum(Vec3f *, float);
 float PSVECSquareMag(const Vec3f *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
-extern const float lbl_806D8E98;
 
 void DistanceSwitchList_Update(SwitchList *self) {
     for (SwitchNode *entry = self->head; entry; entry = entry->next) {
-        if (lbl_806D8E98 != entry->radius) {
+        if (0.0f != entry->radius) {
             if (Cull_SphereInFrustum(&entry->center, entry->radius)) {
                 Vec3f pos;
                 CObj_GetEyePosition(GetCourseScene3D(), &pos);
@@ -36,7 +34,6 @@ void DistanceSwitchList_Update(SwitchList *self) {
     }
 }
 }
-
 
 #include "game/types/Node.h"
 
@@ -64,7 +61,6 @@ List *DistanceSwitchList_Destroy(List *self, short flag) {
     return self;
 }
 }
-
 
 #pragma push
 #pragma use_lmw_stmw on

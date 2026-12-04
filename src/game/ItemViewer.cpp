@@ -25,9 +25,9 @@
 inline TextManager::~TextManager() {}
 
 extern "C" {
-extern float ItemViewer_data_806D0A70;
-extern float ItemViewer_data_806D0A74;
-extern float ItemViewer_data_806D0A78;
+extern float g_itemViewerColorR;
+extern float g_itemViewerColorG;
+extern float g_itemViewerColorB;
 extern const char lbl_806DC1E8[2];
 extern const char lbl_806DC218[8];
 void *ItemRes_LookupByKey_Thunk(int key);
@@ -70,9 +70,9 @@ public:
     float color[3];
 
     clItemViewer() : item(1), model(0), field(0), showInfo(1), printWait(0) {
-        color[0] = ItemViewer_data_806D0A70;
-        color[1] = ItemViewer_data_806D0A74;
-        color[2] = ItemViewer_data_806D0A78;
+        color[0] = g_itemViewerColorR;
+        color[1] = g_itemViewerColorG;
+        color[2] = g_itemViewerColorB;
         LoadModel();
     }
     ~clItemViewer();

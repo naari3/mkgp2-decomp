@@ -8,7 +8,7 @@
 extern void __dt__6clGameFv();
 extern void dtor_8009DCE0();
 extern char lbl_806CF130[];
-extern char data_8040E450_data_806CF138[];
+extern char __RTTI__6clGame[];
 extern char lbl_806D46E4[];
 extern char lbl_806D46E8[];
 extern char lbl_806D46EC[];

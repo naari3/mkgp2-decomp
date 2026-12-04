@@ -2,7 +2,6 @@
  * in target order. RTTI, base list and vtable are compiler-emitted. */
 #include "game/types/clKPThunder.h"
 extern "C" {
-extern const float lbl_806D8CD4;
 void DebugPrintf(const char *, ...);
 void MObjDefaultClass_Override();
 void MObjDefaultClass_Restore();
@@ -40,7 +39,7 @@ clKPThunder::clKPThunder(HSD_JObj *at) {
     MObjDefaultClass_Restore();
     modelA = new clNormal3D("KP_sky_kasan.dat", 1);
     if (modelB) {
-        Object_SetJObjScaleXYZ(modelB, lbl_806D8CD4, lbl_806D8CD4, lbl_806D8CD4);
+        Object_SetJObjScaleXYZ(modelB, 0.08f, 0.08f, 0.08f);
         joints[0] = ResolveJointByName(modelB, "ef_sky_thunder_thunder1_joint");
         joints[1] = ResolveJointByName(modelB, "ef_sky_thunder_thunder2_joint");
         joints[2] = ResolveJointByName(modelB, "ef_sky_thunder_thunder3_joint");
@@ -55,7 +54,6 @@ clKPThunder::~clKPThunder() {
 }
 
 extern const float g_randTable64[64];
-extern const float lbl_806D8CD0;
 
 void clKPThunder::Update() {
     int i;
@@ -79,7 +77,7 @@ void clKPThunder::Update() {
                 s->timer = 0;
                 s->index = v;
                 this->cooldown = 5;
-                this->cooldown = (int)(lbl_806D8CD0 * g_randTable64[this->randomIndex]);
+                this->cooldown = (int)(10.0f * g_randTable64[this->randomIndex]);
             }
         }
     }
@@ -89,7 +87,6 @@ void clKPThunder::Update() {
 }
 
 extern "C" {
-extern char lbl_806D8C98[7], lbl_806D8CA0[5];
 void __assert(char *, int, char *);
 unsigned char Cull_SphereVisible(float *, float);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
@@ -117,7 +114,7 @@ static inline HSD_JObj *Next(HSD_JObj *j) {
     return j->next;
 }
 static inline void Check(HSD_JObj *j, int line) {
-    if (!j) __assert(lbl_806D8C98, line, lbl_806D8CA0);
+    if (!j) __assert("jobj.h", line, "jobj");
 }
 #define Clamp01(value) ((value) < 0.0f ? 0.0f : ((value) > 1.0f ? 1.0f : (value)))
 static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {

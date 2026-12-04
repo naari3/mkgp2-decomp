@@ -4,13 +4,12 @@
 enum { METRIC_SLOT_COUNT = 48 };
 
 #ifdef __cplusplus
-extern "C" const float lbl_806D2478;
 #endif
 
 typedef struct MetricSlot {
     float value;
 #ifdef __cplusplus
-    MetricSlot() : value(lbl_806D2478) {}
+    MetricSlot() : value(0.0f) {}
     ~MetricSlot() {}
 #endif
 } MetricSlot;

@@ -13,10 +13,7 @@ void operator delete(void *);
 
 #include "game/types/clShadow.h"
 
-struct CarObject {
-    unsigned char data[0x118];
-    CarObject (int displayIdx, int charId, float x, float y, float yaw, int ccClass, int variant, int human, int team, int local, int ghost);
-};
+#include "game/types/CarObject.h"
 
 #include "game/types/PathManager.h"
 
@@ -183,7 +180,7 @@ void VoiceQueue_Clear(int flag);
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
 extern "C" {
 extern int g_taRandSeed, g_characterId, g_taKartSlot, g_taGhostFrame, TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, g_taBoostItemsLeft, g_taItemUseCooldown;
-extern unsigned char g_taGhostEnabled, lbl_806D13A1, g_taAutoAccel;
+extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern CarObject *g_taGhostCar;
 extern PathManager *g_taPathManager;
 extern void *TaMode_FrameUpdate_bss_806D1390, *TaMode_FrameUpdate_bss_806D1388;

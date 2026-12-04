@@ -323,7 +323,7 @@ int GetDisplayBufferIndex();
 void RaceSlot_InitSlot(int, int, int, int, int);
 void FlowCoinDisplay_Show(int);
 extern int g_characterId;
-extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
+extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
 extern const float lbl_806D9E88, lbl_806D9EA8, lbl_806D9EB0, lbl_806D9EB4;
 static inline PlayerCharacterView *GetPlayerCharacter() { return (PlayerCharacterView *)&g_playerData; }
@@ -333,7 +333,7 @@ static inline void InitPlayerSlot(int seed, int character) {
 static inline void EnterRace(int seed) {
     SetTimerModeEnabled(1);
     g_lakituStartAnimDone = 0;
-    lbl_806D1290 = 0;
+    g_autoAccelerate = 0;
     InitPlayerSlot(seed, g_characterId);
     g_rendererGateFlag = 1;
     GetPlayerCharacter()->SetCharacter(g_characterId);

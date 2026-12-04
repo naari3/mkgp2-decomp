@@ -341,9 +341,6 @@ game/clInputJAMMA.cpp:
 	.sdata      start:0x806CED78 end:0x806CED88
 	.sdata2     start:0x806D2420 end:0x806D2440
 
-game/autodata/sdata2_806D2440.c:
-	.sdata2     start:0x806D2440 end:0x806D2480
-
 game/JvsInputStubs.c:
 	extab       start:0x80005E78 end:0x80005E80
 	extabindex  start:0x8001FAF0 end:0x8001FAFC
@@ -351,6 +348,10 @@ game/JvsInputStubs.c:
 	.rodata     start:0x802E9950 end:0x802E9968
 	.data       start:0x803F5788 end:0x803F57C0
 	.sdata      start:0x806CED88 end:0x806CED90
+	.sdata2     start:0x806D2440 end:0x806D2448
+
+game/autodata/sdata2_806D2448.c:
+	.sdata2     start:0x806D2448 end:0x806D2478
 
 game/autodata/rodata_802E9968.c:
 	.rodata     start:0x802E9968 end:0x802E9C4C
@@ -361,6 +362,7 @@ game/Metrics.c:
 	.text       start:0x80039B1C end:0x80039E10
 	.ctors      start:0x802E88F0 end:0x802E88F4
 	.bss        start:0x805985A8 end:0x80598674
+	.sdata2     start:0x806D2478 end:0x806D2480
 
 game/VolumeCalibration.cpp:
 	extab       start:0x80005EA0 end:0x80005ED0
@@ -382,9 +384,6 @@ game/MJObj_ColorFloat.c:
 	extabindex  start:0x8001FB5C end:0x8001FB68
 	.text       start:0x8003A154 end:0x8003A22C
 	.sdata2     start:0x806D2490 end:0x806D24A0
-
-game/autodata/sdata2_806D24A0.c:
-	.sdata2     start:0x806D24A0 end:0x806D299C
 
 game/clModelM_Construct.c:
 	extab       start:0x80005ED8 end:0x80005EE0
@@ -415,6 +414,10 @@ game/MJObj_SetColor.c:
 	extab       start:0x80005F10 end:0x80005F18
 	extabindex  start:0x8001FBBC end:0x8001FBC8
 	.text       start:0x8003A608 end:0x8003A71C
+	.sdata2     start:0x806D24A0 end:0x806D24A8
+
+game/autodata/sdata2_806D24A8.c:
+	.sdata2     start:0x806D24A8 end:0x806D24D8
 
 game/SceneRender.cpp:
 	extab       start:0x80005F18 end:0x80005F20
@@ -459,6 +462,10 @@ game/MemoryManager_TimedFree.cpp:
 	extab       start:0x80005FDC end:0x8000602C
 	extabindex  start:0x8001FC34 end:0x8001FC40
 	.text       start:0x8003AFB8 end:0x8003B120
+	.sdata2     start:0x806D24D8 end:0x806D24E8
+
+game/autodata/sdata2_806D24E8.c:
+	.sdata2     start:0x806D24E8 end:0x806D2510
 
 game/MemoryManager_New.cpp:
 	extab       start:0x8000602C end:0x8000605C
@@ -495,6 +502,10 @@ game/LakituStartCountdown.cpp:
 	extab       start:0x800060C8 end:0x800060F0
 	extabindex  start:0x8001FCDC end:0x8001FD00
 	.text       start:0x8003D360 end:0x8003DCD4
+	.sdata2     start:0x806D2510 end:0x806D2540
+
+game/autodata/sdata2_806D2540.c:
+	.sdata2     start:0x806D2540 end:0x806D2660
 
 game/KartItem.c:
 	extab       start:0x800060F0 end:0x80006688
@@ -531,6 +542,10 @@ game/PathCursor.c:
 	extab       start:0x800066B0 end:0x800066C8
 	extabindex  start:0x8001FFDC end:0x80020000
 	.text       start:0x800461F0 end:0x80046858
+	.sdata2     start:0x806D2660 end:0x806D2680
+
+game/autodata/sdata2_806D2680.c:
+	.sdata2     start:0x806D2680 end:0x806D26B8
 
 game/PathCursor_ResetToPath.c:
 	extab       start:0x800066C8 end:0x800066D0
@@ -581,11 +596,16 @@ game/Asset_LoadAndDecompressByType.c:
 	extab       start:0x80006860 end:0x80006868
 	extabindex  start:0x800200FC end:0x80020108
 	.text       start:0x80048C34 end:0x80048E0C
+	.sdata2     start:0x806D26B8 end:0x806D26C0
 
 game/NamCam_GetImageHandle.c:
 	extab       start:0x80006868 end:0x80006870
 	extabindex  start:0x80020108 end:0x80020114
 	.text       start:0x80048E0C end:0x80049628
+	.sdata2     start:0x806D26C0 end:0x806D26C8
+
+game/autodata/sdata2_806D26C8.c:
+	.sdata2     start:0x806D26C8 end:0x806D28C8
 
 game/NamCam_TickShutdownCountdown.c:
 	extab       start:0x80006870 end:0x80006878
@@ -742,6 +762,10 @@ game/TornadoEffect.c:
 	extabindex  start:0x800207EC end:0x800208A0
 	.text       start:0x80056CB0 end:0x80058DE8
 	.data       start:0x803F9880 end:0x803F9968
+	.sdata2     start:0x806D28C8 end:0x806D2940
+
+game/autodata/sdata2_806D2940.c:
+	.sdata2     start:0x806D2940 end:0x806D2958
 
 game/AudioChannel_DtorWithSeStop.c:
 	extab       start:0x800076B0 end:0x800076B8
@@ -787,14 +811,13 @@ game/KartItemAudio.c:
 	.data       start:0x803F9968 end:0x803F99DC
 
 game/InputCmdDetect.c:
-	extab       start:0x80007728 end:0x80007730
-	extabindex  start:0x80020954 end:0x80020960
-	.text       start:0x8005AA04 end:0x8005AE74
+	extab       start:0x80007728 end:0x80007740
+	extabindex  start:0x80020954 end:0x80020978
+	.text       start:0x8005AA04 end:0x8005AFE0
+	.sdata2     start:0x806D2958 end:0x806D2978
 
-game/InputCmdSamples.c:
-	extab       start:0x80007730 end:0x80007740
-	extabindex  start:0x80020960 end:0x80020978
-	.text       start:0x8005AE74 end:0x8005AFE0
+game/autodata/sdata2_806D2978.c:
+	.sdata2     start:0x806D2978 end:0x806D299C
 
 game/InputCmdLifetime.cpp:
 	extab       start:0x80007740 end:0x80007764
@@ -842,7 +865,7 @@ game/clItemBox.cpp:
 	.sdata2     start:0x806D29A8 end:0x806D2A10
 
 game/autodata/sdata2_806D2A10.c:
-	.sdata2     start:0x806D2A10 end:0x806D2F34
+	.sdata2     start:0x806D2A10 end:0x806D2C18
 
 game/clItemBoxManager.cpp:
 	extab       start:0x80007C9C end:0x80007DA8
@@ -932,6 +955,10 @@ game/CalcSoundDirection.c:
 	extab       start:0x80007F24 end:0x80007F2C
 	extabindex  start:0x80020E7C end:0x80020E88
 	.text       start:0x80064D2C end:0x80064EA0
+	.sdata2     start:0x806D2C18 end:0x806D2C40
+
+game/autodata/sdata2_806D2C40.c:
+	.sdata2     start:0x806D2C40 end:0x806D2C68
 
 game/CourseBgm_Free.c:
 	extab       start:0x80007F2C end:0x80007F34
@@ -972,6 +999,10 @@ game/TransparentDraw.c:
 	extab       start:0x800080B0 end:0x800080C8
 	extabindex  start:0x80020F84 end:0x80020FA8
 	.text       start:0x80065990 end:0x8006609C
+	.sdata2     start:0x806D2C68 end:0x806D2C70
+
+game/autodata/sdata2_806D2C70.c:
+	.sdata2     start:0x806D2C70 end:0x806D2F34
 
 game/SceneDrawList.cpp:
 	extab       start:0x800080C8 end:0x800080D8
@@ -1106,15 +1137,10 @@ game/SceneModel_Init.cpp:
 	.text       start:0x80076494 end:0x8007660C
 
 game/Sci2Card.cpp:
-	extab       start:0x80008378 end:0x800083C0
-	extabindex  start:0x800212E4 end:0x80021320
-	.text       start:0x8007660C end:0x80076BBC
+	extab       start:0x80008378 end:0x800083C8
+	extabindex  start:0x800212E4 end:0x8002132C
+	.text       start:0x8007660C end:0x8007723C
 	.rodata     start:0x803114D0 end:0x803115F0
-
-game/Sci2Card_Tick.cpp:
-	extab       start:0x800083C0 end:0x800083C8
-	extabindex  start:0x80021320 end:0x8002132C
-	.text       start:0x80076BBC end:0x8007723C
 
 game/Sci2Card_SendCmds.c:
 	extab       start:0x800083C8 end:0x800083F0
@@ -1162,7 +1188,7 @@ game/clDrawManager.cpp:
 	.sdata2     start:0x806D2F38 end:0x806D2F40
 
 game/autodata/sdata2_806D2F40.c:
-	.sdata2     start:0x806D2F40 end:0x806D2FD0
+	.sdata2     start:0x806D2F40 end:0x806D2F60
 
 game/autodata/data_803FE078.c:
 	.data       start:0x803FE078 end:0x803FE0A0
@@ -1184,6 +1210,10 @@ game/clPlaneHitManager.cpp:
 	.rodata     start:0x80311BA8 end:0x80311C50
 	.data       start:0x803FE0A0 end:0x803FE0C8
 	.sdata      start:0x806CEF88 end:0x806CEF98
+	.sdata2     start:0x806D2F60 end:0x806D2F80
+
+game/autodata/sdata2_806D2F80.c:
+	.sdata2     start:0x806D2F80 end:0x806D2FC8
 
 game/DrawNamCamImage.c:
 	extab       start:0x80008798 end:0x800087A0
@@ -1211,6 +1241,7 @@ game/DVDLoad.c:
 	extab       start:0x800087D8 end:0x80008820
 	extabindex  start:0x800215CC end:0x80021638
 	.text       start:0x8007DC08 end:0x8007E390
+	.sdata2     start:0x806D2FC8 end:0x806D2FD0
 
 game/TransitionEffect.cpp:
 	extab       start:0x80008820 end:0x800089FC
@@ -1220,9 +1251,6 @@ game/TransitionEffect.cpp:
 	.data       start:0x803FE370 end:0x803FE3D0
 	.sdata      start:0x806CEFA8 end:0x806CEFB8
 	.sdata2     start:0x806D2FD0 end:0x806D3060
-
-game/autodata/sdata2_806D3060.c:
-	.sdata2     start:0x806D3060 end:0x806D33A0
 
 game/autodata/sdata_806CEFB8.c:
 	.sdata      start:0x806CEFB8 end:0x806CEFD0
@@ -1234,6 +1262,10 @@ game/JyugemuFlag.cpp:
 	extab       start:0x800089FC end:0x80008A2C
 	extabindex  start:0x800216F8 end:0x80021728
 	.text       start:0x800806D4 end:0x80080B20
+	.sdata2     start:0x806D3060 end:0x806D3078
+
+game/autodata/sdata2_806D3078.c:
+	.sdata2     start:0x806D3078 end:0x806D30A8
 
 game/JyugemuReverseFlag.cpp:
 	extab       start:0x80008A2C end:0x80008A64
@@ -1245,6 +1277,10 @@ game/CreditMgr.c:
 	extabindex  start:0x80021764 end:0x800217E8
 	.text       start:0x80081184 end:0x8008299C
 	.sbss       start:0x806D1178 end:0x806D117C
+	.sdata2     start:0x806D30A8 end:0x806D3148
+
+game/autodata/sdata2_806D3148.c:
+	.sdata2     start:0x806D3148 end:0x806D31C8
 
 game/PCBCheck.c:
 	extab       start:0x80008D0C end:0x80008E3C
@@ -1256,63 +1292,18 @@ game/PCBCheck.c:
 game/autodata/rodata_803123B0.c:
 	.rodata     start:0x803123B0 end:0x80312810
 
-game/PcbConn_GetStateName.c:
-	extab       start:0x80008E3C end:0x80008E44
-	extabindex  start:0x80021920 end:0x8002192C
-	.text       start:0x80086A0C end:0x80086A30
-
-game/TCPConnRecv.c:
-	extab       start:0x80008E44 end:0x80008E54
-	extabindex  start:0x8002192C end:0x80021944
-	.text       start:0x80086A30 end:0x80086CCC
-
-game/PcbConn_TryReceiveAck.c:
-	extab       start:0x80008E54 end:0x80008E5C
-	extabindex  start:0x80021944 end:0x80021950
-	.text       start:0x80086CCC end:0x80086D6C
-
-game/TCPConnSend.c:
-	extab       start:0x80008E5C end:0x80008E64
-	extabindex  start:0x80021950 end:0x8002195C
-	.text       start:0x80086D6C end:0x80086F54
-
-game/TCPConn.c:
-	.text       start:0x80086F54 end:0x8008707C
-
-game/TCPConnEnqueue.c:
-	extab       start:0x80008E64 end:0x80008E6C
-	extabindex  start:0x8002195C end:0x80021968
-	.text       start:0x8008707C end:0x80087144
-
-game/PcbConn_RecycleIfOver.c:
-	.text       start:0x80087144 end:0x80087170
-
-game/TCPConn_Reset.c:
-	extab       start:0x80008E6C end:0x80008E74
-	extabindex  start:0x80021968 end:0x80021974
-	.text       start:0x80087170 end:0x800871D8
-
-game/TCPConnPoll.c:
-	extab       start:0x80008E74 end:0x80008E7C
-	extabindex  start:0x80021974 end:0x80021980
-	.text       start:0x800871D8 end:0x80087530
+game/PcbConn.c:
+	extab       start:0x80008E3C end:0x80008E94
+	extabindex  start:0x80021920 end:0x800219A4
+	.text       start:0x80086A0C end:0x80087894
 	.data       start:0x803FE3D0 end:0x803FE3FC
+	.sdata2     start:0x806D31C8 end:0x806D31D0
+
+game/autodata/sdata2_806D31D0.c:
+	.sdata2     start:0x806D31D0 end:0x806D3250
 
 game/autodata/data_803FE400.c:
 	.data       start:0x803FE400 end:0x803FE430
-
-game/TCPConnCloseInit.c:
-	extab       start:0x80008E7C end:0x80008E8C
-	extabindex  start:0x80021980 end:0x80021998
-	.text       start:0x80087530 end:0x80087760
-
-game/PcbConn_Close.cpp:
-	extab       start:0x80008E8C end:0x80008E94
-	extabindex  start:0x80021998 end:0x800219A4
-	.text       start:0x80087760 end:0x80087880
-
-game/PcbConn_MarkDisabled.c:
-	.text       start:0x80087880 end:0x80087894
 
 game/TCPConn_LogError.c:
 	extab       start:0x80008E94 end:0x80008E9C
@@ -1340,34 +1331,23 @@ game/InitGlobalTimer.c:
 	extabindex  start:0x800219C8 end:0x800219D4
 	.text       start:0x80087AD0 end:0x80087C34
 
-game/PcbListener_GetStateName.c:
-	extab       start:0x80008EB4 end:0x80008EBC
-	extabindex  start:0x800219D4 end:0x800219E0
-	.text       start:0x80087C34 end:0x80087C58
-
-game/PcbListenerAccept.c:
-	.text       start:0x80087C58 end:0x80087CC8
-
-game/TCPListen_Poll.c:
-	extab       start:0x80008EBC end:0x80008EC4
-	extabindex  start:0x800219E0 end:0x800219EC
-	.text       start:0x80087CC8 end:0x80088110
+game/PcbListener.c:
+	extab       start:0x80008EB4 end:0x80008ED4
+	extabindex  start:0x800219D4 end:0x80021A04
+	.text       start:0x80087C34 end:0x800882B8
 	.data       start:0x803FE430 end:0x803FE458
-
-game/PcbListenerLifetime.c:
-	extab       start:0x80008EC4 end:0x80008ED4
-	extabindex  start:0x800219EC end:0x80021A04
-	.text       start:0x80088110 end:0x800882B8
 
 game/LapBanner.c:
 	extab       start:0x80008ED4 end:0x80008F1C
 	extabindex  start:0x80021A04 end:0x80021A40
 	.text       start:0x800882B8 end:0x80088880
+	.sdata2     start:0x806D3250 end:0x806D3278
 
 util/bitpack_read.c:
 	extab       start:0x80008F1C end:0x80008F24
 	extabindex  start:0x80021A40 end:0x80021A4C
 	.text       start:0x80088880 end:0x80088A5C
+	.sdata2     start:0x806D3278 end:0x806D3280
 
 util/bitpack.c:
 	extab       start:0x80008F24 end:0x80008F34
@@ -1384,6 +1364,10 @@ game/cLNormal3DWrap.cpp:
 	.rodata     start:0x80312810 end:0x80312850
 	.data       start:0x803FE458 end:0x803FE480
 	.sdata      start:0x806CEFD0 end:0x806CEFE0
+	.sdata2     start:0x806D3280 end:0x806D3290
+
+game/autodata/sdata2_806D3290.c:
+	.sdata2     start:0x806D3290 end:0x806D33A0
 
 game/AssocTree_FreeAll.c:
 	extab       start:0x80008FE4 end:0x80008FEC
@@ -1670,7 +1654,7 @@ game/clGame.c:
 	.sdata2     start:0x806D4748 end:0x806D4750
 
 game/autodata/sdata2_806D4750.c:
-	.sdata2     start:0x806D4750 end:0x806D47D8
+	.sdata2     start:0x806D4750 end:0x806D47A0
 
 game/autodata/sdata_806CF140.c:
 	.sdata      start:0x806CF140 end:0x806CF150
@@ -1691,6 +1675,7 @@ game/clGameBattle.cpp:
 	.data       start:0x8040E728 end:0x8040E780
 	.bss        start:0x805D2AA8 end:0x805D2AE0
 	.sdata      start:0x806CF150 end:0x806CF160
+	.sdata2     start:0x806D47A0 end:0x806D47D8
 
 game/autodata/sdata_806CF160.c:
 	.sdata      start:0x806CF160 end:0x806CF168
@@ -1733,7 +1718,10 @@ game/RaceScene_RenderPass.cpp:
 	.sdata2     start:0x806D47D8 end:0x806D4800
 
 game/autodata/sdata2_806D4800.c:
-	.sdata2     start:0x806D4800 end:0x806D48B0
+	.sdata2     start:0x806D4800 end:0x806D4830
+
+game/autodata/sdata2_806D4830.c:
+	.sdata2     start:0x806D4830 end:0x806D4868
 
 game/autodata/sdata_806CF198.c:
 	.sdata      start:0x806CF198 end:0x806CF1B0
@@ -1760,6 +1748,7 @@ game/RaceContext.c:
 	extab       start:0x80009C5C end:0x80009C8C
 	extabindex  start:0x80022340 end:0x80022388
 	.text       start:0x800A45B8 end:0x800A5188
+	.sdata2     start:0x806D4868 end:0x806D48B0
 
 game/RaceContextSlot_Dtor.c:
 	extab       start:0x80009C8C end:0x80009C94
@@ -1790,7 +1779,7 @@ game/VSModeIntro.cpp:
 	.sdata2     start:0x806D4908 end:0x806D4910
 
 game/autodata/sdata2_806D4910.c:
-	.sdata2     start:0x806D4910 end:0x806D4F34
+	.sdata2     start:0x806D4910 end:0x806D4DE8
 
 game/autodata/sdata_806CF1C0.c:
 	.sdata      start:0x806CF1C0 end:0x806CF228
@@ -1821,6 +1810,7 @@ game/WarpDashMgr.c:
 	extabindex  start:0x800225A4 end:0x80022640
 	.text       start:0x800A8D34 end:0x800A9D84
 	.rodata     start:0x80326CB0 end:0x803284C0
+	.sdata2     start:0x806D4DE8 end:0x806D4E28
 
 game/WarpZoneVector_Insert.cpp:
 	extab       start:0x80009ED0 end:0x80009F80
@@ -1846,6 +1836,10 @@ game/ShadowAreaMgr.cpp:
 	.rodata     start:0x80328570 end:0x803285BC
 	.data       start:0x80411DF8 end:0x80411E20
 	.sdata      start:0x806CF248 end:0x806CF258
+	.sdata2     start:0x806D4E28 end:0x806D4E48
+
+game/autodata/sdata2_806D4E48.c:
+	.sdata2     start:0x806D4E48 end:0x806D4E88
 
 game/autodata/sdata_806CF258.c:
 	.sdata      start:0x806CF258 end:0x806CF260
@@ -1860,6 +1854,7 @@ game/ZlibInflate_BufferToBuffer.c:
 	extab       start:0x8000A0C4 end:0x8000A0CC
 	extabindex  start:0x80022760 end:0x8002276C
 	.text       start:0x800AB958 end:0x800ABAE8
+	.sdata2     start:0x806D4E88 end:0x806D4E90
 
 game/clLineManager.cpp:
 	extab       start:0x8000A0CC end:0x8000A110
@@ -1876,6 +1871,10 @@ game/HitMessageOverlay.cpp:
 	.rodata     start:0x80328B98 end:0x80328C08
 	.data       start:0x80419DC8 end:0x80419DF0
 	.sdata      start:0x806CF270 end:0x806CF290
+	.sdata2     start:0x806D4E90 end:0x806D4EE8
+
+game/autodata/sdata2_806D4EE8.c:
+	.sdata2     start:0x806D4EE8 end:0x806D4F34
 
 game/autodata/rodata_80328C08.c:
 	.rodata     start:0x80328C08 end:0x80328D90
@@ -1910,7 +1909,7 @@ game/ReverseChallenge.cpp:
 	.sdata2     start:0x806D4F40 end:0x806D4F48
 
 game/autodata/sdata2_806D4F48.c:
-	.sdata2     start:0x806D4F48 end:0x806D4FC8
+	.sdata2     start:0x806D4F48 end:0x806D4F90
 
 game/autodata/sdata_806CF2C8.c:
 	.sdata      start:0x806CF2C8 end:0x806CF2D0
@@ -1928,6 +1927,7 @@ game/clCGameDemoWC/Dtor.cpp:
 	.rodata     start:0x80328E60 end:0x80328EA0
 	.data       start:0x80419E88 end:0x80419F20
 	.sdata      start:0x806CF2D0 end:0x806CF2F8
+	.sdata2     start:0x806D4F90 end:0x806D4FC8
 
 game/autodata/sdata_806CF2F8.c:
 	.sdata      start:0x806CF2F8 end:0x806CF330
@@ -1943,36 +1943,20 @@ game/AnimState.c:
 	.sdata2     start:0x806D4FC8 end:0x806D4FD8
 	.sbss2      start:0x806DCF18 end:0x806DCF30
 
-game/autodata/sdata2_806D4FD8.c:
-	.sdata2     start:0x806D4FD8 end:0x806D5010
-
 game/autodata/data_80419FB8.c:
 	.data       start:0x80419FB8 end:0x8041A340
 
 game/DrawEffectPool.cpp:
-	extab       start:0x8000A4B0 end:0x8000A4F0
-	extabindex  start:0x80022934 end:0x8002297C
-	.text       start:0x800AF4F8 end:0x800AFA5C
-
-game/VfxSlotMgrShutdown.cpp:
-	extab       start:0x8000A4F0 end:0x8000A4F8
-	extabindex  start:0x8002297C end:0x80022988
-	.text       start:0x800AFA5C end:0x800AFAE8
-
-game/VfxSlotMgr.cpp:
-	extab       start:0x8000A4F8 end:0x8000A510
-	extabindex  start:0x80022988 end:0x80022994
-	.text       start:0x800AFAE8 end:0x800AFCD8
-
-game/CourseObjectManager_Init.cpp:
-	extab       start:0x8000A510 end:0x8000A528
-	extabindex  start:0x80022994 end:0x800229A0
-	.text       start:0x800AFCD8 end:0x800AFDB4
+	extab       start:0x8000A4B0 end:0x8000A528
+	extabindex  start:0x80022934 end:0x800229A0
+	.text       start:0x800AF4F8 end:0x800AFDB4
+	.sdata2     start:0x806D4FD8 end:0x806D4FF8
 
 game/VfxSlot.c:
 	extab       start:0x8000A528 end:0x8000A5A0
 	extabindex  start:0x800229A0 end:0x80022A54
 	.text       start:0x800AFDB4 end:0x800B0454
+	.sdata2     start:0x806D4FF8 end:0x806D5010
 
 game/VfxLaugh_Tick.c:
 	extab       start:0x8000A5A0 end:0x8000A5A8
@@ -2183,9 +2167,6 @@ game/ShellPile.c:
 	.text       start:0x800DF56C end:0x800DFC9C
 	.sdata2     start:0x806D5B60 end:0x806D5B98
 
-game/autodata/sdata2_806D5B98.c:
-	.sdata2     start:0x806D5B98 end:0x806D6D88
-
 game/SoundMgr_StopSE_OrSpecial.c:
 	extab       start:0x8000B4CC end:0x8000B4D4
 	extabindex  start:0x80023C48 end:0x80023C54
@@ -2200,6 +2181,10 @@ game/SoundMgr_PlaySE_Positional.c:
 	extab       start:0x8000B4DC end:0x8000B4E4
 	extabindex  start:0x80023C60 end:0x80023C6C
 	.text       start:0x800DFD28 end:0x800DFEB8
+	.sdata2     start:0x806D5B98 end:0x806D5BB0
+
+game/autodata/sdata2_806D5BB0.c:
+	.sdata2     start:0x806D5BB0 end:0x806D6D88
 
 game/SoundMgr_CountActiveSEInstances.c:
 	extab       start:0x8000B4E4 end:0x8000B4EC
@@ -2694,9 +2679,6 @@ game/MiniGame.c:
 	.sdata      start:0x806CF460 end:0x806CF470
 	.sdata2     start:0x806D6E18 end:0x806D6E50
 
-game/autodata/sdata2_806D6E50.c:
-	.sdata2     start:0x806D6E50 end:0x806D6E58
-
 game/ZoneList.c:
 	extab       start:0x8000BD9C end:0x8000BE44
 	extabindex  start:0x800247AC end:0x8002483C
@@ -2704,6 +2686,7 @@ game/ZoneList.c:
 	.rodata     start:0x803558B8 end:0x803558E8
 	.data       start:0x8048E178 end:0x8048E1C0
 	.sdata      start:0x806CF470 end:0x806CF488
+	.sdata2     start:0x806D6E50 end:0x806D6E58
 
 game/ZoneList_Attract.cpp:
 	extab       start:0x8000BE44 end:0x8000BE88
@@ -2736,9 +2719,6 @@ game/ChallengeGoalCamera.c:
 	.text       start:0x80124AE8 end:0x80124DF8
 	.sdata2     start:0x806D6EA8 end:0x806D6EB8
 
-game/autodata/sdata2_806D6EB8.c:
-	.sdata2     start:0x806D6EB8 end:0x806D7040
-
 game/ChallengeDemo_Create.cpp:
 	extab       start:0x8000BEE0 end:0x8000BF68
 	extabindex  start:0x800248C0 end:0x800248CC
@@ -2752,6 +2732,7 @@ game/ChallengeDemoShell.cpp:
 	.rodata     start:0x803559CC end:0x80355A54
 	.data       start:0x8048E200 end:0x8048E234
 	.sdata      start:0x806CF4A0 end:0x806CF4B8
+	.sdata2     start:0x806D6EB8 end:0x806D6EF8
 
 game/clCGameDemoKP.cpp:
 	extab       start:0x8000C044 end:0x8000C18C
@@ -2760,6 +2741,7 @@ game/clCGameDemoKP.cpp:
 	.rodata     start:0x80355A58 end:0x80356070
 	.data       start:0x8048E238 end:0x8048E270
 	.sdata      start:0x806CF4B8 end:0x806CF4E0
+	.sdata2     start:0x806D6EF8 end:0x806D6F90
 
 game/autodata/sdata_806CF4E0.c:
 	.sdata      start:0x806CF4E0 end:0x806CF4E8
@@ -2771,6 +2753,7 @@ game/ChallengeDemoObj.cpp:
 	.rodata     start:0x80356070 end:0x803560F0
 	.data       start:0x8048E270 end:0x8048E2A8
 	.sdata      start:0x806CF4E8 end:0x806CF500
+	.sdata2     start:0x806D6F90 end:0x806D6FC8
 
 game/ChallengeDemoTornado.cpp:
 	extab       start:0x8000C268 end:0x8000C344
@@ -2779,6 +2762,7 @@ game/ChallengeDemoTornado.cpp:
 	.rodata     start:0x803560F0 end:0x80356168
 	.data       start:0x8048E2A8 end:0x8048E2E0
 	.sdata      start:0x806CF500 end:0x806CF520
+	.sdata2     start:0x806D6FC8 end:0x806D7008
 
 game/ChallengeDemoUra.cpp:
 	extab       start:0x8000C344 end:0x8000C444
@@ -2787,6 +2771,7 @@ game/ChallengeDemoUra.cpp:
 	.rodata     start:0x80356168 end:0x803561E8
 	.data       start:0x8048E2E0 end:0x8048E318
 	.sdata      start:0x806CF520 end:0x806CF548
+	.sdata2     start:0x806D7008 end:0x806D7040
 
 game/clCGameDK.cpp:
 	extab       start:0x8000C444 end:0x8000C688
@@ -2860,7 +2845,7 @@ game/RivalRun.c:
 	.sdata2     start:0x806D7378 end:0x806D7380
 
 game/autodata/sdata2_806D7380.c:
-	.sdata2     start:0x806D7380 end:0x806D7480
+	.sdata2     start:0x806D7380 end:0x806D73E8
 
 game/autodata/sdata_806CF640.c:
 	.sdata      start:0x806CF640 end:0x806CF650
@@ -2876,6 +2861,7 @@ game/CoinSystem.c:
 	.text       start:0x80138CE4 end:0x8013AB74
 	.rodata     start:0x8035C240 end:0x8035C678
 	.data       start:0x8048E4B8 end:0x8048E4E4
+	.sdata2     start:0x806D73E8 end:0x806D7480
 
 game/csAnim.c:
 	extab       start:0x8000D328 end:0x8000D360
@@ -2895,7 +2881,7 @@ game/OrthoCam.c:
 	.sdata2     start:0x806D74A0 end:0x806D74C0
 
 game/autodata/sdata2_806D74C0.c:
-	.sdata2     start:0x806D74C0 end:0x806D7900
+	.sdata2     start:0x806D74C0 end:0x806D76F0
 
 game/autodata/data_8048E548.c:
 	.data       start:0x8048E548 end:0x8048EACC
@@ -2931,6 +2917,7 @@ game/clCSPartsPedal.cpp:
 	.rodata     start:0x80360450 end:0x80360498
 	.data       start:0x8048EB18 end:0x8048EBC0
 	.sdata      start:0x806CF668 end:0x806CF688
+	.sdata2     start:0x806D76F0 end:0x806D77A8
 
 game/ResultFx.c:
 	extab       start:0x8000D668 end:0x8000D714
@@ -2939,6 +2926,7 @@ game/ResultFx.c:
 	.rodata     start:0x80360498 end:0x80360520
 	.data       start:0x8048EBC0 end:0x8048EC4C
 	.sdata      start:0x806CF688 end:0x806CF6A4
+	.sdata2     start:0x806D77A8 end:0x806D7868
 
 game/autodata/rodata_80360520.c:
 	.rodata     start:0x80360520 end:0x80360538
@@ -2947,6 +2935,10 @@ game/ConfettiField.c:
 	extab       start:0x8000D714 end:0x8000D734
 	extabindex  start:0x80024FE0 end:0x80025010
 	.text       start:0x8014017C end:0x8014095C
+	.sdata2     start:0x806D7868 end:0x806D78A0
+
+game/autodata/sdata2_806D78A0.c:
+	.sdata2     start:0x806D78A0 end:0x806D7900
 
 game/ResultFxScene.c:
 	extab       start:0x8000D734 end:0x8000D7AC
@@ -2965,9 +2957,6 @@ game/LogoAnim.c:
 	.sdata      start:0x806CF6D0 end:0x806CF6E8
 	.sdata2     start:0x806D7900 end:0x806D7998
 
-game/autodata/sdata2_806D7998.c:
-	.sdata2     start:0x806D7998 end:0x806D8650
-
 game/PushPrompt.c:
 	extab       start:0x8000D7DC end:0x8000D838
 	extabindex  start:0x80025094 end:0x800250E8
@@ -2975,6 +2964,10 @@ game/PushPrompt.c:
 	.rodata     start:0x803607A8 end:0x803608D0
 	.data       start:0x8048ED28 end:0x8048ED58
 	.sdata      start:0x806CF6E8 end:0x806CF6F8
+	.sdata2     start:0x806D7998 end:0x806D7A18
+
+game/autodata/sdata2_806D7A18.c:
+	.sdata2     start:0x806D7A18 end:0x806D7AC8
 
 game/autodata/data_8048ED58.c:
 	.data       start:0x8048ED58 end:0x8048EDD8
@@ -2994,6 +2987,7 @@ game/CSPartsResultRank.c:
 	.rodata     start:0x80360C70 end:0x80361970
 	.data       start:0x8048EE08 end:0x8048EE68
 	.sdata      start:0x806CF708 end:0x806CF720
+	.sdata2     start:0x806D7AC8 end:0x806D7AD0
 
 game/CSPartsResultStage.c:
 	extab       start:0x8000DB00 end:0x8000DB84
@@ -3002,6 +2996,7 @@ game/CSPartsResultStage.c:
 	.rodata     start:0x80361970 end:0x80361C48
 	.data       start:0x8048EE68 end:0x8048EEA8
 	.sdata      start:0x806CF720 end:0x806CF738
+	.sdata2     start:0x806D7AD0 end:0x806D7AD8
 
 game/CSPartsResultTimeNum.c:
 	extab       start:0x8000DB84 end:0x8000DBE4
@@ -3010,6 +3005,10 @@ game/CSPartsResultTimeNum.c:
 	.rodata     start:0x80361C48 end:0x80361D60
 	.data       start:0x8048EEA8 end:0x8048EEE8
 	.sdata      start:0x806CF738 end:0x806CF750
+	.sdata2     start:0x806D7AD8 end:0x806D7AE0
+
+game/autodata/sdata2_806D7AE0.c:
+	.sdata2     start:0x806D7AE0 end:0x806D7B50
 
 game/clCSPartsTARanking.cpp:
 	extab       start:0x8000DBE4 end:0x8000DE5C
@@ -3036,6 +3035,7 @@ game/clCSPartsWindowArrow.cpp:
 	.rodata     start:0x80361ED0 end:0x8036261C
 	.data       start:0x8048EF78 end:0x8048EFB8
 	.sdata      start:0x806CF788 end:0x806CF7A0
+	.sdata2     start:0x806D7B50 end:0x806D7B58
 
 game/clCSPartsYNWindow.c:
 	extab       start:0x8000DF14 end:0x8000DFAC
@@ -3045,6 +3045,10 @@ game/clCSPartsYNWindow.c:
 	.rodata     start:0x80362620 end:0x80362778
 	.data       start:0x8048EFB8 end:0x8048F000
 	.sdata      start:0x806CF7A0 end:0x806CF7B0
+	.sdata2     start:0x806D7B58 end:0x806D7C18
+
+game/autodata/sdata2_806D7C18.c:
+	.sdata2     start:0x806D7C18 end:0x806D7CD8
 
 game/clCSResultChallenge.cpp:
 	extab       start:0x8000DFAC end:0x8000E208
@@ -3061,6 +3065,10 @@ game/clCSResultGP.cpp:
 	.rodata     start:0x80362858 end:0x803628A8
 	.data       start:0x8048F038 end:0x8048F070
 	.sdata      start:0x806CF7C8 end:0x806CF7E0
+	.sdata2     start:0x806D7CD8 end:0x806D7D58
+
+game/autodata/sdata2_806D7D58.c:
+	.sdata2     start:0x806D7D58 end:0x806D7E28
 
 game/RaceHudResultTA.cpp:
 	extab       start:0x8000E2A0 end:0x8000E380
@@ -3083,6 +3091,10 @@ game/clCSSceneAccolade.cpp:
 	.rodata     start:0x80362D90 end:0x80363D30
 	.data       start:0x8048F10C end:0x8048F178
 	.sdata      start:0x806CF820 end:0x806CF828
+	.sdata2     start:0x806D7E28 end:0x806D7F00
+
+game/autodata/sdata2_806D7F00.c:
+	.sdata2     start:0x806D7F00 end:0x806D85E8
 
 game/clCSSceneAttract.cpp:
 	extab       start:0x8000E640 end:0x8000F0DC
@@ -3122,6 +3134,7 @@ game/clCSSceneCourceAdj.cpp:
 	.rodata     start:0x80367F68 end:0x803682AC
 	.data       start:0x80490058 end:0x80490080
 	.sdata      start:0x806CF8C8 end:0x806CF8D8
+	.sdata2     start:0x806D85E8 end:0x806D8650
 
 game/autodata/data_80490080.c:
 	.data       start:0x80490080 end:0x804909C8
@@ -3141,7 +3154,7 @@ game/resultscene/resultscene.cpp:
 	.sdata2     start:0x806D8650 end:0x806D8798
 
 game/autodata/sdata2_806D8798.c:
-	.sdata2     start:0x806D8798 end:0x806D8A40
+	.sdata2     start:0x806D8798 end:0x806D8A30
 
 game/autodata/sdata_806CF908.c:
 	.sdata      start:0x806CF908 end:0x806CF920
@@ -3264,6 +3277,7 @@ game/clDKFallSound.cpp:
 	.rodata     start:0x8036C990 end:0x8036C9FA
 	.data       start:0x80491020 end:0x80491048
 	.sdata      start:0x806CF9F0 end:0x806CFA00
+	.sdata2     start:0x806D8A30 end:0x806D8A40
 
 game/mapeffect/clDKOstrich.cpp:
 	extab       start:0x80010260 end:0x800102D0
@@ -3274,9 +3288,6 @@ game/mapeffect/clDKOstrich.cpp:
 	.sdata      start:0x806CFA00 end:0x806CFA18
 	.sdata2     start:0x806D8A40 end:0x806D8A70
 
-game/autodata/sdata2_806D8A70.c:
-	.sdata2     start:0x806D8A70 end:0x806D8BD0
-
 game/mapeffect/Cave16ACtor.cpp:
 	extab       start:0x800102D0 end:0x80010364
 	extabindex  start:0x80026078 end:0x800260A8
@@ -3284,6 +3295,10 @@ game/mapeffect/Cave16ACtor.cpp:
 	.rodata     start:0x8036CF68 end:0x8036D540
 	.data       start:0x80491070 end:0x80491098
 	.sdata      start:0x806CFA18 end:0x806CFA28
+	.sdata2     start:0x806D8A70 end:0x806D8A80
+
+game/autodata/sdata2_806D8A80.c:
+	.sdata2     start:0x806D8A80 end:0x806D8B08
 
 game/autodata/sdata_806CFA28.c:
 	.sdata      start:0x806CFA28 end:0x806CFA30
@@ -3312,6 +3327,7 @@ game/clKPBubble.cpp:
 	.rodata     start:0x8036D588 end:0x8036D620
 	.data       start:0x80491100 end:0x80491128
 	.sdata      start:0x806CFA30 end:0x806CFA40
+	.sdata2     start:0x806D8B08 end:0x806D8B48
 
 game/clKPCandle.cpp:
 	extab       start:0x80010530 end:0x8001057C
@@ -3320,12 +3336,17 @@ game/clKPCandle.cpp:
 	.rodata     start:0x8036D620 end:0x8036D690
 	.data       start:0x80491128 end:0x80491150
 	.sdata      start:0x806CFA40 end:0x806CFA50
+	.sdata2     start:0x806D8B48 end:0x806D8B70
 
 game/DebrisBurst.cpp:
 	extab       start:0x8001057C end:0x800105C4
 	extabindex  start:0x800262AC end:0x800262E8
 	.text       start:0x8016DA30 end:0x8016E1C0
 	.rodata     start:0x8036D690 end:0x8036D728
+	.sdata2     start:0x806D8B70 end:0x806D8BA8
+
+game/autodata/sdata2_806D8BA8.c:
+	.sdata2     start:0x806D8BA8 end:0x806D8BD0
 
 game/mapeffect/clKPChara.cpp:
 	extab       start:0x800105C4 end:0x80010628
@@ -3345,14 +3366,12 @@ game/DemoVfx.cpp:
 	.rodata     start:0x8036D920 end:0x8036D960
 	.sdata2     start:0x806D8BD0 end:0x806D8C18
 
-game/autodata/sdata2_806D8C18.c:
-	.sdata2     start:0x806D8C18 end:0x806D8D90
-
 game/mapeffect/MapEffectFA.cpp:
 	extab       start:0x80010668 end:0x800106A8
 	extabindex  start:0x8002636C end:0x8002639C
 	.text       start:0x8016F158 end:0x8016FC14
 	.rodata     start:0x8036D960 end:0x8036DD8C
+	.sdata2     start:0x806D8C18 end:0x806D8C78
 
 game/autodata/rodata_8036DD8C.c:
 	.rodata     start:0x8036DD8C end:0x8036E0A8
@@ -3364,6 +3383,7 @@ game/clKPSekizou.cpp:
 	.rodata     start:0x8036E0A8 end:0x8036E118
 	.data       start:0x80491230 end:0x80491258
 	.sdata      start:0x806CFA78 end:0x806CFA88
+	.sdata2     start:0x806D8C78 end:0x806D8C98
 
 game/clKPThunder.cpp:
 	extab       start:0x800106EC end:0x8001075C
@@ -3372,6 +3392,7 @@ game/clKPThunder.cpp:
 	.rodata     start:0x8036E118 end:0x8036E21C
 	.data       start:0x80491258 end:0x80491280
 	.sdata      start:0x806CFA88 end:0x806CFA98
+	.sdata2     start:0x806D8C98 end:0x806D8CD8
 
 game/clKPTrap.cpp:
 	extab       start:0x8001075C end:0x800107E8
@@ -3380,6 +3401,7 @@ game/clKPTrap.cpp:
 	.rodata     start:0x8036E220 end:0x8036E728
 	.data       start:0x80491280 end:0x804912A8
 	.sdata      start:0x806CFA98 end:0x806CFAA8
+	.sdata2     start:0x806D8CD8 end:0x806D8D10
 
 game/LavaSplash.cpp:
 	extab       start:0x800107E8 end:0x800108A4
@@ -3388,6 +3410,10 @@ game/LavaSplash.cpp:
 	.rodata     start:0x8036E728 end:0x8036E840
 	.data       start:0x804912A8 end:0x804912D0
 	.sdata      start:0x806CFAA8 end:0x806CFAB8
+	.sdata2     start:0x806D8D10 end:0x806D8D48
+
+game/autodata/sdata2_806D8D48.c:
+	.sdata2     start:0x806D8D48 end:0x806D8D90
 
 game/LensFlare.cpp:
 	extab       start:0x800108A4 end:0x8001094C
@@ -3411,9 +3437,6 @@ game/HomingMarker.cpp:
 	.text       start:0x801721B0 end:0x80173F5C
 	.rodata     start:0x8036E8B0 end:0x8036E978
 	.sdata2     start:0x806D8D90 end:0x806D8E28
-
-game/autodata/sdata2_806D8E28.c:
-	.sdata2     start:0x806D8E28 end:0x806D9260
 
 game/FloatClampWrap.cpp:
 	.text       start:0x80173F5C end:0x80173FA4
@@ -3450,6 +3473,10 @@ game/ShadowTreeClone.c:
 	extab       start:0x80010B08 end:0x80010B10
 	extabindex  start:0x800265D0 end:0x800265DC
 	.text       start:0x80175048 end:0x801752A8
+	.sdata2     start:0x806D8E28 end:0x806D8E38
+
+game/autodata/sdata2_806D8E38.c:
+	.sdata2     start:0x806D8E38 end:0x806D8E98
 
 game/mapobject/HSD_DObjGetNext.c:
 	.text       start:0x801752A8 end:0x801752C0
@@ -3467,6 +3494,10 @@ game/mapobject/DistanceSwitch.cpp:
 	extabindex  start:0x800268B8 end:0x800268DC
 	.text       start:0x8017A52C end:0x8017AA80
 	.rodata     start:0x80371E98 end:0x80371F28
+	.sdata2     start:0x806D8E98 end:0x806D8EA8
+
+game/autodata/sdata2_806D8EA8.c:
+	.sdata2     start:0x806D8EA8 end:0x806D9248
 
 game/mapobject/mapobject.cpp:
 	extab       start:0x800118B0 end:0x8001199C
@@ -3508,6 +3539,7 @@ game/miyazakiconsole/DbgMenu.cpp:
 	extab       start:0x80011A80 end:0x80011B08
 	extabindex  start:0x80026A80 end:0x80026B1C
 	.text       start:0x801801CC end:0x80181790
+	.sdata2     start:0x806D9248 end:0x806D9260
 
 game/miyazakishare/DListUtil.c:
 	extab       start:0x80011B08 end:0x80011C38
@@ -3516,7 +3548,7 @@ game/miyazakishare/DListUtil.c:
 	.sdata2     start:0x806D9260 end:0x806D9298
 
 game/autodata/sdata2_806D9298.c:
-	.sdata2     start:0x806D9298 end:0x806D93E8
+	.sdata2     start:0x806D9298 end:0x806D92D8
 
 game/objview/clMRAirShip.cpp:
 	extab       start:0x80011C38 end:0x80011C84
@@ -3533,6 +3565,7 @@ game/objview/clMRLightHouse.cpp:
 	.rodata     start:0x803772E0 end:0x80377368
 	.data       start:0x80495BD8 end:0x80495C00
 	.sdata      start:0x806CFBB8 end:0x806CFBC8
+	.sdata2     start:0x806D92D8 end:0x806D92F0
 
 game/objview/clMRPukupuku.cpp:
 	extab       start:0x80011CD0 end:0x80011D1C
@@ -3541,6 +3574,10 @@ game/objview/clMRPukupuku.cpp:
 	.rodata     start:0x80377368 end:0x80377450
 	.data       start:0x80495C00 end:0x80495C28
 	.sdata      start:0x806CFBC8 end:0x806CFBD8
+	.sdata2     start:0x806D92F0 end:0x806D9318
+
+game/autodata/sdata2_806D9318.c:
+	.sdata2     start:0x806D9318 end:0x806D9358
 
 game/autodata/sdata_806CFBD8.c:
 	.sdata      start:0x806CFBD8 end:0x806CFBE8
@@ -3565,6 +3602,10 @@ game/bbox/BBox.c:
 	extab       start:0x80011DBC end:0x80011E04
 	extabindex  start:0x80026DEC end:0x80026E40
 	.text       start:0x80189808 end:0x8018A32C
+	.sdata2     start:0x806D9358 end:0x806D9368
+
+game/autodata/sdata2_806D9368.c:
+	.sdata2     start:0x806D9368 end:0x806D9388
 
 game/bbox/clPacnflower.cpp:
 	extab       start:0x80011E04 end:0x80011E50
@@ -3580,6 +3621,7 @@ game/bitread/TaPassword.c:
 	.text       start:0x8018A8D4 end:0x8018CD68
 	.rodata     start:0x80377BC0 end:0x80377E60
 	.bss        start:0x80677EE8 end:0x80677F3C
+	.sdata2     start:0x806D9388 end:0x806D93A8
 
 game/objview/clPCFruit.cpp:
 	extab       start:0x80011E90 end:0x80011EDC
@@ -3588,6 +3630,7 @@ game/objview/clPCFruit.cpp:
 	.rodata     start:0x80377E60 end:0x80377EF0
 	.data       start:0x80495DD0 end:0x80495DF8
 	.sdata      start:0x806CFBF8 end:0x806CFC08
+	.sdata2     start:0x806D93A8 end:0x806D93C0
 
 game/objview/clPCGrass.cpp:
 	extab       start:0x80011EDC end:0x80011F20
@@ -3596,6 +3639,7 @@ game/objview/clPCGrass.cpp:
 	.rodata     start:0x80377EF0 end:0x80377F60
 	.data       start:0x80495DF8 end:0x80495E30
 	.sdata      start:0x806CFC08 end:0x806CFC18
+	.sdata2     start:0x806D93C0 end:0x806D93E8
 
 game/autodata/data_80495E30.c:
 	.data       start:0x80495E30 end:0x80495E50
@@ -3615,7 +3659,7 @@ game/objview/RainScreen_Update.c:
 	.sdata2     start:0x806D93E8 end:0x806D93F0
 
 game/autodata/sdata2_806D93F0.c:
-	.sdata2     start:0x806D93F0 end:0x806D9488
+	.sdata2     start:0x806D93F0 end:0x806D9420
 
 game/objview/RainScreen_Dtor.c:
 	extab       start:0x80011F30 end:0x80011F38
@@ -3642,6 +3686,7 @@ game/objview/clRBSatellite.cpp:
 	.rodata     start:0x80378078 end:0x803780C8
 	.data       start:0x80495E80 end:0x80495EA8
 	.sdata      start:0x806CFC30 end:0x806CFC40
+	.sdata2     start:0x806D9420 end:0x806D9440
 
 game/objview/clRBShootingStar.cpp:
 	extab       start:0x80011FC4 end:0x80012044
@@ -3650,6 +3695,7 @@ game/objview/clRBShootingStar.cpp:
 	.rodata     start:0x803780C8 end:0x8037820C
 	.data       start:0x80495EA8 end:0x80495ED0
 	.sdata      start:0x806CFC40 end:0x806CFC58
+	.sdata2     start:0x806D9440 end:0x806D9488
 
 game/zprobe/ZProbe.c:
 	extab       start:0x80012044 end:0x80012054
@@ -3676,7 +3722,7 @@ game/objview/clSea.cpp:
 	.sdata2     start:0x806D94C0 end:0x806D94F0
 
 game/autodata/sdata2_806D94F0.c:
-	.sdata2     start:0x806D94F0 end:0x806D9550
+	.sdata2     start:0x806D94F0 end:0x806D9538
 
 game/autodata/sdata_806CFCA0.c:
 	.sdata      start:0x806CFCA0 end:0x806CFCAC
@@ -3708,6 +3754,7 @@ game/clstream/ClStream.c:
 	extabindex  start:0x80027218 end:0x80027278
 	.text       start:0x80194184 end:0x801954F4
 	.rodata     start:0x8037D178 end:0x8037D1CC
+	.sdata2     start:0x806D9538 end:0x806D9550
 
 game/autodata/rodata_8037D1CC.c:
 	.rodata     start:0x8037D1CC end:0x8037D21C
@@ -3747,9 +3794,6 @@ game/BananaField.c:
 	.text       start:0x80196AA0 end:0x80197130
 	.sdata2     start:0x806D95B8 end:0x806D95E8
 
-game/autodata/sdata2_806D95E8.c:
-	.sdata2     start:0x806D95E8 end:0x806D9ED8
-
 game/objview/clWCSnow.cpp:
 	extab       start:0x800124E0 end:0x80012560
 	extabindex  start:0x80027344 end:0x80027374
@@ -3757,6 +3801,7 @@ game/objview/clWCSnow.cpp:
 	.rodata     start:0x8037DA90 end:0x8037DB74
 	.data       start:0x80496370 end:0x80496398
 	.sdata      start:0x806CFCD8 end:0x806CFCE8
+	.sdata2     start:0x806D95E8 end:0x806D9648
 
 game/objview/clWCYukinko.cpp:
 	extab       start:0x80012560 end:0x800125E0
@@ -3765,6 +3810,10 @@ game/objview/clWCYukinko.cpp:
 	.rodata     start:0x8037DB78 end:0x8037DD48
 	.data       start:0x80496398 end:0x804963C0
 	.sdata      start:0x806CFCE8 end:0x806CFCF8
+	.sdata2     start:0x806D9648 end:0x806D9690
+
+game/autodata/sdata2_806D9690.c:
+	.sdata2     start:0x806D9690 end:0x806D97D8
 
 game/autodata/sdata_806CFCF8.c:
 	.sdata      start:0x806CFCF8 end:0x806CFD40
@@ -3805,6 +3854,10 @@ game/sprite/Sprite.c:
 	extab       start:0x80012980 end:0x80012A50
 	extabindex  start:0x800274E8 end:0x80027620
 	.text       start:0x8019F5BC end:0x801A1714
+	.sdata2     start:0x806D97D8 end:0x806D97E8
+
+game/autodata/sdata2_806D97E8.c:
+	.sdata2     start:0x806D97E8 end:0x806D9848
 
 game/sprite/SprMgr_global.cpp:
 	extab       start:0x80012A50 end:0x80012A60
@@ -3831,6 +3884,10 @@ game/clLiveTest.cpp:
 	.rodata     start:0x803993A0 end:0x80399810
 	.data       start:0x8049A208 end:0x8049A228
 	.sdata      start:0x806CFD40 end:0x806CFD50
+	.sdata2     start:0x806D9848 end:0x806D9878
+
+game/autodata/sdata2_806D9878.c:
+	.sdata2     start:0x806D9878 end:0x806D9ED8
 
 game/clFlowTitle_PollEntry.cpp:
 	extab       start:0x80012BFC end:0x80012C04
@@ -3956,7 +4013,13 @@ game/clFlowCourse.cpp:
 	.sdata2     start:0x806D9ED8 end:0x806D9F70
 
 game/autodata/sdata2_806D9F70.c:
-	.sdata2     start:0x806D9F70 end:0x806DA6A0
+	.sdata2     start:0x806D9F70 end:0x806DA058
+
+game/autodata/sdata2_806DA058.c:
+	.sdata2     start:0x806DA058 end:0x806DA080
+
+game/autodata/sdata2_806DA080.c:
+	.sdata2     start:0x806DA080 end:0x806DA250
 
 game/clFlowBtPlease.cpp:
 	extab       start:0x80014EB4 end:0x80015204
@@ -4155,6 +4218,10 @@ game/LampTester_Update.cpp:
 	extab       start:0x80015674 end:0x8001568C
 	extabindex  start:0x80028250 end:0x8002825C
 	.text       start:0x801DAAA4 end:0x801DAB18
+	.sdata2     start:0x806DA250 end:0x806DA260
+
+game/autodata/sdata2_806DA260.c:
+	.sdata2     start:0x806DA260 end:0x806DA290
 
 game/LampTester_Select.c:
 	.text       start:0x801DAB18 end:0x801DAB20
@@ -4263,6 +4330,10 @@ game/PathFollower.cpp:
 	extab       start:0x80015734 end:0x80015900
 	extabindex  start:0x80028340 end:0x80028370
 	.text       start:0x801DBAA8 end:0x801DC4DC
+	.sdata2     start:0x806DA290 end:0x806DA298
+
+game/autodata/sdata2_806DA298.c:
+	.sdata2     start:0x806DA298 end:0x806DA550
 
 game/PathFollowerCooldown.cpp:
 	extab       start:0x80015900 end:0x80015908
@@ -4437,6 +4508,10 @@ game/clEzMenu.cpp:
 	.rodata     start:0x803BDED8 end:0x803BDF1C
 	.data       start:0x804E4C28 end:0x804E529C
 	.sdata      start:0x806CFFF0 end:0x806D0010
+	.sdata2     start:0x806DA550 end:0x806DA570
+
+game/autodata/sdata2_806DA570.c:
+	.sdata2     start:0x806DA570 end:0x806DA6A0
 
 game/NamCamFlow.cpp:
 	extab       start:0x80016FB4 end:0x800173D8
@@ -4455,9 +4530,6 @@ game/clEzTop.cpp:
 	.sdata      start:0x806D0050 end:0x806D008C
 	.sdata2     start:0x806DA6A0 end:0x806DA6A8
 
-game/autodata/sdata2_806DA6A8.c:
-	.sdata2     start:0x806DA6A8 end:0x806DA700
-
 game/DisplayBuffer_GetByIndex.c:
 	extab       start:0x800174E4 end:0x800174EC
 	extabindex  start:0x80028EBC end:0x80028EC8
@@ -4468,14 +4540,15 @@ game/DisplayBuffersReset.c:
 	extabindex  start:0x80028EC8 end:0x80028ED4
 	.text       start:0x801F6494 end:0x801F6574
 	.bss        start:0x806795B8 end:0x80679698
+	.sdata2     start:0x806DA6A8 end:0x806DA6B0
 
-game/G2DSprite_GetWrapSize.c:
-	.text       start:0x801F6574 end:0x801F6588
+game/autodata/sdata2_806DA6B0.c:
+	.sdata2     start:0x806DA6B0 end:0x806DA700
 
 game/clTPLLoad.cpp:
 	extab       start:0x800174F4 end:0x80017538
 	extabindex  start:0x80028ED4 end:0x80028F1C
-	.text       start:0x801F6588 end:0x801F6BD0
+	.text       start:0x801F6574 end:0x801F6BD0
 	.rodata     start:0x803BED98 end:0x803BEDB0
 	.data       start:0x804E54F0 end:0x804E5518
 	.bss        start:0x80679698 end:0x806796F0
@@ -4787,7 +4860,7 @@ game/clObjCollChecker.cpp:
 	.sdata2     start:0x806DABA8 end:0x806DABC8
 
 game/autodata/sdata2_806DABC8.c:
-	.sdata2     start:0x806DABC8 end:0x806DAD68
+	.sdata2     start:0x806DABC8 end:0x806DAD00
 
 game/CardReward.cpp:
 	.text       start:0x80209330 end:0x80209338
@@ -4961,6 +5034,7 @@ game/clCGameDemoDN.cpp:
 	.rodata     start:0x803C36A8 end:0x803C37D5
 	.data       start:0x804ECB58 end:0x804ECBB0
 	.sdata      start:0x806D03A0 end:0x806D03B8
+	.sdata2     start:0x806DAD00 end:0x806DAD30
 
 game/clCGameDemoYI.cpp:
 	extab       start:0x80019DF0 end:0x80019ECC
@@ -4969,6 +5043,7 @@ game/clCGameDemoYI.cpp:
 	.rodata     start:0x803C37D8 end:0x803C3858
 	.data       start:0x804ECBB0 end:0x804ECBE8
 	.sdata      start:0x806D03B8 end:0x806D03E0
+	.sdata2     start:0x806DAD30 end:0x806DAD68
 
 game/clCGameDN.cpp:
 	extab       start:0x80019ECC end:0x8001A194
@@ -4992,7 +5067,7 @@ game/CoinChallenge.cpp:
 	.sdata2     start:0x806DAE18 end:0x806DAE20
 
 game/autodata/sdata2_806DAE20.c:
-	.sdata2     start:0x806DAE20 end:0x806DB358
+	.sdata2     start:0x806DAE20 end:0x806DAE60
 
 game/clRaceCountNum.cpp:
 	extab       start:0x8001A318 end:0x8001A3DC
@@ -5001,6 +5076,7 @@ game/clRaceCountNum.cpp:
 	.rodata     start:0x803C3E50 end:0x803C3EA0
 	.data       start:0x804EDAB0 end:0x804EDAE8
 	.sdata      start:0x806D0410 end:0x806D0428
+	.sdata2     start:0x806DAE60 end:0x806DAE88
 
 game/clCoinDisp.cpp:
 	extab       start:0x8001A3DC end:0x8001A514
@@ -5009,6 +5085,10 @@ game/clCoinDisp.cpp:
 	.rodata     start:0x803C3EA0 end:0x803C3F50
 	.data       start:0x804EDAE8 end:0x804EDB40
 	.sdata      start:0x806D0428 end:0x806D0438
+	.sdata2     start:0x806DAE88 end:0x806DAE98
+
+game/autodata/sdata2_806DAE98.c:
+	.sdata2     start:0x806DAE98 end:0x806DAEB0
 
 game/autodata/sdata_806D0438.c:
 	.sdata      start:0x806D0438 end:0x806D0450
@@ -5026,6 +5106,10 @@ game/CoinReward.cpp:
 	extabindex  start:0x8002A08C end:0x8002A098
 	.text       start:0x80216568 end:0x80216908
 	.rodata     start:0x803C3F50 end:0x803C4B4C
+	.sdata2     start:0x806DAEB0 end:0x806DAEC0
+
+game/autodata/sdata2_806DAEC0.c:
+	.sdata2     start:0x806DAEC0 end:0x806DAF40
 
 game/autodata/rodata_803C4B4C.c:
 	.rodata     start:0x803C4B4C end:0x803C4BA8
@@ -5082,6 +5166,7 @@ game/clCrsDisp.cpp:
 	.rodata     start:0x803C4BF8 end:0x803C4E4C
 	.data       start:0x804EDC20 end:0x804EDC84
 	.sdata      start:0x806D0478 end:0x806D0488
+	.sdata2     start:0x806DAF40 end:0x806DAF60
 
 game/autodata/rodata_803C4E50.c:
 	.rodata     start:0x803C4E50 end:0x803C4E60
@@ -5090,6 +5175,10 @@ game/FlashFx.cpp:
 	extab       start:0x8001AA90 end:0x8001AB40
 	extabindex  start:0x8002A224 end:0x8002A26C
 	.text       start:0x80219FF4 end:0x8021A430
+	.sdata2     start:0x806DAF60 end:0x806DAF78
+
+game/autodata/sdata2_806DAF78.c:
+	.sdata2     start:0x806DAF78 end:0x806DAFF8
 
 game/ObjGroup.c:
 	extab       start:0x8001AB40 end:0x8001AB68
@@ -5114,6 +5203,10 @@ game/clCSPartsContPlayerBT.cpp:
 	.rodata     start:0x803C53C0 end:0x803C53FC
 	.data       start:0x804EDD20 end:0x804EDD4C
 	.sdata      start:0x806D0498 end:0x806D04A8
+	.sdata2     start:0x806DAFF8 end:0x806DB018
+
+game/autodata/sdata2_806DB018.c:
+	.sdata2     start:0x806DB018 end:0x806DB188
 
 game/clCSSceneAccoladeTA.cpp:
 	extab       start:0x8001ACE8 end:0x8001B130
@@ -5132,6 +5225,10 @@ game/clCSSceneChangeSingle.cpp:
 	.rodata     start:0x803C65E0 end:0x803C660C
 	.data       start:0x804EDE10 end:0x804EDE38
 	.sdata      start:0x806D04C0 end:0x806D04D0
+	.sdata2     start:0x806DB188 end:0x806DB190
+
+game/autodata/sdata2_806DB190.c:
+	.sdata2     start:0x806DB190 end:0x806DB358
 
 game/csSceneCoinMilage.cpp:
 	extab       start:0x8001B184 end:0x8001B7B8
@@ -5152,19 +5249,16 @@ game/clCSSceneGetRace.cpp:
 game/clCSSceneNextRaceBT.cpp:
 	extab       start:0x8001B840 end:0x8001BA2C
 	extabindex  start:0x8002A608 end:0x8002A680
-	.text       start:0x802253EC end:0x80226640
+	.text       start:0x802253EC end:0x8022664C
+	.ctors      start:0x802E8944 end:0x802E8948
 	.rodata     start:0x803C6E80 end:0x803C6EA8
 	.data       start:0x804EDF30 end:0x804EDF54
 	.sdata      start:0x806D0520 end:0x806D0530
+	.sbss       start:0x806D1A78 end:0x806D1A80
 	.sdata2     start:0x806DB358 end:0x806DB3D0
 
 game/autodata/sdata2_806DB3D0.c:
-	.sdata2     start:0x806DB3D0 end:0x806DB680
-
-game/clCSSceneNextRaceBTTimer.cpp:
-	.text       start:0x80226640 end:0x8022664C
-	.ctors      start:0x802E8944 end:0x802E8948
-	.sbss       start:0x806D1A78 end:0x806D1A80
+	.sdata2     start:0x806DB3D0 end:0x806DB4B8
 
 game/clCSSceneNextRaceGP.cpp:
 	extab       start:0x8001BA2C end:0x8001BA88
@@ -5199,6 +5293,7 @@ game/DNLensflare.cpp:
 	.rodata     start:0x803D08A8 end:0x803D08F0
 	.data       start:0x804EE090 end:0x804EE0B8
 	.sdata      start:0x806D05B0 end:0x806D05C0
+	.sdata2     start:0x806DB4B8 end:0x806DB4E0
 
 game/clDNStartCamera.cpp:
 	extab       start:0x8001BCC8 end:0x8001BD48
@@ -5207,6 +5302,10 @@ game/clDNStartCamera.cpp:
 	.rodata     start:0x803D08F0 end:0x803D0DB0
 	.data       start:0x804EE0B8 end:0x804EE0E0
 	.sdata      start:0x806D05C0 end:0x806D05D0
+	.sdata2     start:0x806DB4E0 end:0x806DB500
+
+game/autodata/sdata2_806DB500.c:
+	.sdata2     start:0x806DB500 end:0x806DB680
 
 game/autodata/sdata_806D05D0.c:
 	.sdata      start:0x806D05D0 end:0x806D05DC
@@ -5277,7 +5376,7 @@ game/EName3D.cpp:
 	.sdata2     start:0x806DB680 end:0x806DB6DC
 
 game/autodata/sdata2_806DB6E0.c:
-	.sdata2     start:0x806DB6E0 end:0x806DB760
+	.sdata2     start:0x806DB6E0 end:0x806DB748
 
 game/FaceEffect.cpp:
 	extab       start:0x8001C1DC end:0x8001C27C
@@ -5295,6 +5394,7 @@ game/FAllDisp.cpp:
 	.rodata     start:0x803DB630 end:0x803DB6E0
 	.data       start:0x804EE398 end:0x804EE3A8
 	.sdata      start:0x806D0648 end:0x806D0650
+	.sdata2     start:0x806DB748 end:0x806DB760
 
 game/TimerDisp.cpp:
 	extab       start:0x8001C334 end:0x8001C3CC
@@ -5344,7 +5444,7 @@ game/KartChoiceRequest.cpp:
 	.sdata2     start:0x806DB980 end:0x806DB9A8
 
 game/autodata/sdata2_806DB9A8.c:
-	.sdata2     start:0x806DB9A8 end:0x806DBDA8
+	.sdata2     start:0x806DB9A8 end:0x806DB9D8
 
 game/KartChoiceFinish.cpp:
 	extab       start:0x8001CA3C end:0x8001CAAC
@@ -5372,6 +5472,10 @@ game/SpritePairOwnerState.cpp:
 	extab       start:0x8001CADC end:0x8001CB2C
 	extabindex  start:0x8002ADB8 end:0x8002ADE8
 	.text       start:0x8023CDA8 end:0x8023D1B4
+	.sdata2     start:0x806DB9D8 end:0x806DB9F0
+
+game/autodata/sdata2_806DB9F0.c:
+	.sdata2     start:0x806DB9F0 end:0x806DBDA8
 
 game/KartVariantBindings.cpp:
 	extab       start:0x8001CB2C end:0x8001CB3C
@@ -5453,9 +5557,6 @@ game/ItemSelectChildSprite.cpp:
 	.data       start:0x804EE618 end:0x804EE638
 	.sdata2     start:0x806DBDA8 end:0x806DBDC8
 
-game/autodata/sdata2_806DBDC8.c:
-	.sdata2     start:0x806DBDC8 end:0x806DBDF8
-
 game/SpriteAnimParamBlock.c:
 	extab       start:0x8001CD94 end:0x8001CDAC
 	extabindex  start:0x8002AF14 end:0x8002AF38
@@ -5503,6 +5604,10 @@ game/LapDispControls.cpp:
 	.rodata     start:0x803E5CE8 end:0x803E5D35
 	.data       start:0x804EE638 end:0x804EE67C
 	.sdata      start:0x806D07C0 end:0x806D07D0
+	.sdata2     start:0x806DBDC8 end:0x806DBDD8
+
+game/autodata/sdata2_806DBDD8.c:
+	.sdata2     start:0x806DBDD8 end:0x806DBDF8
 
 game/TaskBucketsCast.cpp:
 	extab       start:0x8001CEE4 end:0x8001CEEC
@@ -5524,7 +5629,7 @@ game/JointTracks.cpp:
 	.sdata2     start:0x806DBDF8 end:0x806DBE00
 
 game/autodata/sdata2_806DBE00.c:
-	.sdata2     start:0x806DBE00 end:0x806DBF40
+	.sdata2     start:0x806DBE00 end:0x806DBE60
 
 game/autodata/rodata_803EEE68.c:
 	.rodata     start:0x803EEE68 end:0x803EF408
@@ -5555,6 +5660,10 @@ game/clMrrDisp2.cpp:
 	.rodata     start:0x803EF5B0 end:0x803EF658
 	.data       start:0x804EE760 end:0x804EE7B8
 	.sdata      start:0x806D0808 end:0x806D0838
+	.sdata2     start:0x806DBE60 end:0x806DBED8
+
+game/autodata/sdata2_806DBED8.c:
+	.sdata2     start:0x806DBED8 end:0x806DBF18
 
 game/clMslDisp_Draw.c:
 	.text       start:0x80245700 end:0x80245704
@@ -5579,6 +5688,7 @@ game/clNameDisp.cpp:
 	.rodata     start:0x803EF668 end:0x803EF7C0
 	.data       start:0x804EE7C8 end:0x804EE8F0
 	.sdata      start:0x806D0840 end:0x806D0860
+	.sdata2     start:0x806DBF18 end:0x806DBF28
 
 game/clRecDisp.cpp:
 	extab       start:0x8001D5C0 end:0x8001DA34
@@ -5587,6 +5697,7 @@ game/clRecDisp.cpp:
 	.rodata     start:0x803EF7C0 end:0x803EF848
 	.data       start:0x804EE8F0 end:0x804EEAE0
 	.sdata      start:0x806D0860 end:0x806D0878
+	.sdata2     start:0x806DBF28 end:0x806DBF40
 
 game/RaceDigitListErase.cpp:
 	extab       start:0x8001DA34 end:0x8001DA3C
@@ -5614,7 +5725,7 @@ game/RaceDigitPositions.cpp:
 	.sdata2     start:0x806DBF40 end:0x806DBF58
 
 game/autodata/sdata2_806DBF58.c:
-	.sdata2     start:0x806DBF58 end:0x806DC260
+	.sdata2     start:0x806DBF58 end:0x806DBFC8
 
 game/RaceHudTransition.cpp:
 	extab       start:0x8001DA54 end:0x8001DAFC
@@ -5706,6 +5817,10 @@ game/SceneRoleTransitions.cpp:
 	.rodata     start:0x803EFE3C end:0x803EFEA0
 	.data       start:0x804EEE84 end:0x804EEF78
 	.sdata      start:0x806D0940 end:0x806D0970
+	.sdata2     start:0x806DBFC8 end:0x806DBFE0
+
+game/autodata/sdata2_806DBFE0.c:
+	.sdata2     start:0x806DBFE0 end:0x806DC260
 
 game/autodata/sdata_806D0970.c:
 	.sdata      start:0x806D0970 end:0x806D0990
@@ -5739,38 +5854,27 @@ game/ContinueSceneTick.cpp:
 	.data       start:0x804EEFBC end:0x804EEFE4
 
 game/ContinueScene.cpp:
-	extab       start:0x8001E638 end:0x8001E75C
-	extabindex  start:0x8002B670 end:0x8002B6D0
-	.text       start:0x8024D764 end:0x8024E094
+	extab       start:0x8001E638 end:0x8001E78C
+	extabindex  start:0x8002B670 end:0x8002B700
+	.text       start:0x8024D764 end:0x8024E344
+	.ctors      start:0x802E8968 end:0x802E896C
 	.rodata     start:0x803F0860 end:0x803F08B4
 	.data       start:0x804EEFE4 end:0x804EF018
 	.sdata      start:0x806D09A0 end:0x806D09A8
+	.sbss       start:0x806D1AB8 end:0x806D1AC0
 
 game/autodata/rodata_803F08B4.c:
 	.rodata     start:0x803F08B4 end:0x803F09C8
 
-game/ContinueScene_nm1.cpp:
-	extab       start:0x8001E75C end:0x8001E764
-	extabindex  start:0x8002B6D0 end:0x8002B6DC
-	.text       start:0x8024E094 end:0x8024E1DC
-
-game/ContinueScene_tail.cpp:
-	extab       start:0x8001E764 end:0x8001E78C
-	extabindex  start:0x8002B6DC end:0x8002B700
-	.text       start:0x8024E1DC end:0x8024E338
-
-game/ContinueSceneTimer.cpp:
-	.text       start:0x8024E338 end:0x8024E344
-	.ctors      start:0x802E8968 end:0x802E896C
-	.sbss       start:0x806D1AB8 end:0x806D1AC0
-
 game/BattleContinueScene.cpp:
 	extab       start:0x8001E78C end:0x8001E958
 	extabindex  start:0x8002B700 end:0x8002B778
-	.text       start:0x8024E344 end:0x8024F400
+	.text       start:0x8024E344 end:0x8024F40C
+	.ctors      start:0x802E896C end:0x802E8970
 	.rodata     start:0x803F09C8 end:0x803F0A3A
 	.data       start:0x804EF018 end:0x804EF09C
 	.sdata      start:0x806D09A8 end:0x806D09C8
+	.sbss       start:0x806D1AC0 end:0x806D1AC8
 
 game/autodata/sdata_806D09C8.c:
 	.sdata      start:0x806D09C8 end:0x806D09D0
@@ -5778,25 +5882,10 @@ game/autodata/sdata_806D09C8.c:
 game/autodata/rodata_803F0A40.c:
 	.rodata     start:0x803F0A40 end:0x803F0AB0
 
-game/BattleContinueSceneTimer.cpp:
-	.text       start:0x8024F400 end:0x8024F40C
-	.ctors      start:0x802E896C end:0x802E8970
-	.sbss       start:0x806D1AC0 end:0x806D1AC8
-
-game/RoundResult_Delete.c:
-	extab       start:0x8001E958 end:0x8001E960
-	extabindex  start:0x8002B778 end:0x8002B784
-	.text       start:0x8024F40C end:0x8024F43C
-
 game/RoundResult.cpp:
-	extab       start:0x8001E960 end:0x8001E970
-	extabindex  start:0x8002B784 end:0x8002B79C
-	.text       start:0x8024F43C end:0x8024F588
-
-game/RoundResult_nm1.cpp:
-	extab       start:0x8001E970 end:0x8001E988
-	extabindex  start:0x8002B79C end:0x8002B7A8
-	.text       start:0x8024F588 end:0x8024F618
+	extab       start:0x8001E958 end:0x8001E988
+	extabindex  start:0x8002B778 end:0x8002B7A8
+	.text       start:0x8024F40C end:0x8024F618
 
 game/ItemBanner.cpp:
 	extab       start:0x8001E988 end:0x8001EBD4
@@ -5948,19 +6037,9 @@ game/autodata/rodata_803F13B8.c:
 	.rodata     start:0x803F13B8 end:0x803F141C
 
 game/acLib.cpp:
-	extab       start:0x8001F218 end:0x8001F220
-	extabindex  start:0x8002BAB4 end:0x8002BAC0
-	.text       start:0x80255000 end:0x80255154
-
-game/acLib_nm1.cpp:
-	extab       start:0x8001F220 end:0x8001F228
-	extabindex  start:0x8002BAC0 end:0x8002BACC
-	.text       start:0x80255154 end:0x802554DC
-
-game/acLib_tail.cpp:
-	extab       start:0x8001F228 end:0x8001F240
-	extabindex  start:0x8002BACC end:0x8002BAF0
-	.text       start:0x802554DC end:0x802557C0
+	extab       start:0x8001F218 end:0x8001F240
+	extabindex  start:0x8002BAB4 end:0x8002BAF0
+	.text       start:0x80255000 end:0x802557C0
 	.bss        start:0x80679E28 end:0x80679F00
 	.sbss       start:0x806D1AD0 end:0x806D1AD8
 
@@ -6835,14 +6914,15 @@ musyx/runtime/snd3d.c:
 	.sbss       start:0x806D2030 end:0x806D2050
 	.sdata2     start:0x806DCAA0 end:0x806DCAF0
 
-game/autodata/sdata2_806DCAF0.c:
-	.sdata2     start:0x806DCAF0 end:0x806DCB10
-
 musyx/runtime/snd_init.c:
 	.text       start:0x802B6DCC end:0x802B6F38
 
 musyx/runtime/snd_math.c:
 	.text       start:0x802B6F38 end:0x802B7098
+	.sdata2     start:0x806DCAF0 end:0x806DCB08
+
+game/autodata/sdata2_806DCB08.c:
+	.sdata2     start:0x806DCB08 end:0x806DCB10
 
 musyx/runtime/snd_midictrl.c:
 	.text       start:0x802B7098 end:0x802B93A8
@@ -7026,13 +7106,11 @@ sysdolphin/baselib/spline.c:
 	.text       start:0x802D57A8 end:0x802D61E8
 	.sdata2     start:0x806DCD38 end:0x806DCD88
 
-game/autodata/sdata2_806DCD88.c:
-	.sdata2     start:0x806DCD88 end:0x806DCDC0
-
 sysdolphin/baselib/mtx.c:
 	.text       start:0x802D61E8 end:0x802D7730
 	.bss        start:0x806CE740 end:0x806CE798
 	.sdata      start:0x806D0E18 end:0x806D0E28
+	.sdata2     start:0x806DCD88 end:0x806DCDC0
 
 sysdolphin/baselib/util.c:
 	.text       start:0x802D7730 end:0x802D78FC

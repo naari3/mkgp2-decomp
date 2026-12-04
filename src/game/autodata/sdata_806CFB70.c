@@ -18,6 +18,6 @@ unsigned short g_miyazakiSoundPitch = 0x2000;
 int g_miyazakiViewerDrawId = -1;
 float lbl_806CFB80 = 1.0f;
 /* decl: bool / unsigned char */
-unsigned char lbl_806CFB84 = 0x1;
+unsigned char g_miyazakiViewerDrawNormals = 0x1;
 unsigned char lbl_806CFB85 = 0x1;
 

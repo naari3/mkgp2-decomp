@@ -22,7 +22,7 @@ typedef struct PcbHeadByte {
 } PcbHeadByte;
 typedef struct PcbStateByte {
     BITFIELDS8(unsigned char sceneLow:1, unsigned char raceEnded:1, unsigned char flag5:1, unsigned char unused4:1,
-               unsigned char active:1, unsigned char scratch:1 /* lbl_806D11A4 */, unsigned char scratchNext:1 /* lbl_806D11A8 */, unsigned char flag0:1)
+               unsigned char active:1, unsigned char entryPressed:1 /* g_pcbEntryPressed */, unsigned char creditChanged:1 /* g_pcbCreditChanged */, unsigned char flag0:1)
 } PcbStateByte;
 typedef struct PcbStatusByte {
     BITFIELDS8(unsigned char cardUse:1, unsigned char camera:1 /* g_playerData.camera != 0 */, unsigned char confirmed:1 /* g_confirmFlag and the VBlank flag */, unsigned char cardRw:1,

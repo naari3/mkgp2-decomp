@@ -21,9 +21,6 @@ void *memset(void *dst, int val, size_t n);
 void PSMTXIdentity(float m[3][4]);
 void AssocTree_FreeAll(void *tree, void *node);
 
-extern const float lbl_806D3280; /* 1.0f */
-extern const float lbl_806D3284; /* 0.0f */
-extern const float lbl_806D3288; /* -1.0f */
 extern int g_normal3DWrapActiveCount; /* active slot count */
 extern int g_normal3DWrapPeakCount; /* peak active slot count */
 
@@ -118,20 +115,20 @@ public:
         uvMtxValid = 0;
         model = h;
         matrixSource = 0;
-        color[0] = lbl_806D3280;
-        color[1] = lbl_806D3280;
-        color[2] = lbl_806D3280;
-        color[3] = lbl_806D3280;
-        pos[0] = lbl_806D3284;
-        pos[1] = lbl_806D3284;
-        pos[2] = lbl_806D3284;
-        rot[0] = lbl_806D3284;
-        rot[1] = lbl_806D3284;
-        rot[2] = lbl_806D3284;
+        color[0] = 1.0f;
+        color[1] = 1.0f;
+        color[2] = 1.0f;
+        color[3] = 1.0f;
+        pos[0] = 0.0f;
+        pos[1] = 0.0f;
+        pos[2] = 0.0f;
+        rot[0] = 0.0f;
+        rot[1] = 0.0f;
+        rot[2] = 0.0f;
         renderFlags = 0;
         ScrollUV(0.0f, 0.0f);
-        animFrame = lbl_806D3284;
-        animSpeed = lbl_806D3280;
+        animFrame = 0.0f;
+        animSpeed = 1.0f;
         joint = 0;
         modelIndex = index;
     }
@@ -154,7 +151,6 @@ public:
 };
 
 #include "game/types/clNormal3DNodeManager.h"
-
 
 extern "C" void ModelHandle_SetInstance(ModelHandle *h, clNormal3D *instance)
 {
@@ -207,7 +203,7 @@ extern "C" void cLNormal3DWrap_Slot_Render(cLNormal3DWrap_Slot *slot)
     if (slot->uvMtxValid == 1) {
         HSD_TObjSetUVMtx(slot->uvMtx);
     }
-    clNormal3D_SetScale(obj, slot->animFrame, 0, lbl_806D3280, lbl_806D3284, lbl_806D3284);
+    clNormal3D_SetScale(obj, slot->animFrame, 0, 1.0f, 0.0f, 0.0f);
     obj = ModelHandle_GetInstance(slot->model);
     if (slot->joint == 0) {
         Object_RenderJObjTree(obj, 7);

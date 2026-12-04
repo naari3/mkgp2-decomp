@@ -214,23 +214,20 @@ extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern unsigned char g_raceEnded;
 extern float g_totalRaceTime;
-extern int lbl_806D1ACC;
-extern const float lbl_806DAEB0;
-extern const float lbl_806DAEB4;
-extern const float lbl_806DAEB8;
+extern int g_cc150RaceCount;
 
 int GetCoinMilage(void *playerData);
 RankSlot *RankSlot_GetByIndex(int i);
 int isJapanese(void);
 
 static inline int TimeRank(float d) {
-    if (d < lbl_806DAEB0) {
+    if (d < 0.0f) {
         return 0;
     }
-    if (d < lbl_806DAEB4) {
+    if (d < 5.0f) {
         return 1;
     }
-    if (d < lbl_806DAEB8) {
+    if (d < 10.0f) {
         return 2;
     }
     return 3;
@@ -276,7 +273,7 @@ int CalcEarnedCoins(void) {
     mode = g_gameMode;
     if (mode == 0) {
         int c = cc;
-        if (cc == 2 && lbl_806D1ACC > 0) {
+        if (cc == 2 && g_cc150RaceCount > 0) {
             c = 3;
         }
         positionBonus = kPositionGP[c][rank];

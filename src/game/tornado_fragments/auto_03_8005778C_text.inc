@@ -3,7 +3,6 @@
 /* keep emit order = target section layout (do not sort). */
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D28C8;
 
 /* --- function index (3 fns, .text 0x8005778C..0x800577C8) ---
  * [  0] 0x8005778C size:0x1C    global TornadoEffect_ClearFlagC0AndSetC4
@@ -31,7 +30,7 @@ void TornadoEffect_SetField11c(TornadoEffect *e, float v) {
 void TornadoEffect_SetFlagB4(TornadoEffect *e, unsigned char on) {
     e->fullTireStrength = on;
     if (!on) {
-        e->targetLean = lbl_806D28C8;
+        e->targetLean = 0.0f;
     }
 }
 

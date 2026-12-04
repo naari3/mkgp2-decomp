@@ -11,29 +11,6 @@ extern float Object_GetJObjRotationY(void *obj);
 extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjRotationY(void *obj, float ry);
 
-extern const float lbl_806D28C8;
-extern const float lbl_806D28CC;
-extern const float lbl_806D28D0;
-extern const float lbl_806D28D4;
-extern const float lbl_806D28D8;
-extern const float lbl_806D28DC;
-extern const float lbl_806D28E8;
-extern const float lbl_806D28EC;
-extern const float lbl_806D28F0;
-extern const float lbl_806D28F4;
-extern const float lbl_806D28F8;
-extern const float lbl_806D28FC;
-extern const float lbl_806D2900;
-extern const float lbl_806D2904;
-extern const float lbl_806D2908;
-extern const float lbl_806D290C;
-extern const float lbl_806D2910;
-extern const float lbl_806D2914;
-extern const double lbl_806D2918;
-extern const float lbl_806D2920;
-extern const float lbl_806D2924;
-extern const float lbl_806D2928;
-
 #include "game/types/TEPtr3.h"
 extern const TEPtr3 TornadoEffect_Tick_rodata_802EDC3C[1]; /* zero templates for the two pointer triples */
 extern const TEPtr3 TornadoEffect_Tick_rodata_802EDC48[1];
@@ -83,34 +60,34 @@ void TornadoEffect_Tick(TornadoEffect *e)
     }
     if (e->renderFrames > 0) {
         e->renderFrames--;
-        Object_SetJObjRotationY(e->model, Object_GetJObjRotationY(e->model) - lbl_806D28DC);
-        Object_SetColorAlphaOnly(e->model, Saturate_Double(lbl_806D28E8 * ((float)e->renderFrames / lbl_806D28EC), lbl_806D28C8,
-                                                 e->tireEffectsEnabled == 1 ? lbl_806D28D4 : lbl_806D28D8), 0);
+        Object_SetJObjRotationY(e->model, Object_GetJObjRotationY(e->model) - 3.0f);
+        Object_SetColorAlphaOnly(e->model, Saturate_Double(2.0f * ((float)e->renderFrames / 60.0f), 0.0f,
+                                                 e->tireEffectsEnabled == 1 ? 0.3f : 0.7f), 0);
     }
 
     old = e->wheelScale;
     switch (e->wheelScaleMode) {
     case 0:
-        if (old > lbl_806D28CC) {
-            e->wheelScale = old - lbl_806D28D0;
-            if (e->wheelScale < lbl_806D28CC) {
-                e->wheelScale = lbl_806D28CC;
+        if (old > 1.0f) {
+            e->wheelScale = old - 0.1f;
+            if (e->wheelScale < 1.0f) {
+                e->wheelScale = 1.0f;
             }
         } else {
-            e->wheelScale = old + lbl_806D28D0;
-            if (e->wheelScale > lbl_806D28CC) {
-                e->wheelScale = lbl_806D28CC;
+            { float step = 0.1f; e->wheelScale = old + step; }
+            if (e->wheelScale > 1.0f) {
+                e->wheelScale = 1.0f;
             }
         }
         break;
     case 1:
         if (old > e->targetWheelScale) {
-            e->wheelScale = old - lbl_806D28D0;
+            e->wheelScale = old - 0.1f;
             if (e->wheelScale < e->targetWheelScale) {
                 e->wheelScale = e->targetWheelScale;
             }
         } else {
-            e->wheelScale = old + lbl_806D28D0;
+            { float step = 0.1f; e->wheelScale = old + step; }
             if (e->wheelScale > e->targetWheelScale) {
                 e->wheelScale = e->targetWheelScale;
             }
@@ -119,10 +96,10 @@ void TornadoEffect_Tick(TornadoEffect *e)
     case 2: {
         float d = e->wheelScaleStep;
         float v = old + d;
-        if (v > lbl_806D28F0 || v < lbl_806D28F4) {
+        if (v > 1.25f || v < 0.75f) {
             e->wheelScaleStep = -d;
         }
-        e->wheelScale = Saturate_Double(v, lbl_806D28F4, lbl_806D28F0);
+        e->wheelScale = Saturate_Double(v, 0.75f, 1.25f);
         break;
     }
     }
@@ -145,16 +122,16 @@ void TornadoEffect_Tick(TornadoEffect *e)
     {
         float inc;
         float max;
-        if (e->tireRate < lbl_806D28D8) {
-            inc = lbl_806D28D0;
+        if (e->tireRate < 0.7f) {
+            inc = 0.1f;
         } else {
-            inc = lbl_806D28F8;
+            inc = (-0.1f);
         }
-        max = lbl_806D28FC;
+        max = 0.49f;
         if (e->fullTireStrength == 1) {
-            max = lbl_806D28CC;
+            max = 1.0f;
         }
-        e->tireStrength = Saturate_Double(e->tireStrength + inc, lbl_806D28C8, max);
+        e->tireStrength = Saturate_Double(e->tireStrength + inc, 0.0f, max);
     }
     {
         float steer = e->steer;
@@ -162,9 +139,9 @@ void TornadoEffect_Tick(TornadoEffect *e)
         l = e->tireStrength;
         r = l;
         { double d = __fabs(steer); a = d; }
-        if (a > lbl_806D2900) {
-            float k = lbl_806D2904 * (lbl_806D28CC - a) + lbl_806D2904;
-            if (steer < lbl_806D28C8) {
+        if (a > 0.2f) {
+            float k = 0.5f * (1.0f - a) + 0.5f;
+            if (steer < 0.0f) {
                 l = l * k;
             } else {
                 r = l * k;
@@ -172,7 +149,7 @@ void TornadoEffect_Tick(TornadoEffect *e)
         }
     }
     if (e->tireEffectsEnabled == 0 || e->suppressTireEffect == 1 || e->warpTransit == 1) {
-        l = lbl_806D28C8;
+        l = 0.0f;
         r = l;
     }
     DrawEffect_SetFloat108Avg(e->effect, l, r);
@@ -199,24 +176,24 @@ void TornadoEffect_Tick(TornadoEffect *e)
         } else {
             DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
         }
-        if (e->pendingTireStrength > lbl_806D28C8 && e->tireEffectsEnabled == 1) {
+        if (e->pendingTireStrength > 0.0f && e->tireEffectsEnabled == 1) {
             DrawEffect_SetFloat110(e->effect, e->pendingTireStrength);
         }
-        e->pendingTireStrength = lbl_806D28C8;
+        e->pendingTireStrength = 0.0f;
     }
 
     {
-        float add = lbl_806D28C8;
+        float add = 0.0f;
         st = e->driver->itemBus;
         if (TE_StateHasFlagLo(st, 0x20) == 1) {
             if (st->actionMode == 1) {
-                add = lbl_806D2908;
+                add = (-10.0f);
             } else {
-                add = lbl_806D290C;
+                add = 10.0f;
             }
         }
-        e->lean = e->lean + Saturate_Double(e->targetLean + add - e->lean, lbl_806D2910, lbl_806D2914);
-        st->timer48 = lbl_806D2918 * e->lean;
+        e->lean = e->lean + Saturate_Double(e->targetLean + add - e->lean, (-1.5f), 1.5f);
+        st->timer48 = 0.017453292519943295 * e->lean;
     }
     if (e->drawSpecialEffect == 1) {
         DrawEffect_SetByte104(e->effect, 1);
@@ -239,13 +216,13 @@ void TornadoEffect_Tick(TornadoEffect *e)
         float t = e->targetScale.y;
         float c = e->scale.y;
         if (c < t) {
-            c += lbl_806D2924;
+            c += 0.026f;
             if (c > t) {
                 e->scaleMode = 0;
                 c = t;
             }
         } else if (c > t) {
-            c -= lbl_806D2928;
+            c -= 0.028f;
             if (c < t) {
                 e->scaleMode = 0;
                 c = t;
@@ -278,13 +255,13 @@ void TornadoEffect_Tick(TornadoEffect *e)
             float t = **tp;
             float c = **cp;
             if (c < t) {
-                c += lbl_806D28D0;
+                c += 0.1f;
                 if (c > t) {
                     c = t;
                     done++;
                 }
             } else if (c > t) {
-                c -= lbl_806D28D0;
+                c -= 0.1f;
                 if (c < t) {
                     c = t;
                     done++;

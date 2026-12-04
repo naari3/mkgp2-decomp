@@ -4,23 +4,21 @@
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
-extern const float lbl_806D4F90, lbl_806D4F9C, lbl_806D4FA0, lbl_806D4FA4, lbl_806D4F94, lbl_806D4F98, lbl_806D4FA8, lbl_806D4FAC, lbl_806D4FC0;
-extern const char *clCGameDemoWC_Ctor_data_806CF2C8, *clCGameDemoWC_Ctor_data_806CF2CC;
-extern char lbl_806D4FB0[7], lbl_806D4FB8[5];
+extern const char *g_challengeMapWCFile, *g_challengeDemoWCPlayerJoint;
 void KartItem_CancelAndQueueDefault(DemoDriver *);
 void SetAnimWallHitA(DemoDriver *);
 void SetAnimWallHitB(DemoDriver *);
 }
 #include "game/types/clWCBlossom.h"
 #include "game/types/clCGameDemoWC.h"
-float clCGameDemoWC_Tick_data_80419E88[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
-int clCGameDemoWC_Tick_data_80419EA0[6] = {0,2,0,1,2,0};
+float g_demoWCEventFrames[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
+int g_demoWCEventActions[6] = {0,2,0,1,2,0};
 void clCGameDemo::Draw() {}
 int clCGameDemo::Update() {}
 clCGameDemoWC::clCGameDemoWC()
 {
     first = 1;
-    frame = lbl_806D4F94;
+    frame = 0.0f;
     scene = 0;
     drawHandle = -1;
     normal = 0;
@@ -34,14 +32,14 @@ clCGameDemoWC::clCGameDemoWC()
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(clCGameDemoWC_Ctor_data_806CF2C8, lbl_806D4FA8, lbl_806D4F94);
-    scene->Start(lbl_806D4F94, lbl_806D4F98);
-    normal = new clNormal3D(clCGameDemoWC_Ctor_data_806CF2C8, 0);
-    clNormal3D_SetScale(normal, lbl_806D4F94, 0, lbl_806D4F98, lbl_806D4F94, lbl_806D4F94);
+    scene = new clACamera(g_challengeMapWCFile, (-1.0f), 0.0f);
+    scene->Start(0.0f, 1.0f);
+    normal = new clNormal3D(g_challengeMapWCFile, 0);
+    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new TornadoEffect(0, driver, lbl_806D4F94, lbl_806D4F94, g_characterId, 0, lbl_806D4F94);
-    joint = ResolveJointByName(normal, clCGameDemoWC_Ctor_data_806CF2CC);
+    tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    joint = ResolveJointByName(normal, g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
     g_raceCamera = 0;
@@ -55,14 +53,14 @@ clCGameDemoWC::clCGameDemoWC()
 static inline int JointMatrixIsDirty(HSD_JObj *joint)
 {
     unsigned char dirty;
-    if (!joint) __assert(lbl_806D4FB0, 0x25d, lbl_806D4FB8);
+    if (!joint) __assert("jobj.h", 0x25d, "jobj");
     dirty = 0;
     if (!(joint->flags & 0x800000) && (joint->flags & 0x40)) dirty = 1;
     return dirty;
 }
 static inline void JointSetupMatrix(HSD_JObj *joint)
 {
-    if (!joint) __assert(lbl_806D4FB0, 0x47c, lbl_806D4FB8);
+    if (!joint) __assert("jobj.h", 0x47c, "jobj");
     if (joint && JointMatrixIsDirty(joint)) HSD_JObjSetupMatrixSub(joint);
 }
 static inline void SceneSetFrame(clACamera *scene, float frame)
@@ -85,12 +83,12 @@ int clCGameDemoWC::Update()
     Object_SetField8_AndDirty(this->normal, this->frame);
     clNormal3D_Exec(this->normal);
     SceneSetFrame(this->scene, this->frame);
-    this->scene->Tick(lbl_806D4FA8);
+    this->scene->Tick((-1.0f));
     this->blossom->Update();
     previous.x = this->matrix[0][3];
     previous.y = this->matrix[1][3];
     previous.z = this->matrix[2][3];
-    PSMTXScale(this->matrix, lbl_806D4FAC, lbl_806D4FAC, lbl_806D4FAC);
+    PSMTXScale(this->matrix, 1.45f, 1.45f, 1.45f);
     joint = this->joint;
     JointSetupMatrix(joint);
     PSMTXConcat(joint->mtx, this->matrix, this->matrix);
@@ -98,17 +96,17 @@ int clCGameDemoWC::Update()
     current.y = this->matrix[1][3];
     current.z = this->matrix[2][3];
     Vec3_Subtract(&current, &previous, &delta);
-    distance = lbl_806D4FA8 * Vec3_Magnitude(&delta);
-    if (0.0f <= clCGameDemoWC_Tick_data_80419E88[this->event] && clCGameDemoWC_Tick_data_80419E88[this->event] <= this->frame) {
+    distance = (-1.0f) * Vec3_Magnitude(&delta);
+    if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         DemoDriver *driver = this->driver;
-        switch (clCGameDemoWC_Tick_data_80419EA0[this->event]) {
+        switch (g_demoWCEventActions[this->event]) {
         case 0: KartItem_CancelAndQueueDefault(driver); break;
         case 1: SetAnimWallHitB(driver); break;
         case 2: SetAnimWallHitA(driver); break;
         }
         this->event++;
     }
-    RenderObj_ItemStateMachine_Timed(this->driver, 0, 0.0f, lbl_806D4FC0 * distance);
+    RenderObj_ItemStateMachine_Timed(this->driver, 0, 0.0f, 0.06981111f * distance);
     TornadoEffect_Tick(this->tornado, GetDisplayBufferIndex());
     CObj_GetEyePosition(this->scene, &eye);
     CObj_GetInterest(this->scene, &target);
@@ -123,7 +121,6 @@ static inline float Clamp(float v, float lo, float hi)
     if (v > hi) return hi;
     return v;
 }
-
 
 void clCGameDemoWC::Draw()
 {

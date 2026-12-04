@@ -3,11 +3,11 @@
 
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared.
- * Names as in PathManager_UpdateAllPrivate.h (UpdateEntry). */
+ * PathManager.c's UpdateAll uses it directly (was its UpdateEntry view). */
 struct KartDriver;
 typedef struct PathEntry PathEntry;
 struct PathEntry {
-    /* 0x000 */ unsigned char pad_000[0x4];
+    /* 0x000 */ int changed;
     /* 0x004 */ int node;
     /* 0x008 */ int field8;
     /* 0x00C */ float *px;
@@ -19,8 +19,8 @@ struct PathEntry {
     /* 0x045 */ unsigned char rankImproved;
     /* 0x046 */ unsigned char crossedEnd;
     /* 0x047 */ unsigned char pad_047[0x1];
-    /* 0x048 */ short progress;
-    /* 0x04A */ short maxProgress;
+    /* 0x048 */ unsigned short progress;
+    /* 0x04A */ unsigned short maxProgress;
     /* 0x04C */ float totalTime;
     /* 0x050 */ int lap;
     /* 0x054 */ float distance;

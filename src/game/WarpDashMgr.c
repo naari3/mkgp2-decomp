@@ -13,7 +13,6 @@ extern void MemoryManager_TimedFree(void *);
 extern double cos(double);
 extern double sin(double);
 
-extern const float lbl_806D4E1C;
 extern const char lbl_80328468[];
 extern const char lbl_80328474[];
 extern const char lbl_80328480[];
@@ -216,7 +215,6 @@ static inline bool WarpZone_Contains(const WarpZone &zone, const WarpVec &p) {
     return true;
 }
 
-
 extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, float z) {
     if (!mgr->enabled) {
         return -1;
@@ -232,7 +230,6 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
     }
     return -1;
 }
-
 
 extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *speed, float x, float y, float z) {
     if (mgr->enabled) {
@@ -401,7 +398,7 @@ int WarpAutoRun_GetParam(WarpAutoRun *self, float *vx, float *vy, float *vz, flo
 }
 
 void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz) {
-    self->timer = lbl_806D4E1C;
+    self->timer = 5.0f;
     self->vel.x = vx;
     self->vel.y = vy;
     self->vel.z = vz;

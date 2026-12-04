@@ -1095,6 +1095,8 @@ trees take about 10 GB with `--keep`.
 - `((void)0);` is what a compiled-out `assert()` leaves, so the three functions carry one `MOBJBUF_ASSERT(...)` each, marked ASSUMED in the source (which conditions were asserted cannot be recovered). General rule: when a function expands one level less than a sister of the same shape, try compiled-out assertions before `inline_depth`, wrappers or `auto_inline` pragmas. The same fixed SpriteHandle.cpp's ResourceSlot_Load / PreloadResource. It also replaced `#pragma inline_depth(7)` in nokonoko/BBox_HideAll.c (one assertion each in BBox_HideEntries and BBox_HideAll; the default depth under -inline deferred is deeper than 7, so a function that expands LESS than the default is a candidate).
 - KartItem.c (12-04): its unit flag `-inline noauto` is gone; the only function the default inliner pulled in was ItemHandler_Star (into RenderObj_ItemStateMachine). Four compiled-out assertions in ItemHandler_Star keep it out of line; three are not enough.
 - `-inline noauto` survey (12-04): EffectSteering.c and clMnTaskInterface.cpp build identically without it (flag dropped). Still needed: BBox.c (BBox_Insert inlines BBox_EnsureChild and the BBox ctor; BBox_Clear inlines DeleteOuter twice but no longer ~BBox / BBox_FreeEntries, so the expansion depth changes too), clFlowEntryBT.cpp (clFlowEntryBT_Update inlines Step; Step needs ten compiled-out assertions to stay out of line, nine are not enough, so the flag stays), clCSScenePlayDemo.cpp (DemoRace_Tick: same calls, one load offset differs; not found yet).
+- `#pragma auto_inline off` sweep (12-04): Item_OjamaFrame.c (one assertion in OrbitKart), StarItem.c (one in Item_SpawnHitBurstParticles), ItemEffectBus.c (four in Commit, three are not enough) and StrPcbDevice.c (one in StrPcb_InputTick) lost the pragma. StrPcbDevice.o now also emits a weak `~Stopwatch` copy that the linker drops (main.dol unchanged). clGame.c builds identically with plain `-inline deferred` (was `deferred,noauto`). Kept, with what was measured: AnimState.c (without the pragma the in-class PoolAnimState constructor is no longer inlined into AnimStatePool_Alloc; assertions in AnimState_Init and an explicit `inline` do not change that), ShadowCaster.cpp (needs 32 assertions in each of four functions), clFlowItem.cpp RefillChoice_MoveCursor (8 assertions), clInputJAMMA.cpp / clPCGrass.cpp / clFlowCourseBanner.h `dont_inline` (no assertion count up to 8 restores the caller; clPCGrass needs 32).
+- `noauto` sweep (12-04, every game unit with `-inline noauto` or `-inline deferred,noauto`, one at a time, main.dol checked): 33 units build identically without `noauto` and lost it (`deferred,noauto` became `deferred`, a plain `-inline noauto` was dropped). Still needed, each changes main.dol: SceneRoleRender.cpp, clMrrDisp2.cpp, ISESlot.c, clFlowRoulette.cpp, RankLog.cpp, clFlowNamcam.cpp, ReverseChallenge.cpp, clMnCardT01.cpp, clMnPopup.cpp, clMnSystem01Battle.cpp, clMnSystem01.cpp, clMnSystem.cpp, clFlowEntryBT.cpp, clTimeupDisp.cpp, clCTaskManager.cpp, csSceneCoinMilage.cpp, RacePopups.cpp, clCSSceneCardBrowse.cpp, clFlowEntry.cpp, clFlowCard.cpp, clCSSceneCourceAdj.cpp, clCSScenePlayDemo.cpp, resultscene/resultscene_nm1.cpp, kartmove/KartMovement.cpp, bbox/BBox.c. Skipped: clFlow.cpp, clCSSceneAccoladeTA.cpp (claimed).
 - DObjGetNext and DObjGetMObj were units of their own right after the group, with `inline` copies and renames in three units. They are ordinary functions defined first in this file (source order DObjGetMObj, DObjGetNext): deferred inlining still inlines them into the walkers and emits them last, in reverse order.
 
 ## clNormal3D group 0x80030D48: Object.c now holds clNormal3D.c (2026-12-04)
@@ -1110,9 +1112,204 @@ trees take about 10 GB with `--keep`.
 
 ## Pool ownership in bulk: tools/own_pool.py (2026-12-04)
 
-- `python3 -I tools/own_pool.py --list` shows the units whose .sdata2 literals are read by no other unit and sit in one run of an autodata file (347 on 12-04, 21.8 KB); `--all --skip REGEX` converts them: tools/pool_literals.py on the sources, a trial compile compared with the target object (text bytes, every literal's address, the pool bytes), tools/at_label_remap.py for the `@N` rename keys, then the autodata file is cut and splits.txt gets the range. A unit that fails any check is restored and the reason printed. First run: 14 units landed out of 190 tried.
-- What the first run taught (each one broke the link or the layout once):
-  - tools/postprocess_sdata2.py decides from the TARGET object whether a literal stays in the unit. ninja does not rebuild a unit when only splits.txt moved its pool, so the built object must be deleted (the tool does it); otherwise `undefined: lbl_806Dxxxx`, and after a unit is reverted `multiply-defined`.
-  - MWCC gives .sdata2 alignment 8 not only for doubles but also for a `char` array of 8 bytes. An autodata tail that starts at an address that is not a multiple of 8 and holds such an object shifts everything behind it by 4.
-  - Padding inside a pool (a float, 4 bytes of padding, a double): game/clSpriteViewer.cpp lost the padding in the link (the double landed on 0x806DA05C), while CalcSoundDirection.c, TaPassword.c, RaceContext.c, ClStream.c and snd_math.c with the same shape linked right in the same build. Not understood; the tool refuses all of them for now.
-- Reasons of the units left over (12-04): 100 name a label that is not a float/double scalar (strings need `-rostr`, float arrays), 46 change their text with literals instead of the named constants, 12 compile a pool shorter than the run (padding or an entry nobody reads), 4 get another literal order.
+- `python3 -I tools/own_pool.py --list` shows the units whose .sdata2 literals are read by no other unit and sit in one run of an autodata file; `--all --skip REGEX` converts them. Per unit: the labels become literals in every file that names them (float, double, float array with constant index, ASCII string; the type is taken from the `extern` in the sources, the autodata type is a guess), the unit is compiled before and after, and it is taken only when every function is byte-identical to the target object, every literal lands on the address the target reads, the pool bytes are the run's bytes and every other section is unchanged. Then the autodata file is cut and splits.txt gets the range. A unit that fails is restored and the reason printed. Landed 12-04: 14 units (f23691856), then 69 more.
+- After a run ALWAYS do a clean build (`rm -rf build/GNLJ82/src`). Incremental builds lied in both directions: ninja compiles units while dtk is still rewriting the target objects, and tools/postprocess_sdata2.py then passes the raw object through (pool not renamed, link shifts) or keeps a stale result. build.ninja also keeps old flags until configure.py runs again, so a trial compile can see a `-rostr` that configure.py no longer has.
+- What the runs taught (each one broke the link or the layout once):
+  - tools/postprocess_sdata2.py decides from the TARGET object whether a literal stays in the unit; a built object from before the split change gives `undefined: lbl_806Dxxxx` or `multiply-defined`.
+  - `"@N": "extern:lbl_806Dxxxx"` entries in tools/extab_user_renames.json turn the unit's own literal back into a reference to the shared pool: the tool drops them for the run it converts.
+  - New literals renumber the unit's `@N` objects, and a changed header renumbers every unit that includes it. The tool carries the keys over by (section, offset) for the unit and for every unit ninja's deps list for a rewritten file, and refuses when such a unit's object changes at all.
+  - `#define lbl_A lbl_B` (another unit aliasing its label to share a header): the tool refuses; game/objview/clMRAirShip.cpp had two, removed by hand (the header now holds the string literals and the unit has `-rostr`).
+  - MWCC gives .sdata2 alignment 8 not only for doubles but also for a `char` array of 8 bytes. An autodata tail that starts at an address that is not a multiple of 8 and holds such an object shifts everything behind it by 4. The same fact is TU evidence: a unit whose pool needs alignment 8 but starts at 4 mod 8 (clNormal3D_Construct.c at 0x806D237C, CObjViewport.c at 0x806D22E4) is not the start of a TU.
+  - Padding inside a pool (a float, 4 bytes of padding, a double): mwld closed it for game/TaMode_FrameUpdate.cpp and game/clSpriteViewer.cpp (the double moved down by 4), but not for 8 other units of the same shape in the same build (MemoryManager_TimedFree, CalcSoundDirection, RaceContext, ShadowAreaMgr, clKPThunder, TaPassword, ClStream, snd_math). Not understood. The tool refuses the shape; the two units were put back (their ranges are the small files sdata2_806D4830.c and sdata2_806DA058.c).
+  - TaMode_FrameUpdate.cpp with literals but WITHOUT its pool also broke the link (4 zero bytes in front of its third extabindex entry), so its sources went back to the named constants too.
+- Reasons of the units left over after the second run (12-04): 33 declare a label as something else (ints, `char[2]` built from numbers, 8-byte doubles declared as two ints), 26 get another literal order, 13 end 4 bytes before an autodata tail that is not certain to be 8-aligned, 8 compile a longer pool than the run, 5 change another section.
+
+Third batch (2026-12-04, 12 units): a pool that ends 4 bytes before an
+8-aligned neighbour is now taken when the tail of the autodata file can be
+made 8-aligned (`__attribute__((aligned(8)))` on its first object) or when
+the next unit owns a pool whose built .sdata2 has alignment 8. `check()` used
+to return `PAD8` before comparing the text, so such units reached the build
+unchecked: fixed. TornadoEffect_Tick showed that a literal is not always
+equal to the extern it replaces: `old + lbl` gave `fadds f0,f31,f0`, `old +
+0.1f` (and `0.1f + old`) gave `fadds f0,f0,f31`; a local `float step = 0.1f`
+restores the order. The tool rewrites CRLF files with LF.
+
+Units left with "pool bytes differ (order of literals)" (26): the pool is in
+generation order, so for these the source order of the functions is not the
+original one even though .text matches (ISESlot.c: pool 0.0, 8.0, -1.0, 1.0,
+10.0 says ISESlot_FrameUpdate was generated before
+ItemSpawner_TimedRemapAndSpawn, whose .text is earlier). The pool is a
+second witness of the generation order next to extab. Tried on ISESlot.c
+and not the answer: all functions in reverse source order with `-inline
+deferred,noauto` gives the same .text and extab and the same pool (1.0,
+10.0, 0.0: under deferred the pool follows generation, not parsing). What is
+left is the `-sym on` shape of docs/matching_rules.md (an included file
+whose .text section exists before its first function is generated).
+
+Literal order solved for cmd.cpp (InputCmdDetect.c, joined with
+InputCmdSamples.c): the helpers were `static inline` here, and the pool had
+their literals grouped per helper, in an order no arrangement of inline
+functions gives (inline expansions put their literals in the caller, in call
+order; tried: every definition order, `-inline deferred`, C++, `-sym on`,
+every compiler version). They are ordinary `static` functions that `-inline
+auto` expands: MWCC still generates each one at its place in the source,
+which creates its literals there, and mwld drops the unreferenced copies
+(code and extab) from the link. So the pool gives the source order of the
+helpers: ClearSamples (0.0), ScanDoubleAccel (0.3, 0.8), ScanAccelAddBrake
+(0.7, "cmd.cpp"), ScanAccelAndBrake (0.5), then the three real functions.
+Reading a pool this way: a group of literals that belongs to one inlined
+helper and sits before its caller's own literals means "plain static
+function defined before the caller". Turning every `static inline` of the
+other 26 units into `static` without reordering fixed only CreditMgr.c; the
+rest need their helpers put in pool order by hand (/tmp scripts are gone:
+the loop was sed + `tools/own_pool.py UNIT`).
+
+PathCursor.c the same way: the pool has the two doubles of the square root
+between the first function's literals and the -1.0f of the later ones, so the
+square root is a plain static function defined after
+Path_CountWaypointsAndSnapGround. Not done on purpose: SpriteSlot.c (pool
+0.0, 1.0; the first function creates 1.0 first, so a 0.0-only function was
+generated before it, and writing one would be inventing it), the item units
+(BananaTriple.c and its neighbours are lane 3's). To read a unit, make its
+`static inline` helpers plain, compile, and list each function's literals in
+symbol order next to the target pool.
+
+Labels that are not floats (the "declared as something else" units): a
+small const aggregate in the pool is a block-scope `static const` of the
+function (DrawNamCamImage.c: `static const GXColor white = {0xFF, 0xFF,
+0xFF, 0xFF};` lands at the pool's first slot). That unit still fails for
+another reason worth knowing: `tan(lbl)` with a float label loads a float,
+but `tan(0.7853982f)` is folded into a double literal, so a float label
+passed to a double parameter cannot simply become a literal.
+
+"compiled pool is longer than the run" often means an over-split unit:
+DrawEffectPool.cpp, VfxSlotMgrShutdown.cpp and VfxSlotMgr.cpp each had the
+profile timer's 1000000.0f and conversion double, the dol has them once
+(0x806D4FDC, 0x806D4FE0), so they are one file; CourseObjectManager_Init.cpp
+(the start-up next to the shutdown, same globals) went in with them. The
+former units' private types stay under other names (MgrVec, MgrSlot) with
+casts at the shared C prototypes.
+
+Two more things the pool order showed (clTPLLoad.cpp, joined with
+G2DSprite_GetWrapSize.c, 2026-12-04):
+- Under `-sym on` every source file has its own .text section and the main
+  file's section is first in the object, whatever is generated first (an
+  included file's functions follow even when they are generated earlier).
+  This gives "first in .text, generated last" without a helper file; it was
+  not needed here in the end.
+- Literals that sit in front of the first function's own (640, 480 before
+  OverlayView_Setup's 0.0) come from a function generated earlier that the
+  linker removed. Under `-inline deferred` that is a definition after the
+  last one in the file. Writing it means inventing it, so the unit keeps its
+  extern labels; the comment at G2DSprite_GetWrapSize has the details.
+
+`OWN_POOL_PADOK=1` skips the inner-padding rule, which has false positives
+(clPlaneHitManager.cpp, CreditMgr.c and TornadoEffect.c link fine;
+TaMode_FrameUpdate.cpp and clSpriteViewer.cpp really lose 4 bytes): only the
+clean build decides. When a helper becomes a function, extab and extabindex
+grow; remap_keys follows their `@N` keys by function.
+
+Fourth batch (12 units): the tool now reads `extern "C"` declarations,
+compares every .text section of a `-sym on` object, and remaps numbered
+local names (`__arraydtor$66`) like `@N`.
+
+## Joining units mechanically: tools/join_units.py (2026-12-04)
+
+`python3 -I tools/join_units.py game/A.c game/B.c ...` joins units that are
+adjacent in .text into the first one: sources concatenated in the order
+given, each former unit a block that carries only the settings that differ
+from the first unit's command line (`#pragma push`, `exceptions`,
+`use_lmw_stmw`, `readonly_strings`, `cplusplus on`, `pop`), split ranges
+merged, configure lines removed, rename keys moved. Autodata units that sit
+between the units in splits.txt are not arguments: leave them out.
+
+- First use: 12 PcbConn / TCPConn units became `game/PcbConn.c` and matched
+  on the first build. What had to be fixed by hand was only what two blocks
+  declared differently (a second `struct` for the same timeout, a prototype
+  with `int` against `unsigned int`).
+- When the joined file does not compile at once the tool leaves
+  `tools/extab_user_renames.json` alone; move the keys by hand (the `@N`
+  numbers change: list the new object's symbols by section and offset).
+- Where to stop a join: evidence for one file is a label read by several of
+  the units (here the strings "select", "close", "open", "connect" at
+  0x806D31A8..). `TCPConn_LogError`, `TCPConnLeaf.c` and
+  `TCPConn_AllocTxBuffer.c` follow in .text but are called by the listener
+  units too and share nothing with the connection code, so they were left as
+  they are.
+- Not done in PcbConn.c: the blocks still each have their own view of the
+  connection object, and one block is C++ (`PcbConn::~PcbConn`). The whole
+  file is probably one C++ class; unifying it needs the mangled names of all
+  its functions in the rename table.
+
+## RsContinue00.cpp: the continue screen (2026-12-04)
+
+`game/ContinueScene.cpp` is now ContinueScene.cpp + ContinueScene_nm1.cpp +
+ContinueScene_tail.cpp + ContinueSceneTimer.cpp (.text 0x8024D764..0x8024E344).
+What decided the shape:
+
+- The old units defined `CoinCounter`'s constructor, destructor and `Show`
+  twice: `inline` copies in front of the task and the real ones in `_tail`.
+  The target has [task functions][CoinCounter::Update, Draw, Show, dtor,
+  ctor][__sinit], every CoinCounter call expanded. That is `-inline
+  deferred` with the source in the reverse order: CoinCounter methods first
+  (ctor, dtor, Show, Draw, Update), then the task (ctor, dtor, Create,
+  Finish, Select, Cancel, Confirm). One definition each, same style as
+  BattleContinueScene.cpp.
+- Under `-inline deferred` the task's own functions would be expanded into
+  each other too (Create took the whole constructor). The target does not, so
+  `#pragma auto_inline off` stands after the CoinCounter methods. ASSUMED:
+  the pragma is the smallest thing that gives this, not something seen.
+- The static initializer of `g_continueTimerStart` is the last function of
+  the file by itself (no `-sym on`): the definition just goes in the file.
+  `__sinit_ContinueSceneTimer_cpp` in symbols.txt became
+  `__sinit_ContinueScene_cpp`.
+- A unit that gets renames with `extern:` / `global:` (llvm-objcopy reorders
+  the symbol table) and whose object has an 8-aligned symbol needs
+  `"#preserve_comment": "1"` in its tools/extab_user_renames.json entry.
+  Without it the 8-byte alignment record of the pool double landed on an
+  extab entry and mwld put 4 bytes in front of it (dol 0x20 longer, first
+  difference inside the unit's extab).
+- `tools/fcmp`-style check used before touching the tree: compile the
+  candidate to build/own_pool/exp, compare every function with the dol at
+  the address symbols.txt gives it (relocated words by opcode only). All
+  functions equal means only tables and link order are left.
+
+Not done, with what is known:
+
+- `clRsContinueTask::Update` (ContinueSceneTick.cpp) and `::Draw`
+  (ContinueSceneDraw.cpp) belong to the same file; they are still built
+  with GC/1.3.2. With GC/2.6 `Draw` is equal already. `Update` with the real
+  `counter->Draw()` has the same size and differs only in where the base of
+  the unit's .rodata is loaded: the target loads 0x803EFEA0 at function
+  entry. That is the compiler's pooled data addressing (one base per section
+  and function), so the file's .rodata starts at 0x803EFEA0 and the strings
+  must be real literals of this file at the same offsets (+0x768 "Please
+  insert", +0x984, +0x998 "more %dcoin(s)", +0x9C0 "GPContinue : %d,
+  imamura/RsContinue00.cpp - %d"). The 0x924 bytes in front (float and
+  pointer tables, autodata rodata_803EFEA0.c) are then const tables of this
+  file or of headers it includes.
+- The RTTI names at 0x803F0800 ("clRsContinue00", "clSceneInterface") are
+  SceneRoleRender.cpp's .rodata and lie inside that range: SceneRoleRender
+  (.text 0x8024CFE8..0x8024D36C, right in front of Draw) is the scene class
+  of the same file, and the task class is probably not called
+  clRsContinueTask in the original.
+- In the target the jump table of Update (0x804EEFBC) is in front of the
+  task's vtable; a deferred single file puts it behind (as in
+  BattleContinueScene.o). Not explained yet; it blocks joining Update as the
+  file is now.
+
+### More joins of 2026-12-04
+
+- `game/acLib.cpp` = acLib.cpp + acLib_nm1.cpp + acLib_tail.cpp
+  (join_units.py, nothing to fix).
+- `game/RoundResult.cpp` = RoundResult_Delete.c + RoundResult.cpp +
+  RoundResult_nm1.cpp. The class's `operator delete` is declared in the
+  class and defined first in the file: the out-of-line copy at 0x8024F40C
+  and the expansion in RoundResult_Destroy come from the one definition
+  (before: a C function in its own unit plus an inline copy in a macro).
+- A static initializer that only follows one unit's text is that file's own
+  `__sinit`: BattleContinueSceneTimer.cpp and clCSSceneNextRaceBTTimer.cpp
+  are folded into their files (define the dynamic const in the file, give
+  the unit the `.ctors` and `.sbss` ranges, rename `__sinit_<old>_cpp` in
+  symbols.txt). Left: PathFollowerCooldown.cpp (lane 3) and the clMnCard
+  ones (lane 2; CardCreditFlow needs `-sym on`, see docs/open_work.md).

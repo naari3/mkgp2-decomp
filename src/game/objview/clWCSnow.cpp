@@ -23,7 +23,6 @@ extern float g_randTable64[];
 extern float g_randTable48[];
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
-extern const float lbl_806D95F0;
 void clNormal3D_SetFlags(clNormal3D *, unsigned int, int);
 void *AllocArray(unsigned long);
 }
@@ -55,9 +54,9 @@ clWCSnow::clWCSnow() {
     delay = 0;
     reset = 1;
     enabled = 0;
-    position.x = lbl_806D95F0;
-    position.y = lbl_806D95F0;
-    position.z = lbl_806D95F0;
+    position.x = 0.0f;
+    position.y = 0.0f;
+    position.z = 0.0f;
     randomX = 0;
     randomY = 0;
     randomParam = 0;

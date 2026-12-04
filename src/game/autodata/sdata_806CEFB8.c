@@ -98,7 +98,7 @@ extern char lbl_806D2C94[];
 float Jyugemu_Flag_Ctor_data_806CEFB8 = 1.0f;
 float Jyugemu_Flag_Ctor_data_806CEFBC = 1.2e+02f;
 /* decl: u8 / unsigned char */
-unsigned char Jyugemu_ReverseFlag_data_806CEFC0[8] = {
+unsigned char g_jyugemuReverseFlagEnabled[8] = {
     0x1, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0
 };
 unsigned char PCBCheckRecv_data_806CEFC8[8] = {

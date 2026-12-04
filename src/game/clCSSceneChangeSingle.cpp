@@ -21,7 +21,6 @@ void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
 void SetLocalPcbRole(int role);
 extern InputState *g_pInputState;
 extern unsigned char lbl_806D17F1;
-extern const float lbl_806DB188;
 }
 
 static inline InputState *GetInput() {
@@ -55,7 +54,7 @@ extern "C" clCSSceneChangeSingle *clCSSceneChangeSingle_Create(void) {
 }
 inline clCSSceneChangeSingle::clCSSceneChangeSingle() {
     state = 0;
-    xc = lbl_806DB188;
+    xc = 0.0f;
     x10 = 0;
     x14 = 1;
     panel = 0;

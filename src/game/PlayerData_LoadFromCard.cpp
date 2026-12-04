@@ -17,7 +17,7 @@ void MemoryManager_TimedFree(void *);
 void SetCardVolumeFlagByte(u8);
 extern char lbl_8039C718[];
 extern u8 g_cardFieldLayout[];
-extern u8 lbl_806D12AF;
+extern u8 g_cardHasUra;
 }
 void *operator new(size_t);
 void operator delete(void *);
@@ -58,7 +58,7 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     }
     if (publish == 1 && result == 1) {
         self->volumeFlag = 1;
-        lbl_806D12AF = 1;
+        g_cardHasUra = 1;
         SetCardVolumeFlagByte(self->volumeFlag);
     }
     return result;

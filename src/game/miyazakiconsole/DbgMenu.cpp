@@ -20,7 +20,6 @@ extern unsigned int lbl_806D1668;
 extern int lbl_806D166C;
 extern int lbl_806D1670;
 extern const TextBuffer lbl_80376E38;
-extern const char lbl_806D9248[4], lbl_806D924C[4], lbl_806D9250[4], lbl_806D9254[4], lbl_806D9258[4];
 char *strncat(char *, const char *, unsigned long);
 void DbgConsole_Printf(int, int, const char *, ...);
 void *GetInputManager();
@@ -259,11 +258,11 @@ static inline void DrawBorderFrame(TextBuffer &buf, int x, int y, int lines) {
         col = 0;
         do {
             if (row == 0 || row == lines - 1) {
-                if (col == 0 || col == 34) strncat(buf.text, lbl_806D9248, 1);
-                else strncat(buf.text, lbl_806D924C, 1);
+                if (col == 0 || col == 34) strncat(buf.text, "+", 1);
+                else strncat(buf.text, "-", 1);
             } else {
-                if (col == 0 || col == 34) strncat(buf.text, lbl_806D9250, 1);
-                else strncat(buf.text, lbl_806D9254, 1);
+                if (col == 0 || col == 34) strncat(buf.text, "|", 1);
+                else strncat(buf.text, " ", 1);
             }
         } while (++col < 35);
         DbgConsole_Printf(x, y + row, buf.text);
@@ -299,7 +298,7 @@ extern "C" void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim) {
             if (item != 0) {
                 if (i>=start && i<start+9) {
                     if (i==m->cursor) {
-                        if (lbl_806D1664<=15 || !dim) DbgConsole_Printf(x+1, top+i-start, lbl_806D9258);
+                        if (lbl_806D1664<=15 || !dim) DbgConsole_Printf(x+1, top+i-start, ">");
                     }
                     DbgConsole_Printf(x+2, top+i-start, item->name);
                 }

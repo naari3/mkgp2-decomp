@@ -38,8 +38,6 @@ struct DebrisSpawn {
 
 extern "C" {
 extern float g_randTable64[64];
-extern char lbl_806D8B70[7];
-extern char lbl_806D8B78[5];
 void __assert(char *, int, char *);
 void Object_RenderJObjTree(void *, int);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
@@ -71,7 +69,7 @@ static const char sDebrisItemJoint[0x24] = "KP_castle_hahen_%02d_%02d_joint";
 
 static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *out) {
     if (jobj == 0) {
-        __assert(lbl_806D8B70, 0x3E4, lbl_806D8B78);
+        __assert("jobj.h", 0x3E4, "jobj");
     }
     out->x = jobj->translate.x;
     out->y = jobj->translate.y;
@@ -83,7 +81,7 @@ static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
     unsigned char clean;
 
     if (jobj == 0) {
-        __assert(lbl_806D8B70, 0x25D, lbl_806D8B78);
+        __assert("jobj.h", 0x25D, "jobj");
     }
     flags = jobj->flags;
     clean = 0;
@@ -97,7 +95,7 @@ static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
 
 static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3f *t) {
     if (jobj == 0) {
-        __assert(lbl_806D8B70, 0x3A9, lbl_806D8B78);
+        __assert("jobj.h", 0x3A9, "jobj");
     }
     jobj->translate.x = t->x;
     jobj->translate.y = t->y;

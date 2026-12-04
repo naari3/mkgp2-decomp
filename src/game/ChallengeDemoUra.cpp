@@ -7,17 +7,15 @@
 #include "game/types/clCGameDemo.h"
 
 extern "C" {
-extern const char *ChallengeDemoUra_data_806CF528;
-extern const char *ChallengeDemoUra_data_806CF52C;
+extern const char *g_roboMarioBFile;
+extern const char *g_roboMarioWFile;
 int IsUraCourseFromSubMode(void);
 extern const char *g_challengeMapFile;
-extern const char *ChallengeDemoUra_data_806CF524;
+extern const char *g_challengeDemoRLPlayerJoint;
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
 void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
 void ItemEffectBus_TickTornadoCooldown(void *bus);
 void ItemEffectBus_SnapshotAndFullReset(void *bus);
-extern char lbl_806D7028[7];
-extern char lbl_806D7030[5];
 }
 
 extern "C" {
@@ -26,20 +24,20 @@ extern const char lbl_80356180[] = "RL_demo_plyer_set_joint";
 extern const char lbl_80356198[] = "robo_mario_b.dat";
 extern const char lbl_803561AC[] = "robo_mario_w.dat";
 const char *g_challengeMapFile = lbl_80356168;
-const char *ChallengeDemoUra_data_806CF524 = lbl_80356180;
-const char *ChallengeDemoUra_data_806CF528 = lbl_80356198;
-const char *ChallengeDemoUra_data_806CF52C = lbl_803561AC;
+const char *g_challengeDemoRLPlayerJoint = lbl_80356180;
+const char *g_roboMarioBFile = lbl_80356198;
+const char *g_roboMarioWFile = lbl_803561AC;
 }
 
 #include "game/types/clCGameDemoRB.h"
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806D7028, 0x47C, lbl_806D7030);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D7028, 0x25D, lbl_806D7030);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;
@@ -78,12 +76,12 @@ clCGameDemoRB::clCGameDemoRB() {
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     TireEffect_ResetSpin(tornado, 0.0f, 1.0f);
     TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
-    joint = ResolveJointByName(normal, ChallengeDemoUra_data_806CF524);
+    joint = ResolveJointByName(normal, g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {
-        obj = new clNormal3D(ChallengeDemoUra_data_806CF528, 0);
+        obj = new clNormal3D(g_roboMarioBFile, 0);
     } else {
-        obj = new clNormal3D(ChallengeDemoUra_data_806CF52C, 0);
+        obj = new clNormal3D(g_roboMarioWFile, 0);
     }
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_raceCamera = 0;
@@ -114,7 +112,6 @@ clCGameDemoRB::~clCGameDemoRB() {
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
 }
-
 
 int clCGameDemoRB::Update() {
     if (first) {
@@ -176,7 +173,6 @@ int clCGameDemoRB::Update() {
     VfxSlotMgr_Update(eye, target);
     return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 0xF : -2;
 }
-
 
 void clCGameDemoRB::Draw() {
     if (scene->Ready() == 1) {

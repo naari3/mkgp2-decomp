@@ -12,16 +12,6 @@
 extern float __float_epsilon[];
 #undef FLT_EPSILON
 #define FLT_EPSILON (*__float_epsilon)
-extern float lbl_806DCD88;
-extern float lbl_806DCD8C;
-extern float lbl_806DCD90;
-extern float lbl_806DCD98;
-extern float lbl_806DCDA0;
-extern float lbl_806DCDA4;
-extern float lbl_806DCDA8;
-extern float lbl_806DCDAC;
-extern float lbl_806DCDB0;
-extern float lbl_806DCDB8;
 extern float __float_min[];
 double sin(double);
 void _savegpr_27();
@@ -45,7 +35,6 @@ static inline f32 HSD_CalcDeterminantMatrix3x4(Mtx m)
            m[0][2] * m[1][0] * m[2][1] - m[2][0] * m[1][1] * m[0][2] -
            m[1][0] * m[0][1] * m[2][2] - m[0][0] * m[2][1] * m[1][2];
 }
-
 
 /* mkgp2's HSD returns whether the matrix was invertible and tests det == 0
  * (melee's version is void and uses an epsilon). The determinant is written
@@ -146,7 +135,6 @@ int HSD_MtxInverseConcat(Mtx inv, Mtx src, Mtx dest)
     }
     return 1;
 }
-
 
 static inline f32 mk_asinf(f32 x) { return asin(x); }
 static inline f32 mk_atan2f(f32 y, f32 x) { return atan2(y, x); }
@@ -349,7 +337,6 @@ void HSD_MkRotationMtx(Mtx arg0, Vec3* arg1)
     arg0[2][3] = 0;
 }
 
-
 static inline f32 HSD_SafeInv(f32 x)
 {
     if (x >= 0.0F) {
@@ -407,7 +394,6 @@ void HSD_MtxSRT(Mtx m, Vec3* vec1, Vec3* vec2, Vec3* vec3, Vec3* vec4)
     m[1][3] = vec3->y;
     m[2][3] = vec3->z;
 }
-
 
 void HSD_MtxSRTQuat(Mtx m, Vec3* s, Quaternion* r, Vec3* t, Vec3* ps)
 {

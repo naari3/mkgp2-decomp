@@ -217,7 +217,7 @@ struct AttractJoinState {
 };
 extern "C" {
 extern unsigned char g_noCreditAtTitle;
-extern int lbl_806D11A8, g_gameMode;
+extern int g_pcbCreditChanged, g_gameMode;
 extern const float lbl_806DA200, lbl_806DA204;
 void SetRumbleMode(int, int, int);
 int CountPeersWithRole(int);
@@ -255,16 +255,16 @@ int AttractJoin_Poll(void *figure) {
                 SetTimerModeEnabled(0);
                 self->next = 9;
             } else {
-                lbl_806D11A8 = 1;
+                g_pcbCreditChanged = 1;
                 SetLocalPcbRole(1);
                 self->next = 7;
             }
             SetSyncTarget(self->next);
         } else {
-            if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) lbl_806D11A8 = 1;
+            if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) g_pcbCreditChanged = 1;
         }
     } else {
-        if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) lbl_806D11A8 = 1;
+        if (self->coins != (float)CreditMgr_GetCoinCount(0, -1)) g_pcbCreditChanged = 1;
     }
     self->coins = (float)CreditMgr_GetCoinCount(0, -1);
     return self->next;

@@ -356,16 +356,16 @@ extern char lbl_806D3440[];
 #include "game/types/CardTextLine.h"
 
 
-CardPrinterStatePtr CardPrinterChecker_StartCleaningJob_data_803FE8D8[1] = {
+CardPrinterStatePtr g_printerStateCardResetWait[1] = {
     { 0, -1, (void *)CardPrinterChecker_State_CardResetWait }
 };
-CardPrinterStatePtr CardPrinterChecker_State_CardResetWait_data_803FE8E4[1] = {
+CardPrinterStatePtr g_printerStateCleaningWait[1] = {
     { 0, -1, (void *)CardPrinterChecker_State_CleaningWait }
 };
-CardPrinterStatePtr CardPrinterChecker_State_CleaningWait_data_803FE8F0[1] = {
+CardPrinterStatePtr g_printerStateCardEjectWait[1] = {
     { 0, -1, (void *)CardPrinterChecker_State_CardEjectWait }
 };
-CardPrinterStatePtr CardPrinterChecker_State_CardEjectWait_data_803FE8FC[1] = {
+CardPrinterStatePtr g_printerStateFinished[1] = {
     { 0, -1, (void *)CardPrinterChecker_State_Finished }
 };
 /* decl: CardPrinterStatePtr */

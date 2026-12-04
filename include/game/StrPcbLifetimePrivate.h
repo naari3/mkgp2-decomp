@@ -24,26 +24,14 @@ extern int g_strPcbRespLen;
 void *operator new(size_t size);
 void operator delete(void *ptr);
 
-class Stopwatch {
-public:
-    Stopwatch() {}
-    void Start() { m_start = OSGetTick(); }
-    ~Stopwatch() {}
-    float ElapsedMs()
-    {
-        return (float)(((OSGetTick() - m_start) << 3) / ((*(volatile unsigned int *)0x800000F8 >> 2) / 125000)) / 1000000.0f;
-    }
-
-private:
-    unsigned int m_start;
-};
+#include "game/types/Stopwatch.h"
 
 struct StrPcbBuffer {
     int *p;
 
     StrPcbBuffer(int *q) : p(q) {}
     /* Inline: StrPcb_Shutdown expands it, and the copy the constructor's
-     * exception table needs (dtor_8003871C) comes out after the TU's own text. */
+     * exception table needs (__dt__12StrPcbBufferFv) comes out after the TU's own text. */
     ~StrPcbBuffer()
     {
         if (p != 0) {

@@ -58,7 +58,6 @@ typedef struct TDrawCase3 {
 extern unsigned char g_transparentDrawActive;  /* .sbss: transparent draw system active */
 extern TDrawObj *g_transparentDrawHead;      /* .sbss: draw chain head */
 extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
-extern const float lbl_806D2C68;    /* .sdata2: 0.0f */
 
 extern TDrawObj *HSD_LObjLoadDesc(void *);
 extern void MemoryManager_TimedFree(void *);
@@ -135,7 +134,6 @@ int TransparentDraw_InitEntry(TDrawEntry *self, TDrawDesc *desc) {
     self->handle = HSD_LObjLoadDesc(&self->p04);
     return 1;
 }
-
 
 /* DestroyEntry is the CW deleting destructor of the entry (hidden short
  * flag, `delete this` when flag > 0). The handle release mirrors the
@@ -229,16 +227,16 @@ int TransparentDraw_SortAndDispatch(void) {
     }
 
     PSMTXCopy(CObj_GetViewMatrix_Cached(GetCourseScene3D()), mtx);
-    mtx[2][3] = lbl_806D2C68;
-    mtx[1][3] = lbl_806D2C68;
-    mtx[0][3] = lbl_806D2C68;
+    mtx[2][3] = 0.0f;
+    mtx[1][3] = 0.0f;
+    mtx[0][3] = 0.0f;
     CObj_GetEyePosition(GetCourseScene3D(), &cam);
 
     for (i = 0; i < 32; i++) {
         TDrawPos *pos;
         if (g_transparentDrawSlots[i].owner != -1 && (pos = g_transparentDrawSlots[i].entry->handle->pos) != 0) {
             v.x = pos->x - cam.x;
-            v.y = lbl_806D2C68;
+            v.y = 0.0f;
             v.z = pos->z - cam.z;
             PSMTXMultVec(mtx, &v, &v);
             g_transparentDrawSlots[i].dist = v.x * v.x + v.z * v.z;

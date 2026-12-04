@@ -282,18 +282,16 @@ int SpriteAnim_IsPlaying(SpriteAnim *s) {
     return 1;
 }
 
-extern const float lbl_806D97D8;
-
 float SpriteAnim_GetLength(SpriteAnim *s) {
     if (s->data == 0) {
-        return lbl_806D97D8;
+        return 0.0f;
     }
     return s->data->length;
 }
 
 float SpriteAnim_GetTime(SpriteAnim *s) {
     if (s->data == 0) {
-        return lbl_806D97D8;
+        return 0.0f;
     }
     return s->time;
 }
@@ -464,7 +462,7 @@ void Sprite_SetupAnim(SpriteAnim *s, int id, unsigned char preload, short *param
         if (s->name != 0) {
             s->data = SpriteAnimData_Load(s->name, preload, params);
             if (s->data != 0) {
-                s->time = lbl_806D97D8;
+                s->time = 0.0f;
                 s->flag = 0;
             }
         }
@@ -505,7 +503,7 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
     if (s->data == 0) {
         return 0;
     }
-    s->time = lbl_806D97D8;
+    s->time = 0.0f;
     s->flag = 0;
     return 1;
 }
@@ -578,7 +576,6 @@ void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
     return self;
 }
 
-extern const float lbl_806D97DC;
 extern int g_liveSpriteCount;
 
 static inline unsigned char LoadAnim(SpriteAnim *s, int id, unsigned char preload, short *params) {
@@ -597,7 +594,7 @@ static inline unsigned char LoadAnim(SpriteAnim *s, int id, unsigned char preloa
     if (s->data == 0) {
         return 0;
     }
-    s->time = lbl_806D97D8;
+    s->time = 0.0f;
     s->flag = 0;
     return 1;
 }
@@ -625,10 +622,10 @@ SpriteAnim *SpriteAnim_Create(SpriteAnim *s, int id, unsigned char flag, float x
     if (LoadAnim(s, id, 1, 0)) {
         s->c[0] = x;
         s->c[1] = y;
-        s->c[2] = lbl_806D97DC;
-        s->c[3] = lbl_806D97DC;
-        s->c[4] = lbl_806D97D8;
-        s->c[5] = lbl_806D97DC;
+        s->c[2] = 1.0f;
+        s->c[3] = 1.0f;
+        s->c[4] = 0.0f;
+        s->c[5] = 1.0f;
         s->flag = flag;
         s->mode = 4;
     }
@@ -640,12 +637,12 @@ SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, sh
     s->name = 0;
     s->data = 0;
     if (LoadAnim(s, id, preload, params)) {
-        s->c[0] = lbl_806D97D8;
-        s->c[1] = lbl_806D97D8;
-        s->c[2] = lbl_806D97DC;
-        s->c[3] = lbl_806D97DC;
-        s->c[4] = lbl_806D97D8;
-        s->c[5] = lbl_806D97DC;
+        s->c[0] = 0.0f;
+        s->c[1] = 0.0f;
+        s->c[2] = 1.0f;
+        s->c[3] = 1.0f;
+        s->c[4] = 0.0f;
+        s->c[5] = 1.0f;
         s->mode = 4;
     }
     g_liveSpriteCount++;
@@ -745,16 +742,14 @@ void SprSlot_SetColorOffset(int r, int g, int b, int a) {
     }
 }
 
-extern const float lbl_806D97E0;
-
 void SprSlot_SetColor(float r, float g, float b, float a) {
     if (g_sprSlotHandles[g_sprSlotCount] != -1) {
         g_sprSlotState.red = r;
         g_sprSlotState.green = g;
         g_sprSlotState.blue = b;
         g_sprSlotState.alpha = a;
-        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], (int)(lbl_806D97E0 * r), (int)(lbl_806D97E0 * g), (int)(lbl_806D97E0 * b));
-        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], (int)(lbl_806D97E0 * a));
+        SpriteHandle_SetRGB(g_sprSlotHandles[g_sprSlotCount], (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b));
+        SpriteHandle_SetCornerAlpha(g_sprSlotHandles[g_sprSlotCount], (int)(255.0f * a));
     }
 }
 

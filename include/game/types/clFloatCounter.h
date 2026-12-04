@@ -3,15 +3,13 @@
 
 #include "game/types/clCounterInterface.h"
 
-extern "C" const float lbl_806D4E90; /* 0.0 */
-
 /* Float counter (clFloatCounter of game/FlowScene.h), inline destructor. */
 class clFloatCounter : public clCounterInterface {
 public:
     float t;
     float value;
     float speed;
-    clFloatCounter() : t(lbl_806D4E90), value(lbl_806D4E90), speed(lbl_806D4E90) {}
+    clFloatCounter() : t(0.0f), value(0.0f), speed(0.0f) {}
     virtual ~clFloatCounter() {}
 };
 

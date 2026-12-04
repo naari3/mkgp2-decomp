@@ -18,14 +18,7 @@ extern "C" OSTime OSGetTime(void);
 
 #include "game/types/Sprite.h"
 
-struct SpriteBox {
-    int h;
-    SpriteBox(ResCtrl *rc, int layer);
-    ~SpriteBox();
-    void Cull();
-    void SetActive(int on);
-    void SetAlpha(int a);
-};
+struct SpriteBox;
 
 #include "game/types/TextSprite.h"
 
@@ -54,7 +47,7 @@ extern int g_localPcbRole;
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
-void SetPcbScratchFlag_806d11a4(void);
+void PCBComm_SetEntryPressed(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void PlayStats_IncSinglePlayJoin(void);
 void FlowPanel_Draw(FlowPanel *p);
@@ -88,39 +81,13 @@ unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);
 void ResCtrl_Clear(ResCtrl *rc);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
+void SpriteLayer_SetResource(int sprite, int id);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
 void SpriteHandle_RecomputeCull(int sprite);
 }
 
-inline SpriteBox::SpriteBox(ResCtrl *rc, int layer) {
-    h = SpriteHandle_CreateDefault(rc, layer);
-}
-
-inline SpriteBox::~SpriteBox() {
-    if (h >= 0) {
-        SpriteHandle_Destroy(h);
-        h = -1;
-    }
-}
-
-inline void SpriteBox::Cull() {
-    if (h >= 0) {
-        SpriteHandle_RecomputeCull(h);
-    }
-}
-
-inline void SpriteBox::SetActive(int on) {
-    if (h >= 0) {
-        SpriteHandle_SetActiveFlag(h, on);
-    }
-}
-
-inline void SpriteBox::SetAlpha(int a) {
-    if (h >= 0) {
-        SpriteHandle_SetCornerAlpha(h, a);
-    }
-}
+#include "game/types/SpriteBox.h"
 
 static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);

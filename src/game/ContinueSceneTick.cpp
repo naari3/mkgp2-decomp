@@ -45,7 +45,7 @@ void clRsContinueTask::Update() {
         this->fader.p->Step();
         if (this->fader.p->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
-            if (this->coins != coins) this->timer = lbl_806D1AB8 + 1;
+            if (this->coins != coins) this->timer = g_continueTimerStart + 1;
             this->coins = coins;
             this->noCredit = IsNoCredit();
             this->state = 2;

@@ -992,10 +992,10 @@ pieces of `data_803FE078.c` and `sdata_806CEF88.c`. One GC/2.6 unit with
   `#pragma dont_inline on` around their definitions keeps them out of line.
 - `fn_8007C5DC` is `SpecialFaceVec::SpecialFaceVec()`. As an inline member it
   comes out right after `SpecialFace_Init`, its first user; the target has it
-  after `FUN_8007c56c`, so it is an ordinary out-of-line definition there.
-  The same holds for `~FaceRaySegment` (`dtor_8007C470`), which comes after
+  after `clPlaneHitManager_Create`, so it is an ordinary out-of-line definition there.
+  The same holds for `~FaceRaySegment` (`__dt__14FaceRaySegmentFv`, was `dtor_8007C470`), which comes after
   `SpecialFace_RaycastSegment`, not after its user `SpecialFaceMesh_Raycast`,
-  and for `~FacePtrVec` (`dtor_8007C5E0`, was a hand-written C copy).
+  and for `~FacePtrVec` (`__dt__10FacePtrVecFv`, was `dtor_8007C5E0`, a hand-written C copy).
 - The weak `FacePtrMid`, `FacePtrStorage` and `WarpString` destructors the
   compiler also emits are referenced only by their own exception index
   entries, and mwld drops them; `tools/extab_order.json` lists them last.
@@ -2570,7 +2570,8 @@ banned-word tables (.data 0x8040E450) sit between SetCourseParams' table and
 the class tables.
 
 - **Deferred** (base list, clGame vtable, weak teSingleton vtable after all
-  .data). Flags `-Cpp_exceptions on -RTTI on -rostr -inline deferred,noauto`.
+  .data). Flags `-Cpp_exceptions on -RTTI on -rostr -inline deferred` (12-04: was
+  `deferred,noauto`; the unit builds identically with auto inlining).
   The file stays a .c with C++ regions (`C_REGION`, `#pragma cplusplus`);
   only the class code is C++. The functions were moved into reverse address
   order part by part; the data definitions were moved to the top, in
@@ -2583,8 +2584,8 @@ the class tables.
   (leaf functions get none). `#pragma use_lmw_stmw` still works per function.
 - The weak `teSingleton<clGame>` destructor follows
   RaceContext_EnsureSingleton in the target, not the constructor; an explicit
-  specialization defined there (with `auto_inline on`) gives the place, as
-  in clRankLog. Its extab entry comes before EnsureSingleton's
+  specialization defined there gives the place, as in clRankLog (the
+  `auto_inline on` around it went with `noauto`, 12-04). Its extab entry comes before EnsureSingleton's
   (`tools/extab_order.json`).
 - `~clGame` deletes the clRankLog singleton through its virtual destructor;
   the hand-written extab of the old RaceContext_Dtor part is gone.

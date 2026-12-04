@@ -69,26 +69,21 @@ static inline int TA_kart() { return g_kartVariant; }
 static inline int TA_chara() { return g_characterId; }
 
 /* fakematch: this function is never called and the linker strips it; it only
- * puts the last literals of the unit's string pool in place (generated last,
- * since the definitions are in reverse order).
- * natural: the original instantiated the nsMenuUtil node classes (FadeObj and
- * FadeText here) and MSL vector<FadeObj *> with its exceptions in this unit;
- * their weak tables and functions were dropped by the linker, their names and
- * texts stayed in the pool. */
+ * puts the start of the unit's string pool tail in place (generated last,
+ * since the definitions are in reverse order). The rest of the tail (the
+ * vector and exception texts) now comes from the real std::vector of
+ * CoinContinue.
+ * natural: the original instantiated the nsMenuUtil row classes with inline
+ * members (clSpriteNode, clStringNode = FadeText) here, and name_entry.hpp's
+ * inline NameEntry constructor (KeyboardGroups(5), whose vector init throws
+ * "vector length error"; see game/clFlowCard.cpp); their weak copies were
+ * dropped by the linker and only the pooled names and texts stayed. Needs
+ * name_entry.hpp shared with clFlowCard and inline row classes. */
 void AccoladeTA_PoolTail() {
     DebugPrintf("nsMenuUtil::clSpriteNode");
     DebugPrintf("nsMenuUtil::clMenuNode");
     DebugPrintf("nsMenuUtil::clStringNode");
-    DebugPrintf("vector length error");
-    DebugPrintf("!std::exception!!std::logic_error!!std::length_error!!");
-    DebugPrintf("vector::insert length error");
-    DebugPrintf("vector::at index out of range");
-    DebugPrintf("!std::exception!!std::logic_error!!std::out_of_range!!");
-    DebugPrintf("std::out_of_range");
-    DebugPrintf("std::exception");
-    DebugPrintf("std::logic_error");
-    DebugPrintf("std::length_error");
-    DebugPrintf("exception");
+    std::vector<FadeObj *> sized(5);
 }
 
 CoinContinue::CoinContinue()
@@ -108,13 +103,13 @@ CoinContinue::CoinContinue()
     ((FadeText *)o)->layer = 5;
     ((FadeText *)o)->scale = lbl_806DB11C;
     ((FadeText *)o)->SetSpacing(lbl_806DB120);
-    PtrVec_InsertFill(&objs, objs.end(), 1, &o);
+    objs.push_back(o);
     o = new FadeText((const char *)TaPassword_GetText(), lbl_806DB124);
     o->tracks[0].Set(lbl_806DB074, lbl_806DB07C, lbl_806DB0F4);
     ((FadeText *)o)->layer = 5;
     ((FadeText *)o)->scale = lbl_806DB11C;
     ((FadeText *)o)->SetSpacing(lbl_806DB120);
-    PtrVec_InsertFill(&objs, objs.end(), 1, &o);
+    objs.push_back(o);
     TextSprite tmp;
     tmp.font = 1;
     TexMgr_SetTexture(&tmp, (const char *)GetTextureByIdAndLang(0x75, -1));
@@ -160,9 +155,9 @@ void CoinContinue::Update() {
     case 2:
         if (detail.p->state == 6) {
             ItemDisplay_Hide(ItemDisplay_GetOrCreate());
-            FadeObj *o = *(FadeObj **)PtrVec_At(&objs, 0);
+            FadeObj *o = objs.at(0);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
-            o = *(FadeObj **)PtrVec_At(&objs, 1);
+            o = objs.at(1);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
             state = 3;
         }
@@ -175,12 +170,12 @@ void CoinContinue::Update() {
         ChoicePanel_Update(detail.p, 0, 0);
     }
     SpritePairOwner_Tick(prompt.p);
-    for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
+    for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
         (*it)->Tick();
     }
 }
 void CoinContinue::Draw() {
-    for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
+    for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
         (*it)->Render();
     }
     SpritePairOwner_Draw(prompt.p);
@@ -188,8 +183,10 @@ void CoinContinue::Draw() {
 }
 CoinContinue::~CoinContinue() {
     SetInput(0);
-    PtrVec<FadeObj *> &list = objs;
-    list.DeleteAll();
+    std::vector<FadeObj *> &list = objs;
+    for (std::vector<FadeObj *>::iterator it = list.begin(); it != list.end(); it++) {
+        delete *it;
+    }
 }
 extern "C" clCSSceneAccoladeTA *clCSSceneAccoladeTA_Create(void) {
     return new clCSSceneAccoladeTA;
@@ -292,15 +289,15 @@ RecordBanner::RecordBanner() : flash(new Sprite(0x49, 1, 0)), glow(0), label(0),
     rc.resId = 0x192A;
     rc.Show(lbl_806DB09C, lbl_806DB140, lbl_806DB07C);
     label = new SpriteBox(&rc, 6);
-    if (label->id >= 0) {
-        SpriteHandle_SetActiveFlag(label->id, 0);
+    if (label->handle >= 0) {
+        SpriteHandle_SetActiveFlag(label->handle, 0);
     }
     ResCtrl_Clear(&rc);
     rc.resId = 0x1D08;
     rc.Show(lbl_806DB144, lbl_806DB148, lbl_806DB07C);
     glow = new SpriteBox(&rc, 6);
-    if (glow->id >= 0) {
-        SpriteHandle_SetActiveFlag(glow->id, 0);
+    if (glow->handle >= 0) {
+        SpriteHandle_SetActiveFlag(glow->handle, 0);
     }
     ResCtrl_Clear(&rc);
     rc.mode = 2;
@@ -317,20 +314,20 @@ void RecordBanner::Update() {
         if (a >= 128) {
             a = 128;
         }
-        if (back->id >= 0) {
-            SpriteHandle_SetCornerAlpha(back->id, a);
+        if (back->handle >= 0) {
+            SpriteHandle_SetCornerAlpha(back->handle, a);
         }
         if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
-            if (glow->id >= 0) {
-                SpriteHandle_SetActiveFlag(glow->id, 1);
+            if (glow->handle >= 0) {
+                SpriteHandle_SetActiveFlag(glow->handle, 1);
             }
-            if (label->id >= 0) {
-                SpriteHandle_SetActiveFlag(label->id, 1);
+            if (label->handle >= 0) {
+                SpriteHandle_SetActiveFlag(label->handle, 1);
             }
             timer = 0;
-            if (back->id >= 0) {
-                SpriteHandle_SetCornerAlpha(back->id, 128);
+            if (back->handle >= 0) {
+                SpriteHandle_SetCornerAlpha(back->handle, 128);
             }
         }
         break;
@@ -344,11 +341,11 @@ void RecordBanner::Update() {
         if (in->held == 1 || timer >= 240) {
             state++;
             timer = 0;
-            if (glow->id >= 0) {
-                SpriteHandle_SetActiveFlag(glow->id, 0);
+            if (glow->handle >= 0) {
+                SpriteHandle_SetActiveFlag(glow->handle, 0);
             }
-            if (label->id >= 0) {
-                SpriteHandle_SetActiveFlag(label->id, 0);
+            if (label->handle >= 0) {
+                SpriteHandle_SetActiveFlag(label->handle, 0);
             }
             Sprite_SetupAnim(flash.p, 0x48, 1, 0);
         }
@@ -363,8 +360,8 @@ void RecordBanner::Update() {
         if (a < 0) {
             a = 0;
         }
-        if (back->id >= 0) {
-            SpriteHandle_SetCornerAlpha(back->id, a);
+        if (back->handle >= 0) {
+            SpriteHandle_SetCornerAlpha(back->handle, a);
         }
         if (!SpriteAnim_IsPlaying(flash.p)) {
             state++;
@@ -376,14 +373,14 @@ void RecordBanner::Update() {
     case 3:
         return;
     }
-    if (label->id >= 0) {
-        SpriteHandle_RecomputeCull(label->id);
+    if (label->handle >= 0) {
+        SpriteHandle_RecomputeCull(label->handle);
     }
-    if (glow->id >= 0) {
-        SpriteHandle_RecomputeCull(glow->id);
+    if (glow->handle >= 0) {
+        SpriteHandle_RecomputeCull(glow->handle);
     }
-    if (back->id >= 0) {
-        SpriteHandle_RecomputeCull(back->id);
+    if (back->handle >= 0) {
+        SpriteHandle_RecomputeCull(back->handle);
     }
     Sprite_AdvanceAnim(flash.p, lbl_806DB0E4);
     timer++;

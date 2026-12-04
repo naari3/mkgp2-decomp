@@ -75,10 +75,7 @@ extern void MObjDefaultClass_Override();
 
 #include "game/types/clCGameDemoKP.h"
 
-
 extern "C" {
-extern char lbl_806D6F24[7];
-extern char lbl_806D6F2C[5];
 extern float g_demoKPEffectTexU;
 extern float g_demoKPEffectTexV;
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
@@ -103,7 +100,7 @@ struct DemoJObjXform {
 static inline unsigned char DemoJObjMtxIsDirty(HSD_JObj *jobj) {
     unsigned char result;
     if (!jobj) {
-        __assert(lbl_806D6F24, 0x25D, lbl_806D6F2C);
+        __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
     if (!(jobj->flags & 0x800000) && (jobj->flags & 0x40)) {
@@ -129,7 +126,7 @@ static inline void DemoJObjSetupMatrix(HSD_JObj *jobj) {
 
 static inline float (*DemoJObjGetMtxPtr(HSD_JObj *jobj))[4] {
     if (!jobj) {
-        __assert(lbl_806D6F24, 0x47C, lbl_806D6F2C);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     DemoJObjSetupMatrix(jobj);
     return jobj->mtx;
@@ -137,10 +134,10 @@ static inline float (*DemoJObjGetMtxPtr(HSD_JObj *jobj))[4] {
 
 static inline void DemoJObjSetRotationY(HSD_JObj *jobj, float y) {
     if (!jobj) {
-        __assert(lbl_806D6F24, 0x2B8, lbl_806D6F2C);
+        __assert("jobj.h", 0x2B8, "jobj");
     }
     if (jobj->flags & 0x20000) {
-        __assert(lbl_806D6F24, 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     ((DemoJObjXform *)jobj)->rotY = y;
     if (!(jobj->flags & 0x2000000)) {
@@ -150,7 +147,7 @@ static inline void DemoJObjSetRotationY(HSD_JObj *jobj, float y) {
 
 static inline void DemoJObjSetScaleX(HSD_JObj *jobj, float x) {
     if (!jobj) {
-        __assert(lbl_806D6F24, 0x325, lbl_806D6F2C);
+        __assert("jobj.h", 0x325, "jobj");
     }
     ((DemoJObjXform *)jobj)->scaleX = x;
     if (!(jobj->flags & 0x2000000)) {
@@ -160,7 +157,7 @@ static inline void DemoJObjSetScaleX(HSD_JObj *jobj, float x) {
 
 static inline void DemoJObjSetScaleY(HSD_JObj *jobj, float y) {
     if (!jobj) {
-        __assert(lbl_806D6F24, 0x333, lbl_806D6F2C);
+        __assert("jobj.h", 0x333, "jobj");
     }
     ((DemoJObjXform *)jobj)->scaleY = y;
     if (!(jobj->flags & 0x2000000)) {
@@ -170,7 +167,7 @@ static inline void DemoJObjSetScaleY(HSD_JObj *jobj, float y) {
 
 static inline void DemoJObjSetScaleZ(HSD_JObj *jobj, float z) {
     if (!jobj) {
-        __assert(lbl_806D6F24, 0x341, lbl_806D6F2C);
+        __assert("jobj.h", 0x341, "jobj");
     }
     ((DemoJObjXform *)jobj)->scaleZ = z;
     if (!(jobj->flags & 0x2000000)) {
@@ -180,7 +177,7 @@ static inline void DemoJObjSetScaleZ(HSD_JObj *jobj, float z) {
 
 static inline void DemoJObjSetTranslate(HSD_JObj *jobj, const Vec *t) {
     if (!jobj) {
-        __assert(lbl_806D6F24, 0x3A9, lbl_806D6F2C);
+        __assert("jobj.h", 0x3A9, "jobj");
     }
     ((DemoJObjXform *)jobj)->transX = t->x;
     ((DemoJObjXform *)jobj)->transY = t->y;

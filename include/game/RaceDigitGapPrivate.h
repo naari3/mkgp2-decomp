@@ -3,7 +3,6 @@
 #include "game/RaceDigitsPrivate.h"
 extern "C" {
 extern int g_totalLaps;
-extern const float lbl_806DBF18, lbl_806DBF1C, lbl_806DBF24, lbl_806DBF38;
 extern const DigitPosition g_raceDigitPositions[2][4];
 int GetDisplayBufferIndex();
 unsigned char ServiceEnable_Get();
@@ -24,8 +23,8 @@ struct AdvanceCard : DigitHudBase {
 static inline void HideDigitPanel(DigitPanel *p) {
     if(p && p->state<5) {
         p->state=5;
-        p->slide.p->Set(lbl_806DBF28,lbl_806DBF34,7);
-        for(int i=0;i<10;i++) p->tweens[i].Set(lbl_806DBF28,lbl_806DBF34,7);
+        p->slide.p->Set(0.0f,220.0f,7);
+        for(int i=0;i<10;i++) p->tweens[i].Set(0.0f,220.0f,7);
         p->reveal.p->Set(10,0,20);
     }
 }

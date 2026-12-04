@@ -10,4 +10,4 @@
  */
 extern const int lbl_806DA848;
 
-extern const int lbl_806D1A98 = lbl_806DA848;
+extern const int g_cardRenewFadeLength = lbl_806DA848;

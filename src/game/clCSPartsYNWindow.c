@@ -11,7 +11,6 @@ C_REGION_END
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/SelSlot.h"
 
-
 /* TOP-END */
 
 class LapItem;
@@ -20,8 +19,6 @@ void **GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
 void UiSE_CountdownTick(int n);
 void UiSE_SelectChange(void);
-extern const float lbl_806D7B58;
-extern const float lbl_806D7B5C;
 void Draw2D_SpriteScaledRGBA(int ctx, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, int a, int b);
 extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *c, int timer);
 extern void CSParts_PlayTrack1(LapItem *p);
@@ -41,7 +38,7 @@ extern const float clCSPartsYNWindow_rodata_80362630[2][4] = {
     { 1.0f, 1.0f, 1.0f, 1.0f },
     { 0.5f, 0.5f, 1.0f, 1.0f }
 };
-extern const float lbl_8048EFB8[2][2] = {
+extern const float g_ynWindowBurstDirs[2][2] = {
     { 320.0f - lbl_80362620[0][0], 262.0f - lbl_80362620[0][1] },
     { 320.0f - lbl_80362620[1][0], 262.0f - lbl_80362620[1][1] }
 };
@@ -52,11 +49,6 @@ void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, const char *fm
 void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
 
 }
-
-
-
-
-
 
 #include "game/CSParts.h"
 extern "C" void YnSelectSound(void *);
@@ -73,11 +65,11 @@ inline bool TickTimer(clCSPartsYNWindow *self) {
 }
 inline void Select(clCSPartsYNWindow *self, int idx) {
     if (self->mode == 1 && self->cur != idx) {
-        if (self->slots[self->cur].t >= lbl_806D7B58) {
-            self->slots[self->cur].t = lbl_806D7B5C;
+        if (self->slots[self->cur].t >= 0.0f) {
+            self->slots[self->cur].t = (-1.0f);
         }
         self->cur = idx;
-        self->modeTimer = lbl_806D7B58;
+        self->modeTimer = 0.0f;
         UiSE_SelectChange();
     }
 }
@@ -125,7 +117,6 @@ public:
     virtual void Update();
     virtual void Draw();
 };
-
 
 void clCSPartsYNWindow::Draw()
 {
@@ -319,8 +310,8 @@ void clCSPartsYNWindow::Update()
                     s->scy = s->scx;
                 } else if (t <= 25.0f) {
                     float k = 0.06666667f * (t - 10.0f);
-                    s->ox = k * lbl_8048EFB8[i][0];
-                    s->oy = k * lbl_8048EFB8[i][1];
+                    s->ox = k * g_ynWindowBurstDirs[i][0];
+                    s->oy = k * g_ynWindowBurstDirs[i][1];
                     s->scx = 1.75f * k + 0.75f;
                     s->scy = s->scx;
                 }
@@ -426,7 +417,6 @@ extern "C" void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, i
     }
     Draw2D_SpriteScaledRGBA(self->obj, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].red, c1 * self->slots[idx].green, c2 * self->slots[idx].blue, c3 * self->slots[idx].alpha, a, b);
 }
-
 
 extern "C" int clCSPartsYNWindow_GetCursor(clCSPartsYNWindow *self) {
     return self->cur;

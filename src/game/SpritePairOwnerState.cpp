@@ -25,15 +25,13 @@ void SpritePairOwner::Reset() {
 #include "game/types/SpritePairOwner.h"
 
 extern "C" {
-extern const float lbl_806DB9E8;
-extern const float lbl_806DB9EC;
 
 void SpritePairOwner_FadeOut(SpritePairOwner *self) {
-    self->speed = lbl_806DB9E8;
+    self->speed = (-0.1f);
 }
 
 void SpritePairOwner_FadeIn(SpritePairOwner *self) {
-    self->speed = lbl_806DB9EC;
+    self->speed = 0.1f;
 }
 }
 
@@ -45,8 +43,8 @@ SpritePairOwner::~SpritePairOwner() {
     for (int i=0; i<2; ++i) if (handles[i]>=0) SpriteHandle_Destroy(handles[i]);
 }
 SpritePairOwner::SpritePairOwner(int back, int front, int backHandle, int frontHandle, int layer) {
-    alpha=lbl_806DB9D8;
-    speed=lbl_806DB9DC;
+    alpha=1.0f;
+    speed=0.0f;
     sprites[0]=0; sprites[1]=0;
     handles[0]=-1; handles[1]=-1;
     if (back>=0) {

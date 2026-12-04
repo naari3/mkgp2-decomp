@@ -1789,7 +1789,7 @@ const int g_charaIconIds[13] = {
 
 
 
-extern void *lbl_806CF640;
+extern void *g_courseTextureDefault;
 extern void *g_courseLangTextures[0xA0][2];
 
 extern int isJapanese(void);
@@ -1860,10 +1860,10 @@ void *Course_GetTexture(int course, int kind, int lang)
     const CourseTexRow *row;
 
     if (course <= 0 || course >= 0x11) {
-        return lbl_806CF640;
+        return g_courseTextureDefault;
     }
     if (kind < 0 || kind >= 5) {
-        return lbl_806CF640;
+        return g_courseTextureDefault;
     }
     if (lang < 0) {
         lang = isJapanese();
@@ -1888,10 +1888,10 @@ void *Course_GetTexture(int course, int kind, int lang)
 
 void *Course_GetName(int id, int kind, int lang) {
     if (id < 1 || id > 8) {
-        return lbl_806CF640;
+        return g_courseTextureDefault;
     }
     if (kind < 0 || kind >= 2) {
-        return lbl_806CF640;
+        return g_courseTextureDefault;
     }
     if (lang < 0) {
         lang = isJapanese();
@@ -1901,7 +1901,7 @@ void *Course_GetName(int id, int kind, int lang) {
 
 void *Cup_GetName(int id, int lang) {
     if (id < 1 || id > 8) {
-        return lbl_806CF640;
+        return g_courseTextureDefault;
     }
     if (lang < 0) {
         lang = isJapanese();
@@ -1911,7 +1911,7 @@ void *Cup_GetName(int id, int lang) {
 
 void *Round_GetName(int id, int lang) {
     if (id < 0 || id >= 8) {
-        return lbl_806CF640;
+        return g_courseTextureDefault;
     }
     if (lang < 0) {
         lang = isJapanese();
@@ -1921,7 +1921,7 @@ void *Round_GetName(int id, int lang) {
 
 void *Chara_GetName(int id, int lang) {
     if (id < 0 || id >= 0xD) {
-        return lbl_806CF640;
+        return g_courseTextureDefault;
     }
     if (lang < 0) {
         lang = isJapanese();

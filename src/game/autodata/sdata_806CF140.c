@@ -37,7 +37,7 @@ extern char lbl_806D4748[];
 int g_vsMyPcb = -1;
 int g_vsMasterPcb = -1;
 /* decl: unsigned char / unsigned int */
-unk8 VSMode_FrameUpdate_data_806CF148[1] = {
+unk8 g_vsFirstFinishPending[1] = {
     0x01
 };
 int BtMode_Init_data_806CF14C = -1;

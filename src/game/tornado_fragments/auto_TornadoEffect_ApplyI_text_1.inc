@@ -9,19 +9,12 @@ extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjPositionXYZ(void *obj, float x, float y, float z);
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D28D0;
-extern const float lbl_806D28D4;
-extern const float lbl_806D28D8;
-extern const float lbl_806D28F4;
-extern const float lbl_806D2900;
-extern const float lbl_806D2938;
 
 /* --- function index (1 fns, .text 0x80058994..0x80058C80) ---
  * [  0] 0x80058994 size:0x2EC   global TornadoEffect_ApplyItemVisual_Secondary
  */
 
 /* --- forward decls --- */
-
 
 #pragma use_lmw_stmw on
 void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag)
@@ -50,13 +43,13 @@ void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int fla
         case 0x5C:
             if (e->mode == 0 && !same) {
                 e->wheelScaleMode = 2;
-                e->wheelScaleStep = lbl_806D28D0;
+                e->wheelScaleStep = 0.1f;
             }
             r = 6;
             break;
         case 0x5D:
             if (!same) {
-                e->wheelScale = lbl_806D2938;
+                e->wheelScale = 1.2f;
             }
             r = 6;
             break;
@@ -89,26 +82,26 @@ void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int fla
         case 0x92:
             if (!same) {
                 e->scaleMode = 2;
-                e->targetScale.x = lbl_806D28F4;
-                e->targetScale.y = lbl_806D28F4;
-                e->targetScale.z = lbl_806D28F4;
+                e->targetScale.x = 0.75f;
+                e->targetScale.y = 0.75f;
+                e->targetScale.z = 0.75f;
             }
             break;
         case 0x4F:
             Object_SetJObjPositionXYZ(e->model, e->modelMatrix[12], e->modelMatrix[13], e->modelMatrix[14]);
             if (e->tireEffectsEnabled == 1) {
-                Object_SetColorAlphaOnly(e->model, lbl_806D28D4, 0);
+                Object_SetColorAlphaOnly(e->model, 0.3f, 0);
             } else {
-                Object_SetColorAlphaOnly(e->model, lbl_806D28D8, 0);
+                Object_SetColorAlphaOnly(e->model, 0.7f, 0);
             }
             e->renderFrames = 0x3C;
             break;
         case 0x6B:
             if (!same) {
                 e->scaleMode = 2;
-                e->targetScale.x = lbl_806D2900;
-                e->targetScale.y = lbl_806D2900;
-                e->targetScale.z = lbl_806D2900;
+                e->targetScale.x = 0.2f;
+                e->targetScale.y = 0.2f;
+                e->targetScale.z = 0.2f;
             }
             break;
         case 0x50:

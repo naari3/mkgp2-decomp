@@ -8,19 +8,17 @@
 extern "C" {
 extern const char lbl_80356070[21] = "MH_challenge_map.dat";
 extern const char lbl_80356088[35] = "MH_challenge_demo_player_set_joint";
-extern const char *ChallengeDemoObj_data_806CF4E0;
-extern const char *ChallengeDemoObj_data_806CF4E4;
-extern char lbl_806D6FB0[7];
-extern char lbl_806D6FB8[5];
+extern const char *g_challengeMapMHFile;
+extern const char *g_challengeDemoMHPlayerJoint;
 }
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806D6FB0, 0x47C, lbl_806D6FB8);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D6FB0, 0x25D, lbl_806D6FB8);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;
@@ -49,14 +47,14 @@ clCGameDemoMR::clCGameDemoMR() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(ChallengeDemoObj_data_806CF4E0, -1.0f, 0.0f);
+    scene = new clACamera(g_challengeMapMHFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(ChallengeDemoObj_data_806CF4E0, 0);
+    normal = new clNormal3D(g_challengeMapMHFile, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, ChallengeDemoObj_data_806CF4E4);
+    joint = ResolveJointByName(normal, g_challengeDemoMHPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("MH_challenge_obj.dat", 0);
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);

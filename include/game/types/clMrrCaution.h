@@ -1,7 +1,6 @@
 #ifndef GAME_CLMRRCAUTION_H
 #define GAME_CLMRRCAUTION_H
 #include "game/FlowScene.h"
-extern "C" const float lbl_806DBE64, lbl_806DBE90;
 struct clMrrCaution {
     virtual ~clMrrCaution();
     int kart, layer;

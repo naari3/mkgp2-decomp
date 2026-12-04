@@ -64,12 +64,12 @@ int AcLib_PollBoardCoins(int board, int id);
 
 
 extern "C" {
-extern MediaConfig acLib_tail_bss_80679E28;
-extern unsigned int acLib_nm1_bss_80679E34[8];
-extern unsigned int acLib_nm1_bss_80679E54[32];
-extern MediaRequestSlot acLib_tail_bss_80679ED4;
+extern MediaConfig g_mediaConfig;
+extern unsigned int g_coinHistory[8];
+extern unsigned int g_coinPulseTimers[32];
+extern MediaRequestSlot g_mediaRequestSlot;
 extern int g_acLibCoinInputDisabled;
-extern int acLib_tail_bss_806D1AD4;
+extern int g_coinHistoryPos;
 extern void *acLib_tail_data_806D0A90;
 int AmSys_Init(int a, int b, int c);
 int AmJvs_InitStep(void);

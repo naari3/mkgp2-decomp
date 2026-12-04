@@ -22,14 +22,13 @@ extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern HSD_DObj *HSD_DObjGetNext(HSD_DObj *);
 extern void ShadowTree_Free(HSD_JObj *, unsigned char);
 extern void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
-extern char lbl_806D8E28[8], lbl_806D8E30[8];
 extern void __assert(char *, int, char *);
 static inline HSD_DObj *ShadowDObjNext(HSD_DObj *d) { return d ? d->next : 0; }
 static inline int ShadowHasDObj(HSD_JObj *j) { int result; if (j->flags & 0x4020) result = 0; else result = 1; return result; }
 static inline void ShadowSetupMatrix(HSD_JObj *j) {
     if (j) {
         unsigned char dirty;
-        if (!j) __assert(lbl_806D8E28, 0x25d, lbl_806D8E30);
+        if (!j) __assert("jobj.h", 0x25d, "jobj");
         dirty = 0;
         if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty = 1;
         if (dirty) HSD_JObjSetupMatrixSub(j);

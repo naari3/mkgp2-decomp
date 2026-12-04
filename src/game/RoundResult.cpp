@@ -1,8 +1,9 @@
 /*
- * Round result record @ 0x8024F43C..0x8024F618.
+ * Round result record @ 0x8024F40C..0x8024F618.
  *
- * A single RoundResult lives in the static buffer g_roundResultBuffer (placement
- * through a class operator new); g_roundResult points at it while alive.
+ * A single RoundResult lives in the static buffer g_roundResultBuffer (the
+ * class's operator new returns it, operator delete clears it); g_roundResult
+ * points at it while alive.
  */
 
 #include "game/types/size_t.h"
@@ -24,13 +25,14 @@ unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 }
 
-inline void *operator new(size_t, void *p) { return p; }
-
-#define ROUNDRESULT_IMPL \
-    static void operator delete(void *) { memset(g_roundResultBuffer, 0, 0x24); }
+#define ROUNDRESULT_IMPL
 #include "game/types/RoundResult.h"
 
 extern "C" RoundResult *g_roundResult;
+
+void RoundResult::operator delete(void *) {
+    memset(g_roundResultBuffer, 0, 0x24);
+}
 
 static inline bool ShouldShowResult() {
     PlayerData *pd = &g_playerData;
@@ -67,3 +69,9 @@ extern "C" void RoundResult_Destroy(void) {
     }
 }
 
+extern "C" RoundResult *RoundResult_GetInstance(void) {
+    if (g_roundResult == 0) {
+        g_roundResult = new RoundResult;
+    }
+    return g_roundResult;
+}

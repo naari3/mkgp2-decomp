@@ -18,10 +18,10 @@ extern BackupData g_backupData;
 
 
 extern unsigned char g_cardCmdBusy, g_cardCmdResult, g_cardSaveMode, g_cardSaveCleaning;
-extern unsigned char g_abortReceiptPending, g_cardEjected, lbl_806CF0D4;
+extern unsigned char g_abortReceiptPending, g_cardEjected, g_receiptSkipHeader;
 extern unsigned int g_cardSaveStartTick;
 extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
-extern int lbl_806D124C, g_cardCmdSubStep, g_receiptErrorSource;
+extern int g_cardSaveStep, g_cardCmdSubStep, g_receiptErrorSource;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 unsigned char card_rw_state_machine(void);
@@ -75,14 +75,14 @@ unsigned char card_save_trigger(unsigned char mode)
                 card_rw_state_machine();
             }
         }
-        lbl_806D124C = 0;
-        lbl_806CF0D4 = 1;
+        g_cardSaveStep = 0;
+        g_receiptSkipHeader = 1;
     } else {
         unsigned char a, b, c;
         g_cardCmdResult = Sci2Card_SendCmdCleaning(card);
-        lbl_806D124C = 1;
+        g_cardSaveStep = 1;
         g_cardCmdSubStep = 4;
-        lbl_806CF0D4 = 1;
+        g_receiptSkipHeader = 1;
         a = (bool)OneIn(20);
         b = (bool)OneIn(20);
         c = (bool)OneIn(20);

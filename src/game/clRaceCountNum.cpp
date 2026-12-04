@@ -6,19 +6,6 @@
 
 extern "C" {
 extern const int lbl_803C3E50[6] = {2846, 2846, 2847, 2848, 2849, 2850};
-extern const float lbl_806DAE60;
-extern const float lbl_806DAE64;
-extern const float lbl_806DAE68;
-extern const float lbl_806DAE6C;
-extern const float lbl_806DAE70;
-extern const float lbl_806DAE74;
-extern const float lbl_806DAE78;
-extern const float lbl_806DAE7C;
-extern const float lbl_806DAE80;
-extern const float lbl_806DAE88;
-extern const float lbl_806DAE8C;
-extern const float lbl_806DAE90;
-extern const float lbl_806DAE94;
 extern int g_countdownPhase;
 extern int g_gameMode;
 void PreloadResource(int res);
@@ -43,12 +30,12 @@ struct clRaceCountNum : clCTaskInterface {
     VHolder<clFloatCounter> scale;
     clRaceCountNum(int kind_, int layer_, int id_)
         : clCTaskInterface(id_), layer(layer_), kind(kind_), alpha(new clIntCounter),
-          scale(new clFloatCounter(lbl_806DAE7C)) {
+          scale(new clFloatCounter(0.0f)) {
         if (kind_ < 1 || kind_ > 5) {
             kind = 1;
         }
         alpha.p->Set(0, 0xFF, 15);
-        scale.p->Set(lbl_806DAE80, lbl_806DAE6C, 15);
+        scale.p->Set(0.25f, 1.1f, 15);
     }
     ~clRaceCountNum();
     void Finish();
@@ -88,7 +75,7 @@ void clRaceCountNum::Update() {
     unsigned int c = alpha.p->Value() | 0xFFFFFF00;
     float s = scale.p->Value();
     rc.resId = lbl_803C3E50[kind];
-    rc.Show(lbl_806DAE60, lbl_806DAE64, lbl_806DAE68);
+    rc.Show(320.0f, 160.0f, 1.0f);
     rc.SetColor(c);
     rc.SetScale(s);
     SpriteHandle_DrawOnce(&rc, layer);
@@ -96,15 +83,15 @@ void clRaceCountNum::Update() {
     scale.p->Step();
     if (scale.p->Done()) {
         float v = scale.p->Value();
-        if (lbl_806DAE6C == v) {
-            scale.p->Set(lbl_806DAE6C, lbl_806DAE68, 5);
-        } else if (lbl_806DAE68 == v) {
-            scale.p->Set(lbl_806DAE68, lbl_806DAE70, 20);
-        } else if (lbl_806DAE70 == v) {
-            scale.p->Set(lbl_806DAE70, lbl_806DAE74, 5);
-        } else if (lbl_806DAE74 == v) {
+        if (1.1f == v) {
+            scale.p->Set(1.1f, 1.0f, 5);
+        } else if (1.0f == v) {
+            scale.p->Set(1.0f, 0.99f, 20);
+        } else if (0.99f == v) {
+            scale.p->Set(0.99f, 0.85f, 5);
+        } else if (0.85f == v) {
             alpha.p->Set(0xFF, 0, 15);
-            scale.p->Set(lbl_806DAE74, lbl_806DAE78, 15);
+            scale.p->Set(0.85f, 1.5f, 15);
         } else {
             finishState = 1;
         }

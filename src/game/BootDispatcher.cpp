@@ -113,7 +113,7 @@ extern BootState g_bootState;
 extern BackupData g_backupData;
 extern BootHooks g_frameHooks;
 extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
-extern unsigned char g_vblankValue, g_serviceValue, lbl_806D0F96, lbl_806D0F97;
+extern unsigned char g_vblankValue, g_serviceValue, g_serviceLatchAux96, g_serviceLatchAux97;
 extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, g_backupBufferCopyEnabled;
 extern BootTimer *g_bootTimer;
 /* The float pool 0x806D2290..0x806D22C0 is this file's, but one value in it
@@ -378,8 +378,8 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     vblank_flag=0;
     g_vblankValue=1;
     g_serviceValue=1;
-    lbl_806D0F96=0;
-    lbl_806D0F97=0;
+    g_serviceLatchAux96=0;
+    g_serviceLatchAux97=0;
     HSD_InitComponent(component);
     VIWaitForRetrace(); VIWaitForRetrace();
     g_bootTimer=(BootTimer *)Alloc(4);
@@ -512,14 +512,14 @@ extern "C" {
 void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
 extern void *__OSCurrHeap;
 extern int BootStateStruct_RefreshIfDue_bss_806D0FA4;
-extern signed char BootStateStruct_RefreshIfDue_bss_806D0FA8;
+extern signed char g_bootTimerInitialized;
 }
 
 extern "C" void BootStateStruct_RefreshIfDue(void)
 {
-    if (!BootStateStruct_RefreshIfDue_bss_806D0FA8) {
+    if (!g_bootTimerInitialized) {
         BootStateStruct_RefreshIfDue_bss_806D0FA4 = 0;
-        BootStateStruct_RefreshIfDue_bss_806D0FA8 = 1;
+        g_bootTimerInitialized = 1;
     }
     if (BootState_IsDue() == 1) {
         BootTimer *timer;

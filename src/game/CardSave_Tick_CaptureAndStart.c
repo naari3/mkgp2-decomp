@@ -87,7 +87,7 @@ extern struct CardBackupSnapshot g_backupData;
 extern unsigned char g_abortReceiptPending, g_cardCmdBusy, g_cardCmdResult, g_cardEjected;
 extern unsigned int g_cardSaveStartTick;
 extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
-extern int lbl_806D124C, g_cardCmdSubStep;
+extern int g_cardSaveStep, g_cardCmdSubStep;
 unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 unsigned char card_rw_state_machine(void);
@@ -152,7 +152,7 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                 }
             }
             card_backup();
-            lbl_806D124C = 1;
+            g_cardSaveStep = 1;
             g_cardPrintErrorCode = 0;
             g_cardCmdBusy = 1;
             g_cardCmdResult = 0;

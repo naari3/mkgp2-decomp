@@ -747,7 +747,7 @@ Changed (objects unchanged):
 | 22 `ItemEffectMask` constants `lbl_806D34B8`..`lbl_806D3570` (sdata2_806D3060.c) | `int[2]`, `short[4]`, `unk32[2]` | `unsigned long long`, the type ItemEffectBus.c reads |
 | 7 `GXColor` constants `lbl_806D28A8`..`lbl_806D28C4` (sdata2_806D2490.c) | `unsigned int` | `unsigned char[4]` |
 | `KartDriver_InitFull_data_803F5928` | `unsigned int[30]` | `unsigned char[120]` |
-| `clFlowKart_UpdateDisplay_data_8049BB30` | `short[60]` | `unsigned char[120]` (reader: `signed char[][13][3]`) |
+| `g_kartSelectStatTable` | `short[60]` | `unsigned char[120]` (reader: `signed char[][13][3]`) |
 | `lbl_80495988` (12 bytes copied into an HSD pixel-engine block) | `short[6]` | `unsigned char[12]` |
 | `lbl_8039E9F8` | `short[12]` | a struct with the layout of `KartInfoEntry` (`int res` first) |
 

@@ -1,11 +1,14 @@
 /* The DrawEffect pool: spawning, freeing and the per-frame tick. */
 #include "game/types/ScopedTimer.h"
+#include "game/types/clNormal3DNodeManager.h"
+#include "game/types/Matrix.h"
 
+#pragma push
+#pragma use_lmw_stmw on
 extern "C" {
 #include "game/DrawEffectPool.h"
 
 extern void *g_drawEffectTypeCallbacks[];  /* DrawEffect callback table by type */
-extern const float lbl_806D4FD8; /* -1000.0 */
 void VfxSlot_Release(VfxSlot *slot);
 void VfxSlot_TickAnim(VfxSlot *slot, int visible);
 void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
@@ -88,7 +91,7 @@ static inline void TickDrawEffectPool(void)
                 g_drawEffectSlots[i].inView = 1;
             } else {
                 g_drawEffectSlots[i].inView = Cull_SphereVisibleEx(&g_drawEffectSlots[i].cullCenter, view, g_drawEffectSlots[i].cullRadius);
-                if (g_drawEffectSlots[i].inView && view[2] < lbl_806D4FD8) {
+                if (g_drawEffectSlots[i].inView && view[2] < (-1000.0f)) {
                     g_drawEffectSlots[i].inView = 0;
                 }
             }
@@ -110,4 +113,109 @@ void DrawEffect_TickAndCull(void)
     ScopedTimer timer(26);
     TickDrawEffectPool();
 }
+}
+#pragma pop
+
+/* Pool shutdown: release every slot, then the model manager. */
+extern "C" { void TireSprite_Release();
+void TireSprite_Load(void);
+extern clNormal3DNodeManager *g_normal3DWrapMgr; }
+extern "C" void VfxSlotMgr_Shutdown() {
+    for(int i=0;i<512;++i) {
+        DrawEffect *slot=&g_drawEffectSlots[i];
+        VfxSlot_Release(&slot->slot);
+        slot->active=0;
+    }
+    delete g_normal3DWrapMgr;
+    g_normal3DWrapMgr=0;
+    TireSprite_Release();
+}
+
+/* The effect camera and the per-frame slot update. MgrVec is the C++ vector
+ * the original copies by value; MgrSlot is the view of a pool entry this part
+ * of the file was written against. */
+struct MgrVec {
+    float x,y,z;
+    MgrVec() {}
+    MgrVec& operator=(const MgrVec& other) {
+        *(int*)&x=*(const int*)&other.x;
+        *(int*)&y=*(const int*)&other.y;
+        *(int*)&z=*(const int*)&other.z;
+        return *this;
+    }
+    MgrVec(const MgrVec& other) { *(int*)&x=*(const int*)&other.x; *(int*)&y=*(const int*)&other.y; *(int*)&z=*(const int*)&other.z; }
+};
+struct EulerAngles { float x,y,z; };
+struct Camera { Matrix view,inverse; MgrVec position,target; };
+struct MgrSlot {
+    signed char active; char pad1[3]; void (*tick)(MgrSlot*);
+    char pad8[0x84]; MgrVec position; char pad98[0x18]; float scale;
+    char padB4[4]; MgrVec renderPosition; float renderScale; char padC8[0x104];
+};
+extern "C" {
+void Vec3_Subtract_DestFirst(MgrVec*,const MgrVec*,const MgrVec*);
+void Vec3_ToYawPitch(const MgrVec*,float*,float*);
+#ifdef __MWERKS__
+void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec,EulerAngles);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec*,EulerAngles*);
+static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles e) { Mtx44_FromEulerXYZTrans(m,&v,&e); }
+#define Mtx44_FromEulerXYZTrans Mtx44_FromEulerXYZTrans_ByValue
+#endif
+void Mtx44_Inverse_GaussJordan(Matrix*,const Matrix*);
+extern Camera lbl_805DF3D0;
+}
+static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
+    EulerAngles rotation;
+    MgrVec direction;
+    Vec3_Subtract_DestFirst(&direction,&target,&origin);
+    Vec3_ToYawPitch(&direction,&rotation.x,&rotation.y);
+    rotation.z=0.0f;
+    Mtx44_FromEulerXYZTrans(&lbl_805DF3D0.view,origin,rotation);
+    Mtx44_Inverse_GaussJordan(&lbl_805DF3D0.inverse,&lbl_805DF3D0.view);
+    Vec3_Copy((Vec *)&lbl_805DF3D0.position,(const Vec *)&origin);
+    Vec3_Copy((Vec *)&lbl_805DF3D0.target,(const Vec *)&target);
+}
+/* Retain both input vectors while the camera matrices are rebuilt. */
+struct CameraInputs {
+    MgrVec target;
+    MgrVec position;
+    CameraInputs(const MgrVec* positionIn,const MgrVec* targetIn) {
+        position=*positionIn;
+        target=*targetIn;
+    }
+};
+static inline void SetCamera(const MgrVec* position,const MgrVec* target) {
+    CameraInputs inputs(position,target);
+    BuildCamera(inputs.position,inputs.target);
+}
+static inline void UpdateSlots(MgrSlot *slot) {
+    int i=0;
+    do {
+        if(slot->active) {
+            if(slot->tick) slot->tick(slot);
+            Vec3_Copy((Vec *)&slot->renderPosition,(const Vec *)&slot->position);
+            slot->renderScale=20.0f*slot->scale;
+            if(slot->renderScale<0.0f) slot->renderScale=1.0f;
+        }
+        ++i;
+        ++slot;
+    } while(i<512);
+}
+extern "C" void VfxSlotMgr_Update(const MgrVec *position,const MgrVec *target) {
+    ScopedTimer timer(25);
+    SetCamera(position,target);
+    UpdateSlots((MgrSlot *)g_drawEffectSlots);
+}
+
+/* Pool start-up: every slot free, a new model manager. */
+extern "C" void CourseObjectManager_Init(void) {
+    int i;
+
+    for (i = 0; i < 0x200; i++) {
+        g_drawEffectSlots[i].active = 0;
+    }
+    g_normal3DWrapMgr = new clNormal3DNodeManager;
+    TireSprite_Load();
 }

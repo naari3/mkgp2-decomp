@@ -52,9 +52,6 @@ extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPos(int, Vec3f *);
 extern float g_randTable48[], g_randTable64[];
-extern const float lbl_806D9654, lbl_806D9658, lbl_806D965C, lbl_806D9660, lbl_806D9664;
-extern const float lbl_806D9678, lbl_806D967C, lbl_806D9680, lbl_806D9684, lbl_806D9688, lbl_806D968C;
-extern char lbl_806D9668[7], lbl_806D9670[5];
 }
 // Original shared pool: short/long placements, origin, type names and resources.
 extern "C" const Obj987Position lbl_8037DB78[2] = {
@@ -69,7 +66,6 @@ extern "C" const Obj987Position lbl_8037DB98[4] = {
 };
 // Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
 extern "C" const Vec3f lbl_8037DBD8 = {0.0f, 0.0f, 0.0f};
-
 
 #define lbl_8037DC04 " DeleteMapEffect : clWCYukinko\n"
 #define lbl_8037DC24 " CreateMapEffect : clWCYukinko\n"
@@ -164,19 +160,19 @@ static inline float NextDelay(Owner *o) {
 static inline YukinkoParticle *FindFree(Owner *o) {
     int i;
     for (i = 0; i < 60; i++) {
-        if (lbl_806D9654 == o->particles[i].alpha) return &o->particles[i];
+        if ((-1.0f) == o->particles[i].alpha) return &o->particles[i];
     }
     return 0;
 }
 static inline unsigned char MatrixDirty(HSD_JObj *j) {
     unsigned char dirty;
-    if (j == 0) __assert(lbl_806D9668, 0x25D, lbl_806D9670);
+    if (j == 0) __assert("jobj.h", 0x25D, "jobj");
     dirty = 0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty = 1;
     return dirty;
 }
 static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
-    if (j == 0) __assert(lbl_806D9668, 0x47C, lbl_806D9670);
+    if (j == 0) __assert("jobj.h", 0x47C, "jobj");
     if (j != 0 && MatrixDirty(j)) HSD_JObjSetupMatrixSub(j);
     p->pos.x = j->mtx[0][3];
     p->pos.y = j->mtx[1][3];
@@ -190,27 +186,27 @@ static inline void Spawn(Owner *o, YukinkoParticle *p, HSD_JObj *j) {
     p->zAxis.x = -j->mtx[0][2];
     p->zAxis.y = j->mtx[1][2];
     p->zAxis.z = -j->mtx[2][2];
-    p->scale = lbl_806D9678 + NextScale(o);
+    p->scale = 1.0f + NextScale(o);
     {
         float r = NextScale(o);
-        float k = lbl_806D967C;
+        float k = 0.05f;
         p->growth = k * r + k;
     }
-    p->alpha = lbl_806D9678;
-    p->velocity.x = lbl_806D9680 * NextVelocity(o) - lbl_806D9684;
-    p->velocity.y = lbl_806D9684 * NextVelocity(o) - lbl_806D9678;
-    p->velocity.z = lbl_806D9688;
+    p->alpha = 1.0f;
+    p->velocity.x = 4.0f * NextVelocity(o) - 2.0f;
+    p->velocity.y = 2.0f * NextVelocity(o) - 1.0f;
+    p->velocity.z = 10.0f;
 }
 static inline void UpdateParticle(YukinkoParticle *p) {
-            if (lbl_806D9654 != p->alpha) {
+            if ((-1.0f) != p->alpha) {
                 p->pos.x += p->xAxis.x * p->velocity.x + p->yAxis.x * p->velocity.y + p->zAxis.x * p->velocity.z;
                 p->pos.y += p->xAxis.y * p->velocity.x + p->yAxis.y * p->velocity.y + p->zAxis.y * p->velocity.z;
                 p->pos.z += p->xAxis.z * p->velocity.x + p->yAxis.z * p->velocity.y + p->zAxis.z * p->velocity.z;
                 p->scale += p->growth;
-                p->velocity.z -= lbl_806D968C;
-                if (p->velocity.z < lbl_806D9658) {
-                    p->alpha = lbl_806D968C * p->velocity.z;
-                    if (p->velocity.z < lbl_806D965C) p->alpha = lbl_806D9654;
+                p->velocity.z -= 0.2f;
+                if (p->velocity.z < 5.0f) {
+                    p->alpha = 0.2f * p->velocity.z;
+                    if (p->velocity.z < 0.0f) p->alpha = (-1.0f);
                 }
             }
 }
@@ -223,26 +219,26 @@ void clWCYukinko::Update() {
     float nearestDist, distance;
     if (o->count != 0) {
         CObj_GetEyePosition(GetCourseScene3D(), &eye);
-        nearestDist = lbl_806D9654;
+        nearestDist = (-1.0f);
         Vec3f nearest = lbl_8037DBD8;
         for (i = 0; i < o->count; i++) {
             entry = &o->items[i];
             Object_GetJObjPositionVec(entry->model, &pos);
             Vec3_Subtract(&eye, &pos, &diff);
             distance = PSVECSquareMag(&diff);
-            if (nearestDist < lbl_806D965C || distance < nearestDist) {
+            if (nearestDist < 0.0f || distance < nearestDist) {
                 nearestDist = distance;
                 nearest.x = pos.x; nearest.y = pos.y; nearest.z = pos.z;
             }
-            if (entry->scrollJoint != 0) JObjTree_TranslateTObjs(entry->scrollJoint, lbl_806D965C, lbl_806D9660);
+            if (entry->scrollJoint != 0) JObjTree_TranslateTObjs(entry->scrollJoint, 0.0f, 0.1f);
             if (entry->delay != 0) {
                 entry->delay--;
             } else {
-                if (entry->sourceJoint != 0 && distance < lbl_806D9664) {
+                if (entry->sourceJoint != 0 && distance < 2250000.0f) {
                     p = FindFree(o);
                     if (p != 0) Spawn(o, p, entry->sourceJoint);
                 }
-                entry->delay = (int)(lbl_806D9658 * NextDelay(o)) + 2;
+                entry->delay = (int)(5.0f * NextDelay(o)) + 2;
             }
         }
         if (!SoundMgr_IsActive(0x2D)) SoundMgr_PlaySE(0x2D);
@@ -254,7 +250,6 @@ void clWCYukinko::Update() {
 }
 
 extern "C" {
-extern const float lbl_806D9648, lbl_806D964C, lbl_806D9650, lbl_806D9654, lbl_806D9658;
 }
 static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
     YukinkoParticle *p;
@@ -262,7 +257,7 @@ static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
         Mtx m;
         for (i = 0; i < 60; i++) {
             p = &o->particles[i];
-            if (lbl_806D9654 != p->alpha && Cull_SphereVisible(&p->pos, lbl_806D9658)) {
+            if ((-1.0f) != p->alpha && Cull_SphereVisible(&p->pos, 5.0f)) {
                 PSMTXScale(m, p->scale, p->scale, p->scale);
                 PSMTXConcat(m, *view, m);
                 m[0][3] = p->pos.x;
@@ -286,9 +281,9 @@ void clWCYukinko::Draw() {
         for (i = 0; i < o->count; i++) {
             items = o->items;
             Object_GetJObjPositionVec(items[i].model, &pos);
-            pos.y += lbl_806D9648;
-            if (Cull_SphereVisibleEx(&pos, &projected, lbl_806D964C)) {
-                if (projected.z > lbl_806D9650) {
+            pos.y += 40.0f;
+            if (Cull_SphereVisibleEx(&pos, &projected, 100.0f)) {
+                if (projected.z > (-1500.0f)) {
                     clNormal3D_Exec(items[i].model);
                 }
                 Object_RenderJObjTree(items[i].model, 7);

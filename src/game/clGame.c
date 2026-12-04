@@ -4782,7 +4782,7 @@ unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
 #include "game/types/PlayerData.h"
 PlayerData g_playerData;
 unsigned char g_playerDataBackup[0x1DC];
-unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
+unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot g_rankSlots[8];
 }
 C_REGION_BEGIN
@@ -4808,7 +4808,6 @@ C_REGION_END
 /* Generated here, after RaceContext_EnsureSingleton, in the original (the
  * compiler alone would put it after the constructor); see
  * docs/notes/rtti_classes.md (clGame). */
-#pragma auto_inline on
 template <> teSingleton<clGame>::~teSingleton() {}
 
 extern "C" clGame *RaceContext_EnsureSingleton(void)
@@ -4819,7 +4818,6 @@ extern "C" clGame *RaceContext_EnsureSingleton(void)
     }
     return (clGame *)SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
 }
-#pragma auto_inline reset
 
 C_REGION_BEGIN
 
@@ -4840,8 +4838,8 @@ extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
 extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, g_syncCupId;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
-extern unsigned char g_noCreditAtTitle, RaceContext_InitDefaults_bss_806D1259, lbl_806D1290;
-extern unsigned char g_playConfirmed, lbl_806D12E1, lbl_806D12E2;
+extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
+extern unsigned char g_playConfirmed, g_attractKind13Seen, g_gameOverReturned;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -4857,12 +4855,12 @@ clGame::clGame() {
     bool noCredit;
 
     ItemTable_PopulateAliasedSlots();
-    if (RaceContext_InitDefaults_bss_806D1259 != 1) {
+    if (g_displayContextBanksInit != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
             signed char fill = (signed char)(g_backupData.cabinet - 1);
             memset(g_displayContextBanks + bank * 0x8000, fill, 0x8000);
         }
-        RaceContext_InitDefaults_bss_806D1259 = 1;
+        g_displayContextBanksInit = 1;
     }
 
     g_timerModeEnabled = 1;
@@ -4897,7 +4895,7 @@ clGame::clGame() {
     g_roundItemChoices[1] = 0x2D;
     g_roundItemChoices[2] = 0x32;
     g_lakituStartAnimDone = 0;
-    lbl_806D1290 = 0;
+    g_autoAccelerate = 0;
     g_itemChoiceMode = 1;
     g_gameMode = 0;
     g_isCommHost = 0;
@@ -4914,9 +4912,9 @@ clGame::clGame() {
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
-    lbl_806D12E1 = 0;
+    g_attractKind13Seen = 0;
     g_noCreditAtTitle = noCredit;
-    lbl_806D12E2 = 0;
+    g_gameOverReturned = 0;
     g_allCupsComplete[0] = 0;
     g_allCupsComplete[1] = 0;
     g_allCupsComplete[2] = 0;
@@ -4982,12 +4980,12 @@ extern const float lbl_806D4798; /* 1000.0 */
 
 extern unsigned char g_cardUse;
 extern unsigned char lbl_806D12AE;
-extern unsigned char lbl_806D12AF;
+extern unsigned char g_cardHasUra;
 extern unsigned char g_playConfirmed;
-extern int lbl_806D12C0;
+extern int g_raceCounter;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
-extern volatile unsigned char SetCourseParams_bss_806D1258;
+extern volatile unsigned char g_courseRanksInitialized;
 extern void *volatile g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
@@ -5042,9 +5040,9 @@ void RaceFlow_ResetState_FullColdInit(void)
 
     g_cardUse = 0;
     lbl_806D12AE = 0;
-    lbl_806D12AF = 0;
+    g_cardHasUra = 0;
     g_namCamFlag = 0;
-    lbl_806D12C0 = 0;
+    g_raceCounter = 0;
     g_isCommHost = 0;
     g_currentSceneState = 2;
     g_isPcbHost = 0;
@@ -5096,7 +5094,7 @@ void PlayerData_ApplyItemUnlockById(int id)
 C_REGION_END
 #pragma cplusplus on
 #define g_raceKartSlots ((RaceKartSlot *)g_raceKartSlots)
-#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
+#define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
  *
@@ -5130,12 +5128,12 @@ static inline void ResetCourseKarts(int cup, int longRound, int variant, int rev
         g_raceKartSlots[i].items[2] = 0x26;
         g_raceKartSlots[i].kartVariant = 0;
 #ifdef __MWERKS__
-        RaceSlot_ResetAll_bss_805D2938[i] = 0;
+        g_raceSlotCounters[i] = 0;
 #else
         /* This eight-word clear crosses from the four counters into the
          * first four words of the adjacent rank table in the game image. */
         unsigned char *counter = i < 4
-            ? (unsigned char *)RaceSlot_ResetAll_bss_805D2938 + 4 * i
+            ? (unsigned char *)g_raceSlotCounters + 4 * i
             : (unsigned char *)g_rankSlots + 4 * (i - 4);
         for (int byte = 0; byte < 4; ++byte) {
             counter[byte] = 0;
@@ -5159,7 +5157,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     }
     ResetCourseKarts(cup, longRound, variant, reverse, i);
     SetCourseParams_data_806CF10C = 0;
-    if (!SetCourseParams_bss_806D1258) {
+    if (!g_courseRanksInitialized) {
         RankSlot *rank = g_rankSlots;
         volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
         float limit, zero;
@@ -5188,7 +5186,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         g_latestRaceResult.entry.score = zero;
         g_latestRaceResult.entry.time = limit;
         g_raceResultLatest = (void *)4;
-        SetCourseParams_bss_806D1258 = enabled;
+        g_courseRanksInitialized = enabled;
         ResetCourseRanks(rank, zero, enabled);
     }
     return 1;
@@ -5211,7 +5209,7 @@ static inline void SetDefaultCourseParameters(void)
 
     ResetCourseKarts(1, 0, 0, 0, i);
     SetCourseParams_data_806CF10C = 0;
-    if (!SetCourseParams_bss_806D1258) {
+    if (!g_courseRanksInitialized) {
         volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
         RankSlot *rank = g_rankSlots;
         float zero, limit;
@@ -5231,7 +5229,7 @@ static inline void SetDefaultCourseParameters(void)
         }
         ResetDefaultLap(&g_latestRaceResult.entry, 0, zero, limit);
         g_raceResultLatest = (void *)4;
-        SetCourseParams_bss_806D1258 = enabled;
+        g_courseRanksInitialized = enabled;
         ResetCourseRanks(rank, zero, 1);
     }
 }
@@ -5240,12 +5238,12 @@ static inline void SetDefaultCourseParameters(void)
 #pragma pop
 
 #undef g_raceKartSlots
-#undef RaceSlot_ResetAll_bss_805D2938
+#undef g_raceSlotCounters
 #pragma cplusplus off
 C_REGION_BEGIN
 
 /* ==== RaceData_8009BEF4.c ==== */
-#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
+#define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 extern char lbl_806D46CC[];
 extern char lbl_806D46D4[];
@@ -5432,7 +5430,7 @@ void *g_debugDaytimeLabels[163] = {
 extern int g_timerModeEnabled;
 extern int g_gameMode;
 extern void *g_courseScene3D;
-extern void *SetCourseParams_bss_806D1278;
+extern void *g_playerCarObj;
 
 
 
@@ -5555,7 +5553,7 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].items[1] = 0x25;
         g_raceKartSlots[i].items[2] = 0x26;
         g_raceKartSlots[i].kartVariant = 0;
-        RaceSlot_ResetAll_bss_805D2938[i] = 0;
+        g_raceSlotCounters[i] = 0;
     }
 }
 
@@ -5876,12 +5874,12 @@ void SetCourseScene3D(void *p)
 
 void *GetPlayerCarObject(void)
 {
-    return SetCourseParams_bss_806D1278;
+    return g_playerCarObj;
 }
 
 void SetPlayerCarObject(void *p)
 {
-    SetCourseParams_bss_806D1278 = p;
+    g_playerCarObj = p;
 }
 
 RaceContextSlot *GetRaceContextPtr(void)
@@ -5963,7 +5961,7 @@ void *GetDisplayContext(int i)
     return g_displayContextBanks + (i << 15);
 }
 
-#undef RaceSlot_ResetAll_bss_805D2938
+#undef g_raceSlotCounters
 
 /* ==== VSMode_SeedRandomItemSequence.c ==== */
 /* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart

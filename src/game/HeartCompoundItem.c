@@ -65,13 +65,13 @@ extern void Effect_KartAuraCompound_Update(char *self);
 extern void Effect_KartGlow_Update(DrawEffect *self);
 
 extern const char lbl_8032F580[];
-extern Vec HeartCompoundItem_TickCarryPhase_data_804216F8;
-extern Vec HeartCompoundItem_TickCarryPhase_data_80421704;
+extern Vec g_heartCarryOffset;
+extern Vec g_heartCarryRot;
 extern int HeartCompoundItem_Update_data_806CF3C8;
-extern float HeartCompoundItem_TickCarryPhase_data_806CF3CC;
-extern float HeartCompoundItem_TickCarryPhase_data_806CF3D0;
-extern float HeartCompoundItem_TickCarryPhase_data_806CF3D4;
-extern float HeartCompoundItem_TickCarryPhase_data_806CF3D8;
+extern float g_heartCarryScale;
+extern float g_heartCarryPhaseStep;
+extern float g_heartCarryRollAmp;
+extern float g_heartCarryBobAmp;
 extern const float lbl_806D6060;
 extern const float lbl_806D6064;
 extern const float lbl_806D6068;
@@ -183,15 +183,15 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         sub->u14.f = lbl_806D6060;
         self->subStep++;
     case 1:
-        sub->u14.f = BuildOrientationFromYaw(sub->u14.f + HeartCompoundItem_TickCarryPhase_data_806CF3D0);
-        rot.x = HeartCompoundItem_TickCarryPhase_data_80421704.x;
-        rot.y = HeartCompoundItem_TickCarryPhase_data_80421704.y;
-        rot.z = HeartCompoundItem_TickCarryPhase_data_806CF3D4 * (float)sin(sub->u14.f) + HeartCompoundItem_TickCarryPhase_data_80421704.z;
-        ofs.x = HeartCompoundItem_TickCarryPhase_data_804216F8.x;
+        sub->u14.f = BuildOrientationFromYaw(sub->u14.f + g_heartCarryPhaseStep);
+        rot.x = g_heartCarryRot.x;
+        rot.y = g_heartCarryRot.y;
+        rot.z = g_heartCarryRollAmp * (float)sin(sub->u14.f) + g_heartCarryRot.z;
+        ofs.x = g_heartCarryOffset.x;
         s = sin(lbl_806D6080 * sub->u14.f);
-        ofs.y = HeartCompoundItem_TickCarryPhase_data_804216F8.y + (HeartCompoundItem_TickCarryPhase_data_806CF3D8 * (float)s + HeartCompoundItem_TickCarryPhase_data_806CF3D8);
-        ofs.z = HeartCompoundItem_TickCarryPhase_data_804216F8.z;
-        Item_RenderHandheldByCharacter(self, ofs, rot, 1, HeartCompoundItem_TickCarryPhase_data_806CF3CC);
+        ofs.y = g_heartCarryOffset.y + (g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp);
+        ofs.z = g_heartCarryOffset.z;
+        Item_RenderHandheldByCharacter(self, ofs, rot, 1, g_heartCarryScale);
         self->rotation.y = Mtx44_GetYawOfPosZ_Padded(self->sprite.matrix);
         if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
             self->sprite.animated = 0;

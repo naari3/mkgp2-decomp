@@ -12,6 +12,9 @@ void SharedPtr_Init(void *sp, void *p);
 unsigned long strlen(const char *s);
 char *strcpy(char *d, const char *s);
 }
+#ifndef _STDEXCEPT
+/* Units that include the real MSL headers (game/clCSSceneAccoladeTA.cpp)
+ * see std::out_of_range from <stdexcept> instead of these stand-ins. */
 struct ExcStrRef {
     char *ptr;
     unsigned long *refs;
@@ -40,6 +43,7 @@ struct out_of_range : logic_error {
 };
 
 }
+#endif
 template <class T> struct PtrVector;
 /* insert(pos, n, value); the same declaration as types/PtrVec.h */
 extern "C" void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);

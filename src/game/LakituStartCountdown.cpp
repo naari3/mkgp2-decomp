@@ -15,15 +15,14 @@ void JObj_Show(clNormal3D *, HSD_JObj *, int);
 void SoundMgr_PlaySE(int);
 void clNormal3D_Exec(clNormal3D *);
 void Object_DriveAnimMatrix(clNormal3D *);
-extern float lbl_806CEDBC, LakituStart_UpdateCountdown_data_806CEDB8, LakituStart_UpdateCountdown_data_806CEDCC;
-extern const float lbl_806D2524, lbl_806D2528, lbl_806D252C, lbl_806D2530, lbl_806D2534;
-extern char lbl_806D2514[7], lbl_806D251C[5], lbl_802E9F54[];
+extern float lbl_806CEDBC, g_lakituStartReleaseFrame, g_lakituStartYawOffset;
+extern char lbl_802E9F54[];
 extern const char *g_lakituCountdownJointNames[6];
 extern unsigned char g_lakituStartAnimDone;
 }
 static inline unsigned char NeedsEval(HSD_JObj *j) {
     unsigned char result;
-    if (!j) __assert(lbl_806D2514, 0x25d, lbl_806D251C);
+    if (!j) __assert("jobj.h", 0x25d, "jobj");
     result = 0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) result = 1;
     return result;
@@ -32,20 +31,20 @@ static inline void Dirty(HSD_JObj *j) {
     if (!(j->flags & 0x2000000) && j && !NeedsEval(j)) HSD_JObjSetMtxDirtySub(j);
 }
 static inline void SetX(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D2514, 0x3b8, lbl_806D251C);
+    if (!j) __assert("jobj.h", 0x3b8, "jobj");
     j->translate.x = v; Dirty(j);
 }
 static inline void SetY(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D2514, 0x3c6, lbl_806D251C);
+    if (!j) __assert("jobj.h", 0x3c6, "jobj");
     j->translate.y = v; Dirty(j);
 }
 static inline void SetZ(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D2514, 0x3d4, lbl_806D251C);
+    if (!j) __assert("jobj.h", 0x3d4, "jobj");
     j->translate.z = v; Dirty(j);
 }
 static inline void SetYaw(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D2514, 0x2b8, lbl_806D251C);
-    if (j->flags & 0x20000) __assert(lbl_806D2514, 0x2b9, lbl_802E9F54);
+    if (!j) __assert("jobj.h", 0x2b8, "jobj");
+    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, lbl_802E9F54);
     j->rotate.y = v; Dirty(j);
 }
 static inline void HideCountdown(LakituStart *self) {
@@ -69,14 +68,14 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
         CObj_GetEyePosition(cam, &eye);
         CObj_GetInterest(cam, &at);
         Vec3_Subtract(&at, &eye, &dir);
-        dir.y = lbl_806D2510;
+        dir.y = 0.0f;
         Vec3_Normalize(&dir, &dir);
-        offset.x = LakituStart_data_806CEDC0 + self->x;
-        offset.z = LakituStart_data_806CEDC8 + self->z;
+        offset.x = g_lakituStartOffsetX + self->x;
+        offset.z = g_lakituStartOffsetZ + self->z;
         const float dy = dir.y;
         const float dx = dir.x;
         float height;
-        height = LakituStart_data_806CEDC4 + self->y;
+        height = g_lakituStartOffsetY + self->y;
         result.x = dx * offset.z + (-dir.z * offset.x + eye.x);
         SetX(Archive_GetRootJObj(self->model), result.x);
         result.y = height + (dir.y * offset.z + (dy * offset.x + eye.y));
@@ -84,24 +83,24 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
         result.z = dir.z * offset.z + (dx * offset.x + eye.z);
         SetZ(Archive_GetRootJObj(self->model), result.z);
         Vec3f rotation;
-        rotation.y = LakituStart_UpdateCountdown_data_806CEDCC + (float)atan2(dir.x, dir.z);
+        rotation.y = g_lakituStartYawOffset + (float)atan2(dir.x, dir.z);
         SetYaw(Archive_GetRootJObj(self->model), rotation.y);
     }
     self->frame = Object_GetField8(self->model);
-    if (lbl_806D2510 == self->released && self->frame >= LakituStart_UpdateCountdown_data_806CEDB8) {
-        self->released = lbl_806D2524;
+    if (0.0f == self->released && self->frame >= g_lakituStartReleaseFrame) {
+        self->released = 1.0f;
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
             ((SyncFlags *)SyncSlot_GetHostSend())->countdown = 3;
         } else WeatherSystem_StartRace();
     }
-    if (self->frame < lbl_806D2528) {
+    if (self->frame < 120.0f) {
         if (self->phase < 1) {
             self->phase = 1;
             HideCountdown(self);
         }
     }
-    else if (self->frame < lbl_806D252C) {
+    else if (self->frame < 180.0f) {
         if (self->phase < 2) {
             self->phase = 2;
             HideCountdown(self);
@@ -110,7 +109,7 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
             SoundMgr_PlaySE(69);
         }
     }
-    else if (self->frame < lbl_806D2530) {
+    else if (self->frame < 240.0f) {
         if (self->phase < 3) {
             self->phase = 3;
             HideCountdown(self);
@@ -120,7 +119,7 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
             SoundMgr_PlaySE(69);
         }
     }
-    else if (self->frame < lbl_806D2534) {
+    else if (self->frame < 300.0f) {
         if (self->phase < 4) {
             self->phase = 4;
             HideCountdown(self);
@@ -173,20 +172,20 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     g_lakituDropStarted = 0;
     model = new clNormal3D(desc, 0);
     if (model) {
-        clNormal3D_SetScale(model, lbl_806D2510, 0, LakituStart_Init_data_806CEDD0, lbl_806D2510, lbl_806D2510);
+        clNormal3D_SetScale(model, 0.0f, 0, g_lakituStartInitScale, 0.0f, 0.0f);
         float sz, sx;
         GetStartPosition(start, &sx, 0, &sz);
-        matrix[0][3] = sx + LakituStart_data_806CEDC0;
-        matrix[1][3] = lbl_806D2510;
-        matrix[2][3] = sz + LakituStart_data_806CEDC8;
+        matrix[0][3] = sx + g_lakituStartOffsetX;
+        matrix[1][3] = 0.0f;
+        matrix[2][3] = sz + g_lakituStartOffsetZ;
         Vec3f p;
         p.x = sx;
         p.z = sz;
         Terrain_GetGroundHeight(&p, &p.y, 0, 0);
-        frame = lbl_806D2510;
-        released = lbl_806D2510;
-        ground = p.y + LakituStart_data_806CEDC4;
-        angle = lbl_806D2538;
+        frame = 0.0f;
+        released = 0.0f;
+        ground = p.y + g_lakituStartOffsetY;
+        angle = 0.5f;
         phase = 0;
         SetRaceStartFlag(0);
         g_countdownPhase = 4;

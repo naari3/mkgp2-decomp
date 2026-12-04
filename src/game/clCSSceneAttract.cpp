@@ -151,7 +151,7 @@ extern void NamCamTexture_ctor(void *p);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
 extern struct TitleDB *g_rankLog;
-extern unsigned char lbl_806D12E1;
+extern unsigned char g_attractKind13Seen;
 unsigned char Sprite_AdvanceAnim(void *s, float dt);
 extern const float lbl_806D8060;
 void CreditMgr_SetActiveSlot(int slot);
@@ -166,7 +166,7 @@ unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
-extern unsigned char lbl_806D12E2;
+extern unsigned char g_gameOverReturned;
 extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
@@ -3916,11 +3916,11 @@ clCSSceneAttract::clCSSceneAttract() {
     course = 0;
     demoIndex = 0;
     rogoShown = 0;
-    if (lbl_806D12E2 == 0) {
+    if (g_gameOverReturned == 0) {
         rogoShown = 1;
         index = 1;
     }
-    lbl_806D12E2 = 0;
+    g_gameOverReturned = 0;
     SpriteHandle_ResetAll();
     clRom_PurgeAll();
     if (StrPcb_GetInstance() != 0) {
@@ -4038,10 +4038,10 @@ void clCSSceneAttract::Update() {
         do {
             index++;
             if (g_attractStatusEntries[index].kind == 13) {
-                if (lbl_806D12E1 == 1) {
+                if (g_attractKind13Seen == 1) {
                     index = index + 1;
                 }
-                lbl_806D12E1 = 1;
+                g_attractKind13Seen = 1;
             }
             if (g_attractStatusEntries[index].kind >= 15) {
                 index = 1;

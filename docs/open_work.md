@@ -235,10 +235,37 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   only a register off: the shared `kart * 4` gets r24, the target r26.
   Dropping the unused scaleOffset, moving the branch locals into the block,
   or initializing them there does not move it.
-- Blocked on other work, not tried further: clCSSceneAccoladeTA's
-  AccoladeTA_PoolTail needs the real nsMenuUtil node classes and MSL
-  `vector<FadeObj *>` in the unit (the MSL-in-every-unit decision lane 2
-  noted); clNameDisp's and clEzMenu's FlowFader spellings need the counter
+- FlowScene's clMnTaskManager view -> real clYTaskManager<clMnTaskInterface>
+  (lane 1, 12-04, not landed). Tried on clMnLabel: MslObject, the real class
+  in types/clMnTaskManager.h behind a per-unit macro, `VHolder<MnTaskList>`
+  typedef in the shared headers, rename keys (list_deleter ctor/erase ->
+  DoublyLinkedList_Init/EraseRange, Find/Add/KillAll -> MnTaskManager_*,
+  ~VHolder<clMnTaskManager> -> dtor_801F4B10, ~clYTaskManager ->
+  clYTaskManager_Dtor). Every function then compiles byte-identical, but the
+  unit also emits the template instance's weak table, its RTTI record and
+  the "clYTaskManager<clMnTaskInterface>" name (+0x20 .rodata/.data, +8
+  .sdata). In the target only NamCamFlow, clMnPopup, clMnYesNoWindow and
+  anon_80204474 carry that name; the ~15 other units that construct a
+  clMnTaskManager inline do not. Not fixed by: dtor declared out of line
+  (vtable still emitted, dtor undefined), an explicit specialization
+  declaration of the dtor, the implicit ctor instead of `{}`. So the
+  original either did not see the template's table in those units or
+  emitted it where mwld also dropped the record and name; until that is
+  understood, the FlowSceneList view (base table external) is the only form
+  that matches there. FlowSceneList is also the HUD's clCTaskManager view
+  (HudManager.h, RaceHudSceneCtorPrivate.h).
+- clCSSceneAccoladeTA (lane 1, 12-04): now an MslObject; FadeObj is
+  nsMenuUtil::clMenuNode and CoinContinue holds a real
+  `std::vector<clMenuNode *>` (rename keys map the weak copies to PtrVec_*,
+  dtor_80145F9C etc.; MenuNodeVector.h skips its std stand-ins when
+  `<stdexcept>` is in). The vector and exception texts of the pool are
+  natural now. AccoladeTA_PoolTail still prints the three row-class names
+  and builds a `vector(5)` for "vector length error": the original got them
+  from inline nsMenuUtil row classes (clSpriteNode, clStringNode = FadeText,
+  whose constructors differ from clStringNode's) and from name_entry.hpp's
+  inline NameEntry constructor (KeyboardGroups(5)); AccoladeTA_NameEntryLiterals
+  is the same header. Both need a name_entry.hpp shared with clFlowCard
+  (deferred unit) and inline row classes. clNameDisp's and clEzMenu's FlowFader spellings need the counter
   classes merged (clCounters.h has an invented `_key2` slot on clIntCounter,
   whose target table is 0xC, dtor only).
 
@@ -439,6 +466,12 @@ Left separate, with why:
   wrappers exist only to construct through an inline constructor; they and the
   RRCarVirtual/BiribiriCarVirtual/RCCarVirtual delete views go together.
   carobject_private.h's 0x258+ "CarObject" is a larger object (clCarObject?).
+  Lane 2 (12-04): the data-only copies are gone (CarObjectView,
+  RaceScene_RenderPass, TaModeInitPrivate.h, CoinEvent's view use
+  types/CarObject.h). The class is clCarObject (__vt__11clCarObject,
+  __RTTI__11clCarObject; defined in auto_ONKARTHIT_block.c on
+  clItemBoxResponder and clHitReaction), so the end state is one clCarObject
+  header that auto_ONKARTHIT and the scene units share.
 - PlayerCar: the same per-TU wrapper, different constructor arguments.
 - Sci2Card (Sci2Card.cpp / Sci2Card_Tick.cpp): one TU by address and flags
   (Tick has no rodata and reads Sci2Card.cpp's string pool through a pool
@@ -447,8 +480,9 @@ Left separate, with why:
   plain helpers.
 - SpriteBox: KartAlertPanel defines ctor/dtor/methods inline; NetJoin and
   AccoladeTA call them out of line (an inline definition would inline them).
-- Stopwatch: Sci2Card_BuildRetryReceiptLine declares the empty dtor out of
-  line so that unit emits no weak copy with its own extab entry.
+- Stopwatch: unified by lane 2 (12-04) in types/Stopwatch.h; Sci2Card_
+  BuildRetryReceiptLine keeps its out-of-line dtor declaration through
+  STOPWATCH_DTOR_EXTERN.
 - Vec (VfxSlotMgr: int-copy operator=, no dtor; KartMovement: dtor, float
   ctor) and Vec3c (EnemyFace units: out-of-line ctor, macro-switched inline
   dtor; EnmyFaceEffect: inline ctors, RotationMatrix): each form is needed by
@@ -1012,7 +1046,7 @@ Tried without result this round:
   writing the header copy inline, storing before the copy: 4 or worse.
 - Terrain_GetGroundHeightWithPenetration without the volatile reads: the
   plain orders (sentinel, x, store, z, grid) are 88+ lines off.
-- anon_801FC1E0_nm1 `const int lbl_806D19C8[2]`: with the plain `int`
+- anon_801FC1E0_nm1 `const int g_cardFadeLength[2]`: with the plain `int`
   view the load stays after the `subState = N` store (6 lines). `subState`
   as an enum, the table as a defined or `static` object in the unit: same 6.
 - NokoNokoChallenge `volatile g_cupId`: plain `int` reuses the first load
@@ -2089,6 +2123,10 @@ piece of the port's C++ ABI bridge) and from typed members.
   resultscene_shared.h declare the TexMgr_* functions with different
   parameter types (TextManager * vs void *), and resultscene_nm1.cpp passes
   void * labels; one set of declarations has to come first.
+  PCMtxBuf_Dtor.c + NoopRenderHook_Pending_80064d28.c into ShadowBillboard.c
+  (12-04, lane 2): not the same TU. ShadowBillboard's header function
+  Mtx34_Orthonormalize (0x80064920) is placed after all of the file's own
+  text, and both pieces come after it in the target.
   TornadoEffect (12-04): one include/game/types/TornadoEffect.h for
   TornadoEffect.c, clCGameKP, the eight demo scenes (was DemoTornado),
   clEnemyThink / ThinkBoxCreate / clEnemyItemDegu (AITornado) and
@@ -2245,7 +2283,8 @@ piece of the port's C++ ABI bridge) and from typed members.
     docs/notes/port_abi.md). `rename_order.py -v` prints 0 targets.
   - Hand-written `.ctors` initializers that only copy another unit's
     constant are dynamic consts with the compiler's own `__sinit`:
-    clMnCardRenewFadeLength, BattleContinueSceneTimer, ContinueSceneTimer,
+    clMnCardRenewFadeLength, BattleContinueSceneTimer, ContinueSceneTimer
+    (both folded into their files 12-04), clCSSceneNextRaceBTTimer (folded 12-04),
     clCSSceneNextRaceBTTimer, PathFollowerCooldown (after
     clMnCardFadeLength). Evidence for a header constant: the six
     initializers copy only lbl_806DA848 or lbl_806DA85C, each sits right
@@ -2255,7 +2294,10 @@ piece of the port's C++ ABI bridge) and from typed members.
     keeps it; a local `__sinit` cannot be named in FORCEACTIVE). So the
     original was probably `const int X = <other constant>;` in a header
     that each of these TUs includes, and the standalone units are a
-    stopgap. Folding one into its TU did not work yet (CardCreditFlow,
+    stopgap. ContinueSceneTimer is folded into ContinueScene.cpp (12-04,
+    docs/thread_tips.md "RsContinue00.cpp"): without `-sym on` the
+    initializer is the last function by itself. Folding one into its TU
+    did not work for CardCreditFlow (
     `-inline deferred -sym on`): the target has [unit text][inline virtual
     Finish, header section][__sinit], and `__sinit` goes to the section of
     the LAST GENERATED function. Under `-inline deferred` that is the first
@@ -2676,6 +2718,12 @@ piece of the port's C++ ABI bridge) and from typed members.
   - ClSound SoundMgr_Play: each helper with its own queue cursor (a local in StopExistingVoice and in SoundQueue_Push): 78 off.
   - amnet TracePacket: &g_amNetTrace[n & 7], g_amNetTrace + (n & 7), [n % 8], index local: Net_SendChannelImpl 18 off, Net_HandleIrqImpl 6 (same shape in amnet_priv.h).
   - clFlowCard header split (12-04, lane 3, not started): tools/extab_runs.py still reports ~clStringNode (rank 58) as a run of its own between the CardEntry and CardBuy runs, while Draw__clStringNode (59) ends the CardEntry run. Under the -sym on model a section is created by its first generated function, so a file holding only ~clStringNode would come after every earlier-created section; together with the ~30 functions the non-deferred layout un-matches (12-02), the split was not attempted.
+
+- C-file fakematch retries, lane 2 (2026-12-04), none landed:
+  - DListUtil ShiftWindow: `head->x = older->x`, `head[1].x`, `*head = *older`, and the shift written in the caller as `pos[0] = pos[1]; pos[1] = pos[2];` (struct or per-field): DList_GetPObjWorldQuads differs each time (same size).
+  - PlayerData_Reset as `void` with three stores, an indexed loop, the pointer loop, `*p++`: epilogue order; tools/pragmasweep.py `--set all --decl 30` over every compiler on the natural form: best 2 lines off.
+  - TaPassword ShufflePacked: indexed `g_taPasswordSwaps[schedule][i][0]`, an `int *` cursor with `swap += 2`, `int schedule`, a table pointer local: TaPassword_Build differs.
+  - RankLog on `-inline deferred` (auto) without the auto_inline region: about 30 functions change; not an assertion-sized fix.
 
 ### Who is on what (2026-12-01 15:12Z)
 

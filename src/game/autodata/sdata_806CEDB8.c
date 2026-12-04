@@ -95,33 +95,33 @@ extern char lbl_806D2C90[];
 extern char lbl_806D2C94[];
 
 
-float LakituStart_UpdateCountdown_data_806CEDB8 = 301.0f;
+float g_lakituStartReleaseFrame = 301.0f;
 float lbl_806CEDBC = 3.3e+02f;
-float LakituStart_data_806CEDC0 = 18.0f;
-float LakituStart_data_806CEDC4 = -27.0f;
-float LakituStart_data_806CEDC8 = 6e+01f;
-float LakituStart_UpdateCountdown_data_806CEDCC = 2.8797932f;
-float LakituStart_Init_data_806CEDD0[2] = {
+float g_lakituStartOffsetX = 18.0f;
+float g_lakituStartOffsetY = -27.0f;
+float g_lakituStartOffsetZ = 6e+01f;
+float g_lakituStartYawOffset = 2.8797932f;
+float g_lakituStartInitScale[2] = {
     1.0f, 0.0f
 };
 /* decl: char * / unsigned int */
-const char *KartDriver_InitFull_data_806CEDD8[1] = {
+const char *g_jointNameInfo[1] = {
     (const char *)&lbl_802EAC60
 };
 /* decl: char * / unsigned int */
-const char *KartDriver_InitFull_data_806CEDDC[1] = {
+const char *g_jointNameHandNull[1] = {
     (const char *)&lbl_802EAC84
 };
 /* decl: char * / unsigned int */
-const char *KartDriver_InitFull_data_806CEDE0[1] = {
+const char *g_jointNameHandGoo[1] = {
     (const char *)&lbl_802EACA8
 };
 /* decl: char * / unsigned int */
-const char *KartDriver_InitFull_data_806CEDE4[1] = {
+const char *g_jointNameHandPa[1] = {
     (const char *)&lbl_802EACC8
 };
 /* decl: char * / unsigned int */
-void *KartDriver_InitFull_data_806CEDE8[2] = {
+void *g_jointNameHead[2] = {
     (void *)&KartDriver_InitFull_rodata_802EACE8,
     0
 };

@@ -5,30 +5,30 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char rodata_80355078_data_8048DB68[];
-extern char rodata_80355078_data_8048DB98[];
-extern char rodata_80355078_data_8048DBC8[];
-extern char rodata_80355078_data_8048DBF8[];
-extern char rodata_80355078_data_8048DC28[];
-extern char rodata_80355078_data_8048DC58[];
-extern char rodata_80355078_data_8048DC88[];
-extern char rodata_80355078_data_8048DCB0[];
-extern char rodata_80355078_data_8048DCD8[];
-extern char rodata_80355078_data_8048DD00[];
-extern char rodata_80355078_data_8048DD28[];
-extern char rodata_80355078_data_8048DD50[];
-extern char rodata_80355078_data_8048DD78[];
-extern char rodata_80355078_data_8048DDA0[];
-extern char rodata_80355078_data_8048DDC8[];
-extern char rodata_80355078_data_8048DDF0[];
-extern char rodata_80355078_data_8048DE18[];
-extern char rodata_80355078_data_8048DE40[];
-extern char rodata_80355078_data_8048DE68[];
-extern char rodata_80355078_data_8048DEA0[];
-extern char rodata_80355078_data_8048DED8[];
-extern char rodata_80355078_data_8048DF10[];
-extern char rodata_80355078_data_8048DF48[];
-extern char rodata_80355078_data_8048DF80[];
+extern char g_miniGameCoinStepsA0[];
+extern char g_miniGameCoinStepsA1[];
+extern char g_miniGameCoinStepsA2[];
+extern char g_miniGameCoinStepsA3[];
+extern char g_miniGameCoinStepsA4[];
+extern char g_miniGameCoinStepsA5[];
+extern char g_miniGameCoinStepsB0[];
+extern char g_miniGameCoinStepsB1[];
+extern char g_miniGameCoinStepsB2[];
+extern char g_miniGameCoinStepsB3[];
+extern char g_miniGameCoinStepsB4[];
+extern char g_miniGameCoinStepsB5[];
+extern char g_miniGameCoinStepsC0[];
+extern char g_miniGameCoinStepsC1[];
+extern char g_miniGameCoinStepsC2[];
+extern char g_miniGameCoinStepsC3[];
+extern char g_miniGameCoinStepsC4[];
+extern char g_miniGameCoinStepsC5[];
+extern char g_miniGameCoinStepsD0[];
+extern char g_miniGameCoinStepsD1[];
+extern char g_miniGameCoinStepsD2[];
+extern char g_miniGameCoinStepsD3[];
+extern char g_miniGameCoinStepsD4[];
+extern char g_miniGameCoinStepsD5[];
 
 /* twelve records of two shapes; member types read off the values (floats, small integers), not from code */
 typedef struct Rodata80355078_Row5 {
@@ -321,99 +321,99 @@ const int NokoNokoChallenge_GetCoinDivisor_rodata_8035547C[1] = {
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_80355480[1] = {
-    (void *)&rodata_80355078_data_8048DB68
+    (void *)&g_miniGameCoinStepsA0
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_80355484[1] = {
-    (void *)&rodata_80355078_data_8048DB98
+    (void *)&g_miniGameCoinStepsA1
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_80355488[1] = {
-    (void *)&rodata_80355078_data_8048DBC8
+    (void *)&g_miniGameCoinStepsA2
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_8035548C[1] = {
-    (void *)&rodata_80355078_data_8048DBF8
+    (void *)&g_miniGameCoinStepsA3
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_80355490[1] = {
-    (void *)&rodata_80355078_data_8048DC28
+    (void *)&g_miniGameCoinStepsA4
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_80355494[1] = {
-    (void *)&rodata_80355078_data_8048DC58
+    (void *)&g_miniGameCoinStepsA5
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_80355498[1] = {
-    (void *)&rodata_80355078_data_8048DC88
+    (void *)&g_miniGameCoinStepsB0
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_8035549C[1] = {
-    (void *)&rodata_80355078_data_8048DCB0
+    (void *)&g_miniGameCoinStepsB1
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554A0[1] = {
-    (void *)&rodata_80355078_data_8048DCD8
+    (void *)&g_miniGameCoinStepsB2
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554A4[1] = {
-    (void *)&rodata_80355078_data_8048DD00
+    (void *)&g_miniGameCoinStepsB3
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554A8[1] = {
-    (void *)&rodata_80355078_data_8048DD28
+    (void *)&g_miniGameCoinStepsB4
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554AC[1] = {
-    (void *)&rodata_80355078_data_8048DD50
+    (void *)&g_miniGameCoinStepsB5
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554B0[1] = {
-    (void *)&rodata_80355078_data_8048DD78
+    (void *)&g_miniGameCoinStepsC0
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554B4[1] = {
-    (void *)&rodata_80355078_data_8048DDA0
+    (void *)&g_miniGameCoinStepsC1
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554B8[1] = {
-    (void *)&rodata_80355078_data_8048DDC8
+    (void *)&g_miniGameCoinStepsC2
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554BC[1] = {
-    (void *)&rodata_80355078_data_8048DDF0
+    (void *)&g_miniGameCoinStepsC3
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554C0[1] = {
-    (void *)&rodata_80355078_data_8048DE18
+    (void *)&g_miniGameCoinStepsC4
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554C4[1] = {
-    (void *)&rodata_80355078_data_8048DE40
+    (void *)&g_miniGameCoinStepsC5
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554C8[1] = {
-    (void *)&rodata_80355078_data_8048DE68
+    (void *)&g_miniGameCoinStepsD0
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554CC[1] = {
-    (void *)&rodata_80355078_data_8048DEA0
+    (void *)&g_miniGameCoinStepsD1
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554D0[1] = {
-    (void *)&rodata_80355078_data_8048DED8
+    (void *)&g_miniGameCoinStepsD2
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554D4[1] = {
-    (void *)&rodata_80355078_data_8048DF10
+    (void *)&g_miniGameCoinStepsD3
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554D8[1] = {
-    (void *)&rodata_80355078_data_8048DF48
+    (void *)&g_miniGameCoinStepsD4
 };
 /* decl: char */
 void *const NokoNokoChallenge_GetCoinDivisor_rodata_803554DC[1] = {
-    (void *)&rodata_80355078_data_8048DF80
+    (void *)&g_miniGameCoinStepsD5
 };
 const int MiniGame_GetTimerValue_rodata_803554E0[8][3][2] = {
     { { 20, 15 }, { 20, 15 }, { 20, 15 } },

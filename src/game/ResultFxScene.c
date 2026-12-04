@@ -23,8 +23,6 @@ struct SpritePos {
 
 extern "C" {
 extern int g_cupId;
-extern const float lbl_806D77AC, lbl_806D77B0, lbl_806D77B8, lbl_806D7840, lbl_806D7860;
-extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern void ReleaseResource(int resId);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
@@ -43,7 +41,6 @@ extern void clCSModel_SetScreenPos(void *h, float x, float y);
 extern void ClSound_FadeOut(int id, int on);
 extern unsigned char SpriteAnim_IsPlaying(void *spr);
 extern void SpriteAnim_Sample(void *spr, short id, struct SpritePos *out);
-
 
 extern unsigned char PlayerData_AllCupsCleared3rd(void *data, int cc);
 extern void clCSModel_SetColor(void *h, float sx, float sy, float sz, float a);
@@ -75,7 +72,6 @@ static const int s_cupParam[8][3] = {
     {0x1EA6, 0x1EAE, 0x1EB6}, {0x1EA7, 0x1EAF, 0x1EB7}, {0x1EA8, 0x1EB0, 0x1EB8}, {0x1EA9, 0x1EB1, 0x1EB9},
 };
 
-
 #include "game/types/InputPlayer.h"
 
 #include "game/types/ResCtrl.h"
@@ -89,22 +85,14 @@ extern void SpriteAnimHandle_Flush(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
-extern const float lbl_806D77A8, lbl_806D77B4, lbl_806D77BC, lbl_806D77C0, lbl_806D77C8, lbl_806D77CC;
-extern const float lbl_806D77D0, lbl_806D77D4, lbl_806D77D8, lbl_806D77DC, lbl_806D77E0, lbl_806D77E4;
-extern const float lbl_806D77E8, lbl_806D77EC, lbl_806D77F0, lbl_806D77F4, lbl_806D77F8, lbl_806D77FC;
-extern const float lbl_806D7800, lbl_806D7804, lbl_806D7808, lbl_806D7814, lbl_806D7818, lbl_806D781C;
-extern const float lbl_806D7820, lbl_806D782C, lbl_806D7830, lbl_806D7844, lbl_806D7848, lbl_806D784C;
-extern const float lbl_806D7850, lbl_806D7854, lbl_806D7858, lbl_806D785C;
 extern const float lbl_806DA870, lbl_806DA874;
 }
 
 #include "game/types/FxData.h"
 
-
 #include "game/types/Handle.h"
 
 #include "game/types/HandleF.h"
-
 
 /* Four-byte sprite-group names kept as ints (the original data is a word). */
 extern "C" {
@@ -124,7 +112,6 @@ static inline float Lerp(float a, float b, float cur, float end) {
 }
 
 #include "game/types/clCSPartsConquer.h"
-
 
 void clCSPartsConquer::Stop() {
     if (state >= 0 && state != 6 && state >= 2 && state < 4) {

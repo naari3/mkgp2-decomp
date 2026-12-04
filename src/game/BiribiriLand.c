@@ -270,7 +270,7 @@ extern unsigned int g_weatherSystem;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
-extern unsigned char lbl_806D1290;
+extern unsigned char g_autoAccelerate;
 extern const float lbl_806D7324;
 extern const float lbl_806D7328;
 extern const float lbl_806D732C;
@@ -346,7 +346,7 @@ int clCGamePC::Update()
     if (g_raceEnded != 1) {
         float accelerator;
         float brake;
-        if (lbl_806D1290 == 0) {
+        if (g_autoAccelerate == 0) {
             accelerator = input->GetAccelerator();
         } else {
             accelerator = lbl_806D7324;

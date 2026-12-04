@@ -11,7 +11,7 @@ extern int g_strPcbRespLen;
 extern int g_strPcbRxLogPos;
 extern int StrPcb_InputTick_bss_806D0FFC;
 extern unsigned int g_strPcbLastOutputTick;
-extern u8 StrPcb_OutputTick_bss_80598500[0xC];
+extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
 extern const char lbl_802E9854[];
 extern const char lbl_802E9874[];
@@ -93,9 +93,9 @@ extern void Jvs_SendMainBoardId(void);
  * StrPcb_Init addresses them all from one base register, which MWCC only
  * does for data defined in the same TU. */
 extern "C" {
-u8 StrPcb_Init_bss_80598100[0x200];
-u8 lbl_80598300[0x200];
-u8 StrPcb_OutputTick_bss_80598500[0xC];
+u8 g_strPcbUartRxBuf[0x200];
+u8 g_strPcbUartTxBuf[0x200];
+u8 g_strPcbOutputPacket[0xC];
 u8 g_strPcbRxLog[0x24];
 }
 #pragma push
@@ -246,10 +246,10 @@ StrPcb::StrPcb(int target) : buffer(new int)
     position28 = 0x1FF;
     counter14 = 0;
     receivedPosData = 0x1FF;
-    memset(&StrPcb_OutputTick_bss_80598500[0], 0, 4);
+    memset(&g_strPcbOutputPacket[0], 0, 4);
     memset(&g_strPcbRxLog[0], 0, 4);
-    memset(lbl_80598300, 0, 4);
-    memset(StrPcb_Init_bss_80598100, 0, 4);
+    memset(g_strPcbUartTxBuf, 0, 4);
+    memset(g_strPcbUartRxBuf, 0, 4);
     memset(g_strPcbRespBuf, 0, 3);
     memset(this, 0, 3);
     flags.bit40 = 0;
@@ -260,11 +260,11 @@ StrPcb::StrPcb(int target) : buffer(new int)
     flags.id = 0x35;
     flags.bit01 = 0;
     g_strPcbRespLen = 0;
-    StrPcb_OutputTick_bss_80598500[0] = 0xFF;
-    StrPcb_OutputTick_bss_80598500[1] = 0xFF;
-    StrPcb_OutputTick_bss_80598500[5] = 0;
-    StrPcb_OutputTick_bss_80598500[7] = 0;
-    StrPcb_OutputTick_bss_80598500[9] = 0;
+    g_strPcbOutputPacket[0] = 0xFF;
+    g_strPcbOutputPacket[1] = 0xFF;
+    g_strPcbOutputPacket[5] = 0;
+    g_strPcbOutputPacket[7] = 0;
+    g_strPcbOutputPacket[9] = 0;
     StrPcb_SetPositionTargetInline(this, positionTarget);
     dirty18 = 1; command2D = 0;
     dirty18 = 1; command2E = 0;
@@ -287,7 +287,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
     errorCode[1] = 0;
     errorCode[2] = 0;
     stickyError5C = 0;
-    AmUart_Open0(lbl_80598300, 0x200, StrPcb_Init_bss_80598100, 0x200, this);
+    AmUart_Open0(g_strPcbUartTxBuf, 0x200, g_strPcbUartRxBuf, 0x200, this);
     {
         Stopwatch sw;
         sw.Start();
@@ -606,8 +606,8 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
         delta = 0;
     }
     pcb->position10 += delta;
-    StrPcb_OutputTick_bss_80598500[2] = pcb->position10;
-    StrPcb_OutputTick_bss_80598500[3] = (pcb->position10 >> 8) & 0x3F;
+    g_strPcbOutputPacket[2] = pcb->position10;
+    g_strPcbOutputPacket[3] = (pcb->position10 >> 8) & 0x3F;
     if (pcb->value34 > 0) {
         pcb->value34--;
         if (pcb->value34 % pcb->value38 == 0) {
@@ -636,27 +636,32 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
         pcb->status24 &= 0x7F;
     }
     pcb->value48 = Saturate_Double(pcb->value48, 0.0f, 1.0f);
-    StrPcb_OutputTick_bss_80598500[4] = pcb->intensityScale * (pcb->command2D * pcb->value48);
+    g_strPcbOutputPacket[4] = pcb->intensityScale * (pcb->command2D * pcb->value48);
     if (pcb->intensityScale <= 0.0f) {
-        StrPcb_OutputTick_bss_80598500[6] = 0;
+        g_strPcbOutputPacket[6] = 0;
     } else {
-        StrPcb_OutputTick_bss_80598500[6] = pcb->command2E * pcb->value48;
+        g_strPcbOutputPacket[6] = pcb->command2E * pcb->value48;
     }
-    StrPcb_OutputTick_bss_80598500[8] = pcb->intensityScale * ((signed char)pcb->command2F * pcb->value48);
+    g_strPcbOutputPacket[8] = pcb->intensityScale * ((signed char)pcb->command2F * pcb->value48);
     StrPcb_StateTick(pcb);
     if (pcb->state20 != 4 && pcb->dirty18 != 0) {
-        StrPcb_SendPacket(pcb, StrPcb_OutputTick_bss_80598500, 10);
+        StrPcb_SendPacket(pcb, g_strPcbOutputPacket, 10);
     }
     if (pcb->intensityMode != 0) {
         StrPcb_InputTick(pcb);
     }
 }
 
-#pragma auto_inline off
+/* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
+ * keeps StrPcb_OutputTick from inlining this function, which the unit used to
+ * get from `#pragma auto_inline off`. */
+#define STRPCB_ASSERT(cond) ((void)0)
+
 void StrPcb_InputTick(StrPcbCmd *pcb)
 {
     int count;
 
+    STRPCB_ASSERT(pcb != 0);
     if (pcb->state20 == 4) {
         return;
     }
@@ -695,7 +700,6 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
         StrPcb_SetCommError(pcb);
     }
 }
-#pragma auto_inline reset
 
 u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
 {

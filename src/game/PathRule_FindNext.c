@@ -7,7 +7,7 @@ extern int g_roundIndex;
 
 #include "game/types/PathVariantEntry.h"
 
-extern int lbl_806CFF14;
+extern int g_pathRuleCount;
 extern PathVariantEntry g_pathRules[];
 
 static inline unsigned char KartCond_MatchesRace(KartCond c) {
@@ -29,10 +29,10 @@ static inline unsigned char KartCond_MatchesRace(KartCond c) {
 int PathRule_FindNext(int kart, int prev) {
     int i;
 
-    if (lbl_806CFF14 <= prev + 1) {
+    if (g_pathRuleCount <= prev + 1) {
         return -1;
     }
-    for (i = prev + 1; i < lbl_806CFF14; i++) {
+    for (i = prev + 1; i < g_pathRuleCount; i++) {
         if (KartCond_MatchesRace(g_pathRules[i].cond)) {
             if (g_pathRules[i].kart == -1 || kart == g_pathRules[i].kart) {
                 return i;

@@ -18,7 +18,6 @@ typedef struct NamCamRequest {
 
 #define NAMCAM_BUFFER_SIZE 0x80000
 
-
 #define NAMCAM_CONN (&g_namCam->sock)
 
 /* fd_set words are kept in network (big/little swapped) order. */
@@ -42,8 +41,7 @@ extern void *memset(void *dst, int c, unsigned int n);
 
 extern NamCam *g_namCam;
 extern int NamCam_GetImageHandle_bss_806D1074;
-extern char NamCam_GetImageHandle_bss_806D1078;
-extern const char lbl_806D26C0[8]; /* "%d %d \n" */
+extern char g_namCamInitialized;
 extern const NamCamTimeout lbl_806DCF00;
 extern const NamCamTimeout lbl_806DCF08;
 
@@ -60,9 +58,9 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
     NamCamRequest request = lbl_802EB4E0.request;
     int n;
 
-    if (!NamCam_GetImageHandle_bss_806D1078) {
+    if (!g_namCamInitialized) {
         NamCam_GetImageHandle_bss_806D1074 = 0;
-        NamCam_GetImageHandle_bss_806D1078 = 1;
+        g_namCamInitialized = 1;
     }
     switch (NAMCAM_CONN->state) {
     case 0:
@@ -130,7 +128,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             }
             len = AcSock_WriteTxBuf(&request, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent);
             if (len != 0x1A - NAMCAM_CONN->sent) {
-                DebugPrintf(lbl_806D26C0, NAMCAM_CONN->sent, len);
+                DebugPrintf("%d %d \n", NAMCAM_CONN->sent, len);
                 for (;;) {
                 }
             }

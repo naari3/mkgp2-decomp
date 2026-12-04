@@ -14,15 +14,9 @@
 #include "game/types/NameBuf.h"
 #include "game/types/PcbLinkSlot.h"
 
-#include "game/types/KartState.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
 
-struct AlertKart {
-    char pad000[0x1F4];
-    int slot;
-    int chr;
-    char pad1FC[0x304 - 0x1FC];
-    KartState *state;
-};
 
 extern "C" {
 extern const Vec2 lbl_806DC0E0;
@@ -36,9 +30,9 @@ extern const char lbl_803F1020[];
 extern const char KartAlertPanel_rodata_803F1034[];
 extern const char *g_alertPanelKanaNames[];
 extern const char *g_alertPanelRomanNames[];
-extern AlertKart *g_playerRenderObj;
+extern KartDriver *g_playerRenderObj;
 extern int g_localPcbRole;
-AlertKart *GetKartSlotKartVariant(int slot);
+KartDriver *GetKartSlotKartVariant(int slot);
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
@@ -56,48 +50,19 @@ void TexMgr_SetTextureW(TextManager *tm, const unsigned short *text, ...);
 void DebugPrintf(const char *fmt, ...);
 }
 
-struct SpriteBox {
-    int handle;
-    SpriteBox(ResCtrl *rc, int layer) { handle = SpriteHandle_CreateDefault(rc, layer); }
-    ~SpriteBox() {
-        if (handle >= 0) {
-            SpriteHandle_Destroy(handle);
-            handle = -1;
-        }
-    }
-    void SetResource(int id) {
-        if (handle >= 0) {
-            SpriteLayer_SetResource(handle, id);
-        }
-    }
-    void SetActive(unsigned char on) {
-        if (handle >= 0) {
-            SpriteHandle_SetActiveFlag(handle, on);
-        }
-    }
-    void SetAlpha(int a) {
-        if (handle >= 0) {
-            SpriteHandle_SetCornerAlpha(handle, a);
-        }
-    }
-    void Cull() {
-        if (handle >= 0) {
-            SpriteHandle_RecomputeCull(handle);
-        }
-    }
-};
+#include "game/types/SpriteBox.h"
 
 #include "game/types/TextManager.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; here the destructor is inlined. */
 inline TextManager::~TextManager() {}
 
-static inline bool HasFlag(AlertKart *k, unsigned long long mask) {
-    return (k->state->flags & mask) != 0;
+static inline bool HasFlag(KartDriver *k, unsigned long long mask) {
+    return (k->itemBus->mask & mask) != 0;
 }
 
-static inline unsigned char TestFlag(AlertKart *k, unsigned long long mask) {
+static inline unsigned char TestFlag(KartDriver *k, unsigned long long mask) {
     unsigned char r;
-    if ((k->state->flags & mask) == 0) {
+    if ((k->itemBus->mask & mask) == 0) {
         r = 0;
     } else {
         r = 1;
@@ -113,11 +78,11 @@ struct clRubStar {
     VHolder<clFloatCounter> fader;
     SpriteBox *sprites[2];
     TextManager *text;
-    AlertKart *kart;
+    KartDriver *kart;
     int timer;
     int item;
     clRubStar();
-    void OnItem(int id, AlertKart *k);
+    void OnItem(int id, KartDriver *k);
     void Update();
     void Refresh();
 };
@@ -125,7 +90,7 @@ struct clRubStar {
 void clRubStar::Refresh() {
     const char *base = KartAlertPanel_rodata_803F0AD8;
     unsigned char found = 0;
-    AlertKart *k;
+    KartDriver *k;
     int i;
     for (i = 0; i < 6; i++) {
         k = GetKartSlotKartVariant(i);
@@ -162,7 +127,7 @@ void clRubStar::Refresh() {
             }
         }
         {
-            int chr = kart->chr;
+            int chr = kart->chara;
             tex = isJapanese() == 0 ? g_alertPanelKanaNames[chr] : g_alertPanelRomanNames[chr];
         }
         name = *(const NameBuf *)(base + 0x50C);
@@ -217,9 +182,9 @@ void clRubStar::Update() {
     }
 }
 
-void clRubStar::OnItem(int id, AlertKart *k) {
+void clRubStar::OnItem(int id, KartDriver *k) {
     if (k) {
-        AlertKart *pl = g_playerRenderObj;
+        KartDriver *pl = g_playerRenderObj;
         if (pl == k) {
             int old = item;
             item = id;

@@ -1,5 +1,4 @@
 #include "game/ItemEffectBusPrivate.h"
-#pragma auto_inline off
 
 /* Item-effect state and driver action dispatch. Unconverted bodies retain the original assembly. */
 
@@ -21,10 +20,19 @@ extern void KartDriver_TickAction_78d00();
 /* --- forward decls --- */
 void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask);
 
+/* ASSUMED: compiled-out assertions (the conditions cannot be recovered).
+ * With four, the callers no longer auto-inline Commit (three are not enough);
+ * the unit used to get that from `#pragma auto_inline off`. */
+#define ITEMEFFECTBUS_ASSERT(cond) ((void)0)
+
 /* Native body; exception tables are compiler emitted. */
 #pragma exceptions on
 void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask)
 {
+    ITEMEFFECTBUS_ASSERT(bus != 0);
+    ITEMEFFECTBUS_ASSERT(bus->driver != 0);
+    ITEMEFFECTBUS_ASSERT(mask != 0);
+    ITEMEFFECTBUS_ASSERT(bus->actionMode >= 0);
     if (mask & 0x40000ULL) {
         if (!(bus->mask & 0x40000ULL))
             KartDriver_TickAction_78d00(bus->driver, 2);

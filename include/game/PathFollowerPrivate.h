@@ -40,12 +40,11 @@ void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
 int Waypoint_FindNearest(PathCursor *, int, float, float, float, float);
 void PathCursor_SetIndex(PathCursor *, int);
 void Waypoint_Advance(PathCursor *);
-extern const float lbl_806DA290;
 }
 
 static inline void FollowerLocate(PathCursor *cursor, Vec3 *position)
 {
     PathCursor_SetIndex(cursor, Waypoint_FindNearest(cursor, 0, position->x,
-                        position->y, position->z, lbl_806DA290));
+                        position->y, position->z, 400.0f));
 }
 #endif
