@@ -1955,6 +1955,14 @@ piece of the port's C++ ABI bridge) and from typed members.
   resultscene_shared.h declare the TexMgr_* functions with different
   parameter types (TextManager * vs void *), and resultscene_nm1.cpp passes
   void * labels; one set of declarations has to come first.
+  TornadoEffect (12-04): one include/game/types/TornadoEffect.h for
+  TornadoEffect.c, clCGameKP, the eight demo scenes (was DemoTornado),
+  clEnemyThink / ThinkBoxCreate / clEnemyItemDegu (AITornado) and
+  auto_ONKARTHIT_block.c (Owned80052B50); their kart views (DemoDriverBase,
+  AIDriver, Owned80052C48) became KartDriver, which declares its C++ ctor
+  and dtor under __cplusplus. Left: KartDriver_New_Full.c's KartFullDriver,
+  the ctor's own TU, derives from a 0x380-byte KartFullDisplay whose ctor is
+  DisplayStruct_Init; KartDriver would need that base first.
   Duplicate types left by lane 2 (12-03), with the reason: CarObject (7
   copies) is the RTTI class clCarObject, defined in the claimed
   auto_ONKARTHIT_block.c; one header needs that unit. KartRender (6) is a
