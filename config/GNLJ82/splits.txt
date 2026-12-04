@@ -3340,7 +3340,7 @@ game/mapeffect/clDKOstrich.cpp:
 	.sdata2     start:0x806D8A40 end:0x806D8A70
 
 game/autodata/sdata2_806D8A70.c:
-	.sdata2     start:0x806D8A70 end:0x806D9488
+	.sdata2     start:0x806D8A70 end:0x806D8D90
 
 game/mapeffect/Cave16ACtor.cpp:
 	extab       start:0x800102D0 end:0x80010364
@@ -3466,16 +3466,15 @@ game/HomingTarget_Draw.c:
 	extabindex  start:0x80026498 end:0x800264A4
 	.text       start:0x8017218C end:0x801721B0
 
-game/HomingTarget_Update.cpp:
-	extab       start:0x80010954 end:0x80010964
-	extabindex  start:0x800264A4 end:0x800264BC
-	.text       start:0x801721B0 end:0x80172948
-	.rodata     start:0x8036E8B0 end:0x8036E978
-
 game/HomingMarker.cpp:
-	extab       start:0x80010964 end:0x80010A4C
-	extabindex  start:0x800264BC end:0x8002651C
-	.text       start:0x80172948 end:0x80173F5C
+	extab       start:0x80010954 end:0x80010A4C
+	extabindex  start:0x800264A4 end:0x8002651C
+	.text       start:0x801721B0 end:0x80173F5C
+	.rodata     start:0x8036E8B0 end:0x8036E978
+	.sdata2     start:0x806D8D90 end:0x806D8E28
+
+game/autodata/sdata2_806D8E28.c:
+	.sdata2     start:0x806D8E28 end:0x806D9488
 
 game/FloatClampWrap.cpp:
 	.text       start:0x80173F5C end:0x80173FA4
