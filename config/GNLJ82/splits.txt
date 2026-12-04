@@ -4013,21 +4013,13 @@ game/clFlowFigure.cpp:
 	.sdata      start:0x806CFED8 end:0x806CFEE8
 
 game/LampTester_Draw.c:
-	extab       start:0x8001566C end:0x80015674
-	extabindex  start:0x80028244 end:0x80028250
-	.text       start:0x801DAA84 end:0x801DAAA4
-
-game/LampTester_Update.cpp:
-	extab       start:0x80015674 end:0x8001568C
-	extabindex  start:0x80028250 end:0x8002825C
-	.text       start:0x801DAAA4 end:0x801DAB18
+	extab       start:0x8001566C end:0x8001568C
+	extabindex  start:0x80028244 end:0x8002825C
+	.text       start:0x801DAA84 end:0x801DAB20
 	.sdata2     start:0x806DA250 end:0x806DA260
 
 game/autodata/sdata2_806DA260.c:
 	.sdata2     start:0x806DA260 end:0x806DA290
-
-game/LampTester_Select.c:
-	.text       start:0x801DAB18 end:0x801DAB20
 
 game/clAdjustment.cpp:
 	extab       start:0x8001568C end:0x8001569C
