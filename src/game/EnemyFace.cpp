@@ -157,3 +157,67 @@ void TireSprite_Queue(TireSprite *s) {
     }
 }
 
+/* ---- EnemyFace_exact1.cpp ---- */
+
+void TireSprite_Release() {
+    for (int i = 0; i < 2; i++) {
+        if (g_tireSpritePalettes[i]) {
+            TEXReleasePalette(&g_tireSpritePalettes[i]);
+            g_tireSpritePalettes[i] = 0;
+        }
+        if (g_tireSpriteTextures[i]) {
+            MemoryManager_Free(g_tireSpriteTextures[i]);
+            g_tireSpriteTextures[i] = 0;
+        }
+        if (g_tireSpriteTluts[i]) {
+            MemoryManager_Free(g_tireSpriteTluts[i]);
+            g_tireSpriteTluts[i] = 0;
+        }
+    }
+}
+
+/* ---- EnemyFace_nm1.cpp ---- */
+
+void TireSprite_Load() {
+    void **textures;
+    TPLPalette **palettes;
+    const int *resources;
+    void **tluts;
+    int i;
+    unsigned int n;
+    unsigned int k;
+
+    DebugPrintf(lbl_803DA6A0);
+    i = 0;
+    textures = g_tireSpriteTextures;
+    palettes = g_tireSpritePalettes;
+    resources = lbl_806DB590;
+    tluts = g_tireSpriteTluts;
+    for (; i < 2; i++, textures++, palettes++, resources++, tluts++) {
+        if (*textures != 0) {
+            return;
+        }
+        if (*palettes != 0) {
+            return;
+        }
+        const char *path = ResourceTable_GetFilePathPtr(*resources);
+        if (path == 0) {
+            return;
+        }
+        TEXLoadPalette_Retry(palettes, path);
+        if (*palettes == 0) {
+            return;
+        }
+        n = (*palettes)->count;
+        *textures = AllocArray(n << 5);
+        *tluts = AllocArray(n * 0xC);
+        for (k = 0; k < n; k++) {
+            if (TEXGetPaletteEntry(*palettes, k)->clut) {
+                TEXBindPaletteEntry_CI(*palettes, *textures, *tluts, 0, k);
+            } else {
+                TEXBindPaletteEntry_RGB(*palettes, *textures, k);
+            }
+        }
+    }
+    DebugPrintf(lbl_803DA6C0);
+}

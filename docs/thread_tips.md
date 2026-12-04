@@ -1350,3 +1350,20 @@ Put the tree back to main and run `bash tools/helpers/b.sh` once.
 
 Lanes for joins since 12-04: thread B below .text 0x801D0000, lane 2 at
 0x801D0000 and above plus card / Flow / menu / HUD / text units.
+
+Second batch (same day; the first batch is commit 49b0bc075, whose title
+"splits order" is a slip): candidates whose flags differ only in
+`-Cpp_exceptions on`, `-use_lmw_stmw on`, `-rostr` (join_units.py writes
+the pragmas). Joined: Scene3D.c (GetCameraPos + SetupProjection), MJObj.c
+(InitMember + SetColor), SuikaBallObj.c (+ Render), ShadowTree.c (Free +
+Clone). SoundMgr_SE.c + PlaySE_Positional + CountActiveSEInstances passed
+the function comparison but the joined object had one extab entry and 4
+bytes of pool less than the units (whole dol shifted by 0x20): taken out;
+the batch check compares section sizes with the split ranges since then. Stopped by declarations that differ between the blocks: Object.c +
+Object_DriveAnimAndSkin.cpp, NamCam_GetImageHandle.c + NamCam.c,
+InputCmdDetect.c + InputCmdLifetime.cpp, CourseBgm_Free + Load,
+Backup_Clear* (3), PlayStats_Clear + ShutdownStub + LoadOrInitForBoot,
+csAnim.c + csAnim_Reset.c, RainScreen.c + objview/RainScreen_Ctor.cpp.
+PathCursor.c + ResetToPath + Free + InitFromPath compiles but the check
+has no address for the stripped static `PathCursor_Sqrt` (teach
+batchjoin's check about stripped locals, then it probably joins).

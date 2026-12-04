@@ -1384,10 +1384,6 @@
     "extab_BtMode_RenderFrame": "@etb_80009A60",
     "extabindex_BtMode_RenderFrame": "@eti_80022310"
   },
-  "src/game/clItemBoxResponder.c": {
-    "@5": "@etb_80007DA8",
-    "@6": "@eti_80020D38"
-  },
   "src/game/KartAudioChannel_StopSE8a.c": {
     "@9": "@etb_80007700",
     "@10": "@eti_80020918"
@@ -1429,14 +1425,6 @@
   "src/game/Backup_PublishShadowCopy_Inline.c": {
     "extab_Backup_PublishShadowCopy_Inline": "@etb_80008340",
     "extabindex_Backup_PublishShadowCopy_Inline": "@eti_80021290"
-  },
-  "src/game/SoundMgr_CountActiveSEInstances.c": {
-    "@eti_80023C6C": "@etb_8000B4E4",
-    "@16": "@eti_80023C6C"
-  },
-  "src/game/SoundMgr_PlaySE_Positional.c": {
-    "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
-    "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60"
   },
   "src/game/clGameBattle.cpp": {
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
@@ -4145,8 +4133,27 @@
   },
   "src/game/EnemyFace.cpp": {
     "TireSprite_Draw__FP10TireSprite": "TireSprite_Draw",
-    "TireSprite_Draw__FP10TireSprite": "TireSprite_Draw",
-    "TireSprite_Queue__FP10TireSprite": "TireSprite_Queue"
+    "TireSprite_Queue__FP10TireSprite": "TireSprite_Queue",
+    "TireSprite_Release__Fv": "TireSprite_Release",
+    "TireSprite_Load__Fv": "TireSprite_Load",
+    "EnemyFace_Request__FP10KartDriveri": "EnemyFace_Request",
+    "EnemyFace_Preload__Fv": "EnemyFace_Preload",
+    "EnemyFace_Create__FPvi": "EnemyFace_Create",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__5Vec3cFv": "__ct__14SpecialFaceVecFv",
+    "__dt__5Vec3cFv": "dtor_80036E40",
+    "__ct__8FaceIconFP10KartDriveri": "__ct__9clEName3DFP10KartDriveri",
+    "Place__8FaceIconFP5Vec3c": "SetPos__9clEName3DFPCf",
+    "Update__8FaceIconFv": "Draw__9clEName3DFv",
+    "__ct__8FaceRingFP10KartDriveri": "clENo3D_ctor",
+    "Place__8FaceRingFP5Vec3c": "clENo3D_SetPos",
+    "Update__8FaceRingFv": "clENo3D_Draw",
+    "__ct__12clEFaceModelFP10KartDriveriii": "clEFacePoly_ctor",
+    "Update__12clEFaceModelFv": "clEFacePoly_Update",
+    "Reset__12FaceModelSubFi": "clEFacePolyEffect_Start",
+    "@179": "@etb_8001BE74",
+    "@180": "@eti_8002A83C"
   },
   "src/game/EnmyFaceEffect.cpp": {
     "__dt__11FaceVecViewFv": "dtor_80036E40",
@@ -4893,7 +4900,7 @@
     "@510": "@etb_8001BC10",
     "@511": "@eti_8002A770"
   },
-  "src/game/ItemDisplay_m1.cpp": {
+  "src/game/ItemDisplay.cpp": {
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -5120,52 +5127,6 @@
     "__RTTI__17clMnTaskInterface": "data_804EC3E0_data_806D0290",
     "__RTTI__16clYTaskInterface": "data_804EC3E0_data_806D0288",
     "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/EnemyFace_exact1.cpp": {
-    "TireSprite_Draw__FP10TireSprite": "TireSprite_Draw",
-    "TireSprite_Queue__FP10TireSprite": "TireSprite_Queue",
-    "TireSprite_Release__Fv": "TireSprite_Release",
-    "TireSprite_Load__Fv": "TireSprite_Load",
-    "EnemyFace_Request__FP10KartDriveri": "EnemyFace_Request",
-    "EnemyFace_Preload__Fv": "EnemyFace_Preload",
-    "EnemyFace_Create__FPvi": "EnemyFace_Create",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__5Vec3cFv": "__ct__14SpecialFaceVecFv",
-    "__dt__5Vec3cFv": "dtor_80036E40",
-    "__ct__8FaceIconFP10KartDriveri": "__ct__9clEName3DFP10KartDriveri",
-    "Place__8FaceIconFP5Vec3c": "SetPos__9clEName3DFPCf",
-    "Update__8FaceIconFv": "Draw__9clEName3DFv",
-    "__ct__8FaceRingFP10KartDriveri": "clENo3D_ctor",
-    "Place__8FaceRingFP5Vec3c": "clENo3D_SetPos",
-    "Update__8FaceRingFv": "clENo3D_Draw",
-    "__ct__12clEFaceModelFP10KartDriveriii": "clEFacePoly_ctor",
-    "Update__12clEFaceModelFv": "clEFacePoly_Update",
-    "Reset__12FaceModelSubFi": "clEFacePolyEffect_Start",
-    "@61": "@etb_8001BE74",
-    "@62": "@eti_8002A83C"
-  },
-  "src/game/EnemyFace_nm1.cpp": {
-    "TireSprite_Draw__FP10TireSprite": "TireSprite_Draw",
-    "TireSprite_Queue__FP10TireSprite": "TireSprite_Queue",
-    "TireSprite_Release__Fv": "TireSprite_Release",
-    "TireSprite_Load__Fv": "TireSprite_Load",
-    "EnemyFace_Request__FP10KartDriveri": "EnemyFace_Request",
-    "EnemyFace_Preload__Fv": "EnemyFace_Preload",
-    "EnemyFace_Create__FPvi": "EnemyFace_Create",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__5Vec3cFv": "__ct__14SpecialFaceVecFv",
-    "__dt__5Vec3cFv": "dtor_80036E40",
-    "__ct__8FaceIconFP10KartDriveri": "__ct__9clEName3DFP10KartDriveri",
-    "Place__8FaceIconFP5Vec3c": "SetPos__9clEName3DFPCf",
-    "Update__8FaceIconFv": "Draw__9clEName3DFv",
-    "__ct__8FaceRingFP10KartDriveri": "clENo3D_ctor",
-    "Place__8FaceRingFP5Vec3c": "clENo3D_SetPos",
-    "Update__8FaceRingFv": "clENo3D_Draw",
-    "__ct__12clEFaceModelFP10KartDriveriii": "clEFacePoly_ctor",
-    "Update__12clEFaceModelFv": "clEFacePoly_Update",
-    "Reset__12FaceModelSubFi": "clEFacePolyEffect_Start"
   },
   "src/game/EnemyFace_exact2.cpp": {
     "EnemyFace_Request__FP10KartDriveri": "EnemyFace_Request",
@@ -6364,10 +6325,6 @@
     "@192": "@etb_8000D75C",
     "@246": "@etb_8000D764"
   },
-  "src/game/CardReward_nm1.cpp": {
-    "__nwa__FUl": "AllocArray",
-    "__dla__FPv": "MemoryManager_Free"
-  },
   "src/game/RaceDigitListInsert.cpp": {
     "@41": "@etb_8001DA3C",
     "@42": "@eti_8002B2F8"
@@ -6389,7 +6346,7 @@
     "@18": "@etb_8001F2B0",
     "@19": "@eti_8002BB68"
   },
-  "src/game/CardRewardSnapshot.cpp": {
+  "src/game/CardReward.cpp": {
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -7005,10 +6962,6 @@
     "@2442": "@eti_8002ABFC",
     "@1136": "@etb_8001C46C",
     "@1137": "@eti_8002AC08"
-  },
-  "src/game/CardReward_nm2_tail.cpp": {
-    "__nwa__FUl": "AllocArray",
-    "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
@@ -7972,15 +7925,17 @@
     "@7": "@etb_80005F18",
     "@8": "@eti_8001FBC8"
   },
-  "src/game/clItemBoxResponder_Dtor.cpp": {
+  "src/game/clItemBoxResponder.cpp": {
     "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__RTTI__18clItemBoxResponder": "clItemBoxResponder_data_806CEEB8",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@33": "lbl_802EE010",
-    "@16": "@etb_80007DB0",
-    "@17": "@eti_80020D44",
-    "@31": "@etb_80007DB8",
-    "@32": "@eti_80020D50"
+    "@5": "@etb_80007DA8",
+    "@6": "@eti_80020D38",
+    "@53": "lbl_802EE010",
+    "@36": "@etb_80007DB0",
+    "@37": "@eti_80020D44",
+    "@51": "@etb_80007DB8",
+    "@52": "@eti_80020D50"
   },
   "src/game/EffectSpeedAction_SpeedScale_Dtor.cpp": {
     "@112": "@etb_80007F84",
@@ -10287,15 +10242,6 @@
     "@452": "@etb_8000B754",
     "@453": "@eti_80024014"
   },
-  "src/game/SuikaBallObj.c": {
-    "__nw__FUl": "Alloc",
-    "@97": "@etb_8000BE90",
-    "@98": "@eti_80024878",
-    "@110": "@etb_8000BE98",
-    "@111": "@eti_80024884",
-    "@136": "@etb_8000BEA0",
-    "@137": "@eti_80024890"
-  },
   "src/game/ChallengeGoalCamera.c": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -10709,12 +10655,6 @@
     "@47": "@etb_800082E0",
     "@48": "@eti_80021200"
   },
-  "src/game/SoundMgr_SE.c": {
-    "@12": "@etb_8000B4CC",
-    "": "@eti_80023C48",
-    "@23": "@etb_8000B4D4",
-    "@24": "@eti_80023C54"
-  },
   "src/game/SpritePairOwner.cpp": {
     "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
     "Reset__15SpritePairOwnerFv": "SpritePairOwner_Reset",
@@ -10731,5 +10671,28 @@
     "@173": "@eti_8002ADD0",
     "@192": "@etb_8001CAF4",
     "@193": "@eti_8002ADDC"
+  },
+  "src/game/SoundMgr_SE.c": {
+    "@12": "@etb_8000B4CC",
+    "": "@eti_80023C48",
+    "@23": "@etb_8000B4D4",
+    "@24": "@eti_80023C54"
+  },
+  "src/game/SoundMgr_PlaySE_Positional.c": {
+    "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
+    "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60"
+  },
+  "src/game/SoundMgr_CountActiveSEInstances.c": {
+    "@eti_80023C6C": "@etb_8000B4E4",
+    "@16": "@eti_80023C6C"
+  },
+  "src/game/SuikaBallObj.c": {
+    "__nw__FUl": "Alloc",
+    "@105": "@etb_8000BE90",
+    "@106": "@eti_80024878",
+    "@118": "@etb_8000BE98",
+    "@119": "@eti_80024884",
+    "@144": "@etb_8000BEA0",
+    "@145": "@eti_80024890"
   }
 }

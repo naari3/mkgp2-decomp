@@ -131,15 +131,10 @@ game/CObjUnproject.c:
 	extabindex  start:0x8001F544 end:0x8001F550
 	.text       start:0x80030200 end:0x800302EC
 
-game/Scene3D_GetCameraPos.c:
-	extab       start:0x800058D8 end:0x800058E0
-	extabindex  start:0x8001F550 end:0x8001F55C
-	.text       start:0x800302EC end:0x8003031C
-
-game/Scene3D_SetupProjection.c:
-	extab       start:0x800058E0 end:0x800058E8
-	extabindex  start:0x8001F55C end:0x8001F568
-	.text       start:0x8003031C end:0x800303E8
+game/Scene3D.c:
+	extab       start:0x800058D8 end:0x800058E8
+	extabindex  start:0x8001F550 end:0x8001F568
+	.text       start:0x800302EC end:0x800303E8
 
 game/CObjViewport.c:
 	extab       start:0x800058E8 end:0x80005900
@@ -405,15 +400,10 @@ game/model_jobj_ClassInit.c:
 	extabindex  start:0x8001FBA4 end:0x8001FBB0
 	.text       start:0x8003A54C end:0x8003A5A8
 
-game/MJObj_InitMember.c:
-	extab       start:0x80005F08 end:0x80005F10
-	extabindex  start:0x8001FBB0 end:0x8001FBBC
-	.text       start:0x8003A5A8 end:0x8003A608
-
-game/MJObj_SetColor.c:
-	extab       start:0x80005F10 end:0x80005F18
-	extabindex  start:0x8001FBBC end:0x8001FBC8
-	.text       start:0x8003A608 end:0x8003A71C
+game/MJObj.c:
+	extab       start:0x80005F08 end:0x80005F18
+	extabindex  start:0x8001FBB0 end:0x8001FBC8
+	.text       start:0x8003A5A8 end:0x8003A71C
 	.sdata2     start:0x806D24A0 end:0x806D24A8
 
 game/autodata/sdata2_806D24A8.c:
@@ -865,18 +855,10 @@ game/clItemBoxManager.cpp:
 	.data       start:0x803F9CD8 end:0x803F9D00
 	.sdata      start:0x806CEEA8 end:0x806CEEB8
 
-game/clItemBoxResponder.c:
-	extab       start:0x80007DA8 end:0x80007DB0
-	extabindex  start:0x80020D38 end:0x80020D44
-	.text       start:0x8005FFBC end:0x8005FFF0
-
-game/clItemBoxResponder_CmdGroup.c:
-	.text       start:0x8005FFF0 end:0x80060024
-
-game/clItemBoxResponder_Dtor.cpp:
-	extab       start:0x80007DB0 end:0x80007DC0
-	extabindex  start:0x80020D44 end:0x80020D5C
-	.text       start:0x80060024 end:0x8006012C
+game/clItemBoxResponder.cpp:
+	extab       start:0x80007DA8 end:0x80007DC0
+	extabindex  start:0x80020D38 end:0x80020D5C
+	.text       start:0x8005FFBC end:0x8006012C
 	.rodata     start:0x802EE010 end:0x802EE028
 	.data       start:0x803F9D00 end:0x803F9D10
 	.sdata      start:0x806CEEB8 end:0x806CEEC0
@@ -2679,15 +2661,10 @@ game/autodata/sdata_806CF498.c:
 game/autodata/rodata_80355900.c:
 	.rodata     start:0x80355900 end:0x803559CC
 
-game/SuikaBallObj_Render.c:
-	extab       start:0x8000BE88 end:0x8000BE90
-	extabindex  start:0x8002486C end:0x80024878
-	.text       start:0x801240B4 end:0x801240E4
-
 game/SuikaBallObj.c:
-	extab       start:0x8000BE90 end:0x8000BEB8
-	extabindex  start:0x80024878 end:0x8002489C
-	.text       start:0x801240E4 end:0x80124AE8
+	extab       start:0x8000BE88 end:0x8000BEB8
+	extabindex  start:0x8002486C end:0x8002489C
+	.text       start:0x801240B4 end:0x80124AE8
 	.sdata2     start:0x806D6E58 end:0x806D6EA8
 
 game/ChallengeGoalCamera.c:
@@ -3433,15 +3410,10 @@ game/ShadowCaster.cpp:
 	extabindex  start:0x80026558 end:0x800265C4
 	.text       start:0x801746A8 end:0x80174D94
 
-game/ShadowTreeFree.c:
-	extab       start:0x80010B00 end:0x80010B08
-	extabindex  start:0x800265C4 end:0x800265D0
-	.text       start:0x80174D94 end:0x80175048
-
-game/ShadowTreeClone.c:
-	extab       start:0x80010B08 end:0x80010B10
-	extabindex  start:0x800265D0 end:0x800265DC
-	.text       start:0x80175048 end:0x801752A8
+game/ShadowTree.c:
+	extab       start:0x80010B00 end:0x80010B10
+	extabindex  start:0x800265C4 end:0x800265DC
+	.text       start:0x80174D94 end:0x801752A8
 	.sdata2     start:0x806D8E28 end:0x806D8E38
 
 game/autodata/sdata2_806D8E38.c:
@@ -4819,27 +4791,9 @@ game/autodata/sdata2_806DABC8.c:
 	.sdata2     start:0x806DABC8 end:0x806DAD00
 
 game/CardReward.cpp:
-	.text       start:0x80209330 end:0x80209338
-
-game/CardReward_nm1.cpp:
-	extab       start:0x8001938C end:0x80019394
-	extabindex  start:0x80029A8C end:0x80029A98
-	.text       start:0x80209338 end:0x80209684
-
-game/CardRewardSnapshot.cpp:
-	extab       start:0x80019394 end:0x800193A4
-	extabindex  start:0x80029A98 end:0x80029AB0
-	.text       start:0x80209684 end:0x80209AC4
-
-game/CardReward_nm2.cpp:
-	extab       start:0x800193A4 end:0x800193AC
-	extabindex  start:0x80029AB0 end:0x80029ABC
-	.text       start:0x80209AC4 end:0x80209C88
-
-game/CardReward_nm2_tail.cpp:
-	extab       start:0x800193AC end:0x800193B4
-	extabindex  start:0x80029ABC end:0x80029AC8
-	.text       start:0x80209C88 end:0x80209FA4
+	extab       start:0x8001938C end:0x800193B4
+	extabindex  start:0x80029A8C end:0x80029AC8
+	.text       start:0x80209330 end:0x80209FA4
 	.rodata     start:0x803C2820 end:0x803C2840
 	.data       start:0x804EC568 end:0x804EC754
 
@@ -4863,30 +4817,10 @@ game/autodata/sdata_806D0308.c:
 game/autodata/data_804EC828.c:
 	.data       start:0x804EC828 end:0x804EC834
 
-game/ItemDisplay_Stop.c:
-	extab       start:0x80019460 end:0x80019468
-	extabindex  start:0x80029B4C end:0x80029B58
-	.text       start:0x8020AA98 end:0x8020AAD4
-
 game/ItemDisplay.cpp:
-	extab       start:0x80019468 end:0x80019470
-	extabindex  start:0x80029B58 end:0x80029B64
-	.text       start:0x8020AAD4 end:0x8020AB44
-
-game/ItemDisplay_m1.cpp:
-	extab       start:0x80019470 end:0x800194A8
-	extabindex  start:0x80029B64 end:0x80029B88
-	.text       start:0x8020AB44 end:0x8020AE50
-
-game/ItemDisplay_Destroy.c:
-	extab       start:0x800194A8 end:0x800194B0
-	extabindex  start:0x80029B88 end:0x80029B94
-	.text       start:0x8020AE50 end:0x8020AEA8
-
-game/ItemDisplay_GetOrCreate.c:
-	extab       start:0x800194B0 end:0x800194B8
-	extabindex  start:0x80029B94 end:0x80029BA0
-	.text       start:0x8020AEA8 end:0x8020AF08
+	extab       start:0x80019460 end:0x800194B8
+	extabindex  start:0x80029B4C end:0x80029BA0
+	.text       start:0x8020AA98 end:0x8020AF08
 
 game/ItemShowcase.cpp:
 	extab       start:0x800194B8 end:0x80019538
@@ -5141,13 +5075,10 @@ game/ObjGroup.c:
 	extabindex  start:0x8002A26C end:0x8002A2A8
 	.text       start:0x8021A430 end:0x8021A7BC
 
-game/clCSOrgKartModel_SetViewOffset.c:
-	.text       start:0x8021A7BC end:0x8021A7C8
-
 game/clCSOrgKartModel.cpp:
 	extab       start:0x8001AB68 end:0x8001AC8C
 	extabindex  start:0x8002A2A8 end:0x8002A2D8
-	.text       start:0x8021A7C8 end:0x8021B568
+	.text       start:0x8021A7BC end:0x8021B568
 	.rodata     start:0x803C4E60 end:0x803C53C0
 	.data       start:0x804EDC88 end:0x804EDD20
 	.sdata      start:0x806D0488 end:0x806D0498
@@ -5279,20 +5210,10 @@ game/autodata/sdata_806D05F0.c:
 	.sdata      start:0x806D05F0 end:0x806D0608
 
 game/EnemyFace.cpp:
-	extab       start:0x8001BE64 end:0x8001BE74
-	extabindex  start:0x8002A824 end:0x8002A83C
-	.text       start:0x8022ACE4 end:0x8022B1C8
+	extab       start:0x8001BE64 end:0x8001BE84
+	extabindex  start:0x8002A824 end:0x8002A854
+	.text       start:0x8022ACE4 end:0x8022B39C
 	.rodata     start:0x803DA278 end:0x803DA710
-
-game/EnemyFace_exact1.cpp:
-	extab       start:0x8001BE74 end:0x8001BE7C
-	extabindex  start:0x8002A83C end:0x8002A848
-	.text       start:0x8022B1C8 end:0x8022B278
-
-game/EnemyFace_nm1.cpp:
-	extab       start:0x8001BE7C end:0x8001BE84
-	extabindex  start:0x8002A848 end:0x8002A854
-	.text       start:0x8022B278 end:0x8022B39C
 
 game/EnemyFace_exact2.cpp:
 	extab       start:0x8001BE84 end:0x8001BFB8
