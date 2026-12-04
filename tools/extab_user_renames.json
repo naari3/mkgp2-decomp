@@ -6449,7 +6449,7 @@
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__7ResCtrlFv": "dtor_80082960",
-    "__ct__9PanelItemFP13ItemPanelKartii": "clMrrItem_ctor",
+    "__ct__9clMrrItemFP12ItemUseOwneriPv": "clMrrItem_ctor",
     "Set__12clIntCounterFiis": "TweenI_Set",
     "Value__12clIntCounterFv": "TweenI_GetValue",
     "__dt__23VHolder<12clIntCounter>Fv": "dtor_801F2724",
