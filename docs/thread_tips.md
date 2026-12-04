@@ -902,6 +902,13 @@ trees take about 10 GB with `--keep`.
   (docs/reports/float_pool_bounds_check.txt, 50 on 12-03). Before joining
   pieces, run it over the range: never merge across a boundary. Runs between
   two boundaries are candidates only, a TU without literals is invisible.
+- False positives: a named const (an array like `{10.0f, 0.0f}` or a
+  float defined at file scope) is data, not a pooled literal, so a later
+  literal of the same value is not a new TU. BBox.c (0x80189C10),
+  clMnYesNoWindow (lbl_806DAB00/08 arrays) and FaceEffect (kGlowOffset at
+  0x806DB6E0) are such cases. A repeat of a value first read in an EARLIER
+  unit only means that unit's pool is shared: clMnLabel's first function
+  FlowFaderF_ctor read clMnBackTask's 0.0f and belonged to clMnBackTask.
 - The effect region 0x800B53BC..0x800CE4C4 is SEVEN TUs, not one: boundaries
   at 0x800C27D4, 0x800C4C30, 0x800C64A8, 0x800C9BE8, 0x800CABEC, 0x800CC1DC.
   0x800C64A8..0x800C9BE8 is one TU across 0x800C80C0, where the two files
