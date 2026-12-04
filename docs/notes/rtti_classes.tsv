@@ -46,7 +46,7 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x803FE0B8	teSingleton<clPlaneHitManager>		SpecialFaceMesh_vtable_803FE0B8	game/clPlaneHitManager.cpp	dtor_8007CC54	0
 0x803FE0C8	clSceneInterface		__vt__16clSceneInterface	game/extlib.cpp	__dt__16clSceneInterfaceFv	0
 0x803FE37C	clScreenEffect	teSingleton<clScreenEffect>	__vt__14clScreenEffect	game/TransitionEffect.cpp	__dt__14clScreenEffectFv	0
-0x803FE3C0	teSingleton<clScreenEffect>		TransitionEffect_vtable_803FE3C0	game/TransitionEffect.cpp	dtor_8008068C	0
+0x803FE3C0	teSingleton<clScreenEffect>		TransitionEffect_vtable_803FE3C0	game/TransitionEffect.cpp	__dt__29teSingleton<14clScreenEffect>Fv	0
 0x803FE464	clNormal3DNodeManager	clNodeManager<char *, clNormal3D *>	__vt__21clNormal3DNodeManager	game/cLNormal3DWrap.cpp	__dt__21clNormal3DNodeManagerFv	0
 0x803FE470	clNodeManager<char *, clNormal3D *>		cLNormal3DWrap_data_803FE470	game/cLNormal3DWrap.cpp	dtor_800897B8	0
 0x803FE814	nsWakeup::clCameraChecker	nsWakeup::clInterface	__vt__Q28nsWakeup15clCameraChecker	game/CardTaskManager_RenderOverlay.cpp	clCameraChecker_Ready,CameraChecker_Dtor,CameraChecker_State_WaitVBlank,CameraChecker_Draw,CardTaskDispatch_WithFrameBudget,CardTask_NamCamEndTrampoline	0
@@ -66,9 +66,9 @@ address	class	bases	symbol	data_unit	slots	offset_to_top
 0x80411DC0	teSingleton<clRankLog>		TitleTracker_data_80411DC0	game/RankLog.cpp	TitleTrackerSingleton_Dtor	0
 0x80411DD0	clHitReaction		__vt__13clHitReaction	game/WarpZone_Dtor.cpp	fn_800AA8F4,fn_800AA8F0,fn_800AA8E8,fn_800AA8E0,0,0,__dt__13clHitReactionFv	0
 0x80411E04	clShadowManager	teSingleton<clShadowManager>	__vt__15clShadowManager	game/ShadowAreaMgr.cpp	__dt__15clShadowManagerFv	0
-0x80411E10	teSingleton<clShadowManager>		ShadowAreaBase_vtable_80411E10	game/ShadowAreaMgr.cpp	dtor_800AB134	0
+0x80411E10	teSingleton<clShadowManager>		ShadowAreaBase_vtable_80411E10	game/ShadowAreaMgr.cpp	__dt__30teSingleton<15clShadowManager>Fv	0
 0x80419DB0	clLineManager	teSingleton<clLineManager>	__vt__13clLineManager	game/clLineManager.cpp	__dt__13clLineManagerFv	0
-0x80419DBC	teSingleton<clLineManager>		CourseLookupBase_vtable_80419DBC	game/clLineManager.cpp	dtor_800ABF10	0
+0x80419DBC	teSingleton<clLineManager>		CourseLookupBase_vtable_80419DBC	game/clLineManager.cpp	__dt__28teSingleton<13clLineManager>Fv	0
 0x80419DC8	clCounterInterface		__vt__18clCounterInterface	game/HitMessageOverlay.cpp	__dt__18clCounterInterfaceFv	0
 0x80419DE0	clFloatCounter	clCounterInterface	__vt__14clFloatCounter	game/HitMessageOverlay.cpp	TweenInterp_Dtor	0
 0x80419DFC	clSeqEnding	clJobRunner	__vt__11clSeqEnding	game/GameMode_TitleSelect.cpp	Update__11clSeqEndingFv,Draw__11clSeqEndingFv,__dt__11clSeqEndingFv	0
