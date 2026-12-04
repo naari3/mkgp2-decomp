@@ -301,9 +301,9 @@ rename sections). What it showed:
   assertions, not `inline_depth` (docs/thread_tips.md, "Draw utility TU,
   solved").
 - 0x8011D890 Resource_LoadTexUV + ResourceSlot + SpriteHandlePool +
-  SpriteHandle: merged 2026-12-04 into game/SpriteHandle.cpp (GC/2.6). One
-  marked fakematch is left (`auto_inline off` around ResourceSlot_Load) and
-  the float pool is not owned yet; docs/thread_tips.md, "Sprite handle TU".
+  SpriteHandle: merged 2026-12-04 into game/SpriteHandle.cpp (GC/2.6), no
+  fakematch left (ResourceSlot_Load carries two assumed compiled-out
+  assertions). The float pool is not owned yet; docs/thread_tips.md, "Sprite handle TU".
 
 Units that span a float pool boundary (`float_pool_bounds.py --check`, lane 1
 below 0x80180000, 2026-12-04). Most of the 44 hits are false positives: the
@@ -348,6 +348,25 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
   registers still differ. Kept.
 - clCSSceneCourceAdj Update: `g_adjCourseModels + g_adjCourse`, `entry +=`
   and `&g_adjCourseModels[course]` all swap r0/r4 (index and table base). Kept.
+- PowItem_TickActive: `sub->child = 0; j = 0;` in either order keeps the
+  zero in r0 (target: shares j's r26). Kept.
+- WarpAutoRun_Init without `scheduling 601`: a `zero` local, chained vel
+  stores, timer first, and the unit under GC/1.2.5, 1.3, 2.0, 2.5, 2.6, 2.7,
+  3.0a3: none keeps r0 for both integer constants. Kept.
+- bitpack_init with `self->schema[i]`: five orders of the `bits`/`i`
+  declarations and initialisations, 27-38 lines off (the li order and
+  r8/r9/r10 differ). Kept.
+- clMnYesNoWindow_Create with compiled-out assertions (`((void)0);`, the
+  0b8607ed7 rule) instead of `auto_inline off`: YesNo_Open stops inlining it
+  only from 28 of them on (1-24 still inline). Not believable source. Kept.
+- RivalRun_RivalInit (RIRival ctor) hold/cooldown/speed block, plain forms:
+  hold, cooldown, if (6 lines off: the speed load is scheduled after the
+  stores); hold, if, cooldown (10); ternary between (11); speed local first
+  (10, 13); hold and speed locals (6). Kept.
+- SpecialFaceMesh_Raycast with plain struct/field copies (`ray.delta = *to`,
+  endpoints, `delta.x -= from->x` or `to->x - from->x`): 93-95 lines off; the
+  target loads `from` a second time after storing the copy of `to`, the plain
+  forms reuse the first loads. Kept.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,

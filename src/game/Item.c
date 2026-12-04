@@ -1,6 +1,6 @@
 #include "game/types/c_region.h"
 #pragma cplusplus on
-#include "game/types/ItemBehavior.h"
+#include "game/types/clHitReaction.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemModelTables.h"
 #include "game/types/RaceContextSlot.h"
@@ -13,7 +13,7 @@ C_REGION_BEGIN
  * callees with differing prototypes); tools/extab_user_renames.json maps those
  * symbols back. The item hit delivery code (0x800dca70..0x800dd5fc, C++
  * regions) follows; it shares this unit's float pool. The C++ headers come
- * first so the C parts find ItemObject, ItemBehavior and the race slots
+ * first so the C parts find ItemObject, clHitReaction and the race slots
  * already defined. */
 /* ==== game/Item_ComputeBiasedTargetPos.c (0x800d8e20) ==== */
 #include "game/types/Vec.h"
@@ -1476,16 +1476,16 @@ C_REGION_END
 extern "C"{
 int ItemAlias_DestToSource(int, int);
 unsigned char ItemAliasTable_LookupSlotIndex(unsigned char);
-void ItemObject_DispatchVtable1C_IfBoundedItem(KartDriver *kart, int id, int arg) {
+void KartDriver_GrantItemIfBounded(KartDriver *kart, int id, unsigned char force) {
 if (kart != 0 && id != -1) {
 if (ItemAliasTable_LookupSlotIndex(ItemAlias_DestToSource(id, 0)) < 0x44) {
-kart->itemBehavior->Dispatch(id, arg);
+kart->hitReaction->GrantItem(id, force);
 }
 }
 }
-int ItemObject_DispatchVtable18_GetState(KartDriver *kart) {
+int KartDriver_CancelItem(KartDriver *kart) {
 if (kart != 0) {
-return kart->itemBehavior->GetState();
+return kart->hitReaction->CancelItem();
 }
 return -1;
 }
@@ -1661,7 +1661,7 @@ struct Accessory;
 struct DriverTail;
 struct EffectState;
 struct HSD_JObj;
-struct ItemBehavior;
+struct clHitReaction;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D;
@@ -1900,7 +1900,7 @@ struct Accessory;
 struct DriverTail;
 struct EffectState;
 struct HSD_JObj;
-struct ItemBehavior;
+struct clHitReaction;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D;
@@ -2066,7 +2066,7 @@ C_REGION_END
 #include "game/ItemModelTables.h"
 #include "game/types/CameraView.h"
 #include "game/types/DrawEffect.h"
-#include "game/types/ItemBehavior.h"
+#include "game/types/clHitReaction.h"
 #include "game/types/ItemClassRow.h"
 #include "game/types/ItemObject.h"
 #include "game/types/RaceContextSlot.h"
@@ -2170,7 +2170,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         return;
     }
     if (w->aliased == 0) {
-        hit = target->itemBehavior->onItemHit(self, -1);
+        hit = target->hitReaction->ApplyIncomingItem(self, -1);
     } else {
         alias = ItemAlias_SourceToDest(ItemAlias_HitRemapLookup(self->kind));
         if (self->kind == 0x63) {
@@ -2182,7 +2182,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
             copy.kind = w->aliasKind;
             copy.common.aliased = 1;
         }
-        hit = target->itemBehavior->onItemHit(&copy, -1);
+        hit = target->hitReaction->ApplyIncomingItem(&copy, -1);
     }
     if (hit) {
         flag = 1;
@@ -2446,7 +2446,7 @@ extern "C" void KartItem_ApplyEffectToTarget(unsigned char *item, unsigned char 
  * C++ for the virtual-call sequence (lwz r12; lwz r12, 0xC(r12)).
  * The team accessor mirrors the inline getter used by the hit path. */
 #include "game/ItemModelTables.h"
-#include "game/types/ItemBehavior.h"
+#include "game/types/clHitReaction.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -2633,7 +2633,7 @@ extern "C" int ItemCollision_Check(ItemObject *self)
                     if (team != kart->slot) {
                         ItemHit_CommonKnockdown(w->driver, kart->raceSlot);
                     }
-                    w->driver->itemBehavior->onKartHit(kart, self->kind);
+                    w->driver->hitReaction->PlayHitSE(kart, self->kind);
                     ItemCollision_LogDefeat(self, team);
                 }
             }

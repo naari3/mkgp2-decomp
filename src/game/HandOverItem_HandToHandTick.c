@@ -43,12 +43,12 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float KartCharacterParam_GetVfxBindHeightOffset(void *kart);
-extern int ItemObject_DispatchVtable18_GetState(void *kart);
+extern int KartDriver_CancelItem(void *kart);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int ch);
 extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
-extern void ItemObject_DispatchVtable1C_IfBoundedItem(void *kart, int state, int arg);
+extern void KartDriver_GrantItemIfBounded(void *kart, int item, unsigned char force);
 
 extern ItemObject g_itemObjectManager[];
 extern Vec HandOverItem_HandToHandTick_rodata_8032FF50;
@@ -203,7 +203,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 sub->u14.angle += 0.05f;
                 if (1.0f < sub->u14.angle) {
                     sub->u14.angle = 1.0f;
-                    sub->takerState = ItemObject_DispatchVtable18_GetState(sub->target);
+                    sub->takerState = KartDriver_CancelItem(sub->target);
                     ItemHit_Dispatch(self, 0, &self->position, sub->target);
                     SoundMgr_PlaySE_Positional(0xB1, self->position, 0);
                     self->subStep++;
@@ -236,7 +236,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 Vec3_Lerp(&self->position, pb, self->position, sub->u14.angle);
                 sub->u14.angle += 0.05f;
                 if (1.0f < sub->u14.angle) {
-                    ItemObject_DispatchVtable1C_IfBoundedItem(sub->driver, sub->takerState, 0);
+                    KartDriver_GrantItemIfBounded(sub->driver, sub->takerState, 0);
                     sub->u14.angle = 1.0f;
                     self->subStep++;
                     self->mode = 0;

@@ -4,9 +4,9 @@
 /*
  * How a kart answers hits: the second base of clCarObject (player karts)
  * and clEnemyThink (computer karts), stored in KartDriver +0x308
- * (itemBehavior). Item code calls slots 0, 1, 4 and 5 through that
- * pointer (ItemBehavior.h names them onItemHit, onKartHit, GetState and
- * Dispatch). The defaults and the class tables are in WarpZone_Dtor.cpp.
+ * (hitReaction). Item code calls slots 0, 1, 4 and 5 through that
+ * pointer (KartDriver_CancelItem, KartDriver_GrantItemIfBounded). The
+ * defaults and the class tables are in WarpZone_Dtor.cpp.
  * The bool-like results come back as 0 or 1; callers of slot 0 mask them
  * to a byte. C++ only.
  */

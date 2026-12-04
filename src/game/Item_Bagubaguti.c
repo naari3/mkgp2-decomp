@@ -26,7 +26,7 @@ extern int ItemAlias_HitRemapLookup(int itemId);
 extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
 extern void RaceVoice_OnItemBlocked(void *driver, void *target);
 extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void ItemObject_DispatchVtable18_GetState(ItemObject *obj);
+extern void KartDriver_CancelItem(ItemObject *obj);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
@@ -114,7 +114,7 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
         }
         if (collision == 1) {
-            ItemObject_DispatchVtable18_GetState(ItemTracker_GetTargetKart(self));
+            KartDriver_CancelItem(ItemTracker_GetTargetKart(self));
             ItemHit_Dispatch(self, 0, 0, 0);
         }
         ItemTracker_SetTrackPhase(self, 0);
