@@ -266,10 +266,10 @@ extern int g_coinsCollectedBySlot[];
 extern float g_randTable64[64];
 extern float g_randTable48[48];
 
-extern CoinKart *GetKartSlotKartVariant(int slot);
-extern float *KartDriver_GetKartRootMtx(CoinKart *kart);
-extern Vec *KartMovement_GetVelocityPtr(CoinKart *kart);
-extern float KartMovement_GetVelocityMagnitude(CoinKart *kart);
+extern KartDriver *GetKartSlotKartVariant(int slot);
+extern float *KartDriver_GetKartRootMtx(KartDriver *kart);
+extern Vec *KartMovement_GetVelocityPtr(KartDriver *kart);
+extern float KartMovement_GetVelocityMagnitude(KartDriver *kart);
 extern float LUT_Sin12Bit(float deg);
 extern float LUT_CosineDeg(float deg);
 extern void VoiceSystem_CountCoinStreak(void);
@@ -291,9 +291,9 @@ extern float PSVECSquareMag(Vec *v);
 
 /* The getter keeps the flags pointer a late temp, so the sparkle pointer in
  * case 3 reuses its saved register. */
-static inline CoinFlags *CoinKart_GetFlags(CoinKart *kart)
+static inline ItemEffectBus *CoinKart_GetFlags(KartDriver *kart)
 {
-    return kart->flags;
+    return kart->itemBus;
 }
 
 void CoinSystem_UpdateAll(void)
@@ -303,14 +303,14 @@ void CoinSystem_UpdateAll(void)
     float range;
     Vec d7;
     Vec dir;
-    CoinFlags *flags;
+    ItemEffectBus *flags;
     Vec eye;
     Vec at;
     int i;
     Coin *c;
     Vec d10;
     float k;
-    CoinKart *kart;
+    KartDriver *kart;
     /* a and b are reused across the loops and switch cases (range, phase,
      * homing target x/y); the saved FPRs only match with this sharing. */
     float a;
@@ -339,12 +339,12 @@ void CoinSystem_UpdateAll(void)
             d0.z = KartDriver_GetKartRootMtx(kart)[11] - p->cur.z;
             a = 576.0f;
             flags = CoinKart_GetFlags(kart);
-            if (flags->bits & COIN_HOMING_BIT) {
+            if (flags->mask & COIN_HOMING_BIT) {
                 a = 57600.0f;
             }
             if (PSVECSquareMag(&d0) < a) {
                 p->state = 3;
-                if (flags->bits & COIN_HOMING_BIT) {
+                if (flags->mask & COIN_HOMING_BIT) {
                     p->state = 7;
                 }
                 p->owner = kart;
@@ -405,7 +405,7 @@ void CoinSystem_UpdateAll(void)
             if (0.0f == c->timer) {
                 if (c->mode == 2) {
                     g_coinsCollectedBySlot[c->owner->slot]++;
-                    if (c->owner->human == 1 && !g_raceEnded) {
+                    if (c->owner->localPlayer == 1 && !g_raceEnded) {
                         RoundResult_GetInstance()->coins++;
                     }
                 }
@@ -416,7 +416,7 @@ void CoinSystem_UpdateAll(void)
                     lbl_806D1548[0] = 0;
                     c->mode = 2;
                 }
-                if (c->owner->human == 1) {
+                if (c->owner->localPlayer == 1) {
                     if (c->mode == 2) {
                         if (SoundMgr_IsActive(0x71) == 1) {
                             SoundMgr_Stop(0x71);
@@ -636,7 +636,7 @@ extern "C" void CoinSystem_TimedUpdate(void)
  * already released ones. Stores the number of coins the owner still holds in
  * owner+0x2CC and returns the number removed. */
 
-int CoinSystem_RemoveCoins(CoinKart *owner, int n)
+int CoinSystem_RemoveCoins(KartDriver *owner, int n)
 {
     int removed;
     int held;

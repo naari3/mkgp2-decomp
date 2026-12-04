@@ -10,25 +10,13 @@ typedef struct CoinSpark {
     Vec offset;  /* 0x4: from the coin's current position */
 } CoinSpark;
 
-typedef struct CoinFlags {
-    unsigned char pad00[0x10];
-    unsigned long long bits; /* 0x10 */
-} CoinFlags;
-
-typedef struct CoinKart {
-    unsigned char pad000[0x1F4];
-    int slot;              /* 0x1F4 */
-    unsigned char pad1F8[0x2CC - 0x1F8];
-    int coins;             /* 0x2CC */
-    unsigned char human;   /* 0x2D0 */
-    unsigned char pad2D1[0x304 - 0x2D1];
-    CoinFlags *flags;      /* 0x304 */
-} CoinKart;
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
 
 typedef struct Coin {
     int mode;              /* 0x00 */
     Vec pos;               /* 0x04 */
-    CoinKart *owner;       /* 0x10 */
+    KartDriver *owner;       /* 0x10 */
     int count;             /* 0x14 */
     int state;             /* 0x18 */
     float timer;           /* 0x1C */
