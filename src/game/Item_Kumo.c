@@ -1,5 +1,6 @@
 #include "game/types/ItemObject.h"
 #include "game/types/CloudItemWork.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/CameraView.h"
@@ -7,7 +8,7 @@
 extern void JointByName_GetWorldPosition(void *, void *slot, const char *name);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Effect_ExplosionPiece_Update(void);
-extern unsigned char * DrawEffect_SpawnDirect(void *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern void Vec3_Copy(void *dst, void *src);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateX(void *dst, void *src, float a);
@@ -19,13 +20,13 @@ extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 static inline void SoundMgr_PlaySE_Positional_ByValue(int id, Vec pos, int a) { SoundMgr_PlaySE_Positional(id, &pos, a); }
 extern char lbl_80331698[];
 
-void Item_Kumo_Burst(ItemObject *self, unsigned char *ctx)
+void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 {
     Vec pos;
     Vec vel;
     Vec spos;
     int i;
-    unsigned char *e;
+    DrawEffect *e;
     char *names = lbl_80331698;
 
     switch (self->kind) {
@@ -53,16 +54,16 @@ void Item_Kumo_Burst(ItemObject *self, unsigned char *ctx)
     for (i = 0; i < 4; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e) {
-            Vec3_Copy(e + 0x8C, &pos);
-            GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, Rand_RangeFloat(0.699999988079071f, 1.2999999523162842f));
-            Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453288659453392f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453288659453392f * Rand_RangeFloat(-180.0f, 180.0f));
-            e[0x190] = 1;
-            e[0x191] = 2;
-            e[0x192] = 0;
-            *(void **)(e + 0x11C) = *(void **)(ctx + 0x9C);
-            Vec3_Copy(e + 0x120, &vel);
-            e[0x193] = 1;
+            Vec3_Copy(&e->pos, &pos);
+            GetSpawnPosition(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.699999988079071f, 1.2999999523162842f));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453288659453392f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateY(&e->vel, &e->vel, 0.017453288659453392f * Rand_RangeFloat(-180.0f, 180.0f));
+            e->flags[0] = 1;
+            e->flags[1] = 2;
+            e->flags[2] = 0;
+            e->driver = sub->target;
+            Vec3_Copy(&e->offset, &vel);
+            e->flags[3] = 1;
         }
     }
     spos = self->position;
@@ -122,7 +123,6 @@ extern void Effect_Res7Eor62_Variant_Init(unsigned char *effect);
 
 extern CameraView lbl_805DF3D0;
 
-#define I(p, o) (*(int *)((p) + (o)))
 
 static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits)
 {
@@ -194,14 +194,14 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             case 0x72:
                 sub->fx = DrawEffect_SpawnDirect(Effect_Res7Eor62_Variant_Init);
                 if (sub->fx != 0) {
-                    sub->fx[0x190] = 1;
-                    I(sub->fx, 0x10) = 1;
+                    sub->fx->flags[0] = 1;
+                    sub->fx->variant = 1;
                 }
                 break;
             case 0x73:
                 sub->fx = DrawEffect_SpawnDirect(Effect_Res7Eor62_Variant_Init);
                 if (sub->fx != 0) {
-                    sub->fx[0x190] = 1;
+                    sub->fx->flags[0] = 1;
                 }
                 sub->seLoop = 1;
                 break;
@@ -215,14 +215,14 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
                 ItemEffectBus_OrMask(sub->target->itemBus, 0x4000000000000000ULL);
             }
             if (sub->fx != 0) {
-                sub->fx[0x191] = 1;
+                sub->fx->flags[1] = 1;
             }
             SoundMgr_PlaySE_Positional_ByValue(0x93, self->position, 0);
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {
             if ((self->kind == 0x73 || self->kind == 0x72) && sub->fx != 0) {
-                sub->fx[0x190] = 0;
+                sub->fx->flags[0] = 0;
             }
             if (self->kind == 0x71) {
                 if (sub->seCh >= 0) {
@@ -262,7 +262,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 
     if (1.0f == sub->u14.grow && (bus = sub->target->itemBus) != 0) {
         if (ItemBus_Has(bus, 0x10000ULL)) {
-            Item_Kumo_Burst(self, (void *)sub);
+            Item_Kumo_Burst(self, sub);
             DrawEffect_Free(sub->fx);
             sub->fx = 0;
             if (self->kind == 0x71) {
@@ -702,7 +702,7 @@ void Item_Tick_Kumo(ItemObject *self)
             Item_Kumo_FollowKart(self, sub);
             break;
         case 1:
-            Item_Kumo_Burst(self, (void *)sub);
+            Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -727,7 +727,7 @@ void Item_Tick_Kumo(ItemObject *self)
             }
             break;
         case 4:
-            Item_Kumo_Burst(self, (void *)sub);
+            Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -753,7 +753,7 @@ void Item_Tick_Kumo(ItemObject *self)
             }
             break;
         case 7:
-            Item_Kumo_Burst(self, (void *)sub);
+            Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;

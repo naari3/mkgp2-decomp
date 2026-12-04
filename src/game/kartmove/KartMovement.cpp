@@ -1587,12 +1587,12 @@ static inline void MatrixIdentity(Matrix44 *a) {
 
 static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {
     float tmp[16];
-    char *out;
+    float *out;
     int k, i;
     if (dst == a || dst == b) {
-        out = (char *)&tmp;
+        out = tmp;
     } else {
-        out = (char *)dst;
+        out = dst->m[0];
     }
     for (k = 0, i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
@@ -1600,13 +1600,13 @@ static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix
             AccumulateProduct(sum, b->m[1][j], a->m[i][1]);
             AccumulateProduct(sum, b->m[2][j], a->m[i][2]);
             AccumulateProduct(sum, b->m[3][j], a->m[i][3]);
-            *(float *)(out + (k + j) * sizeof(float)) = sum;
+            out[k + j] = sum;
         }
         k += 4;
     }
     if (dst == a || dst == b) {
         for (int i = 0; i < 16; ++i) {
-            *(float *)((char *)dst + i * sizeof(float)) = tmp[i];
+            dst->m[0][i] = tmp[i];
         }
     }
 }

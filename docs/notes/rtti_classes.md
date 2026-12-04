@@ -2570,7 +2570,8 @@ banned-word tables (.data 0x8040E450) sit between SetCourseParams' table and
 the class tables.
 
 - **Deferred** (base list, clGame vtable, weak teSingleton vtable after all
-  .data). Flags `-Cpp_exceptions on -RTTI on -rostr -inline deferred,noauto`.
+  .data). Flags `-Cpp_exceptions on -RTTI on -rostr -inline deferred` (12-04: was
+  `deferred,noauto`; the unit builds identically with auto inlining).
   The file stays a .c with C++ regions (`C_REGION`, `#pragma cplusplus`);
   only the class code is C++. The functions were moved into reverse address
   order part by part; the data definitions were moved to the top, in
@@ -2583,8 +2584,8 @@ the class tables.
   (leaf functions get none). `#pragma use_lmw_stmw` still works per function.
 - The weak `teSingleton<clGame>` destructor follows
   RaceContext_EnsureSingleton in the target, not the constructor; an explicit
-  specialization defined there (with `auto_inline on`) gives the place, as
-  in clRankLog. Its extab entry comes before EnsureSingleton's
+  specialization defined there gives the place, as in clRankLog (the
+  `auto_inline on` around it went with `noauto`, 12-04). Its extab entry comes before EnsureSingleton's
   (`tools/extab_order.json`).
 - `~clGame` deletes the clRankLog singleton through its virtual destructor;
   the hand-written extab of the old RaceContext_Dtor part is gone.

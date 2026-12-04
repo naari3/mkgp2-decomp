@@ -1313,3 +1313,40 @@ Not done, with what is known:
   the unit the `.ctors` and `.sbss` ranges, rename `__sinit_<old>_cpp` in
   symbols.txt). Left: PathFollowerCooldown.cpp (lane 3) and the clMnCard
   ones (lane 2; CardCreditFlow needs `-sym on`, see docs/open_work.md).
+
+### Batch joins (2026-12-04)
+
+Candidates: units adjacent in .text with the same name stem and the same
+flags (list made from splits.txt and configure.py). Each group went through
+`tools/join_units.py`, then a compile and a per-function comparison with
+the dol; a group stays only when the file compiles as it is and every
+function is equal. A callee that is now visible to its caller and was not
+expanded in the target shows up as a difference, which is the evidence
+against that join. The full build still decides: ZoneList.c +
+ZoneList_Attract.cpp passed the function comparison and the dol differed
+(text, extab, .rodata, .data of the unit), so it was taken out again, cause
+not looked at yet.
+
+Joined: NamCam.c (3 units), CoinEvent.cpp (2), PcbIdToIp.c (2), TaRecord.c
+(2), SoundMgr_SE.c (2), CSParts_PlayTrack.c (2), misc3d/Backup_Region.c
+(2), misc3d/RainScreen.c (3), PlayerProgress_MarkCourse.c (2),
+SpritePairOwner.cpp (2), TaskBuckets.cpp (2). Files named after one
+function were renamed to the stem.
+
+Not joined, only because two blocks declare the same thing differently
+(fix the declarations, then join): QuadFrame_FromPackedCorners +
+FromCornerPtrs, MemoryManager_Alloc + TimedFree + New,
+Backup_LoadFromMemoryOrInit + PublishShadowCopy + GetMinutesSinceBoot,
+PlayStats_Accumulate + Counters + Session, ZoneVisibilityUpdate +
+ZoneVisibility, PcbLink_Destroy + GetInstance, CupRoundTable_Destroy +
+GetInstance, SpriteAnimParamBlock + SpriteAnimHandle*. Units built with
+`-inline deferred` need the blocks in reverse order, which join_units.py
+does not do (ChallengeDemoTornado + Ura, the DrawEffect*Fx units).
+
+After a failed build with renamed or removed units,
+build/GNLJ82/config.json is stale: configure.py stops with "Missing
+configuration for ..." and trial compiles report "no compile command".
+Put the tree back to main and run `bash tools/helpers/b.sh` once.
+
+Lanes for joins since 12-04: thread B below .text 0x801D0000, lane 2 at
+0x801D0000 and above plus card / Flow / menu / HUD / text units.
