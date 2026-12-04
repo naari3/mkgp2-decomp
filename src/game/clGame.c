@@ -4782,7 +4782,7 @@ unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
 #include "game/types/PlayerData.h"
 PlayerData g_playerData;
 unsigned char g_playerDataBackup[0x1DC];
-unsigned char RaceSlot_ResetAll_bss_805D2938[0x10];    /* per-slot counters (written 8 wide) */
+unsigned char g_raceSlotCounters[0x10];    /* per-slot counters (written 8 wide) */
 RankSlot g_rankSlots[8];
 }
 C_REGION_BEGIN
@@ -5096,7 +5096,7 @@ void PlayerData_ApplyItemUnlockById(int id)
 C_REGION_END
 #pragma cplusplus on
 #define g_raceKartSlots ((RaceKartSlot *)g_raceKartSlots)
-#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
+#define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
  *
@@ -5130,12 +5130,12 @@ static inline void ResetCourseKarts(int cup, int longRound, int variant, int rev
         g_raceKartSlots[i].items[2] = 0x26;
         g_raceKartSlots[i].kartVariant = 0;
 #ifdef __MWERKS__
-        RaceSlot_ResetAll_bss_805D2938[i] = 0;
+        g_raceSlotCounters[i] = 0;
 #else
         /* This eight-word clear crosses from the four counters into the
          * first four words of the adjacent rank table in the game image. */
         unsigned char *counter = i < 4
-            ? (unsigned char *)RaceSlot_ResetAll_bss_805D2938 + 4 * i
+            ? (unsigned char *)g_raceSlotCounters + 4 * i
             : (unsigned char *)g_rankSlots + 4 * (i - 4);
         for (int byte = 0; byte < 4; ++byte) {
             counter[byte] = 0;
@@ -5240,12 +5240,12 @@ static inline void SetDefaultCourseParameters(void)
 #pragma pop
 
 #undef g_raceKartSlots
-#undef RaceSlot_ResetAll_bss_805D2938
+#undef g_raceSlotCounters
 #pragma cplusplus off
 C_REGION_BEGIN
 
 /* ==== RaceData_8009BEF4.c ==== */
-#define RaceSlot_ResetAll_bss_805D2938 ((int *)RaceSlot_ResetAll_bss_805D2938)
+#define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 extern char lbl_806D46CC[];
 extern char lbl_806D46D4[];
@@ -5555,7 +5555,7 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].items[1] = 0x25;
         g_raceKartSlots[i].items[2] = 0x26;
         g_raceKartSlots[i].kartVariant = 0;
-        RaceSlot_ResetAll_bss_805D2938[i] = 0;
+        g_raceSlotCounters[i] = 0;
     }
 }
 
@@ -5963,7 +5963,7 @@ void *GetDisplayContext(int i)
     return g_displayContextBanks + (i << 15);
 }
 
-#undef RaceSlot_ResetAll_bss_805D2938
+#undef g_raceSlotCounters
 
 /* ==== VSMode_SeedRandomItemSequence.c ==== */
 /* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart

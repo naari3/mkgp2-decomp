@@ -90,7 +90,7 @@ float RenderObj_UseItem_data_806CF0C8[2] = {
 /* decl: int / unsigned int */
 unsigned int g_cardCmdSubStep = 0x5;
 /* decl: unsigned char / unsigned int */
-unsigned char lbl_806CF0D4 = 0x1;
+unsigned char g_receiptSkipHeader = 0x1;
 /* decl: int / unsigned int */
 unsigned int g_cardRwSubState = 0x1;
 int g_registerReceiptStep = -1;

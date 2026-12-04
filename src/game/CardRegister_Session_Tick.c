@@ -2,7 +2,7 @@
 #include "game/types/PlayerData.h"
 
 extern unsigned char card_rw_state_machine_short(void);
-extern unsigned char lbl_806CF0D4;
+extern unsigned char g_receiptSkipHeader;
 extern unsigned char g_cardRegisterWaitRw;
 
 /* 0x80092460: print the registration receipt after a card session.
@@ -26,7 +26,7 @@ void CardRegister_Session_Tick(void)
         int saved = g_cardUnpackStatus;
         int flag;
 
-        flag = lbl_806CF0D4 != 1;
+        flag = g_receiptSkipHeader != 1;
         Receipt_StartFlow(0, flag, 0);
         g_cardUnpackStatus = saved;
         g_cardRegisterWaitRw = 0;

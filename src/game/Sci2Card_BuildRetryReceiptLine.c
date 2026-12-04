@@ -762,7 +762,7 @@ extern int g_cardCmdSubStep;
 extern int g_cardRwSubState;
 extern int g_cardCmdStep;
 extern unsigned char g_cardEjected;
-extern unsigned char lbl_806CF0D4;
+extern unsigned char g_receiptSkipHeader;
 extern unsigned char g_cardTrackBuf[];
 unsigned char Sci2Card_WriteTrackData_PollState(void)
 {
@@ -835,7 +835,7 @@ g_cardPrintErrorCode = 1;
 } else {
 g_cardEjected = 0;
 g_cardCmdResult = card_eject(Sci2Card_Singleton_Get());
-lbl_806CF0D4 = 0;
+g_receiptSkipHeader = 0;
 }
 g_cardRwSubState = 1;
 g_cardCmdStep++;
@@ -1030,7 +1030,7 @@ unsigned char card_rw_state_machine_short(void)
         g_cardCmdStep++;
         /* fall through */
     case 2:
-        CardSM_ReceiptStart(g_receiptErrorSource, lbl_806CF0D4 != 1, 0);
+        CardSM_ReceiptStart(g_receiptErrorSource, g_receiptSkipHeader != 1, 0);
         g_cardCmdStep++;
         /* fall through */
     case 3:
@@ -1085,7 +1085,7 @@ unsigned char card_rw_state_machine(void)
         g_cardCmdStep++;
         /* fall through */
     case 2:
-        CardSM_ReceiptStart(g_receiptErrorSource, lbl_806CF0D4 != 1, 0);
+        CardSM_ReceiptStart(g_receiptErrorSource, g_receiptSkipHeader != 1, 0);
         g_cardCmdStep++;
         /* fall through */
     case 3:
@@ -1116,7 +1116,7 @@ unsigned char card_rw_state_machine(void)
         } else {
             g_cardEjected = 0;
             g_cardCmdResult = card_eject(Sci2Card_Singleton_Get());
-            lbl_806CF0D4 = 0;
+            g_receiptSkipHeader = 0;
         }
         g_cardRwSubState = 1;
         g_cardCmdStep++;
@@ -1642,7 +1642,7 @@ g_cardPrintErrorCode = 104;
 } else if (Sci2Card_IsStatus1OneTwoThree(card) == 1) {
 g_cardInReader = 1;
 g_cleaningForceReset = 0;
-lbl_806CF0D4 = 0;
+g_receiptSkipHeader = 0;
 g_cardCmdBusy = 0;
 g_cardPrintErrorCode = 1;
 g_cardReceiptRetry = 0;
@@ -1707,7 +1707,7 @@ return 1;
 }
 g_cardEjected = 0;
 g_cardCmdResult = card_eject_p12((int *)Sci2Card_Singleton_Get());
-lbl_806CF0D4 = 0;
+g_receiptSkipHeader = 0;
 return 1;
 }
 unsigned char card_eject_state_machine(void)
@@ -1782,7 +1782,7 @@ return 1;
 }
 g_cardEjected = 0;
 g_cardCmdResult = card_eject_p12((int *)Sci2Card_Singleton_Get());
-lbl_806CF0D4 = 0;
+g_receiptSkipHeader = 0;
 return 1;
 }
 
