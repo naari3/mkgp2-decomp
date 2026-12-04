@@ -38,7 +38,7 @@ float TaMode_FrameUpdate_data_806CF19C = 1e+04f;
 const char *GameModeBase_RTTI_806CF1A0[2] = {
     (const char *)&lbl_80321FB0, 0
 };
-void *TaMode_RTTI_806CF1A8[2] = {
+void *__RTTI__16clGameTimeAttack[2] = {
     (void *)&lbl_80321F9C,
     (void *)&sdata_806CEFE0_data_8040F0A4
 };
