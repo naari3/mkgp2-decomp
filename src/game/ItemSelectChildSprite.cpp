@@ -182,8 +182,8 @@ extern "C" void ItemSelectChildSprite_Draw(ItemSelectChildSprite *self) {
     SpriteHandle_DrawSingleLayer(3);
 }
 
-static inline unsigned char HasOverlayFlag(ChoiceStatus *status) {
-    if ((status->bits & 0x40000000ULL) == 0) return 0;
+static inline unsigned char HasOverlayFlag(ItemEffectBus *status) {
+    if ((status->mask & 0x40000000ULL) == 0) return 0;
     return 1;
 }
 extern "C" void ItemSelectChildSprite_Update(ItemSelectChildSprite *self, int active) {
@@ -272,7 +272,7 @@ extern "C" void ItemSelectChildSprite_Update(ItemSelectChildSprite *self, int ac
     unsigned char enabled = 0;
     void *car = GetPlayerCarObject();
     if (car) {
-        ChoiceStatus *status = CarObject_GetRenderObj(car)->status;
+        ItemEffectBus *status = CarObject_GetRenderObj(car)->itemBus;
         if (status && HasOverlayFlag(status) == 1) enabled = 1;
     }
     overlay = self->overlay;

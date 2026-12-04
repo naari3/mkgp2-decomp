@@ -2,53 +2,21 @@
 #define GAME_KARTCHOICEOWNERPRIVATE_H
 #include "game/FlowScene.h"
 
-/* Private, target-observed views for 0x8023B318..0x8023C394 only. */
-struct ChoiceStatus { char pad00[0x10]; unsigned long long bits; };
-struct ChoiceRender {
-    char pad000[0x1f4];
-    int variant, character;
-    char pad1fc[0x40];
-    int unavailable;
-    char pad240[0xc4];
-    ChoiceStatus *status;
-};
-struct ChoiceOther : VObject {
-    int field04, pad_08;
-    float x, y, scale;
-    char pad18[0x48];
-    ChoiceOther(ChoiceRender *, int);
-    virtual ~ChoiceOther();
-};
+/* clFaceRank and the helpers of the face-rank display (types/clFRnkDisp.h). */
+#include "game/types/clFaceEffect.h"
+struct clFRnkDisp;
 /* clFaceRank has no base class; the first virtual declaration fixes its vptr. */
 class clFaceRank {
 public:
     virtual ~clFaceRank();
     unsigned char hidden;
-    ChoiceRender *render;
+    KartDriver *render;
     int layer;
     int sprites[4];
     float x, y;
     int variant, resource, value, texture, alias;
     float scale;
-    clFaceRank(ChoiceRender *, int);
-};
-struct ChoiceRoot {
-    virtual void _key();
-    int countdown;
-    ChoiceRoot() : countdown(-1) {}
-    ~ChoiceRoot() {}
-};
-struct KartChoiceOwner : ChoiceRoot {
-    int layer, phase, choice;
-    clFaceRank *child;
-    ChoiceOther *other;
-    VHolder<clFloatCounter> fade, scale;
-    ChoiceRender *render;
-    int state, selected;
-    float x, y, vx, vy;
-    KartChoiceOwner(int);
-    ~KartChoiceOwner();
-    virtual void _key2();
+    clFaceRank(KartDriver *, int);
 };
 extern "C" {
 extern const float lbl_806D6DE4, lbl_806D6DE8;
@@ -64,25 +32,17 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_SetPos(int, float, float);
 void SpriteHandle_SetScale(int, float, float);
-void Dummy__12clFaceEffectFv(ChoiceOther *, int);
-void Update__12clFaceEffectFUc(ChoiceOther *, int);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 unsigned char Sci2Card_IsCardInReader();
 void *GetPlayerCarObject();
-ChoiceRender *CarObject_GetRenderObj(void *);
+KartDriver *CarObject_GetRenderObj(void *);
 unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
 unsigned char FaceEffect_IsEmblemId__Fi(int);
 int FaceEffect_GetEmblemRes(int);
 int FaceEffect_GetNameRes(int, int, int);
-int KartSlot_GetHitFaceVariant(ChoiceRender *);
-void Hide__12clFaceEffectFv(ChoiceOther *);
-void SetMode__12clFaceEffectFi(ChoiceOther *, int);
-void Force__12clFaceEffectFi(ChoiceOther *, int);
-void Request__12clFaceEffectFi(ChoiceOther *, int);
-unsigned char IsIdle__12clFaceEffectFv(ChoiceOther *);
-void FadeOut__12clFaceEffectFv(ChoiceOther *);
-void KartChoiceOwner_UpdateChoice(KartChoiceOwner *);
+int KartSlot_GetHitFaceVariant(KartDriver *);
+void KartChoiceOwner_UpdateChoice(clFRnkDisp *);
 void ChoiceChild_Draw(clFaceRank *);
 }
 #endif
