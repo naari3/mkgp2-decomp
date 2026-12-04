@@ -311,8 +311,12 @@ rename sections). What it showed:
   under a macro, GXVert inlines spelled out) compiles, but PreloadResource
   then inlines ResourceSlot_Load (now defined in the unit) at its first
   level, while the target calls it out of line at all four. Left as four
-  units; next try: what keeps ResourceSlot_Load out of line (it is large
-  once the TEX helpers are inside it).
+  units. Second try (12-04): `#pragma auto_inline off` around
+  ResourceSlot_Load alone (a fakematch) makes every function the right size,
+  but the link then differs in extab at 0x8000BBAC (SpriteHandle_CreateEx's
+  entry): under -sym on the joined unit emits CreateEx's extab in a section
+  of its own and the weak ~ScopedTimer / ~AccumTimer copies add entries, so
+  the entry order is not the target's. The attempt file has the pragma.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
