@@ -10,7 +10,7 @@ C_REGION_BEGIN
  *
  * clCSAnim_dtor is the clCSAnim destructor: deleting `next` inlines the dtor
  * recursively up to the inline depth limit, and only the innermost level
- * calls the ResCtrl member dtor out of line (weak copy dtor_80082960).
+ * calls the ResCtrl member dtor out of line (weak copy __dt__7ResCtrlFv).
  *
  * clCSAnim_update (clCSAnim::update) is C++ with exceptions on.
  */

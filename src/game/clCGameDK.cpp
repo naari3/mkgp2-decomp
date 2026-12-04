@@ -148,7 +148,7 @@ void __dt__7clCGameFv(void *self, int del);
 void SpriteHandle_ResetAll(void);
 void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
-void dtor_80082960(void);
+void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
 extern void Alloc();
 extern void CarObject_Init();
@@ -781,7 +781,7 @@ clCGameDK::~clCGameDK()
         void *icons = this->icons;
         if (icons != 0) {
             SpriteHandle_ResetAll();
-            __destroy_arr(icons, (void *)dtor_80082960, 0x58, 8);
+            __destroy_arr(icons, (void *)__dt__7ResCtrlFv, 0x58, 8);
             MemoryManager_TimedFree(icons);
         }
         HudManager_dtor(hud, 1);

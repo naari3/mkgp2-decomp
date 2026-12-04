@@ -43,7 +43,7 @@ extern unsigned int dtor_800869D0[];
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 void clCSModel_SetAlpha(void *model, float a);
-extern unsigned int dtor_80082960[];
+extern unsigned int __dt__7ResCtrlFv[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 void ReleaseResource(int id);
 int isJapanese(void);

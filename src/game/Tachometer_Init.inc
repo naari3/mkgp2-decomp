@@ -1,7 +1,7 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* Tachometer_Init @ 0x800AB77C (size 0x1DC): C++ island. The three ResCtrl
- * locals have an empty inline dtor (dtor_80082960), which gives the extab
+ * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
  * its destroy-local actions. */
 
 extern void PreloadResource(int id);

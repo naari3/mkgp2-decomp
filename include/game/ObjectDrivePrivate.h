@@ -17,7 +17,11 @@ void HSD_JObjCheckDepend(HSD_JObj *);
 extern const float lbl_806D2340;
 extern const float lbl_806D2360;
 }
+/* A unit that already included ScopedTimer.h (game/Object.c, which holds the
+ * pool) keeps the literal. */
+#ifndef SCOPEDTIMER_DIVISOR
 #define SCOPEDTIMER_DIVISOR lbl_806D2360
+#endif
 #include "game/types/ScopedTimer.h"
 static inline void *First(void **list) { if (list == 0) return 0; return list[0]; }
 static inline void Attach(clNormal3D *self, AnimRow *row) {
@@ -54,7 +58,7 @@ static inline void Animate(HSD_JObj **table, int count) {
     }
 }
 extern "C" {
-int clNormal3D_CountJObjs(clNormal3D *, HSD_JObj *, int);
+int clNormal3D_CountJObjs(void *, HSD_JObj *, int);
 void *AllocArray(unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
