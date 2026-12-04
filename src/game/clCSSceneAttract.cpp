@@ -1208,11 +1208,7 @@ public:
 #include "game/types/Sprite.h"
 
 
-struct NamCamTexture {
-    NamCamTexture() { NamCamTexture_ctor(this); }
-    ~NamCamTexture() {}
-    char pad[0x4C];
-};
+#include "game/types/NamCamTexture.h"
 
 class clCSPartsNintendo : public clCSSceneAttract::clTaskInterface {
 public:
