@@ -3656,7 +3656,7 @@
     "__RTTI__8clCamera": "data_8048FE08_data_806CF878",
     "__RTTI__18clItemBoxResponder": "data_8048FE08_data_806CF880"
   },
-  "src/game/LList_Insert.cpp": {
+  "src/game/SceneLists.cpp": {
     "__ct__4LBufFRC4LBuf": "LBuf_ctor",
     "__dt__6LGuardFv": "dtor_80157EC0"
   },

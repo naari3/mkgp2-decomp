@@ -2842,14 +2842,9 @@ game/clCSSceneAttract.cpp:
 	.sdata      start:0x806CF828 end:0x806CF8B8
 
 game/SceneLists.cpp:
-	extab       start:0x8000F0DC end:0x8000F114
-	extabindex  start:0x800258B0 end:0x80025904
-	.text       start:0x80157940 end:0x80157DE0
-
-game/LList_Insert.cpp:
-	extab       start:0x8000F114 end:0x8000F150
-	extabindex  start:0x80025904 end:0x80025910
-	.text       start:0x80157DE0 end:0x80157EA8
+	extab       start:0x8000F0DC end:0x8000F150
+	extabindex  start:0x800258B0 end:0x80025910
+	.text       start:0x80157940 end:0x80157EA8
 
 game/clCSSceneCardBrowse.cpp:
 	extab       start:0x8000F150 end:0x8000F26C
@@ -2953,15 +2948,10 @@ game/clCSSceneTest.cpp:
 game/autodata/rodata_8036A390.c:
 	.rodata     start:0x8036A390 end:0x8036BF90
 
-game/MnPromptPair_Prompts.cpp:
-	extab       start:0x8000FF60 end:0x8000FF88
-	extabindex  start:0x80025E38 end:0x80025E74
-	.text       start:0x80167310 end:0x801674AC
-
 game/MnPromptPair.cpp:
-	extab       start:0x8000FF88 end:0x8000FFA0
-	extabindex  start:0x80025E74 end:0x80025E98
-	.text       start:0x801674AC end:0x80167744
+	extab       start:0x8000FF60 end:0x8000FFA0
+	extabindex  start:0x80025E38 end:0x80025E98
+	.text       start:0x80167310 end:0x80167744
 
 game/misc3d/Draw2D.cpp:
 	extab       start:0x8000FFA0 end:0x800101C0
