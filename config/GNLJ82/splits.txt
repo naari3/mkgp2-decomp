@@ -2460,25 +2460,10 @@ game/ItemObject_ChainShellPair.c:
 	.text       start:0x800E5380 end:0x800E69E8
 	.data       start:0x80421160 end:0x80421188
 
-game/GabyouItemHit.cpp:
-	extab       start:0x8000B584 end:0x8000B58C
-	extabindex  start:0x80023D5C end:0x80023D68
-	.text       start:0x800E69E8 end:0x800E6C48
-
-game/GabyouItemImpact.cpp:
-	extab       start:0x8000B58C end:0x8000B594
-	extabindex  start:0x80023D68 end:0x80023D74
-	.text       start:0x800E6C48 end:0x800E6F78
-
 game/GabyouItemHeld.cpp:
-	extab       start:0x8000B594 end:0x8000B59C
-	extabindex  start:0x80023D74 end:0x80023D80
-	.text       start:0x800E6F78 end:0x800E7EC4
-
-game/GabyouItemDispatch.cpp:
-	extab       start:0x8000B59C end:0x8000B5A4
-	extabindex  start:0x80023D80 end:0x80023D8C
-	.text       start:0x800E7EC4 end:0x800E8818
+	extab       start:0x8000B584 end:0x8000B5A4
+	extabindex  start:0x80023D5C end:0x80023D8C
+	.text       start:0x800E69E8 end:0x800E8818
 	.rodata     start:0x8032EAB0 end:0x8032EEAC
 	.data       start:0x80421188 end:0x804211B0
 
