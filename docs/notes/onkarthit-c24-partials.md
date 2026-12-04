@@ -50,7 +50,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
     }
     stats = SINGLETON_INSTANCE(g_rankLog);
     if (stats != 0) {
-        TitleStats_SetEventFlag_806d1420(stats, self->raceScore10);
+        TitleStats_OnItemBoxHit(stats, self->raceScore10);
     }
     if (KartMovement_GetCurrentItemId(self->ownerDriver) >= 0) {
         return 1;

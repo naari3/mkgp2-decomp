@@ -12,9 +12,6 @@ int ItemUseStats_GetCountCat5_6_8(ItemUseStats *);
 int ItemUseStats_GetCountCat7_9(ItemUseStats *);
 int ItemUseStats_GetCountBanana(ItemUseStats *);
 int ItemUseStats_GetCountShell(ItemUseStats *);
-extern const float lbl_806DBE64, lbl_806DBE90, lbl_806DBEC4;
-extern const float lbl_806DBEC0;
-extern const float lbl_806DBEC8, lbl_806DBECC, lbl_806DBED0, lbl_806DBED4;
 }
 struct clMrrItemEffect;
 struct clMrrItem {

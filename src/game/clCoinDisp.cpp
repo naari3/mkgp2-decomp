@@ -2,10 +2,6 @@
 #include "game/FadeLogo.h"
 
 extern "C" {
-extern const float lbl_806DAE88;
-extern const float lbl_806DAE8C;
-extern const float lbl_806DAE90;
-extern const float lbl_806DAE94;
 extern int g_countdownPhase;
 extern int g_gameMode;
 void PreloadResource(int res);
@@ -65,13 +61,13 @@ public:
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
-    : layer(layer_), state(-1), value(0), slide(new clFloatCounter(lbl_806DAE90)),
-      zoom(new clFloatCounter(lbl_806DAE90)) {
+    : layer(layer_), state(-1), value(0), slide(new clFloatCounter(0.0f)),
+      zoom(new clFloatCounter(0.0f)) {
     PreloadResource(0xB74);
     PreloadResource(0xB73);
     PreloadResource(0xBD4);
-    slide.p->Set(lbl_806DAE94, lbl_806DAE90, 7);
-    zoom.p->Set(lbl_806DAE88, lbl_806DAE88, 1);
+    slide.p->Set((-220.0f), 0.0f, 7);
+    zoom.p->Set(1.0f, 1.0f, 1);
     Tachometer_SetDisplaySpeedRef(slide.p->Value());
     if (g_gameMode == 2) {
         {
@@ -150,12 +146,12 @@ void clCoinDisp::Update() {
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            zoom.p->Set(lbl_806DAE88, lbl_806DAE8C, 4);
+            zoom.p->Set(1.0f, 1.2f, 4);
             state = 2;
         }
         break;
     case 2:
-        if (zoom.p->Done() && lbl_806DAE88 == zoom.p->Value()) {
+        if (zoom.p->Done() && 1.0f == zoom.p->Value()) {
             state = 3;
         }
         break;
@@ -183,7 +179,7 @@ void clCoinDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = 4;
-            slide.p->Set(lbl_806DAE90, lbl_806DAE94, 7);
+            slide.p->Set(0.0f, (-220.0f), 7);
         }
     }
     if (state >= 5) {
@@ -210,10 +206,10 @@ void clCoinDisp::Update() {
     zoom.p->Step();
     if (zoom.p->Done()) {
         float v = zoom.p->Value();
-        if (lbl_806DAE8C == v) {
-            zoom.p->Set(lbl_806DAE8C, lbl_806DAE88, 4);
-        } else if (lbl_806DAE88 == v) {
-            zoom.p->Set(lbl_806DAE88, lbl_806DAE88, 1);
+        if (1.2f == v) {
+            zoom.p->Set(1.2f, 1.0f, 4);
+        } else if (1.0f == v) {
+            zoom.p->Set(1.0f, 1.0f, 1);
         }
     }
 }

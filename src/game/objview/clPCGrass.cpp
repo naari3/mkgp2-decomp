@@ -4,7 +4,6 @@
 #include "game/types/clPCGrass.h"
 extern "C" {
 extern int g_courseVariantIdx, g_longRoundFlag;
-extern const float lbl_806D93E0;
 void *AllocArray(unsigned long);
 void Object_RenderJObjTree(void *, int);
 void Object_DtorWithGXSync(void *, int);
@@ -16,7 +15,7 @@ void MemoryManager_Free(void *);
 #pragma push
 #pragma dont_inline on
 extern "C" float Float_Abs(float x) {
-    if (x < lbl_806D93E0) {
+    if (x < 0.0f) {
         return -x;
     }
     return x;
@@ -33,7 +32,7 @@ clPCGrass::clPCGrass() {
     int i, n;
     models=0;
     count=0;
-    angle=lbl_806D93E0;
+    angle=0.0f;
     switch (g_courseVariantIdx) {
     case 0: if (!g_longRoundFlag) mask=0; else mask=0; break;
     case 1: if (!g_longRoundFlag) mask=5; else mask=8; break;
@@ -61,7 +60,6 @@ clPCGrass::~clPCGrass() {
         MemoryManager_Free(models);
     }
 }
-extern "C" char lbl_806D93D0[7], lbl_806D93D8[5];
 extern "C" float LUT_Sin12Bit(float);
 extern "C" float LUT_CosineDeg(float);
 extern "C" HSD_JObj *Archive_GetRootJObj(void *);
@@ -70,14 +68,14 @@ extern "C" void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 static inline unsigned char IsDirty(HSD_JObj *j) {
     unsigned int flags;
     unsigned char dirty;
-    if (!j) __assert(lbl_806D93D0, 0x25d, lbl_806D93D8);
+    if (!j) __assert("jobj.h", 0x25d, "jobj");
     flags = j->flags;
     dirty = 0;
     if (!(flags & 0x800000) && (flags & 0x40)) dirty = 1;
     return dirty;
 }
 static inline void SetScaleY(HSD_JObj *j, float y) {
-    if (!j) __assert(lbl_806D93D0, 0x333, lbl_806D93D8);
+    if (!j) __assert("jobj.h", 0x333, "jobj");
     j->scale.y = y;
     if (!(j->flags & 0x2000000)) {
         if (j && !IsDirty(j)) HSD_JObjSetMtxDirtySub(j);

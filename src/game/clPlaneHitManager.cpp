@@ -79,7 +79,7 @@ unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *, const Vec3f *,
 
 SpecialFaceVec::SpecialFaceVec() {}
 
-extern "C" void FUN_8007c56c(FaceSourceGroup *src, int extra) {
+extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
     clPlaneHitManager *mesh = SINGLETON_INSTANCE(teSingleton<clPlaneHitManager>::ms_instance);
     if (!mesh) new clPlaneHitManager(src, extra);
 }

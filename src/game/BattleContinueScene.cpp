@@ -102,7 +102,7 @@ void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
-void SetPcbScratchFlag_806d11a4(void);
+void PcbScratchFlag_Set(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
@@ -404,7 +404,7 @@ void clRsContinueTaskBT::Update() {
         break;
     case 3:
         if (InputMgr_GetPlayer(GetInputManager(), 0)->GetPressed(0x2000)) {
-            SetPcbScratchFlag_806d11a4();
+            PcbScratchFlag_Set();
         }
         timeLeft = PcbSyncTable_LookupValueByState(g_localPcbRole);
         UiSE_CountdownTick((int)timeLeft);

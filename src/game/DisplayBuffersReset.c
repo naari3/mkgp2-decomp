@@ -16,7 +16,6 @@ BufferEntry g_displayBufferEntries[4];
 BufferLink g_displayBufferLinks[4];
 DisplayBufferState g_displayBufferStates[4];
 }
-extern "C" const float lbl_806DA6A8;
 extern "C" void *GetDisplayContext(int);
 extern "C" void DisplayBuffers_Reset(void) {
     DisplayBufferState *state;
@@ -35,7 +34,7 @@ extern "C" void DisplayBuffers_Reset(void) {
         state->b = 0;
         state->c = 0;
         state->d = 0;
-        state->scale = lbl_806DA6A8;
+        state->scale = 0.0f;
         state->flags[0] = 0;
         state->flags[1] = 0;
         entry->a = 0;

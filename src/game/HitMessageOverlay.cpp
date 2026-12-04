@@ -59,27 +59,6 @@ extern int g_hitMessageScaleIndex;
 extern int g_gameMode;
 extern unsigned char g_namCamFlag;
 
-extern const float lbl_806D4E94; /* 1.0 */
-extern const float lbl_806D4E98; /* 140.0 */
-extern const float lbl_806D4E9C;
-extern const float lbl_806D4EA0;
-extern const float lbl_806D4EA4;
-extern const float lbl_806D4EA8;
-extern const float lbl_806D4EAC;
-extern const float lbl_806D4EB0;
-extern const float lbl_806D4EB4;
-extern const float lbl_806D4EB8;
-extern const float lbl_806D4EBC;
-extern const float lbl_806D4EC0;
-extern const float lbl_806D4EC4;
-extern const float lbl_806D4EC8;
-extern const float lbl_806D4ECC;
-extern const float lbl_806D4ED0;
-extern const float lbl_806D4ED4;
-extern const float lbl_806D4ED8;
-extern const float lbl_806D4EDC;
-extern const float lbl_806D4EE0; /* 0.2 */
-
 extern int SoundMgr_PlaySE(int se);
 extern int FaceEffect_GetNameRes(int set, int character, int alt);
 extern int FaceEffect_GetEmblemRes(int set);
@@ -105,8 +84,8 @@ extern "C" int HitMessageOverlay_Init(void)
     g_hitMessageLineRes = -1;
     g_hitMessageFrame = 0;
     g_hitMessageBlinkFrame = 0;
-    g_hitMessageSwing = lbl_806D4E90;
-    g_hitMessageSwingSpeed = lbl_806D4EE0;
+    g_hitMessageSwing = 0.0f;
+    g_hitMessageSwingSpeed = 0.2f;
     g_hitMessageSlideTween = new clFloatCounter;
     g_hitMessageBlinkTween = new clFloatCounter;
     PreloadResource(0xC6C);
@@ -114,7 +93,6 @@ extern "C" int HitMessageOverlay_Init(void)
     PreloadResource(0xC6E);
     return 1;
 }
-
 
 extern "C" int HitMessageOverlay_Destroy(void)
 {
@@ -131,7 +109,6 @@ extern "C" int HitMessageOverlay_Destroy(void)
     ReleaseResource(0xC6E);
     return 1;
 }
-
 
 static inline void Tween_Tick(clFloatCounter *t)
 {
@@ -161,27 +138,27 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     g_hitMessageFrame++;
     Tween_Tick(g_hitMessageSlideTween);
     if (g_hitMessageFrame == 0xA6) {
-        Tween_Set(g_hitMessageSlideTween, 0x10, lbl_806D4E90, lbl_806D4E98);
+        Tween_Set(g_hitMessageSlideTween, 0x10, 0.0f, 140.0f);
     }
     if (g_hitMessageFrame == 0xB6) {
         g_hitMessageRes = -1;
     }
 
     g_hitMessageSwing += g_hitMessageSwingSpeed;
-    if (g_hitMessageSwingSpeed > lbl_806D4E90) {
-        if (g_hitMessageSwing > lbl_806D4E9C) {
-            g_hitMessageSwingSpeed = lbl_806D4EA0;
+    if (g_hitMessageSwingSpeed > 0.0f) {
+        if (g_hitMessageSwing > 8.0f) {
+            g_hitMessageSwingSpeed = (-1.0f);
         }
-    } else if (g_hitMessageSwing < lbl_806D4EA4) {
-        g_hitMessageSwingSpeed = lbl_806D4E94;
+    } else if (g_hitMessageSwing < (-8.0f)) {
+        g_hitMessageSwingSpeed = 1.0f;
     }
 
     Tween_Tick(g_hitMessageBlinkTween);
     g_hitMessageBlinkFrame = (g_hitMessageBlinkFrame + 1) % 20;
     if (g_hitMessageBlinkFrame == 0) {
-        Tween_Set(g_hitMessageBlinkTween, 10, lbl_806D4E90, lbl_806D4E94);
+        Tween_Set(g_hitMessageBlinkTween, 10, 0.0f, 1.0f);
     } else if (g_hitMessageBlinkFrame == 10) {
-        Tween_Set(g_hitMessageBlinkTween, 10, lbl_806D4E94, lbl_806D4E90);
+        Tween_Set(g_hitMessageBlinkTween, 10, 1.0f, 0.0f);
     }
 
     if (g_hitMessageRes == -1) {
@@ -193,55 +170,54 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
     c.blendMode = 1;
     c.blendSrc = 4;
     c.blendDst = 1;
-    c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(g_hitMessageSlideTween)), lbl_806D4E94);
-    c.SetScaleXY(lbl_806D4EB4, lbl_806D4EB8);
-    c.rotation = lbl_806D4EBC * g_hitMessageSwing;
+    c.Show(450.0f, 36.0f + (34.0f - Tween_GetValue(g_hitMessageSlideTween)), 1.0f);
+    c.SetScaleXY(0.78999996f, 0.85f);
+    c.rotation = 0.017453292f * g_hitMessageSwing;
     SpriteHandle_DrawOnce(&c, 4);
 
     if (g_hitMessageLineRes != -1) {
         ResCtrl_Clear(&c);
         c.resId = g_hitMessageLineRes;
-        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(g_hitMessageSlideTween)), lbl_806D4E94);
-        c.SetScaleXY(lbl_806D4EC0, lbl_806D4EC4);
-        c.rotation = lbl_806D4EBC * g_hitMessageSwing;
+        c.Show(450.0f, 36.0f + (34.0f - Tween_GetValue(g_hitMessageSlideTween)), 1.0f);
+        c.SetScaleXY(0.56f, 0.62f);
+        c.rotation = 0.017453292f * g_hitMessageSwing;
         SpriteHandle_DrawOnce(&c, 4);
     }
 
     if (g_hitMessageEmblemRes != -1) {
         ResCtrl_Clear(&c);
         c.resId = g_hitMessageEmblemRes;
-        c.Show(lbl_806D4EB0, lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(g_hitMessageSlideTween)), lbl_806D4E94);
-        c.scaleY = c.scaleX = lbl_806D4EC8;
-        c.rotation = lbl_806D4EBC * g_hitMessageSwing;
+        c.Show(450.0f, 36.0f + (34.0f - Tween_GetValue(g_hitMessageSlideTween)), 1.0f);
+        c.scaleY = c.scaleX = 0.9f;
+        c.rotation = 0.017453292f * g_hitMessageSwing;
         SpriteHandle_DrawOnce(&c, 4);
     }
 
     if (g_hitMessageRes != -1) {
         ResCtrl_Clear(&c);
-        off = lbl_806D4E90;
+        off = 0.0f;
         c.resId = g_hitMessageRes;
         if (g_hitMessageScaleIndex == 1) {
-            off = lbl_806D4ECC;
+            off = (-10.0f);
         }
-        c.Show(lbl_806D4EB0, off + (lbl_806D4EA8 + (lbl_806D4EAC - Tween_GetValue(g_hitMessageSlideTween))), lbl_806D4E94);
+        c.Show(450.0f, off + (36.0f + (34.0f - Tween_GetValue(g_hitMessageSlideTween))), 1.0f);
         c.SetScale(HitMessageOverlay_FrameUpdate_rodata_80328BC4[g_hitMessageScaleIndex]);
-        c.rotation = lbl_806D4EBC * g_hitMessageSwing;
+        c.rotation = 0.017453292f * g_hitMessageSwing;
         SpriteHandle_DrawOnce(&c, 4);
     }
 
     {
         float blink = Tween_GetValue(g_hitMessageBlinkTween);
-        unsigned int col = (unsigned int)(lbl_806D4ED0 * blink) | 0xFFFFFF00;
+        unsigned int col = (unsigned int)(255.0f * blink) | 0xFFFFFF00;
         ResCtrl_Clear(&c);
         c.resId = 0xC6C;
-        c.Show(lbl_806D4EB0, lbl_806D4ED4 + (lbl_806D4EAC - Tween_GetValue(g_hitMessageSlideTween)), lbl_806D4E94);
-        c.SetScale(lbl_806D4EDC * blink + lbl_806D4ED8);
+        c.Show(450.0f, 56.0f + (34.0f - Tween_GetValue(g_hitMessageSlideTween)), 1.0f);
+        c.SetScale(0.4f * blink + 0.8f);
         c.SetColor(col);
         SpriteHandle_DrawOnce(&c, 4);
     }
     return 1;
 }
-
 
 extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playSe)
 {
@@ -299,10 +275,10 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     g_hitMessageRes = line;
     g_hitMessageFrame = 0;
     g_hitMessageBlinkFrame = 0;
-    g_hitMessageSwing = lbl_806D4E90;
-    g_hitMessageSwingSpeed = lbl_806D4E94;
-    Tween_Set(g_hitMessageSlideTween, 0x10, lbl_806D4E98, lbl_806D4E90);
-    Tween_Set(g_hitMessageBlinkTween, 0xA, lbl_806D4E90, lbl_806D4E94);
+    g_hitMessageSwing = 0.0f;
+    g_hitMessageSwingSpeed = 1.0f;
+    Tween_Set(g_hitMessageSlideTween, 0x10, 140.0f, 0.0f);
+    Tween_Set(g_hitMessageBlinkTween, 0xA, 0.0f, 1.0f);
     return 1;
 }
 

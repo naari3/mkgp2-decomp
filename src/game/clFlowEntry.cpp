@@ -197,7 +197,7 @@ float PcbSyncTable_GetMyValue(void);
 void SetTimerModeEnabled(int enable);
 void SetLocalPcbRole(int role);
 void SetRumbleMode(int a, int b, int c);
-void SetPcbScratchFlag_806d11a4(void);
+void PcbScratchFlag_Set(void);
 }
 
 /* Update calls this and does not inline it: the unit is built with
@@ -229,7 +229,7 @@ extern "C" int clFlowEntry_Poll(clFlowEntry *self) {
         }
     } else if (pad->GetPressed(0x2000) != 0) {
         SetRumbleMode(0, 1, 1);
-        SetPcbScratchFlag_806d11a4();
+        PcbScratchFlag_Set();
     }
     return self->next;
 }

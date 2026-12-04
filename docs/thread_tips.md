@@ -1136,7 +1136,14 @@ Units left with "pool bytes differ (order of literals)" (26): the pool is in
 generation order, so for these the source order of the functions is not the
 original one even though .text matches (ISESlot.c: pool 0.0, 8.0, -1.0, 1.0,
 10.0 says ISESlot_FrameUpdate was generated before
-ItemSpawner_TimedRemapAndSpawn, whose .text is earlier). The remedy is the
-one of docs/matching_rules.md for extab order (an included file gives the
-.text slot, the source position gives the generation slot); the pool is a
-second witness of the generation order next to extab.
+ItemSpawner_TimedRemapAndSpawn, whose .text is earlier). The pool is a
+second witness of the generation order next to extab. Tried on ISESlot.c
+and not the answer: all functions in reverse source order with `-inline
+deferred,noauto` gives the same .text and extab and the same pool (1.0,
+10.0, 0.0: under deferred the pool follows generation, not parsing). What is
+left is the `-sym on` shape of docs/matching_rules.md (an included file
+whose .text section exists before its first function is generated).
+
+Fourth batch (12 units): the tool now reads `extern "C"` declarations,
+compares every .text section of a `-sym on` object, and remaps numbered
+local names (`__arraydtor$66`) like `@N`.

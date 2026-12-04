@@ -431,7 +431,7 @@ int strcmp(const char *, const char *);
 void MapAnim_LoadCupGroup(void *, const char *, int, void *);
 void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
 void Collision_SetGlobalData(void *, int);
-void FUN_8007c56c(void *, int);
+void clPlaneHitManager_Create(void *, int);
 void Collision_RegisterSpecialFaces();
 void *clMapEffect_CreateForCup(void *, void *);
 void Occluder_CollectFromJObj(HSD_JObj *);
@@ -780,7 +780,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     self->collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(self->collision->collision, 0);
     ProcessSystemTick(0);
-    FUN_8007c56c(CourseScene_Load_rodata_80324B10[g_cupId][g_longRoundFlag], 0);
+    clPlaneHitManager_Create(CourseScene_Load_rodata_80324B10[g_cupId][g_longRoundFlag], 0);
     Collision_RegisterSpecialFaces();
     ProcessSystemTick(0);
     self->zoneVisibility = new ZoneVisibility(self->models[0]);

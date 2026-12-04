@@ -10,7 +10,7 @@ void Profiler_ResetWriteIndex(void) {
     Profiler_bss_805940EC[0] = 0;
 }
 
-void DeadCounter_Set_806d0fb8(int v) {
+void DeadCounter_SetIfPositive(int v) {
     if (v <= 0) return;
     Profiler_bss_806D0FB8[0] = (unsigned short)v;
 }

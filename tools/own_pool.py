@@ -215,17 +215,24 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     ren = {k: v.split(':')[-1] for k, v in renames.items() if isinstance(v, str)}
 
     def funcs(e):
-        ti = e.index('.text'); text = e.data('.text'); out = {}
-        rl = sorted(e.relocs('.text'))
-        for n, v, shndx, info, z in e.symsz:
-            if shndx == ti and (info & 0xF) == 2 and z:
-                body = bytearray(text[v:v + z]); rs = {}
-                for off, ri, add in rl:
-                    if v <= off < v + z:
-                        w = (off - v) & ~3
-                        body[w:w + 4] = b'\0\0\0\0'
-                        rs[off - v] = (ri & 0xFF, e.syms[ri >> 8], add)
-                out[n] = (bytes(body), rs)
+        # under -sym on a compiled object has one .text per source file
+        out = {}
+        for ti, nm in enumerate(e.names):
+            if nm != '.text': continue
+            sh = e.sh[ti]; text = e.d[sh[4]:sh[4] + sh[5]]; rl = []
+            for r in e.sh:
+                if r[1] == 4 and r[7] == ti:
+                    rl += [struct.unpack('>IIi', e.d[r[4] + k * 12:r[4] + k * 12 + 12]) for k in range(r[5] // 12)]
+            rl.sort()
+            for n, v, shndx, info, z in e.symsz:
+                if shndx == ti and (info & 0xF) == 2 and z:
+                    body = bytearray(text[v:v + z]); rs = {}
+                    for off, ri, add in rl:
+                        if v <= off < v + z:
+                            w = (off - v) & ~3
+                            body[w:w + 4] = b'\0\0\0\0'
+                            rs[off - v] = (ri & 0xFF, e.syms[ri >> 8], add)
+                    out[n] = (bytes(body), rs)
         return out
     tf = funcs(t); of = {ren.get(n, n): x for n, x in funcs(o).items()}
     for fn, (tb, trs) in tf.items():
@@ -348,7 +355,7 @@ def rewrite(files, names, sizes, name2addr, rd):
     FL = r'(?:float|f32)'; DB = r'(?:double|f64)'; CH = r'(?:unsigned char|signed char|char|u8|s8)'
     for n in names:
         if not re.search(r'\b%s\b' % n, alltext): continue
-        m = re.search(r'\bextern\s+(?:(?:const|volatile|static)\s+)*(%s|%s|%s)\s+(?:const\s+)?[^;(){}]*?\b%s\b\s*(\[[^\]]*\])?' % (FL, DB, CH, n), alltext)
+        m = re.search(r'\bextern\s+(?:"C"\s+)?(?:(?:const|volatile|static)\s+)*(%s|%s|%s)\s+(?:const\s+)?[^;(){}]*?\b%s\b\s*(\[[^\]]*\])?' % (FL, DB, CH, n), alltext)
         if not m: bad.append(n); continue
         ty, arr = m.group(1), m.group(2)
         a = name2addr[n]
@@ -433,7 +440,7 @@ def remap_keys(unit, old, new, lo, hi, keys, strict=False):
         if SKIP_SEC.match(nm) and not (strict and nm in ('.text', '.sdata2')): continue
         if eo.data(nm) != en.data(nm) or sorted(r[0] for r in eo.relocs(nm)) != sorted(r[0] for r in en.relocs(nm)):
             return 'section %s changes with the literals' % nm, None
-    anon = re.compile(r'^@\d+$')
+    anon = re.compile(r'^(@\d+|[\w]+\$\d+)$')  # also __arraydtor$N and static locals
     osym = {n: (eo.names[sh], v) for n, v, sh, info in eo.syms if anon.match(n) and 0 < sh < len(eo.names)}
     nsym = {}
     for n, v, sh, info in en.syms:

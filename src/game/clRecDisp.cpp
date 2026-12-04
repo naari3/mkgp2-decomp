@@ -251,8 +251,8 @@ static inline float LapValue(const RaceDigitIterator &it) { return it.node->valu
 static inline void BeginHidePanel(DigitPanel &panel) {
     if(panel.state<5) {
         panel.state=5;
-        panel.slide.p->Set(lbl_806DBF28,lbl_806DBF34,7);
-        for(int i=0;i<10;i++) panel.tweens[i].Set(lbl_806DBF28,lbl_806DBF34,7);
+        panel.slide.p->Set(0.0f,220.0f,7);
+        for(int i=0;i<10;i++) panel.tweens[i].Set(0.0f,220.0f,7);
         panel.reveal.p->Set(10,0,20);
     }
 }

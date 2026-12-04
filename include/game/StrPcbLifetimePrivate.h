@@ -31,7 +31,7 @@ struct StrPcbBuffer {
 
     StrPcbBuffer(int *q) : p(q) {}
     /* Inline: StrPcb_Shutdown expands it, and the copy the constructor's
-     * exception table needs (dtor_8003871C) comes out after the TU's own text. */
+     * exception table needs (__dt__12StrPcbBufferFv) comes out after the TU's own text. */
     ~StrPcbBuffer()
     {
         if (p != 0) {

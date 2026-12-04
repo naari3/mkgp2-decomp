@@ -439,6 +439,12 @@ Left separate, with why:
   wrappers exist only to construct through an inline constructor; they and the
   RRCarVirtual/BiribiriCarVirtual/RCCarVirtual delete views go together.
   carobject_private.h's 0x258+ "CarObject" is a larger object (clCarObject?).
+  Lane 2 (12-04): the data-only copies are gone (CarObjectView,
+  RaceScene_RenderPass, TaModeInitPrivate.h, CoinEvent's view use
+  types/CarObject.h). The class is clCarObject (__vt__11clCarObject,
+  __RTTI__11clCarObject; defined in auto_ONKARTHIT_block.c on
+  clItemBoxResponder and clHitReaction), so the end state is one clCarObject
+  header that auto_ONKARTHIT and the scene units share.
 - PlayerCar: the same per-TU wrapper, different constructor arguments.
 - Sci2Card (Sci2Card.cpp / Sci2Card_Tick.cpp): one TU by address and flags
   (Tick has no rodata and reads Sci2Card.cpp's string pool through a pool
@@ -447,8 +453,9 @@ Left separate, with why:
   plain helpers.
 - SpriteBox: KartAlertPanel defines ctor/dtor/methods inline; NetJoin and
   AccoladeTA call them out of line (an inline definition would inline them).
-- Stopwatch: Sci2Card_BuildRetryReceiptLine declares the empty dtor out of
-  line so that unit emits no weak copy with its own extab entry.
+- Stopwatch: unified by lane 2 (12-04) in types/Stopwatch.h; Sci2Card_
+  BuildRetryReceiptLine keeps its out-of-line dtor declaration through
+  STOPWATCH_DTOR_EXTERN.
 - Vec (VfxSlotMgr: int-copy operator=, no dtor; KartMovement: dtor, float
   ctor) and Vec3c (EnemyFace units: out-of-line ctor, macro-switched inline
   dtor; EnmyFaceEffect: inline ctors, RotationMatrix): each form is needed by

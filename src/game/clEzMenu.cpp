@@ -165,18 +165,17 @@ static inline void SetColor2(clEzMenu *self, int a, int b, int x, int y, unsigne
     SetColorRange(self, x, y, c);
 }
 
-
 // Shared option artwork; inlined by both input handlers.
 static inline void SetOption(clEzMenu *self) {
     if (self->option == 0) {
-        SpriteParams_SetScale(&self->sprites[20], lbl_806DA568, lbl_806DA568);
-        SpriteParams_SetScale(&self->sprites[21], lbl_806DA56C, lbl_806DA56C);
+        SpriteParams_SetScale(&self->sprites[20], 1.0f, 1.0f);
+        SpriteParams_SetScale(&self->sprites[21], 0.6f, 0.6f);
         SpriteTex_SetRect(&self->sprites[23], &menuOptionTabA[0], 0, 0);
         SpriteTex_SetRect(&self->sprites[24], &menuOptionTabB[0], 0, 0);
         TextureSprite_SetRect(&self->sprites[25], (EzMenuRect *)menuOptionArt + 9, 1, 0);
     } else {
-        SpriteParams_SetScale(&self->sprites[20], lbl_806DA56C, lbl_806DA56C);
-        SpriteParams_SetScale(&self->sprites[21], lbl_806DA568, lbl_806DA568);
+        SpriteParams_SetScale(&self->sprites[20], 0.6f, 0.6f);
+        SpriteParams_SetScale(&self->sprites[21], 1.0f, 1.0f);
         SpriteTex_SetRect(&self->sprites[23], &menuOptionTabA[1], 0, 0);
         SpriteTex_SetRect(&self->sprites[24], &menuOptionTabB[1], 0, 0);
         TextureSprite_SetRect(&self->sprites[25], (EzMenuRect *)menuOptionArt + 9, 0, 0);
@@ -212,8 +211,8 @@ void clEzMenu::DrawLevel() {
     clEzMenu *self = this;
     int offset;
     int i;
-    DrawRange(self, 26, 32, lbl_806DA550);
-    DrawRange(self, 32, 35, lbl_806DA550);
+    DrawRange(self, 26, 32, (-1.0f));
+    DrawRange(self, 32, 35, (-1.0f));
 }
 
 void clEzMenu::TickLevel() {
@@ -222,14 +221,14 @@ void clEzMenu::TickLevel() {
     int i;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     float v = input->GetSteering();
-    if (v >= lbl_806DA550 && v <= lbl_806DA554) self->level = 0;
-    else if (v > lbl_806DA554 && v <= lbl_806DA558) self->level = 1;
-    else if (v > lbl_806DA558 && v <= lbl_806DA55C) self->level = 2;
-    else if (v > lbl_806DA55C && v <= lbl_806DA560) self->level = 3;
-    else if (v > lbl_806DA560 && v <= lbl_806DA564) self->level = 4;
-    else if (v > lbl_806DA564 && v <= lbl_806DA568) self->level = 5;
+    if (v >= (-1.0f) && v <= (-0.6666f)) self->level = 0;
+    else if (v > (-0.6666f) && v <= (-0.3333f)) self->level = 1;
+    else if (v > (-0.3333f) && v <= 0.0f) self->level = 2;
+    else if (v > 0.0f && v <= 0.3333f) self->level = 3;
+    else if (v > 0.3333f && v <= 0.6666f) self->level = 4;
+    else if (v > 0.6666f && v <= 1.0f) self->level = 5;
     SpriteTex_SetRect(&self->sprites[32], &menuLevelLabel[self->level], 0, 0);
-    ScrollState_SetPos(&self->sprites[33], &menuLevelGauge[self->level], lbl_806DA568);
+    ScrollState_SetPos(&self->sprites[33], &menuLevelGauge[self->level], 1.0f);
     SpriteTex_SetRect(&self->sprites[34], &menuLevelIcon[self->level], 0, 0);
     if (input->IsPressed(2) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
@@ -247,10 +246,10 @@ void clEzMenu::DrawOptionAndLevel() {
     clEzMenu *self = this;
     int offset;
     int i;
-    DrawRange(self, 6, 12, lbl_806DA550);
-    DrawRange(self, 19, 26, lbl_806DA550);
-    DrawRange(self, 26, 32, lbl_806DA550);
-    DrawRange(self, 32, 35, lbl_806DA550);
+    DrawRange(self, 6, 12, (-1.0f));
+    DrawRange(self, 19, 26, (-1.0f));
+    DrawRange(self, 26, 32, (-1.0f));
+    DrawRange(self, 32, 35, (-1.0f));
 }
 
 void clEzMenu::TickLevelToOption() {
@@ -337,8 +336,8 @@ void clEzMenu::DrawOption() {
     clEzMenu *self = this;
     int offset;
     int i;
-    DrawRange(self, 6, 12, lbl_806DA550);
-    DrawRange(self, 19, 26, lbl_806DA550);
+    DrawRange(self, 6, 12, (-1.0f));
+    DrawRange(self, 19, 26, (-1.0f));
 }
 
 void clEzMenu::TickOption() {
@@ -366,9 +365,9 @@ void clEzMenu::DrawSelectAndOption() {
     clEzMenu *self = this;
     int offset;
     int i;
-    DrawRange(self, 6, 12, lbl_806DA550);
-    DrawRange(self, 19, 26, lbl_806DA550);
-    DrawRange(self, 12, 19, lbl_806DA550);
+    DrawRange(self, 6, 12, (-1.0f));
+    DrawRange(self, 19, 26, (-1.0f));
+    DrawRange(self, 12, 19, (-1.0f));
 }
 
 void clEzMenu::TickOptionToSelect() {
@@ -401,8 +400,8 @@ void clEzMenu::DrawSelect() {
     clEzMenu *self = this;
     int offset;
     int i;
-    DrawRange(self, 6, 12, lbl_806DA550);
-    DrawRange(self, 12, 19, lbl_806DA550);
+    DrawRange(self, 6, 12, (-1.0f));
+    DrawRange(self, 12, 19, (-1.0f));
 }
 
 void clEzMenu::TickSelect() {
@@ -412,7 +411,7 @@ void clEzMenu::TickSelect() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (input->IsPressed(0x10) == 1) self->selection = 0;
     else if (input->IsPressed(0x20) == 1) self->selection = 1;
-    ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], lbl_806DA568);
+    ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], 1.0f);
     if (input->IsPressed(2) == 1) {
         TweenI_Set(self->fade.p, 255, 0, 22);
         SetColorRange(self, 0, 6, 0xFFFFFF00);
@@ -452,9 +451,9 @@ void clEzMenu::DrawTitleAndSelect() {
     clEzMenu *self = this;
     int offset;
     int i;
-    DrawRange(self, 6, 12, lbl_806DA550);
-    DrawRange(self, 12, 19, lbl_806DA550);
-    DrawRange(self, 0, 6, lbl_806DA550);
+    DrawRange(self, 6, 12, (-1.0f));
+    DrawRange(self, 12, 19, (-1.0f));
+    DrawRange(self, 0, 6, (-1.0f));
 }
 
 void clEzMenu::TickSelectToTitle() {
@@ -489,12 +488,12 @@ void clEzMenu::TickTitleToSelect() {
 }
 
 static inline void DrawSprites6(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], lbl_806DA550);
+    for (int i = 0; i < 6; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], (-1.0f));
 }
 /* The loop sits in an inline helper: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see docs/archive/per_fn_matching_strategy.md). */
 static inline void DrawFirstSprites(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], lbl_806DA550);
+    for (int i = 0; i < 6; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], (-1.0f));
 }
 
 void clEzMenu::DrawTitle() {
@@ -506,7 +505,7 @@ void clEzMenu::TickTitleWait() {
     clEzMenu *self = this;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
         TweenI_Set(self->fade.p, 255, 0, 22);
-        ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], lbl_806DA568);
+        ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], 1.0f);
         self->state = 2;
     }
 }
