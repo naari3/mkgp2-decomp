@@ -2014,10 +2014,12 @@ piece of the port's C++ ABI bridge) and from typed members.
   DisplayStruct_Init; KartDriver would need that base first.
   Duplicate types left by lane 2 (12-03), with the reason: CarObject (7
   copies) is the RTTI class clCarObject, defined in the claimed
-  auto_ONKARTHIT_block.c; one header needs that unit. KartRender (6) is a
-  view of KartDriver, but its name is in mangled symbols
-  (__ct__9clEName3DFP10KartRenderi and others), so changing it renames
-  symbols. std::exception / logic_error / length_error (7) differ only in
+  auto_ONKARTHIT_block.c; one header needs that unit. KartRender (12-04):
+  the face and name sprites (EName3D, FaceEffect, EnemyFace*, EnmyFaceEffect,
+  clDN*) now take KartDriver; the mangled names became ...P10KartDriver...
+  and the by-value KartStatus copy is ItemEffectBus's C++ copy ctor (its
+  dtor is dtor_80091284). clCGameDN.cpp and RivalRun.c keep local views.
+  std::exception / logic_error / length_error (7) differ only in
   the message holder (WarpErrorString, RingShared, ClStr, SceneString, all
   MSL's _RefCountedPtr<char>); one <stdexcept> header needs those holders
   merged first. PcbSlot, KartAudioChannel and LNode copies are different

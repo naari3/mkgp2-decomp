@@ -52,32 +52,10 @@ struct Vec3c : Vec3 {
     void RotationMatrix(Mtx rot);
 };
 
-struct KartStatus {
-    int i0;
-    unsigned char b4;
-    int i8;
-    unsigned long long bits;
-    unsigned long long bits2;
-    unsigned char b20;
-    float f24;
-    float f28;
-    int i2C;
-    float f30, f34, f38, f3C, f40, f44, f48;
-    int i4C;
-    int i50;
-    KartStatus(const KartStatus &o)
-        : i0(o.i0), b4(o.b4), i8(o.i8), bits(o.bits), bits2(o.bits2), b20(o.b20), f24(o.f24), f28(o.f28),
-          i2C(o.i2C), f30(o.f30), f34(o.f34), f38(o.f38), f3C(o.f3C), f40(o.f40), f44(o.f44), f48(o.f48),
-          i4C(o.i4C), i50(o.i50) {}
-    ~KartStatus();
-};
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
 
-struct KartRender {
-    char pad0[0x304];
-    KartStatus *status;
-};
-
-int KartSlot_GetHitFaceVariant(KartRender *kart);
+int KartSlot_GetHitFaceVariant(KartDriver *kart);
 unsigned char FaceEffect_IsEmblemId__Fi(int id);
 int FaceEffect_EmblemIndex__Fi(int id);
 
@@ -260,9 +238,9 @@ public:
     float alpha;
     int anim;
     Vec3c vF0;
-    KartRender *owner;
+    KartDriver *owner;
 
-    clEFacePolyEffect(KartRender *o) : timer(0), state(0), type(0), sub(0) {
+    clEFacePolyEffect(KartDriver *o) : timer(0), state(0), type(0), sub(0) {
         speed = 0.0f;
         scale = 1.0f;
         scale2 = 1.0f;
@@ -331,11 +309,11 @@ public:
     Vec3c v14;
     float f20;
     int palIdx;
-    KartRender *owner;
+    KartDriver *owner;
     clEFacePolyEffect *effect;
     clNormal3D *models[2];
 
-    clEFacePoly(KartRender *o, int a, int b, int c);
+    clEFacePoly(KartDriver *o, int a, int b, int c);
     void Update();
 };
 
@@ -412,8 +390,8 @@ void clEFacePolyEffect::Start(int item) {
         break;
     }
     unsigned char hit;
-    KartStatus ks = *owner->status;
-    if ((ks.bits & 4) == 0) {
+    ItemEffectBus ks = *owner->itemBus;
+    if ((ks.mask & 4) == 0) {
         hit = 0;
     } else {
         hit = 1;
@@ -771,8 +749,8 @@ void clEFacePolyEffect::UpdSquash() {
         if (rot.z >= 360.0f) {
             rot.z -= 360.0f;
         }
-        KartStatus ks = *owner->status;
-        if ((ks.bits & 4) == 0 && rot.z <= 8.0f) {
+        ItemEffectBus ks = *owner->itemBus;
+        if ((ks.mask & 4) == 0 && rot.z <= 8.0f) {
             Clear();
         }
         return;
@@ -1000,7 +978,7 @@ void clEFacePolyEffect::UpdSlide() {
     }
 }
 
-clEFacePoly::clEFacePoly(KartRender *o, int a, int b, int c) {
+clEFacePoly::clEFacePoly(KartDriver *o, int a, int b, int c) {
     hasPal = 0;
     resId = a;
     resId2 = b;

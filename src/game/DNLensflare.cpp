@@ -15,11 +15,11 @@ void operator delete(void *p) throw();
 
 #include "game/types/clDNLensflare.h"
 
-struct KartRender;
+struct KartDriver;
 
 extern "C" {
-extern KartRender *g_playerRenderObj;
-const float *KartDriver_GetKartRootMtx(KartRender *k);
+extern KartDriver *g_playerRenderObj;
+const float *KartDriver_GetKartRootMtx(KartDriver *k);
 }
 
 extern const float DNLensflare_rodata_803D08A8[4] = {5000.0f, -3000.0f, 2000.0f, -8000.0f};

@@ -282,7 +282,7 @@ unsigned char clDNFlash::Check() {
     if (burst > 0) {
         return 0;
     }
-    KartRender *k;
+    KartDriver *k;
     if ((k = g_playerRenderObj) == 0) {
         return 0;
     }

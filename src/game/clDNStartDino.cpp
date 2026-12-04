@@ -34,7 +34,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/Ember.h"
 
-struct KartRender;
+struct KartDriver;
 
 extern "C" {
 extern int g_cupId;

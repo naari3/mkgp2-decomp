@@ -117,7 +117,7 @@ static inline void UpdateFlash(clDNStartCamera *self, int i) {
 }
 
 void clDNStartCamera::Update() {
-    KartRender *k;
+    KartDriver *k;
     if ((k = g_playerRenderObj) == 0) {
         hidden = 0;
         return;
