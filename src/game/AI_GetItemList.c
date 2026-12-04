@@ -3182,6 +3182,7 @@ float GetBaseSpeedMin(void *param, int cup, int round) {
     return BaseSpeedEntry(cup, round)->min;
 }
 
-int fn_801DE6E0(void) {
+/* Gates clEnemyThink's "GRID %d: speed ..." overlay; off in this build. */
+int EnemyParam_IsDebugTextOn(void) {
     return 0;
 }

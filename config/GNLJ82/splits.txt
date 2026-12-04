@@ -2183,20 +2183,14 @@ game/ItemHitRegistry.c:
 	.text       start:0x800D8840 end:0x800D8E20
 
 game/Item.c:
-	extab       start:0x8000B35C end:0x8000B464
-	extabindex  start:0x80023A20 end:0x80023BAC
-	.text       start:0x800D8E20 end:0x800DCA70
-	.data       start:0x8041E8B0 end:0x8041EB88
+	extab       start:0x8000B35C end:0x8000B47C
+	extabindex  start:0x80023A20 end:0x80023BD0
+	.text       start:0x800D8E20 end:0x800DD5FC
+	.data       start:0x8041E8B0 end:0x8041EBBC
 	.sdata2     start:0x806D5AB8 end:0x806D5B60
 
 game/autodata/sdata2_806D5B60.c:
 	.sdata2     start:0x806D5B60 end:0x806D6E18
-
-game/ItemHit.c:
-	extab       start:0x8000B464 end:0x8000B47C
-	extabindex  start:0x80023BAC end:0x80023BD0
-	.text       start:0x800DCA70 end:0x800DD5FC
-	.data       start:0x8041EB88 end:0x8041EBBC
 
 game/ItemTracker.c:
 	extab       start:0x8000B47C end:0x8000B49C
@@ -4335,7 +4329,7 @@ game/PathFollowerCooldown.cpp:
 	.ctors      start:0x802E891C end:0x802E8920
 	.sbss       start:0x806D1898 end:0x806D18A0
 
-game/fn_801DC510.c:
+game/PathFollower_Render.c:
 	.text       start:0x801DC510 end:0x801DC514
 
 game/PathData_GetByContext.c:
@@ -4433,7 +4427,7 @@ game/GetEnemyParam.c:
 	extabindex  start:0x80028490 end:0x8002849C
 	.text       start:0x801DE73C end:0x801DE7B0
 
-game/fn_801DE7B0.c:
+game/EnemyParam_Constants.c:
 	.text       start:0x801DE7B0 end:0x801DE7DC
 
 game/fn_801DE7DC.c:
@@ -5341,7 +5335,7 @@ game/EName3D.cpp:
 	.sdata2     start:0x806DB680 end:0x806DB6DC
 
 game/autodata/sdata2_806DB6E0.c:
-	.sdata2     start:0x806DB6E0 end:0x806DBDA8
+	.sdata2     start:0x806DB6E0 end:0x806DB980
 
 game/FaceEffect.cpp:
 	extab       start:0x8001C1DC end:0x8001C27C
@@ -5395,25 +5389,16 @@ game/KartChoiceSelect.cpp:
 	.text       start:0x8023B318 end:0x8023B7E4
 
 game/KartChoiceRequest.cpp:
-	extab       start:0x8001C940 end:0x8001CA14
-	extabindex  start:0x8002ACD4 end:0x8002AD10
-	.text       start:0x8023B7E4 end:0x8023BEF0
-	.rodata     start:0x803DC318 end:0x803DC348
-	.data       start:0x804EE560 end:0x804EE5A0
-	.sdata      start:0x806D0798 end:0x806D07A8
+	extab       start:0x8001C940 end:0x8001CA3C
+	extabindex  start:0x8002ACD4 end:0x8002AD34
+	.text       start:0x8023B7E4 end:0x8023C394
+	.rodata     start:0x803DC318 end:0x803DC358
+	.data       start:0x804EE560 end:0x804EE5B0
+	.sdata      start:0x806D0798 end:0x806D07B0
+	.sdata2     start:0x806DB980 end:0x806DB9A8
 
-game/KartChoiceChildDraw.cpp:
-	extab       start:0x8001CA14 end:0x8001CA1C
-	extabindex  start:0x8002AD10 end:0x8002AD1C
-	.text       start:0x8023BEF0 end:0x8023C0D8
-
-game/KartChoiceChildDtor.cpp:
-	extab       start:0x8001CA1C end:0x8001CA3C
-	extabindex  start:0x8002AD1C end:0x8002AD34
-	.text       start:0x8023C0D8 end:0x8023C394
-	.rodata     start:0x803DC348 end:0x803DC358
-	.data       start:0x804EE5A0 end:0x804EE5B0
-	.sdata      start:0x806D07A8 end:0x806D07B0
+game/autodata/sdata2_806DB9A8.c:
+	.sdata2     start:0x806DB9A8 end:0x806DBDA8
 
 game/KartChoiceFinish.cpp:
 	extab       start:0x8001CA3C end:0x8001CAAC

@@ -508,7 +508,7 @@ UpdateAll(self);
 #pragma cplusplus off
 C_REGION_BEGIN
 extern void *PathFollower_EnsureGlobalAlloc_p13(void);
-extern void fn_801DC510(void *pf, int arg);
+extern void PathFollower_Render(void *pf, int arg);
 extern void AI_Render(void *kart, int arg);
 void AISystem_RenderAll(void *self, int arg) {
 int i;
@@ -518,7 +518,7 @@ if (Read_U32[i] != 0) {
 AI_Render(Read_U32[i], arg);
 }
 }
-fn_801DC510(PathFollower_EnsureGlobalAlloc_p13(), 0);
+PathFollower_Render(PathFollower_EnsureGlobalAlloc_p13(), 0);
 }
 }
 C_REGION_END
