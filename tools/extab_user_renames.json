@@ -1478,14 +1478,6 @@
     "@443": "@etb_800153BC",
     "@444": "@eti_8002816C"
   },
-  "src/game/HUD_Init.c": {
-    "__ct__11HUDInitViewFi": "HUD_Init",
-    "__vt__11HUDListBase": "lbl_804ECAC0",
-    "__vt__7HUDList": "__vt__14clCTaskManager",
-    "__dt__12HUDListOwnerFv": "__dt__25VHolder<14clCTaskManager>Fv",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/PathManager_Init.cpp": {
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
     "__ct__10PathCursorFP8Waypoint": "PathCursor_InitFromPath",
@@ -2875,20 +2867,17 @@
     "CreatePart__10HudManagerFiUc": "HudManager_CreatePart",
     "DrawMasked__10HudManagerFUi": "HudManager_DrawMasked",
     "DrawAll__10HudManagerFv": "HudManager_DrawAll",
-    "@61": "jumptable_804F20B4"
-  },
-  "src/game/HudManagerHide.cpp": {
-    "HideAll__10HudManagerFv": "HudManager_HideAll"
-  },
-  "src/game/HudManagerModes.cpp": {
-    "HideAll__10HudManagerFv": "HudManager_HideAll"
-  },
-  "src/game/HudManagerLap.cpp": {
-    "SetLapScale__10HudManagerFf": "HudManager_SetLapScale"
-  },
-  "src/game/HudManagerLife.cpp": {
+    "@61": "jumptable_804F20B4",
+    "HideAll__10HudManagerFv": "HudManager_HideAll",
+    "SetLapScale__10HudManagerFf": "HudManager_SetLapScale",
     "SetSpeed__10HudManagerFf": "HudManager_SetSpeed",
-    "__dt__10HudManagerFv": "HudManager_dtor"
+    "__dt__10HudManagerFv": "HudManager_dtor",
+    "__ct__11HUDInitViewFi": "HUD_Init",
+    "__vt__11HUDListBase": "lbl_804ECAC0",
+    "__vt__7HUDList": "__vt__14clCTaskManager",
+    "__dt__12HUDListOwnerFv": "__dt__25VHolder<14clCTaskManager>Fv",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/ItemViewer.cpp": {
     "#align4": ".sdata",

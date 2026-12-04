@@ -2037,7 +2037,7 @@ piece of the port's C++ ABI bridge) and from typed members.
   ResCtrl with 0x20..0x30 named the other way round; types/NameEntry.h is
   now TitleName (the name entry keyboard keeps the name). Then the result
   boards: clCSResultGP / clCSResultTA / clCSResultChallenge have class-only
-  headers used by HudManagerModes.cpp and clCSSceneTest.cpp
+  headers used by HudManager.cpp and clCSSceneTest.cpp
   (clCSResultGP::Finish sits in game/clCSResultGP_Finish.h for its -sym on
   placement; those two units include clYTaskInterface.h without
   CLYTASK_CLASS_DELETE first, so `new` keeps the global operator delete in
@@ -2196,8 +2196,8 @@ piece of the port's C++ ABI bridge) and from typed members.
   credit panel's Poll/SetLabels are the IsReady/DrawExtra slots),
   NamCamCapture (three copies). Left, with the reason:
   - clTimeupDisp: the full class needs clCTaskManager.h, i.e. the MSL
-    std::list template, in HUD_Init.c and HudManagerModes.cpp (plain
-    Objects); under -sym on its inline ctor must also stay in the unit.
+    std::list template, in HudManager.cpp (a plain
+    Object); under -sym on its inline ctor must also stay in the unit.
   - nsMenuUtil::clSpriteNode / clFilterNode (clFlowBtPlease, FlowGpPlease,
     csSceneCoinMilage, clFlowCard, nsMenuUtil.h): each unit has its own
     inline ctor signature and its own .sdata2 constants, and Draw is inline
