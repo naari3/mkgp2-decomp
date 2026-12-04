@@ -1,3 +1,6 @@
+/* cmd.cpp of the original: input command detection (jump / drift inputs),
+ * 0x8005AA04..0x8005B118. The detection part is still written as C. */
+extern "C" {
 /* cmd.cpp (the name in its assert strings): the gesture detector of the
  * input command buffer.
  *
@@ -162,3 +165,70 @@ void InputCmd_PushSample(InputCmdView *self, int code, float x, float y, float z
         self->readIndex = WrapInRange(self->readIndex + 1, 0, self->capacity - 1);
     }
 }
+}
+
+#pragma push
+#pragma readonly_strings off
+#include "game/types/size_t.h"
+void *operator new[](size_t);
+void operator delete[](void *);
+void operator delete(void *);
+#ifndef __MWERKS__
+InputCmdSampleView::InputCmdSampleView()
+{
+    InputCmdSampleView_ctor(this);
+}
+#endif
+
+struct InputCmdLifetime : InputCmdView {
+    ~InputCmdLifetime();
+    InputCmdLifetime(int);
+};
+
+InputCmdLifetime::~InputCmdLifetime()
+{
+    delete[] samples;
+}
+
+InputCmdLifetime::InputCmdLifetime(int count)
+{
+    mode = 0;
+    config = g_inputJumpMode[0];
+    capacity = count;
+    samples = new InputCmdSampleView[capacity];
+    readIndex = 0;
+    writeIndex = 0;
+    detected = 0;
+    cooldown = 0;
+}
+
+#pragma exceptions off
+extern "C" {
+void InputCmd_SetCooldown(InputCmdView *self, int cooldown)
+{
+    self->cooldown = cooldown;
+}
+
+unsigned char InputCmd_GetDetectedFlag(InputCmdView *self)
+{
+    return self->detected;
+}
+
+int InputCmd_GetGlobalConfig(void)
+{
+    return g_inputJumpMode[0];
+}
+
+void InputCmd_SetGlobalConfig(int jumpMode)
+{
+    g_inputJumpMode[0] = jumpMode;
+}
+
+/* Preserve the unmangled external constructor bridge used by array lifetime. */
+InputCmdSampleView *InputCmdSampleView_ctor(InputCmdSampleView *self)
+{
+    self->live = 0;
+    return self;
+}
+}
+#pragma pop

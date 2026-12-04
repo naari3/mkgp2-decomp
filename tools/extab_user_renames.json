@@ -1448,7 +1448,7 @@
     "@443": "@etb_800153BC",
     "@444": "@eti_8002816C"
   },
-  "src/game/PathManager_Init.cpp": {
+  "src/game/PathManager.cpp": {
     "__ct__11PathManagerFPvP9CarObjectPvPfPfPf": "PathManager_Init",
     "__ct__10PathCursorFP8Waypoint": "PathCursor_InitFromPath",
     "__dt__10PathCursorFv": "PathCursor_Free",
@@ -1637,7 +1637,7 @@
     "@963": "@etb_80007A54",
     "@1011": "@etb_80007ACC"
   },
-  "src/game/InputCmdLifetime.cpp": {
+  "src/game/InputCmd.cpp": {
     "__dt__16InputCmdLifetimeFv": "InputCmd_Dtor",
     "__ct__16InputCmdLifetimeFi": "InputCmd_Init",
     "__ct__18InputCmdSampleViewFv": "InputCmdSampleView_ctor",
@@ -9818,16 +9818,16 @@
     "@76": "@etb_80005E98",
     "@77": "@eti_8001FB20"
   },
-  "src/game/LakituStartCountdown.cpp": {
+  "src/game/LakituStart.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "@175": "@etb_800060C8",
-    "@176": "@eti_8001FCDC",
-    "@186": "@etb_800060D0",
-    "@187": "@eti_8001FCE8",
-    "@200": "@etb_800060D8",
-    "@201": "@eti_8001FCF4"
+    "@190": "@etb_800060C8",
+    "@191": "@eti_8001FCDC",
+    "@201": "@etb_800060D0",
+    "@202": "@eti_8001FCE8",
+    "@215": "@etb_800060D8",
+    "@216": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
     "__dt__13CollisionFileFv": "CollisionFile_Destroy",

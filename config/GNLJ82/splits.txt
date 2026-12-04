@@ -378,33 +378,15 @@ game/MemoryManager_New.cpp:
 game/SceneFlow.c:
 	.text       start:0x8003B2D8 end:0x8003B314
 
-game/PathManager.c:
-	extab       start:0x8000605C end:0x8000609C
-	extabindex  start:0x8001FC58 end:0x8001FCB8
-	.text       start:0x8003B314 end:0x8003D158
+game/PathManager.cpp:
+	extab       start:0x8000605C end:0x800060C0
+	extabindex  start:0x8001FC58 end:0x8001FCD0
+	.text       start:0x8003B314 end:0x8003D2FC
 
-game/PathParticipantArray_Dtor.c:
-	extab       start:0x8000609C end:0x800060A4
-	extabindex  start:0x8001FCB8 end:0x8001FCC4
-	.text       start:0x8003D158 end:0x8003D1F4
-
-game/PathManager_Init.cpp:
-	extab       start:0x800060A4 end:0x800060C0
-	extabindex  start:0x8001FCC4 end:0x8001FCD0
-	.text       start:0x8003D1F4 end:0x8003D2FC
-
-game/LakituStart.c:
-	.text       start:0x8003D2FC end:0x8003D304
-
-game/Object_RenderJObjIfWithinRange.c:
-	extab       start:0x800060C0 end:0x800060C8
-	extabindex  start:0x8001FCD0 end:0x8001FCDC
-	.text       start:0x8003D304 end:0x8003D360
-
-game/LakituStartCountdown.cpp:
-	extab       start:0x800060C8 end:0x800060F0
-	extabindex  start:0x8001FCDC end:0x8001FD00
-	.text       start:0x8003D360 end:0x8003DCD4
+game/LakituStart.cpp:
+	extab       start:0x800060C0 end:0x800060F0
+	extabindex  start:0x8001FCD0 end:0x8001FD00
+	.text       start:0x8003D2FC end:0x8003DCD4
 	.sdata2     start:0x806D2510 end:0x806D2540
 
 game/autodata/sdata2_806D2540.c:
@@ -662,22 +644,14 @@ game/KartItemAudio.c:
 	.text       start:0x8005A140 end:0x8005AA04
 	.data       start:0x803F9968 end:0x803F99DC
 
-game/InputCmdDetect.c:
-	extab       start:0x80007728 end:0x80007740
-	extabindex  start:0x80020954 end:0x80020978
-	.text       start:0x8005AA04 end:0x8005AFE0
+game/InputCmd.cpp:
+	extab       start:0x80007728 end:0x80007764
+	extabindex  start:0x80020954 end:0x80020990
+	.text       start:0x8005AA04 end:0x8005B118
 	.sdata2     start:0x806D2958 end:0x806D2978
 
 game/autodata/sdata2_806D2978.c:
 	.sdata2     start:0x806D2978 end:0x806D299C
-
-game/InputCmdLifetime.cpp:
-	extab       start:0x80007740 end:0x80007764
-	extabindex  start:0x80020978 end:0x80020990
-	.text       start:0x8005AFE0 end:0x8005B0EC
-
-game/InputCmdLeaf.c:
-	.text       start:0x8005B0EC end:0x8005B118
 
 game/EffectState.cpp:
 	extab       start:0x80007764 end:0x8000776C
