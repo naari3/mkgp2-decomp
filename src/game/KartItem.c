@@ -11,7 +11,7 @@
 #pragma cplusplus on
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
-typedef struct KartDriver Driver; /* EffectBus.h and DriverTail.h name it Driver */
+typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
 struct Accessory { unsigned char opaque[48]; Accessory(KartDriver*); };
 struct EffectState { unsigned char opaque[40]; EffectState(KartDriver*); };
 struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28(); };
@@ -21,7 +21,7 @@ struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/Normal3D.h"
 #include "game/types/EffectBus.h"
 #include "game/types/TireFX.h"
-#include "game/types/DriverTail.h"
+#include "game/types/ItemUseStats.h"
 #include "game/types/KartHelper.h"
 #pragma cplusplus reset
 
@@ -2231,7 +2231,7 @@ struct ItemEffectBus;
 struct KartHelper;
 typedef struct KartDriverView KartDriverView;
 /* The C view of KartDriver (game/types/KartDriver.h). Its Normal3D, Accessory,
- * EffectState, DriverTail and TireFX pointers are void * here: those are C++
+ * EffectState, ItemUseStats and TireFX pointers are void * here: those are C++
  * types the later C++ part defines, and a tag first declared in C mode cannot
  * be defined there. */
 struct KartDriverView {
@@ -3622,7 +3622,7 @@ self->accessory=0; self->fAllDisp=0; self->mslDisp=0;
 self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
 if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
 self->effectState=0;
-self->tail=new DriverTail(self);
+self->itemStats=new ItemUseStats(self);
 self->rubDisp=0; self->rubStar=0; self->rubDispId=-1;
 return 1;
 }
@@ -3782,7 +3782,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
     if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
     self->effectState=new EffectState(self);
-    self->tail=new DriverTail(self);
+    self->itemStats=new ItemUseStats(self);
     if (self->forceDraw!=0) { self->rubDisp=(struct KartHelper *)new HUD12(); self->rubStar=(struct KartHelper *)new HUD36(); }
     else { self->rubDisp=0; self->rubStar=0; }
     self->rubDispId=-1;
@@ -3849,7 +3849,7 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
         KartTireFX_Dtor(self->tireFX, 1);
         MemoryManager_TimedFree(self->effectState);
         Object_DtorWithGXSync(self->ponytail, 1);
-        MemoryManager_TimedFree(self->tail);
+        MemoryManager_TimedFree(self->itemStats);
         delete self->fAllDisp;
         delete self->mslDisp;
         delete self->rubDisp;

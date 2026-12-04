@@ -2,7 +2,7 @@
 #define GAME_TYPES_KARTDRIVER_H
 
 struct Accessory;
-struct DriverTail;
+struct ItemUseStats;
 struct EffectState;
 struct HSD_JObj;
 struct clHitReaction;
@@ -128,7 +128,7 @@ struct KartDriver {
     /* 0x32C */ struct EffectState *effectState;
     /* 0x330 */ unsigned char pad_330[0x8];
     /* 0x338 */ float velocity[3];
-    /* 0x344 */ struct DriverTail *tail;
+    /* 0x344 */ struct ItemUseStats *itemStats;
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
     /* 0x349 */ unsigned char pad_349[0x13];
     /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (forceDraw == 1 only) */
