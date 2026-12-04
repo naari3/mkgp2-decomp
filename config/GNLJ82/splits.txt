@@ -3770,15 +3770,10 @@ game/TextRenderer_GetInstance.c:
 	extabindex  start:0x80029078 end:0x80029084
 	.text       start:0x801F8E58 end:0x801F8E90
 
-game/TexMgr_ApplyAlign.c:
-	extab       start:0x800176A8 end:0x800176B0
-	extabindex  start:0x80029084 end:0x80029090
-	.text       start:0x801F8E90 end:0x801F8FCC
-
 game/TexMgr.cpp:
-	extab       start:0x800176B0 end:0x800176D0
-	extabindex  start:0x80029090 end:0x800290C0
-	.text       start:0x801F8FCC end:0x801F9518
+	extab       start:0x800176A8 end:0x800176D0
+	extabindex  start:0x80029084 end:0x800290C0
+	.text       start:0x801F8E90 end:0x801F9518
 
 game/TextDraw_ReleaseGlyphs.cpp:
 	extab       start:0x800176D0 end:0x800176E0
