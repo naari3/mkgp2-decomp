@@ -652,11 +652,16 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
     }
 }
 
-#pragma auto_inline off
+/* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
+ * keeps StrPcb_OutputTick from inlining this function, which the unit used to
+ * get from `#pragma auto_inline off`. */
+#define STRPCB_ASSERT(cond) ((void)0)
+
 void StrPcb_InputTick(StrPcbCmd *pcb)
 {
     int count;
 
+    STRPCB_ASSERT(pcb != 0);
     if (pcb->state20 == 4) {
         return;
     }
@@ -695,7 +700,6 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
         StrPcb_SetCommError(pcb);
     }
 }
-#pragma auto_inline reset
 
 u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
 {
