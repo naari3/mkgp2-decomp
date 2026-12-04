@@ -1511,6 +1511,24 @@ CObjViewport.c and Scene3D.c each had a private view of the same object; one
 file on Scene3DView now, 0x80030010..0x800304E0. The batch script also checks
 that every function sits at its target offset in the object.
 
+Sixth batch (2026-12-04):
+- clRomAccessors.c takes Archive_GetCurrent.c and clRomDtor.c (the C part,
+  then `#pragma cplusplus on` for the accessor that needs the class and the
+  destructor).
+- model.c (the name its assert gives), 0x8003A22C..0x8003A760:
+  clModelM_Construct.c, MObj1.cpp, MObj.cpp, model_jobj_ClassInit.c and
+  MJObj.c, one set of types now. Learned on the way: the word an MObj1 keeps
+  at 0x20 is a pointer to the owning MJObj's rgba (the code loads it), not
+  four colour bytes. MJObj_ColorFloat.c (MJObj_SetColorRGBA_Float, the
+  function in front) is NOT part of it: it calls MJObj_SetColorRGBA through a
+  prototype with four `unsigned char` parameters (self is loaded first, then
+  the four `clrlwi`), while model.c defines the function with `int`
+  parameters and clamps them. Two prototypes, so two files; casts at the call
+  or a byte-parameter inline both narrow before loading self.
+- "Missing configuration for game/X" from configure.py and "no compile
+  command" from the trial compile after units were renamed or removed: run
+  `ninja build/GNLJ82/config.json` once (dtk split again), then configure.
+
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
 and one copy of each pool value, the target has two of each (.sdata 0x48
