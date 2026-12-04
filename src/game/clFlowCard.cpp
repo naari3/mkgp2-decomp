@@ -200,37 +200,7 @@ static inline clTimerDisp *GetFader() {
 #define MENUNODE_FRAME_DT lbl_806D9A70
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
-namespace nsMenuUtil {
-
-/* A caption line: a fade node drawing one text sprite. */
-struct clStringNode : clMenuNode {
-    TextManager text;
-    int layer;
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    float scale;
-    clStringNode(float x, float y, const char *s) {
-        tracks[3].Set(x, x, lbl_806D9A34);
-        tracks[4].Set(y, y, lbl_806D9A34);
-        text.font = 1;
-        TexMgr_SetAlign(&text, 1);
-        TexMgr_SetTextureW(&text, s);
-        TexMgr_ApplyAlign(&text);
-        r = 0xFF;
-        g = 0xFF;
-        b = 0xFF;
-        scale = lbl_806D9A34;
-        layer = 7;
-    }
-    void SetSpacing(int spacing) {
-        text.advance = spacing;
-        TexMgr_ApplyAlign(&text);
-    }
-    ~clStringNode();
-    void Draw();
-};
-}
+#include "game/types/nsMenuUtilStringNode.h"
 typedef nsMenuUtil::clMenuNode FadeObj;
 typedef nsMenuUtil::clStringNode TextNode;
 
@@ -2676,7 +2646,7 @@ nsMenuUtil::clStringNode::~clStringNode() {}
 void nsMenuUtil::clStringNode::Draw() {
     TexMgr_SetPos(&text, tracks[3].value, tracks[4].value);
     if (tracks[0].active == 1) {
-        text.color = PackColor(r, g, b, (int)(lbl_806D9A68 * tracks[0].value));
+        text.color = PackColor(red, green, blue, (int)(lbl_806D9A68 * tracks[0].value));
     }
     float sx = lbl_806D9A34;
     float sy = sx;

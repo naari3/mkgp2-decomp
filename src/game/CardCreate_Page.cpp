@@ -4445,15 +4445,7 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-class clAdjustment {
-public:
-clAdjustment(int mode);
-virtual ~clAdjustment();
-void Select(int group);
-void Update();
-void Draw();
-unsigned char data[8];
-};
+#include "game/types/clAdjustment.h"
 extern "C"{
 
 void SpriteHandle_ResetAll(void);

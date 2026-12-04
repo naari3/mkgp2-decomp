@@ -75,46 +75,11 @@ void CObj_DebugVizPathFlush(clCamera *);
 #define MENUNODE_SPRITE Sprite
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
+#define NSMENUUTIL_FILTERNODE_EXTERN
 #define MENUNODE_ZERO lbl_806D9FA8
 #define MENUNODE_ONE lbl_806D9FAC
 #include "game/types/nsMenuUtilNodes.h"
-namespace nsMenuUtil {
-
-/* One line of text. */
-class clStringNode : public clMenuNode {
-public:
-    clStringNode(const char *str) : clMenuNode(0, 20), text() {
-        tracks[3].SetAll(lbl_806D9FC8, lbl_806D9FC8, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FC8);
-        tracks[4].SetAll(lbl_806D9FD0, lbl_806D9FD0, lbl_806D9FAC, lbl_806D9FA8, lbl_806D9FD0);
-        text.font = 1;
-        TexMgr_SetAlign(&text, 1);
-        TexMgr_SetTextureW(&text, str);
-        TexMgr_ApplyAlign(&text);
-        red = 255; green = 255; blue = 255;
-        scale = lbl_806D9FAC;
-        layer = 7;
-    }
-    virtual ~clStringNode();
-    virtual void Draw();
-    TextManager text;
-    int layer;
-    unsigned char red, green, blue;
-    char pad2BF;
-    float scale;
-};
-
-/* A full-screen colour filter. */
-class clFilterNode : public clMenuNode {
-public:
-    clFilterNode(int frames = 0, unsigned char r_ = 0, unsigned char g_ = 0, unsigned char b_ = 0, int layer_ = 7)
-        : clMenuNode(0, frames), r(r_), g(g_), b(b_), layer(layer_) {}
-    virtual ~clFilterNode();
-    virtual void Draw();
-    unsigned char r, g, b;
-    char pad8B;
-    int layer;
-};
-}
+#include "game/types/nsMenuUtilStringNode.h"
 
 #include "game/types/TextManager.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
@@ -598,7 +563,7 @@ clFlowBtPlease::clFlowBtPlease() {
     trackOwner = entry;
     SetTrack(&trackOwner->tracks[0], lbl_806D9FA8, lbl_806D9FAC, lbl_806D9FD4);
     RankingAdd(&list, entry);
-    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(Course_GetName(g_cupId, g_longRoundFlag, -1));
+    nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(lbl_806D9FC8, lbl_806D9FD0, Course_GetName(g_cupId, g_longRoundFlag, -1), 20);
     text->layer = 5;
     RankingAdd(&list, text);
     entry = new nsMenuUtil::clFilterNode(10, 60, 40, 10, 1);

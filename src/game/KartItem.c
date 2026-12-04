@@ -3,8 +3,9 @@
  * reactions, joints, the per-frame item state machine, the constructor),
  * the destructor and the display block constructor. One unit: the parts
  * share one float literal pool (tools/float_pool_bounds.py).
- * Built with -inline noauto: the state machine calls the item handlers
- * defined above instead of inlining them. */
+ * The state machine calls ItemHandler_Star out of line: four compiled-out
+ * assertions there (ASSUMED) make it too heavy to auto-inline (three are
+ * not enough). */
 /* The kart driver's C++ member objects (KartDriver_InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #pragma cplusplus on
@@ -413,8 +414,16 @@ extern const float lbl_806D2570;
 unsigned char Input_IsItemButtonPressed(void *input);
 int RenderObj_UseItem(struct UseKart *kart, unsigned char force, unsigned char throwBack);
 
+/* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
+ * with four the state machine no longer auto-inlines this handler. */
+#define KARTITEM_ASSERT(cond) ((void)0)
+
 int ItemHandler_Star(KartDriver *kart, void *input)
 {
+    KARTITEM_ASSERT(kart != 0);
+    KARTITEM_ASSERT(input != 0);
+    KARTITEM_ASSERT(kart->starTime >= 0.0f);
+    KARTITEM_ASSERT(kart->itemResult >= 0);
     if (kart->starLocked == 1) {
         return;
     }

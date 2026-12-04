@@ -387,30 +387,17 @@ static inline unsigned int PackColor(int r, int g, int b, int a) {
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
 
-/* nsMenuUtil::clFilterNode: a full screen colour fill (vtable __vt__Q210nsMenuUtil12clFilterNode). */
-namespace nsMenuUtil {
-struct clFilterNode : FadeObj {
-    unsigned char r;
-    unsigned char g;
-    unsigned char b;
-    int layer;
-    clFilterNode() {
-        r = 0;
-        g = 0;
-        b = 0;
-        layer = 7;
-    }
-    ~clFilterNode() {}
-    void Draw() {
-        ResCtrl ctrl;
-        ctrl.mode = 2;
-        ctrl.width = lbl_806DB224;
-        ctrl.height = lbl_806DB274;
-        ctrl.Show(lbl_806DB1E8, lbl_806DB2AC, lbl_806DB194);
-        ctrl.SetColor(PackColor(r, g, b, (unsigned char)(lbl_806DB24C * tracks[0].value)));
-        SpriteHandle_DrawOnce(&ctrl, layer);
-    }
-};
+#include "game/types/nsMenuUtilNodes.h"
+/* nsMenuUtil::clFilterNode's inline members, with this unit's constants. */
+inline nsMenuUtil::clFilterNode::~clFilterNode() {}
+inline void nsMenuUtil::clFilterNode::Draw() {
+    ResCtrl ctrl;
+    ctrl.mode = 2;
+    ctrl.width = lbl_806DB224;
+    ctrl.height = lbl_806DB274;
+    ctrl.Show(lbl_806DB1E8, lbl_806DB2AC, lbl_806DB194);
+    ctrl.SetColor(PackColor(r, g, b, (unsigned char)(lbl_806DB24C * tracks[0].value)));
+    SpriteHandle_DrawOnce(&ctrl, layer);
 }
 typedef nsMenuUtil::clFilterNode FilterNode;
 

@@ -2046,13 +2046,34 @@ piece of the port's C++ ABI bridge) and from typed members.
   constructor (x, y, id, layer, delay, flip), callers pass layer 7 and delay
   20 or 30. Cup_GetPanelSpriteId returns short (lha; the short id parameter
   then needs no extsh). clFlowBtPlease reads its own labels for the track
-  constants (MENUNODE_ZERO/ONE). Left: clFilterNode, whose inline Draw is
-  emitted in clFlowGpPlease and csSceneCoinMilage with each unit's own
-  constants (six labels; one body would need a macro for each); clStringNode
-  (clFlowBtPlease vs clFlowCard, different constructors and TU constants);
+  constants (MENUNODE_ZERO/ONE). clFilterNode is in the same header; its
+  inline dtor and Draw are defined by clFlowGpPlease (FlowGpPleaseNodes.h)
+  and csSceneCoinMilage with their own constants, and clFlowBtPlease,
+  whose weak copies were dropped at link, defines
+  NSMENUUTIL_FILTERNODE_EXTERN.
+  clStringNode is one types/nsMenuUtilStringNode.h too (clFlowBtPlease,
+  clFlowCard; constructor (x, y, text, delay)).
   clCSPartsTARanking, whose full class needs MenuNodeVector.h's PtrVector
   and types/PtrVec.h's PtrVec unified first (both define PtrVecBase; sharing
   PtrVec's base leaves PtrVecData's dtor out of line).
+  clAdjustment (12-04): one types/clAdjustment.h (clAdjustment.cpp,
+  CardCreate_Page.cpp). Left on purpose: clCSAnim (csAnim.c's full struct
+  vs CSParts.h's pad view) needs ResCtrl.h in every CSParts.h user, which
+  renumbers the @N labels of five units (RaceHudResultTA, clCSSceneAccolade,
+  PodiumPose, clCSPartsWindowArrow, clCSResultGP); merge_renames.py drops
+  their active:/extern: entries, so those blocks need fixing by hand.
+  clMnTaskManager: types/clMnTaskManager.h sees it through FlowSceneList (36
+  FlowScene.h users), a stand-in for clYTaskManager<clMnTaskInterface>'s
+  std::list; one class needs <list> in all of them. clMenuInput's second
+  copy (clCSSceneAttract.cpp) is part of a marked fakematch.
+  std::exception / logic_error / length_error (5 copies each): the copies
+  sit in units that hold one MSL C++ template function each (e.g.
+  PtrVector_ConstructFill = __vector_pod<unsigned long>::init(n, value),
+  WarpZoneVector_Insert, STLContainer). The real fix is <stdexcept> and
+  <vector> from build/msl_cw25, but MWCC rejects an explicit instantiation
+  of one member (`template void __vector_pod<...>::init(...)`), so the
+  function has to come back as the implicit instance of the unit that
+  used it, i.e. after a merge with its neighbour.
   std::exception / logic_error / length_error (7) differ only in
   the message holder (WarpErrorString, RingShared, ClStr, SceneString, all
   MSL's _RefCountedPtr<char>); one <stdexcept> header needs those holders
@@ -2411,7 +2432,7 @@ piece of the port's C++ ABI bridge) and from typed members.
     files of src/game went this way, mostly the per-fragment
     `exceptions` / `use_lmw_stmw` / `cplusplus` pairs left by unit
     merges. Not done: headers and .inc files, units outside src/game,
-    `force_active` (link time), WarpZone_FindContainingOBB.c (removing one of
+    `force_active` (link time), WarpDashMgr.c (then WarpZone_FindContainingOBB.c; removing one of
     its pragmas hangs the compiler, the tool now gives a compile 120 s),
     clsound/fn_801913B0.c (changed upstream meanwhile), and the three
     units claimed at the time (clEnemyThink, clEnemyHitPosture,
@@ -2577,6 +2598,13 @@ piece of the port's C++ ABI bridge) and from typed members.
   - EnemyFace TireSprite_Draw: indexed s->vx[i]/vy[i]/vz[i] with one texcoord pair twice: 42-46 off; keeping the reversed second V add: 28.
   - clEnemyParam AI_CalcLapSpeedBonus: the common table without the cast, as &table[0], and declared [1][5] passed as table[0]: 4 off each.
   - clMrrDisp2 clMrrDisp2_CalcCenter: copy then scale in place (fields or a Scale member): 12 off; scaled components in the 3-float constructor: 21.
+  - Unit flag -inline noauto instead of auto_inline/dont_inline pragmas (12-04): landed for clFlowEntryBT, BBox (whole-file pragma) and clFlowNamcam. Not possible: clPCGrass (all .text matches with deferred,noauto but the extab changes), clFlowItem (.sdata changes), BattleContinueScene (dtor_8024F35C needs auto inlining); NamCamFlow's auto_inline off region covers the MnTaskManager functions, too many change without it.
+  - clCSSceneAccoladeTA AccoladeTA_PoolTail: the strings match csSceneCoinMilage's FadeObj (nsMenuUtil::clMenuNode) + std::vector<FadeObj *> code (MslObject, <vector>); a natural fix would rebuild the unit as an MSL unit with that dead holder. Not tried yet (large, string-order risk).
+  - Codegen pragmas each still needed (dropping one changes its function): clFlowCourse (3), csSceneCoinMilage ItemWnd_ShowItem (2), clMrrDisp2 ItemPanel_Draw, clEnemyThink AI_Collide, clCrsDisp dtor, EnmyFaceEffect FaceDrawModel_Draw (2); clEzMenu TickLevelFadeOut's opt_strength_reduction: functions compare equal without it but main.dol does not.
+  - clCSSceneAccoladeTA pool tail: clSpriteNode's destructor is keyed in clCSPartsTARanking.cpp, so constructing nodes here would not emit their RTTI names; the names must come from RTTI records (dynamic_cast or typeid) of a dropped function, as in clFlowGpPlease. Not attempted further.
+  - ClSound SoundMgr_Play: each helper with its own queue cursor (a local in StopExistingVoice and in SoundQueue_Push): 78 off.
+  - amnet TracePacket: &g_amNetTrace[n & 7], g_amNetTrace + (n & 7), [n % 8], index local: Net_SendChannelImpl 18 off, Net_HandleIrqImpl 6 (same shape in amnet_priv.h).
+  - clFlowCard header split (12-04, lane 3, not started): tools/extab_runs.py still reports ~clStringNode (rank 58) as a run of its own between the CardEntry and CardBuy runs, while Draw__clStringNode (59) ends the CardEntry run. Under the -sym on model a section is created by its first generated function, so a file holding only ~clStringNode would come after every earlier-created section; together with the ~30 functions the non-deferred layout un-matches (12-02), the split was not attempted.
 
 ### Who is on what (2026-12-01 15:12Z)
 

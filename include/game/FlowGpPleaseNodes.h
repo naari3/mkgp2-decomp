@@ -24,27 +24,15 @@ static inline void FadeNodeIn(nsMenuUtil::clMenuNode *n) {
     n->tracks[0].SetAll(lbl_806D9E20, lbl_806D9E24, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
 }
 #include "game/types/nsMenuUtilNodes.h"
-namespace nsMenuUtil {
-
-class clFilterNode : public clMenuNode {
-public:
-    clFilterNode(int d, unsigned char r_, unsigned char g_, unsigned char b_, int layer_)
-        : clMenuNode(0, d) {
-        r = r_; g = g_; b = b_; layer = layer_;
-    }
-    virtual ~clFilterNode() {}
-    virtual void Draw() {
-        ResCtrl ctrl;
-        ctrl.mode = 2;
-        ctrl.SetSize(lbl_806D9E7C, lbl_806D9E80);
-        ctrl.Show(lbl_806D9E30, lbl_806D9E34, lbl_806D9E24);
-        unsigned int color = PackRGBA(r, g, b, (unsigned char)(lbl_806D9E78 * tracks[0].value));
-        ctrl.SetColor(color);
-        SpriteHandle_DrawOnce(&ctrl, layer);
-    }
-    unsigned char r, g, b, pad8B;
-    int layer;
-};
+inline nsMenuUtil::clFilterNode::~clFilterNode() {}
+inline void nsMenuUtil::clFilterNode::Draw() {
+    ResCtrl ctrl;
+    ctrl.mode = 2;
+    ctrl.SetSize(lbl_806D9E7C, lbl_806D9E80);
+    ctrl.Show(lbl_806D9E30, lbl_806D9E34, lbl_806D9E24);
+    unsigned int color = PackRGBA(r, g, b, (unsigned char)(lbl_806D9E78 * tracks[0].value));
+    ctrl.SetColor(color);
+    SpriteHandle_DrawOnce(&ctrl, layer);
 }
 
 #endif

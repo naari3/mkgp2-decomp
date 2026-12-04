@@ -12,9 +12,6 @@ typedef float (*MtxPtr)[4];
 extern VtxAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F60[];
-extern const char lbl_806D9280[7];
-extern const char lbl_806D9288[5];
-extern const float lbl_806D927C, lbl_806D9264;
 extern void DList_SetupVtxLayout(VtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
@@ -77,13 +74,13 @@ static inline unsigned char ReadPosition__Bounds(unsigned char *p, BoundsVec *ou
 }
 static inline unsigned char MatrixDirty__Bounds(HSD_JObj *j) {
     unsigned char dirty;
-    if (!j) __assert(lbl_806D9280,0x25d,lbl_806D9288);
+    if (!j) __assert("jobj.h",0x25d,"jobj");
     dirty=0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty=1;
     return dirty;
 }
 static inline void SetupMatrix__Bounds(HSD_JObj *j) {
-    if (!j) __assert(lbl_806D9280,0x47c,lbl_806D9288);
+    if (!j) __assert("jobj.h",0x47c,"jobj");
     if (j && MatrixDirty__Bounds(j)) HSD_JObjSetupMatrixSub(j);
 }
 static inline void Transform__Bounds(HSD_JObj *j, BoundsVec *v) {
@@ -91,8 +88,8 @@ static inline void Transform__Bounds(HSD_JObj *j, BoundsVec *v) {
     PSMTXMultVec((MtxPtr)((char *)j+0x44),v,v);
 }
 static inline void Extend__Bounds(BoundsVec *lo, BoundsVec *hi, BoundsVec *v) {
-    if (lbl_806D927C==lo->x && lbl_806D927C==lo->y && lbl_806D927C==lo->z &&
-        lbl_806D927C==hi->x && lbl_806D927C==hi->y && lbl_806D927C==hi->z) {
+    if (0.0f==lo->x && 0.0f==lo->y && 0.0f==lo->z &&
+        0.0f==hi->x && 0.0f==hi->y && 0.0f==hi->z) {
         lo->x=v->x; lo->y=v->y; lo->z=v->z;
         hi->x=v->x; hi->y=v->y; hi->z=v->z;
     } else {
