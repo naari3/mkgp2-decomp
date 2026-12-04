@@ -29,7 +29,7 @@
       "Kart"
     ],
     "exclude": [
-      "src/game/kartmove/KartMovement_TryJump.c"
+      "src/game/kartmove/KartMovement.cpp"
     ]
   },
   "NokoNoko": {

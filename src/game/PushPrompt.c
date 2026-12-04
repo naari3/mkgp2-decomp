@@ -186,7 +186,7 @@ void clCSPartsMsgWindow::Update()
 void clCSPartsMsgWindow::Draw() {
     if (state != 3) {
         Draw2D_SpriteScaledAlpha((void *)obj, px, py, sx, sy, fade, 0x57F, 0);
-        m20();
+        DrawMessage();
         MnPromptPair_Update(prompts);
     }
 }
@@ -195,5 +195,5 @@ void clCSPartsMsgWindow::Render() {
     MnPromptPair_Draw(prompts);
 }
 
-void clCSPartsMsgWindow::m20() {
+void clCSPartsMsgWindow::DrawMessage() {
 }

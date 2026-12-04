@@ -286,11 +286,6 @@ extern "C" {
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 extern void Sprite_AdvanceAnim(void *s, float dt);
-extern const float lbl_806D86A4;
-extern const float lbl_806D86E8;
-extern const float lbl_806D8674;
-extern const float lbl_806D878C;
-extern const float lbl_806D8790;
 
 }
 
@@ -304,8 +299,6 @@ extern void SpriteHandle_DrawOnce(void *p, int n);
 extern void SpriteAnim_Draw(void *p);
 extern void ChoicePanel_Update(void *self, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(ChoicePanel *self);
-extern const float lbl_806D86A4;
-extern const float lbl_806D86D8;
 
 int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused);
 
@@ -437,7 +430,6 @@ struct ResultFlakes {
 
 extern "C" {
 extern void clCSModel_SetScreenPos(clCSModel *p, float x, float y);
-extern const float lbl_806D8760, lbl_806D86B8, lbl_806D86B4;
 extern void clCSModel_SetAlpha(clCSModel *p, float a);
 extern void clCSModel_SetScale(clCSModel *p, float x, float y, float z);
 extern void clCSModel_SetRotation(clCSModel *p, float x, float y, float z);
@@ -544,10 +536,6 @@ extern unsigned char SoundMgr_Play(int id);
 extern void Sprite_SetAnimTime(void *s, float time);
 extern unsigned char SpriteAnim_IsPlaying(void *s);
 extern void ConfettiField_Update(void *p);
-extern const float lbl_806D8678;
-extern const float lbl_806D8784;
-extern const float lbl_806D86F0;
-extern const float lbl_806D8788;
 
 }
 
@@ -665,19 +653,18 @@ int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused) ;
 
 extern "C" {
 extern int rand(void);
-extern const float lbl_806D86EC, lbl_806D8770, lbl_806D8774, lbl_806D8778, lbl_806D877C, lbl_806D8780;
 
 static inline void ResultSparkle_Reset(ResultSparkle *sub) {
     sub->n = -1;
-    sub->x = sub->y = sub->z = lbl_806D8678;
+    sub->x = sub->y = sub->z = 0.0f;
 }
 
 static inline void ResultStar_Reset(ResultStar *entry) {
     entry->on = -1;
-    entry->x = entry->y = entry->z = lbl_806D8678;
-    entry->rx = entry->ry = entry->rz = lbl_806D8678;
-    entry->vx = entry->vy = entry->vz = lbl_806D8678;
-    entry->scale = lbl_806D8674;
+    entry->x = entry->y = entry->z = 0.0f;
+    entry->rx = entry->ry = entry->rz = 0.0f;
+    entry->vx = entry->vy = entry->vz = 0.0f;
+    entry->scale = 1.0f;
     for (int j = 0; j < 10; ++j) ResultSparkle_Reset(&entry->subs[j]);
 }
 
@@ -694,11 +681,11 @@ static inline void ResultFlakes_Spawn(ResultFlakes *p) {
     for (int i = 0; i < 3; ++i) {
         if (p->e[i].on < 0) {
             p->e[i].on = 0;
-            p->e[i].vx = lbl_806D86EC * (float)-(rand() % 20 + 40);
-            p->e[i].vy = lbl_806D8678;
-            p->e[i].vz = lbl_806D8678;
-            p->e[i].x = lbl_806D8770 + (float)(rand() % 600);
-            p->e[i].y = lbl_806D8774;
+            p->e[i].vx = 0.1f * (float)-(rand() % 20 + 40);
+            p->e[i].vy = 0.0f;
+            p->e[i].vz = 0.0f;
+            p->e[i].x = 400.0f + (float)(rand() % 600);
+            p->e[i].y = -20.0f;
             break;
         }
     }
@@ -716,7 +703,6 @@ extern ResultMessageRecord g_resultMessageRecords[98];
 
 extern "C" {
 extern const float resultscene_rodata_80368704[][4];
-extern const float lbl_806D8758, lbl_806D875C, lbl_806D8760;
 extern void Draw2D_SpriteRGBA(int mode, float x, float y, float r, float g, float b, float alpha, int resource, int flags);
 
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
@@ -740,10 +726,6 @@ extern void ClSound_PlayBgmStream(int ch, int n);
 extern unsigned char ClSound_GetBgmVolume(void);
 extern void clStream_setVolume(int ch, unsigned char vol);
 extern const short lbl_806D8664[4];
-extern const float lbl_806D866C, lbl_806D8670, lbl_806D867C, lbl_806D8680, lbl_806D8684, lbl_806D8688;
-extern const float lbl_806D868C, lbl_806D8690, lbl_806D8694, lbl_806D8698, lbl_806D869C, lbl_806D86A0;
-extern const float lbl_806D86A8, lbl_806D86AC, lbl_806D86B0, lbl_806D86B4, lbl_806D86B8, lbl_806D86BC;
-extern const float lbl_806D86C0, lbl_806D86C4, lbl_806D86C8;
 }
 
 struct ResultDriver { char d[0x384]; ResultDriver(int a, int id, float *mtx, int b, int c, int d); };
@@ -755,16 +737,16 @@ struct ResultKartSlot {
         float r[3][4];
         driver = new ResultDriver(6, n, &out[0][0], 0, 0, 0);
         id = n;
-        x = lbl_806D868C;
+        x = -1000.0f;
         KartMovement_ResetOnGoal(driver);
-        PSMTXScale(s, lbl_806D8674, lbl_806D8674, lbl_806D8674);
+        PSMTXScale(s, 1.0f, 1.0f, 1.0f);
         PSMTXIdentity(m);
         PSMTXConcat(s, m, m);
-        PSMTXRotRad(r, 'Z', lbl_806D8690);
+        PSMTXRotRad(r, 'Z', 0.08726646f);
         PSMTXConcat(r, m, m);
-        PSMTXRotRad(r, 'Y', lbl_806D8694);
+        PSMTXRotRad(r, 'Y', -1.570796f);
         PSMTXConcat(r, m, m);
-        PSMTXTrans(t, lbl_806D8698, lbl_806D8698, lbl_806D869C);
+        PSMTXTrans(t, -100.0f, -100.0f, -40.0f);
         PSMTXConcat(t, m, out);
     }
     ~ResultKartSlot() { KartDriver_Dtor(driver, 1); }
@@ -777,26 +759,26 @@ struct ResultKartSlot {
 
 static inline void KartSlot_Place(ResultKartSlot *k, int i) {
     float t[3][4];
-    k->x = lbl_806D86A4 * (float)i + lbl_806D86A0;
-    PSMTXTrans(t, k->x, lbl_806D86A8, lbl_806D869C);
+    k->x = 30.0f * (float)i + 70.0f;
+    PSMTXTrans(t, k->x, -33.0f, -40.0f);
     PSMTXConcat(t, k->m, k->out);
 }
 static inline void KartSlot_Init(ResultKartSlot **slot, int id, int i) {
     float t[3][4];
     ResultKartSlot *k;
     *slot = new ResultKartSlot(id);
-    (*slot)->x = lbl_806D86A4 * (float)i + lbl_806D86A0;
+    (*slot)->x = 30.0f * (float)i + 70.0f;
     k = *slot;
-    PSMTXTrans(t, k->x, lbl_806D86A8, lbl_806D869C);
+    PSMTXTrans(t, k->x, -33.0f, -40.0f);
     PSMTXConcat(t, k->m, k->out);
 }
 static inline void KartSlot_Init2(ResultKartSlot **karts, int i) {
     float t[3][4];
     ResultKartSlot *k;
     karts[i] = new ResultKartSlot(lbl_803686B8[i]);
-    karts[i]->x = lbl_806D86A4 * (float)i + lbl_806D86A0;
+    karts[i]->x = 30.0f * (float)i + 70.0f;
     k = karts[i];
-    PSMTXTrans(t, k->x, lbl_806D86A8, lbl_806D869C);
+    PSMTXTrans(t, k->x, -33.0f, -40.0f);
     PSMTXConcat(t, k->m, k->out);
 }
 struct ResultKartSet {
@@ -807,11 +789,11 @@ struct ResultKartSet {
         model = new LObjList("cone.dat", 0);
         on = 0;
         on2 = 0;
-        v.x = lbl_806D8678;
-        v.y = lbl_806D8678;
-        v.z = lbl_806D8688;
+        v.x = 0.0f;
+        v.y = 0.0f;
+        v.z = 50.0f;
         CObj_LoadIntoGX(cam, &v);
-        v.z = lbl_806D8678;
+        v.z = 0.0f;
         CObj_ApplyViewport(cam, &v);
         for (i = 0; i < 13; i++) {
             KartSlot_Init2(karts, i);
@@ -856,17 +838,17 @@ struct ResultFade {
         step = 0;
         half = h;
         a.flag = 1;
-        a.x = lbl_806D86AC;
-        a.y = lbl_806D86B0;
-        a.z = lbl_806D8674;
+        a.x = 139.0f;
+        a.y = 171.0f;
+        a.z = 1.0f;
         a.colors[0] = -0x100;
         a.colors[1] = -0x100;
         a.colors[2] = -0x100;
         a.colors[3] = -0x100;
         b.flag = 1;
-        b.x = lbl_806D86AC;
-        b.y = lbl_806D86B0;
-        b.z = lbl_806D8674;
+        b.x = 139.0f;
+        b.y = 171.0f;
+        b.z = 1.0f;
         b.colors[0] = -0x100;
         b.colors[1] = -0x100;
         b.colors[2] = -0x100;
@@ -896,12 +878,12 @@ inline ResultFlakes::ResultFlakes() {
     interval = 0x78;
     a = new clCSModel((void *)"it_l_00_star.dat", 1);
     b = new clCSModel((void *)"k_kira13.dat", 1);
-    clCSModel_SetScreenScale(a, lbl_806D8678, lbl_806D8674);
+    clCSModel_SetScreenScale(a, 0.0f, 1.0f);
     { const ResultVec *v = (const ResultVec *)lbl_803686EC; clCSModel_SetPos(a, lbl_803686EC[0], v->y, v->z); }
-    clCSModel_SetScale(a, lbl_806D86B4, lbl_806D86B4, lbl_806D86B4);
-    clCSModel_SetScreenScale(b, lbl_806D8678, lbl_806D8674);
+    clCSModel_SetScale(a, 0.05f, 0.05f, 0.05f);
+    clCSModel_SetScreenScale(b, 0.0f, 1.0f);
     { const ResultVec *v = (const ResultVec *)lbl_803686F8; clCSModel_SetPos(b, lbl_803686F8[0], v->y, v->z); }
-    clCSModel_SetScale(b, lbl_806D86B8, lbl_806D86B8, lbl_806D86B8);
+    clCSModel_SetScale(b, 0.035f, 0.035f, 0.035f);
     for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }
 
@@ -913,49 +895,44 @@ extern float Saturate_Double(float v, float lo, float hi);
 extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
 extern void Draw2D_SpriteScaledAlpha(int obj, float x, float y, float z, float a, float b, int id, int flag);
 extern void clStream_fade(int a, int b);
-extern const float lbl_806D86DC, lbl_806D86E0, lbl_806D86E4, lbl_806D86F4, lbl_806D86F8, lbl_806D86FC;
-extern const float lbl_806D8700, lbl_806D8704, lbl_806D8708, lbl_806D870C, lbl_806D8710, lbl_806D8714;
-extern const float lbl_806D8718, lbl_806D871C, lbl_806D8720, lbl_806D8724, lbl_806D8728, lbl_806D872C;
-extern const float lbl_806D8730, lbl_806D8734, lbl_806D8738, lbl_806D873C, lbl_806D8740, lbl_806D8744;
-extern const float lbl_806D8748, lbl_806D874C, lbl_806D8750, lbl_806D8754;
 
 static inline void Slot_ResetPose(ResultKartSlot *k) {
     float s[3][4];
     float r[3][4];
-    PSMTXScale(s, lbl_806D8674, lbl_806D8674, lbl_806D8674);
+    PSMTXScale(s, 1.0f, 1.0f, 1.0f);
     PSMTXIdentity(k->m);
     PSMTXConcat(s, k->m, k->m);
-    PSMTXRotRad(r, 'Z', lbl_806D8690);
+    PSMTXRotRad(r, 'Z', 0.08726646f);
     PSMTXConcat(r, k->m, k->m);
-    PSMTXRotRad(r, 'Y', lbl_806D8694);
+    PSMTXRotRad(r, 'Y', -1.570796f);
     PSMTXConcat(r, k->m, k->m);
 }
 
 static inline void Slot_Tilt(ResultKartSlot *k) {
     float x = k->x;
-    if (x < lbl_806D86A0) {
+    if (x < 70.0f) {
         float s[3][4];
         float r[3][4];
-        PSMTXScale(s, lbl_806D8674, lbl_806D8674, lbl_806D8674);
+        PSMTXScale(s, 1.0f, 1.0f, 1.0f);
         PSMTXIdentity(k->m);
         PSMTXConcat(s, k->m, k->m);
-        PSMTXRotRad(r, 'Z', lbl_806D8690);
+        PSMTXRotRad(r, 'Z', 0.08726646f);
         PSMTXConcat(r, k->m, k->m);
-        PSMTXRotRad(r, 'Y', lbl_806D8700 * (lbl_806D8704 * (lbl_806D8674 - (x - lbl_806D86FC) / lbl_806D8708)) + lbl_806D8694);
+        PSMTXRotRad(r, 'Y', 0.017453292f * (10.0f * (1.0f - (x - -70.0f) / 140.0f)) + -1.570796f);
         PSMTXConcat(r, k->m, k->m);
     }
 }
 
 static inline void Slot_Place(ResultKartSlot *k) {
     float t[3][4];
-    PSMTXTrans(t, k->x, lbl_806D86A8, lbl_806D869C);
+    PSMTXTrans(t, k->x, -33.0f, -40.0f);
     PSMTXConcat(t, k->m, k->out);
 }
 
 static inline void Slot_Tick(ResultKartSlot *k) {
-    KartDriver_TriggerSlotC3Action(k->driver, lbl_806D870C);
-    KartDriver_TickAction_79234(k->driver, lbl_806D870C);
-    RenderObj_ItemStateMachine_Timed(k->driver, 0, lbl_806D8678, lbl_806D8678);
+    KartDriver_TriggerSlotC3Action(k->driver, 0.15f);
+    KartDriver_TickAction_79234(k->driver, 0.15f);
+    RenderObj_ItemStateMachine_Timed(k->driver, 0, 0.0f, 0.0f);
 }
 
 static inline void KartSet_Update(ResultKartSet *ks) {
@@ -963,13 +940,13 @@ static inline void KartSet_Update(ResultKartSet *ks) {
     if (ks->on) {
         for (i = 0; i < 13; i++) {
             ResultKartSlot *k;
-            if (ks->on2 == 1 && ks->karts[i]->x >= lbl_806D86A0) continue;
-            ks->karts[i]->x -= lbl_806D86F8;
+            if (ks->on2 == 1 && ks->karts[i]->x >= 70.0f) continue;
+            ks->karts[i]->x -= 0.3f;
             k = ks->karts[i];
-            if (k->x < lbl_806D86FC && ks->on2 == 0) {
+            if (k->x < -70.0f && ks->on2 == 0) {
                 int j = i - 1;
                 if (j < 0) j = 12;
-                k->x = lbl_806D86A4 + ks->karts[j]->x;
+                k->x = 30.0f + ks->karts[j]->x;
                 Slot_ResetPose(ks->karts[i]);
             }
             Slot_Tilt(ks->karts[i]);
@@ -1009,14 +986,14 @@ static inline void Col_SetAlpha(unsigned int *col, int a) {
 
 static inline void Fade_Update(ResultFade *f) {
     if (f->state == 1) {
-        float t = (float)f->timer / lbl_806D86A4;
-        int a = (int)(lbl_806D86E8 * t);
-        float sc = lbl_806D86EC * (lbl_806D8674 - t) + lbl_806D8674;
+        float t = (float)f->timer / 30.0f;
+        int a = (int)(255.0f * t);
+        float sc = 0.1f * (1.0f - t) + 1.0f;
         f->a.scaleX = sc;
         f->a.scaleY = sc;
         Col_SetAlpha(f->a.colors, a);
         Col_SetAlpha(f->b.colors, 0xff - a);
-        if ((float)f->timer >= lbl_806D86A4) f->state = 2;
+        if ((float)f->timer >= 30.0f) f->state = 2;
         f->timer++;
     }
 }

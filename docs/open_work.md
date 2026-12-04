@@ -291,6 +291,28 @@ rename sections). What it showed:
   0, 640, 480, 1, 2048, ... while the target is 640, 480, 2048, 1024, 0, 1,
   512, ...; int arguments for the viewport did not change it. Left as four
   units.
+- 0x80181790 DebugDrawMObj + MObjBuffer + DListUtil (-inline deferred): joined
+  (attempt in /mnt/project-files/decomp/attempts/
+  DListUtil_DebugDrawMObj_MObjBuffer_merge_attempt.c) every function matches
+  except one recursion: under deferred inlining `#pragma inline_depth` is
+  read once at the end of the unit, not per function. JObjTree_SetMObjBuffers
+  needs depth 3 (its target expands 3 tree levels) while
+  JObjTree_SetAdjustColorAlpha needs 5 or more (5 levels; 0x2D4 bytes). The
+  two have the same shape, so one depth cannot give both. Inline wrappers on
+  the recursive call (one: 0x2F0, two: 0x270, target 0x25C) did not get
+  there. Left as three units.
+- 0x8011D890 Resource_LoadTexUV + ResourceSlot + SpriteHandlePool +
+  SpriteHandle: the "mixed versions" are not a blocker. Under GC/2.6
+  Resource_LoadTexUV and SpriteHandlePool build the same (SpriteHandlePool
+  adds only weak copies), and ResourceSlot does once its two TEX helpers are
+  `static inline` (GC/1.3.2 auto-inlined them as plain `static`). The joined
+  file (/mnt/project-files/decomp/attempts/SpriteHandle_Resource_merge_attempt.c:
+  one ResourceSlot view for ResEntry, SpriteHandlePool's own pool-entry view
+  under a macro, GXVert inlines spelled out) compiles, but PreloadResource
+  then inlines ResourceSlot_Load (now defined in the unit) at its first
+  level, while the target calls it out of line at all four. Left as four
+  units; next try: what keeps ResourceSlot_Load out of line (it is large
+  once the TEX helpers are inside it).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
@@ -1859,9 +1881,10 @@ piece of the port's C++ ABI bridge) and from typed members.
   stands (all 17 needed); nothing new was tried.
   Float pool groups lane 2 tried and left split (12-03/04), with the reason:
   (NokoNoko + NokoNoko_Init was merged on the second try, with the C++
-  headers read first.) HomingTarget_Update + HomingMarker: with
-  the rodata definitions visible, HomingTargetRef_Update takes one more
-  pooled base register (stwu -64 instead of -48). KartChoiceRequest +
+  headers read first; HomingTarget_Update + HomingMarker was merged later
+  by another lane, e45c49653. The 20 kart movement pieces are one
+  kartmove/KartMovement.cpp since b361cf365: GC/2.6 for all, auto_inline
+  off.) KartChoiceRequest +
   ChildDraw + ChildDtor: -inline deferred emits functions in reverse source
   order, so the merged file runs from clFaceRank's ctor down to
   clFRnkDisp::Request and the text and data match, but the extab output
