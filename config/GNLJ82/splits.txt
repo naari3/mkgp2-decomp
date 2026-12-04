@@ -131,15 +131,10 @@ game/CObjUnproject.c:
 	extabindex  start:0x8001F544 end:0x8001F550
 	.text       start:0x80030200 end:0x800302EC
 
-game/Scene3D_GetCameraPos.c:
-	extab       start:0x800058D8 end:0x800058E0
-	extabindex  start:0x8001F550 end:0x8001F55C
-	.text       start:0x800302EC end:0x8003031C
-
-game/Scene3D_SetupProjection.c:
-	extab       start:0x800058E0 end:0x800058E8
-	extabindex  start:0x8001F55C end:0x8001F568
-	.text       start:0x8003031C end:0x800303E8
+game/Scene3D.c:
+	extab       start:0x800058D8 end:0x800058E8
+	extabindex  start:0x8001F550 end:0x8001F568
+	.text       start:0x800302EC end:0x800303E8
 
 game/CObjViewport.c:
 	extab       start:0x800058E8 end:0x80005900
@@ -405,15 +400,10 @@ game/model_jobj_ClassInit.c:
 	extabindex  start:0x8001FBA4 end:0x8001FBB0
 	.text       start:0x8003A54C end:0x8003A5A8
 
-game/MJObj_InitMember.c:
-	extab       start:0x80005F08 end:0x80005F10
-	extabindex  start:0x8001FBB0 end:0x8001FBBC
-	.text       start:0x8003A5A8 end:0x8003A608
-
-game/MJObj_SetColor.c:
-	extab       start:0x80005F10 end:0x80005F18
-	extabindex  start:0x8001FBBC end:0x8001FBC8
-	.text       start:0x8003A608 end:0x8003A71C
+game/MJObj.c:
+	extab       start:0x80005F08 end:0x80005F18
+	extabindex  start:0x8001FBB0 end:0x8001FBC8
+	.text       start:0x8003A5A8 end:0x8003A71C
 	.sdata2     start:0x806D24A0 end:0x806D24A8
 
 game/autodata/sdata2_806D24A8.c:
@@ -2671,15 +2661,10 @@ game/autodata/sdata_806CF498.c:
 game/autodata/rodata_80355900.c:
 	.rodata     start:0x80355900 end:0x803559CC
 
-game/SuikaBallObj_Render.c:
-	extab       start:0x8000BE88 end:0x8000BE90
-	extabindex  start:0x8002486C end:0x80024878
-	.text       start:0x801240B4 end:0x801240E4
-
 game/SuikaBallObj.c:
-	extab       start:0x8000BE90 end:0x8000BEB8
-	extabindex  start:0x80024878 end:0x8002489C
-	.text       start:0x801240E4 end:0x80124AE8
+	extab       start:0x8000BE88 end:0x8000BEB8
+	extabindex  start:0x8002486C end:0x8002489C
+	.text       start:0x801240B4 end:0x80124AE8
 	.sdata2     start:0x806D6E58 end:0x806D6EA8
 
 game/ChallengeGoalCamera.c:
@@ -3425,15 +3410,10 @@ game/ShadowCaster.cpp:
 	extabindex  start:0x80026558 end:0x800265C4
 	.text       start:0x801746A8 end:0x80174D94
 
-game/ShadowTreeFree.c:
-	extab       start:0x80010B00 end:0x80010B08
-	extabindex  start:0x800265C4 end:0x800265D0
-	.text       start:0x80174D94 end:0x80175048
-
-game/ShadowTreeClone.c:
-	extab       start:0x80010B08 end:0x80010B10
-	extabindex  start:0x800265D0 end:0x800265DC
-	.text       start:0x80175048 end:0x801752A8
+game/ShadowTree.c:
+	extab       start:0x80010B00 end:0x80010B10
+	extabindex  start:0x800265C4 end:0x800265DC
+	.text       start:0x80174D94 end:0x801752A8
 	.sdata2     start:0x806D8E28 end:0x806D8E38
 
 game/autodata/sdata2_806D8E38.c:

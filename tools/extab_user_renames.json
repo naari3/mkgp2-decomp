@@ -1426,14 +1426,6 @@
     "extab_Backup_PublishShadowCopy_Inline": "@etb_80008340",
     "extabindex_Backup_PublishShadowCopy_Inline": "@eti_80021290"
   },
-  "src/game/SoundMgr_CountActiveSEInstances.c": {
-    "@eti_80023C6C": "@etb_8000B4E4",
-    "@16": "@eti_80023C6C"
-  },
-  "src/game/SoundMgr_PlaySE_Positional.c": {
-    "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
-    "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60"
-  },
   "src/game/clGameBattle.cpp": {
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
@@ -10250,15 +10242,6 @@
     "@452": "@etb_8000B754",
     "@453": "@eti_80024014"
   },
-  "src/game/SuikaBallObj.c": {
-    "__nw__FUl": "Alloc",
-    "@97": "@etb_8000BE90",
-    "@98": "@eti_80024878",
-    "@110": "@etb_8000BE98",
-    "@111": "@eti_80024884",
-    "@136": "@etb_8000BEA0",
-    "@137": "@eti_80024890"
-  },
   "src/game/ChallengeGoalCamera.c": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -10672,12 +10655,6 @@
     "@47": "@etb_800082E0",
     "@48": "@eti_80021200"
   },
-  "src/game/SoundMgr_SE.c": {
-    "@12": "@etb_8000B4CC",
-    "": "@eti_80023C48",
-    "@23": "@etb_8000B4D4",
-    "@24": "@eti_80023C54"
-  },
   "src/game/SpritePairOwner.cpp": {
     "Tick__15SpritePairOwnerFv": "SpritePairOwner_Tick",
     "Reset__15SpritePairOwnerFv": "SpritePairOwner_Reset",
@@ -10694,5 +10671,28 @@
     "@173": "@eti_8002ADD0",
     "@192": "@etb_8001CAF4",
     "@193": "@eti_8002ADDC"
+  },
+  "src/game/SoundMgr_SE.c": {
+    "@12": "@etb_8000B4CC",
+    "": "@eti_80023C48",
+    "@23": "@etb_8000B4D4",
+    "@24": "@eti_80023C54"
+  },
+  "src/game/SoundMgr_PlaySE_Positional.c": {
+    "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
+    "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60"
+  },
+  "src/game/SoundMgr_CountActiveSEInstances.c": {
+    "@eti_80023C6C": "@etb_8000B4E4",
+    "@16": "@eti_80023C6C"
+  },
+  "src/game/SuikaBallObj.c": {
+    "__nw__FUl": "Alloc",
+    "@105": "@etb_8000BE90",
+    "@106": "@eti_80024878",
+    "@118": "@etb_8000BE98",
+    "@119": "@eti_80024884",
+    "@144": "@etb_8000BEA0",
+    "@145": "@eti_80024890"
   }
 }
