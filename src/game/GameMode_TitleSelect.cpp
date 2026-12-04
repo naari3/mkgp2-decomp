@@ -4,12 +4,11 @@
  * Nondeferred generation emits class data in reverse. */
 #include "game/singleton.h"
 
-struct VObj {
-    virtual ~VObj();
-    virtual void Vf0C();
-    virtual void Update();
-    virtual void Draw();
-    unsigned char done;
+#include "game/types/clSceneInterface.h"
+
+/* g_pInputState is deleted through its virtual destructor. */
+struct InputStateObject {
+    virtual ~InputStateObject();
 };
 
 #include "game/types/InputState.h"
@@ -22,7 +21,7 @@ void operator delete(void *);
 extern "C" {
 extern void *Alloc(unsigned long size);
 extern void DEMOPuts(int x, int y, int color, const char *text);
-extern VObj *clCSSceneEnding_Create(int arg);
+extern clSceneInterface *clCSSceneEnding_Create(int arg);
 extern void SprSlot_ClearAll(void);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern char lbl_80328DC8[];

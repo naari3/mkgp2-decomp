@@ -4,7 +4,6 @@
  * emits its own RTTI record, as in the original shadow.cpp/callback.cpp.
  */
 
-struct SRVec3 { float x, y, z; };
 struct SRSList { SRSList *next; void *data; };
 struct HSD_CObj;
 
@@ -50,25 +49,7 @@ static inline void HSD_ShadowSetFlags80(HSD_Shadow *shadow)
     shadow->flags = 0x80;
 }
 
-#include "game/types/clCallback.h"
-
-class clShadow : public clCallback {
-public:
-    clShadow(float far, float near, int width, int height, HSD_LObj *lobj);
-    virtual ~clShadow();
-    virtual void Exec();
-    void SetViewport(float, float, float, float, float, float);
-    void DeleteObject(void *);
-    void AddObject(void *);
-
-private:
-    HSD_Shadow *m_shadow; /* 0x04 */
-    HSD_LObj *m_lobj; /* 0x08 */
-    int m_width; /* 0x0C */
-    int m_height; /* 0x10 */
-    SRVec3 interest; /* 0x14 */
-    SRVec3 direction; /* 0x20 */
-};
+#include "game/types/clShadow.h"
 
 extern "C" {
 typedef struct SRViewingRect {

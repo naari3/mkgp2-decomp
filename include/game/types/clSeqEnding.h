@@ -8,7 +8,7 @@
 struct clSeqEnding : clJobRunner {
     virtual ~clSeqEnding()
     {
-        delete (VObj *)g_pInputState;
+        delete (InputStateObject *)g_pInputState;
         g_pInputState = 0;
         delete scene;
     }
@@ -36,7 +36,7 @@ struct clSeqEnding : clJobRunner {
         SpriteHandle_DrawAllLayersThunk2();
     }
     int state;
-    VObj *scene;
+    clSceneInterface *scene;
     clSeqEnding() {
         state = 0;
         scene = 0;
