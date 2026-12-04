@@ -1270,13 +1270,10 @@ util/bitpack.c:
 	extabindex  start:0x80021A4C end:0x80021A64
 	.text       start:0x80088A5C end:0x80088C7C
 
-game/cLNormal3DWrap_Mgr_GetPeakActiveCount.c:
-	.text       start:0x80088C7C end:0x80088C84
-
 game/cLNormal3DWrap.cpp:
 	extab       start:0x80008F34 end:0x80008FE4
 	extabindex  start:0x80021A64 end:0x80021ADC
-	.text       start:0x80088C84 end:0x80089834
+	.text       start:0x80088C7C end:0x80089834
 	.rodata     start:0x80312810 end:0x80312850
 	.data       start:0x803FE458 end:0x803FE480
 	.sdata      start:0x806CEFD0 end:0x806CEFE0
@@ -1285,21 +1282,10 @@ game/cLNormal3DWrap.cpp:
 game/autodata/sdata2_806D3290.c:
 	.sdata2     start:0x806D3290 end:0x806D33A0
 
-game/AssocTree_FreeAll.c:
-	extab       start:0x80008FE4 end:0x80008FEC
-	extabindex  start:0x80021ADC end:0x80021AE8
-	.text       start:0x80089834 end:0x80089BFC
-
 game/AssocTree.c:
-	.text       start:0x80089BFC end:0x80089C30
-
-game/AssocTree_DeallocateNode.c:
-	extab       start:0x80008FEC end:0x80008FF4
-	extabindex  start:0x80021AE8 end:0x80021AF4
-	.text       start:0x80089C30 end:0x80089C54
-
-game/Allocator_DestroyEntry_Noop.c:
-	.text       start:0x80089C54 end:0x80089C58
+	extab       start:0x80008FE4 end:0x80008FF4
+	extabindex  start:0x80021ADC end:0x80021AF4
+	.text       start:0x80089834 end:0x80089C58
 
 game/CardTaskManager_RenderOverlay.cpp:
 	extab       start:0x80008FF4 end:0x80009260
@@ -1324,17 +1310,9 @@ game/OperationClockState.c:
 	.text       start:0x8008C930 end:0x8008CB3C
 
 game/PlayStats.c:
-	extab       start:0x80009280 end:0x800092B0
-	extabindex  start:0x80021D4C end:0x80021D94
-	.text       start:0x8008CB3C end:0x8008DE60
-
-game/PlayStats_CopyStatsBlock.c:
-	.text       start:0x8008DE60 end:0x8008E33C
-
-game/PlayStats_Clear.c:
-	extab       start:0x800092B0 end:0x800092C0
-	extabindex  start:0x80021D94 end:0x80021DAC
-	.text       start:0x8008E33C end:0x8008E3E0
+	extab       start:0x80009280 end:0x800092C0
+	extabindex  start:0x80021D4C end:0x80021DAC
+	.text       start:0x8008CB3C end:0x8008E3E0
 
 game/TEXBindPaletteEntry.c:
 	extab       start:0x800092C0 end:0x800092D0
