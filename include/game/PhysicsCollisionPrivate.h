@@ -69,7 +69,7 @@ float CollisionTest_CalcPenetration(void *, CollisionObject *, void *);
 void Vec3_Subtract(const void *, const void *, void *);
 void Vec3_Normalize(const void *, void *);
 float Vec3_Distance(const void *, const void *);
-void fn_80057960(void *, float, float, float, float, float, float, float);
+void TornadoEffect_SpawnHitEffect(void *, float, float, float, float, float, float, float);
 double atan2(double, double);
 void KartReaction_Front(void *);
 void KartReaction_Side(void *);

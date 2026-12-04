@@ -12,7 +12,7 @@
 extern unsigned int TornadoEffect_rodata_802EDC30[];
 
 /* --- function index (1 fns, .text 0x80057960..0x800579D8) ---
- * [  0] 0x80057960 size:0x78    global fn_80057960
+ * [  0] 0x80057960 size:0x78    global TornadoEffect_SpawnHitEffect
  */
 
 /* --- forward decls --- */
@@ -23,7 +23,7 @@ extern unsigned int TornadoEffect_rodata_802EDC30[];
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x80057960 size:0x78 */
-void fn_80057960(TornadoEffect *e, float x, float y, float z) {
+void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z) {
     if (e->x14) {
         Vec pos = TE_SPAWN_POS;
         pos.x = x;

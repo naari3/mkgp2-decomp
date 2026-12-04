@@ -2066,6 +2066,14 @@ piece of the port's C++ ABI bridge) and from typed members.
   FlowScene.h users), a stand-in for clYTaskManager<clMnTaskInterface>'s
   std::list; one class needs <list> in all of them. clMenuInput's second
   copy (clCSSceneAttract.cpp) is part of a marked fakematch.
+  std::exception / logic_error / length_error (5 copies each): the copies
+  sit in units that hold one MSL C++ template function each (e.g.
+  PtrVector_ConstructFill = __vector_pod<unsigned long>::init(n, value),
+  WarpZoneVector_Insert, STLContainer). The real fix is <stdexcept> and
+  <vector> from build/msl_cw25, but MWCC rejects an explicit instantiation
+  of one member (`template void __vector_pod<...>::init(...)`), so the
+  function has to come back as the implicit instance of the unit that
+  used it, i.e. after a merge with its neighbour.
   std::exception / logic_error / length_error (7) differ only in
   the message holder (WarpErrorString, RingShared, ClStr, SceneString, all
   MSL's _RefCountedPtr<char>); one <stdexcept> header needs those holders
