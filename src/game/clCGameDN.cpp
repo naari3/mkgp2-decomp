@@ -158,20 +158,8 @@ struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 #include "game/types/ChallengeGoalCamera.h"
-/* The 0x324-byte copy of the kart movement that PredictLanding steps. */
-struct KartMovement {
-    unsigned char pad_000[0x40];
-    float pos[3];
-    unsigned char pad_04C[0x1F8];
-    unsigned char gate244;
-    unsigned char pad_245[0x78];
-    unsigned char airborne;
-    unsigned char pad_2BE[0x16];
-    float steer2d4;
-    unsigned char pad_2D8[0x4C];
-    KartMovement(const KartMovement &src);
-    ~KartMovement();
-};
+/* PredictLanding steps a copy of the kart movement. */
+#include "game/KartMovement.h"
 #include "game/types/HUD.h"
 struct SpriteHandle;
 extern "C" void SpriteHandle_Destroy(SpriteHandle *);
@@ -1466,9 +1454,9 @@ extern "C" void JumpDistanceMode_PredictLanding(clCGameDN *self) {
             break;
         }
     }
-    land.x = self->sim->pos[0];
-    land.y = self->sim->pos[1];
-    land.z = self->sim->pos[2];
+    land.x = self->sim->posXYZ.x;
+    land.y = self->sim->posXYZ.y;
+    land.z = self->sim->posXYZ.z;
     m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
     root.x = m[3];
     root.y = m[7];

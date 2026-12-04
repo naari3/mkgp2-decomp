@@ -52,9 +52,20 @@ typedef struct KartMovement {
     /* +0x058 */ float orientation[4][4]; /* row 3 is the translation */
     /* +0x098 */ float previous[4][4];
     /* +0x0D8 */ float matrixD8[4][4];
-    /* +0x118 */ unsigned char _pad118[0x288 - 0x118];
+    /* +0x118 */ unsigned char _pad118[0x244 - 0x118];
+    /* +0x244 */ unsigned char gate244;
+    /* +0x245 */ unsigned char _pad245[0x288 - 0x245];
     /* +0x288 */ float wheelValues[4]; /* wheel heights */
-    /* +0x298 */ unsigned char _pad298[0x324 - 0x298];
+    /* +0x298 */ unsigned char _pad298[0x2BD - 0x298];
+    /* +0x2BD */ unsigned char airborne;
+    /* +0x2BE */ unsigned char _pad2BE[0x2D4 - 0x2BE];
+    /* +0x2D4 */ float steer2d4;
+    /* +0x2D8 */ unsigned char _pad2D8[0x324 - 0x2D8];
+#ifdef __cplusplus
+    /* clCGameDN's jump-distance mode simulates on a copy (JumpDistanceMode_CopyKartMovement). */
+    KartMovement(const KartMovement &src);
+    ~KartMovement();
+#endif
 } KartMovement;
 
 #endif /* GAME_KARTMOVEMENT_H */

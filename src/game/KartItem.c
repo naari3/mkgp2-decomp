@@ -1991,12 +1991,7 @@ return item;
 
 
 /* ==== game/KartMovement_GetCurrentItemId.c (0x80040600) ==== */
-/* the kart (KartDriver); only the current item id is read here */
-typedef struct KartMovement {
-char _pad_000[0x2C0];
-long currentItemId;
-} KartMovement;
-int KartMovement_GetCurrentItemId(KartMovement *km) {
+int KartMovement_GetCurrentItemId(KartDriver *km) {
 return km->currentItemId;
 }
 
