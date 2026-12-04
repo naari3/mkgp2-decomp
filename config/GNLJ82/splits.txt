@@ -3741,17 +3741,9 @@ game/autodata/rodata_803BD08C.c:
 	.rodata     start:0x803BD08C end:0x803BD0EC
 
 game/EnemyParam_Constants.c:
-	.text       start:0x801DE7B0 end:0x801DE7DC
-
-game/EnemyParam_ReleaseAux.c:
-	extab       start:0x800159E8 end:0x800159F0
-	extabindex  start:0x8002849C end:0x800284A8
-	.text       start:0x801DE7DC end:0x801DE810
-
-game/EnemyParam_GetAux.c:
-	extab       start:0x800159F0 end:0x800159F8
-	extabindex  start:0x800284A8 end:0x800284B4
-	.text       start:0x801DE810 end:0x801DE848
+	extab       start:0x800159E8 end:0x800159F8
+	extabindex  start:0x8002849C end:0x800284B4
+	.text       start:0x801DE7B0 end:0x801DE848
 
 game/clEnemyHitPosture.cpp:
 	extab       start:0x800159F8 end:0x80016490

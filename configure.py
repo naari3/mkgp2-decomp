@@ -1078,8 +1078,6 @@ config.libs = [
             Object(Matching, "game/PathRule.c"),
             Object(Matching, "game/clEnemyParam.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/EnemyParam_Constants.c"),
-            Object(Matching, "game/EnemyParam_ReleaseAux.c"),
-            Object(Matching, "game/EnemyParam_GetAux.c"),
             Object(Matching, "game/clLiveTest.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/clFlashViewer.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"], extab_padding=b""),
             Object(Matching, "game/PlayerData_FromLegacyCard.cpp", extra_cflags=["-Cpp_exceptions on"]),
