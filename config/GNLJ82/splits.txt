@@ -4275,52 +4275,14 @@ game/FlowPanel_SetText.c:
 	extabindex  start:0x8002819C end:0x800281A8
 	.text       start:0x801D8DF8 end:0x801D8E28
 
-game/FlowPanel_SetPos.cpp:
-	extab       start:0x800154D8 end:0x800154E0
-	extabindex  start:0x800281A8 end:0x800281B4
-	.text       start:0x801D8E28 end:0x801D9180
-
-game/FlowPanel_SetLayer.c:
-	.text       start:0x801D9180 end:0x801D919C
-
-game/FlowPanel_Close.cpp:
-	extab       start:0x800154E0 end:0x800154F8
-	extabindex  start:0x800281B4 end:0x800281C0
-	.text       start:0x801D919C end:0x801D92D0
-
-game/FlowPanel_Open.cpp:
-	extab       start:0x800154F8 end:0x80015520
-	extabindex  start:0x800281C0 end:0x800281CC
-	.text       start:0x801D92D0 end:0x801D9890
-
-game/clFlowKart_SetupTextLayout.cpp:
-	extab       start:0x80015520 end:0x80015528
-	extabindex  start:0x800281CC end:0x800281D8
-	.text       start:0x801D9890 end:0x801D9A2C
+game/FlowPanel.c:
+	extab       start:0x800154D8 end:0x80015588
+	extabindex  start:0x800281A8 end:0x80028208
+	.text       start:0x801D8E28 end:0x801DA1C4
 	.rodata     start:0x8039F1C8 end:0x8039FC60
 
 game/autodata/rodata_8039FC60.c:
 	.rodata     start:0x8039FC60 end:0x8039FCB0
-
-game/FlowPanel_Draw.cpp:
-	extab       start:0x80015528 end:0x80015540
-	extabindex  start:0x800281D8 end:0x800281E4
-	.text       start:0x801D9A2C end:0x801D9B70
-
-game/FlowPanelUpdate.cpp:
-	extab       start:0x80015540 end:0x80015558
-	extabindex  start:0x800281E4 end:0x800281F0
-	.text       start:0x801D9B70 end:0x801D9F88
-
-game/FlowPanel_Destroy.c:
-	extab       start:0x80015558 end:0x80015560
-	extabindex  start:0x800281F0 end:0x800281FC
-	.text       start:0x801D9F88 end:0x801DA06C
-
-game/FlowPanelCtor.cpp:
-	extab       start:0x80015560 end:0x80015588
-	extabindex  start:0x800281FC end:0x80028208
-	.text       start:0x801DA06C end:0x801DA1C4
 
 game/clFlowFigure.cpp:
 	extab       start:0x80015588 end:0x8001566C

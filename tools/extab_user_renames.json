@@ -2056,15 +2056,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
-  "src/game/FlowPanel_Close.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
-  },
-  "src/game/FlowPanel_Draw.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dt__7ResCtrlFv": "dtor_80082960"
-  },
   "src/game/ModelBank_Destroy.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -4738,12 +4729,6 @@
     "@1388": "@etb_80014D3C",
     "@1389": "@eti_80027FC8"
   },
-  "src/game/FlowPanelCtor.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init"
-  },
-  "src/game/FlowPanelUpdate.cpp": {
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
-  },
   "src/game/ItemSelectChoiceInit.cpp": {
     "__dt__11TextManagerFv": "dtor_800869D0",
     "@79": "@etb_8001C920",
@@ -6409,11 +6394,6 @@
   },
   "src/game/KartInfoPanel_Draw.cpp": {
     "__dt__11TextManagerFv": "dtor_800869D0"
-  },
-  "src/game/FlowPanel_Open.cpp": {
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/G2DLoad.cpp": {
     "__RTTI__Q29nsG2DLoad14clSprInterface": "lbl_806D00A0",
@@ -10918,5 +10898,28 @@
     "@209": "@eti_80026EB8",
     "@824": "@etb_80011E88",
     "@825": "@eti_80026EC4"
+  },
+  "src/game/FlowPanel.c": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "__dt__7ResCtrlFv": "dtor_80082960",
+    "@138": "@etb_800154D8",
+    "@139": "@eti_800281A8",
+    "@172": "@etb_800154E0",
+    "@173": "@eti_800281B4",
+    "@349": "@etb_800154F8",
+    "@350": "@eti_800281C0",
+    "@397": "@etb_80015520",
+    "@398": "@eti_800281CC",
+    "@434": "@etb_80015528",
+    "@435": "@eti_800281D8",
+    "@520": "@etb_80015540",
+    "@521": "@eti_800281E4",
+    "@566": "@etb_80015558",
+    "@567": "@eti_800281F0",
+    "@600": "@etb_80015560",
+    "@601": "@eti_800281FC"
   }
 }
