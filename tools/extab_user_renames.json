@@ -1384,10 +1384,6 @@
     "extab_BtMode_RenderFrame": "@etb_80009A60",
     "extabindex_BtMode_RenderFrame": "@eti_80022310"
   },
-  "src/game/clItemBoxResponder.c": {
-    "@5": "@etb_80007DA8",
-    "@6": "@eti_80020D38"
-  },
   "src/game/KartAudioChannel_StopSE8a.c": {
     "@9": "@etb_80007700",
     "@10": "@eti_80020918"
@@ -7937,15 +7933,17 @@
     "@7": "@etb_80005F18",
     "@8": "@eti_8001FBC8"
   },
-  "src/game/clItemBoxResponder_Dtor.cpp": {
+  "src/game/clItemBoxResponder.cpp": {
     "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__RTTI__18clItemBoxResponder": "clItemBoxResponder_data_806CEEB8",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@33": "lbl_802EE010",
-    "@16": "@etb_80007DB0",
-    "@17": "@eti_80020D44",
-    "@31": "@etb_80007DB8",
-    "@32": "@eti_80020D50"
+    "@5": "@etb_80007DA8",
+    "@6": "@eti_80020D38",
+    "@53": "lbl_802EE010",
+    "@36": "@etb_80007DB0",
+    "@37": "@eti_80020D44",
+    "@51": "@etb_80007DB8",
+    "@52": "@eti_80020D50"
   },
   "src/game/EffectSpeedAction_SpeedScale_Dtor.cpp": {
     "@112": "@etb_80007F84",
