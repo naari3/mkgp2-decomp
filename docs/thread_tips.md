@@ -1392,18 +1392,29 @@ compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the
 last function of the file after the constructor.
 
-DrawEffect*Fx (7 units, `-inline deferred`, .text 0x800B510C..): not joined.
-The pools of SmokeFx .. CoinFx are contiguous (0x806D53E0..0x806D5850), but
-between KartFx's owned piece (0x806D51A0..51BC) and SmokeFx lie two autodata
-files (0x806D51BC..0x806D53E0) that only KartFx reads: they are the rest of
-KartFx's pool. KartFx's compiled pool has the same 143 values as the target
-run in another order from the 8th word on (target: 2, 0, 1, 0.1, 5, 3, 0.2,
-0.05, 15, 500, -20 ..; ours: 15, 0, 500, -20, 5, 0.2, 1, 0.5 ..), hidden so
-far because postprocess_sdata2 turns the literals into the labels. So
-something that uses 2.0, 0.0, 1.0, 0.1 is generated before the function
-that uses 15.0 / 500.0 / -20.0. Fix that order first, then KartFx can own
-0x806D51A0..0x806D53E0 and the seven units join with `join_units.py
---reverse`.
+DrawEffect*Fx (7 units, `-inline deferred`, .text 0x800B510C..): seven files,
+not one. Each unit's pool has its own copy of the common values (0.0, 1.0,
+0.0174533 appear again in SmokeFx, HitFx, ItemFx, BurstFx, Callbacks and
+CoinFx); one file would have each value once. KartFx's own pool
+(0x806D51BC..0x806D53E0, two autodata files) cannot come home: see "Sprite
+effect" notes above ("KartFx owns only 0x806D51A0..0x806D51BC"). Checked
+again 2026-12-04: eight literals (2, 0, 1, 0.1, 5, 3, 0.2, 0.05) precede
+those of KartFx_MasterTick. Under `-inline deferred` no source construct
+puts a literal in front of the first generated function (tried: unused and
+used inlines with dead branches, `const float` at file and block scope,
+double-to-float folds, local initialisers); only a function generated before
+MasterTick does, and none is in the binary. The sequence appears nowhere else
+in .sdata2, and KartFootEffect.c (the unit before, not deferred) reads its own
+pool at 0x806D5168.
+
+Third batch (2026-12-04): Terrain_FlagsToTypeId.c (+ Terrain_TractionSlip),
+AnimState.c (+ AnimState_GetTotalWeight), VfxLaugh.c (VfxLaugh_Tick +
+VfxLaughInner_Tick, the inner one now on DrawEffect instead of a private
+view), RaceContext.c (RaceContextSlotGet + RaceContext + RaceContextSlot_Dtor:
+one `Slot_IsAlive` returning unsigned char serves every caller, the Dtor is
+declared with its real `void *` return and cast where the array runtime wants
+a destructor), KartPreviewObj.c (+ KartPreview_Draw). join_units.py did not
+see configure lines that end in a comment (`#g2`): fixed.
 
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
