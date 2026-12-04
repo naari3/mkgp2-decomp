@@ -82,7 +82,7 @@ extern "C" clCSSceneCourceAdj *clCSSceneCourceAdj_Create() { return new clCSScen
 void clCSSceneCourceAdj::Destroy() { delete this; }
 extern "C" {
 
-extern float Scene_8015BCC4_bss_806D1590;
+extern float g_courseAdjFov;
 void HSD_CObjSetInterest(void *, const ViewerVec *);
 void HSD_CObjSetRoll(void *, float);
 float HSD_CObjGetFov(void *);
@@ -115,7 +115,7 @@ extern "C" void clCSSceneCourceAdj_LoadViewer(const char *resId, float scale) {
             HSD_CObjSetEyePosition(camera, &g_adjEyePos);
             HSD_CObjSetInterest(camera, &interest);
             HSD_CObjSetRoll(camera, 1.5707964f);
-            Scene_8015BCC4_bss_806D1590 = HSD_CObjGetFov(camera);
+            g_courseAdjFov = HSD_CObjGetFov(camera);
         }
     }
 }

@@ -38,7 +38,7 @@ extern "C++" {
 extern const char lbl_80376220[];
 extern const char lbl_806D923C[4];
 extern void *lbl_803FDF28[], *lbl_803FDF40[];
-extern int lbl_806D15F8, lbl_806D1600, lbl_806D166C, lbl_806D1670;
+extern int g_miyazakiExitRequest, lbl_806D1600, lbl_806D166C, lbl_806D1670;
 void DbgConsole_Init();
 Menu *DbgMenu_Push(const char *);
 void DbgMenu_SetCallback(Menu *, void *);
@@ -68,7 +68,7 @@ extern "C++" clMiyazaki *clMiyazaki_Create() {
 }
 clMiyazaki::clMiyazaki(const char *s) {
         using namespace create_view;
-        create_view::lbl_806D15F8=0;
+        create_view::g_miyazakiExitRequest=0;
         g_miyazakiScene=0;
         create_view::lbl_806D1600=0;
         create_view::DbgConsole_Init();
@@ -131,7 +131,7 @@ void CGameCoin_ProcessInput(InputState *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 extern int lbl_806D1600;
-extern int lbl_806D15F8;
+extern int g_miyazakiExitRequest;
 extern unsigned char lbl_806CFBA1;
 void clMnLabelManager_Free();
 void clMnLabelManager_Update();
@@ -168,8 +168,8 @@ int clMiyazaki::Update() {
     } else {
         view10::DbgMenu_Update();
     }
-    if (view10::lbl_806D15F8 != 0) {
-        switch (view10::lbl_806D15F8) {
+    if (view10::g_miyazakiExitRequest != 0) {
+        switch (view10::g_miyazakiExitRequest) {
         case 1:
             return -4;
         }
@@ -207,8 +207,8 @@ extern const char lbl_80376220[];
 extern const char *g_miyazakiSoundBankNames[9];
 extern const char lbl_806D91E0[8],lbl_806D91E8[8],lbl_806D91F0[8],lbl_806D91F8[8],lbl_806D9200[8],lbl_806D9208[8],lbl_806D9210[8],lbl_806D9218[8],lbl_806D9220[8],lbl_806D9228[8],lbl_806D9230[8],lbl_806D9238[4];
 extern const char lbl_806D91CC[8],lbl_806D91D8[4],lbl_806D9154[8],lbl_806D915C[8],lbl_806D9164[8],lbl_806D916C[8],lbl_806D9174[8],lbl_806D917C[4],lbl_806D9180[4];
-extern int lbl_806D15F8,g_miyazakiFxBank,g_miyazakiFxCount,g_miyazakiViewerMode,lbl_806D1628,lbl_806D1630,lbl_806D1634,lbl_806D1638;
-extern unsigned char g_miyazakiSoundVolume,g_miyazakiSoundParamLine,lbl_806CFB84,lbl_806CFB85;
+extern int g_miyazakiExitRequest,g_miyazakiFxBank,g_miyazakiFxCount,g_miyazakiViewerMode,g_miyazakiViewerTool,g_miyazakiViewerFilter,g_miyazakiAccelHeldFrames,g_miyazakiBrakeHeldFrames;
+extern unsigned char g_miyazakiSoundVolume,g_miyazakiSoundParamLine,g_miyazakiViewerDrawNormals,lbl_806CFB85;
 extern unsigned short g_miyazakiSoundPitch;
 extern float lbl_806D1624;
 extern const float lbl_806D91B0;
@@ -274,7 +274,7 @@ static inline bool ListStreamFiles(Menu *&m,const char *s) {
     if (DVDOpenDir(lbl_806D917C,&dir)!=1) return true;
     while (DVDReadDir(&dir,&entry)!=0) {
         if (entry.isDir==0) {
-            int filter=lbl_806D1630;
+            int filter=g_miyazakiViewerFilter;
             if (filter!=0) {
                 if (filter<=26) {
                     signed char upper=(signed char)(filter+64);
@@ -324,13 +324,13 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
                 CreateSoundKindMenu(s);
                 break;
             }
-            default: lbl_806D15F8=1; break;
+            default: g_miyazakiExitRequest=1; break;
             }
             break;
         }
         return 0;
     case 11:
-        lbl_806D15F8=1;
+        g_miyazakiExitRequest=1;
         return 0;
     case 1:
         switch(cursor) {
@@ -361,12 +361,12 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
         case 3:
             g_miyazakiViewerMode=sub;
             lbl_806D1624=lbl_806D91B0;
-            lbl_806CFB84=1;
-            lbl_806D1628=0;
+            g_miyazakiViewerDrawNormals=1;
+            g_miyazakiViewerTool=0;
             lbl_806CFB85=1;
-            lbl_806D1630=0;
-            lbl_806D1634=0;
-            lbl_806D1638=0;
+            g_miyazakiViewerFilter=0;
+            g_miyazakiAccelHeldFrames=0;
+            g_miyazakiBrakeHeldFrames=0;
             {
                 Menu *streamMenu;
                 if (ListStreamFiles(streamMenu,s)) DMAChannelManager_Init();
@@ -758,7 +758,7 @@ extern clNormal3D *g_miyazakiViewerModel;
 extern float lbl_806D1624;
 extern int g_miyazakiViewerDrawId;
 extern float lbl_806CFB80;
-extern unsigned char lbl_806CFB84;
+extern unsigned char g_miyazakiViewerDrawNormals;
 extern Vec3f g_miyazakiViewerEye;
 extern Vec3f g_miyazakiViewerDir;
 extern const char lbl_80376B78[];
@@ -860,7 +860,7 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
     }
     lbl_806D1624 = 0.0f;
     lbl_806CFB80 = 1.0f;
-    lbl_806CFB84 = 1;
+    g_miyazakiViewerDrawNormals = 1;
     if (g_miyazakiViewerModel->archive != 0) {
         void *arc = Archive_GetCurrent(g_miyazakiViewerModel->archive);
         DebugPrintf(lbl_80376B78, name);
@@ -965,16 +965,16 @@ extern "C++" void MapDebug_UpdateEdit() {
     left = 0;
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (input->GetAccelerator() > lbl_806D9188) {
-        if (lbl_806D1634 == 0) right = 1;
-        lbl_806D1634++;
-    } else lbl_806D1634 = 0;
+        if (g_miyazakiAccelHeldFrames == 0) right = 1;
+        g_miyazakiAccelHeldFrames++;
+    } else g_miyazakiAccelHeldFrames = 0;
     if (input->GetBrake() > lbl_806D9188) {
-        if (lbl_806D1638 == 0) left = 1;
-        lbl_806D1638++;
-    } else lbl_806D1638 = 0;
-    if (lbl_806D1628 == 0) return;
-    if (lbl_806D1628 == 1) {
-        if (input->IsPressed(8)) lbl_806CFB84 = !lbl_806CFB84;
+        if (g_miyazakiBrakeHeldFrames == 0) left = 1;
+        g_miyazakiBrakeHeldFrames++;
+    } else g_miyazakiBrakeHeldFrames = 0;
+    if (g_miyazakiViewerTool == 0) return;
+    if (g_miyazakiViewerTool == 1) {
+        if (input->IsPressed(8)) g_miyazakiViewerDrawNormals = !g_miyazakiViewerDrawNormals;
         MapDebugMoveCamera(input);
         float amount = input->GetAccelerator();
         if (amount > lbl_806D9188) {
@@ -996,7 +996,7 @@ extern "C++" void MapDebug_UpdateEdit() {
             g_miyazakiViewerEye.y -= lbl_806D9190 * delta.y;
             g_miyazakiViewerEye.z -= lbl_806D9190 * delta.z;
         }
-    } else if (lbl_806D1628 == 2) {
+    } else if (g_miyazakiViewerTool == 2) {
         if (input->IsPressed(8)) {
             if (MiyazakiConsole_AddPathNode()) {
                 clPathNode *node = g_miyazakiPathCurrent;
@@ -1091,7 +1091,7 @@ static inline void MapDebugListFiles(const char *base) {
                 if (DVDOpenDir(lbl_806D917C, &dir) != 1) return;
                 while (DVDReadDir(&dir, &entry)) {
                     if (entry.isDir == 0) {
-                        int filter = lbl_806D1630;
+                        int filter = g_miyazakiViewerFilter;
             if (filter != 0) {
                 if (filter <= 26) {
                     char upper = filter + 0x40;
@@ -1116,7 +1116,7 @@ static inline unsigned char MapDebugFindFile(char *dst, unsigned int index) {
     if (DVDOpenDir(lbl_806D917C, &dir) != 1) return 0;
     while (DVDReadDir(&dir, &entry)) {
         if (entry.isDir == 0) {
-            int filter = lbl_806D1630;
+            int filter = g_miyazakiViewerFilter;
             if (filter != 0) {
                 if (filter <= 26) {
                     char upper = filter + 0x40;
@@ -1222,7 +1222,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
             break;
         case 2:
             if (selection < 37) {
-                lbl_806D1630 = selection;
+                g_miyazakiViewerFilter = selection;
                 MapDebugListFiles(base);
             }
             break;
@@ -1232,7 +1232,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
     case 3: MapDebug_UpdateEdit(); return 0;
     case 4:
         OverlayText(1,0,25,base + 0x7DC);
-        switch (lbl_806D1628) {
+        switch (g_miyazakiViewerTool) {
         case 0:
             DbgConsole_Printf(0,26,base + 0x7F4);
             DbgConsole_Printf(0,27,base + 0x814);
@@ -1252,9 +1252,9 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
         if (g_miyazakiViewerCamera && g_miyazakiViewerModel && g_miyazakiViewerCamera->Begin() == 1) {
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(g_miyazakiViewerCamera);
-            if (lbl_806CFB84) clNormal3D_Exec(g_miyazakiViewerModel);
+            if (g_miyazakiViewerDrawNormals) clNormal3D_Exec(g_miyazakiViewerModel);
             Object_RenderJObjTree(g_miyazakiViewerModel, 7);
-            if (lbl_806D1628 == 2) {
+            if (g_miyazakiViewerTool == 2) {
                 MapDebugDrawPath();
             }
             g_miyazakiViewerCamera->End();
@@ -1294,7 +1294,7 @@ extern "C++" {
 extern unsigned char lbl_806CFBA1;
 extern int g_characterId;
 extern PlayerData g_playerData;
-extern int lbl_806D1644, g_miyazakiDemoSelection;
+extern int g_miyazakiDemoMenuLevel, g_miyazakiDemoSelection;
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx;
 extern const char lbl_80376220[];
 extern float lbl_806D9080;
@@ -1404,7 +1404,7 @@ static inline void SelectCharacterMenu(const char *base) {
         DbgMenu_AddItem(menu, lbl_806D913C);
         DbgMenu_AddItem(menu, lbl_806D9144);
         DbgMenu_AddItem(menu, lbl_806D914C);
-        lbl_806D1644 = 1;
+        g_miyazakiDemoMenuLevel = 1;
     }
 }
 
@@ -1413,14 +1413,14 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
     switch (item) {
     case 3: SetScene(clCSSceneEnding_Create(selection)); return 0;
     case 4:
-        switch (lbl_806D1644) {
+        switch (g_miyazakiDemoMenuLevel) {
         case 0: {
             g_miyazakiDemoSelection = selection;
             void *menu = DbgMenu_OpenPopup(base + 0x688, 1);
             if (menu) {
                 DbgMenu_AddItem(menu, lbl_806D90DC);
                 DbgMenu_AddItem(menu, lbl_806D90E4);
-                lbl_806D1644 = 1;
+                g_miyazakiDemoMenuLevel = 1;
             }
             break;
         }
@@ -1435,14 +1435,14 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
         return 0;
     case 9:
     case 10:
-        switch (lbl_806D1644) {
+        switch (g_miyazakiDemoMenuLevel) {
         case 0: {
             g_cupId = selection + 1;
             void *menu = DbgMenu_OpenPopup(base + 0x5D8, 1);
             if (menu) {
                 DbgMenu_AddItem(menu, lbl_806D90EC);
                 DbgMenu_AddItem(menu, lbl_806D90F4);
-                lbl_806D1644 = 1;
+                g_miyazakiDemoMenuLevel = 1;
             }
             break;
         }
@@ -1454,7 +1454,7 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
                 DbgMenu_AddItem(menu, lbl_806D9104);
                 DbgMenu_AddItem(menu, lbl_806D910C);
                 DbgMenu_AddItem(menu, base + 0x6A4);
-                lbl_806D1644 = 2;
+                g_miyazakiDemoMenuLevel = 2;
             }
             break;
         }
@@ -1464,7 +1464,7 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
             if (menu) {
                 DbgMenu_AddItem(menu, base + 0x6BC);
                 DbgMenu_AddItem(menu, lbl_806D9114);
-                lbl_806D1644 = 3;
+                g_miyazakiDemoMenuLevel = 3;
             }
             break;
         }
@@ -1472,7 +1472,7 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
         }
         return 0;
     case 11:
-        switch (lbl_806D1644) {
+        switch (g_miyazakiDemoMenuLevel) {
         case 0:
             g_miyazakiDemoSelection = selection;
             switch (selection) {
@@ -1486,7 +1486,7 @@ static inline int SelectSubmenu(int item, int selection, const char *base) {
                     DbgMenu_AddItem(menu, base + 0x708);
                     DbgMenu_AddItem(menu, base + 0x718);
                     DbgMenu_AddItem(menu, base + 0x728);
-                    lbl_806D1644 = 1;
+                    g_miyazakiDemoMenuLevel = 1;
                 }
                 break;
             }
@@ -1539,7 +1539,7 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
                     DbgMenu_AddItem(menu, lbl_806D909C);
                     DbgMenu_AddItem(menu, lbl_806D90A4);
                     DbgMenu_AddItem(menu, lbl_806D90AC);
-                    lbl_806D1644 = 0;
+                    g_miyazakiDemoMenuLevel = 0;
                 }
                 return 0;
             }
@@ -1552,7 +1552,7 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
                     DbgMenu_AddItem(menu, lbl_806D909C);
                     DbgMenu_AddItem(menu, lbl_806D90A4);
                     DbgMenu_AddItem(menu, lbl_806D90AC);
-                    lbl_806D1644 = 0;
+                    g_miyazakiDemoMenuLevel = 0;
                 }
                 return 0;
             }
@@ -1573,7 +1573,7 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
                     DbgMenu_AddItem(menu, lbl_806D90C0);
                     DbgMenu_AddItem(menu, lbl_806D90C4);
                     DbgMenu_AddItem(menu, lbl_806D90C8);
-                    lbl_806D1644 = 0;
+                    g_miyazakiDemoMenuLevel = 0;
                 }
                 return 0;
             }
@@ -1592,7 +1592,7 @@ extern "C++" int MiyazakiConsole_OnCharacterMenu(int event, int unused, int item
                     DbgMenu_AddItem(menu, base + 0x670);
                     DbgMenu_AddItem(menu, base + 0x67C);
                     DbgMenu_AddItem(menu, lbl_806D90D4);
-                    lbl_806D1644 = 0;
+                    g_miyazakiDemoMenuLevel = 0;
                 }
                 return 0;
             }

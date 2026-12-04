@@ -45,12 +45,12 @@ extern "C" {
 extern MapDebugCamera *g_miyazakiViewerCamera;
 extern clNormal3D *g_miyazakiViewerModel;
 extern unsigned int g_miyazakiViewerMode;
-extern int lbl_806D1628, lbl_806D162C, lbl_806D1630;
-extern int lbl_806D1634, lbl_806D1638;
+extern int g_miyazakiViewerTool, lbl_806D162C, g_miyazakiViewerFilter;
+extern int g_miyazakiAccelHeldFrames, g_miyazakiBrakeHeldFrames;
 extern clPathNode *g_miyazakiPathHead, *g_miyazakiPathCurrent;
 extern Vec3f g_miyazakiViewerEye, g_miyazakiViewerDir;
 extern const char lbl_80376220[];
-extern bool lbl_806CFB84;
+extern bool g_miyazakiViewerDrawNormals;
 extern unsigned char lbl_806CFB85, lbl_806CFBA1;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);

@@ -118,8 +118,8 @@ extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResu
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
 extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
 extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
-extern unsigned char g_finalLapBannerShown, g_lapChangePending, VSMode_FrameUpdate_data_806CF148, lbl_806D12E8;
-extern unsigned char g_vsReadySent, VSMode_FrameUpdate_bss_806D1319, VSMode_FrameUpdate_bss_806D131C[4], g_roundItemChoices[3];
+extern unsigned char g_finalLapBannerShown, g_lapChangePending, VSMode_FrameUpdate_data_806CF148, g_vsFirstFrameDone;
+extern unsigned char g_vsReadySent, VSMode_FrameUpdate_bss_806D1319, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
 extern void* g_rankLog;
@@ -392,7 +392,7 @@ void VSMode_Init(void* self_)
     VSMode_Init_bss_806D1304 = 0;
     VSMode_Init_bss_806D1308 = 0;
     VSMode_FrameUpdate_data_806CF148 = 1;
-    lbl_806D12E8 = 0;
+    g_vsFirstFrameDone = 0;
     g_vsFramesSinceFinish = 0;
     g_totalLaps = row[-1][g_ccClass][g_longRoundFlag].laps;
     g_raceTimeRemaining = row[-1][g_ccClass][g_longRoundFlag].remaining;
@@ -449,7 +449,7 @@ void VSMode_Init(void* self_)
     VSMode_FrameUpdate_bss_806D1319 = 1;
     unsigned long long time = OSGetTime();
     for (i = 0; i < 4; ++i) {
-        VSMode_FrameUpdate_bss_806D131C[i] = 0;
+        g_vsIdleAutoSteer[i] = 0;
         s_vsIdleSince[i] = time;
     }
     ProcessSystemTick("OK live setting");
@@ -560,7 +560,7 @@ clGameBattle::~clGameBattle() {
 
 /* sdata symbols referenced from asm */
 extern unsigned char g_vsRandSeed[4];
-extern unsigned char VSMode_FrameUpdate_bss_806D131C[4];
+extern unsigned char g_vsIdleAutoSteer[4];
 /*
  * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
  * update: the net-play version of RaceScene_FrameUpdate (same file layout as
@@ -588,7 +588,7 @@ extern unsigned int *HSD_RandSeedPtr;
 extern int g_tamagoPickCursor;
 extern int lbl_806D1350;
 extern int VSMode_FrameUpdate_bss_806D1310;
-extern int lbl_806D1314;
+extern int g_vsSeedDelay;
 extern unsigned char g_raceEnded;
 extern PlayerData g_playerData;
 extern unsigned char g_pcbLinkError;
@@ -604,7 +604,7 @@ extern AIItemSlot g_aiItemSlots[];
 extern int g_ccClass;
 extern int g_vsMyPcb;
 extern KartDriver *g_playerRenderObj;
-extern unsigned char lbl_806D12E8;
+extern unsigned char g_vsFirstFrameDone;
 extern unsigned char g_rendererGateFlag;
 extern int g_currentLap;
 extern int g_totalLaps;
@@ -808,13 +808,13 @@ int clGameBattle::Update()
             PlayStats_IncVsPeerCount();
             VoiceQueue_Clear(0);
             VSMode_FrameUpdate_bss_806D1310 = 7;
-            lbl_806D1314 = g_isCommHost ? 0 : 2;
+            g_vsSeedDelay = g_isCommHost ? 0 : 2;
             DebugPrintf("---RACE ----------------------------------------\n");
         }
         return -2;
     }
-    if (lbl_806D1314 != 0) {
-        if (--lbl_806D1314 == 0) {
+    if (g_vsSeedDelay != 0) {
+        if (--g_vsSeedDelay == 0) {
             VsSeedRandom();
         }
         return -2;
@@ -1027,17 +1027,17 @@ int clGameBattle::Update()
                 if (!IsRaceStarted()) {
                     s_vsIdleSince[i] = now;
                 } else if (steer < 0.1f && brake < 0.1f) {
-                    if (!VSMode_FrameUpdate_bss_806D131C[i]) {
+                    if (!g_vsIdleAutoSteer[i]) {
                         long long ms = (now - s_vsIdleSince[i]) / ((*(unsigned int *)0x800000F8 / 4) / 1000);
                         if ((float)ms / 1000.0f >= 4.0f) {
-                            VSMode_FrameUpdate_bss_806D131C[i] = 1;
+                            g_vsIdleAutoSteer[i] = 1;
                         }
                     }
-                    if (VSMode_FrameUpdate_bss_806D131C[i]) {
+                    if (g_vsIdleAutoSteer[i]) {
                         steer = 1.0f;
                     }
                 } else {
-                    VSMode_FrameUpdate_bss_806D131C[i] = 0;
+                    g_vsIdleAutoSteer[i] = 0;
                     s_vsIdleSince[i] = now;
                 }
             }
@@ -1134,8 +1134,8 @@ int clGameBattle::Update()
 
     shadowMode = 0;
     KartItem_UpdateShadowBillboardAndViewport(GetPlayerCarObject(), scene, shadowMode);
-    if (!lbl_806D12E8) {
-        lbl_806D12E8 = 1;
+    if (!g_vsFirstFrameDone) {
+        g_vsFirstFrameDone = 1;
     }
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(g_vsPathManager);

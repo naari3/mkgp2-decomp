@@ -1172,6 +1172,22 @@ generated before it, and writing one would be inventing it), the item units
 `static inline` helpers plain, compile, and list each function's literals in
 symbol order next to the target pool.
 
+Labels that are not floats (the "declared as something else" units): a
+small const aggregate in the pool is a block-scope `static const` of the
+function (DrawNamCamImage.c: `static const GXColor white = {0xFF, 0xFF,
+0xFF, 0xFF};` lands at the pool's first slot). That unit still fails for
+another reason worth knowing: `tan(lbl)` with a float label loads a float,
+but `tan(0.7853982f)` is folded into a double literal, so a float label
+passed to a double parameter cannot simply become a literal.
+
+"compiled pool is longer than the run" often means an over-split unit:
+DrawEffectPool.cpp, VfxSlotMgrShutdown.cpp and VfxSlotMgr.cpp each had the
+profile timer's 1000000.0f and conversion double, the dol has them once
+(0x806D4FDC, 0x806D4FE0), so they are one file; CourseObjectManager_Init.cpp
+(the start-up next to the shutdown, same globals) went in with them. The
+former units' private types stay under other names (MgrVec, MgrSlot) with
+casts at the shared C prototypes.
+
 `OWN_POOL_PADOK=1` skips the inner-padding rule, which has false positives
 (clPlaneHitManager.cpp, CreditMgr.c and TornadoEffect.c link fine;
 TaMode_FrameUpdate.cpp and clSpriteViewer.cpp really lose 4 bytes): only the
