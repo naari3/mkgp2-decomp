@@ -3212,11 +3212,6 @@
     "__RTTI__7clCGame": "data_804ECA88_data_806D03E8",
     "__RTTI__11clJobRunner": "lbl_806D03E0"
   },
-  "src/game/ScoreDisplay.cpp": {
-    "__dt__7ResCtrlFv": "dtor_80082960",
-    "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/clCoinDisp.cpp": {
     "__dt__25VHolder<14clFloatCounter>Fv": "dtor_801F4A80",
     "__dt__7ResCtrlFv": "dtor_80082960",
@@ -4547,7 +4542,7 @@
     "Set__14clFloatCounterFffs": "Tween_Set",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
     "__dt__25VHolder<14clFloatCounter>Fv": "dtor_801F4A80",
-    "__ct__11ChoiceChildFP12ChoiceRenderi": "fn_8023C160",
+    "__ct__10clFaceRankFP12ChoiceRenderi": "fn_8023C160",
     "__ct__11ChoiceOtherFP12ChoiceRenderi": "__ct__12clFaceEffectFP10KartRenderi",
     "__RTTI__16clCDispInterface": "global:data_804EE560_data_806D0798",
     "__RTTI__10clFRnkDisp": "global:data_804EE560_data_806D07A0",
@@ -7666,20 +7661,6 @@
     "@1318": "@eti_800279B0",
     "@1322": "@etb_80013114",
     "@1323": "@eti_800279BC"
-  },
-  "src/game/CoinChallenge.cpp": {
-    "Update__9clCGameYIFv": "MiniGame_CoinChallenge_Update",
-    "__RTTI__7clCGame": "clCGame_RTTI_806D0400",
-    "__RTTI__11clJobRunner": "clJobRunner_RTTI_806D03F8",
-    "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
-    "__ct__3HUDFi": "HUD_Init",
-    "__ct__9CoinIconsFi": "ScoreDisplay_Init",
-    "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
-    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
-    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
-    "__dt__3HUDFv": "HudManager_dtor",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/PcbIdToIpAndModify.c": {
     "@24": "@etb_800082D8",
@@ -10903,5 +10884,21 @@
     "@227": "@eti_8002822C",
     "@250": "@etb_800155A8",
     "@251": "@eti_80028238"
+  },
+  "src/game/CoinChallenge.cpp": {
+    "Update__9clCGameYIFv": "MiniGame_CoinChallenge_Update",
+    "__RTTI__7clCGame": "clCGame_RTTI_806D0400",
+    "__RTTI__11clJobRunner": "clJobRunner_RTTI_806D03F8",
+    "__ct__17CourseEnvironmentFv": "CourseEnvironment_Ctor",
+    "__ct__3HUDFi": "HUD_Init",
+    "__ct__9CoinIconsFi": "ScoreDisplay_Init",
+    "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
+    "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
+    "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
+    "__dt__3HUDFv": "HudManager_dtor",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__dt__7ResCtrlFv": "dtor_80082960",
+    "__ct__7ResCtrlFv": "ResCtrl_Init"
   }
 }

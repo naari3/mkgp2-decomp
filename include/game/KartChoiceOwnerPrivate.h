@@ -19,9 +19,10 @@ struct ChoiceOther : VObject {
     ChoiceOther(ChoiceRender *, int);
     virtual ~ChoiceOther();
 };
-struct ChoiceChild {
-    virtual void _key();
-    ~ChoiceChild();
+/* clFaceRank has no base class; the first virtual declaration fixes its vptr. */
+class clFaceRank {
+public:
+    virtual ~clFaceRank();
     unsigned char hidden;
     ChoiceRender *render;
     int layer;
@@ -29,7 +30,7 @@ struct ChoiceChild {
     float x, y;
     int variant, resource, value, texture, alias;
     float scale;
-    ChoiceChild(ChoiceRender *, int);
+    clFaceRank(ChoiceRender *, int);
 };
 struct ChoiceRoot {
     virtual void _key();
@@ -39,7 +40,7 @@ struct ChoiceRoot {
 };
 struct KartChoiceOwner : ChoiceRoot {
     int layer, phase, choice;
-    ChoiceChild *child;
+    clFaceRank *child;
     ChoiceOther *other;
     VHolder<clFloatCounter> fade, scale;
     ChoiceRender *render;
@@ -84,6 +85,6 @@ void Request__12clFaceEffectFi(ChoiceOther *, int);
 unsigned char IsIdle__12clFaceEffectFv(ChoiceOther *);
 void FadeOut__12clFaceEffectFv(ChoiceOther *);
 void KartChoiceOwner_UpdateChoice(KartChoiceOwner *);
-void ChoiceChild_Draw(ChoiceChild *);
+void ChoiceChild_Draw(clFaceRank *);
 }
 #endif

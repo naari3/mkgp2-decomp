@@ -1,19 +1,5 @@
 #include "game/KartChoiceOwnerPrivate.h"
 
-/* clFaceRank has no base class; the first virtual declaration fixes its vptr. */
-class clFaceRank {
-public:
-    virtual ~clFaceRank();
-    unsigned char hidden;
-    ChoiceRender *render;
-    int layer;
-    int sprites[4];
-    float x, y;
-    int variant, resource, value, texture, alias;
-    float scale;
-    clFaceRank(ChoiceRender *, int);
-};
-
 clFaceRank::~clFaceRank() {
     for (int i = 0; i < 4; ++i) SpriteHandle_Destroy(sprites[i]);
 }
