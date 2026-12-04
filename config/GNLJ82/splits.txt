@@ -5249,19 +5249,16 @@ game/clCSSceneGetRace.cpp:
 game/clCSSceneNextRaceBT.cpp:
 	extab       start:0x8001B840 end:0x8001BA2C
 	extabindex  start:0x8002A608 end:0x8002A680
-	.text       start:0x802253EC end:0x80226640
+	.text       start:0x802253EC end:0x8022664C
+	.ctors      start:0x802E8944 end:0x802E8948
 	.rodata     start:0x803C6E80 end:0x803C6EA8
 	.data       start:0x804EDF30 end:0x804EDF54
 	.sdata      start:0x806D0520 end:0x806D0530
+	.sbss       start:0x806D1A78 end:0x806D1A80
 	.sdata2     start:0x806DB358 end:0x806DB3D0
 
 game/autodata/sdata2_806DB3D0.c:
 	.sdata2     start:0x806DB3D0 end:0x806DB4B8
-
-game/clCSSceneNextRaceBTTimer.cpp:
-	.text       start:0x80226640 end:0x8022664C
-	.ctors      start:0x802E8944 end:0x802E8948
-	.sbss       start:0x806D1A78 end:0x806D1A80
 
 game/clCSSceneNextRaceGP.cpp:
 	extab       start:0x8001BA2C end:0x8001BA88
