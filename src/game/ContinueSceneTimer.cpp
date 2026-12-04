@@ -10,4 +10,4 @@
  */
 extern const int lbl_806DA85C;
 
-extern const int lbl_806D1AB8 = lbl_806DA85C;
+extern const int g_continueTimerStart = lbl_806DA85C;

@@ -20,7 +20,7 @@ extern "C" {
 extern InputState *g_pInputState;
 extern RankLog *g_rankLog;
 extern int g_raceCounter;
-extern int lbl_806D1ACC;
+extern int g_cc150RaceCount;
 extern int g_ccClass;
 extern const float lbl_806DB3D0;
 extern const float lbl_806DB3D4;
@@ -111,7 +111,7 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     panel = new FlowPanel;
     g_raceCounter++;
     if (g_ccClass == 2) {
-        lbl_806D1ACC++;
+        g_cc150RaceCount++;
     }
     if (GetRankLog()) {
         RankLog_OnRoundComplete(GetRankLog());

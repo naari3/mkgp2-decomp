@@ -257,7 +257,7 @@ extern int g_coinRowCount;
 extern int g_coinSparkDelay;
 extern int g_coinSparkAngleIdx;
 extern int g_coinSparkYIdx;
-extern unsigned char lbl_806D1548[8];
+extern unsigned char g_coinChallengeBonusPending[8];
 extern unsigned char g_raceEnded;
 extern int g_coinsCollectedBySlot[];
 extern float g_randTable64[64];
@@ -409,8 +409,8 @@ void CoinSystem_UpdateAll(void)
                 c->count = c->owner->coins;
                 c->owner->coins++;
                 VoiceSystem_CountCoinStreak();
-                if (lbl_806D1548[0] == 1) {
-                    lbl_806D1548[0] = 0;
+                if (g_coinChallengeBonusPending[0] == 1) {
+                    g_coinChallengeBonusPending[0] = 0;
                     c->mode = 2;
                 }
                 if (c->owner->localPlayer == 1) {
@@ -792,7 +792,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     if (g_coinRowCount != 0) CoinCleanup();
     if (mode == 0) goto fail;
     if (!IsCardValid()) mode = 1;
-    lbl_806D1548[0] = 0;
+    g_coinChallengeBonusPending[0] = 0;
     g_coinsCollectedBySlot[0] = 0; g_coinsCollectedBySlot[1] = 0;
     g_coinsCollectedBySlot[2] = 0; g_coinsCollectedBySlot[3] = 0;
     g_itemCoinModel = new clNormal3D(assets + 0x408, 1);

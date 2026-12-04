@@ -214,7 +214,7 @@ extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern unsigned char g_raceEnded;
 extern float g_totalRaceTime;
-extern int lbl_806D1ACC;
+extern int g_cc150RaceCount;
 
 int GetCoinMilage(void *playerData);
 RankSlot *RankSlot_GetByIndex(int i);
@@ -273,7 +273,7 @@ int CalcEarnedCoins(void) {
     mode = g_gameMode;
     if (mode == 0) {
         int c = cc;
-        if (cc == 2 && lbl_806D1ACC > 0) {
+        if (cc == 2 && g_cc150RaceCount > 0) {
             c = 3;
         }
         positionBonus = kPositionGP[c][rank];

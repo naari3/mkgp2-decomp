@@ -4841,7 +4841,7 @@ extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, g_syncCupId;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
 extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
-extern unsigned char g_playConfirmed, g_attractKind13Seen, lbl_806D12E2;
+extern unsigned char g_playConfirmed, g_attractKind13Seen, g_gameOverReturned;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -4916,7 +4916,7 @@ clGame::clGame() {
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
     g_attractKind13Seen = 0;
     g_noCreditAtTitle = noCredit;
-    lbl_806D12E2 = 0;
+    g_gameOverReturned = 0;
     g_allCupsComplete[0] = 0;
     g_allCupsComplete[1] = 0;
     g_allCupsComplete[2] = 0;
@@ -4982,7 +4982,7 @@ extern const float lbl_806D4798; /* 1000.0 */
 
 extern unsigned char g_cardUse;
 extern unsigned char lbl_806D12AE;
-extern unsigned char lbl_806D12AF;
+extern unsigned char g_cardHasUra;
 extern unsigned char g_playConfirmed;
 extern int g_raceCounter;
 extern int g_rankSlotCount;
@@ -5042,7 +5042,7 @@ void RaceFlow_ResetState_FullColdInit(void)
 
     g_cardUse = 0;
     lbl_806D12AE = 0;
-    lbl_806D12AF = 0;
+    g_cardHasUra = 0;
     g_namCamFlag = 0;
     g_raceCounter = 0;
     g_isCommHost = 0;

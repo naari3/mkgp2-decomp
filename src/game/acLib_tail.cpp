@@ -3,11 +3,11 @@
 
 extern "C" {
 MediaConfig g_mediaConfig;
-unsigned int acLib_nm1_bss_80679E34[8];
-unsigned int acLib_nm1_bss_80679E54[32];
-MediaRequestSlot acLib_tail_bss_80679ED4;
+unsigned int g_coinHistory[8];
+unsigned int g_coinPulseTimers[32];
+MediaRequestSlot g_mediaRequestSlot;
 int g_acLibCoinInputDisabled;
-int acLib_tail_bss_806D1AD4;
+int g_coinHistoryPos;
 }
 
 #pragma cplusplus off
@@ -33,15 +33,15 @@ extern "C" int AcLib_Update(void) {
                     AcLib_PollBoardCoins((unsigned char)second, 2);
                 }
             }
-            if (acLib_tail_bss_80679ED4.req.state == 0) {
+            if (g_mediaRequestSlot.req.state == 0) {
                 MediaRequest *req = AmCoin_PopEvent();
                 if (req == 0) {
                     goto done;
                 }
-                CopyMediaRequest(&acLib_tail_bss_80679ED4.req, req);
+                CopyMediaRequest(&g_mediaRequestSlot.req, req);
             }
             {
-                MediaRequest *cur = &acLib_tail_bss_80679ED4.req;
+                MediaRequest *cur = &g_mediaRequestSlot.req;
                 switch ((int)cur->state) {
                 case 1: {
                     int port;
@@ -80,10 +80,10 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     int ret;
     g_acLibCoinInputDisabled = 0;
     for (i = 0; i < 8; i++) {
-        acLib_nm1_bss_80679E34[i] = 0;
-        acLib_nm1_bss_80679E54[i] = 0;
+        g_coinHistory[i] = 0;
+        g_coinPulseTimers[i] = 0;
     }
-    acLib_tail_bss_806D1AD4 = 0;
+    g_coinHistoryPos = 0;
     if (acLib_tail_data_806D0A90 == 0) {
         return 1;
     }

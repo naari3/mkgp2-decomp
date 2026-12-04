@@ -43,8 +43,8 @@ extern const float lbl_806DA30C;
 
 /* Tuning values, set up by the static initializer at the end of the file. */
 extern const float lbl_806D18C8, lbl_806D18CC, lbl_806D18D0, lbl_806D18D4, lbl_806D18D8;
-extern const float lbl_806D18DC, lbl_806D18E0, lbl_806D18E4, lbl_806D18E8, lbl_806D18EC;
-extern const float lbl_806D18F0, lbl_806D18F4, lbl_806D18F8, lbl_806D18FC, lbl_806D1900;
+extern const float lbl_806D18DC, g_enemyHitSpinAngle, lbl_806D18E4, lbl_806D18E8, lbl_806D18EC;
+extern const float lbl_806D18F0, g_enemyDriveType5Speed, g_enemyDriveType6Speed, g_enemyDriveType34Accel, lbl_806D1900;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -527,7 +527,7 @@ int clEnemyHitSlip::IsDone() { return 1; }
 
 void clEnemyHitSlip::Update() {
     Mtx44f m;
-    m.RotY((1.0f / 60.0f) * (lbl_806D18E0 * (float)(60 - this->timer)));
+    m.RotY((1.0f / 60.0f) * (g_enemyHitSpinAngle * (float)(60 - this->timer)));
     m.Mul(this->rot);
     this->rot = m;
 }
@@ -757,7 +757,7 @@ static inline void ForceAction(SteerMgr *self, int state) {
             self->cur = self->actions[state];
             t = self->cur->Start(self->item);
             if (state == 8) {
-                bus->timer28 = lbl_806D18E0 / 60.0f;
+                bus->timer28 = g_enemyHitSpinAngle / 60.0f;
             }
             self->item = 2;
             self->timer = t;
@@ -816,7 +816,7 @@ void SteerMgr_ApplyItemHit(SteerMgr *self, int item, char *other) {
     self->cur = self->actions[st];
     t = self->cur->Start(self->item);
     if (st == 8) {
-        bus->timer28 = lbl_806D18E0 / 60.0f;
+        bus->timer28 = g_enemyHitSpinAngle / 60.0f;
     }
     self->timer = EnemyItemTable_GetDuration(tbl, self->item);
     if (self->item != 0x6b && self->item != 0x102) {
@@ -900,7 +900,7 @@ DriveBehavior::DriveBehavior(void *owner, void *path) : queue(1) {
     flag15 = 0;
     speedScale = lbl_806DA2D0;
     speedFactor = lbl_806DA2DC;
-    acceleration = lbl_806D18FC;
+    acceleration = g_enemyDriveType34Accel;
     waypoint = 0;
     remaining = 0;
     mtx.Identity();
@@ -928,10 +928,10 @@ extern "C" void DriveBehavior_Update(DriveBehavior *self) {
                 case 4:
                     self->direction = 1;
                     self->speedScale = lbl_806DA2D0;
-                    self->acceleration = lbl_806D18FC;
+                    self->acceleration = g_enemyDriveType34Accel;
                     break;
-                case 5: self->speedScale = lbl_806D18F4; break;
-                case 6: self->speedScale = lbl_806D18F8; break;
+                case 5: self->speedScale = g_enemyDriveType5Speed; break;
+                case 6: self->speedScale = g_enemyDriveType6Speed; break;
                 case 10: break;
                 case 11: self->phase = lbl_806DA2D0; break;
                 }
@@ -983,13 +983,13 @@ extern "C" void DriveBehavior_QueueItemReaction(DriveBehavior *self, int wp) {
         case 4:
             self->direction = 1;
             self->speedScale = 0.0f;
-            self->acceleration = lbl_806D18FC;
+            self->acceleration = g_enemyDriveType34Accel;
             break;
         case 5:
-            self->speedScale = lbl_806D18F4;
+            self->speedScale = g_enemyDriveType5Speed;
             break;
         case 6:
-            self->speedScale = lbl_806D18F8;
+            self->speedScale = g_enemyDriveType6Speed;
             break;
         case 11:
             self->phase = 0.0f;
@@ -1017,7 +1017,7 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
     float acceleration;
     float limit;
     float step;
-    acceleration = lbl_806D18FC;
+    acceleration = g_enemyDriveType34Accel;
     speed = lbl_806DA2D0;
     limit = lbl_806D18E4;
     step = lbl_806D18E8;
@@ -1036,8 +1036,8 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
         speed = step * self->direction + self->speedScale;
         break;
     }
-    case 5: speed = lbl_806D18F4; break;
-    case 6: speed = lbl_806D18F8; break;
+    case 5: speed = g_enemyDriveType5Speed; break;
+    case 6: speed = g_enemyDriveType6Speed; break;
     case 7: {
         float current = self->speedScale;
         if (current > limit) self->direction = -1;
@@ -1073,7 +1073,7 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
         self->itemLocked = 0;
         self->flag15 = 0;
         self->speedScale = lbl_806DA2D0;
-        self->acceleration = lbl_806D18FC;
+        self->acceleration = g_enemyDriveType34Accel;
         if (self->flag28) self->flag28 = 0;
         break;
     }
@@ -1106,13 +1106,13 @@ extern const float lbl_806D18D0 = *(const float *)&lbl_806DA368;
 extern const float lbl_806D18D4 = *(const float *)&lbl_806DA358;
 extern const float lbl_806D18D8 = *(const float *)&lbl_806DA358;
 extern const float lbl_806D18DC = *(const float *)&lbl_806DA36C;
-extern const float lbl_806D18E0 = *(const float *)&lbl_806DA368;
+extern const float g_enemyHitSpinAngle = *(const float *)&lbl_806DA368;
 extern const float lbl_806D18E4 = *(const float *)&lbl_806DA370;
 extern const float lbl_806D18E8 = *(const float *)&lbl_806DA374;
 extern const float lbl_806D18EC = *(const float *)&lbl_806DA378;
 extern const float lbl_806D18F0 = *(const float *)&lbl_806DA374;
-extern const float lbl_806D18F4 = *(const float *)&lbl_806DA37C;
-extern const float lbl_806D18F8 = *(const float *)&lbl_806DA380;
-extern const float lbl_806D18FC = *(const float *)&lbl_806DA2D0;
+extern const float g_enemyDriveType5Speed = *(const float *)&lbl_806DA37C;
+extern const float g_enemyDriveType6Speed = *(const float *)&lbl_806DA380;
+extern const float g_enemyDriveType34Accel = *(const float *)&lbl_806DA2D0;
 extern const float lbl_806D1900 = *(const float *)&lbl_806DA384;
 }

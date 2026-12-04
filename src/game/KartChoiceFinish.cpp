@@ -6,8 +6,8 @@
 extern "C" {
 extern const float lbl_806DB9A8, lbl_806DB9AC, lbl_806DB9B0, lbl_806DB9B4;
 extern const float lbl_806DB9C0, lbl_806DB9C4, lbl_806DB9C8, lbl_806DB9CC, lbl_806DB9D0, lbl_806DB9D4;
-extern int g_gameMode, g_pendingEnding, lbl_806D1ACC;
-extern unsigned char lbl_806D12E2;
+extern int g_gameMode, g_pendingEnding, g_cc150RaceCount;
+extern unsigned char g_gameOverReturned;
 extern void *g_rankLog;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
@@ -32,7 +32,7 @@ void *memset(void *, int, unsigned long);
 
 clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     SetSyncTarget(0x34);
-    lbl_806D12E2 = 1;
+    g_gameOverReturned = 1;
     ProcessSystemTick(0);
     PlayStats_EndPlaySession();
     ProcessSystemTick(0);
@@ -80,7 +80,7 @@ clGameOver::~clGameOver() {
     if (SINGLETON_INSTANCE(g_rankLog))
         RankLog_Reset(SINGLETON_INSTANCE(g_rankLog));
     g_pendingEnding = -1;
-    lbl_806D1ACC = 0;
+    g_cc150RaceCount = 0;
     SpriteHandle_Destroy(handle);
     SpriteHandle_ResetAll();
     ResEntry_ReleaseAll();

@@ -3,7 +3,7 @@
 #include "game/FlowScene.h"
 
 /* Defined in clMnCardT0Interface.cpp. */
-extern const int lbl_806D19C8;
+extern const int g_cardFadeLength;
 struct clMnCardErr : clMnTaskInterface {
     virtual ~clMnCardErr();
     virtual void Finish();
