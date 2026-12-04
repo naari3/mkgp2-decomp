@@ -555,8 +555,6 @@ config.libs = [
             Object(Matching, "game/KartChoiceChildDraw.cpp", extab_padding=b""),
             Object(Matching, "game/KartChoiceChildDtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/KartChoiceFinish.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", "-sym on"]),
-            Object(Matching, "game/TripletFaderOwner.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "game/CountdownOwner.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/TaskBucketsCast.cpp", extab_padding=b""),
             Object(Matching, "game/TaskBuckets.cpp", extab_padding=b""),
             Object(Matching, "game/JointTracks.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-rostr", "-inline deferred", "-RTTI on"]),
@@ -1353,8 +1351,6 @@ config.libs = [
             Object(Matching, "game/CupRoundTable_GetInstance.c"),
             Object(Matching, "game/clFlowTitle_PollEntry.cpp"),
             Object(Matching, "game/clFlowTitle.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-rostr", "-inline deferred,auto"]),
-            Object(Matching, "game/fn_801DA700.c"),
-            Object(Matching, "game/fn_801C3108.c"),
             Object(Matching, "game/CupRoundTable_Destroy.c"),
             Object(Matching, "game/HeapBuffer_Destroy.c"),
             Object(Matching, "game/CollisionFile_Load.cpp", mw_version="GC/1.3", extab_padding=b""),
@@ -2104,42 +2100,23 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
 # and relocations stay native.
 DATA_ALIGN4_TUS = [
     "game/autodata/data_803F776C",
-    "game/autodata/data_803F9C3C",
-    "game/autodata/data_8048E34C",
-    "game/autodata/data_80490B14",
-    "game/autodata/data_804EE79C",
     "game/clGame",
     "game/clFlow",
-    "game/VoiceIntro_PushForRaceMode",
-    "game/fn_801B1D5C",
     "game/clFlowEntry",
     "game/ItemBox_ProcessPickup",
     "game/HudFlow",
     "game/PreloadEffectResources",
-    "game/TaMode_Init",
-    "game/anon_80218F40_nm1",
     "game/HudManager",
     "game/clFlowFigureBT",
     "game/clFlowEntryBT",
-    "game/anon_801FD924_nm1",
-    "game/anon_801FD924_tail",
     "sysdolphin/baselib/mobj",
-    "game/CardSetupFlowUpdate",
     "game/ContinueSceneTick",
     "game/Item_KannsyakuDama",
     "game/ItemUseStats",
-    "game/RenderObj_UseItem",
     "game/AcError_LogIfError",
-    "game/fn_801FAFFC",
     "game/KartItem_RenderCb_Modes",
     "game/Item_GunyaGummi",
     "game/ItemObject_Tick",
-    "game/RankDispUpdate",
-    "game/LapDispUpdate",
-    "game/fn_801FAB88",
-    "game/fn_801F52A8",
-    "game/autodata/data_8048E40C",
-    "game/autodata/data_804EC9B4",
     "game/EnemyFace_nm4",
 ]
 
@@ -2189,7 +2166,6 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/clCardErrCheck",
     "game/clMnSystem01Battle",
     "game/clMnSystem01Single",
-    "game/ENo3D",
     "game/CardSetupFlowDraw",
     "game/clMnSystem01",
 ]
@@ -2228,7 +2204,6 @@ def _inject_data_align4_weak_tus() -> None:
 # .comment, whose section-symbol entry carries the alignment for MWLD).
 SDATA2_ALIGN4_TUS = [
     "game/Terrain_FlagsToDebugString",
-    "game/ENo3D",
 ]
 
 
