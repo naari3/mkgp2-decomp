@@ -6,7 +6,7 @@ typedef struct ItemEffectBus {
     void *driver;
     unsigned char bonkPending;
     unsigned char pad05[3];
-    struct KartDriver *nextTarget; /* 0x08: the kart a held item (2E..31) moves on to */
+    struct KartDriver *nextTarget; /* 0x08: the kart a held item (2E..31) moves on to; clEnemyThink::Collide stores the kart that pushed it */
     unsigned int pad0C;
     ItemEffectMask mask;
     ItemEffectMask snapshot;
