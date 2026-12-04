@@ -7,8 +7,8 @@
  */
 extern "C" {
 int PathFollower_GetCooldownSeconds(void);
-int fn_801DE7CC(void);
+int PathFollower_GetCooldown2Seconds(void);
 }
 
 extern const int g_pathFollowerCooldown = PathFollower_GetCooldownSeconds() * 60;
-extern const int lbl_806D189C = fn_801DE7CC() * 60;
+extern const int lbl_806D189C = PathFollower_GetCooldown2Seconds() * 60;

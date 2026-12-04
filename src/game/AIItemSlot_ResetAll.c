@@ -4,7 +4,7 @@ extern int g_tableVariant;
 extern AIItemSlot g_aiItemSlots[8];
 extern const float lbl_806DA298;
 
-void fn_801DC774(void) {
+void AIItemSlot_UpdateAll(void) {
 }
 
 void AIItemSlot_ResetAll(void) {
