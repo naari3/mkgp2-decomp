@@ -111,7 +111,7 @@ struct KartDriver {
     /* 0x2C5 */ unsigned char pad_2C5[0x3];
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;  /* also: section */
-    /* 0x2D0 */ unsigned char forceDraw;  /* also: mode2Enabled, sound, special, startSlot */
+    /* 0x2D0 */ unsigned char forceDraw;  /* also: mode2Enabled, sound, special, startSlot; WeatherSystem and HitMessageOverlay read it as "this is a player's kart" */
     /* 0x2D1 */ unsigned char pad_2D1[0xB];
     /* 0x2DC */ void *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */

@@ -14,12 +14,12 @@
 #include "game/types/WeatherSystem.h"
 
 typedef struct Vec16B { float x,y,z; } Vec16B;
-typedef struct Kart16B { char pad[0x2d0]; unsigned char player; } Kart16B;
+#include "game/types/KartDriver.h"
 extern const float lbl_806D8AD0, kWeatherInitFloatA, kWeatherInitFloatB;
 extern const float lbl_806D8ADC, lbl_806D8AE0, lbl_806D8AE4, lbl_806D8AE8;
 extern const float lbl_806D8AEC, lbl_806D8AF0;
-extern Kart16B *GetKartSlotKartVariant(int);
-extern float *KartDriver_GetKartRootMtx(Kart16B *);
+extern KartDriver *GetKartSlotKartVariant(int);
+extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void PSMTXCopy(const float *, float *);
 extern void Vec3_Subtract(const Vec16B *, const Vec16B *, Vec16B *);
 extern float PSVECSquareMag(const Vec16B *);
@@ -356,7 +356,7 @@ void WeatherSystem_Command(WeatherSystem *c, unsigned int cmd, int arg) {
     }
 }
 
-static inline void KartPosition(Kart16B *k, Vec16B *p) {
+static inline void KartPosition(KartDriver *k, Vec16B *p) {
     p->x=KartDriver_GetKartRootMtx(k)[3];
     p->y=KartDriver_GetKartRootMtx(k)[7];
     p->z=KartDriver_GetKartRootMtx(k)[11];
@@ -366,9 +366,9 @@ void WeatherSystem_Update(WeatherSystem *w) {
         int i;
         g_weatherSystemInitialized=0;
         for (i=0;i<8;++i) {
-            Kart16B *k=GetKartSlotKartVariant(i);
+            KartDriver *k=GetKartSlotKartVariant(i);
             if (k) {
-                if (k->player) w->player=i;
+                if (k->forceDraw) w->player=i;
                 PSMTXCopy(KartDriver_GetKartRootMtx(k), &w->matrix[i][0][0]);
             }
         }
@@ -380,7 +380,7 @@ void WeatherSystem_Update(WeatherSystem *w) {
                 int i;
                 int nearest=-1;
                 float dist;
-                Kart16B *k=GetKartSlotKartVariant(w->player);
+                KartDriver *k=GetKartSlotKartVariant(w->player);
                 KartPosition(k,&p);
                 for (i=0;i<8;++i) {
                     if (i != w->player) {
