@@ -1997,14 +1997,9 @@ game/autodata/data_80421B30.c:
 	.data       start:0x80421B30 end:0x80421B84
 
 game/Item_RarryX.c:
-	extab       start:0x8000B84C end:0x8000B85C
-	extabindex  start:0x80024188 end:0x800241A0
-	.text       start:0x80107040 end:0x80107B00
-
-game/Item_Tick_BikuuriBallBurst.c:
-	extab       start:0x8000B85C end:0x8000B864
-	extabindex  start:0x800241A0 end:0x800241AC
-	.text       start:0x80107B00 end:0x80107C74
+	extab       start:0x8000B84C end:0x8000B864
+	extabindex  start:0x80024188 end:0x800241AC
+	.text       start:0x80107040 end:0x80107C74
 
 game/Item_Explosion.c:
 	extab       start:0x8000B864 end:0x8000B874
