@@ -1517,13 +1517,13 @@ game/TEXLoadPalette.cpp:
 game/OSAlloc_Game.c:
 	extab       start:0x800092E8 end:0x800092F0
 	extabindex  start:0x80021DE8 end:0x80021DF4
-	.text       start:0x8008E9A0 end:0x8008F07C
+	.text       start:0x8008E9A0 end:0x8008F074
 	.rodata     start:0x80313048 end:0x803133E0
 
 game/CardPrinterChecker_States.c:
 	extab       start:0x800092F0 end:0x80009310
 	extabindex  start:0x80021DF4 end:0x80021E24
-	.text       start:0x8008F07C end:0x8008F4CC
+	.text       start:0x8008F074 end:0x8008F4CC
 	.rodata     start:0x803133E0 end:0x803134B0
 
 game/autodata/rodata_803134B0.c:

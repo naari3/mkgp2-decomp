@@ -314,8 +314,3 @@ void *OSAllocFromHeap(int heap, unsigned long size)
     hd->allocated = DLAddFront(hd->allocated, cell);
     return (unsigned char *)cell + HEADERSIZE;
 }
-
-int fn_8008F074(void)
-{
-    return 1;
-}

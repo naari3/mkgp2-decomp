@@ -1,5 +1,5 @@
 /*
- * CardPrinterChecker state handlers and error overlay, 0x8008F07C..0x8008F4CC.
+ * CardPrinterChecker state handlers and error overlay, 0x8008F074..0x8008F4CC.
  * The checker keeps its current state as a C++ pointer-to-member at +0x0.
  */
 
@@ -9,8 +9,8 @@
 
 extern CardPrinterStatePtr CardPrinterChecker_State_CardResetWait_data_803FE8E4; /* State_CleaningWait */
 extern CardPrinterStatePtr CardPrinterChecker_State_CleaningWait_data_803FE8F0; /* State_CardEjectWait */
-extern CardPrinterStatePtr CardPrinterChecker_State_CardEjectWait_data_803FE8FC; /* done */
-extern CardPrinterStatePtr g_printerCheckerStates; /* failed */
+extern CardPrinterStatePtr CardPrinterChecker_State_CardEjectWait_data_803FE8FC; /* State_Finished */
+extern CardPrinterStatePtr g_printerCheckerStates; /* State_Finished, after an error */
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -42,6 +42,13 @@ static void CardPrinterChecker_PoolTitle(void)
 }
 
 #pragma exceptions on
+
+/* The state the checker parks in once the cleaning job ends, with or
+ * without an error: every frame reports the job finished. */
+int CardPrinterChecker_State_Finished(CardPrinterChecker *self)
+{
+    return 1;
+}
 
 int CardPrinterChecker_State_CardEjectWait(CardPrinterChecker *self)
 {

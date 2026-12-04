@@ -61,7 +61,7 @@ extern void clCardPrinterChecker_Ready();
 extern void clCameraChecker_Skip();
 extern void clCameraChecker_Finish();
 extern void clCameraChecker_Ready();
-extern void fn_8008F074();
+extern void CardPrinterChecker_State_Finished();
 extern char data_803FE480_rodata_80312874[];
 extern char lbl_80312884[];
 extern char data_803FE480_rodata_80312894[];
@@ -366,13 +366,13 @@ CardPrinterStatePtr CardPrinterChecker_State_CleaningWait_data_803FE8F0[1] = {
     { 0, -1, (void *)CardPrinterChecker_State_CardEjectWait }
 };
 CardPrinterStatePtr CardPrinterChecker_State_CardEjectWait_data_803FE8FC[1] = {
-    { 0, -1, (void *)fn_8008F074 }
+    { 0, -1, (void *)CardPrinterChecker_State_Finished }
 };
 /* decl: CardPrinterStatePtr */
 void *g_printerCheckerStates[4] = {
     0,
     (void *)0xFFFFFFFF,
-    (void *)fn_8008F074,
+    (void *)CardPrinterChecker_State_Finished,
     0
 };
 /* decl: char * / unsigned int */
