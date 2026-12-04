@@ -6740,25 +6740,10 @@ sysdolphin/baselib/texp_compile.c:
 	.text       start:0x802E1488 end:0x802E17DC
 
 sysdolphin/baselib/texpdag.c:
-	.text       start:0x802E17DC end:0x802E1BC4
-	.sbss2      start:0x806DCF88 end:0x806DCF90
-
-sysdolphin/baselib/texpdag_nm1.c:
-	.text       start:0x802E1BC4 end:0x802E34EC
+	.text       start:0x802E17DC end:0x802E51F4
 	.data       start:0x804FDCF0 end:0x804FDDA8
 	.sdata      start:0x806D0F60 end:0x806D0F70
-
-sysdolphin/baselib/texpdag_merge_nm.c:
-	.text       start:0x802E34EC end:0x802E4CB4
-
-sysdolphin/baselib/texpdag_range.c:
-	.text       start:0x802E4CB4 end:0x802E4F68
-
-sysdolphin/baselib/texpdag_nm2.c:
-	.text       start:0x802E4F68 end:0x802E4FF8
-
-sysdolphin/baselib/texpdag_tail.c:
-	.text       start:0x802E4FF8 end:0x802E51F4
+	.sbss2      start:0x806DCF88 end:0x806DCF90
 
 sysdolphin/baselib/debug.c:
 	.text       start:0x802E51F4 end:0x802E5380
