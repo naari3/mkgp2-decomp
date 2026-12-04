@@ -3,8 +3,8 @@
 #include "game/FlowScene.h"
 
 /* The item-use gauge and its transient marker. Both own their tween objects. */
-struct ItemUseStats;
-struct ItemUseOwner { char pad[0x344]; ItemUseStats *stats; };
+#include "game/types/ItemUseStats.h"
+#include "game/types/KartDriver.h"
 extern "C" {
 int Item_GetResourceId(int);
 int ItemUseStats_GetItemIdIfFlag14(ItemUseStats *);
@@ -19,7 +19,7 @@ extern const float lbl_806DBEC8, lbl_806DBECC, lbl_806DBED0, lbl_806DBED4;
 struct clMrrItemEffect;
 struct clMrrItem {
     virtual ~clMrrItem();
-    ItemUseOwner *owner;
+    KartDriver *owner;
     void *context;
     int state, item, cat568, cat79, bananas, shells, category;
     float x,y,scale;
@@ -29,7 +29,7 @@ struct clMrrItem {
     VHolder<clIntCounter> color, flash;
     VHolder<clFloatCounter> offset;
     clMrrItemEffect *burst;
-    clMrrItem(ItemUseOwner *, int, void *);
+    clMrrItem(KartDriver *, int, void *);
     void SetPos(float px, float py) { x=px; y=py; }
     void Draw(unsigned char);
     void Update();

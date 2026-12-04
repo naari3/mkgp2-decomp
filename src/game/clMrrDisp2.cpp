@@ -57,12 +57,12 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
 }
 
 
-clMrrItem::clMrrItem(ItemUseOwner *o, int id, void *c)
+clMrrItem::clMrrItem(KartDriver *o, int id, void *c)
  : owner(o), context(c), state(0), item(Item_GetResourceId(id)),
- cat568(ItemUseStats_GetCountCat5_6_8(owner->stats)),
- cat79(ItemUseStats_GetCountCat7_9(owner->stats)),
- bananas(ItemUseStats_GetCountBanana(owner->stats)),
- shells(ItemUseStats_GetCountShell(owner->stats)), category(0),
+ cat568(ItemUseStats_GetCountCat5_6_8(owner->itemStats)),
+ cat79(ItemUseStats_GetCountCat7_9(owner->itemStats)),
+ bananas(ItemUseStats_GetCountBanana(owner->itemStats)),
+ shells(ItemUseStats_GetCountShell(owner->itemStats)), category(0),
  x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)),
  alpha(new clIntCounter), size(new clFloatCounter(0.0f)), color(new clIntCounter),
  flash(new clIntCounter), offset(new clFloatCounter(0.0f)), burst(0) {
@@ -80,7 +80,7 @@ clMrrItem::~clMrrItem() { delete burst; burst = 0; }
 
 void clMrrItem::Trigger() {
  if (this->state < 5) {
-  ItemUseStats *s = this->owner->stats;
+  ItemUseStats *s = this->owner->itemStats;
   if (ItemUseStats_GetItemIdIfFlag14(s) > 0) {
    int a = ItemUseStats_GetCountCat5_6_8(s);
    int b = ItemUseStats_GetCountCat7_9(s);
@@ -193,7 +193,7 @@ void clMrrItem::Draw(unsigned char visible) {
     Trigger();
     if (this->state == 2 || this->state == 3) {
         unsigned char changed=0;
-        ItemUseStats *stats=this->owner->stats;
+        ItemUseStats *stats=this->owner->itemStats;
         int count=ItemUseStats_GetCountCat5_6_8(stats);
         int banana=ItemUseStats_GetCountBanana(stats);
         int shell=ItemUseStats_GetCountShell(stats);
@@ -310,11 +310,11 @@ float clMrrDisp2_CalcCenter(clMrrDisp2 *, int, const RivalPosition *);
 #include "game/ItemPanelDrawPrivate.h"
 static inline void DrawPanelItem(clMrrFace *self,float x,float y,float scale) {
     unsigned char visible=self->active;
-    int item=ItemUseStats_GetItemIdIfFlag15(self->render->tail);
+    int item=ItemUseStats_GetItemIdIfFlag15(self->render->itemStats);
     if (item>-1) {
         if (self->item) delete self->item;
-        /* The panel's kart is the owner view; the layer goes in as the context. */
-        self->item=new clMrrItem((ItemUseOwner *)self->render,item,(void *)self->layer);
+        /* The layer goes in as the context. */
+        self->item=new clMrrItem(self->render,item,(void *)self->layer);
     } else if (KartMovement_GetCurrentItemId(self->render)==-1) {
         delete self->item; self->item=0;
     }

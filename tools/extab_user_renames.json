@@ -6303,7 +6303,7 @@
     "Set__14clFloatCounterFffs": "Tween_Set",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__ct__9clMrrItemFP12ItemUseOwneriPv": "clMrrItem_ctor",
+    "__ct__9clMrrItemFP10KartDriveriPv": "clMrrItem_ctor",
     "Set__12clIntCounterFiis": "TweenI_Set",
     "Value__12clIntCounterFv": "TweenI_GetValue",
     "__dt__23VHolder<12clIntCounter>Fv": "dtor_801F2724",

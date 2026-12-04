@@ -1641,7 +1641,7 @@ BendInYawFrame(vel, pitch, &groundY);
 /* ==== game/GabyouItem_BuildOrUpdateAttachTransform.c (0x800dbef8) ==== */
 #include "game/types/ItemObject.h"
 struct Accessory;
-struct DriverTail;
+struct ItemUseStats;
 struct EffectState;
 struct HSD_JObj;
 struct clHitReaction;
@@ -1880,7 +1880,7 @@ return best;
 
 /* ==== game/FinalLapCoinJump_CheckActiveForObject.c (0x800dc638) ==== */
 struct Accessory;
-struct DriverTail;
+struct ItemUseStats;
 struct EffectState;
 struct HSD_JObj;
 struct clHitReaction;

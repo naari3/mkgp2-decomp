@@ -2,17 +2,7 @@
 
 #include "game/ItemClassTable.h"
 
-typedef struct ItemUseStats {
-    unsigned char pad_00[4];
-    int shell;
-    int banana;
-    int cat5_6_8;
-    int cat7_9;
-    unsigned char flag14;
-    unsigned char flag15;
-    unsigned char pad_16[2];
-    int itemId;
-} ItemUseStats;
+#include "game/types/ItemUseStats.h"
 
 static inline void ItemUseStats_DecrementCategory(ItemUseStats *stats, int category)
 {
