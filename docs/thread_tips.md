@@ -1076,7 +1076,7 @@ trees take about 10 GB with `--keep`.
 - Like the homing file, the last 4 bytes before the next TU (0 after 0.7f at 0x806D8794) are alignment padding, and the six strings behind it (" ", "%d00円", ...) open the next TU's pool: a pointer table at 0x80368EB4 in that TU's .rodata uses them.
 - Three things outside the source decide this unit's link and all had to follow the merge: tools/extab_order.json lists the unit's extab order (the new first function goes in front; dropping the `@etb_` label renames is fine, they do not order anything); the unit stays in EXTAB_ALIGN4_TUS; and once the pool is owned the rename entry needs `"#preserve_comment": "1"`, because the rename step reorders the symbol table and a double literal otherwise loses its 8-byte alignment record (mwld then packs it right behind the float in front: every later pool value moves by 4).
 
-## Face rank display TU: game/KartChoiceRequest.cpp, 0x8023B7E4..0x8023C394 (2026-12-04)
+## Face rank display TU: game/KartChoice.cpp (was KartChoiceRequest.cpp, 0x8023B7E4..0x8023C394; KartChoiceSelect.cpp joined in front 12-04) (2026-12-04)
 - KartChoiceChildDraw.cpp (ChoiceChild_Draw) and KartChoiceChildDtor.cpp (clFaceRank ctor/dtor) are the front of the deferred clFRnkDisp file's source: clFaceRank constructor, destructor, ChoiceChild_Draw, then clFRnkDisp. Under the file's flags (`-inline deferred,noauto -RTTI on -rostr`) code, .rodata, .data and .sdata all come out in target order, and the weak `__vt__16clCDispInterface` between the two vtables is dropped at link.
 - It owns .sdata2 0x806DB980..0x806DB9A8 from plain literals (autodata cut into sdata2_806DB6E0.c and sdata2_806DB9A8.c). The 0.2/0.9 pair in front (0x806DB970..) is KartChoiceSelect.cpp's, 0.5/255/30 behind is clGameOver's (KartChoiceFinish.cpp).
 
@@ -1389,6 +1389,45 @@ way; join_units.py now treats such a block as `exceptions on` and the
 compiler makes the entry. That was the cause of the SoundMgr_SE failure
 above.
 
+Lane 2 joins at 0x801D0000 and up (12-04): HudManager.cpp (16 units),
+PathFollower.cpp (+ cooldown __sinit), PathData.c, clEnemyParam.cpp (7),
+CreditHud.cpp (5), PlayerData_GrantItem.c (4), PlayerData.c (6),
+PlayerData_LoadFromCard.cpp, CardSession.cpp, DisplayBuffer.c,
+FlowPanel.c (+ SetText), clMslDisp.cpp, KartChoice.cpp, CardPrintFlow.cpp
+(+ CardPrintConfig's __sinit), and the batch ones (LampTester, EnemyItemTable,
+AIItemSlot, PathRule, ModelBank, ItemModelSet, ItemAliasSprite, ItemUnlockGrid,
+ItemLocalized, CardChar, RaceDigitList, lobj, texpdag). What came up:
+
+- A `__sinit` ends its file: units after it in .text belong to the next TU
+  (PathFollower_Render.. went to PathData.c, SceneRoleTransitions stays out
+  of CardPrintFlow.cpp).
+- C units inside a C++ file: put their bodies in `extern "C" { }` and check
+  each one first with the file's flags (compile both ways, compare .text).
+  A leaf function gets no extab entry either way, so a unit without extab
+  can still sit in an exceptions-on file (AI_GetItemList).
+- A joined unit needs an `extab_padding=` argument whenever any rename in
+  tools/extab_user_renames.json applies: only the extab rules run
+  postprocess_extab_user.py (`extab_padding=b""` is enough). Without it the
+  renames silently do nothing and the link misses `CreditHud_Update` etc.
+- A header that defines `const` tables included into a C++ file gives them
+  internal linkage: AI_CalcLapSpeedBonus_pool.h now marks the tables other
+  files read with POOL_EXTERN.
+- Joining shows two views of one object: AIBaseSpeed had its fields as
+  max, min against the table { 145, 160 } and GetBaseSpeedMax reading the
+  second one; it is { min, max } now. PlayerData 0x19B ("pendingItem" in
+  GrantSpecialItems) is the card title.
+- Two copies of one inline that compile differently stay as two (PlayerData.c
+  RankReached / RankReachedSigned, PlayerData_GrantItem.c Resolve /
+  CheckRemapBytes): merging them changed one function.
+- Not joined: KartChoiceFinish.cpp (its `-sym on` changes the request code),
+  FlowCardCheck.cpp + _hooks (`-sym on` / `-inline deferred,auto` against
+  plain), PlayerData_CupRank + AllCupsCleared3rd (GC/1.2.5n only), the
+  continue screen (ContinueSceneDraw/Tick + SceneRoleRender: the .rodata pool
+  from 0x803EFEA0, see "RsContinue00.cpp" above). The PlayerData units read
+  one message pool at 0x8039C718 from 0x801D4DC0 to past 0x801D6DF0, so they
+  are probably one file in the original; the GC/1.2.5n unit in the middle
+  stops that join for now.
+
 Left for lane 2: Backup_LoadFromMemoryOrInit + PublishShadowCopy +
 GetMinutesSinceBoot (the `BackupWords` word view of g_backupData in
 game/BackupShadowCopy.h against BackupData). Tried and not possible as is: csAnim.c +
@@ -1638,3 +1677,20 @@ joined, with the reason:
 - tools/own_pool.py refuses a pool with alignment padding inside ("mwld
   would close it"); `OWN_POOL_PADOK=1` lets it through, and here the linked
   dol keeps the 4 bytes in front of the double (clean build checked).
+
+## KartItemRender.c and the pool range scan (2026-12-04, fable thread)
+
+- Scan: per unit, the lowest and highest .sdata2 address its target code
+  reads; a unit whose lowest address is below what an earlier unit (in .text
+  order) reads shares a file with it, or the file is `-inline deferred`.
+  It finds interleaved pools that tools/float_pool_bounds.py --groups misses
+  (no shared entry needed).
+- game/KartItemRender.c = KartItem_FlushRender.c + twelve KartItem_RenderCb_*
+  units, 0x80056388..0x80056CB0, `-inline deferred`. Signs: the eight GXColor
+  constants 0x806D28A8..0x806D28C8 sit in REVERSE of the .text order of the
+  callbacks that read them, and the dispatcher that passes the callbacks on
+  is in front of them in .text (behind them in the source, so no forward
+  declarations). The constants are function-local `static const GXColor`:
+  under deferred they are emitted in source order while the functions are
+  generated last to first. A plain local `GXColor c = {...}` copies through
+  the stack (8 bytes more per function) and an all-zero one gets no constant.
