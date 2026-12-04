@@ -35,6 +35,17 @@ typedef clInputInterface InputPlayer;
 #include "game/types/CourseBanner.h"
 
 
+/* The countdown length constant (see ContinueScene.cpp, g_continueTimerStart):
+ * a dynamic const, so the file ends with its static initializer. Nothing in
+ * this file reads its copy and the original kept it all the same (probably a
+ * constant of a header both continue screens include). */
+extern "C" {
+extern const int lbl_806DA85C;
+#pragma force_active on
+extern const int lbl_806D1AC0 = lbl_806DA85C;
+#pragma force_active reset
+}
+
 struct ItemDisplay;
 struct RankLog;
 
