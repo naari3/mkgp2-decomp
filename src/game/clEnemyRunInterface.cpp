@@ -1747,7 +1747,7 @@ extern int EnemyRunChance_Pick(int);
 extern int EnemyRunChance_GetFrames(int);
 extern float EnemyRunChance_GetRate(int);
 extern float lbl_806DA44C;
-void fn_801EC9AC(clEnemyRunInterface *self) {
+void EnemyRun_PickRunChance(clEnemyRunInterface *self) {
     float value;
     int id = EnemyRunChance_Pick(self->kartId);
     if (id != -1) {
@@ -1906,7 +1906,7 @@ typedef struct Holder_801EC6CC {
     void *follower;
 } Holder_801EC6CC;
 
-int fn_801EC6CC(const Holder_801EC6CC *self) {
+int EnemyRun_GetWaypointIndex(const Holder_801EC6CC *self) {
     if (self->follower != 0) {
         return PathFollower_GetWaypointIndex(self->follower);
     }

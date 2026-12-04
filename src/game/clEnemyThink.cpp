@@ -206,13 +206,13 @@ extern void PhysicsState_SetYaw(void *phys, float v);
 extern void PhysicsState_SetPosition(void *phys, float *pos);
 extern int fn_801DD1B0(void *self);
 extern void PhysicsState_SetAvoidance(void *phys, int v);
-extern unsigned int fn_801EC6CC(void *ctx);
+extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
 extern float PhysicsState_GetMatrixYaw(void *phys);
 extern float fn_801EC754(void *phys);
 extern double PhysicsState_GetYaw(void *ctx);
 extern unsigned int ItemHolder_HasItem(void *holder);
 extern int PhysicsState_GetCollidedObject(void *phys);
-extern void fn_801EC9AC(void *phys);
+extern void EnemyRun_PickRunChance(void *phys);
 extern void KartItem_DispatchEffectRenderByState(void *item);
 extern void KartDriver_RenderTimed(void *driver, int pass, int arg);
 extern void KartItem_FlushPendingRender_v2(void *item);
@@ -653,7 +653,7 @@ void AI_Render(clEnemyThink *self, int arg) {
 void AI_PickRunChance(clEnemyThink *self) {
     void *phys = self->run.p;
     if (phys != 0) {
-        fn_801EC9AC(phys);
+        EnemyRun_PickRunChance(phys);
     }
 }
 
@@ -720,7 +720,7 @@ float AI_GetMatrixYaw(clEnemyThink *self) {
 
 unsigned int AI_GetLapDifference(const clEnemyThink *self) {
     void *ctx = self->run.p;
-    return ctx ? fn_801EC6CC(ctx) : (unsigned int)-1;
+    return ctx ? EnemyRun_GetWaypointIndex(ctx) : (unsigned int)-1;
 }
 
 void AI_SetAvoidance(clEnemyThink *self, int v) {
