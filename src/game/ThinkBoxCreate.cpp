@@ -374,7 +374,7 @@ float scale = EnemyParam_GetKartSpeedScales()[kart];
 SetSpeed(ctrl, min * scale, max * scale);
 }
 static inline float LapBonus(void *ctrl, int kart) {
-int rank = KartController_GetRenderObj(ctrl)->airState;
+int rank = KartController_GetRenderObj(ctrl)->rank;
 int lap = KartController_GetRenderObj(ctrl)->lap;
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
@@ -402,7 +402,7 @@ int worst = 0;
 for (int i = 0; i < 4; ++i) {
 void *car = GetPlayerCarBySlot(i);
 if (car) {
-int rank = CarObject_GetRenderObj(car)->airState;
+int rank = CarObject_GetRenderObj(car)->rank;
 if (worst < rank || last == 0) { worst = rank; last = car; }
 }
 }
@@ -414,7 +414,7 @@ int best = 8;
 for (int i = 0; i < 4; ++i) {
 void *car = GetPlayerCarBySlot(i);
 if (car) {
-int rank = CarObject_GetRenderObj(car)->airState;
+int rank = CarObject_GetRenderObj(car)->rank;
 if (rank < best || first == 0) { best = rank; first = car; }
 }
 }
@@ -579,7 +579,7 @@ driver = (KartDriver *)p->driver;
 float *mtx = KartDriver_GetKartRootMtx(driver);
 float z, y, x;
 x=mtx[3]; y=mtx[7]; z=mtx[11];
-p->rankDifference = driver->airState - player->airState;
+p->rankDifference = driver->rank - player->rank;
 p->waypoint = Waypoint_FindNearest(g_pathSystem, 0, x,y,z,lbl_806DA3E8);
 p->nearestKart = -1;
 p->nearestDriver = 0;
@@ -611,7 +611,7 @@ p->playerDistance=dx*dx+dz*dz;
 static inline void FrameFindRank(int &index, int rank, KartDriver *&driver, FramePairRecord *&record) {
 for (; index < 8; ++index) {
 record = &FramePairs()[index];
-if (record && record->driver && record->driver->airState == rank) {
+if (record && record->driver && record->driver->rank == rank) {
 driver = record->driver;
 break;
 }
@@ -679,7 +679,7 @@ p->catchupDistanceSq=lbl_806DA3F4;
 }
 int behindIndex;
 self->flag18 = behindIndex = 0;
-if (player->airState == 0) {
+if (player->rank == 0) {
 KartDriver *behind = 0;
 FramePairRecord *behindRecord;
 FrameFindRank(behindIndex, 1, behind, behindRecord);
@@ -695,7 +695,7 @@ self->flag18 = 1;
 }
 int aheadIndex;
 self->flag19 = aheadIndex = 0;
-if (player->airState == 5) {
+if (player->rank == 5) {
 KartDriver *ahead = 0;
 FramePairRecord *aheadRecord;
 FrameFindRank(aheadIndex, 4, ahead, aheadRecord);
@@ -850,7 +850,7 @@ GPSetSpeed(ctrl, min, max);
 }
 static inline float GPLapBonus(void *ctrl, int kart) {
 int lap;
-int rank = KartController_GetRenderObj(ctrl)->airState;
+int rank = KartController_GetRenderObj(ctrl)->rank;
 lap = KartController_GetRenderObj(ctrl)->lap;
 {
 int difference = AI_GetLapDifference(ctrl);
@@ -858,8 +858,8 @@ return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
 }
 static inline float GPDistanceBonus(GPOwner *self, void *ctrl, int kart) {
-int rank = KartController_GetRenderObj(ctrl)->airState;
-return AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj(self->common.car)->airState, rank);
+int rank = KartController_GetRenderObj(ctrl)->rank;
+return AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj(self->common.car)->rank, rank);
 }
 static inline int HasFlags(ItemEffectBus *status, unsigned long long mask) {
 unsigned long long flags = status->mask;
@@ -927,7 +927,7 @@ int i;
 int distance;
 AIPairRecord *base;
 min += bonus; max += bonus;
-rank = ((KartDriver *)record->driver)->airState;
+rank = ((KartDriver *)record->driver)->rank;
 if (rank > 0) {
 AIPairRecord *other = 0;
 distance = 1;
@@ -936,7 +936,7 @@ base = g_aiPairRecords;
 while (i < 8) {
 other = &base[i];
 driver = (KartDriver *)other->driver;
-if (driver && (candidateRank = driver->airState, targetRank = rank - distance, targetRank == candidateRank)) {
+if (driver && (candidateRank = driver->rank, targetRank = rank - distance, targetRank == candidateRank)) {
 if (driver->slot < 0 || driver->slot > 3) break;
 if (candidateRank == 0) {
 bonus = FollowBonus(self, record, other, 1);
@@ -1114,7 +1114,7 @@ int laps;
 int difference;
 laps = g_totalLaps - KartController_GetRenderObj_p7(ctrl)->lap;
 difference = AI_GetLapDifference(ctrl);
-rank = KartController_GetRenderObj_p7(ctrl)->airState;
+rank = KartController_GetRenderObj_p7(ctrl)->rank;
 if (!AI_CheckItemSuppression(kart, laps, difference)) return;
 int hitTimer;
 Decrement_p7(ctrl->hitTimer, hitTimer);
@@ -1430,22 +1430,22 @@ cup = (long)g_cupId;
 round = (long)g_roundIndex;
 min = GetBaseSpeedMin(param, cup, round);
 max = GetBaseSpeedMax(param, cup, round);
-drank = KartController_GetRenderObj(ctrl)->airState;
+drank = KartController_GetRenderObj(ctrl)->rank;
 usePrimary = 1;
 p = Read_U32;
 for (i = 0; i < 8; ++i, ++p) {
 void *other = *p;
 if (other && ctrl != other) {
 if (KartController_GetRenderObj(other)->chara == 6) {
-if (drank < KartController_GetRenderObj(ctrl)->airState) usePrimary = 0;
+if (drank < KartController_GetRenderObj(ctrl)->rank) usePrimary = 0;
 }
 }
 }
 if (usePrimary) reference = CarObject_GetRenderObj(self->car);
 else reference = CarObject_GetRenderObj(self->partnerCar);
-bonus = AI_CalcDistanceSpeedBonus(kart, reference->airState, drank);
+bonus = AI_CalcDistanceSpeedBonus(kart, reference->rank, drank);
 min += bonus; max += bonus;
-rank = KartController_GetRenderObj(ctrl)->airState;
+rank = KartController_GetRenderObj(ctrl)->rank;
 lap = KartController_GetRenderObj(ctrl)->lap;
 bonus = PairLapBonus(ctrl, kart, rank, lap);
 min += bonus; max += bonus;
@@ -1499,7 +1499,7 @@ int laps = g_totalLaps - KartController_GetRenderObj(ctrl)->lap;
 int use;
 int difference = AI_GetLapDifference(ctrl);
 void *target;
-decisionValue = KartController_GetRenderObj(ctrl)->airState;
+decisionValue = KartController_GetRenderObj(ctrl)->rank;
 use = 0;
 target = KartController_GetRenderObj(ctrl);
 if (AI_CheckItemSuppression(kart, laps, difference)) {
@@ -1688,10 +1688,10 @@ record = &g_aiPairRecords[kart];
 param = GetEnemyParam();
 min = GetBaseSpeedMin(param, cup = g_cupId, round = g_roundIndex);
 max = GetBaseSpeedMax(param, cup, round);
-{ rank1 = KartController_GetRenderObj(ctrl)->airState;
-bonus = AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj(self->car)->airState, rank1); }
+{ rank1 = KartController_GetRenderObj(ctrl)->rank;
+bonus = AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj(self->car)->rank, rank1); }
 min += bonus; max += bonus;
-rank = KartController_GetRenderObj(ctrl)->airState;
+rank = KartController_GetRenderObj(ctrl)->rank;
 lap = KartController_GetRenderObj(ctrl)->lap;
 bonus = AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, AI_GetLapDifference(ctrl), rank);
 min += bonus; max += bonus;

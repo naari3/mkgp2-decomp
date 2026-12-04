@@ -6110,7 +6110,7 @@ entry = entries;
 for (i = 0; i < 8; entry++, i++) {
 if (entry->id != -1) {
 entry->f32 = scalar - entry->kart->lap;
-entry->player = entry->kart->airState;
+entry->player = entry->kart->rank;
 if (entry->f32 < -1) entry->f32 = -1;
 if (TickPlayerRank(entry) < minRank && entry->participant) {
 minRank = TickPlayerRank(entry);

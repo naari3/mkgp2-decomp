@@ -1167,7 +1167,7 @@ void RankLog_UpdatePerFrame(void)
     if (g_raceEnded != 0) {
         return;
     }
-    air = CarObject_GetRenderObj(car)->airState;
+    air = CarObject_GetRenderObj(car)->rank;
     section = CarObject_GetRenderObj(car)->coins;
     float *m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
     Vec pos = {0.0f, 0.0f, 0.0f};

@@ -582,7 +582,7 @@ static inline KartDriver *FindActiveKart() {
     KartDriver *kart = 0;
     for (int i = 0; i < 8; i++) {
         KartDriver *k = GetKartSlotKartVariant(i);
-        if (k && k->airState == 0) {
+        if (k && k->rank == 0) {
             kart = k;
             break;
         }
