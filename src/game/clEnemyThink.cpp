@@ -33,7 +33,6 @@ extern int g_roundIndex, g_cupId;
 #include "game/types/EnemyKartParts.h"
 #include "game/AIOwn.h"
 
-struct AIIncomingItem;
 struct AICollisionDriver;
 
 class clItemBoxResponder {
@@ -45,27 +44,18 @@ public:
     int registered;
 };
 
-class clHitReaction {
-public:
-    clHitReaction();
-    virtual int ApplyIncomingItem(AIIncomingItem *item);
-    virtual void Method1();
-    virtual int Collide(AICollisionDriver *other);
-    virtual int Method3();
-    virtual int CancelItem() = 0;
-    virtual unsigned int GrantItem(int item, unsigned char force) = 0;
-    virtual ~clHitReaction();
-};
+#include "game/types/clHitReaction.h"
+#include "game/types/ItemObject.h"
 
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
     clEnemyThink(int chara, int id, int character, int arg);
     virtual int Respond(float *x, float *y, float *z);
     virtual ~clEnemyThink();
-    virtual int ApplyIncomingItem(AIIncomingItem *item);
-    virtual int Collide(AICollisionDriver *other);
+    virtual unsigned char ApplyIncomingItem(ItemObject *item, int id);
+    virtual unsigned char Collide(KartDriver *other);
     virtual int CancelItem();
-    virtual unsigned int GrantItem(int item, unsigned char force);
+    virtual unsigned char GrantItem(int item, unsigned char force);
 
     AIOwn<KartDriver> driver;               /* 0x10 */
     AIOwn<TornadoEffect> tornado;             /* 0x14 */
@@ -171,12 +161,6 @@ static inline float Length(float value) {
 }
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
-struct AIIncomingItem {
-    unsigned char reserved00[8];
-    int item;
-    unsigned char reserved0C[0xAC];
-    Vec3c velocity;
-};
 extern "C" {
 unsigned char ItemEffectBus_ArmTornadoAndQuery(void *, int);
 unsigned char ItemObject_GetByteAt0xEC(void *, int);
@@ -546,7 +530,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     if(DriveBehavior_ShouldSpin(self->aux.p)) PhysicsState_StartSpin(self->run.p);
     void *bus=self->driver.p->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
-    self->Collide((AICollisionDriver *)PhysicsState_GetCollisionKartIdx(self->run.p));
+    self->Collide((KartDriver *)PhysicsState_GetCollisionKartIdx(self->run.p));
     KCMatrix mat;
     const float *baseRow=&mat.m[0][0];
     {
@@ -783,16 +767,16 @@ void AI_SetMatrixYaw(clEnemyThink *self, float v) {
 }
 
 /* 0x801E68B4: an item hits this kart */
-int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
+unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     clEnemyThink *self = this;
     void *bus = self->driver.p->itemBus;
-    int item = incoming->item;
+    int item = itemObj->kind;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) return 0;
     if (self->cooldown > 0) return 0;
     if (item <= 0 || item >= 0x115) return 0;
-    float y = incoming->velocity.y;
-    float x = incoming->velocity.x;
-    float z = incoming->velocity.z;
+    float y = itemObj->velocity.y;
+    float x = itemObj->velocity.x;
+    float z = itemObj->velocity.z;
     Vec3c velocity;
     velocity.x = x;
     velocity.y = y;
@@ -813,7 +797,7 @@ int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
     }
     if (item == 0x77) {
         ItemVariants variants = *(const ItemVariants *)KartController_Update_rodata_803BD770;
-        item = variants.items[ItemObject_GetByteAt0xEC(incoming, 0)];
+        item = variants.items[ItemObject_GetByteAt0xEC(itemObj, 0)];
     }
     self->cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);
     switch (EnemyItemTable_GetReaction(EnemyItemTable_Get(), item)) {
@@ -826,7 +810,7 @@ int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
         Cancel__15clEnemyItemDeguFv(self->item.p);
         break;
     }
-    SteerMgr_ApplyItemHit(self->steering.p, item, incoming);
+    SteerMgr_ApplyItemHit(self->steering.p, item, itemObj);
     DriveBehavior_QueueItemReaction(self->aux.p, item);
     KartItemAudio_PlaySEByItemId(self->audio.p, item);
     return 1;
@@ -834,7 +818,8 @@ int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
 
 /* 0x801E66B4: pushed by another kart */
 #pragma opt_common_subs off
-int clEnemyThink::Collide(AICollisionDriver *other) {
+unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
+    AICollisionDriver *other = (AICollisionDriver *)otherKart;
     clEnemyThink *self = this;
     AICollisionStatus *status;
     float *m;
@@ -869,7 +854,7 @@ int clEnemyThink::CancelItem() {
     return result;
 }
 
-unsigned int clEnemyThink::GrantItem(int itemId, unsigned char force) {
+unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (itemId <= 0) {
         return 0;
     }
