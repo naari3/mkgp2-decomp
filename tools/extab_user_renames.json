@@ -2072,11 +2072,23 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clTPLLoad.cpp": {
-    "@27": "lbl_803BED98",
-    "@28": "lbl_804E54F0",
-    "@29": "lbl_803BEDA4",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dla__FPv": "MemoryManager_Free"
+    "__dla__FPv": "MemoryManager_Free",
+    "@80": "@etb_800174F4",
+    "@81": "@eti_80028ED4",
+    "@84": "@etb_800174FC",
+    "@85": "@eti_80028EE0",
+    "@87": "@etb_80017504",
+    "@88": "@eti_80028EEC",
+    "@96": "@etb_8001750C",
+    "@97": "@eti_80028EF8",
+    "@121": "@etb_80017514",
+    "@122": "@eti_80028F04",
+    "@126": "@etb_80017530",
+    "@127": "@eti_80028F10",
+    "@46": "lbl_803BED98",
+    "@48": "lbl_803BEDA4",
+    "@47": "lbl_804E54F0"
   },
   "src/game/CardUnpackLegacy.cpp": {
     "__nw__FUl": "Alloc",
