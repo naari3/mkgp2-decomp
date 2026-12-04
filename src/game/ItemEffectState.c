@@ -4,7 +4,6 @@
 
 extern ItemEffectCallback lbl_803F1C68;
 extern ItemEffectCallback g_itemEffectTickTable[];
-extern const float lbl_806D2F58;
 
 /* 0x8007B44C */
 void *ItemEffectMgr_GetPickedSlot(ItemEffectState *st)
@@ -21,7 +20,7 @@ void ItemEffectState_Init(ItemEffectState *st, int type)
     ItemEffectCallback *tbl = g_itemEffectTickTable;
 
     st->picked = 0;
-    st->scale = lbl_806D2F58;
+    st->scale = 99999.9f;
     st->index = -1;
     st->flags = 0;
     st->type = type;
@@ -49,7 +48,6 @@ void ItemEffectState_Init(ItemEffectState *st, int type)
  * the previous pick when it is still pending. */
 
 extern "C" {
-extern const float lbl_806D2F58;
 int GetKartSlotKartVariant(int slot);
 }
 
@@ -75,7 +73,7 @@ struct ItemEffectMgr {
             e = &cur;
         }
         e->source = 0;
-        e->timer = lbl_806D2F58;
+        e->timer = 99999.9f;
         e->target = -1;
         e->repeat = 0;
     }
@@ -129,7 +127,6 @@ extern "C" int ItemEffectMgr_TickPickLowestTimer(ItemEffectMgr *self)
 #pragma cplusplus reset
 #endif
 
-
 /* 0x8007B74C: reset an item effect state to its defaults. */
 void ItemEffectState_DefaultInit(ItemEffectState *st, int owner)
 {
@@ -138,7 +135,7 @@ void ItemEffectState_DefaultInit(ItemEffectState *st, int owner)
     st->target = -1;
     st->cb = lbl_803F1C68;
     st->picked = 0;
-    st->scale = lbl_806D2F58;
+    st->scale = 99999.9f;
     st->index = -1;
     st->flags = 0;
 }

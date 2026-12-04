@@ -630,7 +630,7 @@ config.libs = [
             Object(Matching, "game/clCSPartsYNWindow.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/ItemAlias.c"),
             Object(Matching, "game/ISESlot.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline noauto"]),
-            Object(Matching, "game/DebugTextOutput.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/DebugTextOutput.c", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/ItemUse_Gateway.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CalcSoundDirection.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ServiceMode_UpdateScheduleGate.c", extra_cflags=["-Cpp_exceptions on"]),

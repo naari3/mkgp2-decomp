@@ -10,7 +10,6 @@ extern void OSReport(const char *msg, ...);
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern char DebugTextOutput_bss_805960F0[0x2010];
-extern const char lbl_806D22D8[3];
 
 void DebugTextOutput(int channel, const char *fmt, ...) {
     va_list args;
@@ -22,7 +21,7 @@ void DebugTextOutput(int channel, const char *fmt, ...) {
         vsprintf(DebugTextOutput_bss_805960F0, fmt, args);
         va_end(args);
         OSRestoreInterrupts(enabled);
-        OSReport(lbl_806D22D8, DebugTextOutput_bss_805960F0);
+        OSReport("%s", DebugTextOutput_bss_805960F0);
     }
 }
 
