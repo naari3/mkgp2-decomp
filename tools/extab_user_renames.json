@@ -6321,7 +6321,7 @@
     "@1192": "@etb_8000E638",
     "@1193": "@eti_80025550"
   },
-  "src/game/CollisionFile_Load.cpp": {
+  "src/game/CollisionFile.cpp": {
     "__ct__13CollisionFileFPCc": "CollisionFile_Load"
   },
   "src/game/ItemSelectAllowed.c": {
