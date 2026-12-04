@@ -192,7 +192,7 @@ extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
 
-void *lbl_806CF640[2] = {
+void *g_courseTextureDefault[2] = {
     (void *)&lbl_806D74C0,
     0
 };

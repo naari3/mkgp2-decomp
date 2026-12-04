@@ -1162,6 +1162,16 @@ other 26 units into `static` without reordering fixed only CreditMgr.c; the
 rest need their helpers put in pool order by hand (/tmp scripts are gone:
 the loop was sed + `tools/own_pool.py UNIT`).
 
+PathCursor.c the same way: the pool has the two doubles of the square root
+between the first function's literals and the -1.0f of the later ones, so the
+square root is a plain static function defined after
+Path_CountWaypointsAndSnapGround. Not done on purpose: SpriteSlot.c (pool
+0.0, 1.0; the first function creates 1.0 first, so a 0.0-only function was
+generated before it, and writing one would be inventing it), the item units
+(BananaTriple.c and its neighbours are lane 3's). To read a unit, make its
+`static inline` helpers plain, compile, and list each function's literals in
+symbol order next to the target pool.
+
 `OWN_POOL_PADOK=1` skips the inner-padding rule, which has false positives
 (clPlaneHitManager.cpp, CreditMgr.c and TornadoEffect.c link fine;
 TaMode_FrameUpdate.cpp and clSpriteViewer.cpp really lose 4 bytes): only the

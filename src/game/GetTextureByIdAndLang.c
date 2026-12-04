@@ -14,12 +14,12 @@
  */
 
 extern int isJapanese(void);
-extern void *lbl_806CF640;
+extern void *g_courseTextureDefault;
 extern void *g_courseLangTextures[0xA0][2];
 
 void *GetTextureByIdAndLang(unsigned int id, int lang) {
     if (id >= 0xA0) {
-        return lbl_806CF640;
+        return g_courseTextureDefault;
     }
     if (lang < 0) {
         lang = isJapanese();

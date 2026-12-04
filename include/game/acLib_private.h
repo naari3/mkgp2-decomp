@@ -64,7 +64,7 @@ int AcLib_PollBoardCoins(int board, int id);
 
 
 extern "C" {
-extern MediaConfig acLib_tail_bss_80679E28;
+extern MediaConfig g_mediaConfig;
 extern unsigned int acLib_nm1_bss_80679E34[8];
 extern unsigned int acLib_nm1_bss_80679E54[32];
 extern MediaRequestSlot acLib_tail_bss_80679ED4;

@@ -11,7 +11,7 @@ int Path_CountWaypointsAndSnapGround(Waypoint *list)
 {
     Waypoint *points = list;
     int count = 0;
-    float zero = lbl_806D2660;
+    float zero = 0.0f;
 
     while (points->flag >= 0) {
         float height = points->y;
@@ -20,9 +20,9 @@ int Path_CountWaypointsAndSnapGround(Waypoint *list)
         pos.x = points->x;
         pos.y = points->y;
         pos.z = points->z;
-        if (Terrain_GetGroundHeightWithPenetration(&pos, &height, 0, 0, lbl_806D2664) == 1) {
+        if (Terrain_GetGroundHeightWithPenetration(&pos, &height, 0, 0, 5.0f) == 1) {
             points->y = height;
-            zero = lbl_806D2660;
+            zero = 0.0f;
         } else {
             points->y = zero;
         }
@@ -30,6 +30,26 @@ int Path_CountWaypointsAndSnapGround(Waypoint *list)
         points++;
     }
     return count;
+}
+
+/* The unit's square root (the shape of MSL's inline sqrtf). An ordinary
+ * function: MWCC generates it here, which is where the pool has its two
+ * doubles (after Path_CountWaypointsAndSnapGround's literals, before the
+ * -1.0f of the functions below); -inline auto expands it at its callers and
+ * mwld drops the unreferenced copy. */
+static float PathCursor_Sqrt(float x)
+{
+    volatile float y;
+
+    if (x > 0.0f) {
+        double guess = __frsqrte(x);
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        guess = 0.5 * guess * (3.0 - x * (guess * guess));
+        y = (float)(x * guess);
+        return y;
+    }
+    return x;
 }
 
 int PathManager_HasPathLoaded(PathCursor *path)
@@ -97,22 +117,22 @@ static inline float PathCursor_ProjectAlongSegment(PathCursor *path, int step, f
     int b;
 
     if (path->points == 0) {
-        return lbl_806D2678;
+        return (-1.0f);
     }
     a = PathCursor_Wrap(path, step);
     b = PathCursor_Wrap(path, step - 1);
     dir.x = path->points[b].x - path->points[a].x;
-    dir.y = lbl_806D2660;
+    dir.y = 0.0f;
     dir.z = path->points[b].z - path->points[a].z;
     to.x = x - path->points[a].x;
-    to.y = lbl_806D2660;
+    to.y = 0.0f;
     to.z = z - path->points[a].z;
     dist = Vec3_Magnitude(&to);
     Vec3_Normalize(&dir, &dir);
     Vec3_Normalize(&to, &to);
     dot = Vec3_Dot(&to, &dir);
-    if (dot < lbl_806D2660) {
-        return lbl_806D2678;
+    if (dot < 0.0f) {
+        return (-1.0f);
     }
     return dist * dot;
 }
@@ -138,12 +158,12 @@ int Waypoint_FindBestAhead(PathCursor *path, int start, int from, int to, float 
     }
     saved = path->cursor;
     step = from;
-    dist = lbl_806D2678;
+    dist = (-1.0f);
     best = -1;
     path->cursor = start;
     for (; step <= to; step++) {
         dist = PathCursor_ProjectAlongSegment(path, step, x, z);
-        if (dist >= lbl_806D2660) {
+        if (dist >= 0.0f) {
             best = PathCursor_Wrap(path, step);
             break;
         }
@@ -171,14 +191,14 @@ static inline float Nearest_CursorDistance(PathCursor *path, float x, float y, f
     float dz;
 
     if (path->points == 0) {
-        return lbl_806D2678;
+        return (-1.0f);
     }
     p = &path->points[path->cursor];
     dx = p->x - x;
     dy = p->y - y;
     dz = p->z - z;
     dx = dx * dx + dy * dy + dz * dz;
-    return PathCursor_sqrtf(dx);
+    return PathCursor_Sqrt(dx);
 }
 
 static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, float y, float z)
@@ -189,14 +209,14 @@ static inline float Nearest_OffsetDistance(PathCursor *path, int step, float x, 
     float dz;
 
     if (path->points == 0) {
-        return lbl_806D2678;
+        return (-1.0f);
     }
     p = &path->points[PathCursor_Wrap(path, step)];
     dx = p->x - x;
     dy = p->y - y;
     dz = p->z - z;
     dx = dx * dx + dy * dy + dz * dz;
-    return PathCursor_sqrtf(dx);
+    return PathCursor_Sqrt(dx);
 }
 
 int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, float z,

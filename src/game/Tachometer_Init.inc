@@ -6,7 +6,7 @@ C_REGION_BEGIN
 
 extern void PreloadResource(int id);
 extern unsigned int g_ccClass;
-extern int Tachometer_Init_bss_806D145C;
+extern int g_tachometer_ccOffset;
 extern const float lbl_806D4E78;
 extern const float lbl_806D4E7C;
 extern const float lbl_806D4E80;
@@ -35,14 +35,14 @@ extern "C" int Tachometer_Init(void)
     }
     g_tachometer_isInitialized = 1;
     TACH_IDX = g_backupData.b26;
-    Tachometer_Init_bss_806D145C = (g_ccClass == 0) ? 0 : 6;
+    g_tachometer_ccOffset = (g_ccClass == 0) ? 0 : 6;
     g_tachometer_coinTier = 0;
     g_tachometer_coinCount = 0;
-    *(float *)&FLOAT_806d1468 = TACH_ZERO;
-    *(float *)&FLOAT_806d146c = TACH_ZERO;
+    *(float *)&g_tachometer_offsetX = TACH_ZERO;
+    *(float *)&g_tachometer_offsetY = TACH_ZERO;
     *(float *)&g_tachometer_maxDisplaySpeed = lbl_806D4E78;
     *(float *)&g_tachometer_displaySpeed = TACH_ZERO;
-    *(float *)&FLOAT_806d1474 = TACH_ZERO;
+    *(float *)&g_tachometer_slideX = TACH_ZERO;
     *(float *)&FLOAT_806cf25c = lbl_806D4E7C;
     Tachometer_UpdateDisplaySpeed(TACH_ZERO, lbl_806D4E80);
     PreloadResource(TACH_RES.body[TACH_IDX]);
