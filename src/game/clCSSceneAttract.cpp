@@ -2543,14 +2543,7 @@ inline void clCSPartsSales::Release() {
  * before clCSPartsNintendo, so from clCSSceneAttract::Draw. The two deletes
  * in the constructors go through VObj and must not reference it first; the
  * reference in Draw has no code (fakematch, see docs/notes/rtti_classes.md). */
-template <class T> class teSingleton {
-public:
-    virtual ~teSingleton() {}
-};
-class clMenuInput : public teSingleton<clMenuInput> {
-public:
-    virtual ~clMenuInput() {}
-};
+#include "game/types/clMenuInput.h"
 extern VObj *g_pInputState;
 static inline void DropMenuInput(int drop) {
     if (drop) {
