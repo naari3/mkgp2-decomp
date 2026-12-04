@@ -4110,15 +4110,10 @@ game/StatusOutput_Update.c:
 	extabindex  start:0x80028274 end:0x80028280
 	.text       start:0x801DABFC end:0x801DAE54
 
-game/PcbLink_Destroy.c:
-	extab       start:0x800156A4 end:0x800156AC
-	extabindex  start:0x80028280 end:0x8002828C
-	.text       start:0x801DAE54 end:0x801DAEC0
-
-game/PcbLink_GetInstance.cpp:
-	extab       start:0x800156AC end:0x800156C4
-	extabindex  start:0x8002828C end:0x80028298
-	.text       start:0x801DAEC0 end:0x801DAF38
+game/PcbLink.cpp:
+	extab       start:0x800156A4 end:0x800156C4
+	extabindex  start:0x80028280 end:0x80028298
+	.text       start:0x801DAE54 end:0x801DAF38
 
 game/TextRenderer_DrawEntry.c:
 	extab       start:0x800156C4 end:0x800156CC
@@ -4490,13 +4485,10 @@ game/TextDraw_ReleaseNormalGlyphs.cpp:
 game/GlyphLookup.c:
 	.text       start:0x801F9628 end:0x801F9888
 
-game/CupRoundTable_Destroy.c:
+game/CupRoundTable.c:
 	extab       start:0x800176E0 end:0x800176E8
 	extabindex  start:0x800290D8 end:0x800290E4
-	.text       start:0x801F9888 end:0x801F98CC
-
-game/CupRoundTable_GetInstance.c:
-	.text       start:0x801F98CC end:0x801F98E8
+	.text       start:0x801F9888 end:0x801F98E8
 
 game/HeapBuffer_Destroy.c:
 	extab       start:0x800176E8 end:0x800176F0
