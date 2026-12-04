@@ -23,7 +23,6 @@ struct SpritePos {
 
 extern "C" {
 extern int g_cupId;
-extern const float lbl_806D788C, lbl_806D7890, lbl_806D7894, lbl_806D7898;
 extern void ReleaseResource(int resId);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);

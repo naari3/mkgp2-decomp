@@ -16,7 +16,7 @@ struct clMrrItemEffect {
     clMrrItemEffect(void *c) : context(c), x(0.0f), y(0.0f), scale(1.0f),
         fade(new clFloatCounter(0.0f)), size(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
         fade.p->Set(0.0f, 1.0f, 10);
-        size.p->Set(0.0f, lbl_806DBED4, 20);
+        size.p->Set(0.0f, 1.5707964f, 20);
         alpha.p->Set(0,255,10);
     }
 };
@@ -37,7 +37,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     c.resId=0x1CD3;
     float x=this->x;
     float y=this->y;
-    c.Show(x,y,lbl_806DBE90);
+    c.Show(x,y,1.0f);
     c.SetScale(scale);
     c.rotation=this->size.p->Value();
     c.blendMode=1; c.blendSrc=1; c.blendDst=1;
@@ -48,14 +48,13 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     MrrTweenTick(this->size.p);
     MrrTweenTick(this->alpha.p);
     if (this->fade.p->frame >= this->fade.p->duration) {
-        if (lbl_806DBE90 == this->fade.p->Value()) {
-            this->fade.p->Set(lbl_806DBE90,lbl_806DBE64,10);
+        if (1.0f == this->fade.p->Value()) {
+            this->fade.p->Set(1.0f,0.0f,10);
             this->alpha.p->Set(255,0,10);
         } else result=1;
     }
     return result;
 }
-
 
 clMrrItem::clMrrItem(KartDriver *o, int id, void *c)
  : owner(o), context(c), state(0), item(Item_GetResourceId(id)),
@@ -66,17 +65,15 @@ clMrrItem::clMrrItem(KartDriver *o, int id, void *c)
  x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)),
  alpha(new clIntCounter), size(new clFloatCounter(0.0f)), color(new clIntCounter),
  flash(new clIntCounter), offset(new clFloatCounter(0.0f)), burst(0) {
- fade.p->Set(0.0f, lbl_806DBEC0,8);
+ fade.p->Set(0.0f, 1.5f,8);
  alpha.p->Set(255,255,8);
- size.p->Set(0.0f,lbl_806DBEC0,8);
+ size.p->Set(0.0f,1.5f,8);
  color.p->Set(255,255,8);
  flash.p->Set(0,0,1);
  offset.p->Set(0.0f,0.0f,1);
 }
 
-
 clMrrItem::~clMrrItem() { delete burst; burst = 0; }
-
 
 void clMrrItem::Trigger() {
  if (this->state < 5) {
@@ -90,16 +87,15 @@ void clMrrItem::Trigger() {
    if (b > this->cat79) { this->category=2; this->cat79=b; }
    if (c > this->bananas) { this->category=3; this->bananas=c; }
    if (d > this->shells) { this->category=3; this->shells=d; }
-   this->fade.p->Set(1.0f,lbl_806DBEC0,10);
+   this->fade.p->Set(1.0f,1.5f,10);
    this->alpha.p->Set(255,255,1);
-   this->size.p->Set(1.0f,lbl_806DBEC4,10);
+   this->size.p->Set(1.0f,2.0f,10);
    this->color.p->Set(255,255,1);
    if (!this->burst) this->burst = new clMrrItemEffect(this->context);
    this->state=2;
   }
  }
 }
-
 
 void clMrrItem::Update() {
  this->fade.p->Step(); this->alpha.p->Step(); this->size.p->Step();
@@ -108,10 +104,10 @@ void clMrrItem::Update() {
   float v = this->fade.p->Value();
   switch (this->state) {
   case 0: {
-   float k = lbl_806DBEC0;
+   float k = 1.5f;
    if (k == v) {
     this->fade.p->Set(k,1.0f,8);
-    this->size.p->Set(lbl_806DBEC0,1.0f,8);
+    this->size.p->Set(1.5f,1.0f,8);
    } else {
     this->fade.p->Set(1.0f,1.0f,1);
     this->size.p->Set(1.0f,1.0f,1);
@@ -120,37 +116,37 @@ void clMrrItem::Update() {
    break;
   }
   case 2: {
-   float k = lbl_806DBEC0;
+   float k = 1.5f;
    if (k == v) {
     switch (this->category) {
     case 1:
      this->fade.p->Set(k,1.0f,10);
-     this->size.p->Set(lbl_806DBEC4,1.0f,10);
-     this->offset.p->Set(0.0f,lbl_806DBEC8,10);
+     this->size.p->Set(2.0f,1.0f,10);
+     this->offset.p->Set(0.0f,(-59.0f),10);
      break;
     case 3:
      this->fade.p->Set(k,1.0f,10);
-     this->size.p->Set(lbl_806DBEC4,1.0f,10);
+     this->size.p->Set(2.0f,1.0f,10);
      break;
     default:
      this->fade.p->Set(1.5f,1.0f,10);
-     this->size.p->Set(lbl_806DBEC4,1.0f,10);
+     this->size.p->Set(2.0f,1.0f,10);
      this->alpha.p->Set(255,255,17);
-     this->offset.p->Set(0.0f,lbl_806DBECC,10);
+     this->offset.p->Set(0.0f,32.0f,10);
      break;
     }
    } else {
     switch (this->category) {
     case 1:
-     this->fade.p->Set(1.0f,lbl_806DBED0,10);
-     this->size.p->Set(1.0f,lbl_806DBED0,10);
+     this->fade.p->Set(1.0f,1.2f,10);
+     this->size.p->Set(1.0f,1.2f,10);
      this->flash.p->Set(0,255,10);
-     this->offset.p->Set(lbl_806DBEC8,lbl_806DBEC8,1);
+     this->offset.p->Set((-59.0f),(-59.0f),1);
      this->state=3;
      break;
     case 3:
-     this->fade.p->Set(1.0f,lbl_806DBED0,10);
-     this->size.p->Set(1.0f,lbl_806DBED0,10);
+     this->fade.p->Set(1.0f,1.2f,10);
+     this->size.p->Set(1.0f,1.2f,10);
      this->flash.p->Set(0,255,10);
      this->state=3;
      break;
@@ -158,7 +154,7 @@ void clMrrItem::Update() {
      this->fade.p->Set(1.0f,1.0f,1);
      this->size.p->Set(1.0f,1.0f,1);
      this->alpha.p->Set(0,0,1);
-     this->offset.p->Set(lbl_806DBECC,lbl_806DBECC,1);
+     this->offset.p->Set(32.0f,32.0f,1);
      this->state=5;
      break;
     }
@@ -169,13 +165,13 @@ void clMrrItem::Update() {
   case 5:
    break;
   case 3:
-   if (lbl_806DBED0 == v) {
-    this->fade.p->Set(lbl_806DBED0,1.0f,10);
-    this->size.p->Set(lbl_806DBED0,1.0f,10);
+   if (1.2f == v) {
+    this->fade.p->Set(1.2f,1.0f,10);
+    this->size.p->Set(1.2f,1.0f,10);
     this->flash.p->Set(255,0,10);
    } else {
-    this->fade.p->Set(1.0f,lbl_806DBED0,10);
-    this->size.p->Set(1.0f,lbl_806DBED0,10);
+    this->fade.p->Set(1.0f,1.2f,10);
+    this->size.p->Set(1.0f,1.2f,10);
     this->flash.p->Set(0,255,10);
    }
    break;
@@ -187,7 +183,6 @@ void clMrrItem::Update() {
    this->alpha.p->Set(255,0,3);
  }
 }
-
 
 void clMrrItem::Draw(unsigned char visible) {
     Trigger();
@@ -269,8 +264,6 @@ extern int g_gameMode, g_cupId, g_roundIndex;
 #include "game/types/clCDispInterface.h"
 
 extern "C" {
-extern const float lbl_806DBE64, lbl_806DBE60;
-extern const double lbl_806DBE68;
 void DebugPrintf(const char *, ...);
 double sin(double);
 double cos(double);
@@ -289,11 +282,11 @@ public:
     KartDriver *karts[8];
     clMrrFace *markers[8];
     clMrrDisp2(int layer_) : layer(layer_), state(-1), active(1),
-        fade(new clFloatCounter(lbl_806DBE64)), path(0) {
+        fade(new clFloatCounter(0.0f)), path(0) {
         for (int i=0; i<8; ++i) {
             order[i]=i; karts[i]=0; markers[i]=0;
         }
-        fade.p->Set(lbl_806DBE60, lbl_806DBE60, 1);
+        fade.p->Set(220.0f, 220.0f, 1);
     }
     virtual ~clMrrDisp2();
     virtual void Update();
@@ -305,7 +298,6 @@ extern "C" {
 void clMrrDisp2_UpdateFaces(clMrrDisp2 *);
 float clMrrDisp2_CalcCenter(clMrrDisp2 *, int, const RivalPosition *);
 }
-
 
 #include "game/ItemPanelDrawPrivate.h"
 static inline void DrawPanelItem(clMrrFace *self,float x,float y,float scale) {
@@ -337,7 +329,6 @@ extern "C" const float ItemPanelDraw_rodata_803EF5B0[12] = {
 #include "game/FlowScene.h"
 extern "C" void SpriteHandle_DrawOnce(ResCtrl *, int);
 #include "game/types/clMrrCaution.h"
-extern "C" const float lbl_806DBEBC;
 
 clMrrCaution::~clMrrCaution() {}
 
@@ -351,7 +342,7 @@ clMrrFace::~clMrrFace() {
 extern "C" void ItemPanel_DrawCaution(clMrrFace *owner, float x, float y, float scale) {
     clMrrFace *self = owner;
     unsigned char visible = self->active;
-    if (scale <= 1.0f && scale >= lbl_806DBEBC) {
+    if (scale <= 1.0f && scale >= 0.95f) {
         if (!self->caution) self->caution = new clMrrCaution((int)self->render,self->layer);
     } else {
         if (self->caution) { delete self->caution; self->caution = 0; }
@@ -374,22 +365,22 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     int layer=self->layer;
     ResCtrl_Clear(&rc);
     rc.resId=0xC2E;
-    rc.Show(ItemPanelDraw_rodata_803EF5B0[0]*scale+x,ItemPanelDraw_rodata_803EF5B0[1]*scale+y,lbl_806DBE90);
+    rc.Show(ItemPanelDraw_rodata_803EF5B0[0]*scale+x,ItemPanelDraw_rodata_803EF5B0[1]*scale+y,1.0f);
     rc.SetScale(scale);
     if (visible) SpriteHandle_DrawOnce(&rc,layer);
     if (self->alias!=-1) {
         ResCtrl overlay;
         ResCtrl_Clear(&overlay);
         overlay.resId=self->alias;
-        overlay.Show(ItemPanelDraw_rodata_803EF5B0[2]*scale+x,ItemPanelDraw_rodata_803EF5B0[3]*scale+y,lbl_806DBE90);
+        overlay.Show(ItemPanelDraw_rodata_803EF5B0[2]*scale+x,ItemPanelDraw_rodata_803EF5B0[3]*scale+y,1.0f);
         overlay.SetScaleXY(scale*lbl_806D6DE4,scale*lbl_806D6DE8);
         if (visible) SpriteHandle_DrawOnce(&overlay,layer);
     }
     if (self->texture!=-1) {
         ResCtrl extra;
         extra.resId=self->texture;
-        extra.Show(ItemPanelDraw_rodata_803EF5B0[10]*scale+x,ItemPanelDraw_rodata_803EF5B0[11]*scale+y,lbl_806DBE90);
-        extra.SetScaleXY(lbl_806DBEB0*scale,lbl_806DBEB4*scale);
+        extra.Show(ItemPanelDraw_rodata_803EF5B0[10]*scale+x,ItemPanelDraw_rodata_803EF5B0[11]*scale+y,1.0f);
+        extra.SetScaleXY(0.7111111f*scale,0.7155963f*scale);
         if (visible) SpriteHandle_DrawOnce(&extra,self->layer);
     }
     float px=ItemPanelDraw_rodata_803EF5B0[4]*self->scale+x;
@@ -397,12 +388,12 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     float size;
     if (self->alias<0) size=self->scale;
     else if (self->flip==0) {
-        size=lbl_806DBEB0*self->scale;
-        py-=lbl_806DBEB8*self->scale;
-    } else size=lbl_806DBEB0*self->scale;
+        size=0.7111111f*self->scale;
+        py-=10.0f*self->scale;
+    } else size=0.7111111f*self->scale;
     ResCtrl_Clear(&rc);
     rc.resId=self->resource;
-    rc.Show(px,py,lbl_806DBE90);
+    rc.Show(px,py,1.0f);
     rc.SetScale(size);
     if (visible) SpriteHandle_DrawOnce(&rc,self->layer);
     ItemPanel_DrawCaution(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
@@ -473,7 +464,6 @@ extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
 
 static inline void SetPosition(clMrrFace *p, float x, float y) { p->x = x; p->y = y; }
 
-
 static inline float Complement(float value) {
     value = 1.0f - value;
     return value;
@@ -498,10 +488,10 @@ extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
         position.z = matrix[14];
         RivalPath *path = self->path;
         int total = Path_GetTotalCount(path);
-        int nearest = Waypoint_FindNearest(path, 0, position.x, position.y, position.z, lbl_806DBE80);
+        int nearest = Waypoint_FindNearest(path, 0, position.x, position.y, position.z, 800.0f);
         float playerDistance = clMrrDisp2_CalcCenter(self, nearest, &position);
         int delta[8];
-        float y = lbl_806DBE84 + fade;
+        float y = 465.0f + fade;
         for (int i = 0; i < 8; ++i) {
             unsigned char active = 0;
             if (self->karts[i]) {
@@ -510,7 +500,7 @@ extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
                 other.x = m[3];
                 other.y = m[7];
                 other.z = m[11];
-                int otherNearest = Waypoint_FindNearest(path, 0, other.x, other.y, other.z, lbl_806DBE80);
+                int otherNearest = Waypoint_FindNearest(path, 0, other.x, other.y, other.z, 800.0f);
                 float otherDistance = clMrrDisp2_CalcCenter(self, otherNearest, &other);
                 delta[i] = nearest - otherNearest;
                 while (delta[i] >= total) delta[i] -= total;
@@ -604,7 +594,7 @@ extern "C" float clMrrDisp2_CalcCenter(clMrrDisp2 *self, int index, const RivalP
         DebugPrintf("clMrrDisp2::calcCenter error.\n");
         return 0.0f;
     }
-    float angle = RotatedAngle(a->x, a->z, b->x, b->z, lbl_806DBE68);
+    float angle = RotatedAngle(a->x, a->z, b->x, b->z, 0.0);
     float side = RotatedAngle(a->x, a->z, position->x, position->z, angle);
     RivalVector end(b->x, b->y, b->z);
     RivalVector start(a->x, a->y, a->z);
@@ -647,7 +637,7 @@ void clMrrDisp2::Update() {
     case -1:
         if (g_countdownPhase < 4) {
             state = 0;
-            Tween_Set(fade.p, 7, lbl_806DBE60, lbl_806DBE64);
+            Tween_Set(fade.p, 7, 220.0f, 0.0f);
         }
         break;
     case 0:
@@ -668,7 +658,7 @@ void clMrrDisp2::Update() {
         --id;
         if (id == 0) {
             state = 2;
-            Tween_Set(fade.p, 7, lbl_806DBE64, lbl_806DBE60);
+            Tween_Set(fade.p, 7, 0.0f, 220.0f);
         }
     }
     clMrrDisp2_UpdateFaces(this);

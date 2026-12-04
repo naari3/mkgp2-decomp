@@ -2,22 +2,21 @@
 #include "game/ProfilerMetrics.h"
 
 extern "C" {
-extern const float lbl_806D247C;
 
 void MetricsTable_ResetAll(void) {
     for (int i = 0; i < METRIC_SLOT_COUNT; i++) {
-        g_metricsTable[i].value = lbl_806D2478;
+        g_metricsTable[i].value = 0.0f;
     }
 }
 
 float MetricsTable_Get(int index) {
     if (MetricSlot_IsOutOfRange(index) == 1) {
-        return lbl_806D2478;
+        return 0.0f;
     }
     float value = g_metricsTable[index].value;
-    float result = lbl_806D2478;
+    float result = 0.0f;
     if (value > result) {
-        result = value / lbl_806D247C;
+        result = value / 0.016666668f;
     }
     return result;
 }
@@ -45,7 +44,6 @@ float Profiler_DrawBar(int x, int y, int index) {
     OverlayText(1, x, y + 3, lbl_802E9C3C, Profiler_DrawBar_rodata_802E9B7C[index], ratio);
     return ratio;
 }
-
 
 void Profiler_RecordFrame(int slot, float value) {
     if (MetricSlot_IsOutOfRange(slot) == 1) {

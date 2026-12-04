@@ -60,9 +60,6 @@ void clEzMenu::Destroy() { delete this; }
 PMF_TYPE(clEzMenuMethod, clEzMenu, void, ());
 typedef clEzMenuMethod MenuMethod801F;
 extern "C" {
-extern const float lbl_806DA550, lbl_806DA554, lbl_806DA558;
-extern const float lbl_806DA55C, lbl_806DA560, lbl_806DA564;
-extern const float lbl_806DA568, lbl_806DA56C;
 extern char lbl_804E4C28[];
 extern char lbl_804E4D30[];
 extern clEzMenuMethod lbl_804E5050[], lbl_804E51A0[];

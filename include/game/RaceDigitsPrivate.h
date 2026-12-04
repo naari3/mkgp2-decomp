@@ -3,7 +3,6 @@
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/FlowScene.h"
 extern "C" {
-extern const float lbl_806DBF28, lbl_806DBF2C, lbl_806DBF30, lbl_806DBF34, lbl_806DBF3C;
 extern int g_gameMode, g_countdownPhase;
 extern int RaceDigits_data_806D0860[1];
 extern float g_recDigitOffsets[3][10][2];
