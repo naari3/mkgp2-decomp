@@ -20,22 +20,21 @@ clFRnkDisp::clFRnkDisp(int layer_)
     void *car = GetPlayerCarObject();
     if (car) {
         render = CarObject_GetRenderObj(car);
-        child = new ChoiceChild(render, layer_);
+        child = new clFaceRank(render, layer_);
         other = new ChoiceOther(render, layer_);
     }
 }
 
 clFRnkDisp::~clFRnkDisp() {
     if (other) { delete other; other = 0; }
-    /* The child vtable is owned elsewhere; deletion uses its virtual root view. */
-    if (child) { delete (VObject *)child; child = 0; }
+    if (child) { delete child; child = 0; }
 }
 
 extern "C" clFRnkDisp *clFRnkDisp_Create(int layer) {
     return new clFRnkDisp(layer);
 }
 
-static inline void HideChoiceChild(ChoiceChild *child) {
+static inline void HideFaceRank(clFaceRank *child) {
     child->hidden = 1;
     for (int i = 0; i < 4; ++i) {
         SpriteHandle_SetActiveFlag(child->sprites[i], 0);
@@ -65,7 +64,7 @@ void clFRnkDisp::Update() {
         break;
     case 3: break;
     case 4: {
-        HideChoiceChild(this->child);
+        HideFaceRank(this->child);
         this->phase = 5;
         this->x = lbl_803DC318[this->choice][0];
         this->y = lbl_803DC318[this->choice][1];
@@ -95,7 +94,7 @@ void clFRnkDisp::Update() {
         x = this->x - value;
     }
     if (this->child) {
-        ChoiceChild *child = this->child;
+        clFaceRank *child = this->child;
         child->x = x;
         child->y = y;
         this->child->scale = this->scale.p->Value();

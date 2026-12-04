@@ -1425,3 +1425,15 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
 static void ReportLoadErrors(int line) {
     OSReport("Can't Load File!! - EnmyFaceEffect.cpp,&d\n", line);
 }
+
+/* clEFaceModel::Trigger (0x8022BF2C): start the item reaction on the face
+ * polygon and reset both models. Last in the source, first in the text. */
+extern "C" void clNormal3D_SetScale(void *model, float a, int b, float c, float d, float e);
+
+extern "C" void Trigger__12clEFaceModelFi(FaceDrawModel *self, int arg) {
+    ((clEFacePolyEffect *)self->sub)->Start(arg);
+    for (int i = 0; i < 2; i++) {
+        clNormal3D_SetScale(self->models[i], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    }
+    self->timer = 0;
+}

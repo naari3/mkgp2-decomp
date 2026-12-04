@@ -10,6 +10,18 @@ void Object_RenderJObjTree(void *, int);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
+/* Float_Abs (0x8018D638) follows the ctor in .text: -inline deferred emits
+ * the functions in reverse source order, so it comes first here, and
+ * dont_inline keeps Update calling it. */
+#pragma push
+#pragma dont_inline on
+extern "C" float Float_Abs(float x) {
+    if (x < lbl_806D93E0) {
+        return -x;
+    }
+    return x;
+}
+#pragma pop
 static const char grassA[] = "PCA_grass_a.dat";
 static const char grassB[] = "PCA_grass_b.dat";
 static const char grassC[] = "PCA_grass_c.dat";
@@ -52,7 +64,6 @@ clPCGrass::~clPCGrass() {
 extern "C" char lbl_806D93D0[7], lbl_806D93D8[5];
 extern "C" float LUT_Sin12Bit(float);
 extern "C" float LUT_CosineDeg(float);
-extern "C" float Float_Abs(float);
 extern "C" HSD_JObj *Archive_GetRootJObj(void *);
 extern "C" void __assert(char *, int, char *);
 extern "C" void HSD_JObjSetMtxDirtySub(HSD_JObj *);

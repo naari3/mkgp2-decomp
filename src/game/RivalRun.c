@@ -61,7 +61,6 @@ typedef struct RRRival {
     void *buffer;         /* 0x20 */
 } RRRival;
 
-
 #include "game/singleton.h"
 /* --- owned .rodata 0x803580F8..0x8035C23E (tools/own_data.py) --- */
 /* element type read off the values (all floats), not from code */
@@ -929,7 +928,6 @@ extern const float lbl_806D739C;
  * [  0] 0x80135B7C size:0x380   global RivalRun_RivalAIUpdate
  */
 
-
 void RivalRun_RivalAIUpdate(RRRivalAI *self) {
     float steer;
     float accel;
@@ -1024,8 +1022,6 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
     }
 }
 
-
-
 /* === extracted from auto_RivalRun_UpdatePathF_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -1052,7 +1048,6 @@ typedef struct RRPathRoute {
     int count;
 } RRPathRoute;
 void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos);
-
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /*
@@ -1254,7 +1249,6 @@ extern unsigned int g_randTable64[];
 
 /* --- forward decls --- */
 void RivalRun_RivalTactics(RRRivalAI *self);
-
 
 /* --- asm function bodies (.text order = fn address order) --- */
 typedef struct RRRivalInfo {
@@ -1487,7 +1481,6 @@ extern float Vec3_Magnitude(const RRVec3 *v);
 /* --- forward decls --- */
 float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to);
 
-
 /* --- asm function bodies (.text order = fn address order) --- */
 float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     RRVec3 *pts = RR_Routes(pf->lane)[pf->route].pts;
@@ -1589,7 +1582,6 @@ extern struct clShadow *g_raceCamera;
  */
 
 /* --- native C++ island (deleting-destructor shape, see BiribiriLand.c) --- */
-
 
 C_REGION_END
 #pragma cplusplus on
@@ -1789,9 +1781,6 @@ struct RIRivalCar : CarObject {
 #include "game/types/RaceHud.h"
 #include "game/types/WeatherSystem.h"
 
-
-
-
 clCGameRB::clCGameRB() {
     RIVec pos;
     float camA, camB;
@@ -1942,3 +1931,25 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
         }
     }
 }
+#ifdef __MWERKS__
+#pragma cplusplus reset
+#endif
+
+/*
+ * RivalRun_PathFollowerInit @ 0x80137588 (size 0x50): resets a rival's
+ * path follower (RRPathFollower) to request a waypoint search on lane 0,
+ * then lets RivalRun_UpdatePathFollower fill in the target, direction and
+ * end distance on the same frame. Returns the follower for chained init.
+ */
+
+#pragma exceptions on
+RRPathFollower *RivalRun_PathFollowerInit(RRPathFollower *self, const RRVec3 *pos) {
+    self->needsSearch = 1;
+    self->lane = 0;
+    self->route = 0;
+    self->seg = 0;
+    self->endDist = 0.0f;
+    RivalRun_UpdatePathFollower(self, pos);
+    return self;
+}
+

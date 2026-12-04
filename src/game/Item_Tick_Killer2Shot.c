@@ -1,3 +1,6 @@
+/* Item class 112: the shot "killer 2" (class 111, Item_Tick_Hou2) turns into
+ * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
+ * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -26,7 +29,7 @@ extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 extern int g_ccClass;
 
-void fn_8010B664(ItemObject *self, ItemWorkCommon *sub)
+void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec posCopy;
     Vec localPos;
@@ -138,7 +141,7 @@ void fn_8010B664(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void fn_8010B664(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_PrepareHitRebound(ItemObject *self, void *pos, void *vel, void *timer);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
@@ -164,7 +167,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-void fn_8010BA74(ItemObject *self)
+void Item_Tick_Killer2Shot(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     float m[3][4];
@@ -184,7 +187,7 @@ void fn_8010BA74(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        fn_8010B664(self, sub);
+        Item_Killer2Shot_Fly(self, sub);
         break;
     case 2:
         switch (self->mode) {

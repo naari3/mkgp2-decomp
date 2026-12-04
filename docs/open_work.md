@@ -283,6 +283,14 @@ rename sections). What it showed:
   definition: a joined piece that follows in the binary goes before the
   unit's own functions, its functions in reverse order; data definitions
   stay in data order.
+- clTPLLoad + NamCamTexture_ctor + GXSavedState_Restore + OverlayViewSetup
+  (-inline deferred): all six functions match joined, but the unit then emits
+  its own signed int-to-float constant in .sdata2, which the target has at
+  0x806DA6F8 inside game/autodata/sdata2_806DA6A8.c. Moving Overlay's floats
+  0x806DA6B0..0x806DA6F0 into the unit as literals gives the pool order
+  0, 640, 480, 1, 2048, ... while the target is 640, 480, 2048, 1024, 0, 1,
+  512, ...; int arguments for the viewport did not change it. Left as four
+  units.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
@@ -1849,6 +1857,18 @@ piece of the port's C++ ABI bridge) and from typed members.
   opt_common_subs breaks the link). The other header pragmas were tried the
   same way and are needed. extab_order: lane 1's retest of the same day
   stands (all 17 needed); nothing new was tried.
+  Float pool groups lane 2 tried and left split (12-03/04), with the reason:
+  NokoNoko + NokoNoko_Init: the C++ NokoEntity view conflicts with the C
+  part's NokoNoko / clNormal3D / Vec tags (a tag first defined in a C region
+  can not be defined again in C++). HomingTarget_Update + HomingMarker: with
+  the rodata definitions visible, HomingTargetRef_Update takes one more
+  pooled base register (stwu -64 instead of -48). KartChoiceRequest +
+  ChildDraw + ChildDtor: -inline deferred emits functions in reverse source
+  order, so the merged file runs from clFaceRank's ctor down to
+  clFRnkDisp::Request and the text and data match, but the extab output
+  gains 4 zero bytes in front of the clFaceRank ctor entry (the weak inline
+  ~ResCtrl copy the merged TU emits); ChoiceChild was folded into clFaceRank
+  in the header instead.
   Duplicate types left by lane 2 (12-03), with the reason: CarObject (7
   copies) is the RTTI class clCarObject, defined in the claimed
   auto_ONKARTHIT_block.c; one header needs that unit. KartRender (6) is a
@@ -2376,4 +2396,4 @@ when a side starts or leaves a row.
 - Asm that is asm in the original sources (Dolphin OS/mtx, TRK, MusyX
   runtime, `HSD_SaveContext`): `docs/agents/asm_fn_split_20261109.md`.
 - PC-only behaviour, renderer or platform code: that is mkgp2-pc.
-- **TaPassword (game/bitread), 12 units merged into 2 by hand (12-03).** One TU for all twelve functions is 4 bytes off: MWCC lays out uninitialised globals in the order the TU first uses them, and the readers touch the saved text before the text, so the two swap places in .bss (declaration order, `static` and unused inlines change nothing; `= {0}` moves them to .data). So the readers (0x8018A8D4..0x8018B31C) are `TaPassword_Read.c` and the builder with the data is `TaPassword_Build.c`. (Later finding, amcoin: globals defined after every use come out at the end in reverse order of definition, so one TU with the three arrays defined at the bottom would also fit; nothing tells the two apart.) The same test (does a hand merge keep the .bss order?) tells where other over-split runs really end.
+- **TaPassword (game/bitread), 12 units merged into 2 by hand (12-03).** One TU for all twelve functions is 4 bytes off: MWCC lays out uninitialised globals in the order the TU first uses them, and the readers touch the saved text before the text, so the two swap places in .bss (declaration order, `static` and unused inlines change nothing; `= {0}` moves them to .data). So the readers (0x8018A8D4..0x8018B31C) are `TaPassword_Read.c` and the builder with the data is `TaPassword_Build.c`. (Later finding, amcoin: globals defined after every use come out at the end in reverse order of definition, so one TU with the three arrays defined at the bottom would also fit; nothing tells the two apart.) The same test (does a hand merge keep the .bss order?) tells where other over-split runs really end. Joined into one `TaPassword.c` after all (12-03, float pool group 0x8018A8D4): with the data defined above the getters, .bss keeps the order of the definitions (bits, text, saved text), so the use-order rule above did not hold here.

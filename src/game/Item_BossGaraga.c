@@ -46,7 +46,9 @@ static inline unsigned char Kart_IsFlag200(void *kart)
     return result;
 }
 
-void fn_8010A384(ItemObject *self, ItemWorkCommon *sub)
+/* State 2, mode 0: fly from the anchor to the target kart (lerped by u14),
+ * then hand over to the hit; mode 1 is Item_BossGaraga_StickAndFade. */
+void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
 {
     Mtx44 m;
     Vec t;
@@ -486,7 +488,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void fn_8010A384(ItemObject *self, ItemWorkCommon *sub);
+extern void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
@@ -522,7 +524,7 @@ void Item_Tick_BossGaraga(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 0:
-            fn_8010A384(self, sub);
+            Item_BossGaraga_SeekTarget(self, sub);
             break;
         case 1:
             Item_BossGaraga_StickAndFade(self, sub);
