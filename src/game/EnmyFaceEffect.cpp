@@ -1053,7 +1053,6 @@ struct FaceVecView {
     FaceVecView() {}
     ~FaceVecView() {}
 };
-#include "game/types/FaceDrawKart.h"
 struct FaceDrawSub {
     char pad00[0x40];
     FaceMtx m[2];
@@ -1353,7 +1352,7 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
         float *tex=uvBase;
         for (int i=0;i<2;++i) { DrawFaceQuad(draw,tex,&offset,0xffffffff); tex+=8; draw+=4; }
     }
-    if (self->kart->state==0) {
+    if (self->kart->rank==0) {
         FaceDrawVec *q=vertexBase;
         const FaceDrawVec *p=sQuadTop;
         for (int i=0;i<4;++i) { PSMTXMultVec(world[0],p,q); ++q; ++p; }
