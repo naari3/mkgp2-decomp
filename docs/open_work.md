@@ -305,7 +305,7 @@ rename sections). What it showed:
 - 0x8011D890 Resource_LoadTexUV + ResourceSlot + SpriteHandlePool +
   SpriteHandle: merged 2026-12-04 into game/SpriteHandle.cpp (GC/2.6), no
   fakematch left (ResourceSlot_Load carries two assumed compiled-out
-  assertions). The float pool is not owned yet; docs/thread_tips.md, "Sprite handle TU".
+  assertions) and the float pool is owned; docs/thread_tips.md, "Sprite handle TU".
 
 Units that span a float pool boundary (`float_pool_bounds.py --check`, lane 1
 below 0x80180000, 2026-12-04). Most of the 44 hits are false positives: the
@@ -2041,6 +2041,18 @@ piece of the port's C++ ABI bridge) and from typed members.
   clDN*) now take KartDriver; the mangled names became ...P10KartDriver...
   and the by-value KartStatus copy is ItemEffectBus's C++ copy ctor (its
   dtor is dtor_80091284). clCGameDN.cpp and RivalRun.c keep local views.
+  nsMenuUtil::clSpriteNode (12-04): one types/nsMenuUtilNodes.h for
+  clCSPartsTARanking, clFlowGpPlease, clFlowBtPlease and clFlowCard; one
+  constructor (x, y, id, layer, delay, flip), callers pass layer 7 and delay
+  20 or 30. Cup_GetPanelSpriteId returns short (lha; the short id parameter
+  then needs no extsh). clFlowBtPlease reads its own labels for the track
+  constants (MENUNODE_ZERO/ONE). Left: clFilterNode, whose inline Draw is
+  emitted in clFlowGpPlease and csSceneCoinMilage with each unit's own
+  constants (six labels; one body would need a macro for each); clStringNode
+  (clFlowBtPlease vs clFlowCard, different constructors and TU constants);
+  clCSPartsTARanking, whose full class needs MenuNodeVector.h's PtrVector
+  and types/PtrVec.h's PtrVec unified first (both define PtrVecBase; sharing
+  PtrVec's base leaves PtrVecData's dtor out of line).
   std::exception / logic_error / length_error (7) differ only in
   the message holder (WarpErrorString, RingShared, ClStr, SceneString, all
   MSL's _RefCountedPtr<char>); one <stdexcept> header needs those holders

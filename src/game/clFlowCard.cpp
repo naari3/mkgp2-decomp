@@ -1035,23 +1035,7 @@ struct NameBuf {
     }
 };
 
-namespace nsMenuUtil {
-/* 0x94: fading resource label node (keyed in RankPanel, __vt__Q210nsMenuUtil12clSpriteNode). */
-struct clSpriteNode : clMenuNode {
-    short res;
-    int layer;
-    unsigned char flag;
-    clSpriteNode(short r, float x, float y) : clMenuNode(0, 30) {
-        res = r;
-        layer = 7;
-        flag = 0;
-        tracks[3].Set(x, x, lbl_806D9A34);
-        tracks[4].Set(y, y, lbl_806D9A34);
-    }
-    virtual ~clSpriteNode();
-    virtual void Draw();
-};
-}
+#include "game/types/nsMenuUtilNodes.h"
 typedef nsMenuUtil::clSpriteNode ResNode;
 
 struct NameEntry {
@@ -2075,17 +2059,17 @@ NameEntry::NameEntry(int ascii) : board(ascii), started(ascii), frame(new Sprite
         nodes.push_back(o);
     }
     {
-        r = new ResNode(0x1875, lbl_806D9AA0, lbl_806D9AA4);
+        r = new ResNode(lbl_806D9AA0, lbl_806D9AA4, 0x1875, 7, 30);
         r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
         nodes.push_back(r);
     }
     {
-        r = new ResNode(0x1873, lbl_806D9AA8, lbl_806D9AA4);
+        r = new ResNode(lbl_806D9AA8, lbl_806D9AA4, 0x1873, 7, 30);
         r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
         nodes.push_back(r);
     }
     {
-        r = new ResNode(0x1874, lbl_806D9AAC, lbl_806D9AA4);
+        r = new ResNode(lbl_806D9AAC, lbl_806D9AA4, 0x1874, 7, 30);
         r->tracks[0].Set(lbl_806D9A74, lbl_806D9A34, lbl_806D9A8C);
         nodes.push_back(r);
     }

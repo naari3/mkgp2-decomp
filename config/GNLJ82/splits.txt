@@ -2146,7 +2146,7 @@ game/Item.c:
 	.sdata2     start:0x806D5AB8 end:0x806D5B60
 
 game/autodata/sdata2_806D5B60.c:
-	.sdata2     start:0x806D5B60 end:0x806D6E18
+	.sdata2     start:0x806D5B60 end:0x806D6D88
 
 game/ItemTracker.c:
 	extab       start:0x8000B47C end:0x8000B49C
@@ -2666,6 +2666,10 @@ game/SpriteHandle.cpp:
 	.rodata     start:0x80332528 end:0x803325D0
 	.data       start:0x804221C8 end:0x80422208
 	.bss        start:0x80657228 end:0x80677C38
+	.sdata2     start:0x806D6D88 end:0x806D6DD8
+
+game/autodata/sdata2_806D6DD8.c:
+	.sdata2     start:0x806D6DD8 end:0x806D6E18
 
 game/autodata/rodata_803325D0.c:
 	.rodata     start:0x803325D0 end:0x80332678

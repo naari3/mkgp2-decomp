@@ -36,7 +36,7 @@ void Sprite_Destroy(void *, int);
 void SpriteAnim_Preload(Sprite *);
 void SpriteAnim_Draw(void *);
 int Round_GetLabelAnimId(int);
-int Cup_GetPanelSpriteId(int);
+short Cup_GetPanelSpriteId(int);
 void CardReward_RollRandomItem();
 void CardReward_Pick(int, int);
 void KartInfoPanel_SetPos(void *, float, float);
@@ -116,16 +116,16 @@ clFlowGpPlease::clFlowGpPlease() {
     sprite->scaleX = lbl_806D9E4C; sprite->scaleY = lbl_806D9E24;
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
-    panel = new nsMenuUtil::clSpriteNode(0x17ae, lbl_806D9E30, lbl_806D9E50);
+    panel = new nsMenuUtil::clSpriteNode(lbl_806D9E30, lbl_806D9E50, 0x17ae, 7, 20);
     panel->tracks[1].SetAll(lbl_806D9E20, lbl_806D9E4C, lbl_806D9E54, lbl_806D9E20, lbl_806D9E20);
     FadeNodeIn(panel);
     list.push_back(panel);
-    panel = new nsMenuUtil::clSpriteNode(Cup_GetPanelSpriteId(g_cupId), lbl_806D9E30, lbl_806D9E58);
+    panel = new nsMenuUtil::clSpriteNode(lbl_806D9E30, lbl_806D9E58, Cup_GetPanelSpriteId(g_cupId), 7, 20);
     FadeNodeIn(panel);
     list.push_back(panel);
     if (g_roundIndex >= 4) {
         panel->tracks[3].SetAll(lbl_806D9E5C, lbl_806D9E5C, lbl_806D9E60, lbl_806D9E20, lbl_806D9E5C);
-        panel = new nsMenuUtil::clSpriteNode(0x15f4, lbl_806D9E64, lbl_806D9E58);
+        panel = new nsMenuUtil::clSpriteNode(lbl_806D9E64, lbl_806D9E58, 0x15f4, 7, 20);
         FadeNodeIn(panel);
         list.push_back(panel);
     }
