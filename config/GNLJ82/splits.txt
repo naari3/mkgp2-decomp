@@ -2350,24 +2350,11 @@ game/Item.c:
 game/autodata/sdata2_806D5B60.c:
 	.sdata2     start:0x806D5B60 end:0x806D6E18
 
-game/ItemHit_Dispatch.cpp:
-	extab       start:0x8000B464 end:0x8000B46C
-	extabindex  start:0x80023BAC end:0x80023BB8
-	.text       start:0x800DCA70 end:0x800DCF88
+game/ItemHit.c:
+	extab       start:0x8000B464 end:0x8000B47C
+	extabindex  start:0x80023BAC end:0x80023BD0
+	.text       start:0x800DCA70 end:0x800DD5FC
 	.data       start:0x8041EB88 end:0x8041EBBC
-
-game/KartItem_QueryEffectStateFromIse.c:
-	.text       start:0x800DCF88 end:0x800DD060
-
-game/KartItem_ApplyEffectToTarget.c:
-	extab       start:0x8000B46C end:0x8000B474
-	extabindex  start:0x80023BB8 end:0x80023BC4
-	.text       start:0x800DD060 end:0x800DD1EC
-
-game/ItemCollision_Check.cpp:
-	extab       start:0x8000B474 end:0x8000B47C
-	extabindex  start:0x80023BC4 end:0x80023BD0
-	.text       start:0x800DD1EC end:0x800DD5FC
 
 game/ItemTracker.c:
 	extab       start:0x8000B47C end:0x8000B49C
