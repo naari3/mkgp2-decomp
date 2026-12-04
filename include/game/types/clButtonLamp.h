@@ -4,8 +4,8 @@
 /*
  * clButtonLamp (its constructor prints "clButtonLamp _ct"): the two cabinet
  * button lamps, a singleton behind PcbLink_GetInstance
- * (game/PcbLink_GetInstance.cpp). Each frame StatusOutput_Update
- * (game/StatusOutput_Update.c) turns mode[] into on/off states and sends
+ * (game/clButtonLamp.cpp). Each frame StatusOutput_Update
+ * (game/clButtonLamp.cpp) turns mode[] into on/off states and sends
  * them to the PCB through StrPcb_SetStatusBits / StrPcb_ClearStatusBits.
  * 0x14 bytes.
  *
