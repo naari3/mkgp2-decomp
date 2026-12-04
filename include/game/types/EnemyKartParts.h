@@ -11,17 +11,12 @@
 #include "game/types/KartDriver.h"
 #include "game/types/TornadoEffect.h"
 #include "game/types/KartAudioChannel.h"
+#include "game/types/CollisionObject.h"
 
 struct AIPosition {
     float x, y, z;
     AIPosition() {}
     ~AIPosition() {}
-};
-/* CollisionObject (0x58 bytes). */
-struct AIExtra {
-    char opaque[0x58];
-    AIExtra(int, int);
-    ~AIExtra();
 };
 struct AIRun {
     virtual ~AIRun();
