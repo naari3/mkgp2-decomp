@@ -743,7 +743,6 @@ config.libs = [
             Object(Matching, "game/ZlibInflate_BufferToBuffer.c", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on", "-i src/zlib"]),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId.c"),  #g2
             Object(Matching, "game/Item_FireBall.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/Terrain_FlagsToDebugString.c", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),  #g2
             Object(Matching, "game/KartImpactRingItem_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_ChainShellPair.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/HitMessageOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),  #g2

@@ -1473,15 +1473,11 @@ game/RaceContext.c:
 	.sdata2     start:0x806D4868 end:0x806D48B0
 
 game/Terrain_FlagsToTypeId.c:
-	.text       start:0x800A51C4 end:0x800A5384
-	.sdata2     start:0x806D48B0 end:0x806D48C4
-
-game/Terrain_FlagsToDebugString.c:
 	extab       start:0x80009C94 end:0x80009C9C
 	extabindex  start:0x80022394 end:0x800223A0
-	.text       start:0x800A5384 end:0x800A5578
+	.text       start:0x800A51C4 end:0x800A5578
 	.rodata     start:0x80322120 end:0x80322188
-	.sdata2     start:0x806D48C4 end:0x806D4908
+	.sdata2     start:0x806D48B0 end:0x806D4908
 
 game/VSModeIntro.cpp:
 	extab       start:0x80009C9C end:0x80009CC4
