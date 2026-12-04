@@ -377,6 +377,9 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
   g_playerData_p23;` is still 180 lines off. Kept.
 - CardData_InitDefaults without the final `if (i == ...) return;`: still only
   the epilogue `lwz r0,20(r1)` moves up by two. Kept.
+- Terrain_GetGroundHeightWithPenetration with plain reads (`*outHeight = K`
+  first, or `x = pos[0]` first, with the extern or a -1e5f literal): 84 lines
+  off; the target loads the sentinel, then x, stores, then z. Kept.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
