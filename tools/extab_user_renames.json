@@ -9803,7 +9803,7 @@
     "__dt__17ItemBoxRespondersFv": "dtor_8005F7F0",
     "__dt__7BoxVec3Fv": "dtor_80036E40",
     "@537": "@eti_80020D2C",
-    "lbl_806D10D0_p5": "g_itemBoxManager",
+    "ms_instance__31teSingleton<16clItemBoxManager>": "g_itemBoxManager",
     "__dt__9clItemBoxFv": "clItemBox_Dtor",
     "Tick__9clItemBoxFv": "clItemBox_Tick",
     "Draw__9clItemBoxFv": "clItemBox_Draw",
