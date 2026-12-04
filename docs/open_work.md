@@ -2468,6 +2468,17 @@ piece of the port's C++ ABI bridge) and from typed members.
     - fn_8019ADF4 ApplyHorizontalForce written plainly changes the whole
       function (236 lines); it depends on the volatile locals around it.
 
+- Fakematch retries, lane 3 (2026-12-04, marks at 0x80180000 and up; lane 1
+  has the rest). Landed: ISESlot (auto_inline pragma -> unit flag
+  `-inline noauto`), KartMovement (Turn's inline_max_size pragma -> unit
+  flag `-pragma "inline_max_size(100000)"`). Natural code tried and failed:
+  - clEnemyRunInterface SetScaledWallVector: `out.set(x,y,z); out.x *= scale; ...` 18 instr off; a temp vector then one scaled set: far off.
+  - clEnemyRunInterface KartCollisionCheck switch: `if (HasCollisionFlag(...)) return 1;`, `... != 0`, `(flags & 0x10000000ULL) != 0`: 40 instr off each (6 shorter).
+  - clFlowRound RoundTiles_SetState opt_common_subs: unit-wide `-pragma "opt_common_subs off"` breaks Update/ctor/dtor; ternary, if/else, `offset = -offset` without the pragma: 24-164 off.
+  - FlowPanel: SetPos with icon->y = position.y: 46 off; Open with icon->Show(position.x, position.y, ..) or FKShowIcon at the call: 8 off (f0/f1 swapped for x/y).
+  - ItemAliasSprite::Draw: DrawPrimarySprite(this) with self = this before/after, const self, static non-inline helper: 94 of 104 off (receiver stays out of r31).
+  - amsrv: unit-wide -pragma "opt_common_subs off" keeps WriteMemBlock/ReadMemBlock (and 6 others) but breaks the other 6 functions; a TU split around the two block handlers would fit the setting but there is no data/pool evidence for it.
+
 ### Who is on what (2026-12-01 15:12Z)
 
 The unit-claim issues stay the only lock; this table only says where a
