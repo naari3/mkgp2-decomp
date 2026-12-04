@@ -2373,7 +2373,7 @@ static inline void SoundMgr_PlaySE_PositionalCopy(int id, Vec pos, int flags)
 
 extern "C" {
 void ItemEffectBus_OrMask(void *, unsigned long long mask);
-void ItemHit_CommonKnockdown(void *owner, void *arg);
+void ItemHit_CommonKnockdown(void *owner, int slot);
 signed char ItemClass_GetFlagByte1(int kind);
 void RankLog_OnOpponentDefeated(void *log, int team, int flag);
 extern void *g_rankLog;
@@ -2421,7 +2421,7 @@ extern "C" void KartItem_ApplyEffectToTarget(unsigned char *item, unsigned char 
         }
         team = *(int *)(owner + 0x1F4);
         if (team != *(int *)(target + 0x1F4)) {
-            ItemHit_CommonKnockdown(owner, *(void **)(target + 0x248));
+            ItemHit_CommonKnockdown(owner, *(int *)(target + 0x248));
         }
         (*(ItemHandler **)(*(unsigned char **)(item + 0x184) + 0x308))->OnHit(target, *(int *)(item + 0x8));
         log = RankLog_Get();

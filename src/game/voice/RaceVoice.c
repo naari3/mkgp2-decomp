@@ -1356,16 +1356,10 @@ return id;
 
 /* ==== game/sprite/fn_801A1828.c (0x801a1828) ==== */
 #include "game/types/Vec3.h"
-typedef struct KartInfo {
-unsigned char pad0[0x10];
-unsigned long long flags;
-} KartInfo;
-typedef struct KartDrv {
-unsigned char pad0[0x304];
-KartInfo *info;
-} KartDrv;
-extern float *KartDriver_GetKartRootMtx(KartDrv *k);
-extern void KartDriver_GetJointPosition(KartDrv *k, int joint, Vec3 *out);
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
+extern float *KartDriver_GetKartRootMtx(KartDriver *k);
+extern void KartDriver_GetJointPosition(KartDriver *k, int joint, Vec3 *out);
 extern float Vec3_Magnitude(Vec3 *v);
 extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
@@ -1373,16 +1367,16 @@ extern const float lbl_806D97F0;
 extern const float lbl_806D97F4;
 extern const float lbl_806D97F8;
 extern const float lbl_806D97FC;
-static inline unsigned char HasFlag(KartInfo *info, unsigned long long mask) {
+static inline unsigned char HasFlag(ItemEffectBus *bus, unsigned long long mask) {
 unsigned char r;
-if ((info->flags & mask) == 0) {
+if ((bus->mask & mask) == 0) {
 r = 0;
 } else {
 r = 1;
 }
 return r;
 }
-float RaceVoice_KartDistanceAhead(KartDrv *self, KartDrv *k) {
+float RaceVoice_KartDistanceAhead(KartDriver *self, KartDriver *k) {
 float *m;
 float dist;
 float d;
@@ -1392,10 +1386,10 @@ Vec3 v;
 if (self == k) {
 return lbl_806D97F0;
 }
-if (HasFlag(k->info, 0x80)) {
+if (HasFlag(k->itemBus, 0x80)) {
 return lbl_806D97F0;
 }
-if ((k->info->flags & 0x8000000000ULL) != 0) {
+if ((k->itemBus->mask & 0x8000000000ULL) != 0) {
 return lbl_806D97F0;
 }
 m = KartDriver_GetKartRootMtx(self);
@@ -1428,7 +1422,7 @@ return dist;
 
 /* ==== game/sprite/fn_801A19FC.c (0x801a19fc) ==== */
 extern const float lbl_806D9800;
-float RaceVoice_KartDistanceBehind(KartDrv *self, KartDrv *k) {
+float RaceVoice_KartDistanceBehind(KartDriver *self, KartDriver *k) {
 float *m;
 float dist;
 float d;
@@ -1438,10 +1432,10 @@ Vec3 v;
 if (self == k) {
 return lbl_806D97F0;
 }
-if (HasFlag(k->info, 0x80)) {
+if (HasFlag(k->itemBus, 0x80)) {
 return lbl_806D97F0;
 }
-if ((k->info->flags & 0x8000000000ULL) != 0) {
+if ((k->itemBus->mask & 0x8000000000ULL) != 0) {
 return lbl_806D97F0;
 }
 m = KartDriver_GetKartRootMtx(self);
@@ -4893,10 +4887,6 @@ int priority;
 void *kart;
 unsigned char flag;
 } Speaker;
-typedef struct KartObj {
-char pad000[0x248];
-int entryIndex;
-} KartObj;
 extern Speaker g_raceCurrentSpeakerId_p30;
 extern RaceEntry g_raceEntryArray[];
 int RaceVoice_SetSpeaker(void *kart, int priority, unsigned char flag) {
@@ -4914,17 +4904,17 @@ g_raceCurrentSpeakerId_p30.priority = priority;
 g_raceCurrentSpeakerId_p30.flag = flag;
 return 1;
 }
-int RaceVoice_MarkAnnounced(KartObj *kart) {
+int RaceVoice_MarkAnnounced(KartDriver *kart) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }
 if (kart == 0) {
 return 0;
 }
-g_raceEntryArray[kart->entryIndex].announced = 1;
+g_raceEntryArray[kart->raceSlot].announced = 1;
 return 1;
 }
-int RaceVoice_SetRivalPair(KartObj *a, KartObj *b) {
+int RaceVoice_SetRivalPair(KartDriver *a, KartDriver *b) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }
@@ -4934,8 +4924,8 @@ return 0;
 if (b == 0) {
 return 0;
 }
-g_raceEntryArray[a->entryIndex].rival = (RaceVoiceRival *)(b);
-g_raceEntryArray[b->entryIndex].rival = (RaceVoiceRival *)(a);
+g_raceEntryArray[a->raceSlot].rival = (RaceVoiceRival *)(b);
+g_raceEntryArray[b->raceSlot].rival = (RaceVoiceRival *)(a);
 return 1;
 }
 

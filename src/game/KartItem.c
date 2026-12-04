@@ -705,7 +705,7 @@ int KartItem_TickTrailingFx(KartDriver *kart)
         ISESlot_StartCleanup(kart->seSlots[slot], 5);
         kart->effectPhase = 1;
     }
-    se = (((int)kart->raceSlot & 0xF) << 27) | 0xB3;
+    se = ((kart->raceSlot & 0xF) << 27) | 0xB3;
     if (kart->effectPhase == 1) {
         float *mtx;
         Vec3f pos;
@@ -752,7 +752,7 @@ void HomingMarker_Stop(void *p);
 extern const float lbl_806D25B4;
 unsigned char HomingMarker_IsLockedOn(void *p);
 void ISESlot_TickIfActiveNotBattle6(void *slot, KartDriver *target, KartDriver *kart);
-void RaceVoice_SetEntryItemSlot(void *a, void *b);
+void RaceVoice_SetEntryItemSlot(int idx, int v);
 
 int RenderObj_CleanupItem(KartDriver *kart, void *arg)
 {
@@ -3543,9 +3543,9 @@ self->model=new Normal3D((void *)model->full,0);
 self->driver=new Normal3D((void *)character->file,0);
 self->animation=new Normal3D((void *)character->anim,0);
 self->other=new Normal3D((void *)character->other,0);
-self->airState=slot; self->raceSlot=(void *)slot;
+self->airState=slot; self->raceSlot=slot;
 if (!self->model || !self->driver || !self->animation || !self->other) return 0;
-RaceSlot_SetDriverPtr((int)(unsigned long)self->raceSlot,self);
+RaceSlot_SetDriverPtr(self->raceSlot,self);
 if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
 self->matrixSource=matrix;
 self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
@@ -3665,11 +3665,11 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->animation=new Normal3D((void *)character->anim,0);
     self->other=new Normal3D((void *)character->other,0);
     self->driver_29C=new Accessory(self);
-    self->a22C=a8; self->airState=slot; self->raceSlot=(void *)slot; self->a24C=0;
+    self->a22C=a8; self->airState=slot; self->raceSlot=slot; self->a24C=0;
     if (!self->model || !self->driver || !self->animation || !self->other) return 0;
     if (mode==2 || mode==3) { self->lodMid=0; self->lodFar=0; }
     else { self->lodMid=new Normal3D((void *)model->mid,0); self->lodFar=new Normal3D((void *)model->low,0); }
-    RaceSlot_SetDriverPtr((int)(unsigned long)self->raceSlot,self);
+    RaceSlot_SetDriverPtr(self->raceSlot,self);
     if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
     self->matrixSource=matrix;
     self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
