@@ -275,7 +275,6 @@ void DebugPrintf(const char *, ...);
 double sin(double);
 double cos(double);
 double atan2(double, double);
-void Dummy__12clFaceEffectFv(void *, unsigned char);
 }
 
 /* Rival faces above the course bar ("clMrrDisp2::calcCenter error."). */
@@ -685,9 +684,9 @@ void clMrrDisp2::Draw() {
     for (i = 0; i < 8; ++i) {
         clMrrFace *face = markers[order[i]];
         if (face) {
-            void *display = face->mark;
+            clFaceEffect *display = face->mark;
             unsigned char enabled = face->active;
-            if (display) Dummy__12clFaceEffectFv(display, enabled);
+            if (display) display->Dummy(enabled);
         }
     }
 }

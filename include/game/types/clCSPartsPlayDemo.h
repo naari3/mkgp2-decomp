@@ -1,24 +1,14 @@
 #ifndef GAME_TYPES_CLCSPARTS_PLAY_DEMO_H
 #define GAME_TYPES_CLCSPARTS_PLAY_DEMO_H
 #include "game/types/size_t.h"
-void *operator new(size_t);
-void operator delete(void *);
-struct clCSSceneAttract {
-    struct clTaskInterface {
-        virtual ~clTaskInterface() {}
-        virtual void Destroy();
-        virtual void Update();
-        virtual void Draw();
-        virtual unsigned char Done();
-    };
-};
+#include "game/types/clCSSceneAttract.h"
 #include "game/types/DemoRace.h"
 struct clCSPartsPlayDemo : clCSSceneAttract::clTaskInterface {
     virtual ~clCSPartsPlayDemo();
-    virtual void Destroy();
+    virtual void Release();
     virtual void Update();
     virtual void Draw();
-    virtual unsigned char Done();
+    virtual unsigned char IsDone();
     DemoRace *loader;
     unsigned char done;
     clCSPartsPlayDemo(void *desc) {

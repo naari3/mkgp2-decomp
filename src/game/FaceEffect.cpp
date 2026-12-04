@@ -507,7 +507,7 @@ void clFaceEffect::Update(unsigned char draw) {
     }
 }
 
-void clFaceEffect::Dummy() {}
+void clFaceEffect::Dummy(unsigned char) {}
 
 void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     if (mode == -1) {
