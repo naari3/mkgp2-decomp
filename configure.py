@@ -632,7 +632,6 @@ config.libs = [
             Object(Matching, "game/clMnCardRenewFadeLength.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/clMrrDisp2.cpp", extab_padding=b"\x00\x00" * 3, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
 
-            Object(Matching, "game/CardSession_GetEjectError.c"),
             Object(Matching, "game/ShadowTree.c", extab_padding=b""),
             Object(Matching, "game/clMslDisp_Draw.c"),
             Object(Matching, "game/ItemAliasSprite.c", extab_padding=b""),
@@ -943,7 +942,6 @@ config.libs = [
             Object(Matching, "game/clFlowEntryBT.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline noauto"]),
             MslObject(Matching, "game/clTimeupDisp.cpp", mw_version="GC/1.3.2", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto", "-sym on", *cflags_msl_cpp]),
             MslObject(Matching, "game/clCTaskManager.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto", *cflags_msl_cpp]),
-            Object(Matching, "game/CardSession_Reset.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CardSession.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clCGameDemoDN.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/clCGameDemoYI.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),

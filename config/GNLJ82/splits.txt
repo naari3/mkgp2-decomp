@@ -4349,18 +4349,10 @@ game/clCTaskManager.cpp:
 game/autodata/sdata_806D0398.c:
 	.sdata      start:0x806D0398 end:0x806D03A0
 
-game/CardSession_Reset.cpp:
-	extab       start:0x80019C90 end:0x80019C98
-	extabindex  start:0x80029E7C end:0x80029E88
-	.text       start:0x8020F220 end:0x8020F268
-
-game/CardSession_GetEjectError.c:
-	.text       start:0x8020F268 end:0x8020F290
-
 game/CardSession.cpp:
-	extab       start:0x80019C98 end:0x80019CB8
-	extabindex  start:0x80029E88 end:0x80029EB8
-	.text       start:0x8020F290 end:0x8020F44C
+	extab       start:0x80019C90 end:0x80019CB8
+	extabindex  start:0x80029E7C end:0x80029EB8
+	.text       start:0x8020F220 end:0x8020F44C
 
 game/clCGameDemoDN.cpp:
 	extab       start:0x80019CB8 end:0x80019DF0
