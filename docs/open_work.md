@@ -286,6 +286,10 @@ rename sections). What it showed:
   dropped by the linker.
 - (12-04: Object.c and clNormal3D.c are joined; newer measurements for
   Object_DriveAnimAndSkin in docs/thread_tips.md, "clNormal3D group".)
+- (12-04 later: the whole run 0x80030D24..0x80034A3C is game/clNormal3D.cpp
+  with its own pool; docs/thread_tips.md, "clNormal3D is one file". The
+  Object_DriveAnimAndSkin helper calls CountJObjs through a local function
+  pointer, a marked fakematch: a natural form is still wanted.)
 - Object_DriveAnimAndSkin: once clNormal3D_CountJObjs (auto-inlined into
   itself 8 levels deep) is defined in the unit, no inline helper that calls
   it is inlined (PrepareRotations comes out as a local function, even with

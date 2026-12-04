@@ -1553,10 +1553,8 @@ autodata .rodata unit, the units whose objects have a relocation to it.
   lbl_802E89A0 (lane 2), PcbIdToIp.c .. GameBoot_Init.cpp share lbl_80310DE0
   across the Backup units (0x80073F6C..0x8007593C), CardRW_ErrorDisplay.c +
   CardCreate_Page.cpp share lbl_8030E598.
-- Not done: the clNormal3D run 0x80030D24..0x80034A3C (Object.c,
-  Normal3D*.c, Object_*.c/.cpp, clNormal3D_Construct.c): one class file by
-  the look of it, each unit with its own declarations of the class; needs
-  the class written once first.
+- DONE 12-04: the clNormal3D run 0x80030D24..0x80034A3C is
+  game/clNormal3D.cpp, see "clNormal3D is one file" below.
 
 Eighth batch (2026-12-04): a C unit followed by the C++ unit of the same
 class. Recipe: the joined file is the .cpp; the C part goes inside
@@ -1600,3 +1598,43 @@ joined, with the reason:
   names of its functions to the rename table.
 - QuadFrame_FromPackedCorners.c + QuadFrame_FromCornerPtrs.c: the second is
   C++ in a .c file and the first calls it with `float *` arguments.
+
+## clNormal3D is one file: game/clNormal3D.cpp (2026-12-04, fable thread)
+
+- Ten units (LinkedNode_GetField10_OrFallback.c, Object.c,
+  Object_DriveAnimAndSkin.cpp, Normal3DScale.c, Object_AnimBinding.cpp,
+  Normal3DLoad.c, Object_DtorWithGXSync.c, clNormal3D_Construct.c,
+  Normal3DFlatten.c, Object_ReleaseAnimResource.c) are one file,
+  0x80030D24..0x80034A3C, 52 functions. Proof: with every `extern lbl_`
+  written back as a literal (`0.0f`, `"jobj.h"`, `"scale"`, `1e+06f` of
+  ScopedTimer, `"rotate"`, `"mtx"`, `-1.0f`, the four long strings and the
+  `Quat quat = { 0, 0, 0, 0 }` initialiser) the compiled .sdata2 is the
+  target's 0x806D2340..0x806D2380 byte for byte and .rodata is
+  0x802E9780..0x802E9800. No unit of the ten could own that pool alone: the
+  floats and short strings interleave in function order.
+- One set of flags for the whole file (`-Cpp_exceptions on -use_lmw_stmw on
+  -rostr`): every per-unit pragma went away except `opt_lifetimes off` around
+  clNormal3D_Exec. The per-unit views (clNormal3DTree, ObjectJObjView in this
+  file, ObjectRotationView, ColorObject, JointOwner, Normal3DLoadView,
+  GXSyncObject, Object, JObjView, AssetRow, PublicRows) are `clNormal3D`,
+  `HSD_JObj`, `AnimRow` and the new `AnimRows`; include/game/ObjectDrivePrivate.h
+  is gone (its helpers are in the file once).
+- clNormal3D_Load takes `int construct` and tests `(unsigned char)construct == 1`:
+  the constructor forwards the whole word and Load masks it.
+- Object_DriveAnimAndSkin: MWCC does not inline a helper that calls by name a
+  recursive function defined earlier in the file (clNormal3D_CountJObjs;
+  with a non-recursive body, `dont_inline` or `auto_inline off` around it, or
+  the body moved behind, the helper inlines; the whole file without auto
+  inlining breaks five other functions). Writing the block in the function
+  itself keeps the save loop only when the save part stays a helper, and then
+  the clear loop index gets r28 instead of r29 in every arrangement tried
+  (about 25). What matches: PrepareRotations unchanged, the call made through
+  a local `int (*count)(...) = clNormal3D_CountJObjs;` (same `bl`). Marked
+  fakematch in the source.
+- tools/join_units.py `--cpp game/Name.cpp`: the joined file gets a new C++
+  name, C units go inside `extern "C" { }`. After it run `ninja
+  build/GNLJ82/config.json` and the configure command (new unit name), then
+  fix what C++ refuses: one prototype per function.
+- tools/own_pool.py refuses a pool with alignment padding inside ("mwld
+  would close it"); `OWN_POOL_PADOK=1` lets it through, and here the linked
+  dol keeps the 4 bytes in front of the double (clean build checked).

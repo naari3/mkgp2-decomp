@@ -92,7 +92,7 @@ game/SeqMenuScene.c:
 	.sdata2     start:0x806D22C0 end:0x806D22C8
 
 game/autodata/sdata2_806D22C8.c:
-	.sdata2     start:0x806D22C8 end:0x806D23D8
+	.sdata2     start:0x806D22C8 end:0x806D2340
 
 game/autodata/sdata_806CED48.c:
 	.sdata      start:0x806CED48 end:0x806CED50
@@ -132,56 +132,18 @@ game/clCamera.c:
 game/autodata/sdata_806CED58.c:
 	.sdata      start:0x806CED58 end:0x806CED60
 
-game/autodata/rodata_802E9780.c:
-	.rodata     start:0x802E9780 end:0x802E9898
+game/clNormal3D.cpp:
+	extab       start:0x80005950 end:0x80005BC0
+	extabindex  start:0x8001F604 end:0x8001F814
+	.text       start:0x80030D24 end:0x80034A3C
+	.rodata     start:0x802E9780 end:0x802E9800
+	.sdata2     start:0x806D2340 end:0x806D2380
 
-game/LinkedNode_GetField10_OrFallback.c:
-	.text       start:0x80030D24 end:0x80030D48
+game/autodata/sdata2_806D2380.c:
+	.sdata2     start:0x806D2380 end:0x806D23D8
 
-game/Object.c:
-	extab       start:0x80005950 end:0x80005AA0
-	extabindex  start:0x8001F604 end:0x8001F76C
-	.text       start:0x80030D48 end:0x800331E0
-
-game/Object_DriveAnimAndSkin.cpp:
-	extab       start:0x80005AA0 end:0x80005AF8
-	extabindex  start:0x8001F76C end:0x8001F778
-	.text       start:0x800331E0 end:0x80033918
-
-game/Normal3DScale.c:
-	extab       start:0x80005AF8 end:0x80005B50
-	extabindex  start:0x8001F778 end:0x8001F784
-	.text       start:0x80033918 end:0x80033E4C
-
-game/Object_AnimBinding.cpp:
-	extab       start:0x80005B50 end:0x80005B98
-	extabindex  start:0x8001F784 end:0x8001F7D8
-	.text       start:0x80033E4C end:0x80034508
-
-game/Normal3DLoad.c:
-	extab       start:0x80005B98 end:0x80005BA0
-	extabindex  start:0x8001F7D8 end:0x8001F7E4
-	.text       start:0x80034508 end:0x800346E4
-
-game/Object_DtorWithGXSync.c:
-	extab       start:0x80005BA0 end:0x80005BA8
-	extabindex  start:0x8001F7E4 end:0x8001F7F0
-	.text       start:0x800346E4 end:0x80034798
-
-game/clNormal3D_Construct.c:
-	extab       start:0x80005BA8 end:0x80005BB0
-	extabindex  start:0x8001F7F0 end:0x8001F7FC
-	.text       start:0x80034798 end:0x80034834
-
-game/Normal3DFlatten.c:
-	extab       start:0x80005BB0 end:0x80005BB8
-	extabindex  start:0x8001F7FC end:0x8001F808
-	.text       start:0x80034834 end:0x80034A10
-
-game/Object_ReleaseAnimResource.c:
-	extab       start:0x80005BB8 end:0x80005BC0
-	extabindex  start:0x8001F808 end:0x8001F814
-	.text       start:0x80034A10 end:0x80034A3C
+game/autodata/rodata_802E9800.c:
+	.rodata     start:0x802E9800 end:0x802E9898
 
 game/clRom.cpp:
 	extab       start:0x80005BC0 end:0x80005C18

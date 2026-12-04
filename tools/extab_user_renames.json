@@ -1,4 +1,20 @@
 {
+  "src/game/clNormal3D.cpp": {
+    "@264": "@etb_80005960",
+    "@265": "@eti_8001F61C",
+    "@282": "@etb_80005968",
+    "@283": "@eti_8001F628",
+    "@813": "@etb_80005A18",
+    "@814": "@eti_8001F730",
+    "@863": "@etb_80005A38",
+    "@864": "@eti_8001F748",
+    "@1281": "@etb_80005A48",
+    "@1282": "@eti_8001F760",
+    "@1538": "@etb_80005AA0",
+    "@1539": "@eti_8001F76C",
+    "@1977": "@etb_80005BA8",
+    "@1978": "@eti_8001F7F0"
+  },
   "src/game/DrawEffectSpriteFx.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__15DebrisResponderFv": "clItemBoxResponder_DebrisArray_Dtor",
@@ -238,10 +254,6 @@
     "@543": "@etb_80014020"
   },
   "_comment": "Per-TU mapping of user-emitted extab/extabindex C symbol names to the anonymous local @etb_/@eti_ names dtk dol split writes into symbols.txt. Used by tools/postprocess_extab_user.py via llvm-objcopy --redefine-sym. Each TU's mapping must cover every manually emitted extab/extabindex symbol in source order; unlisted symbols pass through unchanged (and will trip dtk dol diff).",
-  "src/game/Object_DriveAnimAndSkin.cpp": {
-    "@324": "@etb_80005AA0",
-    "@325": "@eti_8001F76C"
-  },
   "src/game/KartFxChargeIcon.cpp": {
     "@25": "jumptable_8041A36C",
     "@26": "@etb_8000A858",
@@ -252,10 +264,6 @@
     "@343": "@etb_80008E74",
     "@344": "@eti_80021974",
     "__dt__7PcbConnFv": "PcbConn_Close"
-  },
-  "src/game/clNormal3D_Construct.c": {
-    "@5": "@etb_80005BA8",
-    "@6": "@eti_8001F7F0"
   },
   "src/game/nokonoko/NokoNoko.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -319,18 +327,6 @@
     "@57": "@eti_80021A4C",
     "@82": "@etb_80008F2C",
     "@83": "@eti_80021A58"
-  },
-  "src/game/Object.c": {
-    "extab_Object_SetColorRGBA": "@etb_80005960",
-    "extab_Object_SetColorAlphaOnly": "@etb_80005968",
-    "extabindex_Object_SetColorRGBA": "@eti_8001F61C",
-    "extabindex_Object_SetColorAlphaOnly": "@eti_8001F628",
-    "extab_ObjectTree_BlendOrCopy": "@etb_80005A18",
-    "extabindex_ObjectTree_BlendOrCopy": "@eti_8001F730",
-    "extab_ObjectTree_BlendQuatLerp": "@etb_80005A38",
-    "extabindex_ObjectTree_BlendQuatLerp": "@eti_8001F748",
-    "@1264": "@etb_80005A48",
-    "@1265": "@eti_8001F760"
   },
   "src/game/SeqMenuScene.c": {
     "@58": "lbl_806D22C0",
