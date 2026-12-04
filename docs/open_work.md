@@ -2432,7 +2432,7 @@ piece of the port's C++ ABI bridge) and from typed members.
     files of src/game went this way, mostly the per-fragment
     `exceptions` / `use_lmw_stmw` / `cplusplus` pairs left by unit
     merges. Not done: headers and .inc files, units outside src/game,
-    `force_active` (link time), WarpZone_FindContainingOBB.c (removing one of
+    `force_active` (link time), WarpDashMgr.c (then WarpZone_FindContainingOBB.c; removing one of
     its pragmas hangs the compiler, the tool now gives a compile 120 s),
     clsound/fn_801913B0.c (changed upstream meanwhile), and the three
     units claimed at the time (clEnemyThink, clEnemyHitPosture,

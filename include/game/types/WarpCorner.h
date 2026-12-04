@@ -4,6 +4,7 @@
 #include "game/types/WarpPlainVector.h"
 
 struct WarpCorner : WarpPlainVector {
+    WarpCorner();
     WarpCorner(const WarpCorner &v) : WarpPlainVector(v) {}
     ~WarpCorner();
 };

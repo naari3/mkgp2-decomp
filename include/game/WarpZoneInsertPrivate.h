@@ -16,7 +16,7 @@ inline void operator delete(void *, void *) {}
 /* Four corners have nontrivial lifetime; the two remaining vectors are plain. */
 #include "game/types/WarpPlainVector.h"
 #include "game/types/WarpCorner.h"
-#include "game/types/WarpZoneValue.h"
+#include "game/types/WarpZone.h"
 
 #include "game/types/WarpErrorString.h"
 struct WarpString {
@@ -45,8 +45,8 @@ struct length_error : logic_error {
 #include "game/types/WarpZoneVectorStorage.h"
 extern "C" {
 void WarpZoneVector_Clear(WarpZoneVectorStorage *);
-void WarpZoneArray_UninitFillN(WarpZoneValue *, unsigned long, const WarpZoneValue *);
-WarpZoneValue *WarpZoneArray_CopyBackward(WarpZoneValue *, WarpZoneValue *, WarpZoneValue *);
+void WarpZoneArray_UninitFillN(WarpZone *, unsigned long, const WarpZone *);
+WarpZone *WarpZoneArray_CopyBackward(WarpZone *, WarpZone *, WarpZone *);
 }
 #ifndef WARPZONE_INSERT_UNIT
 inline WarpZoneVectorStorage::~WarpZoneVectorStorage() {
