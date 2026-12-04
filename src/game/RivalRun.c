@@ -769,7 +769,7 @@ extern unsigned int g_lakituStartAnimDone;
 extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
-extern unsigned int lbl_806D1290;
+extern unsigned int g_autoAccelerate;
 extern unsigned int lbl_806D7380;
 extern const float lbl_806D7384;
 extern unsigned int lbl_806D7388;
@@ -808,7 +808,7 @@ int clCGameRB::Update()
     if (*(unsigned char *)&g_raceEnded != 1) {
         float accelerator;
         float brake;
-        if (*(unsigned char *)&lbl_806D1290 == 0) {
+        if (*(unsigned char *)&g_autoAccelerate == 0) {
             accelerator = input->GetAccelerator();
         } else {
             accelerator = *(const float *)&lbl_806D7380;

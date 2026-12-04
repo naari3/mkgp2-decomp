@@ -142,7 +142,7 @@ confirmed:
             bool clear;
             cup = g_cupId;
             clear = 0;
-            DebugPrintf(ContinueScene_rodata_803F0860, ++lbl_806D12C0, 0x244);
+            DebugPrintf(ContinueScene_rodata_803F0860, ++g_raceCounter, 0x244);
             if (!res->done && cup >= 1 && cup <= 8) {
                 unsigned char all = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
                 int m = 3;

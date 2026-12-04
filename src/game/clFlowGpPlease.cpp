@@ -19,7 +19,7 @@
 extern "C" {
 extern int g_cupId, g_roundIndex, g_characterId, g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];
-extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
+extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
 extern const float lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E2C;
 extern const float lbl_806D9E30, lbl_806D9E34, lbl_806D9E38, lbl_806D9E3C;
@@ -212,7 +212,7 @@ int clFlowGpPlease::Poll() {
     if (active == 1 && timer > 31) {
         slot = VSMode_SeedRandomItemSequence(0, g_characterId, 5);
         FlowCoinDisplay_Show(-1); SetTimerModeEnabled(1);
-        g_lakituStartAnimDone = 0; lbl_806D1290 = 0;
+        g_lakituStartAnimDone = 0; g_autoAccelerate = 0;
         character = g_characterId;
         RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
         g_itemChoiceMode = 1;

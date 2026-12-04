@@ -200,7 +200,7 @@ extern void *memset(void *p, int c, unsigned long n);
 extern unsigned int g_lakituStartAnimDone;
 extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
-extern unsigned char lbl_806D1290;
+extern unsigned char g_autoAccelerate;
 extern unsigned int lbl_806D4F48;
 extern unsigned int lbl_806D4F4C;
 extern unsigned int lbl_806D4F50;
@@ -452,7 +452,7 @@ int clCGameWC::Update()
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (RC_ENDED != 1) {
-        if (lbl_806D1290 == 0) {
+        if (g_autoAccelerate == 0) {
             a = input->GetAccelerator();
         } else {
             a = RCF(lbl_806D4F48);

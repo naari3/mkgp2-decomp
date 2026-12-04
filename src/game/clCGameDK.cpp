@@ -311,7 +311,7 @@ struct IconSet {
 };
 
 extern "C" {
-extern unsigned char lbl_806D1290;
+extern unsigned char g_autoAccelerate;
 extern const float lbl_806D7074, lbl_806D7078, lbl_806D707C, lbl_806D7080, lbl_806D7094;
 extern const float lbl_806D7098, lbl_806D709C, lbl_806D70A0, lbl_806D70A4, lbl_806D70A8;
 extern Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
@@ -817,7 +817,7 @@ int clCGameDK::Update()
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (g_raceEnded != 1) {
-        if (lbl_806D1290 == 0) {
+        if (g_autoAccelerate == 0) {
             accel = input->GetAccelerator();
         } else {
             accel = lbl_806D7068;

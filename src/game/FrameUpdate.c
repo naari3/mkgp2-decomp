@@ -81,7 +81,7 @@ void FrameUpdate(void)
             FrameBackup_Copy();
         }
     }
-    if (lbl_806D1114 > 0) --lbl_806D1114;
+    if (g_bootCountdownFrames > 0) --g_bootCountdownFrames;
     ++g_frameCounter;
 }
 #pragma pop
