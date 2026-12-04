@@ -2663,28 +2663,13 @@ game/Item_Bagubaguti.c:
 	extabindex  start:0x8002456C end:0x80024584
 	.text       start:0x8011D118 end:0x8011D890
 
-game/Resource_LoadTexUV.c:
-	extab       start:0x8000BAF4 end:0x8000BAFC
-	extabindex  start:0x80024584 end:0x80024590
-	.text       start:0x8011D890 end:0x8011DC20
-	.data       start:0x804221C8 end:0x80422208
-
-game/ResourceSlot.c:
-	extab       start:0x8000BAFC end:0x8000BB0C
-	extabindex  start:0x80024590 end:0x800245A8
-	.text       start:0x8011DC20 end:0x8011DF98
-
-game/SpriteHandlePool.c:
-	extab       start:0x8000BB0C end:0x8000BB4C
-	extabindex  start:0x800245A8 end:0x800245CC
-	.text       start:0x8011DF98 end:0x8011EB1C
-
 game/SpriteHandle.cpp:
-	extab       start:0x8000BB4C end:0x8000BCDC
-	extabindex  start:0x800245CC end:0x8002474C
-	.text       start:0x8011EB1C end:0x801223E8
+	extab       start:0x8000BAF4 end:0x8000BCDC
+	extabindex  start:0x80024584 end:0x8002474C
+	.text       start:0x8011D890 end:0x801223E8
 	.ctors      start:0x802E8904 end:0x802E8908
 	.rodata     start:0x80332528 end:0x803325D0
+	.data       start:0x804221C8 end:0x80422208
 	.bss        start:0x80657228 end:0x80677C38
 
 game/autodata/rodata_803325D0.c:
