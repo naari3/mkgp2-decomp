@@ -521,12 +521,11 @@ static inline int ConfirmTick(clFlowNamcam *self) {
     return self->next;
 }
 
-#pragma auto_inline off
+/* Built with -inline deferred,noauto (configure.py): Confirm stays a call. */
 int clFlowNamcam::Confirm() {
     if (next != -1) {
         return next;
     }
     return ConfirmTick(this);
 }
-#pragma auto_inline reset
 
