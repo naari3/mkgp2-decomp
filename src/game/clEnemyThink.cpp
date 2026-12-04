@@ -35,26 +35,11 @@ struct AIPosition {
     AIPosition() {}
     ~AIPosition() {}
 };
-struct AIDriver {
-    char opaque[0x24c];
-    int warpZone;                         /* 0x24C */
-    char pad250[0x2b8 - 0x250];
-    unsigned char itemBoxBlocked;         /* 0x2B8 */
-    char pad2b9[0x304 - 0x2b9];
-    void *bus;                            /* 0x304 */
-    void *warp;
-    char tail[0x384 - 0x30c];
-    AIDriver(int, void *, float *, int, int, int);
-    ~AIDriver();
-};
-struct AITornado {
-    char opaque[0x154];
-    AITornado(int, AIDriver *, float, float, void *, int, float);
-    ~AITornado();
-};
+#include "game/types/KartDriver.h"
+#include "game/types/TornadoEffect.h"
 struct AIAudio {
     char opaque[0x38];
-    AIAudio(void *, unsigned char, unsigned char, int, float *);
+    AIAudio(int chara, unsigned char, unsigned char, int, float *);
     ~AIAudio();
 };
 struct AIExtra {
@@ -67,20 +52,20 @@ struct AIRun {
 };
 struct AIRun2 : AIRun {
     char opaque[0x194];
-    AIRun2(AIDriver *, AITornado *, int, int, int);
+    AIRun2(KartDriver *, TornadoEffect *, int, int, int);
 };
 struct AIRun1 : AIRun {
     char opaque[0x194];
-    AIRun1(AIDriver *, AITornado *, int, int, int);
+    AIRun1(KartDriver *, TornadoEffect *, int, int, int);
 };
 struct AISteering {
     char opaque[0x118];
-    AISteering(AIDriver *, AITornado *);
+    AISteering(KartDriver *, TornadoEffect *);
     ~AISteering();
 };
 struct AIAux {
     char opaque[0x8c];
-    AIAux(AIDriver *, AITornado *);
+    AIAux(KartDriver *, TornadoEffect *);
     ~AIAux();
 };
 #include "game/AIOwn.h"
@@ -111,7 +96,7 @@ public:
 
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
-    clEnemyThink(void *owner, int id, int character, int arg);
+    clEnemyThink(int chara, int id, int character, int arg);
     virtual int Respond(float *x, float *y, float *z);
     virtual ~clEnemyThink();
     virtual int ApplyIncomingItem(AIIncomingItem *item);
@@ -119,8 +104,8 @@ public:
     virtual int CancelItem();
     virtual unsigned int GrantItem(int item, unsigned char force);
 
-    AIOwn<AIDriver> driver;               /* 0x10 */
-    AIOwn<AITornado> tornado;             /* 0x14 */
+    AIOwn<KartDriver> driver;               /* 0x10 */
+    AIOwn<TornadoEffect> tornado;             /* 0x14 */
     AIOwn<AIAudio> audio;                 /* 0x18 */
     AIOwn<AIExtra> extra;                 /* 0x1C */
     AIOwn<AIRun> run;                     /* 0x20 */
@@ -349,9 +334,9 @@ extern "C" {
 extern void *g_pathSystem;
 void Path_ResetCursorForKart(void *, int);
 void GetStartPosition(int, float *, float *, float *);
-int PathManager_RegisterCarObject(void *, float *, float *, float *, int, AIDriver *, int);
+int PathManager_RegisterCarObject(void *, float *, float *, float *, int, KartDriver *, int);
 void DebugPrintf(const char *, ...);
-void KartItem_SetField2ac(AIDriver *, int);
+void KartItem_SetField2ac(KartDriver *, int);
 struct AITuning { char opaque[0x2c]; int runType; };
 AITuning *GetKartTuningEntry(void *, int, int, int);
 int IsTimerModeEnabled();
@@ -387,13 +372,13 @@ float lbl_806D1914 = lbl_806DA3D0;
 /* 0x801E83C8, 0x801E81D8. Under -sym on the weak ~clEnemyItemInterface and
  * the AIOwn destructors are their headers' .text, after this file's
  * (rtti_classes.md, "clEnemyThink"). */
-clEnemyThink::clEnemyThink(void *owner, int id, int character, int arg)
+clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     : clItemBoxResponder(&position), clHitReaction() {
     driver.p = 0; tornado.p = 0; audio.p = 0; extra.p = 0;
     run.p = 0; item.p = 0; steering.p = 0; aux.p = 0;
-    driver.reset(new AIDriver(6, owner, matrix, id, 0, 0));
-    tornado.reset(new AITornado(0, driver.p, 0.0f, 0.0f, owner, 0, 0.0f));
-    audio.reset(new AIAudio(owner, 0, 1, id, matrix));
+    driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
+    tornado.reset(new TornadoEffect(0, driver.p, 0.0f, 0.0f, chara, 0, 0.0f));
+    audio.reset(new AIAudio(chara, 0, 1, id, matrix));
     extra.reset(new AIExtra(1, id));
     run.reset(0);
     item.reset(0);
@@ -424,7 +409,7 @@ clEnemyThink::clEnemyThink(void *owner, int id, int character, int arg)
     x = position.x;
     m[12] = x; m[13] = y; m[14] = z;
     Mtx4x4_TransposeTo4x3(m, matrix);
-    driver.p->warp = (clHitReaction *)this;
+    driver.p->itemBehavior = (ItemBehavior *)(clHitReaction *)this; /* the hit interface */
     if (path) {
         pathId = PathManager_RegisterCarObject(path, &position.x, &position.y, &position.z, 0, driver.p, -1);
         if (pathId == -1) DebugPrintf("clEnemyThink : entry error.\n");
@@ -588,7 +573,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     PhysicsState_SetFlag188(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
     int zone=WarpZone_FindContaining(warp,self->position.x,self->position.y,self->position.z);
-    if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->warpZone) {
+    if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->a24C) {
         AIPosition exit;
         float angle;
         WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, self->position.x, self->position.y, self->position.z);
@@ -606,7 +591,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     SteerMgr_Update(self->steering.p);
     DriveBehavior_Update(self->aux.p);
     if(DriveBehavior_ShouldSpin(self->aux.p)) PhysicsState_StartSpin(self->run.p);
-    void *bus=self->driver.p->bus;
+    void *bus=self->driver.p->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
     self->Collide((AICollisionDriver *)PhysicsState_GetCollisionKartIdx(self->run.p));
     KCMatrix mat;
@@ -846,7 +831,7 @@ void AI_SetMatrixYaw(clEnemyThink *self, float v) {
 /* 0x801E68B4: an item hits this kart */
 int clEnemyThink::ApplyIncomingItem(AIIncomingItem *incoming) {
     clEnemyThink *self = this;
-    void *bus = self->driver.p->bus;
+    void *bus = self->driver.p->itemBus;
     int item = incoming->item;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) return 0;
     if (self->cooldown > 0) return 0;
@@ -940,7 +925,7 @@ unsigned int clEnemyThink::GrantItem(int itemId, unsigned char force) {
     ItemHolder_SetItem(item.p, itemId, 0);
     SoundObj_PlaySE(audio.p, 9);
     if (timer1A > 0) {
-        ItemEffectBus_ApplyItemEventClear(driver.p->bus, 0x1A);
+        ItemEffectBus_ApplyItemEventClear(driver.p->itemBus, 0x1A);
         TornadoEffect_ApplyItemVisual_Primary(tornado.p, 0x1A);
         category = -1;
         timer1A = 0;
@@ -969,13 +954,13 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
             self->restoreItem = 0;
         }
     }
-    bus = self->driver.p->bus;
+    bus = self->driver.p->itemBus;
     if (self->cooldown > 0) {
         --self->cooldown;
         ItemEffectBus_OrMask(bus, 0x80000000000000ULL);
     } else ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
     ItemHolder_Update(self->item.p);
-    bus = self->driver.p->bus;
+    bus = self->driver.p->itemBus;
     catalog = EnemyItemTable_Get();
     category = ItemHolder_GetEffectCategory(self->item.p);
     if (self->category != category) {
@@ -1221,7 +1206,7 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     *a = lbl_806DA388;
     *b = lbl_806DA388;
     *c = lbl_806DA388;
-    if (driver.p->itemBoxBlocked == 1) {
+    if (driver.p->goalReached == 1) {
         return 0;
     }
     if (item.p == 0) {

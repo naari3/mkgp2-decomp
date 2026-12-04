@@ -136,21 +136,11 @@ void *vptr;
 AIWarpResponder();
 ~AIWarpResponder();
 };
-struct AIDriver {
-char opaque[0x308];
-AIWarpResponder *warp;
-char tail[0x384-0x30c];
-AIDriver(int, void *, float *, int, int, int);
-~AIDriver();
-};
-struct AITornado {
-char opaque[0x154];
-AITornado(int, AIDriver *, void *, int, float, float, float);
-~AITornado();
-};
+#include "game/types/KartDriver.h"
+#include "game/types/TornadoEffect.h"
 struct AIAudio {
 char opaque[0x38];
-AIAudio(void *, unsigned char, unsigned char, int, float *);
+AIAudio(int, unsigned char, unsigned char, int, float *);
 ~AIAudio();
 };
 struct AIExtra {
@@ -163,25 +153,25 @@ virtual ~AIRun();
 };
 struct AIRun2 : AIRun {
 char opaque[0x194];
-AIRun2(AIDriver *, AITornado *, int, int, int);
+AIRun2(KartDriver *, TornadoEffect *, int, int, int);
 };
 struct AIRun1 : AIRun {
 char opaque[0x194];
-AIRun1(AIDriver *, AITornado *, int, int, int);
+AIRun1(KartDriver *, TornadoEffect *, int, int, int);
 };
 struct AIItem {
 virtual ~AIItem();
 char opaque[0x28];
-AIItem(AIDriver *, AITornado *, int, int);
+AIItem(KartDriver *, TornadoEffect *, int, int);
 };
 struct AISteering {
 char opaque[0x118];
-AISteering(AIDriver *, AITornado *);
+AISteering(KartDriver *, TornadoEffect *);
 ~AISteering();
 };
 struct AIAux {
 char opaque[0x8c];
-AIAux(AIDriver *, AITornado *);
+AIAux(KartDriver *, TornadoEffect *);
 ~AIAux();
 };
 template<class T> struct AIOwn {
@@ -193,8 +183,8 @@ if (p != q) { delete p; p = q; }
 }
 };
 struct AIKart : AIResponder, AIWarpResponder {
-AIOwn<AIDriver> driver;
-AIOwn<AITornado> tornado;
+AIOwn<KartDriver> driver;
+AIOwn<TornadoEffect> tornado;
 AIOwn<AIAudio> audio;
 AIOwn<AIExtra> extra;
 AIOwn<AIRun> run;
@@ -212,7 +202,7 @@ int f98, f9c, fa0;
 float fa4;
 int fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
 int fd0, fd4, fd8, fdc, fe0, fe4, fe8, fec, ff0;
-AIKart(void *, int, int, int);
+AIKart(int, int, int, int);
 };
 struct ThinkBoxBase;
 extern "C"{
@@ -276,7 +266,7 @@ int driver = RaceSlot_GetDriverId(i);
 if (driver == 6) {
 int character = GetKartSlotCharId(i);
 if (g_pathSystem && !Read_U32[i]) {
-AIKart *ctrl = new AIKart((void *)character, i, flag, i);
+AIKart *ctrl = new AIKart(character, i, flag, i);
 Read_U32[i] = ctrl;
 g_aiPairRecords[i].kartId = AI_GetPathId(ctrl);
 g_aiPairRecords[i].driver = KartController_GetRenderObj_p16(ctrl);
