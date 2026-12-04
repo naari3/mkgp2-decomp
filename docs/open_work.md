@@ -356,6 +356,17 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
 - bitpack_init with `self->schema[i]`: five orders of the `bits`/`i`
   declarations and initialisations, 27-38 lines off (the li order and
   r8/r9/r10 differ). Kept.
+- clMnYesNoWindow_Create with compiled-out assertions (`((void)0);`, the
+  0b8607ed7 rule) instead of `auto_inline off`: YesNo_Open stops inlining it
+  only from 28 of them on (1-24 still inline). Not believable source. Kept.
+- RivalRun_RivalInit (RIRival ctor) hold/cooldown/speed block, plain forms:
+  hold, cooldown, if (6 lines off: the speed load is scheduled after the
+  stores); hold, if, cooldown (10); ternary between (11); speed local first
+  (10, 13); hold and speed locals (6). Kept.
+- SpecialFaceMesh_Raycast with plain struct/field copies (`ray.delta = *to`,
+  endpoints, `delta.x -= from->x` or `to->x - from->x`): 93-95 lines off; the
+  target loads `from` a second time after storing the copy of `to`, the plain
+  forms reuse the first loads. Kept.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
