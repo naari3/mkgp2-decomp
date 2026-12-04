@@ -2120,15 +2120,10 @@ game/Item_OjamaFrame.c:
 	.data       start:0x80422188 end:0x804221A8
 
 game/Item_Kamen.c:
-	extab       start:0x8000BA9C end:0x8000BAB4
-	extabindex  start:0x80024500 end:0x80024524
-	.text       start:0x8011AD98 end:0x8011BE4C
+	extab       start:0x8000BA9C end:0x8000BABC
+	extabindex  start:0x80024500 end:0x80024530
+	.text       start:0x8011AD98 end:0x8011C008
 	.data       start:0x804221A8 end:0x804221C8
-
-game/Item_Tick_MameDrink.c:
-	extab       start:0x8000BAB4 end:0x8000BABC
-	extabindex  start:0x80024524 end:0x80024530
-	.text       start:0x8011BE4C end:0x8011C008
 
 game/Item_TibikkoGusuri.c:
 	extab       start:0x8000BABC end:0x8000BAD4
