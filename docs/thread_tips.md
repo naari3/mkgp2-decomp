@@ -1188,6 +1188,19 @@ profile timer's 1000000.0f and conversion double, the dol has them once
 former units' private types stay under other names (MgrVec, MgrSlot) with
 casts at the shared C prototypes.
 
+Two more things the pool order showed (clTPLLoad.cpp, joined with
+G2DSprite_GetWrapSize.c, 2026-12-04):
+- Under `-sym on` every source file has its own .text section and the main
+  file's section is first in the object, whatever is generated first (an
+  included file's functions follow even when they are generated earlier).
+  This gives "first in .text, generated last" without a helper file; it was
+  not needed here in the end.
+- Literals that sit in front of the first function's own (640, 480 before
+  OverlayView_Setup's 0.0) come from a function generated earlier that the
+  linker removed. Under `-inline deferred` that is a definition after the
+  last one in the file. Writing it means inventing it, so the unit keeps its
+  extern labels; the comment at G2DSprite_GetWrapSize has the details.
+
 `OWN_POOL_PADOK=1` skips the inner-padding rule, which has false positives
 (clPlaneHitManager.cpp, CreditMgr.c and TornadoEffect.c link fine;
 TaMode_FrameUpdate.cpp and clSpriteViewer.cpp really lose 4 bytes): only the

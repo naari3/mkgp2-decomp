@@ -1,4 +1,4 @@
-/* 0x801F6588..0x801F6BD0, one TU (one float pool): the overlay view setup,
+/* 0x801F6574..0x801F6BD0, one TU (one float pool): the overlay view setup,
  * the GX state save/restore of the camera texture, and clTPLexp / clTPLLoad.
  * -inline deferred emits the functions in reverse source order, so the
  * source runs from clTPLLoad (the last address) back to OverlayView_Setup. */
@@ -182,4 +182,16 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
     }
     GXLoadPosMtxImm(g_overlayViewMtx,0);
     GXSetCurrentMtx(0);
+}
+
+/* The first function in .text, so the last definition. It reads the 2048 and
+ * 1024 that OverlayView_Setup above put in the pool. The pool has 640 and
+ * 480 in front of that pair, ahead of Setup's own first literal: a function
+ * generated before both, most likely the screen-size twin of this one, which
+ * the linker removed. (Also unexplained: the unsigned conversion constant
+ * comes before the constructor's 0.5 in the pool, so the unit cannot own its
+ * pool yet.) */
+extern "C" void G2DSprite_GetWrapSize(float *w, float *h) {
+    *w = 2048.0f;
+    *h = 1024.0f;
 }
