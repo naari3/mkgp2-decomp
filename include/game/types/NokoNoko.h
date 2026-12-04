@@ -21,6 +21,10 @@ struct NokoNoko {
     /* 0x034 */ int model2;
     /* 0x038 */ float blend;
     /* 0x03C */ float frame2;
+#ifdef __cplusplus
+    NokoNoko(const Vec *); /* NokoNoko_InitEntity */
+    ~NokoNoko() {}
+#endif
 };
 
 #endif /* GAME_TYPES_NOKONOKO_H */

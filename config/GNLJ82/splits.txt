@@ -3787,14 +3787,9 @@ game/autodata/rodata_80377450.c:
 	.rodata     start:0x80377450 end:0x803776C8
 
 game/nokonoko/NokoNoko.c:
-	extab       start:0x80011D1C end:0x80011D54
-	extabindex  start:0x80026D74 end:0x80026DC8
-	.text       start:0x80187D2C end:0x80188E9C
-
-game/NokoNoko_Init.c:
-	extab       start:0x80011D54 end:0x80011DAC
-	extabindex  start:0x80026DC8 end:0x80026DD4
-	.text       start:0x80188E9C end:0x801891C4
+	extab       start:0x80011D1C end:0x80011DAC
+	extabindex  start:0x80026D74 end:0x80026DD4
+	.text       start:0x80187D2C end:0x801891C4
 
 game/nokonoko/BBox_HideAll.c:
 	extab       start:0x80011DAC end:0x80011DBC

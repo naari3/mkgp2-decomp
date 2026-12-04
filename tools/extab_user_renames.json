@@ -289,11 +289,25 @@
     "@5": "@etb_80005BA8",
     "@6": "@eti_8001F7F0"
   },
-  "src/game/NokoNoko_Init.c": {
+  "src/game/nokonoko/NokoNoko.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__ct__10NokoEntityFPC4Vec3": "NokoNoko_InitEntity",
-    "@70": "@etb_80011D54",
-    "@71": "@eti_80026DC8"
+    "__ct__8NokoNokoFPC3Vec": "NokoNoko_InitEntity",
+    "@111": "@etb_80011D1C",
+    "@112": "@eti_80026D74",
+    "@137": "@etb_80011D24",
+    "@138": "@eti_80026D80",
+    "@161": "@etb_80011D2C",
+    "@162": "@eti_80026D8C",
+    "@199": "@etb_80011D34",
+    "@200": "@eti_80026D98",
+    "@235": "@etb_80011D3C",
+    "@236": "@eti_80026DA4",
+    "@261": "@etb_80011D44",
+    "@262": "@eti_80026DB0",
+    "@286": "@etb_80011D4C",
+    "@287": "@eti_80026DBC",
+    "@355": "@etb_80011D54",
+    "@356": "@eti_80026DC8"
   },
   "src/game/ObjectTree_BlendOrCopy.c": {
     "extab_ObjectTree_BlendOrCopy": "@etb_80005A18",
