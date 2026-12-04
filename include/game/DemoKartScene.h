@@ -31,21 +31,14 @@ typedef float Mtx[3][4];
 
 #include "game/types/clNormal3D.h"
 
-struct DemoDriverBase {
-    unsigned char opaque[0x384];
-    DemoDriverBase(int disp, int character, Mtx matrix, int a, int b, int c);
-};
+#include "game/types/KartDriver.h"
+#include "game/types/TornadoEffect.h"
 
 extern "C" int GetDisplayBufferIndex(void);
 
-struct DemoDriver : DemoDriverBase {
-    DemoDriver(int character, Mtx matrix) : DemoDriverBase(GetDisplayBufferIndex(), character, matrix, 0, 0, 0) {}
-};
-
-struct DemoTornado {
-    unsigned char opaque[0x154];
-    DemoTornado(unsigned char a, DemoDriver *driver, float x, float y, int character, unsigned char b, float z);
-    ~DemoTornado(); /* VisualEffectHolder_Dtor */
+/* The demo's kart: a KartDriver built at the display buffer in use. */
+struct DemoDriver : KartDriver {
+    DemoDriver(int character, Mtx matrix) : KartDriver(GetDisplayBufferIndex(), character, matrix, 0, 0, 0) {}
 };
 
 struct DemoRoot {
@@ -118,11 +111,11 @@ void CObj_GetEyePosition(clCamera *scene, Vec *out);
 void CObj_GetInterest(clCamera *scene, Vec *out);
 void SceneFog_Apply(void);
 void DebugDraw_ScreenFill(clCamera *scene, int a, float f, int b, int c, unsigned char alpha, int d);
-void KartDriver_RenderTimed(DemoDriver *driver, int a, int b);
-void KartDriver_Dtor(DemoDriver *driver, int del);
-void RenderObj_ItemStateMachine_Timed(DemoDriver *driver, int a, float b, float c);
-void TornadoEffect_Tick(DemoTornado *t, int disp);
-void VisualEffectHolder_Dtor(DemoTornado *t, int del);
+void KartDriver_RenderTimed(KartDriver *driver, int a, int b);
+void KartDriver_Dtor(KartDriver *driver, int del);
+void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
+void TornadoEffect_Tick(TornadoEffect *t, int disp);
+void VisualEffectHolder_Dtor(TornadoEffect *t, int del);
 void DrawEffect_TickAndCull(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec eye, Vec target);

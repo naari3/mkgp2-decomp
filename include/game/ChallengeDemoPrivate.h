@@ -18,7 +18,7 @@ struct DemoMode {
     HSD_JObj *joint;
     HSD_JObj *joints[5];
     DemoDriver *driver;
-    DemoTornado *tornado;
+    TornadoEffect *tornado;
     Mtx matrix;
     HSD_JObj *anchor;
     void *vfx;

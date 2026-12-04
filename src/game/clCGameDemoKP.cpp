@@ -228,7 +228,7 @@ clCGameDemoKP::clCGameDemoKP() {
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
-    tornado = new DemoTornado(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
+    tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     anchor = ResolveJointByName(normal, g_demoKPPlayerJointName);
     if (g_characterId == 4) {
         extra = new clNormal3D("boss_meka_koopa.dat", 0);
