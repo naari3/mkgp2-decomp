@@ -1683,7 +1683,7 @@ Vec ItemObject_Tick_DispatchShellGroup_data_80420BB0[2] = {
     { -1.0f, 0.0f, 0.0f }
 };
 /* decl: HandheldPose */
-ItemObject_Tick_DispatchcTo15_data_80420BC8_Row ItemObject_Tick_DispatchcTo15_data_80420BC8[20] = {
+ItemObject_Tick_DispatchcTo15_data_80420BC8_Row g_handheldItemPoses[20] = {
     { 0, { 0, 0, 0 }, 1.3f, 0.0f, 0.0f },
     { 0, { 0, 0, 0 }, 0.0f, 30.0f, 0.0f },
     { 0, { 0, 0, 0 }, 0.5f, 0.0f, 0.0f },

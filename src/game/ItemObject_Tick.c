@@ -1391,7 +1391,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
  * (kinds 0x14/0x15 play an SE when dropped). */
 
 extern const char ItemObject_Tick_DispatchcTo15_rodata_8032E5EC[];
-extern HandheldPose ItemObject_Tick_DispatchcTo15_data_80420BC8[];
+extern HandheldPose g_handheldItemPoses[];
 extern EffectAnchor ItemObject_Tick_DispatchcTo15_data_80420D08[];
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
@@ -1530,19 +1530,19 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     if (1.0f < self->sprite.alpha) {
         self->sprite.alpha = 1.0f;
     }
-    self->scale = ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetKinopioBoostBonus(w->driver);
-    if (ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].onKart) {
+    self->scale = g_handheldItemPoses[self->variant].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetKinopioBoostBonus(w->driver);
+    if (g_handheldItemPoses[self->variant].onKart) {
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
-        Vec3_Copy(&ofs, &ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].ofs);
-        rot.x = 0.017453289f * ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].rot.x;
-        rot.y = 0.017453289f * ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].rot.y;
-        rot.z = 0.017453289f * ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].rot.z;
+        Vec3_Copy(&ofs, &g_handheldItemPoses[self->variant].ofs);
+        rot.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
+        rot.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
+        rot.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
         KartDriver_BuildJoint12EulerTransform(&self->sprite, w->driver, ofs, rot, self->scale);
     } else {
-        rot2.x = 0.017453289f * ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].rot.x;
-        rot2.y = 0.017453289f * ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].rot.y;
-        rot2.z = 0.017453289f * ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].rot.z;
-        Item_RenderHandheldByCharacter(self, ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].ofs, rot2, 0, ItemObject_Tick_DispatchcTo15_data_80420BC8[self->variant].scale);
+        rot2.x = 0.017453289f * g_handheldItemPoses[self->variant].rot.x;
+        rot2.y = 0.017453289f * g_handheldItemPoses[self->variant].rot.y;
+        rot2.z = 0.017453289f * g_handheldItemPoses[self->variant].rot.z;
+        Item_RenderHandheldByCharacter(self, g_handheldItemPoses[self->variant].ofs, rot2, 0, g_handheldItemPoses[self->variant].scale);
     }
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;

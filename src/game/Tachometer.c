@@ -4,7 +4,7 @@
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int FLOAT_806cf25c;
-extern unsigned int FLOAT_806d1474;
+extern unsigned int g_tachometer_slideX;
 extern unsigned int g_tachometer_coinCount;
 extern unsigned int g_tachometer_coinTier;
 extern unsigned char g_tachometer_isInitialized;
@@ -29,7 +29,7 @@ int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
 
 int Tachometer_SetDisplaySpeedRef(float value) { /* 0x800AB19C size:0x20 */
     if (!g_tachometer_isInitialized) return 0;
-    *(float *)&FLOAT_806d1474 = value;
+    *(float *)&g_tachometer_slideX = value;
     return 1;
 }
 

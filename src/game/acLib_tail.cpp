@@ -2,7 +2,7 @@
 #include "game/acLib_private.h"
 
 extern "C" {
-MediaConfig acLib_tail_bss_80679E28;
+MediaConfig g_mediaConfig;
 unsigned int acLib_nm1_bss_80679E34[8];
 unsigned int acLib_nm1_bss_80679E54[32];
 MediaRequestSlot acLib_tail_bss_80679ED4;
@@ -24,7 +24,7 @@ C_REGION_END
 extern "C" int AcLib_Update(void) {
     if (AmSys_IsReady()) {
         AmJvs_Update();
-        if (acLib_tail_bss_80679E28.busy == 0) {
+        if (g_mediaConfig.busy == 0) {
             int boards = AmJvs_GetNodeCount();
             if (boards) {
                 AcLib_PollBoardCoins(boards, 1);
@@ -46,9 +46,9 @@ extern "C" int AcLib_Update(void) {
                 case 1: {
                     int port;
                     if (cur->params.port == 2) {
-                        port = acLib_tail_bss_80679E28.port1;
+                        port = g_mediaConfig.port1;
                     } else {
-                        port = acLib_tail_bss_80679E28.port0;
+                        port = g_mediaConfig.port0;
                     }
                     if (AmJvs_DecCoin(port, cur->params.arg, cur->len) == 0) {
                         cur->state = 0;
@@ -87,8 +87,8 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     if (acLib_tail_data_806D0A90 == 0) {
         return 1;
     }
-    memset(&acLib_tail_bss_80679E28, 0, 0xC);
-    acLib_tail_bss_80679E28.busy = a;
+    memset(&g_mediaConfig, 0, 0xC);
+    g_mediaConfig.busy = a;
     ret = AmSys_Init(a, b, c);
     if (ret != 0) {
         return ret;
@@ -102,15 +102,15 @@ extern "C" int AcLib_Init(int a, int b, int c) {
     switch (boards) {
     case 1:
         AmCoin_SetChuteModes(0x20, 0);
-        acLib_tail_bss_80679E28.port0 = boards;
+        g_mediaConfig.port0 = boards;
         break;
     case 0:
         break;
     case 2:
     default:
         AmCoin_SetChuteModes(0x10, 0x11);
-        acLib_tail_bss_80679E28.port0 = boards;
-        acLib_tail_bss_80679E28.port1 = boards - 1;
+        g_mediaConfig.port0 = boards;
+        g_mediaConfig.port1 = boards - 1;
         break;
     }
     return 0;
