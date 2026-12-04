@@ -5862,30 +5862,17 @@ game/ContinueSceneTick.cpp:
 	.data       start:0x804EEFBC end:0x804EEFE4
 
 game/ContinueScene.cpp:
-	extab       start:0x8001E638 end:0x8001E75C
-	extabindex  start:0x8002B670 end:0x8002B6D0
-	.text       start:0x8024D764 end:0x8024E094
+	extab       start:0x8001E638 end:0x8001E78C
+	extabindex  start:0x8002B670 end:0x8002B700
+	.text       start:0x8024D764 end:0x8024E344
+	.ctors      start:0x802E8968 end:0x802E896C
 	.rodata     start:0x803F0860 end:0x803F08B4
 	.data       start:0x804EEFE4 end:0x804EF018
 	.sdata      start:0x806D09A0 end:0x806D09A8
+	.sbss       start:0x806D1AB8 end:0x806D1AC0
 
 game/autodata/rodata_803F08B4.c:
 	.rodata     start:0x803F08B4 end:0x803F09C8
-
-game/ContinueScene_nm1.cpp:
-	extab       start:0x8001E75C end:0x8001E764
-	extabindex  start:0x8002B6D0 end:0x8002B6DC
-	.text       start:0x8024E094 end:0x8024E1DC
-
-game/ContinueScene_tail.cpp:
-	extab       start:0x8001E764 end:0x8001E78C
-	extabindex  start:0x8002B6DC end:0x8002B700
-	.text       start:0x8024E1DC end:0x8024E338
-
-game/ContinueSceneTimer.cpp:
-	.text       start:0x8024E338 end:0x8024E344
-	.ctors      start:0x802E8968 end:0x802E896C
-	.sbss       start:0x806D1AB8 end:0x806D1AC0
 
 game/BattleContinueScene.cpp:
 	extab       start:0x8001E78C end:0x8001E958

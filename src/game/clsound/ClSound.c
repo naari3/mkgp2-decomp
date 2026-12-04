@@ -1141,7 +1141,7 @@ extern const unsigned int lbl_806D94F0, lbl_806D94F4;
 extern const float lbl_806D9524, lbl_806D9528, lbl_806D952C, lbl_806D9530, lbl_806D950C, lbl_806D9534;
 extern unsigned char ClSound_Initialized, g_soundGameVolume, g_soundAttractVolume, g_soundAttractMode;
 extern void *g_sndPoolData, *g_sndProjectData, *g_sndSampleDir;
-extern unsigned int ClSound_InitSoundSystem_bss_806D16C4[2];
+extern unsigned int g_aramBlockLengths[2];
 extern void DebugPrintf(const char *, ...);
 extern void *OSAllocFromHeap(int, unsigned long);
 extern void OSFreeToHeap(int, void *);
@@ -1220,7 +1220,7 @@ void ClSound_InitSoundSystem(void) {
         samples = 0;
         hooks[0] = lbl_806D94F0;
         hooks[1] = lbl_806D94F4;
-        aramSize = ARInit(ClSound_InitSoundSystem_bss_806D16C4, 2);
+        aramSize = ARInit(g_aramBlockLengths, 2);
         DebugPrintf(strings + 0x3f90, aramSize);
         ARQInit();
         AIInit(0);

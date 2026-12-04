@@ -94,13 +94,13 @@ int lbl_804EBD00[20] = {
     29, 2, -1, -1
 };
 /* decl: ObjEntry * */
-void *lbl_804EBD50[3] = {
+void *g_itemModelSetsService[3] = {
     (void *)&lbl_804EBBD0,
     (void *)&lbl_804EBC08,
     (void *)&lbl_804EBC30
 };
 /* decl: ObjEntry * */
-void *lbl_804EBD5C[3] = {
+void *g_itemModelSetsDefault[3] = {
     (void *)&lbl_804EBC58,
     (void *)&lbl_804EBCA0,
     (void *)&lbl_804EBD00

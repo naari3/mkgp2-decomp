@@ -261,8 +261,8 @@ void Item_MameBlock_Seek(Item *self, State *state) {
     }
 }
 
-extern float lbl_806CFCF8;
-extern Vec3 lbl_804963C0, lbl_804963CC;
+extern float g_mameBlockHeldScale;
+extern Vec3 g_mameBlockHeldPos, g_mameBlockHeldRot;
 extern const float lbl_806D9690, lbl_806D9694, lbl_806D9698, lbl_806D969C;
 extern const float lbl_806D96A0, lbl_806D96A4, lbl_806D96A8, lbl_806D96AC, lbl_806D96BC;
 extern void SpriteSlot_InitNonLoop(void *, int);
@@ -326,9 +326,9 @@ void Item_Tick_MameBlock(Item *self) {
             case 1:
                 break;
             }
-            heldRot = lbl_804963CC;
-            heldPos = lbl_804963C0;
-            Item_RenderHandheldByCharacter(self, &heldPos, &heldRot, 1, lbl_806CFCF8);
+            heldRot = g_mameBlockHeldRot;
+            heldPos = g_mameBlockHeldPos;
+            Item_RenderHandheldByCharacter(self, &heldPos, &heldRot, 1, g_mameBlockHeldScale);
             if (FinalLapCoinJump_CheckActiveForObject(state->owner)) self->visible = 0;
             else self->visible = 1;
             switch (state->action) {

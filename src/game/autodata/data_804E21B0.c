@@ -131,7 +131,7 @@ ItemSuppressionEntry g_itemSuppressionTable[40] = {
     { { -1, 8, -1, 2, -1 }, 4, 0, 111 },
     { { -1, 8, -1, 3, -1 }, 4, 0, 111 }
 };
-RangeEntry lbl_804E27B0[4] = {
+RangeEntry g_enemyRandRangeTable[4] = {
     { { 2, 7, -1, -1, -1 }, 120, 240 },
     { { 2, -1, -1, -1, -1 }, 240, 380 },
     { { -1, 7, -1, -1, -1 }, 240, 380 },

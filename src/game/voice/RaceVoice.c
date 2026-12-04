@@ -650,7 +650,7 @@ static short g_charRaceStartVoiceTable[14] = { 119, 120, 123, 121, 125, 126, 124
 static short g_charGoalModeVoices[52] = { 315, 316, 319, 317, 321, 322, 320, 318, 324, 325, 326, 323, 327, 328, 329, 332, 330, 334, 335, 333, 331, 337, 338, 339, 336, 340, 341, 342, 345, 343, 347, 348, 346, 344, 350, 351, 352, 349, 353, 354, 355, 358, 356, 360, 361, 359, 357, 363, 364, 365, 362, 366 };
 static short g_characterModeVoices[52] = { 67, 68, 71, 69, 73, 74, 72, 70, 76, 77, 78, 75, 79, 80, 81, 84, 82, 86, 87, 85, 83, 89, 90, 91, 88, 92, 93, 94, 97, 95, 99, 100, 98, 96, 102, 103, 104, 101, 105, 106, 107, 110, 108, 112, 113, 111, 109, 115, 116, 117, 114, 118 };
 static short g_charRaceStartModeVoices[52] = { 132, 133, 136, 134, 138, 139, 137, 135, 141, 142, 143, 140, 144, 145, 146, 149, 147, 151, 152, 150, 148, 154, 155, 156, 153, 157, 158, 159, 162, 160, 164, 165, 163, 161, 167, 168, 169, 166, 170, 171, 172, 175, 173, 177, 178, 176, 174, 180, 181, 182, 179, 183 };
-static float Race_PerFrameTickAndAudio_data_80496DC4[512] = { 1768.47f, 537.839f, 910.367f, 450.83f, 2327.661f, -1688.69f, 1387.028f, -1583.92f, 1768.47f, 537.839f, 910.367f, 450.83f, 2004.455f, -3602.7f, 2018.97f, -4468.24f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -2499.69f, -1578.18f, -1970.73f, -2267.08f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, -1718.41f, 937.3354f, -1715.02f, -283.698f, -372.723f, -5426.9f, -1293.21f, -4873.8f, 8439.728f, -6645.35f, 9035.791f, -5961.93f, -3173.68f, -1498.61f, -2889.98f, -415.478f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, -1394.63f, -18747.8f, -1958.05f, -19267.4f, -926.751f, -7806.82f, -1506.46f, -7715.82f, -3079.45f, -8685.95f, -2619.22f, -9267.82f, -411.811f, -8151.07f, 435.6408f, -8133.84f, 2313.279f, -506.541f, 2089.377f, -1168.07f, 2465.689f, -8110.1f, 2437.364f, -7412.06f, 495.9469f, 371.7117f, 771.0945f, -561.351f, 3447.454f, -5925.11f, 2267.49f, -5963.47f, 2289.338f, -278.388f, 1357.019f, -439.24f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1477.977f, -1086.33f, 1569.586f, -225.64f, 2039.702f, -3493.85f, 2901.47f, -3575.89f, 1307.852f, -167.173f, 642.7135f, -160.669f, 1307.852f, -167.173f, 642.7135f, -160.669f, 81.02992f, 212.7279f, 325.296f, -183.095f, -3424.34f, -1965.88f, -3122.19f, -2780.18f, 422.1387f, -586.08f, 1156.084f, -293.059f, -442.132f, -4376.9f, -143.52f, -5104.31f, 4146.43f, -2725.37f, 3120.056f, -2971.09f, -442.132f, -4376.9f, -143.52f, -5104.31f, -3382.3f, 1047.152f, -3328.33f, -197.575f, -507.264f, -6700.62f, -1518.9f, -6342.8f, 7893.967f, -5246.43f, 8799.753f, -5160.63f, -5191.15f, -888.452f, -4037.15f, -508.203f, 1453.551f, 1651.29f, 2121.119f, 1898.849f, 595.993f, -2113.38f, 578.8952f, -1400.16f, 1696.317f, 3138.992f, 1898.459f, 2522.139f, 595.993f, -2113.38f, 578.8952f, -1400.16f, -4251.7f, 5244.699f, -4236.56f, 5916.27f, -5109.94f, -1661.52f, -5115.71f, -2404.49f, -5108.88f, 3315.92f, -5090.44f, 2727.839f, -4198.52f, -16.0238f, -4218.51f, -737.213f, -2283.92f, -18182.8f, -2666.08f, -18844.9f, -1423.65f, -10693.5f, -2111.94f, -10358.0f, -4149.32f, -9338.81f, -3734.09f, -9933.46f, -311.693f, -9998.22f, 528.7855f, -10093.0f, 3436.173f, -854.175f, 3213.157f, -1516.43f, 3971.32f, -8053.58f, 3794.392f, -7383.35f, 2745.075f, 122.4011f, 2436.26f, -817.229f, 3552.8f, -5435.13f, 2463.34f, -4980.31f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1768.47f, 537.839f, 910.367f, 450.83f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -959.082f, -915.382f, -1142.53f, -456.645f, -4028.9f, -2309.89f, -4848.1f, -2601.32f, 878.6921f, -1208.36f, 1668.684f, -1202.45f, -1178.01f, -3631.78f, -613.541f, -4185.75f, 3112.141f, -1494.67f, 2122.698f, -1837.4f, -1178.01f, -3631.78f, -613.541f, -4185.75f, -5191.15f, -888.452f, -4037.15f, -508.203f, -2012.26f, -7718.03f, -1911.64f, -6662.13f, 7518.811f, -4332.61f, 8365.833f, -3857.38f, -3382.3f, 1047.152f, -3328.33f, -197.575f, 1454.335f, 925.94f, 1945.066f, 408.1282f, 2237.439f, -1122.5f, 1524.218f, -1105.68f, 3132.154f, 1820.31f, 2401.135f, 2248.334f, 582.4063f, -4297.33f, 1156.203f, -3674.28f, -3507.08f, 5742.808f, -4236.56f, 5916.27f, -5090.24f, -1038.67f, -5110.89f, -1788.98f, -4784.94f, 2519.878f, -4486.33f, 2022.656f, -4164.36f, 574.0964f, -4192.53f, 93.8864f, -2553.5f, -18130.8f, -3273.32f, -1.822e+04f, -2565.48f, -12370.9f, -3097.81f, -1.182e+04f, -5645.01f, -10269.5f, -5260.8f, -10898.3f, -265.719f, -12541.3f, -710.87f, -12282.9f, 4494.828f, -1304.81f, 4077.423f, -1862.79f, 5071.05f, -6115.7f, 4389.039f, -6132.64f, 5103.855f, -930.745f, 4275.844f, -1468.29f, 3849.692f, -4468.14f, 2717.474f, -4133.68f, -88.6484f, 2102.789f, 209.9257f, 1945.856f, -157.007f, -909.628f, 166.0061f, -909.628f, -88.6484f, 2102.789f, 209.9257f, 1945.856f, -157.007f, -909.628f, 166.0061f, -909.628f, -289.884f, 1746.578f, 194.6254f, 1535.0f, 163.4106f, -1634.0f, -274.662f, -1634.0f, -289.884f, 1746.578f, 194.6254f, 1535.0f, -701.134f, -1184.45f, -862.174f, -840.944f, -382.308f, 1208.842f, 142.5021f, 1208.842f, 111.553f, -2307.6f, -440.423f, -2307.6f, -382.308f, 1208.842f, 142.5021f, 1208.842f, 111.553f, -2307.6f, -440.423f, -2307.6f, -510.573f, -170.11f, -520.472f, 348.0672f, -138.233f, -3513.97f, -648.316f, -3638.31f, -4085.27f, -6283.7f, -3157.62f, -6204.83f, -1962.37f, -2567.07f, -2445.23f, -1988.6f, -6.149f, 1931.34f, -6.149f, 2349.86f, -1365.07f, -882.9f, -951.163f, -882.9f, -6.149f, 1931.34f, -6.149f, 2349.86f, -1365.07f, -247.41f, -951.163f, -211.129f, 4151.31f, 1983.777f, 3725.211f, 2985.777f, 4751.523f, -1775.71f, 5199.084f, -1775.71f, 4151.31f, 1983.777f, 3725.211f, 2985.777f, 4751.523f, -1775.71f, 5199.084f, -1775.71f, -1078.92f, -704.0f, 161.1272f, -704.0f, -1078.92f, -4822.44f, 161.1272f, -4822.44f, -1078.92f, -704.0f, 161.1272f, -704.0f, -1078.92f, -4822.44f, 161.1272f, -4822.44f, 815.8426f, -1950.77f, 377.1053f, -1950.77f, 425.9941f, -6208.62f, 795.9836f, -6208.62f, 815.8426f, -1950.77f, 377.1053f, -1950.77f, 425.9941f, -6208.62f, 795.9836f, -6208.62f };
+static float g_goalFanfareTriggerLines[512] = { 1768.47f, 537.839f, 910.367f, 450.83f, 2327.661f, -1688.69f, 1387.028f, -1583.92f, 1768.47f, 537.839f, 910.367f, 450.83f, 2004.455f, -3602.7f, 2018.97f, -4468.24f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -2499.69f, -1578.18f, -1970.73f, -2267.08f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, -1718.41f, 937.3354f, -1715.02f, -283.698f, -372.723f, -5426.9f, -1293.21f, -4873.8f, 8439.728f, -6645.35f, 9035.791f, -5961.93f, -3173.68f, -1498.61f, -2889.98f, -415.478f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, -1394.63f, -18747.8f, -1958.05f, -19267.4f, -926.751f, -7806.82f, -1506.46f, -7715.82f, -3079.45f, -8685.95f, -2619.22f, -9267.82f, -411.811f, -8151.07f, 435.6408f, -8133.84f, 2313.279f, -506.541f, 2089.377f, -1168.07f, 2465.689f, -8110.1f, 2437.364f, -7412.06f, 495.9469f, 371.7117f, 771.0945f, -561.351f, 3447.454f, -5925.11f, 2267.49f, -5963.47f, 2289.338f, -278.388f, 1357.019f, -439.24f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1477.977f, -1086.33f, 1569.586f, -225.64f, 2039.702f, -3493.85f, 2901.47f, -3575.89f, 1307.852f, -167.173f, 642.7135f, -160.669f, 1307.852f, -167.173f, 642.7135f, -160.669f, 81.02992f, 212.7279f, 325.296f, -183.095f, -3424.34f, -1965.88f, -3122.19f, -2780.18f, 422.1387f, -586.08f, 1156.084f, -293.059f, -442.132f, -4376.9f, -143.52f, -5104.31f, 4146.43f, -2725.37f, 3120.056f, -2971.09f, -442.132f, -4376.9f, -143.52f, -5104.31f, -3382.3f, 1047.152f, -3328.33f, -197.575f, -507.264f, -6700.62f, -1518.9f, -6342.8f, 7893.967f, -5246.43f, 8799.753f, -5160.63f, -5191.15f, -888.452f, -4037.15f, -508.203f, 1453.551f, 1651.29f, 2121.119f, 1898.849f, 595.993f, -2113.38f, 578.8952f, -1400.16f, 1696.317f, 3138.992f, 1898.459f, 2522.139f, 595.993f, -2113.38f, 578.8952f, -1400.16f, -4251.7f, 5244.699f, -4236.56f, 5916.27f, -5109.94f, -1661.52f, -5115.71f, -2404.49f, -5108.88f, 3315.92f, -5090.44f, 2727.839f, -4198.52f, -16.0238f, -4218.51f, -737.213f, -2283.92f, -18182.8f, -2666.08f, -18844.9f, -1423.65f, -10693.5f, -2111.94f, -10358.0f, -4149.32f, -9338.81f, -3734.09f, -9933.46f, -311.693f, -9998.22f, 528.7855f, -10093.0f, 3436.173f, -854.175f, 3213.157f, -1516.43f, 3971.32f, -8053.58f, 3794.392f, -7383.35f, 2745.075f, 122.4011f, 2436.26f, -817.229f, 3552.8f, -5435.13f, 2463.34f, -4980.31f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1768.47f, 537.839f, 910.367f, 450.83f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -959.082f, -915.382f, -1142.53f, -456.645f, -4028.9f, -2309.89f, -4848.1f, -2601.32f, 878.6921f, -1208.36f, 1668.684f, -1202.45f, -1178.01f, -3631.78f, -613.541f, -4185.75f, 3112.141f, -1494.67f, 2122.698f, -1837.4f, -1178.01f, -3631.78f, -613.541f, -4185.75f, -5191.15f, -888.452f, -4037.15f, -508.203f, -2012.26f, -7718.03f, -1911.64f, -6662.13f, 7518.811f, -4332.61f, 8365.833f, -3857.38f, -3382.3f, 1047.152f, -3328.33f, -197.575f, 1454.335f, 925.94f, 1945.066f, 408.1282f, 2237.439f, -1122.5f, 1524.218f, -1105.68f, 3132.154f, 1820.31f, 2401.135f, 2248.334f, 582.4063f, -4297.33f, 1156.203f, -3674.28f, -3507.08f, 5742.808f, -4236.56f, 5916.27f, -5090.24f, -1038.67f, -5110.89f, -1788.98f, -4784.94f, 2519.878f, -4486.33f, 2022.656f, -4164.36f, 574.0964f, -4192.53f, 93.8864f, -2553.5f, -18130.8f, -3273.32f, -1.822e+04f, -2565.48f, -12370.9f, -3097.81f, -1.182e+04f, -5645.01f, -10269.5f, -5260.8f, -10898.3f, -265.719f, -12541.3f, -710.87f, -12282.9f, 4494.828f, -1304.81f, 4077.423f, -1862.79f, 5071.05f, -6115.7f, 4389.039f, -6132.64f, 5103.855f, -930.745f, 4275.844f, -1468.29f, 3849.692f, -4468.14f, 2717.474f, -4133.68f, -88.6484f, 2102.789f, 209.9257f, 1945.856f, -157.007f, -909.628f, 166.0061f, -909.628f, -88.6484f, 2102.789f, 209.9257f, 1945.856f, -157.007f, -909.628f, 166.0061f, -909.628f, -289.884f, 1746.578f, 194.6254f, 1535.0f, 163.4106f, -1634.0f, -274.662f, -1634.0f, -289.884f, 1746.578f, 194.6254f, 1535.0f, -701.134f, -1184.45f, -862.174f, -840.944f, -382.308f, 1208.842f, 142.5021f, 1208.842f, 111.553f, -2307.6f, -440.423f, -2307.6f, -382.308f, 1208.842f, 142.5021f, 1208.842f, 111.553f, -2307.6f, -440.423f, -2307.6f, -510.573f, -170.11f, -520.472f, 348.0672f, -138.233f, -3513.97f, -648.316f, -3638.31f, -4085.27f, -6283.7f, -3157.62f, -6204.83f, -1962.37f, -2567.07f, -2445.23f, -1988.6f, -6.149f, 1931.34f, -6.149f, 2349.86f, -1365.07f, -882.9f, -951.163f, -882.9f, -6.149f, 1931.34f, -6.149f, 2349.86f, -1365.07f, -247.41f, -951.163f, -211.129f, 4151.31f, 1983.777f, 3725.211f, 2985.777f, 4751.523f, -1775.71f, 5199.084f, -1775.71f, 4151.31f, 1983.777f, 3725.211f, 2985.777f, 4751.523f, -1775.71f, 5199.084f, -1775.71f, -1078.92f, -704.0f, 161.1272f, -704.0f, -1078.92f, -4822.44f, 161.1272f, -4822.44f, -1078.92f, -704.0f, 161.1272f, -704.0f, -1078.92f, -4822.44f, 161.1272f, -4822.44f, 815.8426f, -1950.77f, 377.1053f, -1950.77f, 425.9941f, -6208.62f, 795.9836f, -6208.62f, 815.8426f, -1950.77f, 377.1053f, -1950.77f, 425.9941f, -6208.62f, 795.9836f, -6208.62f };
 static float g_voiceGoalTriggerLines[384] = { 1768.47f, 537.839f, 910.367f, 450.83f, 2327.661f, -1688.69f, 1387.028f, -1583.92f, 1768.47f, 537.839f, 910.367f, 450.83f, 2004.455f, -3602.7f, 2018.97f, -4468.24f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -2499.69f, -1578.18f, -1970.73f, -2267.08f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, -1718.41f, 937.3354f, -1715.02f, -283.698f, -372.723f, -5426.9f, -1293.21f, -4873.8f, 8439.728f, -6645.35f, 9035.791f, -5961.93f, -3173.68f, -1498.61f, -2889.98f, -415.478f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, -1394.63f, -18747.8f, -1958.05f, -19267.4f, -926.751f, -7806.82f, -1506.46f, -7715.82f, -3079.45f, -8685.95f, -2619.22f, -9267.82f, -411.811f, -8151.07f, 435.6408f, -8133.84f, 2313.279f, -506.541f, 2089.377f, -1168.07f, 2465.689f, -8110.1f, 2437.364f, -7412.06f, 495.9469f, 371.7117f, 771.0945f, -561.351f, 3447.454f, -5925.11f, 2267.49f, -5963.47f, 2289.338f, -278.388f, 1357.019f, -439.24f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1477.977f, -1086.33f, 1569.586f, -225.64f, 2039.702f, -3493.85f, 2901.47f, -3575.89f, 1307.852f, -167.173f, 642.7135f, -160.669f, 1307.852f, -167.173f, 642.7135f, -160.669f, 81.02992f, 212.7279f, 325.296f, -183.095f, -3424.34f, -1965.88f, -3122.19f, -2780.18f, 422.1387f, -586.08f, 1156.084f, -293.059f, -442.132f, -4376.9f, -143.52f, -5104.31f, 4146.43f, -2725.37f, 3120.056f, -2971.09f, -442.132f, -4376.9f, -143.52f, -5104.31f, -3382.3f, 1047.152f, -3328.33f, -197.575f, -507.264f, -6700.62f, -1518.9f, -6342.8f, 7893.967f, -5246.43f, 8799.753f, -5160.63f, -5191.15f, -888.452f, -4037.15f, -508.203f, 1453.551f, 1651.29f, 2121.119f, 1898.849f, 595.993f, -2113.38f, 578.8952f, -1400.16f, 1696.317f, 3138.992f, 1898.459f, 2522.139f, 595.993f, -2113.38f, 578.8952f, -1400.16f, -4251.7f, 5244.699f, -4236.56f, 5916.27f, -5109.94f, -1661.52f, -5115.71f, -2404.49f, -5108.88f, 3315.92f, -5090.44f, 2727.839f, -4198.52f, -16.0238f, -4218.51f, -737.213f, -2283.92f, -18182.8f, -2666.08f, -18844.9f, -1423.65f, -10693.5f, -2111.94f, -10358.0f, -4149.32f, -9338.81f, -3734.09f, -9933.46f, -311.693f, -9998.22f, 528.7855f, -10093.0f, 3436.173f, -854.175f, 3213.157f, -1516.43f, 3971.32f, -8053.58f, 3794.392f, -7383.35f, 2745.075f, 122.4011f, 2436.26f, -817.229f, 3552.8f, -5435.13f, 2463.34f, -4980.31f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1768.47f, 537.839f, 910.367f, 450.83f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -959.082f, -915.382f, -1142.53f, -456.645f, -4028.9f, -2309.89f, -4848.1f, -2601.32f, 878.6921f, -1208.36f, 1668.684f, -1202.45f, -1178.01f, -3631.78f, -613.541f, -4185.75f, 3112.141f, -1494.67f, 2122.698f, -1837.4f, -1178.01f, -3631.78f, -613.541f, -4185.75f, -5191.15f, -888.452f, -4037.15f, -508.203f, -2012.26f, -7718.03f, -1911.64f, -6662.13f, 7518.811f, -4332.61f, 8365.833f, -3857.38f, -3382.3f, 1047.152f, -3328.33f, -197.575f, 1454.335f, 925.94f, 1945.066f, 408.1282f, 2237.439f, -1122.5f, 1524.218f, -1105.68f, 3132.154f, 1820.31f, 2401.135f, 2248.334f, 582.4063f, -4297.33f, 1156.203f, -3674.28f, -3507.08f, 5742.808f, -4236.56f, 5916.27f, -5090.24f, -1038.67f, -5110.89f, -1788.98f, -4784.94f, 2519.878f, -4486.33f, 2022.656f, -4164.36f, 574.0964f, -4192.53f, 93.8864f, -2553.5f, -18130.8f, -3273.32f, -1.822e+04f, -2565.48f, -12370.9f, -3097.81f, -1.182e+04f, -5645.01f, -10269.5f, -5260.8f, -10898.3f, -265.719f, -12541.3f, -710.87f, -12282.9f, 4494.828f, -1304.81f, 4077.423f, -1862.79f, 5071.05f, -6115.7f, 4389.039f, -6132.64f, 5103.855f, -930.745f, 4275.844f, -1468.29f, 3849.692f, -4468.14f, 2717.474f, -4133.68f };
 static float g_voiceGoalLines[128] = { -201.18f, -213.533f, 183.614f, -230.03398f, 153.282f, 1636.7032f, -284.2171f, 1636.4587f, -201.18f, -213.533f, 183.614f, -230.03398f, 153.282f, 1636.7032f, -284.2171f, 1636.4587f, -260.498f, -1407.86f, 322.4785f, -1417.255f, 1083.0388f, 721.842f, 588.741f, 670.6726f, -1779.859f, -1278.534f, -1478.817f, -1522.087f, 234.432f, 1257.713f, -265.4083f, 1283.768f, -185.34f, -3026.755f, 249.0038f, -3029.839f, -409.3689f, 1324.764f, 16.5604f, 1348.2292f, -185.34f, -3026.755f, 249.0038f, -3029.839f, -409.3689f, 1324.764f, 16.5604f, 1348.2292f, -45.821f, -3568.114f, -643.736f, -3793.785f, -1006.581f, -164.576f, -992.863f, 222.0674f, -2587.469f, -2887.962f, -2846.327f, -2383.6433f, 9641.412f, -6800.125f, 10143.142f, -6793.339f, -950.045f, -528.08f, -1393.861f, -519.7816f, 365.9475f, 1892.796f, 370.2835f, 2354.19f, -950.045f, -528.08f, -1393.861f, -519.7816f, -868.1425f, 1847.723f, -1145.4685f, 2264.767f, 5277.651f, -2485.5781f, 4683.555f, -2458.715f, 5328.101f, 1951.339f, 4731.27f, 1907.893f, 5277.651f, -2485.5781f, 4683.555f, -2458.715f, 5328.101f, 1951.339f, 4731.27f, 1907.893f, -1013.743f, -5897.129f, -594.02f, -6077.016f, -1207.396f, -604.267f, -762.916f, -289.1883f, 120.396f, -6000.453f, -302.7211f, -6198.421f, 339.724f, -417.486f, -93.6626f, -75.2166f, 429.451f, -6503.396f, 783.341f, -6505.9976f, 1903.332f, -1033.349f, 2066.085f, -646.1079f, 429.451f, -6503.396f, 783.341f, -6505.9976f, 3121.5415f, -933.835f, 3228.275f, -577.0184f };
 #include "game/types/VoiceItemMap.h"
@@ -1957,9 +1957,9 @@ VoiceQueue_Push(0x243, -2, 0, 1);
 
 
 extern int g_currentVoiceStreamHandle, g_goalFanfarePlayerIndex;
-extern signed char lbl_806D17B4;
+extern signed char g_goalFanfarePhase;
 extern int g_goalFanfarePlayerId;
-extern OSTime lbl_806D17E0, lbl_806D17E8;
+extern OSTime g_goalFanfarePhaseTimeHi, g_goalCloseCallTimeHi;
 extern const float lbl_806D9804, lbl_806D9814, lbl_806D9818;
 
 static inline short SelectEvent(int character, int id) {
@@ -2014,10 +2014,10 @@ break;
 }
 }
 }
-phase = lbl_806D17B4;
+phase = g_goalFanfarePhase;
 if (phase == 0 || phase == 1) {
 if (g_goalFanfarePlayerId != g_raceEntryArray[g_goalFanfarePlayerIndex].player) {
-if ((float)((now - lbl_806D17E0) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 >= lbl_806D9814) {
+if ((float)((now - g_goalFanfarePhaseTimeHi) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 >= lbl_806D9814) {
 if (!pushed && g_currentVoiceStreamHandle == -1) {
 if (phase == 0) {
 if (g_voiceTickCounter % 2 == 0) pushed = VoiceQueue_Push(0x22B, -1, 0, 1);
@@ -2028,12 +2028,12 @@ else if (g_voiceTickCounter % 3 == 1) pushed = VoiceQueue_Push(0x22E, -1, 0, 1);
 else pushed = VoiceQueue_Push(0x22F, -1, 0, 1);
 }
 }
-lbl_806D17B4++;
-lbl_806D17E0 = now;
+g_goalFanfarePhase++;
+g_goalFanfarePhaseTimeHi = now;
 g_goalFanfarePlayerId = g_raceEntryArray[g_goalFanfarePlayerIndex].player;
 }
 } else if (phase == 0) {
-lbl_806D17E0 = now;
+g_goalFanfarePhaseTimeHi = now;
 }
 }
 if (!pushed && g_currentVoiceStreamHandle == -1) {
@@ -2065,15 +2065,15 @@ if (g_raceEntryArray[g_goalFanfarePlayerIndex].player != 0)
 distance = g_raceEntryArray[g_goalFanfarePlayerIndex].distance;
 if (next != -1) distance += g_raceEntryArray[next].distance;
 if (distance <= 0) {
-if ((float)((now - lbl_806D17E8) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 >= lbl_806D9818 &&
+if ((float)((now - g_goalCloseCallTimeHi) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 >= lbl_806D9818 &&
 !pushed && g_currentVoiceStreamHandle == -1) {
 if (g_voiceTickCounter % 3 == 0) VoiceQueue_Push(0x235, -1, 0, 1);
 else if (g_voiceTickCounter % 3 == 1) VoiceQueue_Push(0x236, -1, 0, 1);
 else VoiceQueue_Push(0x237, -1, 0, 1);
 }
-lbl_806D17E8 = now;
+g_goalCloseCallTimeHi = now;
 } else {
-lbl_806D17E8 = now;
+g_goalCloseCallTimeHi = now;
 }
 }
 
@@ -2792,7 +2792,7 @@ extern OSTime g_voiceRivalNearWindowStart;
 extern signed char g_voiceRivalNearCount;
 extern unsigned char g_voiceRivalNearFlags[8];
 extern unsigned char g_voicePhraseRotation;
-extern unsigned char lbl_806D1760;
+extern unsigned char g_voiceLeaderGoalCalled;
 extern unsigned char g_voiceBoostCallPlayed;
 extern signed char g_coinStreakCount;
 extern const float lbl_806D9818, lbl_806D981C, lbl_806D9820;
@@ -2957,12 +2957,12 @@ g_voiceRivalNearCount++;
 if (!RaceVoice_CanQueue(0x12)) {
 return;
 }
-if (!lbl_806D1760) {
+if (!g_voiceLeaderGoalCalled) {
 entry = RaceVoice_FindByRank(1);
 if (entry->participant &&
 RaceVoice_EntryCrossedSegment_p11(RaceVoice_GoalLine(g_voiceGoalLines),
 entry)) {
-lbl_806D1760 = 1;
+g_voiceLeaderGoalCalled = 1;
 if (!entry->silent && VoiceQueue_Push(RaceVoice_Character(data, (entry)->character, (entry)->id) , 0x12, 0, 1)) {
 VoiceQueue_Push(0x1FD, 0x12, 0, 0);
 return;
@@ -3979,7 +3979,7 @@ g_voiceFinalLapPlayed = 1;
 
 extern unsigned char RaceVoice_EntryCrossedSegment_p16(float *line, RaceEntry *entry);
 extern unsigned char g_voiceFirstLapCallDone;
-extern int lbl_806D1764;
+extern int g_voiceFirstLapCount;
 static inline void AdvanceGoalLine(float **line) {
 *line += (g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4;
 }
@@ -4046,7 +4046,7 @@ break;
 }
 }
 }
-if (count == lbl_806D1764) g_voiceFirstLapCallDone = 1;
+if (count == g_voiceFirstLapCount) g_voiceFirstLapCallDone = 1;
 }
 }
 }
@@ -4055,7 +4055,7 @@ if (count == lbl_806D1764) g_voiceFirstLapCallDone = 1;
 
 
 extern unsigned char g_voiceOpeningCallDone;
-extern unsigned int lbl_806D17A0, lbl_806D17A4;
+extern unsigned int g_voiceOpeningTimeHi, g_voiceOpeningTimeLo;
 extern const float lbl_806D9804, lbl_806D9814;
 extern int KartItem_AdvanceAnim3c(void *);
 void RaceVoice_TickOpeningCall(void) {
@@ -4063,10 +4063,10 @@ OSTime now = OSGetTime();
 int count, finished, i;
 if (!g_voiceOpeningCallDone) {
 if (!IsRaceStarted()) {
-lbl_806D17A4 = (unsigned int)now;
-lbl_806D17A0 = (unsigned long long)now >> 32;
+g_voiceOpeningTimeLo = (unsigned int)now;
+g_voiceOpeningTimeHi = (unsigned long long)now >> 32;
 } else {
-if ((float)((now - (OSTime)(((unsigned long long)lbl_806D17A0 << 32) | lbl_806D17A4)) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 < lbl_806D9814) return;
+if ((float)((now - (OSTime)(((unsigned long long)g_voiceOpeningTimeHi << 32) | g_voiceOpeningTimeLo)) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / lbl_806D9804 < lbl_806D9814) return;
 if (g_gameMode == 0) {
 if (KartItem_AdvanceAnim3c(g_raceEntryArray[g_taMinLapPlayerIndex].item) == 4) {
 SpriteVoice_Push(SelectCharacter(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
@@ -4135,9 +4135,9 @@ void *path;
 
 extern int g_currentRaceEventPlayer;
 extern const float lbl_806D9828, lbl_806D982C;
-extern OSTime lbl_806D17C8;
+extern OSTime g_raceEventStartTimeHi;
 extern OSTime g_lastRaceEventVoiceTime;
-extern OSTime Voice_bss_806D17D8;
+extern OSTime g_raceEventRepeatTimeHi;
 static inline int RaceEvent_Push(short id, short priority, unsigned char flag, unsigned char flush) {
 if (id == -1) {
 return 0;
@@ -4199,7 +4199,7 @@ OSTime now;
 int i;
 if (g_currentRaceEventPlayer == -1) return 0;
 now = OSGetTime();
-if ((float)((now - lbl_806D17C8) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f >= 10.0f) {
+if ((float)((now - g_raceEventStartTimeHi) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f >= 10.0f) {
 g_currentRaceEventPlayer = -1;
 return 0;
 }
@@ -4222,10 +4222,10 @@ return 1;
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray[i].f28 == g_currentRaceEventPlayer) {
 if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
-if ((float)((now - Voice_bss_806D17D8) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f >= lbl_806D9828) {
+if ((float)((now - g_raceEventRepeatTimeHi) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f >= lbl_806D9828) {
 RaceEvent_Push((RaceEvent_Select((&g_raceEntryArray[g_currentRaceEventPlayer])->character, (&g_raceEntryArray[g_currentRaceEventPlayer])->id)), -1, 0, 1) ;
 RaceEvent_Push((0x24D), -1, 0, 1) ;
-Voice_bss_806D17D8 = now;
+g_raceEventRepeatTimeHi = now;
 }
 }
 g_lastRaceEventVoiceTime = now;
@@ -4280,10 +4280,10 @@ return 1;
 
 extern unsigned char RaceVoice_EntryCrossedSegment_p19(float *line, RaceEntry *entry);
 extern unsigned char RaceVoice_EntryCrossedSegment_p19(float *, RaceEntry *);
-extern unsigned char g_voiceGoalTriggered, lbl_806D17B4_p19;
+extern unsigned char g_voiceGoalTriggered, g_goalFanfarePhase_p19;
 extern int g_lastPlayerIndexCrossingCheckpoint, g_currentVoiceSubId;
 extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, g_goalTriggerPlayerIndex, g_goalFanfarePlayerId;
-extern unsigned int lbl_806D17E0_p19, lbl_806D17E4, lbl_806D17E8_p19, lbl_806D17EC;
+extern unsigned int g_goalFanfarePhaseTimeHi_p19, g_goalFanfarePhaseTimeLo, g_goalCloseCallTimeHi_p19, g_goalCloseCallTimeLo;
 extern RaceEntry *g_voiceRankEntries[8];
 static inline int Goal_Participant_p19(RaceEntry *entry) {
 return entry->kart->participantIndex;
@@ -4332,19 +4332,19 @@ if (!RaceVoice_EntryCrossedSegment_p19(&(&g_voiceGoalTriggerLines[g_ccClass * 12
 g_voiceGoalTriggered = 1;
 g_currentVoiceSubId = -1;
 g_goalFanfareVariant = 0;
-lbl_806D17B4_p19 = 0;
+g_goalFanfarePhase_p19 = 0;
 g_goalFanfarePlayerIndex = g_taMinLapPlayerIndex;
 g_goalTriggerPlayerIndex = g_lastPlayerIndexCrossingCheckpoint;
 g_goalFanfarePlayerId = g_raceEntryArray[g_taMinLapPlayerIndex].player;
 {
 OSTime time = OSGetTime();
-lbl_806D17E4 = (unsigned int)time;
-lbl_806D17E0_p19 = (unsigned long long)time >> 32;
+g_goalFanfarePhaseTimeLo = (unsigned int)time;
+g_goalFanfarePhaseTimeHi_p19 = (unsigned long long)time >> 32;
 }
 {
 OSTime time = OSGetTime();
-lbl_806D17EC = (unsigned int)time;
-lbl_806D17E8_p19 = (unsigned long long)time >> 32;
+g_goalCloseCallTimeLo = (unsigned int)time;
+g_goalCloseCallTimeHi_p19 = (unsigned long long)time >> 32;
 }
 for (rankIndex = 0; rankIndex < 8; rankIndex++) g_voiceRankEntries[rankIndex] = RaceVoice_FindByRank(rankIndex);
 rank = g_raceEntryArray[g_taMinLapPlayerIndex].player;
@@ -5485,8 +5485,8 @@ return 1;
 
 
 extern int g_currentRaceEventPlayer_p46[2];
-extern unsigned int lbl_806D17C8_p46, lbl_806D17CC;
-extern unsigned int lbl_806D17D0_p46, lbl_806D17D4;
+extern unsigned int g_raceEventStartTimeHi_p46, g_raceEventStartTimeLo;
+extern unsigned int g_lastRaceEventVoiceTime_p46, lbl_806D17D4;
 extern void *SyncSlot_GetHostSend_p46(void);
 static inline short SelectPlayerVoice(int player) {
 if (player >= 0 && player <= 5) return player + 0x113;
@@ -5504,11 +5504,11 @@ return 1;
 }
 g_currentRaceEventPlayer_p46[0] = kart;
 now = OSGetTime();
-lbl_806D17CC = (unsigned int)now;
-lbl_806D17C8_p46 = (unsigned long long)now >> 32;
+g_raceEventStartTimeLo = (unsigned int)now;
+g_raceEventStartTimeHi_p46 = (unsigned long long)now >> 32;
 now = OSGetTime();
 lbl_806D17D4 = (unsigned int)now;
-lbl_806D17D0_p46 = (unsigned long long)now >> 32;
+g_lastRaceEventVoiceTime_p46 = (unsigned long long)now >> 32;
 if (g_gameMode == 2 && SyncSlot_GetHostSend_p46() == 0) return 1;
 player = g_raceEntryArray[kart].player;
 switch (player) {
@@ -6056,7 +6056,7 @@ return 0;
 static inline unsigned char TickGoalCheck(void) {
 if (g_goalFanfareTriggered) return 1;
 if (g_lastPlayerCurrentCheckpoint != g_goalTriggerCheckpoint) return 0;
-if (!RaceVoice_EntryCrossedSegment_p50(&(&Race_PerFrameTickAndAudio_data_80496DC4[g_ccClass * 128])[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4], &g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint])) return 0;
+if (!RaceVoice_EntryCrossedSegment_p50(&(&g_goalFanfareTriggerLines[g_ccClass * 128])[(g_cupId - 1) * 16 + g_longRoundFlag * 8 + g_reverseRoundFlag * 4], &g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint])) return 0;
 g_goalFanfareTriggered = 1;
 g_currentVoiceSubId = -1;
 g_goalFanfareVariant = 0;
@@ -6253,7 +6253,7 @@ extern unsigned char g_voiceRaceStartLatched;
 extern unsigned char g_raceAnnouncerDone;
 extern unsigned char g_voiceGoalTriggered;
 extern unsigned char VoiceSystem_Init_bss_806D178E;
-extern unsigned char lbl_806D17B4_p52;
+extern unsigned char g_goalFanfarePhase_p52;
 extern float VoiceSystem_Init_bss_806D1790;
 static inline void VoiceSystem_ClearPlayCounts(VoiceClip *clips) {
 int i;
@@ -6277,7 +6277,7 @@ cup = g_cupId;
 g_voiceStreamStartTime = 0;
 g_voiceStreamLastPollTime = 0;
 g_goalFanfareVariant = 0;
-lbl_806D1764 = 0;
+g_voiceFirstLapCount = 0;
 g_voiceMidRaceIndex = 0;
 g_bgmStateId = 0;
 lbl_806D1774_p52 = 0;
@@ -6309,9 +6309,9 @@ g_itemCallAttackerDistance = 0;
 g_itemCallVoiceLength = lbl_806D97F4;
 g_voiceTickTimeHi = now;
 g_voiceRivalNearWindowStart = now;
-lbl_806D17C8 = now;
+g_raceEventStartTimeHi = now;
 g_lastRaceEventVoiceTime = now;
-Voice_bss_806D17D8 = now;
+g_raceEventRepeatTimeHi = now;
 g_voiceStreamTime = now;
 g_coinStreakLastTime = now;
 g_bgmStateTimeHi = now;
@@ -6321,7 +6321,7 @@ g_voiceRaceStartLatched = 0;
 g_voiceBoostCallPlayed = 0;
 g_voiceOpeningCallDone = 0;
 g_voiceFirstLapCallDone = 0;
-lbl_806D1760 = 0;
+g_voiceLeaderGoalCalled = 0;
 g_voiceFinalLapPlayed = 0;
 g_raceAnnouncerDone = 0;
 g_goalFanfareSubState = 0;
@@ -6329,7 +6329,7 @@ g_voiceQueueMuted = 0;
 g_goalFanfareTriggered = 0;
 g_voiceGoalTriggered = 0;
 VoiceSystem_Init_bss_806D178E = 0;
-lbl_806D17B4_p52 = 0;
+g_goalFanfarePhase_p52 = 0;
 g_voicePhraseRotation = now;
 g_voiceTickCounter = (int)now;
 VoiceSystem_Init_bss_806D1790 = (float)(g_backupData.soundOption * 2);

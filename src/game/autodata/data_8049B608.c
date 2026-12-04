@@ -136,7 +136,7 @@ extern char lbl_806DA108[];
 #include "game/types/TableEntry_8049BC30.h"
 
 
-char *PlayerData_Construct_data_8049B608[13][2] = {
+char *g_defaultPlayerNames[13][2] = {
     (char *)&lbl_806DA080,
     (char *)&data_8049B530_rodata_8039D8C0,
     (char *)&lbl_806DA088,

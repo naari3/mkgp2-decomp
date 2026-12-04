@@ -53,7 +53,7 @@ extern char lbl_806D9550[];
 extern char lbl_806D9880[];
 
 
-float lbl_806CFCF8[2] = {
+float g_mameBlockHeldScale[2] = {
     2.0f, 0.0f
 };
 Remap g_spriteAnimRegionRemap[1] = {

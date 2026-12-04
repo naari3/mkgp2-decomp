@@ -184,7 +184,7 @@ extern "C" {
  * bounds across the initializer's stores, and the original does move them:
  * it did not know the lists' sizes here. These block-scope declarations hide
  * the bounds; how the original was written is unknown. */
-inline const Vec3f *BreathStart() { extern const Vec3f lbl_803D02A0[]; return lbl_803D02A0; }
+inline const Vec3f *BreathStart() { extern const Vec3f g_dnBressSpawnOrigin[]; return g_dnBressSpawnOrigin; }
 inline const Vec3f *BreathEnd() { extern const float DNBressInit_rodata_803D02B8[]; return (const Vec3f *)DNBressInit_rodata_803D02B8; }
 
 extern const int lbl_803D0240[4][2] = {
@@ -203,7 +203,7 @@ extern const float DNBress_breath_rodata_803D0278[10] = {
     2e+03f, -4.2e+03f, 5e+03f, -2e+03f, 0.6f, 0.75f, 0.6f, 7e+01f,
     7e+01f, 7e+01f
 };
-extern const Vec3f lbl_803D02A0[2] = {
+extern const Vec3f g_dnBressSpawnOrigin[2] = {
     { 3670.0f, 150.0f, -3250.0f },
     { 3880.0f, 150.0f, -2846.0f }
 };
@@ -212,35 +212,35 @@ extern const float DNBressInit_rodata_803D02B8[10] = {
     -3.7e+03f, -2.39e+03f
 };
 
-float DNBressInit_data_806D0540 = 1e+03f;
-float DNBressInit_data_806D0544 = 1e+03f;
+float g_dnBressTriggerDist0 = 1e+03f;
+float g_dnBressTriggerDist1 = 1e+03f;
 float g_dnBressTriggerDistSq[2] = {
-    DNBressInit_data_806D0540 * DNBressInit_data_806D0540,
-    DNBressInit_data_806D0544 * DNBressInit_data_806D0544
+    g_dnBressTriggerDist0 * g_dnBressTriggerDist0,
+    g_dnBressTriggerDist1 * g_dnBressTriggerDist1
 };
-float DNBressInit_data_806D0550 = 8e+02f;
-float DNBressInit_data_806D0554 = 1.3e+03f;
-float DNBressInit_data_806D0558[2] = {
-    DNBressInit_data_806D0550 * DNBressInit_data_806D0550,
-    DNBressInit_data_806D0554 * DNBressInit_data_806D0554
+float g_dnBressRangeDist0 = 8e+02f;
+float g_dnBressRangeDist1 = 1.3e+03f;
+float g_dnBressRangeDistSq[2] = {
+    g_dnBressRangeDist0 * g_dnBressRangeDist0,
+    g_dnBressRangeDist1 * g_dnBressRangeDist1
 };
-float DNBressInit_data_806D0560 = 45.0f;
-float DNBressInit_data_806D0564 = 6e+01f;
-float DNBressInit_data_806D0568[2] = {
-    -(0.017453288659453392f * DNBressInit_data_806D0560),
-    -(0.017453288659453392f * DNBressInit_data_806D0564)
+float g_dnBressAngleA0 = 45.0f;
+float g_dnBressAngleA1 = 6e+01f;
+float g_dnBressAngleARad[2] = {
+    -(0.017453288659453392f * g_dnBressAngleA0),
+    -(0.017453288659453392f * g_dnBressAngleA1)
 };
-float DNBressInit_data_806D0570 = 15.0f;
-float DNBressInit_data_806D0574 = 135.0f;
-float DNBressInit_data_806D0578[2] = {
-    -(0.017453288659453392f * DNBressInit_data_806D0570),
-    -(0.017453288659453392f * DNBressInit_data_806D0574)
+float g_dnBressAngleB0 = 15.0f;
+float g_dnBressAngleB1 = 135.0f;
+float g_dnBressAngleBRad[2] = {
+    -(0.017453288659453392f * g_dnBressAngleB0),
+    -(0.017453288659453392f * g_dnBressAngleB1)
 };
-float DNBress_breath_data_806D0580 = 0.0f;
-float DNBress_breath_data_806D0584 = 0.0f;
-float DNBress_breath_data_806D0588 = -1.0f;
+float g_dnBressBreathDirX = 0.0f;
+float g_dnBressBreathDirY = 0.0f;
+float g_dnBressBreathDirZ = -1.0f;
 
-float DNBress_nm3_data_804EDF80[2][3] = {
+float g_dnBressSpawnSpread[2][3] = {
     { BreathEnd()[2].x - BreathStart()[2].x, BreathEnd()[2].y - BreathStart()[2].y, BreathEnd()[2].z - BreathStart()[2].z },
     { BreathEnd()[3].x - BreathStart()[3].x, BreathEnd()[3].y - BreathStart()[3].y, BreathEnd()[3].z - BreathStart()[3].z }
 };
@@ -368,9 +368,9 @@ void clDNBress::Breathe() {
         sePlaying = 0;
     }
     if (sePlaying == 1) {
-        dir.x = DNBress_breath_data_806D0580;
-        dir.y = DNBress_breath_data_806D0584;
-        dir.z = DNBress_breath_data_806D0588;
+        dir.x = g_dnBressBreathDirX;
+        dir.y = g_dnBressBreathDirY;
+        dir.z = g_dnBressBreathDirZ;
         HSD_JObj *jobj = joint;
         SetupJointMatrix(jobj);
         float(*m)[4] = jobj->mtx;
@@ -557,12 +557,12 @@ void clDNBress::Tick() {
             p->delay--;
         } else {
             p->v.y = lbl_806DB414 * g_randTable48[randIdx] + lbl_806DB410;
-            p->pos.x = DNBress_nm3_data_804EDF80[type][0] * g_randTable48[randIdx] + lbl_803D02A0[type].x;
+            p->pos.x = g_dnBressSpawnSpread[type][0] * g_randTable48[randIdx] + g_dnBressSpawnOrigin[type].x;
             if (++randIdx >= 48) {
                 randIdx = 0;
             }
-            p->pos.y = lbl_803D02A0[type].y;
-            p->pos.z = DNBress_nm3_data_804EDF80[type][2] * g_randTable48[randIdx] + lbl_803D02A0[type].z;
+            p->pos.y = g_dnBressSpawnOrigin[type].y;
+            p->pos.z = g_dnBressSpawnSpread[type][2] * g_randTable48[randIdx] + g_dnBressSpawnOrigin[type].z;
             p->scale = lbl_806DB418;
             p->alpha = lbl_806DB41C;
             p->speed = lbl_806DB41C * g_randTable48[randIdx] + lbl_806DB404;

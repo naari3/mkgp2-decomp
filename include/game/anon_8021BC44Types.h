@@ -68,11 +68,7 @@ struct TextRow {
     }
 };
 
-struct SpriteBox {
-    int id;
-    SpriteBox(ResCtrl *rc, int layer);
-    ~SpriteBox();
-};
+struct SpriteBox;
 
 #include "game/types/SpritePairOwner.h"
 
@@ -213,6 +209,7 @@ void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
+void SpriteLayer_SetResource(int sprite, int id);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_RecomputeCull(int sprite);
@@ -347,16 +344,7 @@ inline NameEntry::~NameEntry() {
     SetRumbleOutput(1, 0);
 }
 
-inline SpriteBox::SpriteBox(ResCtrl *rc, int layer) {
-    id = SpriteHandle_CreateDefault(rc, layer);
-}
-
-inline SpriteBox::~SpriteBox() {
-    if (id >= 0) {
-        SpriteHandle_Destroy(id);
-        id = -1;
-    }
-}
+#include "game/types/SpriteBox.h"
 
 /* "New record" banner with two text rows (0x70C bytes). */
 struct RecordBanner {

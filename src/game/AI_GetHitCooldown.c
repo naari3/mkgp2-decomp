@@ -6,7 +6,7 @@ extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
 extern int g_roundIndex;
-extern int AI_GetHitCooldown_data_806CFF18;
+extern int g_aiHitCooldownCount;
 extern HitCooldownEntry g_aiHitCooldownTable[];
 
 static inline unsigned char KartCond_Matches(KartCond c, int kart) {
@@ -31,7 +31,7 @@ static inline unsigned char KartCond_Matches(KartCond c, int kart) {
 int AI_GetHitCooldown(int kart) {
     int i;
 
-    for (i = 0; i < AI_GetHitCooldown_data_806CFF18; i++) {
+    for (i = 0; i < g_aiHitCooldownCount; i++) {
         if (KartCond_Matches(g_aiHitCooldownTable[i].cond, kart)) {
             return g_aiHitCooldownTable[i].cooldown;
         }
