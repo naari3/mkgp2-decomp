@@ -348,7 +348,13 @@ def rewrite(files, names, sizes, name2addr, rd):
     import pool_literals
     srcs = {f: open(os.path.join(ROOT, f)).read() for f in files}
     alltext = '\n'.join(srcs.values())
-    scalar = {}; array = {}; rostr = False; bad = []
+    scalar = {}; array = {}; rostr = False; bad = []; fview = {}
+
+    def flit(raw, dbl):
+        t = pool_literals.lit(raw, dbl)
+        # an infinity in the pool is a constant too large for its type
+        if 'inf' in t: t = ('-' if t.startswith('-') else '') + ('1.0e999' if dbl else '1.0e39f')
+        return t
     # another unit aliases its own label to this one to share a header
     al = [n for n in names if re.search(r'#\s*define\s+%s\b' % n, alltext)]
     if al: return '#define of %s: another unit shares the header, remove the alias by hand' % al[0], False
@@ -356,7 +362,15 @@ def rewrite(files, names, sizes, name2addr, rd):
     for n in names:
         if not re.search(r'\b%s\b' % n, alltext): continue
         m = re.search(r'\bextern\s+(?:"C"\s+)?(?:(?:const|volatile|static)\s+)*(%s|%s|%s)\s+(?:const\s+)?[^;(){}]*?\b%s\b\s*(\[[^\]]*\])?' % (FL, DB, CH, n), alltext)
-        if not m: bad.append(n); continue
+        if not m:
+            # a float declared as an integer and read through a float view:
+            # `*(float *)&L` or a macro defined as that
+            mi = re.search(r'\bextern\s+(?:"C"\s+)?(?:const\s+)?(?:unsigned int|int|u32|s32|unsigned long)\s+(?:const\s+)?[^;(){}\[\]]*?\b%s\b\s*[,;]' % n, alltext)
+            if mi and sizes[n] == 4:
+                t = flit(rd(name2addr[n], 4), False)
+                fview[n] = '(%s)' % t if t.startswith('-') else t
+                continue
+            bad.append(n); continue
         ty, arr = m.group(1), m.group(2)
         a = name2addr[n]
         if re.fullmatch(CH, ty):
@@ -367,12 +381,14 @@ def rewrite(files, names, sizes, name2addr, rd):
             dbl = bool(re.fullmatch(DB, ty)); w = 8 if dbl else 4
 
             def one(k):
-                t = pool_literals.lit(rd(a + k * w, w), dbl)
+                t = flit(rd(a + k * w, w), dbl)
                 return '(%s)' % t if t.startswith('-') else t
             if arr: array[n] = [one(k) for k in range(sizes[n] // w)]
             else: scalar[n] = one(0)
     if bad: return 'declared as something else than float, double or an ASCII string: ' + ' '.join(bad[:4]), False
-    known = set(scalar) | set(array)
+    known = set(scalar) | set(array) | set(fview)
+    VIEW = r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*(\w+)\s*\)?\s*\)'
+    vmac = [m.group(1) for m in re.finditer(r'#\s*define\s+(\w+)\((\w+)\)\s+' + VIEW, alltext) if m.group(2) == m.group(3)]
     for f, src in srcs.items():
         def decl(m):
             parts = m.group(2).split(',')
@@ -384,7 +400,12 @@ def rewrite(files, names, sizes, name2addr, rd):
                 keep[0] = parts[0][:lab[0].start()] + keep[0].lstrip()
             return m.group(1) + ','.join(keep) + ';' + m.group(3) + '\n'
         src = re.sub(r'^([ \t]*extern\s+)([^;(){}\n]*\blbl_[0-9A-F]{8}\b[^;(){}\n]*);([^\n]*)\n', decl, src, flags=re.M)
-        for n, vals in array.items():
+        if fview:
+            L = '(%s)' % '|'.join(map(re.escape, fview))
+            for mac in vmac:
+                src = re.sub(r'\b%s\(\s*%s\s*\)' % (re.escape(mac), L), lambda m: fview[m.group(1)], src)
+            src = re.sub(r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*%s\s*\)?\s*\)' % L, lambda m: fview[m.group(1)], src)
+            src = re.sub(r'\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*%s\b' % L, lambda m: fview[m.group(1)], src)
             src = re.sub(r'\b%s\s*\[\s*(\d+)\s*\]' % n, lambda m: vals[int(m.group(1))] if int(m.group(1)) < len(vals) else m.group(0), src)
         src = re.sub(r'\blbl_[0-9A-F]{8}\b', lambda m: scalar.get(m.group(0), m.group(0)), src)
         src = re.sub(r'\((?:const )?char \*\)\s*(?=")', '', src)

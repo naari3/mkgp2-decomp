@@ -2096,6 +2096,10 @@ piece of the port's C++ ABI bridge) and from typed members.
   resultscene_shared.h declare the TexMgr_* functions with different
   parameter types (TextManager * vs void *), and resultscene_nm1.cpp passes
   void * labels; one set of declarations has to come first.
+  PCMtxBuf_Dtor.c + NoopRenderHook_Pending_80064d28.c into ShadowBillboard.c
+  (12-04, lane 2): not the same TU. ShadowBillboard's header function
+  Mtx34_Orthonormalize (0x80064920) is placed after all of the file's own
+  text, and both pieces come after it in the target.
   TornadoEffect (12-04): one include/game/types/TornadoEffect.h for
   TornadoEffect.c, clCGameKP, the eight demo scenes (was DemoTornado),
   clEnemyThink / ThinkBoxCreate / clEnemyItemDegu (AITornado) and

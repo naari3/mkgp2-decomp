@@ -3141,7 +3141,7 @@ game/clCSResultGP.cpp:
 	.sdata2     start:0x806D7CD8 end:0x806D7D58
 
 game/autodata/sdata2_806D7D58.c:
-	.sdata2     start:0x806D7D58 end:0x806D85E8
+	.sdata2     start:0x806D7D58 end:0x806D7E28
 
 game/RaceHudResultTA.cpp:
 	extab       start:0x8000E2A0 end:0x8000E380
@@ -3164,6 +3164,10 @@ game/clCSSceneAccolade.cpp:
 	.rodata     start:0x80362D90 end:0x80363D30
 	.data       start:0x8048F10C end:0x8048F178
 	.sdata      start:0x806CF820 end:0x806CF828
+	.sdata2     start:0x806D7E28 end:0x806D7F00
+
+game/autodata/sdata2_806D7F00.c:
+	.sdata2     start:0x806D7F00 end:0x806D85E8
 
 game/clCSSceneAttract.cpp:
 	extab       start:0x8000E640 end:0x8000F0DC
