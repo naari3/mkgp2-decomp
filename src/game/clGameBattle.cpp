@@ -1165,7 +1165,7 @@ int clGameBattle::Update()
             int n = 0;
             for (int j = 0; j < 4; j++) {
                 if (i != j && g_carObjects[j] != 0 &&
-                    CarObject_GetRenderObj(g_carObjects[j])->airState < render->airState) {
+                    CarObject_GetRenderObj(g_carObjects[j])->rank < render->rank) {
                     n++;
                 }
             }
@@ -1249,7 +1249,7 @@ int clGameBattle::Update()
             KartItem_OnFallOffOrDeath(g_carObjects[g_vsMyPcb]);
             CoinJumpFlasher_SetArmed(g_carObjects[g_vsMyPcb], 0);
             ItemSelect_Reset(g_itemSelects[g_vsMyPcb], 0);
-            g_finalRacePosition = g_playerRenderObj->airState;
+            g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition, g_bestLapTime,
                                    g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition,

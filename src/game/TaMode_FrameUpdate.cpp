@@ -624,7 +624,7 @@ int clGameTimeAttack::Update()
         steer = QuantizeInput(pad->GetSteering());
         started = IsRaceStarted();
         if (IsRaceStarted() == 1 && tafu::g_taBoostItemsLeft > 0) {
-            TaRender *render = CarObject_GetRenderObj(tafu::g_carObjects[0]);
+            ::KartDriver *render = CarObject_GetRenderObj(tafu::g_carObjects[0]);
             if (KartMovement_GetCurrentItemId(render) != -1) {
                 if (!KartItem_GetByte_f4(tafu::g_carObjects[0])) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && RenderObj_UseItem(render, 0, 0)) {
@@ -664,7 +664,7 @@ int clGameTimeAttack::Update()
             coins = frame->coins;
             ++tafu::g_taGhostFrame;
             if (tafu::g_taGhostCar && tafu::TaMode_FrameUpdate_data_806CF198 > 0) {
-                TaRender *render = CarObject_GetRenderObj(tafu::g_taGhostCar);
+                ::KartDriver *render = CarObject_GetRenderObj(tafu::g_taGhostCar);
                 if (KartMovement_GetCurrentItemId(render) != -1) {
                     if (item == 1) {
                         RenderObj_UseItem(render, 0, 0);
@@ -681,13 +681,13 @@ int clGameTimeAttack::Update()
         if (tafu::g_taGhostCar) {
             if (IsRaceStarted() == 1) {
                 void *bus = CarObject_GetRenderObj(tafu::g_taGhostCar)->itemBus;
-                if (!CarObject_GetRenderObj(tafu::g_taGhostCar)->effectActive)
+                if (!CarObject_GetRenderObj(tafu::g_taGhostCar)->goalReached)
                     ItemEffectBus_ClearMask(bus, 0x8000000000ULL);
                 else tafu::ItemEffectBus_OrMask(bus, 0x8000000000ULL);
             }
             CarObject_ApplyInput(tafu::g_taGhostCar, steer, accel, brake, started != 0);
             CarObject_FrameUpdate(tafu::g_taGhostCar, 0);
-            TaRender *render = CarObject_GetRenderObj(tafu::g_taGhostCar);
+            ::KartDriver *render = CarObject_GetRenderObj(tafu::g_taGhostCar);
             render->coins += coins;
         }
     }
@@ -770,7 +770,7 @@ int clGameTimeAttack::Update()
             if (tafu::g_finalLapCoinJumpEnabled == 1) CoinJumpFlasher_Toggle(tafu::g_carObjects[0]);
             KartItem_OnFallOffOrDeath(tafu::g_carObjects[0]);
             CoinJumpFlasher_SetArmed(tafu::g_carObjects[0], 0);
-            tafu::g_finalRacePosition = ((TaRender *)tafu::g_playerRenderObj)->position;
+            tafu::g_finalRacePosition = ((::KartDriver *)tafu::g_playerRenderObj)->rank;
             tafu::g_raceResultCode = -1;
             int rank = TaRecord_InsertResult(&tafu::g_playerData, tafu::g_playerData.title, tafu::g_playerData.titleParam, tafu::g_playerData.titleName, tafu::GetKartSlotCharId(tafu::g_taKartSlot), tafu::g_totalRaceTime);
             Jyugemu_Flag_SetKartDriver(jyugemuFlag, CarObject_GetRenderObj(tafu::g_carObjects[0]));

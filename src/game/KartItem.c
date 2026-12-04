@@ -2292,7 +2292,7 @@ unsigned char pad_21C[0x10];
 int a22C;
 unsigned char pad_230[0x8];
 int visible_238;
-int airState;
+int rank;
 int lap;
 unsigned char pad_244[0x4];
 void *raceSlot;
@@ -3538,7 +3538,7 @@ self->model=new Normal3D((void *)model->full,0);
 self->driver=new Normal3D((void *)character->file,0);
 self->animation=new Normal3D((void *)character->anim,0);
 self->other=new Normal3D((void *)character->other,0);
-self->airState=slot; self->raceSlot=slot;
+self->rank=slot; self->raceSlot=slot;
 if (!self->model || !self->driver || !self->animation || !self->other) return 0;
 RaceSlot_SetDriverPtr(self->raceSlot,self);
 if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
@@ -3660,7 +3660,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->animation=new Normal3D((void *)character->anim,0);
     self->other=new Normal3D((void *)character->other,0);
     self->driver_29C=new Accessory(self);
-    self->a22C=a8; self->airState=slot; self->raceSlot=slot; self->a24C=0;
+    self->a22C=a8; self->rank=slot; self->raceSlot=slot; self->a24C=0;
     if (!self->model || !self->driver || !self->animation || !self->other) return 0;
     if (mode==2 || mode==3) { self->lodMid=0; self->lodFar=0; }
     else { self->lodMid=new Normal3D((void *)model->mid,0); self->lodFar=new Normal3D((void *)model->low,0); }

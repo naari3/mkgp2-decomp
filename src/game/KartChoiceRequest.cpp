@@ -84,7 +84,7 @@ extern "C" void ChoiceChild_Draw(clFaceRank *self) {
     SpriteHandle_SetActiveFlag(self->sprites[1], 1);
     SpriteHandle_RecomputeCull(self->sprites[1]);
     active = 0;
-    if (g_gameMode != 1 && self->render->airState == 0) {
+    if (g_gameMode != 1 && self->render->rank == 0) {
         SpriteHandle_SetPos(self->sprites[3], self->x, self->y - 57.7f);
         SpriteHandle_SetScale(self->sprites[3], self->scale, self->scale);
         active = 1;

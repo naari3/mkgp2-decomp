@@ -515,8 +515,8 @@ extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
                 delta[i] = nearest - otherNearest;
                 while (delta[i] >= total) delta[i] -= total;
                 while (delta[i] <= -total) delta[i] += total;
-                /* 0x23C (KartDriver::airState) compared as a lap count */
-                if (CarObject_GetRenderObj(player)->airState < self->karts[i]->airState && delta[i] < 0) delta[i] += total;
+                /* 0x23C (KartDriver::rank) compared as a lap count */
+                if (CarObject_GetRenderObj(player)->rank < self->karts[i]->rank && delta[i] < 0) delta[i] += total;
                 float ratio = (120.0f - (otherDistance - playerDistance)) / 120.0f;
                 float scale = ScaleFromOffset((float)(delta[i] - 1), 29.0f, 0.6f, 0.4f);
                 float x = 261.0f * ratio;
