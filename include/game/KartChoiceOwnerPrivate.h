@@ -51,8 +51,6 @@ struct KartChoiceOwner : ChoiceRoot {
     virtual void _key2();
 };
 extern "C" {
-extern const float lbl_806DB980, lbl_806DB984, lbl_806DB988, lbl_806DB98C;
-extern const float lbl_806DB990, lbl_806DB994, lbl_806DB998, lbl_806DB99C;
 extern const float lbl_806D6DE4, lbl_806D6DE8;
 extern const float lbl_806DB970[2], lbl_806DB978, lbl_806DB97C;
 extern const float lbl_803DC318[2][2];

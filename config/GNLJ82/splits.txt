@@ -529,29 +529,14 @@ game/LakituStartCountdown.cpp:
 	.text       start:0x8003D360 end:0x8003DCD4
 
 game/KartItem.c:
-	extab       start:0x800060F0 end:0x80006180
-	extabindex  start:0x8001FD00 end:0x8001FDD8
-	.text       start:0x8003DCD4 end:0x8003F77C
-
-game/KartDriver_InitFull.c:
-	extab       start:0x80006180 end:0x80006668
-	extabindex  start:0x8001FDD8 end:0x8001FF88
-	.text       start:0x8003F77C end:0x80045950
+	extab       start:0x800060F0 end:0x80006688
+	extabindex  start:0x8001FD00 end:0x8001FFA0
+	.text       start:0x8003DCD4 end:0x80045E20
 	.rodata     start:0x802E9F80 end:0x802EAF00
 	.data       start:0x803F5928 end:0x803F5C24
 
 game/autodata/rodata_802EAF00.c:
 	.rodata     start:0x802EAF00 end:0x802EAF10
-
-game/KartDriver_Dtor.c:
-	extab       start:0x80006668 end:0x80006670
-	extabindex  start:0x8001FF88 end:0x8001FF94
-	.text       start:0x80045950 end:0x80045B50
-
-game/DisplayStruct_Init.cpp:
-	extab       start:0x80006670 end:0x80006688
-	extabindex  start:0x8001FF94 end:0x8001FFA0
-	.text       start:0x80045B50 end:0x80045E20
 
 game/KartDriver_New_Full.c:
 	extab       start:0x80006688 end:0x80006690
@@ -5335,7 +5320,7 @@ game/EName3D.cpp:
 	.sdata2     start:0x806DB680 end:0x806DB6DC
 
 game/autodata/sdata2_806DB6E0.c:
-	.sdata2     start:0x806DB6E0 end:0x806DBDA8
+	.sdata2     start:0x806DB6E0 end:0x806DB980
 
 game/FaceEffect.cpp:
 	extab       start:0x8001C1DC end:0x8001C27C
@@ -5389,25 +5374,16 @@ game/KartChoiceSelect.cpp:
 	.text       start:0x8023B318 end:0x8023B7E4
 
 game/KartChoiceRequest.cpp:
-	extab       start:0x8001C940 end:0x8001CA14
-	extabindex  start:0x8002ACD4 end:0x8002AD10
-	.text       start:0x8023B7E4 end:0x8023BEF0
-	.rodata     start:0x803DC318 end:0x803DC348
-	.data       start:0x804EE560 end:0x804EE5A0
-	.sdata      start:0x806D0798 end:0x806D07A8
+	extab       start:0x8001C940 end:0x8001CA3C
+	extabindex  start:0x8002ACD4 end:0x8002AD34
+	.text       start:0x8023B7E4 end:0x8023C394
+	.rodata     start:0x803DC318 end:0x803DC358
+	.data       start:0x804EE560 end:0x804EE5B0
+	.sdata      start:0x806D0798 end:0x806D07B0
+	.sdata2     start:0x806DB980 end:0x806DB9A8
 
-game/KartChoiceChildDraw.cpp:
-	extab       start:0x8001CA14 end:0x8001CA1C
-	extabindex  start:0x8002AD10 end:0x8002AD1C
-	.text       start:0x8023BEF0 end:0x8023C0D8
-
-game/KartChoiceChildDtor.cpp:
-	extab       start:0x8001CA1C end:0x8001CA3C
-	extabindex  start:0x8002AD1C end:0x8002AD34
-	.text       start:0x8023C0D8 end:0x8023C394
-	.rodata     start:0x803DC348 end:0x803DC358
-	.data       start:0x804EE5A0 end:0x804EE5B0
-	.sdata      start:0x806D07A8 end:0x806D07B0
+game/autodata/sdata2_806DB9A8.c:
+	.sdata2     start:0x806DB9A8 end:0x806DBDA8
 
 game/KartChoiceFinish.cpp:
 	extab       start:0x8001CA3C end:0x8001CAAC
