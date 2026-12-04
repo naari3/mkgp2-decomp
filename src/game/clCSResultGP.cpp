@@ -206,10 +206,10 @@ extern "C" void clCSResultGP_Load(void) {
     if (g_gameMode == 2) {
         int i;
         for (i = 0; i < 8; i++) {
-            KartVariant *k = GetKartSlotKartVariant(i);
+            KartDriver *k = GetKartSlotKartVariant(i);
             if (k != 0) {
-                int kind = k->kind;
-                int sub = k->sub;
+                int kind = k->slot;
+                int sub = k->chara;
                 if (kind >= 0 && kind <= 3) {
                     PreloadResource(FaceEffect_GetNameRes(kind, sub, 0));
                 }
