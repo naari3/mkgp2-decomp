@@ -3861,91 +3861,10 @@ game/autodata/rodata_8037DDC8.c:
 game/kartmove/KartMovement_SetReverse.c:
 	.text       start:0x801999D0 end:0x801999E0
 
-game/kartmove/KartMovement_CalcMaxSpeed.c:
-	.text       start:0x801999E0 end:0x80199A84
-
-game/kartmove/KartMovement_CalcCurrentSpeed.c:
-	extab       start:0x80012600 end:0x80012608
-	extabindex  start:0x800273D4 end:0x800273E0
-	.text       start:0x80199A84 end:0x80199B10
-
-game/kartmove/KartMovement_CalcSpeedWithCoinBonus.c:
-	extab       start:0x80012608 end:0x80012610
-	extabindex  start:0x800273E0 end:0x800273EC
-	.text       start:0x80199B10 end:0x80199BBC
-
-game/kartmove/KartMovement_RotateByYaw.cpp:
-	extab       start:0x80012610 end:0x80012618
-	extabindex  start:0x800273EC end:0x800273F8
-	.text       start:0x80199BBC end:0x8019A4A0
-
-game/KartMovement_SetPosition.c:
-	.text       start:0x8019A4A0 end:0x8019A4E0
-
-game/kartmove/KartMovement_SetMatrix.cpp:
-	extab       start:0x80012618 end:0x80012630
-	extabindex  start:0x800273F8 end:0x80027404
-	.text       start:0x8019A4E0 end:0x8019A6A4
-
-game/kartmove/KartMovement_SetRotation.cpp:
-	extab       start:0x80012630 end:0x80012648
-	extabindex  start:0x80027404 end:0x80027410
-	.text       start:0x8019A6A4 end:0x8019A850
-
-game/kartmove/KartMovement_GetWheelDrop.c:
-	.text       start:0x8019A850 end:0x8019A87C
-
-game/kartmove/KartMovement_SetTravelProgress.c:
-	.text       start:0x8019A87C end:0x8019A8A4
-
-game/kartmove/KartMovement_TryJump.c:
-	.text       start:0x8019A8A4 end:0x8019A9BC
-
-game/kartmove/KartMovement_PitchUpAndLift.cpp:
-	extab       start:0x80012648 end:0x80012660
-	extabindex  start:0x80027410 end:0x8002741C
-	.text       start:0x8019A9BC end:0x8019ADF4
-
-game/kartmove/KartMovement_AddHorizontalImpulse.c:
-	extab       start:0x80012660 end:0x80012668
-	extabindex  start:0x8002741C end:0x80027428
-	.text       start:0x8019ADF4 end:0x8019B080
-
-game/kartmove/KartMovement_CollisionUpdate.cpp:
-	extab       start:0x80012668 end:0x800126B0
-	extabindex  start:0x80027428 end:0x80027434
-	.text       start:0x8019B080 end:0x8019BF80
-
-game/kartmove/KartMovement_OrientFromCorners.cpp:
-	extab       start:0x800126B0 end:0x800126F8
-	extabindex  start:0x80027434 end:0x80027440
-	.text       start:0x8019BF80 end:0x8019C078
-
-game/kartmove/KartMovement_UpdateSuspension.c:
-	.text       start:0x8019C078 end:0x8019C15C
-
-game/kartmove/KartMovement_UpdateGroundContact.cpp:
-	extab       start:0x800126F8 end:0x80012710
-	extabindex  start:0x80027440 end:0x8002744C
-	.text       start:0x8019C15C end:0x8019C6B4
-
-game/kartmove/KartMovement_ApplyYaw.cpp:
-	extab       start:0x80012710 end:0x80012740
-	extabindex  start:0x8002744C end:0x80027458
-	.text       start:0x8019C6B4 end:0x8019CC2C
-
-game/kartmove/KartMovement_SyncPrevMatrices.c:
-	.text       start:0x8019CC2C end:0x8019CD30
-
-game/kartmove/KartMovement_PhysicsStep.cpp:
-	extab       start:0x80012740 end:0x80012828
-	extabindex  start:0x80027458 end:0x80027464
-	.text       start:0x8019CD30 end:0x8019E1A8
-
-game/kartmove/carobject.cpp:
-	extab       start:0x80012828 end:0x80012980
-	extabindex  start:0x80027464 end:0x800274E8
-	.text       start:0x8019E1A8 end:0x8019F5BC
+game/kartmove/KartMovement.cpp:
+	extab       start:0x80012600 end:0x80012980
+	extabindex  start:0x800273D4 end:0x800274E8
+	.text       start:0x801999E0 end:0x8019F5BC
 
 game/sprite/Sprite.c:
 	extab       start:0x80012980 end:0x80012A50

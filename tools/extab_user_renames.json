@@ -744,12 +744,6 @@
     "@237": "@etb_80012410",
     "@238": "@eti_80027308"
   },
-  "src/game/kartmove/KartMovement_SetMatrix.cpp": {
-    "__dt__3VecFv": "dtor_80036E40"
-  },
-  "src/game/kartmove/KartMovement_SetRotation.cpp": {
-    "__dt__3VecFv": "dtor_80036E40"
-  },
   "src/game/mapeffect/clKPChara.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
@@ -906,7 +900,12 @@
     "@1158": "global:data_8048FE08_data_80490A34",
     "__RTTI__13clMessageTask": "global:data_8048FE08_data_806CF900"
   },
-  "src/game/kartmove/carobject.cpp": {
+  "src/game/kartmove/KartMovement.cpp": {
+    "__dt__3VecFv": "dtor_80036E40",
+    "__dt__12MovementQuatFv": "dtor_800524CC",
+    "__dt__8LiftQuatFv": "dtor_800524CC",
+    "__dt__12CollisionVecFv": "dtor_80036E40",
+    "__dt__7InitVecFv": "dtor_80036E40",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__9CarObjectFv": "CarObject_Dtor",
@@ -917,10 +916,53 @@
     "__ct__7CarElemFv": "fn_8007C5DC",
     "__dt__14MovementVectorFv": "dtor_80036E40",
     "__dt__12GroundHeightFv": "dtor_80036E40",
-    "__dt__13MovementStateFv": "dtor_8019EB60"
-  },
-  "src/game/kartmove/KartMovement_OrientFromCorners.cpp": {
-    "__dt__3VecFv": "dtor_80036E40"
+    "__dt__13MovementStateFv": "dtor_8019EB60",
+    "@58": "@etb_80012600",
+    "@59": "@eti_800273D4",
+    "@81": "@etb_80012608",
+    "@82": "@eti_800273E0",
+    "@296": "@etb_80012610",
+    "@297": "@eti_800273EC",
+    "@360": "@etb_80012618",
+    "@361": "@eti_800273F8",
+    "@405": "@etb_80012630",
+    "@406": "@eti_80027404",
+    "@554": "@etb_80012648",
+    "@555": "@eti_80027410",
+    "@642": "@etb_80012660",
+    "@643": "@eti_8002741C",
+    "@1042": "@etb_80012668",
+    "@1043": "@eti_80027428",
+    "@1073": "@etb_800126B0",
+    "@1074": "@eti_80027434",
+    "@1212": "@etb_800126F8",
+    "@1213": "@eti_80027440",
+    "@1372": "@etb_80012710",
+    "@1373": "@eti_8002744C",
+    "@2112": "@etb_80012740",
+    "@2113": "@eti_80027458",
+    "@2121": "@etb_80012868",
+    "@2122": "@eti_80027464",
+    "@2337": "@etb_80012870",
+    "@2338": "@eti_80027470",
+    "@2372": "@etb_80012850",
+    "@2373": "@eti_8002747C",
+    "@2389": "@etb_80012860",
+    "@2390": "@eti_80027488",
+    "@2397": "@etb_80012978",
+    "@2398": "@eti_80027494",
+    "@2487": "@etb_80012858",
+    "@2488": "@eti_800274A0",
+    "@2520": "@etb_80012828",
+    "@2521": "@eti_800274AC",
+    "@2528": "@etb_80012830",
+    "@2529": "@eti_800274B8",
+    "@2540": "@etb_80012840",
+    "@2541": "@eti_800274C4",
+    "@2604": "@etb_80012838",
+    "@2605": "@eti_800274D0",
+    "@2663": "@etb_80012848",
+    "@2664": "@eti_800274DC"
   },
   "src/game/auto_ONKARTHIT_block.c": {
     "@2576": "jumptable_803F7640",
@@ -5729,22 +5771,6 @@
     "@385": "@etb_80009F78",
     "@386": "@eti_80022664"
   },
-  "src/game/kartmove/KartMovement_UpdateGroundContact.cpp": {
-    "__dt__7InitVecFv": "dtor_80036E40",
-    "@118": "@etb_800126F8",
-    "@119": "@eti_80027440"
-  },
-  "src/game/kartmove/KartMovement_AddHorizontalImpulse.c": {
-    "@83": "@etb_80012660",
-    "@84": "@eti_8002741C"
-  },
-  "src/game/kartmove/KartMovement_PitchUpAndLift.cpp": {
-    "__dt__12MovementQuatFv": "dtor_800524CC"
-  },
-  "src/game/kartmove/KartMovement_ApplyYaw.cpp": {
-    "__dt__12MovementQuatFv": "dtor_800524CC",
-    "__dt__7InitVecFv": "dtor_80036E40"
-  },
   "src/game/STLContainer.cpp": {
     "__dt__11STLTreeT<i>Fv": "STLContainer_Dtor",
     "init__11STLTreeT<i>FPC9STLPolicyPC10STLCompare": "STLContainer_HeaderInit",
@@ -6269,9 +6295,6 @@
     "@1015": "lbl_803EEE58",
     "@1016": "lbl_804EE6A0"
   },
-  "src/game/kartmove/KartMovement_CollisionUpdate.cpp": {
-    "__dt__12CollisionVecFv": "dtor_80036E40"
-  },
   "src/game/mapobject/DistanceSwitch.cpp": {
     "@40": "global:lbl_80371E98",
     "@41": "lbl_80371EA4",
@@ -6537,11 +6560,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "@121": "extern:lbl_806D2298",
     "@699": "extern:lbl_806D22B8"
-  },
-  "src/game/kartmove/KartMovement_PhysicsStep.cpp": {
-    "__dt__7InitVecFv": "dtor_80036E40",
-    "@701": "@etb_80012740",
-    "@702": "@eti_80027458"
   },
   "src/game/HudResultFlow.cpp": {
     "__RTTI__16clSceneInterface": "lbl_806D08A0",
