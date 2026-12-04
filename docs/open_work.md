@@ -2046,9 +2046,11 @@ piece of the port's C++ ABI bridge) and from typed members.
   constructor (x, y, id, layer, delay, flip), callers pass layer 7 and delay
   20 or 30. Cup_GetPanelSpriteId returns short (lha; the short id parameter
   then needs no extsh). clFlowBtPlease reads its own labels for the track
-  constants (MENUNODE_ZERO/ONE). Left: clFilterNode, whose inline Draw is
-  emitted in clFlowGpPlease and csSceneCoinMilage with each unit's own
-  constants (six labels; one body would need a macro for each).
+  constants (MENUNODE_ZERO/ONE). clFilterNode is in the same header; its
+  inline dtor and Draw are defined by clFlowGpPlease (FlowGpPleaseNodes.h)
+  and csSceneCoinMilage with their own constants, and clFlowBtPlease,
+  whose weak copies were dropped at link, defines
+  NSMENUUTIL_FILTERNODE_EXTERN.
   clStringNode is one types/nsMenuUtilStringNode.h too (clFlowBtPlease,
   clFlowCard; constructor (x, y, text, delay)).
   clCSPartsTARanking, whose full class needs MenuNodeVector.h's PtrVector
