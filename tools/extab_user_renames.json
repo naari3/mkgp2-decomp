@@ -7143,9 +7143,9 @@
     "RaceVoice_FindEntryByPlayer_p14": "RaceVoice_FindEntryByPlayer",
     "RaceVoice_EntryCrossedSegment_p16": "RaceVoice_EntryCrossedSegment",
     "RaceVoice_EntryCrossedSegment_p19": "RaceVoice_EntryCrossedSegment",
-    "lbl_806D17B4_p19": "lbl_806D17B4",
-    "lbl_806D17E0_p19": "lbl_806D17E0",
-    "lbl_806D17E8_p19": "lbl_806D17E8",
+    "g_goalFanfarePhase_p19": "g_goalFanfarePhase",
+    "g_goalFanfarePhaseTimeHi_p19": "g_goalFanfarePhaseTimeHi",
+    "g_goalCloseCallTimeHi_p19": "g_goalCloseCallTimeHi",
     "g_raceCurrentSpeakerId_p30": "g_raceCurrentSpeakerId",
     "SyncSlot_GetHostSend_p33": "SyncSlot_GetHostSend",
     "SyncSlot_GetHostSend_p34": "SyncSlot_GetHostSend",
@@ -7154,8 +7154,8 @@
     "kVoiceFinalLapCheckpointByTotalLaps_p37": "kVoiceFinalLapCheckpointByTotalLaps",
     "fn_80194AE0_p40": "ClStream_SetVolume",
     "g_currentRaceEventPlayer_p46": "g_currentRaceEventPlayer",
-    "lbl_806D17C8_p46": "lbl_806D17C8",
-    "lbl_806D17D0_p46": "g_lastRaceEventVoiceTime",
+    "g_raceEventStartTimeHi_p46": "g_raceEventStartTimeHi",
+    "g_lastRaceEventVoiceTime_p46": "g_lastRaceEventVoiceTime",
     "SyncSlot_GetHostSend_p46": "SyncSlot_GetHostSend",
     "SyncSlot_GetHostSend_p47": "SyncSlot_GetHostSend",
     "RaceVoice_KartDistanceBehind_p47": "RaceVoice_KartDistanceBehind",
@@ -7180,7 +7180,7 @@
     "g_raceRankingPathObject_p52": "g_raceRankingPathObject",
     "lbl_806D178F_p52": "g_coinStreakCount",
     "g_voiceRivalNearCount_p52": "g_voiceRivalNearCount",
-    "lbl_806D17B4_p52": "lbl_806D17B4"
+    "g_goalFanfarePhase_p52": "g_goalFanfarePhase"
   },
   "src/game/Sci2Card_BuildRetryReceiptLine.c": {
     "g_playerData_p23": "g_playerData",
