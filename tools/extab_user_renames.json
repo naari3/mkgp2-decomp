@@ -6139,10 +6139,6 @@
     "@192": "@etb_8000D75C",
     "@246": "@etb_8000D764"
   },
-  "src/game/RaceDigitListInsert.cpp": {
-    "@41": "@etb_8001DA3C",
-    "@42": "@eti_8002B2F8"
-  },
   "src/game/WarpDashMgr.c": {
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
     "__ct__8WarpZoneFPC8WarpNode": "WarpZone_CalcEdgeVectors",
@@ -10544,5 +10540,9 @@
   "src/game/TCPConn.c": {
     "@54": "@etb_80008E9C",
     "@55": "@eti_800219B0"
+  },
+  "src/game/RaceDigitListErase.cpp": {
+    "@70": "@etb_8001DA3C",
+    "@71": "@eti_8002B2F8"
   }
 }

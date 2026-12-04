@@ -5197,17 +5197,9 @@ game/clRecDisp.cpp:
 	.sdata2     start:0x806DBF28 end:0x806DBF40
 
 game/RaceDigitListErase.cpp:
-	extab       start:0x8001DA34 end:0x8001DA3C
-	extabindex  start:0x8002B2EC end:0x8002B2F8
-	.text       start:0x80247B8C end:0x80247C3C
-
-game/RaceDigitListInsert.cpp:
-	extab       start:0x8001DA3C end:0x8001DA44
-	extabindex  start:0x8002B2F8 end:0x8002B304
-	.text       start:0x80247C3C end:0x80247CE4
-
-game/RaceDigitListInit.cpp:
-	.text       start:0x80247CE4 end:0x80247CFC
+	extab       start:0x8001DA34 end:0x8001DA44
+	extabindex  start:0x8002B2EC end:0x8002B304
+	.text       start:0x80247B8C end:0x80247CFC
 
 game/RaceFloatListInsert.cpp:
 	extab       start:0x8001DA44 end:0x8001DA4C
