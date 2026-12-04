@@ -5127,10 +5127,7 @@ game/GetCourseSectionType.c:
 game/ItemUnlockGridResolve.c:
 	extab       start:0x8001CB74 end:0x8001CB7C
 	extabindex  start:0x8002AE3C end:0x8002AE48
-	.text       start:0x8023D710 end:0x8023D7A8
-
-game/ItemUnlockGrid.c:
-	.text       start:0x8023D7A8 end:0x8023D8F8
+	.text       start:0x8023D710 end:0x8023D8F8
 
 game/ItemRes_GetDatPathByKey.c:
 	extab       start:0x8001CB7C end:0x8001CB84
