@@ -1,5 +1,5 @@
-/* Nothing here is auto-inlined in the target: the small helpers are called. */
-#pragma auto_inline off
+/* Built with -inline noauto (configure.py): nothing here is auto-inlined in
+ * the target, the small helpers are called. */
 
 #pragma cplusplus on
 /* 0x80189808: add the octant `oct` child box of an octree node, unless it
