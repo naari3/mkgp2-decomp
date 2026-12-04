@@ -405,7 +405,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                 e->lap++;
                 if (g_gameMode == 2 && g_isCommHost) CommBroadcast_SetKartLap(e->kart->raceSlot,(signed char)e->lap);
                 if (e->lap >= g_totalLaps) {
-                    if (!lbl_806D1048) e->rank = KartMovement_CalcFinishPosition(e->kart,1);
+                    if (!g_playDemoActive) e->rank = KartMovement_CalcFinishPosition(e->kart,1);
                     if (e->kart->rank == 0) KartMovement_ResetOnGoal(e->kart);
                     else KartMovement_ResetOnTimeout(e->kart);
                     if (e->item && !e->kart->localPlayer) {
@@ -461,7 +461,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                         else if (candidate->progress == scan->entries[0].progress && scan->entries[0].distance < candidate->distance) candidate = &scan->entries[0];
                     }
                 }
-                if (!lbl_806D1048) {
+                if (!g_playDemoActive) {
                     if (!candidate->kart->goalReached) {
                         candidate->rank = rank;
                         candidate->kart->rank = rank;
@@ -485,7 +485,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                     if (rank < e->rank) e->rankImproved = 1; else e->rankImproved = 0;
                     e->rank = rank;
                     e->kart->rank = rank;
-                } else if (lbl_806D1048) e->rank = KartMovement_CalcFinishPosition(e->kart,1);
+                } else if (g_playDemoActive) e->rank = KartMovement_CalcFinishPosition(e->kart,1);
             }
         }
     }

@@ -59,7 +59,7 @@ void Jyugemu_Flag_Dtor(void *, int);
 void Jyugemu_ReverseFlag_Dtor(void *, int);
 void LapBannerScene_Dtor(void *, int);
 void PathParticipantArray_Dtor(void *, int);
-void SceneFlow_SetFlag1048(unsigned char);
+void SceneFlow_SetPlayDemoActive(unsigned char);
 void CourseEnvironment_Dtor(void *, int);
 void *GetRaceContextPtr();
 void RankingTable_Init(void *);
