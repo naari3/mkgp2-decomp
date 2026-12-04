@@ -1558,6 +1558,28 @@ autodata .rodata unit, the units whose objects have a relocation to it.
   the look of it, each unit with its own declarations of the class; needs
   the class written once first.
 
+Eighth batch (2026-12-04): a C unit followed by the C++ unit of the same
+class. Recipe: the joined file is the .cpp; the C part goes inside
+`extern "C" { }` unchanged, then the C++ part. What C++ wants changed in the
+C part: a cast where a `void *` was assigned to a typed pointer. Plain
+`static` helpers stay plain: as C the compiler expanded them and dropped
+them, as C++ it also emits them (with exception table entries) in front of
+the first function, and the linker strips those copies, so the dol is the
+same while the object is longer than the split range (the batch script's
+order check reports it: ignore it for this case and let the full build
+decide). Making them `static inline` instead changes the literal pool order
+(InputCmd.cpp: wrong .sdata2).
+- PathManager.cpp = PathManager.c + PathParticipantArray_Dtor.c +
+  PathManager_Init.cpp.
+- LakituStart.cpp = LakituStart.c + Object_RenderJObjIfWithinRange.c (both
+  written on the class now; LakituStartView.h is gone) +
+  LakituStartCountdown.cpp. The former "render within range" unit and the
+  countdown compare the same variable lbl_806CEDBC.
+- InputCmd.cpp (cmd.cpp of the original) = InputCmdDetect.c +
+  InputCmdLifetime.cpp + InputCmdLeaf.c.
+Still not joined: MemoryManager_Alloc / TimedFree / New (see "Not joined,
+with the reason" below).
+
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
 and one copy of each pool value, the target has two of each (.sdata 0x48

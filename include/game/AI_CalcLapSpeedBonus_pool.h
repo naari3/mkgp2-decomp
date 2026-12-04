@@ -2,13 +2,20 @@
 #define GAME_AI_CALCLAPSPEEDBONUS_POOL_H
 
 /* Native AI parameter tables, in original pool order. */
-typedef struct AIBaseSpeed { float max, min; } AIBaseSpeed;
+typedef struct AIBaseSpeed { float min, max; } AIBaseSpeed; /* 145..180, 160..200 in the race table */
 typedef struct AICourseTuning {
     float speedFactor, f4, f8, fC, f10, bonus;
     int count; float bonusAlt; int value;
     float bonus2; int count2; float bonus2Alt; int value2;
 } AICourseTuning;
-const float AI_CalcLapSpeedBonus_rodata_8039FD90[270] = {
+/* C++ gives a namespace-scope const internal linkage: these tables are
+ * read from other files. */
+#ifdef __cplusplus
+#define POOL_EXTERN extern
+#else
+#define POOL_EXTERN
+#endif
+POOL_EXTERN const float AI_CalcLapSpeedBonus_rodata_8039FD90[270] = {
     1.0f, 0.699999988079071f, 0.8999999761581421f, 0.0f, 0.0f, 500.0f,
     66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f,
     66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f,
@@ -55,11 +62,11 @@ const float AI_CalcLapSpeedBonus_rodata_8039FD90[270] = {
     7.200000286102295f, 0.0f, 9.600000381469727f, -7.200000286102295f, 0.0f, 9.600000381469727f,
     7.200000286102295f, 0.0f, -9.600000381469727f, -7.200000286102295f, 0.0f, -9.600000381469727f,
 };
-const float AI_CalcLapSpeedBonus_rodata_803A01C8[8] = {
+POOL_EXTERN const float AI_CalcLapSpeedBonus_rodata_803A01C8[8] = {
     1.2999999523162842f, 1.2000000476837158f, 1.2000000476837158f, 1.0499999523162842f, 1.0f, 0.5f,
     0.6000000238418579f, 0.5799999833106995f,
 };
-const AIBaseSpeed kAIBaseSpeedTable_Race[192] = {
+POOL_EXTERN const AIBaseSpeed kAIBaseSpeedTable_Race[192] = {
     { 145.0f, 160.0f },
     { 145.0f, 160.0f },
     { 155.0f, 170.0f },
@@ -253,35 +260,36 @@ const AIBaseSpeed kAIBaseSpeedTable_Race[192] = {
     { 285.0f, 295.0f },
     { 285.0f, 295.0f },
 };
-extern unsigned char g_aiBattleTaItemList00[16];
-extern unsigned char g_aiBattleTaItemList01[16];
-extern unsigned char g_aiBattleTaItemList02[16];
-extern unsigned char g_aiBattleTaItemList03[16];
-extern unsigned char g_aiBattleTaItemList04[16];
-extern unsigned char g_aiBattleTaItemList05[16];
-extern unsigned char g_aiBattleTaItemList06[16];
-extern unsigned char g_aiBattleTaItemList07[16];
-extern unsigned char g_aiBattleTaItemList08[16];
-extern unsigned char g_aiBattleTaItemList09[16];
-extern unsigned char g_aiBattleTaItemList10[16];
-extern unsigned char g_aiBattleTaItemList11[16];
-extern unsigned char g_aiBattleTaItemList12[16];
-extern unsigned char g_aiBattleTaItemList13[16];
-extern unsigned char g_aiBattleTaItemList14[16];
-extern unsigned char g_aiBattleTaItemList15[16];
-extern unsigned char g_aiBattleTaItemList16[16];
-extern unsigned char g_aiBattleTaItemList17[16];
-extern unsigned char g_aiBattleTaItemList18[16];
-extern unsigned char g_aiBattleTaItemList19[16];
-extern unsigned char g_aiBattleTaItemList20[16];
-extern unsigned char g_aiBattleTaItemList21[16];
-extern unsigned char g_aiBattleTaItemList22[16];
-extern unsigned char g_aiBattleTaItemList23[16];
+#include "game/types/ItemList.h"
+extern ItemList g_aiBattleTaItemList00;
+extern ItemList g_aiBattleTaItemList01;
+extern ItemList g_aiBattleTaItemList02;
+extern ItemList g_aiBattleTaItemList03;
+extern ItemList g_aiBattleTaItemList04;
+extern ItemList g_aiBattleTaItemList05;
+extern ItemList g_aiBattleTaItemList06;
+extern ItemList g_aiBattleTaItemList07;
+extern ItemList g_aiBattleTaItemList08;
+extern ItemList g_aiBattleTaItemList09;
+extern ItemList g_aiBattleTaItemList10;
+extern ItemList g_aiBattleTaItemList11;
+extern ItemList g_aiBattleTaItemList12;
+extern ItemList g_aiBattleTaItemList13;
+extern ItemList g_aiBattleTaItemList14;
+extern ItemList g_aiBattleTaItemList15;
+extern ItemList g_aiBattleTaItemList16;
+extern ItemList g_aiBattleTaItemList17;
+extern ItemList g_aiBattleTaItemList18;
+extern ItemList g_aiBattleTaItemList19;
+extern ItemList g_aiBattleTaItemList20;
+extern ItemList g_aiBattleTaItemList21;
+extern ItemList g_aiBattleTaItemList22;
+extern ItemList g_aiBattleTaItemList23;
 typedef struct AINonRaceParameters {
     AIBaseSpeed speeds[24];
-    const void *itemLists[24];
+    const ItemList *itemLists[24];
 } AINonRaceParameters;
-const AINonRaceParameters kAIBaseSpeedTable_BattleTimeAttack = {
+POOL_EXTERN const AINonRaceParameters kAIBaseSpeedTable_BattleTimeAttack = {
   {
     { 140.0f, 170.0f },
     { 135.0f, 170.0f },
@@ -309,15 +317,15 @@ const AINonRaceParameters kAIBaseSpeedTable_BattleTimeAttack = {
     { 235.0f, 245.0f },
   },
   {
-    g_aiBattleTaItemList00, g_aiBattleTaItemList01, g_aiBattleTaItemList02, g_aiBattleTaItemList03,
-    g_aiBattleTaItemList04, g_aiBattleTaItemList05, g_aiBattleTaItemList06, g_aiBattleTaItemList07,
-    g_aiBattleTaItemList08, g_aiBattleTaItemList09, g_aiBattleTaItemList10, g_aiBattleTaItemList11,
-    g_aiBattleTaItemList12, g_aiBattleTaItemList13, g_aiBattleTaItemList14, g_aiBattleTaItemList15,
-    g_aiBattleTaItemList16, g_aiBattleTaItemList17, g_aiBattleTaItemList18, g_aiBattleTaItemList19,
-    g_aiBattleTaItemList20, g_aiBattleTaItemList21, g_aiBattleTaItemList22, g_aiBattleTaItemList23,
+    &g_aiBattleTaItemList00, &g_aiBattleTaItemList01, &g_aiBattleTaItemList02, &g_aiBattleTaItemList03,
+    &g_aiBattleTaItemList04, &g_aiBattleTaItemList05, &g_aiBattleTaItemList06, &g_aiBattleTaItemList07,
+    &g_aiBattleTaItemList08, &g_aiBattleTaItemList09, &g_aiBattleTaItemList10, &g_aiBattleTaItemList11,
+    &g_aiBattleTaItemList12, &g_aiBattleTaItemList13, &g_aiBattleTaItemList14, &g_aiBattleTaItemList15,
+    &g_aiBattleTaItemList16, &g_aiBattleTaItemList17, &g_aiBattleTaItemList18, &g_aiBattleTaItemList19,
+    &g_aiBattleTaItemList20, &g_aiBattleTaItemList21, &g_aiBattleTaItemList22, &g_aiBattleTaItemList23,
   }
 };
-const AICourseTuning g_aiCourseTuning[192] = {
+POOL_EXTERN const AICourseTuning g_aiCourseTuning[192] = {
     { 0.5f, 15.0f, 10.0f, 100.0f, 100.0f, 20.0f, 120, 20.0f, 180, 20.0f, 300, 20.0f, 300 },
     { 0.5f, 15.0f, 10.0f, 100.0f, 100.0f, 20.0f, 120, 20.0f, 180, 20.0f, 300, 20.0f, 300 },
     { 0.699999988079071f, 20.0f, 10.0f, 100.0f, 120.0f, 10.0f, 300, 10.0f, 240, 20.0f, 300, 20.0f, 300 },

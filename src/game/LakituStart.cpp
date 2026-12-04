@@ -20,6 +20,28 @@ extern char lbl_802E9F54[];
 extern const char *g_lakituCountdownJointNames[6];
 extern unsigned char g_lakituStartAnimDone;
 }
+extern "C" void Object_RenderJObjTree(clNormal3D *, int mask);
+
+#pragma push
+#pragma exceptions off
+extern "C" void LakituStart_SetCountdownHoldFrames(LakituStart *self, int frames) {
+    self->holdFrames = frames;
+}
+#pragma pop
+
+/* 0x8003D304: draw Lakitu while the countdown animation is still running. */
+extern "C" int Object_RenderJObjIfWithinRange(LakituStart *self)
+{
+    if (self->model == 0) {
+        return 0;
+    }
+    if (self->frame >= lbl_806CEDBC) {
+        return 0;
+    }
+    Object_RenderJObjTree(self->model, 7);
+    return 1;
+}
+
 static inline unsigned char NeedsEval(HSD_JObj *j) {
     unsigned char result;
     if (!j) __assert("jobj.h", 0x25d, "jobj");

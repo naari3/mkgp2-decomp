@@ -1,3 +1,7 @@
+/* PathManager: the path manager of a race (cursor at 0, eight participants),
+ * 0x8003B314..0x8003D2FC. Most of it is still written as C functions on the
+ * class layout; the constructor at the end is the class member. */
+extern "C" {
 #include "game/types/PathSlot.h"
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "game/types/PathParticipant.h"
@@ -601,7 +605,7 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
     e->field78 = 0;
     e->pathVariant = 0;
     e->item = obj;
-    e->kart = kart;
+    e->kart = (struct KartDriver *)kart;
     e->lapTimes[0] = lbl_806D24E8;
     e->lapTimes[1] = lbl_806D24E8;
     e->lapTimes[2] = lbl_806D24E8;
@@ -616,5 +620,54 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
         KartItem_SetField2ac(kart, slot);
     }
     return slot;
+}
+
+#pragma push
+#pragma use_lmw_stmw off
+extern void MemoryManager_TimedFree(void *p);
+extern void PathCursor_Free(void *self, short flag);
+
+#include "game/types/PathParticipant.h"
+
+typedef struct PathParticipantArray {
+    PathParticipant karts[8];
+    unsigned char pad_4C0[0x14];
+    unsigned char active[8];
+} PathParticipantArray;
+
+/* 0x8003D158: deleting destructor; detaches all eight karts first. */
+PathParticipantArray *PathParticipantArray_Dtor(PathParticipantArray *self, short flag)
+{
+    int i;
+
+    if (self != 0) {
+        for (i = 0; i < 8; i++) {
+            self->karts[i].node = -1;
+            self->active[i] = 0;
+        }
+        PathCursor_Free(self, -1);
+        if (flag > 0) {
+            MemoryManager_TimedFree(self);
+        }
+    }
+    return self;
+}
+#pragma pop
+}
+
+/* PathManager_Init @ 0x8003D1F4: the path manager constructor. The path
+ * manager embeds the path cursor at offset 0 (PathCursor_InitFromPath /
+ * PathCursor_Free); types/PathManager.h has the layout. */
+
+#include "game/types/PathManager.h"
+
+PathManager::PathManager(void *pathKey, CarObject *car, void *driver, float *x, float *y, float *z) : cursor(0)
+{
+    DetachAll();
+    DetachAll();
+    cursor.ResetToPath((Waypoint *)pathKey);
+    if (x != 0) {
+        RegisterCarObject(x, y, z, car, driver, 0);
+    }
 }
 
