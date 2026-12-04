@@ -1981,10 +1981,6 @@
     "@9": "@etb_800058B8",
     "@10": "@eti_8001F520"
   },
-  "src/game/DbgScene_InitAnimSlotArray.cpp": {
-    "@2": "@etb_8000B0BC",
-    "@3": "@eti_800236A8"
-  },
   "src/game/sprite/SprMgr_global.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__6SprMgrFv": "SprMgr_dtor",
@@ -10552,5 +10548,9 @@
     "@379": "@eti_80024A40",
     "@497": "@etb_8000C720",
     "@498": "@eti_80024A4C"
+  },
+  "src/game/DbgScene_InitAnimSlotArray.cpp": {
+    "@2": "@etb_8000B0BC",
+    "@3": "@eti_800236A8"
   }
 }

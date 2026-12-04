@@ -1,3 +1,4 @@
+/* ---- CoinEvent.cpp ---- */
 #include "game/types/CarObject.h"
 #include "game/types/KartDriver.h"
 extern "C" {
@@ -24,5 +25,9 @@ void CoinEvent_PlayAlternatingSE(CarObject* self) {
     }
     g_coinSeAlternate = WrapInRange(g_coinSeAlternate + 1, 0, 1);
     SoundObj_PlaySE(self->soundCtrl, g_coinAlternatingSe[g_coinSeAlternate]);
+}
+
+void CoinEvent_PlaySE_0x13(CarObject* self) {
+    SoundObj_PlaySE(self->soundCtrl, 0x13);
 }
 }
