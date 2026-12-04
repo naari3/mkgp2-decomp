@@ -2065,7 +2065,7 @@
     "@17": "@eti_8002762C"
   },
   "src/game/StrPcb_RegisterAtExitCleanup.cpp": {
-    "__dt__10StrPcbTickFv": "dtor_8002F978",
+    "__dt__10StrPcbTickFv": "__dt__8BootWaitFv",
     "@1": "StrPcb_RegisterAtExitCleanup_bss_80598530",
     "@2": "StrPcb_RegisterAtExitCleanup_bss_8059853C",
     "@4": "@etb_80005D74",
@@ -2073,7 +2073,7 @@
   },
   "src/game/StrPcbDevice.c": {
     "__ct__6StrPcbFi": "StrPcb_Init",
-    "__dt__9StopwatchFv": "dtor_8002F978",
+    "__dt__9StopwatchFv": "__dt__8BootWaitFv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -6344,7 +6344,6 @@
   "src/game/BootDispatcher.cpp": {
     "__ct__15BootCardManagerFUcii": "card_task_manager_create",
     "__ct__11BootDisplayFv": "DisplayContext_Init",
-    "__dt__8BootWaitFv": "dtor_8002F978",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@121": "extern:lbl_806D2298",
@@ -7203,7 +7202,7 @@
     "lbl_803FFDF0_p19": "g_receiptDigitGlyphs",
     "lbl_805AC5A4_p19": "Sci2Card_BuildItemGetReceiptLine_bss_805AC5A4",
     "lbl_806D3580_p1": "lbl_806D3580",
-    "__dt__9StopwatchFv": "dtor_8002F978",
+    "__dt__9StopwatchFv": "__dt__8BootWaitFv",
     "@174": "jumptable_803FFE58",
     "@175": "@etb_800094C8",
     "@176": "@eti_80022058",
@@ -8971,7 +8970,7 @@
     "__dt__10PrintStateFv": "MemoryManager_TimedFreeIfActive",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__11TextManagerFv": "dtor_800869D0",
-    "__dt__14CardFrameTimerFv": "dtor_8002F978",
+    "__dt__14CardFrameTimerFv": "__dt__8BootWaitFv",
     "StepStatus__Q28nsWakeup14clSteerCheckerFv": "CardTaskWelcome_StepStatus",
     "StepCommCheck__Q28nsWakeup14clSteerCheckerFv": "CardTaskWelcome_StepCommCheck",
     "StepInputCheck__Q28nsWakeup14clSteerCheckerFv": "CardTaskWelcome_StepInputCheck",
