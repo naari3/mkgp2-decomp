@@ -529,29 +529,14 @@ game/LakituStartCountdown.cpp:
 	.text       start:0x8003D360 end:0x8003DCD4
 
 game/KartItem.c:
-	extab       start:0x800060F0 end:0x80006180
-	extabindex  start:0x8001FD00 end:0x8001FDD8
-	.text       start:0x8003DCD4 end:0x8003F77C
-
-game/KartDriver_InitFull.c:
-	extab       start:0x80006180 end:0x80006668
-	extabindex  start:0x8001FDD8 end:0x8001FF88
-	.text       start:0x8003F77C end:0x80045950
+	extab       start:0x800060F0 end:0x80006688
+	extabindex  start:0x8001FD00 end:0x8001FFA0
+	.text       start:0x8003DCD4 end:0x80045E20
 	.rodata     start:0x802E9F80 end:0x802EAF00
 	.data       start:0x803F5928 end:0x803F5C24
 
 game/autodata/rodata_802EAF00.c:
 	.rodata     start:0x802EAF00 end:0x802EAF10
-
-game/KartDriver_Dtor.c:
-	extab       start:0x80006668 end:0x80006670
-	extabindex  start:0x8001FF88 end:0x8001FF94
-	.text       start:0x80045950 end:0x80045B50
-
-game/DisplayStruct_Init.cpp:
-	extab       start:0x80006670 end:0x80006688
-	extabindex  start:0x8001FF94 end:0x8001FFA0
-	.text       start:0x80045B50 end:0x80045E20
 
 game/KartDriver_New_Full.c:
 	extab       start:0x80006688 end:0x80006690
