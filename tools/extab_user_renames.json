@@ -4542,7 +4542,7 @@
     "Set__14clFloatCounterFffs": "Tween_Set",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
     "__dt__25VHolder<14clFloatCounter>Fv": "dtor_801F4A80",
-    "__ct__11ChoiceChildFP12ChoiceRenderi": "fn_8023C160",
+    "__ct__10clFaceRankFP12ChoiceRenderi": "fn_8023C160",
     "__ct__11ChoiceOtherFP12ChoiceRenderi": "__ct__12clFaceEffectFP10KartRenderi",
     "__RTTI__16clCDispInterface": "global:data_804EE560_data_806D0798",
     "__RTTI__10clFRnkDisp": "global:data_804EE560_data_806D07A0",

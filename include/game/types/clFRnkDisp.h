@@ -10,7 +10,7 @@ struct clFRnkDisp : clCDispInterface {
     virtual void Draw();
     virtual void Request();
     int layer, phase, choice;
-    ChoiceChild *child;
+    clFaceRank *child;
     ChoiceOther *other;
     VHolder<clFloatCounter> fade, scale;
     ChoiceRender *render;
