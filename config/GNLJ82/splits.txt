@@ -2183,20 +2183,14 @@ game/ItemHitRegistry.c:
 	.text       start:0x800D8840 end:0x800D8E20
 
 game/Item.c:
-	extab       start:0x8000B35C end:0x8000B464
-	extabindex  start:0x80023A20 end:0x80023BAC
-	.text       start:0x800D8E20 end:0x800DCA70
-	.data       start:0x8041E8B0 end:0x8041EB88
+	extab       start:0x8000B35C end:0x8000B47C
+	extabindex  start:0x80023A20 end:0x80023BD0
+	.text       start:0x800D8E20 end:0x800DD5FC
+	.data       start:0x8041E8B0 end:0x8041EBBC
 	.sdata2     start:0x806D5AB8 end:0x806D5B60
 
 game/autodata/sdata2_806D5B60.c:
 	.sdata2     start:0x806D5B60 end:0x806D6E18
-
-game/ItemHit.c:
-	extab       start:0x8000B464 end:0x8000B47C
-	extabindex  start:0x80023BAC end:0x80023BD0
-	.text       start:0x800DCA70 end:0x800DD5FC
-	.data       start:0x8041EB88 end:0x8041EBBC
 
 game/ItemTracker.c:
 	extab       start:0x8000B47C end:0x8000B49C
@@ -3030,7 +3024,7 @@ game/LogoAnim.c:
 	.sdata2     start:0x806D7900 end:0x806D7998
 
 game/autodata/sdata2_806D7998.c:
-	.sdata2     start:0x806D7998 end:0x806D8A40
+	.sdata2     start:0x806D7998 end:0x806D8650
 
 game/PushPrompt.c:
 	extab       start:0x8000D7DC end:0x8000D838
@@ -3195,18 +3189,17 @@ game/clCSSceneEnding_Draw.cpp:
 	extabindex  start:0x800259F4 end:0x80025A00
 	.text       start:0x8015BED4 end:0x8015BF18
 
-game/clCSSceneEnding_Update.cpp:
-	extab       start:0x8000F2F8 end:0x8000F45C
-	extabindex  start:0x80025A00 end:0x80025A0C
-	.text       start:0x8015BF18 end:0x8015C41C
-
 game/resultscene/resultscene.cpp:
-	extab       start:0x8000F45C end:0x8000F67C
-	extabindex  start:0x80025A0C end:0x80025AD8
-	.text       start:0x8015C41C end:0x8015E928
+	extab       start:0x8000F2F8 end:0x8000F67C
+	extabindex  start:0x80025A00 end:0x80025AD8
+	.text       start:0x8015BF18 end:0x8015E928
 	.rodata     start:0x803682B0 end:0x80368D80
 	.data       start:0x804909C8 end:0x80490A70
 	.sdata      start:0x806CF8D8 end:0x806CF908
+	.sdata2     start:0x806D8650 end:0x806D8798
+
+game/autodata/sdata2_806D8798.c:
+	.sdata2     start:0x806D8798 end:0x806D8A40
 
 game/autodata/sdata_806CF908.c:
 	.sdata      start:0x806CF908 end:0x806CF920

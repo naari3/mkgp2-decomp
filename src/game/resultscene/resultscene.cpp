@@ -1,3 +1,14 @@
+extern "C" {
+/* Three short names of the staff roll records (g_resultMessageRecords, still
+ * autodata; resultscene_init.cpp measures them). They are the string
+ * literals of that table in the original and open the file's .sdata2. */
+extern const char lbl_806D8650[3] = "OA";
+extern const char lbl_806D8654[6] = "(WiZ)";
+extern const char lbl_806D865C[6] = "JINCO";
+/* First sprite of the 13-frame ending picture set per cup half. */
+extern const short lbl_806D8664[4] = {7572, 7546, 7559, 0};
+}
+
 #include "game/resultscene_shared.h"
 
 extern "C" {
@@ -194,10 +205,10 @@ void clMessageTask::Update() {
     pl = InputMgr_GetPlayer(GetInputManager(), 0);
     switch (phase) {
     case 0: {
-        float t = (float)timer / lbl_806D86A4;
+        float t = (float)timer / 30.0f;
         unsigned int c;
         ((Sprite *)sprite.s)->alpha = t;
-        c = (0xFFFFFF00 | (unsigned char)((int)(lbl_806D86E8 * t)));
+        c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
         message.colors[0] = c;
         message.colors[1] = c;
         message.colors[2] = c;
@@ -209,16 +220,16 @@ void clMessageTask::Update() {
         break;
     }
     case 1:
-        if (timer >= 600 || pl->GetPressed(0x2000) || pl->GetAccelerator() >= lbl_806D8790) {
+        if (timer >= 600 || pl->GetPressed(0x2000) || pl->GetAccelerator() >= 0.7f) {
             timer = 0;
             phase++;
         }
         break;
     case 2: {
-        float t = lbl_806D8674 - (float)timer / lbl_806D86A4;
+        float t = 1.0f - (float)timer / 30.0f;
         unsigned int c;
         ((Sprite *)sprite.s)->alpha = t;
-        c = (0xFFFFFF00 | (unsigned char)((int)(lbl_806D86E8 * t)));
+        c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
         message.colors[0] = c;
         message.colors[1] = c;
         message.colors[2] = c;
@@ -232,7 +243,7 @@ void clMessageTask::Update() {
     }
     }
     timer++;
-    Sprite_AdvanceAnim(sprite.s, lbl_806D878C);
+    Sprite_AdvanceAnim(sprite.s, 0.0165f);
 }
 
 clMessageTask::~clMessageTask() {
@@ -265,65 +276,65 @@ void clAccoladeTask::Update() {
     bool pressed = PopupInput_Get()->held == 1;
     switch (stage) {
     case 0: {
-        unsigned int c = (unsigned char)(int)(lbl_806D86E8 * (lbl_806D8674 - timer / lbl_806D86A4));
+        unsigned int c = (unsigned char)(int)(255.0f * (1.0f - timer / 30.0f));
         fade.colors[0] = c;
         fade.colors[1] = c;
         fade.colors[2] = c;
         fade.colors[3] = c;
-        if (timer >= lbl_806D86A4) {
-            timer = lbl_806D8678;
+        if (timer >= 30.0f) {
+            timer = 0.0f;
             stage = 1;
         }
         break;
     }
     case 1:
-        if (timer >= lbl_806D8784 || (unsigned char)pressed) {
-            timer = lbl_806D8678;
+        if (timer >= 90.0f || (unsigned char)pressed) {
+            timer = 0.0f;
             stage = 2;
         }
         break;
     case 2: {
-        unsigned int c = (unsigned char)(int)(lbl_806D8784 * (timer / lbl_806D86A4));
+        unsigned int c = (unsigned char)(int)(90.0f * (timer / 30.0f));
         dim.colors[0] = c;
         dim.colors[1] = c;
         dim.colors[2] = c;
         dim.colors[3] = c;
-        if (timer >= lbl_806D86A4) {
-            timer = lbl_806D8678;
+        if (timer >= 30.0f) {
+            timer = 0.0f;
             stage = 3;
-            Sprite_SetAnimTime(sprite, lbl_806D8678);
+            Sprite_SetAnimTime(sprite, 0.0f);
         }
         break;
     }
     case 3:
         if (!SpriteAnim_IsPlaying(sprite)) {
-            timer = lbl_806D8678;
+            timer = 0.0f;
             stage = 4;
         }
         break;
     case 4:
-        if (timer >= lbl_806D86F0 || (unsigned char)pressed == 1) {
-            timer = lbl_806D8678;
+        if (timer >= 60.0f || (unsigned char)pressed == 1) {
+            timer = 0.0f;
             stage = 5;
         }
         break;
     case 5: {
-        unsigned int c = (unsigned char)(int)(lbl_806D86E8 * (timer / lbl_806D8788));
+        unsigned int c = (unsigned char)(int)(255.0f * (timer / 80.0f));
         fade.colors[0] = c;
         fade.colors[1] = c;
         fade.colors[2] = c;
         fade.colors[3] = c;
-        if (timer >= lbl_806D8788) {
-            timer = lbl_806D8678;
+        if (timer >= 80.0f) {
+            timer = 0.0f;
             stage = 6;
         }
         break;
     }
     }
-    timer += lbl_806D8674;
+    timer += 1.0f;
     platform->Update();
     ConfettiField_Update(confetti);
-    if (stage >= 3) Sprite_AdvanceAnim(sprite, lbl_806D878C);
+    if (stage >= 3) Sprite_AdvanceAnim(sprite, 0.0165f);
     if (!drawPending) drawPending = 1;
 }
 
@@ -362,7 +373,7 @@ void ResultFlakes_Update(ResultFlakes *p) {
     }
     for (int i = 0; i < 3; ++i) {
         if (p->e[i].on >= 0) {
-            p->e[i].vy += lbl_806D86EC;
+            p->e[i].vy += 0.1f;
             p->e[i].x += p->e[i].vx;
             p->e[i].y += p->e[i].vy;
             p->e[i].on++;
@@ -372,15 +383,15 @@ void ResultFlakes_Update(ResultFlakes *p) {
                     ResultSparkle *sub = &entry->subs[j];
                     if (sub->n < 0) {
                         sub->n = 0;
-                        sub->x = (lbl_806D86EC * (float)(rand() % 70) + p->e[i].x) + lbl_806D8778;
-                        sub->y = (p->e[i].y - lbl_806D86EC * (float)(rand() % 150)) - lbl_806D877C;
+                        sub->x = (0.1f * (float)(rand() % 70) + p->e[i].x) + 0.5f;
+                        sub->y = (p->e[i].y - 0.1f * (float)(rand() % 150)) - 5.0f;
                         sub->z = p->e[i].z;
                         break;
                     }
                 }
             }
             ResultStar_AdvanceSparkles(&p->e[i]);
-            if (p->e[i].y >= lbl_806D8780) ResultStar_Reset(&p->e[i]);
+            if (p->e[i].y >= 550.0f) ResultStar_Reset(&p->e[i]);
         }
     }
 }
@@ -390,8 +401,8 @@ extern "C" {
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) {
     if (!text) return;
     unsigned long length = strlen(text);
-    float alpha = lbl_806D8674;
-    if (y >= lbl_806D8758) { float d = y - lbl_806D8758; alpha -= d * lbl_806D875C; }
+    float alpha = 1.0f;
+    if (y >= 300.0f) { alpha -= (y - 300.0f) / 32.0f; }
     const float *b;
     const float *g;
     const float *r = resultscene_rodata_80368704[color];
@@ -400,31 +411,31 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
     for (unsigned int i = 0; i < length; ++i, ++text) {
         if (!*text) return;
         if (*text == 'i') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc5, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc5, 0);
         } else if (*text >= 'A' && *text <= 'Z') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d60, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d60, 0);
         } else if (*text >= 'a' && *text <= 'z') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d40, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, *text + 0x1d40, 0);
         } else if (*text == '.') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbb, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbb, 0);
         } else if (*text == '<') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbc, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbc, 0);
         } else if (*text == '>') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbd, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbd, 0);
         } else if (*text == '(') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbe, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbe, 0);
         } else if (*text == ')') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dbf, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dbf, 0);
         } else if (*text == '2') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc0, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc0, 0);
         } else if (*text == '?') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc1, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc1, 0);
         } else if (*text == '+') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc2, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc2, 0);
         } else if (*text == '-') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc3, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc3, 0);
         } else if (*text == '&') {
-            Draw2D_SpriteRGBA(1, lbl_806D8760 * (float)i + x, y, *r, *g, *b, alpha, 0x1dc4, 0);
+            Draw2D_SpriteRGBA(1, 15.0f * (float)i + x, y, *r, *g, *b, alpha, 0x1dc4, 0);
         }
     }
 }
@@ -435,70 +446,69 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 void clStaffrollTask::Update() {
     int i;
     float a;
-    timer += lbl_806D8674;
-    if (timer > lbl_806D86DC) {
+    timer += 1.0f;
+    if (timer > 150.0f) {
         float lim;
         if (half == 0) {
-            lim = lbl_806D86E0;
+            lim = 211.0243f;
         } else {
-            lim = lbl_806D86E4;
+            lim = 192.48398f;
         }
-        if ((wait += lbl_806D8674) > lim) {
+        if ((wait += 1.0f) > lim) {
             Fade_Next(slides);
-            wait = lbl_806D8678;
+            wait = 0.0f;
         }
         Fade_Update(slides);
     }
-    if (lbl_806D86F0 == timer) karts->on = 1;
-    if (lbl_806D86F4 == timer) karts->on2 = 1;
+    if (60.0f == timer) karts->on = 1;
+    if (2575.0f == timer) karts->on2 = 1;
     KartSet_Update(karts);
-    if (lbl_806D8710 == timer) flakes->stopped = 1;
+    if (2842.0f == timer) flakes->stopped = 1;
     ResultFlakes_Update(flakes);
     {
-        float base = lbl_806D8718 * (timer - lbl_806D871C) + lbl_806D8714;
+        float base = 1.2785f * (timer - 20.0f) + -332.0f;
         for (i = 0;; i++) {
             const char *text = g_resultMessageRecords[i].text;
             float y;
             if (!text) break;
             y = g_resultMessageRecords[i].y - base;
-            if (y > lbl_806D8720 && y < lbl_806D8724) {
-                float x = g_resultMessageRecords[i].big == 1 ? lbl_806D8728 : lbl_806D872C;
+            if (y > -32.0f && y < 332.0f) {
+                float x = g_resultMessageRecords[i].big == 1 ? 280.0f : 312.0f;
                 EndingText_Draw(this, x, y, g_resultMessageRecords[i].color, text);
             }
         }
     }
-    if (lbl_806D8730 == timer) {
+    if (3042.2917f == timer) {
         backdrop.colors[0] = -0x100;
         backdrop.colors[1] = -0x100;
         backdrop.colors[2] = -0x100;
         backdrop.colors[3] = -0x100;
     }
-    if (timer > lbl_806D8730) {
-        a = lbl_806D8680 - Saturate_Double(lbl_806D8734 * (timer - lbl_806D8730), lbl_806D8678, lbl_806D8680);
-        if (fade < lbl_806D8678 && timer - lbl_806D8730 - lbl_806D8738 >= lbl_806D8678) {
-            fade = lbl_806D8678;
+    if (timer > 3042.2917f) {
+        a = 480.0f - Saturate_Double(1.5f * (timer - 3042.2917f), 0.0f, 480.0f);
+        if (fade < 0.0f && timer - 3042.2917f - 460.0f >= 0.0f) {
+            fade = 0.0f;
         }
         if (region != 0) {
-            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D873C + a, lbl_806D8674, 0xfc1, 0);
-            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674, 0xfc2, 0);
-            Draw2D_SpriteAlpha(5, lbl_806D8744, lbl_806D8748 + a, lbl_806D8674, 0x2afc, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, 0xfc1, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, 0xfc2, 0);
+            Draw2D_SpriteAlpha(5, 96.0f, 418.0f + a, 1.0f, 0x2afc, 0);
         } else {
-            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D873C + a, lbl_806D8674, 0x17a1, 0);
-            Draw2D_SpriteAlpha(5, lbl_806D866C, lbl_806D8740 + a, lbl_806D8674, 0x17a2, 0);
-            Draw2D_SpriteScaledAlpha(5, lbl_806D874C, lbl_806D8750 + a, lbl_806D8754, 1.0f, 1.0f, 0x2afc, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 165.0f + a, 1.0f, 0x17a1, 0);
+            Draw2D_SpriteAlpha(5, 320.0f, 407.0f + a, 1.0f, 0x17a2, 0);
+            Draw2D_SpriteScaledAlpha(5, 100.5f, 419.5f + a, 1.05f, 1.0f, 1.0f, 0x2afc, 0);
         }
     }
     if ((InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100)) &&
-        fade < lbl_806D8678) {
+        fade < 0.0f) {
         if (clStream_IsPlaying(2)) clStream_fade(2, 1);
-        fade = lbl_806D8678;
+        fade = 0.0f;
     }
-    float fd = fade;
-    if (fd >= lbl_806D8678) {
+    if (fade >= 0.0f) {
         unsigned int c;
-        if ((fade = fd + lbl_806D8674) > 30.0f) fade = 30.0f;
-        DrawScreenFill(0, lbl_806D8678, lbl_806D8678, lbl_806D8678, fade / lbl_806D86A4);
-        c = (unsigned char)(int)(lbl_806D86E8 * (fade / lbl_806D86A4));
+        if ((fade += 1.0f) > 30.0f) fade = 30.0f;
+        DrawScreenFill(0, 0.0f, 0.0f, 0.0f, fade / 30.0f);
+        c = (unsigned char)(int)(255.0f * (fade / 30.0f));
         fadeQuad.colors[0] = c;
         fadeQuad.colors[1] = c;
         fadeQuad.colors[2] = c;
@@ -509,7 +519,7 @@ void clStaffrollTask::Update() {
 #pragma pop
 
 unsigned char clStaffrollTask::IsFinished() {
-    if (timer > lbl_806D86D8 || fade >= lbl_806D86A4) return 1;
+    if (timer > 3572.2917f || fade >= 30.0f) return 1;
     return 0;
 }
 
@@ -540,34 +550,34 @@ clStaffrollTask::clStaffrollTask(int n) {
     region = Backup_GetRegion();
     half = n / 2;
     idx = n;
-    timer = lbl_806D8678;
+    timer = 0.0f;
     drawPending = 0;
     x18 = 0;
-    wait = lbl_806D8678;
+    wait = 0.0f;
     x20 = -1;
-    x24 = lbl_806D8678;
-    fade = lbl_806D8684;
+    x24 = 0.0f;
+    fade = -1.0f;
     karts = new ResultKartSet;
     slides = new ResultFade(half);
     flakes = new ResultFlakes;
     backdrop.mode = 2;
-    backdrop.width = lbl_806D86BC;
-    backdrop.height = lbl_806D86C0;
+    backdrop.width = 370.0f;
+    backdrop.height = 38.0f;
     backdrop.flag = 1;
-    backdrop.x = lbl_806D86C4;
-    backdrop.y = lbl_806D86C8;
-    backdrop.z = lbl_806D8674;
+    backdrop.x = 455.0f;
+    backdrop.y = 322.0f;
+    backdrop.z = 1.0f;
     backdrop.colors[1] = 0;
     backdrop.colors[2] = 0;
     backdrop.colors[0] = 0xff;
     backdrop.colors[3] = 0xff;
     fadeQuad.mode = 2;
-    fadeQuad.width = lbl_806D867C;
-    fadeQuad.height = lbl_806D8680;
+    fadeQuad.width = 640.0f;
+    fadeQuad.height = 480.0f;
     fadeQuad.flag = 1;
-    fadeQuad.x = lbl_806D866C;
-    fadeQuad.y = lbl_806D8670;
-    fadeQuad.z = lbl_806D8674;
+    fadeQuad.x = 320.0f;
+    fadeQuad.y = 240.0f;
+    fadeQuad.z = 1.0f;
     fadeQuad.colors[0] = 0;
     fadeQuad.colors[1] = 0;
     fadeQuad.colors[2] = 0;
@@ -587,4 +597,72 @@ clStaffrollTask::clStaffrollTask(int n) {
     PreloadResource(0x50a);
     ClSound_PlayBgmStream(2, 0);
     clStream_setVolume(2, ClSound_GetBgmVolume());
+}
+
+/* The message task's sprite (resource 0x99). */
+struct ResultParamsSprite {
+    char data[0x30];
+    ResultParamsSprite();
+};
+extern "C" {
+extern int g_ccClass;
+
+
+
+unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
+void clCSPartsPlatform_Spawn(void *,int,int);
+void GXDrawDone();
+void Sprite_CreateWithParams(void *,int,int,float,float,float,float,float,float);
+}
+inline ResultParamsSprite::ResultParamsSprite() {
+    float size = 1.0f;
+    float alpha = 0.0f;
+    Sprite_CreateWithParams(this,0x99,1,320.0f,240.0f,size,size,alpha,alpha);
+}
+inline clMessageTask::clMessageTask(int i) : idx(i), timer(0), phase(0), done(0), sprite(new ResultParamsSprite) {
+    message.Show(320.0f,240.0f,1.0f);
+    if (idx%2 == 0) { message.resId=0x179f; SoundMgr_Play(0x20); }
+    else { message.resId=0x17a0; SoundMgr_Play(0x21); }
+    message.SetColor(0xffffff00);
+}
+inline clAccoladeTask::clAccoladeTask(int i) {
+    SpriteHandle_ResetAll(); idx=i; stage=0; timer=0.0f; drawPending=0;
+    sound=0x1f; soundStarted=0;
+    confetti=new ConfettiField;
+    platform=new clCSPartsPlatform(0);
+    clCSPartsPlatform_Spawn(platform,0,g_characterId);
+    sprite=new Sprite(EndingIntroSpriteIds[i],1,0);
+    dim.mode=2; dim.SetSize(640.0f,480.0f);
+    dim.Show(320.0f,240.0f,1.0f); dim.SetColor(0);
+    fade.mode=2; fade.SetSize(640.0f,480.0f);
+    fade.Show(320.0f,240.0f,1.0f); fade.SetColor(0xff);
+}
+/* Run the tasks of the ending one after another (see types/clCSSceneEnding.h). */
+void clCSSceneEnding::Update() {
+    if(done) return;
+    if(!task) {
+        if(!IsCardValid()) {
+            switch(state) {
+            case 0: task=new clStaffrollTask(cup); break;
+            case 1:
+                if(cup%2 == 0) {
+                    if(PlayerData_AllCupsCleared3rd(&g_playerData,g_ccClass)==1) task=new clMessageTask(cup);
+                    else ++state;
+                } else ++state;
+                break;
+            default: done=1; break;
+            }
+        } else {
+            switch(state) {
+            case 0: task=new clAccoladeTask(cup); break;
+            case 1: task=new clStaffrollTask(cup); break;
+            case 2: task=new clMessageTask(cup); break;
+            default: done=1; break;
+            }
+        }
+    } else {
+        if(task->IsFinished()) {
+            GXDrawDone(); delete task; task=0; ++state;
+        } else task->Update();
+    }
 }
