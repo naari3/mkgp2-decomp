@@ -1896,9 +1896,6 @@
     "@297": "@etb_80014B70",
     "@298": "@eti_80027F68"
   },
-  "src/game/ItemModelSet_Destroy.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/KartInfoPanel.cpp": {
     "__ct__13KartInfoPanelFi": "KartInfoPanel_Construct",
     "__dt__9SpritePtrFv": "__dt__12SpriteHolderFv",
@@ -4538,10 +4535,6 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@91": "@etb_80017688",
     "@92": "@eti_8002906C"
-  },
-  "src/game/ItemModelSet_GetInstance.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clCpop.cpp": {
     "__ct__16DoublyLinkedListFv": "DoublyLinkedList_Init",
@@ -10545,5 +10538,9 @@
     "select_803BFA84": "global:lbl_803BFA84",
     "select_803BFA98": "global:lbl_803BFA98",
     "select_803BFAAC": "global:lbl_803BFAAC"
+  },
+  "src/game/ItemModelSet_Destroy.cpp": {
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__nw__FUl": "Alloc"
   }
 }

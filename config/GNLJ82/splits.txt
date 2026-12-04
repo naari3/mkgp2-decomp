@@ -4371,18 +4371,13 @@ game/ModelBank_Destroy.cpp:
 	.rodata     start:0x803BF440 end:0x803BFB30
 
 game/ItemModelSet_Destroy.cpp:
-	extab       start:0x80017738 end:0x80017740
-	extabindex  start:0x80029114 end:0x80029120
-	.text       start:0x801F9CA8 end:0x801F9DA4
+	extab       start:0x80017738 end:0x80017790
+	extabindex  start:0x80029114 end:0x8002912C
+	.text       start:0x801F9CA8 end:0x801F9F04
 	.rodata     start:0x803BFB30 end:0x803BFB90
 
 game/autodata/rodata_803BFB90.c:
 	.rodata     start:0x803BFB90 end:0x803BFC24
-
-game/ItemModelSet_GetInstance.cpp:
-	extab       start:0x80017740 end:0x80017790
-	extabindex  start:0x80029120 end:0x8002912C
-	.text       start:0x801F9DA4 end:0x801F9F04
 
 game/clMnCardT0.cpp:
 	extab       start:0x80017790 end:0x80017914
