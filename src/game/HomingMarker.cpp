@@ -1,289 +1,31 @@
 #include "game/types/Vec3f.h"
 #include "game/types/SlotDesc.h"
+#include "game/types/RefSub.h"
 #include "game/types/SharedRef.h"
-#include "game/types/EffectHandle.h"
 #include "game/types/Vec2f.h"
+#include "game/types/EffectHandle.h"
 
-/* ---- HomingMarkerUpdate.cpp ---- */
-/* Homing-target marker animation. Constants and colors are owned by adjacent TUs. */
-static inline float Interpolate(const float &from, const float &to, float t) {
-    return t * (to - from) + from;
-}
-
-static inline float Approach(float from, float to, float t) {
-    float delta = to - from;
-    return delta * t + from;
-}
-
-struct MarkerPart {
-    unsigned char visible;
-    float sx, sy, angle;
-    float color[4];
-    void ApproachSize(float size, float t) {
-        sx = Approach(sx, size, t);
-        sy = Approach(sy, size, t);
-    }
-    void SetScalar(const float &scale, float rotation, float red, float green, float blue, float alpha) {
-        visible = 1; sy = scale; sx = scale; angle = rotation;
-        color[0] = red; color[1] = green; color[2] = blue; color[3] = alpha;
-    }
-    void Set(float scale, float rotation, const float *rgb, float alpha) {
-        SetScalar(scale, rotation, rgb[0], rgb[1], rgb[2], alpha);
-    }
-    void SetRGBA(float scale, float rotation, const float *rgba) {
-        visible = 1; sy = scale; sx = scale; angle = rotation;
-        color[0] = rgba[0]; color[1] = rgba[1]; color[2] = rgba[2]; color[3] = rgba[3];
-    }
-    void Fade(float scale, float rotation, const float *rgb, float t) {
-        ApproachSize(scale, t);
-        angle = rotation;
-        color[0] = Interpolate(color[0], rgb[0], t);
-        color[1] = Interpolate(color[1], rgb[1], t);
-        color[2] = Interpolate(color[2], rgb[2], t);
-        color[3] += -color[3] * t;
-    }
-    void SetInterpolated(float scale, float rotation, const float *a, const float *b, float t, float alpha) {
-        float blue = Interpolate(a[2], b[2], t);
-        float green = Interpolate(a[1], b[1], t);
-        visible = 1;
-        sx = sy = scale;
-        angle = rotation;
-        color[0] = Interpolate(a[0], b[0], t);
-        color[1] = green;
-        color[2] = blue;
-        color[3] = alpha;
-    }
-    void Blend(float scale, float rotation, const float *rgb, float alpha, float t) {
-        ApproachSize(scale, t);
-        angle = rotation;
-        color[0] = Interpolate(color[0], rgb[0], t);
-        color[1] = Interpolate(color[1], rgb[1], t);
-        color[2] = Interpolate(color[2], rgb[2], t);
-        color[3] = Approach(color[3], alpha, t);
-    }
-};
-struct Marker {
-    int state;
-    float time;
-    unsigned char active;
-    float position[3];
-    MarkerPart part[5];
-};
 extern "C" {
-float ClampFloat(float, float, float);
-float WrapFloat(float, float, float);
+extern const char *g_homingMarkerTextures[2];
 }
-extern const float HomingMarkerUpdate_rodata_8036E924[4], HomingMarkerUpdate_rodata_8036E934[4], HomingMarkerUpdate_rodata_8036E944[4];
-extern const float lbl_806D8D90;
-#define C8D90 0.0f
-extern const float lbl_806D8D94;
-#define C8D94 1.0f
-extern const float lbl_806D8D98;
-extern const float lbl_806D8D9C;
-extern const float lbl_806D8DA0;
-extern const float lbl_806D8DA4;
-#define C8DA4 10.0f
-extern const float lbl_806D8DA8;
-#define C8DA8 32.0f
-extern const float lbl_806D8DAC;
-#define C8DAC 116.0f
-extern const float lbl_806D8DB0;
-#define C8DB0 -74.0f
-extern const float lbl_806D8DB4;
-#define C8DB4 5.0f
-extern const float lbl_806D8DB8;
-#define C8DB8 42.0f
-extern const float lbl_806D8DBC;
-#define C8DBC 22.0f
-extern const float lbl_806D8DC0;
-#define C8DC0 15.0f
-extern const float lbl_806D8DC4;
-#define C8DC4 30.0f
-extern const float lbl_806D8DC8;
-#define C8DC8 54.0f
-extern const float lbl_806D8DCC;
-#define C8DCC 2.0f
-extern const float lbl_806D8DD0;
-#define C8DD0 0.5f
-extern const float lbl_806D8DD4;
-#define C8DD4 78.0f
-extern const float lbl_806D8DD8;
-#define C8DD8 13.0f
-extern const float lbl_806D8DDC;
-#define C8DDC 17.0f
-extern const float lbl_806D8DE0;
-#define C8DE0 300.0f
-extern const float lbl_806D8DE4;
-#define C8DE4 -244.0f
-extern const float lbl_806D8DE8;
-#define C8DE8 0.785398185f
-extern const float lbl_806D8DEC;
-#define C8DEC 7.0f
-extern const float lbl_806D8DF0;
-#define C8DF0 20.0f
-extern const float lbl_806D8DF4;
-#define C8DF4 800.0f
-extern const float lbl_806D8DF8;
-#define C8DF8 86.0f
-extern const float lbl_806D8DFC;
-#define C8DFC 120.0f
-extern const float lbl_806D8E00;
-#define C8E00 150.0f
-extern const float lbl_806D8E04;
-#define C8E04 -30.0f
-extern const float lbl_806D8E08;
-#define C8E08 56.0f
-extern const float lbl_806D8E0C;
-#define C8E0C 60.0f
-extern const float lbl_806D8E10;
-#define C8E10 0.87266463f
-
-static inline float Clamp(float v) { return ClampFloat(v, C8D90, C8D94); }
-static inline void PulsePhase(float sample, float &out) {
-    if (sample >= C8DB4) out = C8D94 - (sample - C8DB4) / C8DB4;
-    else out = sample / C8DB4;
-}
-static inline float Pulse(float v) {
-    v = WrapFloat(v, C8D90, C8DA4);
-    PulsePhase(v, v);
-    return v;
-}
-extern "C" void HomingTargetRef_Update(Marker *self) {
-    if (self->state == -1) return;
-    switch (self->state) {
-    case 0: {
-        if (self->time < C8DA4) {
-            float t = Clamp(self->time / C8DA4);
-            self->part[0].Set(C8DA8 * t, C8D90, HomingMarkerUpdate_rodata_8036E924, t);
-            self->part[1].Set(C8DB0 * t + C8DAC, C8D90, HomingMarkerUpdate_rodata_8036E924, C8D94);
-            self->part[2].Set(C8DB0 * t + C8DAC, C8D90, HomingMarkerUpdate_rodata_8036E934, C8D94);
-        } else {
-            float t = Clamp((self->time - C8DA4) / C8DB4);
-            self->part[0].Set(C8DA8, C8D90, HomingMarkerUpdate_rodata_8036E924, C8D94 - t);
-            self->part[1].Set(C8DB8, C8D90, HomingMarkerUpdate_rodata_8036E924, C8D94);
-            self->part[2].Set(C8DBC * t + C8DB8, C8D90, HomingMarkerUpdate_rodata_8036E934, C8D94 - t);
-        }
-        self->part[3].visible = 0; self->part[4].visible = 0;
-        if (++self->time >= C8DC0) { self->time = C8D90; self->state = 1; }
-        break;
-    }
-    case 1: {
-        float t = Pulse(self->time);
-        self->part[0].Set(C8DA8, C8D90, HomingMarkerUpdate_rodata_8036E924, t);
-        self->part[1].Set(C8DB8, C8D90, HomingMarkerUpdate_rodata_8036E924, C8D94);
-        self->part[2].visible = 0; self->part[3].visible = 0; self->part[4].visible = 0;
-        if (++self->time >= C8DC4) { if (self->active) self->state = 2; self->time = C8D90; }
-        break;
-    }
-    case 2: {
-        if (self->time < C8DC0) {
-            float sample = WrapFloat(self->time, C8D90, C8DA4);
-            float t;
-            PulsePhase(sample, t);
-            self->part[0].Set(C8DA8, C8D90, HomingMarkerUpdate_rodata_8036E924, t);
-            self->part[1].Set(C8DB8, C8D90, HomingMarkerUpdate_rodata_8036E924, t);
-            self->part[2].visible = 0;
-        } else {
-            float t = Clamp((self->time - C8DC0) / C8DA4);
-            self->part[0].SetInterpolated(C8DC8 * t + C8DA8, C8D90, HomingMarkerUpdate_rodata_8036E924, HomingMarkerUpdate_rodata_8036E934, t, C8D94);
-            {
-                float alpha = Clamp(C8DCC * (t - C8DD0));
-                self->part[1].SetInterpolated(C8DD4 * t + C8DB8, C8D90, HomingMarkerUpdate_rodata_8036E924, HomingMarkerUpdate_rodata_8036E944, t, alpha);
-            }
-            self->part[2].visible = 0;
-        }
-        if (self->time >= C8DD8) {
-            float t = Clamp((self->time - C8DD8) / C8DDC);
-            self->part[3].SetRGBA(C8DE4 * t + C8DE0, C8DE8 * (C8D94 - t), HomingMarkerUpdate_rodata_8036E944);
-            self->part[3].color[3] = Clamp((self->time - C8DD8) / C8DEC);
-        }
-        if (self->time >= C8DCC) {
-            float t = C8D94 - Clamp((self->time - C8DCC) / C8DF0);
-            if (t > C8D90) self->part[4].Set(C8DF4 * t, C8DE8 * t, HomingMarkerUpdate_rodata_8036E944, t);
-            else self->part[4].visible = 0;
-        }
-        if (++self->time >= C8DC4) { self->state = 3; self->time = C8D90; }
-        break;
-    }
-    case 3: {
-        float t = WrapFloat(self->time, C8D90, C8DA4);
-        if (t < C8DB4) {
-            t = Clamp(t / C8DB4);
-            self->part[0].SetInterpolated(C8DF8, C8D90, HomingMarkerUpdate_rodata_8036E934, HomingMarkerUpdate_rodata_8036E944, t, C8D94);
-        } else {
-            t = Clamp((t - C8DB4) / C8DB4);
-            self->part[0].SetInterpolated(C8DF8, C8D90, HomingMarkerUpdate_rodata_8036E944, HomingMarkerUpdate_rodata_8036E934, t, C8D94);
-        }
-        self->part[1].Set(C8DFC, C8D90, HomingMarkerUpdate_rodata_8036E944, C8D94);
-        t = WrapFloat(self->time, C8D90, C8DC0);
-        self->part[2].SetRGBA(C8E04 * Clamp(t / C8DA4) + C8E00, C8D90, HomingMarkerUpdate_rodata_8036E934);
-        if (t < C8DEC) self->part[2].color[3] = C8D94;
-        else {
-            float phase = t - C8DEC;
-            phase *= C8DD0;
-            self->part[2].color[3] = C8D94 - Clamp(phase);
-        }
-        self->part[3].visible = 1;
-        self->part[3].sy = C8E08; self->part[3].sx = C8E08;
-        t = WrapFloat(self->time, C8D90, C8DC4) / C8DC4;
-        self->part[3].angle = C8DE8 * t;
-        self->part[3].color[0] = HomingMarkerUpdate_rodata_8036E944[0]; self->part[3].color[1] = HomingMarkerUpdate_rodata_8036E944[1];
-        self->part[3].color[2] = HomingMarkerUpdate_rodata_8036E944[2]; self->part[3].color[3] = HomingMarkerUpdate_rodata_8036E944[3];
-        t = WrapFloat(self->time, C8D90, C8DC4);
-        if (t < C8DC0) self->part[3].color[3] = C8D94 - Clamp(t / C8DC0);
-        else self->part[3].color[3] = Clamp((t - C8DC0) / C8DC0);
-        self->part[4].visible = 0;
-        if (++self->time >= C8E0C) self->time = C8D90;
-        break;
-    }
-    case 4: {
-        float t = Clamp(self->time / C8DA4);
-        self->part[0].Blend(C8DA8, C8D90, HomingMarkerUpdate_rodata_8036E924, C8D94, t);
-        self->part[1].Blend(C8DB8, C8D90, HomingMarkerUpdate_rodata_8036E924, C8D94, t);
-        self->part[3].ApproachSize(C8DE0, t);
-        self->part[3].angle += (C8E10 - self->part[3].angle) * t;
-        self->part[3].color[0] = HomingMarkerUpdate_rodata_8036E944[0]; self->part[3].color[1] = HomingMarkerUpdate_rodata_8036E944[1];
-        self->part[3].color[2] = HomingMarkerUpdate_rodata_8036E944[2]; self->part[3].color[3] = HomingMarkerUpdate_rodata_8036E944[3];
-        self->part[3].color[3] += -self->part[3].color[3] * t;
-        t = Clamp(self->time / C8DB4);
-        self->part[2].Fade(C8DFC, C8D90, HomingMarkerUpdate_rodata_8036E934, t);
-        self->part[4].visible = 0;
-        if (++self->time >= C8DA4) { self->state = 1; self->time = C8D90; }
-        break;
-    }
-    }
-}
-
-/* ---- HomingMarker.cpp ---- */
-/*
- * 0x801734B0..0x80173F5C: homing target markers. Small helpers (cached
- * position update, handle reset and arm), the destructor and constructor of
- * a handle that holds a reference on a shared effect resource (created by
- * its first user and freed with its last), its draw, and the lock-on marker
- * that tracks a kart on screen: update, target set, state queries, stop,
- * start, destructor and constructor.
- * Real C++ for the inlined deletes; mangled names are bridged in
- * tools/extab_user_renames.json.
- */
-
-
-struct PosCache {
-    char pad00[0x4];
-    Vec3f pos;
-    char pad10[0xC];
-    float dirty;
+/* The homing marker .rodata 0x8036E8B0..0x8036E978 (texture names, slot
+   table, colors, wobble offsets; the zero initializer of the screen position
+   follows from HomingTarget_Update). */
+extern const char lbl_8036E8B0[0x14] = "homing_target.tpl";
+extern const char lbl_8036E8C4[0x10] = "target_line.tpl";
+extern const SlotDesc Scene_80172844_rodata_8036E8D4[4] = {
+    {{1.0f, 1.0f, 78.0f, 78.0f}, 0},
+    {{80.0f, 1.0f, 113.0f, 113.0f}, 0},
+    {{194.0f, 1.0f, 52.0f, 52.0f}, 0},
+    {{0.0f, 0.0f, 128.0f, 128.0f}, 1},
 };
-
-struct HandleState {
-    int id;
-    float t;
-    unsigned char active;
-};
-
-struct Handle {
-    HandleState *state;
-    char pad04[0x18];
-    float rate;
+extern const float HomingMarkerUpdate_rodata_8036E924[4] = {0.0f, 1.0f, 1.0f, 1.0f};
+extern const float HomingMarkerUpdate_rodata_8036E934[4] = {1.0f, 1.0f, 1.0f, 1.0f};
+extern const float HomingMarkerUpdate_rodata_8036E944[4] = {1.0f, 0.0f, 0.0f, 1.0f};
+extern const Vec2f Scene_801734B0_rodata_8036E954[3] = {
+    {5.0f, 3.0f},
+    {3.0f, 5.0f},
+    {4.0f, 4.0f},
 };
 
 struct EffectObj {
@@ -295,7 +37,9 @@ struct EffectObj {
 struct EffectSlot {
     EffectSlot();
     ~EffectSlot();
-    char pad00[0x94];
+    char pad00[0x2C];
+    int mode;
+    char pad30[0x64];
 };
 
 
@@ -339,6 +83,364 @@ struct SharedEffect {
     }
 };
 
+
+/* ---- HomingTargetRef_Draw.cpp ---- */
+/*
+ * 0x801721B0..0x80172844: homing target marker draw: each active layer of
+ * the marker is pushed to its shared sprite slot (position, scale, rotation,
+ * color) and drawn.
+ */
+
+
+
+
+
+
+
+
+extern "C" {
+extern SharedEffect *g_homingSharedEffect;
+void GX_EndDraw(int);
+void GX_BeginDraw(void);
+float ClampFloat(float, float, float);
+void ScrollState_SetXY(EffectSlot *, float, float, float);
+void SpriteParams_SetScale(EffectSlot *, float, float);
+void Spinner_SetAngle(EffectSlot *, float);
+void SpriteParams_SetRGBA(EffectSlot *, int, int, int, int);
+void SpriteParams_SetPos(EffectSlot *, int, int);
+void G2DSprite_DrawAtZ(EffectObj *, EffectSlot *, float);
+}
+
+static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, EffectSlot *slot, float x, float y, int mode,
+                             int blend) {
+    if (sub->on) {
+        float rot = sub->rot;
+        int o = Scene_80172844_rodata_8036E8D4[k].obj;
+
+        if (fx->objs[o]) {
+            ScrollState_SetXY(slot, x, y, 1.0f);
+            SpriteParams_SetScale(slot, sub->sx / Scene_80172844_rodata_8036E8D4[k].params[2], sub->sy / Scene_80172844_rodata_8036E8D4[k].params[3]);
+            Spinner_SetAngle(slot, rot);
+            SpriteParams_SetRGBA(slot, (int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
+                        (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
+                        (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
+                        (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
+            slot->mode = mode;
+            SpriteParams_SetPos(slot, 4, blend);
+            G2DSprite_DrawAtZ(fx->objs[o], slot, -1.0f);
+        }
+    }
+}
+
+static inline void DrawLayer(SharedEffect *fx, RefSub *sub, int k, int si, float x, float y, int mode,
+                             int blend) {
+    if (sub->on) {
+        float rot = sub->rot;
+        int o = Scene_80172844_rodata_8036E8D4[k].obj;
+
+        if (fx->objs[o]) {
+            EffectSlot *slot = &fx->slots[si];
+
+            ScrollState_SetXY(slot, x, y, 1.0f);
+            SpriteParams_SetScale(slot, sub->sx / Scene_80172844_rodata_8036E8D4[k].params[2], sub->sy / Scene_80172844_rodata_8036E8D4[k].params[3]);
+            Spinner_SetAngle(slot, rot);
+            SpriteParams_SetRGBA(slot, (int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
+                        (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
+                        (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
+                        (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
+            fx->slots[si].mode = mode;
+            SpriteParams_SetPos(slot, 4, blend);
+            G2DSprite_DrawAtZ(fx->objs[o], slot, -1.0f);
+        }
+    }
+}
+
+extern "C" {
+
+void HomingTargetRef_Draw(SharedRef *self) {
+    SharedEffect *fx;
+    float x;
+    float y;
+
+    if (self->id == -1) {
+        return;
+    }
+    if (self->pos.z > 0.0f) {
+        return;
+    }
+    fx = g_homingSharedEffect;
+    if (fx == 0) {
+        return;
+    }
+    GX_EndDraw(0);
+    y = self->pos.y;
+    x = self->pos.x;
+    DrawLayerAt(fx, &self->subs[0], 0, &fx->slots[0], x, y, 2, 5);
+    DrawLayer(fx, &self->subs[1], 1, 1, x, y, 2, 5);
+    DrawLayer(fx, &self->subs[2], 1, 1, x, y, 0, 1);
+    DrawLayer(fx, &self->subs[3], 2, 2, x, y, 2, 1);
+    DrawLayer(fx, &self->subs[4], 3, 3, x, y, 0, 1);
+    GX_BeginDraw();
+}
+
+}
+
+/* ---- HomingTarget_Update.cpp ---- */
+/*
+ * 0x80172844..0x80172948: homing target handle update: projects the world
+ * anchor to the screen and eases the marker toward it. The TU owns the homing
+ * marker .rodata 0x8036E8B0..0x8036E978 (texture names, slot table, colors,
+ * wobble offsets and the zero initializer of the screen position).
+ */
+
+
+
+
+
+
+inline void SharedRef::SetPos(float x, float y, float z) {
+    pos.x = x;
+    pos.y = y;
+    pos.z = z;
+}
+
+
+extern "C" {
+void *GetCourseScene3D(void);
+void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float, float);
+void HomingTargetRef_Update(SharedRef *);
+
+void HomingTarget_Update(EffectHandle *self) {
+    void *scene;
+    Vec3f screen = {0.0f, 0.0f, 0.0f};
+    float depth;
+
+    scene = GetCourseScene3D();
+    if (scene) {
+        CObj_ProjectPoint(scene, &screen.x, &screen.y, &screen.z, &depth, self->anchor.x, self->anchor.y,
+                          self->anchor.z);
+    }
+    self->blend += 0.033333335f;
+    if (self->blend > 1.0f) {
+        self->blend = 1.0f;
+    }
+    self->cur.x += self->blend * (screen.x - self->cur.x);
+    self->cur.y += self->blend * (screen.y - self->cur.y);
+    self->cur.z += self->blend * (screen.z - self->cur.z);
+    self->ref->SetPos(self->cur.x, self->cur.y, self->cur.z);
+    HomingTargetRef_Update(self->ref);
+}
+
+}
+
+
+/* ---- HomingMarkerUpdate.cpp ---- */
+/* Homing-target marker animation. Constants and colors are owned by adjacent TUs. */
+static inline float Interpolate(const float &from, const float &to, float t) {
+    return t * (to - from) + from;
+}
+
+static inline float Approach(float from, float to, float t) {
+    float delta = to - from;
+    return delta * t + from;
+}
+
+inline void RefSub::ApproachSize(float size, float t) {
+    sx = Approach(sx, size, t);
+    sy = Approach(sy, size, t);
+}
+inline void RefSub::SetScalar(const float &scale, float rotation, float red, float green, float blue, float alpha) {
+    on = 1; sy = scale; sx = scale; rot = rotation;
+    color[0] = red; color[1] = green; color[2] = blue; color[3] = alpha;
+}
+inline void RefSub::Set(float scale, float rotation, const float *rgb, float alpha) {
+    SetScalar(scale, rotation, rgb[0], rgb[1], rgb[2], alpha);
+}
+inline void RefSub::SetRGBA(float scale, float rotation, const float *rgba) {
+    on = 1; sy = scale; sx = scale; rot = rotation;
+    color[0] = rgba[0]; color[1] = rgba[1]; color[2] = rgba[2]; color[3] = rgba[3];
+}
+inline void RefSub::Fade(float scale, float rotation, const float *rgb, float t) {
+    ApproachSize(scale, t);
+    rot = rotation;
+    color[0] = Interpolate(color[0], rgb[0], t);
+    color[1] = Interpolate(color[1], rgb[1], t);
+    color[2] = Interpolate(color[2], rgb[2], t);
+    color[3] += -color[3] * t;
+}
+inline void RefSub::SetInterpolated(float scale, float rotation, const float *a, const float *b, float t, float alpha) {
+    float blue = Interpolate(a[2], b[2], t);
+    float green = Interpolate(a[1], b[1], t);
+    on = 1;
+    sx = sy = scale;
+    rot = rotation;
+    color[0] = Interpolate(a[0], b[0], t);
+    color[1] = green;
+    color[2] = blue;
+    color[3] = alpha;
+}
+inline void RefSub::Blend(float scale, float rotation, const float *rgb, float alpha, float t) {
+    ApproachSize(scale, t);
+    rot = rotation;
+    color[0] = Interpolate(color[0], rgb[0], t);
+    color[1] = Interpolate(color[1], rgb[1], t);
+    color[2] = Interpolate(color[2], rgb[2], t);
+    color[3] = Approach(color[3], alpha, t);
+}
+extern "C" {
+float ClampFloat(float, float, float);
+float WrapFloat(float, float, float);
+}
+extern const float HomingMarkerUpdate_rodata_8036E924[4], HomingMarkerUpdate_rodata_8036E934[4], HomingMarkerUpdate_rodata_8036E944[4];
+
+static inline float Clamp(float v) { return ClampFloat(v, 0.0f, 1.0f); }
+static inline void PulsePhase(float sample, float &out) {
+    if (sample >= 5.0f) out = 1.0f - (sample - 5.0f) / 5.0f;
+    else out = sample / 5.0f;
+}
+static inline float Pulse(float v) {
+    v = WrapFloat(v, 0.0f, 10.0f);
+    PulsePhase(v, v);
+    return v;
+}
+extern "C" void HomingTargetRef_Update(SharedRef *self) {
+    if (self->id == -1) return;
+    switch (self->id) {
+    case 0: {
+        if (self->t < 10.0f) {
+            float t = Clamp(self->t / 10.0f);
+            self->subs[0].Set(32.0f * t, 0.0f, HomingMarkerUpdate_rodata_8036E924, t);
+            self->subs[1].Set(-74.0f * t + 116.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, 1.0f);
+            self->subs[2].Set(-74.0f * t + 116.0f, 0.0f, HomingMarkerUpdate_rodata_8036E934, 1.0f);
+        } else {
+            float t = Clamp((self->t - 10.0f) / 5.0f);
+            self->subs[0].Set(32.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, 1.0f - t);
+            self->subs[1].Set(42.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, 1.0f);
+            self->subs[2].Set(22.0f * t + 42.0f, 0.0f, HomingMarkerUpdate_rodata_8036E934, 1.0f - t);
+        }
+        self->subs[3].on = 0; self->subs[4].on = 0;
+        if (++self->t >= 15.0f) { self->t = 0.0f; self->id = 1; }
+        break;
+    }
+    case 1: {
+        float t = Pulse(self->t);
+        self->subs[0].Set(32.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, t);
+        self->subs[1].Set(42.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, 1.0f);
+        self->subs[2].on = 0; self->subs[3].on = 0; self->subs[4].on = 0;
+        if (++self->t >= 30.0f) { if (self->active) self->id = 2; self->t = 0.0f; }
+        break;
+    }
+    case 2: {
+        if (self->t < 15.0f) {
+            float sample = WrapFloat(self->t, 0.0f, 10.0f);
+            float t;
+            PulsePhase(sample, t);
+            self->subs[0].Set(32.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, t);
+            self->subs[1].Set(42.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, t);
+            self->subs[2].on = 0;
+        } else {
+            float t = Clamp((self->t - 15.0f) / 10.0f);
+            self->subs[0].SetInterpolated(54.0f * t + 32.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, HomingMarkerUpdate_rodata_8036E934, t, 1.0f);
+            {
+                float alpha = Clamp(2.0f * (t - 0.5f));
+                self->subs[1].SetInterpolated(78.0f * t + 42.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, HomingMarkerUpdate_rodata_8036E944, t, alpha);
+            }
+            self->subs[2].on = 0;
+        }
+        if (self->t >= 13.0f) {
+            float t = Clamp((self->t - 13.0f) / 17.0f);
+            self->subs[3].SetRGBA(-244.0f * t + 300.0f, 0.785398185f * (1.0f - t), HomingMarkerUpdate_rodata_8036E944);
+            self->subs[3].color[3] = Clamp((self->t - 13.0f) / 7.0f);
+        }
+        if (self->t >= 2.0f) {
+            float t = 1.0f - Clamp((self->t - 2.0f) / 20.0f);
+            if (t > 0.0f) self->subs[4].Set(800.0f * t, 0.785398185f * t, HomingMarkerUpdate_rodata_8036E944, t);
+            else self->subs[4].on = 0;
+        }
+        if (++self->t >= 30.0f) { self->id = 3; self->t = 0.0f; }
+        break;
+    }
+    case 3: {
+        float t = WrapFloat(self->t, 0.0f, 10.0f);
+        if (t < 5.0f) {
+            t = Clamp(t / 5.0f);
+            self->subs[0].SetInterpolated(86.0f, 0.0f, HomingMarkerUpdate_rodata_8036E934, HomingMarkerUpdate_rodata_8036E944, t, 1.0f);
+        } else {
+            t = Clamp((t - 5.0f) / 5.0f);
+            self->subs[0].SetInterpolated(86.0f, 0.0f, HomingMarkerUpdate_rodata_8036E944, HomingMarkerUpdate_rodata_8036E934, t, 1.0f);
+        }
+        self->subs[1].Set(120.0f, 0.0f, HomingMarkerUpdate_rodata_8036E944, 1.0f);
+        t = WrapFloat(self->t, 0.0f, 15.0f);
+        self->subs[2].SetRGBA(-30.0f * Clamp(t / 10.0f) + 150.0f, 0.0f, HomingMarkerUpdate_rodata_8036E934);
+        if (t < 7.0f) self->subs[2].color[3] = 1.0f;
+        else {
+            float phase = t - 7.0f;
+            phase *= 0.5f;
+            self->subs[2].color[3] = 1.0f - Clamp(phase);
+        }
+        self->subs[3].on = 1;
+        self->subs[3].sy = 56.0f; self->subs[3].sx = 56.0f;
+        t = WrapFloat(self->t, 0.0f, 30.0f) / 30.0f;
+        self->subs[3].rot = 0.785398185f * t;
+        self->subs[3].color[0] = HomingMarkerUpdate_rodata_8036E944[0]; self->subs[3].color[1] = HomingMarkerUpdate_rodata_8036E944[1];
+        self->subs[3].color[2] = HomingMarkerUpdate_rodata_8036E944[2]; self->subs[3].color[3] = HomingMarkerUpdate_rodata_8036E944[3];
+        t = WrapFloat(self->t, 0.0f, 30.0f);
+        if (t < 15.0f) self->subs[3].color[3] = 1.0f - Clamp(t / 15.0f);
+        else self->subs[3].color[3] = Clamp((t - 15.0f) / 15.0f);
+        self->subs[4].on = 0;
+        if (++self->t >= 60.0f) self->t = 0.0f;
+        break;
+    }
+    case 4: {
+        float t = Clamp(self->t / 10.0f);
+        self->subs[0].Blend(32.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, 1.0f, t);
+        self->subs[1].Blend(42.0f, 0.0f, HomingMarkerUpdate_rodata_8036E924, 1.0f, t);
+        self->subs[3].ApproachSize(300.0f, t);
+        self->subs[3].rot += (0.87266463f - self->subs[3].rot) * t;
+        self->subs[3].color[0] = HomingMarkerUpdate_rodata_8036E944[0]; self->subs[3].color[1] = HomingMarkerUpdate_rodata_8036E944[1];
+        self->subs[3].color[2] = HomingMarkerUpdate_rodata_8036E944[2]; self->subs[3].color[3] = HomingMarkerUpdate_rodata_8036E944[3];
+        self->subs[3].color[3] += -self->subs[3].color[3] * t;
+        t = Clamp(self->t / 5.0f);
+        self->subs[2].Fade(120.0f, 0.0f, HomingMarkerUpdate_rodata_8036E934, t);
+        self->subs[4].on = 0;
+        if (++self->t >= 10.0f) { self->id = 1; self->t = 0.0f; }
+        break;
+    }
+    }
+}
+
+/* ---- HomingMarker.cpp ---- */
+/*
+ * 0x801734B0..0x80173F5C: homing target markers. Small helpers (cached
+ * position update, handle reset and arm), the destructor and constructor of
+ * a handle that holds a reference on a shared effect resource (created by
+ * its first user and freed with its last), its draw, and the lock-on marker
+ * that tracks a kart on screen: update, target set, state queries, stop,
+ * start, destructor and constructor.
+ * Real C++ for the inlined deletes; mangled names are bridged in
+ * tools/extab_user_renames.json.
+ */
+
+
+struct PosCache {
+    char pad00[0x4];
+    Vec3f pos;
+    char pad10[0xC];
+    float dirty;
+};
+
+struct HandleState {
+    int id;
+    float t;
+    unsigned char active;
+};
+
+struct Handle {
+    HandleState *state;
+    char pad04[0x18];
+    float rate;
+};
+
 extern "C" {
 extern SharedEffect *g_homingSharedEffect;
 extern int g_homingSharedEffectRefs;
@@ -355,11 +457,6 @@ inline void SharedRef::SetActive(unsigned char on) {
     }
 }
 
-inline void SharedRef::SetPos(float x, float y, float z) {
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
-}
 
 inline void SharedRef::Arm() {
     if (id == -1) {
@@ -553,7 +650,7 @@ void HomingMarker_Update(HomingMarker *self) {
         break;
     }
     self->ref->SetPos(self->cur.x, self->cur.y, self->cur.z);
-    HomingTargetRef_Update((Marker *)self->ref);
+    HomingTargetRef_Update(self->ref);
     if (self->driver->sound) {
         if (state == 3) {
             if (!SoundMgr_IsActive(0x6B)) {

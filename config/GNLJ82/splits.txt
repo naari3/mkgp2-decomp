@@ -3340,7 +3340,7 @@ game/mapeffect/clDKOstrich.cpp:
 	.sdata2     start:0x806D8A40 end:0x806D8A70
 
 game/autodata/sdata2_806D8A70.c:
-	.sdata2     start:0x806D8A70 end:0x806D9488
+	.sdata2     start:0x806D8A70 end:0x806D8D90
 
 game/mapeffect/Cave16ACtor.cpp:
 	extab       start:0x800102D0 end:0x80010364
@@ -3466,16 +3466,15 @@ game/HomingTarget_Draw.c:
 	extabindex  start:0x80026498 end:0x800264A4
 	.text       start:0x8017218C end:0x801721B0
 
-game/HomingTarget_Update.cpp:
-	extab       start:0x80010954 end:0x80010964
-	extabindex  start:0x800264A4 end:0x800264BC
-	.text       start:0x801721B0 end:0x80172948
-	.rodata     start:0x8036E8B0 end:0x8036E978
-
 game/HomingMarker.cpp:
-	extab       start:0x80010964 end:0x80010A4C
-	extabindex  start:0x800264BC end:0x8002651C
-	.text       start:0x80172948 end:0x80173F5C
+	extab       start:0x80010954 end:0x80010A4C
+	extabindex  start:0x800264A4 end:0x8002651C
+	.text       start:0x801721B0 end:0x80173F5C
+	.rodata     start:0x8036E8B0 end:0x8036E978
+	.sdata2     start:0x806D8D90 end:0x806D8E28
+
+game/autodata/sdata2_806D8E28.c:
+	.sdata2     start:0x806D8E28 end:0x806D9488
 
 game/FloatClampWrap.cpp:
 	.text       start:0x80173F5C end:0x80173FA4
@@ -3862,91 +3861,10 @@ game/autodata/rodata_8037DDC8.c:
 game/kartmove/KartMovement_SetReverse.c:
 	.text       start:0x801999D0 end:0x801999E0
 
-game/kartmove/KartMovement_CalcMaxSpeed.c:
-	.text       start:0x801999E0 end:0x80199A84
-
-game/kartmove/KartMovement_CalcCurrentSpeed.c:
-	extab       start:0x80012600 end:0x80012608
-	extabindex  start:0x800273D4 end:0x800273E0
-	.text       start:0x80199A84 end:0x80199B10
-
-game/kartmove/KartMovement_CalcSpeedWithCoinBonus.c:
-	extab       start:0x80012608 end:0x80012610
-	extabindex  start:0x800273E0 end:0x800273EC
-	.text       start:0x80199B10 end:0x80199BBC
-
-game/kartmove/KartMovement_RotateByYaw.cpp:
-	extab       start:0x80012610 end:0x80012618
-	extabindex  start:0x800273EC end:0x800273F8
-	.text       start:0x80199BBC end:0x8019A4A0
-
-game/KartMovement_SetPosition.c:
-	.text       start:0x8019A4A0 end:0x8019A4E0
-
-game/kartmove/KartMovement_SetMatrix.cpp:
-	extab       start:0x80012618 end:0x80012630
-	extabindex  start:0x800273F8 end:0x80027404
-	.text       start:0x8019A4E0 end:0x8019A6A4
-
-game/kartmove/KartMovement_SetRotation.cpp:
-	extab       start:0x80012630 end:0x80012648
-	extabindex  start:0x80027404 end:0x80027410
-	.text       start:0x8019A6A4 end:0x8019A850
-
-game/kartmove/KartMovement_GetWheelDrop.c:
-	.text       start:0x8019A850 end:0x8019A87C
-
-game/kartmove/KartMovement_SetTravelProgress.c:
-	.text       start:0x8019A87C end:0x8019A8A4
-
-game/kartmove/KartMovement_TryJump.c:
-	.text       start:0x8019A8A4 end:0x8019A9BC
-
-game/kartmove/KartMovement_PitchUpAndLift.cpp:
-	extab       start:0x80012648 end:0x80012660
-	extabindex  start:0x80027410 end:0x8002741C
-	.text       start:0x8019A9BC end:0x8019ADF4
-
-game/kartmove/KartMovement_AddHorizontalImpulse.c:
-	extab       start:0x80012660 end:0x80012668
-	extabindex  start:0x8002741C end:0x80027428
-	.text       start:0x8019ADF4 end:0x8019B080
-
-game/kartmove/KartMovement_CollisionUpdate.cpp:
-	extab       start:0x80012668 end:0x800126B0
-	extabindex  start:0x80027428 end:0x80027434
-	.text       start:0x8019B080 end:0x8019BF80
-
-game/kartmove/KartMovement_OrientFromCorners.cpp:
-	extab       start:0x800126B0 end:0x800126F8
-	extabindex  start:0x80027434 end:0x80027440
-	.text       start:0x8019BF80 end:0x8019C078
-
-game/kartmove/KartMovement_UpdateSuspension.c:
-	.text       start:0x8019C078 end:0x8019C15C
-
-game/kartmove/KartMovement_UpdateGroundContact.cpp:
-	extab       start:0x800126F8 end:0x80012710
-	extabindex  start:0x80027440 end:0x8002744C
-	.text       start:0x8019C15C end:0x8019C6B4
-
-game/kartmove/KartMovement_ApplyYaw.cpp:
-	extab       start:0x80012710 end:0x80012740
-	extabindex  start:0x8002744C end:0x80027458
-	.text       start:0x8019C6B4 end:0x8019CC2C
-
-game/kartmove/KartMovement_SyncPrevMatrices.c:
-	.text       start:0x8019CC2C end:0x8019CD30
-
-game/kartmove/KartMovement_PhysicsStep.cpp:
-	extab       start:0x80012740 end:0x80012828
-	extabindex  start:0x80027458 end:0x80027464
-	.text       start:0x8019CD30 end:0x8019E1A8
-
-game/kartmove/carobject.cpp:
-	extab       start:0x80012828 end:0x80012980
-	extabindex  start:0x80027464 end:0x800274E8
-	.text       start:0x8019E1A8 end:0x8019F5BC
+game/kartmove/KartMovement.cpp:
+	extab       start:0x80012600 end:0x80012980
+	extabindex  start:0x800273D4 end:0x800274E8
+	.text       start:0x801999E0 end:0x8019F5BC
 
 game/sprite/Sprite.c:
 	extab       start:0x80012980 end:0x80012A50
@@ -4276,52 +4194,14 @@ game/FlowPanel_SetText.c:
 	extabindex  start:0x8002819C end:0x800281A8
 	.text       start:0x801D8DF8 end:0x801D8E28
 
-game/FlowPanel_SetPos.cpp:
-	extab       start:0x800154D8 end:0x800154E0
-	extabindex  start:0x800281A8 end:0x800281B4
-	.text       start:0x801D8E28 end:0x801D9180
-
-game/FlowPanel_SetLayer.c:
-	.text       start:0x801D9180 end:0x801D919C
-
-game/FlowPanel_Close.cpp:
-	extab       start:0x800154E0 end:0x800154F8
-	extabindex  start:0x800281B4 end:0x800281C0
-	.text       start:0x801D919C end:0x801D92D0
-
-game/FlowPanel_Open.cpp:
-	extab       start:0x800154F8 end:0x80015520
-	extabindex  start:0x800281C0 end:0x800281CC
-	.text       start:0x801D92D0 end:0x801D9890
-
-game/clFlowKart_SetupTextLayout.cpp:
-	extab       start:0x80015520 end:0x80015528
-	extabindex  start:0x800281CC end:0x800281D8
-	.text       start:0x801D9890 end:0x801D9A2C
+game/FlowPanel.c:
+	extab       start:0x800154D8 end:0x80015588
+	extabindex  start:0x800281A8 end:0x80028208
+	.text       start:0x801D8E28 end:0x801DA1C4
 	.rodata     start:0x8039F1C8 end:0x8039FC60
 
 game/autodata/rodata_8039FC60.c:
 	.rodata     start:0x8039FC60 end:0x8039FCB0
-
-game/FlowPanel_Draw.cpp:
-	extab       start:0x80015528 end:0x80015540
-	extabindex  start:0x800281D8 end:0x800281E4
-	.text       start:0x801D9A2C end:0x801D9B70
-
-game/FlowPanelUpdate.cpp:
-	extab       start:0x80015540 end:0x80015558
-	extabindex  start:0x800281E4 end:0x800281F0
-	.text       start:0x801D9B70 end:0x801D9F88
-
-game/FlowPanel_Destroy.c:
-	extab       start:0x80015558 end:0x80015560
-	extabindex  start:0x800281F0 end:0x800281FC
-	.text       start:0x801D9F88 end:0x801DA06C
-
-game/FlowPanelCtor.cpp:
-	extab       start:0x80015560 end:0x80015588
-	extabindex  start:0x800281FC end:0x80028208
-	.text       start:0x801DA06C end:0x801DA1C4
 
 game/clFlowFigure.cpp:
 	extab       start:0x80015588 end:0x8001566C

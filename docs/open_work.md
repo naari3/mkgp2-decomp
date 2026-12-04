@@ -291,6 +291,16 @@ rename sections). What it showed:
   0, 640, 480, 1, 2048, ... while the target is 640, 480, 2048, 1024, 0, 1,
   512, ...; int arguments for the viewport did not change it. Left as four
   units.
+- 0x80181790 DebugDrawMObj + MObjBuffer + DListUtil (-inline deferred): joined
+  (attempt in /mnt/project-files/decomp/attempts/
+  DListUtil_DebugDrawMObj_MObjBuffer_merge_attempt.c) every function matches
+  except one recursion: under deferred inlining `#pragma inline_depth` is
+  read once at the end of the unit, not per function. JObjTree_SetMObjBuffers
+  needs depth 3 (its target expands 3 tree levels) while
+  JObjTree_SetAdjustColorAlpha needs 5 or more (5 levels; 0x2D4 bytes). The
+  two have the same shape, so one depth cannot give both. Inline wrappers on
+  the recursive call (one: 0x2F0, two: 0x270, target 0x25C) did not get
+  there. Left as three units.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
