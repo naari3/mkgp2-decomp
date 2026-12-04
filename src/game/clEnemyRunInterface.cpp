@@ -1585,7 +1585,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     ItemEffectBusView *otherEffects = (ItemEffectBusView *)((KartDriver *)self->collidedKart)->itemBus;
     if ((otherEffects->flags & 0x80ULL) != 0 || (flags & 0x80ULL) != 0) return 0;
     PhysicsCollisionVec movement;
-    fn_80057960(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
+    TornadoEffect_SpawnHitEffect(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!self->wallHit) {
         direction.x *= lbl_806DA47C;
         direction.y *= lbl_806DA47C;
