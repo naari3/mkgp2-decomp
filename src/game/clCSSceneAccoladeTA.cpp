@@ -69,26 +69,21 @@ static inline int TA_kart() { return g_kartVariant; }
 static inline int TA_chara() { return g_characterId; }
 
 /* fakematch: this function is never called and the linker strips it; it only
- * puts the last literals of the unit's string pool in place (generated last,
- * since the definitions are in reverse order).
- * natural: the original instantiated the nsMenuUtil node classes (FadeObj and
- * FadeText here) and MSL vector<FadeObj *> with its exceptions in this unit;
- * their weak tables and functions were dropped by the linker, their names and
- * texts stayed in the pool. */
+ * puts the start of the unit's string pool tail in place (generated last,
+ * since the definitions are in reverse order). The rest of the tail (the
+ * vector and exception texts) now comes from the real std::vector of
+ * CoinContinue.
+ * natural: the original instantiated the nsMenuUtil row classes with inline
+ * members (clSpriteNode, clStringNode = FadeText) here, and name_entry.hpp's
+ * inline NameEntry constructor (KeyboardGroups(5), whose vector init throws
+ * "vector length error"; see game/clFlowCard.cpp); their weak copies were
+ * dropped by the linker and only the pooled names and texts stayed. Needs
+ * name_entry.hpp shared with clFlowCard and inline row classes. */
 void AccoladeTA_PoolTail() {
     DebugPrintf("nsMenuUtil::clSpriteNode");
     DebugPrintf("nsMenuUtil::clMenuNode");
     DebugPrintf("nsMenuUtil::clStringNode");
-    DebugPrintf("vector length error");
-    DebugPrintf("!std::exception!!std::logic_error!!std::length_error!!");
-    DebugPrintf("vector::insert length error");
-    DebugPrintf("vector::at index out of range");
-    DebugPrintf("!std::exception!!std::logic_error!!std::out_of_range!!");
-    DebugPrintf("std::out_of_range");
-    DebugPrintf("std::exception");
-    DebugPrintf("std::logic_error");
-    DebugPrintf("std::length_error");
-    DebugPrintf("exception");
+    std::vector<FadeObj *> sized(5);
 }
 
 CoinContinue::CoinContinue()
@@ -108,13 +103,13 @@ CoinContinue::CoinContinue()
     ((FadeText *)o)->layer = 5;
     ((FadeText *)o)->scale = lbl_806DB11C;
     ((FadeText *)o)->SetSpacing(lbl_806DB120);
-    PtrVec_InsertFill(&objs, objs.end(), 1, &o);
+    objs.push_back(o);
     o = new FadeText((const char *)TaPassword_GetText(), lbl_806DB124);
     o->tracks[0].Set(lbl_806DB074, lbl_806DB07C, lbl_806DB0F4);
     ((FadeText *)o)->layer = 5;
     ((FadeText *)o)->scale = lbl_806DB11C;
     ((FadeText *)o)->SetSpacing(lbl_806DB120);
-    PtrVec_InsertFill(&objs, objs.end(), 1, &o);
+    objs.push_back(o);
     TextSprite tmp;
     tmp.font = 1;
     TexMgr_SetTexture(&tmp, (const char *)GetTextureByIdAndLang(0x75, -1));
@@ -160,9 +155,9 @@ void CoinContinue::Update() {
     case 2:
         if (detail.p->state == 6) {
             ItemDisplay_Hide(ItemDisplay_GetOrCreate());
-            FadeObj *o = *(FadeObj **)PtrVec_At(&objs, 0);
+            FadeObj *o = objs.at(0);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
-            o = *(FadeObj **)PtrVec_At(&objs, 1);
+            o = objs.at(1);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
             state = 3;
         }
@@ -175,12 +170,12 @@ void CoinContinue::Update() {
         ChoicePanel_Update(detail.p, 0, 0);
     }
     SpritePairOwner_Tick(prompt.p);
-    for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
+    for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
         (*it)->Tick();
     }
 }
 void CoinContinue::Draw() {
-    for (FadeObj **it = objs.begin(); it != objs.end(); it++) {
+    for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
         (*it)->Render();
     }
     SpritePairOwner_Draw(prompt.p);
@@ -188,8 +183,10 @@ void CoinContinue::Draw() {
 }
 CoinContinue::~CoinContinue() {
     SetInput(0);
-    PtrVec<FadeObj *> &list = objs;
-    list.DeleteAll();
+    std::vector<FadeObj *> &list = objs;
+    for (std::vector<FadeObj *>::iterator it = list.begin(); it != list.end(); it++) {
+        delete *it;
+    }
 }
 extern "C" clCSSceneAccoladeTA *clCSSceneAccoladeTA_Create(void) {
     return new clCSSceneAccoladeTA;

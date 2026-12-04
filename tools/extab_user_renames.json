@@ -3281,6 +3281,14 @@
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy"
   },
   "src/game/clCSSceneAccoladeTA.cpp": {
+    "__dt__Q23std82vector<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv": "__dt__38PtrVector<PQ210nsMenuUtil10clMenuNode>Fv",
+    "__nwa__FUl": "AllocArray",
+    "__dla__FPv": "MemoryManager_Free",
+    "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
+    "insert__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FPUlUlRCUl": "PtrVec_InsertFill",
+    "__ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc": "SharedPtr_Init",
+    "__dt__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>Fv": "dtor_80038E30",
+    "__dt__Q23std12length_errorFv": "ClStrPcb_Dtor",
     "DrawResultSprite__Fifffii": "Draw2D_SpriteAlpha",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nw__FUl": "Alloc",
