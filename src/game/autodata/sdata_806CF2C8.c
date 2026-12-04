@@ -195,5 +195,5 @@ extern char lbl_806D74C0[];
 /* decl: char* */
 char *g_challengeMapWCFile = (char *)&lbl_80328E28;
 /* decl: char* */
-char *clCGameDemoWC_Ctor_data_806CF2CC = (char *)&lbl_80328E40;
+char *g_challengeDemoWCPlayerJoint = (char *)&lbl_80328E40;
 

@@ -219,7 +219,7 @@ extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-extern unsigned char lbl_806CF3E0[4];
+extern unsigned char g_kannsyakuDamaSpriteAnims[4];
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -241,7 +241,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     switch (self->state) {
     case 0:
         self->kind = 0x69;
-        SpriteSlot_InitNonLoop(&self->sprite, lbl_806CF3E0[self->variant]);
+        SpriteSlot_InitNonLoop(&self->sprite, g_kannsyakuDamaSpriteAnims[self->variant]);
         sub->active = 1;
         self->hitPriority = 2;
         self->hitState = 0;

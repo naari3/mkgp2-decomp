@@ -4,7 +4,7 @@
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
-extern const char *g_challengeMapWCFile, *clCGameDemoWC_Ctor_data_806CF2CC;
+extern const char *g_challengeMapWCFile, *g_challengeDemoWCPlayerJoint;
 void KartItem_CancelAndQueueDefault(DemoDriver *);
 void SetAnimWallHitA(DemoDriver *);
 void SetAnimWallHitB(DemoDriver *);
@@ -39,7 +39,7 @@ clCGameDemoWC::clCGameDemoWC()
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, clCGameDemoWC_Ctor_data_806CF2CC);
+    joint = ResolveJointByName(normal, g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
     g_raceCamera = 0;

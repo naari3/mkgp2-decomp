@@ -9,7 +9,7 @@ extern "C" {
 extern const char lbl_80356070[21] = "MH_challenge_map.dat";
 extern const char lbl_80356088[35] = "MH_challenge_demo_player_set_joint";
 extern const char *g_challengeMapMHFile;
-extern const char *ChallengeDemoObj_data_806CF4E4;
+extern const char *g_challengeDemoMHPlayerJoint;
 }
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
@@ -54,7 +54,7 @@ clCGameDemoMR::clCGameDemoMR() {
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, ChallengeDemoObj_data_806CF4E4);
+    joint = ResolveJointByName(normal, g_challengeDemoMHPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("MH_challenge_obj.dat", 0);
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
