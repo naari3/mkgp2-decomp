@@ -154,14 +154,14 @@ void clCrsDisp::SetPath(PathManager *pm) {
     int i;
     for (i = 0; i < 8; i++) {
         e = PathManager_GetEntrySubStruct(pm, i);
-        if (e == 0 || e->id == -1) {
+        if (e == 0 || e->node == -1) {
             continue;
         }
-        int c = e->kart->character;
+        int c = e->kart->chara;
         if (c <= -1 || c >= 13) {
             continue;
         }
-        if (IsDisplayPlayer(e->kart->playerId)) {
+        if (IsDisplayPlayer(e->kart->slot)) {
             self = e->kart;
         }
         order[n] = i;
@@ -236,7 +236,7 @@ void clCrsDisp::UpdateMarkers() {
     int i;
     int slot;
     me = GetDisplayBufferIndex();
-    marker.localTeam = self->team;
+    marker.localTeam = self->a24C;
     if (g_cupId == 7) {
         marker.cup7 = 1;
     } else {
@@ -248,7 +248,7 @@ void clCrsDisp::UpdateMarkers() {
         }
         e = PathManager_GetEntrySubStruct(path, i);
         slot = i + 3;
-        marker.playerId = e->kart->playerId;
+        marker.playerId = e->kart->slot;
         if (marker.playerId >= 0 && marker.playerId <= 3) {
             if (marker.playerId == me) {
                 slot = 2;
@@ -261,7 +261,7 @@ void clCrsDisp::UpdateMarkers() {
                 SpriteLayer_SetResource(sprites[slot], marker.playerId + 0xBCD);
                 others[i] = 1;
             }
-        } else if (marker.playerId == 4 && e->kart->hidden == 1) {
+        } else if (marker.playerId == 4 && e->kart->goalReached == 1) {
             SpriteHandle_SetActiveFlag(sprites[slot], 0);
             continue;
         } else {
@@ -274,7 +274,7 @@ void clCrsDisp::UpdateMarkers() {
         pz = m[11];
         WorldToMap(this, &px, &pz);
         SpriteHandle_SetPos(sprites[slot], px, pz);
-        SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->team);
+        SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->a24C);
         if (marker.playerId == me) {
             SpriteHandle_SetCornerAlpha(sprites[1], blink.p->Value());
             SpriteHandle_SetPos(sprites[1], px, pz);
@@ -354,7 +354,7 @@ void clCrsDisp::Update() {
         int longRound = g_longRoundFlag;
         if (cup == 4) {
             if (longRound == 1) {
-                if (self->team == 0) {
+                if (self->a24C == 0) {
                     variant = 1;
                     resId = 0xC12;
                 } else {
@@ -363,7 +363,7 @@ void clCrsDisp::Update() {
                 }
             }
         } else if (cup == 6) {
-            if (self->team == 0) {
+            if (self->a24C == 0) {
                 variant = 0;
                 resId = 0xC16;
             } else if (longRound == 0) {

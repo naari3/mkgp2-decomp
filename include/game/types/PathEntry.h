@@ -4,6 +4,7 @@
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared.
  * Names as in PathManager_UpdateAllPrivate.h (UpdateEntry). */
+struct KartDriver;
 typedef struct PathEntry PathEntry;
 struct PathEntry {
     /* 0x000 */ unsigned char pad_000[0x4];
@@ -33,7 +34,7 @@ struct PathEntry {
     /* 0x07C */ int pathVariant;
     /* 0x080 */ float previous[3];
     /* 0x08C */ void *item;
-    /* 0x090 */ void *kart;
+    /* 0x090 */ struct KartDriver *kart;
     /* 0x094 */ int field94;
 };
 
