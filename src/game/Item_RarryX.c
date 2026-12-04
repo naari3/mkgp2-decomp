@@ -70,7 +70,10 @@ static inline void Item80107040_Smoke(ItemObject *self)
     }
 }
 
-void fn_80107040(ItemObject *self)
+/* Class 98 (no row tick): the smoke Item_Tick_RarryX drops three times, 30
+ * frames apart, between the kart's joints 10 and 11; it stays 900 frames as a
+ * hit area (compare RalySmokeVariant_Tick, the driver's Rally-X smoke). */
+void Item_Tick_RarryXSmoke(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int hit;
@@ -307,7 +310,7 @@ void Item_Tick_RarryX(ItemObject *self)
                 self->subStep++;
             case 1:
                 if (w->timers[0] == 0) {
-                    o = ItemObject_AllocFromPool((void (*)())fn_80107040);
+                    o = ItemObject_AllocFromPool((void (*)())Item_Tick_RarryXSmoke);
                     if (o) {
                         o[0x1DC] = w->aliased;
                         *(int *)(o + 0x1E0) = w->aliasKind;
