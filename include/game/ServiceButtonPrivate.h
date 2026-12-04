@@ -2,14 +2,7 @@
 #define SERVICE_BUTTON_PRIVATE_H
 #include "game/types/size_t.h"
 #include "game/types/clInputInterface.h"
-class ServiceMenu {
-public:
-    ServiceMenu(int);
-    virtual void Tick(); virtual void Draw(); virtual ~ServiceMenu();
-    unsigned char pad04[12];
-    int pageId;
-    unsigned char pad14[0x278];
-};
+#include "game/types/ServiceMenu.h"
 class ServiceOwned { public: virtual ~ServiceOwned(); };
 struct ServiceMode {
     unsigned short v0,v2,v4,v6;

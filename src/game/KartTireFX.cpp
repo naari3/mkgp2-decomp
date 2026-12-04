@@ -133,57 +133,7 @@ static inline void HSD_JObjSetUserMtxP(HSD_JObj *jobj, float *mtx)
     HSD_JObjSetUserMtx(jobj, (float (*)[4])mtx);
 }
 
-class KartTireFX {
-public:
-    KartTireFX(int kind, int mode, HSD_JObj *srcFL, HSD_JObj *srcFR, HSD_JObj *srcRL,
-               HSD_JObj *srcRR);
-    ~KartTireFX();
-
-    unsigned char loaded; /* 0x00 */
-    float frontSpin;      /* 0x04 */
-    float rearSpin;       /* 0x08 */
-    Vec3 scale;           /* 0x0C */
-    int leftStage;        /* 0x18 */
-    int rightStage;       /* 0x1C */
-    clNormal3D *model;    /* 0x20 */
-    HSD_JObj *src[4];     /* 0x24 */
-    HSD_JObj *kakuTireFL; /* 0x34 */
-    HSD_JObj *kakuTireFR; /* 0x38 */
-    HSD_JObj *kakuTireRL; /* 0x3C */
-    HSD_JObj *kakuTireRR; /* 0x40 */
-    HSD_JObj *oilTireFL; /* 0x44 */
-    HSD_JObj *oilTireFR; /* 0x48 */
-    HSD_JObj *oilTireRL; /* 0x4C */
-    HSD_JObj *oilTireRR; /* 0x50 */
-    HSD_JObj *oilGridFL; /* 0x54 */
-    HSD_JObj *oilGridFR; /* 0x58 */
-    HSD_JObj *oilGridRL; /* 0x5C */
-    HSD_JObj *oilGridRR; /* 0x60 */
-    HSD_JObj *nomalTireFL; /* 0x64 */
-    HSD_JObj *nomalTireFR; /* 0x68 */
-    HSD_JObj *nomalTireRL; /* 0x6C */
-    HSD_JObj *nomalTireRR; /* 0x70 */
-    HSD_JObj *tiresetFL; /* 0x74 */
-    HSD_JObj *tiresetFR; /* 0x78 */
-    HSD_JObj *tiresetRL; /* 0x7C */
-    HSD_JObj *tiresetRR; /* 0x80 */
-    HSD_JObj *rotFL; /* 0x84 */
-    HSD_JObj *rotFR; /* 0x88 */
-    HSD_JObj *rotRL; /* 0x8C */
-    HSD_JObj *rotRR; /* 0x90 */
-    HSD_JObj *punkTireFL; /* 0x94 */
-    HSD_JObj *punkTireFR; /* 0x98 */
-    HSD_JObj *punkTireRL; /* 0x9C */
-    HSD_JObj *punkTireRR; /* 0xA0 */
-    HSD_JObj *punkGridFL; /* 0xA4 */
-    HSD_JObj *punkGridFR; /* 0xA8 */
-    HSD_JObj *punkGridRL; /* 0xAC */
-    HSD_JObj *punkGridRR; /* 0xB0 */
-    HSD_JObj *snowTireFL; /* 0xB4 */
-    HSD_JObj *snowTireFR; /* 0xB8 */
-    HSD_JObj *snowTireRL; /* 0xBC */
-    HSD_JObj *snowTireRR; /* 0xC0 */
-};
+#include "game/types/KartTireFX.h"
 
 extern "C" {
 void KartTireFX_ShowGearStageJObjs(KartTireFX *self);

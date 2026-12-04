@@ -88,7 +88,7 @@ struct clRsCard : clSceneInterface {
     void Initial();
 };
 struct SetupReceipt { int phase; char pad[0x1C]; unsigned char accepted; char tail[15]; SetupReceipt(int); unsigned char Done() { return phase == 5 ? true : false; } };
-struct clMnCardRenew : clMnTaskInterface { char pad[0x48]; clMnCardRenew(int, int); };
+#include "game/types/clMnCardRenew.h"
 struct SetupChoiceView { char pad[0x20]; int result; int selection; };
 extern "C" {
 extern char CardSetupFlowSelect_data_806D0920[8], lbl_806D0900[8], lbl_806D08F8[8], lbl_806D0910[8], lbl_806D0908[8];
