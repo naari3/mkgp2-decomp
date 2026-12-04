@@ -118,7 +118,7 @@ extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResu
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
 extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
 extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
-extern unsigned char g_finalLapBannerShown, g_lapChangePending, VSMode_FrameUpdate_data_806CF148, g_vsFirstFrameDone;
+extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFinishPending, g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, VSMode_FrameUpdate_bss_806D1319, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
@@ -391,7 +391,7 @@ void VSMode_Init(void* self_)
     g_lapChangePending = 0;
     VSMode_Init_bss_806D1304 = 0;
     VSMode_Init_bss_806D1308 = 0;
-    VSMode_FrameUpdate_data_806CF148 = 1;
+    g_vsFirstFinishPending = 1;
     g_vsFirstFrameDone = 0;
     g_vsFramesSinceFinish = 0;
     g_totalLaps = row[-1][g_ccClass][g_longRoundFlag].laps;
@@ -597,7 +597,7 @@ extern unsigned char VSMode_FrameUpdate_bss_806D1319;
 extern void *g_rankLog;
 extern int g_finalRacePosition;
 extern int g_sceneTransitionTimer;
-extern unsigned char VSMode_FrameUpdate_data_806CF148;
+extern unsigned char g_vsFirstFinishPending;
 extern float g_raceTimeRemaining;
 extern int g_vsSyncPhase;
 extern AIItemSlot g_aiItemSlots[];
@@ -931,8 +931,8 @@ int clGameBattle::Update()
         if (peers != 0 && peers == finished) {
             g_sceneTransitionTimer = 0xB4;
         }
-        if (finished != 0 && VSMode_FrameUpdate_data_806CF148 != 0) {
-            VSMode_FrameUpdate_data_806CF148 = 0;
+        if (finished != 0 && g_vsFirstFinishPending != 0) {
+            g_vsFirstFinishPending = 0;
             if (g_raceTimeRemaining > 15.0f) {
                 g_raceTimeRemaining = 15.0f;
             }

@@ -13,7 +13,7 @@ typedef struct BananaState {
     unsigned char pad50[0x90-0x50];
     unsigned char active;
 } BananaState;
-extern unsigned char lbl_806CF3C0[6];
+extern unsigned char g_bananaTripleSpriteAnims[6];
 extern char g_bananaTripleJointNames[][0xC0];
 extern char lbl_8032F41C[];
 extern void Effect_SparkSprayCompound_Update(void);

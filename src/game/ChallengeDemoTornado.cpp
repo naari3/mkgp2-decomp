@@ -9,8 +9,8 @@
 extern "C" {
 static const char mapPath[] = "PL_challenge_map.dat";
 static const char jointName[] = "PL_challenge_player_set_joint";
-const char *ChallengeDemoTornado_data_806CF500 = mapPath;
-const char *ChallengeDemoTornado_data_806CF504 = jointName;
+const char *g_challengeMapPLFile = mapPath;
+const char *g_challengeDemoPLPlayerJoint = jointName;
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
 void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
 void ItemEffectBus_TickTornadoCooldown(void *bus);
@@ -58,16 +58,16 @@ clCGameDemoPC::clCGameDemoPC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(ChallengeDemoTornado_data_806CF500, -1.0f, 0.0f);
+    scene = new clACamera(g_challengeMapPLFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(ChallengeDemoTornado_data_806CF500, 0);
+    normal = new clNormal3D(g_challengeMapPLFile, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     TireEffect_ResetSpin(tornado, 0.0f, 1.0f);
     TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
-    joint = ResolveJointByName(normal, ChallengeDemoTornado_data_806CF504);
+    joint = ResolveJointByName(normal, g_challengeDemoPLPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);

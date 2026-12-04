@@ -192,23 +192,23 @@ extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
 
-unsigned char lbl_806CF3C0[] = "7897:";
+unsigned char g_bananaTripleSpriteAnims[] = "7897:";
 int HeartCompoundItem_Update_data_806CF3C8 = 70;
-float HeartCompoundItem_TickCarryPhase_data_806CF3CC = 0.5f;
-float HeartCompoundItem_TickCarryPhase_data_806CF3D0 = 0.043633223f;
-float HeartCompoundItem_TickCarryPhase_data_806CF3D4 = 0.17453289f;
-float HeartCompoundItem_TickCarryPhase_data_806CF3D8[2] = {
+float g_heartCarryScale = 0.5f;
+float g_heartCarryPhaseStep = 0.043633223f;
+float g_heartCarryRollAmp = 0.17453289f;
+float g_heartCarryBobAmp[2] = {
     1.0f, 0.0f
 };
-unsigned char lbl_806CF3E0[7] = {
+unsigned char g_kannsyakuDamaSpriteAnims[7] = {
     0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x0
 };
 unsigned int g_superStarSpriteClass = 0x93;
 float g_superStarHandScale = 1.5f;
 float g_superStarSparkScale = 1.5f;
-float lbl_806CF3F4 = 0.02f;
-float lbl_806CF3F8 = 1e+01f;
-float lbl_806CF3FC = 1.8000001f;
+float g_superStarRiseAccel = 0.02f;
+float g_superStarFadeHeight = 1e+01f;
+float g_superStarVelDecay = 1.8000001f;
 int g_pumpSpriteClass = 151;
 float g_pumpHandHeight = 1.0f;
 float g_pumpHandYaw = -2.6179934f;

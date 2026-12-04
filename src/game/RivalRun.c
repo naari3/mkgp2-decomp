@@ -618,11 +618,11 @@ extern const void *const RivalRun_rodata_8035C1E4[12] = {
     (void *)0xE4
 };
 /* RivalRun_RivalAIUpdate tuning (.sdata, ahead of the RTTI records) */
-float RivalRun_RivalAIUpdate_data_806CF610 = 5.0f;
-float RivalRun_RivalAIUpdate_data_806CF614 = 0.4f;
-float RivalRun_RivalAIUpdate_data_806CF618 = 100.0f;
-float RivalRun_RivalAIUpdate_data_806CF61C = 100.0f;
-float RivalRun_RivalAIUpdate_data_806CF620 = 1.0f;
+float g_rivalAiSteerGain = 5.0f;
+float g_rivalAiSteerDeadzone = 0.4f;
+float g_rivalAiSpeedBase = 100.0f;
+float g_rivalAiSpeedRange = 100.0f;
+float g_rivalAiSteerFull = 1.0f;
 C_REGION_END
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check puts the RTTI names "clCGameRB",
@@ -916,11 +916,11 @@ extern void *WarpDashMgr_GetInstance(int create);
 extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 
 /* --- extern decls: sda21-referenced data --- */
-extern float RivalRun_RivalAIUpdate_data_806CF610;
-extern float RivalRun_RivalAIUpdate_data_806CF614;
-extern float RivalRun_RivalAIUpdate_data_806CF618;
-extern float RivalRun_RivalAIUpdate_data_806CF61C;
-extern float RivalRun_RivalAIUpdate_data_806CF620;
+extern float g_rivalAiSteerGain;
+extern float g_rivalAiSteerDeadzone;
+extern float g_rivalAiSpeedBase;
+extern float g_rivalAiSpeedRange;
+extern float g_rivalAiSteerFull;
 extern const float lbl_806D7398;
 extern const float lbl_806D739C;
 
@@ -968,19 +968,19 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
                 side = lbl_806D7398;
             }
         }
-        steer = Saturate_Double(-side * RivalRun_RivalAIUpdate_data_806CF610, lbl_806D7398, lbl_806D7384);
-        t = (speed - RivalRun_RivalAIUpdate_data_806CF618) / RivalRun_RivalAIUpdate_data_806CF61C;
-        if (steer > RivalRun_RivalAIUpdate_data_806CF614) {
-            accel = Saturate_Double(lbl_806D7384 - t * (steer - RivalRun_RivalAIUpdate_data_806CF614), lbl_806D738C, lbl_806D7384);
-        } else if (steer < -RivalRun_RivalAIUpdate_data_806CF614) {
-            accel = Saturate_Double(t * (steer + RivalRun_RivalAIUpdate_data_806CF614) + lbl_806D7384, lbl_806D738C, lbl_806D7384);
+        steer = Saturate_Double(-side * g_rivalAiSteerGain, lbl_806D7398, lbl_806D7384);
+        t = (speed - g_rivalAiSpeedBase) / g_rivalAiSpeedRange;
+        if (steer > g_rivalAiSteerDeadzone) {
+            accel = Saturate_Double(lbl_806D7384 - t * (steer - g_rivalAiSteerDeadzone), lbl_806D738C, lbl_806D7384);
+        } else if (steer < -g_rivalAiSteerDeadzone) {
+            accel = Saturate_Double(t * (steer + g_rivalAiSteerDeadzone) + lbl_806D7384, lbl_806D738C, lbl_806D7384);
         } else {
             accel = lbl_806D7384;
         }
         accel *= self->accelScale;
         if (self->driftDir == 0) {
             if (speed > lbl_806D739C && !CarObject_IsAirborne(self->car)) {
-                if (steer >= RivalRun_RivalAIUpdate_data_806CF620 || steer <= -RivalRun_RivalAIUpdate_data_806CF620) {
+                if (steer >= g_rivalAiSteerFull || steer <= -g_rivalAiSteerFull) {
                     KartItem_TryArmBoostOnLanding(self->car, 1);
                     if (steer > lbl_806D738C) {
                         self->driftDir = 1;

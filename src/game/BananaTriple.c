@@ -582,7 +582,7 @@ void BananaTriple_Dispatch_32to36(Item *item)
         case 0x35: state->variant = 3; break;
         case 0x36: state->variant = 4; break;
         }
-        SpriteSlot_InitNonLoop(item->sprite, lbl_806CF3C0[state->variant]);
+        SpriteSlot_InitNonLoop(item->sprite, g_bananaTripleSpriteAnims[state->variant]);
         item->sprite[0] = 4;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 1);
         state->matrixEnabled = 1;

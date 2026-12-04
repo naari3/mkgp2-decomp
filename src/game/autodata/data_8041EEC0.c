@@ -1663,7 +1663,7 @@ void *lbl_804203B4[277] = {
     (void *)&lbl_804203B4,
     (void *)0x3F800000
 };
-ShellPose ItemObject_Tick_DispatchShellGroup_data_80420808[13] = {
+ShellPose g_shellPoses[13] = {
     { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 1, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -1.0f, 0.25f, 0.1f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 2, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -1.0f, 0.25f, 0.1f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f }, { 0, 0, 0, 3, 0, 0, 0, 0xCB, 0, 0, 0, 0 }, { 1.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
@@ -1678,7 +1678,7 @@ ShellPose ItemObject_Tick_DispatchShellGroup_data_80420808[13] = {
     { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f }, { 0, 0, 0, 0x81, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 0x86, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }
 };
-Vec ItemObject_Tick_DispatchShellGroup_data_80420BB0[2] = {
+Vec g_shellLerpEnds[2] = {
     { -1.0f, 0.0f, 2.5f },
     { -1.0f, 0.0f, 0.0f }
 };
@@ -1705,7 +1705,7 @@ ItemObject_Tick_DispatchcTo15_data_80420BC8_Row g_handheldItemPoses[20] = {
     { 0, { 0, 0, 0 }, 0.8f, 0.0f, 1.0f },
     { 0, { 0, 0, 0 }, 0.0f, -30.0f, 0.0f }
 };
-EffectAnchor ItemObject_Tick_DispatchcTo15_data_80420D08[10] = {
+EffectAnchor g_effectAnchorsKind0C[10] = {
     { 1.0f, 2.0f },
     { 3.0f, 4.5f },
     { 0.0f, 1.5f },
@@ -1718,7 +1718,7 @@ EffectAnchor ItemObject_Tick_DispatchcTo15_data_80420D08[10] = {
     { 3.0f, 2.0f }
 };
 /* decl: HandheldPose */
-float ItemObject_Tick_Dispatch1eTo23_data_80420D58[48] = {
+float g_handheldPosesKind1E[48] = {
     0.0f, 1.0f, 0.0f, 2.0f, 0.0f, 2e+01f, 125.0f, 0.0f,
     0.0f, 0.9f, 0.0f, 3.5f, 0.0f, 2e+01f, 1.5e+02f, 0.0f,
     0.0f, 0.5f, 0.0f, 2.0f, 0.0f, 0.0f, 1.5e+02f, 0.0f,
@@ -1727,7 +1727,7 @@ float ItemObject_Tick_Dispatch1eTo23_data_80420D58[48] = {
     0.0f, 0.8f, 0.0f, 0.0f, 0.0f, 0.0f, 1.5e+02f, 0.0f
 };
 /* decl: HandheldPose */
-float ItemObject_Tick_Dispatch24To29_data_80420E18[48] = {
+float g_handheldPosesKind24[48] = {
     0.0f, 0.9f, 0.0f, 1.5f, 0.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 0.9f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 0.9f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,

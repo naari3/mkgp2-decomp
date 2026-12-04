@@ -38,7 +38,7 @@ extern const float clCSPartsYNWindow_rodata_80362630[2][4] = {
     { 1.0f, 1.0f, 1.0f, 1.0f },
     { 0.5f, 0.5f, 1.0f, 1.0f }
 };
-extern const float lbl_8048EFB8[2][2] = {
+extern const float g_ynWindowBurstDirs[2][2] = {
     { 320.0f - lbl_80362620[0][0], 262.0f - lbl_80362620[0][1] },
     { 320.0f - lbl_80362620[1][0], 262.0f - lbl_80362620[1][1] }
 };
@@ -310,8 +310,8 @@ void clCSPartsYNWindow::Update()
                     s->scy = s->scx;
                 } else if (t <= 25.0f) {
                     float k = 0.06666667f * (t - 10.0f);
-                    s->ox = k * lbl_8048EFB8[i][0];
-                    s->oy = k * lbl_8048EFB8[i][1];
+                    s->ox = k * g_ynWindowBurstDirs[i][0];
+                    s->oy = k * g_ynWindowBurstDirs[i][1];
                     s->scx = 1.75f * k + 0.75f;
                     s->scy = s->scx;
                 }

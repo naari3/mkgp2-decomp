@@ -1543,18 +1543,18 @@ extern float g_kartAnimUseItemSpeed;
 extern float g_kartAnimUseItemBlendIn;
 extern float g_kartAnimUseItemBlendOut;
 extern float g_kartAnimUseItemWeight;
-extern float RenderObj_UseItem_data_806CF09C;
-extern float RenderObj_UseItem_data_806CF0A0;
-extern float RenderObj_UseItem_data_806CF0A4;
-extern float RenderObj_UseItem_data_806CF0A8;
-extern float RenderObj_UseItem_data_806CF0AC;
-extern float RenderObj_UseItem_data_806CF0B0;
-extern float RenderObj_UseItem_data_806CF0B4;
-extern float RenderObj_UseItem_data_806CF0B8;
-extern float RenderObj_UseItem_data_806CF0BC;
-extern float RenderObj_UseItem_data_806CF0C0;
-extern float RenderObj_UseItem_data_806CF0C4;
-extern float RenderObj_UseItem_data_806CF0C8;
+extern float g_kartAnimUseCat0BSpeed;
+extern float g_kartAnimUseCat0BBlendIn;
+extern float g_kartAnimUseCat0BBlendOut;
+extern float g_kartAnimUseCat0BWeight;
+extern float g_kartAnimUseCat01Speed;
+extern float g_kartAnimUseCat01BlendIn;
+extern float g_kartAnimUseCat01BlendOut;
+extern float g_kartAnimUseCat01Weight;
+extern float g_kartAnimUseCat09Speed;
+extern float g_kartAnimUseCat09BlendIn;
+extern float g_kartAnimUseCat09BlendOut;
+extern float g_kartAnimUseCat09Weight;
 int ISESlot_StopEffect(void *self, int idx, unsigned char value);
 void RaceVoice_OnItemUse(void *p, int item);
 /* 0x8003E41C (game/SetAnimState.c): every kart view below passes its kart. */
@@ -1656,13 +1656,13 @@ SetAnimState(kart, 0x1C, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItem
 } else if (data->category == 7) {
 SetAnimState(kart, 0x1C, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
 } else if (data->category == 0xB) {
-SetAnimState(kart, 0x1D, (int)data, 0, RenderObj_UseItem_data_806CF09C, RenderObj_UseItem_data_806CF0A0, RenderObj_UseItem_data_806CF0A4, RenderObj_UseItem_data_806CF0A8);
+SetAnimState(kart, 0x1D, (int)data, 0, g_kartAnimUseCat0BSpeed, g_kartAnimUseCat0BBlendIn, g_kartAnimUseCat0BBlendOut, g_kartAnimUseCat0BWeight);
 } else if (data->category == 1) {
-SetAnimState(kart, 0x28, (int)data, 0, RenderObj_UseItem_data_806CF0AC, RenderObj_UseItem_data_806CF0B0, RenderObj_UseItem_data_806CF0B4, RenderObj_UseItem_data_806CF0B8);
+SetAnimState(kart, 0x28, (int)data, 0, g_kartAnimUseCat01Speed, g_kartAnimUseCat01BlendIn, g_kartAnimUseCat01BlendOut, g_kartAnimUseCat01Weight);
 } else if (data->category == 3) {
 SetAnimState(kart, 0x26, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
 } else if (data->category == 9) {
-SetAnimState(kart, 0x27, (int)data, 0, RenderObj_UseItem_data_806CF0BC, RenderObj_UseItem_data_806CF0C0, RenderObj_UseItem_data_806CF0C4, RenderObj_UseItem_data_806CF0C8);
+SetAnimState(kart, 0x27, (int)data, 0, g_kartAnimUseCat09Speed, g_kartAnimUseCat09BlendIn, g_kartAnimUseCat09BlendOut, g_kartAnimUseCat09Weight);
 } else {
 SetAnimState(kart, 0x17, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
 }
@@ -2315,14 +2315,14 @@ extern float g_kartAnimFireballHitSpeed;
 extern float g_kartAnimFireballHitBlendIn;
 extern float g_kartAnimFireballHitBlendOut;
 extern float g_kartAnimFireballHitWeight;
-extern float KartReaction_Side_data_806CF02C;
-extern float KartReaction_Side_data_806CF030;
-extern float KartReaction_Side_data_806CF034;
-extern float KartReaction_Side_data_806CF038;
-extern float KartReaction_Front_data_806CF03C;
-extern float KartReaction_Front_data_806CF040;
-extern float KartReaction_Front_data_806CF044;
-extern float KartReaction_Front_data_806CF048;
+extern float g_kartAnimHitSideSpeed;
+extern float g_kartAnimHitSideBlendIn;
+extern float g_kartAnimHitSideBlendOut;
+extern float g_kartAnimHitSideWeight;
+extern float g_kartAnimHitFrontSpeed;
+extern float g_kartAnimHitFrontBlendIn;
+extern float g_kartAnimHitFrontBlendOut;
+extern float g_kartAnimHitFrontWeight;
 
 
 int KartReaction_Front(KartDriverView *self) {
@@ -2335,7 +2335,7 @@ return 0;
 if (self->currentItemId == 0x51) {
 return 0;
 }
-SetAnimState(self, 0x16, 0, 1, KartReaction_Front_data_806CF03C, KartReaction_Front_data_806CF040, KartReaction_Front_data_806CF044, KartReaction_Front_data_806CF048);
+SetAnimState(self, 0x16, 0, 1, g_kartAnimHitFrontSpeed, g_kartAnimHitFrontBlendIn, g_kartAnimHitFrontBlendOut, g_kartAnimHitFrontWeight);
 return 1;
 }
 int KartReaction_Side(KartDriverView *self) {
@@ -2348,7 +2348,7 @@ return 0;
 if (self->currentItemId == 0x51) {
 return 0;
 }
-SetAnimState(self, 0x15, 0, 1, KartReaction_Side_data_806CF02C, KartReaction_Side_data_806CF030, KartReaction_Side_data_806CF034, KartReaction_Side_data_806CF038);
+SetAnimState(self, 0x15, 0, 1, g_kartAnimHitSideSpeed, g_kartAnimHitSideBlendIn, g_kartAnimHitSideBlendOut, g_kartAnimHitSideWeight);
 return 1;
 }
 int KartReaction_Rear(KartDriverView *self) {
@@ -3105,7 +3105,7 @@ void Update__9clMslDispFv(void *);
 void Update__9clRubDispFv(void *);
 void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
-extern float lbl_806CF018;
+extern float g_kartSteerStep;
 extern const float lbl_806D2540, lbl_806D256C, lbl_806D2570;
 extern const float lbl_806D2574, lbl_806D257C, lbl_806D2590;
 extern const float lbl_806D25B8, lbl_806D25CC, lbl_806D25E0;
@@ -3153,15 +3153,15 @@ C_MTXTrans(obj->matrix, lbl_806D2540, lbl_806D2540, lbl_806D2540);
 C_MTXConcat(obj->worldMatrix, obj->matrix, obj->matrix);
 Object_DriveAnimMatrix(obj->root);
 if (obj->steering > steering) {
-if ((obj->steering -= lbl_806CF018) < steering) obj->steering = steering;
+if ((obj->steering -= g_kartSteerStep) < steering) obj->steering = steering;
 } else {
-if ((obj->steering += lbl_806CF018) > steering) obj->steering = steering;
+if ((obj->steering += g_kartSteerStep) > steering) obj->steering = steering;
 }
 obj->steering = steering;
 if (obj->smoothSteering > steering) {
-if ((obj->smoothSteering -= lbl_806CF018) < steering) obj->smoothSteering = steering;
+if ((obj->smoothSteering -= g_kartSteerStep) < steering) obj->smoothSteering = steering;
 } else {
-if ((obj->smoothSteering += lbl_806CF018) > steering) obj->smoothSteering = steering;
+if ((obj->smoothSteering += g_kartSteerStep) > steering) obj->smoothSteering = steering;
 }
 if (lbl_806D25F0 < obj->smoothSteering && obj->smoothSteering < lbl_806D25F4) {
 if (obj->turnBlend < lbl_806D2540) {
@@ -3469,7 +3469,7 @@ extern unsigned char lbl_806D263C[7];
 #include "game/types/JointMatrix.h"
 extern "C" {
 extern int g_cupId,g_roundIndex; 
-extern const char *KartDriver_InitFull_data_806CEDD8,*KartDriver_InitFull_data_806CEDDC,*KartDriver_InitFull_data_806CEDE0,*KartDriver_InitFull_data_806CEDE4,*KartDriver_InitFull_data_806CEDE8;
+extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 extern const float lbl_806D264C,lbl_806D2650,lbl_806D2654,lbl_806D2658;
 int VoiceSystem_BindKartDriver(int,int,int,KartDriver*);
 extern const char *chara_mario_hand_fin_joint[];
@@ -3680,12 +3680,12 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->mufflerR=ResolveJointByName(self->model,mario_cart_muffler_r_joint[characterId]);
     self->teresa=ResolveJointByName(self->model,mario_cart_teresa_null_joint[characterId]);
     if (special>=0) {
-        self->info=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDD8);
-        self->head=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDE8);
-        self->handNull=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDDC);
+        self->info=ResolveJointByName(self->driver,g_jointNameInfo);
+        self->head=ResolveJointByName(self->driver,g_jointNameHead);
+        self->handNull=ResolveJointByName(self->driver,g_jointNameHandNull);
         self->handFinJoint=0;
-        self->handGoo=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDE0);
-        self->handPa=ResolveJointByName(self->driver,KartDriver_InitFull_data_806CEDE4);
+        self->handGoo=ResolveJointByName(self->driver,g_jointNameHandGoo);
+        self->handPa=ResolveJointByName(self->driver,g_jointNameHandPa);
         self->fireJoint=0; self->headHappyJoint=0; self->headNormalJoint=0; self->headSadJoint=0;
     } else {
         self->info=ResolveJointByName(self->driver,mario_cart_info_null_joint[characterId]);

@@ -38,7 +38,7 @@ extern "C++" {
 extern const char lbl_80376220[];
 extern const char lbl_806D923C[4];
 extern void *lbl_803FDF28[], *lbl_803FDF40[];
-extern int g_miyazakiExitRequest, lbl_806D1600, lbl_806D166C, lbl_806D1670;
+extern int g_miyazakiExitRequest, g_miyazakiCloseHoldFrames, lbl_806D166C, lbl_806D1670;
 void DbgConsole_Init();
 Menu *DbgMenu_Push(const char *);
 void DbgMenu_SetCallback(Menu *, void *);
@@ -70,7 +70,7 @@ clMiyazaki::clMiyazaki(const char *s) {
         using namespace create_view;
         create_view::g_miyazakiExitRequest=0;
         g_miyazakiScene=0;
-        create_view::lbl_806D1600=0;
+        create_view::g_miyazakiCloseHoldFrames=0;
         create_view::DbgConsole_Init();
         create_view::lbl_806D166C=0;
         create_view::lbl_806D1670=5;
@@ -130,7 +130,7 @@ void DbgConsole_Clear();
 void CGameCoin_ProcessInput(InputState *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
-extern int lbl_806D1600;
+extern int g_miyazakiCloseHoldFrames;
 extern int g_miyazakiExitRequest;
 extern unsigned char lbl_806CFBA1;
 void clMnLabelManager_Free();
@@ -150,9 +150,9 @@ int clMiyazaki::Update() {
     if (g_miyazakiScene != 0) {
         unsigned char close = 0;
         if (view10::InputMgr_GetPlayer(view10::GetInputManager(), 0)->IsHeld(0x400)) {
-            if (++view10::lbl_806D1600 >= 60) close = 1;
+            if (++view10::g_miyazakiCloseHoldFrames >= 60) close = 1;
         } else {
-            view10::lbl_806D1600 = 0;
+            view10::g_miyazakiCloseHoldFrames = 0;
         }
         if (g_miyazakiScene->done != 0 || close) {
             g_miyazakiScene->Destroy();

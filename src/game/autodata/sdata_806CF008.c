@@ -40,19 +40,19 @@ void *__OSCurrHeap[2] = {
     (void *)0xFFFFFFFF,
     0
 };
-float lbl_806CF018 = 0.06f;
+float g_kartSteerStep = 0.06f;
 float g_kartAnimFireballHitSpeed = 2.0f;
 float g_kartAnimFireballHitBlendIn = 0.1f;
 float g_kartAnimFireballHitBlendOut = 0.1f;
 float g_kartAnimFireballHitWeight = 4e+01f;
-float KartReaction_Side_data_806CF02C = 2.0f;
-float KartReaction_Side_data_806CF030 = 0.1f;
-float KartReaction_Side_data_806CF034 = 0.1f;
-float KartReaction_Side_data_806CF038 = 5e+01f;
-float KartReaction_Front_data_806CF03C = 2.0f;
-float KartReaction_Front_data_806CF040 = 0.1f;
-float KartReaction_Front_data_806CF044 = 0.1f;
-float KartReaction_Front_data_806CF048 = 5e+01f;
+float g_kartAnimHitSideSpeed = 2.0f;
+float g_kartAnimHitSideBlendIn = 0.1f;
+float g_kartAnimHitSideBlendOut = 0.1f;
+float g_kartAnimHitSideWeight = 5e+01f;
+float g_kartAnimHitFrontSpeed = 2.0f;
+float g_kartAnimHitFrontBlendIn = 0.1f;
+float g_kartAnimHitFrontBlendOut = 0.1f;
+float g_kartAnimHitFrontWeight = 5e+01f;
 float g_kartAnimJumpSpeed = 1.0f;
 float g_kartAnimJumpBlendIn = 0.2f;
 float g_kartAnimJumpBlendOut = 0.2f;
@@ -73,18 +73,18 @@ float g_kartAnimUseItemSpeed = 1.0f;
 float g_kartAnimUseItemBlendIn = 0.1f;
 float g_kartAnimUseItemBlendOut = 0.1f;
 float g_kartAnimUseItemWeight = 25.0f;
-float RenderObj_UseItem_data_806CF09C = 1.0f;
-float RenderObj_UseItem_data_806CF0A0 = 0.1f;
-float RenderObj_UseItem_data_806CF0A4 = 0.1f;
-float RenderObj_UseItem_data_806CF0A8 = 75.0f;
-float RenderObj_UseItem_data_806CF0AC = 1.0f;
-float RenderObj_UseItem_data_806CF0B0 = 0.3f;
-float RenderObj_UseItem_data_806CF0B4 = 0.3f;
-float RenderObj_UseItem_data_806CF0B8 = 1e+02f;
-float RenderObj_UseItem_data_806CF0BC = 1.0f;
-float RenderObj_UseItem_data_806CF0C0 = 0.3f;
-float RenderObj_UseItem_data_806CF0C4 = 0.3f;
-float RenderObj_UseItem_data_806CF0C8[2] = {
+float g_kartAnimUseCat0BSpeed = 1.0f;
+float g_kartAnimUseCat0BBlendIn = 0.1f;
+float g_kartAnimUseCat0BBlendOut = 0.1f;
+float g_kartAnimUseCat0BWeight = 75.0f;
+float g_kartAnimUseCat01Speed = 1.0f;
+float g_kartAnimUseCat01BlendIn = 0.3f;
+float g_kartAnimUseCat01BlendOut = 0.3f;
+float g_kartAnimUseCat01Weight = 1e+02f;
+float g_kartAnimUseCat09Speed = 1.0f;
+float g_kartAnimUseCat09BlendIn = 0.3f;
+float g_kartAnimUseCat09BlendOut = 0.3f;
+float g_kartAnimUseCat09Weight[2] = {
     5e+01f, 0.0f
 };
 /* decl: int / unsigned int */
@@ -100,12 +100,12 @@ int g_cardCmdRetriesLeft = 2;
 /* decl: int / unsigned int */
 int g_receiptErrorSource = 3;
 int g_cardReceiptMode = 3;
-char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2] = {
+char *g_receiptRetryTitle[2] = {
     (char *)&lbl_806D3584,
     (char *)&lbl_806D358C
 };
 /* element type read off the values (all small integers), not from code */
-int card_eject_state_machine_data_806CF0F8[2] = {
+int g_cardEjectRetriesLeft[2] = {
     5, 0
 };
 void *g_debugLongRoundLabels[2] = {

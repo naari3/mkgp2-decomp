@@ -401,19 +401,19 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 }
 
 /* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
-unsigned int lbl_80421FE0[6] = { 0x00000000, 0x00000001, 0x0000000C, 0x0000002A, 0x0000003C, 0xFFFFFFFE };
-unsigned int lbl_80421FF8[5] = { 0x3F19999A, 0x3F0CCCCD, 0x3EA8F5C3, 0x3F933333, 0x3F19999A };
-unsigned int lbl_8042200C[6] = { 0x00000000, 0x00000001, 0x0000000F, 0x00000028, 0x0000003C, 0xFFFFFFFE };
-unsigned int lbl_80422024[5] = { 0x3F4CCCCD, 0x3F5C28F6, 0x3F947AE1, 0x3ECCCCCD, 0x3F4CCCCD };
-unsigned int lbl_80422038[6] = { 0x00000000, 0x00000001, 0x00000015, 0x0000002F, 0x0000003C, 0xFFFFFFFE };
-unsigned int lbl_80422050[5] = { 0x3F0F5C29, 0x3F0F5C29, 0x3F6147AE, 0x3EB851EC, 0x3F0F5C29 };
+unsigned int g_gunyaGummiHeldAnimCh8Keys[6] = { 0x00000000, 0x00000001, 0x0000000C, 0x0000002A, 0x0000003C, 0xFFFFFFFE };
+unsigned int g_gunyaGummiHeldAnimCh8Values[5] = { 0x3F19999A, 0x3F0CCCCD, 0x3EA8F5C3, 0x3F933333, 0x3F19999A };
+unsigned int g_gunyaGummiHeldAnimCh9Keys[6] = { 0x00000000, 0x00000001, 0x0000000F, 0x00000028, 0x0000003C, 0xFFFFFFFE };
+unsigned int g_gunyaGummiHeldAnimCh9Values[5] = { 0x3F4CCCCD, 0x3F5C28F6, 0x3F947AE1, 0x3ECCCCCD, 0x3F4CCCCD };
+unsigned int g_gunyaGummiHeldAnimCh10Keys[6] = { 0x00000000, 0x00000001, 0x00000015, 0x0000002F, 0x0000003C, 0xFFFFFFFE };
+unsigned int g_gunyaGummiHeldAnimCh10Values[5] = { 0x3F0F5C29, 0x3F0F5C29, 0x3F6147AE, 0x3EB851EC, 0x3F0F5C29 };
 AnimEntry g_gunyaGummiHeldAnim[7] = {
-    { 0, { 0, 0, 0 }, &lbl_80421FE0 },
-    { 8, { 0, 0, 0 }, &lbl_80421FF8 },
-    { 0, { 0, 0, 0 }, &lbl_8042200C },
-    { 9, { 0, 0, 0 }, &lbl_80422024 },
-    { 0, { 0, 0, 0 }, &lbl_80422038 },
-    { 10, { 0, 0, 0 }, &lbl_80422050 },
+    { 0, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh8Keys },
+    { 8, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh8Values },
+    { 0, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh9Keys },
+    { 9, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh9Values },
+    { 0, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh10Keys },
+    { 10, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
 /* Item_GunyaGummi_Held (0x80116DD0): item held in the driver's hand: spawn its

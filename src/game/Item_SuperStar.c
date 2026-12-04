@@ -21,10 +21,10 @@ extern float BuildOrientationFromYaw(float a);
 extern const float lbl_806D69A8;
 extern const float lbl_806D69AC;
 extern const float lbl_806D69B0;
-extern float lbl_806CF3F4;
-extern float lbl_806CF3F8;
+extern float g_superStarRiseAccel;
+extern float g_superStarFadeHeight;
 extern const float lbl_806D69B4;
-extern float lbl_806CF3FC;
+extern float g_superStarVelDecay;
 extern const float lbl_806D69B8;
 
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
@@ -48,9 +48,9 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     case 2:
-        sub->u1C.f += lbl_806CF3F4;
+        sub->u1C.f += g_superStarRiseAccel;
         sub->u14.f += sub->u1C.f;
-        if (lbl_806CF3F8 < sub->u18.f) {
+        if (g_superStarFadeHeight < sub->u18.f) {
             self->sprite.alpha = self->sprite.alpha - lbl_806D69B4;
             if (self->sprite.alpha < lbl_806D69A8) {
                 self->sprite.animated = 0;
@@ -69,7 +69,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         }
         sub->timers[0] = 5;
     }
-    Item_DecayVelocityScalar(self, lbl_806CF3FC);
+    Item_DecayVelocityScalar(self, g_superStarVelDecay);
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
         v.y += sub->u14.f;

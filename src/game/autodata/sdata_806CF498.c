@@ -192,6 +192,6 @@ extern char lbl_806D7378[];
 extern char lbl_806D74C0[];
 
 
-char *ChallengeDemoShell_data_806CF498 = (char *)&lbl_80355990;
-char *ChallengeDemoShell_data_806CF49C = (char *)&lbl_803559A8;
+char *g_challengeDemoDKFile = (char *)&lbl_80355990;
+char *g_challengeDemoDKPlayerJoint = (char *)&lbl_803559A8;
 

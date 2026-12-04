@@ -7,9 +7,9 @@
 
 #include "game/types/CardPrinterChecker.h"
 
-extern CardPrinterStatePtr CardPrinterChecker_State_CardResetWait_data_803FE8E4; /* State_CleaningWait */
-extern CardPrinterStatePtr CardPrinterChecker_State_CleaningWait_data_803FE8F0; /* State_CardEjectWait */
-extern CardPrinterStatePtr CardPrinterChecker_State_CardEjectWait_data_803FE8FC; /* State_Finished */
+extern CardPrinterStatePtr g_printerStateCleaningWait;
+extern CardPrinterStatePtr g_printerStateCardEjectWait;
+extern CardPrinterStatePtr g_printerStateFinished;
 extern CardPrinterStatePtr g_printerCheckerStates; /* State_Finished, after an error */
 
 #include "game/types/BackupData.h"
@@ -66,7 +66,7 @@ int CardPrinterChecker_State_CardEjectWait(CardPrinterChecker *self)
         return 1;
     }
     DebugPrintf("ccard eject ok\n");
-    self->state = CardPrinterChecker_State_CardEjectWait_data_803FE8FC;
+    self->state = g_printerStateFinished;
     self->stage = 0;
     return 1;
 }
@@ -84,7 +84,7 @@ int CardPrinterChecker_State_CleaningWait(CardPrinterChecker *self)
     }
     if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
         DebugPrintf("cleaning ok\n");
-        self->state = CardPrinterChecker_State_CleaningWait_data_803FE8F0;
+        self->state = g_printerStateCardEjectWait;
         card_eject_init();
         self->stage = 4;
         g_backupData.printCount = 0;
@@ -116,7 +116,7 @@ int CardPrinterChecker_State_CardResetWait(CardPrinterChecker *self)
         self->errorCode = Sci2Card_ClassifyStatusToCode();
         return 1;
     }
-    self->state = CardPrinterChecker_State_CardResetWait_data_803FE8E4;
+    self->state = g_printerStateCleaningWait;
     self->stage = 3;
     Sci2Card_BeginReset();
     return 0;

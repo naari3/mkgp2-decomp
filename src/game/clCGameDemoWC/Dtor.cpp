@@ -4,15 +4,15 @@
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
-extern const char *clCGameDemoWC_Ctor_data_806CF2C8, *clCGameDemoWC_Ctor_data_806CF2CC;
+extern const char *g_challengeMapWCFile, *g_challengeDemoWCPlayerJoint;
 void KartItem_CancelAndQueueDefault(DemoDriver *);
 void SetAnimWallHitA(DemoDriver *);
 void SetAnimWallHitB(DemoDriver *);
 }
 #include "game/types/clWCBlossom.h"
 #include "game/types/clCGameDemoWC.h"
-float clCGameDemoWC_Tick_data_80419E88[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
-int clCGameDemoWC_Tick_data_80419EA0[6] = {0,2,0,1,2,0};
+float g_demoWCEventFrames[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
+int g_demoWCEventActions[6] = {0,2,0,1,2,0};
 void clCGameDemo::Draw() {}
 int clCGameDemo::Update() {}
 clCGameDemoWC::clCGameDemoWC()
@@ -32,14 +32,14 @@ clCGameDemoWC::clCGameDemoWC()
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(clCGameDemoWC_Ctor_data_806CF2C8, (-1.0f), 0.0f);
+    scene = new clACamera(g_challengeMapWCFile, (-1.0f), 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(clCGameDemoWC_Ctor_data_806CF2C8, 0);
+    normal = new clNormal3D(g_challengeMapWCFile, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
-    joint = ResolveJointByName(normal, clCGameDemoWC_Ctor_data_806CF2CC);
+    joint = ResolveJointByName(normal, g_challengeDemoWCPlayerJoint);
     event = 0;
     blossom = new clWCBlossom;
     g_raceCamera = 0;
@@ -97,9 +97,9 @@ int clCGameDemoWC::Update()
     current.z = this->matrix[2][3];
     Vec3_Subtract(&current, &previous, &delta);
     distance = (-1.0f) * Vec3_Magnitude(&delta);
-    if (0.0f <= clCGameDemoWC_Tick_data_80419E88[this->event] && clCGameDemoWC_Tick_data_80419E88[this->event] <= this->frame) {
+    if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         DemoDriver *driver = this->driver;
-        switch (clCGameDemoWC_Tick_data_80419EA0[this->event]) {
+        switch (g_demoWCEventActions[this->event]) {
         case 0: KartItem_CancelAndQueueDefault(driver); break;
         case 1: SetAnimWallHitB(driver); break;
         case 2: SetAnimWallHitA(driver); break;
