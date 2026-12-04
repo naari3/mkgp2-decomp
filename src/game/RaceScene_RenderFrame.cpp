@@ -22,8 +22,8 @@ struct VsScene {
 
 extern "C" {
 extern int g_currentSceneState;
-extern int lbl_806D1314;
-extern unsigned char lbl_806D12E8;
+extern int g_vsSeedDelay;
+extern unsigned char g_vsFirstFrameDone;
 extern int g_vsMyPcb;
 extern int g_cupId;
 extern int g_totalLaps;
@@ -114,7 +114,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
     int i;
     int j;
 
-    if (g_currentSceneState >= 0x2C && lbl_806D1314 == 0 && lbl_806D12E8 == 1) {
+    if (g_currentSceneState >= 0x2C && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
         if (self->camera->Begin() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
             TransparentDraw_SortAndDispatch();

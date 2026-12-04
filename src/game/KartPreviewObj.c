@@ -521,7 +521,7 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
  * the next animation and its camera framing, and fails while another
  * request is still pending. */
 
-extern float lbl_806CF01C, lbl_806CF020, lbl_806CF024, lbl_806CF028, lbl_806CF04C, lbl_806CF050, lbl_806CF054, lbl_806CF058, lbl_806CF06C, lbl_806CF070, lbl_806CF074, lbl_806CF078, lbl_806CF07C, lbl_806CF080, lbl_806CF084, lbl_806CF088, lbl_806CF08C, lbl_806CF090, lbl_806CF094, lbl_806CF098;
+extern float g_kartAnimFireballHitSpeed, g_kartAnimFireballHitBlendIn, g_kartAnimFireballHitBlendOut, g_kartAnimFireballHitWeight, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight, g_kartAnimKnockdownSpeed, g_kartAnimKnockdownBlendIn, g_kartAnimKnockdownBlendOut, g_kartAnimKnockdownWeight, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight;
 
 static inline void KartPreview_SetAnim(KartPreviewParts *self, int anim)
 {
@@ -579,10 +579,10 @@ int KartPreview_AnimThrowShell(KartPreviewParts *self)
         self->animCur = cur;
     }
     self->animNext = 0x17;
-    self->f10C = lbl_806CF08C;
-    self->f118 = lbl_806CF090;
-    self->f120 = lbl_806CF094;
-    self->f110 = lbl_806CF098;
+    self->f10C = g_kartAnimUseItemSpeed;
+    self->f118 = g_kartAnimUseItemBlendIn;
+    self->f120 = g_kartAnimUseItemBlendOut;
+    self->f110 = g_kartAnimUseItemWeight;
     self->f114 = 0.0f;
     self->f11C = 0.0f;
     self->f108 = 0.0f;
@@ -596,10 +596,10 @@ int KartPreview_AnimHoldShell(KartPreviewParts *self)
         return 0;
     }
     KartPreview_SetAnim(self, 1);
-    self->f10C = lbl_806CF07C;
-    self->f118 = lbl_806CF080;
-    self->f120 = lbl_806CF084;
-    self->f110 = lbl_806CF088;
+    self->f10C = g_kartAnimHoldShellSpeed;
+    self->f118 = g_kartAnimHoldShellBlendIn;
+    self->f120 = g_kartAnimHoldShellBlendOut;
+    self->f110 = g_kartAnimHoldShellWeight;
     self->f114 = 0.0f;
     self->f11C = 0.0f;
     self->f108 = 0.0f;
@@ -617,10 +617,10 @@ int KartPreview_AnimShellHit(KartPreviewParts *self)
         return 0;
     }
     KartPreview_SetAnim(self, 0x25);
-    self->f10C = lbl_806CF06C;
-    self->f118 = lbl_806CF070;
-    self->f120 = lbl_806CF074;
-    self->f110 = lbl_806CF078;
+    self->f10C = g_kartAnimKnockdownSpeed;
+    self->f118 = g_kartAnimKnockdownBlendIn;
+    self->f120 = g_kartAnimKnockdownBlendOut;
+    self->f110 = g_kartAnimKnockdownWeight;
     self->f114 = 0.0f;
     self->f11C = 0.0f;
     self->f108 = 0.0f;
@@ -634,37 +634,37 @@ int KartPreview_AnimJump(KartPreviewParts *self)
     }
     if (self->animBase == 0) {
         KartPreview_SetAnim(self, 0x18);
-        self->f10C = lbl_806CF04C;
-        self->f118 = lbl_806CF050;
-        self->f120 = lbl_806CF054;
-        self->f110 = lbl_806CF058;
+        self->f10C = g_kartAnimJumpSpeed;
+        self->f118 = g_kartAnimJumpBlendIn;
+        self->f120 = g_kartAnimJumpBlendOut;
+        self->f110 = g_kartAnimJumpWeight;
         self->f114 = 0.0f;
         self->f11C = 0.0f;
         self->f108 = 0.0f;
     } else if (self->animBase == 3) {
         KartPreview_SetAnim(self, 0x1A);
-        self->f10C = lbl_806CF04C;
-        self->f118 = lbl_806CF050;
-        self->f120 = lbl_806CF054;
-        self->f110 = lbl_806CF058;
+        self->f10C = g_kartAnimJumpSpeed;
+        self->f118 = g_kartAnimJumpBlendIn;
+        self->f120 = g_kartAnimJumpBlendOut;
+        self->f110 = g_kartAnimJumpWeight;
         self->f114 = 0.0f;
         self->f11C = 0.0f;
         self->f108 = 0.0f;
     } else if (self->animBase == 4) {
         KartPreview_SetAnim(self, 0x1B);
-        self->f10C = lbl_806CF04C;
-        self->f118 = lbl_806CF050;
-        self->f120 = lbl_806CF054;
-        self->f110 = lbl_806CF058;
+        self->f10C = g_kartAnimJumpSpeed;
+        self->f118 = g_kartAnimJumpBlendIn;
+        self->f120 = g_kartAnimJumpBlendOut;
+        self->f110 = g_kartAnimJumpWeight;
         self->f114 = 0.0f;
         self->f11C = 0.0f;
         self->f108 = 0.0f;
     } else {
         KartPreview_SetAnim(self, 0x19);
-        self->f10C = lbl_806CF04C;
-        self->f118 = lbl_806CF050;
-        self->f120 = lbl_806CF054;
-        self->f110 = lbl_806CF058;
+        self->f10C = g_kartAnimJumpSpeed;
+        self->f118 = g_kartAnimJumpBlendIn;
+        self->f120 = g_kartAnimJumpBlendOut;
+        self->f110 = g_kartAnimJumpWeight;
         self->f114 = 0.0f;
         self->f11C = 0.0f;
         self->f108 = 0.0f;
@@ -675,10 +675,10 @@ int KartPreview_AnimJump(KartPreviewParts *self)
 int KartPreview_AnimFireballHit(KartPreviewParts *self)
 {
     KartPreview_SetAnim(self, 0x14);
-    self->f10C = lbl_806CF01C;
-    self->f118 = lbl_806CF020;
-    self->f120 = lbl_806CF024;
-    self->f110 = lbl_806CF028;
+    self->f10C = g_kartAnimFireballHitSpeed;
+    self->f118 = g_kartAnimFireballHitBlendIn;
+    self->f120 = g_kartAnimFireballHitBlendOut;
+    self->f110 = g_kartAnimFireballHitWeight;
     self->f114 = 0.0f;
     self->f11C = 0.0f;
     self->f108 = 0.0f;
