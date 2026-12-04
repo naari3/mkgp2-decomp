@@ -1677,3 +1677,20 @@ joined, with the reason:
 - tools/own_pool.py refuses a pool with alignment padding inside ("mwld
   would close it"); `OWN_POOL_PADOK=1` lets it through, and here the linked
   dol keeps the 4 bytes in front of the double (clean build checked).
+
+## KartItemRender.c and the pool range scan (2026-12-04, fable thread)
+
+- Scan: per unit, the lowest and highest .sdata2 address its target code
+  reads; a unit whose lowest address is below what an earlier unit (in .text
+  order) reads shares a file with it, or the file is `-inline deferred`.
+  It finds interleaved pools that tools/float_pool_bounds.py --groups misses
+  (no shared entry needed).
+- game/KartItemRender.c = KartItem_FlushRender.c + twelve KartItem_RenderCb_*
+  units, 0x80056388..0x80056CB0, `-inline deferred`. Signs: the eight GXColor
+  constants 0x806D28A8..0x806D28C8 sit in REVERSE of the .text order of the
+  callbacks that read them, and the dispatcher that passes the callbacks on
+  is in front of them in .text (behind them in the source, so no forward
+  declarations). The constants are function-local `static const GXColor`:
+  under deferred they are emitted in source order while the functions are
+  generated last to first. A plain local `GXColor c = {...}` copies through
+  the stack (8 bytes more per function) and an all-zero one gets no constant.
