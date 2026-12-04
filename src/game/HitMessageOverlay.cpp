@@ -32,7 +32,7 @@ extern void *Alloc(unsigned long size);
 
 #include "game/types/clFloatCounter.h"
 
-/* Sprite draw request (ResCtrl_Init / dtor_80082960). */
+/* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */
 #include "game/types/ResCtrl.h"
 
 extern "C" {

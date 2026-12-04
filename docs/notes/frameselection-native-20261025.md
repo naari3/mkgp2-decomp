@@ -94,7 +94,7 @@ reference through a discarded weak inline copy (would need a body that is not ge
    ```
 3. extab_user_renames.json for this TU: `__ct__14FrameSelectionFv -> FrameSelection_Init`,
    `__ct__10clFlowBaseFv -> InitializeFrameSelection`, `__dt__10clFlowBaseFv -> __dt__13clFlowProcessFv`,
-   `__ct__7ResCtrlFv -> ResCtrl_Init`, `__dt__7ResCtrlFv -> dtor_80082960`,
+   `__ct__7ResCtrlFv -> ResCtrl_Init`, `__dt__7ResCtrlFv` (was renamed dtor_80082960),
    `__ct__6TexMgrFv -> TexMgr_Init`, `__dt__6TexMgrFv -> dtor_800869D0`,
    `__ct__6SpriteFiiffffff -> Sprite_CreateWithParams`, `__ct__7Scene3DFPCc -> Scene3D_Init`,
    `__ct__10SceneModelFPCci -> SceneModel_Init`; drop the two manual Init extab names.

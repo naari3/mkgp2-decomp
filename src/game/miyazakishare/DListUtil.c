@@ -17,9 +17,6 @@
 #include "game/DListGeometryPrivate.h"
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 extern GXColor lbl_806DCF54;
-extern const float lbl_806D9260;
-extern const float lbl_806D9264;
-extern const float lbl_806D9268;
 extern void Scene3D_GetCameraPos(void *scene, float *fov, float *aspect);
 extern double tan(double);
 extern void GXClearVtxDesc(void);
@@ -121,7 +118,6 @@ extern "C" void *AdjustColorMObj_SetupTev(MObjView *mobj, void *arg, void **list
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" const float lbl_806D927C;
 extern "C" void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern "C" void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern "C" HSD_TObj *HSD_MObjGetTObj(void *mobj);
@@ -304,17 +300,17 @@ static inline void ShiftWindow__DList_WorldQuads(Vec *older, Vec *newer, Vec *he
     ReadQuadPosition__DList_WorldQuads(p, head + 2, g_dlistVtxAttrs);
 }
 static inline MtxPtr DListQuadMatrix(HSD_JObj *jobj) {
-    if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
+    if (!jobj) __assert("jobj.h", 0x47c, "jobj");
     if (jobj && DListMatrixDirty(jobj)) HSD_JObjSetupMatrixSub(jobj);
     return (MtxPtr)jobj->mtx;
 }
 static inline float (*FaceMatrix(HSD_JObj *jobj))[4] {
-    if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
+    if (!jobj) __assert("jobj.h", 0x47c, "jobj");
     SetupMatrix__Faces(jobj);
     return (float (*)[4])jobj->mtx;
 }
 static inline float (*QuadMatrix(HSD_JObj *jobj))[4] {
-    if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
+    if (!jobj) __assert("jobj.h", 0x47c, "jobj");
     SetupMatrix__Faces(jobj);
     return (float (*)[4])jobj->mtx;
 }
@@ -339,9 +335,6 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec
 extern const char lbl_80376F60[];
 extern void DebugPrintf(const char *, ...);
 extern const float g_sinLut[];
-extern const float lbl_806D9270;
-extern const float lbl_806D9274;
-extern const float lbl_806D9290;
 
 #pragma cplusplus on
 extern "C" void JObjTranslateDObjs(HSD_JObj *jobj, float x, float y);
@@ -399,11 +392,11 @@ float LUT_Sin12Bit(float angle);
  * CW auto-emit the singleton extab + extabindex entries (one each).
  */
 float LUT_Sin12Bit(float angle) {
-    return g_sinLut[(int)(lbl_806D9270 * angle) & 0xFFF];
+    return g_sinLut[(int)(11.377778f * angle) & 0xFFF];
 }
 
 float LUT_CosineDeg(float x) {
-    return g_sinLut[(int)(lbl_806D9270 * (lbl_806D9290 + x)) & 0xfff];
+    return g_sinLut[(int)(11.377778f * (90.0f + x)) & 0xfff];
 }
 
 /* LookupSin (0x80186928)
@@ -412,7 +405,7 @@ float LUT_CosineDeg(float x) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupSin(float a) {
-    return g_sinLut[(int)(lbl_806D9270 * (lbl_806D9274 * a)) & 0xFFF];
+    return g_sinLut[(int)(11.377778f * (57.29578f * a)) & 0xFFF];
 }
 
 /* LookupCos (0x801868EC)
@@ -421,7 +414,7 @@ float LookupSin(float a) {
  * which schedules the constant loads ahead of the `stwu`.
  */
 float LookupCos(float a) {
-    return g_sinLut[(int)(lbl_806D9270 * (lbl_806D9274 * a + lbl_806D9290)) & 0xFFF];
+    return g_sinLut[(int)(11.377778f * (57.29578f * a + 90.0f)) & 0xFFF];
 }
 
 void DList_SetupVtxLayout(VtxDesc *verts) {
@@ -665,8 +658,8 @@ int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int
                         PSMTXMultVec(DListQuadMatrix(jobj), &pos[2], &quad->vertex[3]);
                         PSMTXMultVec(DListQuadMatrix(jobj), &pos[3], &quad->vertex[2]);
                         quad->flags = 0;
-                        quad->value1 = lbl_806D927C;
-                        quad->value2 = lbl_806D927C;
+                        quad->value1 = 0.0f;
+                        quad->value2 = 0.0f;
                         ++count;
                         used = 0;
                         if (count >= capacity) return count;
@@ -678,8 +671,8 @@ int DList_GetWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuadInfo *out, int
                         PSMTXMultVec(DListQuadMatrix(jobj), &pos[2], &quad->vertex[2]);
                         PSMTXMultVec(DListQuadMatrix(jobj), &pos[3], &quad->vertex[3]);
                         quad->flags = 0;
-                        quad->value1 = lbl_806D927C;
-                        quad->value2 = lbl_806D927C;
+                        quad->value1 = 0.0f;
+                        quad->value2 = 0.0f;
                         ++count;
                         used = 0;
                         if (count >= capacity) return count;
@@ -898,15 +891,15 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
             }
         }
     }
-    center.x=lbl_806D9264*(hi.x+lo.x);
-    center.y=lbl_806D9264*(hi.y+lo.y);
-    center.z=lbl_806D9264*(hi.z+lo.z);
+    center.x=0.5f*(hi.x+lo.x);
+    center.y=0.5f*(hi.y+lo.y);
+    center.z=0.5f*(hi.z+lo.z);
     if (j) {
         if (j->flags & 0xe00) switch (j->flags & 0xe00) {
-        case 0x200: center.x=lbl_806D927C; center.y=lbl_806D927C; center.z=lbl_806D927C; break;
-        case 0x400: center.x=lbl_806D927C; center.z=lbl_806D927C; break;
-        case 0x600: center.y=lbl_806D927C; center.z=lbl_806D927C; break;
-        case 0x800: center.x=lbl_806D927C; center.y=lbl_806D927C; break;
+        case 0x200: center.x=0.0f; center.y=0.0f; center.z=0.0f; break;
+        case 0x400: center.x=0.0f; center.z=0.0f; break;
+        case 0x600: center.y=0.0f; center.z=0.0f; break;
+        case 0x800: center.x=0.0f; center.y=0.0f; break;
         }
         SetupMatrix__Bounds(j); PSMTXMultVec((void *)j->mtx[0],&center,&center);
         SetupMatrix__Bounds(j); PSMTXMultVec((void *)j->mtx[0],&lo,&lo);
@@ -1176,7 +1169,7 @@ extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y) {
 extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y) {
     float m[3][4];
     if (tobj != 0) {
-        PSMTXTrans(m, x, y, lbl_806D927C);
+        PSMTXTrans(m, x, y, 0.0f);
         PSMTXConcat(m, tobj->mtx, tobj->mtx);
     }
 }
@@ -1536,7 +1529,7 @@ void DebugDraw_ScreenFill(void *scene, unsigned char r, float depth, unsigned ch
     color.b = b;
     color.a = a;
     Scene3D_GetCameraPos(scene, &fov, &aspect);
-    h = depth * (float)tan(lbl_806D9260 * (lbl_806D9264 * fov));
+    h = depth * (float)tan(0.017453292f * (0.5f * fov));
     w = h * aspect;
     GXClearVtxDesc();
     GXSetVtxDesc(9, 1);
@@ -1554,7 +1547,7 @@ void DebugDraw_ScreenFill(void *scene, unsigned char r, float depth, unsigned ch
     } else {
         GXSetBlendMode(1, 4, 5, 0);
     }
-    PSMTXScale(mtx, lbl_806D9268, lbl_806D9268, lbl_806D9268);
+    PSMTXScale(mtx, 1.0f, 1.0f, 1.0f);
     GXSetCurrentMtx(0);
     GXLoadPosMtxImm(mtx, 0);
     GXBegin(0x80, 0, 4);
