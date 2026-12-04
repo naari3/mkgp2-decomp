@@ -1869,9 +1869,10 @@ piece of the port's C++ ABI bridge) and from typed members.
   stands (all 17 needed); nothing new was tried.
   Float pool groups lane 2 tried and left split (12-03/04), with the reason:
   (NokoNoko + NokoNoko_Init was merged on the second try, with the C++
-  headers read first.) HomingTarget_Update + HomingMarker: with
-  the rodata definitions visible, HomingTargetRef_Update takes one more
-  pooled base register (stwu -64 instead of -48). KartChoiceRequest +
+  headers read first; HomingTarget_Update + HomingMarker was merged later
+  by another lane, e45c49653. The 20 kart movement pieces are one
+  kartmove/KartMovement.cpp since b361cf365: GC/2.6 for all, auto_inline
+  off.) KartChoiceRequest +
   ChildDraw + ChildDtor: -inline deferred emits functions in reverse source
   order, so the merged file runs from clFaceRank's ctor down to
   clFRnkDisp::Request and the text and data match, but the extab output
