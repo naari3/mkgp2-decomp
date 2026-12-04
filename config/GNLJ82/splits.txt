@@ -75,28 +75,12 @@ game/BackupBuffer_InitAsTexture.c:
 	extabindex  start:0x8001F43C end:0x8001F448
 	.text       start:0x8002D760 end:0x8002D7DC
 
-game/Frame.c:
-	extab       start:0x80005740 end:0x80005780
-	extabindex  start:0x8001F448 end:0x8001F478
-	.text       start:0x8002D7DC end:0x8002DC7C
-
-game/Game_Shutdown.c:
-	extab       start:0x80005780 end:0x80005788
-	extabindex  start:0x8001F478 end:0x8001F484
-	.text       start:0x8002DC7C end:0x8002DD58
-
 game/BootDispatcher.cpp:
-	extab       start:0x80005788 end:0x80005858
-	extabindex  start:0x8001F484 end:0x8001F490
-	.text       start:0x8002DD58 end:0x8002F640
-	.rodata     start:0x802E8F48 end:0x802E9650
+	extab       start:0x80005740 end:0x80005880
+	extabindex  start:0x8001F448 end:0x8001F4CC
+	.text       start:0x8002D7DC end:0x8002F9B4
+	.rodata     start:0x802E8F48 end:0x802E96A8
 	.data       start:0x803F5670 end:0x803F5698
-
-game/HeapStats.c:
-	extab       start:0x80005858 end:0x80005880
-	extabindex  start:0x8001F490 end:0x8001F4CC
-	.text       start:0x8002F640 end:0x8002F9B4
-	.rodata     start:0x802E9650 end:0x802E96A8
 
 game/SeqMenuScene.c:
 	extab       start:0x80005880 end:0x800058A0
@@ -4721,28 +4705,13 @@ game/DisplayBuffersReset.c:
 game/G2DSprite_GetWrapSize.c:
 	.text       start:0x801F6574 end:0x801F6588
 
-game/OverlayViewSetup.cpp:
-	extab       start:0x800174F4 end:0x800174FC
-	extabindex  start:0x80028ED4 end:0x80028EE0
-	.text       start:0x801F6588 end:0x801F6790
-	.bss        start:0x80679698 end:0x806796F0
-
-game/GXSavedState_Restore.c:
-	extab       start:0x800174FC end:0x80017504
-	extabindex  start:0x80028EE0 end:0x80028EEC
-	.text       start:0x801F6790 end:0x801F6804
-
-game/NamCamTexture_ctor.c:
-	extab       start:0x80017504 end:0x8001750C
-	extabindex  start:0x80028EEC end:0x80028EF8
-	.text       start:0x801F6804 end:0x801F6860
-
 game/clTPLLoad.cpp:
-	extab       start:0x8001750C end:0x80017538
-	extabindex  start:0x80028EF8 end:0x80028F1C
-	.text       start:0x801F6860 end:0x801F6BD0
+	extab       start:0x800174F4 end:0x80017538
+	extabindex  start:0x80028ED4 end:0x80028F1C
+	.text       start:0x801F6588 end:0x801F6BD0
 	.rodata     start:0x803BED98 end:0x803BEDB0
 	.data       start:0x804E54F0 end:0x804E5518
+	.bss        start:0x80679698 end:0x806796F0
 	.sdata      start:0x806D0090 end:0x806D00A0
 	.sdata2     start:0x806DA700 end:0x806DA708
 

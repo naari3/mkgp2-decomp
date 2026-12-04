@@ -58,7 +58,7 @@ extern short g_namCamPhotoPosX, g_namCamPhotoPosY;
 extern float g_namCamFrameScale;
 void NamCamTexture_ctor(void *);
 void OverlayView_Setup(int);
-void GXSavedState_Restore(void *);
+void NamCamTexture_Restore(void *);
 void NamCam_TickCountdown(NamCamFlow *);
 void NamCam_DrawLabels(NamCamFlow *);
 void NamCam_DrawPrompt(NamCamFlow *);

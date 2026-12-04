@@ -116,15 +116,19 @@ extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, lbl_806D0F96, lbl_806D0F97;
 extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, g_backupBufferCopyEnabled;
 extern BootTimer *g_bootTimer;
-extern const float lbl_806D2294, SAFE, lbl_806D22A8;
+/* The float pool 0x806D2290..0x806D22C0 is this file's, but one value in it
+ * (0.0f at 0x806D22A0, between the tick conversion constant and 1/60) is
+ * used by no code that survives, so the pool stays in autodata; see
+ * docs/thread_tips.md. */
+extern const float lbl_806D2294, SAFE, lbl_806D22A8, lbl_806D22B4;
 extern const char lbl_806D22AC[4];
+extern const char lbl_806D2290[4];
 extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
 extern BootColor g_frameClearColor;
 extern void *g_cardTaskManager, *g_displayContext, *g_clGameInstance;
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
-extern const char lbl_806D2290[4];
 
 }
 
@@ -169,8 +173,8 @@ static const char lbl_802E94D4[0xB] = "Ms.PAC-MAN";
 static const char lbl_802E94E0[0xE] = "Take Standard";
 static const char lbl_802E94F0[0x9] = "Take All";
 static const unsigned char lbl_802E94FC[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1,1,1,1};
-extern "C" const char lbl_802E950C[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
-extern "C" const char lbl_802E9538[0x30] = "clLibrary::backupBuffer error buffer size over\n";
+static const char lbl_802E950C[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
+static const char lbl_802E9538[0x30] = "clLibrary::backupBuffer error buffer size over\n";
 extern "C" const char lbl_802E9568[0xF] = "MAIN  BD ID %s";
 extern "C" const char lbl_802E9578[0xF] = "MEDIA BD ID %s";
 static const char lbl_802E9588[0x10] = "wake test mode\n";
@@ -182,6 +186,11 @@ static const char lbl_802E95F4[0x26] = "------------------------------------\n";
 static const char lbl_802E961C[0x18] = "all   %d[kb] %f[Mb] %s\n";
 static const char lbl_802E9634[0xE] = "max   %d[kb]\n";
 static const char lbl_802E9644[0xA] = "block %d\n";
+static const char lbl_802E9650[0x14] = "lv %d id %d msg:%s\n";
+/* Three strings nothing in the linked program uses. */
+static const char lbl_802E9664[0x18] = "all alloc memory %d[kb]";
+static const char lbl_802E967C[0x18] = "max alloc memory %d[kb]";
+static const char lbl_802E9694[0x14] = "memory block     %d";
 
 static const char *g_bootNoticeLines[10] = {
     lbl_802E8F48, lbl_806D2290, lbl_802E8F5C, lbl_802E8F80,
@@ -199,66 +208,24 @@ inline void operator delete(void *p) { MemoryManager_TimedFree(p); }
 
 #define SCOPEDTIMER_DIVISOR lbl_806D2294
 #include "game/types/ScopedTimer.h"
-class BootWait {
-    unsigned int start;
-public:
-    void Start() { start=OSGetTick(); }
-    ~BootWait() {}
-    unsigned char Done() {
-        return (float)(((OSGetTick()-start)*8)/
-            ((*(unsigned int *)0x800000F8/4)/125000))/lbl_806D2294 >= SAFE;
-    }
-};
-class BootCardManager {
-    unsigned char data[0x14];
-public:
-    BootCardManager(unsigned char, int, int);
-};
-class BootDisplay {
-    unsigned char data[0xD8];
-public:
-    BootDisplay();
-};
-class BootNotice {
-public:
-    int remaining;
-    void *display;
-    BootNotice() {
-        remaining=599;
-        if (!g_displayContext) g_displayContext=new BootDisplay;
-        display=g_displayContext;
-    }
-    ~BootNotice() {
-        if (!g_displayContext) {
-            DisplayContext_Dtor(g_displayContext,1);
-            g_displayContext=0;
-        }
-    }
-    unsigned char Done() {
-        if (remaining<=0) return 1;
-        --remaining;
-        return 0;
-    }
-    void Draw() {
-        if (display) {
-            unsigned int y;
-            const char **line;
-            unsigned int i;
-            line = g_bootNoticeLines;
-            for (i = 0, y = 32; i < 10; ++i, ++line, y += 36) {
-                DrawText(display, 78, y, 7, lbl_806D22A8, *line);
-            }
-            DrawText(display,588,24,7,lbl_806D22A8,lbl_806D22AC,remaining/60);
-            DisplayContext_Flush(display);
-        }
-    }
-};
+#include "game/BootDispatcher_classes.h"
 struct BootTextBuffer {
     unsigned int field0, field4, field8, fieldC, width, height;
     BootTextBuffer() { field4=0; field8=0; width=11; height=14; field0=0; }
 };
 extern "C" BootTextBuffer *g_bootTextBuffer;
 struct BootShutdownObject { virtual void Destroy(int); };
+
+static inline unsigned char BootState_IsDue(void)
+{
+    BootTimer *timer = g_bootTimer;
+    if ((float)((OSGetTick() - timer->lastTick) * 8 /
+                (*(unsigned int *)0x800000F8 / 4 / 125000)) /
+            lbl_806D2294 >= SAFE) {
+        return 1;
+    }
+    return 0;
+}
 
 static inline void RefreshBootState() {
     AcLib_Update();
@@ -267,37 +234,12 @@ static inline void RefreshBootState() {
     g_bootState=*src;
     timer->lastTick=OSGetTick();
 }
-static inline void CopyFrame() {
-    if (g_backupBufferCopyEnabled==1) {
-        ScopedTimer timer(21);
-        if ((unsigned int)g_backupBufferTexture & 31) {
-            DebugPrintf(lbl_802E950C);
-            return;
-        }
-        if (GXGetTexBufferSize(640,480,4,0,0)>0x96000) {
-            DebugPrintf(lbl_802E9538);
-            return;
-        }
-        GXSetTexCopySrc(0,0,640,480);
-        GXSetTexCopyDst(640,480,4,0);
-        GXCopyTex(g_backupBufferTexture,0);
-    }
-}
 static inline void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
-static inline void FinishFrame() {
-    if (g_bootStatsOverlay==1) {
-        OverlayText(1,12,28,lbl_802E9568,&g_bootState.f18);
-        OverlayText(1,12,29,lbl_802E9578,&g_bootState.f2C);
-    }
-    GXDrawDone();
-    ZProbe_SampleAll();
-    SetBootColor(g_frameClearColor);
-    HSD_VICopyXFBAsync(0);
-    HSD_VIDrawDoneXFBAll();
-    VIWaitForRetrace();
-    GXInvalidateTexAll();
+
+extern "C" void Frame_UpdatePerFrameState(void)
+{
     void *card=Sci2Card_Singleton_Get();
     if (card) {
         unsigned char active;
@@ -315,7 +257,51 @@ static inline void FinishFrame() {
     FrameUpdate();
     CreditMgr_PollInsertAndPlay(0);
 }
-static inline void Shutdown() {
+
+extern "C" void Frame_PostDrawOverlay(void)
+{
+    if (g_bootStatsOverlay==1) {
+        OverlayText(1,12,28,lbl_802E9568,&g_bootState.f18);
+        OverlayText(1,12,29,lbl_802E9578,&g_bootState.f2C);
+    }
+    GXDrawDone();
+    ZProbe_SampleAll();
+    SetBootColor(g_frameClearColor);
+    HSD_VICopyXFBAsync(0);
+    HSD_VIDrawDoneXFBAll();
+    VIWaitForRetrace();
+    GXInvalidateTexAll();
+}
+
+extern "C" void Frame_PostDraw_BackupBuffer(void)
+{
+    fn_802D47E8();
+    SpriteHandlePool_GC();
+    if (g_frameHooks.end) g_frameHooks.end->Tick();
+    if (g_backupBufferCopyEnabled==1) {
+        ScopedTimer timer(21);
+        if ((unsigned int)g_backupBufferTexture & 31) {
+            DebugPrintf(lbl_802E950C);
+            return;
+        }
+        if (GXGetTexBufferSize(640,480,4,0,0)>0x96000) {
+            DebugPrintf(lbl_802E9538);
+            return;
+        }
+        GXSetTexCopySrc(0,0,640,480);
+        GXSetTexCopyDst(640,480,4,0);
+        GXCopyTex(g_backupBufferTexture,0);
+    }
+}
+
+extern "C" void Frame_Begin(void)
+{
+    if (g_frameHooks.begin) g_frameHooks.begin->Tick();
+    HSD_StartRender(0);
+}
+
+extern "C" void Game_Shutdown(void)
+{
     GXDrawDone();
     PcbComm_Shutdown();
     FreeMediaBuffers();
@@ -465,20 +451,18 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         g_cardTaskManager=new BootCardManager(g_backupData.steeringPower!=0,card,other);
         int state=CardTaskManager_Tick(g_cardTaskManager);
         while (state==2) {
-            if (g_frameHooks.begin) g_frameHooks.begin->Tick();
-            HSD_StartRender(0);
+            Frame_Begin();
             CardTaskManager_RenderOverlay(g_cardTaskManager);
-            fn_802D47E8(); SpriteHandlePool_GC();
-            if (g_frameHooks.end) g_frameHooks.end->Tick();
-            CopyFrame();
-            FinishFrame();
+            Frame_PostDraw_BackupBuffer();
+            Frame_PostDrawOverlay();
+            Frame_UpdatePerFrameState();
             state=CardTaskManager_Tick(g_cardTaskManager);
             if (ServiceButton_Handler()==1) {
                 DebugPrintf(lbl_802E95C0);
                 state=3;
             }
         }
-        if (state==3) Shutdown();
+        if (state==3) Game_Shutdown();
     }
     CardTaskManager_Dtor(g_cardTaskManager,1);
     g_cardTaskManager=0;
@@ -496,31 +480,78 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     SetBootColor(g_frameClearColor);
     BootPCBCheck_Init();
     while (BootPCBCheck_Poll()) {
-        if (g_frameHooks.begin) g_frameHooks.begin->Tick();
-        HSD_StartRender(0);
+        Frame_Begin();
         BootPCBCheck_Display();
-        fn_802D47E8(); SpriteHandlePool_GC();
-        if (g_frameHooks.end) g_frameHooks.end->Tick();
-        CopyFrame();
+        Frame_PostDraw_BackupBuffer();
         Timer_Decrement(); PCBComm_Process(1,1);
-        FinishFrame();
-        if (ServiceButton_Handler()==1) Shutdown();
+        Frame_PostDrawOverlay();
+            Frame_UpdatePerFrameState();
+        if (ServiceButton_Handler()==1) Game_Shutdown();
     }
     BootNotice_CheckEnterCondition();
     if (!g_backupData.debugDisplay) {
         SetSyncTarget(55);
         BootNotice notice;
         while (!notice.Done()) {
-            if (g_frameHooks.begin) g_frameHooks.begin->Tick();
-            HSD_StartRender(0);
+            Frame_Begin();
             notice.Draw();
             for (int i=0;i<8;++i) SpriteHandle_DrawSingleLayer(i);
-            fn_802D47E8(); SpriteHandlePool_GC();
-            if (g_frameHooks.end) g_frameHooks.end->Tick();
-            CopyFrame();
+            Frame_PostDraw_BackupBuffer();
             Timer_Decrement(); PCBComm_Process(1,1);
-            FinishFrame();
+            Frame_PostDrawOverlay();
+            Frame_UpdatePerFrameState();
         }
     }
 }
 #pragma pop
+
+/* Keep this block here: a declaration behind BootDispatcher makes the
+ * compiler emit the queued destructors of BootNotice and BootWait now, which
+ * is where their exception tables are (docs/thread_tips.md). */
+extern "C" {
+void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
+extern void *__OSCurrHeap;
+extern int BootStateStruct_RefreshIfDue_bss_806D0FA4;
+extern signed char BootStateStruct_RefreshIfDue_bss_806D0FA8;
+}
+
+extern "C" void BootStateStruct_RefreshIfDue(void)
+{
+    if (!BootStateStruct_RefreshIfDue_bss_806D0FA8) {
+        BootStateStruct_RefreshIfDue_bss_806D0FA4 = 0;
+        BootStateStruct_RefreshIfDue_bss_806D0FA8 = 1;
+    }
+    if (BootState_IsDue() == 1) {
+        BootTimer *timer;
+        AcLib_Update();
+        g_bootState = *AmSys_GetInfo();
+        timer = g_bootTimer;
+        timer->lastTick = OSGetTick();
+    }
+}
+
+extern "C" int HeapStats_DumpForTag(const char *tag)
+{
+    int total;
+    int used;
+    int count;
+
+    DebugPrintf(lbl_802E95F4);
+    MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
+    total /= 1024;
+    used /= 1024;
+    DebugPrintf(lbl_802E961C, total, tag, (float)total * lbl_806D22B4);
+    DebugPrintf(lbl_802E9634, used);
+    DebugPrintf(lbl_802E9644, count);
+    return 0;
+}
+
+extern "C" int isJapanese(void)
+{
+    return 0;
+}
+
+extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
+{
+    DebugPrintf(lbl_802E9650, lv, id, msg);
+}

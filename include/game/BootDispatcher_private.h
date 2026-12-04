@@ -70,6 +70,19 @@ struct BootError {
 };
 struct BootHook { virtual void unused(); virtual void Tick(); };
 struct BootHooks { BootHook *begin, *end; };
-#include "game/types/BootColor.h"
+/* The clear colour is copied member by member, so the type has a written
+ * operator= (an implicit one makes the compiler queue the function that
+ * copies it and emit it late). */
+struct BootColor {
+    unsigned char r, g, b, a;
+    BootColor &operator=(const BootColor &o)
+    {
+        r = o.r;
+        g = o.g;
+        b = o.b;
+        a = o.a;
+        return *this;
+    }
+};
 struct BootVI { unsigned char pad00[0x48]; BootColor color; };
 #endif
