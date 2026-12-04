@@ -15,7 +15,7 @@ void JObj_Show(clNormal3D *, HSD_JObj *, int);
 void SoundMgr_PlaySE(int);
 void clNormal3D_Exec(clNormal3D *);
 void Object_DriveAnimMatrix(clNormal3D *);
-extern float lbl_806CEDBC, LakituStart_UpdateCountdown_data_806CEDB8, LakituStart_UpdateCountdown_data_806CEDCC;
+extern float lbl_806CEDBC, g_lakituStartReleaseFrame, g_lakituStartYawOffset;
 extern char lbl_802E9F54[];
 extern const char *g_lakituCountdownJointNames[6];
 extern unsigned char g_lakituStartAnimDone;
@@ -83,11 +83,11 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
         result.z = dir.z * offset.z + (dx * offset.x + eye.z);
         SetZ(Archive_GetRootJObj(self->model), result.z);
         Vec3f rotation;
-        rotation.y = LakituStart_UpdateCountdown_data_806CEDCC + (float)atan2(dir.x, dir.z);
+        rotation.y = g_lakituStartYawOffset + (float)atan2(dir.x, dir.z);
         SetYaw(Archive_GetRootJObj(self->model), rotation.y);
     }
     self->frame = Object_GetField8(self->model);
-    if (0.0f == self->released && self->frame >= LakituStart_UpdateCountdown_data_806CEDB8) {
+    if (0.0f == self->released && self->frame >= g_lakituStartReleaseFrame) {
         self->released = 1.0f;
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
@@ -172,7 +172,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     g_lakituDropStarted = 0;
     model = new clNormal3D(desc, 0);
     if (model) {
-        clNormal3D_SetScale(model, 0.0f, 0, LakituStart_Init_data_806CEDD0, 0.0f, 0.0f);
+        clNormal3D_SetScale(model, 0.0f, 0, g_lakituStartInitScale, 0.0f, 0.0f);
         float sz, sx;
         GetStartPosition(start, &sx, 0, &sz);
         matrix[0][3] = sx + g_lakituStartOffsetX;

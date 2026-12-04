@@ -117,8 +117,8 @@ extern const float lbl_806D3028, lbl_806D3038, lbl_806D303C, lbl_806D3040;
 extern const float lbl_806D3044, lbl_806D3048, lbl_806D304C, lbl_806D3050;
 extern const double lbl_806D3020, lbl_806D3030;
 extern const Vec TransitionEffect_rodata_80311CA0[];
-extern float TransitionEffect_DrawCarRouletteOverlay_bss_806D1170;
-extern signed char TransitionEffect_DrawCarRouletteOverlay_bss_806D1174;
+extern float g_carRouletteCamAngle;
+extern signed char g_carRouletteCamAngleInit;
 void *GetCourseScene3D();
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 void Object_SetJObjPositionXYZ(void *, float, float, float);
@@ -186,8 +186,8 @@ extern "C" {
 void OverlayView_Setup(int);
 void NamCamTexture_Restore(void *);
 void HSD_StateInvalidate(unsigned long);
-extern float TransitionEffect_RenderPass_bss_806D1160, TransitionEffect_RenderPass_bss_806D1168;
-extern signed char TransitionEffect_RenderPass_bss_806D1164, TransitionEffect_RenderPass_bss_806D116C;
+extern float g_transitionCamAngle3, g_transitionCamAngle6;
+extern signed char g_transitionCamAngle3Init, g_transitionCamAngle6Init;
 extern TransitionTextureVertex g_transitionQuadVerts[16];
 }
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *);
@@ -390,7 +390,7 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
     Mtx view;
     Mtx44 projection;
     ScreenProjection(projection);
-    ScreenRotatedCamera(view, camera, 15, &TransitionEffect_DrawCarRouletteOverlay_bss_806D1170, &TransitionEffect_DrawCarRouletteOverlay_bss_806D1174);
+    ScreenRotatedCamera(view, camera, 15, &g_carRouletteCamAngle, &g_carRouletteCamAngleInit);
     GXLoadTexObj(BackupBuffer_InitAsTexture(), GX_TEXMAP0);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
@@ -444,7 +444,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         GXSetCullMode(GX_CULL_BACK);
         ScreenProjection(projection1);
-        ScreenRotatedCamera(view1, camera, 3, &TransitionEffect_RenderPass_bss_806D1160, &TransitionEffect_RenderPass_bss_806D1164);
+        ScreenRotatedCamera(view1, camera, 3, &g_transitionCamAngle3, &g_transitionCamAngle3Init);
         GXLoadTexObj(BackupBuffer_InitAsTexture(), GX_TEXMAP0);
         GXSetNumTexGens(1);
         GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
@@ -518,7 +518,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetZCompLoc(GX_FALSE);
         GXSetCullMode(GX_CULL_BACK);
         ScreenProjection(projection4);
-        ScreenRotatedCamera(view4, camera, 6, &TransitionEffect_RenderPass_bss_806D1168, &TransitionEffect_RenderPass_bss_806D116C);
+        ScreenRotatedCamera(view4, camera, 6, &g_transitionCamAngle6, &g_transitionCamAngle6Init);
         ScreenTexturedMaterial();
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         GXSetNumChans(1);
