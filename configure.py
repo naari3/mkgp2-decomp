@@ -643,7 +643,7 @@ config.libs = [
             Object(Matching, "game/ItemAliasSprite.c", extab_padding=b""),
             Object(Matching, "game/FaceIcon_Reset.c"),
             Object(Matching, "game/clCSPartsYNWindow.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
-            Object(Matching, "game/ItemObject_NullTick.c"),
+            Object(Matching, "game/ItemAlias.c"),
             Object(Matching, "game/ISESlot.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline noauto"]),
             Object(Matching, "game/DebugTextOutput.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemUse_Gateway.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -747,7 +747,6 @@ config.libs = [
             Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemClassTable.c"),
             Object(Matching, "game/ItemModelTables.c"),
-            Object(Matching, "game/ItemAliasTable_LookupSlotIndex.c"),  #g2
             Object(Matching, "game/ItemObject_Tick_AwaitInitThenFree.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/AnimState.c", extab_padding=b""),  #g2
             Object(Matching, "game/HandOverItem_Tick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -758,7 +757,6 @@ config.libs = [
             Object(Matching, "game/Terrain_FlagsToTypeId.c"),  #g2
             Object(Matching, "game/Item_FireBall.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Terrain_FlagsToDebugString.c", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),  #g2
-            Object(Matching, "game/ItemTable_PopulateAliasedSlots.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/KartImpactRingItem_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_ChainShellPair.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/HitMessageOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),  #g2
@@ -1044,7 +1042,6 @@ config.libs = [
             # matched 1 fn at a time via sub-agent dispatch.
             Object(Matching, "game/ResourceTable_GetFlagsByte.c"),
             Object(Matching, "game/Archive_GetCurrent.c"),
-            Object(Matching, "game/ItemAlias.c"),
         ],
     },
     {

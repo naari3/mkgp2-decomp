@@ -1902,19 +1902,10 @@ game/SpriteSlot.c:
 	extabindex  start:0x80023888 end:0x80023978
 	.text       start:0x800D6568 end:0x800D748C
 
-game/ItemObject_NullTick.c:
-	.text       start:0x800D748C end:0x800D7490
-
 game/ItemAlias.c:
-	.text       start:0x800D7490 end:0x800D75F8
-
-game/ItemAliasTable_LookupSlotIndex.c:
-	.text       start:0x800D75F8 end:0x800D76E8
-
-game/ItemTable_PopulateAliasedSlots.c:
 	extab       start:0x8000B2BC end:0x8000B2C4
 	extabindex  start:0x80023978 end:0x80023984
-	.text       start:0x800D76E8 end:0x800D78FC
+	.text       start:0x800D748C end:0x800D78FC
 
 game/ItemObjectManager.c:
 	extab       start:0x8000B2C4 end:0x8000B35C
