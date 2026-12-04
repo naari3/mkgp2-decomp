@@ -4,7 +4,7 @@
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
-extern const char *clCGameDemoWC_Ctor_data_806CF2C8, *clCGameDemoWC_Ctor_data_806CF2CC;
+extern const char *g_challengeMapWCFile, *clCGameDemoWC_Ctor_data_806CF2CC;
 void KartItem_CancelAndQueueDefault(DemoDriver *);
 void SetAnimWallHitA(DemoDriver *);
 void SetAnimWallHitB(DemoDriver *);
@@ -32,9 +32,9 @@ clCGameDemoWC::clCGameDemoWC()
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(clCGameDemoWC_Ctor_data_806CF2C8, (-1.0f), 0.0f);
+    scene = new clACamera(g_challengeMapWCFile, (-1.0f), 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(clCGameDemoWC_Ctor_data_806CF2C8, 0);
+    normal = new clNormal3D(g_challengeMapWCFile, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);

@@ -8,7 +8,7 @@
 extern "C" {
 extern const char lbl_80356070[21] = "MH_challenge_map.dat";
 extern const char lbl_80356088[35] = "MH_challenge_demo_player_set_joint";
-extern const char *ChallengeDemoObj_data_806CF4E0;
+extern const char *g_challengeMapMHFile;
 extern const char *ChallengeDemoObj_data_806CF4E4;
 }
 
@@ -47,9 +47,9 @@ clCGameDemoMR::clCGameDemoMR() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(ChallengeDemoObj_data_806CF4E0, -1.0f, 0.0f);
+    scene = new clACamera(g_challengeMapMHFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(ChallengeDemoObj_data_806CF4E0, 0);
+    normal = new clNormal3D(g_challengeMapMHFile, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);

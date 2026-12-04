@@ -9,7 +9,7 @@
 extern "C" {
 static const char mapPath[] = "PL_challenge_map.dat";
 static const char jointName[] = "PL_challenge_player_set_joint";
-const char *ChallengeDemoTornado_data_806CF500 = mapPath;
+const char *g_challengeMapPLFile = mapPath;
 const char *ChallengeDemoTornado_data_806CF504 = jointName;
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
 void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
@@ -58,9 +58,9 @@ clCGameDemoPC::clCGameDemoPC() {
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();
-    scene = new clACamera(ChallengeDemoTornado_data_806CF500, -1.0f, 0.0f);
+    scene = new clACamera(g_challengeMapPLFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
-    normal = new clNormal3D(ChallengeDemoTornado_data_806CF500, 0);
+    normal = new clNormal3D(g_challengeMapPLFile, 0);
     clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);

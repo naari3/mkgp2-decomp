@@ -52,10 +52,10 @@ extern void SceneFog_Apply(void);
 extern void DebrisBurst_Draw(void *);
 extern void DemoVfx_Draw(void *);
 extern void HomingTarget_Draw(void *);
-extern float CGameCoin_8012BF5C_data_806CF58C;
-extern float CGameCoin_8012BF5C_data_806CF590;
-extern float CGameCoin_8012BF5C_data_806CF594;
-extern float CGameCoin_8012BF5C_data_806CF598;
+extern float g_koopaFlameOuterScale;
+extern float g_koopaFlameOuterAlpha;
+extern float g_koopaFlameInnerScale;
+extern float g_koopaFlameInnerAlpha;
 extern CoinVObj *g_screenEffect;
 extern CoinVObj *g_drawManager;
 extern const float lbl_806D7140;
@@ -170,11 +170,11 @@ extern float g_randTable64[];
 extern float g_randTable48[];
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern float Vec3_Dot(Vec3 *, Vec3 *);
-extern float KoopaFireball_Update_data_806CF578;
-extern float KoopaFireball_Update_data_806CF57C;
-extern float KoopaFireball_Update_data_806CF580;
-extern float KoopaFireball_Update_data_806CF584;
-extern float KoopaFireball_Update_data_806CF588;
+extern float g_koopaFlameScaleMin;
+extern float g_koopaFlameScaleRange;
+extern float g_koopaFlameVelScale;
+extern float g_koopaFlameGrowMin;
+extern float g_koopaFlameGrowRange;
 extern int g_koopaFireballCooldown;
 extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void HomingTarget_Update(void *);
@@ -235,8 +235,8 @@ extern struct HSD_JObj *ResolveJointByName(void *, const char *);
 extern void clNormal3D_SetScale(void *, float, int, float, float, float);
 extern unsigned long OSGetTick(void);
 extern void Object_SetJObjPositionXYZ(void *, float, float, float);
-extern float BossKoopa_Init_data_806CF570;
-extern float BossKoopa_Init_data_806CF574;
+extern float g_koopaFireballAngleOther;
+extern float g_koopaFireballAngleKoopa;
 extern void PSMTXIdentity(float (*)[4]);
 extern void *LinkedNode_GetField10_OrFallback(void *, int);
 extern void Object_RenderJObjEx(void *, void *, int);
@@ -413,8 +413,8 @@ static inline void KoopaFireball_Draw(KoopaFireball *self) {
         if (self->flames[i].life < 0.0f) {
             continue;
         }
-        scale = self->flames[i].scale * CGameCoin_8012BF5C_data_806CF58C;
-        alpha = self->flames[i].alpha * CGameCoin_8012BF5C_data_806CF590;
+        scale = self->flames[i].scale * g_koopaFlameOuterScale;
+        alpha = self->flames[i].alpha * g_koopaFlameOuterAlpha;
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
         PSMTXRotRad(rot, 'X', -0.7853982f);
@@ -424,8 +424,8 @@ static inline void KoopaFireball_Draw(KoopaFireball *self) {
         m[2][3] = self->flames[i].pos.z;
         Object_SetColorAlphaOnly(self->model, alpha, 0);
         GXChannel_PushTransform(&channel, m);
-        scale = self->flames[i].scale * CGameCoin_8012BF5C_data_806CF594;
-        alpha = self->flames[i].alpha * CGameCoin_8012BF5C_data_806CF598;
+        scale = self->flames[i].scale * g_koopaFlameInnerScale;
+        alpha = self->flames[i].alpha * g_koopaFlameInnerAlpha;
         if (self->flames[i].life < 10.0f) {
             alpha *= 0.1f * self->flames[i].life;
         }
@@ -638,17 +638,17 @@ static const struct KPDefaultCourse {
     unsigned char pad11[3];
 } s_defaultCourse = { 120, 5.0f, 20, 120, 1, { 0, 0, 0 } };
 /* .sdata: the tuning values, then the RTTI records. */
-float BossKoopa_Init_data_806CF570 = -18.0f;
-float BossKoopa_Init_data_806CF574 = -38.0f;
-float KoopaFireball_Update_data_806CF578 = 0.2f;
-float KoopaFireball_Update_data_806CF57C = 0.2f;
-float KoopaFireball_Update_data_806CF580 = 1.5f;
-float KoopaFireball_Update_data_806CF584 = 0.12f;
-float KoopaFireball_Update_data_806CF588 = 0.12f;
-float CGameCoin_8012BF5C_data_806CF58C = 1.0f;
-float CGameCoin_8012BF5C_data_806CF590 = 0.8f;
-float CGameCoin_8012BF5C_data_806CF594 = 0.7f;
-float CGameCoin_8012BF5C_data_806CF598 = 1.0f;
+float g_koopaFireballAngleOther = -18.0f;
+float g_koopaFireballAngleKoopa = -38.0f;
+float g_koopaFlameScaleMin = 0.2f;
+float g_koopaFlameScaleRange = 0.2f;
+float g_koopaFlameVelScale = 1.5f;
+float g_koopaFlameGrowMin = 0.12f;
+float g_koopaFlameGrowRange = 0.12f;
+float g_koopaFlameOuterScale = 1.0f;
+float g_koopaFlameOuterAlpha = 0.8f;
+float g_koopaFlameInnerScale = 0.7f;
+float g_koopaFlameInnerAlpha = 1.0f;
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check puts the RTTI names "clCGameKP",
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, after the default
@@ -1633,8 +1633,8 @@ extern "C" void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C size:0
                 self->flames[i].vel.z = mtx[2][2];
                 PSMTXRotRad(m, 'X', 0.017453292f * self->angle);
                 PSMTXMultVec(m, &self->flames[i].vel, &self->flames[i].vel);
-                self->flames[i].scale = KoopaFireball_Update_data_806CF57C * KoopaFireball_Rand64(self) + KoopaFireball_Update_data_806CF578;
-                self->flames[i].grow = KoopaFireball_Update_data_806CF588 * KoopaFireball_Rand48(self) + KoopaFireball_Update_data_806CF584;
+                self->flames[i].scale = g_koopaFlameScaleRange * KoopaFireball_Rand64(self) + g_koopaFlameScaleMin;
+                self->flames[i].grow = g_koopaFlameGrowRange * KoopaFireball_Rand48(self) + g_koopaFlameGrowMin;
                 self->flames[i].alpha = 1.0f - 0.2f * KoopaFireball_Rand48(self);
                 if (self->cooldown != 0) {
                     self->flames[i].alpha *= 0.5f;
@@ -1673,9 +1673,9 @@ extern "C" void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C size:0
     }
     for (i = 0; i < 64; i++) {
         if (self->flames[i].life >= 0.0f) {
-            self->flames[i].pos.x += self->flames[i].vel.x * KoopaFireball_Update_data_806CF580;
-            self->flames[i].pos.y += self->flames[i].vel.y * KoopaFireball_Update_data_806CF580;
-            self->flames[i].pos.z += self->flames[i].vel.z * KoopaFireball_Update_data_806CF580;
+            self->flames[i].pos.x += self->flames[i].vel.x * g_koopaFlameVelScale;
+            self->flames[i].pos.y += self->flames[i].vel.y * g_koopaFlameVelScale;
+            self->flames[i].pos.z += self->flames[i].vel.z * g_koopaFlameVelScale;
             if (self->flames[i].vel.y < 0.5f) {
                 self->flames[i].vel.y += 0.01f;
                 if (self->flames[i].vel.y > 0.5f) {
@@ -2035,14 +2035,14 @@ BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
         anims[2] = new clNormal3D(pool + 0x78C, 0);
         anims[3] = new clNormal3D(pool + 0x7AC, 0);
         fireball->jobj = ResolveJointByName(anims[1], pool + 0x7CC);
-        fireball->angle = BossKoopa_Init_data_806CF574;
+        fireball->angle = g_koopaFireballAngleKoopa;
     } else {
         anims[0] = new clNormal3D(pool + 0x7F4, 0);
         anims[1] = new clNormal3D(pool + 0x808, 0);
         anims[2] = new clNormal3D(pool + 0x820, 0);
         anims[3] = new clNormal3D(pool + 0x838, 0);
         fireball->jobj = ResolveJointByName(anims[1], pool + 0x850);
-        fireball->angle = BossKoopa_Init_data_806CF570;
+        fireball->angle = g_koopaFireballAngleOther;
     }
     clNormal3D_SetScale(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[0], 0.0f, 15.0f, 40.0f);
