@@ -3451,19 +3451,11 @@ game/PlayerData_CupRank.c:
 game/PlayerData_AllCupsCleared3rd.c:
 	.text       start:0x801D5C88 end:0x801D5D68
 
-game/GetCoinMilage.c:
-	.text       start:0x801D5D68 end:0x801D5F74
-
 game/PlayerData_GrantItem.c:
-	extab       start:0x800152F4 end:0x8001530C
-	extabindex  start:0x800280D0 end:0x800280F4
-	.text       start:0x801D5F74 end:0x801D670C
+	extab       start:0x800152F4 end:0x80015314
+	extabindex  start:0x800280D0 end:0x80028100
+	.text       start:0x801D5D68 end:0x801D67F4
 	.rodata     start:0x8039C718 end:0x8039D8C0
-
-game/PlayerProgress_MarkCourse.c:
-	extab       start:0x8001530C end:0x80015314
-	extabindex  start:0x800280F4 end:0x80028100
-	.text       start:0x801D670C end:0x801D67F4
 
 game/PlayerData.c:
 	extab       start:0x80015314 end:0x80015334
