@@ -3832,15 +3832,10 @@ game/bbox/clPacnflower.cpp:
 	.data       start:0x80495DA8 end:0x80495DD0
 	.sdata      start:0x806CFBE8 end:0x806CFBF8
 
-game/bitread/TaPassword_Read.c:
-	extab       start:0x80011E50 end:0x80011E88
-	extabindex  start:0x80026E70 end:0x80026EC4
-	.text       start:0x8018A8D4 end:0x8018B31C
-
-game/bitread/TaPassword_Build.c:
-	extab       start:0x80011E88 end:0x80011E90
-	extabindex  start:0x80026EC4 end:0x80026ED0
-	.text       start:0x8018B31C end:0x8018CD68
+game/bitread/TaPassword.c:
+	extab       start:0x80011E50 end:0x80011E90
+	extabindex  start:0x80026E70 end:0x80026ED0
+	.text       start:0x8018A8D4 end:0x8018CD68
 	.rodata     start:0x80377BC0 end:0x80377E60
 	.bss        start:0x80677EE8 end:0x80677F3C
 
