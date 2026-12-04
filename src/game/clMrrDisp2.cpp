@@ -457,8 +457,8 @@ extern "C" void clMrrDisp2_SetPath(clMrrDisp2 *self, RivalPath *path) {
         self->path = path;
         KartDriver *kart;
         for (int i = 0; i < 8; ++i) {
-            RivalPathEntry *entry = PathManager_GetEntrySubStruct(path, i);
-            if (!entry || entry->id == -1) continue;
+            PathEntry *entry = PathManager_GetEntrySubStruct(path, i);
+            if (!entry || entry->node == -1) continue;
             kart = entry->kart;
             if (!kart) continue;
             int slot = kart->slot;

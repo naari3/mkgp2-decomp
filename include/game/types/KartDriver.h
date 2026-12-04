@@ -88,7 +88,7 @@ struct KartDriver {
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char pad_244[0x4];
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
-    /* 0x24C */ int a24C;  /* RivalRun reads it as the rival's lap */
+    /* 0x24C */ int a24C;  /* RivalRun reads it as the rival's lap; clCrsDisp colours the map markers by it (team) */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */
@@ -104,7 +104,7 @@ struct KartDriver {
     /* 0x2B2 */ unsigned char pad_2B2[0x1];
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
     /* 0x2B4 */ int effectPhase;
-    /* 0x2B8 */ unsigned char goalReached;
+    /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
     /* 0x2B9 */ unsigned char pad_2B9[0x7];
     /* 0x2C0 */ long currentItemId;
     /* 0x2C4 */ signed char itemKind;

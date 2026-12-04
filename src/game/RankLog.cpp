@@ -112,7 +112,6 @@ extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *memset(void *p, int c, unsigned long n);
 extern void *Alloc(unsigned long size);
-extern void *g_rankLog;
 
 typedef struct TitleEntry {
     int type;
@@ -533,20 +532,15 @@ extern int clItemboxCheck_FindWithinRadiusXZ(void *zones, Vec *pos);
 /* clRankLog : teSingleton<clRankLog> (names from the game's RTTI,
  * tools/rtti_classes.py). The compiler emits both vtables, the base list,
  * the RTTI records and the class-name strings. */
-template <class T> class teSingleton {
-public:
-    teSingleton();
-    virtual ~teSingleton();
-};
-extern "C" void *g_rankLog;
-template <class T> inline teSingleton<T>::teSingleton() { g_rankLog = this; }
+#define TESINGLETON_DTOR_SPECIALIZED
+#include "game/types/teSingleton.h"
 template <> teSingleton<clRankLog>::~teSingleton();
 
 #include "game/types/clRankLog.h"
 
 static inline clRankLog *tracker(void)
 {
-    return (clRankLog *)SINGLETON_INSTANCE(g_rankLog);
+    return SINGLETON_INSTANCE(teSingleton<clRankLog>::ms_instance);
 }
 
 extern "C" {

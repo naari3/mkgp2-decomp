@@ -4789,14 +4789,9 @@ C_REGION_BEGIN
 
 C_REGION_END
 /* clGame: the race context singleton. */
-template <class T> class teSingleton {
-public:
-    teSingleton();
-    virtual ~teSingleton();
-};
+#define TESINGLETON_DTOR_SPECIALIZED
+#include "game/types/teSingleton.h"
 class clGame;
-extern "C" teSingleton<clGame> *g_clGameInstance;
-template <class T> inline teSingleton<T>::teSingleton() { g_clGameInstance = this; }
 template <> teSingleton<clGame>::~teSingleton();
 class clGame : public teSingleton<clGame> {
 public:
@@ -4818,11 +4813,11 @@ template <> teSingleton<clGame>::~teSingleton() {}
 
 extern "C" clGame *RaceContext_EnsureSingleton(void)
 {
-    teSingleton<clGame> *instance = SINGLETON_INSTANCE(g_clGameInstance);
+    clGame *instance = SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
     if (instance == 0) {
         new clGame;
     }
-    return (clGame *)SINGLETON_INSTANCE(g_clGameInstance);
+    return (clGame *)SINGLETON_INSTANCE(teSingleton<clGame>::ms_instance);
 }
 #pragma auto_inline reset
 

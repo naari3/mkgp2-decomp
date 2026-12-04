@@ -3,11 +3,7 @@
 #include "game/FlowScene.h"
 
 #include "game/types/clFaceEffect.h"
-struct RivalPathEntry {
-    int field00, id;
-    char pad08[0x88];
-    KartDriver *kart;
-};
+#include "game/types/PathEntry.h"
 struct RivalPath;
 struct clMrrFace {
     virtual ~clMrrFace();
@@ -47,7 +43,7 @@ void *GetEnemyParam();
 int *AI_GetItemList(void *, int, int, int, int);
 }
 extern "C" {
-RivalPathEntry *PathManager_GetEntrySubStruct(RivalPath *, int);
+PathEntry *PathManager_GetEntrySubStruct(RivalPath *, int);
 int GetDisplayBufferIndex();
 unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
 unsigned char FaceEffect_GetSlotRes(int *, int *, int *, int, int);

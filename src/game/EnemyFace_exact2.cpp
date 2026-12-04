@@ -38,7 +38,7 @@ clEnemyFace::clEnemyFace(void *path, int p) : state(1), param(p), holder(0) {
     for (int i = 0; i < 4; i++) {
         PathEntry *e = PathManager_GetEntrySubStruct(path, i);
         karts[i] = 0;
-        if (e && e->id != -1) {
+        if (e && e->node != -1) {
             int slot = e->kart->slot;
             if (slot != GetDisplayBufferIndex(e->kart) && slot != 6) {
                 karts[i] = e->kart;
