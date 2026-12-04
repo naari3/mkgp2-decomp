@@ -4308,7 +4308,7 @@
     "@714": "@etb_8001E1CC",
     "@715": "@eti_8002B4FC"
   },
-  "src/game/KartChoiceRequest.cpp": {
+  "src/game/KartChoice.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "Value__14clFloatCounterFv": "Tween_GetValue",
