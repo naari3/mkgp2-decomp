@@ -4216,7 +4216,7 @@ game/TextRenderer_Draw.cpp:
 	extabindex  start:0x8002906C end:0x80029078
 	.text       start:0x801F8A34 end:0x801F8D58
 
-game/CardCharTable.c:
+game/CardChar.c:
 	.text       start:0x801F8D58 end:0x801F8E58
 	.data       start:0x804E83C0 end:0x804EB6B0
 
@@ -5196,7 +5196,7 @@ game/clRecDisp.cpp:
 	.sdata      start:0x806D0860 end:0x806D0878
 	.sdata2     start:0x806DBF28 end:0x806DBF40
 
-game/RaceDigitListErase.cpp:
+game/RaceDigitList.cpp:
 	extab       start:0x8001DA34 end:0x8001DA44
 	extabindex  start:0x8002B2EC end:0x8002B304
 	.text       start:0x80247B8C end:0x80247CFC
