@@ -410,6 +410,12 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
     register (139-149 lines); `right` passed into the helper, or the helper
     with its own index, is 20-292. Passing the index as `int &` matches but is
     the same fake as the pointer.
+    Also tried: a named `right` local inside Chain_UpdateEnds (taking only
+    `ends`) with the caller loop (5 lines), and the helper taking the index
+    by value (0 or the caller's `i`, 20 lines: index/cursor/right rotate).
+    Only the caller's own `i` gets r29, so the index has to be the caller's,
+    and a named `right` has to be a helper's local; no natural form found
+    that has both.
 - Left without a new idea (shapes from the permuter or traced passes, see their
   comments): clGame (5: ctor slot/rank temporaries, lap resets with
   opt_dead_assignments, shared loop index), CarBodyDamage ArmCrossCopy
