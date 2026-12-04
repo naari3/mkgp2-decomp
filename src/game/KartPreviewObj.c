@@ -368,19 +368,7 @@ KartPreviewParts *KartPreview_dtor(KartPreviewParts *self, short flag)
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
 
-struct JObj {
-    unsigned char pad0[0x14];
-    unsigned int flags;
-    unsigned char pad18[0x48];
-    float ty;
-};
-
-#include "game/types/clNormal3D.h"
-
-struct KartTireFX {
-    unsigned char _opaque[0xC4];
-    KartTireFX(int id, int flags, JObj *fl, JObj *fr, JObj *rl, JObj *rr);
-};
+#include "game/types/KartTireFX.h"
 
 #include "game/types/KartModelFiles.h"
 
@@ -395,22 +383,22 @@ struct ChallengeScene {
     int id;
     unsigned char padEC[0x38];
     clNormal3D *extra;
-    JObj *extraJoint;
-    JObj *engine;
-    JObj *cartBody;
+    HSD_JObj *extraJoint;
+    HSD_JObj *engine;
+    HSD_JObj *cartBody;
     float scale;
     float scale2;
     float engineY;
     float bodyY;
-    JObj *tireFL;
-    JObj *tireFR;
-    JObj *tireRL;
-    JObj *tireRR;
+    HSD_JObj *tireFL;
+    HSD_JObj *tireFR;
+    HSD_JObj *tireRL;
+    HSD_JObj *tireRR;
     unsigned char pad154[4];
-    JObj *handGoo;
-    JObj *handPa;
-    JObj *handFin;
-    JObj *rHandNull;
+    HSD_JObj *handGoo;
+    HSD_JObj *handPa;
+    HSD_JObj *handFin;
+    HSD_JObj *rHandNull;
 };
 
 extern "C" {
@@ -435,12 +423,12 @@ void __assert(const char *file, int line, const char *cond);
 void KartPreview_Clear(KartPreviewParts *s);
 KartModelFiles *GetKartModelNameEntry(int id, int variant);
 CharacterDataEntry *GetCharacterDataEntry(int id);
-JObj *ResolveJointByName(clNormal3D *obj, const char *name);
+HSD_JObj *ResolveJointByName(clNormal3D *obj, const char *name);
 void KartTireFX_SetVisibleAll4Wheels(KartTireFX *fx, int visible);
 void clNormal3D_SetScale(clNormal3D *obj, float t, int anim, float a, float b, float c);
 }
 
-static inline bool JObjMtxIsDirty(JObj *jobj) {
+static inline bool JObjMtxIsDirty(HSD_JObj *jobj) {
     bool result;
     if (jobj == 0) {
         __assert(lbl_806D70C8, 0x25D, lbl_806D70D0);
@@ -452,21 +440,21 @@ static inline bool JObjMtxIsDirty(JObj *jobj) {
     return result;
 }
 
-static inline void JObjSetupMatrix(JObj *jobj) {
+static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
         return;
     }
     if (JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub((HSD_JObj *)jobj);
+        HSD_JObjSetupMatrixSub(jobj);
     }
 }
 
-static inline float JObjGetWorldY(JObj *jobj) {
+static inline float JObjGetWorldY(HSD_JObj *jobj) {
     if (jobj == 0) {
         __assert(lbl_806D70C8, 0x47C, lbl_806D70D0);
     }
     JObjSetupMatrix(jobj);
-    return jobj->ty;
+    return jobj->mtx[1][3];
 }
 
 extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *anim) {
@@ -496,7 +484,7 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
         }
     }
     Object_DriveAnimAndSkin(s->hand, lbl_806D70F0, lbl_806D70E0, s->parts[0]);
-    ObjectTree_BlendOrCopy_Timed(s->body, (JObj *)Archive_GetRootJObj(s->hand), (JObj *)Archive_GetRootJObj(s->body), lbl_806D70E0, 0);
+    ObjectTree_BlendOrCopy_Timed(s->body, (HSD_JObj *)Archive_GetRootJObj(s->hand), (HSD_JObj *)Archive_GetRootJObj(s->body), lbl_806D70E0, 0);
     s->tireFL = ResolveJointByName(s->kart, mario_cart_tire_fl_joint[s->id]);
     s->tireFR = ResolveJointByName(s->kart, mario_cart_tire_fr_joint[s->id]);
     s->tireRL = ResolveJointByName(s->kart, mario_cart_tire_rl_joint[s->id]);

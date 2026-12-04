@@ -10439,7 +10439,7 @@
     "@106": "@eti_800248B4"
   },
   "src/game/KartPreviewObj.c": {
-    "__ct__10KartTireFXFiiP4JObjP4JObjP4JObjP4JObj": "KartTireFX_Ctor",
+    "__ct__10KartTireFXFiiP8HSD_JObjP8HSD_JObjP8HSD_JObjP8HSD_JObj": "KartTireFX_Ctor",
     "@224": "@etb_8000C698",
     "@225": "@eti_80024A28",
     "@258": "@etb_8000C6A0",
