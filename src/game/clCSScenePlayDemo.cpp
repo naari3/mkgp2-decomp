@@ -350,7 +350,7 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
 extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     SpriteHandle_ResetAll();
     DrawManager_GetOrCreate();
-    fn_801E93A0();
+    EnemyItemDegu_ResetItemCycle();
     ReplayRandCursor_Reset(REG_ARGS1(0));
     ProcessSystemTick(0);
     unsigned int *seed = HSD_RandSeedPtr;

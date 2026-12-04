@@ -39,7 +39,7 @@ template <class T> struct Own {
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
-/* Row of text sprites (ctor TextRow_ctor, dtor dtor_80217404). */
+/* Row of text sprites (ctor TextRow_ctor, dtor __dt__7TextRowFv). */
 struct TextRow {
     PtrVec<TextSprite *> sprites;
     int layer;

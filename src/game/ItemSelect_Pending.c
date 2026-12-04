@@ -127,3 +127,12 @@ int ItemSelect_StartRouletteSpin(ItemSelect *self, KartDriver *kart, int unused,
     self->spinning = 1;
     return self->slot;
 }
+
+extern void ItemSelectChildSprite_Draw(void *);
+
+void ItemSelect_DrawUIHelperIfActive(ItemSelect *self)
+{
+    if (self->hud != 0) {
+        ItemSelectChildSprite_Draw(self->hud);
+    }
+}

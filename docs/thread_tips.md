@@ -1311,5 +1311,83 @@ Not done, with what is known:
   `__sinit`: BattleContinueSceneTimer.cpp and clCSSceneNextRaceBTTimer.cpp
   are folded into their files (define the dynamic const in the file, give
   the unit the `.ctors` and `.sbss` ranges, rename `__sinit_<old>_cpp` in
-  symbols.txt). Left: PathFollowerCooldown.cpp (lane 3) and the clMnCard
+  symbols.txt). PathFollowerCooldown.cpp is folded into PathFollower.cpp
+  (12-04). Left: the clMnCard
   ones (lane 2; CardCreditFlow needs `-sym on`, see docs/open_work.md).
+
+### Batch joins (2026-12-04)
+
+Candidates: units adjacent in .text with the same name stem and the same
+flags (list made from splits.txt and configure.py). Each group went through
+`tools/join_units.py`, then a compile and a per-function comparison with
+the dol; a group stays only when the file compiles as it is and every
+function is equal. A callee that is now visible to its caller and was not
+expanded in the target shows up as a difference, which is the evidence
+against that join. The full build still decides: ZoneList.c +
+ZoneList_Attract.cpp passed the function comparison and the dol differed
+(text, extab, .rodata, .data of the unit), so it was taken out again, cause
+not looked at yet.
+
+Joined: NamCam.c (3 units), CoinEvent.cpp (2), PcbIdToIp.c (2), TaRecord.c
+(2), SoundMgr_SE.c (2), CSParts_PlayTrack.c (2), misc3d/Backup_Region.c
+(2), misc3d/RainScreen.c (3), PlayerProgress_MarkCourse.c (2),
+SpritePairOwner.cpp (2), TaskBuckets.cpp (2). Files named after one
+function were renamed to the stem.
+
+Not joined, only because two blocks declare the same thing differently
+(fix the declarations, then join): QuadFrame_FromPackedCorners +
+FromCornerPtrs, MemoryManager_Alloc + TimedFree + New,
+Backup_LoadFromMemoryOrInit + PublishShadowCopy + GetMinutesSinceBoot,
+PlayStats_Accumulate + Counters + Session, ZoneVisibilityUpdate +
+ZoneVisibility, PcbLink_Destroy + GetInstance, CupRoundTable_Destroy +
+GetInstance, SpriteAnimParamBlock + SpriteAnimHandle*. Units built with
+`-inline deferred` need the blocks in reverse order, which join_units.py
+does not do (ChallengeDemoTornado + Ura, the DrawEffect*Fx units).
+
+After a failed build with renamed or removed units,
+build/GNLJ82/config.json is stale: configure.py stops with "Missing
+configuration for ..." and trial compiles report "no compile command".
+Put the tree back to main and run `bash tools/helpers/b.sh` once.
+
+Lanes for joins since 12-04: thread B below .text 0x801D0000, lane 2 at
+0x801D0000 and above plus card / Flow / menu / HUD / text units.
+
+Second batch (same day; the first batch is commit 49b0bc075, whose title
+"splits order" is a slip): candidates whose flags differ only in
+`-Cpp_exceptions on`, `-use_lmw_stmw on`, `-rostr` (join_units.py writes
+the pragmas). Joined: Scene3D.c (GetCameraPos + SetupProjection), MJObj.c
+(InitMember + SetColor), SuikaBallObj.c (+ Render), ShadowTree.c (Free +
+Clone). SoundMgr_SE.c + PlaySE_Positional + CountActiveSEInstances passed
+the function comparison but the joined object had one extab entry and 4
+bytes of pool less than the units (whole dol shifted by 0x20): taken out;
+the batch check compares section sizes with the split ranges since then. Stopped by declarations that differ between the blocks: Object.c +
+Object_DriveAnimAndSkin.cpp, NamCam_GetImageHandle.c + NamCam.c,
+InputCmdDetect.c + InputCmdLifetime.cpp, CourseBgm_Free + Load,
+Backup_Clear* (3), PlayStats_Clear + ShutdownStub + LoadOrInitForBoot,
+csAnim.c + csAnim_Reset.c, RainScreen.c + objview/RainScreen_Ctor.cpp.
+PathCursor.c + ResetToPath + Free + InitFromPath compiles but the check
+has no address for the stripped static `PathCursor_Sqrt` (teach
+batchjoin's check about stripped locals, then it probably joins).
+
+Hand-fixed joins (12-04): CourseBgm.c (Free + Load; the two blocks typed
+`g_courseBgm` differently), Backup_Clear.c (ClearBookkeeping + ClearHiScores
++ ClearAll), PlayStats_Clear.c (+ ShutdownStub + LoadOrInitForBoot),
+PlayStats.c (Accumulate + Counters + Session; the `BackupShadow` view of
+g_backupData became `(PlayStats *)g_backupData.stats`), NamCam.c (+
+GetImageHandle; the callers passed `int *` for its `char **`),
+SoundMgr_SE.c (+ PlaySE_Positional + CountActiveSEInstances), PathCursor.c
+(+ ResetToPath + Free + InitFromPath).
+
+A unit that has an extab range in splits.txt but no `-Cpp_exceptions on`
+(Backup_ClearHiScores, SoundMgr_PlaySE_Positional) got its table some other
+way; join_units.py now treats such a block as `exceptions on` and the
+compiler makes the entry. That was the cause of the SoundMgr_SE failure
+above.
+
+Left for lane 2: Backup_LoadFromMemoryOrInit + PublishShadowCopy +
+GetMinutesSinceBoot (the `BackupWords` word view of g_backupData in
+game/BackupShadowCopy.h against BackupData). Tried and not possible as is: csAnim.c +
+csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
+compiler's own out-of-line copy of the inline stand puts that copy right
+after its first caller (after CSAnim_ResetTrack), the target has it as the
+last function of the file after the constructor.

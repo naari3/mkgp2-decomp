@@ -37,7 +37,7 @@ inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, 
         if (p != 0 && (unsigned int)p->driver==o) { selfId=i; break; }
     }
 }
-extern "C" void fn_801E93A0() { g_deguItemIndex=0; }
+extern "C" void EnemyItemDegu_ResetItemCycle() { g_deguItemIndex=0; }
 
 void clEnemyItemDegu::Tick() {
     RaceSlot *obj;

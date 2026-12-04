@@ -1,6 +1,9 @@
 /* PcbConn: one TCP connection of the cabinet link (former units joined by
- * tools/join_units.py; the block comments name them). The views of the
- * connection object are not unified yet. */
+ * tools/join_units.py; the block comments name them). The C functions take
+ * the connection as TCPConn (types/PcbLinkSlot.h); the C++ destructor's
+ * class PcbConn below still spells the same layout with its own names. */
+
+#include "game/types/PcbLinkSlot.h"
 
 /* ---- PcbConn_GetStateName.c ---- */
 extern const char *PcbConnStateIdToName(int state_id);
@@ -14,22 +17,6 @@ const char *PcbConn_GetStateName(void *self)
 #pragma push
 #pragma use_lmw_stmw on
 /* Observed receive fields only; no complete TCPConn layout is claimed. */
-typedef struct TCPConnRecvView {
-    int socket;
-    unsigned char gap04[4];
-    int role;
-    int state;
-    unsigned char gap10[0x10];
-    int retries;
-    int readPosition;
-    int writePosition;
-    unsigned char gap2C[0x14];
-    unsigned char *buffer;
-    int capacity;
-    void *receiveBuffer;
-    unsigned char gap4C;
-    unsigned char pending;
-} TCPConnRecvView;
 
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
 extern unsigned int lbl_806DCF10;
@@ -45,28 +32,28 @@ extern int TCPConn_LogError(int result, int socket, const char *operation);
 extern void *memcpy(void *destination, const void *source, unsigned long length);
 extern void *memset(void *destination, int fill, unsigned long length);
 
-int TCPConn_PollRecvComplete(TCPConnRecvView *self)
+int TCPConn_PollRecvComplete(TCPConn *self)
 {
     int received;
     unsigned short *header;
-    if (self->pending == 0) return 0;
+    if (self->recvPending == 0) return 0;
     while (acPollResponse(self->socket) != 1) {}
     received = acReadResponse(self->socket);
     if (received > 0) {
-        AcSock_ReadRxBuf(self->receiveBuffer, self->buffer + self->writePosition, received);
+        AcSock_ReadRxBuf(self->ioBuffer, self->buffer + self->recvWritePosition, received);
     }
     if (received == 0) {
         self->state = 0;
     } else if (received < 0) {
-        if (++self->retries >= 180) self->state = 0;
+        if (++self->recvRetries >= 180) self->state = 0;
     } else {
-        self->writePosition += received;
-        self->retries = -1;
+        self->recvWritePosition += received;
+        self->recvRetries = -1;
     }
-    header = (unsigned short *)(self->buffer + self->writePosition);
+    header = (unsigned short *)(self->buffer + self->recvWritePosition);
     header[0] = 0;
     header[1] = 0;
-    self->pending = 0;
+    self->recvPending = 0;
     return received;
 }
 
@@ -108,25 +95,25 @@ static inline unsigned char TCPConn_Readable(int socket)
     return ready;
 }
 
-int TCPConn_PollRecv(TCPConnRecvView *self)
+int TCPConn_PollRecv(TCPConn *self)
 {
     int result;
-    if (self->role != 1) return 0;
+    if (self->mode != 1) return 0;
     if (self->socket < 0) return 0;
     if (self->buffer == 0) return 0;
     if (self->state != 6) return 0;
-    if (self->pending == 1) return 0;
+    if (self->recvPending == 1) return 0;
     memcpy(self->buffer, self->buffer + self->readPosition,
-           self->writePosition - self->readPosition);
-    self->writePosition -= self->readPosition;
+           self->recvWritePosition - self->readPosition);
+    self->recvWritePosition -= self->readPosition;
     self->readPosition = 0;
     if (TCPConn_Readable(self->socket) == 0) {
-        if (++self->retries >= 180) self->state = 0;
+        if (++self->recvRetries >= 180) self->state = 0;
         return 0;
     }
-    result = acRecv(self->socket, self->receiveBuffer,
-                    self->capacity - self->writePosition, 0);
-    self->pending = 1;
+    result = acRecv(self->socket, self->ioBuffer,
+                    self->bufferSize - self->recvWritePosition, 0);
+    self->recvPending = 1;
     return result;
 }
 #pragma pop
@@ -137,23 +124,18 @@ int TCPConn_PollRecv(TCPConnRecvView *self)
 #pragma readonly_strings on
 /* Wait for and consume a pending TCP acknowledgement, 0x80086CCC..0x80086D6C. */
 
-typedef struct PcbConnAckView {
-    int socket;
-    unsigned char pad_04[0x48];
-    unsigned char ackPending;
-} PcbConnAckView;
 
 extern int acPollResponse(int socket);
 extern int acReadResponse(int socket);
 extern int TCPConn_LogError(int result, int socket, const char *message);
 
 #pragma exceptions on
-int PcbConn_TryReceiveAck(PcbConnAckView *conn)
+int PcbConn_TryReceiveAck(TCPConn *conn)
 {
     int tries;
     int result;
 
-    if (conn->ackPending == 0) {
+    if (conn->sendPending == 0) {
         return 0;
     }
     tries = 0;
@@ -167,7 +149,7 @@ int PcbConn_TryReceiveAck(PcbConnAckView *conn)
         TCPConn_LogError(result, conn->socket, "send");
         return 0;
     }
-    conn->ackPending = 0;
+    conn->sendPending = 0;
     return 1;
 }
 #pragma pop
@@ -176,22 +158,6 @@ int PcbConn_TryReceiveAck(PcbConnAckView *conn)
 #pragma push
 #pragma use_lmw_stmw on
 /* Only fields observed by the send path are modeled. */
-typedef struct TCPConnSendView {
-    int socket;
-    unsigned char gap04[4];
-    int role;
-    int state;
-    unsigned char gap10[0x1C];
-    int writePosition;
-    int headerPosition;
-    unsigned char gap34[9];
-    unsigned char headerActive;
-    unsigned char gap3E[2];
-    unsigned char *buffer;
-    int capacity;
-    void *transferBuffer;
-    unsigned char pending;
-} TCPConnSendView;
 
 extern unsigned int lbl_806DCF10;
 extern unsigned int lbl_806DCF14;
@@ -237,30 +203,30 @@ static inline unsigned char TCPConn_Writable(int socket)
     return ready;
 }
 
-int TCPConn_PollSend(TCPConnSendView *self)
+int TCPConn_PollSend(TCPConn *self)
 {
     unsigned short *header;
-    if (self->role != 0) return 0;
+    if (self->mode != 0) return 0;
     if (self->socket < 0) return 0;
     if (self->buffer == 0) return 0;
-    if (self->pending == 1) return 0;
+    if (self->sendPending == 1) return 0;
     if (self->state != 6) return 0;
-    if (self->headerActive == 0 && self->role == 0 &&
-        self->capacity - self->writePosition > 4) {
-        header = (unsigned short *)(self->buffer + self->writePosition);
+    if (self->headerActive == 0 && self->mode == 0 &&
+        self->bufferSize - self->sendWritePosition > 4) {
+        header = (unsigned short *)(self->buffer + self->sendWritePosition);
         header[0] = 0xFFFF;
         header[1] = 4;
-        self->headerPosition = self->writePosition;
-        self->writePosition += 4;
+        self->headerPosition = self->sendWritePosition;
+        self->sendWritePosition += 4;
         self->headerActive = 1;
     }
     self->headerActive = 0;
     if (TCPConn_Writable(self->socket) == 0) return 0;
-    AcSock_WriteTxBuf(self->buffer, self->transferBuffer, self->writePosition);
-    acSend(self->socket, self->transferBuffer, self->writePosition, 0);
-    self->writePosition = 0;
+    AcSock_WriteTxBuf(self->buffer, self->ioBuffer, self->sendWritePosition);
+    acSend(self->socket, self->ioBuffer, self->sendWritePosition, 0);
+    self->sendWritePosition = 0;
     self->headerPosition = 0;
-    self->pending = 1;
+    self->sendPending = 1;
     return 1;
 }
 #pragma pop
@@ -278,25 +244,15 @@ int TCPConn_PollSend(TCPConnSendView *self)
  *   u8  payload[msg_size - 4]
  */
 
-typedef struct TCPConnRxView {
-    int socket;
-    unsigned char pad04[4];
-    int role;
-    unsigned char pad0C[0x18];
-    int readPosition;
-    int writePosition;
-    unsigned char pad2C[0x14];
-    unsigned char *buffer;
-} TCPConnRxView;
 
-int TCPConn_ConsumeRxMessage(TCPConnRxView *conn) {
+int TCPConn_ConsumeRxMessage(TCPConn *conn) {
     unsigned int avail;
     unsigned short *msgPtr;
 
-    if (conn->role != 1) {
+    if (conn->mode != 1) {
         return 0;
     }
-    avail = (conn->writePosition - conn->readPosition) & 0xffff;
+    avail = (conn->recvWritePosition - conn->readPosition) & 0xffff;
     msgPtr = (unsigned short *)(conn->buffer + conn->readPosition);
     if (avail < 4) {
         msgPtr = (unsigned short *)0;
@@ -312,9 +268,9 @@ int TCPConn_ConsumeRxMessage(TCPConnRxView *conn) {
     return 1;
 }
 
-static inline unsigned short *TCPConn_PeekHeader(TCPConnRxView *conn)
+static inline unsigned short *TCPConn_PeekHeader(TCPConn *conn)
 {
-    unsigned short avail = conn->writePosition - conn->readPosition;
+    unsigned short avail = conn->recvWritePosition - conn->readPosition;
     unsigned short *msgPtr = (unsigned short *)(conn->buffer + conn->readPosition);
     if (avail < 4) {
         return (unsigned short *)0;
@@ -328,10 +284,10 @@ static inline unsigned short *TCPConn_PeekHeader(TCPConnRxView *conn)
     return msgPtr;
 }
 
-unsigned short TCPConn_PeekRxMessage(TCPConnRxView *conn, unsigned short *out_msgType, void **out_payload) {
+unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType, void **out_payload) {
     unsigned short *msgPtr;
 
-    if (conn->role != 1) {
+    if (conn->mode != 1) {
         return 0;
     }
     msgPtr = TCPConn_PeekHeader(conn);
@@ -352,25 +308,13 @@ unsigned short TCPConn_PeekRxMessage(TCPConnRxView *conn, unsigned short *out_ms
 extern void* memcpy(void* destination, const void* source, unsigned long length);
 
 /* Only fields observed by the enqueue routine. */
-typedef struct TCPConnEnqueueView {
-    unsigned char pad00[8];
-    int mode;
-    unsigned char pad0C[0x20];
-    int writePosition;
-    int previousPosition;
-    unsigned char pad34[9];
-    unsigned char pending;
-    unsigned char pad3E[2];
-    unsigned char* buffer;
-    int capacity;
-} TCPConnEnqueueView;
 
 typedef struct TCPMessageHeader {
     unsigned short type;
     unsigned short size;
 } TCPMessageHeader;
 
-int TCPConn_EnqueueMessage(TCPConnEnqueueView* self, unsigned short type,
+int TCPConn_EnqueueMessage(TCPConn* self, unsigned short type,
                           unsigned short length, const void* source)
 {
     unsigned short total;
@@ -383,27 +327,26 @@ int TCPConn_EnqueueMessage(TCPConnEnqueueView* self, unsigned short type,
         return 0;
     }
     total = length + sizeof(TCPMessageHeader);
-    if (total >= self->capacity - self->writePosition) {
+    if (total >= self->bufferSize - self->sendWritePosition) {
         return 0;
     }
-    header = (TCPMessageHeader*)(self->buffer + self->writePosition);
+    header = (TCPMessageHeader*)(self->buffer + self->sendWritePosition);
     header->type = type;
     header->size = total;
     if (length != 0) {
         memcpy(header + 1, source, length);
     }
-    self->previousPosition = self->writePosition;
-    self->writePosition += total;
-    self->pending = 1;
+    self->headerPosition = self->sendWritePosition;
+    self->sendWritePosition += total;
+    self->headerActive = 1;
     return 1;
 }
 
 /* ---- PcbConn_RecycleIfOver.c ---- */
 #pragma push
 #pragma exceptions off
-#include "game/types/PcbConnView.h"
 
-int PcbConn_RecycleIfOver(PcbConnView *conn)
+int PcbConn_RecycleIfOver(TCPConn *conn)
 {
     if (conn->state != 10) {
         return 0;
@@ -429,19 +372,11 @@ int PcbConn_RecycleIfOver(PcbConnView *conn)
  * Returns 1 on successful reset, 0 when the connection is already terminal.
  */
 
-typedef struct TCPConnResetView {
-    int socket;
-    int retry;
-    int mode;
-    int state;
-    unsigned char pad10[0x28];
-    int portCycle;
-} TCPConnResetView;
 
 extern unsigned int IsGlobalTimerExpired(void);
 
 #pragma exceptions on
-int TCPConn_Reset(TCPConnResetView *conn) {
+int TCPConn_Reset(TCPConn *conn) {
     int ret;
     unsigned char timerExpired;
 
@@ -451,9 +386,9 @@ int TCPConn_Reset(TCPConnResetView *conn) {
         conn->state = 1;
         timerExpired = (unsigned char)IsGlobalTimerExpired();
         if (timerExpired) {
-            conn->portCycle = 0;
+            conn->closeCount = 0;
         } else {
-            conn->portCycle = 0xF;
+            conn->closeCount = 0xF;
         }
         ret = 1;
     }
@@ -463,31 +398,6 @@ int TCPConn_Reset(TCPConnResetView *conn) {
 
 /* ---- TCPConnPoll.c ---- */
 /* Only fields observed in the polling state machine are modeled here. */
-typedef struct TCPConnPollView {
-    int socket;
-    int retry;
-    int mode;
-    int state;
-    int countdown;
-    int channel;
-    int connectPhase;
-    int field1C;
-    int recvRetries;
-    int readPosition;
-    int recvWritePosition;
-    int sendWritePosition;
-    int headerPosition;
-    int portCycle;
-    int closeCount;
-    unsigned char cycleEnabled;
-    unsigned char headerActive;
-    unsigned char active;
-    unsigned char pad3F[0x11];
-    unsigned char addressLength;
-    unsigned char addressFamily;
-    unsigned short port;
-    unsigned char addressTail[12];
-} TCPConnPollView;
 
 extern int acClosesocket(int socket);
 extern int acSocket(int family, int type, int protocol);
@@ -500,7 +410,7 @@ extern const char lbl_806D31B8[6];
 extern const char lbl_806D31C0[5];
 extern const char lbl_806D31B0[8];
 
-static inline unsigned char TCPConn_PollClose(TCPConnPollView* self)
+static inline unsigned char TCPConn_PollClose(TCPConn* self)
 {
     int result;
     if (self->active == 0) return 0;
@@ -527,7 +437,7 @@ static inline unsigned char TCPConn_PollClose(TCPConnPollView* self)
     return 1;
 }
 
-static inline unsigned char TCPConn_PollOpen(TCPConnPollView* self)
+static inline unsigned char TCPConn_PollOpen(TCPConn* self)
 {
     if (self->socket >= 0) return 1;
     if ((self->socket = acSocket(2, 1, 0)) < 0) {
@@ -547,7 +457,7 @@ static inline unsigned char TCPConn_PollOpen(TCPConnPollView* self)
     return 1;
 }
 
-static inline unsigned char TCPConn_PollConnect(TCPConnPollView* self)
+static inline unsigned char TCPConn_PollConnect(TCPConn* self)
 {
     int result;
     if (self->socket < 0) return 0;
@@ -580,7 +490,7 @@ static inline unsigned char TCPConn_PollConnect(TCPConnPollView* self)
     return 0;
 }
 
-unsigned char TCPConn_Poll(TCPConnPollView* self, unsigned char tick)
+unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
 {
     if (self->active == 0) return 0;
     switch (self->state) {
@@ -608,49 +518,17 @@ unsigned char TCPConn_Poll(TCPConnPollView* self, unsigned char tick)
 extern void* memset(void* destination, int value, unsigned long size);
 
 /* Observed TCP connection fields, not a complete runtime class declaration. */
-typedef struct TCPConnCloseView {
-    int socket;
-    int retry;
-    int mode;
-    int state;
-    int countdown;
-    int channel;
-    int connectPhase;
-    int field1C;
-    int recvRetries;
-    int readPosition;
-    int recvWritePosition;
-    int sendWritePosition;
-    int headerPosition;
-    int portCycle;
-    int closeCount;
-    unsigned char cycleEnabled;
-    unsigned char headerActive;
-    unsigned char active;
-    unsigned char pad3F;
-    void* buffer;
-    int bufferSize;
-    int destination;
-    unsigned char sendPending;
-    unsigned char recvPending;
-    unsigned char pad4E[2];
-    unsigned char addressLength;
-    unsigned char addressFamily;
-    unsigned short port;
-    unsigned int address;
-    unsigned char addressTail[8];
-} TCPConnCloseView;
 
 extern int acClosesocket(int socket);
 extern int acSetTimeOuts(int socket, int send, int receive, int connect);
 extern int TCPConn_LogError(int result, int socket, const char* message);
 extern int TCPConn_FreeTxBuffer(void* buffer);
 extern void* TCPConn_AllocTxBuffer(int* size);
-extern int TCPConn_GetChannelDest(int channel, int mode);
+extern void *TCPConn_GetChannelDest(int channel, int mode);
 extern unsigned int PcbIdToIp_GetCached(int channel);
 extern const char lbl_806D31B8[6];
 
-static inline void TCPConn_CloseSocket(TCPConnCloseView* self)
+static inline void TCPConn_CloseSocket(TCPConn* self)
 {
     int result;
     if (self->active != 0) {
@@ -681,7 +559,7 @@ static inline void TCPConn_CloseSocket(TCPConnCloseView* self)
     }
 }
 
-void TCPConn_Close(TCPConnCloseView* self)
+void TCPConn_Close(TCPConn* self)
 {
     if (self->active != 0) {
         TCPConn_CloseSocket(self);
@@ -691,7 +569,7 @@ void TCPConn_Close(TCPConnCloseView* self)
     }
 }
 
-void TCPConn_Init(TCPConnCloseView* self, int channel, int socket, int mode)
+void TCPConn_Init(TCPConn* self, int channel, int socket, int mode)
 {
     if (self->active == 1) {
         return;
@@ -708,7 +586,7 @@ void TCPConn_Init(TCPConnCloseView* self, int channel, int socket, int mode)
     self->channel = channel;
     self->connectPhase = 0;
     self->mode = mode;
-    self->destination = TCPConn_GetChannelDest(channel, mode);
+    self->ioBuffer = TCPConn_GetChannelDest(channel, mode);
     self->sendPending = 0;
     self->recvPending = 0;
     self->portCycle = 8;
@@ -812,9 +690,8 @@ PcbConn::~PcbConn()
 /* ---- PcbConn_MarkDisabled.c ---- */
 #pragma push
 #pragma exceptions off
-#include "game/types/PcbConnView.h"
 
-void PcbConn_MarkDisabled(PcbConnView *conn) {
+void PcbConn_MarkDisabled(TCPConn *conn) {
     conn->active = 0;
     conn->state = 11;
 }

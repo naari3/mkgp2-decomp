@@ -3,17 +3,41 @@
 
 #include "game/types/bitfields.h"
 
-/* A TCP connection of the cabinet link (TCPConn_*). Only observed fields. */
+/* A TCP connection of the cabinet link (TCPConn_*, PcbConn.c; the C++
+ * destructor there sees it as class PcbConn). 0x60 bytes: PCBComm_Init
+ * allocates one per peer and direction. */
 typedef struct TCPConn {
-    unsigned char pad_00[0xC];
-    int state;       /* 0: closed, 6: established (PCBCheck_ProcessLinks) */
-    unsigned char pad_10[0x10];
-    int recvRetries; /* the retry count TCPConnRecv uses */
-    unsigned char pad_24[0x10];
-    int portCycle;
-    int closeCount;
-    unsigned char pad_3C[0x24];
-} TCPConn; /* 0x60: PCBComm_Init allocates one per peer and direction */
+    /* 0x00 */ int socket;
+    /* 0x04 */ int retry;        /* failed closesocket calls */
+    /* 0x08 */ int mode;         /* 1: listening side, else connecting */
+    /* 0x0C */ int state;        /* 0: closed, 1: resetting, 2: idle, 6: established (PCBCheck_ProcessLinks), 10: closed for good, 11: disabled */
+    /* 0x10 */ int countdown;
+    /* 0x14 */ int channel;      /* peer PCB id */
+    /* 0x18 */ int connectPhase;
+    /* 0x1C */ int field1C;
+    /* 0x20 */ int recvRetries;  /* the retry count TCPConnRecv uses */
+    /* 0x24 */ int readPosition;       /* receive ring */
+    /* 0x28 */ int recvWritePosition;
+    /* 0x2C */ int sendWritePosition;  /* send queue */
+    /* 0x30 */ int headerPosition;     /* the message being built */
+    /* 0x34 */ int portCycle;    /* port 5000 + portCycle, counted down from 8 */
+    /* 0x38 */ int closeCount;   /* 16 closes give up */
+    /* 0x3C */ unsigned char cycleEnabled;
+    /* 0x3D */ unsigned char headerActive;
+    /* 0x3E */ unsigned char active;
+    /* 0x3F */ unsigned char pad_3F;
+    /* 0x40 */ unsigned char *buffer;
+    /* 0x44 */ int bufferSize;
+    /* 0x48 */ void *ioBuffer;  /* the socket library's receive / send buffer */
+    /* 0x4C */ unsigned char sendPending;
+    /* 0x4D */ unsigned char recvPending;
+    /* 0x4E */ unsigned char pad_4E[2];
+    /* 0x50 */ unsigned char addressLength;  /* the peer's socket address */
+    /* 0x51 */ unsigned char addressFamily;
+    /* 0x52 */ unsigned short port;
+    /* 0x54 */ unsigned int address;
+    /* 0x58 */ unsigned char addressTail[8];
+} TCPConn;
 
 /* The four bytes every cabinet sends first (PCBComm_BuildBroadcastSlot
  * fills them; PCBCheck.c names the same bits). */

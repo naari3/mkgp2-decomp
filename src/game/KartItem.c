@@ -412,7 +412,7 @@ void HomingMarker_Stop(void *p);
 
 extern const float lbl_806D2570;
 unsigned char Input_IsItemButtonPressed(void *input);
-int RenderObj_UseItem(struct UseKart *kart, unsigned char force, unsigned char throwBack);
+int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
  * with four the state machine no longer auto-inlines this handler. */
@@ -428,7 +428,7 @@ int ItemHandler_Star(KartDriver *kart, void *input)
         return;
     }
     if (Input_IsItemButtonPressed(input)) {
-        RenderObj_UseItem((struct UseKart *)kart, 0, 0);
+        RenderObj_UseItem(kart, 0, 0);
     }
     if (kart->itemResult > 10000) {
         if (--kart->itemResult == 10000) {
@@ -809,67 +809,50 @@ void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
  * Small KartItem / RenderObj field accessors, 0x8003F364..0x8003F418.
  */
 
-typedef struct KartItemFields {
-    unsigned char pad000[0x24C];
-    int lapSegment;
-    unsigned char pad250[0x2AC - 0x250];
-    int field2AC;
-    unsigned char pad2B0[0x2B8 - 0x2B0];
-    unsigned char byte2B8;
-    unsigned char pad2B9[0x2C8 - 0x2B9];
-    int currentISESlot;
-    unsigned char pad2CC[0x2DC - 0x2CC];
-    void *iseSlots[27];
-    unsigned char pad348[2];
-    unsigned short shorts34A[6];
-    unsigned char pad356[0x358 - 0x356];
-    int field358;
-} KartItemFields;
-
-void RenderObj_ToggleLapSegment(KartItemFields *obj, int segment)
+void RenderObj_ToggleLapSegment(KartDriver *obj, int segment)
 {
     if (segment == -1) {
-        obj->lapSegment = (obj->lapSegment + 1) % 2;
+        obj->a24C = (obj->a24C + 1) % 2;
     } else {
-        obj->lapSegment = segment;
+        obj->a24C = segment;
     }
 }
 
-void KartItem_SetField358(KartItemFields *obj, int value)
+void KartItem_SetField358(KartDriver *obj, int value)
 {
-    obj->field358 = value;
+    obj->a358 = value;
 }
 
-void KartItem_SetShortArray34a(KartItemFields *obj, unsigned short *src)
+void KartItem_SetShortArray34a(KartDriver *obj, unsigned short *src)
 {
     if (src == 0) {
-        obj->shorts34A[0] = 0;
+        obj->raceTime[0] = 0;
         return;
     }
-    obj->shorts34A[0] = src[0];
-    obj->shorts34A[1] = src[1];
-    obj->shorts34A[2] = src[2];
-    obj->shorts34A[3] = src[3];
-    obj->shorts34A[4] = src[4];
-    obj->shorts34A[5] = 0;
+    obj->raceTime[0] = src[0];
+    obj->raceTime[1] = src[1];
+    obj->raceTime[2] = src[2];
+    obj->raceTime[3] = src[3];
+    obj->raceTime[4] = src[4];
+    obj->raceTime[5] = 0;
 }
 
-void KartItem_SetByte2b8(KartItemFields *obj, unsigned char value)
+void KartItem_SetByte2b8(KartDriver *obj, unsigned char value)
 {
-    obj->byte2B8 = value;
+    obj->goalReached = value;
 }
 
-void *KartItem_GetCurrentISESlot(KartItemFields *obj)
+void *KartItem_GetCurrentISESlot(KartDriver *obj)
 {
     if (obj->currentISESlot < 0) {
         return 0;
     }
-    return obj->iseSlots[obj->currentISESlot];
+    return obj->seSlots[obj->currentISESlot];
 }
 
-void KartItem_SetField2ac(KartItemFields *obj, int value)
+void KartItem_SetField2ac(KartDriver *obj, int value)
 {
-    obj->field2AC = value;
+    obj->participantIndex = value;
 }
 
 /* ---- KartItem_RankSlot.c ---- */
@@ -1000,9 +983,7 @@ unsigned int GetAnimState(KartDriver *km) {
  * Cancel the held item and queue the default animation, 0x8003F668..0x8003F77C.
  */
 
-#include "game/types/CancelFlag.h"
 
-#include "game/types/CancelKart.h"
 
 extern const float lbl_806D25B8;
 
@@ -1011,12 +992,12 @@ void ItemEffectState_Init(void *state, int id);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
 
-static inline void CancelCurrentItem(CancelKart *kart) {
+static inline void CancelCurrentItem(KartDriver *kart) {
     int slot = kart->currentISESlot;
 
     if (slot != -1) {
         if (kart->iseActive == 1) {
-            ISESlot_Deactivate(kart->iseSlots[slot]);
+            ISESlot_Deactivate(kart->seSlots[slot]);
         }
         kart->refusesItems = 0;
         kart->iseActive = 0;
@@ -1028,15 +1009,15 @@ static inline void CancelCurrentItem(CancelKart *kart) {
             ItemEffectState_Init(kart->effectState, -1);
         }
         kart->showAccessory = 0;
-        HomingMarker_SetTarget(kart->accessory, 0);
-        HomingMarker_Stop(kart->accessory);
+        HomingMarker_SetTarget(kart->driver_29C, 0);
+        HomingMarker_Stop(kart->driver_29C);
         if (kart->fAllDisp != 0) {
             kart->fAllDisp->active = 0;
         }
         if (kart->mslDisp != 0) {
             kart->mslDisp->active = 0;
         }
-        HomingMarker_Stop(kart->accessory);
+        HomingMarker_Stop(kart->driver_29C);
     }
     SetAnimState((AnimStateObj *)kart, -1, 0, 1, lbl_806D2570, lbl_806D2570, lbl_806D25B8, lbl_806D256C);
     kart->hitDir = 0;
@@ -1044,7 +1025,7 @@ static inline void CancelCurrentItem(CancelKart *kart) {
 
 #pragma exceptions on
 
-int KartItem_CancelAndQueueDefault(CancelKart *kart) {
+int KartItem_CancelAndQueueDefault(KartDriver *kart) {
     if (kart->hitDir == 0) {
         return 0;
     }
@@ -1487,49 +1468,6 @@ static void *s_specialCharacterEntries[22] = {
 
 /* ==== game/RenderObj_UseItem.c (0x8003f77c) ==== */
 #include "game/ItemClassTable.h"
-typedef struct UseStats {
-unsigned char pad00[4];
-int count04;
-int count08;
-int count0C;
-int count10;
-unsigned char used;
-unsigned char pad15[3];
-int itemId;
-} UseStats;
-typedef struct UseKart {
-unsigned char pad000[0x178];
-int equipTimer;
-unsigned char pad17C[0x1F0 - 0x17C];
-int currentState;
-unsigned char pad1F4[0x205 - 0x1F4];
-unsigned char flag205;
-unsigned char pad206[0x248 - 0x206];
-void *playerIndex;
-unsigned char pad24C[0x290 - 0x24C];
-int counter290;
-unsigned char pad294[0x2A4 - 0x294];
-int hitDir;
-unsigned char pad2A8[0x2B0 - 0x2A8];
-unsigned char refusesItems;
-unsigned char noItems;
-unsigned char pad2B2[0x2C0 - 0x2B2];
-int currentItemId;
-signed char itemKind;
-unsigned char pad2C5[3];
-int currentISESlot;
-unsigned char pad2CC[0x2DC - 0x2CC];
-void *iseSlots[10];
-unsigned char pad304[0x310 - 0x304];
-float starTime;
-unsigned char starLocked;
-unsigned char pad315[0x344 - 0x315];
-UseStats *itemStats;
-unsigned char chargeIconPending;
-unsigned char pad349[0x36C - 0x349];
-float spinAngle;
-int spinFrame;
-} UseKart;
 extern const float lbl_806D2540;
 extern const float lbl_806D2570;
 extern const float lbl_806D25AC;
@@ -1556,15 +1494,15 @@ extern float g_kartAnimUseCat09BlendIn;
 extern float g_kartAnimUseCat09BlendOut;
 extern float g_kartAnimUseCat09Weight;
 int ISESlot_StopEffect(void *self, int idx, unsigned char value);
-void RaceVoice_OnItemUse(void *p, int item);
+int RaceVoice_OnItemUse(int kart, int item);
 /* 0x8003E41C (game/SetAnimState.c): every kart view below passes its kart. */
 void SetAnimState(void *self, int state, int param, unsigned char loop,
 float speed, float blendIn, float blendOut, float weight);
 
 
-int RenderObj_UseItem(UseKart *kart, unsigned char force, unsigned char throwBack) {
+int RenderObj_UseItem(KartDriver *kart, unsigned char force, unsigned char throwBack) {
 ItemClassRow *data;
-UseStats *stats;
+ItemUseStats *stats;
 if (!force) {
 if (kart->currentState == 0x18) {
 return 0;
@@ -1587,26 +1525,26 @@ return 0;
 }
 data = ItemClass_LookupBounded(kart->currentItemId);
 stats = kart->itemStats;
-stats->used = 1;
+stats->flag14 = 1;
 switch (ItemClass_LookupBounded(stats->itemId)->category) {
 case 1:
-stats->count08++;
+stats->banana++;
 break;
 case 2:
 case 3:
 case 4:
 case 10:
 case 11:
-stats->count04++;
+stats->shell++;
 break;
 case 5:
 case 6:
 case 8:
-stats->count0C++;
+stats->cat5_6_8++;
 break;
 case 7:
 case 9:
-stats->count10++;
+stats->cat7_9++;
 break;
 }
 if (throwBack == 1 && data->canThrowBackward == 0) {
@@ -1671,42 +1609,42 @@ if (kart->starLocked == 1) {
 kart->starLocked = 0;
 kart->starTime = lbl_806D25CC;
 }
-kart->counter290 = 0x2716;
+kart->itemResult = 0x2716;
 } else {
 kart->hitDir = 0;
 }
 if (kart->currentItemId == 0x1) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x2) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x3) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x4) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x5) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x6) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x7) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x9) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0xB) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x7A) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x8) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0xA) {
-kart->counter290 = 20;
+kart->itemResult = 20;
 } else if (kart->currentItemId == 0x2A) {
-kart->counter290 = 2;
+kart->itemResult = 2;
 } else if (kart->currentItemId == 0x12) {
-kart->counter290 = 3;
+kart->itemResult = 3;
 } else if (kart->currentItemId == 0x8F) {
-kart->counter290 = 10;
+kart->itemResult = 10;
 } else if (kart->currentItemId == 0x89) {
-kart->counter290 = 10;
+kart->itemResult = 10;
 }
 kart->spinAngle = lbl_806D2540;
 if (kart->currentItemId == 0x6F) {
@@ -1715,10 +1653,10 @@ kart->spinFrame = 0;
 kart->spinFrame = -1;
 }
 if (kart->currentItemId == 8) {
-ISESlot_StopEffect(kart->iseSlots[kart->currentISESlot], 1, 1);
+ISESlot_StopEffect(kart->seSlots[kart->currentISESlot], 1, 1);
 }
 if (data->category == 9) {
-kart->equipTimer = 0x2C;
+kart->a178 = 0x2C;
 }
 if (data->category == 5) {
 kart->chargeIconPending = 1;
@@ -1740,66 +1678,12 @@ kart->noItems = 1;
 kart->noItems = 0;
 }
 kart->refusesItems = 1;
-RaceVoice_OnItemUse(kart->playerIndex, kart->currentItemId);
+RaceVoice_OnItemUse(kart->raceSlot, kart->currentItemId);
 return 1;
 }
 
 
 /* ==== game/KartMovement_EquipItem.c (0x8003ffd0) ==== */
-typedef struct EquipFlag {
-unsigned char pad0[4];
-unsigned char active;
-} EquipFlag;
-typedef struct EquipState {
-unsigned char pad00[0x15];
-unsigned char pending;
-unsigned char pad16[2];
-int itemId;
-} EquipState;
-typedef struct EquipKart {
-unsigned char pad000[0x174];
-unsigned char showAccessory;
-unsigned char pad175[0x1F0 - 0x175];
-int currentState;
-int slot;
-int characterId;
-unsigned char pad1FC[0x205 - 0x1FC];
-unsigned char flag205;
-unsigned char pad206[0x218 - 0x206];
-int contextSlot;
-unsigned char pad21C[0x29C - 0x21C];
-void *accessory;
-unsigned char pad2A0[4];
-int hitDir;
-unsigned char face;
-unsigned char pad2A9[0x2B0 - 0x2A9];
-unsigned char refusesItems;
-unsigned char noItems;
-unsigned char pad2B2;
-unsigned char iseActive;
-int effectPhase;
-unsigned char pad2B8[4];
-float field2BC;
-int currentItemId;
-unsigned char pad2C4;
-unsigned char finished;
-unsigned char pad2C6[2];
-int currentISESlot;
-unsigned char pad2CC[0x2DC - 0x2CC];
-void *iseSlots[10];
-unsigned char pad304[0x314 - 0x304];
-unsigned char starLocked;
-unsigned char pad315[0x32C - 0x315];
-void *effectState;
-unsigned char pad330[0x344 - 0x330];
-EquipState *itemStats;
-unsigned char chargeIconPending;
-unsigned char pad349[0x35C - 0x349];
-EquipFlag *fAllDisp;
-EquipFlag *mslDisp;
-unsigned char pad364[0x370 - 0x364];
-int spinFrame;
-} EquipKart;
 extern const float lbl_806D256C;
 extern float g_kartAnimHoldShellSpeed;
 extern float g_kartAnimHoldShellBlendIn;
@@ -1807,7 +1691,7 @@ extern float g_kartAnimHoldShellBlendOut;
 extern float g_kartAnimHoldShellWeight;
 void ISESlot_Deactivate(void *slot);
 unsigned char ISESlot_IsActive(void *slot);
-void ISESlot_Init(void *slot, EquipKart *kart, int a, int b, int item);
+void ISESlot_Init(void *slot, KartDriver *kart, int a, int b, int item);
 void ItemEffectState_Init(void *state, int id);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
@@ -1816,8 +1700,8 @@ return ItemClass_LookupBounded(id)->category;
 }
 
 
-int KartMovement_EquipItem(EquipKart *kart, int item) {
-EquipState *state;
+int KartMovement_EquipItem(KartDriver *kart, int item) {
+ItemUseStats *state;
 int slot;
 unsigned char effect;
 if (kart->currentState != 0) {
@@ -1830,12 +1714,12 @@ if (kart->finished == 1) {
 return 0;
 }
 state = kart->itemStats;
-state->pending = 1;
+state->flag15 = 1;
 state->itemId = item;
 slot = kart->currentISESlot;
 if (slot != -1) {
 if (kart->iseActive == 1) {
-ISESlot_Deactivate(kart->iseSlots[slot]);
+ISESlot_Deactivate(kart->seSlots[slot]);
 }
 kart->refusesItems = 0;
 kart->iseActive = 0;
@@ -1847,18 +1731,18 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-HomingMarker_SetTarget(kart->accessory, 0);
-HomingMarker_Stop(kart->accessory);
+HomingMarker_SetTarget(kart->driver_29C, 0);
+HomingMarker_Stop(kart->driver_29C);
 if (kart->fAllDisp != 0) {
 kart->fAllDisp->active = 0;
 }
 if (kart->mslDisp != 0) {
 kart->mslDisp->active = 0;
 }
-HomingMarker_Stop(kart->accessory);
+HomingMarker_Stop(kart->driver_29C);
 }
 for (slot = 0; slot < 10; slot++) {
-if (!ISESlot_IsActive(kart->iseSlots[slot])) {
+if (!ISESlot_IsActive(kart->seSlots[slot])) {
 break;
 }
 }
@@ -1885,20 +1769,20 @@ kart->currentItemId = item;
 if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, (signed char)effect);
 }
-kart->field2BC = lbl_806D256C;
+kart->a2BC = lbl_806D256C;
 kart->chargeIconPending = 0;
-ISESlot_Init(kart->iseSlots[slot], kart, kart->slot, kart->contextSlot, item);
+ISESlot_Init(kart->seSlots[slot], kart, kart->slot, kart->contextSlot, item);
 SetAnimState(kart, 1, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
-if (kart->characterId == 2 && kart->currentItemId == 0x51) {
+if (kart->chara == 2 && kart->currentItemId == 0x51) {
 kart->hitDir = 3;
 kart->face = 0;
-} else if (kart->characterId == 2 && kart->currentItemId == 0x75) {
+} else if (kart->chara == 2 && kart->currentItemId == 0x75) {
 kart->hitDir = 4;
 kart->face = 2;
-} else if (kart->characterId == 6 && kart->currentItemId == 0x34) {
+} else if (kart->chara == 6 && kart->currentItemId == 0x34) {
 kart->hitDir = 3;
 kart->face = 1;
-} else if (kart->characterId == 7 && kart->currentItemId == 0x7A) {
+} else if (kart->chara == 7 && kart->currentItemId == 0x7A) {
 kart->hitDir = 3;
 kart->face = 0;
 } else if (ItemClass_LookupBounded(kart->currentItemId)->throwType == 0) {
@@ -1944,20 +1828,18 @@ return 1;
 
 
 /* ==== game/KartItem_CancelIfNotForced.c (0x800404c4) ==== */
-#include "game/types/CancelFlag.h"
-#include "game/types/CancelKart.h"
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
 void HomingMarker_SetTarget(void *p, int v);
 void HomingMarker_Stop(void *p);
 
 
-int KartItem_CancelIfNotForced(CancelKart *kart) {
+int KartItem_CancelIfNotForced(KartDriver *kart) {
 int item;
 if (kart->currentISESlot == -1) {
 return -1;
 }
-if (kart->equipTimer > 0) {
+if (kart->a178 > 0) {
 return -1;
 }
 item = kart->currentItemId;
@@ -1975,55 +1857,6 @@ return km->currentItemId;
 
 /* ==== game/KartMovement_Reset.c (0x80040608) ==== */
 #include "game/types/CharacterEntry.h"
-typedef struct ResetFlag {
-unsigned char pad0[4];
-unsigned char active;
-} ResetFlag;
-typedef struct ResetKart {
-unsigned char pad000[0xC];
-void *character;
-unsigned char pad010[0x158 - 0x010];
-void *headHappyJoint;
-void *headNormalJoint;
-void *headSadJoint;
-unsigned char pad164[0x174 - 0x164];
-unsigned char showAccessory;
-unsigned char pad175[0x1B8 - 0x175];
-int wallHitTimer;
-unsigned char pad1BC[0x1CC - 0x1BC];
-float dt;
-unsigned char pad1D0[0x1E0 - 0x1D0];
-float stunTime;
-unsigned char pad1E4[0x1F0 - 0x1E4];
-int currentState;
-unsigned char pad1F4[4];
-int characterId;
-unsigned char pad1FC[0x204 - 0x1FC];
-unsigned char flag204;
-unsigned char flag205;
-unsigned char pad206[0x29C - 0x206];
-void *accessory;
-unsigned char pad2A0[4];
-int hitDir;
-unsigned char face;
-unsigned char pad2A9[0x2B0 - 0x2A9];
-unsigned char refusesItems;
-unsigned char pad2B1[2];
-unsigned char iseActive;
-int effectPhase;
-unsigned char pad2B8[0x2C0 - 0x2B8];
-int currentItemId;
-unsigned char pad2C4;
-unsigned char finished;
-unsigned char pad2C6[2];
-int currentISESlot;
-unsigned char pad2CC[0x2DC - 0x2CC];
-void *iseSlots[20];
-void *effectState;
-unsigned char pad330[0x35C - 0x330];
-ResetFlag *fAllDisp;
-ResetFlag *mslDisp;
-} ResetKart;
 extern const float lbl_806D2574;
 extern float g_kartAnimJumpSpeed;
 extern float g_kartAnimJumpBlendIn;
@@ -2046,9 +1879,9 @@ void JObj_Hide(void *character, void *joint, unsigned int flags);
 void JObj_Show(void *character, void *joint, unsigned int flags);
 
 
-void KartMovement_ResetOnTimeout(ResetKart *kart) {
+void KartMovement_ResetOnTimeout(KartDriver *kart) {
 if (kart->iseActive == 1) {
-ISESlot_Deactivate(kart->iseSlots[kart->currentISESlot]);
+ISESlot_Deactivate(kart->seSlots[kart->currentISESlot]);
 }
 kart->refusesItems = 0;
 kart->iseActive = 0;
@@ -2060,33 +1893,33 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-HomingMarker_SetTarget(kart->accessory, 0);
-HomingMarker_Stop(kart->accessory);
+HomingMarker_SetTarget(kart->driver_29C, 0);
+HomingMarker_Stop(kart->driver_29C);
 if (kart->fAllDisp != 0) {
 kart->fAllDisp->active = 0;
 }
 if (kart->mslDisp != 0) {
 kart->mslDisp->active = 0;
 }
-HomingMarker_Stop(kart->accessory);
+HomingMarker_Stop(kart->driver_29C);
 kart->currentState = 0x2B;
-kart->stunTime = lbl_806D2540;
+kart->animFrame = lbl_806D2540;
 kart->dt = lbl_806D2570;
 kart->finished = 1;
-kart->face = GetCharacterDataEntry(kart->characterId)->timeoutAnim;
+kart->face = GetCharacterDataEntry(kart->chara)->timeoutAnim;
 if (kart->headHappyJoint != 0) {
-JObj_Hide(kart->character, kart->headHappyJoint, 0x10);
+JObj_Hide(kart->driver, kart->headHappyJoint, 0x10);
 }
 if (kart->headNormalJoint != 0) {
-JObj_Hide(kart->character, kart->headNormalJoint, 0x10);
+JObj_Hide(kart->driver, kart->headNormalJoint, 0x10);
 }
 if (kart->headSadJoint != 0) {
-JObj_Show(kart->character, kart->headSadJoint, 0x10);
+JObj_Show(kart->driver, kart->headSadJoint, 0x10);
 }
 }
-void KartMovement_ResetOnGoal(ResetKart *kart) {
+void KartMovement_ResetOnGoal(KartDriver *kart) {
 if (kart->iseActive == 1) {
-ISESlot_Deactivate(kart->iseSlots[kart->currentISESlot]);
+ISESlot_Deactivate(kart->seSlots[kart->currentISESlot]);
 }
 kart->refusesItems = 0;
 kart->iseActive = 0;
@@ -2098,32 +1931,32 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-HomingMarker_SetTarget(kart->accessory, 0);
-HomingMarker_Stop(kart->accessory);
+HomingMarker_SetTarget(kart->driver_29C, 0);
+HomingMarker_Stop(kart->driver_29C);
 if (kart->fAllDisp != 0) {
 kart->fAllDisp->active = 0;
 }
 if (kart->mslDisp != 0) {
 kart->mslDisp->active = 0;
 }
-HomingMarker_Stop(kart->accessory);
+HomingMarker_Stop(kart->driver_29C);
 kart->currentState = 0x2A;
 kart->flag204 = 0;
-kart->stunTime = lbl_806D2540;
+kart->animFrame = lbl_806D2540;
 kart->dt = lbl_806D2570;
 kart->finished = 1;
-kart->face = GetCharacterDataEntry(kart->characterId)->goalAnim;
+kart->face = GetCharacterDataEntry(kart->chara)->goalAnim;
 if (kart->headHappyJoint != 0) {
-JObj_Show(kart->character, kart->headHappyJoint, 0x10);
+JObj_Show(kart->driver, kart->headHappyJoint, 0x10);
 }
 if (kart->headNormalJoint != 0) {
-JObj_Hide(kart->character, kart->headNormalJoint, 0x10);
+JObj_Hide(kart->driver, kart->headNormalJoint, 0x10);
 }
 if (kart->headSadJoint != 0) {
-JObj_Hide(kart->character, kart->headSadJoint, 0x10);
+JObj_Hide(kart->driver, kart->headSadJoint, 0x10);
 }
 }
-int ItemHit_CommonKnockdown(ResetKart *kart) {
+int ItemHit_CommonKnockdown(KartDriver *kart) {
 if (kart->currentState != 0) {
 return 0;
 }
@@ -2133,7 +1966,7 @@ return 0;
 SetAnimState(kart, 0x25, 0, 1, g_kartAnimKnockdownSpeed, g_kartAnimKnockdownBlendIn, g_kartAnimKnockdownBlendOut, g_kartAnimKnockdownWeight);
 return 1;
 }
-int SetAnimWallHitA(ResetKart *kart) {
+int SetAnimWallHitA(KartDriver *kart) {
 if (kart->currentState != 0) {
 return 0;
 }
@@ -2152,11 +1985,11 @@ SetAnimState(kart, 0x24, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn,
 } else {
 SetAnimState(kart, 0x22, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, lbl_806D2574 + g_kartAnimWallHitWeight);
 }
-kart->stunTime = lbl_806D2574;
+kart->animFrame = lbl_806D2574;
 kart->wallHitTimer = 0x3C;
 return 1;
 }
-int SetAnimWallHitB(ResetKart *kart) {
+int SetAnimWallHitB(KartDriver *kart) {
 if (kart->currentState != 0) {
 return 0;
 }
@@ -2175,11 +2008,11 @@ SetAnimState(kart, 0x24, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn,
 } else {
 SetAnimState(kart, 0x22, 0, 1, g_kartAnimWallHitSpeed, g_kartAnimWallHitBlendIn, g_kartAnimWallHitBlendOut, g_kartAnimWallHitWeight);
 }
-kart->stunTime = lbl_806D2540;
+kart->animFrame = lbl_806D2540;
 kart->wallHitTimer = 0x3C;
 return 1;
 }
-int SetAnimSpin(ResetKart *kart) {
+int SetAnimSpin(KartDriver *kart) {
 if (kart->currentState != 0) {
 return 0;
 }

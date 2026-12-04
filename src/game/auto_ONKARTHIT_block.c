@@ -233,7 +233,7 @@ extern void __unexpected();
 extern void clItemBoxResponder_Ctor();
 extern void __dt__18clItemBoxResponderFv();
 extern void __dt__13clHitReactionFv();
-extern void dtor_80209180(void *, int);
+extern void __dt__15CollisionObjectFv(void *, int);
 extern void KartMovement_SetMatrix(void *, float *);
 extern void KartMovement_SetRotation(void *, float *); /* ForwardToCarMovement_8019a6a4 forwards its own second argument (r4 is left alone) */
 extern float KartMovement_GetWheelDrop(void *movement, int wheel);
@@ -909,7 +909,7 @@ struct StlListNode {
     SweepCarObj *obj;       /* 0x8 */
 };
 
-/* collision sweep scratch object inited by __ct__15CollisionObjectFii / destroyed by dtor_80209180 */
+/* collision sweep scratch object inited by __ct__15CollisionObjectFii / destroyed by __dt__15CollisionObjectFv */
 typedef struct CollProbe {
     double pad[11];         /* 0x58 bytes, 8-aligned */
 } CollProbe;
@@ -1498,7 +1498,7 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&dtor_80036E40 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&dtor_80036E40, 0x8200003C, (void *)&dtor_80036E40 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_CarObject_MainUpdate = { 0x314A0000, 0x00000504, 0x00D50010, 0x00000000, 0x0200000C, (void *)&dtor_800524CC, 0x0200001C, (void *)&dtor_80036E40, 0x02000028, (void *)&dtor_80036E40, 0x82000034, (void *)&dtor_80036E40 };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; void *f15; unsigned int f16; void *f17; } extab_CarObjectManager_RunKartKartCollisionSweep = { 0x480A0000, 0x00000080, 0x00170040, 0x000000F4, 0x00340038, 0x000001DC, 0x00490030, 0x0000030C, 0x00040038, 0x00000338, 0x00000040, 0x00000000, 0x020000F0, (void *)&dtor_80209180, 0x02000148, (void *)&dtor_80209180, 0x82000084, (void *)&dtor_80052200 };
+__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; void *f15; unsigned int f16; void *f17; } extab_CarObjectManager_RunKartKartCollisionSweep = { 0x480A0000, 0x00000080, 0x00170040, 0x000000F4, 0x00340038, 0x000001DC, 0x00490030, 0x0000030C, 0x00040038, 0x00000338, 0x00000040, 0x00000000, 0x020000F0, (void *)&__dt__15CollisionObjectFv, 0x02000148, (void *)&__dt__15CollisionObjectFv, 0x82000084, (void *)&dtor_80052200 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_CarObject_FrameUpdate = { 0x104A0000, 0x00000040, 0x00170010, 0x00000000, 0x82000008, (void *)&__dt__11ScopedTimerFv };
 /* extab_dtor_8005278C: auto-emitted (real C++ dtor, see body) */
 /* extab_dtor_800528B0: auto-emitted (real C++ dtor, see body) */
@@ -4030,8 +4030,8 @@ extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 si
                 }
             }
         }
-        ((void (*)(void *, int))dtor_80209180)(self->probe58, 1);
-        ((void (*)(void *, int))dtor_80209180)(self->probe5c, 1);
+        ((void (*)(void *, int))__dt__15CollisionObjectFv)(self->probe58, 1);
+        ((void (*)(void *, int))__dt__15CollisionObjectFv)(self->probe5c, 1);
         self->owned54.~KartItemOwn_Owned8005278C();
         self->plain50.~KartItemOwn_KartItemPlain();
         self->plain4c.~KartItemOwn_KartItemPlain();
@@ -5925,17 +5925,17 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
                                 ref5.i = j;
                                 ref5.b = &bs;
                                 Bitset_SetBit(&bs, j, 1);
-                                dtor_80209180(&objB, -1);
+                                __dt__15CollisionObjectFv(&objB, -1);
                                 break;
                             }
                         }
-                        dtor_80209180(&objB, -1);
+                        __dt__15CollisionObjectFv(&objB, -1);
                     }
                 }
                 nb = nb->next;
                 j++;
             }
-            dtor_80209180(&objA, -1);
+            __dt__15CollisionObjectFv(&objA, -1);
         }
         na = na->next;
         i++;

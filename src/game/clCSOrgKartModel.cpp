@@ -347,3 +347,8 @@ void clCSOrgKartModel::Draw() {
 }
 
 #pragma readonly_strings on
+
+extern "C" void clCSOrgKartModel_SetViewOffset(clCSOrgKartModel *m, float x, float y) {
+    m->viewX = x;
+    m->viewY = y;
+}
