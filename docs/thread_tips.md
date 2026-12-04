@@ -1060,7 +1060,7 @@ trees take about 10 GB with `--keep`.
 - Destructor order (dtor_8002F910 = ~BootNotice, dtor_8002F978 = ~BootWait): their exception tables follow BootDispatcher's, their code follows the last function of the file. Two things give that. A declaration between two functions (an `extern "C" { ... }` block is enough) makes GC/2.6 emit the inline instances it still has queued, so the block of declarations behind BootDispatcher must stay there. And with `-sym on` inline functions that come from a header get a `.text` section of their own behind the file's code, so the two classes live in BootDispatcher_classes.h. In the .cpp file itself they are emitted right after BootDispatcher; with no declaration behind BootDispatcher both code and tables go to the end. HeapStatsDtors.h held hand copies of these two destructors; the compiler emits the real ones now.
 - An implicit `operator=` (plain struct assignment, here the 4-byte clear colour) makes the compiler emit the function that contains it late, after the following functions. The target copies the colour byte by byte, which is a written member-wise `operator=`: with it Frame_PostDrawOverlay is emitted in place (BootColor in BootDispatcher_private.h).
 - The 0x58 bytes at 0x802E9650 that HeapStats owned as a byte array are four strings: DebugLog_LvIdMsg's format and three ("all alloc memory %d[kb]", "max alloc memory %d[kb]", "memory block     %d") that nothing uses, written as `static const char[]` like the file's other strings.
-- Pool 0x806D2290..0x806D22C0 is this file's and is not owned yet. With literals and `-rostr` the object gives "" , 1e6f, the tick double, 1/60, 1.0f, "%02d" (a plain literal lands in the right place only with `-rostr`), 1/1024, the signed double: everything except a 0.0f at 0x806D22A0 between the double and 1/60. It must come from BootDispatcher's own body or from Frame_Begin/Game_Shutdown, in code that leaves no instruction. Tried without effect (the literal is not pooled): an unused local, a dead first assignment, an unused float parameter of an inline, a loop-carried elapsed variable. A float member of BootWait set in a constructor pools it but stores it.
+- (12-04 later: the 0.0f is BackupBuffer_InitAsTexture's, see "Boot TU, second part" at the end.) Pool 0x806D2290..0x806D22C0 is this file's and is not owned yet. With literals and `-rostr` the object gives "" , 1e6f, the tick double, 1/60, 1.0f, "%02d" (a plain literal lands in the right place only with `-rostr`), 1/1024, the signed double: everything except a 0.0f at 0x806D22A0 between the double and 1/60. It must come from BootDispatcher's own body or from Frame_Begin/Game_Shutdown, in code that leaves no instruction. Tried without effect (the literal is not pooled): an unused local, a dead first assignment, an unused float parameter of an inline, a loop-carried elapsed variable. A float member of BootWait set in a constructor pools it but stores it.
 
 ## Homing marker TU: game/HomingMarker.cpp, 0x801721B0..0x80173F5C (2026-12-04)
 - HomingTarget_Update.cpp (the marker draw, the handle update and the .rodata tables) is the front of HomingMarker.cpp. The file is built with `-pool off`: the three colour tables are defined in the file, yet HomingTargetRef_Update addresses each one by its own symbol. With pooled data (the default) the compiler keeps one base register for the file's .rodata and the function gets a bigger frame (879 differing instructions); as two units this was hidden because the tables were `extern` there.
@@ -1467,6 +1467,25 @@ DbgScene_InitAnimSlotArray.cpp + DbgScene_CopyMatrix3x4Transpose.c (the first
 is DbgMenu.cpp's static initializer, the end of that file, so the boundary is
 real); nokonoko/BBox_HideAll.c + bbox/BBox.c (inline flags differ).
 
+Lane 1 batch (2026-12-04, .text 0x800A0000..0x80140000): ItemAlias.c (+
+ItemObject_NullTick, ItemAliasTable_LookupSlotIndex,
+ItemTable_PopulateAliasedSlots), ItemTracker.c (+ ItemObject_GetByteAt0xEC,
+WriteVectors, SetByte18c), HandOverItem.c (HandToHandTick + Tick),
+ItemObject_Tick.c (+ AwaitInitThenFree), BombItem.c (+
+DropAndSpawnExplosionTick), Terrain_FlagsToTypeId.c (+ FlagsToDebugString),
+and the Item_Tick_* units into the item file in front of them:
+Item_RarryX (+ BikuuriBallBurst), Item_BossGaraga (+ Killer2Shot, Hou2),
+Item_BikuuriBall (+ Bero), Item_PumpShot (+ Pump), Item_GunyaGummi (+
+EiyoDrink), Item_BikuriHako (+ Magnet, BananaTrain), Item_Kamen (+
+MameDrink). What had to be fixed was always the same: a second copy of the
+inline ItemObject_TickTimer, prototypes that disagree (float * against Vec
+*, float[16] against Mtx44), and the PC-only `_ByValue` wrappers of
+Mtx44_TransformVec3 / SpriteSlot_SetTransform: a by-value call written as
+explicit copies passed by address gives the same code when the copies are
+declared in the order of their stack slots. Item_Tick_Triple.c is not
+joined to Item_BikuuriBall.c: its .data does not follow on (autodata gap at
+0x80421D64).
+
 "Different mw_version" between adjacent units is a hint, not a wall
 (2026-12-04): try the whole group with the other compiler before giving up.
 - PlayStats.c: PlayStats.c and PlayStats_Clear.c were built with GC/1.3.2,
@@ -1677,3 +1696,55 @@ joined, with the reason:
 - tools/own_pool.py refuses a pool with alignment padding inside ("mwld
   would close it"); `OWN_POOL_PADOK=1` lets it through, and here the linked
   dol keeps the 4 bytes in front of the double (clean build checked).
+
+## KartItemRender.c and the pool range scan (2026-12-04, fable thread)
+
+- Scan: per unit, the lowest and highest .sdata2 address its target code
+  reads; a unit whose lowest address is below what an earlier unit (in .text
+  order) reads shares a file with it, or the file is `-inline deferred`.
+  It finds interleaved pools that tools/float_pool_bounds.py --groups misses
+  (no shared entry needed).
+- game/KartItemRender.c = KartItem_FlushRender.c + twelve KartItem_RenderCb_*
+  units, 0x80056388..0x80056CB0, `-inline deferred`. Signs: the eight GXColor
+  constants 0x806D28A8..0x806D28C8 sit in REVERSE of the .text order of the
+  callbacks that read them, and the dispatcher that passes the callbacks on
+  is in front of them in .text (behind them in the source, so no forward
+  declarations). The constants are function-local `static const GXColor`:
+  under deferred they are emitted in source order while the functions are
+  generated last to first. A plain local `GXColor c = {...}` copies through
+  the stack (8 bytes more per function) and an all-zero one gets no constant.
+
+## Boot TU, second part (2026-12-04, fable thread)
+
+- game/BootDispatcher.cpp now starts at 0x8002D0B0: ServiceButton_Handler,
+  SetActiveCamera (Camera.c) and BackupBuffer_InitAsTexture are its first
+  three functions. Proof of one file: the 0.0f that BackupBuffer_InitAsTexture
+  loads is 0x806D22A0, in the middle of BootDispatcher's pool (the value
+  nobody could place); ServiceButton_Handler reads the "MAIN BD ID" strings
+  in the middle of the file's .rodata.
+- ServiceButton_Handler holds the bodies of Frame_PostDrawOverlay,
+  Frame_UpdatePerFrameState and Game_Shutdown, which are defined behind it:
+  they are `static inline` bodies in front, and the three functions call them.
+- The pool is still not owned. Target order: "" , 1e6f, tick double, 0.0f,
+  1/60, 1.0f, "%02d", 1/1024, signed double. The exception tables say the
+  functions are generated in .text order (ServiceButton_Handler,
+  BackupBuffer_InitAsTexture, the frame functions, BootDispatcher, the two
+  header destructors, the rest), so 1e6f and the tick double are pooled
+  BEFORE BackupBuffer_InitAsTexture is generated, by something that leaves
+  no code and no exception table in front of it; the first surviving user
+  is Frame_PostDraw_BackupBuffer (ScopedTimer), behind it.
+- Tried and refuted: the frame functions and BootDispatcher as two included
+  files (local branch boot-l1-attempt, not pushed). With `-sym on` the
+  functions of an included file get a `.text` section of their own behind
+  the including file's code, so the frame functions are generated first and
+  placed behind: .text order and the whole pool match the target byte for
+  byte, but extab comes out in generation order (frame functions first) and
+  the target has ServiceButton_Handler's table first. Worth remembering for
+  other `-sym on` units: one `.text` section per run of functions from an
+  included file, in include order, behind the main file's.
+- With literals: `(float)total / 1024.0f` matches HeapStats_DumpForTag,
+  `* (1.0f / 1024.0f)` loads the constants in the other order.
+- Next idea, not tried: the frame functions as inline members of a class
+  (the strings say clLibrary::backupBuffer) with out-of-line wrappers behind
+  BackupBuffer_InitAsTexture, and what makes MWCC pool an inline member's
+  literals before its first instance.

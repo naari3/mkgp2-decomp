@@ -8,7 +8,7 @@
  *   without a card: clStaffrollTask, then clMessageTask on even endings
  *                   when every cup was cleared in 3rd place or better.
  * The tasks live in game/resultscene/resultscene.cpp, Draw in
- * game/clCSSceneEnding_Draw.cpp.
+ * game/resultscene/resultscene.cpp.
  *
  * CLCSSCENEENDING_INLINE_CTOR: the inline scene constructor, for the unit
  * that declares g_cupId and DebugPrintf (resultscene_shared.h).

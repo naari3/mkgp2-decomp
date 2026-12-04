@@ -1,3 +1,9 @@
+/* The kart item flash material and its TEV render callbacks,
+ * 0x80056388..0x80056CB0 (KartItem_FlushRender.c and the twelve
+ * KartItem_RenderCb_*.c units before 2026-12-04). One file built with
+ * -inline deferred: the functions are generated last to first, so the
+ * callbacks are defined before the dispatcher that passes them on, and the
+ * colour constants come out in source order (.sdata2 0x806D28A8..0x806D28C8). */
 /* --- owned .data 0x803F7798..0x803F984C (tools/own_data.py) --- */
 #include "game/types/hsd_desc.h"
 extern BuiltinImageDesc KartItem_FlushRender_data_803F7780;
@@ -538,7 +544,9 @@ BuiltinMObjDesc KartItem_DispatchEffectRenderByState_data_803F9834 = {
  * KartItem render-callback scheduling, 0x80056388..0x800566D4.
  */
 
-typedef void (*KartItemRenderCb)(void);
+/* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and a
+ * channel (Mode1_Post). */
+typedef void (*KartItemRenderCb)();
 
 typedef struct KartItemRender {
     unsigned char pad_00[4];
@@ -558,54 +566,168 @@ extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int 
 extern void DVDLoad_AsyncStop(void);
 extern void HSD_MObjSetOverride(void *sound);
 
-extern void KartItem_RenderCb_DefaultCycle_Pre(void);
-extern void KartItem_RenderCb_DefaultCycle_Post(void);
-extern void KartItem_RenderCb_Mode1_Pre(void);
-extern void KartItem_RenderCb_Mode1_Post(void);
-extern void KartItem_RenderCb_Mode2or4_Pre(void);
-extern void KartItem_RenderCb_Mode2or4_Post(void);
-extern void KartItem_RenderCb_Mode3_Pre(void);
-extern void KartItem_RenderCb_Mode3_Post(void);
-extern void KartItem_RenderCb_Mode5_Pre(void);
-extern void KartItem_RenderCb_Mode5_Post(void);
-extern void KartItem_RenderCb_Mode6_Pre(void);
-extern void KartItem_RenderCb_Mode6_Post(void);
-extern void KartItem_RenderCb_Mode7_Pre(void);
-extern void KartItem_RenderCb_Mode7_Post(void);
+#include "game/types/GXColor.h"
 
-void KartItem_DispatchEffectRenderByState(KartItemRender *item);
+typedef struct VisualEffectHolder {
+    unsigned char pad_00[0x10];
+    void *drawEffect;
+    unsigned char pad_14[0xA8 - 0x14];
+    void *object;
+} VisualEffectHolder;
 
-void KartItem_FlushPendingRender(KartItemRender *item)
+extern void GXSetTevOrder(int stage, int coord, int map, int color);
+extern void GXSetTevColor(int reg, GXColor color);
+extern void GXSetTevColorIn(int stage, int a, int b, int c, int d);
+extern void GXSetTevColorOp(int stage, int op, int bias, int scale, unsigned char clamp, int reg);
+extern void GXSetTevSwapModeTable(int id, int r, int g, int b, int a);
+extern void GXSetTevSwapMode(int stage, int sel, int swap);
+extern void HSD_MObjSetTevStageCallback(int arg);
+extern void DrawEffect_ReleaseCallbackResources(void *drawEffect);
+extern void HSD_MObjClearOverride(void);
+extern void Object_DtorWithGXSync(void *object, int flag);
+extern void MemoryManager_TimedFree(void *ptr);
+
+VisualEffectHolder *VisualEffectHolder_Dtor(VisualEffectHolder *holder, short flag)
 {
-    int state = item->state128;
-
-    if ((state == 10 || item->mode124 == 0) && state != 9) {
-        if (state != 10 && (item->mode124 != 0 || item->cycle138 % 6 <= 3)) {
-            DVDLoad_AsyncStop();
-        }
-        if (item->state128 != 0) {
-            HSD_MObjSetOverride(0);
+    if (holder != 0) {
+        DrawEffect_ReleaseCallbackResources(holder->drawEffect);
+        HSD_MObjClearOverride();
+        Object_DtorWithGXSync(holder->object, 1);
+        if (flag > 0) {
+            MemoryManager_TimedFree(holder);
         }
     }
+    return holder;
 }
 
-void KartItem_FlushRenderIfReady(KartItemRender *item)
+void KartItem_RenderCb_Mode1_Post(int stage, unsigned int channel)
 {
-    int state = item->state128;
+    static const GXColor color = { 0x00, 0x80, 0x80, 0x00 };
 
-    if ((state == 10 || item->mode124 == 0) && state != 9) {
-        KartItem_DispatchEffectRenderByState(item);
+    GXSetTevOrder(stage, 0xFF, 0x100, 6);
+    switch (channel) {
+    case 0:
+    case 5:
+    case 6:
+    case 10:
+    case 11:
+    case 12:
+        GXSetTevSwapModeTable(0, 0, 0, 0, 3);
+        GXSetTevSwapMode(stage, 0, 0);
+        break;
+    case 1:
+    case 4:
+    case 7:
+        GXSetTevSwapModeTable(0, 1, 1, 1, 3);
+        GXSetTevSwapMode(stage, 0, 0);
+        break;
+    case 2:
+    case 3:
+    case 8:
+    case 9:
+        GXSetTevSwapModeTable(0, 2, 2, 2, 3);
+        GXSetTevSwapMode(stage, 0, 0);
+        break;
     }
+    GXSetTevColor(1, color);
+    GXSetTevColorIn(stage, 0xC, 0xF, 0, 2);
+    GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
 }
 
-void KartItem_FlushPendingRender_v2(KartItemRender *item)
+void KartItem_RenderCb_Mode1_Pre(int stage)
 {
-    if (item->state128 != 10 && (item->mode124 != 0 || item->cycle138 % 6 <= 3)) {
-        DVDLoad_AsyncStop();
-    }
-    if (item->state128 != 0) {
-        HSD_MObjSetOverride(0);
-    }
+    HSD_MObjSetTevStageCallback(0);
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    GXSetTevSwapMode(stage, 0, 0);
+}
+
+void KartItem_RenderCb_Mode2or4_Post(int stage)
+{
+    static const GXColor color = { 0x80, 0x80, 0x00, 0x00 };
+
+    GXSetTevOrder(stage, 0xFF, 0x100, 6);
+    GXSetTevColor(1, color);
+    GXSetTevColorIn(stage, 0, 0xF, 0xF, 2);
+    GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+}
+
+void KartItem_RenderCb_Mode2or4_Pre(void)
+{
+    HSD_MObjSetTevStageCallback(0);
+}
+
+void KartItem_RenderCb_Mode6_Post(int stage) {
+    static const GXColor color = { 0x20, 0x00, 0x80, 0x00 };
+
+    GXSetTevOrder(stage, 0xFF, 0x100, 6);
+    GXSetTevColor(1, color);
+    GXSetTevColorIn(stage, 0, 0xF, 0xF, 2);
+    GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+}
+
+void KartItem_RenderCb_Mode6_Pre(void)
+{
+    HSD_MObjSetTevStageCallback(0);
+}
+
+void KartItem_RenderCb_Mode5_Post(int stage) {
+    static const GXColor color = { 0x80, 0x80, 0x80, 0x00 };
+
+    GXSetTevOrder(stage, 0xFF, 0x100, 6);
+    GXSetTevColor(1, color);
+    GXSetTevColorIn(stage, 0, 0xF, 0xF, 2);
+    GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+}
+
+void KartItem_RenderCb_Mode5_Pre(void)
+{
+    HSD_MObjSetTevStageCallback(0);
+}
+
+void KartItem_RenderCb_Mode3_Post(int stage) {
+    static const GXColor color = { 0x00, 0x80, 0x00, 0x00 };
+
+    GXSetTevOrder(stage, 0xFF, 0x100, 6);
+    GXSetTevColor(1, color);
+    GXSetTevColorIn(stage, 0, 0xF, 0xF, 2);
+    GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+}
+
+void KartItem_RenderCb_Mode3_Pre(void)
+{
+    HSD_MObjSetTevStageCallback(0);
+}
+
+void KartItem_RenderCb_DefaultCycle_Post(int stage) {
+    static const GXColor color = { 0x80, 0x00, 0x00, 0x00 };
+
+    GXSetTevOrder(stage, 0xFF, 0x100, 6);
+    GXSetTevColor(1, color);
+    GXSetTevColorIn(stage, 0, 0xF, 0xF, 2);
+    GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+}
+
+void KartItem_RenderCb_DefaultCycle_Pre(void)
+{
+    HSD_MObjSetTevStageCallback(0);
+}
+
+void KartItem_RenderCb_Mode7_Post(int stage) {
+    static const GXColor color1 = { 0x00, 0x00, 0x00, 0x00 };
+    static const GXColor color2 = { 0x64, 0x64, 0x64, 0x00 };
+    GXColor tmp;
+
+    GXSetTevOrder(stage, 0xFF, 0x100, 6);
+    tmp = color2;
+    GXSetTevColor(1, color1);
+    GXSetTevColor(2, tmp);
+    GXSetTevColorIn(stage, 0, 2, 4, 0xF);
+    GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+}
+
+void KartItem_RenderCb_Mode7_Pre(void)
+{
+    HSD_MObjSetTevStageCallback(0);
 }
 
 void KartItem_DispatchEffectRenderByState(KartItemRender *item)
@@ -657,5 +779,38 @@ void KartItem_DispatchEffectRenderByState(KartItemRender *item)
     default:
         item->state128 = 0;
         break;
+    }
+}
+
+void KartItem_FlushPendingRender_v2(KartItemRender *item)
+{
+    if (item->state128 != 10 && (item->mode124 != 0 || item->cycle138 % 6 <= 3)) {
+        DVDLoad_AsyncStop();
+    }
+    if (item->state128 != 0) {
+        HSD_MObjSetOverride(0);
+    }
+}
+
+void KartItem_FlushRenderIfReady(KartItemRender *item)
+{
+    int state = item->state128;
+
+    if ((state == 10 || item->mode124 == 0) && state != 9) {
+        KartItem_DispatchEffectRenderByState(item);
+    }
+}
+
+void KartItem_FlushPendingRender(KartItemRender *item)
+{
+    int state = item->state128;
+
+    if ((state == 10 || item->mode124 == 0) && state != 9) {
+        if (state != 10 && (item->mode124 != 0 || item->cycle138 % 6 <= 3)) {
+            DVDLoad_AsyncStop();
+        }
+        if (item->state128 != 0) {
+            HSD_MObjSetOverride(0);
+        }
     }
 }
