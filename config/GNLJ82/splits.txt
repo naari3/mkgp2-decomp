@@ -4171,15 +4171,10 @@ game/TexMgr.cpp:
 	extabindex  start:0x80029090 end:0x800290C0
 	.text       start:0x801F8FCC end:0x801F9518
 
-game/TextDraw_ReleaseLargeGlyphs.cpp:
-	extab       start:0x800176D0 end:0x800176D8
-	extabindex  start:0x800290C0 end:0x800290CC
-	.text       start:0x801F9518 end:0x801F95A0
-
-game/TextDraw_ReleaseNormalGlyphs.cpp:
-	extab       start:0x800176D8 end:0x800176E0
-	extabindex  start:0x800290CC end:0x800290D8
-	.text       start:0x801F95A0 end:0x801F9628
+game/TextDraw_ReleaseGlyphs.cpp:
+	extab       start:0x800176D0 end:0x800176E0
+	extabindex  start:0x800290C0 end:0x800290D8
+	.text       start:0x801F9518 end:0x801F9628
 
 game/GlyphLookup.c:
 	.text       start:0x801F9628 end:0x801F9888
