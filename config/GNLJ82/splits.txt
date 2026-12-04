@@ -5958,20 +5958,12 @@ game/clMnCardRenewFadeLength.cpp:
 	.sbss       start:0x806D1A98 end:0x806D1AA0
 
 game/clMrrDisp2.cpp:
-	extab       start:0x8001D09C end:0x8001D230
-	extabindex  start:0x8002B10C end:0x8002B19C
-	.text       start:0x80242DEC end:0x80244524
-	.rodata     start:0x803EF5B0 end:0x803EF63C
-	.data       start:0x804EE760 end:0x804EE79C
-	.sdata      start:0x806D0808 end:0x806D0828
-
-game/clMrrItem.cpp:
-	extab       start:0x8001D230 end:0x8001D430
-	extabindex  start:0x8002B19C end:0x8002B1F0
-	.text       start:0x80244524 end:0x80245700
-	.rodata     start:0x803EF63C end:0x803EF658
-	.data       start:0x804EE79C end:0x804EE7B8
-	.sdata      start:0x806D0828 end:0x806D0838
+	extab       start:0x8001D09C end:0x8001D430
+	extabindex  start:0x8002B10C end:0x8002B1F0
+	.text       start:0x80242DEC end:0x80245700
+	.rodata     start:0x803EF5B0 end:0x803EF658
+	.data       start:0x804EE760 end:0x804EE7B8
+	.sdata      start:0x806D0808 end:0x806D0838
 
 game/clMslDisp_Draw.c:
 	.text       start:0x80245700 end:0x80245704
