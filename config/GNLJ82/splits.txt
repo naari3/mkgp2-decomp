@@ -3537,13 +3537,11 @@ game/clFlowKart_Init.c:
 game/autodata/sdata_806CFED0.c:
 	.sdata      start:0x806CFED0 end:0x806CFED8
 
-game/autodata/rodata_8039E9F8.c:
-	.rodata     start:0x8039E9F8 end:0x8039EA10
-
 game/KartInfoPanel.cpp:
 	extab       start:0x80015474 end:0x800154D0
 	extabindex  start:0x80028178 end:0x8002819C
 	.text       start:0x801D878C end:0x801D8D3C
+	.rodata     start:0x8039E9F8 end:0x8039EA10
 
 game/CourseUiTables.c:
 	.text       start:0x801D8D3C end:0x801D8DF8

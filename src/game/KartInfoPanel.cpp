@@ -17,6 +17,12 @@ struct SpritePtr {
 #define KARTINFOPANEL_SPRITE SpritePtr
 #include "game/types/KartInfoPanel.h"
 #include "game/FlowKartDraw_private.h"
+
+/* The panel kinds (one); the unit's .rodata is this table alone. Defined
+ * above its first use, or it would go to .data. */
+const KartInfoEntry g_kartInfoPanelEntries[] = {
+    { 415, { 6052, 7709, 5049 }, 7885, { 7887, 7889, 7891 } },
+};
 static inline unsigned int FKColor(unsigned char r,unsigned char g,unsigned char b,unsigned char a) { return (r<<24)|(g<<16)|(b<<8)|a; }
 static inline void FKDrawText(KartInfoPanel *self,KartInfoLabel *part,unsigned char r,unsigned char g,unsigned char b) {
     float y=self->y+part->y;
@@ -127,7 +133,6 @@ void KartInfoPanel_SetLayerAndSprite(KartInfoPanel *self, int v) {
 
 /* Output of SpriteAnim_Sample; only the leading position is read here. */
 extern "C" {
-extern KartInfoEntry g_kartInfoPanelEntries[];
 extern const float lbl_806DA198, lbl_806DA19C;
 float SpriteAnim_GetTime(Sprite *);
 float SpriteAnim_GetLength(Sprite *);
