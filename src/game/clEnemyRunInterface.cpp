@@ -1546,7 +1546,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                 position.x = matrix[12];
                 position.y = matrix[13];
                 position.z = matrix[14];
-                PhysicsCollisionShape shape(-1, 0);
+                CollisionObject shape(-1, 0);
                 CollisionObject_SetBox(&shape, &position, &angles, lbl_806DA474, lbl_806DA478, lbl_806DA444);
                 if (0.0f < CollisionTest_CalcPenetration(g_objCollChecker, &shape, self->collidedObject)) {
                     hit = 1;

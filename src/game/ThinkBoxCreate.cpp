@@ -1084,14 +1084,6 @@ C_REGION_END
 /* ==== game/AI_UpdateItemUseLogic.cpp (0x801ea2fc) ==== */
 #pragma use_lmw_stmw on
 #include "game/types/Vec3.h"
-typedef struct KartMovement {
-unsigned char _pad00[0x40];
-Vec3 posXYZ;
-Vec3 prevPos;
-unsigned char _pad58[0x88 - 0x58];
-Vec3 orientMatTrans;
-unsigned char _pad94[0x324 - 0x94];
-} KartMovement;
 struct AIItemController {
 char pad[0xEC];
 int itemTimer;
