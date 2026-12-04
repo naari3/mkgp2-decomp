@@ -3547,15 +3547,10 @@ game/clFlowNamcam.cpp:
 game/autodata/rodata_8039B218.c:
 	.rodata     start:0x8039B218 end:0x8039B228
 
-game/clFlowFigure_Unlocks.c:
-	extab       start:0x80014204 end:0x8001420C
-	extabindex  start:0x80027DDC end:0x80027DE8
-	.text       start:0x801C64DC end:0x801C6744
-
 game/clFlowCup.c:
-	extab       start:0x8001420C end:0x8001457C
-	extabindex  start:0x80027DE8 end:0x80027E30
-	.text       start:0x801C6744 end:0x801C9288
+	extab       start:0x80014204 end:0x8001457C
+	extabindex  start:0x80027DDC end:0x80027E30
+	.text       start:0x801C64DC end:0x801C9288
 	.rodata     start:0x8039B228 end:0x8039B304
 	.data       start:0x8049AD58 end:0x8049AE70
 	.sdata      start:0x806CFDE0 end:0x806CFDF0
