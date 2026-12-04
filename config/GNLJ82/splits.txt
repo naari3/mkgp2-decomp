@@ -3553,26 +3553,10 @@ game/autodata/sdata_806CFED0.c:
 game/autodata/rodata_8039E9F8.c:
 	.rodata     start:0x8039E9F8 end:0x8039EA10
 
-game/KartInfoPanel_Draw.cpp:
-	extab       start:0x80015474 end:0x8001549C
-	extabindex  start:0x80028178 end:0x80028184
-	.text       start:0x801D878C end:0x801D895C
-
-game/FKDrawView_SetAlpha.c:
-	.text       start:0x801D895C end:0x801D898C
-
-game/ItemInfoPanel_SetItem.c:
-	extab       start:0x8001549C end:0x800154A4
-	extabindex  start:0x80028184 end:0x80028190
-	.text       start:0x801D898C end:0x801D8A98
-
-game/FKDrawView_SetLayer.c:
-	.text       start:0x801D8A98 end:0x801D8AB4
-
 game/KartInfoPanel.cpp:
-	extab       start:0x800154A4 end:0x800154D0
-	extabindex  start:0x80028190 end:0x8002819C
-	.text       start:0x801D8AB4 end:0x801D8D3C
+	extab       start:0x80015474 end:0x800154D0
+	extabindex  start:0x80028178 end:0x8002819C
+	.text       start:0x801D878C end:0x801D8D3C
 
 game/CourseUiTables.c:
 	.text       start:0x801D8D3C end:0x801D8DF8
