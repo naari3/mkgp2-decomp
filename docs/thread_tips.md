@@ -1428,6 +1428,39 @@ ItemLocalized, CardChar, RaceDigitList, lobj, texpdag). What came up:
   are probably one file in the original; the GC/1.2.5n unit in the middle
   stops that join for now.
 
+Lane 2, second round (12-04): EnemyItemTableAux.c / PathFollowerAux.c /
+EnemyParamAux.c, KartInfoPanel.cpp (5 units, owns its kinds table now),
+UISeHelpers.c (+ the three UI_PlaySe units), ItemTables.c (8 item table
+accessors), CoinMilage.cpp (CoinBonus, AddCoinsFromExtraStage, CoinReward,
+CoinMilestoneTable: imamura/CoinMilage.cpp by its debug string), clCpop.cpp
+(+ TextRow_SetAlpha, FlowFaderI_ctor), SpriteGroupCreate.cpp (+ CreateOnce,
+IsCardValid, CardSlotFlag), RaceDigitList.cpp (+ RaceFloatListInsert,
+RaceDigitPositions), CupRoundTable.c (its getters moved out of
+GlyphLookup.c), CollisionFile.cpp, clButtonLamp.cpp (StatusOutput_Update +
+PcbLink), TexMgr.cpp (+ TexMgr_ApplyAlign), PlayerData_GrantItem.c
+(+ GetCoinMilage, PlayerProgress_MarkCourse). What came up:
+
+- A singleton release/get pair with nothing else is still a unit when its
+  pointer sits alone in an 8-byte .sbss slot (the aux singletons); a pair
+  after a class's methods ends that class's unit (clButtonLamp,
+  CupRoundTable).
+- Without `-rostr` a string literal goes to .data; CoinMilage.cpp needed it
+  to own its debug string in .rodata.
+- Under `-sym on` a function defined in another file (an .inc) gets its own
+  .text section after the main file's; with `-inline deferred` the one
+  first in the source comes last. clCpop.cpp's out-of-line clIntCounter
+  constructor sits in clCpop_counterctor.inc for that.
+- configure.py's `_inject_jvs_metrics_ctor_bridge` was gated on the
+  CoinReward_fader edge; once that unit was gone, jvsio lost its renames
+  and the link failed (undefined g_jvsCmd). It gates on jvsio now.
+- Weak inline copies that land in the middle of a joined unit's .text are
+  fine: the linker drops them (KartInfoPanel's TextManager dtor).
+- Not joined: clMnCardFadeLength (clMnCardT02's inline Finish comes before
+  the initializer, so the initializer is a unit of its own),
+  clMnCardRenewFadeLength (same shape), TaskBucket_Init (JointTracks),
+  FaceIcon_Reset (nothing ties it to EName3D), PlayerData.c into
+  PlayerData_GrantItem.c (Construct's typed pool view changes its code).
+
 Left for lane 2: Backup_LoadFromMemoryOrInit + PublishShadowCopy +
 GetMinutesSinceBoot (the `BackupWords` word view of g_backupData in
 game/BackupShadowCopy.h against BackupData). Tried and not possible as is: csAnim.c +
