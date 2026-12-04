@@ -58,7 +58,7 @@ void GXSetChanCtrl(int, int, int, int, int, int, int);
 void GXSetAlphaCompare(int, int, int, int, int);
 void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
-void GXSavedState_Restore(void *);
+void NamCamTexture_Restore(void *);
 void NamCamTexture_ctor(void *);
 void OverlayView_Setup(unsigned int);
 void HSD_StateInvalidate(unsigned int);
@@ -575,7 +575,7 @@ void GX_BeginDraw(void) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    GXSavedState_Restore(&g_g2dSavedGXState);
+    NamCamTexture_Restore(&g_g2dSavedGXState);
     HSD_StateInvalidate(0xFFFFFFFF);
 }
 

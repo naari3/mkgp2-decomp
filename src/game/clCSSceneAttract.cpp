@@ -327,7 +327,7 @@ const char *get_title_name(void *db, int title, int variant, int chr, int a);
 void TEXReleasePalette(void **pal);
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
-extern void GXSavedState_Restore(void *p);
+extern void NamCamTexture_Restore(void *p);
 void ConfettiField_dtor(void *p, int flag);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
 void ObjList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
@@ -2711,7 +2711,7 @@ inline void clCSPartsNintendo::Draw() {
         GXPosition2f32(left, bottom);
         GXTexCoord2f32(u0, u1);
     }
-    GXSavedState_Restore(&tex);
+    NamCamTexture_Restore(&tex);
 }
 inline unsigned char clCSPartsNintendo::IsDone() {
     return state == 9;

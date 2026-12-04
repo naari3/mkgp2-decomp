@@ -136,7 +136,7 @@ extern "C" void NamCamImage_Draw(NamCamImage *self) {
     NamCamPosition(xLeft, halfHeight + y); NamCamTexCoord(3);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    GXSavedState_Restore(self->display.p);
+    NamCamTexture_Restore(self->display.p);
 }
 
 clEzNamCamCount::~clEzNamCamCount() {}

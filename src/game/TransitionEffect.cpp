@@ -184,7 +184,7 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
 
 extern "C" {
 void OverlayView_Setup(int);
-void GXSavedState_Restore(void *);
+void NamCamTexture_Restore(void *);
 void HSD_StateInvalidate(unsigned long);
 extern float TransitionEffect_RenderPass_bss_806D1160, TransitionEffect_RenderPass_bss_806D1168;
 extern signed char TransitionEffect_RenderPass_bss_806D1164, TransitionEffect_RenderPass_bss_806D116C;
@@ -551,7 +551,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     if (self->mode != 3) {
         HSD_StateInvalidate(-1);
         GXSetZMode(GX_ENABLE, GX_LEQUAL, GX_ENABLE);
-        GXSavedState_Restore(self->rest + 3);
+        NamCamTexture_Restore(self->rest + 3);
     }
 }
 

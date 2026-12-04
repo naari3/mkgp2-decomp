@@ -163,58 +163,10 @@ game/autodata/rodata_802E9780.c:
 game/LinkedNode_GetField10_OrFallback.c:
 	.text       start:0x80030D24 end:0x80030D48
 
-game/clNormal3D_Tree.c:
-	extab       start:0x80005950 end:0x80005960
-	extabindex  start:0x8001F604 end:0x8001F61C
-	.text       start:0x80030D48 end:0x80031408
-
-game/Object_Color.c:
-	extab       start:0x80005960 end:0x80005970
-	extabindex  start:0x8001F61C end:0x8001F634
-	.text       start:0x80031408 end:0x8003151C
-
-game/JObj_SetScale.c:
-	extab       start:0x80005970 end:0x80005978
-	extabindex  start:0x8001F634 end:0x8001F640
-	.text       start:0x8003151C end:0x800316B8
-
-game/JObj_Visibility.c:
-	extab       start:0x80005978 end:0x80005988
-	extabindex  start:0x8001F640 end:0x8001F658
-	.text       start:0x800316B8 end:0x80031718
-
-game/Object_JObjUpdate.c:
-	extab       start:0x80005988 end:0x80005998
-	extabindex  start:0x8001F658 end:0x8001F670
-	.text       start:0x80031718 end:0x80031770
-
-game/JObj_SetRotationQuat.c:
-	extab       start:0x80005998 end:0x800059A0
-	extabindex  start:0x8001F670 end:0x8001F67C
-	.text       start:0x80031770 end:0x8003185C
-
-game/Object_SetJObjRotation.c:
-	extab       start:0x800059A0 end:0x800059E8
-	extabindex  start:0x8001F67C end:0x8001F6E8
-	.text       start:0x8003185C end:0x80031F10
-
-game/Object_GetJObjRotation.c:
-	extab       start:0x800059E8 end:0x80005A08
-	extabindex  start:0x8001F6E8 end:0x8001F718
-	.text       start:0x80031F10 end:0x800320D8
-
-game/Object_SetByte48.c:
-	.text       start:0x800320D8 end:0x800320E0
-
-game/Object_GetJObjPositionVec.c:
-	extab       start:0x80005A08 end:0x80005A18
-	extabindex  start:0x8001F718 end:0x8001F730
-	.text       start:0x800320E0 end:0x800322F8
-
-game/ObjectTree_BlendOrCopy.c:
-	extab       start:0x80005A18 end:0x80005A20
-	extabindex  start:0x8001F730 end:0x8001F73C
-	.text       start:0x800322F8 end:0x80032540
+game/Object.c:
+	extab       start:0x80005950 end:0x80005A20
+	extabindex  start:0x8001F604 end:0x8001F73C
+	.text       start:0x80030D48 end:0x80032540
 
 game/ObjectTree_BlendOrCopy_Timed.c:
 	extab       start:0x80005A20 end:0x80005A38
@@ -3388,7 +3340,7 @@ game/mapeffect/clDKOstrich.cpp:
 	.sdata2     start:0x806D8A40 end:0x806D8A70
 
 game/autodata/sdata2_806D8A70.c:
-	.sdata2     start:0x806D8A70 end:0x806D9488
+	.sdata2     start:0x806D8A70 end:0x806D8D90
 
 game/mapeffect/Cave16ACtor.cpp:
 	extab       start:0x800102D0 end:0x80010364
@@ -3514,16 +3466,15 @@ game/HomingTarget_Draw.c:
 	extabindex  start:0x80026498 end:0x800264A4
 	.text       start:0x8017218C end:0x801721B0
 
-game/HomingTarget_Update.cpp:
-	extab       start:0x80010954 end:0x80010964
-	extabindex  start:0x800264A4 end:0x800264BC
-	.text       start:0x801721B0 end:0x80172948
-	.rodata     start:0x8036E8B0 end:0x8036E978
-
 game/HomingMarker.cpp:
-	extab       start:0x80010964 end:0x80010A4C
-	extabindex  start:0x800264BC end:0x8002651C
-	.text       start:0x80172948 end:0x80173F5C
+	extab       start:0x80010954 end:0x80010A4C
+	extabindex  start:0x800264A4 end:0x8002651C
+	.text       start:0x801721B0 end:0x80173F5C
+	.rodata     start:0x8036E8B0 end:0x8036E978
+	.sdata2     start:0x806D8D90 end:0x806D8E28
+
+game/autodata/sdata2_806D8E28.c:
+	.sdata2     start:0x806D8E28 end:0x806D9488
 
 game/FloatClampWrap.cpp:
 	.text       start:0x80173F5C end:0x80173FA4
@@ -4705,28 +4656,13 @@ game/DisplayBuffersReset.c:
 game/G2DSprite_GetWrapSize.c:
 	.text       start:0x801F6574 end:0x801F6588
 
-game/OverlayViewSetup.cpp:
-	extab       start:0x800174F4 end:0x800174FC
-	extabindex  start:0x80028ED4 end:0x80028EE0
-	.text       start:0x801F6588 end:0x801F6790
-	.bss        start:0x80679698 end:0x806796F0
-
-game/GXSavedState_Restore.c:
-	extab       start:0x800174FC end:0x80017504
-	extabindex  start:0x80028EE0 end:0x80028EEC
-	.text       start:0x801F6790 end:0x801F6804
-
-game/NamCamTexture_ctor.c:
-	extab       start:0x80017504 end:0x8001750C
-	extabindex  start:0x80028EEC end:0x80028EF8
-	.text       start:0x801F6804 end:0x801F6860
-
 game/clTPLLoad.cpp:
-	extab       start:0x8001750C end:0x80017538
-	extabindex  start:0x80028EF8 end:0x80028F1C
-	.text       start:0x801F6860 end:0x801F6BD0
+	extab       start:0x800174F4 end:0x80017538
+	extabindex  start:0x80028ED4 end:0x80028F1C
+	.text       start:0x801F6588 end:0x801F6BD0
 	.rodata     start:0x803BED98 end:0x803BEDB0
 	.data       start:0x804E54F0 end:0x804E5518
+	.bss        start:0x80679698 end:0x806796F0
 	.sdata      start:0x806D0090 end:0x806D00A0
 	.sdata2     start:0x806DA700 end:0x806DA708
 
