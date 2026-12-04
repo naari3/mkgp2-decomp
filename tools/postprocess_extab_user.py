@@ -23,7 +23,7 @@ Two steps via llvm-objcopy:
    Mappings are read from a sibling json file `tools/extab_user_renames.json`
    (one entry per TU). Format:
      {
-       "src/game/HeapStats.c": {
+       "src/game/BootDispatcher.cpp": {
          "extab_dtor_8002F910":          "@etb_80005858",
          ...
          "extabindex_fn_8002F640":       "@eti_8001F490",

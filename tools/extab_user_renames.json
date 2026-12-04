@@ -360,18 +360,6 @@
     "extab_TexMgr_Apply": "@etb_800176C8",
     "extabindex_TexMgr_Apply": "@eti_800290B4"
   },
-  "src/game/HeapStats.c": {
-    "@52": "@etb_80005868",
-    "@53": "@eti_8001F490",
-    "@62": "@etb_80005870",
-    "@63": "@eti_8001F49C",
-    "@73": "@etb_80005878",
-    "@74": "@eti_8001F4A8",
-    "@12": "@etb_80005858",
-    "@13": "@eti_8001F4B4",
-    "@21": "@etb_80005860",
-    "@22": "@eti_8001F4C0"
-  },
   "src/game/LUT_Trig.c": {
     "@12": "@etb_800080A0"
   },
@@ -477,16 +465,6 @@
   "src/game/SpriteAnimParamBlock.c": {
     "extab_SpriteAnimParamBlock_Reload": "@etb_8001CDA4",
     "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C"
-  },
-  "src/game/Frame.c": {
-    "@29": "@etb_80005740",
-    "@30": "@eti_8001F448",
-    "@39": "@etb_80005748",
-    "@40": "@eti_8001F454",
-    "@67": "@etb_80005750",
-    "@68": "@eti_8001F460",
-    "@81": "@etb_80005778",
-    "@82": "@eti_8001F46C"
   },
   "src/game/Tachometer.c": {
     "extab_Tachometer_UpdateDisplaySpeed": "@etb_8000A074",
@@ -6567,8 +6545,8 @@
     "__dt__10BootNoticeFv": "dtor_8002F910",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@669": "extern:lbl_806D2298",
-    "@671": "@etb_80005788"
+    "@121": "extern:lbl_806D2298",
+    "@699": "extern:lbl_806D22B8"
   },
   "src/game/kartmove/KartMovement_PhysicsStep.cpp": {
     "__dt__7InitVecFv": "dtor_80036E40",
