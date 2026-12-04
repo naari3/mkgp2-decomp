@@ -2055,7 +2055,11 @@ piece of the port's C++ ABI bridge) and from typed members.
   clFlowCard; constructor (x, y, text, delay)).
   clCSPartsTARanking, whose full class needs MenuNodeVector.h's PtrVector
   and types/PtrVec.h's PtrVec unified first (both define PtrVecBase; sharing
-  PtrVec's base leaves PtrVecData's dtor out of line).
+  PtrVec's base leaves PtrVecData's dtor out of line because of the
+  PtrVecData/PtrVecBase constructors; without them it inlines, but under
+  -sym on the PtrVecBase dtor then lands in PtrVec.h's .text instead of
+  MenuNodeVector.h's, so the two must become one header, ideally MSL
+  <vector>).
   clAdjustment (12-04): one types/clAdjustment.h (clAdjustment.cpp,
   CardCreate_Page.cpp). Left on purpose: clCSAnim (csAnim.c's full struct
   vs CSParts.h's pad view) needs ResCtrl.h in every CSParts.h user, which
