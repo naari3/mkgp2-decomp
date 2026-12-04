@@ -72,6 +72,29 @@ was reverted. After a header change, touch every unit that includes it (the
 build has no header dependencies) and snapshot all of them with
 `tools/at_label_remap.py` before the edit.
 
+## Merging float pool groups by hand
+
+`tools/hand_merge.py` covers pieces with equal flags and no
+`tools/extab_user_renames.json` entries. Lane 2's merges of 12-03/04
+(RivalRun, clPCGrass + Float_Abs, clMrrDisp2 + clMrrItem,
+ItemObjectManager) needed more:
+
+- Under `-inline deferred` MWCC emits the functions in reverse source order,
+  so the merged file starts with the piece at the highest address. A small
+  function defined before its caller then gets inlined; keep it out of line
+  with `#pragma push` / `dont_inline on` / `pop` (Float_Abs).
+- A flag that only one piece needs goes in a push/pop around that piece
+  (`use_lmw_stmw on`); a compiler version can sometimes be raised first and
+  checked alone (clMrrDisp2 builds byte-identical under GC/2.6).
+- When a C part and a C++ part both see a tag (clNormal3D), declare the C++
+  header first under `#pragma cplusplus on` / `reset`, so the C headers find
+  it already defined.
+- Rename blocks: `tools/merge_renames.py` (base, compile, at) rebuilds the
+  merged block; extab labels are matched per function, so weak inline copies
+  the merged TU adds do not shift them.
+
+Groups that stayed split, with the reason, are in docs/open_work.md.
+
 ## History
 
 CI keeps one JSON line per main commit in `history/GNLJ82_restoration.jsonl`
