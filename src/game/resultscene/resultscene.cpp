@@ -1,3 +1,4 @@
+/* ---- resultscene.cpp ---- */
 extern "C" {
 /* Three short names of the staff roll records (g_resultMessageRecords, still
  * autodata; resultscene_init.cpp measures them). They are the string
@@ -664,5 +665,17 @@ void clCSSceneEnding::Update() {
         if(task->IsFinished()) {
             GXDrawDone(); delete task; task=0; ++state;
         } else task->Update();
+    }
+}
+
+/* ---- clCSSceneEnding_Draw.cpp ---- */
+/* 0x8015BED4..0x8015BF18: draw the running task of the ending. */
+#include "game/types/clCSSceneEnding.h"
+
+#pragma exceptions on
+
+void clCSSceneEnding::Draw() {
+    if (!done && task) {
+        task->Draw();
     }
 }

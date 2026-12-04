@@ -2668,15 +2668,10 @@ game/clCSSceneCourceAdj.cpp:
 game/autodata/data_80490080.c:
 	.data       start:0x80490080 end:0x804909C8
 
-game/clCSSceneEnding_Draw.cpp:
-	extab       start:0x8000F2F0 end:0x8000F2F8
-	extabindex  start:0x800259F4 end:0x80025A00
-	.text       start:0x8015BED4 end:0x8015BF18
-
 game/resultscene/resultscene.cpp:
-	extab       start:0x8000F2F8 end:0x8000F67C
-	extabindex  start:0x80025A00 end:0x80025AD8
-	.text       start:0x8015BF18 end:0x8015E928
+	extab       start:0x8000F2F0 end:0x8000F67C
+	extabindex  start:0x800259F4 end:0x80025AD8
+	.text       start:0x8015BED4 end:0x8015E928
 	.rodata     start:0x803682B0 end:0x80368D80
 	.data       start:0x804909C8 end:0x80490A70
 	.sdata      start:0x806CF8D8 end:0x806CF908
