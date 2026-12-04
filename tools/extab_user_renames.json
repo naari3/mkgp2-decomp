@@ -1718,10 +1718,6 @@
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free"
   },
-  "src/game/PcbListenerLifetime.c": {
-    "__dt__11PcbListenerFv": "PcbListener_Dtor",
-    "__ct__11PcbListenerFv": "PcbListener_Init"
-  },
   "_shared": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -10744,5 +10740,9 @@
     "@567": "@eti_800281F0",
     "@600": "@etb_80015560",
     "@601": "@eti_800281FC"
+  },
+  "src/game/PcbListener.c": {
+    "__dt__11PcbListenerFv": "PcbListener_Dtor",
+    "__ct__11PcbListenerFv": "PcbListener_Init"
   }
 }
