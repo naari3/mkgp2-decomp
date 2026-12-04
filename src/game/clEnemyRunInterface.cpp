@@ -125,9 +125,9 @@ public:
 extern "C" {
 extern const float lbl_806DA530, lbl_806DA534, lbl_806DA538, lbl_806DA53C, lbl_806DA540, lbl_806DA544, lbl_806DA548;
 float lbl_806D1930 = lbl_806DA530;
-float lbl_806D1934 = lbl_806DA534;
+float g_enemyAvoidAngle = lbl_806DA534;
 float lbl_806D1938 = lbl_806DA538;
-float lbl_806D193C = lbl_806DA53C;
+float g_enemySlipMaxSpeed = lbl_806DA53C;
 float lbl_806D1940 = lbl_806DA540;
 float lbl_806D1944 = lbl_806DA544;
 float lbl_806D1948 = lbl_806DA548;
@@ -346,7 +346,7 @@ extern "C" {
 extern AIPairRecord g_aiPairRecords[8];
 extern void *g_courseData;
 extern const float lbl_806DA4FC;
-extern float lbl_806D1930, lbl_806D193C;
+extern float lbl_806D1930, g_enemySlipMaxSpeed;
 float PseudoRandom_Next();
 float LateralOffset_GetMagnitude(void *);
 int PseudoRandom_NextIndex();
@@ -758,10 +758,10 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
         self->slipStrength*=0.8f;
     }
     float speed=self->speed;
-    if (lbl_806D193C<=speed) speed=lbl_806D193C;
+    if (g_enemySlipMaxSpeed<=speed) speed=g_enemySlipMaxSpeed;
     float scale=0.01f*EnemyParam_GetSlipScalePercent();
     scale=6.0f*scale;
-    float slip=self->slipStrength*(speed/(lbl_806D193C/scale));
+    float slip=self->slipStrength*(speed/(g_enemySlipMaxSpeed/scale));
     if (self->turnVelocity<0.0f) slip=-slip;
     float step=0.8f;
     if (self->fastSlip) step=1.4f;
@@ -791,7 +791,7 @@ extern AIPairRecord g_aiPairRecords[8];
 extern const float lbl_806DA4E0,lbl_806DA4E8,lbl_806DA4EC,lbl_806DA4F0;
 extern const float lbl_806DA4E4;
 extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;
-extern float lbl_806D1934,lbl_806D1938,AI_CalcRivalAvoidance_bss_806D194C,AI_CalcRivalAvoidance_bss_806D1954;
+extern float g_enemyAvoidAngle,lbl_806D1938,AI_CalcRivalAvoidance_bss_806D194C,AI_CalcRivalAvoidance_bss_806D1954;
 extern signed char AI_CalcRivalAvoidance_bss_806D1950,AI_CalcRivalAvoidance_bss_806D1958;
 PathEntry *PathManager_GetEntrySubStruct(void *, int);
 void *PathFollower_GetCursor(void *);
@@ -828,7 +828,7 @@ static inline unsigned char findRival(RivalAvoidanceState *self,RivalAvoidanceCa
             PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
             float yaw=self->yaw;
             float angle=normalizeRivalAngle((float)atan2(*rival->px-*entry->px,*rival->pz-*entry->pz)-yaw);
-            if(-lbl_806D1934<angle && angle<lbl_806D1934) {
+            if(-g_enemyAvoidAngle<angle && angle<g_enemyAvoidAngle) {
                 candidate.distance=tracking->distanceSquared;
                 candidate.position.set(*rival->px,*rival->py,*rival->pz);
                 candidate.id=tracking->nearestKart;
@@ -859,7 +859,7 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
     float gain = (distanceRange - (candidate.distance - minDistance)) / distanceRange;
     gain += 0.02f;
     float amount = lbl_806D1938 * gain;
-    if(!AI_CalcRivalAvoidance_bss_806D1950) { AI_CalcRivalAvoidance_bss_806D194C=0.7f*lbl_806D1934; AI_CalcRivalAvoidance_bss_806D1950=1; }
+    if(!AI_CalcRivalAvoidance_bss_806D1950) { AI_CalcRivalAvoidance_bss_806D194C=0.7f*g_enemyAvoidAngle; AI_CalcRivalAvoidance_bss_806D1950=1; }
     if(!AI_CalcRivalAvoidance_bss_806D1958) { AI_CalcRivalAvoidance_bss_806D1954=-AI_CalcRivalAvoidance_bss_806D194C; AI_CalcRivalAvoidance_bss_806D1958=1; }
     if(candidate.angle>AI_CalcRivalAvoidance_bss_806D194C) return -amount;
     if(AI_CalcRivalAvoidance_bss_806D1954>candidate.angle) return amount;

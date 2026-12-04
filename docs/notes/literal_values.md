@@ -50,7 +50,7 @@ different load order (HSD_LObjSetupInit was read: its code is shifted by 0xC
 and the values agree):
 
 - game/AI_UpdatePerFrameState +0x528: source int-to-float bias, target lbl_806DA3E0
-- game/AI_CalcRivalAvoidance +0x11c, +0x13c (2pi vs pi, -pi), +0x21c (0.7 vs lbl_806D1934 in .sbss)
+- game/AI_CalcRivalAvoidance +0x11c, +0x13c (2pi vs pi, -pi), +0x21c (0.7 vs g_enemyAvoidAngle in .sbss)
 - sysdolphin/baselib/lobj_nm1 HSD_LObjSetupInit +0x880, +0xb38, +0xb40
 
 `game/SpriteHandle` `__dt__11ScopedTimerFv` is a weak inline copy the link

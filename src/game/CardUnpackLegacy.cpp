@@ -569,7 +569,7 @@ extern const char CardSaveData_Parser_rodata_80315378[0x3FC];
 extern const char lbl_803175A0[0xE0];
 #endif
 extern PlayerData g_playerData;
-extern u8 lbl_806D12AF;
+extern u8 g_cardHasUra;
 }
 void *operator new(size_t);
 void operator delete(void *);
@@ -626,7 +626,7 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
     MemoryManager_TimedFree(pack);
     if (publish == 1 && result == 1) {
         dest->volumeFlag = 1;
-        lbl_806D12AF = dest->ura >= 1;
+        g_cardHasUra = dest->ura >= 1;
         SetCardVolumeFlagByte(dest->volumeFlag);
     }
     return result;

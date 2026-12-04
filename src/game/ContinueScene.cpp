@@ -70,7 +70,7 @@ void clRsContinueTask::Select() {
     }
     c = CreditMgr_GetCoinCount(0, -1);
     if (coins != c) {
-        timer = lbl_806D1AB8 + 1;
+        timer = g_continueTimerStart + 1;
     }
     coins = c;
     noCred = IsNoCredit();
@@ -97,7 +97,7 @@ void clRsContinueTask::Select() {
                 if (!active) {
                     if (retries < 1) {
                         retries++;
-                        timer = lbl_806D1AB8 + 1;
+                        timer = g_continueTimerStart + 1;
                     }
                     ChoicePanel_Choose(detail, 0, 0);
                 }
@@ -192,7 +192,7 @@ clRsContinueTask::clRsContinueTask(int id)
     : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
       counter(0), detail(0), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)) {
     state = 0;
-    timer = lbl_806D1AB8 + 1;
+    timer = g_continueTimerStart + 1;
     detail = new ChoicePanel(0, 0, 7);
     TweenI_Set(fader.p, 0, 0x1E, 0x1E);
     state = 1;

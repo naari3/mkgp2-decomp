@@ -36,7 +36,7 @@ struct RankLog;
 
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
-extern const int lbl_806D1AB8;
+extern const int g_continueTimerStart;
 extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
 extern unsigned char lbl_806D17F2;

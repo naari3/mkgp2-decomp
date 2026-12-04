@@ -61,7 +61,7 @@ extern const unsigned int lbl_806DC1B0;
 extern const unsigned int lbl_806DC190;
 extern const unsigned int lbl_806DC1B8;
 extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
-extern unsigned char lbl_806D1548[8];
+extern unsigned char g_coinChallengeBonusPending[8];
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern void *g_raceCamera;
@@ -420,7 +420,7 @@ int clCGameYI::Update() {
         after = CarObject_GetRenderObj(car)->coins;
         SetCoinIcons(icons, Clamp_Int(after, 0, targetCoins));
         if (after != before && IsCardValid() == 1) {
-            if (divisor - 1 == after % divisor) lbl_806D1548[0] = 1;
+            if (divisor - 1 == after % divisor) g_coinChallengeBonusPending[0] = 1;
             if (before / divisor != after / divisor) ++awards;
         }
         if (after >= targetCoins) {

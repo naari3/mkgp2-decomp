@@ -47,11 +47,11 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     int i;
     int prev;
     long cur;
-    acLib_nm1_bss_80679E34[acLib_tail_bss_806D1AD4] = coin;
-    if (++acLib_tail_bss_806D1AD4 >= 8) {
-        acLib_tail_bss_806D1AD4 = 0;
+    g_coinHistory[g_coinHistoryPos] = coin;
+    if (++g_coinHistoryPos >= 8) {
+        g_coinHistoryPos = 0;
     }
-    cur = acLib_tail_bss_806D1AD4;
+    cur = g_coinHistoryPos;
     {
         int t = cur - 1;
         prev = 7;
@@ -62,7 +62,7 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     cur -= 2;
     for (i = 0; i < 32; i++) {
         unsigned int mask = 1u << i;
-        if (!(acLib_nm1_bss_80679E34[prev] & mask)) {
+        if (!(g_coinHistory[prev] & mask)) {
             int k = cur;
             int n = 7;
             int j;
@@ -70,13 +70,13 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
                 if (k < 0) {
                     k = 7;
                 }
-                if (acLib_nm1_bss_80679E34[k] & mask) {
+                if (g_coinHistory[k] & mask) {
                     n--;
                 }
                 k--;
             }
             if (n <= 0) {
-                acLib_nm1_bss_80679E54[i] = 8;
+                g_coinPulseTimers[i] = 8;
             }
         }
     }
@@ -84,7 +84,7 @@ extern "C" int AcLib_PollBoardCoins(int board, int id) {
     pressed = 0;
     if (g_acLibCoinInputDisabled == 0) {
         for (int channel = 0; channel < 32; channel++) {
-            ReadCoinPulse(service, acLib_nm1_bss_80679E54, channel, pressed);
+            ReadCoinPulse(service, g_coinPulseTimers, channel, pressed);
         }
     }
     AmCoin_UpdateChute(id, b, a, pressed);
