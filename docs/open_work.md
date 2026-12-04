@@ -339,6 +339,21 @@ Lane 1's own fakematch marks (2026-12-04):
   the VHolder and counter dtors come out of line), so `deferred,auto` and the
   pragma around Create stay.
 
+Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and up):
+- RaceHudResultTA PrintClassNames -> dynamic_cast type checks (the ASSUMED
+  rule of 12-02 12:55Z): with one check for clCSResultTA and one for
+  clCSPartsAppearGhost the .rodata names land in the target order, but the
+  checks emit AppearGhost's base lists in .data ahead of clCSResultTA's vtable
+  (target: after it; the vtables come out at the end of the TU, after any
+  parse-time cast). Kept.
+- clCSScenePlayDemo PrintClassName -> `dynamic_cast<clCSScenePlayDemo *>(clSceneInterface *)`:
+  the names come out derived first, the target has "clSceneInterface" first. Kept.
+- CardCreate_Page SwitchTest_Page without `opt_propagation off`, both with
+  `phase` reused and with its own `accel` local: r26/r27 and the pedal
+  registers still differ. Kept.
+- clCSSceneCourceAdj Update: `g_adjCourseModels + g_adjCourse`, `entry +=`
+  and `&g_adjCourseModels[course]` all swap r0/r4 (index and table base). Kept.
+
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
 ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written
