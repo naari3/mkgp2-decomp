@@ -315,7 +315,7 @@
   "src/game/DMAChannelManager_Init.c": {
     "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry"
   },
-  "src/game/TexMgr_Apply.c": {
+  "src/game/TexMgr.cpp": {
     "extab_TexMgr_Apply": "@etb_800176C8",
     "extabindex_TexMgr_Apply": "@eti_800290B4"
   },

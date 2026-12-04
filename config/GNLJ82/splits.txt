@@ -4533,31 +4533,10 @@ game/TexMgr_ApplyAlign.c:
 	extabindex  start:0x80029084 end:0x80029090
 	.text       start:0x801F8E90 end:0x801F8FCC
 
-game/TexMgr_SetAlign.c:
-	.text       start:0x801F8FCC end:0x801F9014
-
-game/TexMgr_SetTextureW.cpp:
-	extab       start:0x800176B0 end:0x800176B8
-	extabindex  start:0x80029090 end:0x8002909C
-	.text       start:0x801F9014 end:0x801F91EC
-
-game/TexMgr_SetTexture.cpp:
-	extab       start:0x800176B8 end:0x800176C0
-	extabindex  start:0x8002909C end:0x800290A8
-	.text       start:0x801F91EC end:0x801F93C8
-
-game/TexMgr_SetAngle.c:
-	.text       start:0x801F93C8 end:0x801F93F8
-
-game/TexMgr_Init.c:
-	extab       start:0x800176C0 end:0x800176C8
-	extabindex  start:0x800290A8 end:0x800290B4
-	.text       start:0x801F93F8 end:0x801F947C
-
-game/TexMgr_Apply.c:
-	extab       start:0x800176C8 end:0x800176D0
-	extabindex  start:0x800290B4 end:0x800290C0
-	.text       start:0x801F947C end:0x801F9518
+game/TexMgr.cpp:
+	extab       start:0x800176B0 end:0x800176D0
+	extabindex  start:0x80029090 end:0x800290C0
+	.text       start:0x801F8FCC end:0x801F9518
 
 game/TextDraw_ReleaseLargeGlyphs.cpp:
 	extab       start:0x800176D0 end:0x800176D8
