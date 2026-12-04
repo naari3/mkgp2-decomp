@@ -1,8 +1,22 @@
-#pragma cplusplus on
-/* The button lamps (clButtonLamp): steady and blinking modes. */
+/*
+ * The button lamps (clButtonLamp, types/clButtonLamp.h), 0x801DABFC..
+ * 0x801DAF38: StatusOutput_Update (steady and blinking modes), then the
+ * singleton g_pcbLink's PcbLink_Destroy and PcbLink_GetInstance, which end
+ * the unit.
+ */
+extern "C" {
+extern char lbl_8039FCF0[];
+extern char lbl_8039FD04[];
+void MemoryManager_TimedFree(void *);
+void *StrPcb_GetInstance(void);
+void StrPcb_ClearStatusBits(void *pcb, int bits);
+void DebugPrintf(const char *fmt, ...);
+}
+
+#define CLBUTTONLAMP_CTOR
 #include "game/types/clButtonLamp.h"
+
 extern "C" const unsigned char lbl_806DA260, lbl_806DA261;
-extern "C" void *StrPcb_GetInstance(void);
 extern "C" void StrPcb_SetStatusBits(void *, int, int);
 extern "C" void StrPcb_ClearStatusBits(void *, int);
 extern "C" void StatusOutput_Update(clButtonLamp *self) {
@@ -47,4 +61,33 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
         self->frame++;
         if (self->frame >= 60) self->frame = 0;
     }
+}
+
+
+
+extern "C" clButtonLamp *g_pcbLink;
+
+/* The destructor (expanded here): lamps off, then the "_dt" message. */
+static inline void DeletePcbLink(void *p) {
+    if (p != 0) {
+        if (StrPcb_GetInstance() != 0) {
+            StrPcb_ClearStatusBits(StrPcb_GetInstance(), 0xC);
+        }
+        DebugPrintf(lbl_8039FCF0);
+        MemoryManager_TimedFree(p);
+    }
+}
+
+extern "C" void PcbLink_Destroy(void) {
+    if (g_pcbLink != 0) {
+        DeletePcbLink(g_pcbLink);
+        g_pcbLink = 0;
+    }
+}
+
+extern "C" clButtonLamp *PcbLink_GetInstance(void) {
+    if (g_pcbLink == 0) {
+        g_pcbLink = new clButtonLamp;
+    }
+    return g_pcbLink;
 }

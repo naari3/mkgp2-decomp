@@ -3543,15 +3543,10 @@ game/autodata/data_8049BC30.c:
 game/autodata/rodata_8039FCF0.c:
 	.rodata     start:0x8039FCF0 end:0x8039FD18
 
-game/StatusOutput_Update.c:
-	extab       start:0x8001569C end:0x800156A4
-	extabindex  start:0x80028274 end:0x80028280
-	.text       start:0x801DABFC end:0x801DAE54
-
-game/PcbLink.cpp:
-	extab       start:0x800156A4 end:0x800156C4
-	extabindex  start:0x80028280 end:0x80028298
-	.text       start:0x801DAE54 end:0x801DAF38
+game/clButtonLamp.cpp:
+	extab       start:0x8001569C end:0x800156C4
+	extabindex  start:0x80028274 end:0x80028298
+	.text       start:0x801DABFC end:0x801DAF38
 
 game/TextRenderer_DrawEntry.c:
 	extab       start:0x800156C4 end:0x800156CC
