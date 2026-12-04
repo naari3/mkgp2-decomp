@@ -224,21 +224,21 @@ float g_dnBressRangeDistSq[2] = {
     g_dnBressRangeDist0 * g_dnBressRangeDist0,
     g_dnBressRangeDist1 * g_dnBressRangeDist1
 };
-float DNBressInit_data_806D0560 = 45.0f;
-float DNBressInit_data_806D0564 = 6e+01f;
-float DNBressInit_data_806D0568[2] = {
-    -(0.017453288659453392f * DNBressInit_data_806D0560),
-    -(0.017453288659453392f * DNBressInit_data_806D0564)
+float g_dnBressAngleA0 = 45.0f;
+float g_dnBressAngleA1 = 6e+01f;
+float g_dnBressAngleARad[2] = {
+    -(0.017453288659453392f * g_dnBressAngleA0),
+    -(0.017453288659453392f * g_dnBressAngleA1)
 };
-float DNBressInit_data_806D0570 = 15.0f;
-float DNBressInit_data_806D0574 = 135.0f;
-float DNBressInit_data_806D0578[2] = {
-    -(0.017453288659453392f * DNBressInit_data_806D0570),
-    -(0.017453288659453392f * DNBressInit_data_806D0574)
+float g_dnBressAngleB0 = 15.0f;
+float g_dnBressAngleB1 = 135.0f;
+float g_dnBressAngleBRad[2] = {
+    -(0.017453288659453392f * g_dnBressAngleB0),
+    -(0.017453288659453392f * g_dnBressAngleB1)
 };
-float DNBress_breath_data_806D0580 = 0.0f;
-float DNBress_breath_data_806D0584 = 0.0f;
-float DNBress_breath_data_806D0588 = -1.0f;
+float g_dnBressBreathDirX = 0.0f;
+float g_dnBressBreathDirY = 0.0f;
+float g_dnBressBreathDirZ = -1.0f;
 
 float g_dnBressSpawnSpread[2][3] = {
     { BreathEnd()[2].x - BreathStart()[2].x, BreathEnd()[2].y - BreathStart()[2].y, BreathEnd()[2].z - BreathStart()[2].z },
@@ -368,9 +368,9 @@ void clDNBress::Breathe() {
         sePlaying = 0;
     }
     if (sePlaying == 1) {
-        dir.x = DNBress_breath_data_806D0580;
-        dir.y = DNBress_breath_data_806D0584;
-        dir.z = DNBress_breath_data_806D0588;
+        dir.x = g_dnBressBreathDirX;
+        dir.y = g_dnBressBreathDirY;
+        dir.z = g_dnBressBreathDirZ;
         HSD_JObj *jobj = joint;
         SetupJointMatrix(jobj);
         float(*m)[4] = jobj->mtx;

@@ -27,7 +27,7 @@ int KartItem_CancelAndQueueDefault(int);
 int KartItem_CancelIfNotForced(int);
 }
 extern const float lbl_806DA3D8;
-static int ItemHolder_SetItem_data_804E4B10[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
+static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/types/clEnemyItemDegu.h"
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
     kart = (KartDriver *)o; x8=a; xC=b; x10=c;
@@ -84,7 +84,7 @@ void clEnemyItemDegu::SetItem(int item, int arg) {
             state = 1;
             g_deguItemIndex++;
             g_deguItemIndex %= 10;
-            cooldown = ItemHolder_SetItem_data_804E4B10[g_deguItemIndex] * 60 + 120;
+            cooldown = g_deguItemCooldownSecs[g_deguItemIndex] * 60 + 120;
             cooldown = 60;
         }
         obj->targetId = -1;
@@ -105,7 +105,7 @@ inline void clEnemyItemDegu::Equip(int item) {
         state = 1;
         g_deguItemIndex++;
         g_deguItemIndex %= 10;
-        cooldown = ItemHolder_SetItem_data_804E4B10[g_deguItemIndex] * 60 + 120;
+        cooldown = g_deguItemCooldownSecs[g_deguItemIndex] * 60 + 120;
         cooldown = 60;
     }
     obj->targetId = -1;

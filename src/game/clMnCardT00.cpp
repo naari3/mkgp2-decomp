@@ -18,7 +18,7 @@ struct clMnCardT00 : clMnCardT0Interface {
     int kind, retries; unsigned char reading; char pad31[3]; int flash;
 };
 extern "C" {
-extern unsigned char lbl_806D14A0;
+extern unsigned char g_yesNoHideButtonText;
 void YesNo_Open(int, int);
 void YesNo_ShowButtonText(int);
 void card_send_cleaning_cmd_init();
@@ -283,7 +283,7 @@ void clMnCardT00::Update() {
     case -1: break;
     case 0:
         YesNo_Open(0, 1);
-        if (lbl_806D14A0) YesNo_ShowButtonText(0);
+        if (g_yesNoHideButtonText) YesNo_ShowButtonText(0);
         card_send_cleaning_cmd_init();
         TweenI_Set(this->fader.p, 0, 30, 30);
         this->state = 1;
