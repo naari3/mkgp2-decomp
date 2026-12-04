@@ -5956,9 +5956,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/clMslDisp_Update.cpp": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init"
-  },
   "src/game/RaceHudDraw.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -8051,8 +8048,9 @@
     "__RTTI__18clCounterInterface": "data_804E5248_data_806D0000"
   },
   "src/game/clMslDisp.cpp": {
-    "@15": "lbl_803EF658",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "@58": "lbl_803EF658",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/ObjectBase.cpp": {
     "@7": "@etb_80005700",

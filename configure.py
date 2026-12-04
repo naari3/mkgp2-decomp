@@ -631,7 +631,6 @@ config.libs = [
             Object(Matching, "game/clMrrDisp2.cpp", extab_padding=b"\x00\x00" * 3, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
 
             Object(Matching, "game/ShadowTree.c", extab_padding=b""),
-            Object(Matching, "game/clMslDisp_Draw.c"),
             Object(Matching, "game/ItemAliasSprite.c", extab_padding=b""),
             Object(Matching, "game/FaceIcon_Reset.c"),
             Object(Matching, "game/clCSPartsYNWindow.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
@@ -1151,7 +1150,6 @@ config.libs = [
             Object(Matching, "game/GlyphLookup.c"),
             Object(Matching, "game/ThinkBoxCreate.cpp", extab_padding=b"", extra_cflags=["-sym on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/CardChar.c"),
-            Object(Matching, "game/clMslDisp_Update.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clMslDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/clNameDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/clRecDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),

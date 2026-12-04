@@ -4872,18 +4872,10 @@ game/clMrrDisp2.cpp:
 game/autodata/sdata2_806DBED8.c:
 	.sdata2     start:0x806DBED8 end:0x806DBF18
 
-game/clMslDisp_Draw.c:
-	.text       start:0x80245700 end:0x80245704
-
-game/clMslDisp_Update.cpp:
-	extab       start:0x8001D430 end:0x8001D448
-	extabindex  start:0x8002B1F0 end:0x8002B1FC
-	.text       start:0x80245704 end:0x80245780
-
 game/clMslDisp.cpp:
-	extab       start:0x8001D448 end:0x8001D458
-	extabindex  start:0x8002B1FC end:0x8002B214
-	.text       start:0x80245780 end:0x80245834
+	extab       start:0x8001D430 end:0x8001D458
+	extabindex  start:0x8002B1F0 end:0x8002B214
+	.text       start:0x80245700 end:0x80245834
 	.rodata     start:0x803EF658 end:0x803EF668
 	.data       start:0x804EE7B8 end:0x804EE7C8
 	.sdata      start:0x806D0838 end:0x806D0840
