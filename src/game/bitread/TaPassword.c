@@ -6,15 +6,9 @@
  * its two callers (chara, kart, cc, cup, long round, reverse, coins), which
  * agree with the fields the getters read back (5 chara, 6 class - 1,
  * 8 stage - 1, 9 type, 10 dir, 11..16 the time digits). */
-/* The packed bits and both texts live here, in the order this file first uses
- * them (bits, text, saved text). The readers in TaPassword_Read.c touch the
- * saved text first, so they cannot be part of this translation unit: merged
- * into one file the two texts change places in .bss. */
-extern signed long long OSGetTime(void);
-#define OSTicksToMilliseconds(ticks) ((ticks) / ((*(unsigned long *)0x800000F8 / 4) / 1000))
-#include "game/CardEncodePrivate.h"
-#include "libc/stdint.h"
-
+/* Joined 2026-12-03 from TaPassword_Read.c (the getters, first in .text) and
+ * TaPassword_Build.c (one float pool). The data is defined above the getters,
+ * so .rodata and .bss keep the order of the definitions. */
 const unsigned char g_taPasswordAlphabet[32] = "ztj6bkc9nh5v1sa2uwx47epymd08fgr3";
 const unsigned char g_taPasswordFieldBits[32] = {8, 8, 8, 8, 8, 4, 1, 2, 3, 1, 1, 4, 3, 4, 4, 4, 4, 1, 8, 8, 8, 3, 6, 3, 3, 2, 2, 2, 0, 0, 0, 0};
 const unsigned char g_taPasswordFieldStart[32] = {27, 82, 15, 41, 52, 90, 36, 2, 49, 23, 106, 70, 12, 107, 102, 37, 111, 35, 4, 60, 94, 24, 76, 120, 117, 115, 68, 74, 0, 0, 0, 0};
@@ -26,10 +20,119 @@ const int g_taPasswordSwaps[6][12][2] = {
         {{7, 16}, {18, 21}, {3, 20}, {5, 19}, {1, 4}, {9, 14}, {6, 10}, {17, 15}, {-1, -1}, {0, 0}, {0, 0}, {0, 0}},
         {{16, 10}, {12, 1}, {9, 11}, {5, 17}, {4, 18}, {6, 21}, {2, 14}, {20, 13}, {-1, -1}, {0, 0}, {0, 0}, {0, 0}},
 };
+extern unsigned char g_taPasswordBits[];
+extern unsigned char g_taPasswordText[];
+extern unsigned char g_taPasswordSavedText[];
+extern unsigned char g_taPasswordValid;
+extern unsigned char g_taPasswordSaved;
+
+static inline unsigned char ReadBits(int start, int n) {
+    unsigned char result = 0;
+    int i;
+    for (i = 0; i < n && i + start < 125; i++) {
+        result |= ((g_taPasswordBits[(start + i) / 5] >> (4 - (start + i) % 5)) & 1) << (n - (i + 1));
+    }
+    return result;
+}
+
+static inline void ClearBytes(unsigned char *p, int n) {
+    int i;
+    for (i = 0; i < n; i++) {
+        p[i] = 0;
+    }
+}
+
+float TaPassword_GetRecord(void) {
+    if (g_taPasswordValid) {
+        float value = 0.0f;
+        value += 60.0f * (float)ReadBits(g_taPasswordFieldStart[12], g_taPasswordFieldBits[12]);
+        value += 10.0f * (float)ReadBits(g_taPasswordFieldStart[13], g_taPasswordFieldBits[13]);
+        value += (float)ReadBits(g_taPasswordFieldStart[14], g_taPasswordFieldBits[14]);
+        value += (float)ReadBits(g_taPasswordFieldStart[15], g_taPasswordFieldBits[15]) / 10.0f;
+        value += (float)ReadBits(g_taPasswordFieldStart[16], g_taPasswordFieldBits[16]) / 100.0f;
+        value += (float)ReadBits(g_taPasswordFieldStart[17], g_taPasswordFieldBits[17]) / 1000.0f;
+        return value;
+    }
+    return 0.0f;
+}
+
+int TaPassword_GetDir(void) {
+    if (g_taPasswordValid) {
+        return ReadBits(g_taPasswordFieldStart[0xa], g_taPasswordFieldBits[0xa]);
+    }
+    return -1;
+}
+
+int TaPassword_GetType(void) {
+    if (g_taPasswordValid) {
+        return ReadBits(g_taPasswordFieldStart[9], g_taPasswordFieldBits[9]);
+    }
+    return -1;
+}
+
+int TaPassword_GetStage(void) {
+    if (g_taPasswordValid) {
+        return ReadBits(g_taPasswordFieldStart[8], g_taPasswordFieldBits[8]) + 1;
+    }
+    return -1;
+}
+
+int TaPassword_GetClass(void) {
+    if (g_taPasswordValid) {
+        return ReadBits(g_taPasswordFieldStart[6], g_taPasswordFieldBits[6]) + 1;
+    }
+    return -1;
+}
+
+int TaPassword_GetChara(void) {
+    if (g_taPasswordValid) {
+        return ReadBits(g_taPasswordFieldStart[5], g_taPasswordFieldBits[5]);
+    }
+    return -1;
+}
+
+#pragma push
+#pragma use_lmw_stmw on
+extern short CardChar_ToGlyphCode(int value);
+void TaPassword_GetName(short *dest) {
+    if (g_taPasswordValid) {
+        int i;
+        short *out = dest;
+        for (i = 0; i < 5 && i < 5; i++) {
+            out[i] = CardChar_ToGlyphCode(ReadBits(g_taPasswordFieldStart[i], g_taPasswordFieldBits[i]));
+        }
+    }
+}
+#pragma pop
+
+void TaPassword_ClearSavedText(void) {
+    ClearBytes(g_taPasswordSavedText, 0x1a);
+    g_taPasswordSaved = 0;
+}
+
+void *TaPassword_GetSavedText(void) {
+    void *p = g_taPasswordSavedText;
+    if (g_taPasswordSaved) {
+        return p;
+    }
+    return 0;
+}
+
+void *TaPassword_GetText(void) {
+    if (g_taPasswordValid) {
+        return g_taPasswordText;
+    }
+    return 0;
+}
+
+extern signed long long OSGetTime(void);
+#define OSTicksToMilliseconds(ticks) ((ticks) / ((*(unsigned long *)0x800000F8 / 4) / 1000))
+#include "game/CardEncodePrivate.h"
+#include "libc/stdint.h"
+
 unsigned char g_taPasswordBits[28];
 unsigned char g_taPasswordText[28];
 unsigned char g_taPasswordSavedText[28];
-
 
 static inline unsigned char EncodeNameChar(const unsigned short *name) {
     return (unsigned char)wchar_to_card_char(name);
@@ -47,15 +150,6 @@ static inline void WriteBits(int start, int n, unsigned char value) {
 
 static inline void WriteField(int field, int value) {
     WriteBits(g_taPasswordFieldStart[field], g_taPasswordFieldBits[field], value);
-}
-
-static inline unsigned char ReadBits(int start, int n) {
-    unsigned char result = 0;
-    int i;
-    for (i = 0; i < n && i + start < 125; i++) {
-        result |= ((g_taPasswordBits[(start + i) / 5] >> (4 - (start + i) % 5)) & 1) << (n - (i + 1));
-    }
-    return result;
 }
 
 static inline unsigned char PackedChecksum(void) {
@@ -117,9 +211,6 @@ static inline unsigned char ShufflePacked(unsigned int seed) {
     }
     return schedule;
 }
-
-extern unsigned char g_taPasswordValid;
-extern unsigned char g_taPasswordSaved;
 
 static inline void FillBytes(unsigned char *p, unsigned char v, int n) {
     int i;
@@ -194,9 +285,9 @@ void TaPassword_Build(const unsigned short *name, int chara, int kart,
 }
 #pragma pop
 
-
 void TaPassword_Clear(void) {
     g_taPasswordValid = 0;
     FillBytes(g_taPasswordBits, 0, 25);
     FillBytes(g_taPasswordText, 0, 0x1a);
 }
+

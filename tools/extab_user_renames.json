@@ -267,10 +267,6 @@
     "@543": "@etb_80014020"
   },
   "_comment": "Per-TU mapping of user-emitted extab/extabindex C symbol names to the anonymous local @etb_/@eti_ names dtk dol split writes into symbols.txt. Used by tools/postprocess_extab_user.py via llvm-objcopy --redefine-sym. Each TU's mapping must cover every manually emitted extab/extabindex symbol in source order; unlisted symbols pass through unchanged (and will trip dtk dol diff).",
-  "src/game/bitread/TaPassword_Build.c": {
-    "@592": "@etb_80011E88",
-    "@593": "@eti_80026EC4"
-  },
   "src/game/clNormal3D_Exec.cpp": {
     "@324": "@etb_80005A48",
     "@325": "@eti_8001F760"
@@ -10887,5 +10883,23 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__7ResCtrlFv": "dtor_80082960",
     "__ct__7ResCtrlFv": "ResCtrl_Init"
+  },
+  "src/game/bitread/TaPassword.c": {
+    "@91": "@etb_80011E50",
+    "@92": "@eti_80026E70",
+    "@109": "@etb_80011E58",
+    "@110": "@eti_80026E7C",
+    "@127": "@etb_80011E60",
+    "@128": "@eti_80026E88",
+    "@145": "@etb_80011E68",
+    "@146": "@eti_80026E94",
+    "@163": "@etb_80011E70",
+    "@164": "@eti_80026EA0",
+    "@181": "@etb_80011E78",
+    "@182": "@eti_80026EAC",
+    "@208": "@etb_80011E80",
+    "@209": "@eti_80026EB8",
+    "@824": "@etb_80011E88",
+    "@825": "@eti_80026EC4"
   }
 }
