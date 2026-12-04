@@ -429,7 +429,8 @@ Type duplicates, lane 1 (n3, 2026-12-04; uppercase names, lane 2 has cl*,
 std and the exception names). Unified: WarpZoneList/WarpZone (WarpDashMgr.c
 is one TU now), KartRender, PathCursor, Scene (FlowObject), VObj
 (clSceneInterface), KartTireFX, ServiceMenu, NamCamTexture, TextSprite,
-KartDrv/KartObj/KartDriverView (KartDriver; raceSlot is an int), KartMovement.
+KartDrv/KartObj/KartDriverView (KartDriver; raceSlot is an int), KartMovement,
+HSD_DObj, SND_FVECTOR/SND_FMATRIX, DestructorChain.
 Left separate, with why:
 - CarObject: a polymorphic CarObject in types/CarObject.h (slot 0 update,
   slot 1 dtor, as the CoinChallenge/TaMode/clCGameDN views have it) makes the
@@ -456,6 +457,16 @@ Left separate, with why:
   clFlowCard and clCSSceneAccoladeTA (anon_8021BC44Private.h); part of the
   deferred clFlowCard work. DbgMenu's SpritePair (vtable + 4 sprites) is a
   different class.
+- The Dolphin OS/DVD/AR/DB types (~35 names) of src/TRK_MINNOW_DOLPHIN/
+  include/Dolphin (pikmin2's self-contained TRK headers): the project's
+  include/dolphin headers pull dolphin/types.h -> libc/string.h -> <stddef.h>,
+  which the TRK flags have no path for (MSL is not in the repo), and on the
+  case-insensitive include lookup "dolphin/os.h" finds TRK's own Dolphin/os.h
+  first. Needs the TRK flags to get the MSL path, or a libc-free dolphin
+  types header.
+- SND_AUX_REVERBHI, SND_AUX_CHORUS, SND_HOOKS (clsound_s25_private.h for
+  ClSound/ClStream): same libc reason with musyx/musyx.h. snd_math.c and
+  HSD_DObj (GXChannelPrivate.h) and DestructorChain did unify.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
