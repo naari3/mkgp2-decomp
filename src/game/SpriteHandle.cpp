@@ -181,7 +181,7 @@ void ResEntry_Release(ResourceSlot *slot) {
     slot->tlutNames = 0;
 }
 
-static inline void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id) {
+static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned int id) {
     TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
     unsigned char mipMap;
 
@@ -196,7 +196,7 @@ static inline void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsi
                     tdp->tex->lodBias, 0, tdp->tex->edgeLODEnable, 0);
 }
 
-static inline void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut,
+static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut,
                                         unsigned int id) {
     TEXDescriptor *tdp = TEXGetPaletteEntry(pal, id);
     unsigned char mipMap;
@@ -213,18 +213,20 @@ static inline void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GX
                     tdp->tex->lodBias, 0, tdp->tex->edgeLODEnable, 0);
 }
 
-/* FAKEMATCH: `auto_inline off` only keeps PreloadResource (below) from
- * inlining this function. The target calls it out of line at all four of
- * PreloadResource's self-inlined levels, although it is defined in the same
- * unit in front of it; no source arrangement found gives that (see
- * docs/thread_tips.md, "SpriteHandle.cpp"). The two TEX helpers are spelled
- * `inline` because of the pragma. */
+/* ASSUMED: two compiled-out assertions. Nothing of them is left in the code,
+ * but the inliner counts the empty statements, and with them this function is
+ * too heavy for PreloadResource (below) to inline: the target calls it out of
+ * line at all four of PreloadResource's self-inlined levels. Two or more
+ * anywhere in the function give that; what was asserted is not recoverable
+ * (docs/thread_tips.md, "Sprite handle TU"). */
+#define RESSLOT_ASSERT(cond) ((void)0)
 #pragma push
-#pragma auto_inline off
 unsigned char ResourceSlot_Load(ResourceSlot *slot, int id) {
     int group;
     int i;
 
+    RESSLOT_ASSERT(slot);
+    RESSLOT_ASSERT(id >= 0);
     group = ResourceTable_GetGroupKey(id);
     if (id < 0x2B00) {
         const char *path = ResourceTable_GetFilePathPtr(id);
