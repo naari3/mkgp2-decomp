@@ -1,5 +1,5 @@
 /*
- * Character-class selector flow task @ 0x80202148..0x80202BCC.
+ * Character-class selector flow task @ 0x80202180..0x80202BCC.
  */
 
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
@@ -7,9 +7,6 @@
 #include "game/types/clMnTaskInterface.h"
 /* --- owned .rodata 0x803C0300..0x803C038A (tools/own_data.py) --- */
 extern "C" const unsigned int lbl_803C0300[22] = { 0x000008A9, 0x000008A9, 0x000008AA, 0x000008AB, 0x000008AC, 0x000008AD, 0x000008AE, 0x000008AF, 0x000008B0, 0x000008B1, 0x000008B2, 0x000008B3, 0x000008B4, 0x000008B5, 0x000008B6, 0x000008B7, 0x000008B8, 0x000008B9, 0x000008BA, 0x000008BB, 0x000008BC, 0x00001ADB };
-extern "C" 
-clFloatCounter::clFloatCounter() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
-
 extern "C" {
 extern const float lbl_806DA8C8;
 extern const float lbl_806DA8CC;

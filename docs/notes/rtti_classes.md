@@ -2389,7 +2389,7 @@ the key function and this unit emits everything: `.rodata` 803558A8
 ("clJobRunner"), `.data` 8048E138..158 (base list + vtable, was autodata
 data_8048E138.c), `.sdata` 806CF460..470 (the two RTTI records, carved out of
 sdata_806CF3C0.c) and `.sdata2` 806D6E38 ("clCGame", carved out of
-sdata2_806D5658.c; the tail is the new `sdata2_806D6E40.c`).
+sdata2_806D5658.c; the tail is the new `sdata2_806D6E40.c`, now `sdata2_806D6E50.c`).
 
 - The earlier attempt thought the class needed MiniGameBase + MiniGame +
   ZoneList merged into one TU because of the `.data` order (table, then the

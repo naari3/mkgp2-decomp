@@ -168,26 +168,10 @@ game/Object.c:
 	extabindex  start:0x8001F604 end:0x8001F73C
 	.text       start:0x80030D48 end:0x80032540
 
-game/ObjectTree_BlendOrCopy_Timed.c:
-	extab       start:0x80005A20 end:0x80005A38
-	extabindex  start:0x8001F73C end:0x8001F748
-	.text       start:0x80032540 end:0x8003267C
-
-game/Object_CopyFieldsRotPosScale.c:
-	.text       start:0x8003267C end:0x800326D0
-
-game/ObjectTree_BlendQuatLerp.c:
-	extab       start:0x80005A38 end:0x80005A40
-	extabindex  start:0x8001F748 end:0x8001F754
-	.text       start:0x800326D0 end:0x800328A8
-
 game/clNormal3D.c:
-	extab       start:0x80005A40 end:0x80005A48
-	extabindex  start:0x8001F754 end:0x8001F760
-	.text       start:0x800328A8 end:0x80032A70
-
-game/Object_SetField8_10_14.c:
-	.text       start:0x80032A70 end:0x80032AAC
+	extab       start:0x80005A20 end:0x80005A48
+	extabindex  start:0x8001F73C end:0x8001F760
+	.text       start:0x80032540 end:0x80032AAC
 
 game/clNormal3D_Exec.cpp:
 	extab       start:0x80005A48 end:0x80005AA0
@@ -204,18 +188,10 @@ game/Normal3DScale.c:
 	extabindex  start:0x8001F778 end:0x8001F784
 	.text       start:0x80033918 end:0x80033E4C
 
-game/ResolveJointByName.c:
-	extab       start:0x80005B50 end:0x80005B58
-	extabindex  start:0x8001F784 end:0x8001F790
-	.text       start:0x80033E4C end:0x80033EFC
-
-game/Archive.c:
-	.text       start:0x80033EFC end:0x80033F10
-
 game/Object_AnimBinding.cpp:
-	extab       start:0x80005B58 end:0x80005B98
-	extabindex  start:0x8001F790 end:0x8001F7D8
-	.text       start:0x80033F10 end:0x80034508
+	extab       start:0x80005B50 end:0x80005B98
+	extabindex  start:0x8001F784 end:0x8001F7D8
+	.text       start:0x80033E4C end:0x80034508
 
 game/Normal3DLoad.c:
 	extab       start:0x80005B98 end:0x80005BA0
@@ -2715,36 +2691,25 @@ game/autodata/rodata_803325D0.c:
 	.rodata     start:0x803325D0 end:0x80332678
 
 game/ResourceTable_GetFlagsByte.c:
-	.text       start:0x801223E8 end:0x80122C0C
+	.text       start:0x801223E8 end:0x80122BB0
 	.rodata     start:0x80332678 end:0x80355078
 	.data       start:0x80422208 end:0x8048DAA8
 
 game/autodata/rodata_80355078.c:
 	.rodata     start:0x80355078 end:0x80355840
 
-game/NokoNokoChallenge.c:
-	extab       start:0x8000BCDC end:0x8000BCEC
-	extabindex  start:0x8002474C end:0x80024764
-	.text       start:0x80122C0C end:0x80122E58
-	.rodata     start:0x80355840 end:0x803558A8
-
-game/NokoNokoChallenge_TransitionToResult.c:
-	extab       start:0x8000BCEC end:0x8000BCF4
-	extabindex  start:0x80024764 end:0x80024770
-	.text       start:0x80122E58 end:0x80122E80
-
 game/MiniGame.c:
-	extab       start:0x8000BCF4 end:0x8000BD9C
-	extabindex  start:0x80024770 end:0x800247AC
-	.text       start:0x80122E80 end:0x8012347C
+	extab       start:0x8000BCDC end:0x8000BD9C
+	extabindex  start:0x8002474C end:0x800247AC
+	.text       start:0x80122BB0 end:0x8012347C
 	.ctors      start:0x802E8908 end:0x802E890C
-	.rodata     start:0x803558A8 end:0x803558B8
+	.rodata     start:0x80355840 end:0x803558B8
 	.data       start:0x8048DAA8 end:0x8048E178
 	.sdata      start:0x806CF460 end:0x806CF470
-	.sdata2     start:0x806D6E18 end:0x806D6E40
+	.sdata2     start:0x806D6E18 end:0x806D6E50
 
-game/autodata/sdata2_806D6E40.c:
-	.sdata2     start:0x806D6E40 end:0x806D7040
+game/autodata/sdata2_806D6E50.c:
+	.sdata2     start:0x806D6E50 end:0x806D7040
 
 game/ZoneList.c:
 	extab       start:0x8000BD9C end:0x8000BE44
@@ -4776,7 +4741,7 @@ game/autodata/rodata_803C0020.c:
 game/clMnBackTask.cpp:
 	extab       start:0x80017E48 end:0x800187E4
 	extabindex  start:0x800294D4 end:0x800296D8
-	.text       start:0x801FEBD8 end:0x80202148
+	.text       start:0x801FEBD8 end:0x80202180
 	.rodata     start:0x803C0238 end:0x803C0300
 	.data       start:0x804EC200 end:0x804EC338
 	.sdata      start:0x806D01E0 end:0x806D0238
@@ -4784,7 +4749,7 @@ game/clMnBackTask.cpp:
 game/clMnLabel.cpp:
 	extab       start:0x800187E4 end:0x80018974
 	extabindex  start:0x800296D8 end:0x80029744
-	.text       start:0x80202148 end:0x80202BCC
+	.text       start:0x80202180 end:0x80202BCC
 	.rodata     start:0x803C0300 end:0x803C038C
 	.data       start:0x804EC338 end:0x804EC370
 	.sdata      start:0x806D0238 end:0x806D0250

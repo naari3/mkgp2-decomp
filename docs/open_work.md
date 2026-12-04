@@ -279,6 +279,10 @@ rename sections). What it showed:
   records (0x806D01E0/E8 and 0x806D0238/40), which one unit would emit once.
   The shared float pool is the only link. Same check before joining any
   other C++ group: one class's RTTI record twice means two units.
+  The shared pool came from FlowFaderF_ctor (0x80202148): it is the last
+  function of clMnBackTask, not the first of clMnLabel. It is defined at the
+  top of clMnBackTask_holders.inc, so -sym on puts it in the holders'
+  section and -inline deferred emits it after them.
 - -inline deferred units (clMnYesNoWindow) emit functions in reverse order of
   definition: a joined piece that follows in the binary goes before the
   unit's own functions, its functions in reverse order; data definitions
