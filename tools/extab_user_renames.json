@@ -307,12 +307,6 @@
     "@355": "@etb_80011D54",
     "@356": "@eti_80026DC8"
   },
-  "src/game/clNormal3D.c": {
-    "@36": "@etb_80005A20",
-    "@37": "@eti_8001F73C",
-    "extab_ObjectTree_BlendQuatLerp": "@etb_80005A38",
-    "extabindex_ObjectTree_BlendQuatLerp": "@eti_8001F748"
-  },
   "src/game/MJObj_ColorFloat.c": {
     "extab_MJObj_SetColorRGBA_Float": "@etb_80005ED0",
     "extabindex_MJObj_SetColorRGBA_Float": "@eti_8001FB5C"
@@ -394,7 +388,9 @@
     "extabindex_Object_SetColorRGBA": "@eti_8001F61C",
     "extabindex_Object_SetColorAlphaOnly": "@eti_8001F628",
     "extab_ObjectTree_BlendOrCopy": "@etb_80005A18",
-    "extabindex_ObjectTree_BlendOrCopy": "@eti_8001F730"
+    "extabindex_ObjectTree_BlendOrCopy": "@eti_8001F730",
+    "extab_ObjectTree_BlendQuatLerp": "@etb_80005A38",
+    "extabindex_ObjectTree_BlendQuatLerp": "@eti_8001F748"
   },
   "src/game/SeqMenuScene.c": {
     "@58": "lbl_806D22C0",

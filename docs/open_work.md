@@ -257,6 +257,8 @@ rename sections). What it showed:
   BlendOrCopy and BlendOrCopy_Timed placed first it lands after
   BlendOrCopy_Timed (0x8003267C). The weak ~ScopedTimer copy before it is
   dropped by the linker.
+- (12-04: Object.c and clNormal3D.c are joined; newer measurements for
+  Object_DriveAnimAndSkin in docs/thread_tips.md, "clNormal3D group".)
 - Object_DriveAnimAndSkin: once clNormal3D_CountJObjs (auto-inlined into
   itself 8 levels deep) is defined in the unit, no inline helper that calls
   it is inlined (PrepareRotations comes out as a local function, even with
