@@ -6723,3 +6723,7 @@ lbl_806D1548	g_coinChallengeBonusPending
 lbl_806D1ACC	g_cc150RaceCount
 lbl_806D12E2	g_gameOverReturned
 lbl_806D12AF	g_cardHasUra
+lbl_806D19C8	g_cardFadeLength
+lbl_806D1A98	g_cardRenewFadeLength
+lbl_806D1A30	g_cardMode
+FrameParam_ARRAY_8049aad0	g_charaFrameParams

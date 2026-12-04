@@ -120,7 +120,7 @@ signed char g_charaStatTable[3][13][3] = {
     { { 3, 3, 4 }, { 3, 3, 4 }, { 2, 4, 5 }, { 5, 2, 3 }, { 2, 4, 5 }, { 4, 2, 4 }, { 2, 4, 5 }, { 5, 2, 3 }, { 3, 3, 4 }, { 4, 2, 4 }, { 5, 2, 3 }, { 3, 3, 4 }, { 4, 2, 4 } },
 };
 
-FrameParam FrameParam_ARRAY_8049aad0[13] = {
+FrameParam g_charaFrameParams[13] = {
     { 0x169B, 0x16A9, 0x167F, 0, 0, -40.0f, 132.0f, 134.0f },
     { 0x169C, 0x16A9, 0x1680, 0, 0, -40.0f, 196.0f, 134.0f },
     { 0x169D, 0x16A9, 0x1681, 0, 0, -40.0f, 260.0f, 134.0f },
@@ -377,8 +377,8 @@ clFlowChara::clFlowChara() {
     PreloadResource(0x16ad);
     PreloadResource(0x16af);
     for (i = 0; i < 0xd; i++) {
-        PreloadResource((int)FrameParam_ARRAY_8049aad0[i].animA);
-        PreloadResource((int)FrameParam_ARRAY_8049aad0[i].animB);
+        PreloadResource((int)g_charaFrameParams[i].animA);
+        PreloadResource((int)g_charaFrameParams[i].animB);
     }
     PreloadResource(0x16af);
     PreloadResource(0x16a8);
@@ -390,7 +390,7 @@ clFlowChara::clFlowChara() {
     PreloadResource(0x1d5c);
     for (i = 0; i < 0xd; i++) {
         sprites[i] = 0;
-        FrameParam_ARRAY_8049aad0[i].index = 0;
+        g_charaFrameParams[i].index = 0;
     }
     selection = 0;
     result = -1;
@@ -607,8 +607,8 @@ int clFlowChara::Update()
         unsigned char done = 1;
         for (int i = 0; i < 13; ++i) {
             if (self->sprites[i]) {
-                self->sprites[i]->SetPos(FrameParam_ARRAY_8049aad0[i].step * (float)FrameParam_ARRAY_8049aad0[i].index + FrameParam_ARRAY_8049aad0[i].baseX, FrameParam_ARRAY_8049aad0[i].y);
-                if (FrameParam_ARRAY_8049aad0[i].index) { --FrameParam_ARRAY_8049aad0[i].index; done = 0; }
+                self->sprites[i]->SetPos(g_charaFrameParams[i].step * (float)g_charaFrameParams[i].index + g_charaFrameParams[i].baseX, g_charaFrameParams[i].y);
+                if (g_charaFrameParams[i].index) { --g_charaFrameParams[i].index; done = 0; }
             }
         }
         if (done && self->frame >= 30) {
@@ -678,7 +678,7 @@ int clFlowChara::Update()
             FrameSet_SetSprite(self, self->selection, 0x1D, -1, FLOAT_FULL_ALPHA);
             FlowGuide_Close(); self->frame = 0; self->pending = 1;
         }
-        for (int i = 0; i < 13; ++i) if (i != self->selection) FrameParam_ARRAY_8049aad0[i].index = 0;
+        for (int i = 0; i < 13; ++i) if (i != self->selection) g_charaFrameParams[i].index = 0;
         break;
     case 5:
         if (self->frame == 14) {
@@ -719,8 +719,8 @@ int clFlowChara::Update()
         if (self->frame == 36 && self->selection != 0) FrameSet_SetSprite(self, 0, 0x169, 1, FLOAT_ARROW_SCALE);
         for (int i = 0; i < 13; ++i) {
             if (self->sprites[i]) {
-                self->sprites[i]->SetPos(FrameParam_ARRAY_8049aad0[i].baseX - FrameParam_ARRAY_8049aad0[i].step * (float)FrameParam_ARRAY_8049aad0[i].index, FrameParam_ARRAY_8049aad0[i].y);
-                if (FrameParam_ARRAY_8049aad0[i].index != 0 && FrameParam_ARRAY_8049aad0[i].index != -16) ++FrameParam_ARRAY_8049aad0[i].index;
+                self->sprites[i]->SetPos(g_charaFrameParams[i].baseX - g_charaFrameParams[i].step * (float)g_charaFrameParams[i].index, g_charaFrameParams[i].y);
+                if (g_charaFrameParams[i].index != 0 && g_charaFrameParams[i].index != -16) ++g_charaFrameParams[i].index;
             }
         }
         if (self->frame == 60) self->pending = 1;
@@ -765,7 +765,7 @@ void clFlowChara::Draw() {
     if (state == 1 || state == 2 || state == 3) {
         SprSlot_Create(0x16ac,4,0,0,0);
         SprSlot_SetPos(lbl_806D9B98,lbl_806D9B9C); SprSlot_Commit();
-        SprSlot_Create(FrameParam_ARRAY_8049aad0[selection].icon,5,0,0,0);
+        SprSlot_Create(g_charaFrameParams[selection].icon,5,0,0,0);
         SprSlot_SetPos(lbl_806D9BA0,FLOAT_TEX_POS_X); SprSlot_Commit();
     }
     for (i=0;i<13;i++) if(i != selection && sprites[i]) SpriteAnim_Draw(sprites[i]);
@@ -846,18 +846,18 @@ extern "C" int clFlowChara_HandleConfirm(clFlowChara *self) {
 
 extern "C" void FrameSet_SetSprite(clFlowChara *self, int slot, int anim, int index, float scale) {
     if (index >= 0) {
-        FrameParam_ARRAY_8049aad0[slot].index = index;
+        g_charaFrameParams[slot].index = index;
     }
     if (self->sprites[slot] == 0) {
         self->sprites[slot] = new Sprite(anim, 0, 0);
     } else {
         Sprite_SetupAnim(self->sprites[slot], anim, 0, 0);
     }
-    Sprite_SetAnimParam(self->sprites[slot], 0x169B, FrameParam_ARRAY_8049aad0[slot].animA);
-    Sprite_SetAnimParam(self->sprites[slot], 0x16A8, FrameParam_ARRAY_8049aad0[slot].animB);
+    Sprite_SetAnimParam(self->sprites[slot], 0x169B, g_charaFrameParams[slot].animA);
+    Sprite_SetAnimParam(self->sprites[slot], 0x16A8, g_charaFrameParams[slot].animB);
     SpriteAnim_Preload(self->sprites[slot]);
-    self->sprites[slot]->SetPos(FrameParam_ARRAY_8049aad0[slot].step * FrameParam_ARRAY_8049aad0[slot].index + FrameParam_ARRAY_8049aad0[slot].baseX,
-                                FrameParam_ARRAY_8049aad0[slot].y);
+    self->sprites[slot]->SetPos(g_charaFrameParams[slot].step * g_charaFrameParams[slot].index + g_charaFrameParams[slot].baseX,
+                                g_charaFrameParams[slot].y);
     self->sprites[slot]->SetScale(scale);
 }
 

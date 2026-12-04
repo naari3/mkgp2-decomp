@@ -29,7 +29,7 @@ extern int g_roundIndex;
 extern int g_ccClass;
 extern unsigned char g_playConfirmed;
 extern unsigned char g_roundItemChoices[3];
-extern int lbl_806D1A30;
+extern int g_cardMode;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 void *Alloc(unsigned long size);

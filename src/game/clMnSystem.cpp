@@ -24,7 +24,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
     clMnSetting_GetInstance();
     cfg = RoundResult_GetInstance();
     if (cfg->flagE == 0) {
-        lbl_806D1A30 = 0;
+        g_cardMode = 0;
         g_playConfirmed = 0;
         state = 0;
     } else {
@@ -38,7 +38,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
             state = 1;
         } else {
             state = 3;
-            lbl_806D1A30 = SelectCardMode(cfg);
+            g_cardMode = SelectCardMode(cfg);
             if (GetInput() == 0) {
                 CreateInputState();
             }
