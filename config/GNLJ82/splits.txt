@@ -2715,36 +2715,25 @@ game/autodata/rodata_803325D0.c:
 	.rodata     start:0x803325D0 end:0x80332678
 
 game/ResourceTable_GetFlagsByte.c:
-	.text       start:0x801223E8 end:0x80122C0C
+	.text       start:0x801223E8 end:0x80122BB0
 	.rodata     start:0x80332678 end:0x80355078
 	.data       start:0x80422208 end:0x8048DAA8
 
 game/autodata/rodata_80355078.c:
 	.rodata     start:0x80355078 end:0x80355840
 
-game/NokoNokoChallenge.c:
-	extab       start:0x8000BCDC end:0x8000BCEC
-	extabindex  start:0x8002474C end:0x80024764
-	.text       start:0x80122C0C end:0x80122E58
-	.rodata     start:0x80355840 end:0x803558A8
-
-game/NokoNokoChallenge_TransitionToResult.c:
-	extab       start:0x8000BCEC end:0x8000BCF4
-	extabindex  start:0x80024764 end:0x80024770
-	.text       start:0x80122E58 end:0x80122E80
-
 game/MiniGame.c:
-	extab       start:0x8000BCF4 end:0x8000BD9C
-	extabindex  start:0x80024770 end:0x800247AC
-	.text       start:0x80122E80 end:0x8012347C
+	extab       start:0x8000BCDC end:0x8000BD9C
+	extabindex  start:0x8002474C end:0x800247AC
+	.text       start:0x80122BB0 end:0x8012347C
 	.ctors      start:0x802E8908 end:0x802E890C
-	.rodata     start:0x803558A8 end:0x803558B8
+	.rodata     start:0x80355840 end:0x803558B8
 	.data       start:0x8048DAA8 end:0x8048E178
 	.sdata      start:0x806CF460 end:0x806CF470
-	.sdata2     start:0x806D6E18 end:0x806D6E40
+	.sdata2     start:0x806D6E18 end:0x806D6E50
 
-game/autodata/sdata2_806D6E40.c:
-	.sdata2     start:0x806D6E40 end:0x806D7040
+game/autodata/sdata2_806D6E50.c:
+	.sdata2     start:0x806D6E50 end:0x806D7040
 
 game/ZoneList.c:
 	extab       start:0x8000BD9C end:0x8000BE44
