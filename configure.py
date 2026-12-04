@@ -1092,7 +1092,7 @@ config.libs = [
             Object(Matching, "game/clMnSystem01.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/clMnSystem.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/clFlowFigureBT.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
-            Object(Matching, "game/clFlowEntryBT.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
+            Object(Matching, "game/clFlowEntryBT.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline noauto"], mw_version="GC/2.6"),
             MslObject(Matching, "game/clTimeupDisp.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto", "-sym on", *cflags_msl_cpp]),
             MslObject(Matching, "game/clCTaskManager.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto", *cflags_msl_cpp]),
             Object(Matching, "game/CardSession_Reset.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
@@ -1497,7 +1497,7 @@ config.libs = [
             Object(Matching, "game/kartmove/KartMovement.cpp", mw_version="GC/2.6", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline noauto", "-pragma \"inline_max_size(100000)\""]),
             Object(Matching, "game/voice/RaceVoice.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/kartmove/DebugOverlay_KartPhysics.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),
-            Object(Matching, "game/bbox/BBox.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/bbox/BBox.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline noauto"]),
             Object(Matching, "game/miyazakiconsole/DbgConsole.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             # g4-end
         ],
