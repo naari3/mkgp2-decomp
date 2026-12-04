@@ -75,28 +75,12 @@ game/BackupBuffer_InitAsTexture.c:
 	extabindex  start:0x8001F43C end:0x8001F448
 	.text       start:0x8002D760 end:0x8002D7DC
 
-game/Frame.c:
-	extab       start:0x80005740 end:0x80005780
-	extabindex  start:0x8001F448 end:0x8001F478
-	.text       start:0x8002D7DC end:0x8002DC7C
-
-game/Game_Shutdown.c:
-	extab       start:0x80005780 end:0x80005788
-	extabindex  start:0x8001F478 end:0x8001F484
-	.text       start:0x8002DC7C end:0x8002DD58
-
 game/BootDispatcher.cpp:
-	extab       start:0x80005788 end:0x80005858
-	extabindex  start:0x8001F484 end:0x8001F490
-	.text       start:0x8002DD58 end:0x8002F640
-	.rodata     start:0x802E8F48 end:0x802E9650
+	extab       start:0x80005740 end:0x80005880
+	extabindex  start:0x8001F448 end:0x8001F4CC
+	.text       start:0x8002D7DC end:0x8002F9B4
+	.rodata     start:0x802E8F48 end:0x802E96A8
 	.data       start:0x803F5670 end:0x803F5698
-
-game/HeapStats.c:
-	extab       start:0x80005858 end:0x80005880
-	extabindex  start:0x8001F490 end:0x8001F4CC
-	.text       start:0x8002F640 end:0x8002F9B4
-	.rodata     start:0x802E9650 end:0x802E96A8
 
 game/SeqMenuScene.c:
 	extab       start:0x80005880 end:0x800058A0
@@ -592,99 +576,10 @@ game/LakituStartCountdown.cpp:
 	extabindex  start:0x8001FCDC end:0x8001FD00
 	.text       start:0x8003D360 end:0x8003DCD4
 
-game/JObj_IsForwardDotBelowThreshold.c:
-	extab       start:0x800060F0 end:0x800060F8
-	extabindex  start:0x8001FD00 end:0x8001FD0C
-	.text       start:0x8003DCD4 end:0x8003DDAC
-
-game/JObj_SetExpressionByIndex.c:
-	extab       start:0x800060F8 end:0x80006100
-	extabindex  start:0x8001FD0C end:0x8001FD18
-	.text       start:0x8003DDAC end:0x8003DF8C
-
-game/AnimState_UpdateEquipped.c:
-	extab       start:0x80006100 end:0x80006108
-	extabindex  start:0x8001FD18 end:0x8001FD24
-	.text       start:0x8003DF8C end:0x8003E41C
-
-game/SetAnimState.c:
-	extab       start:0x80006108 end:0x80006110
-	extabindex  start:0x8001FD24 end:0x8001FD30
-	.text       start:0x8003E41C end:0x8003E540
-
-game/ItemHandler_Star.c:
-	extab       start:0x80006110 end:0x80006118
-	extabindex  start:0x8001FD30 end:0x8001FD3C
-	.text       start:0x8003E540 end:0x8003E694
-
-game/KartItem_TickEffectStage_a.c:
-	extab       start:0x80006118 end:0x80006120
-	extabindex  start:0x8001FD3C end:0x8001FD48
-	.text       start:0x8003E694 end:0x8003E8BC
-
-game/ItemHandler_Shell.c:
-	extab       start:0x80006120 end:0x80006128
-	extabindex  start:0x8001FD48 end:0x8001FD54
-	.text       start:0x8003E8BC end:0x8003EB20
-
-game/KartItem_TickEffectStage_b.c:
-	extab       start:0x80006128 end:0x80006130
-	extabindex  start:0x8001FD54 end:0x8001FD60
-	.text       start:0x8003EB20 end:0x8003ED8C
-
-game/KartItem_TickStunStateMachine.c:
-	extab       start:0x80006130 end:0x80006138
-	extabindex  start:0x8001FD60 end:0x8001FD6C
-	.text       start:0x8003ED8C end:0x8003EF20
-
-game/KartItem_TickTrailingFx.c:
-	extab       start:0x80006138 end:0x80006140
-	extabindex  start:0x8001FD6C end:0x8001FD78
-	.text       start:0x8003EF20 end:0x8003F13C
-
-game/RenderObj_CleanupItem.c:
-	extab       start:0x80006140 end:0x80006148
-	extabindex  start:0x8001FD78 end:0x8001FD84
-	.text       start:0x8003F13C end:0x8003F2D8
-
-game/KartItem_BroadcastParamToCarAndISE.c:
-	extab       start:0x80006148 end:0x80006150
-	extabindex  start:0x8001FD84 end:0x8001FD90
-	.text       start:0x8003F2D8 end:0x8003F364
-
-game/KartItem_Fields.c:
-	.text       start:0x8003F364 end:0x8003F418
-
-game/KartItem_RankSlot.c:
-	extab       start:0x80006150 end:0x80006160
-	extabindex  start:0x8001FD90 end:0x8001FDA8
-	.text       start:0x8003F418 end:0x8003F518
-
-game/KartMovement.c:
-	.text       start:0x8003F518 end:0x8003F528
-
-game/KartMovement_GetVelocityMagnitude.c:
-	extab       start:0x80006160 end:0x80006168
-	extabindex  start:0x8001FDA8 end:0x8001FDB4
-	.text       start:0x8003F528 end:0x8003F54C
-
-game/KartItem_IsAtStartSlot.c:
-	extab       start:0x80006168 end:0x80006170
-	extabindex  start:0x8001FDB4 end:0x8001FDC0
-	.text       start:0x8003F54C end:0x8003F5C4
-
-game/KartItem_TriggerStateAction.c:
-	extab       start:0x80006170 end:0x80006178
-	extabindex  start:0x8001FDC0 end:0x8001FDCC
-	.text       start:0x8003F5C4 end:0x8003F5E8
-
-game/KartMovement_CanReceiveItem.c:
-	.text       start:0x8003F5E8 end:0x8003F668
-
-game/KartItem_CancelAndQueueDefault.c:
-	extab       start:0x80006178 end:0x80006180
-	extabindex  start:0x8001FDCC end:0x8001FDD8
-	.text       start:0x8003F668 end:0x8003F77C
+game/KartItem.c:
+	extab       start:0x800060F0 end:0x80006180
+	extabindex  start:0x8001FD00 end:0x8001FDD8
+	.text       start:0x8003DCD4 end:0x8003F77C
 
 game/KartDriver_InitFull.c:
 	extab       start:0x80006180 end:0x80006668
@@ -1106,7 +1001,7 @@ game/autodata/sdata_806CEEF0.c:
 game/autodata/data_803F9F2C.c:
 	.data       start:0x803F9F2C end:0x803FBF28
 
-game/dtor_8006178C.c:
+game/PlayCamera_ShakeSpinDtors.c:
 	extab       start:0x80007E74 end:0x80007E84
 	extabindex  start:0x80020DEC end:0x80020E04
 	.text       start:0x8006178C end:0x80061804
@@ -2326,15 +2221,10 @@ game/ItemTable_PopulateAliasedSlots.c:
 	extabindex  start:0x80023978 end:0x80023984
 	.text       start:0x800D76E8 end:0x800D78FC
 
-game/ItemObject_SpawnWithAlias.c:
-	extab       start:0x8000B2C4 end:0x8000B2FC
-	extabindex  start:0x80023984 end:0x800239D8
-	.text       start:0x800D78FC end:0x800D802C
-
 game/ItemObjectManager.c:
-	extab       start:0x8000B2FC end:0x8000B35C
-	extabindex  start:0x800239D8 end:0x80023A20
-	.text       start:0x800D802C end:0x800D8840
+	extab       start:0x8000B2C4 end:0x8000B35C
+	extabindex  start:0x80023984 end:0x80023A20
+	.text       start:0x800D78FC end:0x800D8840
 	.bss        start:0x80638300 end:0x80656F08
 
 game/ItemHitRegistry.c:
@@ -3139,20 +3029,12 @@ game/RenderTargetSingleton.c:
 	.text       start:0x8013C334 end:0x8013C4A4
 
 game/KartPreview.c:
-	extab       start:0x8000D400 end:0x8000D538
-	extabindex  start:0x80024DC4 end:0x80024E48
-	.text       start:0x8013C4A4 end:0x8013D4B0
-	.rodata     start:0x803600E0 end:0x80360440
-	.data       start:0x8048EACC end:0x8048EAE8
-	.sdata      start:0x806CF650 end:0x806CF660
-
-game/PreviewModel.c:
-	extab       start:0x8000D538 end:0x8000D630
-	extabindex  start:0x80024E48 end:0x80024F38
-	.text       start:0x8013D4B0 end:0x8013DD38
-	.rodata     start:0x80360440 end:0x80360450
-	.data       start:0x8048EAE8 end:0x8048EB18
-	.sdata      start:0x806CF660 end:0x806CF668
+	extab       start:0x8000D400 end:0x8000D630
+	extabindex  start:0x80024DC4 end:0x80024F38
+	.text       start:0x8013C4A4 end:0x8013DD38
+	.rodata     start:0x803600E0 end:0x80360450
+	.data       start:0x8048EACC end:0x8048EB18
+	.sdata      start:0x806CF650 end:0x806CF668
 
 game/clCSPartsPedal.cpp:
 	extab       start:0x8000D630 end:0x8000D668
@@ -3792,14 +3674,9 @@ game/autodata/rodata_80377450.c:
 	.rodata     start:0x80377450 end:0x803776C8
 
 game/nokonoko/NokoNoko.c:
-	extab       start:0x80011D1C end:0x80011D54
-	extabindex  start:0x80026D74 end:0x80026DC8
-	.text       start:0x80187D2C end:0x80188E9C
-
-game/NokoNoko_Init.c:
-	extab       start:0x80011D54 end:0x80011DAC
-	extabindex  start:0x80026DC8 end:0x80026DD4
-	.text       start:0x80188E9C end:0x801891C4
+	extab       start:0x80011D1C end:0x80011DAC
+	extabindex  start:0x80026D74 end:0x80026DD4
+	.text       start:0x80187D2C end:0x801891C4
 
 game/nokonoko/BBox_HideAll.c:
 	extab       start:0x80011DAC end:0x80011DBC

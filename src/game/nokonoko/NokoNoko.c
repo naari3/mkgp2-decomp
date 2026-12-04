@@ -1,3 +1,11 @@
+/* NokoNoko (the walking Koopa course objects): update, draw and init,
+ * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
+ * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
+ * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
+#pragma cplusplus on
+#include "game/types/clNormal3D.h"
+#include "game/types/NokoNoko.h"
+#pragma cplusplus reset
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
 #include "game/types/NokoNoko.h"
@@ -15,7 +23,7 @@ extern const Quad NokoNoko_Update_rodata_80377664;
 extern const Quad NokoNoko_Update_rodata_80377694;
 extern NokoKind *g_nokoNokoKindTables[];
 extern Vec g_nokonokoHitPos;
-extern const float g_nokoNokoSpeedScale;
+extern float g_nokoNokoSpeedScale;
 extern float g_nokonokoHitRadius;
 extern const float lbl_806D931C;
 extern const float lbl_806D9320;
@@ -412,7 +420,7 @@ int NokoNoko_CountDefeated(void) {
 
 /* NokoNoko_Render (0x80188B24): draws every visible NokoNoko, blending the secondary animation. */
 
-extern void *g_nokonokoModels[];
+extern struct clNormal3D *g_nokonokoModels[];
 extern const float lbl_806D9318;
 extern unsigned char Cull_SphereVisible(Vec *pos, float r);
 extern void Object_SetField8_AndDirty(void *obj, float v);
@@ -486,7 +494,7 @@ void NokoNoko_UpdateAll(void) {
     }
 }
 
-extern void *g_nokonokoModels[4];
+extern struct clNormal3D *g_nokonokoModels[4];
 extern unsigned int OSGetTick(void);
 extern void MemoryManager_TimedFree(void *p);
 extern void Object_DtorWithGXSync(void *obj, int flag);
@@ -520,5 +528,87 @@ void NokoNoko_Shutdown(void) {
     g_nokonokoHitPos.z = 0.0f;
     g_nokonokoHitRadius = 0.0f;
     g_nokonokoRandIndex = (int)t % 64;
+}
+
+/* ---- NokoNoko_Init ---- */
+#pragma cplusplus on
+/* Observed allocation sizes; external constructors own unobserved fields.
+ * Automatic new-expression cleanup replaces the old manual exception tables. */
+#include "game/types/SpawnRow.h"
+extern "C" {
+extern unsigned char g_nokonokoEnable;
+extern NokoNoko *g_nokonokoHead;
+extern struct clNormal3D *g_nokonokoModels[];
+extern Vec g_nokonokoHitPos;
+extern const char *g_nokoNokoAnimFiles[];
+extern SpawnRow g_nokoNokoSpawnTable[];
+extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
+extern int g_nokonokoRandIndex;
+extern const float lbl_806D9324, lbl_806D931C, lbl_806D9354;
+unsigned int OSGetTick(void);
+unsigned char IsSpawnTableTerminator(const SpawnRow *);
+int clNormal3D_SetScale(clNormal3D *, float, unsigned int, float, float, float);
+void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
+}
+static inline void DestroyNormals() {
+    clNormal3D **cursor = g_nokonokoModels;
+    int i = 0;
+    for (; i < 4; ++i, ++cursor) {
+        if (*cursor) delete *cursor;
+    }
+}
+extern "C" void NokoNoko_Init(float value) {
+    if (g_nokonokoEnable) {
+        while (g_nokonokoHead) {
+            NokoNoko *p = g_nokonokoHead;
+            g_nokonokoHead = p->next;
+            delete p;
+        }
+        DestroyNormals();
+    }
+    g_nokonokoHead = 0;
+    g_nokonokoModels[0] = 0;
+    g_nokonokoModels[1] = 0;
+    g_nokonokoModels[2] = 0;
+    g_nokonokoModels[3] = 0;
+    unsigned int tick = OSGetTick();
+    int seconds = (int)(tick / (*(volatile unsigned int *)0x800000F8 >> 2));
+    g_nokonokoEnable = 0;
+    g_nokonokoHitPos.x = lbl_806D9324;
+    g_nokonokoHitPos.y = lbl_806D9324;
+    g_nokonokoHitPos.z = lbl_806D9324;
+    g_nokonokoHitRadius = lbl_806D9324;
+    g_nokonokoRandIndex = seconds % 64;
+    g_nokonokoModels[0] = new clNormal3D(g_nokoNokoAnimFiles[0], 0);
+    clNormal3D_SetScale(g_nokonokoModels[0], lbl_806D9324, 0, lbl_806D931C, lbl_806D9324, lbl_806D9324);
+    Object_SetJObjScaleXYZ(g_nokonokoModels[0], lbl_806D9354, lbl_806D9354, lbl_806D9354);
+    g_nokonokoModels[1] = new clNormal3D(g_nokoNokoAnimFiles[1], 0);
+    clNormal3D_SetScale(g_nokonokoModels[1], lbl_806D9324, 0, lbl_806D931C, lbl_806D9324, lbl_806D9324);
+    Object_SetJObjScaleXYZ(g_nokonokoModels[1], lbl_806D9354, lbl_806D9354, lbl_806D9354);
+    g_nokonokoModels[2] = new clNormal3D(g_nokoNokoAnimFiles[2], 0);
+    clNormal3D_SetScale(g_nokonokoModels[2], lbl_806D9324, 0, lbl_806D931C, lbl_806D9324, lbl_806D9324);
+    Object_SetJObjScaleXYZ(g_nokonokoModels[2], lbl_806D9354, lbl_806D9354, lbl_806D9354);
+    g_nokonokoModels[3] = new clNormal3D(g_nokoNokoAnimFiles[3], 1);
+    clNormal3D_SetScale(g_nokonokoModels[3], lbl_806D9324, 0, lbl_806D931C, lbl_806D9324, lbl_806D9324);
+    Object_SetJObjScaleXYZ(g_nokonokoModels[3], lbl_806D9354, lbl_806D9354, lbl_806D9354);
+    NokoNoko *tail = 0;
+    for (SpawnRow *row = g_nokoNokoSpawnTable; !IsSpawnTableTerminator(row); ++row) {
+        Vec pos;
+        pos.x = row->x;
+        pos.y = row->y;
+        pos.z = row->z;
+        NokoNoko *node = new NokoNoko(&pos);
+        if (node) {
+            if (tail) tail->next = node;
+            else g_nokonokoHead = node;
+            tail = node;
+        }
+    }
+    g_nokoNokoSpeedScale = value;
+    g_nokonokoHitPos.x = lbl_806D9324;
+    g_nokonokoHitPos.y = lbl_806D9324;
+    g_nokonokoHitPos.z = lbl_806D9324;
+    g_nokonokoHitRadius = lbl_806D9324;
+    g_nokonokoEnable = 1;
 }
 

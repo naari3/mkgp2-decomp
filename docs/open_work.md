@@ -1858,9 +1858,8 @@ piece of the port's C++ ABI bridge) and from typed members.
   same way and are needed. extab_order: lane 1's retest of the same day
   stands (all 17 needed); nothing new was tried.
   Float pool groups lane 2 tried and left split (12-03/04), with the reason:
-  NokoNoko + NokoNoko_Init: the C++ NokoEntity view conflicts with the C
-  part's NokoNoko / clNormal3D / Vec tags (a tag first defined in a C region
-  can not be defined again in C++). HomingTarget_Update + HomingMarker: with
+  (NokoNoko + NokoNoko_Init was merged on the second try, with the C++
+  headers read first.) HomingTarget_Update + HomingMarker: with
   the rodata definitions visible, HomingTargetRef_Update takes one more
   pooled base register (stwu -64 instead of -48). KartChoiceRequest +
   ChildDraw + ChildDtor: -inline deferred emits functions in reverse source
@@ -1868,7 +1867,14 @@ piece of the port's C++ ABI bridge) and from typed members.
   clFRnkDisp::Request and the text and data match, but the extab output
   gains 4 zero bytes in front of the clFaceRank ctor entry (the weak inline
   ~ResCtrl copy the merged TU emits); ChoiceChild was folded into clFaceRank
-  in the header instead.
+  in the header instead. clMnSystem01Battle + Single: Single needs
+  Battle's -inline deferred,noauto; with its functions in reverse order the
+  text lines up but its .data (vtables, RTTI) comes out in another order.
+  clCSSceneEnding_Update + resultscene: Ending_Update builds byte-identical
+  with resultscene's flags (GC/2.6), but FlowScene.h (Ending's headers) and
+  resultscene_shared.h declare the TexMgr_* functions with different
+  parameter types (TextManager * vs void *), and resultscene_nm1.cpp passes
+  void * labels; one set of declarations has to come first.
   Duplicate types left by lane 2 (12-03), with the reason: CarObject (7
   copies) is the RTTI class clCarObject, defined in the claimed
   auto_ONKARTHIT_block.c; one header needs that unit. KartRender (6) is a
