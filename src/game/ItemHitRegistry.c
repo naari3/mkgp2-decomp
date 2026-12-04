@@ -8,7 +8,7 @@
  *   g_itemHitRegistry (.bss 0x300): 64-entry registry, stride 0xc
  *   g_itemHitKinds (.rodata):    kind table, stride 0x18, first field = kind id
  *   g_itemHitTotal (.sbss):      total count
- *   ItemHitRegistry_bss_806D14DC/E0/E4 (.sbss): per-kind counters (kinds 0x46/0x82, 0x62, 0x69)
+ *   g_itemHitKind46Count/E0/E4 (.sbss): per-kind counters (kinds 0x46/0x82, 0x62, 0x69)
  */
 
 #include "game/types/HitItem.h"
@@ -28,9 +28,9 @@ extern ItemHitEntry g_itemHitRegistry[64];
 extern const ItemKindDef g_itemHitKinds[24];
 
 extern int g_itemHitTotal;
-extern int ItemHitRegistry_bss_806D14DC;
-extern int ItemHitRegistry_bss_806D14E0;
-extern int ItemHitRegistry_bss_806D14E4;
+extern int g_itemHitKind46Count;
+extern int g_itemHitKind62Count;
+extern int g_itemHitKind69Count;
 
 int ItemHitRegistry_RemoveEntry(HitItem *item, int unused, int *outTotal) {
     int i;
@@ -83,18 +83,18 @@ int ItemHitRegistry_AddEntry(HitItem *item) {
             g_itemHitRegistry[i].flag = 0;
             g_itemHitRegistry[i].kind = item->kind;
             if (item->kind == 0x46 || item->kind == 0x82) {
-                ItemHitRegistry_bss_806D14DC++;
-                if (ItemHitRegistry_bss_806D14DC % 3 == 0) {
+                g_itemHitKind46Count++;
+                if (g_itemHitKind46Count % 3 == 0) {
                     g_itemHitTotal++;
                 }
             } else if (item->kind == 0x62) {
-                ItemHitRegistry_bss_806D14E0++;
-                if (ItemHitRegistry_bss_806D14E0 % 3 == 0) {
+                g_itemHitKind62Count++;
+                if (g_itemHitKind62Count % 3 == 0) {
                     g_itemHitTotal++;
                 }
             } else if (item->kind == 0x69) {
-                ItemHitRegistry_bss_806D14E4++;
-                if (ItemHitRegistry_bss_806D14E4 % 5 == 0) {
+                g_itemHitKind69Count++;
+                if (g_itemHitKind69Count % 5 == 0) {
                     g_itemHitTotal++;
                 }
             } else {
@@ -125,18 +125,18 @@ void ItemHitRegistry_PruneStale(void) {
         if (g_itemHitTotal > 3 || stale == 1) {
             g_itemHitRegistry[i].flag = 1;
             if (it->kind == 0x46 || it->kind == 0x82) {
-                ItemHitRegistry_bss_806D14DC--;
-                if (ItemHitRegistry_bss_806D14DC % 3 == 0) {
+                g_itemHitKind46Count--;
+                if (g_itemHitKind46Count % 3 == 0) {
                     g_itemHitTotal--;
                 }
             } else if (it->kind == 0x62) {
-                ItemHitRegistry_bss_806D14E0--;
-                if (ItemHitRegistry_bss_806D14E0 % 3 == 0) {
+                g_itemHitKind62Count--;
+                if (g_itemHitKind62Count % 3 == 0) {
                     g_itemHitTotal--;
                 }
             } else if (it->kind == 0x69) {
-                ItemHitRegistry_bss_806D14E4--;
-                if (ItemHitRegistry_bss_806D14E4 % 5 == 0) {
+                g_itemHitKind69Count--;
+                if (g_itemHitKind69Count % 5 == 0) {
                     g_itemHitTotal--;
                 }
             } else {
@@ -158,7 +158,7 @@ void ItemHitRegistry_Reset(void) {
         g_itemHitRegistry[i].kind = -1;
     }
     g_itemHitTotal = 0;
-    ItemHitRegistry_bss_806D14DC = 0;
-    ItemHitRegistry_bss_806D14E0 = 0;
-    ItemHitRegistry_bss_806D14E4 = 0;
+    g_itemHitKind46Count = 0;
+    g_itemHitKind62Count = 0;
+    g_itemHitKind69Count = 0;
 }
