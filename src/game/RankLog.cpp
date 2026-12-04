@@ -896,7 +896,7 @@ void TitleStats_MarkAllCoursesClearedIfDistance(void *self, int slot, float dist
     }
 }
 
-void TitleStats_SetEventFlag_806d1420(void *self, int slot)
+void TitleStats_OnItemBoxHit(void *self, int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_itemboxHitPending = 1;

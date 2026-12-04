@@ -188,7 +188,7 @@ extern void TitleStats_IncCurrentRaceScore(void *, int, int);
 extern void TitleStats_IncPerfectCount(void *stats, int score, signed char flag);
 extern void TitleStats_IncTotalRaces(void *stats, int score);
 extern void TitleStats_MarkAllCoursesClearedIfDistance(void *, int, float dist);
-extern void TitleStats_SetEventFlag_806d1420(void *, int);
+extern void TitleStats_OnItemBoxHit(void *, int);
 extern void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
 extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
@@ -2387,7 +2387,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
         stats = 0;
     }
     if (stats != 0) {
-        TitleStats_SetEventFlag_806d1420(stats, self->raceScore10);
+        TitleStats_OnItemBoxHit(stats, self->raceScore10);
     }
     if (KartMovement_GetCurrentItemId(self->ownerDriver) >= 0) {
         return 1;

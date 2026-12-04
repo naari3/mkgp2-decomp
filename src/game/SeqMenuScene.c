@@ -34,7 +34,7 @@ struct InputObject {
 
 extern "C" {
 
-extern void DeadCounter_Set_806d0fb8(int);
+extern void DeadCounter_SetIfPositive(int);
 extern void OverlayText(int, int, int, const char *, ...);
 extern InputObject **GetInputManager(void);
 extern InputObject *InputMgr_GetPlayer(InputObject **mgr, unsigned int playerIdx);
@@ -106,7 +106,7 @@ void clMenu::Draw() {
     short row;
     int i;
 
-    DeadCounter_Set_806d0fb8(0x10);
+    DeadCounter_SetIfPositive(0x10);
     OverlayText(2, 1, 0, lbl_806D22C8);
     row = 6;
     for (i = 0; i < this->count; i++) {
@@ -118,5 +118,5 @@ void clMenu::Draw() {
             row++;
         }
     }
-    DeadCounter_Set_806d0fb8(0x10);
+    DeadCounter_SetIfPositive(0x10);
 }

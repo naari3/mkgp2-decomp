@@ -1257,7 +1257,7 @@ C_REGION_BEGIN
 /* ==== SetPcbScratchFlag_806d11a4.c ==== */
 extern unsigned int lbl_806D11A4;
 
-void SetPcbScratchFlag_806d11a4(void) {
+void PcbScratchFlag_Set(void) {
     lbl_806D11A4 = 1;
 }
 
