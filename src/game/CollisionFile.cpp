@@ -1,4 +1,5 @@
-/* CollisionFile_Load @ 0x801F9954 is the CollisionFile constructor.
+/* CollisionFile, 0x801F98E8..0x801F9AAC: CollisionFile_Destroy, then
+ * CollisionFile_Load @ 0x801F9954, the constructor.
  * Native member initialization plus the inline type-count helper recover
  * the shared zero and indexed table walk. Remaining mismatch: the two
  * loop increments are scheduled in the opposite order (99.74419%). */
@@ -33,6 +34,26 @@ static inline int CountCollisionTypes(const CollisionTypeEntry *types) {
     int i = 0;
     while (types[i].name != 0) { i++; count++; }
     return count;
+}
+
+extern "C" {
+extern void MemoryManager_TimedFree(void *p);
+
+/* The destructor, first in .text. */
+CollisionFile *CollisionFile_Destroy(CollisionFile *self, short flag) {
+    if (self != 0) {
+        if (self->data != 0) {
+            OSFreeToHeap(__OSCurrHeap, self->data);
+            self->data = 0;
+            self->size = 0;
+        }
+        if (flag > 0) {
+            MemoryManager_TimedFree(self);
+        }
+    }
+    return self;
+}
+
 }
 
 CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) {

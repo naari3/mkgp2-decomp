@@ -1835,9 +1835,19 @@ the literals compile to the same code but reach .sdata2 in another order.
   (and is the natural class order: constructor, destructor, Init, ...), but
   pools 1, 10, 0, 8, -1. ISESlot functions in an included file under -sym
   on would give text and pool, not extab.
-- Same sign (0.0f first although its user is generated later) in
-  KartEffectFadeTransit.c, CourseEnvironment.cpp, QuadFrame.cpp; not looked
-  into yet. tools/extab_renumber.py renews a unit's `@N -> @etb_/@eti_`
+- A pool that starts with constants the first function of the text only
+  meets later (or never): something was generated in front of it and
+  dropped by the linker, as in the allocator file. KartEffectFadeTransit.c
+  (0.0f first): solved with an ASSUMED dropped function that clears the
+  state through the same inline helper Init and Tick use; the helper alone
+  does not move the constant (a literal in an inlined body is pooled where
+  the inlined statement is generated). QuadFrame.cpp has 0.0f and 1.0f in
+  front of its first real constant (0.5f) and the square root's doubles
+  behind it, so the dropped code used 0 and 1 without a square root; not
+  reconstructed. CourseEnvironment.cpp (0.0f first), Camera_Create.cpp,
+  EffectSpeedAction_SpeedScale_Dtor.cpp (60 first), PcbListener.c: not
+  looked into. The constant of a comparison is pooled after the constants
+  of the statement it guards. tools/extab_renumber.py renews a unit's `@N -> @etb_/@eti_`
   keys after its functions were reordered.
 - JyugemuFlag.cpp / JyugemuReverseFlag.cpp are two files (each has its own
   "!(jobj->flags & JOBJ_USE_QUATERNION)"; a string twice in a candidate
@@ -1847,4 +1857,3 @@ the literals compile to the same code but reach .sdata2 in another order.
   needs the constant in a local (`float step = 0.012f; phase + step`).
   A local `Vec3 scale = { 0.75f, 0.75f, 0.75f };` declared at the point of
   use replaces the union copy from a named .rodata object.
-

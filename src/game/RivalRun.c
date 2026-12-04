@@ -1912,7 +1912,9 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     if (info != 0) {
         /* fakematch (permuter): CW reads the incoming speed between the hold
          * load and store, then reads the zero constant for the comparison.
-         * natural: copy the two timers and test course speed against zero. */
+         * natural: copy the two timers and test course speed against zero.
+         * Retried 2026-12-04 under GC/2.6: the natural form loads the speed
+         * after the hold store, as before. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->speed;

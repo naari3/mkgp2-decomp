@@ -6321,7 +6321,7 @@
     "@1192": "@etb_8000E638",
     "@1193": "@eti_80025550"
   },
-  "src/game/CollisionFile_Load.cpp": {
+  "src/game/CollisionFile.cpp": {
     "__ct__13CollisionFileFPCc": "CollisionFile_Load"
   },
   "src/game/ItemSelectAllowed.c": {
@@ -10519,5 +10519,13 @@
     "@829": "@eti_80026B04",
     "@842": "@etb_80011AF0",
     "@843": "@eti_80026B10"
+  },
+  "src/game/KartEffectFadeTransit.c": {
+    "@30": "@etb_8000754C",
+    "@31": "@eti_800206E4",
+    "@69": "@etb_80007554",
+    "@70": "@eti_800206F0",
+    "@87": "@etb_8000755C",
+    "@88": "@eti_800206FC"
   }
 }

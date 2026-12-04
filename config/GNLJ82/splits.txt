@@ -402,7 +402,7 @@ game/NamCam.c:
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
 game/autodata/sdata2_806D26C8.c:
-	.sdata2     start:0x806D26C8 end:0x806D28A8
+	.sdata2     start:0x806D26C8 end:0x806D2890
 
 game/ISESlot.c:
 	extab       start:0x80006888 end:0x800068D0
@@ -466,6 +466,7 @@ game/KartEffectFadeTransit.c:
 	extab       start:0x8000754C end:0x80007564
 	extabindex  start:0x800206E4 end:0x80020708
 	.text       start:0x80056150 end:0x80056388
+	.sdata2     start:0x806D2890 end:0x806D28A8
 
 game/KartItemRender.c:
 	extab       start:0x80007564 end:0x800075FC
@@ -3543,15 +3544,10 @@ game/autodata/data_8049BC30.c:
 game/autodata/rodata_8039FCF0.c:
 	.rodata     start:0x8039FCF0 end:0x8039FD18
 
-game/StatusOutput_Update.c:
-	extab       start:0x8001569C end:0x800156A4
-	extabindex  start:0x80028274 end:0x80028280
-	.text       start:0x801DABFC end:0x801DAE54
-
-game/PcbLink.cpp:
-	extab       start:0x800156A4 end:0x800156C4
-	extabindex  start:0x80028280 end:0x80028298
-	.text       start:0x801DAE54 end:0x801DAF38
+game/clButtonLamp.cpp:
+	extab       start:0x8001569C end:0x800156C4
+	extabindex  start:0x80028274 end:0x80028298
+	.text       start:0x801DABFC end:0x801DAF38
 
 game/TextRenderer_DrawEntry.c:
 	extab       start:0x800156C4 end:0x800156CC
@@ -3790,22 +3786,17 @@ game/TextDraw_ReleaseGlyphs.cpp:
 	.text       start:0x801F9518 end:0x801F9628
 
 game/GlyphLookup.c:
-	.text       start:0x801F9628 end:0x801F9888
+	.text       start:0x801F9628 end:0x801F9820
 
 game/CupRoundTable.c:
 	extab       start:0x800176E0 end:0x800176E8
 	extabindex  start:0x800290D8 end:0x800290E4
-	.text       start:0x801F9888 end:0x801F98E8
+	.text       start:0x801F9820 end:0x801F98E8
 
-game/HeapBuffer_Destroy.c:
-	extab       start:0x800176E8 end:0x800176F0
-	extabindex  start:0x800290E4 end:0x800290F0
-	.text       start:0x801F98E8 end:0x801F9954
-
-game/CollisionFile_Load.cpp:
-	extab       start:0x800176F0 end:0x800176F8
-	extabindex  start:0x800290F0 end:0x800290FC
-	.text       start:0x801F9954 end:0x801F9AAC
+game/CollisionFile.cpp:
+	extab       start:0x800176E8 end:0x800176F8
+	extabindex  start:0x800290E4 end:0x800290FC
+	.text       start:0x801F98E8 end:0x801F9AAC
 
 game/ModelBank.cpp:
 	extab       start:0x800176F8 end:0x80017738

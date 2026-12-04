@@ -298,7 +298,8 @@ void *Free_IfOwnedShort(void *p, short flag) {
 
 /* fakematch (scheduling 601): the target keeps the zero-float load between
  * the two r0 constants, which only the 601 scheduling model reproduces.
- * Natural code: the same body without the pragma. */
+ * Natural code: the same body without the pragma. Retried 2026-12-04: the
+ * natural body differs under GC/2.6, 1.3.2, 2.0, 2.5 and 2.7 alike. */
 #pragma push
 #pragma scheduling 601
 void WarpAutoRun_Init(WarpAutoRun *self, unsigned char mgrId) {
