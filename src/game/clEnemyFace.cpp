@@ -1,6 +1,11 @@
 /* Deferred generation keeps the definitions in reverse target order.
  * RTTI name strings stay in the original renderer pool via extern bridges. */
 #include "game/types/clEnemyFace.h"
+
+clEFace3D::~clEFace3D() {
+    delete model;
+}
+
 #include "game/types/clCamera.h"
 extern "C" const float lbl_806DB5B4;
 static inline unsigned char FaceHidden(KartDriver *k) {

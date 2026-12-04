@@ -4531,19 +4531,12 @@ game/EnemyFace.cpp:
 	.text       start:0x8022ACE4 end:0x8022B39C
 	.rodata     start:0x803DA278 end:0x803DA710
 
-game/EnemyFace_exact2.cpp:
-	extab       start:0x8001BE84 end:0x8001BFB8
-	extabindex  start:0x8002A854 end:0x8002A8A8
-	.text       start:0x8022B39C end:0x8022BEB4
-	.data       start:0x804EE110 end:0x804EE134
-	.sdata      start:0x806D0608 end:0x806D0618
-
-game/EnemyFace_nm4.cpp:
-	extab       start:0x8001BFB8 end:0x8001BFC0
-	extabindex  start:0x8002A8A8 end:0x8002A8B4
-	.text       start:0x8022BEB4 end:0x8022BF2C
-	.data       start:0x804EE134 end:0x804EE140
-	.sdata      start:0x806D0618 end:0x806D0620
+game/clEnemyFace.cpp:
+	extab       start:0x8001BE84 end:0x8001BFC0
+	extabindex  start:0x8002A854 end:0x8002A8B4
+	.text       start:0x8022B39C end:0x8022BF2C
+	.data       start:0x804EE110 end:0x804EE140
+	.sdata      start:0x806D0608 end:0x806D0620
 
 game/EnmyFaceEffect.cpp:
 	extab       start:0x8001BFC0 end:0x8001C15C
