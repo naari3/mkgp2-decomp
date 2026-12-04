@@ -670,7 +670,6 @@ config.libs = [
             Object(Matching, "game/clMnCardRenewFadeLength.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/clMrrDisp2.cpp", mw_version="GC/2.6", extab_padding=b"\x00\x00" * 3, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
 
-            Object(Matching, "game/clCSSceneNextRaceBTTimer.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"], mw_version="GC/2.6"),
             Object(Matching, "game/CardSession_GetEjectError.c"),
             Object(Matching, "game/ShadowTree_Counts.c"),
             Object(Matching, "game/HudManager_SetScale.c"),
@@ -888,7 +887,6 @@ config.libs = [
             Object(Matching, "game/LObjList.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/SceneModel_Init.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Sci2Card.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/Sci2Card_Tick.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/MemoryManager_Alloc.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/MemoryManager_TimedFree.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/MemoryManager_New.cpp", extra_cflags=["-Cpp_exceptions on"]),
