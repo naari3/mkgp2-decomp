@@ -1,19 +1,19 @@
 #include "game/KartItemRearTargetPrivate.h"
 
-static inline unsigned char HasRearTargetFlag(RearTargetFlags *flags, unsigned long long mask) {
-    if ((flags->bits & mask) == 0) return 0;
+static inline unsigned char HasRearTargetFlag(ItemEffectBus *flags, unsigned long long mask) {
+    if ((flags->mask & mask) == 0) return 0;
     return 1;
 }
 
-extern "C" int KartItem_FindRearTarget_v1(RearTargetOwner *self, RearTargetKart *target, RearTargetResult *result) {
+extern "C" int KartItem_FindRearTarget_v1(RearTargetOwner *self, KartDriver *target, RearTargetResult *result) {
     Vec3 right, forward, delta;
     float *matrix;
     float dot;
     if (!target) return 0;
     if (target == self->kart) return 0;
-    unsigned char hidden = HasRearTargetFlag(target->flags, 0x80ULL);
+    unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
     if (hidden) return 0;
-    if ((target->flags->bits & 0x8000000000ULL) != 0) return 0;
+    if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
     result->kart = target;
     matrix = KartDriver_GetKartRootMtx(self->kart);
     KartDriver_GetJointPosition(target, -1, &delta);
@@ -37,15 +37,15 @@ extern "C" int KartItem_FindRearTarget_v1(RearTargetOwner *self, RearTargetKart 
 
 extern "C" const float lbl_806D2F4C, lbl_806D2F50, lbl_806D2F54;
 
-extern "C" int KartItem_FindRearTarget_v2(RearTargetOwner *self, RearTargetKart *target, RearTargetResult *result) {
+extern "C" int KartItem_FindRearTarget_v2(RearTargetOwner *self, KartDriver *target, RearTargetResult *result) {
     Vec3 right, forward, delta;
     float *matrix;
     float dot;
     if (!target) return 0;
     if (target == self->kart) return 0;
-    unsigned char hidden = HasRearTargetFlag(target->flags, 0x80ULL);
+    unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
     if (hidden) return 0;
-    if ((target->flags->bits & 0x8000000000ULL) != 0) return 0;
+    if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
     result->kart = target;
     matrix = KartDriver_GetKartRootMtx(self->kart);
     KartDriver_GetJointPosition(target, -1, &delta);
@@ -70,15 +70,15 @@ extern "C" int KartItem_FindRearTarget_v2(RearTargetOwner *self, RearTargetKart 
 
 extern "C" const float lbl_806D2F4C, lbl_806D2F54;
 
-extern "C" int KartItem_FindRearTarget_v3(RearTargetOwner *self, RearTargetKart *target, RearTargetResult *result) {
+extern "C" int KartItem_FindRearTarget_v3(RearTargetOwner *self, KartDriver *target, RearTargetResult *result) {
     Vec3 right, forward, delta;
     float *matrix;
     float dot;
     if (!target) return 0;
     if (target == self->kart) return 0;
-    unsigned char hidden = HasRearTargetFlag(target->flags, 0x80ULL);
+    unsigned char hidden = HasRearTargetFlag(target->itemBus, 0x80ULL);
     if (hidden) return 0;
-    if ((target->flags->bits & 0x8000000000ULL) != 0) return 0;
+    if ((target->itemBus->mask & 0x8000000000ULL) != 0) return 0;
     result->kart = target;
     matrix = KartDriver_GetKartRootMtx(self->kart);
     KartDriver_GetJointPosition(target, -1, &delta);
