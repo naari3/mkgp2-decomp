@@ -17,9 +17,10 @@ struct clMrrFace {
     float x, y, scale;
     unsigned char flip;
     int resource, alias, variant, texture;
-    VObject *field30, *field34;
-    VObject *item;  /* clMrrItem */
-    VObject *mark;  /* clFaceEffect */
+    struct clMrrCaution *caution; /* pulsing warning over the face (ItemPanel_DrawCaution) */
+    VObject *field34;
+    struct clMrrItem *item;       /* the item the rival holds */
+    clFaceEffect *mark;
     clMrrFace(KartDriver *, int);
 };
 struct RivalPosition { float x, y, z; };
@@ -57,8 +58,8 @@ extern const float lbl_806DBE94;
 inline clMrrFace::clMrrFace(KartDriver *render_, int layer_) :
     render(render_), layer(layer_), active(0),
     x(lbl_806DBE64), y(lbl_806DBE64), scale(lbl_806DBE94),
-    field30(0), field34(0), item(0) {
-    mark = (VObject *)new clFaceEffect(render_, layer_);
+    caution(0), field34(0), item(0) {
+    mark = new clFaceEffect(render_, layer_);
     variant = render_->slot;
     if (g_gameMode == 0) {
         if (!FaceEffect_GetRes(&alias, &resource, &texture, variant, render_->chara, 0)) {
