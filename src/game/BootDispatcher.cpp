@@ -512,14 +512,14 @@ extern "C" {
 void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
 extern void *__OSCurrHeap;
 extern int BootStateStruct_RefreshIfDue_bss_806D0FA4;
-extern signed char BootStateStruct_RefreshIfDue_bss_806D0FA8;
+extern signed char g_bootTimerInitialized;
 }
 
 extern "C" void BootStateStruct_RefreshIfDue(void)
 {
-    if (!BootStateStruct_RefreshIfDue_bss_806D0FA8) {
+    if (!g_bootTimerInitialized) {
         BootStateStruct_RefreshIfDue_bss_806D0FA4 = 0;
-        BootStateStruct_RefreshIfDue_bss_806D0FA8 = 1;
+        g_bootTimerInitialized = 1;
     }
     if (BootState_IsDue() == 1) {
         BootTimer *timer;

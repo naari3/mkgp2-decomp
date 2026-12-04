@@ -780,8 +780,8 @@ extern unsigned int lbl_806D7394;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int RivalRun_Update_bss_80677CA0[];
-extern unsigned int RivalRun_Update_bss_80677CAC[];
+extern unsigned int g_rivalRunCamEye[];
+extern unsigned int g_rivalRunCamInterest[];
 
 /* --- function index (1 fns, .text 0x80135734..0x80135B7C) ---
  * [  0] 0x80135734 size:0x448   global RivalRun_Update
@@ -836,10 +836,10 @@ int clCGameRB::Update()
     PathManager_UpdateAll(participants);
     LakituStart_UpdateCountdown(lakitu);
     CourseEnvironment_UpdateAndCullZones_Timed(environment);
-    CObj_GetEyePosition(scene, RivalRun_Update_bss_80677CA0);
-    CObj_GetInterest(scene, RivalRun_Update_bss_80677CAC);
+    CObj_GetEyePosition(scene, g_rivalRunCamEye);
+    CObj_GetInterest(scene, g_rivalRunCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(*(RRVec3 *)RivalRun_Update_bss_80677CA0, *(RRVec3 *)RivalRun_Update_bss_80677CAC);
+    VfxSlotMgr_Update(*(RRVec3 *)g_rivalRunCamEye, *(RRVec3 *)g_rivalRunCamInterest);
     if (IsRaceStarted() && finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {
         mine = ((KartDriver *)CarObject_GetRenderObj(car))->lap;
         rival = ((KartDriver *)CarObject_GetRenderObj(((RRRival *)this->rival)->car))->lap;

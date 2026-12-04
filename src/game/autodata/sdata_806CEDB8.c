@@ -97,9 +97,9 @@ extern char lbl_806D2C94[];
 
 float LakituStart_UpdateCountdown_data_806CEDB8 = 301.0f;
 float lbl_806CEDBC = 3.3e+02f;
-float LakituStart_data_806CEDC0 = 18.0f;
-float LakituStart_data_806CEDC4 = -27.0f;
-float LakituStart_data_806CEDC8 = 6e+01f;
+float g_lakituStartOffsetX = 18.0f;
+float g_lakituStartOffsetY = -27.0f;
+float g_lakituStartOffsetZ = 6e+01f;
 float LakituStart_UpdateCountdown_data_806CEDCC = 2.8797932f;
 float LakituStart_Init_data_806CEDD0[2] = {
     1.0f, 0.0f

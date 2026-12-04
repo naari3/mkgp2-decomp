@@ -4840,7 +4840,7 @@ extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
 extern int g_localPcbRole, g_timerModeEnabled, g_itemChoiceMode, g_syncCupId;
 extern unsigned char g_isCommHost, g_lakituStartAnimDone;
 extern signed char g_isPcbHost;
-extern unsigned char g_noCreditAtTitle, RaceContext_InitDefaults_bss_806D1259, g_autoAccelerate;
+extern unsigned char g_noCreditAtTitle, g_displayContextBanksInit, g_autoAccelerate;
 extern unsigned char g_playConfirmed, g_attractKind13Seen, lbl_806D12E2;
 extern unsigned char g_roundItemChoices[3], g_allCupsComplete[3];
 #include "game/types/BackupData.h"
@@ -4857,12 +4857,12 @@ clGame::clGame() {
     bool noCredit;
 
     ItemTable_PopulateAliasedSlots();
-    if (RaceContext_InitDefaults_bss_806D1259 != 1) {
+    if (g_displayContextBanksInit != 1) {
         for (int bank = 0; bank <= 3; ++bank) {
             signed char fill = (signed char)(g_backupData.cabinet - 1);
             memset(g_displayContextBanks + bank * 0x8000, fill, 0x8000);
         }
-        RaceContext_InitDefaults_bss_806D1259 = 1;
+        g_displayContextBanksInit = 1;
     }
 
     g_timerModeEnabled = 1;
@@ -5432,7 +5432,7 @@ void *g_debugDaytimeLabels[163] = {
 extern int g_timerModeEnabled;
 extern int g_gameMode;
 extern void *g_courseScene3D;
-extern void *SetCourseParams_bss_806D1278;
+extern void *g_playerCarObj;
 
 
 
@@ -5876,12 +5876,12 @@ void SetCourseScene3D(void *p)
 
 void *GetPlayerCarObject(void)
 {
-    return SetCourseParams_bss_806D1278;
+    return g_playerCarObj;
 }
 
 void SetPlayerCarObject(void *p)
 {
-    SetCourseParams_bss_806D1278 = p;
+    g_playerCarObj = p;
 }
 
 RaceContextSlot *GetRaceContextPtr(void)

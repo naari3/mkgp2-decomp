@@ -214,8 +214,8 @@ extern unsigned int lbl_806D4F68;
 extern const RCQuadPtsC ReverseChallenge_rodata_80328DD8 = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
 };
-extern Vec3 ReverseChallenge_Update_bss_805DF338;
-extern Vec3 ReverseChallenge_Update_bss_805DF344;
+extern Vec3 g_reverseChallengeCamEye;
+extern Vec3 g_reverseChallengeCamInterest;
 
 #define RCF(x) (*(const float *)&(x))
 #define RC_ENDED (*(unsigned char *)&g_raceEnded)
@@ -536,10 +536,10 @@ int clCGameWC::Update()
             KartMovement_ResetOnGoal(CarObject_GetRenderObj(((RCCar *)car)));
         }
     }
-    CObj_GetEyePosition(scene, &ReverseChallenge_Update_bss_805DF338);
-    CObj_GetInterest(scene, &ReverseChallenge_Update_bss_805DF344);
+    CObj_GetEyePosition(scene, &g_reverseChallengeCamEye);
+    CObj_GetInterest(scene, &g_reverseChallengeCamInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(ReverseChallenge_Update_bss_805DF338, ReverseChallenge_Update_bss_805DF344);
+    VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && x41 == 0) {
         float t;
         float zero;

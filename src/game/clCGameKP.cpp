@@ -175,7 +175,7 @@ extern float KoopaFireball_Update_data_806CF57C;
 extern float KoopaFireball_Update_data_806CF580;
 extern float KoopaFireball_Update_data_806CF584;
 extern float KoopaFireball_Update_data_806CF588;
-extern int KoopaFireball_Update_bss_806D1510;
+extern int g_koopaFireballCooldown;
 extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void HomingTarget_Update(void *);
 extern void AudioChannel_DtorWithSeStop(void *, int);
@@ -1642,7 +1642,7 @@ extern "C" void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C size:0
                 self->flames[i].life = 0.0f;
                 if (self->cooldown == 0) {
                     if (self->first) {
-                        self->cooldown = KoopaFireball_Update_bss_806D1510;
+                        self->cooldown = g_koopaFireballCooldown;
                         self->first = 0;
                         self->dir.x = mtx[0][2];
                         self->dir.y = mtx[1][2];
@@ -1658,7 +1658,7 @@ extern "C" void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C size:0
                             dot = -dot;
                         }
                         if (dot > 0.999f) {
-                            self->cooldown = KoopaFireball_Update_bss_806D1510;
+                            self->cooldown = g_koopaFireballCooldown;
                         } else {
                             self->cooldown = 0;
                         }
