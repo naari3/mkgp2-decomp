@@ -8,7 +8,7 @@ static inline void FreeLeaf(void *tree, AssocNode *node)
     if (node->left) AssocTree_FreeAll(tree, node->left);
     if (node->right) AssocTree_FreeAll(tree, node->right);
     Allocator_DestroyEntry_Noop(Allocator_Identity_VoidVoid(tree), node->entry);
-    fn_80089C30(AssocTree_GetHeaderField4(tree), node, 1);
+    AssocTree_DeallocateNode(AssocTree_GetHeaderField4(tree), node, 1);
 }
 static inline void FreeBranch(void *tree, AssocNode *node)
 {
