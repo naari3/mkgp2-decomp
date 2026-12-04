@@ -3703,14 +3703,9 @@ game/PathData.c:
 	.text       start:0x801DC510 end:0x801DC630
 
 game/PathFollower_ReleaseAuxAlloc.c:
-	extab       start:0x80015920 end:0x80015928
-	extabindex  start:0x800283A0 end:0x800283AC
-	.text       start:0x801DC630 end:0x801DC664
-
-game/PathFollower_EnsureAuxAlloc.c:
-	extab       start:0x80015928 end:0x80015930
-	extabindex  start:0x800283AC end:0x800283B8
-	.text       start:0x801DC664 end:0x801DC69C
+	extab       start:0x80015920 end:0x80015930
+	extabindex  start:0x800283A0 end:0x800283B8
+	.text       start:0x801DC630 end:0x801DC69C
 
 game/AIItemSlot.c:
 	extab       start:0x80015930 end:0x80015938

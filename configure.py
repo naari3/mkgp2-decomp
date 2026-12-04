@@ -1074,7 +1074,6 @@ config.libs = [
             Object(Matching, "game/EnemyItemTable.c"),
             Object(Matching, "game/EnemyItemTable_ReleaseAux.c"),
             Object(Matching, "game/PathFollower_ReleaseAuxAlloc.c"),
-            Object(Matching, "game/PathFollower_EnsureAuxAlloc.c"),
             Object(Matching, "game/AIItemSlot.c"),
             Object(Matching, "game/PathRule.c"),
             Object(Matching, "game/clEnemyParam.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
