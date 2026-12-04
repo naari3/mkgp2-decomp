@@ -164,14 +164,9 @@ game/LinkedNode_GetField10_OrFallback.c:
 	.text       start:0x80030D24 end:0x80030D48
 
 game/Object.c:
-	extab       start:0x80005950 end:0x80005A20
-	extabindex  start:0x8001F604 end:0x8001F73C
-	.text       start:0x80030D48 end:0x80032540
-
-game/clNormal3D.c:
-	extab       start:0x80005A20 end:0x80005A48
-	extabindex  start:0x8001F73C end:0x8001F760
-	.text       start:0x80032540 end:0x80032AAC
+	extab       start:0x80005950 end:0x80005A48
+	extabindex  start:0x8001F604 end:0x8001F760
+	.text       start:0x80030D48 end:0x80032AAC
 
 game/clNormal3D_Exec.cpp:
 	extab       start:0x80005A48 end:0x80005AA0

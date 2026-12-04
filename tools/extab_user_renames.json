@@ -169,7 +169,7 @@
     "__dt__5Vec3cFv": "dtor_80036E40",
     "__dt__10AIPositionFv": "dtor_80036E40",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__18clItemBoxResponderFPv": "clItemBoxResponder_Ctor",
+    "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__ct__13clHitReactionFv": "clHitReaction_Init",
     "PlayHitSE__13clHitReactionFP10KartDriveri": "clHitReaction_PlayHitSE",
     "Method3__13clHitReactionFv": "clHitReaction_Method3",
@@ -307,12 +307,6 @@
     "@355": "@etb_80011D54",
     "@356": "@eti_80026DC8"
   },
-  "src/game/clNormal3D.c": {
-    "@36": "@etb_80005A20",
-    "@37": "@eti_8001F73C",
-    "extab_ObjectTree_BlendQuatLerp": "@etb_80005A38",
-    "extabindex_ObjectTree_BlendQuatLerp": "@eti_8001F748"
-  },
   "src/game/MJObj_ColorFloat.c": {
     "extab_MJObj_SetColorRGBA_Float": "@etb_80005ED0",
     "extabindex_MJObj_SetColorRGBA_Float": "@eti_8001FB5C"
@@ -394,7 +388,9 @@
     "extabindex_Object_SetColorRGBA": "@eti_8001F61C",
     "extabindex_Object_SetColorAlphaOnly": "@eti_8001F628",
     "extab_ObjectTree_BlendOrCopy": "@etb_80005A18",
-    "extabindex_ObjectTree_BlendOrCopy": "@eti_8001F730"
+    "extabindex_ObjectTree_BlendOrCopy": "@eti_8001F730",
+    "extab_ObjectTree_BlendQuatLerp": "@etb_80005A38",
+    "extabindex_ObjectTree_BlendQuatLerp": "@eti_8001F748"
   },
   "src/game/SeqMenuScene.c": {
     "@58": "lbl_806D22C0",
@@ -942,7 +938,7 @@
     "__dt__Q23std12length_errorFv": "ClStrPcb_Dtor",
     "__dt__5ClStrFv": "dtor_80038E30",
     "__ct__11clCarObjectFiifffiiUciiUc": "CarObject_Init",
-    "__ct__18clItemBoxResponderFP5Vec3c": "clItemBoxResponder_Ctor",
+    "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__ct__13clHitReactionFv": "clHitReaction_Init",
     "__ct__12CarSubObjectFP11clCarObject": "KartItemSubObject_Ctor",
     "__ct__13Owned8005278CFb": "WarpAutoRun_Init",

@@ -32,7 +32,7 @@ extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, floa
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec ofs, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(item, &ofs, &rot, flag, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
-extern void ItemObject_DispatchVtable18_GetState(void *kart);
+extern void KartDriver_CancelItem(void *kart);
 extern void JointByName_GetLocalMatrix4x3(Mtx34 *out, void *slot, const char *name);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern int KartMovement_GetCurrentItemId(void *kart);
@@ -128,7 +128,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
                     KartDriver *other = slot->ownerKart;
 
                     if (sub->driver != other && KartMovement_GetCurrentItemId(other) != -1) {
-                        ItemObject_DispatchVtable18_GetState(other);
+                        KartDriver_CancelItem(other);
                     }
                 }
             }

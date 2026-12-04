@@ -257,6 +257,8 @@ rename sections). What it showed:
   BlendOrCopy and BlendOrCopy_Timed placed first it lands after
   BlendOrCopy_Timed (0x8003267C). The weak ~ScopedTimer copy before it is
   dropped by the linker.
+- (12-04: Object.c and clNormal3D.c are joined; newer measurements for
+  Object_DriveAnimAndSkin in docs/thread_tips.md, "clNormal3D group".)
 - Object_DriveAnimAndSkin: once clNormal3D_CountJObjs (auto-inlined into
   itself 8 levels deep) is defined in the unit, no inline helper that calls
   it is inlined (PrepareRotations comes out as a local function, even with
@@ -356,6 +358,50 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
 - bitpack_init with `self->schema[i]`: five orders of the `bits`/`i`
   declarations and initialisations, 27-38 lines off (the li order and
   r8/r9/r10 differ). Kept.
+- clMnYesNoWindow_Create with compiled-out assertions (`((void)0);`, the
+  0b8607ed7 rule) instead of `auto_inline off`: YesNo_Open stops inlining it
+  only from 28 of them on (1-24 still inline). Not believable source. Kept.
+- RivalRun_RivalInit (RIRival ctor) hold/cooldown/speed block, plain forms:
+  hold, cooldown, if (6 lines off: the speed load is scheduled after the
+  stores); hold, if, cooldown (10); ternary between (11); speed local first
+  (10, 13); hold and speed locals (6). Kept.
+- SpecialFaceMesh_Raycast with plain struct/field copies (`ray.delta = *to`,
+  endpoints, `delta.x -= from->x` or `to->x - from->x`): 93-95 lines off; the
+  target loads `from` a second time after storing the copy of `to`, the plain
+  forms reuse the first loads. Kept.
+- PCBComm_Process phases (closest natural form found): `phases =
+  g_pcbSyncPhasePerPcb; for (i = 0; i < 4; ++i) { CopySyncHeader(sync,
+  slots, i); phases[i] = 0; }` is only 4 lines off (`li r8,0` scheduled after
+  the first `lbz` instead of before). All 24 orders of the slots/phases/sync/i
+  declarations, a do-while, `*phases++`, the store before the copy and the
+  copy written out keep 4 or more. Kept.
+- card_read_state_machine: the plain `SetCourseParams_bss_805D275C_p23 =
+  g_playerData_p23;` is still 180 lines off. Kept.
+- CardData_InitDefaults without the final `if (i == ...) return;`: still only
+  the epilogue `lwz r0,20(r1)` moves up by two. Kept.
+- Terrain_GetGroundHeightWithPenetration with plain reads (`*outHeight = K`
+  first, or `x = pos[0]` first, with the extern or a -1e5f literal): 84 lines
+  off; the target loads the sentinel, then x, stores, then z. Kept.
+- ItemTrio_Init (clCSSceneAccolade): a `clCSModel **part = h->parts` cursor
+  starts at h+4 (target: cursor at h, accesses at +4); a `m = h->parts[i] =
+  new ...` local is 44 lines off, plain `h->parts[i]` 42. Kept.
+- CardSave_Tick_CaptureAndStart: the plain `g_backupData.player =
+  g_playerData;` copy is 234 lines off. Kept.
+- EffectItemChainIndicator_Tick, Chain_UpdateChildren with its own loop index
+  (and `right = &ends[1]` kept in it): only r29/r30/r31 rotate (index, cursor,
+  right), 20 lines; `&ends[1]` passed straight is 280; the loop written out in
+  the caller with its `i` is 139. Kept.
+- SpecialFaceMesh_Raycast X bound: without the `(double)` conversion (plain
+  `firstX = ray.endpoints[0].x`, or the endpoint read directly) 18 more lines
+  differ. Kept.
+- Left without a new idea (shapes from the permuter or traced passes, see their
+  comments): clGame (5: ctor slot/rank temporaries, lap resets with
+  opt_dead_assignments, shared loop index), CarBodyDamage ArmCrossCopy
+  (regalloc_patterns 105), RivalRun_CalcPathDistance (78), TornadoEffect (2),
+  clNormal3D_Exec cursors, clMiyoshiCardCreate goto, Card_VerifyChecksum
+  unroll, PodiumPose position input. The string-pool members (PodiumPose,
+  clMiyazaki, LavaSplash, clCSSceneCardBrowse, RaceHudResultTA,
+  clCSScenePlayDemo) stay marked by the 12-02 decision.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
@@ -2487,6 +2533,14 @@ piece of the port's C++ ABI bridge) and from typed members.
   - clRipple MorphNode ctor: `cur=n` (before/after h/sz, or in the for-init in several orders): 3 off, `mr r31,r27` scheduled 3 slots early; indexing n->X[i] instead of the cur stride: 7 off.
   - clDNStartDino SetEmberPosition: a plain (non-volatile) reference to ember->vel: Hinoko::Spawn 26 off.
   - Sprite.c SpriteAnim_DrawFrames: the opt_loop_invariants pragma is scoped to this one function (push/pop); as a unit flag it breaks SampleTree, Preload and Load.
+  - clMnPopup MsgPopup_GetCurrent: plain read, ternary, local with default, if/else, an inline accessor: 5 off each (the peephole folds the exit into beqlr).
+  - clEnemyThink KartController_Update (the five #else forms): contact loop 90 off, left-point loop 46, each OR row copy 2 (one mr two slots late; row before the getter, row declared first, or baseRow passed directly: 2-20), diagonal loop 4; all five natural: 106.
+  - ThinkBoxCreate Pair/AI_CalcTargetSpeed_PairTracking: Read_U32[kart] and EnemyParam_GetKartSpeedScales()[kart]: 6 off in both users.
+  - csSceneCoinMilage clGetCoinLine::Layout: the commented natural form, with a float cast, and with a separate quotient local: 14 off each.
+  - clNameDisp clNoDisp::Update: plain table[index].x: 2 off (one addi r3,r3,0 one slot late); a const HudPosition & to the row: 58; no y-counter local: 13; inline into the call: 42.
+  - EnemyFace TireSprite_Draw: indexed s->vx[i]/vy[i]/vz[i] with one texcoord pair twice: 42-46 off; keeping the reversed second V add: 28.
+  - clEnemyParam AI_CalcLapSpeedBonus: the common table without the cast, as &table[0], and declared [1][5] passed as table[0]: 4 off each.
+  - clMrrDisp2 clMrrDisp2_CalcCenter: copy then scale in place (fields or a Scale member): 12 off; scaled components in the 3-float constructor: 21.
 
 ### Who is on what (2026-12-01 15:12Z)
 

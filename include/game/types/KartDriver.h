@@ -5,7 +5,7 @@ struct Accessory;
 struct DriverTail;
 struct EffectState;
 struct HSD_JObj;
-struct ItemBehavior;
+struct clHitReaction;
 struct ItemEffectBus;
 struct KartHelper;
 struct Normal3D;
@@ -114,7 +114,7 @@ struct KartDriver {
     /* 0x2D1 */ unsigned char pad_2D1[0xB];
     /* 0x2DC */ void *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
-    /* 0x308 */ struct ItemBehavior *itemBehavior;
+    /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */
     /* 0x30C */ struct TireFX *tireFX;
     /* 0x310 */ float starTime;  /* ItemHandler_Star */
     /* 0x314 */ unsigned char starLocked;

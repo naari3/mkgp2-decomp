@@ -3,9 +3,8 @@
 
 #include "game/types/Vec.h"
 
-/* An ItemObject seen by the hit code (ItemObject.h cannot be included by
- * Item.c: a later part defines ItemBehavior itself). kind_01C is
- * sprite.cls, radiusScale is scale. */
+/* An ItemObject seen by the hit code. kind_01C is sprite.cls,
+ * radiusScale is scale. */
 typedef struct HitItem HitItem;
 struct HitItem {
     /* 0x000 */ signed char inUse;

@@ -1913,13 +1913,7 @@ struct CarState50Holder {
 #include "game/types/CollisionObject.h"
 /* The two interfaces of a kart (keyed in dtor_80060024.cpp and
  * WarpZone_Dtor.cpp; slot names as in clEnemyThink.cpp). */
-class clItemBoxResponder {
-public:
-    clItemBoxResponder(Vec3c *pos);
-    virtual int Respond(float *x, float *y, float *z) = 0;
-    virtual ~clItemBoxResponder();
-    char state[8];
-};
+#include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
 /* std::list of the karts: three destructor levels, each re-guarding `this`. */
 struct CollPlayerListStorage {
@@ -4069,7 +4063,7 @@ C_REGION_BEGIN
 C_REGION_END
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 clCarObject::clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag)
-    : clItemBoxResponder(&position), clHitReaction(),
+    : clItemBoxResponder(&position.x), clHitReaction(),
       slot10(slot), character14(character), arg18(a18), arg1c(a1c), isPlayer20(isPlayer), flag21(flag),
       audio(new ((const char *)lbl_806D27DC, 0x180) KartAudioChannel(character14, isPlayer, isPlayer,
             ((int (*)(int))GetKartStartSlot)(slot10), matrix)),
@@ -4110,7 +4104,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
             StrPcb_SetCmdByte2f(StrPcb_GetInstance(), 0);
         }
     }
-    driver.p->itemBehavior = (ItemBehavior *)(clHitReaction *)this; /* the hit interface */
+    driver.p->hitReaction = this;
     if ((gCarList == 0 ? (clCollPlayer *)0 : gCarList) == 0) {
         new clCollPlayer();
     }

@@ -16,7 +16,7 @@ extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern int ItemCollision_Check(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern void ItemObject_DispatchVtable18_GetState(void *kart);
+extern void KartDriver_CancelItem(void *kart);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx_Copy(void *dst, void *src);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
@@ -65,7 +65,7 @@ void Item_Tick_Bero(ItemObject *self)
         }
         if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
-            ItemObject_DispatchVtable18_GetState(ItemTracker_GetTargetKart(self));
+            KartDriver_CancelItem(ItemTracker_GetTargetKart(self));
             w->driver->itemResult = 1;
         }
         if (self->sprite.animated) {
