@@ -30,44 +30,7 @@ extern int g_roundIndex, g_cupId;
 
 /* ---- the object's parts -------------------------------------------------- */
 
-struct AIPosition {
-    float x, y, z;
-    AIPosition() {}
-    ~AIPosition() {}
-};
-#include "game/types/KartDriver.h"
-#include "game/types/TornadoEffect.h"
-struct AIAudio {
-    char opaque[0x38];
-    AIAudio(int chara, unsigned char, unsigned char, int, float *);
-    ~AIAudio();
-};
-struct AIExtra {
-    char opaque[0x58];
-    AIExtra(int, int);
-    ~AIExtra();
-};
-struct AIRun {
-    virtual ~AIRun();
-};
-struct AIRun2 : AIRun {
-    char opaque[0x194];
-    AIRun2(KartDriver *, TornadoEffect *, int, int, int);
-};
-struct AIRun1 : AIRun {
-    char opaque[0x194];
-    AIRun1(KartDriver *, TornadoEffect *, int, int, int);
-};
-struct AISteering {
-    char opaque[0x118];
-    AISteering(KartDriver *, TornadoEffect *);
-    ~AISteering();
-};
-struct AIAux {
-    char opaque[0x8c];
-    AIAux(KartDriver *, TornadoEffect *);
-    ~AIAux();
-};
+#include "game/types/EnemyKartParts.h"
 #include "game/AIOwn.h"
 
 struct AIIncomingItem;
