@@ -262,10 +262,11 @@
     "@26": "@etb_8000A858",
     "@27": "@eti_80022DF0"
   },
-  "src/game/TCPConnPoll.c": {
-    "@93": "jumptable_803FE3D0",
-    "@94": "@etb_80008E74",
-    "@95": "@eti_80021974"
+  "src/game/PcbConn.c": {
+    "@342": "jumptable_803FE3D0",
+    "@343": "@etb_80008E74",
+    "@344": "@eti_80021974",
+    "__dt__7PcbConnFv": "PcbConn_Close"
   },
   "src/game/clNormal3D_Construct.c": {
     "@5": "@etb_80005BA8",
@@ -2564,9 +2565,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free"
-  },
-  "src/game/PcbConn_Close.cpp": {
-    "__dt__7PcbConnFv": "PcbConn_Close"
   },
   "src/game/LogoAnim.c": {
     "extab_fn_80141990": "@etb_8000D7AC",

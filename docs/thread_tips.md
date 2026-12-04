@@ -1210,3 +1210,31 @@ grow; remap_keys follows their `@N` keys by function.
 Fourth batch (12 units): the tool now reads `extern "C"` declarations,
 compares every .text section of a `-sym on` object, and remaps numbered
 local names (`__arraydtor$66`) like `@N`.
+
+## Joining units mechanically: tools/join_units.py (2026-12-04)
+
+`python3 -I tools/join_units.py game/A.c game/B.c ...` joins units that are
+adjacent in .text into the first one: sources concatenated in the order
+given, each former unit a block that carries only the settings that differ
+from the first unit's command line (`#pragma push`, `exceptions`,
+`use_lmw_stmw`, `readonly_strings`, `cplusplus on`, `pop`), split ranges
+merged, configure lines removed, rename keys moved. Autodata units that sit
+between the units in splits.txt are not arguments: leave them out.
+
+- First use: 12 PcbConn / TCPConn units became `game/PcbConn.c` and matched
+  on the first build. What had to be fixed by hand was only what two blocks
+  declared differently (a second `struct` for the same timeout, a prototype
+  with `int` against `unsigned int`).
+- When the joined file does not compile at once the tool leaves
+  `tools/extab_user_renames.json` alone; move the keys by hand (the `@N`
+  numbers change: list the new object's symbols by section and offset).
+- Where to stop a join: evidence for one file is a label read by several of
+  the units (here the strings "select", "close", "open", "connect" at
+  0x806D31A8..). `TCPConn_LogError`, `TCPConnLeaf.c` and
+  `TCPConn_AllocTxBuffer.c` follow in .text but are called by the listener
+  units too and share nothing with the connection code, so they were left as
+  they are.
+- Not done in PcbConn.c: the blocks still each have their own view of the
+  connection object, and one block is C++ (`PcbConn::~PcbConn`). The whole
+  file is probably one C++ class; unifying it needs the mangled names of all
+  its functions in the rename table.
