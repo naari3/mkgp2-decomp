@@ -2,15 +2,15 @@
 #include "game/types/PathCursor.h"
 
 extern void *g_courseData;
-extern void *CourseData_ResolveByKey(void *courseData, void *key);
+extern int CourseData_ResolveByKey(void *courseData, Waypoint *points);
 
-PathCursor *PathCursor_InitFromPath(PathCursor *self, void *key)
+PathCursor *PathCursor_InitFromPath(PathCursor *self, Waypoint *points)
 {
-    self->path = 0;
-    self->segment = -1;
-    self->key = key;
-    if (key != 0) {
-        self->path = CourseData_ResolveByKey(g_courseData == 0 ? 0 : g_courseData, key);
+    self->count = 0;
+    self->cursor = -1;
+    self->points = points;
+    if (points != 0) {
+        self->count = CourseData_ResolveByKey(g_courseData == 0 ? 0 : g_courseData, points);
     }
     self->progress = 0;
     return self;
