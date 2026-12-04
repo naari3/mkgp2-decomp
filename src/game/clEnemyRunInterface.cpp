@@ -124,12 +124,12 @@ public:
 
 extern "C" {
 extern const float lbl_806DA530, lbl_806DA534, lbl_806DA538, lbl_806DA53C, lbl_806DA540, lbl_806DA544, lbl_806DA548;
-float lbl_806D1930 = lbl_806DA530;
+float g_enemySpeedDeltaLimit = lbl_806DA530;
 float g_enemyAvoidAngle = lbl_806DA534;
-float lbl_806D1938 = lbl_806DA538;
+float g_enemyAvoidSteer = lbl_806DA538;
 float g_enemySlipMaxSpeed = lbl_806DA53C;
-float lbl_806D1940 = lbl_806DA540;
-float lbl_806D1944 = lbl_806DA544;
+float g_enemyImpactLimit = lbl_806DA540;
+float g_enemyPushLimit = lbl_806DA544;
 float lbl_806D1948 = lbl_806DA548;
 }
 
@@ -346,7 +346,7 @@ extern "C" {
 extern AIPairRecord g_aiPairRecords[8];
 extern void *g_courseData;
 extern const float lbl_806DA4FC;
-extern float lbl_806D1930, g_enemySlipMaxSpeed;
+extern float g_enemySpeedDeltaLimit, g_enemySlipMaxSpeed;
 float PseudoRandom_Next();
 float LateralOffset_GetMagnitude(void *);
 int PseudoRandom_NextIndex();
@@ -592,7 +592,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     if (lbl_806DA4FC<=angle) angle=lbl_806DA4FC;
     float target=groundedTargetSpeed(angle,self->maximumSpeed,self->minimumSpeed);
     float delta=target-self->speed;
-    float limit=lbl_806D1930;
+    float limit=g_enemySpeedDeltaLimit;
     if (limit<=delta) delta=limit;
     else if (delta<=-limit) delta=-limit;
     delta /= 38.0f;
@@ -791,8 +791,8 @@ extern AIPairRecord g_aiPairRecords[8];
 extern const float lbl_806DA4E0,lbl_806DA4E8,lbl_806DA4EC,lbl_806DA4F0;
 extern const float lbl_806DA4E4;
 extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;
-extern float g_enemyAvoidAngle,lbl_806D1938,AI_CalcRivalAvoidance_bss_806D194C,AI_CalcRivalAvoidance_bss_806D1954;
-extern signed char AI_CalcRivalAvoidance_bss_806D1950,AI_CalcRivalAvoidance_bss_806D1958;
+extern float g_enemyAvoidAngle,g_enemyAvoidSteer,g_enemyAvoidAngleHi,g_enemyAvoidAngleLo;
+extern signed char g_enemyAvoidAngleHiInit,g_enemyAvoidAngleLoInit;
 PathEntry *PathManager_GetEntrySubStruct(void *, int);
 void *PathFollower_GetCursor(void *);
 int Waypoint_FindNearest(void *, int, float,float,float,float);
@@ -858,11 +858,11 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
     float distanceRange = 269808.0f;
     float gain = (distanceRange - (candidate.distance - minDistance)) / distanceRange;
     gain += 0.02f;
-    float amount = lbl_806D1938 * gain;
-    if(!AI_CalcRivalAvoidance_bss_806D1950) { AI_CalcRivalAvoidance_bss_806D194C=0.7f*g_enemyAvoidAngle; AI_CalcRivalAvoidance_bss_806D1950=1; }
-    if(!AI_CalcRivalAvoidance_bss_806D1958) { AI_CalcRivalAvoidance_bss_806D1954=-AI_CalcRivalAvoidance_bss_806D194C; AI_CalcRivalAvoidance_bss_806D1958=1; }
-    if(candidate.angle>AI_CalcRivalAvoidance_bss_806D194C) return -amount;
-    if(AI_CalcRivalAvoidance_bss_806D1954>candidate.angle) return amount;
+    float amount = g_enemyAvoidSteer * gain;
+    if(!g_enemyAvoidAngleHiInit) { g_enemyAvoidAngleHi=0.7f*g_enemyAvoidAngle; g_enemyAvoidAngleHiInit=1; }
+    if(!g_enemyAvoidAngleLoInit) { g_enemyAvoidAngleLo=-g_enemyAvoidAngleHi; g_enemyAvoidAngleLoInit=1; }
+    if(candidate.angle>g_enemyAvoidAngleHi) return -amount;
+    if(g_enemyAvoidAngleLo>candidate.angle) return amount;
     void *path=PathFollower_GetCursor(self->follower);
     /* fakematch: the ray origin is materialized after the path lookup.
      * natural: pass &candidate.position to both raycasts. */
@@ -1022,8 +1022,8 @@ static inline void set_vector(Vec &dest, float x, float y, float z) {
 
 extern "C" {
 void PSVECScale(const Vec *src, Vec *dst, float scale);
-extern float lbl_806D1940;
-extern float lbl_806D1944;
+extern float g_enemyImpactLimit;
+extern float g_enemyPushLimit;
 }
 
 static inline float vector_length(const PhysicsPlainVec &v) {
@@ -1105,7 +1105,7 @@ extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
     float dz;
 
     len = vector_length(self->impact);
-    limit = lbl_806D1940;
+    limit = g_enemyImpactLimit;
     if (limit < len) {
         scale = limit / len;
         self->impact.x *= scale;
@@ -1143,7 +1143,7 @@ extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
     }
 
     len = vector_length(self->push);
-    limit = lbl_806D1944;
+    limit = g_enemyPushLimit;
     if (limit < len) {
         scale = limit / len;
         self->push.x *= scale;

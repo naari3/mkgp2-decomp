@@ -5,8 +5,8 @@ struct HSD_Obj;
 #include "game/types/ObjEntry.h"
 #include "game/types/ItemModelSet.h"
 extern "C" {
-extern ObjEntry *lbl_804EBD50[3];
-extern ObjEntry *lbl_804EBD5C[3];
+extern ObjEntry *g_itemModelSetsService[3];
+extern ObjEntry *g_itemModelSetsDefault[3];
 void Object_DtorWithGXSync(clNormal3D *obj, int del);
 unsigned char ServiceEnable_Get(void);
 unsigned char ServiceValue_Get(void);
@@ -23,9 +23,9 @@ inline ItemModelSet::~ItemModelSet()
         Object_DtorWithGXSync(extra[i], 1);
         extra[i] = 0;
         if (ServiceEnable_Get() && !ServiceValue_Get()) {
-            e = lbl_804EBD50[i];
+            e = g_itemModelSetsService[i];
         } else {
-            e = lbl_804EBD5C[i];
+            e = g_itemModelSetsDefault[i];
         }
         for (o = objs[i]; e->id != -1; o++, e++) {
             if (*o != 0) {
