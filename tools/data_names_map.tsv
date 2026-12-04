@@ -6807,3 +6807,11 @@ lbl_806D17E0	g_goalFanfarePhaseTimeHi
 lbl_806D17E4	g_goalFanfarePhaseTimeLo
 lbl_806D17E8	g_goalCloseCallTimeHi
 lbl_806D17EC	g_goalCloseCallTimeLo
+lbl_806D18C8	g_enemyHitSmallAngle
+lbl_806D18CC	g_enemyHitMediumAngle
+lbl_806D18D0	g_enemyHitLargeAngle
+lbl_806D18D4	g_enemyHitFuttobiAngle
+lbl_806D18DC	g_enemyHitGaragaScale
+lbl_806D18E4	g_enemyWeaveLimit
+lbl_806D18E8	g_enemyWeaveStep
+g_enemyHitSpinAngle	g_enemyHitSlipAngle

@@ -42,8 +42,8 @@ extern const float lbl_806DA2D0, lbl_806DA2D4, lbl_806DA2DC;
 extern const float lbl_806DA30C;
 
 /* Tuning values, set up by the static initializer at the end of the file. */
-extern const float lbl_806D18C8, lbl_806D18CC, lbl_806D18D0, lbl_806D18D4, lbl_806D18D8;
-extern const float lbl_806D18DC, g_enemyHitSpinAngle, lbl_806D18E4, lbl_806D18E8, lbl_806D18EC;
+extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, lbl_806D18D8;
+extern const float g_enemyHitGaragaScale, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, lbl_806D18EC;
 extern const float lbl_806D18F0, g_enemyDriveType5Speed, g_enemyDriveType6Speed, g_enemyDriveType34Accel, lbl_806D1900;
 }
 
@@ -292,7 +292,7 @@ void clEnemyHitSmall::Update() {
     } else {
         f = (15.0f - (x - 15.0f)) / 15.0f;
     }
-    ang = lbl_806D18C8 * f;
+    ang = g_enemyHitSmallAngle * f;
     m.RotX(ang);
     m.Mul(this->rot);
     this->rot = m;
@@ -332,7 +332,7 @@ int clEnemyHitMedium::IsDone() { return 0; }
 
 void clEnemyHitMedium::Update() {
     Mtx44f m;
-    float ang = lbl_806D18CC * ((float)(60 - this->timer) / 60.0f);
+    float ang = g_enemyHitMediumAngle * ((float)(60 - this->timer) / 60.0f);
     m.RotX(ang);
     m.Mul(this->rot);
     this->rot = m;
@@ -372,7 +372,7 @@ int clEnemyHitLarge::IsDone() { return 0; }
 
 void clEnemyHitLarge::Update() {
     Mtx44f m;
-    float ang = lbl_806D18D0 * ((float)(90 - this->timer) / 90.0f);
+    float ang = g_enemyHitLargeAngle * ((float)(90 - this->timer) / 90.0f);
     m.RotX(ang);
     m.Mul(this->rot);
     this->rot = m;
@@ -414,7 +414,7 @@ void clEnemyHitFuttobi::Update() {
     Mtx44f m;
     float angle;
     float f;
-    angle = lbl_806D18D4;
+    angle = g_enemyHitFuttobiAngle;
     f = (1.0f / 60.0f) * (float)(60 - this->timer);
     m.RotX(angle * f);
     m.Mul(this->rot);
@@ -438,7 +438,7 @@ int clEnemyHitGaraga::IsBlocking() { return 1; }
 int clEnemyHitGaraga::IsDone() { return 0; }
 
 void clEnemyHitGaraga::Update() {
-    float k = lbl_806D18DC;
+    float k = g_enemyHitGaragaScale;
     int d = EnemyItemTable_GetDuration(EnemyItemTable_Get(), this->arg);
     int e = d - this->timer;
     float scale = 1.0f;
@@ -527,7 +527,7 @@ int clEnemyHitSlip::IsDone() { return 1; }
 
 void clEnemyHitSlip::Update() {
     Mtx44f m;
-    m.RotY((1.0f / 60.0f) * (g_enemyHitSpinAngle * (float)(60 - this->timer)));
+    m.RotY((1.0f / 60.0f) * (g_enemyHitSlipAngle * (float)(60 - this->timer)));
     m.Mul(this->rot);
     this->rot = m;
 }
@@ -757,7 +757,7 @@ static inline void ForceAction(SteerMgr *self, int state) {
             self->cur = self->actions[state];
             t = self->cur->Start(self->item);
             if (state == 8) {
-                bus->timer28 = g_enemyHitSpinAngle / 60.0f;
+                bus->timer28 = g_enemyHitSlipAngle / 60.0f;
             }
             self->item = 2;
             self->timer = t;
@@ -816,7 +816,7 @@ void SteerMgr_ApplyItemHit(SteerMgr *self, int item, char *other) {
     self->cur = self->actions[st];
     t = self->cur->Start(self->item);
     if (st == 8) {
-        bus->timer28 = g_enemyHitSpinAngle / 60.0f;
+        bus->timer28 = g_enemyHitSlipAngle / 60.0f;
     }
     self->timer = EnemyItemTable_GetDuration(tbl, self->item);
     if (self->item != 0x6b && self->item != 0x102) {
@@ -1019,8 +1019,8 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
     float step;
     acceleration = g_enemyDriveType34Accel;
     speed = lbl_806DA2D0;
-    limit = lbl_806D18E4;
-    step = lbl_806D18E8;
+    limit = g_enemyWeaveLimit;
+    step = g_enemyWeaveStep;
     switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), waypoint)) {
     case 3: {
         float current = self->speedScale;
@@ -1100,15 +1100,15 @@ extern const float lbl_806DA37C;
 extern const float lbl_806DA380;
 extern const float lbl_806DA384;
 
-extern const float lbl_806D18C8 = *(const float *)&lbl_806DA364;
-extern const float lbl_806D18CC = *(const float *)&lbl_806DA358;
-extern const float lbl_806D18D0 = *(const float *)&lbl_806DA368;
-extern const float lbl_806D18D4 = *(const float *)&lbl_806DA358;
+extern const float g_enemyHitSmallAngle = *(const float *)&lbl_806DA364;
+extern const float g_enemyHitMediumAngle = *(const float *)&lbl_806DA358;
+extern const float g_enemyHitLargeAngle = *(const float *)&lbl_806DA368;
+extern const float g_enemyHitFuttobiAngle = *(const float *)&lbl_806DA358;
 extern const float lbl_806D18D8 = *(const float *)&lbl_806DA358;
-extern const float lbl_806D18DC = *(const float *)&lbl_806DA36C;
-extern const float g_enemyHitSpinAngle = *(const float *)&lbl_806DA368;
-extern const float lbl_806D18E4 = *(const float *)&lbl_806DA370;
-extern const float lbl_806D18E8 = *(const float *)&lbl_806DA374;
+extern const float g_enemyHitGaragaScale = *(const float *)&lbl_806DA36C;
+extern const float g_enemyHitSlipAngle = *(const float *)&lbl_806DA368;
+extern const float g_enemyWeaveLimit = *(const float *)&lbl_806DA370;
+extern const float g_enemyWeaveStep = *(const float *)&lbl_806DA374;
 extern const float lbl_806D18EC = *(const float *)&lbl_806DA378;
 extern const float lbl_806D18F0 = *(const float *)&lbl_806DA374;
 extern const float g_enemyDriveType5Speed = *(const float *)&lbl_806DA37C;
