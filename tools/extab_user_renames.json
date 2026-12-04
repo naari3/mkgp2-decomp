@@ -1305,7 +1305,7 @@
     "@484": "@etb_8000B354",
     "@485": "@eti_80023A14"
   },
-  "src/game/BombItem_DropAndSpawnExplosionTick.c": {
+  "src/game/BombItem.c": {
     "extab_BombItem_DropAndSpawnExplosionTick": "@etb_8000B75C",
     "extabindex_BombItem_DropAndSpawnExplosionTick": "@eti_80024020"
   },

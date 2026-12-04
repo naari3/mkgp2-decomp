@@ -760,7 +760,6 @@ config.libs = [
             Object(Matching, "game/ItemObject_GreenShell.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemObject_Enraku.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemObject_KuppaShell.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/BombItem.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/HandOverItem.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/Item_KinokoNoKona.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_SealMissile.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),  #g2
@@ -887,7 +886,7 @@ config.libs = [
             Object(Matching, "game/Rand.c"),
             Object(Matching, "game/ItemObjectManager.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/JumpDistanceMode_CopyKartMovement.c", mw_version="GC/1.3.2"),
-            Object(Matching, "game/BombItem_DropAndSpawnExplosionTick.c", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/BombItem.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/RivalRun.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/EggItem.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/GabyouItemHeld.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
