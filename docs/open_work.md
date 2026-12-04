@@ -1907,6 +1907,11 @@ piece of the port's C++ ABI bridge) and from typed members.
   in the header instead. clMnSystem01Battle + Single: Single needs
   Battle's -inline deferred,noauto; with its functions in reverse order the
   text lines up but its .data (vtables, RTTI) comes out in another order.
+  They are two units: Battle's .data is RTTI, vtable, then its three
+  switch tables (deferred: vtables before any function body), Single's is
+  its three switch tables, then RTTI and vtable (vtable at the end of the
+  TU). One TU gives both vtables before all six tables (deferred) or after
+  them (not deferred), never the target's interleaving.
   clCSSceneEnding_Update + resultscene: Ending_Update builds byte-identical
   with resultscene's flags (GC/2.6), but FlowScene.h (Ending's headers) and
   resultscene_shared.h declare the TexMgr_* functions with different
