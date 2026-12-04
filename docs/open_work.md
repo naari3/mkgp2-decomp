@@ -453,8 +453,9 @@ Left separate, with why:
   plain helpers.
 - SpriteBox: KartAlertPanel defines ctor/dtor/methods inline; NetJoin and
   AccoladeTA call them out of line (an inline definition would inline them).
-- Stopwatch: Sci2Card_BuildRetryReceiptLine declares the empty dtor out of
-  line so that unit emits no weak copy with its own extab entry.
+- Stopwatch: unified by lane 2 (12-04) in types/Stopwatch.h; Sci2Card_
+  BuildRetryReceiptLine keeps its out-of-line dtor declaration through
+  STOPWATCH_DTOR_EXTERN.
 - Vec (VfxSlotMgr: int-copy operator=, no dtor; KartMovement: dtor, float
   ctor) and Vec3c (EnemyFace units: out-of-line ctor, macro-switched inline
   dtor; EnmyFaceEffect: inline ctors, RotationMatrix): each form is needed by
