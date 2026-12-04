@@ -612,8 +612,6 @@ config.libs = [
             Object(Matching, "game/Object_ReleaseAnimResource.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Scene_Draw.cpp"),
             Object(Matching, "game/SceneRoleRender.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
-            Object(Matching, "game/MObj1.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/MObj.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CSParts_PlayTrack.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CardSetupFlowDraw.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-use_lmw_stmw on", "-i src/game"]),
             Object(Matching, "game/CardPrintFlowRender.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-i src/game"]),
@@ -643,7 +641,7 @@ config.libs = [
             Object(Matching, "game/ItemAliasSprite.c", extab_padding=b""),
             Object(Matching, "game/FaceIcon_Reset.c"),
             Object(Matching, "game/clCSPartsYNWindow.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
-            Object(Matching, "game/ItemObject_NullTick.c"),
+            Object(Matching, "game/ItemAlias.c"),
             Object(Matching, "game/ISESlot.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline noauto"]),
             Object(Matching, "game/DebugTextOutput.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemUse_Gateway.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -652,7 +650,7 @@ config.libs = [
             Object(Matching, "game/FileLoader_LoadBin.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/PathManager.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/EffectSpeed_TickAndGet.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clModelM_Construct.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/model.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/AudioChannel_DtorWithSeStop.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Object_DtorWithGXSync.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Object_AnimBinding.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
@@ -668,7 +666,6 @@ config.libs = [
             Object(Matching, "game/KartItem_RenderCb_DefaultCycle_Post.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemStateGuard_PruneIfDeadAndReport.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/BackupBuffer_InitAsTexture.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/model_jobj_ClassInit.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/EffectState.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/SpriteSlot.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/VfxSlot.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -747,7 +744,6 @@ config.libs = [
             Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemClassTable.c"),
             Object(Matching, "game/ItemModelTables.c"),
-            Object(Matching, "game/ItemAliasTable_LookupSlotIndex.c"),  #g2
             Object(Matching, "game/ItemObject_Tick_AwaitInitThenFree.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/AnimState.c", extab_padding=b""),  #g2
             Object(Matching, "game/HandOverItem_Tick.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
@@ -758,7 +754,6 @@ config.libs = [
             Object(Matching, "game/Terrain_FlagsToTypeId.c"),  #g2
             Object(Matching, "game/Item_FireBall.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Terrain_FlagsToDebugString.c", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),  #g2
-            Object(Matching, "game/ItemTable_PopulateAliasedSlots.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/KartImpactRingItem_Update.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ItemObject_ChainShellPair.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/HitMessageOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),  #g2
@@ -834,8 +829,7 @@ config.libs = [
             Object(Matching, "game/SceneRender.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/Camera_Create.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/ClRomTable_PurgeAll.c", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "game/clRomAccessors.c"),
-            Object(Matching, "game/clRomDtor.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/clRomAccessors.c", extab_padding=b""),
             Object(Matching, "game/CollisionFile_FixupPointers.c"),
             Object(Matching, "game/Terrain.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/StrPcb_988.c"),
@@ -884,7 +878,6 @@ config.libs = [
             Object(Matching, "game/clItemBox.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/clItemBoxManager.cpp", extab_padding=b"", mw_version="GC/2.0", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/MJObj_ColorFloat.c", extab_padding=b""),
-            Object(Matching, "game/MJObj.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/DisplayBuffer_GetByIndex.c"),
             Object(Matching, "game/DrawEffectSpriteFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/nokonoko/NokoNoko.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -1043,8 +1036,6 @@ config.libs = [
             # entries, just .text). All 11 fns initially asm_fn; promote to
             # matched 1 fn at a time via sub-agent dispatch.
             Object(Matching, "game/ResourceTable_GetFlagsByte.c"),
-            Object(Matching, "game/Archive_GetCurrent.c"),
-            Object(Matching, "game/ItemAlias.c"),
         ],
     },
     {

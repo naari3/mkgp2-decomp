@@ -1476,6 +1476,30 @@ place where the source is probably shaped for the wrong compiler:
   CollisionFile_Load.cpp are gone too: same object under GC/2.6.
 The resource / util / sound lib blocks and HSD were not scanned.
 
+Follow-up (2026-12-04, lane 1): JointTracks, clCTaskManager, clCGameKP and
+STLContainer gave the same object under GC/2.6 and lost their override. The
+other 13 were tried under GC/2.6 (diff lines in the unit): clCamera 12,
+mapobject 16, AllCupsCleared3rd 17, JumpDistanceMode_CopyKartMovement 18,
+DListUtil 27, MathLib 28, Cull_SphereInFrustum 48, clItemBoxManager 72, clWater
+145, GameMode_TitleSelect 154, CarBodyDamage 222, NamCamFlow 306, clTimeupDisp
+333. The ones read closely look like real compiler differences, not source
+shaped for the wrong compiler, so they keep their version:
+- clCamera CObj_LinePath_Step, mapobject clModelGroup ctor, clItemBoxManager
+  DoublyLinkedList_EraseRange: the target reloads through the pointer after
+  each store or call (`matrix[3]`, `entry->defs`, `*last`); GC/2.6 keeps the
+  value in a register. Loop rewrites (`for (; defs[i].type != -1;)`) do not
+  change it.
+- DListUtil Curve_QuadBezier: GC/2.6 hoists all loads to the top; target is in
+  statement order. Reordering the temporaries changes nothing.
+- MathLib Matrix4_Multiply: GC/2.6 unrolls the inner loop by 2 with a 30-reg
+  prologue; target unrolls by 4 (GC/2.0).
+- JumpDistanceMode_CopyKartMovement: the plain `dst->f = src->f;` form is
+  close under GC/2.6 but the r0/r5 phase flips at 0x40 and two pairs swap
+  (466 lines); the 1.3.2 version with the a/b temporaries stays.
+- PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
+The large diffs in the others are whole dtors/templates moving (inline and
+emission order), not tried further.
+
 Fifth batch (2026-12-04, after the GC/2.6 default): Rand.c (+
 RandSeedDebug_SetEnable, ReplayRandCursor), InputMgr.c (InputMgr_GetPlayer +
 InputObj_TickAndDispatch.cpp + InputMgr.c), FileLoader_LoadBin.c (+
@@ -1486,6 +1510,24 @@ CObjProject.c under a macro to get one function of it), CObjUnproject.c,
 CObjViewport.c and Scene3D.c each had a private view of the same object; one
 file on Scene3DView now, 0x80030010..0x800304E0. The batch script also checks
 that every function sits at its target offset in the object.
+
+Sixth batch (2026-12-04):
+- clRomAccessors.c takes Archive_GetCurrent.c and clRomDtor.c (the C part,
+  then `#pragma cplusplus on` for the accessor that needs the class and the
+  destructor).
+- model.c (the name its assert gives), 0x8003A22C..0x8003A760:
+  clModelM_Construct.c, MObj1.cpp, MObj.cpp, model_jobj_ClassInit.c and
+  MJObj.c, one set of types now. Learned on the way: the word an MObj1 keeps
+  at 0x20 is a pointer to the owning MJObj's rgba (the code loads it), not
+  four colour bytes. MJObj_ColorFloat.c (MJObj_SetColorRGBA_Float, the
+  function in front) is NOT part of it: it calls MJObj_SetColorRGBA through a
+  prototype with four `unsigned char` parameters (self is loaded first, then
+  the four `clrlwi`), while model.c defines the function with `int`
+  parameters and clamps them. Two prototypes, so two files; casts at the call
+  or a byte-parameter inline both narrow before loading self.
+- "Missing configuration for game/X" from configure.py and "no compile
+  command" from the trial compile after units were renamed or removed: run
+  `ninja build/GNLJ82/config.json` once (dtk split again), then configure.
 
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`

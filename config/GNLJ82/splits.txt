@@ -184,15 +184,9 @@ game/Object_ReleaseAnimResource.c:
 	.text       start:0x80034A10 end:0x80034A3C
 
 game/clRomAccessors.c:
-	.text       start:0x80034A3C end:0x80034A8C
-
-game/Archive_GetCurrent.c:
-	.text       start:0x80034A8C end:0x80034A94
-
-game/clRomDtor.c:
 	extab       start:0x80005BC0 end:0x80005BC8
 	extabindex  start:0x8001F814 end:0x8001F820
-	.text       start:0x80034A94 end:0x80034B50
+	.text       start:0x80034A3C end:0x80034B50
 
 game/FileLoader_LoadBin.c:
 	extab       start:0x80005BC8 end:0x80005BD8
@@ -347,30 +341,10 @@ game/MJObj_ColorFloat.c:
 	.text       start:0x8003A154 end:0x8003A22C
 	.sdata2     start:0x806D2490 end:0x806D24A0
 
-game/clModelM_Construct.c:
-	extab       start:0x80005ED8 end:0x80005EE0
-	extabindex  start:0x8001FB68 end:0x8001FB74
-	.text       start:0x8003A22C end:0x8003A30C
-
-game/MObj1.cpp:
-	extab       start:0x80005EE0 end:0x80005EF0
-	extabindex  start:0x8001FB74 end:0x8001FB8C
-	.text       start:0x8003A30C end:0x8003A49C
-
-game/MObj.cpp:
-	extab       start:0x80005EF0 end:0x80005F00
-	extabindex  start:0x8001FB8C end:0x8001FBA4
-	.text       start:0x8003A49C end:0x8003A54C
-
-game/model_jobj_ClassInit.c:
-	extab       start:0x80005F00 end:0x80005F08
-	extabindex  start:0x8001FBA4 end:0x8001FBB0
-	.text       start:0x8003A54C end:0x8003A5A8
-
-game/MJObj.c:
-	extab       start:0x80005F08 end:0x80005F18
-	extabindex  start:0x8001FBB0 end:0x8001FBC8
-	.text       start:0x8003A5A8 end:0x8003A71C
+game/model.c:
+	extab       start:0x80005ED8 end:0x80005F18
+	extabindex  start:0x8001FB68 end:0x8001FBC8
+	.text       start:0x8003A22C end:0x8003A71C
 	.sdata2     start:0x806D24A0 end:0x806D24A8
 
 game/autodata/sdata2_806D24A8.c:
@@ -1902,19 +1876,10 @@ game/SpriteSlot.c:
 	extabindex  start:0x80023888 end:0x80023978
 	.text       start:0x800D6568 end:0x800D748C
 
-game/ItemObject_NullTick.c:
-	.text       start:0x800D748C end:0x800D7490
-
 game/ItemAlias.c:
-	.text       start:0x800D7490 end:0x800D75F8
-
-game/ItemAliasTable_LookupSlotIndex.c:
-	.text       start:0x800D75F8 end:0x800D76E8
-
-game/ItemTable_PopulateAliasedSlots.c:
 	extab       start:0x8000B2BC end:0x8000B2C4
 	extabindex  start:0x80023978 end:0x80023984
-	.text       start:0x800D76E8 end:0x800D78FC
+	.text       start:0x800D748C end:0x800D78FC
 
 game/ItemObjectManager.c:
 	extab       start:0x8000B2C4 end:0x8000B35C
