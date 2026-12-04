@@ -1,17 +1,14 @@
 #ifndef GAME_CLMAPEFFECT_H
 #define GAME_CLMAPEFFECT_H
 
-/* Base of the course map effects. Its two empty methods are the key
- * functions, so the vtable, the RTTI and the inline destructor
- * (0x800488F4) are emitted where this header is included. */
-class clMapEffect {
-public:
-    virtual ~clMapEffect();
-    virtual void Update();
-    virtual void Draw();
-};
+/* The out-of-line clMapEffect methods (types/clMapEffect.h). Its two empty
+ * methods are the key functions, so the vtable and the RTTI are emitted
+ * where this header is included; the destructor (0x800488F4) is a strong
+ * function here, inline everywhere else. */
+#define CLMAPEFFECT_OWNER
+#include "game/types/clMapEffect.h"
 
-void clMapEffect::Draw() {}
+void clMapEffect::Draw(int) {}
 
 void clMapEffect::Update() {}
 
