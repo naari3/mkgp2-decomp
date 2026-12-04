@@ -1,9 +1,5 @@
-/* Cosine of an angle in degrees via the 16-bit sine LUT (quarter-turn
- * phase shift). */
-extern const float lbl_806D2C54;
-extern const float lbl_806D2C58;
-extern const float lbl_806D2C5C;
-extern const float lbl_806D2C50;
+/* Sine and cosine by table: 0x8000 steps of half a period, angles in degrees
+ * (the *_Wrap pair) or radians. */
 extern unsigned short g_sineLutIndexMask;
 const float LUT_Sine_rodata_802EE580[32769] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
@@ -4105,11 +4101,23 @@ const float LUT_Sine_rodata_802EE580[32769] = {
     -1.0f
 };
 
+
+/* Table steps per degree and per radian. */
+#define INDEX_PER_DEGREE (65536.0f / 360.0f)
+#define INDEX_PER_RADIAN ((float)(65536.0 / 6.283185307179586))
+
+/* Angle to 16-bit table index, rounded to nearest. The rounding term has to
+ * stand inside the one expression: as a local of its own the code is the
+ * same but its constants come in front of `scale` in the literal pool. */
+static inline int AngleToIndex(float angle, float scale)
+{
+    return (int)(scale * angle + ((angle > 0.0f) ? 0.5f / 65536.0f : -0.5f / 65536.0f));
+}
+
+/* Cosine of an angle in degrees: the sine table read a quarter turn on. */
 float Cosf_LUT_Wrap(float angle)
 {
-    float scale = lbl_806D2C50;
-    float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;
-    unsigned int idx = (int)(scale * angle + bias);
+    unsigned int idx = AngleToIndex(angle, INDEX_PER_DEGREE);
     unsigned int mask = g_sineLutIndexMask;
     idx &= mask;
     idx = (unsigned short)(idx - 0x4000);
@@ -4120,14 +4128,11 @@ float Cosf_LUT_Wrap(float angle)
     return LUT_Sine_rodata_802EE580[(unsigned short)idx];
 }
 
-/* Sinf_LUT_Wrap (0x8006584C, size 0x68): sine of an angle in degrees via
- * the 16-bit LUT at LUT_Sine_rodata_802EE580. Same as LUT_Sine with the degree scale
- * lbl_806D2C50 (65536 / 360). */
-
-float Sinf_LUT_Wrap(float angle) {
-    float scale = lbl_806D2C50;
-    float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;
-    unsigned int idx = (int)(scale * angle + bias);
+/* Sine of an angle in degrees. The table holds half a period; the upper
+ * half of the index range is mirrored. */
+float Sinf_LUT_Wrap(float angle)
+{
+    unsigned int idx = AngleToIndex(angle, INDEX_PER_DEGREE);
     idx &= g_sineLutIndexMask;
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
@@ -4135,15 +4140,10 @@ float Sinf_LUT_Wrap(float angle) {
     return LUT_Sine_rodata_802EE580[(unsigned short)idx];
 }
 
-/* Cosine of an angle in radians via the 16-bit sine LUT (quarter-turn
- * phase shift). */
-extern const float lbl_806D2C60;
-
+/* Cosine of an angle in radians. */
 float LUT_Cosine(float angle)
 {
-    float scale = lbl_806D2C60;
-    float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;
-    unsigned int idx = (int)(scale * angle + bias);
+    unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
     unsigned int mask = g_sineLutIndexMask;
     idx &= mask;
     idx = (unsigned short)(idx - 0x4000);
@@ -4154,38 +4154,14 @@ float LUT_Cosine(float angle)
     return LUT_Sine_rodata_802EE580[(unsigned short)idx];
 }
 
-/* --- owned .rodata 0x802EE580..0x8030E584 (tools/own_data.py) --- */
-/* cos(i * PI / 0x8000) for i = 0..0x8000 (half period; the lookups mirror the index). */
-/* LUT_Sine (0x80065928, size 0x68).
- *
- * 16-bit sine LUT lookup. Radians → 65536-step binary angle via scale
- * lbl_806D2C60 (= 10430.378 = 65536 / (2*PI)), plus ±half-LSB rounding bias
- * (lbl_806D2C54 / lbl_806D2C58 = ±1/131072) per sign of angle, fctiwz to
- * int, masked to low 16 bits (g_sineLutIndexMask = 0xFFFF), mirror at 0x7FFF for
- * the upper half of the period, then table lookup in LUT_Sine_rodata_802EE580[].
- *
- * Has extab/extabindex entry (large-frame flag from the stack-allocated
- * fctiwz scratch slot), so wrap with #pragma exceptions on to let CW
- * auto-emit the singleton extab + extabindex entries.
- *
- * Critical idioms for byte-identical match (sibling LUT_Cosine in
- * LUT_Cosine.c hit a register-allocator hard-block and retreated to
- * asm_fn): (1) `float scale = lbl_806D2C60;` local forces CW to eagerly
- * hoist the scale load before the conditional branch (else CW schedules it
- * after L_continue, adding a fadds + 4-byte size overflow); (2) compound
- * `idx &= g_sineLutIndexMask;` triggers in-place AND on the lwz destination
- * register (else CW splits AND src/dst, adding an extra register and
- * different reg allocation).
- */
-
-float LUT_Sine(float angle) {
-    float scale = lbl_806D2C60;
-    float bias = (angle > lbl_806D2C5C) ? lbl_806D2C54 : lbl_806D2C58;
-    unsigned int idx = (int)(scale * angle + bias);
+/* Sine of an angle in radians. `idx &= g_sineLutIndexMask` as a compound
+ * assignment keeps the AND in the register the mask was loaded to. */
+float LUT_Sine(float angle)
+{
+    unsigned int idx = AngleToIndex(angle, INDEX_PER_RADIAN);
     idx &= g_sineLutIndexMask;
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
     return LUT_Sine_rodata_802EE580[(unsigned short)idx];
 }
-

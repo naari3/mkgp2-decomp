@@ -649,7 +649,7 @@ game/CalcSoundDirection.c:
 	.sdata2     start:0x806D2C18 end:0x806D2C40
 
 game/autodata/sdata2_806D2C40.c:
-	.sdata2     start:0x806D2C40 end:0x806D2C68
+	.sdata2     start:0x806D2C40 end:0x806D2C50
 
 game/CourseBgm.c:
 	extab       start:0x80007F2C end:0x80007F3C
@@ -677,6 +677,7 @@ game/LUT_Trig.c:
 	extabindex  start:0x80020F54 end:0x80020F84
 	.text       start:0x800657D8 end:0x80065990
 	.rodata     start:0x802EE580 end:0x8030E584
+	.sdata2     start:0x806D2C50 end:0x806D2C68
 
 game/autodata/rodata_8030E588.c:
 	.rodata     start:0x8030E588 end:0x80310DB8
@@ -926,22 +927,19 @@ game/TransitionEffect.cpp:
 game/autodata/sdata_806CEFB8.c:
 	.sdata      start:0x806CEFB8 end:0x806CEFD0
 
-game/autodata/rodata_80311DB0.c:
-	.rodata     start:0x80311DB0 end:0x80311E38
-
 game/JyugemuFlag.cpp:
 	extab       start:0x800089FC end:0x80008A2C
 	extabindex  start:0x800216F8 end:0x80021728
 	.text       start:0x800806D4 end:0x80080B20
+	.rodata     start:0x80311DB0 end:0x80311DE9
 	.sdata2     start:0x806D3060 end:0x806D3078
-
-game/autodata/sdata2_806D3078.c:
-	.sdata2     start:0x806D3078 end:0x806D30A8
 
 game/JyugemuReverseFlag.cpp:
 	extab       start:0x80008A2C end:0x80008A64
 	extabindex  start:0x80021728 end:0x80021764
 	.text       start:0x80080B20 end:0x80081184
+	.rodata     start:0x80311DF0 end:0x80311E38
+	.sdata2     start:0x806D3078 end:0x806D30A8
 
 game/CreditMgr.c:
 	extab       start:0x80008A64 end:0x80008D0C

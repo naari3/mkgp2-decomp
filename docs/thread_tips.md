@@ -1810,3 +1810,41 @@ TPLDescriptor; used by the clEnemyFace headers) are the same types and
 could be replaced by them. Sign of the join: three neighbouring units whose
 strings sit in one autodata block.
 
+## Pool order: what a failed own_pool run means (2026-12-04, fable thread)
+
+`tools/own_pool.py` fails with "pool bytes differ (order of literals)" when
+the literals compile to the same code but reach .sdata2 in another order.
+`OWN_POOL_KEEP=1` leaves the rewritten source to look at. Findings:
+- Float literals are pooled in the order code generation meets them, not
+  in source order, and a `?:` is generated before the expression around it
+  only when it is a statement of its own. LUT_Trig.c: `bias = (angle > 0)
+  ? B : -B; (int)(scale * angle + bias)` pools B, -B, 0, scale; the
+  one-expression form `(int)(scale * angle + ((angle > 0.0f) ? B : -B))`
+  pools scale, B, -B, 0 (the target) with the same code. A product computed
+  in a statement of its own also pools first, but then the multiply-add is
+  not contracted.
+- `static const float` and `const float` are folded to literals where they
+  are read (a non-static one is emitted in addition).
+- Under -inline deferred the pool follows generation (reverse source) order
+  like the text does; -sym on changes nothing in that.
+- ISESlot.c, not solved: the target pool is 0, 8, -1, 1, 10. 0/8/-1 are
+  ISESlot_FrameUpdate's and 1/10 ItemSpawner_TimedRemapAndSpawn's, which
+  also reads FrameUpdate's 0; so FrameUpdate was generated first, but
+  TimedRemapAndSpawn is first in the text and in extab. Reversed source
+  with `-inline deferred,noauto -use_lmw_stmw on` matches all 13 functions
+  (and is the natural class order: constructor, destructor, Init, ...), but
+  pools 1, 10, 0, 8, -1. ISESlot functions in an included file under -sym
+  on would give text and pool, not extab.
+- Same sign (0.0f first although its user is generated later) in
+  KartEffectFadeTransit.c, CourseEnvironment.cpp, QuadFrame.cpp; not looked
+  into yet. tools/extab_renumber.py renews a unit's `@N -> @etb_/@eti_`
+  keys after its functions were reordered.
+- JyugemuFlag.cpp / JyugemuReverseFlag.cpp are two files (each has its own
+  "!(jobj->flags & JOBJ_USE_QUATERNION)"; a string twice in a candidate
+  range is a file boundary under -str reuse). Both own their strings and
+  pools now. In the reverse flag a literal as the second operand of `+`
+  comes out as `fadds f0, const, x`; the target's `fadds f0, x, const`
+  needs the constant in a local (`float step = 0.012f; phase + step`).
+  A local `Vec3 scale = { 0.75f, 0.75f, 0.75f };` declared at the point of
+  use replaces the union copy from a named .rodata object.
+

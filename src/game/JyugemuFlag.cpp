@@ -5,8 +5,6 @@
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-extern const char lbl_80311DB0[];
-extern const char lbl_80311DD8[];
 extern float Jyugemu_Flag_Ctor_data_806CEFB8;
 extern float Jyugemu_Flag_Ctor_data_806CEFBC;
 void __assert(const char *, int, const char *);
@@ -54,7 +52,7 @@ static inline void SetZ(HSD_JObj *j, float v) {
 }
 static inline void RotateY(HSD_JObj *j, float v) {
     if (!j) __assert("jobj.h", 0x2b8, "jobj");
-    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, lbl_80311DB0);
+    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     Transform(j)->rotation[1] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
@@ -66,7 +64,7 @@ JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     if (scene_ == 0) {
         return;
     }
-    this->model = new clNormal3D(lbl_80311DD8, 0);
+    this->model = new clNormal3D("jyugemu_flag.dat", 0);
     n = this->model;
     if (n == 0) {
         return;

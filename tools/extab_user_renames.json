@@ -316,7 +316,14 @@
     "extabindex_TexMgr_Apply": "@eti_800290B4"
   },
   "src/game/LUT_Trig.c": {
-    "@12": "@etb_800080A0"
+    "@20": "@etb_80008090",
+    "@21": "@eti_80020F54",
+    "@33": "@etb_80008098",
+    "@34": "@eti_80020F60",
+    "@48": "@etb_800080A0",
+    "@49": "@eti_80020F6C",
+    "@61": "@etb_800080A8",
+    "@62": "@eti_80020F78"
   },
   "src/game/ItemSelect.c": {
     "__ct__15ItemSelectChildFi": "__ct__21ItemSelectChildSpriteFi",
@@ -359,7 +366,15 @@
     "Render__11JyugemuFlagFv": "Jyugemu_Flag_Render",
     "SetKartDriver__11JyugemuFlagFPv": "Jyugemu_Flag_SetKartDriver",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@87": "@etb_800089FC",
+    "@88": "@eti_800216F8",
+    "@150": "@etb_80008A04",
+    "@151": "@eti_80021704",
+    "@154": "@etb_80008A0C",
+    "@155": "@eti_80021710",
+    "@162": "@etb_80008A14",
+    "@163": "@eti_8002171C"
   },
   "src/game/JyugemuReverseFlag.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -370,7 +385,17 @@
     "Render__18JyugemuReverseFlagFv": "Jyugemu_ReverseFlag_Render",
     "SetState__18JyugemuReverseFlagFUc": "Jyugemu_ReverseFlag_SetState",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@127": "@etb_80008A2C",
+    "@128": "@eti_80021728",
+    "@134": "@etb_80008A34",
+    "@135": "@eti_80021734",
+    "@219": "@etb_80008A3C",
+    "@220": "@eti_80021740",
+    "@223": "@etb_80008A44",
+    "@224": "@eti_8002174C",
+    "@244": "@etb_80008A4C",
+    "@245": "@eti_80021758"
   },
   "src/game/ShadowBillboard.c": {
     "extab_Mtx34_Orthonormalize": "@etb_80007E8C",

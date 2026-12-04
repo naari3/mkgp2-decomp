@@ -744,7 +744,7 @@ config.libs = [
             Object(Matching, "game/FinalLapCoinJump_SetEnable.c"),
             Object(Matching, "game/ShadowBillboard.c", extab_padding=b"", extra_cflags=["-sym on"]),
             Object(Matching, "game/JyugemuFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
-            Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
+            Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/CreditMgr.c", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/CardTaskPrintJob_IsSuccess.c"),
             Object(Matching, "game/CardPrinterChecker_StartCleaning.c"),
