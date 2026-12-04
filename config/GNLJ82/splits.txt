@@ -3961,46 +3961,18 @@ game/PathVariant_Select.c:
 	extabindex  start:0x800283DC end:0x800283E8
 	.text       start:0x801DCB18 end:0x801DCC6C
 
-game/clEnemyParam.c:
-	extab       start:0x80015950 end:0x800159A0
-	extabindex  start:0x800283E8 end:0x80028460
-	.text       start:0x801DCC6C end:0x801DE15C
+game/clEnemyParam.cpp:
+	extab       start:0x80015950 end:0x800159E8
+	extabindex  start:0x800283E8 end:0x8002849C
+	.text       start:0x801DCC6C end:0x801DE7B0
 	.rodata     start:0x8039FD90 end:0x803BD08C
-
-game/autodata/rodata_803BD08C.c:
-	.rodata     start:0x803BD08C end:0x803BD0EC
-
-game/clEnemyParam4Player_Release.c:
-	extab       start:0x800159A0 end:0x800159A8
-	extabindex  start:0x80028460 end:0x8002846C
-	.text       start:0x801DE15C end:0x801DE1B0
-
-game/clEnemyParam4Player_Get.cpp:
-	extab       start:0x800159A8 end:0x800159C0
-	extabindex  start:0x8002846C end:0x80028478
-	.text       start:0x801DE1B0 end:0x801DE208
-
-game/clEnemyParam_FillItemListIds.c:
-	extab       start:0x800159C0 end:0x800159C8
-	extabindex  start:0x80028478 end:0x80028484
-	.text       start:0x801DE208 end:0x801DE41C
-
-game/AI_GetItemList.c:
-	.text       start:0x801DE41C end:0x801DE6E8
 	.data       start:0x8049D030 end:0x804E21B0
 
 game/autodata/data_804E21B0.c:
 	.data       start:0x804E21B0 end:0x804E4828
 
-game/clEnemyParam_Release.c:
-	extab       start:0x800159C8 end:0x800159D0
-	extabindex  start:0x80028484 end:0x80028490
-	.text       start:0x801DE6E8 end:0x801DE73C
-
-game/GetEnemyParam.c:
-	extab       start:0x800159D0 end:0x800159E8
-	extabindex  start:0x80028490 end:0x8002849C
-	.text       start:0x801DE73C end:0x801DE7B0
+game/autodata/rodata_803BD08C.c:
+	.rodata     start:0x803BD08C end:0x803BD0EC
 
 game/EnemyParam_Constants.c:
 	.text       start:0x801DE7B0 end:0x801DE7DC

@@ -9657,11 +9657,11 @@
     "@1174": "jumptable_8041EB54",
     "@1295": "jumptable_8041EB88"
   },
-  "src/game/GetEnemyParam.c": {
+  "src/game/clEnemyParam.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@10": "@etb_800159D0",
-    "@11": "@eti_80028490"
+    "@966": "@etb_800159D0",
+    "@967": "@eti_80028490"
   },
   "src/game/CardSession.cpp": {
     "@24": "@etb_80019C98",
