@@ -685,7 +685,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
 
-extern HandheldPose ItemObject_Tick_Dispatch24To29_data_80420E18[];
+extern HandheldPose g_handheldPosesKind24[];
 extern void SpriteSlot_TickAnim(void *slot);
 extern void Effect_SparkSprayCompound_Init(unsigned char *self);
 extern void Effect_BindRes25_Init(unsigned char *self);
@@ -844,16 +844,16 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         if (1.0f < self->sprite.alpha) {
             self->sprite.alpha = 1.0f;
         }
-        Vec3_Copy(&ofs, &ItemObject_Tick_Dispatch24To29_data_80420E18[self->variant].ofs);
-        rot.x = 0.017453289f * ItemObject_Tick_Dispatch24To29_data_80420E18[self->variant].rot.x;
-        rot.y = 0.017453289f * ItemObject_Tick_Dispatch24To29_data_80420E18[self->variant].rot.y;
-        rot.z = 0.017453289f * ItemObject_Tick_Dispatch24To29_data_80420E18[self->variant].rot.z;
+        Vec3_Copy(&ofs, &g_handheldPosesKind24[self->variant].ofs);
+        rot.x = 0.017453289f * g_handheldPosesKind24[self->variant].rot.x;
+        rot.y = 0.017453289f * g_handheldPosesKind24[self->variant].rot.y;
+        rot.z = 0.017453289f * g_handheldPosesKind24[self->variant].rot.z;
         if (self->kind == 0x24 || self->kind == 0x25 || self->kind == 0x26) {
             sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
             rot.y = BuildOrientationFromYaw(rot.y + sub->u14.angle);
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
         }
-        Item_RenderHandheldByCharacter(self, ofs, rot, 0, ItemObject_Tick_Dispatch24To29_data_80420E18[self->variant].scale);
+        Item_RenderHandheldByCharacter(self, ofs, rot, 0, g_handheldPosesKind24[self->variant].scale);
         if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
             self->sprite.animated = 0;
         } else {
@@ -980,7 +980,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * offset/rotation (kind 0x21 spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
-extern HandheldPose ItemObject_Tick_Dispatch1eTo23_data_80420D58[];
+extern HandheldPose g_handheldPosesKind1E[];
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void Effect_BindRes31or34_Init(unsigned char *self);
 #ifdef __MWERKS__
@@ -1079,14 +1079,14 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
     if (1.0f < self->sprite.alpha) {
         self->sprite.alpha = 1.0f;
     }
-    rot.x = 0.017453289f * ItemObject_Tick_Dispatch1eTo23_data_80420D58[self->variant].rot.x;
-    rot.y = 0.017453289f * ItemObject_Tick_Dispatch1eTo23_data_80420D58[self->variant].rot.y;
-    rot.z = 0.017453289f * ItemObject_Tick_Dispatch1eTo23_data_80420D58[self->variant].rot.z;
+    rot.x = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.x;
+    rot.y = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.y;
+    rot.z = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.z;
     if (self->kind == 0x21) {
         w->u14.spin = BuildOrientationFromYaw(0.087266445f + w->u14.spin);
         rot.y = BuildOrientationFromYaw(rot.y + w->u14.spin);
     }
-    Item_RenderHandheldByCharacter(self, ItemObject_Tick_Dispatch1eTo23_data_80420D58[self->variant].ofs, rot, 0, ItemObject_Tick_Dispatch1eTo23_data_80420D58[self->variant].scale);
+    Item_RenderHandheldByCharacter(self, g_handheldPosesKind1E[self->variant].ofs, rot, 0, g_handheldPosesKind1E[self->variant].scale);
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;
     } else {
@@ -1392,7 +1392,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
 
 extern const char ItemObject_Tick_DispatchcTo15_rodata_8032E5EC[];
 extern HandheldPose g_handheldItemPoses[];
-extern EffectAnchor ItemObject_Tick_DispatchcTo15_data_80420D08[];
+extern EffectAnchor g_effectAnchorsKind0C[];
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 #ifdef __MWERKS__
@@ -1561,12 +1561,12 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         JointByName_GetWorldPosition(&v, &self->sprite, ItemObject_Tick_DispatchcTo15_rodata_8032E5EC);
         break;
     default:
-        GetSpawnPosition(&v, 0.0f, ItemObject_Tick_DispatchcTo15_data_80420D08[self->variant].y, 0.0f);
+        GetSpawnPosition(&v, 0.0f, g_effectAnchorsKind0C[self->variant].y, 0.0f);
         Mtx_TransposeToMtx44(m, self->sprite.matrix);
         Mtx44_TransformVec3_ByValue(&v, m, v);
         break;
     }
-    k = self->scale * ItemObject_Tick_DispatchcTo15_data_80420D08[self->variant].scale;
+    k = self->scale * g_effectAnchorsKind0C[self->variant].scale;
     switch (self->kind) {
     case 0xE:
     case 0x10:
@@ -1603,8 +1603,8 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
  * drives a trail effect with a looping SE, kind 0xB animates its chain. */
 
 extern const char lbl_8032E618[];
-extern ShellPose ItemObject_Tick_DispatchShellGroup_data_80420808[];
-extern Vec ItemObject_Tick_DispatchShellGroup_data_80420BB0[2];
+extern ShellPose g_shellPoses[];
+extern Vec g_shellLerpEnds[2];
 extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
@@ -1694,7 +1694,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
             self->variant = 12;
             break;
         }
-        SpriteSlot_InitNonLoop(&self->sprite, ItemObject_Tick_DispatchShellGroup_data_80420808[self->variant].anim & 0xFF);
+        SpriteSlot_InitNonLoop(&self->sprite, g_shellPoses[self->variant].anim & 0xFF);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = 0.0f;
         ItemTracker_AcquireLock(self);
@@ -1718,7 +1718,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         if (w->driver != ItemTracker_GetTargetKart(self)) {
             ItemHit_Dispatch(self, 0, 0, 0);
             se = self->position;
-            SoundMgr_PlaySE_Positional(ItemObject_Tick_DispatchShellGroup_data_80420808[self->variant].se, &se, 0);
+            SoundMgr_PlaySE_Positional(g_shellPoses[self->variant].se, &se, 0);
         }
     }
     if (w->grow < 1.0f) {
@@ -1789,17 +1789,17 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     } else {
         self->sprite.animated = 1;
     }
-    self->scale = ItemObject_Tick_DispatchShellGroup_data_80420808[self->variant].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetKinopioBoostBonus(w->driver);
+    self->scale = g_shellPoses[self->variant].scale * KartFxParam_GetConst1p5(w->driver) * KartCharacterParam_GetKinopioBoostBonus(w->driver);
     if (w->grow < 1.0f) {
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
-    Vec3_Lerp_ByValue(&lp, ItemObject_Tick_DispatchShellGroup_data_80420808[self->variant].far, ItemObject_Tick_DispatchShellGroup_data_80420808[self->variant].near, sinf(3.141592f * w->grow));
+    Vec3_Lerp_ByValue(&lp, g_shellPoses[self->variant].far, g_shellPoses[self->variant].near, sinf(3.141592f * w->grow));
     if (w->driver->chara == 0xC && self->kind == 8) {
-        Vec3_Lerp_ByValue(&lp, ItemObject_Tick_DispatchShellGroup_data_80420BB0[1], ItemObject_Tick_DispatchShellGroup_data_80420BB0[0], sinf(3.141592f * w->grow));
+        Vec3_Lerp_ByValue(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
     }
-    rot.x = 0.017453289f * ItemObject_Tick_DispatchShellGroup_data_80420808[self->variant].rot.x;
-    rot.y = 0.017453289f * ItemObject_Tick_DispatchShellGroup_data_80420808[self->variant].rot.y;
-    rot.z = 0.017453289f * ItemObject_Tick_DispatchShellGroup_data_80420808[self->variant].rot.z;
+    rot.x = 0.017453289f * g_shellPoses[self->variant].rot.x;
+    rot.y = 0.017453289f * g_shellPoses[self->variant].rot.y;
+    rot.z = 0.017453289f * g_shellPoses[self->variant].rot.z;
     KartDriver_BuildJoint12EulerTransform(&self->sprite, w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     if (self->kind == 0xB) {

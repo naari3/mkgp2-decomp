@@ -66,7 +66,7 @@ void Object_SetField8_10_14(void *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
 void __assert(const char *file, int line, const char *expr);
 void clNormal3D_Exec(void *obj);
-extern float lbl_806CF018;
+extern float g_kartSteerStep;
 extern char lbl_806D70C8[7];
 extern char lbl_806D70D0[5];
 }
@@ -121,11 +121,11 @@ extern "C" int KartPreview_Update(ChallengeDriver *s, float target)
     Object_DriveAnimMatrix(s->kart);
 
     if (s->steer > target) {
-        if ((s->steer -= lbl_806CF018) < target) {
+        if ((s->steer -= g_kartSteerStep) < target) {
             s->steer = target;
         }
     } else {
-        if ((s->steer += lbl_806CF018) > target) {
+        if ((s->steer += g_kartSteerStep) > target) {
             s->steer = target;
         }
     }

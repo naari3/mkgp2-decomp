@@ -11,8 +11,8 @@ void SetAnimWallHitB(DemoDriver *);
 }
 #include "game/types/clWCBlossom.h"
 #include "game/types/clCGameDemoWC.h"
-float clCGameDemoWC_Tick_data_80419E88[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
-int clCGameDemoWC_Tick_data_80419EA0[6] = {0,2,0,1,2,0};
+float g_demoWCEventFrames[6] = {0.0f,30.0f,120.0f,130.0f,220.0f,-1.0f};
+int g_demoWCEventActions[6] = {0,2,0,1,2,0};
 void clCGameDemo::Draw() {}
 int clCGameDemo::Update() {}
 clCGameDemoWC::clCGameDemoWC()
@@ -97,9 +97,9 @@ int clCGameDemoWC::Update()
     current.z = this->matrix[2][3];
     Vec3_Subtract(&current, &previous, &delta);
     distance = (-1.0f) * Vec3_Magnitude(&delta);
-    if (0.0f <= clCGameDemoWC_Tick_data_80419E88[this->event] && clCGameDemoWC_Tick_data_80419E88[this->event] <= this->frame) {
+    if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
         DemoDriver *driver = this->driver;
-        switch (clCGameDemoWC_Tick_data_80419EA0[this->event]) {
+        switch (g_demoWCEventActions[this->event]) {
         case 0: KartItem_CancelAndQueueDefault(driver); break;
         case 1: SetAnimWallHitB(driver); break;
         case 2: SetAnimWallHitA(driver); break;

@@ -3,7 +3,7 @@
 extern "C" {
 extern void SoundObj_PlaySE(void*, int);
 extern int WrapInRange(int, int, int);
-extern signed char CoinEvent_PlayAlternatingSE_bss_806D1094;
+extern signed char g_coinSeAlternateInit;
 extern int g_coinSeAlternate;
 extern int CoinEvent_PlayAlternatingSE_data_806CEDF8[2];
 void CoinEvent_PlayResultSE(CarObject* self, int result) {
@@ -18,9 +18,9 @@ void CoinEvent_PlayResultSE(CarObject* self, int result) {
     self->coinSePending = 0;
 }
 void CoinEvent_PlayAlternatingSE(CarObject* self) {
-    if (CoinEvent_PlayAlternatingSE_bss_806D1094 == 0) {
+    if (g_coinSeAlternateInit == 0) {
         g_coinSeAlternate = 0;
-        CoinEvent_PlayAlternatingSE_bss_806D1094 = 1;
+        g_coinSeAlternateInit = 1;
     }
     g_coinSeAlternate = WrapInRange(g_coinSeAlternate + 1, 0, 1);
     SoundObj_PlaySE(self->soundCtrl, CoinEvent_PlayAlternatingSE_data_806CEDF8[g_coinSeAlternate]);

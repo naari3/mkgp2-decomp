@@ -3105,7 +3105,7 @@ void Update__9clMslDispFv(void *);
 void Update__9clRubDispFv(void *);
 void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
-extern float lbl_806CF018;
+extern float g_kartSteerStep;
 extern const float lbl_806D2540, lbl_806D256C, lbl_806D2570;
 extern const float lbl_806D2574, lbl_806D257C, lbl_806D2590;
 extern const float lbl_806D25B8, lbl_806D25CC, lbl_806D25E0;
@@ -3153,15 +3153,15 @@ C_MTXTrans(obj->matrix, lbl_806D2540, lbl_806D2540, lbl_806D2540);
 C_MTXConcat(obj->worldMatrix, obj->matrix, obj->matrix);
 Object_DriveAnimMatrix(obj->root);
 if (obj->steering > steering) {
-if ((obj->steering -= lbl_806CF018) < steering) obj->steering = steering;
+if ((obj->steering -= g_kartSteerStep) < steering) obj->steering = steering;
 } else {
-if ((obj->steering += lbl_806CF018) > steering) obj->steering = steering;
+if ((obj->steering += g_kartSteerStep) > steering) obj->steering = steering;
 }
 obj->steering = steering;
 if (obj->smoothSteering > steering) {
-if ((obj->smoothSteering -= lbl_806CF018) < steering) obj->smoothSteering = steering;
+if ((obj->smoothSteering -= g_kartSteerStep) < steering) obj->smoothSteering = steering;
 } else {
-if ((obj->smoothSteering += lbl_806CF018) > steering) obj->smoothSteering = steering;
+if ((obj->smoothSteering += g_kartSteerStep) > steering) obj->smoothSteering = steering;
 }
 if (lbl_806D25F0 < obj->smoothSteering && obj->smoothSteering < lbl_806D25F4) {
 if (obj->turnBlend < lbl_806D2540) {

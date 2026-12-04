@@ -40,7 +40,7 @@ void *__OSCurrHeap[2] = {
     (void *)0xFFFFFFFF,
     0
 };
-float lbl_806CF018 = 0.06f;
+float g_kartSteerStep = 0.06f;
 float g_kartAnimFireballHitSpeed = 2.0f;
 float g_kartAnimFireballHitBlendIn = 0.1f;
 float g_kartAnimFireballHitBlendOut = 0.1f;
@@ -100,12 +100,12 @@ int g_cardCmdRetriesLeft = 2;
 /* decl: int / unsigned int */
 int g_receiptErrorSource = 3;
 int g_cardReceiptMode = 3;
-char *Sci2Card_BuildRetryReceiptLine_data_806CF0F0[2] = {
+char *g_receiptRetryTitle[2] = {
     (char *)&lbl_806D3584,
     (char *)&lbl_806D358C
 };
 /* element type read off the values (all small integers), not from code */
-int card_eject_state_machine_data_806CF0F8[2] = {
+int g_cardEjectRetriesLeft[2] = {
     5, 0
 };
 void *g_debugLongRoundLabels[2] = {
