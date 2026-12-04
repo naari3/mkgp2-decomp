@@ -4554,35 +4554,10 @@ game/ItemUnlockGrid.c:
 	extabindex  start:0x8002AE3C end:0x8002AE48
 	.text       start:0x8023D710 end:0x8023D8F8
 
-game/ItemRes_GetDatPathByKey.c:
-	extab       start:0x8001CB7C end:0x8001CB8C
-	extabindex  start:0x8002AE48 end:0x8002AE60
-	.text       start:0x8023D8F8 end:0x8023D938
-
-game/ItemAliasLocalizedVariant.c:
-	extab       start:0x8001CB8C end:0x8001CB94
-	extabindex  start:0x8002AE60 end:0x8002AE6C
-	.text       start:0x8023D938 end:0x8023D9F0
-
-game/ItemLocalized.c:
-	extab       start:0x8001CB94 end:0x8001CBA4
-	extabindex  start:0x8002AE6C end:0x8002AE84
-	.text       start:0x8023D9F0 end:0x8023DB24
-
-game/Item_GetDescriptor.c:
-	extab       start:0x8001CBA4 end:0x8001CBB4
-	extabindex  start:0x8002AE84 end:0x8002AE9C
-	.text       start:0x8023DB24 end:0x8023DBEC
-
-game/ItemDescriptorField4.c:
-	extab       start:0x8001CBB4 end:0x8001CBBC
-	extabindex  start:0x8002AE9C end:0x8002AEA8
-	.text       start:0x8023DBEC end:0x8023DC50
-
-game/Item_GetDescriptorField0.c:
-	extab       start:0x8001CBBC end:0x8001CBC4
-	extabindex  start:0x8002AEA8 end:0x8002AEB4
-	.text       start:0x8023DC50 end:0x8023DCEC
+game/ItemTables.c:
+	extab       start:0x8001CB7C end:0x8001CBC4
+	extabindex  start:0x8002AE48 end:0x8002AEB4
+	.text       start:0x8023D8F8 end:0x8023DCEC
 
 game/ItemSelectChildSprite.cpp:
 	extab       start:0x8001CBC4 end:0x8001CD94

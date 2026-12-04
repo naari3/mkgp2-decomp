@@ -185,7 +185,7 @@ the remaining candidates (~175 KB in Matching TUs). What blocked the rest:
 
 | Unit(s) | Range | Blocker / next step |
 |---|---|---|
-| ItemLocalizedAsset.c + ItemAliasLocalizedVariant.c + ItemLocalizedName.c | .rodata 0x803DD9A0..0x803E56B0 | interleaved ranges -> link-order cycle; merge into one TU |
+| ItemLocalizedAsset.c + ItemAliasLocalizedVariant.c + ItemLocalizedName.c (now one TU, ItemTables.c) | .rodata 0x803DD9A0..0x803E56B0 | interleaved ranges -> link-order cycle; merged 12-04, ownership still to do |
 | TitleNameHud_nm1.cpp, zlib/crc32.c, misc3d fn_8016xxxx family, test-menu *_Page.cpp | various | link-order cycles vs neighbours (merge needed) |
 | OperationTime_Page.cpp, clsound/fn_80190A70.c, mobjclass/fn_8018219C.c, Backup_ClearHiScores, TwinSpriteOverlay, TaskBucketsCast, Frame, StrPcb_Tick | small | new section gets sh_addralign 8 at a 4-aligned address (main.dol shifts); needs the data split so the first object is 4-aligned-only (e.g. no double/8-aligned object first) |
 | main.c | .rodata 0x80328C08 | scene table must be `const void *const`, but a declaration elsewhere is non-const; fix the decl then re-apply |

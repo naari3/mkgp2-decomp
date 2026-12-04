@@ -125,7 +125,7 @@ extern char lbl_806DBD74[];
 extern char lbl_806DBD7C[];
 extern char lbl_806DBD84[];
 
-/* layout as declared in src/game/Item_GetDescriptor.c */
+/* layout as declared in src/game/ItemTables.c */
 #include "game/types/ItemDescriptor.h"
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
