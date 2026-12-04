@@ -1,11 +1,11 @@
 /*
- * The TextManager setters, 0x801F8FCC..0x801F9518 (types/TextManager.h):
- * align and mode, the printf-style glyph setters (SJIS: wide glyphs below
+ * The TextManager setters, 0x801F8E90..0x801F9518 (types/TextManager.h):
+ * TexMgr_ApplyAlign (lays the glyphs out for the alignment), align and mode, the printf-style glyph setters (SJIS: wide glyphs below
  * index 654, narrow ones from 654), angle, scale and position, TexMgr_Init
  * (the inline constructor's body) and TexMgr_Apply (preloads the glyphs'
  * resources). One C++ file built with -Cpp_exceptions on; joined 12-04 from
  * TexMgr_SetAlign.c, TexMgr_SetTextureW.cpp, TexMgr_SetTexture.cpp,
- * TexMgr_SetAngle.c, TexMgr_Init.c and TexMgr_Apply.c.
+ * TexMgr_SetAngle.c, TexMgr_Init.c, TexMgr_Apply.c and TexMgr_ApplyAlign.c.
  */
 #include "game/types/TextManager.h"
 #include "game/TextDraw801F.h"
@@ -24,6 +24,54 @@ extern const float lbl_806DA770;  /* = 1.0f */
 }
 
 extern "C" {
+int isJapanese(void);
+
+
+/* Lays the glyphs out for the alignment: cursorX from the line width. */
+void TexMgr_ApplyAlign(TextManager *label) {
+    float width = 0.0f;
+    float spacing = label->advance;
+    float narrow;
+    float full;
+    int i;
+
+    if (isJapanese() == 0) {
+        narrow = 12.0f;
+        full = 16.0f;
+        if (label->font == 1) {
+            full = 24.0f;
+            narrow = lbl_806DA768 * full;
+        }
+    } else {
+        narrow = 10.0f;
+        full = lbl_806DA758[0];
+        if (label->font == 1) {
+            full = 20.0f;
+            narrow = lbl_806DA768 * full;
+        }
+    }
+    for (i = 0; label->glyphs[i] != 0xFFFF && i < 0x100; i++) {
+        width += full;
+        width += spacing;
+    }
+    if (label->glyphs[i - 1] < 0x28E) {
+        width -= full;
+    } else {
+        width -= narrow;
+    }
+    width -= 2.0f * spacing;
+    switch (label->align) {
+    case 1:
+        label->cursorX = 0.5f * -width;
+        break;
+    case 2:
+        label->cursorX = -width;
+        break;
+    default:
+        label->cursorX = 0.0f;
+        break;
+    }
+}
 
 /* 0 left, 1 centre, 2 right; anything else is left. */
 void TexMgr_SetAlign(TextManager *text, int align) {

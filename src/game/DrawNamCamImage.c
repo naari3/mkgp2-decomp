@@ -2,9 +2,6 @@
 #include <dolphin/mtx.h>
 extern double tan(double);
 extern void HSD_StateInvalidate(unsigned int);
-extern const GXColor lbl_806D2F80;
-extern const float lbl_806D2F84, lbl_806D2F88, lbl_806D2F8C, lbl_806D2F90;
-extern const float lbl_806D2F94, lbl_806D2F98, lbl_806D2F9C;
 #define PIPE (*(volatile float *)0xCC008000)
 
 void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short height,
@@ -13,18 +10,21 @@ void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short 
     Mtx44 projection;
     Mtx model;
     GXTexObj texture;
+    static const GXColor white = { 255, 255, 255, 255 };
     GXColor color;
-    float y, x, s0, t0, s1, t1, aspect;
+    float y, x, s0, t0, s1, t1, aspect, halfFovy;
     unsigned int bytes = GXGetTexBufferSize(outWidth, outHeight, outFormat, 0, 0);
     if (!bytes) return;
     DCFlushRange(dst, bytes);
     aspect = (float)outWidth / (float)outHeight;
-    color = lbl_806D2F80;
-    GXSetViewport(lbl_806D2F84, lbl_806D2F84, (float)outWidth, (float)outHeight, lbl_806D2F84, lbl_806D2F88);
+    color = white;
+    GXSetViewport(0.0f, 0.0f, (float)outWidth, (float)outHeight, 0.0f, 1.0f);
     GXSetScissor(0, 0, outWidth, outHeight);
-    C_MTXPerspective(projection, lbl_806D2F8C, aspect, lbl_806D2F90, lbl_806D2F94);
+    C_MTXPerspective(projection, 90.0f, aspect, 0.1f, 65535.0f);
     GXSetProjection(projection, 0);
-    y = (float)tan(lbl_806D2F98);
+    /* as a literal argument the angle would be folded to a double */
+    halfFovy = 0.7853982f;
+    y = (float)tan(halfFovy);
     x = y * aspect;
     s0 = (float)left / (float)(width - 1);
     s1 = (float)right / (float)(width - 1);
@@ -47,12 +47,12 @@ void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short 
     GXSetZMode(0, 7, 0);
     GXSetAlphaUpdate(0);
     GXSetBlendMode(1, 4, 5, 0);
-    PSMTXScale(model, lbl_806D2F88, lbl_806D2F88, lbl_806D2F88);
+    PSMTXScale(model, 1.0f, 1.0f, 1.0f);
     GXLoadPosMtxImm(model, 0);
     GXBegin(0x80, 0, 4);
     {
         float z, negX, negY;
-        negX = -x; z = lbl_806D2F9C; negY = -y;
+        negX = -x; z = -1.0f; negY = -y;
         PIPE = negX; PIPE = y; PIPE = z; PIPE = s0; PIPE = t0;
         PIPE = x; PIPE = y; PIPE = z; PIPE = s1; PIPE = t0;
         PIPE = x; PIPE = negY; PIPE = z; PIPE = s1; PIPE = t1;

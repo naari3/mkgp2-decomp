@@ -1,3 +1,5 @@
+/* ---- Sprite.cpp ---- */
+extern "C" {
 #include "game/types/SpriteAnimData.h"
 #include "game/types/SpriteAnim.h"
 #include "game/SpriteAnimTraversal_private.h"
@@ -564,7 +566,7 @@ void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
     if (self != 0) {
         handle = self->resource;
         if (handle != 0) {
-            SpriteAnimData_Free(handle);
+            SpriteAnimData_Free((SpriteAnimData *)handle);
             self->resource = 0;
             self->resourceId = 0;
         }
@@ -964,4 +966,14 @@ int SpriteSystem_EnsureInit(void) {
     g_spriteSystemInited = 0;
     return 1;
 }
+}
 
+/* ---- SprMgr_global.cpp ---- */
+/* The sprite slot manager's global object, 0x801A1714..0x801A1798: a static
+ * initializer that constructs its ResCtrl member and registers the object
+ * for destruction at exit, and the implicit destructor after it. */
+#include "game/types/SprMgr.h"
+
+extern "C" {
+SprMgr g_sprSlotState;
+}
