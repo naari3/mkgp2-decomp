@@ -2104,11 +2104,10 @@ piece of the port's C++ ABI bridge) and from typed members.
   MenuNodeVector.h's, so the two must become one header, ideally MSL
   <vector>).
   clAdjustment (12-04): one types/clAdjustment.h (clAdjustment.cpp,
-  CardCreate_Page.cpp). Left on purpose: clCSAnim (csAnim.c's full struct
-  vs CSParts.h's pad view) needs ResCtrl.h in every CSParts.h user, which
-  renumbers the @N labels of five units (RaceHudResultTA, clCSSceneAccolade,
-  PodiumPose, clCSPartsWindowArrow, clCSResultGP); merge_renames.py drops
-  their active:/extern: entries, so those blocks need fixing by hand.
+  CardCreate_Page.cpp). clCSAnim (12-04): one types/clCSAnim.h (csAnim.c,
+  CSParts.h); the @N renumbering in seven CSParts.h users was carried over
+  with tools/at_label_remap.py (snapshot before the edit, apply --write
+  after), which keeps active:/extern: entries. Left on purpose:
   clMnTaskManager: types/clMnTaskManager.h sees it through FlowSceneList (36
   FlowScene.h users), a stand-in for clYTaskManager<clMnTaskInterface>'s
   std::list; one class needs <list> in all of them. clMenuInput's second

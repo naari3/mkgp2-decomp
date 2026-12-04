@@ -12,11 +12,7 @@
 void *operator new(size_t);
 void operator delete(void *);
 
-struct clCSAnim {
-    char pad[0x70];
-    clCSAnim(int res, int a, int b, const void *params, int c);
-    ~clCSAnim();
-};
+#include "game/types/clCSAnim.h"
 
 extern "C" {
 extern int g_cupId;
