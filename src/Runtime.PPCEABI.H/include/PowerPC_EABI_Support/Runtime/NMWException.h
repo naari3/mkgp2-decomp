@@ -2,7 +2,9 @@
 #define _NMWEXCEPTION
 
 #include "types.h"
+#ifdef __cplusplus
 #include "PowerPC_EABI_Support/Runtime/exception.h"
+#endif
 #include "PowerPC_EABI_Support/Runtime/__ppc_eabi_linker.h"
 
 #ifdef __cplusplus

@@ -1,8 +1,4 @@
-typedef struct DestructorChain {
-    struct DestructorChain *next;
-    void *destructor;
-    void *object;
-} DestructorChain;
+#include "PowerPC_EABI_Support/Runtime/NMWException.h"
 
 extern DestructorChain *__global_destructor_chain;
 
