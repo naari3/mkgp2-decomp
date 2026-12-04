@@ -39,7 +39,11 @@ static inline void ItemObject_TickTimer(unsigned int *t)
 
 #define EFFECT (w->fx)
 
-void fn_80107C74(ItemObject *self)
+/* Item classes 101-103, which classes 64, 88 and 81 turn into
+ * (g_itemAliasTable): a cloud that spawns the KartItemTrail swarm effect,
+ * hovers about 10 units over the ground for 900 frames and registers as a
+ * hit area; class 103 (0x67) also drifts with the driver's kart. */
+void Item_Tick_SwarmCloud(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec t;

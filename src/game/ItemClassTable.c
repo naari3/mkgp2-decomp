@@ -44,7 +44,7 @@ extern void Item_Tick_WaraiBukuro(struct ItemObject *);
 extern void Item_Tick_FireBall(struct ItemObject *);
 extern void Item_Tick_RarryX(struct ItemObject *);
 extern void Item_Tick_BikuuriBallBurst(struct ItemObject *);
-extern void fn_80107C74(struct ItemObject *);
+extern void Item_Tick_SwarmCloud(struct ItemObject *);
 extern void Item_Tick_Explosion(struct ItemObject *);
 extern void Item_Tick_KannsyakuDama(struct ItemObject *);
 extern void Item_Tick_PetitMonster(struct ItemObject *);
@@ -327,9 +327,9 @@ ItemClassRow g_itemClassTable[278] = {
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_Explosion, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
     { Item_Tick_Explosion, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
-    { fn_80107C74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { fn_80107C74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { fn_80107C74, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
+    { Item_Tick_SwarmCloud, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
+    { Item_Tick_SwarmCloud, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
+    { Item_Tick_SwarmCloud, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_BikuuriBallBurst, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
     { Item_Tick_KannsyakuDama, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D734, 2, { 0, 0, 0 } },
     { Item_Tick_PetitMonster, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D744, 3, { 0, 0, 0 } },
