@@ -1,6 +1,8 @@
-/* The cup round table singleton, 0x801F9888..0x801F98E8 (joined 12-04 from
- * CupRoundTable_Destroy.c and CupRoundTable_GetInstance.c). It has no state
- * of its own: it lives in a static byte, which the destructor clears. */
+/* The cup round table, 0x801F9820..0x801F98E8: its round/variant/course
+ * getters over CupRoundParamTable, then the singleton release/get pair that
+ * ends the unit. It has no state of its own: it lives in a static byte,
+ * which the destructor clears. */
+#include "game/types/CupRoundParams.h"
 typedef struct CupRoundTable {
     unsigned char unused;
 } CupRoundTable;
@@ -8,6 +10,23 @@ typedef struct CupRoundTable {
 extern void *memset(void *dst, int c, unsigned long n);
 extern CupRoundTable *g_cupRoundTable;
 extern CupRoundTable g_cupRoundTableStorage;
+
+extern const CupRoundParams CupRoundParamTable[][8];
+
+int CupRoundTable_GetRound(void *self, int cup, int roundIndex) {
+    cup -= 1;
+    return CupRoundParamTable[cup][roundIndex].round;
+}
+
+int CupRoundTable_GetVariant(void *self, int cup, int roundIndex) {
+    cup -= 1;
+    return CupRoundParamTable[cup][roundIndex].variant;
+}
+
+int CupRoundTable_GetCourse(void *self, int cup, int roundIndex) {
+    cup -= 1;
+    return CupRoundParamTable[cup][roundIndex].course;
+}
 
 static inline void DestroyInstance(CupRoundTable *inst) {
     if (inst != 0) {

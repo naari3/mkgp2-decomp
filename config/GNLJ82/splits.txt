@@ -3790,12 +3790,12 @@ game/TextDraw_ReleaseGlyphs.cpp:
 	.text       start:0x801F9518 end:0x801F9628
 
 game/GlyphLookup.c:
-	.text       start:0x801F9628 end:0x801F9888
+	.text       start:0x801F9628 end:0x801F9820
 
 game/CupRoundTable.c:
 	extab       start:0x800176E0 end:0x800176E8
 	extabindex  start:0x800290D8 end:0x800290E4
-	.text       start:0x801F9888 end:0x801F98E8
+	.text       start:0x801F9820 end:0x801F98E8
 
 game/HeapBuffer_Destroy.c:
 	extab       start:0x800176E8 end:0x800176F0
