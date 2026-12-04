@@ -1340,12 +1340,6 @@
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
   "src/game/AnimState.c": {
-    "@19": "@etb_8000A488",
-    "@42": "@etb_8000A490",
-    "@57": "@etb_8000A4A8",
-    "@20": "@eti_80022910",
-    "@43": "@eti_8002291C",
-    "@58": "@eti_80022928"
   },
   "src/game/ItemObjectManager.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -10483,12 +10477,12 @@
   },
   "src/game/BananaField.c": {
     "__ct__11BananaFieldFi": "BananaPositionData_Init",
-    "@26": "@etb_800124B0",
-    "@27": "@eti_80027314",
-    "@53": "@etb_800124B8",
-    "@54": "@eti_80027320",
-    "@106": "@etb_800124D8",
-    "@107": "@eti_80027338"
+    "@34": "@etb_800124B0",
+    "@35": "@eti_80027314",
+    "@62": "@etb_800124B8",
+    "@63": "@eti_80027320",
+    "@113": "@etb_800124D8",
+    "@114": "@eti_80027338"
   },
   "src/game/PathFollower.cpp": {
     "__ct__14FollowerCursorFPv": "PathCursor_InitFromPath",

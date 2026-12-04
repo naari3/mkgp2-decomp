@@ -4,11 +4,6 @@
 extern TerrainTypeEntry g_terrainTypeTable[9];
 extern int g_cupId;
 extern int g_courseVariantIdx;
-extern const float lbl_806D48B0;
-extern const float lbl_806D48B4;
-extern const float lbl_806D48B8;
-extern const float lbl_806D48BC;
-extern const float lbl_806D48C0;
 
 void RaceContextSlot_Init(RaceContextSlot *slot)
 {

@@ -7,14 +7,6 @@
 
 /* BananaField_Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 
-extern const float lbl_806D95B8;
-extern const float lbl_806D95BC;
-extern const float lbl_806D95C0;
-extern const float lbl_806D95C4;
-extern const float lbl_806D95C8;
-extern const float lbl_806D95CC;
-extern const float lbl_806D95D0;
-extern const float lbl_806D95D4;
 extern void Object_SetJObjRotationX(void *obj, float v);
 extern void Object_SetJObjRotationZ(void *obj, float v);
 extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
@@ -31,11 +23,11 @@ void BananaField_Render(BananaField *self) {
     if (self->model == 0 || self->items == 0 || self->count == 0) {
         return;
     }
-    Object_SetJObjRotationX(self->model, lbl_806D95B8);
-    Object_SetJObjRotationZ(self->model, lbl_806D95B8);
-    Object_SetColorAlphaOnly(self->model, lbl_806D95BC, 0);
+    Object_SetJObjRotationX(self->model, 0.0f);
+    Object_SetJObjRotationZ(self->model, 0.0f);
+    Object_SetColorAlphaOnly(self->model, 1.0f, 0);
     b = self->items;
-    yofs = lbl_806D95C0;
+    yofs = (-5.0f);
     for (; b < self->items + self->count; b++) {
         if (b->state == 0) {
             Object_SetJObjPositionXYZ(self->model, b->x, yofs + b->y, b->z);
@@ -44,10 +36,10 @@ void BananaField_Render(BananaField *self) {
     }
     for (b = self->items; b < self->items + self->count; b++) {
         if (b->state == 1) {
-            Object_SetJObjPositionXYZ(self->model, b->x, lbl_806D95C4 * LUT_Sin12Bit(lbl_806D95C8 * b->timer) + b->y, b->z);
-            Object_SetJObjRotationX(self->model, lbl_806D95CC * (lbl_806D95D0 * b->timer) * LookupCos(b->angle));
-            Object_SetJObjRotationZ(self->model, lbl_806D95CC * (lbl_806D95D0 * b->timer) * LookupSin(b->angle));
-            Object_SetColorAlphaOnly(self->model, lbl_806D95BC - lbl_806D95D4 * b->timer, 0);
+            Object_SetJObjPositionXYZ(self->model, b->x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->y, b->z);
+            Object_SetJObjRotationX(self->model, 0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
+            Object_SetJObjRotationZ(self->model, 0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
+            Object_SetColorAlphaOnly(self->model, 1.0f - 0.05f * b->timer, 0);
             Object_RenderJObjTree(self->model, 7);
         }
     }
@@ -59,7 +51,6 @@ void BananaField_Render(BananaField *self) {
 #include "game/types/Vec.h"
 
 extern int g_characterId;
-extern const float lbl_806D95D8;
 extern int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius); /* the caller tests only the low byte (clrlwi.) */
 extern double atan2(double, double);
 
@@ -74,17 +65,17 @@ void BananaField_CheckCollision(BananaField *self, char *kart) {
     for (b = self->items; b < self->items + self->count; b++) {
         if (b->state == 0) {
             pos.x = b->x;
-            pos.y = lbl_806D95D0 + b->y;
+            pos.y = 5.0f + b->y;
             pos.z = b->z;
-            if ((unsigned char)BananaField_TestHitBox(g_characterId, (float (*)[4])kart, &pos, lbl_806D95D0)) {
+            if ((unsigned char)BananaField_TestHitBox(g_characterId, (float (*)[4])kart, &pos, 5.0f)) {
                 self->hit = 1;
                 b->state = 1;
-                b->timer = lbl_806D95B8;
+                b->timer = 0.0f;
                 b->angle = atan2(*(float *)(kart + 0xC) - b->x, *(float *)(kart + 0x2C) - b->z);
             }
         } else if (b->state == 1) {
-            b->timer += lbl_806D95BC;
-            if (b->timer > lbl_806D95D8) {
+            b->timer += 1.0f;
+            if (b->timer > 20.0f) {
                 b->state = 2;
             }
         }
@@ -182,8 +173,8 @@ int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     axis.y = mtx[1][0];
     axis.z = mtx[2][0];
     mag = Vec3_Magnitude(&axis);
-    if (lbl_806D95B8 != mag) {
-        PSVECScale(&axis, &axis, lbl_806D95BC / mag);
+    if (0.0f != mag) {
+        PSVECScale(&axis, &axis, 1.0f / mag);
     }
     d = Vec3_Dot(&rel, &axis);
     lim = ext->z * mag + radius;
@@ -197,8 +188,8 @@ int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     axis.y = mtx[1][2];
     axis.z = mtx[2][2];
     mag = Vec3_Magnitude(&axis);
-    if (lbl_806D95B8 != mag) {
-        PSVECScale(&axis, &axis, lbl_806D95BC / mag);
+    if (0.0f != mag) {
+        PSVECScale(&axis, &axis, 1.0f / mag);
     }
     d = Vec3_Dot(&rel, &axis);
     if (d > ext->x * mag + radius) {
