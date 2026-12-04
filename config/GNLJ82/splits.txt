@@ -421,7 +421,7 @@ game/NamCam.c:
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
 game/autodata/sdata2_806D26C8.c:
-	.sdata2     start:0x806D26C8 end:0x806D28C8
+	.sdata2     start:0x806D26C8 end:0x806D28A8
 
 game/ISESlot.c:
 	extab       start:0x80006888 end:0x800068D0
@@ -486,72 +486,12 @@ game/KartEffectFadeTransit.c:
 	extabindex  start:0x800206E4 end:0x80020708
 	.text       start:0x80056150 end:0x80056388
 
-game/KartItem_FlushRender.c:
-	extab       start:0x80007564 end:0x80007584
-	extabindex  start:0x80020708 end:0x80020738
-	.text       start:0x80056388 end:0x800566D4
-	.data       start:0x803F7798 end:0x803F984C
-
-game/KartItem_RenderCb_Mode7_Pre.c:
-	extab       start:0x80007584 end:0x8000758C
-	extabindex  start:0x80020738 end:0x80020744
-	.text       start:0x800566D4 end:0x800566F8
-
-game/KartItem_RenderCb_Mode7_Post.c:
-	extab       start:0x8000758C end:0x80007594
-	extabindex  start:0x80020744 end:0x80020750
-	.text       start:0x800566F8 end:0x80056794
-
-game/KartItem_RenderCb_DefaultCycle_Pre.c:
-	extab       start:0x80007594 end:0x8000759C
-	extabindex  start:0x80020750 end:0x8002075C
-	.text       start:0x80056794 end:0x800567B8
-
-game/KartItem_RenderCb_DefaultCycle_Post.c:
-	extab       start:0x8000759C end:0x800075A4
-	extabindex  start:0x8002075C end:0x80020768
-	.text       start:0x800567B8 end:0x80056838
-
-game/KartItem_RenderCb_Mode3_Pre.c:
-	extab       start:0x800075A4 end:0x800075AC
-	extabindex  start:0x80020768 end:0x80020774
-	.text       start:0x80056838 end:0x8005685C
-
-game/KartItem_RenderCb_Mode3_Post.c:
-	extab       start:0x800075AC end:0x800075B4
-	extabindex  start:0x80020774 end:0x80020780
-	.text       start:0x8005685C end:0x800568DC
-
-game/KartItem_RenderCb_Mode5_Pre.c:
-	extab       start:0x800075B4 end:0x800075BC
-	extabindex  start:0x80020780 end:0x8002078C
-	.text       start:0x800568DC end:0x80056900
-
-game/KartItem_RenderCb_Mode5_Post.c:
-	extab       start:0x800075BC end:0x800075C4
-	extabindex  start:0x8002078C end:0x80020798
-	.text       start:0x80056900 end:0x80056980
-
-game/KartItem_RenderCb_Mode6_Pre.c:
-	extab       start:0x800075C4 end:0x800075CC
-	extabindex  start:0x80020798 end:0x800207A4
-	.text       start:0x80056980 end:0x800569A4
-
-game/KartItem_RenderCb_Mode6_Post.c:
-	extab       start:0x800075CC end:0x800075D4
-	extabindex  start:0x800207A4 end:0x800207B0
-	.text       start:0x800569A4 end:0x80056A24
-
-game/KartItem_RenderCb_Mode2or4_Pre.c:
-	extab       start:0x800075D4 end:0x800075DC
-	extabindex  start:0x800207B0 end:0x800207BC
-	.text       start:0x80056A24 end:0x80056A48
-
-game/KartItem_RenderCb_Modes.c:
-	extab       start:0x800075DC end:0x800075FC
-	extabindex  start:0x800207BC end:0x800207EC
-	.text       start:0x80056A48 end:0x80056CB0
-	.data       start:0x803F984C end:0x803F9880
+game/KartItemRender.c:
+	extab       start:0x80007564 end:0x800075FC
+	extabindex  start:0x80020708 end:0x800207EC
+	.text       start:0x80056388 end:0x80056CB0
+	.data       start:0x803F7798 end:0x803F9880
+	.sdata2     start:0x806D28A8 end:0x806D28C8
 
 game/TornadoEffect.c:
 	extab       start:0x800075FC end:0x800076B0
