@@ -1,7 +1,11 @@
+/* The boot file, 0x8002D0B0..0x8002F9B4 (ServiceButton_Handler.cpp, Camera.c
+ * and BackupBuffer_InitAsTexture.c were its first three functions). */
 #include "game/types/size_t.h"
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
+#include "game/types/ServiceMenu.h"
+#include "game/types/GXTexObj.h"
 
 extern "C" {
 unsigned long OSGetTick(void);
@@ -81,6 +85,13 @@ void ClSound_Update();
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 unsigned char ServiceButton_Handler();
+unsigned char Sci2Card_IsIdleOrExhausted(void *);
+void AcLib_DisableCoinInput();
+void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
+void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
+extern int g_currentSceneState;
+extern unsigned char g_serviceButtonExtra;
+extern GXTexObj g_backupBufferTexObj;
 void PcbComm_Shutdown();
 void FreeMediaBuffers();
 void Sci2Card_Shutdown();
@@ -116,10 +127,10 @@ extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, g_serviceLatchAux96, g_serviceLatchAux97;
 extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, g_backupBufferCopyEnabled;
 extern BootTimer *g_bootTimer;
-/* The float pool 0x806D2290..0x806D22C0 is this file's, but one value in it
- * (0.0f at 0x806D22A0, between the tick conversion constant and 1/60) is
- * used by no code that survives, so the pool stays in autodata; see
- * docs/thread_tips.md. */
+/* The float pool 0x806D2290..0x806D22C0 is this file's. It stays in autodata:
+ * 1e6f and the tick conversion double sit in front of BackupBuffer_InitAsTexture's
+ * 0.0f (0x806D22A0) although no function in front of it uses them; see
+ * docs/thread_tips.md, "Boot TU, second part". */
 extern const float lbl_806D2294, SAFE, lbl_806D22A8, lbl_806D22B4;
 extern const char lbl_806D22AC[4];
 extern const char lbl_806D2290[4];
@@ -238,7 +249,7 @@ static inline void SetBootColor(BootColor color) {
     HSD_VIData.color=color;
 }
 
-extern "C" void Frame_UpdatePerFrameState(void)
+static inline void UpdatePerFrameState()
 {
     void *card=Sci2Card_Singleton_Get();
     if (card) {
@@ -258,7 +269,7 @@ extern "C" void Frame_UpdatePerFrameState(void)
     CreditMgr_PollInsertAndPlay(0);
 }
 
-extern "C" void Frame_PostDrawOverlay(void)
+static inline void PostDrawOverlay()
 {
     if (g_bootStatsOverlay==1) {
         OverlayText(1,12,28,lbl_802E9568,&g_bootState.f18);
@@ -271,6 +282,92 @@ extern "C" void Frame_PostDrawOverlay(void)
     HSD_VIDrawDoneXFBAll();
     VIWaitForRetrace();
     GXInvalidateTexAll();
+}
+
+static inline void Shutdown()
+{
+    GXDrawDone();
+    PcbComm_Shutdown();
+    FreeMediaBuffers();
+    CardTaskManager_Dtor(g_cardTaskManager,1);
+    g_cardTaskManager=0;
+    Sci2Card_Shutdown();
+    ClSound_Shutdown();
+    InputMgr_Shutdown();
+    StrPcb_Shutdown();
+    if (g_bootTextBuffer) MemoryManager_TimedFree(g_bootTextBuffer);
+    g_bootTextBuffer=0;
+    MemoryManager_Free(g_bootTextChars);
+    g_bootTextChars=0;
+    PlayStats_ShutdownStub();
+    Backup_Shutdown();
+    if (g_clGameInstance) ((BootShutdownObject *)g_clGameInstance)->Destroy(1);
+    g_clGameInstance=0;
+    AcLib_Shutdown();
+    char *tail=(char *)OSGetArenaHi()-256;
+    memset(tail,0,256);
+    *(int *)tail=1;
+    AmBoot_Reboot(0,tail);
+}
+
+static inline void ServiceFrame() {
+    Timer_Decrement();
+    PCBComm_Process(1,1);
+    PostDrawOverlay();
+    UpdatePerFrameState();
+}
+
+/* The service button: with the test switch held it runs the service menu and
+ * reboots; alone it lets six frames pass and reports 1. Defined in front of
+ * the frame functions, so what it shares with them are the inline bodies
+ * above. */
+extern "C" unsigned char ServiceButton_Handler() {
+    if (g_currentSceneState==0x35) return 0;
+    if (g_serviceButtonExtra==1) return 0;
+    void *card=Sci2Card_Singleton_Get();
+    if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
+    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x800)) {
+        if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
+            AcLib_DisableCoinInput();
+            ServiceMenu *menu=new ServiceMenu(11);
+            SetSyncTarget(0x35);
+            while (menu->pageId!=0x20) {
+                ServiceFrame(); menu->Tick(); menu->Draw();
+            }
+            delete menu;
+            Shutdown();
+            return 0;
+        }
+    } else if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
+        SetSyncTarget(0x35);
+        for (int i=0;i<6;i++) ServiceFrame();
+        return 1;
+    }
+    return 0;
+}
+
+/* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */
+extern "C" BootHook *SetActiveCamera(int idx, BootHook *hook) {
+    BootHook *old = (&g_frameHooks.begin)[idx];
+    (&g_frameHooks.begin)[idx] = hook;
+    return old;
+}
+
+/* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
+extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
+    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, 4, 0, 0, 0);
+    GXInitTexObjLOD(&g_backupBufferTexObj, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    return &g_backupBufferTexObj;
+}
+
+extern "C" void Frame_UpdatePerFrameState(void)
+{
+    UpdatePerFrameState();
+}
+
+extern "C" void Frame_PostDrawOverlay(void)
+{
+    PostDrawOverlay();
 }
 
 extern "C" void Frame_PostDraw_BackupBuffer(void)
@@ -302,28 +399,7 @@ extern "C" void Frame_Begin(void)
 
 extern "C" void Game_Shutdown(void)
 {
-    GXDrawDone();
-    PcbComm_Shutdown();
-    FreeMediaBuffers();
-    CardTaskManager_Dtor(g_cardTaskManager,1);
-    g_cardTaskManager=0;
-    Sci2Card_Shutdown();
-    ClSound_Shutdown();
-    InputMgr_Shutdown();
-    StrPcb_Shutdown();
-    if (g_bootTextBuffer) MemoryManager_TimedFree(g_bootTextBuffer);
-    g_bootTextBuffer=0;
-    MemoryManager_Free(g_bootTextChars);
-    g_bootTextChars=0;
-    PlayStats_ShutdownStub();
-    Backup_Shutdown();
-    if (g_clGameInstance) ((BootShutdownObject *)g_clGameInstance)->Destroy(1);
-    g_clGameInstance=0;
-    AcLib_Shutdown();
-    char *tail=(char *)OSGetArenaHi()-256;
-    memset(tail,0,256);
-    *(int *)tail=1;
-    AmBoot_Reboot(0,tail);
+    Shutdown();
 }
 
 #pragma cplusplus off
