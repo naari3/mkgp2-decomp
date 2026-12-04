@@ -1144,6 +1144,30 @@ deferred,noauto` gives the same .text and extab and the same pool (1.0,
 left is the `-sym on` shape of docs/matching_rules.md (an included file
 whose .text section exists before its first function is generated).
 
+Literal order solved for cmd.cpp (InputCmdDetect.c, joined with
+InputCmdSamples.c): the helpers were `static inline` here, and the pool had
+their literals grouped per helper, in an order no arrangement of inline
+functions gives (inline expansions put their literals in the caller, in call
+order; tried: every definition order, `-inline deferred`, C++, `-sym on`,
+every compiler version). They are ordinary `static` functions that `-inline
+auto` expands: MWCC still generates each one at its place in the source,
+which creates its literals there, and mwld drops the unreferenced copies
+(code and extab) from the link. So the pool gives the source order of the
+helpers: ClearSamples (0.0), ScanDoubleAccel (0.3, 0.8), ScanAccelAddBrake
+(0.7, "cmd.cpp"), ScanAccelAndBrake (0.5), then the three real functions.
+Reading a pool this way: a group of literals that belongs to one inlined
+helper and sits before its caller's own literals means "plain static
+function defined before the caller". Turning every `static inline` of the
+other 26 units into `static` without reordering fixed only CreditMgr.c; the
+rest need their helpers put in pool order by hand (/tmp scripts are gone:
+the loop was sed + `tools/own_pool.py UNIT`).
+
+`OWN_POOL_PADOK=1` skips the inner-padding rule, which has false positives
+(clPlaneHitManager.cpp, CreditMgr.c and TornadoEffect.c link fine;
+TaMode_FrameUpdate.cpp and clSpriteViewer.cpp really lose 4 bytes): only the
+clean build decides. When a helper becomes a function, extab and extabindex
+grow; remap_keys follows their `@N` keys by function.
+
 Fourth batch (12 units): the tool now reads `extern "C"` declarations,
 compares every .text section of a `-sym on` object, and remaps numbered
 local names (`__arraydtor$66`) like `@N`.

@@ -40,7 +40,7 @@ extern const int lbl_806D1AB8;
 extern unsigned char g_continueChosen;
 extern unsigned char lbl_806D17F1;
 extern unsigned char lbl_806D17F2;
-extern int lbl_806D12C0;
+extern int g_raceCounter;
 extern RankLog *g_rankLog;
 extern int g_gameMode;
 extern int g_cupId;

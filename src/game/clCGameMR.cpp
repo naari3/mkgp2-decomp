@@ -177,7 +177,7 @@ extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern unsigned char lbl_806D1290;
+extern unsigned char g_autoAccelerate;
 extern const float lbl_806D72A4;
 extern const float lbl_806D72B0;
 extern const float lbl_806D72B4;
@@ -1062,7 +1062,7 @@ int clCGameMR::Update()
         float accel;
         float brake;
         unsigned char braking;
-        if (lbl_806D1290 == 0) {
+        if (g_autoAccelerate == 0) {
             accel = pad->GetAccelerator();
         } else {
             accel = 0.8f;

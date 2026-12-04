@@ -5193,12 +5193,12 @@ extern "C"{
 
 extern const char lbl_80310C74[];
 extern const char MonitorTest_Page_rodata_80310C90[];
-extern int lbl_806D1114;
+extern int g_bootCountdownFrames;
 int UI_PageDispatcher(TestPage *self, int phase);
 }
 static inline unsigned char MonitorTest_IsSettled(void)
 {
-if (lbl_806D1114 == 0) {
+if (g_bootCountdownFrames == 0) {
 return 1;
 }
 return 0;
@@ -5220,7 +5220,7 @@ pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (pl->IsPressed(0x800)) {
 self->blink = 0x1F;
 self->cursor++;
-if (lbl_806D1114 != 0 && self->cursor == 3) {
+if (g_bootCountdownFrames != 0 && self->cursor == 3) {
 self->cursor++;
 }
 if (self->cursor > 4) {
@@ -5239,7 +5239,7 @@ UI_PageDispatcher(self, 0);
 if (phase == 2) {
 TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
 if (!MonitorTest_IsSettled()) {
-DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, lbl_80310C74, lbl_806D1114 / 60);
+DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, lbl_80310C74, g_bootCountdownFrames / 60);
 } else if (self->cursor != 3) {
 DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, MonitorTest_Page_rodata_80310C90);
 } else if (self->blink <= 0x1E) {

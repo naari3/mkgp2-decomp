@@ -80,10 +80,10 @@ extern "C" {
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
 extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
 extern unsigned char g_rendererGateFlag, g_lakituStartAnimDone, g_namCamFlag;
-extern unsigned char lbl_806D1290;
+extern unsigned char g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3];
 extern int g_itemChoiceMode;
-extern volatile int lbl_806D12C0;
+extern volatile int g_raceCounter;
 extern PlayerData g_playerData;
 extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 extern const char lbl_806DA68C[3];
@@ -178,7 +178,7 @@ clEzTop::~clEzTop() {
     SetCourseParams(cup, course, variant, round);
     int slot = VSMode_SeedRandomItemSequence(0, character, itemCount);
     g_lakituStartAnimDone = startAnim != 0;
-    lbl_806D1290 = role == 0 ? randomItem != 0 : false;
+    g_autoAccelerate = role == 0 ? randomItem != 0 : false;
     RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
     g_characterId = character;
     signed char firstItem = DebugOverlay_RaceConfig_data_804E53B0[0];
@@ -194,9 +194,9 @@ clEzTop::~clEzTop() {
     g_rendererGateFlag = gate != 0;
     SetKartVariant(kart);
     g_namCamFlag = 1;
-    if (selection == 0) { lbl_806D12C0 = 0; lbl_806D12C0 = 1; SetTableVariant(1); }
-    else if (selection == 1) { lbl_806D12C0 = 0; SetTableVariant(0); }
-    else { lbl_806D12C0 = 0; lbl_806D12C0 = 1; SetTableVariant(2); }
+    if (selection == 0) { g_raceCounter = 0; g_raceCounter = 1; SetTableVariant(1); }
+    else if (selection == 1) { g_raceCounter = 0; SetTableVariant(0); }
+    else { g_raceCounter = 0; g_raceCounter = 1; SetTableVariant(2); }
     g_playerData.variant = character;
     SpriteHandle_ResetAll(); clRom_PurgeAll();
 }

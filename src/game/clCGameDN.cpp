@@ -1066,7 +1066,7 @@ void clCGameDN::Draw() {
 /* Per-frame physics (0x80211550), gameplay state machine (0x80210CD4) and
  * landing prediction (0x80210A50). */
 extern "C" {
-extern unsigned char lbl_806D1290;
+extern unsigned char g_autoAccelerate;
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
@@ -1140,7 +1140,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
     if (g_raceEnded != 1 && self->state < 1) {
         steer = pad->GetSteering();
         brake = pad->GetBrake();
-        if (lbl_806D1290 == 0) {
+        if (g_autoAccelerate == 0) {
             accel = pad->GetAccelerator();
         } else {
             accel = 0.8f;

@@ -235,10 +235,37 @@ Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
   only a register off: the shared `kart * 4` gets r24, the target r26.
   Dropping the unused scaleOffset, moving the branch locals into the block,
   or initializing them there does not move it.
-- Blocked on other work, not tried further: clCSSceneAccoladeTA's
-  AccoladeTA_PoolTail needs the real nsMenuUtil node classes and MSL
-  `vector<FadeObj *>` in the unit (the MSL-in-every-unit decision lane 2
-  noted); clNameDisp's and clEzMenu's FlowFader spellings need the counter
+- FlowScene's clMnTaskManager view -> real clYTaskManager<clMnTaskInterface>
+  (lane 1, 12-04, not landed). Tried on clMnLabel: MslObject, the real class
+  in types/clMnTaskManager.h behind a per-unit macro, `VHolder<MnTaskList>`
+  typedef in the shared headers, rename keys (list_deleter ctor/erase ->
+  DoublyLinkedList_Init/EraseRange, Find/Add/KillAll -> MnTaskManager_*,
+  ~VHolder<clMnTaskManager> -> dtor_801F4B10, ~clYTaskManager ->
+  clYTaskManager_Dtor). Every function then compiles byte-identical, but the
+  unit also emits the template instance's weak table, its RTTI record and
+  the "clYTaskManager<clMnTaskInterface>" name (+0x20 .rodata/.data, +8
+  .sdata). In the target only NamCamFlow, clMnPopup, clMnYesNoWindow and
+  anon_80204474 carry that name; the ~15 other units that construct a
+  clMnTaskManager inline do not. Not fixed by: dtor declared out of line
+  (vtable still emitted, dtor undefined), an explicit specialization
+  declaration of the dtor, the implicit ctor instead of `{}`. So the
+  original either did not see the template's table in those units or
+  emitted it where mwld also dropped the record and name; until that is
+  understood, the FlowSceneList view (base table external) is the only form
+  that matches there. FlowSceneList is also the HUD's clCTaskManager view
+  (HudManager.h, RaceHudSceneCtorPrivate.h).
+- clCSSceneAccoladeTA (lane 1, 12-04): now an MslObject; FadeObj is
+  nsMenuUtil::clMenuNode and CoinContinue holds a real
+  `std::vector<clMenuNode *>` (rename keys map the weak copies to PtrVec_*,
+  dtor_80145F9C etc.; MenuNodeVector.h skips its std stand-ins when
+  `<stdexcept>` is in). The vector and exception texts of the pool are
+  natural now. AccoladeTA_PoolTail still prints the three row-class names
+  and builds a `vector(5)` for "vector length error": the original got them
+  from inline nsMenuUtil row classes (clSpriteNode, clStringNode = FadeText,
+  whose constructors differ from clStringNode's) and from name_entry.hpp's
+  inline NameEntry constructor (KeyboardGroups(5)); AccoladeTA_NameEntryLiterals
+  is the same header. Both need a name_entry.hpp shared with clFlowCard
+  (deferred unit) and inline row classes. clNameDisp's and clEzMenu's FlowFader spellings need the counter
   classes merged (clCounters.h has an invented `_key2` slot on clIntCounter,
   whose target table is 0xC, dtor only).
 

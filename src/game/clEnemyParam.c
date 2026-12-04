@@ -224,7 +224,7 @@ typedef struct AILapRule {
     float bonus;
 } AILapRule;
 #include "game/AI_CalcLapSpeedBonus_pool.h"
-extern int lbl_806D12C0;
+extern int g_raceCounter;
 extern int g_roundIndex, g_tableVariant, g_cupId, g_gameMode, g_ccClass;
 static inline unsigned char FindBonus(signed char cc, const AILapRule *table, signed char round,
                                      int kart, signed char laps, int difference, signed char rank, float *bonus) {
@@ -257,7 +257,7 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
     round = g_roundIndex;
     variant = g_tableVariant;
     cup = g_cupId;
-    if (lbl_806D12C0 <= 0) variant = 0;
+    if (g_raceCounter <= 0) variant = 0;
     if (cup > 9) cup -= 9;
     bonus = FLOAT_defaultBonus;
     if (g_gameMode == 0) {

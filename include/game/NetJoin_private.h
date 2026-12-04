@@ -54,7 +54,7 @@ extern int g_localPcbRole;
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
-void PcbScratchFlag_Set(void);
+void PCBComm_SetEntryPressed(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void PlayStats_IncSinglePlayJoin(void);
 void FlowPanel_Draw(FlowPanel *p);

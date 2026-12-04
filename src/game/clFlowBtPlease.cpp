@@ -25,7 +25,7 @@ extern const float lbl_806DA000, lbl_806DA004, lbl_806DA008;
 extern const char lbl_806D9FEC[4];
 extern const char lbl_806D9FF8[4];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_characterId;
-extern unsigned char g_lakituStartAnimDone, lbl_806D1290, g_rendererGateFlag;
+extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
 extern void *g_rankLog;
 extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[];
@@ -633,7 +633,7 @@ int clFlowBtPlease::Update() {
                 SetTimerModeEnabled(1);
                 SyncSlot_ApplyCourseChoice();
                 g_lakituStartAnimDone = 0;
-                lbl_806D1290 = 0;
+                g_autoAccelerate = 0;
                 g_rendererGateFlag = 1;
                 g_playerData.variant = g_characterId;
                 self->state = 0x2A;
@@ -656,7 +656,7 @@ int clFlowBtPlease::Update() {
                 SetTimerModeEnabled(1);
                 SyncSlot_ApplyCourseChoice();
                 g_lakituStartAnimDone = 0;
-                lbl_806D1290 = 0;
+                g_autoAccelerate = 0;
                 g_rendererGateFlag = 1;
                 g_playerData.variant = g_characterId;
                 self->state = 0x2A;

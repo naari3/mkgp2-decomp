@@ -17,7 +17,7 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 extern unsigned char g_noCreditAtTitle;
-extern int lbl_806D11A8;
+extern int g_pcbCreditChanged;
 extern int g_gameMode;
 extern const int g_figureBTPeerCountFrames[5];
 extern const float lbl_806DAC58;
@@ -88,7 +88,7 @@ struct clFlowFigureBT : clFlowProcess {
     int Step();
     inline void CheckCoins() {
         if (coins != CreditMgr_GetCoinCount(0, -1)) {
-            lbl_806D11A8 = 1;
+            g_pcbCreditChanged = 1;
         }
     }
 };
@@ -136,7 +136,7 @@ int clFlowFigureBT::Step() {
                 SetTimerModeEnabled(0);
                 state = 9;
             } else {
-                lbl_806D11A8 = 1;
+                g_pcbCreditChanged = 1;
                 SetLocalPcbRole(role);
                 state = 0x31;
             }

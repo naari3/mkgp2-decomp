@@ -35,7 +35,7 @@ extern BootBackup g_backupData, g_backupShadowCopy;
 extern BootClock g_operationClock;
 extern BootDescriptor g_backupReadDesc;
 extern unsigned char g_scheduleGateReload, g_scheduleGateValue, g_backupAvailable;
-extern int g_backupWriteDelay, lbl_806D1114, g_frameCounter, g_backupBusy;
+extern int g_backupWriteDelay, g_bootCountdownFrames, g_frameCounter, g_backupBusy;
 extern const char lbl_80310DE0[];
 extern const char *lbl_806D1118, *lbl_806D111C;
 struct BootIP { unsigned int address, other; };

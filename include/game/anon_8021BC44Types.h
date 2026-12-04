@@ -1,5 +1,6 @@
 #ifndef GAME_ANON_8021BC44_TYPES_H
 #define GAME_ANON_8021BC44_TYPES_H
+#include <vector>
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/anon_8021BC44Private.h"
@@ -421,69 +422,11 @@ struct Blink {
 #define FADETRACK_ONE lbl_806DB07C
 #include "game/types/FadeTrack.h"
 
-struct FadeObj {
-    virtual ~FadeObj();
-    virtual void Update();
-    virtual void Draw();
-    virtual void _keyF();
-    Sprite *sprite;
-    int delay;
-    FadeTrack tracks[5];
-    unsigned char shown;
-    unsigned char flush;
-    unsigned char pad86[2]; /* tail padding, named so a derived class cannot use it */
-    FadeObj() : sprite(0), delay(20) {
-        shown = 0;
-        flush = 0;
-        tracks[0].active = 0;
-        tracks[1].active = 0;
-        tracks[2].active = 0;
-        tracks[3].active = 0;
-        tracks[4].active = 0;
-    }
-    void Tick() {
-        if (delay > 0) {
-            delay--;
-        } else {
-            if (delay <= 0) {
-                shown = 1;
-            }
-            for (int i = 0; i < 5; i++) {
-                tracks[i].Step();
-            }
-            Update();
-            if (sprite != 0) {
-                if (tracks[0].active == 1) {
-                    sprite->alpha = tracks[0].value;
-                }
-                if (tracks[1].active == 1) {
-                    sprite->scaleX = tracks[1].value;
-                }
-                if (tracks[2].active == 1) {
-                    sprite->scaleY = tracks[2].value;
-                }
-                if (tracks[3].active == 1) {
-                    sprite->x = tracks[3].value;
-                }
-                if (tracks[4].active == 1) {
-                    sprite->y = tracks[4].value;
-                }
-                Sprite_AdvanceAnim(sprite, lbl_806DB0E4);
-            }
-        }
-    }
-    void Render() {
-        if (shown) {
-            if (sprite != 0) {
-                SpriteAnim_Draw(sprite);
-            }
-            Draw();
-            if (flush == 1) {
-                SpriteHandle_DrawAllLayersThunk2();
-            }
-        }
-    }
-};
+/* The menu rows are nsMenuUtil::clMenuNode (keyed in game/clCSPartsTARanking.cpp). */
+#define MENUNODE_FRAME_DT lbl_806DB0E4
+#include "game/types/clMenuNode.h"
+inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
+typedef nsMenuUtil::clMenuNode FadeObj;
 
 struct FadeText : FadeObj {
     TextSprite text;
@@ -492,7 +435,7 @@ struct FadeText : FadeObj {
     unsigned char g;
     unsigned char b;
     float scale;
-    FadeText(const unsigned short *s, float x) {
+    FadeText(const unsigned short *s, float x) : FadeObj(0, 20) {
         tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
         tracks[4].Set(x, x, lbl_806DB07C);
         text.font = 1;
@@ -505,7 +448,7 @@ struct FadeText : FadeObj {
         scale = lbl_806DB07C;
         layer = 7;
     }
-    FadeText(const char *s, float x) {
+    FadeText(const char *s, float x) : FadeObj(0, 20) {
         tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
         tracks[4].Set(x, x, lbl_806DB07C);
         text.font = 1;
@@ -531,7 +474,7 @@ struct CoinContinue {
     float timer;
     DetailHolder detail;
     Own<SpritePairOwner> prompt;
-    PtrVec<FadeObj *> objs;
+    std::vector<FadeObj *> objs;
     CoinContinue();
     ~CoinContinue();
     void Draw();

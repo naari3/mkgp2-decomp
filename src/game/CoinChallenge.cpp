@@ -60,7 +60,7 @@ extern VObj *g_screenEffect;
 extern const unsigned int lbl_806DC1B0;
 extern const unsigned int lbl_806DC190;
 extern const unsigned int lbl_806DC1B8;
-extern unsigned char g_raceEnded, g_lakituStartAnimDone, lbl_806D1290;
+extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
 extern unsigned char lbl_806D1548[8];
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
@@ -395,7 +395,7 @@ int clCGameYI::Update() {
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (g_raceEnded != 1) {
         input = InputMgr_GetPlayer(GetInputManager(), 0);
-        if (lbl_806D1290 == 0) accelerator = input->GetAccelerator();
+        if (g_autoAccelerate == 0) accelerator = input->GetAccelerator();
         else accelerator = 0.8f;
         brake = input->GetBrake();
         int holding = 0;

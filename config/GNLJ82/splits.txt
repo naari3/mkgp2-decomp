@@ -761,7 +761,7 @@ game/TornadoEffect.c:
 	.sdata2     start:0x806D28C8 end:0x806D2940
 
 game/autodata/sdata2_806D2940.c:
-	.sdata2     start:0x806D2940 end:0x806D299C
+	.sdata2     start:0x806D2940 end:0x806D2958
 
 game/AudioChannel_DtorWithSeStop.c:
 	extab       start:0x800076B0 end:0x800076B8
@@ -807,14 +807,13 @@ game/KartItemAudio.c:
 	.data       start:0x803F9968 end:0x803F99DC
 
 game/InputCmdDetect.c:
-	extab       start:0x80007728 end:0x80007730
-	extabindex  start:0x80020954 end:0x80020960
-	.text       start:0x8005AA04 end:0x8005AE74
+	extab       start:0x80007728 end:0x80007740
+	extabindex  start:0x80020954 end:0x80020978
+	.text       start:0x8005AA04 end:0x8005AFE0
+	.sdata2     start:0x806D2958 end:0x806D2978
 
-game/InputCmdSamples.c:
-	extab       start:0x80007730 end:0x80007740
-	extabindex  start:0x80020960 end:0x80020978
-	.text       start:0x8005AE74 end:0x8005AFE0
+game/autodata/sdata2_806D2978.c:
+	.sdata2     start:0x806D2978 end:0x806D299C
 
 game/InputCmdLifetime.cpp:
 	extab       start:0x80007740 end:0x80007764
@@ -1190,7 +1189,7 @@ game/clDrawManager.cpp:
 	.sdata2     start:0x806D2F38 end:0x806D2F40
 
 game/autodata/sdata2_806D2F40.c:
-	.sdata2     start:0x806D2F40 end:0x806D2FC8
+	.sdata2     start:0x806D2F40 end:0x806D2F60
 
 game/autodata/data_803FE078.c:
 	.data       start:0x803FE078 end:0x803FE0A0
@@ -1212,6 +1211,10 @@ game/clPlaneHitManager.cpp:
 	.rodata     start:0x80311BA8 end:0x80311C50
 	.data       start:0x803FE0A0 end:0x803FE0C8
 	.sdata      start:0x806CEF88 end:0x806CEF98
+	.sdata2     start:0x806D2F60 end:0x806D2F80
+
+game/autodata/sdata2_806D2F80.c:
+	.sdata2     start:0x806D2F80 end:0x806D2FC8
 
 game/DrawNamCamImage.c:
 	extab       start:0x80008798 end:0x800087A0
@@ -1263,7 +1266,7 @@ game/JyugemuFlag.cpp:
 	.sdata2     start:0x806D3060 end:0x806D3078
 
 game/autodata/sdata2_806D3078.c:
-	.sdata2     start:0x806D3078 end:0x806D31C8
+	.sdata2     start:0x806D3078 end:0x806D30A8
 
 game/JyugemuReverseFlag.cpp:
 	extab       start:0x80008A2C end:0x80008A64
@@ -1275,6 +1278,10 @@ game/CreditMgr.c:
 	extabindex  start:0x80021764 end:0x800217E8
 	.text       start:0x80081184 end:0x8008299C
 	.sbss       start:0x806D1178 end:0x806D117C
+	.sdata2     start:0x806D30A8 end:0x806D3148
+
+game/autodata/sdata2_806D3148.c:
+	.sdata2     start:0x806D3148 end:0x806D31C8
 
 game/PCBCheck.c:
 	extab       start:0x80008D0C end:0x80008E3C

@@ -47,7 +47,7 @@ void clCSSceneNextRaceBT::Update() {
     case 1:
         if (pressed) {
             SetPcbMode(4);
-            PcbScratchFlag_Set();
+            PCBComm_SetEntryPressed();
         }
         if (in->held == 3 && t >= 1.5f && timing == 0) {
             SetPcbSub(4);
