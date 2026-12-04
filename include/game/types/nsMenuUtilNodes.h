@@ -42,6 +42,29 @@ public:
     unsigned char flip;
 };
 
+/* clFilterNode: a full-screen colour fill. The original defined its
+ * destructor and Draw inline, so every unit that builds one emits weak
+ * copies of them and of its table; clFlowGpPlease (FlowGpPleaseNodes.h) and
+ * csSceneCoinMilage define them where their -sym on placement wants them,
+ * with their own constants. A unit whose copies were dropped at link
+ * (clFlowBtPlease, docs/notes/rtti_classes.md) defines
+ * NSMENUUTIL_FILTERNODE_EXTERN and sees them out of line. */
+class clFilterNode : public clMenuNode {
+public:
+    clFilterNode(int frames = 0, unsigned char r_ = 0, unsigned char g_ = 0, unsigned char b_ = 0, int layer_ = 7)
+        : clMenuNode(0, frames), r(r_), g(g_), b(b_), layer(layer_) {}
+#ifdef NSMENUUTIL_FILTERNODE_EXTERN
+    virtual ~clFilterNode();
+    virtual void Draw();
+#else
+    inline virtual ~clFilterNode();
+    inline virtual void Draw();
+#endif
+    unsigned char r, g, b;
+    char pad8B;
+    int layer;
+};
+
 }
 
 #endif /* GAME_TYPES_NSMENUUTILNODES_H */

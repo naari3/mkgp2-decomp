@@ -75,24 +75,11 @@ void CObj_DebugVizPathFlush(clCamera *);
 #define MENUNODE_SPRITE Sprite
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { Sprite_Destroy(sprite, 1); }
+#define NSMENUUTIL_FILTERNODE_EXTERN
 #define MENUNODE_ZERO lbl_806D9FA8
 #define MENUNODE_ONE lbl_806D9FAC
 #include "game/types/nsMenuUtilNodes.h"
 #include "game/types/nsMenuUtilStringNode.h"
-namespace nsMenuUtil {
-
-/* A full-screen colour filter. */
-class clFilterNode : public clMenuNode {
-public:
-    clFilterNode(int frames = 0, unsigned char r_ = 0, unsigned char g_ = 0, unsigned char b_ = 0, int layer_ = 7)
-        : clMenuNode(0, frames), r(r_), g(g_), b(b_), layer(layer_) {}
-    virtual ~clFilterNode();
-    virtual void Draw();
-    unsigned char r, g, b;
-    char pad8B;
-    int layer;
-};
-}
 
 #include "game/types/TextManager.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
