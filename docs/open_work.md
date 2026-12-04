@@ -2594,6 +2594,9 @@ piece of the port's C++ ABI bridge) and from typed members.
   - clCSSceneAccoladeTA AccoladeTA_PoolTail: the strings match csSceneCoinMilage's FadeObj (nsMenuUtil::clMenuNode) + std::vector<FadeObj *> code (MslObject, <vector>); a natural fix would rebuild the unit as an MSL unit with that dead holder. Not tried yet (large, string-order risk).
   - Codegen pragmas each still needed (dropping one changes its function): clFlowCourse (3), csSceneCoinMilage ItemWnd_ShowItem (2), clMrrDisp2 ItemPanel_Draw, clEnemyThink AI_Collide, clCrsDisp dtor, EnmyFaceEffect FaceDrawModel_Draw (2); clEzMenu TickLevelFadeOut's opt_strength_reduction: functions compare equal without it but main.dol does not.
   - clCSSceneAccoladeTA pool tail: clSpriteNode's destructor is keyed in clCSPartsTARanking.cpp, so constructing nodes here would not emit their RTTI names; the names must come from RTTI records (dynamic_cast or typeid) of a dropped function, as in clFlowGpPlease. Not attempted further.
+  - ClSound SoundMgr_Play: each helper with its own queue cursor (a local in StopExistingVoice and in SoundQueue_Push): 78 off.
+  - amnet TracePacket: &g_amNetTrace[n & 7], g_amNetTrace + (n & 7), [n % 8], index local: Net_SendChannelImpl 18 off, Net_HandleIrqImpl 6 (same shape in amnet_priv.h).
+  - clFlowCard header split (12-04, lane 3, not started): tools/extab_runs.py still reports ~clStringNode (rank 58) as a run of its own between the CardEntry and CardBuy runs, while Draw__clStringNode (59) ends the CardEntry run. Under the -sym on model a section is created by its first generated function, so a file holding only ~clStringNode would come after every earlier-created section; together with the ~30 functions the non-deferred layout un-matches (12-02), the split was not attempted.
 
 ### Who is on what (2026-12-01 15:12Z)
 
