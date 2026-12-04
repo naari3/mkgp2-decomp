@@ -4819,27 +4819,9 @@ game/autodata/sdata2_806DABC8.c:
 	.sdata2     start:0x806DABC8 end:0x806DAD00
 
 game/CardReward.cpp:
-	.text       start:0x80209330 end:0x80209338
-
-game/CardReward_nm1.cpp:
-	extab       start:0x8001938C end:0x80019394
-	extabindex  start:0x80029A8C end:0x80029A98
-	.text       start:0x80209338 end:0x80209684
-
-game/CardRewardSnapshot.cpp:
-	extab       start:0x80019394 end:0x800193A4
-	extabindex  start:0x80029A98 end:0x80029AB0
-	.text       start:0x80209684 end:0x80209AC4
-
-game/CardReward_nm2.cpp:
-	extab       start:0x800193A4 end:0x800193AC
-	extabindex  start:0x80029AB0 end:0x80029ABC
-	.text       start:0x80209AC4 end:0x80209C88
-
-game/CardReward_nm2_tail.cpp:
-	extab       start:0x800193AC end:0x800193B4
-	extabindex  start:0x80029ABC end:0x80029AC8
-	.text       start:0x80209C88 end:0x80209FA4
+	extab       start:0x8001938C end:0x800193B4
+	extabindex  start:0x80029A8C end:0x80029AC8
+	.text       start:0x80209330 end:0x80209FA4
 	.rodata     start:0x803C2820 end:0x803C2840
 	.data       start:0x804EC568 end:0x804EC754
 

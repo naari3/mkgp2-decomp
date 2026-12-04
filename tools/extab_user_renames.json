@@ -6364,10 +6364,6 @@
     "@192": "@etb_8000D75C",
     "@246": "@etb_8000D764"
   },
-  "src/game/CardReward_nm1.cpp": {
-    "__nwa__FUl": "AllocArray",
-    "__dla__FPv": "MemoryManager_Free"
-  },
   "src/game/RaceDigitListInsert.cpp": {
     "@41": "@etb_8001DA3C",
     "@42": "@eti_8002B2F8"
@@ -6389,7 +6385,7 @@
     "@18": "@etb_8001F2B0",
     "@19": "@eti_8002BB68"
   },
-  "src/game/CardRewardSnapshot.cpp": {
+  "src/game/CardReward.cpp": {
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",
     "__nw__FUl": "Alloc",
@@ -7005,10 +7001,6 @@
     "@2442": "@eti_8002ABFC",
     "@1136": "@etb_8001C46C",
     "@1137": "@eti_8002AC08"
-  },
-  "src/game/CardReward_nm2_tail.cpp": {
-    "__nwa__FUl": "AllocArray",
-    "__dla__FPv": "MemoryManager_Free"
   },
   "src/game/TaMode_FrameUpdate.cpp": {
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
