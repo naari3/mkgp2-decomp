@@ -105,23 +105,23 @@ float LakituStart_Init_data_806CEDD0[2] = {
     1.0f, 0.0f
 };
 /* decl: char * / unsigned int */
-const char *KartDriver_InitFull_data_806CEDD8[1] = {
+const char *g_jointNameInfo[1] = {
     (const char *)&lbl_802EAC60
 };
 /* decl: char * / unsigned int */
-const char *KartDriver_InitFull_data_806CEDDC[1] = {
+const char *g_jointNameHandNull[1] = {
     (const char *)&lbl_802EAC84
 };
 /* decl: char * / unsigned int */
-const char *KartDriver_InitFull_data_806CEDE0[1] = {
+const char *g_jointNameHandGoo[1] = {
     (const char *)&lbl_802EACA8
 };
 /* decl: char * / unsigned int */
-const char *KartDriver_InitFull_data_806CEDE4[1] = {
+const char *g_jointNameHandPa[1] = {
     (const char *)&lbl_802EACC8
 };
 /* decl: char * / unsigned int */
-void *KartDriver_InitFull_data_806CEDE8[2] = {
+void *g_jointNameHead[2] = {
     (void *)&KartDriver_InitFull_rodata_802EACE8,
     0
 };
