@@ -1849,13 +1849,6 @@
     "@297": "@etb_80014B70",
     "@298": "@eti_80027F68"
   },
-  "src/game/KartInfoPanel.cpp": {
-    "__ct__13KartInfoPanelFi": "KartInfoPanel_Construct",
-    "__dt__9SpritePtrFv": "__dt__12SpriteHolderFv",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
-  },
   "src/game/clTPLLoad.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_Free",
@@ -5738,8 +5731,13 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/KartInfoPanel_Draw.cpp": {
-    "__dt__11TextManagerFv": "dtor_800869D0"
+  "src/game/KartInfoPanel.cpp": {
+    "__dt__11TextManagerFv": "dtor_800869D0",
+    "__ct__13KartInfoPanelFi": "KartInfoPanel_Construct",
+    "__dt__9SpritePtrFv": "__dt__12SpriteHolderFv",
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
   },
   "src/game/G2DLoad.cpp": {
     "__RTTI__Q29nsG2DLoad14clSprInterface": "lbl_806D00A0",
@@ -5865,6 +5863,7 @@
     "__ct__11BootDisplayFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
+    "@255": "extern:lbl_806D22A0",
     "@331": "extern:lbl_806D2298",
     "@927": "extern:lbl_806D22B8"
   },

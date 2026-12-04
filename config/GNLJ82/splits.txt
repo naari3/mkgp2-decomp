@@ -1984,14 +1984,9 @@ game/autodata/data_80421B30.c:
 	.data       start:0x80421B30 end:0x80421B84
 
 game/Item_RarryX.c:
-	extab       start:0x8000B84C end:0x8000B85C
-	extabindex  start:0x80024188 end:0x800241A0
-	.text       start:0x80107040 end:0x80107B00
-
-game/Item_Tick_BikuuriBallBurst.c:
-	extab       start:0x8000B85C end:0x8000B864
-	extabindex  start:0x800241A0 end:0x800241AC
-	.text       start:0x80107B00 end:0x80107C74
+	extab       start:0x8000B84C end:0x8000B864
+	extabindex  start:0x80024188 end:0x800241AC
+	.text       start:0x80107040 end:0x80107C74
 
 game/Item_Explosion.c:
 	extab       start:0x8000B864 end:0x8000B874
@@ -2011,21 +2006,10 @@ game/Item_PetitMonster.c:
 	.data       start:0x80421BB0 end:0x80421BD8
 
 game/Item_BossGaraga.c:
-	extab       start:0x8000B8A4 end:0x8000B8C4
-	extabindex  start:0x8002420C end:0x8002423C
-	.text       start:0x8010A384 end:0x8010B664
-	.data       start:0x80421BD8 end:0x80421C28
-
-game/Item_Tick_Killer2Shot.c:
-	extab       start:0x8000B8C4 end:0x8000B8D4
-	extabindex  start:0x8002423C end:0x80024254
-	.text       start:0x8010B664 end:0x8010BEE0
-	.data       start:0x80421C28 end:0x80421C50
-
-game/Item_Tick_Hou2.c:
-	extab       start:0x8000B8D4 end:0x8000B8DC
-	extabindex  start:0x80024254 end:0x80024260
-	.text       start:0x8010BEE0 end:0x8010BF20
+	extab       start:0x8000B8A4 end:0x8000B8DC
+	extabindex  start:0x8002420C end:0x80024260
+	.text       start:0x8010A384 end:0x8010BF20
+	.data       start:0x80421BD8 end:0x80421C50
 
 game/Item_Kumo.c:
 	extab       start:0x8000B8DC end:0x8000B8FC
@@ -2068,15 +2052,10 @@ game/Item_PrincessBird.c:
 	.data       start:0x80421D18 end:0x80421D40
 
 game/Item_BikuuriBall.c:
-	extab       start:0x8000B964 end:0x8000B974
-	extabindex  start:0x8002432C end:0x80024344
-	.text       start:0x80111D8C end:0x80112738
+	extab       start:0x8000B964 end:0x8000B97C
+	extabindex  start:0x8002432C end:0x80024350
+	.text       start:0x80111D8C end:0x8011297C
 	.data       start:0x80421D40 end:0x80421D64
-
-game/Item_Tick_Bero.c:
-	extab       start:0x8000B974 end:0x8000B97C
-	extabindex  start:0x80024344 end:0x80024350
-	.text       start:0x80112738 end:0x8011297C
 
 game/Item_Tick_Triple.c:
 	extab       start:0x8000B97C end:0x8000B984
@@ -2098,14 +2077,9 @@ game/Item_HigeMissile.c:
 	.text       start:0x80113114 end:0x80113F30
 
 game/Item_PumpShot.c:
-	extab       start:0x8000B9AC end:0x8000B9CC
-	extabindex  start:0x80024398 end:0x800243C8
-	.text       start:0x80113F30 end:0x801152B0
-
-game/Item_Tick_Pump.c:
-	extab       start:0x8000B9CC end:0x8000B9D4
-	extabindex  start:0x800243C8 end:0x800243D4
-	.text       start:0x801152B0 end:0x80115474
+	extab       start:0x8000B9AC end:0x8000B9D4
+	extabindex  start:0x80024398 end:0x800243D4
+	.text       start:0x80113F30 end:0x80115474
 	.data       start:0x80421DC8 end:0x80421F20
 
 game/autodata/data_80421F20.c:
@@ -2118,15 +2092,10 @@ game/Item_UsaMimi.c:
 	.data       start:0x80421FC0 end:0x80421FE0
 
 game/Item_GunyaGummi.c:
-	extab       start:0x8000B9F4 end:0x8000BA24
-	extabindex  start:0x80024404 end:0x8002444C
-	.text       start:0x80116120 end:0x801172D8
+	extab       start:0x8000B9F4 end:0x8000BA2C
+	extabindex  start:0x80024404 end:0x80024458
+	.text       start:0x80116120 end:0x80117494
 	.data       start:0x80421FE0 end:0x804220C4
-
-game/Item_Tick_EiyoDrink.c:
-	extab       start:0x8000BA24 end:0x8000BA2C
-	extabindex  start:0x8002444C end:0x80024458
-	.text       start:0x801172D8 end:0x80117494
 
 game/Item_NezumiBakudan.c:
 	extab       start:0x8000BA2C end:0x8000BA3C
@@ -3571,26 +3540,10 @@ game/autodata/sdata_806CFED0.c:
 game/autodata/rodata_8039E9F8.c:
 	.rodata     start:0x8039E9F8 end:0x8039EA10
 
-game/KartInfoPanel_Draw.cpp:
-	extab       start:0x80015474 end:0x8001549C
-	extabindex  start:0x80028178 end:0x80028184
-	.text       start:0x801D878C end:0x801D895C
-
-game/FKDrawView_SetAlpha.c:
-	.text       start:0x801D895C end:0x801D898C
-
-game/ItemInfoPanel_SetItem.c:
-	extab       start:0x8001549C end:0x800154A4
-	extabindex  start:0x80028184 end:0x80028190
-	.text       start:0x801D898C end:0x801D8A98
-
-game/FKDrawView_SetLayer.c:
-	.text       start:0x801D8A98 end:0x801D8AB4
-
 game/KartInfoPanel.cpp:
-	extab       start:0x800154A4 end:0x800154D0
-	extabindex  start:0x80028190 end:0x8002819C
-	.text       start:0x801D8AB4 end:0x801D8D3C
+	extab       start:0x80015474 end:0x800154D0
+	extabindex  start:0x80028178 end:0x8002819C
+	.text       start:0x801D878C end:0x801D8D3C
 
 game/CourseUiTables.c:
 	.text       start:0x801D8D3C end:0x801D8DF8
