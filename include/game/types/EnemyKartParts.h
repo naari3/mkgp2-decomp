@@ -10,17 +10,12 @@
 
 #include "game/types/KartDriver.h"
 #include "game/types/TornadoEffect.h"
+#include "game/types/KartAudioChannel.h"
 
 struct AIPosition {
     float x, y, z;
     AIPosition() {}
     ~AIPosition() {}
-};
-/* KartAudioChannel_Init / AudioChannel_DtorWithSeStop. */
-struct AIAudio {
-    char opaque[0x38];
-    AIAudio(int chara, unsigned char, unsigned char, int, float *);
-    ~AIAudio();
 };
 /* CollisionObject (0x58 bytes). */
 struct AIExtra {

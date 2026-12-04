@@ -148,7 +148,7 @@ if (p != q) { delete p; p = q; }
 struct AIKart : AIResponder, AIWarpResponder {
 AIOwn<KartDriver> driver;
 AIOwn<TornadoEffect> tornado;
-AIOwn<AIAudio> audio;
+AIOwn<KartAudioChannel> audio;
 AIOwn<AIExtra> extra;
 AIOwn<AIRun> run;
 AIOwn<AIItem> item;

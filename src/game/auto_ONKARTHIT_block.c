@@ -1742,6 +1742,7 @@ C_REGION_END
 /* ---- clCarObject and its parts ---- */
 #include "game/types/KartDriver.h"
 #include "game/types/TornadoEffect.h"
+#include "game/types/KartAudioChannel.h"
 class clCarObject;
 class clHitReaction;
 struct Vec3c {
@@ -1782,13 +1783,8 @@ struct Owned80052BCC {
 };
 struct Owned80052CC4 {
     char opaque[0x324];
-    Owned80052CC4(int, void *, struct Owned80052D40 *, float, float, float);
+    Owned80052CC4(int, void *, KartAudioChannel *, float, float, float);
     ~Owned80052CC4();
-};
-struct Owned80052D40 {
-    char opaque[0x38];
-    Owned80052D40(int, unsigned char, unsigned char, int, float *);
-    ~Owned80052D40();
 };
 void *operator new(size_t);
 void operator delete(void *) throw();
@@ -1851,9 +1847,9 @@ struct Holder80052CC4 {
     ~Holder80052CC4() throw();
 };
 struct Holder80052D40 {
-    Owned80052D40 *p; /* 0x0 */
-    Holder80052D40(Owned80052D40 *q) : p(q) {}
-    Owned80052D40 *get() const { return p; }
+    KartAudioChannel *p; /* 0x0 */
+    Holder80052D40(KartAudioChannel *q) : p(q) {}
+    KartAudioChannel *get() const { return p; }
     ~Holder80052D40() throw();
 };
 struct CarSubObject {
@@ -3958,9 +3954,9 @@ struct KartItemPlain {
     char opaque;
 };
 /* owned-pointer members (auto_ptr-like, inline throw() dtor) */
-struct KartItemOwn_Owned80052D40 {
-    Owned80052D40 *p;
-    ~KartItemOwn_Owned80052D40() throw() { delete p; }
+struct KartItemOwn_Audio {
+    KartAudioChannel *p;
+    ~KartItemOwn_Audio() throw() { delete p; }
 };
 struct KartItemOwn_Owned80052CC4 {
     Owned80052CC4 *p;
@@ -4020,7 +4016,7 @@ struct KartItemObj {
     char pad_0x10[0x10];                        /* 0x10 */
     unsigned char f20;                          /* 0x20 */
     unsigned char f21;                          /* 0x21 */
-    KartItemOwn_Owned80052D40 audio;           /* 0x24 */
+    KartItemOwn_Audio audio;           /* 0x24 */
     KartItemOwn_Owned80052CC4 car;             /* 0x28 */
     KartItemOwn_Driver driver;          /* 0x2c */
     KartItemOwn_Owned80052BCC input;           /* 0x30 */
@@ -4085,7 +4081,7 @@ extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 si
         self->input.~KartItemOwn_Owned80052BCC();
         self->driver.~KartItemOwn_Driver();
         self->car.~KartItemOwn_Owned80052CC4();
-        self->audio.~KartItemOwn_Owned80052D40();
+        self->audio.~KartItemOwn_Audio();
         ((void (*)(void *, int))__dt__13clHitReactionFv)(&self->warpVptr, 0);
         ((void (*)(void *, int))__dt__18clItemBoxResponderFv)(self, 0);
         if (flag > 0) {
@@ -4106,7 +4102,7 @@ C_REGION_END
 clCarObject::clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag)
     : clItemBoxResponder(&position), clHitReaction(),
       slot10(slot), character14(character), arg18(a18), arg1c(a1c), isPlayer20(isPlayer), flag21(flag),
-      audio(new ((const char *)lbl_806D27DC, 0x180) Owned80052D40(character14, isPlayer, isPlayer,
+      audio(new ((const char *)lbl_806D27DC, 0x180) KartAudioChannel(character14, isPlayer, isPlayer,
             ((int (*)(int))GetKartStartSlot)(slot10), matrix)),
       movement(new ((const char *)lbl_806D27DC, 0x181) Owned80052CC4(slot10,
             ((void *(*)(int, int, int, int))GetKartParamBlock)(character14, arg18, arg1c, pathId), audio.get(), x, y, z)),
