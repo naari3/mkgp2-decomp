@@ -295,20 +295,59 @@ rename sections). What it showed:
   0, 640, 480, 1, 2048, ... while the target is 640, 480, 2048, 1024, 0, 1,
   512, ...; int arguments for the viewport did not change it. Left as four
   units.
-- 0x80181790 DebugDrawMObj + MObjBuffer + DListUtil (-inline deferred): joined
-  (attempt in /mnt/project-files/decomp/attempts/
-  DListUtil_DebugDrawMObj_MObjBuffer_merge_attempt.c) every function matches
-  except one recursion: under deferred inlining `#pragma inline_depth` is
-  read once at the end of the unit, not per function. JObjTree_SetMObjBuffers
-  needs depth 3 (its target expands 3 tree levels) while
-  JObjTree_SetAdjustColorAlpha needs 5 or more (5 levels; 0x2D4 bytes). The
-  two have the same shape, so one depth cannot give both. Inline wrappers on
-  the recursive call (one: 0x2F0, two: 0x270, target 0x25C) did not get
-  there. Left as three units.
+- 0x80181790 DebugDrawMObj + MObjBuffer + DListUtil (-inline deferred): merged
+  2026-12-04 into game/miyazakishare/DListUtil.c together with the two DObj
+  getter units behind it; the recursion depth comes from compiled-out
+  assertions, not `inline_depth` (docs/thread_tips.md, "Draw utility TU,
+  solved").
 - 0x8011D890 Resource_LoadTexUV + ResourceSlot + SpriteHandlePool +
   SpriteHandle: merged 2026-12-04 into game/SpriteHandle.cpp (GC/2.6). One
   marked fakematch is left (`auto_inline off` around ResourceSlot_Load) and
   the float pool is not owned yet; docs/thread_tips.md, "Sprite handle TU".
+
+Units that span a float pool boundary (`float_pool_bounds.py --check`, lane 1
+below 0x80180000, 2026-12-04). Most of the 44 hits are false positives: the
+check counts a read of any earlier pool entry. /mnt/project-files/decomp/tools/realspan.py
+restarts the scan at each unit's start and keeps only repeats inside the unit
+(6 hits). Before splitting, check the extab order: an entry of a late function
+sitting among early ones (a "reversed extab group") proves one TU, and dtk
+refuses a split there anyway.
+- ResourceTable_GetFlagsByte.c: real. NokoNokoChallenge_HandleBrakeInput reads
+  .sdata2 0x806D6E40, after MiniGame.c's named step-table end markers, so it,
+  NokoNokoChallenge.c and NokoNokoChallenge_TransitionToResult.c joined
+  MiniGame.c (3e541db30; the C pieces under `#pragma cplusplus off`).
+- clCpop.cpp: one TU. clCpopSuccess::Finish's extab entry (0x8001A56C) lies
+  between ~TextRow's and clCpop's, so TextRow is generated inside clCpop.cpp;
+  the 1.0f at 0x806DAED0 and again at 0x806DAED8 is not a TU boundary.
+- clCSSceneAttract.cpp: one TU. The extab entries for clTaskInterface's dtor
+  and CardBrowseList_ctor (the last functions) sit at 0x8000E8D4..0x8000E8EC,
+  among the first functions' entries.
+- Lane 2 did the rest: clMnLabel (FlowFaderF_ctor moved to clMnBackTask,
+  18eaab40a); clMnYesNoWindow, FaceEffect and BBox are false positives
+  (docs/thread_tips.md).
+
+Lane 1's own fakematch marks (2026-12-04):
+- clFlowEntry_Poll: removed (76edf61e1). The unit is now built with
+  `-inline deferred,noauto` instead of an `auto_inline off` pragma around Poll.
+- clMnYesNoWindow_Create: kept. With `-inline deferred,noauto` the unit stops
+  inlining its implicit and template destructors (clMnSelYes/clMnSelNo dtors,
+  the VHolder and counter dtors come out of line), so `deferred,auto` and the
+  pragma around Create stay.
+
+Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and up):
+- RaceHudResultTA PrintClassNames -> dynamic_cast type checks (the ASSUMED
+  rule of 12-02 12:55Z): with one check for clCSResultTA and one for
+  clCSPartsAppearGhost the .rodata names land in the target order, but the
+  checks emit AppearGhost's base lists in .data ahead of clCSResultTA's vtable
+  (target: after it; the vtables come out at the end of the TU, after any
+  parse-time cast). Kept.
+- clCSScenePlayDemo PrintClassName -> `dynamic_cast<clCSScenePlayDemo *>(clSceneInterface *)`:
+  the names come out derived first, the target has "clSceneInterface" first. Kept.
+- CardCreate_Page SwitchTest_Page without `opt_propagation off`, both with
+  `phase` reused and with its own `accel` local: r26/r27 and the pedal
+  registers still differ. Kept.
+- clCSSceneCourceAdj Update: `g_adjCourseModels + g_adjCourse`, `entry +=`
+  and `&g_adjCourseModels[course]` all swap r0/r4 (index and table base). Kept.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
@@ -1281,6 +1320,21 @@ Tried without result this round:
     middle; the old entry had all three last. mwld 1.3.2 seems to need every
     dropped entry after the kept ones, and which weak copies get dropped is
     not visible in the object. Reverted.
+    (12-04, lane 3) Two more tries, both reverted. (a) ~clMapAnimBase as
+    an ordinary definition in an .inc included at the END of the file, with
+    -sym on and no order entry: links, extab and .text come out in the
+    target order, but the three vtables (.data) and RTTI (.sdata) come out
+    reversed (Base, HSD, clMapAnim; target clMapAnim, HSD, Base): a vtable
+    is emitted when its key function is generated, so the target's Base
+    vtable being last means ~clMapAnimBase had no key function, i.e. the
+    in-class inline model is right. (b) In-class ~clMapAnimBase plus a
+    non-static `inline` AddAnimated: AddAnimated is no longer emitted,
+    .data/.sdata match, extab order is AddInstances, ~ChildVector (weak,
+    not in the target), ~clMapAnimBase, AddTracks (dropped), ...; mwld
+    still stops with ELF_gen.c 819 although the first entry is kept, so
+    819 is about dropped entries before kept ones in general. Next idea:
+    find why our build emits an out-of-line ~ChildVector (the target has
+    none in this unit's extab) and keep AddTracks from being emitted.
   - StrPcb_Lifetime_nm1: SOLVED (12-02) with ~StrPcbBuffer defined in a
     header included after StrPcb_Shutdown and -sym on. Same for
     clFlowCourse (fn_801D1684). A function whose extab entry is earlier than
@@ -1886,11 +1940,24 @@ piece of the port's C++ ABI bridge) and from typed members.
   in the header instead. clMnSystem01Battle + Single: Single needs
   Battle's -inline deferred,noauto; with its functions in reverse order the
   text lines up but its .data (vtables, RTTI) comes out in another order.
+  They are two units: Battle's .data is RTTI, vtable, then its three
+  switch tables (deferred: vtables before any function body), Single's is
+  its three switch tables, then RTTI and vtable (vtable at the end of the
+  TU). One TU gives both vtables before all six tables (deferred) or after
+  them (not deferred), never the target's interleaving.
   clCSSceneEnding_Update + resultscene: Ending_Update builds byte-identical
   with resultscene's flags (GC/2.6), but FlowScene.h (Ending's headers) and
   resultscene_shared.h declare the TexMgr_* functions with different
   parameter types (TextManager * vs void *), and resultscene_nm1.cpp passes
   void * labels; one set of declarations has to come first.
+  TornadoEffect (12-04): one include/game/types/TornadoEffect.h for
+  TornadoEffect.c, clCGameKP, the eight demo scenes (was DemoTornado),
+  clEnemyThink / ThinkBoxCreate / clEnemyItemDegu (AITornado) and
+  auto_ONKARTHIT_block.c (Owned80052B50); their kart views (DemoDriverBase,
+  AIDriver, Owned80052C48) became KartDriver, which declares its C++ ctor
+  and dtor under __cplusplus. Left: KartDriver_New_Full.c's KartFullDriver,
+  the ctor's own TU, derives from a 0x380-byte KartFullDisplay whose ctor is
+  DisplayStruct_Init; KartDriver would need that base first.
   Duplicate types left by lane 2 (12-03), with the reason: CarObject (7
   copies) is the RTTI class clCarObject, defined in the claimed
   auto_ONKARTHIT_block.c; one header needs that unit. KartRender (6) is a
@@ -2395,6 +2462,23 @@ piece of the port's C++ ABI bridge) and from typed members.
     - fn_80291134 (amsrv_nm1) without `opt_common_subs off`: 60 lines.
     - fn_8019ADF4 ApplyHorizontalForce written plainly changes the whole
       function (236 lines); it depends on the volatile locals around it.
+
+- Fakematch retries, lane 3 (2026-12-04, marks at 0x80180000 and up; lane 1
+  has the rest). Landed: ISESlot (auto_inline pragma -> unit flag
+  `-inline noauto`), KartMovement (Turn's inline_max_size pragma -> unit
+  flag `-pragma "inline_max_size(100000)"`). Natural code tried and failed:
+  - clEnemyRunInterface SetScaledWallVector: `out.set(x,y,z); out.x *= scale; ...` 18 instr off; a temp vector then one scaled set: far off.
+  - clEnemyRunInterface KartCollisionCheck switch: `if (HasCollisionFlag(...)) return 1;`, `... != 0`, `(flags & 0x10000000ULL) != 0`: 40 instr off each (6 shorter).
+  - clFlowRound RoundTiles_SetState opt_common_subs: unit-wide `-pragma "opt_common_subs off"` breaks Update/ctor/dtor; ternary, if/else, `offset = -offset` without the pragma: 24-164 off.
+  - FlowPanel: SetPos with icon->y = position.y: 46 off; Open with icon->Show(position.x, position.y, ..) or FKShowIcon at the call: 8 off (f0/f1 swapped for x/y).
+  - ItemAliasSprite::Draw: DrawPrimarySprite(this) with self = this before/after, const self, static non-inline helper: 94 of 104 off (receiver stays out of r31).
+  - amsrv: unit-wide -pragma "opt_common_subs off" keeps WriteMemBlock/ReadMemBlock (and 6 others) but breaks the other 6 functions; a TU split around the two block handlers would fit the setting but there is no data/pool evidence for it.
+  - NamCamFlow NamCam_TickCountdown: `--self->timer; UiSE_TimeVoice(self->timer);` 90 off; `UiSE_TimeVoice(--self->timer)` and `(self->timer -= 1)` 5 off (no reload after the store: target stores r0 then reloads r3); reference/pointer decrement 90 off.
+  - NamCamFlow clEzNamCam2 ctor labels: direct table args, x/y locals, plain y local: 16 off each.
+  - TaPassword ShufflePacked: `swap = g_taPasswordSwaps[schedule]` and `&...[schedule][0]`: 10 off in TaPassword_Build.
+  - clRipple MorphNode ctor: `cur=n` (before/after h/sz, or in the for-init in several orders): 3 off, `mr r31,r27` scheduled 3 slots early; indexing n->X[i] instead of the cur stride: 7 off.
+  - clDNStartDino SetEmberPosition: a plain (non-volatile) reference to ember->vel: Hinoko::Spawn 26 off.
+  - Sprite.c SpriteAnim_DrawFrames: the opt_loop_invariants pragma is scoped to this one function (push/pop); as a unit flag it breaks SampleTree, Preload and Load.
 
 ### Who is on what (2026-12-01 15:12Z)
 

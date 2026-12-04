@@ -459,14 +459,7 @@ struct InputCmd; struct TornadoEffect; struct KPRival;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HUD; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
-struct KartDriver {
-    char pad0[0x238];
-    int x238;
-    char pad23C[0x304 - 0x23C];
-    void *itemBus;  /* the kart's ItemEffectBus */
-    char pad308[0x384 - 0x308];
-    KartDriver(int disp, int chara, void *start, int a, int b, int c);
-};
+#include "game/types/KartDriver.h"
 #include "game/types/clCGame.h"
 /* Koopa coin challenge (MiniGame). The destructor is declared first, so it
  * is the key function: see the note at its definition. */
@@ -1825,11 +1818,8 @@ struct InputCmd { char data[0x30]; InputCmd(int frames); };
 struct PlayerDriver : KartDriver {
     PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
 };
-struct TornadoEffect {
-    char data[0x154];
-    TornadoEffect(int a, KartDriver *drv, float x, float y, int chara, int b, float z);
-};
-struct KartAudioChannel { char data[0x38]; KartAudioChannel(int chara, int a, int b, int c, int d); };
+#include "game/types/TornadoEffect.h"
+#include "game/types/KartAudioChannel.h"
 struct KPRival {
     char pad0[0x164];
     int x164;
@@ -1921,7 +1911,7 @@ clCGameKP::clCGameKP() {
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
-    driver->x238 = 1;
+    driver->visible_238 = 1;
     tornado = new TornadoEffect(1, driver, lbl_806D7150, lbl_806D7150, g_characterId, 1, lbl_806D7150);
     TireEffect_ResetSpin(tornado, lbl_806D7150, lbl_806D7140);
     TornadoEffect_SetColorPairC8CC(tornado, 1, 1);

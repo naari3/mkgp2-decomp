@@ -13,11 +13,7 @@ struct PhysicsCollisionVec {
     ~PhysicsCollisionVec() {}
     void set(float a, float b, float c) { x = a; y = b; z = c; }
 };
-struct PhysicsCollisionShape {
-    char storage[0x58];
-    PhysicsCollisionShape(int, int);
-    ~PhysicsCollisionShape();
-};
+#include "game/types/CollisionObject.h"
 struct PhysicsCollisionCar {
     virtual void Slot08();
     virtual void Slot0C();
@@ -68,8 +64,8 @@ float *CarObject_GetTransformMatrix(void *);
 void *CarObject_GetRenderObj(void *);
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void HSD_MtxGetRotation(const void *, void *);
-void CollisionObject_SetBox(PhysicsCollisionShape *, PhysicsPlainVec *, PhysicsPlainVec *, float, float, float);
-float CollisionTest_CalcPenetration(void *, PhysicsCollisionShape *, void *);
+void CollisionObject_SetBox(CollisionObject *, PhysicsPlainVec *, PhysicsPlainVec *, float, float, float);
+float CollisionTest_CalcPenetration(void *, CollisionObject *, void *);
 void Vec3_Subtract(const void *, const void *, void *);
 void Vec3_Normalize(const void *, void *);
 float Vec3_Distance(const void *, const void *);

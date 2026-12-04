@@ -120,11 +120,7 @@ return new clEnemyThinkBoxVScli;
 #pragma use_lmw_stmw on
 void *operator new(size_t);
 void operator delete(void *) throw();
-struct AIPosition {
-float x, y, z;
-AIPosition() {}
-~AIPosition() {}
-};
+#include "game/types/EnemyKartParts.h"
 struct AIResponder {
 void *vptr;
 char state[8];
@@ -136,53 +132,10 @@ void *vptr;
 AIWarpResponder();
 ~AIWarpResponder();
 };
-struct AIDriver {
-char opaque[0x308];
-AIWarpResponder *warp;
-char tail[0x384-0x30c];
-AIDriver(int, void *, float *, int, int, int);
-~AIDriver();
-};
-struct AITornado {
-char opaque[0x154];
-AITornado(int, AIDriver *, void *, int, float, float, float);
-~AITornado();
-};
-struct AIAudio {
-char opaque[0x38];
-AIAudio(void *, unsigned char, unsigned char, int, float *);
-~AIAudio();
-};
-struct AIExtra {
-char opaque[0x58];
-AIExtra(int, int);
-~AIExtra();
-};
-struct AIRun {
-virtual ~AIRun();
-};
-struct AIRun2 : AIRun {
-char opaque[0x194];
-AIRun2(AIDriver *, AITornado *, int, int, int);
-};
-struct AIRun1 : AIRun {
-char opaque[0x194];
-AIRun1(AIDriver *, AITornado *, int, int, int);
-};
 struct AIItem {
 virtual ~AIItem();
 char opaque[0x28];
-AIItem(AIDriver *, AITornado *, int, int);
-};
-struct AISteering {
-char opaque[0x118];
-AISteering(AIDriver *, AITornado *);
-~AISteering();
-};
-struct AIAux {
-char opaque[0x8c];
-AIAux(AIDriver *, AITornado *);
-~AIAux();
+AIItem(KartDriver *, TornadoEffect *, int, int);
 };
 template<class T> struct AIOwn {
 T *p;
@@ -193,10 +146,10 @@ if (p != q) { delete p; p = q; }
 }
 };
 struct AIKart : AIResponder, AIWarpResponder {
-AIOwn<AIDriver> driver;
-AIOwn<AITornado> tornado;
-AIOwn<AIAudio> audio;
-AIOwn<AIExtra> extra;
+AIOwn<KartDriver> driver;
+AIOwn<TornadoEffect> tornado;
+AIOwn<KartAudioChannel> audio;
+AIOwn<CollisionObject> extra;
 AIOwn<AIRun> run;
 AIOwn<AIItem> item;
 AIOwn<AISteering> steering;
@@ -212,7 +165,7 @@ int f98, f9c, fa0;
 float fa4;
 int fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
 int fd0, fd4, fd8, fdc, fe0, fe4, fe8, fec, ff0;
-AIKart(void *, int, int, int);
+AIKart(int, int, int, int);
 };
 struct ThinkBoxBase;
 extern "C"{
@@ -233,7 +186,7 @@ int AI_GetPathId(AIKart *);
 void *KartController_GetRenderObj_p16(AIKart *);
 void *GetKartTuningEntry(void *, int, int, int);
 void AI_SetAvoidance(AIKart *, int);
-void fn_801E6E20(AIKart *);
+void AI_PickRunChance(AIKart *);
 void *CarObjects_FindByEventType(int, int *);
 ThinkBoxBase *ThinkBox_Create_p16();
 }
@@ -276,7 +229,7 @@ int driver = RaceSlot_GetDriverId(i);
 if (driver == 6) {
 int character = GetKartSlotCharId(i);
 if (g_pathSystem && !Read_U32[i]) {
-AIKart *ctrl = new AIKart((void *)character, i, flag, i);
+AIKart *ctrl = new AIKart(character, i, flag, i);
 Read_U32[i] = ctrl;
 g_aiPairRecords[i].kartId = AI_GetPathId(ctrl);
 g_aiPairRecords[i].driver = KartController_GetRenderObj_p16(ctrl);
@@ -285,7 +238,7 @@ SlotTuning *tuning = GetSlotTuning(i);
 if (tuning->mode == 1) AI_SetAvoidance(ctrl, 0);
 else AI_SetAvoidance(ctrl, 1);
 } else AI_SetAvoidance(ctrl, 0);
-fn_801E6E20(ctrl);
+AI_PickRunChance(ctrl);
 }
 } else if (driver >= 0 && driver <= 3) {
 g_aiPairRecords[i].driver = CarObjects_FindByEventType(driver, &g_aiPairRecords[i].kartId);
@@ -569,21 +522,6 @@ void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 float Vec3_Magnitude(const Vec *v);
 float Vec3_Dot(const Vec *a, const Vec *b);
 }
-struct CollisionObject {
-unsigned char hit;
-CollisionObject *other;
-float depth;
-Vec normal;
-Vec contact;
-CollisionObject *next;
-int type;
-int playerDistance;
-float radius;
-Vec half;
-Vec rot;
-Vec pos;
-~CollisionObject();
-};
 struct AIFrameOwner : AISpeedOwner {
 char opaque10[8];
 unsigned char flag18, flag19;
@@ -1059,26 +997,7 @@ GPSetSpeed(ctrl, min, max);
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 C_REGION_BEGIN
-typedef unsigned long long ItemEffectMask;
-typedef struct ItemEffectBus {
-void *driver;
-unsigned char bonkPending;
-unsigned char pad05[3];
-unsigned int eventFlags;
-unsigned int pad0C;
-ItemEffectMask mask;
-ItemEffectMask snapshot;
-unsigned char positionPending;
-unsigned char pad21[3];
-float timer24;
-float timer28;
-int actionMode;
-float position[3];
-float bonkPosition[3];
-float timer48;
-int pad4C;
-int tornadoCooldown;
-} ItemEffectBus;
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 typedef struct KartObj KartObj;
 struct KartObj {
@@ -1165,14 +1084,6 @@ C_REGION_END
 /* ==== game/AI_UpdateItemUseLogic.cpp (0x801ea2fc) ==== */
 #pragma use_lmw_stmw on
 #include "game/types/Vec3.h"
-typedef struct KartMovement {
-unsigned char _pad00[0x40];
-Vec3 posXYZ;
-Vec3 prevPos;
-unsigned char _pad58[0x88 - 0x58];
-Vec3 orientMatTrans;
-unsigned char _pad94[0x324 - 0x94];
-} KartMovement;
 struct AIItemController {
 char pad[0xEC];
 int itemTimer;

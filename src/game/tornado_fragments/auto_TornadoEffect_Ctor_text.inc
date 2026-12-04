@@ -9,16 +9,16 @@ extern const float lbl_806D28E0;
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
-TornadoEffect::TornadoEffect(unsigned char a, int b, float x, float y, int c, unsigned char d, float z)
+TornadoEffect::TornadoEffect(unsigned char a, KartDriver *b, float x, float y, int c, unsigned char d, float z)
 {
     mode = a;
     characterId = c;
     tireEffectsEnabled = d;
-    xC = b;
-    x10 = 0;
+    driver = b;
+    effect = 0;
     x14 = 0;
     wheelHeight = lbl_806D28E0;
-    xA8 = 0;
+    model = 0;
     TornadoEffect_InitDetails(this, b, x, y, z);
 }
 #pragma exceptions reset

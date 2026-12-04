@@ -141,6 +141,11 @@ struct KartDriver {
     /* 0x378 */ struct KartHelper *rubDisp;  /* clRubDisp, drawn while rubDispId != -1 */
     /* 0x37C */ unsigned char pad_37C[0x4];
     /* 0x380 */ struct KartHelper *rubStar;  /* clRubStar */
+#ifdef __cplusplus
+    /* KartDriver_New_Full; start is the start matrix. */
+    KartDriver(int disp, int chara, void *start, int a, int b, int c);
+    ~KartDriver(); /* KartDriver_Dtor */
+#endif
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

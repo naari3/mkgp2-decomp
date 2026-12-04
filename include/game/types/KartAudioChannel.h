@@ -25,6 +25,11 @@ struct KartAudioChannel {
     /* 0x02C */ int stopTimer;
     /* 0x030 */ int skidState;  /* also: jumpKind */
     /* 0x034 */ int surfaceSE;
+#ifdef __cplusplus
+    /* KartAudioChannel_Init / AudioChannel_DtorWithSeStop. */
+    KartAudioChannel(int chara, unsigned char player, unsigned char enabled, int slot, float *mtx);
+    ~KartAudioChannel();
+#endif
 };
 
 #endif /* GAME_TYPES_KARTAUDIOCHANNEL_H */

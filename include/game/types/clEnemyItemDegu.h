@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLENEMYITEMDEGU_H
 #define GAME_TYPES_CLENEMYITEMDEGU_H
 #include "game/types/clEnemyItemInterface.h"
-struct AIDriver; struct AITornado;
+struct KartDriver; struct TornadoEffect;
 class clEnemyItemDegu : public clEnemyItemInterface {
 public:
     virtual ~clEnemyItemDegu();
@@ -10,7 +10,7 @@ public:
     virtual void ResetTarget();
     virtual bool CanUse();
     virtual int IsEnabled();
-    clEnemyItemDegu(AIDriver *, AITornado *, int, int);
+    clEnemyItemDegu(KartDriver *, TornadoEffect *, int, int);
     unsigned int GetItemType();
     unsigned int HasItem();
     unsigned int GetEffectCategory();

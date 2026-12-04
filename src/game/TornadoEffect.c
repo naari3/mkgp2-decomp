@@ -11,7 +11,6 @@ extern const float lbl_806D28CC; /* 1.0f */
 extern const float lbl_806D28D0;
 extern const float lbl_806D28F8;
 extern unsigned int TornadoEffect_rodata_802EDC30[];
-#define TE_PTR(p, o) (*(void **)((char *)(p) + (o)))
 #define TE_SPAWN_POS (*(const Vec *)TornadoEffect_rodata_802EDC30)
 void DrawEffect_SetBytePairD4D5(void *, signed char, signed char);
 void DrawEffect_SetByte10C(void *, int);
@@ -34,65 +33,8 @@ void Object_RenderJObjTree(void *, int);
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/types/TornadoEffect.h"
 typedef struct TornadoEffect TornadoEffect;
-struct TEVec3 {
-    float x, y, z;
-    TEVec3() {}
-    ~TEVec3();
-};
-
-struct TornadoEffect {
-    unsigned char mode;
-    int characterId;
-    unsigned char tireEffectsEnabled;
-    /* These four-byte slots are also used by the GameCube-format callers. */
-    int xC;
-    int x10;
-    int x14;
-    float wheelHeight;
-    float modelMatrix[16];
-    TEVec3 matrixRow;
-    float localMatrix[16];
-    int xA8;
-    float steer;
-    float initialTireStrength;
-    unsigned char fullTireStrength;
-    float tireStrength;
-    float tireRate;
-    unsigned char suppressTireEffect;
-    float pendingTireStrength;
-    int leftTerrainType;
-    int rightTerrainType;
-    unsigned char flagD0, flagD1, warpTransit;
-    int scaleMode;
-    char padD8[8];
-    TEVec3 targetScale;
-    TEVec3 scale;
-    unsigned char flagF8;
-    float valueFC;
-    int renderFrames;
-    int wheelScaleMode;
-    float targetWheelScale;
-    float wheelScale;
-    float wheelScaleStep;
-    float spinAngle;
-    float previousSpinAngle;
-    float targetLean;
-    float lean;
-    int visualState;
-    int secondaryVisualState;
-    unsigned char drawSpecialEffect;
-    int visualStateFrames;
-    int secondaryVisualStateFrames;
-    int itemCooldown;
-    int warpFrames;
-    int shadowAreaFrames;
-    int scaleChange;
-    int wheelScaleChange;
-    int primaryItem;
-    int secondaryItem;
-    TornadoEffect(unsigned char a, int b, float x, float y, int c, unsigned char d, float z);
-};
 
 #pragma cplusplus off
 
