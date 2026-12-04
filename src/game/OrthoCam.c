@@ -37,14 +37,6 @@ typedef struct CamHolder {
     HsdRefObj *obj;
 } CamHolder;
 
-extern float lbl_806D74A0;
-extern float lbl_806D74A4;
-extern float lbl_806D74A8;
-extern float lbl_806D74AC;
-extern float lbl_806D74B0;
-extern float lbl_806D74B4;
-extern float lbl_806D74B8;
-extern float lbl_806D74BC;
 extern unsigned int g_orthoCamRefCount;
 extern CamView *g_orthoCamView;
 
@@ -62,14 +54,14 @@ extern void MemoryManager_TimedFree(void *p);
 
 float CamView_GetFov(CamView *v) {
     if (v->cobj == 0) {
-        return lbl_806D74A0;
+        return 0.0f;
     }
-    return lbl_806D74A4 * (float)atan(v->c / HSD_CObjGetNear(v->cobj));
+    return 2.0f * (float)atan(v->c / HSD_CObjGetNear(v->cobj));
 }
 
 float CamView_GetAspect(CamView *v) {
     if (v->cobj == 0) {
-        return lbl_806D74A0;
+        return 0.0f;
     }
     return (v->a - v->b) / (v->d - v->c);
 }
@@ -78,8 +70,8 @@ void CamView_ShiftFrustum(CamView *v, float x, float y) {
     float dx;
     float dy;
     if (v->cobj) {
-        dx = ((x - lbl_806D74A8) / lbl_806D74AC) * (v->a - v->b);
-        dy = ((y - lbl_806D74B0) / lbl_806D74B4) * (v->c - v->d);
+        dx = ((x - 320.0f) / 640.0f) * (v->a - v->b);
+        dy = ((y - 240.0f) / 480.0f) * (v->c - v->d);
         HSD_CObjSetFrustum(v->cobj, v->c + dy, v->d + dy, v->a + dx, v->b + dx);
     }
 }
@@ -182,7 +174,7 @@ struct OrthoCamObj {
         if (cobj) {
             HSD_CObjGetPerspective(cobj, &sx, &sy);
             aspect = HSD_CObjGetNear(cobj);
-            sx = tan(lbl_806D74B8 * (lbl_806D74BC * sx));
+            sx = tan(0.5f * (0.017453292f * sx));
             b = aspect * (sx * sy);
             c = aspect * sx;
             a = -b;

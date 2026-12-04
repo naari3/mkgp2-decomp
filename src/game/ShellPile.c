@@ -9,17 +9,6 @@
  * owning kart's motion, and fades out after 30 frames. */
 
 extern unsigned char ShellPile_data_8041EEC0[];
-extern const float lbl_806D5B60;
-extern const float lbl_806D5B64;
-extern const float lbl_806D5B68;
-extern const float lbl_806D5B6C;
-extern const float lbl_806D5B70;
-extern const float lbl_806D5B74;
-extern const float lbl_806D5B78;
-extern const float lbl_806D5B7C;
-extern const float lbl_806D5B80;
-extern const float lbl_806D5B84;
-extern const float lbl_806D5B88;
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
@@ -95,10 +84,10 @@ void ShellPilePiece_Tick(ItemObject *self)
         }
         SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[self->variant].joint, 0x10, 0);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        Vec2_RotateY(&self->velocity, &self->velocity, lbl_806D5B60 * Rand_RangeFloat(lbl_806D5B64, lbl_806D5B68));
+        Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-15.0f), 15.0f));
         w->u14.spin = Vec3_Magnitude_Wrapper(&self->velocity);
         w->u18.angle = Vec3_ToYaw(&self->velocity);
-        Vec3_Scale(lbl_806D5B6C * Rand_RangeFloat(lbl_806D5B70, lbl_806D5B74), &self->velocity, &self->velocity);
+        Vec3_Scale(0.2f * Rand_RangeFloat(0.7f, 1.3f), &self->velocity, &self->velocity);
         self->velocity.y = FAbs_FloatAsDouble(self->velocity.y);
         w->timers[0] = 30;
         if (w->target != 0) {
@@ -114,10 +103,10 @@ void ShellPilePiece_Tick(ItemObject *self)
     } else {
         self->sprite.animated = 1;
     }
-    self->velocity.y = self->velocity.y - lbl_806D5B78 * w->u14.spin;
+    self->velocity.y = self->velocity.y - 0.01f * w->u14.spin;
     if (w->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - lbl_806D5B7C;
-        if (self->sprite.alpha < lbl_806D5B80) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
             SpriteSlot_Container_Free(self);
             return;
         }
@@ -133,11 +122,11 @@ void ShellPilePiece_Tick(ItemObject *self)
         Vec3_Copy(&w->anchor, &cur);
     }
     Mtx44_GetTranslation_ColMajor(&self->position, m);
-    Vec3_Scale(lbl_806D5B84, &half, &self->position);
+    Vec3_Scale((-1.0f), &half, &self->position);
     t2 = half;
     Mtx44_Translate(m, m, &t2);
     Matrix4_PreMultiplyRotY(-w->u18.angle, m, m);
-    Matrix4_PreMultiplyRotX(lbl_806D5B88 * w->u14.spin, m, m);
+    Matrix4_PreMultiplyRotX(0.005235987f * w->u14.spin, m, m);
     Matrix4_PreMultiplyRotY(w->u18.angle, m, m);
     t3 = self->position;
     Mtx44_Translate(m, m, &t3);

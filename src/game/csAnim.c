@@ -19,18 +19,7 @@ C_REGION_BEGIN
 
 C_REGION_END
 #pragma cplusplus on
-#include "game/types/ResCtrl.h"
-
-struct clCSAnim {
-    int id;
-    clCSAnim *next;
-    int flags;
-    int frame;
-    int index;
-    CSAnimKey *keys;
-    ResCtrl res; /* 0x18: the sprite this node animates */
-    ~clCSAnim();
-};
+#include "game/types/clCSAnim.h"
 #pragma cplusplus off
 C_REGION_BEGIN
 typedef struct clCSAnim clCSAnim;

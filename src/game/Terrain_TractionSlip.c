@@ -4,11 +4,6 @@
  */
 extern int g_cupId;
 extern int g_courseVariantIdx;
-extern const float lbl_806D48B0;
-extern const float lbl_806D48B4;
-extern const float lbl_806D48B8;
-extern const float lbl_806D48BC;
-extern const float lbl_806D48C0;
 
 static inline unsigned int Terrain_PatchHi(unsigned int flags)
 {
@@ -27,12 +22,12 @@ static inline float Terrain_TractionForFlags(unsigned int flags)
 {
     unsigned int f = flags & 0x500000;
     if (f & 0x100000) {
-        return lbl_806D48B0;
+        return 0.56f;
     }
     if (f & 0x400000) {
-        return lbl_806D48B4;
+        return 0.42000002f;
     }
-    return lbl_806D48B8;
+    return 1.0f;
 }
 
 float Terrain_GetTractionFactor(unsigned int flags)
@@ -51,15 +46,15 @@ float Terrain_GetTractionFactor(unsigned int flags)
 static inline float Terrain_SlipForFlags(unsigned int flags, int cup)
 {
     unsigned int f = flags & 0xA00000;
-    float v = lbl_806D48B8;
+    float v = 1.0f;
     if (cup == 2 && g_courseVariantIdx == 1) {
-        v = lbl_806D48BC;
+        v = 0.9f;
     }
     if (f & 0x200000) {
-        v *= lbl_806D48C0;
+        v *= 0.63f;
     }
     if (f & 0x800000) {
-        v *= lbl_806D48B0;
+        v *= 0.56f;
     }
     return v;
 }
