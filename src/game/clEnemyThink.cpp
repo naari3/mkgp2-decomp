@@ -35,14 +35,7 @@ extern int g_roundIndex, g_cupId;
 
 struct AICollisionDriver;
 
-class clItemBoxResponder {
-public:
-    clItemBoxResponder(void *pos);
-    virtual int Respond(float *x, float *y, float *z) = 0;
-    virtual ~clItemBoxResponder();
-    void *owner;
-    int registered;
-};
+#include "game/types/clItemBoxResponder.h"
 
 #include "game/types/clHitReaction.h"
 #include "game/types/ItemObject.h"
@@ -310,7 +303,7 @@ float lbl_806D1914 = lbl_806DA3D0;
  * the AIOwn destructors are their headers' .text, after this file's
  * (rtti_classes.md, "clEnemyThink"). */
 clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
-    : clItemBoxResponder(&position), clHitReaction() {
+    : clItemBoxResponder(&position.x), clHitReaction() {
     driver.p = 0; tornado.p = 0; audio.p = 0; extra.p = 0;
     run.p = 0; item.p = 0; steering.p = 0; aux.p = 0;
     driver.reset(new KartDriver(6, chara, matrix, id, 0, 0));
