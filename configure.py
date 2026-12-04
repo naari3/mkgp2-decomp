@@ -548,7 +548,6 @@ config.libs = [
             Object(Matching, "game/KartChoiceFinish.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", "-sym on"]),
             Object(Matching, "game/TaskBuckets.cpp", extab_padding=b""),
             Object(Matching, "game/JointTracks.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-rostr", "-inline deferred", "-RTTI on"]),
-            Object(Matching, "game/Sprite_CreateOnce.cpp", extab_padding=b""),
             # 1 TU = 1 dtk reversed-extab group bundle (6 functions).
             # Phase 1b: held as Matching with all 6 fns as asm_fn + manually
             # emitted extab/extabindex (via __declspec(section ".extab_user")
@@ -811,7 +810,6 @@ config.libs = [
             Object(Matching, "game/PCMtxBuf_Dtor.c"),
             Object(Matching, "game/KartItem.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemTables.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/IsCardValid.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/GetTextureByIdAndLang.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AssocTree.c"),
             Object(Matching, "game/ItemSelect.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -1111,7 +1109,6 @@ config.libs = [
             Object(Matching, "game/clEzMenu.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-sym on"]),
             MslObject(Matching, "game/NamCamFlow.cpp", mw_version="GC/1.3.2", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/clEzTop.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
-            Object(Matching, "game/CardSlotFlag.cpp"),
             Object(Matching, "game/LapDispControls.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/RankDispControls_tail.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/TexMgr_ApplyAlign.c"),

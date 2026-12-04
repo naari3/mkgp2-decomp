@@ -5772,11 +5772,6 @@
     "mixDepthS56": "lbl_803BEFA0",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/SpriteGroupCreate.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
-  },
   "src/game/clMrrDisp2.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -5840,11 +5835,6 @@
     "Select__16clRsContinueTaskFv": "clRsContinueTask_Select",
     "Cancel__16clRsContinueTaskFv": "clRsContinueTask_Cancel",
     "Confirm__16clRsContinueTaskFv": "clRsContinueTask_Confirm",
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
-  "src/game/Sprite_CreateOnce.cpp": {
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -9457,9 +9447,6 @@
     "@80": "@etb_80019CB0",
     "@81": "@eti_80029EAC"
   },
-  "src/game/CardSlotFlag.cpp": {
-    "@9": "@etb_8001CE1C"
-  },
   "src/game/CourseTables.c": {
     "@70": "@etb_8000D3A8",
     "@71": "@eti_80024D58",
@@ -9509,10 +9496,6 @@
     "@44": "@eti_80021E0C",
     "@75": "@etb_80009308",
     "@76": "@eti_80021E18"
-  },
-  "src/game/IsCardValid.c": {
-    "@18": "@etb_8001CE14",
-    "@19": "@eti_8002AF74"
   },
   "src/game/ItemBox_ProcessPickup.c": {
     "@219": "@etb_80007DE0",
@@ -10449,5 +10432,18 @@
     "@1348": "@eti_80025AC0",
     "@1355": "@etb_8000F45C",
     "@1356": "@eti_80025ACC"
+  },
+  "src/game/SpriteGroupCreate.cpp": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "@52": "@etb_8001CDD4",
+    "@53": "@eti_8002AF5C",
+    "@87": "@etb_8001CDFC",
+    "@88": "@eti_8002AF68",
+    "@106": "@etb_8001CE14",
+    "@107": "@eti_8002AF74",
+    "@115": "@etb_8001CE1C",
+    "@116": "@eti_8002AF80"
   }
 }

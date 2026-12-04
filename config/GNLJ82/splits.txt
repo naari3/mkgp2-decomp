@@ -4522,24 +4522,9 @@ game/SpriteAnimParamBlock.cpp:
 	.text       start:0x8023EF38 end:0x8023F444
 
 game/SpriteGroupCreate.cpp:
-	extab       start:0x8001CDD4 end:0x8001CDFC
-	extabindex  start:0x8002AF5C end:0x8002AF68
-	.text       start:0x8023F444 end:0x8023F5B4
-
-game/Sprite_CreateOnce.cpp:
-	extab       start:0x8001CDFC end:0x8001CE14
-	extabindex  start:0x8002AF68 end:0x8002AF74
-	.text       start:0x8023F5B4 end:0x8023F65C
-
-game/IsCardValid.c:
-	extab       start:0x8001CE14 end:0x8001CE1C
-	extabindex  start:0x8002AF74 end:0x8002AF80
-	.text       start:0x8023F65C end:0x8023F714
-
-game/CardSlotFlag.cpp:
-	extab       start:0x8001CE1C end:0x8001CE24
-	extabindex  start:0x8002AF80 end:0x8002AF8C
-	.text       start:0x8023F714 end:0x8023F76C
+	extab       start:0x8001CDD4 end:0x8001CE24
+	extabindex  start:0x8002AF5C end:0x8002AF8C
+	.text       start:0x8023F444 end:0x8023F76C
 
 game/LapDispControls.cpp:
 	extab       start:0x8001CE24 end:0x8001CEE4
