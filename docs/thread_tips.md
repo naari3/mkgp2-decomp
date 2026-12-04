@@ -1325,8 +1325,13 @@ function is equal. A callee that is now visible to its caller and was not
 expanded in the target shows up as a difference, which is the evidence
 against that join. The full build still decides: ZoneList.c +
 ZoneList_Attract.cpp passed the function comparison and the dol differed
-(text, extab, .rodata, .data of the unit), so it was taken out again, cause
-not looked at yet.
+(text, extab, .rodata, .data of the unit), so it was taken out again. Cause
+(2026-12-04): the weak functions of ZoneList.c (~clAreaDataSimple,
+clAreaDataSimple::Contains) sit at 0x80123D90, in front of the clAttract
+functions; a file's weak functions come after all its own, so the file ends
+there and clAttract is the next file. The boundary is real. The function
+comparison goes by symbol, so it does not see a function in another place:
+check the order of the object's functions too.
 
 Joined: NamCam.c (3 units), CoinEvent.cpp (2), PcbIdToIp.c (2), TaRecord.c
 (2), SoundMgr_SE.c (2), CSParts_PlayTrack.c (2), misc3d/Backup_Region.c
@@ -1470,6 +1475,17 @@ place where the source is probably shaped for the wrong compiler:
   GC/2.7 on ZoneList.c and ZoneList_Attract.cpp and GC/1.3 on
   CollisionFile_Load.cpp are gone too: same object under GC/2.6.
 The resource / util / sound lib blocks and HSD were not scanned.
+
+Fifth batch (2026-12-04, after the GC/2.6 default): Rand.c (+
+RandSeedDebug_SetEnable, ReplayRandCursor), InputMgr.c (InputMgr_GetPlayer +
+InputObj_TickAndDispatch.cpp + InputMgr.c), FileLoader_LoadBin.c (+
+DVDFile_LoadSync), GlobalTimer.c (+ FreeMediaBuffers, InitGlobalTimer),
+TCPConn.c (TCPConn_LogError + TCPConnLeaf + TCPConn_AllocTxBuffer), and
+Scene3D.c by hand: CObjProject.c, CObjProjectPoint.c (which #included
+CObjProject.c under a macro to get one function of it), CObjUnproject.c,
+CObjViewport.c and Scene3D.c each had a private view of the same object; one
+file on Scene3DView now, 0x80030010..0x800304E0. The batch script also checks
+that every function sits at its target offset in the object.
 
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`

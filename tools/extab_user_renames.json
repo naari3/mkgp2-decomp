@@ -293,10 +293,6 @@
     "@241": "jumptable_803FF4E0",
     "@322": "jumptable_803FF968"
   },
-  "src/game/InputMgr.c": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
-  },
   "src/game/DMAChannelManager_Init.c": {
     "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry"
   },
@@ -323,14 +319,6 @@
     "@57": "@eti_80021A4C",
     "@82": "@etb_80008F2C",
     "@83": "@eti_80021A58"
-  },
-  "src/game/FreeMediaBuffers.c": {
-    "@11": "@etb_80008EA4",
-    "@12": "@eti_800219BC"
-  },
-  "src/game/TCPConn_AllocTxBuffer.c": {
-    "@19": "@etb_80008E9C",
-    "@20": "@eti_800219B0"
   },
   "src/game/Object.c": {
     "extab_Object_SetColorRGBA": "@etb_80005960",
@@ -10544,5 +10532,17 @@
   },
   "src/game/ItemAliasSprite.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
+  },
+  "src/game/InputMgr.c": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
+  },
+  "src/game/GlobalTimer.c": {
+    "@22": "@etb_80008EA4",
+    "": "@eti_800219BC"
+  },
+  "src/game/TCPConn.c": {
+    "@54": "@etb_80008E9C",
+    "@55": "@eti_800219B0"
   }
 }
