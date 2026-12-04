@@ -6672,3 +6672,4 @@ CoinEvent_PlayAlternatingSE_data_806CEDF8	g_coinAlternatingSe
 lbl_806CF3E0	g_kannsyakuDamaSpriteAnims
 lbl_806CF3C0	g_bananaTripleSpriteAnims
 lbl_806D1048	g_playDemoActive
+lbl_806D13A1	g_taFirstFrameDone

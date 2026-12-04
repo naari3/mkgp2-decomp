@@ -163,7 +163,7 @@ static unsigned int &TaMode_FrameUpdate_bss_806D138C = *(unsigned int *)&::TaMod
 static unsigned int &g_taGhostFrame = *(unsigned int *)&::g_taGhostFrame;
 #endif
 extern int TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
-extern unsigned char g_taGhostEnabled, lbl_806D13A1, g_taAutoAccel;
+extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 #ifdef __MWERKS__
 extern unsigned int g_taIdleSinceHi, g_taIdleSinceLo;
 #else /* this namespace sees them with another type: views of the same objects */
