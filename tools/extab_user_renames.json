@@ -1945,7 +1945,7 @@
     "@173": "@etb_80005CA0",
     "@174": "@eti_8001F8EC"
   },
-  "src/game/FileLoader_Open.cpp": {
+  "src/game/clRom.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -10408,12 +10408,12 @@
     "__ct__11PcbListenerFv": "PcbListener_Init"
   },
   "src/game/NamCam.c": {
-    "@18": "@etb_80006870",
-    "": "@eti_80020114",
-    "@41": "@etb_80006878",
-    "@42": "@eti_80020120",
-    "@47": "@etb_80006880",
-    "@48": "@eti_8002012C"
+    "@230": "@etb_80006870",
+    "@231": "@eti_80020114",
+    "@253": "@etb_80006878",
+    "@254": "@eti_80020120",
+    "@259": "@etb_80006880",
+    "@260": "@eti_8002012C"
   },
   "src/game/PcbIdToIp.c": {
     "@24": "@etb_800082D8",

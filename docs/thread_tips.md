@@ -1529,6 +1529,35 @@ Sixth batch (2026-12-04):
   command" from the trial compile after units were renamed or removed: run
   `ninja build/GNLJ82/config.json` once (dtk split again), then configure.
 
+Seventh batch (2026-12-04). Evidence FOR a join, stronger than names: two
+units that read the same unowned .rodata object (a string pool base, or one
+string literal) are one file. Scratch scan: for every symbol defined in an
+autodata .rodata unit, the units whose objects have a relocation to it.
+- NamCam.c now starts at AcError_LogIfError (0x8004895C) and holds
+  NamCam_LoadImage and Asset_LoadAndDecompressByType: all of them index the
+  pool at lbl_802EB4E0 (GET request template at +0, messages after).
+- clRom.cpp, 0x80034A3C..0x80035220, from clRomAccessors.c,
+  FileLoader_LoadBin.c, clRomOverlay.c, resource/ResourceLoading.c,
+  clRomLifecycle.c and FileLoader_Open.cpp. The retry message lbl_802E9800 is
+  used by the out-of-line constructor and by its copy inside FileLoader_Open.
+  Written as the class: `clRom::clRom`, `clRom::~clRom` once each; the
+  compiler expands the constructor into `new clRom(name)` and the destructor
+  into the three `delete`s by itself, which the former units imitated with
+  inline copies. 15 functions equal at the first try. The `resource` lib
+  block in configure.py is gone (its one unit was SetResourceLoadingFlag).
+- QuadFrame.cpp: QuadFrame_FromPackedCorners + QuadFrame_FromCornerPtrs. The
+  two trivial deleting destructors around it (StrPcb_988.c in front,
+  StrPcb.c behind) look like weak destructors that end the file before and
+  this one; their classes are not known, so they stay.
+- Still open from the scan: Flow_TransitionTo.cpp + FlowDispatcher.cpp share
+  lbl_802E89A0 (lane 2), PcbIdToIp.c .. GameBoot_Init.cpp share lbl_80310DE0
+  across the Backup units (0x80073F6C..0x8007593C), CardRW_ErrorDisplay.c +
+  CardCreate_Page.cpp share lbl_8030E598.
+- Not done: the clNormal3D run 0x80030D24..0x80034A3C (Object.c,
+  Normal3D*.c, Object_*.c/.cpp, clNormal3D_Construct.c): one class file by
+  the look of it, each unit with its own declarations of the class; needs
+  the class written once first.
+
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`
 and one copy of each pool value, the target has two of each (.sdata 0x48
