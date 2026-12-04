@@ -14,8 +14,6 @@ struct PhysicsCollisionVec {
     void set(float a, float b, float c) { x = a; y = b; z = c; }
 };
 #include "game/types/CollisionObject.h"
-/* Old name, still used by clEnemyRunInterface.cpp. */
-typedef CollisionObject PhysicsCollisionShape;
 struct PhysicsCollisionCar {
     virtual void Slot08();
     virtual void Slot0C();
