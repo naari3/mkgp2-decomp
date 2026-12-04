@@ -5218,8 +5218,8 @@
     "__ct__12clEFaceModelFP10KartDriveriii": "clEFacePoly_ctor",
     "Update__12clEFaceModelFv": "clEFacePoly_Update",
     "Reset__12FaceModelSubFi": "clEFacePolyEffect_Start",
-    "@56": "@etb_8001BE74",
-    "@57": "@eti_8002A83C"
+    "@61": "@etb_8001BE74",
+    "@62": "@eti_8002A83C"
   },
   "src/game/EnemyFace_nm1.cpp": {
     "TireSprite_Draw__FP10TireSprite": "TireSprite_Draw",
