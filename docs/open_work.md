@@ -2293,7 +2293,10 @@ piece of the port's C++ ABI bridge) and from typed members.
     keeps it; a local `__sinit` cannot be named in FORCEACTIVE). So the
     original was probably `const int X = <other constant>;` in a header
     that each of these TUs includes, and the standalone units are a
-    stopgap. Folding one into its TU did not work yet (CardCreditFlow,
+    stopgap. ContinueSceneTimer is folded into ContinueScene.cpp (12-04,
+    docs/thread_tips.md "RsContinue00.cpp"): without `-sym on` the
+    initializer is the last function by itself. Folding one into its TU
+    did not work for CardCreditFlow (
     `-inline deferred -sym on`): the target has [unit text][inline virtual
     Finish, header section][__sinit], and `__sinit` goes to the section of
     the LAST GENERATED function. Under `-inline deferred` that is the first

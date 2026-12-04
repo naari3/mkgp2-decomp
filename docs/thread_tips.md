@@ -1238,3 +1238,60 @@ between the units in splits.txt are not arguments: leave them out.
   connection object, and one block is C++ (`PcbConn::~PcbConn`). The whole
   file is probably one C++ class; unifying it needs the mangled names of all
   its functions in the rename table.
+
+## RsContinue00.cpp: the continue screen (2026-12-04)
+
+`game/ContinueScene.cpp` is now ContinueScene.cpp + ContinueScene_nm1.cpp +
+ContinueScene_tail.cpp + ContinueSceneTimer.cpp (.text 0x8024D764..0x8024E344).
+What decided the shape:
+
+- The old units defined `CoinCounter`'s constructor, destructor and `Show`
+  twice: `inline` copies in front of the task and the real ones in `_tail`.
+  The target has [task functions][CoinCounter::Update, Draw, Show, dtor,
+  ctor][__sinit], every CoinCounter call expanded. That is `-inline
+  deferred` with the source in the reverse order: CoinCounter methods first
+  (ctor, dtor, Show, Draw, Update), then the task (ctor, dtor, Create,
+  Finish, Select, Cancel, Confirm). One definition each, same style as
+  BattleContinueScene.cpp.
+- Under `-inline deferred` the task's own functions would be expanded into
+  each other too (Create took the whole constructor). The target does not, so
+  `#pragma auto_inline off` stands after the CoinCounter methods. ASSUMED:
+  the pragma is the smallest thing that gives this, not something seen.
+- The static initializer of `g_continueTimerStart` is the last function of
+  the file by itself (no `-sym on`): the definition just goes in the file.
+  `__sinit_ContinueSceneTimer_cpp` in symbols.txt became
+  `__sinit_ContinueScene_cpp`.
+- A unit that gets renames with `extern:` / `global:` (llvm-objcopy reorders
+  the symbol table) and whose object has an 8-aligned symbol needs
+  `"#preserve_comment": "1"` in its tools/extab_user_renames.json entry.
+  Without it the 8-byte alignment record of the pool double landed on an
+  extab entry and mwld put 4 bytes in front of it (dol 0x20 longer, first
+  difference inside the unit's extab).
+- `tools/fcmp`-style check used before touching the tree: compile the
+  candidate to build/own_pool/exp, compare every function with the dol at
+  the address symbols.txt gives it (relocated words by opcode only). All
+  functions equal means only tables and link order are left.
+
+Not done, with what is known:
+
+- `clRsContinueTask::Update` (ContinueSceneTick.cpp) and `::Draw`
+  (ContinueSceneDraw.cpp) belong to the same file; they are still built
+  with GC/1.3.2. With GC/2.6 `Draw` is equal already. `Update` with the real
+  `counter->Draw()` has the same size and differs only in where the base of
+  the unit's .rodata is loaded: the target loads 0x803EFEA0 at function
+  entry. That is the compiler's pooled data addressing (one base per section
+  and function), so the file's .rodata starts at 0x803EFEA0 and the strings
+  must be real literals of this file at the same offsets (+0x768 "Please
+  insert", +0x984, +0x998 "more %dcoin(s)", +0x9C0 "GPContinue : %d,
+  imamura/RsContinue00.cpp - %d"). The 0x924 bytes in front (float and
+  pointer tables, autodata rodata_803EFEA0.c) are then const tables of this
+  file or of headers it includes.
+- The RTTI names at 0x803F0800 ("clRsContinue00", "clSceneInterface") are
+  SceneRoleRender.cpp's .rodata and lie inside that range: SceneRoleRender
+  (.text 0x8024CFE8..0x8024D36C, right in front of Draw) is the scene class
+  of the same file, and the task class is probably not called
+  clRsContinueTask in the original.
+- In the target the jump table of Update (0x804EEFBC) is in front of the
+  task's vtable; a deferred single file puts it behind (as in
+  BattleContinueScene.o). Not explained yet; it blocks joining Update as the
+  file is now.
