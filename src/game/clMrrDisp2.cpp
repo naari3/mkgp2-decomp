@@ -59,7 +59,8 @@ static inline void DrawPanelItem(ItemPanel *self,float x,float y,float scale) {
     int item=ItemUseStats_GetItemIdIfFlag15(self->kart->stats);
     if (item>-1) {
         if (self->item) delete self->item;
-        self->item=new PanelItem(self->kart,item,self->layer);
+        /* The panel's kart is the owner view; the layer goes in as the context. */
+        self->item=new clMrrItem((ItemUseOwner *)self->kart,item,(void *)self->layer);
     } else if (KartMovement_GetCurrentItemId(self->kart)==-1) {
         delete self->item; self->item=0;
     }
@@ -68,7 +69,7 @@ static inline void DrawPanelItem(ItemPanel *self,float x,float y,float scale) {
         else {
             self->item->SetPos(x,y);
             self->item->scale=scale;
-            Draw__9clMrrItemFUc(self->item,visible);
+            self->item->Draw(visible);
         }
     }
 }

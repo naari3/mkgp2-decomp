@@ -1,19 +1,11 @@
 #ifndef GAME_ITEMPANELDRAWPRIVATE_H
 #define GAME_ITEMPANELDRAWPRIVATE_H
 #include "game/FlowScene.h"
+#include "game/types/clMrrItem.h"
 struct ItemPanelFlags { char pad[0x10]; unsigned long long bits; };
 struct ItemPanelKart {
     char pad[0x304]; ItemPanelFlags *flags;
     char pad308[0x344-0x308]; void *stats;
-};
-struct PanelItem {
-    virtual ~PanelItem();
-    int field4,field8,state;
-    char pad10[0x28-0x10];
-    float x,y,scale;
-    char pad34[0x50-0x34];
-    PanelItem(ItemPanelKart *, int, int);
-    void SetPos(float px,float py) { x=px; y=py; }
 };
 struct PanelMark {
     char pad[0xC]; float x,y,scale;
@@ -27,7 +19,7 @@ struct ItemPanel {
     float x,y,scale;
     unsigned char variant; char pad1D[3];
     int icon,overlay,field28,extra,field30,field34;
-    PanelItem *item;
+    clMrrItem *item;
     PanelMark *mark;
 };
 extern "C" {
@@ -37,7 +29,6 @@ void ResCtrl_Clear(ResCtrl *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void ItemPanel_DrawCaution(ItemPanel *,float,float,float);
 void Update__12clFaceEffectFUc(PanelMark *,unsigned char);
-void Draw__9clMrrItemFUc(PanelItem *,unsigned char);
 int ItemUseStats_GetItemIdIfFlag15(void *);
 int KartMovement_GetCurrentItemId(ItemPanelKart *);
 }

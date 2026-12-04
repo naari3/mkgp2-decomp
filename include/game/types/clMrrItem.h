@@ -16,21 +16,7 @@ extern const float lbl_806DBE64, lbl_806DBE90, lbl_806DBEC4;
 extern const float lbl_806DBEC0;
 extern const float lbl_806DBEC8, lbl_806DBECC, lbl_806DBED0, lbl_806DBED4;
 }
-struct clMrrItemEffect {
-    virtual ~clMrrItemEffect();
-    void *context;
-    float x,y,scale;
-    bool Draw(unsigned char);
-    void SetPosition(float px, float py) { x=px; y=py; }
-    VHolder<clFloatCounter> fade, size;
-    VHolder<clIntCounter> alpha;
-    clMrrItemEffect(void *c) : context(c), x(0.0f), y(0.0f), scale(1.0f),
-        fade(new clFloatCounter(0.0f)), size(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
-        fade.p->Set(0.0f, 1.0f, 10);
-        size.p->Set(0.0f, lbl_806DBED4, 20);
-        alpha.p->Set(0,255,10);
-    }
-};
+struct clMrrItemEffect;
 struct clMrrItem {
     virtual ~clMrrItem();
     ItemUseOwner *owner;
@@ -44,6 +30,7 @@ struct clMrrItem {
     VHolder<clFloatCounter> offset;
     clMrrItemEffect *burst;
     clMrrItem(ItemUseOwner *, int, void *);
+    void SetPos(float px, float py) { x=px; y=py; }
     void Draw(unsigned char);
     void Update();
     void Trigger();

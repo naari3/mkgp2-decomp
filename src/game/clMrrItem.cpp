@@ -1,4 +1,21 @@
 #include "game/types/clMrrItem.h"
+
+/* The burst marker a clMrrItem spawns; only this file builds one. */
+struct clMrrItemEffect {
+    virtual ~clMrrItemEffect();
+    void *context;
+    float x,y,scale;
+    bool Draw(unsigned char);
+    void SetPosition(float px, float py) { x=px; y=py; }
+    VHolder<clFloatCounter> fade, size;
+    VHolder<clIntCounter> alpha;
+    clMrrItemEffect(void *c) : context(c), x(0.0f), y(0.0f), scale(1.0f),
+        fade(new clFloatCounter(0.0f)), size(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
+        fade.p->Set(0.0f, 1.0f, 10);
+        size.p->Set(0.0f, lbl_806DBED4, 20);
+        alpha.p->Set(0,255,10);
+    }
+};
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void ResCtrl_Clear(ResCtrl *);
