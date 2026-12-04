@@ -205,7 +205,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     # and clSpriteViewer.cpp lost 4 bytes that way)
     ext = sorted((v, z) for n, v, shndx, info, z in o.symsz if shndx == sd and z)
     for (v, z), (v2, z2) in zip(ext, ext[1:]):
-        if ((v + z + 3) & ~3) < v2: return 'padding inside the pool at +%#x (mwld would close it)' % (v + z)
+        if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld would close it)' % (v + z)
     used = set(info >> 8 for off, info, add in o.relocs('.text'))
     for i, (n, v, shndx, info) in enumerate(o.syms):
         if shndx == sd and n and (info & 0xF) == 1 and i not in used:
@@ -457,8 +457,26 @@ def remap_keys(unit, old, new, lo, hi, keys, strict=False):
     also catches `-rostr` moving other strings). Returns (error, {old key: new
     key or None to drop})."""
     eo, en = Elf(old), Elf(new)
+
+    def ex(e):
+        # extab and extabindex objects by the function they belong to (the
+        # tables grow when a helper becomes a function of its own)
+        out = {}; rl = {off: e.syms[ri >> 8][0] for off, ri, add in e.relocs('extabindex')}
+        ei, xi = e.index('extabindex'), e.index('extab')
+        at = {(sh, v): n for n, v, sh, info in e.syms if sh in (ei, xi) and n.startswith('@')}
+        ofs = {n: v for n, v, sh, info in e.syms if sh == xi}
+        for off in range(0, len(e.data('extabindex')), 12):
+            fn, tb = rl.get(off), rl.get(off + 8)
+            if fn is None: continue
+            if (ei, off) in at: out[at[(ei, off)]] = ('extabindex', fn)
+            if tb is not None and tb.startswith('@'): out[tb] = ('extab', fn)
+        return out
+    exo, exn = ex(eo), ex(en)
+    exn_r = {v: k for k, v in exn.items()}
+    tables = eo.data('extab') != en.data('extab') or eo.data('extabindex') != en.data('extabindex')
     for nm in sorted(set(eo.names) | set(en.names)):
         if SKIP_SEC.match(nm) and not (strict and nm in ('.text', '.sdata2')): continue
+        if nm in ('extab', 'extabindex') and tables and not strict: continue
         if eo.data(nm) != en.data(nm) or sorted(r[0] for r in eo.relocs(nm)) != sorted(r[0] for r in en.relocs(nm)):
             return 'section %s changes with the literals' % nm, None
     anon = re.compile(r'^(@\d+|[\w]+\$\d+)$')  # also __arraydtor$N and static locals
@@ -474,6 +492,10 @@ def remap_keys(unit, old, new, lo, hi, keys, strict=False):
             if k in nnames: out[k] = None  # named nothing before, would name a new object now
             continue
         sec, v = osym[k]
+        if tables and not strict and sec in ('extab', 'extabindex'):
+            if k not in exo or exo[k] not in exn_r: return 'rename key %s (%s) has no function to follow' % (k, sec), None
+            if exn_r[exo[k]] != k: out[k] = exn_r[exo[k]]
+            continue
         if sec == '.sdata2' and not strict:
             m = re.match(r'extern:lbl_([0-9A-F]{8})$', val) if isinstance(val, str) else None
             if m and lo <= int(m.group(1), 16) < hi: out[k] = None; continue

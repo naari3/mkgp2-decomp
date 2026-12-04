@@ -41,8 +41,6 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {
-extern const float lbl_806D2F78;
-extern const float lbl_806D2F7C;
 void PtrVec_Reserve(void *, unsigned int);
 void PtrVec_InsertFill(void *, SpecialFaceNative **, unsigned int, SpecialFaceNative **);
 }
@@ -74,8 +72,6 @@ unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *, const FaceRayBound
 unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *, const Vec3f *,
                                     const Vec3f *, Vec3f *, Vec3f *);
 }
-
-
 
 SpecialFaceVec::SpecialFaceVec() {}
 
@@ -195,7 +191,7 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     float denom = zz + (xx + yy);
     float offsetY, offsetZ, offsetX, reciprocal;
     reciprocal = denom;
-    if (denom != 0.0f) reciprocal = lbl_806D2F78 / denom;
+    if (denom != 0.0f) reciprocal = 1.0f / denom;
     Vec3f origin;
     origin.x = ray->endpoints[0].x;
     origin.y = ray->endpoints[0].y;
@@ -218,9 +214,9 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     out->y = origin.y + offset.y;
     out->z = origin.z + offset.z;
     NormalizeFaceVector(offset);
-    offset.x *= lbl_806D2F7C;
-    offset.y *= lbl_806D2F7C;
-    offset.z *= lbl_806D2F7C;
+    offset.x *= (-2.0f);
+    offset.y *= (-2.0f);
+    offset.z *= (-2.0f);
     out->x += offset.x;
     out->y += offset.y;
     out->z += offset.z;
@@ -370,7 +366,6 @@ clPlaneHitManager::clPlaneHitManager(FaceSourceGroup *__restrict src, int extra)
         PtrVec_InsertFill(&faces, faces.data + faces.count, 1, &face);
     }
 }
-
 
 /* opt_strength_reduction off: the target's byte offset into faces.data is
  * the frontend index temp, coloured above the hoisted dtor address. */

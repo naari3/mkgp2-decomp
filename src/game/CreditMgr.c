@@ -62,7 +62,7 @@ extern "C" void ResCtrl_Clear(ResCtrl *ctrl);
 extern "C" void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 
 
-static inline void DrawBannerSprite(int id, float x, float y, unsigned int color) {
+static void DrawBannerSprite(int id, float x, float y, unsigned int color) {
     ResCtrl ctrl;
     ResCtrl_Clear(&ctrl);
     ctrl.resId = id;
@@ -72,7 +72,7 @@ static inline void DrawBannerSprite(int id, float x, float y, unsigned int color
 }
 
 /* Same body as CreditMgr_GetPlayState below. */
-static inline int BannerPlayState(int alt) {
+static int BannerPlayState(int alt) {
     int state = 2;
     unsigned int s;
 
@@ -98,7 +98,7 @@ static inline int BannerPlayState(int alt) {
 }
 
 /* Same body as CreditMgr_GetCoinCount(0) below. */
-static inline int BannerCoinCount(void) {
+static int BannerCoinCount(void) {
     CoinConfig cfg;
     CoinStatus st;
     unsigned int ok;
