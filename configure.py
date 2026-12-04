@@ -724,7 +724,6 @@ config.libs = [
             Object(Matching, "game/ItemHitRegistry.c"),
             Object(Matching, "game/ItemAliasLocalizedVariant.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemSelectAllowed.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
-            Object(Matching, "game/ItemLocalizedName.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemDescriptorField4.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemLocalizedAsset.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/StarItem.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b""),
