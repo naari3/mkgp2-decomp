@@ -168,26 +168,10 @@ game/Object.c:
 	extabindex  start:0x8001F604 end:0x8001F73C
 	.text       start:0x80030D48 end:0x80032540
 
-game/ObjectTree_BlendOrCopy_Timed.c:
-	extab       start:0x80005A20 end:0x80005A38
-	extabindex  start:0x8001F73C end:0x8001F748
-	.text       start:0x80032540 end:0x8003267C
-
-game/Object_CopyFieldsRotPosScale.c:
-	.text       start:0x8003267C end:0x800326D0
-
-game/ObjectTree_BlendQuatLerp.c:
-	extab       start:0x80005A38 end:0x80005A40
-	extabindex  start:0x8001F748 end:0x8001F754
-	.text       start:0x800326D0 end:0x800328A8
-
 game/clNormal3D.c:
-	extab       start:0x80005A40 end:0x80005A48
-	extabindex  start:0x8001F754 end:0x8001F760
-	.text       start:0x800328A8 end:0x80032A70
-
-game/Object_SetField8_10_14.c:
-	.text       start:0x80032A70 end:0x80032AAC
+	extab       start:0x80005A20 end:0x80005A48
+	extabindex  start:0x8001F73C end:0x8001F760
+	.text       start:0x80032540 end:0x80032AAC
 
 game/clNormal3D_Exec.cpp:
 	extab       start:0x80005A48 end:0x80005AA0
@@ -204,18 +188,10 @@ game/Normal3DScale.c:
 	extabindex  start:0x8001F778 end:0x8001F784
 	.text       start:0x80033918 end:0x80033E4C
 
-game/ResolveJointByName.c:
-	extab       start:0x80005B50 end:0x80005B58
-	extabindex  start:0x8001F784 end:0x8001F790
-	.text       start:0x80033E4C end:0x80033EFC
-
-game/Archive.c:
-	.text       start:0x80033EFC end:0x80033F10
-
 game/Object_AnimBinding.cpp:
-	extab       start:0x80005B58 end:0x80005B98
-	extabindex  start:0x8001F790 end:0x8001F7D8
-	.text       start:0x80033F10 end:0x80034508
+	extab       start:0x80005B50 end:0x80005B98
+	extabindex  start:0x8001F784 end:0x8001F7D8
+	.text       start:0x80033E4C end:0x80034508
 
 game/Normal3DLoad.c:
 	extab       start:0x80005B98 end:0x80005BA0

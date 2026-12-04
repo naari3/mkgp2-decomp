@@ -309,11 +309,9 @@
     "@355": "@etb_80011D54",
     "@356": "@eti_80026DC8"
   },
-  "src/game/ObjectTree_BlendOrCopy_Timed.c": {
+  "src/game/clNormal3D.c": {
     "@36": "@etb_80005A20",
-    "@37": "@eti_8001F73C"
-  },
-  "src/game/ObjectTree_BlendQuatLerp.c": {
+    "@37": "@eti_8001F73C",
     "extab_ObjectTree_BlendQuatLerp": "@etb_80005A38",
     "extabindex_ObjectTree_BlendQuatLerp": "@eti_8001F748"
   },

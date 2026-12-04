@@ -1,3 +1,50 @@
+/* ---- ResolveJointByName.c ---- */
+#include "game/types/ModelDesc.h"
+
+typedef struct JointOwner {
+    unsigned char pad[0x24];
+    void *archive;
+    ModelDesc *model;
+    void *jobj;
+} JointOwner;
+
+extern "C" void *Archive_GetCurrent(void *);
+extern "C" void *HSD_ArchiveGetPublicAddress(void *archive, char *name);
+extern "C" void *HSD_JObjFindByJoint(void *symbol, void *root, void *jobj);
+
+extern "C" void *ResolveJointByName(JointOwner *owner, char *name) {
+    void *jobj;
+    ModelDesc *model;
+    void *archive;
+    void *result;
+
+    if (owner->jobj == 0) {
+        return 0;
+    }
+    archive = Archive_GetCurrent(owner->archive);
+    jobj = owner->jobj;
+    model = jobj == 0 ? 0 : owner->model;
+    if (jobj == 0) {
+        jobj = 0;
+    }
+    result = HSD_JObjFindByJoint(HSD_ArchiveGetPublicAddress(archive, name), **model->jobjDesc, jobj);
+    if (result == owner->jobj) {
+        return 0;
+    }
+    return result;
+}
+
+/* ---- Archive.c ---- */
+#include "game/types/Normal3DView.h"
+
+/* Archive_GetRootJObj: the model's root joint. */
+extern "C" HSD_JObj *Archive_GetRootJObj(Normal3DView *archive) {
+    HSD_JObj *root = archive->jobj;
+    if (root != 0) return root;
+    return 0;
+}
+
+/* ---- Object_AnimBinding.cpp ---- */
 /* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
  * source binding, JObj display, and the per-frame matrix drive (timed). */
 extern "C" {
@@ -153,3 +200,4 @@ extern "C" int Object_DriveAnimMatrix(ObjectView *self)
     }
     return 1;
 }
+
