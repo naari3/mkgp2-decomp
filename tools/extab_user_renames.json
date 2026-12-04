@@ -9264,6 +9264,7 @@
     "lbl_80317444": "global:lbl_80317444"
   },
   "src/game/RankLog.cpp": {
+    "ms_instance__23teSingleton<9clRankLog>": "g_rankLog",
     "tierTitles$423": "RankLog_rodata_80326ADC",
     "courses$473": "TitleCheck_NewClearedRecord_Race_rodata_80326B04",
     "__dt__23teSingleton<9clRankLog>Fv": "TitleTrackerSingleton_Dtor",
