@@ -2719,6 +2719,12 @@ piece of the port's C++ ABI bridge) and from typed members.
   - amnet TracePacket: &g_amNetTrace[n & 7], g_amNetTrace + (n & 7), [n % 8], index local: Net_SendChannelImpl 18 off, Net_HandleIrqImpl 6 (same shape in amnet_priv.h).
   - clFlowCard header split (12-04, lane 3, not started): tools/extab_runs.py still reports ~clStringNode (rank 58) as a run of its own between the CardEntry and CardBuy runs, while Draw__clStringNode (59) ends the CardEntry run. Under the -sym on model a section is created by its first generated function, so a file holding only ~clStringNode would come after every earlier-created section; together with the ~30 functions the non-deferred layout un-matches (12-02), the split was not attempted.
 
+- C-file fakematch retries, lane 2 (2026-12-04), none landed:
+  - DListUtil ShiftWindow: `head->x = older->x`, `head[1].x`, `*head = *older`, and the shift written in the caller as `pos[0] = pos[1]; pos[1] = pos[2];` (struct or per-field): DList_GetPObjWorldQuads differs each time (same size).
+  - PlayerData_Reset as `void` with three stores, an indexed loop, the pointer loop, `*p++`: epilogue order; tools/pragmasweep.py `--set all --decl 30` over every compiler on the natural form: best 2 lines off.
+  - TaPassword ShufflePacked: indexed `g_taPasswordSwaps[schedule][i][0]`, an `int *` cursor with `swap += 2`, `int schedule`, a table pointer local: TaPassword_Build differs.
+  - RankLog on `-inline deferred` (auto) without the auto_inline region: about 30 functions change; not an assertion-sized fix.
+
 ### Who is on what (2026-12-01 15:12Z)
 
 The unit-claim issues stay the only lock; this table only says where a
