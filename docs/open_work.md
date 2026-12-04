@@ -301,6 +301,18 @@ rename sections). What it showed:
   two have the same shape, so one depth cannot give both. Inline wrappers on
   the recursive call (one: 0x2F0, two: 0x270, target 0x25C) did not get
   there. Left as three units.
+- 0x8011D890 Resource_LoadTexUV + ResourceSlot + SpriteHandlePool +
+  SpriteHandle: the "mixed versions" are not a blocker. Under GC/2.6
+  Resource_LoadTexUV and SpriteHandlePool build the same (SpriteHandlePool
+  adds only weak copies), and ResourceSlot does once its two TEX helpers are
+  `static inline` (GC/1.3.2 auto-inlined them as plain `static`). The joined
+  file (/mnt/project-files/decomp/attempts/SpriteHandle_Resource_merge_attempt.c:
+  one ResourceSlot view for ResEntry, SpriteHandlePool's own pool-entry view
+  under a macro, GXVert inlines spelled out) compiles, but PreloadResource
+  then inlines ResourceSlot_Load (now defined in the unit) at its first
+  level, while the target calls it out of line at all four. Left as four
+  units; next try: what keeps ResourceSlot_Load out of line (it is large
+  once the TEX helpers are inside it).
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
