@@ -367,6 +367,16 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
   endpoints, `delta.x -= from->x` or `to->x - from->x`): 93-95 lines off; the
   target loads `from` a second time after storing the copy of `to`, the plain
   forms reuse the first loads. Kept.
+- PCBComm_Process phases (closest natural form found): `phases =
+  g_pcbSyncPhasePerPcb; for (i = 0; i < 4; ++i) { CopySyncHeader(sync,
+  slots, i); phases[i] = 0; }` is only 4 lines off (`li r8,0` scheduled after
+  the first `lbz` instead of before). All 24 orders of the slots/phases/sync/i
+  declarations, a do-while, `*phases++`, the store before the copy and the
+  copy written out keep 4 or more. Kept.
+- card_read_state_machine: the plain `SetCourseParams_bss_805D275C_p23 =
+  g_playerData_p23;` is still 180 lines off. Kept.
+- CardData_InitDefaults without the final `if (i == ...) return;`: still only
+  the epilogue `lwz r0,20(r1)` moves up by two. Kept.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
