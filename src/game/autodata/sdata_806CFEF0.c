@@ -240,16 +240,16 @@ extern char lbl_806DA6A0[];
 #include "game/types/MsgPopupState.h"
 
 
-int LateralOffset_GetMagnitude_data_806CFEF0 = 1;
-int RivalAvoidance_CalcPattern_data_806CFEF4 = 18;
-int lbl_806CFEF8 = 7;
+int g_lateralOffsetCount = 1;
+int g_rivalPatternCount = 18;
+int g_enemyRunChanceCount = 7;
 int g_itemSuppressionCount = 40;
-int lbl_806CFF00 = 4;
-int AI_RollItemUseProbability_data_806CFF04 = 34;
-int AI_CalcDistanceSpeedBonus_data_806CFF08 = 8;
-int lbl_806CFF0C = 5;
+int g_enemyRandRangeCount = 4;
+int g_itemUseProbCount = 34;
+int g_distanceSpeedBonusCount = 8;
+int g_groupBonusRuleCount = 5;
 int g_PathVariantTableCount = 73;
-int lbl_806CFF14 = 12;
-int AI_GetHitCooldown_data_806CFF18 = 5;
-int clEnemyParam_FillItemListIds_data_806CFF1C = 48;
+int g_pathRuleCount = 12;
+int g_aiHitCooldownCount = 5;
+int g_enemyItemListCount = 48;
 

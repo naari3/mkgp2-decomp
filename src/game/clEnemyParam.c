@@ -39,7 +39,7 @@ extern int g_gameMode;
 extern int g_cupId;
 extern int g_ccClass;
 extern int g_roundIndex;
-extern int lbl_806CFF0C;
+extern int g_groupBonusRuleCount;
 
 static inline unsigned char PathCond_Matches(PathCond c) {
     if (c.mode != -1 && c.mode != g_gameMode) {
@@ -60,7 +60,7 @@ static inline unsigned char PathCond_Matches(PathCond c) {
 int GroupBonusRule_Find(void) {
     int i;
 
-    for (i = 0; i < lbl_806CFF0C; i++) {
+    for (i = 0; i < g_groupBonusRuleCount; i++) {
         if (PathCond_Matches(g_groupBonusRules[i].cond)) {
             return i;
         }
@@ -68,7 +68,7 @@ int GroupBonusRule_Find(void) {
     return -1;
 }
 
-extern int AI_CalcDistanceSpeedBonus_data_806CFF08;
+extern int g_distanceSpeedBonusCount;
 extern DistanceBonusEntry g_aiDistanceBonusTable[];
 
 static inline unsigned char KartCond_Matches(KartCond c, int kart) {
@@ -93,7 +93,7 @@ static inline unsigned char KartCond_Matches(KartCond c, int kart) {
 float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
     int i;
 
-    for (i = 0; i < AI_CalcDistanceSpeedBonus_data_806CFF08; i++) {
+    for (i = 0; i < g_distanceSpeedBonusCount; i++) {
         if (KartCond_Matches(g_aiDistanceBonusTable[i].cond, kart)) {
             return g_aiDistanceBonusTable[i].bonus[row][col];
         }
@@ -101,7 +101,7 @@ float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
     return FLOAT_defaultBonus;
 }
 
-extern int AI_RollItemUseProbability_data_806CFF04;
+extern int g_itemUseProbCount;
 extern ItemUseProbEntry g_itemUseProbTable[];
 extern float PseudoRandom_Next(void);
 
@@ -124,7 +124,7 @@ static inline unsigned char KartCond_MatchesRace(KartCond c) {
 int AI_RollItemUseProbability(int kart) {
     int i;
 
-    for (i = 0; i < AI_RollItemUseProbability_data_806CFF04; i++) {
+    for (i = 0; i < g_itemUseProbCount; i++) {
         if (KartCond_MatchesRace(g_itemUseProbTable[i].cond)) {
             if (g_itemUseProbTable[i].kart == -1 || kart == g_itemUseProbTable[i].kart) {
                 if (PseudoRandom_Next() <= g_itemUseProbTable[i].probability) {
@@ -177,20 +177,20 @@ int AI_CheckTargetInRange(int item, void *from, void *to, float heading) {
     return 0;
 }
 
-extern int lbl_806CFF00;
-extern RangeEntry lbl_804E27B0[];
+extern int g_enemyRandRangeCount;
+extern RangeEntry g_enemyRandRangeTable[];
 extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
 int fn_801DD1B0(void) {
     int i;
 
-    for (i = 0; i < lbl_806CFF00; i++) {
-        if (KartCond_MatchesRace(lbl_804E27B0[i].cond)) {
+    for (i = 0; i < g_enemyRandRangeCount; i++) {
+        if (KartCond_MatchesRace(g_enemyRandRangeTable[i].cond)) {
             float t = PseudoRandom_Next();
             if (g_gameMode == 2) {
                 t = SyncSlot_GetRecv()->randomSeed / 255.0f;
             }
-            return lbl_804E27B0[i].minValue + t * (lbl_804E27B0[i].maxValue - lbl_804E27B0[i].minValue);
+            return g_enemyRandRangeTable[i].minValue + t * (g_enemyRandRangeTable[i].maxValue - g_enemyRandRangeTable[i].minValue);
         }
     }
     return 0;
@@ -298,12 +298,12 @@ int EnemyRunChance_GetFrames(int idx) {
     return g_enemyRunChances[idx].frames;
 }
 
-extern int lbl_806CFEF8;
+extern int g_enemyRunChanceCount;
 
 int EnemyRunChance_Pick(int kart) {
     int i;
 
-    for (i = 0; i < lbl_806CFEF8; i++) {
+    for (i = 0; i < g_enemyRunChanceCount; i++) {
         if (KartCond_Matches(g_enemyRunChances[i].cond, kart)) {
             if (PseudoRandom_Next() <= g_enemyRunChances[i].chance) {
                 return i;
@@ -337,7 +337,7 @@ int RivalPattern_GetAvoidMode(int idx) {
     return g_rivalPatterns[idx].avoidMode;
 }
 
-extern int RivalAvoidance_CalcPattern_data_806CFEF4;
+extern int g_rivalPatternCount;
 
 int RivalAvoidance_CalcPattern(int kart, int rank, float distance) {
     int group;
@@ -356,7 +356,7 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance) {
     default:
         return -1;
     }
-    for (i = 0; i < RivalAvoidance_CalcPattern_data_806CFEF4; i++) {
+    for (i = 0; i < g_rivalPatternCount; i++) {
         if (KartCond_MatchesRace(g_rivalPatterns[i].cond)) {
             if ((g_rivalPatterns[i].kart == -1 || kart == g_rivalPatterns[i].kart) &&
                 distance < g_rivalPatterns[i].maxDistance &&
@@ -368,13 +368,13 @@ int RivalAvoidance_CalcPattern(int kart, int rank, float distance) {
     return -1;
 }
 
-extern int LateralOffset_GetMagnitude_data_806CFEF0;
+extern int g_lateralOffsetCount;
 extern LateralOffsetEntry g_lateralOffsetTable[];
 
 float LateralOffset_GetMagnitude(int kart) {
     int i;
 
-    for (i = 0; i < LateralOffset_GetMagnitude_data_806CFEF0; i++) {
+    for (i = 0; i < g_lateralOffsetCount; i++) {
         if (PathCond_Matches(g_lateralOffsetTable[i].cond)) {
             if (g_lateralOffsetTable[i].kart == -1 || kart == g_lateralOffsetTable[i].kart) {
                 return g_lateralOffsetTable[i].magnitude;
