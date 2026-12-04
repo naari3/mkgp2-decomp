@@ -839,9 +839,7 @@ config.libs = [
             Object(Matching, "game/WarpDashMgr.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/WarpZone_Dtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
-            Object(Matching, "ui/UI_PlaySeToggle.c"),
-            Object(Matching, "ui/UISoundClSound4D.c"),
-            Object(Matching, "ui/UI_PlaySeDecide.c"),
+            Object(Matching, "ui/UI_PlaySeToggle.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/CarObject_SetReverse.c"),
             Object(Matching, "game/CoinEvent.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/DebugOverlay_KartPhysicsForLocalPlayer.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -882,7 +880,6 @@ config.libs = [
             Object(Matching, "game/MiniGame.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/CoinChallenge.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             # group6 (0x801FC1E0..0x8024D764) TUs
-            Object(Matching, "game/UISeHelpers.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clMnCardT01.cpp", extab_padding=b"\xC7\x02" * 4, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
             Object(Matching, "game/clMnCardT02.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
             Object(Matching, "game/clMnCardFadeLength.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
