@@ -210,7 +210,15 @@ void PathManager_RefreshFinishPositions(int self) {
 #define NORMAL() do { if (e->lap >= 0) node = FIND(e->node, -2, 4); else node = FIND(e->node, 0, 4); } while (0)
 #define RANGE(lo, hi) (e->node >= (lo) && e->node <= (hi))
 
-static inline float ParticipantDistance(UpdateManager *a, UpdateManager *b)
+/* One sixtieth of a second: the time a frame adds to a lap. */
+#define FRAME_TIME (1.0f / 60.0f)
+
+/* ASSUMED: a function of its own that the linker dropped (every caller has
+ * it inline). The unit's pool has the square root's 0.5 and 3.0 in front of
+ * the constants PathManager_UpdateAll uses first (1/60, 1.0f), although the
+ * only square root in UpdateAll is at its very end; a body generated in
+ * front of UpdateAll explains that order. */
+float ParticipantDistance(UpdateManager *a, UpdateManager *b)
 {
     float dx, dy, dz;
     dy = *a->entries[0].py-*b->entries[0].py;
@@ -218,11 +226,11 @@ static inline float ParticipantDistance(UpdateManager *a, UpdateManager *b)
     dz = *a->entries[0].pz-*b->entries[0].pz;
     /* Square Y before the fused X term, as in the original. */
     dy = (dx*dx + dy*dy) + dz*dz;
-    if (dy > lbl_806D24E8) {
+    if (dy > 0.0f) {
         double guess = __frsqrte(dy);
-        guess = lbl_806D24F0*guess*(lbl_806D24F8-dy*(guess*guess));
-        guess = lbl_806D24F0*guess*(lbl_806D24F8-dy*(guess*guess));
-        guess = lbl_806D24F0*guess*(lbl_806D24F8-dy*(guess*guess));
+        guess = 0.5*guess*(3.0-dy*(guess*guess));
+        guess = 0.5*guess*(3.0-dy*(guess*guess));
+        guess = 0.5*guess*(3.0-dy*(guess*guess));
         {
             volatile float rounded = (float)(dy*guess);
             dy = rounded;
@@ -244,11 +252,11 @@ static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
                 /* Original compares with this slot's rank before measuring otherIndex. */
                 if (slot->entries[0].rank == feedbackEntry->rank-1) {
                     float distance;
-                    if (!PathManager_HasPathLoaded(self)) distance = lbl_806D2508;
+                    if (!PathManager_HasPathLoaded(self)) distance = (-1.0f);
                     else {
                         distance = ParticipantDistance(slot, (UpdateManager *)((char *)self + otherIndex*0x98));
                     }
-                    if (distance > lbl_806D250C) {
+                    if (distance > 800.0f) {
                         CoinEvent_PlayAlternatingSE(feedbackEntry->item);
                         feedbackEntry->rankImproved = 0;
                     }
@@ -386,7 +394,7 @@ int PathManager_UpdateAll(UpdateManager *self)
             if (e->lap < 10 && Path_GetTotalCount(self)-10 < e->maxNode && e->maxNode < Path_GetTotalCount(self)-5)
                 e->crossedEnd = 1;
         }
-        if (lbl_806D24E8 == g_raceTimeRemaining || e->node < 0 || e->lap >= 10) continue;
+        if (0.0f == g_raceTimeRemaining || e->node < 0 || e->lap >= 10) continue;
         crossed = 0;
         if (g_gameMode == 2 && !g_isCommHost) {
             if (e->lap != CommBroadcast_GetKartLap(e->kart->raceSlot)) crossed = 1;
@@ -398,11 +406,11 @@ int PathManager_UpdateAll(UpdateManager *self)
             e->maxProgress = 0;
             if (e->lap == -1) e->lap++;
             else if (e->kart->goalReached != 1) {
-                e->lapTimes[e->lap] += DANGER*t;
+                e->lapTimes[e->lap] += FRAME_TIME*t;
                 e->totalTime += e->lapTimes[e->lap];
                 if (e == own) g_currentLapTime = e->lapTimes[e->lap];
-                if (e->lap+1 < 10) e->lapTimes[e->lap+1] = DANGER*(lbl_806D2504-t);
-                if (lbl_806D24E8 == e->bestLap || e->lapTimes[e->lap] < e->bestLap) {
+                if (e->lap+1 < 10) e->lapTimes[e->lap+1] = FRAME_TIME*(1.0f-t);
+                if (0.0f == e->bestLap || e->lapTimes[e->lap] < e->bestLap) {
                     e->bestLap = e->lapTimes[e->lap];
                     if (e->item) CoinEvent_PlaySE_0x13(e->item);
                 }
@@ -426,8 +434,8 @@ int PathManager_UpdateAll(UpdateManager *self)
             e->crossedEnd = 0;
         }
         if (IsRaceStarted() == 1) {
-            if (e->lap < 0) e->lapTimes[0] += DANGER;
-            else e->lapTimes[e->lap] += DANGER;
+            if (e->lap < 0) e->lapTimes[0] += FRAME_TIME;
+            else e->lapTimes[e->lap] += FRAME_TIME;
         }
         if (!e->kart->goalReached) e->rank = -1;
         KartMovement_SetRemainingLaps(e->kart,g_totalLaps-e->lap);
@@ -540,7 +548,6 @@ int Race_CompareKartProgress(PathParticipant *karts, int a, int b)
     return abs(nodeA + lapA * Path_GetTotalCount(karts)) - abs(nodeB + lapB * Path_GetTotalCount(karts));
 }
 
-
 /* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
 void Path_ResetCursorForKart(PathManager *self, int kart)
 {
@@ -553,10 +560,7 @@ void Path_ResetCursorForKart(PathManager *self, int kart)
  * (first free one when slot == -1) for a car and reset its progress.
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 
-
-extern const float lbl_806D24E8;
 void KartItem_SetField2ac(void *kart, int slot);
-
 
 int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float *pz, void *obj,
                                   void *kart, int slot)
@@ -599,23 +603,23 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
     e->rank = -1;
     e->field5C = -1;
     e->field60 = 1;
-    e->bestLap = lbl_806D24E8;
+    e->bestLap = 0.0f;
     e->rankImproved = 0;
-    e->totalTime = lbl_806D24E8;
+    e->totalTime = 0.0f;
     e->field78 = 0;
     e->pathVariant = 0;
     e->item = obj;
     e->kart = (struct KartDriver *)kart;
-    e->lapTimes[0] = lbl_806D24E8;
-    e->lapTimes[1] = lbl_806D24E8;
-    e->lapTimes[2] = lbl_806D24E8;
-    e->lapTimes[3] = lbl_806D24E8;
-    e->lapTimes[4] = lbl_806D24E8;
-    e->lapTimes[5] = lbl_806D24E8;
-    e->lapTimes[6] = lbl_806D24E8;
-    e->lapTimes[7] = lbl_806D24E8;
-    e->lapTimes[8] = lbl_806D24E8;
-    e->lapTimes[9] = lbl_806D24E8;
+    e->lapTimes[0] = 0.0f;
+    e->lapTimes[1] = 0.0f;
+    e->lapTimes[2] = 0.0f;
+    e->lapTimes[3] = 0.0f;
+    e->lapTimes[4] = 0.0f;
+    e->lapTimes[5] = 0.0f;
+    e->lapTimes[6] = 0.0f;
+    e->lapTimes[7] = 0.0f;
+    e->lapTimes[8] = 0.0f;
+    e->lapTimes[9] = 0.0f;
     if (kart != 0) {
         KartItem_SetField2ac(kart, slot);
     }

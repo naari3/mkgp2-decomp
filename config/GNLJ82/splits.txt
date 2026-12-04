@@ -312,9 +312,6 @@ game/MemoryManager_Alloc.cpp:
 	.rodata     start:0x802E9D90 end:0x802E9E08
 	.sdata2     start:0x806D24D8 end:0x806D24E8
 
-game/autodata/sdata2_806D24E8.c:
-	.sdata2     start:0x806D24E8 end:0x806D2510
-
 game/autodata/rodata_802E9EB8.c:
 	.rodata     start:0x802E9EB8 end:0x802E9F7C
 
@@ -325,6 +322,7 @@ game/PathManager.cpp:
 	extab       start:0x8000605C end:0x800060C0
 	extabindex  start:0x8001FC58 end:0x8001FCD0
 	.text       start:0x8003B314 end:0x8003D2FC
+	.sdata2     start:0x806D24E8 end:0x806D2510
 
 game/LakituStart.cpp:
 	extab       start:0x800060C0 end:0x800060F0
