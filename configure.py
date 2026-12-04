@@ -761,7 +761,6 @@ config.libs = [
             Object(Matching, "game/Sci2Card_SendCmds.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/OperationClockState.c"),
             Object(Matching, "game/PlayStats.c"),
-            Object(Matching, "game/clCGameDemoWC_Stubs.c"),
             Object(Matching, "game/clCGameDemoWC/Dtor.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr"]),
             Object(Matching, "game/Debug.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/BootDispatcher.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),

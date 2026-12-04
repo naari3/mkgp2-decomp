@@ -1499,13 +1499,10 @@ game/autodata/sdata_806CF2C8.c:
 game/autodata/rodata_80328E28.c:
 	.rodata     start:0x80328E28 end:0x80328E60
 
-game/clCGameDemoWC_Stubs.c:
-	.text       start:0x800ADDA0 end:0x800ADDAC
-
 game/clCGameDemoWC/Dtor.cpp:
 	extab       start:0x8000A37C end:0x8000A468
 	extabindex  start:0x80022898 end:0x800228E0
-	.text       start:0x800ADDAC end:0x800AE724
+	.text       start:0x800ADDA0 end:0x800AE724
 	.rodata     start:0x80328E60 end:0x80328EA0
 	.data       start:0x80419E88 end:0x80419F20
 	.sdata      start:0x806CF2D0 end:0x806CF2F8
