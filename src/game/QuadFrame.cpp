@@ -1,4 +1,3 @@
-#pragma cplusplus on
 
 extern const float lbl_806D23B0, lbl_806D23B4;
 
@@ -28,6 +27,15 @@ struct QuadVector {
         return QuadVector(*this, v, Difference);
     }
 };
+
+extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
+                                         QuadVector *d, float *out, float *height);
+
+/* The four corners packed as one array of 12 floats. */
+extern "C" void QuadFrame_FromPackedCorners(float *corners, float *frame, float *height) {
+    QuadFrame_FromCornerPtrs((QuadVector *)corners, (QuadVector *)(corners + 3), (QuadVector *)(corners + 6),
+                             (QuadVector *)(corners + 9), frame, height);
+}
 
 static inline float quadRoot(float x) {
     volatile float result;

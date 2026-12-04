@@ -1945,7 +1945,7 @@
     "@173": "@etb_80005CA0",
     "@174": "@eti_8001F8EC"
   },
-  "src/game/FileLoader_Open.cpp": {
+  "src/game/clRom.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -3656,7 +3656,7 @@
     "__RTTI__8clCamera": "data_8048FE08_data_806CF878",
     "__RTTI__18clItemBoxResponder": "data_8048FE08_data_806CF880"
   },
-  "src/game/LList_Insert.cpp": {
+  "src/game/SceneLists.cpp": {
     "__ct__4LBufFRC4LBuf": "LBuf_ctor",
     "__dt__6LGuardFv": "dtor_80157EC0"
   },
@@ -6138,10 +6138,6 @@
     "@145": "@etb_8000D744",
     "@192": "@etb_8000D75C",
     "@246": "@etb_8000D764"
-  },
-  "src/game/RaceDigitListInsert.cpp": {
-    "@41": "@etb_8001DA3C",
-    "@42": "@eti_8002B2F8"
   },
   "src/game/WarpDashMgr.c": {
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
@@ -10412,12 +10408,12 @@
     "__ct__11PcbListenerFv": "PcbListener_Init"
   },
   "src/game/NamCam.c": {
-    "@18": "@etb_80006870",
-    "": "@eti_80020114",
-    "@41": "@etb_80006878",
-    "@42": "@eti_80020120",
-    "@47": "@etb_80006880",
-    "@48": "@eti_8002012C"
+    "@230": "@etb_80006870",
+    "@231": "@eti_80020114",
+    "@253": "@etb_80006878",
+    "@254": "@eti_80020120",
+    "@259": "@etb_80006880",
+    "@260": "@eti_8002012C"
   },
   "src/game/PcbIdToIp.c": {
     "@24": "@etb_800082D8",
@@ -10544,5 +10540,11 @@
   "src/game/TCPConn.c": {
     "@54": "@etb_80008E9C",
     "@55": "@eti_800219B0"
+  },
+  "src/game/RaceDigitListErase.cpp": {
+  },
+  "src/game/RaceDigitList.cpp": {
+    "@70": "@etb_8001DA3C",
+    "@71": "@eti_8002B2F8"
   }
 }

@@ -1,3 +1,4 @@
+/* ---- CardCharTable.c ---- */
 #include "game/types/CharEntry.h"
 
 extern CharEntry g_glyphTable[];
@@ -842,3 +843,21 @@ unsigned short CardChar_ToGlyphCode(unsigned short c) {
     }
     return ret;
 }
+
+/* ---- CardCharLookup.c ---- */
+#include "game/types/CharEntry.h"
+extern CharEntry g_glyphTable[];
+unsigned short wchar_to_card_char(const unsigned short *text) {
+    unsigned short result = 0;
+    int i;
+    for (i = 0; i < 0x28E; ++i) {
+        if (*text == g_glyphTable[i].code) {
+            result = g_glyphTable[i].card;
+            break;
+        }
+    }
+    return result;
+}
+
+/* ---- CardCharLookup_tail.c ---- */
+void CardName_ReleaseTexture(void) {}

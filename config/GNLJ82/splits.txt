@@ -183,33 +183,10 @@ game/Object_ReleaseAnimResource.c:
 	extabindex  start:0x8001F808 end:0x8001F814
 	.text       start:0x80034A10 end:0x80034A3C
 
-game/clRomAccessors.c:
-	extab       start:0x80005BC0 end:0x80005BC8
-	extabindex  start:0x8001F814 end:0x8001F820
-	.text       start:0x80034A3C end:0x80034B50
-
-game/FileLoader_LoadBin.c:
-	extab       start:0x80005BC8 end:0x80005BD8
-	extabindex  start:0x8001F820 end:0x8001F838
-	.text       start:0x80034B50 end:0x80034CA0
-
-game/clRomOverlay.c:
-	extab       start:0x80005BD8 end:0x80005BE0
-	extabindex  start:0x8001F838 end:0x8001F844
-	.text       start:0x80034CA0 end:0x80034D1C
-
-resource/ResourceLoading.c:
-	.text       start:0x80034D1C end:0x80034D24
-
-game/clRomLifecycle.c:
-	extab       start:0x80005BE0 end:0x80005BF0
-	extabindex  start:0x8001F844 end:0x8001F85C
-	.text       start:0x80034D24 end:0x80034EC0
-
-game/FileLoader_Open.cpp:
-	extab       start:0x80005BF0 end:0x80005C18
-	extabindex  start:0x8001F85C end:0x8001F880
-	.text       start:0x80034EC0 end:0x80035220
+game/clRom.cpp:
+	extab       start:0x80005BC0 end:0x80005C18
+	extabindex  start:0x8001F814 end:0x8001F880
+	.text       start:0x80034A3C end:0x80035220
 
 game/CollisionFile_FixupPointers.c:
 	.text       start:0x80035220 end:0x80035268
@@ -224,15 +201,10 @@ game/StrPcb_988.c:
 	extabindex  start:0x8001F8D4 end:0x8001F8E0
 	.text       start:0x80036988 end:0x800369C4
 
-game/QuadFrame_FromPackedCorners.c:
-	extab       start:0x80005C98 end:0x80005CA0
-	extabindex  start:0x8001F8E0 end:0x8001F8EC
-	.text       start:0x800369C4 end:0x800369F8
-
-game/QuadFrame_FromCornerPtrs.c:
-	extab       start:0x80005CA0 end:0x80005CA8
-	extabindex  start:0x8001F8EC end:0x8001F8F8
-	.text       start:0x800369F8 end:0x80036E40
+game/QuadFrame.cpp:
+	extab       start:0x80005C98 end:0x80005CA8
+	extabindex  start:0x8001F8E0 end:0x8001F8F8
+	.text       start:0x800369C4 end:0x80036E40
 
 game/StrPcb.c:
 	extab       start:0x80005CA8 end:0x80005CB0
@@ -497,28 +469,12 @@ game/YamanaScene_Create.c:
 	extabindex  start:0x800200D8 end:0x800200E4
 	.text       start:0x8004893C end:0x8004895C
 
-game/AcError_LogIfError.c:
-	extab       start:0x80006850 end:0x80006858
-	extabindex  start:0x800200E4 end:0x800200F0
-	.text       start:0x8004895C end:0x80048BEC
-	.data       start:0x803F74A8 end:0x803F75D0
-
-game/NamCam_LoadImage.c:
-	extab       start:0x80006858 end:0x80006860
-	extabindex  start:0x800200F0 end:0x800200FC
-	.text       start:0x80048BEC end:0x80048C34
-
-game/Asset_LoadAndDecompressByType.c:
-	extab       start:0x80006860 end:0x80006868
-	extabindex  start:0x800200FC end:0x80020108
-	.text       start:0x80048C34 end:0x80048E0C
-	.sdata2     start:0x806D26B8 end:0x806D26C0
-
 game/NamCam.c:
-	extab       start:0x80006868 end:0x80006888
-	extabindex  start:0x80020108 end:0x80020138
-	.text       start:0x80048E0C end:0x80049940
-	.sdata2     start:0x806D26C0 end:0x806D26C8
+	extab       start:0x80006850 end:0x80006888
+	extabindex  start:0x800200E4 end:0x80020138
+	.text       start:0x8004895C end:0x80049940
+	.data       start:0x803F74A8 end:0x803F75D0
+	.sdata2     start:0x806D26B8 end:0x806D26C8
 
 game/autodata/sdata2_806D26C8.c:
 	.sdata2     start:0x806D26C8 end:0x806D28C8
@@ -2842,14 +2798,9 @@ game/clCSSceneAttract.cpp:
 	.sdata      start:0x806CF828 end:0x806CF8B8
 
 game/SceneLists.cpp:
-	extab       start:0x8000F0DC end:0x8000F114
-	extabindex  start:0x800258B0 end:0x80025904
-	.text       start:0x80157940 end:0x80157DE0
-
-game/LList_Insert.cpp:
-	extab       start:0x8000F114 end:0x8000F150
-	extabindex  start:0x80025904 end:0x80025910
-	.text       start:0x80157DE0 end:0x80157EA8
+	extab       start:0x8000F0DC end:0x8000F150
+	extabindex  start:0x800258B0 end:0x80025910
+	.text       start:0x80157940 end:0x80157EA8
 
 game/clCSSceneCardBrowse.cpp:
 	extab       start:0x8000F150 end:0x8000F26C
@@ -2953,15 +2904,10 @@ game/clCSSceneTest.cpp:
 game/autodata/rodata_8036A390.c:
 	.rodata     start:0x8036A390 end:0x8036BF90
 
-game/MnPromptPair_Prompts.cpp:
-	extab       start:0x8000FF60 end:0x8000FF88
-	extabindex  start:0x80025E38 end:0x80025E74
-	.text       start:0x80167310 end:0x801674AC
-
 game/MnPromptPair.cpp:
-	extab       start:0x8000FF88 end:0x8000FFA0
-	extabindex  start:0x80025E74 end:0x80025E98
-	.text       start:0x801674AC end:0x80167744
+	extab       start:0x8000FF60 end:0x8000FFA0
+	extabindex  start:0x80025E38 end:0x80025E98
+	.text       start:0x80167310 end:0x80167744
 
 game/misc3d/Draw2D.cpp:
 	extab       start:0x8000FFA0 end:0x800101C0
@@ -2971,22 +2917,9 @@ game/misc3d/Draw2D.cpp:
 	.data       start:0x80490FB8 end:0x80490FDC
 
 game/Rumble.cpp:
-	.text       start:0x80169978 end:0x80169A14
-
-game/RumbleUpdate.cpp:
-	extab       start:0x800101C0 end:0x800101C8
-	extabindex  start:0x80025FB8 end:0x80025FC4
-	.text       start:0x80169A14 end:0x80169C44
-
-game/RumbleShutdown.cpp:
-	extab       start:0x800101C8 end:0x800101D0
-	extabindex  start:0x80025FC4 end:0x80025FD0
-	.text       start:0x80169C44 end:0x80169D60
-
-game/InitRumbleController.c:
-	extab       start:0x800101D0 end:0x800101D8
-	extabindex  start:0x80025FD0 end:0x80025FDC
-	.text       start:0x80169D60 end:0x80169DF0
+	extab       start:0x800101C0 end:0x800101D8
+	extabindex  start:0x80025FB8 end:0x80025FDC
+	.text       start:0x80169978 end:0x80169DF0
 
 game/Card_IsCardInReader.c:
 	extab       start:0x800101D8 end:0x800101E0
@@ -4216,18 +4149,12 @@ game/TextRenderer_Draw.cpp:
 	extabindex  start:0x8002906C end:0x80029078
 	.text       start:0x801F8A34 end:0x801F8D58
 
-game/CardCharTable.c:
-	.text       start:0x801F8D58 end:0x801F8E08
+game/CardChar.c:
+	.text       start:0x801F8D58 end:0x801F8E58
 	.data       start:0x804E83C0 end:0x804EB6B0
 
 game/autodata/data_804EB6B0.c:
 	.data       start:0x804EB6B0 end:0x804EBE18
-
-game/CardCharLookup.c:
-	.text       start:0x801F8E08 end:0x801F8E54
-
-game/CardCharLookup_tail.c:
-	.text       start:0x801F8E54 end:0x801F8E58
 
 game/TextRenderer_GetInstance.c:
 	extab       start:0x800176A0 end:0x800176A8
@@ -5202,18 +5129,10 @@ game/clRecDisp.cpp:
 	.sdata      start:0x806D0860 end:0x806D0878
 	.sdata2     start:0x806DBF28 end:0x806DBF40
 
-game/RaceDigitListErase.cpp:
-	extab       start:0x8001DA34 end:0x8001DA3C
-	extabindex  start:0x8002B2EC end:0x8002B2F8
-	.text       start:0x80247B8C end:0x80247C3C
-
-game/RaceDigitListInsert.cpp:
-	extab       start:0x8001DA3C end:0x8001DA44
-	extabindex  start:0x8002B2F8 end:0x8002B304
-	.text       start:0x80247C3C end:0x80247CE4
-
-game/RaceDigitListInit.cpp:
-	.text       start:0x80247CE4 end:0x80247CFC
+game/RaceDigitList.cpp:
+	extab       start:0x8001DA34 end:0x8001DA44
+	extabindex  start:0x8002B2EC end:0x8002B304
+	.text       start:0x80247B8C end:0x80247CFC
 
 game/RaceFloatListInsert.cpp:
 	extab       start:0x8001DA44 end:0x8001DA4C
