@@ -56,7 +56,7 @@ if (*t != 0) {
 }
 extern float Vec3_HorizontalMagnitude(const Vec *v);
 extern void Vec3_ScaleXZ(Vec *dst, const Vec *src, float s);
-void Item_ComputeBiasedTargetPos(Vec *out, const Vec *target, unsigned char *driver)
+void Item_ComputeBiasedTargetPos(Vec *out, const Vec *target, KartDriver *driver)
 {
 Vec kartPos;
 Vec d;
@@ -65,7 +65,7 @@ float k;
 Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(driver));
 Vec3_Subtract_DestFirst(&d, target, &kartPos);
 mag = Vec3_HorizontalMagnitude(&d);
-switch (*(unsigned int *)(driver + 0x1F8)) {
+switch (driver->chara) {
 case 0: k = 1.0f; break;
 case 1: k = 1.0f; break;
 case 2: k = 1.1f; break;
@@ -238,14 +238,14 @@ C_REGION_BEGIN
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p2(void *driver);
 extern float FAbs_FloatAsDouble(float x);
 extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
-int Item_OrbitAnchorKart(unsigned char *self, Vec *off, void *keep, float dYaw, float dPitch)
+int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, float dPitch)
 {
-unsigned char *anchor;
+ItemObject *anchor;
 int lost;
 if (self == 0) {
 return;
 }
-anchor = (unsigned char *)(*(unsigned char **)(self + (0x9C))) ;
+anchor = self->hitBy;
 if (anchor == 0 || off == 0) {
 lost = 1;
 } else {
@@ -255,12 +255,12 @@ float outer;
 float target;
 float h;
 float len;
-Vec3_Copy(&tmp, (Vec *)(anchor + 0xA0));
-h = (5e+01f) * *(float *)(anchor + 0xC4);
+Vec3_Copy(&tmp, &anchor->position);
+h = (5e+01f) * anchor->scale;
 {
 
-inner = (1e+01f) * *(float *)(anchor + 0xC4) * *(float *)(anchor + 0x10C);
-outer = (4e+01f) * *(float *)(anchor + 0xC4) * *(float *)(anchor + 0x10C);
+inner = (1e+01f) * anchor->scale * anchor->common.gain;
+outer = (4e+01f) * anchor->scale * anchor->common.gain;
 }
 if (FAbs_FloatAsDouble(h - off->y) < (1.0f)) {
 off->y = h;
@@ -284,22 +284,22 @@ target -= (0.5f);
 }
 Vec3_ScaleXZ(off, off, target);
 Vec2_RotateY(off, off, (0.31415918f));
-if ((int)*(unsigned char *)(anchor + 0xC8) == 2) {
+if ((int)(unsigned char)anchor->state == 2) {
 lost = 1;
 } else {
 lost = 0;
 }
 }
 if (lost || keep == 0) {
-(*(float *)(self + (0x2C))) -= (0.05f);
-if ((*(float *)(self + (0x2C))) < 0.0f) {
-(*(float *)(self + (0x2C))) = 0.0f;
+self->sprite.alpha -= (0.05f);
+if (self->sprite.alpha < 0.0f) {
+self->sprite.alpha = 0.0f;
 return 1;
 }
 }
-Vec3_Add_DestFirst(((Vec *)(self + (0xA0))) , (Vec *)((unsigned char *)(*(unsigned char **)(self + (0x9C))) + 0xA0), off);
-(*(float *)(self + (0xAC))) = BuildOrientationFromYaw((*(float *)(self + (0xAC))) + dYaw);
-(*(float *)(self + (0xB0))) = BuildOrientationFromYaw((*(float *)(self + (0xB0))) + dPitch);
+Vec3_Add_DestFirst(&self->position, &self->hitBy->position, off);
+self->rotation.x = BuildOrientationFromYaw(self->rotation.x + dYaw);
+self->rotation.y = BuildOrientationFromYaw(self->rotation.y + dPitch);
 return 0;
 }
 
@@ -538,11 +538,10 @@ return 0;
 }
 
 /* ==== game/Item_DecayVelocityScalar.c (0x800d9d50) ==== */
-void Item_DecayVelocityScalar(void *item, float scalar)
+void Item_DecayVelocityScalar(ItemObject *item, float scalar)
 {
 if (item != 0) {
-float *velocity = (float *)((char *)item + 0xC4);
-*velocity = (0.9f) * *velocity + (0.1f) * scalar;
+item->scale = (0.9f) * item->scale + (0.1f) * scalar;
 }
 }
 
@@ -2171,11 +2170,6 @@ C_REGION_END
 #include "game/types/Vec3.h"
 #include "game/types/Vec.h"
 
-struct ItemHandler {
-    virtual void Slot08();
-    virtual void OnHit(void *target, int kind);
-};
-
 #include "game/ItemEffectBusPrivate.h"
 
 /* The item hit code passes the position by value; the C parts above pass
@@ -2202,18 +2196,18 @@ static inline void *RankLog_Get(void)
     return log;
 }
 
-extern "C" void KartItem_ApplyEffectToTarget(unsigned char *item, unsigned char *target, int mode)
+extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *target, int mode)
 {
     ItemEffectBus *bus;
 
     if (item == 0 || target == 0) {
         return;
     }
-    bus = *(ItemEffectBus **)(target + 0x304);
+    bus = target->itemBus;
     switch (mode) {
     case 2:
         if (bus->mask & 0x40) {
-            SoundMgr_PlaySE_PositionalCopy(0xD4, *(Vec *)(item + 0xA0), 0);
+            SoundMgr_PlaySE_PositionalCopy(0xD4, item->position, 0);
         }
     case 3:
         if (bus != 0) {
@@ -2222,26 +2216,26 @@ extern "C" void KartItem_ApplyEffectToTarget(unsigned char *item, unsigned char 
         break;
     case 1: {
         int ownerTeam;
-        unsigned char *owner;
+        KartDriver *owner;
         int team;
         void *log;
 
-        if (*(signed char *)(item + 0x17C) && *(unsigned int *)(item + 0x178) == 0) {
+        if (item->common.active && item->common.hitCooldown == 0) {
             break;
         }
-        owner = *(unsigned char **)(item + 0x184);
+        owner = item->common.driver;
         if (owner == 0) {
             break;
         }
-        team = *(int *)(owner + 0x1F4);
-        if (team != *(int *)(target + 0x1F4)) {
-            ItemHit_CommonKnockdown(owner, *(int *)(target + 0x248));
+        team = owner->slot;
+        if (team != target->slot) {
+            ItemHit_CommonKnockdown(owner, target->raceSlot);
         }
-        (*(ItemHandler **)(*(unsigned char **)(item + 0x184) + 0x308))->OnHit(target, *(int *)(item + 0x8));
+        item->common.driver->hitReaction->PlayHitSE(target, item->kind);
         log = RankLog_Get();
         if (log != 0 && team >= 0 && team <= 3) {
-            ownerTeam = *(int *)(*(unsigned char **)(item + 0x184) + 0x1F4);
-            RankLog_OnOpponentDefeated(log, ownerTeam, ItemClass_GetFlagByte1(*(int *)(item + 0x8)));
+            ownerTeam = item->common.driver->slot;
+            RankLog_OnOpponentDefeated(log, ownerTeam, ItemClass_GetFlagByte1(item->kind));
         }
         break;
     }
