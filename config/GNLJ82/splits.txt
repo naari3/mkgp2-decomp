@@ -4160,23 +4160,10 @@ game/PathFollower.cpp:
 game/autodata/sdata2_806DA298.c:
 	.sdata2     start:0x806DA298 end:0x806DA550
 
-game/PathFollower_Render.c:
-	.text       start:0x801DC510 end:0x801DC514
-
-game/PathData_GetByContext.c:
-	extab       start:0x80015908 end:0x80015910
-	extabindex  start:0x8002837C end:0x80028388
-	.text       start:0x801DC514 end:0x801DC5C0
-
-game/PathFollower_ReleaseGlobalAlloc.c:
-	extab       start:0x80015910 end:0x80015918
-	extabindex  start:0x80028388 end:0x80028394
-	.text       start:0x801DC5C0 end:0x801DC5F8
-
-game/PathFollower_EnsureGlobalAlloc.c:
-	extab       start:0x80015918 end:0x80015920
-	extabindex  start:0x80028394 end:0x800283A0
-	.text       start:0x801DC5F8 end:0x801DC630
+game/PathData.c:
+	extab       start:0x80015908 end:0x80015920
+	extabindex  start:0x8002837C end:0x800283A0
+	.text       start:0x801DC510 end:0x801DC630
 
 game/fn_801DC630.c:
 	extab       start:0x80015920 end:0x80015928
