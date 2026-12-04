@@ -49,9 +49,9 @@ void ResCtrl_Clear(ResCtrl *r);
 
 #include "game/ItemEffectBusPrivate.h"
 
-#include "game/types/KartRender.h"
+#include "game/types/KartDriver.h"
 
-extern "C" int KartSlot_GetHitFaceVariant(KartRender *kart);
+extern "C" int KartSlot_GetHitFaceVariant(KartDriver *kart);
 
 #include "game/types/Sprite.h"
 
@@ -175,7 +175,7 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 class clFaceEffect {
 public:
     virtual ~clFaceEffect();
-    KartRender *kart;
+    KartDriver *kart;
     int prio;
     float x, y;
     float scale;
@@ -195,7 +195,7 @@ public:
     float penX, penY, penAlpha, penRot;
     float alpha;
 
-    clFaceEffect(KartRender *k, int p);
+    clFaceEffect(KartDriver *k, int p);
     bool IsIdle();
     void Hide();
     void FadeOut();
@@ -208,7 +208,7 @@ public:
     void UpdateIcon(unsigned char draw, float px, float py);
 
     void UpdateSprites(unsigned char draw, float px, float py) {
-        ItemEffectBus *st = kart->status;
+        ItemEffectBus *st = kart->itemBus;
         if (!SpriteAnim_IsPlaying(sprL)) {
             animOn = 0;
         }
@@ -448,7 +448,7 @@ unsigned char FaceEffect_IsSlotActive(int slot) {
     return PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed != 0;
 }
 
-clFaceEffect::clFaceEffect(KartRender *k, int p) {
+clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     kart = k;
     prio = p;
     x = 0.0f;
@@ -498,7 +498,7 @@ clFaceEffect::~clFaceEffect() {
 }
 
 void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
-    ItemEffectBus *st = kart->status;
+    ItemEffectBus *st = kart->itemBus;
     int prev = mode;
     if (TestBits(st, 0x10000) == 1) {
         mode = -1;
@@ -549,10 +549,10 @@ void clFaceEffect::UpdateIcon(unsigned char draw, float px, float py) {
 }
 
 void clFaceEffect::Update(unsigned char draw) {
-    KartRender *k = kart;
+    KartDriver *k = kart;
     float px = scale * kIconOffset[k->chara].x + x;
     float py = scale * kIconOffset[k->chara].y + y;
-    if (k->special == 1) {
+    if (k->forceDraw == 1) {
         UpdateSpecial(draw, px, py);
     } else {
         UpdateSprites(draw, px, py);

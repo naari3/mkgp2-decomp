@@ -20,6 +20,30 @@ typedef struct ItemEffectBus {
     float timer48;
     int field4C;
     int tornadoCooldown;
+#ifdef __cplusplus
+    /* Copied by value where the face effects test the hit bits (*kart->itemBus). */
+    ItemEffectBus(const ItemEffectBus &o) {
+        driver = o.driver;
+        bonkPending = o.bonkPending;
+        eventFlags = o.eventFlags;
+        mask = o.mask;
+        snapshot = o.snapshot;
+        positionPending = o.positionPending;
+        timer24 = o.timer24;
+        timer28 = o.timer28;
+        actionMode = o.actionMode;
+        position[0] = o.position[0];
+        position[1] = o.position[1];
+        position[2] = o.position[2];
+        bonkPosition[0] = o.bonkPosition[0];
+        bonkPosition[1] = o.bonkPosition[1];
+        bonkPosition[2] = o.bonkPosition[2];
+        timer48 = o.timer48;
+        field4C = o.field4C;
+        tornadoCooldown = o.tornadoCooldown;
+    }
+    ~ItemEffectBus(); /* dtor_80091284 */
+#endif
 } ItemEffectBus;
 
 #endif
