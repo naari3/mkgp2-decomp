@@ -86,7 +86,8 @@ struct KartDriver {
     /* 0x238 */ int visible_238;  /* also: enabled, visible, wingEnabled */
     /* 0x23C */ int rank;  /* race position, 0 = first (was airState; also: slot) */
     /* 0x240 */ int lap;
-    /* 0x244 */ unsigned char pad_244[0x4];
+    /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartItem_GetOrAssignId) */
+    /* 0x245 */ unsigned char pad_245[0x3];
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int a24C;  /* RivalRun reads it as the rival's lap; clCrsDisp colours the map markers by it (team) */
     /* 0x250 */ unsigned char pad_250[0x40];
@@ -130,7 +131,10 @@ struct KartDriver {
     /* 0x338 */ float velocity[3];
     /* 0x344 */ struct ItemUseStats *itemStats;
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
-    /* 0x349 */ unsigned char pad_349[0x13];
+    /* 0x349 */ unsigned char pad_349[0x1];
+    /* 0x34A */ unsigned short raceTime[6];  /* passed to RankSlot_AppendOrUpdate */
+    /* 0x356 */ unsigned char pad_356[0x2];
+    /* 0x358 */ int a358;  /* passed to RankSlot_AppendOrUpdate */
     /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (localPlayer == 1 only) */
     /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (localPlayer == 1 only) */
     /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */

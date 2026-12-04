@@ -23,7 +23,6 @@ extern unsigned char lbl_806D7CC0[4];
 
 struct HudResSet;
 
-#include "game/types/KartVariant.h"
 
 
 

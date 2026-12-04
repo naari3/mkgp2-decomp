@@ -783,16 +783,9 @@ extern KartDriver *CarObject_GetRenderObj(void *car);
 extern void clRubStar_OnItem(void *target, int param, void *item);
 extern void Show__9clRubDispFi(void *ise, int param);
 
-typedef struct KartItemBroadcast {
-    unsigned char pad_0[0x2D0];
-    unsigned char hasIse;
-    unsigned char pad_2D1[0xA3];
-    int param;
-    void *ise;
-} KartItemBroadcast;
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
-void KartItem_BroadcastParamToCarAndISE(KartItemBroadcast *item, int param)
+void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
 {
     void *car = GetPlayerCarObject(item);
     void *target;
@@ -803,11 +796,11 @@ void KartItem_BroadcastParamToCarAndISE(KartItemBroadcast *item, int param)
             clRubStar_OnItem(target, param, item);
         }
     }
-    if (item->hasIse && item->ise != 0) {
-        if (item->param == -1) {
-            Show__9clRubDispFi(item->ise, param);
+    if (item->localPlayer && item->rubDisp != 0) {
+        if (item->rubDispId == -1) {
+            Show__9clRubDispFi(item->rubDisp, param);
         }
-        item->param = param;
+        item->rubDispId = param;
     }
 }
 
@@ -884,21 +877,6 @@ void KartItem_SetField2ac(KartItemFields *obj, int value)
  * Kart rank-slot registration, 0x8003F418..0x8003F518.
  */
 
-typedef struct RankKart {
-    unsigned char pad000[0x1F4];
-    int slot;
-    int chara;
-    unsigned char pad1FC[0x23C - 0x1FC];
-    int rankSlot; /* 0x23C */
-    unsigned char pad240[4];
-    unsigned char rankSlotValid; /* 0x244 */
-    unsigned char pad245[0x2D0 - 0x245];
-    unsigned char kartIndex; /* 0x2D0 */
-    unsigned char pad2D1[0x34A - 0x2D1];
-    unsigned short time[6]; /* 0x34A */
-    unsigned char pad356[0x358 - 0x356];
-    int field358;
-} RankKart;
 
 int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *time,
                             unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
@@ -906,24 +884,24 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *time,
 
 #pragma exceptions on
 
-int KartItem_GetOrAssignId(RankKart *kart) {
-    if (kart->rankSlotValid == 1) {
-        return kart->rankSlot;
+int KartItem_GetOrAssignId(KartDriver *kart) {
+    if (kart->rankFixed == 1) {
+        return kart->rank;
     }
-    kart->rankSlot = RankSlot_AppendOrUpdate(kart->kartIndex, kart->slot, kart->chara, kart->time, 0, 0,
-                                             kart->field358, 1, lbl_806D2540, lbl_806D2540, kart->rankSlot);
-    kart->rankSlotValid = 1;
-    return kart->rankSlot;
+    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->raceTime, 0, 0,
+                                             kart->a358, 1, lbl_806D2540, lbl_806D2540, kart->rank);
+    kart->rankFixed = 1;
+    return kart->rank;
 }
 
-int KartMovement_CalcFinishPosition(RankKart *kart, unsigned char finished) {
-    if (kart->rankSlotValid == 1) {
-        return kart->rankSlot;
+int KartMovement_CalcFinishPosition(KartDriver *kart, unsigned char finished) {
+    if (kart->rankFixed == 1) {
+        return kart->rank;
     }
-    kart->rankSlot = RankSlot_AppendOrUpdate(kart->kartIndex, kart->slot, kart->chara, kart->time, 0, 0,
-                                             kart->field358, finished, lbl_806D2540, lbl_806D2540, -1);
-    kart->rankSlotValid = 1;
-    return kart->rankSlot;
+    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->raceTime, 0, 0,
+                                             kart->a358, finished, lbl_806D2540, lbl_806D2540, -1);
+    kart->rankFixed = 1;
+    return kart->rank;
 }
 
 /* ---- KartMovement.c ---- */
@@ -2294,7 +2272,8 @@ unsigned char pad_230[0x8];
 int visible_238;
 int rank;
 int lap;
-unsigned char pad_244[0x4];
+unsigned char rankFixed;
+unsigned char pad_245[0x3];
 void *raceSlot;
 int a24C;
 unsigned char pad_250[0x4C];

@@ -25,7 +25,7 @@
 #include "game/types/Spark.h"
 
 
-#include "game/types/KartVariant.h"
+#include "game/types/KartDriver.h"
 
 
 
@@ -61,7 +61,7 @@ extern const float lbl_806D7CE8;
 extern const float lbl_806D7D4C;
 extern const float lbl_806D7D50;
 extern const float clCSResultChallenge_rodata_80362858[6];
-struct KartVariant *GetKartSlotKartVariant(int slot);
+struct KartDriver *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
 extern int g_gameMode;

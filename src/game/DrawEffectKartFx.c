@@ -1,6 +1,7 @@
 #include "game/types/KartFxState.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
 #include "game/types/CameraView.h"
 #include "game/DrawEffectWheelPairState.h"
 #include "game/types/PhaseTable.h"
@@ -307,9 +308,7 @@ static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
     return result;
 }
 
-typedef struct AuxMotion { unsigned char pad00[0x10]; unsigned long long flags; } AuxMotion;
 
-typedef struct AuxKart { unsigned char pad00[0x304]; AuxMotion *motion; } AuxKart;
 
 int Rand_RangeIntMax(int max);
 
@@ -436,9 +435,7 @@ static inline unsigned char DriftFlag(KartState *state) {
     return result;
 }
 
-typedef struct HornMotion { unsigned char pad00[0x28]; float yawStep; } HornMotion;
 
-typedef struct HornKart { unsigned char pad00[0x304]; HornMotion *motion; } HornKart;
 
 extern float FAbs_FloatAsDouble(float x);
 
@@ -561,7 +558,6 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #endif
 
 /* ---- KartFx_BoostExhaustRayTick (0x800BD1BC): boost exhaust ray ---- */
-struct RayKart { unsigned char pad00[0x1F4]; int player, character; };
 
 extern RayColors KartFx_BoostExhaustRayTick_data_8041A280[2];
 
@@ -608,17 +604,17 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 
-static inline int CharacterIndex(struct RayKart *kart) {
+static inline int CharacterIndex(KartDriver *kart) {
     int index;
     if (!kart) return -1;
-    if (kart->player < 0 || kart->player > 3) return -1;
+    if (kart->slot < 0 || kart->slot > 3) return -1;
     if (g_gameMode == 2) {
-        if ((((unsigned int)PcbSlot_GetByIndex(kart->player)[6] >> 1) & 3U) < 2U) return -1;
+        if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1) & 3U) < 2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
         if (g_cupId >= 9) return -1;
     }
-    index = kart->character;
+    index = kart->chara;
     if (index < 0 || index >= 15) return -1;
     return index;
 }
@@ -3023,10 +3019,10 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
         VfxSlot_SetMatrixSourceEnabled(&effect->slot, 1);
         Vec3_Copy(&effect->pos, &center);
         effect->param[1] = 0.0f;
-        character = CharacterIndex((struct RayKart *)effect->driver);
+        character = CharacterIndex((KartDriver *)effect->driver);
         effect->param[2] = character < 0 ? 1.0f : lbl_8032A2D0[character];
         Vec3_Copy(&effect->offset, &center);
-        if (CharacterIndex((struct RayKart *)effect->driver) >= 0) effect->flags[0] = 1;
+        if (CharacterIndex((KartDriver *)effect->driver) >= 0) effect->flags[0] = 1;
         else effect->flags[0] = 0;
         ++effect->state;
         break;
@@ -3588,7 +3584,7 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
         DrawEffect_Free(effect);
         return;
     }
-    effect->param[0] = ((HornKart *)effect->driver)->motion->yawStep;
+    effect->param[0] = ((KartDriver *)effect->driver)->itemBus->timer28;
     if (0.069813155f < FAbs_FloatAsDouble(effect->param[0])) {
         effect->slot.alpha += 0.2f;
         if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
@@ -4399,7 +4395,7 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
         effect->flags[0] = Rand_RangeIntMax(15) % 2;
         GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 1.0f);
         Vec2_RotateX(&effect->vel, &effect->vel, (-0.785398f));
-        if ((((AuxKart *)effect->driver)->motion->flags & 2) != 0) {
+        if ((((KartDriver *)effect->driver)->itemBus->mask & 2) != 0) {
             Vec2_RotateY(&effect->vel, &effect->vel,
                 0.017453289f * Rand_RangeFloat((-90.0f), 90.0f));
             effect->flags[0] = 0;

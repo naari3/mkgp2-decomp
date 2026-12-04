@@ -31,7 +31,6 @@ extern unsigned char lbl_806D7E8C[7];
 #include "game/types/Spark.h"
 
 
-#include "game/types/KartVariant.h"
 
 
 
