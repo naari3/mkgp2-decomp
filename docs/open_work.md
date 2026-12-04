@@ -425,6 +425,38 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
   clMiyazaki, LavaSplash, clCSSceneCardBrowse, RaceHudResultTA,
   clCSScenePlayDemo) stay marked by the 12-02 decision.
 
+Type duplicates, lane 1 (n3, 2026-12-04; uppercase names, lane 2 has cl*,
+std and the exception names). Unified: WarpZoneList/WarpZone (WarpDashMgr.c
+is one TU now), KartRender, PathCursor, Scene (FlowObject), VObj
+(clSceneInterface), KartTireFX, ServiceMenu, NamCamTexture, TextSprite,
+KartDrv/KartObj/KartDriverView (KartDriver; raceSlot is an int), KartMovement.
+Left separate, with why:
+- CarObject: a polymorphic CarObject in types/CarObject.h (slot 0 update,
+  slot 1 dtor, as the CoinChallenge/TaMode/clCGameDN views have it) makes the
+  PlayerCar wrappers of clCGameDK/MR, BiribiriLand and ReverseChallenge emit
+  vtables that reference CarObject::Update/~CarObject (link errors). The
+  wrappers exist only to construct through an inline constructor; they and the
+  RRCarVirtual/BiribiriCarVirtual/RCCarVirtual delete views go together.
+  carobject_private.h's 0x258+ "CarObject" is a larger object (clCarObject?).
+- PlayerCar: the same per-TU wrapper, different constructor arguments.
+- Sci2Card (Sci2Card.cpp / Sci2Card_Tick.cpp): one TU by address and flags
+  (Tick has no rodata and reads Sci2Card.cpp's string pool through a pool
+  parameter), but Tick's class has its own by-reference SendRaw/RecvByte/
+  Receive variants and opt pragmas; merging needs Tick rematched with the
+  plain helpers.
+- SpriteBox: KartAlertPanel defines ctor/dtor/methods inline; NetJoin and
+  AccoladeTA call them out of line (an inline definition would inline them).
+- Stopwatch: Sci2Card_BuildRetryReceiptLine declares the empty dtor out of
+  line so that unit emits no weak copy with its own extab entry.
+- Vec (VfxSlotMgr: int-copy operator=, no dtor; KartMovement: dtor, float
+  ctor) and Vec3c (EnemyFace units: out-of-line ctor, macro-switched inline
+  dtor; EnmyFaceEffect: inline ctors, RotationMatrix): each form is needed by
+  its unit's code.
+- KeyGroup, KeyBoard, NameEntry, SpritePair: the name-entry keyboard of
+  clFlowCard and clCSSceneAccoladeTA (anon_8021BC44Private.h); part of the
+  deferred clFlowCard work. DbgMenu's SpritePair (vtable + 4 sprites) is a
+  different class.
+
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
 ItemAliasSpriteDraw and DrawEffectItemFx all have their tried forms written

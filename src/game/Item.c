@@ -121,14 +121,6 @@ Vec3_Add_DestFirst(pos, pos, &step);
 
 /* ==== game/Item.c (0x800d8ff0) ==== */
 typedef unsigned char u8;
-typedef struct KartDriverView {
-char pad0[0x1F4];
-int mode;
-char pad1F8[0x40];
-int finalLapJump;
-char pad23C[0xCC];
-void *itemDispatcher;
-} KartDriverView;
 typedef struct ItemView {
 char pad0[8];
 int alias;
@@ -140,7 +132,7 @@ char padB4[4];
 Vec position;
 float tetherAlpha;
 char padC8[0xC0];
-KartDriverView *driver;
+KartDriver *driver;
 } ItemView;
 extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern u8 g_finalLapCoinJumpEnabled;
@@ -169,7 +161,7 @@ Vec3_Scale((13.0f) * ((1.0f) / Vec3_Magnitude_Wrapper(rebound)), rebound, reboun
 if (item->driver == 0) {
 allowed = 0;
 } else {
-switch (item->driver->mode) {
+switch (item->driver->slot) {
 case 0: allowed = 1; break;
 case 1: allowed = 1; break;
 case 2: allowed = 1; break;
@@ -189,7 +181,7 @@ finalLap = 0;
 } else {
 if (item->driver == 0) {
 finalLap = 0;
-} else if (item->driver->finalLapJump != 0) {
+} else if (item->driver->visible_238 != 0) {
 finalLap = 1;
 } else {
 finalLap = 0;
@@ -212,22 +204,13 @@ if ((u8)finalLap != 0) {
 C_REGION_END
 #pragma cplusplus on
 
-class ItemDispatcher {
-public:
-virtual void slot0();
-virtual void slot1();
-virtual void slot2();
-virtual void slot3();
-virtual void slot4();
-virtual void dispatch(int alias, int zero);
-};
 extern "C"{
 int Item_AdvanceTetherToJoint13(float tetherScale, float yawStep, float pitchStep, ItemView *item, float *progress)
 {
 Vec jointPosition;
-KartDriverView *driver;
+KartDriver *driver;
 int alias;
-void *dispatcher;
+clHitReaction *dispatcher;
 if (item == 0) {
 return 1;
 }
@@ -243,8 +226,8 @@ driver = item->driver;
 if (driver != 0 && alias != -1) {
 if (ItemAliasTable_LookupSlotIndex(
 (u8)ItemAlias_DestToSource(alias, 0)) < 0x44) {
-dispatcher = driver->itemDispatcher;
-((ItemDispatcher *)dispatcher)->dispatch(alias, 0);
+dispatcher = driver->hitReaction;
+dispatcher->GrantItem(alias, 0);
 }
 }
 return 1;
@@ -2373,7 +2356,7 @@ static inline void SoundMgr_PlaySE_PositionalCopy(int id, Vec pos, int flags)
 
 extern "C" {
 void ItemEffectBus_OrMask(void *, unsigned long long mask);
-void ItemHit_CommonKnockdown(void *owner, void *arg);
+void ItemHit_CommonKnockdown(void *owner, int slot);
 signed char ItemClass_GetFlagByte1(int kind);
 void RankLog_OnOpponentDefeated(void *log, int team, int flag);
 extern void *g_rankLog;
@@ -2421,7 +2404,7 @@ extern "C" void KartItem_ApplyEffectToTarget(unsigned char *item, unsigned char 
         }
         team = *(int *)(owner + 0x1F4);
         if (team != *(int *)(target + 0x1F4)) {
-            ItemHit_CommonKnockdown(owner, *(void **)(target + 0x248));
+            ItemHit_CommonKnockdown(owner, *(int *)(target + 0x248));
         }
         (*(ItemHandler **)(*(unsigned char **)(item + 0x184) + 0x308))->OnHit(target, *(int *)(item + 0x8));
         log = RankLog_Get();

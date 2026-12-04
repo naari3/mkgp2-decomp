@@ -87,7 +87,7 @@ struct KartDriver {
     /* 0x23C */ int airState;  /* also: slot; RaceScene reads it as the final race position */
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char pad_244[0x4];
-    /* 0x248 */ void *raceSlot;  /* also: link, slot */
+    /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
     /* 0x24C */ int a24C;  /* RivalRun reads it as the rival's lap */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */

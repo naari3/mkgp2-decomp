@@ -27,18 +27,7 @@ struct SpriteBox {
     void SetAlpha(int a);
 };
 
-/* A TextManager (types/TextManager.h) under its own name: the inline
- * destructor's weak copy keeps this unit's function order. */
-struct TextSprite {
-    char pad000[8];
-    float cursorX; /* TextManager.cursorX */
-    char pad00C[0x18 - 0xC];
-    int font;
-    char pad01C[0x230 - 0x1C];
-    TextSprite();
-    ~TextSprite() {}
-    TextManager *tm() { return (TextManager *)this; }
-};
+#include "game/types/TextSprite.h"
 
 #include "game/types/SpritePairOwner.h"
 

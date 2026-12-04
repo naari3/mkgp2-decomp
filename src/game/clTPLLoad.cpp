@@ -76,13 +76,7 @@ clTPLLoad::~clTPLLoad() {
 
 /* ---- NamCamTexture_ctor ---- */
 #pragma cplusplus off
-#include "game/types/SavedGXState.h"
-
-/* The camera texture keeps the GX state it changes, to put it back after. */
-typedef struct NamCamTexture {
-    unsigned char saved;
-    SavedGXState gx;
-} NamCamTexture;
+#include "game/types/NamCamTexture.h"
 
 void GXGetCullMode(int *mode);
 void GXGetProjectionv(float *proj);
