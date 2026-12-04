@@ -602,7 +602,7 @@
     "__ct__10EffectSlotFv": "G2DNodeDesc_ctor",
     "__ct__12HomingMarkerFP10KartDriver": "HomingMarker_ctor"
   },
-  "src/game/ShadowCaster.cpp": {
+  "src/game/ShadowTree.c": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },

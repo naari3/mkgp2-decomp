@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rename translation units (source files) everywhere the build names them.
 
-    python3 -I tools/rename_unit.py [--write] OLD=NEW [...]   # paths under src/, e.g. game/fn_80174698.c=game/ShadowTree_Counts.c
+    python3 -I tools/rename_unit.py [--write] OLD=NEW [...]   # paths under src/, e.g. game/fn_80174698.c=game/ShadowTree.c
     python3 -I tools/rename_unit.py [--write] --auto          # every fn_<addr>.c(pp) whose function at <addr> now has a plain name
 
 `git mv`s the file and replaces the path in configure.py,

@@ -3071,25 +3071,14 @@ game/ZoneVisibility.cpp:
 game/autodata/rodata_80370858.c:
 	.rodata     start:0x80370858 end:0x80370870
 
-game/ShadowTree_Counts.c:
-	.text       start:0x80174698 end:0x801746A8
-
-game/ShadowCaster.cpp:
-	extab       start:0x80010A94 end:0x80010B00
-	extabindex  start:0x80026558 end:0x800265C4
-	.text       start:0x801746A8 end:0x80174D94
-
 game/ShadowTree.c:
-	extab       start:0x80010B00 end:0x80010B10
-	extabindex  start:0x800265C4 end:0x800265DC
-	.text       start:0x80174D94 end:0x801752A8
+	extab       start:0x80010A94 end:0x80010B10
+	extabindex  start:0x80026558 end:0x800265DC
+	.text       start:0x80174698 end:0x801752C0
 	.sdata2     start:0x806D8E28 end:0x806D8E38
 
 game/autodata/sdata2_806D8E38.c:
 	.sdata2     start:0x806D8E38 end:0x806D8E98
-
-game/mapobject/HSD_DObjGetNext.c:
-	.text       start:0x801752A8 end:0x801752C0
 
 game/mapeffect/mapeffect.cpp:
 	extab       start:0x80010B10 end:0x80011878
