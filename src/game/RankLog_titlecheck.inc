@@ -557,7 +557,6 @@ unsigned char TitleCheck_FirstResult(void)
     return 0;
 }
 
-#pragma dont_inline on
 unsigned char TitleCheck_MidpointMilestone(void)
 {
     unsigned char hit = 0;
@@ -578,7 +577,6 @@ unsigned char TitleCheck_MidpointMilestone(void)
     }
     return 0;
 }
-#pragma dont_inline reset
 
 unsigned char TitleCheck_CupCleared(void)
 {
