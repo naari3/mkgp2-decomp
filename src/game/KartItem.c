@@ -3,9 +3,8 @@
  * reactions, joints, the per-frame item state machine, the constructor),
  * the destructor and the display block constructor. One unit: the parts
  * share one float literal pool (tools/float_pool_bounds.py).
- * auto_inline is off: the state machine calls the item handlers defined
- * above instead of inlining them. */
-#pragma auto_inline off
+ * Built with -inline noauto: the state machine calls the item handlers
+ * defined above instead of inlining them. */
 /* The kart driver's C++ member objects (KartDriver_InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #pragma cplusplus on
