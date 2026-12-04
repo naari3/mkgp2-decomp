@@ -10306,10 +10306,6 @@
     "@55": "@eti_800219B0"
   },
   "src/game/RaceDigitListErase.cpp": {},
-  "src/game/RaceDigitList.cpp": {
-    "@70": "@etb_8001DA3C",
-    "@71": "@eti_8002B2F8"
-  },
   "src/game/CreditHud.cpp": {
     "Update__9CreditHudFv": "CreditHud_Update",
     "@32": "@etb_8001A8DC",

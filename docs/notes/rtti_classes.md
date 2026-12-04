@@ -1793,8 +1793,9 @@ tails of `autodata/data_804EE88C.c` (digit offset tables, base list, vtable),
 `rodata_803EF668.c` (HUD positions, digit map, RTTI names) and
 `sdata_806D0840.c` (the list's zero value, RTTI records). It is the race HUD's
 lap-time panel; base `clCDispInterface` from `include/game/types/clCDispInterface.h`.
-The list template code (`RaceDigitList*.cpp`) and the static initializer
-(`RaceDigitPositions.cpp`, .ctors) after it are still their own units.
+The list template code and the static initializer after it are one unit of
+their own, `RaceDigitList.cpp` (joined 12-04); docs/open_work.md explains why
+they belong in clRecDisp.cpp.
 
 - `FlowAdvance1C.c` and `RaceDigitHudDtor.cpp` were GC/1.3.2; under GC/2.6
   (and 1.3.2) the merged TU gives the same code, so GC/2.6 stays.
