@@ -186,7 +186,7 @@ int AI_GetPathId(AIKart *);
 void *KartController_GetRenderObj_p16(AIKart *);
 void *GetKartTuningEntry(void *, int, int, int);
 void AI_SetAvoidance(AIKart *, int);
-void fn_801E6E20(AIKart *);
+void AI_PickRunChance(AIKart *);
 void *CarObjects_FindByEventType(int, int *);
 ThinkBoxBase *ThinkBox_Create_p16();
 }
@@ -238,7 +238,7 @@ SlotTuning *tuning = GetSlotTuning(i);
 if (tuning->mode == 1) AI_SetAvoidance(ctrl, 0);
 else AI_SetAvoidance(ctrl, 1);
 } else AI_SetAvoidance(ctrl, 0);
-fn_801E6E20(ctrl);
+AI_PickRunChance(ctrl);
 }
 } else if (driver >= 0 && driver <= 3) {
 g_aiPairRecords[i].driver = CarObjects_FindByEventType(driver, &g_aiPairRecords[i].kartId);

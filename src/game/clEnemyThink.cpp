@@ -649,7 +649,8 @@ void AI_Render(clEnemyThink *self, int arg) {
     }
 }
 
-void fn_801E6E20(clEnemyThink *self) {
+/* Rolls a run-chance entry for the kart (EnemyRunChance_Pick) on its run part. */
+void AI_PickRunChance(clEnemyThink *self) {
     void *phys = self->run.p;
     if (phys != 0) {
         fn_801EC9AC(phys);
