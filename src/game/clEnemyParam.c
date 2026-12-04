@@ -181,7 +181,7 @@ extern int g_enemyRandRangeCount;
 extern RangeEntry g_enemyRandRangeTable[];
 extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 
-int fn_801DD1B0(void) {
+int EnemyParam_RollRandRange(void) {
     int i;
 
     for (i = 0; i < g_enemyRandRangeCount; i++) {

@@ -146,8 +146,6 @@
     "Collide__12clEnemyThinkFP10KartDriver": "AI_Collide",
     "ApplyIncomingItem__12clEnemyThinkFP10ItemObjecti": "AI_ApplyIncomingItem",
     "__ct__12clEnemyThinkFiiii": "AI_KartInit",
-    "@12@Collide__12clEnemyThinkFP10KartDriver": "fn_801E8CA8",
-    "@12@ApplyIncomingItem__12clEnemyThinkFP10ItemObjecti": "fn_801E8CB0",
     "__RTTI__18clItemBoxResponder": "lbl_806CFF90",
     "__dt__5Vec3cFv": "dtor_80036E40",
     "__dt__10AIPositionFv": "dtor_80036E40",
