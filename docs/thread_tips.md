@@ -1421,11 +1421,30 @@ CoinEvent.cpp (+ CoinEvent_PlaySE_0x13.c). join_units.py now takes a C unit
 into a C++ first unit (the block goes inside `extern "C" { }`). Not joined:
 DbgScene_InitAnimSlotArray.cpp + DbgScene_CopyMatrix3x4Transpose.c (the first
 is DbgMenu.cpp's static initializer, the end of that file, so the boundary is
-real); AssocTree_FreeAll / AssocTree / AssocTree_DeallocateNode and PlayStats /
-PlayStats_CopyStatsBlock / PlayStats_Clear (matched with different compiler
-versions: first find one version for all); cLNormal3DWrap_Mgr_GetPeakActiveCount.c
-+ cLNormal3DWrap.cpp and nokonoko/BBox_HideAll.c + bbox/BBox.c (inline flags
-differ).
+real); nokonoko/BBox_HideAll.c + bbox/BBox.c (inline flags differ).
+
+"Different mw_version" between adjacent units is a hint, not a wall
+(2026-12-04): try the whole group with the other compiler before giving up.
+- PlayStats.c: PlayStats.c and PlayStats_Clear.c were built with GC/1.3.2,
+  PlayStats_CopyStatsBlock.c between them only matches with GC/2.6. The other
+  two are byte-identical under GC/2.6 too, so the file is a GC/2.6 file: one
+  unit now, 31 functions.
+- AssocTree.c (AssocTree_FreeAll + AssocTree + AssocTree_DeallocateNode +
+  Allocator_DestroyEntry_Noop, 0x80089834..0x80089C58): same story,
+  AssocTree_Init needs GC/2.6 (no GC/1.3.2 source form found: member stores
+  come out in another order), the rest does not care.
+- cLNormal3DWrap.cpp is byte-identical under GC/2.6 as well and now built with
+  it; cLNormal3DWrap_Mgr_GetPeakActiveCount (the function in front of it) is
+  its last function in the source (`-inline noauto,deferred`).
+- AssocTree: open. The eight functions are the red-black tree of the map in
+  clNodeManager<K, V> (include/game/types/clNodeManager.h) and sit right after
+  cLNormal3DWrap.cpp, whose manager uses it: almost certainly template
+  instances of that file. Restoring the template in the header would let
+  cLNormal3DWrap.cpp emit them and AssocTree.c disappear.
+- After changing mw_version in configure.py, regenerate build.ninja
+  (`python3 configure.py --binutils build/binutils --compilers build/compilers
+  --wrapper build/tools/wibo`) before trusting tools/own_pool.py trial
+  compiles: they take the command line from ninja.
 
 ChallengeDemoTornado.cpp + ChallengeDemoUra.cpp are two files, not one:
 joined, the object has one `__RTTI__11clJobRunner` / `__RTTI__11clCGameDemo`

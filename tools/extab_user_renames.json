@@ -9777,7 +9777,9 @@
   },
   "src/game/PlayStats.c": {
     "@601": "@etb_80009280",
-    "@602": "@eti_80021D4C"
+    "@602": "@eti_80021D4C",
+    "@881": "@etb_800092B8",
+    "@882": "@eti_80021DA0"
   },
   "src/game/Sci2Card_WaitResetComplete.c": {
     "@46": "@etb_80009468",
@@ -9804,10 +9806,6 @@
   "src/game/ItemBox_ProcessPickup.c": {
     "@219": "@etb_80007DE0",
     "@220": "@eti_80020D8C"
-  },
-  "src/game/PlayStats_LoadOrInitForBoot.c": {
-    "@8": "@etb_800092B8",
-    "@9": "@eti_80021DA0"
   },
   "src/game/CoinMilestoneTable.cpp": {
     "@44": "@etb_8001A52C",
