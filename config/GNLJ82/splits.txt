@@ -4012,7 +4012,7 @@ game/clFlowFigure.cpp:
 	.data       start:0x8049BBE8 end:0x8049BC1C
 	.sdata      start:0x806CFED8 end:0x806CFEE8
 
-game/LampTester_Draw.c:
+game/LampTester.c:
 	extab       start:0x8001566C end:0x8001568C
 	extabindex  start:0x80028244 end:0x8002825C
 	.text       start:0x801DAA84 end:0x801DAB20
@@ -4364,13 +4364,13 @@ game/CollisionFile_Load.cpp:
 	extabindex  start:0x800290F0 end:0x800290FC
 	.text       start:0x801F9954 end:0x801F9AAC
 
-game/ModelBank_Destroy.cpp:
+game/ModelBank.cpp:
 	extab       start:0x800176F8 end:0x80017738
 	extabindex  start:0x800290FC end:0x80029114
 	.text       start:0x801F9AAC end:0x801F9CA8
 	.rodata     start:0x803BF440 end:0x803BFB30
 
-game/ItemModelSet_Destroy.cpp:
+game/ItemModelSet.cpp:
 	extab       start:0x80017738 end:0x80017790
 	extabindex  start:0x80029114 end:0x8002912C
 	.text       start:0x801F9CA8 end:0x801F9F04
@@ -5114,7 +5114,7 @@ game/KartVariantBindings.cpp:
 	.text       start:0x8023D1B4 end:0x8023D2B4
 	.data       start:0x804EE5D8 end:0x804EE618
 
-game/ItemAliasSprite_Render.c:
+game/ItemAliasSprite.c:
 	extab       start:0x8001CB3C end:0x8001CB6C
 	extabindex  start:0x8002AE00 end:0x8002AE30
 	.text       start:0x8023D2B4 end:0x8023D6D4
@@ -5124,7 +5124,7 @@ game/GetCourseSectionType.c:
 	extabindex  start:0x8002AE30 end:0x8002AE3C
 	.text       start:0x8023D6D4 end:0x8023D710
 
-game/ItemUnlockGridResolve.c:
+game/ItemUnlockGrid.c:
 	extab       start:0x8001CB74 end:0x8001CB7C
 	extabindex  start:0x8002AE3C end:0x8002AE48
 	.text       start:0x8023D710 end:0x8023D8F8
@@ -5144,7 +5144,7 @@ game/ItemAliasLocalizedVariant.c:
 	extabindex  start:0x8002AE60 end:0x8002AE6C
 	.text       start:0x8023D938 end:0x8023D9F0
 
-game/ItemLocalizedAsset.c:
+game/ItemLocalized.c:
 	extab       start:0x8001CB94 end:0x8001CBA4
 	extabindex  start:0x8002AE6C end:0x8002AE84
 	.text       start:0x8023D9F0 end:0x8023DB24

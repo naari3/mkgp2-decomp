@@ -10495,9 +10495,11 @@
     "@3": "@eti_800236A8"
   },
   "src/game/LampTester_Draw.c": {
+  },
+  "src/game/LampTester.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
-  "src/game/ModelBank_Destroy.cpp": {
+  "src/game/ModelBank.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
@@ -10536,11 +10538,11 @@
     "select_803BFA98": "global:lbl_803BFA98",
     "select_803BFAAC": "global:lbl_803BFAAC"
   },
-  "src/game/ItemModelSet_Destroy.cpp": {
+  "src/game/ItemModelSet.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc"
   },
-  "src/game/ItemAliasSprite_Render.c": {
+  "src/game/ItemAliasSprite.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   }
 }
