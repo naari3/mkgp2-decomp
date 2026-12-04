@@ -1209,8 +1209,6 @@ config.libs = [
             Object(Matching, "game/GlyphLookup.c"),
             Object(Matching, "game/ThinkBoxCreate.cpp", extab_padding=b"", extra_cflags=["-sym on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/CardCharTable.c"),
-            Object(Matching, "game/CardCharLookup.c"),
-            Object(Matching, "game/CardCharLookup_tail.c"),
             Object(Matching, "game/clMslDisp_Update.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clMslDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/clNameDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),

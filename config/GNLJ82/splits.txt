@@ -4217,17 +4217,11 @@ game/TextRenderer_Draw.cpp:
 	.text       start:0x801F8A34 end:0x801F8D58
 
 game/CardCharTable.c:
-	.text       start:0x801F8D58 end:0x801F8E08
+	.text       start:0x801F8D58 end:0x801F8E58
 	.data       start:0x804E83C0 end:0x804EB6B0
 
 game/autodata/data_804EB6B0.c:
 	.data       start:0x804EB6B0 end:0x804EBE18
-
-game/CardCharLookup.c:
-	.text       start:0x801F8E08 end:0x801F8E54
-
-game/CardCharLookup_tail.c:
-	.text       start:0x801F8E54 end:0x801F8E58
 
 game/TextRenderer_GetInstance.c:
 	extab       start:0x800176A0 end:0x800176A8
