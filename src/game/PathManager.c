@@ -535,11 +535,17 @@ int Race_CompareKartProgress(PathParticipant *karts, int a, int b)
     return abs(nodeA + lapA * Path_GetTotalCount(karts)) - abs(nodeB + lapB * Path_GetTotalCount(karts));
 }
 
+typedef struct PathMgr {
+    PathCursor cursor;
+    PathEntry entries[8];
+    int bonusLap;  /* laps that already gave the timer bonus (PathManager_UpdateAll) */
+} PathMgr;
+
 /* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
-void Path_ResetCursorForKart(PathCursor *cursors, int kart)
+void Path_ResetCursorForKart(PathMgr *self, int kart)
 {
-    if (PathManager_HasPathLoaded(cursors) && kart >= 0 && kart < 8) {
-        cursors[kart].node = -1;
+    if (PathManager_HasPathLoaded(self) && kart >= 0 && kart < 8) {
+        self->entries[kart].node = -1;
     }
 }
 
@@ -547,11 +553,6 @@ void Path_ResetCursorForKart(PathCursor *cursors, int kart)
  * (first free one when slot == -1) for a car and reset its progress.
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 
-typedef struct PathMgr {
-    unsigned char pad0[0x10];
-    PathEntry entries[8];
-    int bonusLap;  /* laps that already gave the timer bonus (PathManager_UpdateAll) */
-} PathMgr;
 
 extern const float lbl_806D24E8;
 void KartItem_SetField2ac(void *kart, int slot);

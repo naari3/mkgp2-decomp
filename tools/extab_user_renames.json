@@ -1550,10 +1550,10 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/PathManager_Init.cpp": {
-    "__ct__11PathManagerFPviiPvii": "PathManager_Init",
-    "__ct__10PathCursorFPv": "PathCursor_InitFromPath",
+    "__ct__11PathManagerFP8WaypointiiPvii": "PathManager_Init",
+    "__ct__10PathCursorFP8Waypoint": "PathCursor_InitFromPath",
     "__dt__10PathCursorFv": "PathCursor_Free",
-    "ResetToPath__10PathCursorFPv": "PathCursor_ResetToPath",
+    "ResetToPath__10PathCursorFP8Waypoint": "PathCursor_ResetToPath",
     "RegisterCarObject__11PathManagerFPviiiii": "PathManager_RegisterCarObject"
   },
   "src/game/KartDriver_New_Full.c": {
