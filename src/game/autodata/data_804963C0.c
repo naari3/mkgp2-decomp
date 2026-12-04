@@ -36,10 +36,10 @@ typedef struct BananaPositionData_Init_data_80496100_Row {
 } BananaPositionData_Init_data_80496100_Row;
 
 
-Vec3 lbl_804963C0[1] = {
+Vec3 g_mameBlockHeldPos[1] = {
     { 0.0f, 1.5f, 0.0f }
 };
-Vec3 lbl_804963CC[1] = {
+Vec3 g_mameBlockHeldRot[1] = {
     { 0.34906578f, 2.6179934f, 0.0f }
 };
 

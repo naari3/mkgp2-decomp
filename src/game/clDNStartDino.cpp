@@ -40,9 +40,9 @@ extern "C" {
 extern int g_cupId;
 extern int g_gameMode;
 extern float g_randTable64[64];
-extern float DNStartDino_tail_data_806D05D0;
-extern float DNStartDino_tail_data_806D05D4;
-extern float DNStartDino_tail_data_806D05D8;
+extern float g_dnStartDinoFireDirX;
+extern float g_dnStartDinoFireDirY;
+extern float g_dnStartDinoFireDirZ;
 extern float g_randTable48[48];
 extern const float lbl_806DB508;
 extern const float lbl_806DB50C;
@@ -2290,9 +2290,9 @@ void clDNStartDino::Update() {
         hinoko->active = 0;
     }
     if (fireOn == 1) {
-        local.x = DNStartDino_tail_data_806D05D0;
-        local.y = DNStartDino_tail_data_806D05D4;
-        local.z = DNStartDino_tail_data_806D05D8;
+        local.x = g_dnStartDinoFireDirX;
+        local.y = g_dnStartDinoFireDirY;
+        local.z = g_dnStartDinoFireDirZ;
         float (*mm)[4] = JObjGetMtx(fireL);
         PSMTXMultVecSR(mm, &local, &fireDir[0]);
         firePos[0].x = mm[0][3];
