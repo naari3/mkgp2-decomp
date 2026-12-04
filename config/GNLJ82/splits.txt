@@ -3953,15 +3953,10 @@ game/clEzTop.cpp:
 	.sdata      start:0x806D0050 end:0x806D008C
 	.sdata2     start:0x806DA6A0 end:0x806DA6A8
 
-game/DisplayBuffer_GetByIndex.c:
-	extab       start:0x800174E4 end:0x800174EC
-	extabindex  start:0x80028EBC end:0x80028EC8
-	.text       start:0x801F6454 end:0x801F6494
-
-game/DisplayBuffersReset.c:
-	extab       start:0x800174EC end:0x800174F4
-	extabindex  start:0x80028EC8 end:0x80028ED4
-	.text       start:0x801F6494 end:0x801F6574
+game/DisplayBuffer.c:
+	extab       start:0x800174E4 end:0x800174F4
+	extabindex  start:0x80028EBC end:0x80028ED4
+	.text       start:0x801F6454 end:0x801F6574
 	.bss        start:0x806795B8 end:0x80679698
 	.sdata2     start:0x806DA6A8 end:0x806DA6B0
 
