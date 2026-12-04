@@ -1132,7 +1132,6 @@ config.libs = [
             Object(Matching, "game/FKDrawView_SetAlpha.c"),
             Object(Matching, "game/FKDrawView_SetLayer.c"),
             Object(Matching, "game/CourseUiTables.c"),
-            Object(Matching, "game/FlowPanel_SetText.c"),
             Object(Matching, "game/FlowPanel.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clAdjustment.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/StatusOutput_Update.c"),

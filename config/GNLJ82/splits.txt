@@ -3784,15 +3784,10 @@ game/CourseUiTables.c:
 game/autodata/rodata_8039ECC8.c:
 	.rodata     start:0x8039ECC8 end:0x8039F1C8
 
-game/FlowPanel_SetText.c:
-	extab       start:0x800154D0 end:0x800154D8
-	extabindex  start:0x8002819C end:0x800281A8
-	.text       start:0x801D8DF8 end:0x801D8E28
-
 game/FlowPanel.c:
-	extab       start:0x800154D8 end:0x80015588
-	extabindex  start:0x800281A8 end:0x80028208
-	.text       start:0x801D8E28 end:0x801DA1C4
+	extab       start:0x800154D0 end:0x80015588
+	extabindex  start:0x8002819C end:0x80028208
+	.text       start:0x801D8DF8 end:0x801DA1C4
 	.rodata     start:0x8039F1C8 end:0x8039FC60
 
 game/autodata/rodata_8039FC60.c:

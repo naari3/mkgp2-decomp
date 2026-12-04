@@ -1,9 +1,20 @@
 /* FlowPanel: the three-line text panel of the flow screens (kart select and
- * friends), 0x801D8E28..0x801DA1C4 in address order: SetPos, SetLayer, Close,
+ * friends), 0x801D8DF8..0x801DA1C4 in address order: SetText, SetPos, SetLayer, Close,
  * Open, clFlowKart_SetupTextLayout, Draw, Update, Destroy, ctor.
  * Joined 2026-12-04 from nine units that share one float pool; all of them
  * build the same under GC/2.6 (only Open needed it as a unit). The C pieces
  * (SetLayer, Destroy) are extern "C" functions in C++ regions. */
+#pragma cplusplus on
+#include "game/types/FlowPanel.h"
+#include "game/types/TextManager.h"
+
+extern "C" void TexMgr_SetTexture(TextManager *tex, const char *fmt, ...);
+
+extern "C" void FlowPanel_SetText(FlowPanel *self, const char *text, int idx) {
+    TexMgr_SetTexture(self->texts[idx], text);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus on
 #include "game/FlowKartPosition_private.h"
 
@@ -1039,4 +1050,3 @@ FlowPanel::FlowPanel() {
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
-
