@@ -1455,7 +1455,7 @@ config.libs = [
             Object(Matching, "game/mapeffect/mapeffect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-sym on"]),
             Object(Matching, "game/mapobject/clMiyazaki.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-use_lmw_stmw on", "-i include/libc", "-rostr"]),
             Object(Matching, "game/miyazakiconsole/DbgMenu.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
-            Object(Matching, "game/miyazakishare/DListUtil.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
+            Object(Matching, "game/miyazakishare/DListUtil.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/objview/clMRAirShip.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/objview/clMRLightHouse.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/objview/clMRPukupuku.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-use_lmw_stmw on"]),

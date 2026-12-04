@@ -32,9 +32,6 @@ extern DListVtxEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F9C[];
 extern const char lbl_80376FB0[];
-extern const char lbl_806D9280[7];
-extern const char lbl_806D9288[5];
-extern const float lbl_806D927C;
 extern void DList_SetupVtxLayout(DListVtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
@@ -82,14 +79,14 @@ static inline unsigned char DListGetPosition(unsigned char *p, Vec *out) {
 
 static inline unsigned char DListMatrixDirty(HSD_JObj *jobj) {
     int dirty;
-    if (!jobj) __assert(lbl_806D9280, 0x25d, lbl_806D9288);
+    if (!jobj) __assert("jobj.h", 0x25d, "jobj");
     dirty = 0;
     if (!(jobj->flags & 0x800000) && (jobj->flags & 0x40)) dirty = 1;
     return dirty;
 }
 
 static inline MtxPtr DListGetMatrix(HSD_JObj *jobj) {
-    if (!jobj) __assert(lbl_806D9280, 0x47c, lbl_806D9288);
+    if (!jobj) __assert("jobj.h", 0x47c, "jobj");
     if (jobj && DListMatrixDirty(jobj)) HSD_JObjSetupMatrixSub(jobj);
     return jobj->mtx;
 }

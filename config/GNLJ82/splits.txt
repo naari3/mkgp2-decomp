@@ -3396,7 +3396,7 @@ game/HomingMarker.cpp:
 	.sdata2     start:0x806D8D90 end:0x806D8E28
 
 game/autodata/sdata2_806D8E28.c:
-	.sdata2     start:0x806D8E28 end:0x806D9488
+	.sdata2     start:0x806D8E28 end:0x806D9260
 
 game/FloatClampWrap.cpp:
 	.text       start:0x80173F5C end:0x80173FA4
@@ -3496,6 +3496,10 @@ game/miyazakishare/DListUtil.c:
 	extab       start:0x80011B08 end:0x80011C38
 	extabindex  start:0x80026B1C end:0x80026CE4
 	.text       start:0x80181790 end:0x801869F8
+	.sdata2     start:0x806D9260 end:0x806D9298
+
+game/autodata/sdata2_806D9298.c:
+	.sdata2     start:0x806D9298 end:0x806D9488
 
 game/objview/clMRAirShip.cpp:
 	extab       start:0x80011C38 end:0x80011C84
