@@ -2,21 +2,11 @@
  * Deferred generation preserves the original reverse method-definition order.
  * Vtable, RTTI record and class name are emitted by the compiler.
  */
-class clHitReaction {
-public:
-    virtual int Method0();
-    virtual void Method1();
-    virtual int Method2();
-    virtual int Method3();
-    virtual void Method4() = 0;
-    virtual void Method5() = 0;
-    virtual ~clHitReaction();
-    clHitReaction();
-};
+#include "game/types/clHitReaction.h"
 
-int clHitReaction::Method0() { return 0; }
-void clHitReaction::Method1() {}
-int clHitReaction::Method2() { return 0; }
+unsigned char clHitReaction::ApplyIncomingItem(ItemObject *item, int id) { return 0; }
+void clHitReaction::PlayHitSE(KartDriver *victim, int kind) {}
+unsigned char clHitReaction::Collide(KartDriver *other) { return 0; }
 int clHitReaction::Method3() { return 0; }
 clHitReaction::clHitReaction() {}
 clHitReaction::~clHitReaction() {}

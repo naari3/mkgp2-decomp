@@ -228,7 +228,7 @@ extern void *WarpDashMgr_GetInstance(unsigned char id);
 extern void WarpZone_CalcExitPosition(void *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
 extern unsigned char WarpZone_CheckEntry(void *ctx, float x, float y, float z);
 extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
-extern void WarpZone_VtableTrim();
+extern void clHitReaction_Init();
 extern void __unexpected();
 extern void clItemBoxResponder_Ctor();
 extern void __dt__18clItemBoxResponderFv();
@@ -1920,17 +1920,7 @@ public:
     virtual ~clItemBoxResponder();
     char state[8];
 };
-class clHitReaction {
-public:
-    clHitReaction();
-    virtual int ApplyIncomingItem(void *item, int id);
-    virtual void PlayHitSE(void *victim, int channel);
-    virtual unsigned char Collide(void *victim);
-    virtual int Method3();
-    virtual int CancelItem() = 0;
-    virtual unsigned char GrantItem(int count, unsigned char force) = 0;
-    virtual ~clHitReaction();
-};
+#include "game/types/clHitReaction.h"
 /* std::list of the karts: three destructor levels, each re-guarding `this`. */
 struct CollPlayerListStorage {
     StlList l;
@@ -2019,11 +2009,11 @@ public:
      * the overriders appended to the primary table. PlayHitSE is a member
      * too; the others are the C view functions below, renamed in
      * tools/extab_user_renames.json. */
-    virtual int ApplyIncomingItem(void *item, int id);
-    virtual void PlayHitSE(void *victim, int channel);
+    virtual unsigned char ApplyIncomingItem(ItemObject *item, int id);
+    virtual void PlayHitSE(KartDriver *victim, int channel);
     virtual int Respond(float *x, float *y, float *z);
     virtual ~clCarObject();
-    virtual unsigned char Collide(void *victim);
+    virtual unsigned char Collide(KartDriver *other);
     virtual int CancelItem();
     virtual unsigned char GrantItem(int count, unsigned char force);
 };
@@ -2041,7 +2031,7 @@ C_REGION_BEGIN
 
 C_REGION_END
 #define self ((KartItemHitSEView *)this)
-void clCarObject::PlayHitSE(void *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
+void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
     if (IsAudioMutedItem(self->soundCtrl, channel) && victim != self->ownerDriver) {
         SoundObj_PlaySE(self->soundCtrl, 0xb);
     }
@@ -2049,7 +2039,7 @@ void clCarObject::PlayHitSE(void *victim, int channel) { /* 0x8004A8B8 size:0x60
 #undef self
 
 #define self ((KartItemOpsView *)this)
-int clCarObject::ApplyIncomingItem(void *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 CarObject_OnItemHit */
+unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 CarObject_OnItemHit */
     int id;
     ItemBusFlagsView *bus;
     unsigned int i;
