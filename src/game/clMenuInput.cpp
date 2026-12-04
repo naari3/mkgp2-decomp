@@ -16,14 +16,8 @@ void SetSyncTarget(int target);
 void Sci2Card_PrintReceipt_StartFlow(int, int, int);
 }
 
-template <class T> struct teSingleton {
-    virtual ~teSingleton() {}
-};
-
-class clMenuInput : public teSingleton<clMenuInput> {
-public:
-    virtual ~clMenuInput();
-};
+#define CLMENUINPUT_DTOR_DEFINED
+#include "game/types/clMenuInput.h"
 
 #include "game/types/ServiceMenu.h"
 

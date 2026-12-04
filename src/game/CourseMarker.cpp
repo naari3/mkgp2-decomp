@@ -94,7 +94,7 @@ void clDKBirdB::Update() {
 
     for (i = 0; i < 8; i++) {
         kart = GetKartSlotKartVariant(i);
-        if (kart && kart->forceDraw) {
+        if (kart && kart->localPlayer) {
             kp.x = KartDriver_GetKartRootMtx(kart)[3];
             kp.y = KartDriver_GetKartRootMtx(kart)[7];
             kp.z = KartDriver_GetKartRootMtx(kart)[11];

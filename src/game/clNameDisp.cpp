@@ -26,7 +26,6 @@
 #undef clCounterInterface
 
 extern "C" {
-extern const float lbl_806DBF18, lbl_806DBF1C, lbl_806DBF20, lbl_806DBF24;
 extern PlayerData g_playerData;
 extern int g_characterId;
 void CardName_ReleaseTexture();
@@ -181,10 +180,10 @@ public:
 
 clNoDisp::clNoDisp(int layer_)
     : layer(layer_), sprite(0), state(-1), index(1),
-      slide(new clFloatCounter(lbl_806DBF18)), scale(new clFloatCounter(lbl_806DBF18)) {
+      slide(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
     PreloadResource(0xC29);
-    slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);
-    scale.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
+    slide.p->Set(220.0f, 0.0f, 7);
+    scale.p->Set(1.0f, 1.0f, 1);
     int resource = 0xC29;
     int idx = GetDisplayBufferIndex();
     if (idx >= 0 && idx <= 3) resource = idx + 0xC29;
@@ -217,17 +216,17 @@ void clNoDisp::Update() {
         slide.p->Step();
         if (slide.p->Done()) {
             state = 1;
-            slide.p->Set(lbl_806DBF18, lbl_806DBF18, 1);
+            slide.p->Set(0.0f, 0.0f, 1);
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            scale.p->Set(lbl_806DBF1C, lbl_806DBF20, 4);
+            scale.p->Set(1.0f, 1.2f, 4);
             state = 2;
         }
         break;
     case 2:
-        if (scale.p->Done() && scale.p->Value() == lbl_806DBF1C)
+        if (scale.p->Done() && scale.p->Value() == 1.0f)
             state = 3;
         break;
     case 3: break;
@@ -246,7 +245,7 @@ void clNoDisp::Update() {
     if (id > 0 && --id <= 0) {
         id = 0;
         state = 4;
-        slide.p->Set(lbl_806DBF18, lbl_806DBF24, 7);
+        slide.p->Set(0.0f, 220.0f, 7);
     }
     /* fakematch (permuter): the redundant sign-bit mask triggers a second
      * schedule of the table-address and Y-fader loads.
@@ -261,10 +260,10 @@ void clNoDisp::Update() {
     scale.p->Step();
     if (scale.p->Done()) {
         float value = scale.p->Value();
-        if (lbl_806DBF20 == value)
-            scale.p->Set(lbl_806DBF20, lbl_806DBF1C, 4);
-        else if (lbl_806DBF1C == value)
-            scale.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
+        if (1.2f == value)
+            scale.p->Set(1.2f, 1.0f, 4);
+        else if (1.0f == value)
+            scale.p->Set(1.0f, 1.0f, 1);
     }
 }
 
@@ -275,12 +274,12 @@ void clNoDisp::Start(int delay) {
 }
 
 clNameDisp::clNameDisp(int layer_)
-    : layer(layer_), state(-1), index(1), slide(new clFloatCounter(lbl_806DBF18)),
-      fade(new clFloatCounter(lbl_806DBF18)) {
+    : layer(layer_), state(-1), index(1), slide(new clFloatCounter(0.0f)),
+      fade(new clFloatCounter(0.0f)) {
     text = new TextManager;
     context = TextRenderer_GetInstance();
-    slide.p->Set(lbl_806DBF24, lbl_806DBF18, 7);
-    fade.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
+    slide.p->Set(220.0f, 0.0f, 7);
+    fade.p->Set(1.0f, 1.0f, 1);
     if (Sci2Card_IsCardInReader() == 1) {
         TexMgr_SetTextureW(text, (const char *)&g_playerData);
     } else {
@@ -297,7 +296,7 @@ clNameDisp::clNameDisp(int layer_)
         TexMgr_SetAlign(text, 1);
     }
     text->font = 0;
-    TexMgr_SetScale(text, lbl_806DBF1C, lbl_806DBF1C);
+    TexMgr_SetScale(text, 1.0f, 1.0f);
     TexMgr_ApplyAlign(text);
     TexMgr_Apply(text);
 }
@@ -319,17 +318,17 @@ void clNameDisp::Update() {
         slide.p->Step();
         if (slide.p->Done()) {
             state = 1;
-            slide.p->Set(lbl_806DBF18, lbl_806DBF18, 1);
+            slide.p->Set(0.0f, 0.0f, 1);
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            fade.p->Set(lbl_806DBF1C, lbl_806DBF20, 4);
+            fade.p->Set(1.0f, 1.2f, 4);
             state = 2;
         }
         break;
     case 2:
-        if (fade.p->Done() && fade.p->Value() == lbl_806DBF1C) state = 3;
+        if (fade.p->Done() && fade.p->Value() == 1.0f) state = 3;
         break;
     case 4:
         slide.p->Step();
@@ -349,7 +348,7 @@ void clNameDisp::Update() {
         if (--id <= 0) {
             id = 0;
             state = 4;
-            slide.p->Set(lbl_806DBF18, lbl_806DBF24, 7);
+            slide.p->Set(0.0f, 220.0f, 7);
         }
     }
     float value = slide.p->Value();
@@ -361,8 +360,8 @@ void clNameDisp::Update() {
     fade.p->Step();
     if (fade.p->Done()) {
         float v = fade.p->Value();
-        if (lbl_806DBF20 == v) fade.p->Set(lbl_806DBF20, lbl_806DBF1C, 4);
-        else if (lbl_806DBF1C == v) fade.p->Set(lbl_806DBF1C, lbl_806DBF1C, 1);
+        if (1.2f == v) fade.p->Set(1.2f, 1.0f, 4);
+        else if (1.0f == v) fade.p->Set(1.0f, 1.0f, 1);
     }
 }
 

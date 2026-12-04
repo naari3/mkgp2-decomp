@@ -51,7 +51,6 @@ extern unsigned int g_ClStream_LockDepth;
 extern int g_ClStream_SavedInterruptLevel;
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
 extern unsigned char *g_clStreamReadBuffer;
-extern const float lbl_806D9538, lbl_806D953C, lbl_806D9540;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 extern void *memcpy(void *, const void *, unsigned long);
@@ -77,9 +76,9 @@ static inline unsigned char StreamVolume(ClStream *s) {
 static inline unsigned int StreamFrequency(ClStream *s) {
     unsigned int frequency = s->info->frequency;
     switch (s->rate) {
-    case 1: frequency += (unsigned int)(lbl_806D9538 * frequency); break;
-    case 2: frequency += (unsigned int)(lbl_806D953C * frequency); break;
-    case 3: frequency += (unsigned int)(lbl_806D9540 * frequency); break;
+    case 1: frequency += (unsigned int)(0.05f * frequency); break;
+    case 2: frequency += (unsigned int)(0.1f * frequency); break;
+    case 3: frequency += (unsigned int)(0.15f * frequency); break;
     case 4: frequency += frequency >> 2; break;
     case 5: frequency += frequency >> 1; break;
     case 6: frequency <<= 2; break;

@@ -29,11 +29,8 @@ extern "C" {
  */
 
 #include "game/types/RoundResult.h"
+#include "game/types/KartDriver.h"
 
-typedef struct KartResult {
-    unsigned char pad0[0x1F8];
-    int kind;
-} KartResult;
 
 extern int g_gameMode;
 extern int GetDisplayBufferIndex(void);
@@ -112,7 +109,6 @@ extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *memset(void *p, int c, unsigned long n);
 extern void *Alloc(unsigned long size);
-extern void *g_rankLog;
 
 typedef struct TitleEntry {
     int type;
@@ -533,20 +529,15 @@ extern int clItemboxCheck_FindWithinRadiusXZ(void *zones, Vec *pos);
 /* clRankLog : teSingleton<clRankLog> (names from the game's RTTI,
  * tools/rtti_classes.py). The compiler emits both vtables, the base list,
  * the RTTI records and the class-name strings. */
-template <class T> class teSingleton {
-public:
-    teSingleton();
-    virtual ~teSingleton();
-};
-extern "C" void *g_rankLog;
-template <class T> inline teSingleton<T>::teSingleton() { g_rankLog = this; }
+#define TESINGLETON_DTOR_SPECIALIZED
+#include "game/types/teSingleton.h"
 template <> teSingleton<clRankLog>::~teSingleton();
 
 #include "game/types/clRankLog.h"
 
 static inline clRankLog *tracker(void)
 {
-    return (clRankLog *)SINGLETON_INSTANCE(g_rankLog);
+    return SINGLETON_INSTANCE(teSingleton<clRankLog>::ms_instance);
 }
 
 extern "C" {
@@ -957,14 +948,14 @@ void RankLog_OnHit(void *self, int slot)
     }
 }
 
-void RankLog_OnMatchEnd(void *self, int slot, const KartResult *a, const KartResult *b)
+void RankLog_OnMatchEnd(void *self, int slot, const KartDriver *a, const KartDriver *b)
 {
     if (IsLocalSlot(slot) == 1) {
         int ka;
         int kb;
         g_matchCount++;
-        ka = a->kind;
-        kb = b->kind;
+        ka = a->chara;
+        kb = b->chara;
         if (ka != 3 && ka != 9 && (kb == 3 || kb == 9)) {
             g_undefeatedStreak++;
         }
@@ -1173,7 +1164,7 @@ void RankLog_UpdatePerFrame(void)
     if (g_raceEnded != 0) {
         return;
     }
-    air = CarObject_GetRenderObj(car)->airState;
+    air = CarObject_GetRenderObj(car)->rank;
     section = CarObject_GetRenderObj(car)->coins;
     float *m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
     Vec pos = {0.0f, 0.0f, 0.0f};

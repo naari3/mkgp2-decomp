@@ -16,22 +16,8 @@ double sin(double x);
 double cos(double x);
 }
 
-struct KartObj {
-    char pad000[0x1F4];
-    int playerId;
-    int character;
-    char pad1FC[0x24C - 0x1FC];
-    int team;
-    char pad250[0x2B8 - 0x250];
-    unsigned char hidden;
-};
-
-struct PathEntry {
-    int x0;
-    int id;
-    char pad08[0x90 - 0x8];
-    KartObj *kart;
-};
+#include "game/types/KartDriver.h"
+#include "game/types/PathEntry.h"
 
 struct PathManager;
 
@@ -40,14 +26,6 @@ struct PathManager;
 extern "C" {
 extern const float lbl_803C4BF8[3][2];
 extern const MapInfo lbl_803C4C10[][3];
-extern const float lbl_806DAF40;
-extern const float lbl_806DAF44;
-extern const float lbl_806DAF48;
-extern const float lbl_806DAF4C;
-extern const float lbl_806DAF50;
-extern const float lbl_806DAF54;
-extern const float lbl_806DAF58;
-extern const float lbl_806DAF5C;
 extern int g_countdownPhase;
 extern int g_gameMode;
 extern int g_cupId;
@@ -66,7 +44,7 @@ void SpriteHandle_SetScale(int sprite, float sx, float sy);
 void SpriteHandle_SetRot(int sprite, float s);
 int GetDisplayBufferIndex(void);
 PathEntry *PathManager_GetEntrySubStruct(PathManager *pm, int i);
-float *KartDriver_GetKartRootMtx(KartObj *kart);
+float *KartDriver_GetKartRootMtx(KartDriver *kart);
 }
 
 static inline int CupIndex() {
@@ -85,7 +63,7 @@ struct clCrsDisp : clCDispInterface {
     int resId;
     int *order;
     PathManager *path;
-    KartObj *self;
+    KartDriver *self;
     float x;
     float y;
     float scale;
@@ -110,11 +88,10 @@ struct clCrsDisp : clCDispInterface {
         }
         x = lbl_803C4BF8[m][0];
         y = lbl_803C4BF8[m][1];
-        scale = lbl_806DAF44;
+        scale = 0.0f;
         float w, h;
         SpriteHandle_GetResourceSize(resId, &w, &h);
     }
 };
-
 
 #endif

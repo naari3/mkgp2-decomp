@@ -2,7 +2,7 @@
 #define GAME_TYPES_KARTDRIVER_H
 
 struct Accessory;
-struct DriverTail;
+struct ItemUseStats;
 struct EffectState;
 struct HSD_JObj;
 struct clHitReaction;
@@ -84,11 +84,12 @@ struct KartDriver {
     /* 0x22C */ int a22C;
     /* 0x230 */ unsigned char pad_230[0x8];
     /* 0x238 */ int visible_238;  /* also: enabled, visible, wingEnabled */
-    /* 0x23C */ int airState;  /* also: slot; RaceScene reads it as the final race position */
+    /* 0x23C */ int rank;  /* race position, 0 = first (was airState; also: slot) */
     /* 0x240 */ int lap;
-    /* 0x244 */ unsigned char pad_244[0x4];
+    /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartItem_GetOrAssignId) */
+    /* 0x245 */ unsigned char pad_245[0x3];
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
-    /* 0x24C */ int a24C;  /* RivalRun reads it as the rival's lap */
+    /* 0x24C */ int a24C;  /* RivalRun reads it as the rival's lap; clCrsDisp colours the map markers by it (team) */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */
@@ -104,14 +105,14 @@ struct KartDriver {
     /* 0x2B2 */ unsigned char pad_2B2[0x1];
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
     /* 0x2B4 */ int effectPhase;
-    /* 0x2B8 */ unsigned char goalReached;
+    /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
     /* 0x2B9 */ unsigned char pad_2B9[0x7];
     /* 0x2C0 */ long currentItemId;
     /* 0x2C4 */ signed char itemKind;
     /* 0x2C5 */ unsigned char pad_2C5[0x3];
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;  /* also: section */
-    /* 0x2D0 */ unsigned char forceDraw;  /* also: mode2Enabled, sound, special, startSlot */
+    /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, WeatherSystem: player */
     /* 0x2D1 */ unsigned char pad_2D1[0xB];
     /* 0x2DC */ void *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
@@ -128,11 +129,14 @@ struct KartDriver {
     /* 0x32C */ struct EffectState *effectState;
     /* 0x330 */ unsigned char pad_330[0x8];
     /* 0x338 */ float velocity[3];
-    /* 0x344 */ struct DriverTail *tail;
+    /* 0x344 */ struct ItemUseStats *itemStats;
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
-    /* 0x349 */ unsigned char pad_349[0x13];
-    /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (forceDraw == 1 only) */
-    /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (forceDraw == 1 only) */
+    /* 0x349 */ unsigned char pad_349[0x1];
+    /* 0x34A */ unsigned short raceTime[6];  /* passed to RankSlot_AppendOrUpdate */
+    /* 0x356 */ unsigned char pad_356[0x2];
+    /* 0x358 */ int a358;  /* passed to RankSlot_AppendOrUpdate */
+    /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (localPlayer == 1 only) */
+    /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (localPlayer == 1 only) */
     /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */
     /* 0x368 */ unsigned char freezeAnim;
     /* 0x369 */ unsigned char pad_369[0x3];

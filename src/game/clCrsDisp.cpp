@@ -1,11 +1,10 @@
 #include "game/types/clCrsDisp.h"
 
-
 clCrsDisp::clCrsDisp(int unused, int layer_)
-    : state(-1), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(lbl_806DAF44),
-      y(lbl_806DAF44), scale(lbl_806DAF44), blink(new clIntCounter), slide(new clFloatCounter(lbl_806DAF44)),
-      zoom(new clFloatCounter(lbl_806DAF44)) {
-    zoom.p->Set(lbl_806DAF48, lbl_806DAF48, 1);
+    : state(-1), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f),
+      y(0.0f), scale(0.0f), blink(new clIntCounter), slide(new clFloatCounter(0.0f)),
+      zoom(new clFloatCounter(0.0f)) {
+    zoom.p->Set(1.0f, 1.0f, 1);
     order = new int[8];
     resId = 0xC0C;
     int cup = CupIndex();
@@ -58,7 +57,7 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
         variant = g_longRoundFlag;
     }
     Layout();
-    slideX = lbl_806DAF40;
+    slideX = (-220.0f);
     order[0] = -1;
     order[1] = -1;
     order[2] = -1;
@@ -104,8 +103,6 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     others[7] = 0;
 }
 
-
-
 #pragma push
 #pragma opt_common_subs off
 clCrsDisp::~clCrsDisp() {
@@ -131,14 +128,9 @@ clCrsDisp::~clCrsDisp() {
 }
 #pragma pop
 
-
-
-
 extern "C" clCrsDisp *clCrsDisp_Create(int unused, int layer) {
     return new clCrsDisp(unused, layer);
 }
-
-
 
 static inline bool IsDisplayPlayer(int playerId) {
     return playerId == GetDisplayBufferIndex();
@@ -154,14 +146,14 @@ void clCrsDisp::SetPath(PathManager *pm) {
     int i;
     for (i = 0; i < 8; i++) {
         e = PathManager_GetEntrySubStruct(pm, i);
-        if (e == 0 || e->id == -1) {
+        if (e == 0 || e->node == -1) {
             continue;
         }
-        int c = e->kart->character;
+        int c = e->kart->chara;
         if (c <= -1 || c >= 13) {
             continue;
         }
-        if (IsDisplayPlayer(e->kart->playerId)) {
+        if (IsDisplayPlayer(e->kart->slot)) {
             self = e->kart;
         }
         order[n] = i;
@@ -172,10 +164,8 @@ void clCrsDisp::SetPath(PathManager *pm) {
     }
 }
 
-
-
 static inline void RotateMapPoint(float angle, float *px, float *pz, float *rx, float *rz) {
-    if (lbl_806DAF44 != angle) {
+    if (0.0f != angle) {
         float s = sin(angle);
         float c = cos(angle);
         *rx = *px * c - *pz * s;
@@ -191,7 +181,7 @@ static inline void WorldToMap(clCrsDisp *h, float *ppx, float *ppz) {
     float &pz = *ppz;
     const MapInfo *mi;
     float rot = (mi = &lbl_803C4C10[CupIndex()][h->variant])->rot;
-    float ang = lbl_806DAF54 * rot;
+    float ang = 0.017453292f * rot;
     ang += h->scale;
     float rx;
     float rz;
@@ -224,8 +214,8 @@ static inline void SetMarkerVisible(int sprite, int battleCup, bool sameTeam) {
 }
 
 void clCrsDisp::UpdateMarkers() {
-    float px = lbl_806DAF44;
-    float pz = lbl_806DAF44;
+    float px = 0.0f;
+    float pz = 0.0f;
     PathEntry *e;
     struct {
         int localTeam;
@@ -236,7 +226,7 @@ void clCrsDisp::UpdateMarkers() {
     int i;
     int slot;
     me = GetDisplayBufferIndex();
-    marker.localTeam = self->team;
+    marker.localTeam = self->a24C;
     if (g_cupId == 7) {
         marker.cup7 = 1;
     } else {
@@ -248,7 +238,7 @@ void clCrsDisp::UpdateMarkers() {
         }
         e = PathManager_GetEntrySubStruct(path, i);
         slot = i + 3;
-        marker.playerId = e->kart->playerId;
+        marker.playerId = e->kart->slot;
         if (marker.playerId >= 0 && marker.playerId <= 3) {
             if (marker.playerId == me) {
                 slot = 2;
@@ -261,12 +251,12 @@ void clCrsDisp::UpdateMarkers() {
                 SpriteLayer_SetResource(sprites[slot], marker.playerId + 0xBCD);
                 others[i] = 1;
             }
-        } else if (marker.playerId == 4 && e->kart->hidden == 1) {
+        } else if (marker.playerId == 4 && e->kart->goalReached == 1) {
             SpriteHandle_SetActiveFlag(sprites[slot], 0);
             continue;
         } else {
             SpriteLayer_SetResource(sprites[slot], 0xBD1);
-            SpriteHandle_SetScale(sprites[slot], lbl_806DAF48, lbl_806DAF48);
+            SpriteHandle_SetScale(sprites[slot], 1.0f, 1.0f);
             others[i] = 0;
         }
         float *m = KartDriver_GetKartRootMtx(e->kart);
@@ -274,7 +264,7 @@ void clCrsDisp::UpdateMarkers() {
         pz = m[11];
         WorldToMap(this, &px, &pz);
         SpriteHandle_SetPos(sprites[slot], px, pz);
-        SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->team);
+        SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->a24C);
         if (marker.playerId == me) {
             SpriteHandle_SetCornerAlpha(sprites[1], blink.p->Value());
             SpriteHandle_SetPos(sprites[1], px, pz);
@@ -283,16 +273,13 @@ void clCrsDisp::UpdateMarkers() {
     }
 }
 
-
-
-
 void clCrsDisp::Update() {
     int res;
     switch (state) {
     case -1:
         if (g_countdownPhase < 4) {
             state = 0;
-            slide.p->Set(lbl_806DAF40, lbl_806DAF44, 7);
+            slide.p->Set((-220.0f), 0.0f, 7);
         }
         break;
     case 0:
@@ -300,17 +287,17 @@ void clCrsDisp::Update() {
         slide.p->Step();
         if (slide.p->Done()) {
             state = 1;
-            slideX = lbl_806DAF44;
+            slideX = 0.0f;
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            zoom.p->Set(lbl_806DAF48, lbl_806DAF4C, 4);
+            zoom.p->Set(1.0f, 1.2f, 4);
             state = 2;
         }
         break;
     case 2:
-        if (zoom.p->Done() && lbl_806DAF48 == zoom.p->Value()) {
+        if (zoom.p->Done() && 1.0f == zoom.p->Value()) {
             state = 3;
         }
         break;
@@ -346,7 +333,7 @@ void clCrsDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = 4;
-            slide.p->Set(lbl_806DAF44, lbl_806DAF40, 7);
+            slide.p->Set(0.0f, (-220.0f), 7);
         }
     }
     if (self != 0) {
@@ -354,7 +341,7 @@ void clCrsDisp::Update() {
         int longRound = g_longRoundFlag;
         if (cup == 4) {
             if (longRound == 1) {
-                if (self->team == 0) {
+                if (self->a24C == 0) {
                     variant = 1;
                     resId = 0xC12;
                 } else {
@@ -363,7 +350,7 @@ void clCrsDisp::Update() {
                 }
             }
         } else if (cup == 6) {
-            if (self->team == 0) {
+            if (self->a24C == 0) {
                 variant = 0;
                 resId = 0xC16;
             } else if (longRound == 0) {
@@ -403,10 +390,10 @@ void clCrsDisp::Update() {
     zoom.p->Step();
     if (zoom.p->Done()) {
         float v = zoom.p->Value();
-        if (lbl_806DAF4C == v) {
-            zoom.p->Set(lbl_806DAF4C, lbl_806DAF48, 4);
-        } else if (lbl_806DAF48 == v) {
-            zoom.p->Set(lbl_806DAF48, lbl_806DAF48, 1);
+        if (1.2f == v) {
+            zoom.p->Set(1.2f, 1.0f, 4);
+        } else if (1.0f == v) {
+            zoom.p->Set(1.0f, 1.0f, 1);
         }
     }
     float z = zoom.p->Value();
@@ -414,7 +401,7 @@ void clCrsDisp::Update() {
         SpriteHandle_SetScale(sprites[i], z, z);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
-    float k = lbl_806DAF50;
+    float k = 0.7f;
     for (int i = 3; i < 11; i++) {
         float s;
         if (others[i - 3] == 1) {
@@ -427,9 +414,6 @@ void clCrsDisp::Update() {
     }
 }
 
-
-
-
 void clCrsDisp::Draw() {
 }
 
@@ -438,8 +422,6 @@ void clCrsDisp::Start(int n) {
         id = n + 1;
     }
 }
-
-
 
 extern "C" {
 const float lbl_803C4BF8[3][2] = {

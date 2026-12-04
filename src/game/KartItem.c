@@ -11,7 +11,7 @@
 #pragma cplusplus on
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
-typedef struct KartDriver Driver; /* EffectBus.h and DriverTail.h name it Driver */
+typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
 struct Accessory { unsigned char opaque[48]; Accessory(KartDriver*); };
 struct EffectState { unsigned char opaque[40]; EffectState(KartDriver*); };
 struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28(); };
@@ -21,7 +21,7 @@ struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/Normal3D.h"
 #include "game/types/EffectBus.h"
 #include "game/types/TireFX.h"
-#include "game/types/DriverTail.h"
+#include "game/types/ItemUseStats.h"
 #include "game/types/KartHelper.h"
 #pragma cplusplus reset
 
@@ -783,16 +783,9 @@ extern KartDriver *CarObject_GetRenderObj(void *car);
 extern void clRubStar_OnItem(void *target, int param, void *item);
 extern void Show__9clRubDispFi(void *ise, int param);
 
-typedef struct KartItemBroadcast {
-    unsigned char pad_0[0x2D0];
-    unsigned char hasIse;
-    unsigned char pad_2D1[0xA3];
-    int param;
-    void *ise;
-} KartItemBroadcast;
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
-void KartItem_BroadcastParamToCarAndISE(KartItemBroadcast *item, int param)
+void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
 {
     void *car = GetPlayerCarObject(item);
     void *target;
@@ -803,11 +796,11 @@ void KartItem_BroadcastParamToCarAndISE(KartItemBroadcast *item, int param)
             clRubStar_OnItem(target, param, item);
         }
     }
-    if (item->hasIse && item->ise != 0) {
-        if (item->param == -1) {
-            Show__9clRubDispFi(item->ise, param);
+    if (item->localPlayer && item->rubDisp != 0) {
+        if (item->rubDispId == -1) {
+            Show__9clRubDispFi(item->rubDisp, param);
         }
-        item->param = param;
+        item->rubDispId = param;
     }
 }
 
@@ -884,21 +877,6 @@ void KartItem_SetField2ac(KartItemFields *obj, int value)
  * Kart rank-slot registration, 0x8003F418..0x8003F518.
  */
 
-typedef struct RankKart {
-    unsigned char pad000[0x1F4];
-    int slot;
-    int chara;
-    unsigned char pad1FC[0x23C - 0x1FC];
-    int rankSlot; /* 0x23C */
-    unsigned char pad240[4];
-    unsigned char rankSlotValid; /* 0x244 */
-    unsigned char pad245[0x2D0 - 0x245];
-    unsigned char kartIndex; /* 0x2D0 */
-    unsigned char pad2D1[0x34A - 0x2D1];
-    unsigned short time[6]; /* 0x34A */
-    unsigned char pad356[0x358 - 0x356];
-    int field358;
-} RankKart;
 
 int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *time,
                             unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
@@ -906,24 +884,24 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *time,
 
 #pragma exceptions on
 
-int KartItem_GetOrAssignId(RankKart *kart) {
-    if (kart->rankSlotValid == 1) {
-        return kart->rankSlot;
+int KartItem_GetOrAssignId(KartDriver *kart) {
+    if (kart->rankFixed == 1) {
+        return kart->rank;
     }
-    kart->rankSlot = RankSlot_AppendOrUpdate(kart->kartIndex, kart->slot, kart->chara, kart->time, 0, 0,
-                                             kart->field358, 1, lbl_806D2540, lbl_806D2540, kart->rankSlot);
-    kart->rankSlotValid = 1;
-    return kart->rankSlot;
+    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->raceTime, 0, 0,
+                                             kart->a358, 1, lbl_806D2540, lbl_806D2540, kart->rank);
+    kart->rankFixed = 1;
+    return kart->rank;
 }
 
-int KartMovement_CalcFinishPosition(RankKart *kart, unsigned char finished) {
-    if (kart->rankSlotValid == 1) {
-        return kart->rankSlot;
+int KartMovement_CalcFinishPosition(KartDriver *kart, unsigned char finished) {
+    if (kart->rankFixed == 1) {
+        return kart->rank;
     }
-    kart->rankSlot = RankSlot_AppendOrUpdate(kart->kartIndex, kart->slot, kart->chara, kart->time, 0, 0,
-                                             kart->field358, finished, lbl_806D2540, lbl_806D2540, -1);
-    kart->rankSlotValid = 1;
-    return kart->rankSlot;
+    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->raceTime, 0, 0,
+                                             kart->a358, finished, lbl_806D2540, lbl_806D2540, -1);
+    kart->rankFixed = 1;
+    return kart->rank;
 }
 
 /* ---- KartMovement.c ---- */
@@ -2231,7 +2209,7 @@ struct ItemEffectBus;
 struct KartHelper;
 typedef struct KartDriverView KartDriverView;
 /* The C view of KartDriver (game/types/KartDriver.h). Its Normal3D, Accessory,
- * EffectState, DriverTail and TireFX pointers are void * here: those are C++
+ * EffectState, ItemUseStats and TireFX pointers are void * here: those are C++
  * types the later C++ part defines, and a tag first declared in C mode cannot
  * be defined there. */
 struct KartDriverView {
@@ -2292,9 +2270,10 @@ unsigned char pad_21C[0x10];
 int a22C;
 unsigned char pad_230[0x8];
 int visible_238;
-int airState;
+int rank;
 int lap;
-unsigned char pad_244[0x4];
+unsigned char rankFixed;
+unsigned char pad_245[0x3];
 void *raceSlot;
 int a24C;
 unsigned char pad_250[0x4C];
@@ -2305,7 +2284,7 @@ unsigned char pad_2B2[0xE];
 long currentItemId;
 unsigned char pad_2C4[0x8];
 int coins;
-unsigned char forceDraw;
+unsigned char localPlayer;
 unsigned char pad_2D1[0xB];
 void *seSlots[10];
 struct ItemEffectBus *itemBus;
@@ -2905,7 +2884,7 @@ int KartDriver_Render(KartDriverView *self, int mode)
 Vec pos;
 Vec camPos;
 float dist;
-if (self->forceDraw == 0 && KartDriver_IsHidden(self) == 1) {
+if (self->localPlayer == 0 && KartDriver_IsHidden(self) == 1) {
 return 1;
 }
 if (self->visible == 0) {
@@ -3538,10 +3517,10 @@ self->model=new Normal3D((void *)model->full,0);
 self->driver=new Normal3D((void *)character->file,0);
 self->animation=new Normal3D((void *)character->anim,0);
 self->other=new Normal3D((void *)character->other,0);
-self->airState=slot; self->raceSlot=slot;
+self->rank=slot; self->raceSlot=slot;
 if (!self->model || !self->driver || !self->animation || !self->other) return 0;
 RaceSlot_SetDriverPtr(self->raceSlot,self);
-if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
+if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->localPlayer=1; else self->localPlayer=0;
 self->matrixSource=matrix;
 self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
 Object_BindMatrixSource(self->model,(float (*)[4])matrix,0);
@@ -3622,7 +3601,7 @@ self->accessory=0; self->fAllDisp=0; self->mslDisp=0;
 self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
 if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
 self->effectState=0;
-self->tail=new DriverTail(self);
+self->itemStats=new ItemUseStats(self);
 self->rubDisp=0; self->rubStar=0; self->rubDispId=-1;
 return 1;
 }
@@ -3660,12 +3639,12 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->animation=new Normal3D((void *)character->anim,0);
     self->other=new Normal3D((void *)character->other,0);
     self->driver_29C=new Accessory(self);
-    self->a22C=a8; self->airState=slot; self->raceSlot=slot; self->a24C=0;
+    self->a22C=a8; self->rank=slot; self->raceSlot=slot; self->a24C=0;
     if (!self->model || !self->driver || !self->animation || !self->other) return 0;
     if (mode==2 || mode==3) { self->lodMid=0; self->lodFar=0; }
     else { self->lodMid=new Normal3D((void *)model->mid,0); self->lodFar=new Normal3D((void *)model->low,0); }
     RaceSlot_SetDriverPtr(self->raceSlot,self);
-    if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->forceDraw=1; else self->forceDraw=0;
+    if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->localPlayer=1; else self->localPlayer=0;
     self->matrixSource=matrix;
     self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
     Object_BindMatrixSource(self->model,(float (*)[4])matrix,0);
@@ -3771,7 +3750,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
         self->bazookaDashMushroomJoint=ResolveJointByName(self->accessory,lbl_802EAD80);
         self->bazookaKillerJoint=ResolveJointByName(self->accessory,lbl_802EADA0);
     }
-    if (self->forceDraw==1) {
+    if (self->localPlayer==1) {
         self->fAllDisp=(struct KartHelper *)new HUD28();
         self->mslDisp=(struct KartHelper *)new HUD16();
         HUD28 *h28=(HUD28 *)self->fAllDisp;
@@ -3782,8 +3761,8 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
     if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
     self->effectState=new EffectState(self);
-    self->tail=new DriverTail(self);
-    if (self->forceDraw!=0) { self->rubDisp=(struct KartHelper *)new HUD12(); self->rubStar=(struct KartHelper *)new HUD36(); }
+    self->itemStats=new ItemUseStats(self);
+    if (self->localPlayer!=0) { self->rubDisp=(struct KartHelper *)new HUD12(); self->rubStar=(struct KartHelper *)new HUD36(); }
     else { self->rubDisp=0; self->rubStar=0; }
     self->rubDispId=-1;
     return 1;
@@ -3849,7 +3828,7 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
         KartTireFX_Dtor(self->tireFX, 1);
         MemoryManager_TimedFree(self->effectState);
         Object_DtorWithGXSync(self->ponytail, 1);
-        MemoryManager_TimedFree(self->tail);
+        MemoryManager_TimedFree(self->itemStats);
         delete self->fAllDisp;
         delete self->mslDisp;
         delete self->rubDisp;

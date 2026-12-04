@@ -97,12 +97,7 @@ struct clEnemyFace : clCDispInterface {
     void Sort();
 };
 
-struct PathEntry {
-    char pad0[4];
-    int id;
-    char pad8[0x90 - 8];
-    KartDriver *kart;
-};
+#include "game/types/PathEntry.h"
 
 struct FaceRequest {
     KartDriver *kart;

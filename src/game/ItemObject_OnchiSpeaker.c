@@ -13,15 +13,8 @@ typedef struct OnchiEffect {
     void *driver;
 } OnchiEffect;
 
-typedef struct OnchiDriverInput {
-    unsigned char pad0[0x10];
-    unsigned long long buttons;
-} OnchiDriverInput;
-
-typedef struct OnchiDriver {
-    unsigned char pad0[0x304];
-    OnchiDriverInput *input;
-} OnchiDriver;
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
 
 typedef struct OnchiActiveState {
     unsigned char pad0[4];
@@ -36,7 +29,7 @@ typedef struct OnchiActiveState {
     Vec3 delta;
     OnchiEffect *effect;
     unsigned char pad50[0x9c - 0x50];
-    OnchiDriver *driver;
+    KartDriver *driver;
 } OnchiActiveState;
 
 extern float BuildOrientationFromYaw(float);
@@ -91,7 +84,7 @@ void OnchiSpeaker_State2_Active(Item *item, OnchiActiveState *state)
     Vec3 local;
     Vec3 kart;
     OnchiEffect *smoke;
-    OnchiDriverInput *input;
+    ItemEffectBus *input;
     float yaw;
 
     switch (item->subphase) {
@@ -159,11 +152,11 @@ void OnchiSpeaker_State2_Active(Item *item, OnchiActiveState *state)
         item->rotation.x = BuildOrientationFromYaw(lbl_806D5F18 * state->blend + item->rotation.x * (1.0f - state->blend));
         item->rotation.y = BuildOrientationFromYaw(yaw * state->blend + item->rotation.y * (1.0f - state->blend));
         if (state->holdTimer == 0) {
-            input = state->driver->input;
-            if ((input->buttons & 0x02000000ULL) == 0) {
+            input = state->driver->itemBus;
+            if ((input->mask & 0x02000000ULL) == 0) {
                 state->timer = 0;
             }
-            if (input->buttons & 0x00010000ULL) {
+            if (input->mask & 0x00010000ULL) {
                 DrawEffect_Free(state->effect);
                 state->effect = 0;
                 item->subphase = 2;

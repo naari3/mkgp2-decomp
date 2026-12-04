@@ -5,10 +5,8 @@
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-extern const char lbl_806D3060[7], lbl_806D3068[5], lbl_80311DB0[];
+extern const char lbl_80311DB0[];
 extern const char lbl_80311DD8[];
-extern const float lbl_806D3070;
-extern const float lbl_806D3074;
 extern float Jyugemu_Flag_Ctor_data_806CEFB8;
 extern float Jyugemu_Flag_Ctor_data_806CEFBC;
 void __assert(const char *, int, const char *);
@@ -30,7 +28,7 @@ static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)
 static inline unsigned char MatrixDirty(HSD_JObj *j) {
     unsigned int flags;
     unsigned char clean;
-    if (!j) __assert(lbl_806D3060, 0x25d, lbl_806D3068);
+    if (!j) __assert("jobj.h", 0x25d, "jobj");
     flags = j->flags;
     clean = 0;
     if (!(flags & 0x800000) && (flags & 0x40)) clean = 1;
@@ -40,27 +38,26 @@ static inline void Dirty(HSD_JObj *j) {
     if (j && !MatrixDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
 static inline void SetX(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D3060, 0x3b8, lbl_806D3068);
+    if (!j) __assert("jobj.h", 0x3b8, "jobj");
     Transform(j)->translation[0] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void SetY(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D3060, 0x3c6, lbl_806D3068);
+    if (!j) __assert("jobj.h", 0x3c6, "jobj");
     Transform(j)->translation[1] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void SetZ(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D3060, 0x3d4, lbl_806D3068);
+    if (!j) __assert("jobj.h", 0x3d4, "jobj");
     Transform(j)->translation[2] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void RotateY(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D3060, 0x2b8, lbl_806D3068);
-    if (j->flags & 0x20000) __assert(lbl_806D3060, 0x2b9, lbl_80311DB0);
+    if (!j) __assert("jobj.h", 0x2b8, "jobj");
+    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, lbl_80311DB0);
     Transform(j)->rotation[1] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
-
 
 JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     clNormal3D *n;
@@ -74,8 +71,8 @@ JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     if (n == 0) {
         return;
     }
-    clNormal3D_SetScale(n, lbl_806D3074, 0, Jyugemu_Flag_Ctor_data_806CEFB8,
-                        lbl_806D3074, Jyugemu_Flag_Ctor_data_806CEFBC);
+    clNormal3D_SetScale(n, 0.0f, 0, Jyugemu_Flag_Ctor_data_806CEFB8,
+                        0.0f, Jyugemu_Flag_Ctor_data_806CEFBC);
     this->scene = scene_;
     this->driver = 0;
 }
@@ -97,7 +94,7 @@ inline int JyugemuFlag::Update() {
     SetX(Archive_GetRootJObj(this->model), scene->offsetX + matrix[0][3]);
     SetY(Archive_GetRootJObj(this->model), scene->offsetY + matrix[1][3]);
     SetZ(Archive_GetRootJObj(this->model), scene->offsetZ + matrix[2][3]);
-    RotateY(Archive_GetRootJObj(this->model), lbl_806D3070 * this->scene->yaw);
+    RotateY(Archive_GetRootJObj(this->model), 0.017453292f * this->scene->yaw);
     clNormal3D_Exec(this->model);
     Object_DriveAnimMatrix(this->model);
     return 1;

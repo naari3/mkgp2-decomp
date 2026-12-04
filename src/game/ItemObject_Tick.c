@@ -1627,7 +1627,7 @@ static inline void Shell_TrailSE(ItemObject *self)
     Vec se5;
     Vec se4;
 
-    if (w->driver->forceDraw != 0) {
+    if (w->driver->localPlayer != 0) {
         if (w->seCh < 0) {
             w->seCh = SoundMgr_CountActiveSEInstances(0x91);
             if (w->seCh >= 0) {

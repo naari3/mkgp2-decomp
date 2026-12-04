@@ -796,43 +796,7 @@ void *clCSPartsExplain_Create(void);
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/clSceneInterface.h"
 
-/* The attract scene. Its two constructors build the sequence of parts
- * (clTaskInterface pages) it then steps through. */
-class clCSSceneAttract : public clSceneInterface {
-public:
-    class clTaskInterface {
-    public:
-        clTaskInterface() {}
-        virtual ~clTaskInterface();
-        virtual void Release();
-        virtual void Update();
-        virtual void Draw();
-        virtual unsigned char IsDone();
-    };
-
-    clTaskInterface *scene;
-    int index;
-    unsigned int kind;
-    int loopCount;
-    unsigned char firstLoop;
-    int course;
-    int demoIndex;
-    char pad24[4];
-    float bannerT;
-    int bannerPhase;
-    int credits;
-    unsigned char creditChanged;
-    int f38;
-    unsigned char rumble;
-    int rogoShown;
-
-    clCSSceneAttract(int mode, void *arg);
-    clCSSceneAttract();
-    virtual ~clCSSceneAttract();
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-};
+#include "game/types/clCSSceneAttract.h"
 
 #include "game/types/NamCamCapture.h"
 
@@ -1059,56 +1023,12 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
 void *operator new(size_t);
 void operator delete(void *);
 
-struct SceneCacheAnimLeaf { void *value; };
-struct SceneCacheAnimNode { void *opaque; SceneCacheAnimLeaf *next; };
-struct SceneCacheDescriptor { void *opaque; SceneCacheAnimNode *next; };
-
-static inline void *leaf_value(SceneCacheAnimLeaf *leaf)
-{
-    if (leaf == 0) return 0;
-    return leaf->value;
-}
-
-static inline void *node_value(SceneCacheAnimNode *node)
-{
-    if (node == 0) return 0;
-    return leaf_value(node->next);
-}
-
-static inline void *descriptor_value(SceneCacheDescriptor *descriptor)
-{
-    if (descriptor == 0) return 0;
-    return node_value(descriptor->next);
-}
-
 extern "C" {
 void HSD_CObjAddAnim(void *cobj, void *anim);
 }
 
 /* clACamera: the 3D scene that plays its camera animation. */
-#include "game/types/clCamera.h"
-
-class clACamera : public clCamera {
-public:
-    unsigned char active, opaque3085[3]; /* 0x3084 */
-    float speed;                         /* 0x3088 */
-    float frame;                         /* 0x308C */
-    clACamera(const char *path) : clCamera(path) {
-        speed = -1.0f;
-        frame = 0.0f;
-    }
-    virtual ~clACamera() {}
-    void start() {
-        if (cobj) {
-            active = 1;
-            frame = 0.0f;
-            speed = 1.0f;
-            HSD_CObjAddAnim(cobj, descriptor_value((SceneCacheDescriptor *)desc));
-            HSD_CObjReqAnim(cobj, frame);
-            HSD_CObjAnim(cobj);
-        }
-    }
-};
+#include "game/types/clACamera.h"
 
 #include "game/types/LObjList.h"
 
@@ -1155,11 +1075,7 @@ List *LayerList_dtor(List *self, short flag);
 
 /* ---- Scene_8014E0C4 ---- */
 
-class clLensFlare {
-public:
-    char data[0x7C];
-    clLensFlare(const char *name, void *joint, float a, float b);
-};
+#include "game/types/clLensFlare.h"
 
 #include "game/types/ConfettiField.h"
 
@@ -1364,20 +1280,6 @@ public:
     float alpha;
 };
 
-struct RaceSceneAnimCam : clACamera {
-    RaceSceneAnimCam(const char *path) : clACamera(path) {}
-    void step() {
-        if (-1.0f != speed) {
-            if (active) {
-                active = 0;
-            } else {
-                frame += speed;
-            }
-            HSD_CObjReqAnim(cobj, frame);
-            HSD_CObjAnim(cobj);
-        }
-    }
-};
 typedef void (*JObjHideFn)(void *, void *, int);
 
 
@@ -1529,10 +1431,10 @@ static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
     if (slot->objs[0] == 0) {
         slot->objs[0] = (RaceCam *)new clACamera(path);
         if (slot->objs[0] != 0) {
-            ((clACamera *)slot->objs[0])->start();
+            ((clACamera *)slot->objs[0])->Start(0.0f, 1.0f);
         }
         if (slot->objs[0] != 0) {
-            ((RaceSceneAnimCam *)slot->objs[0])->step();
+            ((clACamera *)slot->objs[0])->Tick(-1.0f);
         }
     }
 }
@@ -1760,7 +1662,6 @@ inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
 inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
 inline void clCSSceneAttract::clTaskInterface::Update() {}
-inline clCSSceneAttract::clTaskInterface::~clTaskInterface() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
 #pragma use_lmw_stmw on
@@ -2642,14 +2543,7 @@ inline void clCSPartsSales::Release() {
  * before clCSPartsNintendo, so from clCSSceneAttract::Draw. The two deletes
  * in the constructors go through VObj and must not reference it first; the
  * reference in Draw has no code (fakematch, see docs/notes/rtti_classes.md). */
-template <class T> class teSingleton {
-public:
-    virtual ~teSingleton() {}
-};
-class clMenuInput : public teSingleton<clMenuInput> {
-public:
-    virtual ~clMenuInput() {}
-};
+#include "game/types/clMenuInput.h"
 extern VObj *g_pInputState;
 static inline void DropMenuInput(int drop) {
     if (drop) {
@@ -4361,7 +4255,7 @@ clCSPartsSales::clCSPartsSales(int a)
     }
     color = 1;
     stage = new clNormal3D(lbl_80367550, 0);
-    flare = (CourseFx *)new clLensFlare(lbl_80367568, ResolveJointByName(stage, (char *)lbl_80367578), 1.0f, 1.0f);
+    flare = (CourseFx *)new clLensFlare(lbl_80367568, (HSD_JObj *)ResolveJointByName(stage, (char *)lbl_80367578), 1.0f, 1.0f);
     Object_ReleaseAnimResource(stage);
     confettiOn = 0;
     confetti = new ConfettiField;
@@ -4463,7 +4357,7 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
         if (scene == 0) {
             return 0;
         }
-        scene->start();
+        scene->Start(0.0f, 1.0f);
         break;
     }
     case 3:

@@ -51,21 +51,14 @@ extern const float lbl_806D18F0, lbl_806D18F4, lbl_806D18F8, lbl_806D18FC, lbl_8
 /* Hit postures                                                             */
 /* ------------------------------------------------------------------------ */
 
-typedef struct ItemBus {
-    char pad0[0x28];
-    float speedScale;
-} ItemBus;
-
-typedef struct KartRef {
-    char pad0[0x304];
-    ItemBus *bus;
-} KartRef;
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
 
 extern "C" {
-void ItemEffectBus_ApplyItemEventClear(ItemBus *bus, int item);
-void ItemEffectBus_ApplyItemEventSet(ItemBus *bus, int item, int arg);
-void ItemEffectBus_ClearMask(ItemBus *bus, unsigned long long mask);
-void ItemEffectBus_OrMask(ItemBus *bus, unsigned long long mask);
+void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, int item);
+void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, int item, int arg);
+void ItemEffectBus_ClearMask(ItemEffectBus *bus, unsigned long long mask);
+void ItemEffectBus_OrMask(ItemEffectBus *bus, unsigned long long mask);
 void TornadoEffect_ApplyItemVisual_Primary(void *effect, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *effect, int item, int on);
 
@@ -213,10 +206,10 @@ ENEMY_HIT_POSTURE(clEnemyHitJump)
 
 class SteerMgr {
 public:
-    SteerMgr(KartRef *kart, void *effect);
+    SteerMgr(KartDriver *kart, void *effect);
     ~SteerMgr();
 
-    KartRef *kart;
+    KartDriver *kart;
     void *effect;
     int pad08;
     int state;
@@ -623,7 +616,7 @@ void clEnemyHitJump::Update() {
     this->trans.SetTrans(0.0f, Scaled(s, 5.0f), 0.0f);
 }
 
-SteerMgr::SteerMgr(KartRef *kart, void *effect) {
+SteerMgr::SteerMgr(KartDriver *kart, void *effect) {
     int i;
     EnemyItemTable_Get();
     this->kart = kart;
@@ -703,7 +696,7 @@ void SteerMgr_Update(SteerMgr *self) {
         self->rot.Copy(self->cur->rot);
         self->trans.Copy(self->cur->trans);
         if (!(unsigned char)active) {
-            self->kart->bus->speedScale = 0.0f;
+            self->kart->itemBus->timer28 = 0.0f;
             self->cur = 0;
             self->state = 0;
         }
@@ -755,16 +748,16 @@ float *SteerMgr_GetPush(SteerMgr *self) {
 }
 
 static inline void ForceAction(SteerMgr *self, int state) {
-    ItemBus *bus;
+    ItemEffectBus *bus;
     int t;
     if (self->item == 0) {
-            bus = self->kart->bus;
+            bus = self->kart->itemBus;
             EnemyItemTable_Get();
             self->state = state;
             self->cur = self->actions[state];
             t = self->cur->Start(self->item);
             if (state == 8) {
-                bus->speedScale = lbl_806D18E0 / 60.0f;
+                bus->timer28 = lbl_806D18E0 / 60.0f;
             }
             self->item = 2;
             self->timer = t;
@@ -779,7 +772,7 @@ void SteerMgr_ForcePosture(SteerMgr *self, int state) {
 }
 
 void SteerMgr_ApplyItemHit(SteerMgr *self, int item, char *other) {
-    ItemBus *bus;
+    ItemEffectBus *bus;
     void *tbl;
     int st;
     int t;
@@ -794,7 +787,7 @@ void SteerMgr_ApplyItemHit(SteerMgr *self, int item, char *other) {
         self->item = 0;
         return;
     }
-    bus = self->kart->bus;
+    bus = self->kart->itemBus;
     ItemEffectBus_ApplyItemEventSet(bus, self->item, 0);
     TornadoEffect_ApplyItemVisual_Secondary(self->effect, self->item, 1);
     if (item == 0x6b || item == 0x102) {
@@ -823,7 +816,7 @@ void SteerMgr_ApplyItemHit(SteerMgr *self, int item, char *other) {
     self->cur = self->actions[st];
     t = self->cur->Start(self->item);
     if (st == 8) {
-        bus->speedScale = lbl_806D18E0 / 60.0f;
+        bus->timer28 = lbl_806D18E0 / 60.0f;
     }
     self->timer = EnemyItemTable_GetDuration(tbl, self->item);
     if (self->item != 0x6b && self->item != 0x102) {
@@ -836,7 +829,7 @@ void SteerMgr_SetHold(SteerMgr *self, unsigned char hold) {
 }
 
 void SteerMgr_ClearItem(SteerMgr *self) {
-    ItemBus *bus = self->kart->bus;
+    ItemEffectBus *bus = self->kart->itemBus;
     ItemEffectBus_ApplyItemEventClear(bus, self->item);
     TornadoEffect_ApplyItemVisual_Primary(self->effect, self->item);
     self->item = 0;

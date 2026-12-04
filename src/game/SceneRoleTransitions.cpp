@@ -4,7 +4,6 @@
 struct ContinueSettings { char pad[12]; float value; };
 extern "C" {
 extern ContinueSettings *g_flashFx;
-extern const float lbl_806DBFC8, lbl_806DBFCC, lbl_806DBFD0, lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC;
 extern unsigned char g_continueChosen, lbl_806D17F1, lbl_806D17F2;
 extern PlayerData g_playerData;
 void PreloadResource(int);
@@ -35,7 +34,7 @@ inline clRsContinue::clRsContinue()
     PreloadResource(0x72F);
     PreloadResource(0x734);
     PreloadResource(0x730);
-    if ((lbl_806DBFC8 == g_flashFx->value) == 1)
+    if ((0.0f == g_flashFx->value) == 1)
         fader.p->Set(255, 0, 15);
     card_force_backup_now();
     CardSession_AbortForService();
@@ -69,7 +68,7 @@ void clRsContinue::Update() {
     if (!child) {
         if (route == 10) {
             FlashFx_FadeOut(g_flashFx);
-            if (lbl_806DBFC8 == g_flashFx->value && fader.p->Value() == 255) {
+            if (0.0f == g_flashFx->value && fader.p->Value() == 255) {
                 clMnTaskManager_Kill(list.p, 0);
                 done = 1;
             }
@@ -82,8 +81,8 @@ void clRsContinue::Update() {
     ResCtrl ctrl;
     unsigned char color = fader.p->Value();
     ctrl.mode = 2;
-    ctrl.SetSize(lbl_806DBFCC, lbl_806DBFD0);
-    ctrl.Show(lbl_806DBFD4, lbl_806DBFD8, lbl_806DBFDC);
+    ctrl.SetSize(640.0f, 480.0f);
+    ctrl.Show(320.0f, 240.0f, 1.0f);
     ctrl.SetColor(color);
     SpriteHandle_DrawOnce(&ctrl, 7);
     fader.p->Step();

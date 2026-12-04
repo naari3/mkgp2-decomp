@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_FACEDRAWMODEL_H
 #define GAME_TYPES_FACEDRAWMODEL_H
 
-struct FaceDrawKart;
+struct KartDriver;
 struct FaceDrawSub;
 
 /* Merged from 1 per-TU views by tools/struct_merge.py: members are
@@ -19,7 +19,7 @@ struct FaceDrawModel {
     /* 0x01C */ float z;
     /* 0x020 */ float scale;
     /* 0x024 */ unsigned char pad_024[0x4];
-    /* 0x028 */ struct FaceDrawKart *kart;
+    /* 0x028 */ struct KartDriver *kart;
     /* 0x02C */ struct FaceDrawSub *sub;
     /* 0x030 */ void *models[2];
     /* 0x038 */ int timer;

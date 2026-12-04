@@ -81,7 +81,7 @@ void ItemEffectBus_Init(ItemEffectBus *bus, void *driver)
 {
     bus->driver = driver;
     bus->bonkPending = 0;
-    bus->eventFlags = 0;
+    bus->nextTarget = 0;
     bus->mask = 0;
     bus->snapshot = 0;
     bus->positionPending = 0;
@@ -819,7 +819,7 @@ void ItemEffectBus_SnapshotAndFullReset(ItemEffectBus *bus)
 {
     bus->snapshot = bus->mask;
     ItemEffectBus_Commit(bus, bus->mask & 0xFD7FFFDC77FF14FEULL);
-    bus->eventFlags = 0;
+    bus->nextTarget = 0;
     bus->bonkPending = 0;
     bus->positionPending = 0;
     bus->position[0] = 0.0f;

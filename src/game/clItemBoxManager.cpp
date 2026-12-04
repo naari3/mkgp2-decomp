@@ -109,14 +109,10 @@ struct BoxList_p5 : ListBase_p5<void *> {
 };
 class clItemBoxManager;
 /* One instance, registered by the constructor (g_itemBoxManager). */
-template <class T> class teSingleton {
-public:
-teSingleton();
-virtual ~teSingleton();
-};
+#include "game/singleton.h"
+#define TESINGLETON_DTOR_SPECIALIZED
+#include "game/types/teSingleton.h"
 template <> teSingleton<clItemBoxManager>::~teSingleton();
-extern "C" teSingleton<clItemBoxManager> *lbl_806D10D0_p5;
-template <class T> inline teSingleton<T>::teSingleton() { lbl_806D10D0_p5 = this; }
 /* The item boxes of a course and the karts that can pick them up. */
 class clItemBoxManager : public teSingleton<clItemBoxManager> {
 public:
@@ -192,7 +188,7 @@ operator delete(h.release());
 }
 static inline clItemBoxManager *clItemBoxManager_Get(void)
 {
-return (clItemBoxManager *)((lbl_806D10D0_p5) == 0 ? 0 : (lbl_806D10D0_p5)) ;
+return SINGLETON_INSTANCE(teSingleton<clItemBoxManager>::ms_instance);
 }
 inline clItemBoxManager::clItemBoxManager(void *table)
 {

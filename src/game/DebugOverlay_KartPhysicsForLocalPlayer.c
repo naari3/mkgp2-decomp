@@ -1,6 +1,6 @@
-#include "game/types/CarObjectView.h"
+#include "game/types/CarObject.h"
 
-extern CarObjectView *g_playerCarObject;
+extern CarObject *g_playerCarObject;
 
 extern void DebugOverlay_KartPhysics(void *physics);
 

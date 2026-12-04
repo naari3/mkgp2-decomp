@@ -37,17 +37,17 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     for (j = child(joint); j; j = next(j)) count++;
     if (count == 0) return;
     model = new clNormal3D(g_shootingStarModelName, 0);
-    clNormal3D_SetScale(model, lbl_806D9440, 0, lbl_806D9460, lbl_806D9440, lbl_806D9440);
+    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     billboard = new clNormal3D(g_starDustModelName, 1);
     matrices = (ViewMatrixParticle *)AllocArray(count * sizeof(ViewMatrixParticle));
     int i;
     for (i = 0, j = child(joint); i < count && j; i++, j = next(j)) {
-        matrices[i].age = lbl_806D944C;
+        matrices[i].age = (-1.0f);
         matrices[i].joint = j;
     }
-    for (i = 0; i < count; i++) matrices[i].age = lbl_806D944C;
+    for (i = 0; i < count; i++) matrices[i].age = (-1.0f);
     particles = (ViewBillboardParticle *)AllocArray(60 * sizeof(ViewBillboardParticle));
-    for (i = 0; i < 60; i++) particles[i].age = lbl_806D944C;
+    for (i = 0; i < 60; i++) particles[i].age = (-1.0f);
 }
 
 clRBShootingStar::~clRBShootingStar() {
@@ -58,13 +58,9 @@ clRBShootingStar::~clRBShootingStar() {
     DebugPrintf(" DeleteMapEffect : clRBShootingStar\n");
 }
 
-
 extern "C" {
 extern float g_randTable64[], g_randTable48[];
 extern const Vec3f lbl_803780EC[12];
-extern const float lbl_806D9464, lbl_806D9468, lbl_806D946C;
-extern const float lbl_806D9470, lbl_806D9474, lbl_806D9478, lbl_806D947C;
-extern char lbl_806D9450[8], lbl_806D9458[8];
 void HSD_JObjSetupMatrixSub(ViewJoint *);
 }
 static inline float variation(clRBShootingStar *o) {
@@ -72,9 +68,9 @@ static inline float variation(clRBShootingStar *o) {
     return g_randTable48[o->variationIndex++];
 }
 static inline void setup(ViewJoint *j) {
-    if (!j) __assert(lbl_806D9450, 0x47c, lbl_806D9458);
+    if (!j) __assert("jobj.h", 0x47c, "jobj");
     if (j) {
-        if (!j) __assert(lbl_806D9450, 0x25d, lbl_806D9458);
+        if (!j) __assert("jobj.h", 0x25d, "jobj");
         unsigned char dirty = 0;
         if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty = 1;
         if (dirty) HSD_JObjSetupMatrixSub(j);
@@ -159,8 +155,6 @@ void clRBShootingStar::Update() {
     updateBillboards(o);
 }
 
-
-
 void clRBShootingStar::Draw() {
     clRBShootingStar *o = this;
     int i;
@@ -172,11 +166,11 @@ void clRBShootingStar::Draw() {
     view = CObj_GetProjMatrix_Cached(GetCourseScene3D());
     for (i = 0; i < o->count; i++) {
         p = &o->matrices[i];
-        if (!(p->age < lbl_806D9440)) {
+        if (!(p->age < 0.0f)) {
             pos.x = p->matrix[0][3];
             pos.y = p->matrix[1][3];
             pos.z = p->matrix[2][3];
-            if (Cull_SphereVisible(&pos, lbl_806D9444)) {
+            if (Cull_SphereVisible(&pos, 50.0f)) {
                 Object_SetField8_AndDirty(o->model, p->age);
                 Object_SetAnimBinding(o->model, p->matrix, 0);
                 clNormal3D_Exec(o->model);
@@ -192,7 +186,7 @@ void clRBShootingStar::Draw() {
         /* regalloc_patterns 73: the age test spells the element out again, so
          * the address becomes a CSE temp that is coloured before the split
          * temp of the shared counter (q r30, i r29). */
-        if (!(o->particles[i].age < lbl_806D9440) && Cull_SphereVisible(&q->pos, lbl_806D9448)) {
+        if (!(o->particles[i].age < 0.0f) && Cull_SphereVisible(&q->pos, 10.0f)) {
             PSMTXScale(m, q->scale, q->scale, q->scale);
             PSMTXConcat(m, *view, m);
             m[0][3] = q->pos.x;
@@ -203,5 +197,4 @@ void clRBShootingStar::Draw() {
         }
     }
 }
-
 

@@ -793,7 +793,7 @@ extern const float lbl_806DA4E4;
 extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;
 extern float lbl_806D1934,lbl_806D1938,AI_CalcRivalAvoidance_bss_806D194C,AI_CalcRivalAvoidance_bss_806D1954;
 extern signed char AI_CalcRivalAvoidance_bss_806D1950,AI_CalcRivalAvoidance_bss_806D1958;
-RivalPathEntry *PathManager_GetEntrySubStruct(void *, int);
+PathEntry *PathManager_GetEntrySubStruct(void *, int);
 void *PathFollower_GetCursor(void *);
 int Waypoint_FindNearest(void *, int, float,float,float,float);
 int Path_GetTotalCount(void *);
@@ -822,15 +822,15 @@ static inline unsigned char findRival(RivalAvoidanceState *self,RivalAvoidanceCa
     AIPairRecord *tracking=&g_aiPairRecords[self->kartId];
     if(tracking->nearestKart<0) return 0;
     {
-        RivalPathEntry *rival=PathManager_GetEntrySubStruct(g_pathSystem,tracking->nearestKart);
-        if(rival->valid<0) return 0;
+        PathEntry *rival=PathManager_GetEntrySubStruct(g_pathSystem,tracking->nearestKart);
+        if(rival->node<0) return 0;
         else {
-            RivalPathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
+            PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
             float yaw=self->yaw;
-            float angle=normalizeRivalAngle((float)atan2(*rival->x-*entry->x,*rival->z-*entry->z)-yaw);
+            float angle=normalizeRivalAngle((float)atan2(*rival->px-*entry->px,*rival->pz-*entry->pz)-yaw);
             if(-lbl_806D1934<angle && angle<lbl_806D1934) {
                 candidate.distance=tracking->distanceSquared;
-                candidate.position.set(*rival->x,*rival->y,*rival->z);
+                candidate.position.set(*rival->px,*rival->py,*rival->pz);
                 candidate.id=tracking->nearestKart;
                 candidate.angle=angle;
                 return 1;
@@ -846,8 +846,8 @@ struct RivalProbeOffset {
 };
 extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
     const char *constants=lbl_803BD920;
-    RivalPathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
-    if(!entry || entry->valid<0) return 0.0f;
+    PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
+    if(!entry || entry->node<0) return 0.0f;
     self->avoiding=0;
     RivalAvoidanceCandidate candidate;
     unsigned char found=findRival(self,candidate);

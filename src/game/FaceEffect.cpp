@@ -493,7 +493,7 @@ void clFaceEffect::Update(unsigned char draw) {
     KartDriver *k = kart;
     float px = scale * kIconOffset[k->chara].x + x;
     float py = scale * kIconOffset[k->chara].y + y;
-    if (k->forceDraw == 1) {
+    if (k->localPlayer == 1) {
         UpdateSpecial(draw, px, py);
     } else {
         UpdateSprites(draw, px, py);
@@ -507,7 +507,7 @@ void clFaceEffect::Update(unsigned char draw) {
     }
 }
 
-void clFaceEffect::Dummy() {}
+void clFaceEffect::Dummy(unsigned char) {}
 
 void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
     if (mode == -1) {

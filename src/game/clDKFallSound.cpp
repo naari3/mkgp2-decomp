@@ -14,18 +14,17 @@ void *AllocArray(unsigned long);
 }
 
 extern "C" {
-extern char lbl_806D8A30[7], lbl_806D8A38[5];
 extern const char lbl_8036C9D8[];
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 }
 static inline unsigned char Dirty(HSD_JObj *j) {
-    if (!j) __assert(lbl_806D8A30, 0x25d, lbl_806D8A38);
+    if (!j) __assert("jobj.h", 0x25d, "jobj");
     unsigned char ret=0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) ret=1;
     return ret;
 }
 static inline float (*Matrix(HSD_JObj *j))[4] {
-    if (!j) __assert(lbl_806D8A30, 0x47c, lbl_806D8A38);
+    if (!j) __assert("jobj.h", 0x47c, "jobj");
     if (j && Dirty(j)) HSD_JObjSetupMatrixSub(j);
     return j->mtx;
 }

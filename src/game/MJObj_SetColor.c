@@ -1,7 +1,6 @@
 /* Set an MJObj's RGBA colour, clamping each channel to 0..255. */
 #include "game/types/MJObj.h"
 
-extern unsigned char lbl_806D24A0[8]; /* source file name */
 extern char lbl_802E9D04[];           /* assert condition */
 extern unsigned int g_mjobjClassInfo[];   /* MJObj class info */
 extern int hsdObjIsDescendantOf(void *obj, void *info);
@@ -19,7 +18,7 @@ extern void __assert(const char *file, int line, const char *cond);
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a)
 {
     if (!hsdObjIsDescendantOf(self, g_mjobjClassInfo)) {
-        __assert((const char *)lbl_806D24A0, 0x31, lbl_802E9D04);
+        __assert("model.c", 0x31, lbl_802E9D04);
     }
     CLAMP_U8(self->rgba[0], r);
     CLAMP_U8(self->rgba[1], g);

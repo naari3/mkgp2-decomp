@@ -9,7 +9,6 @@ typedef struct PcbConnAckView {
 extern int acPollResponse(int socket);
 extern int acReadResponse(int socket);
 extern int TCPConn_LogError(int result, int socket, const char *message);
-extern const char lbl_806D31C8[5];
 
 #pragma exceptions on
 int PcbConn_TryReceiveAck(PcbConnAckView *conn)
@@ -28,7 +27,7 @@ int PcbConn_TryReceiveAck(PcbConnAckView *conn)
     }
     result = acReadResponse(conn->socket);
     if (result < 0) {
-        TCPConn_LogError(result, conn->socket, lbl_806D31C8);
+        TCPConn_LogError(result, conn->socket, "send");
         return 0;
     }
     conn->ackPending = 0;

@@ -147,8 +147,6 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
 #include "game/types/RaceContextSlot.h"
 
 extern float* ItemObject_GetPositionPtr(struct ItemObject* item);
-extern const float lbl_806D4898;
-
 
 int RaceContextSlot_Free(RaceContextSlot* slots, int index)
 {
@@ -188,7 +186,7 @@ static inline void Slot_InitItem(RaceContextSlot* slots, int index, int id,
         slot->driverIndex = -1;
         slot->ownerIndex = ownerIndex;
         slot->ownerLock = 0x30;
-        slot->scale = lbl_806D4898;
+        slot->scale = 1.0f;
         slot->targetSlot = 0;
         slot->ownerKart = ownerKart;
         slot->targetKart = 0;
@@ -225,7 +223,7 @@ static inline void Slot_InitDriver(RaceContextSlot* slots, int index, int type,
         slot->driverIndex = driverIndex;
         slot->ownerIndex = -1;
         slot->ownerLock = 0x30;
-        slot->scale = lbl_806D4898;
+        slot->scale = 1.0f;
         slot->targetSlot = 0;
         slot->ownerKart = ownerKart;
         slot->targetKart = 0;
@@ -353,12 +351,6 @@ int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *
 #include "game/MathInline.h"
 #include "game/types/RaceContextSlot.h"
 
-extern const float lbl_806D4868; /* 0.0 */
-extern const float lbl_806D489C; /* 180.0 */
-extern const float lbl_806D48A0; /* 3.1415 */
-extern const float lbl_806D48A4; /* -1.0 */
-extern const float lbl_806D48A8; /* 90.0 */
-extern const float lbl_806D48AC; /* -90.0 */
 extern void PSMTXMultVec(float mtx[3][4], const Vec3f *in, Vec3f *out);
 extern double atan2(double y, double x);
 
@@ -375,11 +367,11 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     d.z = target->pos.z - self->pos.z;
     dist = MathInline_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
     PSMTXMultVec(self->mtx, &d, &local);
-    angle = lbl_806D489C * (float)atan2(local.z, local.x) / lbl_806D48A0;
-    if (angle < lbl_806D48AC) {
-        angle *= lbl_806D48A4;
+    angle = 180.0f * (float)atan2(local.z, local.x) / 3.1415f;
+    if (angle < (-90.0f)) {
+        angle *= (-1.0f);
     } else {
-        angle -= lbl_806D48A8;
+        angle -= 90.0f;
     }
 
     if (target->phase != 0) {
@@ -393,7 +385,7 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     }
     if (target->type >= 0 && target->type <= 3 && target->index94 == selfIndex) {
         self->target = targetIndex;
-        self->targetDist = lbl_806D4868;
+        self->targetDist = 0.0f;
         target->lockCount++;
     } else {
         if (self->targetDist < dist) {

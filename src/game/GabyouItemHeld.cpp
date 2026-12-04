@@ -241,17 +241,8 @@ void GabyouItem_OnImpactTick_2Eto31(ImpactItem *item, ImpactContext *context)
 /* ---- GabyouItemHeld.cpp ---- */
 /* Held/launch/homing/attached-effect phases, reconstructed from the target
  * 800E6F78..800E7EC4. These local views describe only observed fields. */
-struct HeldKart;
-struct HeldEffectBus {
-    unsigned char pad00[8];
-    HeldKart *nextTarget;
-    unsigned char pad0C[0x40];
-    int itemType;
-};
-struct HeldKart {
-    unsigned char pad00[0x304];
-    HeldEffectBus *effects;
-};
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
 struct HeldEffect {
     unsigned char pad00[0x190];
     unsigned char held;
@@ -291,7 +282,7 @@ struct HeldContext {
     unsigned char pad50[0x2C];
     unsigned int homing;
     unsigned char pad80[0x18];
-    HeldKart *owner, *target;
+    KartDriver *owner, *target;
     signed char command;
 };
 struct HeldRadii { Vec3 entry[11]; };
@@ -302,15 +293,15 @@ void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char, float);
 void SpriteSlot_SetScale(HeldSprite *, float);
 void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, HeldItem *, int);
-unsigned char FinalLapCoinJump_CheckActiveForObject(HeldKart *);
+unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *);
 void Item_InitLaunchFromKart(float, float, HeldItem *, const Vec3 *);
-void *KartDriver_GetJointByIdx(HeldKart *, int);
+void *KartDriver_GetJointByIdx(KartDriver *, int);
 void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
 float Mtx44_GetYawOfPosZ_Padded(const void *);
 void ItemTracker_AcquireLock(HeldItem *);
 void ItemTracker_SetTrackPhase(HeldItem *, int);
 void ItemTracker_ReleaseLock(HeldItem *);
-HeldKart *ItemTracker_GetTargetKart(HeldItem *);
+KartDriver *ItemTracker_GetTargetKart(HeldItem *);
 #ifdef __MWERKS__
 signed char ItemObject_GetGroundTypeAt(Vec3, float *, int);
 #else
@@ -324,23 +315,23 @@ void RaceVoice_OnItemMove(const Vec3 *);
 void Item_HomingScanAndSteer(HeldItem *, float *, int);
 int ItemCollision_Check(HeldItem *);
 int ItemAlias_HitRemapLookup(int);
-int RaceVoice_OnItemHitKart(HeldKart *, HeldKart *, short, int);
-void RaceVoice_OnItemBlocked(HeldKart *, HeldKart *);
-void RaceVoice_OnItemResult4(HeldKart *, HeldKart *);
-void RaceVoice_OnItemResult3(HeldKart *, HeldKart *);
+int RaceVoice_OnItemHitKart(KartDriver *, KartDriver *, short, int);
+void RaceVoice_OnItemBlocked(KartDriver *, KartDriver *);
+void RaceVoice_OnItemResult4(KartDriver *, KartDriver *);
+void RaceVoice_OnItemResult3(KartDriver *, KartDriver *);
 #ifdef __MWERKS__
-void Item_ComputeYawRelativeApproach(Vec3 *, HeldKart *, Vec3, Vec3);
+void Item_ComputeYawRelativeApproach(Vec3 *, KartDriver *, Vec3, Vec3);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(Vec3 *, HeldKart *, Vec3 *, Vec3 *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(Vec3 *a0, HeldKart *a1, Vec3 a2, Vec3 a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
+extern void Item_ComputeYawRelativeApproach(Vec3 *, KartDriver *, Vec3 *, Vec3 *);
+static inline void Item_ComputeYawRelativeApproach_ByValue(Vec3 *a0, KartDriver *a1, Vec3 a2, Vec3 a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 float Vec3_ToYaw(const Vec3 *);
 int Item_CheckWallCollision(HeldItem *, void *, void *);
 int Item_AdvanceProjectileSimple(float, float, HeldItem *, float *);
-int KartCharacterParam_GetIdentityIndex(HeldKart *);
-float KartFxParam_GetConst1p5(HeldKart *);
+int KartCharacterParam_GetIdentityIndex(KartDriver *);
+float KartFxParam_GetConst1p5(KartDriver *);
 void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Scale(float, Vec3 *, const Vec3 *);
@@ -348,10 +339,10 @@ float Vec3_HorizontalYawTo(const Vec3 *, const Vec3 *);
 float BuildOrientationFromYaw(float);
 float AngleStepTowards_Shortest(float, float, float);
 void Effect_TwoChild_Res8F_Update(void *);
-void ItemObject_TargetFirstHomingMatch(HeldItem *, HeldKart *);
-void ItemEffectBus_ClearMask(HeldEffectBus *, unsigned long long);
-void ItemEffectBus_OrMask(HeldEffectBus *, unsigned long long);
-int RaceVoice_SetSpeaker(HeldKart *, unsigned int, unsigned char);
+void ItemObject_TargetFirstHomingMatch(HeldItem *, KartDriver *);
+void ItemEffectBus_ClearMask(ItemEffectBus *, unsigned long long);
+void ItemEffectBus_OrMask(ItemEffectBus *, unsigned long long);
+int RaceVoice_SetSpeaker(KartDriver *, unsigned int, unsigned char);
 
 static inline void Recover(HeldItem *item, int kind)
 {
@@ -577,7 +568,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
                 }
                 if (context->command != 0) {
                     context->command = 0;
-                    HeldEffectBus *bus = context->target->effects;
+                    ItemEffectBus *bus = context->target->itemBus;
                     if (item->type == 0x31) ItemEffectBus_ClearMask(bus, 0x1000000000000000ULL);
                     if (item->type == 0x30) ItemEffectBus_ClearMask(bus, 0x2000000000000000ULL);
                     ItemEffectBus_ClearMask(bus, 0x0800000000000000ULL);
@@ -585,12 +576,12 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
                     context->attached = 1;
                     return;
                 }
-                HeldEffectBus *bus = context->target->effects;
+                ItemEffectBus *bus = context->target->itemBus;
                 if (item->type == 0x31) ItemEffectBus_OrMask(bus, 0x1000000000000000ULL);
                 if (item->type == 0x30) ItemEffectBus_OrMask(bus, 0x2000000000000000ULL);
                 ItemEffectBus_OrMask(bus, 0x0800000000000000ULL);
-                bus->itemType = item->type;
-                HeldKart *effectTarget = context->target;
+                bus->field4C = item->type;
+                KartDriver *effectTarget = context->target;
                 if (item->type == 0x2E || item->type == 0x2F) {
                     if (KartItem_QueryEffectStateFromIse(effectTarget) == 2)
                         RaceVoice_SetSpeaker(context->target, context->timer, 1);
@@ -605,7 +596,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
                         int state = KartItem_QueryEffectStateFromIse(context->target);
                         if (state == 1 || state == 2) ItemHit_Dispatch(item, 0, &item->position, context->target);
                     }
-                    bus = context->target->effects;
+                    bus = context->target->itemBus;
                     if (item->type == 0x31) ItemEffectBus_ClearMask(bus, 0x1000000000000000ULL);
                     if (item->type == 0x30) ItemEffectBus_ClearMask(bus, 0x2000000000000000ULL);
                     ItemEffectBus_ClearMask(bus, 0x0800000000000000ULL);
@@ -613,12 +604,12 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
                     context->attached = 0;
                     return;
                 }
-                HeldKart *nextTarget;
-                nextTarget = context->target->effects->nextTarget;
+                KartDriver *nextTarget;
+                nextTarget = context->target->itemBus->nextTarget;
                 if (nextTarget) {
                     /* regalloc_patterns 76: the cast keeps this from being a plain copy of
                      * the CSE temp, so the named local survives (`mr r27,r3` in this block). */
-                    HeldEffectBus *previousBus = (HeldEffectBus *)(void *)context->target->effects;
+                    ItemEffectBus *previousBus = (ItemEffectBus *)(void *)context->target->itemBus;
                     if (item->type == 0x31) ItemEffectBus_ClearMask(previousBus, 0x1000000000000000ULL);
                     if (item->type == 0x30) ItemEffectBus_ClearMask(previousBus, 0x2000000000000000ULL);
                     ItemEffectBus_ClearMask(previousBus, 0x0800000000000000ULL);

@@ -5,8 +5,6 @@
 
 extern "C" {
 extern int g_longRoundFlag, g_reverseRoundFlag;
-extern char lbl_806D8CD8[7], lbl_806D8CE0[5];
-extern const float lbl_806D8D0C; /* 2.0f */
 void DebugPrintf(const char *, ...);
 int HSD_GetNbBits(unsigned int);
 void *AllocArray(unsigned long);
@@ -81,7 +79,7 @@ static inline void *GetJointPObj(HSD_JObj *j) {
     return GetPObj(HSD_JObjGetDObj(j));
 }
 static inline Vec3f *GetPosition(HSD_JObj *j) {
-    if (!j) __assert(lbl_806D8CD8,0x3E4,lbl_806D8CE0);
+    if (!j) __assert("jobj.h",0x3E4,"jobj");
     return (Vec3f *)&j->translate;
 }
 
@@ -118,7 +116,7 @@ static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
     unsigned char clean;
 
     if (jobj == 0) {
-        __assert(lbl_806D8CD8, 0x25D, lbl_806D8CE0);
+        __assert("jobj.h", 0x25D, "jobj");
     }
     flags = jobj->flags;
     clean = 0;
@@ -132,7 +130,7 @@ static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
 
 static inline void HSD_JObjSetScaleY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
-        __assert(lbl_806D8CD8, 0x333, lbl_806D8CE0);
+        __assert("jobj.h", 0x333, "jobj");
     }
     jobj->scale.y = y;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
@@ -140,14 +138,13 @@ static inline void HSD_JObjSetScaleY(HSD_JObj *jobj, float y) {
     }
 }
 
-
 clKPTrap::clKPTrap() {
     int bit;
     unsigned int mask;
     int used;
     DebugPrintf(" CreateMapEffect : clKPTrap\n");
     model=0; entries=0; count=0;
-    model=new clNormal3D((char *)"KP_jkabe.dat",0);
+    model=new clNormal3D("KP_jkabe.dat",0);
     if (!model) return;
     if (g_longRoundFlag==0) {
         if (g_reverseRoundFlag==0) mask=0x16;
@@ -204,7 +201,7 @@ clKPTrap::clKPTrap() {
             ppos->x=pp->x; ppos->y=pp->y; ppos->z=pp->z;
             e->sub=new MapEffectFA;
             e->sub->position=*ppos;
-            e->sub->radius=lbl_806D8D0C;
+            e->sub->radius=2.0f;
             if (++used>=count) break;
         }
     }

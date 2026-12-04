@@ -28,13 +28,6 @@ typedef FinalLapBanner LapBannerScene;
 
 #include "game/types/Vec3.h"
 
-extern const float lbl_806D3250; /* 0.0f */
-extern const float lbl_806D3254; /* timer step */
-extern const float lbl_806D3258; /* timer limit / scale arg */
-extern char lbl_806D325C[7]; /* assert file string */
-extern char lbl_806D3264[5]; /* assert expr string ("jobj") */
-extern const float lbl_806D326C;   /* Y offset */
-extern const float lbl_806D3270;   /* yaw offset */
 extern char LapBannerScene_UpdateAndDriveAnim_rodata_803127B8[0x58]; /* quaternion assert message */
 
 extern void __assert(char *, int, char *);
@@ -70,8 +63,8 @@ static inline void update_matrix(HSD_JObj *jobj) {
 }
 
 static inline void advance_timer(LapBannerScene *self) {
-    self->timer += lbl_806D3254;
-    if (self->timer >= lbl_806D3258) {
+    self->timer += 1.0f;
+    if (self->timer >= 150.0f) {
         self->active = 0;
         Jyugemu_ReverseFlag_SetEnable(1);
     }
@@ -80,7 +73,7 @@ static inline void advance_timer(LapBannerScene *self) {
 static inline void set_mtx_dirty(HSD_JObj *jobj) {
     if (!(jobj->flags & 0x02000000) && jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D325C, 0x25D, lbl_806D3264);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         update_matrix(jobj);
     }
@@ -90,7 +83,7 @@ static inline void set_position_x(void *obj, float v) {
     HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
-        __assert(lbl_806D325C, 0x3B8, lbl_806D3264);
+        __assert("jobj.h", 0x3B8, "jobj");
     }
     jobj->translate.x = v;
     set_mtx_dirty(jobj);
@@ -100,7 +93,7 @@ static inline void set_position_y(void *obj, float v) {
     HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
-        __assert(lbl_806D325C, 0x3C6, lbl_806D3264);
+        __assert("jobj.h", 0x3C6, "jobj");
     }
     jobj->translate.y = v;
     set_mtx_dirty(jobj);
@@ -110,7 +103,7 @@ static inline void set_position_z(void *obj, float v) {
     HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
-        __assert(lbl_806D325C, 0x3D4, lbl_806D3264);
+        __assert("jobj.h", 0x3D4, "jobj");
     }
     jobj->translate.z = v;
     set_mtx_dirty(jobj);
@@ -120,19 +113,19 @@ static inline void set_rotation_y(void *obj, float v) {
     HSD_JObj *jobj = Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
-        __assert(lbl_806D325C, 0x2B8, lbl_806D3264);
+        __assert("jobj.h", 0x2B8, "jobj");
     }
     if (jobj->flags & 0x00020000) {
-        __assert(lbl_806D325C, 0x2B9, LapBannerScene_UpdateAndDriveAnim_rodata_803127B8);
+        __assert("jobj.h", 0x2B9, LapBannerScene_UpdateAndDriveAnim_rodata_803127B8);
     }
     jobj->rotate.y = v;
     set_mtx_dirty(jobj);
 }
 
 void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
-    float zero = lbl_806D3250;
-    float step = lbl_806D3254;
-    float limit = lbl_806D3258;
+    float zero = 0.0f;
+    float step = 1.0f;
+    float limit = 150.0f;
 
     self->active = 1;
     self->timer = zero;
@@ -175,7 +168,7 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
     mtx = KartDriver_GetKartRootMtx(self->driver);
 
     set_position_x(self->obj, mtx[3]);
-    set_position_y(self->obj, lbl_806D326C + mtx[7]);
+    set_position_y(self->obj, 28.0f + mtx[7]);
     set_position_z(self->obj, mtx[11]);
 
     cobj = GetCourseScene3D();
@@ -183,9 +176,9 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
         CObj_GetEyePosition(cobj, &eye);
         CObj_GetInterest(cobj, &at);
         Vec3_Subtract(&at, &eye, &dir);
-        dir.y = lbl_806D3250;
+        dir.y = 0.0f;
         Vec3_Normalize(&dir, &dir);
-        set_rotation_y(self->obj, lbl_806D3270 + (float)atan2(dir.x, dir.z));
+        set_rotation_y(self->obj, 3.1415927f + (float)atan2(dir.x, dir.z));
     }
 
     clNormal3D_Exec(self->obj);
@@ -219,9 +212,6 @@ union Vec3Words {
 };
 
 extern "C" {
-extern const float lbl_806D3250;
-extern const float lbl_806D3254;
-extern const float lbl_806D3258;
 extern unsigned char FinalLapBanner_Init_rodata_803123B0[];
 int isJapanese(void);
 }
@@ -230,7 +220,7 @@ static inline unsigned char matrix_is_clean(HSD_JObj *jobj)
 {
     unsigned int flags;
     unsigned char clean;
-    if (jobj == 0) __assert(lbl_806D325C, 0x25D, lbl_806D3264);
+    if (jobj == 0) __assert("jobj.h", 0x25D, "jobj");
     flags = jobj->flags;
     clean = 0;
     if (!(flags & 0x00800000) && (flags & 0x40)) clean = 1;
@@ -246,7 +236,7 @@ static inline void dirty_matrix(HSD_JObj *jobj)
 
 static inline void set_scale(HSD_JObj *jobj, Vec3Words *v)
 {
-    if (jobj == 0) __assert(lbl_806D325C, 0x316, lbl_806D3264);
+    if (jobj == 0) __assert("jobj.h", 0x316, "jobj");
     jobj->scale.x = v->f.x;
     jobj->scale.y = v->f.y;
     jobj->scale.z = v->f.z;
@@ -269,7 +259,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
     if (obj == 0) {
         return;
     }
-    clNormal3D_SetScale(obj, lbl_806D3250, 0, lbl_806D3254, lbl_806D3250, lbl_806D3258);
+    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
     pos = *(Vec3Words *)(data + 0x3FC);
     set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
     driver = drv;

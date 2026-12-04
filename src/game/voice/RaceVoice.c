@@ -1492,7 +1492,7 @@ typedef struct RaceEntry {
     int kind; /* 0x04 */
     int rank; /* 0x08 */
     int state; /* 0x0C */
-    struct RaceVoiceDriver *driver; /* 0x10 */
+    struct KartDriver *driver; /* 0x10 */
     unsigned char pad14[0x14];
     int f28; /* 0x28 */
     unsigned char pad2C[0x4];
@@ -1513,7 +1513,7 @@ typedef struct RaceEntry {
     unsigned char overtaken; /* 0x54 */
     unsigned char pad55[0x3];
     long long lastTime; /* 0x58 */
-    struct RaceVoiceRival *rival; /* 0x60 */
+    struct KartDriver *rival; /* 0x60 */
     unsigned char announced; /* 0x64 */
     unsigned char pad65[0x3];
 } RaceEntry;
@@ -2079,15 +2079,6 @@ lbl_806D17E8 = now;
 
 /* ==== game/sprite/fn_801A6538.c (0x801a6538) ==== */
 extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
-typedef struct RaceVoiceDriver {
-unsigned char pad000[0x1F4];
-int id;
-int character;
-} RaceVoiceDriver;
-typedef struct RaceVoiceRival {
-unsigned char pad000[0x248];
-int playerIndex;
-} RaceVoiceRival;
 typedef struct RaceVoiceData {
 short f0[14];
 short normal[14];
@@ -2813,11 +2804,11 @@ VoiceClip *clip = g_voicePlayCountTable;
 RaceVoice_AdvanceClip(&clip, id);
 return clip->playCount;
 }
-static inline short RaceVoice_DriverCharacter(RaceVoiceData *data, RaceVoiceDriver *driver) {
+static inline short RaceVoice_DriverCharacter(RaceVoiceData *data, KartDriver *driver) {
 int id;
 int character;
-character = driver->character;
-id = driver->id;
+character = driver->chara;
+id = driver->slot;
 return RaceVoice_Character(data, character, id);
 }
 static inline void *RaceVoice_Item(int playerIndex) {
@@ -2882,7 +2873,7 @@ count = 0;
 int i;
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray[i].rival != 0 &&
-(g_taMinLapPlayerIndex == i || g_taMinLapPlayerIndex == g_raceEntryArray[i].rival->playerIndex)) {
+(g_taMinLapPlayerIndex == i || g_taMinLapPlayerIndex == g_raceEntryArray[i].rival->raceSlot)) {
 lbl_806D1734[i] = 1;
 count = 1;
 }
@@ -3186,15 +3177,9 @@ lbl_806D1750++;
 /* ==== game/sprite/fn_801A7D0C.c (0x801a7d0c) ==== */
 
 
-typedef struct VoiceSpeakerKart {
-unsigned char pad000[0x1F4];
-int id, character;
-unsigned char pad1FC[0x4C];
-int index;
-} VoiceSpeakerKart;
 typedef struct VoiceSpeaker {
 int countdown;
-VoiceSpeakerKart *kart;
+KartDriver *kart;
 unsigned char disabled;
 unsigned char pad09[7];
 } VoiceSpeaker;
@@ -3307,12 +3292,12 @@ g_goalFanfareVariant = g_raceCurrentSpeakerId.countdown;
 g_goalFanfareVariant--;
 if (g_goalFanfareVariant == 180) Countdown_Push(0x1DC, 8, 1, 1);
 if (g_goalFanfareVariant == 0) {
-if (Countdown_Push(SpriteVoice_Select(g_raceCurrentSpeakerId.kart->character,
-g_raceCurrentSpeakerId.kart->id), 8, 1, 1)) {
+if (Countdown_Push(SpriteVoice_Select(g_raceCurrentSpeakerId.kart->chara,
+g_raceCurrentSpeakerId.kart->slot), 8, 1, 1)) {
 available = 1;
 if (g_raceCurrentSpeakerId.disabled) available = 0;
-if (Countdown_Item(g_raceCurrentSpeakerId.kart->index) &&
-KartItem_GetByte_f4(Countdown_Item(g_raceCurrentSpeakerId.kart->index)))
+if (Countdown_Item(g_raceCurrentSpeakerId.kart->raceSlot) &&
+KartItem_GetByte_f4(Countdown_Item(g_raceCurrentSpeakerId.kart->raceSlot)))
 available = 0;
 if (available) Countdown_Push(0x1DD, 8, 1, 0);
 else if (g_voiceTickCounter % 2 == 0) Countdown_Push(0x1CB, 8, 1, 1);
@@ -4924,8 +4909,8 @@ return 0;
 if (b == 0) {
 return 0;
 }
-g_raceEntryArray[a->raceSlot].rival = (RaceVoiceRival *)(b);
-g_raceEntryArray[b->raceSlot].rival = (RaceVoiceRival *)(a);
+g_raceEntryArray[a->raceSlot].rival = (KartDriver *)(b);
+g_raceEntryArray[b->raceSlot].rival = (KartDriver *)(a);
 return 1;
 }
 
@@ -4947,7 +4932,7 @@ g_bgmStateId = 0;
 return 0;
 }
 g_raceEntryArray[*(int *)(kart + 0x248)].state = 7;
-g_raceEntryArray[*(int *)(kart + 0x248)].driver = (RaceVoiceDriver *)(target);
+g_raceEntryArray[*(int *)(kart + 0x248)].driver = (KartDriver *)(target);
 return 1;
 }
 
@@ -4969,27 +4954,17 @@ g_bgmStateId = 0;
 return 0;
 }
 g_raceEntryArray[*(int *)(kart + 0x248)].state = 6;
-g_raceEntryArray[*(int *)(kart + 0x248)].driver = (RaceVoiceDriver *)(target);
+g_raceEntryArray[*(int *)(kart + 0x248)].driver = (KartDriver *)(target);
 return 1;
 }
 
 /* ==== game/fn_801B1660.c (0x801b1660) ==== */
 
 
-typedef struct VoicePhaseKart {
-unsigned char pad0[0x248];
-int entryIndex;
-unsigned char pad24C[0x304 - 0x24C];
-struct VoicePhaseFlags *flags;
-} VoicePhaseKart;
-typedef struct VoicePhaseFlags {
-unsigned char pad0[0x10];
-unsigned long long bits;
-} VoicePhaseFlags;
 extern unsigned char g_goalFanfareTriggered;
 extern signed char lbl_806D1774, g_itemCallAttacker, g_itemCallTarget, g_itemCallTargetPlayer;
 extern void *SyncSlot_GetHostSend_p33(void);
-int RaceVoice_OnItemBlocked(VoicePhaseKart *kart, VoicePhaseKart *target) {
+int RaceVoice_OnItemBlocked(KartDriver *kart, KartDriver *target) {
 int priority;
 int selectedEntry;
 short voice;
@@ -4997,34 +4972,34 @@ void *item;
 if (!g_voiceSystemInitDone) return 0;
 if (kart == 0) return 0;
 if (target == 0) return 0;
-item = g_raceEntryArray[target->entryIndex].item;
+item = g_raceEntryArray[target->raceSlot].item;
 if (item != 0 && KartItem_GetByte_f4(item)) {
 g_bgmStateId = 0;
 return 0;
 }
-g_raceEntryArray[kart->entryIndex].state = 5;
-g_raceEntryArray[kart->entryIndex].driver = (RaceVoiceDriver *)(target);
+g_raceEntryArray[kart->raceSlot].state = 5;
+g_raceEntryArray[kart->raceSlot].driver = (KartDriver *)(target);
 if (g_gameMode == 2 && SyncSlot_GetHostSend_p33() == 0) return 1;
 if (g_goalFanfareTriggered) return 1;
-if (target->flags->bits & 0x0080000000000000ULL) {
+if (target->itemBus->mask & 0x0080000000000000ULL) {
 g_bgmStateId = 0;
 return 1;
 }
 priority = -1;
 if ((signed char)g_bgmStateId == 7) {
-if (g_itemCallAttacker == kart->entryIndex && g_itemCallTarget == target->entryIndex) {
+if (g_itemCallAttacker == kart->raceSlot && g_itemCallTarget == target->raceSlot) {
 selectedEntry = g_itemCallTarget;
 priority = 7;
 }
 } else if ((signed char)g_bgmStateId == 0x6E) {
-if (g_itemCallTargetPlayer == -1 && g_itemCallAttacker == kart->entryIndex) {
-selectedEntry = target->entryIndex;
+if (g_itemCallTargetPlayer == -1 && g_itemCallAttacker == kart->raceSlot) {
+selectedEntry = target->raceSlot;
 priority = 11;
 }
 } else if ((signed char)g_bgmStateId == 0x6F) {
-if (g_itemCallTarget == -1 && g_itemCallAttacker == kart->entryIndex) {
+if (g_itemCallTarget == -1 && g_itemCallAttacker == kart->raceSlot) {
 priority = 11;
-selectedEntry = target->entryIndex;
+selectedEntry = target->raceSlot;
 }
 }
 if (priority != -1) {
@@ -5036,8 +5011,8 @@ SpriteVoice_Push(0x1CB, priority, 1, 1);
 } else {
 SpriteVoice_Push(0x1CC, priority, 1, 1);
 }
-g_raceEntryArray[kart->entryIndex].state = 0;
-g_raceEntryArray[kart->entryIndex].driver = 0;
+g_raceEntryArray[kart->raceSlot].state = 0;
+g_raceEntryArray[kart->raceSlot].driver = 0;
 g_bgmStateId = 0;
 }
 return 1;
@@ -5144,30 +5119,30 @@ case 0x87: voice=0x3E; break;
 }
 return voice;
 }
-int RaceVoice_OnItemHitKart(RaceVoiceRival *kart, RaceVoiceRival *target, short item, unsigned char mode) {
+int RaceVoice_OnItemHitKart(KartDriver *kart, KartDriver *target, short item, unsigned char mode) {
 short voice;
 void *held;
 if (!g_voiceSystemInitDone) return 0;
 if (!kart) return 0;
 if (!target) return 0;
-held = g_raceEntryArray[target->playerIndex].item;
+held = g_raceEntryArray[target->raceSlot].item;
 if (held && KartItem_GetByte_f4(held)) { g_bgmStateId = 0; return 0; }
 voice=RemapItemVoice(item);
-g_raceEntryArray[target->playerIndex].state=3;
-g_raceEntryArray[kart->playerIndex].state=2;
-g_raceEntryArray[kart->playerIndex].driver=(RaceVoiceDriver *)target;
+g_raceEntryArray[target->raceSlot].state=3;
+g_raceEntryArray[kart->raceSlot].state=2;
+g_raceEntryArray[kart->raceSlot].driver=(KartDriver *)target;
 if (g_gameMode==2 && !SyncSlot_GetHostSend_p34()) return 1;
 if (g_goalFanfareTriggered) return 1;
-if ((int)g_bgmStateId==7 && g_itemCallAttacker==kart->playerIndex && g_itemCallTarget==target->playerIndex) {
+if ((int)g_bgmStateId==7 && g_itemCallAttacker==kart->raceSlot && g_itemCallTarget==target->raceSlot) {
 VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(7),1,1) ;
 do { if (g_voiceTickCounter % 3 == 0) VoiceQueue_Push((0x1C6),(7),1,1); else if (g_voiceTickCounter % 3 == 1) VoiceQueue_Push((0x1D7),(7),1,1); else VoiceQueue_Push((0x1D8),(7),1,1); } while (0) ;
 g_bgmStateId=0;
 }
 if ((signed char)g_bgmStateId==0x6E) {
 if (g_itemCallTarget==-1) {
-if (g_itemCallAttacker==kart->playerIndex && voice==g_itemCallItem) {
+if (g_itemCallAttacker==kart->raceSlot && voice==g_itemCallItem) {
 voice=EventItemVoice(g_voiceItemMap,voice,1);
-g_itemCallTarget=target->playerIndex;
+g_itemCallTarget=target->raceSlot;
 if (voice!=-1 && g_voicePlayCountTable[voice].playCount==0) {
 VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(11),1,1) ;
 VoiceQueue_Push((voice),(11),1,1) ;
@@ -5182,12 +5157,12 @@ g_bgmStateId=0;
 } else g_itemCallTargetPlayer=g_raceEntryArray[g_itemCallTarget].player;
 }
 }
-} else if (g_itemCallTarget==kart->playerIndex) {
+} else if (g_itemCallTarget==kart->raceSlot) {
 VoiceQueue_Push((0x1CD),(11),1,1) ;
 VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(11),1,1) ;
 do { if ((g_voiceTickCounter & 1) == 0) VoiceQueue_Push((0x1CE),(11),1,1); else VoiceQueue_Push((0x1CF),(11),1,1); } while (0) ;
 g_bgmStateId=0;
-} else if (g_itemCallTarget==target->playerIndex) {
+} else if (g_itemCallTarget==target->raceSlot) {
 if ((g_voiceTickCounter&1)==0) VoiceQueue_Push((0x1EA),(11),1,1) ;
 else { VoiceQueue_Push((0x1CD),(11),1,1) ; VoiceQueue_Push((0x1EB),(11),1,1) ; }
 g_bgmStateId=0;
@@ -5195,8 +5170,8 @@ g_bgmStateId=0;
 return 1;
 } else if ((signed char)g_bgmStateId==0x6F) {
 if (g_itemCallTarget==-1) {
-if (g_itemCallAttacker==kart->playerIndex && voice==g_itemCallItem) {
-g_itemCallTarget=target->playerIndex;
+if (g_itemCallAttacker==kart->raceSlot && voice==g_itemCallItem) {
+g_itemCallTarget=target->raceSlot;
 if (g_voiceTickCounter%3==0) VoiceQueue_Push((0x1C8),(11),1,1) ;
 else if (g_voiceTickCounter%3==1) { VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(11),1,1) ; VoiceQueue_Push((0x1C6),(11),1,1) ; }
 else { VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(11),1,1) ; VoiceQueue_Push((0x1C7),(11),1,1) ; }
@@ -5206,19 +5181,19 @@ VoiceQueue_Push((0x1E5),(11),1,1) ;
 g_bgmStateId=0;
 } else g_itemCallTargetPlayer=g_raceEntryArray[g_itemCallTarget].player;
 }
-} else if (g_itemCallTarget==kart->playerIndex) {
+} else if (g_itemCallTarget==kart->raceSlot) {
 VoiceQueue_Push((0x1CD),(11),1,1) ;
 VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(11),1,1) ;
 do { if ((g_voiceTickCounter & 1) == 0) VoiceQueue_Push((0x1CE),(11),1,1); else VoiceQueue_Push((0x1CF),(11),1,1); } while (0) ;
 g_bgmStateId=0;
-} else if (g_itemCallTarget==target->playerIndex) {
+} else if (g_itemCallTarget==target->raceSlot) {
 if ((g_voiceTickCounter&1)==0) VoiceQueue_Push((0x1EA),(11),1,1) ;
 else { VoiceQueue_Push((0x1CD),(11),1,1) ; VoiceQueue_Push((0x1EB),(11),1,1) ; }
 g_bgmStateId=0;
 }
 return 1;
 } else if ((signed char)g_bgmStateId==14) {
-if (g_itemCallTarget==target->playerIndex) {
+if (g_itemCallTarget==target->raceSlot) {
 if ((g_voiceTickCounter&1)==0) VoiceQueue_Push((0x1EA),(14),1,1) ;
 else { VoiceQueue_Push((0x1CD),(14),1,1) ; VoiceQueue_Push((0x1EB),(14),1,1) ; }
 g_bgmStateId=0;
@@ -5226,17 +5201,17 @@ g_bgmStateId=0;
 return 1;
 }
 if (!RaceVoice_CanQueue(9)) return 1;
-if (g_raceEntryArray[target->playerIndex].participant) {
-int targetId = g_raceEntryArray[target->playerIndex].id;
+if (g_raceEntryArray[target->raceSlot].participant) {
+int targetId = g_raceEntryArray[target->raceSlot].id;
 if (targetId>=0 && targetId!=0) {
 if (voice==0x30 || voice==0x31) {
-VoiceQueue_Push(RaceVoice_Character(0,g_raceEntryArray[target->playerIndex].character,targetId) ,9,0,1);
+VoiceQueue_Push(RaceVoice_Character(0,g_raceEntryArray[target->raceSlot].character,targetId) ,9,0,1);
 VoiceQueue_Push(EventItemVoice(g_voiceItemMap,voice,0),9,0,0);
 VoiceQueue_Push(0x1D4,9,0,0);
 VoiceQueue_Push(0x1DE,9,0,0);
 return 1;
 } else if (voice==0x2E || voice==0x2F) {
-VoiceQueue_Push(RaceVoice_Character(0,g_raceEntryArray[target->playerIndex].character,targetId) ,9,0,1);
+VoiceQueue_Push(RaceVoice_Character(0,g_raceEntryArray[target->raceSlot].character,targetId) ,9,0,1);
 VoiceQueue_Push(EventItemVoice(g_voiceItemMap,voice,0),9,0,0);
 VoiceQueue_Push(0x1D4,9,0,0);
 VoiceQueue_Push(0x1DF,9,0,0);
@@ -5245,18 +5220,18 @@ return 1;
 }
 if (!RaceVoice_CanQueue(13)) return 1;
 }
-if (g_raceEntryArray[target->playerIndex].participant) {
+if (g_raceEntryArray[target->raceSlot].participant) {
 VoiceItemMap *maps = g_voiceItemMap;
 int item_p34x = voice;
 if (EventItemVoiceIdx(maps,item_p34x,1)!=-1) {
-VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[target->playerIndex].character,g_raceEntryArray[target->playerIndex].id)),(13),1,1) ;
+VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[target->raceSlot].character,g_raceEntryArray[target->raceSlot].id)),(13),1,1) ;
 VoiceQueue_Push((EventItemVoiceWalk(&maps,item_p34x,1)),(13),1,1) ;
 return 1;
 }
 }
 if (!mode) {
-g_itemCallAttacker=kart->playerIndex;
-g_itemCallTarget=target->playerIndex;
+g_itemCallAttacker=kart->raceSlot;
+g_itemCallTarget=target->raceSlot;
 if (g_raceEntryArray[g_itemCallAttacker].participant || g_raceEntryArray[g_itemCallTarget].participant) {
 VoiceItemMap *maps = g_voiceItemMap;
 int item_p34x = voice;
@@ -5273,8 +5248,8 @@ return 1;
 }
 }
 if (mode) {
-g_itemCallAttacker=kart->playerIndex;
-g_itemCallTarget=target->playerIndex;
+g_itemCallAttacker=kart->raceSlot;
+g_itemCallTarget=target->raceSlot;
 if (g_raceEntryArray[g_itemCallAttacker].participant || g_raceEntryArray[g_itemCallTarget].participant) {
 VoiceItemMap *maps = g_voiceItemMap;
 int item_p34x = voice;
@@ -5297,11 +5272,11 @@ return 1;
 
 
 extern void *SyncSlot_GetHostSend_p35(void);
-int Voice_TryEnqueueAnnouncerByPhase(VoicePhaseKart *kart) {
+int Voice_TryEnqueueAnnouncerByPhase(KartDriver *kart) {
 int entryIndex;
 if (!g_voiceSystemInitDone) return 0;
 if (kart == 0) return 0;
-entryIndex = kart->entryIndex;
+entryIndex = kart->raceSlot;
 g_raceEntryArray[entryIndex].state = 1;
 if (g_gameMode == 2 && SyncSlot_GetHostSend_p35() == 0) return 1;
 if (g_goalFanfareTriggered) return 1;
@@ -6110,7 +6085,7 @@ entry = entries;
 for (i = 0; i < 8; entry++, i++) {
 if (entry->id != -1) {
 entry->f32 = scalar - entry->kart->lap;
-entry->player = entry->kart->airState;
+entry->player = entry->kart->rank;
 if (entry->f32 < -1) entry->f32 = -1;
 if (TickPlayerRank(entry) < minRank && entry->participant) {
 minRank = TickPlayerRank(entry);

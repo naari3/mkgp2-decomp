@@ -13,8 +13,6 @@
 #include "game/types/HSD_JObj.h"
 
 extern "C" {
-extern char lbl_806D9428[7];
-extern char lbl_806D9430[5];
 void __assert(char *, int, char *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 }
@@ -24,7 +22,7 @@ static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
     unsigned char clean;
 
     if (jobj == 0) {
-        __assert(lbl_806D9428, 0x25D, lbl_806D9430);
+        __assert("jobj.h", 0x25D, "jobj");
     }
     flags = jobj->flags;
     clean = 0;
@@ -38,10 +36,10 @@ static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj) {
 
 static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
-        __assert(lbl_806D9428, 0x2B8, lbl_806D9430);
+        __assert("jobj.h", 0x2B8, "jobj");
     }
     if (jobj->flags & 0x20000) {
-        __assert(lbl_806D9428, 0x2B9, (char *)"!(jobj->flags & JOBJ_USE_QUATERNION)");
+        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & 0x02000000) && jobj != 0) {

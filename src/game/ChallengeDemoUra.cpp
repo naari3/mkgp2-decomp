@@ -16,8 +16,6 @@ void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
 void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
 void ItemEffectBus_TickTornadoCooldown(void *bus);
 void ItemEffectBus_SnapshotAndFullReset(void *bus);
-extern char lbl_806D7028[7];
-extern char lbl_806D7030[5];
 }
 
 extern "C" {
@@ -35,11 +33,11 @@ const char *ChallengeDemoUra_data_806CF52C = lbl_803561AC;
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806D7028, 0x47C, lbl_806D7030);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D7028, 0x25D, lbl_806D7030);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;
@@ -115,7 +113,6 @@ clCGameDemoRB::~clCGameDemoRB() {
     clRom_PurgeAll();
 }
 
-
 int clCGameDemoRB::Update() {
     if (first) {
         first = 0;
@@ -176,7 +173,6 @@ int clCGameDemoRB::Update() {
     VfxSlotMgr_Update(eye, target);
     return InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400) ? 0xF : -2;
 }
-
 
 void clCGameDemoRB::Draw() {
     if (scene->Ready() == 1) {

@@ -9,12 +9,8 @@
 
 extern "C" {
 
-
-
 extern const char *ChallengeDemoShell_data_806CF498;
 extern const char *ChallengeDemoShell_data_806CF49C;
-extern char lbl_806D6EDC[7];
-extern char lbl_806D6EE4[5];
 int sprintf(char *s, const char *format, ...);
 void KartMovement_EquipItem(DemoDriver *driver, int item);
 unsigned char RenderObj_UseItem(DemoDriver *driver, unsigned char a, unsigned char b);
@@ -27,11 +23,11 @@ static const float ChallengeDemoShell_rodata_803559CC[10] = {102.0f,120.0f,129.0
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806D6EDC, 0x47C, lbl_806D6EE4);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D6EDC, 0x25D, lbl_806D6EE4);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;
@@ -100,7 +96,6 @@ clCGameDemoDK::~clCGameDemoDK() {
     SetResourceLoadingFlag(0);
     clRom_PurgeAll();
 }
-
 
 int clCGameDemoDK::Update() {
     if (first) {
@@ -184,7 +179,6 @@ int clCGameDemoDK::Update() {
     }
     return -2;
 }
-
 
 void clCGameDemoDK::Draw() {
     if (scene->Ready() == 1) {

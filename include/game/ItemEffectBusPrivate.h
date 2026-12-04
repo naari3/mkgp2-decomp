@@ -6,26 +6,26 @@ typedef struct ItemEffectBus {
     void *driver;
     unsigned char bonkPending;
     unsigned char pad05[3];
-    unsigned int eventFlags;
+    struct KartDriver *nextTarget; /* 0x08: the kart a held item (2E..31) moves on to; clEnemyThink::Collide stores the kart that pushed it */
     unsigned int pad0C;
     ItemEffectMask mask;
     ItemEffectMask snapshot;
     unsigned char positionPending;
     unsigned char pad21[3];
     float timer24;
-    float timer28;
+    float timer28;         /* also: a yaw step (horn effect, attract demo, hit posture) */
     int actionMode;
     float position[3];
     float bonkPosition[3];
     float timer48;
-    int field4C;
+    int field4C;           /* also: the type of the held item (GabyouItemHeld) */
     int tornadoCooldown;
 #ifdef __cplusplus
     /* Copied by value where the face effects test the hit bits (*kart->itemBus). */
     ItemEffectBus(const ItemEffectBus &o) {
         driver = o.driver;
         bonkPending = o.bonkPending;
-        eventFlags = o.eventFlags;
+        nextTarget = o.nextTarget;
         mask = o.mask;
         snapshot = o.snapshot;
         positionPending = o.positionPending;

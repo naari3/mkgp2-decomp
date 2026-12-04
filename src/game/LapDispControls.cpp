@@ -1,7 +1,6 @@
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 extern "C" {
-extern const float lbl_806DBDD0, lbl_806DBDD4, lbl_806DBDC8, lbl_806DBDCC;
 extern int g_longRoundFlag, g_countdownPhase;
 void PreloadResource(int);
 void ResCtrl_Clear(ResCtrl *);
@@ -34,14 +33,14 @@ struct clLapDisp : clCDispInterface {
 };
 clLapDisp::clLapDisp(int mode_, int layer_)
     : layer(layer_), state(-1), position(mode_),
-      fade(new clFloatCounter(lbl_806DBDD0)), scale(new clFloatCounter(lbl_806DBDD0)),
+      fade(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)),
       currentLap(0), currentLapFloor(1) {
     PreloadResource(0xB3B);
     PreloadResource(0xB3C);
     if (g_longRoundFlag == 1) totalLaps = 6;
     else totalLaps = 9;
-    fade.p->Set(lbl_806DBDD4, lbl_806DBDD0, 7);
-    scale.p->Set(lbl_806DBDC8, lbl_806DBDCC, 4);
+    fade.p->Set((-220.0f), 0.0f, 7);
+    scale.p->Set(1.0f, 1.2f, 4);
     ResCtrl res;
     ResCtrl_Clear(&res);
     res.resId = 0xB3B;
@@ -83,11 +82,11 @@ void clLapDisp::Update() {
         if(fade.p->Done()) state=1;
         break;
     case 1:
-        if(g_countdownPhase<=2) { state=2; Tween_Set(scale.p,4,lbl_806DBDC8,lbl_806DBDCC); }
+        if(g_countdownPhase<=2) { state=2; Tween_Set(scale.p,4,1.0f,1.2f); }
         break;
     case 2:
         scale.p->Step();
-        if(scale.p->Done()) { state=3; Tween_Set(scale.p,4,lbl_806DBDCC,lbl_806DBDC8); }
+        if(scale.p->Done()) { state=3; Tween_Set(scale.p,4,1.2f,1.0f); }
         break;
     case 3:
         scale.p->Step();
@@ -108,7 +107,7 @@ void clLapDisp::Update() {
         id--;
         if(id<=0) {
             id=0; state=5;
-            Tween_Set(fade.p,7,lbl_806DBDD0,lbl_806DBDD4);
+            Tween_Set(fade.p,7,0.0f,(-220.0f));
         }
     }
     if(state!=4) {

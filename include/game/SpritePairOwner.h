@@ -14,6 +14,5 @@ void SpriteHandle_Destroy(int);
 void SpriteAnim_SetFlag(Sprite *, int);
 void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
-extern const float lbl_806DB9D8, lbl_806DB9DC, lbl_806DB9E0, lbl_806DB9E4;
 }
 #endif

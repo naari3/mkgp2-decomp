@@ -15,8 +15,6 @@ struct ViewEmitter {
     int delay, randomIndex, variationIndex;
 };
 extern "C" {
-extern const float lbl_806D9440, lbl_806D9444, lbl_806D9448, lbl_806D944C;
-extern const float lbl_806D9460;
 void Object_SetField8_AndDirty(clNormal3D *, float);
 void Object_SetAnimBinding(clNormal3D *, Mtx, int);
 void Object_DriveAnimMatrix(clNormal3D *);

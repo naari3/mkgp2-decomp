@@ -396,7 +396,7 @@ clCGameDN::clCGameDN() {
     }
     {
         KartDriver *r = CarObject_GetRenderObj(car);
-        r->forceDraw = 1;
+        r->localPlayer = 1;
     }
     KartMovement_EquipItem(CarObject_GetRenderObj(car), 0x17);
     itemSlot = new ItemSlot(0);

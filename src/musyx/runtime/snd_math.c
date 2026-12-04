@@ -1,17 +1,14 @@
 #include "musyx/musyx.h"
 
-extern const float lbl_806DCAF0;
-extern const double lbl_806DCAF8;
-extern const double lbl_806DCB00;
 extern const float lbl_806DCB08;
 
 static inline float sqrtf(float x) {
     volatile float y;
-    if (x > lbl_806DCAF0) {
+    if (x > 0.0f) {
         double guess = __frsqrte((double)x);
-        guess = lbl_806DCAF8 * guess * (lbl_806DCB00 - guess * guess * x);
-        guess = lbl_806DCAF8 * guess * (lbl_806DCB00 - guess * guess * x);
-        guess = lbl_806DCAF8 * guess * (lbl_806DCB00 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
         y = (float)(x * guess);
         return y;
     }

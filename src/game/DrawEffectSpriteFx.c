@@ -382,13 +382,8 @@ typedef struct CarrotOwner {
     unsigned char pad0[0x304];
     CarrotPad *pad;
 } CarrotOwner;
-typedef struct CarrotKart {
-    unsigned char pad0[0x1F4];
-    int character;
-    int lineSet;
-} CarrotKart;
 typedef struct Carrots {
-    CarrotKart *kart;      /* 0x00 */
+    KartDriver *kart;      /* 0x00 */
     CarrotOwner *owner;    /* 0x04 */
     int voice;             /* 0x08 */
     int line;              /* 0x0C */
@@ -1337,7 +1332,7 @@ void KartPair3ArmUpdate(ItemObject *self)
         self->sprite.flags = 1;
         self->draw = (void *)CarrotItemEffect_AddDraw;
         self->drawArg = self;
-        NameSprites_Select(&c->voice, (KartDriver *)c->kart);
+        NameSprites_Select(&c->voice, c->kart);
         c->timer = 600;
         c->skipDelay = 3;
         c->holdDelay = 3;

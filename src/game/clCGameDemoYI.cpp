@@ -20,10 +20,7 @@ struct LineBuffer {
 #include "game/types/CollisionFile.h"
 #include "game/types/clCGameDemoYI.h"
 
-
 extern "C" {
-extern char lbl_806DAD54[7];
-extern char lbl_806DAD5C[5];
 int sprintf(char *s, const char *format, ...);
 LineBuffer *CObj_GetLineBufferPtr(clCamera *scene);
 void *CObj_GetViewMatrix_Cached(clCamera *scene);
@@ -40,32 +37,32 @@ void CoinSystem_Init(DemoCoinSet *coins, int arg);
 
 static inline float HSD_JObjGetTranslationX(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806DAD54, 0x3F1, lbl_806DAD5C);
+        __assert("jobj.h", 0x3F1, "jobj");
     }
     return jobj->translate.x;
 }
 
 static inline float HSD_JObjGetTranslationY(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806DAD54, 0x3FD, lbl_806DAD5C);
+        __assert("jobj.h", 0x3FD, "jobj");
     }
     return jobj->translate.y;
 }
 
 static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806DAD54, 0x409, lbl_806DAD5C);
+        __assert("jobj.h", 0x409, "jobj");
     }
     return jobj->translate.z;
 }
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806DAD54, 0x47C, lbl_806DAD5C);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806DAD54, 0x25D, lbl_806DAD5C);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;
@@ -77,7 +74,6 @@ static inline void SetupJointMatrix(HSD_JObj *jobj) {
         }
     }
 }
-
 
 clCGameDemoYI::clCGameDemoYI() {
     first = 1;

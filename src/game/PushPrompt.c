@@ -27,14 +27,6 @@ extern "C" {
 extern char __vt__17clCSPartsInerface[];
 extern char __vt__18clCSPartsMsgWindow[];
 extern const TextBuf PushPrompt_rodata_803607A8 = { {0} };
-extern const float lbl_806D7998, lbl_806D799C, lbl_806D79A0, lbl_806D79A4;
-extern const float lbl_806D79A8, lbl_806D79AC, lbl_806D79B0, lbl_806D79B4;
-extern const float lbl_806D79B8, lbl_806D79BC, lbl_806D79C0, lbl_806D79C4;
-extern const float lbl_806D79C8, lbl_806D79CC, lbl_806D79D0, lbl_806D79D4;
-extern const float lbl_806D79D8, lbl_806D79DC, lbl_806D79E0, lbl_806D79E4;
-extern const float lbl_806D79E8, lbl_806D79EC, lbl_806D79F0, lbl_806D79F4;
-extern const float lbl_806D79F8, lbl_806D79FC, lbl_806D7A00, lbl_806D7A04;
-extern const float lbl_806D7A08, lbl_806D7A0C, lbl_806D7A10;
 extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void Draw2D_TextF1ScaledRGBA(void *obj, const char *text, float x, float y, float sx, float sy, float r, float g, float b, float a, ...);
@@ -52,8 +44,6 @@ extern InputPlayer *InputMgr_GetPlayer(void *, int);
 
 struct clCSPartsMsgWindow;
 
-
-
 #include "game/types/clCSPartsMsgWindow.h"
 
 #define LERP(a, b, t) ((a) + ((b) - (a)) * (t))
@@ -62,12 +52,12 @@ clCSPartsMsgWindow::clCSPartsMsgWindow() {
     state = 0;
     t = 0.0f;
     prompts = new MnPromptPair(0);
-    px = lbl_806D7A0C;
-    py = lbl_806D7A10;
+    px = 320.0f;
+    py = 262.0f;
     sx = 0.0f;
     sy = 0.0f;
-    px2 = lbl_806D7A0C;
-    py2 = lbl_806D7A10;
+    px2 = 320.0f;
+    py2 = 262.0f;
     sx2 = 0.0f;
     sy2 = 0.0f;
     fade = 0.0f;

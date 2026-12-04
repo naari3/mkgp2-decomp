@@ -6,17 +6,17 @@ extern "C" const float lbl_803DC318[2][2] = {
     {64.399994f, 408.2f}
 };
 
-clFaceRank::clFaceRank(ChoiceRender *render_, int layer_)
+clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f),
-      variant(render_->variant), texture(0xc24), alias(-1), scale(1.0f) {
+      variant(render_->slot), texture(0xc24), alias(-1), scale(1.0f) {
     unsigned char special = 0;
     if (g_gameMode == 2) special = 1;
-    if (FaceEffect_GetRes(&alias, &resource, &texture, render_->variant, render_->character, special) == 1) {
+    if (FaceEffect_GetRes(&alias, &resource, &texture, render_->slot, render_->chara, special) == 1) {
         if (!special) texture = 0xc24;
         value = FaceEffect_IsEmblemId__Fi(resource);
     } else {
-        resource = FaceEffect_GetNameRes(6, render_->character, 0);
-        texture = FaceEffect_GetEmblemRes(render_->variant);
+        resource = FaceEffect_GetNameRes(6, render_->chara, 0);
+        texture = FaceEffect_GetEmblemRes(render_->slot);
         if (!special) texture = 0xc24;
     }
     PreloadResource(resource);
@@ -84,7 +84,7 @@ extern "C" void ChoiceChild_Draw(clFaceRank *self) {
     SpriteHandle_SetActiveFlag(self->sprites[1], 1);
     SpriteHandle_RecomputeCull(self->sprites[1]);
     active = 0;
-    if (g_gameMode != 1 && self->render->unavailable == 0) {
+    if (g_gameMode != 1 && self->render->rank == 0) {
         SpriteHandle_SetPos(self->sprites[3], self->x, self->y - 57.7f);
         SpriteHandle_SetScale(self->sprites[3], self->scale, self->scale);
         active = 1;
@@ -109,7 +109,7 @@ clFRnkDisp::clFRnkDisp(int layer_)
     if (car) {
         render = CarObject_GetRenderObj(car);
         child = new clFaceRank(render, layer_);
-        other = new ChoiceOther(render, layer_);
+        other = new clFaceEffect(render, layer_);
     }
 }
 
@@ -175,7 +175,7 @@ void clFRnkDisp::Update() {
     float x, y;
     y = lbl_803DC318[this->choice][1];
     x = lbl_803DC318[this->choice][0] - value;
-    KartChoiceOwner_UpdateChoice((KartChoiceOwner *)this);
+    KartChoiceOwner_UpdateChoice(this);
     if (this->state != 0) {
         value = this->fade.p->Value();
         y = this->y;
@@ -189,11 +189,11 @@ void clFRnkDisp::Update() {
         ChoiceChild_Draw(this->child);
     }
     if (this->other) {
-        ChoiceOther *other = this->other;
+        clFaceEffect *other = this->other;
         other->x = x;
         other->y = y;
         this->other->scale = 1.4f;
-        Update__12clFaceEffectFUc(this->other, 1);
+        this->other->Update(1);
     }
     this->scale.p->Step();
     if (this->scale.p->Done()) {
@@ -207,7 +207,7 @@ void clFRnkDisp::Update() {
 
 void clFRnkDisp::Draw() {
     if (this->phase < 5) {
-        if (this->other) Dummy__12clFaceEffectFv(this->other, 1);
+        if (this->other) this->other->Dummy(1);
     }
 }
 
