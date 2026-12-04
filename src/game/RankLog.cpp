@@ -29,11 +29,8 @@ extern "C" {
  */
 
 #include "game/types/RoundResult.h"
+#include "game/types/KartDriver.h"
 
-typedef struct KartResult {
-    unsigned char pad0[0x1F8];
-    int kind;
-} KartResult;
 
 extern int g_gameMode;
 extern int GetDisplayBufferIndex(void);
@@ -951,14 +948,14 @@ void RankLog_OnHit(void *self, int slot)
     }
 }
 
-void RankLog_OnMatchEnd(void *self, int slot, const KartResult *a, const KartResult *b)
+void RankLog_OnMatchEnd(void *self, int slot, const KartDriver *a, const KartDriver *b)
 {
     if (IsLocalSlot(slot) == 1) {
         int ka;
         int kb;
         g_matchCount++;
-        ka = a->kind;
-        kb = b->kind;
+        ka = a->chara;
+        kb = b->chara;
         if (ka != 3 && ka != 9 && (kb == 3 || kb == 9)) {
             g_undefeatedStreak++;
         }

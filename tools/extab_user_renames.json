@@ -648,7 +648,7 @@
     "__ct__12EffectHandleFv": "EffectHandle_ctor",
     "__ct__9EffectObjFPCc": "TPLHolder_ctor",
     "__ct__10EffectSlotFv": "G2DNodeDesc_ctor",
-    "__ct__12HomingMarkerFP6Driver": "HomingMarker_ctor"
+    "__ct__12HomingMarkerFP10KartDriver": "HomingMarker_ctor"
   },
   "src/game/ShadowCaster.cpp": {
     "__nw__FUl": "Alloc",
@@ -2836,7 +2836,7 @@
     "@573": "lbl_803F0AC8"
   },
   "src/game/KartAlertPanel.cpp": {
-    "OnItem__9clRubStarFiP9AlertKart": "clRubStar_OnItem",
+    "OnItem__9clRubStarFiP10KartDriver": "clRubStar_OnItem",
     "Update__9clRubStarFv": "clRubStar_Update",
     "Refresh__9clRubStarFv": "clRubStar_Refresh",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
