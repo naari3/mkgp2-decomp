@@ -1,3 +1,4 @@
+/* ---- ClSound.c ---- */
 #include "game/types/ClStreamSlot.h"
 #include "game/types/SoundEvent.h"
 #include "game/clsound_spatial_private.h"
@@ -1267,3 +1268,22 @@ fail:
     }
 }
 
+/* ---- SoundHeap.c ---- */
+/* The sound system's heap hooks: allocate from and free to the current OS heap. */
+void SoundHeap_Free(void *ptr) {
+    OSFreeToHeap(__OSCurrHeap, ptr);
+}
+
+void *SoundHeap_Alloc(unsigned long size) {
+    return OSAllocFromHeap(__OSCurrHeap, size);
+}
+
+unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi) {
+    if (v > hi) {
+        return hi;
+    }
+    if (v < lo) {
+        return lo;
+    }
+    return v;
+}

@@ -3118,17 +3118,12 @@ game/autodata/rodata_80379100.c:
 	.rodata     start:0x80379100 end:0x8037D058
 
 game/clsound/ClSound.c:
-	extab       start:0x80012224 end:0x80012304
-	extabindex  start:0x800270B0 end:0x80027200
-	.text       start:0x80190768 end:0x80194108
+	extab       start:0x80012224 end:0x80012314
+	extabindex  start:0x800270B0 end:0x80027218
+	.text       start:0x80190768 end:0x80194184
 	.rodata     start:0x8037D058 end:0x8037D178
 	.data       start:0x80495F20 end:0x80495F48
 	.bss        start:0x80677F40 end:0x80678718
-
-game/clstream/SoundHeap.c:
-	extab       start:0x80012304 end:0x80012314
-	extabindex  start:0x80027200 end:0x80027218
-	.text       start:0x80194108 end:0x80194184
 
 game/clstream/ClStream.c:
 	extab       start:0x80012314 end:0x80012354
