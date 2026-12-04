@@ -5,10 +5,10 @@
  * vec holds its rows (MenuNodeVector.h's std::vector stand-in), cursor the
  * highlight sprite (Cursor is defined by the .cpp). */
 #include "game/types/clCSPartsInerface.h"
-#include "game/types/nsMenuUtil.h"
 #include "game/types/MenuNodeVector.h"
 #include "game/types/SpriteNodeInfo.h"
 
+namespace nsMenuUtil { struct clMenuNode; }
 struct Sprite;
 struct Cursor;
 extern "C" {

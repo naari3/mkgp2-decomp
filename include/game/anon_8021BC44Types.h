@@ -82,15 +82,7 @@ struct SpriteBox {
 
 #include "game/types/clCSPartsResultTimeNum.h"
 
-/* The time attack ranking board (game/clCSPartsTARanking.cpp); only the
- * finished flag is used here. */
-struct clCSPartsTARanking : clCSPartsInerface {
-    char pad18[0x24 - 0x18];
-    unsigned char done;
-    char pad25[0xD0 - 0x25];
-    ~clCSPartsTARanking();
-    clCSPartsTARanking();
-};
+#include "game/types/clCSPartsTARanking.h"
 
 #include "game/types/clSceneInterface.h"
 

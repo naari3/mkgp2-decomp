@@ -41,17 +41,18 @@ struct out_of_range : logic_error {
 
 }
 template <class T> struct PtrVector;
-extern "C" void PtrVec_InsertFill(PtrVector<struct nsMenuUtil::clMenuNode *> *v, nsMenuUtil::clMenuNode **pos, int n, nsMenuUtil::clMenuNode *const *val);
-template <class T> struct PtrVecStorage {
+/* insert(pos, n, value); the same declaration as types/PtrVec.h */
+extern "C" void PtrVec_InsertFill(void *v, void *pos, int n, const void *val);
+template <class T> struct VecStorage {
     int cap;
     int size;
     T *data;
-    ~PtrVecStorage() { if (data) MemoryManager_TimedFree(data); }
+    ~VecStorage() { if (data) MemoryManager_TimedFree(data); }
 };
-template <class T> struct PtrVecBase : PtrVecStorage<T> {
-    ~PtrVecBase() {}
+template <class T> struct VecBase : VecStorage<T> {
+    ~VecBase() {}
 };
-template <class T> struct PtrVector : PtrVecBase<T> {
+template <class T> struct PtrVector : VecBase<T> {
     PtrVector() { this->cap = 0; this->size = 0; this->data = 0; }
     ~PtrVector() {}
     T *begin() { return this->data; }
