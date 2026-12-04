@@ -7,7 +7,7 @@ C_REGION_END
 #pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *);
-struct clTimeupDisp { static void Preload(); };
+#include "game/types/clTimeupDisp.h"
 extern "C" {
 void DoublyLinkedList_Init(void *list);
 void *memset(void *destination, int value, unsigned long size);
