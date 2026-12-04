@@ -1476,6 +1476,30 @@ place where the source is probably shaped for the wrong compiler:
   CollisionFile_Load.cpp are gone too: same object under GC/2.6.
 The resource / util / sound lib blocks and HSD were not scanned.
 
+Follow-up (2026-12-04, lane 1): JointTracks, clCTaskManager, clCGameKP and
+STLContainer gave the same object under GC/2.6 and lost their override. The
+other 13 were tried under GC/2.6 (diff lines in the unit): clCamera 12,
+mapobject 16, AllCupsCleared3rd 17, JumpDistanceMode_CopyKartMovement 18,
+DListUtil 27, MathLib 28, Cull_SphereInFrustum 48, clItemBoxManager 72, clWater
+145, GameMode_TitleSelect 154, CarBodyDamage 222, NamCamFlow 306, clTimeupDisp
+333. The ones read closely look like real compiler differences, not source
+shaped for the wrong compiler, so they keep their version:
+- clCamera CObj_LinePath_Step, mapobject clModelGroup ctor, clItemBoxManager
+  DoublyLinkedList_EraseRange: the target reloads through the pointer after
+  each store or call (`matrix[3]`, `entry->defs`, `*last`); GC/2.6 keeps the
+  value in a register. Loop rewrites (`for (; defs[i].type != -1;)`) do not
+  change it.
+- DListUtil Curve_QuadBezier: GC/2.6 hoists all loads to the top; target is in
+  statement order. Reordering the temporaries changes nothing.
+- MathLib Matrix4_Multiply: GC/2.6 unrolls the inner loop by 2 with a 30-reg
+  prologue; target unrolls by 4 (GC/2.0).
+- JumpDistanceMode_CopyKartMovement: the plain `dst->f = src->f;` form is
+  close under GC/2.6 but the r0/r5 phase flips at 0x40 and two pairs swap
+  (466 lines); the 1.3.2 version with the a/b temporaries stays.
+- PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
+The large diffs in the others are whole dtors/templates moving (inline and
+emission order), not tried further.
+
 Fifth batch (2026-12-04, after the GC/2.6 default): Rand.c (+
 RandSeedDebug_SetEnable, ReplayRandCursor), InputMgr.c (InputMgr_GetPlayer +
 InputObj_TickAndDispatch.cpp + InputMgr.c), FileLoader_LoadBin.c (+
