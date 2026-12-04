@@ -1888,7 +1888,14 @@ piece of the port's C++ ABI bridge) and from typed members.
   headers read first; HomingTarget_Update + HomingMarker was merged later
   by another lane, e45c49653. The 20 kart movement pieces are one
   kartmove/KartMovement.cpp since b361cf365: GC/2.6 for all, auto_inline
-  off.) KartChoiceRequest +
+  off; ItemHit.c is part of Item.c since 267ef5910.) KartItem +
+  KartDriver_InitFull + KartDriver_Dtor + DisplayStruct_Init: all four build
+  byte-identical under GC/1.3.2 with -Cpp_exceptions on, but InitFull's
+  merged parts carry their own HSD_JObj, Normal3D, KartMovement, Accessory,
+  DriverTail, EffectState and TireFX definitions and other prototypes for
+  RenderObj_UseItem, ISESlot_StopEffect, SetAnimState and the Object_* /
+  HSD_JObj* helpers than KartItem.c (about 30 conflicts); those types need
+  one header first. KartChoiceRequest +
   ChildDraw + ChildDtor: -inline deferred emits functions in reverse source
   order, so the merged file runs from clFaceRank's ctor down to
   clFRnkDisp::Request and the text and data match, but the extab output
