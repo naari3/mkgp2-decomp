@@ -993,9 +993,9 @@ pieces of `data_803FE078.c` and `sdata_806CEF88.c`. One GC/2.6 unit with
 - `fn_8007C5DC` is `SpecialFaceVec::SpecialFaceVec()`. As an inline member it
   comes out right after `SpecialFace_Init`, its first user; the target has it
   after `FUN_8007c56c`, so it is an ordinary out-of-line definition there.
-  The same holds for `~FaceRaySegment` (`dtor_8007C470`), which comes after
+  The same holds for `~FaceRaySegment` (`__dt__14FaceRaySegmentFv`, was `dtor_8007C470`), which comes after
   `SpecialFace_RaycastSegment`, not after its user `SpecialFaceMesh_Raycast`,
-  and for `~FacePtrVec` (`dtor_8007C5E0`, was a hand-written C copy).
+  and for `~FacePtrVec` (`__dt__10FacePtrVecFv`, was `dtor_8007C5E0`, a hand-written C copy).
 - The weak `FacePtrMid`, `FacePtrStorage` and `WarpString` destructors the
   compiler also emits are referenced only by their own exception index
   entries, and mwld drops them; `tools/extab_order.json` lists them last.
