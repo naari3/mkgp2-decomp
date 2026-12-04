@@ -402,7 +402,7 @@ game/NamCam.c:
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
 game/autodata/sdata2_806D26C8.c:
-	.sdata2     start:0x806D26C8 end:0x806D28A8
+	.sdata2     start:0x806D26C8 end:0x806D2890
 
 game/ISESlot.c:
 	extab       start:0x80006888 end:0x800068D0
@@ -466,6 +466,7 @@ game/KartEffectFadeTransit.c:
 	extab       start:0x8000754C end:0x80007564
 	extabindex  start:0x800206E4 end:0x80020708
 	.text       start:0x80056150 end:0x80056388
+	.sdata2     start:0x806D2890 end:0x806D28A8
 
 game/KartItemRender.c:
 	extab       start:0x80007564 end:0x800075FC

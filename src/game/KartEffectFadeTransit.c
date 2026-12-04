@@ -9,13 +9,26 @@ typedef struct KartEffectFadeTransitOwner {
     int field28;
 } KartEffectFadeTransitOwner;
 
-extern float lbl_806D2890;
-extern float lbl_806D2894;
-extern float lbl_806D2898;
-extern float lbl_806D289C;
 extern void KartBody_SetWarpTransitFlag(void *kartBody, int enabled);
 extern void ShadowBillboard_BeginFadeCleanup(void *shadowBillboard);
 extern void ShadowBillboard_SetField0xA4(void *shadowBillboard, float value);
+
+/* Back to the idle state. */
+static inline void Clear(KartEffectFadeTransit *self)
+{
+    self->value = 0.0f;
+    self->target = 0.0f;
+    self->timer = 0;
+}
+
+/* ASSUMED: a function the linker dropped. The unit's literal pool starts
+ * with 0.0f although KartEffectFadeTransit_Tick, the first function in the
+ * text, meets 1/60, 8/60 and -3 before it; so something that uses 0.0f was
+ * generated in front of Tick. Its name and exact body are not known. */
+void KartEffectFadeTransit_Reset(KartEffectFadeTransit *self)
+{
+    Clear(self);
+}
 
 void KartEffectFadeTransit_Tick(KartEffectFadeTransit *self)
 {
@@ -23,26 +36,21 @@ void KartEffectFadeTransit_Tick(KartEffectFadeTransit *self)
     float limit;
 
     if ((self->timer != 0) && (self->target < self->value)) {
-        limit = lbl_806D2898;
-        self->target += lbl_806D2894;
+        limit = 8.0f / 60.0f;
+        self->target += 1.0f / 60.0f;
         if (self->target <= limit) {
             ShadowBillboard_SetField0xA4(
                 self->shadowBillboard,
-                lbl_806D289C * ((limit - self->target) / limit));
+                -3.0f * ((limit - self->target) / limit));
         }
         if (self->target >= self->value) {
-            float zero;
-
-            ShadowBillboard_SetField0xA4(self->shadowBillboard, lbl_806D2890);
-            zero = lbl_806D2890;
-            self->value = zero;
-            self->target = zero;
-            self->timer = 0;
+            ShadowBillboard_SetField0xA4(self->shadowBillboard, 0.0f);
+            Clear(self);
 
             owner = self->owner;
             if (owner->field28 > 0) {
-                if (owner->fieldC < zero) {
-                    owner->fieldC = zero;
+                if (owner->fieldC < 0.0f) {
+                    owner->fieldC = 0.0f;
                 }
                 owner->field8 = 0;
             }
@@ -135,16 +143,11 @@ KartEffectFadeTransit *KartEffectFadeTransit_Init(
     KartEffectFadeTransit *self, void *owner, void *effect, void *camera,
     unsigned char active)
 {
-    float zero;
-
     self->active = active;
-    zero = lbl_806D2890;
     self->owner = owner;
     self->kartBody = effect;
     self->shadowBillboard = camera;
-    self->value = zero;
-    self->target = zero;
-    self->timer = 0;
+    Clear(self);
     return self;
 }
 
