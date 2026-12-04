@@ -31,7 +31,7 @@ extern int g_localPcbRole;
 
 #include "game/ItemEffectBusPrivate.h"
 
-#include "game/types/KartRender.h"
+#include "game/types/KartDriver.h"
 
 #include "game/types/PcbLinkSlot.h"
 
@@ -55,7 +55,7 @@ static const float kOffsetX[4] = {7.0f, 0.0f, 14.0f, 0.0f};
 class clEName3D {
 public:
     virtual ~clEName3D();
-    KartRender *kart;
+    KartDriver *kart;
     Vec3c pos;
     float scale;
     int prio;
@@ -63,7 +63,7 @@ public:
     TextManager *tex;
     void *list;
 
-    clEName3D(KartRender *k, int p);
+    clEName3D(KartDriver *k, int p);
     void Draw();
     void SetPos(const float *pos);
 };
@@ -88,20 +88,20 @@ struct ENo3DPos {
 class clENo3D {
 public:
     virtual ~clENo3D();
-    KartRender *kart;
+    KartDriver *kart;
     ENo3DPos pos;
     float scale;
     int prio;
     unsigned char enabled;
     int resId;
 
-    clENo3D(KartRender *k, int p);
+    clENo3D(KartDriver *k, int p);
     void Draw();
     void SetPos(const float *pos);
     void Reset();
 };
 
-clENo3D::clENo3D(KartRender *k, int p) {
+clENo3D::clENo3D(KartDriver *k, int p) {
     kart = k;
     pos.x = 0.0f;
     pos.y = 0.0f;
@@ -136,7 +136,7 @@ void clENo3D::SetPos(const float *p) {
 void clENo3D::Draw() {
     if (enabled) {
         unsigned char hidden;
-        if ((kart->status->mask & 0x8000000000ULL) == 0) {
+        if ((kart->itemBus->mask & 0x8000000000ULL) == 0) {
             hidden = 0;
         } else {
             hidden = 1;
@@ -162,7 +162,7 @@ void clENo3D::Draw() {
 void clENo3D::Reset() {}
 
 /* clEName3D (0x802300CC..0x80230400). */
-clEName3D::clEName3D(KartRender *k, int p) {
+clEName3D::clEName3D(KartDriver *k, int p) {
     kart = k;
     pos.x = 0.0f;
     pos.y = 0.0f;
@@ -219,7 +219,7 @@ void clEName3D::SetPos(const float *v) {
 void clEName3D::Draw() {
     unsigned char hidden;
     float s = 1.5300002f * scale;
-    if ((kart->status->mask & 0x8000000000ULL) == 0) {
+    if ((kart->itemBus->mask & 0x8000000000ULL) == 0) {
         hidden = 0;
     } else {
         hidden = 1;

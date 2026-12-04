@@ -16,7 +16,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/clNormal3D.h"
 
-struct KartRender;
+struct KartDriver;
 
 #include "game/types/GXChannel.h"
 
@@ -26,7 +26,7 @@ struct KartRender;
 #include "game/types/clDNStartCamera.h"
 
 extern "C" {
-extern KartRender *g_playerRenderObj;
+extern KartDriver *g_playerRenderObj;
 extern const char lbl_806DB4E0[7];
 extern const char lbl_806DB4E8[5];
 extern const float lbl_806DB4F0;
@@ -50,7 +50,7 @@ void clNormal3D_Exec(clNormal3D *m);
 void Object_DriveAnimMatrix(clNormal3D *m);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void PSMTXScale(Mtx m, float x, float y, float z);
-const float *KartDriver_GetKartRootMtx(KartRender *k);
+const float *KartDriver_GetKartRootMtx(KartDriver *k);
 double atan2(double y, double x);
 int sprintf(char *buf, const char *fmt, ...);
 int rand(void);

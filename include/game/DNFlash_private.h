@@ -24,7 +24,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/clNormal3D.h"
 
-struct KartRender;
+struct KartDriver;
 
 #include "game/types/GXChannel.h"
 
@@ -40,7 +40,7 @@ struct TriggerBox {
 #include "game/types/clDNFlash.h"
 
 extern "C" {
-extern KartRender *g_playerRenderObj;
+extern KartDriver *g_playerRenderObj;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern const char lbl_806DB4A4[7];
@@ -62,8 +62,8 @@ void Object_DtorWithGXSync(clNormal3D *m, int flag);
 void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
-const float *KartDriver_GetKartRootMtx(KartRender *k);
-float *KartMovement_GetVelocityPtr(KartRender *k);
+const float *KartDriver_GetKartRootMtx(KartDriver *k);
+float *KartMovement_GetVelocityPtr(KartDriver *k);
 void DebugPrintf(const char *fmt, ...);
 int rand(void);
 }

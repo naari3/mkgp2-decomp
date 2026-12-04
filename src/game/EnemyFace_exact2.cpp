@@ -3,8 +3,8 @@
 #include "game/types/clEnemyFace.h"
 #include "game/types/clCamera.h"
 extern "C" const float lbl_806DB5B4;
-static inline unsigned char FaceHidden(KartRender *k) {
-    return (k->flags->bits & 0x8000000000ULL) == 0 ? 0 : 1;
+static inline unsigned char FaceHidden(KartDriver *k) {
+    return (k->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
 
 static inline void FaceScale(clEFaceModel *model, float scale) {
@@ -90,7 +90,7 @@ void clEnemyFace::Sort() {
     FaceDepthRange(scene);
     Vec3f eye;
     CObj_GetEyePosition(scene, (Vec3c *)&eye);
-    KartRender *player = g_playerRenderObj;
+    KartDriver *player = g_playerRenderObj;
     for (int i = 0; i < 4; i++) {
         if (karts[i]) {
             m = KartDriver_GetKartRootMtx(karts[i]);
@@ -103,7 +103,7 @@ void clEnemyFace::Sort() {
             if (screen[i].z > 1.0f) {
                 iconScale[i] = 0.0f;
                 faceScale[i] = 0.0f;
-            } else if (karts[i]->active == 0) {
+            } else if (karts[i]->visible == 0) {
                 iconScale[i] = 0.0f;
                 faceScale[i] = 0.0f;
                 dist[i] = 0.0f;
@@ -224,7 +224,7 @@ void clEnemyFace::Enable(int on) {
     }
 }
 
-void EnemyFace_Request(KartRender *kart, int arg) {
+void EnemyFace_Request(KartDriver *kart, int arg) {
     if (kart == 0) {
         return;
     }
