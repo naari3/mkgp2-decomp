@@ -439,6 +439,12 @@ Left separate, with why:
   wrappers exist only to construct through an inline constructor; they and the
   RRCarVirtual/BiribiriCarVirtual/RCCarVirtual delete views go together.
   carobject_private.h's 0x258+ "CarObject" is a larger object (clCarObject?).
+  Lane 2 (12-04): the data-only copies are gone (CarObjectView,
+  RaceScene_RenderPass, TaModeInitPrivate.h, CoinEvent's view use
+  types/CarObject.h). The class is clCarObject (__vt__11clCarObject,
+  __RTTI__11clCarObject; defined in auto_ONKARTHIT_block.c on
+  clItemBoxResponder and clHitReaction), so the end state is one clCarObject
+  header that auto_ONKARTHIT and the scene units share.
 - PlayerCar: the same per-TU wrapper, different constructor arguments.
 - Sci2Card (Sci2Card.cpp / Sci2Card_Tick.cpp): one TU by address and flags
   (Tick has no rodata and reads Sci2Card.cpp's string pool through a pool
