@@ -144,6 +144,7 @@ struct KartDriver {
 #ifdef __cplusplus
     /* KartDriver_New_Full; start is the start matrix. */
     KartDriver(int disp, int chara, void *start, int a, int b, int c);
+    ~KartDriver(); /* KartDriver_Dtor */
 #endif
 };
 

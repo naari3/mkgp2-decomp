@@ -119,7 +119,7 @@ unsigned int clEnemyItemDegu::HasItem() { return state==1 ? 1 : 0; }
 
 unsigned int clEnemyItemDegu::GetItemType() { return pendingItem; }
 
-clEnemyItemDegu::clEnemyItemDegu(AIDriver *o,AITornado *a,int b,int c) : clEnemyItemInterface((unsigned int)o,(int)a,b,c) {}
+clEnemyItemDegu::clEnemyItemDegu(KartDriver *o,TornadoEffect *a,int b,int c) : clEnemyItemInterface((unsigned int)o,(int)a,b,c) {}
 
 clEnemyItemDegu::~clEnemyItemDegu() {}
 
