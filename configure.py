@@ -669,7 +669,6 @@ config.libs = [
             Object(Matching, "game/CardSession_GetEjectError.c"),
             Object(Matching, "game/ShadowTree_Counts.c"),
             Object(Matching, "game/HudManager_SetScale.c"),
-            Object(Matching, "game/clCSOrgKartModel_SetViewOffset.c"),
             Object(Matching, "game/HudManager_SetBestLapTime.c"),
             Object(Matching, "game/CreditHud_SetActiveSlot.c"),
             Object(Matching, "game/PathFollower_GetPath.c"),
