@@ -4893,7 +4893,7 @@
     "@510": "@etb_8001BC10",
     "@511": "@eti_8002A770"
   },
-  "src/game/ItemDisplay_m1.cpp": {
+  "src/game/ItemDisplay.cpp": {
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"

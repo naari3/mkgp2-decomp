@@ -4845,30 +4845,10 @@ game/autodata/sdata_806D0308.c:
 game/autodata/data_804EC828.c:
 	.data       start:0x804EC828 end:0x804EC834
 
-game/ItemDisplay_Stop.c:
-	extab       start:0x80019460 end:0x80019468
-	extabindex  start:0x80029B4C end:0x80029B58
-	.text       start:0x8020AA98 end:0x8020AAD4
-
 game/ItemDisplay.cpp:
-	extab       start:0x80019468 end:0x80019470
-	extabindex  start:0x80029B58 end:0x80029B64
-	.text       start:0x8020AAD4 end:0x8020AB44
-
-game/ItemDisplay_m1.cpp:
-	extab       start:0x80019470 end:0x800194A8
-	extabindex  start:0x80029B64 end:0x80029B88
-	.text       start:0x8020AB44 end:0x8020AE50
-
-game/ItemDisplay_Destroy.c:
-	extab       start:0x800194A8 end:0x800194B0
-	extabindex  start:0x80029B88 end:0x80029B94
-	.text       start:0x8020AE50 end:0x8020AEA8
-
-game/ItemDisplay_GetOrCreate.c:
-	extab       start:0x800194B0 end:0x800194B8
-	extabindex  start:0x80029B94 end:0x80029BA0
-	.text       start:0x8020AEA8 end:0x8020AF08
+	extab       start:0x80019460 end:0x800194B8
+	extabindex  start:0x80029B4C end:0x80029BA0
+	.text       start:0x8020AA98 end:0x8020AF08
 
 game/ItemShowcase.cpp:
 	extab       start:0x800194B8 end:0x80019538
