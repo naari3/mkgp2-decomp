@@ -4101,15 +4101,9 @@ game/PathFollower_EnsureAuxAlloc.c:
 	.text       start:0x801DC664 end:0x801DC69C
 
 game/AIItemSlot.c:
-	.text       start:0x801DC69C end:0x801DC740
-
-game/AIItemSlot_SetPosition.c:
 	extab       start:0x80015930 end:0x80015938
 	extabindex  start:0x800283B8 end:0x800283C4
-	.text       start:0x801DC740 end:0x801DC774
-
-game/AIItemSlot_ResetAll.c:
-	.text       start:0x801DC774 end:0x801DC888
+	.text       start:0x801DC69C end:0x801DC888
 
 game/AI_GetHitCooldown.c:
 	extab       start:0x80015938 end:0x80015940
