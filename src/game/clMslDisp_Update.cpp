@@ -1,7 +1,11 @@
 #include "game/HudSprite2454Private.h"
-extern "C" void RenderOverlay_Draw(HudSprite2457 *self) {
+#include "game/types/clMslDisp.h"
+
+void clMslDisp::Update() {
+    /* Reading the fields through a copy of this keeps the target's register use. */
+    clMslDisp *self = this;
     ResCtrl c;
-    if (self->visible) {
+    if (self->flag) {
         c.resId=0x1CB6;
         float x=self->x;
         float y=self->y;

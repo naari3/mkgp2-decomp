@@ -1904,7 +1904,7 @@ extern void KartTireFX_ApplyAndRender(void *fx);
 extern void Object_BindMatrixSource(void *obj, void *source, int mode);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void Update__10clFAllDispFv(void *obj);
-extern void fn_80245700(void *obj);
+extern void Draw__9clMslDispFv(void *obj);
 static inline unsigned char KartDriver_IsHidden(KartDriverView *self)
 {
 return (self->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
@@ -1975,7 +1975,7 @@ if (self->fAllDisp != 0) {
 Update__10clFAllDispFv(self->fAllDisp);
 }
 if (self->mslDisp != 0) {
-fn_80245700(self->mslDisp);
+Draw__9clMslDispFv(self->mslDisp);
 }
 }
 return 1;
@@ -2159,7 +2159,7 @@ void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
 void Vec3_Normalize(Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
-void RenderOverlay_Draw(void *);
+void Update__9clMslDispFv(void *);
 void Update__9clRubDispFv(void *);
 void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
@@ -2488,7 +2488,7 @@ RenderOverlay *overlay = obj->overlay;
 overlay->x = (float)((int)(lbl_806D2634 * dot) + 310);
 overlay->y = (float)((int)(lbl_806D2638 * (float)__fabs(dot)) + 180);
 }
-RenderOverlay_Draw(obj->overlay);
+Update__9clMslDispFv(obj->overlay);
 }
 if (obj->rubDispId != -1) Update__9clRubDispFv(obj->rubDisp);
 if (obj->rubStar) clRubStar_Update(obj->rubStar);
