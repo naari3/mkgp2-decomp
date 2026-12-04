@@ -1740,6 +1740,8 @@ C_REGION_BEGIN
 
 C_REGION_END
 /* ---- clCarObject and its parts ---- */
+#include "game/types/KartDriver.h"
+#include "game/types/TornadoEffect.h"
 class clCarObject;
 class clHitReaction;
 struct Vec3c {
@@ -1765,7 +1767,7 @@ struct Owned8005292C {
 };
 struct Owned80052A58 {
     char opaque[0x1c];
-    Owned80052A58(struct Owned80052CC4 *, struct Owned80052B50 *, struct Owned80052AD4 *, unsigned char);
+    Owned80052A58(struct Owned80052CC4 *, TornadoEffect *, struct Owned80052AD4 *, unsigned char);
     ~Owned80052A58();
 };
 struct Owned80052AD4 {
@@ -1773,22 +1775,10 @@ struct Owned80052AD4 {
     Owned80052AD4(int, int, int, struct Owned80052CC4 *, unsigned char, int, int, float);
     ~Owned80052AD4();
 };
-struct Owned80052B50 {
-    char opaque[0x154];
-    Owned80052B50 (int, struct Owned80052C48 *, float, float, int, int, float);
-    ~Owned80052B50();
-};
 struct Owned80052BCC {
     char opaque[0x30];
     Owned80052BCC(int);
     ~Owned80052BCC();
-};
-struct Owned80052C48 {
-    char opaque[0x308];
-    clHitReaction *warp;
-    char tail[0x384 - 0x30c];
-    Owned80052C48(int, int, float *, int, int, int);
-    ~Owned80052C48();
 };
 struct Owned80052CC4 {
     char opaque[0x324];
@@ -1837,9 +1827,9 @@ struct Holder80052AD4 {
     ~Holder80052AD4() throw();
 };
 struct Holder80052B50 {
-    Owned80052B50 *p; /* 0x0 */
-    Holder80052B50(Owned80052B50 *q) : p(q) {}
-    Owned80052B50 *get() const { return p; }
+    TornadoEffect *p; /* 0x0 */
+    Holder80052B50(TornadoEffect *q) : p(q) {}
+    TornadoEffect *get() const { return p; }
     ~Holder80052B50() throw();
 };
 struct Holder80052BCC {
@@ -1849,9 +1839,9 @@ struct Holder80052BCC {
     ~Holder80052BCC() throw();
 };
 struct Holder80052C48 {
-    Owned80052C48 *p; /* 0x0 */
-    Holder80052C48(Owned80052C48 *q) : p(q) {}
-    Owned80052C48 *get() const { return p; }
+    KartDriver *p; /* 0x0 */
+    Holder80052C48(KartDriver *q) : p(q) {}
+    KartDriver *get() const { return p; }
     ~Holder80052C48() throw();
 };
 struct Holder80052CC4 {
@@ -3976,17 +3966,17 @@ struct KartItemOwn_Owned80052CC4 {
     Owned80052CC4 *p;
     ~KartItemOwn_Owned80052CC4() throw() { delete p; }
 };
-struct KartItemOwn_Owned80052C48 {
-    Owned80052C48 *p;
-    ~KartItemOwn_Owned80052C48() throw() { delete p; }
+struct KartItemOwn_Driver {
+    KartDriver *p;
+    ~KartItemOwn_Driver() throw() { delete p; }
 };
 struct KartItemOwn_Owned80052BCC {
     Owned80052BCC *p;
     ~KartItemOwn_Owned80052BCC() throw() { delete p; }
 };
-struct KartItemOwn_Owned80052B50 {
-    Owned80052B50 *p;
-    ~KartItemOwn_Owned80052B50() throw() { delete p; }
+struct KartItemOwn_Tornado {
+    TornadoEffect *p;
+    ~KartItemOwn_Tornado() throw() { delete p; }
 };
 struct KartItemOwn_Owned80052AD4 {
     Owned80052AD4 *p;
@@ -4032,9 +4022,9 @@ struct KartItemObj {
     unsigned char f21;                          /* 0x21 */
     KartItemOwn_Owned80052D40 audio;           /* 0x24 */
     KartItemOwn_Owned80052CC4 car;             /* 0x28 */
-    KartItemOwn_Owned80052C48 driver;          /* 0x2c */
+    KartItemOwn_Driver driver;          /* 0x2c */
     KartItemOwn_Owned80052BCC input;           /* 0x30 */
-    KartItemOwn_Owned80052B50 visual;          /* 0x34 */
+    KartItemOwn_Tornado visual;          /* 0x34 */
     KartItemOwn_Owned80052AD4 camera;          /* 0x38 */
     KartItemOwn_Owned80052A58 fade;            /* 0x3c */
     KartItemOwn_KartItemSubOwned sub;             /* 0x40 */
@@ -4091,9 +4081,9 @@ extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 si
         self->sub.~KartItemOwn_KartItemSubOwned();
         self->fade.~KartItemOwn_Owned80052A58();
         self->camera.~KartItemOwn_Owned80052AD4();
-        self->visual.~KartItemOwn_Owned80052B50();
+        self->visual.~KartItemOwn_Tornado();
         self->input.~KartItemOwn_Owned80052BCC();
-        self->driver.~KartItemOwn_Owned80052C48();
+        self->driver.~KartItemOwn_Driver();
         self->car.~KartItemOwn_Owned80052CC4();
         self->audio.~KartItemOwn_Owned80052D40();
         ((void (*)(void *, int))__dt__13clHitReactionFv)(&self->warpVptr, 0);
@@ -4120,10 +4110,10 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
             ((int (*)(int))GetKartStartSlot)(slot10), matrix)),
       movement(new ((const char *)lbl_806D27DC, 0x181) Owned80052CC4(slot10,
             ((void *(*)(int, int, int, int))GetKartParamBlock)(character14, arg18, arg1c, pathId), audio.get(), x, y, z)),
-      driver(new ((const char *)lbl_806D27DC, 0x182) Owned80052C48(slot10, character14, matrix,
+      driver(new ((const char *)lbl_806D27DC, 0x182) KartDriver(slot10, character14, matrix,
             ((int (*)(int))GetKartStartSlot)(slot10), 0, a1c)),
       input(new ((const char *)lbl_806D27DC, 0x183) Owned80052BCC(0x3c)),
-      tornado(new ((const char *)lbl_806D27DC, 0x184) Owned80052B50 (1, driver.get(), x, 0.0f, character14, isPlayer20, y)),
+      tornado(new ((const char *)lbl_806D27DC, 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character14, isPlayer20, y)),
       camera(new ((const char *)lbl_806D27DC, 0x185) Owned80052AD4(character14, a1c,
             ((int (*)(int))GetKartStartSlot)(slot10), movement.get(), isPlayer, camArg, 0, z)),
       fade(new ((const char *)lbl_806D27DC, 0x186) Owned80052A58(movement.p, tornado.p, camera.getV(), isPlayer)),
@@ -4155,7 +4145,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
             StrPcb_SetCmdByte2f(StrPcb_GetInstance(), 0);
         }
     }
-    driver.p->warp = this;
+    driver.p->itemBehavior = (ItemBehavior *)(clHitReaction *)this; /* the hit interface */
     if ((gCarList == 0 ? (clCollPlayer *)0 : gCarList) == 0) {
         new clCollPlayer();
     }
