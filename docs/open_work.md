@@ -383,6 +383,12 @@ Lane 1 fakematch review below 0x80180000 (2026-12-04; lane 3 has 0x80180000 and 
 - ItemTrio_Init (clCSSceneAccolade): a `clCSModel **part = h->parts` cursor
   starts at h+4 (target: cursor at h, accesses at +4); a `m = h->parts[i] =
   new ...` local is 44 lines off, plain `h->parts[i]` 42. Kept.
+- CardSave_Tick_CaptureAndStart: the plain `g_backupData.player =
+  g_playerData;` copy is 234 lines off. Kept.
+- EffectItemChainIndicator_Tick, Chain_UpdateChildren with its own loop index
+  (and `right = &ends[1]` kept in it): only r29/r30/r31 rotate (index, cursor,
+  right), 20 lines; `&ends[1]` passed straight is 280; the loop written out in
+  the caller with its `i` is 139. Kept.
 
 Kart / item / AI fakematches, lane 3 review (2026-12-03). The 21 marks in
 kartmove/, clEnemyRunInterface, clEnemyThink, AI_CalcLapSpeedBonus, PowItem,
