@@ -548,7 +548,6 @@ config.libs = [
             Object(Matching, "game/KartChoiceFinish.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", "-sym on"]),
             Object(Matching, "game/TaskBuckets.cpp", extab_padding=b""),
             Object(Matching, "game/JointTracks.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-rostr", "-inline deferred", "-RTTI on"]),
-            Object(Matching, "game/Sprite_CreateOnce.cpp", extab_padding=b""),
             # 1 TU = 1 dtk reversed-extab group bundle (6 functions).
             # Phase 1b: held as Matching with all 6 fns as asm_fn + manually
             # emitted extab/extabindex (via __declspec(section ".extab_user")
@@ -745,7 +744,7 @@ config.libs = [
             Object(Matching, "game/FinalLapCoinJump_SetEnable.c"),
             Object(Matching, "game/ShadowBillboard.c", extab_padding=b"", extra_cflags=["-sym on"]),
             Object(Matching, "game/JyugemuFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
-            Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
+            Object(Matching, "game/JyugemuReverseFlag.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/CreditMgr.c", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/CardTaskPrintJob_IsSuccess.c"),
             Object(Matching, "game/CardPrinterChecker_StartCleaning.c"),
@@ -762,7 +761,6 @@ config.libs = [
             Object(Matching, "game/Sci2Card_SendCmds.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/OperationClockState.c"),
             Object(Matching, "game/PlayStats.c"),
-            Object(Matching, "game/clCGameDemoWC_Stubs.c"),
             Object(Matching, "game/clCGameDemoWC/Dtor.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr"]),
             Object(Matching, "game/Debug.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/BootDispatcher.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
@@ -811,7 +809,6 @@ config.libs = [
             Object(Matching, "game/PCMtxBuf_Dtor.c"),
             Object(Matching, "game/KartItem.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemTables.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/IsCardValid.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/GetTextureByIdAndLang.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AssocTree.c"),
             Object(Matching, "game/ItemSelect.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -907,9 +904,7 @@ config.libs = [
             Object(Matching, "game/clCGameDN.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/clRaceCountNum.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/clCoinDisp.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-RTTI on", "-inline deferred", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/TextRow_SetAlpha.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clCpop.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"], extab_padding=b"\x00\x00"),
-            Object(Matching, "game/CoinReward_fader.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clCrsDisp.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/FlashFx.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/clCSOrgKartModel.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto", "-RTTI on"]),
@@ -1101,11 +1096,9 @@ config.libs = [
             Object(Matching, "game/clMslDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/clNameDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/clRecDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
-            Object(Matching, "game/RaceDigitList.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/RaceDigitList.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/HudResultFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/HudAlternate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
-            Object(Matching, "game/RaceFloatListInsert.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/RaceDigitPositions.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/RaceHudTransition.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/HudFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/RaceHudDraw.cpp", extab_padding=b"\xC6\x02\xC6\x02", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
@@ -1113,7 +1106,6 @@ config.libs = [
             Object(Matching, "game/clEzMenu.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-sym on"]),
             MslObject(Matching, "game/NamCamFlow.cpp", mw_version="GC/1.3.2", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/clEzTop.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
-            Object(Matching, "game/CardSlotFlag.cpp"),
             Object(Matching, "game/LapDispControls.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/RankDispControls_tail.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/TexMgr_ApplyAlign.c"),
@@ -1160,14 +1152,12 @@ config.libs = [
             Object(Matching, "game/clKPTrap.cpp", extab_padding=b"", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,auto"]),
             Object(Matching, "game/LensFlare.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/LavaSplash.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
-            Object(Matching, "game/HomingMarker.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-pool off"], extab_padding=b"\x00\x00"),
-            Object(Matching, "game/FloatClampWrap.cpp"),
+            Object(Matching, "game/HomingMarker.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-pool off"]),
             Object(Matching, "game/ZoneVisibility.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/mapobject/DistanceSwitch.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/mapobject/mapobject.cpp", mw_version="GC/1.3.2", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/mapeffect/mapeffect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-sym on"]),
             Object(Matching, "game/mapobject/clMiyazaki.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-use_lmw_stmw on", "-i include/libc", "-rostr"]),
-            Object(Matching, "game/miyazakiconsole/DbgMenu.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/miyazakishare/DListUtil.c", mw_version="GC/1.3.2", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/objview/clMRAirShip.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/objview/clMRLightHouse.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
@@ -1175,8 +1165,7 @@ config.libs = [
             Object(Matching, "game/nokonoko/BBox_HideAll.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/bbox/clPacnflower.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/bitread/TaPassword.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/misc3d/RainScreen.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/objview/RainScreen_Ctor.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/misc3d/RainScreen.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/objview/clRBBubble.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/objview/clRBShootingStar.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/zprobe/ZProbe.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -1205,7 +1194,7 @@ config.libs = [
             Object(Matching, "game/voice/RaceVoice.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/kartmove/DebugOverlay_KartPhysics.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),
             Object(Matching, "game/bbox/BBox.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline noauto"]),
-            Object(Matching, "game/miyazakiconsole/DbgConsole.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/miyazakiconsole/DbgMenu.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             # g4-end
         ],
     },
@@ -1739,7 +1728,7 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     text = build_ninja.read_text(encoding="utf-8")
     # The first configure after adding a split has no source edge yet. Ninja
     # runs SPLIT and regenerates this file before compiling the new object.
-    if "CoinReward_fader.o:" not in text:
+    if "jvsio.o:" not in text:
         return
     start = text.index("rule mwcc_sjis\n")
     end = text.index("\nrule ", start + 1)
@@ -1748,15 +1737,6 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
     hook = " && $python tools/postprocess_sdata2.py $out $out"
     assert hook in rule
     rule = rule.replace(hook, " && $python tools/postprocess_extab_user.py $out" + hook, 1)
-    # EH-free TUs that only need the symbol renames (no `dtk extab clean`).
-    for tu in ("CoinReward_fader",):
-        target = f"build build\\GNLJ82\\src\\game\\{tu.replace('/', chr(92))}.o: mwcc_sjis_extab"
-        if sys.platform != "win32":
-            target = f"build build/GNLJ82/src/game/{tu}.o: mwcc_sjis_extab"
-        if _no_source_edge_yet(text, tu):
-            continue
-        assert target in text, target
-        text = text.replace(target, target.replace("mwcc_sjis_extab", "mwcc_sjis_ctor_bridge"), 1)
     # Plain (no extab_padding) TUs that only need the symbol renames, e.g. to
     # give an anonymous initializer literal the global name another TU uses.
     for tu in ("triforce/jvsio",):

@@ -7,9 +7,6 @@
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-extern const char lbl_806D308C[7], lbl_806D3094[5], lbl_80311DFC[];
-extern const char lbl_80311E24[];
-extern const float lbl_806D3078, lbl_806D307C, lbl_806D3080, lbl_806D3084, lbl_806D3088, lbl_806D309C, lbl_806D30A0, lbl_806D30A4;
 extern unsigned char g_jyugemuReverseFlagEnabled[8];
 void __assert(const char *, int, const char *);
 HSD_JObj *Archive_GetRootJObj(void *);
@@ -30,12 +27,6 @@ void Object_DtorWithGXSync(void *model, int del);
 void clNormal3D_SetScale(clNormal3D *n, float a, int mode, float b, float c, float d);
 }
 
-/* The aggregate's word overlay preserves its copy across the root lookup. */
-union ReverseVec3 {
-    struct { float x, y, z; } f;
-    unsigned int words[3];
-};
-extern "C" const ReverseVec3 Jyugemu_ReverseFlag_Ctor_rodata_80311DF0;
 
 #include "game/types/JyugemuReverseFlag.h"
 
@@ -44,7 +35,7 @@ static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)
 static inline unsigned char MatrixDirty(HSD_JObj *j) {
     unsigned int flags;
     unsigned char clean;
-    if (!j) __assert(lbl_806D308C, 0x25d, lbl_806D3094);
+    if (!j) __assert("jobj.h", 0x25d, "jobj");
     flags = j->flags;
     clean = 0;
     if (!(flags & 0x800000) && (flags & 0x40)) clean = 1;
@@ -54,33 +45,33 @@ static inline void Dirty(HSD_JObj *j) {
     if (j && !MatrixDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
 static inline void SetX(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D308C, 0x3b8, lbl_806D3094);
+    if (!j) __assert("jobj.h", 0x3b8, "jobj");
     Transform(j)->translation[0] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void SetY(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D308C, 0x3c6, lbl_806D3094);
+    if (!j) __assert("jobj.h", 0x3c6, "jobj");
     Transform(j)->translation[1] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void SetZ(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D308C, 0x3d4, lbl_806D3094);
+    if (!j) __assert("jobj.h", 0x3d4, "jobj");
     Transform(j)->translation[2] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 static inline void RotateY(HSD_JObj *j, float v) {
-    if (!j) __assert(lbl_806D308C, 0x2b8, lbl_806D3094);
-    if (j->flags & 0x20000) __assert(lbl_806D308C, 0x2b9, lbl_80311DFC);
+    if (!j) __assert("jobj.h", 0x2b8, "jobj");
+    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     Transform(j)->rotation[1] = v;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 
 
-static inline void SetScale(HSD_JObj *j, ReverseVec3 *scale) {
-    if (!j) __assert(lbl_806D308C, 0x316, lbl_806D3094);
-    Transform(j)->scale[0] = scale->f.x;
-    Transform(j)->scale[1] = scale->f.y;
-    Transform(j)->scale[2] = scale->f.z;
+static inline void SetScale(HSD_JObj *j, Vec3 *scale) {
+    if (!j) __assert("jobj.h", 0x316, "jobj");
+    Transform(j)->scale[0] = scale->x;
+    Transform(j)->scale[1] = scale->y;
+    Transform(j)->scale[2] = scale->z;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }
 
@@ -92,17 +83,16 @@ void JyugemuReverseFlag::SetEnable(unsigned char enable) {
 }
 
 JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
-    ReverseVec3 scale;
     g_jyugemuReverseFlagEnabled[0] = 1;
     this->model = 0;
-    this->phase = lbl_806D3078;
+    this->phase = 1.0f;
     this->timer = 180;
     WeatherSystem_SetReverseWarning(0);
     this->state = 0;
-    this->model = new clNormal3D(lbl_80311E24, 0);
+    this->model = new clNormal3D("jyugemu_reverse.dat", 0);
     if (this->model == 0) return;
-    clNormal3D_SetScale(this->model, lbl_806D307C, 0, lbl_806D3078, lbl_806D307C, lbl_806D30A4);
-    scale = Jyugemu_ReverseFlag_Ctor_rodata_80311DF0;
+    clNormal3D_SetScale(this->model, 0.0f, 0, 1.0f, 0.0f, 100.0f);
+    Vec3 scale = { 0.75f, 0.75f, 0.75f };
     SetScale(Archive_GetRootJObj(this->model), &scale);
     this->driver = driver_;
 }
@@ -121,31 +111,33 @@ int JyugemuReverseFlag::Tick() {
     if (!this->driver) return 0;
     if (!g_jyugemuReverseFlagEnabled[0]) return 0;
     if (this->state == 1) {
-        if (this->phase > lbl_806D307C) {
-            float phase = this->phase - lbl_806D3080;
+        if (this->phase > 0.0f) {
+            float step = 0.018f;
+            float phase = this->phase - step;
             this->phase = phase;
-            if (phase < lbl_806D307C) this->phase = lbl_806D307C;
+            if (phase < 0.0f) this->phase = 0.0f;
         }
     } else {
-        if (this->phase < lbl_806D3078) {
-            float phase = this->phase + lbl_806D3084;
+        if (this->phase < 1.0f) {
+            float step = 0.012f;
+            float phase = this->phase + step;
             this->phase = phase;
-            if (phase > lbl_806D3078) this->phase = lbl_806D3078;
+            if (phase > 1.0f) this->phase = 1.0f;
         }
     }
-    bob = lbl_806D3088 * (float)sin(this->phase);
+    bob = 40.0f * (float)sin(this->phase);
     matrix = KartDriver_GetKartRootMtx(this->driver);
     SetX(Archive_GetRootJObj(this->model), matrix[0][3]);
-    SetY(Archive_GetRootJObj(this->model), FlagHeight(lbl_806D309C + matrix[1][3], bob));
+    SetY(Archive_GetRootJObj(this->model), FlagHeight(28.0f + matrix[1][3], bob));
     SetZ(Archive_GetRootJObj(this->model), matrix[2][3]);
     camera = GetCourseScene3D();
     if (camera) {
         CObj_GetEyePosition(camera, &eye);
         CObj_GetInterest(camera, &target);
         Vec3_Subtract(&target, &eye, &direction);
-        direction.y = lbl_806D307C;
+        direction.y = 0.0f;
         Vec3_Normalize(&direction, &direction);
-        RotateY(Archive_GetRootJObj(this->model), lbl_806D30A0 + (float)atan2(direction.x, direction.z));
+        RotateY(Archive_GetRootJObj(this->model), 3.1415927f + (float)atan2(direction.x, direction.z));
     }
     clNormal3D_Exec(this->model);
     Object_DriveAnimMatrix(this->model);
@@ -157,7 +149,7 @@ int JyugemuReverseFlag::Render() {
     if (model == 0) {
         return 0;
     }
-    if (this->phase >= lbl_806D3078) {
+    if (this->phase >= 1.0f) {
         return 0;
     }
     if (g_jyugemuReverseFlagEnabled[0] == 0) {

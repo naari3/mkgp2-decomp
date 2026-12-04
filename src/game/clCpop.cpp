@@ -1,3 +1,11 @@
+/*
+ * The card prompts of the challenge result (clCpopSuccess, clCpopFail,
+ * clCpopFail1) and the text sprite row they draw (TextRow), 0x802170F0..
+ * 0x80218B5C. Built with -inline deferred and -sym on: the functions are
+ * generated in the reverse of this order, and those defined in the .inc
+ * files get .text sections of their own after the main file's functions.
+ */
+#define GAME_FLOWFADERI_CTOR_OUT_OF_LINE
 #include "game/CoinMilestone.h"
 #include "game/FadeLogo.h"
 #include "game/types/TextManager.h"
@@ -132,6 +140,7 @@ struct clCpopFail1 : clCTaskInterface {
     void Draw();
 };
 
+#include "src/game/clCpop_counterctor.inc"
 #include "src/game/clCpop_failfinish.inc"
 
 
@@ -452,5 +461,22 @@ extern "C" void TextRow_Layout(TextRow *row) {
         SetPos(*it, x, row->y);
         x += Advance(*it, gap);
         TexMgr_ApplyAlign(*it);
+    }
+}
+
+static inline unsigned int PackColorB(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+    return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
+}
+
+extern "C" void TextRow_SetAlpha(TextRow *row, unsigned char alpha) {
+    TextManager *sprite;
+    row->alpha = alpha;
+    for (TextManager **it = row->sprites.begin(); it != row->sprites.end(); it++) {
+        unsigned char a;
+        unsigned int color;
+        sprite = *it;
+        a = row->alpha;
+        color = sprite->color;
+        sprite->color = PackColorB(color >> 24, color >> 16, color >> 8, a);
     }
 }
