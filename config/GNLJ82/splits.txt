@@ -4149,55 +4149,16 @@ game/fn_801DB95C.c:
 	extabindex  start:0x800282F8 end:0x80028304
 	.text       start:0x801DB95C end:0x801DB994
 
-game/PathFollower_RequestPath.c:
-	.text       start:0x801DB994 end:0x801DB99C
-
-game/PathFollower_FindNearestWaypoint.c:
-	extab       start:0x8001570C end:0x80015714
-	extabindex  start:0x80028304 end:0x80028310
-	.text       start:0x801DB99C end:0x801DB9C4
-
-game/PathFollower_GetWaypointAhead.c:
-	extab       start:0x80015714 end:0x8001571C
-	extabindex  start:0x80028310 end:0x8002831C
-	.text       start:0x801DB9C4 end:0x801DBA2C
-
-game/PathFollower_GetCursor.c:
-	.text       start:0x801DBA2C end:0x801DBA34
-
-game/PathFollower_GetWaypointIndex.c:
-	extab       start:0x8001571C end:0x80015724
-	extabindex  start:0x8002831C end:0x80028328
-	.text       start:0x801DBA34 end:0x801DBA58
-
-game/PathFollower_GetPath.c:
-	.text       start:0x801DBA58 end:0x801DBA60
-
-game/PathFollower_SetWaypointIndex.c:
-	extab       start:0x80015724 end:0x8001572C
-	extabindex  start:0x80028328 end:0x80028334
-	.text       start:0x801DBA60 end:0x801DBA84
-
-game/PathFollower_AdvanceWaypoint.c:
-	extab       start:0x8001572C end:0x80015734
-	extabindex  start:0x80028334 end:0x80028340
-	.text       start:0x801DBA84 end:0x801DBAA8
-
 game/PathFollower.cpp:
-	extab       start:0x80015734 end:0x80015900
-	extabindex  start:0x80028340 end:0x80028370
-	.text       start:0x801DBAA8 end:0x801DC4DC
+	extab       start:0x8001570C end:0x80015908
+	extabindex  start:0x80028304 end:0x8002837C
+	.text       start:0x801DB994 end:0x801DC510
+	.ctors      start:0x802E891C end:0x802E8920
+	.sbss       start:0x806D1898 end:0x806D18A0
 	.sdata2     start:0x806DA290 end:0x806DA298
 
 game/autodata/sdata2_806DA298.c:
 	.sdata2     start:0x806DA298 end:0x806DA550
-
-game/PathFollowerCooldown.cpp:
-	extab       start:0x80015900 end:0x80015908
-	extabindex  start:0x80028370 end:0x8002837C
-	.text       start:0x801DC4DC end:0x801DC510
-	.ctors      start:0x802E891C end:0x802E8920
-	.sbss       start:0x806D1898 end:0x806D18A0
 
 game/PathFollower_Render.c:
 	.text       start:0x801DC510 end:0x801DC514

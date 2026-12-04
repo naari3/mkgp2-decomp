@@ -1311,7 +1311,8 @@ Not done, with what is known:
   `__sinit`: BattleContinueSceneTimer.cpp and clCSSceneNextRaceBTTimer.cpp
   are folded into their files (define the dynamic const in the file, give
   the unit the `.ctors` and `.sbss` ranges, rename `__sinit_<old>_cpp` in
-  symbols.txt). Left: PathFollowerCooldown.cpp (lane 3) and the clMnCard
+  symbols.txt). PathFollowerCooldown.cpp is folded into PathFollower.cpp
+  (12-04). Left: the clMnCard
   ones (lane 2; CardCreditFlow needs `-sym on`, see docs/open_work.md).
 
 ### Batch joins (2026-12-04)

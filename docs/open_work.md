@@ -2285,7 +2285,7 @@ piece of the port's C++ ABI bridge) and from typed members.
     constant are dynamic consts with the compiler's own `__sinit`:
     clMnCardRenewFadeLength, BattleContinueSceneTimer, ContinueSceneTimer
     (both folded into their files 12-04), clCSSceneNextRaceBTTimer (folded 12-04),
-    clCSSceneNextRaceBTTimer, PathFollowerCooldown (after
+    clCSSceneNextRaceBTTimer, PathFollowerCooldown (folded into PathFollower.cpp 12-04; after
     clMnCardFadeLength). Evidence for a header constant: the six
     initializers copy only lbl_806DA848 or lbl_806DA85C, each sits right
     after one unit's text (clMnCardT02, CardCreditFlow, ContinueScene_tail,

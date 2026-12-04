@@ -10296,14 +10296,14 @@
     "__dt__13Owned801DC29CFv": "PathCursor_Free",
     "__ct__12PathFollowerFP10KartDriveri": "PathFollower_Init",
     "__dt__19FollowerCursorOwnerFv": "__dt__19FollowerCursorOwnerFv",
-    "@237": "@etb_80015734",
-    "@238": "@eti_80028340",
-    "@257": "@etb_80015844",
-    "@258": "@eti_8002834C",
-    "@281": "@etb_8001586C",
-    "@282": "@eti_80028358",
-    "@289": "@etb_800158D8",
-    "@290": "@eti_80028364"
+    "@280": "@etb_80015734",
+    "@281": "@eti_80028340",
+    "@300": "@etb_80015844",
+    "@301": "@eti_8002834C",
+    "@324": "@etb_8001586C",
+    "@325": "@eti_80028358",
+    "@332": "@etb_800158D8",
+    "@333": "@eti_80028364"
   },
   "src/game/ItemShowcase.cpp": {
     "...rodata.0": "global:lbl_803C2E50",
