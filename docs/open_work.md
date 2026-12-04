@@ -2531,6 +2531,14 @@ piece of the port's C++ ABI bridge) and from typed members.
   - clRipple MorphNode ctor: `cur=n` (before/after h/sz, or in the for-init in several orders): 3 off, `mr r31,r27` scheduled 3 slots early; indexing n->X[i] instead of the cur stride: 7 off.
   - clDNStartDino SetEmberPosition: a plain (non-volatile) reference to ember->vel: Hinoko::Spawn 26 off.
   - Sprite.c SpriteAnim_DrawFrames: the opt_loop_invariants pragma is scoped to this one function (push/pop); as a unit flag it breaks SampleTree, Preload and Load.
+  - clMnPopup MsgPopup_GetCurrent: plain read, ternary, local with default, if/else, an inline accessor: 5 off each (the peephole folds the exit into beqlr).
+  - clEnemyThink KartController_Update (the five #else forms): contact loop 90 off, left-point loop 46, each OR row copy 2 (one mr two slots late; row before the getter, row declared first, or baseRow passed directly: 2-20), diagonal loop 4; all five natural: 106.
+  - ThinkBoxCreate Pair/AI_CalcTargetSpeed_PairTracking: Read_U32[kart] and EnemyParam_GetKartSpeedScales()[kart]: 6 off in both users.
+  - csSceneCoinMilage clGetCoinLine::Layout: the commented natural form, with a float cast, and with a separate quotient local: 14 off each.
+  - clNameDisp clNoDisp::Update: plain table[index].x: 2 off (one addi r3,r3,0 one slot late); a const HudPosition & to the row: 58; no y-counter local: 13; inline into the call: 42.
+  - EnemyFace TireSprite_Draw: indexed s->vx[i]/vy[i]/vz[i] with one texcoord pair twice: 42-46 off; keeping the reversed second V add: 28.
+  - clEnemyParam AI_CalcLapSpeedBonus: the common table without the cast, as &table[0], and declared [1][5] passed as table[0]: 4 off each.
+  - clMrrDisp2 clMrrDisp2_CalcCenter: copy then scale in place (fields or a Scale member): 12 off; scaled components in the 3-float constructor: 21.
 
 ### Who is on what (2026-12-01 15:12Z)
 
