@@ -116,30 +116,10 @@ game/Cleanup_DtorMinimal.cpp:
 game/CObjLineBuffer.c:
 	.text       start:0x8002FFB8 end:0x80030010
 
-game/CObjProject.c:
-	extab       start:0x800058C0 end:0x800058C8
-	extabindex  start:0x8001F52C end:0x8001F538
-	.text       start:0x80030010 end:0x800300D8
-
-game/CObjProjectPoint.c:
-	extab       start:0x800058C8 end:0x800058D0
-	extabindex  start:0x8001F538 end:0x8001F544
-	.text       start:0x800300D8 end:0x80030200
-
-game/CObjUnproject.c:
-	extab       start:0x800058D0 end:0x800058D8
-	extabindex  start:0x8001F544 end:0x8001F550
-	.text       start:0x80030200 end:0x800302EC
-
 game/Scene3D.c:
-	extab       start:0x800058D8 end:0x800058E8
-	extabindex  start:0x8001F550 end:0x8001F568
-	.text       start:0x800302EC end:0x800303E8
-
-game/CObjViewport.c:
-	extab       start:0x800058E8 end:0x80005900
-	extabindex  start:0x8001F568 end:0x8001F58C
-	.text       start:0x800303E8 end:0x800304E0
+	extab       start:0x800058C0 end:0x80005900
+	extabindex  start:0x8001F52C end:0x8001F58C
+	.text       start:0x80030010 end:0x800304E0
 
 game/clCamera.c:
 	extab       start:0x80005900 end:0x80005950
@@ -215,14 +195,9 @@ game/clRomDtor.c:
 	.text       start:0x80034A94 end:0x80034B50
 
 game/FileLoader_LoadBin.c:
-	extab       start:0x80005BC8 end:0x80005BD0
-	extabindex  start:0x8001F820 end:0x8001F82C
-	.text       start:0x80034B50 end:0x80034C38
-
-game/DVDFile_LoadSync.c:
-	extab       start:0x80005BD0 end:0x80005BD8
-	extabindex  start:0x8001F82C end:0x8001F838
-	.text       start:0x80034C38 end:0x80034CA0
+	extab       start:0x80005BC8 end:0x80005BD8
+	extabindex  start:0x8001F820 end:0x8001F838
+	.text       start:0x80034B50 end:0x80034CA0
 
 game/clRomOverlay.c:
 	extab       start:0x80005BD8 end:0x80005BE0
@@ -314,18 +289,10 @@ game/Mtx4x4_TransposeTo4x3.c:
 	extabindex  start:0x8001FA48 end:0x8001FA54
 	.text       start:0x80038F84 end:0x80039020
 
-game/InputMgr_GetPlayer.c:
-	.text       start:0x80039020 end:0x8003903C
-
-game/InputObj_TickAndDispatch.cpp:
-	extab       start:0x80005DF0 end:0x80005DF8
-	extabindex  start:0x8001FA54 end:0x8001FA60
-	.text       start:0x8003903C end:0x8003907C
-
 game/InputMgr.c:
-	extab       start:0x80005DF8 end:0x80005E28
-	extabindex  start:0x8001FA60 end:0x8001FA78
-	.text       start:0x8003907C end:0x80039154
+	extab       start:0x80005DF0 end:0x80005E28
+	extabindex  start:0x8001FA54 end:0x8001FA78
+	.text       start:0x80039020 end:0x80039154
 
 game/clInputJAMMA.cpp:
 	extab       start:0x80005E28 end:0x80005E78
@@ -1221,31 +1188,15 @@ game/autodata/sdata2_806D31D0.c:
 game/autodata/data_803FE400.c:
 	.data       start:0x803FE400 end:0x803FE430
 
-game/TCPConn_LogError.c:
-	extab       start:0x80008E94 end:0x80008E9C
-	extabindex  start:0x800219A4 end:0x800219B0
-	.text       start:0x80087894 end:0x800878C8
-
-game/TCPConnLeaf.c:
-	.text       start:0x800878C8 end:0x80087980
-
-game/TCPConn_AllocTxBuffer.c:
-	extab       start:0x80008E9C end:0x80008EA4
-	extabindex  start:0x800219B0 end:0x800219BC
-	.text       start:0x80087980 end:0x80087A40
+game/TCPConn.c:
+	extab       start:0x80008E94 end:0x80008EA4
+	extabindex  start:0x800219A4 end:0x800219BC
+	.text       start:0x80087894 end:0x80087A40
 
 game/GlobalTimer.c:
-	.text       start:0x80087A40 end:0x80087A6C
-
-game/FreeMediaBuffers.c:
-	extab       start:0x80008EA4 end:0x80008EAC
-	extabindex  start:0x800219BC end:0x800219C8
-	.text       start:0x80087A6C end:0x80087AD0
-
-game/InitGlobalTimer.c:
-	extab       start:0x80008EAC end:0x80008EB4
-	extabindex  start:0x800219C8 end:0x800219D4
-	.text       start:0x80087AD0 end:0x80087C34
+	extab       start:0x80008EA4 end:0x80008EB4
+	extabindex  start:0x800219BC end:0x800219D4
+	.text       start:0x80087A40 end:0x80087C34
 
 game/PcbListener.c:
 	extab       start:0x80008EB4 end:0x80008ED4
@@ -1562,17 +1513,9 @@ game/autodata/rodata_80321178.c:
 	.rodata     start:0x80321178 end:0x803211C0
 
 game/Rand.c:
-	extab       start:0x80009768 end:0x80009778
-	extabindex  start:0x80022274 end:0x8002228C
-	.text       start:0x800A06D0 end:0x800A073C
-
-game/RandSeedDebug_SetEnable.c:
-	extab       start:0x80009778 end:0x80009780
-	extabindex  start:0x8002228C end:0x80022298
-	.text       start:0x800A073C end:0x800A078C
-
-game/ReplayRandCursor.c:
-	.text       start:0x800A078C end:0x800A07B4
+	extab       start:0x80009768 end:0x80009780
+	extabindex  start:0x80022274 end:0x80022298
+	.text       start:0x800A06D0 end:0x800A07B4
 
 game/clGameMain.cpp:
 	extab       start:0x80009780 end:0x8000981C
