@@ -2784,16 +2784,12 @@ game/objview/clPCGrass.cpp:
 	.sdata      start:0x806CFC08 end:0x806CFC18
 	.sdata2     start:0x806D93C0 end:0x806D93E8
 
-game/autodata/data_80495E30.c:
-	.data       start:0x80495E30 end:0x80495E50
-
-game/autodata/rodata_80377F60.c:
-	.rodata     start:0x80377F60 end:0x80377F6C
-
 game/misc3d/RainScreen.cpp:
 	extab       start:0x80011F20 end:0x80011F50
 	extabindex  start:0x80026F30 end:0x80026F60
 	.text       start:0x8018D64C end:0x8018D968
+	.rodata     start:0x80377F60 end:0x80377F6C
+	.data       start:0x80495E30 end:0x80495E50
 	.sdata2     start:0x806D93E8 end:0x806D93F0
 
 game/objview/clRBBubble.cpp:

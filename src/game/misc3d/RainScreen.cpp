@@ -50,7 +50,11 @@ typedef struct Cam {
     float b;
 } Cam;
 
-extern TexWrap g_rainScreenParams[];
+/* The two rain layers: distance, texture repeat and scroll. */
+TexWrap g_rainScreenParams[2] = {
+    {-1.0f, 2, 1, {0, 0}, 0.0f, -0.1f},
+    {-150.0f, 3, 3, {0, 0}, 0.0f, -0.1f},
+};
 extern void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
 HSD_TObj *HSD_MObjGetTObj(HSD_MObj *mobj);
@@ -105,7 +109,7 @@ RainScreen *RainScreen_Dtor(RainScreen *self, short flag) {
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" {
-extern const char lbl_80377F60[];
+extern const char lbl_80377F60[] = "rain_l.dat";
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
