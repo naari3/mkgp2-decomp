@@ -2702,6 +2702,19 @@ piece of the port's C++ ABI bridge) and from typed members.
   (lane 2, 2026-12-18). Left as it is: fn_802D47E8 (HSD initialize.c, an
   empty check of current_render_pass).
 
+- Literal tables tried and put back (lane 2, 2026-12-18):
+  - clNameDisp's two character-name tables as string literals (-rostr):
+    .sdata2 and .rodata come out in the target order, but the first literal
+    is 4-aligned, so mwld puts the unit at 0x803EF664 instead of 0x803EF668
+    (the 12-byte arrays need `aligned(8)` on the first). Either clMslDisp
+    owned 4 more bytes at 0x803EF664 or the first object was not a literal.
+  - MWRTTI_bad_cast owning "std::exception", "std::bad_cast", "bad_cast"
+    (-rostr, returning the literal): MWCC emits bad_cast's RTTI name before
+    its base's, whatever the definition order or -inline mode.
+  - PlayerData_AllCupsCleared3rd under GC/2.6: 6 `addi` short of the
+    target's pointer walk with every loop form and pragma tried, so the
+    PlayerData units still cannot be joined.
+
 - Fakematch retries, lane 3 (2026-12-04, marks at 0x80180000 and up; lane 1
   has the rest). Landed: ISESlot (auto_inline pragma -> unit flag
   `-inline noauto`), KartMovement (Turn's inline_max_size pragma -> unit
