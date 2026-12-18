@@ -1576,7 +1576,7 @@ static inline void* FirstAnimation(void** list)
 }
 
 int clNormal3D_Load(clNormal3D* self, const char* path,
-                    int slot, int construct)
+                    int slot, unsigned char construct)
 {
     AnimRow** rows;
     AnimRow** cursor;
@@ -1593,7 +1593,7 @@ int clNormal3D_Load(clNormal3D* self, const char* path,
         if (*cursor == 0) return 0;
     }
     self->row = rows[slot];
-    if ((unsigned char)construct == 1) {
+    if (construct == 1) {
         clModelM_Construct(self->row, &self->model, &self->root);
         clNormal3D_SetFlags(self, 0x40000000, 0);
     } else {
@@ -1651,16 +1651,14 @@ clNormal3D *Object_DtorWithGXSync(clNormal3D *self, short flags) {
 
 /* ---- clNormal3D_Construct.c ---- */
 extern "C" {
-/* Observed 92-byte storage only. Real constructor preserves implicit return-this.
- * Prior six plain-C schedule/local/register probes are not repeated.
- * Ghidra unavailable: authoritative target and full Load ASM establish the ABI.
- * filename and the full incoming useSkin word are forwarded; Load masks its byte.
- */
+/* The flag is an unsigned char all the way down: callers pass their byte
+ * unconverted (KartPreview, clCSOrgKartModel, cLNormal3DWrap_Mgr_AcquireSlot)
+ * and Load tests its low byte. */
 
 
 
 
-clNormal3D::clNormal3D(const char *filename, int useSkinModel) {
+clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     float defaultF = -1.0f;
 
     archive    = (void *)0;

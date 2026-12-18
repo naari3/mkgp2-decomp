@@ -153,7 +153,7 @@ extern void HUD_Init();
 extern void CourseEnvironment_Ctor();
 extern void WeatherSystem_Init();
 extern void __construct_array();
-extern void __ct__10clNormal3DFPCci();
+extern void __ct__10clNormal3DFPCcUc();
 extern unsigned int lbl_806D7060;
 extern unsigned int ResCtrl_Init[];
 extern unsigned int __vt__7clCGame[];
