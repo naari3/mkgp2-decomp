@@ -528,18 +528,10 @@ game/autodata/sdata_806CEEF0.c:
 game/autodata/data_803F9F2C.c:
 	.data       start:0x803F9F2C end:0x803FBF28
 
-game/PlayCamera_ShakeSpinDtors.c:
-	extab       start:0x80007E74 end:0x80007E84
-	extabindex  start:0x80020DEC end:0x80020E04
-	.text       start:0x8006178C end:0x80061804
-
-game/FinalLapCoinJump_SetEnable.c:
-	.text       start:0x80061804 end:0x8006181C
-
 game/ShadowBillboard.c:
-	extab       start:0x80007E84 end:0x80007F24
-	extabindex  start:0x80020E04 end:0x80020E7C
-	.text       start:0x8006181C end:0x80064D28
+	extab       start:0x80007E74 end:0x80007F24
+	extabindex  start:0x80020DEC end:0x80020E7C
+	.text       start:0x8006178C end:0x80064D28
 	.rodata     start:0x802EE320 end:0x802EE510
 
 game/NoopRenderHook_Pending_80064d28.c:

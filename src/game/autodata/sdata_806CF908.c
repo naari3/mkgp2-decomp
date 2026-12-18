@@ -61,8 +61,8 @@ extern char lbl_80368D28[];
 extern char lbl_80368D38[];
 extern char lbl_80368D5C[];
 extern char lbl_80368D6C[];
-extern char sdata_806CF750_rodata_80368EAC[];
-extern char sdata_806CF750_rodata_80369054[];
+extern char g_popupInfoJP[];
+extern char g_popupInfoEN[];
 extern char lbl_803691D4[];
 extern char lbl_803691E8[];
 extern char lbl_803691FC[];
@@ -185,8 +185,8 @@ extern char sdata_806CF750_data_804912D0[];
 
 /* decl: PopupInfo * */
 void *resultscene_nm1_data_806CF908[2] = {
-    (void *)&sdata_806CF750_rodata_80368EAC,
-    (void *)&sdata_806CF750_rodata_80369054
+    (void *)&g_popupInfoJP,
+    (void *)&g_popupInfoEN
 };
 char resultscene_nm1_data_806CF910[4] = {
     0, 0, 0, 0

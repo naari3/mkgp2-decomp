@@ -2239,11 +2239,13 @@ class to its own header included later (game/types/PCMtxBuf.h) put it after,
 as in the target. So a small weak function after a `-sym on` file is a hint
 for "inline member of a class from a later header".
 
-Not joined: PlayCamera_ShakeSpinDtors.c and FinalLapCoinJump_SetEnable.c
-stand between the Miyoshi file and ShadowBillboard.c. The two destructors
-are PCShake/PCSpin's (declared in ShadowBillboard.c), but SetEnable is called
-with ISESlot's `coinSystem` and writes a flag far away in .sbss
-(0x806D12D4), so which file the three belong to is open.
+Joined later the same day: PlayCamera_ShakeSpinDtors.c and
+FinalLapCoinJump_SetEnable.c are the first functions of the play camera file
+(ShadowBillboard.c, playcamera.cpp in the original). The setter's object is
+CarObject +0x38, the camera (CoinJumpFlasher_Toggle passes it), and it writes
+the camera's flag18/flag19. The two destructors are real out-of-line C++
+destructors now (`PCShake::~PCShake() {}`), with the member classes defined
+at the top of the file.
 
 ### Not solved: dtor_80036988 after Terrain.c (12-18)
 
