@@ -2771,9 +2771,11 @@ sits in front of the first function's own constants is a dropped function.
   logo colours {255, 255, 255, 0}, {320, -50} and the clear colours are
   file-scope constants defined before g_salesPages; lbl_806D8060 is defined
   at the end of the file (defined earlier, the scenes fold it into a
-  literal). Still wrong: 100 1000 640 480 90 16 stand between Namcam2's 320
-  and 97 in the target. The work in progress is
-  /mnt/project-files/lane3/clCSSceneAttract_pool_wip.diff.
+  literal); it is now named g_attractFadeFrames. The group 320 100 1000 640
+  480 90 16 between Namcam2::Draw's and Update's constants is a function the
+  linker dropped (nothing in .text sits between the two): a marked fakematch
+  stub there places them. Sales2::Update's `s * 0.02f` swapped its fmuls
+  operands as a literal; a local `float k = 0.02f;` keeps the order.
 
 ## Tables back in their units (thread B, 12-18)
 
