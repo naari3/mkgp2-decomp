@@ -88,7 +88,7 @@ void Draw2D_TextF1Alpha(void *obj, float x, float y, float a, const char *s, ...
 void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
 void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
-extern unsigned int g_accoladeWinnerText[];
+extern const char *g_accoladeWinnerText[4];
 int Item_GetOverlayIcon(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
@@ -344,6 +344,13 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CC8[3] = {
 };
 extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
     TEXT_WORD(0x82, 0xC9, 0x82, 0xCD), TEXT_WORD(0x8F, 0xDC, 0x95, 'i'), TEXT_WORD(0x82, 0xAA, 0x91, 0xA1), TEXT_WORD(0x82, 0xE7, 0x82, 0xEA), TEXT_WORD(0x82, 0xDC, 0x82, 0xB5), TEXT_WORD(0x82, 0xBD, 0x81, 'I'), 0x00000000,
+};
+/* "Winner <name> got a prize !" and its Japanese form. */
+extern "C" const char *g_accoladeWinnerText[4] = {
+    "Winner ",
+    (const char *)lbl_80363CB8,
+    (const char *)data_8048EEE8_rodata_80363CC8,
+    (const char *)data_8048EEE8_rodata_80363CD4,
 };
 #define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 
@@ -929,9 +936,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     if (name[0] != 0) {
         TexMgr_Init(&tm);
         if (!isJapanese()) {
-            TexMgr_SetTexture(&tm, "%s%s%s", ((const char **)g_accoladeWinnerText)[2], name, ((const char **)g_accoladeWinnerText)[3]);
+            TexMgr_SetTexture(&tm, "%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
         } else {
-            TexMgr_SetTexture(&tm, "%s%s%s", ((const char **)g_accoladeWinnerText)[0], name, ((const char **)g_accoladeWinnerText)[1]);
+            TexMgr_SetTexture(&tm, "%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);
         }
         tm.font = 1;
         TexMgr_SetPos(&tm, 44.0f, 325.0f);

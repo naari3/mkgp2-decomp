@@ -2292,23 +2292,14 @@ game/RaceHudResultTA.cpp:
 	.sdata      start:0x806CF7E0 end:0x806CF810
 	.sdata2     start:0x806D7D58 end:0x806D7E20
 
-game/autodata/sdata2_806D7E20.c:
-	.sdata2     start:0x806D7E20 end:0x806D7E28
-
-game/autodata/sdata_806CF810.c:
-	.sdata      start:0x806CF810 end:0x806CF820
-
-game/autodata/data_8048F0F0.c:
-	.data       start:0x8048F0F0 end:0x8048F10C
-
 game/clCSSceneAccolade.cpp:
 	extab       start:0x8000E380 end:0x8000E640
 	extabindex  start:0x80025484 end:0x8002555C
 	.text       start:0x8014ADB4 end:0x8014D540
 	.rodata     start:0x80362D90 end:0x80363D30
-	.data       start:0x8048F10C end:0x8048F178
-	.sdata      start:0x806CF820 end:0x806CF828
-	.sdata2     start:0x806D7E28 end:0x806D7F00
+	.data       start:0x8048F0F0 end:0x8048F178
+	.sdata      start:0x806CF810 end:0x806CF828
+	.sdata2     start:0x806D7E20 end:0x806D7F00
 
 game/clCSSceneAttract.cpp:
 	extab       start:0x8000E640 end:0x8000F0DC
