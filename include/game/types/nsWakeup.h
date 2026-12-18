@@ -18,7 +18,7 @@ struct clInterface {
 };
 }
 PMF_TYPE(CardStep, nsWakeup::clInterface, int, ());
-extern "C" CardStep lbl_803F1C68;
+extern "C" CardStep __ptmf_null;
 struct PrintState { char storage[0x14]; PrintState(); ~PrintState(); };
 namespace nsWakeup {
 struct clSteerChecker;

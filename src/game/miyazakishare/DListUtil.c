@@ -85,7 +85,7 @@ typedef struct FlagObj {
 } FlagObj;
 #pragma cplusplus reset
 
-void DebugDraw_ScreenFill(void *scene, unsigned char r, float depth, unsigned char g, unsigned char b, unsigned char a, unsigned char additive);
+void DebugDraw_ScreenFill(void *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
 void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 
@@ -1512,7 +1512,7 @@ void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r,
 }
 #pragma pop
 
-void DebugDraw_ScreenFill(void *scene, unsigned char r, float depth, unsigned char g, unsigned char b, unsigned char a, unsigned char additive) {
+void DebugDraw_ScreenFill(void *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth) {
     float mtx[3][4];
     float fov;
     float aspect;

@@ -3,7 +3,7 @@
 namespace nsWakeup {
 struct clCameraChecker : clInterface {
     int countdown; CardStep step; int result,retries,timeout;
-    clCameraChecker() : countdown(3000), step(lbl_803F1C68), result(0) {}
+    clCameraChecker() : countdown(3000), step(__ptmf_null), result(0) {}
     int Entry() {
         CameraObject *self=this;
         --self->countdown;

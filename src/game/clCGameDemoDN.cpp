@@ -207,7 +207,7 @@ void clCGameDemoDN::Draw() {
             alpha = 255.0f - 255.0f * DemoClamp((270.0f - t) / 30.0f, 0.0f, 1.0f);
         }
         if (alpha) {
-            DebugDraw_ScreenFill(scene, 0, 1.0f, 0, 0, alpha, 0);
+            DebugDraw_ScreenFill(scene, 0, 0, 0, alpha, 0, 1.0f);
         }
         scene->Render();
         HSD_StateInvalidate(0x7F);

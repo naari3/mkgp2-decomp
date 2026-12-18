@@ -2668,3 +2668,25 @@ the form without it.
   local initializer gives the right template but the wrong slot, move the
   other locals that are used only in that block into it before reaching for
   a file-scope constant.
+
+## Member-function-pointer constants and __ptmf_null (thread B, 12-18)
+
+- game/ItemEffectState.cpp = KartItem_FindRearTarget.cpp + ItemEffectState.c,
+  one class (RearTargetPicker) at .text 0x8007ADC0..0x8007B798. The table
+  `g_itemEffectTickTable` (three {0, -1, function} records at .data
+  0x803FE078) was the compiler's storage for the three
+  `&RearTargetPicker::FindRearTarget_vN` constants of the init function;
+  written as real constants the code is the same (the function still reads
+  them through one base register). The members keep their C symbol names
+  through tools/extab_user_renames.json.
+- Signs that two neighbouring units are one class file: a C unit copies
+  12-byte records out of a {0, -1, fn} table whose functions are the unit in
+  front of it, and a second "view" struct in the same file has the same
+  offsets under other names (here ItemEffectState, ItemEffectMgr,
+  RearTargetOwner and ItemPickEntry / RearTargetResult were two types).
+- `lbl_803F1C68` was the runtime's `__ptmf_null` (src/Runtime.PPCEABI.H/
+  ptmf.c, .rodata 0x803F1C68, 12 bytes): assigning 0 to a pointer to member
+  function copies it. ptmf.c owns the range now and the symbol has its real
+  name. The remaining users (CardTaskPrintJob_InitStateVector.c and the
+  nsWakeup checker headers) still name the object and copy a 12-byte struct;
+  with a PMF_TYPE member they become `step(0)` / `step = 0`.
