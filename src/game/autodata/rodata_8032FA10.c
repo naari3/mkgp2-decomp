@@ -10,6 +10,12 @@
 #include "game/autodata.h"
 #include "game/types/FloatTriple.h"
 
+/* GabyouTriple.c's .rodata (it is the only reader, and the next unit in link
+ * order). Not moved yet: as local initializers the child's trail end lands
+ * first (the target has the parent's two triples first), and as statics or
+ * globals defined in GabyouTriple.c the parent's copies schedule differently.
+ * Tried 2026-12-18. */
+
 
 const FloatTriple GabyouTripleParent_Update_rodata_8032FA10[1] = {
     { { 0.087266445f, 0.5235987f, -0.5235987f } }
