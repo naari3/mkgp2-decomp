@@ -112,7 +112,7 @@ struct PlayerCar : CtorCar {
     PlayerCar(Vec *pos, int chara, int cc)
         : CtorCar(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, 7, 0, 0) {}
 };
-struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
+#include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 #include "game/types/ChallengeGoalCamera.h"
@@ -120,7 +120,6 @@ struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
 #include "game/KartMovement.h"
 #include "game/types/HUD.h"
 struct SpriteHandle;
-extern "C" void SpriteHandle_Destroy(SpriteHandle *);
 #include "game/types/clCGameDN.h"
 inline TimerDisplay::~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destroy(digits[i]); }
 #include "game/types/WeatherSystem.h"
@@ -209,7 +208,6 @@ void DestroyRumbleController(void);
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
-void SpriteHandle_Destroy(SpriteHandle *h);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
@@ -222,7 +220,6 @@ void clRom_PurgeAll(void);
 }
 
 
-extern "C" SpriteHandle *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern "C" void ResCtrl_Clear(ResCtrl *);
 
 /* TimerDisplay::TimerDisplay (0x80213A64): builds the seven digit/label sprites
@@ -357,7 +354,7 @@ clCGameDN::clCGameDN() {
         r->localPlayer = 1;
     }
     KartMovement_EquipItem(CarObject_GetRenderObj(car), 0x17);
-    itemSlot = new ItemSlot(0);
+    itemSlot = new ItemSelectChildSprite(0);
     ItemSelectChildSprite_SetItem(itemSlot, 0x17, 0);
     SetPlayerCarObject(car);
     g_playerRenderObj = CarObject_GetRenderObj(car);
@@ -703,9 +700,6 @@ void HudManager_SetSpeedPercent(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
-void SpriteHandle_SetPos(void *, float, float);
-void SpriteLayer_SetResource(void *, int);
-void SpriteHandle_RecomputeCull(void *);
 void RumbleUpdate();
 void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
