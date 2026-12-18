@@ -1,7 +1,7 @@
 #include "game/DrawEffectAccess.h"
 #include "game/types/CameraView.h"
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
@@ -102,7 +102,7 @@ void DrawEffect_TrailDot_Spawn(const Vec *pos, void *unused, signed char kind, c
     DrawEffect *e;
 
     if (kind != 0) {
-        if (!(500.0f < Vec3_DistanceSqrt(&lbl_805DF3D0.eye, pos))) {
+        if (!(500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, pos))) {
             e = DrawEffect_SpawnDirect(DrawEffect_HitFlash_Update);
             if (e != 0) {
                 Vec3_Copy(&e->pos, pos);
@@ -140,7 +140,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
     float yaw2;
     float yaw;
 
-    if (500.0f < Vec3_DistanceSqrt(&lbl_805DF3D0.eye, pos)) {
+    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, pos)) {
         return;
     }
     Vec3_Copy(&p, pos);
@@ -292,7 +292,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
     DrawEffect *e;
     int type;
 
-    if (500.0f < Vec3_DistanceSqrt(&lbl_805DF3D0.eye, pos)) {
+    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, pos)) {
         return;
     }
     Vec3_Copy(&p, pos);
@@ -376,7 +376,7 @@ void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner)
     signed char ground;
     int i;
 
-    if (500.0f < Vec3_DistanceSqrt(&lbl_805DF3D0.eye, at)) {
+    if (500.0f < Vec3_DistanceSqrt(&g_drawEffectCamera.eye, at)) {
         return;
     }
     Vec3_Copy(&pos, at);

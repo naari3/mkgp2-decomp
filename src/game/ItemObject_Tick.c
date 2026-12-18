@@ -1149,7 +1149,7 @@ typedef struct {
     PulseKey axis[3];
 } PulseTable;
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 extern void ItemObject_NullTick(ItemObject *self);
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
@@ -1364,7 +1364,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             } else {
                 w->child->sprite.alpha = 0.0f;
             }
-            Vec3_Subtract_DestFirst(&d, (Vec *)(&lbl_805DF3D0.eye), &w->child->position);
+            Vec3_Subtract_DestFirst(&d, (Vec *)(&g_drawEffectCamera.eye), &w->child->position);
             Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
             Mtx_TransposeToMtx44(tm, w->child->sprite.matrix);
             Mtx44_Translate(tm, tm, d);

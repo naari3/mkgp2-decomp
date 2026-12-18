@@ -335,7 +335,7 @@ extern void Matrix4_PreMultiplyRotY(float a, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 extern int g_gameMode;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
@@ -503,7 +503,7 @@ void Item_Tick_Kamen(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    cam = &lbl_805DF3D0.eye;
+    cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(&m);
