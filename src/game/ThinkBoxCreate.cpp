@@ -1317,7 +1317,7 @@ void AIItemSlot_SetItemUse(int, int);
 void AIItemSlot_SetPosition(int, int);
 void AIItemSlot_SetGrantedItem(int, int);
 int AI_GetPosition(void *);
-float fn_801E6CFC(void *);
+float AI_GetYawF(void *);
 float AI_GetMatrixYaw(void *);
 unsigned char AI_IsItemIdle(void *);
 KartDriver *KartController_GetRenderObj(void *);
@@ -1338,7 +1338,7 @@ KartController_SetTargetSpeed(ctrl, speed, speed);
 self->Think(kart);
 }
 AIItemSlot_SetPosition(kart, AI_GetPosition(ctrl));
-g_aiItemSlots[kart].speed = fn_801E6CFC(ctrl);
+g_aiItemSlots[kart].speed = AI_GetYawF(ctrl);
 g_aiItemSlots[kart].accel = AI_GetMatrixYaw(ctrl);
 KartController_TimedUpdate(ctrl);
 int item = -1;

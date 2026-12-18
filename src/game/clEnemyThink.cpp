@@ -175,7 +175,7 @@ extern int EnemyParam_RollRandRange(void *self);
 extern void PhysicsState_SetAvoidance(void *phys, int v);
 extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
 extern float PhysicsState_GetMatrixYaw(void *phys);
-extern float fn_801EC754(void *phys);
+extern float PhysicsState_GetYawF(void *phys);
 extern double PhysicsState_GetYaw(void *ctx);
 extern unsigned int ItemHolder_HasItem(void *holder);
 extern int PhysicsState_GetCollidedObject(void *phys);
@@ -669,10 +669,10 @@ double AI_GetYaw(clEnemyThink *self) {
     return lbl_806DA388;
 }
 
-float fn_801E6CFC(clEnemyThink *self) {
+float AI_GetYawF(clEnemyThink *self) {
     void *phys = self->run.p;
     if (phys != 0) {
-        return fn_801EC754(phys);
+        return PhysicsState_GetYawF(phys);
     }
     return lbl_806DA388;
 }

@@ -1869,7 +1869,7 @@ int PhysicsState_GetCollisionKartIdx(clEnemyRunInterface *self) { return (int)se
 void *PhysicsState_GetPositionPtr(clEnemyRunInterface *self) { return &self->position; }
 float PhysicsState_GetHeading(clEnemyRunInterface *self) { return self->matrixYaw; }
 float PhysicsState_GetYaw(clEnemyRunInterface *self) { return self->yaw; }
-float fn_801EC754(clEnemyRunInterface *self) { return self->yaw; }
+float PhysicsState_GetYawF(clEnemyRunInterface *self) { return self->yaw; }
 float PhysicsState_GetMatrixYaw(clEnemyRunInterface *self) { return self->matrixYaw; }
 void *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *self) { return &self->world; }
 float PhysicsState_GetAngularVelocity(clEnemyRunInterface *self) { return self->angularVelocity; }
