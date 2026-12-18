@@ -6059,7 +6059,7 @@ lbl_806D0FE4	g_romListTail
 lbl_806D0FE8	g_romActiveCount
 lbl_806D0FEC	g_romActiveCountPeak
 lbl_806D0FF8	g_strPcbRxLogPos
-lbl_806D0FFC	StrPcb_InputTick_bss_806D0FFC
+lbl_806D0FFC	g_strPcbRxLogTickStart
 lbl_806D1000	g_strPcbRespBuf
 lbl_806D1004	g_strPcbRespLen
 lbl_806D1008	g_strPcbLastOutputTick
@@ -6084,7 +6084,7 @@ lbl_806D10C4	g_itemBoxJointA
 lbl_806D10C8	g_itemBoxDebrisModel
 lbl_806D10CC	g_itemBoxDebrisJoint
 lbl_806D10D8	g_miyoshiState
-lbl_806D10E0	CourseBgm_Load_bss_806D10E0
+lbl_806D10E0	g_courseBgmLeadingZeroWords
 lbl_806D10F4	g_sceneDrawListNextId
 lbl_806D1100	CardCreate_Page_bss_806D1100
 lbl_806D1104	CameraTest_Page_bss_806D1104
@@ -6163,9 +6163,9 @@ lbl_806D1300	g_vsFramesSinceFinish
 lbl_806D1304	VSMode_Init_bss_806D1304
 lbl_806D1308	VSMode_Init_bss_806D1308
 lbl_806D130C	BtMode_Init_bss_806D130C
-lbl_806D1310	VSMode_FrameUpdate_bss_806D1310
+lbl_806D1310	g_vsNoInputFrames
 lbl_806D1318	g_vsReadySent
-lbl_806D1319	VSMode_FrameUpdate_bss_806D1319
+lbl_806D1319	g_vsWaitingForReady
 lbl_806D131C	VSMode_FrameUpdate_bss_806D131C
 lbl_806D1320	g_replayRandCursor
 lbl_806D1388	TaMode_FrameUpdate_bss_806D1388

@@ -3432,7 +3432,7 @@ game/clEnemyRunInterface.cpp:
 	.rodata     start:0x803BD920 end:0x803BDED4
 	.data       start:0x804E4BE0 end:0x804E4C28
 	.sdata      start:0x806CFFD8 end:0x806CFFF0
-	.sbss       start:0x806D1930 end:0x806D194C
+	.sbss       start:0x806D1930 end:0x806D1960
 
 game/clEzMenu.cpp:
 	extab       start:0x80016E94 end:0x80016FB4
@@ -3917,7 +3917,7 @@ game/CoinMilage.cpp:
 	.ctors      start:0x802E893C end:0x802E8940
 	.rodata     start:0x803C3F50 end:0x803C4B90
 	.data       start:0x804EDB40 end:0x804EDB90
-	.bss        start:0x80679748 end:0x80679BA4
+	.bss        start:0x80679748 end:0x80679C88
 	.sbss       start:0x806D1A48 end:0x806D1A58
 	.sdata2     start:0x806DAEB0 end:0x806DAEC0
 
@@ -4112,6 +4112,7 @@ game/clEnemyFace.cpp:
 	extabindex  start:0x8002A854 end:0x8002A8B4
 	.text       start:0x8022B39C end:0x8022BF2C
 	.data       start:0x804EE110 end:0x804EE140
+	.bss        start:0x80679CA0 end:0x80679CC0
 	.sdata      start:0x806D0608 end:0x806D0620
 
 game/EnmyFaceEffect.cpp:
@@ -4305,6 +4306,7 @@ game/CardCreditFlow.cpp:
 	.rodata     start:0x803EF408 end:0x803EF418
 	.data       start:0x804EE6D8 end:0x804EE760
 	.sdata      start:0x806D07E8 end:0x806D0808
+	.sbss       start:0x806D1A90 end:0x806D1A98
 
 game/autodata/rodata_803EF418.c:
 	.rodata     start:0x803EF418 end:0x803EF5B0

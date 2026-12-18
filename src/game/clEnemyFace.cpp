@@ -7,6 +7,8 @@ clEFace3D::~clEFace3D() {
 }
 
 #include "game/types/clCamera.h"
+
+FaceRequest g_enemyFaceRequests[4];
 extern "C" const float lbl_806DB5B4;
 static inline unsigned char FaceHidden(KartDriver *k) {
     return (k->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;

@@ -17,6 +17,11 @@
 #include "game/miyazakiconsole/console_update_private.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/clSceneInterface.h"
+/* The menu input singleton is only constructed here: its destructors and
+ * tables are clMenuInput.cpp's (no weak copies in this unit). */
+#define CLMENUINPUT_DTOR_DEFINED
+#define TESINGLETON_DTOR_SPECIALIZED
+#include "game/types/clMenuInput.h"
 
 /* The scene the debug menu started, 0 while the menu shows. */
 extern clSceneInterface *g_miyazakiScene;
@@ -36,7 +41,6 @@ struct ConsoleDisplay {
 };
 extern "C++" {
 extern const char lbl_80376220[];
-extern void *lbl_803FDF28[], *lbl_803FDF40[];
 extern int g_miyazakiExitRequest, g_miyazakiCloseHoldFrames, g_dbgMenuX, g_dbgMenuY;
 void DbgConsole_Init();
 Menu *DbgMenu_Push(const char *);
@@ -45,20 +49,6 @@ void DbgMenu_AddItem(Menu *, const char *);
 void clMiyazaki_MenuCallback();
 ConsoleDisplay *PcbLink_GetInstance();
 }
-struct ConsoleInputData {
-    void *vt;
-    unsigned char enabled, flag5, flag6;
-    int fields[8];
-    ConsoleInputData() {
-        vt=lbl_803FDF28;
-        g_pInputState=(InputState *)this;
-        vt=lbl_803FDF40;
-        enabled=0;
-        flag5=1;
-        flag6=1;
-        for (int i=0;i<8;i++) fields[i]=0;
-    }
-};
 
 }
 extern "C++" clMiyazaki *clMiyazaki_Create() {
@@ -81,7 +71,7 @@ clMiyazaki::clMiyazaki(const char *s) {
         create_view::DbgMenu_AddItem(menu,s+0x7d0);
         create_view::DbgMenu_AddItem(menu,s+0xba8);
         create_view::DbgMenu_AddItem(menu,"Exit");
-        if (GetInput()==0) new ConsoleInputData;
+        if (GetInput()==0) new clMenuInput;
         if (GetInput()!=0) {
             InputState *in=GetInput();
             in->enabled=1;
@@ -101,10 +91,6 @@ void DbgConsole_Free(void);
 void MemoryManager_TimedFree(void *p);
 }
 
-struct VDel {
-    virtual ~VDel();
-};
-
 }
 clMiyazaki::~clMiyazaki() {
     using namespace view11;
@@ -115,8 +101,8 @@ clMiyazaki::~clMiyazaki() {
     }
     view11::DbgMenu_CloseAll();
     view11::DbgConsole_Free();
-    delete (view11::VDel *)g_pInputState;
-    g_pInputState = 0;
+    delete teSingleton<clMenuInput>::ms_instance;
+    teSingleton<clMenuInput>::ms_instance = 0;
 }
 
 namespace view10 {

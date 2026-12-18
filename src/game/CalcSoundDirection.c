@@ -15,7 +15,7 @@ int g_soundDirLastSegment = -1;
 int *g_courseBgmSize;          /* .sbss 0x806D10EC: the same pointer again */
 int *g_courseBgm;              /* .sbss 0x806D10E8 */
 PathPoint *g_soundDirPoint;    /* .sbss 0x806D10E4 */
-int CourseBgm_Load_bss_806D10E0;  /* .sbss: leading empty entries */
+int g_courseBgmLeadingZeroWords;  /* .sbss: leading empty entries */
 extern PathEntry *PathManager_GetEntrySubStruct(void *path, int index);
 extern PathPoint *Path_LookupMaxProgressOffset(void *path, int index, int depth);
 extern float (*KartDriver_GetKartRootMtx(void *kart))[4];
@@ -95,14 +95,14 @@ void CourseBgm_Load(void) {
     if (path != 0) {
         g_courseBgm = DVDFile_LoadSync(path);
         g_courseBgmSize = g_courseBgm;
-        CourseBgm_Load_bss_806D10E0 = 0;
+        g_courseBgmLeadingZeroWords = 0;
         for (p = g_courseBgm; *p == 0; p += 4) {
-            CourseBgm_Load_bss_806D10E0 = CourseBgm_Load_bss_806D10E0 + 1;
+            g_courseBgmLeadingZeroWords = g_courseBgmLeadingZeroWords + 1;
         }
     } else {
         g_courseBgm = 0;
         g_courseBgmSize = 0;
-        CourseBgm_Load_bss_806D10E0 = 0;
+        g_courseBgmLeadingZeroWords = 0;
     }
     g_soundDirLookahead = 6;
     g_soundDirLastSegment = -1;
