@@ -14,6 +14,70 @@ extern "C" const char EffectFA_Ctor_rodata_8036D960[1020] = { 63, -128, 0, 0, 63
 extern "C" const char lbl_8036DD5C[] = "magic_stick.dat";
 extern "C" const char lbl_8036DD6C[] = "magic_pink.dat";
 extern "C" const char lbl_8036DD7C[] = "magic_white.dat";
+/* Animation keys of the magic effects: type 0 waits, 1 tweens to (x, scale, y)
+ * over duration frames, 2 ends. */
+struct EffectKey {
+    int type;
+    float duration, x, scale, y;
+};
+extern "C" {
+const EffectKey g_magicStickKeys[3] = {
+    { 1, 46.0f, 1.0f, 0.5f, 0.0f },
+    { 1, 14.0f, 1.0f, 0.5f, 0.0f },
+    { 2, 0.0f, 1.0f, 1.5f, 0.0f }
+};
+const EffectKey g_magicPinkInazumaKeys[5] = {
+    { 0, 50.0f, 0.0f, 0.0f, 0.0f },
+    { 1, 4.0f, 1.0f, 0.3f, 0.0f },
+    { 1, 10.0f, 1.0f, 1.5f, 0.18430677f },
+    { 1, 3.0f, 1.0f, 2.8f, 0.6447246f },
+    { 2, 0.0f, 0.0f, 3.0f, 0.7853982f }
+};
+const EffectKey g_magicPinkObiKeys[5] = {
+    { 0, 46.0f, 0.0f, 0.0f, 0.0f },
+    { 1, 4.0f, 1.0f, 0.3f, 0.0f },
+    { 1, 13.0f, 1.0f, 1.5f, 0.0f },
+    { 1, 3.0f, 1.0f, 0.3f, 0.0f },
+    { 2, 0.0f, 0.0f, 3.0f, 0.0f }
+};
+const EffectKey g_magicGreenKeys[4] = {
+    { 0, 49.0f, 0.0f, 0.0f, 0.0f },
+    { 1, 11.0f, 1.0f, 0.2f, 0.0f },
+    { 1, 3.0f, 1.0f, 2.8f, 0.0f },
+    { 2, 0.0f, 0.0f, 3.0f, 0.0f }
+};
+const EffectKey g_magicWhiteKeys[4] = {
+    { 0, 47.0f, 0.0f, 0.0f, 0.0f },
+    { 1, 11.0f, 1.0f, 0.2f, 0.0f },
+    { 1, 3.0f, 1.0f, 2.8f, 0.0f },
+    { 2, 0.0f, 1.0f, 1.5f, 0.0f }
+};
+const EffectKey g_magicWhiteFadeKeys[4] = {
+    { 0, 50.0f, 0.0f, 0.0f, 0.0f },
+    { 1, 11.0f, 1.0f, 0.2f, 0.0f },
+    { 1, 3.0f, 1.0f, 2.8f, 0.0f },
+    { 2, 0.0f, 1.0f, 1.5f, 0.0f }
+};
+const MapEffectDef g_magicEffectDefs[6] = {
+    { 0, "ef_magic_magic_stick_joint", (void *)g_magicStickKeys },
+    { 1, "ef_magic_pink_inazuma_joint", (void *)g_magicPinkInazumaKeys },
+    { 1, "ef_magic_pink_obi_joint", (void *)g_magicPinkObiKeys },
+    { 2, "ef_magic_green_joint", (void *)g_magicGreenKeys },
+    { 2, "ef_magic_white_joint", (void *)g_magicWhiteKeys },
+    { 2, "ef_magic_white_joint", (void *)g_magicWhiteFadeKeys }
+};
+const Vec3f g_magicEffectOrigin = {0.0f, 0.0f, 0.0f};
+/* An HSD_JObj assert string and the Kamek model/joint names. */
+const char EffectFA_Draw_rodata_8036E054[84] = {
+    33, 40, 106, 111, 98, 106, 45, 62, 102, 108, 97, 103,
+    115, 32, 38, 32, 74, 79, 66, 74, 95, 85, 83, 69,
+    95, 81, 85, 65, 84, 69, 82, 78, 73, 79, 78, 41,
+    0, 0, 0, 0, 75, 80, 67, 95, 107, 97, 109, 101,
+    99, 107, 46, 100, 97, 116, 0, 0, 75, 80, 67, 95,
+    99, 104, 97, 114, 97, 95, 115, 116, 105, 99, 107, 95,
+    110, 117, 108, 108, 95, 106, 111, 105, 110, 116, 0, 0
+};
+}
 static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
         g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);
@@ -80,13 +144,9 @@ MapEffectFA::~MapEffectFA() {
     }
 }
 
-struct EffectKey {
-    int type;
-    float duration, x, scale, y;
-};
 extern "C" {
-extern MapEffectDef EffectFA_Update_rodata_8036E000[6];
-extern Vec3f EffectFA_Update_rodata_8036E048;
+extern const MapEffectDef g_magicEffectDefs[6];
+extern const Vec3f g_magicEffectOrigin;
 float LUT_Sin12Bit(float);
 void *GetCourseScene3D();
 void CObj_GetEyePosition(void *, Vec3f *);
@@ -144,7 +204,7 @@ void MapEffectFA_Update(MapEffectFA *self) {
         break;
     }
     void *scene = GetCourseScene3D();
-    Vec3f delta = EffectFA_Update_rodata_8036E048;
+    Vec3f delta = g_magicEffectOrigin;
     if (scene) {
         Vec3f camera;
         CObj_GetEyePosition(scene, &camera);
@@ -160,7 +220,7 @@ void MapEffectFA_Update(MapEffectFA *self) {
         MapEffectPart *p = &self->parts[i];
         if (p->frame >= 0) {
             for (;;) {
-                EffectKey *k = (EffectKey *)EffectFA_Update_rodata_8036E000[i].animation + p->frame;
+                EffectKey *k = (EffectKey *)g_magicEffectDefs[i].animation + p->frame;
                 if (k->type == 2) {
                     p->frame = -1;
                     p->time = 0.0f;
@@ -174,7 +234,7 @@ void MapEffectFA_Update(MapEffectFA *self) {
                 }
                 if (k->type == 1) {
                     float t = p->time / k->duration;
-                    EffectKey *next = (EffectKey *)EffectFA_Update_rodata_8036E000[i].animation + (p->frame + 1);
+                    EffectKey *next = (EffectKey *)g_magicEffectDefs[i].animation + (p->frame + 1);
                     p->x = t * (next->x - k->x) + k->x;
                     p->scale = t * (next->scale - k->scale) + k->scale;
                     p->y = t * (next->y - k->y) + k->y;
@@ -197,7 +257,7 @@ void MapEffectFA_Update(MapEffectFA *self) {
 }
 
 extern "C" {
-extern char EffectFA_Draw_rodata_8036E054[];
+extern const char EffectFA_Draw_rodata_8036E054[];
 void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
@@ -248,7 +308,7 @@ static inline void SetScaleZ(HSD_JObj *j, float f) {
 }
 static inline void SetRotationZ(HSD_JObj *j, float f) {
     if (!j) __assert("jobj.h", 0x2cc, "jobj");
-    if (j->flags & 0x20000) __assert("jobj.h", 0x2cd, EffectFA_Draw_rodata_8036E054);
+    if (j->flags & 0x20000) __assert("jobj.h", 0x2cd, (char *)EffectFA_Draw_rodata_8036E054);
     j->rotate.z = f;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }

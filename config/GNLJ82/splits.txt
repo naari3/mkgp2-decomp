@@ -2541,12 +2541,9 @@ game/mapeffect/MapEffectFA.cpp:
 	extab       start:0x80010668 end:0x800106A8
 	extabindex  start:0x8002636C end:0x8002639C
 	.text       start:0x8016F158 end:0x8016FC14
-	.rodata     start:0x8036D960 end:0x8036DD8C
+	.rodata     start:0x8036D960 end:0x8036E0A8
 	.sbss       start:0x806D15D0 end:0x806D15E0
 	.sdata2     start:0x806D8C18 end:0x806D8C78
-
-game/autodata/rodata_8036DD8C.c:
-	.rodata     start:0x8036DD8C end:0x8036E0A8
 
 game/clKPSekizou.cpp:
 	extab       start:0x800106A8 end:0x800106EC
