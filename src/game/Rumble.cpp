@@ -153,5 +153,5 @@ int InitRumbleController(int deviceId) {
     if (g_rumble != 0) return 1;
     return 0;
 }
-}
 #pragma pop
+}

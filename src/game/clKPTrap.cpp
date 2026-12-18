@@ -262,4 +262,3 @@ void clKPTrap::Draw() {
     }
 }
 
-#pragma readonly_strings on

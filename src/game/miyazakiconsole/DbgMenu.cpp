@@ -304,7 +304,6 @@ extern "C" void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim) {
         }
     }
 }
-#pragma pop
 
 extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char flag) {
     if (g_dbgMenuRoot == 0) {
@@ -380,7 +379,6 @@ extern "C" void DbgMenu_DeleteChildren(Menu *m) {
         m->child = 0;
     }
 }
-#pragma pop
 
 /* ---- DbgConsole.cpp ---- */
 /* 0x8017FF10: printf into the debug console's character grid at (x, y).

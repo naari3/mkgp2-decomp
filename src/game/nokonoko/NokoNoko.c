@@ -209,7 +209,6 @@ void NokoNoko_Update(NokoNoko *self) {
         }
     }
 }
-#pragma pop
 
 /* NokoNoko_InitEntity (0x801884E8): places a NokoNoko at `pos`, picks its
  * kind from the shared random table and faces it along the nearest path

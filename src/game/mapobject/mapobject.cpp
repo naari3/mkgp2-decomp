@@ -429,7 +429,6 @@ clModelGroup::~clModelGroup() {
     if (models) delete models;
     if (obj) delete obj;
 }
-#pragma pop
 
 /* Course map objects: which models each course loads (clModelMgr), and the
  * tables behind them. The tables are this unit's .rodata, in address order;
@@ -1919,7 +1918,6 @@ clModelGroup::clModelGroup(const ModelEntry *entry) {
         else models = m;
     }
 }
-#pragma pop
 
 extern "C" void clModel_ListAppend(clModel *list, clModel *n) {
     if (list->next != 0) {

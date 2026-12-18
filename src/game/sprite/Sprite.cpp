@@ -164,7 +164,6 @@ unsigned char SpriteAnim_SampleTree(SpriteAnim *s, SpriteAnimFrame *frames,
     }
     return 0;
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -688,7 +687,6 @@ void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n) {
         if (n[i].flags & 1) break;
     }
 }
-#pragma pop
 
 int SprFile_Relocate(SpriteAnimData *f, short *params) {
     if (f == 0) {
@@ -826,7 +824,6 @@ void SprSlot_Create(int id, void *dst, short a, short b, short c) {
         g_sprSlotHandles[g_sprSlotCount] = SpriteHandle_CreateDefault(rc, dst);
     }
 }
-#pragma pop
 
 extern void SpriteHandle_Destroy(int h);
 
