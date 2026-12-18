@@ -172,10 +172,11 @@ static inline float TextRow(float row, float origin) {
  * Left-hand selector button background and update (0x80205DCC..0x8020615C).
  */
 
+#include "game/types/BackupData.h"
 extern "C" {
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
-extern unsigned char g_backupData[];
+extern BackupData g_backupData;
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -240,7 +241,6 @@ static inline void DrawBackground(clMnSelYes *button) {
  */
 
 extern "C" {
-extern unsigned char g_backupData[];
 extern const int lbl_803C25A8[42];
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
@@ -719,7 +719,7 @@ void clMnSelYes::DrawCredits() {
     if (show) {
         if (!noCredits) {
             if (!isJapanese()) {
-                if (g_backupData[0x27] == 0) {
+                if (g_backupData.coin == 0) {
                     if (CreditMgr_GetCoinCount(0, -1) == 0) {
                         TexMgr_SetTexture(&texts[0], pool + 0x148, credits);
                     } else {

@@ -3530,9 +3530,6 @@ game/G2DLoad.cpp:
 game/autodata/sdata2_806DA738.c:
 	.sdata2     start:0x806DA738 end:0x806DAAC8
 
-game/autodata/sdata_806D00C0.c:
-	.sdata      start:0x806D00C0 end:0x806D0108
-
 game/autodata/data_804E5590.c:
 	.data       start:0x804E5590 end:0x804E83C0
 
@@ -3549,7 +3546,7 @@ game/CardChar.c:
 	.data       start:0x804E83C0 end:0x804EB6B0
 
 game/autodata/data_804EB6B0.c:
-	.data       start:0x804EB6B0 end:0x804EBE18
+	.data       start:0x804EB6B0 end:0x804EBD68
 
 game/TextRenderer_GetInstance.c:
 	extab       start:0x800176A0 end:0x800176A8
@@ -3593,16 +3590,13 @@ game/ItemModelSet.cpp:
 	.text       start:0x801F9CA8 end:0x801F9F04
 	.rodata     start:0x803BFB30 end:0x803BFB90
 
-game/autodata/rodata_803BFB90.c:
-	.rodata     start:0x803BFB90 end:0x803BFC24
-
 game/clMnCardT0.cpp:
 	extab       start:0x80017790 end:0x80017914
 	extabindex  start:0x8002912C end:0x800291B0
 	.text       start:0x801F9F04 end:0x801FAB58
-	.rodata     start:0x803BFC24 end:0x803BFC50
-	.data       start:0x804EBE18 end:0x804EBE90
-	.sdata      start:0x806D0108 end:0x806D0120
+	.rodata     start:0x803BFB90 end:0x803BFC50
+	.data       start:0x804EBD68 end:0x804EBE90
+	.sdata      start:0x806D00C0 end:0x806D0120
 
 game/clMnCardT00.cpp:
 	extab       start:0x80017914 end:0x8001795C

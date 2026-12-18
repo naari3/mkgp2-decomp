@@ -4,12 +4,15 @@
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clMnSetting.h"
 #include "game/types/clMnCardT02.h"
+#include "game/types/clMnCardT01.h"
+#include "game/types/clMnCardT00.h"
+#include "game/types/clMnTimeSprTask.h"
+#include "game/types/clMnPedalTasks.h"
 
 extern "C" {
-extern int lbl_806D19B8, lbl_806D0108, lbl_806D00C8;
+extern int lbl_806D19B8;
 void SetSyncTarget(int); void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); void PreloadResource(int);
-char *__dynamic_cast(void *, int, void *, void *, int);
 void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void CardName_ReleaseTexture();
 void SpriteHandle_DrawAllLayersThunk2(); void clMnPopupManager_Draw(); void clMnYesNoManager_Draw();
 void HSD_StateInvalidate(int); void clMnPopupManager_Update(); void clMnYesNoManager_Update();
@@ -24,6 +27,7 @@ struct clMnCardT0 : clMnTaskInterface {
     virtual void Draw();
     void Start();
     void Advance();
+    void Close();
     clMnCardT0() : clMnTaskInterface(0), seq(new clMnTaskManager), fade(new clIntCounter), state(0), result(0) {
         PreloadResource(0x1ECD); PreloadResource(0x72F); PreloadResource(0x734); PreloadResource(0x730);
         fade.p->Set(0, 0, 1);
@@ -34,37 +38,17 @@ struct clMnCardT0 : clMnTaskInterface {
 struct StepSeq { void Add(void *, int); };
 extern "C" {
 extern const int lbl_806DA860;
-extern int lbl_803BFF40[], lbl_806D00D0, lbl_806D00D8, lbl_806D00E0, lbl_806D00F0, lbl_806D00F8, lbl_806D0100;
 void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *,int);
 void MsgPopup_Close();
-void TweenI_Set(void *,int,int,int);
-void clMnTimeSprTask_SetTimer(void *,int); void clMnLabel_Select(int);
-void clMnTaskManager_Kill(void *,int); void clMnPedalSprTask_Close(void *); void clMnHandleTask_Close(void *); int MsgPopup_GetCurrent();
+
+void clMnTimeSprTask_SetTimer(clMnTimeSprTask *,int); void clMnLabel_Select(int);
+void clMnTaskManager_Kill(void *,int);  int MsgPopup_GetCurrent();
 clMnSetting *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
 void MsgPopup_Open(int); void *clMnCardT01_Create(int); unsigned char ServiceValue_Get();
-void *clMnTimeSprTask_Create(int,int); void *clMnPedalSprTask_Create(int,int,int); void *clMnHandleTask_Create(int,int); void *clMnCardT00_Create(int);
+void *clMnTimeSprTask_Create(int,int); void *clMnCardT00_Create(int);
 void ReleaseResource(int);
 }
 
-struct clMnCard : clSceneInterface {
-    virtual ~clMnCard();
-    virtual void Destroy();
-    virtual void Update();
-    virtual void Draw();
-    VHolder<FlowSceneList> seq;
-    int step;
-    clMnCard() : seq(new clMnTaskManager), step(0) {
-        SetSyncTarget(9); lbl_806D19B8 = 0;
-        TextRenderer_GetInstance(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
-        FlowSceneList *list = seq.p;
-        MnTaskManager_Add(list, (clMnTaskInterface *)new clMnCardT0, 0);
-        clMnTaskInterface *task = MnTaskManager_Find(seq.p, 0);
-        if (task) {
-            int n = step;
-            dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)task)->result = n;
-        }
-    }
-};
 
 void clMnCardT0::Finish() { delete this; }
 clMnCardT0::~clMnCardT0() {
@@ -89,7 +73,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     }
     p = MnTaskManager_Find(self->seq.p, 8);
     if (p != 0) {
-        clMnTimeSprTask_SetTimer(__dynamic_cast(p, 0, &lbl_806D00D0, &lbl_806D00C8, 0), lbl_803BFF40[0] + 1);
+        clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)p), lbl_803BFF40[0] + 1);
     }
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
@@ -114,14 +98,23 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     self->state = 2;
 }
 
+inline void clMnCardT0::Close() {
+    clMnTaskManager_Kill(seq.p, 8);
+    void *p = MnTaskManager_Find(seq.p, 9);
+    if (p) clMnPedalSprTask_Close(dynamic_cast<clMnPedalSprTask *>((clMnTaskInterface *)p));
+    p = MnTaskManager_Find(seq.p, 10);
+    if (p) clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>((clMnTaskInterface *)p));
+    MsgPopup_Close(); state = 9;
+}
+
 void clMnCardT0::Advance() { clMnCardT0 *self = this;
 
     void *p = MnTaskManager_Find(self->seq.p, 2);
-    if (p) self->result = *(int *)(__dynamic_cast(p, 0, &lbl_806D00F0, &lbl_806D00C8, 0) + 0x24);
+    if (p) self->result = dynamic_cast<clMnCardT00 *>((clMnTaskInterface *)p)->cursor;
     int n = 0;
-    if (p) n = *(int *)(__dynamic_cast(p, 0, &lbl_806D00F0, &lbl_806D00C8, 0) + 0x20);
+    if (p) n = dynamic_cast<clMnCardT00 *>((clMnTaskInterface *)p)->timer;
     void *o = MnTaskManager_Find(self->seq.p, 8);
-    if (o) clMnTimeSprTask_SetTimer(__dynamic_cast(o, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
+    if (o) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)o), n);
     if (!p) {
         p = (void *)clMnSetting_GetInstance()->mode;
         if (self->result == 0) {
@@ -175,34 +168,26 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
     case 3: Advance(); break;
     case 4: {
         p4 = MnTaskManager_Find(self->seq.p, 3);
-        if (p4) self->result = *(int *)(__dynamic_cast(p4, 0, &lbl_806D00F8, &lbl_806D00C8, 0) + 0x24);
+        if (p4) self->result = dynamic_cast<clMnCardT01 *>((clMnTaskInterface *)p4)->cursor;
         n4 = 0;
-        if (p4) n4 = *(int *)(__dynamic_cast(p4, 0, &lbl_806D00F8, &lbl_806D00C8, 0) + 0x20);
+        if (p4) n4 = dynamic_cast<clMnCardT01 *>((clMnTaskInterface *)p4)->timer;
         void *q = MnTaskManager_Find(self->seq.p, 8);
-        if (q) clMnTimeSprTask_SetTimer(__dynamic_cast(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n4);
+        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)q), n4);
         if (!p4) self->state = 8;
         break;
     }
     case 5: {
         int n;
         void *p = MnTaskManager_Find(self->seq.p, 4);
-        if (p) self->result = *(int *)(__dynamic_cast(p, 0, &lbl_806D0100, &lbl_806D00C8, 0) + 0x24);
+        if (p) self->result = dynamic_cast<clMnCardT02 *>((clMnTaskInterface *)p)->cursor;
         n = 0;
-        if (p) n = *(int *)(__dynamic_cast(p, 0, &lbl_806D0100, &lbl_806D00C8, 0) + 0x20);
+        if (p) n = dynamic_cast<clMnCardT02 *>((clMnTaskInterface *)p)->timer;
         void *q = MnTaskManager_Find(self->seq.p, 8);
-        if (q) clMnTimeSprTask_SetTimer(__dynamic_cast(q, 0, &lbl_806D00D0, &lbl_806D00C8, 0), n);
+        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)q), n);
         if (!p) self->state = 8;
         break;
     }
-    case 8: {
-        clMnTaskManager_Kill(self->seq.p, 8);
-        void *p = MnTaskManager_Find(self->seq.p, 9);
-        if (p) clMnPedalSprTask_Close(__dynamic_cast(p, 0, &lbl_806D00D8, &lbl_806D00C8, 0));
-        p = MnTaskManager_Find(self->seq.p, 10);
-        if (p) clMnHandleTask_Close(__dynamic_cast(p, 0, &lbl_806D00E0, &lbl_806D00C8, 0));
-        MsgPopup_Close(); self->state = 9;
-        break;
-    }
+    case 8: Close(); break;
     case 9:
         if (self->seq.p->entries.count <= 0 && MsgPopup_GetCurrent() == -1) { self->finishState = 1; self->state = -1; }
         break;
@@ -211,6 +196,26 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
 }
 
 void clMnCardT0::Draw() { seq.p->Draw(); }
+
+struct clMnCard : clSceneInterface {
+    virtual ~clMnCard();
+    virtual void Destroy();
+    virtual void Update();
+    virtual void Draw();
+    VHolder<FlowSceneList> seq;
+    int step;
+    clMnCard() : seq(new clMnTaskManager), step(0) {
+        SetSyncTarget(9); lbl_806D19B8 = 0;
+        TextRenderer_GetInstance(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
+        FlowSceneList *list = seq.p;
+        MnTaskManager_Add(list, (clMnTaskInterface *)new clMnCardT0, 0);
+        clMnTaskInterface *task = MnTaskManager_Find(seq.p, 0);
+        if (task) {
+            int n = step;
+            dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)task)->result = n;
+        }
+    }
+};
 
 clMnCard::~clMnCard() {
     MnTaskManager_KillAll(seq.p);
