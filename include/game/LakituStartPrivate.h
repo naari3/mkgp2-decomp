@@ -12,6 +12,5 @@ void Terrain_GetGroundHeight(Vec3f *, float *, int, int);
 void SetRaceStartFlag(int);
 extern unsigned char g_lakituDropStarted;
 extern int g_countdownPhase;
-extern float g_lakituStartInitScale, g_lakituStartOffsetX, g_lakituStartOffsetZ, g_lakituStartOffsetY;
 }
 #endif

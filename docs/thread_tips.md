@@ -2395,3 +2395,12 @@ Not solved, shadow.cpp pool (0x806D24A8: 100, 9e4, 15, -10, 10, "shadow",
 The target numbers Exec's own five floats, then "shadow", then the timer's
 1e6. Scratch tests (deferred or not, divisor in the destructor or in a
 nested inline) always number the early expansion first.
+
+### LakituStart.cpp and KartItem.c small data (12-18)
+
+LakituStart.cpp defines its seven tuning floats (.sdata 0x806CEDB8;
+`lbl_806CEDBC` is `g_lakituStartEndFrame`, `g_lakituStartInitScale` is one
+float plus padding) and the six lamp joint names as a pointer table with
+literal strings. KartItem.c defines the five `g_jointName*` pointers
+(0x806CEDD8) right after the strings they point at. Three autodata units
+gone.

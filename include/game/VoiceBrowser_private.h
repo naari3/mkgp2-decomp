@@ -16,7 +16,6 @@ void VoiceStream_Play(int);
 void RaceVoice_LiveTestButton();
 int VoiceStream_Poll();
 void DisplayContext_Flush(void *);
-extern const char lbl_803993A0[];
 extern OSTime g_voiceStreamLastPollTime, g_voiceStreamStartTime;
 }
 #endif

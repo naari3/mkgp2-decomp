@@ -275,12 +275,6 @@ game/shadow.cpp:
 	.data       start:0x803F58F0 end:0x803F590C
 	.sdata      start:0x806CEDA8 end:0x806CEDB8
 
-game/autodata/sdata_806CEDB8.c:
-	.sdata      start:0x806CEDB8 end:0x806CEDF0
-
-game/autodata/data_803F5910.c:
-	.data       start:0x803F5910 end:0x803F5928
-
 game/ClRomTable_PurgeAll.c:
 	extab       start:0x80005F6C end:0x80005F74
 	extabindex  start:0x8001FC10 end:0x8001FC1C
@@ -296,9 +290,6 @@ game/MemoryManager_Alloc.cpp:
 	.rodata     start:0x802E9D90 end:0x802E9E08
 	.sdata2     start:0x806D24D8 end:0x806D24E8
 
-game/autodata/rodata_802E9EB8.c:
-	.rodata     start:0x802E9EB8 end:0x802E9F7C
-
 game/SceneFlow.c:
 	.text       start:0x8003B2D8 end:0x8003B314
 
@@ -312,6 +303,9 @@ game/LakituStart.cpp:
 	extab       start:0x800060C0 end:0x800060F0
 	extabindex  start:0x8001FCD0 end:0x8001FD00
 	.text       start:0x8003D2FC end:0x8003DCD4
+	.rodata     start:0x802E9EB8 end:0x802E9F7C
+	.data       start:0x803F5910 end:0x803F5928
+	.sdata      start:0x806CEDB8 end:0x806CEDD8
 	.sdata2     start:0x806D2510 end:0x806D2540
 
 game/KartItem.c:
@@ -320,6 +314,7 @@ game/KartItem.c:
 	.text       start:0x8003DCD4 end:0x80045E20
 	.rodata     start:0x802E9F80 end:0x802EAF00
 	.data       start:0x803F5928 end:0x803F5C24
+	.sdata      start:0x806CEDD8 end:0x806CEDF0
 	.sdata2     start:0x806D2540 end:0x806D2660
 
 game/KartDriver_New.cpp:

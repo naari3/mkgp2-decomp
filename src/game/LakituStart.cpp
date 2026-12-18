@@ -15,9 +15,20 @@ void JObj_Show(clNormal3D *, HSD_JObj *, int);
 void SoundMgr_PlaySE(int);
 void clNormal3D_Exec(clNormal3D *);
 void Object_DriveAnimMatrix(clNormal3D *);
-extern float lbl_806CEDBC, g_lakituStartReleaseFrame, g_lakituStartYawOffset;
-extern char lbl_802E9F54[];
-extern const char *g_lakituCountdownJointNames[6];
+/* Tuning of the start sequence: the frame Lakitu lets go, the frame the
+ * animation ends, his offset from the start position and his heading. */
+float g_lakituStartReleaseFrame = 301.0f;
+float g_lakituStartEndFrame = 330.0f;
+float g_lakituStartOffsetX = 18.0f;
+float g_lakituStartOffsetY = -27.0f;
+float g_lakituStartOffsetZ = 60.0f;
+float g_lakituStartYawOffset = 2.8797932f;
+float g_lakituStartInitScale = 1.0f;
+/* The signal lamps, red 1..3 then blue 1..3. */
+const char *g_lakituCountdownJointNames[6] = {
+    "jugem_start_red_1_joint", "jugem_start_red_2_joint", "jugem_start_red_3_joint",
+    "jugem_start_blue_1_joint", "jugem_start_blue_2_joint", "jugem_start_blue_3_joint"
+};
 extern unsigned char g_lakituStartAnimDone;
 }
 extern "C" void Object_RenderJObjTree(clNormal3D *, int mask);
@@ -35,7 +46,7 @@ extern "C" int Object_RenderJObjIfWithinRange(LakituStart *self)
     if (self->model == 0) {
         return 0;
     }
-    if (self->frame >= lbl_806CEDBC) {
+    if (self->frame >= g_lakituStartEndFrame) {
         return 0;
     }
     Object_RenderJObjTree(self->model, 7);
@@ -66,7 +77,7 @@ static inline void SetZ(HSD_JObj *j, float v) {
 }
 static inline void SetYaw(HSD_JObj *j, float v) {
     if (!j) __assert("jobj.h", 0x2b8, "jobj");
-    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, lbl_802E9F54);
+    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     j->rotate.y = v; Dirty(j);
 }
 static inline void HideCountdown(LakituStart *self) {
@@ -76,7 +87,7 @@ static inline void HideCountdown(LakituStart *self) {
 struct SyncFlags { BITFIELDS2(unsigned char countdown:5, unsigned char flags:3) };
 extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
     if (!self->model) return 0;
-    if (self->frame >= lbl_806CEDBC) return 0;
+    if (self->frame >= g_lakituStartEndFrame) return 0;
     if (self->holdFrames > 0) {
         int hold = self->holdFrames;
         self->holdFrames = hold - 1;
@@ -165,7 +176,7 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
     }
     clNormal3D_Exec(self->model);
     Object_DriveAnimMatrix(self->model);
-    if (self->frame >= lbl_806CEDBC) g_lakituStartAnimDone = 1;
+    if (self->frame >= g_lakituStartEndFrame) g_lakituStartAnimDone = 1;
     return 1;
 }
 
