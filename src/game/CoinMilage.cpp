@@ -51,14 +51,14 @@ static const float kParTime[8][2] = {
 extern const int g_coinMilestoneCharas[13] = { 0, 3, 6, 9, 11, 7, 4, 12, 8, 10, 2, 5, 1 };
 extern const int g_coinMilestoneTickets[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 extern const int g_coinTicketAnimIds[10] = { 3140, 3136, 3135, 3137, 3138, 3141, 3143, 3139, 3144, 3142 };
-extern const int lbl_803C44C4[3] = { TEXT_WORD(0x82, 0xBF, 0x82, 0xE5), TEXT_WORD(0x82, 0xF1, 0x82, 0xDC), TEXT_WORD(0x82, 0xB0, 0, 0) };
-extern const int lbl_803C44D0[4] = { TEXT_WORD(0x83, 'E', 0x83, 'H'), TEXT_WORD(0x83, 0x93, 0x83, 'e'), TEXT_WORD(0x83, 'b', 0x83, 'h'), 0 };
-extern const int lbl_803C44E0[3] = { TEXT_WORD(0x82, 0xB0, 0x82, 0xA2), TEXT_WORD(0x82, 0xB5, 0x82, 0xE1), 0 };
-extern const int lbl_803C44EC[3] = { TEXT_WORD(0x82, 0xA9, 0x82, 0xA2), TEXT_WORD(0x82, 0xBC, 0x82, 0xAD), 0 };
-extern const int lbl_803C44F8[3] = { TEXT_WORD(0x82, 0xAD, 0x82, 0xDC), TEXT_WORD(0x82, 0xBF, 0x82, 0xE1), TEXT_WORD(0x82, 0xF1, 0, 0) };
-extern const int lbl_803C4504[3] = { TEXT_WORD(0x83, 'l', 0x83, 'R'), TEXT_WORD(0x83, '~', 0x83, '~'), 0 };
-extern const int lbl_803C4510[3] = { TEXT_WORD(0x83, '}', 0x83, 'W'), TEXT_WORD(0x83, 'V', 0x83, 0x83), TEXT_WORD(0x83, 0x93, 0, 0) };
-extern const int lbl_803C451C[4] = { TEXT_WORD(0x82, 0xAB, 0x82, 0xE5), TEXT_WORD(0x82, 0xA4, 0x82, 0xE8), TEXT_WORD(0x82, 0xE3, 0x82, 0xA4), 0 };
+extern const char lbl_803C44C4[12] = "ちょんまげ";
+extern const char lbl_803C44D0[16] = "ウォンテッド";
+extern const char lbl_803C44E0[12] = "げいしゃ";
+extern const char lbl_803C44EC[12] = "かいぞく";
+extern const char lbl_803C44F8[12] = "くまちゃん";
+extern const char lbl_803C4504[12] = "ネコミミ";
+extern const char lbl_803C4510[12] = "マジシャン";
+extern const char lbl_803C451C[16] = "きょうりゅう";
 static const CoinTimeTable kTimesFwdShort = {{
     { { 0, "ta_mr_short.bin", 7128, 117.0f }, { 1, "ta_mr_long.bin", 7192, 118.0f } },
     { { 6, "ta_dk_short.bin", 6653, 111.0f }, { 6, "ta_dk_long.bin", 6976, 120.0f } },
@@ -100,7 +100,7 @@ static const CoinTimeTable kTimesRev = {{
     { { 11, "ta_dn_shortR.bin", 7708, 126.4000015258789f }, { 0, "ta_dn_longR.bin", 7687, 126.0999984741211f } },
 }};
 /* Ticket label per kind, [i][isJapanese()]. */
-extern "C" const char * g_coinTicketTexts[10][2] = { (const char *)&lbl_803C44C4, "Special", (const char *)&lbl_803C44D0, "Special", "\x83\x41\x83\x74\x83\x8d", "Special", (const char *)&lbl_803C44E0, "Special", (const char *)&lbl_803C44EC, "Special", "\x82\xa9\x82\xd4\x82\xc6", "Special", (const char *)&lbl_803C44F8, "Special", (const char *)&lbl_803C4504, "Special", (const char *)&lbl_803C4510, "Special", (const char *)&lbl_803C451C, "Special" };
+extern "C" const char * g_coinTicketTexts[10][2] = { lbl_803C44C4, "Special", lbl_803C44D0, "Special", "アフロ", "Special", lbl_803C44E0, "Special", lbl_803C44EC, "Special", "かぶと", "Special", lbl_803C44F8, "Special", lbl_803C4504, "Special", lbl_803C4510, "Special", lbl_803C451C, "Special" };
 } /* extern "C" */
 
 extern "C" {

@@ -53,7 +53,7 @@ def conv(m):
     lit=re.sub(r'(\\x[0-9A-F]{2})(?=[0-9A-Fa-f])',r'\1""',lit)
     cm='' if all(b<0x80 for b in txt) else '/* %s */\n'%dec.replace('*/','* /')
     return '%s%sconst char %s[%d] = "%s";'%(cm,pre,name,n*4,lit)
-WORD_PAT=re.compile(r'^((?:static |extern (?:"C" )?)?)const unsigned int (\w+)\[(0x[0-9A-Fa-f]+|\d+)\] = \{(.*?)\};',re.M)
+WORD_PAT=re.compile(r'^((?:static |extern (?:"C" )?)?)const (?:unsigned )?int (\w+)\[(0x[0-9A-Fa-f]+|\d+)\] = \{(.*?)\};',re.M)
 
 BYTE_PAT=re.compile(r'^((?:static |extern (?:"C" )?)?)const unsigned char (\w+)\[(\d+)\] = \{ ?((?:0x[0-9A-Fa-f]{2}, ?)*0x[0-9A-Fa-f]{2},? ?)\};',re.M)
 def conv_bytes(m):
