@@ -24,7 +24,7 @@ const char *format;
 unsigned char line;
 unsigned char reserved[3];
 } ScoreReceiptFormat;
-static const ScoreReceiptFormat Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[10] = {
+static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
     { (const char *)&Sci2Card_BuildRetryReceiptLine_rodata_80317D44, 0 },
     { (const char *)&lbl_80317D50, 0 },
     { (const char *)&lbl_80317D64, 0 },
@@ -311,7 +311,7 @@ memset(output, 0, 0x1400);
 switch (line) {
 case 0:
 memset(scratch, 0, 0x200) ;
-sprintf(output, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_803180FC);
+sprintf(output, sScoreReceiptFormats[line].format , (const char *)lbl_803180FC);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, lbl_806D35BC) ;
 ++line;
@@ -321,7 +321,7 @@ const char *text;
 memset(scratch, 0, 0x200) ;
 if (isJapanese() == 0) text = Sci2Card_GetReceiptStringEntry_p0(22);
 else text = Sci2Card_GetReceiptStringEntry_p0(23);
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , text, lbl_806D35C0);
+sprintf(scratch, sScoreReceiptFormats[line].format , text, lbl_806D35C0);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35C4);
@@ -332,14 +332,14 @@ case 2:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
 { const char *text = g_receiptRetryTitle[isJapanese()];
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , text); }
+sprintf(scratch, sScoreReceiptFormats[line].format , text); }
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
 case 3:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , 99999);
+sprintf(scratch, sScoreReceiptFormats[line].format , 99999);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
@@ -351,7 +351,7 @@ memset(scratch, 0, 0x200) ;
 label = Retry_WinLabel();
 digits = Retry_WinDigits();
 suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , label, digits, suffix);
+sprintf(scratch, sScoreReceiptFormats[line].format , label, digits, suffix);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
@@ -361,14 +361,14 @@ break;
 case 5:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_80318114);
+sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)lbl_80318114);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
 case 6:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_80318120);
+sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)lbl_80318120);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35C4);
 ++line;
@@ -380,7 +380,7 @@ a = Retry_Text(6);
 b = Retry_Text(0);
 c = Retry_Text(7);
 d = Retry_Text(1);
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , Sci2Card_GetReceiptStringEntry_p0(18), a, b, c, d);
+sprintf(scratch, sScoreReceiptFormats[line].format , Sci2Card_GetReceiptStringEntry_p0(18), a, b, c, d);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
@@ -394,7 +394,7 @@ a = Retry_Text(2);
 b = Retry_Text(3);
 c = Retry_Text(4);
 d = Retry_Text(5);
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , Sci2Card_GetReceiptStringEntry_p0(19), a, b, c, d);
+sprintf(scratch, sScoreReceiptFormats[line].format , Sci2Card_GetReceiptStringEntry_p0(19), a, b, c, d);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
@@ -413,7 +413,7 @@ break;
 default: return line;
 }
 Sci2Card_SendCmdRegister(card, output,
-(unsigned char)(Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line - 1].line + 1),
+(unsigned char)(sScoreReceiptFormats[line - 1].line + 1),
 finish, update);
 return line;
 }
@@ -485,7 +485,7 @@ memset(output, 0, sizeof(output));
 switch (line) {
 case 0:
 memset(row, 0, sizeof(row));
-sprintf(output, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, &g_playerData);
+sprintf(output, sScoreReceiptFormats[line].format, &g_playerData);
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, lbl_806D35BC);
 line++;
@@ -497,7 +497,7 @@ sprintf(scratch, lbl_806D35C0);
 const char *text;
 if (isJapanese() == 0) text = Sci2Card_GetReceiptStringEntry(22);
 else text = Sci2Card_GetReceiptStringEntry(23);
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, text, scratch);
+sprintf(row, sScoreReceiptFormats[line].format, text, scratch);
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
@@ -511,7 +511,7 @@ if (g_receiptHighlightLine == line) highlight = 1;
 const char *title;
 if (g_playerData.update == 0) title = lbl_806D35E4;
 else title = g_receiptRetryTitle[isJapanese()];
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, title);
+sprintf(row, sScoreReceiptFormats[line].format, title);
 }
 strcat(output, row);
 strcat(output, lbl_806D35BC);
@@ -519,7 +519,7 @@ line++;
 case 3:
 memset(row, 0, sizeof(row));
 if (g_receiptHighlightLine == line) highlight = 1;
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, GetCoinMilage(&g_playerData));
+sprintf(row, sScoreReceiptFormats[line].format, GetCoinMilage(&g_playerData));
 strcat(output, row);
 strcat(output, lbl_806D35BC);
 line++;
@@ -532,7 +532,7 @@ memset(row, 0, sizeof(row));
 label = isJapanese() == 0 ? (*(const char (*)[])&Sci2Card_BuildScoreReceiptLine_rodata_80318108) : lbl_806D35C8;
 digits = Receipt_WinDigits();
 suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, label, digits, suffix);
+sprintf(row, sScoreReceiptFormats[line].format, label, digits, suffix);
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
 strcat(output, lbl_806D35BC);
@@ -547,7 +547,7 @@ void *title = Receipt_TitleTracker();
 const char *text;
 if (title == 0) text = lbl_806D35E4;
 else text = get_title_name_global(title);
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, text);
+sprintf(row, sScoreReceiptFormats[line].format, text);
 }
 strcat(output, row);
 strcat(output, lbl_806D35BC);
@@ -555,7 +555,7 @@ line++;
 case 6:
 memset(row, 0, sizeof(row));
 if (g_receiptHighlightLine == line) highlight = 1;
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_BuildItemGetReceiptLine());
+sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_BuildItemGetReceiptLine());
 strcat(output, row);
 strcat(output, lbl_806D35C4);
 line++;
@@ -578,7 +578,7 @@ a = Receipt_RankText(ranks[6], mode, 6);
 b = Receipt_RankText(ranks[0], mode, 0);
 c = Receipt_RankText(ranks[7], mode, 7);
 d = Receipt_RankText(ranks[1], mode, 1);
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_GetReceiptStringEntry(key7 * 2 + 16), a, b, c, d);
+sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key7 * 2 + 16), a, b, c, d);
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
@@ -603,7 +603,7 @@ a = Receipt_RankText(ranks[2], mode, 2);
 b = Receipt_RankText(ranks[3], mode, 3);
 c = Receipt_RankText(ranks[4], mode, 4);
 d = Receipt_RankText(ranks[5], mode, 5);
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_GetReceiptStringEntry(key8 * 2 + 17), a, b, c, d);
+sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key8 * 2 + 17), a, b, c, d);
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
@@ -636,7 +636,7 @@ break;
 default:
 return line;
 }
-Sci2Card_SendCmdRegister_p1(card, output, (unsigned char)(Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line - 1].line + 1), final, highlight);
+Sci2Card_SendCmdRegister_p1(card, output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
 return line;
 }
 

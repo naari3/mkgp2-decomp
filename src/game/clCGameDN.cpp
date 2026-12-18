@@ -35,7 +35,7 @@ static const unsigned int lbl_803C3CC0[12] = {
     0x44480000, 0x00000000, 0xC5D61000, 0x43C80000, 0x00000000, 0xC5D61000,
     0x43C80000, 0x00000000, 0xC48FC000, 0x44480000, 0x00000000, 0xC48FC000,
 };
-extern const float JumpDistanceMode_rodata_803C3CF0[14] = {
+extern const float g_jumpDistanceHudPos[14] = {
     330.0f, 63.25f, 318.0f, 79.25f, 358.0f, 79.25f, 399.0f, 79.25f,
     355.0f, 38.25f, 380.0f, 38.25f, 405.0f, 38.25f,
 };
@@ -241,27 +241,27 @@ TimerDisplay::TimerDisplay(int input) {
     ResCtrl desc;
     desc.resId = 0x1b72;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[0];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[1];
+    desc.x = g_jumpDistanceHudPos[0];
+    desc.y = g_jumpDistanceHudPos[1];
     desc.z = 1.0f;
     digits[0] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = 0x1ecd;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[2];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[3];
+    desc.x = g_jumpDistanceHudPos[2];
+    desc.y = g_jumpDistanceHudPos[3];
     desc.z = 1.0f;
     digits[1] = SpriteHandle_CreateDefault(&desc, 4);
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[4];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[5];
+    desc.x = g_jumpDistanceHudPos[4];
+    desc.y = g_jumpDistanceHudPos[5];
     desc.z = 1.0f;
     digits[2] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = 0x1b73;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[6];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[7];
+    desc.x = g_jumpDistanceHudPos[6];
+    desc.y = g_jumpDistanceHudPos[7];
     desc.z = 1.0f;
     digits[3] = SpriteHandle_CreateDefault(&desc, 4);
     int digit = (input / 100) % 10;
@@ -270,8 +270,8 @@ TimerDisplay::TimerDisplay(int input) {
     if (digit != 0) id = digit + 0x1b73;
     desc.resId = id;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[8];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[9];
+    desc.x = g_jumpDistanceHudPos[8];
+    desc.y = g_jumpDistanceHudPos[9];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
     digits[4] = SpriteHandle_CreateDefault(&desc, 4);
@@ -279,16 +279,16 @@ TimerDisplay::TimerDisplay(int input) {
     ResetDesc(&desc);
     desc.resId = tens + 0x1b73;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[10];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[11];
+    desc.x = g_jumpDistanceHudPos[10];
+    desc.y = g_jumpDistanceHudPos[11];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
     digits[5] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = input % 10 + 0x1b73;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[12];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[13];
+    desc.x = g_jumpDistanceHudPos[12];
+    desc.y = g_jumpDistanceHudPos[13];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
     digits[6] = SpriteHandle_CreateDefault(&desc, 4);
@@ -669,7 +669,7 @@ extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern VObj *g_screenEffect;
-extern const float JumpDistanceMode_rodata_803C3CF0[14];
+extern const float g_jumpDistanceHudPos[14];
 void *GetRaceContextPtr();
 void ItemObjectManager_PerFrameUpdate(void *);
 
@@ -802,7 +802,7 @@ static inline void UpdateTimer(TimerDisplay *timer) {
         k = -640.0f;
         timer->slide += 0.1f;
         for (i = 0; i < 7; i++) {
-            SpriteHandle_SetPos(timer->digits[i], k * timer->slide + JumpDistanceMode_rodata_803C3CF0[i * 2], JumpDistanceMode_rodata_803C3CF0[i * 2 + 1]);
+            SpriteHandle_SetPos(timer->digits[i], k * timer->slide + g_jumpDistanceHudPos[i * 2], g_jumpDistanceHudPos[i * 2 + 1]);
         }
     }
     {

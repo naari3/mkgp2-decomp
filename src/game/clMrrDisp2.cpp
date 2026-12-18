@@ -299,7 +299,7 @@ static inline void DrawPanelItem(clMrrFace *self,float x,float y,float scale) {
 }
 
 /* Offsets of the face parts, scaled with the face. */
-extern "C" const float ItemPanelDraw_rodata_803EF5B0[12] = {
+extern "C" const float g_itemPanelFacePartOffsets[12] = {
     0.0f, 0.0f, 0.0f, -49.0f, 0.0f, -49.0f, 0.0f, -49.0f,
     27.0f, -24.0f, 0.0f, -49.0f
 };
@@ -343,26 +343,26 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     int layer=self->layer;
     ResCtrl_Clear(&rc);
     rc.resId=0xC2E;
-    rc.Show(ItemPanelDraw_rodata_803EF5B0[0]*scale+x,ItemPanelDraw_rodata_803EF5B0[1]*scale+y,1.0f);
+    rc.Show(g_itemPanelFacePartOffsets[0]*scale+x,g_itemPanelFacePartOffsets[1]*scale+y,1.0f);
     rc.SetScale(scale);
     if (visible) SpriteHandle_DrawOnce(&rc,layer);
     if (self->alias!=-1) {
         ResCtrl overlay;
         ResCtrl_Clear(&overlay);
         overlay.resId=self->alias;
-        overlay.Show(ItemPanelDraw_rodata_803EF5B0[2]*scale+x,ItemPanelDraw_rodata_803EF5B0[3]*scale+y,1.0f);
+        overlay.Show(g_itemPanelFacePartOffsets[2]*scale+x,g_itemPanelFacePartOffsets[3]*scale+y,1.0f);
         overlay.SetScaleXY(scale*lbl_806D6DE4,scale*lbl_806D6DE8);
         if (visible) SpriteHandle_DrawOnce(&overlay,layer);
     }
     if (self->texture!=-1) {
         ResCtrl extra;
         extra.resId=self->texture;
-        extra.Show(ItemPanelDraw_rodata_803EF5B0[10]*scale+x,ItemPanelDraw_rodata_803EF5B0[11]*scale+y,1.0f);
+        extra.Show(g_itemPanelFacePartOffsets[10]*scale+x,g_itemPanelFacePartOffsets[11]*scale+y,1.0f);
         extra.SetScaleXY(0.7111111f*scale,0.7155963f*scale);
         if (visible) SpriteHandle_DrawOnce(&extra,self->layer);
     }
-    float px=ItemPanelDraw_rodata_803EF5B0[4]*self->scale+x;
-    float py=ItemPanelDraw_rodata_803EF5B0[5]*self->scale+y;
+    float px=g_itemPanelFacePartOffsets[4]*self->scale+x;
+    float py=g_itemPanelFacePartOffsets[5]*self->scale+y;
     float size;
     if (self->alias<0) size=self->scale;
     else if (self->flip==0) {
@@ -374,15 +374,15 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
     rc.Show(px,py,1.0f);
     rc.SetScale(size);
     if (visible) SpriteHandle_DrawOnce(&rc,self->layer);
-    ItemPanel_DrawCaution(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
-    ItemPanel_DrawCaution(self,ItemPanelDraw_rodata_803EF5B0[4]*scale+x,ItemPanelDraw_rodata_803EF5B0[5]*scale+y,scale);
-    float mx=ItemPanelDraw_rodata_803EF5B0[6]*scale+x;
-    float my=ItemPanelDraw_rodata_803EF5B0[7]*scale+y;
+    ItemPanel_DrawCaution(self,g_itemPanelFacePartOffsets[4]*scale+x,g_itemPanelFacePartOffsets[5]*scale+y,scale);
+    ItemPanel_DrawCaution(self,g_itemPanelFacePartOffsets[4]*scale+x,g_itemPanelFacePartOffsets[5]*scale+y,scale);
+    float mx=g_itemPanelFacePartOffsets[6]*scale+x;
+    float my=g_itemPanelFacePartOffsets[7]*scale+y;
     if (self->mark) {
         DrawPanelMark(self,self->active,mx,my,scale);
     }
-    x=ItemPanelDraw_rodata_803EF5B0[8]*scale+x;
-    px=ItemPanelDraw_rodata_803EF5B0[9]*scale+y;
+    x=g_itemPanelFacePartOffsets[8]*scale+x;
+    px=g_itemPanelFacePartOffsets[9]*scale+y;
     DrawPanelItem(self,x,px,scale);
     if (PanelSuppressed(self->render)==1) self->active=saved;
 }

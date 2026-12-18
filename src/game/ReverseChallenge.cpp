@@ -209,7 +209,7 @@ extern unsigned int lbl_806D4F60;
 extern unsigned int lbl_806D4F64;
 extern unsigned int lbl_806D4F68;
 
-extern const RCQuadPtsC ReverseChallenge_rodata_80328DD8 = {
+extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
 };
 Vec3 g_reverseChallengeCamEye;
@@ -221,8 +221,8 @@ Vec3 g_reverseChallengeCamInterest;
 
 static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
 {
-    float dx = p->x - ReverseChallenge_rodata_80328DD8.p[1][0];
-    float dz = -(p->z - ReverseChallenge_rodata_80328DD8.p[1][1]);
+    float dx = p->x - g_reverseStartQuad.p[1][0];
+    float dz = -(p->z - g_reverseStartQuad.p[1][1]);
     float zero = RCF(lbl_806D4F54);
     if (dz * n[0] + dx * n[1] > zero) {
         return 0;
@@ -230,8 +230,8 @@ static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
     if (dz * n[2] + dx * n[3] > zero) {
         return 0;
     }
-    dx = p->x - ReverseChallenge_rodata_80328DD8.p[3][0];
-    dz = -(p->z - ReverseChallenge_rodata_80328DD8.p[3][1]);
+    dx = p->x - g_reverseStartQuad.p[3][0];
+    dz = -(p->z - g_reverseStartQuad.p[3][1]);
     if (dz * n[4] + dx * n[5] > zero) {
         return 0;
     }
@@ -346,14 +346,14 @@ struct RCQuadPts { float p[4][2]; };
 struct RCQuadEdges {
     float e[4][2];
     RCQuadEdges() {
-        e[0][0] = ReverseChallenge_rodata_80328DD8.p[1][0] - ReverseChallenge_rodata_80328DD8.p[0][0];
-        e[0][1] = ReverseChallenge_rodata_80328DD8.p[1][1] - ReverseChallenge_rodata_80328DD8.p[0][1];
-        e[1][0] = ReverseChallenge_rodata_80328DD8.p[2][0] - ReverseChallenge_rodata_80328DD8.p[1][0];
-        e[1][1] = ReverseChallenge_rodata_80328DD8.p[2][1] - ReverseChallenge_rodata_80328DD8.p[1][1];
-        e[2][0] = ReverseChallenge_rodata_80328DD8.p[3][0] - ReverseChallenge_rodata_80328DD8.p[2][0];
-        e[2][1] = ReverseChallenge_rodata_80328DD8.p[3][1] - ReverseChallenge_rodata_80328DD8.p[2][1];
-        e[3][0] = ReverseChallenge_rodata_80328DD8.p[0][0] - ReverseChallenge_rodata_80328DD8.p[3][0];
-        e[3][1] = ReverseChallenge_rodata_80328DD8.p[0][1] - ReverseChallenge_rodata_80328DD8.p[3][1];
+        e[0][0] = g_reverseStartQuad.p[1][0] - g_reverseStartQuad.p[0][0];
+        e[0][1] = g_reverseStartQuad.p[1][1] - g_reverseStartQuad.p[0][1];
+        e[1][0] = g_reverseStartQuad.p[2][0] - g_reverseStartQuad.p[1][0];
+        e[1][1] = g_reverseStartQuad.p[2][1] - g_reverseStartQuad.p[1][1];
+        e[2][0] = g_reverseStartQuad.p[3][0] - g_reverseStartQuad.p[2][0];
+        e[2][1] = g_reverseStartQuad.p[3][1] - g_reverseStartQuad.p[2][1];
+        e[3][0] = g_reverseStartQuad.p[0][0] - g_reverseStartQuad.p[3][0];
+        e[3][1] = g_reverseStartQuad.p[0][1] - g_reverseStartQuad.p[3][1];
     }
 };
 

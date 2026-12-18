@@ -105,7 +105,7 @@ extern const char lbl_80368C50[];
 extern const char lbl_80368C60[];
 extern const char lbl_80368C74[];
 extern const int EndingIntroSpriteIds[6];
-extern const PopupAnim resultscene_nm1_rodata_80368D80[4] __attribute__((aligned(8)));
+extern const PopupAnim g_titlePopupAnims[4] __attribute__((aligned(8)));
 
 }
 
@@ -316,7 +316,7 @@ typedef struct {
 } PopupInfo;
 
 extern PopupInfo *resultscene_nm1_data_806CF908[2];
-extern const PopupAnim resultscene_nm1_rodata_80368D80[];
+extern const PopupAnim g_titlePopupAnims[];
 extern int isJapanese(void);
 extern void **PtrVec_At(void *v, int i);
 extern unsigned char SpriteAnim_IsPlaying2(void *s);
