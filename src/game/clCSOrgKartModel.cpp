@@ -32,12 +32,6 @@ void *operator new(size_t size);
 void operator delete(void *p) throw();
 
 extern "C" {
-extern char lbl_806DAFD8[7];
-extern char lbl_806DAFE0[5];
-extern const float lbl_806DAFE8;
-extern const float lbl_806DAFEC;
-extern const float lbl_806DAFF0;
-extern const float lbl_806DAFF4;
 void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
@@ -71,7 +65,7 @@ int sprintf(char *buf, const char *fmt, ...);
 
 static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806DAFD8, 0x25D, lbl_806DAFE0);
+        __assert("jobj.h", 0x25D, "jobj");
     }
     unsigned int flags = jobj->flags;
     unsigned char dirty = 0;
@@ -83,7 +77,7 @@ static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
 
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806DAFD8, 0x47C, lbl_806DAFE0);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (JObjMtxIsDirty(jobj)) {
@@ -94,7 +88,7 @@ static inline void JObjSetupMatrix(HSD_JObj *jobj) {
 
 static inline void JObjGetTranslation(HSD_JObj *jobj, Vec3 *t) {
     if (jobj == 0) {
-        __assert(lbl_806DAFD8, 0x3E4, lbl_806DAFE0);
+        __assert("jobj.h", 0x3E4, "jobj");
     }
     t->x = jobj->translate.x;
     t->y = jobj->translate.y;
@@ -103,7 +97,7 @@ static inline void JObjGetTranslation(HSD_JObj *jobj, Vec3 *t) {
 
 static inline void JObjSetTranslate(HSD_JObj *jobj, Vec3 *t) {
     if (jobj == 0) {
-        __assert(lbl_806DAFD8, 0x3A9, lbl_806DAFE0);
+        __assert("jobj.h", 0x3A9, "jobj");
     }
     jobj->translate.x = t->x;
     jobj->translate.y = t->y;
@@ -119,37 +113,9 @@ static inline void JObjSetTranslate(HSD_JObj *jobj, Vec3 *t) {
 #include "game/types/clCSOrgKartModel.h"
 
 static const int animIds[4] = {0, 5, 42, 43};
-static const char pool_803C4E70[9] = "mspacman";
-static const char pool_803C4E7C[22] = "sp_tire_set_mario.dat";
-static const char pool_803C4E94[22] = "sp_tire_set_luigi.dat";
-static const char pool_803C4EAC[22] = "sp_tire_set_wario.dat";
-static const char pool_803C4EC4[22] = "sp_tire_set_peach.dat";
-static const char pool_803C4EDC[22] = "sp_tire_set_koopa.dat";
-static const char pool_803C4EF4[24] = "sp_tire_set_kinopio.dat";
-static const char pool_803C4F0C[23] = "sp_tire_set_donkey.dat";
-static const char pool_803C4F24[22] = "sp_tire_set_yoshi.dat";
-static const char pool_803C4F3C[23] = "sp_tire_set_pacman.dat";
-static const char pool_803C4F54[25] = "sp_tire_set_mspacman.dat";
-static const char pool_803C4F70[24] = "sp_tire_set_monster.dat";
-static const char pool_803C4F88[24] = "sp_tire_set_waluigi.dat";
-static const char pool_803C4FA0[24] = "sp_tire_set_mametch.dat";
 
-extern "C" {
-extern const char lbl_806DAF78[];
-extern const char lbl_806DAF80[];
-extern const char lbl_806DAF88[];
-extern const char lbl_806DAF90[];
-extern const char lbl_806DAF98[];
-extern const char lbl_806DAFA0[];
-extern const char lbl_806DAFA8[];
-extern const char lbl_806DAFB0[];
-extern const char lbl_806DAFB8[];
-extern const char lbl_806DAFC0[];
-extern const char lbl_806DAFC8[];
-extern const char lbl_806DAFD0[];
-}
-static const char *drivers[13] = {lbl_806DAF78, lbl_806DAF80, lbl_806DAF88, lbl_806DAF90, lbl_806DAF98, lbl_806DAFA0, lbl_806DAFA8, lbl_806DAFB0, lbl_806DAFB8, pool_803C4E70, lbl_806DAFC0, lbl_806DAFC8, lbl_806DAFD0};
-static const char *tireFiles[13] = {pool_803C4E7C, pool_803C4E94, pool_803C4EAC, pool_803C4EC4, pool_803C4EDC, pool_803C4EF4, pool_803C4F0C, pool_803C4F24, pool_803C4F3C, pool_803C4F54, pool_803C4F70, pool_803C4F88, pool_803C4FA0};
+static const char *drivers[13] = {"mario", "luigi", "wario", "peach", "koopa", "kinopio", "donkey", "yoshi", "pacman", "mspacman", "monster", "waluigi", "mametch"};
+static const char *tireFiles[13] = {"sp_tire_set_mario.dat", "sp_tire_set_luigi.dat", "sp_tire_set_wario.dat", "sp_tire_set_peach.dat", "sp_tire_set_koopa.dat", "sp_tire_set_kinopio.dat", "sp_tire_set_donkey.dat", "sp_tire_set_yoshi.dat", "sp_tire_set_pacman.dat", "sp_tire_set_mspacman.dat", "sp_tire_set_monster.dat", "sp_tire_set_waluigi.dat", "sp_tire_set_mametch.dat"};
 
 
 #pragma push
@@ -157,12 +123,12 @@ static const char *tireFiles[13] = {pool_803C4E7C, pool_803C4E94, pool_803C4EAC,
 clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
-    viewX = lbl_806DAFE8;
-    viewY = lbl_806DAFE8;
+    viewX = 0.0f;
+    viewY = 0.0f;
     character = character_;
     animSel = 0;
-    animTime = lbl_806DAFE8;
-    animEnd = lbl_806DAFF0;
+    animTime = 0.0f;
+    animEnd = 60.0f;
     kart = 0;
     tires = 0;
     driver = 0;
@@ -184,12 +150,12 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     if (withDriver == 1) {
         driver = new clNormal3D(cd->driverFile, flag);
         driverAnim = new clNormal3D(cd->animFile, 0);
-        clNormal3D_SetScale(driver, lbl_806DAFE8, 0, lbl_806DAFEC, lbl_806DAFE8, lbl_806DAFE8);
+        clNormal3D_SetScale(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (character) {
         case 3:
             ponyJoint = ResolveJointByName(driver, "chara_peach_pony_null_joint");
             pony = new clNormal3D("pony.dat", flag);
-            clNormal3D_SetScale(pony, lbl_806DAFE8, 0, lbl_806DAFEC, lbl_806DAFE8, lbl_806DAFF4);
+            clNormal3D_SetScale(pony, 0.0f, 0, 1.0f, 0.0f, 30.0f);
             break;
         }
         sprintf(buf, "chara_%s_hand_goo_joint", drivers[character]);
@@ -256,8 +222,8 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         for (int i = 0; i < 4; id++, i++) {
             anims[i] = new clNormal3D(cd->anims[*id], 0);
         }
-        clNormal3D_SetScale(driverAnim, lbl_806DAFF4, anims[0], lbl_806DAFE8, lbl_806DAFE8, lbl_806DAFE8);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), lbl_806DAFE8, 0);
+        clNormal3D_SetScale(driverAnim, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
+        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
             clNormal3D_SetFlags(kart, 0x40000000, 0);
             clNormal3D_SetFlags(driver, 0x40000000, 0);
@@ -305,16 +271,17 @@ void clCSOrgKartModel::Update() {
         } else {
             a = anims[1];
         }
-        clNormal3D_SetScale(driverAnim, animTime, a, lbl_806DAFE8, lbl_806DAFE8, lbl_806DAFE8);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), lbl_806DAFE8, 0);
+        clNormal3D_SetScale(driverAnim, animTime, a, 0.0f, 0.0f, 0.0f);
+        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), 0.0f, 0);
         Object_DriveAnimMatrix(driver);
         if (pony != 0) {
             clNormal3D_Exec(pony);
         }
-        float t = animTime + lbl_806DAFEC;
+        float t = animTime;
+        t += 1.0f;
         animTime = t;
         if (t >= animEnd) {
-            animTime = lbl_806DAFE8;
+            animTime = 0.0f;
         }
     }
 }

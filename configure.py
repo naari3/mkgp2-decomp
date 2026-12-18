@@ -863,7 +863,7 @@ config.libs = [
             Object(Matching, "game/clCpop.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/clCrsDisp.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/FlashFx.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
-            Object(Matching, "game/clCSOrgKartModel.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto", "-RTTI on"]),
+            Object(Matching, "game/clCSOrgKartModel.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred,auto", "-RTTI on", "-rostr"]),
             Object(Matching, "game/clCSPartsContPlayerBT.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             MslObject(Matching, "game/clCSSceneAccoladeTA.cpp", extab_padding=b"\xc7\x02", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto", *cflags_msl_cpp]),
             Object(Matching, "game/clCSSceneChangeSingle.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
