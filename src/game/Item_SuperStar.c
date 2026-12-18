@@ -18,14 +18,9 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float *m, Vec v) { Mtx
 #endif
 extern float Mtx44_GetYawOfPosZ(float *m);
 extern float BuildOrientationFromYaw(float a);
-extern const float lbl_806D69A8;
-extern const float lbl_806D69AC;
-extern const float lbl_806D69B0;
 extern float g_superStarRiseAccel;
 extern float g_superStarFadeHeight;
-extern const float lbl_806D69B4;
 extern float g_superStarVelDecay;
-extern const float lbl_806D69B8;
 
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -35,15 +30,15 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        sub->u14.f = lbl_806D69A8;
-        sub->u18.f = lbl_806D69A8;
+        sub->u14.f = 0.0f;
+        sub->u18.f = 0.0f;
         sub->timers[0] = 0;
         self->step++;
     case 1:
-        sub->u18.f += lbl_806D69AC;
-        if (lbl_806D69B0 < sub->u18.f) {
-            sub->u18.f = lbl_806D69A8;
-            sub->u1C.f = lbl_806D69A8;
+        sub->u18.f += 0.69813156f;
+        if (12.740901f < sub->u18.f) {
+            sub->u18.f = 0.0f;
+            sub->u1C.f = 0.0f;
             self->step++;
         }
         break;
@@ -51,8 +46,8 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         sub->u1C.f += g_superStarRiseAccel;
         sub->u14.f += sub->u1C.f;
         if (g_superStarFadeHeight < sub->u18.f) {
-            self->sprite.alpha = self->sprite.alpha - lbl_806D69B4;
-            if (self->sprite.alpha < lbl_806D69A8) {
+            self->sprite.alpha = self->sprite.alpha - 0.1f;
+            if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -75,7 +70,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         v.y += sub->u14.f;
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_TransformVec3(&self->position, m, v);
-        self->rotation.y = BuildOrientationFromYaw(sub->u18.f + (lbl_806D69B8 + Mtx44_GetYawOfPosZ(m)));
+        self->rotation.y = BuildOrientationFromYaw(sub->u18.f + (3.141592f + Mtx44_GetYawOfPosZ(m)));
     }
 }
 
@@ -120,7 +115,6 @@ extern void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned int g_superStarSpriteClass;
 extern float g_superStarHandScale;
 extern float g_superStarSparkScale;
-extern const float lbl_806D69BC;
 SparkOffsets g_superStarHandOffsets = {
     { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
 };
@@ -132,7 +126,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
     case 1:
         sub->launch = 0;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-        self->sprite.alpha = lbl_806D69BC;
+        self->sprite.alpha = 1.0f;
         if (sub->driver) {
             float m[16];
             Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
@@ -158,7 +152,7 @@ void Item_Tick_SuperStar(ItemObject *self)
     switch (self->state) {
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, g_superStarSpriteClass);
-        self->sprite.alpha = lbl_806D69A8;
+        self->sprite.alpha = 0.0f;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->state = 1;
@@ -189,7 +183,7 @@ void Item_Tick_SuperStar(ItemObject *self)
         if (self->sprite.animated) {
             Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, self->sprite.alpha);
         } else {
-            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, lbl_806D69A8);
+            Effect_SparkSpray_PlaceChildren(sub->fx, pos, self->scale * g_superStarSparkScale, 0.0f);
         }
     }
     if (sub->timers[0]) (sub->timers[0])--;

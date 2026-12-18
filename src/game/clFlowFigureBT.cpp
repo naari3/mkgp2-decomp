@@ -6,7 +6,6 @@
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 
-
 #include "game/types/Sprite.h"
 
 #include "game/types/clInputInterface.h"
@@ -22,24 +21,6 @@ extern int g_gameMode;
 int g_figureBTPeerCountFrames[5] = {
     6936, 6937, 6938, 6939, 7874
 };
-extern const float lbl_806DAC58;
-extern const float lbl_806DAC5C;
-extern const float lbl_806DAC68;
-extern const float lbl_806DAC6C;
-extern const float lbl_806DAC70;
-extern const float lbl_806DAC74;
-extern const float lbl_806DAC78;
-extern const float lbl_806DAC7C;
-extern const float lbl_806DAC80;
-extern const float lbl_806DAC84;
-extern const float lbl_806DAC88;
-extern const float lbl_806DAC8C;
-extern const float lbl_806DAC90;
-extern const float lbl_806DAC94;
-extern const float lbl_806DAC98;
-extern const float lbl_806DAC9C;
-extern const float lbl_806DACA0;
-extern const float lbl_806DACA4;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 void SetRumbleMode(int a, int b, int c);
@@ -102,7 +83,7 @@ int clFlowFigureBT::Step() {
             go = 1;
         }
     }
-    if (sync <= lbl_806DAC58 || PcbSync_CountPeersAtSyncTargetPair_1_or_2() == 0) {
+    if (sync <= 0.0f || PcbSync_CountPeersAtSyncTargetPair_1_or_2() == 0) {
         state = 2;
         SetSyncTarget(state);
         SetLocalPcbRole(0);
@@ -117,7 +98,7 @@ int clFlowFigureBT::Step() {
         }
         if (ok) {
             SetRumbleMode(0, 1, 1);
-            if (sync <= lbl_806DAC5C || in->GetHeld(0x400)) {
+            if (sync <= 0.5f || in->GetHeld(0x400)) {
                 SetLocalPcbRole(0);
                 g_gameMode = 0;
                 SetTimerModeEnabled(0);
@@ -146,14 +127,14 @@ void clFlowFigureBT::Draw() {
         SpriteAnim_Draw(sprites[3]);
     } else {
         SprSlot_Create(0x1E86, 4, 0, 0, 0);
-        SprSlot_SetPos(lbl_806DAC68, lbl_806DAC6C);
+        SprSlot_SetPos(320.0f, 223.0f);
         SprSlot_Commit();
         SprSlot_Create(0x1B4C, 4, 0, 0, 0);
-        SprSlot_SetPos(lbl_806DAC68, lbl_806DAC70);
+        SprSlot_SetPos(320.0f, 226.0f);
         SprSlot_Commit();
         if (sprites[4] != 0) {
             SprSlot_Create(0x1597, 4, 0, 0, 0);
-            SprSlot_SetPos(lbl_806DAC74, lbl_806DAC78);
+            SprSlot_SetPos(160.0f, 403.0f);
             SprSlot_Commit();
             SpriteAnim_Draw(sprites[4]);
         }
@@ -161,7 +142,7 @@ void clFlowFigureBT::Draw() {
     if (sprites[1] != 0) {
         SpriteAnim_Draw(sprites[1]);
     }
-    if (sync < lbl_806DAC7C && sprites[2] != 0) {
+    if (sync < 6.0f && sprites[2] != 0) {
         SpriteAnim_Draw(sprites[2]);
     }
 }
@@ -172,21 +153,21 @@ int clFlowFigureBT::Update() {
 
     RumbleUpdate();
     now = OSGetTime();
-    if (OSTicksToMilliseconds(now - startTime) / lbl_806DAC80 >= lbl_806DAC84) {
+    if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 4.0f) {
         startTime = now;
         PlaySoundDSP(0x271);
     }
     if (sprites[0] != 0) {
-        Sprite_AdvanceAnim(sprites[0], lbl_806DAC88);
+        Sprite_AdvanceAnim(sprites[0], 0.0165f);
     }
     if (sprites[3] != 0) {
-        if (!Sprite_AdvanceAnim(sprites[3], lbl_806DAC88)) {
+        if (!Sprite_AdvanceAnim(sprites[3], 0.0165f)) {
             Sprite_Destroy(sprites[3], 1);
             sprites[3] = 0;
         }
     }
     if (sprites[4] != 0) {
-        Sprite_AdvanceAnim(sprites[4], lbl_806DAC88);
+        Sprite_AdvanceAnim(sprites[4], 0.0165f);
     }
     n = CountPeersInBattleWithRole(role);
     if (peerCount != n) {
@@ -199,8 +180,8 @@ int clFlowFigureBT::Update() {
     FlowTimer_Set(sync);
     {
         float s = sync;
-        if (s < lbl_806DAC7C && sprites[2] != 0) {
-            Sprite_SetAnimTime(sprites[2], lbl_806DAC7C - s);
+        if (s < 6.0f && sprites[2] != 0) {
+            Sprite_SetAnimTime(sprites[2], 6.0f - s);
         }
     }
     return Step();
@@ -224,7 +205,7 @@ clFlowFigureBT::~clFlowFigureBT() {
     Sprite_Destroy(sprites[2], 1);
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
-    FlowTimer_Set(lbl_806DAC8C);
+    FlowTimer_Set((-1.0f));
 }
 
 clFlowFigureBT::clFlowFigureBT() {
@@ -234,10 +215,10 @@ clFlowFigureBT::clFlowFigureBT() {
     PreloadResource(0x1B4C);
     PreloadResource(0x1E86);
     sprites[0] = new Sprite(0x1E2, 1, 0);
-    sprites[1] = new Sprite(0x1E4, 1, lbl_806DAC90, lbl_806DAC94, lbl_806DAC98, lbl_806DAC98, lbl_806DAC58, lbl_806DAC98);
-    sprites[2] = new Sprite(0x5B, 0, lbl_806DAC68, lbl_806DAC9C, lbl_806DAC98, lbl_806DAC98, lbl_806DAC58, lbl_806DAC98);
-    sprites[3] = new Sprite(0x10, 0, lbl_806DAC68, lbl_806DAC6C, lbl_806DAC98, lbl_806DAC98, lbl_806DAC58, lbl_806DAC98);
-    sprites[4] = new Sprite(0x14, 1, lbl_806DACA0, lbl_806DACA4, lbl_806DAC98, lbl_806DAC98, lbl_806DAC58, lbl_806DAC98);
+    sprites[1] = new Sprite(0x1E4, 1, 180.0f, 56.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprites[2] = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprites[3] = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    sprites[4] = new Sprite(0x14, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     peerCount = CountPeersInBattleWithRole(role);
     sync = PcbSyncTable_GetMyValue();

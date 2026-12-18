@@ -17,9 +17,6 @@ unsigned char SpriteAnim_IsPlaying(Sprite *sprite);
 void SpriteAnim_Draw(Sprite *sprite);
 int SpriteAnim_Release(Sprite *sprite);
 void SpriteAnim_Preload(Sprite *sprite);
-extern const float lbl_806DABF8;
-extern const float lbl_806DABFC;
-extern const float lbl_806DAC00;
 ItemDisplay *g_pItemDisplay;
 void Sprite_Destroy(Sprite *sprite, int flag);
 void MemoryManager_TimedFree(void *p);
@@ -64,7 +61,7 @@ extern "C" void ItemDisplay_Start(ItemDisplay *self, int item) {
     }
     self->currentItemId = item;
     self->pendingItemId = -1;
-    Sprite_SetPos(self->sprite, lbl_806DABF8, lbl_806DABFC);
+    Sprite_SetPos(self->sprite, (-26.0f), 45.0f);
     self->sprite->layer = self->styleId;
 }
 
@@ -103,7 +100,7 @@ extern "C" void ItemDisplay_Update(ItemDisplay *self) {
         break;
     }
     if (self->sprite != 0) {
-        Sprite_AdvanceAnim(self->sprite, lbl_806DAC00);
+        Sprite_AdvanceAnim(self->sprite, 0.0165f);
     }
 }
 

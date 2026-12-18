@@ -144,9 +144,6 @@ void Item_Tick_UniboAttached(ItemObject *self)
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern float lbl_806D6D28;
-extern float lbl_806D6D3C;
-extern float lbl_806D6D4C;
 
 void Item_Tick_Unibo(ItemObject *self)
 {
@@ -158,7 +155,7 @@ void Item_Tick_Unibo(ItemObject *self)
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, 0x84);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->sprite.alpha = lbl_806D6D28;
+        self->sprite.alpha = 0.0f;
         self->state = 1;
     case 1:
         break;
@@ -181,7 +178,7 @@ void Item_Tick_Unibo(ItemObject *self)
         }
         SpriteSlot_Container_Free(self);
     } else {
-        GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D6D3C, lbl_806D6D28, lbl_806D6D4C, self, 1);
+        GabyouItem_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
     }
 }
 

@@ -26,7 +26,6 @@ unsigned char IsRaceStarted();
 int KartItem_CancelAndQueueDefault(int);
 int KartItem_CancelIfNotForced(int);
 }
-extern const float lbl_806DA3D8;
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/types/clEnemyItemDegu.h"
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
@@ -61,7 +60,7 @@ void clEnemyItemDegu::Tick() {
                     }
                 }
                 obj->targetId = -1;
-                obj->distance = lbl_806DA3D8;
+                obj->distance = 0.0f;
                 obj->target = 0;
                 obj->targetDriver = 0;
                 targetId = -1;

@@ -17,7 +17,6 @@ extern "C" {
 int g_creditHudMode;
 int g_creditHudSlot;
 extern BackupData g_backupData;
-extern const float lbl_806DAF30;
 unsigned int CreditMgr_PollAcceptor(void);
 int CreditMgr_GetCoinCount(int slot, int mode);
 int CreditMgr_GetCoinsPerCredit(int mode);
@@ -62,7 +61,7 @@ void CreditHud::Update() {
             *per1 = 0x1ECD;
         }
     }
-    Sprite_AdvanceAnim(sprite.p, lbl_806DAF30);
+    Sprite_AdvanceAnim(sprite.p, 0.0165f);
 }
 
 extern "C" void CreditHud_SetActiveSlot(int value) {
@@ -70,8 +69,6 @@ extern "C" void CreditHud_SetActiveSlot(int value) {
 }
 
 extern "C" {
-extern const float lbl_806DAF34;
-extern const float lbl_806DAF38;
 void ReleaseResource(int res);
 short *SpriteAnim_FindParam(Sprite *s, int id);
 }
@@ -82,7 +79,7 @@ CreditHud::~CreditHud() {
 
 CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E, 1, 0)) {
     sprite.p->layer = 7;
-    sprite.p->SetPos(lbl_806DAF34, lbl_806DAF38);
+    sprite.p->SetPos(560.0f, 453.0f);
     coin10 = SpriteAnim_FindParam(sprite.p, 0x1D63);
     coin1 = SpriteAnim_FindParam(sprite.p, 0x1D64);
     per10 = SpriteAnim_FindParam(sprite.p, 0x1D65);

@@ -88,9 +88,6 @@ public:
 extern "C" {
 void DrawText(void *, int, int, int, float, const char *, ...);
 void DisplayContext_Flush(void *);
-extern const float lbl_806D2B58;
-extern const char lbl_806D2B5C[5];
-extern const char lbl_806D2B64[2];
 }
 struct MiyoshiDisplay {
     DebugDisplayContext context;
@@ -216,23 +213,23 @@ static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
     int y;
 
     state = g_miyoshiState;
-    DrawText(context, 14, 24, 7, lbl_806D2B58, "CARD CREATE");
-    DrawText(context, 28, 72, 7, lbl_806D2B58, "CHR           %s", sMiyChara[state->character]);
-    DrawText(context, 28, 96, 7, lbl_806D2B58, "50CC CLEAR    %s", sMiyCC0[state->cc0]);
-    DrawText(context, 28, 120, 7, lbl_806D2B58, "100CC CLEAR   %s", sMiyCC1[state->cc1]);
-    DrawText(context, 28, 144, 7, lbl_806D2B58, "150CC CLEAR   %s", sMiyCC2[state->cc2]);
-    DrawText(context, 28, 168, 7, lbl_806D2B58, "USED          %s", sMiyUsedNames[state->flag0 != 0]);
-    DrawText(context, 28, 192, 7, lbl_806D2B58, "GOLD          %s", sMiyGoldNames[state->flag1 != 0]);
-    DrawText(context, 28, 216, 7, lbl_806D2B58, "LOCATION TEST %s", sMiyLocTestNames[state->flag2 != 0]);
-    DrawText(context, 28, 240, 7, lbl_806D2B58, "WINS          %d", sMiyWins[state->kart]);
+    DrawText(context, 14, 24, 7, 1.0f, "CARD CREATE");
+    DrawText(context, 28, 72, 7, 1.0f, "CHR           %s", sMiyChara[state->character]);
+    DrawText(context, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sMiyCC0[state->cc0]);
+    DrawText(context, 28, 120, 7, 1.0f, "100CC CLEAR   %s", sMiyCC1[state->cc1]);
+    DrawText(context, 28, 144, 7, 1.0f, "150CC CLEAR   %s", sMiyCC2[state->cc2]);
+    DrawText(context, 28, 168, 7, 1.0f, "USED          %s", sMiyUsedNames[state->flag0 != 0]);
+    DrawText(context, 28, 192, 7, 1.0f, "GOLD          %s", sMiyGoldNames[state->flag1 != 0]);
+    DrawText(context, 28, 216, 7, 1.0f, "LOCATION TEST %s", sMiyLocTestNames[state->flag2 != 0]);
+    DrawText(context, 28, 240, 7, 1.0f, "WINS          %d", sMiyWins[state->kart]);
     if (state->points <= 0) {
         points = 0;
     } else {
         points = state->points * 100 - 1;
     }
-    DrawText(context, 28, 264, 7, lbl_806D2B58, "MILAGE        %d", points);
-    DrawText(context, 28, 288, 7, lbl_806D2B58, "NORMAL ITEM   %s", sMiyItemModeNames[state->flag3 != 0]);
-    DrawText(context, 28, 312, 7, lbl_806D2B58, lbl_806D2B5C);
+    DrawText(context, 28, 264, 7, 1.0f, "MILAGE        %d", points);
+    DrawText(context, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sMiyItemModeNames[state->flag3 != 0]);
+    DrawText(context, 28, 312, 7, 1.0f, "EXIT");
     if (state->selection == 10) {
         y = 312;
     } else {
@@ -240,7 +237,7 @@ static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
     }
     state->counter &= 31;
     if (state->counter < 24) {
-        DrawText(context, 14, y, 7, lbl_806D2B58, lbl_806D2B64);
+        DrawText(context, 14, y, 7, 1.0f, "*");
     }
     Miyoshi_EnsureContext();
     DisplayContext_Flush(g_displayContext);
@@ -249,6 +246,4 @@ void clMiyoshi::Draw() {
     Miyoshi_EnsureContext();
     Miyoshi_DrawMenu(g_displayContext);
 }
-
-
 
