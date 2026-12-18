@@ -14,4 +14,12 @@ typedef struct TerrainGrid {
     TerrainCell *cells;
 } TerrainGrid;
 
+/* What Collision_SetGlobalData stores for the course: the grid and its
+ * second argument (0 from every caller; nothing reads it). Terrain.c defines
+ * the object. */
+typedef struct CollisionGlobals {
+    TerrainGrid *grid;
+    void *arg;
+} CollisionGlobals;
+
 #endif /* GAME_TYPES_TERRAINGRID_H */

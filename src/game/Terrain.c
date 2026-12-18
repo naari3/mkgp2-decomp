@@ -18,7 +18,7 @@ extern "C" {
 #include "game/types/TerrainGrid.h"
 
 extern "C" {
-extern TerrainGrid *g_collisionData;
+extern CollisionGlobals g_collisionData;
 extern const float lbl_806D2388;
 extern const float lbl_806D238C;
 extern const float lbl_806D2398;
@@ -71,7 +71,7 @@ static inline float Terrain_InitHeight(const float *pos, float *height)
 
 static inline TerrainGrid *Terrain_ReadGrid(const volatile float *pos, float &z)
 {
-    TerrainGrid *volatile &grid = g_collisionData;
+    TerrainGrid *volatile &grid = g_collisionData.grid;
     z = pos[2];
     return grid;
 }
@@ -95,7 +95,7 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
     float bestNormal[3];
     unsigned int bestAttr;
 
-    if (g_collisionData == 0) {
+    if (g_collisionData.grid == 0) {
         return 0;
     }
     x = Terrain_InitHeight(pos, outHeight);
@@ -186,7 +186,7 @@ extern "C" {
 extern "C" unsigned char Terrain_GetGroundHeight(float *pos, float *outHeight, float *outNormal, unsigned int *outAttr)
 {
     ScopedTimer timer(0x10);
-    TerrainGrid *grid = g_collisionData;
+    TerrainGrid *grid = g_collisionData.grid;
     int col;
     int row;
     TerrainTri *tri;
@@ -317,13 +317,13 @@ extern "C" unsigned char Terrain_RaycastWall(const Vec3 *from, const Vec3 *to, V
  * and floating-point temporaries.
  */
 
-extern TerrainGrid *g_collisionData;
+extern CollisionGlobals g_collisionData;
 extern const float lbl_806D2388;
 
 unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, float y, float z)
 {
-    int col = (x + g_collisionData->offsetX) / g_collisionData->cellWidth;
-    int row = (z + g_collisionData->offsetZ) / g_collisionData->cellDepth;
+    int col = (x + g_collisionData.grid->offsetX) / g_collisionData.grid->cellWidth;
+    int row = (z + g_collisionData.grid->offsetZ) / g_collisionData.grid->cellDepth;
     TerrainTri *tri;
     TerrainTri *triangles;
     int count;
@@ -331,12 +331,12 @@ unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, f
 
     stepper->samples[stepper->index].cell = 0;
     stepper->samples[stepper->index].triangle = 0;
-    if (col < 0 || row < 0 || col >= g_collisionData->width || row >= g_collisionData->height) {
+    if (col < 0 || row < 0 || col >= g_collisionData.grid->width || row >= g_collisionData.grid->height) {
         return 0;
     }
-    stepper->samples[stepper->index].cell = &g_collisionData->cells[row * g_collisionData->width + col];
-    triangles = g_collisionData->cells[row * g_collisionData->width + col].tris;
-    count = g_collisionData->cells[row * g_collisionData->width + col].triCount;
+    stepper->samples[stepper->index].cell = &g_collisionData.grid->cells[row * g_collisionData.grid->width + col];
+    triangles = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].tris;
+    count = g_collisionData.grid->cells[row * g_collisionData.grid->width + col].triCount;
     for (i = 0; i < count; i++) {
         tri = &triangles[i];
         if (tri->minX <= x && tri->maxX >= x && tri->minZ <= z && tri->maxZ >= z) {
@@ -482,11 +482,13 @@ unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCell *list, Te
 }
 #pragma pop
 
-/* g_collisionData is two words (sdata_806CED58.c): the grid, then b. */
+/* The course's collision data. An aggregate initialised with zeros, which
+ * is why it lies in .sdata (0x806CED58) and not in .sbss. */
+CollisionGlobals g_collisionData = { 0, 0 };
+
 void Collision_SetGlobalData(void *a, void *b) {
-    void **data = (void **)&g_collisionData;
-    data[0] = a;
-    data[1] = b;
+    g_collisionData.grid = (TerrainGrid *)a;
+    g_collisionData.arg = b;
 }
 
 /* Two-sample position stepping against the course terrain, 0x800364D8..0x80036710. */

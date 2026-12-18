@@ -2520,8 +2520,9 @@ region it gives the zero template plus stores (`Vec pos = { x, y, z };`).
 
 Explicit `= 0` on a scalar goes to .sbss, not .sdata; an aggregate
 `= { 0, 0 }` goes to .sdata (g_frameHooks). `g_collisionData` (8 bytes of
-zeros in .sdata, read as one pointer) therefore stays in autodata: its real
-type is an aggregate nobody has seen the second half of.
+zeros in .sdata, read as one pointer) is such an aggregate: since 12-18
+Terrain.c defines it as `CollisionGlobals { grid, arg }`, the two words
+Collision_SetGlobalData stores (sdata_806CED58.c is gone).
 
 An object nothing references is dropped by the linker with its unit: list it
 under `force_active` in config/GNLJ82/config.yml (a `force_active` word in
@@ -2742,6 +2743,13 @@ sits in front of the first function's own constants is a dropped function.
   initializer from the target. With literals, `volume * (b2F * 0.0078125f)`
   converts volume first; `float gain = 0.0078125f;` and `b2F * gain` keeps
   the target's order.
+- WeatherSystem.c: the cup BGM lists are `static const int [2]` arrays at
+  file scope; own_pool refuses non-float objects, own_pool_manual takes them.
+- RaceVoice.c (C): the three "behind you" phrase ids (6 bytes) open the pool,
+  so they are a file-scope `static const VoiceList3` (ASSUMED), and the
+  per-frame tick's 8-second item-call timeout (1000, 8) stands before
+  TickItemAttackCall's 2.5: a plain `static int BgmStateTimedOut(void)`
+  defined just before TickItemAttackCall, expanded at both call sites.
 
 ## Tables back in their units (thread B, 12-18)
 
@@ -2946,3 +2954,14 @@ linker removes it from .text and only the constants remain.
   the new unit gets that pair.
 - tools/data_order.json and docs/notes/rtti_classes.* name the unit of a
   table: update them when a table moves.
+
+## Small things from 2026-12-18
+
+- `tools/extab_renumber.py --write` puts the entry of a NEW unit at the end
+  of tools/extab_user_renames.json. Every lane that adds a unit does the
+  same, so the next rebase conflicts there. Move the new entry next to a
+  neighbour unit's entry before committing (text edit, then `json.loads`).
+- land.sh stopping with "rebase conflict" leaves the rebase open: resolve,
+  `git add`, `GIT_EDITOR=true git rebase --continue`, reconfigure, rerun the
+  chain. Do not chain the landing behind `&&` after a rebase that can fail:
+  a failed step skips the log reset and the old LANDED line is still there.
