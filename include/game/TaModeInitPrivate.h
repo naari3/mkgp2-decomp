@@ -41,17 +41,10 @@ void operator delete(void *);
 
 extern "C" {
 extern char RaceScene_rodata_803211D8[];
-extern const char lbl_806D4800[4];  /* "map" */
-extern const char lbl_806D4804[6];  /* "light" */
-extern const char lbl_806D480C[8];  /* "itembox" */
-extern const char lbl_806D4814[5];  /* "coin" */
-extern const char lbl_806D481C[7];  /* "center" */
-extern const char lbl_806D4828[8];  /* "sprite2" */
 extern const float lbl_806D47DC;
 extern const float lbl_806D47E0;
 extern const float lbl_806D47EC;
 extern const float lbl_806D47F4;
-extern const float lbl_806D4824;
 
 extern int *HSD_RandSeedPtr;
 extern int g_raceSceneContextSwitch;

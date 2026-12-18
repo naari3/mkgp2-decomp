@@ -98,17 +98,10 @@ extern const float RaceScene_rodata_803211D8[255] = {
 
 extern "C" {
 
-extern const char lbl_806D4800[4];  /* "map" */
-extern const char lbl_806D4804[6];  /* "light" */
-extern const char lbl_806D480C[8];  /* "itembox" */
-extern const char lbl_806D4814[5];  /* "coin" */
-extern const char lbl_806D481C[7];  /* "center" */
-extern const char lbl_806D4828[8];  /* "sprite2" */
 extern const float lbl_806D47DC;
 extern const float lbl_806D47E0;
 extern const float lbl_806D47EC;
 extern const float lbl_806D47F4;
-extern const float lbl_806D4824;
 /* Laps, time limit and lap bonus by cup, cc class and round length
  * (normal, long) (.data). */
 RaceParams kRaceParamsTable[8][3][2] = {
@@ -532,11 +525,11 @@ clGameSingle::clGameSingle()
     CourseObjectManager_Init();
     heap = HeapStats_DumpForTag("EffectWorkInit()", heap);
     environment = new CourseEnvironment;
-    heap = HeapStats_DumpForTag(lbl_806D4800, heap);
+    heap = HeapStats_DumpForTag("map", heap);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     heap = HeapStats_DumpForTag("map manager", heap);
     g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
-    heap = HeapStats_DumpForTag(lbl_806D4804, heap);
+    heap = HeapStats_DumpForTag("light", heap);
     camera = new clShadow(lbl_806D47E0, lbl_806D47DC, 0x200, 0x200, g_raceRenderTarget);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
@@ -544,9 +537,9 @@ clGameSingle::clGameSingle()
     ProcessSystemTick("OK shadow!");
     RankingTable_Init(GetRaceContextPtr());
     SoundDriver_GetOrCreate(GetCourseBgmEntry());
-    heap = HeapStats_DumpForTag(lbl_806D480C, heap);
+    heap = HeapStats_DumpForTag("itembox", heap);
     CoinSystem_Init(0, 2);
-    heap = HeapStats_DumpForTag(lbl_806D4814, heap);
+    heap = HeapStats_DumpForTag("coin", heap);
     g_playerKartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     g_kartStartSlot = g_playerKartSlot;
     GetStartPosition(g_playerKartSlot, &startX, 0, &startY);
@@ -569,7 +562,7 @@ clGameSingle::clGameSingle()
         g_pathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0],
                                         CarObject_GetRenderObj(g_carObjects[0]), &m[12], &m[13], &m[14]);
     }
-    heap = HeapStats_DumpForTag(lbl_806D481C, heap);
+    heap = HeapStats_DumpForTag("center", heap);
     lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot, lbl_806D47EC, lbl_806D47EC, lbl_806D47EC);
     LakituStart_SetCountdownHoldFrames(lakitu, 10000);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot), -1)->full);
@@ -583,7 +576,7 @@ clGameSingle::clGameSingle()
         float x;
         float y;
         Scene3D_GetCameraPos(scene, &x, &y);
-        x += lbl_806D4824;
+        x += 10.0f;
         Scene3D_SetupProjection(scene, x, y);
     }
     CObj_UpdatePerspParam(scene, RaceScene_GetPerspFovyForCup());
@@ -595,7 +588,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("clEnemyThinkManager", heap);
     ProcessSystemTick("OK clEnemyThinkManager()!");
     g_sceneTransitionTimer = -1;
-    heap = HeapStats_DumpForTag(lbl_806D4828, heap);
+    heap = HeapStats_DumpForTag("sprite2", heap);
     g_itemSelects[0] = 0;
     g_itemSelects[1] = 0;
     g_itemSelects[2] = 0;

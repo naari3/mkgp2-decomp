@@ -3404,3 +3404,10 @@ Left, with what was found:
   extern shrinks .sdata2 by 8 at link.
 - When a unit's .data/.sdata start moves onto an 8-byte boundary, drop it
   from DATA_ALIGN4_TUS / DATA_ALIGN4_WEAK_TUS in configure.py.
+
+- A `const` object that a function in the unit already used before the
+  definition lands in `.data` / `.sdata`, not `.rodata` / `.sdata2` (MWCC
+  picks the section at the first use). Defining it before the code instead
+  makes its value visible, which can fold it (Sci2Card's doubles) or change
+  how copies out of it are scheduled (GabyouTriple, Item_Unibo). Those blocks
+  stay in autodata for now; the autodata file says why.
