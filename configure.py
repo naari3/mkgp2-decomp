@@ -1033,7 +1033,6 @@ config.libs = [
             Object(Matching, "game/ModelBank.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/clEnemyItemDegu.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-inline deferred", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/AI_GetHitCooldown.c"),
-            Object(Matching, "game/PathVariant_Select.c"),
             Object(Matching, "game/PlayerData_AllCupsCleared3rd.c", mw_version="GC/1.2.5n"),
             Object(Matching, "game/PlayerDataCard.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/PlayerData_GrantItem.c"),

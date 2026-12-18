@@ -1,5 +1,5 @@
 /*
- * The AI enemy parameters @ 0x801DCC6C..0x801DE7B0: the rule tables and
+ * The AI enemy parameters @ 0x801DCB18..0x801DE7B0: the rule tables and
  * their lookups, the two singletons (the per-player parameters and the
  * item-list table clEnemyParam) with their release and getter, and the
  * per-race item-list and speed tuning tables.
@@ -41,12 +41,53 @@ extern "C" {
 #include "game/types/PathCond.h"
 #include "game/types/LateralOffsetEntry.h"
 
+#include "game/types/PathVariantEntry.h"
+
+extern int g_gameMode;
+extern int g_cupId;
+extern int g_ccClass;
+extern int g_roundIndex;
+extern int g_PathVariantTableCount;
+extern PathVariantEntry g_PathVariantTable[];
+extern float PseudoRandom_Next(void);
+
+static inline unsigned char KartCond_MatchesRace(KartCond c) {
+    if (c.mode != -1 && c.mode != g_gameMode) {
+        return 0;
+    }
+    if (c.cup != -1 && c.cup != g_cupId) {
+        return 0;
+    }
+    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
+        return 0;
+    }
+    if (c.round != -1 && c.round != g_roundIndex) {
+        return 0;
+    }
+    return 1;
+}
+
+int PathVariant_Select(int kart) {
+    int i;
+
+    for (i = 0; i < g_PathVariantTableCount; i++) {
+        if (KartCond_MatchesRace(g_PathVariantTable[i].cond)) {
+            if (g_PathVariantTable[i].kart == -1 || kart == g_PathVariantTable[i].kart) {
+                if (PseudoRandom_Next() <= 0.5f) {
+                    return g_PathVariantTable[i].variantA;
+                }
+                return g_PathVariantTable[i].variantB;
+            }
+        }
+    }
+    return 0;
+}
+
 extern GroupBonusRule g_groupBonusRules[];
-extern const float FLOAT_defaultBonus;
 
 float GroupBonusRule_GetBonus(int idx) {
     if (idx < 0) {
-        return FLOAT_defaultBonus;
+        return 0.0f;
     }
     return g_groupBonusRules[idx].bonus;
 }
@@ -60,7 +101,7 @@ int GroupBonusRule_GetMinCount(int idx) {
 
 float GroupBonusRule_GetRadius(int idx) {
     if (idx < 0) {
-        return FLOAT_defaultBonus;
+        return 0.0f;
     }
     return g_groupBonusRules[idx].radius;
 }
@@ -128,28 +169,12 @@ float AI_CalcDistanceSpeedBonus(int kart, int row, int col) {
             return g_aiDistanceBonusTable[i].bonus[row][col];
         }
     }
-    return FLOAT_defaultBonus;
+    return 0.0f;
 }
 
 extern int g_itemUseProbCount;
 extern ItemUseProbEntry g_itemUseProbTable[];
 extern float PseudoRandom_Next(void);
-
-static inline unsigned char KartCond_MatchesRace(KartCond c) {
-    if (c.mode != -1 && c.mode != g_gameMode) {
-        return 0;
-    }
-    if (c.cup != -1 && c.cup != g_cupId) {
-        return 0;
-    }
-    if (c.ccClass != -1 && c.ccClass != g_ccClass) {
-        return 0;
-    }
-    if (c.round != -1 && c.round != g_roundIndex) {
-        return 0;
-    }
-    return 1;
-}
 
 int AI_RollItemUseProbability(int kart) {
     int i;
@@ -168,8 +193,6 @@ int AI_RollItemUseProbability(int kart) {
 }
 
 extern ItemTargeting g_itemTargetingTable[];
-extern const float FLOAT_deg2rad;
-extern const float lbl_806DA2A8;
 extern float Vec3_DistanceSqrt(void *from, void *to);
 extern float Vec3_HorizontalYawTo(void *from, void *to);
 extern float BuildOrientationFromYaw(float yaw);
@@ -183,7 +206,7 @@ int AI_CheckTargetInRange(int item, void *from, void *to, float heading) {
     }
     switch (g_itemTargetingTable[item].mode) {
     case -1:
-        if (g_itemTargetingTable[item].range < FLOAT_defaultBonus) {
+        if (g_itemTargetingTable[item].range < 0.0f) {
             return 1;
         }
         if (Vec3_DistanceSqrt(from, to) < g_itemTargetingTable[item].range) {
@@ -196,9 +219,9 @@ int AI_CheckTargetInRange(int item, void *from, void *to, float heading) {
             if (g_itemTargetingTable[item].mode == 0) {
                 diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(from, to) - heading));
             } else {
-                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(from, to) - (lbl_806DA2A8 + heading)));
+                diff = FAbs_FloatAsDouble(BuildOrientationFromYaw(Vec3_HorizontalYawTo(from, to) - (3.141592f + heading)));
             }
-            if (diff < FLOAT_deg2rad * g_itemTargetingTable[item].angle) {
+            if (diff < 0.017453289f * g_itemTargetingTable[item].angle) {
                 return 1;
             }
         }
@@ -289,7 +312,7 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
     cup = g_cupId;
     if (g_raceCounter <= 0) variant = 0;
     if (cup > 9) cup -= 9;
-    bonus = FLOAT_defaultBonus;
+    bonus = 0.0f;
     if (g_gameMode == 0) {
         int course = cup - 1;
         if (!FindBonus(g_ccClass, kAILapBonusRuleTable_RaceCourse[variant][course], round, kart, laps, difference, rank, &bonus)) {
@@ -316,7 +339,7 @@ extern EnemyRunChance g_enemyRunChances[];
 
 float EnemyRunChance_GetRate(int idx) {
     if (idx < 0) {
-        return FLOAT_defaultBonus;
+        return 0.0f;
     }
     return g_enemyRunChances[idx].rate;
 }
@@ -348,7 +371,7 @@ extern RivalPatternEntry g_rivalPatterns[];
 
 float RivalPattern_GetMagnitude(int idx) {
     if (idx < 0) {
-        return FLOAT_defaultBonus;
+        return 0.0f;
     }
     return g_rivalPatterns[idx].magnitude;
 }
@@ -411,7 +434,7 @@ float LateralOffset_GetMagnitude(int kart) {
             }
         }
     }
-    return FLOAT_defaultBonus;
+    return 0.0f;
 }
 
 /* clEnemyParam4Player (the name is in its _ct/_dt debug strings): per-course
@@ -464,7 +487,7 @@ int clEnemyParam4Player_GetHitPenaltyFrames(void) {
 float clEnemyParam4Player_GetHitPenalty(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t == 0) {
-        return FLOAT_defaultBonus;
+        return 0.0f;
     }
     if (g_nonFirstFinishFlag) {
         return t->bonus2Alt;
@@ -486,7 +509,7 @@ int clEnemyParam4Player_GetBonkPenaltyFrames(void) {
 float clEnemyParam4Player_GetBonkPenalty(void) {
     CourseTuning *t = CourseTuning_Get();
     if (t == 0) {
-        return FLOAT_defaultBonus;
+        return 0.0f;
     }
     if (g_nonFirstFinishFlag) {
         return t->bonus2;
@@ -499,7 +522,7 @@ float clEnemyParam4Player_GetTrailGap(void) {
     if (t != 0) {
         return t->trailGap;
     }
-    return FLOAT_defaultBonus;
+    return 0.0f;
 }
 
 float clEnemyParam4Player_GetBrakePenalty(void) {
@@ -507,7 +530,7 @@ float clEnemyParam4Player_GetBrakePenalty(void) {
     if (t != 0) {
         return t->brakePenalty;
     }
-    return FLOAT_defaultBonus;
+    return 0.0f;
 }
 
 float clEnemyParam4Player_GetLeadGap(void) {
@@ -515,7 +538,7 @@ float clEnemyParam4Player_GetLeadGap(void) {
     if (t != 0) {
         return t->leadGap;
     }
-    return FLOAT_defaultBonus;
+    return 0.0f;
 }
 
 float clEnemyParam4Player_GetBoostBonus(void) {
@@ -523,7 +546,7 @@ float clEnemyParam4Player_GetBoostBonus(void) {
     if (t != 0) {
         return t->boostBonus;
     }
-    return FLOAT_defaultBonus;
+    return 0.0f;
 }
 }
 
@@ -559,11 +582,9 @@ extern int g_roundIndex;
 
 #include "game/types/EnemyItemListEntry.h"
 
-
 extern int g_enemyItemListCount;
 extern EnemyItemListEntry g_enemyItemListTable[];
 extern int PseudoRandom_NextIndex(void);
-
 
 static inline int EnemyItemList_Pick(int kart) {
     int i;
@@ -599,7 +620,6 @@ typedef struct KartTuningEntry {
     unsigned int pad04[3];
     unsigned int gpSpeed[0x13];
 } KartTuningEntry;
-
 
 #include "game/types/ItemList.h"
 
@@ -3806,8 +3826,6 @@ void clEnemyParam_Release(void) {
  * operator new/delete are Alloc and MemoryManager_TimedFree).
  */
 
-
-
 inline clEnemyParam::clEnemyParam() {
     DebugPrintf("clEnemyParam _ct\n");
     itemListIds[0] = -1;
@@ -3817,7 +3835,6 @@ inline clEnemyParam::clEnemyParam() {
     itemListIds[4] = -1;
     itemListIds[5] = -1;
 }
-
 
 extern "C" int *GetEnemyParam(void) {
     if (g_clEnemyParam == 0) {
