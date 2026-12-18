@@ -2534,3 +2534,29 @@ PlayStats.c, OSAlloc_Game.c (`volatile int __OSCurrHeap = -1`).
 `g_texPaletteHeap` (-1, 0 at 0x806CEFA0) and the constants
 lbl_806D2FB0/lbl_806D2FB4 sit in extlib.cpp's link position, not
 texPalette.cpp's: left in autodata as the data of a file without code.
+
+### Draw2D text functions: position before the format (12-18, lane 3)
+
+The `Draw2D_Text*` / `Draw2D_WText*` family is
+`(dst, x, y, [sx, sy,] [r, g, b,] [alpha,] fmt, ...)`, not
+`(dst, fmt, x, y, ...)`. The register assignment is the same either way, so
+code never told them apart; the pools do. A string literal and a float
+literal of the same call are pooled in argument order, and in
+clCSSceneNextRace, clCSSceneTest and clCSSceneCourceAdj (which already
+declared it that way) the target has the position floats first. Draw2D.cpp
+compiles to the same bytes with `va_start(args, fmt)`. After a change like
+this every touched unit's `@N` keys move; `tools/extab_renumber.py` only
+follows the extab ones, the data keys (`global:lbl_...`, `optionText...`)
+follow with own_pool's `remap_keys` on a raw object of the old and the new
+source.
+
+### Loop-invariant sums and pool order (12-18, lane 3)
+
+A float sum whose operands are invariant (`300.0f + colX` with `colX`
+computed before the loop) is moved out of the loop and its constant is
+pooled at that moment, ahead of the loop's other literals. The target of
+CardBrowse_DrawGrandPrixData keeps those sums in the loop and pools them in
+source order; computing `colX = 217.0f + x` inside the loop gives that: the
+compiler still moves `217.0f + x` out, but not the sums that use it in the
+same pass. `#pragma opt_loop_invariants off` also gives the pool order, but
+drops the hoisted address computations the target has.
