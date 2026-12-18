@@ -138,16 +138,6 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
 #include "game/CourseEnvironmentPrivate.h"
 /* --- owned .rodata 0x802EAF10..0x802EB03A (tools/own_data.py) --- */
 #pragma force_active on
-extern "C" const char lbl_802EAF10[] = "test_course_ph_pos_a_joint";
-extern "C" const char lbl_802EAF2C[] = "test_course_ph_pos_b_joint";
-extern "C" const char lbl_802EAF48[] = "test_course_ph_pos_c_joint";
-extern "C" const char lbl_802EAF64[] = "test_course_p_flower_joint";
-extern "C" const char lbl_802EAF80[] = "test_course_kinopio_byebye_joint";
-extern "C" const char lbl_802EAFA4[] = "test_course_kinopio_jump_joint";
-extern "C" const char lbl_802EAFC4[] = "test_course_kinopio_sit_joint";
-extern "C" const char lbl_802EAFE4[] = "test_course_f_ship_joint";
-extern "C" const char lbl_802EB000[] = "test_course_start_gate_joint";
-extern "C" const char lbl_802EB020[] = "test_course_coconut_joint";
 #pragma force_active reset
 /* --- owned .data 0x803F5CE8..0x803F60B4 (tools/own_data.py) --- */
 #pragma force_active on
@@ -227,7 +217,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)&lbl_802EAF10,
+    (void *)"test_course_ph_pos_a_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -236,7 +226,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)&lbl_802EAF10,
+    (void *)"test_course_ph_pos_a_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -245,7 +235,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)&lbl_802EAF10,
+    (void *)"test_course_ph_pos_a_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -254,7 +244,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)&lbl_802EAF10,
+    (void *)"test_course_ph_pos_a_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -263,7 +253,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)&lbl_802EAF2C,
+    (void *)"test_course_ph_pos_b_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -272,7 +262,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)&lbl_802EAF2C,
+    (void *)"test_course_ph_pos_b_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -281,7 +271,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)&lbl_802EAF2C,
+    (void *)"test_course_ph_pos_b_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -290,7 +280,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)&lbl_802EAF2C,
+    (void *)"test_course_ph_pos_b_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -299,7 +289,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)&lbl_802EAF48,
+    (void *)"test_course_ph_pos_c_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -308,7 +298,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 0, 0, 0),
-    (void *)&lbl_802EAF48,
+    (void *)"test_course_ph_pos_c_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -317,7 +307,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)&lbl_802EAF48,
+    (void *)"test_course_ph_pos_c_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -326,7 +316,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(1, 1, 0, 0),
-    (void *)&lbl_802EAF48,
+    (void *)"test_course_ph_pos_c_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -335,7 +325,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(2, 0, 0, 0),
-    (void *)&lbl_802EAF64,
+    (void *)"test_course_p_flower_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -344,7 +334,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(0, 1, 0, 0),
-    (void *)&lbl_802EAF80,
+    (void *)"test_course_kinopio_byebye_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -353,7 +343,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_802EAFA4,
+    (void *)"test_course_kinopio_jump_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -362,7 +352,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(0, 2, 0, 0),
-    (void *)&lbl_802EAFC4,
+    (void *)"test_course_kinopio_sit_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -371,7 +361,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(4, 0, 0, 0),
-    (void *)&lbl_802EAFE4,
+    (void *)"test_course_f_ship_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -380,7 +370,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(3, 0, 0, 0),
-    (void *)&lbl_802EB000,
+    (void *)"test_course_start_gate_joint",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0,
@@ -389,7 +379,7 @@ extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
     (void *)0x0,
     (void *)0x0,
     (void *)TEXT_WORD(5, 0, 0, 0),
-    (void *)&lbl_802EB020,
+    (void *)"test_course_coconut_joint",
     (void *)TEXT_WORD(1, 0, 0, 0),
     (void *)0x0,
     (void *)0x0,
@@ -624,7 +614,7 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
 #pragma push
 #pragma opt_dead_assignments off
 int CourseScene_Load(CourseEnvironmentView *self, int course) {
-    const char *strings = lbl_802EAF10;
+    const char *strings = "test_course_ph_pos_a_joint";
     ZoneObject *o;
     char *tables = (char *)CourseScene_Load_data_803F5CE8;
     CourseEnvironmentView *slotOwner;

@@ -22,6 +22,14 @@ text, block by block, in the format it already has (never a json.dump of
 the whole file); a block whose other lines would change is skipped.
 
     python3 -I tools/fix_at_keys.py src/game/Foo.cpp ...   [--dry-run]
+    python3 -I tools/fix_at_keys.py --shift [REF] src/game/Foo.cpp ...
+
+--shift is for a unit whose keys were right at REF (default HEAD) and that
+only gained or lost anonymous objects in one run (new literals): it builds
+the REF version of src/ and include/ in a scratch tree, and when the new
+numbers are the old ones with one block of k numbers inserted (or removed)
+at some point, it moves every key from there on by k. It works where the
+placement above cannot (units whose data is reordered after compiling).
 
 Then rebuild, check main.dol, and check with tools/extab_renumber.py.
 """
@@ -110,10 +118,78 @@ def fix_unit(src, renames):
     return result, problems
 
 
+def at_numbers(cmd, cwd, outdir, name):
+    r = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True)
+    raw = Path(outdir) / name
+    if r.returncode != 0 or not raw.exists():
+        raise SystemExit(f"compile failed in {cwd}:\n{r.stdout}{r.stderr}")
+    return sorted(int(n[1:]) for _v, _s, _t, _x, n in E.symbols(raw) if E.is_anon(n))
+
+
+def shift_unit(src, ref, text):
+    built, _target = E.src_to_obj(src)
+    with tempfile.TemporaryDirectory() as td:
+        cmd = E.mwcc_command(built, td)
+        new = at_numbers(cmd, E.ROOT, td, built.name)
+        tree = Path(td) / "tree"
+        tree.mkdir()
+        arch = subprocess.run(["git", "archive", ref, "src", "include"], cwd=E.ROOT,
+                              capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", str(tree)], input=arch, check=True)
+        (tree / "build").symlink_to(E.ROOT / "build")
+        old = at_numbers(cmd, tree, td, built.name)
+    k = len(new) - len(old)
+    at = None
+    for a in sorted(set(new) | set(old)):
+        if k >= 0:
+            cand = sorted([o for o in old if o < a] + list(range(a, a + k)) + [o + k for o in old if o >= a])
+        else:
+            cand = sorted([o for o in old if o < a] + [o + k for o in old if o >= a - k])
+        if cand == new:
+            at = a
+            break
+    if at is None:
+        return None, "the numbers did not move by one block"
+    head = "  " + json.dumps(src, ensure_ascii=False) + ": {\n"
+    s = text.find(head)
+    e = text.find("\n  }", s)
+    if s < 0 or e < 0:
+        return None, "block not found"
+    blk = text[s:e]
+    moved = 0
+
+    def sub(m):
+        nonlocal moved
+        n = int(m.group(1))
+        if n >= at and k:
+            moved += 1
+            return '"@%d":' % (n + k)
+        return m.group(0)
+    blk2 = re.sub(r'"@(\d+)":', sub, blk)
+    return text[:s] + blk2 + text[e:], f"{moved} keys moved by {k:+d} from @{at}"
+
+
 def main():
     dry = "--dry-run" in sys.argv
-    srcs = [a for a in sys.argv[1:] if not a.startswith("--")]
+    args = sys.argv[1:]
+    ref = None
+    if "--shift" in args:
+        i = args.index("--shift")
+        ref = "HEAD"
+        if i + 1 < len(args) and not args[i + 1].startswith(("src/", "-")):
+            ref = args.pop(i + 1)
+    srcs = [a for a in args if not a.startswith("--")]
     text = E.RENAMES.read_text(encoding="utf-8")
+    if ref:
+        for src in srcs:
+            new, why = shift_unit(src, ref, text)
+            print(f"{src}: {why}")
+            if new is not None:
+                text = new
+        json.loads(text)
+        if not dry:
+            E.RENAMES.write_text(text, encoding="utf-8")
+        return
     renames = json.loads(text)
     for src in srcs:
         new, why = fix_unit(src, renames)

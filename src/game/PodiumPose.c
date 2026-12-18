@@ -216,23 +216,11 @@ static const float sPoseScale[13] = {
     0.9f, 0.9f, 0.9f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.9f, 0.9f, 1.0f, 0.87f, 1.0f,
 };
 extern "C" {
-extern const char lbl_80360A68[0x13] = "chara_%s_1st_joint";
-extern const char lbl_80360A7C[0x13] = "chara_%s_2st_joint";
-extern const char lbl_80360A90[0x13] = "chara_%s_3st_joint";
-extern const char lbl_80360AA4[0x15] = "chara_%s_other_joint";
-extern const char lbl_80360ABC[0x17] = "chara_1st_l_hand_joint";
-extern const char lbl_80360AD4[0x17] = "chara_1st_r_hand_joint";
-extern const char lbl_80360AEC[0x17] = "chara_2st_l_hand_joint";
-extern const char lbl_80360B04[0x17] = "chara_2st_r_hand_joint";
-extern const char lbl_80360B1C[0x17] = "chara_3st_l_hand_joint";
-extern const char lbl_80360B34[0x17] = "chara_3st_r_hand_joint";
-extern const char lbl_80360B4C[0x19] = "chara_other_l_hand_joint";
-extern const char lbl_80360B68[0x19] = "chara_other_r_hand_joint";
 }
 static const char *const sPoseJointFmt[12] = {
-    lbl_80360A68, lbl_80360A7C, lbl_80360A90, lbl_80360AA4,
-    lbl_80360ABC, lbl_80360AD4, lbl_80360AEC, lbl_80360B04,
-    lbl_80360B1C, lbl_80360B34, lbl_80360B4C, lbl_80360B68,
+    "chara_%s_1st_joint", "chara_%s_2st_joint", "chara_%s_3st_joint", "chara_%s_other_joint",
+    "chara_1st_l_hand_joint", "chara_1st_r_hand_joint", "chara_2st_l_hand_joint", "chara_2st_r_hand_joint",
+    "chara_3st_l_hand_joint", "chara_3st_r_hand_joint", "chara_other_l_hand_joint", "chara_other_r_hand_joint",
 };
 extern "C" {
 extern const char lbl_80360BB4[0x9] = "mspacman";
