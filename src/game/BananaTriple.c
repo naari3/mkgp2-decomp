@@ -249,7 +249,15 @@ extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, bool fl
 
 extern int g_ccClass;
 extern unsigned char BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0[];
-extern char g_bananaTripleJointNames[][0xC0];
+/* The joints each variant shows and hides: the two banana bodies and the
+ * hit joint (.data). */
+char g_bananaTripleJointNames[5][3][0x40] = {
+    { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" },
+    { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" },
+    { "it_r_03_jbanana_jbanana_01_obj_joint", "it_r_03_jbanana_jbanana_02_obj_joint", "it_r_03_jbanana_jbanana_center_joint" },
+    { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" },
+    { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" }
+};
 extern const float lbl_806D5D90;
 extern const float lbl_806D5D94;
 extern const float lbl_806D5D98;
@@ -363,8 +371,8 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant], 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant] + 0x40, 0x10,
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][0], 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][1], 0x10,
                                                 1);
             ItemObject_GetGroundTypeAt(*(Vec3 *)&self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
@@ -586,8 +594,8 @@ void BananaTriple_Dispatch_32to36(Item *item)
         item->sprite[0] = 4;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 1);
         state->matrixEnabled = 1;
-        SpriteSlot_SetJointVisibilityByName(item->sprite, g_bananaTripleJointNames[state->variant], 16, 1);
-        SpriteSlot_SetJointVisibilityByName(item->sprite, g_bananaTripleJointNames[state->variant] + 0x40, 16, 0);
+        SpriteSlot_SetJointVisibilityByName(item->sprite, g_bananaTripleJointNames[state->variant][0], 16, 1);
+        SpriteSlot_SetJointVisibilityByName(item->sprite, g_bananaTripleJointNames[state->variant][1], 16, 0);
         switch (item->id) {
         case 0x32: case 0x33: case 0x35:
             item->flags8c = 2; item->tracking = 0; break;
