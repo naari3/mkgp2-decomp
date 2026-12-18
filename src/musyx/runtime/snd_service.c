@@ -7,9 +7,7 @@
 extern "C" {
 #endif // __cplusplus
 
-/* i2fMagic is not split into this unit yet: refer to it by address. */
-#define i2fMagic lbl_806DCB08
-extern const double i2fMagic;
+static const double i2fMagic = 4503601774854144.0;
 const float sqrtConsts[3] = {3.0f, 0.5f, 0.0f};
 const float _sinConsts[8] = {
     -0.16666667f, 0.008333332f, -0.000198409f, 2.7526e-06f, 0.63661975f, 1.5707964f, 0.0f, 2.39e-08f,

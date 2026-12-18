@@ -1,6 +1,5 @@
 #include "musyx/musyx.h"
 
-extern const float lbl_806DCB08;
 
 static inline float sqrtf(float x) {
     volatile float y;
