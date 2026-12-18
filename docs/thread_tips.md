@@ -2329,12 +2329,15 @@ written out by hand. PathCursor.c: the 16-byte zero block is the local
 `Vec3 pos = { 0.0f, 0.0f, 0.0f }` initializer. cmd.cpp: `g_inputJumpMode[2]`
 was one `static int s_jumpMode` plus padding.
 
-Not done, clDrawManager.cpp (`sdata2_806D2F20.c`: 1000, 0, 10, 1, 1e6):
-with literals the pool comes out 0, 1000, ... because the DrawNode and
-DrawBucket constructors (0 first) are generated before the clDrawManager
-constructor (1000 first). The target order means the manager's constructor
-was generated first, so the order of the definitions at the file's end is
-not the original one yet.
+clDrawManager.cpp (`sdata2_806D2F20.c`: 1000, 0, 10, 1, 1e6), done later
+the same day: with literals the pool came out 0, 1000, ... because deferred
+mode compiles the file from its end and the DrawNode constructor (0 first)
+is reached before the clDrawManager constructor. In-class inline
+constructors give the right pool but land after the manager's constructor
+in .text. What fits both is a function of its own for the four range
+assignments, defined after the two constructors (so compiled before them):
+the constructor inlines it and the linker drops the copy. It is marked
+ASSUMED (`clDrawManager::SetDefaultRange`).
 
 ### Network units and model.c strings (12-18)
 
