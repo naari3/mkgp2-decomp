@@ -2327,16 +2327,13 @@ game/resultscene/resultscene.cpp:
 game/autodata/sdata2_806D8798.c:
 	.sdata2     start:0x806D8798 end:0x806D8880
 
-game/autodata/sdata_806CF908.c:
-	.sdata      start:0x806CF908 end:0x806CF920
-
 game/resultscene/resultscene_nm1.cpp:
 	extab       start:0x8000F684 end:0x8000F9D8
 	extabindex  start:0x80025AE4 end:0x80025C10
 	.text       start:0x8015F0FC end:0x8016219C
 	.rodata     start:0x80368D80 end:0x80369238
 	.data       start:0x80490A70 end:0x80490AF0
-	.sdata      start:0x806CF920 end:0x806CF948
+	.sdata      start:0x806CF908 end:0x806CF948
 
 game/PtrVector_ConstructFill.cpp:
 	extab       start:0x8000F9D8 end:0x8000FA08
