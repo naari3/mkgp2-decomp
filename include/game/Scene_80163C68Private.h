@@ -34,7 +34,7 @@ void clItemBoxManager_Draw(void *);
 void TransitionEffect_RenderPass(void *, int);
 void ItemSelect_DrawUIHelperIfActive(void *);
 void HSD_LObjDeleteCurrentAll(int);
-void DebugDraw_ScreenFill(clCamera *, int, float, int, int, int, int);
+void DebugDraw_ScreenFill(clCamera *, int, int, int, int, int, float);
 }
 
 static inline void *BoxManager() { return g_itemBoxManager == 0 ? 0 : g_itemBoxManager; }

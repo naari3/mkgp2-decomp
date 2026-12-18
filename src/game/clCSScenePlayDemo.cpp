@@ -223,7 +223,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
         }
         TransitionEffect_RenderPass(Transition(), 1);
         if (s->fade > lbl_806D88F0) {
-            DebugDraw_ScreenFill(s->scene, 0, lbl_806D88F8, 0, 0, (int)(lbl_806D88F4 * s->fade), 0);
+            DebugDraw_ScreenFill(s->scene, 0, 0, 0, (int)(lbl_806D88F4 * s->fade), 0, lbl_806D88F8);
         }
         HSD_StateInvalidate(0x7f);
     }
