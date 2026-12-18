@@ -2134,8 +2134,11 @@ labels with #defines; plain literals now) and mapobject.
     literals too; replace them before own_pool, which refuses a named label.
     Exception: `(int)FLOAT_NAMCAM_LEFT` in clFlowNamcam converts at run time
     (fctiwz), which a literal folds away, so those four stay data defined in
-    the unit. clFlowNamcam still fails: the target pools 240, 0.0, 1.0 right
-    after Draw's double, which no function in the file explains.
+    the unit, defined at the end of the file (lane 3, 12-18): a constant
+    whose initializer the compiler has read before the conversion is folded,
+    `volatile` too; the deferred compile still pools them first. The 240,
+    0.0, 1.0 right after Draw's double are an ASSUMED dropped function
+    (`clFlowNamcam_ResetSprite`) defined between Update and Draw.
   - Not solved: clCSSceneTest (`Draw2D_TextF1(text, ">", 70.0f, 24.0f * (cursor
     + 1) + 50.0f)` pools 70, 50, 24 before ">"), clCSPartsTARanking (the
     inline `new Cursor` in both constructors' initialiser lists pools 394

@@ -3041,9 +3041,6 @@ game/clFlowChara.cpp:
 	.sdata      start:0x806CFDC0 end:0x806CFDD0
 	.sdata2     start:0x806D9B58 end:0x806D9BF0
 
-game/autodata/sdata2_806D9BF0.c:
-	.sdata2     start:0x806D9BF0 end:0x806D9E88
-
 game/clFlowNamcam.cpp:
 	extab       start:0x80013FE0 end:0x80014204
 	extabindex  start:0x80027DA0 end:0x80027DDC
@@ -3051,6 +3048,10 @@ game/clFlowNamcam.cpp:
 	.rodata     start:0x8039B1F8 end:0x8039B218
 	.data       start:0x8049ACB0 end:0x8049AD58
 	.sdata      start:0x806CFDD0 end:0x806CFDE0
+	.sdata2     start:0x806D9BF0 end:0x806D9C68
+
+game/autodata/sdata2_806D9C68.c:
+	.sdata2     start:0x806D9C68 end:0x806D9E88
 
 game/autodata/rodata_8039B218.c:
 	.rodata     start:0x8039B218 end:0x8039B228

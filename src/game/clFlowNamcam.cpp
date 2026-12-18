@@ -86,33 +86,10 @@ extern int g_gameMode;
 extern int g_characterId;
 extern int g_consecutiveWinsTier;
 
-extern const f32 FLOAT_CURSOR_LEFT_X;
-extern const f32 FLOAT_CURSOR_Y;
-extern const f32 FLOAT_CURSOR_RIGHT_X;
-extern const f32 FLOAT_DELTA_TIME;
-extern const f32 FLOAT_DELTA_TIME_2X;
-extern const f32 FLOAT_FADE_OFFSET;
-extern const f32 FLOAT_NAMCAM_BOTTOM;
 extern const f32 FLOAT_NAMCAM_LEFT;
 extern const f32 FLOAT_NAMCAM_TOP;
 extern const f32 FLOAT_NAMCAM_RIGHT;
-extern const f32 FLOAT_UNFOCUSED_ALPHA;
-extern const f32 FLOAT_UNFOCUSED_SCALE;
-extern const f32 FLOAT_FOCUSED_SCALE;
-extern const f32 FLOAT_TITLE_STEP_X;
-extern const f32 FLOAT_TITLE_BASE_X;
-extern const f32 FLOAT_TITLE_POS_Y;
-extern const f32 FLOAT_ANIM_RESET;
-extern const f32 lbl_806D9C10;
-extern const f32 lbl_806D9C14;
-extern const f32 lbl_806D9C18;
-extern const f32 lbl_806D9C1C;
-extern const f32 lbl_806D9C20;
-extern const f32 lbl_806D9C24;
-extern const f32 lbl_806D9C28;
-extern const f32 lbl_806D9C38;
-extern const f32 lbl_806D9C60;
-extern const f32 lbl_806D9C64;
+extern const f32 FLOAT_NAMCAM_BOTTOM;
 }
 
 #include "game/types/Sprite.h"
@@ -176,24 +153,24 @@ clFlowNamcam::clFlowNamcam() {
             if(available[i]) {
                 icons[i]=new Sprite(0x1b3,0,0);
                 Sprite_SetAnimParam(icons[i],0xc3f,mileageEntries[i-1].label); SpriteAnim_Preload(icons[i]);
-                icons[i]->alpha=FLOAT_UNFOCUSED_ALPHA;
-                icons[i]->SetScale(FLOAT_UNFOCUSED_SCALE);
+                icons[i]->alpha=0.7f;
+                icons[i]->SetScale(0.6f);
                 count++;
             } else icons[i]=new Sprite(0x1b1,1,0);
             labels[i]=new Sprite(0x1ae,0,0);
             Sprite_SetAnimParam(labels[i],0x1cb7,mileageEntries[i-1].title); SpriteAnim_Preload(labels[i]);
         }
-        icons[i]->SetPos(FLOAT_TITLE_STEP_X*(float)i+FLOAT_TITLE_BASE_X,FLOAT_TITLE_POS_Y);
+        icons[i]->SetPos(51.0f*(float)i+65.0f,308.0f);
         SpriteAnim_SetFlag(icons[i],1);
-        labels[i]->SetPos(lbl_806D9C20,lbl_806D9C60);
+        labels[i]->SetPos(320.0f,137.0f);
         SpriteAnim_SetFlag(labels[i],1);
     }
-    background=new Sprite(0x1ad, 0, lbl_806D9C20, lbl_806D9C38);
-    title=new Sprite(0x5e, 1, FLOAT_TITLE_BASE_X, FLOAT_TITLE_POS_Y);
-    frameA=new Sprite(0x5f, 1, lbl_806D9C20, lbl_806D9C38);
-    frameB=new Sprite(0x63, 1, lbl_806D9C20, lbl_806D9C38);
-    slots[0]=new Sprite(0x60, 0, lbl_806D9C20, lbl_806D9C64);
-    slots[1]=new Sprite(0x61, 0, lbl_806D9C20, lbl_806D9C64);
+    background=new Sprite(0x1ad, 0, 320.0f, 240.0f);
+    title=new Sprite(0x5e, 1, 65.0f, 308.0f);
+    frameA=new Sprite(0x5f, 1, 320.0f, 240.0f);
+    frameB=new Sprite(0x63, 1, 320.0f, 240.0f);
+    slots[0]=new Sprite(0x60, 0, 320.0f, 440.0f);
+    slots[1]=new Sprite(0x61, 0, 320.0f, 440.0f);
     complete=0; captured=0; slot=0; selection=0; counter=0; cursorL=0; cursorR=0; syncWait=0;
     namcam=new NamCamCapture;
     next=-1;
@@ -208,7 +185,7 @@ clFlowNamcam::clFlowNamcam() {
         skip=1; prompt=0; ticks=0xd2;
     } else {
         skip=0;
-        prompt=new Sprite(0xcd, 0, FLOAT_ANIM_RESET, FLOAT_ANIM_RESET);
+        prompt=new Sprite(0xcd, 0, 0.0f, 0.0f);
         ticks=0; PlaySoundDSP(0x272); InitRumbleController(1); SetRumbleOutput(0,1);
     }
     EndScreenFade(0);
@@ -259,20 +236,20 @@ int clFlowNamcam::Update() {
 
     RumbleUpdate();
     if (ticks != 0) {
-        Sprite_AdvanceAnim(background, FLOAT_DELTA_TIME);
-        Sprite_AdvanceAnim(title, FLOAT_DELTA_TIME);
+        Sprite_AdvanceAnim(background, 0.0165f);
+        Sprite_AdvanceAnim(title, 0.0165f);
         if (prompt != 0) {
-            Sprite_AdvanceAnim(prompt, FLOAT_DELTA_TIME_2X);
+            Sprite_AdvanceAnim(prompt, 0.033f);
         }
         if (--ticks == 0) {
             complete = 1;
-            StartScreenFade(FLOAT_FADE_OFFSET);
+            StartScreenFade(-57.0f);
             return next;
         }
         return -1;
     }
     if (complete != 0) {
-        Sprite_AdvanceAnim(background, FLOAT_DELTA_TIME);
+        Sprite_AdvanceAnim(background, 0.0165f);
         SetSyncTarget(0x14);
         if (syncWait == 0) {
             if (IsSyncReached() != 0) {
@@ -288,7 +265,7 @@ int clFlowNamcam::Update() {
         }
         return next;
     }
-    Sprite_AdvanceAnim(background, FLOAT_DELTA_TIME);
+    Sprite_AdvanceAnim(background, 0.0165f);
     namcam->Pump();
     input = GetInput();
     if (input != 0) {
@@ -315,38 +292,48 @@ int clFlowNamcam::Update() {
         if (prev != selection) {
             Sprite *spr;
 
-            icons[prev]->alpha = FLOAT_UNFOCUSED_ALPHA;
+            icons[prev]->alpha = 0.7f;
             spr = icons[prev];
-            spr->scaleX = FLOAT_UNFOCUSED_SCALE;
-            spr->scaleY = FLOAT_UNFOCUSED_SCALE;
-            icons[selection]->alpha = FLOAT_FOCUSED_SCALE;
+            spr->scaleX = 0.6f;
+            spr->scaleY = 0.6f;
+            icons[selection]->alpha = 1.0f;
             spr = icons[selection];
-            spr->scaleX = FLOAT_FOCUSED_SCALE;
-            spr->scaleY = FLOAT_FOCUSED_SCALE;
+            spr->scaleX = 1.0f;
+            spr->scaleY = 1.0f;
             spr = title;
-            spr->x = FLOAT_TITLE_STEP_X * (f32)selection + FLOAT_TITLE_BASE_X;
-            spr->y = FLOAT_TITLE_POS_Y;
+            spr->x = 51.0f * (f32)selection + 65.0f;
+            spr->y = 308.0f;
             PlayCursorMoveSE();
         }
     }
     for (i = 0; i < 0xb; i++) {
-        Sprite_AdvanceAnim(icons[i], FLOAT_DELTA_TIME);
-        Sprite_AdvanceAnim(labels[i], FLOAT_DELTA_TIME);
+        Sprite_AdvanceAnim(icons[i], 0.0165f);
+        Sprite_AdvanceAnim(labels[i], 0.0165f);
     }
-    Sprite_AdvanceAnim(title, FLOAT_DELTA_TIME);
+    Sprite_AdvanceAnim(title, 0.0165f);
     if (slots[slot] != 0) {
-        if (Sprite_AdvanceAnim(slots[slot], FLOAT_DELTA_TIME) == 0) {
+        if (Sprite_AdvanceAnim(slots[slot], 0.0165f) == 0) {
             slot = (slot + 1) % 2;
-            Sprite_SetAnimTime(slots[slot], FLOAT_ANIM_RESET);
+            Sprite_SetAnimTime(slots[slot], 0.0f);
         }
     }
     if (frameA != 0) {
-        Sprite_AdvanceAnim(frameA, FLOAT_DELTA_TIME);
+        Sprite_AdvanceAnim(frameA, 0.0165f);
     }
     if (frameB != 0) {
-        Sprite_AdvanceAnim(frameB, FLOAT_DELTA_TIME);
+        Sprite_AdvanceAnim(frameB, 0.0165f);
     }
     return Confirm();
+}
+
+/* ASSUMED: a function the linker dropped. The pool holds 240, 0, 1 between
+ * Draw's and Update's constants (the deferred compile emits the file
+ * last-defined first), and no surviving function uses them in that order;
+ * only the constants are known, the body is a guess. */
+void clFlowNamcam_ResetSprite(Sprite *spr) {
+    spr->y = 240.0f;
+    spr->time = 0.0f;
+    spr->alpha = 1.0f;
 }
 
 /* ------------------------------------------------------------------ */
@@ -363,8 +350,8 @@ void clFlowNamcam::Draw() {
     dw = g_backupData.namCamOffsetX;
     dh = g_backupData.namCamOffsetY;
     if (skip == 0) {
-        FlashFadeOverlay_Draw(namcam, lbl_806D9C10, lbl_806D9C14,
-                              lbl_806D9C18, lbl_806D9C1C, dw, dh);
+        FlashFadeOverlay_Draw(namcam, 98.0f, 2.0f,
+                              542.0f, 286.0f, dw, dh);
     }
     for (i = 0; i < 0xb; i++) {
         if (i != selection) {
@@ -375,7 +362,7 @@ void clFlowNamcam::Draw() {
     SpriteAnim_Draw(labels[selection]);
     SpriteAnim_Draw(icons[selection]);
     SprSlot_Create(0x18dd, 5, 0, 0, 0);
-    SprSlot_SetPos(lbl_806D9C20, lbl_806D9C24);
+    SprSlot_SetPos(320.0f, 388.0f);
     SprSlot_Commit();
     if (ticks == 0 && complete == 0) {
         if (slots[slot] != 0) {
@@ -401,7 +388,7 @@ void clFlowNamcam::Draw() {
     }
     if (skip != 0) {
         SprSlot_Create(0x50d, 5, 0, 0, 0);
-        SprSlot_SetPos(lbl_806D9C20, lbl_806D9C28);
+        SprSlot_SetPos(320.0f, 160.0f);
         SprSlot_Commit();
     }
 }
@@ -420,11 +407,11 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         self->cursorL = new Sprite(0x5b, 1, 0);
         self->cursorR = new Sprite(0x5b, 1, 0);
         spr = self->cursorL;
-        spr->x = FLOAT_CURSOR_LEFT_X;
-        spr->y = FLOAT_CURSOR_Y;
+        spr->x = 124.0f;
+        spr->y = 148.0f;
         spr = self->cursorR;
-        spr->x = FLOAT_CURSOR_RIGHT_X;
-        spr->y = FLOAT_CURSOR_Y;
+        spr->x = 514.0f;
+        spr->y = 148.0f;
     }
     if (self->counter == 0x1e0) {
         PlaySoundDSP(0x276);
@@ -438,7 +425,7 @@ static inline int ConfirmTick(clFlowNamcam *self) {
     confirmed = 0;
     player = InputMgr_GetPlayer(GetInputManager(), 0);
     if (self->cursorL != 0) {
-        if (Sprite_AdvanceAnim(self->cursorL, FLOAT_DELTA_TIME) == 0) {
+        if (Sprite_AdvanceAnim(self->cursorL, 0.0165f) == 0) {
             confirmed = 1;
         }
     }
@@ -448,7 +435,7 @@ static inline int ConfirmTick(clFlowNamcam *self) {
         }
     }
     if (self->cursorR != 0) {
-        Sprite_AdvanceAnim(self->cursorR, FLOAT_DELTA_TIME);
+        Sprite_AdvanceAnim(self->cursorR, 0.0165f);
     }
     if (confirmed != 0) {
         SetRumbleMode(0, 1, 1);
@@ -498,3 +485,11 @@ int clFlowNamcam::Confirm() {
     return ConfirmTick(this);
 }
 
+/* The camera frame's edges. Confirm converts them with fctiwz at run time.
+ * Defined after it: a constant whose value the compiler has seen when it
+ * reads the conversion is folded (also when volatile). The deferred
+ * compile still pools them ahead of every literal. */
+const f32 FLOAT_NAMCAM_LEFT = 96.75f;
+const f32 FLOAT_NAMCAM_TOP = 32.375f;
+const f32 FLOAT_NAMCAM_RIGHT = 239.25f;
+const f32 FLOAT_NAMCAM_BOTTOM = 207.625f;
