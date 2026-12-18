@@ -1017,7 +1017,7 @@ config.libs = [
             Object(Matching, "game/clFlowTitle_PollEntry.cpp"),
             Object(Matching, "game/clFlowTitle.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/CupRoundTable.c"),
-            Object(Matching, "game/CollisionFile.cpp", extab_padding=b""),
+            Object(Matching, "game/CollisionFile.cpp", extab_padding=b"", extra_cflags=["-rostr"]),
             Object(Matching, "game/clMnCardT0.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/clMnCardT00.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/clFlowChara.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),

@@ -3515,9 +3515,6 @@ game/G2DLoad.cpp:
 game/autodata/sdata2_806DA738.c:
 	.sdata2     start:0x806DA738 end:0x806DAAC8
 
-game/autodata/rodata_803BF0A0.c:
-	.rodata     start:0x803BF0A0 end:0x803BF440
-
 game/TextRenderer_Draw.cpp:
 	extab       start:0x80017688 end:0x800176A0
 	extabindex  start:0x8002906C end:0x80029078
@@ -3551,11 +3548,13 @@ game/CupRoundTable.c:
 	extab       start:0x800176E0 end:0x800176E8
 	extabindex  start:0x800290D8 end:0x800290E4
 	.text       start:0x801F9820 end:0x801F98E8
+	.rodata     start:0x803BF0A0 end:0x803BF2A0
 
 game/CollisionFile.cpp:
 	extab       start:0x800176E8 end:0x800176F8
 	extabindex  start:0x800290E4 end:0x800290FC
 	.text       start:0x801F98E8 end:0x801F9AAC
+	.rodata     start:0x803BF2A0 end:0x803BF440
 	.sbss       start:0x806D19A8 end:0x806D19B0
 
 game/ModelBank.cpp:
