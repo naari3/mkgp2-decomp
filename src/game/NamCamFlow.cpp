@@ -342,10 +342,10 @@ void clEzNamCamDebug::Draw() {
     static const float kPos[4][2] = {
         {160.0f, 400.0f}, {170.0f, 420.0f}, {200.0f, 400.0f}, {207.5f, 420.0f},
     };
-    OverlayText((int)kPos[0][0], (int)kPos[0][1], 0, "PHOTO SCALE = %7.3f\201\223", g_namCamFrameScale);
+    OverlayText((int)kPos[0][0], (int)kPos[0][1], 0, "PHOTO SCALE = %7.3f％", g_namCamFrameScale);
     OverlayText((int)kPos[1][0], (int)kPos[1][1], 0, "PHOTO POS X = %d", g_namCamPhotoPosX);
     OverlayText((int)kPos[2][0], (int)kPos[2][1], 0, "PHOTO POS Y = %d", g_namCamPhotoPosY);
-    OverlayText((int)kPos[3][0], (int)kPos[3][1], 0, "FRAME SCALE = %7.3f\201\223", g_namCamFrameScale);
+    OverlayText((int)kPos[3][0], (int)kPos[3][1], 0, "FRAME SCALE = %7.3f％", g_namCamFrameScale);
 }
 
 void clEzNamCamDebug::Update() {}

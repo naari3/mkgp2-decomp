@@ -49,27 +49,27 @@ typedef struct lbl_806DA0B8_Pool {
 
 
 const lbl_806DA080_Pool lbl_806DA080 = {
-    "\202\334\202\350\202\250"
+    "まりお"
 };
 const lbl_806DA088_Pool lbl_806DA088 = {
-    "\202\351\202\242\202\266"
+    "るいじ"
 };
 const lbl_806DA090_Pool lbl_806DA090 = {
-    "\202\355\202\350\202\250"
+    "わりお"
 };
 const lbl_806DA098_Pool lbl_806DA098 = {
-    "\202\322\201[\202\277"
+    "ぴーち"
 };
 const lbl_806DA0A0_Pool lbl_806DA0A0 = {
-    "\202\255\202\301\202\317"
+    "くっぱ"
 };
 /* Shift-JIS text */
-const char lbl_806DA0A8[8] = "\202\204\202\213";
+const char lbl_806DA0A8[8] = "ｄｋ";
 const lbl_806DA0B0_Pool lbl_806DA0B0 = {
-    "\202\220\202\201\202\203"
+    "ｐａｃ"
 };
 const lbl_806DA0B8_Pool lbl_806DA0B8 = {
-    "\202\222\202\205\202\204"
+    "ｒｅｄ"
 };
 const char lbl_806DA0C0[] = "VERSION";
 const char lbl_806DA0C8[] = "COUNTRY";

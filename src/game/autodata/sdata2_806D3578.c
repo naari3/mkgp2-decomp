@@ -18,7 +18,7 @@ typedef struct lbl_806D3584_Pool {
 const char lbl_806D3578[] = "  %s";
 const char lbl_806D3580[] = " %s";
 const lbl_806D3584_Pool lbl_806D3584 = {
-    "\216g\227p\215\317"
+    "使用済"
 };
 const char lbl_806D358C[] = "[used]";
 const char lbl_806D3594[4] = "０";

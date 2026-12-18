@@ -851,7 +851,7 @@ ItemSelectState::ItemSelectState() {
  sprites[1]=SpriteHandle_CreateDefault(&res,6);
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
  auxBuffer=new TextManager;
- if(!isJapanese())TexMgr_SetTexture(auxBuffer,"\x83\x41\x83\x43\x83\x65\x83\x80\x82\xf0\x82\x52\x82\xc2\x91\x49\x82\xf1\x82\xc5\x89\xba\x82\xb3\x82\xa2");
+ if(!isJapanese())TexMgr_SetTexture(auxBuffer,"アイテムを３つ選んで下さい");
  else {auxBuffer->advance=lbl_806DB928;TexMgr_SetTexture(auxBuffer,"3 items will be selected");}
  auxBuffer->font=1;
  TexMgr_SetPos(auxBuffer,lbl_806DB92C,lbl_806DB930);TexMgr_ApplyAlign(auxBuffer);

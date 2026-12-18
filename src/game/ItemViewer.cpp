@@ -227,7 +227,7 @@ void clItemViewer::Draw() {
         TextManager text;
         text.color = 0xFFFFFFFF;
         TexMgr_SetPos(&text, 20.0f, 20.0f * field + 50.0f);
-        TexMgr_SetTexture(&text, "\x82\xb1\x82\xb1"); /* "ここ" */
+        TexMgr_SetTexture(&text, "ここ"); /* "ここ" */
         TextRenderer_Draw(ctx, &text, 7);
         TexMgr_SetPos(&text, 50.0f, 50.0f);
         TexMgr_SetTexture(&text, "Pos   x=%3.1f", pos[0]);

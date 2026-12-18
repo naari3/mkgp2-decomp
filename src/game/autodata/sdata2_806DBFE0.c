@@ -67,13 +67,13 @@ typedef struct lbl_806DC0D8_Pool {
 const char lbl_806DBFE0[] = " ";
 /* text only: a string pool (strings back to back, the code points into it) */
 const char lbl_806DBFE4[8] =
-    "%d00\211~";
+    "%d00円";
 /* Shift-JIS text */
-const char lbl_806DBFEC[8] = "\215\354\202\351";
+const char lbl_806DBFEC[8] = "作る";
 /* Shift-JIS text */
-const char lbl_806DBFF4[8] = "\202\267\202\351";
+const char lbl_806DBFF4[8] = "する";
 const lbl_806DBFFC_Pool lbl_806DBFFC = {
-    "\202\265\202\310\202\242"
+    "しない"
 };
 const char lbl_806DC004[] = "Please";
 const float lbl_806DC00C = 244.0f;

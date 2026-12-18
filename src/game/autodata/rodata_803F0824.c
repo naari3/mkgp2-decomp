@@ -301,7 +301,7 @@ typedef struct lbl_803EFEA0_Pool {
 
 
 const struct { char s_014[20]; char s_028[16]; } lbl_803F0824 = {
-    "\223\374\202\352\202\304\202\255\202\276\202\263\202\242\201B",
+    "入れてください。",
     "more %dcoin(s)"
 };
 const char lbl_803F0848[24] = {

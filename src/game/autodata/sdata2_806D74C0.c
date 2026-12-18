@@ -48,20 +48,20 @@ const char lbl_806D74CC[] = "player2";
 const char lbl_806D74D4[] = "player3";
 const char lbl_806D74DC[] = "player4";
 const lbl_806D74E4_Pool lbl_806D74E4 = {
-    "\203}\203\212\203I"
+    "マリオ"
 };
 const char lbl_806D74EC[] = "MARIO";
 const char lbl_806D74F4[] = "LUIGI";
 const lbl_806D74FC_Pool lbl_806D74FC = {
-    "\203\217\203\212\203I"
+    "ワリオ"
 };
 const char lbl_806D7504[] = "WARIO";
 const lbl_806D750C_Pool lbl_806D750C = {
-    "\203s\201[\203`"
+    "ピーチ"
 };
 const char lbl_806D7514[] = "PEACH";
 const lbl_806D751C_Pool lbl_806D751C = {
-    "\203N\203b\203p"
+    "クッパ"
 };
 const char lbl_806D7524[] = "BOWSER";
 const char lbl_806D752C[] = "TOAD";
@@ -75,42 +75,42 @@ const char lbl_806D7564[] = "Round3";
 const char lbl_806D756C[] = "Round4";
 const char lbl_806D7574[] = "DK CUP";
 /* Shift-JIS text */
-const char lbl_806D757C[8] = "\213t\221\226";
+const char lbl_806D757C[8] = "逆走";
 const char lbl_806D7584[] = "REVERSE";
 /* Shift-JIS text */
-const char lbl_806D758C[8] = "\217\207\210\312";
+const char lbl_806D758C[8] = "順位";
 const char lbl_806D7594[] = "Ranking";
 const char lbl_806D759C[] = "%2d/50";
 /* Shift-JIS text */
-const char lbl_806D75A4[8] = "\226\274\221O";
+const char lbl_806D75A4[8] = "名前";
 const char lbl_806D75AC[] = "Name";
 /* Shift-JIS text */
-const char lbl_806D75B4[8] = "\217\314\215\206";
+const char lbl_806D75B4[8] = "称号";
 const char lbl_806D75BC[] = "Rank";
 const char lbl_806D75C4[] = "Driver";
 const float lbl_806D75CC[2] = {
     49.825718f, -0.00028951466f
 };
 /* Shift-JIS text */
-const char lbl_806D75D4[8] = "\202\315\202\242";
+const char lbl_806D75D4[8] = "はい";
 const char lbl_806D75DC[] = "YES";
 const lbl_806D75E0_Pool lbl_806D75E0 = {
-    "\202\242\202\242\202\246"
+    "いいえ"
 };
 const char lbl_806D75E8[] = "NO";
 const char lbl_806D75EC[] = ".";
 const char lbl_806D75F0[8] = "%sの";
 const char lbl_806D75F8[] = " ";
 /* Shift-JIS text */
-const char lbl_806D75FC[8] = "\202\240\202\306";
+const char lbl_806D75FC[8] = "あと";
 /* Shift-JIS text */
-const char lbl_806D7604[8] = "\215\207\214v";
+const char lbl_806D7604[8] = "合計";
 const char lbl_806D760C[] = "Total";
 const char lbl_806D7614[] = "%dgames";
 const char lbl_806D761C[8] = "%d枚";
 const char lbl_806D7624[] = "%dcoins";
 const lbl_806D762C_Pool lbl_806D762C = {
-    "\203y\201[\203W"
+    "ページ"
 };
 const char lbl_806D7634[] = "%d/%d";
 const char lbl_806D763C[] = "%d";
@@ -122,7 +122,7 @@ const char lbl_806D7658[4] = "秒";
 const char lbl_806D765C[] = "sec";
 /* text only: a string pool (strings back to back, the code points into it) */
 const char lbl_806D7660[8] =
-    "/4\226{";
+    "/4本";
 const char lbl_806D7668[] = "/4 pole";
 const char lbl_806D7670[] = "mario";
 const char lbl_806D7678[] = "luigi";
