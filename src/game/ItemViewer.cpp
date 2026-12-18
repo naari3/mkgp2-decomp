@@ -31,8 +31,6 @@ float g_itemViewerColorR = 0.0f;
 float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
 #pragma pop
-extern const char lbl_806DC1E8[2];
-extern const char lbl_806DC218[8];
 void *ItemRes_LookupByKey_Thunk(int key);
 ShowXform *Item_GetDisplayXform(int item);
 void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
@@ -229,7 +227,7 @@ void clItemViewer::Draw() {
         TextManager text;
         text.color = 0xFFFFFFFF;
         TexMgr_SetPos(&text, 20.0f, 20.0f * field + 50.0f);
-        TexMgr_SetTexture(&text, lbl_806DC218);
+        TexMgr_SetTexture(&text, "\x82\xb1\x82\xb1"); /* "ここ" */
         TextRenderer_Draw(ctx, &text, 7);
         TexMgr_SetPos(&text, 50.0f, 50.0f);
         TexMgr_SetTexture(&text, "Pos   x=%3.1f", pos[0]);
@@ -314,7 +312,7 @@ void clItemViewer::LoadModel() {
  * file under -inline deferred), which is why its strings start the pool
  * ahead of Draw's. An inference from the string order, not a fakematch. */
 void clItemViewer::PrintTrans() {
-    DebugPrintf(lbl_806DC1E8);
+    DebugPrintf("\n");
     DebugPrintf("[ItemTrans]\n");
     DebugPrintf("ItemName = %s\n", Item_GetLocalizedName(item));
     DebugPrintf("Pos.x = %f\n", pos[0]);

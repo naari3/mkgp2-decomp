@@ -4545,9 +4545,6 @@ game/HudManager.cpp:
 	.sdata      start:0x806D0A30 end:0x806D0A70
 	.sdata2     start:0x806DC178 end:0x806DC1E8
 
-game/autodata/sdata2_806DC1E8.c:
-	.sdata2     start:0x806DC1E8 end:0x806DC260
-
 game/ItemViewer.cpp:
 	extab       start:0x8001F184 end:0x8001F218
 	extabindex  start:0x8002BA6C end:0x8002BAB4
@@ -4555,6 +4552,7 @@ game/ItemViewer.cpp:
 	.rodata     start:0x803F1208 end:0x803F13B8
 	.data       start:0x804F2110 end:0x804F2160
 	.sdata      start:0x806D0A70 end:0x806D0A90
+	.sdata2     start:0x806DC1E8 end:0x806DC260
 
 game/autodata/sdata_806D0A90.c:
 	.sdata      start:0x806D0A90 end:0x806D0A98
