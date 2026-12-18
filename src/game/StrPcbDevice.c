@@ -93,7 +93,7 @@ u8 g_strPcbUartTxBuf[0x200];
 u8 g_strPcbOutputPacket[0xC];
 u8 g_strPcbRxLog[0x24];
 int g_strPcbRxLogPos;
-int StrPcb_InputTick_bss_806D0FFC;
+int g_strPcbRxLogTickStart;
 u8 g_strPcbRespBuf[3];
 int g_strPcbRespLen;
 Stopwatch g_strPcbLastOutputTick;
@@ -668,7 +668,7 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
     if (pcb->state20 == 4) {
         return;
     }
-    StrPcb_InputTick_bss_806D0FFC = g_strPcbRxLogPos;
+    g_strPcbRxLogTickStart = g_strPcbRxLogPos;
     if (AmUart_GetRxCount(0, &count) == 0) {
         if (count > 0) {
             while (count-- > 0) {

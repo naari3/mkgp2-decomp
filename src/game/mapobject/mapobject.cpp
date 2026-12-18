@@ -442,7 +442,7 @@ extern int g_courseVariantIdx;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern int g_gameMode;
-extern float g_modelCullScale;
+float g_modelCullScale;
 void *Alloc(unsigned long size);
 }
 

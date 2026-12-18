@@ -36,11 +36,11 @@ extern "C" {
 extern const char *g_ceremonyJointNames[6];
 extern const char *g_podiumSetModelFiles[13];
 extern const char *g_podiumCharacterNames[13];
-extern clNormal3D *g_podiumPropA;
-extern clNormal3D *g_podiumPropB;
-extern HSD_JObj *g_podiumPropJointA;
-extern HSD_JObj *g_podiumPropJointB;
-extern int g_podiumPropRefs;
+clNormal3D *g_podiumPropA;
+clNormal3D *g_podiumPropB;
+HSD_JObj *g_podiumPropJointA;
+HSD_JObj *g_podiumPropJointB;
+int g_podiumPropRefs;
 
 extern const char lbl_806D7AA0[7]; /* lbl_806D7AA0 */
 extern const char lbl_806D7AA8[5]; /* "jobj" */

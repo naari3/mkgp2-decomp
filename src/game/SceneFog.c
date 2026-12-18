@@ -19,7 +19,7 @@ typedef struct HsdFog {
     float end;
 } HsdFog;
 
-extern HsdFog *g_sceneFog;
+HsdFog *g_sceneFog;
 extern void HSD_FogSet(HsdFog *);
 extern HsdFog *HSD_FogLoadDesc(void *);
 extern HsdFog *HSD_FogAlloc(void);

@@ -17,14 +17,17 @@
  * turn back on contact with another NokoNoko, the player or a wall, and keeps
  * it on the ground. */
 
-extern NokoNoko *g_nokonokoHead;
+Vec g_nokonokoHitPos;
+struct clNormal3D *g_nokonokoModels[4];
+float g_nokonokoHitRadius;
+unsigned char g_nokonokoEnable;
+int g_nokonokoRandIndex;
+NokoNoko *g_nokonokoHead;
 
 extern const Quad NokoNoko_Update_rodata_80377664;
 extern const Quad NokoNoko_Update_rodata_80377694;
 extern NokoKind *g_nokoNokoKindTables[];
-extern Vec g_nokonokoHitPos;
 extern float g_nokoNokoSpeedScale;
-extern float g_nokonokoHitRadius;
 extern float LookupSin(float a);
 extern float LookupCos(float a);
 extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
@@ -237,13 +240,11 @@ void NokoNoko_Update(NokoNoko *self) {
  * kind from the shared random table and faces it along the nearest path
  * segment. */
 
-extern int g_nokonokoRandIndex;
 extern float g_randTable64[];
 extern Vec NokoNoko_InitEntity_rodata_80377450[];
 extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
 
-extern unsigned char g_nokonokoEnable;
 extern double atan2(double, double);
 extern void SoundMgr_PlaySE(int id);
 #ifdef __MWERKS__
@@ -540,14 +541,11 @@ void NokoNoko_Shutdown(void) {
  * Automatic new-expression cleanup replaces the old manual exception tables. */
 #include "game/types/SpawnRow.h"
 extern "C" {
-extern unsigned char g_nokonokoEnable;
-extern NokoNoko *g_nokonokoHead;
 extern struct clNormal3D *g_nokonokoModels[];
 extern Vec g_nokonokoHitPos;
 extern const char *g_nokoNokoAnimFiles[];
 extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
-extern int g_nokonokoRandIndex;
 unsigned int OSGetTick(void);
 unsigned char IsSpawnTableTerminator(const SpawnRow *);
 int clNormal3D_SetScale(clNormal3D *, float, unsigned int, float, float, float);

@@ -7,16 +7,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/FlowScene.h"
 #include "game/types/clMnSetting.h"
-extern "C" const int lbl_803BFF40[];
-struct clMnCardT00 : clMnCardT0Interface {
-    clMnCardT00(int arg) : clMnCardT0Interface(arg), kind(2), retries(0), reading(0), flash(0) {
-        state = 0; subState = 0; timer = lbl_803BFF40[0] + 1;
-    }
-    virtual ~clMnCardT00();
-    virtual void Finish(); virtual void Update(); virtual void Draw();
-    void PrintCard(); void CleanCard();
-    int kind, retries; unsigned char reading; char pad31[3]; int flash;
-};
+#include "game/types/clMnCardT00.h"
 extern "C" {
 extern unsigned char g_yesNoHideButtonText;
 void YesNo_Open(int, int);

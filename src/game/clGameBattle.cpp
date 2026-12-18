@@ -166,7 +166,7 @@ extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFi
 extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
 extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
 extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFrameDone;
-extern unsigned char g_vsReadySent, VSMode_FrameUpdate_bss_806D1319, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
+extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
 extern void* g_rankLog;
@@ -493,7 +493,7 @@ void VSMode_Init(void* self_)
     }
     ProcessSystemTick("OK ENEMY Item Model load!");
     g_vsReadySent = 0;
-    VSMode_FrameUpdate_bss_806D1319 = 1;
+    g_vsWaitingForReady = 1;
     unsigned long long time = OSGetTime();
     for (i = 0; i < 4; ++i) {
         g_vsIdleAutoSteer[i] = 0;
@@ -634,13 +634,13 @@ extern unsigned char g_isCommHost;
 extern unsigned int *HSD_RandSeedPtr;
 extern int g_tamagoPickCursor;
 extern int lbl_806D1350;
-extern int VSMode_FrameUpdate_bss_806D1310;
+extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
 extern unsigned char g_raceEnded;
 extern PlayerData g_playerData;
 extern unsigned char g_pcbLinkError;
 extern unsigned char g_vsReadySent;
-extern unsigned char VSMode_FrameUpdate_bss_806D1319;
+extern unsigned char g_vsWaitingForReady;
 extern void *g_rankLog;
 extern int g_finalRacePosition;
 extern int g_sceneTransitionTimer;
@@ -852,7 +852,7 @@ int clGameBattle::Update()
             PlayStats_IncVsPlay();
             PlayStats_IncVsPeerCount();
             VoiceQueue_Clear(0);
-            VSMode_FrameUpdate_bss_806D1310 = 7;
+            g_vsNoInputFrames = 7;
             g_vsSeedDelay = g_isCommHost ? 0 : 2;
             DebugPrintf("---RACE ----------------------------------------\n");
         }
@@ -931,11 +931,11 @@ int clGameBattle::Update()
             ((VsSyncBits *)SyncSlot_GetHostSend())->ready = 1;
         }
     }
-    if (VSMode_FrameUpdate_bss_806D1319 && ((VsSyncBits *)SyncSlot_GetRecv())->ready == 1) {
+    if (g_vsWaitingForReady && ((VsSyncBits *)SyncSlot_GetRecv())->ready == 1) {
         if (lakitu != 0) {
             LakituStart_SetCountdownHoldFrames(lakitu, -1);
         }
-        VSMode_FrameUpdate_bss_806D1319 = 0;
+        g_vsWaitingForReady = 0;
     }
     if (finalObject != 0 && ItemShowcase_Update(finalObject)) {
         ItemShowcase_dtor(finalObject, 1);
@@ -1047,9 +1047,9 @@ int clGameBattle::Update()
         if (g_carObjects[i] == 0) {
             continue;
         }
-        if (VSMode_FrameUpdate_bss_806D1310 > 0) {
+        if (g_vsNoInputFrames > 0) {
             /* first frames after the start sync: no input */
-            VSMode_FrameUpdate_bss_806D1310--;
+            g_vsNoInputFrames--;
             accel = 0.0f;
             brake = 0.0f;
             started = 0;
@@ -1359,9 +1359,9 @@ int g_vsFramesSinceFinish;
 int VSMode_Init_bss_806D1304;
 int VSMode_Init_bss_806D1308;
 unsigned char BtMode_Init_bss_806D130C;
-int VSMode_FrameUpdate_bss_806D1310;
+int g_vsNoInputFrames;
 int g_vsSeedDelay;
 unsigned char g_vsReadySent;
-unsigned char VSMode_FrameUpdate_bss_806D1319;
+unsigned char g_vsWaitingForReady;
 unsigned char g_vsIdleAutoSteer[4];
 }

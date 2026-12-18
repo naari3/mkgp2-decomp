@@ -23,8 +23,8 @@ const int g_taPasswordSwaps[6][12][2] = {
 extern unsigned char g_taPasswordBits[];
 extern unsigned char g_taPasswordText[];
 extern unsigned char g_taPasswordSavedText[];
-extern unsigned char g_taPasswordValid;
-extern unsigned char g_taPasswordSaved;
+unsigned char g_taPasswordSaved;
+unsigned char g_taPasswordValid;
 
 static inline unsigned char ReadBits(int start, int n) {
     unsigned char result = 0;

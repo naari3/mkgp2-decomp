@@ -3268,3 +3268,17 @@ Second round (2026-12-18), corrections to the list above:
   static member: `template <> clGame *teSingleton<clGame>::ms_instance;`
   after the class defines it at its address. clGameBattle.cpp: its 15
   globals in an `extern "C"` block at the end of the file.
+
+## clCab::Update scheduling pragma, retried (2026-12-18)
+
+Without `#pragma scheduling 603` the body is 12 lines off (the jvs table's
+address takes r3 and `this` goes through r30 from the start). Unchanged at
+12: the table through a pointer or a reference local, `s` read first, a
+`self` copy of `this`, `unsigned short s`, and the table declared as its
+owner declares it (`unsigned short g_jvsOperatorBits[16]`, indices 4..6).
+Worse: one loop over all three axes (`int v[3]`, 38 lines), three named
+locals or an inline `Widen(range, v)` per axis (42), `steer` used directly
+instead of `s` (13). BootDispatcher/VBlank zero data: .sbss 0x806D0F88
+starts with a static local that CardCreate_Page.cpp also uses and
+0x806D0FC8 sits behind Profiler's data, so the boot text code is not laid
+out like one unit; not moved.

@@ -1,6 +1,6 @@
 /* ---- ShadowTree_Counts.c ---- */
-extern int g_shadowJObjCount;
-extern int g_shadowDObjCount;
+int g_shadowDObjCount;
+int g_shadowJObjCount;
 
 /* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
@@ -43,7 +43,6 @@ void BBox_Cull(BBox *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 HSD_JObj *HSD_JObjAlloc(void);
 void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
-extern int g_shadowJObjCount;
 }
 
 struct Proxy {
