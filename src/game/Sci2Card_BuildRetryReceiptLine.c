@@ -1282,20 +1282,12 @@ struct CardReadPlayer : CardReadHead, CardReadRest, CardReadRec, CardReadArr, Ca
 #pragma pack(pop)
 typedef char CheckCardReadPlayer[sizeof(CardReadPlayer) == 0x1DC ? 1 : -1];
 
-struct CardReadBackup {
-    unsigned char prefix000[0x64];
-    unsigned char captured;
-    unsigned char prefix065[0x90 - 0x65];
-    CardReadPlayer player;
-    int receiptCount;
-};
 extern CardReadPlayer g_playerData_p23;
 extern CardReadPlayer SetCourseParams_bss_805D275C_p23;
-extern CardReadBackup lbl_80598A60_p23;
 static inline void CardSM_Snapshot(void)
 {
-    lbl_80598A60_p23.captured = 1;
-    *(CardReadPlayer *)&lbl_80598A60_p23.player = g_playerData_p23;
+    g_backupData.captured = 1;
+    *(CardReadPlayer *)&g_backupData.player = g_playerData_p23;
     card_backup();
 }
 
