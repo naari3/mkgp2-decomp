@@ -15,6 +15,17 @@
 #include "game/types/size_t.h"
 #include <game/dlistutil_extract_private.h>
 #include "game/DListGeometryPrivate.h"
+
+/* .rodata 0x80376F60..0x80377030 */
+const char lbl_80376F60[60] = { 0 };
+const char lbl_80376F9C[] = "miyazakishare.cpp";
+const char lbl_80376FB0[] = "Unknown DLCommand \n";
+const char lbl_80376FC4[] = "my class library";
+const char lbl_80376FD8[88] =
+    "adjustment color mobj\0\0\0"
+    "GX_VA_POS\n\0\0"
+    "  GX_DIRECT is not support \n\0\0\0\0"
+    "  who is this \n\0\0\0\0";
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 extern GXColor lbl_806DCF54;
 extern void Scene3D_GetCameraPos(void *scene, float *fov, float *aspect);

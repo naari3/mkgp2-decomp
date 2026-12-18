@@ -11,6 +11,8 @@ extern "C" {
 extern unsigned char g_roundResultBuffer[0x24];
 extern const char lbl_803F0A40[];
 extern const char lbl_803F0A58[];
+const char lbl_803F0A40[] = "clRsInfomation : _dt.\n";
+const char lbl_803F0A58[] = "clRsInfomation : _ct.\n";
 extern int g_gameMode;
 extern int g_cupId;
 extern int g_roundIndex;
