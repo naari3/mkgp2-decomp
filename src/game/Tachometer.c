@@ -93,3 +93,16 @@ static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
 #include "Tachometer_RenderDigits.inc"
 #include "Tachometer_Destroy.inc"
 #include "Tachometer_Init.inc"
+
+/* Zero data, defined behind the last user: a C unit emits these last and
+ * in reverse, so highest address first. */
+unsigned int g_tachometer_slideX;
+unsigned int g_tachometer_displaySpeed;
+unsigned int g_tachometer_offsetY;
+unsigned int g_tachometer_offsetX;
+unsigned int g_tachometer_coinCount;
+unsigned int g_tachometer_coinTier;
+int g_tachometer_ccOffset;
+unsigned char Tachometer_bss_806D1459;
+unsigned char g_tachometer_isInitialized;
+unsigned int g_tachSprites[6];

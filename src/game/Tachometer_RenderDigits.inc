@@ -15,7 +15,7 @@ extern unsigned int g_tachometer_slideX;
 extern int g_gameMode;
 extern unsigned int g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
-extern unsigned int Tachometer_bss_806D1459;
+extern unsigned char Tachometer_bss_806D1459;
 extern const float lbl_806D4E48;
 extern const float lbl_806D4E4C;
 extern const float lbl_806D4E50;

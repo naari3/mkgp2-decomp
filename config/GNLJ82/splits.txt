@@ -1193,6 +1193,8 @@ game/Tachometer.c:
 	extabindex  start:0x80022730 end:0x80022760
 	.text       start:0x800AB17C end:0x800AB958
 	.data       start:0x80411E20 end:0x80412158
+	.bss        start:0x805D3320 end:0x805D3338
+	.sbss       start:0x806D1458 end:0x806D1478
 
 game/ZlibInflate_BufferToBuffer.c:
 	extab       start:0x8000A0C4 end:0x8000A0CC
