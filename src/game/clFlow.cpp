@@ -198,7 +198,7 @@ struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); 
 extern "C"{
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
 extern void *__vt__6clFlow[];
-extern unsigned char g_continueChosen, lbl_806D17F1, lbl_806D17F2, g_flowActive, g_flowBgmStarted;
+extern unsigned char g_continueChosen, g_continueAsBattleGuest, g_continueAfterGpClear, g_flowActive, g_flowBgmStarted;
 extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer;
 extern Sprite *g_flowBgSprite, *g_flowBannerSprite, *g_flowGuideSprite, *g_flowCaptionSprite;
 extern unsigned char g_flowCaptionAlt, g_screenFadeIn, g_screenFadeOut;
@@ -283,14 +283,14 @@ g_flowHintSpriteB=new Sprite(0x4A,1,lbl_806D995C,lbl_806D991C);
 g_flowHintAlpha=lbl_806D9890; g_flowHintFade=0; g_flowHintVariant=9;
 ProcessSystemTick(0);
 if (g_continueChosen) {
-if (lbl_806D17F1) {
+if (g_continueAsBattleGuest) {
 CourseEnsureInput();
 if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=0; SetTimerModeEnabled(0); }
 child=new clFlowClass;
 } else if (g_gameMode==2) {
 CourseEnsureInput(); g_gameMode=0;
 child=new clFlowClass;
-} else if (lbl_806D17F2) {
+} else if (g_continueAfterGpClear) {
 CourseEnsureInput();
 if (PlayerData_IsCurrentCupStageCleared(&g_playerData)) child=new clFlowCup;
 else child=new clFlowRound;
@@ -298,7 +298,7 @@ else child=new clFlowRound;
 CourseEnsureInput(); child=new clFlowChara;
 }
 } else child=new clFlowTitle;
-g_continueChosen=0; lbl_806D17F1=0; lbl_806D17F2=0;
+g_continueChosen=0; g_continueAsBattleGuest=0; g_continueAfterGpClear=0;
 FlowCoinDisplay_Show(0);
 CourseSetFlag(PcbLink_GetInstance_p17());
 CourseSetFlag(PcbLink_GetInstance_p17()+0x12);

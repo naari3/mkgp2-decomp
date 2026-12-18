@@ -55,8 +55,8 @@ extern unsigned char g_noCreditAtTitle;
 extern unsigned char g_flowTitleActive;
 extern unsigned char g_playConfirmed;
 extern unsigned char g_continueChosen;
-extern unsigned char lbl_806D17F1;
-extern unsigned char lbl_806D17F2;
+extern unsigned char g_continueAsBattleGuest;
+extern unsigned char g_continueAfterGpClear;
 int CreditMgr_GetCreditCount(int arg);
 void PlayerData_ResetForFlow(void);
 void SetCardVolumeFlagByte(int arg);
@@ -90,8 +90,8 @@ clFlowTitle::clFlowTitle() {
     PlayerData_ResetForFlow();
     SetCardVolumeFlagByte(0);
     g_continueChosen = 0;
-    lbl_806D17F1 = 0;
-    lbl_806D17F2 = 0;
+    g_continueAsBattleGuest = 0;
+    g_continueAfterGpClear = 0;
     g_noCreditAtTitle = CreditMgr_GetCreditCount(0) <= 0;
     if (input_state()) {
         StrPcb_ResetCommands_Zero(StrPcb_GetInstance(), 1);

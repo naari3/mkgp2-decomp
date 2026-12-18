@@ -20,7 +20,7 @@ void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
 void SetLocalPcbRole(int role);
 extern InputState *g_pInputState;
-extern unsigned char lbl_806D17F1;
+extern unsigned char g_continueAsBattleGuest;
 }
 
 static inline InputState *GetInput() {
@@ -100,7 +100,7 @@ void clCSSceneChangeSingle::Update() {
         break;
     case 2:
         state = 3;
-        lbl_806D17F1 = 0;
+        g_continueAsBattleGuest = 0;
         SetLocalPcbRole(0);
         break;
     }
