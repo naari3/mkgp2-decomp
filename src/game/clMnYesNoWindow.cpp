@@ -46,7 +46,6 @@ static inline clMnSelNo *CastYesNoButtonR(clMnTaskInterface *task) {
 
 /* Use the original RTTI records through the CW cast runtime. */
 extern "C" {
-void *__dynamic_cast(void *, int, void *, void *, int);
 extern unsigned char FlowTask_RTTI_806D02A0[8];
 extern unsigned char YesNoButtonL_RTTI_806D02C0[8];
 extern unsigned char YesNoButtonR_RTTI_806D02C8[8];

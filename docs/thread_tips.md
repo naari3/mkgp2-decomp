@@ -3282,3 +3282,50 @@ instead of `s` (13). BootDispatcher/VBlank zero data: .sbss 0x806D0F88
 starts with a static local that CardCreate_Page.cpp also uses and
 0x806D0FC8 sits behind Profiler's data, so the boot text code is not laid
 out like one unit; not moved.
+
+## Raw `__dynamic_cast` calls back to `dynamic_cast<>` (2026-12-18, lane 2)
+
+Units that called `__dynamic_cast(p, 0, lbl_X, lbl_Y, 0)` with label RTTI
+records: clMnCardT0, HudManager, clMnSystem and SceneRoleRender now use
+`dynamic_cast<>` (main 8b69ac78a, 22e19b1e4, eb1a3a03d). What helps:
+
+- MWCC emits a cast's RTTI record, name and hierarchy when it *parses* the
+  cast, not when it generates the function. The target's record order is
+  therefore the order the casts first appear in the source. Small inline
+  helpers at the top of the file (`static inline clTimDisp *AsTimDisp(void
+  *p) { return dynamic_cast<clTimDisp *>((clCDispInterface *)p); }`, one per
+  class, in the target's record order) give that order wherever the casts
+  are used (HudManager). clMnCardT0 needed state 8 (pedal / handle close)
+  as an inline helper defined before Advance, and clMnCard (its ctor casts
+  to clMnCardT0) after clMnCardT0's members.
+- The cast target has to be a complete class in the unit. HudManager got
+  its six display classes from new types/ headers (clTimDisp, clLapDisp,
+  clRecDisp, clRnkDisp, clCoinDisp, clMrrDisp2), cut out of their units.
+- When the records sit next to the unit's own data in autodata, give the
+  unit those ranges and delete the autodata objects; rename the compiler's
+  objects to the target names. A unit that does not own them maps each
+  emitted object with `extern:` (clMnSystem, SceneRoleRender, as
+  ContinueScene already did): the emitted bytes are dropped at link time.
+  Names go to .rodata only with `-rostr`; HudManager needed the flag.
+- `tools/extab_renumber.py --write` drops non-extab keys whose number an
+  old extab key used (it prints `!! @N is now a .data object`). Add those
+  keys back by hand after it runs.
+
+Left, with what was found:
+
+- CardSetupFlowDraw (+ CardPrintFlow): the records (sdata 0x806D08F0) and
+  hierarchies (data 0x804EED50) are adjacent to the unit and come out in
+  the right order with inline helpers (TimeSpr, Pedal, Handle, then T01,
+  Renew). But the names (rodata 0x803EFD10..0x803EFE3C) have
+  g_printErrorCaptions (CardPrintFlow's table) between Handle and T01, and
+  clSceneInterface's name before the clRsCardT1::run debug strings while
+  clRsCard's name ends the range. Defining the table there gives
+  everything but the clSceneInterface name, which comes out last. The two
+  units are probably one TU; what references clSceneInterface's RTTI
+  early is unknown.
+- SceneRoleRender + ContinueScene*: ContinueScene's hierarchies use
+  SceneRoleRender's records, and g_continueCreditFormats (ContinueScene)
+  sits just before them in .sdata: one TU. Its .rodata starts before
+  0x803F07A4 (0x803F07C4 is not 8-aligned), in the 12-byte table above.
+- TaskBuckets: casts to clMapAnim, whose records are JointTracks's
+  (deferred area); TaskBuckets + JointTracks look like one TU.
