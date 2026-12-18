@@ -5999,9 +5999,17 @@
     "@1065": "@etb_80014AF0",
     "@1066": "@eti_80027F14"
   },
-  "game/PlayerData_LoadFromCard.cpp": {
+  "src/game/PlayerDataCard.cpp": {
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@185": "@etb_800152C4",
+    "@186": "@eti_800280A0",
+    "@222": "@etb_800152CC",
+    "@223": "@eti_800280AC",
+    "@262": "@etb_800152D4",
+    "@263": "@eti_800280B8",
+    "@413": "@etb_800152EC",
+    "@414": "@eti_800280C4"
   },
   "src/game/KartInfoPanel.cpp": {
     "__dt__11TextManagerFv": "dtor_800869D0",
