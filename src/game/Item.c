@@ -1489,7 +1489,7 @@ struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D;
+struct clNormal3D;
 struct TireFX;
 extern unsigned char GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8[];
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
@@ -1728,7 +1728,7 @@ struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D;
+struct clNormal3D;
 struct TireFX;
 extern unsigned char g_finalLapCoinJumpEnabled;
 int FinalLapCoinJump_CheckActiveForObject(KartDriver *object)
