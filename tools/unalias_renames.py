@@ -26,7 +26,10 @@ An entry is taken only when:
 The json is edited as text (never json.dump).  tools/data_names_map.tsv is
 updated so `tools/data_names.py fixup` keeps working.
 
-Usage (after a full `ninja`):  python3 -I tools/unalias_renames.py [--dry-run]
+Usage (after a full `ninja`):  python3 -I tools/unalias_renames.py [--dry-run] [--functions]
+(--functions also takes functions, which the unit must define itself.)
+       python3 -I tools/unalias_renames.py --globals [--dry-run]
+(--globals handles "global:" entries; see globals_mode.)
 Then `rm -rf build/GNLJ82/src`, rebuild and check main.dol.
 """
 import collections
@@ -41,6 +44,7 @@ SYMS = os.path.join(ROOT, "config/GNLJ82/symbols.txt")
 SPLITS = os.path.join(ROOT, "config/GNLJ82/splits.txt")
 JSON = os.path.join(ROOT, "tools/extab_user_renames.json")
 MAP = os.path.join(ROOT, "tools/data_names_map.tsv")
+KINDS = ("object", "function") if "--functions" in sys.argv else ("object",)
 UN = re.compile(r"^(lbl_|fn_|gap_|pad_|jumptable_|@|switch_|sub_|dtor_8|anon_|auto_|zz_)|_8[0-9A-Fa-f]{7}$")
 
 
@@ -104,7 +108,7 @@ def main():
                 continue
             if not UN.search(v) or UN.search(k) or "$" in k:
                 continue
-            if count[v] != 1 or info[v][1] != "object" or targets[v] != 1 or v not in local:
+            if count[v] != 1 or info[v][1] not in KINDS or targets[v] != 1 or v not in local:
                 continue
             a = info[v][0]
             if not any(s <= a < e for s, e in rng):
@@ -184,5 +188,110 @@ def main():
     open(MAP, "w").write("\n".join(ml) + "\n")
 
 
+def globals_mode(dry):
+    """--globals: entries "<name>": "global:<address label>" (a unit-local
+    object that another unit references) become "global:<name>"; the
+    symbols.txt entry and every src/include reference follow.  Taken only
+    when the name is used by no other symbol and no other such entry, and
+    ../mkgp2-pc/port does not name the label."""
+    text = open(JSON).read()
+    data = json.loads(text)
+    ranges = unit_ranges()
+    lines = open(SYMS).read().split("\n")
+    pat = re.compile(r"(\S+) = (\.\w+):0x(\w+); // type:(\w+)")
+    count = collections.Counter()
+    info = {}
+    for l in lines:
+        m = pat.match(l)
+        if m:
+            count[m.group(1)] += 1
+            info[m.group(1)] = int(m.group(3), 16)
+    plan = {}
+    keys = collections.Counter()
+    for unit, block in data.items():
+        if not isinstance(block, dict):
+            continue
+        rng = ranges.get(unit[len("src/"):] if unit.startswith("src/") else unit, [])
+        for k, v in block.items():
+            if not isinstance(v, str) or not v.startswith("global:"):
+                continue
+            v = v[len("global:"):]
+            if k.startswith(("@", "#")) or "$" in k or UN.search(k) or not UN.search(v):
+                continue
+            keys[k] += 1
+            if count[v] == 1 and count[k] == 0 and any(s <= info[v] < e for s, e in rng):
+                plan[v] = (unit, k)
+    for v, (u, k) in list(plan.items()):
+        if keys[k] > 1:
+            del plan[v]
+    # Source references are rewritten, so the name has to be a plain
+    # identifier there; and the owning unit or a header naming the label
+    # means the unit declares it twice (static and extern), so skip those.
+    refs = collections.defaultdict(set)
+    word0 = re.compile(r"\b(" + "|".join(map(re.escape, plan)) + r")\b") if plan else None
+    for d in ("src", "include"):
+        for dp, _dn, fns in os.walk(os.path.join(ROOT, d)):
+            for f in fns:
+                fp = os.path.join(dp, f)
+                s = open(fp, encoding="latin-1").read()
+                for m in set(word0.findall(s)) if word0 else ():
+                    refs[m].add(os.path.relpath(fp, ROOT))
+    for v, (u, k) in list(plan.items()):
+        r = refs.get(v, set())
+        if r and (not re.fullmatch(r"[A-Za-z_]\w*", k) or u in r
+                  or any(x.startswith("include/") for x in r)):
+            del plan[v]
+    if os.path.isdir(os.path.join(ROOT, "../mkgp2-pc/port")) and plan:
+        pat_file = os.path.join(ROOT, "build", "unalias_renames.old")
+        with open(pat_file, "w") as fh:
+            fh.write("\n".join(plan) + "\n")
+        used = subprocess.run(["grep", "-rowhFf", pat_file, "../mkgp2-pc/port"],
+                              cwd=ROOT, capture_output=True, text=True).stdout.split()
+        os.remove(pat_file)
+        for u in set(used):
+            plan.pop(u, None)
+    print(f"renamed {len(plan)} symbols")
+    if dry:
+        for v, (u, k) in sorted(plan.items()):
+            print(f"  {u}: {v} -> {k}")
+        return
+    new = {v: k for v, (u, k) in plan.items()}
+    word = re.compile(r"\b(" + "|".join(map(re.escape, new)) + r")\b")
+    out = []
+    for l in lines:
+        m = re.match(r"(\S+)( = .*)", l)
+        if m and m.group(1) in new:
+            l = new[m.group(1)] + m.group(2)
+        out.append(l)
+    open(SYMS, "w").write("\n".join(out))
+    for k, v in new.items():
+        text = text.replace('"global:%s"' % k, '"global:%s"' % v)
+    json.loads(text)
+    open(JSON, "w").write(text)
+    for d in ("src", "include"):
+        for dp, _dn, fns in os.walk(os.path.join(ROOT, d)):
+            for f in fns:
+                fp = os.path.join(dp, f)
+                try:
+                    s = open(fp, encoding="utf-8").read()
+                except UnicodeDecodeError:
+                    s = open(fp, encoding="latin-1").read()
+                    if word.search(s):
+                        open(fp, "w", encoding="latin-1").write(word.sub(lambda m: new[m.group(1)], s))
+                    continue
+                if word.search(s):
+                    open(fp, "w", encoding="utf-8").write(word.sub(lambda m: new[m.group(1)], s))
+    ml = open(MAP).read().rstrip("\n").split("\n")
+    for i, l in enumerate(ml):
+        if "\t" in l and not l.startswith("#"):
+            a, b = l.split("\t")[:2]
+            if b in new:
+                ml[i] = a + "\t" + new[b]
+    open(MAP, "w").write("\n".join(ml) + "\n")
+
+
 if __name__ == "__main__":
-    main()
+    if "--globals" in sys.argv:
+        globals_mode("--dry-run" in sys.argv)
+    else:
+        main()

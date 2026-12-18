@@ -60,7 +60,7 @@ extern char __RTTI__18clCSPartsTARanking[];
 extern char lbl_806CF760[];
 extern char __RTTI__Q210nsMenuUtil12clSpriteNode[];
 extern char lbl_806CF770[];
-extern char lbl_806CF778[];
+extern char __RTTI__Q23std11logic_error[];
 extern char __RTTI__Q23std12out_of_range[];
 extern char lbl_806CF788[];
 extern char __RTTI__9clCSParts[];
