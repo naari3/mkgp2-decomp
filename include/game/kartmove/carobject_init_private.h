@@ -28,7 +28,7 @@ struct MovementVector : Vec3 {
 
 struct CarMovementInit {
     void *owner;
-    unsigned char *config;
+    const KartParamSet *config;
     MovementSettings settings;
     float wallDamping;
     unsigned char reverseSteer, pad31[7];

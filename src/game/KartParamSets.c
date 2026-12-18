@@ -83,13 +83,10 @@ const KartSpeedCurve kKartParams_CcVariant1_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant1_100cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.2f }
 };
 const KartParamSet kKartParams_CcVariant1_100cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant1_100cc_SpeedCurves,
     7
@@ -167,13 +164,10 @@ const KartSpeedCurve kKartParams_CcVariant1_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant1_150cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.2f }
 };
 const KartParamSet kKartParams_CcVariant1_150cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant1_150cc_SpeedCurves,
     7
@@ -251,13 +245,10 @@ const KartSpeedCurve kKartParams_CcVariant1_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant1_50cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.2f }
 };
 const KartParamSet kKartParams_CcVariant1_50cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.03f, 0.0001f, 0.6f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant1_50cc_SpeedCurves,
     7
@@ -335,13 +326,10 @@ const KartSpeedCurve kKartParams_CcVariant7_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant7_100cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant7_100cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 250.0f, 190.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 250.0f, 190.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant7_100cc_SpeedCurves,
     7
@@ -419,13 +407,10 @@ const KartSpeedCurve kKartParams_CcVariant7_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant7_150cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant7_150cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant7_150cc_SpeedCurves,
     7
@@ -503,13 +488,10 @@ const KartSpeedCurve kKartParams_CcVariant7_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant7_50cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant7_50cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 250.0f, 190.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 250.0f, 190.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant7_50cc_SpeedCurves,
     7
@@ -587,13 +569,10 @@ const KartSpeedCurve kKartParams_CcVariant4_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant4_100cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant4_100cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant4_100cc_SpeedCurves,
     7
@@ -671,13 +650,10 @@ const KartSpeedCurve kKartParams_CcVariant4_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant4_150cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant4_150cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant4_150cc_SpeedCurves,
     7
@@ -755,13 +731,10 @@ const KartSpeedCurve kKartParams_CcVariant4_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant4_50cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant4_50cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant4_50cc_SpeedCurves,
     7
@@ -839,13 +812,10 @@ const KartSpeedCurve kKartParams_CcVariant0_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant0_100cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant0_100cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant0_100cc_SpeedCurves,
     7
@@ -923,13 +893,10 @@ const KartSpeedCurve kKartParams_CcVariant0_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant0_150cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant0_150cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant0_150cc_SpeedCurves,
     7
@@ -1007,13 +974,10 @@ const KartSpeedCurve kKartParams_CcVariant0_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant0_50cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant0_50cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant0_50cc_SpeedCurves,
     7
@@ -1091,13 +1055,10 @@ const KartSpeedCurve kKartParams_CcVariant3_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant3_100cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant3_100cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant3_100cc_SpeedCurves,
     7
@@ -1175,13 +1136,10 @@ const KartSpeedCurve kKartParams_CcVariant3_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant3_150cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant3_150cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant3_150cc_SpeedCurves,
     7
@@ -1259,13 +1217,10 @@ const KartSpeedCurve kKartParams_CcVariant3_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant3_50cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant3_50cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant3_50cc_SpeedCurves,
     7
@@ -1343,13 +1298,10 @@ const KartSpeedCurve kKartParams_CcVariant5_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant5_100cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant5_100cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant5_100cc_SpeedCurves,
     7
@@ -1427,13 +1379,10 @@ const KartSpeedCurve kKartParams_CcVariant5_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant5_150cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_CcVariant5_150cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.35f,
-    { 0.2f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.35f, 0.2f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0125f, 15.0f, 0.5f, 20.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.0125f, 15.0f, 0.5f, 20.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant5_150cc_SpeedCurves,
     7
@@ -1511,13 +1460,10 @@ const KartSpeedCurve kKartParams_CcVariant5_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant5_50cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant5_50cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant5_50cc_SpeedCurves,
     7
@@ -1595,13 +1541,10 @@ const KartSpeedCurve kKartParams_CcVariant2_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant2_100cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant2_100cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant2_100cc_SpeedCurves,
     7
@@ -1679,13 +1622,10 @@ const KartSpeedCurve kKartParams_CcVariant2_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant2_150cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant2_150cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant2_150cc_SpeedCurves,
     7
@@ -1763,13 +1703,10 @@ const KartSpeedCurve kKartParams_CcVariant2_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant2_50cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant2_50cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 110.0f, 110.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 110.0f, 110.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant2_50cc_SpeedCurves,
     7
@@ -1847,13 +1784,10 @@ const KartSpeedCurve kKartParams_CcVariant6_100cc_SpeedCurves[7] = {
     { kKartParams_CcVariant6_100cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant6_100cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant6_100cc_SpeedCurves,
     7
@@ -1931,13 +1865,10 @@ const KartSpeedCurve kKartParams_CcVariant6_150cc_SpeedCurves[7] = {
     { kKartParams_CcVariant6_150cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant6_150cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant6_150cc_SpeedCurves,
     7
@@ -2015,13 +1946,10 @@ const KartSpeedCurve kKartParams_CcVariant6_50cc_SpeedCurves[7] = {
     { kKartParams_CcVariant6_50cc_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.98f }
 };
 const KartParamSet kKartParams_CcVariant6_50cc = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.4f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.4f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.0011111111f, 20.0f, 0.0f, 22.0f, 0.013f, 0.001f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_CcVariant6_50cc_SpeedCurves,
     7
@@ -2099,13 +2027,10 @@ const KartSpeedCurve kKartParams_Donkey_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Donkey_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_100cc_Normal_SpeedCurves,
     7
@@ -2129,13 +2054,10 @@ const KartSpeedCurve kKartParams_Donkey_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Donkey_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_100cc_Original_SpeedCurves,
     7
@@ -2159,13 +2081,10 @@ const KartSpeedCurve kKartParams_Donkey_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Donkey_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_100cc_Enhanced_SpeedCurves,
     7
@@ -2243,13 +2162,10 @@ const KartSpeedCurve kKartParams_Donkey_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Donkey_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.17999999f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_150cc_Normal_SpeedCurves,
     7
@@ -2273,13 +2189,10 @@ const KartSpeedCurve kKartParams_Donkey_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Donkey_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.17999999f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f },
+    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_150cc_Original_SpeedCurves,
     7
@@ -2303,13 +2216,10 @@ const KartSpeedCurve kKartParams_Donkey_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Donkey_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.17999999f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f },
+    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_150cc_Enhanced_SpeedCurves,
     7
@@ -2387,13 +2297,10 @@ const KartSpeedCurve kKartParams_Donkey_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Donkey_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_50cc_Normal_SpeedCurves,
     7
@@ -2417,13 +2324,10 @@ const KartSpeedCurve kKartParams_Donkey_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Donkey_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_50cc_Original_SpeedCurves,
     7
@@ -2447,13 +2351,10 @@ const KartSpeedCurve kKartParams_Donkey_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Donkey_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Donkey_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.66f, 2.66f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Donkey_50cc_Enhanced_SpeedCurves,
     7
@@ -2531,13 +2432,10 @@ const KartSpeedCurve kKartParams_Kinopio_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Kinopio_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_100cc_Normal_SpeedCurves,
     7
@@ -2561,13 +2459,10 @@ const KartSpeedCurve kKartParams_Kinopio_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Kinopio_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_100cc_Original_SpeedCurves,
     7
@@ -2591,13 +2486,10 @@ const KartSpeedCurve kKartParams_Kinopio_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Kinopio_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_100cc_Enhanced_SpeedCurves,
     7
@@ -2675,13 +2567,10 @@ const KartSpeedCurve kKartParams_Kinopio_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Kinopio_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_150cc_Normal_SpeedCurves,
     7
@@ -2705,13 +2594,10 @@ const KartSpeedCurve kKartParams_Kinopio_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Kinopio_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_150cc_Original_SpeedCurves,
     7
@@ -2735,13 +2621,10 @@ const KartSpeedCurve kKartParams_Kinopio_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Kinopio_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_150cc_Enhanced_SpeedCurves,
     7
@@ -2819,13 +2702,10 @@ const KartSpeedCurve kKartParams_Kinopio_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Kinopio_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_50cc_Normal_SpeedCurves,
     7
@@ -2849,13 +2729,10 @@ const KartSpeedCurve kKartParams_Kinopio_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Kinopio_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_50cc_Original_SpeedCurves,
     7
@@ -2879,13 +2756,10 @@ const KartSpeedCurve kKartParams_Kinopio_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Kinopio_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Kinopio_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 2.2f, 2.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Kinopio_50cc_Enhanced_SpeedCurves,
     7
@@ -2963,13 +2837,10 @@ const KartSpeedCurve kKartParams_Koopa_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Koopa_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_100cc_Normal_SpeedCurves,
     7
@@ -2993,13 +2864,10 @@ const KartSpeedCurve kKartParams_Koopa_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Koopa_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_100cc_Original_SpeedCurves,
     7
@@ -3023,13 +2891,10 @@ const KartSpeedCurve kKartParams_Koopa_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Koopa_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_100cc_Enhanced_SpeedCurves,
     7
@@ -3107,13 +2972,10 @@ const KartSpeedCurve kKartParams_Koopa_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Koopa_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.17999999f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_150cc_Normal_SpeedCurves,
     7
@@ -3137,13 +2999,10 @@ const KartSpeedCurve kKartParams_Koopa_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Koopa_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.17999999f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f },
+    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_150cc_Original_SpeedCurves,
     7
@@ -3167,13 +3026,10 @@ const KartSpeedCurve kKartParams_Koopa_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Koopa_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.17999999f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.17999999f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f },
+    0.0013333333f, 20.0f, 0.0f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_150cc_Enhanced_SpeedCurves,
     7
@@ -3251,13 +3107,10 @@ const KartSpeedCurve kKartParams_Koopa_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Koopa_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_50cc_Normal_SpeedCurves,
     7
@@ -3281,13 +3134,10 @@ const KartSpeedCurve kKartParams_Koopa_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Koopa_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_50cc_Original_SpeedCurves,
     7
@@ -3311,13 +3161,10 @@ const KartSpeedCurve kKartParams_Koopa_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Koopa_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Koopa_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Koopa_50cc_Enhanced_SpeedCurves,
     7
@@ -3395,13 +3242,10 @@ const KartSpeedCurve kKartParams_Luigi_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Luigi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_100cc_Normal_SpeedCurves,
     7
@@ -3425,13 +3269,10 @@ const KartSpeedCurve kKartParams_Luigi_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Luigi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_100cc_Original_SpeedCurves,
     7
@@ -3455,13 +3296,10 @@ const KartSpeedCurve kKartParams_Luigi_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Luigi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_100cc_Enhanced_SpeedCurves,
     7
@@ -3539,13 +3377,10 @@ const KartSpeedCurve kKartParams_Luigi_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Luigi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 5.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 5.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_150cc_Normal_SpeedCurves,
     7
@@ -3569,13 +3404,10 @@ const KartSpeedCurve kKartParams_Luigi_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Luigi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 5.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 5.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_150cc_Original_SpeedCurves,
     7
@@ -3599,13 +3431,10 @@ const KartSpeedCurve kKartParams_Luigi_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Luigi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 5.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 5.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_150cc_Enhanced_SpeedCurves,
     7
@@ -3683,13 +3512,10 @@ const KartSpeedCurve kKartParams_Luigi_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Luigi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_50cc_Normal_SpeedCurves,
     7
@@ -3713,13 +3539,10 @@ const KartSpeedCurve kKartParams_Luigi_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Luigi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_50cc_Original_SpeedCurves,
     7
@@ -3743,13 +3566,10 @@ const KartSpeedCurve kKartParams_Luigi_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Luigi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Luigi_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.2f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.2f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.55f, 4.04f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Luigi_50cc_Enhanced_SpeedCurves,
     7
@@ -3827,13 +3647,10 @@ const KartSpeedCurve kKartParams_Mametch_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mametch_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_100cc_Normal_SpeedCurves,
     7
@@ -3857,13 +3674,10 @@ const KartSpeedCurve kKartParams_Mametch_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Mametch_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_100cc_Original_SpeedCurves,
     7
@@ -3887,13 +3701,10 @@ const KartSpeedCurve kKartParams_Mametch_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mametch_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_100cc_Enhanced_SpeedCurves,
     7
@@ -3971,13 +3782,10 @@ const KartSpeedCurve kKartParams_Mametch_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mametch_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_150cc_Normal_SpeedCurves,
     7
@@ -4001,13 +3809,10 @@ const KartSpeedCurve kKartParams_Mametch_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Mametch_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_150cc_Original_SpeedCurves,
     7
@@ -4031,13 +3836,10 @@ const KartSpeedCurve kKartParams_Mametch_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mametch_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_150cc_Enhanced_SpeedCurves,
     7
@@ -4115,13 +3917,10 @@ const KartSpeedCurve kKartParams_Mametch_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mametch_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_50cc_Normal_SpeedCurves,
     7
@@ -4145,13 +3944,10 @@ const KartSpeedCurve kKartParams_Mametch_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Mametch_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_50cc_Original_SpeedCurves,
     7
@@ -4175,13 +3971,10 @@ const KartSpeedCurve kKartParams_Mametch_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mametch_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mametch_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.76f, 2.6f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mametch_50cc_Enhanced_SpeedCurves,
     7
@@ -4259,13 +4052,10 @@ const KartSpeedCurve kKartParams_Mario_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mario_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_100cc_Normal_SpeedCurves,
     7
@@ -4289,13 +4079,10 @@ const KartSpeedCurve kKartParams_Mario_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Mario_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_100cc_Original_SpeedCurves,
     7
@@ -4319,13 +4106,10 @@ const KartSpeedCurve kKartParams_Mario_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mario_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_100cc_Enhanced_SpeedCurves,
     7
@@ -4403,13 +4187,10 @@ const KartSpeedCurve kKartParams_Mario_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mario_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_150cc_Normal_SpeedCurves,
     7
@@ -4433,13 +4214,10 @@ const KartSpeedCurve kKartParams_Mario_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Mario_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_150cc_Original_SpeedCurves,
     7
@@ -4463,13 +4241,10 @@ const KartSpeedCurve kKartParams_Mario_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mario_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_150cc_Enhanced_SpeedCurves,
     7
@@ -4547,13 +4322,10 @@ const KartSpeedCurve kKartParams_Mario_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Mario_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_50cc_Normal_SpeedCurves,
     7
@@ -4577,13 +4349,10 @@ const KartSpeedCurve kKartParams_Mario_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Mario_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_50cc_Original_SpeedCurves,
     7
@@ -4607,13 +4376,10 @@ const KartSpeedCurve kKartParams_Mario_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Mario_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Mario_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.38f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Mario_50cc_Enhanced_SpeedCurves,
     7
@@ -4691,13 +4457,10 @@ const KartSpeedCurve kKartParams_Monster_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Monster_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_100cc_Normal_SpeedCurves,
     7
@@ -4721,13 +4484,10 @@ const KartSpeedCurve kKartParams_Monster_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Monster_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_100cc_Original_SpeedCurves,
     7
@@ -4751,13 +4511,10 @@ const KartSpeedCurve kKartParams_Monster_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Monster_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_100cc_Enhanced_SpeedCurves,
     7
@@ -4835,13 +4592,10 @@ const KartSpeedCurve kKartParams_Monster_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Monster_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_150cc_Normal_SpeedCurves,
     7
@@ -4865,13 +4619,10 @@ const KartSpeedCurve kKartParams_Monster_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Monster_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_150cc_Original_SpeedCurves,
     7
@@ -4895,13 +4646,10 @@ const KartSpeedCurve kKartParams_Monster_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Monster_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_150cc_Enhanced_SpeedCurves,
     7
@@ -4979,13 +4727,10 @@ const KartSpeedCurve kKartParams_Monster_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Monster_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_50cc_Normal_SpeedCurves,
     7
@@ -5009,13 +4754,10 @@ const KartSpeedCurve kKartParams_Monster_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Monster_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_50cc_Original_SpeedCurves,
     7
@@ -5039,13 +4781,10 @@ const KartSpeedCurve kKartParams_Monster_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Monster_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Monster_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.27f, 1.58f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Monster_50cc_Enhanced_SpeedCurves,
     7
@@ -5123,13 +4862,10 @@ const KartSpeedCurve kKartParams_MsPacman_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_MsPacman_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_100cc_Normal_SpeedCurves,
     7
@@ -5153,13 +4889,10 @@ const KartSpeedCurve kKartParams_MsPacman_100cc_Original_SpeedCurves[7] = {
     { kKartParams_MsPacman_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_100cc_Original_SpeedCurves,
     7
@@ -5183,13 +4916,10 @@ const KartSpeedCurve kKartParams_MsPacman_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_MsPacman_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_100cc_Enhanced_SpeedCurves,
     7
@@ -5267,13 +4997,10 @@ const KartSpeedCurve kKartParams_MsPacman_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_MsPacman_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_150cc_Normal_SpeedCurves,
     7
@@ -5297,13 +5024,10 @@ const KartSpeedCurve kKartParams_MsPacman_150cc_Original_SpeedCurves[7] = {
     { kKartParams_MsPacman_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_150cc_Original_SpeedCurves,
     7
@@ -5327,13 +5051,10 @@ const KartSpeedCurve kKartParams_MsPacman_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_MsPacman_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_150cc_Enhanced_SpeedCurves,
     7
@@ -5411,13 +5132,10 @@ const KartSpeedCurve kKartParams_MsPacman_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_MsPacman_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_50cc_Normal_SpeedCurves,
     7
@@ -5441,13 +5159,10 @@ const KartSpeedCurve kKartParams_MsPacman_50cc_Original_SpeedCurves[7] = {
     { kKartParams_MsPacman_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_50cc_Original_SpeedCurves,
     7
@@ -5471,13 +5186,10 @@ const KartSpeedCurve kKartParams_MsPacman_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_MsPacman_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_MsPacman_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.285f,
-    { 0.018f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 1.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.285f, 0.018f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 1.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 1.388889f, 3.41f, 3.41f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_MsPacman_50cc_Enhanced_SpeedCurves,
     7
@@ -5555,13 +5267,10 @@ const KartSpeedCurve kKartParams_PacMan_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_PacMan_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_100cc_Normal_SpeedCurves,
     7
@@ -5585,13 +5294,10 @@ const KartSpeedCurve kKartParams_PacMan_100cc_Original_SpeedCurves[7] = {
     { kKartParams_PacMan_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_100cc_Original_SpeedCurves,
     7
@@ -5615,13 +5321,10 @@ const KartSpeedCurve kKartParams_PacMan_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_PacMan_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_100cc_Enhanced_SpeedCurves,
     7
@@ -5699,13 +5402,10 @@ const KartSpeedCurve kKartParams_PacMan_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_PacMan_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_150cc_Normal_SpeedCurves,
     7
@@ -5729,13 +5429,10 @@ const KartSpeedCurve kKartParams_PacMan_150cc_Original_SpeedCurves[7] = {
     { kKartParams_PacMan_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_150cc_Original_SpeedCurves,
     7
@@ -5759,13 +5456,10 @@ const KartSpeedCurve kKartParams_PacMan_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_PacMan_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_150cc_Enhanced_SpeedCurves,
     7
@@ -5843,13 +5537,10 @@ const KartSpeedCurve kKartParams_PacMan_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_PacMan_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_50cc_Normal_SpeedCurves,
     7
@@ -5873,13 +5564,10 @@ const KartSpeedCurve kKartParams_PacMan_50cc_Original_SpeedCurves[7] = {
     { kKartParams_PacMan_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_50cc_Original_SpeedCurves,
     7
@@ -5903,13 +5591,10 @@ const KartSpeedCurve kKartParams_PacMan_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_PacMan_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_PacMan_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.205f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.205f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f },
+    0.00125f, 20.0f, 0.01f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.61f, 3.11f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_PacMan_50cc_Enhanced_SpeedCurves,
     7
@@ -5987,13 +5672,10 @@ const KartSpeedCurve kKartParams_Peach_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Peach_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_100cc_Normal_SpeedCurves,
     7
@@ -6017,13 +5699,10 @@ const KartSpeedCurve kKartParams_Peach_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Peach_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_100cc_Original_SpeedCurves,
     7
@@ -6047,13 +5726,10 @@ const KartSpeedCurve kKartParams_Peach_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Peach_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_100cc_Enhanced_SpeedCurves,
     7
@@ -6131,13 +5807,10 @@ const KartSpeedCurve kKartParams_Peach_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Peach_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_150cc_Normal_SpeedCurves,
     7
@@ -6161,13 +5834,10 @@ const KartSpeedCurve kKartParams_Peach_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Peach_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_150cc_Original_SpeedCurves,
     7
@@ -6191,13 +5861,10 @@ const KartSpeedCurve kKartParams_Peach_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Peach_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_150cc_Enhanced_SpeedCurves,
     7
@@ -6275,13 +5942,10 @@ const KartSpeedCurve kKartParams_Peach_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Peach_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_50cc_Normal_SpeedCurves,
     7
@@ -6305,13 +5969,10 @@ const KartSpeedCurve kKartParams_Peach_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Peach_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_50cc_Original_SpeedCurves,
     7
@@ -6335,13 +5996,10 @@ const KartSpeedCurve kKartParams_Peach_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Peach_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Peach_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 2.59f, 2.59f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Peach_50cc_Enhanced_SpeedCurves,
     7
@@ -6419,13 +6077,10 @@ const KartSpeedCurve kKartParams_Waluigi_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Waluigi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_100cc_Normal_SpeedCurves,
     7
@@ -6449,13 +6104,10 @@ const KartSpeedCurve kKartParams_Waluigi_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Waluigi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_100cc_Original_SpeedCurves,
     7
@@ -6479,13 +6131,10 @@ const KartSpeedCurve kKartParams_Waluigi_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Waluigi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_100cc_Enhanced_SpeedCurves,
     7
@@ -6563,13 +6212,10 @@ const KartSpeedCurve kKartParams_Waluigi_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Waluigi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_150cc_Normal_SpeedCurves,
     7
@@ -6593,13 +6239,10 @@ const KartSpeedCurve kKartParams_Waluigi_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Waluigi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_150cc_Original_SpeedCurves,
     7
@@ -6623,13 +6266,10 @@ const KartSpeedCurve kKartParams_Waluigi_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Waluigi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_150cc_Enhanced_SpeedCurves,
     7
@@ -6707,13 +6347,10 @@ const KartSpeedCurve kKartParams_Waluigi_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Waluigi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_50cc_Normal_SpeedCurves,
     7
@@ -6737,13 +6374,10 @@ const KartSpeedCurve kKartParams_Waluigi_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Waluigi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_50cc_Original_SpeedCurves,
     7
@@ -6767,13 +6401,10 @@ const KartSpeedCurve kKartParams_Waluigi_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Waluigi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Waluigi_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 3.24f, 5.2f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Waluigi_50cc_Enhanced_SpeedCurves,
     7
@@ -6851,13 +6482,10 @@ const KartSpeedCurve kKartParams_Wario_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Wario_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_100cc_Normal_SpeedCurves,
     7
@@ -6881,13 +6509,10 @@ const KartSpeedCurve kKartParams_Wario_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Wario_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_100cc_Original_SpeedCurves,
     7
@@ -6911,13 +6536,10 @@ const KartSpeedCurve kKartParams_Wario_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Wario_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_100cc_Enhanced_SpeedCurves,
     7
@@ -6995,13 +6617,10 @@ const KartSpeedCurve kKartParams_Wario_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Wario_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_150cc_Normal_SpeedCurves,
     7
@@ -7025,13 +6644,10 @@ const KartSpeedCurve kKartParams_Wario_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Wario_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_150cc_Original_SpeedCurves,
     7
@@ -7055,13 +6671,10 @@ const KartSpeedCurve kKartParams_Wario_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Wario_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_150cc_Enhanced_SpeedCurves,
     7
@@ -7139,13 +6752,10 @@ const KartSpeedCurve kKartParams_Wario_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Wario_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_50cc_Normal_SpeedCurves,
     7
@@ -7169,13 +6779,10 @@ const KartSpeedCurve kKartParams_Wario_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Wario_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_50cc_Original_SpeedCurves,
     7
@@ -7199,13 +6806,10 @@ const KartSpeedCurve kKartParams_Wario_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Wario_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Wario_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.19f,
-    { 0.015f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 3.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.19f, 0.015f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 3.0f,
     1,
-    { 0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f },
+    0.0013333333f, 18.0f, 0.001f, 22.0f, 0.025f, 2e-05f, 0.08f, 0.007f, 0.0025f, 0.0f, 2.0f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Wario_50cc_Enhanced_SpeedCurves,
     7
@@ -7283,13 +6887,10 @@ const KartSpeedCurve kKartParams_Yoshi_100cc_Normal_SpeedCurves[7] = {
     { kKartParams_Yoshi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_100cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_100cc_Normal_SpeedCurves,
     7
@@ -7313,13 +6914,10 @@ const KartSpeedCurve kKartParams_Yoshi_100cc_Original_SpeedCurves[7] = {
     { kKartParams_Yoshi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_100cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_100cc_Original_SpeedCurves,
     7
@@ -7343,13 +6941,10 @@ const KartSpeedCurve kKartParams_Yoshi_100cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Yoshi_100cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_100cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_100cc_Enhanced_SpeedCurves,
     7
@@ -7427,13 +7022,10 @@ const KartSpeedCurve kKartParams_Yoshi_150cc_Normal_SpeedCurves[7] = {
     { kKartParams_Yoshi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_150cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_150cc_Normal_SpeedCurves,
     7
@@ -7457,13 +7049,10 @@ const KartSpeedCurve kKartParams_Yoshi_150cc_Original_SpeedCurves[7] = {
     { kKartParams_Yoshi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_150cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_150cc_Original_SpeedCurves,
     7
@@ -7487,13 +7076,10 @@ const KartSpeedCurve kKartParams_Yoshi_150cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Yoshi_150cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_150cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_150cc_Enhanced_SpeedCurves,
     7
@@ -7571,13 +7157,10 @@ const KartSpeedCurve kKartParams_Yoshi_50cc_Normal_SpeedCurves[7] = {
     { kKartParams_Yoshi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_50cc_Normal = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.70497f, 2.059365f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_50cc_Normal_SpeedCurves,
     7
@@ -7601,13 +7184,10 @@ const KartSpeedCurve kKartParams_Yoshi_50cc_Original_SpeedCurves[7] = {
     { kKartParams_Yoshi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_50cc_Original = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_50cc_Original_SpeedCurves,
     7
@@ -7631,13 +7211,10 @@ const KartSpeedCurve kKartParams_Yoshi_50cc_Enhanced_SpeedCurves[7] = {
     { kKartParams_Yoshi_50cc_Normal_Curve6, 7, 5000.0f, 21.0f, 0.1f, 0.3f }
 };
 const KartParamSet kKartParams_Yoshi_50cc_Enhanced = {
-    { 1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1500.0f, 300.0f, 210.0f },
-    0.21000001f,
-    { 0.016f, 1.0f, 1.0f, 1.0f, 15.0f },
-    1.0f,
-    { 0.7f, 45.0f, 0.45f, 1.0f, 1.0f, 2.0f },
+    1.0f, 0.8f, 0.0f, { 1.0f, 1.0f, 1.0f }, 1.0f, { 1500.0f, 300.0f, 210.0f },
+    0.21000001f, 0.016f, 1.0f, 1.0f, 1.0f, 15.0f, 1.0f, { 0.7f, 45.0f, 0.45f }, 1.0f, 1.0f, 2.0f,
     1,
-    { 0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f },
+    0.00125f, 20.0f, 0.0f, 22.0f, 0.02f, 2.5e-05f, 0.1f, 0.007f, 0.005f, 0.0f, 1.72f, 2.1f,
     { { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f }, { 6.0f, 0.0f, 8.0f }, { -6.0f, 0.0f, 8.0f }, { 6.0f, 0.0f, -8.0f }, { -6.0f, 0.0f, -8.0f } },
     kKartParams_Yoshi_50cc_Enhanced_SpeedCurves,
     7

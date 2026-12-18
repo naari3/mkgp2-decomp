@@ -2,6 +2,7 @@
 #define GAME_KARTMOVE_CAROBJECT_PRIVATE_H
 
 #include "game/KartMovement.h"
+#include "game/types/KartParamSet.h"
 
 struct CarElem {
     CarElem();
@@ -47,13 +48,13 @@ struct GroundHeight {
  *   boostSpeed, boostAccel, boostGrip
  *                 added to the target speed, the acceleration factor and the
  *                 grip limit in PhysicsStep
- *   gripLimit     config + 0x28, the force limit before the kart slides
+ *   gripLimit     config->gripLimit, the force limit before the kart slides
  *   velocity, impulse
  *                 KartSpeedState.velocity and KartForceState.impulse
  *                 (speed_private.h) */
 struct MovementInit {
     void *owner;
-    unsigned char *config;
+    const KartParamSet *config;
     int speedClass;
     float progress, driveSpeed, throttle, field18, field1c;
     unsigned char capped, reverse;
