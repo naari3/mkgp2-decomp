@@ -8,7 +8,7 @@
  */
 extern void *Alloc(int size);
 extern void MemoryManager_TimedFree(void *p);
-extern void *lbl_806D18A8;
+void *lbl_806D18A8;
 
 void PathFollower_ReleaseAuxAlloc(void) {
     if (lbl_806D18A8 != 0) {

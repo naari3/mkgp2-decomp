@@ -3298,6 +3298,7 @@ game/clButtonLamp.cpp:
 	extab       start:0x8001569C end:0x800156C4
 	extabindex  start:0x80028274 end:0x80028298
 	.text       start:0x801DABFC end:0x801DAF38
+	.sbss       start:0x806D1878 end:0x806D1880
 
 game/TextRenderer_DrawEntry.c:
 	extab       start:0x800156C4 end:0x800156CC
@@ -3314,11 +3315,13 @@ game/EnemyItemTable.c:
 	extab       start:0x800156EC end:0x800156FC
 	extabindex  start:0x800282D4 end:0x800282EC
 	.text       start:0x801DB800 end:0x801DB928
+	.sbss       start:0x806D1888 end:0x806D1890
 
 game/EnemyItemTableAux.c:
 	extab       start:0x800156FC end:0x8001570C
 	extabindex  start:0x800282EC end:0x80028304
 	.text       start:0x801DB928 end:0x801DB994
+	.sbss       start:0x806D1890 end:0x806D1898
 
 game/PathFollower.cpp:
 	extab       start:0x8001570C end:0x80015908
@@ -3335,11 +3338,13 @@ game/PathData.c:
 	extab       start:0x80015908 end:0x80015920
 	extabindex  start:0x8002837C end:0x800283A0
 	.text       start:0x801DC510 end:0x801DC630
+	.sbss       start:0x806D18A0 end:0x806D18A8
 
 game/PathFollowerAux.c:
 	extab       start:0x80015920 end:0x80015930
 	extabindex  start:0x800283A0 end:0x800283B8
 	.text       start:0x801DC630 end:0x801DC69C
+	.sbss       start:0x806D18A8 end:0x806D18B0
 
 game/AIItemSlot.c:
 	extab       start:0x80015930 end:0x80015938
@@ -3367,6 +3372,7 @@ game/clEnemyParam.cpp:
 	.text       start:0x801DCC6C end:0x801DE7B0
 	.rodata     start:0x8039FD90 end:0x803BD08C
 	.data       start:0x8049D030 end:0x804E21B0
+	.sbss       start:0x806D18B0 end:0x806D18C0
 
 game/autodata/data_804E21B0.c:
 	.data       start:0x804E21B0 end:0x804E4828
@@ -3378,6 +3384,7 @@ game/EnemyParamAux.c:
 	extab       start:0x800159E8 end:0x800159F8
 	extabindex  start:0x8002849C end:0x800284B4
 	.text       start:0x801DE7B0 end:0x801DE848
+	.sbss       start:0x806D18C0 end:0x806D18C8
 
 game/clEnemyHitPosture.cpp:
 	extab       start:0x800159F8 end:0x80016490
@@ -3406,6 +3413,7 @@ game/clEnemyItemDegu.cpp:
 	.rodata     start:0x803BD800 end:0x803BD825
 	.data       start:0x804E4B10 end:0x804E4B68
 	.sdata      start:0x806CFFA8 end:0x806CFFB8
+	.sbss       start:0x806D1918 end:0x806D1920
 
 game/ThinkBoxCreate.cpp:
 	extab       start:0x80016AB8 end:0x80016BDC
@@ -3519,6 +3527,7 @@ game/TextRenderer_GetInstance.c:
 	extab       start:0x800176A0 end:0x800176A8
 	extabindex  start:0x80029078 end:0x80029084
 	.text       start:0x801F8E58 end:0x801F8E90
+	.sbss       start:0x806D1978 end:0x806D1980
 
 game/TexMgr.cpp:
 	extab       start:0x800176A8 end:0x800176D0
@@ -3542,6 +3551,7 @@ game/CollisionFile.cpp:
 	extab       start:0x800176E8 end:0x800176F8
 	extabindex  start:0x800290E4 end:0x800290FC
 	.text       start:0x801F98E8 end:0x801F9AAC
+	.sbss       start:0x806D19A8 end:0x806D19B0
 
 game/ModelBank.cpp:
 	extab       start:0x800176F8 end:0x80017738
@@ -3589,6 +3599,7 @@ game/clMnCardT02.cpp:
 	.rodata     start:0x803BFDC0 end:0x803BFE08
 	.data       start:0x804EBFF0 end:0x804EC074
 	.sdata      start:0x806D0160 end:0x806D0180
+	.sbss       start:0x806D19C0 end:0x806D19C8
 
 game/clMnCardFadeLength.cpp:
 	.text       start:0x801FD320 end:0x801FD32C

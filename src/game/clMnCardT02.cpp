@@ -11,8 +11,8 @@ void TweenI_Set(clIntCounter *, int, int, int);
 int MsgPopup_GetCurrent();
 }
 extern "C" {
-extern unsigned char g_cardT02PopupAlt;
-extern int g_cardT02WaitStep;
+unsigned char g_cardT02PopupAlt;
+int g_cardT02WaitStep;
 extern PlayerData g_playerData;
 extern int g_currentSceneState;
 void MsgPopup_Open(int);

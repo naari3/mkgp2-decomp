@@ -8,7 +8,7 @@
  */
 extern void *Alloc(int size);
 extern void MemoryManager_TimedFree(void *p);
-extern void *lbl_806D18C0;
+void *lbl_806D18C0;
 
 /* Constant getters of the enemy parameters. The slip scale (60, a percent)
  * scales the AI kart's drift slip in clEnemyRunInterface. */
