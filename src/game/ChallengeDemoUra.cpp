@@ -19,14 +19,10 @@ void ItemEffectBus_SnapshotAndFullReset(void *bus);
 }
 
 extern "C" {
-extern const char lbl_80356168[] = "RL_challenge_map.dat";
-extern const char lbl_80356180[] = "RL_demo_plyer_set_joint";
-extern const char lbl_80356198[] = "robo_mario_b.dat";
-extern const char lbl_803561AC[] = "robo_mario_w.dat";
-const char *g_challengeMapFile = lbl_80356168;
-const char *g_challengeDemoRLPlayerJoint = lbl_80356180;
-const char *g_roboMarioBFile = lbl_80356198;
-const char *g_roboMarioWFile = lbl_803561AC;
+const char *g_challengeMapFile = "RL_challenge_map.dat";
+const char *g_challengeDemoRLPlayerJoint = "RL_demo_plyer_set_joint";
+const char *g_roboMarioBFile = "robo_mario_b.dat";
+const char *g_roboMarioWFile = "robo_mario_w.dat";
 }
 
 #include "game/types/clCGameDemoRB.h"

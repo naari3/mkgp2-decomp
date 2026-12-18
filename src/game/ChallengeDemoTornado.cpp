@@ -7,10 +7,8 @@
 #include "game/types/clCGameDemo.h"
 
 extern "C" {
-static const char mapPath[] = "PL_challenge_map.dat";
-static const char jointName[] = "PL_challenge_player_set_joint";
-const char *g_challengeMapPLFile = mapPath;
-const char *g_challengeDemoPLPlayerJoint = jointName;
+const char *g_challengeMapPLFile = "PL_challenge_map.dat";
+const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
 void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
 void ItemEffectBus_TickTornadoCooldown(void *bus);
