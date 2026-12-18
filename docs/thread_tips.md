@@ -2468,6 +2468,21 @@ views), PlayerData_GrantItem.c (card_pack, card_unpack, PlayerData.c and
 PlayerData_LoadFromCard.cpp name its copy: one original file split in
 five), clCSSceneAccoladeTA (0x660-byte object in an .inc).
 
+PlayerData pool, lane 2 (12-18): card_unpack, PlayerData_LoadFromCard,
+card_pack and PlayerData_CupRank are game/PlayerDataCard.cpp now (two
+copies of the cup rank test stay: RankReached with a u8 result for
+card_unpack, RankReachedInt for PlayerData_HasReachedRound). The speed
+table can only move to game/speed_curves.h once that file, GrantItem and
+PlayerData.c are one file, and PlayerData_AllCupsCleared3rd (GC/1.2.5n)
+sits between them. Its target walks a pointer (`lbz 443(r3); addi r3,1`)
+where GC/2.6 unrolls to constant offsets; tried under GC/2.6 with no luck:
+pointer walks (`*r++`, `r++`, shifted base, `r[1]`), unsigned/while/goto
+loops, and the pragmas opt_strength_reduction, opt_loop_invariants,
+opt_propagation, opt_common_subs, opt_lifetimes, opt_unroll_loops,
+opt_unroll_count, ppc_unroll_factor_limit (with opt_unroll_count 16 as in
+ReadCardVersion: 19 lines), ppc_unroll_instructions_limit,
+optimization_level 2/3, peephole.
+
 ## Small .sdata objects moved to their owners (12-18)
 
 `g_coinAlternatingSe` (CarObject_Head.c), `g_itemBoxBoundChannel`
@@ -2481,3 +2496,33 @@ unit in splits.txt (keep the section lines in address order), the symbol's
 size in symbols.txt cut to the real object size (the autodata size included
 the padding), autodata file removed. Only the card names are left in
 `autodata/sdata_806CEF28.c`.
+
+## Local initializer templates are made when the function is read (12-18)
+
+`Vec eye = { 0.0f, 0.0f, -300.0f };` in a function makes a constant template
+in .rodata that the function copies. The template is created when the
+compiler reads the function's definition, not when an inline copy is
+expanded: an inline helper used five times has one set of templates, and the
+templates of several helpers stand in the order of their definitions.
+TransitionEffect.cpp's camera table (18 vectors, read through
+`camera[index]` before) is six helpers with three initializers each:
+IrisCamera, FadeCamera, ShakeCamera, FlashCamera (used by two passes),
+RouletteQuadCamera, RouletteOverlayCamera. The null-checking
+`TransformToView` helper that kept the table base in a saved register is
+gone with the table.
+
+TornadoEffect.c: the zero templates of SpawnHitEffect and of the scale step
+stand in front of InitDetails's template and "tornado.dat" although
+InitDetails is the first function, so they are file-scope `static const`
+objects (ASSUMED); as local initializers they follow the string. In C code
+`T x = { a, b, c }` with non-constant members does not compile, in a C++
+region it gives the zero template plus stores (`Vec pos = { x, y, z };`).
+
+Explicit `= 0` on a scalar goes to .sbss, not .sdata; an aggregate
+`= { 0, 0 }` goes to .sdata (g_frameHooks). `g_collisionData` (8 bytes of
+zeros in .sdata, read as one pointer) therefore stays in autodata: its real
+type is an aggregate nobody has seen the second half of.
+
+An object nothing references is dropped by the linker with its unit: list it
+under `force_active` in config/GNLJ82/config.yml (a `force_active` word in
+symbols.txt is erased by the next build).

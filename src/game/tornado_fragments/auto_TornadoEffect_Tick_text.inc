@@ -11,9 +11,6 @@ extern float Object_GetJObjRotationY(void *obj);
 extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjRotationY(void *obj, float ry);
 
-#include "game/types/TEPtr3.h"
-extern const TEPtr3 TornadoEffect_Tick_rodata_802EDC3C[1]; /* zero templates for the two pointer triples */
-extern const TEPtr3 TornadoEffect_Tick_rodata_802EDC48[1];
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)
 {
@@ -240,11 +237,11 @@ void TornadoEffect_Tick(TornadoEffect *e)
         int i;
         float **tp;
         float **cp;
-        tgt = TornadoEffect_Tick_rodata_802EDC3C[0];
+        tgt = sZeroTargets;
         tgt.p[0] = &e->targetScale.x;
         tgt.p[1] = &e->targetScale.y;
         tgt.p[2] = &e->targetScale.z;
-        cur = TornadoEffect_Tick_rodata_802EDC48[0];
+        cur = sZeroCurrents;
         cur.p[0] = &e->scale.x;
         cur.p[1] = &e->scale.y;
         cur.p[2] = &e->scale.z;
