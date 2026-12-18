@@ -112,6 +112,18 @@ class Elf:
         return [struct.unpack('>IIi', self.d[s[4] + k * 12:s[4] + k * 12 + 12]) for k in range(s[5] // 12)]
 
 
+_ALL = {}
+
+
+def all_addrs():
+    """Every symbols.txt name with its address (any section)."""
+    if not _ALL:
+        for l in open(SYMS):
+            m = re.match(r'(\S+) = [.\w]+:0x([0-9A-F]+);', l)
+            if m: _ALL[m.group(1)] = int(m.group(2), 16)
+    return _ALL
+
+
 def load():
     sp = open(SPLITS).read()
     units = UNIT_RE.findall(sp)
@@ -186,6 +198,18 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     t = Elf(os.path.join(ROOT, 'build', VER, 'obj', base + '.o')); o = Elf(obj)
     pool = o.data('.sdata2'); pad8 = None
     if not pool: return 'no .sdata2 in the compiled object (literals are not in this unit?)'
+    # a pointer the unit defines in its pool (`const char *const p = "OFF"`
+    # or the address of a named object) is a relocation in the object
+    pool = bytearray(pool)
+    for off, info, add in o.relocs('.sdata2'):
+        if info & 0xFF != 1: return 'relocation type %d in .sdata2' % (info & 0xFF)
+        n, v, shndx = o.syms[info >> 8][:3]
+        if shndx == o.index('.sdata2'): to = lo + v  # a literal of the pool itself
+        else:
+            to = all_addrs().get(n)
+            if to is None: return 'pointer in .sdata2 to %s, which has no address in symbols.txt' % (n or 'a local')
+        pool[off:off + 4] = struct.pack('>I', to + add)
+    pool = bytes(pool)
     if len(pool) > hi - lo: return 'compiled pool is longer than the run (%#x > %#x)' % (len(pool), hi - lo)
     if pool != rd(lo, len(pool)): return 'pool bytes differ (order of literals)'
     if len(pool) < hi - lo:
@@ -209,7 +233,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
         if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld closes it unless the rename entry has "#preserve_comment": "1"; rerun with OWN_POOL_PADOK=1 and add that key)' % (v + z)
     # read by code, or by data: the RTTI type name (`"clFlow"`) can open the
     # pool and only the class's typeinfo in .sdata points at it (clFlow.cpp)
-    used = set(info >> 8 for sec in ('.text', '.sdata', '.data', '.rodata') if o.index(sec) >= 0
+    used = set(info >> 8 for sec in ('.text', '.sdata', '.data', '.rodata', '.sdata2') if o.index(sec) >= 0
                for off, info, add in o.relocs(sec))
     for i, (n, v, shndx, info) in enumerate(o.syms):
         if shndx == sd and n and (info & 0xF) == 1 and i not in used:

@@ -13,15 +13,13 @@ Sections:
 	.sdata2     type:rodata align:16
 	.sbss2      type:bss align:32
 
-game/autodata/sdata2_806D2260.c:
-	.sdata2     start:0x806D2260 end:0x806D2290
-
 game/FlowDispatcher.cpp:
 	extab       start:0x80005600 end:0x800056F0
 	extabindex  start:0x8001F3A0 end:0x8001F3E8
 	.text       start:0x8002BCA0 end:0x8002CD7C
 	.rodata     start:0x802E89A0 end:0x802E8F38
 	.data       start:0x803F5620 end:0x803F5658
+	.sdata2     start:0x806D2260 end:0x806D2290
 
 game/WrapInRange.c:
 	.text       start:0x8002CD7C end:0x8002CD9C
@@ -3087,13 +3085,7 @@ game/clFlowCourse.cpp:
 	.sdata2     start:0x806D9ED8 end:0x806D9F70
 
 game/autodata/sdata2_806D9F70.c:
-	.sdata2     start:0x806D9F70 end:0x806DA058
-
-game/autodata/sdata2_806DA058.c:
-	.sdata2     start:0x806DA058 end:0x806DA080
-
-game/autodata/sdata2_806DA080.c:
-	.sdata2     start:0x806DA080 end:0x806DA200
+	.sdata2     start:0x806D9F70 end:0x806DA020
 
 game/clFlowBtPlease.cpp:
 	extab       start:0x80014EB4 end:0x80015204
@@ -3116,6 +3108,13 @@ game/clFlashViewer.cpp:
 	.rodata     start:0x8039C658 end:0x8039C6C0
 	.data       start:0x8049B5C8 end:0x8049B5E8
 	.sdata      start:0x806CFE98 end:0x806CFEA8
+	.sdata2     start:0x806DA020 end:0x806DA058
+
+game/autodata/sdata2_806DA058.c:
+	.sdata2     start:0x806DA058 end:0x806DA080
+
+game/autodata/sdata2_806DA080.c:
+	.sdata2     start:0x806DA080 end:0x806DA200
 
 game/clSpriteViewer.cpp:
 	extab       start:0x80015260 end:0x800152BC
