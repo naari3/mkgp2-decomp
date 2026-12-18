@@ -328,57 +328,9 @@ C_REGION_BEGIN
  * (mweppc AddPropagation.c refuses to fold a displacement into an add whose
  * alias is a non-local Object).
  * NonMatching: PCBComm_Process (99.95%, see docs/gave_up.md). */
-/* .rodata pool 0x80311E38..0x803123B0 (also read by other units). */
-/* element type read off the values (all floats), not from code */
-extern const float PCBCheckRecv_rodata_80311E38[255] = {
-    1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
-    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
-    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
-    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
-};
-extern const unsigned int PCBComm_ComputeSyncState_rodata_80312234[4] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
-extern const char lbl_80312244[15] = "PCB ID : %d OK";
-extern const char lbl_80312254[24] = "PCB ID : %d CHECKING...";
-extern const char lbl_8031226C[23] = "S PCB %d : %s (port%d)";
-extern const char lbl_80312284[35] = "C PCB %d : MY      %d : %02d (%2d)";
-extern const char lbl_803122A8[49] = "C PCB %d : %s (P%d:O%d) %s %d:%02d (%02d) E%+04d";
-extern const char lbl_803122DC[44] = "C PCB %d : %s (P%d:O%02d) NO recv socket %d";
-extern const char lbl_80312308[23] = "ROM READ TIME : %f sec";
-extern const char lbl_80312320[23] = "ROM READ MAX  : %f sec";
-extern const char lbl_80312338[21] = "\x8C" "W" "\x88" "\xF5" "\x82" "\xF0" "\x8C" "\xC4" "\x82" "\xF1" "\x82" "\xC5" "\x82" "\xAD" "\x82" "\xBE" "\x82" "\xB3" "\x82" "\xA2";
-extern const char lbl_80312350[26] = "Please call an attendant.";
-extern const char lbl_8031236C[25] = "\x92" "\xCA" "\x90" "M" "\x83" "G" "\x83" "\x89" "\x81" "[" "\x82" "\xAA" "\x94" "\xAD" "\x90" "\xB6" "\x82" "\xB5" "\x82" "\xDC" "\x82" "\xB5" "\x82" "\xBD";
-extern const char lbl_80312388[24] = "   Link error occurred.";
+/* .rodata 0x80311E38..0x803123B0: the speed table every includer of the
+ * shared header carries, then this file's own templates and strings. */
+#include "game/speed_curves.h"
 /* Preserve the declaration order of the shared communication buffers. */
 C_REGION_END
 #pragma cplusplus on
@@ -588,6 +540,10 @@ typedef unsigned int u32;
 
 typedef struct CardRow { u8 bytes[0x45]; } CardRow;
 typedef struct CardPointers { CardRow* row[4]; } CardPointers;
+/* ASSUMED: a file-scope constant. A local `CardPointers cards = { 0, 0, 0, 0 }`
+ * in the block that uses it gives the same template, but the variable then
+ * gets another stack slot (0x14 instead of 0x24). */
+static const CardPointers sNoCards = { 0, 0, 0, 0 };
 typedef struct CommStorage {
     u8 pad0[0x258];
     u8 sync[8];
@@ -598,7 +554,6 @@ typedef struct CommStorage {
     PcbSyncSnapshot output[2];
 } CommStorage;
 
-#define PCBComm_ComputeSyncState_rodata_80312234 ((const CardPointers *)PCBComm_ComputeSyncState_rodata_80312234)
 extern int g_localPcbRole, g_currentSceneState;
 /* Clear until the first packet is taken: the sequence number starts
  * counting from the second one. */
@@ -752,7 +707,7 @@ int PCBComm_ComputeSyncState(void)
         CardRow* card = (CardRow *)g_pcbCardSnapshots;
         firstPeer = g_pcbLinkSlots;
         peer = firstPeer;
-        cards = PCBComm_ComputeSyncState_rodata_80312234[0];
+        cards = sNoCards;
         role = g_localPcbRole;
         SelectRoleCards(peer, card, &cards, role);
         out->commonItem = CardSnapshot_ResolveCommonItems(cards.row);
@@ -785,7 +740,6 @@ int PCBComm_ComputeSyncState(void)
     else PCBCheckRecv_data_806CEFC8 = 1;
     return 1;
 }
-#undef PCBComm_ComputeSyncState_rodata_80312234
 
 /* ==== PCBCommPhase5.c ==== */
 extern char g_pcbSyncPhasePerPcb[4];
@@ -1082,11 +1036,11 @@ extern "C" int BootPCBCheck_Display(void)
     }
     for (i = 0; i < 4; i++) {
         if (g_pcbLinkSlots[i].flags.byte.local == 1) {
-            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, lbl_80312244, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, "PCB ID : %d OK", i + 1);
         } else if (g_pcbLinkSlots[i].primary != 0 && g_pcbLinkSlots[i].secondary != 0) {
-            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, lbl_80312244, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, "PCB ID : %d OK", i + 1);
         } else {
-            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, lbl_80312254, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, "PCB ID : %d CHECKING...", i + 1);
         }
     }
     DrawText(g_bootPcbCheckDisplay, 0xE, 0x18, 7, 1.0f, "LINK");
@@ -1845,7 +1799,7 @@ void DebugOverlay_DumpPcbState(void)
     }
     listener = g_pcbListener;
     if (listener != 0) {
-        OverlayText(1, 0, 1, lbl_8031226C, g_myPcbId, PcbListener_GetStateName(listener), listener->port);
+        OverlayText(1, 0, 1, "S PCB %d : %s (port%d)", g_myPcbId, PcbListener_GetStateName(listener), listener->port);
     }
     for (i = 0; i < 4; i++) {
         r = g_pcbLinkSlots[i].readIndex;
@@ -1853,7 +1807,7 @@ void DebugOverlay_DumpPcbState(void)
         for (pending = 0; w != r % 64; r++, pending++) {
         }
         if (g_pcbLinkSlots[i].flags.byte.local == 1) {
-            OverlayText(1, 0, i + 2, lbl_80312284, PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
+            OverlayText(1, 0, i + 2, "C PCB %d : MY      %d : %02d (%2d)", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                         g_pcbLinkSlots[i].hdr.bytes.head.role, PCB_SLOT_SCENE(&g_pcbLinkSlots[i]), pending);
         } else {
             primary = g_pcbLinkSlots[i].primary;
@@ -1861,19 +1815,19 @@ void DebugOverlay_DumpPcbState(void)
                 closeCount = PcbConn_GetCloseCount(primary);
                 portCycle = PcbConn_GetPortCycle(primary);
                 secondaryName = PcbConn_GetStateName(secondary);
-                OverlayText(1, 0, i + 2, lbl_803122A8, PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
+                OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%d) %s %d:%02d (%02d) E%+04d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                             PcbConn_GetStateName(g_pcbLinkSlots[i].primary), portCycle, closeCount,
                             secondaryName, g_pcbLinkSlots[i].hdr.bytes.head.role,
                             PCB_SLOT_SCENE(&g_pcbLinkSlots[i]), pending, secondary->recvRetries);
             } else {
-                OverlayText(1, 0, i + 2, lbl_803122DC, PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
+                OverlayText(1, 0, i + 2, "C PCB %d : %s (P%d:O%02d) NO recv socket %d", PCB_FLAGS_ID(g_pcbLinkSlots[i].flags, half),
                             PcbConn_GetStateName(primary), primary->portCycle,
                             primary->closeCount, g_pcbLinkSlots[i].secondary);
             }
         }
     }
-    OverlayText(1, 0, 7, lbl_80312308, DVDLoad_GetLastReadSec());
-    OverlayText(1, 0, 8, lbl_80312320, DVDLoad_GetMaxReadSec());
+    OverlayText(1, 0, 7, "ROM READ TIME : %f sec", DVDLoad_GetLastReadSec());
+    OverlayText(1, 0, 8, "ROM READ MAX  : %f sec", DVDLoad_GetMaxReadSec());
 }
 
 #undef FKTex
@@ -1892,7 +1846,6 @@ C_REGION_END
 #define TexMgr_SetPos fn_801F93EC_p22
 #define isJapanese isJapanese
 #define g_pcbLinkError g_pcbLinkError
-#define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
 /* Link-error screen, 0x8008604C..0x80086170.
  * The shared string pool stays in PcbDebugOverlay.c. A single pool base
  * preserves the original references across this TU boundary.
@@ -1920,7 +1873,6 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 #undef TexMgr_SetPos
 #undef isJapanese
 #undef g_pcbLinkError
-#undef PCBCheckRecv_rodata_80311E38
 /* ==== PcbDebugOverlay_link.cpp ==== */
 #define TexMgr_SetTexture TexMgr_SetTexture_p22
 #define SpriteHandle_DrawSingleLayer SpriteHandle_DrawSingleLayer
@@ -1929,7 +1881,6 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 #define TexMgr_SetPos fn_801F93EC_p22
 #define isJapanese isJapanese
 #define g_pcbLinkError g_pcbLinkError
-#define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
 extern "C" int DrawLinkErrorOverlay(void)
 {
     if (g_pcbLinkError == 0) {
@@ -1940,17 +1891,17 @@ extern "C" int DrawLinkErrorOverlay(void)
     tex.color = -1;
     TexMgr_SetPos(&tex, 202.0f, 210.0f);
     if (isJapanese() == 0) {
-        TexMgr_SetTexture(&tex, lbl_80312338);
+        TexMgr_SetTexture(&tex, "\x8C" "W" "\x88" "\xF5" "\x82" "\xF0" "\x8C" "\xC4" "\x82" "\xF1" "\x82" "\xC5" "\x82" "\xAD" "\x82" "\xBE" "\x82" "\xB3" "\x82" "\xA2");
     } else {
-        TexMgr_SetTexture(&tex, lbl_80312350);
+        TexMgr_SetTexture(&tex, "Please call an attendant.");
         TexMgr_SetPos(&tex, 102.0f, 210.0f);
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
     TexMgr_SetPos(&tex, 178.0f, 242.0f);
     if (isJapanese() == 0) {
-        TexMgr_SetTexture(&tex, lbl_8031236C);
+        TexMgr_SetTexture(&tex, "\x92" "\xCA" "\x90" "M" "\x83" "G" "\x83" "\x89" "\x81" "[" "\x82" "\xAA" "\x94" "\xAD" "\x90" "\xB6" "\x82" "\xB5" "\x82" "\xDC" "\x82" "\xB5" "\x82" "\xBD");
     } else {
-        TexMgr_SetTexture(&tex, lbl_80312388);
+        TexMgr_SetTexture(&tex, "   Link error occurred.");
         TexMgr_SetPos(&tex, 128.0f, 242.0f);
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
@@ -1964,7 +1915,6 @@ extern "C" int DrawLinkErrorOverlay(void)
 #undef TexMgr_SetPos
 #undef isJapanese
 #undef g_pcbLinkError
-#undef PCBCheckRecv_rodata_80311E38
 /* ==== PCBCommLifecycle.cpp  declarations ==== */
 #define OSGetTick OSGetTick
 #define OSGetTime OSGetTime

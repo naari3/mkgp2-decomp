@@ -2560,3 +2560,9 @@ source order; computing `colX = 217.0f + x` inside the loop gives that: the
 compiler still moves `217.0f + x` out, but not the sums that use it in the
 same pass. `#pragma opt_loop_invariants off` also gives the pool order, but
 drops the hoisted address computations the target has.
+
+PCBCheck.c (12-18): speed table from game/speed_curves.h, twelve strings as
+literals, the zero `CardPointers` as a file-scope `static const sNoCards`
+(ASSUMED: as a local initializer in the block that uses it the template is
+the same but `cards` moves from stack 0x24 to 0x14; an inline helper around
+it changes register use).
