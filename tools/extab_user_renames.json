@@ -6886,7 +6886,6 @@
     "taReverseRecords__4tafu": "global:lbl_8040EF98",
     "taMemberFunction__4tafu": "global:lbl_8040F098",
     "@328": "global:sdata_806CEFE0_data_8040F0A4",
-    "taModeCurves": "global:TaMode_FrameUpdate_rodata_80321980",
     "__vt__11clGameWorld": "extern:__vt__11clGameWorld",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
