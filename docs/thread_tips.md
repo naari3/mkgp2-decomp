@@ -2870,6 +2870,14 @@ sits in front of the first function's own constants is a dropped function.
   the colour before SetSize (directly or as an argument of an inline
   fill helper) pools it first but moves the multiply up. Work in progress
   /mnt/project-files/lane3/clFlowGpPlease_pool_wip.diff.
+- clCSPartsTARanking.cpp: the constructors' column spacing (9.0, 16.0) as
+  a plain static helper defined after both constructors pools 9 and 16
+  before the cursor's 394, and the pool then matches (own_pool_manual cuts
+  it); the cursor blink needs `float step = 0.125f;` for its fmuls order.
+  Left: in the inlined helper the unrolled loop's remainder count and index
+  swap r3/r4 (helper taking xs, this, an int declared first, an index from
+  7: all the same). Work in progress
+  /mnt/project-files/lane3/clCSPartsTARanking_pool_wip.diff.
 - clItemboxCheck.cpp (2 constants): with literals FindWithinRadiusXZ
   loads pos->z before 0.0f into the callee-saved registers (f29/f30
   swapped); local declaration order and a Vec local do not change it.
