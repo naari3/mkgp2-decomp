@@ -200,7 +200,7 @@ extern float TornadoEffect_GetField114(void *effect);
 extern void TornadoEffect_SetColorPairC8CC(void *obj, int a, int b);
 #ifdef __MWERKS__
 extern void TornadoEffect_SetColorRGBLerp(void *fx, int mode, float r, float g, float b);
-#else /* the definition's order (tornado_fragments/auto_03_800579D8_text.inc) */
+#else /* the definition's order (TornadoEffect.c) */
 extern void TornadoEffect_SetColorRGBLerp(void *fx, float r, float g, float b, unsigned char now);
 #define TornadoEffect_SetColorRGBLerp(fx, mode, r, g, b) TornadoEffect_SetColorRGBLerp(fx, r, g, b, mode)
 #endif
