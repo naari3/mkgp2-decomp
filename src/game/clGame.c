@@ -9430,10 +9430,6 @@ char *g_bannedNameWords[5] = {
 };
 
 extern const NameCode lbl_806D4740[4];
-extern const char lbl_806D4750[4];
-extern const NameCode lbl_806D4754[2], lbl_806D4758[4]; /* patterns: NameCode strings */
-extern const char lbl_806D4760[8], lbl_806D4768[8], lbl_806D4770[8];
-extern const char lbl_806D4778[8], lbl_806D4780[8], lbl_806D4788[8];
 
 static inline NameBool contains(unsigned int c, const NameCode *set, int count)
 {
@@ -9535,11 +9531,11 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     }
 
 #define PRINT_PARTS() \
-    DebugPrintf(lbl_806D4768, parts[0]); \
-    DebugPrintf(lbl_806D4770, parts[1]); \
-    DebugPrintf(lbl_806D4778, parts[2]); \
-    DebugPrintf(lbl_806D4780, parts[3]); \
-    DebugPrintf(lbl_806D4788, parts[4])
+    DebugPrintf("no1:%s\n", parts[0]); \
+    DebugPrintf("no2:%s\n", parts[1]); \
+    DebugPrintf("no3:%s\n", parts[2]); \
+    DebugPrintf("no4:%s\n", parts[3]); \
+    DebugPrintf("no5:%s\n", parts[4])
 
 #define CHECK_WORD_V(W, WORD) \
     for (W = 0; W < 1067; W++) { \
@@ -9552,11 +9548,11 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     for (k = 0; k < 5; k++) { \
         memset(first, 0, 12); \
         NAMECODE_STRCPY(first, parts[k]); \
-        DebugPrintf(lbl_806D4750, first); \
+        DebugPrintf("%s\n", first); \
         CHECK_WORD(first); \
         for (j = k + 1; j < 5; j++) { \
             NAMECODE_STRCAT(first, parts[j]); \
-            DebugPrintf(lbl_806D4750, first); \
+            DebugPrintf("%s\n", first); \
             CHECK_WORD(first); \
         } \
     } \
@@ -9631,7 +9627,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 for (p = open + 1; *p != *close; p++) {
                     NameBool found;
                     single[0] = *p; single[1] = 0;
-                    DebugPrintf(lbl_806D4750, single);
+                    DebugPrintf("%s\n", single);
                     found = 0;
                     for (j = 0; j < 25; j++) {
                         if (*p == symbols[j]) { found = 1; break; }
@@ -9651,7 +9647,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             }
         }
     }
-    open = (NameCode *)NAMECODE_STRSTR(buf, lbl_806D4754);
+    open = (NameCode *)NAMECODE_STRSTR(buf, "\202\162");
     if (open) {
         NameCode *p; int count; NameBool prefix_found; const NameCode *q; NameBool found; int j; const NameCode *set; int bcount;
         count = 0; prefix_found = 0;
@@ -9683,8 +9679,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             if (!found) return 1;
         }
     }
-    open = (NameCode *)NAMECODE_STRSTR(buf, lbl_806D4758);
-    DebugPrintf(lbl_806D4760, open);
+    open = (NameCode *)NAMECODE_STRSTR(buf, "\202\162\202\162");
+    DebugPrintf("SS: %s\n", open);
     if (open) {
         NameCode *p; int count; NameBool prefix_found; const NameCode *q; NameBool found; int j; const NameCode *set; int bcount;
         count = 0; prefix_found = 0;
