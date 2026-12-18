@@ -1162,10 +1162,10 @@ game/WarpZoneVector_Insert.cpp:
 	extab       start:0x80009ED0 end:0x80009F80
 	extabindex  start:0x80022640 end:0x800226A0
 	.text       start:0x800A9D84 end:0x800AA888
-	.rodata     start:0x803284C0 end:0x803284F8
+	.rodata     start:0x803284C0 end:0x80328518
 
 game/autodata/rodata_803284F8.c:
-	.rodata     start:0x803284F8 end:0x80328560
+	.rodata     start:0x80328518 end:0x80328560
 
 game/WarpZone_Dtor.cpp:
 	extab       start:0x80009F80 end:0x80009F88
