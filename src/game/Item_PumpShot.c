@@ -650,12 +650,12 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 #include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"
 /* --- owned .data 0x80421DC8..0x80421F20 (tools/own_data.py) --- */
-unsigned int g_pumpAnimACh8Keys[4] = { 0x00000000, 0x00000009, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimACh8Values[3] = { 0x3F800000, 0x3FA66666, 0x3F800000 };
-unsigned int g_pumpAnimACh9Keys[5] = { 0x00000000, 0x00000004, 0x0000000A, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimACh9Values[4] = { 0x3F800000, 0x40000000, 0x3F800000, 0x3F800000 };
-unsigned int g_pumpAnimACh10Keys[6] = { 0x00000000, 0x00000006, 0x0000000A, 0x0000000D, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimACh10Values[5] = { 0x3F800000, 0x40000000, 0x3F99999A, 0x3F800000, 0x3F800000 };
+int g_pumpAnimACh8Keys[4] = { 0, 9, 15, -2 };
+float g_pumpAnimACh8Values[3] = { 1.0f, 1.3f, 1.0f };
+int g_pumpAnimACh9Keys[5] = { 0, 4, 10, 15, -2 };
+float g_pumpAnimACh9Values[4] = { 1.0f, 2.0f, 1.0f, 1.0f };
+int g_pumpAnimACh10Keys[6] = { 0, 6, 10, 13, 15, -2 };
+float g_pumpAnimACh10Values[5] = { 1.0f, 2.0f, 1.2f, 1.0f, 1.0f };
 AnimEntry g_pumpAnimA[7] = {
     { 0, { 0, 0, 0 }, &g_pumpAnimACh8Keys },
     { 8, { 0, 0, 0 }, &g_pumpAnimACh8Values },
@@ -665,12 +665,12 @@ AnimEntry g_pumpAnimA[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimACh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
-unsigned int g_pumpAnimBCh8Keys[5] = { 0x00000000, 0x00000004, 0x00000009, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimBCh8Values[4] = { 0x3F800000, 0x3F8CCCCD, 0x3FC66666, 0x3F800000 };
-unsigned int g_pumpAnimBCh9Keys[6] = { 0x00000000, 0x00000005, 0x0000000A, 0x0000000C, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimBCh9Values[5] = { 0x3F800000, 0x3E800000, 0x3FD00000, 0x3F570A3D, 0x3F800000 };
-unsigned int g_pumpAnimBCh10Keys[6] = { 0x00000000, 0x00000005, 0x0000000A, 0x0000000C, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimBCh10Values[5] = { 0x3F800000, 0x3EB851EC, 0x3FAA3D71, 0x3F800000, 0x3F800000 };
+int g_pumpAnimBCh8Keys[5] = { 0, 4, 9, 15, -2 };
+float g_pumpAnimBCh8Values[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
+int g_pumpAnimBCh9Keys[6] = { 0, 5, 10, 12, 15, -2 };
+float g_pumpAnimBCh9Values[5] = { 1.0f, 0.25f, 1.625f, 0.84f, 1.0f };
+int g_pumpAnimBCh10Keys[6] = { 0, 5, 10, 12, 15, -2 };
+float g_pumpAnimBCh10Values[5] = { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f };
 AnimEntry g_pumpAnimB[7] = {
     { 0, { 0, 0, 0 }, &g_pumpAnimBCh8Keys },
     { 8, { 0, 0, 0 }, &g_pumpAnimBCh8Values },

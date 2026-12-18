@@ -34,10 +34,7 @@ struct JDCamera {
     JDCamera(void *s);
 };
 
-struct GoalLinePair {
-    Vec3 fwd[2];
-    Vec3 rev[2];
-};
+#include "game/types/GoalLinePair.h"
 
 /* A line across the course; normal points the way the kart must cross. */
 struct GoalLine {

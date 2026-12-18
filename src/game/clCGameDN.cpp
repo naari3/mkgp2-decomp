@@ -23,17 +23,18 @@ extern "C" {
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 #include "game/speed_curves.h"
-static const unsigned int lbl_803C3C60[12] = {
-    0x44340000, 0x00000000, 0xC5AFF000, 0x43F00000, 0x00000000, 0xC5AFF000,
-    0x43F00000, 0x00000000, 0xC505C000, 0x44340000, 0x00000000, 0xC505C000,
+#include "game/types/GoalLinePair.h"
+static const GoalLinePair lbl_803C3C60 = {
+    { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
+    { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
 };
-static const unsigned int lbl_803C3C90[12] = {
-    0x44480000, 0x00000000, 0xC5CB2000, 0x43C80000, 0x00000000, 0xC5CB2000,
-    0x43C80000, 0x00000000, 0xC4BB8000, 0x44480000, 0x00000000, 0xC4BB8000,
+static const GoalLinePair lbl_803C3C90 = {
+    { { 800.0f, 0.0f, -6500.0f }, { 400.0f, 0.0f, -6500.0f } },
+    { { 400.0f, 0.0f, -1500.0f }, { 800.0f, 0.0f, -1500.0f } },
 };
-static const unsigned int lbl_803C3CC0[12] = {
-    0x44480000, 0x00000000, 0xC5D61000, 0x43C80000, 0x00000000, 0xC5D61000,
-    0x43C80000, 0x00000000, 0xC48FC000, 0x44480000, 0x00000000, 0xC48FC000,
+static const GoalLinePair lbl_803C3CC0 = {
+    { { 800.0f, 0.0f, -6850.0f }, { 400.0f, 0.0f, -6850.0f } },
+    { { 400.0f, 0.0f, -1150.0f }, { 800.0f, 0.0f, -1150.0f } },
 };
 extern const float g_jumpDistanceHudPos[14] = {
     330.0f, 63.25f, 318.0f, 79.25f, 358.0f, 79.25f, 399.0f, 79.25f,
@@ -362,9 +363,9 @@ clCGameDN::clCGameDN() {
     goalCam = new ChallengeGoalCamera;
     sim = new KartMovement(*(KartMovement *)CarObject_GetKartMovementPtr(car));
     introCam = new JDCamera(scene);
-    lines[0] = new GoalLine((const GoalLinePair *)lbl_803C3C60);
-    lines[1] = new GoalLine((const GoalLinePair *)lbl_803C3C90);
-    lines[2] = new GoalLine((const GoalLinePair *)lbl_803C3CC0);
+    lines[0] = new GoalLine(&lbl_803C3C60);
+    lines[1] = new GoalLine(&lbl_803C3C90);
+    lines[2] = new GoalLine(&lbl_803C3CC0);
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
