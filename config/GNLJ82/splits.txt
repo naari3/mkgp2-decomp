@@ -1073,6 +1073,7 @@ game/RaceScene_RenderPass.cpp:
 	.text       start:0x800A0BE8 end:0x800A28D4
 	.rodata     start:0x803211D8 end:0x80321980
 	.data       start:0x8040EA10 end:0x8040EA54
+	.bss        start:0x805D2B10 end:0x805D2B28
 	.sdata      start:0x806CF188 end:0x806CF198
 	.sdata2     start:0x806D47D8 end:0x806D4800
 
