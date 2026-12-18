@@ -18,38 +18,6 @@
  * CalcEarnedCoins), defined first: the debug string of CheckCoinMilestones
  * comes after them in .rodata. */
 extern "C" {
-extern const char lbl_803C452C[16];
-extern const char lbl_803C453C[15];
-extern const char lbl_803C454C[16];
-extern const char lbl_803C455C[15];
-extern const char lbl_803C456C[16];
-extern const char lbl_803C457C[15];
-extern const char lbl_803C458C[16];
-extern const char lbl_803C459C[15];
-extern const char lbl_803C45AC[16];
-extern const char lbl_803C45BC[15];
-extern const char lbl_803C45CC[16];
-extern const char lbl_803C45DC[15];
-extern const char lbl_803C45EC[16];
-extern const char lbl_803C46FC[15];
-extern const char lbl_803C470C[16];
-extern const char lbl_803C471C[16];
-extern const char lbl_803C482C[17];
-extern const char lbl_803C4840[16];
-extern const char lbl_803C4850[17];
-extern const char lbl_803C4864[16];
-extern const char lbl_803C4874[17];
-extern const char lbl_803C4888[16];
-extern const char lbl_803C4898[17];
-extern const char lbl_803C48AC[16];
-extern const char lbl_803C48BC[17];
-extern const char lbl_803C48D0[16];
-extern const char lbl_803C48E0[17];
-extern const char lbl_803C48F4[16];
-extern const char lbl_803C4A04[17];
-extern const char lbl_803C4A18[16];
-extern const char lbl_803C4A28[17];
-extern const char lbl_803C4A3C[16];
 
 /* Display colour and coin milestone scale pairs preceding the reward tables. */
 /* Three zero floats next to the table in .rodata. Nothing reads them
@@ -91,77 +59,45 @@ extern const int lbl_803C44F8[3] = { TEXT_WORD(0x82, 0xAD, 0x82, 0xDC), TEXT_WOR
 extern const int lbl_803C4504[3] = { TEXT_WORD(0x83, 'l', 0x83, 'R'), TEXT_WORD(0x83, '~', 0x83, '~'), 0 };
 extern const int lbl_803C4510[3] = { TEXT_WORD(0x83, '}', 0x83, 'W'), TEXT_WORD(0x83, 'V', 0x83, 0x83), TEXT_WORD(0x83, 0x93, 0, 0) };
 extern const int lbl_803C451C[4] = { TEXT_WORD(0x82, 0xAB, 0x82, 0xE5), TEXT_WORD(0x82, 0xA4, 0x82, 0xE8), TEXT_WORD(0x82, 0xE3, 0x82, 0xA4), 0 };
-extern const char lbl_803C452C[16] = "ta_mr_short.bin";
-extern const char lbl_803C453C[15] = "ta_mr_long.bin";
-extern const char lbl_803C454C[16] = "ta_dk_short.bin";
-extern const char lbl_803C455C[15] = "ta_dk_long.bin";
-extern const char lbl_803C456C[16] = "ta_wc_short.bin";
-extern const char lbl_803C457C[15] = "ta_wc_long.bin";
-extern const char lbl_803C458C[16] = "ta_pc_short.bin";
-extern const char lbl_803C459C[15] = "ta_pc_long.bin";
-extern const char lbl_803C45AC[16] = "ta_kp_short.bin";
-extern const char lbl_803C45BC[15] = "ta_kp_long.bin";
-extern const char lbl_803C45CC[16] = "ta_rb_short.bin";
-extern const char lbl_803C45DC[15] = "ta_rb_long.bin";
-extern const char lbl_803C45EC[16] = "ta_yi_short.bin";
 static const CoinTimeTable kTimesFwdShort = {{
-    { { 0, lbl_803C452C, 7128, 117.0f }, { 1, lbl_803C453C, 7192, 118.0f } },
-    { { 6, lbl_803C454C, 6653, 111.0f }, { 6, lbl_803C455C, 6976, 120.0f } },
-    { { 2, lbl_803C456C, 7052, 119.0f }, { 2, lbl_803C457C, 8605, 144.0f } },
-    { { 8, lbl_803C458C, 7793, 127.0f }, { 8, lbl_803C459C, 8983, 150.0f } },
-    { { 4, lbl_803C45AC, 7730, 130.0f }, { 4, lbl_803C45BC, 7086, 119.0f } },
-    { { 3, lbl_803C45CC, 8575, 140.0f }, { 10, lbl_803C45DC, 8784, 147.0f } },
-    { { 3, lbl_803C45EC, 8575, 140.0f }, { 10, lbl_803C45DC, 8784, 147.0f } },
-    { { 3, lbl_803C45CC, 8575, 140.0f }, { 10, lbl_803C45DC, 8784, 147.0f } },
+    { { 0, "ta_mr_short.bin", 7128, 117.0f }, { 1, "ta_mr_long.bin", 7192, 118.0f } },
+    { { 6, "ta_dk_short.bin", 6653, 111.0f }, { 6, "ta_dk_long.bin", 6976, 120.0f } },
+    { { 2, "ta_wc_short.bin", 7052, 119.0f }, { 2, "ta_wc_long.bin", 8605, 144.0f } },
+    { { 8, "ta_pc_short.bin", 7793, 127.0f }, { 8, "ta_pc_long.bin", 8983, 150.0f } },
+    { { 4, "ta_kp_short.bin", 7730, 130.0f }, { 4, "ta_kp_long.bin", 7086, 119.0f } },
+    { { 3, "ta_rb_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
+    { { 3, "ta_yi_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
+    { { 3, "ta_rb_short.bin", 8575, 140.0f }, { 10, "ta_rb_long.bin", 8784, 147.0f } },
 }};
-extern const char lbl_803C46FC[15] = "ta_yi_long.bin";
-extern const char lbl_803C470C[16] = "ta_dn_short.bin";
-extern const char lbl_803C471C[16] = "ta_dn_long.bin";
 static const CoinTimeTable kTimesFwd = {{
-    { { 0, lbl_803C452C, 7443, 122.0999984741211f }, { 1, lbl_803C453C, 7714, 126.5f } },
-    { { 10, lbl_803C454C, 6472, 105.9000015258789f }, { 8, lbl_803C455C, 7686, 126.0999984741211f } },
-    { { 2, lbl_803C456C, 7847, 128.6999969482422f }, { 12, lbl_803C457C, 7876, 129.1999969482422f } },
-    { { 8, lbl_803C458C, 7373, 120.80000305175781f }, { 9, lbl_803C459C, 8542, 140.3000030517578f } },
-    { { 7, lbl_803C45AC, 7400, 121.30000305175781f }, { 3, lbl_803C45BC, 8932, 146.8000030517578f } },
-    { { 11, lbl_803C45CC, 9052, 148.8000030517578f }, { 5, lbl_803C45DC, 9548, 154.10000610351562f } },
-    { { 4, lbl_803C45EC, 7528, 123.4000015258789f }, { 2, lbl_803C46FC, 8170, 132.0f } },
-    { { 0, lbl_803C470C, 7746, 127.0999984741211f }, { 4, lbl_803C471C, 7580, 125.30000305175781f } },
+    { { 0, "ta_mr_short.bin", 7443, 122.0999984741211f }, { 1, "ta_mr_long.bin", 7714, 126.5f } },
+    { { 10, "ta_dk_short.bin", 6472, 105.9000015258789f }, { 8, "ta_dk_long.bin", 7686, 126.0999984741211f } },
+    { { 2, "ta_wc_short.bin", 7847, 128.6999969482422f }, { 12, "ta_wc_long.bin", 7876, 129.1999969482422f } },
+    { { 8, "ta_pc_short.bin", 7373, 120.80000305175781f }, { 9, "ta_pc_long.bin", 8542, 140.3000030517578f } },
+    { { 7, "ta_kp_short.bin", 7400, 121.30000305175781f }, { 3, "ta_kp_long.bin", 8932, 146.8000030517578f } },
+    { { 11, "ta_rb_short.bin", 9052, 148.8000030517578f }, { 5, "ta_rb_long.bin", 9548, 154.10000610351562f } },
+    { { 4, "ta_yi_short.bin", 7528, 123.4000015258789f }, { 2, "ta_yi_long.bin", 8170, 132.0f } },
+    { { 0, "ta_dn_short.bin", 7746, 127.0999984741211f }, { 4, "ta_dn_long.bin", 7580, 125.30000305175781f } },
 }};
-extern const char lbl_803C482C[17] = "ta_mr_shortR.bin";
-extern const char lbl_803C4840[16] = "ta_mr_longR.bin";
-extern const char lbl_803C4850[17] = "ta_dk_shortR.bin";
-extern const char lbl_803C4864[16] = "ta_dk_longR.bin";
-extern const char lbl_803C4874[17] = "ta_wc_shortR.bin";
-extern const char lbl_803C4888[16] = "ta_wc_longR.bin";
-extern const char lbl_803C4898[17] = "ta_pc_shortR.bin";
-extern const char lbl_803C48AC[16] = "ta_pc_longR.bin";
-extern const char lbl_803C48BC[17] = "ta_kp_shortR.bin";
-extern const char lbl_803C48D0[16] = "ta_kp_longR.bin";
-extern const char lbl_803C48E0[17] = "ta_rb_shortR.bin";
-extern const char lbl_803C48F4[16] = "ta_rb_longR.bin";
 static const CoinTimeTable kTimesRevShort = {{
-    { { 0, lbl_803C482C, 7146, 117.5f }, { 1, lbl_803C4840, 7316, 118.5f } },
-    { { 6, lbl_803C4850, 6748, 112.0f }, { 6, lbl_803C4864, 7067, 119.5f } },
-    { { 2, lbl_803C4874, 7143, 118.5f }, { 2, lbl_803C4888, 8652, 142.0f } },
-    { { 8, lbl_803C4898, 7727, 127.0f }, { 8, lbl_803C48AC, 9021, 152.0f } },
-    { { 4, lbl_803C48BC, 7880, 130.5f }, { 4, lbl_803C48D0, 7216, 118.5f } },
-    { { 7, lbl_803C48E0, 8577, 138.5f }, { 5, lbl_803C48F4, 8829, 146.5f } },
-    { { 7, lbl_803C48E0, 8577, 138.5f }, { 5, lbl_803C48F4, 8829, 146.5f } },
-    { { 7, lbl_803C48E0, 8577, 138.5f }, { 5, lbl_803C48F4, 8829, 146.5f } },
+    { { 0, "ta_mr_shortR.bin", 7146, 117.5f }, { 1, "ta_mr_longR.bin", 7316, 118.5f } },
+    { { 6, "ta_dk_shortR.bin", 6748, 112.0f }, { 6, "ta_dk_longR.bin", 7067, 119.5f } },
+    { { 2, "ta_wc_shortR.bin", 7143, 118.5f }, { 2, "ta_wc_longR.bin", 8652, 142.0f } },
+    { { 8, "ta_pc_shortR.bin", 7727, 127.0f }, { 8, "ta_pc_longR.bin", 9021, 152.0f } },
+    { { 4, "ta_kp_shortR.bin", 7880, 130.5f }, { 4, "ta_kp_longR.bin", 7216, 118.5f } },
+    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
+    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
+    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
 }};
-extern const char lbl_803C4A04[17] = "ta_yi_shortR.bin";
-extern const char lbl_803C4A18[16] = "ta_yi_longR.bin";
-extern const char lbl_803C4A28[17] = "ta_dn_shortR.bin";
-extern const char lbl_803C4A3C[16] = "ta_dn_longR.bin";
 static const CoinTimeTable kTimesRev = {{
-    { { 6, lbl_803C482C, 7503, 123.0999984741211f }, { 1, lbl_803C4840, 7627, 125.0999984741211f } },
-    { { 7, lbl_803C4850, 6487, 106.0999984741211f }, { 12, lbl_803C4864, 7626, 125.0999984741211f } },
-    { { 6, lbl_803C4874, 7929, 130.10000610351562f }, { 5, lbl_803C4888, 7818, 131.3000030517578f } },
-    { { 3, lbl_803C4898, 7526, 123.4000015258789f }, { 10, lbl_803C48AC, 8630, 141.8000030517578f } },
-    { { 10, lbl_803C48BC, 7372, 120.80000305175781f }, { 12, lbl_803C48D0, 8836, 145.1999969482422f } },
-    { { 9, lbl_803C48E0, 9018, 148.1999969482422f }, { 7, lbl_803C48F4, 9888, 162.6999969482422f } },
-    { { 2, lbl_803C4A04, 7558, 123.9000015258789f }, { 4, lbl_803C4A18, 8199, 134.60000610351562f } },
-    { { 11, lbl_803C4A28, 7708, 126.4000015258789f }, { 0, lbl_803C4A3C, 7687, 126.0999984741211f } },
+    { { 6, "ta_mr_shortR.bin", 7503, 123.0999984741211f }, { 1, "ta_mr_longR.bin", 7627, 125.0999984741211f } },
+    { { 7, "ta_dk_shortR.bin", 6487, 106.0999984741211f }, { 12, "ta_dk_longR.bin", 7626, 125.0999984741211f } },
+    { { 6, "ta_wc_shortR.bin", 7929, 130.10000610351562f }, { 5, "ta_wc_longR.bin", 7818, 131.3000030517578f } },
+    { { 3, "ta_pc_shortR.bin", 7526, 123.4000015258789f }, { 10, "ta_pc_longR.bin", 8630, 141.8000030517578f } },
+    { { 10, "ta_kp_shortR.bin", 7372, 120.80000305175781f }, { 12, "ta_kp_longR.bin", 8836, 145.1999969482422f } },
+    { { 9, "ta_rb_shortR.bin", 9018, 148.1999969482422f }, { 7, "ta_rb_longR.bin", 9888, 162.6999969482422f } },
+    { { 2, "ta_yi_shortR.bin", 7558, 123.9000015258789f }, { 4, "ta_yi_longR.bin", 8199, 134.60000610351562f } },
+    { { 11, "ta_dn_shortR.bin", 7708, 126.4000015258789f }, { 0, "ta_dn_longR.bin", 7687, 126.0999984741211f } },
 }};
 /* Ticket label per kind, [i][isJapanese()]. */
 extern "C" const char * g_coinTicketTexts[10][2] = { (const char *)&lbl_803C44C4, "Special", (const char *)&lbl_803C44D0, "Special", "\x83\x41\x83\x74\x83\x8d", "Special", (const char *)&lbl_803C44E0, "Special", (const char *)&lbl_803C44EC, "Special", "\x82\xa9\x82\xd4\x82\xc6", "Special", (const char *)&lbl_803C44F8, "Special", (const char *)&lbl_803C4504, "Special", (const char *)&lbl_803C4510, "Special", (const char *)&lbl_803C451C, "Special" };
