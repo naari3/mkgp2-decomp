@@ -1714,32 +1714,23 @@ game/Item_SealMissile.c:
 	.text       start:0x80100F64 end:0x80103144
 	.data       start:0x80421890 end:0x804218E0
 
-game/autodata/data_804218E0.c:
-	.data       start:0x804218E0 end:0x80421A00
-
 game/Item_KartPart.c:
 	extab       start:0x8000B804 end:0x8000B814
 	extabindex  start:0x8002411C end:0x80024134
 	.text       start:0x80103144 end:0x801046C4
-	.data       start:0x80421A00 end:0x80421A28
-
-game/autodata/data_80421A28.c:
-	.data       start:0x80421A28 end:0x80421AB8
+	.data       start:0x804218E0 end:0x80421A28
 
 game/Item_WaraiBukuro.c:
 	extab       start:0x8000B814 end:0x8000B834
 	extabindex  start:0x80024134 end:0x80024164
 	.text       start:0x801046C4 end:0x80105CC4
-	.data       start:0x80421AB8 end:0x80421B08
+	.data       start:0x80421A28 end:0x80421B08
 
 game/Item_FireBall.c:
 	extab       start:0x8000B834 end:0x8000B84C
 	extabindex  start:0x80024164 end:0x80024188
 	.text       start:0x80105CC4 end:0x80107040
 	.data       start:0x80421B08 end:0x80421B30
-
-game/autodata/data_80421B30.c:
-	.data       start:0x80421B30 end:0x80421B84
 
 game/Item_RarryX.c:
 	extab       start:0x8000B84C end:0x8000B864
@@ -1755,7 +1746,7 @@ game/Item_KannsyakuDama.c:
 	extab       start:0x8000B874 end:0x8000B88C
 	extabindex  start:0x800241C4 end:0x800241E8
 	.text       start:0x80108484 end:0x801092B0
-	.data       start:0x80421B84 end:0x80421BAC
+	.data       start:0x80421B30 end:0x80421BAC
 
 game/Item_PetitMonster.c:
 	extab       start:0x8000B88C end:0x8000B8A4
@@ -1838,10 +1829,7 @@ game/Item_PumpShot.c:
 	extab       start:0x8000B9AC end:0x8000B9D4
 	extabindex  start:0x80024398 end:0x800243D4
 	.text       start:0x80113F30 end:0x80115474
-	.data       start:0x80421DC8 end:0x80421F20
-
-game/autodata/data_80421F20.c:
-	.data       start:0x80421F20 end:0x80421FC0
+	.data       start:0x80421DC8 end:0x80421FC0
 
 game/Item_UsaMimi.c:
 	extab       start:0x8000B9D4 end:0x8000B9F4
