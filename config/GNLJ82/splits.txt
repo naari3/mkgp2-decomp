@@ -776,7 +776,7 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.sdata      start:0x806CEFE0 end:0x806CF008
 
 game/autodata/data_803FE8D8.c:
-	.data       start:0x803FE8D8 end:0x803FED70
+	.data       start:0x803FE8D8 end:0x803FE918
 
 game/OperationClockState.c:
 	extab       start:0x80009260 end:0x80009280
@@ -805,9 +805,6 @@ game/OSAlloc_Game.c:
 	.text       start:0x8008E9A0 end:0x8008F074
 	.rodata     start:0x80313048 end:0x803133E0
 	.sdata      start:0x806CF010 end:0x806CF018
-
-game/autodata/sdata_806CF018.c:
-	.sdata      start:0x806CF018 end:0x806CF100
 
 game/CardPrinterChecker_States.c:
 	extab       start:0x800092F0 end:0x80009310
@@ -840,8 +837,16 @@ game/CardPrinterChecker_Draw.c:
 	.text       start:0x8008F5D4 end:0x8008FA2C
 	.rodata     start:0x803134C0 end:0x80313648
 
-game/autodata/rodata_80313648.c:
+game/KartJointData.c:
 	.rodata     start:0x80313648 end:0x80315378
+	.data       start:0x803FE918 end:0x803FED28
+	.sdata      start:0x806CF018 end:0x806CF0D0
+
+game/autodata/sdata_806CF0D0.c:
+	.sdata      start:0x806CF0D0 end:0x806CF100
+
+game/autodata/data_803FED28.c:
+	.data       start:0x803FED28 end:0x803FED70
 
 game/CardSaveData_Parser.c:
 	extab       start:0x80009370 end:0x80009388
@@ -3041,9 +3046,6 @@ game/clFlowChara.cpp:
 	.sdata      start:0x806CFDC0 end:0x806CFDD0
 	.sdata2     start:0x806D9B58 end:0x806D9BF0
 
-game/autodata/sdata2_806D9BF0.c:
-	.sdata2     start:0x806D9BF0 end:0x806D9E88
-
 game/clFlowNamcam.cpp:
 	extab       start:0x80013FE0 end:0x80014204
 	extabindex  start:0x80027DA0 end:0x80027DDC
@@ -3051,6 +3053,10 @@ game/clFlowNamcam.cpp:
 	.rodata     start:0x8039B1F8 end:0x8039B218
 	.data       start:0x8049ACB0 end:0x8049AD58
 	.sdata      start:0x806CFDD0 end:0x806CFDE0
+	.sdata2     start:0x806D9BF0 end:0x806D9C68
+
+game/autodata/sdata2_806D9C68.c:
+	.sdata2     start:0x806D9C68 end:0x806D9E88
 
 game/autodata/rodata_8039B218.c:
 	.rodata     start:0x8039B218 end:0x8039B228

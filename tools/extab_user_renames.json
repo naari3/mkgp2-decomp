@@ -269,11 +269,16 @@
     "@240": "clFlowNamcam",
     "@241": "MileageFlow_Init_data_8049AD34",
     "@242": "lbl_8039B208",
-    "@282": "@etb_80013FE0",
-    "@323": "@etb_80014008",
-    "@413": "@etb_80014010",
-    "@440": "@etb_80014018",
-    "@543": "@etb_80014020"
+    "@284": "@etb_80013FE0",
+    "@285": "@eti_80027DA0",
+    "@332": "@etb_80014008",
+    "@333": "@eti_80027DAC",
+    "@433": "@etb_80014010",
+    "@434": "@eti_80027DB8",
+    "@460": "@etb_80014018",
+    "@461": "@eti_80027DC4",
+    "@564": "@etb_80014020",
+    "@565": "@eti_80027DD0"
   },
   "_comment": "Per-TU mapping of user-emitted extab/extabindex C symbol names to the anonymous local @etb_/@eti_ names dtk dol split writes into symbols.txt. Used by tools/postprocess_extab_user.py via llvm-objcopy --redefine-sym. Each TU's mapping must cover every manually emitted extab/extabindex symbol in source order; unlisted symbols pass through unchanged (and will trip dtk dol diff).",
   "src/game/KartFxChargeIcon.cpp": {

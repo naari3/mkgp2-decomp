@@ -2134,8 +2134,11 @@ labels with #defines; plain literals now) and mapobject.
     literals too; replace them before own_pool, which refuses a named label.
     Exception: `(int)FLOAT_NAMCAM_LEFT` in clFlowNamcam converts at run time
     (fctiwz), which a literal folds away, so those four stay data defined in
-    the unit. clFlowNamcam still fails: the target pools 240, 0.0, 1.0 right
-    after Draw's double, which no function in the file explains.
+    the unit, defined at the end of the file (lane 3, 12-18): a constant
+    whose initializer the compiler has read before the conversion is folded,
+    `volatile` too; the deferred compile still pools them first. The 240,
+    0.0, 1.0 right after Draw's double are an ASSUMED dropped function
+    (`clFlowNamcam_ResetSprite`) defined between Update and Draw.
   - Not solved: clCSSceneTest (`Draw2D_TextF1(text, ">", 70.0f, 24.0f * (cursor
     + 1) + 50.0f)` pools 70, 50, 24 before ">"), clCSPartsTARanking (the
     inline `new Cursor` in both constructors' initialiser lists pools 394
@@ -2976,3 +2979,21 @@ linker removes it from .text and only the constants remain.
   Sci2Card_BuildRetryReceiptLine.c, RankLog_rodata.inc,
   auto_ONKARTHIT_block.c, and the autodata units rodata_802E89A0.c,
   rodata_8032D098.c, rodata_803C2840.c (their first object).
+
+## KartJointData.c: the kart joint names and animation tuning (2026-12-18)
+
+- New data-only unit `src/game/KartJointData.c` (`-rostr`): .rodata
+  0x80313648..0x80315378 (258 joint names, written as literals in the
+  tables), .data 0x803FE918..0x803FED28 (20 tables of 13), .sdata
+  0x806CF018..0x806CF0D0 (g_kartSteerStep and the 44 g_kartAnim* floats).
+  rodata_80313648.c is gone; data_803FE8D8.c keeps the printer state
+  records in front (lane 2's), data_803FED28.c and sdata_806CF0D0.c hold
+  what follows (CardSaveData_Parser.c's side, lane 2's).
+- Why a unit of its own: its users (KartItem.c, KartPreviewObj.c) are far
+  away in link order, and in all three sections the block ends where
+  CardSaveData_Parser.c's objects begin. It may well be a header that file
+  included first; whoever joins the card units can turn KartJointData.c into
+  that header.
+- Splitting an autodata file by hand: every part needs the `#include`s and
+  the `extern` block of the original; the range in the first comment line is
+  only text.
