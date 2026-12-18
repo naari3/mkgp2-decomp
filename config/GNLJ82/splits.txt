@@ -2054,6 +2054,7 @@ game/clCGameMR.cpp:
 	.text       start:0x801313D0 end:0x801341E4
 	.rodata     start:0x80357008 end:0x80357B00
 	.data       start:0x8048E3D8 end:0x8048E42C
+	.bss        start:0x80677C70 end:0x80677C88
 	.sdata      start:0x806CF5C8 end:0x806CF5F0
 
 game/BiribiriLand.c:
