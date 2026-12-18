@@ -3125,3 +3125,32 @@ dtor_80036E40 is `Vec3c_Dtor` (the weak empty destructor of the float-triple
 classes, 30 units map their own class's `__dt__` onto it) and dtor_800869D0
 is `TextManager_Dtor`. Older notes and board messages still use the address
 names.
+
+## clGame.c extab_order entry: what was tried (2026-12-18)
+
+Target: text `clGame() / RaceContext_EnsureSingleton / ~teSingleton<clGame> /
+__sinit`, exception tables `clGame() / ~teSingleton / EnsureSingleton /
+__sinit`. Measured with GC/2.6 `-inline deferred` on a five-line test file
+and on the unit:
+- destructor as an explicit specialization in the file (what the unit has):
+  text is right, the table follows the text (so the entry in
+  tools/extab_order.json stays);
+- header inline destructor, no `-sym on`: table order is the target's, the
+  code lands right behind the constructor;
+- header inline destructor with `-sym on`: table order is the target's, the
+  destructor gets the header's section, but `__sinit` is always generated
+  into the main file's section, so it ends up in front of the destructor
+  (117 bytes of the DOL differ). Moving the object's definition into an
+  included file, ending the file on an `#include` (empty, with a
+  declaration, with an inline function) and defining the object in the same
+  header as the template do not move `__sinit`.
+RankLog.cpp and clItemBoxManager.cpp have the same shape (their
+specializations live in an .inc).
+
+## PCBCheck_ProcessLinks dead definition, retried (2026-12-18)
+
+Without `base = 0;` and the pragma, base and the walked slot pointer swap
+r27/r28 (2 lines). All 24 declaration orders of slot/base/candidate/i, with
+`candidate = -1` at the declaration or after the check, leave at least
+those 2 lines; so do `base` initialised at its declaration, `slot` declared
+in the loop, an explicit walking `slot` and no `base` at all (133 lines).
