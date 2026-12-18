@@ -2335,3 +2335,29 @@ DrawBucket constructors (0 first) are generated before the clDrawManager
 constructor (1000 first). The target order means the manager's constructor
 was generated first, so the order of the definitions at the file's end is
 not the original one yet.
+
+### Network units and model.c strings (12-18)
+
+TCPConn.c owns the state-name table (`g_pcbConnStateNames`, .data
+0x803FE400), its eleven 8-byte names in .sdata2 and "PROCESS_ERROR", which
+had been parked at the end of PCBCheck.c's .rodata. model.c owns its five
+class-info and assert strings. All three files need `-rostr`; strings of up
+to 8 bytes land in .sdata2 with it.
+
+Not solved, string order in PcbListener.c and PcbConn.c. Target .sdata2:
+listener `accept, listen, bind, close, open`; connection `select, connect,
+close, open, send`. With literals the compiler numbers them in the order the
+poll function's switch reaches them (`close, open, bind, listen, accept`),
+whatever the order of the helper definitions, `static` or `static inline`,
+with or without `-inline deferred` (a reversed file with deferred does give
+the right code order, so that alone proves nothing). The last switch step
+coming first in both files says the poll functions were written
+differently from our fall-through switch.
+
+Terrain.c pool (0x806D2380: 2, 0, 1, 1e6, 2^52, -1e5, 1e12, 0.5, 3): with
+literals ours starts 1e6, -1e5, 1e12, 0, 1, 2^52, 0.5, 3, 2. The target
+numbers 2.0 (only Terrain_StepAndResolve uses it) first and the timer's
+1e6 with its int-to-float constant before the ground-height sentinel, so
+some inline helpers (stepper move, segment test, ScopedTimer) were seen by
+the compiler before the first function of the file; likely a header with
+inline members. Same family as the TerrainStepper destructor unit.

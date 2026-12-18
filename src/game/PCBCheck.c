@@ -379,7 +379,6 @@ extern const char lbl_80312338[21] = "\x8C" "W" "\x88" "\xF5" "\x82" "\xF0" "\x8
 extern const char lbl_80312350[26] = "Please call an attendant.";
 extern const char lbl_8031236C[25] = "\x92" "\xCA" "\x90" "M" "\x83" "G" "\x83" "\x89" "\x81" "[" "\x82" "\xAA" "\x94" "\xAD" "\x90" "\xB6" "\x82" "\xB5" "\x82" "\xDC" "\x82" "\xB5" "\x82" "\xBD";
 extern const char lbl_80312388[24] = "   Link error occurred.";
-extern const char lbl_803123A0[14] = "PROCESS_ERROR";
 /* Preserve the declaration order of the shared communication buffers. */
 C_REGION_END
 #pragma cplusplus on

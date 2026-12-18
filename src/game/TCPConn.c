@@ -4,8 +4,11 @@
 #include "game/types/BackupData.h"
 #include "game/types/MediaBuffer.h"
 
-extern const char lbl_803123A0[14];
-extern const char *g_pcbConnStateNames[12];
+/* Connection state names, for the debug display. */
+const char *g_pcbConnStateNames[12] = {
+    "CUTTING", "CLOSE  ", "OPEN   ", "BIND   ", "LISTEN ", "ACCEPT ",
+    "ACTIVE ", "CONNECT", "C->WAIT", "WAIT   ", "OVER   ", 0
+};
 extern int g_channelAddrRanges[4][2]; /* start, end */
 extern MediaBuffer g_mediaBuffers[6];
 extern BackupData g_backupData;
@@ -29,7 +32,7 @@ int TCPConn_LogError(int result, unsigned int socket, const char *context) {
 const char *PcbConnStateIdToName(int state)
 {
     if (state < 0 || state >= 11) {
-        return lbl_803123A0;
+        return "PROCESS_ERROR";
     }
     return g_pcbConnStateNames[state];
 }
