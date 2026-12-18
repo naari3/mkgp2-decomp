@@ -2861,7 +2861,9 @@ sits in front of the first function's own constants is a dropped function.
   failed for Item_KartPart's burst tables: a struct copy out of a `const`
   object (static or global) is scheduled above the preceding byte store
   `self->sprite.animated = 0`, while the target keeps the store first, as
-  the copy from the non-const `extern unsigned char` pool does.
+  the copy from the non-const `extern unsigned char` pool does. The same
+  happened for GabyouTriple, Item_NazoNoTamago and Item_Unibo (copies of
+  small vectors and tables); those stay in autodata, declared non-const.
 - When an autodata file loses its last object that another unit names, the
   linker drops the whole file: CardUnpackLegacy's messages (`lbl_803175A0`,
   now defined in CardUnpackLegacy.cpp, addressed only as an offset from

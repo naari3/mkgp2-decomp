@@ -1515,9 +1515,6 @@ game/BananaTriple.c:
 	.rodata     start:0x8032EFF0 end:0x8032F544
 	.data       start:0x804211B0 end:0x80421598
 
-game/autodata/rodata_8032F548.c:
-	.rodata     start:0x8032F548 end:0x8032F598
-
 game/TaruItem.c:
 	extab       start:0x8000B5C4 end:0x8000B5DC
 	extabindex  start:0x80023DBC end:0x80023DE0
@@ -1564,12 +1561,14 @@ game/ItemObject_KuppaShell.c:
 	extab       start:0x8000B664 end:0x8000B674
 	extabindex  start:0x80023EAC end:0x80023EC4
 	.text       start:0x800F17F4 end:0x800F2620
+	.rodata     start:0x8032F548 end:0x8032F580
 	.data       start:0x804216D8 end:0x804216F4
 
 game/HeartCompoundItem.c:
 	extab       start:0x8000B674 end:0x8000B68C
 	extabindex  start:0x80023EC4 end:0x80023EE8
 	.text       start:0x800F2620 end:0x800F2D60
+	.rodata     start:0x8032F580 end:0x8032F598
 	.data       start:0x804216F8 end:0x80421710
 
 game/GabyouItemUpdate.cpp:
@@ -1580,7 +1579,7 @@ game/GabyouItemUpdate.cpp:
 	.data       start:0x80421710 end:0x80421738
 
 game/autodata/rodata_8032FA10.c:
-	.rodata     start:0x8032FA10 end:0x8032FA74
+	.rodata     start:0x8032FA10 end:0x8032FA38
 
 game/KartImpactRingItem_Update.c:
 	extab       start:0x8000B69C end:0x8000B6A4
@@ -1597,6 +1596,7 @@ game/ShellItem.c:
 	extab       start:0x8000B6C4 end:0x8000B6E4
 	extabindex  start:0x80023F3C end:0x80023F6C
 	.text       start:0x800F4C28 end:0x800F5B7C
+	.rodata     start:0x8032FA38 end:0x8032FA48
 	.data       start:0x80421760 end:0x80421788
 
 game/PowItem.c:
@@ -1609,6 +1609,7 @@ game/BombItem_Active.c:
 	extab       start:0x8000B6FC end:0x8000B70C
 	extabindex  start:0x80023F90 end:0x80023FA8
 	.text       start:0x800F6F54 end:0x800F7AFC
+	.rodata     start:0x8032FA48 end:0x8032FA74
 	.data       start:0x804217B0 end:0x804217D8
 
 game/TornadoItem.c:
@@ -1624,29 +1625,30 @@ game/TornadoFlight.c:
 	.rodata     start:0x8032FA78 end:0x8032FF0D
 	.data       start:0x804217F8 end:0x80421818
 
-game/autodata/rodata_8032FA78.c:
-	.rodata     start:0x8032FF10 end:0x80330392
-
 game/GabyouItem.cpp:
 	extab       start:0x8000B73C end:0x8000B75C
 	extabindex  start:0x80023FF0 end:0x80024020
 	.text       start:0x800FA3D8 end:0x800FBBD4
+	.rodata     start:0x8032FF10 end:0x8032FF40
 	.data       start:0x80421818 end:0x80421840
 
 game/BombItem.c:
 	extab       start:0x8000B75C end:0x8000B77C
 	extabindex  start:0x80024020 end:0x80024050
 	.text       start:0x800FBBD4 end:0x800FCCAC
+	.rodata     start:0x8032FF40 end:0x8032FF50
 
 game/HandOverItem.c:
 	extab       start:0x8000B77C end:0x8000B78C
 	extabindex  start:0x80024050 end:0x80024068
 	.text       start:0x800FCCAC end:0x800FD784
+	.rodata     start:0x8032FF50 end:0x8032FF60
 
 game/StarItem.c:
 	extab       start:0x8000B78C end:0x8000B7B4
 	extabindex  start:0x80024068 end:0x800240A4
 	.text       start:0x800FD784 end:0x800FEE8C
+	.rodata     start:0x8032FF60 end:0x80330392
 	.data       start:0x80421840 end:0x80421868
 
 game/BoomerangItem.c:
@@ -1669,7 +1671,7 @@ game/Item_SealMissile.c:
 	.data       start:0x80421890 end:0x804218E0
 
 game/autodata/rodata_80330D10.c:
-	.rodata     start:0x80330D10 end:0x80331692
+	.rodata     start:0x80330D10 end:0x803311D0
 
 game/Item_KartPart.c:
 	extab       start:0x8000B804 end:0x8000B814
@@ -1681,6 +1683,7 @@ game/Item_WaraiBukuro.c:
 	extab       start:0x8000B814 end:0x8000B834
 	extabindex  start:0x80024134 end:0x80024164
 	.text       start:0x801046C4 end:0x80105CC4
+	.rodata     start:0x803311D0 end:0x80331692
 	.data       start:0x80421A28 end:0x80421B08
 
 game/Item_FireBall.c:
@@ -1744,7 +1747,7 @@ game/Item_Pooka.c:
 	.data       start:0x80421CC8 end:0x80421CF0
 
 game/autodata/rodata_80332038.c:
-	.rodata     start:0x80332038 end:0x80332528
+	.rodata     start:0x80332038 end:0x803324D8
 
 game/Item_NazoNoTamago.c:
 	extab       start:0x8000B93C end:0x8000B94C
@@ -1813,6 +1816,7 @@ game/Item_BikuriHako.c:
 	extab       start:0x8000BA54 end:0x8000BA84
 	extabindex  start:0x80024494 end:0x800244DC
 	.text       start:0x80118858 end:0x80119F80
+	.rodata     start:0x803324D8 end:0x80332508
 	.data       start:0x804220C8 end:0x80422188
 
 game/Item_OjamaFrame.c:
@@ -1825,7 +1829,11 @@ game/Item_Kamen.c:
 	extab       start:0x8000BA9C end:0x8000BABC
 	extabindex  start:0x80024500 end:0x80024530
 	.text       start:0x8011AD98 end:0x8011C008
+	.rodata     start:0x80332508 end:0x80332518
 	.data       start:0x804221A8 end:0x804221C8
+
+game/autodata/rodata_80332518.c:
+	.rodata     start:0x80332518 end:0x80332528
 
 game/Item_TibikkoGusuri.c:
 	extab       start:0x8000BABC end:0x8000BAD4

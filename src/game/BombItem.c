@@ -12,7 +12,7 @@
 #include "game/DrawEffectAccess.h"
 
 extern unsigned int Effect_KartWaveGlow_Update[];
-extern const Vec BombItem_DropAndSpawnExplosionTick_rodata_8032FF40;
+const Vec BombItem_DropAndSpawnExplosionTick_rodata_8032FF40 = { 0.0f, 10.0f, -10.0f };
 
 extern DrawEffect *DrawEffect_SpawnDirect(void *update);
 extern void *KartDriver_GetKartRootMtx(void *driver);
