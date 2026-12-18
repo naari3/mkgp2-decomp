@@ -35,6 +35,17 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
 extern Vec lbl_803315D8;
 
+/* Scale keyframes of the two laugh-bag animations (.data, ahead of the
+ * jump tables of the functions below). */
+typedef struct WaraiBukuroScaleKeys {
+    float t[9];
+    float v[9];
+} WaraiBukuroScaleKeys;
+WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
+    { { 680.0f, 692.0f, 701.0f, 712.0f, 724.0f, 737.0f, 744.0f, 760.0f, 770.0f }, { 0.85f, 1.2f, 0.87f, 1.2f, 0.88f, 1.2f, 0.87f, 1.2f, 0.85f } },
+    { { 680.0f, 693.0f, 702.0f, 713.0f, 726.0f, 734.0f, 750.0f, 761.0f, 770.0f }, { 1.2f, 0.8f, 1.2f, 0.84f, 1.2f, 0.83f, 1.2f, 0.84f, 1.2f } }
+};
+
 static inline unsigned char Bus_TestFlag(ItemEffectBus *bus, ItemEffectMask mask)
 {
     if ((bus->mask & mask) == 0) {
@@ -536,10 +547,6 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     }
 }
 
-typedef struct WaraiBukuroScaleKeys {
-    float t[9];
-    float v[9];
-} WaraiBukuroScaleKeys;
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
@@ -571,7 +578,6 @@ static inline void VfxLaugh_Tick_ByValue(void *e, Vec pos, unsigned char visible
 #endif
 
 extern unsigned char lbl_803311D0[];
-extern WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2];
 
 static inline void Timer_Tick(unsigned int *t)
 {

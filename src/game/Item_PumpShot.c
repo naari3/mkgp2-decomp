@@ -392,7 +392,7 @@ extern float g_pumpAimRadius; /* aim radius */
 extern float g_pumpAimCone; /* aim cone */
 extern char lbl_80332498[];
 extern char lbl_803324AC[];
-extern Vec g_pumpMountOffsets[];
+extern Vec g_pumpMountOffsets[13];
 
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
@@ -741,3 +741,12 @@ void Item_Tick_Pump(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[3]);
 }
 #pragma pop
+
+/* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */
+Vec g_pumpMountOffsets[13] = {
+    { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f },
+    { 0.0f, 2.5f, 0.0f }, { 0.0f, 1.0f, -2.5f }, { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 1.5f, -0.5f }, { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f },
+    { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f }, { 0.0f, 2.5f, 0.0f },
+    { 0.0f, 1.5f, -1.0f }
+};
