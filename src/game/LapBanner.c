@@ -29,12 +29,6 @@ typedef FinalLapBanner LapBannerScene;
 
 #include "game/types/Vec3.h"
 
-/* The banner's scale.
- * ASSUMED: a file-scope constant. It stands between the speed table and the
- * quaternion assert message of the update function; as a local initializer
- * of the constructor it follows that message. */
-static const Vec3 sBannerScale = { 0.8f, 0.8f, 0.8f };
-
 
 extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
@@ -54,6 +48,11 @@ extern void Object_DriveAnimMatrix(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 
+/* The functions stand in reverse address order: the file is built with
+ * -inline deferred, which emits them last to first (target: TriggerBannerAnim,
+ * RenderIfActive, UpdateAndDriveAnim, destructor, constructor). The
+ * constructor's scale template is made when it is read, so it stands in
+ * front of every string of the file. */
 static inline void update_matrix(HSD_JObj *jobj) {
     unsigned int flags;
     unsigned char skip;
@@ -128,81 +127,6 @@ static inline void set_rotation_y(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
-void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
-    float zero = 0.0f;
-    float step = 1.0f;
-    float limit = 150.0f;
-
-    self->active = 1;
-    self->timer = zero;
-    clNormal3D_SetScale(self->obj, zero, 0, step, zero, limit);
-    Jyugemu_ReverseFlag_SetEnable(0);
-}
-
-int LapBannerScene_RenderIfActive(LapBannerScene *self) {
-    void *obj = self->obj;
-
-    if (obj == 0) {
-        return 0;
-    }
-    if (self->active == 0) {
-        return 0;
-    }
-    Object_RenderJObjTree(obj, 7);
-    return 1;
-}
-
-int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
-    float *mtx;
-    void *cobj;
-    Vec3 at;
-    Vec3 eye;
-    Vec3 dir;
-
-    if (self->obj == 0) {
-        return 0;
-    }
-    if (self->driver == 0) {
-        return 0;
-    }
-    if (self->active == 0) {
-        return 0;
-    }
-
-    advance_timer(self);
-
-    mtx = KartDriver_GetKartRootMtx(self->driver);
-
-    set_position_x(self->obj, mtx[3]);
-    set_position_y(self->obj, 28.0f + mtx[7]);
-    set_position_z(self->obj, mtx[11]);
-
-    cobj = GetCourseScene3D();
-    if (cobj != 0) {
-        CObj_GetEyePosition(cobj, &eye);
-        CObj_GetInterest(cobj, &at);
-        Vec3_Subtract(&at, &eye, &dir);
-        dir.y = 0.0f;
-        Vec3_Normalize(&dir, &dir);
-        set_rotation_y(self->obj, 3.1415927f + (float)atan2(dir.x, dir.z));
-    }
-
-    clNormal3D_Exec(self->obj);
-    Object_DriveAnimMatrix(self->obj);
-    return 1;
-}
-
-void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
-    if (self != 0) {
-        Object_DtorWithGXSync(self->obj, 1);
-        self->obj = 0;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
 #pragma cplusplus on
 /* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
  * model (Japanese or overseas variant) used by LapBannerScene.c and places
@@ -245,8 +169,6 @@ static inline void set_scale(HSD_JObj *jobj, Vec3 *v)
 
 FinalLapBanner::FinalLapBanner(void *drv)
 {
-    Vec3 pos;
-
     obj = 0;
     active = 0;
     if (isJapanese() == 0) {
@@ -258,8 +180,83 @@ FinalLapBanner::FinalLapBanner(void *drv)
         return;
     }
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
-    pos = sBannerScale;
+    Vec3 pos = { 0.8f, 0.8f, 0.8f };
     set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
     driver = drv;
 }
+#pragma cplusplus reset
 
+void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
+    if (self != 0) {
+        Object_DtorWithGXSync(self->obj, 1);
+        self->obj = 0;
+        if (flag > 0) {
+            MemoryManager_TimedFree(self);
+        }
+    }
+    return self;
+}
+
+int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
+    float *mtx;
+    void *cobj;
+    Vec3 at;
+    Vec3 eye;
+    Vec3 dir;
+
+    if (self->obj == 0) {
+        return 0;
+    }
+    if (self->driver == 0) {
+        return 0;
+    }
+    if (self->active == 0) {
+        return 0;
+    }
+
+    advance_timer(self);
+
+    mtx = KartDriver_GetKartRootMtx(self->driver);
+
+    set_position_x(self->obj, mtx[3]);
+    set_position_y(self->obj, 28.0f + mtx[7]);
+    set_position_z(self->obj, mtx[11]);
+
+    cobj = GetCourseScene3D();
+    if (cobj != 0) {
+        CObj_GetEyePosition(cobj, &eye);
+        CObj_GetInterest(cobj, &at);
+        Vec3_Subtract(&at, &eye, &dir);
+        dir.y = 0.0f;
+        Vec3_Normalize(&dir, &dir);
+        set_rotation_y(self->obj, 3.1415927f + (float)atan2(dir.x, dir.z));
+    }
+
+    clNormal3D_Exec(self->obj);
+    Object_DriveAnimMatrix(self->obj);
+    return 1;
+}
+
+int LapBannerScene_RenderIfActive(LapBannerScene *self) {
+    void *obj = self->obj;
+
+    if (obj == 0) {
+        return 0;
+    }
+    if (self->active == 0) {
+        return 0;
+    }
+    Object_RenderJObjTree(obj, 7);
+    return 1;
+}
+
+void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
+    float zero = 0.0f;
+    float step = 1.0f;
+    float limit = 150.0f;
+
+    self->active = 1;
+    self->timer = zero;
+    clNormal3D_SetScale(self->obj, zero, 0, step, zero, limit);
+    Jyugemu_ReverseFlag_SetEnable(0);
+}

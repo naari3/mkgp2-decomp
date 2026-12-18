@@ -2622,7 +2622,41 @@ local), the message as an inline helper's argument, top-of-function
 memory), `(void)"..."` statements, an unused static function (emitted, and
 the linker keeps it).
 
-LapBanner.c: speed table from the header, three string literals, the scale
-vector as a file-scope `static const Vec3 sBannerScale` at the top of the
-file (ASSUMED, see above; the union that kept the copy in integer registers
-is gone, a plain struct copy does the same).
+LapBanner.c: speed table from the header, three string literals. The scale
+vector was first a file-scope `static const Vec3 sBannerScale` (ASSUMED);
+see "Reversed source + deferred replaces the stand-in constants" below for
+the form without it.
+
+## Reversed source + deferred replaces the stand-in constants (thread B, 12-18)
+
+- LapBanner.c: written last function first with `-inline deferred`; the
+  constructor's scale is the local `Vec3 pos = { 0.8f, 0.8f, 0.8f };` and
+  the file-scope `sBannerScale` (ASSUMED) is gone. Same code, same .rodata.
+- TornadoEffect.c: the 21 `tornado_fragments/auto_*.inc` and KartBody.inc
+  are dissolved into the file, functions last to first, `-inline deferred`.
+  That removed the three ASSUMED zero constants and the destructor
+  fakematch:
+  - `Vec pos = { x, y, z };` in TornadoEffect_SpawnHitEffect and
+    `float *tgt[3] = { &e->targetScale.x, ... }` / `cur[3]` in
+    TornadoEffect_Tick give the zero templates in front of InitDetails's and
+    of "tornado.dat". Metrowerks C refuses a non-constant aggregate
+    initializer; `#pragma gcc_extensions on` allows it and the code is the
+    one a C++ region gives (both were tried, both match). The whole file as
+    C++ is not possible while TE_ReapplyCompact calls Primary with two
+    arguments.
+  - `inline TEVec3::~TEVec3() {}` now stands right behind the header include
+    (in the class itself main.dol grows: other readers of the header emit
+    their own copy; open).
+    Under deferred the weak copy is emitted behind the constructor; its
+    exception record is dropped at link time and the rest of the unit's
+    table is still the target's. Before, the copy had to be defined last.
+  - A wrapper that relies on raised inline limits (`inline_max_size`,
+    `always_inline`) must not `pop` them: deferred inlines at the end of the
+    file with the pragma state found there. With push/pop TE_Body stayed
+    out of line.
+  - Recipe for dissolving fragments into a reversed file: every prototype
+    and inline helper in front (callers now precede callees; an implicit
+    declaration followed by the definition is an error), then the functions
+    in exact reverse address order. Fragments holding several functions in
+    address order must be reversed inside too: compare the symbol order of
+    the object (`nm -n`) with the target, not only the per-function code.
