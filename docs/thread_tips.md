@@ -3336,3 +3336,28 @@ Left, with what was found:
   0x803F07A4 (0x803F07C4 is not 8-aligned), in the 12-byte table above.
 - TaskBuckets: casts to clMapAnim, whose records are JointTracks's
   (deferred area); TaskBuckets + JointTracks look like one TU.
+
+## Strings back to literals, and keeping the @N keys right (lane 2, 12-18)
+
+- A named `const char lbl_X[] = "..."` that only data initializers use, in
+  the order they first name it, was a literal in the original: MWCC
+  creates an initializer's literals while it parses it and places them
+  where the parse is. `tools/inline_table_strings.py` does the easy case
+  (the strings sit right before their table). For the rest, move what has
+  to stay ahead (the speed table include, a .data neighbour) and let the
+  tables come first: clGame, RankLog (g_titleNames moved up behind
+  sBattleTargets, RankLog_titles.inc after it), CourseEnvironment (pool
+  defined after the tables), TaMode (`#pragma readonly_strings on` moved
+  up). Without `-rostr` or that pragma the literals land in .data.
+  Literals of 8 bytes or less go to .sdata2 instead.
+- Function-body literals come at the end under `-inline deferred` but not
+  always before later file-scope ones; when a unit's functions sit
+  between, move the tables above them.
+- New literals shift the @N numbers: run
+  `python3 -I tools/fix_at_keys.py --shift src/...` (keys right at HEAD)
+  or `python3 -I tools/fix_at_keys.py src/...` (places data keys by
+  offset in the target object, extab keys by extab_renumber), then check
+  with `tools/extab_renumber.py`. A data_order.json entry names such a key:
+  a wrong key shows up as a .rodata size change.
+- `tools/unalias_renames.py [--functions] [--globals]` gives symbols.txt
+  the unit's own name where the json only aliased it to an address label.
