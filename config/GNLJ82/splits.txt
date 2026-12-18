@@ -2832,9 +2832,6 @@ game/mapobject/DistanceSwitch.cpp:
 	.rodata     start:0x80371E98 end:0x80371F28
 	.sdata2     start:0x806D8E98 end:0x806D8EA8
 
-game/autodata/sdata2_806D8EA8.c:
-	.sdata2     start:0x806D8EA8 end:0x806D9248
-
 game/mapobject/mapobject.cpp:
 	extab       start:0x800118B0 end:0x8001199C
 	extabindex  start:0x800268DC end:0x80026990
@@ -2842,6 +2839,10 @@ game/mapobject/mapobject.cpp:
 	.rodata     start:0x80371F28 end:0x8037621C
 	.data       start:0x804916C8 end:0x80491768
 	.sdata      start:0x806CFB50 end:0x806CFB70
+	.sdata2     start:0x806D8EA8 end:0x806D8ED0
+
+game/autodata/sdata2_806D8ED0.c:
+	.sdata2     start:0x806D8ED0 end:0x806D9248
 
 game/autodata/sdata_806CFB70.c:
 	.sdata      start:0x806CFB70 end:0x806CFB88
