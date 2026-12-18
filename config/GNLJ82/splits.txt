@@ -2441,15 +2441,13 @@ game/clCSSceneCourceAdj.cpp:
 	.sdata      start:0x806CF8C8 end:0x806CF8D8
 	.sdata2     start:0x806D85E8 end:0x806D8650
 
-game/autodata/data_80490080.c:
-	.data       start:0x80490080 end:0x804909C8
-
 game/resultscene/resultscene.cpp:
-	extab       start:0x8000F2F0 end:0x8000F67C
-	extabindex  start:0x800259F4 end:0x80025AD8
-	.text       start:0x8015BED4 end:0x8015E928
+	extab       start:0x8000F2F0 end:0x8000F684
+	extabindex  start:0x800259F4 end:0x80025AE4
+	.text       start:0x8015BED4 end:0x8015F0FC
+	.ctors      start:0x802E8910 end:0x802E8914
 	.rodata     start:0x803682B0 end:0x80368D80
-	.data       start:0x804909C8 end:0x80490A70
+	.data       start:0x80490080 end:0x80490A70
 	.sdata      start:0x806CF8D8 end:0x806CF908
 	.sdata2     start:0x806D8650 end:0x806D8798
 
@@ -2458,12 +2456,6 @@ game/autodata/sdata2_806D8798.c:
 
 game/autodata/sdata_806CF908.c:
 	.sdata      start:0x806CF908 end:0x806CF920
-
-game/resultscene/resultscene_init.cpp:
-	extab       start:0x8000F67C end:0x8000F684
-	extabindex  start:0x80025AD8 end:0x80025AE4
-	.text       start:0x8015E928 end:0x8015F0FC
-	.ctors      start:0x802E8910 end:0x802E8914
 
 game/resultscene/resultscene_nm1.cpp:
 	extab       start:0x8000F684 end:0x8000F9D8
