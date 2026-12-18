@@ -1,6 +1,6 @@
 /* clRom: a .dat archive loaded from disc, kept in a global list and shared
  * by path, 0x80034A3C..0x80035220. One file: the constructor's retry message
- * (lbl_802E9800) is one string for the out-of-line constructor and for the
+ * ("%s retry %d") is one string for the out-of-line constructor and for the
  * copy expanded into FileLoader_Open, and the destructor is expanded into the
  * three deletes. */
 #include "game/types/size_t.h"
@@ -36,8 +36,6 @@ extern clRom *g_romListTail;
 extern int g_romActiveCount;     /* live count */
 extern int g_romActiveCountPeak; /* peak count */
 extern unsigned char g_resourceLoadingFlag;
-extern char lbl_802E9800[];
-extern const char lbl_802E9810[];
 extern SpecialFaceMesh *g_specialFaceMesh;
 extern TerrainGrid *g_collisionData;
 int strcmp(const char *a, const char *b);
@@ -117,7 +115,7 @@ clRom::clRom(const char *name)
     attempt = 1;
     while ((archive = DVDLoad_OpenAllocReadRelocSync(name)) == 0) {
         attempt++;
-        DebugPrintf(lbl_802E9800, attempt);
+        DebugPrintf("%s retry %d\n", attempt);
     }
     if (g_romListHead == 0) {
         g_romListHead = this;
@@ -143,7 +141,7 @@ extern "C" void clRom_DumpListOverlay(void)
     clRom *node = g_romListHead;
 
     while (node != 0) {
-        OverlayText(3, 1, index + 1, lbl_802E9810,
+        OverlayText(3, 1, index + 1, "No%02d : %02d : %s",
                     index, node->references, node->path);
         node = node->next;
         ++index;
