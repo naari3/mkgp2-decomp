@@ -44,4 +44,3 @@ game/autodata/rodata_803F1C9C
 game/autodata/sdata2_806D22F4
 game/autodata/sdata2_806D51BC
 game/autodata/sdata_806CF3B4
-game/autodata/rodata_803EFDD4

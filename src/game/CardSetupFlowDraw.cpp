@@ -33,7 +33,10 @@ extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
 extern "C" const char lbl_803EFDA4[] = "clMnCardT01";
 extern "C" const char lbl_803EFDB0[] = "clMnCardT0Interface";
 extern "C" const char lbl_803EFDC4[] = "clMnCardRenew";
-extern "C" const char lbl_803EFDE8[], lbl_803EFE0C[];
+extern "C" const char g_rttiName_clSceneInterface[] = "clSceneInterface";
+extern "C" const char lbl_803EFDE8[] = "clRsCardT1::run Wait card printer\n";
+extern "C" const char lbl_803EFE0C[] = "clRsCardT1::run Card printer is ok\n";
+extern "C" const char g_rttiName_clRsCard[] = "clRsCard";
 
 struct CardFlowTypeInfo { const char *name; const void *bases; };
 extern "C" {

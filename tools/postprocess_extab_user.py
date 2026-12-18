@@ -243,10 +243,11 @@ def main() -> int:
         # "extern:<name>" renames a TU-local object (e.g. an RTTI type-name
         # string) and turns it into an undefined reference: the target keeps
         # that object in another TU's section.
+        # The object is undefined under its own name before the rename, so
+        # an explicit definition of <name> in the same TU stays defined.
         if dst.startswith("extern:"):
             dst = dst[len("extern:"):]
-            externs.append(dst)
-            cmd.append(f"--globalize-symbol={src}")
+            externs.append(src)
             cmd.append(f"--redefine-sym={src}={dst}")
             continue
         # "global:<name>" also gives the renamed symbol global binding, for
@@ -265,6 +266,8 @@ def main() -> int:
         rsp = obj.with_name(obj.name + ".objcopy.rsp")
         rsp.write_text("\n".join(cmd[1:]) + "\n", encoding="utf-8")
         cmd = [cmd[0], f"@{rsp}"]
+    if externs:
+        make_undefined(obj, externs)
     try:
         subprocess.check_call(cmd)
     finally:
@@ -272,8 +275,6 @@ def main() -> int:
             rsp.unlink(missing_ok=True)
     if records is not None:
         restore_mw_symbol_attributes(obj, records)
-    if externs:
-        make_undefined(obj, externs)
     if actives:
         force_active(obj, actives)
     # "extab:syms" also pins the object symbols in the section (MWCC sometimes
