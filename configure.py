@@ -571,7 +571,7 @@ config.libs = [
             Object(Matching, "game/CardRW_ErrorDisplay.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/KartDriver_New.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/auto_ONKARTHIT_block.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-RTTI on", "-rostr"]),
-            Object(Matching, "game/InputCmd.cpp", extab_padding=b"\xc6\x02", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
+            Object(Matching, "game/cmd.cpp", extab_padding=b"\xc6\x02", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/CObjLineBuffer.c"),
             Object(Matching, "game/clCamera.c", mw_version="GC/1.3.2", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
         ],
@@ -749,8 +749,8 @@ config.libs = [
             Object(Matching, "game/SceneFlow.c"),
             Object(Matching, "game/card_eject.c"),
             Object(Matching, "game/Sci2Card_Status.c"),
-            Object(Matching, "game/SceneRender.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
-            Object(Matching, "game/Camera_Create.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
+            Object(Matching, "game/callback.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
+            Object(Matching, "game/shadow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/ClRomTable_PurgeAll.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/CollisionFile_FixupPointers.c"),
             Object(Matching, "game/Terrain.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -908,7 +908,7 @@ config.libs = [
             Object(Matching, "game/LUT_Trig.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemSelectChildSprite.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clLineManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
-            Object(Matching, "game/nsEffectSpeed.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr", "-sym on"], extab_padding=b""),
+            Object(Matching, "game/ef_speed.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr", "-sym on"], extab_padding=b""),
             Object(Matching, "game/cLNormal3DWrap.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline noauto,deferred", "-sym on"]),
             # Phase 3a-small: 11-fn dtk reversed-extab group bundle (no extab
             # entries, just .text). All 11 fns initially asm_fn; promote to

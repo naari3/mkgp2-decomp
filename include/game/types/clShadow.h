@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLSHADOW_H
 
 /* The course shadow (RTTI clShadow : clCallback, 0x2C bytes): an HSD shadow
- * rendered from a light. Its methods are in Camera_Create.cpp; the games
+ * rendered from a light. Its methods are in shadow.cpp; the games
  * create one per race and delete it through the virtual destructor. */
 #include "game/types/clCallback.h"
 

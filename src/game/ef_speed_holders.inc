@@ -1,4 +1,4 @@
-/* Included by nsEffectSpeed.cpp (-inline deferred,
+/* Included by ef_speed.cpp (-inline deferred,
  * -sym on) between the two Reset methods. The inline mue holder destructor
  * is generated right after the SpeedInitOwner constructor whose cleanup
  * names it; the scale holder's, an ordinary definition, between the two
