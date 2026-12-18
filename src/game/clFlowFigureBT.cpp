@@ -19,7 +19,9 @@ extern "C" {
 extern unsigned char g_noCreditAtTitle;
 extern int g_pcbCreditChanged;
 extern int g_gameMode;
-extern const int g_figureBTPeerCountFrames[5];
+int g_figureBTPeerCountFrames[5] = {
+    6936, 6937, 6938, 6939, 7874
+};
 extern const float lbl_806DAC58;
 extern const float lbl_806DAC5C;
 extern const float lbl_806DAC68;
