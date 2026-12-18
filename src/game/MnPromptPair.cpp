@@ -8,6 +8,11 @@
 
 extern "C" {
 
+/* Where the menus put the handle and pedal prompts (ResultFx.c too); the
+ * shared .sdata2 block at 0x806DA848 holds them. */
+extern const float g_handlePromptX, g_handlePromptY;
+extern const float g_pedalPromptX, g_pedalPromptY;
+
 #pragma exceptions on
 
 void MnPromptPair_CloseHandle(MnPromptPair *self) {
@@ -22,7 +27,7 @@ void MnPromptPair_ShowHandle(MnPromptPair *self) {
         self->pedal->Finish();
     }
     self->handle = clMnHandleTask_Create(self->layer, 0);
-    self->handle->SetPos(89.0f, 458.0f);
+    self->handle->SetPos(g_handlePromptX, g_handlePromptY);
 }
 
 void MnPromptPair_ClosePedal(MnPromptPair *self) {
@@ -36,7 +41,7 @@ void MnPromptPair_ShowPedal(MnPromptPair *self) {
         self->pedal->Finish();
     }
     self->pedal = clMnPedalSprTask_Create(0, self->layer, 0);
-    self->pedal->SetPos(315.0f, 457.0f);
+    self->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
 void MnPromptPair_ShowPedalAlt(MnPromptPair *self) {
@@ -44,7 +49,7 @@ void MnPromptPair_ShowPedalAlt(MnPromptPair *self) {
         self->pedal->Finish();
     }
     self->pedal = clMnPedalSprTask_Create(1, self->layer, 0);
-    self->pedal->SetPos(315.0f, 457.0f);
+    self->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
 }

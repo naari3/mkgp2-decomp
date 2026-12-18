@@ -75,7 +75,7 @@ extern InputPlayer *InputMgr_GetPlayer(void *, int);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern const float lbl_806DA870, lbl_806DA874;
+extern const float g_pedalPromptX, g_pedalPromptY;
 }
 
 /* Sprite group ids of the trophy and its two halves (ResultFxScene.c reads
@@ -214,7 +214,7 @@ void clCSPartsChallenge::Update() {
                 handle->Stop();
             }
             handle = clMnPedalSprTask_Create(1, obj, 0);
-            handle->SetXY(lbl_806DA870, lbl_806DA874);
+            handle->SetXY(g_pedalPromptX, g_pedalPromptY);
         }
         if ((t += 1.0f) > 300.0f || pressed) {
             if (handle) {
@@ -268,7 +268,7 @@ void clCSPartsChallenge::Update() {
                 handle->Stop();
             }
             handle = clMnPedalSprTask_Create(1, obj, 0);
-            handle->SetXY(lbl_806DA870, lbl_806DA874);
+            handle->SetXY(g_pedalPromptX, g_pedalPromptY);
         }
         if ((t += 1.0f) > 600.0f || pressed) {
             clStream_fade(3, 5);

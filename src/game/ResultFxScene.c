@@ -85,7 +85,6 @@ extern void SpriteAnimHandle_Flush(void *p);
 extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
-extern const float lbl_806DA870, lbl_806DA874;
 }
 
 #include "game/types/FxData.h"
