@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/speed_curves.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -210,24 +211,6 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-/* --- owned .rodata 0x80331BD8..0x80332038 (tools/own_data.py) --- */
-/* was a byte array; cut into strings, floats and small integers by value and at the offsets this unit uses
- * (tools/autodata_bytes.py). x_ members are bytes that fit
- * none of these and are still in the console's byte order if they are wider than a byte. */
-typedef struct lbl_80331BD8_Pool {
-    float f_000[255];
-    char s_3FC[20];
-    char s_410[28];
-    char s_42C[28];
-    char s_448[24];
-} lbl_80331BD8_Pool;
-const lbl_80331BD8_Pool lbl_80331BD8 = {
-    { 1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f },
-    "item_center_joint",
-    "item_left_reg_chn2_joint",
-    "item_light_reg_chn3_joint",
-    "item_tail_chn1_joint"
-};
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
@@ -319,7 +302,6 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec 
 
 void Item_Tick_Pooka(ItemObject *self)
 {
-    const char *str = (const char *)&lbl_80331BD8;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
@@ -363,7 +345,7 @@ void Item_Tick_Pooka(ItemObject *self)
 
     e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
     if (e != 0) {
-        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, str + 0x3FC);
+        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
         *(float *)(e + 0xB0) = self->scale;
         *(void **)(e + 0x11C) = sub->target;
     }
@@ -408,7 +390,7 @@ void Item_Tick_Pooka(ItemObject *self)
 
     e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
     if (e != 0) {
-        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, str + 0x3FC);
+        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
         *(float *)(e + 0xB0) = self->scale;
         *(void **)(e + 0x11C) = sub->target;
     }
@@ -447,7 +429,7 @@ void Item_Tick_Pooka(ItemObject *self)
 
     e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
     if (e != 0) {
-        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, str + 0x3FC);
+        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
         *(float *)(e + 0xB0) = self->scale;
         *(void **)(e + 0x11C) = sub->target;
     }
@@ -476,9 +458,9 @@ void Item_Tick_Pooka(ItemObject *self)
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
     s = 1.0f / sub->u14.f;
-    SpriteSlot_SetJointScaleByName(&self->sprite, str + 0x410, s, s, s);
-    SpriteSlot_SetJointScaleByName(&self->sprite, str + 0x42C, s, s, s);
-    SpriteSlot_SetJointScaleByName(&self->sprite, str + 0x448, s, s, s);
+    SpriteSlot_SetJointScaleByName(&self->sprite, "item_left_reg_chn2_joint", s, s, s);
+    SpriteSlot_SetJointScaleByName(&self->sprite, "item_light_reg_chn3_joint", s, s, s);
+    SpriteSlot_SetJointScaleByName(&self->sprite, "item_tail_chn1_joint", s, s, s);
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);
     ItemObject_TickTimer(&sub->timers[2]);
