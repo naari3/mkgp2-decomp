@@ -748,7 +748,6 @@ config.libs = [
             Object(Matching, "game/Sci2Card_GetResponsePayload.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Sci2Card_ForceFail.c"),
             Object(Matching, "game/card_send_track_data.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b""),
-            Object(Matching, "game/PcbIdToIp.c"),
             Object(Matching, "game/Sci2Card_SendCmds.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/OperationClockState.c"),
             Object(Matching, "game/PlayStats.c"),

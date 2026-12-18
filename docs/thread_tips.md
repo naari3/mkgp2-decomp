@@ -1488,7 +1488,13 @@ BackupRecord { BackupData d; BackupWords w; FrameBackup f; } and each
 routine names its view. GameBoot_Init.cpp (g_backupWriteDelay,
 g_backupReadDesc, lbl_806D1118/111C) comes right after and probably belongs
 to it too, but it is C++ with a third copy view (BootBackup, with a virtual
-member for the 8-byte pair); not joined yet. Tried and not possible as is: csAnim.c +
+member for the 8-byte pair); a `*(BootBackup *)&g_backupData` cast view
+changes its stack layout and block copies (257 lines), so it is not joined
+yet. PcbIdToIp.c (0x80073F6C..) joined Backup.c: it and GameBoot_Init read
+the same string pool lbl_80310DE0. The file's data are probably
+autodata/rodata_80310DE0.c (strings), data_803FDF50.c (holds
+g_defaultHiScoreNames) and sdata_806CEF68.c (the schedule gate bytes),
+which sit right after clMenuInput.cpp's. Tried and not possible as is: csAnim.c +
 csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the
