@@ -36,8 +36,6 @@ void TexMgr_SetScale(TextManager *, float, float);
 void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
 void ReleaseResource(int);
-void SpriteHandle_SetScale(void *, float, float);
-void SpriteHandle_SetPos(void *, float, float);
 
 /* Short labels sit in .sdata2. */
 extern const char lbl_806DBEE0[], lbl_806DBEE8[], lbl_806DBEF0[], lbl_806DBEF8[];
@@ -166,7 +164,7 @@ public:
 class clNoDisp : public clCDispInterface {
 public:
     int layer;
-    void *sprite;
+    int sprite;
     int state;
     int index;
     VHolder<clFloatCounter> slide;

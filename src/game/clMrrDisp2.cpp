@@ -270,29 +270,7 @@ double cos(double);
 double atan2(double, double);
 }
 
-/* Rival faces above the course bar ("clMrrDisp2::calcCenter error."). */
-class clMrrDisp2 : public clCDispInterface {
-public:
-    int layer;
-    int state;
-    unsigned char active;
-    VHolder<clFloatCounter> fade;
-    RivalPath *path;
-    int order[8];
-    KartDriver *karts[8];
-    clMrrFace *markers[8];
-    clMrrDisp2(int layer_) : layer(layer_), state(-1), active(1),
-        fade(new clFloatCounter(0.0f)), path(0) {
-        for (int i=0; i<8; ++i) {
-            order[i]=i; karts[i]=0; markers[i]=0;
-        }
-        fade.p->Set(220.0f, 220.0f, 1);
-    }
-    virtual ~clMrrDisp2();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Start(int delay);
-};
+#include "game/types/clMrrDisp2.h"
 
 extern "C" {
 void clMrrDisp2_UpdateFaces(clMrrDisp2 *);

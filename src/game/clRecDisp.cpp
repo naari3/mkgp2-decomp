@@ -8,23 +8,7 @@
 #include "game/RaceDigitListPrivate.h"
 #include "game/types/clCDispInterface.h"
 
-class clRecDisp : public clCDispInterface {
-public:
-    int layer;
-    void *sprites[4];
-    int state, mode;
-    float offset, scale;
-    VHolder<clFloatCounter> slide;
-    int lastLap;
-    DigitList list;
-    DigitOwner main, others[5];
-    clRecDisp(int, int);
-    virtual ~clRecDisp();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Start(int delay);
-    void SetLapTime(int, float);
-};
+#include "game/types/clRecDisp.h"
 
 extern "C" {
 float g_recDigitOffsets[3][10][2] = {

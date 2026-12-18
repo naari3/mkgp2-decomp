@@ -14,12 +14,25 @@
 #include "game/types/clCSResultTA.h"
 #include "game/types/clCSResultGP.h"
 #include "game/types/clTimeupDisp.h"
+#include "game/types/clTimDisp.h"
+#include "game/types/clLapDisp.h"
+#include "game/types/clRecDisp.h"
+#include "game/types/clRnkDisp.h"
+#include "game/types/clCoinDisp.h"
+#include "game/types/clMrrDisp2.h"
+#include "game/types/clCrsDisp.h"
+
+/* The race parts behind the manager's part slots. */
+static inline clTimDisp *AsTimDisp(void *p) { return dynamic_cast<clTimDisp *>((clCDispInterface *)p); }
+static inline clLapDisp *AsLapDisp(void *p) { return dynamic_cast<clLapDisp *>((clCDispInterface *)p); }
+static inline clRecDisp *AsRecDisp(void *p) { return dynamic_cast<clRecDisp *>((clCDispInterface *)p); }
+static inline clRnkDisp *AsRnkDisp(void *p) { return dynamic_cast<clRnkDisp *>((clCDispInterface *)p); }
+static inline clCoinDisp *AsCoinDisp(void *p) { return dynamic_cast<clCoinDisp *>((clCDispInterface *)p); }
+static inline clMrrDisp2 *AsMrrDisp2(void *p) { return dynamic_cast<clMrrDisp2 *>((clCDispInterface *)p); }
+static inline clCrsDisp *AsCrsDisp(void *p) { return dynamic_cast<clCrsDisp *>((clCDispInterface *)p); }
 
 extern "C" {
 extern int g_gameMode;
-extern char s_clCDispInterface[8];
-extern char s_clLapDisp[8];
-void *__dynamic_cast(void *p, int offset, void *from, void *to, int rethrow);
 bool FlowSceneList_Contains(FlowSceneList *list, unsigned int id);
 clMnTaskInterface *FlowSceneList_Find(FlowSceneList *list, unsigned int id);
 void TaskList_Add(FlowSceneList *list, void *task, int mode);
@@ -279,8 +292,6 @@ typedef struct OverlayRegistry {
 extern void *HudManager_CreatePart(OverlayRegistry *, int, int);
 extern void clCrsDisp_SetPath(void *, void *);
 extern void clMrrDisp2_SetPath(void *, void *);
-extern unsigned int HUD_RegisterOverlay_data_806D0A60[2];
-extern unsigned int HUD_RegisterOverlay_data_806D0A68[2];
 
 void HUD_RegisterOverlay(OverlayRegistry *self, int kind, int flag)
 {
@@ -297,14 +308,12 @@ void HUD_RegisterOverlay(OverlayRegistry *self, int kind, int flag)
     }
     switch (kind) {
     case 10:
-        clCrsDisp_SetPath(__dynamic_cast(self->overlays[kind], 0, HUD_RegisterOverlay_data_806D0A68,
-                              s_clCDispInterface, 0), display);
+        clCrsDisp_SetPath(AsCrsDisp(self->overlays[kind]), display);
         break;
     case 11:
         break;
     case 12:
-        clMrrDisp2_SetPath(__dynamic_cast(self->overlays[kind], 0, HUD_RegisterOverlay_data_806D0A60,
-                              s_clCDispInterface, 0), display);
+        clMrrDisp2_SetPath(AsMrrDisp2(self->overlays[kind]), display);
         break;
     }
 }
@@ -384,43 +393,26 @@ void HudManager_ShowFinalLap(HudManager *self) {
  */
 
 extern "C" {
-extern char HudManagerDisp_data_806D0A58[8];
 void SetValue__10clCoinDispFi(void *disp, int value);
 }
 
 extern "C" void HudManager_SetCoinCount(HudManager *self, int value) {
     if (self->parts[8]) {
-        SetValue__10clCoinDispFi(__dynamic_cast(self->parts[8], 0, HudManagerDisp_data_806D0A58, s_clCDispInterface, 0), value);
+        SetValue__10clCoinDispFi(AsCoinDisp(self->parts[8]), value);
     }
 }
 
 /* ---- was src/game/HUD_SetRacePosition.c ---- */
 extern "C" {
-/*
- * HUD_SetRacePosition @ 0x80253E68 (size 0x50, 21 instr).
- *
- * Forward the new race position to the RnkDisp owned by the HUD object at
- * offset 0x20 (a generic class-instance pointer). The __dynamic_cast call
- * looks like a CDispInterface lookup factory: it takes the parent object,
- * an empty key (0), the two sdata vtable pointers (HUD_SetRacePosition_data_806D0A50 = clRnkDisp,
- * s_clCDispInterface = clCDispInterface), and another null arg, and returns the
- * RnkDisp slot pointer in r3. That return is then passed to
- * RnkDisp_SetPosition along with the new position value (preserved in r31
- * across the first call).
- *
- * The two sdata labels are referenced via @sda21 (1-instr `li rD, lbl@sda21`)
- * so they must be declared as `extern char lbl_XXX[8]` to keep CW on the
- * SDA21 path (target sdata size = 0x8 each).
- */
+/* HUD_SetRacePosition @ 0x80253E68: forward the race position to the
+ * clRnkDisp in the rank slot. */
 
-extern char HUD_SetRacePosition_data_806D0A50[8];
 extern void RnkDisp_SetPosition(void *disp, int newPosition);
 
 void HUD_SetRacePosition(RaceHudSlots *hud, int newPosition) {
     void *disp;
     if (hud->rankDisp != 0) {
-        disp = __dynamic_cast((void *)hud->rankDisp, 0,
-                           HUD_SetRacePosition_data_806D0A50, s_clCDispInterface, 0);
+        disp = AsRnkDisp((void *)hud->rankDisp);
         RnkDisp_SetPosition(disp, newPosition);
     }
 }
@@ -446,14 +438,13 @@ void HudManager_SetKartSpeed(void) {
  */
 
 extern "C" {
-extern char HudManagerLap_data_806D0A48[8];
 void SetLapTime__9clRecDispFif(void *part, int lap, float v);
 }
 
 void HudManager::SetLapScale(float v) {
     lapScale = v;
     if (parts[5]) {
-        SetLapTime__9clRecDispFif(__dynamic_cast(parts[5], 0, HudManagerLap_data_806D0A48, s_clCDispInterface, 0), lap - 1, v);
+        SetLapTime__9clRecDispFif(AsRecDisp(parts[5]), lap - 1, v);
     }
 }
 
@@ -465,34 +456,15 @@ extern "C" void HudManager_SetBestLapTime(HudManager *self, float time) {
 
 /* ---- was src/game/HUD_SetTotalLaps.c ---- */
 extern "C" {
-/*
- * HUD_SetTotalLaps @ 0x80253F34 (size 0x50).
- *
- * Forwards `totalLaps` to the LapDisp display owned by the HUD. The LapDisp
- * pointer lives at HUD offset 0x1c; if it is non-null, the slot id is
- * resolved through __dynamic_cast (the same generic interface resolver used by
- * HUD_SetRacePosition at 0x80253E68, which targets offset 0x20 / RnkDisp via
- * sda21 pointers 0x806D0A20 / 0x806D0A10) and the resulting display object
- * is passed to LapDisp_SetTotalLaps along with the original totalLaps value.
- *
- * Mirror of HUD_SetRacePosition with three differences:
- *   - HUD field offset 0x20 -> 0x1c
- *   - sda21 ptr s_clRnkDisp / s_clCDispInterface -> s_clLapDisp / s_clCDispInterface
- *     (data_804EF1F0_data_806D0A20 / data_804EF0C8_data_806D0A10 -> lbl_806D0A40 / lbl_806D0A30)
- *   - callee RnkDisp_SetPosition -> LapDisp_SetTotalLaps
- *
- * extab/extabindex entries are present in the target (Large Frame: Yes,
- * Saved GPR range: r31, 0x8/0xC bytes). Emitted via #pragma exceptions
- * on/reset so CW auto-generates them -- same pattern as
- * game/LapDisp_SetTotalLaps.c.
- */
+/* HUD_SetTotalLaps @ 0x80253F34: forward the lap count to the clLapDisp
+ * in the lap slot. */
 
 extern void LapDisp_SetTotalLaps(void *disp, int totalLaps);
 
 void HUD_SetTotalLaps(RaceHudSlots *self, int totalLaps) {
     void *disp;
     if (self->lapDisp != 0) {
-        disp = __dynamic_cast((void *)self->lapDisp, 0, s_clLapDisp, s_clCDispInterface, 0);
+        disp = AsLapDisp((void *)self->lapDisp);
         LapDisp_SetTotalLaps(disp, totalLaps);
     }
 }
@@ -500,20 +472,8 @@ void HUD_SetTotalLaps(RaceHudSlots *self, int totalLaps) {
 
 /* ---- was src/game/HUD_SetCurrentLap.c ---- */
 extern "C" {
-/*
- * HUD_SetCurrentLap @ 0x80253F84 (size 0x54).
- *
- * Sibling of HUD_SetTotalLaps (0x80253F34) and LapDisp_SetCurrentLap
- * (0x8023FAEC). Caches the lap number into `hud->currentLap` (offset 0x6c),
- * then -- if `hud->lapDispBase` (offset 0x1c) is non-null -- performs a
- * `__dynamic_cast`-style lookup via __dynamic_cast against the LapDisp /
- * CDispInterface RTTI pair (s_clLapDisp / s_clCDispInterface in sdata) and
- * forwards to LapDisp_SetCurrentLap on the recovered subobject.
- *
- * extab/extabindex entries are present in the target (Large Frame: Yes
- * flag, 0x8 / 0xC bytes). Emitted via #pragma exceptions on/reset so CW
- * auto-generates them -- same pattern as LapDisp_SetTotalLaps.
- */
+/* HUD_SetCurrentLap @ 0x80253F84: cache the current lap and forward it to
+ * the clLapDisp in the lap slot. */
 
 extern void LapDisp_SetCurrentLap(int lapDisp, int currentLap);
 
@@ -522,7 +482,7 @@ void HUD_SetCurrentLap(RaceHudSlots *hud, int currentLap) {
     hud->currentLap = currentLap;
     disp = hud->lapDisp;
     if (disp != 0) {
-        disp = (unsigned int)__dynamic_cast((void *)disp, 0, s_clLapDisp, s_clCDispInterface, 0);
+        disp = (unsigned int)AsLapDisp((void *)disp);
         LapDisp_SetCurrentLap((int)disp, currentLap);
     }
 }
@@ -539,7 +499,6 @@ extern const float lbl_806DC1CC;
 extern const float lbl_806DC1D0;
 extern const float lbl_806DC1D4;
 extern const float lbl_806DC1D8;
-extern char HudManagerLife_data_806D0A38[8];
 void SetValue__9clTimDispFf(void *gauge, float v);
 void TaskListBase_KillAll(FlowSceneList *list);
 void SpriteHandle_ResetAll(void);
@@ -547,7 +506,7 @@ void SpriteHandle_ResetAll(void);
 
 void HudManager::SetSpeed(float v) {
     if (parts[6]) {
-        SetValue__9clTimDispFf(__dynamic_cast(parts[6], 0, HudManagerLife_data_806D0A38, s_clCDispInterface, 0), v);
+        SetValue__9clTimDispFf(AsTimDisp(parts[6]), v);
     }
     timeLeft = v;
     if (timeLeft <= lbl_806DC1C8 && timeLeft > lbl_806DC1CC && warnSecond < 0) {

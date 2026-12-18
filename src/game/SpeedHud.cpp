@@ -103,25 +103,7 @@ struct GaugeMark {
     }
 };
 
-struct clTimDisp : clCDispInterface {
-    int layer;
-    int sprites[4];
-    int state;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> digitScale;
-    VHolder<clFloatCounter> iconScale;
-    float value;
-    unsigned char showDigits;
-    unsigned char low;
-    int lastDigit;
-    GaugeMark *mark;
-    clTimDisp(int layer_);
-    ~clTimDisp();
-    void SetValue(float v);
-    virtual void Update();
-    virtual void Draw();
-    virtual void SetDelay(int n);
-};
+#include "game/types/clTimDisp.h"
 
 clTimDisp::clTimDisp(int layer_)
     : layer(layer_), state(-1), slide(new clFloatCounter(lbl_806DC128)),
