@@ -3100,6 +3100,7 @@
     "@389": "@eti_80024FD4"
   },
   "src/game/PodiumPose.c": {
+    "#preserve_comment": "1",
     "DrawScaled__8PoseCharFv": "PoseChar_DrawScaled",
     "Draw__8PoseCharFv": "PoseChar_Draw",
     "__ct__10SceneModelFPCci": "SceneModel_Init",
