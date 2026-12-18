@@ -133,28 +133,6 @@ extern const char lbl_803C0784[];
 extern const char lbl_803C07A8[];
 extern const char lbl_803C10E4[];
 extern const char lbl_803C10FC[];
-extern const char msgTable_803C21BC_rodata_803C2144[];
-extern const char msgTable_803C21BC_rodata_803C2158[];
-extern const char msgTable_803C21BC_rodata_803C2168[];
-extern const char msgTable_803C21BC_rodata_803C217C[];
-extern const char msgTable_803C21BC_rodata_803C2198[];
-extern const char msgTable_803C21BC_rodata_803C21A8[];
-extern const char msgTable_803C22D0_rodata_803C222C[];
-extern const char msgTable_803C22D0_rodata_803C2244[];
-extern const char msgTable_803C22D0_rodata_803C2258[];
-extern const char msgTable_803C22D0_rodata_803C226C[];
-extern const char msgTable_803C22D0_rodata_803C227C[];
-extern const char msgTable_803C22D0_rodata_803C228C[];
-extern const char msgTable_803C22D0_rodata_803C22A0[];
-extern const char msgTable_803C22D0_rodata_803C22B8[];
-extern const char lbl_803C2340[];
-extern const char lbl_803C234C[];
-extern const char lbl_803C235C[];
-extern const char lbl_803C2374[];
-extern const char lbl_803C2400[];
-extern const char lbl_803C2414[];
-extern const char lbl_803C2424[];
-extern const char lbl_803C2430[];
 extern const char lbl_806DA910[];
 extern const char lbl_806DA918[];
 extern const char lbl_806DA920[];
@@ -513,88 +491,66 @@ extern "C" const int lbl_803C20D4[14] = { 0x736, 0x737, 0x738, 0x73a, 0x73a, 0x7
 
 extern "C" const int lbl_803C210C[14] = { 0x746, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73f, 0x73d, 0x73d, 0x73d, 0x73d };
 
-extern "C" const char msgTable_803C21BC_rodata_803C2144[] = "　　カードを入れて";
 
-extern "C" const char msgTable_803C21BC_rodata_803C2158[] = "　　　 ください";
 
-extern "C" const char msgTable_803C21BC_rodata_803C2168[] = "　　次のラウンドの";
 
-extern "C" const char msgTable_803C21BC_rodata_803C217C[] = "挑戦権を手に入れました！";
 
-extern "C" const char msgTable_803C21BC_rodata_803C2198[] = "　　　記録する";
 
-extern "C" const char msgTable_803C21BC_rodata_803C21A8[] = "　　キャンセルする";
 
 extern "C" const char *const msgTable_803C21BC[14][2] = {
-    msgTable_803C21BC_rodata_803C2144, msgTable_803C21BC_rodata_803C2158, lbl_806DA974, lbl_806DA974,
+    "　　カードを入れて", "　　　 ください", lbl_806DA974, lbl_806DA974,
     lbl_806DA974, lbl_806DA974, lbl_806DA974, lbl_806DA974,
-    msgTable_803C21BC_rodata_803C2168, msgTable_803C21BC_rodata_803C217C, lbl_806DA974, lbl_806DA974,
-    msgTable_803C21BC_rodata_803C2198, lbl_806DA974, lbl_806DA974, lbl_806DA974,
-    lbl_806DA974, lbl_806DA974, msgTable_803C21BC_rodata_803C21A8, lbl_806DA974,
+    "　　次のラウンドの", "挑戦権を手に入れました！", lbl_806DA974, lbl_806DA974,
+    "　　　記録する", lbl_806DA974, lbl_806DA974, lbl_806DA974,
+    lbl_806DA974, lbl_806DA974, "　　キャンセルする", lbl_806DA974,
     lbl_806DAA8C, lbl_806DAA8C, lbl_806DAA8C, lbl_806DAA8C,
     lbl_806DAA8C, lbl_806DAA8C, lbl_806DAA80, lbl_806DAA80,
 };
 
-extern "C" const char msgTable_803C22D0_rodata_803C222C[] = "今回のゲームデータは";
 
-extern "C" const char msgTable_803C22D0_rodata_803C2244[] = "　記録されません。";
 
-extern "C" const char msgTable_803C22D0_rodata_803C2258[] = "　コンティニュー";
 
-extern "C" const char msgTable_803C22D0_rodata_803C226C[] = "　　　しない";
 
-extern "C" const char msgTable_803C22D0_rodata_803C227C[] = " 　　記録しない";
 
-extern "C" const char msgTable_803C22D0_rodata_803C228C[] = "　キャンセルしない";
 
-extern "C" const char msgTable_803C22D0_rodata_803C22A0[] = "このカードでゲームを";
 
-extern "C" const char msgTable_803C22D0_rodata_803C22B8[] = "することはできません";
 
 extern "C" const char *const msgTable_803C22D0[14][2] = {
     lbl_806DA930, lbl_806DA930, lbl_806DA930, lbl_806DAA80,
-    msgTable_803C22D0_rodata_803C222C, msgTable_803C22D0_rodata_803C2244, msgTable_803C22D0_rodata_803C2258, msgTable_803C22D0_rodata_803C226C,
+    "今回のゲームデータは", "　記録されません。", "　コンティニュー", "　　　しない",
     lbl_806DA974, lbl_806DA974, lbl_806DA974, lbl_806DA974,
-    msgTable_803C22D0_rodata_803C227C, lbl_806DA974, lbl_806DA974, lbl_806DA974,
-    lbl_806DA974, lbl_806DA974, msgTable_803C22D0_rodata_803C228C, lbl_806DA974,
-    msgTable_803C22D0_rodata_803C22A0, msgTable_803C22D0_rodata_803C22B8, msgTable_803C22D0_rodata_803C222C, msgTable_803C22D0_rodata_803C2244,
-    msgTable_803C22D0_rodata_803C22A0, msgTable_803C22D0_rodata_803C22B8, msgTable_803C22D0_rodata_803C2258, msgTable_803C22D0_rodata_803C226C,
+    " 　　記録しない", lbl_806DA974, lbl_806DA974, lbl_806DA974,
+    lbl_806DA974, lbl_806DA974, "　キャンセルしない", lbl_806DA974,
+    "このカードでゲームを", "することはできません", "今回のゲームデータは", "　記録されません。",
+    "このカードでゲームを", "することはできません", "　コンティニュー", "　　　しない",
 };
 
-extern "C" const char lbl_803C2340[] = "   Please ";
 
-extern "C" const char lbl_803C234C[] = " insert card";
 
-extern "C" const char lbl_803C235C[] = " You got the title to ";
 
-extern "C" const char lbl_803C2374[] = "challenge the  next round !";
 
 extern "C" const char *const msgTable_803C2390[14][2] = {
-    lbl_803C2340, lbl_803C234C, lbl_806DA974, lbl_806DA974,
+    "   Please ", " insert card", lbl_806DA974, lbl_806DA974,
     lbl_806DA974, lbl_806DA974, lbl_806DA974, lbl_806DA974,
-    lbl_803C235C, lbl_803C2374, lbl_806DA974, lbl_806DA974,
+    " You got the title to ", "challenge the  next round !", lbl_806DA974, lbl_806DA974,
     lbl_806DA974, lbl_806DA974, lbl_806DA974, lbl_806DA974,
     lbl_806DA974, lbl_806DA974, lbl_806DA974, lbl_806DA974,
     lbl_806DAA80, lbl_806DAA80, lbl_806DAA80, lbl_806DAA80,
     lbl_806DAA80, lbl_806DAA80, lbl_806DAA80, lbl_806DAA80,
 };
 
-extern "C" const char lbl_803C2400[] = "You can challenge";
 
-extern "C" const char lbl_803C2414[] = " next round !";
 
-extern "C" const char lbl_803C2424[] = " This card ";
 
-extern "C" const char lbl_803C2430[] = " cannot be used.";
 
 extern "C" const char *const msgTable_803C2444[14][2] = {
     lbl_806DA974, lbl_806DA974, lbl_806DA974, lbl_806DA974,
     lbl_806DA930, lbl_806DAA80, lbl_806DAA80, lbl_806DAA80,
-    lbl_803C2400, lbl_803C2414, lbl_806DA974, lbl_806DA974,
+    "You can challenge", " next round !", lbl_806DA974, lbl_806DA974,
     lbl_806DA974, lbl_806DA974, lbl_806DA974, lbl_806DA974,
     lbl_806DA974, lbl_806DA974, lbl_806DA974, lbl_806DA974,
-    lbl_803C2424, lbl_803C2430, lbl_806DA974, lbl_806DA974,
-    lbl_803C2424, lbl_803C2430, lbl_806DAA80, lbl_806DAA80,
+    " This card ", " cannot be used.", lbl_806DA974, lbl_806DA974,
+    " This card ", " cannot be used.", lbl_806DAA80, lbl_806DAA80,
 };
 
 extern "C" const char *const msgTable_803C24B4[5] = {
