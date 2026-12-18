@@ -10115,17 +10115,18 @@
     "@512": "@etb_80007720",
     "@513": "@eti_80020948"
   },
-  "src/game/KartItem_FindRearTarget.cpp": {
-    "@36": "@etb_80008620",
-    "@37": "@eti_80021494",
-    "@72": "@etb_80008628",
-    "@73": "@eti_800214A0",
-    "@105": "@etb_80008630",
-    "@106": "@eti_800214AC"
-  },
-  "src/game/ItemEffectState.c": {
-    "@64": "@etb_80008638",
-    "@65": "@eti_800214B8"
+  "src/game/ItemEffectState.cpp": {
+    "FindRearTarget_v1__16RearTargetPickerFP10KartDriverP10RearTarget": "KartItem_FindRearTarget_v1",
+    "FindRearTarget_v2__16RearTargetPickerFP10KartDriverP10RearTarget": "KartItem_FindRearTarget_v2",
+    "FindRearTarget_v3__16RearTargetPickerFP10KartDriverP10RearTarget": "KartItem_FindRearTarget_v3",
+    "@38": "@etb_80008620",
+    "@39": "@eti_80021494",
+    "@74": "@etb_80008628",
+    "@75": "@eti_800214A0",
+    "@107": "@etb_80008630",
+    "@108": "@eti_800214AC",
+    "@176": "@etb_80008638",
+    "@177": "@eti_800214B8"
   },
   "src/game/PCBCheck.c": {
     "#preserve_comment": "1",
