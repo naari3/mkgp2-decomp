@@ -2566,3 +2566,26 @@ literals, the zero `CardPointers` as a file-scope `static const sNoCards`
 (ASSUMED: as a local initializer in the block that uses it the template is
 the same but `cards` moves from stack 0x24 to 0x14; an inline helper around
 it changes register use).
+
+## Backup.c + GameBoot_Init.cpp are one file (12-18)
+
+GameBoot_Init printed its acModifyMyIPaddr messages through the same pool
+base as PcbIdToIpAndModify, so it is part of Backup.c
+(0x80073F6C..0x80076370). After the merge the pool is plain source: the
+speed table header, `g_pcbIpTable` with its eight address strings,
+`g_defaultHiScoreNames` with wide literals (`L"\x826C..."`, full-width
+Shift-JIS codes; the two short ones land in .sdata2), the kart table as a
+`static const int[9]`, then the message literals (`-rostr`). In a hex escape
+followed by a letter A-F, close the literal first (`"\x83" "C"`).
+
+GameBoot_Init itself: its copy of the IP code is `PcbIdToIpAndModify(0)`
+inlined, the first stats clear is `Backup_ClearBookkeeping()` inlined. The
+second one is not `Backup_ClearAll()` (register use changes), so one inline
+helper stays; the record copies still go through the Boot* view types, in a
+`#pragma cplusplus on` region (the real fix is one C++ record type whose
+implicit assignment gives all three copy shapes of this file).
+"20:29:25" and "Feb  6 2007" are the build's `__TIME__` and `__DATE__`
+(lbl_806D1118 / lbl_806D111C, shown by CardCreate_Page.cpp).
+
+LObjList.cpp owns the default light descriptors and "scene_data";
+KartTireFX.cpp owns `g_kartTireFxScaleByKind[13]`.

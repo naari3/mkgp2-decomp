@@ -531,7 +531,7 @@ game/TransparentDraw.c:
 	.sdata2     start:0x806D2C68 end:0x806D2C70
 
 game/autodata/sdata2_806D2C70.c:
-	.sdata2     start:0x806D2C70 end:0x806D2EF8
+	.sdata2     start:0x806D2C70 end:0x806D2EA0
 
 game/SceneDrawList.cpp:
 	extab       start:0x800080C8 end:0x800080F0
@@ -562,30 +562,25 @@ game/clMenuInput.cpp:
 	.data       start:0x803FDF28 end:0x803FDF50
 	.sdata      start:0x806CEF58 end:0x806CEF68
 
-game/autodata/data_803FDF50.c:
-	.data       start:0x803FDF50 end:0x803FE050
-
-game/autodata/rodata_80310DE0.c:
-	.rodata     start:0x80310DE0 end:0x803114CC
-
 game/Backup.c:
-	extab       start:0x800082D8 end:0x80008358
-	extabindex  start:0x800211F4 end:0x800212B4
-	.text       start:0x80073F6C end:0x8007593C
+	extab       start:0x800082D8 end:0x80008360
+	extabindex  start:0x800211F4 end:0x800212C0
+	.text       start:0x80073F6C end:0x80076370
+	.rodata     start:0x80310DE0 end:0x803114C0
+	.data       start:0x803FDF50 end:0x803FDF98
 	.sdata      start:0x806CEF68 end:0x806CEF70
+	.sdata2     start:0x806D2EA0 end:0x806D2EB8
 
-game/autodata/sdata_806CEF70.c:
-	.sdata      start:0x806CEF70 end:0x806CEF78
-
-game/GameBoot_Init.cpp:
-	extab       start:0x80008358 end:0x80008360
-	extabindex  start:0x800212B4 end:0x800212C0
-	.text       start:0x8007593C end:0x80076370
+game/autodata/sdata2_806D2EB8.c:
+	.sdata2     start:0x806D2EB8 end:0x806D2EF8
 
 game/LObjList.cpp:
 	extab       start:0x80008360 end:0x80008378
 	extabindex  start:0x800212C0 end:0x800212E4
 	.text       start:0x80076370 end:0x8007660C
+	.rodata     start:0x803114C0 end:0x803114CC
+	.data       start:0x803FDF98 end:0x803FE018
+	.sdata      start:0x806CEF70 end:0x806CEF78
 
 game/Sci2Card.cpp:
 	extab       start:0x80008378 end:0x800083C8
@@ -628,6 +623,7 @@ game/KartTireFX.cpp:
 	extabindex  start:0x800213C8 end:0x80021428
 	.text       start:0x80077E24 end:0x80079B24
 	.rodata     start:0x803115F0 end:0x80311B30
+	.data       start:0x803FE018 end:0x803FE050
 	.sdata2     start:0x806D2EF8 end:0x806D2F20
 
 game/clDrawManager.cpp:

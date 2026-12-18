@@ -16,11 +16,20 @@
 
 #include "game/types/PcbIpEntry.h"
 
-extern const char lbl_80310DE0[]; /* string pool */
-extern PcbIpEntry g_pcbIpTable[4];
+/* The speed table of the shared header opens this file's .rodata
+ * (0x80310DE0..0x803114C0), as in every unit that includes it. */
+#include "game/speed_curves.h"
+
+/* Each cabinet's own address and the address of its peer. */
+PcbIpEntry g_pcbIpTable[4] = {
+    { "192.168.29.150", "192.168.29.104" },
+    { "192.168.29.151", "192.168.29.105" },
+    { "192.168.29.152", "192.168.29.106" },
+    { "192.168.29.153", "192.168.29.107" }
+};
 extern void DebugPrintf(const char *fmt, ...);
-extern int acModifyMyIPaddr(unsigned int ip, unsigned int mask);
-extern unsigned int AcSock_InetAddr(unsigned int ip);
+extern int acModifyMyIPaddr(const char *ip, int mask);
+extern unsigned int AcSock_InetAddr(const char *ip);
 
 typedef unsigned short wchar;
 
@@ -29,10 +38,18 @@ extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern int g_taLastInsertedRank; /* last inserted rank */
-extern const float lbl_806D2EB0; /* 0.0f */
-extern const float lbl_806D2EB4; /* 599.999f */
-extern const wchar *g_defaultHiScoreNames[9];
-extern const int Backup_ClearHiScores_rodata_8031128C[9];
+/* The name and the kart of each cup's default records: full-width
+ * "Mario", "DK", "Wario", "Pac", "KING" and "Peach" (Shift-JIS codes). */
+#define W_MARIO L"\x826C\x8281\x8292\x8289\x828F"
+#define W_DK    L"\x8263\x826A"
+#define W_WARIO L"\x8276\x8281\x8292\x8289\x828F"
+#define W_PAC   L"\x826F\x8281\x8283"
+#define W_KING  L"\x826A\x8268\x826D\x8266"
+#define W_PEACH L"\x826F\x8285\x8281\x8283\x8288"
+const wchar *g_defaultHiScoreNames[9] = {
+    W_MARIO, W_MARIO, W_DK, W_WARIO, W_PAC, W_KING, W_PEACH, W_PEACH, W_PEACH
+};
+static const int sDefaultHiScoreKarts[9] = { 0, 0, 6, 2, 8, 4, 3, 3, 3 };
 extern OperationClockState g_operationClock;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
@@ -56,7 +73,6 @@ extern unsigned char ServiceEnable_Get(void);
  * interface. */
 int PcbIdToIpAndModify(int id)
 {
-    const char *strings = lbl_80310DE0;
     int result;
 
     if (g_backupAvailable == 0) {
@@ -68,28 +84,28 @@ int PcbIdToIpAndModify(int id)
     if (id <= 0) {
         id = g_backupData.d.cabinet;
     }
-    DebugPrintf(strings + 0x4D0, g_pcbIpTable[id - 1].ip);
+    DebugPrintf("-------------------START acModifyMyIPAddr(%s);\n", g_pcbIpTable[id - 1].ip);
     result = acModifyMyIPaddr(g_pcbIpTable[id - 1].ip, 0xFFFFFF00);
-    DebugPrintf(strings + 0x500, id, result, g_pcbIpTable[id - 1].ip);
+    DebugPrintf("\nPCB ID%d : 0x%08x = acModifyMyIPaddr(%s, htonl(0xffffff00))\n", id, result, g_pcbIpTable[id - 1].ip);
     if (result == 0) {
-        DebugPrintf(strings + 0x540);
+        DebugPrintf("    AC_MEDIACMD_OK : \x90\xB3\x8F\xED\x8FI\x97\xB9\n");
     }
     if (result == -1) {
-        DebugPrintf(strings + 0x560);
+        DebugPrintf("    AC_MEDIACMD_ERR : \x8E\xB8\x94s (\x83G\x83\x89\x81[\x8FI\x97\xB9)\n");
     }
     if (result == -2) {
-        DebugPrintf(strings + 0x58C);
+        DebugPrintf("    AC_MEDIACMD_ERR_CANNOT_OPEN : \x8E\xB8\x94s (\x91\x97\x90M\x82\xC5\x82\xAB\x82\xC8\x82\xA9\x82\xC1\x82\xBD or \x88\xF8\x90\x94\x88\xD9\x8F\xED or \x92\xCA\x90M\x8F\xF0\x8C\x8F\x88\xE1\x94\xBD)\n");
     }
     if (result == -3) {
-        DebugPrintf(strings + 0x5E4);
+        DebugPrintf("    AC_MEDIACMD_ERR_NOT_SUPPORTED : \x90\xAC\x8C\xF7 (\x96\xA2\x91\xCE\x89\x9E\x83R\x83}\x83\x93\x83h)\n");
     }
     if (result == -4) {
-        DebugPrintf(strings + 0x620);
+        DebugPrintf("    AC_MEDIACMD_ERR_ARG : \x8E\xB8\x94s (\x88\xF8\x90\x94\x88\xD9\x8F\xED)\n");
     }
     if (result == -6) {
-        DebugPrintf(strings + 0x64C);
+        DebugPrintf("    AC_MEDIACMD_ERR_RES_TIMEOUT : \x8E\xB8\x94s (\x89\x9E\x93\x9A\x83^\x83" "C\x83\x80\x83" "A\x83" "E\x83g)\n");
     }
-    DebugPrintf(strings + 0x688, result);
+    DebugPrintf("-------------------END %d = acModifyMyIPAddr();\n", result);
     return 1;
 }
 
@@ -103,7 +119,7 @@ static inline int PcbIdToIp_ResolveId(int id)
 
 unsigned int PcbIdToIp_GetCached(int id)
 {
-    unsigned int ip;
+    const char *ip;
 
     if (g_backupAvailable == 0) {
         ip = 0;
@@ -278,12 +294,12 @@ void *TaRecord_GetEntry_Current(int index) {
 }
 
 float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse) {
-    if (cc == 0) return lbl_806D2EB0;
-    if (cc < 0 || cc >= 3) return lbl_806D2EB0;
-    if (cup < 0 || cup >= 9) return lbl_806D2EB0;
-    if (longRound < 0 || longRound >= 2) return lbl_806D2EB0;
-    if (reverse < 0 || reverse >= 2) return lbl_806D2EB0;
-    if (index < 0 || index >= 10) return lbl_806D2EB0;
+    if (cc == 0) return 0.0f;
+    if (cc < 0 || cc >= 3) return 0.0f;
+    if (cup < 0 || cup >= 9) return 0.0f;
+    if (longRound < 0 || longRound >= 2) return 0.0f;
+    if (reverse < 0 || reverse >= 2) return 0.0f;
+    if (index < 0 || index >= 10) return 0.0f;
     return g_backupData.d.times[cc - 1][cup][longRound][reverse][index];
 }
 
@@ -292,12 +308,12 @@ float TaRecord_GetTime_Current(int index) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
-    if (cc == 0) return lbl_806D2EB0;
-    if (cc < 0 || cc >= 3) return lbl_806D2EB0;
-    if (cup < 0 || cup >= 9) return lbl_806D2EB0;
-    if (longRound < 0 || longRound >= 2) return lbl_806D2EB0;
-    if (reverse < 0 || reverse >= 2) return lbl_806D2EB0;
-    if (index < 0 || index >= 10) return lbl_806D2EB0;
+    if (cc == 0) return 0.0f;
+    if (cc < 0 || cc >= 3) return 0.0f;
+    if (cup < 0 || cup >= 9) return 0.0f;
+    if (longRound < 0 || longRound >= 2) return 0.0f;
+    if (reverse < 0 || reverse >= 2) return 0.0f;
+    if (index < 0 || index >= 10) return 0.0f;
     return g_backupData.d.times[cc - 1][cup][longRound][reverse][index];
 }
 
@@ -406,7 +422,7 @@ int Backup_ClearHiScores(void)
                     HiScoreName *names = g_backupData.d.names[i][course][j][k];
                     float *times = g_backupData.d.times[i][course][j][k];
                     for (rank = 0; rank < 50; rank++) {
-                        times[rank] = lbl_806D2EB4;
+                        times[rank] = 599.999f;
                         if (rank < 10) {
                             HiScoreName *rec = &names[rank];
                             rec->name[0] = 0;
@@ -418,7 +434,7 @@ int Backup_ClearHiScores(void)
                             for (c = 0; c < wcslen(g_defaultHiScoreNames[course]) && c < 5; c++) {
                                 rec->name[c] = g_defaultHiScoreNames[course][c];
                             }
-                            rec->kart = Backup_ClearHiScores_rodata_8031128C[course];
+                            rec->kart = sDefaultHiScoreKarts[course];
                             rec->extra[0] = 0;
                             rec->extra[1] = 0;
                             rec->extra[2] = 0;
@@ -616,3 +632,101 @@ void Backup_Shutdown(void)
         g_backupAvailable = 0;
     }
 }
+
+/* ---- GameBoot_Init (GameBoot_Init.cpp before 2026-12-18) ----
+ * The boot-time load of the record, 0x8007593C..0x80076370. It prints the
+ * same messages as PcbIdToIpAndModify and shares this file's string pool,
+ * so it is the same translation unit. Still written against its own view of
+ * the record (aggregate copies of the four blocks). */
+#pragma cplusplus on
+#pragma options align=packed
+struct BootPair { virtual void key(); unsigned long long value; };
+#pragma options align=reset
+#pragma options align=packed
+struct BootPackedSeven { unsigned int a; unsigned short b; unsigned char c; };
+struct BootPackedFourteen { unsigned int a, b, c; unsigned short d; };
+#pragma options align=reset
+struct BootPayload { unsigned int words[0x84]; };
+struct BootHead {
+    unsigned char tag;
+    int a04, a08, a0c, a10;
+    BootPair pair;
+    int a20, a24;
+    unsigned short a28;
+    unsigned char a2a;
+    BootPackedSeven packed2b;
+    int a34, a38, a3c, a40, a44, a48, a4c;
+    unsigned short a50;
+    unsigned char a52;
+    BootPackedFourteen packed53;
+    BootPayload payload;
+};
+struct BootStats { unsigned int words[0x9b]; };
+struct BootLarge { unsigned int words[0xb40]; };
+struct BootTail { unsigned int words[0xe10]; };
+struct BootBackup { BootHead head; BootStats stats; BootLarge large; BootTail tail; };
+typedef char BootBackupSizeCheck[sizeof(BootBackup) == 0x6a20 ? 1 : -1];
+struct BootDescriptor { unsigned int words[2]; int size, type; };
+extern "C" {
+extern BootDescriptor g_backupReadDesc;
+extern const char *lbl_806D1118, *lbl_806D111C;
+void CreditMgr_ResetState(int);
+int BackupReadConfigured(int, BootBackup *, BootDescriptor *);
+void *memcpy(void *, const void *, unsigned long);
+}
+#define g_backupData (*(BootBackup *)&g_backupData)
+#define g_backupShadowCopy (*(BootBackup *)&g_backupShadowCopy)
+/* Backup_ClearAll's body once more: calling it (or Backup_ClearBookkeeping
+ * after the two calls) changes the register use of the load that follows. */
+static inline void ClearBootStats() {
+    memset(&g_backupData.stats, 0, 0x26c);
+    PlayStats_Clear();
+    OperationClockState_CommitDelta(&g_operationClock);
+    OperationClockState_Reset(&g_operationClock);
+    OperationClockState_StartTick(&g_operationClock);
+}
+static inline void SnapshotBootBackup() {
+    g_backupShadowCopy.head = g_backupData.head;
+    g_backupShadowCopy.stats = g_backupData.stats;
+    g_backupShadowCopy.large = g_backupData.large;
+    g_backupShadowCopy.tail = g_backupData.tail;
+}
+static inline void FinishBootBackup(char *backup) {
+    backup[0x2a] = 0;
+    if (g_backupAvailable && g_backupBusy == 0) {
+        BackupWriteSlot1(0, (BootBackup *)backup);
+        SnapshotBootBackup();
+    }
+}
+extern "C" void GameBoot_Init() {
+    OperationClockState_Reset(&g_operationClock);
+    OperationClockState_StartTick(&g_operationClock);
+    g_scheduleGateReload = 1; g_scheduleGateValue = 0;
+    g_backupWriteDelay = 0; g_backupAvailable = 1;
+    g_bootCountdownFrames = 0x708; g_frameCounter = 0;
+    Backup_LoadFromMemoryOrInit();
+    Backup_ClearBookkeeping();
+    SnapshotBootBackup();
+    memcpy(&g_backupReadDesc, "MARIO KART", 8);
+    g_backupReadDesc.size = 0x6a20; g_backupReadDesc.type = 0x11;
+    if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 || g_backupData.head.tag != 15 || g_backupData.head.a08 != 0) {
+        Backup_LoadFromMemoryOrInit();
+        Backup_ClearHiScores();
+        if (g_backupAvailable && g_backupBusy == 0) ClearBootStats();
+        if (g_backupAvailable && g_backupBusy == 0) {
+            BackupWriteSlot1(0, &g_backupData);
+            SnapshotBootBackup();
+        }
+        CreditMgr_ResetState(1);
+        g_backupWriteDelay = 4;
+    } else CreditMgr_ResetState(0);
+    SnapshotBootBackup();
+    PcbIdToIpAndModify(0);
+    FinishBootBackup((char *)&g_backupData);
+    /* __TIME__ and __DATE__ of the original build. */
+    lbl_806D1118 = "20:29:25";
+    lbl_806D111C = "Feb  6 2007";
+}
+#undef g_backupData
+#undef g_backupShadowCopy
+#pragma cplusplus reset

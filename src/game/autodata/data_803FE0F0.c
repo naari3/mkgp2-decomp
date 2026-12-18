@@ -30,8 +30,6 @@ extern char data_803FDF28_rodata_80311274[];
 extern char data_803FDF28_rodata_80311280[];
 extern char lbl_806CEF58[];
 extern char __RTTI__11clMenuInput[];
-extern char data_803FDF28_data_806CEF70[];
-extern char data_803FDF28_data_806CEF74[];
 extern char lbl_806CEF78[];
 extern char __RTTI__13clDrawManager[];
 extern char lbl_806CEF88[];
