@@ -2080,6 +2080,9 @@ labels with #defines; plain literals now) and mapobject.
 - **Shift-JIS labels** (`const unsigned char lbl_x[8] = {0x83, 0x79, ...}`)
   are plain literals in UTF-8 source (`"ページ"`, `"%03d勝"`); sjiswrap
   converts them. own_pool only handles ASCII, so replace them by hand first.
+  `tools/words_to_strings.py FILE...` rewrites `TEXT_WORD` word arrays and
+  `0x..` byte arrays that hold one padded string as literals (UTF-8 for
+  Shift-JIS, checked by a cp932 round trip); build and check the DOL after.
 - **Open: strings and floats of one call pool in the other order.** In every
   test here (GC/1.3 to 2.7, with or without `-inline deferred`, variadic or
   not, float operand in an earlier statement or not) MWCC pools a
