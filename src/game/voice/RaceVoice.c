@@ -928,7 +928,18 @@ return 0;
 typedef long long OSTime;
 extern OSTime OSGetTime(void);
 #include "game/types/VoiceQueueEntry.h"
-extern int g_countdownVoiceId;
+int g_countdownVoiceId = -1;
+int g_currentVoiceStreamHandle = -1;
+int g_currentTAVoiceId = -1;
+int g_currentVoiceDispatchId = -1;
+int g_currentVoiceSubId = -1;
+int g_voiceFinalLapCheckpoint = -1;
+int g_voiceMidRaceCheckpoint = -1;
+int g_lastPlayerCurrentCheckpoint = -1;
+int g_lastPlayerIndexCrossingCheckpoint = -1;
+short g_itemCallItem = -1;
+unsigned char g_voiceBoostCallPlayed = 1;
+int g_currentRaceEventPlayer = -1;
 extern OSTime g_voiceLastTime;
 extern VoiceQueueEntry g_voiceQueue[64];
 extern int g_voiceQueueHead;
@@ -4168,7 +4179,6 @@ return 1;
 
 /* ==== game/fn_801B3D40.c (0x801b3d40) ==== */
 
-extern int g_currentRaceEventPlayer_p46[2];
 extern unsigned int g_raceEventStartTimeHi_p46, g_raceEventStartTimeLo;
 extern unsigned int g_lastRaceEventVoiceTime_p46, lbl_806D17D4;
 static inline short SelectPlayerVoice(int player) {
@@ -4185,7 +4195,7 @@ SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray[kart].character, g_raceEntr
 SpriteVoice_Push(0x245, -1, 0, 1);
 return 1;
 }
-g_currentRaceEventPlayer_p46[0] = kart;
+g_currentRaceEventPlayer = kart;
 now = OSGetTime();
 g_raceEventStartTimeLo = (unsigned int)now;
 g_raceEventStartTimeHi_p46 = (unsigned long long)now >> 32;

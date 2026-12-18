@@ -2884,15 +2884,13 @@ game/objview/clWCYukinko.cpp:
 	.sdata      start:0x806CFCE8 end:0x806CFCF8
 	.sdata2     start:0x806D9648 end:0x806D9690
 
-game/autodata/sdata_806CFCF8.c:
-	.sdata      start:0x806CFCF8 end:0x806CFD40
-
 game/objview/Item_MameBlock.c:
 	extab       start:0x800125E0 end:0x800125F8
 	extabindex  start:0x800273A4 end:0x800273C8
 	.text       start:0x80198ABC end:0x801998F8
 	.rodata     start:0x8037DD48 end:0x8037DD78
 	.data       start:0x804963C0 end:0x804963F8
+	.sdata      start:0x806CFCF8 end:0x806CFD00
 	.sdata2     start:0x806D9690 end:0x806D96D0
 
 game/autodata/sdata2_806D96D0.c:
@@ -2922,6 +2920,7 @@ game/sprite/Sprite.cpp:
 	.rodata     start:0x8037DDE0 end:0x803810A4
 	.data       start:0x80496428 end:0x80496C38
 	.bss        start:0x80678970 end:0x80678D90
+	.sdata      start:0x806CFD00 end:0x806CFD10
 	.sbss       start:0x806D16E0 end:0x806D16F0
 	.sdata2     start:0x806D97D8 end:0x806D97E8
 
@@ -2932,6 +2931,7 @@ game/voice/RaceVoice.c:
 	.rodata     start:0x803810A8 end:0x80383CF8
 	.data       start:0x80496C38 end:0x8049A204
 	.bss        start:0x80678D90 end:0x80679280
+	.sdata      start:0x806CFD10 end:0x806CFD40
 	.sdata2     start:0x806D97E8 end:0x806D9848
 
 game/KartParamSets.c:
