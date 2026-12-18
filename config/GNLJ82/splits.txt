@@ -2649,9 +2649,6 @@ game/mapobject/mapobject.cpp:
 	.sbss       start:0x806D15F0 end:0x806D15F8
 	.sdata2     start:0x806D8EA8 end:0x806D8ED0
 
-game/autodata/sdata2_806D8ED0.c:
-	.sdata2     start:0x806D8ED0 end:0x806D9080
-
 game/autodata/sdata_806CFB70.c:
 	.sdata      start:0x806CFB70 end:0x806CFB88
 
@@ -2664,6 +2661,7 @@ game/mapobject/clMiyazaki.cpp:
 	.bss        start:0x80677D00 end:0x80677D18
 	.sdata      start:0x806CFB88 end:0x806CFB98
 	.sbss       start:0x806D15F8 end:0x806D1650
+	.sdata2     start:0x806D8ED0 end:0x806D9080
 	.sdata2     start:0x806D9080 end:0x806D9248
 
 game/autodata/sdata_806CFB98.c:

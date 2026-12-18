@@ -442,147 +442,80 @@ extern "C++" const ConsoleParameters lbl_80376220 = {
         83.33333587646484f, 5000.0f, 83.33333587646484f,
     }
 };
-extern "C++" const char lbl_803766C4[10] = "SOUNDTEST";
-extern "C++" const char lbl_803766D0[10] = "CHARACTOR";
-extern "C++" const char lbl_803766DC[10] = "MINI GAME";
-static const unsigned int consoleData_4C8[18] = {0, 0, 1, 24, 28, 33, 36, 58, 69, 79, 80, 107, 115, 126, 128, 203, 213, 214};
-extern "C++" const char lbl_80376730[10] = "JUMPDRIFT";
-extern "C++" const char lbl_8037673C[10] = "WHEELSPIN";
-extern "C++" const char lbl_80376748[10] = "STARTDASH";
-extern "C++" const char lbl_80376754[12] = "ITEMRECEIVE";
-extern "C++" const char lbl_80376760[9] = "DAMAGE01";
-extern "C++" const char lbl_8037676C[9] = "DAMAGE02";
-extern "C++" const char lbl_80376778[9] = "DAMAGE03";
-extern "C++" const char lbl_80376784[9] = "DAMAGE04";
-extern "C++" const char lbl_80376790[9] = "DAMAGE05";
-/* Console menu tables (.data 0x80491768); the short names live in .sdata2. */
-extern "C" const char lbl_806D8ED0[];
-extern "C" const char lbl_806D8ED8[];
-extern "C" const char lbl_806D8EE0[];
-extern "C" const char lbl_806D8EE4[];
-extern "C" const char lbl_806D8EEC[];
-extern "C" const char lbl_806D8EF4[];
-extern "C" const char lbl_806D8EFC[];
-extern "C" const char lbl_806D8F04[];
-extern "C" const char lbl_806D8F0C[];
-extern "C" const char lbl_806D8F14[];
-extern "C" const char lbl_806D8F1C[];
-extern "C" const char lbl_806D8F24[];
-extern "C" const char lbl_806D8F2C[];
-extern "C" const char lbl_806D8F34[];
-extern "C" const char lbl_806D8F38[];
-extern "C" const char lbl_806D8F40[];
-extern "C" const char lbl_806D8F48[];
-extern "C" const char lbl_806D8F50[];
-extern "C" const char lbl_806D8F58[];
-extern "C" const char lbl_806D8F60[];
-extern "C" const char lbl_806D8F68[];
-extern "C" const char lbl_806D8F70[];
-extern "C" const char lbl_806D8F78[];
-extern "C" const char lbl_806D8F80[];
-extern "C" const char lbl_806D8F88[];
-extern "C" const char lbl_806D8F90[];
-extern "C" const char lbl_806D8F98[];
-extern "C" const char lbl_806D8FA0[];
-extern "C" const char lbl_806D8FA8[];
-extern "C" const char lbl_806D8FB0[];
-extern "C" const char lbl_806D8FB8[];
-extern "C" const char lbl_806D8FC0[];
-extern "C" const char lbl_806D8FC8[];
-extern "C" const char lbl_806D8FD0[];
-extern "C" const char lbl_806D8FD8[];
-extern "C" const char lbl_806D8FE0[];
-extern "C" const char lbl_806D8FE8[];
-extern "C" const char lbl_806D8FF0[];
-extern "C" const char lbl_806D8FF8[];
-extern "C" const char lbl_806D9000[];
-extern "C" const char lbl_806D9008[];
-extern "C" const char lbl_806D9010[];
-extern "C" const char lbl_806D9018[];
-extern "C" const char lbl_806D9020[];
-extern "C" const char lbl_806D9028[];
-extern "C" const char lbl_806D9030[];
-extern "C" const char lbl_806D9038[];
-extern "C" const char lbl_806D9040[];
-extern "C" const char lbl_806D9048[];
-extern "C" const char lbl_806D9050[];
-extern "C" const char lbl_806D9058[];
-extern "C" const char lbl_806D9060[];
-extern "C" const char lbl_806D9068[];
-extern "C" const char lbl_806D9070[];
-extern "C" const char lbl_806D9078[];
+/* Console menu tables (.data 0x80491768). */
 extern "C" const char *g_miyazakiSoundBankNames[9] = {
-    lbl_803766C4,
-    lbl_806D8ED0,
-    lbl_806D8ED8,
-    lbl_806D8EE0,
-    lbl_806D8EE4,
-    lbl_803766D0,
-    lbl_806D8EEC,
-    lbl_806D8EF4,
-    lbl_803766DC,
+    "SOUNDTEST",
+    "SYSTEM",
+    "JINGLE",
+    "MAP",
+    "RACE",
+    "CHARACTOR",
+    "GROUND",
+    "ITEM",
+    "MINI GAME",
 };
+static const unsigned int consoleData_4C8[18] = {0, 0, 1, 24, 28, 33, 36, 58, 69, 79, 80, 107, 115, 126, 128, 203, 213, 214};
 extern "C" const char *g_miyazakiVoiceMenuItems[21] = {
-    lbl_806D8EFC,
-    lbl_806D8F04,
-    lbl_80376730,
-    lbl_806D8F0C,
-    lbl_8037673C,
-    lbl_806D8F14,
-    lbl_80376748,
-    lbl_806D8F1C,
-    lbl_806D8F24,
-    lbl_80376754,
-    lbl_806D8F2C,
-    lbl_806D8F34,
-    lbl_80376760,
-    lbl_8037676C,
-    lbl_80376778,
-    lbl_80376784,
-    lbl_80376790,
-    lbl_806D8F38,
-    lbl_806D8F40,
-    lbl_806D8F48,
-    lbl_806D8F50,
+    "SELECT",
+    "JUMP",
+    "JUMPDRIFT",
+    "SPIN",
+    "WHEELSPIN",
+    "DASH",
+    "STARTDASH",
+    "PATH01",
+    "PATH02",
+    "ITEMRECEIVE",
+    "PUTREAR",
+    "HIT",
+    "DAMAGE01",
+    "DAMAGE02",
+    "DAMAGE03",
+    "DAMAGE04",
+    "DAMAGE05",
+    "WALL",
+    "WARP",
+    "BESTLAP",
+    "HIT_M",
 };
 extern "C" const char *g_miyazakiFileFilters[37] = {
-    lbl_806D8F58,
-    lbl_806D8F60,
-    lbl_806D8F68,
-    lbl_806D8F70,
-    lbl_806D8F78,
-    lbl_806D8F80,
-    lbl_806D8F88,
-    lbl_806D8F90,
-    lbl_806D8F98,
-    lbl_806D8FA0,
-    lbl_806D8FA8,
-    lbl_806D8FB0,
-    lbl_806D8FB8,
-    lbl_806D8FC0,
-    lbl_806D8FC8,
-    lbl_806D8FD0,
-    lbl_806D8FD8,
-    lbl_806D8FE0,
-    lbl_806D8FE8,
-    lbl_806D8FF0,
-    lbl_806D8FF8,
-    lbl_806D9000,
-    lbl_806D9008,
-    lbl_806D9010,
-    lbl_806D9018,
-    lbl_806D9020,
-    lbl_806D9028,
-    lbl_806D9030,
-    lbl_806D9038,
-    lbl_806D9040,
-    lbl_806D9048,
-    lbl_806D9050,
-    lbl_806D9058,
-    lbl_806D9060,
-    lbl_806D9068,
-    lbl_806D9070,
-    lbl_806D9078,
+    "*.dat",
+    "A*.dat",
+    "B*.dat",
+    "C*.dat",
+    "D*.dat",
+    "E*.dat",
+    "F*.dat",
+    "G*.dat",
+    "H*.dat",
+    "I*.dat",
+    "J*.dat",
+    "K*.dat",
+    "L*.dat",
+    "M*.dat",
+    "N*.dat",
+    "O*.dat",
+    "P*.dat",
+    "Q*.dat",
+    "R*.dat",
+    "S*.dat",
+    "T*.dat",
+    "U*.dat",
+    "V*.dat",
+    "W*.dat",
+    "X*.dat",
+    "Y*.dat",
+    "Z*.dat",
+    "0*.dat",
+    "1*.dat",
+    "2*.dat",
+    "3*.dat",
+    "4*.dat",
+    "5*.dat",
+    "6*.dat",
+    "7*.dat",
+    "8*.dat",
+    "9*.dat",
 };
 static const unsigned int consoleData_57C[13] = {215, 236, 257, 278, 299, 321, 342, 363, 384, 405, 426, 448, 469};
 static inline int MenuBottom(Menu *m) {
