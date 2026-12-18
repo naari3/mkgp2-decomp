@@ -52,7 +52,7 @@ struct RankLog;
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
 extern unsigned char g_continueChosen;
-extern unsigned char lbl_806D17F1;
+extern unsigned char g_continueAsBattleGuest;
 extern int g_pcbCreditChanged;
 extern RankLog *g_rankLog;
 extern int g_localPcbRole;
@@ -436,7 +436,7 @@ void clRsContinueTaskBT::Update() {
                     }
                     g_continueChosen = 1;
                     UiSE_Decide2();
-                    lbl_806D17F1 = g_localPcbRole != 0;
+                    g_continueAsBattleGuest = g_localPcbRole != 0;
                     state = 8;
                     waitStart = OSGetTime();
                     {

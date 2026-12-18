@@ -129,7 +129,7 @@ unsigned char has_title_changed(void);
 extern long g_ccClass;
 extern int g_roundIndex;
 extern unsigned char g_continueChosen;
-extern unsigned char lbl_806D17F2;
+extern unsigned char g_continueAfterGpClear;
 extern PlayerData g_playerData;
 
 }
@@ -698,7 +698,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     if (item != 0) {
                         PlayerData_ApplyItemUnlockById(item);
                     }
-                    lbl_806D17F2 = 1;
+                    g_continueAfterGpClear = 1;
                 }
                 done = 0;
                 n = PlayerData_GetCupRank(&g_playerData, cc, cup);
@@ -738,7 +738,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     if (sync == 1) {
         RoundResult_GetInstance()->SetNext(g_cupId, g_roundIndex + 1);
         g_continueChosen = 1;
-        lbl_806D17F2 = 1;
+        g_continueAfterGpClear = 1;
         SetTableVariant(2);
     }
     if (cupCleared) {

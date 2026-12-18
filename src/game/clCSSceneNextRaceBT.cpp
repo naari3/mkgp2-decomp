@@ -76,9 +76,9 @@ void clCSSceneNextRaceBT::Update() {
             state = 3;
             FlowPanel_Close(panel);
             if (g_localPcbRole != 0) {
-                lbl_806D17F1 = 1;
+                g_continueAsBattleGuest = 1;
             } else {
-                lbl_806D17F1 = 0;
+                g_continueAsBattleGuest = 0;
             }
         }
         break;
@@ -132,7 +132,7 @@ void clCSSceneNextRaceBT::Update() {
             if (joined == 1) {
                 SetSyncTarget(0xD);
                 SetLocalPcbRole(0);
-                lbl_806D17F1 = 0;
+                g_continueAsBattleGuest = 0;
             }
             waiter->BeginClose();
             RankLog *log = GetRankLog();

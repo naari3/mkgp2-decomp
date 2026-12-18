@@ -2282,3 +2282,12 @@ C7SpeedOwners_Dtor.cpp, the unit before it, was SpeedInitOwner's destructor
 the source: `SpeedInitOwner::~SpeedInitOwner() {}` after the two action
 destructors matched at once. When a small unit sits right before a deferred
 file, try it as that file's last definition.
+
+### EffectState.cpp was the head of EffectSteering.c (12-18)
+
+Its three functions read inputMode (0x1C), the input listener (0x20) and the
+output value (0x44) of the nsEffectSteering owner, i.e. ESDtor's layout, and
+stand right before EffectSteering_InitForDelay. They are now the first
+functions of EffectSteering.c, written on ESDtor; EffectState.h and
+EffectResource.h are gone (KartDriver.h keeps the opaque `struct EffectState`
+tag for its pointer).

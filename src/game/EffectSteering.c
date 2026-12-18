@@ -181,6 +181,7 @@ ESCtor(void*,unsigned char); float Speed(){return owner->speed;}
 struct ESListener {
     virtual void f0();
     virtual void Release();
+    virtual void Update();
 };
 
 struct ESDtor {
@@ -211,6 +212,67 @@ extern const float lbl_806D2988; /* 1.0f */
 extern const float lbl_806D2990; /* 0.01f */
 extern const float lbl_806D2994; /* -0.01f */
 extern const float lbl_806D2998; /* 1000.0f */
+}
+
+/* The owner's three small functions, 0x8005B118..0x8005B288 (they were the
+ * units EffectState.cpp and EffectSpeed_TickAndGet.cpp). */
+
+/* Drop the input listener. */
+extern "C" void EffectState_ReleaseAndClear(ESDtor *s)
+{
+    if (s->input != 0) {
+        s->input->Release();
+    }
+    s->input = 0;
+    s->inputMode = 0;
+}
+
+/* No exception table entry in the binary for this one. */
+#pragma push
+#pragma exceptions off
+extern "C" unsigned char EffectState_HasContent(ESDtor *s)
+{
+    return s->inputMode != 0;
+}
+#pragma pop
+
+static inline unsigned char ESRamp(ESDtor *s)
+{
+    if (s->active == 0) {
+        return 0;
+    }
+    s->cur += s->step;
+    if (s->step > 0) {
+        if (s->end < s->cur) {
+            s->active = 0;
+            s->cur = s->end;
+        }
+    } else {
+        if (s->end > s->cur) {
+            s->active = 0;
+            s->cur = s->end;
+        }
+    }
+    return s->active;
+}
+
+/* The speed the kart runs at: its own, or `value` while the input listener
+ * is set and the counter runs. */
+extern "C" float EffectSpeed_TickAndGet(ESDtor *s)
+{
+    if (s->inputMode == 0) {
+        return ((ESKart *)s->owner)->speed;
+    }
+    s->input->Update();
+    if (!ESRamp(s)) {
+        if (s->input != 0) {
+            s->input->Release();
+        }
+        s->input = 0;
+        s->inputMode = 0;
+        return ((ESKart *)s->owner)->speed;
+    }
+    return s->value;
 }
 
 static inline void ESCmd2d(ESCtor *s, float v)

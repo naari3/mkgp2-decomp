@@ -6,7 +6,7 @@
 #include "game/types/clResultType00.h"
 #include "game/types/clResultType02.h"
 extern "C" {
-extern unsigned char lbl_806D17F1, lbl_806D17F2;
+extern unsigned char g_continueAsBattleGuest, g_continueAfterGpClear;
 void CupRoundTable_GetInstance(); void CardSession_Reset();
 void PlayerData_SetVariant(PlayerData *,int); void SetKartVariantOnPlayer(PlayerData *,int);
 }
@@ -24,7 +24,7 @@ struct clResult : clJobRunner {
         PlayerData_SetVariant(&g_playerData,g_characterId);
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
         RoundResult_UpdateShowResult(RoundResult_GetInstance());
-        g_continueChosen=0; lbl_806D17F2=0; lbl_806D17F1=0;
+        g_continueChosen=0; g_continueAfterGpClear=0; g_continueAsBattleGuest=0;
         if(g_gameMode==0) mode=0; else if(g_gameMode==1) mode=1; else mode=2;
         int selected=mode;
         if(!scene) switch(selected) {
