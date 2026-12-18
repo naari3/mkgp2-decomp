@@ -5604,9 +5604,6 @@
     "insert__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>RCPCv": "DoublyLinkedList_PushBefore",
     "erase__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>FQ33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>19generic_iterator<0>": "DoublyLinkedList_EraseRange",
     "__vt__34clYTaskManager<16clCTaskInterface>": "lbl_804ECAC0",
-    "__RTTI__16clYTaskInterface": "lbl_806D0358",
-    "__RTTI__16clCTaskInterface": "lbl_806D0360",
-    "__RTTI__34clYTaskManager<16clCTaskInterface>": "lbl_806D0370",
     "@517": "lbl_804ECA88",
     "@514": "sdata_806D0358_data_804ECA94",
     "@937": "lbl_804ECAD4",
@@ -7604,7 +7601,6 @@
   },
   "src/game/CardCreate_Page.cpp": {
     "__ct__10clTestModeFi": "ServiceMenu_Init",
-    "__vt__10clTestMode": "CardCreate_Page_data_803FDE64",
     "@57": "jumptable_803FDE78",
     "@1015": "jumptable_803FDEFC",
     "@4090": "extern:lbl_803100EC",
@@ -8645,7 +8641,6 @@
   },
   "src/game/clEzMenu.cpp": {
     "#preserve_comment": "1",
-    "__RTTI__16clSceneInterface": "data_804E5248_data_806CFFF0",
     "...data.0": "global:lbl_804E4C28",
     "liveA": "global:lbl_804E5050",
     "liveB": "global:lbl_804E51A0",
