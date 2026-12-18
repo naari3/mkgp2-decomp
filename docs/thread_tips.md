@@ -1687,10 +1687,11 @@ autodata .rodata unit, the units whose objects have a relocation to it.
   two trivial deleting destructors around it (StrPcb_988.c in front,
   StrPcb.c behind) look like weak destructors that end the file before and
   this one; their classes are not known, so they stay.
-- Still open from the scan: Flow_TransitionTo.cpp + FlowDispatcher.cpp share
-  lbl_802E89A0 (lane 2), PcbIdToIp.c .. GameBoot_Init.cpp share lbl_80310DE0
-  across the Backup units (0x80073F6C..0x8007593C), CardRW_ErrorDisplay.c +
-  CardCreate_Page.cpp share lbl_8030E598.
+- Still open from the scan: CardRW_ErrorDisplay.c + CardCreate_Page.cpp
+  share lbl_8030E598. Done 12-18 (lane 2): Flow_TransitionTo joined
+  FlowDispatcher.cpp (it compiles the same under `-sym on`), PcbIdToIp ..
+  Backup_Shutdown are game/Backup.c (GameBoot_Init.cpp still apart, see
+  "Backup.c" above).
 - DONE 12-04: the clNormal3D run 0x80030D24..0x80034A3C is
   game/clNormal3D.cpp, see "clNormal3D is one file" below.
 
@@ -2026,3 +2027,14 @@ object.
   unit is the second half of a file: the neighbour in front owns the float
   before it (TaRecord and the backup clear commands, now in Backup.c).
 - Scene3D.c's assert strings ("cobj.h", "cobj") are in .sdata2: `-rostr`.
+
+### Boot TU pool, solved (2026-12-18)
+
+game/BootDispatcher.cpp owns .sdata2 0x806D2290..0x806D22C0 (`-rostr`,
+literals). The open question of "Boot TU, second part" (1e6f and the tick
+double in front of BackupBuffer_InitAsTexture's 0.0f) is the dropped-function
+case of the allocator file: a function with a ScopedTimer between
+SetActiveCamera and BackupBuffer_InitAsTexture that nothing calls. mwld drops
+its code and its exception table; its literals stay in the pool. It is in the
+source as `BackupBuffer_Unused`, marked ASSUMED. Check this first whenever a
+pool has constants ahead of the first function that could use them.
