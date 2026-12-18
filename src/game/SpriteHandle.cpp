@@ -752,7 +752,7 @@ extern unsigned int SpriteHandle_bss_80657234[];
 void __construct_array(void *, void *, void *, unsigned long, unsigned long);
 void *__register_global_object(void *, void *, void *);
 extern unsigned int SpriteHandle_bss_80657228[];
-/* .bss 0x80657228..0x80677C38 is owned by this unit (definition order). */
+/* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
 unsigned int SpriteHandle_bss_80657228[3];
 unsigned int SpriteHandle_bss_80657234[0x18];
 unsigned int lbl_80657294[3];
@@ -762,6 +762,7 @@ SavedGXState SpriteHandle_bss_806573A0;
 ResEntry g_spriteResSlots[600];
 int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
+int g_spriteHandleTypeCounts[8];
 void SpriteHandle_DrawAllLayers(void);
 void SpriteHandle_Begin2D(unsigned char a);
 void SpriteHandle_RecomputeCull(int h);
