@@ -468,7 +468,13 @@ extern "C" const char *g_miyazakiSoundBankNames[9] = {
     "ITEM",
     "MINI GAME",
 };
-static const unsigned int consoleData_4C8[18] = {0, 0, 1, 24, 28, 33, 36, 58, 69, 79, 80, 107, 115, 126, 128, 203, 213, 214};
+/* The first and last sound effect id of each of the nine fx banks (the
+ * banks the sound player menu lists). */
+struct FxIdRange { unsigned int first, last; };
+static const FxIdRange fxBankIdRanges[9] = {
+    { 0, 0 }, { 1, 24 }, { 28, 33 }, { 36, 58 }, { 69, 79 },
+    { 80, 107 }, { 115, 126 }, { 128, 203 }, { 213, 214 },
+};
 extern "C" const char *g_miyazakiVoiceMenuItems[21] = {
     "SELECT",
     "JUMP",
@@ -587,7 +593,7 @@ static void AddFxIdItem(Menu *menu,char *title,unsigned int id) {
 }
 namespace view7 {
 extern "C++" int MiyazakiConsole_FxPlayerMenu(int msg, void *, int arg, int, unsigned int sub) {
-    arg += consoleData_4C8[g_miyazakiFxBank*2];
+    arg += fxBankIdRanges[g_miyazakiFxBank].first;
     switch (msg) {
     case 0:
         switch (sub) {
