@@ -716,7 +716,7 @@ difference in the object file; main.dol is the same).
 Left as they are, with the reason:
 
 - Floats and whole numbers stored in `void *` tables (most of the hits in
-  autodata/rodata_80383CF8.c): a word is a word on both machines.
+  autodata/rodata_80383CF8.c, now src/game/KartParamSets.c): a word is a word on both machines.
 - `main_rodata_80328C94` (scene table, third word 0x10000 / 0x1000000),
   `RaceScene_GetPerspFovyForCup_data_8040B7AC` (0x01000000 in 7-word rows),
   `lbl_8041FF60` / `lbl_804203B4` (0xB0000): no C reader of those words, so the

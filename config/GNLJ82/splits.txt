@@ -2971,7 +2971,7 @@ game/voice/RaceVoice.c:
 	.bss        start:0x80678D90 end:0x80679280
 	.sdata2     start:0x806D97E8 end:0x806D9848
 
-game/autodata/rodata_80383CF8.c:
+game/KartParamSets.c:
 	.rodata     start:0x80383CF8 end:0x803993A0
 
 game/clLiveTest.cpp:
