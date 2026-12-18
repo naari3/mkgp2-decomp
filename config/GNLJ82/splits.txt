@@ -1000,7 +1000,7 @@ game/texPalette.cpp:
 	.sdata2     start:0x806D33A0 end:0x806D33A8
 
 game/autodata/sdata2_806D33A8.c:
-	.sdata2     start:0x806D33A8 end:0x806D4748
+	.sdata2     start:0x806D33A8 end:0x806D34B0
 
 game/OSAlloc_Game.c:
 	extab       start:0x800092E8 end:0x800092F0
@@ -1075,6 +1075,10 @@ game/ItemEffectBus.c:
 	extabindex  start:0x80021ECC end:0x80021F68
 	.text       start:0x8009107C end:0x80091FD4
 	.data       start:0x803FF4E0 end:0x803FFDF0
+	.sdata2     start:0x806D34B0 end:0x806D3578
+
+game/autodata/sdata2_806D3578.c:
+	.sdata2     start:0x806D3578 end:0x806D4748
 
 game/Sci2Card_PollAndAdvanceState.c:
 	extab       start:0x80009428 end:0x80009430
