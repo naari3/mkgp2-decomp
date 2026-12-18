@@ -5286,9 +5286,6 @@ dolphin/dvd/fstload.c:
 	.sdata      start:0x806D0C48 end:0x806D0C58
 	.sbss       start:0x806D1ED0 end:0x806D1EE0
 
-game/autodata/sdata_806D0C58.c:
-	.sdata      start:0x806D0C58 end:0x806D0C60
-
 thp/THPDec.c:
 	.text       start:0x80298988 end:0x8029C33C
 	.rodata     start:0x803F28B0 end:0x803F2940
@@ -5393,12 +5390,11 @@ musyx/runtime/snd_midictrl.c:
 	.bss        start:0x806C37F8 end:0x806CA5F8
 	.sbss       start:0x806D2050 end:0x806D2058
 
-game/autodata/rodata_803F2A88.c:
-	.rodata     start:0x803F2A88 end:0x803F2AB8
-
 musyx/runtime/snd_service.c:
 	.text       start:0x802B93A8 end:0x802B967C
+	.rodata     start:0x803F2A88 end:0x803F2AB8
 	.data       start:0x804F8950 end:0x804F9150
+	.sdata      start:0x806D0C58 end:0x806D0C60
 
 musyx/runtime/hardware.c:
 	.text       start:0x802B967C end:0x802BA730
