@@ -3060,3 +3060,15 @@ Worth a look for the natural form: the block is guarded by
 g_courseRanksInitialized exactly like a function-static object's
 constructor (ten entries {0, 0|1, 0.0f, 1000.0f}, one more, a count of 4),
 followed by ResetCourseRanks.
+
+## Mangled names for vtables, RTTI and template destructors (2026-12-18)
+
+symbols.txt takes mangled names with `<`, `,` and `@` as they are, so a
+symbol whose mangled name is known needs no entry in
+`tools/extab_user_renames.json`: rename it in symbols.txt and delete the
+entry. `python3 -I tools/name_mangled_symbols.py <unit.ext>` does this for the
+`__vt__` / `__RTTI__` entries of a unit that map one-to-one; a destructor
+only referenced from C++ goes the same way by hand. Names that C sources
+spell (`ItemEffectBus_Dtor`, `TerrainStepper_Dtor`) keep a readable name and
+their entry. Weak RTTI copies (`__RTTI__11clJobRunner` in every user) cannot
+be named this way: one mangled name, many symbols.
