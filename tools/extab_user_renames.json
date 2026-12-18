@@ -6262,7 +6262,20 @@
   "src/game/mapeffect/MapEffectFA.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@1": "lbl_8036DF80",
+    "@2": "lbl_8036DF9C",
+    "@3": "lbl_8036DFB8",
+    "@4": "lbl_8036DFD0",
+    "@5": "lbl_8036DFE8",
+    "@271": "@etb_80010668",
+    "@272": "@eti_8002636C",
+    "@360": "@etb_80010670",
+    "@361": "@eti_80026378",
+    "@374": "@etb_80010678",
+    "@375": "@eti_80026384",
+    "@396": "@etb_80010680",
+    "@397": "@eti_80026390"
   },
   "src/game/NamCamFlow.cpp": {
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
