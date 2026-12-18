@@ -4524,9 +4524,6 @@ game/SpeedHud.cpp:
 	.sdata      start:0x806D0A10 end:0x806D0A20
 	.sdata2     start:0x806DC118 end:0x806DC140
 
-game/autodata/sdata2_806DC140.c:
-	.sdata2     start:0x806DC140 end:0x806DC260
-
 game/autodata/data_804EF1F0.c:
 	.data       start:0x804EF1F0 end:0x804F2020
 
@@ -4537,6 +4534,10 @@ game/TitleNameHudUpdate.cpp:
 	.rodata     start:0x803F1170 end:0x803F11A0
 	.data       start:0x804F2020 end:0x804F2060
 	.sdata      start:0x806D0A20 end:0x806D0A30
+	.sdata2     start:0x806DC140 end:0x806DC178
+
+game/autodata/sdata2_806DC178.c:
+	.sdata2     start:0x806DC178 end:0x806DC260
 
 game/HudManager.cpp:
 	extab       start:0x8001F078 end:0x8001F184

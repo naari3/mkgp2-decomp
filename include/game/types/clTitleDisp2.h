@@ -23,14 +23,6 @@ inline TextManager::~TextManager() {}
 struct RankLog;
 
 extern "C" {
-extern const Vec2 lbl_806DC140;
-extern const float lbl_806DC148[2];
-extern const float lbl_806DC150[2];
-extern const float lbl_806DC158;
-extern const float lbl_806DC15C;
-extern const float lbl_806DC160;
-extern const float lbl_806DC164;
-extern const float lbl_806DC168;
 extern const GlyphInfo g_titleNameGlyphs[];
 extern PlayerData g_playerData;
 extern RankLog *g_rankLog;
