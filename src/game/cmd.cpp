@@ -11,6 +11,10 @@ extern "C" {
  * drops the unreferenced copies. */
 #include "game/InputCmd.h"
 
+/* The jump input every new command reader starts with (set from the
+ * operator menu). */
+static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
+
 extern int WrapInRange(int value, int low, int high);
 extern void DebugPrintf(const char *format, ...);
 int InputCmd_DetectGesturePattern(InputCmdView *self);
@@ -191,7 +195,7 @@ InputCmdLifetime::~InputCmdLifetime()
 InputCmdLifetime::InputCmdLifetime(int count)
 {
     mode = 0;
-    config = g_inputJumpMode[0];
+    config = s_jumpMode;
     capacity = count;
     samples = new InputCmdSampleView[capacity];
     readIndex = 0;
@@ -214,12 +218,12 @@ unsigned char InputCmd_GetDetectedFlag(InputCmdView *self)
 
 int InputCmd_GetGlobalConfig(void)
 {
-    return g_inputJumpMode[0];
+    return s_jumpMode;
 }
 
 void InputCmd_SetGlobalConfig(int jumpMode)
 {
-    g_inputJumpMode[0] = jumpMode;
+    s_jumpMode = jumpMode;
 }
 
 /* Preserve the unmangled external constructor bridge used by array lifetime. */

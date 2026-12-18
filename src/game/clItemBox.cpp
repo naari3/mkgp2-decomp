@@ -1,7 +1,4 @@
 #include "game/types/clItemBox.h"
-/* --- owned .rodata 0x802EDF20..0x802EDFD8 (tools/own_data.py) --- */
-#include "game/types/size_t.h"
-extern "C" const char clItemBox_Ctor_GroundSnap_rodata_802EDF20[184] = { 99, 108, 73, 116, 101, 109, 66, 111, 120, 58, 58, 115, 101, 116, 117, 112, 58, 58, 99, 108, 71, 114, 111, 117, 110, 100, 67, 111, 108, 108, 58, 58, 99, 104, 107, 80, 111, 105, 110, 116, 32, 110, 111, 32, 103, 114, 111, 117, 110, 100, 32, 115, 101, 97, 114, 99, 104, 10, 0, 0, 105, 116, 101, 109, 95, 98, 111, 120, 46, 100, 97, 116, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 111, 120, 95, 104, 97, 104, 101, 110, 95, 110, 117, 108, 108, 49, 95, 106, 111, 105, 110, 116, 0, 0, 105, 116, 101, 109, 95, 98, 111, 120, 95, 98, 95, 98, 111, 120, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 111, 120, 95, 97, 95, 98, 111, 120, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 111, 120, 95, 105, 116, 101, 109, 95, 98, 111, 120, 95, 110, 117, 108, 108, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0 };
 /*
  * clItemBox: item box objects, the manager's assets and the debris burst with
  * its responder, 0x8005D954..0x8005F5CC (GC/2.6). The .data at 0x803F9C60 holds the
@@ -15,6 +12,7 @@ extern "C" const char clItemBox_Ctor_GroundSnap_rodata_802EDF20[184] = { 99, 108
  * The PMF temporaries are created at parse time, which puts the GroundSnap
  * constant (0x803F9C60) before the XYZ one (0x803F9C6C), as in the target.
  */
+#include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *);
 
@@ -42,8 +40,6 @@ extern void *g_itemBoxJointB;
 extern void *g_itemBoxJointA;
 extern Normal3D *g_itemBoxDebrisModel;
 extern void *g_itemBoxDebrisJoint;
-extern char lbl_802EDEF8[];
-extern char lbl_802EDF14[];
 
 void GXChannel_Bind(GXChannel *channel);
 void GXChannel_Unbind(GXChannel *channel);
@@ -73,7 +69,7 @@ static inline void clItemBoxManager_UnbindInline(void)
         GXChannel_Unbind(g_itemBoxDebrisChannel);
         break;
     default:
-        DebugPrintf(lbl_802EDF14);
+        DebugPrintf("error id\n");
         break;
     }
     g_itemBoxBoundChannel = -1;
@@ -81,19 +77,17 @@ static inline void clItemBoxManager_UnbindInline(void)
 
 void clItemBoxManager_LoadAssets(void)
 {
-    char *strings = lbl_802EDEF8;
-
     if (g_itemBoxModel == 0) {
-        g_itemBoxModel = new Normal3D(strings + 0x64, 1);
-        JObj_Hide(g_itemBoxModel, ResolveJointByName(g_itemBoxModel, strings + 0x74), 0x10);
-        g_itemBoxJointB = ResolveJointByName(g_itemBoxModel, strings + 0x90);
-        g_itemBoxJointA = ResolveJointByName(g_itemBoxModel, strings + 0xA8);
+        g_itemBoxModel = new Normal3D((char *)"item_box.dat", 1);
+        JObj_Hide(g_itemBoxModel, ResolveJointByName(g_itemBoxModel, "item_box_hahen_null1_joint"), 0x10);
+        g_itemBoxJointB = ResolveJointByName(g_itemBoxModel, "item_box_b_box_joint");
+        g_itemBoxJointA = ResolveJointByName(g_itemBoxModel, "item_box_a_box_joint");
         HSD_JObjSetFlags(g_itemBoxJointA, 0x400);
     }
     if (g_itemBoxDebrisModel == 0) {
-        g_itemBoxDebrisModel = new Normal3D(strings + 0x64, 0);
-        JObj_Hide(g_itemBoxDebrisModel, ResolveJointByName(g_itemBoxDebrisModel, strings + 0xC0), 0x10);
-        g_itemBoxDebrisJoint = ResolveJointByName(g_itemBoxDebrisModel, strings + 0x74);
+        g_itemBoxDebrisModel = new Normal3D((char *)"item_box.dat", 0);
+        JObj_Hide(g_itemBoxDebrisModel, ResolveJointByName(g_itemBoxDebrisModel, "item_box_item_box_null_joint"), 0x10);
+        g_itemBoxDebrisJoint = ResolveJointByName(g_itemBoxDebrisModel, "item_box_hahen_null1_joint");
     }
     g_itemBoxChannelB = new GXChannel((HSD_JObj *)g_itemBoxJointB, (HSD_DObj *)HSD_JObjGetDObj(g_itemBoxJointB), 1, 0);
     g_itemBoxChannelA = new GXChannel((HSD_JObj *)g_itemBoxJointA, (HSD_DObj *)HSD_JObjGetDObj(g_itemBoxJointA), 1, 0);
@@ -120,7 +114,7 @@ void clItemBoxManager_TeardownAssets(void)
 void clItemBoxManager_Bind(int index)
 {
     if (g_itemBoxBoundChannel != -1) {
-        DebugPrintf(lbl_802EDEF8);
+        DebugPrintf("before bind is no unbind\n");
         clItemBoxManager_UnbindInline();
     }
     switch (index) {
@@ -134,7 +128,7 @@ void clItemBoxManager_Bind(int index)
         GXChannel_Bind(g_itemBoxDebrisChannel);
         break;
     default:
-        DebugPrintf(lbl_802EDF14);
+        DebugPrintf("error id\n");
         break;
     }
     g_itemBoxBoundChannel = index;
@@ -154,7 +148,7 @@ clItemBox::clItemBox(float x, float z)
 {
     state = 0;
     if (!Terrain_GetGroundHeight(&position, &position.y, 0, 0)) {
-        DebugPrintf(clItemBox_Ctor_GroundSnap_rodata_802EDF20);
+        DebugPrintf("clItemBox::setup::clGroundColl::chkPoint no ground search\n");
     }
     baseHeight = position.y;
     if (!debris) {
@@ -526,7 +520,7 @@ extern "C" int clItemBoxResponder_DrawDebris(DebrisBurst *self)
 extern "C" void clItemBoxResponder_Rebind(DebrisResponder *self)
 {
     if (g_itemBoxBoundChannel != -1) {
-        DebugPrintf(lbl_802EDEF8);
+        DebugPrintf("before bind is no unbind\n");
         clItemBoxManager_UnbindInline();
     }
     GXChannel_Bind(g_itemBoxDebrisChannel);

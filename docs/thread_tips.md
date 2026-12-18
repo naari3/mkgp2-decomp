@@ -2320,3 +2320,18 @@ it was only there because the unit's first string had been cut off, and it
 must go when the string comes back. Removing a declaration shifts every
 `@N`; stale non-extab `@N` keys (jump tables, RTTI strings) then rename the
 wrong objects, so delete them (they are cosmetic) before `extab_renumber`.
+
+### More autodata blocks handed back (12-18)
+
+clItemBox.cpp: its eight strings are plain literals (`-rostr`); the
+`strings + 0x64` base arithmetic was only the compiler's pooled addressing
+written out by hand. PathCursor.c: the 16-byte zero block is the local
+`Vec3 pos = { 0.0f, 0.0f, 0.0f }` initializer. cmd.cpp: `g_inputJumpMode[2]`
+was one `static int s_jumpMode` plus padding.
+
+Not done, clDrawManager.cpp (`sdata2_806D2F20.c`: 1000, 0, 10, 1, 1e6):
+with literals the pool comes out 0, 1000, ... because the DrawNode and
+DrawBucket constructors (0 first) are generated before the clDrawManager
+constructor (1000 first). The target order means the manager's constructor
+was generated first, so the order of the definitions at the file's end is
+not the original one yet.
