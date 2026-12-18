@@ -9,7 +9,7 @@ extern "C" {
 extern TDrawSlot g_transparentDrawSlots[32];
 extern unsigned char g_transparentDrawActive;
 extern int g_sceneDrawListNextId, g_transparentDrawHead;
-extern unsigned int DMAChannelManager_Init_data_806CEF20;
+unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
 extern char lbl_8030E588[];
 void* Archive_GetCurrent(void*);
 DrawArchive* HSD_ArchiveGetPublicAddress(void*, const char*);

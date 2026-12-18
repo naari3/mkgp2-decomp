@@ -203,7 +203,7 @@ extern unsigned int g_gameMode;
 extern unsigned int g_longRoundFlag;
 extern unsigned int g_reverseRoundFlag;
 extern unsigned int g_roundIndex;
-extern unsigned int PlayCamera_Init_data_806CEEF0;
+unsigned int PlayCamera_Init_data_806CEEF0 = 0x42;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */

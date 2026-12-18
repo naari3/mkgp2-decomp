@@ -10,8 +10,8 @@ typedef struct PathPoint {
     float z;
 } PathPoint;
 
-extern int g_soundDirLookahead;       /* .sdata 0x806CEEF8 */
-extern int g_soundDirLastSegment;     /* .sdata 0x806CEEFC */
+int g_soundDirLookahead = 6;
+int g_soundDirLastSegment = -1;
 extern int CourseBgm_Load_bss_806D10E0;  /* .sbss: leading empty entries */
 extern PathPoint *g_soundDirPoint;    /* .sbss 0x806D10E4 */
 extern int *g_courseBgm;              /* .sbss 0x806D10E8 */

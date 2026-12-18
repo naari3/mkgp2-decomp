@@ -31,7 +31,7 @@ extern "C" clItemBoxStep g_itemBoxStepTable[4];
 #include "game/types/Normal3D.h"
 
 extern "C" {
-extern int g_itemBoxBoundChannel;
+int g_itemBoxBoundChannel = -1; /* which of the three channels is bound, -1: none */
 extern GXChannel *g_itemBoxChannelB;
 extern GXChannel *g_itemBoxChannelA;
 extern GXChannel *g_itemBoxDebrisChannel;
