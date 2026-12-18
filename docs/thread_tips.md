@@ -3172,3 +3172,27 @@ r27/r28 (2 lines). All 24 declaration orders of slot/base/candidate/i, with
 `candidate = -1` at the declaration or after the check, leave at least
 those 2 lines; so do `base` initialised at its declaration, `slot` declared
 in the loop, an explicit walking `slot` and no `base` at all (133 lines).
+
+## PCBComm_Process phase-table clear, retried (2026-12-18)
+
+Target order in the unrolled header copy: `lwz word0; li r8,0; lbz byte0;
+la r29,phases`. Every plain loop (`phases = g_pcbSyncPhasePerPcb; for (i = 0;
+i < 4; ++i) { CopySyncHeader(sync, slots, i); phases[i] = 0; }`) gives
+`lwz; la; lbz; li`, 4 lines off, wherever `phases` is assigned (before
+`slots`, in the for init, through a reference parameter), with the clear in
+an inline function, a zero held in a local, `do`/`while` loops, or the store
+written `*(phases + i)`. Assigning `phases` after the loop (stores through
+the global) costs 90 lines of register renumbering, a walked pointer 113.
+Only the first store through the assignment itself (`*(phases = g) = 0`,
+the marked form) creates the zero before the address.
+
+## A unit can own .sbss that splits.txt leaves unsplit (2026-12-18)
+
+19 `.sbss` ranges (and 18 `.bss`) are still linked from dtk's `auto_*`
+objects; `grep '"name": "auto_' build/GNLJ82/config.json` lists them. They
+do not show up as src/autodata files. PCBCheck.c took 0x806D1188..0x806D11D0:
+definitions at the top of the file in address order gave the target layout
+at once (`nm -n -S` on the object), then a `.sbss` line in splits.txt and a
+clean build. Doing this first also removed the reason for most of the
+unit's `_pN` suffixes: with one definition, each part's private `extern`
+with its own type has to go.

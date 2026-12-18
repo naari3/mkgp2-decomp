@@ -706,6 +706,7 @@ game/PCBCheck.c:
 	.rodata     start:0x80311E38 end:0x803123A0
 	.bss        start:0x805A5EC0 end:0x805AC290
 	.sdata      start:0x806CEFC8 end:0x806CEFD0
+	.sbss       start:0x806D1188 end:0x806D11D0
 	.sdata2     start:0x806D3148 end:0x806D31A8
 
 game/PcbConn.c:
