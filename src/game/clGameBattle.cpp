@@ -1347,3 +1347,21 @@ int clGameBattle::Update()
 #undef self
 #undef VfxSlotMgr_Update
 
+/* The unit's small zero data, 0x806D12E8..0x806D1320, in address order. */
+extern "C" {
+unsigned char g_vsFirstFrameDone;
+int g_vsKartSlot;
+unsigned char g_vsRandSeed[4];
+PathManager *g_vsPathManager;
+HSD_LObj *g_vsShadowLight;
+int g_vsSyncPhase;
+int g_vsFramesSinceFinish;
+int VSMode_Init_bss_806D1304;
+int VSMode_Init_bss_806D1308;
+unsigned char BtMode_Init_bss_806D130C;
+int VSMode_FrameUpdate_bss_806D1310;
+int g_vsSeedDelay;
+unsigned char g_vsReadySent;
+unsigned char VSMode_FrameUpdate_bss_806D1319;
+unsigned char g_vsIdleAutoSteer[4];
+}
