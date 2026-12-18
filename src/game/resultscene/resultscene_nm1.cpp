@@ -2,6 +2,16 @@
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/resultscene_shared.h"
 #include "src/game/resultscene/resultscene_gettitle_rodata.inc"
+/* .sdata: the popup texts by language (Japanese first), the null pointer
+ * ResultBuf fills its vector with, and the sprite groups of the three
+ * title-result animations. */
+PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
+#pragma explicit_zero_data on
+void *g_resultBufFill = 0;
+#pragma explicit_zero_data reset
+int g_titleResultGroup0Id[1] = { 155 };
+int g_titleResultGroup1Id[1] = { 153 };
+int g_titleResultGroup2Id[1] = { 200 };
 
 /* The two buffer destructors are inlined into the detail destructor although
  * nothing declares them inline; the rest of the file is not auto-inlined. */

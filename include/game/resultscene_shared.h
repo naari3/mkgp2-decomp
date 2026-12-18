@@ -140,7 +140,7 @@ extern void SpriteHandle_DrawSingleLayer(int i);
 
 extern "C" {
 extern void PtrVector_ConstructFill(void *, int, void *);
-extern char resultscene_nm1_data_806CF910[4];
+extern void *g_resultBufFill;
 }
 
 struct ResultBuf {
@@ -149,7 +149,7 @@ struct ResultBuf {
     void **data;
     ResultBuf(int count) {
         a = 0; b = 0; data = 0;
-        PtrVector_ConstructFill(this, count, resultscene_nm1_data_806CF910);
+        PtrVector_ConstructFill(this, count, &g_resultBufFill);
     }
     ~ResultBuf() { if (data) delete data; }
 };
@@ -315,7 +315,7 @@ typedef struct {
     const char *textD;
 } PopupInfo;
 
-extern PopupInfo *resultscene_nm1_data_806CF908[2];
+extern PopupInfo *g_popupInfoByLang[2];
 extern const PopupAnim g_titlePopupAnims[];
 extern int isJapanese(void);
 extern void **PtrVec_At(void *v, int i);
@@ -324,7 +324,7 @@ extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
 extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 
 static inline PopupInfo *PopupInfo_Get(int k) {
-    return &resultscene_nm1_data_806CF908[isJapanese()][k];
+    return &g_popupInfoByLang[isJapanese()][k];
 }
 
 void ChoicePanel_TickHide(ChoicePanel *o) ;
@@ -526,11 +526,11 @@ extern void PreloadResource(int id);
 extern const float lbl_806D8828, lbl_806D8858, lbl_806D885C;
 extern const float lbl_806D8860, lbl_806D8864, lbl_806D8868, lbl_806D886C, lbl_806D8870;
 extern const float lbl_806D8874, lbl_806D8878;
-extern const char g_titleResultGroup0Id[4], g_titleResultGroup1Id[4], g_titleResultGroup2Id[4];
+extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
 extern int g_characterId;
 extern const char *get_title_name(void *, int, unsigned char, int, int);
 extern const char *get_title_name_global(void *);
-extern void SpriteGroup_CreateOrInit(void **, const char *, int, float, float);
+extern void SpriteGroup_CreateOrInit(void **, const int *, int, float, float);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
