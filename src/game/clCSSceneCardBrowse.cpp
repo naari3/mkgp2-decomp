@@ -61,8 +61,8 @@ void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, f
 void Draw2D_SpriteAlpha(int layer, float x, float y, float a, int id, int f);
 int isJapanese(void);
 void Draw2D_TextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float a, const void *s, ...);
-extern int Item_GetDescriptorField0(int, int);
-extern int Item_GetDescriptorField8(int);
+extern int Item_GetIconSprite(int, int);
+extern int Item_GetTier(int);
 extern int Item_GetOverlayIcon(int);
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
@@ -227,7 +227,7 @@ void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 clMnPedalSprTask *clMnPedalSprTask_Create(int,int,int);
 void InitRumbleController(int); void SetRumbleOutput(int,int); void SetRumbleMode(int,int,int);
-void PreloadResource(int); int Item_GetDescriptorField0(int,int); int Item_GetOverlayIcon(int);
+void PreloadResource(int); int Item_GetIconSprite(int,int); int Item_GetOverlayIcon(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int ClSound_GetBgmVolume();
 void clStream_setVolume(int,int);
@@ -273,11 +273,11 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     PreloadResource(0x63f); PreloadResource(0x640); PreloadResource(0x642);
     for(i=0;i<5;++i) { PreloadResource(i+0x676); PreloadResource(i+0x671); }
     PreloadResource(0x67f); PreloadResource(0x7cf);
-    PreloadResource(Item_GetDescriptorField0(0,0)); PreloadResource(0x7c5);
+    PreloadResource(Item_GetIconSprite(0,0)); PreloadResource(0x7c5);
     for(i=0;i<60;++i) {
         itemId = PlayerData_GetUnlockedItemIdByIndex_U8(i);
         extra = Item_GetOverlayIcon(itemId);
-        PreloadResource(Item_GetDescriptorField0(itemId,0));
+        PreloadResource(Item_GetIconSprite(itemId,0));
         if (extra >= 0) PreloadResource(extra+0x4f3);
     }
     PreloadResource(0x641); PreloadResource(0x665); PreloadResource(0x666);
@@ -471,22 +471,22 @@ extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, fl
             if (i == page) {
                 if (self->selItem != idx) {
                     if (self->player->unlockFlags[idx]) {
-                        Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(id, 0), 0);
+                        Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetIconSprite(id, 0), 0);
                         if (special) {
                             Draw2D_SpriteScaledAlpha(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, alpha, 0x7c5, 0);
                         }
                     } else {
-                        Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetDescriptorField0(0, 0), 0);
+                        Draw2D_SpriteScaledAlpha(layer, cx, cy, 0.75f, 0.75f, alpha, Item_GetIconSprite(0, 0), 0);
                     }
                 }
             } else {
                 if (self->player->unlockFlags[idx]) {
-                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, Item_GetDescriptorField0(id, 0), 0);
+                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, Item_GetIconSprite(id, 0), 0);
                     if (special) {
                         Draw2D_SpriteScaledRGBA(layer, 15.0f + cx, cy - 10.5f, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, 0x7c5, 0);
                     }
                 } else {
-                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, Item_GetDescriptorField0(0, 0), 0);
+                    Draw2D_SpriteScaledRGBA(layer, cx, cy, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha, Item_GetIconSprite(0, 0), 0);
                 }
             }
         }
@@ -524,7 +524,7 @@ extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, fl
         selX = 46.0f * (self->selItem % 12) + 65.0f;
         selY = 34.0f * (self->selItem / 12) + 155.0f;
         int nameId = Item_GetOverlayIcon(id);
-        int kind = Item_GetDescriptorField8(id);
+        int kind = Item_GetTier(id);
         int spr = Item_NameSprite(nameId);
         ItemColor *col = ItemClass_GetColor(kind);
         self->extraItem->SetLayer(layer);
@@ -564,7 +564,7 @@ extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, fl
         cy2 = y + selY;
         Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7cf, 0);
         if (self->player->unlockFlags[self->selItem]) {
-            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(id, 0), 0);
+            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(id, 0), 0);
             if (special) {
                 Draw2D_SpriteScaledAlpha(layer, 20.0f * sx + cx2, cy2 - 14.0f * sy, sx, sy, alpha, 0x7c5, 0);
             }
@@ -572,7 +572,7 @@ extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, fl
                 Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, 0x7d3, 0);
             }
             Draw2D_SpriteAlpha(layer, px - 104.0f, 1.0f + py, alpha, spr, 0);
-            Draw2D_SpriteAlpha(layer, px - 40.0f, 8.0f + py, alpha, Item_GetDescriptorField0(id, 0), 0);
+            Draw2D_SpriteAlpha(layer, px - 40.0f, 8.0f + py, alpha, Item_GetIconSprite(id, 0), 0);
             if (special) {
                 Draw2D_SpriteAlpha(layer, px - 20.0f, py - 6.0f, alpha, 0x7c5, 0);
             }
@@ -585,7 +585,7 @@ extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, fl
             Draw2D_TextF0Alpha(layer, tx, py - 3.0f, alpha, Item_GetLocalizedVariantText(id, 1));
             Draw2D_TextF0Alpha(layer, tx, 19.0f + py, alpha, Item_GetLocalizedVariantText(id, 2));
         } else {
-            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(0, 0), 0);
+            Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetIconSprite(0, 0), 0);
         }
     }
 }

@@ -149,7 +149,7 @@ const char *Item_GetLocalizedName(int id) {
  * Item descriptor field accessors (paired).
  *
  *   Item_GetOverlayIcon @ 0x8023DB24 (size 0x64)
- *   Item_GetDescriptorField8 @ 0x8023DB88 (size 0x64)
+ *   Item_GetTier @ 0x8023DB88 (size 0x64)
  *
  * Both clamp itemDestId to [0..0x146], else fall back to sentinel index
  * 0x146.  In-range ids are routed through ItemAlias_DestToSource (with an
@@ -158,7 +158,7 @@ const char *Item_GetLocalizedName(int id) {
  * ItemDescriptor array at 0x803DC530 (stride 0x10).
  *
  * The two fns differ only by which struct field they fetch
- * (Item_GetOverlayIcon -> field_C, Item_GetDescriptorField8 ->
+ * (Item_GetOverlayIcon -> overlayIcon, Item_GetTier ->
  * tier).
  */
 
@@ -180,7 +180,7 @@ unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
     return g_itemDescriptors[descriptorIndex].overlayIcon;
 }
 
-unsigned int Item_GetDescriptorField8(unsigned int itemDestId) {
+unsigned int Item_GetTier(unsigned int itemDestId) {
     unsigned int descriptorIndex;
     int aliasedItemId;
     unsigned char aliasScratch[8];
@@ -215,16 +215,16 @@ unsigned int Item_GetResourceId(unsigned int itemDestId) {
 /*
  * Item descriptor field accessor (spriteId, field_0).
  *
- *   Item_GetDescriptorField0 @ 0x8023DC50 (size 0x9C)
+ *   Item_GetIconSprite @ 0x8023DC50 (size 0x9C)
  *
  * Clamps itemDestId to [0..0x146] (sentinel index 0x146 on out-of-range).
  * In-range ids are routed through ItemAlias_DestToSource (with a 16-byte
  * alias scratch buffer on the stack -- larger than the sibling
- * Item_GetOverlayIcon/Field8's 8-byte buf), then indexed into
+ * Item_GetOverlayIcon/Item_GetTier's 8-byte buf), then indexed into
  * g_itemIdToIndexTable to obtain a slot index into the global
  * ItemDescriptor array at 0x803DC530 (stride 0x10).
  *
- * Unlike the FieldC/Field8 pair this fn also takes an `outAliasByte`
+ * Unlike the OverlayIcon/Tier pair this fn also takes an `outAliasByte`
  * out-param: when non-NULL it is pre-cleared to 0, then (only if
  * itemDestId != 0) overwritten with aliasScratch[0] -- the per-alias
  * flag byte set by ItemAlias_DestToSource. The id==0 short-circuit
@@ -237,7 +237,7 @@ unsigned int Item_GetResourceId(unsigned int itemDestId) {
 
 
 
-unsigned int Item_GetDescriptorField0(unsigned int itemDestId, unsigned char *outAliasByte) {
+unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte) {
     unsigned int descriptorIndex;
     int aliasedItemId;
     unsigned char aliasScratch[16];

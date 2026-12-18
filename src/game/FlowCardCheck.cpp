@@ -129,7 +129,7 @@ static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f,
 #define kCharaFrames kCharaTabA
 
 static inline int CardRes(PlayerData *pd, int i) {
-    return Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[i / 12][i % 12]), 0);
+    return Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[i / 12][i % 12]), 0);
 }
 
 #include "game/SpriteAnimTraversal_private.h"
@@ -167,7 +167,7 @@ static inline void SetSpecialCharaCards(SpriteAnimHandle *group, int res) {
 static inline void ResolveCharaCardResource(int &res, PlayerData *pd, int id, int j) {
     res = 0x1422;
     int unlocked = ItemUnlock_Get(id, j + 1);
-    if (pd->unlockFlags[unlocked] == 1) res = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, unlocked), 0);
+    if (pd->unlockFlags[unlocked] == 1) res = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, unlocked), 0);
 }
 
 static inline void SetCharaGroupForPlayer(SpriteAnimHandle **groups, int slot, const int &which, int index, PlayerData *pd) {
@@ -429,7 +429,7 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
         for (int col = 0; col < 12; col++) {
             int i = row * 12 + col;
             int res = 0x1422;
-            if (pd->unlockFlags[kCards[row][col]] == 1) res = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[row][col]), 0);
+            if (pd->unlockFlags[kCards[row][col]] == 1) res = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[row][col]), 0);
             ResCtrl_Clear(&cards[i]);
             cards[i].resId = res;
             float y;
@@ -579,7 +579,7 @@ void clFlowCCItem::Select(int delta) {
             if (cursorRow > 4) cursorRow = 0;
         } while (pd->unlockFlags[kCards[cursorRow][cursorColumn]] != 1);
         int item = PlayerData_ResolveUnlockedIdByIndex(pd, kCards[cursorRow][cursorColumn]);
-        int res = (short)Item_GetDescriptorField0(item, 0);
+        int res = (short)Item_GetIconSprite(item, 0);
         SpriteAnimParamBlock_SetAnimParamCached(grp[4], resId, res);
         SpriteAnim_SetFlag(grp[4]->sprite, 1);
         PositionSelection();
@@ -707,11 +707,11 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
     }
     for (int i = 0; i < 6; i++) {
         if ((int)kCharaGroups[which][i] == -1) {
-            ReleaseResource((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(0, 0)), 0));
+            ReleaseResource((short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(0, 0)), 0));
         } else {
             for (int j = 0; j < 5; j++) {
                 int index = ItemUnlock_Get(kCharaGroups[which][i], j + 1);
-                ReleaseResource((short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(pd, index), 0));
+                ReleaseResource((short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, index), 0));
             }
         }
     }
@@ -803,7 +803,7 @@ void clFlowCCCharaItem::Select(int delta) {
         int item = !special
             ? PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(kCharaGroups[which][cursorGroup], cursorSlot + 1))
             : PlayerData_ResolveUnlockedIdByIndex(pd, 60);
-        short res = Item_GetDescriptorField0(item, 0);
+        short res = Item_GetIconSprite(item, 0);
         SpriteAnimParamBlock_SetAnimParamCached(grp[8], resId, res);
         SpriteAnimParamBlock_SetAnimParamCached(grp[1], resId, res);
         TexMgr_SetTexture(text[4], Item_GetLocalizedName(item));

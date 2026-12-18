@@ -195,7 +195,7 @@ extern "C" void CardBrowse_DrawVersusData(OptionMenu *self, int layer, float x, 
 ## c24_a13_20261109
 Source: Codex worker c24_a13_20261109 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
-CardBrowse_DrawItemData full natural draft, H2 best93.65444%, 2824B versus target2836B; frameE0 versusF0. NOT accepted source. Requires private WidgetBase fields int layer/reserved; float x/y/alpha (still20B), and OptionMenu pad68[4] replaced by int selectedAlias. Correct prototypes: int Item_GetDescriptorField0(int,int); int Item_GetDescriptorField8(int); int Item_GetOverlayIcon(int); int PlayerData_GetUnlockedItemIdByIndex_U8(int); float *ItemClass_GetColor(int); void Draw2D_TextF0RGBA(int,const char*,float,float,float,float,float,float,...); void Draw2D_SpriteScaledRGBA(int,int,int,float,float,float,float,float,float,float,float); const char *Item_GetLocalizedVariantText(int,int); const char *Item_GetLocalizedName(int). Existing canonical CourseTables lookup confirms16-byte RGBA entry. H2 literal/postprocess collisions must be diagnosed before treating remaining instruction differences as allocator-only. H1 without literal changes was90.12271%/2880B; H3 styled DrawItemIcon/DrawTintedItemIcon helpers92.963326%/2824B. No source retained in TU.
+CardBrowse_DrawItemData full natural draft, H2 best93.65444%, 2824B versus target2836B; frameE0 versusF0. NOT accepted source. Requires private WidgetBase fields int layer/reserved; float x/y/alpha (still20B), and OptionMenu pad68[4] replaced by int selectedAlias. Correct prototypes: int Item_GetIconSprite(int,int); int Item_GetTier(int); int Item_GetOverlayIcon(int); int PlayerData_GetUnlockedItemIdByIndex_U8(int); float *ItemClass_GetColor(int); void Draw2D_TextF0RGBA(int,const char*,float,float,float,float,float,float,...); void Draw2D_SpriteScaledRGBA(int,int,int,float,float,float,float,float,float,float,float); const char *Item_GetLocalizedVariantText(int,int); const char *Item_GetLocalizedName(int). Existing canonical CourseTables lookup confirms16-byte RGBA entry. H2 literal/postprocess collisions must be diagnosed before treating remaining instruction differences as allocator-only. H1 without literal changes was90.12271%/2880B; H3 styled DrawItemIcon/DrawTintedItemIcon helpers92.963326%/2824B. No source retained in TU.
 
 ```cpp
 extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, float y, float alpha)
@@ -227,18 +227,18 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
             if (row == selectedRow) {
                 if (self->value != index) {
                     if (self->target->unlocked[index]) {
-                        Draw2D_SpriteScaledAlpha(layer, Item_GetDescriptorField0(item, 0), 0, px, py, 0.75f, 0.75f, alpha);
+                        Draw2D_SpriteScaledAlpha(layer, Item_GetIconSprite(item, 0), 0, px, py, 0.75f, 0.75f, alpha);
                         if (special) Draw2D_SpriteScaledAlpha(layer, 0x7c5, 0, lbl_806D83B8 + px, py - lbl_806D84F8, 0.75f, 0.75f, alpha);
                     } else {
-                        Draw2D_SpriteScaledAlpha(layer, Item_GetDescriptorField0(0, 0), 0, px, py, 0.75f, 0.75f, alpha);
+                        Draw2D_SpriteScaledAlpha(layer, Item_GetIconSprite(0, 0), 0, px, py, 0.75f, 0.75f, alpha);
                     }
                 }
             } else {
                 if (self->target->unlocked[index]) {
-                    Draw2D_SpriteScaledRGBA(layer, Item_GetDescriptorField0(item, 0), 0, px, py, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                    Draw2D_SpriteScaledRGBA(layer, Item_GetIconSprite(item, 0), 0, px, py, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                     if (special) Draw2D_SpriteScaledRGBA(layer, 0x7c5, 0, lbl_806D83B8 + px, py - lbl_806D84F8, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                 } else {
-                    Draw2D_SpriteScaledRGBA(layer, Item_GetDescriptorField0(0, 0), 0, px, py, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
+                    Draw2D_SpriteScaledRGBA(layer, Item_GetIconSprite(0, 0), 0, px, py, 0.75f, 0.75f, 0.5f, 0.5f, 0.5f, alpha);
                 }
             }
         }
@@ -266,7 +266,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         px = lbl_806D84F0 * (self->value % 12) + lbl_806D84EC;
         py = lbl_806D84E8 * (self->value / 12) + lbl_806D84E4;
         int descriptor = Item_GetOverlayIcon(item);
-        int color = Item_GetDescriptorField8(item);
+        int color = Item_GetTier(item);
         int title = -1;
         if (descriptor >= 0) title = descriptor + 0x4f3;
         float *rgba = ItemClass_GetColor(color);
@@ -308,11 +308,11 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
         py = y + py;
         Draw2D_SpriteScaledAlpha(layer, 0x7cf, 0, px, py, sx, sy, alpha);
         if (self->target->unlocked[self->value]) {
-            Draw2D_SpriteScaledAlpha(layer, Item_GetDescriptorField0(item, 0), 0, px, py, sx, sy, alpha);
+            Draw2D_SpriteScaledAlpha(layer, Item_GetIconSprite(item, 0), 0, px, py, sx, sy, alpha);
             if (special) Draw2D_SpriteScaledAlpha(layer, 0x7c5, 0, lbl_806D855C * sx + px, py - lbl_806D8408 * sy, sx, sy, alpha);
             if (self->selectedAlias == item) Draw2D_SpriteScaledAlpha(layer, 0x7d3, 0, px, py, sx, sy, alpha);
             Draw2D_SpriteAlpha(layer, title, 0, detailX - lbl_806D8560, lbl_806D83B0 + detailY, alpha);
-            Draw2D_SpriteAlpha(layer, Item_GetDescriptorField0(item, 0), 0, detailX - lbl_806D8564, lbl_806D8434 + detailY, alpha);
+            Draw2D_SpriteAlpha(layer, Item_GetIconSprite(item, 0), 0, detailX - lbl_806D8564, lbl_806D8434 + detailY, alpha);
             if (special) Draw2D_SpriteAlpha(layer, 0x7c5, 0, detailX - lbl_806D855C, detailY - lbl_806D8430, alpha);
             if (rgba) {
                 Draw2D_TextF0RGBA(layer, Item_GetLocalizedName(item), detailX - lbl_806D8568, detailY - lbl_806D856C, rgba[0], rgba[1], rgba[2], rgba[3] * alpha);
@@ -324,7 +324,7 @@ extern "C" void CardBrowse_DrawItemData(OptionMenu *self, int layer, float x, fl
             Draw2D_TextF0Alpha(layer, Item_GetLocalizedVariantText(item, 1), textX, detailY - lbl_806D8550, alpha);
             Draw2D_TextF0Alpha(layer, Item_GetLocalizedVariantText(item, 2), textX, lbl_806D8570 + detailY, alpha);
         } else {
-            Draw2D_SpriteScaledAlpha(layer, Item_GetDescriptorField0(0, 0), 0, px, py, sx, sy, alpha);
+            Draw2D_SpriteScaledAlpha(layer, Item_GetIconSprite(0, 0), 0, px, py, sx, sy, alpha);
         }
     }
 }

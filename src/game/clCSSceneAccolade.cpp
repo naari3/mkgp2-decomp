@@ -79,8 +79,8 @@ unsigned char clStream_IsPlaying(int slot);
 unsigned char ClSound_IsActive(int id);
 void ClSound_FadeOut(int id, int a);
 int ClSound_GetBgmVolume(void);
-int Item_GetDescriptorField0(int item, int a);
-int Item_GetDescriptorField8(int item);
+int Item_GetIconSprite(int item, int a);
+int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
 const char *Chara_GetName(int id, int lang);
 void Draw2D_TextF1RGBA(void *obj, float x, float y, float r, float g, float b, float a, const char *s, ...);
@@ -842,7 +842,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
 void clCSSceneAccolade::DrawItem(float alpha) {
     clCSSceneAccolade *self = this;
     int item = self->item;
-    int a = Item_GetDescriptorField8(item);
+    int a = Item_GetTier(item);
     int b = Item_GetOverlayIcon(item);
     int idA;
     int idB;
@@ -860,7 +860,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, 0x14EA, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idA, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idB, 0);
-    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetDescriptorField0(item, 0), 0);
+    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item, 0), 0);
     Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, 0x14E6, 0);
     Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetTextureByIdAndLang(0x4D, -1));
     if (col != 0) {
@@ -886,7 +886,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
 void clCSSceneAccolade::DrawPrize(float alpha) {
     clCSSceneAccolade *self = this;
     int item = self->item;
-    float *col = ItemClass_GetColor(Item_GetDescriptorField8(item));
+    float *col = ItemClass_GetColor(Item_GetTier(item));
     TextManager tm;
     void *ctx;
     RankSlot *slot;
@@ -896,7 +896,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, 0x14E3, 0);
     Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, 0x14E4, 0);
-    Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetDescriptorField0(item, 0), 0);
+    Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item, 0), 0);
     if (!isJapanese()) {
         if (col != 0) {
             Draw2D_TextF1RGBA(0, 287.0f, 395.0f, col[0], col[1], col[2], col[3] * alpha, Item_GetLocalizedName(item));
