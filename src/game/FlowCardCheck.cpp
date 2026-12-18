@@ -588,7 +588,7 @@ void clFlowCCItem::Select(int delta) {
         TexMgr_SetTexture(text[5], Item_GetLocalizedVariantText(item, 0));
         TexMgr_SetTexture(text[6], Item_GetLocalizedVariantText(item, 1));
         TexMgr_SetTexture(text[7], Item_GetLocalizedVariantText(item, 2));
-        int param = Item_GetDescriptorFieldC(item);
+        int param = Item_GetOverlayIcon(item);
         int anim = -1;
         if (param >= 0) anim = param + 0x1E1D;
         SpriteAnimParamBlock_SetAnimParamCached(grp[1], paramId, anim);
@@ -810,7 +810,7 @@ void clFlowCCCharaItem::Select(int delta) {
         TexMgr_SetTexture(text[5], Item_GetLocalizedVariantText(item, 0));
         TexMgr_SetTexture(text[6], Item_GetLocalizedVariantText(item, 1));
         TexMgr_SetTexture(text[7], Item_GetLocalizedVariantText(item, 2));
-        int anim = Item_GetDescriptorFieldC(item);
+        int anim = Item_GetOverlayIcon(item);
         int newParam = -1;
         if (anim >= 0) newParam = anim + 0x1E1D;
         SpriteAnimParamBlock_SetAnimParamCached(grp[1], paramId, newParam);

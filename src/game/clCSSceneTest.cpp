@@ -51,7 +51,7 @@ void GXDrawDone();
 void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
 unsigned int Item_GetDescriptorField8(unsigned int);
-unsigned int Item_GetDescriptorFieldC(unsigned int);
+unsigned int Item_GetOverlayIcon(unsigned int);
 float *ItemClass_GetColor(int);
 int Cup_GetModelResource(int, int);
 int Item_GetDescriptorField0(int, int);
@@ -365,7 +365,7 @@ public:
             Draw2D_TextF1(text, 100.0f, 194.0f, "ＲＺ：%f", p->v[5]);
             Draw2D_TextF1(text, 100.0f, 218.0f, "Ｓ　：%f", p->v[6]);
             tier = Item_GetDescriptorField8(item);
-            fieldC = Item_GetDescriptorFieldC(item);
+            fieldC = Item_GetOverlayIcon(item);
             if (tier < 0) icon8 = -1;
             else icon8 = tier + 0x503;
             iconC = fieldC < 0 ? -1 : fieldC + 0x4f3;

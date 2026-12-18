@@ -21,7 +21,7 @@ int Cup_GetSpriteResource(int, int, int);
 const char *Course_GetName(int, int, int);
 const char *Round_GetName(int, int);
 int Item_GetDescriptorField8(int);
-int Item_GetDescriptorFieldC(int);
+int Item_GetOverlayIcon(int);
 ItemTransform162 *ItemClass_GetColor(int);
 int Item_GetDescriptorField0(int, int);
 int GetTextureByIdAndLang(int, int);

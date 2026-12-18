@@ -83,7 +83,7 @@ int Rand15();
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
 int Item_GetDescriptorField0(int, unsigned char *);
-int Item_GetDescriptorFieldC(int);
+int Item_GetOverlayIcon(int);
 int Item_GetDescriptorField8(int);
 int InitRumbleController(unsigned char);
 void SetRumbleMode(int, int, int);
@@ -277,7 +277,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
         for (j = 0; j < g_itemReelSizes[i]; ++j) {
             int id = g_itemSelectWeights[i][j].id;
             PreloadResource(Item_GetDescriptorField0(id, 0));
-            PreloadResource(Item_GetDescriptorFieldC(id) + 0x1E1D);
+            PreloadResource(Item_GetOverlayIcon(id) + 0x1E1D);
             PreloadResource(Item_GetDescriptorField8(id) + 0x17A3);
         }
     }
@@ -379,7 +379,7 @@ int clFlowRoulette::Update() {
         }
         item = cursor->random[0]->last;
         SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x13b9, Item_GetDescriptorField0(item, 0));
-        value = Item_GetDescriptorFieldC(item);
+        value = Item_GetOverlayIcon(item);
         SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x1e1d, value < 0 ? -1 : value + 0x1e1d);
         value = Item_GetDescriptorField8(item);
         SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x17a4, value < 0 ? -1 : value + 0x17a3);
@@ -508,7 +508,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     SpriteAnimParamBlock_Reload(this->groups[slot], 0x53);
     SpriteAnim_Preload(this->groups[slot]->sprite);
     SpriteAnimParamBlock_SetKey(this->groups[slot], 0x13B9, Item_GetDescriptorField0(item, 0));
-    n = Item_GetDescriptorFieldC(item);
+    n = Item_GetOverlayIcon(item);
     SpriteAnimParamBlock_SetKey(this->groups[slot], 0x1E1D, n < 0 ? -1 : n + 0x1E1D);
     n = Item_GetDescriptorField8(item);
     SpriteAnimParamBlock_SetKey(this->groups[slot], 0x17A4, n < 0 ? -1 : n + 0x17A3);

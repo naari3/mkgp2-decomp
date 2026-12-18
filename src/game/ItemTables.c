@@ -148,7 +148,7 @@ const char *Item_GetLocalizedName(int id) {
 /*
  * Item descriptor field accessors (paired).
  *
- *   Item_GetDescriptorFieldC @ 0x8023DB24 (size 0x64)
+ *   Item_GetOverlayIcon @ 0x8023DB24 (size 0x64)
  *   Item_GetDescriptorField8 @ 0x8023DB88 (size 0x64)
  *
  * Both clamp itemDestId to [0..0x146], else fall back to sentinel index
@@ -158,7 +158,7 @@ const char *Item_GetLocalizedName(int id) {
  * ItemDescriptor array at 0x803DC530 (stride 0x10).
  *
  * The two fns differ only by which struct field they fetch
- * (Item_GetDescriptorFieldC -> field_C, Item_GetDescriptorField8 ->
+ * (Item_GetOverlayIcon -> field_C, Item_GetDescriptorField8 ->
  * tier).
  */
 
@@ -166,7 +166,7 @@ const char *Item_GetLocalizedName(int id) {
 
 
 
-unsigned int Item_GetDescriptorFieldC(unsigned int itemDestId) {
+unsigned int Item_GetOverlayIcon(unsigned int itemDestId) {
     unsigned int descriptorIndex;
     int aliasedItemId;
     unsigned char aliasScratch[8];
@@ -177,7 +177,7 @@ unsigned int Item_GetDescriptorFieldC(unsigned int itemDestId) {
         aliasedItemId = ItemAlias_DestToSource(itemDestId & 0xff, aliasScratch);
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
-    return g_itemDescriptors[descriptorIndex].field_C;
+    return g_itemDescriptors[descriptorIndex].overlayIcon;
 }
 
 unsigned int Item_GetDescriptorField8(unsigned int itemDestId) {
@@ -220,7 +220,7 @@ unsigned int Item_GetResourceId(unsigned int itemDestId) {
  * Clamps itemDestId to [0..0x146] (sentinel index 0x146 on out-of-range).
  * In-range ids are routed through ItemAlias_DestToSource (with a 16-byte
  * alias scratch buffer on the stack -- larger than the sibling
- * Item_GetDescriptorFieldC/Field8's 8-byte buf), then indexed into
+ * Item_GetOverlayIcon/Field8's 8-byte buf), then indexed into
  * g_itemIdToIndexTable to obtain a slot index into the global
  * ItemDescriptor array at 0x803DC530 (stride 0x10).
  *

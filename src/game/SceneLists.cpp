@@ -95,7 +95,7 @@ extern void isJapanese();
 extern void Draw2D_TextF1ScaledAlpha();
 extern void Item_GetDescriptorField0();
 extern void Item_GetDescriptorField8();
-extern void Item_GetDescriptorFieldC();
+extern void Item_GetOverlayIcon();
 extern void PlayerData_GetUnlockedItemIdByIndex_U8();
 extern void ItemClass_GetColor();
 extern void Draw2D_TextF0RGBA();
