@@ -37,11 +37,6 @@ extern int g_gameMode;
 extern PlayerData g_playerData;
 extern InputState *g_pInputState;
 extern unsigned char g_roundItemChoices[4];
-extern const float lbl_806D9DB0, lbl_806D9DB4, lbl_806D9DB8, lbl_806D9DBC, lbl_806D9DC0, lbl_806D9DC4;
-extern const float lbl_806D9DD0, lbl_806D9DD4, lbl_806D9DD8, lbl_806D9DDC, lbl_806D9DE0, lbl_806D9DE4;
-extern const float lbl_806D9DE8, lbl_806D9DEC, lbl_806D9DF0, lbl_806D9DF4, lbl_806D9DF8;
-extern const float lbl_806D9E04, lbl_806D9E08, lbl_806D9E0C, lbl_806D9E10, lbl_806D9E14, lbl_806D9E18, lbl_806D9E1C;
-extern const char lbl_806D9DFC[5];
 void SetSyncTarget(int);
 int InitBGM();
 int SetupBgSprites(unsigned char);
@@ -172,7 +167,6 @@ struct RandomState {
     }
 };
 
-
 static inline InputState *input_state()
 {
     if (g_pInputState == 0) return 0;
@@ -183,7 +177,7 @@ static inline void StopRoll(RandomState *roll) {
 }
 
 /* clFlowRoulette::clFlowRoulette @ 0x801CC2EC */
-clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
+clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
 {
     int i, j, character;
     SetSyncTarget(0x22);
@@ -192,11 +186,11 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     for (i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
             textures[i][j] = new TextManager;
-            TexMgr_SetTexture(textures[i][j], lbl_806D9DFC);
+            TexMgr_SetTexture(textures[i][j], "test");
         }
-        textures[i][1]->advance = lbl_806D9DF8;
-        textures[i][2]->advance = lbl_806D9DF8;
-        textures[i][3]->advance = lbl_806D9DF8;
+        textures[i][1]->advance = (-1.0f);
+        textures[i][2]->advance = (-1.0f);
+        textures[i][3]->advance = (-1.0f);
     }
     if (input_state()) {
         InputState* input = input_state();
@@ -218,10 +212,10 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     selected[1] = 0x3D;
     selected[2] = 0x32;
     for (int i = 0; i < 5; ++i) groups[i] = 0;
-    SpriteGroup_CreateOrInit(&groups[0], &clFlowItemSelect_Init_data_806CFE08, 0, lbl_806D9E04, lbl_806D9DD8);
-    SpriteGroup_CreateOrInit(&groups[1], &clFlowItemSelect_Init_data_806CFE0C, 0, lbl_806D9DE4, lbl_806D9DD8);
-    SpriteGroup_CreateOrInit(&groups[2], &clFlowItemSelect_Init_data_806CFE10, 0, lbl_806D9E08, lbl_806D9DD8);
-    SpriteGroup_CreateOrInit(&groups[3], &clFlowItemSelect_Init_data_806CFE14, 0, lbl_806D9DE4, lbl_806D9E0C);
+    SpriteGroup_CreateOrInit(&groups[0], &clFlowItemSelect_Init_data_806CFE08, 0, 116.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[1], &clFlowItemSelect_Init_data_806CFE0C, 0, 320.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[2], &clFlowItemSelect_Init_data_806CFE10, 0, 524.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[3], &clFlowItemSelect_Init_data_806CFE14, 0, 320.0f, 360.0f);
     for (i = 0; i < 3; ++i) {
         SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ECF, 0x1ECD);
         SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ED1, 0x1ECD);
@@ -235,9 +229,9 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
     ResCtrl_Clear(&local);
     local.resId = 0x17AB;
     local.flag = 1;
-    local.x = lbl_806D9DE4;
-    local.y = lbl_806D9E0C;
-    local.z = lbl_806D9DC0;
+    local.x = 320.0f;
+    local.y = 360.0f;
+    local.z = 1.0f;
     sprite[0] = SpriteHandle_CreateDefault(&local, 5);
     if ((character = g_characterId) < 0 || character >= 13) character = 0;
     {
@@ -245,8 +239,8 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
         for (i = 0; i < 5; ++i)
             unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
     }
-    SpritePairOwner_SetFrontPos(child.payload, lbl_806D9E10, lbl_806D9E14);
-    SpritePairOwner_SetFrontHandlePos(child.payload, lbl_806D9E18, lbl_806D9E1C);
+    SpritePairOwner_SetFrontPos(child.payload, 346.0f, 454.0f);
+    SpritePairOwner_SetFrontHandlePos(child.payload, 400.0f, 450.0f);
     ResCtrl_Clear(&resource);
     resource.resId = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
@@ -295,7 +289,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft(lbl_806D9DF8)
 clFlowRoulette::~clFlowRoulette()
 {
     DestroyRumbleController();
-    FlowTimer_Set(lbl_806D9DF8);
+    FlowTimer_Set((-1.0f));
     ItemDisplay_Stop(ItemDisplay_GetOrCreate());
     ItemDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
@@ -341,15 +335,15 @@ int clFlowRoulette::Update() {
     if (self->intro <= 15) {
         if (++self->intro >= 9) {
             SpriteHandle_SetActiveFlag(self->sprite[0], 1);
-            SpriteHandle_SetCornerAlpha(self->sprite[0], (int)(lbl_806D9DBC * (((float)self->intro - lbl_806D9DD0) / lbl_806D9DD4)));
+            SpriteHandle_SetCornerAlpha(self->sprite[0], (int)(255.0f * (((float)self->intro - 9.0f) / 6.0f)));
         } else {
             float alpha, y;
             UI_PlaySeDecide();
-            y = lbl_806D9DDC * (float)(self->intro / 8) + lbl_806D9DD8;
+            y = 160.0f + 45.0f * (float)(self->intro / 8);
             self->groups[0]->sprite->y = y;
             self->groups[1]->sprite->y = y;
             self->groups[2]->sprite->y = y;
-            alpha = (float)self->intro * lbl_806D9DE0;
+            alpha = (float)self->intro / 8.0f;
             self->groups[0]->sprite->alpha = alpha;
             self->groups[1]->sprite->alpha = alpha;
             self->groups[2]->sprite->alpha = alpha;
@@ -358,11 +352,11 @@ int clFlowRoulette::Update() {
             SpriteAnimParamBlock_Reload(self->groups[3], 70);
             SpriteAnim_SetFlag(self->groups[3]->sprite, 1);
             if (self->stage == 0) {
-                SpriteGroup_CreateOrInit(&self->groups[4], &clFlowItemSelect_Update_data_806CFE18, 1, lbl_806D9DE4, lbl_806D9DE8);
+                SpriteGroup_CreateOrInit(&self->groups[4], &clFlowItemSelect_Update_data_806CFE18, 1, 320.0f, 210.0f);
                 self->groups[4]->sprite->layer = 6;
             }
             SpriteHandle_SetCornerAlpha(self->sprite[0], 255);
-            self->timeLeft = lbl_806D9DEC;
+            self->timeLeft = 5.0f;
             SetRumbleOutput(0, 1);
         }
     }
@@ -392,14 +386,14 @@ int clFlowRoulette::Update() {
     }
     clFlowRoulette *animCursor;
     for (i = 0, animCursor = self; i < 5; ++i, animCursor = (clFlowRoulette *)((char *)animCursor + 4)) {
-        if (animCursor->groups[0]) Sprite_AdvanceAnim(animCursor->groups[0]->sprite, lbl_806D9DF0);
+        if (animCursor->groups[0]) Sprite_AdvanceAnim(animCursor->groups[0]->sprite, 0.0165f);
     }
     SpriteHandle_RecomputeCull(self->sprite[0]);
     SpritePairOwner_Tick(self->child.payload);
     if (self->stage <= 1) {
-        self->timeLeft -= lbl_806D9DF4;
-        if (self->timeLeft < lbl_806D9DB0) self->timeLeft = lbl_806D9DF8;
-    } else self->timeLeft = lbl_806D9DF8;
+        self->timeLeft -= 0.016666668f;
+        if (self->timeLeft < 0.0f) self->timeLeft = (-1.0f);
+    } else self->timeLeft = (-1.0f);
     FlowTimer_Set(self->timeLeft);
     FlowTimer_UpdateDigits();
     ItemDisplay_Update(ItemDisplay_GetOrCreate());
@@ -433,7 +427,7 @@ int clFlowRoulette::Decide() {
     if(self->intro<=15) return -1;
     InputState *input=input_state();
     unsigned char automatic=0;
-    if(self->timeLeft<=lbl_806D9DB0 && self->stage<2) automatic=1;
+    if(self->timeLeft<=0.0f && self->stage<2) automatic=1;
     if(input->held==1 || automatic) {
         SetRumbleMode(0,1,1);
         ++self->stage;
@@ -455,14 +449,14 @@ int clFlowRoulette::Decide() {
         if(self->stage==4 && self->countdown>121) self->countdown=121;
     }
     if(self->countdown!=0) {
-        if(lbl_806D9DB4==(float)--self->countdown) {
+        if(150.0f==(float)--self->countdown) {
             StopRoll(self->random[1]);
             self->CommitSlotAnim(1,self->selected[1]);
             self->textures[0][0]->color=0xE02020FF;
             self->textures[0][1]->color=0xFFFFFFFF;
             self->textures[0][2]->color=0xFFFFFFFF;
             self->textures[0][3]->color=0xFFFFFFFF;
-        } else if(lbl_806D9DB8==(float)self->countdown) {
+        } else if(120.0f==(float)self->countdown) {
             StopRoll(self->random[2]);
             self->CommitSlotAnim(2,self->selected[2]);
             self->textures[1][0]->color=0xE02020FF;
@@ -477,19 +471,19 @@ int clFlowRoulette::Decide() {
             else self->result=39;
         }
         if(self->countdown<=170 && self->countdown>=160) {
-            unsigned char alpha=(int)(lbl_806D9DBC*(lbl_806D9DC0-(float)(self->countdown-160)/lbl_806D9DC4));
+            unsigned char alpha=(int)(255.0f*(1.0f-(float)(self->countdown-160)/10.0f));
             self->textures[0][0]->color=0xE0202000|alpha;
             self->textures[0][1]->color=0xFFFFFF00|alpha;
             self->textures[0][2]->color=0xFFFFFF00|alpha;
             self->textures[0][3]->color=0xFFFFFF00|alpha;
         } else if(self->countdown<=140 && self->countdown>=130) {
-            unsigned char alpha=(int)(lbl_806D9DBC*(lbl_806D9DC0-(float)(self->countdown-130)/lbl_806D9DC4));
+            unsigned char alpha=(int)(255.0f*(1.0f-(float)(self->countdown-130)/10.0f));
             self->textures[1][0]->color=0xE0202000|alpha;
             self->textures[1][1]->color=0xFFFFFF00|alpha;
             self->textures[1][2]->color=0xFFFFFF00|alpha;
             self->textures[1][3]->color=0xFFFFFF00|alpha;
         } else if(self->countdown<=110 && self->countdown>=100) {
-            unsigned char alpha=(int)(lbl_806D9DBC*(lbl_806D9DC0-(float)(self->countdown-100)/lbl_806D9DC4));
+            unsigned char alpha=(int)(255.0f*(1.0f-(float)(self->countdown-100)/10.0f));
             self->textures[2][0]->color=0xE0202000|alpha;
             self->textures[2][1]->color=0xFFFFFF00|alpha;
             self->textures[2][2]->color=0xFFFFFF00|alpha;

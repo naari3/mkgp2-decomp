@@ -328,9 +328,6 @@ game/CourseEnvironment.cpp:
 	.sdata      start:0x806CEDF0 end:0x806CEDF8
 	.sdata2     start:0x806D2680 end:0x806D26B8
 
-game/autodata/rodata_802EB4E0.c:
-	.rodata     start:0x802EB4E0 end:0x802EBA14
-
 game/YamanaScene_Create.c:
 	extab       start:0x80006848 end:0x80006850
 	extabindex  start:0x800200D8 end:0x800200E4
@@ -340,6 +337,7 @@ game/NamCam.c:
 	extab       start:0x80006850 end:0x80006888
 	extabindex  start:0x800200E4 end:0x80020138
 	.text       start:0x8004895C end:0x80049940
+	.rodata     start:0x802EB4E0 end:0x802EBA14
 	.data       start:0x803F74A8 end:0x803F75D0
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
@@ -3056,7 +3054,7 @@ game/clFlowNamcam.cpp:
 	.sdata2     start:0x806D9BF0 end:0x806D9C68
 
 game/autodata/sdata2_806D9C68.c:
-	.sdata2     start:0x806D9C68 end:0x806D9E88
+	.sdata2     start:0x806D9C68 end:0x806D9DB0
 
 game/autodata/rodata_8039B218.c:
 	.rodata     start:0x8039B218 end:0x8039B228
@@ -3084,6 +3082,10 @@ game/clFlowRoulette.cpp:
 	.rodata     start:0x8039B3C8 end:0x8039B3F8
 	.data       start:0x8049AFD0 end:0x8049B160
 	.sdata      start:0x806CFE08 end:0x806CFE30
+	.sdata2     start:0x806D9DB0 end:0x806D9E20
+
+game/autodata/sdata2_806D9E20.c:
+	.sdata2     start:0x806D9E20 end:0x806D9E88
 
 game/clFlowGpPlease.cpp:
 	extab       start:0x8001482C end:0x80014B08
