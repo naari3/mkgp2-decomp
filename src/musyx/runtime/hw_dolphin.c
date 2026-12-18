@@ -507,20 +507,7 @@ char dspSlave[0x1EC0] = {
     0x27, 0xFE, 0x03, 0xC0, 0x80, 0x00, 0x02, 0x9C, 0x0F, 0x58, 0x02, 0xDF, 0x00, 0x00, 0x00, 0x00
 };
 
-/* File-local data is not split into this unit yet: refer to it by address. */
-#define dsp_task hw_dolphin_bss_806CAF20
-#define dram_image salInitDsp_bss_806CAF80
-#define userCallback hw_dolphin_bss_806D20AC
-#define salAIBufferBase hw_dolphin_bss_806D20A4
-#define salDspIsDone hw_dolphin_bss_806D20A0
-#define salLogicIsWaiting hw_dolphin_bss_806D209C
-#define salLogicActive hw_dolphin_bss_806D2098
-#define salLastTick hw_dolphin_bss_806D2094
-#define salDspInitIsDone hw_dolphin_bss_806D2090
-#define salWaitForDSPThreadQueue hw_dolphin_bss_806D2088
-#define hwIrqLevel hw_dolphin_bss_806D2084
-#define oldState hw_dolphin_bss_806D2080
-
+/* File-local data is not split into this unit yet (src/game/autodata). */
 extern DSPTaskInfo dsp_task;
 extern u16 dram_image[4096];
 
