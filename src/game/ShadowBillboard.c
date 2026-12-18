@@ -8,7 +8,9 @@ C_REGION_BEGIN
  * constructor of clPlayCamera; its mangled name and the member dtors are
  * bridged to the C symbols via tools/extab_user_renames.json.
  * The TU owns .rodata 0x802EE320..0x802EE510 (camera table, lerp weights,
- * zero vectors, "playcamera.cpp"), addressed as one pooled base.
+ * zero vectors, "playcamera.cpp"), addressed as one pooled base, and its
+ * constants in .sdata2 0x806D2B68..0x806D2C18 (-rostr: "cobj.h" and "cobj"
+ * lie among the floats).
  * Built with -sym on: Mtx34_Orthonormalize comes from a header, so it is
  * generated first (first extab entry) while its text goes to the header's
  * .text after this file's.
@@ -78,15 +80,64 @@ void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled)
     g_finalLapCoinJumpEnabled = sb->flag18;
 }
 
+/* Shake, spin and angle helpers. They are ordinary (not `inline`) functions:
+ * the compiler expands them into their callers by itself and still generates
+ * a copy of each one here, which the linker then drops because nobody calls
+ * it. Those copies are what puts 0.5, 1.0, -1.0, 0.0, 0.1 and the
+ * degree-to-radian factor at the head of the file's constants
+ * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
+ * ShadowBillboard_LerpMtx4x4. */
+void *GetCourseScene3D(void);
+float *CObj_GetViewMatrix_Cached(void *scene);
+
+unsigned char SBShake_IsActive(const SBShake *sh) {
+    return sh->timer > 0;
+}
+
+void SBShake_SetFromView(SBShake *sh, float dir) {
+    void *scene = GetCourseScene3D();
+    if (scene != 0) {
+        float *m = CObj_GetViewMatrix_Cached(scene);
+        sh->offset.x = 0.5f * (m[0] * dir);
+        sh->offset.y = 0.5f * (m[4] * dir);
+        sh->offset.z = 0.5f * (m[8] * dir);
+    }
+}
+
+void SBShake_Step(SBShake *sh) {
+    sh->timer--;
+    if ((sh->timer & 3) <= 1) {
+        SBShake_SetFromView(sh, 1.0f);
+    } else {
+        SBShake_SetFromView(sh, -1.0f);
+    }
+    if (SBShake_IsActive(sh) == 1) {
+        sh->timer = 0;
+        sh->fieldBC = 0;
+        sh->offset.x = 0.0f;
+        sh->offset.y = 0.0f;
+        sh->offset.z = 0.0f;
+    }
+}
+
+void SBSpin_Start(ShadowBillboard *sb) {
+    sb->spinFlash = 0;
+    sb->spinB0 = 0.0f;
+    sb->spinB4 = 0.0f;
+    sb->spinFlash = 1;
+    sb->spinB0 = 0.1f;
+}
+
+float SB_Radians(float degrees) {
+    return 0.017453292519943295 * degrees;
+}
+
 /* Matrix blend toward a target, 0x8006181C..0x80061918. */
 
 #include "game/MathInline.h"
 
 #include "game/types/ShadowBillboard.h"
 
-extern const float lbl_806D2B88;
-extern const float lbl_806D2B8C;
-extern const float lbl_806D2B6C;
 
 float Saturate_Double(float v, float lo, float hi);
 void Mtx34_Orthonormalize(float (*m)[4]);
@@ -113,7 +164,7 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 {
     int i;
 
-    t = Saturate_Double(lbl_806D2B88 * t, lbl_806D2B8C, lbl_806D2B6C);
+    t = Saturate_Double(70.0f * t, 0.6f, 1.0f);
     for (i = 0; i < 3; i++) {
         int row = i * 4;
         LerpRow(sb, target, t, ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[i], row);
@@ -153,20 +204,12 @@ void ShadowBillboard_SetVec3At0x70(ShadowBillboard *sb, const Vec3f *v)
 #include "game/ShadowBillboardPrivate.h"
 #include "game/singleton.h"
 
-/* Camera assertion strings. */
-extern char lbl_806D2BCC[7];
-extern char lbl_806D2BD4[5];
 
 typedef struct PlayCamera {
     unsigned char pad00[0x5C];
     void *buffer; /* 0x5C */
 } PlayCamera;
 
-extern const float lbl_806D2B74;
-extern const float lbl_806D2B78;
-extern const float lbl_806D2C0C;
-extern const float lbl_806D2C10;
-extern const float lbl_806D2C14;
 extern void *g_screenEffect; /* camera effect singleton */
 
 void *GetCourseScene3D(void);
@@ -351,35 +394,6 @@ static inline void Mtx44_SetTrans(float *m, float x, float y, float z) {
     m[14] = z;
 }
 
-static inline unsigned char SBShake_IsActive(const SBShake *sh) {
-    return sh->timer > 0;
-}
-
-static inline void SBShake_SetFromView(SBShake *sh, float dir) {
-    void *scene = GetCourseScene3D();
-    if (scene != 0) {
-        float *m = CObj_GetViewMatrix_Cached(scene);
-        sh->offset.x = 0.5f * (m[0] * dir);
-        sh->offset.y = 0.5f * (m[4] * dir);
-        sh->offset.z = 0.5f * (m[8] * dir);
-    }
-}
-
-static inline void SBShake_Step(SBShake *sh) {
-    sh->timer--;
-    if ((sh->timer & 3) <= 1) {
-        SBShake_SetFromView(sh, 1.0f);
-    } else {
-        SBShake_SetFromView(sh, -1.0f);
-    }
-    if (SBShake_IsActive(sh) == 1) {
-        sh->timer = 0;
-        sh->fieldBC = 0;
-        sh->offset.x = 0.0f;
-        sh->offset.y = 0.0f;
-        sh->offset.z = 0.0f;
-    }
-}
 
 static inline void Vec3f_Zero(Vec3f *v) {
     Vec3f zero = {0.0f, 0.0f, 0.0f};
@@ -431,7 +445,7 @@ static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
 
 static inline void LineCamCObj_ClearFlag2(LineCamCObj *cobj) {
     if (cobj == 0) {
-        __assert(lbl_806D2BCC, 0x1AE, lbl_806D2BD4);
+        __assert("cobj.h", 0x1AE, "cobj");
     }
     cobj->flags &= ~2;
 }
@@ -468,13 +482,22 @@ static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
     *dst = rot;
 }
 
-static inline void Mtx44S_RotY180(Mtx44S *m) {
+/* Four more functions that only leave their constants behind, between the
+ * ones of ShadowBillboard_SetField0x6CAndComputeAxis and of
+ * ShadowBillboard_Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f,
+ * 90.0f). Mtx44S_RotY180 and SB_FadeAngle are used below.
+ * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are
+ * generated at these two places, but the functions that did it are gone from
+ * the binary; using these two in the constructor and in Tick changes the
+ * code there, so the originals looked different. */
+float SB_YawFlipped(float yaw) {
+    return 180.0f + yaw;
+}
+
+void Mtx44S_RotY180(Mtx44S *m) {
     Mtx44S_RotY(m, 180.0f);
 }
 
-static inline float SB_Radians(float degrees) {
-    return 0.017453292519943295 * degrees;
-}
 
 static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
     Mtx44S rot;
@@ -496,6 +519,14 @@ static inline void Mtx44S_RotX(Mtx44S *dst, float deg) {
     rot.v[9] = -s;
     Mtx44S_Mul(&rot, &rot, dst);
     *dst = rot;
+}
+
+float SB_Zoom(float sat) {
+    return 15.0f * sat;
+}
+
+float SB_FadeAngle(float t) {
+    return 90.0f * t;
 }
 
 #pragma exceptions on
@@ -606,12 +637,12 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                     sb->fade60 = 0.0f;
                 }
                 if (sb->fadeMode == 1) {
-                    v = 1.0f - (float)sin((float)(0.017453292519943295 * (90.0f * sb->fade60)));
+                    v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
                     if (sb->fade60 <= 0.0f) {
                         sb->fadeMode = 0;
                     }
                 } else {
-                    v = (float)sin((float)(0.017453292519943295 * (90.0f * sb->fade60)));
+                    v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
                 }
                 hi = lo * v + hi * (1.0f - v);
             }
@@ -713,12 +744,12 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                         sb->fade60 = 0.0f;
                     }
                     if (sb->fadeMode == 1) {
-                        v = 1.0f - (float)sin((float)(0.017453292519943295 * (90.0f * sb->fade60)));
+                        v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
                         if (sb->fade60 <= 0.0f) {
                             sb->fadeMode = 0;
                         }
                     } else {
-                        v = (float)sin((float)(0.017453292519943295 * (90.0f * sb->fade60)));
+                        v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
                     }
                     hi = lo * v + hi * (1.0f - v);
                 }
@@ -778,12 +809,12 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
                     sb->fade60 = 0.0f;
                 }
                 if (sb->fadeMode == 1) {
-                    v = 1.0f - (float)sin((float)(0.017453292519943295 * (90.0f * sb->fade60)));
+                    v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
                     if (sb->fade60 <= 0.0f) {
                         sb->fadeMode = 0;
                     }
                 } else {
-                    v = (float)sin((float)(0.017453292519943295 * (90.0f * sb->fade60)));
+                    v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
                 }
                 hi = lo * v + hi * (1.0f - v);
             }
@@ -859,13 +890,9 @@ int ShadowBillboard_TriggerSpinFlash(ShadowBillboard *sb) {
     if (sb->spinFlash == 1) {
         return 0;
     }
-    sb->spinFlash = 0;
-    sb->spinB0 = lbl_806D2B74;
-    sb->spinB4 = lbl_806D2B74;
-    sb->spinFlash = 1;
-    sb->spinB0 = lbl_806D2B78;
+    SBSpin_Start(sb);
     if (sb->active == 1) {
-        CameraEffect_Apply(g_screenEffect == 0 ? 0 : g_screenEffect, lbl_806D2C0C, 2);
+        CameraEffect_Apply(g_screenEffect == 0 ? 0 : g_screenEffect, 0.15f, 2);
     }
     return 1;
 }
@@ -876,8 +903,8 @@ void ShadowBillboard_BeginFadeCleanup(ShadowBillboard *sb) {
     if (sb->fadeMode == 1) {
         return;
     }
-    sb->fade60 = lbl_806D2B6C;
-    sb->fade64 = lbl_806D2C10;
+    sb->fade60 = 1.0f;
+    sb->fade64 = 0.016666668f;
     sb->fadeMode = 1;
 }
 
@@ -885,8 +912,8 @@ void ShadowBillboard_BeginBoostScale(ShadowBillboard *sb) {
     if (sb->fadeMode == 2) {
         return;
     }
-    sb->fade60 = lbl_806D2B6C;
-    sb->fade64 = lbl_806D2C14;
+    sb->fade60 = 1.0f;
+    sb->fade64 = 0.033333335f;
     sb->fadeMode = 2;
 }
 

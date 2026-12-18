@@ -2827,3 +2827,28 @@ sits in front of the first function's own constants is a dropped function.
   one table or object that is defined too early or too late.
 - Left in autodata sdata2_806D3578.c: Sci2Card_BuildRetryReceiptLine.c's
   part (0x806D3578..0x806D3600, lane 2).
+
+## Constants in an order no function explains: look for functions the linker dropped (ShadowBillboard.c)
+
+The constants of playcamera.cpp (.sdata2 0x806D2B68..0x806D2C18) start with
+0.5, 1.0, -1.0, 0.0, 0.1 and the degree-to-radian double, although the first
+function of the unit uses 70.0f and 0.6f, and 180.0f, pi, 15.0f, 90.0f sit
+between the constants of two neighbouring functions. Cause: the small helpers
+are ordinary functions, not `inline` ones. `-inline auto` expands them into
+their callers and still generates the function itself where it is defined;
+its constants enter the pool at that moment. Nobody calls the copy, so the
+linker removes it from .text and only the constants remain.
+
+- To test: write the helper without `static inline` at the place its
+  constants ask for, compile, and compare the object's `.sdata2` word by word
+  with the target range. The callers' code did not change in any of the cases
+  here (the copy is expanded the same way).
+- A constant that is folded away in the callers (`RotY(m, 180.0f)` becomes
+  pi) still shows which helper was generated where.
+- Where the constant is known but no helper reproduces the caller's code
+  (here 180.0f and 15.0f), the function is marked ASSUMED and left unused.
+- Short strings of such a unit that lie among the floats mean `-rostr`.
+- `tools/extab_renumber.py` prints "@N is now a .sdata2 object but is renamed"
+  once on the first run after the change; the second run is clean.
+- Worth trying on the other pools noted as unsolved above (ISESlot.c,
+  Terrain.c, shadow.cpp).
