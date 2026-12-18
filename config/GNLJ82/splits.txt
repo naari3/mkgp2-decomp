@@ -1456,6 +1456,7 @@ game/ItemObjectManager.c:
 	extabindex  start:0x80023984 end:0x80023A20
 	.text       start:0x800D78FC end:0x800D8840
 	.bss        start:0x80638300 end:0x80656F08
+	.sbss       start:0x806D14D0 end:0x806D14D8
 
 game/ItemHitRegistry.c:
 	.text       start:0x800D8840 end:0x800D8E20

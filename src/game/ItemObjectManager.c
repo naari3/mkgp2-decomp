@@ -572,3 +572,5 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     ItemHitRegistry_PruneStale();
 }
 
+
+int ItemObject_bss_806D14D0;
