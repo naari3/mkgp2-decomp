@@ -2,7 +2,6 @@
 #define FLOW_DISPATCHER_PRIVATE_H
 #include "game/types/FlowDispatcher.h"
 extern "C" {
-extern char lbl_802E89A0[];
 extern const char lbl_806D2264[4];
 void DebugPrintf(const char *, ...);
 void SpriteHandlePool_GC();
