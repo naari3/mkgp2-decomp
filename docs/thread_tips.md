@@ -2589,3 +2589,40 @@ implicit assignment gives all three copy shapes of this file).
 
 LObjList.cpp owns the default light descriptors and "scene_data";
 KartTireFX.cpp owns `g_kartTireFxScaleByKind[13]`.
+
+## Templates in front of every string: the file was built -inline deferred (12-18)
+
+A local initializer's template (`Vec v = { ... }`, `char s[] = "..."`) is
+made when the function is read; a string literal is pooled when the function
+that uses it is generated. In a normal build the two alternate function by
+function. With `-inline deferred` the whole file is read first and the
+functions are generated last to first, so ALL templates come first (in
+source order) and the strings follow in address order. So a unit whose
+.rodata opens with the templates of late functions, or whose templates
+stand in the reverse order of the functions that use them (TornadoEffect),
+was most likely written in reverse address order and built deferred. This
+replaces the "file-scope static const (ASSUMED)" stand-ins used in
+TornadoEffect.c, PCBCheck.c and LapBanner.c the day before: try the
+reversal there before adding another stand-in.
+
+NamCam.c, tried and not landed (the unit still reads its pool through
+`lbl_802EB4E0 + offset`): functions reversed, `-rostr`,
+`-inline deferred,noauto` (plain `deferred` inlines
+Asset_LoadAndDecompressByType into NamCam_LoadImage, 0x10C bytes more),
+`char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";` in
+NamCam_GetImageHandle plus a second, unused array with the same text (the
+target has the 26-byte template twice, at +0 and +0x1C). That gives the
+target code and the target pool except one thing: in NamCam_GetImageHandle
+the four "ERROR Socket/Connect/Send/ReceiveErr" messages are pooled before
+the function's five other messages, although they are used in between.
+Did not move them: an inline helper per message (before or after the
+function), one helper with a switch or an if chain (constant or through a
+local), the message as an inline helper's argument, top-of-function
+`const char *` locals (changes the frame), a local static table (read from
+memory), `(void)"..."` statements, an unused static function (emitted, and
+the linker keeps it).
+
+LapBanner.c: speed table from the header, three string literals, the scale
+vector as a file-scope `static const Vec3 sBannerScale` at the top of the
+file (ASSUMED, see above; the union that kept the copy in integer registers
+is gone, a plain struct copy does the same).

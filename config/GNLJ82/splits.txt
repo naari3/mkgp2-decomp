@@ -745,9 +745,6 @@ game/TCPConn.c:
 	.data       start:0x803FE400 end:0x803FE430
 	.sdata2     start:0x806D31D0 end:0x806D3228
 
-game/autodata/rodata_803123B0.c:
-	.rodata     start:0x803123B0 end:0x80312810
-
 game/PcbListener.c:
 	extab       start:0x80008EB4 end:0x80008ED4
 	extabindex  start:0x800219D4 end:0x80021A04
@@ -759,6 +756,7 @@ game/LapBanner.c:
 	extab       start:0x80008ED4 end:0x80008F1C
 	extabindex  start:0x80021A04 end:0x80021A40
 	.text       start:0x800882B8 end:0x80088880
+	.rodata     start:0x803123B0 end:0x80312810
 	.sdata2     start:0x806D3250 end:0x806D3278
 
 util/bitpack_read.c:
