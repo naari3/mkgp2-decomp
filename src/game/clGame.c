@@ -6273,1607 +6273,1075 @@ const char lbl_8031DC04[] = "YI_LAND challenge";
 const char lbl_8031DC18[] = "DN_stadium challenge";
 const char lbl_8031DC30[] = "dn_stadium_challenge.dat";
 const char lbl_8031DC4C[] = "dn_stadium_challenge.bin";
-const unsigned short NameCheck_CardName_rodata_8031DC68[6] = { 0x82A0, 0x82A2, 0x82A6, 0x82AB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DC74[6] = { 0x82A0, 0x82A2, 0x82CC, 0x82B1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DC80[6] = { 0x82A0, 0x82AB, 0x82E0, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DC8C[6] = { 0x82A0, 0x82B3, 0x82B1, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DC98[6] = { 0x82A0, 0x82B5, 0x82AB, 0x82E8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DCA4[6] = { 0x82A0, 0x82DF, 0x82B1, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DCB0[6] = { 0x82A2, 0x82BD, 0x82B1, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DCBC[6] = { 0x82A2, 0x82DF, 0x82AD, 0x82E7, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DCC8[6] = { 0x82A2, 0x82F1, 0x82A9, 0x82AD, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DCD4[6] = { 0x82A2, 0x82F1, 0x82AF, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DCE0[6] = { 0x82A2, 0x82F1, 0x82CC, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DCEC[6] = { 0x82A2, 0x82F1, 0x82CE, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DCF8[6] = { 0x82A2, 0x82F1, 0x82E0, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD04[6] = { 0x82A4, 0x82B7, 0x82CC, 0x82EB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD10[6] = { 0x82A4, 0x82DC, 0x82B8, 0x82DF, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD1C[6] = { 0x82A6, 0x82B7, 0x82A6, 0x82DE, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD28[6] = { 0x82A6, 0x82BD, 0x82F1, 0x82DA, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD34[6] = { 0x82A8, 0x82C1, 0x82CF, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD40[6] = { 0x82A8, 0x82C8, 0x82C9, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD4C[6] = { 0x82A8, 0x82C8, 0x82C9, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD58[6] = { 0x82A8, 0x82DC, 0x82ED, 0x82E8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD64[6] = { 0x82A8, 0x82ED, 0x82A2, 0x82E2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD70[6] = { 0x82A8, 0x82F1, 0x82DA, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD7C[6] = { 0x82AA, 0x82A2, 0x82AB, 0x82BF, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD88[6] = { 0x82AA, 0x82A2, 0x82B6, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DD94[6] = { 0x82AA, 0x82BF, 0x82E1, 0x82DF, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DDA0[6] = { 0x82A9, 0x82ED, 0x82DA, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DDAC[6] = { 0x82AA, 0x82F1, 0x82B5, 0x82E1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DDB8[6] = { 0x82AB, 0x815B, 0x82B9, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DDC4[6] = { 0x82AB, 0x82A9, 0x82B6, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DDD0[6] = { 0x82AB, 0x82AE, 0x82E9, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DDDC[6] = { 0x82AB, 0x82AF, 0x82A2, 0x82B6, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DDE8[6] = { 0x82AB, 0x82B6, 0x82E9, 0x82B5, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DDF4[6] = { 0x82AB, 0x82BF, 0x82AA, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE00[6] = { 0x82AB, 0x82E3, 0x82A4, 0x82B6, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE0C[6] = { 0x82AB, 0x82F1, 0x82BD, 0x82DC, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE18[6] = { 0x82AD, 0x815B, 0x82E8, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE24[6] = { 0x82AD, 0x82EB, 0x82F1, 0x82DA, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE30[6] = { 0x82B1, 0x82A4, 0x82DC, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE3C[6] = { 0x82B1, 0x815B, 0x82DC, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE48[6] = { 0x82B1, 0x82A9, 0x82A2, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE54[6] = { 0x82B1, 0x82C3, 0x82A9, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE60[6] = { 0x82B4, 0x815B, 0x82DF, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE6C[6] = { 0x82B3, 0x82A2, 0x82CD, 0x82C4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE78[6] = { 0x82B3, 0x82F1, 0x82B7, 0x82AF, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE84[6] = { 0x82B5, 0x82C8, 0x82B6, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE90[6] = { 0x82B6, 0x82D5, 0x82B5, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DE9C[6] = { 0x82B5, 0x82E1, 0x82B9, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DEA8[6] = { 0x82B6, 0x82E5, 0x82A4, 0x82D3, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DEB4[6] = { 0x82B6, 0x82E5, 0x82AF, 0x82C2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DEC0[6] = { 0x82B6, 0x82E5, 0x82B1, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DECC[6] = { 0x82B5, 0x82E5, 0x82B6, 0x82E5, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DED8[6] = { 0x82B7, 0x82A9, 0x82C6, 0x82EB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DEE4[6] = { 0x82B7, 0x82D8, 0x82E9, 0x82DC, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DEF0[6] = { 0x82B8, 0x82E8, 0x82B9, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DEFC[6] = { 0x82B9, 0x82A2, 0x82A6, 0x82AB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF08[6] = { 0x82B9, 0x82A2, 0x82B1, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF14[6] = { 0x82B9, 0x82A2, 0x82CD, 0x82AD, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF20[6] = { 0x82B9, 0x82C1, 0x82AD, 0x82B7, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF2C[6] = { 0x82B9, 0x82F1, 0x82B6, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF38[6] = { 0x82B9, 0x82F1, 0x82B8, 0x82E8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF44[6] = { 0x82BB, 0x82A4, 0x82B6, 0x82D3, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF50[6] = { 0x82BD, 0x82B2, 0x82B3, 0x82AD, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF5C[6] = { 0x82BD, 0x82DC, 0x82AB, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF68[6] = { 0x82BD, 0x82E8, 0x82CE, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF74[6] = { 0x82BE, 0x82F1, 0x82B1, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF80[6] = { 0x82BD, 0x82F1, 0x82DB, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF8C[6] = { 0x82BF, 0x82E5, 0x82A4, 0x82E8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DF98[6] = { 0x82BF, 0x82F1, 0x82A9, 0x82B7, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DFA4[6] = { 0x82BF, 0x82F1, 0x82BF, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DFB0[6] = { 0x82C5, 0x82A9, 0x82BF, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DFBC[6] = { 0x82C4, 0x82F1, 0x82DA, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DFC8[6] = { 0x82C7, 0x82A4, 0x82C4, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DFD4[6] = { 0x82C6, 0x82A4, 0x82C8, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DFE0[6] = { 0x82C7, 0x82AB, 0x82E3, 0x82BB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DFEC[6] = { 0x82C7, 0x82AB, 0x82E3, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031DFF8[6] = { 0x82C7, 0x82DF, 0x82AD, 0x82E7, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E004[6] = { 0x82C7, 0x82E0, 0x82C1, 0x82BD, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E010[6] = { 0x82C7, 0x82E0, 0x82C1, 0x82C4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E01C[6] = { 0x82C7, 0x82E0, 0x82C1, 0x82C6, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E028[6] = { 0x82C6, 0x82E9, 0x82A6, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E034[6] = { 0x82C8, 0x82A9, 0x82BE, 0x82B5, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E040[6] = { 0x82C8, 0x82F1, 0x82B9, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E04C[6] = { 0x82C9, 0x82B1, 0x82E6, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E058[6] = { 0x82CA, 0x82DC, 0x82C1, 0x82AB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E064[6] = { 0x82CA, 0x82EA, 0x82CA, 0x82EA, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E070[6] = { 0x82CE, 0x829F, 0x82AC, 0x82C8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E07C[6] = { 0x82CE, 0x815B, 0x82B6, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E088[6] = { 0x82CF, 0x82A2, 0x8359, 0x838A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E094[6] = { 0x82CF, 0x82A2, 0x82B8, 0x82E8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E0A0[6] = { 0x82CE, 0x82A2, 0x82C7, 0x82AD, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E0AC[6] = { 0x82CD, 0x82A2, 0x82DD, 0x82B7, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E0B8[6] = { 0x82CE, 0x82BF, 0x82E5, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E0C4[6] = { 0x82CF, 0x82F1, 0x82CF, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E0D0[6] = { 0x82D1, 0x815B, 0x82BF, 0x82AD, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E0DC[6] = { 0x82D0, 0x82C1, 0x82AB, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E0E8[6] = { 0x82D2, 0x82F1, 0x82B3, 0x82EB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E0F4[6] = { 0x82D3, 0x829F, 0x82C1, 0x82AD, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E100[6] = { 0x82D3, 0x82AE, 0x82B5, 0x82E1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E10C[6] = { 0x82D4, 0x82B3, 0x82A2, 0x82AD, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E118[6] = { 0x82D4, 0x82BD, 0x82CE, 0x82B1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E124[6] = { 0x82D3, 0x82EB, 0x82A4, 0x82B6, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E130[6] = { 0x82D6, 0x82E9, 0x82D8, 0x82B7, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E13C[6] = { 0x82D6, 0x82EB, 0x82A2, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E148[6] = { 0x82D9, 0x82A4, 0x82AF, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E154[6] = { 0x82D9, 0x815B, 0x82AF, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E160[6] = { 0x82D9, 0x82AD, 0x82B9, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E16C[6] = { 0x82DB, 0x82B1, 0x82BF, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E178[6] = { 0x82DB, 0x82B1, 0x82D8, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E184[6] = { 0x82DB, 0x82E8, 0x82B1, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E190[6] = { 0x82DC, 0x82F1, 0x82B6, 0x82E9, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E19C[6] = { 0x82DD, 0x82C2, 0x82AD, 0x82BF, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E1A8[6] = { 0x82DD, 0x82C2, 0x82B1, 0x82B5, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E1B4[6] = { 0x82DF, 0x82C1, 0x82A9, 0x82BF, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E1C0[6] = { 0x82E0, 0x82A4, 0x82B6, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E1CC[6] = { 0x82E0, 0x82F1, 0x82E0, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E1D8[6] = { 0x82E2, 0x82E7, 0x82B9, 0x82EB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E1E4[6] = { 0x82E2, 0x82E8, 0x82B1, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E1F0[6] = { 0x82E2, 0x82E8, 0x82B3, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E1FC[6] = { 0x82E2, 0x82E8, 0x82BF, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E208[6] = { 0x82E2, 0x82E8, 0x82DC, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E214[6] = { 0x82E2, 0x82F1, 0x82AB, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E220[6] = { 0x82E6, 0x82A2, 0x82E6, 0x82A2, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E22C[6] = { 0x82E6, 0x82C2, 0x82A0, 0x82B5, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E238[6] = { 0x82E7, 0x82C5, 0x82A1, 0x82F1, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E244[6] = { 0x82E7, 0x82F1, 0x82B1, 0x82A4, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E250[6] = { 0x82EB, 0x82F1, 0x82CF, 0x82E8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E25C[6] = { 0x82A0, 0x82A2, 0x82CA, 0x82B6, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E268[6] = { 0x82A0, 0x82AB, 0x82DF, 0x82AD, 0x82E7, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E274[6] = { 0x82A0, 0x82E9, 0x82A9, 0x82A2, 0x82BE, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E280[6] = { 0x82A2, 0x82AB, 0x82E6, 0x82CE, 0x82A2, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E28C[6] = { 0x82A2, 0x82B9, 0x82B1, 0x82B6, 0x82AB, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E298[6] = { 0x82A2, 0x82CA, 0x82B1, 0x82EB, 0x82B5, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E2A4[6] = { 0x82A2, 0x82CA, 0x82B2, 0x82EB, 0x82B5, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E2B0[6] = { 0x82A2, 0x82CA, 0x82B6, 0x82C9, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E2BC[6] = { 0x82A4, 0x82DC, 0x82CC, 0x82D9, 0x82CB, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E2C8[6] = { 0x82A6, 0x82B7, 0x82AB, 0x82E0, 0x815B, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E2D4[6] = { 0x82A6, 0x82D0, 0x82DF, 0x82DC, 0x82E9, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E2E0[6] = { 0x82A8, 0x82B5, 0x82E0, 0x82C7, 0x82E8, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E2EC[6] = { 0x82A8, 0x82BF, 0x82E1, 0x82AD, 0x82DD, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E2F8[6] = { 0x82A8, 0x82C8, 0x82D8, 0x82C1, 0x82C6, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E304[6] = { 0x82A9, 0x82B3, 0x82C1, 0x82A9, 0x82AB, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E310[6] = { 0x82A9, 0x82BD, 0x82C4, 0x82A8, 0x82BF, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E31C[6] = { 0x82A9, 0x82C8, 0x82C2, 0x82F1, 0x82DA, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E328[6] = { 0x82A9, 0x82ED, 0x82BE, 0x82DA, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E334[6] = { 0x82A9, 0x82ED, 0x82DE, 0x82B1, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E340[6] = { 0x82AB, 0x82B6, 0x82E5, 0x82A4, 0x82A2, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E34C[6] = { 0x82AB, 0x82C4, 0x82A1, 0x82AA, 0x82A2, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E358[6] = { 0x82AB, 0x82E5, 0x82A4, 0x82B6, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E364[6] = { 0x82AB, 0x82F1, 0x82B2, 0x82EB, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E370[6] = { 0x82AD, 0x82DD, 0x82C6, 0x82E8, 0x82E2, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E37C[6] = { 0x82AD, 0x82E7, 0x82DD, 0x82B6, 0x82A0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E388[6] = { 0x82AD, 0x82E8, 0x82C6, 0x82E8, 0x82B7, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E394[6] = { 0x82AF, 0x82C6, 0x82A4, 0x82B6, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E3A0[6] = { 0x82B0, 0x82F1, 0x82BF, 0x82B6, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E3AC[6] = { 0x82B2, 0x82A4, 0x82D1, 0x82E5, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E3B8[6] = { 0x82B2, 0x82B4, 0x82A2, 0x82B5, 0x82E5, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E3C4[6] = { 0x82B6, 0x82B2, 0x82AD, 0x82CE, 0x82E7, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E3D0[6] = { 0x82B5, 0x82E5, 0x82AD, 0x82B1, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E3DC[6] = { 0x82B6, 0x82E5, 0x82BF, 0x82E3, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E3E8[6] = { 0x82B6, 0x82F1, 0x82AE, 0x82ED, 0x82A2, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E3F4[6] = { 0x82B9, 0x82A2, 0x82D1, 0x82E5, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E400[6] = { 0x82BC, 0x82CA, 0x82C1, 0x82C4, 0x82E9, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E40C[6] = { 0x82BE, 0x82C1, 0x82BF, 0x82DC, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E418[6] = { 0x82BD, 0x82F1, 0x82BB, 0x82AB, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E424[6] = { 0x82BF, 0x82A6, 0x82A8, 0x82AD, 0x82EA, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E430[6] = { 0x82BF, 0x82E1, 0x82F1, 0x82B1, 0x82EB, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E43C[6] = { 0x82BF, 0x82E5, 0x82C1, 0x82CF, 0x82E8, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E448[6] = { 0x82BF, 0x82E5, 0x82CF, 0x815B, 0x82E8, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E454[6] = { 0x82C7, 0x82A4, 0x82ED, 0x82BF, 0x82AD, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E460[6] = { 0x82C6, 0x82B3, 0x82C2, 0x82C9, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E46C[6] = { 0x82C7, 0x82B3, 0x82DC, 0x82ED, 0x82E8, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E478[6] = { 0x82C6, 0x82E9, 0x82B1, 0x82D3, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E484[6] = { 0x82C9, 0x82E5, 0x82A4, 0x82C7, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E490[6] = { 0x82CE, 0x829F, 0x815B, 0x82B6, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E49C[6] = { 0x82CE, 0x82A2, 0x82B5, 0x82E3, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E4A8[6] = { 0x82CE, 0x82A9, 0x82BF, 0x82E5, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E4B4[6] = { 0x82D3, 0x82A5, 0x82E7, 0x82BF, 0x82A8, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E4C0[6] = { 0x82D4, 0x82E7, 0x82AD, 0x82DD, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E4CC[6] = { 0x82D3, 0x82EB, 0x82A4, 0x82B5, 0x82E1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E4D8[6] = { 0x82D9, 0x82CB, 0x82D0, 0x82EB, 0x82A2, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E4E4[6] = { 0x82DA, 0x82D6, 0x82DD, 0x82A0, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E4F0[6] = { 0x82DC, 0x82A9, 0x82C8, 0x82A2, 0x82D3, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E4FC[6] = { 0x82DC, 0x82E8, 0x82D3, 0x829F, 0x82C8, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E508[6] = { 0x82DC, 0x82F1, 0x82B5, 0x82E3, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E514[6] = { 0x82DD, 0x82A9, 0x82A2, 0x82B1, 0x82AD, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E520[6] = { 0x82DF, 0x82AD, 0x82E7, 0x82A4, 0x82BF, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E52C[6] = { 0x82DF, 0x82AD, 0x82E7, 0x82CD, 0x82F1, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E538[6] = { 0x82E2, 0x82AD, 0x82BF, 0x82E3, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E544[6] = { 0x82E2, 0x82D4, 0x82C9, 0x82E7, 0x82DD, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E550[6] = { 0x82E7, 0x82A2, 0x82D1, 0x82E5, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E55C[6] = { 0x82E7, 0x82D4, 0x82D9, 0x82C4, 0x82E9, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E568[6] = { 0x82E8, 0x82F1, 0x82D1, 0x82E5, 0x82A4, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E574[6] = { 0x8394, 0x829F, 0x82AC, 0x82C8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E580[6] = { 0x82DD, 0x82C2, 0x82AD, 0x82E7, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E58C[6] = { 0x8341, 0x8343, 0x8347, 0x834C, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E598[6] = { 0x8341, 0x8343, 0x836D, 0x8352, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E5A4[6] = { 0x8341, 0x834C, 0x8382, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E5B0[6] = { 0x8341, 0x8354, 0x8352, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E5BC[6] = { 0x8341, 0x8356, 0x834C, 0x838A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E5C8[6] = { 0x8341, 0x8381, 0x8352, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E5D4[6] = { 0x8343, 0x835E, 0x8352, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E5E0[6] = { 0x8343, 0x8381, 0x834E, 0x8389, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E5EC[6] = { 0x8343, 0x8393, 0x834A, 0x834E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E5F8[6] = { 0x8343, 0x8393, 0x8350, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E604[6] = { 0x8343, 0x8393, 0x836D, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E610[6] = { 0x8343, 0x8393, 0x836F, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E61C[6] = { 0x8343, 0x8393, 0x8382, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E628[6] = { 0x8394, 0x8340, 0x834D, 0x8369, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E634[6] = { 0x8345, 0x8358, 0x836D, 0x838D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E640[6] = { 0x8345, 0x837D, 0x8359, 0x8381, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E64C[6] = { 0x8347, 0x8358, 0x8347, 0x8380, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E658[6] = { 0x8347, 0x835E, 0x8393, 0x837B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E664[6] = { 0x8349, 0x8362, 0x8370, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E670[6] = { 0x8349, 0x8369, 0x836A, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E67C[6] = { 0x8349, 0x8369, 0x836A, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E688[6] = { 0x8349, 0x837D, 0x838F, 0x838A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E694[6] = { 0x8349, 0x838F, 0x8343, 0x8384, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E6A0[6] = { 0x8349, 0x8393, 0x837B, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E6AC[6] = { 0x834B, 0x8343, 0x834C, 0x8360, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E6B8[6] = { 0x834B, 0x8343, 0x8357, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E6C4[6] = { 0x834B, 0x8360, 0x8383, 0x8381, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E6D0[6] = { 0x834A, 0x838F, 0x837B, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E6DC[6] = { 0x834B, 0x8393, 0x8356, 0x8383, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E6E8[6] = { 0x834C, 0x815B, 0x835A, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E6F4[6] = { 0x834C, 0x834A, 0x8357, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E700[6] = { 0x834C, 0x834F, 0x838B, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E70C[6] = { 0x834C, 0x8350, 0x8343, 0x8357, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E718[6] = { 0x834C, 0x8357, 0x838B, 0x8356, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E724[6] = { 0x834C, 0x8360, 0x834B, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E730[6] = { 0x834C, 0x8385, 0x8345, 0x8357, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E73C[6] = { 0x834C, 0x8393, 0x835E, 0x837D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E748[6] = { 0x834E, 0x815B, 0x838A, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E754[6] = { 0x834E, 0x838D, 0x8393, 0x837B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E760[6] = { 0x8352, 0x8345, 0x837D, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E76C[6] = { 0x8352, 0x815B, 0x837D, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E778[6] = { 0x8352, 0x834A, 0x8343, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E784[6] = { 0x8352, 0x8364, 0x834A, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E790[6] = { 0x8355, 0x815B, 0x8381, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E79C[6] = { 0x8354, 0x8343, 0x836E, 0x8365, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E7A8[6] = { 0x8354, 0x8393, 0x8358, 0x8350, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E7B4[6] = { 0x8356, 0x8369, 0x8357, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E7C0[6] = { 0x8357, 0x8376, 0x8356, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E7CC[6] = { 0x8356, 0x8383, 0x835A, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E7D8[6] = { 0x8357, 0x8387, 0x8345, 0x8374, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E7E4[6] = { 0x8357, 0x8387, 0x8350, 0x8363, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E7F0[6] = { 0x8357, 0x8387, 0x8352, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E7FC[6] = { 0x8356, 0x8387, 0x8357, 0x8387, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E808[6] = { 0x8358, 0x834A, 0x8367, 0x838D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E814[6] = { 0x8358, 0x8379, 0x838B, 0x837D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E820[6] = { 0x8359, 0x838A, 0x835A, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E82C[6] = { 0x835A, 0x8343, 0x8347, 0x834C, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E838[6] = { 0x835A, 0x8343, 0x8352, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E844[6] = { 0x835A, 0x8343, 0x836E, 0x834E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E850[6] = { 0x835A, 0x8362, 0x834E, 0x8358, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E85C[6] = { 0x835A, 0x8393, 0x8357, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E868[6] = { 0x835A, 0x8393, 0x8359, 0x838A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E874[6] = { 0x835C, 0x8345, 0x8357, 0x8374, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E880[6] = { 0x835E, 0x8353, 0x8354, 0x834E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E88C[6] = { 0x835E, 0x837D, 0x834C, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E898[6] = { 0x835E, 0x838A, 0x836F, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E8A4[6] = { 0x835F, 0x8393, 0x8352, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E8B0[6] = { 0x835E, 0x8393, 0x837C, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E8BC[6] = { 0x8360, 0x8387, 0x8345, 0x838A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E8C8[6] = { 0x8360, 0x8393, 0x834A, 0x8358, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E8D4[6] = { 0x8360, 0x8393, 0x8360, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E8E0[6] = { 0x8366, 0x834A, 0x8360, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E8EC[6] = { 0x8365, 0x8393, 0x837B, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E8F8[6] = { 0x8368, 0x8345, 0x8365, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E904[6] = { 0x8367, 0x8345, 0x8369, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E910[6] = { 0x8368, 0x834C, 0x8385, 0x835C, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E91C[6] = { 0x8368, 0x834C, 0x8385, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E928[6] = { 0x8368, 0x8381, 0x834E, 0x8389, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E934[6] = { 0x8368, 0x8382, 0x8362, 0x835E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E940[6] = { 0x8368, 0x8382, 0x8362, 0x8365, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E94C[6] = { 0x8368, 0x8382, 0x8362, 0x8367, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E958[6] = { 0x8367, 0x838B, 0x8347, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E964[6] = { 0x8369, 0x834A, 0x835F, 0x8356, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E970[6] = { 0x8369, 0x8393, 0x835A, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E97C[6] = { 0x836A, 0x8352, 0x8388, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E988[6] = { 0x836B, 0x837D, 0x8362, 0x834C, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E994[6] = { 0x836B, 0x838C, 0x836B, 0x838C, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E9A0[6] = { 0x836F, 0x8340, 0x834D, 0x8369, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E9AC[6] = { 0x836F, 0x815B, 0x8357, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E9B8[6] = { 0x8370, 0x8343, 0x8359, 0x838A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E9C4[6] = { 0x8370, 0x8343, 0x82B8, 0x82E8, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E9D0[6] = { 0x836F, 0x8343, 0x8368, 0x834E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E9DC[6] = { 0x836E, 0x8343, 0x837E, 0x8358, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E9E8[6] = { 0x836F, 0x8360, 0x8387, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031E9F4[6] = { 0x8370, 0x8393, 0x8370, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA00[6] = { 0x8372, 0x815B, 0x8360, 0x834E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA0C[6] = { 0x8371, 0x8362, 0x834C, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA18[6] = { 0x8373, 0x8393, 0x8354, 0x838D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA24[6] = { 0x8374, 0x8340, 0x8362, 0x834E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA30[6] = { 0x8374, 0x834F, 0x8356, 0x8383, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA3C[6] = { 0x8375, 0x8354, 0x8343, 0x834E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA48[6] = { 0x8375, 0x835E, 0x836F, 0x8352, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA54[6] = { 0x8374, 0x838D, 0x8345, 0x8357, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA60[6] = { 0x8377, 0x838B, 0x8379, 0x8358, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA6C[6] = { 0x8377, 0x838D, 0x8343, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA78[6] = { 0x837A, 0x8345, 0x8350, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA84[6] = { 0x837A, 0x815B, 0x8350, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA90[6] = { 0x837A, 0x834E, 0x835A, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EA9C[6] = { 0x837C, 0x8352, 0x8360, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EAA8[6] = { 0x837C, 0x8352, 0x8379, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EAB4[6] = { 0x837C, 0x838A, 0x8352, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EAC0[6] = { 0x837D, 0x8393, 0x8357, 0x838B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EACC[6] = { 0x837E, 0x8363, 0x834E, 0x8360, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EAD8[6] = { 0x837E, 0x8363, 0x834E, 0x8389, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EAE4[6] = { 0x837E, 0x8363, 0x8352, 0x8356, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EAF0[6] = { 0x8381, 0x8362, 0x834A, 0x8360, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EAFC[6] = { 0x8382, 0x8345, 0x8357, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB08[6] = { 0x8382, 0x8393, 0x8382, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB14[6] = { 0x8384, 0x8389, 0x82B9, 0x82EB, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB20[6] = { 0x8384, 0x838A, 0x8352, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB2C[6] = { 0x8384, 0x838A, 0x8354, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB38[6] = { 0x8384, 0x838A, 0x8360, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB44[6] = { 0x8384, 0x838A, 0x837D, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB50[6] = { 0x8384, 0x8393, 0x834C, 0x815B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB5C[6] = { 0x8388, 0x8343, 0x8388, 0x8343, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB68[6] = { 0x8388, 0x8363, 0x8341, 0x8356, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB74[6] = { 0x8389, 0x8366, 0x8342, 0x8393, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB80[6] = { 0x8389, 0x8393, 0x8352, 0x8345, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB8C[6] = { 0x838D, 0x8393, 0x8370, 0x838A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EB98[6] = { 0x8341, 0x8343, 0x836B, 0x8357, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EBA4[6] = { 0x8341, 0x834C, 0x8381, 0x834E, 0x8389, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EBB0[6] = { 0x8341, 0x838B, 0x834A, 0x8343, 0x835F, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EBBC[6] = { 0x8343, 0x834C, 0x8388, 0x836F, 0x8343, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EBC8[6] = { 0x8343, 0x835A, 0x8352, 0x8357, 0x834C, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EBD4[6] = { 0x8343, 0x836B, 0x8352, 0x838D, 0x8356, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EBE0[6] = { 0x8343, 0x836B, 0x8353, 0x838D, 0x8356, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EBEC[6] = { 0x8343, 0x836B, 0x8357, 0x836A, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EBF8[6] = { 0x8345, 0x837D, 0x836D, 0x837A, 0x836C, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC04[6] = { 0x8347, 0x8358, 0x834C, 0x8382, 0x815B, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC10[6] = { 0x8347, 0x8371, 0x8381, 0x837D, 0x838B, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC1C[6] = { 0x8349, 0x8356, 0x8382, 0x8368, 0x838A, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC28[6] = { 0x8349, 0x8360, 0x8383, 0x834E, 0x837E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC34[6] = { 0x8349, 0x8369, 0x8379, 0x8362, 0x8367, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC40[6] = { 0x834A, 0x8354, 0x8362, 0x834A, 0x834C, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC4C[6] = { 0x834A, 0x835E, 0x8365, 0x8349, 0x8360, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC58[6] = { 0x834A, 0x8369, 0x8363, 0x8393, 0x837B, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC64[6] = { 0x834A, 0x838F, 0x835F, 0x837B, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC70[6] = { 0x834A, 0x838F, 0x8380, 0x8352, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC7C[6] = { 0x834C, 0x8357, 0x8387, 0x8345, 0x8343, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC88[6] = { 0x834C, 0x8365, 0x8342, 0x834B, 0x8343, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EC94[6] = { 0x834C, 0x8387, 0x8345, 0x8357, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ECA0[6] = { 0x834C, 0x8393, 0x8353, 0x838D, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ECAC[6] = { 0x834E, 0x837E, 0x8367, 0x838A, 0x8384, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ECB8[6] = { 0x834E, 0x8389, 0x837E, 0x8357, 0x8341, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ECC4[6] = { 0x834E, 0x838A, 0x8367, 0x838A, 0x8358, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ECD0[6] = { 0x8350, 0x8367, 0x8345, 0x8357, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ECDC[6] = { 0x8351, 0x8393, 0x8360, 0x8357, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ECE8[6] = { 0x8353, 0x8345, 0x8372, 0x8387, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ECF4[6] = { 0x8353, 0x8355, 0x8343, 0x8356, 0x8387, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED00[6] = { 0x8357, 0x8353, 0x834E, 0x836F, 0x8389, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED0C[6] = { 0x8356, 0x8387, 0x834E, 0x8352, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED18[6] = { 0x8357, 0x8387, 0x8360, 0x8385, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED24[6] = { 0x8357, 0x8393, 0x834F, 0x838F, 0x8343, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED30[6] = { 0x835A, 0x8343, 0x8372, 0x8387, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED3C[6] = { 0x835D, 0x836B, 0x8362, 0x8365, 0x838B, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED48[6] = { 0x835F, 0x8362, 0x8360, 0x837D, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED54[6] = { 0x835E, 0x8393, 0x835C, 0x834C, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED60[6] = { 0x8360, 0x8347, 0x8349, 0x834E, 0x838C, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED6C[6] = { 0x8360, 0x8383, 0x8393, 0x8352, 0x838D, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED78[6] = { 0x8360, 0x8387, 0x8362, 0x8370, 0x838A, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED84[6] = { 0x8360, 0x8387, 0x8370, 0x815B, 0x838A, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED90[6] = { 0x8368, 0x8345, 0x838F, 0x8360, 0x834E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031ED9C[6] = { 0x8367, 0x8354, 0x8363, 0x836A, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EDA8[6] = { 0x8368, 0x8354, 0x837D, 0x838F, 0x838A, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EDB4[6] = { 0x8367, 0x838B, 0x8352, 0x8374, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EDC0[6] = { 0x836A, 0x8387, 0x8345, 0x8368, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EDCC[6] = { 0x836F, 0x8340, 0x815B, 0x8357, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EDD8[6] = { 0x836F, 0x8343, 0x8356, 0x8385, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EDE4[6] = { 0x836F, 0x834A, 0x8360, 0x8387, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EDF0[6] = { 0x8374, 0x8346, 0x8389, 0x8360, 0x8349, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EDFC[6] = { 0x8375, 0x8389, 0x834E, 0x837E, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE08[6] = { 0x8374, 0x838D, 0x8345, 0x8356, 0x8383, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE14[6] = { 0x837A, 0x836C, 0x8371, 0x838D, 0x8343, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE20[6] = { 0x837B, 0x8377, 0x837E, 0x8341, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE2C[6] = { 0x837D, 0x834A, 0x8369, 0x8343, 0x8374, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE38[6] = { 0x837D, 0x838A, 0x8374, 0x8340, 0x8369, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE44[6] = { 0x837D, 0x8393, 0x8356, 0x8385, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE50[6] = { 0x837E, 0x834A, 0x8343, 0x8352, 0x834E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE5C[6] = { 0x8381, 0x834E, 0x8389, 0x8345, 0x8360, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE68[6] = { 0x8381, 0x834E, 0x8389, 0x836E, 0x8393, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE74[6] = { 0x8384, 0x834E, 0x8360, 0x8385, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE80[6] = { 0x8384, 0x8375, 0x836A, 0x8389, 0x837E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE8C[6] = { 0x8389, 0x8343, 0x8372, 0x8387, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EE98[6] = { 0x8389, 0x8375, 0x837A, 0x8365, 0x838B, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EEA4[6] = { 0x838A, 0x8393, 0x8372, 0x8387, 0x8345, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EEB0[6] = { 0x8260, 0x826D, 0x8260, 0x826B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EEBC[6] = { 0x8260, 0x826D, 0x8274, 0x8272, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EEC8[6] = { 0x8260, 0x8271, 0x8272, 0x8264, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EED4[6] = { 0x8261, 0x8274, 0x8272, 0x8274, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EEE0[6] = { 0x8262, 0x826B, 0x8268, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EEEC[6] = { 0x8262, 0x826E, 0x8262, 0x826A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EEF8[6] = { 0x8262, 0x826E, 0x826E, 0x826D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF04[6] = { 0x8262, 0x8274, 0x826D, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF10[6] = { 0x8263, 0x8260, 0x826C, 0x826D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF1C[6] = { 0x8263, 0x8268, 0x8262, 0x826A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF28[6] = { 0x8263, 0x8278, 0x826A, 0x8264, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF34[6] = { 0x8265, 0x8196, 0x8196, 0x826A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF40[6] = { 0x8265, 0x817E, 0x817E, 0x826A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF4C[6] = { 0x8265, 0x8274, 0x8262, 0x826A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF58[6] = { 0x8266, 0x826E, 0x826E, 0x826A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF64[6] = { 0x8266, 0x8271, 0x826E, 0x8264, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF70[6] = { 0x8267, 0x8264, 0x826B, 0x826B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF7C[6] = { 0x8269, 0x8268, 0x8279, 0x8279, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF88[6] = { 0x826A, 0x8260, 0x8261, 0x826E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EF94[6] = { 0x826A, 0x8268, 0x826A, 0x8264, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EFA0[6] = { 0x826A, 0x826B, 0x8268, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EFAC[6] = { 0x826A, 0x8274, 0x826D, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EFB8[6] = { 0x826E, 0x8272, 0x8267, 0x8268, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EFC4[6] = { 0x826F, 0x8268, 0x8272, 0x8272, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EFD0[6] = { 0x826F, 0x826E, 0x8271, 0x826D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EFDC[6] = { 0x8270, 0x8274, 0x8268, 0x826C, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EFE8[6] = { 0x8271, 0x8260, 0x826F, 0x8264, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031EFF4[6] = { 0x8272, 0x8267, 0x8196, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F000[6] = { 0x8272, 0x8267, 0x817E, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F00C[6] = { 0x8272, 0x8267, 0x8268, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F018[6] = { 0x8272, 0x826B, 0x8274, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F024[6] = { 0x8273, 0x8268, 0x8273, 0x8272, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F030[6] = { 0x8273, 0x8276, 0x8260, 0x8273, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F03C[6] = { 0x8278, 0x826E, 0x8273, 0x8274, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F048[6] = { 0x8261, 0x8260, 0x826D, 0x8263, 0x8260, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F054[6] = { 0x8261, 0x8268, 0x826A, 0x826A, 0x826E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F060[6] = { 0x8261, 0x8268, 0x8273, 0x8262, 0x8267, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F06C[6] = { 0x8261, 0x826E, 0x826D, 0x8264, 0x8271, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F078[6] = { 0x8262, 0x8267, 0x8268, 0x826D, 0x826A, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F084[6] = { 0x8263, 0x8260, 0x8271, 0x826A, 0x8278, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F090[6] = { 0x8263, 0x8268, 0x826B, 0x8263, 0x826E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F09C[6] = { 0x8263, 0x826E, 0x8269, 0x8268, 0x826D, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F0A8[6] = { 0x8263, 0x826E, 0x826A, 0x826E, 0x8274, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F0B4[6] = { 0x8264, 0x8260, 0x8273, 0x826C, 0x8264, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F0C0[6] = { 0x8265, 0x8264, 0x826B, 0x8262, 0x8267, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F0CC[6] = { 0x8265, 0x8274, 0x8266, 0x826B, 0x8278, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F0D8[6] = { 0x8265, 0x8274, 0x826A, 0x8264, 0x826D, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F0E4[6] = { 0x8267, 0x8268, 0x826D, 0x8268, 0x826D, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F0F0[6] = { 0x8268, 0x8279, 0x8260, 0x8271, 0x8268, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F0FC[6] = { 0x8269, 0x826E, 0x826A, 0x826E, 0x8274, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F108[6] = { 0x826A, 0x8260, 0x8261, 0x826E, 0x8274, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F114[6] = { 0x826A, 0x8264, 0x8273, 0x826E, 0x8274, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F120[6] = { 0x826A, 0x8268, 0x826A, 0x8264, 0x8268, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F12C[6] = { 0x826C, 0x8260, 0x826D, 0x826A, 0x826E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F138[6] = { 0x826C, 0x8278, 0x8260, 0x8272, 0x8272, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F144[6] = { 0x826D, 0x8268, 0x8266, 0x8266, 0x8260, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F150[6] = { 0x826D, 0x8268, 0x826D, 0x826F, 0x8274, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F15C[6] = { 0x826E, 0x826A, 0x8260, 0x826C, 0x8264, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F168[6] = { 0x826E, 0x826C, 0x8264, 0x826A, 0x826E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F174[6] = { 0x826E, 0x826D, 0x8261, 0x826E, 0x8274, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F180[6] = { 0x826F, 0x8264, 0x826D, 0x8268, 0x8272, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F18C[6] = { 0x826F, 0x8271, 0x8268, 0x8262, 0x826A, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F198[6] = { 0x826F, 0x8274, 0x8272, 0x8272, 0x8278, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F1A4[6] = { 0x8270, 0x8274, 0x8264, 0x8264, 0x8271, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F1B0[6] = { 0x8272, 0x8264, 0x826C, 0x8264, 0x826D, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F1BC[6] = { 0x8273, 0x8268, 0x8263, 0x8263, 0x8278, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F1C8[6] = { 0x8273, 0x8268, 0x826D, 0x8261, 0x8260, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F1D4[6] = { 0x8273, 0x8268, 0x8273, 0x8273, 0x8278, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F1E0[6] = { 0x8273, 0x8274, 0x826D, 0x8261, 0x826E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F1EC[6] = { 0x8276, 0x8267, 0x826E, 0x8271, 0x8264, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F1F8[6] = { 0x8278, 0x826E, 0x8273, 0x8272, 0x8274, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F204[6] = { 0x8281, 0x828E, 0x8281, 0x828C, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F210[6] = { 0x8281, 0x828E, 0x8295, 0x8293, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F21C[6] = { 0x8281, 0x8292, 0x8293, 0x8285, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F228[6] = { 0x8282, 0x8295, 0x8293, 0x8295, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F234[6] = { 0x8283, 0x828C, 0x8289, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F240[6] = { 0x8283, 0x828F, 0x8283, 0x828B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F24C[6] = { 0x8283, 0x828F, 0x828F, 0x828E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F258[6] = { 0x8283, 0x8295, 0x828E, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F264[6] = { 0x8284, 0x8281, 0x828D, 0x828E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F270[6] = { 0x8284, 0x8289, 0x8283, 0x828B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F27C[6] = { 0x8284, 0x8299, 0x828B, 0x8285, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F288[6] = { 0x8286, 0x8196, 0x8196, 0x828B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F294[6] = { 0x8286, 0x817E, 0x817E, 0x828B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F2A0[6] = { 0x8286, 0x8295, 0x8283, 0x828B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F2AC[6] = { 0x8287, 0x828F, 0x828F, 0x828B, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F2B8[6] = { 0x8287, 0x8292, 0x828F, 0x8285, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F2C4[6] = { 0x8288, 0x8285, 0x828C, 0x828C, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F2D0[6] = { 0x828A, 0x8289, 0x829A, 0x829A, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F2DC[6] = { 0x828B, 0x8281, 0x8282, 0x828F, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F2E8[6] = { 0x828B, 0x8289, 0x828B, 0x8285, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F2F4[6] = { 0x828B, 0x828C, 0x8289, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F300[6] = { 0x828B, 0x8295, 0x828E, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F30C[6] = { 0x828F, 0x8293, 0x8288, 0x8289, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F318[6] = { 0x8290, 0x8289, 0x8293, 0x8293, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F324[6] = { 0x8290, 0x828F, 0x8292, 0x828E, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F330[6] = { 0x8291, 0x8295, 0x8289, 0x828D, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F33C[6] = { 0x8292, 0x8281, 0x8290, 0x8285, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F348[6] = { 0x8293, 0x8288, 0x8196, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F354[6] = { 0x8293, 0x8288, 0x817E, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F360[6] = { 0x8293, 0x8288, 0x8289, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F36C[6] = { 0x8293, 0x828C, 0x8295, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F378[6] = { 0x8294, 0x8289, 0x8294, 0x8293, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F384[6] = { 0x8294, 0x8297, 0x8281, 0x8294, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F390[6] = { 0x8299, 0x828F, 0x8294, 0x8295, 0, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F39C[6] = { 0x8282, 0x8281, 0x828E, 0x8284, 0x8281, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F3A8[6] = { 0x8282, 0x8289, 0x828B, 0x828B, 0x828F, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F3B4[6] = { 0x8282, 0x8289, 0x8294, 0x8283, 0x8288, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F3C0[6] = { 0x8282, 0x828F, 0x828E, 0x8285, 0x8292, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F3CC[6] = { 0x8283, 0x8288, 0x8289, 0x828E, 0x828B, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F3D8[6] = { 0x8284, 0x8281, 0x8292, 0x828B, 0x8299, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F3E4[6] = { 0x8284, 0x8289, 0x828C, 0x8284, 0x828F, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F3F0[6] = { 0x8284, 0x828F, 0x828A, 0x8289, 0x828E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F3FC[6] = { 0x8284, 0x828F, 0x828B, 0x828F, 0x8295, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F408[6] = { 0x8285, 0x8281, 0x8294, 0x828D, 0x8285, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F414[6] = { 0x8286, 0x8285, 0x828C, 0x8283, 0x8288, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F420[6] = { 0x8286, 0x8295, 0x8287, 0x828C, 0x8299, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F42C[6] = { 0x8286, 0x8295, 0x828B, 0x8285, 0x828E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F438[6] = { 0x8288, 0x8289, 0x828E, 0x8289, 0x828E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F444[6] = { 0x8289, 0x829A, 0x8281, 0x8292, 0x8289, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F450[6] = { 0x828A, 0x828F, 0x828B, 0x828F, 0x8295, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F45C[6] = { 0x828B, 0x8281, 0x8282, 0x828F, 0x8295, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F468[6] = { 0x828B, 0x8285, 0x8294, 0x828F, 0x8295, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F474[6] = { 0x828B, 0x8289, 0x828B, 0x8285, 0x8289, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F480[6] = { 0x828D, 0x8281, 0x828E, 0x828B, 0x828F, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F48C[6] = { 0x828D, 0x8299, 0x8281, 0x8293, 0x8293, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F498[6] = { 0x828E, 0x8289, 0x8287, 0x8287, 0x8281, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F4A4[6] = { 0x828E, 0x8289, 0x828E, 0x8290, 0x8295, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F4B0[6] = { 0x828F, 0x828B, 0x8281, 0x828D, 0x8285, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F4BC[6] = { 0x828F, 0x828D, 0x8285, 0x828B, 0x828F, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F4C8[6] = { 0x828F, 0x828E, 0x8282, 0x828F, 0x8295, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F4D4[6] = { 0x8290, 0x8285, 0x828E, 0x8289, 0x8293, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F4E0[6] = { 0x8290, 0x8292, 0x8289, 0x8283, 0x828B, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F4EC[6] = { 0x8290, 0x8295, 0x8293, 0x8293, 0x8299, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F4F8[6] = { 0x8291, 0x8295, 0x8285, 0x8285, 0x8292, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F504[6] = { 0x8293, 0x8285, 0x828D, 0x8285, 0x828E, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F510[6] = { 0x8294, 0x8289, 0x8284, 0x8284, 0x8299, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F51C[6] = { 0x8294, 0x8289, 0x828E, 0x8282, 0x8281, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F528[6] = { 0x8294, 0x8289, 0x8294, 0x8294, 0x8299, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F534[6] = { 0x8294, 0x8295, 0x828E, 0x8282, 0x828F, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F540[6] = { 0x8297, 0x8288, 0x828F, 0x8292, 0x8285, 0 };
-const unsigned short NameCheck_CardName_rodata_8031F54C[6] = { 0x8299, 0x828F, 0x8294, 0x8293, 0x8295, 0 };
 /* banned-word table: anchor + 0x72E8, read by NameCheck_ScanBannedWords */
 static const char *const sBannedWords[1067] = {
-    (const char *)"\202\240\202\251",
-    (const char *)"\202\240\202\334",
-    (const char *)"\202\246\202\275",
-    (const char *)"\202\246\202\353",
-    (const char *)"\202\250\202\265",
-    (const char *)"\202\252\202\263",
-    (const char *)"\202\251\202\332",
-    (const char *)"\202\253\202\277",
-    (const char *)"\202\255\202\273",
-    (const char *)"\202\260\202\267",
-    (const char *)"\202\260\202\332",
-    (const char *)"\202\260\202\353",
-    (const char *)"\202\261\202\257",
-    (const char *)"\202\263\202\302",
-    (const char *)"\202\266\202\242",
-    (const char *)"\202\265\202\255",
-    (const char *)"\202\265\202\312",
-    (const char *)"\202\265\202\313",
-    (const char *)"\202\267\202\257",
-    (const char *)"\202\277\202\321",
-    (const char *)"\202\305\202\251",
-    (const char *)"\202\305\202\324",
-    (const char *)"\202\307\202\342",
-    (const char *)"\202\311\202\276",
-    (const char *)"\202\315\202\260",
-    (const char *)"\202\320\202\340",
-    (const char *)"\202\323\202\256",
-    (const char *)"\202\324\202\267",
-    (const char *)"\202\324\202\302",
-    (const char *)"\202\332\202\244",
-    (const char *)"\202\331\202\340",
-    (const char *)"\202\334\202\347",
-    (const char *)"\202\335\202\261",
-    (const char *)"\202\346\202\302",
-    (const char *)"\202\352\202\270",
-    (const char *)"\202Q\202\262\202\244",
-    (const char *)"\202\240\202\310\202\351",
-    (const char *)"\202\240\202\312\202\267",
-    (const char *)"\202\240\202\361\202\334",
-    (const char *)"\202\242\202\264\202\350",
-    (const char *)"\202\242\202\274\202\255",
-    (const char *)"\202\242\202\335\202\361",
-    (const char *)"\202\244\202\346\202\255",
-    (const char *)"\202\244\202\361\202\261",
-    (const char *)"\202\244\202\361\202\277",
-    (const char *)"\202\246\202O\202\277",
-    (const char *)"\202\246\202\217\202\277",
-    (const char *)"\202\246\202n\202\277",
-    (const char *)"\202\246\201~\202\277",
-    (const char *)"\202\246\201\226\202\277",
-    (const char *)"\202\246\201\236\202\277",
-    (const char *)"\202\246\202\242\202\270",
-    (const char *)"\202\246\202\353\202\242",
-    (const char *)"\202\246\202\353\202\267",
-    (const char *)"\202\250\202O\202\261",
-    (const char *)"\202\250\202\217\202\261",
-    (const char *)"\202\250\202n\202\261",
-    (const char *)"\202\250\201~\202\261",
-    (const char *)"\202\250\201\226\202\261",
-    (const char *)"\202\250\201\236\202\261",
-    (const char *)"\202\250\202\251\202\267",
-    (const char *)"\202\250\202\251\202\337",
-    (const char *)"\202\250\202\263\202\313",
-    (const char *)"\202\250\202\310\202\311",
-    (const char *)"\202\250\202\337\202\261",
-    (const char *)"\202\250\202\355\202\242",
-    (const char *)"\202\252\202\242\202\277",
-    (const char *)"\202\251\202\262\202\342",
-    (const char *)"\202\251\202\275\202\242",
-    (const char *)"\202\251\202\275\202\355",
-    (const char *)"\202\251\202\332\202\244",
-    (const char *)"\202\252\202\332\202\244",
-    (const char *)"\202\251\202\355\202\275",
-    (const char *)"\202\253\202\306\202\244",
-    (const char *)"\202\254\202\345\202\323",
-    (const char *)"\202\255\202\270\202\342",
-    (const char *)"\202\255\202\276\202\350",
-    (const char *)"\202\255\202\302\202\342",
-    (const char *)"\202\255\202\361\202\311",
-    (const char *)"\202\257\202\242\202\252",
-    (const char *)"\202\260\202\266\202\345",
-    (const char *)"\202\260\202\275\202\342",
-    (const char *)"\202\257\202\306\202\244",
-    (const char *)"\202\260\202\310\202\361",
-    (const char *)"\202\261\202\244\202\323",
-    (const char *)"\202\261\202\266\202\253",
-    (const char *)"\202\261\202\274\202\244",
-    (const char *)"\202\262\202\335\202\342",
-    (const char *)"\202\261\202\353\202\265",
-    (const char *)"\202\261\202\353\202\267",
-    (const char *)"\202\261\202\353\202\271",
-    (const char *)"\202\263\202\242\202\255",
-    (const char *)"\202\264\202\254\202\361",
-    (const char *)"\202\263\202\346\202\255",
-    (const char *)"\202\264\202\351\202\342",
-    (const char *)"\202\263\202\361\202\316",
-    (const char *)"\202\266\202\263\202\302",
-    (const char *)"\202\265\202\302\202\261",
-    (const char *)"\202\265\202\311\202\361",
-    (const char *)"\202\266\202\342\202\350",
-    (const char *)"\202\266\202\344\201[",
-    (const char *)"\202\265\202\344\202\255",
-    (const char *)"\202\265\202\347\202\261",
-    (const char *)"\202\267\202\334\202\275",
-    (const char *)"\202\271\202\242\202\253",
-    (const char *)"\202\271\202\242\202\265",
-    (const char *)"\202\271\202\336\202\265",
-    (const char *)"\202\273\202\277\202\361",
-    (const char *)"\202\275\202\263\202\302",
-    (const char *)"\202\277\202O\202\261",
-    (const char *)"\202\277\202\217\202\261",
-    (const char *)"\202\277\202n\202\261",
-    (const char *)"\202\277\201~\202\261",
-    (const char *)"\202\277\201\226\202\261",
-    (const char *)"\202\277\201\236\202\261",
-    (const char *)"\202\277\202O\202\333",
-    (const char *)"\202\277\202\217\202\333",
-    (const char *)"\202\277\202n\202\333",
-    (const char *)"\202\277\201~\202\333",
-    (const char *)"\202\277\201\226\202\333",
-    (const char *)"\202\277\201\236\202\333",
-    (const char *)"\202\277\202\255\202\321",
-    (const char *)"\202\277\202\261\202\244",
-    (const char *)"\202\277\202\266\202\345",
-    (const char *)"\202\277\202\267\202\266",
-    (const char *)"\202\277\202\345\202\361",
-    (const char *)"\202\277\202\346\202\361",
-    (const char *)"\202\277\202\361\202\260",
-    (const char *)"\202\277\202\361\202\261",
-    (const char *)"\202\277\202\361\202\316",
-    (const char *)"\202\277\202\361\202\333",
-    (const char *)"\202\302\202\361\202\332",
-    (const char *)"\202\304\202\261\202\253",
-    (const char *)"\202\305\202\302\202\277",
-    (const char *)"\202\306\202\246\202\253",
-    (const char *)"\202\307\202\251\202\275",
-    (const char *)"\202\307\202\261\202\244",
-    (const char *)"\202\306\202\261\202\342",
-    (const char *)"\202\306\202\263\202\302",
-    (const char *)"\202\307\202\266\202\361",
-    (const char *)"\202\307\202\340\202\350",
-    (const char *)"\202\307\202\340\202\351",
-    (const char *)"\202\306\202\351\202\261",
-    (const char *)"\202\307\202\352\202\242",
-    (const char *)"\202\310\202\242\202\277",
-    (const char *)"\202\310\202\250\202\361",
-    (const char *)"\202\310\202\277\202\267",
-    (const char *)"\202\311\202\252\202\240",
-    (const char *)"\202\311\202\252\201[",
-    (const char *)"\202\311\202\255\202\342",
-    (const char *)"\202\311\202\256\202\353",
-    (const char *)"\202\311\202\262\202\244",
-    (const char *)"\202\311\202\361\202\323",
-    (const char *)"\202\311\202\361\202\325",
-    (const char *)"\202\312\201[\202\307",
-    (const char *)"\202\314\202\244\202\323",
-    (const char *)"\202\315\202\240\202\323",
-    (const char *)"\202\315\201[\202\323",
-    (const char *)"\202\316\202\242\202\275",
-    (const char *)"\202\316\202\254\202\310",
-    (const char *)"\202\316\202\255\202\242",
-    (const char *)"\202\315\202\255\202\277",
-    (const char *)"\202\316\202\275\202\342",
-    (const char *)"\202\316\202\304\202\242",
-    (const char *)"\202\316\202\361\202\276",
-    (const char *)"\202\315\202\361\202\316",
-    (const char *)"\202\317\202\361\202\334",
-    (const char *)"\202\320\202\266\202\350",
-    (const char *)"\202\321\202\266\202\361",
-    (const char *)"\202\321\202\301\202\261",
-    (const char *)"\202\321\202\302\202\261",
-    (const char *)"\202\320\202\311\202\361",
-    (const char *)"\202\323\202\245\202\347",
-    (const char *)"\202\323\202\246\202\347",
-    (const char *)"\202\323\202\257\202\242",
-    (const char *)"\202\324\202\347\202\255",
-    (const char *)"\202\326\202\253\202\277",
-    (const char *)"\202\330\202\311\202\267",
-    (const char *)"\202\332\202\244\202\270",
-    (const char *)"\202\332\202\301\202\253",
-    (const char *)"\202\331\202\323\202\351",
-    (const char *)"\202\331\202\361\202\307",
-    (const char *)"\202\334\202O\202\261",
-    (const char *)"\202\334\202\217\202\261",
-    (const char *)"\202\334\202n\202\261",
-    (const char *)"\202\334\201~\202\261",
-    (const char *)"\202\334\201\226\202\261",
-    (const char *)"\202\334\201\236\202\261",
-    (const char *)"\202\334\202\342\202\255",
-    (const char *)"\202\334\202\361\202\260",
-    (const char *)"\202\334\202\361\202\261",
-    (const char *)"\202\335\202\324\202\361",
-    (const char *)"\202\336\202\271\202\242",
-    (const char *)"\202\337\202\251\202\257",
-    (const char *)"\202\337\202\255\202\347",
-    (const char *)"\202\337\202\361\202\267",
-    (const char *)"\202\342\202\255\202\264",
-    (const char *)"\202\342\202\261\202\324",
-    (const char *)"\202\342\202\316\202\242",
-    (const char *)"\202\346\202\316\202\242",
-    (const char *)"\202\346\202\350\202\337",
-    (const char *)"\202\352\202\242\202\325",
-    (const char *)"\202\353\202\244\202\316",
-    (const char *)"\202\353\202\267\202\257",
-    (const char *)"\202\355\202\254\202\310",
-    (const char *)NameCheck_CardName_rodata_8031DC68,
-    (const char *)NameCheck_CardName_rodata_8031DC74,
-    (const char *)NameCheck_CardName_rodata_8031DC80,
-    (const char *)NameCheck_CardName_rodata_8031DC8C,
-    (const char *)NameCheck_CardName_rodata_8031DC98,
-    (const char *)NameCheck_CardName_rodata_8031DCA4,
-    (const char *)NameCheck_CardName_rodata_8031DCB0,
-    (const char *)NameCheck_CardName_rodata_8031DCBC,
-    (const char *)NameCheck_CardName_rodata_8031DCC8,
-    (const char *)NameCheck_CardName_rodata_8031DCD4,
-    (const char *)NameCheck_CardName_rodata_8031DCE0,
-    (const char *)NameCheck_CardName_rodata_8031DCEC,
-    (const char *)NameCheck_CardName_rodata_8031DCF8,
-    (const char *)NameCheck_CardName_rodata_8031DD04,
-    (const char *)NameCheck_CardName_rodata_8031DD10,
-    (const char *)NameCheck_CardName_rodata_8031DD1C,
-    (const char *)NameCheck_CardName_rodata_8031DD28,
-    (const char *)NameCheck_CardName_rodata_8031DD34,
-    (const char *)NameCheck_CardName_rodata_8031DD40,
-    (const char *)NameCheck_CardName_rodata_8031DD4C,
-    (const char *)NameCheck_CardName_rodata_8031DD58,
-    (const char *)NameCheck_CardName_rodata_8031DD64,
-    (const char *)NameCheck_CardName_rodata_8031DD70,
-    (const char *)NameCheck_CardName_rodata_8031DD7C,
-    (const char *)NameCheck_CardName_rodata_8031DD88,
-    (const char *)NameCheck_CardName_rodata_8031DD94,
-    (const char *)NameCheck_CardName_rodata_8031DDA0,
-    (const char *)NameCheck_CardName_rodata_8031DDAC,
-    (const char *)NameCheck_CardName_rodata_8031DDB8,
-    (const char *)NameCheck_CardName_rodata_8031DDC4,
-    (const char *)NameCheck_CardName_rodata_8031DDD0,
-    (const char *)NameCheck_CardName_rodata_8031DDDC,
-    (const char *)NameCheck_CardName_rodata_8031DDE8,
-    (const char *)NameCheck_CardName_rodata_8031DDF4,
-    (const char *)NameCheck_CardName_rodata_8031DE00,
-    (const char *)NameCheck_CardName_rodata_8031DE0C,
-    (const char *)NameCheck_CardName_rodata_8031DE18,
-    (const char *)NameCheck_CardName_rodata_8031DE24,
-    (const char *)NameCheck_CardName_rodata_8031DE30,
-    (const char *)NameCheck_CardName_rodata_8031DE3C,
-    (const char *)NameCheck_CardName_rodata_8031DE48,
-    (const char *)NameCheck_CardName_rodata_8031DE54,
-    (const char *)NameCheck_CardName_rodata_8031DE60,
-    (const char *)NameCheck_CardName_rodata_8031DE6C,
-    (const char *)NameCheck_CardName_rodata_8031DE78,
-    (const char *)NameCheck_CardName_rodata_8031DE84,
-    (const char *)NameCheck_CardName_rodata_8031DE90,
-    (const char *)NameCheck_CardName_rodata_8031DE9C,
-    (const char *)NameCheck_CardName_rodata_8031DEA8,
-    (const char *)NameCheck_CardName_rodata_8031DEB4,
-    (const char *)NameCheck_CardName_rodata_8031DEC0,
-    (const char *)NameCheck_CardName_rodata_8031DECC,
-    (const char *)NameCheck_CardName_rodata_8031DED8,
-    (const char *)NameCheck_CardName_rodata_8031DEE4,
-    (const char *)NameCheck_CardName_rodata_8031DEF0,
-    (const char *)NameCheck_CardName_rodata_8031DEFC,
-    (const char *)NameCheck_CardName_rodata_8031DF08,
-    (const char *)NameCheck_CardName_rodata_8031DF14,
-    (const char *)NameCheck_CardName_rodata_8031DF20,
-    (const char *)NameCheck_CardName_rodata_8031DF2C,
-    (const char *)NameCheck_CardName_rodata_8031DF38,
-    (const char *)NameCheck_CardName_rodata_8031DF44,
-    (const char *)NameCheck_CardName_rodata_8031DF50,
-    (const char *)NameCheck_CardName_rodata_8031DF5C,
-    (const char *)NameCheck_CardName_rodata_8031DF68,
-    (const char *)NameCheck_CardName_rodata_8031DF74,
-    (const char *)NameCheck_CardName_rodata_8031DF80,
-    (const char *)NameCheck_CardName_rodata_8031DF8C,
-    (const char *)NameCheck_CardName_rodata_8031DF98,
-    (const char *)NameCheck_CardName_rodata_8031DFA4,
-    (const char *)NameCheck_CardName_rodata_8031DFB0,
-    (const char *)NameCheck_CardName_rodata_8031DFBC,
-    (const char *)NameCheck_CardName_rodata_8031DFC8,
-    (const char *)NameCheck_CardName_rodata_8031DFD4,
-    (const char *)NameCheck_CardName_rodata_8031DFE0,
-    (const char *)NameCheck_CardName_rodata_8031DFEC,
-    (const char *)NameCheck_CardName_rodata_8031DFF8,
-    (const char *)NameCheck_CardName_rodata_8031E004,
-    (const char *)NameCheck_CardName_rodata_8031E010,
-    (const char *)NameCheck_CardName_rodata_8031E01C,
-    (const char *)NameCheck_CardName_rodata_8031E028,
-    (const char *)NameCheck_CardName_rodata_8031E034,
-    (const char *)NameCheck_CardName_rodata_8031E040,
-    (const char *)NameCheck_CardName_rodata_8031E04C,
-    (const char *)NameCheck_CardName_rodata_8031E058,
-    (const char *)NameCheck_CardName_rodata_8031E064,
-    (const char *)NameCheck_CardName_rodata_8031E070,
-    (const char *)NameCheck_CardName_rodata_8031E07C,
-    (const char *)NameCheck_CardName_rodata_8031E088,
-    (const char *)NameCheck_CardName_rodata_8031E094,
-    (const char *)NameCheck_CardName_rodata_8031E0A0,
-    (const char *)NameCheck_CardName_rodata_8031E0AC,
-    (const char *)NameCheck_CardName_rodata_8031E0B8,
-    (const char *)NameCheck_CardName_rodata_8031E0C4,
-    (const char *)NameCheck_CardName_rodata_8031E0D0,
-    (const char *)NameCheck_CardName_rodata_8031E0DC,
-    (const char *)NameCheck_CardName_rodata_8031E0E8,
-    (const char *)NameCheck_CardName_rodata_8031E0F4,
-    (const char *)NameCheck_CardName_rodata_8031E100,
-    (const char *)NameCheck_CardName_rodata_8031E10C,
-    (const char *)NameCheck_CardName_rodata_8031E118,
-    (const char *)NameCheck_CardName_rodata_8031E124,
-    (const char *)NameCheck_CardName_rodata_8031E130,
-    (const char *)NameCheck_CardName_rodata_8031E13C,
-    (const char *)NameCheck_CardName_rodata_8031E148,
-    (const char *)NameCheck_CardName_rodata_8031E154,
-    (const char *)NameCheck_CardName_rodata_8031E160,
-    (const char *)NameCheck_CardName_rodata_8031E16C,
-    (const char *)NameCheck_CardName_rodata_8031E178,
-    (const char *)NameCheck_CardName_rodata_8031E184,
-    (const char *)NameCheck_CardName_rodata_8031E190,
-    (const char *)NameCheck_CardName_rodata_8031E19C,
-    (const char *)NameCheck_CardName_rodata_8031E1A8,
-    (const char *)NameCheck_CardName_rodata_8031E1B4,
-    (const char *)NameCheck_CardName_rodata_8031E1C0,
-    (const char *)NameCheck_CardName_rodata_8031E1CC,
-    (const char *)NameCheck_CardName_rodata_8031E1D8,
-    (const char *)NameCheck_CardName_rodata_8031E1E4,
-    (const char *)NameCheck_CardName_rodata_8031E1F0,
-    (const char *)NameCheck_CardName_rodata_8031E1FC,
-    (const char *)NameCheck_CardName_rodata_8031E208,
-    (const char *)NameCheck_CardName_rodata_8031E214,
-    (const char *)NameCheck_CardName_rodata_8031E220,
-    (const char *)NameCheck_CardName_rodata_8031E22C,
-    (const char *)NameCheck_CardName_rodata_8031E238,
-    (const char *)NameCheck_CardName_rodata_8031E244,
-    (const char *)NameCheck_CardName_rodata_8031E250,
-    (const char *)NameCheck_CardName_rodata_8031E25C,
-    (const char *)NameCheck_CardName_rodata_8031E268,
-    (const char *)NameCheck_CardName_rodata_8031E274,
-    (const char *)NameCheck_CardName_rodata_8031E280,
-    (const char *)NameCheck_CardName_rodata_8031E28C,
-    (const char *)NameCheck_CardName_rodata_8031E298,
-    (const char *)NameCheck_CardName_rodata_8031E2A4,
-    (const char *)NameCheck_CardName_rodata_8031E2B0,
-    (const char *)NameCheck_CardName_rodata_8031E2BC,
-    (const char *)NameCheck_CardName_rodata_8031E2C8,
-    (const char *)NameCheck_CardName_rodata_8031E2D4,
-    (const char *)NameCheck_CardName_rodata_8031E2E0,
-    (const char *)NameCheck_CardName_rodata_8031E2EC,
-    (const char *)NameCheck_CardName_rodata_8031E2F8,
-    (const char *)NameCheck_CardName_rodata_8031E304,
-    (const char *)NameCheck_CardName_rodata_8031E310,
-    (const char *)NameCheck_CardName_rodata_8031E31C,
-    (const char *)NameCheck_CardName_rodata_8031E328,
-    (const char *)NameCheck_CardName_rodata_8031E334,
-    (const char *)NameCheck_CardName_rodata_8031E340,
-    (const char *)NameCheck_CardName_rodata_8031E34C,
-    (const char *)NameCheck_CardName_rodata_8031E358,
-    (const char *)NameCheck_CardName_rodata_8031E364,
-    (const char *)NameCheck_CardName_rodata_8031E370,
-    (const char *)NameCheck_CardName_rodata_8031E37C,
-    (const char *)NameCheck_CardName_rodata_8031E388,
-    (const char *)NameCheck_CardName_rodata_8031E394,
-    (const char *)NameCheck_CardName_rodata_8031E3A0,
-    (const char *)NameCheck_CardName_rodata_8031E3AC,
-    (const char *)NameCheck_CardName_rodata_8031E3B8,
-    (const char *)NameCheck_CardName_rodata_8031E3C4,
-    (const char *)NameCheck_CardName_rodata_8031E3D0,
-    (const char *)NameCheck_CardName_rodata_8031E3DC,
-    (const char *)NameCheck_CardName_rodata_8031E3E8,
-    (const char *)NameCheck_CardName_rodata_8031E3F4,
-    (const char *)NameCheck_CardName_rodata_8031E400,
-    (const char *)NameCheck_CardName_rodata_8031E40C,
-    (const char *)NameCheck_CardName_rodata_8031E418,
-    (const char *)NameCheck_CardName_rodata_8031E424,
-    (const char *)NameCheck_CardName_rodata_8031E430,
-    (const char *)NameCheck_CardName_rodata_8031E43C,
-    (const char *)NameCheck_CardName_rodata_8031E448,
-    (const char *)NameCheck_CardName_rodata_8031E454,
-    (const char *)NameCheck_CardName_rodata_8031E460,
-    (const char *)NameCheck_CardName_rodata_8031E46C,
-    (const char *)NameCheck_CardName_rodata_8031E478,
-    (const char *)NameCheck_CardName_rodata_8031E484,
-    (const char *)NameCheck_CardName_rodata_8031E490,
-    (const char *)NameCheck_CardName_rodata_8031E49C,
-    (const char *)NameCheck_CardName_rodata_8031E4A8,
-    (const char *)NameCheck_CardName_rodata_8031E4B4,
-    (const char *)NameCheck_CardName_rodata_8031E4C0,
-    (const char *)NameCheck_CardName_rodata_8031E4CC,
-    (const char *)NameCheck_CardName_rodata_8031E4D8,
-    (const char *)NameCheck_CardName_rodata_8031E4E4,
-    (const char *)NameCheck_CardName_rodata_8031E4F0,
-    (const char *)NameCheck_CardName_rodata_8031E4FC,
-    (const char *)NameCheck_CardName_rodata_8031E508,
-    (const char *)NameCheck_CardName_rodata_8031E514,
-    (const char *)NameCheck_CardName_rodata_8031E520,
-    (const char *)NameCheck_CardName_rodata_8031E52C,
-    (const char *)NameCheck_CardName_rodata_8031E538,
-    (const char *)NameCheck_CardName_rodata_8031E544,
-    (const char *)NameCheck_CardName_rodata_8031E550,
-    (const char *)NameCheck_CardName_rodata_8031E55C,
-    (const char *)NameCheck_CardName_rodata_8031E568,
-    (const char *)NameCheck_CardName_rodata_8031E574,
-    (const char *)NameCheck_CardName_rodata_8031E580,
-    (const char *)"\203A\203J",
-    (const char *)"\203A\203}",
-    (const char *)"\203G\203^",
-    (const char *)"\203G\203\215",
-    (const char *)"\203I\203V",
-    (const char *)"\203K\203T",
-    (const char *)"\203J\203{",
-    (const char *)"\203L\203`",
-    (const char *)"\203N\203\\",
-    (const char *)"\203Q\203X",
-    (const char *)"\203Q\203{",
-    (const char *)"\203Q\203\215",
-    (const char *)"\203R\203P",
-    (const char *)"\203T\203c",
-    (const char *)"\203W\203C",
-    (const char *)"\203V\203N",
-    (const char *)"\203V\203k",
-    (const char *)"\203V\203l",
-    (const char *)"\203X\203P",
-    (const char *)"\203`\203r",
-    (const char *)"\203f\203J",
-    (const char *)"\203f\203u",
-    (const char *)"\203h\203\204",
-    (const char *)"\203j\203_",
-    (const char *)"\203n\203Q",
-    (const char *)"\203q\203\202",
-    (const char *)"\203t\203O",
-    (const char *)"\203u\203X",
-    (const char *)"\203u\203c",
-    (const char *)"\203{\203E",
-    (const char *)"\203z\203\202",
-    (const char *)"\203}\203\211",
-    (const char *)"\203~\203R",
-    (const char *)"\203\210\203c",
-    (const char *)"\203\214\203Y",
-    (const char *)"\202Q\203S\203E",
-    (const char *)"\203A\203i\203\213",
-    (const char *)"\203A\203k\203X",
-    (const char *)"\203A\203\223\203}",
-    (const char *)"\203C\203U\203\212",
-    (const char *)"\203C\203]\203N",
-    (const char *)"\203C\203~\203\223",
-    (const char *)"\203E\203\210\203N",
-    (const char *)"\203E\203\223\203R",
-    (const char *)"\203E\203\223\203`",
-    (const char *)"\203G\202O\203`",
-    (const char *)"\203G\202\217\203`",
-    (const char *)"\203G\202n\203`",
-    (const char *)"\203G\201~\203`",
-    (const char *)"\203G\201\226\203`",
-    (const char *)"\203G\201\236\203`",
-    (const char *)"\203G\203C\203Y",
-    (const char *)"\203G\203\215\203C",
-    (const char *)"\203G\203\215\203X",
-    (const char *)"\203I\202O\203R",
-    (const char *)"\203I\202\217\203R",
-    (const char *)"\203I\202n\203R",
-    (const char *)"\203I\201~\203R",
-    (const char *)"\203I\201\226\203R",
-    (const char *)"\203I\201\236\203R",
-    (const char *)"\203I\203J\203X",
-    (const char *)"\203I\203J\203\201",
-    (const char *)"\203I\203T\203l",
-    (const char *)"\203I\203i\203j",
-    (const char *)"\203I\203\201\203R",
-    (const char *)"\203I\203\217\203C",
-    (const char *)"\203K\203C\203`",
-    (const char *)"\203J\203S\203\204",
-    (const char *)"\203J\203^\203C",
-    (const char *)"\203J\203^\203\217",
-    (const char *)"\203J\203{\203E",
-    (const char *)"\203K\203{\203E",
-    (const char *)"\203J\203\217\203^",
-    (const char *)"\203L\203g\203E",
-    (const char *)"\203M\203\207\203t",
-    (const char *)"\203N\203Y\203\204",
-    (const char *)"\203N\203_\203\212",
-    (const char *)"\203N\203c\203\204",
-    (const char *)"\203N\203\223\203j",
-    (const char *)"\203P\203C\203K",
-    (const char *)"\203Q\203W\203\207",
-    (const char *)"\203Q\203^\203\204",
-    (const char *)"\203P\203g\203E",
-    (const char *)"\203Q\203i\203\223",
-    (const char *)"\203R\203E\203t",
-    (const char *)"\203R\203W\203L",
-    (const char *)"\203R\203]\203E",
-    (const char *)"\203S\203~\203\204",
-    (const char *)"\203R\203\215\203V",
-    (const char *)"\203R\203\215\203X",
-    (const char *)"\203R\203\215\203Z",
-    (const char *)"\203T\203C\203N",
-    (const char *)"\203U\203M\203\223",
-    (const char *)"\203T\203\210\203N",
-    (const char *)"\203U\203\213\203\204",
-    (const char *)"\203T\203\223\203o",
-    (const char *)"\203W\203T\203c",
-    (const char *)"\203V\203c\203R",
-    (const char *)"\203V\203j\203\223",
-    (const char *)"\203W\203\204\203\212",
-    (const char *)"\203W\203\206\201[",
-    (const char *)"\203V\203\206\203N",
-    (const char *)"\203V\203\211\203R",
-    (const char *)"\203X\203}\203^",
-    (const char *)"\203Z\203C\203L",
-    (const char *)"\203Z\203C\203V",
-    (const char *)"\203Z\203\200\203V",
-    (const char *)"\203\\\203`\203\223",
-    (const char *)"\203^\203T\203c",
-    (const char *)"\203`\202O\203R",
-    (const char *)"\203`\202\217\203R",
-    (const char *)"\203`\202n\203R",
-    (const char *)"\203`\201~\203R",
-    (const char *)"\203`\201\226\203R",
-    (const char *)"\203`\201\236\203R",
-    (const char *)"\203`\202O\203|",
-    (const char *)"\203`\202\217\203|",
-    (const char *)"\203`\202n\203|",
-    (const char *)"\203`\201~\203|",
-    (const char *)"\203`\201\226\203|",
-    (const char *)"\203`\201\236\203|",
-    (const char *)"\203`\203N\203r",
-    (const char *)"\203`\203R\203E",
-    (const char *)"\203`\203W\203\207",
-    (const char *)"\203`\203X\203W",
-    (const char *)"\203`\203\207\203\223",
-    (const char *)"\203`\203\210\203\223",
-    (const char *)"\203`\203\223\203Q",
-    (const char *)"\203`\203\223\203R",
-    (const char *)"\203`\203\223\203o",
-    (const char *)"\203`\203\223\203|",
-    (const char *)"\203c\203\223\203{",
-    (const char *)"\203e\203R\203L",
-    (const char *)"\203f\203c\203`",
-    (const char *)"\203g\203G\203L",
-    (const char *)"\203h\203J\203^",
-    (const char *)"\203h\203R\203E",
-    (const char *)"\203g\203R\203\204",
-    (const char *)"\203g\203T\203c",
-    (const char *)"\203h\203W\203\223",
-    (const char *)"\203h\203\202\203\212",
-    (const char *)"\203h\203\202\203\213",
-    (const char *)"\203g\203\213\203R",
-    (const char *)"\203h\203\214\203C",
-    (const char *)"\203i\203C\203`",
-    (const char *)"\203i\203I\203\223",
-    (const char *)"\203i\203`\203X",
-    (const char *)"\203j\203K\203A",
-    (const char *)"\203j\203K\201[",
-    (const char *)"\203j\203N\203\204",
-    (const char *)"\203j\203O\203\215",
-    (const char *)"\203j\203S\203E",
-    (const char *)"\203j\203\223\203t",
-    (const char *)"\203j\203\223\203v",
-    (const char *)"\203k\201[\203h",
-    (const char *)"\203m\203E\203t",
-    (const char *)"\203n\203A\203t",
-    (const char *)"\203n\201[\203t",
-    (const char *)"\203o\203C\203^",
-    (const char *)"\203o\203M\203i",
-    (const char *)"\203o\203N\203C",
-    (const char *)"\203n\203N\203`",
-    (const char *)"\203o\203^\203\204",
-    (const char *)"\203o\203e\203C",
-    (const char *)"\203o\203\223\203_",
-    (const char *)"\203n\203\223\203o",
-    (const char *)"\203p\203\223\203}",
-    (const char *)"\203q\203W\203\212",
-    (const char *)"\203r\203W\203\223",
-    (const char *)"\203r\203b\203R",
-    (const char *)"\203r\203c\203R",
-    (const char *)"\203q\203j\203\223",
-    (const char *)"\203t\203F\203\211",
-    (const char *)"\203t\203G\203\211",
-    (const char *)"\203t\203P\203C",
-    (const char *)"\203u\203\211\203N",
-    (const char *)"\203w\203L\203`",
-    (const char *)"\203y\203j\203X",
-    (const char *)"\203{\203E\203Y",
-    (const char *)"\203{\203b\203L",
-    (const char *)"\203z\203t\203\213",
-    (const char *)"\203z\203\223\203h",
-    (const char *)"\203}\202O\203R",
-    (const char *)"\203}\202\217\203R",
-    (const char *)"\203}\202n\203R",
-    (const char *)"\203}\201~\203R",
-    (const char *)"\203}\201\226\203R",
-    (const char *)"\203}\201\236\203R",
-    (const char *)"\203}\203\204\203N",
-    (const char *)"\203}\203\223\203Q",
-    (const char *)"\203}\203\223\203R",
-    (const char *)"\203~\203u\203\223",
-    (const char *)"\203\200\203Z\203C",
-    (const char *)"\203\201\203J\203P",
-    (const char *)"\203\201\203N\203\211",
-    (const char *)"\203\201\203\223\203X",
-    (const char *)"\203\204\203N\203U",
-    (const char *)"\203\204\203R\203u",
-    (const char *)"\203\204\203o\203C",
-    (const char *)"\203\210\203o\203C",
-    (const char *)"\203\210\203\212\203\201",
-    (const char *)"\203\214\203C\203v",
-    (const char *)"\203\215\203E\203o",
-    (const char *)"\203\215\203X\203P",
-    (const char *)"\203\217\203M\203i",
-    (const char *)NameCheck_CardName_rodata_8031E58C,
-    (const char *)NameCheck_CardName_rodata_8031E598,
-    (const char *)NameCheck_CardName_rodata_8031E5A4,
-    (const char *)NameCheck_CardName_rodata_8031E5B0,
-    (const char *)NameCheck_CardName_rodata_8031E5BC,
-    (const char *)NameCheck_CardName_rodata_8031E5C8,
-    (const char *)NameCheck_CardName_rodata_8031E5D4,
-    (const char *)NameCheck_CardName_rodata_8031E5E0,
-    (const char *)NameCheck_CardName_rodata_8031E5EC,
-    (const char *)NameCheck_CardName_rodata_8031E5F8,
-    (const char *)NameCheck_CardName_rodata_8031E604,
-    (const char *)NameCheck_CardName_rodata_8031E610,
-    (const char *)NameCheck_CardName_rodata_8031E61C,
-    (const char *)NameCheck_CardName_rodata_8031E628,
-    (const char *)NameCheck_CardName_rodata_8031E634,
-    (const char *)NameCheck_CardName_rodata_8031E640,
-    (const char *)NameCheck_CardName_rodata_8031E64C,
-    (const char *)NameCheck_CardName_rodata_8031E658,
-    (const char *)NameCheck_CardName_rodata_8031E664,
-    (const char *)NameCheck_CardName_rodata_8031E670,
-    (const char *)NameCheck_CardName_rodata_8031E67C,
-    (const char *)NameCheck_CardName_rodata_8031E67C,
-    (const char *)NameCheck_CardName_rodata_8031E688,
-    (const char *)NameCheck_CardName_rodata_8031E694,
-    (const char *)NameCheck_CardName_rodata_8031E6A0,
-    (const char *)NameCheck_CardName_rodata_8031E6AC,
-    (const char *)NameCheck_CardName_rodata_8031E6B8,
-    (const char *)NameCheck_CardName_rodata_8031E6C4,
-    (const char *)NameCheck_CardName_rodata_8031E6D0,
-    (const char *)NameCheck_CardName_rodata_8031E6DC,
-    (const char *)NameCheck_CardName_rodata_8031E6E8,
-    (const char *)NameCheck_CardName_rodata_8031E6F4,
-    (const char *)NameCheck_CardName_rodata_8031E700,
-    (const char *)NameCheck_CardName_rodata_8031E70C,
-    (const char *)NameCheck_CardName_rodata_8031E718,
-    (const char *)NameCheck_CardName_rodata_8031E718,
-    (const char *)NameCheck_CardName_rodata_8031E724,
-    (const char *)NameCheck_CardName_rodata_8031E724,
-    (const char *)NameCheck_CardName_rodata_8031E730,
-    (const char *)NameCheck_CardName_rodata_8031E73C,
-    (const char *)NameCheck_CardName_rodata_8031E748,
-    (const char *)NameCheck_CardName_rodata_8031E754,
-    (const char *)NameCheck_CardName_rodata_8031E760,
-    (const char *)NameCheck_CardName_rodata_8031E76C,
-    (const char *)NameCheck_CardName_rodata_8031E778,
-    (const char *)NameCheck_CardName_rodata_8031E784,
-    (const char *)NameCheck_CardName_rodata_8031E790,
-    (const char *)NameCheck_CardName_rodata_8031E79C,
-    (const char *)NameCheck_CardName_rodata_8031E7A8,
-    (const char *)NameCheck_CardName_rodata_8031E7B4,
-    (const char *)NameCheck_CardName_rodata_8031E7C0,
-    (const char *)NameCheck_CardName_rodata_8031E7CC,
-    (const char *)NameCheck_CardName_rodata_8031E7D8,
-    (const char *)NameCheck_CardName_rodata_8031E7E4,
-    (const char *)NameCheck_CardName_rodata_8031E7F0,
-    (const char *)NameCheck_CardName_rodata_8031E7FC,
-    (const char *)NameCheck_CardName_rodata_8031E808,
-    (const char *)NameCheck_CardName_rodata_8031E814,
-    (const char *)NameCheck_CardName_rodata_8031E820,
-    (const char *)NameCheck_CardName_rodata_8031E82C,
-    (const char *)NameCheck_CardName_rodata_8031E838,
-    (const char *)NameCheck_CardName_rodata_8031E844,
-    (const char *)NameCheck_CardName_rodata_8031E850,
-    (const char *)NameCheck_CardName_rodata_8031E85C,
-    (const char *)NameCheck_CardName_rodata_8031E868,
-    (const char *)NameCheck_CardName_rodata_8031E874,
-    (const char *)NameCheck_CardName_rodata_8031E880,
-    (const char *)NameCheck_CardName_rodata_8031E88C,
-    (const char *)NameCheck_CardName_rodata_8031E898,
-    (const char *)NameCheck_CardName_rodata_8031E8A4,
-    (const char *)NameCheck_CardName_rodata_8031E8B0,
-    (const char *)NameCheck_CardName_rodata_8031E8BC,
-    (const char *)NameCheck_CardName_rodata_8031E8C8,
-    (const char *)NameCheck_CardName_rodata_8031E8D4,
-    (const char *)NameCheck_CardName_rodata_8031E8E0,
-    (const char *)NameCheck_CardName_rodata_8031E8EC,
-    (const char *)NameCheck_CardName_rodata_8031E8F8,
-    (const char *)NameCheck_CardName_rodata_8031E904,
-    (const char *)NameCheck_CardName_rodata_8031E910,
-    (const char *)NameCheck_CardName_rodata_8031E91C,
-    (const char *)NameCheck_CardName_rodata_8031E928,
-    (const char *)NameCheck_CardName_rodata_8031E934,
-    (const char *)NameCheck_CardName_rodata_8031E940,
-    (const char *)NameCheck_CardName_rodata_8031E94C,
-    (const char *)NameCheck_CardName_rodata_8031E958,
-    (const char *)NameCheck_CardName_rodata_8031E964,
-    (const char *)NameCheck_CardName_rodata_8031E970,
-    (const char *)NameCheck_CardName_rodata_8031E97C,
-    (const char *)NameCheck_CardName_rodata_8031E988,
-    (const char *)NameCheck_CardName_rodata_8031E994,
-    (const char *)NameCheck_CardName_rodata_8031E9A0,
-    (const char *)NameCheck_CardName_rodata_8031E9AC,
-    (const char *)NameCheck_CardName_rodata_8031E9B8,
-    (const char *)NameCheck_CardName_rodata_8031E9C4,
-    (const char *)NameCheck_CardName_rodata_8031E9D0,
-    (const char *)NameCheck_CardName_rodata_8031E9DC,
-    (const char *)NameCheck_CardName_rodata_8031E9E8,
-    (const char *)NameCheck_CardName_rodata_8031E9F4,
-    (const char *)NameCheck_CardName_rodata_8031EA00,
-    (const char *)NameCheck_CardName_rodata_8031EA0C,
-    (const char *)NameCheck_CardName_rodata_8031EA18,
-    (const char *)NameCheck_CardName_rodata_8031EA24,
-    (const char *)NameCheck_CardName_rodata_8031EA30,
-    (const char *)NameCheck_CardName_rodata_8031EA3C,
-    (const char *)NameCheck_CardName_rodata_8031EA48,
-    (const char *)NameCheck_CardName_rodata_8031EA54,
-    (const char *)NameCheck_CardName_rodata_8031EA60,
-    (const char *)NameCheck_CardName_rodata_8031EA6C,
-    (const char *)NameCheck_CardName_rodata_8031EA78,
-    (const char *)NameCheck_CardName_rodata_8031EA84,
-    (const char *)NameCheck_CardName_rodata_8031EA90,
-    (const char *)NameCheck_CardName_rodata_8031EA9C,
-    (const char *)NameCheck_CardName_rodata_8031EAA8,
-    (const char *)NameCheck_CardName_rodata_8031EAB4,
-    (const char *)NameCheck_CardName_rodata_8031EAC0,
-    (const char *)NameCheck_CardName_rodata_8031EACC,
-    (const char *)NameCheck_CardName_rodata_8031EAD8,
-    (const char *)NameCheck_CardName_rodata_8031EAE4,
-    (const char *)NameCheck_CardName_rodata_8031EAF0,
-    (const char *)NameCheck_CardName_rodata_8031EAFC,
-    (const char *)NameCheck_CardName_rodata_8031EB08,
-    (const char *)NameCheck_CardName_rodata_8031EB14,
-    (const char *)NameCheck_CardName_rodata_8031EB20,
-    (const char *)NameCheck_CardName_rodata_8031EB2C,
-    (const char *)NameCheck_CardName_rodata_8031EB38,
-    (const char *)NameCheck_CardName_rodata_8031EB44,
-    (const char *)NameCheck_CardName_rodata_8031EB50,
-    (const char *)NameCheck_CardName_rodata_8031EB5C,
-    (const char *)NameCheck_CardName_rodata_8031EB68,
-    (const char *)NameCheck_CardName_rodata_8031EB74,
-    (const char *)NameCheck_CardName_rodata_8031EB80,
-    (const char *)NameCheck_CardName_rodata_8031EB8C,
-    (const char *)NameCheck_CardName_rodata_8031EB98,
-    (const char *)NameCheck_CardName_rodata_8031EBA4,
-    (const char *)NameCheck_CardName_rodata_8031EBB0,
-    (const char *)NameCheck_CardName_rodata_8031EBBC,
-    (const char *)NameCheck_CardName_rodata_8031EBC8,
-    (const char *)NameCheck_CardName_rodata_8031EBD4,
-    (const char *)NameCheck_CardName_rodata_8031EBE0,
-    (const char *)NameCheck_CardName_rodata_8031EBEC,
-    (const char *)NameCheck_CardName_rodata_8031EBF8,
-    (const char *)NameCheck_CardName_rodata_8031EC04,
-    (const char *)NameCheck_CardName_rodata_8031EC10,
-    (const char *)NameCheck_CardName_rodata_8031EC1C,
-    (const char *)NameCheck_CardName_rodata_8031EC28,
-    (const char *)NameCheck_CardName_rodata_8031EC34,
-    (const char *)NameCheck_CardName_rodata_8031EC40,
-    (const char *)NameCheck_CardName_rodata_8031EC4C,
-    (const char *)NameCheck_CardName_rodata_8031EC58,
-    (const char *)NameCheck_CardName_rodata_8031EC64,
-    (const char *)NameCheck_CardName_rodata_8031EC70,
-    (const char *)NameCheck_CardName_rodata_8031EC7C,
-    (const char *)NameCheck_CardName_rodata_8031EC88,
-    (const char *)NameCheck_CardName_rodata_8031EC94,
-    (const char *)NameCheck_CardName_rodata_8031ECA0,
-    (const char *)NameCheck_CardName_rodata_8031ECAC,
-    (const char *)NameCheck_CardName_rodata_8031ECB8,
-    (const char *)NameCheck_CardName_rodata_8031ECC4,
-    (const char *)NameCheck_CardName_rodata_8031ECD0,
-    (const char *)NameCheck_CardName_rodata_8031ECDC,
-    (const char *)NameCheck_CardName_rodata_8031ECE8,
-    (const char *)NameCheck_CardName_rodata_8031ECF4,
-    (const char *)NameCheck_CardName_rodata_8031ED00,
-    (const char *)NameCheck_CardName_rodata_8031ED0C,
-    (const char *)NameCheck_CardName_rodata_8031ED18,
-    (const char *)NameCheck_CardName_rodata_8031ED24,
-    (const char *)NameCheck_CardName_rodata_8031ED30,
-    (const char *)NameCheck_CardName_rodata_8031ED3C,
-    (const char *)NameCheck_CardName_rodata_8031ED48,
-    (const char *)NameCheck_CardName_rodata_8031ED54,
-    (const char *)NameCheck_CardName_rodata_8031ED60,
-    (const char *)NameCheck_CardName_rodata_8031ED6C,
-    (const char *)NameCheck_CardName_rodata_8031ED78,
-    (const char *)NameCheck_CardName_rodata_8031ED84,
-    (const char *)NameCheck_CardName_rodata_8031ED90,
-    (const char *)NameCheck_CardName_rodata_8031ED9C,
-    (const char *)NameCheck_CardName_rodata_8031EDA8,
-    (const char *)NameCheck_CardName_rodata_8031EDB4,
-    (const char *)NameCheck_CardName_rodata_8031EDC0,
-    (const char *)NameCheck_CardName_rodata_8031EDCC,
-    (const char *)NameCheck_CardName_rodata_8031EDD8,
-    (const char *)NameCheck_CardName_rodata_8031EDE4,
-    (const char *)NameCheck_CardName_rodata_8031EDF0,
-    (const char *)NameCheck_CardName_rodata_8031EDFC,
-    (const char *)NameCheck_CardName_rodata_8031EE08,
-    (const char *)NameCheck_CardName_rodata_8031EE14,
-    (const char *)NameCheck_CardName_rodata_8031EE20,
-    (const char *)NameCheck_CardName_rodata_8031EE2C,
-    (const char *)NameCheck_CardName_rodata_8031EE38,
-    (const char *)NameCheck_CardName_rodata_8031EE44,
-    (const char *)NameCheck_CardName_rodata_8031EE50,
-    (const char *)NameCheck_CardName_rodata_8031EE5C,
-    (const char *)NameCheck_CardName_rodata_8031EE68,
-    (const char *)NameCheck_CardName_rodata_8031EE74,
-    (const char *)NameCheck_CardName_rodata_8031EE80,
-    (const char *)NameCheck_CardName_rodata_8031EE8C,
-    (const char *)NameCheck_CardName_rodata_8031EE98,
-    (const char *)NameCheck_CardName_rodata_8031EEA4,
-    (const char *)"\202U\202X",
-    (const char *)"\202e\202m",
-    (const char *)"\202e\202t",
-    (const char *)"\201\226\201\226\202r",
-    (const char *)"\201~\201~\202r",
-    (const char *)"\201\226\202r\202r",
-    (const char *)"\201~\202r\202r",
-    (const char *)"\201\227\202r\202r",
-    (const char *)"\202`\202j\202`",
-    (const char *)"\202`\202k\202j",
-    (const char *)"\202`\202l\202`",
-    (const char *)"\202`\202m\202n",
-    (const char *)"\202`\202q\202r",
-    (const char *)"\202`\202r\202r",
-    (const char *)"\202`\202t\202l",
-    (const char *)"\202`\202y\202y",
-    (const char *)"\202a\202h\202s",
-    (const char *)"\202a\202t\202l",
-    (const char *)"\202b\202`\202y",
-    (const char *)"\202b\202h\202t",
-    (const char *)"\202b\202n\202m",
-    (const char *)"\202b\202t\202k",
-    (const char *)"\202b\202t\202l",
-    (const char *)"\202c\202h\202b",
-    (const char *)"\202c\202h\202j",
-    (const char *)"\202c\202n\202n",
-    (const char *)"\202c\202p\202m",
-    (const char *)"\202d\202s\202`",
-    (const char *)"\202e\202`\202f",
-    (const char *)"\202e\202b\202j",
-    (const char *)"\202e\202t\202b",
-    (const char *)"\202e\202t\202j",
-    (const char *)"\202f\202h\202`",
-    (const char *)"\202g\202t\202q",
-    (const char *)"\202h\202q\202`",
-    (const char *)"\202i\202`\202o",
-    (const char *)"\202j\202j\202j",
-    (const char *)"\202k\202r\202c",
-    (const char *)"\202l\202q\202c",
-    (const char *)"\202m\202h\202f",
-    (const char *)"\202m\202h\202o",
-    (const char *)"\202m\202n\202a",
-    (const char *)"\202n\202r\202h",
-    (const char *)"\202o\202b\202d",
-    (const char *)"\202o\202d\202n",
-    (const char *)"\202o\202h\202o",
-    (const char *)"\202o\202h\202r",
-    (const char *)"\202o\202j\202j",
-    (const char *)"\202o\202k\202n",
-    (const char *)"\202o\202m\202u",
-    (const char *)"\202o\202n\202n",
-    (const char *)"\202o\202r\202r",
-    (const char *)"\202q\202`\202e",
-    (const char *)"\202r\202d\202w",
-    (const char *)"\202r\202g\202s",
-    (const char *)"\202r\202n\202a",
-    (const char *)"\202r\202t\202b",
-    (const char *)"\202s\202h\202s",
-    (const char *)"\202t\202s\202`",
-    (const char *)"\202u\202`\202e",
-    (const char *)"\202v\202m\202j",
-    (const char *)NameCheck_CardName_rodata_8031EEB0,
-    (const char *)NameCheck_CardName_rodata_8031EEBC,
-    (const char *)NameCheck_CardName_rodata_8031EEC8,
-    (const char *)NameCheck_CardName_rodata_8031EED4,
-    (const char *)NameCheck_CardName_rodata_8031EEE0,
-    (const char *)NameCheck_CardName_rodata_8031EEEC,
-    (const char *)NameCheck_CardName_rodata_8031EEF8,
-    (const char *)NameCheck_CardName_rodata_8031EF04,
-    (const char *)NameCheck_CardName_rodata_8031EF10,
-    (const char *)NameCheck_CardName_rodata_8031EF1C,
-    (const char *)NameCheck_CardName_rodata_8031EF28,
-    (const char *)NameCheck_CardName_rodata_8031EF34,
-    (const char *)NameCheck_CardName_rodata_8031EF40,
-    (const char *)NameCheck_CardName_rodata_8031EF4C,
-    (const char *)NameCheck_CardName_rodata_8031EF58,
-    (const char *)NameCheck_CardName_rodata_8031EF64,
-    (const char *)NameCheck_CardName_rodata_8031EF70,
-    (const char *)NameCheck_CardName_rodata_8031EF7C,
-    (const char *)NameCheck_CardName_rodata_8031EF88,
-    (const char *)NameCheck_CardName_rodata_8031EF94,
-    (const char *)NameCheck_CardName_rodata_8031EFA0,
-    (const char *)NameCheck_CardName_rodata_8031EFAC,
-    (const char *)NameCheck_CardName_rodata_8031EFB8,
-    (const char *)NameCheck_CardName_rodata_8031EFC4,
-    (const char *)NameCheck_CardName_rodata_8031EFD0,
-    (const char *)NameCheck_CardName_rodata_8031EFDC,
-    (const char *)NameCheck_CardName_rodata_8031EFE8,
-    (const char *)NameCheck_CardName_rodata_8031EFF4,
-    (const char *)NameCheck_CardName_rodata_8031F000,
-    (const char *)NameCheck_CardName_rodata_8031F00C,
-    (const char *)NameCheck_CardName_rodata_8031F018,
-    (const char *)NameCheck_CardName_rodata_8031F024,
-    (const char *)NameCheck_CardName_rodata_8031F030,
-    (const char *)NameCheck_CardName_rodata_8031F03C,
-    (const char *)NameCheck_CardName_rodata_8031F048,
-    (const char *)NameCheck_CardName_rodata_8031F054,
-    (const char *)NameCheck_CardName_rodata_8031F060,
-    (const char *)NameCheck_CardName_rodata_8031F06C,
-    (const char *)NameCheck_CardName_rodata_8031F078,
-    (const char *)NameCheck_CardName_rodata_8031F084,
-    (const char *)NameCheck_CardName_rodata_8031F090,
-    (const char *)NameCheck_CardName_rodata_8031F09C,
-    (const char *)NameCheck_CardName_rodata_8031F0A8,
-    (const char *)NameCheck_CardName_rodata_8031F0B4,
-    (const char *)NameCheck_CardName_rodata_8031F0C0,
-    (const char *)NameCheck_CardName_rodata_8031F0CC,
-    (const char *)NameCheck_CardName_rodata_8031F0D8,
-    (const char *)NameCheck_CardName_rodata_8031F0E4,
-    (const char *)NameCheck_CardName_rodata_8031F0F0,
-    (const char *)NameCheck_CardName_rodata_8031F0FC,
-    (const char *)NameCheck_CardName_rodata_8031F108,
-    (const char *)NameCheck_CardName_rodata_8031F114,
-    (const char *)NameCheck_CardName_rodata_8031F120,
-    (const char *)NameCheck_CardName_rodata_8031F12C,
-    (const char *)NameCheck_CardName_rodata_8031F138,
-    (const char *)NameCheck_CardName_rodata_8031F144,
-    (const char *)NameCheck_CardName_rodata_8031F150,
-    (const char *)NameCheck_CardName_rodata_8031F15C,
-    (const char *)NameCheck_CardName_rodata_8031F168,
-    (const char *)NameCheck_CardName_rodata_8031F174,
-    (const char *)NameCheck_CardName_rodata_8031F180,
-    (const char *)NameCheck_CardName_rodata_8031F18C,
-    (const char *)NameCheck_CardName_rodata_8031F198,
-    (const char *)NameCheck_CardName_rodata_8031F1A4,
-    (const char *)NameCheck_CardName_rodata_8031F1B0,
-    (const char *)NameCheck_CardName_rodata_8031F1BC,
-    (const char *)NameCheck_CardName_rodata_8031F1C8,
-    (const char *)NameCheck_CardName_rodata_8031F1D4,
-    (const char *)NameCheck_CardName_rodata_8031F1E0,
-    (const char *)NameCheck_CardName_rodata_8031F1EC,
-    (const char *)NameCheck_CardName_rodata_8031F1F8,
-    (const char *)"\202U\202X",
-    (const char *)"\202\206\202\216",
-    (const char *)"\202\206\202\225",
-    (const char *)"\201\226\201\226\202\223",
-    (const char *)"\201~\201~\202\223",
-    (const char *)"\201\226\202\223\202\223",
-    (const char *)"\201~\202\223\202\223",
-    (const char *)"\201\227\202\223\202\223",
-    (const char *)"\202\201\202\213\202\201",
-    (const char *)"\202\201\202\214\202\213",
-    (const char *)"\202\201\202\215\202\201",
-    (const char *)"\202\201\202\216\202\217",
-    (const char *)"\202\201\202\222\202\223",
-    (const char *)"\202\201\202\223\202\223",
-    (const char *)"\202\201\202\225\202\215",
-    (const char *)"\202\201\202\232\202\232",
-    (const char *)"\202\202\202\211\202\224",
-    (const char *)"\202\202\202\225\202\215",
-    (const char *)"\202\203\202\201\202\232",
-    (const char *)"\202\203\202\211\202\225",
-    (const char *)"\202\203\202\217\202\216",
-    (const char *)"\202\203\202\225\202\214",
-    (const char *)"\202\203\202\225\202\215",
-    (const char *)"\202\204\202\211\202\203",
-    (const char *)"\202\204\202\211\202\213",
-    (const char *)"\202\204\202\217\202\217",
-    (const char *)"\202\204\202\221\202\216",
-    (const char *)"\202\205\202\224\202\201",
-    (const char *)"\202\206\202\201\202\207",
-    (const char *)"\202\206\202\203\202\213",
-    (const char *)"\202\206\202\225\202\203",
-    (const char *)"\202\206\202\225\202\213",
-    (const char *)"\202\207\202\211\202\201",
-    (const char *)"\202\210\202\225\202\222",
-    (const char *)"\202\211\202\222\202\201",
-    (const char *)"\202\212\202\201\202\220",
-    (const char *)"\202\213\202\213\202\213",
-    (const char *)"\202\214\202\223\202\204",
-    (const char *)"\202\215\202\222\202\204",
-    (const char *)"\202\216\202\211\202\207",
-    (const char *)"\202\216\202\211\202\220",
-    (const char *)"\202\216\202\217\202\202",
-    (const char *)"\202\217\202\223\202\211",
-    (const char *)"\202\220\202\203\202\205",
-    (const char *)"\202\220\202\205\202\217",
-    (const char *)"\202\220\202\211\202\220",
-    (const char *)"\202\220\202\211\202\223",
-    (const char *)"\202\220\202\213\202\213",
-    (const char *)"\202\220\202\214\202\217",
-    (const char *)"\202\220\202\216\202\226",
-    (const char *)"\202\220\202\217\202\217",
-    (const char *)"\202\220\202\223\202\223",
-    (const char *)"\202\222\202\201\202\206",
-    (const char *)"\202\223\202\205\202\230",
-    (const char *)"\202\223\202\210\202\224",
-    (const char *)"\202\223\202\217\202\202",
-    (const char *)"\202\223\202\225\202\203",
-    (const char *)"\202\224\202\211\202\224",
-    (const char *)"\202\225\202\224\202\201",
-    (const char *)"\202\226\202\201\202\206",
-    (const char *)"\202\227\202\216\202\213",
-    (const char *)NameCheck_CardName_rodata_8031F204,
-    (const char *)NameCheck_CardName_rodata_8031F210,
-    (const char *)NameCheck_CardName_rodata_8031F21C,
-    (const char *)NameCheck_CardName_rodata_8031F228,
-    (const char *)NameCheck_CardName_rodata_8031F234,
-    (const char *)NameCheck_CardName_rodata_8031F240,
-    (const char *)NameCheck_CardName_rodata_8031F24C,
-    (const char *)NameCheck_CardName_rodata_8031F258,
-    (const char *)NameCheck_CardName_rodata_8031F264,
-    (const char *)NameCheck_CardName_rodata_8031F270,
-    (const char *)NameCheck_CardName_rodata_8031F27C,
-    (const char *)NameCheck_CardName_rodata_8031F288,
-    (const char *)NameCheck_CardName_rodata_8031F294,
-    (const char *)NameCheck_CardName_rodata_8031F2A0,
-    (const char *)NameCheck_CardName_rodata_8031F2AC,
-    (const char *)NameCheck_CardName_rodata_8031F2B8,
-    (const char *)NameCheck_CardName_rodata_8031F2C4,
-    (const char *)NameCheck_CardName_rodata_8031F2D0,
-    (const char *)NameCheck_CardName_rodata_8031F2DC,
-    (const char *)NameCheck_CardName_rodata_8031F2E8,
-    (const char *)NameCheck_CardName_rodata_8031F2F4,
-    (const char *)NameCheck_CardName_rodata_8031F300,
-    (const char *)NameCheck_CardName_rodata_8031F30C,
-    (const char *)NameCheck_CardName_rodata_8031F318,
-    (const char *)NameCheck_CardName_rodata_8031F324,
-    (const char *)NameCheck_CardName_rodata_8031F330,
-    (const char *)NameCheck_CardName_rodata_8031F33C,
-    (const char *)NameCheck_CardName_rodata_8031F348,
-    (const char *)NameCheck_CardName_rodata_8031F354,
-    (const char *)NameCheck_CardName_rodata_8031F360,
-    (const char *)NameCheck_CardName_rodata_8031F36C,
-    (const char *)NameCheck_CardName_rodata_8031F378,
-    (const char *)NameCheck_CardName_rodata_8031F384,
-    (const char *)NameCheck_CardName_rodata_8031F390,
-    (const char *)NameCheck_CardName_rodata_8031F39C,
-    (const char *)NameCheck_CardName_rodata_8031F3A8,
-    (const char *)NameCheck_CardName_rodata_8031F3B4,
-    (const char *)NameCheck_CardName_rodata_8031F3C0,
-    (const char *)NameCheck_CardName_rodata_8031F3CC,
-    (const char *)NameCheck_CardName_rodata_8031F3D8,
-    (const char *)NameCheck_CardName_rodata_8031F3E4,
-    (const char *)NameCheck_CardName_rodata_8031F3F0,
-    (const char *)NameCheck_CardName_rodata_8031F3FC,
-    (const char *)NameCheck_CardName_rodata_8031F408,
-    (const char *)NameCheck_CardName_rodata_8031F414,
-    (const char *)NameCheck_CardName_rodata_8031F420,
-    (const char *)NameCheck_CardName_rodata_8031F42C,
-    (const char *)NameCheck_CardName_rodata_8031F438,
-    (const char *)NameCheck_CardName_rodata_8031F444,
-    (const char *)NameCheck_CardName_rodata_8031F450,
-    (const char *)NameCheck_CardName_rodata_8031F45C,
-    (const char *)NameCheck_CardName_rodata_8031F468,
-    (const char *)NameCheck_CardName_rodata_8031F474,
-    (const char *)NameCheck_CardName_rodata_8031F480,
-    (const char *)NameCheck_CardName_rodata_8031F48C,
-    (const char *)NameCheck_CardName_rodata_8031F498,
-    (const char *)NameCheck_CardName_rodata_8031F4A4,
-    (const char *)NameCheck_CardName_rodata_8031F4B0,
-    (const char *)NameCheck_CardName_rodata_8031F4BC,
-    (const char *)NameCheck_CardName_rodata_8031F4C8,
-    (const char *)NameCheck_CardName_rodata_8031F4D4,
-    (const char *)NameCheck_CardName_rodata_8031F4E0,
-    (const char *)NameCheck_CardName_rodata_8031F4EC,
-    (const char *)NameCheck_CardName_rodata_8031F4F8,
-    (const char *)NameCheck_CardName_rodata_8031F504,
-    (const char *)NameCheck_CardName_rodata_8031F510,
-    (const char *)NameCheck_CardName_rodata_8031F51C,
-    (const char *)NameCheck_CardName_rodata_8031F528,
-    (const char *)NameCheck_CardName_rodata_8031F534,
-    (const char *)NameCheck_CardName_rodata_8031F540,
-    (const char *)NameCheck_CardName_rodata_8031F54C
+    "\202\240\202\251",
+    "\202\240\202\334",
+    "\202\246\202\275",
+    "\202\246\202\353",
+    "\202\250\202\265",
+    "\202\252\202\263",
+    "\202\251\202\332",
+    "\202\253\202\277",
+    "\202\255\202\273",
+    "\202\260\202\267",
+    "\202\260\202\332",
+    "\202\260\202\353",
+    "\202\261\202\257",
+    "\202\263\202\302",
+    "\202\266\202\242",
+    "\202\265\202\255",
+    "\202\265\202\312",
+    "\202\265\202\313",
+    "\202\267\202\257",
+    "\202\277\202\321",
+    "\202\305\202\251",
+    "\202\305\202\324",
+    "\202\307\202\342",
+    "\202\311\202\276",
+    "\202\315\202\260",
+    "\202\320\202\340",
+    "\202\323\202\256",
+    "\202\324\202\267",
+    "\202\324\202\302",
+    "\202\332\202\244",
+    "\202\331\202\340",
+    "\202\334\202\347",
+    "\202\335\202\261",
+    "\202\346\202\302",
+    "\202\352\202\270",
+    "\202Q\202\262\202\244",
+    "\202\240\202\310\202\351",
+    "\202\240\202\312\202\267",
+    "\202\240\202\361\202\334",
+    "\202\242\202\264\202\350",
+    "\202\242\202\274\202\255",
+    "\202\242\202\335\202\361",
+    "\202\244\202\346\202\255",
+    "\202\244\202\361\202\261",
+    "\202\244\202\361\202\277",
+    "\202\246\202O\202\277",
+    "\202\246\202\217\202\277",
+    "\202\246\202n\202\277",
+    "\202\246\201~\202\277",
+    "\202\246\201\226\202\277",
+    "\202\246\201\236\202\277",
+    "\202\246\202\242\202\270",
+    "\202\246\202\353\202\242",
+    "\202\246\202\353\202\267",
+    "\202\250\202O\202\261",
+    "\202\250\202\217\202\261",
+    "\202\250\202n\202\261",
+    "\202\250\201~\202\261",
+    "\202\250\201\226\202\261",
+    "\202\250\201\236\202\261",
+    "\202\250\202\251\202\267",
+    "\202\250\202\251\202\337",
+    "\202\250\202\263\202\313",
+    "\202\250\202\310\202\311",
+    "\202\250\202\337\202\261",
+    "\202\250\202\355\202\242",
+    "\202\252\202\242\202\277",
+    "\202\251\202\262\202\342",
+    "\202\251\202\275\202\242",
+    "\202\251\202\275\202\355",
+    "\202\251\202\332\202\244",
+    "\202\252\202\332\202\244",
+    "\202\251\202\355\202\275",
+    "\202\253\202\306\202\244",
+    "\202\254\202\345\202\323",
+    "\202\255\202\270\202\342",
+    "\202\255\202\276\202\350",
+    "\202\255\202\302\202\342",
+    "\202\255\202\361\202\311",
+    "\202\257\202\242\202\252",
+    "\202\260\202\266\202\345",
+    "\202\260\202\275\202\342",
+    "\202\257\202\306\202\244",
+    "\202\260\202\310\202\361",
+    "\202\261\202\244\202\323",
+    "\202\261\202\266\202\253",
+    "\202\261\202\274\202\244",
+    "\202\262\202\335\202\342",
+    "\202\261\202\353\202\265",
+    "\202\261\202\353\202\267",
+    "\202\261\202\353\202\271",
+    "\202\263\202\242\202\255",
+    "\202\264\202\254\202\361",
+    "\202\263\202\346\202\255",
+    "\202\264\202\351\202\342",
+    "\202\263\202\361\202\316",
+    "\202\266\202\263\202\302",
+    "\202\265\202\302\202\261",
+    "\202\265\202\311\202\361",
+    "\202\266\202\342\202\350",
+    "\202\266\202\344\201[",
+    "\202\265\202\344\202\255",
+    "\202\265\202\347\202\261",
+    "\202\267\202\334\202\275",
+    "\202\271\202\242\202\253",
+    "\202\271\202\242\202\265",
+    "\202\271\202\336\202\265",
+    "\202\273\202\277\202\361",
+    "\202\275\202\263\202\302",
+    "\202\277\202O\202\261",
+    "\202\277\202\217\202\261",
+    "\202\277\202n\202\261",
+    "\202\277\201~\202\261",
+    "\202\277\201\226\202\261",
+    "\202\277\201\236\202\261",
+    "\202\277\202O\202\333",
+    "\202\277\202\217\202\333",
+    "\202\277\202n\202\333",
+    "\202\277\201~\202\333",
+    "\202\277\201\226\202\333",
+    "\202\277\201\236\202\333",
+    "\202\277\202\255\202\321",
+    "\202\277\202\261\202\244",
+    "\202\277\202\266\202\345",
+    "\202\277\202\267\202\266",
+    "\202\277\202\345\202\361",
+    "\202\277\202\346\202\361",
+    "\202\277\202\361\202\260",
+    "\202\277\202\361\202\261",
+    "\202\277\202\361\202\316",
+    "\202\277\202\361\202\333",
+    "\202\302\202\361\202\332",
+    "\202\304\202\261\202\253",
+    "\202\305\202\302\202\277",
+    "\202\306\202\246\202\253",
+    "\202\307\202\251\202\275",
+    "\202\307\202\261\202\244",
+    "\202\306\202\261\202\342",
+    "\202\306\202\263\202\302",
+    "\202\307\202\266\202\361",
+    "\202\307\202\340\202\350",
+    "\202\307\202\340\202\351",
+    "\202\306\202\351\202\261",
+    "\202\307\202\352\202\242",
+    "\202\310\202\242\202\277",
+    "\202\310\202\250\202\361",
+    "\202\310\202\277\202\267",
+    "\202\311\202\252\202\240",
+    "\202\311\202\252\201[",
+    "\202\311\202\255\202\342",
+    "\202\311\202\256\202\353",
+    "\202\311\202\262\202\244",
+    "\202\311\202\361\202\323",
+    "\202\311\202\361\202\325",
+    "\202\312\201[\202\307",
+    "\202\314\202\244\202\323",
+    "\202\315\202\240\202\323",
+    "\202\315\201[\202\323",
+    "\202\316\202\242\202\275",
+    "\202\316\202\254\202\310",
+    "\202\316\202\255\202\242",
+    "\202\315\202\255\202\277",
+    "\202\316\202\275\202\342",
+    "\202\316\202\304\202\242",
+    "\202\316\202\361\202\276",
+    "\202\315\202\361\202\316",
+    "\202\317\202\361\202\334",
+    "\202\320\202\266\202\350",
+    "\202\321\202\266\202\361",
+    "\202\321\202\301\202\261",
+    "\202\321\202\302\202\261",
+    "\202\320\202\311\202\361",
+    "\202\323\202\245\202\347",
+    "\202\323\202\246\202\347",
+    "\202\323\202\257\202\242",
+    "\202\324\202\347\202\255",
+    "\202\326\202\253\202\277",
+    "\202\330\202\311\202\267",
+    "\202\332\202\244\202\270",
+    "\202\332\202\301\202\253",
+    "\202\331\202\323\202\351",
+    "\202\331\202\361\202\307",
+    "\202\334\202O\202\261",
+    "\202\334\202\217\202\261",
+    "\202\334\202n\202\261",
+    "\202\334\201~\202\261",
+    "\202\334\201\226\202\261",
+    "\202\334\201\236\202\261",
+    "\202\334\202\342\202\255",
+    "\202\334\202\361\202\260",
+    "\202\334\202\361\202\261",
+    "\202\335\202\324\202\361",
+    "\202\336\202\271\202\242",
+    "\202\337\202\251\202\257",
+    "\202\337\202\255\202\347",
+    "\202\337\202\361\202\267",
+    "\202\342\202\255\202\264",
+    "\202\342\202\261\202\324",
+    "\202\342\202\316\202\242",
+    "\202\346\202\316\202\242",
+    "\202\346\202\350\202\337",
+    "\202\352\202\242\202\325",
+    "\202\353\202\244\202\316",
+    "\202\353\202\267\202\257",
+    "\202\355\202\254\202\310",
+    "\202\240\202\242\202\246\202\253",
+    "\202\240\202\242\202\314\202\261",
+    "\202\240\202\253\202\340\202\244",
+    "\202\240\202\263\202\261\202\244",
+    "\202\240\202\265\202\253\202\350",
+    "\202\240\202\337\202\261\202\244",
+    "\202\242\202\275\202\261\202\244",
+    "\202\242\202\337\202\255\202\347",
+    "\202\242\202\361\202\251\202\255",
+    "\202\242\202\361\202\257\202\242",
+    "\202\242\202\361\202\314\202\244",
+    "\202\242\202\361\202\316\202\242",
+    "\202\242\202\361\202\340\202\244",
+    "\202\244\202\267\202\314\202\353",
+    "\202\244\202\334\202\270\202\337",
+    "\202\246\202\267\202\246\202\336",
+    "\202\246\202\275\202\361\202\332",
+    "\202\250\202\301\202\317\202\242",
+    "\202\250\202\310\202\311\202\242",
+    "\202\250\202\310\202\311\201[",
+    "\202\250\202\334\202\355\202\350",
+    "\202\250\202\355\202\242\202\342",
+    "\202\250\202\361\202\332\202\244",
+    "\202\252\202\242\202\253\202\277",
+    "\202\252\202\242\202\266\202\361",
+    "\202\252\202\277\202\341\202\337",
+    "\202\251\202\355\202\332\202\244",
+    "\202\252\202\361\202\265\202\341",
+    "\202\253\201[\202\271\202\361",
+    "\202\253\202\251\202\266\202\361",
+    "\202\253\202\256\202\351\202\242",
+    "\202\253\202\257\202\242\202\266",
+    "\202\253\202\266\202\351\202\265",
+    "\202\253\202\277\202\252\202\242",
+    "\202\253\202\343\202\244\202\266",
+    "\202\253\202\361\202\275\202\334",
+    "\202\255\201[\202\350\201[",
+    "\202\255\202\353\202\361\202\332",
+    "\202\261\202\244\202\334\202\361",
+    "\202\261\201[\202\334\202\361",
+    "\202\261\202\251\202\242\202\361",
+    "\202\261\202\303\202\251\202\242",
+    "\202\264\201[\202\337\202\361",
+    "\202\263\202\242\202\315\202\304",
+    "\202\263\202\361\202\267\202\257",
+    "\202\265\202\310\202\266\202\361",
+    "\202\266\202\325\202\265\201[",
+    "\202\265\202\341\202\271\202\242",
+    "\202\266\202\345\202\244\202\323",
+    "\202\266\202\345\202\257\202\302",
+    "\202\266\202\345\202\261\202\244",
+    "\202\265\202\345\202\266\202\345",
+    "\202\267\202\251\202\306\202\353",
+    "\202\267\202\330\202\351\202\334",
+    "\202\270\202\350\202\271\202\361",
+    "\202\271\202\242\202\246\202\253",
+    "\202\271\202\242\202\261\202\244",
+    "\202\271\202\242\202\315\202\255",
+    "\202\271\202\301\202\255\202\267",
+    "\202\271\202\361\202\266\202\361",
+    "\202\271\202\361\202\270\202\350",
+    "\202\273\202\244\202\266\202\323",
+    "\202\275\202\262\202\263\202\255",
+    "\202\275\202\334\202\253\202\361",
+    "\202\275\202\350\202\316\202\361",
+    "\202\276\202\361\202\261\202\361",
+    "\202\275\202\361\202\333\202\361",
+    "\202\277\202\345\202\244\202\350",
+    "\202\277\202\361\202\251\202\267",
+    "\202\277\202\361\202\277\202\361",
+    "\202\305\202\251\202\277\202\361",
+    "\202\304\202\361\202\332\202\244",
+    "\202\307\202\244\202\304\202\242",
+    "\202\306\202\244\202\310\202\242",
+    "\202\307\202\253\202\343\202\273",
+    "\202\307\202\253\202\343\202\361",
+    "\202\307\202\337\202\255\202\347",
+    "\202\307\202\340\202\301\202\275",
+    "\202\307\202\340\202\301\202\304",
+    "\202\307\202\340\202\301\202\306",
+    "\202\306\202\351\202\246\202\361",
+    "\202\310\202\251\202\276\202\265",
+    "\202\310\202\361\202\271\202\361",
+    "\202\311\202\261\202\346\202\361",
+    "\202\312\202\334\202\301\202\253",
+    "\202\312\202\352\202\312\202\352",
+    "\202\316\202\237\202\254\202\310",
+    "\202\316\201[\202\266\202\361",
+    "\202\317\202\242\203Y\203\212",
+    "\202\317\202\242\202\270\202\350",
+    "\202\316\202\242\202\307\202\255",
+    "\202\315\202\242\202\335\202\267",
+    "\202\316\202\277\202\345\202\244",
+    "\202\317\202\361\202\317\202\361",
+    "\202\321\201[\202\277\202\255",
+    "\202\320\202\301\202\253\201[",
+    "\202\322\202\361\202\263\202\353",
+    "\202\323\202\237\202\301\202\255",
+    "\202\323\202\256\202\265\202\341",
+    "\202\324\202\263\202\242\202\255",
+    "\202\324\202\275\202\316\202\261",
+    "\202\323\202\353\202\244\202\266",
+    "\202\326\202\351\202\330\202\267",
+    "\202\326\202\353\202\242\202\361",
+    "\202\331\202\244\202\257\202\242",
+    "\202\331\201[\202\257\201[",
+    "\202\331\202\255\202\271\202\361",
+    "\202\333\202\261\202\277\202\361",
+    "\202\333\202\261\202\330\202\361",
+    "\202\333\202\350\202\261\202\244",
+    "\202\334\202\361\202\266\202\351",
+    "\202\335\202\302\202\255\202\277",
+    "\202\335\202\302\202\261\202\265",
+    "\202\337\202\301\202\251\202\277",
+    "\202\340\202\244\202\266\202\361",
+    "\202\340\202\361\202\340\202\244",
+    "\202\342\202\347\202\271\202\353",
+    "\202\342\202\350\202\261\202\361",
+    "\202\342\202\350\202\263\201[",
+    "\202\342\202\350\202\277\202\361",
+    "\202\342\202\350\202\334\202\361",
+    "\202\342\202\361\202\253\201[",
+    "\202\346\202\242\202\346\202\242",
+    "\202\346\202\302\202\240\202\265",
+    "\202\347\202\305\202\241\202\361",
+    "\202\347\202\361\202\261\202\244",
+    "\202\353\202\361\202\317\202\350",
+    "\202\240\202\242\202\312\202\266\202\361",
+    "\202\240\202\253\202\337\202\255\202\347",
+    "\202\240\202\351\202\251\202\242\202\276",
+    "\202\242\202\253\202\346\202\316\202\242",
+    "\202\242\202\271\202\261\202\266\202\253",
+    "\202\242\202\312\202\261\202\353\202\265",
+    "\202\242\202\312\202\262\202\353\202\265",
+    "\202\242\202\312\202\266\202\311\202\361",
+    "\202\244\202\334\202\314\202\331\202\313",
+    "\202\246\202\267\202\253\202\340\201[",
+    "\202\246\202\320\202\337\202\334\202\351",
+    "\202\250\202\265\202\340\202\307\202\350",
+    "\202\250\202\277\202\341\202\255\202\335",
+    "\202\250\202\310\202\330\202\301\202\306",
+    "\202\251\202\263\202\301\202\251\202\253",
+    "\202\251\202\275\202\304\202\250\202\277",
+    "\202\251\202\310\202\302\202\361\202\332",
+    "\202\251\202\355\202\276\202\332\202\244",
+    "\202\251\202\355\202\336\202\261\202\244",
+    "\202\253\202\266\202\345\202\244\202\242",
+    "\202\253\202\304\202\241\202\252\202\242",
+    "\202\253\202\345\202\244\202\266\202\361",
+    "\202\253\202\361\202\262\202\353\202\244",
+    "\202\255\202\335\202\306\202\350\202\342",
+    "\202\255\202\347\202\335\202\266\202\240",
+    "\202\255\202\350\202\306\202\350\202\267",
+    "\202\257\202\306\202\244\202\266\202\361",
+    "\202\260\202\361\202\277\202\266\202\361",
+    "\202\262\202\244\202\321\202\345\202\244",
+    "\202\262\202\264\202\242\202\265\202\345",
+    "\202\266\202\262\202\255\202\316\202\347",
+    "\202\265\202\345\202\255\202\261\202\244",
+    "\202\266\202\345\202\277\202\343\202\244",
+    "\202\266\202\361\202\256\202\355\202\242",
+    "\202\271\202\242\202\321\202\345\202\244",
+    "\202\274\202\312\202\301\202\304\202\351",
+    "\202\276\202\301\202\277\202\334\202\361",
+    "\202\275\202\361\202\273\202\253\202\361",
+    "\202\277\202\246\202\250\202\255\202\352",
+    "\202\277\202\341\202\361\202\261\202\353",
+    "\202\277\202\345\202\301\202\317\202\350",
+    "\202\277\202\345\202\317\201[\202\350",
+    "\202\307\202\244\202\355\202\277\202\255",
+    "\202\306\202\263\202\302\202\311\202\361",
+    "\202\307\202\263\202\334\202\355\202\350",
+    "\202\306\202\351\202\261\202\323\202\244",
+    "\202\311\202\345\202\244\202\307\202\244",
+    "\202\316\202\237\201[\202\266\202\361",
+    "\202\316\202\242\202\265\202\343\202\361",
+    "\202\316\202\251\202\277\202\345\202\361",
+    "\202\323\202\245\202\347\202\277\202\250",
+    "\202\324\202\347\202\255\202\335\202\361",
+    "\202\323\202\353\202\244\202\265\202\341",
+    "\202\331\202\313\202\320\202\353\202\242",
+    "\202\332\202\326\202\335\202\240\202\361",
+    "\202\334\202\251\202\310\202\242\202\323",
+    "\202\334\202\350\202\323\202\237\202\310",
+    "\202\334\202\361\202\265\202\343\202\244",
+    "\202\335\202\251\202\242\202\261\202\255",
+    "\202\337\202\255\202\347\202\244\202\277",
+    "\202\337\202\255\202\347\202\315\202\361",
+    "\202\342\202\255\202\277\202\343\202\244",
+    "\202\342\202\324\202\311\202\347\202\335",
+    "\202\347\202\242\202\321\202\345\202\244",
+    "\202\347\202\324\202\331\202\304\202\351",
+    "\202\350\202\361\202\321\202\345\202\244",
+    "\203\224\202\237\202\254\202\310",
+    "\202\335\202\302\202\255\202\347",
+    "\203A\203J",
+    "\203A\203}",
+    "\203G\203^",
+    "\203G\203\215",
+    "\203I\203V",
+    "\203K\203T",
+    "\203J\203{",
+    "\203L\203`",
+    "\203N\203\\",
+    "\203Q\203X",
+    "\203Q\203{",
+    "\203Q\203\215",
+    "\203R\203P",
+    "\203T\203c",
+    "\203W\203C",
+    "\203V\203N",
+    "\203V\203k",
+    "\203V\203l",
+    "\203X\203P",
+    "\203`\203r",
+    "\203f\203J",
+    "\203f\203u",
+    "\203h\203\204",
+    "\203j\203_",
+    "\203n\203Q",
+    "\203q\203\202",
+    "\203t\203O",
+    "\203u\203X",
+    "\203u\203c",
+    "\203{\203E",
+    "\203z\203\202",
+    "\203}\203\211",
+    "\203~\203R",
+    "\203\210\203c",
+    "\203\214\203Y",
+    "\202Q\203S\203E",
+    "\203A\203i\203\213",
+    "\203A\203k\203X",
+    "\203A\203\223\203}",
+    "\203C\203U\203\212",
+    "\203C\203]\203N",
+    "\203C\203~\203\223",
+    "\203E\203\210\203N",
+    "\203E\203\223\203R",
+    "\203E\203\223\203`",
+    "\203G\202O\203`",
+    "\203G\202\217\203`",
+    "\203G\202n\203`",
+    "\203G\201~\203`",
+    "\203G\201\226\203`",
+    "\203G\201\236\203`",
+    "\203G\203C\203Y",
+    "\203G\203\215\203C",
+    "\203G\203\215\203X",
+    "\203I\202O\203R",
+    "\203I\202\217\203R",
+    "\203I\202n\203R",
+    "\203I\201~\203R",
+    "\203I\201\226\203R",
+    "\203I\201\236\203R",
+    "\203I\203J\203X",
+    "\203I\203J\203\201",
+    "\203I\203T\203l",
+    "\203I\203i\203j",
+    "\203I\203\201\203R",
+    "\203I\203\217\203C",
+    "\203K\203C\203`",
+    "\203J\203S\203\204",
+    "\203J\203^\203C",
+    "\203J\203^\203\217",
+    "\203J\203{\203E",
+    "\203K\203{\203E",
+    "\203J\203\217\203^",
+    "\203L\203g\203E",
+    "\203M\203\207\203t",
+    "\203N\203Y\203\204",
+    "\203N\203_\203\212",
+    "\203N\203c\203\204",
+    "\203N\203\223\203j",
+    "\203P\203C\203K",
+    "\203Q\203W\203\207",
+    "\203Q\203^\203\204",
+    "\203P\203g\203E",
+    "\203Q\203i\203\223",
+    "\203R\203E\203t",
+    "\203R\203W\203L",
+    "\203R\203]\203E",
+    "\203S\203~\203\204",
+    "\203R\203\215\203V",
+    "\203R\203\215\203X",
+    "\203R\203\215\203Z",
+    "\203T\203C\203N",
+    "\203U\203M\203\223",
+    "\203T\203\210\203N",
+    "\203U\203\213\203\204",
+    "\203T\203\223\203o",
+    "\203W\203T\203c",
+    "\203V\203c\203R",
+    "\203V\203j\203\223",
+    "\203W\203\204\203\212",
+    "\203W\203\206\201[",
+    "\203V\203\206\203N",
+    "\203V\203\211\203R",
+    "\203X\203}\203^",
+    "\203Z\203C\203L",
+    "\203Z\203C\203V",
+    "\203Z\203\200\203V",
+    "\203\\\203`\203\223",
+    "\203^\203T\203c",
+    "\203`\202O\203R",
+    "\203`\202\217\203R",
+    "\203`\202n\203R",
+    "\203`\201~\203R",
+    "\203`\201\226\203R",
+    "\203`\201\236\203R",
+    "\203`\202O\203|",
+    "\203`\202\217\203|",
+    "\203`\202n\203|",
+    "\203`\201~\203|",
+    "\203`\201\226\203|",
+    "\203`\201\236\203|",
+    "\203`\203N\203r",
+    "\203`\203R\203E",
+    "\203`\203W\203\207",
+    "\203`\203X\203W",
+    "\203`\203\207\203\223",
+    "\203`\203\210\203\223",
+    "\203`\203\223\203Q",
+    "\203`\203\223\203R",
+    "\203`\203\223\203o",
+    "\203`\203\223\203|",
+    "\203c\203\223\203{",
+    "\203e\203R\203L",
+    "\203f\203c\203`",
+    "\203g\203G\203L",
+    "\203h\203J\203^",
+    "\203h\203R\203E",
+    "\203g\203R\203\204",
+    "\203g\203T\203c",
+    "\203h\203W\203\223",
+    "\203h\203\202\203\212",
+    "\203h\203\202\203\213",
+    "\203g\203\213\203R",
+    "\203h\203\214\203C",
+    "\203i\203C\203`",
+    "\203i\203I\203\223",
+    "\203i\203`\203X",
+    "\203j\203K\203A",
+    "\203j\203K\201[",
+    "\203j\203N\203\204",
+    "\203j\203O\203\215",
+    "\203j\203S\203E",
+    "\203j\203\223\203t",
+    "\203j\203\223\203v",
+    "\203k\201[\203h",
+    "\203m\203E\203t",
+    "\203n\203A\203t",
+    "\203n\201[\203t",
+    "\203o\203C\203^",
+    "\203o\203M\203i",
+    "\203o\203N\203C",
+    "\203n\203N\203`",
+    "\203o\203^\203\204",
+    "\203o\203e\203C",
+    "\203o\203\223\203_",
+    "\203n\203\223\203o",
+    "\203p\203\223\203}",
+    "\203q\203W\203\212",
+    "\203r\203W\203\223",
+    "\203r\203b\203R",
+    "\203r\203c\203R",
+    "\203q\203j\203\223",
+    "\203t\203F\203\211",
+    "\203t\203G\203\211",
+    "\203t\203P\203C",
+    "\203u\203\211\203N",
+    "\203w\203L\203`",
+    "\203y\203j\203X",
+    "\203{\203E\203Y",
+    "\203{\203b\203L",
+    "\203z\203t\203\213",
+    "\203z\203\223\203h",
+    "\203}\202O\203R",
+    "\203}\202\217\203R",
+    "\203}\202n\203R",
+    "\203}\201~\203R",
+    "\203}\201\226\203R",
+    "\203}\201\236\203R",
+    "\203}\203\204\203N",
+    "\203}\203\223\203Q",
+    "\203}\203\223\203R",
+    "\203~\203u\203\223",
+    "\203\200\203Z\203C",
+    "\203\201\203J\203P",
+    "\203\201\203N\203\211",
+    "\203\201\203\223\203X",
+    "\203\204\203N\203U",
+    "\203\204\203R\203u",
+    "\203\204\203o\203C",
+    "\203\210\203o\203C",
+    "\203\210\203\212\203\201",
+    "\203\214\203C\203v",
+    "\203\215\203E\203o",
+    "\203\215\203X\203P",
+    "\203\217\203M\203i",
+    "\203A\203C\203G\203L",
+    "\203A\203C\203m\203R",
+    "\203A\203L\203\202\203E",
+    "\203A\203T\203R\203E",
+    "\203A\203V\203L\203\212",
+    "\203A\203\201\203R\203E",
+    "\203C\203^\203R\203E",
+    "\203C\203\201\203N\203\211",
+    "\203C\203\223\203J\203N",
+    "\203C\203\223\203P\203C",
+    "\203C\203\223\203m\203E",
+    "\203C\203\223\203o\203C",
+    "\203C\203\223\203\202\203E",
+    "\203\224\203@\203M\203i",
+    "\203E\203X\203m\203\215",
+    "\203E\203}\203Y\203\201",
+    "\203G\203X\203G\203\200",
+    "\203G\203^\203\223\203{",
+    "\203I\203b\203p\203C",
+    "\203I\203i\203j\203C",
+    "\203I\203i\203j\201[",
+    "\203I\203i\203j\201[",
+    "\203I\203}\203\217\203\212",
+    "\203I\203\217\203C\203\204",
+    "\203I\203\223\203{\203E",
+    "\203K\203C\203L\203`",
+    "\203K\203C\203W\203\223",
+    "\203K\203`\203\203\203\201",
+    "\203J\203\217\203{\203E",
+    "\203K\203\223\203V\203\203",
+    "\203L\201[\203Z\203\223",
+    "\203L\203J\203W\203\223",
+    "\203L\203O\203\213\203C",
+    "\203L\203P\203C\203W",
+    "\203L\203W\203\213\203V",
+    "\203L\203W\203\213\203V",
+    "\203L\203`\203K\203C",
+    "\203L\203`\203K\203C",
+    "\203L\203\205\203E\203W",
+    "\203L\203\223\203^\203}",
+    "\203N\201[\203\212\201[",
+    "\203N\203\215\203\223\203{",
+    "\203R\203E\203}\203\223",
+    "\203R\201[\203}\203\223",
+    "\203R\203J\203C\203\223",
+    "\203R\203d\203J\203C",
+    "\203U\201[\203\201\203\223",
+    "\203T\203C\203n\203e",
+    "\203T\203\223\203X\203P",
+    "\203V\203i\203W\203\223",
+    "\203W\203v\203V\201[",
+    "\203V\203\203\203Z\203C",
+    "\203W\203\207\203E\203t",
+    "\203W\203\207\203P\203c",
+    "\203W\203\207\203R\203E",
+    "\203V\203\207\203W\203\207",
+    "\203X\203J\203g\203\215",
+    "\203X\203y\203\213\203}",
+    "\203Y\203\212\203Z\203\223",
+    "\203Z\203C\203G\203L",
+    "\203Z\203C\203R\203E",
+    "\203Z\203C\203n\203N",
+    "\203Z\203b\203N\203X",
+    "\203Z\203\223\203W\203\223",
+    "\203Z\203\223\203Y\203\212",
+    "\203\134\203E\203W\203t",
+    "\203^\203S\203T\203N",
+    "\203^\203}\203L\203\223",
+    "\203^\203\212\203o\203\223",
+    "\203_\203\223\203R\203\223",
+    "\203^\203\223\203|\203\223",
+    "\203`\203\207\203E\203\212",
+    "\203`\203\223\203J\203X",
+    "\203`\203\223\203`\203\223",
+    "\203f\203J\203`\203\223",
+    "\203e\203\223\203{\203E",
+    "\203h\203E\203e\203C",
+    "\203g\203E\203i\203C",
+    "\203h\203L\203\205\203\134",
+    "\203h\203L\203\205\203\223",
+    "\203h\203\201\203N\203\211",
+    "\203h\203\202\203b\203^",
+    "\203h\203\202\203b\203e",
+    "\203h\203\202\203b\203g",
+    "\203g\203\213\203G\203\223",
+    "\203i\203J\203_\203V",
+    "\203i\203\223\203Z\203\223",
+    "\203j\203R\203\210\203\223",
+    "\203k\203}\203b\203L",
+    "\203k\203\214\203k\203\214",
+    "\203o\203@\203M\203i",
+    "\203o\201[\203W\203\223",
+    "\203p\203C\203Y\203\212",
+    "\203p\203C\202\270\202\350",
+    "\203o\203C\203h\203N",
+    "\203n\203C\203~\203X",
+    "\203o\203`\203\207\203E",
+    "\203p\203\223\203p\203\223",
+    "\203r\201[\203`\203N",
+    "\203q\203b\203L\201[",
+    "\203s\203\223\203T\203\215",
+    "\203t\203@\203b\203N",
+    "\203t\203O\203V\203\203",
+    "\203u\203T\203C\203N",
+    "\203u\203^\203o\203R",
+    "\203t\203\215\203E\203W",
+    "\203w\203\213\203y\203X",
+    "\203w\203\215\203C\203\223",
+    "\203z\203E\203P\203C",
+    "\203z\201[\203P\201[",
+    "\203z\203N\203Z\203\223",
+    "\203|\203R\203`\203\223",
+    "\203|\203R\203y\203\223",
+    "\203|\203\212\203R\203E",
+    "\203}\203\223\203W\203\213",
+    "\203~\203c\203N\203`",
+    "\203~\203c\203N\203\211",
+    "\203~\203c\203R\203V",
+    "\203\201\203b\203J\203`",
+    "\203\202\203E\203W\203\223",
+    "\203\202\203\223\203\202\203E",
+    "\203\204\203\211\202\271\202\353",
+    "\203\204\203\212\203R\203\223",
+    "\203\204\203\212\203T\201[",
+    "\203\204\203\212\203`\203\223",
+    "\203\204\203\212\203}\203\223",
+    "\203\204\203\223\203L\201[",
+    "\203\210\203C\203\210\203C",
+    "\203\210\203c\203A\203V",
+    "\203\211\203f\203B\203\223",
+    "\203\211\203\223\203R\203E",
+    "\203\215\203\223\203p\203\212",
+    "\203A\203C\203k\203W\203\223",
+    "\203A\203L\203\201\203N\203\211",
+    "\203A\203\213\203J\203C\203_",
+    "\203C\203L\203\210\203o\203C",
+    "\203C\203Z\203R\203W\203L",
+    "\203C\203k\203R\203\215\203V",
+    "\203C\203k\203S\203\215\203V",
+    "\203C\203k\203W\203j\203\223",
+    "\203E\203}\203m\203z\203l",
+    "\203G\203X\203L\203\202\201[",
+    "\203G\203q\203\201\203}\203\213",
+    "\203I\203V\203\202\203h\203\212",
+    "\203I\203`\203\203\203N\203~",
+    "\203I\203i\203y\203b\203g",
+    "\203J\203T\203b\203J\203L",
+    "\203J\203^\203e\203I\203`",
+    "\203J\203i\203c\203\223\203{",
+    "\203J\203\217\203_\203{\203E",
+    "\203J\203\217\203\200\203R\203E",
+    "\203L\203W\203\207\203E\203C",
+    "\203L\203e\203B\203K\203C",
+    "\203L\203\207\203E\203W\203\223",
+    "\203L\203\223\203S\203\215\203E",
+    "\203N\203~\203g\203\212\203\204",
+    "\203N\203\211\203~\203W\203A",
+    "\203N\203\212\203g\203\212\203X",
+    "\203P\203g\203E\203W\203\223",
+    "\203Q\203\223\203`\203W\203\223",
+    "\203S\203E\203r\203\207\203E",
+    "\203S\203U\203C\203V\203\207",
+    "\203W\203S\203N\203o\203\211",
+    "\203V\203\207\203N\203R\203E",
+    "\203W\203\207\203`\203\205\203E",
+    "\203W\203\223\203O\203\217\203C",
+    "\203Z\203C\203r\203\207\203E",
+    "\203]\203k\203b\203e\203\213",
+    "\203_\203b\203`\203}\203\223",
+    "\203^\203\223\203\134\203L\203\223",
+    "\203`\203G\203I\203N\203\214",
+    "\203`\203\203\203\223\203R\203\215",
+    "\203`\203\207\203b\203p\203\212",
+    "\203`\203\207\203p\201[\203\212",
+    "\203h\203E\203\217\203`\203N",
+    "\203g\203T\203c\203j\203\223",
+    "\203h\203T\203}\203\217\203\212",
+    "\203g\203\213\203R\203t\203E",
+    "\203j\203\207\203E\203h\203E",
+    "\203o\203@\201[\203W\203\223",
+    "\203o\203C\203V\203\205\203\223",
+    "\203o\203J\203`\203\207\203\223",
+    "\203t\203F\203\211\203`\203I",
+    "\203u\203\211\203N\203~\203\223",
+    "\203t\203\215\203E\203V\203\203",
+    "\203z\203l\203q\203\215\203C",
+    "\203{\203w\203~\203A\203\223",
+    "\203}\203J\203i\203C\203t",
+    "\203}\203\212\203t\203@\203i",
+    "\203}\203\223\203V\203\205\203E",
+    "\203~\203J\203C\203R\203N",
+    "\203\201\203N\203\211\203E\203`",
+    "\203\201\203N\203\211\203n\203\223",
+    "\203\204\203N\203`\203\205\203E",
+    "\203\204\203u\203j\203\211\203~",
+    "\203\211\203C\203r\203\207\203E",
+    "\203\211\203u\203z\203e\203\213",
+    "\203\212\203\223\203r\203\207\203E",
+    "\202U\202X",
+    "\202e\202m",
+    "\202e\202t",
+    "\201\226\201\226\202r",
+    "\201~\201~\202r",
+    "\201\226\202r\202r",
+    "\201~\202r\202r",
+    "\201\227\202r\202r",
+    "\202`\202j\202`",
+    "\202`\202k\202j",
+    "\202`\202l\202`",
+    "\202`\202m\202n",
+    "\202`\202q\202r",
+    "\202`\202r\202r",
+    "\202`\202t\202l",
+    "\202`\202y\202y",
+    "\202a\202h\202s",
+    "\202a\202t\202l",
+    "\202b\202`\202y",
+    "\202b\202h\202t",
+    "\202b\202n\202m",
+    "\202b\202t\202k",
+    "\202b\202t\202l",
+    "\202c\202h\202b",
+    "\202c\202h\202j",
+    "\202c\202n\202n",
+    "\202c\202p\202m",
+    "\202d\202s\202`",
+    "\202e\202`\202f",
+    "\202e\202b\202j",
+    "\202e\202t\202b",
+    "\202e\202t\202j",
+    "\202f\202h\202`",
+    "\202g\202t\202q",
+    "\202h\202q\202`",
+    "\202i\202`\202o",
+    "\202j\202j\202j",
+    "\202k\202r\202c",
+    "\202l\202q\202c",
+    "\202m\202h\202f",
+    "\202m\202h\202o",
+    "\202m\202n\202a",
+    "\202n\202r\202h",
+    "\202o\202b\202d",
+    "\202o\202d\202n",
+    "\202o\202h\202o",
+    "\202o\202h\202r",
+    "\202o\202j\202j",
+    "\202o\202k\202n",
+    "\202o\202m\202u",
+    "\202o\202n\202n",
+    "\202o\202r\202r",
+    "\202q\202`\202e",
+    "\202r\202d\202w",
+    "\202r\202g\202s",
+    "\202r\202n\202a",
+    "\202r\202t\202b",
+    "\202s\202h\202s",
+    "\202t\202s\202`",
+    "\202u\202`\202e",
+    "\202v\202m\202j",
+    "\202`\202m\202`\202k",
+    "\202`\202m\202t\202r",
+    "\202`\202q\202r\202d",
+    "\202a\202t\202r\202t",
+    "\202b\202k\202h\202s",
+    "\202b\202n\202b\202j",
+    "\202b\202n\202n\202m",
+    "\202b\202t\202m\202s",
+    "\202c\202`\202l\202m",
+    "\202c\202h\202b\202j",
+    "\202c\202x\202j\202d",
+    "\202e\201\226\201\226\202j",
+    "\202e\201~\201~\202j",
+    "\202e\202t\202b\202j",
+    "\202f\202n\202n\202j",
+    "\202f\202q\202n\202d",
+    "\202g\202d\202k\202k",
+    "\202i\202h\202y\202y",
+    "\202j\202`\202a\202n",
+    "\202j\202h\202j\202d",
+    "\202j\202k\202h\202s",
+    "\202j\202t\202m\202s",
+    "\202n\202r\202g\202h",
+    "\202o\202h\202r\202r",
+    "\202o\202n\202q\202m",
+    "\202p\202t\202h\202l",
+    "\202q\202`\202o\202d",
+    "\202r\202g\201\226\202s",
+    "\202r\202g\201~\202s",
+    "\202r\202g\202h\202s",
+    "\202r\202k\202t\202s",
+    "\202s\202h\202s\202r",
+    "\202s\202v\202`\202s",
+    "\202x\202n\202s\202t",
+    "\202a\202`\202m\202c\202`",
+    "\202a\202h\202j\202j\202n",
+    "\202a\202h\202s\202b\202g",
+    "\202a\202n\202m\202d\202q",
+    "\202b\202g\202h\202m\202j",
+    "\202c\202`\202q\202j\202x",
+    "\202c\202h\202k\202c\202n",
+    "\202c\202n\202i\202h\202m",
+    "\202c\202n\202j\202n\202t",
+    "\202d\202`\202s\202l\202d",
+    "\202e\202d\202k\202b\202g",
+    "\202e\202t\202f\202k\202x",
+    "\202e\202t\202j\202d\202m",
+    "\202g\202h\202m\202h\202m",
+    "\202h\202y\202`\202q\202h",
+    "\202i\202n\202j\202n\202t",
+    "\202j\202`\202a\202n\202t",
+    "\202j\202d\202s\202n\202t",
+    "\202j\202h\202j\202d\202h",
+    "\202l\202`\202m\202j\202n",
+    "\202l\202x\202`\202r\202r",
+    "\202m\202h\202f\202f\202`",
+    "\202m\202h\202m\202o\202t",
+    "\202n\202j\202`\202l\202d",
+    "\202n\202l\202d\202j\202n",
+    "\202n\202m\202a\202n\202t",
+    "\202o\202d\202m\202h\202r",
+    "\202o\202q\202h\202b\202j",
+    "\202o\202t\202r\202r\202x",
+    "\202p\202t\202d\202d\202q",
+    "\202r\202d\202l\202d\202m",
+    "\202s\202h\202c\202c\202x",
+    "\202s\202h\202m\202a\202`",
+    "\202s\202h\202s\202s\202x",
+    "\202s\202t\202m\202a\202n",
+    "\202v\202g\202n\202q\202d",
+    "\202x\202n\202s\202r\202t",
+    "\202U\202X",
+    "\202\206\202\216",
+    "\202\206\202\225",
+    "\201\226\201\226\202\223",
+    "\201~\201~\202\223",
+    "\201\226\202\223\202\223",
+    "\201~\202\223\202\223",
+    "\201\227\202\223\202\223",
+    "\202\201\202\213\202\201",
+    "\202\201\202\214\202\213",
+    "\202\201\202\215\202\201",
+    "\202\201\202\216\202\217",
+    "\202\201\202\222\202\223",
+    "\202\201\202\223\202\223",
+    "\202\201\202\225\202\215",
+    "\202\201\202\232\202\232",
+    "\202\202\202\211\202\224",
+    "\202\202\202\225\202\215",
+    "\202\203\202\201\202\232",
+    "\202\203\202\211\202\225",
+    "\202\203\202\217\202\216",
+    "\202\203\202\225\202\214",
+    "\202\203\202\225\202\215",
+    "\202\204\202\211\202\203",
+    "\202\204\202\211\202\213",
+    "\202\204\202\217\202\217",
+    "\202\204\202\221\202\216",
+    "\202\205\202\224\202\201",
+    "\202\206\202\201\202\207",
+    "\202\206\202\203\202\213",
+    "\202\206\202\225\202\203",
+    "\202\206\202\225\202\213",
+    "\202\207\202\211\202\201",
+    "\202\210\202\225\202\222",
+    "\202\211\202\222\202\201",
+    "\202\212\202\201\202\220",
+    "\202\213\202\213\202\213",
+    "\202\214\202\223\202\204",
+    "\202\215\202\222\202\204",
+    "\202\216\202\211\202\207",
+    "\202\216\202\211\202\220",
+    "\202\216\202\217\202\202",
+    "\202\217\202\223\202\211",
+    "\202\220\202\203\202\205",
+    "\202\220\202\205\202\217",
+    "\202\220\202\211\202\220",
+    "\202\220\202\211\202\223",
+    "\202\220\202\213\202\213",
+    "\202\220\202\214\202\217",
+    "\202\220\202\216\202\226",
+    "\202\220\202\217\202\217",
+    "\202\220\202\223\202\223",
+    "\202\222\202\201\202\206",
+    "\202\223\202\205\202\230",
+    "\202\223\202\210\202\224",
+    "\202\223\202\217\202\202",
+    "\202\223\202\225\202\203",
+    "\202\224\202\211\202\224",
+    "\202\225\202\224\202\201",
+    "\202\226\202\201\202\206",
+    "\202\227\202\216\202\213",
+    "\202\201\202\216\202\201\202\214",
+    "\202\201\202\216\202\225\202\223",
+    "\202\201\202\222\202\223\202\205",
+    "\202\202\202\225\202\223\202\225",
+    "\202\203\202\214\202\211\202\224",
+    "\202\203\202\217\202\203\202\213",
+    "\202\203\202\217\202\217\202\216",
+    "\202\203\202\225\202\216\202\224",
+    "\202\204\202\201\202\215\202\216",
+    "\202\204\202\211\202\203\202\213",
+    "\202\204\202\231\202\213\202\205",
+    "\202\206\201\226\201\226\202\213",
+    "\202\206\201~\201~\202\213",
+    "\202\206\202\225\202\203\202\213",
+    "\202\207\202\217\202\217\202\213",
+    "\202\207\202\222\202\217\202\205",
+    "\202\210\202\205\202\214\202\214",
+    "\202\212\202\211\202\232\202\232",
+    "\202\213\202\201\202\202\202\217",
+    "\202\213\202\211\202\213\202\205",
+    "\202\213\202\214\202\211\202\224",
+    "\202\213\202\225\202\216\202\224",
+    "\202\217\202\223\202\210\202\211",
+    "\202\220\202\211\202\223\202\223",
+    "\202\220\202\217\202\222\202\216",
+    "\202\221\202\225\202\211\202\215",
+    "\202\222\202\201\202\220\202\205",
+    "\202\223\202\210\201\226\202\224",
+    "\202\223\202\210\201~\202\224",
+    "\202\223\202\210\202\211\202\224",
+    "\202\223\202\214\202\225\202\224",
+    "\202\224\202\211\202\224\202\223",
+    "\202\224\202\227\202\201\202\224",
+    "\202\231\202\217\202\224\202\225",
+    "\202\202\202\201\202\216\202\204\202\201",
+    "\202\202\202\211\202\213\202\213\202\217",
+    "\202\202\202\211\202\224\202\203\202\210",
+    "\202\202\202\217\202\216\202\205\202\222",
+    "\202\203\202\210\202\211\202\216\202\213",
+    "\202\204\202\201\202\222\202\213\202\231",
+    "\202\204\202\211\202\214\202\204\202\217",
+    "\202\204\202\217\202\212\202\211\202\216",
+    "\202\204\202\217\202\213\202\217\202\225",
+    "\202\205\202\201\202\224\202\215\202\205",
+    "\202\206\202\205\202\214\202\203\202\210",
+    "\202\206\202\225\202\207\202\214\202\231",
+    "\202\206\202\225\202\213\202\205\202\216",
+    "\202\210\202\211\202\216\202\211\202\216",
+    "\202\211\202\232\202\201\202\222\202\211",
+    "\202\212\202\217\202\213\202\217\202\225",
+    "\202\213\202\201\202\202\202\217\202\225",
+    "\202\213\202\205\202\224\202\217\202\225",
+    "\202\213\202\211\202\213\202\205\202\211",
+    "\202\215\202\201\202\216\202\213\202\217",
+    "\202\215\202\231\202\201\202\223\202\223",
+    "\202\216\202\211\202\207\202\207\202\201",
+    "\202\216\202\211\202\216\202\220\202\225",
+    "\202\217\202\213\202\201\202\215\202\205",
+    "\202\217\202\215\202\205\202\213\202\217",
+    "\202\217\202\216\202\202\202\217\202\225",
+    "\202\220\202\205\202\216\202\211\202\223",
+    "\202\220\202\222\202\211\202\203\202\213",
+    "\202\220\202\225\202\223\202\223\202\231",
+    "\202\221\202\225\202\205\202\205\202\222",
+    "\202\223\202\205\202\215\202\205\202\216",
+    "\202\224\202\211\202\204\202\204\202\231",
+    "\202\224\202\211\202\216\202\202\202\201",
+    "\202\224\202\211\202\224\202\224\202\231",
+    "\202\224\202\225\202\216\202\202\202\217",
+    "\202\227\202\210\202\217\202\222\202\205",
+    "\202\231\202\217\202\224\202\223\202\225"
 };
 const unsigned int SetCourseParams_rodata_80320604[6] = { TEXT_WORD('M', 'I', 'D', 'N'), TEXT_WORD('I', 'G', 'H', 'T'), 0x00000000, TEXT_WORD('F', 'R', 'E', 'E'), TEXT_WORD(' ', 'R', 'U', 'N'), 0x00000000 };
 /* --- .rodata 0x8032061C..0x80320960: card-name conversion tables and messages --- */
