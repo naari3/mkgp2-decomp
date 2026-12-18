@@ -2732,6 +2732,8 @@ sits in front of the first function's own constants is a dropped function.
   rewrite (OWN_POOL_KEEP=1), fix the code, and cut the pool with
   tools/own_pool_manual.py UNIT LO HI.
 
+## Tables back in their units (thread B, 12-18)
+
 - clGameBattle.cpp defines VS_MODE as `static VSRaceRow VS_MODE[8][3][2]`
   ([cup][class][round]: laps, time limit, bonus).
 - model.c = MJObj_ColorFloat.c + model.c and defines its three class
@@ -2745,3 +2747,25 @@ sits in front of the first function's own constants is a dropped function.
   into the unit whose definition takes `int`: the masks at the call site
   (`clrlwi`) come back with `x & 0xFF` arguments. `(unsigned char)x` casts
   give the same instructions but load the first argument before them.
+- ISESlot.c pool (.sdata2 0x806D26C8: 0.0, 8.0, -1.0, 1.0, 10.0), not
+  solved: the exception table says the functions were generated in text
+  order (ItemSpawner_TimedRemapAndSpawn first, it uses 1.0, 10.0, 0.0), yet
+  the pool opens with the three constants of ISESlot_FrameUpdate (0.0, 8.0,
+  -1.0, in its order). Literals give 1, 10, 0, 8, -1; reversed source with
+  `-inline deferred,noauto` gives the same. Something generated before the
+  first function used 0.0, 8.0 and -1.0 and left no code: most likely a
+  weak copy of an inline function holding that part of FrameUpdate, dropped
+  by the linker as a duplicate. tools-free helper for such tests:
+  the reversal recipe above (declarations and inline helpers first,
+  prototypes, functions last to first).
+- ShadowBillboard.c defines g_pcCourseCams (66 entries, .data 0x803F9F30);
+  the 4 zero bytes in front of it were alignment, not an object.
+- GetKartParamBlock.c defines its tables (.rodata 0x80317680..0x80317948):
+  one `[3][3]` pointer table per character, the table of those, and the
+  `[16][3]` cc-variant table of which only 8 rows are set. The parameter
+  sets themselves stay in autodata rodata_80383CF8.c.
+- When an autodata file loses its last object that another unit names, the
+  linker drops the whole file: what is left of rodata_803175A0.c
+  (CardUnpackLegacy's messages, addressed as an offset from its own section)
+  needed `lbl_803175A0` in config.yml `force_active`. Sign: one section of
+  main.dol is shorter by exactly the leftover's size.
