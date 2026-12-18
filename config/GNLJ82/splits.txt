@@ -3766,12 +3766,6 @@ game/clYokome.cpp:
 	.data       start:0x804EC7E8 end:0x804EC828
 	.sdata      start:0x806D02E8 end:0x806D0308
 
-game/autodata/sdata_806D0308.c:
-	.sdata      start:0x806D0308 end:0x806D0318
-
-game/autodata/data_804EC828.c:
-	.data       start:0x804EC828 end:0x804EC834
-
 game/ItemDisplay.cpp:
 	extab       start:0x80019460 end:0x800194B8
 	extabindex  start:0x80029B4C end:0x80029BA0
@@ -3784,40 +3778,13 @@ game/ItemShowcase.cpp:
 	.text       start:0x8020AF08 end:0x8020B4F8
 	.rodata     start:0x803C2E50 end:0x803C3504
 
-game/autodata/rodata_803C3508.c:
-	.rodata     start:0x803C3508 end:0x803C3530
-
-game/clMnSystem01Battle.cpp:
-	extab       start:0x80019538 end:0x80019628
-	extabindex  start:0x80029BD0 end:0x80029C24
-	.text       start:0x8020B4F8 end:0x8020BD68
-	.rodata     start:0x803C3530 end:0x803C357C
-	.data       start:0x804EC834 end:0x804EC8F4
-	.sdata      start:0x806D0318 end:0x806D0320
-
-game/clMnSystem01Single.cpp:
-	extab       start:0x80019628 end:0x80019718
-	extabindex  start:0x80029C24 end:0x80029C78
-	.text       start:0x8020BD68 end:0x8020C650
-	.rodata     start:0x803C357C end:0x803C3590
-	.data       start:0x804EC8F4 end:0x804EC9B4
-	.sdata      start:0x806D0320 end:0x806D0328
-
-game/clMnSystem01.cpp:
-	extab       start:0x80019718 end:0x8001976C
-	extabindex  start:0x80029C78 end:0x80029CC0
-	.text       start:0x8020C650 end:0x8020C974
-	.rodata     start:0x803C3590 end:0x803C35A0
-	.data       start:0x804EC9B4 end:0x804EC9E0
-	.sdata      start:0x806D0328 end:0x806D0330
-
 game/clMnSystem.cpp:
-	extab       start:0x8001976C end:0x800197E4
-	extabindex  start:0x80029CC0 end:0x80029D20
-	.text       start:0x8020C974 end:0x8020D1C0
-	.rodata     start:0x803C35A0 end:0x803C35AB
-	.data       start:0x804EC9E0 end:0x804ECA18
-	.sdata      start:0x806D0330 end:0x806D0338
+	extab       start:0x80019538 end:0x800197E4
+	extabindex  start:0x80029BD0 end:0x80029D20
+	.text       start:0x8020B4F8 end:0x8020D1C0
+	.rodata     start:0x803C3508 end:0x803C35AB
+	.data       start:0x804EC828 end:0x804ECA18
+	.sdata      start:0x806D0308 end:0x806D0338
 
 game/autodata/data_804ECA18.c:
 	.data       start:0x804ECA18 end:0x804ECA2C

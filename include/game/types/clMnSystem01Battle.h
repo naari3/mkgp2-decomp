@@ -50,25 +50,7 @@ unsigned char Sci2Card_IsCardInReader(void);
 int Sci2Card_GetUnpackStatusCode(void);
 }
 
-static inline void CreateInputState() {
-    InputImpl *p = (InputImpl *)Alloc(0x28);
-    if (p != 0) {
-        p->vt = lbl_803FDF28;
-        g_pInputState = (InputState *)p;
-        p->vt = lbl_803FDF40;
-        p->enabled = 0;
-        p->flag5 = 1;
-        p->flag6 = 1;
-        p->fields[0] = 0;
-        p->fields[1] = 0;
-        p->fields[2] = 0;
-        p->fields[3] = 0;
-        p->fields[4] = 0;
-        p->fields[5] = 0;
-        p->fields[6] = 0;
-        p->fields[7] = 0;
-    }
-}
+/* CreateInputState comes from clMnSystem.h (same TU). */
 
 struct clMnSystem01Battle : clSceneInterface {
     VHolder<FlowSceneList> list;
