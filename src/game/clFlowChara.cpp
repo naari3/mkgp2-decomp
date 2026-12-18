@@ -13,20 +13,7 @@ static const int textureIds[13] = { 2, 2, 3, 1, 3, 0, 3, 1, 2, 0, 1, 2, 0 };
 static const float displayOrigin[3] = { 0.0f, 0.0f, 0.0f };
 static const float displayScale[4] = { 0.0f, 120.0f, 140.0f, 220.0f };
 static const char *const demoModels[13] = { "kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_pacman.dat", "kart_demo_waluigi.dat", "kart_demo_peach.dat", "kart_demo_yoshi.dat", "kart_demo_monster.dat", "kart_demo_mametch.dat", "kart_demo_mspacman.dat", "kart_demo_kinopio.dat", "kart_demo_wario.dat", "kart_demo_donkey.dat", "kart_demo_koopa.dat" };
-static const char modelName13[17] = "select_mario.dat";
-static const char modelName14[17] = "select_luigi.dat";
-static const char modelName15[18] = "select_pacman.dat";
-static const char modelName16[19] = "select_waluigi.dat";
-static const char modelName17[17] = "select_peach.dat";
-static const char modelName18[17] = "select_yoshi.dat";
-static const char modelName19[19] = "select_monster.dat";
-static const char modelName20[19] = "select_mametch.dat";
-static const char modelName21[20] = "select_mspacman.dat";
-static const char modelName22[19] = "select_kinopio.dat";
-static const char modelName23[17] = "select_wario.dat";
-static const char modelName24[18] = "select_donkey.dat";
-static const char modelName25[20] = "select_koopa.dat";
-static const char *const selectModels[13] = { modelName13, modelName14, modelName15, modelName16, modelName17, modelName18, modelName19, modelName20, modelName21, modelName22, modelName23, modelName24, modelName25 };
+static const char *const selectModels[13] = { "select_mario.dat", "select_luigi.dat", "select_pacman.dat", "select_waluigi.dat", "select_peach.dat", "select_yoshi.dat", "select_monster.dat", "select_mametch.dat", "select_mspacman.dat", "select_kinopio.dat", "select_wario.dat", "select_donkey.dat", "select_koopa.dat" };
 static const float selectScale[3] = { 3.5999999046325684f, 0.0f, 0.0f };
 static const short characterAnims[14] = { 7486, 7487, 7488, 7489, 7490, 7491, 7492, 7493, 7494, 7495, 7496, 5785, 5786, 0 };
 static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
@@ -347,8 +334,8 @@ clFlowChara::clFlowChara() {
             variants[j] = 1;
         }
     }
-    owner = new clCamera(modelName13);
-    lightList = new LObjList(modelName13, 1);
+    owner = new clCamera("select_mario.dat");
+    lightList = new LObjList("select_mario.dat", 1);
     TextManager tm;
 
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(

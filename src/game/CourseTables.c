@@ -1418,46 +1418,23 @@ const CourseTexRow lbl_8035DBA0[8] = {
     { 0x1, { (void *)&lbl_8035DB3C, (void *)&lbl_8035DB5C, 0, 0, 0 } },
     { 0x1, { (void *)"\203W\203\203\203\223\203v\221\344\202\305\220\250\202\242\202\346\202\255\203W\203\203\203\223\203v\201I", (void *)&lbl_8035D9E0, 0, 0, 0 } }
 };
-const char lbl_8035DC60[] = "Roll giant watermelon";
-const char lbl_8035DC78[] = "to the goal! Get Mario";
-const char lbl_8035DC90[] = "coin by the distance!";
-const char lbl_8035DCA8[] = "Beat down KOOPAS using";
-const char lbl_8035DCC0[] = "a hammer! Get Mario";
-const char lbl_8035DCD4[] = "coin by Number of KO!";
-const char lbl_8035DCEC[] = "Reach the Goal driving";
-const char lbl_8035DD04[] = "backward! Get Mario";
-const char lbl_8035DD18[] = "coin by time record.";
-const char lbl_8035DD30[] = "Jump over traps to";
-const char lbl_8035DD44[] = "goal! Get Mario";
-const char lbl_8035DD54[] = "Leap the flames";
-const char lbl_8035DD64[] = "and destroy the poles";
-const char lbl_8035DD7C[] = "4 times with missiles.";
-const char lbl_8035DD94[] = "Reach the goal faster";
-const char lbl_8035DDAC[] = "than Robo Mario! Win";
-const char lbl_8035DDC4[] = "and get Mario coin!";
-const char lbl_8035DDD8[] = "Collect coins!";
-const char lbl_8035DDE8[] = "Get 1 Mario coin";
-const char lbl_8035DDFC[] = "for 5 coins!";
-const char lbl_8035DE0C[] = "Run up and jump!";
-const char lbl_8035DE20[] = "Get Mario coin";
-const char lbl_8035DE30[20] = "by the distance!";
 const CourseTexRow lbl_8035DE44[8] = {
-    { 0x3, { (void *)&lbl_8035DC60, (void *)&lbl_8035DC78, (void *)&lbl_8035DC90, 0, 0 } },
-    { 0x3, { (void *)&lbl_8035DCA8, (void *)&lbl_8035DCC0, (void *)&lbl_8035DCD4, 0, 0 } },
-    { 0x2, { (void *)&lbl_8035DCEC, (void *)&lbl_8035DD04, (void *)&lbl_8035DD18, 0, 0 } },
-    { 0x3, { (void *)&lbl_8035DD30, (void *)&lbl_8035DD44, (void *)&lbl_8035DD18, 0, 0 } },
-    { 0x3, { (void *)&lbl_8035DD54, (void *)&lbl_8035DD64, (void *)&lbl_8035DD7C, 0, 0 } },
-    { 0x4, { (void *)&lbl_8035DD94, (void *)&lbl_8035DDAC, (void *)&lbl_8035DDC4, 0, 0 } },
-    { 0x5, { (void *)&lbl_8035DDD8, (void *)&lbl_8035DDE8, (void *)&lbl_8035DDFC, 0, 0 } },
-    { 0x6, { (void *)&lbl_8035DE0C, (void *)&lbl_8035DE20, (void *)&lbl_8035DE30, 0, 0 } }
+    { 0x3, { (void *)"Roll giant watermelon", (void *)"to the goal! Get Mario", (void *)"coin by the distance!", 0, 0 } },
+    { 0x3, { (void *)"Beat down KOOPAS using", (void *)"a hammer! Get Mario", (void *)"coin by Number of KO!", 0, 0 } },
+    { 0x2, { (void *)"Reach the Goal driving", (void *)"backward! Get Mario", (void *)"coin by time record.", 0, 0 } },
+    { 0x3, { (void *)"Jump over traps to", (void *)"goal! Get Mario", (void *)"coin by time record.", 0, 0 } },
+    { 0x3, { (void *)"Leap the flames", (void *)"and destroy the poles", (void *)"4 times with missiles.", 0, 0 } },
+    { 0x4, { (void *)"Reach the goal faster", (void *)"than Robo Mario! Win", (void *)"and get Mario coin!", 0, 0 } },
+    { 0x5, { (void *)"Collect coins!", (void *)"Get 1 Mario coin", (void *)"for 5 coins!", 0, 0 } },
+    { 0x6, { (void *)"Run up and jump!", (void *)"Get Mario coin", (void *)"by the distance!", 0, 0 } }
 };
 const CourseTexRow lbl_8035E020[8] = {
     { 0x3, { (void *)"Roll the giant", (void *)"watermelon to goal", (void *)"within %d seconds!", 0, 0 } },
     { 0x3, { (void *)"Beat down %d KOOPAS", (void *)"using a hammer within", (void *)"%d seconds.", 0, 0 } },
     { 0x2, { (void *)"Reach the Goal", (void *)"driving backward ", (void *)"within %d seconds.", 0, 0 } },
     { 0x3, { (void *)"Jump over MONSTERS", (void *)"within %d seconds.", (void *)&lbl_806D74C0, 0, 0 } },
-    { 0x3, { (void *)&lbl_8035DD54, (void *)&lbl_8035DD64, (void *)&lbl_8035DD7C, 0, 0 } },
-    { 0x4, { (void *)&lbl_8035DD94, (void *)"than Robo Mario! Watch", (void *)"for missile attacks.", 0, 0 } },
+    { 0x3, { (void *)"Leap the flames", (void *)"and destroy the poles", (void *)"4 times with missiles.", 0, 0 } },
+    { 0x4, { (void *)"Reach the goal faster", (void *)"than Robo Mario! Watch", (void *)"for missile attacks.", 0, 0 } },
     { 0x5, { (void *)"Collect %d coins", (void *)"within %d seconds.", (void *)&lbl_806D74C0, 0, 0 } },
     { 0x6, { (void *)"Run up and jump", (void *)"%d meters!", (void *)&lbl_806D74C0, 0, 0 } }
 };

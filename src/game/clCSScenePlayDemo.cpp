@@ -31,15 +31,11 @@ extern "C" const float Scene_80164614_rodata_80369798[255] = {
     83.3333359f, 5000.0f, 83.3333359f,
 };
 
-extern "C" const char lbl_80369B94[0x13] = "playlog7_short.bin";
-extern "C" const char lbl_80369BA8[0x13] = "playlog8_short.bin";
-extern "C" const char lbl_80369BBC[0x12] = "playlog7_long.bin";
-extern "C" const char lbl_80369BD0[0x12] = "playlog8_long.bin";
 static const DemoEntry163 demoEntries[4] = {
-    {12, 7, 0, 0, 0, lbl_80369B94},
-    {11, 8, 0, 0, 0, lbl_80369BA8},
-    {12, 7, 1, 0, 0, lbl_80369BBC},
-    {11, 8, 1, 0, 0, lbl_80369BD0},
+    {12, 7, 0, 0, 0, "playlog7_short.bin"},
+    {11, 8, 0, 0, 0, "playlog8_short.bin"},
+    {12, 7, 1, 0, 0, "playlog7_long.bin"},
+    {11, 8, 1, 0, 0, "playlog8_long.bin"},
 };
 #include "game/types/shared_data.h"
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
