@@ -565,9 +565,32 @@ void MemoryManager_TimedFree(void *);
 void SetCardVolumeFlagByte(u8);
 #ifdef __MWERKS__
 extern const char CardSaveData_Parser_rodata_80315378[0x3FC];
-#else
-extern const char lbl_803175A0[0xE0];
 #endif
+/* Card pack/unpack debug messages (.rodata 0x803175A0..0x80317680). The code
+ * reaches them only through CardSaveData_Parser's .rodata base, so the object
+ * is kept alive by force_active in config.yml. */
+typedef struct CardPackMessages {
+    char unpackHeader[36];
+    char memoryNull[16];
+    char noCardData[16];
+    char unpackMemory[48];
+    char packHeader[32];
+    char packMemory[32];
+    char overCardMemory[24];
+    char charaIdError[16];
+    int terminator;
+} CardPackMessages;
+extern const CardPackMessages lbl_803175A0 = {
+    "******** card unpack **********\n",
+    "memory null\n",
+    "no card data\n",
+    "card memory %d(byte) %d(bit) remain %d(bit)\n",
+    "******** card pack **********\n",
+    "card memory %d(byte) %d(bit)\n",
+    "over card memory %d\n",
+    "chara id error\n",
+    0
+};
 extern PlayerData g_playerData;
 extern u8 g_cardHasUra;
 }
@@ -583,7 +606,7 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
      * .rodata: they are lbl_803175A0, the first object of the next unit. */
     const char *messages = CardSaveData_Parser_rodata_80315378;
 #else
-    const char *messages = lbl_803175A0 - 0x2228;
+    const char *messages = (const char *)&lbl_803175A0 - 0x2228;
 #endif
     u8 result;
     int version;
