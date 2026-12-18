@@ -17,20 +17,7 @@ void SpriteHandle_SetScale(int,float,float);
 }
 static const float LapDispUpdate_rodata_803E5CE8[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
 static const float LapDispUpdate_rodata_803E5D00[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
-struct clLapDisp : clCDispInterface {
-    virtual ~clLapDisp();
-    virtual void Update();
-    virtual void IsDone();
-    virtual void SetTimeout(int);
-    int layer;
-    int sprites[3];
-    int state, position;
-    VHolder<clFloatCounter> fade, scale;
-    int currentLap, totalLaps, currentLapFloor;
-    clLapDisp(int, int);
-    void SetCurrentLap(int);
-    void SetTotalLaps(int);
-};
+#include "game/types/clLapDisp.h"
 clLapDisp::clLapDisp(int mode_, int layer_)
     : layer(layer_), state(-1), position(mode_),
       fade(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)),

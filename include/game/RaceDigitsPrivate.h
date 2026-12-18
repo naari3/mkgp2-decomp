@@ -11,20 +11,20 @@ extern DigitPosition g_recDigitPanelPositions[2][10];
 #include "game/types/DigitMap.h"
 extern const DigitMap g_raceDigitMap;
 void PreloadResource(int);
-void *SpriteHandle_CreateDefault(ResCtrl *, int);
-void SpriteHandle_Destroy(void *);
-void SpriteHandle_SetActiveFlag(void *, int);
-void SpriteHandle_RecomputeCull(void *);
-void SpriteLayer_SetResource(void *, int);
-void SpriteHandle_SetPos(void *, float, float);
-void SpriteHandle_SetScale(void *, float, float);
+int SpriteHandle_CreateDefault(ResCtrl *, int);
+void SpriteHandle_Destroy(int);
+void SpriteHandle_SetActiveFlag(int, int);
+void SpriteHandle_RecomputeCull(int);
+void SpriteLayer_SetResource(int, int);
+void SpriteHandle_SetPos(int, float, float);
+void SpriteHandle_SetScale(int, float, float);
 void ResCtrl_Clear(ResCtrl *);
 unsigned char IsRaceStarted();
 int RecTime_GetDigit(int, float);
 }
 struct DigitPanel {
     int layer;
-    void *sprites[10];
+    int sprites[10];
     int state;
     unsigned char variant;
     VHolder<clFloatCounter> slide;
@@ -73,7 +73,7 @@ struct DigitHudBase {
 };
 struct DigitHud : DigitHudBase {
     int layer;
-    void *sprites[4];
+    int sprites[4];
     int state, mode;
     float offset,scale;
     VHolder<clFloatCounter> slide;
