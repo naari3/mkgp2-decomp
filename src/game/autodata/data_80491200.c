@@ -5,27 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void Update__11clKPThunderFv();
-extern void __dt__11clKPThunderFv();
-extern void Draw__8clKPTrapFv();
-extern void Update__8clKPTrapFv();
-extern void __dt__8clKPTrapFv();
-extern void Draw__12clLavaSplashFv();
-extern void Update__12clLavaSplashFv();
-extern void __dt__12clLavaSplashFv();
-extern void Draw__11clLensFlareFv();
-extern void Update__11clLensFlareFv();
-extern void __dt__11clLensFlareFv();
-extern char lbl_8036DD5C[];
-extern char lbl_8036DD6C[];
-extern char lbl_8036DD7C[];
-extern char __RTTI__8clKPTrap[];
-extern char data_804911C4_data_806CFAA8[];
-extern char __RTTI__12clLavaSplash[];
-extern char data_804911C4_data_806CFAB8[];
-extern char __RTTI__11clLensFlare[];
-
-
 /* 0x18 zero bytes after the clKPCharaData vtable; no user known. */
 void *lbl_80491200[6] = {
     0, 0, 0, 0, 0, 0

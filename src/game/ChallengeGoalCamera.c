@@ -103,13 +103,12 @@ ChallengeGoalCamera::~ChallengeGoalCamera()
 #include "game/DemoKartScene.h"
 
 extern "C" {
-const char lbl_80355978[] = "cam_challenge_goal.dat";
 }
 
 ChallengeGoalCamera::ChallengeGoalCamera()
 {
     ChallengeGoalCamera *self = this;
-    self->scene = new clACamera(lbl_80355978, (-1.0f), 0.0f);
+    self->scene = new clACamera("cam_challenge_goal.dat", (-1.0f), 0.0f);
     clACamera *s = self->scene;
     if (s != 0) {
         s->Start(0.0f, 1.0f);
