@@ -1,5 +1,6 @@
 #include "game/types/sjis_word.h"
 #include "game/types/clTitleDisp2.h"
+#include "game/GlyphTable.h"
 
 /* Title position, and the per-character scale and spacing of the name
  * (index isJapanese()). */
@@ -90,7 +91,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
                     break;
                 }
                 s = *ps;
-                rc.resId = g_titleNameGlyphs[code].resId;
+                rc.resId = sGlyphTable[code].largeResource;
                 rc.scaleX = s;
                 rc.scaleY = s;
                 xs[j] = x;

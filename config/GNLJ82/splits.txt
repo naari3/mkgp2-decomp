@@ -3516,9 +3516,6 @@ game/G2DLoad.cpp:
 game/autodata/sdata2_806DA738.c:
 	.sdata2     start:0x806DA738 end:0x806DAAC8
 
-game/autodata/data_804E5590.c:
-	.data       start:0x804E5590 end:0x804E83C0
-
 game/autodata/rodata_803BF0A0.c:
 	.rodata     start:0x803BF0A0 end:0x803BF440
 
@@ -3526,6 +3523,7 @@ game/TextRenderer_Draw.cpp:
 	extab       start:0x80017688 end:0x800176A0
 	extabindex  start:0x8002906C end:0x80029078
 	.text       start:0x801F8A34 end:0x801F8D58
+	.data       start:0x804E5590 end:0x804E83C0
 
 game/CardChar.c:
 	.text       start:0x801F8D58 end:0x801F8E58
@@ -4498,15 +4496,12 @@ game/SpeedHud.cpp:
 	.sdata      start:0x806D0A10 end:0x806D0A20
 	.sdata2     start:0x806DC118 end:0x806DC140
 
-game/autodata/data_804EF1F0.c:
-	.data       start:0x804EF1F0 end:0x804F2020
-
 game/TitleNameHudUpdate.cpp:
 	extab       start:0x8001EF8C end:0x8001F078
 	extabindex  start:0x8002B940 end:0x8002B988
 	.text       start:0x802529C8 end:0x80253294
 	.rodata     start:0x803F1170 end:0x803F11A0
-	.data       start:0x804F2020 end:0x804F2060
+	.data       start:0x804EF1F0 end:0x804F2060
 	.sdata      start:0x806D0A20 end:0x806D0A30
 	.sdata2     start:0x806DC140 end:0x806DC178
 
