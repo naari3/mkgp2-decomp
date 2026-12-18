@@ -2344,15 +2344,20 @@ had been parked at the end of PCBCheck.c's .rodata. model.c owns its five
 class-info and assert strings. All three files need `-rostr`; strings of up
 to 8 bytes land in .sdata2 with it.
 
-Not solved, string order in PcbListener.c and PcbConn.c. Target .sdata2:
+String order in PcbListener.c and PcbConn.c (solved). Target .sdata2:
 listener `accept, listen, bind, close, open`; connection `select, connect,
-close, open, send`. With literals the compiler numbers them in the order the
-poll function's switch reaches them (`close, open, bind, listen, accept`),
-whatever the order of the helper definitions, `static` or `static inline`,
-with or without `-inline deferred` (a reversed file with deferred does give
-the right code order, so that alone proves nothing). The last switch step
-coming first in both files says the poll functions were written
-differently from our fall-through switch.
+close, open, send`. With `static inline` step helpers the compiler numbers
+the strings when it expands them, in the order the poll function's switch
+reaches them (`close, open, bind, listen, accept`), whatever the order of
+the definitions. **A string (and a float constant) gets its place when the
+function holding it is compiled.** So the steps are ordinary `static`
+functions, defined in the order of the strings and before the first later
+user (in PcbConn.c before the function that says "send"): `-inline auto`
+still puts each into the poll function, the out-of-line copies come out in
+the object, and the linker drops them because nothing refers to them. Code
+bytes of the poll function do not change. When a pool or string order
+cannot be had with inline helpers, look for helpers that were plain
+functions.
 
 Terrain.c pool (0x806D2380: 2, 0, 1, 1e6, 2^52, -1e5, 1e12, 0.5, 3): with
 literals ours starts 1e6, -1e5, 1e12, 0, 1, 2^52, 0.5, 3, 2. The target

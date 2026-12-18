@@ -759,15 +759,12 @@ game/PCBCheck.c:
 	.bss        start:0x805A5EC0 end:0x805AC290
 	.sdata2     start:0x806D3148 end:0x806D31A8
 
-game/autodata/sdata2_806D31A8.c:
-	.sdata2     start:0x806D31A8 end:0x806D31C8
-
 game/PcbConn.c:
 	extab       start:0x80008E3C end:0x80008E94
 	extabindex  start:0x80021920 end:0x800219A4
 	.text       start:0x80086A0C end:0x80087894
 	.data       start:0x803FE3D0 end:0x803FE3FC
-	.sdata2     start:0x806D31C8 end:0x806D31D0
+	.sdata2     start:0x806D31A8 end:0x806D31D0
 
 game/TCPConn.c:
 	extab       start:0x80008E94 end:0x80008EB4
@@ -777,9 +774,6 @@ game/TCPConn.c:
 	.data       start:0x803FE400 end:0x803FE430
 	.sdata2     start:0x806D31D0 end:0x806D3228
 
-game/autodata/sdata2_806D3228.c:
-	.sdata2     start:0x806D3228 end:0x806D3250
-
 game/autodata/rodata_803123B0.c:
 	.rodata     start:0x803123B0 end:0x80312810
 
@@ -788,6 +782,7 @@ game/PcbListener.c:
 	extabindex  start:0x800219D4 end:0x80021A04
 	.text       start:0x80087C34 end:0x800882B8
 	.data       start:0x803FE430 end:0x803FE458
+	.sdata2     start:0x806D3228 end:0x806D3250
 
 game/LapBanner.c:
 	extab       start:0x80008ED4 end:0x80008F1C
@@ -2715,13 +2710,17 @@ game/autodata/data_80491988.c:
 	.data       start:0x80491988 end:0x80495BB0
 
 game/autodata/rodata_80376E10.c:
-	.rodata     start:0x80376E10 end:0x80377030
+	.rodata     start:0x80376E10 end:0x80376E38
 
 game/miyazakiconsole/DbgMenu.cpp:
 	extab       start:0x80011A58 end:0x80011B08
 	extabindex  start:0x80026A44 end:0x80026B1C
 	.text       start:0x8017FF10 end:0x80181790
+	.rodata     start:0x80376E38 end:0x80376F60
 	.sdata2     start:0x806D9248 end:0x806D9260
+
+game/autodata/rodata_80376F60.c:
+	.rodata     start:0x80376F60 end:0x80377030
 
 game/miyazakishare/DListUtil.c:
 	extab       start:0x80011B08 end:0x80011C38

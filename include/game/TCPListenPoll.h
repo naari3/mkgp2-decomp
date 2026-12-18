@@ -32,6 +32,4 @@ extern int acPollResponse(int);
 extern int acReadResponse(int);
 extern int TCPConn_LogError(int, int, const char *);
 extern void *memset(void *, int, unsigned long);
-extern const char lbl_806D3240[6], lbl_806D3248[7], lbl_806D3238[5];
-extern const char lbl_806D3230[7], lbl_806D3228[7];
 #endif
