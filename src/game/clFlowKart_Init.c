@@ -14,7 +14,7 @@ struct FKDriver;
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 #include "game/types/LObjList.h"
-struct FKVec { float x, y, z; };
+#include "game/types/clFlowKart.h"
 /* .rodata 0x8039E508..0x8039E9F8 */
 extern "C" {
 /* tables used by other clFlowKart functions */
@@ -53,27 +53,6 @@ static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 #include "game/types/ResCtrl.h"
 struct FKDriver { unsigned char opaque[0x384]; FKDriver(int, int, float*, int, int, int); };
 
-class clFlowKart : public clFlowProcess {
-public:
-    virtual ~clFlowKart();
-    virtual int Update();
-    virtual void Draw();
-    int selection, result, state;
-    unsigned char pending, pad11[3];
-    int frame;
-    float timeLeft;
-    clCamera* scene;
-    LObjList* model;
-    FKDriver* drivers[2];
-    float matrix[12];
-    FKVec position;
-    Sprite* sprites[6];
-    TextManager* texture;
-    ResCtrl resource;
-    clFlowKart();
-    void UpdateDisplay(int);
-    int HandleConfirm();
-};
 extern "C" {
 extern unsigned int g_characterId;
 extern InputState* g_pInputState;

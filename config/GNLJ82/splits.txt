@@ -1023,6 +1023,7 @@ game/clGame.c:
 	.data       start:0x80401118 end:0x8040E4E8
 	.bss        start:0x805AC600 end:0x805D2AA8
 	.sdata      start:0x806CF100 end:0x806CF140
+	.sbss       start:0x806D1258 end:0x806D12E8
 	.sdata2     start:0x806D3600 end:0x806D47A0
 
 game/RaceScene_RenderFrame.cpp:
@@ -1038,6 +1039,7 @@ game/clGameBattle.cpp:
 	.data       start:0x8040E4E8 end:0x8040E780
 	.bss        start:0x805D2AA8 end:0x805D2AE0
 	.sdata      start:0x806CF140 end:0x806CF160
+	.sbss       start:0x806D12E8 end:0x806D1320
 	.sdata2     start:0x806D47A0 end:0x806D47D8
 
 game/autodata/sdata_806CF160.c:

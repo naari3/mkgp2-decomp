@@ -10,9 +10,6 @@
  * 0x8039B990..0x8039BF88 and the RTTI .sdata. clFlowCourse_Init addresses
  * the row table and the vtable off one pooled .data base.
  * Each former file keeps its own declarations in a namespace. */
-#define CourseFlow clFlowCourse
-#define CourseBase clFlowProcess
-#define CLFLOWCOURSE_REAL_VTABLE
 #include "game/types/pcb_link.h"
 #include "game/clFlowCourse.h"
 #include "game/singleton.h"
@@ -187,11 +184,11 @@ extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
 void RumbleUpdate();
 #ifdef __MWERKS__
-void CourseRows_SetState(CourseFlow *, int, int);
-void CourseRows_Advance(CourseFlow *, int);
+void CourseRows_SetState(clFlowCourse *, int, int);
+void CourseRows_Advance(clFlowCourse *, int);
 #else /* this namespace declares them with other types: views of the same functions */
-static inline void CourseRows_SetState(CourseFlow *a0, int a1, int a2) { ((void (*)(CourseFlow *, int, int))&course_rows::CourseRows_SetState)(a0, a1, a2); }
-static inline void CourseRows_Advance(CourseFlow *a0, int a1) { ((void (*)(CourseFlow *, int))&course_rows::CourseRows_Advance)(a0, a1); }
+static inline void CourseRows_SetState(clFlowCourse *a0, int a1, int a2) { ((void (*)(clFlowCourse *, int, int))&course_rows::CourseRows_SetState)(a0, a1, a2); }
+static inline void CourseRows_Advance(clFlowCourse *a0, int a1) { ((void (*)(clFlowCourse *, int))&course_rows::CourseRows_Advance)(a0, a1); }
 #endif
 #ifdef __MWERKS__
 void Sprite_SetAnimParam(Sprite *, int, short);
@@ -262,7 +259,7 @@ static inline int CourseCup(int i) {
     default: return 1;
     }
 }
-static inline void UpdatePreview(CourseFlow *self, int selection) {
+static inline void UpdatePreview(clFlowCourse *self, int selection) {
     int cup = selection / 2;
     *self->mapIdA = g_cupMapIds[cup][0];
     *self->mapIdB = g_cupMapIds[cup][1];
@@ -270,7 +267,7 @@ static inline void UpdatePreview(CourseFlow *self, int selection) {
     self->preview.resId = GetCourseShortIdByCupAndMirror(CourseCup(cup), selection % 2);
     self->preview.Show((CoursePreviewX), (CoursePreviewY), (CourseOne));
 }
-static inline void UpdateArrows(CourseFlow *self, const ArrowLayout *arrows) {
+static inline void UpdateArrows(clFlowCourse *self, const ArrowLayout *arrows) {
     self->prevArrowShown = 0;
     if (self->prevArrow) {
         float y;
@@ -307,7 +304,7 @@ static inline float PulseAlpha(CoursePulse *p) {
     if (p->flag == 0) return (float)p->timer / 8.0f;
     return CourseOne - (float)p->timer / 8.0f;
 }
-static inline void SetupExitSprites(CourseFlow *self) {
+static inline void SetupExitSprites(clFlowCourse *self) {
     if (self->left) Sprite_SetupAnim(self->left, 0x23, 1, 0);
     if (self->right) Sprite_SetupAnim(self->right, 0x26, 1, 0);
     if (self->cupName) {
@@ -405,7 +402,7 @@ extern "C" int FlowCourse_GetCup(int i) { return FlowCourseCup(i); }
 /* Fakematch: leave duplicate sprite arguments to backend load elimination. */
 #pragma push
 #pragma opt_common_subs off
-CourseFlow::CourseFlow() {
+clFlowCourse::clFlowCourse() {
     int cup;
     int sel;
     int i;
@@ -477,7 +474,7 @@ CourseFlow::CourseFlow() {
 #pragma pop
 #pragma push
 #pragma opt_propagation off
-CourseFlow::~CourseFlow() {
+clFlowCourse::~clFlowCourse() {
     DestroyRumbleController();
     if (SINGLETON_INSTANCE(g_pInputState)) {
         InputState *input = SINGLETON_INSTANCE(g_pInputState);
@@ -496,7 +493,7 @@ CourseFlow::~CourseFlow() {
     }
     for (int i = 0, offset = 0; i < 4; ++i, offset += sizeof(icons[0])) {
         delete *reinterpret_cast<CourseIcon **>(
-            reinterpret_cast<unsigned char *>(this) + offset + offsetof(CourseFlow, icons));
+            reinterpret_cast<unsigned char *>(this) + offset + offsetof(clFlowCourse, icons));
     }
     delete banner;
     delete prevArrow;
@@ -512,7 +509,7 @@ CourseFlow::~CourseFlow() {
     delete pageHintB;
     for (int i = 0, offset = 0; i < 18; ++i, offset += sizeof(slots[0])) {
         delete reinterpret_cast<CourseSlot *>(
-            reinterpret_cast<unsigned char *>(this) + offset + offsetof(CourseFlow, slots))->sprite;
+            reinterpret_cast<unsigned char *>(this) + offset + offsetof(clFlowCourse, slots))->sprite;
     }
     FlowGuide_Close();
     SpriteSystem_ReleaseResources();
@@ -531,7 +528,7 @@ static inline float ShowPeerIcon(CourseIcon &icon, const CourseLayout &row, floa
     icon.ctrl.Show(x + iconOffsets[icon.index][0], row.y + iconOffsets[icon.index][1], alpha);
     return alpha;
 }
-static inline void UpdateRemoteIcons(CourseFlow *self, float &pageX) {
+static inline void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
     for (int i = 0, offset = 0; i < 4; ++i, offset += sizeof(self->icons[0])) {
         if (i != GetDisplayBufferIndex()) {
             int role = g_localPcbRole;
@@ -542,7 +539,7 @@ static inline void UpdateRemoteIcons(CourseFlow *self, float &pageX) {
                 float a;
                 if (self->selection >= 8) pageX -= (CoursePageWidth);
                 CourseIcon **slot = reinterpret_cast<CourseIcon **>(
-                    reinterpret_cast<unsigned char *>(self) + offset + offsetof(CourseFlow, icons));
+                    reinterpret_cast<unsigned char *>(self) + offset + offsetof(clFlowCourse, icons));
                 CourseIcon *icon = *slot;
                 a = ShowPeerIcon(*icon, *layout, pageX);
                 if (self->state >= 3) a = (CourseZero);
@@ -558,7 +555,7 @@ static inline void UpdateRemoteIcons(CourseFlow *self, float &pageX) {
 namespace course_update {
 #pragma push
 #pragma opt_propagation off
-extern "C" int clFlowCourse_Update(CourseFlow *self) {
+extern "C" int clFlowCourse_Update(clFlowCourse *self) {
     RumbleUpdate();
     if (self->advance) { self->state++; self->advance = 0; }
     self->timer++;
@@ -763,7 +760,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             for (i = 0, slotOffset = 0, rowOffset = 0; i < 18;
                  slotOffset += sizeof(self->slots[0]), rowOffset += sizeof(CourseLayout), ++i) {
                 sprite = reinterpret_cast<CourseSlot *>(
-                    reinterpret_cast<unsigned char *>(self) + slotOffset + offsetof(CourseFlow, slots))->sprite;
+                    reinterpret_cast<unsigned char *>(self) + slotOffset + offsetof(clFlowCourse, slots))->sprite;
                 row = reinterpret_cast<CourseLayout *>(
                     reinterpret_cast<unsigned char *>(g_courseRowLayouts) + rowOffset);
                 if (sprite) sprite->x = self->scrollX + row->x;
@@ -782,7 +779,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
             for (i = 0, slotOffset = 0, rowOffset = 0; i < 18;
                  slotOffset += sizeof(self->slots[0]), rowOffset += sizeof(CourseLayout), ++i) {
                 sprite = reinterpret_cast<CourseSlot *>(
-                    reinterpret_cast<unsigned char *>(self) + slotOffset + offsetof(CourseFlow, slots))->sprite;
+                    reinterpret_cast<unsigned char *>(self) + slotOffset + offsetof(clFlowCourse, slots))->sprite;
                 row = reinterpret_cast<CourseLayout *>(
                     reinterpret_cast<unsigned char *>(g_courseRowLayouts) + rowOffset);
                 if (sprite) sprite->x = self->scrollX + row->x;
@@ -845,7 +842,7 @@ extern "C" int clFlowCourse_Update(CourseFlow *self) {
 #pragma pop
 
 }
-void CourseFlow::Draw() {
+void clFlowCourse::Draw() {
     CourseBanner *b;
     int i;
     int j;

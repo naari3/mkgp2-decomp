@@ -3,6 +3,7 @@
 #include "game/FlowScene.h"
 
 #include "game/types/Sprite.h"
+#include "game/types/clFlowProcess.h"
 
 struct CoursePulse {
     Sprite *sprite;
@@ -22,21 +23,9 @@ struct CourseIcon {
 
 #include "game/types/CourseBanner.h"
 
-struct CourseBase {
-#ifdef CLFLOWCOURSE_REAL_VTABLE
-    /* The merged course TU (clFlowCourse.cpp) emits the real vtable and RTTI;
-     * it renames CourseBase/CourseFlow to clFlowProcess/clFlowCourse. */
-    CourseBase();
-    virtual ~CourseBase();
-#else
-    virtual void _keyBase();
-    CourseBase();
-    ~CourseBase();
-#endif
-};
-
 struct CourseSlot { Sprite *sprite; int state; };  /* same layout as CourseRow */
-struct CourseFlow : CourseBase {
+/* The course select flow scene (game/clFlowCourse.cpp). */
+struct clFlowCourse : clFlowProcess {
     unsigned char decided, advance, exiting, pad07;  /* decided: leave to the default next flow */
     int selection, state, timer;
     float scrollX, timeLeft;
@@ -56,16 +45,10 @@ struct CourseFlow : CourseBase {
     CourseBanner *banner;
     int selected;
     unsigned char centerSelected, firstHalfOnly;  /* centerSelected: pin the chosen slot to the centre */  /* 50cc in game mode 2: only selections 0..7 */
-#ifdef CLFLOWCOURSE_REAL_VTABLE
-    CourseFlow();
-    virtual ~CourseFlow();
+    clFlowCourse();
+    virtual ~clFlowCourse();
     virtual int Update();
     virtual void Draw();
-#else
-    virtual void _keyCourse();
-    CourseFlow();
-    ~CourseFlow();
-#endif
 };
 
 extern "C" int FlowCourse_GetCup(int);
@@ -74,5 +57,5 @@ extern "C" void CourseBanner_Update(CourseBanner *);
 typedef char CourseSpriteSizeCheck[sizeof(void *) != 4 || sizeof(Sprite) == 0x30 ? 1 : -1];
 typedef char CourseIconSizeCheck[sizeof(CourseIcon) == 0x60 ? 1 : -1];
 typedef char CourseBannerSizeCheck[sizeof(CourseBanner) == 0x110 ? 1 : -1];
-typedef char CourseFlowSizeCheck[sizeof(void *) != 4 || sizeof(CourseFlow) == 0x160 ? 1 : -1];
+typedef char clFlowCourseSizeCheck[sizeof(void *) != 4 || sizeof(clFlowCourse) == 0x160 ? 1 : -1];
 #endif

@@ -4758,6 +4758,49 @@ C_REGION_END
 #pragma cplusplus on
 extern "C" {
 RaceKartSlot g_raceKartSlots[8];
+/* The unit's small zero data, 0x806D1258..0x806D12E8, in address order; the
+ * rest of the game reads most of it. The singleton pointer and the last
+ * three follow the class below. */
+unsigned char g_courseRanksInitialized; /* 806D1258 */
+unsigned char g_displayContextBanksInit; /* 806D1259 */
+int g_characterId; /* 806D125C */
+unsigned char g_raceStarted; /* 806D1260 */
+unsigned char g_roundItemChoices[3]; /* 806D1264 */
+int g_longRoundFlag; /* 806D1268 */
+int g_courseVariantIdx; /* 806D126C */
+int g_reverseRoundFlag; /* 806D1270 */
+void *g_courseScene3D; /* 806D1274 */
+void *g_playerCarObj; /* 806D1278 */
+int g_timerModeEnabled; /* 806D127C */
+void *g_raceResultLatest; /* 806D1280 */
+int g_countdownPhase; /* 806D1284 */
+unsigned char g_lakituStartAnimDone; /* 806D1288 */
+unsigned char g_raceEnded; /* 806D1289 */
+void *g_raceCamera; /* 806D128C */
+unsigned char g_autoAccelerate; /* 806D1290 */
+int g_gameMode; /* 806D1294 */
+int g_roundIndex; /* 806D1298 */
+int lbl_806D129C; /* 806D129C */
+unsigned char PCBComm_BuildBroadcastSlot_bss_806D12A0; /* 806D12A0 */
+int g_localPcbRole; /* 806D12A4 */
+float PCBComm_BuildBroadcastSlot_bss_806D12A8; /* 806D12A8 */
+unsigned char g_isCommHost; /* 806D12AC */
+unsigned char g_cardUse; /* 806D12AD */
+unsigned char lbl_806D12AE; /* 806D12AE */
+unsigned char g_cardHasUra; /* 806D12AF */
+unsigned char g_playConfirmed; /* 806D12B0 */
+void *g_playerRenderObj; /* 806D12B4 */
+int g_raceFrameCounterLo2digits; /* 806D12B8 */
+int lbl_806D12BC; /* 806D12BC */
+int g_raceCounter; /* 806D12C0 */
+unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
+signed char g_isPcbHost; /* 806D12C5 */
+int g_humanPlayerCount; /* 806D12C8 */
+int g_ccClass; /* 806D12CC */
+int g_consecutiveWinsTier; /* 806D12D0 */
+unsigned char g_finalLapCoinJumpEnabled; /* 806D12D4 */
+unsigned char g_nonFirstFinishFlag; /* 806D12D5 */
+int g_rankSlotCount; /* 806D12D8 */
 }
 /* The 128 race context slots are one global object with a constructor and a
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
@@ -4802,6 +4845,13 @@ C_REGION_END
  * compiler alone would put it after the constructor); see
  * docs/notes/rtti_classes.md (clGame). */
 template <> teSingleton<clGame>::~teSingleton() {}
+template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC */
+extern "C" {
+unsigned char g_lakituDropStarted; /* 806D12E0 */
+unsigned char g_attractKind13Seen; /* 806D12E1 */
+unsigned char g_gameOverReturned; /* 806D12E2 */
+unsigned char g_allCupsComplete[3]; /* 806D12E4 */
+}
 
 extern "C" clGame *RaceContext_EnsureSingleton(void)
 {

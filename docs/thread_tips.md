@@ -3262,3 +3262,9 @@ Second round (2026-12-18), corrections to the list above:
   not follow the text order of their classes' units: 0x806D109C..0x806D10B0
   holds three of them around a TornadoEffect.c counter. Probably template
   static members emitted where first used; left alone.
+- clGame.c owns .sbss 0x806D1258..0x806D12E8 (46 globals most of the game
+  reads; 2026-12-18): defined in the file's first C++ region in address
+  order. The singleton pointer in the middle of the range is the template's
+  static member: `template <> clGame *teSingleton<clGame>::ms_instance;`
+  after the class defines it at its address. clGameBattle.cpp: its 15
+  globals in an `extern "C"` block at the end of the file.
