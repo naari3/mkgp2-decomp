@@ -2,7 +2,17 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/TerrainTypeEntry.h"
 
-extern TerrainTypeEntry g_terrainTypeTable[9];
+TerrainTypeEntry g_terrainTypeTable[9] = {
+    { 3, 1 },
+    { 0x24, 3 },
+    { 0x40, 4 },
+    { 0x80, 5 },
+    { 0x10, 2 },
+    { 0x300, 1 },
+    { 0x400, 6 },
+    { 0x800, 1 },
+    { 0x1000, 1 }
+};
 extern int g_cupId;
 extern int g_courseVariantIdx;
 

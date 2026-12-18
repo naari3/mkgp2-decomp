@@ -1077,9 +1077,6 @@ game/TaMode_FrameUpdate.cpp:
 	.data       start:0x8040EA58 end:0x8040F0E8
 	.bss        start:0x805D2B28 end:0x805D2B40
 
-game/autodata/data_8040F100.c:
-	.data       start:0x8040F100 end:0x8040F148
-
 game/RaceContext.c:
 	extab       start:0x80009C5C end:0x80009C94
 	extabindex  start:0x80022340 end:0x80022394
@@ -1091,6 +1088,7 @@ game/Terrain_FlagsToTypeId.c:
 	extabindex  start:0x80022394 end:0x800223A0
 	.text       start:0x800A51C4 end:0x800A5578
 	.rodata     start:0x80322120 end:0x80322188
+	.data       start:0x8040F100 end:0x8040F148
 	.sdata2     start:0x806D48B0 end:0x806D4908
 
 game/VSModeIntro.cpp:
@@ -2446,9 +2444,6 @@ game/mapeffect/Cave16ACtor.cpp:
 	.sdata      start:0x806CFA18 end:0x806CFA28
 	.sdata2     start:0x806D8A70 end:0x806D8A80
 
-game/autodata/sdata_806CFA28.c:
-	.sdata      start:0x806CFA28 end:0x806CFA30
-
 game/SceneFog.c:
 	extab       start:0x80010364 end:0x8001038C
 	extabindex  start:0x800260A8 end:0x800260E4
@@ -2460,6 +2455,7 @@ game/mapeffect/WeatherSystem.c:
 	extabindex  start:0x800260E4 end:0x8002621C
 	.text       start:0x8016B32C end:0x8016C850
 	.data       start:0x80491098 end:0x80491100
+	.sdata      start:0x806CFA28 end:0x806CFA30
 	.sdata2     start:0x806D8A80 end:0x806D8B00
 
 game/autodata/sdata2_806D8B00.c:
@@ -2507,7 +2503,7 @@ game/mapeffect/clKPChara.cpp:
 	.sdata2     start:0x806D8BA8 end:0x806D8BD0
 
 game/autodata/data_80491200.c:
-	.data       start:0x80491200 end:0x80491230
+	.data       start:0x80491200 end:0x80491218
 
 game/DemoVfx.cpp:
 	extab       start:0x80010628 end:0x80010668
@@ -2521,6 +2517,7 @@ game/mapeffect/MapEffectFA.cpp:
 	extabindex  start:0x8002636C end:0x8002639C
 	.text       start:0x8016F158 end:0x8016FC14
 	.rodata     start:0x8036D960 end:0x8036E0A8
+	.data       start:0x80491218 end:0x80491230
 	.sbss       start:0x806D15D0 end:0x806D15E0
 	.sdata2     start:0x806D8C18 end:0x806D8C78
 
@@ -2569,9 +2566,6 @@ game/LensFlare.cpp:
 	.sdata      start:0x806CFAB8 end:0x806CFAC8
 	.sdata2     start:0x806D8D48 end:0x806D8D90
 
-game/autodata/sdata_806CFAC8.c:
-	.sdata      start:0x806CFAC8 end:0x806CFAD0
-
 game/HomingTarget_Draw.c:
 	extab       start:0x8001094C end:0x80010954
 	extabindex  start:0x80026498 end:0x800264A4
@@ -2582,6 +2576,7 @@ game/HomingMarker.cpp:
 	extabindex  start:0x800264A4 end:0x8002651C
 	.text       start:0x801721B0 end:0x80173FA4
 	.rodata     start:0x8036E8B0 end:0x8036E978
+	.sdata      start:0x806CFAC8 end:0x806CFAD0
 	.sbss       start:0x806D15E0 end:0x806D15E8
 	.sdata2     start:0x806D8D90 end:0x806D8E28
 
