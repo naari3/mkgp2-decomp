@@ -2505,7 +2505,7 @@ game/mapeffect/clKPChara.cpp:
 	.sdata2     start:0x806D8BA8 end:0x806D8BD0
 
 game/autodata/data_80491200.c:
-	.data       start:0x80491200 end:0x80491230
+	.data       start:0x80491200 end:0x80491218
 
 game/DemoVfx.cpp:
 	extab       start:0x80010628 end:0x80010668
@@ -2519,6 +2519,7 @@ game/mapeffect/MapEffectFA.cpp:
 	extabindex  start:0x8002636C end:0x8002639C
 	.text       start:0x8016F158 end:0x8016FC14
 	.rodata     start:0x8036D960 end:0x8036E0A8
+	.data       start:0x80491218 end:0x80491230
 	.sbss       start:0x806D15D0 end:0x806D15E0
 	.sdata2     start:0x806D8C18 end:0x806D8C78
 

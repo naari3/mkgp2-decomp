@@ -14,6 +14,8 @@ extern "C" const char EffectFA_Ctor_rodata_8036D960[1020] = { 63, -128, 0, 0, 63
 extern "C" const char lbl_8036DD5C[] = "magic_stick.dat";
 extern "C" const char lbl_8036DD6C[] = "magic_pink.dat";
 extern "C" const char lbl_8036DD7C[] = "magic_white.dat";
+extern "C" const char *g_magicEffectFiles[3] = { lbl_8036DD5C, lbl_8036DD6C, lbl_8036DD7C };
+extern "C" clNormal3D *g_mapEffectFAModels[3] = { 0, 0, 0 };
 /* Animation keys of the magic effects: type 0 waits, 1 tweens to (x, scale, y)
  * over duration frames, 2 ends. */
 struct EffectKey {
