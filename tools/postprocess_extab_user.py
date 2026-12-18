@@ -103,8 +103,9 @@ def load_tu_renames(obj: Path) -> dict[str, str]:
 
 def make_undefined(obj: Path, names: list[str]) -> None:
     """Turn the named defined symbols into undefined globals. A data section
-    left with no defined symbols is emptied (size 0), so the object no longer
-    contributes those bytes to the link."""
+    left with no defined symbols is emptied (size 0), and one whose remaining
+    objects all end before the undefined ones is cut back to them, so the
+    object no longer contributes those bytes to the link."""
     d = bytearray(obj.read_bytes())
     shoff = struct.unpack_from(">I", d, 0x20)[0]
     shentsize, shnum, shstrndx = struct.unpack_from(">HHH", d, 0x2E)
@@ -116,21 +117,24 @@ def make_undefined(obj: Path, names: list[str]) -> None:
         base = strtab[4]
         return d[base + off:d.index(b"\0", base + off)].decode()
 
-    touched = set()
+    touched = {}
     for i in range(symtab[5] // 16):
         off = symtab[4] + i * 16
-        st_name, _, _, st_info, st_other, shndx = struct.unpack_from(">IIIBBH", d, off)
+        st_name, st_value, _, st_info, st_other, shndx = struct.unpack_from(">IIIBBH", d, off)
         if st_name and sname(st_name) in names and shndx != 0:
-            touched.add(shndx)
+            touched[shndx] = min(touched.get(shndx, st_value), st_value)
             struct.pack_into(">IIIBBH", d, off, st_name, 0, 0, (1 << 4) | 0, st_other, 0)
-    for idx in touched:
-        still = False
+    for idx, first in touched.items():
+        end = 0
         for i in range(symtab[5] // 16):
-            _, _, _, st_info, _, shndx = struct.unpack_from(">IIIBBH", d, symtab[4] + i * 16)
+            _, value, size, st_info, _, shndx = struct.unpack_from(">IIIBBH", d, symtab[4] + i * 16)
             if shndx == idx and (st_info & 0xF) != 3:  # ignore the STT_SECTION symbol
-                still = True
-        if not still:
-            struct.pack_into(">I", d, shoff + idx * shentsize + 0x14, 0)
+                end = max(end, value + size)
+        # A section left with no defined symbols is emptied; one whose other
+        # objects all end before the first undefined one is cut back to
+        # there, so the extern objects' bytes at its tail leave the link.
+        if end <= first:
+            struct.pack_into(">I", d, shoff + idx * shentsize + 0x14, end)
     obj.write_bytes(d)
 
 

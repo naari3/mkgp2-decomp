@@ -7529,3 +7529,5 @@ lbl_803D0240	g_dnBressPhaseFrames
 lbl_80362620	g_ynWindowButtonOffsets
 lbl_803BFF40	g_cardMenuTimeouts
 lbl_803BFF54	g_cardMenuRetryTimeouts
+lbl_803EFDD4	g_rttiName_clSceneInterface
+lbl_803EFE30	g_rttiName_clRsCard

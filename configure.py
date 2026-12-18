@@ -1756,7 +1756,6 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/ItemViewer",
     "game/clCoinDisp",
     "game/clCardErrCheck",
-    "game/CardSetupFlowDraw",
 ]
 
 
