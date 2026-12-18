@@ -2805,14 +2805,11 @@ game/objtable/ZoneTable.cpp:
 	.rodata     start:0x803785F8 end:0x803790FC
 	.sbss       start:0x806D16A8 end:0x806D16B0
 
-game/autodata/rodata_80379100.c:
-	.rodata     start:0x80379100 end:0x8037D058
-
 game/clsound/ClSound.c:
 	extab       start:0x80012224 end:0x80012314
 	extabindex  start:0x800270B0 end:0x80027218
 	.text       start:0x80190768 end:0x80194184
-	.rodata     start:0x8037D058 end:0x8037D178
+	.rodata     start:0x80379100 end:0x8037D178
 	.data       start:0x80495F20 end:0x80495F48
 	.bss        start:0x80677F40 end:0x80678718
 	.sdata      start:0x806CFCA0 end:0x806CFCA8
