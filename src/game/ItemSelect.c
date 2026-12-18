@@ -1,11 +1,7 @@
-/* ItemSelect, 0x8006012C..0x80061054: a kart's item roulette (three split
- * units joined; they still use three views of the object: ItemSelectView,
- * PickupState and raw offsets). */
+/* ItemSelect, 0x8006012C..0x80061054: a kart's item roulette. */
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
 #include "game/ItemBoxProcessPickupPrivate.h"
-#include "game/types/ItemSelectView.h"
-typedef ItemSelectView ItemSelect;
 
 #include "game/types/KartDriver.h"
 
@@ -49,7 +45,7 @@ int ItemSelect_OnDropAllCancel(ItemSelect *self, KartDriver *kart)
     }
     KartItem_CancelAndQueueDefault(kart);
     self->cooldown = 0x1e;
-    self->dropped = 1;
+    self->visible = 1;
     return 1;
 }
 
@@ -63,14 +59,14 @@ int ItemSelect_GiveItemOrQueueDrop(ItemSelect *self, KartDriver *kart, int item,
         }
         return 0;
     }
-    self->itemId = item;
-    self->hasItem = 1;
+    self->slots[3].itemId = item;
+    self->slots[4].uses = 1;
     self->slot = 3;
     self->lastSlot = 3;
     self->timer = 1;
     self->active = 1;
     self->state = 1;
-    switch (self->itemId) {
+    switch (self->slots[3].itemId) {
     case 0x7b:
     case 0x7c:
     case 0x7d:
@@ -144,7 +140,7 @@ void ItemSelect_DrawUIHelperIfActive(ItemSelect *self)
 /* Queued pickups, selection, HUD feedback and item use.
  * The two switches intentionally retain the per-item presentation mapping. */
 
-static inline unsigned char IsBusy(PickupState *self, void *car) {
+static inline unsigned char IsBusy(ItemSelect *self, void *car) {
     if (KartMovement_GetCurrentItemId(CarObject_GetRenderObj(car)) != -1) return 1;
     if (self->timer != 0) return 1;
     return 0;
@@ -157,7 +153,7 @@ static inline void SetLights(void) {
     if (g_backupData.itemButton2000 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
     if (g_backupData.itemButton400 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
 }
-static inline void GiveItem(PickupState *self, void *car, int item) {
+static inline void GiveItem(ItemSelect *self, void *car, int item) {
     if (IsBusy(self, car) == 1) return;
     self->slots[3].itemId = item;
     self->slots[4].uses = 1;
@@ -172,7 +168,7 @@ static inline void GiveItem(PickupState *self, void *car, int item) {
         self->state = 3; break;
     }
 }
-static inline unsigned char UseItem(PickupState *self, void *car, int slot, float value) {
+static inline unsigned char UseItem(ItemSelect *self, void *car, int slot, float value) {
     if (self->slots[slot+1].uses <= 0) return 0;
     if (!ItemUse_Gateway(car, self->slots[slot].itemId, value)) return 0;
     self->cooldown = 30;
@@ -180,7 +176,7 @@ static inline unsigned char UseItem(PickupState *self, void *car, int slot, floa
     return 1;
 }
 
-void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input, int frame, float value) {
+void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input, int frame, float value) {
     void *kart = CarObject_GetRenderObj(car);
     if (self->queuedItem >= 0 && !IsBusy(self, car)) {
         GiveItem(self, car, self->queuedItem);
@@ -298,65 +294,9 @@ void ItemBox_ProcessPickup(PickupState *self, void *car, int unused, void *input
 
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-/*
- * game/ItemSelect.c
- *
- * Player-side item-selection state: slot table helpers + lifecycle.
- *
- * Slot table (used by ItemSelect_GetSlotItemId, ItemSelect_AddSlotItem,
- * ItemSelect_Init):
- *
- *   struct SlotEntry {   // 8 bytes
- *       int pad_0;     // +0x0  (unread in helpers; written by AddSlotItem
- *                        //         via next entry's "slot8")
- *       int itemId;      // +0x4  (compared / written)
- *   };
- *
- * The number of usable slots depends on a global mode flag at
- * g_itemChoiceMode (sdata): when == 1, the loop bound is 4 (maxSlot=3);
- * otherwise the loop bound is 6 (maxSlot=5).
- *
- * Field offsets in the wider ItemSelect state object (the `self` arg of
- * Reset/Dtor/Init):
- *   +0x00     vtable / first slot entry
- *   +0x04..0x50  SlotEntry[N] (N=4 or 6, see above)
- *   +0x54..0x60  three -1 sentinels + three zero words (init-cleared block)
- *   +0x60     byte_0x60 (init to 0)
- *   +0x61     byte_0x61 (init to 1)
- *   +0x64..0x6C  three zero words
- *   +0x70     word_0x70 (init to -1)
- *   +0x74     word_0x74 (init to 0)
- *   +0x78     child object pointer (Alloc(0x44) result; freed in Dtor)
- *   +0x7C     mode byte (mirrors Init `mode` arg; controls PCB-sync side effects)
- *   +0x80     word_0x80 (init to 0; zeroed in Reset/Dtor on state==1)
- *
- * PCB-sync side effect (when self->mode == 1): if the corresponding
- * debounce-enable flag (g_backupData+0x44 or +0x45) is 1, clear the
- * matching status bit (4 for slot44, 8 for slot45) on the StrPcb
- * singleton (StrPcb_GetInstance = StrPcb_GetInstance, StrPcb_ClearStatusBits =
- * StrPcb_ClearStatusBits).
- *
- * The TU is wired as `extab_padding=b"\x00\x00"` + `extra_cflags=
- * ["-Cpp_exceptions on"]` because ItemSelect_Reset/Dtor/Init each have a
- * target extab/extabindex entry (Saved-GPR-range r30-r31 / r29-r31).
- * All three tables are compiler-generated. Init uses a C++ island and
- * a genuine child new expression, with TU-local symbol bridges for the
- * observed constructor and allocator ABI. Its DELETEPOINTER action
- * covers constructor failure without manually encoding exception data.
- *
- * Function addresses / sizes (verified vs target asm):
- *   ItemSelect_GetSlotItemId @ 0x80060D40 (size 0x40)  no extab
- *   ItemSelect_AddSlotItem   @ 0x80060D80 (size 0x64)  no extab
- *   ItemSelect_Reset         @ 0x80060DE4 (size 0x98)  extab @0x80007DE8 (8B)
- *   ItemSelect_Dtor          @ 0x80060E7C (size 0xB0)  extab @0x80007DF0 (8B)
- *   ItemSelect_Init          @ 0x80060F2C (size 0x128) extab @0x80007DF8 (0x18B)
- */
-
-typedef struct SlotEntry {
-    int pad_0;
-    int itemId;
-} SlotEntry;
-
+/* Slot helpers and lifecycle. The slot count depends on g_itemChoiceMode:
+ * 4 slots when it is 1, 6 otherwise. For the player's roulette (playSE == 1)
+ * the item button lights of the cabinet are cleared through the StrPcb. */
 extern int g_itemChoiceMode;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -375,7 +315,7 @@ extern void MemoryManager_TimedFree(void *self);            /* MemoryManager_Tim
 void *ItemSelect_Init(void *self, void *vtable, int mode);
 
 
-int ItemSelect_GetSlotItemId(SlotEntry *arr, int idx) {
+int ItemSelect_GetSlotItemId(ItemSelect *self, int idx) {
     int maxSlot;
     if (idx <= -1) {
         maxSlot = (g_itemChoiceMode == 1) ? 3 : 5;
@@ -383,17 +323,18 @@ int ItemSelect_GetSlotItemId(SlotEntry *arr, int idx) {
             return -1;
         }
     }
-    return arr[idx].itemId;
+    return self->slots[idx].itemId;
 }
 
-int ItemSelect_AddSlotItem(SlotEntry *arr, int itemId, int slot8) {
-    SlotEntry *cursor = arr;
+int ItemSelect_AddSlotItem(ItemSelect *self, int itemId, int slot8) {
+    ItemSlot *arr = self->slots;
+    ItemSlot *cursor = arr;
     int mode = g_itemChoiceMode;
     int i = 0;
     while (i < ((mode == 1) ? 3 : 5) + 1) {
         if (cursor->itemId == 0) {
             arr[i].itemId = itemId;
-            (&arr[i].itemId)[1] = slot8;
+            arr[i + 1].uses = slot8;
             return 1;
         }
         cursor++;
@@ -403,39 +344,23 @@ int ItemSelect_AddSlotItem(SlotEntry *arr, int itemId, int slot8) {
 }
 
 
-void ItemSelect_Reset(unsigned char *self, unsigned char newValue) {
-    void *pcb;
-    if (self[0x7c] == 1) {
-        *(int *)(self + 0x80) = 0;
-        if (self[0x7c] == 1) {
-            if (g_backupData.itemButton2000 == 1) {
-                pcb = StrPcb_GetInstance();
-                StrPcb_ClearStatusBits(pcb, 4);
-            }
-            if (g_backupData.itemButton400 == 1) {
-                pcb = StrPcb_GetInstance();
-                StrPcb_ClearStatusBits(pcb, 8);
-            }
+void ItemSelect_Reset(ItemSelect *self, unsigned char newValue) {
+    if (self->playSE == 1) {
+        self->cooldown = 0;
+        if (self->playSE == 1) {
+            ClearLights();
         }
     }
-    self[0x7c] = newValue;
+    self->playSE = newValue;
 }
 
-void *ItemSelect_Dtor(unsigned char *self, short freeSelf) {
-    void *pcb;
+void *ItemSelect_Dtor(ItemSelect *self, short freeSelf) {
     if (self != 0) {
-        __dt__21ItemSelectChildSpriteFv(*(void **)(self + 0x78), 1);
-        *(int *)(self + 0x78) = 0;
-        *(int *)(self + 0x80) = 0;
-        if (self[0x7c] == 1) {
-            if (g_backupData.itemButton2000 == 1) {
-                pcb = StrPcb_GetInstance();
-                StrPcb_ClearStatusBits(pcb, 4);
-            }
-            if (g_backupData.itemButton400 == 1) {
-                pcb = StrPcb_GetInstance();
-                StrPcb_ClearStatusBits(pcb, 8);
-            }
+        __dt__21ItemSelectChildSpriteFv(self->hud, 1);
+        self->hud = 0;
+        self->cooldown = 0;
+        if (self->playSE == 1) {
+            ClearLights();
         }
         if (freeSelf > 0) {
             MemoryManager_TimedFree(self);
@@ -456,35 +381,30 @@ public:
 };
 
 extern "C" void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
-    unsigned char *self = (unsigned char *)selfArg;
-    SlotEntry *cursor = (SlotEntry *)self;
+    ItemSelect *self = (ItemSelect *)selfArg;
+    ItemSlot *cursor = self->slots;
     int i = 0;
-    *(void **)self = vtable;
+    *(void **)&self->slots[0].uses = vtable;
     while (i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1) {
         cursor->itemId = 0;
         cursor++;
         i++;
     }
-    *(int *)(self + 0x54) = -1;
-    *(int *)(self + 0x58) = -1;
-    *(int *)(self + 0x5c) = -1;
-    *(int *)(self + 0x64) = 0;
-    *(int *)(self + 0x68) = 0;
-    *(int *)(self + 0x6c) = 0;
-    self[0x61] = 1;
-    self[0x60] = 0;
-    *(int *)(self + 0x74) = 0;
-    *(int *)(self + 0x70) = -1;
-    *(ItemSelectChild **)(self + 0x78) = new ItemSelectChild(mode);
-    self[0x7c] = mode;
-    *(int *)(self + 0x80) = 0;
-    if (self[0x7c] == 1) {
-        if (g_backupData.itemButton2000 == 1) {
-            StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-        }
-        if (g_backupData.itemButton400 == 1) {
-            StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
-        }
+    self->slot = -1;
+    self->lastSlot = -1;
+    self->result = -1;
+    self->timer = 0;
+    self->pad_68 = 0;
+    self->state = 0;
+    self->active = 1;
+    self->spinning = 0;
+    self->pad_74 = 0;
+    self->queuedItem = -1;
+    self->hud = new ItemSelectChild(mode);
+    self->playSE = mode;
+    self->cooldown = 0;
+    if (self->playSE == 1) {
+        ClearLights();
     }
     return self;
 }
