@@ -2824,9 +2824,6 @@ game/objview/clSea.cpp:
 	.sdata      start:0x806CFC78 end:0x806CFCA0
 	.sdata2     start:0x806D94C0 end:0x806D94F0
 
-game/autodata/sdata2_806D94F0.c:
-	.sdata2     start:0x806D94F0 end:0x806D9538
-
 game/autodata/sdata_806CFCA0.c:
 	.sdata      start:0x806CFCA0 end:0x806CFCAC
 
@@ -2846,6 +2843,7 @@ game/clsound/ClSound.c:
 	.rodata     start:0x8037D058 end:0x8037D178
 	.data       start:0x80495F20 end:0x80495F48
 	.bss        start:0x80677F40 end:0x80678718
+	.sdata2     start:0x806D94F0 end:0x806D9538
 
 game/clstream/ClStream.c:
 	extab       start:0x80012314 end:0x80012354

@@ -2731,6 +2731,17 @@ sits in front of the first function's own constants is a dropped function.
   mechanically, so when the literal form needs such an edit, keep its
   rewrite (OWN_POOL_KEEP=1), fix the code, and cut the pool with
   tools/own_pool_manual.py UNIT LO HI.
+- ClSound.c (C, no deferred): 128 0 1 (SetVolumeScale) ahead of 127 64 63
+  (Update3DVoice, earlier in the file). A plain `static` VolumeFromScale
+  defined before Update3DVoice pools them at its definition; `static inline`
+  pools them where it is expanded. The pool opens with the
+  `SND_HOOKS { SoundHeap_Alloc, SoundHeap_Free }` initializer: a local
+  initializer holding addresses is pooled when its function is generated
+  (after Fog's 50), so it is a file-scope `static const` at the top
+  (ASSUMED). own_pool_manual now takes the relocated words of such an
+  initializer from the target. With literals, `volume * (b2F * 0.0078125f)`
+  converts volume first; `float gain = 0.0078125f;` and `b2F * gain` keeps
+  the target's order.
 
 ## Tables back in their units (thread B, 12-18)
 

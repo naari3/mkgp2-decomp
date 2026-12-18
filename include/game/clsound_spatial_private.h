@@ -13,7 +13,6 @@ typedef struct ClSoundVoice {
 extern unsigned char ClSound_Initialized;
 extern ClSoundDef g_soundDefs[];
 extern ClSoundVoice g_soundVoices[32];
-extern float lbl_806D9514, lbl_806D9518, lbl_806D951C;
 extern void Vec3_Subtract(const ClSoundVec*, const ClSoundVec*, ClSoundVec*);
 extern float Vec3_Magnitude(const ClSoundVec*);
 extern float Vec3_Dot(const ClSoundVec*, const ClSoundVec*);

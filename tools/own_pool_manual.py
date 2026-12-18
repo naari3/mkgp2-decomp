@@ -27,6 +27,13 @@ def main():
     e = op.Elf(obj)
     got = e.data('.sdata2') if e.index('.sdata2') >= 0 else b''
     want = op.dol_reader()(lo, hi - lo)
+    # a pointer in the pool (a constant initializer holding function
+    # addresses) is zero in the object and filled by its relocation
+    got = bytearray(got)
+    for off, _info, _add in e.relocs('.sdata2'):
+        if off + 4 <= len(got) and off + 4 <= len(want):
+            got[off:off + 4] = want[off:off + 4]
+    got = bytes(got)
     pad = len(want) - len(got)
     if not (0 <= pad < 8) or got != want[:len(got)] or any(want[len(got):]):
         sys.exit('.sdata2 of the unit is not the target run:\n got  %s\n want %s' % (got.hex(), want.hex()))
