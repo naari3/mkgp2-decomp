@@ -455,9 +455,8 @@ values written as numbers of that type (MWCC output unchanged):
 - `lbl_806D97E8`: `const short[3]`.
 - twelve one-entry sprite resource lists passed to `SpriteGroup_CreateOrInit`
   (`int *resource`), e.g. `sResultFxGroup0Id`: `int[1]`.
-- twelve float-and-count records in autodata/rodata_80355078.c
-  (`lbl_803551C8`.., `NokoNokoChallenge_GetCoinDivisor_rodata_80355630`..):
-  `Rodata80355078_FloatInt`; two five-word records there: `Rodata80355078_Row5`.
+- twelve float-and-count records in MiniGame.c (`g_mgCardDK`, `g_mgCourseDK`):
+  `MiniGameDKParams`; the five-word records there: `MiniGameKPParams`.
 - `EndingIntroSpriteIds`: `const int[6]`.
 
 `python3 tools/port_abi/data_width.py --content` finds them: definitions with a

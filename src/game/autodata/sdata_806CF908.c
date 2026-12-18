@@ -192,14 +192,14 @@ char resultscene_nm1_data_806CF910[4] = {
     0, 0, 0, 0
 };
 /* element type read off the value (a small integer), not from code */
-int resultscene_nm1_data_806CF914[1] = {
+int g_titleResultGroup0Id[1] = {
     155
 };
 /* element type read off the value (a small integer), not from code */
-int resultscene_nm1_data_806CF918[1] = {
+int g_titleResultGroup1Id[1] = {
     153
 };
-int resultscene_nm1_data_806CF91C[1] = {
+int g_titleResultGroup2Id[1] = {
     200
 };
 

@@ -526,7 +526,7 @@ extern void PreloadResource(int id);
 extern const float lbl_806D8828, lbl_806D8858, lbl_806D885C;
 extern const float lbl_806D8860, lbl_806D8864, lbl_806D8868, lbl_806D886C, lbl_806D8870;
 extern const float lbl_806D8874, lbl_806D8878;
-extern const char resultscene_nm1_data_806CF914[4], resultscene_nm1_data_806CF918[4], resultscene_nm1_data_806CF91C[4];
+extern const char g_titleResultGroup0Id[4], g_titleResultGroup1Id[4], g_titleResultGroup2Id[4];
 extern int g_characterId;
 extern const char *get_title_name(void *, int, unsigned char, int, int);
 extern const char *get_title_name_global(void *);
