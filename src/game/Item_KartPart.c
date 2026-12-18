@@ -1,6 +1,10 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
+#include "game/speed_curves.h"
+
+/* The part model's base scale; the anim keys below scale it per axis. */
+static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -284,24 +288,23 @@ static inline void DrawEffect_KartWheel_TripleChildUpdate_ByValue(void *child, V
 #endif
 extern void DrawEffect_ApplyScaleAndIntensity(void *e, Vec pos, float scale, float alpha);
 
-extern unsigned char lbl_80330D10[];
 KartPartScaleKeys g_kartPartScaleKeys[3] = {
     { { 0.0f, 8.0f, 17.0f, 25.0f, 33.0f, 41.0f, 70.0f, 78.0f, 88.0f, 97.0f, 110.0f, 140.0f }, { 1.0f, 2.6036f, 1.5072f, 1.8807f, 1.6317f, 1.706f, 1.706f, 0.6193f, 1.0977f, 0.8751f, 0.999f, 1.0f } },
     { { 0.0f, 11.0f, 20.0f, 28.0f, 36.0f, 41.0f, 70.0f, 82.0f, 90.0f, 102.0f, 110.0f, 140.0f }, { 1.0f, 2.4396f, 1.381f, 1.7734f, 1.6317f, 1.6995f, 1.6995f, 0.5406f, 1.1039f, 0.8203f, 0.9998f, 1.0f } },
     { { 0.0f, 10.0f, 19.0f, 27.0f, 35.0f, 41.0f, 70.0f, 85.0f, 96.0f, 103.0f, 110.0f, 140.0f }, { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.5498f, 1.1018f, 0.8584f, 1.0002f, 1.0f } }
 };
 
-static inline void Item8010376C_Burst(ItemObject *self, ThrownItemWork *w, unsigned char *base)
+/* The part breaks into six pieces: which piece model each one uses, by part
+ * kind, and the pieces' scales. */
+static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
 {
-    BurstIdx idx;
-    BurstPos pos;
+    BurstIdx idx = { { { 0, 0, 1, 1, 2, 2 }, { 0, 0, 1, 1, 1, 1 }, { 0, 0, 5, 5, 5, 5 } } };
+    BurstPos pos = { { { 1.5f, 1.5f, 1.5f }, { 0.3f, 0.2f, 0.3f }, { 0.5f, 0.0f, 1.0f },
+                       { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 0.0f }, { 0.4f, 0.4f, 0.8f } } };
     unsigned char *e;
     int i;
     unsigned char k;
 
-    self->sprite.animated = 0;
-    idx = *(BurstIdx *)(base + 0x408);
-    pos = *(BurstPos *)(base + 0x41C);
     for (i = 0; i < 6; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
@@ -337,7 +340,13 @@ static inline void Item8010376C_Burst(ItemObject *self, ThrownItemWork *w, unsig
     self->step = 0;
 }
 
-static inline void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w, unsigned char *base)
+static inline void Item8010376C_Burst(ItemObject *self, ThrownItemWork *w)
+{
+    self->sprite.animated = 0;
+    Item8010376C_SpawnPieces(self, w);
+}
+
+static inline void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
 {
     Vec p;
 
@@ -354,7 +363,7 @@ static inline void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w, uns
             if (w->bounces) {
                 self->step++;
             } else {
-                Item8010376C_Burst(self, w, base);
+                Item8010376C_Burst(self, w);
                 return;
             }
         }
@@ -375,9 +384,9 @@ static inline void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w, uns
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-static inline void Item8010376C_Explode(ItemObject *self, ThrownItemWork *w, unsigned char *base)
+static inline void Item8010376C_Explode(ItemObject *self, ThrownItemWork *w)
 {
-    Item8010376C_Burst(self, w, base);
+    Item8010376C_Burst(self, w);
 }
 
 static inline void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
@@ -427,7 +436,6 @@ static inline void Timer_Tick(unsigned int *t)
 
 void Item_Tick_KartPart(ItemObject *self)
 {
-    unsigned char *base = lbl_80330D10;
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float m[4][4];
     float mA[4][4];
@@ -470,7 +478,7 @@ void Item_Tick_KartPart(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 0:
-            Item8010376C_Rebound(self, w, base);
+            Item8010376C_Rebound(self, w);
             break;
         case 3:
             switch (self->step) {
@@ -490,7 +498,7 @@ void Item_Tick_KartPart(ItemObject *self)
             }
             break;
         case 4:
-            Item8010376C_Explode(self, w, base);
+            Item8010376C_Explode(self, w);
             break;
         case 6:
             switch (self->step) {
@@ -511,7 +519,7 @@ void Item_Tick_KartPart(ItemObject *self)
             }
             break;
         case 7:
-            Item8010376C_Explode(self, w, base);
+            Item8010376C_Explode(self, w);
             break;
         case 9:
             Item8010376C_GroundFade(self, w);
@@ -553,7 +561,7 @@ void Item_Tick_KartPart(ItemObject *self)
         } else {
             w->frame = 0.0f;
         }
-        scale = *(Vec *)(base + 0x3FC);
+        scale = sKartPartBaseScale;
         for (j = 0; j < 3; j++) {
             key = &g_kartPartScaleKeys[j];
             out = &(&scale.x)[j];
@@ -573,13 +581,13 @@ void Item_Tick_KartPart(ItemObject *self)
     SpriteSlot_TickAnim(&self->sprite);
     switch (self->kind) {
     case 0x5B:
-        JointByName_GetWorldPosition(&jp, &self->sprite, (char *)(base + 0x464));
+        JointByName_GetWorldPosition(&jp, &self->sprite, "handle_motion_4_motion_joint");
         break;
     case 0x5C:
-        JointByName_GetWorldPosition(&jp, &self->sprite, (char *)(base + 0x484));
+        JointByName_GetWorldPosition(&jp, &self->sprite, "taiya_5_center_joint");
         break;
     case 0x5D:
-        JointByName_GetWorldPosition(&jp, &self->sprite, (char *)(base + 0x49C));
+        JointByName_GetWorldPosition(&jp, &self->sprite, "kaku_taiya_motion_motion_joint");
         break;
     }
     if (w->fx != 0) {
