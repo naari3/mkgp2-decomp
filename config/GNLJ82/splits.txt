@@ -1114,9 +1114,6 @@ game/SpecialFaceTables.c:
 	.data       start:0x8040F168 end:0x80411458
 	.sdata      start:0x806CF1C0 end:0x806CF1E8
 
-game/autodata/sdata_806CF1E8.c:
-	.sdata      start:0x806CF1E8 end:0x806CF228
-
 game/RankLog.cpp:
 	extab       start:0x80009CC4 end:0x80009E04
 	extabindex  start:0x800223C4 end:0x800225A4
@@ -1124,7 +1121,7 @@ game/RankLog.cpp:
 	.rodata     start:0x80324B98 end:0x80326CB0
 	.data       start:0x80411458 end:0x80411DD0
 	.bss        start:0x805D2F40 end:0x805D3320
-	.sdata      start:0x806CF228 end:0x806CF238
+	.sdata      start:0x806CF1E8 end:0x806CF238
 	.sbss       start:0x806D13D0 end:0x806D1458
 
 game/WarpDashMgr.c:
