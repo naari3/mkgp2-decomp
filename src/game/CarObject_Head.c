@@ -7,7 +7,8 @@
 extern CarObject *g_playerCarObject;
 extern signed char g_coinSeAlternateInit;
 extern int g_coinSeAlternate;
-extern int g_coinAlternatingSe[2];
+/* The two coin pickup sounds, played in turn. */
+int g_coinAlternatingSe[2] = { 7, 8 };
 
 extern void KartMovement_SetReverse(void *, int);
 extern void SoundObj_PlaySE(void *, int);

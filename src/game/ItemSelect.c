@@ -5,6 +5,15 @@
 
 #include "game/types/KartDriver.h"
 
+/* The item a multi-item box gives for 1, 2 or 3 pieces: 13 rows of three. */
+int g_multiItemByCount[39] = {
+    61, 280, 281, 50, 286, 287, 23, 278,
+    279, 80, 284, 285, 57, 282, 283, 64,
+    288, 289, 43, 290, 291, 70, 292, 293,
+    93, 294, 295, 45, 296, 297, 85, 298,
+    299, 79, 300, 301, 62, 302, 303
+};
+
 extern int g_gameMode;
 extern unsigned char g_isCommHost;
 extern int BattleRoulette_TickAndGetCounter(void);

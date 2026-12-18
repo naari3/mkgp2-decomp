@@ -2467,3 +2467,17 @@ several functions or units reach by offset: DrawEffectSpriteFx.c
 views), PlayerData_GrantItem.c (card_pack, card_unpack, PlayerData.c and
 PlayerData_LoadFromCard.cpp name its copy: one original file split in
 five), clCSSceneAccoladeTA (0x660-byte object in an .inc).
+
+## Small .sdata objects moved to their owners (12-18)
+
+`g_coinAlternatingSe` (CarObject_Head.c), `g_itemBoxBoundChannel`
+(clItemBox.cpp), `g_multiItemByCount` (ItemSelect.c, .data),
+`PlayCamera_Init_data_806CEEF0` (ShadowBillboard.c), `g_soundDirLookahead` /
+`g_soundDirLastSegment` (CalcSoundDirection.c),
+`DMAChannelManager_Init_data_806CEF20` (SceneDrawList.cpp) and
+`g_sineLutIndexMask` (LUT_Trig.c) are now defined in the unit that uses them.
+The recipe: definition in the source, a `.sdata` (or `.data`) range for the
+unit in splits.txt (keep the section lines in address order), the symbol's
+size in symbols.txt cut to the real object size (the autodata size included
+the padding), autodata file removed. Only the card names are left in
+`autodata/sdata_806CEF28.c`.
