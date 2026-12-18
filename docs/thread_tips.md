@@ -2026,3 +2026,14 @@ object.
   unit is the second half of a file: the neighbour in front owns the float
   before it (TaRecord and the backup clear commands, now in Backup.c).
 - Scene3D.c's assert strings ("cobj.h", "cobj") are in .sdata2: `-rostr`.
+
+### Boot TU pool, solved (2026-12-18)
+
+game/BootDispatcher.cpp owns .sdata2 0x806D2290..0x806D22C0 (`-rostr`,
+literals). The open question of "Boot TU, second part" (1e6f and the tick
+double in front of BackupBuffer_InitAsTexture's 0.0f) is the dropped-function
+case of the allocator file: a function with a ScopedTimer between
+SetActiveCamera and BackupBuffer_InitAsTexture that nothing calls. mwld drops
+its code and its exception table; its literals stay in the pool. It is in the
+source as `BackupBuffer_Unused`, marked ASSUMED. Check this first whenever a
+pool has constants ahead of the first function that could use them.
