@@ -5,7 +5,7 @@
 #include "game/clsound_s25_private.h"
 #include "game/types/ClSoundDef.h"
 
-/* .rodata 0x80379100..0x8037D058: the FX parameter pool, the sound table,
+/* .rodata 0x80379100..0x8037D178: the speed curve header, the sound groups, the sound table,
  * the BGM file pairs and the stream/sound debug messages. */
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
@@ -15,19 +15,10 @@ typedef struct lbl_8037CEC4_Pool {
     char s_038[40];
 } lbl_8037CEC4_Pool;
 
-/* was a byte array; cut into strings, floats and small integers by value and by how the code
- * reaches it (address taken: a new member; block copy: numbers). x_ members are bytes that fit
- * none of these and are still in the console's byte order if they are wider than a byte. */
-typedef struct ClSound_rodata_80379100_Pool {
-    float f_000[255];
-    int i_3FC[22];
-} ClSound_rodata_80379100_Pool;
+#include "game/speed_curves.h"
 
-
-const ClSound_rodata_80379100_Pool ClSound_rodata_80379100 = {
-    { 1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f },
-    { 19, 0, 1, 14, 13, 10, 9, 11, 18, 7, 12, 6, 8, 3, 2, 4, 5, 15, 16, 17, 20, 21 }
-};
+/* Sound groups pushed at start-up, in load order (-1 = none). */
+static const int sSoundGroups[22] = { 19, 0, 1, 14, 13, 10, 9, 11, 18, 7, 12, 6, 8, 3, 2, 4, 5, 15, 16, 17, 20, 21 };
 const ClSoundDef g_soundDefs[490] = {
     { 0x1C9, 0, 0, { 0, 0 }, 200.0f, 1200.0f, 0xFF, 0, 0x2000, 0, 1, { 0, 0 }, 2 },
     { 0, 1, 0, { 0, 0 }, 200.0f, 1200.0f, 0xFF, 0, 0x2000, 0, 1, { 0, 0 }, 2 },
@@ -638,20 +629,6 @@ int clStream_stop(unsigned int id) {
 
 extern unsigned char ClStream_FadeOut(unsigned int handle, unsigned int arg);
 
-/* clStream::fade's message and two the stream player no longer prints. */
-const char lbl_8037CF74[128] = {
-    99, 108, 83, 116, 114, 101, 97, 109, 58, 58, 102, 97,
-    100, 101, 40, 32, 37, 100, 32, 41, 32, 105, 115, 32,
-    102, 97, 105, 108, 101, 100, 46, 10, 0, 0, 0, 0,
-    99, 108, 83, 111, 117, 110, 100, 58, 58, 112, 108, 97,
-    121, 83, 116, 114, 101, 97, 109, 40, 32, 37, 100, 32,
-    41, 32, 114, 101, 116, 117, 114, 110, 32, 102, 97, 108,
-    115, 101, 46, 10, 0, 0, 0, 0, 99, 108, 83, 111,
-    117, 110, 100, 58, 58, 112, 108, 97, 121, 83, 116, 114,
-    101, 97, 109, 40, 32, 37, 100, 32, 41, 32, 77, 65,
-    88, 95, 83, 84, 82, 69, 65, 77, 32, 111, 118, 101,
-    114, 33, 46, 10, 0, 0, 0, 0
-};
 int clStream_fade(unsigned int id, unsigned int arg) {
     int i;
     if (!ClSound_Initialized) {
@@ -660,7 +637,7 @@ int clStream_fade(unsigned int id, unsigned int arg) {
     for (i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
             if (!ClStream_FadeOut(ClSound_ActiveStreams[i].handle, arg)) {
-                DebugPrintf(lbl_8037CF74, ClSound_ActiveStreams[i].handle);
+                DebugPrintf("clStream::fade( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
                 return 0;
             }
         }
@@ -675,13 +652,13 @@ extern unsigned char ClStream_Stop(unsigned int);
 extern unsigned char ClStream_IsActive(unsigned int);
 extern unsigned int ClStream_PlayStereo(const char*, const char*, unsigned int);
 extern unsigned int ClStream_PlayMono(const char*, unsigned int, unsigned int);
-static inline unsigned char StopBgm(unsigned int id, const unsigned char* resources) {
+static inline unsigned char StopBgm(unsigned int id) {
     int i;
     if (!ClSound_Initialized) return 1;
     for (i=0;i<4;i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id==ClSound_ActiveStreams[i].id) {
             if (!ClStream_Stop(ClSound_ActiveStreams[i].handle)) {
-                DebugPrintf((const char*)resources+0x3e50,ClSound_ActiveStreams[i].handle);
+                DebugPrintf("clStream::stop( %d ) is failed.\n",ClSound_ActiveStreams[i].handle);
                 return 0;
             }
             ClSound_ActiveStreams[i].handle=-1;
@@ -690,18 +667,17 @@ static inline unsigned char StopBgm(unsigned int id, const unsigned char* resour
     return 1;
 }
 int ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
-    const unsigned char* resources=(const unsigned char*)&ClSound_rodata_80379100;
     int i;
     const ClBgmFiles* files;
     if (!ClSound_Initialized) return 0;
     if (id>=21) return 0;
-    if (!StopBgm(id,resources)) return 0;
+    if (!StopBgm(id)) return 0;
     for (i=0;i<4;i++) {
         if (ClSound_ActiveStreams[i].handle != -1) {
             if (ClStream_IsActive(ClSound_ActiveStreams[i].handle)) continue;
             ClSound_ActiveStreams[i].handle=-1;
         }
-        files=(const ClBgmFiles*)(resources+0x3d1c);
+        files=(const ClBgmFiles*)kBgmDspFilenameTable;
         if (files[id].right) {
             ClSound_ActiveStreams[i].handle=ClStream_PlayStereo(files[id].left,files[id].right,arg);
         } else {
@@ -709,10 +685,10 @@ int ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
         }
         ClSound_ActiveStreams[i].id=id;
         if (ClSound_ActiveStreams[i].handle != -1) return 1;
-        DebugPrintf((const char*)resources+0x3e98,id);
+        DebugPrintf("clSound::playStream( %d ) return false.\n",id);
         return 0;
     }
-    DebugPrintf((const char*)resources+0x3ec4,id);
+    DebugPrintf("clSound::playStream( %d ) MAX_STREAM over!.\n",id);
     return 0;
 }
 
@@ -1557,8 +1533,6 @@ void clSound_setSystemVolume(unsigned char v) {
     DebugPrintf("clSound::setSystemVolume( %d )\n", g_soundSystemVolume);
 }
 
-/* --- owned .rodata 0x8037D058..0x8037D178 (tools/own_data.py) --- */
-const char lbl_8037D058[288] = { 73, 68, 58, 37, 48, 51, 100, 40, 37, 100, 41, 0, 42, 42, 42, 42, 42, 42, 42, 42, 32, 73, 110, 105, 116, 105, 97, 108, 105, 122, 101, 32, 83, 111, 117, 110, 100, 83, 121, 115, 116, 101, 109, 32, 42, 42, 42, 42, 42, 42, 42, 42, 10, 0, 0, 0, 66, 97, 115, 101, 32, 65, 82, 65, 77, 65, 100, 100, 114, 101, 115, 115, 32, 58, 32, 48, 120, 37, 88, 10, 0, 0, 0, 0, 115, 111, 117, 110, 100, 100, 97, 116, 97, 46, 112, 111, 111, 108, 0, 0, 69, 82, 82, 79, 82, 58, 32, 85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 111, 112, 101, 110, 32, 39, 37, 115, 39, 10, 0, 69, 82, 82, 79, 82, 58, 32, 90, 101, 114, 111, 32, 108, 101, 110, 103, 116, 104, 32, 102, 105, 108, 101, 32, 39, 37, 115, 39, 10, 0, 0, 0, 69, 82, 82, 79, 82, 58, 32, 85, 110, 97, 98, 108, 101, 32, 116, 111, 32, 97, 108, 108, 111, 99, 97, 116, 101, 32, 98, 117, 102, 102, 101, 114, 10, 0, 0, 0, 69, 82, 82, 79, 82, 58, 32, 70, 97, 105, 108, 101, 100, 32, 116, 111, 32, 114, 101, 97, 100, 32, 100, 97, 116, 97, 32, 102, 114, 111, 109, 32, 39, 37, 115, 39, 10, 0, 0, 0, 115, 111, 117, 110, 100, 100, 97, 116, 97, 46, 112, 114, 111, 106, 0, 0, 115, 111, 117, 110, 100, 100, 97, 116, 97, 46, 115, 100, 105, 114, 0, 0, 115, 111, 117, 110, 100, 100, 97, 116, 97, 46, 115, 97, 109, 112, 0, 0, 0, 0, 0, 0 };
 extern int sprintf(char *, const char *, ...);
 extern void DeadCounter_Set_ced48(int);
 extern void OverlayText(int, int, int, const char *, ...);
@@ -1572,7 +1546,7 @@ static inline void DrawSoundEvents(void) {
     for (i = row; i < 37; i++, event++) {
         if (event->id == 0xffffffff) break;
         /* id with the bank field (bits 27..30) masked out, and the bank */
-        sprintf(text, lbl_8037D058, event->id & ~0x78000000, (event->id & 0x78000000) >> 27);
+        sprintf(text, "ID:%03d(%d)", event->id & ~0x78000000, (event->id & 0x78000000) >> 27);
         switch (event->state) {
         case 1:
             DeadCounter_Set_ced48(4);
@@ -1707,21 +1681,21 @@ extern void ClStream_SetGameVolume(unsigned char);
 extern void ClStream_SetAttractVolume(unsigned char);
 extern void ClStream_SetAttractMode(unsigned char);
 
-static inline void LoadSoundFile(const char *strings, unsigned int offset, void **output) {
+static inline void LoadSoundFile(const char *name, void **output) {
     DVDFileInfo file;
     unsigned long size; /* u32 */
     int result;
     void *data = 0;
     unsigned int end;
-    if (!DVDOpen(strings + offset, &file)) {
-        DebugPrintf(strings + 0x3fbc, strings + offset);
+    if (!DVDOpen(name, &file)) {
+        DebugPrintf("ERROR: Unable to open '%s'\n", name);
     } else if (file.length == 0) {
-        DebugPrintf(strings + 0x3fd8, strings + offset);
+        DebugPrintf("ERROR: Zero length file '%s'\n", name);
     } else {
         size = (file.length + 31) & ~31;
         data = OSAllocFromHeap(__OSCurrHeap, size);
         if (!data) {
-            DebugPrintf(strings + 0x3ff8);
+            DebugPrintf("ERROR: Unable to allocate buffer\n");
         } else {
             memset(data, 0xe0, size);
             end = file.startAddr + file.length - 1;
@@ -1729,7 +1703,7 @@ static inline void LoadSoundFile(const char *strings, unsigned int offset, void 
             result = DVDReadPrio(&file, data, size, 0, 2);
             DVDLoad_RecordOpStart(end);
             if (result <= 0) {
-                DebugPrintf(strings + 0x401c, strings + offset);
+                DebugPrintf("ERROR: Failed to read data from '%s'\n", name);
                 OSFreeToHeap(__OSCurrHeap, data);
                 data = 0;
             } else DVDClose(&file);
@@ -1760,32 +1734,31 @@ static inline void ResetStreams(ClStreamSlot *streams) {
     for (i = 0; i < 4; i++) streams[i].id = -1;
 }
 void ClSound_InitSoundSystem(void) {
-    const char *strings = (const char *)&ClSound_rodata_80379100;
     void *samples;
     int i;
     unsigned int aramSize;
     if (!ClSound_Initialized) {
-        DebugPrintf(strings + 0x3f64);
+        DebugPrintf("******** Initialize SoundSystem ********\n");
         ResetEvents(g_soundQueue);
         samples = 0;
         {
             SND_HOOKS hooks = s_soundHooks;
             aramSize = ARInit(g_aramBlockLengths, 2);
-            DebugPrintf(strings + 0x3f90, aramSize);
+            DebugPrintf("Base ARAMAddress : 0x%X\n", aramSize);
             ARQInit();
             AIInit(0);
             sndSetHooks(&hooks);
             sndInit(64, 0, 64, 1, 0, 0xc00000);
-            LoadSoundFile(strings, 0x3fac, &g_sndPoolData);
+            LoadSoundFile("sounddata.pool", &g_sndPoolData);
             if (!g_sndPoolData) goto fail;
-            LoadSoundFile(strings, 0x4044, &g_sndProjectData);
+            LoadSoundFile("sounddata.proj", &g_sndProjectData);
             if (!g_sndProjectData) goto fail;
-            LoadSoundFile(strings, 0x4054, &g_sndSampleDir);
+            LoadSoundFile("sounddata.sdir", &g_sndSampleDir);
             if (!g_sndSampleDir) goto fail;
-            LoadSoundFile(strings, 0x4064, &samples);
+            LoadSoundFile("sounddata.samp", &samples);
             if (!samples) goto fail;
             for (i = 0; i < 22; i++) {
-                int group = ((const int *)(strings + 0x3fc))[i];
+                int group = sSoundGroups[i];
                 if (group >= 0) sndPushGroup(g_sndProjectData, (unsigned short)group, samples, g_sndSampleDir, g_sndPoolData);
             }
             OSFreeToHeap(__OSCurrHeap, samples);
