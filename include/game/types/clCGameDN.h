@@ -14,7 +14,7 @@ struct LakituStart;
 struct CourseEnvironment;
 struct clCamera;
 struct ChallengeGoalCamera;
-struct ItemSlot;
+struct ItemSelectChildSprite;
 struct clShadow;
 struct HSD_LObj;
 struct HUD;
@@ -89,7 +89,7 @@ struct clCGameDN : clCGame {
     CourseEnvironment *env;
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
-    ItemSlot *itemSlot;
+    struct ItemSelectChildSprite *itemSlot;
     clShadow *shadow;
     HSD_LObj *lights;
     HUD *hud;
