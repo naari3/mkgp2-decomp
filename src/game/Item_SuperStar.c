@@ -121,7 +121,9 @@ extern unsigned int g_superStarSpriteClass;
 extern float g_superStarHandScale;
 extern float g_superStarSparkScale;
 extern const float lbl_806D69BC;
-extern SparkOffsets g_superStarHandOffsets;
+SparkOffsets g_superStarHandOffsets = {
+    { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
+};
 
 static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets *offsets)
 {

@@ -65,8 +65,9 @@ extern void Effect_KartAuraCompound_Update(char *self);
 extern void Effect_KartGlow_Update(DrawEffect *self);
 
 extern const char lbl_8032F580[];
-extern Vec g_heartCarryOffset;
-extern Vec g_heartCarryRot;
+/* Where the held heart sits on the kart, and its turn (165 degrees). */
+Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
+Vec g_heartCarryRot = { 0.0f, 2.8797927f, 0.0f };
 extern int HeartCompoundItem_Update_data_806CF3C8;
 extern float g_heartCarryScale;
 extern float g_heartCarryPhaseStep;
