@@ -19,7 +19,7 @@ typedef struct Tev Tev;
 
 extern MJObjClassInfo hsdJObj;
 extern MObjClassView hsdMObj;
-extern char *g_mobjLoadOwner;
+char *g_mobjLoadOwner;
 
 extern int hsdObjIsDescendantOf(void *obj, void *info);
 extern char *hsdNew(void *);

@@ -9,7 +9,7 @@ typedef struct CObjLineBufferView {
     unsigned char lineBuffer[1];
 } CObjLineBufferView;
 
-extern int IsDisplayModeEnabled_bss_806D0FC0[2];
+int IsDisplayModeEnabled_bss_806D0FC0[2];
 
 unsigned char IsDisplayModeEnabled(int mode)
 {

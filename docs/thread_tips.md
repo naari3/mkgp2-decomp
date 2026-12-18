@@ -2870,6 +2870,14 @@ sits in front of the first function's own constants is a dropped function.
   the colour before SetSize (directly or as an argument of an inline
   fill helper) pools it first but moves the multiply up. Work in progress
   /mnt/project-files/lane3/clFlowGpPlease_pool_wip.diff.
+- clCSPartsTARanking.cpp: the constructors' column spacing (9.0, 16.0) as
+  a plain static helper defined after both constructors pools 9 and 16
+  before the cursor's 394, and the pool then matches (own_pool_manual cuts
+  it); the cursor blink needs `float step = 0.125f;` for its fmuls order.
+  Left: in the inlined helper the unrolled loop's remainder count and index
+  swap r3/r4 (helper taking xs, this, an int declared first, an index from
+  7: all the same). Work in progress
+  /mnt/project-files/lane3/clCSPartsTARanking_pool_wip.diff.
 - clItemboxCheck.cpp (2 constants): with literals FindWithinRadiusXZ
   loads pos->z before 0.0f into the callee-saved registers (f29/f30
   swapped); local declaration order and a Vec local do not change it.
@@ -3227,3 +3235,23 @@ A pointer alone in an 8-byte slot is a unit boundary (section alignment 8),
 so ranges start on 8 bytes; CreditMgr's 4-byte piece was only half of its
 range. Still unsplit below 0x806D11F8: BootDispatcher/VBlank, model,
 SceneFlow, the singletons used by many units, and other lanes' units.
+
+Second round (2026-12-18), corrections to the list above:
+- C units: a tentative definition written before its users is emitted
+  where it is first used, so "reversed at the top" only works by chance.
+  The reliable form is `extern` at the top and the definitions behind the
+  last user, highest address first (TCPConn.c's two .bss tables).
+- A variable that lands on an 8-byte boundary without reason is the hint
+  that the object before it is bigger than it looks: Profiler.cpp's global
+  object takes 8 bytes of .sbss, not 1.
+- If dtk answers `Cyclic dependency encountered while resolving link
+  order: A -> B` after you add a .bss line, A and B are one unit: the data
+  order contradicts the text order of two units. DebugTextOutput.c went
+  into Profiler.cpp this way (.bss: destructor record, g_profilerBuf, the
+  format buffer; `-rostr` moved to the merged unit for the "%s" literal).
+  After such a merge check the `@N` keys of the unit in
+  tools/extab_user_renames.json by hand: an old `@21` data rename silently
+  took the number of a new exception table.
+- TransparentDraw.c and SceneDrawList.cpp share .sbss 0x806D10F0..0x806D1100
+  (g_sceneDrawListNextId sits between two TransparentDraw variables): a
+  merge candidate, not done yet.

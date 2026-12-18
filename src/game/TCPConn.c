@@ -131,3 +131,8 @@ void InitGlobalTimer(void) {
     }
     g_globalTimer = 1200;
 }
+
+/* Defined behind their users: a C unit emits such data last and in reverse,
+ * which is the order of .bss (the buffers at 0x805AC290, then the ranges). */
+int g_channelAddrRanges[4][2];
+MediaBuffer g_mediaBuffers[6];

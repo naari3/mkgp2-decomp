@@ -11,7 +11,7 @@
 #include "game/types/PlayStats.h"
 
 
-extern PlayStats g_playStats;
+PlayStats g_playStats;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern PlayerData g_playerData;
@@ -273,7 +273,6 @@ void PlayStats_IncVsPeerCount(void) {
 
 #include "game/types/PlayStats.h"
 
-extern PlayStats g_playStats;
 extern int g_ccClass;
 extern int g_roundIndex;
 
@@ -452,7 +451,6 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
 #include "game/types/PlayStats.h"
 
 
-extern PlayStats g_playStats;
 extern int g_gameMode;
 
 int DailyClock_GetCurrentSeconds(void *clock);
@@ -651,7 +649,6 @@ extern void *memset(void *dst, int value, unsigned int size);
 
 #include "game/types/PlayStats.h"
 
-extern PlayStats g_playStats;
 
 void PlayStats_Clear(void) {
     memset(&g_playStats, 0, sizeof(PlayStats));

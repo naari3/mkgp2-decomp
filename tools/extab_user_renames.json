@@ -2215,11 +2215,15 @@
   },
   "src/game/Profiler.cpp": {
     "__dt__13CleanupObjectFv": "Cleanup_DtorMinimal",
-    "@21": "Cleanup_DtorMinimal_bss_805940E0",
-    "@23": "@etb_800058B0",
-    "@24": "@eti_8001F514",
-    "@27": "@etb_800058B8",
-    "@28": "@eti_8001F520"
+    "@42": "Cleanup_DtorMinimal_bss_805940E0",
+    "@10": "@etb_800058A0",
+    "@11": "@eti_8001F4FC",
+    "@20": "@etb_800058A8",
+    "@21": "@eti_8001F508",
+    "@44": "@etb_800058B0",
+    "@45": "@eti_8001F514",
+    "@48": "@etb_800058B8",
+    "@49": "@eti_8001F520"
   },
   "src/game/StrPcbDevice.c": {
     "__ct__6StrPcbFi": "StrPcb_Init",
@@ -10135,12 +10139,6 @@
     "@20": "@etb_80005718",
     "@21": "@eti_8001F424"
   },
-  "src/game/DebugTextOutput.c": {
-    "@10": "@etb_800058A0",
-    "@11": "@eti_8001F4FC",
-    "@20": "@etb_800058A8",
-    "@21": "@eti_8001F508"
-  },
   "src/game/PlayStats.c": {
     "@601": "@etb_80009280",
     "@602": "@eti_80021D4C",
@@ -11377,6 +11375,8 @@
     "@116": "@eti_800212D8"
   },
   "src/game/model.c": {
+    "@21": "@etb_80005ED0",
+    "@22": "@eti_8001FB5C",
     "@39": "@etb_80005ED8",
     "@40": "@eti_8001FB68",
     "@47": "@etb_80005EE0",
