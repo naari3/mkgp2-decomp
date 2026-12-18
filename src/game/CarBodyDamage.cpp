@@ -91,7 +91,7 @@ static inline void FxRotateY(FxMatrix *out, const FxMatrix *in, float angle) {
     *out = rot;
 }
 
-/* C7Vec (C7ItemCtorPrivate.h): its empty out-of-line dtor is dtor_80036E40. */
+/* C7Vec (C7ItemCtorPrivate.h): its empty out-of-line dtor is Vec3c_Dtor. */
 struct FxVec {
     float x, y, z;
     FxVec() {}

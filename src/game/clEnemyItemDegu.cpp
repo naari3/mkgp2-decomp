@@ -12,7 +12,7 @@ void *GetRaceContextPtr();
 RaceSlot *RaceContextSlot_GetIfAlive(void *, int);
 extern int g_gameMode;
 extern unsigned char g_isCommHost;
-extern int g_deguItemIndex;
+int g_deguItemIndex;
 void AIItemSlot_SetItemTarget(int, int);
 int AIItemSlot_GetItemTarget(int);
 int GetAnimState(void *);

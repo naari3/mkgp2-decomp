@@ -5,7 +5,7 @@
  *
  * Built with -RTTI on, -inline noauto,deferred and -sym on. Deferred
  * inlining emits the functions in reverse source order, so they are written
- * here from the last address to the first. The base dtor (dtor_800897B8) is
+ * here from the last address to the first. The base dtor (__dt__31clNodeManager<Pc,P10clNormal3D>Fv) is
  * the inline template dtor from game/types/clNodeManager.h: generated right
  * after the ctor that first uses the base vtable, placed in the header's
  * own .text after every function of this file.
@@ -21,8 +21,8 @@ void *memset(void *dst, int val, size_t n);
 void PSMTXIdentity(float m[3][4]);
 void AssocTree_FreeAll(void *tree, void *node);
 
-extern int g_normal3DWrapActiveCount; /* active slot count */
-extern int g_normal3DWrapPeakCount; /* peak active slot count */
+int g_normal3DWrapActiveCount; /* active slot count */
+int g_normal3DWrapPeakCount; /* peak active slot count */
 
 void *ResolveJointByName(void *obj, const char *name);
 void HSD_MtxGetTranslate(void *src, float *out);

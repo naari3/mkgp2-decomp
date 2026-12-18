@@ -29,11 +29,11 @@ struct PObj {
 /* TOP-END */
 
 extern "C" {
-extern float (*g_cullViewMtx)[4];
-extern float *g_cullFrustum;
-extern Vec3f g_cullViewCenter;
-extern Occluder *g_activeOccluders;
-extern Occluder *g_occluders;
+float (*g_cullViewMtx)[4];
+float *g_cullFrustum;
+Occluder *g_occluders;
+Occluder *g_activeOccluders;
+Vec3f g_cullViewCenter;
 void PSMTXMultVec(const float (*m)[4], const Vec3f *src, Vec3f *dst);
 void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
 void Vec3_Normalize(const Vec3f *src, Vec3f *dst);

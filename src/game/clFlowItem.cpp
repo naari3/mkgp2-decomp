@@ -435,22 +435,7 @@ extern const float lbl_806DB898, lbl_806DB8AC, lbl_806DB8B8, lbl_806DB8BC;
 extern const float lbl_806DB8C0, lbl_806DB8C4, lbl_806DB8C8, lbl_806DB8D0;
 }
 
-class clFlowItem : public clFlowProcess {
-public:
-    int frameCounter;                /* 0x04 */
-    int subState;                    /* 0x08 */
-    float fadeAlpha;                 /* 0x0C */
-    int nextSceneId;                 /* 0x10 */
-    ItemGridState *itemGrid;         /* 0x14 */
-    ItemSelectState *itemSelection;  /* 0x18 */
-    void *bgSpr[2];                  /* 0x1C */
-    unsigned int hudSpr[4];          /* 0x24 */
-
-    clFlowItem();
-    virtual ~clFlowItem();
-    virtual int Update();
-    virtual void Draw();
-}; /* size 0x34 */
+#include "game/types/clFlowItem.h"
 
 static inline void ItemMsg_Destroy(void) {
     if (g_flowCardFader != 0) {

@@ -6,9 +6,13 @@ struct DrawRoot { DrawNode* nodes; };
 struct DrawArchive { void* a; void* b; DrawRoot** roots; };
 #include "game/types/TDrawSlot.h"
 extern "C" {
-extern TDrawSlot g_transparentDrawSlots[32];
-extern unsigned char g_transparentDrawActive;
-extern int g_sceneDrawListNextId, g_transparentDrawHead;
+/* The list's zero data: .sbss 0x806D10F0 and the slot table at .bss
+ * 0x805987E0. TransparentDraw.c (the entry class and the sort) uses the
+ * table, the flag and the chain head from here. */
+unsigned char g_transparentDrawActive;
+int g_sceneDrawListNextId;
+struct TDrawObj *g_transparentDrawHead;
+TDrawSlot g_transparentDrawSlots[32];
 unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
 extern char lbl_8030E588[];
 void* Archive_GetCurrent(void*);

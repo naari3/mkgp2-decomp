@@ -53,7 +53,11 @@ void VoiceSystem_Init();
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern int g_gameMode;
 extern unsigned int g_spawnedKartCount;
-extern int BtMode_Init_data_806CF14C;
+/* This file's link state, .sdata 0x806CF140..0x806CF150. */
+int g_vsMyPcb = -1;
+int g_vsMasterPcb = -1;
+unsigned char g_vsFirstFinishPending = 1;
+int BtMode_Init_data_806CF14C = -1;
 extern int lbl_806D1050;
 extern unsigned char BtMode_Init_bss_806D130C;
 }
@@ -100,7 +104,51 @@ void operator delete(void*);
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/KartDriver.h"
 struct VSHostFlags { BITFIELDS2(unsigned char ready:1, unsigned char rest:7) };
-struct VSRaceRow { signed char laps; unsigned char pad[3]; float remaining, bonus; };
+struct VSRaceRow { signed char laps; float remaining, bonus; };
+
+/* Laps, time limit and time bonus of a versus race: [cup][class][round]. */
+static VSRaceRow VS_MODE[8][3][2] = {
+    {
+        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
+    },
+    {
+        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
+    },
+    {
+        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
+    },
+    {
+        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
+    },
+    {
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
+    },
+    {
+        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
+    },
+    {
+        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
+    },
+    {
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
+    },
+};
 
 extern "C" {
 
@@ -109,16 +157,15 @@ extern BackupData g_backupData;
 extern CarObject* g_carObjects[];
 extern ItemSelect* g_itemSelects[];
 extern int g_carPathIds[];
-extern unsigned char VS_MODE[];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
-extern int g_itemChoiceMode, g_vsMyPcb, g_vsMasterPcb, lbl_806D129C;
+extern int g_itemChoiceMode, g_battleLoadDone;
 extern unsigned char g_vsRandSeed[4];
 extern int g_vsKartSlot, g_vsSyncPhase, lbl_806D1050, g_kartStartSlot;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
 extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
 extern unsigned char g_isCommHost, g_namCamFlag, g_lakituStartAnimDone, g_raceEnded;
-extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFinishPending, g_vsFirstFrameDone;
+extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFrameDone;
 extern unsigned char g_vsReadySent, VSMode_FrameUpdate_bss_806D1319, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
@@ -195,7 +242,7 @@ void VoiceSystem_SetCheckpointsForTotalLaps(int);
 /* Small getters: their results are inline temps, numbered above every optimizer
  * temp, so they are coloured first (cc takes r20 in the car loop; row keeps r4). */
 static inline int VS_cc() { return g_ccClass; }
-static inline VSRaceRow (*VS_row(int cup))[3][2] { return (VSRaceRow (*)[3][2])VS_MODE + cup; }
+static inline VSRaceRow (*VS_row(int cup))[3][2] { return VS_MODE + cup; }
 
 void VSMode_Init(void* self_)
 {
@@ -203,7 +250,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("start battle load!");
     HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1B];
-    lbl_806D129C = 0;
+    g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
     TransitionEffect_GetOrCreate();
@@ -402,7 +449,7 @@ void VSMode_Init(void* self_)
     CourseBgm_Load();
     if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
     SetResourceLoadingFlag(1);
-    lbl_806D129C = 1;
+    g_battleLoadDone = 1;
     g_raceFrameCounterLo2digits = 0;
     switch (g_cupId) {
     case 1: PreloadEffectResources(1); break;
@@ -466,7 +513,7 @@ void VSMode_Init(void* self_)
 #include "game/Scene_801638B4Private.h"
 extern "C" {
 extern WeatherSystem *g_weatherSystem;
-extern int g_currentSceneState, lbl_806D129C;
+extern int g_currentSceneState, g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 extern HSD_LObj *g_vsShadowLight;
 
@@ -486,7 +533,7 @@ void HitMessageOverlay_Destroy();
 }
 clGameBattle::~clGameBattle() {
     VoiceSystem_Shutdown();
-    lbl_806D129C = 0;
+    g_battleLoadDone = 0;
     if (g_currentSceneState != 0x2a) {
         if (g_weatherSystem) {
             delete g_weatherSystem;
@@ -597,12 +644,10 @@ extern unsigned char VSMode_FrameUpdate_bss_806D1319;
 extern void *g_rankLog;
 extern int g_finalRacePosition;
 extern int g_sceneTransitionTimer;
-extern unsigned char g_vsFirstFinishPending;
 extern float g_raceTimeRemaining;
 extern int g_vsSyncPhase;
 extern AIItemSlot g_aiItemSlots[];
 extern int g_ccClass;
-extern int g_vsMyPcb;
 extern KartDriver *g_playerRenderObj;
 extern unsigned char g_vsFirstFrameDone;
 extern unsigned char g_rendererGateFlag;
@@ -1302,3 +1347,21 @@ int clGameBattle::Update()
 #undef self
 #undef VfxSlotMgr_Update
 
+/* The unit's small zero data, 0x806D12E8..0x806D1320, in address order. */
+extern "C" {
+unsigned char g_vsFirstFrameDone;
+int g_vsKartSlot;
+unsigned char g_vsRandSeed[4];
+PathManager *g_vsPathManager;
+HSD_LObj *g_vsShadowLight;
+int g_vsSyncPhase;
+int g_vsFramesSinceFinish;
+int VSMode_Init_bss_806D1304;
+int VSMode_Init_bss_806D1308;
+unsigned char BtMode_Init_bss_806D130C;
+int VSMode_FrameUpdate_bss_806D1310;
+int g_vsSeedDelay;
+unsigned char g_vsReadySent;
+unsigned char VSMode_FrameUpdate_bss_806D1319;
+unsigned char g_vsIdleAutoSteer[4];
+}

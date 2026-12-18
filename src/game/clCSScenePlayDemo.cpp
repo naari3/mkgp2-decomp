@@ -107,7 +107,7 @@ extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(void *desc, void *arg) {
 namespace DeleteView {
 extern "C" DemoRace *DemoRace_Destroy(DemoRace *s, short flag) {
     if (s) {
-        if (s->recording == 1 && s->time <= lbl_806D88F0) {
+        if (s->recording == 1 && s->time <= 0.0f) {
             DebugPrintf(lbl_80369C94);
             for (int i = 0; i < 2700; i++) {
                 DemoInput *p = &s->inputs[i];
@@ -222,8 +222,8 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             HSD_LObjDeleteCurrentAll(0);
         }
         TransitionEffect_RenderPass(Transition(), 1);
-        if (s->fade > lbl_806D88F0) {
-            DebugDraw_ScreenFill(s->scene, 0, lbl_806D88F8, 0, 0, (int)(lbl_806D88F4 * s->fade), 0);
+        if (s->fade > 0.0f) {
+            DebugDraw_ScreenFill(s->scene, 0, 0, 0, (int)(255.0f * s->fade), 0, 1.0f);
         }
         HSD_StateInvalidate(0x7f);
     }
@@ -336,8 +336,8 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     CoinSystem_TimedUpdate();
     if (g_weatherSystem) WeatherSystem_Update(g_weatherSystem);
     if (s->time > 0.0f) s->time -= 1.0f;
-    float duration = lbl_806D8060;
-    float threshold = lbl_806D8904 - duration;
+    float duration = g_attractFadeFrames;
+    float threshold = 2700.0f - duration;
     float remaining = s->time;
     if (remaining > threshold)
         s->fade = Saturate_Double((remaining - threshold) / duration, 0.0f, 1.0f);
@@ -427,7 +427,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     ProcessSystemTick(0);
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     s->lights = HSD_LObjLoadDesc(GetCourseDataPtr());
-    s->shadow = new clShadow(lbl_806D8908, lbl_806D890C, 512, 512, s->lights);
+    s->shadow = new clShadow(1000.0f, 0.1f, 512, 512, s->lights);
     SetActiveCamera(0, (int)s->shadow);
     g_raceCamera = s->shadow;
     RankingTable_Init(GetRaceContextPtr());
@@ -457,11 +457,11 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     s->scene = new clCamera((const char *)*GetKartModelNameEntry(GetKartSlotCharId(s->slot), -1));
     float nearPlane, farPlane;
     Scene3D_GetCameraPos(s->scene, &nearPlane, &farPlane);
-    Scene3D_SetupProjection(s->scene, lbl_806D8910 + nearPlane, farPlane);
+    Scene3D_SetupProjection(s->scene, 10.0f + nearPlane, farPlane);
     CObj_UpdatePerspParam(s->scene, RaceScene_GetPerspFovyForCup());
     SetCourseScene3D(s->scene);
     ProcessSystemTick(0);
-    s->lakitu = new LakituStart(demoLakituName, s->slot, lbl_806D88F0, lbl_806D88F0, lbl_806D88F0);
+    s->lakitu = new LakituStart(demoLakituName, s->slot, 0.0f, 0.0f, 0.0f);
     LakituStart_SetCountdownHoldFrames(s->lakitu, 320);
     s->flag = new JyugemuFlag(s->scene);
     s->reverseFlag = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
@@ -495,9 +495,9 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     }
     g_raceEnded = 0;
     g_finalRacePosition = 6;
-    g_bestLapTime = lbl_806D88F0;
-    g_currentLapTime = lbl_806D88F0;
-    g_totalRaceTime = lbl_806D88F0;
+    g_bestLapTime = 0.0f;
+    g_currentLapTime = 0.0f;
+    g_totalRaceTime = 0.0f;
     g_currentLap = 1;
     g_raceResultCode = -2;
     g_finalLapBannerShown = 0;
@@ -533,8 +533,8 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     ProcessSystemTick(0);
     s->done = 0;
     s->ready = 0;
-    s->time = lbl_806D8904;
-    s->fade = lbl_806D88F0;
+    s->time = 2700.0f;
+    s->fade = 0.0f;
     s->heldItemFrames = 0;
     s->pad58 = 0;
     return s;

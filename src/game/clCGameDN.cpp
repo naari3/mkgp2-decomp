@@ -464,7 +464,7 @@ clCGameDN::~clCGameDN() {
 
 
 
-/* Kart root position (dtor dtor_80036E40). */
+/* Kart root position (dtor Vec3c_Dtor). */
 struct KartPos {
     float x, y, z;
     KartPos() {}

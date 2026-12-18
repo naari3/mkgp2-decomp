@@ -34,7 +34,6 @@ extern unsigned char g_roundItemChoices[3], g_isCommHost;
 extern int __OSCurrHeap, g_itemChoiceMode, g_spawnedKartCount, lbl_806D1050, g_kartStartSlot, g_sceneTransitionTimer;
 extern void *g_objCollChecker;
 extern PlayerData g_playerData;
-extern const float lbl_806D8908, lbl_806D890C, lbl_806D8910;
 extern RaceLimits163 DEMO[6][6];
 extern float g_currentLapTime, g_lapBonusTimeDelta;
 void SpriteHandle_ResetAll();

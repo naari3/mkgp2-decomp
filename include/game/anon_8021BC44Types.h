@@ -35,7 +35,7 @@ template <class T> struct Own {
 
 #include "game/types/TextSprite.h"
 
-/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor dtor_800869D0). */
+/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
 
@@ -221,7 +221,7 @@ void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
 void ChoicePanel_Close(ChoicePanel *p);
 int Time_GetClockDigit(int digit, float time);
 void Draw2D_TimeRGBA(int a, int b, float x, float y, float s, float sx, float sy, float alpha, float time);
-void Draw2D_TextF1RGBA(int a, void *tex, float x, float y, float s, float sx, float sy, float alpha, ...);
+void Draw2D_TextF1RGBA(int a, float x, float y, float s, float sx, float sy, float alpha, void *tex, ...);
 void Draw2D_SpriteScaledAlpha(int a, float x, float y, float z, float s, float alpha, int res, int c);
 void SetRumbleOutput(int a, int b);
 unsigned char Card_IsCardInReader(void);

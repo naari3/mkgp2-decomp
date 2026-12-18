@@ -47,15 +47,15 @@ unsigned char g_hitMessageEnabled = 1;
 int g_hitMessageRes = -1;
 int g_hitMessageLineRes = -1;
 
-extern unsigned char g_hitMessageActive;
-extern int g_hitMessageFrame;
-extern int g_hitMessageBlinkFrame;
-extern float g_hitMessageSwing;
-extern float g_hitMessageSwingSpeed;
-extern clFloatCounter *g_hitMessageSlideTween;
-extern clFloatCounter *g_hitMessageBlinkTween;
-extern int g_hitMessageEmblemRes;
-extern int g_hitMessageScaleIndex;
+unsigned char g_hitMessageActive;
+int g_hitMessageFrame;
+int g_hitMessageBlinkFrame;
+float g_hitMessageSwing;
+float g_hitMessageSwingSpeed;
+clFloatCounter *g_hitMessageSlideTween;
+clFloatCounter *g_hitMessageBlinkTween;
+int g_hitMessageEmblemRes;
+int g_hitMessageScaleIndex;
 extern int g_gameMode;
 extern unsigned char g_namCamFlag;
 

@@ -6,10 +6,6 @@ typedef struct StrPcbChanStatus {
     int word8;
     int errorCount;
 } StrPcbChanStatus;
-extern u8 g_strPcbRespBuf[3];
-extern int g_strPcbRespLen;
-extern int g_strPcbRxLogPos;
-extern int StrPcb_InputTick_bss_806D0FFC;
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
 extern void *AmJvs_GetNodeCount(void);
@@ -96,8 +92,13 @@ u8 g_strPcbUartRxBuf[0x200];
 u8 g_strPcbUartTxBuf[0x200];
 u8 g_strPcbOutputPacket[0xC];
 u8 g_strPcbRxLog[0x24];
+int g_strPcbRxLogPos;
+int StrPcb_InputTick_bss_806D0FFC;
+u8 g_strPcbRespBuf[3];
+int g_strPcbRespLen;
 Stopwatch g_strPcbLastOutputTick;
 Stopwatch g_strPcbLastResponseTick;
+StrPcb *g_strPcbInstance;
 }
 #pragma push
 #pragma use_lmw_stmw on

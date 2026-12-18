@@ -26,8 +26,8 @@ extern const float lbl_806DA900;
 extern const float lbl_806DA904;
 extern const float lbl_806DA908;
 extern const float lbl_806DA90C;
-extern FlowSceneList *g_labelTasks;
-extern int g_labelLayer;
+FlowSceneList *g_labelTasks;
+int g_labelLayer;
 extern int g_ccClass;
 void ReleaseResource(int id);
 }

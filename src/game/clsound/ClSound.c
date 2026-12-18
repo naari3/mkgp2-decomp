@@ -2,6 +2,13 @@
 #include "game/types/ClStreamSlot.h"
 #include "game/types/SoundEvent.h"
 #include "game/clsound_spatial_private.h"
+#include "game/clsound_s25_private.h"
+
+/* The sound system's heap hooks (ASSUMED a file-scope constant: the target
+ * places this initializer ahead of every float constant of the file). */
+void SoundHeap_Free(void *ptr);
+void *SoundHeap_Alloc(unsigned long size);
+static const SND_HOOKS s_soundHooks = { SoundHeap_Alloc, SoundHeap_Free };
 
 extern SoundEvent g_soundQueue[37];
 extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
@@ -151,7 +158,6 @@ int ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern unsigned char g_soundSystemVolume, g_soundReverbOn;
-extern const float lbl_806D94F8;
 extern const char lbl_8037CFF4[];
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
@@ -237,7 +243,8 @@ void ClSound_UpdateVoices(void) {
             if (voice->handle == -1) {
                 if (voice->id != 1 && voice->id != 2) {
                     if (voice->category == 0 || voice->category == 1) {
-                        voice->handle=sndFXStartEx(g_soundDefs[id].effect,(int)((float)g_soundDefs[id].volume*((float)g_backupData.b2F*lbl_806D94F8)),255,0);
+                        float gain = 0.0078125f;
+                        voice->handle=sndFXStartEx(g_soundDefs[id].effect,(int)((float)g_soundDefs[id].volume*((float)g_backupData.b2F*gain)),255,0);
                     } else {
                         voice->handle=sndFXStartEx(g_soundDefs[id].effect,g_soundDefs[id].volume,255,0);
                     }
@@ -271,7 +278,7 @@ void ClSound_UpdateVoices(void) {
                 else volume=(unsigned char)Clamp_Int(scaled,0,127);
                 if (voice->id != 1 && voice->id != 2 && (voice->category==0 || voice->category==1)) {
                     float gain, level, setting, product;
-                    gain = lbl_806D94F8;
+                    gain = 0.0078125f;
                     level = (float)(unsigned char)volume;
                     setting = (float)g_backupData.b2F;
                     product = level * setting;
@@ -299,6 +306,14 @@ void ClSound_UpdateVoices(void) {
 /* clsound voice/listener unit, .text 0x801913B0..0x801933D0, merged from the
  * over-split per-function files (ClSound_Update3DVoice needs the listener pool that
  * ClSound_Calc3DParams owns: .data 0x80495F20..0x80495F48). */
+extern float Saturate_Double(float v, float lo, float hi);
+
+/* A 0..1 volume scale as a 0..128 volume. Its constants stand in front of the
+ * 3D voice ones in the pool, so it is defined here, ahead of them. */
+static unsigned char VolumeFromScale(float f) {
+    return 128.0f * Saturate_Double(f, 0.0f, 1.0f);
+}
+
 /* the listener: camera right and forward axes, and the eye pushed 50 units forward */
 static ClSoundVec s_listenerRight = {0.0f, 0.0f, 0.0f};
 static ClSoundVec s_listenerForward = {0.0f, 0.0f, 0.0f};
@@ -320,15 +335,15 @@ int ClSound_Update3DVoice(int index, const ClSoundVec* position) {
     if (distance >= far_distance) { volume=0; surround=pan=64; }
     else {
         if (distance <= near_distance) volume=127;
-        else volume=(int)(lbl_806D9514-lbl_806D9514*((distance-near_distance)/(far_distance-near_distance)));
+        else volume=(int)(127.0f-127.0f*((distance-near_distance)/(far_distance-near_distance)));
         distance=Vec3_Dot(&delta, &s_listenerRight);
         if (distance >= near_distance) pan=0;
         else if (distance <= -near_distance) pan=127;
-        else pan=(int)(lbl_806D9518-lbl_806D951C*(distance/near_distance));
+        else pan=(int)(64.0f-63.0f*(distance/near_distance));
         distance=Vec3_Dot(&delta, &s_listenerForward);
         if (distance >= near_distance) surround=127;
         else if (distance <= -near_distance) surround=0;
-        else surround=(int)(lbl_806D9518+lbl_806D951C*(distance/near_distance));
+        else surround=(int)(64.0f+63.0f*(distance/near_distance));
     }
     if ((unsigned char)volume != g_soundVoices[index].volume) { g_soundVoices[index].volume=volume; g_soundVoices[index].flags |= 0x10; }
     if ((unsigned char)pan != g_soundVoices[index].pan) { g_soundVoices[index].pan=pan; g_soundVoices[index].flags |= 0x20; }
@@ -367,7 +382,6 @@ int ClSound_SetPitch(unsigned int id, unsigned short vol) {
     return 1;
 }
 
-
 int ClSound_SetSurround(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
@@ -383,7 +397,6 @@ int ClSound_SetSurround(unsigned int id, unsigned char vol) {
     }
     return 1;
 }
-
 
 int ClSound_SetPan(unsigned int id, unsigned char vol) {
     int i;
@@ -401,7 +414,6 @@ int ClSound_SetPan(unsigned int id, unsigned char vol) {
     return 1;
 }
 
-
 int ClSound_SetVolume(unsigned int id, unsigned char vol) {
     int i;
     if (!ClSound_Initialized) {
@@ -418,11 +430,6 @@ int ClSound_SetVolume(unsigned int id, unsigned char vol) {
     return 1;
 }
 
-extern float Saturate_Double(float v, float lo, float hi);
-extern const float lbl_806D9508;
-extern const float lbl_806D950C;
-extern const float lbl_806D9510;
-
 static inline void SetVol(int i, unsigned char vol) {
     if (vol != g_soundVoices[i].scale) {
         g_soundVoices[i].scale = vol;
@@ -437,7 +444,7 @@ int ClSound_SetVolumeScale(unsigned int id, float f) {
     }
     i = FindSlot(id);
     if (i >= 0) {
-        SetVol(i, lbl_806D9508 * Saturate_Double(f, lbl_806D950C, lbl_806D9510));
+        SetVol(i, VolumeFromScale(f));
         return 1;
     }
     return 1;
@@ -481,7 +488,6 @@ int ClSound_SetPosNearest(unsigned int id, ClSoundVec *pts, int n) {
     return 1;
 }
 
-
 int ClSound_SetPos(unsigned int id, ClSoundVec *pos) {
     int i;
     if (!ClSound_Initialized) {
@@ -516,7 +522,6 @@ int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     return 1;
 }
 
-
 /* False while the sound still waits out its start delay. */
 int ClSound_IsReady(unsigned int id) {
     int i;
@@ -530,14 +535,12 @@ int ClSound_IsReady(unsigned int id) {
     return 1;
 }
 
-
 int ClSound_IsActive(unsigned int id) {
     if (FindSlot(id) >= 0) {
         return 1;
     }
     return 0;
 }
-
 
 static inline void SoundQueue_Stop(unsigned int id) {
     int i;
@@ -580,7 +583,6 @@ int ClSound_StopAll(void) {
     return 1;
 }
 
-
 int ClSound_StopGroup(unsigned int group) {
     int i;
     if (!ClSound_Initialized) return 1;
@@ -593,7 +595,6 @@ int ClSound_StopGroup(unsigned int group) {
     }
     return 1;
 }
-
 
 /* Same queue removal as SoundQueue_Stop; this copy declares the cursor
    before the loop, which changes register allocation in its callers. */
@@ -638,7 +639,6 @@ int ClSound_Stop(unsigned int id) {
     return 1;
 }
 
-
 int ClSound_FadeOutGroup(unsigned int group, unsigned char a) {
     int i;
     unsigned int v;
@@ -654,7 +654,6 @@ int ClSound_FadeOutGroup(unsigned int group, unsigned char a) {
     return 1;
 }
 
-
 int ClSound_FadeOut(unsigned int id, unsigned char v) {
     int slot;
     unsigned char c;
@@ -669,7 +668,6 @@ int ClSound_FadeOut(unsigned int id, unsigned char v) {
     }
     return 1;
 }
-
 
 #define SP_DEFS g_soundDefs
 #define SP_QUEUE g_soundQueue
@@ -866,19 +864,19 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
     } else {
         if (volume) {
             if (distance <= near_distance) *volume = 127;
-            else *volume = (int)(lbl_806D9514 - lbl_806D9514 * ((distance-near_distance)/(far_distance-near_distance)));
+            else *volume = (int)(127.0f - 127.0f * ((distance-near_distance)/(far_distance-near_distance)));
         }
         if (pan) {
             distance = Vec3_Dot(&delta, &s_listenerRight);
             if (distance >= near_distance) *pan = 0;
             else if (distance <= -near_distance) *pan = 127;
-            else *pan = (int)(lbl_806D9518 - lbl_806D951C*(distance/near_distance));
+            else *pan = (int)(64.0f - 63.0f*(distance/near_distance));
         }
         if (surround) {
             distance = Vec3_Dot(&delta, &s_listenerForward);
             if (distance >= near_distance) *surround = 127;
             else if (distance <= -near_distance) *surround = 0;
-            else *surround = (int)(lbl_806D9518 + lbl_806D951C*(distance/near_distance));
+            else *surround = (int)(64.0f + 63.0f*(distance/near_distance));
         }
     }
     return 1;
@@ -1130,7 +1128,6 @@ void ClSound_Shutdown(void) {
     }
 }
 
-#include "game/clsound_s25_private.h"
 
 /* Separate objects let MWCC retain the shared BSS base and subobject addresses. */
 SoundEvent g_soundQueue[37];
@@ -1138,8 +1135,6 @@ static SND_AUX_REVERBHI ClSound_ReverbHI;
 static SND_AUX_CHORUS ClSound_Chorus;
 ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
-extern const unsigned int lbl_806D94F0, lbl_806D94F4;
-extern const float lbl_806D9524, lbl_806D9528, lbl_806D952C, lbl_806D9530, lbl_806D950C, lbl_806D9534;
 extern unsigned char ClSound_Initialized, g_soundGameVolume, g_soundAttractVolume, g_soundAttractMode;
 extern void *g_sndPoolData, *g_sndProjectData, *g_sndSampleDir;
 extern unsigned int g_aramBlockLengths[2];
@@ -1189,12 +1184,12 @@ static inline void LoadSoundFile(const char *strings, unsigned int offset, void 
 }
 static inline void PrepareEffects(SND_AUX_REVERBHI *reverb, SND_AUX_CHORUS *chorus) {
         reverb->tempDisableFX = 0;
-        reverb->time = lbl_806D9524;
-        reverb->preDelay = lbl_806D9528;
-        reverb->damping = lbl_806D952C;
-        reverb->coloration = lbl_806D9530;
-        reverb->crosstalk = lbl_806D950C;
-        reverb->mix = lbl_806D9534;
+        reverb->time = 5.0f;
+        reverb->preDelay = 0.1f;
+        reverb->damping = 0.6f;
+        reverb->coloration = 0.9f;
+        reverb->crosstalk = 0.0f;
+        reverb->mix = 0.5f;
         chorus->baseDelay = 15;
         chorus->variation = 0;
         chorus->period = 500;
@@ -1212,59 +1207,59 @@ static inline void ResetStreams(ClStreamSlot *streams) {
 void ClSound_InitSoundSystem(void) {
     const char *strings = (const char *)ClSound_rodata_80379100;
     void *samples;
-    unsigned int hooks[2];
     int i;
     unsigned int aramSize;
     if (!ClSound_Initialized) {
         DebugPrintf(strings + 0x3f64);
         ResetEvents(g_soundQueue);
         samples = 0;
-        hooks[0] = lbl_806D94F0;
-        hooks[1] = lbl_806D94F4;
-        aramSize = ARInit(g_aramBlockLengths, 2);
-        DebugPrintf(strings + 0x3f90, aramSize);
-        ARQInit();
-        AIInit(0);
-        sndSetHooks((SND_HOOKS *)hooks);
-        sndInit(64, 0, 64, 1, 0, 0xc00000);
-        LoadSoundFile(strings, 0x3fac, &g_sndPoolData);
-        if (!g_sndPoolData) goto fail;
-        LoadSoundFile(strings, 0x4044, &g_sndProjectData);
-        if (!g_sndProjectData) goto fail;
-        LoadSoundFile(strings, 0x4054, &g_sndSampleDir);
-        if (!g_sndSampleDir) goto fail;
-        LoadSoundFile(strings, 0x4064, &samples);
-        if (!samples) goto fail;
-        for (i = 0; i < 22; i++) {
-            int group = ((const int *)(strings + 0x3fc))[i];
-            if (group >= 0) sndPushGroup(g_sndProjectData, (unsigned short)group, samples, g_sndSampleDir, g_sndPoolData);
+        {
+            SND_HOOKS hooks = s_soundHooks;
+            aramSize = ARInit(g_aramBlockLengths, 2);
+            DebugPrintf(strings + 0x3f90, aramSize);
+            ARQInit();
+            AIInit(0);
+            sndSetHooks(&hooks);
+            sndInit(64, 0, 64, 1, 0, 0xc00000);
+            LoadSoundFile(strings, 0x3fac, &g_sndPoolData);
+            if (!g_sndPoolData) goto fail;
+            LoadSoundFile(strings, 0x4044, &g_sndProjectData);
+            if (!g_sndProjectData) goto fail;
+            LoadSoundFile(strings, 0x4054, &g_sndSampleDir);
+            if (!g_sndSampleDir) goto fail;
+            LoadSoundFile(strings, 0x4064, &samples);
+            if (!samples) goto fail;
+            for (i = 0; i < 22; i++) {
+                int group = ((const int *)(strings + 0x3fc))[i];
+                if (group >= 0) sndPushGroup(g_sndProjectData, (unsigned short)group, samples, g_sndSampleDir, g_sndPoolData);
+            }
+            OSFreeToHeap(__OSCurrHeap, samples);
+            PrepareEffects(&ClSound_ReverbHI, &ClSound_Chorus);
+            sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI, 255, 0, sndAuxCallbackChorus, &ClSound_Chorus, 255, 0);
+            sndVolume(127, 0, 255);
+            for (i = 0; i < 32; i++) {
+                g_soundVoices[i].id = -1;
+                g_soundVoices[i].group = 255;
+                g_soundVoices[i].category = 255;
+                g_soundVoices[i].flags = 0;
+            }
+            ResetStreams(ClSound_ActiveStreams);
+            ClStream_Init();
+            ClStream_SetGameVolume(g_soundGameVolume);
+            ClStream_SetAttractVolume(g_soundAttractVolume);
+            ClStream_SetAttractMode(g_soundAttractMode);
+            ClSound_Initialized = 1;
+            return;
+    fail:
+            if (g_sndPoolData) OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
+            if (g_sndProjectData) OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
+            if (g_sndSampleDir) OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
+            if (samples) OSFreeToHeap(__OSCurrHeap, samples);
+            g_sndPoolData = 0;
+            g_sndProjectData = 0;
+            g_sndSampleDir = 0;
+            ClSound_Initialized = 0;
         }
-        OSFreeToHeap(__OSCurrHeap, samples);
-        PrepareEffects(&ClSound_ReverbHI, &ClSound_Chorus);
-        sndSetAuxProcessingCallbacks(0, sndAuxCallbackReverbHI, &ClSound_ReverbHI, 255, 0, sndAuxCallbackChorus, &ClSound_Chorus, 255, 0);
-        sndVolume(127, 0, 255);
-        for (i = 0; i < 32; i++) {
-            g_soundVoices[i].id = -1;
-            g_soundVoices[i].group = 255;
-            g_soundVoices[i].category = 255;
-            g_soundVoices[i].flags = 0;
-        }
-        ResetStreams(ClSound_ActiveStreams);
-        ClStream_Init();
-        ClStream_SetGameVolume(g_soundGameVolume);
-        ClStream_SetAttractVolume(g_soundAttractVolume);
-        ClStream_SetAttractMode(g_soundAttractMode);
-        ClSound_Initialized = 1;
-        return;
-fail:
-        if (g_sndPoolData) OSFreeToHeap(__OSCurrHeap, g_sndPoolData);
-        if (g_sndProjectData) OSFreeToHeap(__OSCurrHeap, g_sndProjectData);
-        if (g_sndSampleDir) OSFreeToHeap(__OSCurrHeap, g_sndSampleDir);
-        if (samples) OSFreeToHeap(__OSCurrHeap, samples);
-        g_sndPoolData = 0;
-        g_sndProjectData = 0;
-        g_sndSampleDir = 0;
-        ClSound_Initialized = 0;
     }
 }
 

@@ -47,8 +47,26 @@ struct LObjDesc {
     void* next;
 };
 extern "C" {
-extern const char lbl_803114C0[]; /* "scene_data" */
-extern unsigned char g_sceneDefaultLightDesc[]; /* default LObj desc */
+}
+#include "game/types/hsd_desc.h"
+/* The lights a scene without its own gets: two infinite lights and the
+ * ambient light that heads the list. */
+float g_sceneKeyLightShininess = 16.0f;
+float g_sceneFillLightShininess = 16.0f;
+BuiltinWObjDesc g_sceneKeyLightPos = { 0, { -1.0f, 1.0f, -1.0f }, 0 };
+BuiltinLightDesc g_sceneKeyLightDesc = {
+    0, 0, 0x000D, 0, { 0x7F, 0x7F, 0x7F, 0x00 },
+    &g_sceneKeyLightPos, 0, &g_sceneKeyLightShininess
+};
+BuiltinWObjDesc g_sceneFillLightPos = { 0, { 1.0f, 1.0f, 1.0f }, 0 };
+BuiltinLightDesc g_sceneFillLightDesc = {
+    0, &g_sceneKeyLightDesc, 0x000D, 0, { 0x7F, 0x7F, 0x7F, 0x00 },
+    &g_sceneFillLightPos, 0, &g_sceneFillLightShininess
+};
+BuiltinLightDesc g_sceneDefaultLightDesc = {
+    0, &g_sceneFillLightDesc, 0x0004, 0, { 0xFF, 0xFF, 0xFF, 0xFF }, 0, 0, 0
+};
+extern "C" {
 void* FileLoader_Open(const char*);
 void* Archive_GetCurrent(void*);
 void* HSD_ArchiveGetPublicAddress(void*, const char*);
@@ -76,7 +94,7 @@ static inline void LoadSceneLights(LObjList* self, unsigned char chainLights) {
         } else {
             LoadSeparateLights(self);
         }
-        if (!g_sceneLights[0]) g_sceneLights[0] = HSD_LObjLoadDesc(g_sceneDefaultLightDesc);
+        if (!g_sceneLights[0]) g_sceneLights[0] = HSD_LObjLoadDesc(&g_sceneDefaultLightDesc);
     }
 }
 
@@ -86,7 +104,7 @@ LObjList* SceneModel_Init(LObjList* self, const char* path, unsigned char chainL
     for (i = 0; i < 8; ++i) self->lights[i] = 0;
     self->archive = FileLoader_Open(path);
     if (self->archive) {
-        self->scene = (LObjScene*)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(self->archive), lbl_803114C0);
+        self->scene = (LObjScene*)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(self->archive), "scene_data");
         LoadSceneLights(self, chainLights);
     }
     return self;

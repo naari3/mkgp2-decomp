@@ -5,8 +5,8 @@
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-extern float Jyugemu_Flag_Ctor_data_806CEFB8;
-extern float Jyugemu_Flag_Ctor_data_806CEFBC;
+float Jyugemu_Flag_Ctor_data_806CEFB8 = 1.0f;
+float Jyugemu_Flag_Ctor_data_806CEFBC = 120.0f;
 void __assert(const char *, int, const char *);
 HSD_JObj *Archive_GetRootJObj(void *);
 float (*KartDriver_GetKartRootMtx(void *))[4];

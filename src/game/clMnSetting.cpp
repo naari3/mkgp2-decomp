@@ -17,7 +17,7 @@ extern char *g_pInputState;
 }
 #include "game/types/clMnSetting.h"
 
-extern "C" clMnSetting *g_mnSetting;
+extern "C" { clMnSetting *g_mnSetting; }
 extern "C" int MenuInput_GetDir(void) {
     char *p;
     p = SINGLETON_INSTANCE(g_pInputState);

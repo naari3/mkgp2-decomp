@@ -122,16 +122,17 @@ extern void (*g_dvdLoadCallback)();
 
 extern BootState g_bootState;
 extern BackupData g_backupData;
-extern BootHooks g_frameHooks;
+BootHooks g_frameHooks = { 0, 0 };
 extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, g_serviceLatchAux96, g_serviceLatchAux97;
-extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, g_backupBufferCopyEnabled;
+extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay;
+unsigned char g_backupBufferCopyEnabled = 1;
 extern BootTimer *g_bootTimer;
 /* One frame, in seconds. */
 #define SAFE (1.0f / 60.0f)
 extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
-extern BootColor g_frameClearColor;
+BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
 extern void *g_cardTaskManager, *g_displayContext, *g_clGameInstance;
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;

@@ -34,7 +34,7 @@ void PreloadResource(int id);
 void TexMgr_Init(void *t);
 void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
 extern int g_cupId;
-extern unsigned int dtor_800869D0[];
+extern unsigned int TextManager_Dtor[];
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 void SoundMgr_Play(int id);
@@ -62,7 +62,7 @@ void SpritePairOwner_dtor(void *p, int flag);
 extern void HSD_StateInvalidate(int n);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void PreviewModel_RenderLayer(int i);
-extern void Draw2D_WTextF0Alpha(int layer, const unsigned short *s, float x, float y, ...);
+extern void Draw2D_WTextF0Alpha(int layer, float x, float y, float alpha, const unsigned short *s, ...);
 void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
@@ -83,8 +83,8 @@ int Item_GetDescriptorField0(int item, int a);
 int Item_GetDescriptorField8(int item);
 float *ItemClass_GetColor(int a);
 const char *Chara_GetName(int id, int lang);
-void Draw2D_TextF1RGBA(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
-void Draw2D_TextF1Alpha(void *obj, const char *s, float x, float y, float a, ...);
+void Draw2D_TextF1RGBA(void *obj, float x, float y, float r, float g, float b, float a, const char *s, ...);
+void Draw2D_TextF1Alpha(void *obj, float x, float y, float a, const char *s, ...);
 void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
 void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
@@ -92,8 +92,8 @@ extern unsigned int g_accoladeWinnerText[];
 int Item_GetDescriptorFieldC(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
-void Draw2D_TextF0RGBA(void *obj, const char *s, float x, float y, float r, float g, float b, float a, ...);
-void Draw2D_TextF0Alpha(void *obj, const char *s, float x, float y, float a, ...);
+void Draw2D_TextF0RGBA(void *obj, float x, float y, float r, float g, float b, float a, const char *s, ...);
+void Draw2D_TextF0Alpha(void *obj, float x, float y, float a, const char *s, ...);
 const char *Item_GetLocalizedVariantText(int item, int line);
 void Sprite_Destroy(void *p, int flag);
 extern void clRom_PurgeAll();
@@ -349,7 +349,7 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
 
 #define FK(x) (*(const float *)&(x))
 
-/* 0x230-byte text drawer (ctor TexMgr_Init, inline dtor dtor_800869D0). */
+/* 0x230-byte text drawer (ctor TexMgr_Init, inline dtor TextManager_Dtor). */
 #include "game/types/TextManager.h"
 
 #define CLCSPARTS_EXTERN_DTOR /* the base destructor stays out of line (clCSPartsPedal.cpp) */
@@ -862,15 +862,15 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idB, 0);
     Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetDescriptorField0(item, 0), 0);
     Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, 0x14E6, 0);
-    Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4D, -1), 228.0f, 316.0f, alpha);
+    Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetTextureByIdAndLang(0x4D, -1));
     if (col != 0) {
-        Draw2D_TextF0RGBA(0, Item_GetLocalizedName(item), 224.0f, 362.0f, col[0], col[1], col[2], col[3] * alpha);
+        Draw2D_TextF0RGBA(0, 224.0f, 362.0f, col[0], col[1], col[2], col[3] * alpha, Item_GetLocalizedName(item));
     } else {
-        Draw2D_TextF0Alpha(0, Item_GetLocalizedName(item), 224.0f, 362.0f, alpha);
+        Draw2D_TextF0Alpha(0, 224.0f, 362.0f, alpha, Item_GetLocalizedName(item));
     }
-    Draw2D_TextF0Alpha(0, Item_GetLocalizedVariantText(item, 0), 424.0f, 378.0f, alpha);
-    Draw2D_TextF0Alpha(0, Item_GetLocalizedVariantText(item, 1), 424.0f, 398.0f, alpha);
-    Draw2D_TextF0Alpha(0, Item_GetLocalizedVariantText(item, 2), 424.0f, 418.0f, alpha);
+    Draw2D_TextF0Alpha(0, 424.0f, 378.0f, alpha, Item_GetLocalizedVariantText(item, 0));
+    Draw2D_TextF0Alpha(0, 424.0f, 398.0f, alpha, Item_GetLocalizedVariantText(item, 1));
+    Draw2D_TextF0Alpha(0, 424.0f, 418.0f, alpha, Item_GetLocalizedVariantText(item, 2));
     if (self->itemTrio != 0) {
         self->itemTrio->SetColor(alpha);
         self->itemTrio->Apply();
@@ -899,9 +899,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetDescriptorField0(item, 0), 0);
     if (!isJapanese()) {
         if (col != 0) {
-            Draw2D_TextF1RGBA(0, Item_GetLocalizedName(item), 287.0f, 395.0f, col[0], col[1], col[2], col[3] * alpha);
+            Draw2D_TextF1RGBA(0, 287.0f, 395.0f, col[0], col[1], col[2], col[3] * alpha, Item_GetLocalizedName(item));
         } else {
-            Draw2D_TextF1Alpha(0, Item_GetLocalizedName(item), 287.0f, 395.0f, alpha);
+            Draw2D_TextF1Alpha(0, 287.0f, 395.0f, alpha, Item_GetLocalizedName(item));
         }
     } else {
         TexMgr_SetTexture(&tm, Item_GetLocalizedName(item));
@@ -938,7 +938,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         tm.color = __rlwimi(-0x100, (unsigned char)(int)(255.0f * alpha), 0, 24, 31);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {
-        Draw2D_TextF1Alpha(0, GetTextureByIdAndLang(0x4E, -1), 44.0f, 325.0f, alpha, Chara_GetName(slot->character, -1));
+        Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetTextureByIdAndLang(0x4E, -1), Chara_GetName(slot->character, -1));
     }
     self->itemFader->alpha = alpha;
 }
@@ -1249,10 +1249,10 @@ void clCSSceneAccolade::Draw()
                     SPR(0, i + 0x14DC, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y - 40.0f, 1.0f, 1.0f, self->portraitAlpha);
                 }
                 q = &sRankNamePos[kart][i];
-                Draw2D_WTextF0Alpha(0, slot->name, q->x, q->y, self->portraitAlpha);
+                Draw2D_WTextF0Alpha(0, q->x, q->y, self->portraitAlpha, slot->name);
             } else {
                 const RankVec2 *q = &sRankNameOnlyPos[kart][i];
-                Draw2D_WTextF0Alpha(0, slot->name, q->x, q->y, self->portraitAlpha);
+                Draw2D_WTextF0Alpha(0, q->x, q->y, self->portraitAlpha, slot->name);
             }
         }
     }

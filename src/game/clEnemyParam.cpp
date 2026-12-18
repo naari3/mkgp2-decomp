@@ -24,8 +24,9 @@ struct AISingleton {
     }
 };
 
-extern "C" AISingleton *g_enemyParam4Player;
-extern "C" clEnemyParam *g_clEnemyParam;
+extern "C" { clEnemyParam *g_clEnemyParam;
+AISingleton *g_enemyParam4Player;
+int g_tableVariant; }
 
 extern "C" {
 #include "game/types/GroupBonusRule.h"
@@ -255,7 +256,7 @@ typedef struct AILapRule {
 } AILapRule;
 #include "game/AI_CalcLapSpeedBonus_pool.h"
 extern int g_raceCounter;
-extern int g_roundIndex, g_tableVariant, g_cupId, g_gameMode, g_ccClass;
+extern int g_roundIndex, g_cupId, g_gameMode, g_ccClass;
 static inline unsigned char FindBonus(signed char cc, const AILapRule *table, signed char round,
                                      int kart, signed char laps, int difference, signed char rank, float *bonus) {
     int i = 0;

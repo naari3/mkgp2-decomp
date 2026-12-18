@@ -3,7 +3,7 @@
 namespace nsWakeup {
 struct clCardPrinterChecker : clInterface {
     CardStep step; int result; unsigned char selected, pad19[3]; int frames; float leftX,rightX,y; int choice; VHolder<PrintState> job; unsigned int started; int error;
-    clCardPrinterChecker() : step(lbl_803F1C68), result(0), selected(0), frames(0), leftX(0.0f), rightX(32.0f), y(32.0f), choice(-1), job(new PrintState) { leftX=176.0f; rightX=464.0f; y=224.0f; }
+    clCardPrinterChecker() : step(__ptmf_null), result(0), selected(0), frames(0), leftX(0.0f), rightX(32.0f), y(32.0f), choice(-1), job(new PrintState) { leftX=176.0f; rightX=464.0f; y=224.0f; }
     void DrawLeftChoice() {
         ResCtrl rc;
         rc.resId = 0x891 + (frames >> 4) % 5;

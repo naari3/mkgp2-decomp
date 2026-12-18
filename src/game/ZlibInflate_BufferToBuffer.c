@@ -66,3 +66,6 @@ void *ZlibInflate_BufferToBuffer(const unsigned char *src, void *dst, int srcLen
     }
     return dst;
 }
+
+unsigned char g_zlibOutBuf[0x6000];
+unsigned char g_zlibInBuf[0x6000];

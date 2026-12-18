@@ -8,7 +8,7 @@ C_REGION_BEGIN
 
 #include "game/types/ClRomEntry.h"
 
-extern ClRomEntry g_clRomTable[40];
+ClRomEntry g_clRomTable[40];
 
 extern int strcmp(const char *a, const char *b);
 extern void __dt__5clRomFv(void *rom, int flag);

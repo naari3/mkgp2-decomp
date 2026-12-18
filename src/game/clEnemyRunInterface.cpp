@@ -791,8 +791,7 @@ extern AIPairRecord g_aiPairRecords[8];
 extern const float lbl_806DA4E0,lbl_806DA4E8,lbl_806DA4EC,lbl_806DA4F0;
 extern const float lbl_806DA4E4;
 extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;
-extern float g_enemyAvoidAngle,g_enemyAvoidSteer,g_enemyAvoidAngleHi,g_enemyAvoidAngleLo;
-extern signed char g_enemyAvoidAngleHiInit,g_enemyAvoidAngleLoInit;
+extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
 PathEntry *PathManager_GetEntrySubStruct(void *, int);
 void *PathFollower_GetCursor(void *);
 int Waypoint_FindNearest(void *, int, float,float,float,float);
@@ -859,10 +858,10 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
     float gain = (distanceRange - (candidate.distance - minDistance)) / distanceRange;
     gain += 0.02f;
     float amount = g_enemyAvoidSteer * gain;
-    if(!g_enemyAvoidAngleHiInit) { g_enemyAvoidAngleHi=0.7f*g_enemyAvoidAngle; g_enemyAvoidAngleHiInit=1; }
-    if(!g_enemyAvoidAngleLoInit) { g_enemyAvoidAngleLo=-g_enemyAvoidAngleHi; g_enemyAvoidAngleLoInit=1; }
-    if(candidate.angle>g_enemyAvoidAngleHi) return -amount;
-    if(g_enemyAvoidAngleLo>candidate.angle) return amount;
+    static float angleHi = 0.7f*g_enemyAvoidAngle;
+    static float angleLo = -angleHi;
+    if(candidate.angle>angleHi) return -amount;
+    if(angleLo>candidate.angle) return amount;
     void *path=PathFollower_GetCursor(self->follower);
     /* fakematch: the ray origin is materialized after the path lookup.
      * natural: pass &candidate.position to both raycasts. */

@@ -14,17 +14,6 @@
 
 #include "game/types/Sprite.h"
 
-/* One round tile: its animation state (RoundTiles_SetState), which tile art
- * it shows (0 cleared, 1 next to play, 2 locked), the step and frame of the
- * current animation, and its sprite. */
-struct RoundSlot {
-    int state;
-    int variant;
-    int step;
-    int frame;
-    Sprite *spr;
-};
-
 struct SprFlag {
     Sprite *spr;
     unsigned char visible;
@@ -33,41 +22,7 @@ struct SprFlag {
     inline SprFlag();
 };
 
-#include "game/types/clFlowProcess.h"
-
-struct clFlowRound : clFlowProcess {
-    int round;
-    int unlocked;
-    char padC[0x1C - 0xC];
-    int phase;           /* 0x1C */
-    unsigned char nextPhase; /* 0x20: advance the phase next frame */
-    int phaseTimer;      /* 0x24: frames in this phase */
-    Sprite *spr28;
-    RoundSlot slots[4];
-    int nextScene;
-    int titleState;
-    int titleIndex;
-    Sprite *title;          /* the round title (s_roundTitle) */
-    unsigned char timerOn;
-    float timeLeft;
-    ResCtrl cupPanel;       /* cup picture, by how far the cup is cleared */
-    Sprite *sprEC;
-    Sprite *sprF0;
-    ResCtrl modePanel;      /* mode 1 only (0x15F4); 0x1ECD (nothing) otherwise */
-    unsigned char mode;
-    float cupBannerAlpha;
-    float courseAlpha;
-    float mirrorLabelAlpha;
-    Sprite *arrowLeft;
-    Sprite *arrowRight;
-    unsigned char showArrowLeft;
-    unsigned char showArrowRight;
-    SprFlag *modeFlag;      /* mode 1 only */
-    clFlowRound();
-    virtual ~clFlowRound();
-    virtual int Update();
-    virtual void Draw();
-};
+#include "game/types/clFlowRound.h"
 
 
 void *operator new(size_t size);
@@ -86,7 +41,7 @@ void SetupBgSprites(int);
 void SpriteSystem_EnsureInit(void);
 void Sprite_SetAnimParam(void *spr, int a, int b);
 void SpriteAnim_Preload(void *spr);
-void FlowCaption_Decide(int);
+void FlowCaption_Decide(short);
 void FlowCaption_Open(int, int, int);
 int RoundTiles_SetState(clFlowRound *self, int i, int flag);
 extern int g_ccClass;

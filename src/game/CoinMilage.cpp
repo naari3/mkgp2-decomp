@@ -168,17 +168,17 @@ static const CoinTimeTable kTimesRev = {{
 extern "C" {
 
 extern int g_extraCoinsToAdd;
-extern int g_coinMilageBeforeRace;
+int g_coinMilestoneRewardPos;
+int g_earnedCoins;
+int baseCoins;
+int g_coinMilageBeforeRace;
 extern int extraBattleBonus;
 extern int battleBonus;
 extern int positionBonus;
 extern int winBonus;
-extern int baseCoins;
-extern int g_earnedCoins;
 extern int g_characterId;
 
 extern int g_coinMilestoneRewards[57];
-extern int g_coinMilestoneRewardPos;
 
 int GetCoinMilage(void *playerData);
 void CardReward_PickForCategory(int character);
@@ -321,13 +321,10 @@ extern const int g_coinTicketAnimIds[10];
 
 extern PlayerData g_playerData;
 extern int g_extraCoinsToAdd;
-extern int g_coinMilageBeforeRace;
 extern int extraBattleBonus;
 extern int battleBonus;
 extern int positionBonus;
 extern int winBonus;
-extern int baseCoins;
-extern int g_earnedCoins;
 extern int g_ccClass;
 extern int g_gameMode;
 extern int g_cupId;
@@ -622,5 +619,6 @@ CoinMilestone g_coinMilestones[93] = {
     CoinMilestone(3670, 1, 55),
     CoinMilestone(4000, 2, 0),
 };
+int g_coinMilestoneRewards[57];
 
 } /* extern "C" */

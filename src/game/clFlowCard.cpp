@@ -41,12 +41,7 @@ typedef std::unique_ptr<Sprite> OwnedSprite;
 
 #include "game/types/TextManager.h"
 
-template <class T> struct Own {
-    T *p;
-    Own(T *q) throw() : p(q) {}
-    ~Own() throw();
-    T *operator->() const throw() { return p; }
-};
+#include "game/types/clFlowCard.h"
 
 template <class T> Own<T>::~Own() throw() { delete p; }
 
@@ -1072,23 +1067,6 @@ class clFlowCCInterface;
 struct SpritePairOwner;
 #include "game/types/clFlowCardCheck.h"
 
-struct clFlowCard : clFlowProcess {
-    int next;
-    Own<SpritePair> sprites;
-    CardRead *read;
-    CoinWait *coin;
-    NameEntry *name;
-    clFlowCardCheck *print;
-    int state;
-    CardBuy *buy;
-    CardEntry *entry;
-    unsigned char newCard;
-    unsigned char readOk;
-    clFlowCard();
-    ~clFlowCard();
-    virtual int Update();
-    virtual void Draw();
-};
 
 static inline int IsAsciiKeyboard() {
     return isJapanese() == 0 ? 1 : 0;

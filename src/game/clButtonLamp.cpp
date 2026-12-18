@@ -65,7 +65,7 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
 
 
 
-extern "C" clButtonLamp *g_pcbLink;
+extern "C" { clButtonLamp *g_pcbLink; }
 
 /* The destructor (expanded here): lamps off, then the "_dt" message. */
 static inline void DeletePcbLink(void *p) {

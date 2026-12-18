@@ -1566,7 +1566,7 @@ About 4 hours, most of it on the merge.
   words; in C++ the copy goes through float registers. A cast to a struct
   of three ints gives the C copy back.
 - The weak inline dtors of `AIFramePosition` and `AISystemBox` are renamed
-  to the globals they duplicate (`dtor_80036E40`, `dtor_801EC388`) and mwld
+  to the globals they duplicate (`Vec3c_Dtor`, `dtor_801EC388`) and mwld
   drops them. Their extab entries remain in the object, so
   `tools/reorder_extab.py` now accepts a name once per entry (the n-th
   mention takes the n-th entry); the declaration lists `dtor_801EC388`
@@ -2986,6 +2986,11 @@ and `GXChannel_Init`. The `__FILE__` string of PushChannelColors' assert
 says the file is `extlib.cpp`, so the seven units became
 `src/game/extlib.cpp` (GC/1.3.2, `-Cpp_exceptions on -RTTI on -rostr`).
 
+- 2026-12-18: the table, record, name and weak destructor are a unit of
+  their own in front of extlib.cpp, `src/game/texconfig.cpp`
+  (0x8007D0D4..0x8007D11C), together with the two constants extlib.cpp and
+  texPalette.cpp read from memory; extlib.cpp starts at 0x8007D11C. The
+  reasons are in that file's header and in docs/thread_tips.md.
 - Nothing in the target uses the class there, so the table comes from an
   **assumed dead-stripped user** (`SceneInterfaceUser`, calls the dtor
   through the weak declaration `CLSCENEINTERFACE_WEAK_TABLE`), per the

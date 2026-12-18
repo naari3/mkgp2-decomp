@@ -31,12 +31,9 @@ struct ProjParams {
 
 #include "game/types/clNormal3D.h"
 
-
 #include "game/types/clLensFlare.h"
 
 extern "C" {
-extern char lbl_806D8D80[7];
-extern char lbl_806D8D88[5];
 extern GXRenderModeObj HSD_VIData;
 void __assert(char *, int, char *);
 void DebugPrintf(const char *, ...);
@@ -66,10 +63,10 @@ double atan2(double, double);
 
 static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3f *translate) {
     if (jobj == 0) {
-        __assert(lbl_806D8D80, 0x3E4, lbl_806D8D88);
+        __assert("jobj.h", 0x3E4, "jobj");
     }
     if (translate == 0) {
-        __assert(lbl_806D8D80, 0x3E5, "translate");
+        __assert("jobj.h", 0x3E5, "translate");
     }
     *translate = jobj->translate;
 }
@@ -84,6 +81,8 @@ static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     }
     return 0;
 }
+
+static void SetScreenSize(clLensFlare *self);
 
 clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale, float spread) {
     HSD_DObj *dobj;
@@ -117,8 +116,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     pos.z = z;
     this->scale = scale;
     this->spread = spread;
-    screenW = HSD_VIData.fbWidth;
-    screenH = HSD_VIData.xfbHeight;
+    SetScreenSize(this);
     MObjDefaultClass_Override();
     model = new clNormal3D(res, 0);
     MObjDefaultClass_Restore();
@@ -135,7 +133,6 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
         }
     }
 }
-
 
 clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float spread) {
     HSD_DObj *dobj;
@@ -168,8 +165,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
     this->spread = spread;
     if (at) {
         HSD_JObjGetTranslation(at, &pos);
-        screenW = HSD_VIData.fbWidth;
-        screenH = HSD_VIData.xfbHeight;
+        SetScreenSize(this);
         MObjDefaultClass_Override();
         model = new clNormal3D(res, 0);
         MObjDefaultClass_Restore();
@@ -186,6 +182,16 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
             }
         }
     }
+}
+
+/* ASSUMED: both constructors copy the frame buffer size through this
+ * static function. They expand it, but under -inline deferred its
+ * stand-alone copy is generated between the destructor and the second
+ * constructor (and dropped by the linker): that pools the unsigned
+ * int-to-float double ahead of the "jobj.h" assertion strings. */
+static void SetScreenSize(clLensFlare *self) {
+    self->screenW = HSD_VIData.fbWidth;
+    self->screenH = HSD_VIData.xfbHeight;
 }
 
 clLensFlare::~clLensFlare() {

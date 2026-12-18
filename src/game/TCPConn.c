@@ -12,7 +12,7 @@ const char *g_pcbConnStateNames[12] = {
 extern int g_channelAddrRanges[4][2]; /* start, end */
 extern MediaBuffer g_mediaBuffers[6];
 extern BackupData g_backupData;
-extern int g_globalTimer;
+int g_globalTimer;
 
 extern int acGetLastError(unsigned int socket);
 extern void *memset(void *dst, int c, unsigned int n);
@@ -131,3 +131,8 @@ void InitGlobalTimer(void) {
     }
     g_globalTimer = 1200;
 }
+
+/* Defined behind their users: a C unit emits such data last and in reverse,
+ * which is the order of .bss (the buffers at 0x805AC290, then the ranges). */
+int g_channelAddrRanges[4][2];
+MediaBuffer g_mediaBuffers[6];

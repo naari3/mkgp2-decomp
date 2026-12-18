@@ -22,13 +22,13 @@
  * 0x25D) matches the already-matched src/game/Object_SetJObjRotation.c.
  */
 
+#include "game/speed_curves.h"
 #include "game/types/HSD_JObj.h"
 
 typedef FinalLapBanner LapBannerScene;
 
 #include "game/types/Vec3.h"
 
-extern char LapBannerScene_UpdateAndDriveAnim_rodata_803127B8[0x58]; /* quaternion assert message */
 
 extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
@@ -48,6 +48,11 @@ extern void Object_DriveAnimMatrix(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 
+/* The functions stand in reverse address order: the file is built with
+ * -inline deferred, which emits them last to first (target: TriggerBannerAnim,
+ * RenderIfActive, UpdateAndDriveAnim, destructor, constructor). The
+ * constructor's scale template is made when it is read, so it stands in
+ * front of every string of the file. */
 static inline void update_matrix(HSD_JObj *jobj) {
     unsigned int flags;
     unsigned char skip;
@@ -116,34 +121,80 @@ static inline void set_rotation_y(void *obj, float v) {
         __assert("jobj.h", 0x2B8, "jobj");
     }
     if (jobj->flags & 0x00020000) {
-        __assert("jobj.h", 0x2B9, LapBannerScene_UpdateAndDriveAnim_rodata_803127B8);
+        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = v;
     set_mtx_dirty(jobj);
 }
 
-void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
-    float zero = 0.0f;
-    float step = 1.0f;
-    float limit = 150.0f;
+#pragma cplusplus on
+/* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
+ * model (Japanese or overseas variant) used by LapBannerScene.c and places
+ * its root JObj. */
+#include "game/types/size_t.h"
+void *operator new(size_t size);
+void operator delete(void *ptr);
 
-    self->active = 1;
-    self->timer = zero;
-    clNormal3D_SetScale(self->obj, zero, 0, step, zero, limit);
-    Jyugemu_ReverseFlag_SetEnable(0);
+
+extern "C" {
+int isJapanese(void);
 }
 
-int LapBannerScene_RenderIfActive(LapBannerScene *self) {
-    void *obj = self->obj;
+static inline unsigned char matrix_is_clean(HSD_JObj *jobj)
+{
+    unsigned int flags;
+    unsigned char clean;
+    if (jobj == 0) __assert("jobj.h", 0x25D, "jobj");
+    flags = jobj->flags;
+    clean = 0;
+    if (!(flags & 0x00800000) && (flags & 0x40)) clean = 1;
+    return clean;
+}
 
+static inline void dirty_matrix(HSD_JObj *jobj)
+{
+    if (jobj != 0) {
+        if (!matrix_is_clean(jobj)) HSD_JObjSetMtxDirtySub(jobj);
+    }
+}
+
+static inline void set_scale(HSD_JObj *jobj, Vec3 *v)
+{
+    if (jobj == 0) __assert("jobj.h", 0x316, "jobj");
+    jobj->scale.x = v->x;
+    jobj->scale.y = v->y;
+    jobj->scale.z = v->z;
+    if (!(jobj->flags & 0x02000000)) dirty_matrix(jobj);
+}
+
+FinalLapBanner::FinalLapBanner(void *drv)
+{
+    obj = 0;
+    active = 0;
+    if (isJapanese() == 0) {
+        obj = new clNormal3D("jugem_finalrap.dat", 0);
+    } else {
+        obj = new clNormal3D("jugem_finalrap_usa.dat", 0);
+    }
     if (obj == 0) {
-        return 0;
+        return;
     }
-    if (self->active == 0) {
-        return 0;
+    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
+    Vec3 pos = { 0.8f, 0.8f, 0.8f };
+    set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
+    driver = drv;
+}
+#pragma cplusplus reset
+
+void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
+    if (self != 0) {
+        Object_DtorWithGXSync(self->obj, 1);
+        self->obj = 0;
+        if (flag > 0) {
+            MemoryManager_TimedFree(self);
+        }
     }
-    Object_RenderJObjTree(obj, 7);
-    return 1;
+    return self;
 }
 
 int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
@@ -186,82 +237,26 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
     return 1;
 }
 
-void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
-    if (self != 0) {
-        Object_DtorWithGXSync(self->obj, 1);
-        self->obj = 0;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
+int LapBannerScene_RenderIfActive(LapBannerScene *self) {
+    void *obj = self->obj;
 
-#pragma cplusplus on
-/* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
- * model (Japanese or overseas variant) used by LapBannerScene.c and places
- * its root JObj. */
-#include "game/types/size_t.h"
-void *operator new(size_t size);
-void operator delete(void *ptr);
-
-/* The word overlay keeps the copy in integer registers. */
-union Vec3Words {
-    struct { float x, y, z; } f;
-    unsigned int words[3];
-};
-
-extern "C" {
-extern unsigned char FinalLapBanner_Init_rodata_803123B0[];
-int isJapanese(void);
-}
-
-static inline unsigned char matrix_is_clean(HSD_JObj *jobj)
-{
-    unsigned int flags;
-    unsigned char clean;
-    if (jobj == 0) __assert("jobj.h", 0x25D, "jobj");
-    flags = jobj->flags;
-    clean = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) clean = 1;
-    return clean;
-}
-
-static inline void dirty_matrix(HSD_JObj *jobj)
-{
-    if (jobj != 0) {
-        if (!matrix_is_clean(jobj)) HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
-
-static inline void set_scale(HSD_JObj *jobj, Vec3Words *v)
-{
-    if (jobj == 0) __assert("jobj.h", 0x316, "jobj");
-    jobj->scale.x = v->f.x;
-    jobj->scale.y = v->f.y;
-    jobj->scale.z = v->f.z;
-    if (!(jobj->flags & 0x02000000)) dirty_matrix(jobj);
-}
-
-FinalLapBanner::FinalLapBanner(void *drv)
-{
-    unsigned char *data;
-    Vec3Words pos;
-
-    obj = 0;
-    data = FinalLapBanner_Init_rodata_803123B0;
-    active = 0;
-    if (isJapanese() == 0) {
-        obj = new clNormal3D((const char *)(data + 0x430), 0);
-    } else {
-        obj = new clNormal3D((const char *)(data + 0x444), 0);
-    }
     if (obj == 0) {
-        return;
+        return 0;
     }
-    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
-    pos = *(Vec3Words *)(data + 0x3FC);
-    set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
-    driver = drv;
+    if (self->active == 0) {
+        return 0;
+    }
+    Object_RenderJObjTree(obj, 7);
+    return 1;
 }
 
+void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
+    float zero = 0.0f;
+    float step = 1.0f;
+    float limit = 150.0f;
+
+    self->active = 1;
+    self->timer = zero;
+    clNormal3D_SetScale(self->obj, zero, 0, step, zero, limit);
+    Jyugemu_ReverseFlag_SetEnable(0);
+}

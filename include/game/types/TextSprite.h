@@ -3,7 +3,7 @@
 
 /* A TextManager (types/TextManager.h) under its own name, as the scenes that
  * own one as a member see it: the separate name keeps the weak constructor
- * and destructor (TexMgr_Init, dtor_800869D0) where the original has them. */
+ * and destructor (TexMgr_Init, TextManager_Dtor) where the original has them. */
 struct TextManager;
 
 struct TextSprite {

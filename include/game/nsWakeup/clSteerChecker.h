@@ -28,7 +28,7 @@ extern "C" void CardTaskWelcome_DrawStatus(WelcomeObject *) {
 namespace nsWakeup {
 struct clSteerChecker : clInterface {
     CardStep step; int result, counter;
-    clSteerChecker() : step(lbl_803F1C68), result(0) {}
+    clSteerChecker() : step(__ptmf_null), result(0) {}
     int StepStatus() {
         WelcomeObject *self=this;
         switch (int status = StrPcb_TimerTick(StrPcb_GetInstance())) {

@@ -1000,14 +1000,7 @@ extern const char lbl_8031DC4C[];
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_courseVariantIdx;
-extern const float lbl_806D4790;
-extern const float lbl_806D4794;
 
-extern char lbl_806D3600[];
-extern char lbl_806D3608[];
-extern char lbl_806D3610[];
-extern char lbl_806D3618[];
-extern char lbl_806D3620[];
 extern void *Block2[];
 extern void *mario_handle_dat[];
 extern void *luigi_handle_dat[];
@@ -4132,8 +4125,8 @@ void *g_courseCoinTables[8][2][2][2] = {
     g_dnStadiumLongCoins, g_dnStadiumLongCoinsClass2, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoinsClass2,
 };
 void *g_debugCupLabels[17] = {
-    lbl_806D3600, (void *)lbl_8031BE30, (void *)lbl_8031BE3C, (void *)lbl_8031BE48,
-    lbl_806D3608, (void *)lbl_8031BE54, lbl_806D3610, lbl_806D3618,
+    "TEST", (void *)lbl_8031BE30, (void *)lbl_8031BE3C, (void *)lbl_8031BE48,
+    "PC land", (void *)lbl_8031BE54, "RB road", "YI land",
     (void *)lbl_8031BE60, (void *)lbl_8031BE6C, (void *)lbl_8031BE84, (void *)lbl_8031BE98,
     (void *)lbl_8031BEAC, (void *)lbl_8031BEC0, (void *)lbl_8031BED4, (void *)lbl_8031BEE8,
     (void *)lbl_8031BEFC,
@@ -4300,8 +4293,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames },
             { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 },
             {
-                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, 0, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { lbl_806D3620, lbl_806D3620, lbl_806D3620, lbl_806D3620 } },
-                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, 0, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { lbl_806D3620, lbl_806D3620, lbl_806D3620, lbl_806D3620 } },
+                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, 0, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, 0, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -4310,8 +4303,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames },
             { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 },
             {
-                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, (void *)lbl_8031CE70, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { lbl_806D3620, lbl_806D3620, lbl_806D3620, lbl_806D3620 } },
-                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, (void *)lbl_8031CE8C, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { lbl_806D3620, lbl_806D3620, lbl_806D3620, lbl_806D3620 } },
+                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, (void *)lbl_8031CE70, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, (void *)lbl_8031CE8C, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -4765,6 +4758,49 @@ C_REGION_END
 #pragma cplusplus on
 extern "C" {
 RaceKartSlot g_raceKartSlots[8];
+/* The unit's small zero data, 0x806D1258..0x806D12E8, in address order; the
+ * rest of the game reads most of it. The singleton pointer and the last
+ * three follow the class below. */
+unsigned char g_courseRanksInitialized; /* 806D1258 */
+unsigned char g_displayContextBanksInit; /* 806D1259 */
+int g_characterId; /* 806D125C */
+unsigned char g_raceStarted; /* 806D1260 */
+unsigned char g_roundItemChoices[3]; /* 806D1264 */
+int g_longRoundFlag; /* 806D1268 */
+int g_courseVariantIdx; /* 806D126C */
+int g_reverseRoundFlag; /* 806D1270 */
+void *g_courseScene3D; /* 806D1274 */
+void *g_playerCarObj; /* 806D1278 */
+int g_timerModeEnabled; /* 806D127C */
+void *g_raceResultLatest; /* 806D1280 */
+int g_countdownPhase; /* 806D1284 */
+unsigned char g_lakituStartAnimDone; /* 806D1288 */
+unsigned char g_raceEnded; /* 806D1289 */
+void *g_raceCamera; /* 806D128C */
+unsigned char g_autoAccelerate; /* 806D1290 */
+int g_gameMode; /* 806D1294 */
+int g_roundIndex; /* 806D1298 */
+int g_battleLoadDone; /* 806D129C: 1 once the battle scene is loaded; sent to the other cabinets */
+unsigned char PCBComm_BuildBroadcastSlot_bss_806D12A0; /* 806D12A0 */
+int g_localPcbRole; /* 806D12A4 */
+float PCBComm_BuildBroadcastSlot_bss_806D12A8; /* 806D12A8 */
+unsigned char g_isCommHost; /* 806D12AC */
+unsigned char g_cardUse; /* 806D12AD */
+unsigned char lbl_806D12AE; /* 806D12AE */
+unsigned char g_cardHasUra; /* 806D12AF */
+unsigned char g_playConfirmed; /* 806D12B0 */
+void *g_playerRenderObj; /* 806D12B4 */
+int g_raceFrameCounterLo2digits; /* 806D12B8 */
+int lbl_806D12BC; /* 806D12BC */
+int g_raceCounter; /* 806D12C0 */
+unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
+signed char g_isPcbHost; /* 806D12C5 */
+int g_humanPlayerCount; /* 806D12C8 */
+int g_ccClass; /* 806D12CC */
+int g_consecutiveWinsTier; /* 806D12D0 */
+unsigned char g_finalLapCoinJumpEnabled; /* 806D12D4 */
+unsigned char g_nonFirstFinishFlag; /* 806D12D5 */
+int g_rankSlotCount; /* 806D12D8 */
 }
 /* The 128 race context slots are one global object with a constructor and a
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
@@ -4777,7 +4813,7 @@ struct RaceContextArray {
 extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
-volatile LatestResult g_latestRaceResult;
+LatestResult g_latestRaceResult;
 unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
 #include "game/types/PlayerData.h"
 PlayerData g_playerData;
@@ -4798,7 +4834,7 @@ public:
     clGame();
     virtual ~clGame();
 };
-static inline void SetDefaultCourseParameters(void);
+static inline void SetDefaultCourseParams(void);
 C_REGION_BEGIN
 /* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
@@ -4809,6 +4845,13 @@ C_REGION_END
  * compiler alone would put it after the constructor); see
  * docs/notes/rtti_classes.md (clGame). */
 template <> teSingleton<clGame>::~teSingleton() {}
+template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC */
+extern "C" {
+unsigned char g_lakituDropStarted; /* 806D12E0 */
+unsigned char g_attractKind13Seen; /* 806D12E1 */
+unsigned char g_gameOverReturned; /* 806D12E2 */
+unsigned char g_allCupsComplete[3]; /* 806D12E4 */
+}
 
 extern "C" clGame *RaceContext_EnsureSingleton(void)
 {
@@ -4846,8 +4889,8 @@ extern BackupData g_backupData;
 }
 
 
-/* fakematch (permuter): retain the slot and rank temporaries when the default
- * course reset is inlined. natural: call the course reset with cup 1. */
+/* fakematch (pragma): the inlined default reset needs its local `longRound`
+ * kept as a variable; see SetDefaultCourseParams. */
 #pragma opt_dead_assignments off
 #define RACE_SLOTS ((RaceKartSlot *)g_raceKartSlots)
 clGame::clGame() {
@@ -4864,7 +4907,7 @@ clGame::clGame() {
     }
 
     g_timerModeEnabled = 1;
-    SetDefaultCourseParameters();
+    SetDefaultCourseParams();
 
     g_ccClass = 0;
     slot = 0;
@@ -4975,8 +5018,6 @@ void ProcessSystemTick(void) {
  * then applies the default course (SetDefaultCourseParameters), which on the
  * first call also resets the ranking table. */
 
-extern const float lbl_806D4790; /* 0.0 */
-extern const float lbl_806D4798; /* 1000.0 */
 
 extern unsigned char g_cardUse;
 extern unsigned char lbl_806D12AE;
@@ -4985,8 +5026,8 @@ extern unsigned char g_playConfirmed;
 extern int g_raceCounter;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
-extern volatile unsigned char g_courseRanksInitialized;
-extern void *volatile g_raceResultLatest;
+extern unsigned char g_courseRanksInitialized;
+extern void *g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
@@ -5028,14 +5069,14 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 }
 
 #pragma push
-/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
- * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
+/* fakematch (pragma): the inlined default reset needs its local `longRound`
+ * kept as a variable; see SetDefaultCourseParams. */
 #pragma opt_dead_assignments off
 void RaceFlow_ResetState_FullColdInit(void)
 {
     memset(&g_playerData, 0, 0x1DC);
     PlayerData_Reset(&g_playerData, 1);
-    ResetCourseRanks(g_rankSlots, lbl_806D4790, 1);
+    ResetCourseRanks(g_rankSlots, 0.0f, 1);
     TaPassword_Clear();
 
     g_cardUse = 0;
@@ -5049,7 +5090,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_localPcbRole = 0;
     g_consecutiveWinsTier = 0;
     g_playConfirmed = 0;
-    SetDefaultCourseParameters();
+    SetDefaultCourseParams();
 
     g_ccClass = 0;
     g_nonFirstFinishFlag = 0;
@@ -5058,7 +5099,6 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_allCupsComplete[1] = 0;
     g_allCupsComplete[2] = 0;
 }
-
 #pragma pop
 
 
@@ -5105,16 +5145,82 @@ C_REGION_END
 
 extern "C" {
 
-extern const float lbl_806D4798;
-
-#pragma push
-/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
- * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
-#pragma opt_dead_assignments off
-/* fakematch (permuter): share the loop index with the following lap reset.
- * natural: reset the eight kart slots with a local index. */
-static inline void ResetCourseKarts(int cup, int longRound, int variant, int reverse, int &i)
+/* SetCourseParams and the default reset below are two copies of one
+ * routine in the image; they differ in how the compiler numbered their
+ * locals, which the declaration order here reproduces. */
+static inline void SetDefaultCourseParams(void)
 {
+    int i;
+
+    g_cupId = 1;
+    g_longRoundFlag = 0;
+    g_courseVariantIdx = 0;
+    g_reverseRoundFlag = 0;
+    for (i = 0; i < 8; ++i) {
+        g_raceKartSlots[i].driverId = -1;
+        g_raceKartSlots[i].charId = -1;
+        g_raceKartSlots[i].field8 = 1;
+        g_raceKartSlots[i].items[0] = 0x24;
+        g_raceKartSlots[i].items[1] = 0x25;
+        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].kartVariant = 0;
+#ifdef __MWERKS__
+        g_raceSlotCounters[i] = 0;
+#else
+        {
+            /* Only four counters exist: this eight-word clear runs on into
+             * the first four words of the rank table that follows them. */
+            unsigned char *counter = i < 4
+                ? (unsigned char *)g_raceSlotCounters + 4 * i
+                : (unsigned char *)g_rankSlots + 4 * (i - 4);
+            for (int byte = 0; byte < 4; ++byte) {
+                counter[byte] = 0;
+            }
+        }
+#endif
+    }
+    if (g_cupId >= 0 && g_longRoundFlag >= 0) {
+        g_raceStarted = 0;
+    }
+    SetCourseParams_data_806CF10C = 0;
+    if (!g_courseRanksInitialized) {
+        RankEntry *p = g_raceResultRankEntries[0];
+        RankSlot *rank = g_rankSlots;
+        int longRound;
+
+        for (i = 0; i < 5; ++i, ++p) {
+            p->a = 0;
+            p->b = 0;
+            p->score = 0.0f;
+            p->time = 1000.0f;
+        }
+        longRound = 1;
+        for (i = 0; i < 5; ++i, ++p) {
+            p->a = 0;
+            p->b = longRound;
+            p->score = 0.0f;
+            p->time = 1000.0f;
+        }
+        g_latestRaceResult.entry.a = 0;
+        g_latestRaceResult.entry.b = 0;
+        g_latestRaceResult.entry.score = 0.0f;
+        g_latestRaceResult.entry.time = 1000.0f;
+        g_raceResultLatest = (void *)4;
+        g_courseRanksInitialized = 1;
+        ResetCourseRanks(rank, 0.0f, 1);
+    }
+}
+
+int SetCourseParams(int cup, int longRound, int variant, int reverse)
+{
+    int i;
+
+    if (cup < 0 || cup >= 17) {
+        return 0;
+    }
+    if (longRound < 0 || longRound >= 2) {
+        return 0;
+    }
     g_cupId = cup;
     g_longRoundFlag = longRound;
     g_courseVariantIdx = variant;
@@ -5130,1120 +5236,64 @@ static inline void ResetCourseKarts(int cup, int longRound, int variant, int rev
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
 #else
-        /* This eight-word clear crosses from the four counters into the
-         * first four words of the adjacent rank table in the game image. */
-        unsigned char *counter = i < 4
-            ? (unsigned char *)g_raceSlotCounters + 4 * i
-            : (unsigned char *)g_rankSlots + 4 * (i - 4);
-        for (int byte = 0; byte < 4; ++byte) {
-            counter[byte] = 0;
+        {
+            /* Only four counters exist: this eight-word clear runs on into
+             * the first four words of the rank table that follows them. */
+            unsigned char *counter = i < 4
+                ? (unsigned char *)g_raceSlotCounters + 4 * i
+                : (unsigned char *)g_rankSlots + 4 * (i - 4);
+            for (int byte = 0; byte < 4; ++byte) {
+                counter[byte] = 0;
+            }
         }
 #endif
     }
     if (g_cupId >= 0 && g_longRoundFlag >= 0) {
         g_raceStarted = 0;
     }
-}
-
-int SetCourseParams(int cup, int longRound, int variant, int reverse)
-{
-    int i;
-
-    if (cup < 0 || cup >= 17) {
-        return 0;
-    }
-    if (longRound < 0 || longRound >= 2) {
-        return 0;
-    }
-    ResetCourseKarts(cup, longRound, variant, reverse, i);
     SetCourseParams_data_806CF10C = 0;
     if (!g_courseRanksInitialized) {
         RankSlot *rank = g_rankSlots;
-        volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
-        float limit, zero;
-        int enabled = 1;
+        RankEntry *p = g_raceResultRankEntries[0];
 
-        lap[0].a = 0;
-        zero = *(volatile const float *)&lbl_806D4790;
-        lap[0].b = 0;
-        limit = *(volatile const float *)&lbl_806D4798;
-        lap[0].score = zero;
-        lap[0].time = limit;
-        for (i = 1; i < 5; ++i) {
-            lap[i].a = 0;
-            lap[i].b = 0;
-            lap[i].score = zero;
-            lap[i].time = limit;
+        for (i = 0; i < 5; ++i, ++p) {
+            p->a = 0;
+            p->b = 0;
+            p->score = 0.0f;
+            p->time = 1000.0f;
         }
-        for (i = 5; i < 10; i++) {
-            lap[i].a = 0;
-            lap[i].b = enabled;
-            lap[i].score = zero;
-            lap[i].time = limit;
+        for (i = 1; i <= 5; ++i, ++p) {
+            p->a = 0;
+            p->b = 1;
+            p->score = 0.0f;
+            p->time = 1000.0f;
         }
         g_latestRaceResult.entry.a = 0;
         g_latestRaceResult.entry.b = 0;
-        g_latestRaceResult.entry.score = zero;
-        g_latestRaceResult.entry.time = limit;
+        g_latestRaceResult.entry.score = 0.0f;
+        g_latestRaceResult.entry.time = 1000.0f;
         g_raceResultLatest = (void *)4;
-        g_courseRanksInitialized = enabled;
-        ResetCourseRanks(rank, zero, enabled);
+        g_courseRanksInitialized = 1;
+        ResetCourseRanks(rank, 0.0f, 1);
     }
     return 1;
 }
 
 
-static inline void ResetDefaultLap(volatile RankEntry *lap, int enabled, float zero, float limit)
-{
-    lap->a = 0;
-    lap->b = enabled;
-    lap->score = zero;
-    lap->time = limit;
 }
-
-/* The constructor inlines the default course reset. Its lap loads and rank
- * stores use a different register order from the parameterized entry point. */
-static inline void SetDefaultCourseParameters(void)
-{
-    int i;
-
-    ResetCourseKarts(1, 0, 0, 0, i);
-    SetCourseParams_data_806CF10C = 0;
-    if (!g_courseRanksInitialized) {
-        volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
-        RankSlot *rank = g_rankSlots;
-        float zero, limit;
-        int enabled = 1;
-
-        lap[0].a = 0;
-        zero = *(volatile const float *)&lbl_806D4790;
-        lap[0].b = 0;
-        limit = *(volatile const float *)&lbl_806D4798;
-        lap[0].score = zero;
-        lap[0].time = limit;
-        for (i = 1; i < 5; ++i) {
-            ResetDefaultLap(&lap[i], 0, zero, limit);
-        }
-        for (i = 5; i < 10; i++) {
-            ResetDefaultLap(&lap[i], enabled, zero, limit);
-        }
-        ResetDefaultLap(&g_latestRaceResult.entry, 0, zero, limit);
-        g_raceResultLatest = (void *)4;
-        g_courseRanksInitialized = enabled;
-        ResetCourseRanks(rank, zero, 1);
-    }
-}
-
-}
-#pragma pop
 
 #undef g_raceKartSlots
 #undef g_raceSlotCounters
 #pragma cplusplus off
 C_REGION_BEGIN
 
-/* ==== RaceData_8009BEF4.c ==== */
-#define g_raceSlotCounters ((int *)g_raceSlotCounters)
-/* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
-extern char lbl_806D46CC[];
-extern char lbl_806D46D4[];
-extern char lbl_806D46DC[];
-extern const unsigned int SetCourseParams_rodata_80320604[6];
-void *g_debugDaytimeLabels[163] = {
-    (void *)&lbl_806D46CC,
-    (void *)&lbl_806D46D4,
-    (void *)&lbl_806D46DC,
-    (void *)&SetCourseParams_rodata_80320604,
-    (void *)TEXT_WORD('E', 'R', 'R', 'O'),
-    (void *)TEXT_WORD('R', '!', ' ', 'N'),
-    (void *)TEXT_WORD('o', ' ', 's', 't'),
-    (void *)TEXT_WORD('a', 'g', 'e', ' '),
-    (void *)TEXT_WORD('n', 'u', 'm', 'b'),
-    (void *)TEXT_WORD('e', 'r', '.', 0),
-    (void *)TEXT_WORD('E', 'R', 'R', 'O'),
-    (void *)TEXT_WORD('R', '!', ' ', 'N'),
-    (void *)TEXT_WORD('o', ' ', 's', 't'),
-    (void *)TEXT_WORD('a', 'g', 'e', ' '),
-    (void *)TEXT_WORD('t', 'y', 'p', 'e'),
-    (void *)TEXT_WORD('.', 0, 0, 0),
-    (void *)0x2B,
-    (void *)0x2D,
-    (void *)0x39,
-    (void *)0x2B,
-    (void *)0x5D,
-    (void *)0x39,
-    (void *)0x2D,
-    (void *)0x5C,
-    (void *)0x73,
-    (void *)0x5D,
-    (void *)0x5B,
-    (void *)0x71,
-    (void *)0x73,
-    (void *)0x71,
-    (void *)0x3C,
-    (void *)0x73,
-    (void *)0x71,
-    (void *)0x3C,
-    (void *)0x73,
-    (void *)0x71,
-    (void *)0x3C,
-    (void *)0x73,
-    (void *)0x71,
-    (void *)0x3C,
-    (void *)0x73,
-    (void *)0x71,
-    (void *)0x3C,
-    (void *)0x39,
-    (void *)0x5B,
-    (void *)0x4E,
-    (void *)0x3D,
-    (void *)0x4E,
-    (void *)0x3E,
-    (void *)0x8,
-    (void *)0x22,
-    (void *)0x2B,
-    (void *)0x3E,
-    (void *)0x22,
-    (void *)0x1B,
-    (void *)0x3E,
-    (void *)0x22,
-    (void *)0x1B,
-    (void *)0x3E,
-    (void *)0x22,
-    (void *)0x1B,
-    (void *)0x3E,
-    (void *)0x22,
-    (void *)0x1B,
-    (void *)0x3E,
-    (void *)0x22,
-    (void *)0x1B,
-    (void *)0x3D,
-    (void *)0x2D,
-    (void *)0x5C,
-    (void *)0x2B,
-    (void *)0x32,
-    (void *)0x69,
-    (void *)0x46,
-    (void *)0x50,
-    (void *)0x40,
-    (void *)0x69,
-    (void *)0x40,
-    (void *)0x6C,
-    (void *)0x69,
-    (void *)0x40,
-    (void *)0x6C,
-    (void *)0x69,
-    (void *)0x40,
-    (void *)0x6C,
-    (void *)0x69,
-    (void *)0x40,
-    (void *)0x6C,
-    (void *)0x69,
-    (void *)0x40,
-    (void *)0x6C,
-    (void *)0x39,
-    (void *)0x5B,
-    (void *)0x4A,
-    (void *)0x31,
-    (void *)0x2E,
-    (void *)0x32,
-    (void *)0x1A,
-    (void *)0x46,
-    (void *)0x50,
-    (void *)0x31,
-    (void *)0x1A,
-    (void *)0x19,
-    (void *)0x31,
-    (void *)0x1A,
-    (void *)0x19,
-    (void *)0x31,
-    (void *)0x1A,
-    (void *)0x19,
-    (void *)0x31,
-    (void *)0x1A,
-    (void *)0x19,
-    (void *)0x31,
-    (void *)0x1A,
-    (void *)0x19,
-    (void *)0x2B,
-    (void *)0x39,
-    (void *)0x32,
-    (void *)0x72,
-    (void *)0x4E,
-    (void *)0x46,
-    (void *)0x72,
-    (void *)0x54,
-    (void *)0x8,
-    (void *)0x72,
-    (void *)0x54,
-    (void *)0x1C,
-    (void *)0x72,
-    (void *)0x54,
-    (void *)0x1C,
-    (void *)0x72,
-    (void *)0x54,
-    (void *)0x1C,
-    (void *)0x72,
-    (void *)0x54,
-    (void *)0x1C,
-    (void *)0x72,
-    (void *)0x54,
-    (void *)0x1C,
-    (void *)0x3D,
-    (void *)0x2D,
-    (void *)0x5C,
-    (void *)0x17,
-    (void *)0x17,
-    (void *)0x17,
-    (void *)0x8,
-    (void *)0x8,
-    (void *)0x8,
-    (void *)0x3D,
-    (void *)0x3E,
-    (void *)0x3F,
-    (void *)0x3D,
-    (void *)0x3E,
-    (void *)0x3F,
-    (void *)0x3D,
-    (void *)0x3E,
-    (void *)0x3F,
-    (void *)0x3D,
-    (void *)0x3E,
-    (void *)0x3F,
-    (void *)0x3D,
-    (void *)0x3E,
-    (void *)0x3F
-};
-/* Race/course data accessors (0x8009BEF4..0x8009CBFC): display buffers,
- * race result ranking, the per-course data table (g_courseParamTable, indexed
- * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
- * slots and debug overlay labels. */
-
-#include "game/types/Vec3f.h"
-
-#include "game/types/RankEntry.h"
-
-
-
-#include "game/types/CharacterData.h"
-
-extern int g_timerModeEnabled;
-extern int g_gameMode;
-extern void *g_courseScene3D;
-extern void *g_playerCarObj;
-
-
-
-extern void *g_debugLongRoundLabels[2];
-extern void *g_debugCupLabels[17];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-static inline Vec3f *GetStartPositionPtr(int i)
-{
-    if (i < 0) {
-        return 0;
-    }
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    return &g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startPos[i];
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-void SetReverseRoundFlag(int v)
-{
-    g_reverseRoundFlag = v;
-}
-
-void *DebugOverlay_GetCupLabel(int i)
-{
-    if (i <= -1) {
-        i = g_cupId;
-    }
-    if (i >= 17) {
-        return 0;
-    }
-    return g_debugCupLabels[i];
-}
-
-void *DebugOverlay_GetLongRoundLabel(int i)
-{
-    if (i <= -1) {
-        i = g_longRoundFlag;
-    }
-    if (i >= 2) {
-        return 0;
-    }
-    return g_debugLongRoundLabels[i];
-}
-
-void *DebugOverlay_GetDaytimeLabel(int i)
-{
-    if (i <= -1) {
-        i = g_courseVariantIdx;
-    }
-    if (i >= 4) {
-        return 0;
-    }
-    return g_debugDaytimeLabels[i];
-}
-
-int SetTimerModeEnabled(int v)
-{
-    g_timerModeEnabled = v;
-    return 1;
-}
-
-int IsTimerModeEnabled(void)
-{
-    return g_timerModeEnabled;
-}
-
-void RaceSlot_ResetAll(void)
-{
-    int i;
-
-    for (i = 0; i < 8; i++) {
-        g_raceKartSlots[i].driverId = -1;
-        g_raceKartSlots[i].charId = -1;
-        g_raceKartSlots[i].field8 = 1;
-        g_raceKartSlots[i].items[0] = 0x24;
-        g_raceKartSlots[i].items[1] = 0x25;
-        g_raceKartSlots[i].items[2] = 0x26;
-        g_raceKartSlots[i].kartVariant = 0;
-        g_raceSlotCounters[i] = 0;
-    }
-}
-
-int RaceSlot_InitSlot(int i, int driver, int chara, int f8, int fc)
-{
-    if (i < 0 || i >= 8) {
-        return 0;
-    }
-    if (driver < 0 || driver >= 8) {
-        return 0;
-    }
-    if (chara < 0 || chara >= 15) {
-        return 0;
-    }
-    g_raceKartSlots[i].driverId = driver;
-    g_raceKartSlots[i].charId = chara;
-    g_raceKartSlots[i].field8 = f8;
-    g_raceKartSlots[i].fieldC = fc;
-    g_raceKartSlots[i].kartVariant = 0;
-    return 1;
-}
-
-int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
-{
-    if (i < 0 || i >= 8) {
-        return 0;
-    }
-    if (slot < 0 || slot >= 3) {
-        return 0;
-    }
-    g_raceKartSlots[i].items[slot] = v;
-    return 1;
-}
-
-int RaceSlot_SetDriverPtr(int i, int v)
-{
-    if (i < 0 || i >= 8) {
-        return 0;
-    }
-    g_raceKartSlots[i].kartVariant = v;
-    return 1;
-}
-
-int GetKartSlotKartVariant(int i)
-{
-    if (i < 0 || i >= 8) {
-        return 0;
-    }
-    return g_raceKartSlots[i].kartVariant;
-}
-
-int RaceSlot_GetDriverId(int i)
-{
-    if (i < 0 || i >= 8) {
-        return -1;
-    }
-    return g_raceKartSlots[i].driverId;
-}
-
-int GetKartSlotCharId(int i)
-{
-    if (i < 0 || i >= 8) {
-        return -1;
-    }
-    return g_raceKartSlots[i].charId;
-}
-
-CharacterData *GetCharacterDataEntry(int i)
-{
-    if (i < 0 || i >= 15) {
-        return 0;
-    }
-    return (CharacterData *)&g_characterDataTable[i];
-}
-
-void *GetCharacterName(int i)
-{
-    if (i < 0 || i >= 15) {
-        return 0;
-    }
-    return g_characterDataTable[i].name;
-}
-
-void *GetKartModelNameEntry(int chara, int kart)
-{
-    int k;
-
-    if (chara < 0 || chara >= 15) {
-        return 0;
-    }
-    k = kart;
-    if (kart == -1) {
-        k = 0;
-    }
-    if (kart == 3) {
-        k = 2;
-    }
-    return RaceScene_GetPerspFovyForCup_data_80401118[k][chara];
-}
-
-int GetKartStartSlot(int driver)
-{
-    int i;
-
-    if (driver <= -1 || driver >= 6) {
-        return -1;
-    }
-    for (i = 0; i < 8; i++) {
-        if (driver == g_raceKartSlots[i].driverId) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-int GetStartPosition(int i, float *x, float *y, float *z)
-{
-    Vec3f *p = GetStartPositionPtr(i);
-
-    if (p == 0) {
-        return 0;
-    }
-    if (x != 0) {
-        *x = p->x;
-    }
-    if (y != 0) {
-        *y = p->y;
-    }
-    if (z != 0) {
-        *z = p->z;
-    }
-    return 1;
-}
-
-float GetCourseStartYaw(void)
-{
-    if (g_cupId < 0) {
-        return lbl_806D4790;
-    }
-    if (g_longRoundFlag < 0) {
-        return lbl_806D4790;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startYaw;
-}
-
-void *GetCollisionBinFilename(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    if (g_courseVariantIdx < 0) {
-        return 0;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].collisionBin[g_courseVariantIdx];
-}
-
-void *GetJointNameTable(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].jointNames[g_courseVariantIdx];
-}
-
-void *GetCollisionFilename(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].collision[g_courseVariantIdx];
-}
-
-void *GetCourseObjectTable(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].objectTable[g_courseVariantIdx];
-}
-
-void *GetCourseModelFilename(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    if (g_timerModeEnabled == 0) {
-        return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].model[g_courseVariantIdx];
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].modelTimer[g_courseVariantIdx];
-}
-
-void *GetFinishLineSegment(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].finishLine;
-}
-
-void *CourseVariantTableLookup(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    if (g_courseVariantIdx < 0) {
-        return 0;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].variantTable[g_courseVariantIdx];
-}
-
-/* Despite the name: the course's item box placement table, passed to
- * SoundDriver_GetOrCreate (= clItemBoxManager_GetOrCreate). */
-void *GetCourseBgmEntry(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    if (g_courseVariantIdx < 0) {
-        return 0;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].itemBoxes[g_courseVariantIdx];
-}
-
-void *GetCoinSpawnTable(void)
-{
-    int cup = g_cupId - 1;
-    int cc = g_ccClass == 2;
-    int lr = g_longRoundFlag;
-    int rev = g_reverseRoundFlag;
-
-    if (cup < 0) {
-        return 0;
-    }
-    if (lr < 0) {
-        return 0;
-    }
-    if (rev < 0) {
-        return 0;
-    }
-    if (cc < 0) {
-        return 0;
-    }
-    if (g_gameMode == 1) {
-        return g_courseCoinTables[cup][lr][rev][cc];
-    }
-    return g_courseCoinTables[cup][lr][rev][0];
-}
-
-void *GetCourseBgmFilePath(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    if (g_courseVariantIdx < 0) {
-        return 0;
-    }
-    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgmPath;
-}
-
-int IsRaceStarted(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    return g_raceStarted;
-}
-
-void SetRaceStartFlag(unsigned char v)
-{
-    if (g_cupId < 0) {
-        return;
-    }
-    if (g_longRoundFlag < 0) {
-        return;
-    }
-    g_raceStarted = v;
-}
-
-void *GetCourseScene3D(void)
-{
-    return g_courseScene3D;
-}
-
-void SetCourseScene3D(void *p)
-{
-    g_courseScene3D = p;
-}
-
-void *GetPlayerCarObject(void)
-{
-    return g_playerCarObj;
-}
-
-void SetPlayerCarObject(void *p)
-{
-    g_playerCarObj = p;
-}
-
-RaceContextSlot *GetRaceContextPtr(void)
-{
-    return g_raceContexts.slots;
-}
-
-int RaceResult_InsertSortedRank(int a, int b, float score, float time)
-{
-    RankEntry *e;
-    int off;
-    int i;
-    int j;
-
-    off = g_longRoundFlag * 0x50;
-    e = (RankEntry *)((unsigned char *)g_raceResultRankEntries + off);
-
-    for (i = 0; i < 5; i++) {
-        if (lbl_806D4790 == e[i].time || time <= e[i].time) {
-            break;
-        }
-    }
-    if (i >= 5) {
-        return -1;
-    }
-    if (i != 4) {
-        for (j = 4; j > i; j--) {
-            e[j].a = e[j - 1].a;
-            e[j].b = e[j - 1].b;
-            e[j].score = e[j - 1].score;
-            e[j].time = e[j - 1].time;
-        }
-    }
-    e[i].a = a;
-    {
-        unsigned char *u = (unsigned char *)g_raceResultRankEntries;
-        RankEntry *t;
-
-        u += off;
-        t = (RankEntry *)u + i;
-        t->b = b;
-        t->score = score;
-        t->time = time;
-    }
-    return i;
-}
-
-RankEntry *RaceResult_GetRankEntry(int i)
-{
-    if (i < 0 || i >= 5) {
-        return 0;
-    }
-    return &g_raceResultRankEntries[g_longRoundFlag][i];
-}
-
-void RaceResult_StoreLatest(int a, int b, float score, float time)
-{
-    g_latestRaceResult.entry.a = a;
-    g_latestRaceResult.entry.b = b;
-    g_latestRaceResult.entry.score = score;
-    g_latestRaceResult.entry.time = time;
-}
-
-void SetRaceResultLatestPtr(void *p)
-{
-    g_raceResultLatest = p;
-}
-
-int GetDisplayBufferIndex(void)
-{
-    return g_backupData.cabinet - 1;
-}
-
-void *GetDisplayContext(int i)
-{
-    if (i < 0 || i > 3) {
-        return 0;
-    }
-    return g_displayContextBanks + (i << 15);
-}
-
-#undef g_raceSlotCounters
-
-/* ==== VSMode_SeedRandomItemSequence.c ==== */
-/* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart
- * slots starting at `slot` with CPU drivers (driverId 6) whose characters are
- * drawn at random without repetition from the 13 selectable characters;
- * `exclude` (the player's character) is never drawn. Returns the next slot. */
-
-extern int rand(void);
-
-static inline void KartSlot_Set(int i, int driver, int chr)
-{
-    if (i < 0 || i >= 8 || chr < 0 || chr >= 15) {
-        return;
-    }
-    g_raceKartSlots[i].driverId = driver;
-    g_raceKartSlots[i].charId = chr;
-    g_raceKartSlots[i].field8 = 1;
-    g_raceKartSlots[i].fieldC = 0;
-    g_raceKartSlots[i].kartVariant = 0;
-}
-
-#pragma use_lmw_stmw on
-int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
-{
-    unsigned char used[13];
-    int i;
-    int chr;
-
-    for (i = 0; i < 13; i++) {
-        used[i] = 0;
-    }
-    used[exclude] = 1;
-    for (i = 0; i < count; i++) {
-        do {
-            chr = rand() % 13;
-        } while (used[chr]);
-        used[chr] = 1;
-        KartSlot_Set(slot, 6, chr);
-        slot++;
-    }
-    return slot;
-}
-
-
-/* ==== RankSlot_AppendOrUpdate.c ==== */
-typedef struct RankSlotTime {
-    unsigned short v[5];
-} RankSlotTime;
-
-
-int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *time,
-                            unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
-                            float f20, float f24, int index)
-{
-    int slot = g_rankSlotCount;
-    RankSlot *p;
-
-    if (index > -1) {
-        slot = index;
-    }
-    if (slot >= 8) {
-        return -1;
-    }
-    p = &g_rankSlots[slot];
-    g_rankSlotCount = slot + 1;
-    p->active = kart;
-    p->slot = a1;
-    p->character = a2;
-    p->flag18 = b18;
-    p->flag19 = b19;
-    p->icon = a1c;
-    p->value20 = f20;
-    p->value24 = f24;
-    p->enabled = b28;
-    if (time == 0) {
-        p->name[0] = 0;
-    } else {
-        p->name[0] = time->v[0];
-        p->name[1] = time->v[1];
-        p->name[2] = time->v[2];
-        p->name[3] = time->v[3];
-        p->name[4] = time->v[4];
-        p->name[5] = 0;
-    }
-    return slot;
-}
-
-
-/* ==== RaceSys_8009BAC4.c ==== */
-/* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
-
-extern int g_raceFrameCounterLo2digits;
-extern int g_kartVariant;
-
-
-
-
-
-
-
-
-
-
-RankSlot *RankSlot_GetByIndex(int i)
-{
-    if (i < 0 || i >= 8) {
-        return 0;
-    }
-    return &g_rankSlots[i];
-}
-
-void ItemUse_ResetAllKartUseSlots(void)
-{
-    int i;
-
-    for (i = 0; i < 8; i++) {
-        RankSlot *s = &g_rankSlots[i];
-        s->active = 0;
-        s->name[0] = 0;
-        s->slot = -1;
-        s->character = -1;
-        s->flag18 = 0;
-        s->flag19 = 0;
-        s->icon = 0;
-        s->value20 = lbl_806D4790;
-        s->value24 = lbl_806D4790;
-        s->enabled = 1;
-    }
-    g_rankSlotCount = 0;
-}
-
-void SetSyncTarget(int v)
-{
-    g_currentSceneState = v;
-}
-
-void SetLocalPcbRole(int role)
-{
-    g_localPcbRole = role;
-    g_isPcbHost = role == 1;
-}
-
-int PcbRole_PromoteToClientConfirmed(int arg)
-{
-    if (g_localPcbRole < 2 || g_localPcbRole > 4) {
-        return 0;
-    }
-    g_localPcbRole = 5;
-    return arg;
-}
-
-void SetKartVariant(int v)
-{
-    g_kartVariant = v;
-}
-
-void SetCardVolumeFlagByte(unsigned char v)
-{
-    g_cardUse = v;
-}
-
-int BattleRoulette_TickAndGetCounter(void)
-{
-    if (g_gameMode == 2) {
-        g_raceFrameCounterLo2digits++;
-    }
-    return g_raceFrameCounterLo2digits;
-}
-
-int Input_IsItemButtonPressed(int buttons)
-{
-    if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & 0x2000)) {
-        return 1;
-    }
-    if (buttons & 0xC000) {
-        return 1;
-    }
-    return 0;
-}
-
-
-
-/* ==== RaceScene_GetPerspFovyForCup ==== */
-float RaceScene_GetPerspFovyForCup(void)
-{
-    if (g_cupId < 0) {
-        return lbl_806D4790;
-    }
-    if (g_longRoundFlag < 0) {
-        return lbl_806D4790;
-    }
-    if (g_courseVariantIdx < 0) {
-        return lbl_806D4790;
-    }
-    switch (g_cupId) {
-    case 2:
-        return g_cupFarPlanes2[g_longRoundFlag][g_courseVariantIdx];
-    case 3:
-        return g_cupFarPlanes3[g_longRoundFlag][g_courseVariantIdx];
-    case 4:
-        return g_cupFarPlanes4[g_longRoundFlag][g_courseVariantIdx];
-    case 5:
-        return g_cupFarPlanes5[g_longRoundFlag][g_courseVariantIdx];
-    case 6:
-        return g_cupFarPlanes6[g_longRoundFlag][g_courseVariantIdx];
-    }
-    return lbl_806D4794;
-}
-
-/* ==== TaMode_GetDemoCameraBookend ==== */
-/* Race/session accessors and setters (0x8009B98C..0x8009B9D0). */
-
-#include "game/types/RankSlot.h"
-
-
-void *TaMode_GetDemoCameraBookend(void)
-{
-    if (g_cupId < 0) {
-        return 0;
-    }
-    if (g_longRoundFlag < 0) {
-        return 0;
-    }
-    return (unsigned char *)g_taDemoCameraBookends + g_cupId * 0x30 + g_longRoundFlag * 0x18;
-}
-
-/* ==== card-name check ==== */
+/* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
 #include "game/types/text_word.h"
-/* NameCheck: card-name filter (0x80099994..0x8009B98C), merged from
- * NameCheck_CardName.c + NameCheck_ScanBanned.c.
- *
- * Both functions address their tables through this TU's .rodata section
- * anchor (0x80318270, +0x10000 for offsets past 32K), so the TU owns the whole
- * pool 0x80318270..0x80320960; the tables and strings the code reads are
- * static objects, everything referenced from other TUs keeps its global name.
- * docs/mwcc_internals.md "Vreg numbering" (NameCheck_CardName).
- */
 #include "game/NameCheck_ScanBanned_private.h"
-
-extern NameCode *wcscpy(NameCode *, const NameCode *);
-extern void DebugPrintf(const char *, ...);
-extern unsigned int wcslen(const unsigned short *);
-extern unsigned char NameCheck_ScanBannedWords(unsigned short *);
-
-
-
-/* --- .rodata 0x80318270..0x8031B7C0 (tools/data2c.py) --- */
-/* element type read off the values (all floats), not from code */
-const float NameCheck_CardName_rodata_80318270[255] = {
-    1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
-    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
-    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
-    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
-};
+/* .rodata 0x80318270: the speed table every includer of the shared header
+ * carries; nothing in this file reads it. */
+#include "game/speed_curves.h"
+/* --- .rodata 0x8031866C..0x8031B7C0 (tools/data2c.py) --- */
 const char lbl_8031866C[] = "cart_mario.dat";
 const char lbl_8031867C[] = "cart_mario_mid.dat";
 const char lbl_80318690[] = "cart_mario_low.dat";
@@ -6815,537 +5865,6 @@ const char lbl_8031B784[] = "mametch_win.dat";
 const char lbl_8031B794[] = "mametch_loses.dat";
 const char lbl_8031B7A8[] = "mametch_hit_thunder.dat";
 /* --- .rodata 0x8031B7C0..0x8032061C (moved from RaceData_8009BEF4) --- */
-extern const unsigned short lbl_806D3624[];
-extern const unsigned short lbl_806D362C[];
-extern const unsigned short lbl_806D3634[];
-extern const unsigned short lbl_806D363C[];
-extern const unsigned short lbl_806D3644[];
-extern const unsigned short lbl_806D364C[];
-extern const unsigned short lbl_806D3654[];
-extern const unsigned short lbl_806D365C[];
-extern const unsigned short lbl_806D3664[];
-extern const unsigned short lbl_806D366C[];
-extern const unsigned short lbl_806D3674[];
-extern const unsigned short lbl_806D367C[];
-extern const unsigned short lbl_806D3684[];
-extern const unsigned short lbl_806D368C[];
-extern const unsigned short lbl_806D3694[];
-extern const unsigned short lbl_806D369C[];
-extern const unsigned short lbl_806D36A4[];
-extern const unsigned short lbl_806D36AC[];
-extern const unsigned short lbl_806D36B4[];
-extern const unsigned short lbl_806D36BC[];
-extern const unsigned short lbl_806D36C4[];
-extern const unsigned short lbl_806D36CC[];
-extern const unsigned short lbl_806D36D4[];
-extern const unsigned short lbl_806D36DC[];
-extern const unsigned short lbl_806D36E4[];
-extern const unsigned short lbl_806D36EC[];
-extern const unsigned short lbl_806D36F4[];
-extern const unsigned short lbl_806D36FC[];
-extern const unsigned short lbl_806D3704[];
-extern const unsigned short lbl_806D370C[];
-extern const unsigned short lbl_806D3714[];
-extern const unsigned short lbl_806D371C[];
-extern const unsigned short lbl_806D3724[];
-extern const unsigned short lbl_806D372C[];
-extern const unsigned short lbl_806D3734[];
-extern const unsigned short lbl_806D373C[];
-extern const unsigned short lbl_806D3744[];
-extern const unsigned short lbl_806D374C[];
-extern const unsigned short lbl_806D3754[];
-extern const unsigned short lbl_806D375C[];
-extern const unsigned short lbl_806D3764[];
-extern const unsigned short lbl_806D376C[];
-extern const unsigned short lbl_806D3774[];
-extern const unsigned short lbl_806D377C[];
-extern const unsigned short lbl_806D3784[];
-extern const unsigned short lbl_806D378C[];
-extern const unsigned short lbl_806D3794[];
-extern const unsigned short lbl_806D379C[];
-extern const unsigned short lbl_806D37A4[];
-extern const unsigned short lbl_806D37AC[];
-extern const unsigned short lbl_806D37B4[];
-extern const unsigned short lbl_806D37BC[];
-extern const unsigned short lbl_806D37C4[];
-extern const unsigned short lbl_806D37CC[];
-extern const unsigned short lbl_806D37D4[];
-extern const unsigned short lbl_806D37DC[];
-extern const unsigned short lbl_806D37E4[];
-extern const unsigned short lbl_806D37EC[];
-extern const unsigned short lbl_806D37F4[];
-extern const unsigned short lbl_806D37FC[];
-extern const unsigned short lbl_806D3804[];
-extern const unsigned short lbl_806D380C[];
-extern const unsigned short lbl_806D3814[];
-extern const unsigned short lbl_806D381C[];
-extern const unsigned short lbl_806D3824[];
-extern const unsigned short lbl_806D382C[];
-extern const unsigned short lbl_806D3834[];
-extern const unsigned short lbl_806D383C[];
-extern const unsigned short lbl_806D3844[];
-extern const unsigned short lbl_806D384C[];
-extern const unsigned short lbl_806D3854[];
-extern const unsigned short lbl_806D385C[];
-extern const unsigned short lbl_806D3864[];
-extern const unsigned short lbl_806D386C[];
-extern const unsigned short lbl_806D3874[];
-extern const unsigned short lbl_806D387C[];
-extern const unsigned short lbl_806D3884[];
-extern const unsigned short lbl_806D388C[];
-extern const unsigned short lbl_806D3894[];
-extern const unsigned short lbl_806D389C[];
-extern const unsigned short lbl_806D38A4[];
-extern const unsigned short lbl_806D38AC[];
-extern const unsigned short lbl_806D38B4[];
-extern const unsigned short lbl_806D38BC[];
-extern const unsigned short lbl_806D38C4[];
-extern const unsigned short lbl_806D38CC[];
-extern const unsigned short lbl_806D38D4[];
-extern const unsigned short lbl_806D38DC[];
-extern const unsigned short lbl_806D38E4[];
-extern const unsigned short lbl_806D38EC[];
-extern const unsigned short lbl_806D38F4[];
-extern const unsigned short lbl_806D38FC[];
-extern const unsigned short lbl_806D3904[];
-extern const unsigned short lbl_806D390C[];
-extern const unsigned short lbl_806D3914[];
-extern const unsigned short lbl_806D391C[];
-extern const unsigned short lbl_806D3924[];
-extern const unsigned short lbl_806D392C[];
-extern const unsigned short lbl_806D3934[];
-extern const unsigned short lbl_806D393C[];
-extern const unsigned short lbl_806D3944[];
-extern const unsigned short lbl_806D394C[];
-extern const unsigned short lbl_806D3954[];
-extern const unsigned short lbl_806D395C[];
-extern const unsigned short lbl_806D3964[];
-extern const unsigned short lbl_806D396C[];
-extern const unsigned short lbl_806D3974[];
-extern const unsigned short lbl_806D397C[];
-extern const unsigned short lbl_806D3984[];
-extern const unsigned short lbl_806D398C[];
-extern const unsigned short lbl_806D3994[];
-extern const unsigned short lbl_806D399C[];
-extern const unsigned short lbl_806D39A4[];
-extern const unsigned short lbl_806D39AC[];
-extern const unsigned short lbl_806D39B4[];
-extern const unsigned short lbl_806D39BC[];
-extern const unsigned short lbl_806D39C4[];
-extern const unsigned short lbl_806D39CC[];
-extern const unsigned short lbl_806D39D4[];
-extern const unsigned short lbl_806D39DC[];
-extern const unsigned short lbl_806D39E4[];
-extern const unsigned short lbl_806D39EC[];
-extern const unsigned short lbl_806D39F4[];
-extern const unsigned short lbl_806D39FC[];
-extern const unsigned short lbl_806D3A04[];
-extern const unsigned short lbl_806D3A0C[];
-extern const unsigned short lbl_806D3A14[];
-extern const unsigned short lbl_806D3A1C[];
-extern const unsigned short lbl_806D3A24[];
-extern const unsigned short lbl_806D3A2C[];
-extern const unsigned short lbl_806D3A34[];
-extern const unsigned short lbl_806D3A3C[];
-extern const unsigned short lbl_806D3A44[];
-extern const unsigned short lbl_806D3A4C[];
-extern const unsigned short lbl_806D3A54[];
-extern const unsigned short lbl_806D3A5C[];
-extern const unsigned short lbl_806D3A64[];
-extern const unsigned short lbl_806D3A6C[];
-extern const unsigned short lbl_806D3A74[];
-extern const unsigned short lbl_806D3A7C[];
-extern const unsigned short lbl_806D3A84[];
-extern const unsigned short lbl_806D3A8C[];
-extern const unsigned short lbl_806D3A94[];
-extern const unsigned short lbl_806D3A9C[];
-extern const unsigned short lbl_806D3AA4[];
-extern const unsigned short lbl_806D3AAC[];
-extern const unsigned short lbl_806D3AB4[];
-extern const unsigned short lbl_806D3ABC[];
-extern const unsigned short lbl_806D3AC4[];
-extern const unsigned short lbl_806D3ACC[];
-extern const unsigned short lbl_806D3AD4[];
-extern const unsigned short lbl_806D3ADC[];
-extern const unsigned short lbl_806D3AE4[];
-extern const unsigned short lbl_806D3AEC[];
-extern const unsigned short lbl_806D3AF4[];
-extern const unsigned short lbl_806D3AFC[];
-extern const unsigned short lbl_806D3B04[];
-extern const unsigned short lbl_806D3B0C[];
-extern const unsigned short lbl_806D3B14[];
-extern const unsigned short lbl_806D3B1C[];
-extern const unsigned short lbl_806D3B24[];
-extern const unsigned short lbl_806D3B2C[];
-extern const unsigned short lbl_806D3B34[];
-extern const unsigned short lbl_806D3B3C[];
-extern const unsigned short lbl_806D3B44[];
-extern const unsigned short lbl_806D3B4C[];
-extern const unsigned short lbl_806D3B54[];
-extern const unsigned short lbl_806D3B5C[];
-extern const unsigned short lbl_806D3B64[];
-extern const unsigned short lbl_806D3B6C[];
-extern const unsigned short lbl_806D3B74[];
-extern const unsigned short lbl_806D3B7C[];
-extern const unsigned short lbl_806D3B84[];
-extern const unsigned short lbl_806D3B8C[];
-extern const unsigned short lbl_806D3B94[];
-extern const unsigned short lbl_806D3B9C[];
-extern const unsigned short lbl_806D3BA4[];
-extern const unsigned short lbl_806D3BAC[];
-extern const unsigned short lbl_806D3BB4[];
-extern const unsigned short lbl_806D3BBC[];
-extern const unsigned short lbl_806D3BC4[];
-extern const unsigned short lbl_806D3BCC[];
-extern const unsigned short lbl_806D3BD4[];
-extern const unsigned short lbl_806D3BDC[];
-extern const unsigned short lbl_806D3BE4[];
-extern const unsigned short lbl_806D3BEC[];
-extern const unsigned short lbl_806D3BF4[];
-extern const unsigned short lbl_806D3BFC[];
-extern const unsigned short lbl_806D3C04[];
-extern const unsigned short lbl_806D3C0C[];
-extern const unsigned short lbl_806D3C14[];
-extern const unsigned short lbl_806D3C1C[];
-extern const unsigned short lbl_806D3C24[];
-extern const unsigned short lbl_806D3C2C[];
-extern const unsigned short lbl_806D3C34[];
-extern const unsigned short lbl_806D3C3C[];
-extern const unsigned short lbl_806D3C44[];
-extern const unsigned short lbl_806D3C4C[];
-extern const unsigned short lbl_806D3C54[];
-extern const unsigned short lbl_806D3C5C[];
-extern const unsigned short lbl_806D3C64[];
-extern const unsigned short lbl_806D3C6C[];
-extern const unsigned short lbl_806D3C74[];
-extern const unsigned short lbl_806D3C7C[];
-extern const unsigned short lbl_806D3C84[];
-extern const unsigned short lbl_806D3C8C[];
-extern const unsigned short lbl_806D3C94[];
-extern const unsigned short lbl_806D3C9C[];
-extern const unsigned short lbl_806D3CA4[];
-extern const unsigned short lbl_806D3CAC[];
-extern const unsigned short lbl_806D3CB4[];
-extern const unsigned short lbl_806D3CBC[];
-extern const unsigned short lbl_806D3CC4[];
-extern const unsigned short lbl_806D3CCC[];
-extern const unsigned short lbl_806D3CD4[];
-extern const unsigned short lbl_806D3CDC[];
-extern const unsigned short lbl_806D3CE4[];
-extern const unsigned short lbl_806D3CEC[];
-extern const unsigned short lbl_806D3CF4[];
-extern const unsigned short lbl_806D3CFC[];
-extern const unsigned short lbl_806D3D04[];
-extern const unsigned short lbl_806D3D0C[];
-extern const unsigned short lbl_806D3D14[];
-extern const unsigned short lbl_806D3D1C[];
-extern const unsigned short lbl_806D3D24[];
-extern const unsigned short lbl_806D3D2C[];
-extern const unsigned short lbl_806D3D34[];
-extern const unsigned short lbl_806D3D3C[];
-extern const unsigned short lbl_806D3D44[];
-extern const unsigned short lbl_806D3D4C[];
-extern const unsigned short lbl_806D3D54[];
-extern const unsigned short lbl_806D3D5C[];
-extern const unsigned short lbl_806D3D64[];
-extern const unsigned short lbl_806D3D6C[];
-extern const unsigned short lbl_806D3D74[];
-extern const unsigned short lbl_806D3D7C[];
-extern const unsigned short lbl_806D3D84[];
-extern const unsigned short lbl_806D3D8C[];
-extern const unsigned short lbl_806D3D94[];
-extern const unsigned short lbl_806D3D9C[];
-extern const unsigned short lbl_806D3DA4[];
-extern const unsigned short lbl_806D3DAC[];
-extern const unsigned short lbl_806D3DB4[];
-extern const unsigned short lbl_806D3DBC[];
-extern const unsigned short lbl_806D3DC4[];
-extern const unsigned short lbl_806D3DCC[];
-extern const unsigned short lbl_806D3DD4[];
-extern const unsigned short lbl_806D3DDC[];
-extern const unsigned short lbl_806D3DE4[];
-extern const unsigned short lbl_806D3DEC[];
-extern const unsigned short lbl_806D3DF4[];
-extern const unsigned short lbl_806D3DFC[];
-extern const unsigned short lbl_806D3E04[];
-extern const unsigned short lbl_806D3E0C[];
-extern const unsigned short lbl_806D3E14[];
-extern const unsigned short lbl_806D3E1C[];
-extern const unsigned short lbl_806D3E24[];
-extern const unsigned short lbl_806D3E2C[];
-extern const unsigned short lbl_806D3E34[];
-extern const unsigned short lbl_806D3E3C[];
-extern const unsigned short lbl_806D3E44[];
-extern const unsigned short lbl_806D3E4C[];
-extern const unsigned short lbl_806D3E54[];
-extern const unsigned short lbl_806D3E5C[];
-extern const unsigned short lbl_806D3E64[];
-extern const unsigned short lbl_806D3E6C[];
-extern const unsigned short lbl_806D3E74[];
-extern const unsigned short lbl_806D3E7C[];
-extern const unsigned short lbl_806D3E84[];
-extern const unsigned short lbl_806D3E8C[];
-extern const unsigned short lbl_806D3E94[];
-extern const unsigned short lbl_806D3E9C[];
-extern const unsigned short lbl_806D3EA4[];
-extern const unsigned short lbl_806D3EAC[];
-extern const unsigned short lbl_806D3EB4[];
-extern const unsigned short lbl_806D3EBC[];
-extern const unsigned short lbl_806D3EC4[];
-extern const unsigned short lbl_806D3ECC[];
-extern const unsigned short lbl_806D3ED4[];
-extern const unsigned short lbl_806D3EDC[];
-extern const unsigned short lbl_806D3EE4[];
-extern const unsigned short lbl_806D3EEC[];
-extern const unsigned short lbl_806D3EF4[];
-extern const unsigned short lbl_806D3EFC[];
-extern const unsigned short lbl_806D3F04[];
-extern const unsigned short lbl_806D3F0C[];
-extern const unsigned short lbl_806D3F14[];
-extern const unsigned short lbl_806D3F1C[];
-extern const unsigned short lbl_806D3F24[];
-extern const unsigned short lbl_806D3F2C[];
-extern const unsigned short lbl_806D3F34[];
-extern const unsigned short lbl_806D3F3C[];
-extern const unsigned short lbl_806D3F44[];
-extern const unsigned short lbl_806D3F4C[];
-extern const unsigned short lbl_806D3F54[];
-extern const unsigned short lbl_806D3F5C[];
-extern const unsigned short lbl_806D3F64[];
-extern const unsigned short lbl_806D3F6C[];
-extern const unsigned short lbl_806D3F74[];
-extern const unsigned short lbl_806D3F7C[];
-extern const unsigned short lbl_806D3F84[];
-extern const unsigned short lbl_806D3F8C[];
-extern const unsigned short lbl_806D3F94[];
-extern const unsigned short lbl_806D3F9C[];
-extern const unsigned short lbl_806D3FA4[];
-extern const unsigned short lbl_806D3FAC[];
-extern const unsigned short lbl_806D3FB4[];
-extern const unsigned short lbl_806D3FBC[];
-extern const unsigned short lbl_806D3FC4[];
-extern const unsigned short lbl_806D3FCC[];
-extern const unsigned short lbl_806D3FD4[];
-extern const unsigned short lbl_806D3FDC[];
-extern const unsigned short lbl_806D3FE4[];
-extern const unsigned short lbl_806D3FEC[];
-extern const unsigned short lbl_806D3FF4[];
-extern const unsigned short lbl_806D3FFC[];
-extern const unsigned short lbl_806D4004[];
-extern const unsigned short lbl_806D400C[];
-extern const unsigned short lbl_806D4014[];
-extern const unsigned short lbl_806D401C[];
-extern const unsigned short lbl_806D4024[];
-extern const unsigned short lbl_806D402C[];
-extern const unsigned short lbl_806D4034[];
-extern const unsigned short lbl_806D403C[];
-extern const unsigned short lbl_806D4044[];
-extern const unsigned short lbl_806D404C[];
-extern const unsigned short lbl_806D4054[];
-extern const unsigned short lbl_806D405C[];
-extern const unsigned short lbl_806D4064[];
-extern const unsigned short lbl_806D406C[];
-extern const unsigned short lbl_806D4074[];
-extern const unsigned short lbl_806D407C[];
-extern const unsigned short lbl_806D4084[];
-extern const unsigned short lbl_806D408C[];
-extern const unsigned short lbl_806D4094[];
-extern const unsigned short lbl_806D409C[];
-extern const unsigned short lbl_806D40A4[];
-extern const unsigned short lbl_806D40AC[];
-extern const unsigned short lbl_806D40B4[];
-extern const unsigned short lbl_806D40BC[];
-extern const unsigned short lbl_806D40C4[];
-extern const unsigned short lbl_806D40CC[];
-extern const unsigned short lbl_806D40D4[];
-extern const unsigned short lbl_806D40DC[];
-extern const unsigned short lbl_806D40E4[];
-extern const unsigned short lbl_806D40EC[];
-extern const unsigned short lbl_806D40F4[];
-extern const unsigned short lbl_806D40FC[];
-extern const unsigned short lbl_806D4104[];
-extern const unsigned short lbl_806D410C[];
-extern const unsigned short lbl_806D4114[];
-extern const unsigned short lbl_806D411C[];
-extern const unsigned short lbl_806D4124[];
-extern const unsigned short lbl_806D412C[];
-extern const unsigned short lbl_806D4134[];
-extern const unsigned short lbl_806D413C[];
-extern const unsigned short lbl_806D4144[];
-extern const unsigned short lbl_806D414C[];
-extern const unsigned short lbl_806D4154[];
-extern const unsigned short lbl_806D415C[];
-extern const unsigned short lbl_806D4164[];
-extern const unsigned short lbl_806D416C[];
-extern const unsigned short lbl_806D4174[];
-extern const unsigned short lbl_806D417C[];
-extern const unsigned short lbl_806D4184[];
-extern const unsigned short lbl_806D418C[];
-extern const unsigned short lbl_806D4194[];
-extern const unsigned short lbl_806D419C[];
-extern const unsigned short lbl_806D41A4[];
-extern const unsigned short lbl_806D41AC[];
-extern const unsigned short lbl_806D41B4[];
-extern const unsigned short lbl_806D41BC[];
-extern const unsigned short lbl_806D41C4[];
-extern const unsigned short lbl_806D41CC[];
-extern const unsigned short lbl_806D41D4[];
-extern const unsigned short lbl_806D41DC[];
-extern const unsigned short lbl_806D41E4[];
-extern const unsigned short lbl_806D41EC[];
-extern const unsigned short lbl_806D41F4[];
-extern const unsigned short lbl_806D41FC[];
-extern const unsigned short lbl_806D4204[];
-extern const unsigned short lbl_806D420C[];
-extern const unsigned short lbl_806D4214[];
-extern const unsigned short lbl_806D421C[];
-extern const unsigned short lbl_806D4224[];
-extern const unsigned short lbl_806D422C[];
-extern const unsigned short lbl_806D4234[];
-extern const unsigned short lbl_806D423C[];
-extern const unsigned short lbl_806D4244[];
-extern const unsigned short lbl_806D424C[];
-extern const unsigned short lbl_806D4254[];
-extern const unsigned short lbl_806D425C[];
-extern const unsigned short lbl_806D4264[];
-extern const unsigned short lbl_806D426C[];
-extern const unsigned short lbl_806D4274[];
-extern const unsigned short lbl_806D427C[];
-extern const unsigned short lbl_806D4284[];
-extern const unsigned short lbl_806D428C[];
-extern const unsigned short lbl_806D4294[];
-extern const unsigned short lbl_806D429C[];
-extern const unsigned short lbl_806D42A4[];
-extern const unsigned short lbl_806D42AC[];
-extern const unsigned short lbl_806D42B4[];
-extern const unsigned short lbl_806D42BC[];
-extern const unsigned short lbl_806D42C4[];
-extern const unsigned short lbl_806D42CC[];
-extern const unsigned short lbl_806D42D4[];
-extern const unsigned short lbl_806D42DC[];
-extern const unsigned short lbl_806D42E4[];
-extern const unsigned short lbl_806D42EC[];
-extern const unsigned short lbl_806D42F4[];
-extern const unsigned short lbl_806D42FC[];
-extern const unsigned short lbl_806D4304[];
-extern const unsigned short lbl_806D430C[];
-extern const unsigned short lbl_806D4314[];
-extern const unsigned short lbl_806D431C[];
-extern const unsigned short lbl_806D4324[];
-extern const unsigned short lbl_806D432C[];
-extern const unsigned short lbl_806D4334[];
-extern const unsigned short lbl_806D433C[];
-extern const unsigned short lbl_806D4344[];
-extern const unsigned short lbl_806D434C[];
-extern const unsigned short lbl_806D4354[];
-extern const unsigned short lbl_806D435C[];
-extern const unsigned short lbl_806D4364[];
-extern const unsigned short lbl_806D436C[];
-extern const unsigned short lbl_806D4374[];
-extern const unsigned short lbl_806D437C[];
-extern const unsigned short lbl_806D4384[];
-extern const unsigned short lbl_806D438C[];
-extern const unsigned short lbl_806D4394[];
-extern const unsigned short lbl_806D439C[];
-extern const unsigned short lbl_806D43A4[];
-extern const unsigned short lbl_806D43AC[];
-extern const unsigned short lbl_806D43B4[];
-extern const unsigned short lbl_806D43BC[];
-extern const unsigned short lbl_806D43C4[];
-extern const unsigned short lbl_806D43CC[];
-extern const unsigned short lbl_806D43D4[];
-extern const unsigned short lbl_806D43DC[];
-extern const unsigned short lbl_806D43E4[];
-extern const unsigned short lbl_806D43EC[];
-extern const unsigned short lbl_806D43F4[];
-extern const unsigned short lbl_806D43FC[];
-extern const unsigned short lbl_806D4404[];
-extern const unsigned short lbl_806D440C[];
-extern const unsigned short lbl_806D4414[];
-extern const unsigned short lbl_806D441C[];
-extern const unsigned short lbl_806D4424[];
-extern const unsigned short lbl_806D442C[];
-extern const unsigned short lbl_806D4434[];
-extern const unsigned short lbl_806D443C[];
-extern const unsigned short lbl_806D4444[];
-extern const unsigned short lbl_806D444C[];
-extern const unsigned short lbl_806D4454[];
-extern const unsigned short lbl_806D445C[];
-extern const unsigned short lbl_806D4464[];
-extern const unsigned short lbl_806D446C[];
-extern const unsigned short lbl_806D4474[];
-extern const unsigned short lbl_806D447C[];
-extern const unsigned short lbl_806D4484[];
-extern const unsigned short lbl_806D448C[];
-extern const unsigned short lbl_806D4494[];
-extern const unsigned short lbl_806D449C[];
-extern const unsigned short lbl_806D44A4[];
-extern const unsigned short lbl_806D44AC[];
-extern const unsigned short lbl_806D44B4[];
-extern const unsigned short lbl_806D44BC[];
-extern const unsigned short lbl_806D44C4[];
-extern const unsigned short lbl_806D44CC[];
-extern const unsigned short lbl_806D44D4[];
-extern const unsigned short lbl_806D44DC[];
-extern const unsigned short lbl_806D44E4[];
-extern const unsigned short lbl_806D44EC[];
-extern const unsigned short lbl_806D44F4[];
-extern const unsigned short lbl_806D44FC[];
-extern const unsigned short lbl_806D4504[];
-extern const unsigned short lbl_806D450C[];
-extern const unsigned short lbl_806D4514[];
-extern const unsigned short lbl_806D451C[];
-extern const unsigned short lbl_806D4524[];
-extern const unsigned short lbl_806D452C[];
-extern const unsigned short lbl_806D4534[];
-extern const unsigned short lbl_806D453C[];
-extern const unsigned short lbl_806D4544[];
-extern const unsigned short lbl_806D454C[];
-extern const unsigned short lbl_806D4554[];
-extern const unsigned short lbl_806D455C[];
-extern const unsigned short lbl_806D4564[];
-extern const unsigned short lbl_806D456C[];
-extern const unsigned short lbl_806D4574[];
-extern const unsigned short lbl_806D457C[];
-extern const unsigned short lbl_806D4584[];
-extern const unsigned short lbl_806D458C[];
-extern const unsigned short lbl_806D4594[];
-extern const unsigned short lbl_806D459C[];
-extern const unsigned short lbl_806D45A4[];
-extern const unsigned short lbl_806D45AC[];
-extern const unsigned short lbl_806D45B4[];
-extern const unsigned short lbl_806D45BC[];
-extern const unsigned short lbl_806D45C4[];
-extern const unsigned short lbl_806D45CC[];
-extern const unsigned short lbl_806D45D4[];
-extern const unsigned short lbl_806D45DC[];
-extern const unsigned short lbl_806D45E4[];
-extern const unsigned short lbl_806D45EC[];
-extern const unsigned short lbl_806D45F4[];
-extern const unsigned short lbl_806D45FC[];
-extern const unsigned short lbl_806D4604[];
-extern const unsigned short lbl_806D460C[];
-extern const unsigned short lbl_806D4614[];
-extern const unsigned short lbl_806D461C[];
-extern const unsigned short lbl_806D4624[];
-extern const unsigned short lbl_806D462C[];
-extern const unsigned short lbl_806D4634[];
-extern const unsigned short lbl_806D463C[];
-extern const unsigned short lbl_806D4644[];
-extern const unsigned short lbl_806D464C[];
-extern const unsigned short lbl_806D4654[];
-extern const unsigned short lbl_806D465C[];
-extern const unsigned short lbl_806D4664[];
-extern const unsigned short lbl_806D466C[];
-extern const unsigned short lbl_806D4674[];
-extern const unsigned short lbl_806D467C[];
-extern const unsigned short lbl_806D4684[];
-extern const unsigned short lbl_806D468C[];
-extern const unsigned short lbl_806D4694[];
-extern const unsigned short lbl_806D469C[];
-extern const unsigned short lbl_806D46A4[];
-extern const unsigned short lbl_806D46AC[];
-extern const unsigned short lbl_806D46B4[];
 const char lbl_8031B7C0[] = "MARIO    ";
 const char lbl_8031B7CC[] = "mario_hyouji.dat";
 const char lbl_8031B7E0[] = "mario_bone_a.dat";
@@ -8288,211 +6807,211 @@ const unsigned short NameCheck_CardName_rodata_8031F540[6] = { 0x8297, 0x8288, 0
 const unsigned short NameCheck_CardName_rodata_8031F54C[6] = { 0x8299, 0x828F, 0x8294, 0x8293, 0x8295, 0 };
 /* banned-word table: anchor + 0x72E8, read by NameCheck_ScanBannedWords */
 static const char *const sBannedWords[1067] = {
-    (const char *)lbl_806D3624,
-    (const char *)lbl_806D362C,
-    (const char *)lbl_806D3634,
-    (const char *)lbl_806D363C,
-    (const char *)lbl_806D3644,
-    (const char *)lbl_806D364C,
-    (const char *)lbl_806D3654,
-    (const char *)lbl_806D365C,
-    (const char *)lbl_806D3664,
-    (const char *)lbl_806D366C,
-    (const char *)lbl_806D3674,
-    (const char *)lbl_806D367C,
-    (const char *)lbl_806D3684,
-    (const char *)lbl_806D368C,
-    (const char *)lbl_806D3694,
-    (const char *)lbl_806D369C,
-    (const char *)lbl_806D36A4,
-    (const char *)lbl_806D36AC,
-    (const char *)lbl_806D36B4,
-    (const char *)lbl_806D36BC,
-    (const char *)lbl_806D36C4,
-    (const char *)lbl_806D36CC,
-    (const char *)lbl_806D36D4,
-    (const char *)lbl_806D36DC,
-    (const char *)lbl_806D36E4,
-    (const char *)lbl_806D36EC,
-    (const char *)lbl_806D36F4,
-    (const char *)lbl_806D36FC,
-    (const char *)lbl_806D3704,
-    (const char *)lbl_806D370C,
-    (const char *)lbl_806D3714,
-    (const char *)lbl_806D371C,
-    (const char *)lbl_806D3724,
-    (const char *)lbl_806D372C,
-    (const char *)lbl_806D3734,
-    (const char *)lbl_806D373C,
-    (const char *)lbl_806D3744,
-    (const char *)lbl_806D374C,
-    (const char *)lbl_806D3754,
-    (const char *)lbl_806D375C,
-    (const char *)lbl_806D3764,
-    (const char *)lbl_806D376C,
-    (const char *)lbl_806D3774,
-    (const char *)lbl_806D377C,
-    (const char *)lbl_806D3784,
-    (const char *)lbl_806D378C,
-    (const char *)lbl_806D3794,
-    (const char *)lbl_806D379C,
-    (const char *)lbl_806D37A4,
-    (const char *)lbl_806D37AC,
-    (const char *)lbl_806D37B4,
-    (const char *)lbl_806D37BC,
-    (const char *)lbl_806D37C4,
-    (const char *)lbl_806D37CC,
-    (const char *)lbl_806D37D4,
-    (const char *)lbl_806D37DC,
-    (const char *)lbl_806D37E4,
-    (const char *)lbl_806D37EC,
-    (const char *)lbl_806D37F4,
-    (const char *)lbl_806D37FC,
-    (const char *)lbl_806D3804,
-    (const char *)lbl_806D380C,
-    (const char *)lbl_806D3814,
-    (const char *)lbl_806D381C,
-    (const char *)lbl_806D3824,
-    (const char *)lbl_806D382C,
-    (const char *)lbl_806D3834,
-    (const char *)lbl_806D383C,
-    (const char *)lbl_806D3844,
-    (const char *)lbl_806D384C,
-    (const char *)lbl_806D3854,
-    (const char *)lbl_806D385C,
-    (const char *)lbl_806D3864,
-    (const char *)lbl_806D386C,
-    (const char *)lbl_806D3874,
-    (const char *)lbl_806D387C,
-    (const char *)lbl_806D3884,
-    (const char *)lbl_806D388C,
-    (const char *)lbl_806D3894,
-    (const char *)lbl_806D389C,
-    (const char *)lbl_806D38A4,
-    (const char *)lbl_806D38AC,
-    (const char *)lbl_806D38B4,
-    (const char *)lbl_806D38BC,
-    (const char *)lbl_806D38C4,
-    (const char *)lbl_806D38CC,
-    (const char *)lbl_806D38D4,
-    (const char *)lbl_806D38DC,
-    (const char *)lbl_806D38E4,
-    (const char *)lbl_806D38EC,
-    (const char *)lbl_806D38F4,
-    (const char *)lbl_806D38FC,
-    (const char *)lbl_806D3904,
-    (const char *)lbl_806D390C,
-    (const char *)lbl_806D3914,
-    (const char *)lbl_806D391C,
-    (const char *)lbl_806D3924,
-    (const char *)lbl_806D392C,
-    (const char *)lbl_806D3934,
-    (const char *)lbl_806D393C,
-    (const char *)lbl_806D3944,
-    (const char *)lbl_806D394C,
-    (const char *)lbl_806D3954,
-    (const char *)lbl_806D395C,
-    (const char *)lbl_806D3964,
-    (const char *)lbl_806D396C,
-    (const char *)lbl_806D3974,
-    (const char *)lbl_806D397C,
-    (const char *)lbl_806D3984,
-    (const char *)lbl_806D398C,
-    (const char *)lbl_806D3994,
-    (const char *)lbl_806D399C,
-    (const char *)lbl_806D39A4,
-    (const char *)lbl_806D39AC,
-    (const char *)lbl_806D39B4,
-    (const char *)lbl_806D39BC,
-    (const char *)lbl_806D39C4,
-    (const char *)lbl_806D39CC,
-    (const char *)lbl_806D39D4,
-    (const char *)lbl_806D39DC,
-    (const char *)lbl_806D39E4,
-    (const char *)lbl_806D39EC,
-    (const char *)lbl_806D39F4,
-    (const char *)lbl_806D39FC,
-    (const char *)lbl_806D3A04,
-    (const char *)lbl_806D3A0C,
-    (const char *)lbl_806D3A14,
-    (const char *)lbl_806D3A1C,
-    (const char *)lbl_806D3A24,
-    (const char *)lbl_806D3A2C,
-    (const char *)lbl_806D3A34,
-    (const char *)lbl_806D3A3C,
-    (const char *)lbl_806D3A44,
-    (const char *)lbl_806D3A4C,
-    (const char *)lbl_806D3A54,
-    (const char *)lbl_806D3A5C,
-    (const char *)lbl_806D3A64,
-    (const char *)lbl_806D3A6C,
-    (const char *)lbl_806D3A74,
-    (const char *)lbl_806D3A7C,
-    (const char *)lbl_806D3A84,
-    (const char *)lbl_806D3A8C,
-    (const char *)lbl_806D3A94,
-    (const char *)lbl_806D3A9C,
-    (const char *)lbl_806D3AA4,
-    (const char *)lbl_806D3AAC,
-    (const char *)lbl_806D3AB4,
-    (const char *)lbl_806D3ABC,
-    (const char *)lbl_806D3AC4,
-    (const char *)lbl_806D3ACC,
-    (const char *)lbl_806D3AD4,
-    (const char *)lbl_806D3ADC,
-    (const char *)lbl_806D3AE4,
-    (const char *)lbl_806D3AEC,
-    (const char *)lbl_806D3AF4,
-    (const char *)lbl_806D3AFC,
-    (const char *)lbl_806D3B04,
-    (const char *)lbl_806D3B0C,
-    (const char *)lbl_806D3B14,
-    (const char *)lbl_806D3B1C,
-    (const char *)lbl_806D3B24,
-    (const char *)lbl_806D3B2C,
-    (const char *)lbl_806D3B34,
-    (const char *)lbl_806D3B3C,
-    (const char *)lbl_806D3B44,
-    (const char *)lbl_806D3B4C,
-    (const char *)lbl_806D3B54,
-    (const char *)lbl_806D3B5C,
-    (const char *)lbl_806D3B64,
-    (const char *)lbl_806D3B6C,
-    (const char *)lbl_806D3B74,
-    (const char *)lbl_806D3B7C,
-    (const char *)lbl_806D3B84,
-    (const char *)lbl_806D3B8C,
-    (const char *)lbl_806D3B94,
-    (const char *)lbl_806D3B9C,
-    (const char *)lbl_806D3BA4,
-    (const char *)lbl_806D3BAC,
-    (const char *)lbl_806D3BB4,
-    (const char *)lbl_806D3BBC,
-    (const char *)lbl_806D3BC4,
-    (const char *)lbl_806D3BCC,
-    (const char *)lbl_806D3BD4,
-    (const char *)lbl_806D3BDC,
-    (const char *)lbl_806D3BE4,
-    (const char *)lbl_806D3BEC,
-    (const char *)lbl_806D3BF4,
-    (const char *)lbl_806D3BFC,
-    (const char *)lbl_806D3C04,
-    (const char *)lbl_806D3C0C,
-    (const char *)lbl_806D3C14,
-    (const char *)lbl_806D3C1C,
-    (const char *)lbl_806D3C24,
-    (const char *)lbl_806D3C2C,
-    (const char *)lbl_806D3C34,
-    (const char *)lbl_806D3C3C,
-    (const char *)lbl_806D3C44,
-    (const char *)lbl_806D3C4C,
-    (const char *)lbl_806D3C54,
-    (const char *)lbl_806D3C5C,
-    (const char *)lbl_806D3C64,
-    (const char *)lbl_806D3C6C,
-    (const char *)lbl_806D3C74,
-    (const char *)lbl_806D3C7C,
-    (const char *)lbl_806D3C84,
+    (const char *)"\202\240\202\251",
+    (const char *)"\202\240\202\334",
+    (const char *)"\202\246\202\275",
+    (const char *)"\202\246\202\353",
+    (const char *)"\202\250\202\265",
+    (const char *)"\202\252\202\263",
+    (const char *)"\202\251\202\332",
+    (const char *)"\202\253\202\277",
+    (const char *)"\202\255\202\273",
+    (const char *)"\202\260\202\267",
+    (const char *)"\202\260\202\332",
+    (const char *)"\202\260\202\353",
+    (const char *)"\202\261\202\257",
+    (const char *)"\202\263\202\302",
+    (const char *)"\202\266\202\242",
+    (const char *)"\202\265\202\255",
+    (const char *)"\202\265\202\312",
+    (const char *)"\202\265\202\313",
+    (const char *)"\202\267\202\257",
+    (const char *)"\202\277\202\321",
+    (const char *)"\202\305\202\251",
+    (const char *)"\202\305\202\324",
+    (const char *)"\202\307\202\342",
+    (const char *)"\202\311\202\276",
+    (const char *)"\202\315\202\260",
+    (const char *)"\202\320\202\340",
+    (const char *)"\202\323\202\256",
+    (const char *)"\202\324\202\267",
+    (const char *)"\202\324\202\302",
+    (const char *)"\202\332\202\244",
+    (const char *)"\202\331\202\340",
+    (const char *)"\202\334\202\347",
+    (const char *)"\202\335\202\261",
+    (const char *)"\202\346\202\302",
+    (const char *)"\202\352\202\270",
+    (const char *)"\202Q\202\262\202\244",
+    (const char *)"\202\240\202\310\202\351",
+    (const char *)"\202\240\202\312\202\267",
+    (const char *)"\202\240\202\361\202\334",
+    (const char *)"\202\242\202\264\202\350",
+    (const char *)"\202\242\202\274\202\255",
+    (const char *)"\202\242\202\335\202\361",
+    (const char *)"\202\244\202\346\202\255",
+    (const char *)"\202\244\202\361\202\261",
+    (const char *)"\202\244\202\361\202\277",
+    (const char *)"\202\246\202O\202\277",
+    (const char *)"\202\246\202\217\202\277",
+    (const char *)"\202\246\202n\202\277",
+    (const char *)"\202\246\201~\202\277",
+    (const char *)"\202\246\201\226\202\277",
+    (const char *)"\202\246\201\236\202\277",
+    (const char *)"\202\246\202\242\202\270",
+    (const char *)"\202\246\202\353\202\242",
+    (const char *)"\202\246\202\353\202\267",
+    (const char *)"\202\250\202O\202\261",
+    (const char *)"\202\250\202\217\202\261",
+    (const char *)"\202\250\202n\202\261",
+    (const char *)"\202\250\201~\202\261",
+    (const char *)"\202\250\201\226\202\261",
+    (const char *)"\202\250\201\236\202\261",
+    (const char *)"\202\250\202\251\202\267",
+    (const char *)"\202\250\202\251\202\337",
+    (const char *)"\202\250\202\263\202\313",
+    (const char *)"\202\250\202\310\202\311",
+    (const char *)"\202\250\202\337\202\261",
+    (const char *)"\202\250\202\355\202\242",
+    (const char *)"\202\252\202\242\202\277",
+    (const char *)"\202\251\202\262\202\342",
+    (const char *)"\202\251\202\275\202\242",
+    (const char *)"\202\251\202\275\202\355",
+    (const char *)"\202\251\202\332\202\244",
+    (const char *)"\202\252\202\332\202\244",
+    (const char *)"\202\251\202\355\202\275",
+    (const char *)"\202\253\202\306\202\244",
+    (const char *)"\202\254\202\345\202\323",
+    (const char *)"\202\255\202\270\202\342",
+    (const char *)"\202\255\202\276\202\350",
+    (const char *)"\202\255\202\302\202\342",
+    (const char *)"\202\255\202\361\202\311",
+    (const char *)"\202\257\202\242\202\252",
+    (const char *)"\202\260\202\266\202\345",
+    (const char *)"\202\260\202\275\202\342",
+    (const char *)"\202\257\202\306\202\244",
+    (const char *)"\202\260\202\310\202\361",
+    (const char *)"\202\261\202\244\202\323",
+    (const char *)"\202\261\202\266\202\253",
+    (const char *)"\202\261\202\274\202\244",
+    (const char *)"\202\262\202\335\202\342",
+    (const char *)"\202\261\202\353\202\265",
+    (const char *)"\202\261\202\353\202\267",
+    (const char *)"\202\261\202\353\202\271",
+    (const char *)"\202\263\202\242\202\255",
+    (const char *)"\202\264\202\254\202\361",
+    (const char *)"\202\263\202\346\202\255",
+    (const char *)"\202\264\202\351\202\342",
+    (const char *)"\202\263\202\361\202\316",
+    (const char *)"\202\266\202\263\202\302",
+    (const char *)"\202\265\202\302\202\261",
+    (const char *)"\202\265\202\311\202\361",
+    (const char *)"\202\266\202\342\202\350",
+    (const char *)"\202\266\202\344\201[",
+    (const char *)"\202\265\202\344\202\255",
+    (const char *)"\202\265\202\347\202\261",
+    (const char *)"\202\267\202\334\202\275",
+    (const char *)"\202\271\202\242\202\253",
+    (const char *)"\202\271\202\242\202\265",
+    (const char *)"\202\271\202\336\202\265",
+    (const char *)"\202\273\202\277\202\361",
+    (const char *)"\202\275\202\263\202\302",
+    (const char *)"\202\277\202O\202\261",
+    (const char *)"\202\277\202\217\202\261",
+    (const char *)"\202\277\202n\202\261",
+    (const char *)"\202\277\201~\202\261",
+    (const char *)"\202\277\201\226\202\261",
+    (const char *)"\202\277\201\236\202\261",
+    (const char *)"\202\277\202O\202\333",
+    (const char *)"\202\277\202\217\202\333",
+    (const char *)"\202\277\202n\202\333",
+    (const char *)"\202\277\201~\202\333",
+    (const char *)"\202\277\201\226\202\333",
+    (const char *)"\202\277\201\236\202\333",
+    (const char *)"\202\277\202\255\202\321",
+    (const char *)"\202\277\202\261\202\244",
+    (const char *)"\202\277\202\266\202\345",
+    (const char *)"\202\277\202\267\202\266",
+    (const char *)"\202\277\202\345\202\361",
+    (const char *)"\202\277\202\346\202\361",
+    (const char *)"\202\277\202\361\202\260",
+    (const char *)"\202\277\202\361\202\261",
+    (const char *)"\202\277\202\361\202\316",
+    (const char *)"\202\277\202\361\202\333",
+    (const char *)"\202\302\202\361\202\332",
+    (const char *)"\202\304\202\261\202\253",
+    (const char *)"\202\305\202\302\202\277",
+    (const char *)"\202\306\202\246\202\253",
+    (const char *)"\202\307\202\251\202\275",
+    (const char *)"\202\307\202\261\202\244",
+    (const char *)"\202\306\202\261\202\342",
+    (const char *)"\202\306\202\263\202\302",
+    (const char *)"\202\307\202\266\202\361",
+    (const char *)"\202\307\202\340\202\350",
+    (const char *)"\202\307\202\340\202\351",
+    (const char *)"\202\306\202\351\202\261",
+    (const char *)"\202\307\202\352\202\242",
+    (const char *)"\202\310\202\242\202\277",
+    (const char *)"\202\310\202\250\202\361",
+    (const char *)"\202\310\202\277\202\267",
+    (const char *)"\202\311\202\252\202\240",
+    (const char *)"\202\311\202\252\201[",
+    (const char *)"\202\311\202\255\202\342",
+    (const char *)"\202\311\202\256\202\353",
+    (const char *)"\202\311\202\262\202\244",
+    (const char *)"\202\311\202\361\202\323",
+    (const char *)"\202\311\202\361\202\325",
+    (const char *)"\202\312\201[\202\307",
+    (const char *)"\202\314\202\244\202\323",
+    (const char *)"\202\315\202\240\202\323",
+    (const char *)"\202\315\201[\202\323",
+    (const char *)"\202\316\202\242\202\275",
+    (const char *)"\202\316\202\254\202\310",
+    (const char *)"\202\316\202\255\202\242",
+    (const char *)"\202\315\202\255\202\277",
+    (const char *)"\202\316\202\275\202\342",
+    (const char *)"\202\316\202\304\202\242",
+    (const char *)"\202\316\202\361\202\276",
+    (const char *)"\202\315\202\361\202\316",
+    (const char *)"\202\317\202\361\202\334",
+    (const char *)"\202\320\202\266\202\350",
+    (const char *)"\202\321\202\266\202\361",
+    (const char *)"\202\321\202\301\202\261",
+    (const char *)"\202\321\202\302\202\261",
+    (const char *)"\202\320\202\311\202\361",
+    (const char *)"\202\323\202\245\202\347",
+    (const char *)"\202\323\202\246\202\347",
+    (const char *)"\202\323\202\257\202\242",
+    (const char *)"\202\324\202\347\202\255",
+    (const char *)"\202\326\202\253\202\277",
+    (const char *)"\202\330\202\311\202\267",
+    (const char *)"\202\332\202\244\202\270",
+    (const char *)"\202\332\202\301\202\253",
+    (const char *)"\202\331\202\323\202\351",
+    (const char *)"\202\331\202\361\202\307",
+    (const char *)"\202\334\202O\202\261",
+    (const char *)"\202\334\202\217\202\261",
+    (const char *)"\202\334\202n\202\261",
+    (const char *)"\202\334\201~\202\261",
+    (const char *)"\202\334\201\226\202\261",
+    (const char *)"\202\334\201\236\202\261",
+    (const char *)"\202\334\202\342\202\255",
+    (const char *)"\202\334\202\361\202\260",
+    (const char *)"\202\334\202\361\202\261",
+    (const char *)"\202\335\202\324\202\361",
+    (const char *)"\202\336\202\271\202\242",
+    (const char *)"\202\337\202\251\202\257",
+    (const char *)"\202\337\202\255\202\347",
+    (const char *)"\202\337\202\361\202\267",
+    (const char *)"\202\342\202\255\202\264",
+    (const char *)"\202\342\202\261\202\324",
+    (const char *)"\202\342\202\316\202\242",
+    (const char *)"\202\346\202\316\202\242",
+    (const char *)"\202\346\202\350\202\337",
+    (const char *)"\202\352\202\242\202\325",
+    (const char *)"\202\353\202\244\202\316",
+    (const char *)"\202\353\202\267\202\257",
+    (const char *)"\202\355\202\254\202\310",
     (const char *)NameCheck_CardName_rodata_8031DC68,
     (const char *)NameCheck_CardName_rodata_8031DC74,
     (const char *)NameCheck_CardName_rodata_8031DC80,
@@ -8688,211 +7207,211 @@ static const char *const sBannedWords[1067] = {
     (const char *)NameCheck_CardName_rodata_8031E568,
     (const char *)NameCheck_CardName_rodata_8031E574,
     (const char *)NameCheck_CardName_rodata_8031E580,
-    (const char *)lbl_806D3C8C,
-    (const char *)lbl_806D3C94,
-    (const char *)lbl_806D3C9C,
-    (const char *)lbl_806D3CA4,
-    (const char *)lbl_806D3CAC,
-    (const char *)lbl_806D3CB4,
-    (const char *)lbl_806D3CBC,
-    (const char *)lbl_806D3CC4,
-    (const char *)lbl_806D3CCC,
-    (const char *)lbl_806D3CD4,
-    (const char *)lbl_806D3CDC,
-    (const char *)lbl_806D3CE4,
-    (const char *)lbl_806D3CEC,
-    (const char *)lbl_806D3CF4,
-    (const char *)lbl_806D3CFC,
-    (const char *)lbl_806D3D04,
-    (const char *)lbl_806D3D0C,
-    (const char *)lbl_806D3D14,
-    (const char *)lbl_806D3D1C,
-    (const char *)lbl_806D3D24,
-    (const char *)lbl_806D3D2C,
-    (const char *)lbl_806D3D34,
-    (const char *)lbl_806D3D3C,
-    (const char *)lbl_806D3D44,
-    (const char *)lbl_806D3D4C,
-    (const char *)lbl_806D3D54,
-    (const char *)lbl_806D3D5C,
-    (const char *)lbl_806D3D64,
-    (const char *)lbl_806D3D6C,
-    (const char *)lbl_806D3D74,
-    (const char *)lbl_806D3D7C,
-    (const char *)lbl_806D3D84,
-    (const char *)lbl_806D3D8C,
-    (const char *)lbl_806D3D94,
-    (const char *)lbl_806D3D9C,
-    (const char *)lbl_806D3DA4,
-    (const char *)lbl_806D3DAC,
-    (const char *)lbl_806D3DB4,
-    (const char *)lbl_806D3DBC,
-    (const char *)lbl_806D3DC4,
-    (const char *)lbl_806D3DCC,
-    (const char *)lbl_806D3DD4,
-    (const char *)lbl_806D3DDC,
-    (const char *)lbl_806D3DE4,
-    (const char *)lbl_806D3DEC,
-    (const char *)lbl_806D3DF4,
-    (const char *)lbl_806D3DFC,
-    (const char *)lbl_806D3E04,
-    (const char *)lbl_806D3E0C,
-    (const char *)lbl_806D3E14,
-    (const char *)lbl_806D3E1C,
-    (const char *)lbl_806D3E24,
-    (const char *)lbl_806D3E2C,
-    (const char *)lbl_806D3E34,
-    (const char *)lbl_806D3E3C,
-    (const char *)lbl_806D3E44,
-    (const char *)lbl_806D3E4C,
-    (const char *)lbl_806D3E54,
-    (const char *)lbl_806D3E5C,
-    (const char *)lbl_806D3E64,
-    (const char *)lbl_806D3E6C,
-    (const char *)lbl_806D3E74,
-    (const char *)lbl_806D3E7C,
-    (const char *)lbl_806D3E84,
-    (const char *)lbl_806D3E8C,
-    (const char *)lbl_806D3E94,
-    (const char *)lbl_806D3E9C,
-    (const char *)lbl_806D3EA4,
-    (const char *)lbl_806D3EAC,
-    (const char *)lbl_806D3EB4,
-    (const char *)lbl_806D3EBC,
-    (const char *)lbl_806D3EC4,
-    (const char *)lbl_806D3ECC,
-    (const char *)lbl_806D3ED4,
-    (const char *)lbl_806D3EDC,
-    (const char *)lbl_806D3EE4,
-    (const char *)lbl_806D3EEC,
-    (const char *)lbl_806D3EF4,
-    (const char *)lbl_806D3EFC,
-    (const char *)lbl_806D3F04,
-    (const char *)lbl_806D3F0C,
-    (const char *)lbl_806D3F14,
-    (const char *)lbl_806D3F1C,
-    (const char *)lbl_806D3F24,
-    (const char *)lbl_806D3F2C,
-    (const char *)lbl_806D3F34,
-    (const char *)lbl_806D3F3C,
-    (const char *)lbl_806D3F44,
-    (const char *)lbl_806D3F4C,
-    (const char *)lbl_806D3F54,
-    (const char *)lbl_806D3F5C,
-    (const char *)lbl_806D3F64,
-    (const char *)lbl_806D3F6C,
-    (const char *)lbl_806D3F74,
-    (const char *)lbl_806D3F7C,
-    (const char *)lbl_806D3F84,
-    (const char *)lbl_806D3F8C,
-    (const char *)lbl_806D3F94,
-    (const char *)lbl_806D3F9C,
-    (const char *)lbl_806D3FA4,
-    (const char *)lbl_806D3FAC,
-    (const char *)lbl_806D3FB4,
-    (const char *)lbl_806D3FBC,
-    (const char *)lbl_806D3FC4,
-    (const char *)lbl_806D3FCC,
-    (const char *)lbl_806D3FD4,
-    (const char *)lbl_806D3FDC,
-    (const char *)lbl_806D3FE4,
-    (const char *)lbl_806D3FEC,
-    (const char *)lbl_806D3FF4,
-    (const char *)lbl_806D3FFC,
-    (const char *)lbl_806D4004,
-    (const char *)lbl_806D400C,
-    (const char *)lbl_806D4014,
-    (const char *)lbl_806D401C,
-    (const char *)lbl_806D4024,
-    (const char *)lbl_806D402C,
-    (const char *)lbl_806D4034,
-    (const char *)lbl_806D403C,
-    (const char *)lbl_806D4044,
-    (const char *)lbl_806D404C,
-    (const char *)lbl_806D4054,
-    (const char *)lbl_806D405C,
-    (const char *)lbl_806D4064,
-    (const char *)lbl_806D406C,
-    (const char *)lbl_806D4074,
-    (const char *)lbl_806D407C,
-    (const char *)lbl_806D4084,
-    (const char *)lbl_806D408C,
-    (const char *)lbl_806D4094,
-    (const char *)lbl_806D409C,
-    (const char *)lbl_806D40A4,
-    (const char *)lbl_806D40AC,
-    (const char *)lbl_806D40B4,
-    (const char *)lbl_806D40BC,
-    (const char *)lbl_806D40C4,
-    (const char *)lbl_806D40CC,
-    (const char *)lbl_806D40D4,
-    (const char *)lbl_806D40DC,
-    (const char *)lbl_806D40E4,
-    (const char *)lbl_806D40EC,
-    (const char *)lbl_806D40F4,
-    (const char *)lbl_806D40FC,
-    (const char *)lbl_806D4104,
-    (const char *)lbl_806D410C,
-    (const char *)lbl_806D4114,
-    (const char *)lbl_806D411C,
-    (const char *)lbl_806D4124,
-    (const char *)lbl_806D412C,
-    (const char *)lbl_806D4134,
-    (const char *)lbl_806D413C,
-    (const char *)lbl_806D4144,
-    (const char *)lbl_806D414C,
-    (const char *)lbl_806D4154,
-    (const char *)lbl_806D415C,
-    (const char *)lbl_806D4164,
-    (const char *)lbl_806D416C,
-    (const char *)lbl_806D4174,
-    (const char *)lbl_806D417C,
-    (const char *)lbl_806D4184,
-    (const char *)lbl_806D418C,
-    (const char *)lbl_806D4194,
-    (const char *)lbl_806D419C,
-    (const char *)lbl_806D41A4,
-    (const char *)lbl_806D41AC,
-    (const char *)lbl_806D41B4,
-    (const char *)lbl_806D41BC,
-    (const char *)lbl_806D41C4,
-    (const char *)lbl_806D41CC,
-    (const char *)lbl_806D41D4,
-    (const char *)lbl_806D41DC,
-    (const char *)lbl_806D41E4,
-    (const char *)lbl_806D41EC,
-    (const char *)lbl_806D41F4,
-    (const char *)lbl_806D41FC,
-    (const char *)lbl_806D4204,
-    (const char *)lbl_806D420C,
-    (const char *)lbl_806D4214,
-    (const char *)lbl_806D421C,
-    (const char *)lbl_806D4224,
-    (const char *)lbl_806D422C,
-    (const char *)lbl_806D4234,
-    (const char *)lbl_806D423C,
-    (const char *)lbl_806D4244,
-    (const char *)lbl_806D424C,
-    (const char *)lbl_806D4254,
-    (const char *)lbl_806D425C,
-    (const char *)lbl_806D4264,
-    (const char *)lbl_806D426C,
-    (const char *)lbl_806D4274,
-    (const char *)lbl_806D427C,
-    (const char *)lbl_806D4284,
-    (const char *)lbl_806D428C,
-    (const char *)lbl_806D4294,
-    (const char *)lbl_806D429C,
-    (const char *)lbl_806D42A4,
-    (const char *)lbl_806D42AC,
-    (const char *)lbl_806D42B4,
-    (const char *)lbl_806D42BC,
-    (const char *)lbl_806D42C4,
-    (const char *)lbl_806D42CC,
-    (const char *)lbl_806D42D4,
-    (const char *)lbl_806D42DC,
-    (const char *)lbl_806D42E4,
-    (const char *)lbl_806D42EC,
+    (const char *)"\203A\203J",
+    (const char *)"\203A\203}",
+    (const char *)"\203G\203^",
+    (const char *)"\203G\203\215",
+    (const char *)"\203I\203V",
+    (const char *)"\203K\203T",
+    (const char *)"\203J\203{",
+    (const char *)"\203L\203`",
+    (const char *)"\203N\203\\",
+    (const char *)"\203Q\203X",
+    (const char *)"\203Q\203{",
+    (const char *)"\203Q\203\215",
+    (const char *)"\203R\203P",
+    (const char *)"\203T\203c",
+    (const char *)"\203W\203C",
+    (const char *)"\203V\203N",
+    (const char *)"\203V\203k",
+    (const char *)"\203V\203l",
+    (const char *)"\203X\203P",
+    (const char *)"\203`\203r",
+    (const char *)"\203f\203J",
+    (const char *)"\203f\203u",
+    (const char *)"\203h\203\204",
+    (const char *)"\203j\203_",
+    (const char *)"\203n\203Q",
+    (const char *)"\203q\203\202",
+    (const char *)"\203t\203O",
+    (const char *)"\203u\203X",
+    (const char *)"\203u\203c",
+    (const char *)"\203{\203E",
+    (const char *)"\203z\203\202",
+    (const char *)"\203}\203\211",
+    (const char *)"\203~\203R",
+    (const char *)"\203\210\203c",
+    (const char *)"\203\214\203Y",
+    (const char *)"\202Q\203S\203E",
+    (const char *)"\203A\203i\203\213",
+    (const char *)"\203A\203k\203X",
+    (const char *)"\203A\203\223\203}",
+    (const char *)"\203C\203U\203\212",
+    (const char *)"\203C\203]\203N",
+    (const char *)"\203C\203~\203\223",
+    (const char *)"\203E\203\210\203N",
+    (const char *)"\203E\203\223\203R",
+    (const char *)"\203E\203\223\203`",
+    (const char *)"\203G\202O\203`",
+    (const char *)"\203G\202\217\203`",
+    (const char *)"\203G\202n\203`",
+    (const char *)"\203G\201~\203`",
+    (const char *)"\203G\201\226\203`",
+    (const char *)"\203G\201\236\203`",
+    (const char *)"\203G\203C\203Y",
+    (const char *)"\203G\203\215\203C",
+    (const char *)"\203G\203\215\203X",
+    (const char *)"\203I\202O\203R",
+    (const char *)"\203I\202\217\203R",
+    (const char *)"\203I\202n\203R",
+    (const char *)"\203I\201~\203R",
+    (const char *)"\203I\201\226\203R",
+    (const char *)"\203I\201\236\203R",
+    (const char *)"\203I\203J\203X",
+    (const char *)"\203I\203J\203\201",
+    (const char *)"\203I\203T\203l",
+    (const char *)"\203I\203i\203j",
+    (const char *)"\203I\203\201\203R",
+    (const char *)"\203I\203\217\203C",
+    (const char *)"\203K\203C\203`",
+    (const char *)"\203J\203S\203\204",
+    (const char *)"\203J\203^\203C",
+    (const char *)"\203J\203^\203\217",
+    (const char *)"\203J\203{\203E",
+    (const char *)"\203K\203{\203E",
+    (const char *)"\203J\203\217\203^",
+    (const char *)"\203L\203g\203E",
+    (const char *)"\203M\203\207\203t",
+    (const char *)"\203N\203Y\203\204",
+    (const char *)"\203N\203_\203\212",
+    (const char *)"\203N\203c\203\204",
+    (const char *)"\203N\203\223\203j",
+    (const char *)"\203P\203C\203K",
+    (const char *)"\203Q\203W\203\207",
+    (const char *)"\203Q\203^\203\204",
+    (const char *)"\203P\203g\203E",
+    (const char *)"\203Q\203i\203\223",
+    (const char *)"\203R\203E\203t",
+    (const char *)"\203R\203W\203L",
+    (const char *)"\203R\203]\203E",
+    (const char *)"\203S\203~\203\204",
+    (const char *)"\203R\203\215\203V",
+    (const char *)"\203R\203\215\203X",
+    (const char *)"\203R\203\215\203Z",
+    (const char *)"\203T\203C\203N",
+    (const char *)"\203U\203M\203\223",
+    (const char *)"\203T\203\210\203N",
+    (const char *)"\203U\203\213\203\204",
+    (const char *)"\203T\203\223\203o",
+    (const char *)"\203W\203T\203c",
+    (const char *)"\203V\203c\203R",
+    (const char *)"\203V\203j\203\223",
+    (const char *)"\203W\203\204\203\212",
+    (const char *)"\203W\203\206\201[",
+    (const char *)"\203V\203\206\203N",
+    (const char *)"\203V\203\211\203R",
+    (const char *)"\203X\203}\203^",
+    (const char *)"\203Z\203C\203L",
+    (const char *)"\203Z\203C\203V",
+    (const char *)"\203Z\203\200\203V",
+    (const char *)"\203\\\203`\203\223",
+    (const char *)"\203^\203T\203c",
+    (const char *)"\203`\202O\203R",
+    (const char *)"\203`\202\217\203R",
+    (const char *)"\203`\202n\203R",
+    (const char *)"\203`\201~\203R",
+    (const char *)"\203`\201\226\203R",
+    (const char *)"\203`\201\236\203R",
+    (const char *)"\203`\202O\203|",
+    (const char *)"\203`\202\217\203|",
+    (const char *)"\203`\202n\203|",
+    (const char *)"\203`\201~\203|",
+    (const char *)"\203`\201\226\203|",
+    (const char *)"\203`\201\236\203|",
+    (const char *)"\203`\203N\203r",
+    (const char *)"\203`\203R\203E",
+    (const char *)"\203`\203W\203\207",
+    (const char *)"\203`\203X\203W",
+    (const char *)"\203`\203\207\203\223",
+    (const char *)"\203`\203\210\203\223",
+    (const char *)"\203`\203\223\203Q",
+    (const char *)"\203`\203\223\203R",
+    (const char *)"\203`\203\223\203o",
+    (const char *)"\203`\203\223\203|",
+    (const char *)"\203c\203\223\203{",
+    (const char *)"\203e\203R\203L",
+    (const char *)"\203f\203c\203`",
+    (const char *)"\203g\203G\203L",
+    (const char *)"\203h\203J\203^",
+    (const char *)"\203h\203R\203E",
+    (const char *)"\203g\203R\203\204",
+    (const char *)"\203g\203T\203c",
+    (const char *)"\203h\203W\203\223",
+    (const char *)"\203h\203\202\203\212",
+    (const char *)"\203h\203\202\203\213",
+    (const char *)"\203g\203\213\203R",
+    (const char *)"\203h\203\214\203C",
+    (const char *)"\203i\203C\203`",
+    (const char *)"\203i\203I\203\223",
+    (const char *)"\203i\203`\203X",
+    (const char *)"\203j\203K\203A",
+    (const char *)"\203j\203K\201[",
+    (const char *)"\203j\203N\203\204",
+    (const char *)"\203j\203O\203\215",
+    (const char *)"\203j\203S\203E",
+    (const char *)"\203j\203\223\203t",
+    (const char *)"\203j\203\223\203v",
+    (const char *)"\203k\201[\203h",
+    (const char *)"\203m\203E\203t",
+    (const char *)"\203n\203A\203t",
+    (const char *)"\203n\201[\203t",
+    (const char *)"\203o\203C\203^",
+    (const char *)"\203o\203M\203i",
+    (const char *)"\203o\203N\203C",
+    (const char *)"\203n\203N\203`",
+    (const char *)"\203o\203^\203\204",
+    (const char *)"\203o\203e\203C",
+    (const char *)"\203o\203\223\203_",
+    (const char *)"\203n\203\223\203o",
+    (const char *)"\203p\203\223\203}",
+    (const char *)"\203q\203W\203\212",
+    (const char *)"\203r\203W\203\223",
+    (const char *)"\203r\203b\203R",
+    (const char *)"\203r\203c\203R",
+    (const char *)"\203q\203j\203\223",
+    (const char *)"\203t\203F\203\211",
+    (const char *)"\203t\203G\203\211",
+    (const char *)"\203t\203P\203C",
+    (const char *)"\203u\203\211\203N",
+    (const char *)"\203w\203L\203`",
+    (const char *)"\203y\203j\203X",
+    (const char *)"\203{\203E\203Y",
+    (const char *)"\203{\203b\203L",
+    (const char *)"\203z\203t\203\213",
+    (const char *)"\203z\203\223\203h",
+    (const char *)"\203}\202O\203R",
+    (const char *)"\203}\202\217\203R",
+    (const char *)"\203}\202n\203R",
+    (const char *)"\203}\201~\203R",
+    (const char *)"\203}\201\226\203R",
+    (const char *)"\203}\201\236\203R",
+    (const char *)"\203}\203\204\203N",
+    (const char *)"\203}\203\223\203Q",
+    (const char *)"\203}\203\223\203R",
+    (const char *)"\203~\203u\203\223",
+    (const char *)"\203\200\203Z\203C",
+    (const char *)"\203\201\203J\203P",
+    (const char *)"\203\201\203N\203\211",
+    (const char *)"\203\201\203\223\203X",
+    (const char *)"\203\204\203N\203U",
+    (const char *)"\203\204\203R\203u",
+    (const char *)"\203\204\203o\203C",
+    (const char *)"\203\210\203o\203C",
+    (const char *)"\203\210\203\212\203\201",
+    (const char *)"\203\214\203C\203v",
+    (const char *)"\203\215\203E\203o",
+    (const char *)"\203\215\203X\203P",
+    (const char *)"\203\217\203M\203i",
     (const char *)NameCheck_CardName_rodata_8031E58C,
     (const char *)NameCheck_CardName_rodata_8031E598,
     (const char *)NameCheck_CardName_rodata_8031E5A4,
@@ -9091,67 +7610,67 @@ static const char *const sBannedWords[1067] = {
     (const char *)NameCheck_CardName_rodata_8031EE8C,
     (const char *)NameCheck_CardName_rodata_8031EE98,
     (const char *)NameCheck_CardName_rodata_8031EEA4,
-    (const char *)lbl_806D42F4,
-    (const char *)lbl_806D42FC,
-    (const char *)lbl_806D4304,
-    (const char *)lbl_806D430C,
-    (const char *)lbl_806D4314,
-    (const char *)lbl_806D431C,
-    (const char *)lbl_806D4324,
-    (const char *)lbl_806D432C,
-    (const char *)lbl_806D4334,
-    (const char *)lbl_806D433C,
-    (const char *)lbl_806D4344,
-    (const char *)lbl_806D434C,
-    (const char *)lbl_806D4354,
-    (const char *)lbl_806D435C,
-    (const char *)lbl_806D4364,
-    (const char *)lbl_806D436C,
-    (const char *)lbl_806D4374,
-    (const char *)lbl_806D437C,
-    (const char *)lbl_806D4384,
-    (const char *)lbl_806D438C,
-    (const char *)lbl_806D4394,
-    (const char *)lbl_806D439C,
-    (const char *)lbl_806D43A4,
-    (const char *)lbl_806D43AC,
-    (const char *)lbl_806D43B4,
-    (const char *)lbl_806D43BC,
-    (const char *)lbl_806D43C4,
-    (const char *)lbl_806D43CC,
-    (const char *)lbl_806D43D4,
-    (const char *)lbl_806D43DC,
-    (const char *)lbl_806D43E4,
-    (const char *)lbl_806D43EC,
-    (const char *)lbl_806D43F4,
-    (const char *)lbl_806D43FC,
-    (const char *)lbl_806D4404,
-    (const char *)lbl_806D440C,
-    (const char *)lbl_806D4414,
-    (const char *)lbl_806D441C,
-    (const char *)lbl_806D4424,
-    (const char *)lbl_806D442C,
-    (const char *)lbl_806D4434,
-    (const char *)lbl_806D443C,
-    (const char *)lbl_806D4444,
-    (const char *)lbl_806D444C,
-    (const char *)lbl_806D4454,
-    (const char *)lbl_806D445C,
-    (const char *)lbl_806D4464,
-    (const char *)lbl_806D446C,
-    (const char *)lbl_806D4474,
-    (const char *)lbl_806D447C,
-    (const char *)lbl_806D4484,
-    (const char *)lbl_806D448C,
-    (const char *)lbl_806D4494,
-    (const char *)lbl_806D449C,
-    (const char *)lbl_806D44A4,
-    (const char *)lbl_806D44AC,
-    (const char *)lbl_806D44B4,
-    (const char *)lbl_806D44BC,
-    (const char *)lbl_806D44C4,
-    (const char *)lbl_806D44CC,
-    (const char *)lbl_806D44D4,
+    (const char *)"\202U\202X",
+    (const char *)"\202e\202m",
+    (const char *)"\202e\202t",
+    (const char *)"\201\226\201\226\202r",
+    (const char *)"\201~\201~\202r",
+    (const char *)"\201\226\202r\202r",
+    (const char *)"\201~\202r\202r",
+    (const char *)"\201\227\202r\202r",
+    (const char *)"\202`\202j\202`",
+    (const char *)"\202`\202k\202j",
+    (const char *)"\202`\202l\202`",
+    (const char *)"\202`\202m\202n",
+    (const char *)"\202`\202q\202r",
+    (const char *)"\202`\202r\202r",
+    (const char *)"\202`\202t\202l",
+    (const char *)"\202`\202y\202y",
+    (const char *)"\202a\202h\202s",
+    (const char *)"\202a\202t\202l",
+    (const char *)"\202b\202`\202y",
+    (const char *)"\202b\202h\202t",
+    (const char *)"\202b\202n\202m",
+    (const char *)"\202b\202t\202k",
+    (const char *)"\202b\202t\202l",
+    (const char *)"\202c\202h\202b",
+    (const char *)"\202c\202h\202j",
+    (const char *)"\202c\202n\202n",
+    (const char *)"\202c\202p\202m",
+    (const char *)"\202d\202s\202`",
+    (const char *)"\202e\202`\202f",
+    (const char *)"\202e\202b\202j",
+    (const char *)"\202e\202t\202b",
+    (const char *)"\202e\202t\202j",
+    (const char *)"\202f\202h\202`",
+    (const char *)"\202g\202t\202q",
+    (const char *)"\202h\202q\202`",
+    (const char *)"\202i\202`\202o",
+    (const char *)"\202j\202j\202j",
+    (const char *)"\202k\202r\202c",
+    (const char *)"\202l\202q\202c",
+    (const char *)"\202m\202h\202f",
+    (const char *)"\202m\202h\202o",
+    (const char *)"\202m\202n\202a",
+    (const char *)"\202n\202r\202h",
+    (const char *)"\202o\202b\202d",
+    (const char *)"\202o\202d\202n",
+    (const char *)"\202o\202h\202o",
+    (const char *)"\202o\202h\202r",
+    (const char *)"\202o\202j\202j",
+    (const char *)"\202o\202k\202n",
+    (const char *)"\202o\202m\202u",
+    (const char *)"\202o\202n\202n",
+    (const char *)"\202o\202r\202r",
+    (const char *)"\202q\202`\202e",
+    (const char *)"\202r\202d\202w",
+    (const char *)"\202r\202g\202s",
+    (const char *)"\202r\202n\202a",
+    (const char *)"\202r\202t\202b",
+    (const char *)"\202s\202h\202s",
+    (const char *)"\202t\202s\202`",
+    (const char *)"\202u\202`\202e",
+    (const char *)"\202v\202m\202j",
     (const char *)NameCheck_CardName_rodata_8031EEB0,
     (const char *)NameCheck_CardName_rodata_8031EEBC,
     (const char *)NameCheck_CardName_rodata_8031EEC8,
@@ -9223,67 +7742,67 @@ static const char *const sBannedWords[1067] = {
     (const char *)NameCheck_CardName_rodata_8031F1E0,
     (const char *)NameCheck_CardName_rodata_8031F1EC,
     (const char *)NameCheck_CardName_rodata_8031F1F8,
-    (const char *)lbl_806D42F4,
-    (const char *)lbl_806D44DC,
-    (const char *)lbl_806D44E4,
-    (const char *)lbl_806D44EC,
-    (const char *)lbl_806D44F4,
-    (const char *)lbl_806D44FC,
-    (const char *)lbl_806D4504,
-    (const char *)lbl_806D450C,
-    (const char *)lbl_806D4514,
-    (const char *)lbl_806D451C,
-    (const char *)lbl_806D4524,
-    (const char *)lbl_806D452C,
-    (const char *)lbl_806D4534,
-    (const char *)lbl_806D453C,
-    (const char *)lbl_806D4544,
-    (const char *)lbl_806D454C,
-    (const char *)lbl_806D4554,
-    (const char *)lbl_806D455C,
-    (const char *)lbl_806D4564,
-    (const char *)lbl_806D456C,
-    (const char *)lbl_806D4574,
-    (const char *)lbl_806D457C,
-    (const char *)lbl_806D4584,
-    (const char *)lbl_806D458C,
-    (const char *)lbl_806D4594,
-    (const char *)lbl_806D459C,
-    (const char *)lbl_806D45A4,
-    (const char *)lbl_806D45AC,
-    (const char *)lbl_806D45B4,
-    (const char *)lbl_806D45BC,
-    (const char *)lbl_806D45C4,
-    (const char *)lbl_806D45CC,
-    (const char *)lbl_806D45D4,
-    (const char *)lbl_806D45DC,
-    (const char *)lbl_806D45E4,
-    (const char *)lbl_806D45EC,
-    (const char *)lbl_806D45F4,
-    (const char *)lbl_806D45FC,
-    (const char *)lbl_806D4604,
-    (const char *)lbl_806D460C,
-    (const char *)lbl_806D4614,
-    (const char *)lbl_806D461C,
-    (const char *)lbl_806D4624,
-    (const char *)lbl_806D462C,
-    (const char *)lbl_806D4634,
-    (const char *)lbl_806D463C,
-    (const char *)lbl_806D4644,
-    (const char *)lbl_806D464C,
-    (const char *)lbl_806D4654,
-    (const char *)lbl_806D465C,
-    (const char *)lbl_806D4664,
-    (const char *)lbl_806D466C,
-    (const char *)lbl_806D4674,
-    (const char *)lbl_806D467C,
-    (const char *)lbl_806D4684,
-    (const char *)lbl_806D468C,
-    (const char *)lbl_806D4694,
-    (const char *)lbl_806D469C,
-    (const char *)lbl_806D46A4,
-    (const char *)lbl_806D46AC,
-    (const char *)lbl_806D46B4,
+    (const char *)"\202U\202X",
+    (const char *)"\202\206\202\216",
+    (const char *)"\202\206\202\225",
+    (const char *)"\201\226\201\226\202\223",
+    (const char *)"\201~\201~\202\223",
+    (const char *)"\201\226\202\223\202\223",
+    (const char *)"\201~\202\223\202\223",
+    (const char *)"\201\227\202\223\202\223",
+    (const char *)"\202\201\202\213\202\201",
+    (const char *)"\202\201\202\214\202\213",
+    (const char *)"\202\201\202\215\202\201",
+    (const char *)"\202\201\202\216\202\217",
+    (const char *)"\202\201\202\222\202\223",
+    (const char *)"\202\201\202\223\202\223",
+    (const char *)"\202\201\202\225\202\215",
+    (const char *)"\202\201\202\232\202\232",
+    (const char *)"\202\202\202\211\202\224",
+    (const char *)"\202\202\202\225\202\215",
+    (const char *)"\202\203\202\201\202\232",
+    (const char *)"\202\203\202\211\202\225",
+    (const char *)"\202\203\202\217\202\216",
+    (const char *)"\202\203\202\225\202\214",
+    (const char *)"\202\203\202\225\202\215",
+    (const char *)"\202\204\202\211\202\203",
+    (const char *)"\202\204\202\211\202\213",
+    (const char *)"\202\204\202\217\202\217",
+    (const char *)"\202\204\202\221\202\216",
+    (const char *)"\202\205\202\224\202\201",
+    (const char *)"\202\206\202\201\202\207",
+    (const char *)"\202\206\202\203\202\213",
+    (const char *)"\202\206\202\225\202\203",
+    (const char *)"\202\206\202\225\202\213",
+    (const char *)"\202\207\202\211\202\201",
+    (const char *)"\202\210\202\225\202\222",
+    (const char *)"\202\211\202\222\202\201",
+    (const char *)"\202\212\202\201\202\220",
+    (const char *)"\202\213\202\213\202\213",
+    (const char *)"\202\214\202\223\202\204",
+    (const char *)"\202\215\202\222\202\204",
+    (const char *)"\202\216\202\211\202\207",
+    (const char *)"\202\216\202\211\202\220",
+    (const char *)"\202\216\202\217\202\202",
+    (const char *)"\202\217\202\223\202\211",
+    (const char *)"\202\220\202\203\202\205",
+    (const char *)"\202\220\202\205\202\217",
+    (const char *)"\202\220\202\211\202\220",
+    (const char *)"\202\220\202\211\202\223",
+    (const char *)"\202\220\202\213\202\213",
+    (const char *)"\202\220\202\214\202\217",
+    (const char *)"\202\220\202\216\202\226",
+    (const char *)"\202\220\202\217\202\217",
+    (const char *)"\202\220\202\223\202\223",
+    (const char *)"\202\222\202\201\202\206",
+    (const char *)"\202\223\202\205\202\230",
+    (const char *)"\202\223\202\210\202\224",
+    (const char *)"\202\223\202\217\202\202",
+    (const char *)"\202\223\202\225\202\203",
+    (const char *)"\202\224\202\211\202\224",
+    (const char *)"\202\225\202\224\202\201",
+    (const char *)"\202\226\202\201\202\206",
+    (const char *)"\202\227\202\216\202\213",
     (const char *)NameCheck_CardName_rodata_8031F204,
     (const char *)NameCheck_CardName_rodata_8031F210,
     (const char *)NameCheck_CardName_rodata_8031F21C,
@@ -9379,6 +7898,982 @@ static const NameCharacterSets sCharacterSets[10] = {
 
 
 
+/* ==== RaceData_8009BEF4.c ==== */
+#define g_raceSlotCounters ((int *)g_raceSlotCounters)
+/* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
+extern const unsigned int SetCourseParams_rodata_80320604[6];
+/* --- owned .sdata 0x806CF100..0x806CF130 --- */
+void *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
+int g_cupId = 1;
+int SetCourseParams_data_806CF10C = -1;
+int g_itemChoiceMode = 1;
+int g_currentSceneState = 2;
+int g_kartVariant = -1;
+int g_kartStartSlot = -1;
+int g_spawnedKartCount = 8;
+unsigned char g_rendererGateFlag = 1;
+unsigned char g_namCamFlag = 1;
+int g_courseObjectLap = -1;
+int g_syncCupId = -1;
+void *g_debugDaytimeLabels[163] = {
+    (void *)&"DAYTIME",
+    (void *)&"EVENING",
+    (void *)&"NIGHT",
+    (void *)&SetCourseParams_rodata_80320604,
+    (void *)TEXT_WORD('E', 'R', 'R', 'O'),
+    (void *)TEXT_WORD('R', '!', ' ', 'N'),
+    (void *)TEXT_WORD('o', ' ', 's', 't'),
+    (void *)TEXT_WORD('a', 'g', 'e', ' '),
+    (void *)TEXT_WORD('n', 'u', 'm', 'b'),
+    (void *)TEXT_WORD('e', 'r', '.', 0),
+    (void *)TEXT_WORD('E', 'R', 'R', 'O'),
+    (void *)TEXT_WORD('R', '!', ' ', 'N'),
+    (void *)TEXT_WORD('o', ' ', 's', 't'),
+    (void *)TEXT_WORD('a', 'g', 'e', ' '),
+    (void *)TEXT_WORD('t', 'y', 'p', 'e'),
+    (void *)TEXT_WORD('.', 0, 0, 0),
+    (void *)0x2B,
+    (void *)0x2D,
+    (void *)0x39,
+    (void *)0x2B,
+    (void *)0x5D,
+    (void *)0x39,
+    (void *)0x2D,
+    (void *)0x5C,
+    (void *)0x73,
+    (void *)0x5D,
+    (void *)0x5B,
+    (void *)0x71,
+    (void *)0x73,
+    (void *)0x71,
+    (void *)0x3C,
+    (void *)0x73,
+    (void *)0x71,
+    (void *)0x3C,
+    (void *)0x73,
+    (void *)0x71,
+    (void *)0x3C,
+    (void *)0x73,
+    (void *)0x71,
+    (void *)0x3C,
+    (void *)0x73,
+    (void *)0x71,
+    (void *)0x3C,
+    (void *)0x39,
+    (void *)0x5B,
+    (void *)0x4E,
+    (void *)0x3D,
+    (void *)0x4E,
+    (void *)0x3E,
+    (void *)0x8,
+    (void *)0x22,
+    (void *)0x2B,
+    (void *)0x3E,
+    (void *)0x22,
+    (void *)0x1B,
+    (void *)0x3E,
+    (void *)0x22,
+    (void *)0x1B,
+    (void *)0x3E,
+    (void *)0x22,
+    (void *)0x1B,
+    (void *)0x3E,
+    (void *)0x22,
+    (void *)0x1B,
+    (void *)0x3E,
+    (void *)0x22,
+    (void *)0x1B,
+    (void *)0x3D,
+    (void *)0x2D,
+    (void *)0x5C,
+    (void *)0x2B,
+    (void *)0x32,
+    (void *)0x69,
+    (void *)0x46,
+    (void *)0x50,
+    (void *)0x40,
+    (void *)0x69,
+    (void *)0x40,
+    (void *)0x6C,
+    (void *)0x69,
+    (void *)0x40,
+    (void *)0x6C,
+    (void *)0x69,
+    (void *)0x40,
+    (void *)0x6C,
+    (void *)0x69,
+    (void *)0x40,
+    (void *)0x6C,
+    (void *)0x69,
+    (void *)0x40,
+    (void *)0x6C,
+    (void *)0x39,
+    (void *)0x5B,
+    (void *)0x4A,
+    (void *)0x31,
+    (void *)0x2E,
+    (void *)0x32,
+    (void *)0x1A,
+    (void *)0x46,
+    (void *)0x50,
+    (void *)0x31,
+    (void *)0x1A,
+    (void *)0x19,
+    (void *)0x31,
+    (void *)0x1A,
+    (void *)0x19,
+    (void *)0x31,
+    (void *)0x1A,
+    (void *)0x19,
+    (void *)0x31,
+    (void *)0x1A,
+    (void *)0x19,
+    (void *)0x31,
+    (void *)0x1A,
+    (void *)0x19,
+    (void *)0x2B,
+    (void *)0x39,
+    (void *)0x32,
+    (void *)0x72,
+    (void *)0x4E,
+    (void *)0x46,
+    (void *)0x72,
+    (void *)0x54,
+    (void *)0x8,
+    (void *)0x72,
+    (void *)0x54,
+    (void *)0x1C,
+    (void *)0x72,
+    (void *)0x54,
+    (void *)0x1C,
+    (void *)0x72,
+    (void *)0x54,
+    (void *)0x1C,
+    (void *)0x72,
+    (void *)0x54,
+    (void *)0x1C,
+    (void *)0x72,
+    (void *)0x54,
+    (void *)0x1C,
+    (void *)0x3D,
+    (void *)0x2D,
+    (void *)0x5C,
+    (void *)0x17,
+    (void *)0x17,
+    (void *)0x17,
+    (void *)0x8,
+    (void *)0x8,
+    (void *)0x8,
+    (void *)0x3D,
+    (void *)0x3E,
+    (void *)0x3F,
+    (void *)0x3D,
+    (void *)0x3E,
+    (void *)0x3F,
+    (void *)0x3D,
+    (void *)0x3E,
+    (void *)0x3F,
+    (void *)0x3D,
+    (void *)0x3E,
+    (void *)0x3F,
+    (void *)0x3D,
+    (void *)0x3E,
+    (void *)0x3F
+};
+/* Race/course data accessors (0x8009BEF4..0x8009CBFC): display buffers,
+ * race result ranking, the per-course data table (g_courseParamTable, indexed
+ * [cup][longRound], with per-reverse and per-variant sub-arrays), kart
+ * slots and debug overlay labels. */
+
+#include "game/types/Vec3f.h"
+
+#include "game/types/RankEntry.h"
+
+
+
+#include "game/types/CharacterData.h"
+
+extern int g_timerModeEnabled;
+extern int g_gameMode;
+extern void *g_courseScene3D;
+extern void *g_playerCarObj;
+
+
+
+extern void *g_debugLongRoundLabels[2];
+extern void *g_debugCupLabels[17];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+static inline Vec3f *GetStartPositionPtr(int i)
+{
+    if (i < 0) {
+        return 0;
+    }
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    return &g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startPos[i];
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void SetReverseRoundFlag(int v)
+{
+    g_reverseRoundFlag = v;
+}
+
+void *DebugOverlay_GetCupLabel(int i)
+{
+    if (i <= -1) {
+        i = g_cupId;
+    }
+    if (i >= 17) {
+        return 0;
+    }
+    return g_debugCupLabels[i];
+}
+
+void *DebugOverlay_GetLongRoundLabel(int i)
+{
+    if (i <= -1) {
+        i = g_longRoundFlag;
+    }
+    if (i >= 2) {
+        return 0;
+    }
+    return g_debugLongRoundLabels[i];
+}
+
+void *DebugOverlay_GetDaytimeLabel(int i)
+{
+    if (i <= -1) {
+        i = g_courseVariantIdx;
+    }
+    if (i >= 4) {
+        return 0;
+    }
+    return g_debugDaytimeLabels[i];
+}
+
+int SetTimerModeEnabled(int v)
+{
+    g_timerModeEnabled = v;
+    return 1;
+}
+
+int IsTimerModeEnabled(void)
+{
+    return g_timerModeEnabled;
+}
+
+void RaceSlot_ResetAll(void)
+{
+    int i;
+
+    for (i = 0; i < 8; i++) {
+        g_raceKartSlots[i].driverId = -1;
+        g_raceKartSlots[i].charId = -1;
+        g_raceKartSlots[i].field8 = 1;
+        g_raceKartSlots[i].items[0] = 0x24;
+        g_raceKartSlots[i].items[1] = 0x25;
+        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].kartVariant = 0;
+        g_raceSlotCounters[i] = 0;
+    }
+}
+
+int RaceSlot_InitSlot(int i, int driver, int chara, int f8, int fc)
+{
+    if (i < 0 || i >= 8) {
+        return 0;
+    }
+    if (driver < 0 || driver >= 8) {
+        return 0;
+    }
+    if (chara < 0 || chara >= 15) {
+        return 0;
+    }
+    g_raceKartSlots[i].driverId = driver;
+    g_raceKartSlots[i].charId = chara;
+    g_raceKartSlots[i].field8 = f8;
+    g_raceKartSlots[i].fieldC = fc;
+    g_raceKartSlots[i].kartVariant = 0;
+    return 1;
+}
+
+int RaceSlot_SetItemSlotByte(int i, int slot, unsigned char v)
+{
+    if (i < 0 || i >= 8) {
+        return 0;
+    }
+    if (slot < 0 || slot >= 3) {
+        return 0;
+    }
+    g_raceKartSlots[i].items[slot] = v;
+    return 1;
+}
+
+int RaceSlot_SetDriverPtr(int i, int v)
+{
+    if (i < 0 || i >= 8) {
+        return 0;
+    }
+    g_raceKartSlots[i].kartVariant = v;
+    return 1;
+}
+
+int GetKartSlotKartVariant(int i)
+{
+    if (i < 0 || i >= 8) {
+        return 0;
+    }
+    return g_raceKartSlots[i].kartVariant;
+}
+
+int RaceSlot_GetDriverId(int i)
+{
+    if (i < 0 || i >= 8) {
+        return -1;
+    }
+    return g_raceKartSlots[i].driverId;
+}
+
+int GetKartSlotCharId(int i)
+{
+    if (i < 0 || i >= 8) {
+        return -1;
+    }
+    return g_raceKartSlots[i].charId;
+}
+
+CharacterData *GetCharacterDataEntry(int i)
+{
+    if (i < 0 || i >= 15) {
+        return 0;
+    }
+    return (CharacterData *)&g_characterDataTable[i];
+}
+
+void *GetCharacterName(int i)
+{
+    if (i < 0 || i >= 15) {
+        return 0;
+    }
+    return g_characterDataTable[i].name;
+}
+
+void *GetKartModelNameEntry(int chara, int kart)
+{
+    int k;
+
+    if (chara < 0 || chara >= 15) {
+        return 0;
+    }
+    k = kart;
+    if (kart == -1) {
+        k = 0;
+    }
+    if (kart == 3) {
+        k = 2;
+    }
+    return RaceScene_GetPerspFovyForCup_data_80401118[k][chara];
+}
+
+int GetKartStartSlot(int driver)
+{
+    int i;
+
+    if (driver <= -1 || driver >= 6) {
+        return -1;
+    }
+    for (i = 0; i < 8; i++) {
+        if (driver == g_raceKartSlots[i].driverId) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int GetStartPosition(int i, float *x, float *y, float *z)
+{
+    Vec3f *p = GetStartPositionPtr(i);
+
+    if (p == 0) {
+        return 0;
+    }
+    if (x != 0) {
+        *x = p->x;
+    }
+    if (y != 0) {
+        *y = p->y;
+    }
+    if (z != 0) {
+        *z = p->z;
+    }
+    return 1;
+}
+
+float GetCourseStartYaw(void)
+{
+    if (g_cupId < 0) {
+        return 0.0f;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0.0f;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startYaw;
+}
+
+void *GetCollisionBinFilename(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    if (g_courseVariantIdx < 0) {
+        return 0;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].collisionBin[g_courseVariantIdx];
+}
+
+void *GetJointNameTable(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].jointNames[g_courseVariantIdx];
+}
+
+void *GetCollisionFilename(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].collision[g_courseVariantIdx];
+}
+
+void *GetCourseObjectTable(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].objectTable[g_courseVariantIdx];
+}
+
+void *GetCourseModelFilename(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    if (g_timerModeEnabled == 0) {
+        return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].model[g_courseVariantIdx];
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].modelTimer[g_courseVariantIdx];
+}
+
+void *GetFinishLineSegment(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].finishLine;
+}
+
+void *CourseVariantTableLookup(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    if (g_courseVariantIdx < 0) {
+        return 0;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].variantTable[g_courseVariantIdx];
+}
+
+/* Despite the name: the course's item box placement table, passed to
+ * SoundDriver_GetOrCreate (= clItemBoxManager_GetOrCreate). */
+void *GetCourseBgmEntry(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    if (g_courseVariantIdx < 0) {
+        return 0;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].itemBoxes[g_courseVariantIdx];
+}
+
+void *GetCoinSpawnTable(void)
+{
+    int cup = g_cupId - 1;
+    int cc = g_ccClass == 2;
+    int lr = g_longRoundFlag;
+    int rev = g_reverseRoundFlag;
+
+    if (cup < 0) {
+        return 0;
+    }
+    if (lr < 0) {
+        return 0;
+    }
+    if (rev < 0) {
+        return 0;
+    }
+    if (cc < 0) {
+        return 0;
+    }
+    if (g_gameMode == 1) {
+        return g_courseCoinTables[cup][lr][rev][cc];
+    }
+    return g_courseCoinTables[cup][lr][rev][0];
+}
+
+void *GetCourseBgmFilePath(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    if (g_courseVariantIdx < 0) {
+        return 0;
+    }
+    return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].bgmPath;
+}
+
+int IsRaceStarted(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    return g_raceStarted;
+}
+
+void SetRaceStartFlag(unsigned char v)
+{
+    if (g_cupId < 0) {
+        return;
+    }
+    if (g_longRoundFlag < 0) {
+        return;
+    }
+    g_raceStarted = v;
+}
+
+void *GetCourseScene3D(void)
+{
+    return g_courseScene3D;
+}
+
+void SetCourseScene3D(void *p)
+{
+    g_courseScene3D = p;
+}
+
+void *GetPlayerCarObject(void)
+{
+    return g_playerCarObj;
+}
+
+void SetPlayerCarObject(void *p)
+{
+    g_playerCarObj = p;
+}
+
+RaceContextSlot *GetRaceContextPtr(void)
+{
+    return g_raceContexts.slots;
+}
+
+int RaceResult_InsertSortedRank(int a, int b, float score, float time)
+{
+    RankEntry *e;
+    int off;
+    int i;
+    int j;
+
+    off = g_longRoundFlag * 0x50;
+    e = (RankEntry *)((unsigned char *)g_raceResultRankEntries + off);
+
+    for (i = 0; i < 5; i++) {
+        if (0.0f == e[i].time || time <= e[i].time) {
+            break;
+        }
+    }
+    if (i >= 5) {
+        return -1;
+    }
+    if (i != 4) {
+        for (j = 4; j > i; j--) {
+            e[j].a = e[j - 1].a;
+            e[j].b = e[j - 1].b;
+            e[j].score = e[j - 1].score;
+            e[j].time = e[j - 1].time;
+        }
+    }
+    e[i].a = a;
+    {
+        unsigned char *u = (unsigned char *)g_raceResultRankEntries;
+        RankEntry *t;
+
+        u += off;
+        t = (RankEntry *)u + i;
+        t->b = b;
+        t->score = score;
+        t->time = time;
+    }
+    return i;
+}
+
+RankEntry *RaceResult_GetRankEntry(int i)
+{
+    if (i < 0 || i >= 5) {
+        return 0;
+    }
+    return &g_raceResultRankEntries[g_longRoundFlag][i];
+}
+
+void RaceResult_StoreLatest(int a, int b, float score, float time)
+{
+    g_latestRaceResult.entry.a = a;
+    g_latestRaceResult.entry.b = b;
+    g_latestRaceResult.entry.score = score;
+    g_latestRaceResult.entry.time = time;
+}
+
+void SetRaceResultLatestPtr(void *p)
+{
+    g_raceResultLatest = p;
+}
+
+int GetDisplayBufferIndex(void)
+{
+    return g_backupData.cabinet - 1;
+}
+
+void *GetDisplayContext(int i)
+{
+    if (i < 0 || i > 3) {
+        return 0;
+    }
+    return g_displayContextBanks + (i << 15);
+}
+
+#undef g_raceSlotCounters
+
+/* ==== VSMode_SeedRandomItemSequence.c ==== */
+/* VSMode_SeedRandomItemSequence (0x8009BDC0): fill `count` consecutive kart
+ * slots starting at `slot` with CPU drivers (driverId 6) whose characters are
+ * drawn at random without repetition from the 13 selectable characters;
+ * `exclude` (the player's character) is never drawn. Returns the next slot. */
+
+extern int rand(void);
+
+static inline void KartSlot_Set(int i, int driver, int chr)
+{
+    if (i < 0 || i >= 8 || chr < 0 || chr >= 15) {
+        return;
+    }
+    g_raceKartSlots[i].driverId = driver;
+    g_raceKartSlots[i].charId = chr;
+    g_raceKartSlots[i].field8 = 1;
+    g_raceKartSlots[i].fieldC = 0;
+    g_raceKartSlots[i].kartVariant = 0;
+}
+
+#pragma use_lmw_stmw on
+int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
+{
+    unsigned char used[13];
+    int i;
+    int chr;
+
+    for (i = 0; i < 13; i++) {
+        used[i] = 0;
+    }
+    used[exclude] = 1;
+    for (i = 0; i < count; i++) {
+        do {
+            chr = rand() % 13;
+        } while (used[chr]);
+        used[chr] = 1;
+        KartSlot_Set(slot, 6, chr);
+        slot++;
+    }
+    return slot;
+}
+
+
+/* ==== RankSlot_AppendOrUpdate.c ==== */
+typedef struct RankSlotTime {
+    unsigned short v[5];
+} RankSlotTime;
+
+
+int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *time,
+                            unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
+                            float f20, float f24, int index)
+{
+    int slot = g_rankSlotCount;
+    RankSlot *p;
+
+    if (index > -1) {
+        slot = index;
+    }
+    if (slot >= 8) {
+        return -1;
+    }
+    p = &g_rankSlots[slot];
+    g_rankSlotCount = slot + 1;
+    p->active = kart;
+    p->slot = a1;
+    p->character = a2;
+    p->flag18 = b18;
+    p->flag19 = b19;
+    p->icon = a1c;
+    p->value20 = f20;
+    p->value24 = f24;
+    p->enabled = b28;
+    if (time == 0) {
+        p->name[0] = 0;
+    } else {
+        p->name[0] = time->v[0];
+        p->name[1] = time->v[1];
+        p->name[2] = time->v[2];
+        p->name[3] = time->v[3];
+        p->name[4] = time->v[4];
+        p->name[5] = 0;
+    }
+    return slot;
+}
+
+
+/* ==== RaceSys_8009BAC4.c ==== */
+/* Race/session accessors and setters (0x8009BAC4..0x8009BD04). */
+
+extern int g_raceFrameCounterLo2digits;
+extern int g_kartVariant;
+
+
+
+
+
+
+
+
+
+
+RankSlot *RankSlot_GetByIndex(int i)
+{
+    if (i < 0 || i >= 8) {
+        return 0;
+    }
+    return &g_rankSlots[i];
+}
+
+void ItemUse_ResetAllKartUseSlots(void)
+{
+    int i;
+
+    for (i = 0; i < 8; i++) {
+        RankSlot *s = &g_rankSlots[i];
+        s->active = 0;
+        s->name[0] = 0;
+        s->slot = -1;
+        s->character = -1;
+        s->flag18 = 0;
+        s->flag19 = 0;
+        s->icon = 0;
+        s->value20 = 0.0f;
+        s->value24 = 0.0f;
+        s->enabled = 1;
+    }
+    g_rankSlotCount = 0;
+}
+
+void SetSyncTarget(int v)
+{
+    g_currentSceneState = v;
+}
+
+void SetLocalPcbRole(int role)
+{
+    g_localPcbRole = role;
+    g_isPcbHost = role == 1;
+}
+
+int PcbRole_PromoteToClientConfirmed(int arg)
+{
+    if (g_localPcbRole < 2 || g_localPcbRole > 4) {
+        return 0;
+    }
+    g_localPcbRole = 5;
+    return arg;
+}
+
+void SetKartVariant(int v)
+{
+    g_kartVariant = v;
+}
+
+void SetCardVolumeFlagByte(unsigned char v)
+{
+    g_cardUse = v;
+}
+
+int BattleRoulette_TickAndGetCounter(void)
+{
+    if (g_gameMode == 2) {
+        g_raceFrameCounterLo2digits++;
+    }
+    return g_raceFrameCounterLo2digits;
+}
+
+int Input_IsItemButtonPressed(int buttons)
+{
+    if ((g_currentSceneState == 4 || g_currentSceneState == 5) && (buttons & 0x2000)) {
+        return 1;
+    }
+    if (buttons & 0xC000) {
+        return 1;
+    }
+    return 0;
+}
+
+
+
+/* ==== RaceScene_GetPerspFovyForCup ==== */
+float RaceScene_GetPerspFovyForCup(void)
+{
+    if (g_cupId < 0) {
+        return 0.0f;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0.0f;
+    }
+    if (g_courseVariantIdx < 0) {
+        return 0.0f;
+    }
+    switch (g_cupId) {
+    case 2:
+        return g_cupFarPlanes2[g_longRoundFlag][g_courseVariantIdx];
+    case 3:
+        return g_cupFarPlanes3[g_longRoundFlag][g_courseVariantIdx];
+    case 4:
+        return g_cupFarPlanes4[g_longRoundFlag][g_courseVariantIdx];
+    case 5:
+        return g_cupFarPlanes5[g_longRoundFlag][g_courseVariantIdx];
+    case 6:
+        return g_cupFarPlanes6[g_longRoundFlag][g_courseVariantIdx];
+    }
+    return 65535.0f;
+}
+
+/* ==== TaMode_GetDemoCameraBookend ==== */
+/* Race/session accessors and setters (0x8009B98C..0x8009B9D0). */
+
+#include "game/types/RankSlot.h"
+
+
+void *TaMode_GetDemoCameraBookend(void)
+{
+    if (g_cupId < 0) {
+        return 0;
+    }
+    if (g_longRoundFlag < 0) {
+        return 0;
+    }
+    return (unsigned char *)g_taDemoCameraBookends + g_cupId * 0x30 + g_longRoundFlag * 0x18;
+}
+
+/* ==== card-name check ==== */
+#include "game/types/text_word.h"
+/* NameCheck: card-name filter (0x80099994..0x8009B98C), merged from
+ * NameCheck_CardName.c + NameCheck_ScanBanned.c.
+ *
+ * Both functions address their tables through this TU's .rodata section
+ * anchor (0x80318270, +0x10000 for offsets past 32K), so the TU owns the whole
+ * pool 0x80318270..0x80320960; the tables and strings the code reads are
+ * static objects, everything referenced from other TUs keeps its global name.
+ * docs/mwcc_internals.md "Vreg numbering" (NameCheck_CardName).
+ */
+#include "game/NameCheck_ScanBanned_private.h"
+
+extern NameCode *wcscpy(NameCode *, const NameCode *);
+extern void DebugPrintf(const char *, ...);
+extern unsigned int wcslen(const unsigned short *);
+extern unsigned char NameCheck_ScanBannedWords(unsigned short *);
+
+
+
 extern int strcmp(const void *, const void *);
 extern int strncmp(const void *, const void *, unsigned int);
 extern void *strstr(const void *, const void *);
@@ -9386,54 +8881,31 @@ extern void *strcpy(void *, const void *);
 extern void *strcat(void *, const void *);
 #include "game/types/namecode_str.h"
 /* The bracket pairs and the separators the banned-word scan looks for. */
-extern char lbl_806D46E4[];
-extern char lbl_806D46E8[];
-extern char lbl_806D46EC[];
-extern char lbl_806D46F0[];
-extern char lbl_806D46F4[];
-extern char lbl_806D46F8[];
-extern char lbl_806D46FC[];
-extern char lbl_806D4700[];
-extern char lbl_806D4704[];
-extern char lbl_806D4708[];
-extern char lbl_806D470C[];
-extern char lbl_806D4710[];
-extern char lbl_806D4714[];
-extern char lbl_806D471C[];
-extern char lbl_806D4720[];
-extern char lbl_806D4728[];
-extern char lbl_806D472C[];
-extern char lbl_806D4730[];
-extern char lbl_806D4734[];
-extern char lbl_806D4738[];
-extern char lbl_806D473C[];
 NameDelimiterPair g_nameDelimiterPairs[12] = {
-    { (char *)lbl_806D46E4, (char *)lbl_806D46E8 },
-    { (char *)lbl_806D46EC, (char *)lbl_806D46F0 },
-    { (char *)lbl_806D46E8, (char *)lbl_806D46F0 },
-    { (char *)lbl_806D46E8, (char *)lbl_806D46F4 },
-    { (char *)lbl_806D46F8, (char *)lbl_806D46F0 },
-    { (char *)lbl_806D46FC, (char *)lbl_806D4700 },
-    { (char *)lbl_806D4704, (char *)lbl_806D4708 },
-    { (char *)lbl_806D4700, (char *)lbl_806D4708 },
-    { (char *)lbl_806D4700, (char *)lbl_806D470C },
-    { (char *)lbl_806D4710, (char *)lbl_806D4708 },
-    { (char *)lbl_806D4714, (char *)lbl_806D471C },
-    { (char *)lbl_806D4720, (char *)lbl_806D4728 }
+    { (char *)"\202\246", (char *)"\202\277" },
+    { (char *)"\202\250", (char *)"\202\261" },
+    { (char *)"\202\277", (char *)"\202\261" },
+    { (char *)"\202\277", (char *)"\202\333" },
+    { (char *)"\202\334", (char *)"\202\261" },
+    { (char *)"\203G", (char *)"\203`" },
+    { (char *)"\203I", (char *)"\203R" },
+    { (char *)"\203`", (char *)"\203R" },
+    { (char *)"\203`", (char *)"\203|" },
+    { (char *)"\203}", (char *)"\203R" },
+    { (char *)"\202r\202g", (char *)"\202s" },
+    { (char *)"\202\223\202\210", (char *)"\202\224" }
 };
 char *g_bannedNameWords[5] = {
-    (char *)lbl_806D472C,
-    (char *)lbl_806D4730,
-    (char *)lbl_806D4734,
-    (char *)lbl_806D4738,
-    (char *)lbl_806D473C
+    (char *)"\201\226",
+    (char *)"\201~",
+    (char *)"\201\236",
+    (char *)"\202O",
+    (char *)"\202n"
 };
+/* The marks counted in front of a bracketed part: full-width "*", "@" and
+ * the multiplication sign. */
+static const NameCode sNameMarks[4] = { 0x8196, 0x8197, 0x817E, 0 };
 
-extern const NameCode lbl_806D4740[4];
-extern const char lbl_806D4750[4];
-extern const NameCode lbl_806D4754[2], lbl_806D4758[4]; /* patterns: NameCode strings */
-extern const char lbl_806D4760[8], lbl_806D4768[8], lbl_806D4770[8];
-extern const char lbl_806D4778[8], lbl_806D4780[8], lbl_806D4788[8];
 
 static inline NameBool contains(unsigned int c, const NameCode *set, int count)
 {
@@ -9535,11 +9007,11 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     }
 
 #define PRINT_PARTS() \
-    DebugPrintf(lbl_806D4768, parts[0]); \
-    DebugPrintf(lbl_806D4770, parts[1]); \
-    DebugPrintf(lbl_806D4778, parts[2]); \
-    DebugPrintf(lbl_806D4780, parts[3]); \
-    DebugPrintf(lbl_806D4788, parts[4])
+    DebugPrintf("no1:%s\n", parts[0]); \
+    DebugPrintf("no2:%s\n", parts[1]); \
+    DebugPrintf("no3:%s\n", parts[2]); \
+    DebugPrintf("no4:%s\n", parts[3]); \
+    DebugPrintf("no5:%s\n", parts[4])
 
 #define CHECK_WORD_V(W, WORD) \
     for (W = 0; W < 1067; W++) { \
@@ -9552,11 +9024,11 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     for (k = 0; k < 5; k++) { \
         memset(first, 0, 12); \
         NAMECODE_STRCPY(first, parts[k]); \
-        DebugPrintf(lbl_806D4750, first); \
+        DebugPrintf("%s\n", first); \
         CHECK_WORD(first); \
         for (j = k + 1; j < 5; j++) { \
             NAMECODE_STRCAT(first, parts[j]); \
-            DebugPrintf(lbl_806D4750, first); \
+            DebugPrintf("%s\n", first); \
             CHECK_WORD(first); \
         } \
     } \
@@ -9631,7 +9103,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 for (p = open + 1; *p != *close; p++) {
                     NameBool found;
                     single[0] = *p; single[1] = 0;
-                    DebugPrintf(lbl_806D4750, single);
+                    DebugPrintf("%s\n", single);
                     found = 0;
                     for (j = 0; j < 25; j++) {
                         if (*p == symbols[j]) { found = 1; break; }
@@ -9651,13 +9123,13 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             }
         }
     }
-    open = (NameCode *)NAMECODE_STRSTR(buf, lbl_806D4754);
+    open = (NameCode *)NAMECODE_STRSTR(buf, "\202\162");
     if (open) {
         NameCode *p; int count; NameBool prefix_found; const NameCode *q; NameBool found; int j; const NameCode *set; int bcount;
         count = 0; prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {
-                if (*p == lbl_806D4740[j]) { count++; break; }
+                if (*p == sNameMarks[j]) { count++; break; }
             }
             prefix_found = 0;
             for (j = 0; j < 25; j++) {
@@ -9683,14 +9155,14 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             if (!found) return 1;
         }
     }
-    open = (NameCode *)NAMECODE_STRSTR(buf, lbl_806D4758);
-    DebugPrintf(lbl_806D4760, open);
+    open = (NameCode *)NAMECODE_STRSTR(buf, "\202\162\202\162");
+    DebugPrintf("SS: %s\n", open);
     if (open) {
         NameCode *p; int count; NameBool prefix_found; const NameCode *q; NameBool found; int j; const NameCode *set; int bcount;
         count = 0; prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {
-                if (*p == lbl_806D4740[j]) { count++; break; }
+                if (*p == sNameMarks[j]) { count++; break; }
             }
             prefix_found = 0;
             for (j = 0; j < 25; j++) {

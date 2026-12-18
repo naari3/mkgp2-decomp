@@ -1,28 +1,14 @@
 /*
  * extlib.cpp (the original name, from the __assert in
  * GXChannel_PushChannelColors): game-side copies of sysdolphin helpers
- * (HSD_TExpSetReg) and the GXChannel object, 0x8007D0D4..0x8007DC08.
+ * (HSD_TExpSetReg) and the GXChannel object, 0x8007D11C..0x8007DC08.
  */
-#define CLSCENEINTERFACE_WEAK_TABLE
-#include "game/types/clSceneInterface.h"
-
-/*
- * Assumed, not in the target: the original TU emitted the weak
- * clSceneInterface table (0x803FE0C8, the copy mwld kept for the whole game),
- * its record and name, and its destructor first in .text, so something here
- * used the class. The linker dead-stripped that user; this stands in for it.
- * The virtual (unqualified) destructor call makes the compiler emit the weak
- * destructor right after it, as in the target; without exceptions so that
- * it has no extab entry, which the target does not have either.
- */
-#pragma exceptions off
-void SceneInterfaceUser(clSceneInterface *p)
-{
-    p->~clSceneInterface();
-}
-#pragma exceptions reset
-
 extern "C" {
+
+/* Heap the texture palettes are loaded into (texPalette.cpp is its only
+ * user), -1 = the current heap. Defined here: it lies in .sdata right behind
+ * the unit in front of this file and ahead of every later unit's. */
+int g_texPaletteHeap = -1;
 
 /* ==== was GXChannel_PushTransform.c ==== */
 /* GXChannel_PushTransform @ 0x8007D11C: draw a bound GX channel with a
@@ -50,11 +36,8 @@ typedef enum PObjSetupFlag {
 #define GX_TEXMTX0 30
 #define GX_MTX3x4 0
 
-/* 1 (SETUP_NORMAL), read from memory: a constant another file defines. It
- * stands with a second one (lbl_806D2FB0, read by texPalette.cpp) between
- * the pools of DrawNamCamImage.c and of this file, so they are probably the
- * data of a file without code. */
-extern const PObjSetupFlag lbl_806D2FB4;
+/* 1 (SETUP_NORMAL), read from memory: texconfig.cpp defines it. */
+extern const PObjSetupFlag g_lightingSetupFlags;
 
 extern void PSMTXCopy(Mtx src, Mtx dst);
 extern u32 PSMTXInvXpose(Mtx src, Mtx dst);
@@ -99,7 +82,7 @@ int GXChannel_PushTransform(GXChannel *self, Mtx mtx)
 
     flags = SETUP_NONE;
     if (jobj->flags & JOBJ_LIGHTING) {
-        flags = lbl_806D2FB4;
+        flags = g_lightingSetupFlags;
     }
     if (_HSD_TObjGetCurrentByType(0, TEX_COORD_REFLECTION)) {
         flags = (PObjSetupFlag)(flags | SETUP_NORMAL | SETUP_REFLECTION);

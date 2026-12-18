@@ -116,9 +116,6 @@ extern const float lbl_806D3010, lbl_806D3014, lbl_806D3018, lbl_806D301C;
 extern const float lbl_806D3028, lbl_806D3038, lbl_806D303C, lbl_806D3040;
 extern const float lbl_806D3044, lbl_806D3048, lbl_806D304C, lbl_806D3050;
 extern const double lbl_806D3020, lbl_806D3030;
-extern const Vec TransitionEffect_rodata_80311CA0[];
-extern float g_carRouletteCamAngle;
-extern signed char g_carRouletteCamAngleInit;
 void *GetCourseScene3D();
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 void Object_SetJObjPositionXYZ(void *, float, float, float);
@@ -130,7 +127,6 @@ GXTexObj *BackupBuffer_InitAsTexture();
 float Saturate_Double(float, float, float);
 }
 #include "game/types/TransitionTextureVertex.h"
-extern "C" TransitionTextureVertex g_carRouletteQuadVerts[16];
 
 static inline void ScreenProjection(Mtx44 projection)
 {
@@ -141,13 +137,71 @@ static inline void ScreenProjection(Mtx44 projection)
                   0.0f, 1.0f);
     GXSetScissor(0, 0, 640, 480);
 }
-static inline void ScreenCamera(Mtx view, const Vec *camera, int index, double angle)
+/* One look-at camera per effect. Each helper has its own eye, up and target
+ * initializers: the compiler makes a function's initializer templates when
+ * it reads the function, so the eighteen vectors at .rodata 0x80311CA0 stand
+ * in the order of these definitions, not in the order of the calls, and
+ * the flash and the quad pass share the three of FlashCamera. */
+static inline void IrisCamera(Mtx view, double angle)
 {
-    Vec eye = camera[index];
-    Vec up = camera[index + 1];
+    Vec eye = { 0.0f, 0.0f, -300.0f };
+    Vec up = { 0.0f, 0.0f, 0.0f };
     up.x = (float)cos(angle);
     up.y = -(float)sin(angle);
-    Vec target = camera[index + 2];
+    Vec target = { 0.0f, 0.0f, 0.0f };
+    C_MTXLookAt(view, &eye, &up, &target);
+    GXLoadPosMtxImm(view, 0);
+}
+static inline void FadeCamera(Mtx view)
+{
+    Vec eye = { 0.0f, 0.0f, -300.0f };
+    static float angle = 9e+01f;
+    Vec up = { 0.0f, 0.0f, 0.0f };
+    up.x = (float)cos((float)(0.017453292519943295 * angle));
+    up.y = -(float)sin((float)(0.017453292519943295 * angle));
+    Vec target = { 0.0f, 0.0f, 0.0f };
+    C_MTXLookAt(view, &eye, &up, &target);
+    GXLoadPosMtxImm(view, 0);
+}
+static inline void ShakeCamera(Mtx view)
+{
+    Vec eye = { 0.0f, 0.0f, -300.0f };
+    static float angle = 9e+01f;
+    Vec up = { 0.0f, 0.0f, 0.0f };
+    up.x = (float)cos((float)(0.017453292519943295 * angle));
+    up.y = -(float)sin((float)(0.017453292519943295 * angle));
+    Vec target = { 0.0f, 0.0f, 0.0f };
+    C_MTXLookAt(view, &eye, &up, &target);
+    GXLoadPosMtxImm(view, 0);
+}
+static inline void FlashCamera(Mtx view, double angle)
+{
+    Vec eye = { 0.0f, 0.0f, -300.0f };
+    Vec up = { 0.0f, 0.0f, 0.0f };
+    up.x = (float)cos(angle);
+    up.y = -(float)sin(angle);
+    Vec target = { 0.0f, 0.0f, 0.0f };
+    C_MTXLookAt(view, &eye, &up, &target);
+    GXLoadPosMtxImm(view, 0);
+}
+static inline void RouletteQuadCamera(Mtx view, double angle)
+{
+    Vec eye = { 0.0f, 0.0f, -300.0f };
+    Vec up = { 0.0f, 0.0f, 0.0f };
+    up.x = (float)cos(angle);
+    up.y = -(float)sin(angle);
+    Vec target = { 0.0f, 0.0f, 0.0f };
+    C_MTXLookAt(view, &eye, &up, &target);
+    GXLoadPosMtxImm(view, 0);
+}
+static inline void RouletteOverlayCamera(Mtx view)
+{
+    Vec eye = { 0.0f, 0.0f, -300.0f };
+    static float angle = 9e+01f;
+    Vec up = { 0.0f, 0.0f, 0.0f };
+    up.x = (float)cos((float)(0.017453292519943295 * angle));
+    up.y = -(float)sin((float)(0.017453292519943295 * angle));
+    Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, 0);
 }
@@ -186,9 +240,6 @@ extern "C" {
 void OverlayView_Setup(int);
 void NamCamTexture_Restore(void *);
 void HSD_StateInvalidate(unsigned long);
-extern float g_transitionCamAngle3, g_transitionCamAngle6;
-extern signed char g_transitionCamAngle3Init, g_transitionCamAngle6Init;
-extern TransitionTextureVertex g_transitionQuadVerts[16];
 }
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *);
 
@@ -227,7 +278,25 @@ static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned cha
 static inline void ScreenTableQuad(float ox, float oy)
 {
     GXBegin(GX_QUADS, GX_VTXFMT0, 16);
-    TransitionTextureVertex *v = g_transitionQuadVerts;
+    static TransitionTextureVertex verts[16] = {
+        { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
+        { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 210.0f, 250.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 270.0f, 250.0f, 270.0f, 0xFFFFFF40 },
+        { 390.0f, 270.0f, 390.0f, 270.0f, 0xFFFFFF40 },
+        { 645.0f, 485.0f, 635.0f, 475.0f, 0xFFFFFFF0 },
+        { -5.0f, 485.0f, 5.0f, 475.0f, 0xFFFFFFF0 },
+        { 250.0f, 210.0f, 250.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 270.0f, 250.0f, 270.0f, 0xFFFFFF40 },
+        { -5.0f, 485.0f, 5.0f, 475.0f, 0xFFFFFFF0 },
+        { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, 485.0f, 635.0f, 475.0f, 0xFFFFFFF0 },
+        { 390.0f, 270.0f, 390.0f, 270.0f, 0xFFFFFF40 },
+        { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 }
+    };
+    TransitionTextureVertex *v = verts;
     for (int i = 0; i < 16; ++i) {
         ScreenPosition((v[0].x - 3.2e+02f) + ox, (v[0].y - 2.4e+02f) + oy);
         *(volatile unsigned int *)0xCC008000 = v[0].color;
@@ -235,23 +304,12 @@ static inline void ScreenTableQuad(float ox, float oy)
         ++v;
     }
 }
-static inline void ScreenRotatedCamera(Mtx view, const Vec *camera, int index, float *angle, signed char *initialized)
-{
-    Vec eye = camera[index];
-    if (!*initialized) { *initialized = 1; *angle = 9e+01f; }
-    Vec up = camera[index + 1];
-    up.x = (float)cos((float)(0.017453292519943295 * *angle));
-    up.y = -(float)sin((float)(0.017453292519943295 * *angle));
-    Vec target = camera[index + 2];
-    C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
-}
-static inline void ScreenFlashSetup(const Vec *camera)
+static inline void ScreenFlashSetup()
 {
     Mtx44 projection3;
     Mtx view3;
     ScreenProjection(projection3);
-    ScreenCamera(view3, camera, 9, 1.5707963705062866);
+    FlashCamera(view3, 1.5707963705062866);
 }
 
 
@@ -321,23 +379,14 @@ extern "C" int ShadowBillboard_SetEffectParams(TransitionEffectView *self, int m
     return 1;
 }
 
-/* The view transform goes through a null-checking helper. The check on
- * &position folds away, but it splits the block, so the camera table base
- * stays in a saved register from the top of the function (no
- * opt_propagation pragma needed). */
-static inline void TransformToView(MtxPtr m, Vec *v)
-{
-    if (v) PSMTXMultVec(m, v, v);
-}
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self, float fade, float angle)
 {
-    const Vec *camera = TransitionEffect_rodata_80311CA0;
     MtxPtr matrix = CObj_GetProjMatrix_Cached(GetCourseScene3D());
     Vec position;
     position.x = 0.0f;
     position.y = 0.0f;
     position.z = (-5e+02f) * fade + (-1e+03f) * (1.0f - fade);
-    TransformToView(matrix, &position);
+    PSMTXMultVec(matrix, &position, &position);
     Object_SetJObjPositionXYZ(self->holder.object, position.x, position.y, position.z);
     Object_SetJObjScaleXYZ(self->holder.object, 4e+01f, 4e+01f, 4e+01f);
     Object_SetColorRGBA(self->holder.object, 0, fade, fade, fade, fade);
@@ -352,7 +401,7 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     Mtx view;
     Mtx44 projection;
     ScreenProjection(projection);
-    ScreenCamera(view, camera, 12, 1.5707963705062866);
+    RouletteQuadCamera(view, 1.5707963705062866);
     GXSetNumTevStages(1);
     GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
     GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
@@ -380,7 +429,6 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
 
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self)
 {
-    const Vec *camera = TransitionEffect_rodata_80311CA0;
     if (self->remaining <= 0.0f) return;
     TransitionEffect_DrawCarRouletteAndQuad(self, self->fade, self->speed);
     if (self->active != 1) return;
@@ -390,7 +438,7 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
     Mtx view;
     Mtx44 projection;
     ScreenProjection(projection);
-    ScreenRotatedCamera(view, camera, 15, &g_carRouletteCamAngle, &g_carRouletteCamAngleInit);
+    RouletteOverlayCamera(view);
     GXLoadTexObj(BackupBuffer_InitAsTexture(), GX_TEXMAP0);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
@@ -401,10 +449,28 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
     GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetNumChans(1);
     ScreenVertexFormat(true);
+    static TransitionTextureVertex verts[16] = {
+        { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
+        { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 210.0f, 250.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 270.0f, 250.0f, 270.0f, 0xFFFFFF40 },
+        { 390.0f, 270.0f, 390.0f, 270.0f, 0xFFFFFF40 },
+        { 645.0f, 485.0f, 635.0f, 475.0f, 0xFFFFFFF0 },
+        { -5.0f, 485.0f, 5.0f, 475.0f, 0xFFFFFFF0 },
+        { 250.0f, 210.0f, 250.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 270.0f, 250.0f, 270.0f, 0xFFFFFF40 },
+        { -5.0f, 485.0f, 5.0f, 475.0f, 0xFFFFFFF0 },
+        { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, 485.0f, 635.0f, 475.0f, 0xFFFFFFF0 },
+        { 390.0f, 270.0f, 390.0f, 270.0f, 0xFFFFFF40 },
+        { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 }
+    };
     GXBegin(GX_QUADS, GX_VTXFMT0, 16);
     float ox = 0.0f, oy = 0.0f;
     for (int i = 0; i < 16; ++i) {
-        TransitionTextureVertex *v = &g_carRouletteQuadVerts[i];
+        TransitionTextureVertex *v = &verts[i];
         ScreenPosition((v->x - 3.2e+02f) + ox, (v->y - 2.4e+02f) + oy);
         *(volatile unsigned int *)0xCC008000 = v->color;
         ScreenPosition(0.0015625f * v->u, 0.0020833334f * v->v);
@@ -414,7 +480,6 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
 
 extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass)
 {
-    const Vec *camera = TransitionEffect_rodata_80311CA0;
     unsigned int a1;
     unsigned int r, g, b, a;
     unsigned int r5, g5, b5, a5;
@@ -444,7 +509,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         GXSetCullMode(GX_CULL_BACK);
         ScreenProjection(projection1);
-        ScreenRotatedCamera(view1, camera, 3, &g_transitionCamAngle3, &g_transitionCamAngle3Init);
+        FadeCamera(view1);
         GXLoadTexObj(BackupBuffer_InitAsTexture(), GX_TEXMAP0);
         GXSetNumTexGens(1);
         GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_IDENTITY, GX_FALSE, GX_PTIDENTITY);
@@ -478,7 +543,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         GXSetCullMode(GX_CULL_BACK);
         ScreenProjection(projection2);
-        ScreenCamera(view2, camera, 0, 1.5707963705062866);
+        IrisCamera(view2, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         float y1, x1, y0, x0;
@@ -502,7 +567,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetZCompLoc(GX_FALSE);
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         GXSetCullMode(GX_CULL_BACK);
-        ScreenFlashSetup(camera);
+        ScreenFlashSetup();
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         r = (int)Saturate_Double(255.0f * ((TransitionFlash *)payload)->r, 0.0f, 255.0f);
         g = (int)Saturate_Double(255.0f * ((TransitionFlash *)payload)->g, 0.0f, 255.0f);
@@ -518,7 +583,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetZCompLoc(GX_FALSE);
         GXSetCullMode(GX_CULL_BACK);
         ScreenProjection(projection4);
-        ScreenRotatedCamera(view4, camera, 6, &g_transitionCamAngle6, &g_transitionCamAngle6Init);
+        ShakeCamera(view4);
         ScreenTexturedMaterial();
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         GXSetNumChans(1);
@@ -536,7 +601,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         GXSetCullMode(GX_CULL_BACK);
         ScreenProjection(projection5);
-        ScreenCamera(view5, camera, 9, 1.5707963705062866);
+        FlashCamera(view5, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         r5 = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->r, 0.0f, 255.0f);
         g5 = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->g, 0.0f, 255.0f);

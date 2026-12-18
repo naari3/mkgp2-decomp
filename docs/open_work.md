@@ -2146,7 +2146,7 @@ piece of the port's C++ ABI bridge) and from typed members.
   the face and name sprites (EName3D, FaceEffect, EnemyFace*, EnmyFaceEffect,
   clDN*) now take KartDriver; the mangled names became ...P10KartDriver...
   and the by-value KartStatus copy is ItemEffectBus's C++ copy ctor (its
-  dtor is dtor_80091284). clCGameDN.cpp and RivalRun.c keep local views.
+  dtor is ItemEffectBus_Dtor). clCGameDN.cpp and RivalRun.c keep local views.
   nsMenuUtil::clSpriteNode (12-04): one types/nsMenuUtilNodes.h for
   clCSPartsTARanking, clFlowGpPlease, clFlowBtPlease and clFlowCard; one
   constructor (x, y, id, layer, delay, flip), callers pass layer 7 and delay
@@ -2755,6 +2755,66 @@ when a side starts or leaves a row.
 | `unk_` / `field_` members | nobody | free; suggested for `om` |
 | Marked fakematches to natural form | nobody | free |
 | Function, unit and data names | nobody | free; suggested for `sh`. One agent per address range, say the range on the board |
+
+### Zero data still linked from auto objects (2026-12-18)
+
+Not on the restoration page yet: .bss / .sbss that no source defines. The
+unit that uses it has only `extern` declarations and dtk links the bytes
+from an `auto_*` object. `python3 -I tools/zero_data_survey.py` lists the
+38 ranges left with the units that use each symbol; `python3 -I
+tools/own_zero_data.py game/<unit> <start> <end> [--write]` moves one range
+(recipe and pitfalls: docs/thread_tips.md, "Zero data to its owner").
+Done below 0x800A0000 (text): 25 units, .sbss 0x806D0FB0..0x806D1320 apart
+from BootDispatcher/VBlank, the card units and the singleton pointers.
+Open, by .sbss range: 0x806D1320..0x806D1898 (Rand, RaceScene_RenderPass,
+TaMode_FrameUpdate, RankLog and on), 0x806D18A0 and up; by .bss:
+0x805D2B10..0x80618C68 and the smaller ranges behind it. One unit per
+piece, with a unit-claim; a clean build after the splits.txt line.
+Done for text 0x800A0000..0x80140000 (lane 1, 12-18): RaceScene_RenderPass,
+TaMode_FrameUpdate (.bss cameras), RankLog, Tachometer, Zlib,
+ReverseChallenge, AnimState, HitMessageOverlay, DrawEffectSpriteFx,
+DrawEffectKartFx, ItemObjectManager, ItemHitRegistry, SpriteHandle,
+clCGameDemoKP, clCGameKP, clCGameDK, clCGameMR, BiribiriLand, RivalRun,
+Cull_SphereInFrustum, CoinSystem, OrthoCam, RenderTargetSingleton,
+KartPreview. Left there, with the reason:
+- TaMode_FrameUpdate .sbss 0x806D1388..0x806D13D0: the file is several
+  former units in namespaces whose headers declare the same globals with
+  different types; and g_taIdleSinceHi/Lo sit on an 8-byte boundary after
+  the 1-byte g_taAutoAccel, so they are probably one OSTime (`long long`)
+  whose halves the code reads separately.
+- g_spriteProfileTimes (.bss 0x80657208): only SpriteHandle reads it, but
+  with it inside SpriteHandle.cpp the code addresses the unit's .bss from
+  0x20 further on, so the target's section starts after it.
+- lbl_805DF3D0 (.bss 0x805DF3D0, 0x98 bytes): read by four of the seven
+  DrawEffect*Fx files; which one defines it is open.
+- DemoFlow_ResetTwoFlags .sbss 0x806D14A4 shares its 8-byte slot with
+  clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
+- Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
+  several users, owner not decided.
+Done for text 0x801D0000 and up (lane 2, 12-18): clMnSetting, clMnLabel,
+clMnPopup, clMnYesNoWindow, ItemDisplay, CardSession, CoinMilage (.sbss and
+.bss), CreditHud, clButtonLamp, EnemyItemTable, EnemyItemTableAux,
+PathData, PathFollowerAux, clEnemyParam (+ g_tableVariant), EnemyParamAux,
+clEnemyItemDegu, TextRenderer_GetInstance, CollisionFile, clMnCardT02,
+clEnemyRunInterface (two function-local statics), clEnemyFace,
+CardCreditFlow. Left there, with the reason:
+- clYokome (g_jobRunner 0x806D1A00, storage 0x806D1A20) and CupRoundTable
+  (0x806D1980, storage 0x806D19A0): 0x1C bytes between the pointer and
+  its storage that no unit names.
+- g_itemModelSet / g_modelBank (0x806D19B0/19B4): two units in one 8-byte
+  slot. lbl_806D19B8 (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
+  Action (clCardErrCheck, deferred clMnCardErr), g_cc150RaceCount
+  (CoinMilage, KartChoiceFinish, NextRaceGP, in RoundResult's slot): more
+  than one user.
+- CardPrintFlow 0x806D1AA0..0x806D1AB8: g_cardFadeFrames is a const set by
+  an initializer (CardPrintConfig), not plain zero data.
+- NamCamFlow's delay and guard (0x806D1960): looks like a function-local
+  static, but the initializer is 0 (a static init needs no guard); the
+  unit is GC/1.3.2.
+- RoundResult .bss 0x80679DE8: 0x18 unnamed bytes before
+  g_roundResultBuffer. The 0x20 bytes after clEnemyFace's requests
+  (0x80679CC0) are read by nothing.
+- g_aiPairRecords, Read_U32 and 0x806D1920.. are ThinkBoxCreate's (lane 1).
 
 ## Not remaining work
 

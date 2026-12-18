@@ -9,17 +9,7 @@
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
 #include "game/types/Sprite.h"
-class clFlowEntry : public clFlowProcess {
-public:
-    virtual ~clFlowEntry();
-    virtual int Update();
-    virtual void Draw();
-    clFlowEntry();
-    unsigned char done, cardMode, cardDone, clean;
-    int peers; float timeLeft; int next;
-    void *sprite, *fade;
-    ChoicePanel *card;
-};
+#include "game/types/clFlowEntry.h"
 extern "C" {
 extern int g_entryPeerAnimIds[];
 extern const float lbl_806D9968, lbl_806D996C, lbl_806D9978, lbl_806D997C;

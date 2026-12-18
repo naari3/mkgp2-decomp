@@ -23,16 +23,16 @@ int AmJvs_GetSwitchByte(int node, unsigned char player, unsigned char byte);
 int AmJvs_GetAnalog(int node, unsigned char channel);
 int AmJvs_GetCoin(int node, unsigned char counter);
 int AmUart_Update(void);
-extern unsigned short g_jvsOperatorBits[16];
-extern volatile unsigned short g_jvsPlayerButtons[16];
+unsigned short g_jvsOperatorBits[16];
+volatile unsigned short g_jvsPlayerButtons[16];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern int g_steeringMaxRange;
-extern int g_steeringCenterRaw;
-extern int g_accelCenterRaw;
-extern int g_accelRange;
-extern int g_brakeCenterRaw;
-extern int g_brakeRange;
+int g_steeringMaxRange;
+int g_steeringCenterRaw;
+int g_accelCenterRaw;
+int g_accelRange;
+int g_brakeCenterRaw;
+int g_brakeRange;
 }
 
 #include "game/types/clInputJAMMA.h"

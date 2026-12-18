@@ -42,7 +42,7 @@ typedef struct ItemEffectBus {
         field4C = o.field4C;
         tornadoCooldown = o.tornadoCooldown;
     }
-    ~ItemEffectBus(); /* dtor_80091284 */
+    ~ItemEffectBus(); /* ItemEffectBus_Dtor */
 #endif
 } ItemEffectBus;
 

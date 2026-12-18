@@ -10,9 +10,9 @@ typedef struct SceneCleanupNode {
     char _pad8[0xC];
 } SceneCleanupNode;
 
-extern SceneCleanupNode g_sceneCleanupHead;
-extern SceneCleanupNode g_sceneCleanupTail;
-extern int g_sceneFlowCleanupTag;
+SceneCleanupNode g_sceneCleanupTail;
+SceneCleanupNode g_sceneCleanupHead;
+int g_sceneFlowCleanupTag;
 extern unsigned char g_playDemoActive;
 
 int SceneFlow_DefaultGetZero(void) {

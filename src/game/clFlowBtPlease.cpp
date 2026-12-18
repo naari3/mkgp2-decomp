@@ -115,50 +115,7 @@ public:
 };
 }
 
-struct RankingFlowNode {
-    RankingFlowNode *prev, *next;
-    nsMenuUtil::clMenuNode *entry;
-};
-struct RankingFlowIter {
-    RankingFlowNode *node;
-    RankingFlowIter() {}
-    RankingFlowIter(RankingFlowNode *n) : node(n) {}
-    RankingFlowIter(const RankingFlowIter &it) : node(it.node) {}
-};
-struct RankingFlowList;
-extern "C" {
-RankingFlowIter DoublyLinkedList_PushBefore(RankingFlowList *, const RankingFlowIter *, nsMenuUtil::clMenuNode *const *);
-RankingFlowIter DoublyLinkedList_EraseRange(RankingFlowList *, const RankingFlowIter &, const RankingFlowIter &);
-}
-struct RankingFlowList {
-    int count;
-    RankingFlowNode *last, *first;
-    RankingFlowList();
-    ~RankingFlowList() {
-        if (this) {
-            if (this) {
-                RankingFlowNode *end = End();
-                DoublyLinkedList_EraseRange(this, RankingFlowIter(end->next), RankingFlowIter(end));
-            }
-        }
-    }
-    RankingFlowNode *End() { return (RankingFlowNode *)&last; }
-};
-
-class clFlowBtPlease : public clFlowProcess {
-public:
-    clFlowBtPlease();
-    virtual ~clFlowBtPlease();
-    virtual int Update();
-    virtual void Draw();
-    int state;
-    RankingFlowList list;
-    nsFlowBtPlease::clPlayerPlate *players[4];
-    clCamera *world;
-    LObjList *lights;
-    int count, delay, timer;
-    unsigned char phase;
-};
+#include "game/types/clFlowBtPlease.h"
 
 /* Ranking curve samples, character names, panel placements and animation IDs. */
 extern "C" const float lbl_8039BF88[255] = {

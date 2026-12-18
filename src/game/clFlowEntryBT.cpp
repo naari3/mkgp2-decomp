@@ -67,24 +67,7 @@ void ChoicePanel_Update(ChoicePanel *dlg, int dir, unsigned char edge);
 void ChoicePanel_Draw(ChoicePanel *dlg);
 }
 
-struct clFlowEntryBT : clFlowProcess {
-    int peerCount;
-    unsigned char waiting;
-    unsigned char active;
-    unsigned char finished;
-    unsigned char cleaning;
-    float sync;
-    OSTime startTime;
-    int state;
-    Sprite *icon;
-    Sprite *fade;
-    ChoicePanel *dialog;
-    clFlowEntryBT();
-    virtual ~clFlowEntryBT();
-    virtual int Update();
-    virtual void Draw();
-    int Step();
-};
+#include "game/types/clFlowEntryBT.h"
 
 int clFlowEntryBT::Step() {
     SetSyncTarget(0x32);

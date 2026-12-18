@@ -16,7 +16,7 @@ int EnemyItemTable_GetDuration(void *self, int idx) { return g_enemyItemTable[id
 #pragma push
 #pragma exceptions on
 extern void MemoryManager_TimedFree(void *p);
-extern void *g_enemyItemTableInstance;
+void *g_enemyItemTableInstance;
 
 void EnemyItemTable_Release(void) {
     if (g_enemyItemTableInstance != 0) {
@@ -30,7 +30,6 @@ void EnemyItemTable_Release(void) {
 #pragma push
 #pragma exceptions on
 extern void *Alloc(int size);
-extern void *g_enemyItemTableInstance;
 
 void *EnemyItemTable_Get(void) {
     if (g_enemyItemTableInstance == 0) {

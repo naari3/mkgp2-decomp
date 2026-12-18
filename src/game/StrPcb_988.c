@@ -1,7 +1,7 @@
 /*
  * Trivial deleting destructor @ 0x80036988 (size 0x3C, 15 instr).
  *
- * Body is byte-identical to dtor_80036E40 but the binary contains two
+ * Body is byte-identical to Vec3c_Dtor but the binary contains two
  * separate instances (referenced from distinct vtables), so each lives in
  * its own TU. The pair sits across a wedge (QuadFrame_FromPackedCorners/QuadFrame_FromCornerPtrs carry
  * extabindex entries between them) so a single TU with two disjoint .text
@@ -15,7 +15,7 @@
 extern void MemoryManager_TimedFree(void *);
 
 #pragma exceptions on
-void *dtor_80036988(void *this, short flag) {
+void *TerrainStepper_Dtor(void *this, short flag) {
     if (this != 0) {
         if (flag > 0) {
             MemoryManager_TimedFree(this);

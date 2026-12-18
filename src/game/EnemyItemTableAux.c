@@ -8,7 +8,7 @@
  */
 extern void *Alloc(int size);
 extern void MemoryManager_TimedFree(void *p);
-extern void *lbl_806D1890;
+void *lbl_806D1890;
 
 void EnemyItemTable_ReleaseAux(void) {
     if (lbl_806D1890 != 0) {

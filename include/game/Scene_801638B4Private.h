@@ -1,7 +1,6 @@
 #ifndef GAME_SCENE_801638B4_PRIVATE_H
 #define GAME_SCENE_801638B4_PRIVATE_H
 
-
 struct DeleteObject162 { virtual ~DeleteObject162(); };
 struct DeleteCar162 {
     virtual void Key();
@@ -44,7 +43,6 @@ struct LoaderDelete162 {
 };
 
 extern "C" {
-extern const float lbl_806D88F0;
 extern const char lbl_80369C94[], lbl_80369CCC[];
 extern DeleteObject162 *g_itemBoxManager;
 extern DeleteObject162 *g_screenEffect;

@@ -1,8 +1,6 @@
 #ifndef GAME_SCENE_801638B4_PRIVATE_H
 #define GAME_SCENE_801638B4_PRIVATE_H
 
-
-
 struct DeleteObject162 { virtual ~DeleteObject162(); };
 struct DeleteCar162 {
     virtual void Key();
@@ -20,7 +18,6 @@ struct RefObject162 {
 };
 
 extern "C" {
-extern const float lbl_806D88F0;
 extern const char lbl_80369C94[], lbl_80369CCC[];
 extern void *g_itemSelects[4];
 extern DeleteObject162 *g_courseData[2];

@@ -49,7 +49,7 @@ template <class T> struct Own {
 
 #include "game/types/TextSprite.h"
 
-/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor dtor_800869D0). */
+/* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
 #include "game/types/TextManager.h"
 
 /* 0x20-byte 3D model (ctor __ct__9clCSModelFPvUc). */

@@ -2,7 +2,7 @@
 #define GAME_TYPES_PCBIPENTRY_H
 
 typedef struct PcbIpEntry {
-    unsigned int ip;
+    const char *ip;
     const char *text;
 } PcbIpEntry;
 

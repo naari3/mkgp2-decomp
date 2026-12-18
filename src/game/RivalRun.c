@@ -780,8 +780,8 @@ extern unsigned int lbl_806D7394;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int g_rivalRunCamEye[];
-extern unsigned int g_rivalRunCamInterest[];
+unsigned int g_rivalRunCamEye[3];
+unsigned int g_rivalRunCamInterest[3];
 
 /* --- function index (1 fns, .text 0x80135734..0x80135B7C) ---
  * [  0] 0x80135734 size:0x448   global RivalRun_Update

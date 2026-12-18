@@ -10,23 +10,7 @@ extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
 
-struct clFlowFigure : clFlowProcess {
-    unsigned char pad_4;
-    signed char peerCount;
-    unsigned char phase;
-    char pad_7;
-    float syncValue;
-    float coins;
-    int unk10;
-    char pad_14[4];
-    OSTime startTime;
-    Sprite *sprites[5];
-
-    clFlowFigure();
-    virtual ~clFlowFigure();
-    virtual int Update();
-    virtual void Draw();
-};
+#include "game/types/clFlowFigure.h"
 
 extern "C" {
 extern InputState *g_pInputState;

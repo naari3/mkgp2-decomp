@@ -11,7 +11,7 @@ extern int g_raceFrameCounterLo2digits, g_finalRacePosition, g_raceResultCode;
 extern unsigned char g_raceEnded, g_rendererGateFlag, g_finalLapBannerShown, g_lapChangePending;
 extern float g_raceTimeRemaining, g_bestLapTime, g_totalRaceTime;
 extern void *g_weatherSystem;
-extern const float lbl_806D88FC, lbl_806D8900, lbl_806D8904, lbl_806D8060;
+extern const float g_attractFadeFrames;
 extern const Vec Scene_80163EF4_rodata_80369C44, Scene_80163EF4_rodata_80369C50;
 extern Vec g_playDemoProjMtx, g_playDemoScissor;
 int BattleRoulette_TickAndGetCounter();
