@@ -14,7 +14,8 @@ void CreditHud_Draw(CreditHud *self) {
 }
 
 extern "C" {
-extern int g_creditHudSlot;
+int lbl_806D1A58;
+int g_creditHudSlot;
 extern BackupData g_backupData;
 extern const float lbl_806DAF30;
 unsigned int CreditMgr_PollAcceptor(void);
@@ -69,7 +70,6 @@ extern "C" void CreditHud_SetActiveSlot(int value) {
 }
 
 extern "C" {
-extern int lbl_806D1A58;
 extern const float lbl_806DAF34;
 extern const float lbl_806DAF38;
 void ReleaseResource(int res);

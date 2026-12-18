@@ -156,6 +156,11 @@ extern TEXPalette *DisplayBuffer_GetByIndex(int index);
 extern void *AllocArray(unsigned int size);
 extern void MemoryManager_Free(void *p);
 
+extern unsigned char g_spriteCachedPosMode;
+extern unsigned char g_spriteCachedTevMode;
+extern unsigned int g_spriteCachedTexObj;
+extern unsigned int g_spriteCachedTexObj2;
+extern unsigned char g_spriteCachedUseTex2;
 extern signed char g_nextTlutName;
 
 /* Stub_NoOp_80121c34 is an identity inline; ReleaseResource (below) inlines
@@ -421,8 +426,16 @@ struct SpriteList {
         tail = 0;
     }
 };
+extern "C" {
+unsigned char g_spriteCachedPosMode;
+unsigned char g_spriteCachedTevMode;
+unsigned int g_spriteCachedTexObj;
+unsigned int g_spriteCachedTexObj2;
+unsigned char g_spriteCachedUseTex2;
+signed char g_nextTlutName;
+SpriteList *g_spriteList;
+}
 
-extern "C" SpriteList *g_spriteList;
 
 #include "game/types/ScopedTimer.h"
 
@@ -439,11 +452,6 @@ struct SpriteUVTable {
 extern "C" {
 void SpriteHandle_Begin2D(unsigned char a);
 void HSD_StateInvalidate(int state);
-extern unsigned char g_spriteCachedPosMode;
-extern unsigned char g_spriteCachedTevMode;
-extern unsigned int g_spriteCachedTexObj;
-extern unsigned int g_spriteCachedTexObj2;
-extern unsigned char g_spriteCachedUseTex2;
 extern const SpriteUVTable SpriteHandlePool_rodata_803325D0;
 extern SavedGXState SpriteHandle_bss_806573A0;
 void SpriteHandle_DrawDefault(SpriteHandle *h);
@@ -706,7 +714,6 @@ void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
 void GXSetViewport(float, float, float, float, float, float);
 void HSD_StateInvalidate(int);
 void SpriteHandle_DrawLayer(int type);
-extern unsigned char g_spriteCachedPosMode;
 extern SavedGXState SpriteHandle_bss_806573A0;
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
 void C_MTXOrtho(float (*)[4], float, float, float, float, float, float);
@@ -727,7 +734,6 @@ void ResourceTable_GetSizeXY(int id, float *x, float *y);
 int ResourceTable_GetSlotIndex(int id);
 TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
 extern ResEntry g_spriteResSlots[600];
-extern SpriteList *g_spriteList;
 extern float g_spriteProfileTimes[];
 void MemoryManager_Free(void *p);
 extern int g_spriteResRefCounts[600];
@@ -746,7 +752,7 @@ extern unsigned int SpriteHandle_bss_80657234[];
 void __construct_array(void *, void *, void *, unsigned long, unsigned long);
 void *__register_global_object(void *, void *, void *);
 extern unsigned int SpriteHandle_bss_80657228[];
-/* .bss 0x80657228..0x80677C38 is owned by this unit (definition order). */
+/* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
 unsigned int SpriteHandle_bss_80657228[3];
 unsigned int SpriteHandle_bss_80657234[0x18];
 unsigned int lbl_80657294[3];
@@ -756,6 +762,7 @@ SavedGXState SpriteHandle_bss_806573A0;
 ResEntry g_spriteResSlots[600];
 int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
+int g_spriteHandleTypeCounts[8];
 void SpriteHandle_DrawAllLayers(void);
 void SpriteHandle_Begin2D(unsigned char a);
 void SpriteHandle_RecomputeCull(int h);

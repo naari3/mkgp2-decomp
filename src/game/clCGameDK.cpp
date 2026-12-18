@@ -275,7 +275,7 @@ extern "C" {
 extern unsigned char g_autoAccelerate;
 extern const float lbl_806D7074, lbl_806D7078, lbl_806D707C, lbl_806D7080, lbl_806D7094;
 extern const float lbl_806D7098, lbl_806D709C, lbl_806D70A0, lbl_806D70A4, lbl_806D70A8;
-extern Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
+Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);

@@ -7,15 +7,15 @@
 #include "game/types/PlayerData.h"
 
 extern "C" {
-extern unsigned char g_cardSessionAborted;
-extern unsigned char g_cardSessionActive;
-extern unsigned char g_cardSessionRwStarted;
-extern unsigned char g_cardSessionRwDone;
-extern unsigned char g_cardSessionEjectStarted;
-extern unsigned char g_cardSessionEjectRequested;
-extern unsigned char g_cardSessionFinished;
-extern int g_cardSessionRwError;
-extern int g_cardSessionEjectError;
+unsigned char g_cardSessionAborted;
+unsigned char g_cardSessionActive;
+unsigned char g_cardSessionRwStarted;
+unsigned char g_cardSessionRwDone;
+unsigned char g_cardSessionEjectStarted;
+unsigned char g_cardSessionEjectRequested;
+unsigned char g_cardSessionFinished;
+int g_cardSessionRwError;
+int g_cardSessionEjectError;
 extern PlayerData g_playerData;
 unsigned char card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine_short(void);

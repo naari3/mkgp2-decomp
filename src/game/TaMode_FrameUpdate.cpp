@@ -797,3 +797,8 @@ int clGameTimeAttack::Update()
 
 
 #pragma readonly_strings on
+
+extern "C" {
+tafu::Vec g_taCamEye;
+tafu::Vec g_taCamInterest;
+}

@@ -10,7 +10,7 @@ extern void ReleaseResource(unsigned int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned char g_tachometer_isInitialized;
-extern unsigned int Tachometer_bss_806D1459;
+extern unsigned char Tachometer_bss_806D1459;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */

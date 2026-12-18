@@ -20,7 +20,7 @@ void SpriteAnim_Preload(Sprite *sprite);
 extern const float lbl_806DABF8;
 extern const float lbl_806DABFC;
 extern const float lbl_806DAC00;
-extern ItemDisplay *g_pItemDisplay;
+ItemDisplay *g_pItemDisplay;
 void Sprite_Destroy(Sprite *sprite, int flag);
 void MemoryManager_TimedFree(void *p);
 void *Alloc(int size);

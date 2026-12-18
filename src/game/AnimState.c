@@ -371,7 +371,7 @@ AnimState *AnimState_New(AnimState *self, void *entries)
 C_REGION_BEGIN
 /* AnimState pool management, 0x800AF240..0x800AF4F8. */
 extern void MemoryManager_TimedFree(void*);
-extern unsigned int g_animStatePool[];
+unsigned int g_animStatePool[32];
 
 C_REGION_END
 #pragma cplusplus on

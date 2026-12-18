@@ -24,13 +24,13 @@ typedef struct ItemKindDef {
     unsigned char pad[0x14]; /* 0x4 */
 } ItemKindDef;
 
-extern ItemHitEntry g_itemHitRegistry[64];
+ItemHitEntry g_itemHitRegistry[64];
 extern const ItemKindDef g_itemHitKinds[24];
 
-extern int g_itemHitTotal;
-extern int g_itemHitKind46Count;
-extern int g_itemHitKind62Count;
-extern int g_itemHitKind69Count;
+int g_itemHitKind69Count;
+int g_itemHitKind62Count;
+int g_itemHitKind46Count;
+int g_itemHitTotal;
 
 int ItemHitRegistry_RemoveEntry(HitItem *item, int unused, int *outTotal) {
     int i;

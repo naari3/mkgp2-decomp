@@ -37,8 +37,8 @@ typedef struct CamHolder {
     HsdRefObj *obj;
 } CamHolder;
 
-extern unsigned int g_orthoCamRefCount;
-extern CamView *g_orthoCamView;
+CamView *g_orthoCamView;
+unsigned int g_orthoCamRefCount;
 
 extern float HSD_CObjGetNear(void *cobj);
 extern double atan(double);

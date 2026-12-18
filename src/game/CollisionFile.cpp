@@ -19,7 +19,7 @@ typedef struct CollisionTypeEntry {
 } CollisionTypeEntry;
 
 extern CollisionTypeEntry g_collisionFileNames[];
-extern int g_collisionFileCount;
+int g_collisionFileCount;
 extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *, void *);
 extern void *OSAllocFromHeap(void *, u32);

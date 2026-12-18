@@ -175,7 +175,7 @@ extern float g_koopaFlameScaleRange;
 extern float g_koopaFlameVelScale;
 extern float g_koopaFlameGrowMin;
 extern float g_koopaFlameGrowRange;
-extern int g_koopaFireballCooldown;
+int g_koopaFireballCooldown;
 extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void HomingTarget_Update(void *);
 extern void AudioChannel_DtorWithSeStop(void *, int);

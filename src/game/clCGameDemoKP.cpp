@@ -32,7 +32,7 @@ extern void MObjDefaultClass_Override();
 
 extern "C" {
 extern float g_demoKPEffectTexU;
-extern float g_demoKPEffectTexV;
+float g_demoKPEffectTexV;
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);

@@ -9,7 +9,7 @@ extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern void *g_courseData;
 extern char kDummyOnePointPath[];
-extern void *g_pathFollowerGlobalAlloc;
+void *g_pathFollowerGlobalAlloc;
 extern void *CourseData_GetPath(void *courseData, int variant, int reverse);
 extern void *Alloc(int size);
 extern void MemoryManager_TimedFree(void *p);
