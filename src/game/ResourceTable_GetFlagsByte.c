@@ -3,9615 +3,4811 @@ extern char lbl_806D6DEC[];
 extern char lbl_806D6DF4[];
 extern char lbl_806D6DFC[];
 extern char lbl_806D6E04[];
-const char lbl_80332678[] = "adjust.tpl";
-const char lbl_80332684[] = "at_sp_aouver.tpl";
-const char lbl_80332698[] = "at_sp_namcam.tpl";
-const char lbl_803326AC[] = "at_sp_nintendo_j.tpl";
-const char lbl_803326C4[] = "at_sp_sales01.tpl";
-const char lbl_803326D8[] = "at_sp_sales02.tpl";
-const char lbl_803326EC[] = "at_sp_sales03.tpl";
-const char lbl_80332700[] = "at_sp_sales04.tpl";
-const char lbl_80332714[] = "at_sp_sales05.tpl";
-const char lbl_80332728[] = "at_sp_sales06.tpl";
-const char lbl_8033273C[] = "at_sp_tech01.tpl";
-const char lbl_80332750[] = "course01_long.tpl";
-const char lbl_80332764[] = "course01_short.tpl";
-const char lbl_80332778[] = "course02_long.tpl";
-const char lbl_8033278C[] = "course02_short.tpl";
-const char lbl_803327A0[] = "course03_long.tpl";
-const char lbl_803327B4[] = "course03_short.tpl";
-const char lbl_803327C8[] = "course04_long01.tpl";
-const char lbl_803327DC[] = "course04_long02.tpl";
-const char lbl_803327F0[] = "course04_short.tpl";
-const char lbl_80332804[] = "course05_long.tpl";
-const char lbl_80332818[] = "course05_short.tpl";
-const char lbl_8033282C[] = "course06_common.tpl";
-const char lbl_80332840[] = "course06_long.tpl";
-const char lbl_80332854[] = "course06_short.tpl";
-const char lbl_80332868[] = "credit.tpl";
-const char lbl_80332874[] = "cutin_pop1.tpl";
-const char lbl_80332884[] = "cutin_pop2.tpl";
-const char lbl_80332894[] = "e2_sp_title.tpl";
-const char lbl_803328A4[] = "enemy_namCAM_line.tpl";
-const char lbl_803328BC[] = "e_at_sp_comment.tpl";
-const char lbl_803328D0[] = "e_at_sp_comment2.tpl";
-const char lbl_803328E8[] = "e_at_sp_item.tpl";
-const char lbl_803328FC[] = "e_at_sp_namcam.tpl";
-const char lbl_80332910[] = "e_at_sp_namco.tpl";
-const char lbl_80332924[] = "e_at_sp_nintendo.tpl";
-const char lbl_8033293C[] = "e_at_sp_sales01.tpl";
-const char lbl_80332950[] = "e_at_sp_sales02.tpl";
-const char lbl_80332964[] = "e_at_sp_tech01.tpl";
-const char lbl_80332978[] = "E_challenge_pop.tpl";
-const char lbl_8033298C[] = "E_GFONT.tpl";
-const char lbl_80332998[] = "E_GFONT64.tpl";
-const char lbl_803329A8[] = "E_namCAM_Face.tpl";
-const char lbl_803329BC[] = "E_sprite_card_1.tpl";
-const char lbl_803329D0[] = "E_sprite_sel_1_1.tpl";
-const char lbl_803329E8[] = "E_sprite_sel_2_1.tpl";
-const char lbl_80332A00[] = "E_sprite_sel_2_2.tpl";
-const char lbl_80332A18[] = "E_sprite_sel_3_1.tpl";
-const char lbl_80332A30[] = "E_sprite_sel_4.tpl";
-const char lbl_80332A44[] = "E_sprite_sel_5_1.tpl";
-const char lbl_80332A5C[] = "E_sprite_sel_8.tpl";
-const char lbl_80332A70[] = "E_sprite_sel_cup.tpl";
-const char lbl_80332A88[] = "E_sprite_sel_kihon.tpl";
-const char lbl_80332AA0[] = "E_sprite_sel_title.tpl";
-const char lbl_80332AB8[] = "E_spr_shogo.tpl";
-const char lbl_80332AC8[] = "E_sp_ceremony.tpl";
-const char lbl_80332ADC[] = "E_sp_challenge.tpl";
-const char lbl_80332AF0[] = "E_sp_challenge_illust_1.tpl";
-const char lbl_80332B0C[] = "E_sp_challenge_illust_2.tpl";
-const char lbl_80332B28[] = "E_sp_challenge_illust_3.tpl";
-const char lbl_80332B44[] = "e_sp_ed1.tpl";
-const char lbl_80332B54[] = "E_sp_ed2.tpl";
-const char lbl_80332B64[] = "E_sp_kakunin.tpl";
-const char lbl_80332B78[] = "E_sp_res_challenge.tpl";
-const char lbl_80332B90[] = "E_sp_res_stage_1_1.tpl";
-const char lbl_80332BA8[] = "E_sp_res_stage_1_2.tpl";
-const char lbl_80332BC0[] = "E_sp_res_stage_2_1.tpl";
-const char lbl_80332BD8[] = "E_sp_res_stage_2_2.tpl";
-const char lbl_80332BF0[] = "E_sp_res_stage_3_1.tpl";
-const char lbl_80332C08[] = "E_sp_res_stage_3_2.tpl";
-const char lbl_80332C20[] = "E_sp_res_stage_4_1.tpl";
-const char lbl_80332C38[] = "E_sp_res_stage_4_2.tpl";
-const char lbl_80332C50[] = "E_sp_res_stage_5_1.tpl";
-const char lbl_80332C68[] = "E_sp_res_stage_5_2.tpl";
-const char lbl_80332C80[] = "E_sp_res_stage_6_1.tpl";
-const char lbl_80332C98[] = "E_sp_res_stage_6_2.tpl";
-const char lbl_80332CB0[] = "E_sp_res_stage_hatena.tpl";
-const char lbl_80332CCC[] = "E_sp_res_stage_name.tpl";
-const char lbl_80332CE4[] = "E_sp_res_st_gold_1_1.tpl";
-const char lbl_80332D00[] = "E_sp_res_st_gold_1_2.tpl";
-const char lbl_80332D1C[] = "E_sp_res_st_gold_2_1.tpl";
-const char lbl_80332D38[] = "E_sp_res_st_gold_2_2.tpl";
-const char lbl_80332D54[] = "E_sp_res_st_gold_3_1.tpl";
-const char lbl_80332D70[] = "E_sp_res_st_gold_3_2.tpl";
-const char lbl_80332D8C[] = "E_sp_res_st_gold_4_1.tpl";
-const char lbl_80332DA8[] = "E_sp_res_st_gold_4_2.tpl";
-const char lbl_80332DC4[] = "E_sp_res_st_gold_5_1.tpl";
-const char lbl_80332DE0[] = "E_sp_res_st_gold_5_2.tpl";
-const char lbl_80332DFC[] = "E_sp_res_st_gold_6_1.tpl";
-const char lbl_80332E18[] = "E_sp_res_st_gold_6_2.tpl";
-const char lbl_80332E34[] = "E_sp_seiha_title_1.tpl";
-const char lbl_80332E4C[] = "E_sp_seiha_title_2.tpl";
-const char lbl_80332E64[] = "E_sp_seiha_title_3.tpl";
-const char lbl_80332E7C[] = "E_sp_seiha_title_4.tpl";
-const char lbl_80332E94[] = "E_sp_seiha_title_5.tpl";
-const char lbl_80332EAC[] = "E_sp_seiha_title_6.tpl";
-const char lbl_80332EC4[] = "E_sp_seiha_title_7.tpl";
-const char lbl_80332EDC[] = "E_sp_seiha_title_8.tpl";
-const char lbl_80332EF4[] = "E_sp_sel_cup_name.tpl";
-const char lbl_80332F0C[] = "E_sp_sel_stage_name.tpl";
-const char lbl_80332F24[] = "E_sp_title.tpl";
-const char lbl_80332F34[] = "E_titleNAME_0123456789.tpl";
-const char lbl_80332F50[] = "E_title_coin.tpl";
-const char lbl_80332F64[] = "FONT_ED_1.tpl";
-const char lbl_80332F74[] = "gameover.tpl";
-const char lbl_80332F84[] = "GFONT64.tpl";
-const char lbl_80332F90[] = "handle_crash.tpl";
-const char lbl_80332FA4[] = "item_setsu_1.tpl";
-const char lbl_80332FB8[] = "klaxon_chara.tpl";
-const char lbl_80332FCC[] = "MnLogo.tpl";
-const char lbl_80332FD8[] = "namCAM_bg.tpl";
-const char lbl_80332FE8[] = "namCAM_Face.tpl";
-const char lbl_80332FF8[] = "namCAM_Icon.tpl";
-const char lbl_80333008[] = "name_plate.tpl";
-const char lbl_80333018[] = "nam_aka.tpl";
-const char lbl_80333024[] = "nam_dk.tpl";
-const char lbl_80333030[] = "nam_kino.tpl";
-const char lbl_80333040[] = "nam_koopa.tpl";
-const char lbl_80333050[] = "nam_luigi.tpl";
-const char lbl_80333060[] = "nam_mario.tpl";
-const char lbl_80333070[] = "nam_msp.tpl";
-const char lbl_8033307C[] = "nam_pac.tpl";
-const char lbl_80333088[] = "nam_peach.tpl";
-const char lbl_80333098[] = "nam_wario.tpl";
-const char lbl_803330A8[] = "nam_yoshi.tpl";
-const char lbl_803330B8[] = "Player_Window.tpl";
-const char lbl_803330CC[] = "sprile_sel_3_4.tpl";
-const char lbl_803330E0[] = "sprile_sel_3_5.tpl";
-const char lbl_803330F4[] = "sprite01.tpl";
-const char lbl_80333104[] = "sprite_01_2.tpl";
-const char lbl_80333114[] = "sprite_01_3.tpl";
-const char lbl_80333124[] = "sprite_01_4.tpl";
-const char lbl_80333134[] = "sprite_card_1.tpl";
-const char lbl_80333148[] = "sprite_card_2.tpl";
-const char lbl_8033315C[] = "sprite_largecount.tpl";
-const char lbl_80333174[] = "sprite_sel_1_1.tpl";
-const char lbl_80333188[] = "sprite_sel_1_2.tpl";
-const char lbl_8033319C[] = "sprite_sel_1_3.tpl";
-const char lbl_803331B0[] = "sprite_sel_2_1.tpl";
-const char lbl_803331C4[] = "sprite_sel_2_2.tpl";
-const char lbl_803331D8[] = "sprite_sel_3_1.tpl";
-const char lbl_803331EC[] = "sprite_sel_3_2.tpl";
-const char lbl_80333200[] = "sprite_sel_3_2_kakiko.tpl";
-const char lbl_8033321C[] = "sprite_sel_3_3.tpl";
-const char lbl_80333230[] = "sprite_sel_4.tpl";
-const char lbl_80333244[] = "sprite_sel_5_1.tpl";
-const char lbl_80333258[] = "sprite_sel_5_2.tpl";
-const char lbl_8033326C[] = "sprite_sel_6.tpl";
-const char lbl_80333280[] = "sprite_sel_7.tpl";
-const char lbl_80333294[] = "sprite_sel_7_2.tpl";
-const char lbl_803332A8[] = "sprite_sel_8.tpl";
-const char lbl_803332BC[] = "sprite_sel_9.tpl";
-const char lbl_803332D0[] = "sprite_sel_course1.tpl";
-const char lbl_803332E8[] = "sprite_sel_course1_1.tpl";
-const char lbl_80333304[] = "sprite_sel_course1_10.tpl";
-const char lbl_80333320[] = "sprite_sel_course1_11.tpl";
-const char lbl_8033333C[] = "sprite_sel_course1_12.tpl";
-const char lbl_80333358[] = "sprite_sel_course1_2.tpl";
-const char lbl_80333374[] = "sprite_sel_course1_3.tpl";
-const char lbl_80333390[] = "sprite_sel_course1_4.tpl";
-const char lbl_803333AC[] = "sprite_sel_course1_5.tpl";
-const char lbl_803333C8[] = "sprite_sel_course1_6.tpl";
-const char lbl_803333E4[] = "sprite_sel_course1_7.tpl";
-const char lbl_80333400[] = "sprite_sel_course1_8.tpl";
-const char lbl_8033341C[] = "sprite_sel_course1_9.tpl";
-const char lbl_80333438[] = "sprite_sel_course2taku_1.tpl";
-const char lbl_80333458[] = "sprite_sel_course2taku_2.tpl";
-const char lbl_80333478[] = "sprite_sel_course2taku_3.tpl";
-const char lbl_80333498[] = "sprite_sel_course2taku_4.tpl";
-const char lbl_803334B8[] = "sprite_sel_course2taku_5.tpl";
-const char lbl_803334D8[] = "sprite_sel_course2taku_6.tpl";
-const char lbl_803334F8[] = "sprite_sel_cup.tpl";
-const char lbl_8033350C[] = "sprite_sel_cup1_1.tpl";
-const char lbl_80333524[] = "sprite_sel_cup2_1.tpl";
-const char lbl_8033353C[] = "sprite_sel_cup3_1.tpl";
-const char lbl_80333554[] = "sprite_sel_cup4_1.tpl";
-const char lbl_8033356C[] = "sprite_sel_cup5_1.tpl";
-const char lbl_80333584[] = "sprite_sel_cup6_1.tpl";
-const char lbl_8033359C[] = "sprite_sel_cup_ura.tpl";
-const char lbl_803335B4[] = "sprite_sel_kihon.tpl";
-const char lbl_803335CC[] = "sprite_sel_title.tpl";
-const char lbl_803335E4[] = "sprite_wait.tpl";
-const char lbl_803335F4[] = "spr_shogo.tpl";
-const char lbl_80333604[] = "sp_150cc.tpl";
-const char lbl_80333614[] = "sp_aou.tpl";
-const char lbl_80333620[] = "sp_ceremony.tpl";
-const char lbl_80333630[] = "sp_challenge.tpl";
-const char lbl_80333644[] = "sp_challenge_illust_1.tpl";
-const char lbl_80333660[] = "sp_challenge_illust_2.tpl";
-const char lbl_8033367C[] = "sp_challenge_illust_3.tpl";
-const char lbl_80333698[] = "sp_ed1.tpl";
-const char lbl_803336A4[] = "sp_ed2.tpl";
-const char lbl_803336B0[] = "sp_ed_1_01.tpl";
-const char lbl_803336C0[] = "sp_ed_1_02.tpl";
-const char lbl_803336D0[] = "sp_ed_1_03.tpl";
-const char lbl_803336E0[] = "sp_ed_1_04.tpl";
-const char lbl_803336F0[] = "sp_ed_1_05.tpl";
-const char lbl_80333700[] = "sp_ed_1_06.tpl";
-const char lbl_80333710[] = "sp_ed_1_07.tpl";
-const char lbl_80333720[] = "sp_ed_1_08.tpl";
-const char lbl_80333730[] = "sp_ed_1_09.tpl";
-const char lbl_80333740[] = "sp_ed_1_10.tpl";
-const char lbl_80333750[] = "sp_ed_1_11.tpl";
-const char lbl_80333760[] = "sp_ed_1_12.tpl";
-const char lbl_80333770[] = "sp_ed_1_13.tpl";
-const char lbl_80333780[] = "sp_ed_2_01.tpl";
-const char lbl_80333790[] = "sp_ed_2_02.tpl";
-const char lbl_803337A0[] = "sp_ed_2_03.tpl";
-const char lbl_803337B0[] = "sp_ed_2_04.tpl";
-const char lbl_803337C0[] = "sp_ed_2_05.tpl";
-const char lbl_803337D0[] = "sp_ed_2_06.tpl";
-const char lbl_803337E0[] = "sp_ed_2_07.tpl";
-const char lbl_803337F0[] = "sp_ed_2_08.tpl";
-const char lbl_80333800[] = "sp_ed_2_09.tpl";
-const char lbl_80333810[] = "sp_ed_2_10.tpl";
-const char lbl_80333820[] = "sp_ed_2_11.tpl";
-const char lbl_80333830[] = "sp_ed_2_12.tpl";
-const char lbl_80333840[] = "sp_ed_2_13.tpl";
-const char lbl_80333850[] = "sp_ed_3_01.tpl";
-const char lbl_80333860[] = "sp_ed_3_02.tpl";
-const char lbl_80333870[] = "sp_ed_3_03.tpl";
-const char lbl_80333880[] = "sp_ed_3_04.tpl";
-const char lbl_80333890[] = "sp_ed_3_05.tpl";
-const char lbl_803338A0[] = "sp_ed_3_06.tpl";
-const char lbl_803338B0[] = "sp_ed_3_07.tpl";
-const char lbl_803338C0[] = "sp_ed_3_08.tpl";
-const char lbl_803338D0[] = "sp_ed_3_09.tpl";
-const char lbl_803338E0[] = "sp_ed_3_10.tpl";
-const char lbl_803338F0[] = "sp_ed_3_11.tpl";
-const char lbl_80333900[] = "sp_ed_3_12.tpl";
-const char lbl_80333910[] = "sp_ed_3_13.tpl";
-const char lbl_80333920[] = "sp_kakunin.tpl";
-const char lbl_80333930[] = "sp_res_challenge.tpl";
-const char lbl_80333948[] = "sp_res_course_1a.tpl";
-const char lbl_80333960[] = "sp_res_course_1b.tpl";
-const char lbl_80333978[] = "sp_res_course_1c.tpl";
-const char lbl_80333990[] = "sp_res_course_1d.tpl";
-const char lbl_803339A8[] = "sp_res_course_1e.tpl";
-const char lbl_803339C0[] = "sp_res_course_1f.tpl";
-const char lbl_803339D8[] = "sp_res_course_1_1.tpl";
-const char lbl_803339F0[] = "sp_res_course_1_2.tpl";
-const char lbl_80333A08[] = "sp_res_course_2a.tpl";
-const char lbl_80333A20[] = "sp_res_course_2b.tpl";
-const char lbl_80333A38[] = "sp_res_course_2c.tpl";
-const char lbl_80333A50[] = "sp_res_course_2d.tpl";
-const char lbl_80333A68[] = "sp_res_course_2e.tpl";
-const char lbl_80333A80[] = "sp_res_course_2f.tpl";
-const char lbl_80333A98[] = "sp_res_course_2_1.tpl";
-const char lbl_80333AB0[] = "sp_res_course_2_2.tpl";
-const char lbl_80333AC8[] = "sp_res_course_3a.tpl";
-const char lbl_80333AE0[] = "sp_res_course_3b.tpl";
-const char lbl_80333AF8[] = "sp_res_course_3c.tpl";
-const char lbl_80333B10[] = "sp_res_course_3d.tpl";
-const char lbl_80333B28[] = "sp_res_course_3e.tpl";
-const char lbl_80333B40[] = "sp_res_course_3f.tpl";
-const char lbl_80333B58[] = "sp_res_course_3_1.tpl";
-const char lbl_80333B70[] = "sp_res_course_3_2.tpl";
-const char lbl_80333B88[] = "sp_res_course_4a.tpl";
-const char lbl_80333BA0[] = "sp_res_course_4b.tpl";
-const char lbl_80333BB8[] = "sp_res_course_4c.tpl";
-const char lbl_80333BD0[] = "sp_res_course_4d.tpl";
-const char lbl_80333BE8[] = "sp_res_course_4_1.tpl";
-const char lbl_80333C00[] = "sp_res_course_4_2.tpl";
-const char lbl_80333C18[] = "sp_res_course_5a.tpl";
-const char lbl_80333C30[] = "sp_res_course_5b.tpl";
-const char lbl_80333C48[] = "sp_res_course_5c.tpl";
-const char lbl_80333C60[] = "sp_res_course_5d.tpl";
-const char lbl_80333C78[] = "sp_res_course_5_1.tpl";
-const char lbl_80333C90[] = "sp_res_course_5_2.tpl";
-const char lbl_80333CA8[] = "sp_res_course_6a.tpl";
-const char lbl_80333CC0[] = "sp_res_course_6b.tpl";
-const char lbl_80333CD8[] = "sp_res_course_6c.tpl";
-const char lbl_80333CF0[] = "sp_res_course_6d.tpl";
-const char lbl_80333D08[] = "sp_res_course_6e.tpl";
-const char lbl_80333D20[] = "sp_res_course_6f.tpl";
-const char lbl_80333D38[] = "sp_res_course_6g.tpl";
-const char lbl_80333D50[] = "sp_res_course_6h.tpl";
-const char lbl_80333D68[] = "sp_res_course_6_1.tpl";
-const char lbl_80333D80[] = "sp_res_course_6_2.tpl";
-const char lbl_80333D98[] = "sp_res_name_plate.tpl";
-const char lbl_80333DB0[] = "sp_res_no_s.tpl";
-const char lbl_80333DC0[] = "sp_res_plate.tpl";
-const char lbl_80333DD4[] = "sp_res_stage_1_1.tpl";
-const char lbl_80333DEC[] = "sp_res_stage_1_2.tpl";
-const char lbl_80333E04[] = "sp_res_stage_2_1.tpl";
-const char lbl_80333E1C[] = "sp_res_stage_2_2.tpl";
-const char lbl_80333E34[] = "sp_res_stage_3_1.tpl";
-const char lbl_80333E4C[] = "sp_res_stage_3_2.tpl";
-const char lbl_80333E64[] = "sp_res_stage_4_1.tpl";
-const char lbl_80333E7C[] = "sp_res_stage_4_2.tpl";
-const char lbl_80333E94[] = "sp_res_stage_5_1.tpl";
-const char lbl_80333EAC[] = "sp_res_stage_5_2.tpl";
-const char lbl_80333EC4[] = "sp_res_stage_6_1.tpl";
-const char lbl_80333EDC[] = "sp_res_stage_6_2.tpl";
-const char lbl_80333EF4[] = "sp_res_stage_hatena.tpl";
-const char lbl_80333F0C[] = "sp_res_stage_name.tpl";
-const char lbl_80333F24[] = "sp_res_st_gold_1_1.tpl";
-const char lbl_80333F3C[] = "sp_res_st_gold_1_2.tpl";
-const char lbl_80333F54[] = "sp_res_st_gold_2_1.tpl";
-const char lbl_80333F6C[] = "sp_res_st_gold_2_2.tpl";
-const char lbl_80333F84[] = "sp_res_st_gold_3_1.tpl";
-const char lbl_80333F9C[] = "sp_res_st_gold_3_2.tpl";
-const char lbl_80333FB4[] = "sp_res_st_gold_4_1.tpl";
-const char lbl_80333FCC[] = "sp_res_st_gold_4_2.tpl";
-const char lbl_80333FE4[] = "sp_res_st_gold_5_1.tpl";
-const char lbl_80333FFC[] = "sp_res_st_gold_5_2.tpl";
-const char lbl_80334014[] = "sp_res_st_gold_6_1.tpl";
-const char lbl_8033402C[] = "sp_res_st_gold_6_2.tpl";
-const char lbl_80334044[] = "sp_res_time.tpl";
-const char lbl_80334054[] = "sp_seiha_title_1.tpl";
-const char lbl_8033406C[] = "sp_seiha_title_2.tpl";
-const char lbl_80334084[] = "sp_seiha_title_3.tpl";
-const char lbl_8033409C[] = "sp_seiha_title_4.tpl";
-const char lbl_803340B4[] = "sp_seiha_title_5.tpl";
-const char lbl_803340CC[] = "sp_seiha_title_6.tpl";
-const char lbl_803340E4[] = "sp_seiha_title_7.tpl";
-const char lbl_803340FC[] = "sp_seiha_title_8.tpl";
-const char lbl_80334114[] = "sp_sel_cup_location.tpl";
-const char lbl_8033412C[] = "sp_sel_cup_name.tpl";
-const char tpl[] = "sp_sel_kart_1.tpl";
-const char lbl_80334154[] = "sp_sel_stage_name.tpl";
-const char lbl_8033416C[] = "sp_slot.tpl";
-const char lbl_80334178[] = "sp_title.tpl";
-const char lbl_80334188[] = "tachometer_km.tpl";
-const char lbl_8033419C[] = "tachometer_mph.tpl";
-const char lbl_803341B0[] = "titleNAME_0123456789.tpl";
-const char lbl_803341CC[] = "vs_ID.tpl";
-const char lbl_803341D8[] = "tpl2_at_sp_blackblock.tpl";
-const char lbl_803341F4[] = "tpl2_at_sp_bngmark.tpl";
-const char lbl_8033420C[] = "tpl2_at_sp_c10_dk.tpl";
-const char lbl_80334224[] = "tpl2_at_sp_c10_dk_a.tpl";
-const char lbl_8033423C[] = "tpl2_at_sp_c10_mpac.tpl";
-const char lbl_80334254[] = "tpl2_at_sp_c10_mpac_a.tpl";
-const char lbl_80334270[] = "tpl2_at_sp_c10_wario.tpl";
-const char lbl_8033428C[] = "tpl2_at_sp_c10_wario_a.tpl";
-const char lbl_803342A8[] = "tpl2_at_sp_c10_yoshi.tpl";
-const char lbl_803342C4[] = "tpl2_at_sp_c10_yoshi_a.tpl";
-const char lbl_803342E0[] = "tpl2_at_sp_c13_walu01.tpl";
-const char lbl_803342FC[] = "tpl2_at_sp_c13_walu02.tpl";
-const char lbl_80334318[] = "tpl2_at_sp_c15_mamesmoke01.tpl";
-const char lbl_80334338[] = "tpl2_at_sp_c15_mamesmoke01_a.tpl";
-const char lbl_8033435C[] = "tpl2_at_sp_c15_mamesmoke02.tpl";
-const char lbl_8033437C[] = "tpl2_at_sp_c15_mamesmoke02_a.tpl";
-const char lbl_803343A0[] = "tpl2_at_sp_c15_mamestar.tpl";
-const char lbl_803343BC[] = "tpl2_at_sp_c15_mamestar_a.tpl";
-const char lbl_803343DC[] = "tpl2_at_sp_c27_bg01.tpl";
-const char lbl_803343F4[] = "tpl2_at_sp_c27_bg02.tpl";
-const char lbl_8033440C[] = "tpl2_at_sp_c27_chara01.tpl";
-const char lbl_80334428[] = "tpl2_at_sp_c27_chara01_a.tpl";
-const char lbl_80334448[] = "tpl2_at_sp_c27_chara02.tpl";
-const char lbl_80334464[] = "tpl2_at_sp_c27_chara02_a.tpl";
-const char lbl_80334484[] = "tpl2_at_sp_c5_title01.tpl";
-const char lbl_803344A0[] = "tpl2_at_sp_c5_title01_a.tpl";
-const char lbl_803344BC[] = "tpl2_at_sp_c5_title02.tpl";
-const char lbl_803344D8[] = "tpl2_at_sp_c5_title02_a.tpl";
-const char lbl_803344F4[] = "tpl2_at_sp_c5_title_base01.tpl";
-const char lbl_80334514[] = "tpl2_at_sp_c5_title_base01_a.tpl";
-const char lbl_80334538[] = "tpl2_at_sp_c5_title_base02.tpl";
-const char lbl_80334558[] = "tpl2_at_sp_c8_mario.tpl";
-const char lbl_80334570[] = "tpl2_at_sp_c8_mario_a.tpl";
-const char lbl_8033458C[] = "tpl2_at_sp_c9_luigi.tpl";
-const char lbl_803345A4[] = "tpl2_at_sp_c9_luigi_a.tpl";
-const char lbl_803345C0[] = "tpl2_at_sp_c9_pac.tpl";
-const char lbl_803345D8[] = "tpl2_at_sp_c9_pac_a.tpl";
-const char lbl_803345F0[] = "tpl2_at_sp_c9_peach.tpl";
-const char lbl_80334608[] = "tpl2_at_sp_c9_peach_a.tpl";
-const char lbl_80334624[] = "tpl2_at_sp_namco.tpl";
-const char lbl_8033463C[] = "tpl2_at_sp_whiteblock.tpl";
-const char lbl_80334658[] = "tpl2_BGimg_DC_1a.tpl";
-const char lbl_80334670[] = "tpl2_BGimg_DC_1b.tpl";
-const char lbl_80334688[] = "tpl2_BGimg_DC_2a.tpl";
-const char lbl_803346A0[] = "tpl2_BGimg_DC_2b.tpl";
-const char lbl_803346B8[] = "tpl2_BGimg_DC_3a.tpl";
-const char lbl_803346D0[] = "tpl2_BGimg_DC_3b.tpl";
-const char lbl_803346E8[] = "tpl2_BGimg_DC_4a.tpl";
-const char lbl_80334700[] = "tpl2_BGimg_DC_4b.tpl";
-const char lbl_80334718[] = "tpl2_BGimg_DC_5a.tpl";
-const char lbl_80334730[] = "tpl2_BGimg_DC_5b.tpl";
-const char lbl_80334748[] = "tpl2_BGimg_DC_6a.tpl";
-const char lbl_80334760[] = "tpl2_BGimg_DC_6b.tpl";
-const char lbl_80334778[] = "tpl2_BGimg_DC_ch1.tpl";
-const char lbl_80334790[] = "tpl2_BGimg_DC_ch2.tpl";
-const char lbl_803347A8[] = "tpl2_BGimg_DK_1a.tpl";
-const char lbl_803347C0[] = "tpl2_BGimg_DK_1b.tpl";
-const char lbl_803347D8[] = "tpl2_BGimg_DK_2a.tpl";
-const char lbl_803347F0[] = "tpl2_BGimg_DK_2b.tpl";
-const char lbl_80334808[] = "tpl2_BGimg_DK_3a.tpl";
-const char lbl_80334820[] = "tpl2_BGimg_DK_3b.tpl";
-const char lbl_80334838[] = "tpl2_BGimg_DK_4a.tpl";
-const char lbl_80334850[] = "tpl2_BGimg_DK_4b.tpl";
-const char lbl_80334868[] = "tpl2_BGimg_DK_5a.tpl";
-const char lbl_80334880[] = "tpl2_BGimg_DK_5b.tpl";
-const char lbl_80334898[] = "tpl2_BGimg_DK_6a.tpl";
-const char lbl_803348B0[] = "tpl2_BGimg_DK_6b.tpl";
-const char lbl_803348C8[] = "tpl2_BGimg_DK_ch1.tpl";
-const char lbl_803348E0[] = "tpl2_BGimg_DK_ch2.tpl";
-const char lbl_803348F8[] = "tpl2_BGimg_KC_1a.tpl";
-const char lbl_80334910[] = "tpl2_BGimg_KC_1b.tpl";
-const char lbl_80334928[] = "tpl2_BGimg_KC_2a.tpl";
-const char lbl_80334940[] = "tpl2_BGimg_KC_2b.tpl";
-const char lbl_80334958[] = "tpl2_BGimg_KC_3a.tpl";
-const char lbl_80334970[] = "tpl2_BGimg_KC_3b.tpl";
-const char lbl_80334988[] = "tpl2_BGimg_KC_4a.tpl";
-const char lbl_803349A0[] = "tpl2_BGimg_KC_4b.tpl";
-const char lbl_803349B8[] = "tpl2_BGimg_KC_5a.tpl";
-const char lbl_803349D0[] = "tpl2_BGimg_KC_5b.tpl";
-const char lbl_803349E8[] = "tpl2_BGimg_KC_6a.tpl";
-const char lbl_80334A00[] = "tpl2_BGimg_KC_6b.tpl";
-const char lbl_80334A18[] = "tpl2_BGimg_KC_ch1.tpl";
-const char lbl_80334A30[] = "tpl2_BGimg_KC_ch2.tpl";
-const char lbl_80334A48[] = "tpl2_BGimg_MH_1a.tpl";
-const char lbl_80334A60[] = "tpl2_BGimg_MH_1b.tpl";
-const char lbl_80334A78[] = "tpl2_BGimg_MH_2a.tpl";
-const char lbl_80334A90[] = "tpl2_BGimg_MH_2b.tpl";
-const char lbl_80334AA8[] = "tpl2_BGimg_MH_3a.tpl";
-const char lbl_80334AC0[] = "tpl2_BGimg_MH_3b.tpl";
-const char lbl_80334AD8[] = "tpl2_BGimg_MH_4a.tpl";
-const char lbl_80334AF0[] = "tpl2_BGimg_MH_4b.tpl";
-const char lbl_80334B08[] = "tpl2_BGimg_MH_5a.tpl";
-const char lbl_80334B20[] = "tpl2_BGimg_MH_5b.tpl";
-const char lbl_80334B38[] = "tpl2_BGimg_MH_6a.tpl";
-const char lbl_80334B50[] = "tpl2_BGimg_MH_6b.tpl";
-const char lbl_80334B68[] = "tpl2_BGimg_MH_ch1.tpl";
-const char lbl_80334B80[] = "tpl2_BGimg_MH_ch2.tpl";
-const char lbl_80334B98[] = "tpl2_BGimg_PL_1a.tpl";
-const char lbl_80334BB0[] = "tpl2_BGimg_PL_1b.tpl";
-const char lbl_80334BC8[] = "tpl2_BGimg_PL_2a.tpl";
-const char lbl_80334BE0[] = "tpl2_BGimg_PL_2b.tpl";
-const char lbl_80334BF8[] = "tpl2_BGimg_PL_3a.tpl";
-const char lbl_80334C10[] = "tpl2_BGimg_PL_3b.tpl";
-const char lbl_80334C28[] = "tpl2_BGimg_PL_4a.tpl";
-const char lbl_80334C40[] = "tpl2_BGimg_PL_4b.tpl";
-const char lbl_80334C58[] = "tpl2_BGimg_PL_5a.tpl";
-const char lbl_80334C70[] = "tpl2_BGimg_PL_5b.tpl";
-const char lbl_80334C88[] = "tpl2_BGimg_PL_6a.tpl";
-const char lbl_80334CA0[] = "tpl2_BGimg_PL_6b.tpl";
-const char lbl_80334CB8[] = "tpl2_BGimg_PL_ch1.tpl";
-const char lbl_80334CD0[] = "tpl2_BGimg_PL_ch2.tpl";
-const char lbl_80334CE8[] = "tpl2_BGimg_RR_1a.tpl";
-const char lbl_80334D00[] = "tpl2_BGimg_RR_1b.tpl";
-const char lbl_80334D18[] = "tpl2_BGimg_RR_2a.tpl";
-const char lbl_80334D30[] = "tpl2_BGimg_RR_2b.tpl";
-const char lbl_80334D48[] = "tpl2_BGimg_RR_3a.tpl";
-const char lbl_80334D60[] = "tpl2_BGimg_RR_3b.tpl";
-const char lbl_80334D78[] = "tpl2_BGimg_RR_4a.tpl";
-const char lbl_80334D90[] = "tpl2_BGimg_RR_4b.tpl";
-const char lbl_80334DA8[] = "tpl2_BGimg_RR_5a.tpl";
-const char lbl_80334DC0[] = "tpl2_BGimg_RR_5b.tpl";
-const char lbl_80334DD8[] = "tpl2_BGimg_RR_6a.tpl";
-const char lbl_80334DF0[] = "tpl2_BGimg_RR_6b.tpl";
-const char lbl_80334E08[] = "tpl2_BGimg_RR_7a.tpl";
-const char lbl_80334E20[] = "tpl2_BGimg_RR_7b.tpl";
-const char lbl_80334E38[] = "tpl2_BGimg_RR_8a.tpl";
-const char lbl_80334E50[] = "tpl2_BGimg_RR_8b.tpl";
-const char lbl_80334E68[] = "tpl2_BGimg_RR_ch1.tpl";
-const char lbl_80334E80[] = "tpl2_BGimg_RR_ch2.tpl";
-const char lbl_80334E98[] = "tpl2_BGimg_WS_1a.tpl";
-const char lbl_80334EB0[] = "tpl2_BGimg_WS_1b.tpl";
-const char lbl_80334EC8[] = "tpl2_BGimg_WS_2a.tpl";
-const char lbl_80334EE0[] = "tpl2_BGimg_WS_2b.tpl";
-const char lbl_80334EF8[] = "tpl2_BGimg_WS_3a.tpl";
-const char lbl_80334F10[] = "tpl2_BGimg_WS_3b.tpl";
-const char lbl_80334F28[] = "tpl2_BGimg_WS_4a.tpl";
-const char lbl_80334F40[] = "tpl2_BGimg_WS_4b.tpl";
-const char lbl_80334F58[] = "tpl2_BGimg_WS_ch1.tpl";
-const char lbl_80334F70[] = "tpl2_BGimg_WS_ch2.tpl";
-const char lbl_80334F88[] = "tpl2_BGimg_YP_1a.tpl";
-const char lbl_80334FA0[] = "tpl2_BGimg_YP_1b.tpl";
-const char lbl_80334FB8[] = "tpl2_BGimg_YP_2a.tpl";
-const char lbl_80334FD0[] = "tpl2_BGimg_YP_2b.tpl";
-const char lbl_80334FE8[] = "tpl2_BGimg_YP_3a.tpl";
-const char lbl_80335000[] = "tpl2_BGimg_YP_3b.tpl";
-const char lbl_80335018[] = "tpl2_BGimg_YP_4a.tpl";
-const char lbl_80335030[] = "tpl2_BGimg_YP_4b.tpl";
-const char lbl_80335048[] = "tpl2_BGimg_YP_ch1.tpl";
-const char lbl_80335060[] = "tpl2_BGimg_YP_ch2.tpl";
-const char lbl_80335078[] = "tpl2_c26_fire_mov_00.tpl";
-const char lbl_80335094[] = "tpl2_c26_fire_mov_01.tpl";
-const char lbl_803350B0[] = "tpl2_c26_fire_mov_02.tpl";
-const char lbl_803350CC[] = "tpl2_c26_fire_mov_03.tpl";
-const char lbl_803350E8[] = "tpl2_c26_fire_mov_04.tpl";
-const char lbl_80335104[] = "tpl2_c26_fire_mov_05.tpl";
-const char lbl_80335120[] = "tpl2_c26_fire_mov_06.tpl";
-const char lbl_8033513C[] = "tpl2_c26_fire_mov_07.tpl";
-const char lbl_80335158[] = "tpl2_c26_fire_mov_08.tpl";
-const char lbl_80335174[] = "tpl2_c26_fire_mov_09.tpl";
-const char lbl_80335190[] = "tpl2_c26_fire_mov_10.tpl";
-const char lbl_803351AC[] = "tpl2_c26_fire_mov_11.tpl";
-const char lbl_803351C8[] = "tpl2_c26_fire_mov_12.tpl";
-const char lbl_803351E4[] = "tpl2_c26_fire_mov_13.tpl";
-const char lbl_80335200[] = "tpl2_c26_fire_mov_14.tpl";
-const char lbl_8033521C[] = "tpl2_c26_fire_mov_15.tpl";
-const char lbl_80335238[] = "tpl2_c26_fire_mov_16.tpl";
-const char lbl_80335254[] = "tpl2_c26_fire_mov_17.tpl";
-const char lbl_80335270[] = "tpl2_c26_fire_mov_18.tpl";
-const char lbl_8033528C[] = "tpl2_c26_fire_mov_19.tpl";
-const char lbl_803352A8[] = "tpl2_c26_fire_mov_20.tpl";
-const char lbl_803352C4[] = "tpl2_c26_fire_mov_21.tpl";
-const char lbl_803352E0[] = "tpl2_c26_fire_mov_22.tpl";
-const char lbl_803352FC[] = "tpl2_c26_fire_mov_23.tpl";
-const char lbl_80335318[] = "tpl2_c26_fire_mov_24.tpl";
-const char lbl_80335334[] = "tpl2_c26_fire_mov_25.tpl";
-const char lbl_80335350[] = "tpl2_c26_fire_mov_26.tpl";
-const char lbl_8033536C[] = "tpl2_c26_fire_mov_27.tpl";
-const char lbl_80335388[] = "tpl2_c26_fire_mov_28.tpl";
-const char lbl_803353A4[] = "tpl2_c26_fire_mov_29.tpl";
-const char lbl_803353C0[] = "tpl2_c26_fire_mov_30.tpl";
-const char lbl_803353DC[] = "tpl2_c26_fire_mov_31.tpl";
-const char lbl_803353F8[] = "tpl2_c26_fire_mov_32.tpl";
-const char lbl_80335414[] = "tpl2_c26_fire_mov_33.tpl";
-const char lbl_80335430[] = "tpl2_c26_fire_mov_34.tpl";
-const char lbl_8033544C[] = "tpl2_c26_fire_mov_35.tpl";
-const char lbl_80335468[] = "tpl2_c26_fire_mov_36.tpl";
-const char lbl_80335484[] = "tpl2_c26_fire_mov_37.tpl";
-const char lbl_803354A0[] = "tpl2_c26_fire_mov_38.tpl";
-const char lbl_803354BC[] = "tpl2_c26_fire_mov_39.tpl";
-const char lbl_803354D8[] = "tpl2_c26_fire_mov_40.tpl";
-const char lbl_803354F4[] = "tpl2_c26_fire_mov_41.tpl";
-const char lbl_80335510[] = "tpl2_c26_fire_mov_42.tpl";
-const char lbl_8033552C[] = "tpl2_c26_fire_mov_43.tpl";
-const char lbl_80335548[] = "tpl2_c26_fire_mov_44.tpl";
-const char lbl_80335564[] = "tpl2_c26_fire_mov_45.tpl";
-const char lbl_80335580[] = "tpl2_c26_fire_mov_46.tpl";
-const char lbl_8033559C[] = "tpl2_c26_fire_mov_47.tpl";
-const char lbl_803355B8[] = "tpl2_c26_fire_mov_48.tpl";
-const char lbl_803355D4[] = "tpl2_c26_fire_mov_49.tpl";
-const char lbl_803355F0[] = "tpl2_c26_fire_mov_50.tpl";
-const char lbl_8033560C[] = "tpl2_c26_fire_mov_51.tpl";
-const char lbl_80335628[] = "tpl2_c26_fire_mov_52.tpl";
-const char lbl_80335644[] = "tpl2_c26_fire_mov_53.tpl";
-const char lbl_80335660[] = "tpl2_c26_fire_mov_54.tpl";
-const char lbl_8033567C[] = "tpl2_c26_fire_mov_55.tpl";
-const char lbl_80335698[] = "tpl2_c26_fire_mov_56.tpl";
-const char lbl_803356B4[] = "tpl2_c26_fire_mov_57.tpl";
-const char lbl_803356D0[] = "tpl2_c26_fire_mov_58.tpl";
-const char lbl_803356EC[] = "tpl2_c26_fire_mov_59.tpl";
-const char lbl_80335708[] = "tpl2_c26_fire_mov_60.tpl";
-const char lbl_80335724[] = "tpl2_c26_fire_mov_61.tpl";
-const char lbl_80335740[] = "tpl2_c26_fire_mov_62.tpl";
-const char lbl_8033575C[] = "tpl2_c26_fire_mov_63.tpl";
-const char lbl_80335778[] = "tpl2_c26_fire_mov_64.tpl";
-const char lbl_80335794[] = "tpl2_c26_fire_mov_65.tpl";
-const char lbl_803357B0[] = "tpl2_c26_fire_mov_66.tpl";
-const char lbl_803357CC[] = "tpl2_c26_fire_mov_67.tpl";
-const char lbl_803357E8[] = "tpl2_challenge_pop.tpl";
-const char lbl_80335800[] = "tpl2_challenge_pop_a.tpl";
-const char lbl_8033581C[] = "tpl2_count.tpl";
-const char lbl_8033582C[] = "tpl2_cp_001.tpl";
-const char lbl_8033583C[] = "tpl2_cp_001_mph.tpl";
-const char lbl_80335850[] = "tpl2_cp_002.tpl";
-const char lbl_80335860[] = "tpl2_cp_002_a.tpl";
-const char lbl_80335874[] = "tpl2_cp_003.tpl";
-const char lbl_80335884[] = "tpl2_cp_003_a.tpl";
-const char lbl_80335898[] = "tpl2_cp_DEMO_prize.tpl";
-const char lbl_803358B0[] = "tpl2_cp_MAP_DC01.tpl";
-const char lbl_803358C8[] = "tpl2_cp_MAP_DC01_a.tpl";
-const char lbl_803358E0[] = "tpl2_cp_MAP_DC02.tpl";
-const char lbl_803358F8[] = "tpl2_cp_MAP_DC02_a.tpl";
-const char lbl_80335910[] = "tpl2_cp_MAP_DK01.tpl";
-const char lbl_80335928[] = "tpl2_cp_MAP_DK01_a.tpl";
-const char lbl_80335940[] = "tpl2_cp_MAP_DK02.tpl";
-const char lbl_80335958[] = "tpl2_cp_MAP_DK02_a.tpl";
-const char lbl_80335970[] = "tpl2_cp_MAP_KC01.tpl";
-const char lbl_80335988[] = "tpl2_cp_MAP_KC01_a.tpl";
-const char lbl_803359A0[] = "tpl2_cp_MAP_KC02.tpl";
-const char lbl_803359B8[] = "tpl2_cp_MAP_KC02_a.tpl";
-const char lbl_803359D0[] = "tpl2_cp_MAP_MH01.tpl";
-const char lbl_803359E8[] = "tpl2_cp_MAP_MH01_a.tpl";
-const char lbl_80335A00[] = "tpl2_cp_MAP_MH02.tpl";
-const char lbl_80335A18[] = "tpl2_cp_MAP_MH02_a.tpl";
-const char lbl_80335A30[] = "tpl2_cp_MAP_PL01.tpl";
-const char lbl_80335A48[] = "tpl2_cp_MAP_PL01_a.tpl";
-const char lbl_80335A60[] = "tpl2_cp_MAP_PL02_1.tpl";
-const char lbl_80335A78[] = "tpl2_cp_MAP_PL02_1_a.tpl";
-const char lbl_80335A94[] = "tpl2_cp_MAP_PL02_2.tpl";
-const char lbl_80335AAC[] = "tpl2_cp_MAP_PL02_2_a.tpl";
-const char lbl_80335AC8[] = "tpl2_cp_MAP_RR00.tpl";
-const char lbl_80335AE0[] = "tpl2_cp_MAP_RR00_a.tpl";
-const char lbl_80335AF8[] = "tpl2_cp_MAP_RR01.tpl";
-const char lbl_80335B10[] = "tpl2_cp_MAP_RR01_a.tpl";
-const char lbl_80335B28[] = "tpl2_cp_MAP_RR02.tpl";
-const char lbl_80335B40[] = "tpl2_cp_MAP_RR02_a.tpl";
-const char lbl_80335B58[] = "tpl2_cp_MAP_WS01.tpl";
-const char lbl_80335B70[] = "tpl2_cp_MAP_WS01_a.tpl";
-const char lbl_80335B88[] = "tpl2_cp_MAP_WS02.tpl";
-const char lbl_80335BA0[] = "tpl2_cp_MAP_WS02_a.tpl";
-const char lbl_80335BB8[] = "tpl2_cp_MAP_YP01.tpl";
-const char lbl_80335BD0[] = "tpl2_cp_MAP_YP01_a.tpl";
-const char lbl_80335BE8[] = "tpl2_cp_MAP_YP02.tpl";
-const char lbl_80335C00[] = "tpl2_cp_MAP_YP02_a.tpl";
-const char lbl_80335C18[] = "tpl2_cp_namCAM01.tpl";
-const char lbl_80335C30[] = "tpl2_cp_namCAM02.tpl";
-const char lbl_80335C48[] = "tpl2_cp_namCAM_14.tpl";
-const char lbl_80335C60[] = "tpl2_cp_namCAM_15.tpl";
-const char lbl_80335C78[] = "tpl2_cp_namCAM_16.tpl";
-const char lbl_80335C90[] = "tpl2_cp_namCAM_17.tpl";
-const char lbl_80335CA8[] = "tpl2_cp_namCAM_18.tpl";
-const char lbl_80335CC0[] = "tpl2_cp_namCAM_19.tpl";
-const char lbl_80335CD8[] = "tpl2_cp_namCAM_20.tpl";
-const char lbl_80335CF0[] = "tpl2_cp_namCAM_21.tpl";
-const char lbl_80335D08[] = "tpl2_cp_namCAM_22.tpl";
-const char lbl_80335D20[] = "tpl2_cp_namCAM_23.tpl";
-const char lbl_80335D38[] = "tpl2_cp_namCAM_CPU.tpl";
-const char lbl_80335D50[] = "tpl2_cp_namCAM_CPU2.tpl";
-const char lbl_80335D68[] = "tpl2_cp_namCAM_ef_men1.tpl";
-const char lbl_80335D84[] = "tpl2_cp_namCAM_ef_men2.tpl";
-const char lbl_80335DA0[] = "tpl2_cp_namCAM_ef_men3.tpl";
-const char lbl_80335DBC[] = "tpl2_cp_namCAM_ef_pen.tpl";
-const char lbl_80335DD8[] = "tpl2_cp_namCAM_ef_pencil.tpl";
-const char lbl_80335DF8[] = "tpl2_cp_namCAM_ef_pie.tpl";
-const char lbl_80335E14[] = "tpl2_cp_namCAM_ef_pump.tpl";
-const char lbl_80335E30[] = "tpl2_cp_namCAM_ef_waluige.tpl";
-const char lbl_80335E50[] = "tpl2_cp_namCAM_ef_wario.tpl";
-const char lbl_80335E6C[] = "tpl2_cutin_pop01.tpl";
-const char lbl_80335E84[] = "tpl2_cutin_pop01_a.tpl";
-const char lbl_80335E9C[] = "tpl2_cutin_pop02_add.tpl";
-const char lbl_80335EB8[] = "tpl2_drop_point.tpl";
-const char lbl_80335ECC[] = "tpl2_drop_point_a.tpl";
-const char lbl_80335EE4[] = "tpl2_E_at_sp_bng_name.tpl";
-const char lbl_80335F00[] = "tpl2_E_at_sp_c10_akabei.tpl";
-const char lbl_80335F1C[] = "tpl2_E_at_sp_c10_akabei_a.tpl";
-const char lbl_80335F3C[] = "tpl2_E_at_sp_c10_blinky.tpl";
-const char lbl_80335F58[] = "tpl2_E_at_sp_c10_blinky_a.tpl";
-const char lbl_80335F78[] = "tpl2_E_at_sp_c10_bowser.tpl";
-const char lbl_80335F94[] = "tpl2_E_at_sp_c10_bowser_a.tpl";
-const char lbl_80335FB4[] = "tpl2_E_at_sp_c10_kino.tpl";
-const char lbl_80335FD0[] = "tpl2_E_at_sp_c10_kino_a.tpl";
-const char lbl_80335FEC[] = "tpl2_E_at_sp_c10_koopa.tpl";
-const char lbl_80336008[] = "tpl2_E_at_sp_c10_koopa_a.tpl";
-const char lbl_80336028[] = "tpl2_E_at_sp_c10_toad.tpl";
-const char lbl_80336044[] = "tpl2_E_at_sp_c10_toad_a.tpl";
-const char lbl_80336060[] = "tpl2_E_at_sp_c11_new.tpl";
-const char lbl_8033607C[] = "tpl2_E_at_sp_c11_new_a.tpl";
-const char lbl_80336098[] = "tpl2_E_at_sp_c13_word.tpl";
-const char lbl_803360B4[] = "tpl2_E_at_sp_c13_word_a.tpl";
-const char lbl_803360D0[] = "tpl2_E_at_sp_c17_mame01.tpl";
-const char lbl_803360EC[] = "tpl2_E_at_sp_c17_mame02.tpl";
-const char lbl_80336108[] = "tpl2_E_at_sp_c17_word.tpl";
-const char lbl_80336124[] = "tpl2_E_at_sp_c17_word_a.tpl";
-const char lbl_80336140[] = "tpl2_E_at_sp_c19c21_word.tpl";
-const char lbl_80336160[] = "tpl2_E_at_sp_c19c21_word_a.tpl";
-const char lbl_80336180[] = "tpl2_E_at_sp_c22c23_word.tpl";
-const char lbl_803361A0[] = "tpl2_E_at_sp_c22c23_word_a.tpl";
-const char lbl_803361C0[] = "tpl2_E_at_sp_c24_word.tpl";
-const char lbl_803361DC[] = "tpl2_E_at_sp_c24_word_a.tpl";
-const char lbl_803361F8[] = "tpl2_E_at_sp_c27_co.tpl";
-const char lbl_80336210[] = "tpl2_E_at_sp_c27_co_a.tpl";
-const char lbl_8033622C[] = "tpl2_E_at_sp_c7_scroll.tpl";
-const char lbl_80336248[] = "tpl2_E_at_sp_c7_scroll_a.tpl";
-const char lbl_80336268[] = "tpl2_E_at_sp_namcam.tpl";
-const char lbl_80336280[] = "tpl2_E_at_sp_namcam_a.tpl";
-const char lbl_8033629C[] = "tpl2_E_at_sp_nintendo.tpl";
-const char lbl_803362B8[] = "tpl2_E_CHinfo_a.tpl";
-const char lbl_803362CC[] = "tpl2_E_CHinfo_DC.tpl";
-const char lbl_803362E4[] = "tpl2_E_CHinfo_DK.tpl";
-const char lbl_803362FC[] = "tpl2_E_CHinfo_KC.tpl";
-const char lbl_80336314[] = "tpl2_E_CHinfo_MH.tpl";
-const char lbl_8033632C[] = "tpl2_E_CHinfo_PL.tpl";
-const char lbl_80336344[] = "tpl2_E_CHinfo_RR.tpl";
-const char lbl_8033635C[] = "tpl2_E_CHinfo_WS.tpl";
-const char lbl_80336374[] = "tpl2_E_CHinfo_YP.tpl";
-const char lbl_8033638C[] = "tpl2_E_cp_itw06.tpl";
-const char lbl_803363A0[] = "tpl2_E_cp_itw06_a.tpl";
-const char lbl_803363B8[] = "tpl2_E_cp_pop.tpl";
-const char lbl_803363CC[] = "tpl2_E_cp_pop_a.tpl";
-const char lbl_803363E0[] = "tpl2_E_DK_CHALLENGE.tpl";
-const char lbl_803363F8[] = "tpl2_E_DK_CHALLENGE_a.tpl";
-const char lbl_80336414[] = "tpl2_E_res_award01.tpl";
-const char lbl_8033642C[] = "tpl2_E_res_award01_a.tpl";
-const char lbl_80336448[] = "tpl2_E_res_award02.tpl";
-const char lbl_80336460[] = "tpl2_E_res_award02_a.tpl";
-const char lbl_8033647C[] = "tpl2_E_res_clear_ALL.tpl";
-const char lbl_80336498[] = "tpl2_E_res_clear_ALL_a.tpl";
-const char lbl_803364B4[] = "tpl2_E_res_clear_DC.tpl";
-const char lbl_803364CC[] = "tpl2_E_res_clear_DC_a.tpl";
-const char lbl_803364E8[] = "tpl2_E_res_clear_DK.tpl";
-const char lbl_80336500[] = "tpl2_E_res_clear_DK_a.tpl";
-const char lbl_8033651C[] = "tpl2_E_res_clear_KC.tpl";
-const char lbl_80336534[] = "tpl2_E_res_clear_KC_a.tpl";
-const char lbl_80336550[] = "tpl2_E_res_clear_MH.tpl";
-const char lbl_80336568[] = "tpl2_E_res_clear_MH_a.tpl";
-const char lbl_80336584[] = "tpl2_E_res_clear_PL.tpl";
-const char lbl_8033659C[] = "tpl2_E_res_clear_PL_a.tpl";
-const char lbl_803365B8[] = "tpl2_E_res_clear_RR.tpl";
-const char lbl_803365D0[] = "tpl2_E_res_clear_RR_a.tpl";
-const char lbl_803365EC[] = "tpl2_E_res_clear_WS.tpl";
-const char lbl_80336604[] = "tpl2_E_res_clear_WS_a.tpl";
-const char lbl_80336620[] = "tpl2_E_res_clear_YP.tpl";
-const char lbl_80336638[] = "tpl2_E_res_clear_YP_a.tpl";
-const char lbl_80336654[] = "tpl2_E_res_SG_plate.tpl";
-const char lbl_8033666C[] = "tpl2_E_res_SG_plate_a.tpl";
-const char lbl_80336688[] = "tpl2_E_res_TA.tpl";
-const char lbl_8033669C[] = "tpl2_E_res_TA_a.tpl";
-const char lbl_803366B0[] = "tpl2_E_sprite_card_error.tpl";
-const char lbl_803366D0[] = "tpl2_E_sprite_card_error_a.tpl";
-const char lbl_803366F0[] = "tpl2_E_sprite_itD_pop.tpl";
-const char lbl_8033670C[] = "tpl2_E_sprite_itD_pop_a.tpl";
-const char lbl_80336728[] = "tpl2_E_sp_001.tpl";
-const char lbl_8033673C[] = "tpl2_E_sp_001_a.tpl";
-const char lbl_80336750[] = "tpl2_E_sp_cansel_plate.tpl";
-const char lbl_8033676C[] = "tpl2_E_sp_cansel_plate_a.tpl";
-const char lbl_8033678C[] = "tpl2_E_sp_CARDinfo.tpl";
-const char lbl_803367A4[] = "tpl2_E_sp_cardinfo02.tpl";
-const char lbl_803367C0[] = "tpl2_E_sp_cardinfo02_a.tpl";
-const char lbl_803367DC[] = "tpl2_E_sp_CARDinfo_a.tpl";
-const char lbl_803367F8[] = "tpl2_E_sp_CCsel.tpl";
-const char lbl_8033680C[] = "tpl2_E_sp_CCsel_a.tpl";
-const char lbl_80336824[] = "tpl2_E_sp_CCsel_msg.tpl";
-const char lbl_8033683C[] = "tpl2_E_sp_CCsel_msg_a.tpl";
-const char lbl_80336858[] = "tpl2_E_sp_CHARAname.tpl";
-const char lbl_80336870[] = "tpl2_E_sp_CHARAname_a.tpl";
-const char lbl_8033688C[] = "tpl2_E_sp_CHARAsel02.tpl";
-const char lbl_803368A8[] = "tpl2_E_sp_CHARAsel02_a.tpl";
-const char lbl_803368C4[] = "tpl2_E_sp_coin_mileage.tpl";
-const char lbl_803368E0[] = "tpl2_E_sp_coin_mileage_a.tpl";
-const char lbl_80336900[] = "tpl2_E_sp_COURSEname01.tpl";
-const char lbl_8033691C[] = "tpl2_E_sp_COURSEname01_a.tpl";
-const char lbl_8033693C[] = "tpl2_E_sp_COURSEname02.tpl";
-const char lbl_80336958[] = "tpl2_E_sp_COURSEname02_a.tpl";
-const char lbl_80336978[] = "tpl2_E_sp_COURSEsel_eBG.tpl";
-const char lbl_80336994[] = "tpl2_E_sp_COURSEsel_eBG_a.tpl";
-const char lbl_803369B4[] = "tpl2_E_sp_COURSEsel_hBG.tpl";
-const char lbl_803369D0[] = "tpl2_E_sp_COURSEsel_hBG_a.tpl";
-const char lbl_803369F0[] = "tpl2_E_sp_CUPname.tpl";
-const char lbl_80336A08[] = "tpl2_E_sp_CUPname_a.tpl";
-const char lbl_80336A20[] = "tpl2_E_sp_CUPsel01.tpl";
-const char lbl_80336A38[] = "tpl2_E_sp_CUPsel01_a.tpl";
-const char lbl_80336A54[] = "tpl2_E_sp_CUPsel02.tpl";
-const char lbl_80336A6C[] = "tpl2_E_sp_CUPsel02_a.tpl";
-const char lbl_80336A88[] = "tpl2_E_sp_ed_allclear.tpl";
-const char lbl_80336AA4[] = "tpl2_E_sp_ed_allclear2.tpl";
-const char lbl_80336AC0[] = "tpl2_E_sp_ed_bngcredit.tpl";
-const char lbl_80336ADC[] = "tpl2_E_sp_ITEMinfo.tpl";
-const char lbl_80336AF4[] = "tpl2_E_sp_ITEMinfo_a.tpl";
-const char lbl_80336B10[] = "tpl2_E_sp_ITEMsel.tpl";
-const char lbl_80336B28[] = "tpl2_E_sp_ITEMsel_a.tpl";
-const char lbl_80336B40[] = "tpl2_E_sp_joutyuu.tpl";
-const char lbl_80336B58[] = "tpl2_E_sp_joutyuu_a.tpl";
-const char lbl_80336B70[] = "tpl2_E_sp_msg01.tpl";
-const char lbl_80336B84[] = "tpl2_E_sp_msg01_a.tpl";
-const char lbl_80336B9C[] = "tpl2_E_sp_msg02.tpl";
-const char lbl_80336BB0[] = "tpl2_E_sp_msg02_a.tpl";
-const char lbl_80336BC8[] = "tpl2_E_sp_namCAMshot.tpl";
-const char lbl_80336BE4[] = "tpl2_E_sp_namCAMshot_a.tpl";
-const char lbl_80336C00[] = "tpl2_E_sp_namCAMshot_Cname.tpl";
-const char lbl_80336C20[] = "tpl2_E_sp_namCAMshot_Cname_a.tpl";
-const char lbl_80336C44[] = "tpl2_E_sp_name.tpl";
-const char lbl_80336C58[] = "tpl2_E_sp_name_a.tpl";
-const char lbl_80336C70[] = "tpl2_E_sp_nextROUND.tpl";
-const char lbl_80336C88[] = "tpl2_E_sp_next_goods.tpl";
-const char lbl_80336CA4[] = "tpl2_E_sp_next_goods_a.tpl";
-const char lbl_80336CC0[] = "tpl2_E_sp_plate02.tpl";
-const char lbl_80336CD8[] = "tpl2_E_sp_plate02_a.tpl";
-const char lbl_80336CF0[] = "tpl2_E_sp_rare_goods.tpl";
-const char lbl_80336D0C[] = "tpl2_E_sp_rare_goods_a.tpl";
-const char lbl_80336D28[] = "tpl2_E_sp_reverse_icon.tpl";
-const char lbl_80336D44[] = "tpl2_E_sp_reverse_icon_a.tpl";
-const char lbl_80336D64[] = "tpl2_E_sp_ROUNDsel00.tpl";
-const char lbl_80336D80[] = "tpl2_E_sp_ROUNDsel00_a.tpl";
-const char lbl_80336D9C[] = "tpl2_E_sp_ROUNDsel01.tpl";
-const char lbl_80336DB8[] = "tpl2_E_sp_ROUNDsel01_a.tpl";
-const char lbl_80336DD4[] = "tpl2_E_sp_ROUNDsel02_DC.tpl";
-const char lbl_80336DF0[] = "tpl2_E_sp_ROUNDsel02_DC_a.tpl";
-const char lbl_80336E10[] = "tpl2_E_sp_ROUNDsel02_DK.tpl";
-const char lbl_80336E2C[] = "tpl2_E_sp_ROUNDsel02_DK_a.tpl";
-const char lbl_80336E4C[] = "tpl2_E_sp_ROUNDsel02_KC.tpl";
-const char lbl_80336E68[] = "tpl2_E_sp_ROUNDsel02_KC_a.tpl";
-const char lbl_80336E88[] = "tpl2_E_sp_ROUNDsel02_MH.tpl";
-const char lbl_80336EA4[] = "tpl2_E_sp_ROUNDsel02_MH_a.tpl";
-const char lbl_80336EC4[] = "tpl2_E_sp_ROUNDsel02_PL.tpl";
-const char lbl_80336EE0[] = "tpl2_E_sp_ROUNDsel02_PL_a.tpl";
-const char lbl_80336F00[] = "tpl2_E_sp_ROUNDsel02_RR.tpl";
-const char lbl_80336F1C[] = "tpl2_E_sp_ROUNDsel02_RR_a.tpl";
-const char lbl_80336F3C[] = "tpl2_E_sp_ROUNDsel02_WS.tpl";
-const char lbl_80336F58[] = "tpl2_E_sp_ROUNDsel02_WS_a.tpl";
-const char lbl_80336F78[] = "tpl2_E_sp_ROUNDsel02_YP.tpl";
-const char lbl_80336F94[] = "tpl2_E_sp_ROUNDsel02_YP_a.tpl";
-const char lbl_80336FB4[] = "tpl2_E_sp_ROUNDsel03_DC.tpl";
-const char lbl_80336FD0[] = "tpl2_E_sp_ROUNDsel03_DC_a.tpl";
-const char lbl_80336FF0[] = "tpl2_E_sp_ROUNDsel03_DK.tpl";
-const char lbl_8033700C[] = "tpl2_E_sp_ROUNDsel03_DK_a.tpl";
-const char lbl_8033702C[] = "tpl2_E_sp_ROUNDsel03_KC.tpl";
-const char lbl_80337048[] = "tpl2_E_sp_ROUNDsel03_KC_a.tpl";
-const char lbl_80337068[] = "tpl2_E_sp_ROUNDsel03_MH.tpl";
-const char lbl_80337084[] = "tpl2_E_sp_ROUNDsel03_MH_a.tpl";
-const char lbl_803370A4[] = "tpl2_E_sp_ROUNDsel03_PL.tpl";
-const char lbl_803370C0[] = "tpl2_E_sp_ROUNDsel03_PL_a.tpl";
-const char lbl_803370E0[] = "tpl2_E_sp_ROUNDsel03_RR.tpl";
-const char lbl_803370FC[] = "tpl2_E_sp_ROUNDsel03_RR_a.tpl";
-const char lbl_8033711C[] = "tpl2_E_sp_ROUNDsel03_WS.tpl";
-const char lbl_80337138[] = "tpl2_E_sp_ROUNDsel03_WS_a.tpl";
-const char lbl_80337158[] = "tpl2_E_sp_ROUNDsel03_YP.tpl";
-const char lbl_80337174[] = "tpl2_E_sp_ROUNDsel03_YP_a.tpl";
-const char lbl_80337194[] = "tpl2_E_sp_stgname02.tpl";
-const char lbl_803371AC[] = "tpl2_E_sp_stgname02_a.tpl";
-const char lbl_803371C8[] = "tpl2_E_sp_TAinfo.tpl";
-const char lbl_803371E0[] = "tpl2_E_sp_TAinfo_a.tpl";
-const char lbl_803371F8[] = "tpl2_E_sp_Tainfo_Cname01.tpl";
-const char lbl_80337218[] = "tpl2_E_sp_Tainfo_Cname01_a.tpl";
-const char lbl_80337238[] = "tpl2_E_sp_Tainfo_Cname02.tpl";
-const char lbl_80337258[] = "tpl2_E_sp_Tainfo_Cname02_a.tpl";
-const char lbl_80337278[] = "tpl2_E_sp_titleFONT_001.tpl";
-const char lbl_80337294[] = "tpl2_E_sp_titleFONT_002.tpl";
-const char lbl_803372B0[] = "tpl2_E_sp_titleFONT_003.tpl";
-const char lbl_803372CC[] = "tpl2_E_sp_titleFONT_003_a.tpl";
-const char lbl_803372EC[] = "tpl2_E_sp_VSinfo.tpl";
-const char lbl_80337304[] = "tpl2_E_sp_VSinfo_a.tpl";
-const char lbl_8033731C[] = "tpl2_E_sp_VSmsg_wait.tpl";
-const char lbl_80337338[] = "tpl2_E_sp_VSmsg_wait_a.tpl";
-const char lbl_80337354[] = "tpl2_E_sp_VSwait.tpl";
-const char lbl_8033736C[] = "tpl2_E_sp_VSwait02.tpl";
-const char lbl_80337384[] = "tpl2_E_sp_VSwait_a.tpl";
-const char lbl_8033739C[] = "tpl2_E_sp_VSwait_credit.tpl";
-const char lbl_803373B8[] = "tpl2_E_sp_VSwait_credit_a.tpl";
-const char lbl_803373D8[] = "tpl2_E_sp_VSwait_msg.tpl";
-const char lbl_803373F4[] = "tpl2_E_sp_VSwait_msg_a.tpl";
-const char lbl_80337410[] = "tpl2_E_title_coin_a.tpl";
-const char lbl_80337428[] = "tpl2_E_title_logo01.tpl";
-const char lbl_80337440[] = "tpl2_E_title_logo02.tpl";
-const char lbl_80337458[] = "tpl2_E_WS_CHALLENGE_01.tpl";
-const char lbl_80337474[] = "tpl2_E_WS_CHALLENGE_02.tpl";
-const char lbl_80337490[] = "tpl2_E_WS_CHALLENGE_a.tpl";
-const char lbl_803374AC[] = "tpl2_goal.tpl";
-const char lbl_803374BC[] = "tpl2_goal_a.tpl";
-const char lbl_803374CC[] = "tpl2_homing_target.tpl";
-const char lbl_803374E4[] = "tpl2_homing_target_a.tpl";
-const char lbl_80337500[] = "tpl2_Item_rock.tpl";
-const char lbl_80337514[] = "tpl2_Item_rock_a.tpl";
-const char lbl_8033752C[] = "tpl2_it_a_00.tpl";
-const char lbl_80337540[] = "tpl2_it_a_01.tpl";
-const char lbl_80337554[] = "tpl2_it_a_02.tpl";
-const char lbl_80337568[] = "tpl2_it_a_03.tpl";
-const char lbl_8033757C[] = "tpl2_it_a_04.tpl";
-const char lbl_80337590[] = "tpl2_it_a_05.tpl";
-const char lbl_803375A4[] = "tpl2_it_a_06.tpl";
-const char lbl_803375B8[] = "tpl2_it_a_07.tpl";
-const char lbl_803375CC[] = "tpl2_it_b_01.tpl";
-const char lbl_803375E0[] = "tpl2_it_b_02.tpl";
-const char lbl_803375F4[] = "tpl2_it_b_03.tpl";
-const char lbl_80337608[] = "tpl2_it_b_04.tpl";
-const char lbl_8033761C[] = "tpl2_it_b_05.tpl";
-const char lbl_80337630[] = "tpl2_it_c_00.tpl";
-const char lbl_80337644[] = "tpl2_it_c_01.tpl";
-const char lbl_80337658[] = "tpl2_it_c_02.tpl";
-const char lbl_8033766C[] = "tpl2_it_c_03.tpl";
-const char lbl_80337680[] = "tpl2_it_c_04.tpl";
-const char lbl_80337694[] = "tpl2_it_c_05.tpl";
-const char lbl_803376A8[] = "tpl2_it_c_06.tpl";
-const char lbl_803376BC[] = "tpl2_it_c_07.tpl";
-const char lbl_803376D0[] = "tpl2_it_c_08.tpl";
-const char lbl_803376E4[] = "tpl2_it_c_09.tpl";
-const char lbl_803376F8[] = "tpl2_it_c_10.tpl";
-const char lbl_8033770C[] = "tpl2_it_c_11.tpl";
-const char lbl_80337720[] = "tpl2_it_d_00.tpl";
-const char lbl_80337734[] = "tpl2_it_d_01.tpl";
-const char lbl_80337748[] = "tpl2_it_d_02.tpl";
-const char lbl_8033775C[] = "tpl2_it_d_03.tpl";
-const char lbl_80337770[] = "tpl2_it_e_00.tpl";
-const char lbl_80337784[] = "tpl2_it_e_02.tpl";
-const char lbl_80337798[] = "tpl2_it_e_03.tpl";
-const char lbl_803377AC[] = "tpl2_it_e_05.tpl";
-const char lbl_803377C0[] = "tpl2_it_f_00.tpl";
-const char lbl_803377D4[] = "tpl2_it_f_02.tpl";
-const char lbl_803377E8[] = "tpl2_it_f_04.tpl";
-const char lbl_803377FC[] = "tpl2_it_f_07.tpl";
-const char lbl_80337810[] = "tpl2_it_f_08_1.tpl";
-const char lbl_80337824[] = "tpl2_it_f_08_2.tpl";
-const char lbl_80337838[] = "tpl2_it_f_08_3.tpl";
-const char lbl_8033784C[] = "tpl2_it_g_00.tpl";
-const char lbl_80337860[] = "tpl2_it_g_01.tpl";
-const char lbl_80337874[] = "tpl2_it_j_00.tpl";
-const char lbl_80337888[] = "tpl2_it_j_01.tpl";
-const char lbl_8033789C[] = "tpl2_it_j_02.tpl";
-const char lbl_803378B0[] = "tpl2_it_k_00_1.tpl";
-const char lbl_803378C4[] = "tpl2_it_k_00_2.tpl";
-const char lbl_803378D8[] = "tpl2_it_k_00_3.tpl";
-const char lbl_803378EC[] = "tpl2_it_k_01_1.tpl";
-const char lbl_80337900[] = "tpl2_it_k_01_2.tpl";
-const char lbl_80337914[] = "tpl2_it_k_01_3.tpl";
-const char lbl_80337928[] = "tpl2_it_k_02_1.tpl";
-const char lbl_8033793C[] = "tpl2_it_k_02_2.tpl";
-const char lbl_80337950[] = "tpl2_it_k_02_3.tpl";
-const char lbl_80337964[] = "tpl2_it_k_03_1.tpl";
-const char lbl_80337978[] = "tpl2_it_k_03_2.tpl";
-const char lbl_8033798C[] = "tpl2_it_k_03_3.tpl";
-const char lbl_803379A0[] = "tpl2_it_k_04_1.tpl";
-const char lbl_803379B4[] = "tpl2_it_k_04_2.tpl";
-const char lbl_803379C8[] = "tpl2_it_k_04_3.tpl";
-const char lbl_803379DC[] = "tpl2_it_k_05_1.tpl";
-const char lbl_803379F0[] = "tpl2_it_k_05_2.tpl";
-const char lbl_80337A04[] = "tpl2_it_k_05_3.tpl";
-const char lbl_80337A18[] = "tpl2_it_k_06_1.tpl";
-const char lbl_80337A2C[] = "tpl2_it_k_06_2.tpl";
-const char lbl_80337A40[] = "tpl2_it_k_06_3.tpl";
-const char lbl_80337A54[] = "tpl2_it_k_07_1.tpl";
-const char lbl_80337A68[] = "tpl2_it_k_07_2.tpl";
-const char lbl_80337A7C[] = "tpl2_it_k_07_3.tpl";
-const char lbl_80337A90[] = "tpl2_it_k_08_1.tpl";
-const char lbl_80337AA4[] = "tpl2_it_k_08_2.tpl";
-const char lbl_80337AB8[] = "tpl2_it_k_08_3.tpl";
-const char lbl_80337ACC[] = "tpl2_it_k_09_1.tpl";
-const char lbl_80337AE0[] = "tpl2_it_k_09_2.tpl";
-const char lbl_80337AF4[] = "tpl2_it_k_09_3.tpl";
-const char lbl_80337B08[] = "tpl2_it_k_10_1.tpl";
-const char lbl_80337B1C[] = "tpl2_it_k_10_2.tpl";
-const char lbl_80337B30[] = "tpl2_it_k_10_3.tpl";
-const char lbl_80337B44[] = "tpl2_it_k_11_1.tpl";
-const char lbl_80337B58[] = "tpl2_it_k_11_2.tpl";
-const char lbl_80337B6C[] = "tpl2_it_k_11_3.tpl";
-const char lbl_80337B80[] = "tpl2_it_l_00.tpl";
-const char lbl_80337B94[] = "tpl2_it_l_01l.tpl";
-const char lbl_80337BA8[] = "tpl2_it_l_01m.tpl";
-const char lbl_80337BBC[] = "tpl2_it_l_02l.tpl";
-const char lbl_80337BD0[] = "tpl2_it_l_02m.tpl";
-const char lbl_80337BE4[] = "tpl2_it_l_03l.tpl";
-const char lbl_80337BF8[] = "tpl2_it_l_03m.tpl";
-const char lbl_80337C0C[] = "tpl2_it_l_04l.tpl";
-const char lbl_80337C20[] = "tpl2_it_l_04m.tpl";
-const char lbl_80337C34[] = "tpl2_it_l_05.tpl";
-const char lbl_80337C48[] = "tpl2_it_m_01.tpl";
-const char lbl_80337C5C[] = "tpl2_it_m_02.tpl";
-const char lbl_80337C70[] = "tpl2_it_m_03.tpl";
-const char lbl_80337C84[] = "tpl2_it_m_04.tpl";
-const char lbl_80337C98[] = "tpl2_it_m_05.tpl";
-const char lbl_80337CAC[] = "tpl2_it_n_01.tpl";
-const char lbl_80337CC0[] = "tpl2_it_n_02.tpl";
-const char lbl_80337CD4[] = "tpl2_it_n_03.tpl";
-const char lbl_80337CE8[] = "tpl2_it_n_04.tpl";
-const char lbl_80337CFC[] = "tpl2_it_n_05.tpl";
-const char lbl_80337D10[] = "tpl2_it_n_nn_a.tpl";
-const char lbl_80337D24[] = "tpl2_it_other_1.tpl";
-const char lbl_80337D38[] = "tpl2_it_other_2.tpl";
-const char lbl_80337D4C[] = "tpl2_it_other_3.tpl";
-const char lbl_80337D60[] = "tpl2_it_other_4.tpl";
-const char lbl_80337D74[] = "tpl2_it_other_E.tpl";
-const char lbl_80337D88[] = "tpl2_it_other_N.tpl";
-const char lbl_80337D9C[] = "tpl2_it_other_W.tpl";
-const char lbl_80337DB0[] = "tpl2_it_o_01.tpl";
-const char lbl_80337DC4[] = "tpl2_it_o_02.tpl";
-const char lbl_80337DD8[] = "tpl2_it_o_03.tpl";
-const char lbl_80337DEC[] = "tpl2_it_o_04.tpl";
-const char lbl_80337E00[] = "tpl2_it_o_05.tpl";
-const char lbl_80337E14[] = "tpl2_it_p_01.tpl";
-const char lbl_80337E28[] = "tpl2_it_p_02.tpl";
-const char lbl_80337E3C[] = "tpl2_it_p_03.tpl";
-const char lbl_80337E50[] = "tpl2_it_p_04.tpl";
-const char lbl_80337E64[] = "tpl2_it_p_05.tpl";
-const char lbl_80337E78[] = "tpl2_it_q_01.tpl";
-const char lbl_80337E8C[] = "tpl2_it_q_02.tpl";
-const char lbl_80337EA0[] = "tpl2_it_q_03.tpl";
-const char lbl_80337EB4[] = "tpl2_it_q_04.tpl";
-const char lbl_80337EC8[] = "tpl2_it_q_05.tpl";
-const char lbl_80337EDC[] = "tpl2_it_r_01.tpl";
-const char lbl_80337EF0[] = "tpl2_it_r_02.tpl";
-const char lbl_80337F04[] = "tpl2_it_r_03.tpl";
-const char lbl_80337F18[] = "tpl2_it_r_04.tpl";
-const char lbl_80337F2C[] = "tpl2_it_r_05.tpl";
-const char lbl_80337F40[] = "tpl2_it_s_01.tpl";
-const char lbl_80337F54[] = "tpl2_it_s_02.tpl";
-const char lbl_80337F68[] = "tpl2_it_s_02m.tpl";
-const char lbl_80337F7C[] = "tpl2_it_s_03.tpl";
-const char lbl_80337F90[] = "tpl2_it_s_04.tpl";
-const char lbl_80337FA4[] = "tpl2_it_s_05.tpl";
-const char lbl_80337FB8[] = "tpl2_it_t_01.tpl";
-const char lbl_80337FCC[] = "tpl2_it_t_02.tpl";
-const char lbl_80337FE0[] = "tpl2_it_t_03.tpl";
-const char lbl_80337FF4[] = "tpl2_it_t_04.tpl";
-const char lbl_80338008[] = "tpl2_it_t_05.tpl";
-const char lbl_8033801C[] = "tpl2_it_u_01.tpl";
-const char lbl_80338030[] = "tpl2_it_u_02.tpl";
-const char lbl_80338044[] = "tpl2_it_u_03.tpl";
-const char lbl_80338058[] = "tpl2_it_u_04.tpl";
-const char lbl_8033806C[] = "tpl2_it_u_05.tpl";
-const char lbl_80338080[] = "tpl2_it_v_01.tpl";
-const char lbl_80338094[] = "tpl2_it_v_02.tpl";
-const char lbl_803380A8[] = "tpl2_it_v_03.tpl";
-const char lbl_803380BC[] = "tpl2_it_v_04.tpl";
-const char lbl_803380D0[] = "tpl2_it_v_05.tpl";
-const char lbl_803380E4[] = "tpl2_it_w_00.tpl";
-const char lbl_803380F8[] = "tpl2_it_w_01.tpl";
-const char lbl_8033810C[] = "tpl2_it_w_02.tpl";
-const char lbl_80338120[] = "tpl2_it_w_03.tpl";
-const char lbl_80338134[] = "tpl2_it_w_04.tpl";
-const char lbl_80338148[] = "tpl2_it_w_05.tpl";
-const char lbl_8033815C[] = "tpl2_it_w_06.tpl";
-const char lbl_80338170[] = "tpl2_it_w_07.tpl";
-const char lbl_80338184[] = "tpl2_it_w_08.tpl";
-const char lbl_80338198[] = "tpl2_it_w_09.tpl";
-const char lbl_803381AC[] = "tpl2_JP_at_sp_bng_name.tpl";
-const char lbl_803381C8[] = "tpl2_JP_at_sp_c10_akabei.tpl";
-const char lbl_803381E8[] = "tpl2_JP_at_sp_c10_akabei_a.tpl";
-const char lbl_80338208[] = "tpl2_JP_at_sp_c10_kino.tpl";
-const char lbl_80338224[] = "tpl2_JP_at_sp_c10_kino_a.tpl";
-const char lbl_80338244[] = "tpl2_JP_at_sp_c10_koopa.tpl";
-const char lbl_80338260[] = "tpl2_JP_at_sp_c10_koopa_a.tpl";
-const char lbl_80338280[] = "tpl2_JP_at_sp_c11_new.tpl";
-const char lbl_8033829C[] = "tpl2_JP_at_sp_c11_new_a.tpl";
-const char lbl_803382B8[] = "tpl2_JP_at_sp_c13_word.tpl";
-const char lbl_803382D4[] = "tpl2_JP_at_sp_c13_word_a.tpl";
-const char lbl_803382F4[] = "tpl2_JP_at_sp_c17_mame01.tpl";
-const char lbl_80338314[] = "tpl2_JP_at_sp_c17_mame02.tpl";
-const char lbl_80338334[] = "tpl2_JP_at_sp_c17_word.tpl";
-const char lbl_80338350[] = "tpl2_JP_at_sp_c17_word_a.tpl";
-const char lbl_80338370[] = "tpl2_JP_at_sp_c19c21_word.tpl";
-const char lbl_80338390[] = "tpl2_JP_at_sp_c19c21_word_a.tpl";
-const char lbl_803383B0[] = "tpl2_JP_at_sp_c22c23_word.tpl";
-const char lbl_803383D0[] = "tpl2_JP_at_sp_c22c23_word_a.tpl";
-const char lbl_803383F0[] = "tpl2_JP_at_sp_c24_word.tpl";
-const char lbl_8033840C[] = "tpl2_JP_at_sp_c24_word_a.tpl";
-const char lbl_8033842C[] = "tpl2_JP_at_sp_c27_co.tpl";
-const char lbl_80338448[] = "tpl2_JP_at_sp_c27_co_a.tpl";
-const char lbl_80338464[] = "tpl2_JP_at_sp_c7_scroll.tpl";
-const char lbl_80338480[] = "tpl2_JP_at_sp_c7_scroll_a.tpl";
-const char lbl_803384A0[] = "tpl2_JP_at_sp_namcam.tpl";
-const char lbl_803384BC[] = "tpl2_JP_at_sp_namcam_a.tpl";
-const char lbl_803384D8[] = "tpl2_JP_at_sp_nintendo.tpl";
-const char lbl_803384F4[] = "tpl2_JP_CHinfo_a.tpl";
-const char lbl_8033850C[] = "tpl2_JP_CHinfo_DC.tpl";
-const char lbl_80338524[] = "tpl2_JP_CHinfo_DK.tpl";
-const char lbl_8033853C[] = "tpl2_JP_CHinfo_KC.tpl";
-const char lbl_80338554[] = "tpl2_JP_CHinfo_MH.tpl";
-const char lbl_8033856C[] = "tpl2_JP_CHinfo_PL.tpl";
-const char lbl_80338584[] = "tpl2_JP_CHinfo_RR.tpl";
-const char lbl_8033859C[] = "tpl2_JP_CHinfo_WS.tpl";
-const char lbl_803385B4[] = "tpl2_JP_CHinfo_YP.tpl";
-const char lbl_803385CC[] = "tpl2_JP_cp_itw06.tpl";
-const char lbl_803385E4[] = "tpl2_JP_cp_itw06_a.tpl";
-const char lbl_803385FC[] = "tpl2_JP_cp_pop.tpl";
-const char lbl_80338610[] = "tpl2_JP_cp_pop_a.tpl";
-const char lbl_80338628[] = "tpl2_JP_DK_CHALLENGE.tpl";
-const char lbl_80338644[] = "tpl2_JP_DK_CHALLENGE_a.tpl";
-const char lbl_80338660[] = "tpl2_JP_res_award01.tpl";
-const char lbl_80338678[] = "tpl2_JP_res_award01_a.tpl";
-const char lbl_80338694[] = "tpl2_JP_res_award02.tpl";
-const char lbl_803386AC[] = "tpl2_JP_res_award02_a.tpl";
-const char lbl_803386C8[] = "tpl2_JP_res_clear_ALL.tpl";
-const char lbl_803386E4[] = "tpl2_JP_res_clear_ALL_a.tpl";
-const char lbl_80338700[] = "tpl2_JP_res_clear_DC.tpl";
-const char lbl_8033871C[] = "tpl2_JP_res_clear_DC_a.tpl";
-const char lbl_80338738[] = "tpl2_JP_res_clear_DK.tpl";
-const char lbl_80338754[] = "tpl2_JP_res_clear_DK_a.tpl";
-const char lbl_80338770[] = "tpl2_JP_res_clear_ITEM.tpl";
-const char lbl_8033878C[] = "tpl2_JP_res_clear_ITEM_a.tpl";
-const char lbl_803387AC[] = "tpl2_JP_res_clear_KC.tpl";
-const char lbl_803387C8[] = "tpl2_JP_res_clear_KC_a.tpl";
-const char lbl_803387E4[] = "tpl2_JP_res_clear_MH.tpl";
-const char lbl_80338800[] = "tpl2_JP_res_clear_MH_a.tpl";
-const char lbl_8033881C[] = "tpl2_JP_res_clear_PL.tpl";
-const char lbl_80338838[] = "tpl2_JP_res_clear_PL_a.tpl";
-const char lbl_80338854[] = "tpl2_JP_res_clear_RR.tpl";
-const char lbl_80338870[] = "tpl2_JP_res_clear_RR_a.tpl";
-const char lbl_8033888C[] = "tpl2_JP_res_clear_WS.tpl";
-const char lbl_803388A8[] = "tpl2_JP_res_clear_WS_a.tpl";
-const char lbl_803388C4[] = "tpl2_JP_res_clear_YP.tpl";
-const char lbl_803388E0[] = "tpl2_JP_res_clear_YP_a.tpl";
-const char lbl_803388FC[] = "tpl2_JP_res_SG_plate.tpl";
-const char lbl_80338918[] = "tpl2_JP_res_SG_plate_a.tpl";
-const char lbl_80338934[] = "tpl2_JP_res_TA.tpl";
-const char lbl_80338948[] = "tpl2_JP_res_TA_a.tpl";
-const char lbl_80338960[] = "tpl2_JP_sprite_card_error.tpl";
-const char lbl_80338980[] = "tpl2_JP_sprite_card_error_a.tpl";
-const char lbl_803389A0[] = "tpl2_JP_sprite_itD_pop.tpl";
-const char lbl_803389BC[] = "tpl2_JP_sprite_itD_pop_a.tpl";
-const char lbl_803389DC[] = "tpl2_JP_sp_001.tpl";
-const char lbl_803389F0[] = "tpl2_JP_sp_001_a.tpl";
-const char lbl_80338A08[] = "tpl2_JP_sp_cansel_plate.tpl";
-const char lbl_80338A24[] = "tpl2_JP_sp_cansel_plate_a.tpl";
-const char lbl_80338A44[] = "tpl2_JP_sp_CARDinfo.tpl";
-const char lbl_80338A5C[] = "tpl2_JP_sp_cardinfo02.tpl";
-const char lbl_80338A78[] = "tpl2_JP_sp_cardinfo02_a.tpl";
-const char lbl_80338A94[] = "tpl2_JP_sp_CARDinfo_a.tpl";
-const char lbl_80338AB0[] = "tpl2_JP_sp_CCsel.tpl";
-const char lbl_80338AC8[] = "tpl2_JP_sp_CCsel_a.tpl";
-const char lbl_80338AE0[] = "tpl2_JP_sp_CCsel_msg.tpl";
-const char lbl_80338AFC[] = "tpl2_JP_sp_CCsel_msg_a.tpl";
-const char lbl_80338B18[] = "tpl2_JP_sp_CHARAname.tpl";
-const char lbl_80338B34[] = "tpl2_JP_sp_CHARAname_a.tpl";
-const char lbl_80338B50[] = "tpl2_JP_sp_CHARAsel02.tpl";
-const char lbl_80338B6C[] = "tpl2_JP_sp_CHARAsel02_a.tpl";
-const char lbl_80338B88[] = "tpl2_JP_sp_coin_mileage.tpl";
-const char lbl_80338BA4[] = "tpl2_JP_sp_coin_mileage_a.tpl";
-const char lbl_80338BC4[] = "tpl2_JP_sp_COURSEname01.tpl";
-const char lbl_80338BE0[] = "tpl2_JP_sp_COURSEname01_a.tpl";
-const char lbl_80338C00[] = "tpl2_JP_sp_COURSEname02.tpl";
-const char lbl_80338C1C[] = "tpl2_JP_sp_COURSEname02_a.tpl";
-const char lbl_80338C3C[] = "tpl2_JP_sp_COURSEsel_eBG.tpl";
-const char lbl_80338C5C[] = "tpl2_JP_sp_COURSEsel_eBG_a.tpl";
-const char lbl_80338C7C[] = "tpl2_JP_sp_COURSEsel_hBG.tpl";
-const char lbl_80338C9C[] = "tpl2_JP_sp_COURSEsel_hBG_a.tpl";
-const char lbl_80338CBC[] = "tpl2_JP_sp_CUPname.tpl";
-const char lbl_80338CD4[] = "tpl2_JP_sp_CUPname_a.tpl";
-const char lbl_80338CF0[] = "tpl2_JP_sp_CUPsel01.tpl";
-const char lbl_80338D08[] = "tpl2_JP_sp_CUPsel01_a.tpl";
-const char lbl_80338D24[] = "tpl2_JP_sp_CUPsel02.tpl";
-const char lbl_80338D3C[] = "tpl2_JP_sp_CUPsel02_a.tpl";
-const char lbl_80338D58[] = "tpl2_JP_sp_ed_allclear.tpl";
-const char lbl_80338D74[] = "tpl2_JP_sp_ed_allclear2.tpl";
-const char lbl_80338D90[] = "tpl2_JP_sp_ed_bngcredit.tpl";
-const char lbl_80338DAC[] = "tpl2_JP_sp_ITEMinfo.tpl";
-const char lbl_80338DC4[] = "tpl2_JP_sp_ITEMinfo_a.tpl";
-const char lbl_80338DE0[] = "tpl2_JP_sp_ITEMsel.tpl";
-const char lbl_80338DF8[] = "tpl2_JP_sp_ITEMsel_a.tpl";
-const char lbl_80338E14[] = "tpl2_JP_sp_joutyuu.tpl";
-const char lbl_80338E2C[] = "tpl2_JP_sp_joutyuu_a.tpl";
-const char lbl_80338E48[] = "tpl2_JP_sp_msg01.tpl";
-const char lbl_80338E60[] = "tpl2_JP_sp_msg01_a.tpl";
-const char lbl_80338E78[] = "tpl2_JP_sp_msg02.tpl";
-const char lbl_80338E90[] = "tpl2_JP_sp_msg02_a.tpl";
-const char lbl_80338EA8[] = "tpl2_JP_sp_namCAMshot.tpl";
-const char lbl_80338EC4[] = "tpl2_JP_sp_namCAMshot_a.tpl";
-const char lbl_80338EE0[] = "tpl2_JP_sp_namCAMshot_Cname.tpl";
-const char lbl_80338F00[] = "tpl2_JP_sp_namCAMshot_Cname_a.tpl";
-const char lbl_80338F24[] = "tpl2_JP_sp_name.tpl";
-const char lbl_80338F38[] = "tpl2_JP_sp_name2.tpl";
-const char lbl_80338F50[] = "tpl2_JP_sp_name2_a.tpl";
-const char lbl_80338F68[] = "tpl2_JP_sp_name_a.tpl";
-const char lbl_80338F80[] = "tpl2_JP_sp_nextROUND.tpl";
-const char lbl_80338F9C[] = "tpl2_JP_sp_next_goods.tpl";
-const char lbl_80338FB8[] = "tpl2_JP_sp_next_goods_a.tpl";
-const char lbl_80338FD4[] = "tpl2_JP_sp_plate02.tpl";
-const char lbl_80338FEC[] = "tpl2_JP_sp_plate02_a.tpl";
-const char lbl_80339008[] = "tpl2_JP_sp_rare_goods.tpl";
-const char lbl_80339024[] = "tpl2_JP_sp_rare_goods_a.tpl";
-const char lbl_80339040[] = "tpl2_JP_sp_reverse_icon.tpl";
-const char lbl_8033905C[] = "tpl2_JP_sp_reverse_icon_a.tpl";
-const char lbl_8033907C[] = "tpl2_JP_sp_ROUNDsel00.tpl";
-const char lbl_80339098[] = "tpl2_JP_sp_ROUNDsel00_a.tpl";
-const char lbl_803390B4[] = "tpl2_JP_sp_ROUNDsel01.tpl";
-const char lbl_803390D0[] = "tpl2_JP_sp_ROUNDsel01_a.tpl";
-const char lbl_803390EC[] = "tpl2_JP_sp_ROUNDsel02_DC.tpl";
-const char lbl_8033910C[] = "tpl2_JP_sp_ROUNDsel02_DC_a.tpl";
-const char lbl_8033912C[] = "tpl2_JP_sp_ROUNDsel02_DK.tpl";
-const char lbl_8033914C[] = "tpl2_JP_sp_ROUNDsel02_DK_a.tpl";
-const char lbl_8033916C[] = "tpl2_JP_sp_ROUNDsel02_KC.tpl";
-const char lbl_8033918C[] = "tpl2_JP_sp_ROUNDsel02_KC_a.tpl";
-const char lbl_803391AC[] = "tpl2_JP_sp_ROUNDsel02_MH.tpl";
-const char lbl_803391CC[] = "tpl2_JP_sp_ROUNDsel02_MH_a.tpl";
-const char lbl_803391EC[] = "tpl2_JP_sp_ROUNDsel02_PL.tpl";
-const char lbl_8033920C[] = "tpl2_JP_sp_ROUNDsel02_PL_a.tpl";
-const char lbl_8033922C[] = "tpl2_JP_sp_ROUNDsel02_RR.tpl";
-const char lbl_8033924C[] = "tpl2_JP_sp_ROUNDsel02_RR_a.tpl";
-const char lbl_8033926C[] = "tpl2_JP_sp_ROUNDsel02_WS.tpl";
-const char lbl_8033928C[] = "tpl2_JP_sp_ROUNDsel02_WS_a.tpl";
-const char lbl_803392AC[] = "tpl2_JP_sp_ROUNDsel02_YP.tpl";
-const char lbl_803392CC[] = "tpl2_JP_sp_ROUNDsel02_YP_a.tpl";
-const char lbl_803392EC[] = "tpl2_JP_sp_ROUNDsel03_DC.tpl";
-const char lbl_8033930C[] = "tpl2_JP_sp_ROUNDsel03_DC_a.tpl";
-const char lbl_8033932C[] = "tpl2_JP_sp_ROUNDsel03_DK.tpl";
-const char lbl_8033934C[] = "tpl2_JP_sp_ROUNDsel03_DK_a.tpl";
-const char lbl_8033936C[] = "tpl2_JP_sp_ROUNDsel03_KC.tpl";
-const char lbl_8033938C[] = "tpl2_JP_sp_ROUNDsel03_KC_a.tpl";
-const char lbl_803393AC[] = "tpl2_JP_sp_ROUNDsel03_MH.tpl";
-const char lbl_803393CC[] = "tpl2_JP_sp_ROUNDsel03_MH_a.tpl";
-const char lbl_803393EC[] = "tpl2_JP_sp_ROUNDsel03_PL.tpl";
-const char lbl_8033940C[] = "tpl2_JP_sp_ROUNDsel03_PL_a.tpl";
-const char lbl_8033942C[] = "tpl2_JP_sp_ROUNDsel03_RR.tpl";
-const char lbl_8033944C[] = "tpl2_JP_sp_ROUNDsel03_RR_a.tpl";
-const char lbl_8033946C[] = "tpl2_JP_sp_ROUNDsel03_WS.tpl";
-const char lbl_8033948C[] = "tpl2_JP_sp_ROUNDsel03_WS_a.tpl";
-const char lbl_803394AC[] = "tpl2_JP_sp_ROUNDsel03_YP.tpl";
-const char lbl_803394CC[] = "tpl2_JP_sp_ROUNDsel03_YP_a.tpl";
-const char lbl_803394EC[] = "tpl2_JP_sp_stgname02.tpl";
-const char lbl_80339508[] = "tpl2_JP_sp_stgname02_a.tpl";
-const char lbl_80339524[] = "tpl2_JP_sp_TAinfo.tpl";
-const char lbl_8033953C[] = "tpl2_JP_sp_TAinfo_a.tpl";
-const char lbl_80339554[] = "tpl2_JP_sp_Tainfo_Cname01.tpl";
-const char lbl_80339574[] = "tpl2_JP_sp_Tainfo_Cname01_a.tpl";
-const char lbl_80339594[] = "tpl2_JP_sp_Tainfo_Cname02.tpl";
-const char lbl_803395B4[] = "tpl2_JP_sp_Tainfo_Cname02_a.tpl";
-const char lbl_803395D4[] = "tpl2_JP_sp_titleFONT_001.tpl";
-const char lbl_803395F4[] = "tpl2_JP_sp_titleFONT_002.tpl";
-const char lbl_80339614[] = "tpl2_JP_sp_titleFONT_003.tpl";
-const char lbl_80339634[] = "tpl2_JP_sp_titleFONT_003_a.tpl";
-const char lbl_80339654[] = "tpl2_JP_sp_VSinfo.tpl";
-const char lbl_8033966C[] = "tpl2_JP_sp_VSinfo_a.tpl";
-const char lbl_80339684[] = "tpl2_JP_sp_VSmsg_wait.tpl";
-const char lbl_803396A0[] = "tpl2_JP_sp_VSmsg_wait_a.tpl";
-const char lbl_803396BC[] = "tpl2_JP_sp_VSwait.tpl";
-const char lbl_803396D4[] = "tpl2_JP_sp_VSwait02.tpl";
-const char lbl_803396EC[] = "tpl2_JP_sp_VSwait_a.tpl";
-const char lbl_80339704[] = "tpl2_JP_sp_VSwait_credit.tpl";
-const char lbl_80339724[] = "tpl2_JP_sp_VSwait_credit_a.tpl";
-const char lbl_80339744[] = "tpl2_JP_sp_VSwait_msg.tpl";
-const char lbl_80339760[] = "tpl2_JP_sp_VSwait_msg_a.tpl";
-const char lbl_8033977C[] = "tpl2_JP_title_coin.tpl";
-const char lbl_80339794[] = "tpl2_JP_title_coin_a.tpl";
-const char lbl_803397B0[] = "tpl2_JP_title_logo01.tpl";
-const char lbl_803397CC[] = "tpl2_JP_title_logo02.tpl";
-const char lbl_803397E8[] = "tpl2_JP_WS_CHALLENGE.tpl";
-const char lbl_80339804[] = "tpl2_JP_WS_CHALLENGE_a.tpl";
-const char lbl_80339820[] = "tpl2_location_ed_1.tpl";
-const char lbl_80339838[] = "tpl2_location_ed_2.tpl";
-const char lbl_80339850[] = "tpl2_mini_it_a_00.tpl";
-const char lbl_80339868[] = "tpl2_mini_it_a_00_a.tpl";
-const char lbl_80339880[] = "tpl2_mini_it_a_01.tpl";
-const char lbl_80339898[] = "tpl2_mini_it_a_01_a.tpl";
-const char lbl_803398B0[] = "tpl2_mini_it_a_02.tpl";
-const char lbl_803398C8[] = "tpl2_mini_it_a_02_a.tpl";
-const char lbl_803398E0[] = "tpl2_mini_it_a_03.tpl";
-const char lbl_803398F8[] = "tpl2_mini_it_a_03_a.tpl";
-const char lbl_80339910[] = "tpl2_mini_it_a_04.tpl";
-const char lbl_80339928[] = "tpl2_mini_it_a_04_a.tpl";
-const char lbl_80339940[] = "tpl2_mini_it_a_05.tpl";
-const char lbl_80339958[] = "tpl2_mini_it_a_05_a.tpl";
-const char lbl_80339970[] = "tpl2_mini_it_a_06.tpl";
-const char lbl_80339988[] = "tpl2_mini_it_a_06_a.tpl";
-const char lbl_803399A0[] = "tpl2_mini_it_a_07.tpl";
-const char lbl_803399B8[] = "tpl2_mini_it_a_07_a.tpl";
-const char lbl_803399D0[] = "tpl2_mini_it_b_01.tpl";
-const char lbl_803399E8[] = "tpl2_mini_it_b_01_a.tpl";
-const char lbl_80339A00[] = "tpl2_mini_it_b_02.tpl";
-const char lbl_80339A18[] = "tpl2_mini_it_b_02_a.tpl";
-const char lbl_80339A30[] = "tpl2_mini_it_b_03.tpl";
-const char lbl_80339A48[] = "tpl2_mini_it_b_03_a.tpl";
-const char lbl_80339A60[] = "tpl2_mini_it_b_04.tpl";
-const char lbl_80339A78[] = "tpl2_mini_it_b_04_a.tpl";
-const char lbl_80339A90[] = "tpl2_mini_it_b_05.tpl";
-const char lbl_80339AA8[] = "tpl2_mini_it_b_05_a.tpl";
-const char lbl_80339AC0[] = "tpl2_mini_it_c_00.tpl";
-const char lbl_80339AD8[] = "tpl2_mini_it_c_00_a.tpl";
-const char lbl_80339AF0[] = "tpl2_mini_it_c_01.tpl";
-const char lbl_80339B08[] = "tpl2_mini_it_c_01_a.tpl";
-const char lbl_80339B20[] = "tpl2_mini_it_c_02.tpl";
-const char lbl_80339B38[] = "tpl2_mini_it_c_02_a.tpl";
-const char lbl_80339B50[] = "tpl2_mini_it_c_03.tpl";
-const char lbl_80339B68[] = "tpl2_mini_it_c_03_a.tpl";
-const char lbl_80339B80[] = "tpl2_mini_it_c_04.tpl";
-const char lbl_80339B98[] = "tpl2_mini_it_c_04_a.tpl";
-const char lbl_80339BB0[] = "tpl2_mini_it_c_05.tpl";
-const char lbl_80339BC8[] = "tpl2_mini_it_c_05_a.tpl";
-const char lbl_80339BE0[] = "tpl2_mini_it_c_06.tpl";
-const char lbl_80339BF8[] = "tpl2_mini_it_c_06_a.tpl";
-const char lbl_80339C10[] = "tpl2_mini_it_c_07.tpl";
-const char lbl_80339C28[] = "tpl2_mini_it_c_07_a.tpl";
-const char lbl_80339C40[] = "tpl2_mini_it_c_08.tpl";
-const char lbl_80339C58[] = "tpl2_mini_it_c_08_a.tpl";
-const char lbl_80339C70[] = "tpl2_mini_it_c_09.tpl";
-const char lbl_80339C88[] = "tpl2_mini_it_c_09_a.tpl";
-const char lbl_80339CA0[] = "tpl2_mini_it_c_10.tpl";
-const char lbl_80339CB8[] = "tpl2_mini_it_c_10_a.tpl";
-const char lbl_80339CD0[] = "tpl2_mini_it_c_11.tpl";
-const char lbl_80339CE8[] = "tpl2_mini_it_c_11_a.tpl";
-const char lbl_80339D00[] = "tpl2_mini_it_d_00.tpl";
-const char lbl_80339D18[] = "tpl2_mini_it_d_00_a.tpl";
-const char lbl_80339D30[] = "tpl2_mini_it_d_01.tpl";
-const char lbl_80339D48[] = "tpl2_mini_it_d_01_a.tpl";
-const char lbl_80339D60[] = "tpl2_mini_it_d_02.tpl";
-const char lbl_80339D78[] = "tpl2_mini_it_d_02_a.tpl";
-const char lbl_80339D90[] = "tpl2_mini_it_d_03.tpl";
-const char lbl_80339DA8[] = "tpl2_mini_it_d_03_a.tpl";
-const char lbl_80339DC0[] = "tpl2_mini_it_e_00.tpl";
-const char lbl_80339DD8[] = "tpl2_mini_it_e_00_a.tpl";
-const char lbl_80339DF0[] = "tpl2_mini_it_e_02.tpl";
-const char lbl_80339E08[] = "tpl2_mini_it_e_02_a.tpl";
-const char lbl_80339E20[] = "tpl2_mini_it_e_03.tpl";
-const char lbl_80339E38[] = "tpl2_mini_it_e_03_a.tpl";
-const char lbl_80339E50[] = "tpl2_mini_it_e_05.tpl";
-const char lbl_80339E68[] = "tpl2_mini_it_e_05_a.tpl";
-const char lbl_80339E80[] = "tpl2_mini_it_f_00.tpl";
-const char lbl_80339E98[] = "tpl2_mini_it_f_00_a.tpl";
-const char lbl_80339EB0[] = "tpl2_mini_it_f_02.tpl";
-const char lbl_80339EC8[] = "tpl2_mini_it_f_02_a.tpl";
-const char lbl_80339EE0[] = "tpl2_mini_it_f_04.tpl";
-const char lbl_80339EF8[] = "tpl2_mini_it_f_04_a.tpl";
-const char lbl_80339F10[] = "tpl2_mini_it_f_07.tpl";
-const char lbl_80339F28[] = "tpl2_mini_it_f_07_a.tpl";
-const char lbl_80339F40[] = "tpl2_mini_it_g_00.tpl";
-const char lbl_80339F58[] = "tpl2_mini_it_g_00_a.tpl";
-const char lbl_80339F70[] = "tpl2_mini_it_g_01.tpl";
-const char lbl_80339F88[] = "tpl2_mini_it_g_01_a.tpl";
-const char lbl_80339FA0[] = "tpl2_mini_it_j_00.tpl";
-const char lbl_80339FB8[] = "tpl2_mini_it_j_00_a.tpl";
-const char lbl_80339FD0[] = "tpl2_mini_it_j_01.tpl";
-const char lbl_80339FE8[] = "tpl2_mini_it_j_01_a.tpl";
-const char lbl_8033A000[] = "tpl2_mini_it_j_02.tpl";
-const char lbl_8033A018[] = "tpl2_mini_it_j_02_a.tpl";
-const char lbl_8033A030[] = "tpl2_mini_it_k_00_1.tpl";
-const char lbl_8033A048[] = "tpl2_mini_it_k_00_1_a.tpl";
-const char lbl_8033A064[] = "tpl2_mini_it_k_00_2.tpl";
-const char lbl_8033A07C[] = "tpl2_mini_it_k_00_2_a.tpl";
-const char lbl_8033A098[] = "tpl2_mini_it_k_00_3.tpl";
-const char lbl_8033A0B0[] = "tpl2_mini_it_k_00_3_a.tpl";
-const char lbl_8033A0CC[] = "tpl2_mini_it_k_01_1.tpl";
-const char lbl_8033A0E4[] = "tpl2_mini_it_k_01_1_a.tpl";
-const char lbl_8033A100[] = "tpl2_mini_it_k_01_2.tpl";
-const char lbl_8033A118[] = "tpl2_mini_it_k_01_2_a.tpl";
-const char lbl_8033A134[] = "tpl2_mini_it_k_01_3.tpl";
-const char lbl_8033A14C[] = "tpl2_mini_it_k_01_3_a.tpl";
-const char lbl_8033A168[] = "tpl2_mini_it_k_02_1.tpl";
-const char lbl_8033A180[] = "tpl2_mini_it_k_02_1_a.tpl";
-const char lbl_8033A19C[] = "tpl2_mini_it_k_02_2.tpl";
-const char lbl_8033A1B4[] = "tpl2_mini_it_k_02_2_a.tpl";
-const char lbl_8033A1D0[] = "tpl2_mini_it_k_02_3.tpl";
-const char lbl_8033A1E8[] = "tpl2_mini_it_k_02_3_a.tpl";
-const char lbl_8033A204[] = "tpl2_mini_it_k_03_1.tpl";
-const char lbl_8033A21C[] = "tpl2_mini_it_k_03_1_a.tpl";
-const char lbl_8033A238[] = "tpl2_mini_it_k_03_2.tpl";
-const char lbl_8033A250[] = "tpl2_mini_it_k_03_2_a.tpl";
-const char lbl_8033A26C[] = "tpl2_mini_it_k_03_3.tpl";
-const char lbl_8033A284[] = "tpl2_mini_it_k_03_3_a.tpl";
-const char lbl_8033A2A0[] = "tpl2_mini_it_k_04_1.tpl";
-const char lbl_8033A2B8[] = "tpl2_mini_it_k_04_1_a.tpl";
-const char lbl_8033A2D4[] = "tpl2_mini_it_k_04_2.tpl";
-const char lbl_8033A2EC[] = "tpl2_mini_it_k_04_2_a.tpl";
-const char lbl_8033A308[] = "tpl2_mini_it_k_04_3.tpl";
-const char lbl_8033A320[] = "tpl2_mini_it_k_04_3_a.tpl";
-const char lbl_8033A33C[] = "tpl2_mini_it_k_05_1.tpl";
-const char lbl_8033A354[] = "tpl2_mini_it_k_05_1_a.tpl";
-const char lbl_8033A370[] = "tpl2_mini_it_k_05_2.tpl";
-const char lbl_8033A388[] = "tpl2_mini_it_k_05_2_a.tpl";
-const char lbl_8033A3A4[] = "tpl2_mini_it_k_05_3.tpl";
-const char lbl_8033A3BC[] = "tpl2_mini_it_k_05_3_a.tpl";
-const char lbl_8033A3D8[] = "tpl2_mini_it_k_06_1.tpl";
-const char lbl_8033A3F0[] = "tpl2_mini_it_k_06_1_a.tpl";
-const char lbl_8033A40C[] = "tpl2_mini_it_k_06_2.tpl";
-const char lbl_8033A424[] = "tpl2_mini_it_k_06_2_a.tpl";
-const char lbl_8033A440[] = "tpl2_mini_it_k_06_3.tpl";
-const char lbl_8033A458[] = "tpl2_mini_it_k_06_3_a.tpl";
-const char lbl_8033A474[] = "tpl2_mini_it_k_07_1.tpl";
-const char lbl_8033A48C[] = "tpl2_mini_it_k_07_1_a.tpl";
-const char lbl_8033A4A8[] = "tpl2_mini_it_k_07_2.tpl";
-const char lbl_8033A4C0[] = "tpl2_mini_it_k_07_2_a.tpl";
-const char lbl_8033A4DC[] = "tpl2_mini_it_k_07_3.tpl";
-const char lbl_8033A4F4[] = "tpl2_mini_it_k_07_3_a.tpl";
-const char lbl_8033A510[] = "tpl2_mini_it_k_08_1.tpl";
-const char lbl_8033A528[] = "tpl2_mini_it_k_08_1_a.tpl";
-const char lbl_8033A544[] = "tpl2_mini_it_k_08_2.tpl";
-const char lbl_8033A55C[] = "tpl2_mini_it_k_08_2_a.tpl";
-const char lbl_8033A578[] = "tpl2_mini_it_k_08_3.tpl";
-const char lbl_8033A590[] = "tpl2_mini_it_k_08_3_a.tpl";
-const char lbl_8033A5AC[] = "tpl2_mini_it_k_09_1.tpl";
-const char lbl_8033A5C4[] = "tpl2_mini_it_k_09_1_a.tpl";
-const char lbl_8033A5E0[] = "tpl2_mini_it_k_09_2.tpl";
-const char lbl_8033A5F8[] = "tpl2_mini_it_k_09_2_a.tpl";
-const char lbl_8033A614[] = "tpl2_mini_it_k_09_3.tpl";
-const char lbl_8033A62C[] = "tpl2_mini_it_k_09_3_a.tpl";
-const char lbl_8033A648[] = "tpl2_mini_it_k_10_1.tpl";
-const char lbl_8033A660[] = "tpl2_mini_it_k_10_1_a.tpl";
-const char lbl_8033A67C[] = "tpl2_mini_it_k_10_2.tpl";
-const char lbl_8033A694[] = "tpl2_mini_it_k_10_2_a.tpl";
-const char lbl_8033A6B0[] = "tpl2_mini_it_k_10_3.tpl";
-const char lbl_8033A6C8[] = "tpl2_mini_it_k_10_3_a.tpl";
-const char lbl_8033A6E4[] = "tpl2_mini_it_k_11_1.tpl";
-const char lbl_8033A6FC[] = "tpl2_mini_it_k_11_1_a.tpl";
-const char lbl_8033A718[] = "tpl2_mini_it_k_11_2.tpl";
-const char lbl_8033A730[] = "tpl2_mini_it_k_11_2_a.tpl";
-const char lbl_8033A74C[] = "tpl2_mini_it_k_11_3.tpl";
-const char lbl_8033A764[] = "tpl2_mini_it_k_11_3_a.tpl";
-const char lbl_8033A780[] = "tpl2_mini_it_l_00.tpl";
-const char lbl_8033A798[] = "tpl2_mini_it_l_00_a.tpl";
-const char lbl_8033A7B0[] = "tpl2_mini_it_l_01l.tpl";
-const char lbl_8033A7C8[] = "tpl2_mini_it_l_01l_a.tpl";
-const char lbl_8033A7E4[] = "tpl2_mini_it_l_01m.tpl";
-const char lbl_8033A7FC[] = "tpl2_mini_it_l_01m_a.tpl";
-const char lbl_8033A818[] = "tpl2_mini_it_l_02l.tpl";
-const char lbl_8033A830[] = "tpl2_mini_it_l_02l_a.tpl";
-const char lbl_8033A84C[] = "tpl2_mini_it_l_02m.tpl";
-const char lbl_8033A864[] = "tpl2_mini_it_l_02m_a.tpl";
-const char lbl_8033A880[] = "tpl2_mini_it_l_03l.tpl";
-const char lbl_8033A898[] = "tpl2_mini_it_l_03l_a.tpl";
-const char lbl_8033A8B4[] = "tpl2_mini_it_l_03m.tpl";
-const char lbl_8033A8CC[] = "tpl2_mini_it_l_03m_a.tpl";
-const char lbl_8033A8E8[] = "tpl2_mini_it_l_04l.tpl";
-const char lbl_8033A900[] = "tpl2_mini_it_l_04l_a.tpl";
-const char lbl_8033A91C[] = "tpl2_mini_it_l_04m.tpl";
-const char lbl_8033A934[] = "tpl2_mini_it_l_04m_a.tpl";
-const char lbl_8033A950[] = "tpl2_mini_it_l_05.tpl";
-const char lbl_8033A968[] = "tpl2_mini_it_l_05_a.tpl";
-const char lbl_8033A980[] = "tpl2_mini_it_m_01.tpl";
-const char lbl_8033A998[] = "tpl2_mini_it_m_01_a.tpl";
-const char lbl_8033A9B0[] = "tpl2_mini_it_m_02.tpl";
-const char lbl_8033A9C8[] = "tpl2_mini_it_m_02_a.tpl";
-const char lbl_8033A9E0[] = "tpl2_mini_it_m_03.tpl";
-const char lbl_8033A9F8[] = "tpl2_mini_it_m_03_a.tpl";
-const char lbl_8033AA10[] = "tpl2_mini_it_m_04.tpl";
-const char lbl_8033AA28[] = "tpl2_mini_it_m_04_a.tpl";
-const char lbl_8033AA40[] = "tpl2_mini_it_m_05.tpl";
-const char lbl_8033AA58[] = "tpl2_mini_it_m_05_a.tpl";
-const char lbl_8033AA70[] = "tpl2_mini_it_n_01.tpl";
-const char lbl_8033AA88[] = "tpl2_mini_it_n_01_a.tpl";
-const char lbl_8033AAA0[] = "tpl2_mini_it_n_02.tpl";
-const char lbl_8033AAB8[] = "tpl2_mini_it_n_02_a.tpl";
-const char lbl_8033AAD0[] = "tpl2_mini_it_n_03.tpl";
-const char lbl_8033AAE8[] = "tpl2_mini_it_n_03_a.tpl";
-const char lbl_8033AB00[] = "tpl2_mini_it_n_04.tpl";
-const char lbl_8033AB18[] = "tpl2_mini_it_n_04_a.tpl";
-const char lbl_8033AB30[] = "tpl2_mini_it_n_05.tpl";
-const char lbl_8033AB48[] = "tpl2_mini_it_n_05_a.tpl";
-const char lbl_8033AB60[] = "tpl2_mini_it_o_01.tpl";
-const char lbl_8033AB78[] = "tpl2_mini_it_o_01_a.tpl";
-const char lbl_8033AB90[] = "tpl2_mini_it_o_02.tpl";
-const char lbl_8033ABA8[] = "tpl2_mini_it_o_02_a.tpl";
-const char lbl_8033ABC0[] = "tpl2_mini_it_o_03.tpl";
-const char lbl_8033ABD8[] = "tpl2_mini_it_o_03_a.tpl";
-const char lbl_8033ABF0[] = "tpl2_mini_it_o_04.tpl";
-const char lbl_8033AC08[] = "tpl2_mini_it_o_04_a.tpl";
-const char lbl_8033AC20[] = "tpl2_mini_it_o_05.tpl";
-const char lbl_8033AC38[] = "tpl2_mini_it_o_05_a.tpl";
-const char lbl_8033AC50[] = "tpl2_mini_it_p_01.tpl";
-const char lbl_8033AC68[] = "tpl2_mini_it_p_01_a.tpl";
-const char lbl_8033AC80[] = "tpl2_mini_it_p_02.tpl";
-const char lbl_8033AC98[] = "tpl2_mini_it_p_02_a.tpl";
-const char lbl_8033ACB0[] = "tpl2_mini_it_p_03.tpl";
-const char lbl_8033ACC8[] = "tpl2_mini_it_p_03_a.tpl";
-const char lbl_8033ACE0[] = "tpl2_mini_it_p_04.tpl";
-const char lbl_8033ACF8[] = "tpl2_mini_it_p_04_a.tpl";
-const char lbl_8033AD10[] = "tpl2_mini_it_p_05.tpl";
-const char lbl_8033AD28[] = "tpl2_mini_it_p_05_a.tpl";
-const char lbl_8033AD40[] = "tpl2_mini_it_q_01.tpl";
-const char lbl_8033AD58[] = "tpl2_mini_it_q_01_a.tpl";
-const char lbl_8033AD70[] = "tpl2_mini_it_q_02.tpl";
-const char lbl_8033AD88[] = "tpl2_mini_it_q_02_a.tpl";
-const char lbl_8033ADA0[] = "tpl2_mini_it_q_03.tpl";
-const char lbl_8033ADB8[] = "tpl2_mini_it_q_03_a.tpl";
-const char lbl_8033ADD0[] = "tpl2_mini_it_q_04.tpl";
-const char lbl_8033ADE8[] = "tpl2_mini_it_q_04_a.tpl";
-const char lbl_8033AE00[] = "tpl2_mini_it_q_05.tpl";
-const char lbl_8033AE18[] = "tpl2_mini_it_q_05_a.tpl";
-const char lbl_8033AE30[] = "tpl2_mini_it_r_01.tpl";
-const char lbl_8033AE48[] = "tpl2_mini_it_r_01_a.tpl";
-const char lbl_8033AE60[] = "tpl2_mini_it_r_02.tpl";
-const char lbl_8033AE78[] = "tpl2_mini_it_r_02_a.tpl";
-const char lbl_8033AE90[] = "tpl2_mini_it_r_03.tpl";
-const char lbl_8033AEA8[] = "tpl2_mini_it_r_03_a.tpl";
-const char lbl_8033AEC0[] = "tpl2_mini_it_r_04.tpl";
-const char lbl_8033AED8[] = "tpl2_mini_it_r_04_a.tpl";
-const char lbl_8033AEF0[] = "tpl2_mini_it_r_05.tpl";
-const char lbl_8033AF08[] = "tpl2_mini_it_r_05_a.tpl";
-const char lbl_8033AF20[] = "tpl2_mini_it_s_01.tpl";
-const char lbl_8033AF38[] = "tpl2_mini_it_s_01_a.tpl";
-const char lbl_8033AF50[] = "tpl2_mini_it_s_02.tpl";
-const char lbl_8033AF68[] = "tpl2_mini_it_s_02m.tpl";
-const char lbl_8033AF80[] = "tpl2_mini_it_s_02m_a.tpl";
-const char lbl_8033AF9C[] = "tpl2_mini_it_s_02_a.tpl";
-const char lbl_8033AFB4[] = "tpl2_mini_it_s_03.tpl";
-const char lbl_8033AFCC[] = "tpl2_mini_it_s_03_a.tpl";
-const char lbl_8033AFE4[] = "tpl2_mini_it_s_04.tpl";
-const char lbl_8033AFFC[] = "tpl2_mini_it_s_04_a.tpl";
-const char lbl_8033B014[] = "tpl2_mini_it_s_05.tpl";
-const char lbl_8033B02C[] = "tpl2_mini_it_s_05_a.tpl";
-const char lbl_8033B044[] = "tpl2_mini_it_t_01.tpl";
-const char lbl_8033B05C[] = "tpl2_mini_it_t_01_a.tpl";
-const char lbl_8033B074[] = "tpl2_mini_it_t_02.tpl";
-const char lbl_8033B08C[] = "tpl2_mini_it_t_02_a.tpl";
-const char lbl_8033B0A4[] = "tpl2_mini_it_t_03.tpl";
-const char lbl_8033B0BC[] = "tpl2_mini_it_t_03_a.tpl";
-const char lbl_8033B0D4[] = "tpl2_mini_it_t_04.tpl";
-const char lbl_8033B0EC[] = "tpl2_mini_it_t_04_a.tpl";
-const char lbl_8033B104[] = "tpl2_mini_it_t_05.tpl";
-const char lbl_8033B11C[] = "tpl2_mini_it_t_05_a.tpl";
-const char lbl_8033B134[] = "tpl2_mini_it_u_01.tpl";
-const char lbl_8033B14C[] = "tpl2_mini_it_u_01_a.tpl";
-const char lbl_8033B164[] = "tpl2_mini_it_u_02.tpl";
-const char lbl_8033B17C[] = "tpl2_mini_it_u_02_a.tpl";
-const char lbl_8033B194[] = "tpl2_mini_it_u_03.tpl";
-const char lbl_8033B1AC[] = "tpl2_mini_it_u_03_a.tpl";
-const char lbl_8033B1C4[] = "tpl2_mini_it_u_04.tpl";
-const char lbl_8033B1DC[] = "tpl2_mini_it_u_04_a.tpl";
-const char lbl_8033B1F4[] = "tpl2_mini_it_u_05.tpl";
-const char lbl_8033B20C[] = "tpl2_mini_it_u_05_a.tpl";
-const char lbl_8033B224[] = "tpl2_mini_it_v_01.tpl";
-const char lbl_8033B23C[] = "tpl2_mini_it_v_01_a.tpl";
-const char lbl_8033B254[] = "tpl2_mini_it_v_02.tpl";
-const char lbl_8033B26C[] = "tpl2_mini_it_v_02_a.tpl";
-const char lbl_8033B284[] = "tpl2_mini_it_v_03.tpl";
-const char lbl_8033B29C[] = "tpl2_mini_it_v_03_a.tpl";
-const char lbl_8033B2B4[] = "tpl2_mini_it_v_04.tpl";
-const char lbl_8033B2CC[] = "tpl2_mini_it_v_04_a.tpl";
-const char lbl_8033B2E4[] = "tpl2_mini_it_v_05.tpl";
-const char lbl_8033B2FC[] = "tpl2_mini_it_v_05_a.tpl";
-const char lbl_8033B314[] = "tpl2_mini_it_w_00.tpl";
-const char lbl_8033B32C[] = "tpl2_mini_it_w_00_a.tpl";
-const char lbl_8033B344[] = "tpl2_mini_it_w_01.tpl";
-const char lbl_8033B35C[] = "tpl2_mini_it_w_01_a.tpl";
-const char lbl_8033B374[] = "tpl2_mini_it_w_02.tpl";
-const char lbl_8033B38C[] = "tpl2_mini_it_w_02_a.tpl";
-const char lbl_8033B3A4[] = "tpl2_mini_it_w_03.tpl";
-const char lbl_8033B3BC[] = "tpl2_mini_it_w_03_a.tpl";
-const char lbl_8033B3D4[] = "tpl2_mini_it_w_04.tpl";
-const char lbl_8033B3EC[] = "tpl2_mini_it_w_04_a.tpl";
-const char lbl_8033B404[] = "tpl2_mini_it_w_05.tpl";
-const char lbl_8033B41C[] = "tpl2_mini_it_w_05_a.tpl";
-const char lbl_8033B434[] = "tpl2_mini_it_w_06.tpl";
-const char lbl_8033B44C[] = "tpl2_mini_it_w_06_a.tpl";
-const char lbl_8033B464[] = "tpl2_mini_it_w_07.tpl";
-const char lbl_8033B47C[] = "tpl2_mini_it_w_07_a.tpl";
-const char lbl_8033B494[] = "tpl2_mini_it_w_08.tpl";
-const char lbl_8033B4AC[] = "tpl2_mini_it_w_08_a.tpl";
-const char lbl_8033B4C4[] = "tpl2_mini_it_w_09.tpl";
-const char lbl_8033B4DC[] = "tpl2_mini_it_w_09_a.tpl";
-const char lbl_8033B4F4[] = "tpl2_missile_target.tpl";
-const char lbl_8033B50C[] = "tpl2_namCAMshot_frame01.tpl";
-const char lbl_8033B528[] = "tpl2_namCAMshot_frame02.tpl";
-const char lbl_8033B544[] = "tpl2_namCAMshot_frame03.tpl";
-const char lbl_8033B560[] = "tpl2_namCAMshot_frame04.tpl";
-const char lbl_8033B57C[] = "tpl2_namCAMshot_frame05.tpl";
-const char lbl_8033B598[] = "tpl2_namCAMshot_frame06.tpl";
-const char lbl_8033B5B4[] = "tpl2_namCAMshot_frame07.tpl";
-const char lbl_8033B5D0[] = "tpl2_namCAMshot_frame08.tpl";
-const char lbl_8033B5EC[] = "tpl2_namCAMshot_frame09.tpl";
-const char lbl_8033B608[] = "tpl2_namCAMshot_frame10.tpl";
-const char lbl_8033B624[] = "tpl2_namCAMshot_frame11.tpl";
-const char lbl_8033B640[] = "tpl2_namCAMshot_frame12.tpl";
-const char lbl_8033B65C[] = "tpl2_namCAMshot_frame13.tpl";
-const char lbl_8033B678[] = "tpl2_namCAMshot_frame14.tpl";
-const char lbl_8033B694[] = "tpl2_namCAMshot_frame15.tpl";
-const char lbl_8033B6B0[] = "tpl2_namCAMshot_frame16.tpl";
-const char lbl_8033B6CC[] = "tpl2_namCAMshot_frame17.tpl";
-const char lbl_8033B6E8[] = "tpl2_namCAMshot_frame18.tpl";
-const char lbl_8033B704[] = "tpl2_namCAMshot_frame19.tpl";
-const char lbl_8033B720[] = "tpl2_namCAMshot_frame20.tpl";
-const char lbl_8033B73C[] = "tpl2_namCAMshot_frame21.tpl";
-const char lbl_8033B758[] = "tpl2_namCAMshot_frame22.tpl";
-const char lbl_8033B774[] = "tpl2_namCAMshot_frame23.tpl";
-const char lbl_8033B790[] = "tpl2_namCAMshot_frameID01.tpl";
-const char lbl_8033B7B0[] = "tpl2_namCAMshot_frameID02.tpl";
-const char lbl_8033B7D0[] = "tpl2_namCAMshot_frameID03.tpl";
-const char lbl_8033B7F0[] = "tpl2_namCAMshot_frameID04.tpl";
-const char lbl_8033B810[] = "tpl2_namCAMshot_frameID_a.tpl";
-const char lbl_8033B830[] = "tpl2_Nam_ITEM_ef.tpl";
-const char lbl_8033B848[] = "tpl2_Nam_target.tpl";
-const char lbl_8033B85C[] = "tpl2_Nam_target_a.tpl";
-const char lbl_8033B874[] = "tpl2_res_msg_toCH.tpl";
-const char lbl_8033B88C[] = "tpl2_res_msg_toCH_a.tpl";
-const char lbl_8033B8A4[] = "tpl2_res_TArank.tpl";
-const char lbl_8033B8B8[] = "tpl2_sp_002.tpl";
-const char lbl_8033B8C8[] = "tpl2_sp_002_a.tpl";
-const char lbl_8033B8DC[] = "tpl2_sp_cardinfo03.tpl";
-const char lbl_8033B8F4[] = "tpl2_sp_card_img01.tpl";
-const char lbl_8033B90C[] = "tpl2_sp_card_img01_a.tpl";
-const char lbl_8033B928[] = "tpl2_sp_CHARAicon_mini.tpl";
-const char lbl_8033B944[] = "tpl2_sp_CHARAicon_mini_a.tpl";
-const char lbl_8033B964[] = "tpl2_sp_CHARAsel01.tpl";
-const char lbl_8033B97C[] = "tpl2_sp_CHARAsel01_a.tpl";
-const char lbl_8033B998[] = "tpl2_sp_CHARAsel_ef_add.tpl";
-const char lbl_8033B9B4[] = "tpl2_sp_ch_coin_mileage.tpl";
-const char lbl_8033B9D0[] = "tpl2_sp_ch_coin_mileage_a.tpl";
-const char lbl_8033B9F0[] = "tpl2_sp_Coin_prize.tpl";
-const char lbl_8033BA08[] = "tpl2_sp_Coin_prize_a.tpl";
-const char lbl_8033BA24[] = "tpl2_sp_credit.tpl";
-const char lbl_8033BA38[] = "tpl2_sp_credit_a.tpl";
-const char lbl_8033BA50[] = "tpl2_sp_ed_100cc_01.tpl";
-const char lbl_8033BA68[] = "tpl2_sp_ed_100cc_02.tpl";
-const char lbl_8033BA80[] = "tpl2_sp_ed_100cc_03.tpl";
-const char lbl_8033BA98[] = "tpl2_sp_ed_100cc_04.tpl";
-const char lbl_8033BAB0[] = "tpl2_sp_ed_100cc_05.tpl";
-const char lbl_8033BAC8[] = "tpl2_sp_ed_100cc_06.tpl";
-const char lbl_8033BAE0[] = "tpl2_sp_ed_100cc_07.tpl";
-const char lbl_8033BAF8[] = "tpl2_sp_ed_100cc_08.tpl";
-const char lbl_8033BB10[] = "tpl2_sp_ed_100cc_09.tpl";
-const char lbl_8033BB28[] = "tpl2_sp_ed_100cc_10.tpl";
-const char lbl_8033BB40[] = "tpl2_sp_ed_100cc_11.tpl";
-const char lbl_8033BB58[] = "tpl2_sp_ed_100cc_12.tpl";
-const char lbl_8033BB70[] = "tpl2_sp_ed_100cc_13.tpl";
-const char lbl_8033BB88[] = "tpl2_sp_ed_150cc_01.tpl";
-const char lbl_8033BBA0[] = "tpl2_sp_ed_150cc_02.tpl";
-const char lbl_8033BBB8[] = "tpl2_sp_ed_150cc_03.tpl";
-const char lbl_8033BBD0[] = "tpl2_sp_ed_150cc_04.tpl";
-const char lbl_8033BBE8[] = "tpl2_sp_ed_150cc_05.tpl";
-const char lbl_8033BC00[] = "tpl2_sp_ed_150cc_06.tpl";
-const char lbl_8033BC18[] = "tpl2_sp_ed_150cc_07.tpl";
-const char lbl_8033BC30[] = "tpl2_sp_ed_150cc_08.tpl";
-const char lbl_8033BC48[] = "tpl2_sp_ed_150cc_09.tpl";
-const char lbl_8033BC60[] = "tpl2_sp_ed_150cc_10.tpl";
-const char lbl_8033BC78[] = "tpl2_sp_ed_150cc_11.tpl";
-const char lbl_8033BC90[] = "tpl2_sp_ed_150cc_12.tpl";
-const char lbl_8033BCA8[] = "tpl2_sp_ed_150cc_13.tpl";
-const char lbl_8033BCC0[] = "tpl2_sp_ed_50cc_01.tpl";
-const char lbl_8033BCD8[] = "tpl2_sp_ed_50cc_02.tpl";
-const char lbl_8033BCF0[] = "tpl2_sp_ed_50cc_03.tpl";
-const char lbl_8033BD08[] = "tpl2_sp_ed_50cc_04.tpl";
-const char lbl_8033BD20[] = "tpl2_sp_ed_50cc_05.tpl";
-const char lbl_8033BD38[] = "tpl2_sp_ed_50cc_06.tpl";
-const char lbl_8033BD50[] = "tpl2_sp_ed_50cc_07.tpl";
-const char lbl_8033BD68[] = "tpl2_sp_ed_50cc_08.tpl";
-const char lbl_8033BD80[] = "tpl2_sp_ed_50cc_09.tpl";
-const char lbl_8033BD98[] = "tpl2_sp_ed_50cc_10.tpl";
-const char lbl_8033BDB0[] = "tpl2_sp_ed_50cc_11.tpl";
-const char lbl_8033BDC8[] = "tpl2_sp_ed_50cc_12.tpl";
-const char lbl_8033BDE0[] = "tpl2_sp_ed_50cc_13.tpl";
-const char lbl_8033BDF8[] = "tpl2_sp_ed_font.tpl";
-const char lbl_8033BE0C[] = "tpl2_sp_ed_font_a.tpl";
-const char lbl_8033BE24[] = "tpl2_sp_ef_kira_add.tpl";
-const char lbl_8033BE3C[] = "tpl2_sp_ef_ring_add.tpl";
-const char lbl_8033BE54[] = "tpl2_sp_ef_tiya.tpl";
-const char lbl_8033BE68[] = "tpl2_sp_ef_tiya_a.tpl";
-const char lbl_8033BE80[] = "tpl2_sp_gameover.tpl";
-const char lbl_8033BE98[] = "tpl2_sp_gameover_a.tpl";
-const char lbl_8033BEB0[] = "tpl2_sp_gameover_bg1.tpl";
-const char lbl_8033BECC[] = "tpl2_sp_gameover_bg2.tpl";
-const char lbl_8033BEE8[] = "tpl2_sp_goods_window.tpl";
-const char lbl_8033BF04[] = "tpl2_sp_goods_window_a.tpl";
-const char lbl_8033BF20[] = "tpl2_sp_hbg.tpl";
-const char lbl_8033BF30[] = "tpl2_sp_hbg2.tpl";
-const char lbl_8033BF44[] = "tpl2_sp_hbg3.tpl";
-const char lbl_8033BF58[] = "tpl2_sp_hbg_logo_add.tpl";
-const char lbl_8033BF74[] = "tpl2_sp_ITEMimg.tpl";
-const char lbl_8033BF88[] = "tpl2_sp_ITEMimg_a.tpl";
-const char lbl_8033BFA0[] = "tpl2_sp_ITEMsel_add.tpl";
-const char lbl_8033BFB8[] = "tpl2_sp_ITEMsel_new_icon.tpl";
-const char lbl_8033BFD8[] = "tpl2_sp_ITEMsel_new_icon_a.tpl";
-const char lbl_8033BFF8[] = "tpl2_sp_MAPimg_DC01_mask.tpl";
-const char lbl_8033C018[] = "tpl2_sp_MAPimg_DC02_mask.tpl";
-const char lbl_8033C038[] = "tpl2_sp_MAPimg_DK01_mask.tpl";
-const char lbl_8033C058[] = "tpl2_sp_MAPimg_DK02_mask.tpl";
-const char lbl_8033C078[] = "tpl2_sp_MAPimg_ef.tpl";
-const char lbl_8033C090[] = "tpl2_sp_MAPimg_KC01_mask.tpl";
-const char lbl_8033C0B0[] = "tpl2_sp_MAPimg_KC02_mask.tpl";
-const char lbl_8033C0D0[] = "tpl2_sp_MAPimg_MH01_mask.tpl";
-const char lbl_8033C0F0[] = "tpl2_sp_MAPimg_MH02_mask.tpl";
-const char lbl_8033C110[] = "tpl2_sp_MAPimg_PL01_mask.tpl";
-const char lbl_8033C130[] = "tpl2_sp_MAPimg_WS01_mask.tpl";
-const char lbl_8033C150[] = "tpl2_sp_MAPimg_WS02_mask.tpl";
-const char lbl_8033C170[] = "tpl2_sp_MAPimg_YP01_mask.tpl";
-const char lbl_8033C190[] = "tpl2_sp_MAPimg_YP02_mask.tpl";
-const char lbl_8033C1B0[] = "tpl2_sp_MAP_DC01.tpl";
-const char lbl_8033C1C8[] = "tpl2_sp_MAP_DC01_a.tpl";
-const char lbl_8033C1E0[] = "tpl2_sp_MAP_DC02.tpl";
-const char lbl_8033C1F8[] = "tpl2_sp_MAP_DC02_a.tpl";
-const char lbl_8033C210[] = "tpl2_sp_MAP_DK01.tpl";
-const char lbl_8033C228[] = "tpl2_sp_MAP_DK01_a.tpl";
-const char lbl_8033C240[] = "tpl2_sp_MAP_DK02.tpl";
-const char lbl_8033C258[] = "tpl2_sp_MAP_DK02_a.tpl";
-const char lbl_8033C270[] = "tpl2_sp_MAP_KC01.tpl";
-const char lbl_8033C288[] = "tpl2_sp_MAP_KC01_a.tpl";
-const char lbl_8033C2A0[] = "tpl2_sp_MAP_KC02.tpl";
-const char lbl_8033C2B8[] = "tpl2_sp_MAP_KC02_a.tpl";
-const char lbl_8033C2D0[] = "tpl2_sp_MAP_MH01.tpl";
-const char lbl_8033C2E8[] = "tpl2_sp_MAP_MH01_a.tpl";
-const char lbl_8033C300[] = "tpl2_sp_MAP_MH02.tpl";
-const char lbl_8033C318[] = "tpl2_sp_MAP_MH02_a.tpl";
-const char lbl_8033C330[] = "tpl2_sp_MAP_PL01.tpl";
-const char lbl_8033C348[] = "tpl2_sp_MAP_PL01_a.tpl";
-const char lbl_8033C360[] = "tpl2_sp_MAP_PL02.tpl";
-const char lbl_8033C378[] = "tpl2_sp_MAP_PL02_a.tpl";
-const char lbl_8033C390[] = "tpl2_sp_MAP_RR01.tpl";
-const char lbl_8033C3A8[] = "tpl2_sp_MAP_RR01_a.tpl";
-const char lbl_8033C3C0[] = "tpl2_sp_MAP_RR02.tpl";
-const char lbl_8033C3D8[] = "tpl2_sp_MAP_RR02_a.tpl";
-const char lbl_8033C3F0[] = "tpl2_sp_MAP_WS01.tpl";
-const char lbl_8033C408[] = "tpl2_sp_MAP_WS01_a.tpl";
-const char lbl_8033C420[] = "tpl2_sp_MAP_WS02.tpl";
-const char lbl_8033C438[] = "tpl2_sp_MAP_WS02_a.tpl";
-const char lbl_8033C450[] = "tpl2_sp_MAP_YP01.tpl";
-const char lbl_8033C468[] = "tpl2_sp_MAP_YP01_a.tpl";
-const char lbl_8033C480[] = "tpl2_sp_MAP_YP02.tpl";
-const char lbl_8033C498[] = "tpl2_sp_MAP_YP02_a.tpl";
-const char lbl_8033C4B0[] = "tpl2_sp_namCAMshot_bg.tpl";
-const char lbl_8033C4CC[] = "tpl2_sp_namCAMshot_count.tpl";
-const char lbl_8033C4EC[] = "tpl2_sp_namCAMshot_count_a.tpl";
-const char lbl_8033C50C[] = "tpl2_sp_namCAMshot_LR.tpl";
-const char lbl_8033C528[] = "tpl2_sp_namCAMshot_LR_a.tpl";
-const char lbl_8033C544[] = "tpl2_sp_plate01.tpl";
-const char lbl_8033C558[] = "tpl2_sp_plate01_a.tpl";
-const char lbl_8033C570[] = "tpl2_sp_plate03.tpl";
-const char lbl_8033C584[] = "tpl2_sp_plate03_a.tpl";
-const char lbl_8033C59C[] = "tpl2_sp_plate04.tpl";
-const char lbl_8033C5B0[] = "tpl2_sp_plate04_a.tpl";
-const char lbl_8033C5C8[] = "tpl2_sp_plate05.tpl";
-const char lbl_8033C5DC[] = "tpl2_sp_plate05_a.tpl";
-const char lbl_8033C5F4[] = "tpl2_sp_res_no_1.tpl";
-const char lbl_8033C60C[] = "tpl2_sp_res_no_1_2.tpl";
-const char lbl_8033C624[] = "tpl2_sp_res_no_1_2_a.tpl";
-const char lbl_8033C640[] = "tpl2_sp_res_no_1_a.tpl";
-const char lbl_8033C658[] = "tpl2_sp_res_no_2.tpl";
-const char lbl_8033C670[] = "tpl2_sp_res_no_2_a.tpl";
-const char lbl_8033C688[] = "tpl2_sp_res_no_3.tpl";
-const char lbl_8033C6A0[] = "tpl2_sp_res_no_3_a.tpl";
-const char lbl_8033C6B8[] = "tpl2_sp_res_no_4.tpl";
-const char lbl_8033C6D0[] = "tpl2_sp_res_no_4_a.tpl";
-const char lbl_8033C6E8[] = "tpl2_sp_res_no_5.tpl";
-const char lbl_8033C700[] = "tpl2_sp_res_no_5_a.tpl";
-const char lbl_8033C718[] = "tpl2_sp_res_no_6.tpl";
-const char lbl_8033C730[] = "tpl2_sp_res_no_6_a.tpl";
-const char lbl_8033C748[] = "tpl2_sp_TAinfo_BG.tpl";
-const char lbl_8033C760[] = "tpl2_sp_TAinfo_BG_a.tpl";
-const char lbl_8033C778[] = "tpl2_sp_trophy_01.tpl";
-const char lbl_8033C790[] = "tpl2_sp_trophy_02.tpl";
-const char lbl_8033C7A8[] = "tpl2_sp_trophy_03.tpl";
-const char lbl_8033C7C0[] = "tpl2_sp_trophy_a.tpl";
-const char lbl_8033C7D8[] = "tpl2_sp_VSwait_04.tpl";
-const char lbl_8033C7F0[] = "tpl2_sp_VSwait_04_a.tpl";
-const char lbl_8033C808[] = "tpl2_sp_VSwait_bg.tpl";
-const char lbl_8033C820[] = "tpl2_sp_VS_IDicon.tpl";
-const char lbl_8033C838[] = "tpl2_sp_VS_IDicon_a.tpl";
-const char lbl_8033C850[] = "tpl2_sysFONT_16_001.tpl";
-const char lbl_8033C868[] = "tpl2_sysFONT_16_001_a.tpl";
-const char lbl_8033C884[] = "tpl2_sysFONT_16_002.tpl";
-const char lbl_8033C89C[] = "tpl2_sysFONT_16_002_a.tpl";
-const char lbl_8033C8B8[] = "tpl2_sysFONT_16_003.tpl";
-const char lbl_8033C8D0[] = "tpl2_sysFONT_16_003_a.tpl";
-const char lbl_8033C8EC[] = "tpl2_sysFONT_16_004.tpl";
-const char lbl_8033C904[] = "tpl2_sysFONT_16_004_a.tpl";
-const char lbl_8033C920[] = "tpl2_sysFONT_16_005.tpl";
-const char lbl_8033C938[] = "tpl2_sysFONT_16_005_a.tpl";
-const char lbl_8033C954[] = "tpl2_sysFONT_16_006.tpl";
-const char lbl_8033C96C[] = "tpl2_sysFONT_16_006_a.tpl";
-const char lbl_8033C988[] = "tpl2_sysFONT_16_007.tpl";
-const char lbl_8033C9A0[] = "tpl2_sysFONT_16_007_a.tpl";
-const char lbl_8033C9BC[] = "tpl2_sysFONT_16_008.tpl";
-const char lbl_8033C9D4[] = "tpl2_sysFONT_16_008_a.tpl";
-const char lbl_8033C9F0[] = "tpl2_sysFONT_16_009.tpl";
-const char lbl_8033CA08[] = "tpl2_sysFONT_16_009_a.tpl";
-const char lbl_8033CA24[] = "tpl2_sysFONT_16_010.tpl";
-const char lbl_8033CA3C[] = "tpl2_sysFONT_16_010_a.tpl";
-const char lbl_8033CA58[] = "tpl2_sysFONT_16_011.tpl";
-const char lbl_8033CA70[] = "tpl2_sysFONT_16_011_a.tpl";
-const char lbl_8033CA8C[] = "tpl2_sysFONT_16_012.tpl";
-const char lbl_8033CAA4[] = "tpl2_sysFONT_16_012_a.tpl";
-const char lbl_8033CAC0[] = "tpl2_sysFONT_16_013.tpl";
-const char lbl_8033CAD8[] = "tpl2_sysFONT_16_013_a.tpl";
-const char lbl_8033CAF4[] = "tpl2_sysFONT_16_014.tpl";
-const char lbl_8033CB0C[] = "tpl2_sysFONT_16_014_a.tpl";
-const char lbl_8033CB28[] = "tpl2_sysFONT_16_015.tpl";
-const char lbl_8033CB40[] = "tpl2_sysFONT_16_015_a.tpl";
-const char lbl_8033CB5C[] = "tpl2_sysFONT_16_016.tpl";
-const char lbl_8033CB74[] = "tpl2_sysFONT_16_016_a.tpl";
-const char lbl_8033CB90[] = "tpl2_sysFONT_16_017.tpl";
-const char lbl_8033CBA8[] = "tpl2_sysFONT_16_017_a.tpl";
-const char lbl_8033CBC4[] = "tpl2_sysFONT_16_018.tpl";
-const char lbl_8033CBDC[] = "tpl2_sysFONT_16_018_a.tpl";
-const char lbl_8033CBF8[] = "tpl2_sysFONT_16_019.tpl";
-const char lbl_8033CC10[] = "tpl2_sysFONT_16_019_a.tpl";
-const char lbl_8033CC2C[] = "tpl2_sysFONT_16_020.tpl";
-const char lbl_8033CC44[] = "tpl2_sysFONT_16_020_a.tpl";
-const char lbl_8033CC60[] = "tpl2_sysFONT_16_021.tpl";
-const char lbl_8033CC78[] = "tpl2_sysFONT_16_021_a.tpl";
-const char lbl_8033CC94[] = "tpl2_sysFONT_16_022.tpl";
-const char lbl_8033CCAC[] = "tpl2_sysFONT_16_022_a.tpl";
-const char lbl_8033CCC8[] = "tpl2_sysFONT_16_023.tpl";
-const char lbl_8033CCE0[] = "tpl2_sysFONT_16_023_a.tpl";
-const char lbl_8033CCFC[] = "tpl2_sysFONT_16_024.tpl";
-const char lbl_8033CD14[] = "tpl2_sysFONT_16_024_a.tpl";
-const char lbl_8033CD30[] = "tpl2_sysFONT_16_025.tpl";
-const char lbl_8033CD48[] = "tpl2_sysFONT_16_025_a.tpl";
-const char lbl_8033CD64[] = "tpl2_sysFONT_16_026.tpl";
-const char lbl_8033CD7C[] = "tpl2_sysFONT_16_026_a.tpl";
-const char lbl_8033CD98[] = "tpl2_sysFONT_16_027.tpl";
-const char lbl_8033CDB0[] = "tpl2_sysFONT_16_027_a.tpl";
-const char lbl_8033CDCC[] = "tpl2_sysFONT_16_028.tpl";
-const char lbl_8033CDE4[] = "tpl2_sysFONT_16_028_a.tpl";
-const char lbl_8033CE00[] = "tpl2_sysFONT_16_029.tpl";
-const char lbl_8033CE18[] = "tpl2_sysFONT_16_029_a.tpl";
-const char lbl_8033CE34[] = "tpl2_sysFONT_16_030.tpl";
-const char lbl_8033CE4C[] = "tpl2_sysFONT_16_030_a.tpl";
-const char lbl_8033CE68[] = "tpl2_sysFONT_16_031.tpl";
-const char lbl_8033CE80[] = "tpl2_sysFONT_16_031_a.tpl";
-const char lbl_8033CE9C[] = "tpl2_sysFONT_16_032.tpl";
-const char lbl_8033CEB4[] = "tpl2_sysFONT_16_032_a.tpl";
-const char lbl_8033CED0[] = "tpl2_sysFONT_16_033.tpl";
-const char lbl_8033CEE8[] = "tpl2_sysFONT_16_033_a.tpl";
-const char lbl_8033CF04[] = "tpl2_sysFONT_16_034.tpl";
-const char lbl_8033CF1C[] = "tpl2_sysFONT_16_034_a.tpl";
-const char lbl_8033CF38[] = "tpl2_sysFONT_16_035.tpl";
-const char lbl_8033CF50[] = "tpl2_sysFONT_16_035_a.tpl";
-const char lbl_8033CF6C[] = "tpl2_sysFONT_16_036.tpl";
-const char lbl_8033CF84[] = "tpl2_sysFONT_16_036_a.tpl";
-const char lbl_8033CFA0[] = "tpl2_sysFONT_16_037.tpl";
-const char lbl_8033CFB8[] = "tpl2_sysFONT_16_037_a.tpl";
-const char lbl_8033CFD4[] = "tpl2_sysFONT_16_038.tpl";
-const char lbl_8033CFEC[] = "tpl2_sysFONT_16_038_a.tpl";
-const char lbl_8033D008[] = "tpl2_sysFONT_16_039.tpl";
-const char lbl_8033D020[] = "tpl2_sysFONT_16_039_a.tpl";
-const char lbl_8033D03C[] = "tpl2_sysFONT_16_040.tpl";
-const char lbl_8033D054[] = "tpl2_sysFONT_16_040_a.tpl";
-const char lbl_8033D070[] = "tpl2_sysFONT_16_041.tpl";
-const char lbl_8033D088[] = "tpl2_sysFONT_16_041_a.tpl";
-const char lbl_8033D0A4[] = "tpl2_sysFONT_16_042.tpl";
-const char lbl_8033D0BC[] = "tpl2_sysFONT_16_042_a.tpl";
-const char lbl_8033D0D8[] = "tpl2_sysFONT_16_043.tpl";
-const char lbl_8033D0F0[] = "tpl2_sysFONT_16_043_a.tpl";
-const char lbl_8033D10C[] = "tpl2_sysFONT_16_044.tpl";
-const char lbl_8033D124[] = "tpl2_sysFONT_16_044_a.tpl";
-const char lbl_8033D140[] = "tpl2_sysFONT_16_045.tpl";
-const char lbl_8033D158[] = "tpl2_sysFONT_16_045_a.tpl";
-const char lbl_8033D174[] = "tpl2_sysFONT_16_046.tpl";
-const char lbl_8033D18C[] = "tpl2_sysFONT_16_046_a.tpl";
-const char lbl_8033D1A8[] = "tpl2_sysFONT_16_047.tpl";
-const char lbl_8033D1C0[] = "tpl2_sysFONT_16_047_a.tpl";
-const char lbl_8033D1DC[] = "tpl2_sysFONT_16_048.tpl";
-const char lbl_8033D1F4[] = "tpl2_sysFONT_16_048_a.tpl";
-const char lbl_8033D210[] = "tpl2_sysFONT_16_049.tpl";
-const char lbl_8033D228[] = "tpl2_sysFONT_16_049_a.tpl";
-const char lbl_8033D244[] = "tpl2_sysFONT_16_050.tpl";
-const char lbl_8033D25C[] = "tpl2_sysFONT_16_050_a.tpl";
-const char lbl_8033D278[] = "tpl2_sysFONT_16_051.tpl";
-const char lbl_8033D290[] = "tpl2_sysFONT_16_051_a.tpl";
-const char lbl_8033D2AC[] = "tpl2_sysFONT_16_052.tpl";
-const char lbl_8033D2C4[] = "tpl2_sysFONT_16_052_a.tpl";
-const char lbl_8033D2E0[] = "tpl2_sysFONT_16_053.tpl";
-const char lbl_8033D2F8[] = "tpl2_sysFONT_16_053_a.tpl";
-const char lbl_8033D314[] = "tpl2_sysFONT_16_054.tpl";
-const char lbl_8033D32C[] = "tpl2_sysFONT_16_054_a.tpl";
-const char lbl_8033D348[] = "tpl2_sysFONT_16_055.tpl";
-const char lbl_8033D360[] = "tpl2_sysFONT_16_055_a.tpl";
-const char lbl_8033D37C[] = "tpl2_sysFONT_16_056.tpl";
-const char lbl_8033D394[] = "tpl2_sysFONT_16_056_a.tpl";
-const char lbl_8033D3B0[] = "tpl2_sysFONT_16_057.tpl";
-const char lbl_8033D3C8[] = "tpl2_sysFONT_16_057_a.tpl";
-const char lbl_8033D3E4[] = "tpl2_sysFONT_16_058.tpl";
-const char lbl_8033D3FC[] = "tpl2_sysFONT_16_058_a.tpl";
-const char lbl_8033D418[] = "tpl2_sysFONT_16_059.tpl";
-const char lbl_8033D430[] = "tpl2_sysFONT_16_059_a.tpl";
-const char lbl_8033D44C[] = "tpl2_sysFONT_16_060.tpl";
-const char lbl_8033D464[] = "tpl2_sysFONT_16_060_a.tpl";
-const char lbl_8033D480[] = "tpl2_sysFONT_16_061.tpl";
-const char lbl_8033D498[] = "tpl2_sysFONT_16_061_a.tpl";
-const char lbl_8033D4B4[] = "tpl2_sysFONT_16_062.tpl";
-const char lbl_8033D4CC[] = "tpl2_sysFONT_16_062_a.tpl";
-const char lbl_8033D4E8[] = "tpl2_sysFONT_16_063.tpl";
-const char lbl_8033D500[] = "tpl2_sysFONT_16_063_a.tpl";
-const char lbl_8033D51C[] = "tpl2_sysFONT_16_064.tpl";
-const char lbl_8033D534[] = "tpl2_sysFONT_16_064_a.tpl";
-const char lbl_8033D550[] = "tpl2_sysFONT_16_065.tpl";
-const char lbl_8033D568[] = "tpl2_sysFONT_16_065_a.tpl";
-const char lbl_8033D584[] = "tpl2_sysFONT_16_066.tpl";
-const char lbl_8033D59C[] = "tpl2_sysFONT_16_066_a.tpl";
-const char lbl_8033D5B8[] = "tpl2_sysFONT_16_067.tpl";
-const char lbl_8033D5D0[] = "tpl2_sysFONT_16_067_a.tpl";
-const char lbl_8033D5EC[] = "tpl2_sysFONT_16_068.tpl";
-const char lbl_8033D604[] = "tpl2_sysFONT_16_068_a.tpl";
-const char lbl_8033D620[] = "tpl2_sysFONT_16_069.tpl";
-const char lbl_8033D638[] = "tpl2_sysFONT_16_069_a.tpl";
-const char lbl_8033D654[] = "tpl2_sysFONT_16_070.tpl";
-const char lbl_8033D66C[] = "tpl2_sysFONT_16_070_a.tpl";
-const char lbl_8033D688[] = "tpl2_sysFONT_16_071.tpl";
-const char lbl_8033D6A0[] = "tpl2_sysFONT_16_071_a.tpl";
-const char lbl_8033D6BC[] = "tpl2_sysFONT_16_072.tpl";
-const char lbl_8033D6D4[] = "tpl2_sysFONT_16_072_a.tpl";
-const char lbl_8033D6F0[] = "tpl2_sysFONT_16_073.tpl";
-const char lbl_8033D708[] = "tpl2_sysFONT_16_073_a.tpl";
-const char lbl_8033D724[] = "tpl2_sysFONT_16_074.tpl";
-const char lbl_8033D73C[] = "tpl2_sysFONT_16_074_a.tpl";
-const char lbl_8033D758[] = "tpl2_sysFONT_16_075.tpl";
-const char lbl_8033D770[] = "tpl2_sysFONT_16_075_a.tpl";
-const char lbl_8033D78C[] = "tpl2_sysFONT_16_076.tpl";
-const char lbl_8033D7A4[] = "tpl2_sysFONT_16_076_a.tpl";
-const char lbl_8033D7C0[] = "tpl2_sysFONT_16_077.tpl";
-const char lbl_8033D7D8[] = "tpl2_sysFONT_16_077_a.tpl";
-const char lbl_8033D7F4[] = "tpl2_sysFONT_16_078.tpl";
-const char lbl_8033D80C[] = "tpl2_sysFONT_16_078_a.tpl";
-const char lbl_8033D828[] = "tpl2_sysFONT_16_079.tpl";
-const char lbl_8033D840[] = "tpl2_sysFONT_16_079_a.tpl";
-const char lbl_8033D85C[] = "tpl2_sysFONT_16_080.tpl";
-const char lbl_8033D874[] = "tpl2_sysFONT_16_080_a.tpl";
-const char lbl_8033D890[] = "tpl2_sysFONT_16_081.tpl";
-const char lbl_8033D8A8[] = "tpl2_sysFONT_16_081_a.tpl";
-const char lbl_8033D8C4[] = "tpl2_sysFONT_16_082.tpl";
-const char lbl_8033D8DC[] = "tpl2_sysFONT_16_082_a.tpl";
-const char lbl_8033D8F8[] = "tpl2_sysFONT_16_083.tpl";
-const char lbl_8033D910[] = "tpl2_sysFONT_16_083_a.tpl";
-const char lbl_8033D92C[] = "tpl2_sysFONT_16_084.tpl";
-const char lbl_8033D944[] = "tpl2_sysFONT_16_084_a.tpl";
-const char lbl_8033D960[] = "tpl2_sysFONT_16_085.tpl";
-const char lbl_8033D978[] = "tpl2_sysFONT_16_085_a.tpl";
-const char lbl_8033D994[] = "tpl2_sysFONT_16_086.tpl";
-const char lbl_8033D9AC[] = "tpl2_sysFONT_16_086_a.tpl";
-const char lbl_8033D9C8[] = "tpl2_sysFONT_16_087.tpl";
-const char lbl_8033D9E0[] = "tpl2_sysFONT_16_087_a.tpl";
-const char lbl_8033D9FC[] = "tpl2_sysFONT_16_088.tpl";
-const char lbl_8033DA14[] = "tpl2_sysFONT_16_088_a.tpl";
-const char lbl_8033DA30[] = "tpl2_sysFONT_16_089.tpl";
-const char lbl_8033DA48[] = "tpl2_sysFONT_16_089_a.tpl";
-const char lbl_8033DA64[] = "tpl2_sysFONT_16_090.tpl";
-const char lbl_8033DA7C[] = "tpl2_sysFONT_16_090_a.tpl";
-const char lbl_8033DA98[] = "tpl2_sysFONT_16_091.tpl";
-const char lbl_8033DAB0[] = "tpl2_sysFONT_16_091_a.tpl";
-const char lbl_8033DACC[] = "tpl2_sysFONT_16_092.tpl";
-const char lbl_8033DAE4[] = "tpl2_sysFONT_16_092_a.tpl";
-const char lbl_8033DB00[] = "tpl2_sysFONT_16_093.tpl";
-const char lbl_8033DB18[] = "tpl2_sysFONT_16_093_a.tpl";
-const char lbl_8033DB34[] = "tpl2_sysFONT_16_094.tpl";
-const char lbl_8033DB4C[] = "tpl2_sysFONT_16_094_a.tpl";
-const char lbl_8033DB68[] = "tpl2_sysFONT_16_095.tpl";
-const char lbl_8033DB80[] = "tpl2_sysFONT_16_095_a.tpl";
-const char lbl_8033DB9C[] = "tpl2_sysFONT_16_096.tpl";
-const char lbl_8033DBB4[] = "tpl2_sysFONT_16_096_a.tpl";
-const char lbl_8033DBD0[] = "tpl2_sysFONT_16_097.tpl";
-const char lbl_8033DBE8[] = "tpl2_sysFONT_16_097_a.tpl";
-const char lbl_8033DC04[] = "tpl2_sysFONT_16_098.tpl";
-const char lbl_8033DC1C[] = "tpl2_sysFONT_16_098_a.tpl";
-const char lbl_8033DC38[] = "tpl2_sysFONT_16_099.tpl";
-const char lbl_8033DC50[] = "tpl2_sysFONT_16_099_a.tpl";
-const char lbl_8033DC6C[] = "tpl2_sysFONT_16_100.tpl";
-const char lbl_8033DC84[] = "tpl2_sysFONT_16_100_a.tpl";
-const char lbl_8033DCA0[] = "tpl2_sysFONT_16_101.tpl";
-const char lbl_8033DCB8[] = "tpl2_sysFONT_16_101_a.tpl";
-const char lbl_8033DCD4[] = "tpl2_sysFONT_16_102.tpl";
-const char lbl_8033DCEC[] = "tpl2_sysFONT_16_102_a.tpl";
-const char lbl_8033DD08[] = "tpl2_sysFONT_16_103.tpl";
-const char lbl_8033DD20[] = "tpl2_sysFONT_16_103_a.tpl";
-const char lbl_8033DD3C[] = "tpl2_sysFONT_16_104.tpl";
-const char lbl_8033DD54[] = "tpl2_sysFONT_16_104_a.tpl";
-const char lbl_8033DD70[] = "tpl2_sysFONT_16_105.tpl";
-const char lbl_8033DD88[] = "tpl2_sysFONT_16_105_a.tpl";
-const char lbl_8033DDA4[] = "tpl2_sysFONT_16_106.tpl";
-const char lbl_8033DDBC[] = "tpl2_sysFONT_16_106_a.tpl";
-const char lbl_8033DDD8[] = "tpl2_sysFONT_16_107.tpl";
-const char lbl_8033DDF0[] = "tpl2_sysFONT_16_107_a.tpl";
-const char lbl_8033DE0C[] = "tpl2_sysFONT_16_108.tpl";
-const char lbl_8033DE24[] = "tpl2_sysFONT_16_108_a.tpl";
-const char lbl_8033DE40[] = "tpl2_sysFONT_16_109.tpl";
-const char lbl_8033DE58[] = "tpl2_sysFONT_16_109_a.tpl";
-const char lbl_8033DE74[] = "tpl2_sysFONT_16_110.tpl";
-const char lbl_8033DE8C[] = "tpl2_sysFONT_16_110_a.tpl";
-const char lbl_8033DEA8[] = "tpl2_sysFONT_16_111.tpl";
-const char lbl_8033DEC0[] = "tpl2_sysFONT_16_111_a.tpl";
-const char lbl_8033DEDC[] = "tpl2_sysFONT_16_112.tpl";
-const char lbl_8033DEF4[] = "tpl2_sysFONT_16_112_a.tpl";
-const char lbl_8033DF10[] = "tpl2_sysFONT_16_113.tpl";
-const char lbl_8033DF28[] = "tpl2_sysFONT_16_113_a.tpl";
-const char lbl_8033DF44[] = "tpl2_sysFONT_16_114.tpl";
-const char lbl_8033DF5C[] = "tpl2_sysFONT_16_114_a.tpl";
-const char lbl_8033DF78[] = "tpl2_sysFONT_16_115.tpl";
-const char lbl_8033DF90[] = "tpl2_sysFONT_16_115_a.tpl";
-const char lbl_8033DFAC[] = "tpl2_sysFONT_16_116.tpl";
-const char lbl_8033DFC4[] = "tpl2_sysFONT_16_116_a.tpl";
-const char lbl_8033DFE0[] = "tpl2_sysFONT_16_117.tpl";
-const char lbl_8033DFF8[] = "tpl2_sysFONT_16_117_a.tpl";
-const char lbl_8033E014[] = "tpl2_sysFONT_16_118.tpl";
-const char lbl_8033E02C[] = "tpl2_sysFONT_16_118_a.tpl";
-const char lbl_8033E048[] = "tpl2_sysFONT_16_119.tpl";
-const char lbl_8033E060[] = "tpl2_sysFONT_16_119_a.tpl";
-const char lbl_8033E07C[] = "tpl2_sysFONT_16_120.tpl";
-const char lbl_8033E094[] = "tpl2_sysFONT_16_120_a.tpl";
-const char lbl_8033E0B0[] = "tpl2_sysFONT_16_121.tpl";
-const char lbl_8033E0C8[] = "tpl2_sysFONT_16_121_a.tpl";
-const char lbl_8033E0E4[] = "tpl2_sysFONT_16_122.tpl";
-const char lbl_8033E0FC[] = "tpl2_sysFONT_16_122_a.tpl";
-const char lbl_8033E118[] = "tpl2_sysFONT_16_123.tpl";
-const char lbl_8033E130[] = "tpl2_sysFONT_16_123_a.tpl";
-const char lbl_8033E14C[] = "tpl2_sysFONT_16_124.tpl";
-const char lbl_8033E164[] = "tpl2_sysFONT_16_124_a.tpl";
-const char lbl_8033E180[] = "tpl2_sysFONT_16_125.tpl";
-const char lbl_8033E198[] = "tpl2_sysFONT_16_125_a.tpl";
-const char lbl_8033E1B4[] = "tpl2_sysFONT_16_126.tpl";
-const char lbl_8033E1CC[] = "tpl2_sysFONT_16_126_a.tpl";
-const char lbl_8033E1E8[] = "tpl2_sysFONT_16_127.tpl";
-const char lbl_8033E200[] = "tpl2_sysFONT_16_127_a.tpl";
-const char lbl_8033E21C[] = "tpl2_sysFONT_16_128.tpl";
-const char lbl_8033E234[] = "tpl2_sysFONT_16_128_a.tpl";
-const char lbl_8033E250[] = "tpl2_sysFONT_16_129.tpl";
-const char lbl_8033E268[] = "tpl2_sysFONT_16_129_a.tpl";
-const char lbl_8033E284[] = "tpl2_sysFONT_16_130.tpl";
-const char lbl_8033E29C[] = "tpl2_sysFONT_16_130_a.tpl";
-const char lbl_8033E2B8[] = "tpl2_sysFONT_16_131.tpl";
-const char lbl_8033E2D0[] = "tpl2_sysFONT_16_131_a.tpl";
-const char lbl_8033E2EC[] = "tpl2_sysFONT_16_132.tpl";
-const char lbl_8033E304[] = "tpl2_sysFONT_16_132_a.tpl";
-const char lbl_8033E320[] = "tpl2_sysFONT_16_133.tpl";
-const char lbl_8033E338[] = "tpl2_sysFONT_16_133_a.tpl";
-const char lbl_8033E354[] = "tpl2_sysFONT_16_134.tpl";
-const char lbl_8033E36C[] = "tpl2_sysFONT_16_134_a.tpl";
-const char lbl_8033E388[] = "tpl2_sysFONT_16_135.tpl";
-const char lbl_8033E3A0[] = "tpl2_sysFONT_16_135_a.tpl";
-const char lbl_8033E3BC[] = "tpl2_sysFONT_16_136.tpl";
-const char lbl_8033E3D4[] = "tpl2_sysFONT_16_136_a.tpl";
-const char lbl_8033E3F0[] = "tpl2_sysFONT_16_137.tpl";
-const char lbl_8033E408[] = "tpl2_sysFONT_16_137_a.tpl";
-const char lbl_8033E424[] = "tpl2_sysFONT_16_138.tpl";
-const char lbl_8033E43C[] = "tpl2_sysFONT_16_138_a.tpl";
-const char lbl_8033E458[] = "tpl2_sysFONT_16_139.tpl";
-const char lbl_8033E470[] = "tpl2_sysFONT_16_139_a.tpl";
-const char lbl_8033E48C[] = "tpl2_sysFONT_16_140.tpl";
-const char lbl_8033E4A4[] = "tpl2_sysFONT_16_140_a.tpl";
-const char lbl_8033E4C0[] = "tpl2_sysFONT_16_141.tpl";
-const char lbl_8033E4D8[] = "tpl2_sysFONT_16_141_a.tpl";
-const char lbl_8033E4F4[] = "tpl2_sysFONT_16_142.tpl";
-const char lbl_8033E50C[] = "tpl2_sysFONT_16_142_a.tpl";
-const char lbl_8033E528[] = "tpl2_sysFONT_16_143.tpl";
-const char lbl_8033E540[] = "tpl2_sysFONT_16_143_a.tpl";
-const char lbl_8033E55C[] = "tpl2_sysFONT_16_144.tpl";
-const char lbl_8033E574[] = "tpl2_sysFONT_16_144_a.tpl";
-const char lbl_8033E590[] = "tpl2_sysFONT_16_145.tpl";
-const char lbl_8033E5A8[] = "tpl2_sysFONT_16_145_a.tpl";
-const char lbl_8033E5C4[] = "tpl2_sysFONT_16_146.tpl";
-const char lbl_8033E5DC[] = "tpl2_sysFONT_16_146_a.tpl";
-const char lbl_8033E5F8[] = "tpl2_sysFONT_16_147.tpl";
-const char lbl_8033E610[] = "tpl2_sysFONT_16_147_a.tpl";
-const char lbl_8033E62C[] = "tpl2_sysFONT_16_148.tpl";
-const char lbl_8033E644[] = "tpl2_sysFONT_16_148_a.tpl";
-const char lbl_8033E660[] = "tpl2_sysFONT_16_149.tpl";
-const char lbl_8033E678[] = "tpl2_sysFONT_16_149_a.tpl";
-const char lbl_8033E694[] = "tpl2_sysFONT_16_150.tpl";
-const char lbl_8033E6AC[] = "tpl2_sysFONT_16_150_a.tpl";
-const char lbl_8033E6C8[] = "tpl2_sysFONT_16_151.tpl";
-const char lbl_8033E6E0[] = "tpl2_sysFONT_16_151_a.tpl";
-const char lbl_8033E6FC[] = "tpl2_sysFONT_16_152.tpl";
-const char lbl_8033E714[] = "tpl2_sysFONT_16_152_a.tpl";
-const char lbl_8033E730[] = "tpl2_sysFONT_16_153.tpl";
-const char lbl_8033E748[] = "tpl2_sysFONT_16_153_a.tpl";
-const char lbl_8033E764[] = "tpl2_sysFONT_16_154.tpl";
-const char lbl_8033E77C[] = "tpl2_sysFONT_16_154_a.tpl";
-const char lbl_8033E798[] = "tpl2_sysFONT_16_155.tpl";
-const char lbl_8033E7B0[] = "tpl2_sysFONT_16_155_a.tpl";
-const char lbl_8033E7CC[] = "tpl2_sysFONT_16_156.tpl";
-const char lbl_8033E7E4[] = "tpl2_sysFONT_16_156_a.tpl";
-const char lbl_8033E800[] = "tpl2_sysFONT_16_157.tpl";
-const char lbl_8033E818[] = "tpl2_sysFONT_16_157_a.tpl";
-const char lbl_8033E834[] = "tpl2_sysFONT_16_158.tpl";
-const char lbl_8033E84C[] = "tpl2_sysFONT_16_158_a.tpl";
-const char lbl_8033E868[] = "tpl2_sysFONT_16_159.tpl";
-const char lbl_8033E880[] = "tpl2_sysFONT_16_159_a.tpl";
-const char lbl_8033E89C[] = "tpl2_sysFONT_16_160.tpl";
-const char lbl_8033E8B4[] = "tpl2_sysFONT_16_160_a.tpl";
-const char lbl_8033E8D0[] = "tpl2_sysFONT_16_161.tpl";
-const char lbl_8033E8E8[] = "tpl2_sysFONT_16_161_a.tpl";
-const char lbl_8033E904[] = "tpl2_sysFONT_16_162.tpl";
-const char lbl_8033E91C[] = "tpl2_sysFONT_16_162_a.tpl";
-const char lbl_8033E938[] = "tpl2_sysFONT_16_163.tpl";
-const char lbl_8033E950[] = "tpl2_sysFONT_16_163_a.tpl";
-const char lbl_8033E96C[] = "tpl2_sysFONT_16_164.tpl";
-const char lbl_8033E984[] = "tpl2_sysFONT_16_164_a.tpl";
-const char lbl_8033E9A0[] = "tpl2_sysFONT_16_165.tpl";
-const char lbl_8033E9B8[] = "tpl2_sysFONT_16_165_a.tpl";
-const char lbl_8033E9D4[] = "tpl2_sysFONT_16_166.tpl";
-const char lbl_8033E9EC[] = "tpl2_sysFONT_16_166_a.tpl";
-const char lbl_8033EA08[] = "tpl2_sysFONT_16_167.tpl";
-const char lbl_8033EA20[] = "tpl2_sysFONT_16_167_a.tpl";
-const char lbl_8033EA3C[] = "tpl2_sysFONT_16_168.tpl";
-const char lbl_8033EA54[] = "tpl2_sysFONT_16_168_a.tpl";
-const char lbl_8033EA70[] = "tpl2_sysFONT_16_169.tpl";
-const char lbl_8033EA88[] = "tpl2_sysFONT_16_169_a.tpl";
-const char lbl_8033EAA4[] = "tpl2_sysFONT_16_170.tpl";
-const char lbl_8033EABC[] = "tpl2_sysFONT_16_170_a.tpl";
-const char lbl_8033EAD8[] = "tpl2_sysFONT_16_171.tpl";
-const char lbl_8033EAF0[] = "tpl2_sysFONT_16_171_a.tpl";
-const char lbl_8033EB0C[] = "tpl2_sysFONT_16_172.tpl";
-const char lbl_8033EB24[] = "tpl2_sysFONT_16_172_a.tpl";
-const char lbl_8033EB40[] = "tpl2_sysFONT_16_173.tpl";
-const char lbl_8033EB58[] = "tpl2_sysFONT_16_173_a.tpl";
-const char lbl_8033EB74[] = "tpl2_sysFONT_16_174.tpl";
-const char lbl_8033EB8C[] = "tpl2_sysFONT_16_174_a.tpl";
-const char lbl_8033EBA8[] = "tpl2_sysFONT_16_175.tpl";
-const char lbl_8033EBC0[] = "tpl2_sysFONT_16_175_a.tpl";
-const char lbl_8033EBDC[] = "tpl2_sysFONT_16_176.tpl";
-const char lbl_8033EBF4[] = "tpl2_sysFONT_16_176_a.tpl";
-const char lbl_8033EC10[] = "tpl2_sysFONT_16_177.tpl";
-const char lbl_8033EC28[] = "tpl2_sysFONT_16_177_a.tpl";
-const char lbl_8033EC44[] = "tpl2_sysFONT_16_178.tpl";
-const char lbl_8033EC5C[] = "tpl2_sysFONT_16_178_a.tpl";
-const char lbl_8033EC78[] = "tpl2_sysFONT_16_179.tpl";
-const char lbl_8033EC90[] = "tpl2_sysFONT_16_179_a.tpl";
-const char lbl_8033ECAC[] = "tpl2_sysFONT_16_180.tpl";
-const char lbl_8033ECC4[] = "tpl2_sysFONT_16_180_a.tpl";
-const char lbl_8033ECE0[] = "tpl2_sysFONT_16_181.tpl";
-const char lbl_8033ECF8[] = "tpl2_sysFONT_16_181_a.tpl";
-const char lbl_8033ED14[] = "tpl2_sysFONT_16_182.tpl";
-const char lbl_8033ED2C[] = "tpl2_sysFONT_16_182_a.tpl";
-const char lbl_8033ED48[] = "tpl2_sysFONT_16_183.tpl";
-const char lbl_8033ED60[] = "tpl2_sysFONT_16_183_a.tpl";
-const char lbl_8033ED7C[] = "tpl2_sysFONT_16_184.tpl";
-const char lbl_8033ED94[] = "tpl2_sysFONT_16_184_a.tpl";
-const char lbl_8033EDB0[] = "tpl2_sysFONT_16_185.tpl";
-const char lbl_8033EDC8[] = "tpl2_sysFONT_16_185_a.tpl";
-const char lbl_8033EDE4[] = "tpl2_sysFONT_16_186.tpl";
-const char lbl_8033EDFC[] = "tpl2_sysFONT_16_186_a.tpl";
-const char lbl_8033EE18[] = "tpl2_sysFONT_16_187.tpl";
-const char lbl_8033EE30[] = "tpl2_sysFONT_16_187_a.tpl";
-const char lbl_8033EE4C[] = "tpl2_sysFONT_16_188.tpl";
-const char lbl_8033EE64[] = "tpl2_sysFONT_16_188_a.tpl";
-const char lbl_8033EE80[] = "tpl2_sysFONT_16_189.tpl";
-const char lbl_8033EE98[] = "tpl2_sysFONT_16_189_a.tpl";
-const char lbl_8033EEB4[] = "tpl2_sysFONT_16_190.tpl";
-const char lbl_8033EECC[] = "tpl2_sysFONT_16_190_a.tpl";
-const char lbl_8033EEE8[] = "tpl2_sysFONT_16_191.tpl";
-const char lbl_8033EF00[] = "tpl2_sysFONT_16_191_a.tpl";
-const char lbl_8033EF1C[] = "tpl2_sysFONT_16_192.tpl";
-const char lbl_8033EF34[] = "tpl2_sysFONT_16_192_a.tpl";
-const char lbl_8033EF50[] = "tpl2_sysFONT_16_193.tpl";
-const char lbl_8033EF68[] = "tpl2_sysFONT_16_193_a.tpl";
-const char lbl_8033EF84[] = "tpl2_sysFONT_16_194.tpl";
-const char lbl_8033EF9C[] = "tpl2_sysFONT_16_194_a.tpl";
-const char lbl_8033EFB8[] = "tpl2_sysFONT_16_195.tpl";
-const char lbl_8033EFD0[] = "tpl2_sysFONT_16_195_a.tpl";
-const char lbl_8033EFEC[] = "tpl2_sysFONT_16_196.tpl";
-const char lbl_8033F004[] = "tpl2_sysFONT_16_196_a.tpl";
-const char lbl_8033F020[] = "tpl2_sysFONT_16_197.tpl";
-const char lbl_8033F038[] = "tpl2_sysFONT_16_197_a.tpl";
-const char lbl_8033F054[] = "tpl2_sysFONT_16_198.tpl";
-const char lbl_8033F06C[] = "tpl2_sysFONT_16_198_a.tpl";
-const char lbl_8033F088[] = "tpl2_sysFONT_16_199.tpl";
-const char lbl_8033F0A0[] = "tpl2_sysFONT_16_199_a.tpl";
-const char lbl_8033F0BC[] = "tpl2_sysFONT_16_200.tpl";
-const char lbl_8033F0D4[] = "tpl2_sysFONT_16_200_a.tpl";
-const char lbl_8033F0F0[] = "tpl2_sysFONT_16_201.tpl";
-const char lbl_8033F108[] = "tpl2_sysFONT_16_201_a.tpl";
-const char lbl_8033F124[] = "tpl2_sysFONT_16_202.tpl";
-const char lbl_8033F13C[] = "tpl2_sysFONT_16_202_a.tpl";
-const char lbl_8033F158[] = "tpl2_sysFONT_16_203.tpl";
-const char lbl_8033F170[] = "tpl2_sysFONT_16_203_a.tpl";
-const char lbl_8033F18C[] = "tpl2_sysFONT_16_204.tpl";
-const char lbl_8033F1A4[] = "tpl2_sysFONT_16_204_a.tpl";
-const char lbl_8033F1C0[] = "tpl2_sysFONT_16_205.tpl";
-const char lbl_8033F1D8[] = "tpl2_sysFONT_16_205_a.tpl";
-const char lbl_8033F1F4[] = "tpl2_sysFONT_16_206.tpl";
-const char lbl_8033F20C[] = "tpl2_sysFONT_16_206_a.tpl";
-const char lbl_8033F228[] = "tpl2_sysFONT_16_207.tpl";
-const char lbl_8033F240[] = "tpl2_sysFONT_16_207_a.tpl";
-const char lbl_8033F25C[] = "tpl2_sysFONT_16_208.tpl";
-const char lbl_8033F274[] = "tpl2_sysFONT_16_208_a.tpl";
-const char lbl_8033F290[] = "tpl2_sysFONT_16_209.tpl";
-const char lbl_8033F2A8[] = "tpl2_sysFONT_16_209_a.tpl";
-const char lbl_8033F2C4[] = "tpl2_sysFONT_16_210.tpl";
-const char lbl_8033F2DC[] = "tpl2_sysFONT_16_210_a.tpl";
-const char lbl_8033F2F8[] = "tpl2_sysFONT_16_211.tpl";
-const char lbl_8033F310[] = "tpl2_sysFONT_16_211_a.tpl";
-const char lbl_8033F32C[] = "tpl2_sysFONT_16_212.tpl";
-const char lbl_8033F344[] = "tpl2_sysFONT_16_212_a.tpl";
-const char lbl_8033F360[] = "tpl2_sysFONT_16_213.tpl";
-const char lbl_8033F378[] = "tpl2_sysFONT_16_213_a.tpl";
-const char lbl_8033F394[] = "tpl2_sysFONT_16_214.tpl";
-const char lbl_8033F3AC[] = "tpl2_sysFONT_16_214_a.tpl";
-const char lbl_8033F3C8[] = "tpl2_sysFONT_16_215.tpl";
-const char lbl_8033F3E0[] = "tpl2_sysFONT_16_215_a.tpl";
-const char lbl_8033F3FC[] = "tpl2_sysFONT_16_216.tpl";
-const char lbl_8033F414[] = "tpl2_sysFONT_16_216_a.tpl";
-const char lbl_8033F430[] = "tpl2_sysFONT_16_217.tpl";
-const char lbl_8033F448[] = "tpl2_sysFONT_16_217_a.tpl";
-const char lbl_8033F464[] = "tpl2_sysFONT_16_218.tpl";
-const char lbl_8033F47C[] = "tpl2_sysFONT_16_218_a.tpl";
-const char lbl_8033F498[] = "tpl2_sysFONT_16_219.tpl";
-const char lbl_8033F4B0[] = "tpl2_sysFONT_16_219_a.tpl";
-const char lbl_8033F4CC[] = "tpl2_sysFONT_16_220.tpl";
-const char lbl_8033F4E4[] = "tpl2_sysFONT_16_220_a.tpl";
-const char lbl_8033F500[] = "tpl2_sysFONT_16_221.tpl";
-const char lbl_8033F518[] = "tpl2_sysFONT_16_221_a.tpl";
-const char lbl_8033F534[] = "tpl2_sysFONT_16_222.tpl";
-const char lbl_8033F54C[] = "tpl2_sysFONT_16_222_a.tpl";
-const char lbl_8033F568[] = "tpl2_sysFONT_16_223.tpl";
-const char lbl_8033F580[] = "tpl2_sysFONT_16_223_a.tpl";
-const char lbl_8033F59C[] = "tpl2_sysFONT_16_224.tpl";
-const char lbl_8033F5B4[] = "tpl2_sysFONT_16_224_a.tpl";
-const char lbl_8033F5D0[] = "tpl2_sysFONT_16_225.tpl";
-const char lbl_8033F5E8[] = "tpl2_sysFONT_16_225_a.tpl";
-const char lbl_8033F604[] = "tpl2_sysFONT_16_226.tpl";
-const char lbl_8033F61C[] = "tpl2_sysFONT_16_226_a.tpl";
-const char lbl_8033F638[] = "tpl2_sysFONT_16_227.tpl";
-const char lbl_8033F650[] = "tpl2_sysFONT_16_227_a.tpl";
-const char lbl_8033F66C[] = "tpl2_sysFONT_16_228.tpl";
-const char lbl_8033F684[] = "tpl2_sysFONT_16_228_a.tpl";
-const char lbl_8033F6A0[] = "tpl2_sysFONT_16_229.tpl";
-const char lbl_8033F6B8[] = "tpl2_sysFONT_16_229_a.tpl";
-const char lbl_8033F6D4[] = "tpl2_sysFONT_16_230.tpl";
-const char lbl_8033F6EC[] = "tpl2_sysFONT_16_230_a.tpl";
-const char lbl_8033F708[] = "tpl2_sysFONT_16_231.tpl";
-const char lbl_8033F720[] = "tpl2_sysFONT_16_231_a.tpl";
-const char lbl_8033F73C[] = "tpl2_sysFONT_16_232.tpl";
-const char lbl_8033F754[] = "tpl2_sysFONT_16_232_a.tpl";
-const char lbl_8033F770[] = "tpl2_sysFONT_16_233.tpl";
-const char lbl_8033F788[] = "tpl2_sysFONT_16_233_a.tpl";
-const char lbl_8033F7A4[] = "tpl2_sysFONT_16_234.tpl";
-const char lbl_8033F7BC[] = "tpl2_sysFONT_16_234_a.tpl";
-const char lbl_8033F7D8[] = "tpl2_sysFONT_16_235.tpl";
-const char lbl_8033F7F0[] = "tpl2_sysFONT_16_235_a.tpl";
-const char lbl_8033F80C[] = "tpl2_sysFONT_16_236.tpl";
-const char lbl_8033F824[] = "tpl2_sysFONT_16_236_a.tpl";
-const char lbl_8033F840[] = "tpl2_sysFONT_16_237.tpl";
-const char lbl_8033F858[] = "tpl2_sysFONT_16_237_a.tpl";
-const char lbl_8033F874[] = "tpl2_sysFONT_16_238.tpl";
-const char lbl_8033F88C[] = "tpl2_sysFONT_16_238_a.tpl";
-const char lbl_8033F8A8[] = "tpl2_sysFONT_16_239.tpl";
-const char lbl_8033F8C0[] = "tpl2_sysFONT_16_239_a.tpl";
-const char lbl_8033F8DC[] = "tpl2_sysFONT_16_240.tpl";
-const char lbl_8033F8F4[] = "tpl2_sysFONT_16_240_a.tpl";
-const char lbl_8033F910[] = "tpl2_sysFONT_16_241.tpl";
-const char lbl_8033F928[] = "tpl2_sysFONT_16_241_a.tpl";
-const char lbl_8033F944[] = "tpl2_sysFONT_16_242.tpl";
-const char lbl_8033F95C[] = "tpl2_sysFONT_16_242_a.tpl";
-const char lbl_8033F978[] = "tpl2_sysFONT_16_243.tpl";
-const char lbl_8033F990[] = "tpl2_sysFONT_16_243_a.tpl";
-const char lbl_8033F9AC[] = "tpl2_sysFONT_16_244.tpl";
-const char lbl_8033F9C4[] = "tpl2_sysFONT_16_244_a.tpl";
-const char lbl_8033F9E0[] = "tpl2_sysFONT_16_245.tpl";
-const char lbl_8033F9F8[] = "tpl2_sysFONT_16_245_a.tpl";
-const char lbl_8033FA14[] = "tpl2_sysFONT_16_246.tpl";
-const char lbl_8033FA2C[] = "tpl2_sysFONT_16_246_a.tpl";
-const char lbl_8033FA48[] = "tpl2_sysFONT_16_247.tpl";
-const char lbl_8033FA60[] = "tpl2_sysFONT_16_247_a.tpl";
-const char lbl_8033FA7C[] = "tpl2_sysFONT_16_248.tpl";
-const char lbl_8033FA94[] = "tpl2_sysFONT_16_248_a.tpl";
-const char lbl_8033FAB0[] = "tpl2_sysFONT_16_249.tpl";
-const char lbl_8033FAC8[] = "tpl2_sysFONT_16_249_a.tpl";
-const char lbl_8033FAE4[] = "tpl2_sysFONT_16_250.tpl";
-const char lbl_8033FAFC[] = "tpl2_sysFONT_16_250_a.tpl";
-const char lbl_8033FB18[] = "tpl2_sysFONT_16_251.tpl";
-const char lbl_8033FB30[] = "tpl2_sysFONT_16_251_a.tpl";
-const char lbl_8033FB4C[] = "tpl2_sysFONT_16_252.tpl";
-const char lbl_8033FB64[] = "tpl2_sysFONT_16_252_a.tpl";
-const char lbl_8033FB80[] = "tpl2_sysFONT_16_253.tpl";
-const char lbl_8033FB98[] = "tpl2_sysFONT_16_253_a.tpl";
-const char lbl_8033FBB4[] = "tpl2_sysFONT_16_254.tpl";
-const char lbl_8033FBCC[] = "tpl2_sysFONT_16_254_a.tpl";
-const char lbl_8033FBE8[] = "tpl2_sysFONT_16_255.tpl";
-const char lbl_8033FC00[] = "tpl2_sysFONT_16_255_a.tpl";
-const char lbl_8033FC1C[] = "tpl2_sysFONT_16_256.tpl";
-const char lbl_8033FC34[] = "tpl2_sysFONT_16_256_a.tpl";
-const char lbl_8033FC50[] = "tpl2_sysFONT_16_257.tpl";
-const char lbl_8033FC68[] = "tpl2_sysFONT_16_257_a.tpl";
-const char lbl_8033FC84[] = "tpl2_sysFONT_16_258.tpl";
-const char lbl_8033FC9C[] = "tpl2_sysFONT_16_258_a.tpl";
-const char lbl_8033FCB8[] = "tpl2_sysFONT_16_259.tpl";
-const char lbl_8033FCD0[] = "tpl2_sysFONT_16_259_a.tpl";
-const char lbl_8033FCEC[] = "tpl2_sysFONT_16_260.tpl";
-const char lbl_8033FD04[] = "tpl2_sysFONT_16_260_a.tpl";
-const char lbl_8033FD20[] = "tpl2_sysFONT_16_261.tpl";
-const char lbl_8033FD38[] = "tpl2_sysFONT_16_261_a.tpl";
-const char lbl_8033FD54[] = "tpl2_sysFONT_16_262.tpl";
-const char lbl_8033FD6C[] = "tpl2_sysFONT_16_262_a.tpl";
-const char lbl_8033FD88[] = "tpl2_sysFONT_16_263.tpl";
-const char lbl_8033FDA0[] = "tpl2_sysFONT_16_263_a.tpl";
-const char lbl_8033FDBC[] = "tpl2_sysFONT_16_264.tpl";
-const char lbl_8033FDD4[] = "tpl2_sysFONT_16_264_a.tpl";
-const char lbl_8033FDF0[] = "tpl2_sysFONT_16_265.tpl";
-const char lbl_8033FE08[] = "tpl2_sysFONT_16_265_a.tpl";
-const char lbl_8033FE24[] = "tpl2_sysFONT_16_266.tpl";
-const char lbl_8033FE3C[] = "tpl2_sysFONT_16_266_a.tpl";
-const char lbl_8033FE58[] = "tpl2_sysFONT_16_267.tpl";
-const char lbl_8033FE70[] = "tpl2_sysFONT_16_267_a.tpl";
-const char lbl_8033FE8C[] = "tpl2_sysFONT_16_268.tpl";
-const char lbl_8033FEA4[] = "tpl2_sysFONT_16_268_a.tpl";
-const char lbl_8033FEC0[] = "tpl2_sysFONT_16_269.tpl";
-const char lbl_8033FED8[] = "tpl2_sysFONT_16_269_a.tpl";
-const char lbl_8033FEF4[] = "tpl2_sysFONT_16_270.tpl";
-const char lbl_8033FF0C[] = "tpl2_sysFONT_16_270_a.tpl";
-const char lbl_8033FF28[] = "tpl2_sysFONT_16_271.tpl";
-const char lbl_8033FF40[] = "tpl2_sysFONT_16_271_a.tpl";
-const char lbl_8033FF5C[] = "tpl2_sysFONT_16_272.tpl";
-const char lbl_8033FF74[] = "tpl2_sysFONT_16_272_a.tpl";
-const char lbl_8033FF90[] = "tpl2_sysFONT_16_273.tpl";
-const char lbl_8033FFA8[] = "tpl2_sysFONT_16_273_a.tpl";
-const char lbl_8033FFC4[] = "tpl2_sysFONT_16_274.tpl";
-const char lbl_8033FFDC[] = "tpl2_sysFONT_16_274_a.tpl";
-const char lbl_8033FFF8[] = "tpl2_sysFONT_16_275.tpl";
-const char lbl_80340010[] = "tpl2_sysFONT_16_275_a.tpl";
-const char lbl_8034002C[] = "tpl2_sysFONT_16_276.tpl";
-const char lbl_80340044[] = "tpl2_sysFONT_16_276_a.tpl";
-const char lbl_80340060[] = "tpl2_sysFONT_16_277.tpl";
-const char lbl_80340078[] = "tpl2_sysFONT_16_277_a.tpl";
-const char lbl_80340094[] = "tpl2_sysFONT_16_278.tpl";
-const char lbl_803400AC[] = "tpl2_sysFONT_16_278_a.tpl";
-const char lbl_803400C8[] = "tpl2_sysFONT_16_279.tpl";
-const char lbl_803400E0[] = "tpl2_sysFONT_16_279_a.tpl";
-const char lbl_803400FC[] = "tpl2_sysFONT_16_280.tpl";
-const char lbl_80340114[] = "tpl2_sysFONT_16_280_a.tpl";
-const char lbl_80340130[] = "tpl2_sysFONT_16_281.tpl";
-const char lbl_80340148[] = "tpl2_sysFONT_16_281_a.tpl";
-const char lbl_80340164[] = "tpl2_sysFONT_16_282.tpl";
-const char lbl_8034017C[] = "tpl2_sysFONT_16_282_a.tpl";
-const char lbl_80340198[] = "tpl2_sysFONT_16_283.tpl";
-const char lbl_803401B0[] = "tpl2_sysFONT_16_283_a.tpl";
-const char lbl_803401CC[] = "tpl2_sysFONT_16_284.tpl";
-const char lbl_803401E4[] = "tpl2_sysFONT_16_284_a.tpl";
-const char lbl_80340200[] = "tpl2_sysFONT_16_285.tpl";
-const char lbl_80340218[] = "tpl2_sysFONT_16_285_a.tpl";
-const char lbl_80340234[] = "tpl2_sysFONT_16_286.tpl";
-const char lbl_8034024C[] = "tpl2_sysFONT_16_286_a.tpl";
-const char lbl_80340268[] = "tpl2_sysFONT_16_287.tpl";
-const char lbl_80340280[] = "tpl2_sysFONT_16_287_a.tpl";
-const char lbl_8034029C[] = "tpl2_sysFONT_16_288.tpl";
-const char lbl_803402B4[] = "tpl2_sysFONT_16_288_a.tpl";
-const char lbl_803402D0[] = "tpl2_sysFONT_16_289.tpl";
-const char lbl_803402E8[] = "tpl2_sysFONT_16_289_a.tpl";
-const char lbl_80340304[] = "tpl2_sysFONT_16_290.tpl";
-const char lbl_8034031C[] = "tpl2_sysFONT_16_290_a.tpl";
-const char lbl_80340338[] = "tpl2_sysFONT_16_291.tpl";
-const char lbl_80340350[] = "tpl2_sysFONT_16_291_a.tpl";
-const char lbl_8034036C[] = "tpl2_sysFONT_16_292.tpl";
-const char lbl_80340384[] = "tpl2_sysFONT_16_292_a.tpl";
-const char lbl_803403A0[] = "tpl2_sysFONT_16_293.tpl";
-const char lbl_803403B8[] = "tpl2_sysFONT_16_293_a.tpl";
-const char lbl_803403D4[] = "tpl2_sysFONT_16_294.tpl";
-const char lbl_803403EC[] = "tpl2_sysFONT_16_294_a.tpl";
-const char lbl_80340408[] = "tpl2_sysFONT_16_295.tpl";
-const char lbl_80340420[] = "tpl2_sysFONT_16_295_a.tpl";
-const char lbl_8034043C[] = "tpl2_sysFONT_16_296.tpl";
-const char lbl_80340454[] = "tpl2_sysFONT_16_296_a.tpl";
-const char lbl_80340470[] = "tpl2_sysFONT_16_297.tpl";
-const char lbl_80340488[] = "tpl2_sysFONT_16_297_a.tpl";
-const char lbl_803404A4[] = "tpl2_sysFONT_16_298.tpl";
-const char lbl_803404BC[] = "tpl2_sysFONT_16_298_a.tpl";
-const char lbl_803404D8[] = "tpl2_sysFONT_16_299.tpl";
-const char lbl_803404F0[] = "tpl2_sysFONT_16_299_a.tpl";
-const char lbl_8034050C[] = "tpl2_sysFONT_16_300.tpl";
-const char lbl_80340524[] = "tpl2_sysFONT_16_300_a.tpl";
-const char lbl_80340540[] = "tpl2_sysFONT_16_301.tpl";
-const char lbl_80340558[] = "tpl2_sysFONT_16_301_a.tpl";
-const char lbl_80340574[] = "tpl2_sysFONT_16_302.tpl";
-const char lbl_8034058C[] = "tpl2_sysFONT_16_302_a.tpl";
-const char lbl_803405A8[] = "tpl2_sysFONT_16_303.tpl";
-const char lbl_803405C0[] = "tpl2_sysFONT_16_303_a.tpl";
-const char lbl_803405DC[] = "tpl2_sysFONT_16_304.tpl";
-const char lbl_803405F4[] = "tpl2_sysFONT_16_304_a.tpl";
-const char lbl_80340610[] = "tpl2_sysFONT_16_305.tpl";
-const char lbl_80340628[] = "tpl2_sysFONT_16_305_a.tpl";
-const char lbl_80340644[] = "tpl2_sysFONT_16_306.tpl";
-const char lbl_8034065C[] = "tpl2_sysFONT_16_306_a.tpl";
-const char lbl_80340678[] = "tpl2_sysFONT_16_307.tpl";
-const char lbl_80340690[] = "tpl2_sysFONT_16_307_a.tpl";
-const char lbl_803406AC[] = "tpl2_sysFONT_16_308.tpl";
-const char lbl_803406C4[] = "tpl2_sysFONT_16_308_a.tpl";
-const char lbl_803406E0[] = "tpl2_sysFONT_16_309.tpl";
-const char lbl_803406F8[] = "tpl2_sysFONT_16_309_a.tpl";
-const char lbl_80340714[] = "tpl2_sysFONT_16_310.tpl";
-const char lbl_8034072C[] = "tpl2_sysFONT_16_310_a.tpl";
-const char lbl_80340748[] = "tpl2_sysFONT_16_311.tpl";
-const char lbl_80340760[] = "tpl2_sysFONT_16_311_a.tpl";
-const char lbl_8034077C[] = "tpl2_sysFONT_16_312.tpl";
-const char lbl_80340794[] = "tpl2_sysFONT_16_312_a.tpl";
-const char lbl_803407B0[] = "tpl2_sysFONT_16_313.tpl";
-const char lbl_803407C8[] = "tpl2_sysFONT_16_313_a.tpl";
-const char lbl_803407E4[] = "tpl2_sysFONT_16_314.tpl";
-const char lbl_803407FC[] = "tpl2_sysFONT_16_314_a.tpl";
-const char lbl_80340818[] = "tpl2_sysFONT_16_315.tpl";
-const char lbl_80340830[] = "tpl2_sysFONT_16_315_a.tpl";
-const char lbl_8034084C[] = "tpl2_sysFONT_16_316.tpl";
-const char lbl_80340864[] = "tpl2_sysFONT_16_316_a.tpl";
-const char lbl_80340880[] = "tpl2_sysFONT_16_317.tpl";
-const char lbl_80340898[] = "tpl2_sysFONT_16_317_a.tpl";
-const char lbl_803408B4[] = "tpl2_sysFONT_16_318.tpl";
-const char lbl_803408CC[] = "tpl2_sysFONT_16_318_a.tpl";
-const char lbl_803408E8[] = "tpl2_sysFONT_16_319.tpl";
-const char lbl_80340900[] = "tpl2_sysFONT_16_319_a.tpl";
-const char lbl_8034091C[] = "tpl2_sysFONT_16_320.tpl";
-const char lbl_80340934[] = "tpl2_sysFONT_16_320_a.tpl";
-const char lbl_80340950[] = "tpl2_sysFONT_16_321.tpl";
-const char lbl_80340968[] = "tpl2_sysFONT_16_321_a.tpl";
-const char lbl_80340984[] = "tpl2_sysFONT_16_322.tpl";
-const char lbl_8034099C[] = "tpl2_sysFONT_16_322_a.tpl";
-const char lbl_803409B8[] = "tpl2_sysFONT_16_323.tpl";
-const char lbl_803409D0[] = "tpl2_sysFONT_16_323_a.tpl";
-const char lbl_803409EC[] = "tpl2_sysFONT_16_324.tpl";
-const char lbl_80340A04[] = "tpl2_sysFONT_16_324_a.tpl";
-const char lbl_80340A20[] = "tpl2_sysFONT_16_325.tpl";
-const char lbl_80340A38[] = "tpl2_sysFONT_16_325_a.tpl";
-const char lbl_80340A54[] = "tpl2_sysFONT_16_326.tpl";
-const char lbl_80340A6C[] = "tpl2_sysFONT_16_326_a.tpl";
-const char lbl_80340A88[] = "tpl2_sysFONT_16_327.tpl";
-const char lbl_80340AA0[] = "tpl2_sysFONT_16_327_a.tpl";
-const char lbl_80340ABC[] = "tpl2_sysFONT_16_328.tpl";
-const char lbl_80340AD4[] = "tpl2_sysFONT_16_328_a.tpl";
-const char lbl_80340AF0[] = "tpl2_sysFONT_16_329.tpl";
-const char lbl_80340B08[] = "tpl2_sysFONT_16_329_a.tpl";
-const char lbl_80340B24[] = "tpl2_sysFONT_16_330.tpl";
-const char lbl_80340B3C[] = "tpl2_sysFONT_16_330_a.tpl";
-const char lbl_80340B58[] = "tpl2_sysFONT_16_331.tpl";
-const char lbl_80340B70[] = "tpl2_sysFONT_16_331_a.tpl";
-const char lbl_80340B8C[] = "tpl2_sysFONT_16_332.tpl";
-const char lbl_80340BA4[] = "tpl2_sysFONT_16_332_a.tpl";
-const char lbl_80340BC0[] = "tpl2_sysFONT_16_333.tpl";
-const char lbl_80340BD8[] = "tpl2_sysFONT_16_333_a.tpl";
-const char lbl_80340BF4[] = "tpl2_sysFONT_16_334.tpl";
-const char lbl_80340C0C[] = "tpl2_sysFONT_16_334_a.tpl";
-const char lbl_80340C28[] = "tpl2_sysFONT_16_335.tpl";
-const char lbl_80340C40[] = "tpl2_sysFONT_16_335_a.tpl";
-const char lbl_80340C5C[] = "tpl2_sysFONT_16_336.tpl";
-const char lbl_80340C74[] = "tpl2_sysFONT_16_336_a.tpl";
-const char lbl_80340C90[] = "tpl2_sysFONT_16_337.tpl";
-const char lbl_80340CA8[] = "tpl2_sysFONT_16_337_a.tpl";
-const char lbl_80340CC4[] = "tpl2_sysFONT_16_338.tpl";
-const char lbl_80340CDC[] = "tpl2_sysFONT_16_338_a.tpl";
-const char lbl_80340CF8[] = "tpl2_sysFONT_16_339.tpl";
-const char lbl_80340D10[] = "tpl2_sysFONT_16_339_a.tpl";
-const char lbl_80340D2C[] = "tpl2_sysFONT_16_340.tpl";
-const char lbl_80340D44[] = "tpl2_sysFONT_16_340_a.tpl";
-const char lbl_80340D60[] = "tpl2_sysFONT_16_341.tpl";
-const char lbl_80340D78[] = "tpl2_sysFONT_16_341_a.tpl";
-const char lbl_80340D94[] = "tpl2_sysFONT_16_342.tpl";
-const char lbl_80340DAC[] = "tpl2_sysFONT_16_342_a.tpl";
-const char lbl_80340DC8[] = "tpl2_sysFONT_16_343.tpl";
-const char lbl_80340DE0[] = "tpl2_sysFONT_16_343_a.tpl";
-const char lbl_80340DFC[] = "tpl2_sysFONT_16_344.tpl";
-const char lbl_80340E14[] = "tpl2_sysFONT_16_344_a.tpl";
-const char lbl_80340E30[] = "tpl2_sysFONT_16_345.tpl";
-const char lbl_80340E48[] = "tpl2_sysFONT_16_345_a.tpl";
-const char lbl_80340E64[] = "tpl2_sysFONT_16_346.tpl";
-const char lbl_80340E7C[] = "tpl2_sysFONT_16_346_a.tpl";
-const char lbl_80340E98[] = "tpl2_sysFONT_16_347.tpl";
-const char lbl_80340EB0[] = "tpl2_sysFONT_16_347_a.tpl";
-const char lbl_80340ECC[] = "tpl2_sysFONT_16_348.tpl";
-const char lbl_80340EE4[] = "tpl2_sysFONT_16_348_a.tpl";
-const char lbl_80340F00[] = "tpl2_sysFONT_16_349.tpl";
-const char lbl_80340F18[] = "tpl2_sysFONT_16_349_a.tpl";
-const char lbl_80340F34[] = "tpl2_sysFONT_16_350.tpl";
-const char lbl_80340F4C[] = "tpl2_sysFONT_16_350_a.tpl";
-const char lbl_80340F68[] = "tpl2_sysFONT_16_351.tpl";
-const char lbl_80340F80[] = "tpl2_sysFONT_16_351_a.tpl";
-const char lbl_80340F9C[] = "tpl2_sysFONT_16_352.tpl";
-const char lbl_80340FB4[] = "tpl2_sysFONT_16_352_a.tpl";
-const char lbl_80340FD0[] = "tpl2_sysFONT_16_353.tpl";
-const char lbl_80340FE8[] = "tpl2_sysFONT_16_353_a.tpl";
-const char lbl_80341004[] = "tpl2_sysFONT_16_354.tpl";
-const char lbl_8034101C[] = "tpl2_sysFONT_16_354_a.tpl";
-const char lbl_80341038[] = "tpl2_sysFONT_16_355.tpl";
-const char lbl_80341050[] = "tpl2_sysFONT_16_355_a.tpl";
-const char lbl_8034106C[] = "tpl2_sysFONT_16_356.tpl";
-const char lbl_80341084[] = "tpl2_sysFONT_16_356_a.tpl";
-const char lbl_803410A0[] = "tpl2_sysFONT_16_357.tpl";
-const char lbl_803410B8[] = "tpl2_sysFONT_16_357_a.tpl";
-const char lbl_803410D4[] = "tpl2_sysFONT_16_358.tpl";
-const char lbl_803410EC[] = "tpl2_sysFONT_16_358_a.tpl";
-const char lbl_80341108[] = "tpl2_sysFONT_16_359.tpl";
-const char lbl_80341120[] = "tpl2_sysFONT_16_359_a.tpl";
-const char lbl_8034113C[] = "tpl2_sysFONT_16_360.tpl";
-const char lbl_80341154[] = "tpl2_sysFONT_16_360_a.tpl";
-const char lbl_80341170[] = "tpl2_sysFONT_16_361.tpl";
-const char lbl_80341188[] = "tpl2_sysFONT_16_361_a.tpl";
-const char lbl_803411A4[] = "tpl2_sysFONT_16_362.tpl";
-const char lbl_803411BC[] = "tpl2_sysFONT_16_362_a.tpl";
-const char lbl_803411D8[] = "tpl2_sysFONT_16_363.tpl";
-const char lbl_803411F0[] = "tpl2_sysFONT_16_363_a.tpl";
-const char lbl_8034120C[] = "tpl2_sysFONT_16_364.tpl";
-const char lbl_80341224[] = "tpl2_sysFONT_16_364_a.tpl";
-const char lbl_80341240[] = "tpl2_sysFONT_16_365.tpl";
-const char lbl_80341258[] = "tpl2_sysFONT_16_365_a.tpl";
-const char lbl_80341274[] = "tpl2_sysFONT_16_366.tpl";
-const char lbl_8034128C[] = "tpl2_sysFONT_16_366_a.tpl";
-const char lbl_803412A8[] = "tpl2_sysFONT_16_367.tpl";
-const char lbl_803412C0[] = "tpl2_sysFONT_16_367_a.tpl";
-const char lbl_803412DC[] = "tpl2_sysFONT_16_368.tpl";
-const char lbl_803412F4[] = "tpl2_sysFONT_16_368_a.tpl";
-const char lbl_80341310[] = "tpl2_sysFONT_16_369.tpl";
-const char lbl_80341328[] = "tpl2_sysFONT_16_369_a.tpl";
-const char lbl_80341344[] = "tpl2_sysFONT_16_370.tpl";
-const char lbl_8034135C[] = "tpl2_sysFONT_16_370_a.tpl";
-const char lbl_80341378[] = "tpl2_sysFONT_16_371.tpl";
-const char lbl_80341390[] = "tpl2_sysFONT_16_371_a.tpl";
-const char lbl_803413AC[] = "tpl2_sysFONT_16_372.tpl";
-const char lbl_803413C4[] = "tpl2_sysFONT_16_372_a.tpl";
-const char lbl_803413E0[] = "tpl2_sysFONT_16_373.tpl";
-const char lbl_803413F8[] = "tpl2_sysFONT_16_373_a.tpl";
-const char lbl_80341414[] = "tpl2_sysFONT_16_374.tpl";
-const char lbl_8034142C[] = "tpl2_sysFONT_16_374_a.tpl";
-const char lbl_80341448[] = "tpl2_sysFONT_16_375.tpl";
-const char lbl_80341460[] = "tpl2_sysFONT_16_375_a.tpl";
-const char lbl_8034147C[] = "tpl2_sysFONT_16_376.tpl";
-const char lbl_80341494[] = "tpl2_sysFONT_16_376_a.tpl";
-const char lbl_803414B0[] = "tpl2_sysFONT_16_377.tpl";
-const char lbl_803414C8[] = "tpl2_sysFONT_16_377_a.tpl";
-const char lbl_803414E4[] = "tpl2_sysFONT_16_378.tpl";
-const char lbl_803414FC[] = "tpl2_sysFONT_16_378_a.tpl";
-const char lbl_80341518[] = "tpl2_sysFONT_16_379.tpl";
-const char lbl_80341530[] = "tpl2_sysFONT_16_379_a.tpl";
-const char lbl_8034154C[] = "tpl2_sysFONT_16_380.tpl";
-const char lbl_80341564[] = "tpl2_sysFONT_16_380_a.tpl";
-const char lbl_80341580[] = "tpl2_sysFONT_16_381.tpl";
-const char lbl_80341598[] = "tpl2_sysFONT_16_381_a.tpl";
-const char lbl_803415B4[] = "tpl2_sysFONT_16_382.tpl";
-const char lbl_803415CC[] = "tpl2_sysFONT_16_382_a.tpl";
-const char lbl_803415E8[] = "tpl2_sysFONT_16_383.tpl";
-const char lbl_80341600[] = "tpl2_sysFONT_16_383_a.tpl";
-const char lbl_8034161C[] = "tpl2_sysFONT_16_384.tpl";
-const char lbl_80341634[] = "tpl2_sysFONT_16_384_a.tpl";
-const char lbl_80341650[] = "tpl2_sysFONT_16_385.tpl";
-const char lbl_80341668[] = "tpl2_sysFONT_16_385_a.tpl";
-const char lbl_80341684[] = "tpl2_sysFONT_16_386.tpl";
-const char lbl_8034169C[] = "tpl2_sysFONT_16_386_a.tpl";
-const char lbl_803416B8[] = "tpl2_sysFONT_16_387.tpl";
-const char lbl_803416D0[] = "tpl2_sysFONT_16_387_a.tpl";
-const char lbl_803416EC[] = "tpl2_sysFONT_16_388.tpl";
-const char lbl_80341704[] = "tpl2_sysFONT_16_388_a.tpl";
-const char lbl_80341720[] = "tpl2_sysFONT_16_389.tpl";
-const char lbl_80341738[] = "tpl2_sysFONT_16_389_a.tpl";
-const char lbl_80341754[] = "tpl2_sysFONT_16_390.tpl";
-const char lbl_8034176C[] = "tpl2_sysFONT_16_390_a.tpl";
-const char lbl_80341788[] = "tpl2_sysFONT_16_391.tpl";
-const char lbl_803417A0[] = "tpl2_sysFONT_16_391_a.tpl";
-const char lbl_803417BC[] = "tpl2_sysFONT_16_392.tpl";
-const char lbl_803417D4[] = "tpl2_sysFONT_16_392_a.tpl";
-const char lbl_803417F0[] = "tpl2_sysFONT_16_393.tpl";
-const char lbl_80341808[] = "tpl2_sysFONT_16_393_a.tpl";
-const char lbl_80341824[] = "tpl2_sysFONT_16_394.tpl";
-const char lbl_8034183C[] = "tpl2_sysFONT_16_394_a.tpl";
-const char lbl_80341858[] = "tpl2_sysFONT_16_395.tpl";
-const char lbl_80341870[] = "tpl2_sysFONT_16_395_a.tpl";
-const char lbl_8034188C[] = "tpl2_sysFONT_16_396.tpl";
-const char lbl_803418A4[] = "tpl2_sysFONT_16_396_a.tpl";
-const char lbl_803418C0[] = "tpl2_sysFONT_16_397.tpl";
-const char lbl_803418D8[] = "tpl2_sysFONT_16_397_a.tpl";
-const char lbl_803418F4[] = "tpl2_sysFONT_16_398.tpl";
-const char lbl_8034190C[] = "tpl2_sysFONT_16_398_a.tpl";
-const char lbl_80341928[] = "tpl2_sysFONT_16_399.tpl";
-const char lbl_80341940[] = "tpl2_sysFONT_16_399_a.tpl";
-const char lbl_8034195C[] = "tpl2_sysFONT_16_400.tpl";
-const char lbl_80341974[] = "tpl2_sysFONT_16_400_a.tpl";
-const char lbl_80341990[] = "tpl2_sysFONT_16_401.tpl";
-const char lbl_803419A8[] = "tpl2_sysFONT_16_401_a.tpl";
-const char lbl_803419C4[] = "tpl2_sysFONT_16_402.tpl";
-const char lbl_803419DC[] = "tpl2_sysFONT_16_402_a.tpl";
-const char lbl_803419F8[] = "tpl2_sysFONT_16_403.tpl";
-const char lbl_80341A10[] = "tpl2_sysFONT_16_403_a.tpl";
-const char lbl_80341A2C[] = "tpl2_sysFONT_16_404.tpl";
-const char lbl_80341A44[] = "tpl2_sysFONT_16_404_a.tpl";
-const char lbl_80341A60[] = "tpl2_sysFONT_16_405.tpl";
-const char lbl_80341A78[] = "tpl2_sysFONT_16_405_a.tpl";
-const char lbl_80341A94[] = "tpl2_sysFONT_16_406.tpl";
-const char lbl_80341AAC[] = "tpl2_sysFONT_16_406_a.tpl";
-const char lbl_80341AC8[] = "tpl2_sysFONT_16_407.tpl";
-const char lbl_80341AE0[] = "tpl2_sysFONT_16_407_a.tpl";
-const char lbl_80341AFC[] = "tpl2_sysFONT_16_408.tpl";
-const char lbl_80341B14[] = "tpl2_sysFONT_16_408_a.tpl";
-const char lbl_80341B30[] = "tpl2_sysFONT_16_409.tpl";
-const char lbl_80341B48[] = "tpl2_sysFONT_16_409_a.tpl";
-const char lbl_80341B64[] = "tpl2_sysFONT_16_410.tpl";
-const char lbl_80341B7C[] = "tpl2_sysFONT_16_410_a.tpl";
-const char lbl_80341B98[] = "tpl2_sysFONT_16_411.tpl";
-const char lbl_80341BB0[] = "tpl2_sysFONT_16_411_a.tpl";
-const char lbl_80341BCC[] = "tpl2_sysFONT_16_412.tpl";
-const char lbl_80341BE4[] = "tpl2_sysFONT_16_412_a.tpl";
-const char lbl_80341C00[] = "tpl2_sysFONT_16_413.tpl";
-const char lbl_80341C18[] = "tpl2_sysFONT_16_413_a.tpl";
-const char lbl_80341C34[] = "tpl2_sysFONT_16_414.tpl";
-const char lbl_80341C4C[] = "tpl2_sysFONT_16_414_a.tpl";
-const char lbl_80341C68[] = "tpl2_sysFONT_16_415.tpl";
-const char lbl_80341C80[] = "tpl2_sysFONT_16_415_a.tpl";
-const char lbl_80341C9C[] = "tpl2_sysFONT_16_416.tpl";
-const char lbl_80341CB4[] = "tpl2_sysFONT_16_416_a.tpl";
-const char lbl_80341CD0[] = "tpl2_sysFONT_16_417.tpl";
-const char lbl_80341CE8[] = "tpl2_sysFONT_16_417_a.tpl";
-const char lbl_80341D04[] = "tpl2_sysFONT_16_418.tpl";
-const char lbl_80341D1C[] = "tpl2_sysFONT_16_418_a.tpl";
-const char lbl_80341D38[] = "tpl2_sysFONT_16_419.tpl";
-const char lbl_80341D50[] = "tpl2_sysFONT_16_419_a.tpl";
-const char lbl_80341D6C[] = "tpl2_sysFONT_16_420.tpl";
-const char lbl_80341D84[] = "tpl2_sysFONT_16_420_a.tpl";
-const char lbl_80341DA0[] = "tpl2_sysFONT_16_421.tpl";
-const char lbl_80341DB8[] = "tpl2_sysFONT_16_421_a.tpl";
-const char lbl_80341DD4[] = "tpl2_sysFONT_16_422.tpl";
-const char lbl_80341DEC[] = "tpl2_sysFONT_16_422_a.tpl";
-const char lbl_80341E08[] = "tpl2_sysFONT_16_423.tpl";
-const char lbl_80341E20[] = "tpl2_sysFONT_16_423_a.tpl";
-const char lbl_80341E3C[] = "tpl2_sysFONT_16_424.tpl";
-const char lbl_80341E54[] = "tpl2_sysFONT_16_424_a.tpl";
-const char lbl_80341E70[] = "tpl2_sysFONT_16_425.tpl";
-const char lbl_80341E88[] = "tpl2_sysFONT_16_425_a.tpl";
-const char lbl_80341EA4[] = "tpl2_sysFONT_16_426.tpl";
-const char lbl_80341EBC[] = "tpl2_sysFONT_16_426_a.tpl";
-const char lbl_80341ED8[] = "tpl2_sysFONT_16_427.tpl";
-const char lbl_80341EF0[] = "tpl2_sysFONT_16_427_a.tpl";
-const char lbl_80341F0C[] = "tpl2_sysFONT_16_428.tpl";
-const char lbl_80341F24[] = "tpl2_sysFONT_16_428_a.tpl";
-const char lbl_80341F40[] = "tpl2_sysFONT_16_429.tpl";
-const char lbl_80341F58[] = "tpl2_sysFONT_16_429_a.tpl";
-const char lbl_80341F74[] = "tpl2_sysFONT_16_430.tpl";
-const char lbl_80341F8C[] = "tpl2_sysFONT_16_430_a.tpl";
-const char lbl_80341FA8[] = "tpl2_sysFONT_16_431.tpl";
-const char lbl_80341FC0[] = "tpl2_sysFONT_16_431_a.tpl";
-const char lbl_80341FDC[] = "tpl2_sysFONT_16_432.tpl";
-const char lbl_80341FF4[] = "tpl2_sysFONT_16_432_a.tpl";
-const char lbl_80342010[] = "tpl2_sysFONT_16_433.tpl";
-const char lbl_80342028[] = "tpl2_sysFONT_16_433_a.tpl";
-const char lbl_80342044[] = "tpl2_sysFONT_16_434.tpl";
-const char lbl_8034205C[] = "tpl2_sysFONT_16_434_a.tpl";
-const char lbl_80342078[] = "tpl2_sysFONT_16_435.tpl";
-const char lbl_80342090[] = "tpl2_sysFONT_16_435_a.tpl";
-const char lbl_803420AC[] = "tpl2_sysFONT_16_436.tpl";
-const char lbl_803420C4[] = "tpl2_sysFONT_16_436_a.tpl";
-const char lbl_803420E0[] = "tpl2_sysFONT_16_437.tpl";
-const char lbl_803420F8[] = "tpl2_sysFONT_16_437_a.tpl";
-const char lbl_80342114[] = "tpl2_sysFONT_16_438.tpl";
-const char lbl_8034212C[] = "tpl2_sysFONT_16_438_a.tpl";
-const char lbl_80342148[] = "tpl2_sysFONT_16_439.tpl";
-const char lbl_80342160[] = "tpl2_sysFONT_16_439_a.tpl";
-const char lbl_8034217C[] = "tpl2_sysFONT_16_440.tpl";
-const char lbl_80342194[] = "tpl2_sysFONT_16_440_a.tpl";
-const char lbl_803421B0[] = "tpl2_sysFONT_16_441.tpl";
-const char lbl_803421C8[] = "tpl2_sysFONT_16_441_a.tpl";
-const char lbl_803421E4[] = "tpl2_sysFONT_16_442.tpl";
-const char lbl_803421FC[] = "tpl2_sysFONT_16_442_a.tpl";
-const char lbl_80342218[] = "tpl2_sysFONT_16_443.tpl";
-const char lbl_80342230[] = "tpl2_sysFONT_16_443_a.tpl";
-const char lbl_8034224C[] = "tpl2_sysFONT_16_444.tpl";
-const char lbl_80342264[] = "tpl2_sysFONT_16_444_a.tpl";
-const char lbl_80342280[] = "tpl2_sysFONT_16_445.tpl";
-const char lbl_80342298[] = "tpl2_sysFONT_16_445_a.tpl";
-const char lbl_803422B4[] = "tpl2_sysFONT_16_446.tpl";
-const char lbl_803422CC[] = "tpl2_sysFONT_16_446_a.tpl";
-const char lbl_803422E8[] = "tpl2_sysFONT_16_447.tpl";
-const char lbl_80342300[] = "tpl2_sysFONT_16_447_a.tpl";
-const char lbl_8034231C[] = "tpl2_sysFONT_16_448.tpl";
-const char lbl_80342334[] = "tpl2_sysFONT_16_448_a.tpl";
-const char lbl_80342350[] = "tpl2_sysFONT_16_449.tpl";
-const char lbl_80342368[] = "tpl2_sysFONT_16_449_a.tpl";
-const char lbl_80342384[] = "tpl2_sysFONT_16_450.tpl";
-const char lbl_8034239C[] = "tpl2_sysFONT_16_450_a.tpl";
-const char lbl_803423B8[] = "tpl2_sysFONT_16_451.tpl";
-const char lbl_803423D0[] = "tpl2_sysFONT_16_451_a.tpl";
-const char lbl_803423EC[] = "tpl2_sysFONT_16_452.tpl";
-const char lbl_80342404[] = "tpl2_sysFONT_16_452_a.tpl";
-const char lbl_80342420[] = "tpl2_sysFONT_16_453.tpl";
-const char lbl_80342438[] = "tpl2_sysFONT_16_453_a.tpl";
-const char lbl_80342454[] = "tpl2_sysFONT_16_454.tpl";
-const char lbl_8034246C[] = "tpl2_sysFONT_16_454_a.tpl";
-const char lbl_80342488[] = "tpl2_sysFONT_16_455.tpl";
-const char lbl_803424A0[] = "tpl2_sysFONT_16_455_a.tpl";
-const char lbl_803424BC[] = "tpl2_sysFONT_16_456.tpl";
-const char lbl_803424D4[] = "tpl2_sysFONT_16_456_a.tpl";
-const char lbl_803424F0[] = "tpl2_sysFONT_16_457.tpl";
-const char lbl_80342508[] = "tpl2_sysFONT_16_457_a.tpl";
-const char lbl_80342524[] = "tpl2_sysFONT_16_458.tpl";
-const char lbl_8034253C[] = "tpl2_sysFONT_16_458_a.tpl";
-const char lbl_80342558[] = "tpl2_sysFONT_16_459.tpl";
-const char lbl_80342570[] = "tpl2_sysFONT_16_459_a.tpl";
-const char lbl_8034258C[] = "tpl2_sysFONT_16_460.tpl";
-const char lbl_803425A4[] = "tpl2_sysFONT_16_460_a.tpl";
-const char lbl_803425C0[] = "tpl2_sysFONT_16_461.tpl";
-const char lbl_803425D8[] = "tpl2_sysFONT_16_461_a.tpl";
-const char lbl_803425F4[] = "tpl2_sysFONT_16_462.tpl";
-const char lbl_8034260C[] = "tpl2_sysFONT_16_462_a.tpl";
-const char lbl_80342628[] = "tpl2_sysFONT_16_463.tpl";
-const char lbl_80342640[] = "tpl2_sysFONT_16_463_a.tpl";
-const char lbl_8034265C[] = "tpl2_sysFONT_16_464.tpl";
-const char lbl_80342674[] = "tpl2_sysFONT_16_464_a.tpl";
-const char lbl_80342690[] = "tpl2_sysFONT_16_465.tpl";
-const char lbl_803426A8[] = "tpl2_sysFONT_16_465_a.tpl";
-const char lbl_803426C4[] = "tpl2_sysFONT_16_466.tpl";
-const char lbl_803426DC[] = "tpl2_sysFONT_16_466_a.tpl";
-const char lbl_803426F8[] = "tpl2_sysFONT_16_467.tpl";
-const char lbl_80342710[] = "tpl2_sysFONT_16_467_a.tpl";
-const char lbl_8034272C[] = "tpl2_sysFONT_16_468.tpl";
-const char lbl_80342744[] = "tpl2_sysFONT_16_468_a.tpl";
-const char lbl_80342760[] = "tpl2_sysFONT_16_469.tpl";
-const char lbl_80342778[] = "tpl2_sysFONT_16_469_a.tpl";
-const char lbl_80342794[] = "tpl2_sysFONT_16_470.tpl";
-const char lbl_803427AC[] = "tpl2_sysFONT_16_470_a.tpl";
-const char lbl_803427C8[] = "tpl2_sysFONT_16_471.tpl";
-const char lbl_803427E0[] = "tpl2_sysFONT_16_471_a.tpl";
-const char lbl_803427FC[] = "tpl2_sysFONT_16_472.tpl";
-const char lbl_80342814[] = "tpl2_sysFONT_16_472_a.tpl";
-const char lbl_80342830[] = "tpl2_sysFONT_16_473.tpl";
-const char lbl_80342848[] = "tpl2_sysFONT_16_473_a.tpl";
-const char lbl_80342864[] = "tpl2_sysFONT_16_474.tpl";
-const char lbl_8034287C[] = "tpl2_sysFONT_16_474_a.tpl";
-const char lbl_80342898[] = "tpl2_sysFONT_16_475.tpl";
-const char lbl_803428B0[] = "tpl2_sysFONT_16_475_a.tpl";
-const char lbl_803428CC[] = "tpl2_sysFONT_16_476.tpl";
-const char lbl_803428E4[] = "tpl2_sysFONT_16_476_a.tpl";
-const char lbl_80342900[] = "tpl2_sysFONT_16_477.tpl";
-const char lbl_80342918[] = "tpl2_sysFONT_16_477_a.tpl";
-const char lbl_80342934[] = "tpl2_sysFONT_16_478.tpl";
-const char lbl_8034294C[] = "tpl2_sysFONT_16_478_a.tpl";
-const char lbl_80342968[] = "tpl2_sysFONT_16_479.tpl";
-const char lbl_80342980[] = "tpl2_sysFONT_16_479_a.tpl";
-const char lbl_8034299C[] = "tpl2_sysFONT_16_480.tpl";
-const char lbl_803429B4[] = "tpl2_sysFONT_16_480_a.tpl";
-const char lbl_803429D0[] = "tpl2_sysFONT_16_481.tpl";
-const char lbl_803429E8[] = "tpl2_sysFONT_16_481_a.tpl";
-const char lbl_80342A04[] = "tpl2_sysFONT_16_482.tpl";
-const char lbl_80342A1C[] = "tpl2_sysFONT_16_482_a.tpl";
-const char lbl_80342A38[] = "tpl2_sysFONT_16_483.tpl";
-const char lbl_80342A50[] = "tpl2_sysFONT_16_483_a.tpl";
-const char lbl_80342A6C[] = "tpl2_sysFONT_16_484.tpl";
-const char lbl_80342A84[] = "tpl2_sysFONT_16_484_a.tpl";
-const char lbl_80342AA0[] = "tpl2_sysFONT_16_485.tpl";
-const char lbl_80342AB8[] = "tpl2_sysFONT_16_485_a.tpl";
-const char lbl_80342AD4[] = "tpl2_sysFONT_16_486.tpl";
-const char lbl_80342AEC[] = "tpl2_sysFONT_16_486_a.tpl";
-const char lbl_80342B08[] = "tpl2_sysFONT_16_487.tpl";
-const char lbl_80342B20[] = "tpl2_sysFONT_16_487_a.tpl";
-const char lbl_80342B3C[] = "tpl2_sysFONT_16_488.tpl";
-const char lbl_80342B54[] = "tpl2_sysFONT_16_488_a.tpl";
-const char lbl_80342B70[] = "tpl2_sysFONT_16_489.tpl";
-const char lbl_80342B88[] = "tpl2_sysFONT_16_489_a.tpl";
-const char lbl_80342BA4[] = "tpl2_sysFONT_16_490.tpl";
-const char lbl_80342BBC[] = "tpl2_sysFONT_16_490_a.tpl";
-const char lbl_80342BD8[] = "tpl2_sysFONT_16_491.tpl";
-const char lbl_80342BF0[] = "tpl2_sysFONT_16_491_a.tpl";
-const char lbl_80342C0C[] = "tpl2_sysFONT_16_492.tpl";
-const char lbl_80342C24[] = "tpl2_sysFONT_16_492_a.tpl";
-const char lbl_80342C40[] = "tpl2_sysFONT_16_493.tpl";
-const char lbl_80342C58[] = "tpl2_sysFONT_16_493_a.tpl";
-const char lbl_80342C74[] = "tpl2_sysFONT_16_494.tpl";
-const char lbl_80342C8C[] = "tpl2_sysFONT_16_494_a.tpl";
-const char lbl_80342CA8[] = "tpl2_sysFONT_16_495.tpl";
-const char lbl_80342CC0[] = "tpl2_sysFONT_16_495_a.tpl";
-const char lbl_80342CDC[] = "tpl2_sysFONT_16_496.tpl";
-const char lbl_80342CF4[] = "tpl2_sysFONT_16_496_a.tpl";
-const char lbl_80342D10[] = "tpl2_sysFONT_16_497.tpl";
-const char lbl_80342D28[] = "tpl2_sysFONT_16_497_a.tpl";
-const char lbl_80342D44[] = "tpl2_sysFONT_16_498.tpl";
-const char lbl_80342D5C[] = "tpl2_sysFONT_16_498_a.tpl";
-const char lbl_80342D78[] = "tpl2_sysFONT_16_499.tpl";
-const char lbl_80342D90[] = "tpl2_sysFONT_16_499_a.tpl";
-const char lbl_80342DAC[] = "tpl2_sysFONT_16_500.tpl";
-const char lbl_80342DC4[] = "tpl2_sysFONT_16_500_a.tpl";
-const char lbl_80342DE0[] = "tpl2_sysFONT_16_501.tpl";
-const char lbl_80342DF8[] = "tpl2_sysFONT_16_501_a.tpl";
-const char lbl_80342E14[] = "tpl2_sysFONT_16_502.tpl";
-const char lbl_80342E2C[] = "tpl2_sysFONT_16_502_a.tpl";
-const char lbl_80342E48[] = "tpl2_sysFONT_16_503.tpl";
-const char lbl_80342E60[] = "tpl2_sysFONT_16_503_a.tpl";
-const char lbl_80342E7C[] = "tpl2_sysFONT_16_504.tpl";
-const char lbl_80342E94[] = "tpl2_sysFONT_16_504_a.tpl";
-const char lbl_80342EB0[] = "tpl2_sysFONT_16_505.tpl";
-const char lbl_80342EC8[] = "tpl2_sysFONT_16_505_a.tpl";
-const char lbl_80342EE4[] = "tpl2_sysFONT_16_506.tpl";
-const char lbl_80342EFC[] = "tpl2_sysFONT_16_506_a.tpl";
-const char lbl_80342F18[] = "tpl2_sysFONT_16_507.tpl";
-const char lbl_80342F30[] = "tpl2_sysFONT_16_507_a.tpl";
-const char lbl_80342F4C[] = "tpl2_sysFONT_16_508.tpl";
-const char lbl_80342F64[] = "tpl2_sysFONT_16_508_a.tpl";
-const char lbl_80342F80[] = "tpl2_sysFONT_16_509.tpl";
-const char lbl_80342F98[] = "tpl2_sysFONT_16_509_a.tpl";
-const char lbl_80342FB4[] = "tpl2_sysFONT_16_510.tpl";
-const char lbl_80342FCC[] = "tpl2_sysFONT_16_510_a.tpl";
-const char lbl_80342FE8[] = "tpl2_sysFONT_16_511.tpl";
-const char lbl_80343000[] = "tpl2_sysFONT_16_511_a.tpl";
-const char lbl_8034301C[] = "tpl2_sysFONT_16_512.tpl";
-const char lbl_80343034[] = "tpl2_sysFONT_16_512_a.tpl";
-const char lbl_80343050[] = "tpl2_sysFONT_16_513.tpl";
-const char lbl_80343068[] = "tpl2_sysFONT_16_513_a.tpl";
-const char lbl_80343084[] = "tpl2_sysFONT_16_514.tpl";
-const char lbl_8034309C[] = "tpl2_sysFONT_16_514_a.tpl";
-const char lbl_803430B8[] = "tpl2_sysFONT_16_515.tpl";
-const char lbl_803430D0[] = "tpl2_sysFONT_16_515_a.tpl";
-const char lbl_803430EC[] = "tpl2_sysFONT_16_516.tpl";
-const char lbl_80343104[] = "tpl2_sysFONT_16_516_a.tpl";
-const char lbl_80343120[] = "tpl2_sysFONT_16_517.tpl";
-const char lbl_80343138[] = "tpl2_sysFONT_16_517_a.tpl";
-const char lbl_80343154[] = "tpl2_sysFONT_16_518.tpl";
-const char lbl_8034316C[] = "tpl2_sysFONT_16_518_a.tpl";
-const char lbl_80343188[] = "tpl2_sysFONT_16_519.tpl";
-const char lbl_803431A0[] = "tpl2_sysFONT_16_519_a.tpl";
-const char lbl_803431BC[] = "tpl2_sysFONT_16_520.tpl";
-const char lbl_803431D4[] = "tpl2_sysFONT_16_520_a.tpl";
-const char lbl_803431F0[] = "tpl2_sysFONT_16_521.tpl";
-const char lbl_80343208[] = "tpl2_sysFONT_16_521_a.tpl";
-const char lbl_80343224[] = "tpl2_sysFONT_16_522.tpl";
-const char lbl_8034323C[] = "tpl2_sysFONT_16_522_a.tpl";
-const char lbl_80343258[] = "tpl2_sysFONT_16_523.tpl";
-const char lbl_80343270[] = "tpl2_sysFONT_16_523_a.tpl";
-const char lbl_8034328C[] = "tpl2_sysFONT_16_524.tpl";
-const char lbl_803432A4[] = "tpl2_sysFONT_16_524_a.tpl";
-const char lbl_803432C0[] = "tpl2_sysFONT_16_525.tpl";
-const char lbl_803432D8[] = "tpl2_sysFONT_16_525_a.tpl";
-const char lbl_803432F4[] = "tpl2_sysFONT_16_526.tpl";
-const char lbl_8034330C[] = "tpl2_sysFONT_16_526_a.tpl";
-const char lbl_80343328[] = "tpl2_sysFONT_16_527.tpl";
-const char lbl_80343340[] = "tpl2_sysFONT_16_527_a.tpl";
-const char lbl_8034335C[] = "tpl2_sysFONT_16_528.tpl";
-const char lbl_80343374[] = "tpl2_sysFONT_16_528_a.tpl";
-const char lbl_80343390[] = "tpl2_sysFONT_16_529.tpl";
-const char lbl_803433A8[] = "tpl2_sysFONT_16_529_a.tpl";
-const char lbl_803433C4[] = "tpl2_sysFONT_16_530.tpl";
-const char lbl_803433DC[] = "tpl2_sysFONT_16_530_a.tpl";
-const char lbl_803433F8[] = "tpl2_sysFONT_16_531.tpl";
-const char lbl_80343410[] = "tpl2_sysFONT_16_531_a.tpl";
-const char lbl_8034342C[] = "tpl2_sysFONT_16_532.tpl";
-const char lbl_80343444[] = "tpl2_sysFONT_16_532_a.tpl";
-const char lbl_80343460[] = "tpl2_sysFONT_16_533.tpl";
-const char lbl_80343478[] = "tpl2_sysFONT_16_533_a.tpl";
-const char lbl_80343494[] = "tpl2_sysFONT_16_534.tpl";
-const char lbl_803434AC[] = "tpl2_sysFONT_16_534_a.tpl";
-const char lbl_803434C8[] = "tpl2_sysFONT_16_535.tpl";
-const char lbl_803434E0[] = "tpl2_sysFONT_16_535_a.tpl";
-const char lbl_803434FC[] = "tpl2_sysFONT_16_536.tpl";
-const char lbl_80343514[] = "tpl2_sysFONT_16_536_a.tpl";
-const char lbl_80343530[] = "tpl2_sysFONT_16_537.tpl";
-const char lbl_80343548[] = "tpl2_sysFONT_16_537_a.tpl";
-const char lbl_80343564[] = "tpl2_sysFONT_16_538.tpl";
-const char lbl_8034357C[] = "tpl2_sysFONT_16_538_a.tpl";
-const char lbl_80343598[] = "tpl2_sysFONT_16_539.tpl";
-const char lbl_803435B0[] = "tpl2_sysFONT_16_539_a.tpl";
-const char lbl_803435CC[] = "tpl2_sysFONT_16_540.tpl";
-const char lbl_803435E4[] = "tpl2_sysFONT_16_540_a.tpl";
-const char lbl_80343600[] = "tpl2_sysFONT_16_541.tpl";
-const char lbl_80343618[] = "tpl2_sysFONT_16_541_a.tpl";
-const char lbl_80343634[] = "tpl2_sysFONT_16_542.tpl";
-const char lbl_8034364C[] = "tpl2_sysFONT_16_542_a.tpl";
-const char lbl_80343668[] = "tpl2_sysFONT_16_543.tpl";
-const char lbl_80343680[] = "tpl2_sysFONT_16_543_a.tpl";
-const char lbl_8034369C[] = "tpl2_sysFONT_16_544.tpl";
-const char lbl_803436B4[] = "tpl2_sysFONT_16_544_a.tpl";
-const char lbl_803436D0[] = "tpl2_sysFONT_16_545.tpl";
-const char lbl_803436E8[] = "tpl2_sysFONT_16_545_a.tpl";
-const char lbl_80343704[] = "tpl2_sysFONT_16_546.tpl";
-const char lbl_8034371C[] = "tpl2_sysFONT_16_546_a.tpl";
-const char lbl_80343738[] = "tpl2_sysFONT_16_547.tpl";
-const char lbl_80343750[] = "tpl2_sysFONT_16_547_a.tpl";
-const char lbl_8034376C[] = "tpl2_sysFONT_16_548.tpl";
-const char lbl_80343784[] = "tpl2_sysFONT_16_548_a.tpl";
-const char lbl_803437A0[] = "tpl2_sysFONT_16_549.tpl";
-const char lbl_803437B8[] = "tpl2_sysFONT_16_549_a.tpl";
-const char lbl_803437D4[] = "tpl2_sysFONT_16_550.tpl";
-const char lbl_803437EC[] = "tpl2_sysFONT_16_550_a.tpl";
-const char lbl_80343808[] = "tpl2_sysFONT_16_551.tpl";
-const char lbl_80343820[] = "tpl2_sysFONT_16_551_a.tpl";
-const char lbl_8034383C[] = "tpl2_sysFONT_16_552.tpl";
-const char lbl_80343854[] = "tpl2_sysFONT_16_552_a.tpl";
-const char lbl_80343870[] = "tpl2_sysFONT_16_553.tpl";
-const char lbl_80343888[] = "tpl2_sysFONT_16_553_a.tpl";
-const char lbl_803438A4[] = "tpl2_sysFONT_16_554.tpl";
-const char lbl_803438BC[] = "tpl2_sysFONT_16_554_a.tpl";
-const char lbl_803438D8[] = "tpl2_sysFONT_16_555.tpl";
-const char lbl_803438F0[] = "tpl2_sysFONT_16_555_a.tpl";
-const char lbl_8034390C[] = "tpl2_sysFONT_16_556.tpl";
-const char lbl_80343924[] = "tpl2_sysFONT_16_556_a.tpl";
-const char lbl_80343940[] = "tpl2_sysFONT_16_557.tpl";
-const char lbl_80343958[] = "tpl2_sysFONT_16_557_a.tpl";
-const char lbl_80343974[] = "tpl2_sysFONT_16_558.tpl";
-const char lbl_8034398C[] = "tpl2_sysFONT_16_558_a.tpl";
-const char lbl_803439A8[] = "tpl2_sysFONT_16_559.tpl";
-const char lbl_803439C0[] = "tpl2_sysFONT_16_559_a.tpl";
-const char lbl_803439DC[] = "tpl2_sysFONT_16_560.tpl";
-const char lbl_803439F4[] = "tpl2_sysFONT_16_560_a.tpl";
-const char lbl_80343A10[] = "tpl2_sysFONT_16_561.tpl";
-const char lbl_80343A28[] = "tpl2_sysFONT_16_561_a.tpl";
-const char lbl_80343A44[] = "tpl2_sysFONT_16_562.tpl";
-const char lbl_80343A5C[] = "tpl2_sysFONT_16_562_a.tpl";
-const char lbl_80343A78[] = "tpl2_sysFONT_16_563.tpl";
-const char lbl_80343A90[] = "tpl2_sysFONT_16_563_a.tpl";
-const char lbl_80343AAC[] = "tpl2_sysFONT_16_564.tpl";
-const char lbl_80343AC4[] = "tpl2_sysFONT_16_564_a.tpl";
-const char lbl_80343AE0[] = "tpl2_sysFONT_16_565.tpl";
-const char lbl_80343AF8[] = "tpl2_sysFONT_16_565_a.tpl";
-const char lbl_80343B14[] = "tpl2_sysFONT_16_566.tpl";
-const char lbl_80343B2C[] = "tpl2_sysFONT_16_566_a.tpl";
-const char lbl_80343B48[] = "tpl2_sysFONT_16_567.tpl";
-const char lbl_80343B60[] = "tpl2_sysFONT_16_567_a.tpl";
-const char lbl_80343B7C[] = "tpl2_sysFONT_16_568.tpl";
-const char lbl_80343B94[] = "tpl2_sysFONT_16_568_a.tpl";
-const char lbl_80343BB0[] = "tpl2_sysFONT_16_569.tpl";
-const char lbl_80343BC8[] = "tpl2_sysFONT_16_569_a.tpl";
-const char lbl_80343BE4[] = "tpl2_sysFONT_16_570.tpl";
-const char lbl_80343BFC[] = "tpl2_sysFONT_16_570_a.tpl";
-const char lbl_80343C18[] = "tpl2_sysFONT_16_571.tpl";
-const char lbl_80343C30[] = "tpl2_sysFONT_16_571_a.tpl";
-const char lbl_80343C4C[] = "tpl2_sysFONT_16_572.tpl";
-const char lbl_80343C64[] = "tpl2_sysFONT_16_572_a.tpl";
-const char lbl_80343C80[] = "tpl2_sysFONT_16_573.tpl";
-const char lbl_80343C98[] = "tpl2_sysFONT_16_573_a.tpl";
-const char lbl_80343CB4[] = "tpl2_sysFONT_16_574.tpl";
-const char lbl_80343CCC[] = "tpl2_sysFONT_16_574_a.tpl";
-const char lbl_80343CE8[] = "tpl2_sysFONT_16_575.tpl";
-const char lbl_80343D00[] = "tpl2_sysFONT_16_575_a.tpl";
-const char lbl_80343D1C[] = "tpl2_sysFONT_16_576.tpl";
-const char lbl_80343D34[] = "tpl2_sysFONT_16_576_a.tpl";
-const char lbl_80343D50[] = "tpl2_sysFONT_16_577.tpl";
-const char lbl_80343D68[] = "tpl2_sysFONT_16_577_a.tpl";
-const char lbl_80343D84[] = "tpl2_sysFONT_16_578.tpl";
-const char lbl_80343D9C[] = "tpl2_sysFONT_16_578_a.tpl";
-const char lbl_80343DB8[] = "tpl2_sysFONT_16_579.tpl";
-const char lbl_80343DD0[] = "tpl2_sysFONT_16_579_a.tpl";
-const char lbl_80343DEC[] = "tpl2_sysFONT_16_580.tpl";
-const char lbl_80343E04[] = "tpl2_sysFONT_16_580_a.tpl";
-const char lbl_80343E20[] = "tpl2_sysFONT_16_581.tpl";
-const char lbl_80343E38[] = "tpl2_sysFONT_16_581_a.tpl";
-const char lbl_80343E54[] = "tpl2_sysFONT_16_582.tpl";
-const char lbl_80343E6C[] = "tpl2_sysFONT_16_582_a.tpl";
-const char lbl_80343E88[] = "tpl2_sysFONT_16_583.tpl";
-const char lbl_80343EA0[] = "tpl2_sysFONT_16_583_a.tpl";
-const char lbl_80343EBC[] = "tpl2_sysFONT_16_584.tpl";
-const char lbl_80343ED4[] = "tpl2_sysFONT_16_584_a.tpl";
-const char lbl_80343EF0[] = "tpl2_sysFONT_16_585.tpl";
-const char lbl_80343F08[] = "tpl2_sysFONT_16_585_a.tpl";
-const char lbl_80343F24[] = "tpl2_sysFONT_16_586.tpl";
-const char lbl_80343F3C[] = "tpl2_sysFONT_16_586_a.tpl";
-const char lbl_80343F58[] = "tpl2_sysFONT_16_587.tpl";
-const char lbl_80343F70[] = "tpl2_sysFONT_16_587_a.tpl";
-const char lbl_80343F8C[] = "tpl2_sysFONT_16_588.tpl";
-const char lbl_80343FA4[] = "tpl2_sysFONT_16_588_a.tpl";
-const char lbl_80343FC0[] = "tpl2_sysFONT_16_589.tpl";
-const char lbl_80343FD8[] = "tpl2_sysFONT_16_589_a.tpl";
-const char lbl_80343FF4[] = "tpl2_sysFONT_16_590.tpl";
-const char lbl_8034400C[] = "tpl2_sysFONT_16_590_a.tpl";
-const char lbl_80344028[] = "tpl2_sysFONT_16_591.tpl";
-const char lbl_80344040[] = "tpl2_sysFONT_16_591_a.tpl";
-const char lbl_8034405C[] = "tpl2_sysFONT_16_592.tpl";
-const char lbl_80344074[] = "tpl2_sysFONT_16_592_a.tpl";
-const char lbl_80344090[] = "tpl2_sysFONT_16_593.tpl";
-const char lbl_803440A8[] = "tpl2_sysFONT_16_593_a.tpl";
-const char lbl_803440C4[] = "tpl2_sysFONT_16_594.tpl";
-const char lbl_803440DC[] = "tpl2_sysFONT_16_594_a.tpl";
-const char lbl_803440F8[] = "tpl2_sysFONT_16_595.tpl";
-const char lbl_80344110[] = "tpl2_sysFONT_16_595_a.tpl";
-const char lbl_8034412C[] = "tpl2_sysFONT_16_596.tpl";
-const char lbl_80344144[] = "tpl2_sysFONT_16_596_a.tpl";
-const char lbl_80344160[] = "tpl2_sysFONT_16_597.tpl";
-const char lbl_80344178[] = "tpl2_sysFONT_16_597_a.tpl";
-const char lbl_80344194[] = "tpl2_sysFONT_16_598.tpl";
-const char lbl_803441AC[] = "tpl2_sysFONT_16_598_a.tpl";
-const char lbl_803441C8[] = "tpl2_sysFONT_16_599.tpl";
-const char lbl_803441E0[] = "tpl2_sysFONT_16_599_a.tpl";
-const char lbl_803441FC[] = "tpl2_sysFONT_16_600.tpl";
-const char lbl_80344214[] = "tpl2_sysFONT_16_600_a.tpl";
-const char lbl_80344230[] = "tpl2_sysFONT_16_601.tpl";
-const char lbl_80344248[] = "tpl2_sysFONT_16_601_a.tpl";
-const char lbl_80344264[] = "tpl2_sysFONT_16_602.tpl";
-const char lbl_8034427C[] = "tpl2_sysFONT_16_602_a.tpl";
-const char lbl_80344298[] = "tpl2_sysFONT_16_603.tpl";
-const char lbl_803442B0[] = "tpl2_sysFONT_16_603_a.tpl";
-const char lbl_803442CC[] = "tpl2_sysFONT_16_604.tpl";
-const char lbl_803442E4[] = "tpl2_sysFONT_16_604_a.tpl";
-const char lbl_80344300[] = "tpl2_sysFONT_16_605.tpl";
-const char lbl_80344318[] = "tpl2_sysFONT_16_605_a.tpl";
-const char lbl_80344334[] = "tpl2_sysFONT_16_606.tpl";
-const char lbl_8034434C[] = "tpl2_sysFONT_16_606_a.tpl";
-const char lbl_80344368[] = "tpl2_sysFONT_16_607.tpl";
-const char lbl_80344380[] = "tpl2_sysFONT_16_607_a.tpl";
-const char lbl_8034439C[] = "tpl2_sysFONT_16_608.tpl";
-const char lbl_803443B4[] = "tpl2_sysFONT_16_608_a.tpl";
-const char lbl_803443D0[] = "tpl2_sysFONT_16_609.tpl";
-const char lbl_803443E8[] = "tpl2_sysFONT_16_609_a.tpl";
-const char lbl_80344404[] = "tpl2_sysFONT_16_610.tpl";
-const char lbl_8034441C[] = "tpl2_sysFONT_16_610_a.tpl";
-const char lbl_80344438[] = "tpl2_sysFONT_16_611.tpl";
-const char lbl_80344450[] = "tpl2_sysFONT_16_611_a.tpl";
-const char lbl_8034446C[] = "tpl2_sysFONT_16_612.tpl";
-const char lbl_80344484[] = "tpl2_sysFONT_16_612_a.tpl";
-const char lbl_803444A0[] = "tpl2_sysFONT_16_613.tpl";
-const char lbl_803444B8[] = "tpl2_sysFONT_16_613_a.tpl";
-const char lbl_803444D4[] = "tpl2_sysFONT_16_614.tpl";
-const char lbl_803444EC[] = "tpl2_sysFONT_16_614_a.tpl";
-const char lbl_80344508[] = "tpl2_sysFONT_16_615.tpl";
-const char lbl_80344520[] = "tpl2_sysFONT_16_615_a.tpl";
-const char lbl_8034453C[] = "tpl2_sysFONT_16_616.tpl";
-const char lbl_80344554[] = "tpl2_sysFONT_16_616_a.tpl";
-const char lbl_80344570[] = "tpl2_sysFONT_16_617.tpl";
-const char lbl_80344588[] = "tpl2_sysFONT_16_617_a.tpl";
-const char lbl_803445A4[] = "tpl2_sysFONT_16_618.tpl";
-const char lbl_803445BC[] = "tpl2_sysFONT_16_618_a.tpl";
-const char lbl_803445D8[] = "tpl2_sysFONT_16_619.tpl";
-const char lbl_803445F0[] = "tpl2_sysFONT_16_619_a.tpl";
-const char lbl_8034460C[] = "tpl2_sysFONT_16_620.tpl";
-const char lbl_80344624[] = "tpl2_sysFONT_16_620_a.tpl";
-const char lbl_80344640[] = "tpl2_sysFONT_16_621.tpl";
-const char lbl_80344658[] = "tpl2_sysFONT_16_621_a.tpl";
-const char lbl_80344674[] = "tpl2_sysFONT_16_622.tpl";
-const char lbl_8034468C[] = "tpl2_sysFONT_16_622_a.tpl";
-const char lbl_803446A8[] = "tpl2_sysFONT_16_623.tpl";
-const char lbl_803446C0[] = "tpl2_sysFONT_16_623_a.tpl";
-const char lbl_803446DC[] = "tpl2_sysFONT_16_624.tpl";
-const char lbl_803446F4[] = "tpl2_sysFONT_16_624_a.tpl";
-const char lbl_80344710[] = "tpl2_sysFONT_16_625.tpl";
-const char lbl_80344728[] = "tpl2_sysFONT_16_625_a.tpl";
-const char lbl_80344744[] = "tpl2_sysFONT_16_626.tpl";
-const char lbl_8034475C[] = "tpl2_sysFONT_16_626_a.tpl";
-const char lbl_80344778[] = "tpl2_sysFONT_16_627.tpl";
-const char lbl_80344790[] = "tpl2_sysFONT_16_627_a.tpl";
-const char lbl_803447AC[] = "tpl2_sysFONT_16_628.tpl";
-const char lbl_803447C4[] = "tpl2_sysFONT_16_628_a.tpl";
-const char lbl_803447E0[] = "tpl2_sysFONT_16_629.tpl";
-const char lbl_803447F8[] = "tpl2_sysFONT_16_629_a.tpl";
-const char lbl_80344814[] = "tpl2_sysFONT_16_630.tpl";
-const char lbl_8034482C[] = "tpl2_sysFONT_16_630_a.tpl";
-const char lbl_80344848[] = "tpl2_sysFONT_16_631.tpl";
-const char lbl_80344860[] = "tpl2_sysFONT_16_631_a.tpl";
-const char lbl_8034487C[] = "tpl2_sysFONT_16_632.tpl";
-const char lbl_80344894[] = "tpl2_sysFONT_16_632_a.tpl";
-const char lbl_803448B0[] = "tpl2_sysFONT_16_633.tpl";
-const char lbl_803448C8[] = "tpl2_sysFONT_16_633_a.tpl";
-const char lbl_803448E4[] = "tpl2_sysFONT_16_634.tpl";
-const char lbl_803448FC[] = "tpl2_sysFONT_16_634_a.tpl";
-const char lbl_80344918[] = "tpl2_sysFONT_16_635.tpl";
-const char lbl_80344930[] = "tpl2_sysFONT_16_635_a.tpl";
-const char lbl_8034494C[] = "tpl2_sysFONT_16_636.tpl";
-const char lbl_80344964[] = "tpl2_sysFONT_16_636_a.tpl";
-const char lbl_80344980[] = "tpl2_sysFONT_16_637.tpl";
-const char lbl_80344998[] = "tpl2_sysFONT_16_637_a.tpl";
-const char lbl_803449B4[] = "tpl2_sysFONT_16_638.tpl";
-const char lbl_803449CC[] = "tpl2_sysFONT_16_638_a.tpl";
-const char lbl_803449E8[] = "tpl2_sysFONT_16_639.tpl";
-const char lbl_80344A00[] = "tpl2_sysFONT_16_639_a.tpl";
-const char lbl_80344A1C[] = "tpl2_sysFONT_16_640.tpl";
-const char lbl_80344A34[] = "tpl2_sysFONT_16_640_a.tpl";
-const char lbl_80344A50[] = "tpl2_sysFONT_16_641.tpl";
-const char lbl_80344A68[] = "tpl2_sysFONT_16_641_a.tpl";
-const char lbl_80344A84[] = "tpl2_sysFONT_16_642.tpl";
-const char lbl_80344A9C[] = "tpl2_sysFONT_16_642_a.tpl";
-const char lbl_80344AB8[] = "tpl2_sysFONT_16_643.tpl";
-const char lbl_80344AD0[] = "tpl2_sysFONT_16_643_a.tpl";
-const char lbl_80344AEC[] = "tpl2_sysFONT_16_644.tpl";
-const char lbl_80344B04[] = "tpl2_sysFONT_16_644_a.tpl";
-const char lbl_80344B20[] = "tpl2_sysFONT_16_645.tpl";
-const char lbl_80344B38[] = "tpl2_sysFONT_16_645_a.tpl";
-const char lbl_80344B54[] = "tpl2_sysFONT_16_646.tpl";
-const char lbl_80344B6C[] = "tpl2_sysFONT_16_646_a.tpl";
-const char lbl_80344B88[] = "tpl2_sysFONT_16_647.tpl";
-const char lbl_80344BA0[] = "tpl2_sysFONT_16_647_a.tpl";
-const char lbl_80344BBC[] = "tpl2_sysFONT_16_648.tpl";
-const char lbl_80344BD4[] = "tpl2_sysFONT_16_648_a.tpl";
-const char lbl_80344BF0[] = "tpl2_sysFONT_16_649.tpl";
-const char lbl_80344C08[] = "tpl2_sysFONT_16_649_a.tpl";
-const char lbl_80344C24[] = "tpl2_sysFONT_16_650.tpl";
-const char lbl_80344C3C[] = "tpl2_sysFONT_16_650_a.tpl";
-const char lbl_80344C58[] = "tpl2_sysFONT_16_651.tpl";
-const char lbl_80344C70[] = "tpl2_sysFONT_16_651_a.tpl";
-const char lbl_80344C8C[] = "tpl2_sysFONT_16_652.tpl";
-const char lbl_80344CA4[] = "tpl2_sysFONT_16_652_a.tpl";
-const char lbl_80344CC0[] = "tpl2_sysFONT_24_001.tpl";
-const char lbl_80344CD8[] = "tpl2_sysFONT_24_001_a.tpl";
-const char lbl_80344CF4[] = "tpl2_sysFONT_24_002.tpl";
-const char lbl_80344D0C[] = "tpl2_sysFONT_24_002_a.tpl";
-const char lbl_80344D28[] = "tpl2_sysFONT_24_003.tpl";
-const char lbl_80344D40[] = "tpl2_sysFONT_24_003_a.tpl";
-const char lbl_80344D5C[] = "tpl2_sysFONT_24_004.tpl";
-const char lbl_80344D74[] = "tpl2_sysFONT_24_004_a.tpl";
-const char lbl_80344D90[] = "tpl2_sysFONT_24_005.tpl";
-const char lbl_80344DA8[] = "tpl2_sysFONT_24_005_a.tpl";
-const char lbl_80344DC4[] = "tpl2_sysFONT_24_006.tpl";
-const char lbl_80344DDC[] = "tpl2_sysFONT_24_006_a.tpl";
-const char lbl_80344DF8[] = "tpl2_sysFONT_24_007.tpl";
-const char lbl_80344E10[] = "tpl2_sysFONT_24_007_a.tpl";
-const char lbl_80344E2C[] = "tpl2_sysFONT_24_008.tpl";
-const char lbl_80344E44[] = "tpl2_sysFONT_24_008_a.tpl";
-const char lbl_80344E60[] = "tpl2_sysFONT_24_009.tpl";
-const char lbl_80344E78[] = "tpl2_sysFONT_24_009_a.tpl";
-const char lbl_80344E94[] = "tpl2_sysFONT_24_010.tpl";
-const char lbl_80344EAC[] = "tpl2_sysFONT_24_010_a.tpl";
-const char lbl_80344EC8[] = "tpl2_sysFONT_24_011.tpl";
-const char lbl_80344EE0[] = "tpl2_sysFONT_24_011_a.tpl";
-const char lbl_80344EFC[] = "tpl2_sysFONT_24_012.tpl";
-const char lbl_80344F14[] = "tpl2_sysFONT_24_012_a.tpl";
-const char lbl_80344F30[] = "tpl2_sysFONT_24_013.tpl";
-const char lbl_80344F48[] = "tpl2_sysFONT_24_013_a.tpl";
-const char lbl_80344F64[] = "tpl2_sysFONT_24_014.tpl";
-const char lbl_80344F7C[] = "tpl2_sysFONT_24_014_a.tpl";
-const char lbl_80344F98[] = "tpl2_sysFONT_24_015.tpl";
-const char lbl_80344FB0[] = "tpl2_sysFONT_24_015_a.tpl";
-const char lbl_80344FCC[] = "tpl2_sysFONT_24_016.tpl";
-const char lbl_80344FE4[] = "tpl2_sysFONT_24_016_a.tpl";
-const char lbl_80345000[] = "tpl2_sysFONT_24_017.tpl";
-const char lbl_80345018[] = "tpl2_sysFONT_24_017_a.tpl";
-const char lbl_80345034[] = "tpl2_sysFONT_24_018.tpl";
-const char lbl_8034504C[] = "tpl2_sysFONT_24_018_a.tpl";
-const char lbl_80345068[] = "tpl2_sysFONT_24_019.tpl";
-const char lbl_80345080[] = "tpl2_sysFONT_24_019_a.tpl";
-const char lbl_8034509C[] = "tpl2_sysFONT_24_020.tpl";
-const char lbl_803450B4[] = "tpl2_sysFONT_24_020_a.tpl";
-const char lbl_803450D0[] = "tpl2_sysFONT_24_021.tpl";
-const char lbl_803450E8[] = "tpl2_sysFONT_24_021_a.tpl";
-const char lbl_80345104[] = "tpl2_sysFONT_24_022.tpl";
-const char lbl_8034511C[] = "tpl2_sysFONT_24_022_a.tpl";
-const char lbl_80345138[] = "tpl2_sysFONT_24_023.tpl";
-const char lbl_80345150[] = "tpl2_sysFONT_24_023_a.tpl";
-const char lbl_8034516C[] = "tpl2_sysFONT_24_024.tpl";
-const char lbl_80345184[] = "tpl2_sysFONT_24_024_a.tpl";
-const char lbl_803451A0[] = "tpl2_sysFONT_24_025.tpl";
-const char lbl_803451B8[] = "tpl2_sysFONT_24_025_a.tpl";
-const char lbl_803451D4[] = "tpl2_sysFONT_24_026.tpl";
-const char lbl_803451EC[] = "tpl2_sysFONT_24_026_a.tpl";
-const char lbl_80345208[] = "tpl2_sysFONT_24_027.tpl";
-const char lbl_80345220[] = "tpl2_sysFONT_24_027_a.tpl";
-const char lbl_8034523C[] = "tpl2_sysFONT_24_028.tpl";
-const char lbl_80345254[] = "tpl2_sysFONT_24_028_a.tpl";
-const char lbl_80345270[] = "tpl2_sysFONT_24_029.tpl";
-const char lbl_80345288[] = "tpl2_sysFONT_24_029_a.tpl";
-const char lbl_803452A4[] = "tpl2_sysFONT_24_030.tpl";
-const char lbl_803452BC[] = "tpl2_sysFONT_24_030_a.tpl";
-const char lbl_803452D8[] = "tpl2_sysFONT_24_031.tpl";
-const char lbl_803452F0[] = "tpl2_sysFONT_24_031_a.tpl";
-const char lbl_8034530C[] = "tpl2_sysFONT_24_032.tpl";
-const char lbl_80345324[] = "tpl2_sysFONT_24_032_a.tpl";
-const char lbl_80345340[] = "tpl2_sysFONT_24_033.tpl";
-const char lbl_80345358[] = "tpl2_sysFONT_24_033_a.tpl";
-const char lbl_80345374[] = "tpl2_sysFONT_24_034.tpl";
-const char lbl_8034538C[] = "tpl2_sysFONT_24_034_a.tpl";
-const char lbl_803453A8[] = "tpl2_sysFONT_24_035.tpl";
-const char lbl_803453C0[] = "tpl2_sysFONT_24_035_a.tpl";
-const char lbl_803453DC[] = "tpl2_sysFONT_24_036.tpl";
-const char lbl_803453F4[] = "tpl2_sysFONT_24_036_a.tpl";
-const char lbl_80345410[] = "tpl2_sysFONT_24_037.tpl";
-const char lbl_80345428[] = "tpl2_sysFONT_24_037_a.tpl";
-const char lbl_80345444[] = "tpl2_sysFONT_24_038.tpl";
-const char lbl_8034545C[] = "tpl2_sysFONT_24_038_a.tpl";
-const char lbl_80345478[] = "tpl2_sysFONT_24_039.tpl";
-const char lbl_80345490[] = "tpl2_sysFONT_24_039_a.tpl";
-const char lbl_803454AC[] = "tpl2_sysFONT_24_040.tpl";
-const char lbl_803454C4[] = "tpl2_sysFONT_24_040_a.tpl";
-const char lbl_803454E0[] = "tpl2_sysFONT_24_041.tpl";
-const char lbl_803454F8[] = "tpl2_sysFONT_24_041_a.tpl";
-const char lbl_80345514[] = "tpl2_sysFONT_24_042.tpl";
-const char lbl_8034552C[] = "tpl2_sysFONT_24_042_a.tpl";
-const char lbl_80345548[] = "tpl2_sysFONT_24_043.tpl";
-const char lbl_80345560[] = "tpl2_sysFONT_24_043_a.tpl";
-const char lbl_8034557C[] = "tpl2_sysFONT_24_044.tpl";
-const char lbl_80345594[] = "tpl2_sysFONT_24_044_a.tpl";
-const char lbl_803455B0[] = "tpl2_sysFONT_24_045.tpl";
-const char lbl_803455C8[] = "tpl2_sysFONT_24_045_a.tpl";
-const char lbl_803455E4[] = "tpl2_sysFONT_24_046.tpl";
-const char lbl_803455FC[] = "tpl2_sysFONT_24_046_a.tpl";
-const char lbl_80345618[] = "tpl2_sysFONT_24_047.tpl";
-const char lbl_80345630[] = "tpl2_sysFONT_24_047_a.tpl";
-const char lbl_8034564C[] = "tpl2_sysFONT_24_048.tpl";
-const char lbl_80345664[] = "tpl2_sysFONT_24_048_a.tpl";
-const char lbl_80345680[] = "tpl2_sysFONT_24_049.tpl";
-const char lbl_80345698[] = "tpl2_sysFONT_24_049_a.tpl";
-const char lbl_803456B4[] = "tpl2_sysFONT_24_050.tpl";
-const char lbl_803456CC[] = "tpl2_sysFONT_24_050_a.tpl";
-const char lbl_803456E8[] = "tpl2_sysFONT_24_051.tpl";
-const char lbl_80345700[] = "tpl2_sysFONT_24_051_a.tpl";
-const char lbl_8034571C[] = "tpl2_sysFONT_24_052.tpl";
-const char lbl_80345734[] = "tpl2_sysFONT_24_052_a.tpl";
-const char lbl_80345750[] = "tpl2_sysFONT_24_053.tpl";
-const char lbl_80345768[] = "tpl2_sysFONT_24_053_a.tpl";
-const char lbl_80345784[] = "tpl2_sysFONT_24_054.tpl";
-const char lbl_8034579C[] = "tpl2_sysFONT_24_054_a.tpl";
-const char lbl_803457B8[] = "tpl2_sysFONT_24_055.tpl";
-const char lbl_803457D0[] = "tpl2_sysFONT_24_055_a.tpl";
-const char lbl_803457EC[] = "tpl2_sysFONT_24_056.tpl";
-const char lbl_80345804[] = "tpl2_sysFONT_24_056_a.tpl";
-const char lbl_80345820[] = "tpl2_sysFONT_24_057.tpl";
-const char lbl_80345838[] = "tpl2_sysFONT_24_057_a.tpl";
-const char lbl_80345854[] = "tpl2_sysFONT_24_058.tpl";
-const char lbl_8034586C[] = "tpl2_sysFONT_24_058_a.tpl";
-const char lbl_80345888[] = "tpl2_sysFONT_24_059.tpl";
-const char lbl_803458A0[] = "tpl2_sysFONT_24_059_a.tpl";
-const char lbl_803458BC[] = "tpl2_sysFONT_24_060.tpl";
-const char lbl_803458D4[] = "tpl2_sysFONT_24_060_a.tpl";
-const char lbl_803458F0[] = "tpl2_sysFONT_24_061.tpl";
-const char lbl_80345908[] = "tpl2_sysFONT_24_061_a.tpl";
-const char lbl_80345924[] = "tpl2_sysFONT_24_062.tpl";
-const char lbl_8034593C[] = "tpl2_sysFONT_24_062_a.tpl";
-const char lbl_80345958[] = "tpl2_sysFONT_24_063.tpl";
-const char lbl_80345970[] = "tpl2_sysFONT_24_063_a.tpl";
-const char lbl_8034598C[] = "tpl2_sysFONT_24_064.tpl";
-const char lbl_803459A4[] = "tpl2_sysFONT_24_064_a.tpl";
-const char lbl_803459C0[] = "tpl2_sysFONT_24_065.tpl";
-const char lbl_803459D8[] = "tpl2_sysFONT_24_065_a.tpl";
-const char lbl_803459F4[] = "tpl2_sysFONT_24_066.tpl";
-const char lbl_80345A0C[] = "tpl2_sysFONT_24_066_a.tpl";
-const char lbl_80345A28[] = "tpl2_sysFONT_24_067.tpl";
-const char lbl_80345A40[] = "tpl2_sysFONT_24_067_a.tpl";
-const char lbl_80345A5C[] = "tpl2_sysFONT_24_068.tpl";
-const char lbl_80345A74[] = "tpl2_sysFONT_24_068_a.tpl";
-const char lbl_80345A90[] = "tpl2_sysFONT_24_069.tpl";
-const char lbl_80345AA8[] = "tpl2_sysFONT_24_069_a.tpl";
-const char lbl_80345AC4[] = "tpl2_sysFONT_24_070.tpl";
-const char lbl_80345ADC[] = "tpl2_sysFONT_24_070_a.tpl";
-const char lbl_80345AF8[] = "tpl2_sysFONT_24_071.tpl";
-const char lbl_80345B10[] = "tpl2_sysFONT_24_071_a.tpl";
-const char lbl_80345B2C[] = "tpl2_sysFONT_24_072.tpl";
-const char lbl_80345B44[] = "tpl2_sysFONT_24_072_a.tpl";
-const char lbl_80345B60[] = "tpl2_sysFONT_24_073.tpl";
-const char lbl_80345B78[] = "tpl2_sysFONT_24_073_a.tpl";
-const char lbl_80345B94[] = "tpl2_sysFONT_24_074.tpl";
-const char lbl_80345BAC[] = "tpl2_sysFONT_24_074_a.tpl";
-const char lbl_80345BC8[] = "tpl2_sysFONT_24_075.tpl";
-const char lbl_80345BE0[] = "tpl2_sysFONT_24_075_a.tpl";
-const char lbl_80345BFC[] = "tpl2_sysFONT_24_076.tpl";
-const char lbl_80345C14[] = "tpl2_sysFONT_24_076_a.tpl";
-const char lbl_80345C30[] = "tpl2_sysFONT_24_077.tpl";
-const char lbl_80345C48[] = "tpl2_sysFONT_24_077_a.tpl";
-const char lbl_80345C64[] = "tpl2_sysFONT_24_078.tpl";
-const char lbl_80345C7C[] = "tpl2_sysFONT_24_078_a.tpl";
-const char lbl_80345C98[] = "tpl2_sysFONT_24_079.tpl";
-const char lbl_80345CB0[] = "tpl2_sysFONT_24_079_a.tpl";
-const char lbl_80345CCC[] = "tpl2_sysFONT_24_080.tpl";
-const char lbl_80345CE4[] = "tpl2_sysFONT_24_080_a.tpl";
-const char lbl_80345D00[] = "tpl2_sysFONT_24_081.tpl";
-const char lbl_80345D18[] = "tpl2_sysFONT_24_081_a.tpl";
-const char lbl_80345D34[] = "tpl2_sysFONT_24_082.tpl";
-const char lbl_80345D4C[] = "tpl2_sysFONT_24_082_a.tpl";
-const char lbl_80345D68[] = "tpl2_sysFONT_24_083.tpl";
-const char lbl_80345D80[] = "tpl2_sysFONT_24_083_a.tpl";
-const char lbl_80345D9C[] = "tpl2_sysFONT_24_084.tpl";
-const char lbl_80345DB4[] = "tpl2_sysFONT_24_084_a.tpl";
-const char lbl_80345DD0[] = "tpl2_sysFONT_24_085.tpl";
-const char lbl_80345DE8[] = "tpl2_sysFONT_24_085_a.tpl";
-const char lbl_80345E04[] = "tpl2_sysFONT_24_086.tpl";
-const char lbl_80345E1C[] = "tpl2_sysFONT_24_086_a.tpl";
-const char lbl_80345E38[] = "tpl2_sysFONT_24_087.tpl";
-const char lbl_80345E50[] = "tpl2_sysFONT_24_087_a.tpl";
-const char lbl_80345E6C[] = "tpl2_sysFONT_24_088.tpl";
-const char lbl_80345E84[] = "tpl2_sysFONT_24_088_a.tpl";
-const char lbl_80345EA0[] = "tpl2_sysFONT_24_089.tpl";
-const char lbl_80345EB8[] = "tpl2_sysFONT_24_089_a.tpl";
-const char lbl_80345ED4[] = "tpl2_sysFONT_24_090.tpl";
-const char lbl_80345EEC[] = "tpl2_sysFONT_24_090_a.tpl";
-const char lbl_80345F08[] = "tpl2_sysFONT_24_091.tpl";
-const char lbl_80345F20[] = "tpl2_sysFONT_24_091_a.tpl";
-const char lbl_80345F3C[] = "tpl2_sysFONT_24_092.tpl";
-const char lbl_80345F54[] = "tpl2_sysFONT_24_092_a.tpl";
-const char lbl_80345F70[] = "tpl2_sysFONT_24_093.tpl";
-const char lbl_80345F88[] = "tpl2_sysFONT_24_093_a.tpl";
-const char lbl_80345FA4[] = "tpl2_sysFONT_24_094.tpl";
-const char lbl_80345FBC[] = "tpl2_sysFONT_24_094_a.tpl";
-const char lbl_80345FD8[] = "tpl2_sysFONT_24_095.tpl";
-const char lbl_80345FF0[] = "tpl2_sysFONT_24_095_a.tpl";
-const char lbl_8034600C[] = "tpl2_sysFONT_24_096.tpl";
-const char lbl_80346024[] = "tpl2_sysFONT_24_096_a.tpl";
-const char lbl_80346040[] = "tpl2_sysFONT_24_097.tpl";
-const char lbl_80346058[] = "tpl2_sysFONT_24_097_a.tpl";
-const char lbl_80346074[] = "tpl2_sysFONT_24_098.tpl";
-const char lbl_8034608C[] = "tpl2_sysFONT_24_098_a.tpl";
-const char lbl_803460A8[] = "tpl2_sysFONT_24_099.tpl";
-const char lbl_803460C0[] = "tpl2_sysFONT_24_099_a.tpl";
-const char lbl_803460DC[] = "tpl2_sysFONT_24_100.tpl";
-const char lbl_803460F4[] = "tpl2_sysFONT_24_100_a.tpl";
-const char lbl_80346110[] = "tpl2_sysFONT_24_101.tpl";
-const char lbl_80346128[] = "tpl2_sysFONT_24_101_a.tpl";
-const char lbl_80346144[] = "tpl2_sysFONT_24_102.tpl";
-const char lbl_8034615C[] = "tpl2_sysFONT_24_102_a.tpl";
-const char lbl_80346178[] = "tpl2_sysFONT_24_103.tpl";
-const char lbl_80346190[] = "tpl2_sysFONT_24_103_a.tpl";
-const char lbl_803461AC[] = "tpl2_sysFONT_24_104.tpl";
-const char lbl_803461C4[] = "tpl2_sysFONT_24_104_a.tpl";
-const char lbl_803461E0[] = "tpl2_sysFONT_24_105.tpl";
-const char lbl_803461F8[] = "tpl2_sysFONT_24_105_a.tpl";
-const char lbl_80346214[] = "tpl2_sysFONT_24_106.tpl";
-const char lbl_8034622C[] = "tpl2_sysFONT_24_106_a.tpl";
-const char lbl_80346248[] = "tpl2_sysFONT_24_107.tpl";
-const char lbl_80346260[] = "tpl2_sysFONT_24_107_a.tpl";
-const char lbl_8034627C[] = "tpl2_sysFONT_24_108.tpl";
-const char lbl_80346294[] = "tpl2_sysFONT_24_108_a.tpl";
-const char lbl_803462B0[] = "tpl2_sysFONT_24_109.tpl";
-const char lbl_803462C8[] = "tpl2_sysFONT_24_109_a.tpl";
-const char lbl_803462E4[] = "tpl2_sysFONT_24_110.tpl";
-const char lbl_803462FC[] = "tpl2_sysFONT_24_110_a.tpl";
-const char lbl_80346318[] = "tpl2_sysFONT_24_111.tpl";
-const char lbl_80346330[] = "tpl2_sysFONT_24_111_a.tpl";
-const char lbl_8034634C[] = "tpl2_sysFONT_24_112.tpl";
-const char lbl_80346364[] = "tpl2_sysFONT_24_112_a.tpl";
-const char lbl_80346380[] = "tpl2_sysFONT_24_113.tpl";
-const char lbl_80346398[] = "tpl2_sysFONT_24_113_a.tpl";
-const char lbl_803463B4[] = "tpl2_sysFONT_24_114.tpl";
-const char lbl_803463CC[] = "tpl2_sysFONT_24_114_a.tpl";
-const char lbl_803463E8[] = "tpl2_sysFONT_24_115.tpl";
-const char lbl_80346400[] = "tpl2_sysFONT_24_115_a.tpl";
-const char lbl_8034641C[] = "tpl2_sysFONT_24_116.tpl";
-const char lbl_80346434[] = "tpl2_sysFONT_24_116_a.tpl";
-const char lbl_80346450[] = "tpl2_sysFONT_24_117.tpl";
-const char lbl_80346468[] = "tpl2_sysFONT_24_117_a.tpl";
-const char lbl_80346484[] = "tpl2_sysFONT_24_118.tpl";
-const char lbl_8034649C[] = "tpl2_sysFONT_24_118_a.tpl";
-const char lbl_803464B8[] = "tpl2_sysFONT_24_119.tpl";
-const char lbl_803464D0[] = "tpl2_sysFONT_24_119_a.tpl";
-const char lbl_803464EC[] = "tpl2_sysFONT_24_120.tpl";
-const char lbl_80346504[] = "tpl2_sysFONT_24_120_a.tpl";
-const char lbl_80346520[] = "tpl2_sysFONT_24_121.tpl";
-const char lbl_80346538[] = "tpl2_sysFONT_24_121_a.tpl";
-const char lbl_80346554[] = "tpl2_sysFONT_24_122.tpl";
-const char lbl_8034656C[] = "tpl2_sysFONT_24_122_a.tpl";
-const char lbl_80346588[] = "tpl2_sysFONT_24_123.tpl";
-const char lbl_803465A0[] = "tpl2_sysFONT_24_123_a.tpl";
-const char lbl_803465BC[] = "tpl2_sysFONT_24_124.tpl";
-const char lbl_803465D4[] = "tpl2_sysFONT_24_124_a.tpl";
-const char lbl_803465F0[] = "tpl2_sysFONT_24_125.tpl";
-const char lbl_80346608[] = "tpl2_sysFONT_24_125_a.tpl";
-const char lbl_80346624[] = "tpl2_sysFONT_24_126.tpl";
-const char lbl_8034663C[] = "tpl2_sysFONT_24_126_a.tpl";
-const char lbl_80346658[] = "tpl2_sysFONT_24_127.tpl";
-const char lbl_80346670[] = "tpl2_sysFONT_24_127_a.tpl";
-const char lbl_8034668C[] = "tpl2_sysFONT_24_128.tpl";
-const char lbl_803466A4[] = "tpl2_sysFONT_24_128_a.tpl";
-const char lbl_803466C0[] = "tpl2_sysFONT_24_129.tpl";
-const char lbl_803466D8[] = "tpl2_sysFONT_24_129_a.tpl";
-const char lbl_803466F4[] = "tpl2_sysFONT_24_130.tpl";
-const char lbl_8034670C[] = "tpl2_sysFONT_24_130_a.tpl";
-const char lbl_80346728[] = "tpl2_sysFONT_24_131.tpl";
-const char lbl_80346740[] = "tpl2_sysFONT_24_131_a.tpl";
-const char lbl_8034675C[] = "tpl2_sysFONT_24_132.tpl";
-const char lbl_80346774[] = "tpl2_sysFONT_24_132_a.tpl";
-const char lbl_80346790[] = "tpl2_sysFONT_24_133.tpl";
-const char lbl_803467A8[] = "tpl2_sysFONT_24_133_a.tpl";
-const char lbl_803467C4[] = "tpl2_sysFONT_24_134.tpl";
-const char lbl_803467DC[] = "tpl2_sysFONT_24_134_a.tpl";
-const char lbl_803467F8[] = "tpl2_sysFONT_24_135.tpl";
-const char lbl_80346810[] = "tpl2_sysFONT_24_135_a.tpl";
-const char lbl_8034682C[] = "tpl2_sysFONT_24_136.tpl";
-const char lbl_80346844[] = "tpl2_sysFONT_24_136_a.tpl";
-const char lbl_80346860[] = "tpl2_sysFONT_24_137.tpl";
-const char lbl_80346878[] = "tpl2_sysFONT_24_137_a.tpl";
-const char lbl_80346894[] = "tpl2_sysFONT_24_138.tpl";
-const char lbl_803468AC[] = "tpl2_sysFONT_24_138_a.tpl";
-const char lbl_803468C8[] = "tpl2_sysFONT_24_139.tpl";
-const char lbl_803468E0[] = "tpl2_sysFONT_24_139_a.tpl";
-const char lbl_803468FC[] = "tpl2_sysFONT_24_140.tpl";
-const char lbl_80346914[] = "tpl2_sysFONT_24_140_a.tpl";
-const char lbl_80346930[] = "tpl2_sysFONT_24_141.tpl";
-const char lbl_80346948[] = "tpl2_sysFONT_24_141_a.tpl";
-const char lbl_80346964[] = "tpl2_sysFONT_24_142.tpl";
-const char lbl_8034697C[] = "tpl2_sysFONT_24_142_a.tpl";
-const char lbl_80346998[] = "tpl2_sysFONT_24_143.tpl";
-const char lbl_803469B0[] = "tpl2_sysFONT_24_143_a.tpl";
-const char lbl_803469CC[] = "tpl2_sysFONT_24_144.tpl";
-const char lbl_803469E4[] = "tpl2_sysFONT_24_144_a.tpl";
-const char lbl_80346A00[] = "tpl2_sysFONT_24_145.tpl";
-const char lbl_80346A18[] = "tpl2_sysFONT_24_145_a.tpl";
-const char lbl_80346A34[] = "tpl2_sysFONT_24_146.tpl";
-const char lbl_80346A4C[] = "tpl2_sysFONT_24_146_a.tpl";
-const char lbl_80346A68[] = "tpl2_sysFONT_24_147.tpl";
-const char lbl_80346A80[] = "tpl2_sysFONT_24_147_a.tpl";
-const char lbl_80346A9C[] = "tpl2_sysFONT_24_148.tpl";
-const char lbl_80346AB4[] = "tpl2_sysFONT_24_148_a.tpl";
-const char lbl_80346AD0[] = "tpl2_sysFONT_24_149.tpl";
-const char lbl_80346AE8[] = "tpl2_sysFONT_24_149_a.tpl";
-const char lbl_80346B04[] = "tpl2_sysFONT_24_150.tpl";
-const char lbl_80346B1C[] = "tpl2_sysFONT_24_150_a.tpl";
-const char lbl_80346B38[] = "tpl2_sysFONT_24_151.tpl";
-const char lbl_80346B50[] = "tpl2_sysFONT_24_151_a.tpl";
-const char lbl_80346B6C[] = "tpl2_sysFONT_24_152.tpl";
-const char lbl_80346B84[] = "tpl2_sysFONT_24_152_a.tpl";
-const char lbl_80346BA0[] = "tpl2_sysFONT_24_153.tpl";
-const char lbl_80346BB8[] = "tpl2_sysFONT_24_153_a.tpl";
-const char lbl_80346BD4[] = "tpl2_sysFONT_24_154.tpl";
-const char lbl_80346BEC[] = "tpl2_sysFONT_24_154_a.tpl";
-const char lbl_80346C08[] = "tpl2_sysFONT_24_155.tpl";
-const char lbl_80346C20[] = "tpl2_sysFONT_24_155_a.tpl";
-const char lbl_80346C3C[] = "tpl2_sysFONT_24_156.tpl";
-const char lbl_80346C54[] = "tpl2_sysFONT_24_156_a.tpl";
-const char lbl_80346C70[] = "tpl2_sysFONT_24_157.tpl";
-const char lbl_80346C88[] = "tpl2_sysFONT_24_157_a.tpl";
-const char lbl_80346CA4[] = "tpl2_sysFONT_24_158.tpl";
-const char lbl_80346CBC[] = "tpl2_sysFONT_24_158_a.tpl";
-const char lbl_80346CD8[] = "tpl2_sysFONT_24_159.tpl";
-const char lbl_80346CF0[] = "tpl2_sysFONT_24_159_a.tpl";
-const char lbl_80346D0C[] = "tpl2_sysFONT_24_160.tpl";
-const char lbl_80346D24[] = "tpl2_sysFONT_24_160_a.tpl";
-const char lbl_80346D40[] = "tpl2_sysFONT_24_161.tpl";
-const char lbl_80346D58[] = "tpl2_sysFONT_24_161_a.tpl";
-const char lbl_80346D74[] = "tpl2_sysFONT_24_162.tpl";
-const char lbl_80346D8C[] = "tpl2_sysFONT_24_162_a.tpl";
-const char lbl_80346DA8[] = "tpl2_sysFONT_24_163.tpl";
-const char lbl_80346DC0[] = "tpl2_sysFONT_24_163_a.tpl";
-const char lbl_80346DDC[] = "tpl2_sysFONT_24_164.tpl";
-const char lbl_80346DF4[] = "tpl2_sysFONT_24_164_a.tpl";
-const char lbl_80346E10[] = "tpl2_sysFONT_24_165.tpl";
-const char lbl_80346E28[] = "tpl2_sysFONT_24_165_a.tpl";
-const char lbl_80346E44[] = "tpl2_sysFONT_24_166.tpl";
-const char lbl_80346E5C[] = "tpl2_sysFONT_24_166_a.tpl";
-const char lbl_80346E78[] = "tpl2_sysFONT_24_167.tpl";
-const char lbl_80346E90[] = "tpl2_sysFONT_24_167_a.tpl";
-const char lbl_80346EAC[] = "tpl2_sysFONT_24_168.tpl";
-const char lbl_80346EC4[] = "tpl2_sysFONT_24_168_a.tpl";
-const char lbl_80346EE0[] = "tpl2_sysFONT_24_169.tpl";
-const char lbl_80346EF8[] = "tpl2_sysFONT_24_169_a.tpl";
-const char lbl_80346F14[] = "tpl2_sysFONT_24_170.tpl";
-const char lbl_80346F2C[] = "tpl2_sysFONT_24_170_a.tpl";
-const char lbl_80346F48[] = "tpl2_sysFONT_24_171.tpl";
-const char lbl_80346F60[] = "tpl2_sysFONT_24_171_a.tpl";
-const char lbl_80346F7C[] = "tpl2_sysFONT_24_172.tpl";
-const char lbl_80346F94[] = "tpl2_sysFONT_24_172_a.tpl";
-const char lbl_80346FB0[] = "tpl2_sysFONT_24_173.tpl";
-const char lbl_80346FC8[] = "tpl2_sysFONT_24_173_a.tpl";
-const char lbl_80346FE4[] = "tpl2_sysFONT_24_174.tpl";
-const char lbl_80346FFC[] = "tpl2_sysFONT_24_174_a.tpl";
-const char lbl_80347018[] = "tpl2_sysFONT_24_175.tpl";
-const char lbl_80347030[] = "tpl2_sysFONT_24_175_a.tpl";
-const char lbl_8034704C[] = "tpl2_sysFONT_24_176.tpl";
-const char lbl_80347064[] = "tpl2_sysFONT_24_176_a.tpl";
-const char lbl_80347080[] = "tpl2_sysFONT_24_177.tpl";
-const char lbl_80347098[] = "tpl2_sysFONT_24_177_a.tpl";
-const char lbl_803470B4[] = "tpl2_sysFONT_24_178.tpl";
-const char lbl_803470CC[] = "tpl2_sysFONT_24_178_a.tpl";
-const char lbl_803470E8[] = "tpl2_sysFONT_24_179.tpl";
-const char lbl_80347100[] = "tpl2_sysFONT_24_179_a.tpl";
-const char lbl_8034711C[] = "tpl2_sysFONT_24_180.tpl";
-const char lbl_80347134[] = "tpl2_sysFONT_24_180_a.tpl";
-const char lbl_80347150[] = "tpl2_sysFONT_24_181.tpl";
-const char lbl_80347168[] = "tpl2_sysFONT_24_181_a.tpl";
-const char lbl_80347184[] = "tpl2_sysFONT_24_182.tpl";
-const char lbl_8034719C[] = "tpl2_sysFONT_24_182_a.tpl";
-const char lbl_803471B8[] = "tpl2_sysFONT_24_183.tpl";
-const char lbl_803471D0[] = "tpl2_sysFONT_24_183_a.tpl";
-const char lbl_803471EC[] = "tpl2_sysFONT_24_184.tpl";
-const char lbl_80347204[] = "tpl2_sysFONT_24_184_a.tpl";
-const char lbl_80347220[] = "tpl2_sysFONT_24_185.tpl";
-const char lbl_80347238[] = "tpl2_sysFONT_24_185_a.tpl";
-const char lbl_80347254[] = "tpl2_sysFONT_24_186.tpl";
-const char lbl_8034726C[] = "tpl2_sysFONT_24_186_a.tpl";
-const char lbl_80347288[] = "tpl2_sysFONT_24_187.tpl";
-const char lbl_803472A0[] = "tpl2_sysFONT_24_187_a.tpl";
-const char lbl_803472BC[] = "tpl2_sysFONT_24_188.tpl";
-const char lbl_803472D4[] = "tpl2_sysFONT_24_188_a.tpl";
-const char lbl_803472F0[] = "tpl2_sysFONT_24_189.tpl";
-const char lbl_80347308[] = "tpl2_sysFONT_24_189_a.tpl";
-const char lbl_80347324[] = "tpl2_sysFONT_24_190.tpl";
-const char lbl_8034733C[] = "tpl2_sysFONT_24_190_a.tpl";
-const char lbl_80347358[] = "tpl2_sysFONT_24_191.tpl";
-const char lbl_80347370[] = "tpl2_sysFONT_24_191_a.tpl";
-const char lbl_8034738C[] = "tpl2_sysFONT_24_192.tpl";
-const char lbl_803473A4[] = "tpl2_sysFONT_24_192_a.tpl";
-const char lbl_803473C0[] = "tpl2_sysFONT_24_193.tpl";
-const char lbl_803473D8[] = "tpl2_sysFONT_24_193_a.tpl";
-const char lbl_803473F4[] = "tpl2_sysFONT_24_194.tpl";
-const char lbl_8034740C[] = "tpl2_sysFONT_24_194_a.tpl";
-const char lbl_80347428[] = "tpl2_sysFONT_24_195.tpl";
-const char lbl_80347440[] = "tpl2_sysFONT_24_195_a.tpl";
-const char lbl_8034745C[] = "tpl2_sysFONT_24_196.tpl";
-const char lbl_80347474[] = "tpl2_sysFONT_24_196_a.tpl";
-const char lbl_80347490[] = "tpl2_sysFONT_24_197.tpl";
-const char lbl_803474A8[] = "tpl2_sysFONT_24_197_a.tpl";
-const char lbl_803474C4[] = "tpl2_sysFONT_24_198.tpl";
-const char lbl_803474DC[] = "tpl2_sysFONT_24_198_a.tpl";
-const char lbl_803474F8[] = "tpl2_sysFONT_24_199.tpl";
-const char lbl_80347510[] = "tpl2_sysFONT_24_199_a.tpl";
-const char lbl_8034752C[] = "tpl2_sysFONT_24_200.tpl";
-const char lbl_80347544[] = "tpl2_sysFONT_24_200_a.tpl";
-const char lbl_80347560[] = "tpl2_sysFONT_24_201.tpl";
-const char lbl_80347578[] = "tpl2_sysFONT_24_201_a.tpl";
-const char lbl_80347594[] = "tpl2_sysFONT_24_202.tpl";
-const char lbl_803475AC[] = "tpl2_sysFONT_24_202_a.tpl";
-const char lbl_803475C8[] = "tpl2_sysFONT_24_203.tpl";
-const char lbl_803475E0[] = "tpl2_sysFONT_24_203_a.tpl";
-const char lbl_803475FC[] = "tpl2_sysFONT_24_204.tpl";
-const char lbl_80347614[] = "tpl2_sysFONT_24_204_a.tpl";
-const char lbl_80347630[] = "tpl2_sysFONT_24_205.tpl";
-const char lbl_80347648[] = "tpl2_sysFONT_24_205_a.tpl";
-const char lbl_80347664[] = "tpl2_sysFONT_24_206.tpl";
-const char lbl_8034767C[] = "tpl2_sysFONT_24_206_a.tpl";
-const char lbl_80347698[] = "tpl2_sysFONT_24_207.tpl";
-const char lbl_803476B0[] = "tpl2_sysFONT_24_207_a.tpl";
-const char lbl_803476CC[] = "tpl2_sysFONT_24_208.tpl";
-const char lbl_803476E4[] = "tpl2_sysFONT_24_208_a.tpl";
-const char lbl_80347700[] = "tpl2_sysFONT_24_209.tpl";
-const char lbl_80347718[] = "tpl2_sysFONT_24_209_a.tpl";
-const char lbl_80347734[] = "tpl2_sysFONT_24_210.tpl";
-const char lbl_8034774C[] = "tpl2_sysFONT_24_210_a.tpl";
-const char lbl_80347768[] = "tpl2_sysFONT_24_211.tpl";
-const char lbl_80347780[] = "tpl2_sysFONT_24_211_a.tpl";
-const char lbl_8034779C[] = "tpl2_sysFONT_24_212.tpl";
-const char lbl_803477B4[] = "tpl2_sysFONT_24_212_a.tpl";
-const char lbl_803477D0[] = "tpl2_sysFONT_24_213.tpl";
-const char lbl_803477E8[] = "tpl2_sysFONT_24_213_a.tpl";
-const char lbl_80347804[] = "tpl2_sysFONT_24_214.tpl";
-const char lbl_8034781C[] = "tpl2_sysFONT_24_214_a.tpl";
-const char lbl_80347838[] = "tpl2_sysFONT_24_215.tpl";
-const char lbl_80347850[] = "tpl2_sysFONT_24_215_a.tpl";
-const char lbl_8034786C[] = "tpl2_sysFONT_24_216.tpl";
-const char lbl_80347884[] = "tpl2_sysFONT_24_216_a.tpl";
-const char lbl_803478A0[] = "tpl2_sysFONT_24_217.tpl";
-const char lbl_803478B8[] = "tpl2_sysFONT_24_217_a.tpl";
-const char lbl_803478D4[] = "tpl2_sysFONT_24_218.tpl";
-const char lbl_803478EC[] = "tpl2_sysFONT_24_218_a.tpl";
-const char lbl_80347908[] = "tpl2_sysFONT_24_219.tpl";
-const char lbl_80347920[] = "tpl2_sysFONT_24_219_a.tpl";
-const char lbl_8034793C[] = "tpl2_sysFONT_24_220.tpl";
-const char lbl_80347954[] = "tpl2_sysFONT_24_220_a.tpl";
-const char lbl_80347970[] = "tpl2_sysFONT_24_221.tpl";
-const char lbl_80347988[] = "tpl2_sysFONT_24_221_a.tpl";
-const char lbl_803479A4[] = "tpl2_sysFONT_24_222.tpl";
-const char lbl_803479BC[] = "tpl2_sysFONT_24_222_a.tpl";
-const char lbl_803479D8[] = "tpl2_sysFONT_24_223.tpl";
-const char lbl_803479F0[] = "tpl2_sysFONT_24_223_a.tpl";
-const char lbl_80347A0C[] = "tpl2_sysFONT_24_224.tpl";
-const char lbl_80347A24[] = "tpl2_sysFONT_24_224_a.tpl";
-const char lbl_80347A40[] = "tpl2_sysFONT_24_225.tpl";
-const char lbl_80347A58[] = "tpl2_sysFONT_24_225_a.tpl";
-const char lbl_80347A74[] = "tpl2_sysFONT_24_226.tpl";
-const char lbl_80347A8C[] = "tpl2_sysFONT_24_226_a.tpl";
-const char lbl_80347AA8[] = "tpl2_sysFONT_24_227.tpl";
-const char lbl_80347AC0[] = "tpl2_sysFONT_24_227_a.tpl";
-const char lbl_80347ADC[] = "tpl2_sysFONT_24_228.tpl";
-const char lbl_80347AF4[] = "tpl2_sysFONT_24_228_a.tpl";
-const char lbl_80347B10[] = "tpl2_sysFONT_24_229.tpl";
-const char lbl_80347B28[] = "tpl2_sysFONT_24_229_a.tpl";
-const char lbl_80347B44[] = "tpl2_sysFONT_24_230.tpl";
-const char lbl_80347B5C[] = "tpl2_sysFONT_24_230_a.tpl";
-const char lbl_80347B78[] = "tpl2_sysFONT_24_231.tpl";
-const char lbl_80347B90[] = "tpl2_sysFONT_24_231_a.tpl";
-const char lbl_80347BAC[] = "tpl2_sysFONT_24_232.tpl";
-const char lbl_80347BC4[] = "tpl2_sysFONT_24_232_a.tpl";
-const char lbl_80347BE0[] = "tpl2_sysFONT_24_233.tpl";
-const char lbl_80347BF8[] = "tpl2_sysFONT_24_233_a.tpl";
-const char lbl_80347C14[] = "tpl2_sysFONT_24_234.tpl";
-const char lbl_80347C2C[] = "tpl2_sysFONT_24_234_a.tpl";
-const char lbl_80347C48[] = "tpl2_sysFONT_24_235.tpl";
-const char lbl_80347C60[] = "tpl2_sysFONT_24_235_a.tpl";
-const char lbl_80347C7C[] = "tpl2_sysFONT_24_236.tpl";
-const char lbl_80347C94[] = "tpl2_sysFONT_24_236_a.tpl";
-const char lbl_80347CB0[] = "tpl2_sysFONT_24_237.tpl";
-const char lbl_80347CC8[] = "tpl2_sysFONT_24_237_a.tpl";
-const char lbl_80347CE4[] = "tpl2_sysFONT_24_238.tpl";
-const char lbl_80347CFC[] = "tpl2_sysFONT_24_238_a.tpl";
-const char lbl_80347D18[] = "tpl2_sysFONT_24_239.tpl";
-const char lbl_80347D30[] = "tpl2_sysFONT_24_239_a.tpl";
-const char lbl_80347D4C[] = "tpl2_sysFONT_24_240.tpl";
-const char lbl_80347D64[] = "tpl2_sysFONT_24_240_a.tpl";
-const char lbl_80347D80[] = "tpl2_sysFONT_24_241.tpl";
-const char lbl_80347D98[] = "tpl2_sysFONT_24_241_a.tpl";
-const char lbl_80347DB4[] = "tpl2_sysFONT_24_242.tpl";
-const char lbl_80347DCC[] = "tpl2_sysFONT_24_242_a.tpl";
-const char lbl_80347DE8[] = "tpl2_sysFONT_24_243.tpl";
-const char lbl_80347E00[] = "tpl2_sysFONT_24_243_a.tpl";
-const char lbl_80347E1C[] = "tpl2_sysFONT_24_244.tpl";
-const char lbl_80347E34[] = "tpl2_sysFONT_24_244_a.tpl";
-const char lbl_80347E50[] = "tpl2_sysFONT_24_245.tpl";
-const char lbl_80347E68[] = "tpl2_sysFONT_24_245_a.tpl";
-const char lbl_80347E84[] = "tpl2_sysFONT_24_246.tpl";
-const char lbl_80347E9C[] = "tpl2_sysFONT_24_246_a.tpl";
-const char lbl_80347EB8[] = "tpl2_sysFONT_24_247.tpl";
-const char lbl_80347ED0[] = "tpl2_sysFONT_24_247_a.tpl";
-const char lbl_80347EEC[] = "tpl2_sysFONT_24_248.tpl";
-const char lbl_80347F04[] = "tpl2_sysFONT_24_248_a.tpl";
-const char lbl_80347F20[] = "tpl2_sysFONT_24_249.tpl";
-const char lbl_80347F38[] = "tpl2_sysFONT_24_249_a.tpl";
-const char lbl_80347F54[] = "tpl2_sysFONT_24_250.tpl";
-const char lbl_80347F6C[] = "tpl2_sysFONT_24_250_a.tpl";
-const char lbl_80347F88[] = "tpl2_sysFONT_24_251.tpl";
-const char lbl_80347FA0[] = "tpl2_sysFONT_24_251_a.tpl";
-const char lbl_80347FBC[] = "tpl2_sysFONT_24_252.tpl";
-const char lbl_80347FD4[] = "tpl2_sysFONT_24_252_a.tpl";
-const char lbl_80347FF0[] = "tpl2_sysFONT_24_253.tpl";
-const char lbl_80348008[] = "tpl2_sysFONT_24_253_a.tpl";
-const char lbl_80348024[] = "tpl2_sysFONT_24_254.tpl";
-const char lbl_8034803C[] = "tpl2_sysFONT_24_254_a.tpl";
-const char lbl_80348058[] = "tpl2_sysFONT_24_255.tpl";
-const char lbl_80348070[] = "tpl2_sysFONT_24_255_a.tpl";
-const char lbl_8034808C[] = "tpl2_sysFONT_24_256.tpl";
-const char lbl_803480A4[] = "tpl2_sysFONT_24_256_a.tpl";
-const char lbl_803480C0[] = "tpl2_sysFONT_24_257.tpl";
-const char lbl_803480D8[] = "tpl2_sysFONT_24_257_a.tpl";
-const char lbl_803480F4[] = "tpl2_sysFONT_24_258.tpl";
-const char lbl_8034810C[] = "tpl2_sysFONT_24_258_a.tpl";
-const char lbl_80348128[] = "tpl2_sysFONT_24_259.tpl";
-const char lbl_80348140[] = "tpl2_sysFONT_24_259_a.tpl";
-const char lbl_8034815C[] = "tpl2_sysFONT_24_260.tpl";
-const char lbl_80348174[] = "tpl2_sysFONT_24_260_a.tpl";
-const char lbl_80348190[] = "tpl2_sysFONT_24_261.tpl";
-const char lbl_803481A8[] = "tpl2_sysFONT_24_261_a.tpl";
-const char lbl_803481C4[] = "tpl2_sysFONT_24_262.tpl";
-const char lbl_803481DC[] = "tpl2_sysFONT_24_262_a.tpl";
-const char lbl_803481F8[] = "tpl2_sysFONT_24_263.tpl";
-const char lbl_80348210[] = "tpl2_sysFONT_24_263_a.tpl";
-const char lbl_8034822C[] = "tpl2_sysFONT_24_264.tpl";
-const char lbl_80348244[] = "tpl2_sysFONT_24_264_a.tpl";
-const char lbl_80348260[] = "tpl2_sysFONT_24_265.tpl";
-const char lbl_80348278[] = "tpl2_sysFONT_24_265_a.tpl";
-const char lbl_80348294[] = "tpl2_sysFONT_24_266.tpl";
-const char lbl_803482AC[] = "tpl2_sysFONT_24_266_a.tpl";
-const char lbl_803482C8[] = "tpl2_sysFONT_24_267.tpl";
-const char lbl_803482E0[] = "tpl2_sysFONT_24_267_a.tpl";
-const char lbl_803482FC[] = "tpl2_sysFONT_24_268.tpl";
-const char lbl_80348314[] = "tpl2_sysFONT_24_268_a.tpl";
-const char lbl_80348330[] = "tpl2_sysFONT_24_269.tpl";
-const char lbl_80348348[] = "tpl2_sysFONT_24_269_a.tpl";
-const char lbl_80348364[] = "tpl2_sysFONT_24_270.tpl";
-const char lbl_8034837C[] = "tpl2_sysFONT_24_270_a.tpl";
-const char lbl_80348398[] = "tpl2_sysFONT_24_271.tpl";
-const char lbl_803483B0[] = "tpl2_sysFONT_24_271_a.tpl";
-const char lbl_803483CC[] = "tpl2_sysFONT_24_272.tpl";
-const char lbl_803483E4[] = "tpl2_sysFONT_24_272_a.tpl";
-const char lbl_80348400[] = "tpl2_sysFONT_24_273.tpl";
-const char lbl_80348418[] = "tpl2_sysFONT_24_273_a.tpl";
-const char lbl_80348434[] = "tpl2_sysFONT_24_274.tpl";
-const char lbl_8034844C[] = "tpl2_sysFONT_24_274_a.tpl";
-const char lbl_80348468[] = "tpl2_sysFONT_24_275.tpl";
-const char lbl_80348480[] = "tpl2_sysFONT_24_275_a.tpl";
-const char lbl_8034849C[] = "tpl2_sysFONT_24_276.tpl";
-const char lbl_803484B4[] = "tpl2_sysFONT_24_276_a.tpl";
-const char lbl_803484D0[] = "tpl2_sysFONT_24_277.tpl";
-const char lbl_803484E8[] = "tpl2_sysFONT_24_277_a.tpl";
-const char lbl_80348504[] = "tpl2_sysFONT_24_278.tpl";
-const char lbl_8034851C[] = "tpl2_sysFONT_24_278_a.tpl";
-const char lbl_80348538[] = "tpl2_sysFONT_24_279.tpl";
-const char lbl_80348550[] = "tpl2_sysFONT_24_279_a.tpl";
-const char lbl_8034856C[] = "tpl2_sysFONT_24_280.tpl";
-const char lbl_80348584[] = "tpl2_sysFONT_24_280_a.tpl";
-const char lbl_803485A0[] = "tpl2_sysFONT_24_281.tpl";
-const char lbl_803485B8[] = "tpl2_sysFONT_24_281_a.tpl";
-const char lbl_803485D4[] = "tpl2_sysFONT_24_282.tpl";
-const char lbl_803485EC[] = "tpl2_sysFONT_24_282_a.tpl";
-const char lbl_80348608[] = "tpl2_sysFONT_24_283.tpl";
-const char lbl_80348620[] = "tpl2_sysFONT_24_283_a.tpl";
-const char lbl_8034863C[] = "tpl2_sysFONT_24_284.tpl";
-const char lbl_80348654[] = "tpl2_sysFONT_24_284_a.tpl";
-const char lbl_80348670[] = "tpl2_sysFONT_24_285.tpl";
-const char lbl_80348688[] = "tpl2_sysFONT_24_285_a.tpl";
-const char lbl_803486A4[] = "tpl2_sysFONT_24_286.tpl";
-const char lbl_803486BC[] = "tpl2_sysFONT_24_286_a.tpl";
-const char lbl_803486D8[] = "tpl2_sysFONT_24_287.tpl";
-const char lbl_803486F0[] = "tpl2_sysFONT_24_287_a.tpl";
-const char lbl_8034870C[] = "tpl2_sysFONT_24_288.tpl";
-const char lbl_80348724[] = "tpl2_sysFONT_24_288_a.tpl";
-const char lbl_80348740[] = "tpl2_sysFONT_24_289.tpl";
-const char lbl_80348758[] = "tpl2_sysFONT_24_289_a.tpl";
-const char lbl_80348774[] = "tpl2_sysFONT_24_290.tpl";
-const char lbl_8034878C[] = "tpl2_sysFONT_24_290_a.tpl";
-const char lbl_803487A8[] = "tpl2_sysFONT_24_291.tpl";
-const char lbl_803487C0[] = "tpl2_sysFONT_24_291_a.tpl";
-const char lbl_803487DC[] = "tpl2_sysFONT_24_292.tpl";
-const char lbl_803487F4[] = "tpl2_sysFONT_24_292_a.tpl";
-const char lbl_80348810[] = "tpl2_sysFONT_24_293.tpl";
-const char lbl_80348828[] = "tpl2_sysFONT_24_293_a.tpl";
-const char lbl_80348844[] = "tpl2_sysFONT_24_294.tpl";
-const char lbl_8034885C[] = "tpl2_sysFONT_24_294_a.tpl";
-const char lbl_80348878[] = "tpl2_sysFONT_24_295.tpl";
-const char lbl_80348890[] = "tpl2_sysFONT_24_295_a.tpl";
-const char lbl_803488AC[] = "tpl2_sysFONT_24_296.tpl";
-const char lbl_803488C4[] = "tpl2_sysFONT_24_296_a.tpl";
-const char lbl_803488E0[] = "tpl2_sysFONT_24_297.tpl";
-const char lbl_803488F8[] = "tpl2_sysFONT_24_297_a.tpl";
-const char lbl_80348914[] = "tpl2_sysFONT_24_298.tpl";
-const char lbl_8034892C[] = "tpl2_sysFONT_24_298_a.tpl";
-const char lbl_80348948[] = "tpl2_sysFONT_24_299.tpl";
-const char lbl_80348960[] = "tpl2_sysFONT_24_299_a.tpl";
-const char lbl_8034897C[] = "tpl2_sysFONT_24_300.tpl";
-const char lbl_80348994[] = "tpl2_sysFONT_24_300_a.tpl";
-const char lbl_803489B0[] = "tpl2_sysFONT_24_301.tpl";
-const char lbl_803489C8[] = "tpl2_sysFONT_24_301_a.tpl";
-const char lbl_803489E4[] = "tpl2_sysFONT_24_302.tpl";
-const char lbl_803489FC[] = "tpl2_sysFONT_24_302_a.tpl";
-const char lbl_80348A18[] = "tpl2_sysFONT_24_303.tpl";
-const char lbl_80348A30[] = "tpl2_sysFONT_24_303_a.tpl";
-const char lbl_80348A4C[] = "tpl2_sysFONT_24_304.tpl";
-const char lbl_80348A64[] = "tpl2_sysFONT_24_304_a.tpl";
-const char lbl_80348A80[] = "tpl2_sysFONT_24_305.tpl";
-const char lbl_80348A98[] = "tpl2_sysFONT_24_305_a.tpl";
-const char lbl_80348AB4[] = "tpl2_sysFONT_24_306.tpl";
-const char lbl_80348ACC[] = "tpl2_sysFONT_24_306_a.tpl";
-const char lbl_80348AE8[] = "tpl2_sysFONT_24_307.tpl";
-const char lbl_80348B00[] = "tpl2_sysFONT_24_307_a.tpl";
-const char lbl_80348B1C[] = "tpl2_sysFONT_24_308.tpl";
-const char lbl_80348B34[] = "tpl2_sysFONT_24_308_a.tpl";
-const char lbl_80348B50[] = "tpl2_sysFONT_24_309.tpl";
-const char lbl_80348B68[] = "tpl2_sysFONT_24_309_a.tpl";
-const char lbl_80348B84[] = "tpl2_sysFONT_24_310.tpl";
-const char lbl_80348B9C[] = "tpl2_sysFONT_24_310_a.tpl";
-const char lbl_80348BB8[] = "tpl2_sysFONT_24_311.tpl";
-const char lbl_80348BD0[] = "tpl2_sysFONT_24_311_a.tpl";
-const char lbl_80348BEC[] = "tpl2_sysFONT_24_312.tpl";
-const char lbl_80348C04[] = "tpl2_sysFONT_24_312_a.tpl";
-const char lbl_80348C20[] = "tpl2_sysFONT_24_313.tpl";
-const char lbl_80348C38[] = "tpl2_sysFONT_24_313_a.tpl";
-const char lbl_80348C54[] = "tpl2_sysFONT_24_314.tpl";
-const char lbl_80348C6C[] = "tpl2_sysFONT_24_314_a.tpl";
-const char lbl_80348C88[] = "tpl2_sysFONT_24_315.tpl";
-const char lbl_80348CA0[] = "tpl2_sysFONT_24_315_a.tpl";
-const char lbl_80348CBC[] = "tpl2_sysFONT_24_316.tpl";
-const char lbl_80348CD4[] = "tpl2_sysFONT_24_316_a.tpl";
-const char lbl_80348CF0[] = "tpl2_sysFONT_24_317.tpl";
-const char lbl_80348D08[] = "tpl2_sysFONT_24_317_a.tpl";
-const char lbl_80348D24[] = "tpl2_sysFONT_24_318.tpl";
-const char lbl_80348D3C[] = "tpl2_sysFONT_24_318_a.tpl";
-const char lbl_80348D58[] = "tpl2_sysFONT_24_319.tpl";
-const char lbl_80348D70[] = "tpl2_sysFONT_24_319_a.tpl";
-const char lbl_80348D8C[] = "tpl2_sysFONT_24_320.tpl";
-const char lbl_80348DA4[] = "tpl2_sysFONT_24_320_a.tpl";
-const char lbl_80348DC0[] = "tpl2_sysFONT_24_321.tpl";
-const char lbl_80348DD8[] = "tpl2_sysFONT_24_321_a.tpl";
-const char lbl_80348DF4[] = "tpl2_sysFONT_24_322.tpl";
-const char lbl_80348E0C[] = "tpl2_sysFONT_24_322_a.tpl";
-const char lbl_80348E28[] = "tpl2_sysFONT_24_323.tpl";
-const char lbl_80348E40[] = "tpl2_sysFONT_24_323_a.tpl";
-const char lbl_80348E5C[] = "tpl2_sysFONT_24_324.tpl";
-const char lbl_80348E74[] = "tpl2_sysFONT_24_324_a.tpl";
-const char lbl_80348E90[] = "tpl2_sysFONT_24_325.tpl";
-const char lbl_80348EA8[] = "tpl2_sysFONT_24_325_a.tpl";
-const char lbl_80348EC4[] = "tpl2_sysFONT_24_326.tpl";
-const char lbl_80348EDC[] = "tpl2_sysFONT_24_326_a.tpl";
-const char lbl_80348EF8[] = "tpl2_sysFONT_24_327.tpl";
-const char lbl_80348F10[] = "tpl2_sysFONT_24_327_a.tpl";
-const char lbl_80348F2C[] = "tpl2_sysFONT_24_328.tpl";
-const char lbl_80348F44[] = "tpl2_sysFONT_24_328_a.tpl";
-const char lbl_80348F60[] = "tpl2_sysFONT_24_329.tpl";
-const char lbl_80348F78[] = "tpl2_sysFONT_24_329_a.tpl";
-const char lbl_80348F94[] = "tpl2_sysFONT_24_330.tpl";
-const char lbl_80348FAC[] = "tpl2_sysFONT_24_330_a.tpl";
-const char lbl_80348FC8[] = "tpl2_sysFONT_24_331.tpl";
-const char lbl_80348FE0[] = "tpl2_sysFONT_24_331_a.tpl";
-const char lbl_80348FFC[] = "tpl2_sysFONT_24_332.tpl";
-const char lbl_80349014[] = "tpl2_sysFONT_24_332_a.tpl";
-const char lbl_80349030[] = "tpl2_sysFONT_24_333.tpl";
-const char lbl_80349048[] = "tpl2_sysFONT_24_333_a.tpl";
-const char lbl_80349064[] = "tpl2_sysFONT_24_334.tpl";
-const char lbl_8034907C[] = "tpl2_sysFONT_24_334_a.tpl";
-const char lbl_80349098[] = "tpl2_sysFONT_24_335.tpl";
-const char lbl_803490B0[] = "tpl2_sysFONT_24_335_a.tpl";
-const char lbl_803490CC[] = "tpl2_sysFONT_24_336.tpl";
-const char lbl_803490E4[] = "tpl2_sysFONT_24_336_a.tpl";
-const char lbl_80349100[] = "tpl2_sysFONT_24_337.tpl";
-const char lbl_80349118[] = "tpl2_sysFONT_24_337_a.tpl";
-const char lbl_80349134[] = "tpl2_sysFONT_24_338.tpl";
-const char lbl_8034914C[] = "tpl2_sysFONT_24_338_a.tpl";
-const char lbl_80349168[] = "tpl2_sysFONT_24_339.tpl";
-const char lbl_80349180[] = "tpl2_sysFONT_24_339_a.tpl";
-const char lbl_8034919C[] = "tpl2_sysFONT_24_340.tpl";
-const char lbl_803491B4[] = "tpl2_sysFONT_24_340_a.tpl";
-const char lbl_803491D0[] = "tpl2_sysFONT_24_341.tpl";
-const char lbl_803491E8[] = "tpl2_sysFONT_24_341_a.tpl";
-const char lbl_80349204[] = "tpl2_sysFONT_24_342.tpl";
-const char lbl_8034921C[] = "tpl2_sysFONT_24_342_a.tpl";
-const char lbl_80349238[] = "tpl2_sysFONT_24_343.tpl";
-const char lbl_80349250[] = "tpl2_sysFONT_24_343_a.tpl";
-const char lbl_8034926C[] = "tpl2_sysFONT_24_344.tpl";
-const char lbl_80349284[] = "tpl2_sysFONT_24_344_a.tpl";
-const char lbl_803492A0[] = "tpl2_sysFONT_24_345.tpl";
-const char lbl_803492B8[] = "tpl2_sysFONT_24_345_a.tpl";
-const char lbl_803492D4[] = "tpl2_sysFONT_24_346.tpl";
-const char lbl_803492EC[] = "tpl2_sysFONT_24_346_a.tpl";
-const char lbl_80349308[] = "tpl2_sysFONT_24_347.tpl";
-const char lbl_80349320[] = "tpl2_sysFONT_24_347_a.tpl";
-const char lbl_8034933C[] = "tpl2_sysFONT_24_348.tpl";
-const char lbl_80349354[] = "tpl2_sysFONT_24_348_a.tpl";
-const char lbl_80349370[] = "tpl2_sysFONT_24_349.tpl";
-const char lbl_80349388[] = "tpl2_sysFONT_24_349_a.tpl";
-const char lbl_803493A4[] = "tpl2_sysFONT_24_350.tpl";
-const char lbl_803493BC[] = "tpl2_sysFONT_24_350_a.tpl";
-const char lbl_803493D8[] = "tpl2_sysFONT_24_351.tpl";
-const char lbl_803493F0[] = "tpl2_sysFONT_24_351_a.tpl";
-const char lbl_8034940C[] = "tpl2_sysFONT_24_352.tpl";
-const char lbl_80349424[] = "tpl2_sysFONT_24_352_a.tpl";
-const char lbl_80349440[] = "tpl2_sysFONT_24_353.tpl";
-const char lbl_80349458[] = "tpl2_sysFONT_24_353_a.tpl";
-const char lbl_80349474[] = "tpl2_sysFONT_24_354.tpl";
-const char lbl_8034948C[] = "tpl2_sysFONT_24_354_a.tpl";
-const char lbl_803494A8[] = "tpl2_sysFONT_24_355.tpl";
-const char lbl_803494C0[] = "tpl2_sysFONT_24_355_a.tpl";
-const char lbl_803494DC[] = "tpl2_sysFONT_24_356.tpl";
-const char lbl_803494F4[] = "tpl2_sysFONT_24_356_a.tpl";
-const char lbl_80349510[] = "tpl2_sysFONT_24_357.tpl";
-const char lbl_80349528[] = "tpl2_sysFONT_24_357_a.tpl";
-const char lbl_80349544[] = "tpl2_sysFONT_24_358.tpl";
-const char lbl_8034955C[] = "tpl2_sysFONT_24_358_a.tpl";
-const char lbl_80349578[] = "tpl2_sysFONT_24_359.tpl";
-const char lbl_80349590[] = "tpl2_sysFONT_24_359_a.tpl";
-const char lbl_803495AC[] = "tpl2_sysFONT_24_360.tpl";
-const char lbl_803495C4[] = "tpl2_sysFONT_24_360_a.tpl";
-const char lbl_803495E0[] = "tpl2_sysFONT_24_361.tpl";
-const char lbl_803495F8[] = "tpl2_sysFONT_24_361_a.tpl";
-const char lbl_80349614[] = "tpl2_sysFONT_24_362.tpl";
-const char lbl_8034962C[] = "tpl2_sysFONT_24_362_a.tpl";
-const char lbl_80349648[] = "tpl2_sysFONT_24_363.tpl";
-const char lbl_80349660[] = "tpl2_sysFONT_24_363_a.tpl";
-const char lbl_8034967C[] = "tpl2_sysFONT_24_364.tpl";
-const char lbl_80349694[] = "tpl2_sysFONT_24_364_a.tpl";
-const char lbl_803496B0[] = "tpl2_sysFONT_24_365.tpl";
-const char lbl_803496C8[] = "tpl2_sysFONT_24_365_a.tpl";
-const char lbl_803496E4[] = "tpl2_sysFONT_24_366.tpl";
-const char lbl_803496FC[] = "tpl2_sysFONT_24_366_a.tpl";
-const char lbl_80349718[] = "tpl2_sysFONT_24_367.tpl";
-const char lbl_80349730[] = "tpl2_sysFONT_24_367_a.tpl";
-const char lbl_8034974C[] = "tpl2_sysFONT_24_368.tpl";
-const char lbl_80349764[] = "tpl2_sysFONT_24_368_a.tpl";
-const char lbl_80349780[] = "tpl2_sysFONT_24_369.tpl";
-const char lbl_80349798[] = "tpl2_sysFONT_24_369_a.tpl";
-const char lbl_803497B4[] = "tpl2_sysFONT_24_370.tpl";
-const char lbl_803497CC[] = "tpl2_sysFONT_24_370_a.tpl";
-const char lbl_803497E8[] = "tpl2_sysFONT_24_371.tpl";
-const char lbl_80349800[] = "tpl2_sysFONT_24_371_a.tpl";
-const char lbl_8034981C[] = "tpl2_sysFONT_24_372.tpl";
-const char lbl_80349834[] = "tpl2_sysFONT_24_372_a.tpl";
-const char lbl_80349850[] = "tpl2_sysFONT_24_373.tpl";
-const char lbl_80349868[] = "tpl2_sysFONT_24_373_a.tpl";
-const char lbl_80349884[] = "tpl2_sysFONT_24_374.tpl";
-const char lbl_8034989C[] = "tpl2_sysFONT_24_374_a.tpl";
-const char lbl_803498B8[] = "tpl2_sysFONT_24_375.tpl";
-const char lbl_803498D0[] = "tpl2_sysFONT_24_375_a.tpl";
-const char lbl_803498EC[] = "tpl2_sysFONT_24_376.tpl";
-const char lbl_80349904[] = "tpl2_sysFONT_24_376_a.tpl";
-const char lbl_80349920[] = "tpl2_sysFONT_24_377.tpl";
-const char lbl_80349938[] = "tpl2_sysFONT_24_377_a.tpl";
-const char lbl_80349954[] = "tpl2_sysFONT_24_378.tpl";
-const char lbl_8034996C[] = "tpl2_sysFONT_24_378_a.tpl";
-const char lbl_80349988[] = "tpl2_sysFONT_24_379.tpl";
-const char lbl_803499A0[] = "tpl2_sysFONT_24_379_a.tpl";
-const char lbl_803499BC[] = "tpl2_sysFONT_24_380.tpl";
-const char lbl_803499D4[] = "tpl2_sysFONT_24_380_a.tpl";
-const char lbl_803499F0[] = "tpl2_sysFONT_24_381.tpl";
-const char lbl_80349A08[] = "tpl2_sysFONT_24_381_a.tpl";
-const char lbl_80349A24[] = "tpl2_sysFONT_24_382.tpl";
-const char lbl_80349A3C[] = "tpl2_sysFONT_24_382_a.tpl";
-const char lbl_80349A58[] = "tpl2_sysFONT_24_383.tpl";
-const char lbl_80349A70[] = "tpl2_sysFONT_24_383_a.tpl";
-const char lbl_80349A8C[] = "tpl2_sysFONT_24_384.tpl";
-const char lbl_80349AA4[] = "tpl2_sysFONT_24_384_a.tpl";
-const char lbl_80349AC0[] = "tpl2_sysFONT_24_385.tpl";
-const char lbl_80349AD8[] = "tpl2_sysFONT_24_385_a.tpl";
-const char lbl_80349AF4[] = "tpl2_sysFONT_24_386.tpl";
-const char lbl_80349B0C[] = "tpl2_sysFONT_24_386_a.tpl";
-const char lbl_80349B28[] = "tpl2_sysFONT_24_387.tpl";
-const char lbl_80349B40[] = "tpl2_sysFONT_24_387_a.tpl";
-const char lbl_80349B5C[] = "tpl2_sysFONT_24_388.tpl";
-const char lbl_80349B74[] = "tpl2_sysFONT_24_388_a.tpl";
-const char lbl_80349B90[] = "tpl2_sysFONT_24_389.tpl";
-const char lbl_80349BA8[] = "tpl2_sysFONT_24_389_a.tpl";
-const char lbl_80349BC4[] = "tpl2_sysFONT_24_390.tpl";
-const char lbl_80349BDC[] = "tpl2_sysFONT_24_390_a.tpl";
-const char lbl_80349BF8[] = "tpl2_sysFONT_24_391.tpl";
-const char lbl_80349C10[] = "tpl2_sysFONT_24_391_a.tpl";
-const char lbl_80349C2C[] = "tpl2_sysFONT_24_392.tpl";
-const char lbl_80349C44[] = "tpl2_sysFONT_24_392_a.tpl";
-const char lbl_80349C60[] = "tpl2_sysFONT_24_393.tpl";
-const char lbl_80349C78[] = "tpl2_sysFONT_24_393_a.tpl";
-const char lbl_80349C94[] = "tpl2_sysFONT_24_394.tpl";
-const char lbl_80349CAC[] = "tpl2_sysFONT_24_394_a.tpl";
-const char lbl_80349CC8[] = "tpl2_sysFONT_24_395.tpl";
-const char lbl_80349CE0[] = "tpl2_sysFONT_24_395_a.tpl";
-const char lbl_80349CFC[] = "tpl2_sysFONT_24_396.tpl";
-const char lbl_80349D14[] = "tpl2_sysFONT_24_396_a.tpl";
-const char lbl_80349D30[] = "tpl2_sysFONT_24_397.tpl";
-const char lbl_80349D48[] = "tpl2_sysFONT_24_397_a.tpl";
-const char lbl_80349D64[] = "tpl2_sysFONT_24_398.tpl";
-const char lbl_80349D7C[] = "tpl2_sysFONT_24_398_a.tpl";
-const char lbl_80349D98[] = "tpl2_sysFONT_24_399.tpl";
-const char lbl_80349DB0[] = "tpl2_sysFONT_24_399_a.tpl";
-const char lbl_80349DCC[] = "tpl2_sysFONT_24_400.tpl";
-const char lbl_80349DE4[] = "tpl2_sysFONT_24_400_a.tpl";
-const char lbl_80349E00[] = "tpl2_sysFONT_24_401.tpl";
-const char lbl_80349E18[] = "tpl2_sysFONT_24_401_a.tpl";
-const char lbl_80349E34[] = "tpl2_sysFONT_24_402.tpl";
-const char lbl_80349E4C[] = "tpl2_sysFONT_24_402_a.tpl";
-const char lbl_80349E68[] = "tpl2_sysFONT_24_403.tpl";
-const char lbl_80349E80[] = "tpl2_sysFONT_24_403_a.tpl";
-const char lbl_80349E9C[] = "tpl2_sysFONT_24_404.tpl";
-const char lbl_80349EB4[] = "tpl2_sysFONT_24_404_a.tpl";
-const char lbl_80349ED0[] = "tpl2_sysFONT_24_405.tpl";
-const char lbl_80349EE8[] = "tpl2_sysFONT_24_405_a.tpl";
-const char lbl_80349F04[] = "tpl2_sysFONT_24_406.tpl";
-const char lbl_80349F1C[] = "tpl2_sysFONT_24_406_a.tpl";
-const char lbl_80349F38[] = "tpl2_sysFONT_24_407.tpl";
-const char lbl_80349F50[] = "tpl2_sysFONT_24_407_a.tpl";
-const char lbl_80349F6C[] = "tpl2_sysFONT_24_408.tpl";
-const char lbl_80349F84[] = "tpl2_sysFONT_24_408_a.tpl";
-const char lbl_80349FA0[] = "tpl2_sysFONT_24_409.tpl";
-const char lbl_80349FB8[] = "tpl2_sysFONT_24_409_a.tpl";
-const char lbl_80349FD4[] = "tpl2_sysFONT_24_410.tpl";
-const char lbl_80349FEC[] = "tpl2_sysFONT_24_410_a.tpl";
-const char lbl_8034A008[] = "tpl2_sysFONT_24_411.tpl";
-const char lbl_8034A020[] = "tpl2_sysFONT_24_411_a.tpl";
-const char lbl_8034A03C[] = "tpl2_sysFONT_24_412.tpl";
-const char lbl_8034A054[] = "tpl2_sysFONT_24_412_a.tpl";
-const char lbl_8034A070[] = "tpl2_sysFONT_24_413.tpl";
-const char lbl_8034A088[] = "tpl2_sysFONT_24_413_a.tpl";
-const char lbl_8034A0A4[] = "tpl2_sysFONT_24_414.tpl";
-const char lbl_8034A0BC[] = "tpl2_sysFONT_24_414_a.tpl";
-const char lbl_8034A0D8[] = "tpl2_sysFONT_24_415.tpl";
-const char lbl_8034A0F0[] = "tpl2_sysFONT_24_415_a.tpl";
-const char lbl_8034A10C[] = "tpl2_sysFONT_24_416.tpl";
-const char lbl_8034A124[] = "tpl2_sysFONT_24_416_a.tpl";
-const char lbl_8034A140[] = "tpl2_sysFONT_24_417.tpl";
-const char lbl_8034A158[] = "tpl2_sysFONT_24_417_a.tpl";
-const char lbl_8034A174[] = "tpl2_sysFONT_24_418.tpl";
-const char lbl_8034A18C[] = "tpl2_sysFONT_24_418_a.tpl";
-const char lbl_8034A1A8[] = "tpl2_sysFONT_24_419.tpl";
-const char lbl_8034A1C0[] = "tpl2_sysFONT_24_419_a.tpl";
-const char lbl_8034A1DC[] = "tpl2_sysFONT_24_420.tpl";
-const char lbl_8034A1F4[] = "tpl2_sysFONT_24_420_a.tpl";
-const char lbl_8034A210[] = "tpl2_sysFONT_24_421.tpl";
-const char lbl_8034A228[] = "tpl2_sysFONT_24_421_a.tpl";
-const char lbl_8034A244[] = "tpl2_sysFONT_24_422.tpl";
-const char lbl_8034A25C[] = "tpl2_sysFONT_24_422_a.tpl";
-const char lbl_8034A278[] = "tpl2_sysFONT_24_423.tpl";
-const char lbl_8034A290[] = "tpl2_sysFONT_24_423_a.tpl";
-const char lbl_8034A2AC[] = "tpl2_sysFONT_24_424.tpl";
-const char lbl_8034A2C4[] = "tpl2_sysFONT_24_424_a.tpl";
-const char lbl_8034A2E0[] = "tpl2_sysFONT_24_425.tpl";
-const char lbl_8034A2F8[] = "tpl2_sysFONT_24_425_a.tpl";
-const char lbl_8034A314[] = "tpl2_sysFONT_24_426.tpl";
-const char lbl_8034A32C[] = "tpl2_sysFONT_24_426_a.tpl";
-const char lbl_8034A348[] = "tpl2_sysFONT_24_427.tpl";
-const char lbl_8034A360[] = "tpl2_sysFONT_24_427_a.tpl";
-const char lbl_8034A37C[] = "tpl2_sysFONT_24_428.tpl";
-const char lbl_8034A394[] = "tpl2_sysFONT_24_428_a.tpl";
-const char lbl_8034A3B0[] = "tpl2_sysFONT_24_429.tpl";
-const char lbl_8034A3C8[] = "tpl2_sysFONT_24_429_a.tpl";
-const char lbl_8034A3E4[] = "tpl2_sysFONT_24_430.tpl";
-const char lbl_8034A3FC[] = "tpl2_sysFONT_24_430_a.tpl";
-const char kExtendedResourcePathTable[] = "tpl2_sysFONT_24_431.tpl";
-const char lbl_8034A430[] = "tpl2_sysFONT_24_431_a.tpl";
-const char lbl_8034A44C[] = "tpl2_sysFONT_24_432.tpl";
-const char lbl_8034A464[] = "tpl2_sysFONT_24_432_a.tpl";
-const char lbl_8034A480[] = "tpl2_sysFONT_24_433.tpl";
-const char lbl_8034A498[] = "tpl2_sysFONT_24_433_a.tpl";
-const char lbl_8034A4B4[] = "tpl2_sysFONT_24_434.tpl";
-const char lbl_8034A4CC[] = "tpl2_sysFONT_24_434_a.tpl";
-const char lbl_8034A4E8[] = "tpl2_sysFONT_24_435.tpl";
-const char lbl_8034A500[] = "tpl2_sysFONT_24_435_a.tpl";
-const char lbl_8034A51C[] = "tpl2_sysFONT_24_436.tpl";
-const char lbl_8034A534[] = "tpl2_sysFONT_24_436_a.tpl";
-const char lbl_8034A550[] = "tpl2_sysFONT_24_437.tpl";
-const char lbl_8034A568[] = "tpl2_sysFONT_24_437_a.tpl";
-const char lbl_8034A584[] = "tpl2_sysFONT_24_438.tpl";
-const char lbl_8034A59C[] = "tpl2_sysFONT_24_438_a.tpl";
-const char lbl_8034A5B8[] = "tpl2_sysFONT_24_439.tpl";
-const char lbl_8034A5D0[] = "tpl2_sysFONT_24_439_a.tpl";
-const char lbl_8034A5EC[] = "tpl2_sysFONT_24_440.tpl";
-const char lbl_8034A604[] = "tpl2_sysFONT_24_440_a.tpl";
-const char lbl_8034A620[] = "tpl2_sysFONT_24_441.tpl";
-const char lbl_8034A638[] = "tpl2_sysFONT_24_441_a.tpl";
-const char lbl_8034A654[] = "tpl2_sysFONT_24_442.tpl";
-const char lbl_8034A66C[] = "tpl2_sysFONT_24_442_a.tpl";
-const char lbl_8034A688[] = "tpl2_sysFONT_24_443.tpl";
-const char lbl_8034A6A0[] = "tpl2_sysFONT_24_443_a.tpl";
-const char lbl_8034A6BC[] = "tpl2_sysFONT_24_444.tpl";
-const char lbl_8034A6D4[] = "tpl2_sysFONT_24_444_a.tpl";
-const char lbl_8034A6F0[] = "tpl2_sysFONT_24_445.tpl";
-const char lbl_8034A708[] = "tpl2_sysFONT_24_445_a.tpl";
-const char lbl_8034A724[] = "tpl2_sysFONT_24_446.tpl";
-const char lbl_8034A73C[] = "tpl2_sysFONT_24_446_a.tpl";
-const char lbl_8034A758[] = "tpl2_sysFONT_24_447.tpl";
-const char lbl_8034A770[] = "tpl2_sysFONT_24_447_a.tpl";
-const char lbl_8034A78C[] = "tpl2_sysFONT_24_448.tpl";
-const char lbl_8034A7A4[] = "tpl2_sysFONT_24_448_a.tpl";
-const char lbl_8034A7C0[] = "tpl2_sysFONT_24_449.tpl";
-const char lbl_8034A7D8[] = "tpl2_sysFONT_24_449_a.tpl";
-const char lbl_8034A7F4[] = "tpl2_sysFONT_24_450.tpl";
-const char lbl_8034A80C[] = "tpl2_sysFONT_24_450_a.tpl";
-const char lbl_8034A828[] = "tpl2_sysFONT_24_451.tpl";
-const char lbl_8034A840[] = "tpl2_sysFONT_24_451_a.tpl";
-const char lbl_8034A85C[] = "tpl2_sysFONT_24_452.tpl";
-const char lbl_8034A874[] = "tpl2_sysFONT_24_452_a.tpl";
-const char lbl_8034A890[] = "tpl2_sysFONT_24_453.tpl";
-const char lbl_8034A8A8[] = "tpl2_sysFONT_24_453_a.tpl";
-const char lbl_8034A8C4[] = "tpl2_sysFONT_24_454.tpl";
-const char lbl_8034A8DC[] = "tpl2_sysFONT_24_454_a.tpl";
-const char lbl_8034A8F8[] = "tpl2_sysFONT_24_455.tpl";
-const char lbl_8034A910[] = "tpl2_sysFONT_24_455_a.tpl";
-const char lbl_8034A92C[] = "tpl2_sysFONT_24_456.tpl";
-const char lbl_8034A944[] = "tpl2_sysFONT_24_456_a.tpl";
-const char lbl_8034A960[] = "tpl2_sysFONT_24_457.tpl";
-const char lbl_8034A978[] = "tpl2_sysFONT_24_457_a.tpl";
-const char lbl_8034A994[] = "tpl2_sysFONT_24_458.tpl";
-const char lbl_8034A9AC[] = "tpl2_sysFONT_24_458_a.tpl";
-const char lbl_8034A9C8[] = "tpl2_sysFONT_24_459.tpl";
-const char lbl_8034A9E0[] = "tpl2_sysFONT_24_459_a.tpl";
-const char lbl_8034A9FC[] = "tpl2_sysFONT_24_460.tpl";
-const char lbl_8034AA14[] = "tpl2_sysFONT_24_460_a.tpl";
-const char lbl_8034AA30[] = "tpl2_sysFONT_24_461.tpl";
-const char lbl_8034AA48[] = "tpl2_sysFONT_24_461_a.tpl";
-const char lbl_8034AA64[] = "tpl2_sysFONT_24_462.tpl";
-const char lbl_8034AA7C[] = "tpl2_sysFONT_24_462_a.tpl";
-const char lbl_8034AA98[] = "tpl2_sysFONT_24_463.tpl";
-const char lbl_8034AAB0[] = "tpl2_sysFONT_24_463_a.tpl";
-const char lbl_8034AACC[] = "tpl2_sysFONT_24_464.tpl";
-const char lbl_8034AAE4[] = "tpl2_sysFONT_24_464_a.tpl";
-const char lbl_8034AB00[] = "tpl2_sysFONT_24_465.tpl";
-const char lbl_8034AB18[] = "tpl2_sysFONT_24_465_a.tpl";
-const char lbl_8034AB34[] = "tpl2_sysFONT_24_466.tpl";
-const char lbl_8034AB4C[] = "tpl2_sysFONT_24_466_a.tpl";
-const char lbl_8034AB68[] = "tpl2_sysFONT_24_467.tpl";
-const char lbl_8034AB80[] = "tpl2_sysFONT_24_467_a.tpl";
-const char lbl_8034AB9C[] = "tpl2_sysFONT_24_468.tpl";
-const char lbl_8034ABB4[] = "tpl2_sysFONT_24_468_a.tpl";
-const char lbl_8034ABD0[] = "tpl2_sysFONT_24_469.tpl";
-const char lbl_8034ABE8[] = "tpl2_sysFONT_24_469_a.tpl";
-const char lbl_8034AC04[] = "tpl2_sysFONT_24_470.tpl";
-const char lbl_8034AC1C[] = "tpl2_sysFONT_24_470_a.tpl";
-const char lbl_8034AC38[] = "tpl2_sysFONT_24_471.tpl";
-const char lbl_8034AC50[] = "tpl2_sysFONT_24_471_a.tpl";
-const char lbl_8034AC6C[] = "tpl2_sysFONT_24_472.tpl";
-const char lbl_8034AC84[] = "tpl2_sysFONT_24_472_a.tpl";
-const char lbl_8034ACA0[] = "tpl2_sysFONT_24_473.tpl";
-const char lbl_8034ACB8[] = "tpl2_sysFONT_24_473_a.tpl";
-const char lbl_8034ACD4[] = "tpl2_sysFONT_24_474.tpl";
-const char lbl_8034ACEC[] = "tpl2_sysFONT_24_474_a.tpl";
-const char lbl_8034AD08[] = "tpl2_sysFONT_24_475.tpl";
-const char lbl_8034AD20[] = "tpl2_sysFONT_24_475_a.tpl";
-const char lbl_8034AD3C[] = "tpl2_sysFONT_24_476.tpl";
-const char lbl_8034AD54[] = "tpl2_sysFONT_24_476_a.tpl";
-const char lbl_8034AD70[] = "tpl2_sysFONT_24_477.tpl";
-const char lbl_8034AD88[] = "tpl2_sysFONT_24_477_a.tpl";
-const char lbl_8034ADA4[] = "tpl2_sysFONT_24_478.tpl";
-const char lbl_8034ADBC[] = "tpl2_sysFONT_24_478_a.tpl";
-const char lbl_8034ADD8[] = "tpl2_sysFONT_24_479.tpl";
-const char lbl_8034ADF0[] = "tpl2_sysFONT_24_479_a.tpl";
-const char lbl_8034AE0C[] = "tpl2_sysFONT_24_480.tpl";
-const char lbl_8034AE24[] = "tpl2_sysFONT_24_480_a.tpl";
-const char lbl_8034AE40[] = "tpl2_sysFONT_24_481.tpl";
-const char lbl_8034AE58[] = "tpl2_sysFONT_24_481_a.tpl";
-const char lbl_8034AE74[] = "tpl2_sysFONT_24_482.tpl";
-const char lbl_8034AE8C[] = "tpl2_sysFONT_24_482_a.tpl";
-const char lbl_8034AEA8[] = "tpl2_sysFONT_24_483.tpl";
-const char lbl_8034AEC0[] = "tpl2_sysFONT_24_483_a.tpl";
-const char lbl_8034AEDC[] = "tpl2_sysFONT_24_484.tpl";
-const char lbl_8034AEF4[] = "tpl2_sysFONT_24_484_a.tpl";
-const char lbl_8034AF10[] = "tpl2_sysFONT_24_485.tpl";
-const char lbl_8034AF28[] = "tpl2_sysFONT_24_485_a.tpl";
-const char lbl_8034AF44[] = "tpl2_sysFONT_24_486.tpl";
-const char lbl_8034AF5C[] = "tpl2_sysFONT_24_486_a.tpl";
-const char lbl_8034AF78[] = "tpl2_sysFONT_24_487.tpl";
-const char lbl_8034AF90[] = "tpl2_sysFONT_24_487_a.tpl";
-const char lbl_8034AFAC[] = "tpl2_sysFONT_24_488.tpl";
-const char lbl_8034AFC4[] = "tpl2_sysFONT_24_488_a.tpl";
-const char lbl_8034AFE0[] = "tpl2_sysFONT_24_489.tpl";
-const char lbl_8034AFF8[] = "tpl2_sysFONT_24_489_a.tpl";
-const char lbl_8034B014[] = "tpl2_sysFONT_24_490.tpl";
-const char lbl_8034B02C[] = "tpl2_sysFONT_24_490_a.tpl";
-const char lbl_8034B048[] = "tpl2_sysFONT_24_491.tpl";
-const char lbl_8034B060[] = "tpl2_sysFONT_24_491_a.tpl";
-const char lbl_8034B07C[] = "tpl2_sysFONT_24_492.tpl";
-const char lbl_8034B094[] = "tpl2_sysFONT_24_492_a.tpl";
-const char lbl_8034B0B0[] = "tpl2_sysFONT_24_493.tpl";
-const char lbl_8034B0C8[] = "tpl2_sysFONT_24_493_a.tpl";
-const char lbl_8034B0E4[] = "tpl2_sysFONT_24_494.tpl";
-const char lbl_8034B0FC[] = "tpl2_sysFONT_24_494_a.tpl";
-const char lbl_8034B118[] = "tpl2_sysFONT_24_495.tpl";
-const char lbl_8034B130[] = "tpl2_sysFONT_24_495_a.tpl";
-const char lbl_8034B14C[] = "tpl2_sysFONT_24_496.tpl";
-const char lbl_8034B164[] = "tpl2_sysFONT_24_496_a.tpl";
-const char lbl_8034B180[] = "tpl2_sysFONT_24_497.tpl";
-const char lbl_8034B198[] = "tpl2_sysFONT_24_497_a.tpl";
-const char lbl_8034B1B4[] = "tpl2_sysFONT_24_498.tpl";
-const char lbl_8034B1CC[] = "tpl2_sysFONT_24_498_a.tpl";
-const char lbl_8034B1E8[] = "tpl2_sysFONT_24_499.tpl";
-const char lbl_8034B200[] = "tpl2_sysFONT_24_499_a.tpl";
-const char lbl_8034B21C[] = "tpl2_sysFONT_24_500.tpl";
-const char lbl_8034B234[] = "tpl2_sysFONT_24_500_a.tpl";
-const char lbl_8034B250[] = "tpl2_sysFONT_24_501.tpl";
-const char lbl_8034B268[] = "tpl2_sysFONT_24_501_a.tpl";
-const char lbl_8034B284[] = "tpl2_sysFONT_24_502.tpl";
-const char lbl_8034B29C[] = "tpl2_sysFONT_24_502_a.tpl";
-const char lbl_8034B2B8[] = "tpl2_sysFONT_24_503.tpl";
-const char lbl_8034B2D0[] = "tpl2_sysFONT_24_503_a.tpl";
-const char lbl_8034B2EC[] = "tpl2_sysFONT_24_504.tpl";
-const char lbl_8034B304[] = "tpl2_sysFONT_24_504_a.tpl";
-const char lbl_8034B320[] = "tpl2_sysFONT_24_505.tpl";
-const char lbl_8034B338[] = "tpl2_sysFONT_24_505_a.tpl";
-const char lbl_8034B354[] = "tpl2_sysFONT_24_506.tpl";
-const char lbl_8034B36C[] = "tpl2_sysFONT_24_506_a.tpl";
-const char lbl_8034B388[] = "tpl2_sysFONT_24_507.tpl";
-const char lbl_8034B3A0[] = "tpl2_sysFONT_24_507_a.tpl";
-const char lbl_8034B3BC[] = "tpl2_sysFONT_24_508.tpl";
-const char lbl_8034B3D4[] = "tpl2_sysFONT_24_508_a.tpl";
-const char lbl_8034B3F0[] = "tpl2_sysFONT_24_509.tpl";
-const char lbl_8034B408[] = "tpl2_sysFONT_24_509_a.tpl";
-const char lbl_8034B424[] = "tpl2_sysFONT_24_510.tpl";
-const char lbl_8034B43C[] = "tpl2_sysFONT_24_510_a.tpl";
-const char lbl_8034B458[] = "tpl2_sysFONT_24_511.tpl";
-const char lbl_8034B470[] = "tpl2_sysFONT_24_511_a.tpl";
-const char lbl_8034B48C[] = "tpl2_sysFONT_24_512.tpl";
-const char lbl_8034B4A4[] = "tpl2_sysFONT_24_512_a.tpl";
-const char lbl_8034B4C0[] = "tpl2_sysFONT_24_513.tpl";
-const char lbl_8034B4D8[] = "tpl2_sysFONT_24_513_a.tpl";
-const char lbl_8034B4F4[] = "tpl2_sysFONT_24_514.tpl";
-const char lbl_8034B50C[] = "tpl2_sysFONT_24_514_a.tpl";
-const char lbl_8034B528[] = "tpl2_sysFONT_24_515.tpl";
-const char lbl_8034B540[] = "tpl2_sysFONT_24_515_a.tpl";
-const char lbl_8034B55C[] = "tpl2_sysFONT_24_516.tpl";
-const char lbl_8034B574[] = "tpl2_sysFONT_24_516_a.tpl";
-const char lbl_8034B590[] = "tpl2_sysFONT_24_517.tpl";
-const char lbl_8034B5A8[] = "tpl2_sysFONT_24_517_a.tpl";
-const char lbl_8034B5C4[] = "tpl2_sysFONT_24_518.tpl";
-const char lbl_8034B5DC[] = "tpl2_sysFONT_24_518_a.tpl";
-const char lbl_8034B5F8[] = "tpl2_sysFONT_24_519.tpl";
-const char lbl_8034B610[] = "tpl2_sysFONT_24_519_a.tpl";
-const char lbl_8034B62C[] = "tpl2_sysFONT_24_520.tpl";
-const char lbl_8034B644[] = "tpl2_sysFONT_24_520_a.tpl";
-const char lbl_8034B660[] = "tpl2_sysFONT_24_521.tpl";
-const char lbl_8034B678[] = "tpl2_sysFONT_24_521_a.tpl";
-const char lbl_8034B694[] = "tpl2_sysFONT_24_522.tpl";
-const char lbl_8034B6AC[] = "tpl2_sysFONT_24_522_a.tpl";
-const char lbl_8034B6C8[] = "tpl2_sysFONT_24_523.tpl";
-const char lbl_8034B6E0[] = "tpl2_sysFONT_24_523_a.tpl";
-const char lbl_8034B6FC[] = "tpl2_sysFONT_24_524.tpl";
-const char lbl_8034B714[] = "tpl2_sysFONT_24_524_a.tpl";
-const char lbl_8034B730[] = "tpl2_sysFONT_24_525.tpl";
-const char lbl_8034B748[] = "tpl2_sysFONT_24_525_a.tpl";
-const char lbl_8034B764[] = "tpl2_sysFONT_24_526.tpl";
-const char lbl_8034B77C[] = "tpl2_sysFONT_24_526_a.tpl";
-const char lbl_8034B798[] = "tpl2_sysFONT_24_527.tpl";
-const char lbl_8034B7B0[] = "tpl2_sysFONT_24_527_a.tpl";
-const char lbl_8034B7CC[] = "tpl2_sysFONT_24_528.tpl";
-const char lbl_8034B7E4[] = "tpl2_sysFONT_24_528_a.tpl";
-const char lbl_8034B800[] = "tpl2_sysFONT_24_529.tpl";
-const char lbl_8034B818[] = "tpl2_sysFONT_24_529_a.tpl";
-const char lbl_8034B834[] = "tpl2_sysFONT_24_530.tpl";
-const char lbl_8034B84C[] = "tpl2_sysFONT_24_530_a.tpl";
-const char lbl_8034B868[] = "tpl2_sysFONT_24_531.tpl";
-const char lbl_8034B880[] = "tpl2_sysFONT_24_531_a.tpl";
-const char lbl_8034B89C[] = "tpl2_sysFONT_24_532.tpl";
-const char lbl_8034B8B4[] = "tpl2_sysFONT_24_532_a.tpl";
-const char lbl_8034B8D0[] = "tpl2_sysFONT_24_533.tpl";
-const char lbl_8034B8E8[] = "tpl2_sysFONT_24_533_a.tpl";
-const char lbl_8034B904[] = "tpl2_sysFONT_24_534.tpl";
-const char lbl_8034B91C[] = "tpl2_sysFONT_24_534_a.tpl";
-const char lbl_8034B938[] = "tpl2_sysFONT_24_535.tpl";
-const char lbl_8034B950[] = "tpl2_sysFONT_24_535_a.tpl";
-const char lbl_8034B96C[] = "tpl2_sysFONT_24_536.tpl";
-const char lbl_8034B984[] = "tpl2_sysFONT_24_536_a.tpl";
-const char lbl_8034B9A0[] = "tpl2_sysFONT_24_537.tpl";
-const char lbl_8034B9B8[] = "tpl2_sysFONT_24_537_a.tpl";
-const char lbl_8034B9D4[] = "tpl2_sysFONT_24_538.tpl";
-const char lbl_8034B9EC[] = "tpl2_sysFONT_24_538_a.tpl";
-const char lbl_8034BA08[] = "tpl2_sysFONT_24_539.tpl";
-const char lbl_8034BA20[] = "tpl2_sysFONT_24_539_a.tpl";
-const char lbl_8034BA3C[] = "tpl2_sysFONT_24_540.tpl";
-const char lbl_8034BA54[] = "tpl2_sysFONT_24_540_a.tpl";
-const char lbl_8034BA70[] = "tpl2_sysFONT_24_541.tpl";
-const char lbl_8034BA88[] = "tpl2_sysFONT_24_541_a.tpl";
-const char lbl_8034BAA4[] = "tpl2_sysFONT_24_542.tpl";
-const char lbl_8034BABC[] = "tpl2_sysFONT_24_542_a.tpl";
-const char lbl_8034BAD8[] = "tpl2_sysFONT_24_543.tpl";
-const char lbl_8034BAF0[] = "tpl2_sysFONT_24_543_a.tpl";
-const char lbl_8034BB0C[] = "tpl2_sysFONT_24_544.tpl";
-const char lbl_8034BB24[] = "tpl2_sysFONT_24_544_a.tpl";
-const char lbl_8034BB40[] = "tpl2_sysFONT_24_545.tpl";
-const char lbl_8034BB58[] = "tpl2_sysFONT_24_545_a.tpl";
-const char lbl_8034BB74[] = "tpl2_sysFONT_24_546.tpl";
-const char lbl_8034BB8C[] = "tpl2_sysFONT_24_546_a.tpl";
-const char lbl_8034BBA8[] = "tpl2_sysFONT_24_547.tpl";
-const char lbl_8034BBC0[] = "tpl2_sysFONT_24_547_a.tpl";
-const char lbl_8034BBDC[] = "tpl2_sysFONT_24_548.tpl";
-const char lbl_8034BBF4[] = "tpl2_sysFONT_24_548_a.tpl";
-const char lbl_8034BC10[] = "tpl2_sysFONT_24_549.tpl";
-const char lbl_8034BC28[] = "tpl2_sysFONT_24_549_a.tpl";
-const char lbl_8034BC44[] = "tpl2_sysFONT_24_550.tpl";
-const char lbl_8034BC5C[] = "tpl2_sysFONT_24_550_a.tpl";
-const char lbl_8034BC78[] = "tpl2_sysFONT_24_551.tpl";
-const char lbl_8034BC90[] = "tpl2_sysFONT_24_551_a.tpl";
-const char lbl_8034BCAC[] = "tpl2_sysFONT_24_552.tpl";
-const char lbl_8034BCC4[] = "tpl2_sysFONT_24_552_a.tpl";
-const char lbl_8034BCE0[] = "tpl2_sysFONT_24_553.tpl";
-const char lbl_8034BCF8[] = "tpl2_sysFONT_24_553_a.tpl";
-const char lbl_8034BD14[] = "tpl2_sysFONT_24_554.tpl";
-const char lbl_8034BD2C[] = "tpl2_sysFONT_24_554_a.tpl";
-const char lbl_8034BD48[] = "tpl2_sysFONT_24_555.tpl";
-const char lbl_8034BD60[] = "tpl2_sysFONT_24_555_a.tpl";
-const char lbl_8034BD7C[] = "tpl2_sysFONT_24_556.tpl";
-const char lbl_8034BD94[] = "tpl2_sysFONT_24_556_a.tpl";
-const char lbl_8034BDB0[] = "tpl2_sysFONT_24_557.tpl";
-const char lbl_8034BDC8[] = "tpl2_sysFONT_24_557_a.tpl";
-const char lbl_8034BDE4[] = "tpl2_sysFONT_24_558.tpl";
-const char lbl_8034BDFC[] = "tpl2_sysFONT_24_558_a.tpl";
-const char lbl_8034BE18[] = "tpl2_sysFONT_24_559.tpl";
-const char lbl_8034BE30[] = "tpl2_sysFONT_24_559_a.tpl";
-const char lbl_8034BE4C[] = "tpl2_sysFONT_24_560.tpl";
-const char lbl_8034BE64[] = "tpl2_sysFONT_24_560_a.tpl";
-const char lbl_8034BE80[] = "tpl2_sysFONT_24_561.tpl";
-const char lbl_8034BE98[] = "tpl2_sysFONT_24_561_a.tpl";
-const char lbl_8034BEB4[] = "tpl2_sysFONT_24_562.tpl";
-const char lbl_8034BECC[] = "tpl2_sysFONT_24_562_a.tpl";
-const char lbl_8034BEE8[] = "tpl2_sysFONT_24_563.tpl";
-const char lbl_8034BF00[] = "tpl2_sysFONT_24_563_a.tpl";
-const char lbl_8034BF1C[] = "tpl2_sysFONT_24_564.tpl";
-const char lbl_8034BF34[] = "tpl2_sysFONT_24_564_a.tpl";
-const char lbl_8034BF50[] = "tpl2_sysFONT_24_565.tpl";
-const char lbl_8034BF68[] = "tpl2_sysFONT_24_565_a.tpl";
-const char lbl_8034BF84[] = "tpl2_sysFONT_24_566.tpl";
-const char lbl_8034BF9C[] = "tpl2_sysFONT_24_566_a.tpl";
-const char lbl_8034BFB8[] = "tpl2_sysFONT_24_567.tpl";
-const char lbl_8034BFD0[] = "tpl2_sysFONT_24_567_a.tpl";
-const char lbl_8034BFEC[] = "tpl2_sysFONT_24_568.tpl";
-const char lbl_8034C004[] = "tpl2_sysFONT_24_568_a.tpl";
-const char lbl_8034C020[] = "tpl2_sysFONT_24_569.tpl";
-const char lbl_8034C038[] = "tpl2_sysFONT_24_569_a.tpl";
-const char lbl_8034C054[] = "tpl2_sysFONT_24_570.tpl";
-const char lbl_8034C06C[] = "tpl2_sysFONT_24_570_a.tpl";
-const char lbl_8034C088[] = "tpl2_sysFONT_24_571.tpl";
-const char lbl_8034C0A0[] = "tpl2_sysFONT_24_571_a.tpl";
-const char lbl_8034C0BC[] = "tpl2_sysFONT_24_572.tpl";
-const char lbl_8034C0D4[] = "tpl2_sysFONT_24_572_a.tpl";
-const char lbl_8034C0F0[] = "tpl2_sysFONT_24_573.tpl";
-const char lbl_8034C108[] = "tpl2_sysFONT_24_573_a.tpl";
-const char lbl_8034C124[] = "tpl2_sysFONT_24_574.tpl";
-const char lbl_8034C13C[] = "tpl2_sysFONT_24_574_a.tpl";
-const char lbl_8034C158[] = "tpl2_sysFONT_24_575.tpl";
-const char lbl_8034C170[] = "tpl2_sysFONT_24_575_a.tpl";
-const char lbl_8034C18C[] = "tpl2_sysFONT_24_576.tpl";
-const char lbl_8034C1A4[] = "tpl2_sysFONT_24_576_a.tpl";
-const char lbl_8034C1C0[] = "tpl2_sysFONT_24_577.tpl";
-const char lbl_8034C1D8[] = "tpl2_sysFONT_24_577_a.tpl";
-const char lbl_8034C1F4[] = "tpl2_sysFONT_24_578.tpl";
-const char lbl_8034C20C[] = "tpl2_sysFONT_24_578_a.tpl";
-const char lbl_8034C228[] = "tpl2_sysFONT_24_579.tpl";
-const char lbl_8034C240[] = "tpl2_sysFONT_24_579_a.tpl";
-const char lbl_8034C25C[] = "tpl2_sysFONT_24_580.tpl";
-const char lbl_8034C274[] = "tpl2_sysFONT_24_580_a.tpl";
-const char lbl_8034C290[] = "tpl2_sysFONT_24_581.tpl";
-const char lbl_8034C2A8[] = "tpl2_sysFONT_24_581_a.tpl";
-const char lbl_8034C2C4[] = "tpl2_sysFONT_24_582.tpl";
-const char lbl_8034C2DC[] = "tpl2_sysFONT_24_582_a.tpl";
-const char lbl_8034C2F8[] = "tpl2_sysFONT_24_583.tpl";
-const char lbl_8034C310[] = "tpl2_sysFONT_24_583_a.tpl";
-const char lbl_8034C32C[] = "tpl2_sysFONT_24_584.tpl";
-const char lbl_8034C344[] = "tpl2_sysFONT_24_584_a.tpl";
-const char lbl_8034C360[] = "tpl2_sysFONT_24_585.tpl";
-const char lbl_8034C378[] = "tpl2_sysFONT_24_585_a.tpl";
-const char lbl_8034C394[] = "tpl2_sysFONT_24_586.tpl";
-const char lbl_8034C3AC[] = "tpl2_sysFONT_24_586_a.tpl";
-const char lbl_8034C3C8[] = "tpl2_sysFONT_24_587.tpl";
-const char lbl_8034C3E0[] = "tpl2_sysFONT_24_587_a.tpl";
-const char lbl_8034C3FC[] = "tpl2_sysFONT_24_588.tpl";
-const char lbl_8034C414[] = "tpl2_sysFONT_24_588_a.tpl";
-const char lbl_8034C430[] = "tpl2_sysFONT_24_589.tpl";
-const char lbl_8034C448[] = "tpl2_sysFONT_24_589_a.tpl";
-const char lbl_8034C464[] = "tpl2_sysFONT_24_590.tpl";
-const char lbl_8034C47C[] = "tpl2_sysFONT_24_590_a.tpl";
-const char lbl_8034C498[] = "tpl2_sysFONT_24_591.tpl";
-const char lbl_8034C4B0[] = "tpl2_sysFONT_24_591_a.tpl";
-const char lbl_8034C4CC[] = "tpl2_sysFONT_24_592.tpl";
-const char lbl_8034C4E4[] = "tpl2_sysFONT_24_592_a.tpl";
-const char lbl_8034C500[] = "tpl2_sysFONT_24_593.tpl";
-const char lbl_8034C518[] = "tpl2_sysFONT_24_593_a.tpl";
-const char lbl_8034C534[] = "tpl2_sysFONT_24_594.tpl";
-const char lbl_8034C54C[] = "tpl2_sysFONT_24_594_a.tpl";
-const char lbl_8034C568[] = "tpl2_sysFONT_24_595.tpl";
-const char lbl_8034C580[] = "tpl2_sysFONT_24_595_a.tpl";
-const char lbl_8034C59C[] = "tpl2_sysFONT_24_596.tpl";
-const char lbl_8034C5B4[] = "tpl2_sysFONT_24_596_a.tpl";
-const char lbl_8034C5D0[] = "tpl2_sysFONT_24_597.tpl";
-const char lbl_8034C5E8[] = "tpl2_sysFONT_24_597_a.tpl";
-const char lbl_8034C604[] = "tpl2_sysFONT_24_598.tpl";
-const char lbl_8034C61C[] = "tpl2_sysFONT_24_598_a.tpl";
-const char lbl_8034C638[] = "tpl2_sysFONT_24_599.tpl";
-const char lbl_8034C650[] = "tpl2_sysFONT_24_599_a.tpl";
-const char lbl_8034C66C[] = "tpl2_sysFONT_24_600.tpl";
-const char lbl_8034C684[] = "tpl2_sysFONT_24_600_a.tpl";
-const char lbl_8034C6A0[] = "tpl2_sysFONT_24_601.tpl";
-const char lbl_8034C6B8[] = "tpl2_sysFONT_24_601_a.tpl";
-const char lbl_8034C6D4[] = "tpl2_sysFONT_24_602.tpl";
-const char lbl_8034C6EC[] = "tpl2_sysFONT_24_602_a.tpl";
-const char lbl_8034C708[] = "tpl2_sysFONT_24_603.tpl";
-const char lbl_8034C720[] = "tpl2_sysFONT_24_603_a.tpl";
-const char lbl_8034C73C[] = "tpl2_sysFONT_24_604.tpl";
-const char lbl_8034C754[] = "tpl2_sysFONT_24_604_a.tpl";
-const char lbl_8034C770[] = "tpl2_sysFONT_24_605.tpl";
-const char lbl_8034C788[] = "tpl2_sysFONT_24_605_a.tpl";
-const char lbl_8034C7A4[] = "tpl2_sysFONT_24_606.tpl";
-const char lbl_8034C7BC[] = "tpl2_sysFONT_24_606_a.tpl";
-const char lbl_8034C7D8[] = "tpl2_sysFONT_24_607.tpl";
-const char lbl_8034C7F0[] = "tpl2_sysFONT_24_607_a.tpl";
-const char lbl_8034C80C[] = "tpl2_sysFONT_24_608.tpl";
-const char lbl_8034C824[] = "tpl2_sysFONT_24_608_a.tpl";
-const char lbl_8034C840[] = "tpl2_sysFONT_24_609.tpl";
-const char lbl_8034C858[] = "tpl2_sysFONT_24_609_a.tpl";
-const char lbl_8034C874[] = "tpl2_sysFONT_24_610.tpl";
-const char lbl_8034C88C[] = "tpl2_sysFONT_24_610_a.tpl";
-const char lbl_8034C8A8[] = "tpl2_sysFONT_24_611.tpl";
-const char lbl_8034C8C0[] = "tpl2_sysFONT_24_611_a.tpl";
-const char lbl_8034C8DC[] = "tpl2_sysFONT_24_612.tpl";
-const char lbl_8034C8F4[] = "tpl2_sysFONT_24_612_a.tpl";
-const char lbl_8034C910[] = "tpl2_sysFONT_24_613.tpl";
-const char lbl_8034C928[] = "tpl2_sysFONT_24_613_a.tpl";
-const char lbl_8034C944[] = "tpl2_sysFONT_24_614.tpl";
-const char lbl_8034C95C[] = "tpl2_sysFONT_24_614_a.tpl";
-const char lbl_8034C978[] = "tpl2_sysFONT_24_615.tpl";
-const char lbl_8034C990[] = "tpl2_sysFONT_24_615_a.tpl";
-const char lbl_8034C9AC[] = "tpl2_sysFONT_24_616.tpl";
-const char lbl_8034C9C4[] = "tpl2_sysFONT_24_616_a.tpl";
-const char lbl_8034C9E0[] = "tpl2_sysFONT_24_617.tpl";
-const char lbl_8034C9F8[] = "tpl2_sysFONT_24_617_a.tpl";
-const char lbl_8034CA14[] = "tpl2_sysFONT_24_618.tpl";
-const char lbl_8034CA2C[] = "tpl2_sysFONT_24_618_a.tpl";
-const char lbl_8034CA48[] = "tpl2_sysFONT_24_619.tpl";
-const char lbl_8034CA60[] = "tpl2_sysFONT_24_619_a.tpl";
-const char lbl_8034CA7C[] = "tpl2_sysFONT_24_620.tpl";
-const char lbl_8034CA94[] = "tpl2_sysFONT_24_620_a.tpl";
-const char lbl_8034CAB0[] = "tpl2_sysFONT_24_621.tpl";
-const char lbl_8034CAC8[] = "tpl2_sysFONT_24_621_a.tpl";
-const char lbl_8034CAE4[] = "tpl2_sysFONT_24_622.tpl";
-const char lbl_8034CAFC[] = "tpl2_sysFONT_24_622_a.tpl";
-const char lbl_8034CB18[] = "tpl2_sysFONT_24_623.tpl";
-const char lbl_8034CB30[] = "tpl2_sysFONT_24_623_a.tpl";
-const char lbl_8034CB4C[] = "tpl2_sysFONT_24_624.tpl";
-const char lbl_8034CB64[] = "tpl2_sysFONT_24_624_a.tpl";
-const char lbl_8034CB80[] = "tpl2_sysFONT_24_625.tpl";
-const char lbl_8034CB98[] = "tpl2_sysFONT_24_625_a.tpl";
-const char lbl_8034CBB4[] = "tpl2_sysFONT_24_626.tpl";
-const char lbl_8034CBCC[] = "tpl2_sysFONT_24_626_a.tpl";
-const char lbl_8034CBE8[] = "tpl2_sysFONT_24_627.tpl";
-const char lbl_8034CC00[] = "tpl2_sysFONT_24_627_a.tpl";
-const char lbl_8034CC1C[] = "tpl2_sysFONT_24_628.tpl";
-const char lbl_8034CC34[] = "tpl2_sysFONT_24_628_a.tpl";
-const char lbl_8034CC50[] = "tpl2_sysFONT_24_629.tpl";
-const char lbl_8034CC68[] = "tpl2_sysFONT_24_629_a.tpl";
-const char lbl_8034CC84[] = "tpl2_sysFONT_24_630.tpl";
-const char lbl_8034CC9C[] = "tpl2_sysFONT_24_630_a.tpl";
-const char lbl_8034CCB8[] = "tpl2_sysFONT_24_631.tpl";
-const char lbl_8034CCD0[] = "tpl2_sysFONT_24_631_a.tpl";
-const char lbl_8034CCEC[] = "tpl2_sysFONT_24_632.tpl";
-const char lbl_8034CD04[] = "tpl2_sysFONT_24_632_a.tpl";
-const char lbl_8034CD20[] = "tpl2_sysFONT_24_633.tpl";
-const char lbl_8034CD38[] = "tpl2_sysFONT_24_633_a.tpl";
-const char lbl_8034CD54[] = "tpl2_sysFONT_24_634.tpl";
-const char lbl_8034CD6C[] = "tpl2_sysFONT_24_634_a.tpl";
-const char lbl_8034CD88[] = "tpl2_sysFONT_24_635.tpl";
-const char lbl_8034CDA0[] = "tpl2_sysFONT_24_635_a.tpl";
-const char lbl_8034CDBC[] = "tpl2_sysFONT_24_636.tpl";
-const char lbl_8034CDD4[] = "tpl2_sysFONT_24_636_a.tpl";
-const char lbl_8034CDF0[] = "tpl2_sysFONT_24_637.tpl";
-const char lbl_8034CE08[] = "tpl2_sysFONT_24_637_a.tpl";
-const char lbl_8034CE24[] = "tpl2_sysFONT_24_638.tpl";
-const char lbl_8034CE3C[] = "tpl2_sysFONT_24_638_a.tpl";
-const char lbl_8034CE58[] = "tpl2_sysFONT_24_639.tpl";
-const char lbl_8034CE70[] = "tpl2_sysFONT_24_639_a.tpl";
-const char lbl_8034CE8C[] = "tpl2_sysFONT_24_640.tpl";
-const char lbl_8034CEA4[] = "tpl2_sysFONT_24_640_a.tpl";
-const char lbl_8034CEC0[] = "tpl2_sysFONT_24_641.tpl";
-const char lbl_8034CED8[] = "tpl2_sysFONT_24_641_a.tpl";
-const char lbl_8034CEF4[] = "tpl2_sysFONT_24_642.tpl";
-const char lbl_8034CF0C[] = "tpl2_sysFONT_24_642_a.tpl";
-const char lbl_8034CF28[] = "tpl2_sysFONT_24_643.tpl";
-const char lbl_8034CF40[] = "tpl2_sysFONT_24_643_a.tpl";
-const char lbl_8034CF5C[] = "tpl2_sysFONT_24_644.tpl";
-const char lbl_8034CF74[] = "tpl2_sysFONT_24_644_a.tpl";
-const char lbl_8034CF90[] = "tpl2_sysFONT_24_645.tpl";
-const char lbl_8034CFA8[] = "tpl2_sysFONT_24_645_a.tpl";
-const char lbl_8034CFC4[] = "tpl2_sysFONT_24_646.tpl";
-const char lbl_8034CFDC[] = "tpl2_sysFONT_24_646_a.tpl";
-const char lbl_8034CFF8[] = "tpl2_sysFONT_24_647.tpl";
-const char lbl_8034D010[] = "tpl2_sysFONT_24_647_a.tpl";
-const char lbl_8034D02C[] = "tpl2_sysFONT_24_648.tpl";
-const char lbl_8034D044[] = "tpl2_sysFONT_24_648_a.tpl";
-const char lbl_8034D060[] = "tpl2_sysFONT_24_649.tpl";
-const char lbl_8034D078[] = "tpl2_sysFONT_24_649_a.tpl";
-const char lbl_8034D094[] = "tpl2_sysFONT_24_650.tpl";
-const char lbl_8034D0AC[] = "tpl2_sysFONT_24_650_a.tpl";
-const char lbl_8034D0C8[] = "tpl2_sysFONT_24_651.tpl";
-const char lbl_8034D0E0[] = "tpl2_sysFONT_24_651_a.tpl";
-const char lbl_8034D0FC[] = "tpl2_sysFONT_24_652.tpl";
-const char lbl_8034D114[] = "tpl2_sysFONT_24_652_a.tpl";
-const char lbl_8034D130[] = "tpl2_sysFONT_24_653.tpl";
-const char lbl_8034D148[] = "tpl2_sysFONT_24_653_a.tpl";
-const char lbl_8034D164[] = "tpl2_sysFONT_24_654.tpl";
-const char lbl_8034D17C[] = "tpl2_sysFONT_24_654_a.tpl";
-const char lbl_8034D198[] = "tpl2_sysFONT_64_000.tpl";
-const char lbl_8034D1B0[] = "tpl2_sysFONT_64_000_a.tpl";
-const char lbl_8034D1CC[] = "tpl2_sysFONT_64_001.tpl";
-const char lbl_8034D1E4[] = "tpl2_sysFONT_64_001_a.tpl";
-const char lbl_8034D200[] = "tpl2_sysFONT_64_002.tpl";
-const char lbl_8034D218[] = "tpl2_sysFONT_64_002_a.tpl";
-const char lbl_8034D234[] = "tpl2_sysFONT_64_003.tpl";
-const char lbl_8034D24C[] = "tpl2_sysFONT_64_003_a.tpl";
-const char lbl_8034D268[] = "tpl2_sysFONT_64_004.tpl";
-const char lbl_8034D280[] = "tpl2_sysFONT_64_004_a.tpl";
-const char lbl_8034D29C[] = "tpl2_sysFONT_64_005.tpl";
-const char lbl_8034D2B4[] = "tpl2_sysFONT_64_005_a.tpl";
-const char lbl_8034D2D0[] = "tpl2_sysFONT_64_006.tpl";
-const char lbl_8034D2E8[] = "tpl2_sysFONT_64_006_a.tpl";
-const char lbl_8034D304[] = "tpl2_sysFONT_64_007.tpl";
-const char lbl_8034D31C[] = "tpl2_sysFONT_64_007_a.tpl";
-const char lbl_8034D338[] = "tpl2_sysFONT_64_008.tpl";
-const char lbl_8034D350[] = "tpl2_sysFONT_64_008_a.tpl";
-const char lbl_8034D36C[] = "tpl2_sysFONT_64_009.tpl";
-const char lbl_8034D384[] = "tpl2_sysFONT_64_009_a.tpl";
-const char lbl_8034D3A0[] = "tpl2_sysFONT_64_010.tpl";
-const char lbl_8034D3B8[] = "tpl2_sysFONT_64_010_a.tpl";
-const char lbl_8034D3D4[] = "tpl2_sysFONT_64_011.tpl";
-const char lbl_8034D3EC[] = "tpl2_sysFONT_64_011_a.tpl";
-const char lbl_8034D408[] = "tpl2_sysFONT_64_012.tpl";
-const char lbl_8034D420[] = "tpl2_sysFONT_64_012_a.tpl";
-const char lbl_8034D43C[] = "tpl2_sysFONT_64_013.tpl";
-const char lbl_8034D454[] = "tpl2_sysFONT_64_013_a.tpl";
-const char lbl_8034D470[] = "tpl2_sysFONT_64_014.tpl";
-const char lbl_8034D488[] = "tpl2_sysFONT_64_014_a.tpl";
-const char lbl_8034D4A4[] = "tpl2_sysFONT_64_015.tpl";
-const char lbl_8034D4BC[] = "tpl2_sysFONT_64_015_a.tpl";
-const char lbl_8034D4D8[] = "tpl2_sysFONT_64_016.tpl";
-const char lbl_8034D4F0[] = "tpl2_sysFONT_64_016_a.tpl";
-const char lbl_8034D50C[] = "tpl2_sysFONT_64_017.tpl";
-const char lbl_8034D524[] = "tpl2_sysFONT_64_017_a.tpl";
-const char lbl_8034D540[] = "tpl2_sysFONT_64_018.tpl";
-const char lbl_8034D558[] = "tpl2_sysFONT_64_018_a.tpl";
-const char lbl_8034D574[] = "tpl2_sysFONT_64_019.tpl";
-const char lbl_8034D58C[] = "tpl2_sysFONT_64_019_a.tpl";
-const char lbl_8034D5A8[] = "tpl2_sysFONT_64_020.tpl";
-const char lbl_8034D5C0[] = "tpl2_sysFONT_64_020_a.tpl";
-const char lbl_8034D5DC[] = "tpl2_sysFONT_64_021.tpl";
-const char lbl_8034D5F4[] = "tpl2_sysFONT_64_021_a.tpl";
-const char lbl_8034D610[] = "tpl2_sysFONT_64_022.tpl";
-const char lbl_8034D628[] = "tpl2_sysFONT_64_022_a.tpl";
-const char lbl_8034D644[] = "tpl2_sysFONT_64_023.tpl";
-const char lbl_8034D65C[] = "tpl2_sysFONT_64_023_a.tpl";
-const char lbl_8034D678[] = "tpl2_sysFONT_64_024.tpl";
-const char lbl_8034D690[] = "tpl2_sysFONT_64_024_a.tpl";
-const char lbl_8034D6AC[] = "tpl2_sysFONT_64_025.tpl";
-const char lbl_8034D6C4[] = "tpl2_sysFONT_64_025_a.tpl";
-const char lbl_8034D6E0[] = "tpl2_sysFONT_64_026.tpl";
-const char lbl_8034D6F8[] = "tpl2_sysFONT_64_026_a.tpl";
-const char lbl_8034D714[] = "tpl2_sysFONT_64_027.tpl";
-const char lbl_8034D72C[] = "tpl2_sysFONT_64_027_a.tpl";
-const char lbl_8034D748[] = "tpl2_sysFONT_64_028.tpl";
-const char lbl_8034D760[] = "tpl2_sysFONT_64_028_a.tpl";
-const char lbl_8034D77C[] = "tpl2_sysFONT_64_029.tpl";
-const char lbl_8034D794[] = "tpl2_sysFONT_64_029_a.tpl";
-const char lbl_8034D7B0[] = "tpl2_sysFONT_64_030.tpl";
-const char lbl_8034D7C8[] = "tpl2_sysFONT_64_030_a.tpl";
-const char lbl_8034D7E4[] = "tpl2_sysFONT_64_031.tpl";
-const char lbl_8034D7FC[] = "tpl2_sysFONT_64_031_a.tpl";
-const char lbl_8034D818[] = "tpl2_sysFONT_64_032.tpl";
-const char lbl_8034D830[] = "tpl2_sysFONT_64_032_a.tpl";
-const char lbl_8034D84C[] = "tpl2_sysFONT_64_033.tpl";
-const char lbl_8034D864[] = "tpl2_sysFONT_64_033_a.tpl";
-const char lbl_8034D880[] = "tpl2_sysFONT_64_034.tpl";
-const char lbl_8034D898[] = "tpl2_sysFONT_64_034_a.tpl";
-const char lbl_8034D8B4[] = "tpl2_sysFONT_64_035.tpl";
-const char lbl_8034D8CC[] = "tpl2_sysFONT_64_035_a.tpl";
-const char lbl_8034D8E8[] = "tpl2_sysFONT_64_036.tpl";
-const char lbl_8034D900[] = "tpl2_sysFONT_64_036_a.tpl";
-const char lbl_8034D91C[] = "tpl2_sysFONT_64_037.tpl";
-const char lbl_8034D934[] = "tpl2_sysFONT_64_037_a.tpl";
-const char lbl_8034D950[] = "tpl2_sysFONT_64_038.tpl";
-const char lbl_8034D968[] = "tpl2_sysFONT_64_038_a.tpl";
-const char lbl_8034D984[] = "tpl2_sysFONT_64_039.tpl";
-const char lbl_8034D99C[] = "tpl2_sysFONT_64_039_a.tpl";
-const char lbl_8034D9B8[] = "tpl2_sysFONT_64_040.tpl";
-const char lbl_8034D9D0[] = "tpl2_sysFONT_64_040_a.tpl";
-const char lbl_8034D9EC[] = "tpl2_sysFONT_64_041.tpl";
-const char lbl_8034DA04[] = "tpl2_sysFONT_64_041_a.tpl";
-const char lbl_8034DA20[] = "tpl2_sysFONT_64_042.tpl";
-const char lbl_8034DA38[] = "tpl2_sysFONT_64_042_a.tpl";
-const char lbl_8034DA54[] = "tpl2_sysFONT_64_043.tpl";
-const char lbl_8034DA6C[] = "tpl2_sysFONT_64_043_a.tpl";
-const char lbl_8034DA88[] = "tpl2_sysFONT_64_044.tpl";
-const char lbl_8034DAA0[] = "tpl2_sysFONT_64_044_a.tpl";
-const char lbl_8034DABC[] = "tpl2_sysFONT_64_045.tpl";
-const char lbl_8034DAD4[] = "tpl2_sysFONT_64_045_a.tpl";
-const char lbl_8034DAF0[] = "tpl2_sysFONT_64_046.tpl";
-const char lbl_8034DB08[] = "tpl2_sysFONT_64_046_a.tpl";
-const char lbl_8034DB24[] = "tpl2_sysFONT_64_047.tpl";
-const char lbl_8034DB3C[] = "tpl2_sysFONT_64_047_a.tpl";
-const char lbl_8034DB58[] = "tpl2_sysFONT_64_048.tpl";
-const char lbl_8034DB70[] = "tpl2_sysFONT_64_048_a.tpl";
-const char lbl_8034DB8C[] = "tpl2_sysFONT_64_049.tpl";
-const char lbl_8034DBA4[] = "tpl2_sysFONT_64_049_a.tpl";
-const char lbl_8034DBC0[] = "tpl2_sysFONT_64_050.tpl";
-const char lbl_8034DBD8[] = "tpl2_sysFONT_64_050_a.tpl";
-const char lbl_8034DBF4[] = "tpl2_sysFONT_64_051.tpl";
-const char lbl_8034DC0C[] = "tpl2_sysFONT_64_051_a.tpl";
-const char lbl_8034DC28[] = "tpl2_sysFONT_64_052.tpl";
-const char lbl_8034DC40[] = "tpl2_sysFONT_64_052_a.tpl";
-const char lbl_8034DC5C[] = "tpl2_sysFONT_64_053.tpl";
-const char lbl_8034DC74[] = "tpl2_sysFONT_64_053_a.tpl";
-const char lbl_8034DC90[] = "tpl2_sysFONT_64_054.tpl";
-const char lbl_8034DCA8[] = "tpl2_sysFONT_64_054_a.tpl";
-const char lbl_8034DCC4[] = "tpl2_sysFONT_64_055.tpl";
-const char lbl_8034DCDC[] = "tpl2_sysFONT_64_055_a.tpl";
-const char lbl_8034DCF8[] = "tpl2_sysFONT_64_056.tpl";
-const char lbl_8034DD10[] = "tpl2_sysFONT_64_056_a.tpl";
-const char lbl_8034DD2C[] = "tpl2_sysFONT_64_057.tpl";
-const char lbl_8034DD44[] = "tpl2_sysFONT_64_057_a.tpl";
-const char lbl_8034DD60[] = "tpl2_sysFONT_64_058.tpl";
-const char lbl_8034DD78[] = "tpl2_sysFONT_64_058_a.tpl";
-const char lbl_8034DD94[] = "tpl2_sysFONT_64_059.tpl";
-const char lbl_8034DDAC[] = "tpl2_sysFONT_64_059_a.tpl";
-const char lbl_8034DDC8[] = "tpl2_sysFONT_64_060.tpl";
-const char lbl_8034DDE0[] = "tpl2_sysFONT_64_060_a.tpl";
-const char lbl_8034DDFC[] = "tpl2_sysFONT_64_061.tpl";
-const char lbl_8034DE14[] = "tpl2_sysFONT_64_061_a.tpl";
-const char lbl_8034DE30[] = "tpl2_sysFONT_64_062.tpl";
-const char lbl_8034DE48[] = "tpl2_sysFONT_64_062_a.tpl";
-const char lbl_8034DE64[] = "tpl2_sysFONT_64_063.tpl";
-const char lbl_8034DE7C[] = "tpl2_sysFONT_64_063_a.tpl";
-const char lbl_8034DE98[] = "tpl2_sysFONT_64_064.tpl";
-const char lbl_8034DEB0[] = "tpl2_sysFONT_64_064_a.tpl";
-const char lbl_8034DECC[] = "tpl2_sysFONT_64_065.tpl";
-const char lbl_8034DEE4[] = "tpl2_sysFONT_64_065_a.tpl";
-const char lbl_8034DF00[] = "tpl2_sysFONT_64_066.tpl";
-const char lbl_8034DF18[] = "tpl2_sysFONT_64_066_a.tpl";
-const char lbl_8034DF34[] = "tpl2_sysFONT_64_067.tpl";
-const char lbl_8034DF4C[] = "tpl2_sysFONT_64_067_a.tpl";
-const char lbl_8034DF68[] = "tpl2_sysFONT_64_068.tpl";
-const char lbl_8034DF80[] = "tpl2_sysFONT_64_068_a.tpl";
-const char lbl_8034DF9C[] = "tpl2_sysFONT_64_069.tpl";
-const char lbl_8034DFB4[] = "tpl2_sysFONT_64_069_a.tpl";
-const char lbl_8034DFD0[] = "tpl2_sysFONT_64_070.tpl";
-const char lbl_8034DFE8[] = "tpl2_sysFONT_64_070_a.tpl";
-const char lbl_8034E004[] = "tpl2_sysFONT_64_071.tpl";
-const char lbl_8034E01C[] = "tpl2_sysFONT_64_071_a.tpl";
-const char lbl_8034E038[] = "tpl2_sysFONT_64_072.tpl";
-const char lbl_8034E050[] = "tpl2_sysFONT_64_072_a.tpl";
-const char lbl_8034E06C[] = "tpl2_sysFONT_64_073.tpl";
-const char lbl_8034E084[] = "tpl2_sysFONT_64_073_a.tpl";
-const char lbl_8034E0A0[] = "tpl2_sysFONT_64_074.tpl";
-const char lbl_8034E0B8[] = "tpl2_sysFONT_64_074_a.tpl";
-const char lbl_8034E0D4[] = "tpl2_sysFONT_64_075.tpl";
-const char lbl_8034E0EC[] = "tpl2_sysFONT_64_075_a.tpl";
-const char lbl_8034E108[] = "tpl2_sysFONT_64_076.tpl";
-const char lbl_8034E120[] = "tpl2_sysFONT_64_076_a.tpl";
-const char lbl_8034E13C[] = "tpl2_sysFONT_64_077.tpl";
-const char lbl_8034E154[] = "tpl2_sysFONT_64_077_a.tpl";
-const char lbl_8034E170[] = "tpl2_sysFONT_64_078.tpl";
-const char lbl_8034E188[] = "tpl2_sysFONT_64_078_a.tpl";
-const char lbl_8034E1A4[] = "tpl2_sysFONT_64_079.tpl";
-const char lbl_8034E1BC[] = "tpl2_sysFONT_64_079_a.tpl";
-const char lbl_8034E1D8[] = "tpl2_sysFONT_64_080.tpl";
-const char lbl_8034E1F0[] = "tpl2_sysFONT_64_080_a.tpl";
-const char lbl_8034E20C[] = "tpl2_sysFONT_64_081.tpl";
-const char lbl_8034E224[] = "tpl2_sysFONT_64_081_a.tpl";
-const char lbl_8034E240[] = "tpl2_sysFONT_64_082.tpl";
-const char lbl_8034E258[] = "tpl2_sysFONT_64_082_a.tpl";
-const char lbl_8034E274[] = "tpl2_sysFONT_64_083.tpl";
-const char lbl_8034E28C[] = "tpl2_sysFONT_64_083_a.tpl";
-const char lbl_8034E2A8[] = "tpl2_sysFONT_64_084.tpl";
-const char lbl_8034E2C0[] = "tpl2_sysFONT_64_084_a.tpl";
-const char lbl_8034E2DC[] = "tpl2_sysFONT_64_085.tpl";
-const char lbl_8034E2F4[] = "tpl2_sysFONT_64_085_a.tpl";
-const char lbl_8034E310[] = "tpl2_sysFONT_64_086.tpl";
-const char lbl_8034E328[] = "tpl2_sysFONT_64_086_a.tpl";
-const char lbl_8034E344[] = "tpl2_sysFONT_64_087.tpl";
-const char lbl_8034E35C[] = "tpl2_sysFONT_64_087_a.tpl";
-const char lbl_8034E378[] = "tpl2_sysFONT_64_088.tpl";
-const char lbl_8034E390[] = "tpl2_sysFONT_64_088_a.tpl";
-const char lbl_8034E3AC[] = "tpl2_sysFONT_64_089.tpl";
-const char lbl_8034E3C4[] = "tpl2_sysFONT_64_089_a.tpl";
-const char lbl_8034E3E0[] = "tpl2_sysFONT_64_090.tpl";
-const char lbl_8034E3F8[] = "tpl2_sysFONT_64_090_a.tpl";
-const char lbl_8034E414[] = "tpl2_sysFONT_64_091.tpl";
-const char lbl_8034E42C[] = "tpl2_sysFONT_64_091_a.tpl";
-const char lbl_8034E448[] = "tpl2_sysFONT_64_092.tpl";
-const char lbl_8034E460[] = "tpl2_sysFONT_64_092_a.tpl";
-const char lbl_8034E47C[] = "tpl2_sysFONT_64_093.tpl";
-const char lbl_8034E494[] = "tpl2_sysFONT_64_093_a.tpl";
-const char lbl_8034E4B0[] = "tpl2_sysFONT_64_094.tpl";
-const char lbl_8034E4C8[] = "tpl2_sysFONT_64_094_a.tpl";
-const char lbl_8034E4E4[] = "tpl2_sysFONT_64_095.tpl";
-const char lbl_8034E4FC[] = "tpl2_sysFONT_64_095_a.tpl";
-const char lbl_8034E518[] = "tpl2_sysFONT_64_096.tpl";
-const char lbl_8034E530[] = "tpl2_sysFONT_64_096_a.tpl";
-const char lbl_8034E54C[] = "tpl2_sysFONT_64_097.tpl";
-const char lbl_8034E564[] = "tpl2_sysFONT_64_097_a.tpl";
-const char lbl_8034E580[] = "tpl2_sysFONT_64_098.tpl";
-const char lbl_8034E598[] = "tpl2_sysFONT_64_098_a.tpl";
-const char lbl_8034E5B4[] = "tpl2_sysFONT_64_099.tpl";
-const char lbl_8034E5CC[] = "tpl2_sysFONT_64_099_a.tpl";
-const char lbl_8034E5E8[] = "tpl2_sysFONT_64_100.tpl";
-const char lbl_8034E600[] = "tpl2_sysFONT_64_100_a.tpl";
-const char lbl_8034E61C[] = "tpl2_sysFONT_64_101.tpl";
-const char lbl_8034E634[] = "tpl2_sysFONT_64_101_a.tpl";
-const char lbl_8034E650[] = "tpl2_sysFONT_64_102.tpl";
-const char lbl_8034E668[] = "tpl2_sysFONT_64_102_a.tpl";
-const char lbl_8034E684[] = "tpl2_sysFONT_64_103.tpl";
-const char lbl_8034E69C[] = "tpl2_sysFONT_64_103_a.tpl";
-const char lbl_8034E6B8[] = "tpl2_sysFONT_64_104.tpl";
-const char lbl_8034E6D0[] = "tpl2_sysFONT_64_104_a.tpl";
-const char lbl_8034E6EC[] = "tpl2_sysFONT_64_105.tpl";
-const char lbl_8034E704[] = "tpl2_sysFONT_64_105_a.tpl";
-const char lbl_8034E720[] = "tpl2_sysFONT_64_106.tpl";
-const char lbl_8034E738[] = "tpl2_sysFONT_64_106_a.tpl";
-const char lbl_8034E754[] = "tpl2_sysFONT_64_107.tpl";
-const char lbl_8034E76C[] = "tpl2_sysFONT_64_107_a.tpl";
-const char lbl_8034E788[] = "tpl2_sysFONT_64_108.tpl";
-const char lbl_8034E7A0[] = "tpl2_sysFONT_64_108_a.tpl";
-const char lbl_8034E7BC[] = "tpl2_sysFONT_64_109.tpl";
-const char lbl_8034E7D4[] = "tpl2_sysFONT_64_109_a.tpl";
-const char lbl_8034E7F0[] = "tpl2_sysFONT_64_110.tpl";
-const char lbl_8034E808[] = "tpl2_sysFONT_64_110_a.tpl";
-const char lbl_8034E824[] = "tpl2_sysFONT_64_111.tpl";
-const char lbl_8034E83C[] = "tpl2_sysFONT_64_111_a.tpl";
-const char lbl_8034E858[] = "tpl2_sysFONT_64_112.tpl";
-const char lbl_8034E870[] = "tpl2_sysFONT_64_112_a.tpl";
-const char lbl_8034E88C[] = "tpl2_sysFONT_64_113.tpl";
-const char lbl_8034E8A4[] = "tpl2_sysFONT_64_113_a.tpl";
-const char lbl_8034E8C0[] = "tpl2_sysFONT_64_114.tpl";
-const char lbl_8034E8D8[] = "tpl2_sysFONT_64_114_a.tpl";
-const char lbl_8034E8F4[] = "tpl2_sysFONT_64_115.tpl";
-const char lbl_8034E90C[] = "tpl2_sysFONT_64_115_a.tpl";
-const char lbl_8034E928[] = "tpl2_sysFONT_64_116.tpl";
-const char lbl_8034E940[] = "tpl2_sysFONT_64_116_a.tpl";
-const char lbl_8034E95C[] = "tpl2_sysFONT_64_117.tpl";
-const char lbl_8034E974[] = "tpl2_sysFONT_64_117_a.tpl";
-const char lbl_8034E990[] = "tpl2_sysFONT_64_118.tpl";
-const char lbl_8034E9A8[] = "tpl2_sysFONT_64_118_a.tpl";
-const char lbl_8034E9C4[] = "tpl2_sysFONT_64_119.tpl";
-const char lbl_8034E9DC[] = "tpl2_sysFONT_64_119_a.tpl";
-const char lbl_8034E9F8[] = "tpl2_sysFONT_64_120.tpl";
-const char lbl_8034EA10[] = "tpl2_sysFONT_64_120_a.tpl";
-const char lbl_8034EA2C[] = "tpl2_sysFONT_64_121.tpl";
-const char lbl_8034EA44[] = "tpl2_sysFONT_64_121_a.tpl";
-const char lbl_8034EA60[] = "tpl2_sysFONT_64_122.tpl";
-const char lbl_8034EA78[] = "tpl2_sysFONT_64_122_a.tpl";
-const char lbl_8034EA94[] = "tpl2_sysFONT_64_123.tpl";
-const char lbl_8034EAAC[] = "tpl2_sysFONT_64_123_a.tpl";
-const char lbl_8034EAC8[] = "tpl2_sysFONT_64_124.tpl";
-const char lbl_8034EAE0[] = "tpl2_sysFONT_64_124_a.tpl";
-const char lbl_8034EAFC[] = "tpl2_sysFONT_64_125.tpl";
-const char lbl_8034EB14[] = "tpl2_sysFONT_64_125_a.tpl";
-const char lbl_8034EB30[] = "tpl2_sysFONT_64_126.tpl";
-const char lbl_8034EB48[] = "tpl2_sysFONT_64_126_a.tpl";
-const char lbl_8034EB64[] = "tpl2_sysFONT_64_127.tpl";
-const char lbl_8034EB7C[] = "tpl2_sysFONT_64_127_a.tpl";
-const char lbl_8034EB98[] = "tpl2_sysFONT_64_128.tpl";
-const char lbl_8034EBB0[] = "tpl2_sysFONT_64_128_a.tpl";
-const char lbl_8034EBCC[] = "tpl2_sysFONT_64_129.tpl";
-const char lbl_8034EBE4[] = "tpl2_sysFONT_64_129_a.tpl";
-const char lbl_8034EC00[] = "tpl2_sysFONT_64_130.tpl";
-const char lbl_8034EC18[] = "tpl2_sysFONT_64_130_a.tpl";
-const char lbl_8034EC34[] = "tpl2_sysFONT_64_131.tpl";
-const char lbl_8034EC4C[] = "tpl2_sysFONT_64_131_a.tpl";
-const char lbl_8034EC68[] = "tpl2_sysFONT_64_132.tpl";
-const char lbl_8034EC80[] = "tpl2_sysFONT_64_132_a.tpl";
-const char lbl_8034EC9C[] = "tpl2_sysFONT_64_133.tpl";
-const char lbl_8034ECB4[] = "tpl2_sysFONT_64_133_a.tpl";
-const char lbl_8034ECD0[] = "tpl2_sysFONT_64_134.tpl";
-const char lbl_8034ECE8[] = "tpl2_sysFONT_64_134_a.tpl";
-const char lbl_8034ED04[] = "tpl2_sysFONT_64_135.tpl";
-const char lbl_8034ED1C[] = "tpl2_sysFONT_64_135_a.tpl";
-const char lbl_8034ED38[] = "tpl2_sysFONT_64_136.tpl";
-const char lbl_8034ED50[] = "tpl2_sysFONT_64_136_a.tpl";
-const char lbl_8034ED6C[] = "tpl2_sysFONT_64_137.tpl";
-const char lbl_8034ED84[] = "tpl2_sysFONT_64_137_a.tpl";
-const char lbl_8034EDA0[] = "tpl2_sysFONT_64_138.tpl";
-const char lbl_8034EDB8[] = "tpl2_sysFONT_64_138_a.tpl";
-const char lbl_8034EDD4[] = "tpl2_sysFONT_64_139.tpl";
-const char lbl_8034EDEC[] = "tpl2_sysFONT_64_139_a.tpl";
-const char lbl_8034EE08[] = "tpl2_sysFONT_64_140.tpl";
-const char lbl_8034EE20[] = "tpl2_sysFONT_64_140_a.tpl";
-const char lbl_8034EE3C[] = "tpl2_sysFONT_64_141.tpl";
-const char lbl_8034EE54[] = "tpl2_sysFONT_64_141_a.tpl";
-const char lbl_8034EE70[] = "tpl2_sysFONT_64_142.tpl";
-const char lbl_8034EE88[] = "tpl2_sysFONT_64_142_a.tpl";
-const char lbl_8034EEA4[] = "tpl2_sysFONT_64_143.tpl";
-const char lbl_8034EEBC[] = "tpl2_sysFONT_64_143_a.tpl";
-const char lbl_8034EED8[] = "tpl2_sysFONT_64_144.tpl";
-const char lbl_8034EEF0[] = "tpl2_sysFONT_64_144_a.tpl";
-const char lbl_8034EF0C[] = "tpl2_sysFONT_64_145.tpl";
-const char lbl_8034EF24[] = "tpl2_sysFONT_64_145_a.tpl";
-const char lbl_8034EF40[] = "tpl2_sysFONT_64_146.tpl";
-const char lbl_8034EF58[] = "tpl2_sysFONT_64_146_a.tpl";
-const char lbl_8034EF74[] = "tpl2_sysFONT_64_147.tpl";
-const char lbl_8034EF8C[] = "tpl2_sysFONT_64_147_a.tpl";
-const char lbl_8034EFA8[] = "tpl2_sysFONT_64_148.tpl";
-const char lbl_8034EFC0[] = "tpl2_sysFONT_64_148_a.tpl";
-const char lbl_8034EFDC[] = "tpl2_sysFONT_64_149.tpl";
-const char lbl_8034EFF4[] = "tpl2_sysFONT_64_149_a.tpl";
-const char lbl_8034F010[] = "tpl2_sysFONT_64_150.tpl";
-const char lbl_8034F028[] = "tpl2_sysFONT_64_150_a.tpl";
-const char lbl_8034F044[] = "tpl2_sysFONT_64_151.tpl";
-const char lbl_8034F05C[] = "tpl2_sysFONT_64_151_a.tpl";
-const char lbl_8034F078[] = "tpl2_sysFONT_64_152.tpl";
-const char lbl_8034F090[] = "tpl2_sysFONT_64_152_a.tpl";
-const char lbl_8034F0AC[] = "tpl2_sysFONT_64_153.tpl";
-const char lbl_8034F0C4[] = "tpl2_sysFONT_64_153_a.tpl";
-const char lbl_8034F0E0[] = "tpl2_sysFONT_64_154.tpl";
-const char lbl_8034F0F8[] = "tpl2_sysFONT_64_154_a.tpl";
-const char lbl_8034F114[] = "tpl2_sysFONT_64_155.tpl";
-const char lbl_8034F12C[] = "tpl2_sysFONT_64_155_a.tpl";
-const char lbl_8034F148[] = "tpl2_sysFONT_64_156.tpl";
-const char lbl_8034F160[] = "tpl2_sysFONT_64_156_a.tpl";
-const char lbl_8034F17C[] = "tpl2_sysFONT_64_157.tpl";
-const char lbl_8034F194[] = "tpl2_sysFONT_64_157_a.tpl";
-const char lbl_8034F1B0[] = "tpl2_sysFONT_64_158.tpl";
-const char lbl_8034F1C8[] = "tpl2_sysFONT_64_158_a.tpl";
-const char lbl_8034F1E4[] = "tpl2_sysFONT_64_159.tpl";
-const char lbl_8034F1FC[] = "tpl2_sysFONT_64_159_a.tpl";
-const char lbl_8034F218[] = "tpl2_sysFONT_64_160.tpl";
-const char lbl_8034F230[] = "tpl2_sysFONT_64_160_a.tpl";
-const char lbl_8034F24C[] = "tpl2_sysFONT_64_161.tpl";
-const char lbl_8034F264[] = "tpl2_sysFONT_64_161_a.tpl";
-const char lbl_8034F280[] = "tpl2_sysFONT_64_162.tpl";
-const char lbl_8034F298[] = "tpl2_sysFONT_64_162_a.tpl";
-const char lbl_8034F2B4[] = "tpl2_sysFONT_64_163.tpl";
-const char lbl_8034F2CC[] = "tpl2_sysFONT_64_163_a.tpl";
-const char lbl_8034F2E8[] = "tpl2_sysFONT_64_164.tpl";
-const char lbl_8034F300[] = "tpl2_sysFONT_64_164_a.tpl";
-const char lbl_8034F31C[] = "tpl2_sysFONT_64_165.tpl";
-const char lbl_8034F334[] = "tpl2_sysFONT_64_165_a.tpl";
-const char lbl_8034F350[] = "tpl2_sysFONT_64_166.tpl";
-const char lbl_8034F368[] = "tpl2_sysFONT_64_166_a.tpl";
-const char lbl_8034F384[] = "tpl2_sysFONT_64_167.tpl";
-const char lbl_8034F39C[] = "tpl2_sysFONT_64_167_a.tpl";
-const char lbl_8034F3B8[] = "tpl2_sysFONT_64_168.tpl";
-const char lbl_8034F3D0[] = "tpl2_sysFONT_64_168_a.tpl";
-const char lbl_8034F3EC[] = "tpl2_sysFONT_64_169.tpl";
-const char lbl_8034F404[] = "tpl2_sysFONT_64_169_a.tpl";
-const char lbl_8034F420[] = "tpl2_sysFONT_64_170.tpl";
-const char lbl_8034F438[] = "tpl2_sysFONT_64_170_a.tpl";
-const char lbl_8034F454[] = "tpl2_sysFONT_64_171.tpl";
-const char lbl_8034F46C[] = "tpl2_sysFONT_64_171_a.tpl";
-const char lbl_8034F488[] = "tpl2_sysFONT_64_172.tpl";
-const char lbl_8034F4A0[] = "tpl2_sysFONT_64_172_a.tpl";
-const char lbl_8034F4BC[] = "tpl2_sysFONT_64_173.tpl";
-const char lbl_8034F4D4[] = "tpl2_sysFONT_64_173_a.tpl";
-const char lbl_8034F4F0[] = "tpl2_sysFONT_64_174.tpl";
-const char lbl_8034F508[] = "tpl2_sysFONT_64_174_a.tpl";
-const char lbl_8034F524[] = "tpl2_sysFONT_64_175.tpl";
-const char lbl_8034F53C[] = "tpl2_sysFONT_64_175_a.tpl";
-const char lbl_8034F558[] = "tpl2_sysFONT_64_176.tpl";
-const char lbl_8034F570[] = "tpl2_sysFONT_64_176_a.tpl";
-const char lbl_8034F58C[] = "tpl2_sysFONT_64_177.tpl";
-const char lbl_8034F5A4[] = "tpl2_sysFONT_64_177_a.tpl";
-const char lbl_8034F5C0[] = "tpl2_sysFONT_64_178.tpl";
-const char lbl_8034F5D8[] = "tpl2_sysFONT_64_178_a.tpl";
-const char lbl_8034F5F4[] = "tpl2_sysFONT_64_179.tpl";
-const char lbl_8034F60C[] = "tpl2_sysFONT_64_179_a.tpl";
-const char lbl_8034F628[] = "tpl2_sysFONT_64_180.tpl";
-const char lbl_8034F640[] = "tpl2_sysFONT_64_180_a.tpl";
-const char lbl_8034F65C[] = "tpl2_sysFONT_64_181.tpl";
-const char lbl_8034F674[] = "tpl2_sysFONT_64_181_a.tpl";
-const char lbl_8034F690[] = "tpl2_sysFONT_64_182.tpl";
-const char lbl_8034F6A8[] = "tpl2_sysFONT_64_182_a.tpl";
-const char lbl_8034F6C4[] = "tpl2_sysFONT_64_183.tpl";
-const char lbl_8034F6DC[] = "tpl2_sysFONT_64_183_a.tpl";
-const char lbl_8034F6F8[] = "tpl2_sysFONT_64_184.tpl";
-const char lbl_8034F710[] = "tpl2_sysFONT_64_184_a.tpl";
-const char lbl_8034F72C[] = "tpl2_sysFONT_64_185.tpl";
-const char lbl_8034F744[] = "tpl2_sysFONT_64_185_a.tpl";
-const char lbl_8034F760[] = "tpl2_sysFONT_64_186.tpl";
-const char lbl_8034F778[] = "tpl2_sysFONT_64_186_a.tpl";
-const char lbl_8034F794[] = "tpl2_sysFONT_64_187.tpl";
-const char lbl_8034F7AC[] = "tpl2_sysFONT_64_187_a.tpl";
-const char lbl_8034F7C8[] = "tpl2_sysFONT_64_188.tpl";
-const char lbl_8034F7E0[] = "tpl2_sysFONT_64_188_a.tpl";
-const char lbl_8034F7FC[] = "tpl2_sysFONT_64_189.tpl";
-const char lbl_8034F814[] = "tpl2_sysFONT_64_189_a.tpl";
-const char lbl_8034F830[] = "tpl2_sysFONT_64_190.tpl";
-const char lbl_8034F848[] = "tpl2_sysFONT_64_190_a.tpl";
-const char lbl_8034F864[] = "tpl2_sysFONT_64_191.tpl";
-const char lbl_8034F87C[] = "tpl2_sysFONT_64_191_a.tpl";
-const char lbl_8034F898[] = "tpl2_sysFONT_64_192.tpl";
-const char lbl_8034F8B0[] = "tpl2_sysFONT_64_192_a.tpl";
-const char lbl_8034F8CC[] = "tpl2_sysFONT_64_193.tpl";
-const char lbl_8034F8E4[] = "tpl2_sysFONT_64_193_a.tpl";
-const char lbl_8034F900[] = "tpl2_sysFONT_64_194.tpl";
-const char lbl_8034F918[] = "tpl2_sysFONT_64_194_a.tpl";
-const char lbl_8034F934[] = "tpl2_sysFONT_64_195.tpl";
-const char lbl_8034F94C[] = "tpl2_sysFONT_64_195_a.tpl";
-const char lbl_8034F968[] = "tpl2_sysFONT_64_196.tpl";
-const char lbl_8034F980[] = "tpl2_sysFONT_64_196_a.tpl";
-const char lbl_8034F99C[] = "tpl2_sysFONT_64_197.tpl";
-const char lbl_8034F9B4[] = "tpl2_sysFONT_64_197_a.tpl";
-const char lbl_8034F9D0[] = "tpl2_sysFONT_64_198.tpl";
-const char lbl_8034F9E8[] = "tpl2_sysFONT_64_198_a.tpl";
-const char lbl_8034FA04[] = "tpl2_sysFONT_64_199.tpl";
-const char lbl_8034FA1C[] = "tpl2_sysFONT_64_199_a.tpl";
-const char lbl_8034FA38[] = "tpl2_sysFONT_64_200.tpl";
-const char lbl_8034FA50[] = "tpl2_sysFONT_64_200_a.tpl";
-const char lbl_8034FA6C[] = "tpl2_sysFONT_64_201.tpl";
-const char lbl_8034FA84[] = "tpl2_sysFONT_64_201_a.tpl";
-const char lbl_8034FAA0[] = "tpl2_sysFONT_64_202.tpl";
-const char lbl_8034FAB8[] = "tpl2_sysFONT_64_202_a.tpl";
-const char lbl_8034FAD4[] = "tpl2_sysFONT_64_203.tpl";
-const char lbl_8034FAEC[] = "tpl2_sysFONT_64_203_a.tpl";
-const char lbl_8034FB08[] = "tpl2_sysFONT_64_204.tpl";
-const char lbl_8034FB20[] = "tpl2_sysFONT_64_204_a.tpl";
-const char lbl_8034FB3C[] = "tpl2_sysFONT_64_205.tpl";
-const char lbl_8034FB54[] = "tpl2_sysFONT_64_205_a.tpl";
-const char lbl_8034FB70[] = "tpl2_sysFONT_64_206.tpl";
-const char lbl_8034FB88[] = "tpl2_sysFONT_64_206_a.tpl";
-const char lbl_8034FBA4[] = "tpl2_sysFONT_64_207.tpl";
-const char lbl_8034FBBC[] = "tpl2_sysFONT_64_207_a.tpl";
-const char lbl_8034FBD8[] = "tpl2_sysFONT_64_208.tpl";
-const char lbl_8034FBF0[] = "tpl2_sysFONT_64_208_a.tpl";
-const char lbl_8034FC0C[] = "tpl2_sysFONT_64_209.tpl";
-const char lbl_8034FC24[] = "tpl2_sysFONT_64_209_a.tpl";
-const char lbl_8034FC40[] = "tpl2_sysFONT_64_210.tpl";
-const char lbl_8034FC58[] = "tpl2_sysFONT_64_210_a.tpl";
-const char lbl_8034FC74[] = "tpl2_sysFONT_64_211.tpl";
-const char lbl_8034FC8C[] = "tpl2_sysFONT_64_211_a.tpl";
-const char lbl_8034FCA8[] = "tpl2_sysFONT_64_212.tpl";
-const char lbl_8034FCC0[] = "tpl2_sysFONT_64_212_a.tpl";
-const char lbl_8034FCDC[] = "tpl2_sysFONT_64_213.tpl";
-const char lbl_8034FCF4[] = "tpl2_sysFONT_64_213_a.tpl";
-const char lbl_8034FD10[] = "tpl2_sysFONT_64_214.tpl";
-const char lbl_8034FD28[] = "tpl2_sysFONT_64_214_a.tpl";
-const char lbl_8034FD44[] = "tpl2_sysFONT_64_215.tpl";
-const char lbl_8034FD5C[] = "tpl2_sysFONT_64_215_a.tpl";
-const char lbl_8034FD78[] = "tpl2_sysFONT_64_216.tpl";
-const char lbl_8034FD90[] = "tpl2_sysFONT_64_216_a.tpl";
-const char lbl_8034FDAC[] = "tpl2_sysFONT_64_217.tpl";
-const char lbl_8034FDC4[] = "tpl2_sysFONT_64_217_a.tpl";
-const char lbl_8034FDE0[] = "tpl2_sysFONT_64_218.tpl";
-const char lbl_8034FDF8[] = "tpl2_sysFONT_64_218_a.tpl";
-const char lbl_8034FE14[] = "tpl2_sysFONT_64_219.tpl";
-const char lbl_8034FE2C[] = "tpl2_sysFONT_64_219_a.tpl";
-const char lbl_8034FE48[] = "tpl2_sysFONT_64_220.tpl";
-const char lbl_8034FE60[] = "tpl2_sysFONT_64_220_a.tpl";
-const char lbl_8034FE7C[] = "tpl2_sysFONT_64_221.tpl";
-const char lbl_8034FE94[] = "tpl2_sysFONT_64_221_a.tpl";
-const char lbl_8034FEB0[] = "tpl2_sysFONT_64_222.tpl";
-const char lbl_8034FEC8[] = "tpl2_sysFONT_64_222_a.tpl";
-const char lbl_8034FEE4[] = "tpl2_sysFONT_64_223.tpl";
-const char lbl_8034FEFC[] = "tpl2_sysFONT_64_223_a.tpl";
-const char lbl_8034FF18[] = "tpl2_sysFONT_64_224.tpl";
-const char lbl_8034FF30[] = "tpl2_sysFONT_64_224_a.tpl";
-const char lbl_8034FF4C[] = "tpl2_sysFONT_64_225.tpl";
-const char lbl_8034FF64[] = "tpl2_sysFONT_64_225_a.tpl";
-const char lbl_8034FF80[] = "tpl2_sysFONT_64_226.tpl";
-const char lbl_8034FF98[] = "tpl2_sysFONT_64_226_a.tpl";
-const char lbl_8034FFB4[] = "tpl2_sysFONT_64_227.tpl";
-const char lbl_8034FFCC[] = "tpl2_sysFONT_64_227_a.tpl";
-const char lbl_8034FFE8[] = "tpl2_sysFONT_64_228.tpl";
-const char lbl_80350000[] = "tpl2_sysFONT_64_228_a.tpl";
-const char lbl_8035001C[] = "tpl2_sysFONT_64_229.tpl";
-const char lbl_80350034[] = "tpl2_sysFONT_64_229_a.tpl";
-const char lbl_80350050[] = "tpl2_sysFONT_64_230.tpl";
-const char lbl_80350068[] = "tpl2_sysFONT_64_230_a.tpl";
-const char lbl_80350084[] = "tpl2_sysFONT_64_231.tpl";
-const char lbl_8035009C[] = "tpl2_sysFONT_64_231_a.tpl";
-const char lbl_803500B8[] = "tpl2_sysFONT_64_232.tpl";
-const char lbl_803500D0[] = "tpl2_sysFONT_64_232_a.tpl";
-const char lbl_803500EC[] = "tpl2_sysFONT_64_233.tpl";
-const char lbl_80350104[] = "tpl2_sysFONT_64_233_a.tpl";
-const char lbl_80350120[] = "tpl2_sysFONT_64_234.tpl";
-const char lbl_80350138[] = "tpl2_sysFONT_64_234_a.tpl";
-const char lbl_80350154[] = "tpl2_sysFONT_64_235.tpl";
-const char lbl_8035016C[] = "tpl2_sysFONT_64_235_a.tpl";
-const char lbl_80350188[] = "tpl2_sysFONT_64_236.tpl";
-const char lbl_803501A0[] = "tpl2_sysFONT_64_236_a.tpl";
-const char lbl_803501BC[] = "tpl2_sysFONT_64_237.tpl";
-const char lbl_803501D4[] = "tpl2_sysFONT_64_237_a.tpl";
-const char lbl_803501F0[] = "tpl2_sysFONT_64_238.tpl";
-const char lbl_80350208[] = "tpl2_sysFONT_64_238_a.tpl";
-const char lbl_80350224[] = "tpl2_sysFONT_64_239.tpl";
-const char lbl_8035023C[] = "tpl2_sysFONT_64_239_a.tpl";
-const char lbl_80350258[] = "tpl2_sysFONT_64_240.tpl";
-const char lbl_80350270[] = "tpl2_sysFONT_64_240_a.tpl";
-const char lbl_8035028C[] = "tpl2_sysFONT_64_241.tpl";
-const char lbl_803502A4[] = "tpl2_sysFONT_64_241_a.tpl";
-const char lbl_803502C0[] = "tpl2_sysFONT_64_242.tpl";
-const char lbl_803502D8[] = "tpl2_sysFONT_64_242_a.tpl";
-const char lbl_803502F4[] = "tpl2_sysFONT_64_243.tpl";
-const char lbl_8035030C[] = "tpl2_sysFONT_64_243_a.tpl";
-const char lbl_80350328[] = "tpl2_sysFONT_64_244.tpl";
-const char lbl_80350340[] = "tpl2_sysFONT_64_244_a.tpl";
-const char lbl_8035035C[] = "tpl2_sysFONT_64_245.tpl";
-const char lbl_80350374[] = "tpl2_sysFONT_64_245_a.tpl";
-const char lbl_80350390[] = "tpl2_sysFONT_64_246.tpl";
-const char lbl_803503A8[] = "tpl2_sysFONT_64_246_a.tpl";
-const char lbl_803503C4[] = "tpl2_sysFONT_64_247.tpl";
-const char lbl_803503DC[] = "tpl2_sysFONT_64_247_a.tpl";
-const char lbl_803503F8[] = "tpl2_sysFONT_64_248.tpl";
-const char lbl_80350410[] = "tpl2_sysFONT_64_248_a.tpl";
-const char lbl_8035042C[] = "tpl2_sysFONT_64_249.tpl";
-const char lbl_80350444[] = "tpl2_sysFONT_64_249_a.tpl";
-const char lbl_80350460[] = "tpl2_sysFONT_64_250.tpl";
-const char lbl_80350478[] = "tpl2_sysFONT_64_250_a.tpl";
-const char lbl_80350494[] = "tpl2_sysFONT_64_251.tpl";
-const char lbl_803504AC[] = "tpl2_sysFONT_64_251_a.tpl";
-const char lbl_803504C8[] = "tpl2_target_line.tpl";
-const char lbl_803504E0[] = "tpl2_TIME_UP.tpl";
-const char lbl_803504F4[] = "tpl2_TIME_UP_a.tpl";
-const void *const kResourcePathTable[4804] = {
-    (void *)&lbl_80332678,
-    (void *)&lbl_80332684,
-    (void *)&lbl_80332698,
-    (void *)&lbl_803326AC,
-    (void *)&lbl_803326C4,
-    (void *)&lbl_803326D8,
-    (void *)&lbl_803326EC,
-    (void *)&lbl_80332700,
-    (void *)&lbl_80332714,
-    (void *)&lbl_80332728,
-    (void *)&lbl_8033273C,
-    (void *)&lbl_80332750,
-    (void *)&lbl_80332764,
-    (void *)&lbl_80332778,
-    (void *)&lbl_8033278C,
-    (void *)&lbl_803327A0,
-    (void *)&lbl_803327B4,
-    (void *)&lbl_803327C8,
-    (void *)&lbl_803327DC,
-    (void *)&lbl_803327F0,
-    (void *)&lbl_80332804,
-    (void *)&lbl_80332818,
-    (void *)&lbl_8033282C,
-    (void *)&lbl_80332840,
-    (void *)&lbl_80332854,
-    (void *)&lbl_80332868,
-    (void *)&lbl_80332874,
-    (void *)&lbl_80332884,
-    (void *)&lbl_80332894,
-    (void *)&lbl_803328A4,
-    (void *)&lbl_803328BC,
-    (void *)&lbl_803328D0,
-    (void *)&lbl_803328E8,
-    (void *)&lbl_803328FC,
-    (void *)&lbl_80332910,
-    (void *)&lbl_80332924,
-    (void *)&lbl_8033293C,
-    (void *)&lbl_80332950,
-    (void *)&lbl_80332964,
-    (void *)&lbl_80332978,
-    (void *)&lbl_8033298C,
-    (void *)&lbl_80332998,
-    (void *)&lbl_803329A8,
-    (void *)&lbl_803329BC,
-    (void *)&lbl_803329D0,
-    (void *)&lbl_803329E8,
-    (void *)&lbl_80332A00,
-    (void *)&lbl_80332A18,
-    (void *)&lbl_80332A30,
-    (void *)&lbl_80332A44,
-    (void *)&lbl_80332A5C,
-    (void *)&lbl_80332A70,
-    (void *)&lbl_80332A88,
-    (void *)&lbl_80332AA0,
-    (void *)&lbl_80332AB8,
-    (void *)&lbl_80332AC8,
-    (void *)&lbl_80332ADC,
-    (void *)&lbl_80332AF0,
-    (void *)&lbl_80332B0C,
-    (void *)&lbl_80332B28,
-    (void *)&lbl_80332B44,
-    (void *)&lbl_80332B54,
-    (void *)&lbl_80332B64,
-    (void *)&lbl_80332B78,
-    (void *)&lbl_80332B90,
-    (void *)&lbl_80332BA8,
-    (void *)&lbl_80332BC0,
-    (void *)&lbl_80332BD8,
-    (void *)&lbl_80332BF0,
-    (void *)&lbl_80332C08,
-    (void *)&lbl_80332C20,
-    (void *)&lbl_80332C38,
-    (void *)&lbl_80332C50,
-    (void *)&lbl_80332C68,
-    (void *)&lbl_80332C80,
-    (void *)&lbl_80332C98,
-    (void *)&lbl_80332CB0,
-    (void *)&lbl_80332CCC,
-    (void *)&lbl_80332CE4,
-    (void *)&lbl_80332D00,
-    (void *)&lbl_80332D1C,
-    (void *)&lbl_80332D38,
-    (void *)&lbl_80332D54,
-    (void *)&lbl_80332D70,
-    (void *)&lbl_80332D8C,
-    (void *)&lbl_80332DA8,
-    (void *)&lbl_80332DC4,
-    (void *)&lbl_80332DE0,
-    (void *)&lbl_80332DFC,
-    (void *)&lbl_80332E18,
-    (void *)&lbl_80332E34,
-    (void *)&lbl_80332E4C,
-    (void *)&lbl_80332E64,
-    (void *)&lbl_80332E7C,
-    (void *)&lbl_80332E94,
-    (void *)&lbl_80332EAC,
-    (void *)&lbl_80332EC4,
-    (void *)&lbl_80332EDC,
-    (void *)&lbl_80332EF4,
-    (void *)&lbl_80332F0C,
-    (void *)&lbl_80332F24,
-    (void *)&lbl_80332F34,
-    (void *)&lbl_80332F50,
-    (void *)&lbl_80332F64,
-    (void *)&lbl_80332F74,
-    (void *)&lbl_80332F84,
-    (void *)&lbl_80332F90,
-    (void *)&lbl_80332FA4,
-    (void *)&lbl_80332FB8,
-    (void *)&lbl_80332FCC,
-    (void *)&lbl_80332FD8,
-    (void *)&lbl_80332FE8,
-    (void *)&lbl_80332FF8,
-    (void *)&lbl_80333008,
-    (void *)&lbl_80333018,
-    (void *)&lbl_80333024,
-    (void *)&lbl_80333030,
-    (void *)&lbl_80333040,
-    (void *)&lbl_80333050,
-    (void *)&lbl_80333060,
-    (void *)&lbl_80333070,
-    (void *)&lbl_8033307C,
-    (void *)&lbl_80333088,
-    (void *)&lbl_80333098,
-    (void *)&lbl_803330A8,
-    (void *)&lbl_803330B8,
-    (void *)&lbl_803330CC,
-    (void *)&lbl_803330E0,
-    (void *)&lbl_803330F4,
-    (void *)&lbl_80333104,
-    (void *)&lbl_80333114,
-    (void *)&lbl_80333124,
-    (void *)&lbl_80333134,
-    (void *)&lbl_80333148,
-    (void *)&lbl_8033315C,
-    (void *)&lbl_80333174,
-    (void *)&lbl_80333188,
-    (void *)&lbl_8033319C,
-    (void *)&lbl_803331B0,
-    (void *)&lbl_803331C4,
-    (void *)&lbl_803331D8,
-    (void *)&lbl_803331EC,
-    (void *)&lbl_80333200,
-    (void *)&lbl_8033321C,
-    (void *)&lbl_80333230,
-    (void *)&lbl_80333244,
-    (void *)&lbl_80333258,
-    (void *)&lbl_8033326C,
-    (void *)&lbl_80333280,
-    (void *)&lbl_80333294,
-    (void *)&lbl_803332A8,
-    (void *)&lbl_803332BC,
-    (void *)&lbl_803332D0,
-    (void *)&lbl_803332E8,
-    (void *)&lbl_80333304,
-    (void *)&lbl_80333320,
-    (void *)&lbl_8033333C,
-    (void *)&lbl_80333358,
-    (void *)&lbl_80333374,
-    (void *)&lbl_80333390,
-    (void *)&lbl_803333AC,
-    (void *)&lbl_803333C8,
-    (void *)&lbl_803333E4,
-    (void *)&lbl_80333400,
-    (void *)&lbl_8033341C,
-    (void *)&lbl_80333438,
-    (void *)&lbl_80333458,
-    (void *)&lbl_80333478,
-    (void *)&lbl_80333498,
-    (void *)&lbl_803334B8,
-    (void *)&lbl_803334D8,
-    (void *)&lbl_803334F8,
-    (void *)&lbl_8033350C,
-    (void *)&lbl_80333524,
-    (void *)&lbl_8033353C,
-    (void *)&lbl_80333554,
-    (void *)&lbl_8033356C,
-    (void *)&lbl_80333584,
-    (void *)&lbl_8033359C,
-    (void *)&lbl_803335B4,
-    (void *)&lbl_803335CC,
-    (void *)&lbl_803335E4,
-    (void *)&lbl_803335F4,
-    (void *)&lbl_80333604,
-    (void *)&lbl_80333614,
-    (void *)&lbl_80333620,
-    (void *)&lbl_80333630,
-    (void *)&lbl_80333644,
-    (void *)&lbl_80333660,
-    (void *)&lbl_8033367C,
-    (void *)&lbl_80333698,
-    (void *)&lbl_803336A4,
-    (void *)&lbl_803336B0,
-    (void *)&lbl_803336C0,
-    (void *)&lbl_803336D0,
-    (void *)&lbl_803336E0,
-    (void *)&lbl_803336F0,
-    (void *)&lbl_80333700,
-    (void *)&lbl_80333710,
-    (void *)&lbl_80333720,
-    (void *)&lbl_80333730,
-    (void *)&lbl_80333740,
-    (void *)&lbl_80333750,
-    (void *)&lbl_80333760,
-    (void *)&lbl_80333770,
-    (void *)&lbl_80333780,
-    (void *)&lbl_80333790,
-    (void *)&lbl_803337A0,
-    (void *)&lbl_803337B0,
-    (void *)&lbl_803337C0,
-    (void *)&lbl_803337D0,
-    (void *)&lbl_803337E0,
-    (void *)&lbl_803337F0,
-    (void *)&lbl_80333800,
-    (void *)&lbl_80333810,
-    (void *)&lbl_80333820,
-    (void *)&lbl_80333830,
-    (void *)&lbl_80333840,
-    (void *)&lbl_80333850,
-    (void *)&lbl_80333860,
-    (void *)&lbl_80333870,
-    (void *)&lbl_80333880,
-    (void *)&lbl_80333890,
-    (void *)&lbl_803338A0,
-    (void *)&lbl_803338B0,
-    (void *)&lbl_803338C0,
-    (void *)&lbl_803338D0,
-    (void *)&lbl_803338E0,
-    (void *)&lbl_803338F0,
-    (void *)&lbl_80333900,
-    (void *)&lbl_80333910,
-    (void *)&lbl_80333920,
-    (void *)&lbl_80333930,
-    (void *)&lbl_80333948,
-    (void *)&lbl_80333960,
-    (void *)&lbl_80333978,
-    (void *)&lbl_80333990,
-    (void *)&lbl_803339A8,
-    (void *)&lbl_803339C0,
-    (void *)&lbl_803339D8,
-    (void *)&lbl_803339F0,
-    (void *)&lbl_80333A08,
-    (void *)&lbl_80333A20,
-    (void *)&lbl_80333A38,
-    (void *)&lbl_80333A50,
-    (void *)&lbl_80333A68,
-    (void *)&lbl_80333A80,
-    (void *)&lbl_80333A98,
-    (void *)&lbl_80333AB0,
-    (void *)&lbl_80333AC8,
-    (void *)&lbl_80333AE0,
-    (void *)&lbl_80333AF8,
-    (void *)&lbl_80333B10,
-    (void *)&lbl_80333B28,
-    (void *)&lbl_80333B40,
-    (void *)&lbl_80333B58,
-    (void *)&lbl_80333B70,
-    (void *)&lbl_80333B88,
-    (void *)&lbl_80333BA0,
-    (void *)&lbl_80333BB8,
-    (void *)&lbl_80333BD0,
-    (void *)&lbl_80333BE8,
-    (void *)&lbl_80333C00,
-    (void *)&lbl_80333C18,
-    (void *)&lbl_80333C30,
-    (void *)&lbl_80333C48,
-    (void *)&lbl_80333C60,
-    (void *)&lbl_80333C78,
-    (void *)&lbl_80333C90,
-    (void *)&lbl_80333CA8,
-    (void *)&lbl_80333CC0,
-    (void *)&lbl_80333CD8,
-    (void *)&lbl_80333CF0,
-    (void *)&lbl_80333D08,
-    (void *)&lbl_80333D20,
-    (void *)&lbl_80333D38,
-    (void *)&lbl_80333D50,
-    (void *)&lbl_80333D68,
-    (void *)&lbl_80333D80,
-    (void *)&lbl_80333D98,
-    (void *)&lbl_80333DB0,
-    (void *)&lbl_80333DC0,
-    (void *)&lbl_80333DD4,
-    (void *)&lbl_80333DEC,
-    (void *)&lbl_80333E04,
-    (void *)&lbl_80333E1C,
-    (void *)&lbl_80333E34,
-    (void *)&lbl_80333E4C,
-    (void *)&lbl_80333E64,
-    (void *)&lbl_80333E7C,
-    (void *)&lbl_80333E94,
-    (void *)&lbl_80333EAC,
-    (void *)&lbl_80333EC4,
-    (void *)&lbl_80333EDC,
-    (void *)&lbl_80333EF4,
-    (void *)&lbl_80333F0C,
-    (void *)&lbl_80333F24,
-    (void *)&lbl_80333F3C,
-    (void *)&lbl_80333F54,
-    (void *)&lbl_80333F6C,
-    (void *)&lbl_80333F84,
-    (void *)&lbl_80333F9C,
-    (void *)&lbl_80333FB4,
-    (void *)&lbl_80333FCC,
-    (void *)&lbl_80333FE4,
-    (void *)&lbl_80333FFC,
-    (void *)&lbl_80334014,
-    (void *)&lbl_8033402C,
-    (void *)&lbl_80334044,
-    (void *)&lbl_80334054,
-    (void *)&lbl_8033406C,
-    (void *)&lbl_80334084,
-    (void *)&lbl_8033409C,
-    (void *)&lbl_803340B4,
-    (void *)&lbl_803340CC,
-    (void *)&lbl_803340E4,
-    (void *)&lbl_803340FC,
-    (void *)&lbl_80334114,
-    (void *)&lbl_8033412C,
-    (void *)&tpl,
-    (void *)&lbl_80334154,
-    (void *)&lbl_8033416C,
-    (void *)&lbl_80334178,
-    (void *)&lbl_80334188,
-    (void *)&lbl_8033419C,
-    (void *)&lbl_803341B0,
-    (void *)&lbl_803341CC,
-    (void *)&lbl_803341D8,
-    (void *)&lbl_803341F4,
-    (void *)&lbl_8033420C,
-    (void *)&lbl_80334224,
-    (void *)&lbl_8033423C,
-    (void *)&lbl_80334254,
-    (void *)&lbl_80334270,
-    (void *)&lbl_8033428C,
-    (void *)&lbl_803342A8,
-    (void *)&lbl_803342C4,
-    (void *)&lbl_803342E0,
-    (void *)&lbl_803342FC,
-    (void *)&lbl_80334318,
-    (void *)&lbl_80334338,
-    (void *)&lbl_8033435C,
-    (void *)&lbl_8033437C,
-    (void *)&lbl_803343A0,
-    (void *)&lbl_803343BC,
-    (void *)&lbl_803343DC,
-    (void *)&lbl_803343F4,
-    (void *)&lbl_8033440C,
-    (void *)&lbl_80334428,
-    (void *)&lbl_80334448,
-    (void *)&lbl_80334464,
-    (void *)&lbl_80334484,
-    (void *)&lbl_803344A0,
-    (void *)&lbl_803344BC,
-    (void *)&lbl_803344D8,
-    (void *)&lbl_803344F4,
-    (void *)&lbl_80334514,
-    (void *)&lbl_80334538,
-    (void *)&lbl_80334558,
-    (void *)&lbl_80334570,
-    (void *)&lbl_8033458C,
-    (void *)&lbl_803345A4,
-    (void *)&lbl_803345C0,
-    (void *)&lbl_803345D8,
-    (void *)&lbl_803345F0,
-    (void *)&lbl_80334608,
-    (void *)&lbl_80334624,
-    (void *)&lbl_8033463C,
-    (void *)&lbl_80334658,
-    (void *)&lbl_80334670,
-    (void *)&lbl_80334688,
-    (void *)&lbl_803346A0,
-    (void *)&lbl_803346B8,
-    (void *)&lbl_803346D0,
-    (void *)&lbl_803346E8,
-    (void *)&lbl_80334700,
-    (void *)&lbl_80334718,
-    (void *)&lbl_80334730,
-    (void *)&lbl_80334748,
-    (void *)&lbl_80334760,
-    (void *)&lbl_80334778,
-    (void *)&lbl_80334790,
-    (void *)&lbl_803347A8,
-    (void *)&lbl_803347C0,
-    (void *)&lbl_803347D8,
-    (void *)&lbl_803347F0,
-    (void *)&lbl_80334808,
-    (void *)&lbl_80334820,
-    (void *)&lbl_80334838,
-    (void *)&lbl_80334850,
-    (void *)&lbl_80334868,
-    (void *)&lbl_80334880,
-    (void *)&lbl_80334898,
-    (void *)&lbl_803348B0,
-    (void *)&lbl_803348C8,
-    (void *)&lbl_803348E0,
-    (void *)&lbl_803348F8,
-    (void *)&lbl_80334910,
-    (void *)&lbl_80334928,
-    (void *)&lbl_80334940,
-    (void *)&lbl_80334958,
-    (void *)&lbl_80334970,
-    (void *)&lbl_80334988,
-    (void *)&lbl_803349A0,
-    (void *)&lbl_803349B8,
-    (void *)&lbl_803349D0,
-    (void *)&lbl_803349E8,
-    (void *)&lbl_80334A00,
-    (void *)&lbl_80334A18,
-    (void *)&lbl_80334A30,
-    (void *)&lbl_80334A48,
-    (void *)&lbl_80334A60,
-    (void *)&lbl_80334A78,
-    (void *)&lbl_80334A90,
-    (void *)&lbl_80334AA8,
-    (void *)&lbl_80334AC0,
-    (void *)&lbl_80334AD8,
-    (void *)&lbl_80334AF0,
-    (void *)&lbl_80334B08,
-    (void *)&lbl_80334B20,
-    (void *)&lbl_80334B38,
-    (void *)&lbl_80334B50,
-    (void *)&lbl_80334B68,
-    (void *)&lbl_80334B80,
-    (void *)&lbl_80334B98,
-    (void *)&lbl_80334BB0,
-    (void *)&lbl_80334BC8,
-    (void *)&lbl_80334BE0,
-    (void *)&lbl_80334BF8,
-    (void *)&lbl_80334C10,
-    (void *)&lbl_80334C28,
-    (void *)&lbl_80334C40,
-    (void *)&lbl_80334C58,
-    (void *)&lbl_80334C70,
-    (void *)&lbl_80334C88,
-    (void *)&lbl_80334CA0,
-    (void *)&lbl_80334CB8,
-    (void *)&lbl_80334CD0,
-    (void *)&lbl_80334CE8,
-    (void *)&lbl_80334D00,
-    (void *)&lbl_80334D18,
-    (void *)&lbl_80334D30,
-    (void *)&lbl_80334D48,
-    (void *)&lbl_80334D60,
-    (void *)&lbl_80334D78,
-    (void *)&lbl_80334D90,
-    (void *)&lbl_80334DA8,
-    (void *)&lbl_80334DC0,
-    (void *)&lbl_80334DD8,
-    (void *)&lbl_80334DF0,
-    (void *)&lbl_80334E08,
-    (void *)&lbl_80334E20,
-    (void *)&lbl_80334E38,
-    (void *)&lbl_80334E50,
-    (void *)&lbl_80334E68,
-    (void *)&lbl_80334E80,
-    (void *)&lbl_80334E98,
-    (void *)&lbl_80334EB0,
-    (void *)&lbl_80334EC8,
-    (void *)&lbl_80334EE0,
-    (void *)&lbl_80334EF8,
-    (void *)&lbl_80334F10,
-    (void *)&lbl_80334F28,
-    (void *)&lbl_80334F40,
-    (void *)&lbl_80334F58,
-    (void *)&lbl_80334F70,
-    (void *)&lbl_80334F88,
-    (void *)&lbl_80334FA0,
-    (void *)&lbl_80334FB8,
-    (void *)&lbl_80334FD0,
-    (void *)&lbl_80334FE8,
-    (void *)&lbl_80335000,
-    (void *)&lbl_80335018,
-    (void *)&lbl_80335030,
-    (void *)&lbl_80335048,
-    (void *)&lbl_80335060,
-    (void *)&lbl_80335078,
-    (void *)&lbl_80335094,
-    (void *)&lbl_803350B0,
-    (void *)&lbl_803350CC,
-    (void *)&lbl_803350E8,
-    (void *)&lbl_80335104,
-    (void *)&lbl_80335120,
-    (void *)&lbl_8033513C,
-    (void *)&lbl_80335158,
-    (void *)&lbl_80335174,
-    (void *)&lbl_80335190,
-    (void *)&lbl_803351AC,
-    (void *)&lbl_803351C8,
-    (void *)&lbl_803351E4,
-    (void *)&lbl_80335200,
-    (void *)&lbl_8033521C,
-    (void *)&lbl_80335238,
-    (void *)&lbl_80335254,
-    (void *)&lbl_80335270,
-    (void *)&lbl_8033528C,
-    (void *)&lbl_803352A8,
-    (void *)&lbl_803352C4,
-    (void *)&lbl_803352E0,
-    (void *)&lbl_803352FC,
-    (void *)&lbl_80335318,
-    (void *)&lbl_80335334,
-    (void *)&lbl_80335350,
-    (void *)&lbl_8033536C,
-    (void *)&lbl_80335388,
-    (void *)&lbl_803353A4,
-    (void *)&lbl_803353C0,
-    (void *)&lbl_803353DC,
-    (void *)&lbl_803353F8,
-    (void *)&lbl_80335414,
-    (void *)&lbl_80335430,
-    (void *)&lbl_8033544C,
-    (void *)&lbl_80335468,
-    (void *)&lbl_80335484,
-    (void *)&lbl_803354A0,
-    (void *)&lbl_803354BC,
-    (void *)&lbl_803354D8,
-    (void *)&lbl_803354F4,
-    (void *)&lbl_80335510,
-    (void *)&lbl_8033552C,
-    (void *)&lbl_80335548,
-    (void *)&lbl_80335564,
-    (void *)&lbl_80335580,
-    (void *)&lbl_8033559C,
-    (void *)&lbl_803355B8,
-    (void *)&lbl_803355D4,
-    (void *)&lbl_803355F0,
-    (void *)&lbl_8033560C,
-    (void *)&lbl_80335628,
-    (void *)&lbl_80335644,
-    (void *)&lbl_80335660,
-    (void *)&lbl_8033567C,
-    (void *)&lbl_80335698,
-    (void *)&lbl_803356B4,
-    (void *)&lbl_803356D0,
-    (void *)&lbl_803356EC,
-    (void *)&lbl_80335708,
-    (void *)&lbl_80335724,
-    (void *)&lbl_80335740,
-    (void *)&lbl_8033575C,
-    (void *)&lbl_80335778,
-    (void *)&lbl_80335794,
-    (void *)&lbl_803357B0,
-    (void *)&lbl_803357CC,
-    (void *)&lbl_803357E8,
-    (void *)&lbl_80335800,
-    (void *)&lbl_8033581C,
-    (void *)&lbl_8033582C,
-    (void *)&lbl_8033583C,
-    (void *)&lbl_80335850,
-    (void *)&lbl_80335860,
-    (void *)&lbl_80335874,
-    (void *)&lbl_80335884,
-    (void *)&lbl_80335898,
-    (void *)&lbl_803358B0,
-    (void *)&lbl_803358C8,
-    (void *)&lbl_803358E0,
-    (void *)&lbl_803358F8,
-    (void *)&lbl_80335910,
-    (void *)&lbl_80335928,
-    (void *)&lbl_80335940,
-    (void *)&lbl_80335958,
-    (void *)&lbl_80335970,
-    (void *)&lbl_80335988,
-    (void *)&lbl_803359A0,
-    (void *)&lbl_803359B8,
-    (void *)&lbl_803359D0,
-    (void *)&lbl_803359E8,
-    (void *)&lbl_80335A00,
-    (void *)&lbl_80335A18,
-    (void *)&lbl_80335A30,
-    (void *)&lbl_80335A48,
-    (void *)&lbl_80335A60,
-    (void *)&lbl_80335A78,
-    (void *)&lbl_80335A94,
-    (void *)&lbl_80335AAC,
-    (void *)&lbl_80335AC8,
-    (void *)&lbl_80335AE0,
-    (void *)&lbl_80335AF8,
-    (void *)&lbl_80335B10,
-    (void *)&lbl_80335B28,
-    (void *)&lbl_80335B40,
-    (void *)&lbl_80335B58,
-    (void *)&lbl_80335B70,
-    (void *)&lbl_80335B88,
-    (void *)&lbl_80335BA0,
-    (void *)&lbl_80335BB8,
-    (void *)&lbl_80335BD0,
-    (void *)&lbl_80335BE8,
-    (void *)&lbl_80335C00,
-    (void *)&lbl_80335C18,
-    (void *)&lbl_80335C30,
-    (void *)&lbl_80335C48,
-    (void *)&lbl_80335C60,
-    (void *)&lbl_80335C78,
-    (void *)&lbl_80335C90,
-    (void *)&lbl_80335CA8,
-    (void *)&lbl_80335CC0,
-    (void *)&lbl_80335CD8,
-    (void *)&lbl_80335CF0,
-    (void *)&lbl_80335D08,
-    (void *)&lbl_80335D20,
-    (void *)&lbl_80335D38,
-    (void *)&lbl_80335D50,
-    (void *)&lbl_80335D68,
-    (void *)&lbl_80335D84,
-    (void *)&lbl_80335DA0,
-    (void *)&lbl_80335DBC,
-    (void *)&lbl_80335DD8,
-    (void *)&lbl_80335DF8,
-    (void *)&lbl_80335E14,
-    (void *)&lbl_80335E30,
-    (void *)&lbl_80335E50,
-    (void *)&lbl_80335E6C,
-    (void *)&lbl_80335E84,
-    (void *)&lbl_80335E9C,
-    (void *)&lbl_80335EB8,
-    (void *)&lbl_80335ECC,
-    (void *)&lbl_80335EE4,
-    (void *)&lbl_80335F00,
-    (void *)&lbl_80335F1C,
-    (void *)&lbl_80335F3C,
-    (void *)&lbl_80335F58,
-    (void *)&lbl_80335F78,
-    (void *)&lbl_80335F94,
-    (void *)&lbl_80335FB4,
-    (void *)&lbl_80335FD0,
-    (void *)&lbl_80335FEC,
-    (void *)&lbl_80336008,
-    (void *)&lbl_80336028,
-    (void *)&lbl_80336044,
-    (void *)&lbl_80336060,
-    (void *)&lbl_8033607C,
-    (void *)&lbl_80336098,
-    (void *)&lbl_803360B4,
-    (void *)&lbl_803360D0,
-    (void *)&lbl_803360EC,
-    (void *)&lbl_80336108,
-    (void *)&lbl_80336124,
-    (void *)&lbl_80336140,
-    (void *)&lbl_80336160,
-    (void *)&lbl_80336180,
-    (void *)&lbl_803361A0,
-    (void *)&lbl_803361C0,
-    (void *)&lbl_803361DC,
-    (void *)&lbl_803361F8,
-    (void *)&lbl_80336210,
-    (void *)&lbl_8033622C,
-    (void *)&lbl_80336248,
-    (void *)&lbl_80336268,
-    (void *)&lbl_80336280,
-    (void *)&lbl_8033629C,
-    (void *)&lbl_803362B8,
-    (void *)&lbl_803362CC,
-    (void *)&lbl_803362E4,
-    (void *)&lbl_803362FC,
-    (void *)&lbl_80336314,
-    (void *)&lbl_8033632C,
-    (void *)&lbl_80336344,
-    (void *)&lbl_8033635C,
-    (void *)&lbl_80336374,
-    (void *)&lbl_8033638C,
-    (void *)&lbl_803363A0,
-    (void *)&lbl_803363B8,
-    (void *)&lbl_803363CC,
-    (void *)&lbl_803363E0,
-    (void *)&lbl_803363F8,
-    (void *)&lbl_80336414,
-    (void *)&lbl_8033642C,
-    (void *)&lbl_80336448,
-    (void *)&lbl_80336460,
-    (void *)&lbl_8033647C,
-    (void *)&lbl_80336498,
-    (void *)&lbl_803364B4,
-    (void *)&lbl_803364CC,
-    (void *)&lbl_803364E8,
-    (void *)&lbl_80336500,
-    (void *)&lbl_8033651C,
-    (void *)&lbl_80336534,
-    (void *)&lbl_80336550,
-    (void *)&lbl_80336568,
-    (void *)&lbl_80336584,
-    (void *)&lbl_8033659C,
-    (void *)&lbl_803365B8,
-    (void *)&lbl_803365D0,
-    (void *)&lbl_803365EC,
-    (void *)&lbl_80336604,
-    (void *)&lbl_80336620,
-    (void *)&lbl_80336638,
-    (void *)&lbl_80336654,
-    (void *)&lbl_8033666C,
-    (void *)&lbl_80336688,
-    (void *)&lbl_8033669C,
-    (void *)&lbl_803366B0,
-    (void *)&lbl_803366D0,
-    (void *)&lbl_803366F0,
-    (void *)&lbl_8033670C,
-    (void *)&lbl_80336728,
-    (void *)&lbl_8033673C,
-    (void *)&lbl_80336750,
-    (void *)&lbl_8033676C,
-    (void *)&lbl_8033678C,
-    (void *)&lbl_803367A4,
-    (void *)&lbl_803367C0,
-    (void *)&lbl_803367DC,
-    (void *)&lbl_803367F8,
-    (void *)&lbl_8033680C,
-    (void *)&lbl_80336824,
-    (void *)&lbl_8033683C,
-    (void *)&lbl_80336858,
-    (void *)&lbl_80336870,
-    (void *)&lbl_8033688C,
-    (void *)&lbl_803368A8,
-    (void *)&lbl_803368C4,
-    (void *)&lbl_803368E0,
-    (void *)&lbl_80336900,
-    (void *)&lbl_8033691C,
-    (void *)&lbl_8033693C,
-    (void *)&lbl_80336958,
-    (void *)&lbl_80336978,
-    (void *)&lbl_80336994,
-    (void *)&lbl_803369B4,
-    (void *)&lbl_803369D0,
-    (void *)&lbl_803369F0,
-    (void *)&lbl_80336A08,
-    (void *)&lbl_80336A20,
-    (void *)&lbl_80336A38,
-    (void *)&lbl_80336A54,
-    (void *)&lbl_80336A6C,
-    (void *)&lbl_80336A88,
-    (void *)&lbl_80336AA4,
-    (void *)&lbl_80336AC0,
-    (void *)&lbl_80336ADC,
-    (void *)&lbl_80336AF4,
-    (void *)&lbl_80336B10,
-    (void *)&lbl_80336B28,
-    (void *)&lbl_80336B40,
-    (void *)&lbl_80336B58,
-    (void *)&lbl_80336B70,
-    (void *)&lbl_80336B84,
-    (void *)&lbl_80336B9C,
-    (void *)&lbl_80336BB0,
-    (void *)&lbl_80336BC8,
-    (void *)&lbl_80336BE4,
-    (void *)&lbl_80336C00,
-    (void *)&lbl_80336C20,
-    (void *)&lbl_80336C44,
-    (void *)&lbl_80336C58,
-    (void *)&lbl_80336C70,
-    (void *)&lbl_80336C88,
-    (void *)&lbl_80336CA4,
-    (void *)&lbl_80336CC0,
-    (void *)&lbl_80336CD8,
-    (void *)&lbl_80336CF0,
-    (void *)&lbl_80336D0C,
-    (void *)&lbl_80336D28,
-    (void *)&lbl_80336D44,
-    (void *)&lbl_80336D64,
-    (void *)&lbl_80336D80,
-    (void *)&lbl_80336D9C,
-    (void *)&lbl_80336DB8,
-    (void *)&lbl_80336DD4,
-    (void *)&lbl_80336DF0,
-    (void *)&lbl_80336E10,
-    (void *)&lbl_80336E2C,
-    (void *)&lbl_80336E4C,
-    (void *)&lbl_80336E68,
-    (void *)&lbl_80336E88,
-    (void *)&lbl_80336EA4,
-    (void *)&lbl_80336EC4,
-    (void *)&lbl_80336EE0,
-    (void *)&lbl_80336F00,
-    (void *)&lbl_80336F1C,
-    (void *)&lbl_80336F3C,
-    (void *)&lbl_80336F58,
-    (void *)&lbl_80336F78,
-    (void *)&lbl_80336F94,
-    (void *)&lbl_80336FB4,
-    (void *)&lbl_80336FD0,
-    (void *)&lbl_80336FF0,
-    (void *)&lbl_8033700C,
-    (void *)&lbl_8033702C,
-    (void *)&lbl_80337048,
-    (void *)&lbl_80337068,
-    (void *)&lbl_80337084,
-    (void *)&lbl_803370A4,
-    (void *)&lbl_803370C0,
-    (void *)&lbl_803370E0,
-    (void *)&lbl_803370FC,
-    (void *)&lbl_8033711C,
-    (void *)&lbl_80337138,
-    (void *)&lbl_80337158,
-    (void *)&lbl_80337174,
-    (void *)&lbl_80337194,
-    (void *)&lbl_803371AC,
-    (void *)&lbl_803371C8,
-    (void *)&lbl_803371E0,
-    (void *)&lbl_803371F8,
-    (void *)&lbl_80337218,
-    (void *)&lbl_80337238,
-    (void *)&lbl_80337258,
-    (void *)&lbl_80337278,
-    (void *)&lbl_80337294,
-    (void *)&lbl_803372B0,
-    (void *)&lbl_803372CC,
-    (void *)&lbl_803372EC,
-    (void *)&lbl_80337304,
-    (void *)&lbl_8033731C,
-    (void *)&lbl_80337338,
-    (void *)&lbl_80337354,
-    (void *)&lbl_8033736C,
-    (void *)&lbl_80337384,
-    (void *)&lbl_8033739C,
-    (void *)&lbl_803373B8,
-    (void *)&lbl_803373D8,
-    (void *)&lbl_803373F4,
-    (void *)&lbl_80337410,
-    (void *)&lbl_80337428,
-    (void *)&lbl_80337440,
-    (void *)&lbl_80337458,
-    (void *)&lbl_80337474,
-    (void *)&lbl_80337490,
-    (void *)&lbl_803374AC,
-    (void *)&lbl_803374BC,
-    (void *)&lbl_803374CC,
-    (void *)&lbl_803374E4,
-    (void *)&lbl_80337500,
-    (void *)&lbl_80337514,
-    (void *)&lbl_8033752C,
-    (void *)&lbl_80337540,
-    (void *)&lbl_80337554,
-    (void *)&lbl_80337568,
-    (void *)&lbl_8033757C,
-    (void *)&lbl_80337590,
-    (void *)&lbl_803375A4,
-    (void *)&lbl_803375B8,
-    (void *)&lbl_803375CC,
-    (void *)&lbl_803375E0,
-    (void *)&lbl_803375F4,
-    (void *)&lbl_80337608,
-    (void *)&lbl_8033761C,
-    (void *)&lbl_80337630,
-    (void *)&lbl_80337644,
-    (void *)&lbl_80337658,
-    (void *)&lbl_8033766C,
-    (void *)&lbl_80337680,
-    (void *)&lbl_80337694,
-    (void *)&lbl_803376A8,
-    (void *)&lbl_803376BC,
-    (void *)&lbl_803376D0,
-    (void *)&lbl_803376E4,
-    (void *)&lbl_803376F8,
-    (void *)&lbl_8033770C,
-    (void *)&lbl_80337720,
-    (void *)&lbl_80337734,
-    (void *)&lbl_80337748,
-    (void *)&lbl_8033775C,
-    (void *)&lbl_80337770,
-    (void *)&lbl_80337784,
-    (void *)&lbl_80337798,
-    (void *)&lbl_803377AC,
-    (void *)&lbl_803377C0,
-    (void *)&lbl_803377D4,
-    (void *)&lbl_803377E8,
-    (void *)&lbl_803377FC,
-    (void *)&lbl_80337810,
-    (void *)&lbl_80337824,
-    (void *)&lbl_80337838,
-    (void *)&lbl_8033784C,
-    (void *)&lbl_80337860,
-    (void *)&lbl_80337874,
-    (void *)&lbl_80337888,
-    (void *)&lbl_8033789C,
-    (void *)&lbl_803378B0,
-    (void *)&lbl_803378C4,
-    (void *)&lbl_803378D8,
-    (void *)&lbl_803378EC,
-    (void *)&lbl_80337900,
-    (void *)&lbl_80337914,
-    (void *)&lbl_80337928,
-    (void *)&lbl_8033793C,
-    (void *)&lbl_80337950,
-    (void *)&lbl_80337964,
-    (void *)&lbl_80337978,
-    (void *)&lbl_8033798C,
-    (void *)&lbl_803379A0,
-    (void *)&lbl_803379B4,
-    (void *)&lbl_803379C8,
-    (void *)&lbl_803379DC,
-    (void *)&lbl_803379F0,
-    (void *)&lbl_80337A04,
-    (void *)&lbl_80337A18,
-    (void *)&lbl_80337A2C,
-    (void *)&lbl_80337A40,
-    (void *)&lbl_80337A54,
-    (void *)&lbl_80337A68,
-    (void *)&lbl_80337A7C,
-    (void *)&lbl_80337A90,
-    (void *)&lbl_80337AA4,
-    (void *)&lbl_80337AB8,
-    (void *)&lbl_80337ACC,
-    (void *)&lbl_80337AE0,
-    (void *)&lbl_80337AF4,
-    (void *)&lbl_80337B08,
-    (void *)&lbl_80337B1C,
-    (void *)&lbl_80337B30,
-    (void *)&lbl_80337B44,
-    (void *)&lbl_80337B58,
-    (void *)&lbl_80337B6C,
-    (void *)&lbl_80337B80,
-    (void *)&lbl_80337B94,
-    (void *)&lbl_80337BA8,
-    (void *)&lbl_80337BBC,
-    (void *)&lbl_80337BD0,
-    (void *)&lbl_80337BE4,
-    (void *)&lbl_80337BF8,
-    (void *)&lbl_80337C0C,
-    (void *)&lbl_80337C20,
-    (void *)&lbl_80337C34,
-    (void *)&lbl_80337C48,
-    (void *)&lbl_80337C5C,
-    (void *)&lbl_80337C70,
-    (void *)&lbl_80337C84,
-    (void *)&lbl_80337C98,
-    (void *)&lbl_80337CAC,
-    (void *)&lbl_80337CC0,
-    (void *)&lbl_80337CD4,
-    (void *)&lbl_80337CE8,
-    (void *)&lbl_80337CFC,
-    (void *)&lbl_80337D10,
-    (void *)&lbl_80337D24,
-    (void *)&lbl_80337D38,
-    (void *)&lbl_80337D4C,
-    (void *)&lbl_80337D60,
-    (void *)&lbl_80337D74,
-    (void *)&lbl_80337D88,
-    (void *)&lbl_80337D9C,
-    (void *)&lbl_80337DB0,
-    (void *)&lbl_80337DC4,
-    (void *)&lbl_80337DD8,
-    (void *)&lbl_80337DEC,
-    (void *)&lbl_80337E00,
-    (void *)&lbl_80337E14,
-    (void *)&lbl_80337E28,
-    (void *)&lbl_80337E3C,
-    (void *)&lbl_80337E50,
-    (void *)&lbl_80337E64,
-    (void *)&lbl_80337E78,
-    (void *)&lbl_80337E8C,
-    (void *)&lbl_80337EA0,
-    (void *)&lbl_80337EB4,
-    (void *)&lbl_80337EC8,
-    (void *)&lbl_80337EDC,
-    (void *)&lbl_80337EF0,
-    (void *)&lbl_80337F04,
-    (void *)&lbl_80337F18,
-    (void *)&lbl_80337F2C,
-    (void *)&lbl_80337F40,
-    (void *)&lbl_80337F54,
-    (void *)&lbl_80337F68,
-    (void *)&lbl_80337F7C,
-    (void *)&lbl_80337F90,
-    (void *)&lbl_80337FA4,
-    (void *)&lbl_80337FB8,
-    (void *)&lbl_80337FCC,
-    (void *)&lbl_80337FE0,
-    (void *)&lbl_80337FF4,
-    (void *)&lbl_80338008,
-    (void *)&lbl_8033801C,
-    (void *)&lbl_80338030,
-    (void *)&lbl_80338044,
-    (void *)&lbl_80338058,
-    (void *)&lbl_8033806C,
-    (void *)&lbl_80338080,
-    (void *)&lbl_80338094,
-    (void *)&lbl_803380A8,
-    (void *)&lbl_803380BC,
-    (void *)&lbl_803380D0,
-    (void *)&lbl_803380E4,
-    (void *)&lbl_803380F8,
-    (void *)&lbl_8033810C,
-    (void *)&lbl_80338120,
-    (void *)&lbl_80338134,
-    (void *)&lbl_80338148,
-    (void *)&lbl_8033815C,
-    (void *)&lbl_80338170,
-    (void *)&lbl_80338184,
-    (void *)&lbl_80338198,
-    (void *)&lbl_803381AC,
-    (void *)&lbl_803381C8,
-    (void *)&lbl_803381E8,
-    (void *)&lbl_80338208,
-    (void *)&lbl_80338224,
-    (void *)&lbl_80338244,
-    (void *)&lbl_80338260,
-    (void *)&lbl_80338280,
-    (void *)&lbl_8033829C,
-    (void *)&lbl_803382B8,
-    (void *)&lbl_803382D4,
-    (void *)&lbl_803382F4,
-    (void *)&lbl_80338314,
-    (void *)&lbl_80338334,
-    (void *)&lbl_80338350,
-    (void *)&lbl_80338370,
-    (void *)&lbl_80338390,
-    (void *)&lbl_803383B0,
-    (void *)&lbl_803383D0,
-    (void *)&lbl_803383F0,
-    (void *)&lbl_8033840C,
-    (void *)&lbl_8033842C,
-    (void *)&lbl_80338448,
-    (void *)&lbl_80338464,
-    (void *)&lbl_80338480,
-    (void *)&lbl_803384A0,
-    (void *)&lbl_803384BC,
-    (void *)&lbl_803384D8,
-    (void *)&lbl_803384F4,
-    (void *)&lbl_8033850C,
-    (void *)&lbl_80338524,
-    (void *)&lbl_8033853C,
-    (void *)&lbl_80338554,
-    (void *)&lbl_8033856C,
-    (void *)&lbl_80338584,
-    (void *)&lbl_8033859C,
-    (void *)&lbl_803385B4,
-    (void *)&lbl_803385CC,
-    (void *)&lbl_803385E4,
-    (void *)&lbl_803385FC,
-    (void *)&lbl_80338610,
-    (void *)&lbl_80338628,
-    (void *)&lbl_80338644,
-    (void *)&lbl_80338660,
-    (void *)&lbl_80338678,
-    (void *)&lbl_80338694,
-    (void *)&lbl_803386AC,
-    (void *)&lbl_803386C8,
-    (void *)&lbl_803386E4,
-    (void *)&lbl_80338700,
-    (void *)&lbl_8033871C,
-    (void *)&lbl_80338738,
-    (void *)&lbl_80338754,
-    (void *)&lbl_80338770,
-    (void *)&lbl_8033878C,
-    (void *)&lbl_803387AC,
-    (void *)&lbl_803387C8,
-    (void *)&lbl_803387E4,
-    (void *)&lbl_80338800,
-    (void *)&lbl_8033881C,
-    (void *)&lbl_80338838,
-    (void *)&lbl_80338854,
-    (void *)&lbl_80338870,
-    (void *)&lbl_8033888C,
-    (void *)&lbl_803388A8,
-    (void *)&lbl_803388C4,
-    (void *)&lbl_803388E0,
-    (void *)&lbl_803388FC,
-    (void *)&lbl_80338918,
-    (void *)&lbl_80338934,
-    (void *)&lbl_80338948,
-    (void *)&lbl_80338960,
-    (void *)&lbl_80338980,
-    (void *)&lbl_803389A0,
-    (void *)&lbl_803389BC,
-    (void *)&lbl_803389DC,
-    (void *)&lbl_803389F0,
-    (void *)&lbl_80338A08,
-    (void *)&lbl_80338A24,
-    (void *)&lbl_80338A44,
-    (void *)&lbl_80338A5C,
-    (void *)&lbl_80338A78,
-    (void *)&lbl_80338A94,
-    (void *)&lbl_80338AB0,
-    (void *)&lbl_80338AC8,
-    (void *)&lbl_80338AE0,
-    (void *)&lbl_80338AFC,
-    (void *)&lbl_80338B18,
-    (void *)&lbl_80338B34,
-    (void *)&lbl_80338B50,
-    (void *)&lbl_80338B6C,
-    (void *)&lbl_80338B88,
-    (void *)&lbl_80338BA4,
-    (void *)&lbl_80338BC4,
-    (void *)&lbl_80338BE0,
-    (void *)&lbl_80338C00,
-    (void *)&lbl_80338C1C,
-    (void *)&lbl_80338C3C,
-    (void *)&lbl_80338C5C,
-    (void *)&lbl_80338C7C,
-    (void *)&lbl_80338C9C,
-    (void *)&lbl_80338CBC,
-    (void *)&lbl_80338CD4,
-    (void *)&lbl_80338CF0,
-    (void *)&lbl_80338D08,
-    (void *)&lbl_80338D24,
-    (void *)&lbl_80338D3C,
-    (void *)&lbl_80338D58,
-    (void *)&lbl_80338D74,
-    (void *)&lbl_80338D90,
-    (void *)&lbl_80338DAC,
-    (void *)&lbl_80338DC4,
-    (void *)&lbl_80338DE0,
-    (void *)&lbl_80338DF8,
-    (void *)&lbl_80338E14,
-    (void *)&lbl_80338E2C,
-    (void *)&lbl_80338E48,
-    (void *)&lbl_80338E60,
-    (void *)&lbl_80338E78,
-    (void *)&lbl_80338E90,
-    (void *)&lbl_80338EA8,
-    (void *)&lbl_80338EC4,
-    (void *)&lbl_80338EE0,
-    (void *)&lbl_80338F00,
-    (void *)&lbl_80338F24,
-    (void *)&lbl_80338F38,
-    (void *)&lbl_80338F50,
-    (void *)&lbl_80338F68,
-    (void *)&lbl_80338F80,
-    (void *)&lbl_80338F9C,
-    (void *)&lbl_80338FB8,
-    (void *)&lbl_80338FD4,
-    (void *)&lbl_80338FEC,
-    (void *)&lbl_80339008,
-    (void *)&lbl_80339024,
-    (void *)&lbl_80339040,
-    (void *)&lbl_8033905C,
-    (void *)&lbl_8033907C,
-    (void *)&lbl_80339098,
-    (void *)&lbl_803390B4,
-    (void *)&lbl_803390D0,
-    (void *)&lbl_803390EC,
-    (void *)&lbl_8033910C,
-    (void *)&lbl_8033912C,
-    (void *)&lbl_8033914C,
-    (void *)&lbl_8033916C,
-    (void *)&lbl_8033918C,
-    (void *)&lbl_803391AC,
-    (void *)&lbl_803391CC,
-    (void *)&lbl_803391EC,
-    (void *)&lbl_8033920C,
-    (void *)&lbl_8033922C,
-    (void *)&lbl_8033924C,
-    (void *)&lbl_8033926C,
-    (void *)&lbl_8033928C,
-    (void *)&lbl_803392AC,
-    (void *)&lbl_803392CC,
-    (void *)&lbl_803392EC,
-    (void *)&lbl_8033930C,
-    (void *)&lbl_8033932C,
-    (void *)&lbl_8033934C,
-    (void *)&lbl_8033936C,
-    (void *)&lbl_8033938C,
-    (void *)&lbl_803393AC,
-    (void *)&lbl_803393CC,
-    (void *)&lbl_803393EC,
-    (void *)&lbl_8033940C,
-    (void *)&lbl_8033942C,
-    (void *)&lbl_8033944C,
-    (void *)&lbl_8033946C,
-    (void *)&lbl_8033948C,
-    (void *)&lbl_803394AC,
-    (void *)&lbl_803394CC,
-    (void *)&lbl_803394EC,
-    (void *)&lbl_80339508,
-    (void *)&lbl_80339524,
-    (void *)&lbl_8033953C,
-    (void *)&lbl_80339554,
-    (void *)&lbl_80339574,
-    (void *)&lbl_80339594,
-    (void *)&lbl_803395B4,
-    (void *)&lbl_803395D4,
-    (void *)&lbl_803395F4,
-    (void *)&lbl_80339614,
-    (void *)&lbl_80339634,
-    (void *)&lbl_80339654,
-    (void *)&lbl_8033966C,
-    (void *)&lbl_80339684,
-    (void *)&lbl_803396A0,
-    (void *)&lbl_803396BC,
-    (void *)&lbl_803396D4,
-    (void *)&lbl_803396EC,
-    (void *)&lbl_80339704,
-    (void *)&lbl_80339724,
-    (void *)&lbl_80339744,
-    (void *)&lbl_80339760,
-    (void *)&lbl_8033977C,
-    (void *)&lbl_80339794,
-    (void *)&lbl_803397B0,
-    (void *)&lbl_803397CC,
-    (void *)&lbl_803397E8,
-    (void *)&lbl_80339804,
-    (void *)&lbl_80339820,
-    (void *)&lbl_80339838,
-    (void *)&lbl_80339850,
-    (void *)&lbl_80339868,
-    (void *)&lbl_80339880,
-    (void *)&lbl_80339898,
-    (void *)&lbl_803398B0,
-    (void *)&lbl_803398C8,
-    (void *)&lbl_803398E0,
-    (void *)&lbl_803398F8,
-    (void *)&lbl_80339910,
-    (void *)&lbl_80339928,
-    (void *)&lbl_80339940,
-    (void *)&lbl_80339958,
-    (void *)&lbl_80339970,
-    (void *)&lbl_80339988,
-    (void *)&lbl_803399A0,
-    (void *)&lbl_803399B8,
-    (void *)&lbl_803399D0,
-    (void *)&lbl_803399E8,
-    (void *)&lbl_80339A00,
-    (void *)&lbl_80339A18,
-    (void *)&lbl_80339A30,
-    (void *)&lbl_80339A48,
-    (void *)&lbl_80339A60,
-    (void *)&lbl_80339A78,
-    (void *)&lbl_80339A90,
-    (void *)&lbl_80339AA8,
-    (void *)&lbl_80339AC0,
-    (void *)&lbl_80339AD8,
-    (void *)&lbl_80339AF0,
-    (void *)&lbl_80339B08,
-    (void *)&lbl_80339B20,
-    (void *)&lbl_80339B38,
-    (void *)&lbl_80339B50,
-    (void *)&lbl_80339B68,
-    (void *)&lbl_80339B80,
-    (void *)&lbl_80339B98,
-    (void *)&lbl_80339BB0,
-    (void *)&lbl_80339BC8,
-    (void *)&lbl_80339BE0,
-    (void *)&lbl_80339BF8,
-    (void *)&lbl_80339C10,
-    (void *)&lbl_80339C28,
-    (void *)&lbl_80339C40,
-    (void *)&lbl_80339C58,
-    (void *)&lbl_80339C70,
-    (void *)&lbl_80339C88,
-    (void *)&lbl_80339CA0,
-    (void *)&lbl_80339CB8,
-    (void *)&lbl_80339CD0,
-    (void *)&lbl_80339CE8,
-    (void *)&lbl_80339D00,
-    (void *)&lbl_80339D18,
-    (void *)&lbl_80339D30,
-    (void *)&lbl_80339D48,
-    (void *)&lbl_80339D60,
-    (void *)&lbl_80339D78,
-    (void *)&lbl_80339D90,
-    (void *)&lbl_80339DA8,
-    (void *)&lbl_80339DC0,
-    (void *)&lbl_80339DD8,
-    (void *)&lbl_80339DF0,
-    (void *)&lbl_80339E08,
-    (void *)&lbl_80339E20,
-    (void *)&lbl_80339E38,
-    (void *)&lbl_80339E50,
-    (void *)&lbl_80339E68,
-    (void *)&lbl_80339E80,
-    (void *)&lbl_80339E98,
-    (void *)&lbl_80339EB0,
-    (void *)&lbl_80339EC8,
-    (void *)&lbl_80339EE0,
-    (void *)&lbl_80339EF8,
-    (void *)&lbl_80339F10,
-    (void *)&lbl_80339F28,
-    (void *)&lbl_80339F40,
-    (void *)&lbl_80339F58,
-    (void *)&lbl_80339F70,
-    (void *)&lbl_80339F88,
-    (void *)&lbl_80339FA0,
-    (void *)&lbl_80339FB8,
-    (void *)&lbl_80339FD0,
-    (void *)&lbl_80339FE8,
-    (void *)&lbl_8033A000,
-    (void *)&lbl_8033A018,
-    (void *)&lbl_8033A030,
-    (void *)&lbl_8033A048,
-    (void *)&lbl_8033A064,
-    (void *)&lbl_8033A07C,
-    (void *)&lbl_8033A098,
-    (void *)&lbl_8033A0B0,
-    (void *)&lbl_8033A0CC,
-    (void *)&lbl_8033A0E4,
-    (void *)&lbl_8033A100,
-    (void *)&lbl_8033A118,
-    (void *)&lbl_8033A134,
-    (void *)&lbl_8033A14C,
-    (void *)&lbl_8033A168,
-    (void *)&lbl_8033A180,
-    (void *)&lbl_8033A19C,
-    (void *)&lbl_8033A1B4,
-    (void *)&lbl_8033A1D0,
-    (void *)&lbl_8033A1E8,
-    (void *)&lbl_8033A204,
-    (void *)&lbl_8033A21C,
-    (void *)&lbl_8033A238,
-    (void *)&lbl_8033A250,
-    (void *)&lbl_8033A26C,
-    (void *)&lbl_8033A284,
-    (void *)&lbl_8033A2A0,
-    (void *)&lbl_8033A2B8,
-    (void *)&lbl_8033A2D4,
-    (void *)&lbl_8033A2EC,
-    (void *)&lbl_8033A308,
-    (void *)&lbl_8033A320,
-    (void *)&lbl_8033A33C,
-    (void *)&lbl_8033A354,
-    (void *)&lbl_8033A370,
-    (void *)&lbl_8033A388,
-    (void *)&lbl_8033A3A4,
-    (void *)&lbl_8033A3BC,
-    (void *)&lbl_8033A3D8,
-    (void *)&lbl_8033A3F0,
-    (void *)&lbl_8033A40C,
-    (void *)&lbl_8033A424,
-    (void *)&lbl_8033A440,
-    (void *)&lbl_8033A458,
-    (void *)&lbl_8033A474,
-    (void *)&lbl_8033A48C,
-    (void *)&lbl_8033A4A8,
-    (void *)&lbl_8033A4C0,
-    (void *)&lbl_8033A4DC,
-    (void *)&lbl_8033A4F4,
-    (void *)&lbl_8033A510,
-    (void *)&lbl_8033A528,
-    (void *)&lbl_8033A544,
-    (void *)&lbl_8033A55C,
-    (void *)&lbl_8033A578,
-    (void *)&lbl_8033A590,
-    (void *)&lbl_8033A5AC,
-    (void *)&lbl_8033A5C4,
-    (void *)&lbl_8033A5E0,
-    (void *)&lbl_8033A5F8,
-    (void *)&lbl_8033A614,
-    (void *)&lbl_8033A62C,
-    (void *)&lbl_8033A648,
-    (void *)&lbl_8033A660,
-    (void *)&lbl_8033A67C,
-    (void *)&lbl_8033A694,
-    (void *)&lbl_8033A6B0,
-    (void *)&lbl_8033A6C8,
-    (void *)&lbl_8033A6E4,
-    (void *)&lbl_8033A6FC,
-    (void *)&lbl_8033A718,
-    (void *)&lbl_8033A730,
-    (void *)&lbl_8033A74C,
-    (void *)&lbl_8033A764,
-    (void *)&lbl_8033A780,
-    (void *)&lbl_8033A798,
-    (void *)&lbl_8033A7B0,
-    (void *)&lbl_8033A7C8,
-    (void *)&lbl_8033A7E4,
-    (void *)&lbl_8033A7FC,
-    (void *)&lbl_8033A818,
-    (void *)&lbl_8033A830,
-    (void *)&lbl_8033A84C,
-    (void *)&lbl_8033A864,
-    (void *)&lbl_8033A880,
-    (void *)&lbl_8033A898,
-    (void *)&lbl_8033A8B4,
-    (void *)&lbl_8033A8CC,
-    (void *)&lbl_8033A8E8,
-    (void *)&lbl_8033A900,
-    (void *)&lbl_8033A91C,
-    (void *)&lbl_8033A934,
-    (void *)&lbl_8033A950,
-    (void *)&lbl_8033A968,
-    (void *)&lbl_8033A980,
-    (void *)&lbl_8033A998,
-    (void *)&lbl_8033A9B0,
-    (void *)&lbl_8033A9C8,
-    (void *)&lbl_8033A9E0,
-    (void *)&lbl_8033A9F8,
-    (void *)&lbl_8033AA10,
-    (void *)&lbl_8033AA28,
-    (void *)&lbl_8033AA40,
-    (void *)&lbl_8033AA58,
-    (void *)&lbl_8033AA70,
-    (void *)&lbl_8033AA88,
-    (void *)&lbl_8033AAA0,
-    (void *)&lbl_8033AAB8,
-    (void *)&lbl_8033AAD0,
-    (void *)&lbl_8033AAE8,
-    (void *)&lbl_8033AB00,
-    (void *)&lbl_8033AB18,
-    (void *)&lbl_8033AB30,
-    (void *)&lbl_8033AB48,
-    (void *)&lbl_8033AB60,
-    (void *)&lbl_8033AB78,
-    (void *)&lbl_8033AB90,
-    (void *)&lbl_8033ABA8,
-    (void *)&lbl_8033ABC0,
-    (void *)&lbl_8033ABD8,
-    (void *)&lbl_8033ABF0,
-    (void *)&lbl_8033AC08,
-    (void *)&lbl_8033AC20,
-    (void *)&lbl_8033AC38,
-    (void *)&lbl_8033AC50,
-    (void *)&lbl_8033AC68,
-    (void *)&lbl_8033AC80,
-    (void *)&lbl_8033AC98,
-    (void *)&lbl_8033ACB0,
-    (void *)&lbl_8033ACC8,
-    (void *)&lbl_8033ACE0,
-    (void *)&lbl_8033ACF8,
-    (void *)&lbl_8033AD10,
-    (void *)&lbl_8033AD28,
-    (void *)&lbl_8033AD40,
-    (void *)&lbl_8033AD58,
-    (void *)&lbl_8033AD70,
-    (void *)&lbl_8033AD88,
-    (void *)&lbl_8033ADA0,
-    (void *)&lbl_8033ADB8,
-    (void *)&lbl_8033ADD0,
-    (void *)&lbl_8033ADE8,
-    (void *)&lbl_8033AE00,
-    (void *)&lbl_8033AE18,
-    (void *)&lbl_8033AE30,
-    (void *)&lbl_8033AE48,
-    (void *)&lbl_8033AE60,
-    (void *)&lbl_8033AE78,
-    (void *)&lbl_8033AE90,
-    (void *)&lbl_8033AEA8,
-    (void *)&lbl_8033AEC0,
-    (void *)&lbl_8033AED8,
-    (void *)&lbl_8033AEF0,
-    (void *)&lbl_8033AF08,
-    (void *)&lbl_8033AF20,
-    (void *)&lbl_8033AF38,
-    (void *)&lbl_8033AF50,
-    (void *)&lbl_8033AF68,
-    (void *)&lbl_8033AF80,
-    (void *)&lbl_8033AF9C,
-    (void *)&lbl_8033AFB4,
-    (void *)&lbl_8033AFCC,
-    (void *)&lbl_8033AFE4,
-    (void *)&lbl_8033AFFC,
-    (void *)&lbl_8033B014,
-    (void *)&lbl_8033B02C,
-    (void *)&lbl_8033B044,
-    (void *)&lbl_8033B05C,
-    (void *)&lbl_8033B074,
-    (void *)&lbl_8033B08C,
-    (void *)&lbl_8033B0A4,
-    (void *)&lbl_8033B0BC,
-    (void *)&lbl_8033B0D4,
-    (void *)&lbl_8033B0EC,
-    (void *)&lbl_8033B104,
-    (void *)&lbl_8033B11C,
-    (void *)&lbl_8033B134,
-    (void *)&lbl_8033B14C,
-    (void *)&lbl_8033B164,
-    (void *)&lbl_8033B17C,
-    (void *)&lbl_8033B194,
-    (void *)&lbl_8033B1AC,
-    (void *)&lbl_8033B1C4,
-    (void *)&lbl_8033B1DC,
-    (void *)&lbl_8033B1F4,
-    (void *)&lbl_8033B20C,
-    (void *)&lbl_8033B224,
-    (void *)&lbl_8033B23C,
-    (void *)&lbl_8033B254,
-    (void *)&lbl_8033B26C,
-    (void *)&lbl_8033B284,
-    (void *)&lbl_8033B29C,
-    (void *)&lbl_8033B2B4,
-    (void *)&lbl_8033B2CC,
-    (void *)&lbl_8033B2E4,
-    (void *)&lbl_8033B2FC,
-    (void *)&lbl_8033B314,
-    (void *)&lbl_8033B32C,
-    (void *)&lbl_8033B344,
-    (void *)&lbl_8033B35C,
-    (void *)&lbl_8033B374,
-    (void *)&lbl_8033B38C,
-    (void *)&lbl_8033B3A4,
-    (void *)&lbl_8033B3BC,
-    (void *)&lbl_8033B3D4,
-    (void *)&lbl_8033B3EC,
-    (void *)&lbl_8033B404,
-    (void *)&lbl_8033B41C,
-    (void *)&lbl_8033B434,
-    (void *)&lbl_8033B44C,
-    (void *)&lbl_8033B464,
-    (void *)&lbl_8033B47C,
-    (void *)&lbl_8033B494,
-    (void *)&lbl_8033B4AC,
-    (void *)&lbl_8033B4C4,
-    (void *)&lbl_8033B4DC,
-    (void *)&lbl_8033B4F4,
-    (void *)&lbl_8033B50C,
-    (void *)&lbl_8033B528,
-    (void *)&lbl_8033B544,
-    (void *)&lbl_8033B560,
-    (void *)&lbl_8033B57C,
-    (void *)&lbl_8033B598,
-    (void *)&lbl_8033B5B4,
-    (void *)&lbl_8033B5D0,
-    (void *)&lbl_8033B5EC,
-    (void *)&lbl_8033B608,
-    (void *)&lbl_8033B624,
-    (void *)&lbl_8033B640,
-    (void *)&lbl_8033B65C,
-    (void *)&lbl_8033B678,
-    (void *)&lbl_8033B694,
-    (void *)&lbl_8033B6B0,
-    (void *)&lbl_8033B6CC,
-    (void *)&lbl_8033B6E8,
-    (void *)&lbl_8033B704,
-    (void *)&lbl_8033B720,
-    (void *)&lbl_8033B73C,
-    (void *)&lbl_8033B758,
-    (void *)&lbl_8033B774,
-    (void *)&lbl_8033B790,
-    (void *)&lbl_8033B7B0,
-    (void *)&lbl_8033B7D0,
-    (void *)&lbl_8033B7F0,
-    (void *)&lbl_8033B810,
-    (void *)&lbl_8033B830,
-    (void *)&lbl_8033B848,
-    (void *)&lbl_8033B85C,
-    (void *)&lbl_8033B874,
-    (void *)&lbl_8033B88C,
-    (void *)&lbl_8033B8A4,
-    (void *)&lbl_8033B8B8,
-    (void *)&lbl_8033B8C8,
-    (void *)&lbl_8033B8DC,
-    (void *)&lbl_8033B8F4,
-    (void *)&lbl_8033B90C,
-    (void *)&lbl_8033B928,
-    (void *)&lbl_8033B944,
-    (void *)&lbl_8033B964,
-    (void *)&lbl_8033B97C,
-    (void *)&lbl_8033B998,
-    (void *)&lbl_8033B9B4,
-    (void *)&lbl_8033B9D0,
-    (void *)&lbl_8033B9F0,
-    (void *)&lbl_8033BA08,
-    (void *)&lbl_8033BA24,
-    (void *)&lbl_8033BA38,
-    (void *)&lbl_8033BA50,
-    (void *)&lbl_8033BA68,
-    (void *)&lbl_8033BA80,
-    (void *)&lbl_8033BA98,
-    (void *)&lbl_8033BAB0,
-    (void *)&lbl_8033BAC8,
-    (void *)&lbl_8033BAE0,
-    (void *)&lbl_8033BAF8,
-    (void *)&lbl_8033BB10,
-    (void *)&lbl_8033BB28,
-    (void *)&lbl_8033BB40,
-    (void *)&lbl_8033BB58,
-    (void *)&lbl_8033BB70,
-    (void *)&lbl_8033BB88,
-    (void *)&lbl_8033BBA0,
-    (void *)&lbl_8033BBB8,
-    (void *)&lbl_8033BBD0,
-    (void *)&lbl_8033BBE8,
-    (void *)&lbl_8033BC00,
-    (void *)&lbl_8033BC18,
-    (void *)&lbl_8033BC30,
-    (void *)&lbl_8033BC48,
-    (void *)&lbl_8033BC60,
-    (void *)&lbl_8033BC78,
-    (void *)&lbl_8033BC90,
-    (void *)&lbl_8033BCA8,
-    (void *)&lbl_8033BCC0,
-    (void *)&lbl_8033BCD8,
-    (void *)&lbl_8033BCF0,
-    (void *)&lbl_8033BD08,
-    (void *)&lbl_8033BD20,
-    (void *)&lbl_8033BD38,
-    (void *)&lbl_8033BD50,
-    (void *)&lbl_8033BD68,
-    (void *)&lbl_8033BD80,
-    (void *)&lbl_8033BD98,
-    (void *)&lbl_8033BDB0,
-    (void *)&lbl_8033BDC8,
-    (void *)&lbl_8033BDE0,
-    (void *)&lbl_8033BDF8,
-    (void *)&lbl_8033BE0C,
-    (void *)&lbl_8033BE24,
-    (void *)&lbl_8033BE3C,
-    (void *)&lbl_8033BE54,
-    (void *)&lbl_8033BE68,
-    (void *)&lbl_8033BE80,
-    (void *)&lbl_8033BE98,
-    (void *)&lbl_8033BEB0,
-    (void *)&lbl_8033BECC,
-    (void *)&lbl_8033BEE8,
-    (void *)&lbl_8033BF04,
-    (void *)&lbl_8033BF20,
-    (void *)&lbl_8033BF30,
-    (void *)&lbl_8033BF44,
-    (void *)&lbl_8033BF58,
-    (void *)&lbl_8033BF74,
-    (void *)&lbl_8033BF88,
-    (void *)&lbl_8033BFA0,
-    (void *)&lbl_8033BFB8,
-    (void *)&lbl_8033BFD8,
-    (void *)&lbl_8033BFF8,
-    (void *)&lbl_8033C018,
-    (void *)&lbl_8033C038,
-    (void *)&lbl_8033C058,
-    (void *)&lbl_8033C078,
-    (void *)&lbl_8033C090,
-    (void *)&lbl_8033C0B0,
-    (void *)&lbl_8033C0D0,
-    (void *)&lbl_8033C0F0,
-    (void *)&lbl_8033C110,
-    (void *)&lbl_8033C130,
-    (void *)&lbl_8033C150,
-    (void *)&lbl_8033C170,
-    (void *)&lbl_8033C190,
-    (void *)&lbl_8033C1B0,
-    (void *)&lbl_8033C1C8,
-    (void *)&lbl_8033C1E0,
-    (void *)&lbl_8033C1F8,
-    (void *)&lbl_8033C210,
-    (void *)&lbl_8033C228,
-    (void *)&lbl_8033C240,
-    (void *)&lbl_8033C258,
-    (void *)&lbl_8033C270,
-    (void *)&lbl_8033C288,
-    (void *)&lbl_8033C2A0,
-    (void *)&lbl_8033C2B8,
-    (void *)&lbl_8033C2D0,
-    (void *)&lbl_8033C2E8,
-    (void *)&lbl_8033C300,
-    (void *)&lbl_8033C318,
-    (void *)&lbl_8033C330,
-    (void *)&lbl_8033C348,
-    (void *)&lbl_8033C360,
-    (void *)&lbl_8033C378,
-    (void *)&lbl_8033C390,
-    (void *)&lbl_8033C3A8,
-    (void *)&lbl_8033C3C0,
-    (void *)&lbl_8033C3D8,
-    (void *)&lbl_8033C3F0,
-    (void *)&lbl_8033C408,
-    (void *)&lbl_8033C420,
-    (void *)&lbl_8033C438,
-    (void *)&lbl_8033C450,
-    (void *)&lbl_8033C468,
-    (void *)&lbl_8033C480,
-    (void *)&lbl_8033C498,
-    (void *)&lbl_8033C4B0,
-    (void *)&lbl_8033C4CC,
-    (void *)&lbl_8033C4EC,
-    (void *)&lbl_8033C50C,
-    (void *)&lbl_8033C528,
-    (void *)&lbl_8033C544,
-    (void *)&lbl_8033C558,
-    (void *)&lbl_8033C570,
-    (void *)&lbl_8033C584,
-    (void *)&lbl_8033C59C,
-    (void *)&lbl_8033C5B0,
-    (void *)&lbl_8033C5C8,
-    (void *)&lbl_8033C5DC,
-    (void *)&lbl_8033C5F4,
-    (void *)&lbl_8033C60C,
-    (void *)&lbl_8033C624,
-    (void *)&lbl_8033C640,
-    (void *)&lbl_8033C658,
-    (void *)&lbl_8033C670,
-    (void *)&lbl_8033C688,
-    (void *)&lbl_8033C6A0,
-    (void *)&lbl_8033C6B8,
-    (void *)&lbl_8033C6D0,
-    (void *)&lbl_8033C6E8,
-    (void *)&lbl_8033C700,
-    (void *)&lbl_8033C718,
-    (void *)&lbl_8033C730,
-    (void *)&lbl_8033C748,
-    (void *)&lbl_8033C760,
-    (void *)&lbl_8033C778,
-    (void *)&lbl_8033C790,
-    (void *)&lbl_8033C7A8,
-    (void *)&lbl_8033C7C0,
-    (void *)&lbl_8033C7D8,
-    (void *)&lbl_8033C7F0,
-    (void *)&lbl_8033C808,
-    (void *)&lbl_8033C820,
-    (void *)&lbl_8033C838,
-    (void *)&lbl_8033C850,
-    (void *)&lbl_8033C868,
-    (void *)&lbl_8033C884,
-    (void *)&lbl_8033C89C,
-    (void *)&lbl_8033C8B8,
-    (void *)&lbl_8033C8D0,
-    (void *)&lbl_8033C8EC,
-    (void *)&lbl_8033C904,
-    (void *)&lbl_8033C920,
-    (void *)&lbl_8033C938,
-    (void *)&lbl_8033C954,
-    (void *)&lbl_8033C96C,
-    (void *)&lbl_8033C988,
-    (void *)&lbl_8033C9A0,
-    (void *)&lbl_8033C9BC,
-    (void *)&lbl_8033C9D4,
-    (void *)&lbl_8033C9F0,
-    (void *)&lbl_8033CA08,
-    (void *)&lbl_8033CA24,
-    (void *)&lbl_8033CA3C,
-    (void *)&lbl_8033CA58,
-    (void *)&lbl_8033CA70,
-    (void *)&lbl_8033CA8C,
-    (void *)&lbl_8033CAA4,
-    (void *)&lbl_8033CAC0,
-    (void *)&lbl_8033CAD8,
-    (void *)&lbl_8033CAF4,
-    (void *)&lbl_8033CB0C,
-    (void *)&lbl_8033CB28,
-    (void *)&lbl_8033CB40,
-    (void *)&lbl_8033CB5C,
-    (void *)&lbl_8033CB74,
-    (void *)&lbl_8033CB90,
-    (void *)&lbl_8033CBA8,
-    (void *)&lbl_8033CBC4,
-    (void *)&lbl_8033CBDC,
-    (void *)&lbl_8033CBF8,
-    (void *)&lbl_8033CC10,
-    (void *)&lbl_8033CC2C,
-    (void *)&lbl_8033CC44,
-    (void *)&lbl_8033CC60,
-    (void *)&lbl_8033CC78,
-    (void *)&lbl_8033CC94,
-    (void *)&lbl_8033CCAC,
-    (void *)&lbl_8033CCC8,
-    (void *)&lbl_8033CCE0,
-    (void *)&lbl_8033CCFC,
-    (void *)&lbl_8033CD14,
-    (void *)&lbl_8033CD30,
-    (void *)&lbl_8033CD48,
-    (void *)&lbl_8033CD64,
-    (void *)&lbl_8033CD7C,
-    (void *)&lbl_8033CD98,
-    (void *)&lbl_8033CDB0,
-    (void *)&lbl_8033CDCC,
-    (void *)&lbl_8033CDE4,
-    (void *)&lbl_8033CE00,
-    (void *)&lbl_8033CE18,
-    (void *)&lbl_8033CE34,
-    (void *)&lbl_8033CE4C,
-    (void *)&lbl_8033CE68,
-    (void *)&lbl_8033CE80,
-    (void *)&lbl_8033CE9C,
-    (void *)&lbl_8033CEB4,
-    (void *)&lbl_8033CED0,
-    (void *)&lbl_8033CEE8,
-    (void *)&lbl_8033CF04,
-    (void *)&lbl_8033CF1C,
-    (void *)&lbl_8033CF38,
-    (void *)&lbl_8033CF50,
-    (void *)&lbl_8033CF6C,
-    (void *)&lbl_8033CF84,
-    (void *)&lbl_8033CFA0,
-    (void *)&lbl_8033CFB8,
-    (void *)&lbl_8033CFD4,
-    (void *)&lbl_8033CFEC,
-    (void *)&lbl_8033D008,
-    (void *)&lbl_8033D020,
-    (void *)&lbl_8033D03C,
-    (void *)&lbl_8033D054,
-    (void *)&lbl_8033D070,
-    (void *)&lbl_8033D088,
-    (void *)&lbl_8033D0A4,
-    (void *)&lbl_8033D0BC,
-    (void *)&lbl_8033D0D8,
-    (void *)&lbl_8033D0F0,
-    (void *)&lbl_8033D10C,
-    (void *)&lbl_8033D124,
-    (void *)&lbl_8033D140,
-    (void *)&lbl_8033D158,
-    (void *)&lbl_8033D174,
-    (void *)&lbl_8033D18C,
-    (void *)&lbl_8033D1A8,
-    (void *)&lbl_8033D1C0,
-    (void *)&lbl_8033D1DC,
-    (void *)&lbl_8033D1F4,
-    (void *)&lbl_8033D210,
-    (void *)&lbl_8033D228,
-    (void *)&lbl_8033D244,
-    (void *)&lbl_8033D25C,
-    (void *)&lbl_8033D278,
-    (void *)&lbl_8033D290,
-    (void *)&lbl_8033D2AC,
-    (void *)&lbl_8033D2C4,
-    (void *)&lbl_8033D2E0,
-    (void *)&lbl_8033D2F8,
-    (void *)&lbl_8033D314,
-    (void *)&lbl_8033D32C,
-    (void *)&lbl_8033D348,
-    (void *)&lbl_8033D360,
-    (void *)&lbl_8033D37C,
-    (void *)&lbl_8033D394,
-    (void *)&lbl_8033D3B0,
-    (void *)&lbl_8033D3C8,
-    (void *)&lbl_8033D3E4,
-    (void *)&lbl_8033D3FC,
-    (void *)&lbl_8033D418,
-    (void *)&lbl_8033D430,
-    (void *)&lbl_8033D44C,
-    (void *)&lbl_8033D464,
-    (void *)&lbl_8033D480,
-    (void *)&lbl_8033D498,
-    (void *)&lbl_8033D4B4,
-    (void *)&lbl_8033D4CC,
-    (void *)&lbl_8033D4E8,
-    (void *)&lbl_8033D500,
-    (void *)&lbl_8033D51C,
-    (void *)&lbl_8033D534,
-    (void *)&lbl_8033D550,
-    (void *)&lbl_8033D568,
-    (void *)&lbl_8033D584,
-    (void *)&lbl_8033D59C,
-    (void *)&lbl_8033D5B8,
-    (void *)&lbl_8033D5D0,
-    (void *)&lbl_8033D5EC,
-    (void *)&lbl_8033D604,
-    (void *)&lbl_8033D620,
-    (void *)&lbl_8033D638,
-    (void *)&lbl_8033D654,
-    (void *)&lbl_8033D66C,
-    (void *)&lbl_8033D688,
-    (void *)&lbl_8033D6A0,
-    (void *)&lbl_8033D6BC,
-    (void *)&lbl_8033D6D4,
-    (void *)&lbl_8033D6F0,
-    (void *)&lbl_8033D708,
-    (void *)&lbl_8033D724,
-    (void *)&lbl_8033D73C,
-    (void *)&lbl_8033D758,
-    (void *)&lbl_8033D770,
-    (void *)&lbl_8033D78C,
-    (void *)&lbl_8033D7A4,
-    (void *)&lbl_8033D7C0,
-    (void *)&lbl_8033D7D8,
-    (void *)&lbl_8033D7F4,
-    (void *)&lbl_8033D80C,
-    (void *)&lbl_8033D828,
-    (void *)&lbl_8033D840,
-    (void *)&lbl_8033D85C,
-    (void *)&lbl_8033D874,
-    (void *)&lbl_8033D890,
-    (void *)&lbl_8033D8A8,
-    (void *)&lbl_8033D8C4,
-    (void *)&lbl_8033D8DC,
-    (void *)&lbl_8033D8F8,
-    (void *)&lbl_8033D910,
-    (void *)&lbl_8033D92C,
-    (void *)&lbl_8033D944,
-    (void *)&lbl_8033D960,
-    (void *)&lbl_8033D978,
-    (void *)&lbl_8033D994,
-    (void *)&lbl_8033D9AC,
-    (void *)&lbl_8033D9C8,
-    (void *)&lbl_8033D9E0,
-    (void *)&lbl_8033D9FC,
-    (void *)&lbl_8033DA14,
-    (void *)&lbl_8033DA30,
-    (void *)&lbl_8033DA48,
-    (void *)&lbl_8033DA64,
-    (void *)&lbl_8033DA7C,
-    (void *)&lbl_8033DA98,
-    (void *)&lbl_8033DAB0,
-    (void *)&lbl_8033DACC,
-    (void *)&lbl_8033DAE4,
-    (void *)&lbl_8033DB00,
-    (void *)&lbl_8033DB18,
-    (void *)&lbl_8033DB34,
-    (void *)&lbl_8033DB4C,
-    (void *)&lbl_8033DB68,
-    (void *)&lbl_8033DB80,
-    (void *)&lbl_8033DB9C,
-    (void *)&lbl_8033DBB4,
-    (void *)&lbl_8033DBD0,
-    (void *)&lbl_8033DBE8,
-    (void *)&lbl_8033DC04,
-    (void *)&lbl_8033DC1C,
-    (void *)&lbl_8033DC38,
-    (void *)&lbl_8033DC50,
-    (void *)&lbl_8033DC6C,
-    (void *)&lbl_8033DC84,
-    (void *)&lbl_8033DCA0,
-    (void *)&lbl_8033DCB8,
-    (void *)&lbl_8033DCD4,
-    (void *)&lbl_8033DCEC,
-    (void *)&lbl_8033DD08,
-    (void *)&lbl_8033DD20,
-    (void *)&lbl_8033DD3C,
-    (void *)&lbl_8033DD54,
-    (void *)&lbl_8033DD70,
-    (void *)&lbl_8033DD88,
-    (void *)&lbl_8033DDA4,
-    (void *)&lbl_8033DDBC,
-    (void *)&lbl_8033DDD8,
-    (void *)&lbl_8033DDF0,
-    (void *)&lbl_8033DE0C,
-    (void *)&lbl_8033DE24,
-    (void *)&lbl_8033DE40,
-    (void *)&lbl_8033DE58,
-    (void *)&lbl_8033DE74,
-    (void *)&lbl_8033DE8C,
-    (void *)&lbl_8033DEA8,
-    (void *)&lbl_8033DEC0,
-    (void *)&lbl_8033DEDC,
-    (void *)&lbl_8033DEF4,
-    (void *)&lbl_8033DF10,
-    (void *)&lbl_8033DF28,
-    (void *)&lbl_8033DF44,
-    (void *)&lbl_8033DF5C,
-    (void *)&lbl_8033DF78,
-    (void *)&lbl_8033DF90,
-    (void *)&lbl_8033DFAC,
-    (void *)&lbl_8033DFC4,
-    (void *)&lbl_8033DFE0,
-    (void *)&lbl_8033DFF8,
-    (void *)&lbl_8033E014,
-    (void *)&lbl_8033E02C,
-    (void *)&lbl_8033E048,
-    (void *)&lbl_8033E060,
-    (void *)&lbl_8033E07C,
-    (void *)&lbl_8033E094,
-    (void *)&lbl_8033E0B0,
-    (void *)&lbl_8033E0C8,
-    (void *)&lbl_8033E0E4,
-    (void *)&lbl_8033E0FC,
-    (void *)&lbl_8033E118,
-    (void *)&lbl_8033E130,
-    (void *)&lbl_8033E14C,
-    (void *)&lbl_8033E164,
-    (void *)&lbl_8033E180,
-    (void *)&lbl_8033E198,
-    (void *)&lbl_8033E1B4,
-    (void *)&lbl_8033E1CC,
-    (void *)&lbl_8033E1E8,
-    (void *)&lbl_8033E200,
-    (void *)&lbl_8033E21C,
-    (void *)&lbl_8033E234,
-    (void *)&lbl_8033E250,
-    (void *)&lbl_8033E268,
-    (void *)&lbl_8033E284,
-    (void *)&lbl_8033E29C,
-    (void *)&lbl_8033E2B8,
-    (void *)&lbl_8033E2D0,
-    (void *)&lbl_8033E2EC,
-    (void *)&lbl_8033E304,
-    (void *)&lbl_8033E320,
-    (void *)&lbl_8033E338,
-    (void *)&lbl_8033E354,
-    (void *)&lbl_8033E36C,
-    (void *)&lbl_8033E388,
-    (void *)&lbl_8033E3A0,
-    (void *)&lbl_8033E3BC,
-    (void *)&lbl_8033E3D4,
-    (void *)&lbl_8033E3F0,
-    (void *)&lbl_8033E408,
-    (void *)&lbl_8033E424,
-    (void *)&lbl_8033E43C,
-    (void *)&lbl_8033E458,
-    (void *)&lbl_8033E470,
-    (void *)&lbl_8033E48C,
-    (void *)&lbl_8033E4A4,
-    (void *)&lbl_8033E4C0,
-    (void *)&lbl_8033E4D8,
-    (void *)&lbl_8033E4F4,
-    (void *)&lbl_8033E50C,
-    (void *)&lbl_8033E528,
-    (void *)&lbl_8033E540,
-    (void *)&lbl_8033E55C,
-    (void *)&lbl_8033E574,
-    (void *)&lbl_8033E590,
-    (void *)&lbl_8033E5A8,
-    (void *)&lbl_8033E5C4,
-    (void *)&lbl_8033E5DC,
-    (void *)&lbl_8033E5F8,
-    (void *)&lbl_8033E610,
-    (void *)&lbl_8033E62C,
-    (void *)&lbl_8033E644,
-    (void *)&lbl_8033E660,
-    (void *)&lbl_8033E678,
-    (void *)&lbl_8033E694,
-    (void *)&lbl_8033E6AC,
-    (void *)&lbl_8033E6C8,
-    (void *)&lbl_8033E6E0,
-    (void *)&lbl_8033E6FC,
-    (void *)&lbl_8033E714,
-    (void *)&lbl_8033E730,
-    (void *)&lbl_8033E748,
-    (void *)&lbl_8033E764,
-    (void *)&lbl_8033E77C,
-    (void *)&lbl_8033E798,
-    (void *)&lbl_8033E7B0,
-    (void *)&lbl_8033E7CC,
-    (void *)&lbl_8033E7E4,
-    (void *)&lbl_8033E800,
-    (void *)&lbl_8033E818,
-    (void *)&lbl_8033E834,
-    (void *)&lbl_8033E84C,
-    (void *)&lbl_8033E868,
-    (void *)&lbl_8033E880,
-    (void *)&lbl_8033E89C,
-    (void *)&lbl_8033E8B4,
-    (void *)&lbl_8033E8D0,
-    (void *)&lbl_8033E8E8,
-    (void *)&lbl_8033E904,
-    (void *)&lbl_8033E91C,
-    (void *)&lbl_8033E938,
-    (void *)&lbl_8033E950,
-    (void *)&lbl_8033E96C,
-    (void *)&lbl_8033E984,
-    (void *)&lbl_8033E9A0,
-    (void *)&lbl_8033E9B8,
-    (void *)&lbl_8033E9D4,
-    (void *)&lbl_8033E9EC,
-    (void *)&lbl_8033EA08,
-    (void *)&lbl_8033EA20,
-    (void *)&lbl_8033EA3C,
-    (void *)&lbl_8033EA54,
-    (void *)&lbl_8033EA70,
-    (void *)&lbl_8033EA88,
-    (void *)&lbl_8033EAA4,
-    (void *)&lbl_8033EABC,
-    (void *)&lbl_8033EAD8,
-    (void *)&lbl_8033EAF0,
-    (void *)&lbl_8033EB0C,
-    (void *)&lbl_8033EB24,
-    (void *)&lbl_8033EB40,
-    (void *)&lbl_8033EB58,
-    (void *)&lbl_8033EB74,
-    (void *)&lbl_8033EB8C,
-    (void *)&lbl_8033EBA8,
-    (void *)&lbl_8033EBC0,
-    (void *)&lbl_8033EBDC,
-    (void *)&lbl_8033EBF4,
-    (void *)&lbl_8033EC10,
-    (void *)&lbl_8033EC28,
-    (void *)&lbl_8033EC44,
-    (void *)&lbl_8033EC5C,
-    (void *)&lbl_8033EC78,
-    (void *)&lbl_8033EC90,
-    (void *)&lbl_8033ECAC,
-    (void *)&lbl_8033ECC4,
-    (void *)&lbl_8033ECE0,
-    (void *)&lbl_8033ECF8,
-    (void *)&lbl_8033ED14,
-    (void *)&lbl_8033ED2C,
-    (void *)&lbl_8033ED48,
-    (void *)&lbl_8033ED60,
-    (void *)&lbl_8033ED7C,
-    (void *)&lbl_8033ED94,
-    (void *)&lbl_8033EDB0,
-    (void *)&lbl_8033EDC8,
-    (void *)&lbl_8033EDE4,
-    (void *)&lbl_8033EDFC,
-    (void *)&lbl_8033EE18,
-    (void *)&lbl_8033EE30,
-    (void *)&lbl_8033EE4C,
-    (void *)&lbl_8033EE64,
-    (void *)&lbl_8033EE80,
-    (void *)&lbl_8033EE98,
-    (void *)&lbl_8033EEB4,
-    (void *)&lbl_8033EECC,
-    (void *)&lbl_8033EEE8,
-    (void *)&lbl_8033EF00,
-    (void *)&lbl_8033EF1C,
-    (void *)&lbl_8033EF34,
-    (void *)&lbl_8033EF50,
-    (void *)&lbl_8033EF68,
-    (void *)&lbl_8033EF84,
-    (void *)&lbl_8033EF9C,
-    (void *)&lbl_8033EFB8,
-    (void *)&lbl_8033EFD0,
-    (void *)&lbl_8033EFEC,
-    (void *)&lbl_8033F004,
-    (void *)&lbl_8033F020,
-    (void *)&lbl_8033F038,
-    (void *)&lbl_8033F054,
-    (void *)&lbl_8033F06C,
-    (void *)&lbl_8033F088,
-    (void *)&lbl_8033F0A0,
-    (void *)&lbl_8033F0BC,
-    (void *)&lbl_8033F0D4,
-    (void *)&lbl_8033F0F0,
-    (void *)&lbl_8033F108,
-    (void *)&lbl_8033F124,
-    (void *)&lbl_8033F13C,
-    (void *)&lbl_8033F158,
-    (void *)&lbl_8033F170,
-    (void *)&lbl_8033F18C,
-    (void *)&lbl_8033F1A4,
-    (void *)&lbl_8033F1C0,
-    (void *)&lbl_8033F1D8,
-    (void *)&lbl_8033F1F4,
-    (void *)&lbl_8033F20C,
-    (void *)&lbl_8033F228,
-    (void *)&lbl_8033F240,
-    (void *)&lbl_8033F25C,
-    (void *)&lbl_8033F274,
-    (void *)&lbl_8033F290,
-    (void *)&lbl_8033F2A8,
-    (void *)&lbl_8033F2C4,
-    (void *)&lbl_8033F2DC,
-    (void *)&lbl_8033F2F8,
-    (void *)&lbl_8033F310,
-    (void *)&lbl_8033F32C,
-    (void *)&lbl_8033F344,
-    (void *)&lbl_8033F360,
-    (void *)&lbl_8033F378,
-    (void *)&lbl_8033F394,
-    (void *)&lbl_8033F3AC,
-    (void *)&lbl_8033F3C8,
-    (void *)&lbl_8033F3E0,
-    (void *)&lbl_8033F3FC,
-    (void *)&lbl_8033F414,
-    (void *)&lbl_8033F430,
-    (void *)&lbl_8033F448,
-    (void *)&lbl_8033F464,
-    (void *)&lbl_8033F47C,
-    (void *)&lbl_8033F498,
-    (void *)&lbl_8033F4B0,
-    (void *)&lbl_8033F4CC,
-    (void *)&lbl_8033F4E4,
-    (void *)&lbl_8033F500,
-    (void *)&lbl_8033F518,
-    (void *)&lbl_8033F534,
-    (void *)&lbl_8033F54C,
-    (void *)&lbl_8033F568,
-    (void *)&lbl_8033F580,
-    (void *)&lbl_8033F59C,
-    (void *)&lbl_8033F5B4,
-    (void *)&lbl_8033F5D0,
-    (void *)&lbl_8033F5E8,
-    (void *)&lbl_8033F604,
-    (void *)&lbl_8033F61C,
-    (void *)&lbl_8033F638,
-    (void *)&lbl_8033F650,
-    (void *)&lbl_8033F66C,
-    (void *)&lbl_8033F684,
-    (void *)&lbl_8033F6A0,
-    (void *)&lbl_8033F6B8,
-    (void *)&lbl_8033F6D4,
-    (void *)&lbl_8033F6EC,
-    (void *)&lbl_8033F708,
-    (void *)&lbl_8033F720,
-    (void *)&lbl_8033F73C,
-    (void *)&lbl_8033F754,
-    (void *)&lbl_8033F770,
-    (void *)&lbl_8033F788,
-    (void *)&lbl_8033F7A4,
-    (void *)&lbl_8033F7BC,
-    (void *)&lbl_8033F7D8,
-    (void *)&lbl_8033F7F0,
-    (void *)&lbl_8033F80C,
-    (void *)&lbl_8033F824,
-    (void *)&lbl_8033F840,
-    (void *)&lbl_8033F858,
-    (void *)&lbl_8033F874,
-    (void *)&lbl_8033F88C,
-    (void *)&lbl_8033F8A8,
-    (void *)&lbl_8033F8C0,
-    (void *)&lbl_8033F8DC,
-    (void *)&lbl_8033F8F4,
-    (void *)&lbl_8033F910,
-    (void *)&lbl_8033F928,
-    (void *)&lbl_8033F944,
-    (void *)&lbl_8033F95C,
-    (void *)&lbl_8033F978,
-    (void *)&lbl_8033F990,
-    (void *)&lbl_8033F9AC,
-    (void *)&lbl_8033F9C4,
-    (void *)&lbl_8033F9E0,
-    (void *)&lbl_8033F9F8,
-    (void *)&lbl_8033FA14,
-    (void *)&lbl_8033FA2C,
-    (void *)&lbl_8033FA48,
-    (void *)&lbl_8033FA60,
-    (void *)&lbl_8033FA7C,
-    (void *)&lbl_8033FA94,
-    (void *)&lbl_8033FAB0,
-    (void *)&lbl_8033FAC8,
-    (void *)&lbl_8033FAE4,
-    (void *)&lbl_8033FAFC,
-    (void *)&lbl_8033FB18,
-    (void *)&lbl_8033FB30,
-    (void *)&lbl_8033FB4C,
-    (void *)&lbl_8033FB64,
-    (void *)&lbl_8033FB80,
-    (void *)&lbl_8033FB98,
-    (void *)&lbl_8033FBB4,
-    (void *)&lbl_8033FBCC,
-    (void *)&lbl_8033FBE8,
-    (void *)&lbl_8033FC00,
-    (void *)&lbl_8033FC1C,
-    (void *)&lbl_8033FC34,
-    (void *)&lbl_8033FC50,
-    (void *)&lbl_8033FC68,
-    (void *)&lbl_8033FC84,
-    (void *)&lbl_8033FC9C,
-    (void *)&lbl_8033FCB8,
-    (void *)&lbl_8033FCD0,
-    (void *)&lbl_8033FCEC,
-    (void *)&lbl_8033FD04,
-    (void *)&lbl_8033FD20,
-    (void *)&lbl_8033FD38,
-    (void *)&lbl_8033FD54,
-    (void *)&lbl_8033FD6C,
-    (void *)&lbl_8033FD88,
-    (void *)&lbl_8033FDA0,
-    (void *)&lbl_8033FDBC,
-    (void *)&lbl_8033FDD4,
-    (void *)&lbl_8033FDF0,
-    (void *)&lbl_8033FE08,
-    (void *)&lbl_8033FE24,
-    (void *)&lbl_8033FE3C,
-    (void *)&lbl_8033FE58,
-    (void *)&lbl_8033FE70,
-    (void *)&lbl_8033FE8C,
-    (void *)&lbl_8033FEA4,
-    (void *)&lbl_8033FEC0,
-    (void *)&lbl_8033FED8,
-    (void *)&lbl_8033FEF4,
-    (void *)&lbl_8033FF0C,
-    (void *)&lbl_8033FF28,
-    (void *)&lbl_8033FF40,
-    (void *)&lbl_8033FF5C,
-    (void *)&lbl_8033FF74,
-    (void *)&lbl_8033FF90,
-    (void *)&lbl_8033FFA8,
-    (void *)&lbl_8033FFC4,
-    (void *)&lbl_8033FFDC,
-    (void *)&lbl_8033FFF8,
-    (void *)&lbl_80340010,
-    (void *)&lbl_8034002C,
-    (void *)&lbl_80340044,
-    (void *)&lbl_80340060,
-    (void *)&lbl_80340078,
-    (void *)&lbl_80340094,
-    (void *)&lbl_803400AC,
-    (void *)&lbl_803400C8,
-    (void *)&lbl_803400E0,
-    (void *)&lbl_803400FC,
-    (void *)&lbl_80340114,
-    (void *)&lbl_80340130,
-    (void *)&lbl_80340148,
-    (void *)&lbl_80340164,
-    (void *)&lbl_8034017C,
-    (void *)&lbl_80340198,
-    (void *)&lbl_803401B0,
-    (void *)&lbl_803401CC,
-    (void *)&lbl_803401E4,
-    (void *)&lbl_80340200,
-    (void *)&lbl_80340218,
-    (void *)&lbl_80340234,
-    (void *)&lbl_8034024C,
-    (void *)&lbl_80340268,
-    (void *)&lbl_80340280,
-    (void *)&lbl_8034029C,
-    (void *)&lbl_803402B4,
-    (void *)&lbl_803402D0,
-    (void *)&lbl_803402E8,
-    (void *)&lbl_80340304,
-    (void *)&lbl_8034031C,
-    (void *)&lbl_80340338,
-    (void *)&lbl_80340350,
-    (void *)&lbl_8034036C,
-    (void *)&lbl_80340384,
-    (void *)&lbl_803403A0,
-    (void *)&lbl_803403B8,
-    (void *)&lbl_803403D4,
-    (void *)&lbl_803403EC,
-    (void *)&lbl_80340408,
-    (void *)&lbl_80340420,
-    (void *)&lbl_8034043C,
-    (void *)&lbl_80340454,
-    (void *)&lbl_80340470,
-    (void *)&lbl_80340488,
-    (void *)&lbl_803404A4,
-    (void *)&lbl_803404BC,
-    (void *)&lbl_803404D8,
-    (void *)&lbl_803404F0,
-    (void *)&lbl_8034050C,
-    (void *)&lbl_80340524,
-    (void *)&lbl_80340540,
-    (void *)&lbl_80340558,
-    (void *)&lbl_80340574,
-    (void *)&lbl_8034058C,
-    (void *)&lbl_803405A8,
-    (void *)&lbl_803405C0,
-    (void *)&lbl_803405DC,
-    (void *)&lbl_803405F4,
-    (void *)&lbl_80340610,
-    (void *)&lbl_80340628,
-    (void *)&lbl_80340644,
-    (void *)&lbl_8034065C,
-    (void *)&lbl_80340678,
-    (void *)&lbl_80340690,
-    (void *)&lbl_803406AC,
-    (void *)&lbl_803406C4,
-    (void *)&lbl_803406E0,
-    (void *)&lbl_803406F8,
-    (void *)&lbl_80340714,
-    (void *)&lbl_8034072C,
-    (void *)&lbl_80340748,
-    (void *)&lbl_80340760,
-    (void *)&lbl_8034077C,
-    (void *)&lbl_80340794,
-    (void *)&lbl_803407B0,
-    (void *)&lbl_803407C8,
-    (void *)&lbl_803407E4,
-    (void *)&lbl_803407FC,
-    (void *)&lbl_80340818,
-    (void *)&lbl_80340830,
-    (void *)&lbl_8034084C,
-    (void *)&lbl_80340864,
-    (void *)&lbl_80340880,
-    (void *)&lbl_80340898,
-    (void *)&lbl_803408B4,
-    (void *)&lbl_803408CC,
-    (void *)&lbl_803408E8,
-    (void *)&lbl_80340900,
-    (void *)&lbl_8034091C,
-    (void *)&lbl_80340934,
-    (void *)&lbl_80340950,
-    (void *)&lbl_80340968,
-    (void *)&lbl_80340984,
-    (void *)&lbl_8034099C,
-    (void *)&lbl_803409B8,
-    (void *)&lbl_803409D0,
-    (void *)&lbl_803409EC,
-    (void *)&lbl_80340A04,
-    (void *)&lbl_80340A20,
-    (void *)&lbl_80340A38,
-    (void *)&lbl_80340A54,
-    (void *)&lbl_80340A6C,
-    (void *)&lbl_80340A88,
-    (void *)&lbl_80340AA0,
-    (void *)&lbl_80340ABC,
-    (void *)&lbl_80340AD4,
-    (void *)&lbl_80340AF0,
-    (void *)&lbl_80340B08,
-    (void *)&lbl_80340B24,
-    (void *)&lbl_80340B3C,
-    (void *)&lbl_80340B58,
-    (void *)&lbl_80340B70,
-    (void *)&lbl_80340B8C,
-    (void *)&lbl_80340BA4,
-    (void *)&lbl_80340BC0,
-    (void *)&lbl_80340BD8,
-    (void *)&lbl_80340BF4,
-    (void *)&lbl_80340C0C,
-    (void *)&lbl_80340C28,
-    (void *)&lbl_80340C40,
-    (void *)&lbl_80340C5C,
-    (void *)&lbl_80340C74,
-    (void *)&lbl_80340C90,
-    (void *)&lbl_80340CA8,
-    (void *)&lbl_80340CC4,
-    (void *)&lbl_80340CDC,
-    (void *)&lbl_80340CF8,
-    (void *)&lbl_80340D10,
-    (void *)&lbl_80340D2C,
-    (void *)&lbl_80340D44,
-    (void *)&lbl_80340D60,
-    (void *)&lbl_80340D78,
-    (void *)&lbl_80340D94,
-    (void *)&lbl_80340DAC,
-    (void *)&lbl_80340DC8,
-    (void *)&lbl_80340DE0,
-    (void *)&lbl_80340DFC,
-    (void *)&lbl_80340E14,
-    (void *)&lbl_80340E30,
-    (void *)&lbl_80340E48,
-    (void *)&lbl_80340E64,
-    (void *)&lbl_80340E7C,
-    (void *)&lbl_80340E98,
-    (void *)&lbl_80340EB0,
-    (void *)&lbl_80340ECC,
-    (void *)&lbl_80340EE4,
-    (void *)&lbl_80340F00,
-    (void *)&lbl_80340F18,
-    (void *)&lbl_80340F34,
-    (void *)&lbl_80340F4C,
-    (void *)&lbl_80340F68,
-    (void *)&lbl_80340F80,
-    (void *)&lbl_80340F9C,
-    (void *)&lbl_80340FB4,
-    (void *)&lbl_80340FD0,
-    (void *)&lbl_80340FE8,
-    (void *)&lbl_80341004,
-    (void *)&lbl_8034101C,
-    (void *)&lbl_80341038,
-    (void *)&lbl_80341050,
-    (void *)&lbl_8034106C,
-    (void *)&lbl_80341084,
-    (void *)&lbl_803410A0,
-    (void *)&lbl_803410B8,
-    (void *)&lbl_803410D4,
-    (void *)&lbl_803410EC,
-    (void *)&lbl_80341108,
-    (void *)&lbl_80341120,
-    (void *)&lbl_8034113C,
-    (void *)&lbl_80341154,
-    (void *)&lbl_80341170,
-    (void *)&lbl_80341188,
-    (void *)&lbl_803411A4,
-    (void *)&lbl_803411BC,
-    (void *)&lbl_803411D8,
-    (void *)&lbl_803411F0,
-    (void *)&lbl_8034120C,
-    (void *)&lbl_80341224,
-    (void *)&lbl_80341240,
-    (void *)&lbl_80341258,
-    (void *)&lbl_80341274,
-    (void *)&lbl_8034128C,
-    (void *)&lbl_803412A8,
-    (void *)&lbl_803412C0,
-    (void *)&lbl_803412DC,
-    (void *)&lbl_803412F4,
-    (void *)&lbl_80341310,
-    (void *)&lbl_80341328,
-    (void *)&lbl_80341344,
-    (void *)&lbl_8034135C,
-    (void *)&lbl_80341378,
-    (void *)&lbl_80341390,
-    (void *)&lbl_803413AC,
-    (void *)&lbl_803413C4,
-    (void *)&lbl_803413E0,
-    (void *)&lbl_803413F8,
-    (void *)&lbl_80341414,
-    (void *)&lbl_8034142C,
-    (void *)&lbl_80341448,
-    (void *)&lbl_80341460,
-    (void *)&lbl_8034147C,
-    (void *)&lbl_80341494,
-    (void *)&lbl_803414B0,
-    (void *)&lbl_803414C8,
-    (void *)&lbl_803414E4,
-    (void *)&lbl_803414FC,
-    (void *)&lbl_80341518,
-    (void *)&lbl_80341530,
-    (void *)&lbl_8034154C,
-    (void *)&lbl_80341564,
-    (void *)&lbl_80341580,
-    (void *)&lbl_80341598,
-    (void *)&lbl_803415B4,
-    (void *)&lbl_803415CC,
-    (void *)&lbl_803415E8,
-    (void *)&lbl_80341600,
-    (void *)&lbl_8034161C,
-    (void *)&lbl_80341634,
-    (void *)&lbl_80341650,
-    (void *)&lbl_80341668,
-    (void *)&lbl_80341684,
-    (void *)&lbl_8034169C,
-    (void *)&lbl_803416B8,
-    (void *)&lbl_803416D0,
-    (void *)&lbl_803416EC,
-    (void *)&lbl_80341704,
-    (void *)&lbl_80341720,
-    (void *)&lbl_80341738,
-    (void *)&lbl_80341754,
-    (void *)&lbl_8034176C,
-    (void *)&lbl_80341788,
-    (void *)&lbl_803417A0,
-    (void *)&lbl_803417BC,
-    (void *)&lbl_803417D4,
-    (void *)&lbl_803417F0,
-    (void *)&lbl_80341808,
-    (void *)&lbl_80341824,
-    (void *)&lbl_8034183C,
-    (void *)&lbl_80341858,
-    (void *)&lbl_80341870,
-    (void *)&lbl_8034188C,
-    (void *)&lbl_803418A4,
-    (void *)&lbl_803418C0,
-    (void *)&lbl_803418D8,
-    (void *)&lbl_803418F4,
-    (void *)&lbl_8034190C,
-    (void *)&lbl_80341928,
-    (void *)&lbl_80341940,
-    (void *)&lbl_8034195C,
-    (void *)&lbl_80341974,
-    (void *)&lbl_80341990,
-    (void *)&lbl_803419A8,
-    (void *)&lbl_803419C4,
-    (void *)&lbl_803419DC,
-    (void *)&lbl_803419F8,
-    (void *)&lbl_80341A10,
-    (void *)&lbl_80341A2C,
-    (void *)&lbl_80341A44,
-    (void *)&lbl_80341A60,
-    (void *)&lbl_80341A78,
-    (void *)&lbl_80341A94,
-    (void *)&lbl_80341AAC,
-    (void *)&lbl_80341AC8,
-    (void *)&lbl_80341AE0,
-    (void *)&lbl_80341AFC,
-    (void *)&lbl_80341B14,
-    (void *)&lbl_80341B30,
-    (void *)&lbl_80341B48,
-    (void *)&lbl_80341B64,
-    (void *)&lbl_80341B7C,
-    (void *)&lbl_80341B98,
-    (void *)&lbl_80341BB0,
-    (void *)&lbl_80341BCC,
-    (void *)&lbl_80341BE4,
-    (void *)&lbl_80341C00,
-    (void *)&lbl_80341C18,
-    (void *)&lbl_80341C34,
-    (void *)&lbl_80341C4C,
-    (void *)&lbl_80341C68,
-    (void *)&lbl_80341C80,
-    (void *)&lbl_80341C9C,
-    (void *)&lbl_80341CB4,
-    (void *)&lbl_80341CD0,
-    (void *)&lbl_80341CE8,
-    (void *)&lbl_80341D04,
-    (void *)&lbl_80341D1C,
-    (void *)&lbl_80341D38,
-    (void *)&lbl_80341D50,
-    (void *)&lbl_80341D6C,
-    (void *)&lbl_80341D84,
-    (void *)&lbl_80341DA0,
-    (void *)&lbl_80341DB8,
-    (void *)&lbl_80341DD4,
-    (void *)&lbl_80341DEC,
-    (void *)&lbl_80341E08,
-    (void *)&lbl_80341E20,
-    (void *)&lbl_80341E3C,
-    (void *)&lbl_80341E54,
-    (void *)&lbl_80341E70,
-    (void *)&lbl_80341E88,
-    (void *)&lbl_80341EA4,
-    (void *)&lbl_80341EBC,
-    (void *)&lbl_80341ED8,
-    (void *)&lbl_80341EF0,
-    (void *)&lbl_80341F0C,
-    (void *)&lbl_80341F24,
-    (void *)&lbl_80341F40,
-    (void *)&lbl_80341F58,
-    (void *)&lbl_80341F74,
-    (void *)&lbl_80341F8C,
-    (void *)&lbl_80341FA8,
-    (void *)&lbl_80341FC0,
-    (void *)&lbl_80341FDC,
-    (void *)&lbl_80341FF4,
-    (void *)&lbl_80342010,
-    (void *)&lbl_80342028,
-    (void *)&lbl_80342044,
-    (void *)&lbl_8034205C,
-    (void *)&lbl_80342078,
-    (void *)&lbl_80342090,
-    (void *)&lbl_803420AC,
-    (void *)&lbl_803420C4,
-    (void *)&lbl_803420E0,
-    (void *)&lbl_803420F8,
-    (void *)&lbl_80342114,
-    (void *)&lbl_8034212C,
-    (void *)&lbl_80342148,
-    (void *)&lbl_80342160,
-    (void *)&lbl_8034217C,
-    (void *)&lbl_80342194,
-    (void *)&lbl_803421B0,
-    (void *)&lbl_803421C8,
-    (void *)&lbl_803421E4,
-    (void *)&lbl_803421FC,
-    (void *)&lbl_80342218,
-    (void *)&lbl_80342230,
-    (void *)&lbl_8034224C,
-    (void *)&lbl_80342264,
-    (void *)&lbl_80342280,
-    (void *)&lbl_80342298,
-    (void *)&lbl_803422B4,
-    (void *)&lbl_803422CC,
-    (void *)&lbl_803422E8,
-    (void *)&lbl_80342300,
-    (void *)&lbl_8034231C,
-    (void *)&lbl_80342334,
-    (void *)&lbl_80342350,
-    (void *)&lbl_80342368,
-    (void *)&lbl_80342384,
-    (void *)&lbl_8034239C,
-    (void *)&lbl_803423B8,
-    (void *)&lbl_803423D0,
-    (void *)&lbl_803423EC,
-    (void *)&lbl_80342404,
-    (void *)&lbl_80342420,
-    (void *)&lbl_80342438,
-    (void *)&lbl_80342454,
-    (void *)&lbl_8034246C,
-    (void *)&lbl_80342488,
-    (void *)&lbl_803424A0,
-    (void *)&lbl_803424BC,
-    (void *)&lbl_803424D4,
-    (void *)&lbl_803424F0,
-    (void *)&lbl_80342508,
-    (void *)&lbl_80342524,
-    (void *)&lbl_8034253C,
-    (void *)&lbl_80342558,
-    (void *)&lbl_80342570,
-    (void *)&lbl_8034258C,
-    (void *)&lbl_803425A4,
-    (void *)&lbl_803425C0,
-    (void *)&lbl_803425D8,
-    (void *)&lbl_803425F4,
-    (void *)&lbl_8034260C,
-    (void *)&lbl_80342628,
-    (void *)&lbl_80342640,
-    (void *)&lbl_8034265C,
-    (void *)&lbl_80342674,
-    (void *)&lbl_80342690,
-    (void *)&lbl_803426A8,
-    (void *)&lbl_803426C4,
-    (void *)&lbl_803426DC,
-    (void *)&lbl_803426F8,
-    (void *)&lbl_80342710,
-    (void *)&lbl_8034272C,
-    (void *)&lbl_80342744,
-    (void *)&lbl_80342760,
-    (void *)&lbl_80342778,
-    (void *)&lbl_80342794,
-    (void *)&lbl_803427AC,
-    (void *)&lbl_803427C8,
-    (void *)&lbl_803427E0,
-    (void *)&lbl_803427FC,
-    (void *)&lbl_80342814,
-    (void *)&lbl_80342830,
-    (void *)&lbl_80342848,
-    (void *)&lbl_80342864,
-    (void *)&lbl_8034287C,
-    (void *)&lbl_80342898,
-    (void *)&lbl_803428B0,
-    (void *)&lbl_803428CC,
-    (void *)&lbl_803428E4,
-    (void *)&lbl_80342900,
-    (void *)&lbl_80342918,
-    (void *)&lbl_80342934,
-    (void *)&lbl_8034294C,
-    (void *)&lbl_80342968,
-    (void *)&lbl_80342980,
-    (void *)&lbl_8034299C,
-    (void *)&lbl_803429B4,
-    (void *)&lbl_803429D0,
-    (void *)&lbl_803429E8,
-    (void *)&lbl_80342A04,
-    (void *)&lbl_80342A1C,
-    (void *)&lbl_80342A38,
-    (void *)&lbl_80342A50,
-    (void *)&lbl_80342A6C,
-    (void *)&lbl_80342A84,
-    (void *)&lbl_80342AA0,
-    (void *)&lbl_80342AB8,
-    (void *)&lbl_80342AD4,
-    (void *)&lbl_80342AEC,
-    (void *)&lbl_80342B08,
-    (void *)&lbl_80342B20,
-    (void *)&lbl_80342B3C,
-    (void *)&lbl_80342B54,
-    (void *)&lbl_80342B70,
-    (void *)&lbl_80342B88,
-    (void *)&lbl_80342BA4,
-    (void *)&lbl_80342BBC,
-    (void *)&lbl_80342BD8,
-    (void *)&lbl_80342BF0,
-    (void *)&lbl_80342C0C,
-    (void *)&lbl_80342C24,
-    (void *)&lbl_80342C40,
-    (void *)&lbl_80342C58,
-    (void *)&lbl_80342C74,
-    (void *)&lbl_80342C8C,
-    (void *)&lbl_80342CA8,
-    (void *)&lbl_80342CC0,
-    (void *)&lbl_80342CDC,
-    (void *)&lbl_80342CF4,
-    (void *)&lbl_80342D10,
-    (void *)&lbl_80342D28,
-    (void *)&lbl_80342D44,
-    (void *)&lbl_80342D5C,
-    (void *)&lbl_80342D78,
-    (void *)&lbl_80342D90,
-    (void *)&lbl_80342DAC,
-    (void *)&lbl_80342DC4,
-    (void *)&lbl_80342DE0,
-    (void *)&lbl_80342DF8,
-    (void *)&lbl_80342E14,
-    (void *)&lbl_80342E2C,
-    (void *)&lbl_80342E48,
-    (void *)&lbl_80342E60,
-    (void *)&lbl_80342E7C,
-    (void *)&lbl_80342E94,
-    (void *)&lbl_80342EB0,
-    (void *)&lbl_80342EC8,
-    (void *)&lbl_80342EE4,
-    (void *)&lbl_80342EFC,
-    (void *)&lbl_80342F18,
-    (void *)&lbl_80342F30,
-    (void *)&lbl_80342F4C,
-    (void *)&lbl_80342F64,
-    (void *)&lbl_80342F80,
-    (void *)&lbl_80342F98,
-    (void *)&lbl_80342FB4,
-    (void *)&lbl_80342FCC,
-    (void *)&lbl_80342FE8,
-    (void *)&lbl_80343000,
-    (void *)&lbl_8034301C,
-    (void *)&lbl_80343034,
-    (void *)&lbl_80343050,
-    (void *)&lbl_80343068,
-    (void *)&lbl_80343084,
-    (void *)&lbl_8034309C,
-    (void *)&lbl_803430B8,
-    (void *)&lbl_803430D0,
-    (void *)&lbl_803430EC,
-    (void *)&lbl_80343104,
-    (void *)&lbl_80343120,
-    (void *)&lbl_80343138,
-    (void *)&lbl_80343154,
-    (void *)&lbl_8034316C,
-    (void *)&lbl_80343188,
-    (void *)&lbl_803431A0,
-    (void *)&lbl_803431BC,
-    (void *)&lbl_803431D4,
-    (void *)&lbl_803431F0,
-    (void *)&lbl_80343208,
-    (void *)&lbl_80343224,
-    (void *)&lbl_8034323C,
-    (void *)&lbl_80343258,
-    (void *)&lbl_80343270,
-    (void *)&lbl_8034328C,
-    (void *)&lbl_803432A4,
-    (void *)&lbl_803432C0,
-    (void *)&lbl_803432D8,
-    (void *)&lbl_803432F4,
-    (void *)&lbl_8034330C,
-    (void *)&lbl_80343328,
-    (void *)&lbl_80343340,
-    (void *)&lbl_8034335C,
-    (void *)&lbl_80343374,
-    (void *)&lbl_80343390,
-    (void *)&lbl_803433A8,
-    (void *)&lbl_803433C4,
-    (void *)&lbl_803433DC,
-    (void *)&lbl_803433F8,
-    (void *)&lbl_80343410,
-    (void *)&lbl_8034342C,
-    (void *)&lbl_80343444,
-    (void *)&lbl_80343460,
-    (void *)&lbl_80343478,
-    (void *)&lbl_80343494,
-    (void *)&lbl_803434AC,
-    (void *)&lbl_803434C8,
-    (void *)&lbl_803434E0,
-    (void *)&lbl_803434FC,
-    (void *)&lbl_80343514,
-    (void *)&lbl_80343530,
-    (void *)&lbl_80343548,
-    (void *)&lbl_80343564,
-    (void *)&lbl_8034357C,
-    (void *)&lbl_80343598,
-    (void *)&lbl_803435B0,
-    (void *)&lbl_803435CC,
-    (void *)&lbl_803435E4,
-    (void *)&lbl_80343600,
-    (void *)&lbl_80343618,
-    (void *)&lbl_80343634,
-    (void *)&lbl_8034364C,
-    (void *)&lbl_80343668,
-    (void *)&lbl_80343680,
-    (void *)&lbl_8034369C,
-    (void *)&lbl_803436B4,
-    (void *)&lbl_803436D0,
-    (void *)&lbl_803436E8,
-    (void *)&lbl_80343704,
-    (void *)&lbl_8034371C,
-    (void *)&lbl_80343738,
-    (void *)&lbl_80343750,
-    (void *)&lbl_8034376C,
-    (void *)&lbl_80343784,
-    (void *)&lbl_803437A0,
-    (void *)&lbl_803437B8,
-    (void *)&lbl_803437D4,
-    (void *)&lbl_803437EC,
-    (void *)&lbl_80343808,
-    (void *)&lbl_80343820,
-    (void *)&lbl_8034383C,
-    (void *)&lbl_80343854,
-    (void *)&lbl_80343870,
-    (void *)&lbl_80343888,
-    (void *)&lbl_803438A4,
-    (void *)&lbl_803438BC,
-    (void *)&lbl_803438D8,
-    (void *)&lbl_803438F0,
-    (void *)&lbl_8034390C,
-    (void *)&lbl_80343924,
-    (void *)&lbl_80343940,
-    (void *)&lbl_80343958,
-    (void *)&lbl_80343974,
-    (void *)&lbl_8034398C,
-    (void *)&lbl_803439A8,
-    (void *)&lbl_803439C0,
-    (void *)&lbl_803439DC,
-    (void *)&lbl_803439F4,
-    (void *)&lbl_80343A10,
-    (void *)&lbl_80343A28,
-    (void *)&lbl_80343A44,
-    (void *)&lbl_80343A5C,
-    (void *)&lbl_80343A78,
-    (void *)&lbl_80343A90,
-    (void *)&lbl_80343AAC,
-    (void *)&lbl_80343AC4,
-    (void *)&lbl_80343AE0,
-    (void *)&lbl_80343AF8,
-    (void *)&lbl_80343B14,
-    (void *)&lbl_80343B2C,
-    (void *)&lbl_80343B48,
-    (void *)&lbl_80343B60,
-    (void *)&lbl_80343B7C,
-    (void *)&lbl_80343B94,
-    (void *)&lbl_80343BB0,
-    (void *)&lbl_80343BC8,
-    (void *)&lbl_80343BE4,
-    (void *)&lbl_80343BFC,
-    (void *)&lbl_80343C18,
-    (void *)&lbl_80343C30,
-    (void *)&lbl_80343C4C,
-    (void *)&lbl_80343C64,
-    (void *)&lbl_80343C80,
-    (void *)&lbl_80343C98,
-    (void *)&lbl_80343CB4,
-    (void *)&lbl_80343CCC,
-    (void *)&lbl_80343CE8,
-    (void *)&lbl_80343D00,
-    (void *)&lbl_80343D1C,
-    (void *)&lbl_80343D34,
-    (void *)&lbl_80343D50,
-    (void *)&lbl_80343D68,
-    (void *)&lbl_80343D84,
-    (void *)&lbl_80343D9C,
-    (void *)&lbl_80343DB8,
-    (void *)&lbl_80343DD0,
-    (void *)&lbl_80343DEC,
-    (void *)&lbl_80343E04,
-    (void *)&lbl_80343E20,
-    (void *)&lbl_80343E38,
-    (void *)&lbl_80343E54,
-    (void *)&lbl_80343E6C,
-    (void *)&lbl_80343E88,
-    (void *)&lbl_80343EA0,
-    (void *)&lbl_80343EBC,
-    (void *)&lbl_80343ED4,
-    (void *)&lbl_80343EF0,
-    (void *)&lbl_80343F08,
-    (void *)&lbl_80343F24,
-    (void *)&lbl_80343F3C,
-    (void *)&lbl_80343F58,
-    (void *)&lbl_80343F70,
-    (void *)&lbl_80343F8C,
-    (void *)&lbl_80343FA4,
-    (void *)&lbl_80343FC0,
-    (void *)&lbl_80343FD8,
-    (void *)&lbl_80343FF4,
-    (void *)&lbl_8034400C,
-    (void *)&lbl_80344028,
-    (void *)&lbl_80344040,
-    (void *)&lbl_8034405C,
-    (void *)&lbl_80344074,
-    (void *)&lbl_80344090,
-    (void *)&lbl_803440A8,
-    (void *)&lbl_803440C4,
-    (void *)&lbl_803440DC,
-    (void *)&lbl_803440F8,
-    (void *)&lbl_80344110,
-    (void *)&lbl_8034412C,
-    (void *)&lbl_80344144,
-    (void *)&lbl_80344160,
-    (void *)&lbl_80344178,
-    (void *)&lbl_80344194,
-    (void *)&lbl_803441AC,
-    (void *)&lbl_803441C8,
-    (void *)&lbl_803441E0,
-    (void *)&lbl_803441FC,
-    (void *)&lbl_80344214,
-    (void *)&lbl_80344230,
-    (void *)&lbl_80344248,
-    (void *)&lbl_80344264,
-    (void *)&lbl_8034427C,
-    (void *)&lbl_80344298,
-    (void *)&lbl_803442B0,
-    (void *)&lbl_803442CC,
-    (void *)&lbl_803442E4,
-    (void *)&lbl_80344300,
-    (void *)&lbl_80344318,
-    (void *)&lbl_80344334,
-    (void *)&lbl_8034434C,
-    (void *)&lbl_80344368,
-    (void *)&lbl_80344380,
-    (void *)&lbl_8034439C,
-    (void *)&lbl_803443B4,
-    (void *)&lbl_803443D0,
-    (void *)&lbl_803443E8,
-    (void *)&lbl_80344404,
-    (void *)&lbl_8034441C,
-    (void *)&lbl_80344438,
-    (void *)&lbl_80344450,
-    (void *)&lbl_8034446C,
-    (void *)&lbl_80344484,
-    (void *)&lbl_803444A0,
-    (void *)&lbl_803444B8,
-    (void *)&lbl_803444D4,
-    (void *)&lbl_803444EC,
-    (void *)&lbl_80344508,
-    (void *)&lbl_80344520,
-    (void *)&lbl_8034453C,
-    (void *)&lbl_80344554,
-    (void *)&lbl_80344570,
-    (void *)&lbl_80344588,
-    (void *)&lbl_803445A4,
-    (void *)&lbl_803445BC,
-    (void *)&lbl_803445D8,
-    (void *)&lbl_803445F0,
-    (void *)&lbl_8034460C,
-    (void *)&lbl_80344624,
-    (void *)&lbl_80344640,
-    (void *)&lbl_80344658,
-    (void *)&lbl_80344674,
-    (void *)&lbl_8034468C,
-    (void *)&lbl_803446A8,
-    (void *)&lbl_803446C0,
-    (void *)&lbl_803446DC,
-    (void *)&lbl_803446F4,
-    (void *)&lbl_80344710,
-    (void *)&lbl_80344728,
-    (void *)&lbl_80344744,
-    (void *)&lbl_8034475C,
-    (void *)&lbl_80344778,
-    (void *)&lbl_80344790,
-    (void *)&lbl_803447AC,
-    (void *)&lbl_803447C4,
-    (void *)&lbl_803447E0,
-    (void *)&lbl_803447F8,
-    (void *)&lbl_80344814,
-    (void *)&lbl_8034482C,
-    (void *)&lbl_80344848,
-    (void *)&lbl_80344860,
-    (void *)&lbl_8034487C,
-    (void *)&lbl_80344894,
-    (void *)&lbl_803448B0,
-    (void *)&lbl_803448C8,
-    (void *)&lbl_803448E4,
-    (void *)&lbl_803448FC,
-    (void *)&lbl_80344918,
-    (void *)&lbl_80344930,
-    (void *)&lbl_8034494C,
-    (void *)&lbl_80344964,
-    (void *)&lbl_80344980,
-    (void *)&lbl_80344998,
-    (void *)&lbl_803449B4,
-    (void *)&lbl_803449CC,
-    (void *)&lbl_803449E8,
-    (void *)&lbl_80344A00,
-    (void *)&lbl_80344A1C,
-    (void *)&lbl_80344A34,
-    (void *)&lbl_80344A50,
-    (void *)&lbl_80344A68,
-    (void *)&lbl_80344A84,
-    (void *)&lbl_80344A9C,
-    (void *)&lbl_80344AB8,
-    (void *)&lbl_80344AD0,
-    (void *)&lbl_80344AEC,
-    (void *)&lbl_80344B04,
-    (void *)&lbl_80344B20,
-    (void *)&lbl_80344B38,
-    (void *)&lbl_80344B54,
-    (void *)&lbl_80344B6C,
-    (void *)&lbl_80344B88,
-    (void *)&lbl_80344BA0,
-    (void *)&lbl_80344BBC,
-    (void *)&lbl_80344BD4,
-    (void *)&lbl_80344BF0,
-    (void *)&lbl_80344C08,
-    (void *)&lbl_80344C24,
-    (void *)&lbl_80344C3C,
-    (void *)&lbl_80344C58,
-    (void *)&lbl_80344C70,
-    (void *)&lbl_80344C8C,
-    (void *)&lbl_80344CA4,
-    (void *)&lbl_80344CC0,
-    (void *)&lbl_80344CD8,
-    (void *)&lbl_80344CF4,
-    (void *)&lbl_80344D0C,
-    (void *)&lbl_80344D28,
-    (void *)&lbl_80344D40,
-    (void *)&lbl_80344D5C,
-    (void *)&lbl_80344D74,
-    (void *)&lbl_80344D90,
-    (void *)&lbl_80344DA8,
-    (void *)&lbl_80344DC4,
-    (void *)&lbl_80344DDC,
-    (void *)&lbl_80344DF8,
-    (void *)&lbl_80344E10,
-    (void *)&lbl_80344E2C,
-    (void *)&lbl_80344E44,
-    (void *)&lbl_80344E60,
-    (void *)&lbl_80344E78,
-    (void *)&lbl_80344E94,
-    (void *)&lbl_80344EAC,
-    (void *)&lbl_80344EC8,
-    (void *)&lbl_80344EE0,
-    (void *)&lbl_80344EFC,
-    (void *)&lbl_80344F14,
-    (void *)&lbl_80344F30,
-    (void *)&lbl_80344F48,
-    (void *)&lbl_80344F64,
-    (void *)&lbl_80344F7C,
-    (void *)&lbl_80344F98,
-    (void *)&lbl_80344FB0,
-    (void *)&lbl_80344FCC,
-    (void *)&lbl_80344FE4,
-    (void *)&lbl_80345000,
-    (void *)&lbl_80345018,
-    (void *)&lbl_80345034,
-    (void *)&lbl_8034504C,
-    (void *)&lbl_80345068,
-    (void *)&lbl_80345080,
-    (void *)&lbl_8034509C,
-    (void *)&lbl_803450B4,
-    (void *)&lbl_803450D0,
-    (void *)&lbl_803450E8,
-    (void *)&lbl_80345104,
-    (void *)&lbl_8034511C,
-    (void *)&lbl_80345138,
-    (void *)&lbl_80345150,
-    (void *)&lbl_8034516C,
-    (void *)&lbl_80345184,
-    (void *)&lbl_803451A0,
-    (void *)&lbl_803451B8,
-    (void *)&lbl_803451D4,
-    (void *)&lbl_803451EC,
-    (void *)&lbl_80345208,
-    (void *)&lbl_80345220,
-    (void *)&lbl_8034523C,
-    (void *)&lbl_80345254,
-    (void *)&lbl_80345270,
-    (void *)&lbl_80345288,
-    (void *)&lbl_803452A4,
-    (void *)&lbl_803452BC,
-    (void *)&lbl_803452D8,
-    (void *)&lbl_803452F0,
-    (void *)&lbl_8034530C,
-    (void *)&lbl_80345324,
-    (void *)&lbl_80345340,
-    (void *)&lbl_80345358,
-    (void *)&lbl_80345374,
-    (void *)&lbl_8034538C,
-    (void *)&lbl_803453A8,
-    (void *)&lbl_803453C0,
-    (void *)&lbl_803453DC,
-    (void *)&lbl_803453F4,
-    (void *)&lbl_80345410,
-    (void *)&lbl_80345428,
-    (void *)&lbl_80345444,
-    (void *)&lbl_8034545C,
-    (void *)&lbl_80345478,
-    (void *)&lbl_80345490,
-    (void *)&lbl_803454AC,
-    (void *)&lbl_803454C4,
-    (void *)&lbl_803454E0,
-    (void *)&lbl_803454F8,
-    (void *)&lbl_80345514,
-    (void *)&lbl_8034552C,
-    (void *)&lbl_80345548,
-    (void *)&lbl_80345560,
-    (void *)&lbl_8034557C,
-    (void *)&lbl_80345594,
-    (void *)&lbl_803455B0,
-    (void *)&lbl_803455C8,
-    (void *)&lbl_803455E4,
-    (void *)&lbl_803455FC,
-    (void *)&lbl_80345618,
-    (void *)&lbl_80345630,
-    (void *)&lbl_8034564C,
-    (void *)&lbl_80345664,
-    (void *)&lbl_80345680,
-    (void *)&lbl_80345698,
-    (void *)&lbl_803456B4,
-    (void *)&lbl_803456CC,
-    (void *)&lbl_803456E8,
-    (void *)&lbl_80345700,
-    (void *)&lbl_8034571C,
-    (void *)&lbl_80345734,
-    (void *)&lbl_80345750,
-    (void *)&lbl_80345768,
-    (void *)&lbl_80345784,
-    (void *)&lbl_8034579C,
-    (void *)&lbl_803457B8,
-    (void *)&lbl_803457D0,
-    (void *)&lbl_803457EC,
-    (void *)&lbl_80345804,
-    (void *)&lbl_80345820,
-    (void *)&lbl_80345838,
-    (void *)&lbl_80345854,
-    (void *)&lbl_8034586C,
-    (void *)&lbl_80345888,
-    (void *)&lbl_803458A0,
-    (void *)&lbl_803458BC,
-    (void *)&lbl_803458D4,
-    (void *)&lbl_803458F0,
-    (void *)&lbl_80345908,
-    (void *)&lbl_80345924,
-    (void *)&lbl_8034593C,
-    (void *)&lbl_80345958,
-    (void *)&lbl_80345970,
-    (void *)&lbl_8034598C,
-    (void *)&lbl_803459A4,
-    (void *)&lbl_803459C0,
-    (void *)&lbl_803459D8,
-    (void *)&lbl_803459F4,
-    (void *)&lbl_80345A0C,
-    (void *)&lbl_80345A28,
-    (void *)&lbl_80345A40,
-    (void *)&lbl_80345A5C,
-    (void *)&lbl_80345A74,
-    (void *)&lbl_80345A90,
-    (void *)&lbl_80345AA8,
-    (void *)&lbl_80345AC4,
-    (void *)&lbl_80345ADC,
-    (void *)&lbl_80345AF8,
-    (void *)&lbl_80345B10,
-    (void *)&lbl_80345B2C,
-    (void *)&lbl_80345B44,
-    (void *)&lbl_80345B60,
-    (void *)&lbl_80345B78,
-    (void *)&lbl_80345B94,
-    (void *)&lbl_80345BAC,
-    (void *)&lbl_80345BC8,
-    (void *)&lbl_80345BE0,
-    (void *)&lbl_80345BFC,
-    (void *)&lbl_80345C14,
-    (void *)&lbl_80345C30,
-    (void *)&lbl_80345C48,
-    (void *)&lbl_80345C64,
-    (void *)&lbl_80345C7C,
-    (void *)&lbl_80345C98,
-    (void *)&lbl_80345CB0,
-    (void *)&lbl_80345CCC,
-    (void *)&lbl_80345CE4,
-    (void *)&lbl_80345D00,
-    (void *)&lbl_80345D18,
-    (void *)&lbl_80345D34,
-    (void *)&lbl_80345D4C,
-    (void *)&lbl_80345D68,
-    (void *)&lbl_80345D80,
-    (void *)&lbl_80345D9C,
-    (void *)&lbl_80345DB4,
-    (void *)&lbl_80345DD0,
-    (void *)&lbl_80345DE8,
-    (void *)&lbl_80345E04,
-    (void *)&lbl_80345E1C,
-    (void *)&lbl_80345E38,
-    (void *)&lbl_80345E50,
-    (void *)&lbl_80345E6C,
-    (void *)&lbl_80345E84,
-    (void *)&lbl_80345EA0,
-    (void *)&lbl_80345EB8,
-    (void *)&lbl_80345ED4,
-    (void *)&lbl_80345EEC,
-    (void *)&lbl_80345F08,
-    (void *)&lbl_80345F20,
-    (void *)&lbl_80345F3C,
-    (void *)&lbl_80345F54,
-    (void *)&lbl_80345F70,
-    (void *)&lbl_80345F88,
-    (void *)&lbl_80345FA4,
-    (void *)&lbl_80345FBC,
-    (void *)&lbl_80345FD8,
-    (void *)&lbl_80345FF0,
-    (void *)&lbl_8034600C,
-    (void *)&lbl_80346024,
-    (void *)&lbl_80346040,
-    (void *)&lbl_80346058,
-    (void *)&lbl_80346074,
-    (void *)&lbl_8034608C,
-    (void *)&lbl_803460A8,
-    (void *)&lbl_803460C0,
-    (void *)&lbl_803460DC,
-    (void *)&lbl_803460F4,
-    (void *)&lbl_80346110,
-    (void *)&lbl_80346128,
-    (void *)&lbl_80346144,
-    (void *)&lbl_8034615C,
-    (void *)&lbl_80346178,
-    (void *)&lbl_80346190,
-    (void *)&lbl_803461AC,
-    (void *)&lbl_803461C4,
-    (void *)&lbl_803461E0,
-    (void *)&lbl_803461F8,
-    (void *)&lbl_80346214,
-    (void *)&lbl_8034622C,
-    (void *)&lbl_80346248,
-    (void *)&lbl_80346260,
-    (void *)&lbl_8034627C,
-    (void *)&lbl_80346294,
-    (void *)&lbl_803462B0,
-    (void *)&lbl_803462C8,
-    (void *)&lbl_803462E4,
-    (void *)&lbl_803462FC,
-    (void *)&lbl_80346318,
-    (void *)&lbl_80346330,
-    (void *)&lbl_8034634C,
-    (void *)&lbl_80346364,
-    (void *)&lbl_80346380,
-    (void *)&lbl_80346398,
-    (void *)&lbl_803463B4,
-    (void *)&lbl_803463CC,
-    (void *)&lbl_803463E8,
-    (void *)&lbl_80346400,
-    (void *)&lbl_8034641C,
-    (void *)&lbl_80346434,
-    (void *)&lbl_80346450,
-    (void *)&lbl_80346468,
-    (void *)&lbl_80346484,
-    (void *)&lbl_8034649C,
-    (void *)&lbl_803464B8,
-    (void *)&lbl_803464D0,
-    (void *)&lbl_803464EC,
-    (void *)&lbl_80346504,
-    (void *)&lbl_80346520,
-    (void *)&lbl_80346538,
-    (void *)&lbl_80346554,
-    (void *)&lbl_8034656C,
-    (void *)&lbl_80346588,
-    (void *)&lbl_803465A0,
-    (void *)&lbl_803465BC,
-    (void *)&lbl_803465D4,
-    (void *)&lbl_803465F0,
-    (void *)&lbl_80346608,
-    (void *)&lbl_80346624,
-    (void *)&lbl_8034663C,
-    (void *)&lbl_80346658,
-    (void *)&lbl_80346670,
-    (void *)&lbl_8034668C,
-    (void *)&lbl_803466A4,
-    (void *)&lbl_803466C0,
-    (void *)&lbl_803466D8,
-    (void *)&lbl_803466F4,
-    (void *)&lbl_8034670C,
-    (void *)&lbl_80346728,
-    (void *)&lbl_80346740,
-    (void *)&lbl_8034675C,
-    (void *)&lbl_80346774,
-    (void *)&lbl_80346790,
-    (void *)&lbl_803467A8,
-    (void *)&lbl_803467C4,
-    (void *)&lbl_803467DC,
-    (void *)&lbl_803467F8,
-    (void *)&lbl_80346810,
-    (void *)&lbl_8034682C,
-    (void *)&lbl_80346844,
-    (void *)&lbl_80346860,
-    (void *)&lbl_80346878,
-    (void *)&lbl_80346894,
-    (void *)&lbl_803468AC,
-    (void *)&lbl_803468C8,
-    (void *)&lbl_803468E0,
-    (void *)&lbl_803468FC,
-    (void *)&lbl_80346914,
-    (void *)&lbl_80346930,
-    (void *)&lbl_80346948,
-    (void *)&lbl_80346964,
-    (void *)&lbl_8034697C,
-    (void *)&lbl_80346998,
-    (void *)&lbl_803469B0,
-    (void *)&lbl_803469CC,
-    (void *)&lbl_803469E4,
-    (void *)&lbl_80346A00,
-    (void *)&lbl_80346A18,
-    (void *)&lbl_80346A34,
-    (void *)&lbl_80346A4C,
-    (void *)&lbl_80346A68,
-    (void *)&lbl_80346A80,
-    (void *)&lbl_80346A9C,
-    (void *)&lbl_80346AB4,
-    (void *)&lbl_80346AD0,
-    (void *)&lbl_80346AE8,
-    (void *)&lbl_80346B04,
-    (void *)&lbl_80346B1C,
-    (void *)&lbl_80346B38,
-    (void *)&lbl_80346B50,
-    (void *)&lbl_80346B6C,
-    (void *)&lbl_80346B84,
-    (void *)&lbl_80346BA0,
-    (void *)&lbl_80346BB8,
-    (void *)&lbl_80346BD4,
-    (void *)&lbl_80346BEC,
-    (void *)&lbl_80346C08,
-    (void *)&lbl_80346C20,
-    (void *)&lbl_80346C3C,
-    (void *)&lbl_80346C54,
-    (void *)&lbl_80346C70,
-    (void *)&lbl_80346C88,
-    (void *)&lbl_80346CA4,
-    (void *)&lbl_80346CBC,
-    (void *)&lbl_80346CD8,
-    (void *)&lbl_80346CF0,
-    (void *)&lbl_80346D0C,
-    (void *)&lbl_80346D24,
-    (void *)&lbl_80346D40,
-    (void *)&lbl_80346D58,
-    (void *)&lbl_80346D74,
-    (void *)&lbl_80346D8C,
-    (void *)&lbl_80346DA8,
-    (void *)&lbl_80346DC0,
-    (void *)&lbl_80346DDC,
-    (void *)&lbl_80346DF4,
-    (void *)&lbl_80346E10,
-    (void *)&lbl_80346E28,
-    (void *)&lbl_80346E44,
-    (void *)&lbl_80346E5C,
-    (void *)&lbl_80346E78,
-    (void *)&lbl_80346E90,
-    (void *)&lbl_80346EAC,
-    (void *)&lbl_80346EC4,
-    (void *)&lbl_80346EE0,
-    (void *)&lbl_80346EF8,
-    (void *)&lbl_80346F14,
-    (void *)&lbl_80346F2C,
-    (void *)&lbl_80346F48,
-    (void *)&lbl_80346F60,
-    (void *)&lbl_80346F7C,
-    (void *)&lbl_80346F94,
-    (void *)&lbl_80346FB0,
-    (void *)&lbl_80346FC8,
-    (void *)&lbl_80346FE4,
-    (void *)&lbl_80346FFC,
-    (void *)&lbl_80347018,
-    (void *)&lbl_80347030,
-    (void *)&lbl_8034704C,
-    (void *)&lbl_80347064,
-    (void *)&lbl_80347080,
-    (void *)&lbl_80347098,
-    (void *)&lbl_803470B4,
-    (void *)&lbl_803470CC,
-    (void *)&lbl_803470E8,
-    (void *)&lbl_80347100,
-    (void *)&lbl_8034711C,
-    (void *)&lbl_80347134,
-    (void *)&lbl_80347150,
-    (void *)&lbl_80347168,
-    (void *)&lbl_80347184,
-    (void *)&lbl_8034719C,
-    (void *)&lbl_803471B8,
-    (void *)&lbl_803471D0,
-    (void *)&lbl_803471EC,
-    (void *)&lbl_80347204,
-    (void *)&lbl_80347220,
-    (void *)&lbl_80347238,
-    (void *)&lbl_80347254,
-    (void *)&lbl_8034726C,
-    (void *)&lbl_80347288,
-    (void *)&lbl_803472A0,
-    (void *)&lbl_803472BC,
-    (void *)&lbl_803472D4,
-    (void *)&lbl_803472F0,
-    (void *)&lbl_80347308,
-    (void *)&lbl_80347324,
-    (void *)&lbl_8034733C,
-    (void *)&lbl_80347358,
-    (void *)&lbl_80347370,
-    (void *)&lbl_8034738C,
-    (void *)&lbl_803473A4,
-    (void *)&lbl_803473C0,
-    (void *)&lbl_803473D8,
-    (void *)&lbl_803473F4,
-    (void *)&lbl_8034740C,
-    (void *)&lbl_80347428,
-    (void *)&lbl_80347440,
-    (void *)&lbl_8034745C,
-    (void *)&lbl_80347474,
-    (void *)&lbl_80347490,
-    (void *)&lbl_803474A8,
-    (void *)&lbl_803474C4,
-    (void *)&lbl_803474DC,
-    (void *)&lbl_803474F8,
-    (void *)&lbl_80347510,
-    (void *)&lbl_8034752C,
-    (void *)&lbl_80347544,
-    (void *)&lbl_80347560,
-    (void *)&lbl_80347578,
-    (void *)&lbl_80347594,
-    (void *)&lbl_803475AC,
-    (void *)&lbl_803475C8,
-    (void *)&lbl_803475E0,
-    (void *)&lbl_803475FC,
-    (void *)&lbl_80347614,
-    (void *)&lbl_80347630,
-    (void *)&lbl_80347648,
-    (void *)&lbl_80347664,
-    (void *)&lbl_8034767C,
-    (void *)&lbl_80347698,
-    (void *)&lbl_803476B0,
-    (void *)&lbl_803476CC,
-    (void *)&lbl_803476E4,
-    (void *)&lbl_80347700,
-    (void *)&lbl_80347718,
-    (void *)&lbl_80347734,
-    (void *)&lbl_8034774C,
-    (void *)&lbl_80347768,
-    (void *)&lbl_80347780,
-    (void *)&lbl_8034779C,
-    (void *)&lbl_803477B4,
-    (void *)&lbl_803477D0,
-    (void *)&lbl_803477E8,
-    (void *)&lbl_80347804,
-    (void *)&lbl_8034781C,
-    (void *)&lbl_80347838,
-    (void *)&lbl_80347850,
-    (void *)&lbl_8034786C,
-    (void *)&lbl_80347884,
-    (void *)&lbl_803478A0,
-    (void *)&lbl_803478B8,
-    (void *)&lbl_803478D4,
-    (void *)&lbl_803478EC,
-    (void *)&lbl_80347908,
-    (void *)&lbl_80347920,
-    (void *)&lbl_8034793C,
-    (void *)&lbl_80347954,
-    (void *)&lbl_80347970,
-    (void *)&lbl_80347988,
-    (void *)&lbl_803479A4,
-    (void *)&lbl_803479BC,
-    (void *)&lbl_803479D8,
-    (void *)&lbl_803479F0,
-    (void *)&lbl_80347A0C,
-    (void *)&lbl_80347A24,
-    (void *)&lbl_80347A40,
-    (void *)&lbl_80347A58,
-    (void *)&lbl_80347A74,
-    (void *)&lbl_80347A8C,
-    (void *)&lbl_80347AA8,
-    (void *)&lbl_80347AC0,
-    (void *)&lbl_80347ADC,
-    (void *)&lbl_80347AF4,
-    (void *)&lbl_80347B10,
-    (void *)&lbl_80347B28,
-    (void *)&lbl_80347B44,
-    (void *)&lbl_80347B5C,
-    (void *)&lbl_80347B78,
-    (void *)&lbl_80347B90,
-    (void *)&lbl_80347BAC,
-    (void *)&lbl_80347BC4,
-    (void *)&lbl_80347BE0,
-    (void *)&lbl_80347BF8,
-    (void *)&lbl_80347C14,
-    (void *)&lbl_80347C2C,
-    (void *)&lbl_80347C48,
-    (void *)&lbl_80347C60,
-    (void *)&lbl_80347C7C,
-    (void *)&lbl_80347C94,
-    (void *)&lbl_80347CB0,
-    (void *)&lbl_80347CC8,
-    (void *)&lbl_80347CE4,
-    (void *)&lbl_80347CFC,
-    (void *)&lbl_80347D18,
-    (void *)&lbl_80347D30,
-    (void *)&lbl_80347D4C,
-    (void *)&lbl_80347D64,
-    (void *)&lbl_80347D80,
-    (void *)&lbl_80347D98,
-    (void *)&lbl_80347DB4,
-    (void *)&lbl_80347DCC,
-    (void *)&lbl_80347DE8,
-    (void *)&lbl_80347E00,
-    (void *)&lbl_80347E1C,
-    (void *)&lbl_80347E34,
-    (void *)&lbl_80347E50,
-    (void *)&lbl_80347E68,
-    (void *)&lbl_80347E84,
-    (void *)&lbl_80347E9C,
-    (void *)&lbl_80347EB8,
-    (void *)&lbl_80347ED0,
-    (void *)&lbl_80347EEC,
-    (void *)&lbl_80347F04,
-    (void *)&lbl_80347F20,
-    (void *)&lbl_80347F38,
-    (void *)&lbl_80347F54,
-    (void *)&lbl_80347F6C,
-    (void *)&lbl_80347F88,
-    (void *)&lbl_80347FA0,
-    (void *)&lbl_80347FBC,
-    (void *)&lbl_80347FD4,
-    (void *)&lbl_80347FF0,
-    (void *)&lbl_80348008,
-    (void *)&lbl_80348024,
-    (void *)&lbl_8034803C,
-    (void *)&lbl_80348058,
-    (void *)&lbl_80348070,
-    (void *)&lbl_8034808C,
-    (void *)&lbl_803480A4,
-    (void *)&lbl_803480C0,
-    (void *)&lbl_803480D8,
-    (void *)&lbl_803480F4,
-    (void *)&lbl_8034810C,
-    (void *)&lbl_80348128,
-    (void *)&lbl_80348140,
-    (void *)&lbl_8034815C,
-    (void *)&lbl_80348174,
-    (void *)&lbl_80348190,
-    (void *)&lbl_803481A8,
-    (void *)&lbl_803481C4,
-    (void *)&lbl_803481DC,
-    (void *)&lbl_803481F8,
-    (void *)&lbl_80348210,
-    (void *)&lbl_8034822C,
-    (void *)&lbl_80348244,
-    (void *)&lbl_80348260,
-    (void *)&lbl_80348278,
-    (void *)&lbl_80348294,
-    (void *)&lbl_803482AC,
-    (void *)&lbl_803482C8,
-    (void *)&lbl_803482E0,
-    (void *)&lbl_803482FC,
-    (void *)&lbl_80348314,
-    (void *)&lbl_80348330,
-    (void *)&lbl_80348348,
-    (void *)&lbl_80348364,
-    (void *)&lbl_8034837C,
-    (void *)&lbl_80348398,
-    (void *)&lbl_803483B0,
-    (void *)&lbl_803483CC,
-    (void *)&lbl_803483E4,
-    (void *)&lbl_80348400,
-    (void *)&lbl_80348418,
-    (void *)&lbl_80348434,
-    (void *)&lbl_8034844C,
-    (void *)&lbl_80348468,
-    (void *)&lbl_80348480,
-    (void *)&lbl_8034849C,
-    (void *)&lbl_803484B4,
-    (void *)&lbl_803484D0,
-    (void *)&lbl_803484E8,
-    (void *)&lbl_80348504,
-    (void *)&lbl_8034851C,
-    (void *)&lbl_80348538,
-    (void *)&lbl_80348550,
-    (void *)&lbl_8034856C,
-    (void *)&lbl_80348584,
-    (void *)&lbl_803485A0,
-    (void *)&lbl_803485B8,
-    (void *)&lbl_803485D4,
-    (void *)&lbl_803485EC,
-    (void *)&lbl_80348608,
-    (void *)&lbl_80348620,
-    (void *)&lbl_8034863C,
-    (void *)&lbl_80348654,
-    (void *)&lbl_80348670,
-    (void *)&lbl_80348688,
-    (void *)&lbl_803486A4,
-    (void *)&lbl_803486BC,
-    (void *)&lbl_803486D8,
-    (void *)&lbl_803486F0,
-    (void *)&lbl_8034870C,
-    (void *)&lbl_80348724,
-    (void *)&lbl_80348740,
-    (void *)&lbl_80348758,
-    (void *)&lbl_80348774,
-    (void *)&lbl_8034878C,
-    (void *)&lbl_803487A8,
-    (void *)&lbl_803487C0,
-    (void *)&lbl_803487DC,
-    (void *)&lbl_803487F4,
-    (void *)&lbl_80348810,
-    (void *)&lbl_80348828,
-    (void *)&lbl_80348844,
-    (void *)&lbl_8034885C,
-    (void *)&lbl_80348878,
-    (void *)&lbl_80348890,
-    (void *)&lbl_803488AC,
-    (void *)&lbl_803488C4,
-    (void *)&lbl_803488E0,
-    (void *)&lbl_803488F8,
-    (void *)&lbl_80348914,
-    (void *)&lbl_8034892C,
-    (void *)&lbl_80348948,
-    (void *)&lbl_80348960,
-    (void *)&lbl_8034897C,
-    (void *)&lbl_80348994,
-    (void *)&lbl_803489B0,
-    (void *)&lbl_803489C8,
-    (void *)&lbl_803489E4,
-    (void *)&lbl_803489FC,
-    (void *)&lbl_80348A18,
-    (void *)&lbl_80348A30,
-    (void *)&lbl_80348A4C,
-    (void *)&lbl_80348A64,
-    (void *)&lbl_80348A80,
-    (void *)&lbl_80348A98,
-    (void *)&lbl_80348AB4,
-    (void *)&lbl_80348ACC,
-    (void *)&lbl_80348AE8,
-    (void *)&lbl_80348B00,
-    (void *)&lbl_80348B1C,
-    (void *)&lbl_80348B34,
-    (void *)&lbl_80348B50,
-    (void *)&lbl_80348B68,
-    (void *)&lbl_80348B84,
-    (void *)&lbl_80348B9C,
-    (void *)&lbl_80348BB8,
-    (void *)&lbl_80348BD0,
-    (void *)&lbl_80348BEC,
-    (void *)&lbl_80348C04,
-    (void *)&lbl_80348C20,
-    (void *)&lbl_80348C38,
-    (void *)&lbl_80348C54,
-    (void *)&lbl_80348C6C,
-    (void *)&lbl_80348C88,
-    (void *)&lbl_80348CA0,
-    (void *)&lbl_80348CBC,
-    (void *)&lbl_80348CD4,
-    (void *)&lbl_80348CF0,
-    (void *)&lbl_80348D08,
-    (void *)&lbl_80348D24,
-    (void *)&lbl_80348D3C,
-    (void *)&lbl_80348D58,
-    (void *)&lbl_80348D70,
-    (void *)&lbl_80348D8C,
-    (void *)&lbl_80348DA4,
-    (void *)&lbl_80348DC0,
-    (void *)&lbl_80348DD8,
-    (void *)&lbl_80348DF4,
-    (void *)&lbl_80348E0C,
-    (void *)&lbl_80348E28,
-    (void *)&lbl_80348E40,
-    (void *)&lbl_80348E5C,
-    (void *)&lbl_80348E74,
-    (void *)&lbl_80348E90,
-    (void *)&lbl_80348EA8,
-    (void *)&lbl_80348EC4,
-    (void *)&lbl_80348EDC,
-    (void *)&lbl_80348EF8,
-    (void *)&lbl_80348F10,
-    (void *)&lbl_80348F2C,
-    (void *)&lbl_80348F44,
-    (void *)&lbl_80348F60,
-    (void *)&lbl_80348F78,
-    (void *)&lbl_80348F94,
-    (void *)&lbl_80348FAC,
-    (void *)&lbl_80348FC8,
-    (void *)&lbl_80348FE0,
-    (void *)&lbl_80348FFC,
-    (void *)&lbl_80349014,
-    (void *)&lbl_80349030,
-    (void *)&lbl_80349048,
-    (void *)&lbl_80349064,
-    (void *)&lbl_8034907C,
-    (void *)&lbl_80349098,
-    (void *)&lbl_803490B0,
-    (void *)&lbl_803490CC,
-    (void *)&lbl_803490E4,
-    (void *)&lbl_80349100,
-    (void *)&lbl_80349118,
-    (void *)&lbl_80349134,
-    (void *)&lbl_8034914C,
-    (void *)&lbl_80349168,
-    (void *)&lbl_80349180,
-    (void *)&lbl_8034919C,
-    (void *)&lbl_803491B4,
-    (void *)&lbl_803491D0,
-    (void *)&lbl_803491E8,
-    (void *)&lbl_80349204,
-    (void *)&lbl_8034921C,
-    (void *)&lbl_80349238,
-    (void *)&lbl_80349250,
-    (void *)&lbl_8034926C,
-    (void *)&lbl_80349284,
-    (void *)&lbl_803492A0,
-    (void *)&lbl_803492B8,
-    (void *)&lbl_803492D4,
-    (void *)&lbl_803492EC,
-    (void *)&lbl_80349308,
-    (void *)&lbl_80349320,
-    (void *)&lbl_8034933C,
-    (void *)&lbl_80349354,
-    (void *)&lbl_80349370,
-    (void *)&lbl_80349388,
-    (void *)&lbl_803493A4,
-    (void *)&lbl_803493BC,
-    (void *)&lbl_803493D8,
-    (void *)&lbl_803493F0,
-    (void *)&lbl_8034940C,
-    (void *)&lbl_80349424,
-    (void *)&lbl_80349440,
-    (void *)&lbl_80349458,
-    (void *)&lbl_80349474,
-    (void *)&lbl_8034948C,
-    (void *)&lbl_803494A8,
-    (void *)&lbl_803494C0,
-    (void *)&lbl_803494DC,
-    (void *)&lbl_803494F4,
-    (void *)&lbl_80349510,
-    (void *)&lbl_80349528,
-    (void *)&lbl_80349544,
-    (void *)&lbl_8034955C,
-    (void *)&lbl_80349578,
-    (void *)&lbl_80349590,
-    (void *)&lbl_803495AC,
-    (void *)&lbl_803495C4,
-    (void *)&lbl_803495E0,
-    (void *)&lbl_803495F8,
-    (void *)&lbl_80349614,
-    (void *)&lbl_8034962C,
-    (void *)&lbl_80349648,
-    (void *)&lbl_80349660,
-    (void *)&lbl_8034967C,
-    (void *)&lbl_80349694,
-    (void *)&lbl_803496B0,
-    (void *)&lbl_803496C8,
-    (void *)&lbl_803496E4,
-    (void *)&lbl_803496FC,
-    (void *)&lbl_80349718,
-    (void *)&lbl_80349730,
-    (void *)&lbl_8034974C,
-    (void *)&lbl_80349764,
-    (void *)&lbl_80349780,
-    (void *)&lbl_80349798,
-    (void *)&lbl_803497B4,
-    (void *)&lbl_803497CC,
-    (void *)&lbl_803497E8,
-    (void *)&lbl_80349800,
-    (void *)&lbl_8034981C,
-    (void *)&lbl_80349834,
-    (void *)&lbl_80349850,
-    (void *)&lbl_80349868,
-    (void *)&lbl_80349884,
-    (void *)&lbl_8034989C,
-    (void *)&lbl_803498B8,
-    (void *)&lbl_803498D0,
-    (void *)&lbl_803498EC,
-    (void *)&lbl_80349904,
-    (void *)&lbl_80349920,
-    (void *)&lbl_80349938,
-    (void *)&lbl_80349954,
-    (void *)&lbl_8034996C,
-    (void *)&lbl_80349988,
-    (void *)&lbl_803499A0,
-    (void *)&lbl_803499BC,
-    (void *)&lbl_803499D4,
-    (void *)&lbl_803499F0,
-    (void *)&lbl_80349A08,
-    (void *)&lbl_80349A24,
-    (void *)&lbl_80349A3C,
-    (void *)&lbl_80349A58,
-    (void *)&lbl_80349A70,
-    (void *)&lbl_80349A8C,
-    (void *)&lbl_80349AA4,
-    (void *)&lbl_80349AC0,
-    (void *)&lbl_80349AD8,
-    (void *)&lbl_80349AF4,
-    (void *)&lbl_80349B0C,
-    (void *)&lbl_80349B28,
-    (void *)&lbl_80349B40,
-    (void *)&lbl_80349B5C,
-    (void *)&lbl_80349B74,
-    (void *)&lbl_80349B90,
-    (void *)&lbl_80349BA8,
-    (void *)&lbl_80349BC4,
-    (void *)&lbl_80349BDC,
-    (void *)&lbl_80349BF8,
-    (void *)&lbl_80349C10,
-    (void *)&lbl_80349C2C,
-    (void *)&lbl_80349C44,
-    (void *)&lbl_80349C60,
-    (void *)&lbl_80349C78,
-    (void *)&lbl_80349C94,
-    (void *)&lbl_80349CAC,
-    (void *)&lbl_80349CC8,
-    (void *)&lbl_80349CE0,
-    (void *)&lbl_80349CFC,
-    (void *)&lbl_80349D14,
-    (void *)&lbl_80349D30,
-    (void *)&lbl_80349D48,
-    (void *)&lbl_80349D64,
-    (void *)&lbl_80349D7C,
-    (void *)&lbl_80349D98,
-    (void *)&lbl_80349DB0,
-    (void *)&lbl_80349DCC,
-    (void *)&lbl_80349DE4,
-    (void *)&lbl_80349E00,
-    (void *)&lbl_80349E18,
-    (void *)&lbl_80349E34,
-    (void *)&lbl_80349E4C,
-    (void *)&lbl_80349E68,
-    (void *)&lbl_80349E80,
-    (void *)&lbl_80349E9C,
-    (void *)&lbl_80349EB4,
-    (void *)&lbl_80349ED0,
-    (void *)&lbl_80349EE8,
-    (void *)&lbl_80349F04,
-    (void *)&lbl_80349F1C,
-    (void *)&lbl_80349F38,
-    (void *)&lbl_80349F50,
-    (void *)&lbl_80349F6C,
-    (void *)&lbl_80349F84,
-    (void *)&lbl_80349FA0,
-    (void *)&lbl_80349FB8,
-    (void *)&lbl_80349FD4,
-    (void *)&lbl_80349FEC,
-    (void *)&lbl_8034A008,
-    (void *)&lbl_8034A020,
-    (void *)&lbl_8034A03C,
-    (void *)&lbl_8034A054,
-    (void *)&lbl_8034A070,
-    (void *)&lbl_8034A088,
-    (void *)&lbl_8034A0A4,
-    (void *)&lbl_8034A0BC,
-    (void *)&lbl_8034A0D8,
-    (void *)&lbl_8034A0F0,
-    (void *)&lbl_8034A10C,
-    (void *)&lbl_8034A124,
-    (void *)&lbl_8034A140,
-    (void *)&lbl_8034A158,
-    (void *)&lbl_8034A174,
-    (void *)&lbl_8034A18C,
-    (void *)&lbl_8034A1A8,
-    (void *)&lbl_8034A1C0,
-    (void *)&lbl_8034A1DC,
-    (void *)&lbl_8034A1F4,
-    (void *)&lbl_8034A210,
-    (void *)&lbl_8034A228,
-    (void *)&lbl_8034A244,
-    (void *)&lbl_8034A25C,
-    (void *)&lbl_8034A278,
-    (void *)&lbl_8034A290,
-    (void *)&lbl_8034A2AC,
-    (void *)&lbl_8034A2C4,
-    (void *)&lbl_8034A2E0,
-    (void *)&lbl_8034A2F8,
-    (void *)&lbl_8034A314,
-    (void *)&lbl_8034A32C,
-    (void *)&lbl_8034A348,
-    (void *)&lbl_8034A360,
-    (void *)&lbl_8034A37C,
-    (void *)&lbl_8034A394,
-    (void *)&lbl_8034A3B0,
-    (void *)&lbl_8034A3C8,
-    (void *)&lbl_8034A3E4,
-    (void *)&lbl_8034A3FC,
-    (void *)&kExtendedResourcePathTable,
-    (void *)&lbl_8034A430,
-    (void *)&lbl_8034A44C,
-    (void *)&lbl_8034A464,
-    (void *)&lbl_8034A480,
-    (void *)&lbl_8034A498,
-    (void *)&lbl_8034A4B4,
-    (void *)&lbl_8034A4CC,
-    (void *)&lbl_8034A4E8,
-    (void *)&lbl_8034A500,
-    (void *)&lbl_8034A51C,
-    (void *)&lbl_8034A534,
-    (void *)&lbl_8034A550,
-    (void *)&lbl_8034A568,
-    (void *)&lbl_8034A584,
-    (void *)&lbl_8034A59C,
-    (void *)&lbl_8034A5B8,
-    (void *)&lbl_8034A5D0,
-    (void *)&lbl_8034A5EC,
-    (void *)&lbl_8034A604,
-    (void *)&lbl_8034A620,
-    (void *)&lbl_8034A638,
-    (void *)&lbl_8034A654,
-    (void *)&lbl_8034A66C,
-    (void *)&lbl_8034A688,
-    (void *)&lbl_8034A6A0,
-    (void *)&lbl_8034A6BC,
-    (void *)&lbl_8034A6D4,
-    (void *)&lbl_8034A6F0,
-    (void *)&lbl_8034A708,
-    (void *)&lbl_8034A724,
-    (void *)&lbl_8034A73C,
-    (void *)&lbl_8034A758,
-    (void *)&lbl_8034A770,
-    (void *)&lbl_8034A78C,
-    (void *)&lbl_8034A7A4,
-    (void *)&lbl_8034A7C0,
-    (void *)&lbl_8034A7D8,
-    (void *)&lbl_8034A7F4,
-    (void *)&lbl_8034A80C,
-    (void *)&lbl_8034A828,
-    (void *)&lbl_8034A840,
-    (void *)&lbl_8034A85C,
-    (void *)&lbl_8034A874,
-    (void *)&lbl_8034A890,
-    (void *)&lbl_8034A8A8,
-    (void *)&lbl_8034A8C4,
-    (void *)&lbl_8034A8DC,
-    (void *)&lbl_8034A8F8,
-    (void *)&lbl_8034A910,
-    (void *)&lbl_8034A92C,
-    (void *)&lbl_8034A944,
-    (void *)&lbl_8034A960,
-    (void *)&lbl_8034A978,
-    (void *)&lbl_8034A994,
-    (void *)&lbl_8034A9AC,
-    (void *)&lbl_8034A9C8,
-    (void *)&lbl_8034A9E0,
-    (void *)&lbl_8034A9FC,
-    (void *)&lbl_8034AA14,
-    (void *)&lbl_8034AA30,
-    (void *)&lbl_8034AA48,
-    (void *)&lbl_8034AA64,
-    (void *)&lbl_8034AA7C,
-    (void *)&lbl_8034AA98,
-    (void *)&lbl_8034AAB0,
-    (void *)&lbl_8034AACC,
-    (void *)&lbl_8034AAE4,
-    (void *)&lbl_8034AB00,
-    (void *)&lbl_8034AB18,
-    (void *)&lbl_8034AB34,
-    (void *)&lbl_8034AB4C,
-    (void *)&lbl_8034AB68,
-    (void *)&lbl_8034AB80,
-    (void *)&lbl_8034AB9C,
-    (void *)&lbl_8034ABB4,
-    (void *)&lbl_8034ABD0,
-    (void *)&lbl_8034ABE8,
-    (void *)&lbl_8034AC04,
-    (void *)&lbl_8034AC1C,
-    (void *)&lbl_8034AC38,
-    (void *)&lbl_8034AC50,
-    (void *)&lbl_8034AC6C,
-    (void *)&lbl_8034AC84,
-    (void *)&lbl_8034ACA0,
-    (void *)&lbl_8034ACB8,
-    (void *)&lbl_8034ACD4,
-    (void *)&lbl_8034ACEC,
-    (void *)&lbl_8034AD08,
-    (void *)&lbl_8034AD20,
-    (void *)&lbl_8034AD3C,
-    (void *)&lbl_8034AD54,
-    (void *)&lbl_8034AD70,
-    (void *)&lbl_8034AD88,
-    (void *)&lbl_8034ADA4,
-    (void *)&lbl_8034ADBC,
-    (void *)&lbl_8034ADD8,
-    (void *)&lbl_8034ADF0,
-    (void *)&lbl_8034AE0C,
-    (void *)&lbl_8034AE24,
-    (void *)&lbl_8034AE40,
-    (void *)&lbl_8034AE58,
-    (void *)&lbl_8034AE74,
-    (void *)&lbl_8034AE8C,
-    (void *)&lbl_8034AEA8,
-    (void *)&lbl_8034AEC0,
-    (void *)&lbl_8034AEDC,
-    (void *)&lbl_8034AEF4,
-    (void *)&lbl_8034AF10,
-    (void *)&lbl_8034AF28,
-    (void *)&lbl_8034AF44,
-    (void *)&lbl_8034AF5C,
-    (void *)&lbl_8034AF78,
-    (void *)&lbl_8034AF90,
-    (void *)&lbl_8034AFAC,
-    (void *)&lbl_8034AFC4,
-    (void *)&lbl_8034AFE0,
-    (void *)&lbl_8034AFF8,
-    (void *)&lbl_8034B014,
-    (void *)&lbl_8034B02C,
-    (void *)&lbl_8034B048,
-    (void *)&lbl_8034B060,
-    (void *)&lbl_8034B07C,
-    (void *)&lbl_8034B094,
-    (void *)&lbl_8034B0B0,
-    (void *)&lbl_8034B0C8,
-    (void *)&lbl_8034B0E4,
-    (void *)&lbl_8034B0FC,
-    (void *)&lbl_8034B118,
-    (void *)&lbl_8034B130,
-    (void *)&lbl_8034B14C,
-    (void *)&lbl_8034B164,
-    (void *)&lbl_8034B180,
-    (void *)&lbl_8034B198,
-    (void *)&lbl_8034B1B4,
-    (void *)&lbl_8034B1CC,
-    (void *)&lbl_8034B1E8,
-    (void *)&lbl_8034B200,
-    (void *)&lbl_8034B21C,
-    (void *)&lbl_8034B234,
-    (void *)&lbl_8034B250,
-    (void *)&lbl_8034B268,
-    (void *)&lbl_8034B284,
-    (void *)&lbl_8034B29C,
-    (void *)&lbl_8034B2B8,
-    (void *)&lbl_8034B2D0,
-    (void *)&lbl_8034B2EC,
-    (void *)&lbl_8034B304,
-    (void *)&lbl_8034B320,
-    (void *)&lbl_8034B338,
-    (void *)&lbl_8034B354,
-    (void *)&lbl_8034B36C,
-    (void *)&lbl_8034B388,
-    (void *)&lbl_8034B3A0,
-    (void *)&lbl_8034B3BC,
-    (void *)&lbl_8034B3D4,
-    (void *)&lbl_8034B3F0,
-    (void *)&lbl_8034B408,
-    (void *)&lbl_8034B424,
-    (void *)&lbl_8034B43C,
-    (void *)&lbl_8034B458,
-    (void *)&lbl_8034B470,
-    (void *)&lbl_8034B48C,
-    (void *)&lbl_8034B4A4,
-    (void *)&lbl_8034B4C0,
-    (void *)&lbl_8034B4D8,
-    (void *)&lbl_8034B4F4,
-    (void *)&lbl_8034B50C,
-    (void *)&lbl_8034B528,
-    (void *)&lbl_8034B540,
-    (void *)&lbl_8034B55C,
-    (void *)&lbl_8034B574,
-    (void *)&lbl_8034B590,
-    (void *)&lbl_8034B5A8,
-    (void *)&lbl_8034B5C4,
-    (void *)&lbl_8034B5DC,
-    (void *)&lbl_8034B5F8,
-    (void *)&lbl_8034B610,
-    (void *)&lbl_8034B62C,
-    (void *)&lbl_8034B644,
-    (void *)&lbl_8034B660,
-    (void *)&lbl_8034B678,
-    (void *)&lbl_8034B694,
-    (void *)&lbl_8034B6AC,
-    (void *)&lbl_8034B6C8,
-    (void *)&lbl_8034B6E0,
-    (void *)&lbl_8034B6FC,
-    (void *)&lbl_8034B714,
-    (void *)&lbl_8034B730,
-    (void *)&lbl_8034B748,
-    (void *)&lbl_8034B764,
-    (void *)&lbl_8034B77C,
-    (void *)&lbl_8034B798,
-    (void *)&lbl_8034B7B0,
-    (void *)&lbl_8034B7CC,
-    (void *)&lbl_8034B7E4,
-    (void *)&lbl_8034B800,
-    (void *)&lbl_8034B818,
-    (void *)&lbl_8034B834,
-    (void *)&lbl_8034B84C,
-    (void *)&lbl_8034B868,
-    (void *)&lbl_8034B880,
-    (void *)&lbl_8034B89C,
-    (void *)&lbl_8034B8B4,
-    (void *)&lbl_8034B8D0,
-    (void *)&lbl_8034B8E8,
-    (void *)&lbl_8034B904,
-    (void *)&lbl_8034B91C,
-    (void *)&lbl_8034B938,
-    (void *)&lbl_8034B950,
-    (void *)&lbl_8034B96C,
-    (void *)&lbl_8034B984,
-    (void *)&lbl_8034B9A0,
-    (void *)&lbl_8034B9B8,
-    (void *)&lbl_8034B9D4,
-    (void *)&lbl_8034B9EC,
-    (void *)&lbl_8034BA08,
-    (void *)&lbl_8034BA20,
-    (void *)&lbl_8034BA3C,
-    (void *)&lbl_8034BA54,
-    (void *)&lbl_8034BA70,
-    (void *)&lbl_8034BA88,
-    (void *)&lbl_8034BAA4,
-    (void *)&lbl_8034BABC,
-    (void *)&lbl_8034BAD8,
-    (void *)&lbl_8034BAF0,
-    (void *)&lbl_8034BB0C,
-    (void *)&lbl_8034BB24,
-    (void *)&lbl_8034BB40,
-    (void *)&lbl_8034BB58,
-    (void *)&lbl_8034BB74,
-    (void *)&lbl_8034BB8C,
-    (void *)&lbl_8034BBA8,
-    (void *)&lbl_8034BBC0,
-    (void *)&lbl_8034BBDC,
-    (void *)&lbl_8034BBF4,
-    (void *)&lbl_8034BC10,
-    (void *)&lbl_8034BC28,
-    (void *)&lbl_8034BC44,
-    (void *)&lbl_8034BC5C,
-    (void *)&lbl_8034BC78,
-    (void *)&lbl_8034BC90,
-    (void *)&lbl_8034BCAC,
-    (void *)&lbl_8034BCC4,
-    (void *)&lbl_8034BCE0,
-    (void *)&lbl_8034BCF8,
-    (void *)&lbl_8034BD14,
-    (void *)&lbl_8034BD2C,
-    (void *)&lbl_8034BD48,
-    (void *)&lbl_8034BD60,
-    (void *)&lbl_8034BD7C,
-    (void *)&lbl_8034BD94,
-    (void *)&lbl_8034BDB0,
-    (void *)&lbl_8034BDC8,
-    (void *)&lbl_8034BDE4,
-    (void *)&lbl_8034BDFC,
-    (void *)&lbl_8034BE18,
-    (void *)&lbl_8034BE30,
-    (void *)&lbl_8034BE4C,
-    (void *)&lbl_8034BE64,
-    (void *)&lbl_8034BE80,
-    (void *)&lbl_8034BE98,
-    (void *)&lbl_8034BEB4,
-    (void *)&lbl_8034BECC,
-    (void *)&lbl_8034BEE8,
-    (void *)&lbl_8034BF00,
-    (void *)&lbl_8034BF1C,
-    (void *)&lbl_8034BF34,
-    (void *)&lbl_8034BF50,
-    (void *)&lbl_8034BF68,
-    (void *)&lbl_8034BF84,
-    (void *)&lbl_8034BF9C,
-    (void *)&lbl_8034BFB8,
-    (void *)&lbl_8034BFD0,
-    (void *)&lbl_8034BFEC,
-    (void *)&lbl_8034C004,
-    (void *)&lbl_8034C020,
-    (void *)&lbl_8034C038,
-    (void *)&lbl_8034C054,
-    (void *)&lbl_8034C06C,
-    (void *)&lbl_8034C088,
-    (void *)&lbl_8034C0A0,
-    (void *)&lbl_8034C0BC,
-    (void *)&lbl_8034C0D4,
-    (void *)&lbl_8034C0F0,
-    (void *)&lbl_8034C108,
-    (void *)&lbl_8034C124,
-    (void *)&lbl_8034C13C,
-    (void *)&lbl_8034C158,
-    (void *)&lbl_8034C170,
-    (void *)&lbl_8034C18C,
-    (void *)&lbl_8034C1A4,
-    (void *)&lbl_8034C1C0,
-    (void *)&lbl_8034C1D8,
-    (void *)&lbl_8034C1F4,
-    (void *)&lbl_8034C20C,
-    (void *)&lbl_8034C228,
-    (void *)&lbl_8034C240,
-    (void *)&lbl_8034C25C,
-    (void *)&lbl_8034C274,
-    (void *)&lbl_8034C290,
-    (void *)&lbl_8034C2A8,
-    (void *)&lbl_8034C2C4,
-    (void *)&lbl_8034C2DC,
-    (void *)&lbl_8034C2F8,
-    (void *)&lbl_8034C310,
-    (void *)&lbl_8034C32C,
-    (void *)&lbl_8034C344,
-    (void *)&lbl_8034C360,
-    (void *)&lbl_8034C378,
-    (void *)&lbl_8034C394,
-    (void *)&lbl_8034C3AC,
-    (void *)&lbl_8034C3C8,
-    (void *)&lbl_8034C3E0,
-    (void *)&lbl_8034C3FC,
-    (void *)&lbl_8034C414,
-    (void *)&lbl_8034C430,
-    (void *)&lbl_8034C448,
-    (void *)&lbl_8034C464,
-    (void *)&lbl_8034C47C,
-    (void *)&lbl_8034C498,
-    (void *)&lbl_8034C4B0,
-    (void *)&lbl_8034C4CC,
-    (void *)&lbl_8034C4E4,
-    (void *)&lbl_8034C500,
-    (void *)&lbl_8034C518,
-    (void *)&lbl_8034C534,
-    (void *)&lbl_8034C54C,
-    (void *)&lbl_8034C568,
-    (void *)&lbl_8034C580,
-    (void *)&lbl_8034C59C,
-    (void *)&lbl_8034C5B4,
-    (void *)&lbl_8034C5D0,
-    (void *)&lbl_8034C5E8,
-    (void *)&lbl_8034C604,
-    (void *)&lbl_8034C61C,
-    (void *)&lbl_8034C638,
-    (void *)&lbl_8034C650,
-    (void *)&lbl_8034C66C,
-    (void *)&lbl_8034C684,
-    (void *)&lbl_8034C6A0,
-    (void *)&lbl_8034C6B8,
-    (void *)&lbl_8034C6D4,
-    (void *)&lbl_8034C6EC,
-    (void *)&lbl_8034C708,
-    (void *)&lbl_8034C720,
-    (void *)&lbl_8034C73C,
-    (void *)&lbl_8034C754,
-    (void *)&lbl_8034C770,
-    (void *)&lbl_8034C788,
-    (void *)&lbl_8034C7A4,
-    (void *)&lbl_8034C7BC,
-    (void *)&lbl_8034C7D8,
-    (void *)&lbl_8034C7F0,
-    (void *)&lbl_8034C80C,
-    (void *)&lbl_8034C824,
-    (void *)&lbl_8034C840,
-    (void *)&lbl_8034C858,
-    (void *)&lbl_8034C874,
-    (void *)&lbl_8034C88C,
-    (void *)&lbl_8034C8A8,
-    (void *)&lbl_8034C8C0,
-    (void *)&lbl_8034C8DC,
-    (void *)&lbl_8034C8F4,
-    (void *)&lbl_8034C910,
-    (void *)&lbl_8034C928,
-    (void *)&lbl_8034C944,
-    (void *)&lbl_8034C95C,
-    (void *)&lbl_8034C978,
-    (void *)&lbl_8034C990,
-    (void *)&lbl_8034C9AC,
-    (void *)&lbl_8034C9C4,
-    (void *)&lbl_8034C9E0,
-    (void *)&lbl_8034C9F8,
-    (void *)&lbl_8034CA14,
-    (void *)&lbl_8034CA2C,
-    (void *)&lbl_8034CA48,
-    (void *)&lbl_8034CA60,
-    (void *)&lbl_8034CA7C,
-    (void *)&lbl_8034CA94,
-    (void *)&lbl_8034CAB0,
-    (void *)&lbl_8034CAC8,
-    (void *)&lbl_8034CAE4,
-    (void *)&lbl_8034CAFC,
-    (void *)&lbl_8034CB18,
-    (void *)&lbl_8034CB30,
-    (void *)&lbl_8034CB4C,
-    (void *)&lbl_8034CB64,
-    (void *)&lbl_8034CB80,
-    (void *)&lbl_8034CB98,
-    (void *)&lbl_8034CBB4,
-    (void *)&lbl_8034CBCC,
-    (void *)&lbl_8034CBE8,
-    (void *)&lbl_8034CC00,
-    (void *)&lbl_8034CC1C,
-    (void *)&lbl_8034CC34,
-    (void *)&lbl_8034CC50,
-    (void *)&lbl_8034CC68,
-    (void *)&lbl_8034CC84,
-    (void *)&lbl_8034CC9C,
-    (void *)&lbl_8034CCB8,
-    (void *)&lbl_8034CCD0,
-    (void *)&lbl_8034CCEC,
-    (void *)&lbl_8034CD04,
-    (void *)&lbl_8034CD20,
-    (void *)&lbl_8034CD38,
-    (void *)&lbl_8034CD54,
-    (void *)&lbl_8034CD6C,
-    (void *)&lbl_8034CD88,
-    (void *)&lbl_8034CDA0,
-    (void *)&lbl_8034CDBC,
-    (void *)&lbl_8034CDD4,
-    (void *)&lbl_8034CDF0,
-    (void *)&lbl_8034CE08,
-    (void *)&lbl_8034CE24,
-    (void *)&lbl_8034CE3C,
-    (void *)&lbl_8034CE58,
-    (void *)&lbl_8034CE70,
-    (void *)&lbl_8034CE8C,
-    (void *)&lbl_8034CEA4,
-    (void *)&lbl_8034CEC0,
-    (void *)&lbl_8034CED8,
-    (void *)&lbl_8034CEF4,
-    (void *)&lbl_8034CF0C,
-    (void *)&lbl_8034CF28,
-    (void *)&lbl_8034CF40,
-    (void *)&lbl_8034CF5C,
-    (void *)&lbl_8034CF74,
-    (void *)&lbl_8034CF90,
-    (void *)&lbl_8034CFA8,
-    (void *)&lbl_8034CFC4,
-    (void *)&lbl_8034CFDC,
-    (void *)&lbl_8034CFF8,
-    (void *)&lbl_8034D010,
-    (void *)&lbl_8034D02C,
-    (void *)&lbl_8034D044,
-    (void *)&lbl_8034D060,
-    (void *)&lbl_8034D078,
-    (void *)&lbl_8034D094,
-    (void *)&lbl_8034D0AC,
-    (void *)&lbl_8034D0C8,
-    (void *)&lbl_8034D0E0,
-    (void *)&lbl_8034D0FC,
-    (void *)&lbl_8034D114,
-    (void *)&lbl_8034D130,
-    (void *)&lbl_8034D148,
-    (void *)&lbl_8034D164,
-    (void *)&lbl_8034D17C,
-    (void *)&lbl_8034D198,
-    (void *)&lbl_8034D1B0,
-    (void *)&lbl_8034D1CC,
-    (void *)&lbl_8034D1E4,
-    (void *)&lbl_8034D200,
-    (void *)&lbl_8034D218,
-    (void *)&lbl_8034D234,
-    (void *)&lbl_8034D24C,
-    (void *)&lbl_8034D268,
-    (void *)&lbl_8034D280,
-    (void *)&lbl_8034D29C,
-    (void *)&lbl_8034D2B4,
-    (void *)&lbl_8034D2D0,
-    (void *)&lbl_8034D2E8,
-    (void *)&lbl_8034D304,
-    (void *)&lbl_8034D31C,
-    (void *)&lbl_8034D338,
-    (void *)&lbl_8034D350,
-    (void *)&lbl_8034D36C,
-    (void *)&lbl_8034D384,
-    (void *)&lbl_8034D3A0,
-    (void *)&lbl_8034D3B8,
-    (void *)&lbl_8034D3D4,
-    (void *)&lbl_8034D3EC,
-    (void *)&lbl_8034D408,
-    (void *)&lbl_8034D420,
-    (void *)&lbl_8034D43C,
-    (void *)&lbl_8034D454,
-    (void *)&lbl_8034D470,
-    (void *)&lbl_8034D488,
-    (void *)&lbl_8034D4A4,
-    (void *)&lbl_8034D4BC,
-    (void *)&lbl_8034D4D8,
-    (void *)&lbl_8034D4F0,
-    (void *)&lbl_8034D50C,
-    (void *)&lbl_8034D524,
-    (void *)&lbl_8034D540,
-    (void *)&lbl_8034D558,
-    (void *)&lbl_8034D574,
-    (void *)&lbl_8034D58C,
-    (void *)&lbl_8034D5A8,
-    (void *)&lbl_8034D5C0,
-    (void *)&lbl_8034D5DC,
-    (void *)&lbl_8034D5F4,
-    (void *)&lbl_8034D610,
-    (void *)&lbl_8034D628,
-    (void *)&lbl_8034D644,
-    (void *)&lbl_8034D65C,
-    (void *)&lbl_8034D678,
-    (void *)&lbl_8034D690,
-    (void *)&lbl_8034D6AC,
-    (void *)&lbl_8034D6C4,
-    (void *)&lbl_8034D6E0,
-    (void *)&lbl_8034D6F8,
-    (void *)&lbl_8034D714,
-    (void *)&lbl_8034D72C,
-    (void *)&lbl_8034D748,
-    (void *)&lbl_8034D760,
-    (void *)&lbl_8034D77C,
-    (void *)&lbl_8034D794,
-    (void *)&lbl_8034D7B0,
-    (void *)&lbl_8034D7C8,
-    (void *)&lbl_8034D7E4,
-    (void *)&lbl_8034D7FC,
-    (void *)&lbl_8034D818,
-    (void *)&lbl_8034D830,
-    (void *)&lbl_8034D84C,
-    (void *)&lbl_8034D864,
-    (void *)&lbl_8034D880,
-    (void *)&lbl_8034D898,
-    (void *)&lbl_8034D8B4,
-    (void *)&lbl_8034D8CC,
-    (void *)&lbl_8034D8E8,
-    (void *)&lbl_8034D900,
-    (void *)&lbl_8034D91C,
-    (void *)&lbl_8034D934,
-    (void *)&lbl_8034D950,
-    (void *)&lbl_8034D968,
-    (void *)&lbl_8034D984,
-    (void *)&lbl_8034D99C,
-    (void *)&lbl_8034D9B8,
-    (void *)&lbl_8034D9D0,
-    (void *)&lbl_8034D9EC,
-    (void *)&lbl_8034DA04,
-    (void *)&lbl_8034DA20,
-    (void *)&lbl_8034DA38,
-    (void *)&lbl_8034DA54,
-    (void *)&lbl_8034DA6C,
-    (void *)&lbl_8034DA88,
-    (void *)&lbl_8034DAA0,
-    (void *)&lbl_8034DABC,
-    (void *)&lbl_8034DAD4,
-    (void *)&lbl_8034DAF0,
-    (void *)&lbl_8034DB08,
-    (void *)&lbl_8034DB24,
-    (void *)&lbl_8034DB3C,
-    (void *)&lbl_8034DB58,
-    (void *)&lbl_8034DB70,
-    (void *)&lbl_8034DB8C,
-    (void *)&lbl_8034DBA4,
-    (void *)&lbl_8034DBC0,
-    (void *)&lbl_8034DBD8,
-    (void *)&lbl_8034DBF4,
-    (void *)&lbl_8034DC0C,
-    (void *)&lbl_8034DC28,
-    (void *)&lbl_8034DC40,
-    (void *)&lbl_8034DC5C,
-    (void *)&lbl_8034DC74,
-    (void *)&lbl_8034DC90,
-    (void *)&lbl_8034DCA8,
-    (void *)&lbl_8034DCC4,
-    (void *)&lbl_8034DCDC,
-    (void *)&lbl_8034DCF8,
-    (void *)&lbl_8034DD10,
-    (void *)&lbl_8034DD2C,
-    (void *)&lbl_8034DD44,
-    (void *)&lbl_8034DD60,
-    (void *)&lbl_8034DD78,
-    (void *)&lbl_8034DD94,
-    (void *)&lbl_8034DDAC,
-    (void *)&lbl_8034DDC8,
-    (void *)&lbl_8034DDE0,
-    (void *)&lbl_8034DDFC,
-    (void *)&lbl_8034DE14,
-    (void *)&lbl_8034DE30,
-    (void *)&lbl_8034DE48,
-    (void *)&lbl_8034DE64,
-    (void *)&lbl_8034DE7C,
-    (void *)&lbl_8034DE98,
-    (void *)&lbl_8034DEB0,
-    (void *)&lbl_8034DECC,
-    (void *)&lbl_8034DEE4,
-    (void *)&lbl_8034DF00,
-    (void *)&lbl_8034DF18,
-    (void *)&lbl_8034DF34,
-    (void *)&lbl_8034DF4C,
-    (void *)&lbl_8034DF68,
-    (void *)&lbl_8034DF80,
-    (void *)&lbl_8034DF9C,
-    (void *)&lbl_8034DFB4,
-    (void *)&lbl_8034DFD0,
-    (void *)&lbl_8034DFE8,
-    (void *)&lbl_8034E004,
-    (void *)&lbl_8034E01C,
-    (void *)&lbl_8034E038,
-    (void *)&lbl_8034E050,
-    (void *)&lbl_8034E06C,
-    (void *)&lbl_8034E084,
-    (void *)&lbl_8034E0A0,
-    (void *)&lbl_8034E0B8,
-    (void *)&lbl_8034E0D4,
-    (void *)&lbl_8034E0EC,
-    (void *)&lbl_8034E108,
-    (void *)&lbl_8034E120,
-    (void *)&lbl_8034E13C,
-    (void *)&lbl_8034E154,
-    (void *)&lbl_8034E170,
-    (void *)&lbl_8034E188,
-    (void *)&lbl_8034E1A4,
-    (void *)&lbl_8034E1BC,
-    (void *)&lbl_8034E1D8,
-    (void *)&lbl_8034E1F0,
-    (void *)&lbl_8034E20C,
-    (void *)&lbl_8034E224,
-    (void *)&lbl_8034E240,
-    (void *)&lbl_8034E258,
-    (void *)&lbl_8034E274,
-    (void *)&lbl_8034E28C,
-    (void *)&lbl_8034E2A8,
-    (void *)&lbl_8034E2C0,
-    (void *)&lbl_8034E2DC,
-    (void *)&lbl_8034E2F4,
-    (void *)&lbl_8034E310,
-    (void *)&lbl_8034E328,
-    (void *)&lbl_8034E344,
-    (void *)&lbl_8034E35C,
-    (void *)&lbl_8034E378,
-    (void *)&lbl_8034E390,
-    (void *)&lbl_8034E3AC,
-    (void *)&lbl_8034E3C4,
-    (void *)&lbl_8034E3E0,
-    (void *)&lbl_8034E3F8,
-    (void *)&lbl_8034E414,
-    (void *)&lbl_8034E42C,
-    (void *)&lbl_8034E448,
-    (void *)&lbl_8034E460,
-    (void *)&lbl_8034E47C,
-    (void *)&lbl_8034E494,
-    (void *)&lbl_8034E4B0,
-    (void *)&lbl_8034E4C8,
-    (void *)&lbl_8034E4E4,
-    (void *)&lbl_8034E4FC,
-    (void *)&lbl_8034E518,
-    (void *)&lbl_8034E530,
-    (void *)&lbl_8034E54C,
-    (void *)&lbl_8034E564,
-    (void *)&lbl_8034E580,
-    (void *)&lbl_8034E598,
-    (void *)&lbl_8034E5B4,
-    (void *)&lbl_8034E5CC,
-    (void *)&lbl_8034E5E8,
-    (void *)&lbl_8034E600,
-    (void *)&lbl_8034E61C,
-    (void *)&lbl_8034E634,
-    (void *)&lbl_8034E650,
-    (void *)&lbl_8034E668,
-    (void *)&lbl_8034E684,
-    (void *)&lbl_8034E69C,
-    (void *)&lbl_8034E6B8,
-    (void *)&lbl_8034E6D0,
-    (void *)&lbl_8034E6EC,
-    (void *)&lbl_8034E704,
-    (void *)&lbl_8034E720,
-    (void *)&lbl_8034E738,
-    (void *)&lbl_8034E754,
-    (void *)&lbl_8034E76C,
-    (void *)&lbl_8034E788,
-    (void *)&lbl_8034E7A0,
-    (void *)&lbl_8034E7BC,
-    (void *)&lbl_8034E7D4,
-    (void *)&lbl_8034E7F0,
-    (void *)&lbl_8034E808,
-    (void *)&lbl_8034E824,
-    (void *)&lbl_8034E83C,
-    (void *)&lbl_8034E858,
-    (void *)&lbl_8034E870,
-    (void *)&lbl_8034E88C,
-    (void *)&lbl_8034E8A4,
-    (void *)&lbl_8034E8C0,
-    (void *)&lbl_8034E8D8,
-    (void *)&lbl_8034E8F4,
-    (void *)&lbl_8034E90C,
-    (void *)&lbl_8034E928,
-    (void *)&lbl_8034E940,
-    (void *)&lbl_8034E95C,
-    (void *)&lbl_8034E974,
-    (void *)&lbl_8034E990,
-    (void *)&lbl_8034E9A8,
-    (void *)&lbl_8034E9C4,
-    (void *)&lbl_8034E9DC,
-    (void *)&lbl_8034E9F8,
-    (void *)&lbl_8034EA10,
-    (void *)&lbl_8034EA2C,
-    (void *)&lbl_8034EA44,
-    (void *)&lbl_8034EA60,
-    (void *)&lbl_8034EA78,
-    (void *)&lbl_8034EA94,
-    (void *)&lbl_8034EAAC,
-    (void *)&lbl_8034EAC8,
-    (void *)&lbl_8034EAE0,
-    (void *)&lbl_8034EAFC,
-    (void *)&lbl_8034EB14,
-    (void *)&lbl_8034EB30,
-    (void *)&lbl_8034EB48,
-    (void *)&lbl_8034EB64,
-    (void *)&lbl_8034EB7C,
-    (void *)&lbl_8034EB98,
-    (void *)&lbl_8034EBB0,
-    (void *)&lbl_8034EBCC,
-    (void *)&lbl_8034EBE4,
-    (void *)&lbl_8034EC00,
-    (void *)&lbl_8034EC18,
-    (void *)&lbl_8034EC34,
-    (void *)&lbl_8034EC4C,
-    (void *)&lbl_8034EC68,
-    (void *)&lbl_8034EC80,
-    (void *)&lbl_8034EC9C,
-    (void *)&lbl_8034ECB4,
-    (void *)&lbl_8034ECD0,
-    (void *)&lbl_8034ECE8,
-    (void *)&lbl_8034ED04,
-    (void *)&lbl_8034ED1C,
-    (void *)&lbl_8034ED38,
-    (void *)&lbl_8034ED50,
-    (void *)&lbl_8034ED6C,
-    (void *)&lbl_8034ED84,
-    (void *)&lbl_8034EDA0,
-    (void *)&lbl_8034EDB8,
-    (void *)&lbl_8034EDD4,
-    (void *)&lbl_8034EDEC,
-    (void *)&lbl_8034EE08,
-    (void *)&lbl_8034EE20,
-    (void *)&lbl_8034EE3C,
-    (void *)&lbl_8034EE54,
-    (void *)&lbl_8034EE70,
-    (void *)&lbl_8034EE88,
-    (void *)&lbl_8034EEA4,
-    (void *)&lbl_8034EEBC,
-    (void *)&lbl_8034EED8,
-    (void *)&lbl_8034EEF0,
-    (void *)&lbl_8034EF0C,
-    (void *)&lbl_8034EF24,
-    (void *)&lbl_8034EF40,
-    (void *)&lbl_8034EF58,
-    (void *)&lbl_8034EF74,
-    (void *)&lbl_8034EF8C,
-    (void *)&lbl_8034EFA8,
-    (void *)&lbl_8034EFC0,
-    (void *)&lbl_8034EFDC,
-    (void *)&lbl_8034EFF4,
-    (void *)&lbl_8034F010,
-    (void *)&lbl_8034F028,
-    (void *)&lbl_8034F044,
-    (void *)&lbl_8034F05C,
-    (void *)&lbl_8034F078,
-    (void *)&lbl_8034F090,
-    (void *)&lbl_8034F0AC,
-    (void *)&lbl_8034F0C4,
-    (void *)&lbl_8034F0E0,
-    (void *)&lbl_8034F0F8,
-    (void *)&lbl_8034F114,
-    (void *)&lbl_8034F12C,
-    (void *)&lbl_8034F148,
-    (void *)&lbl_8034F160,
-    (void *)&lbl_8034F17C,
-    (void *)&lbl_8034F194,
-    (void *)&lbl_8034F1B0,
-    (void *)&lbl_8034F1C8,
-    (void *)&lbl_8034F1E4,
-    (void *)&lbl_8034F1FC,
-    (void *)&lbl_8034F218,
-    (void *)&lbl_8034F230,
-    (void *)&lbl_8034F24C,
-    (void *)&lbl_8034F264,
-    (void *)&lbl_8034F280,
-    (void *)&lbl_8034F298,
-    (void *)&lbl_8034F2B4,
-    (void *)&lbl_8034F2CC,
-    (void *)&lbl_8034F2E8,
-    (void *)&lbl_8034F300,
-    (void *)&lbl_8034F31C,
-    (void *)&lbl_8034F334,
-    (void *)&lbl_8034F350,
-    (void *)&lbl_8034F368,
-    (void *)&lbl_8034F384,
-    (void *)&lbl_8034F39C,
-    (void *)&lbl_8034F3B8,
-    (void *)&lbl_8034F3D0,
-    (void *)&lbl_8034F3EC,
-    (void *)&lbl_8034F404,
-    (void *)&lbl_8034F420,
-    (void *)&lbl_8034F438,
-    (void *)&lbl_8034F454,
-    (void *)&lbl_8034F46C,
-    (void *)&lbl_8034F488,
-    (void *)&lbl_8034F4A0,
-    (void *)&lbl_8034F4BC,
-    (void *)&lbl_8034F4D4,
-    (void *)&lbl_8034F4F0,
-    (void *)&lbl_8034F508,
-    (void *)&lbl_8034F524,
-    (void *)&lbl_8034F53C,
-    (void *)&lbl_8034F558,
-    (void *)&lbl_8034F570,
-    (void *)&lbl_8034F58C,
-    (void *)&lbl_8034F5A4,
-    (void *)&lbl_8034F5C0,
-    (void *)&lbl_8034F5D8,
-    (void *)&lbl_8034F5F4,
-    (void *)&lbl_8034F60C,
-    (void *)&lbl_8034F628,
-    (void *)&lbl_8034F640,
-    (void *)&lbl_8034F65C,
-    (void *)&lbl_8034F674,
-    (void *)&lbl_8034F690,
-    (void *)&lbl_8034F6A8,
-    (void *)&lbl_8034F6C4,
-    (void *)&lbl_8034F6DC,
-    (void *)&lbl_8034F6F8,
-    (void *)&lbl_8034F710,
-    (void *)&lbl_8034F72C,
-    (void *)&lbl_8034F744,
-    (void *)&lbl_8034F760,
-    (void *)&lbl_8034F778,
-    (void *)&lbl_8034F794,
-    (void *)&lbl_8034F7AC,
-    (void *)&lbl_8034F7C8,
-    (void *)&lbl_8034F7E0,
-    (void *)&lbl_8034F7FC,
-    (void *)&lbl_8034F814,
-    (void *)&lbl_8034F830,
-    (void *)&lbl_8034F848,
-    (void *)&lbl_8034F864,
-    (void *)&lbl_8034F87C,
-    (void *)&lbl_8034F898,
-    (void *)&lbl_8034F8B0,
-    (void *)&lbl_8034F8CC,
-    (void *)&lbl_8034F8E4,
-    (void *)&lbl_8034F900,
-    (void *)&lbl_8034F918,
-    (void *)&lbl_8034F934,
-    (void *)&lbl_8034F94C,
-    (void *)&lbl_8034F968,
-    (void *)&lbl_8034F980,
-    (void *)&lbl_8034F99C,
-    (void *)&lbl_8034F9B4,
-    (void *)&lbl_8034F9D0,
-    (void *)&lbl_8034F9E8,
-    (void *)&lbl_8034FA04,
-    (void *)&lbl_8034FA1C,
-    (void *)&lbl_8034FA38,
-    (void *)&lbl_8034FA50,
-    (void *)&lbl_8034FA6C,
-    (void *)&lbl_8034FA84,
-    (void *)&lbl_8034FAA0,
-    (void *)&lbl_8034FAB8,
-    (void *)&lbl_8034FAD4,
-    (void *)&lbl_8034FAEC,
-    (void *)&lbl_8034FB08,
-    (void *)&lbl_8034FB20,
-    (void *)&lbl_8034FB3C,
-    (void *)&lbl_8034FB54,
-    (void *)&lbl_8034FB70,
-    (void *)&lbl_8034FB88,
-    (void *)&lbl_8034FBA4,
-    (void *)&lbl_8034FBBC,
-    (void *)&lbl_8034FBD8,
-    (void *)&lbl_8034FBF0,
-    (void *)&lbl_8034FC0C,
-    (void *)&lbl_8034FC24,
-    (void *)&lbl_8034FC40,
-    (void *)&lbl_8034FC58,
-    (void *)&lbl_8034FC74,
-    (void *)&lbl_8034FC8C,
-    (void *)&lbl_8034FCA8,
-    (void *)&lbl_8034FCC0,
-    (void *)&lbl_8034FCDC,
-    (void *)&lbl_8034FCF4,
-    (void *)&lbl_8034FD10,
-    (void *)&lbl_8034FD28,
-    (void *)&lbl_8034FD44,
-    (void *)&lbl_8034FD5C,
-    (void *)&lbl_8034FD78,
-    (void *)&lbl_8034FD90,
-    (void *)&lbl_8034FDAC,
-    (void *)&lbl_8034FDC4,
-    (void *)&lbl_8034FDE0,
-    (void *)&lbl_8034FDF8,
-    (void *)&lbl_8034FE14,
-    (void *)&lbl_8034FE2C,
-    (void *)&lbl_8034FE48,
-    (void *)&lbl_8034FE60,
-    (void *)&lbl_8034FE7C,
-    (void *)&lbl_8034FE94,
-    (void *)&lbl_8034FEB0,
-    (void *)&lbl_8034FEC8,
-    (void *)&lbl_8034FEE4,
-    (void *)&lbl_8034FEFC,
-    (void *)&lbl_8034FF18,
-    (void *)&lbl_8034FF30,
-    (void *)&lbl_8034FF4C,
-    (void *)&lbl_8034FF64,
-    (void *)&lbl_8034FF80,
-    (void *)&lbl_8034FF98,
-    (void *)&lbl_8034FFB4,
-    (void *)&lbl_8034FFCC,
-    (void *)&lbl_8034FFE8,
-    (void *)&lbl_80350000,
-    (void *)&lbl_8035001C,
-    (void *)&lbl_80350034,
-    (void *)&lbl_80350050,
-    (void *)&lbl_80350068,
-    (void *)&lbl_80350084,
-    (void *)&lbl_8035009C,
-    (void *)&lbl_803500B8,
-    (void *)&lbl_803500D0,
-    (void *)&lbl_803500EC,
-    (void *)&lbl_80350104,
-    (void *)&lbl_80350120,
-    (void *)&lbl_80350138,
-    (void *)&lbl_80350154,
-    (void *)&lbl_8035016C,
-    (void *)&lbl_80350188,
-    (void *)&lbl_803501A0,
-    (void *)&lbl_803501BC,
-    (void *)&lbl_803501D4,
-    (void *)&lbl_803501F0,
-    (void *)&lbl_80350208,
-    (void *)&lbl_80350224,
-    (void *)&lbl_8035023C,
-    (void *)&lbl_80350258,
-    (void *)&lbl_80350270,
-    (void *)&lbl_8035028C,
-    (void *)&lbl_803502A4,
-    (void *)&lbl_803502C0,
-    (void *)&lbl_803502D8,
-    (void *)&lbl_803502F4,
-    (void *)&lbl_8035030C,
-    (void *)&lbl_80350328,
-    (void *)&lbl_80350340,
-    (void *)&lbl_8035035C,
-    (void *)&lbl_80350374,
-    (void *)&lbl_80350390,
-    (void *)&lbl_803503A8,
-    (void *)&lbl_803503C4,
-    (void *)&lbl_803503DC,
-    (void *)&lbl_803503F8,
-    (void *)&lbl_80350410,
-    (void *)&lbl_8035042C,
-    (void *)&lbl_80350444,
-    (void *)&lbl_80350460,
-    (void *)&lbl_80350478,
-    (void *)&lbl_80350494,
-    (void *)&lbl_803504AC,
-    (void *)&lbl_803504C8,
-    (void *)&lbl_803504E0,
-    (void *)&lbl_803504F4
+const char *const kResourcePathTable[4804] = {
+    "adjust.tpl",
+    "at_sp_aouver.tpl",
+    "at_sp_namcam.tpl",
+    "at_sp_nintendo_j.tpl",
+    "at_sp_sales01.tpl",
+    "at_sp_sales02.tpl",
+    "at_sp_sales03.tpl",
+    "at_sp_sales04.tpl",
+    "at_sp_sales05.tpl",
+    "at_sp_sales06.tpl",
+    "at_sp_tech01.tpl",
+    "course01_long.tpl",
+    "course01_short.tpl",
+    "course02_long.tpl",
+    "course02_short.tpl",
+    "course03_long.tpl",
+    "course03_short.tpl",
+    "course04_long01.tpl",
+    "course04_long02.tpl",
+    "course04_short.tpl",
+    "course05_long.tpl",
+    "course05_short.tpl",
+    "course06_common.tpl",
+    "course06_long.tpl",
+    "course06_short.tpl",
+    "credit.tpl",
+    "cutin_pop1.tpl",
+    "cutin_pop2.tpl",
+    "e2_sp_title.tpl",
+    "enemy_namCAM_line.tpl",
+    "e_at_sp_comment.tpl",
+    "e_at_sp_comment2.tpl",
+    "e_at_sp_item.tpl",
+    "e_at_sp_namcam.tpl",
+    "e_at_sp_namco.tpl",
+    "e_at_sp_nintendo.tpl",
+    "e_at_sp_sales01.tpl",
+    "e_at_sp_sales02.tpl",
+    "e_at_sp_tech01.tpl",
+    "E_challenge_pop.tpl",
+    "E_GFONT.tpl",
+    "E_GFONT64.tpl",
+    "E_namCAM_Face.tpl",
+    "E_sprite_card_1.tpl",
+    "E_sprite_sel_1_1.tpl",
+    "E_sprite_sel_2_1.tpl",
+    "E_sprite_sel_2_2.tpl",
+    "E_sprite_sel_3_1.tpl",
+    "E_sprite_sel_4.tpl",
+    "E_sprite_sel_5_1.tpl",
+    "E_sprite_sel_8.tpl",
+    "E_sprite_sel_cup.tpl",
+    "E_sprite_sel_kihon.tpl",
+    "E_sprite_sel_title.tpl",
+    "E_spr_shogo.tpl",
+    "E_sp_ceremony.tpl",
+    "E_sp_challenge.tpl",
+    "E_sp_challenge_illust_1.tpl",
+    "E_sp_challenge_illust_2.tpl",
+    "E_sp_challenge_illust_3.tpl",
+    "e_sp_ed1.tpl",
+    "E_sp_ed2.tpl",
+    "E_sp_kakunin.tpl",
+    "E_sp_res_challenge.tpl",
+    "E_sp_res_stage_1_1.tpl",
+    "E_sp_res_stage_1_2.tpl",
+    "E_sp_res_stage_2_1.tpl",
+    "E_sp_res_stage_2_2.tpl",
+    "E_sp_res_stage_3_1.tpl",
+    "E_sp_res_stage_3_2.tpl",
+    "E_sp_res_stage_4_1.tpl",
+    "E_sp_res_stage_4_2.tpl",
+    "E_sp_res_stage_5_1.tpl",
+    "E_sp_res_stage_5_2.tpl",
+    "E_sp_res_stage_6_1.tpl",
+    "E_sp_res_stage_6_2.tpl",
+    "E_sp_res_stage_hatena.tpl",
+    "E_sp_res_stage_name.tpl",
+    "E_sp_res_st_gold_1_1.tpl",
+    "E_sp_res_st_gold_1_2.tpl",
+    "E_sp_res_st_gold_2_1.tpl",
+    "E_sp_res_st_gold_2_2.tpl",
+    "E_sp_res_st_gold_3_1.tpl",
+    "E_sp_res_st_gold_3_2.tpl",
+    "E_sp_res_st_gold_4_1.tpl",
+    "E_sp_res_st_gold_4_2.tpl",
+    "E_sp_res_st_gold_5_1.tpl",
+    "E_sp_res_st_gold_5_2.tpl",
+    "E_sp_res_st_gold_6_1.tpl",
+    "E_sp_res_st_gold_6_2.tpl",
+    "E_sp_seiha_title_1.tpl",
+    "E_sp_seiha_title_2.tpl",
+    "E_sp_seiha_title_3.tpl",
+    "E_sp_seiha_title_4.tpl",
+    "E_sp_seiha_title_5.tpl",
+    "E_sp_seiha_title_6.tpl",
+    "E_sp_seiha_title_7.tpl",
+    "E_sp_seiha_title_8.tpl",
+    "E_sp_sel_cup_name.tpl",
+    "E_sp_sel_stage_name.tpl",
+    "E_sp_title.tpl",
+    "E_titleNAME_0123456789.tpl",
+    "E_title_coin.tpl",
+    "FONT_ED_1.tpl",
+    "gameover.tpl",
+    "GFONT64.tpl",
+    "handle_crash.tpl",
+    "item_setsu_1.tpl",
+    "klaxon_chara.tpl",
+    "MnLogo.tpl",
+    "namCAM_bg.tpl",
+    "namCAM_Face.tpl",
+    "namCAM_Icon.tpl",
+    "name_plate.tpl",
+    "nam_aka.tpl",
+    "nam_dk.tpl",
+    "nam_kino.tpl",
+    "nam_koopa.tpl",
+    "nam_luigi.tpl",
+    "nam_mario.tpl",
+    "nam_msp.tpl",
+    "nam_pac.tpl",
+    "nam_peach.tpl",
+    "nam_wario.tpl",
+    "nam_yoshi.tpl",
+    "Player_Window.tpl",
+    "sprile_sel_3_4.tpl",
+    "sprile_sel_3_5.tpl",
+    "sprite01.tpl",
+    "sprite_01_2.tpl",
+    "sprite_01_3.tpl",
+    "sprite_01_4.tpl",
+    "sprite_card_1.tpl",
+    "sprite_card_2.tpl",
+    "sprite_largecount.tpl",
+    "sprite_sel_1_1.tpl",
+    "sprite_sel_1_2.tpl",
+    "sprite_sel_1_3.tpl",
+    "sprite_sel_2_1.tpl",
+    "sprite_sel_2_2.tpl",
+    "sprite_sel_3_1.tpl",
+    "sprite_sel_3_2.tpl",
+    "sprite_sel_3_2_kakiko.tpl",
+    "sprite_sel_3_3.tpl",
+    "sprite_sel_4.tpl",
+    "sprite_sel_5_1.tpl",
+    "sprite_sel_5_2.tpl",
+    "sprite_sel_6.tpl",
+    "sprite_sel_7.tpl",
+    "sprite_sel_7_2.tpl",
+    "sprite_sel_8.tpl",
+    "sprite_sel_9.tpl",
+    "sprite_sel_course1.tpl",
+    "sprite_sel_course1_1.tpl",
+    "sprite_sel_course1_10.tpl",
+    "sprite_sel_course1_11.tpl",
+    "sprite_sel_course1_12.tpl",
+    "sprite_sel_course1_2.tpl",
+    "sprite_sel_course1_3.tpl",
+    "sprite_sel_course1_4.tpl",
+    "sprite_sel_course1_5.tpl",
+    "sprite_sel_course1_6.tpl",
+    "sprite_sel_course1_7.tpl",
+    "sprite_sel_course1_8.tpl",
+    "sprite_sel_course1_9.tpl",
+    "sprite_sel_course2taku_1.tpl",
+    "sprite_sel_course2taku_2.tpl",
+    "sprite_sel_course2taku_3.tpl",
+    "sprite_sel_course2taku_4.tpl",
+    "sprite_sel_course2taku_5.tpl",
+    "sprite_sel_course2taku_6.tpl",
+    "sprite_sel_cup.tpl",
+    "sprite_sel_cup1_1.tpl",
+    "sprite_sel_cup2_1.tpl",
+    "sprite_sel_cup3_1.tpl",
+    "sprite_sel_cup4_1.tpl",
+    "sprite_sel_cup5_1.tpl",
+    "sprite_sel_cup6_1.tpl",
+    "sprite_sel_cup_ura.tpl",
+    "sprite_sel_kihon.tpl",
+    "sprite_sel_title.tpl",
+    "sprite_wait.tpl",
+    "spr_shogo.tpl",
+    "sp_150cc.tpl",
+    "sp_aou.tpl",
+    "sp_ceremony.tpl",
+    "sp_challenge.tpl",
+    "sp_challenge_illust_1.tpl",
+    "sp_challenge_illust_2.tpl",
+    "sp_challenge_illust_3.tpl",
+    "sp_ed1.tpl",
+    "sp_ed2.tpl",
+    "sp_ed_1_01.tpl",
+    "sp_ed_1_02.tpl",
+    "sp_ed_1_03.tpl",
+    "sp_ed_1_04.tpl",
+    "sp_ed_1_05.tpl",
+    "sp_ed_1_06.tpl",
+    "sp_ed_1_07.tpl",
+    "sp_ed_1_08.tpl",
+    "sp_ed_1_09.tpl",
+    "sp_ed_1_10.tpl",
+    "sp_ed_1_11.tpl",
+    "sp_ed_1_12.tpl",
+    "sp_ed_1_13.tpl",
+    "sp_ed_2_01.tpl",
+    "sp_ed_2_02.tpl",
+    "sp_ed_2_03.tpl",
+    "sp_ed_2_04.tpl",
+    "sp_ed_2_05.tpl",
+    "sp_ed_2_06.tpl",
+    "sp_ed_2_07.tpl",
+    "sp_ed_2_08.tpl",
+    "sp_ed_2_09.tpl",
+    "sp_ed_2_10.tpl",
+    "sp_ed_2_11.tpl",
+    "sp_ed_2_12.tpl",
+    "sp_ed_2_13.tpl",
+    "sp_ed_3_01.tpl",
+    "sp_ed_3_02.tpl",
+    "sp_ed_3_03.tpl",
+    "sp_ed_3_04.tpl",
+    "sp_ed_3_05.tpl",
+    "sp_ed_3_06.tpl",
+    "sp_ed_3_07.tpl",
+    "sp_ed_3_08.tpl",
+    "sp_ed_3_09.tpl",
+    "sp_ed_3_10.tpl",
+    "sp_ed_3_11.tpl",
+    "sp_ed_3_12.tpl",
+    "sp_ed_3_13.tpl",
+    "sp_kakunin.tpl",
+    "sp_res_challenge.tpl",
+    "sp_res_course_1a.tpl",
+    "sp_res_course_1b.tpl",
+    "sp_res_course_1c.tpl",
+    "sp_res_course_1d.tpl",
+    "sp_res_course_1e.tpl",
+    "sp_res_course_1f.tpl",
+    "sp_res_course_1_1.tpl",
+    "sp_res_course_1_2.tpl",
+    "sp_res_course_2a.tpl",
+    "sp_res_course_2b.tpl",
+    "sp_res_course_2c.tpl",
+    "sp_res_course_2d.tpl",
+    "sp_res_course_2e.tpl",
+    "sp_res_course_2f.tpl",
+    "sp_res_course_2_1.tpl",
+    "sp_res_course_2_2.tpl",
+    "sp_res_course_3a.tpl",
+    "sp_res_course_3b.tpl",
+    "sp_res_course_3c.tpl",
+    "sp_res_course_3d.tpl",
+    "sp_res_course_3e.tpl",
+    "sp_res_course_3f.tpl",
+    "sp_res_course_3_1.tpl",
+    "sp_res_course_3_2.tpl",
+    "sp_res_course_4a.tpl",
+    "sp_res_course_4b.tpl",
+    "sp_res_course_4c.tpl",
+    "sp_res_course_4d.tpl",
+    "sp_res_course_4_1.tpl",
+    "sp_res_course_4_2.tpl",
+    "sp_res_course_5a.tpl",
+    "sp_res_course_5b.tpl",
+    "sp_res_course_5c.tpl",
+    "sp_res_course_5d.tpl",
+    "sp_res_course_5_1.tpl",
+    "sp_res_course_5_2.tpl",
+    "sp_res_course_6a.tpl",
+    "sp_res_course_6b.tpl",
+    "sp_res_course_6c.tpl",
+    "sp_res_course_6d.tpl",
+    "sp_res_course_6e.tpl",
+    "sp_res_course_6f.tpl",
+    "sp_res_course_6g.tpl",
+    "sp_res_course_6h.tpl",
+    "sp_res_course_6_1.tpl",
+    "sp_res_course_6_2.tpl",
+    "sp_res_name_plate.tpl",
+    "sp_res_no_s.tpl",
+    "sp_res_plate.tpl",
+    "sp_res_stage_1_1.tpl",
+    "sp_res_stage_1_2.tpl",
+    "sp_res_stage_2_1.tpl",
+    "sp_res_stage_2_2.tpl",
+    "sp_res_stage_3_1.tpl",
+    "sp_res_stage_3_2.tpl",
+    "sp_res_stage_4_1.tpl",
+    "sp_res_stage_4_2.tpl",
+    "sp_res_stage_5_1.tpl",
+    "sp_res_stage_5_2.tpl",
+    "sp_res_stage_6_1.tpl",
+    "sp_res_stage_6_2.tpl",
+    "sp_res_stage_hatena.tpl",
+    "sp_res_stage_name.tpl",
+    "sp_res_st_gold_1_1.tpl",
+    "sp_res_st_gold_1_2.tpl",
+    "sp_res_st_gold_2_1.tpl",
+    "sp_res_st_gold_2_2.tpl",
+    "sp_res_st_gold_3_1.tpl",
+    "sp_res_st_gold_3_2.tpl",
+    "sp_res_st_gold_4_1.tpl",
+    "sp_res_st_gold_4_2.tpl",
+    "sp_res_st_gold_5_1.tpl",
+    "sp_res_st_gold_5_2.tpl",
+    "sp_res_st_gold_6_1.tpl",
+    "sp_res_st_gold_6_2.tpl",
+    "sp_res_time.tpl",
+    "sp_seiha_title_1.tpl",
+    "sp_seiha_title_2.tpl",
+    "sp_seiha_title_3.tpl",
+    "sp_seiha_title_4.tpl",
+    "sp_seiha_title_5.tpl",
+    "sp_seiha_title_6.tpl",
+    "sp_seiha_title_7.tpl",
+    "sp_seiha_title_8.tpl",
+    "sp_sel_cup_location.tpl",
+    "sp_sel_cup_name.tpl",
+    "sp_sel_kart_1.tpl",
+    "sp_sel_stage_name.tpl",
+    "sp_slot.tpl",
+    "sp_title.tpl",
+    "tachometer_km.tpl",
+    "tachometer_mph.tpl",
+    "titleNAME_0123456789.tpl",
+    "vs_ID.tpl",
+    "tpl2_at_sp_blackblock.tpl",
+    "tpl2_at_sp_bngmark.tpl",
+    "tpl2_at_sp_c10_dk.tpl",
+    "tpl2_at_sp_c10_dk_a.tpl",
+    "tpl2_at_sp_c10_mpac.tpl",
+    "tpl2_at_sp_c10_mpac_a.tpl",
+    "tpl2_at_sp_c10_wario.tpl",
+    "tpl2_at_sp_c10_wario_a.tpl",
+    "tpl2_at_sp_c10_yoshi.tpl",
+    "tpl2_at_sp_c10_yoshi_a.tpl",
+    "tpl2_at_sp_c13_walu01.tpl",
+    "tpl2_at_sp_c13_walu02.tpl",
+    "tpl2_at_sp_c15_mamesmoke01.tpl",
+    "tpl2_at_sp_c15_mamesmoke01_a.tpl",
+    "tpl2_at_sp_c15_mamesmoke02.tpl",
+    "tpl2_at_sp_c15_mamesmoke02_a.tpl",
+    "tpl2_at_sp_c15_mamestar.tpl",
+    "tpl2_at_sp_c15_mamestar_a.tpl",
+    "tpl2_at_sp_c27_bg01.tpl",
+    "tpl2_at_sp_c27_bg02.tpl",
+    "tpl2_at_sp_c27_chara01.tpl",
+    "tpl2_at_sp_c27_chara01_a.tpl",
+    "tpl2_at_sp_c27_chara02.tpl",
+    "tpl2_at_sp_c27_chara02_a.tpl",
+    "tpl2_at_sp_c5_title01.tpl",
+    "tpl2_at_sp_c5_title01_a.tpl",
+    "tpl2_at_sp_c5_title02.tpl",
+    "tpl2_at_sp_c5_title02_a.tpl",
+    "tpl2_at_sp_c5_title_base01.tpl",
+    "tpl2_at_sp_c5_title_base01_a.tpl",
+    "tpl2_at_sp_c5_title_base02.tpl",
+    "tpl2_at_sp_c8_mario.tpl",
+    "tpl2_at_sp_c8_mario_a.tpl",
+    "tpl2_at_sp_c9_luigi.tpl",
+    "tpl2_at_sp_c9_luigi_a.tpl",
+    "tpl2_at_sp_c9_pac.tpl",
+    "tpl2_at_sp_c9_pac_a.tpl",
+    "tpl2_at_sp_c9_peach.tpl",
+    "tpl2_at_sp_c9_peach_a.tpl",
+    "tpl2_at_sp_namco.tpl",
+    "tpl2_at_sp_whiteblock.tpl",
+    "tpl2_BGimg_DC_1a.tpl",
+    "tpl2_BGimg_DC_1b.tpl",
+    "tpl2_BGimg_DC_2a.tpl",
+    "tpl2_BGimg_DC_2b.tpl",
+    "tpl2_BGimg_DC_3a.tpl",
+    "tpl2_BGimg_DC_3b.tpl",
+    "tpl2_BGimg_DC_4a.tpl",
+    "tpl2_BGimg_DC_4b.tpl",
+    "tpl2_BGimg_DC_5a.tpl",
+    "tpl2_BGimg_DC_5b.tpl",
+    "tpl2_BGimg_DC_6a.tpl",
+    "tpl2_BGimg_DC_6b.tpl",
+    "tpl2_BGimg_DC_ch1.tpl",
+    "tpl2_BGimg_DC_ch2.tpl",
+    "tpl2_BGimg_DK_1a.tpl",
+    "tpl2_BGimg_DK_1b.tpl",
+    "tpl2_BGimg_DK_2a.tpl",
+    "tpl2_BGimg_DK_2b.tpl",
+    "tpl2_BGimg_DK_3a.tpl",
+    "tpl2_BGimg_DK_3b.tpl",
+    "tpl2_BGimg_DK_4a.tpl",
+    "tpl2_BGimg_DK_4b.tpl",
+    "tpl2_BGimg_DK_5a.tpl",
+    "tpl2_BGimg_DK_5b.tpl",
+    "tpl2_BGimg_DK_6a.tpl",
+    "tpl2_BGimg_DK_6b.tpl",
+    "tpl2_BGimg_DK_ch1.tpl",
+    "tpl2_BGimg_DK_ch2.tpl",
+    "tpl2_BGimg_KC_1a.tpl",
+    "tpl2_BGimg_KC_1b.tpl",
+    "tpl2_BGimg_KC_2a.tpl",
+    "tpl2_BGimg_KC_2b.tpl",
+    "tpl2_BGimg_KC_3a.tpl",
+    "tpl2_BGimg_KC_3b.tpl",
+    "tpl2_BGimg_KC_4a.tpl",
+    "tpl2_BGimg_KC_4b.tpl",
+    "tpl2_BGimg_KC_5a.tpl",
+    "tpl2_BGimg_KC_5b.tpl",
+    "tpl2_BGimg_KC_6a.tpl",
+    "tpl2_BGimg_KC_6b.tpl",
+    "tpl2_BGimg_KC_ch1.tpl",
+    "tpl2_BGimg_KC_ch2.tpl",
+    "tpl2_BGimg_MH_1a.tpl",
+    "tpl2_BGimg_MH_1b.tpl",
+    "tpl2_BGimg_MH_2a.tpl",
+    "tpl2_BGimg_MH_2b.tpl",
+    "tpl2_BGimg_MH_3a.tpl",
+    "tpl2_BGimg_MH_3b.tpl",
+    "tpl2_BGimg_MH_4a.tpl",
+    "tpl2_BGimg_MH_4b.tpl",
+    "tpl2_BGimg_MH_5a.tpl",
+    "tpl2_BGimg_MH_5b.tpl",
+    "tpl2_BGimg_MH_6a.tpl",
+    "tpl2_BGimg_MH_6b.tpl",
+    "tpl2_BGimg_MH_ch1.tpl",
+    "tpl2_BGimg_MH_ch2.tpl",
+    "tpl2_BGimg_PL_1a.tpl",
+    "tpl2_BGimg_PL_1b.tpl",
+    "tpl2_BGimg_PL_2a.tpl",
+    "tpl2_BGimg_PL_2b.tpl",
+    "tpl2_BGimg_PL_3a.tpl",
+    "tpl2_BGimg_PL_3b.tpl",
+    "tpl2_BGimg_PL_4a.tpl",
+    "tpl2_BGimg_PL_4b.tpl",
+    "tpl2_BGimg_PL_5a.tpl",
+    "tpl2_BGimg_PL_5b.tpl",
+    "tpl2_BGimg_PL_6a.tpl",
+    "tpl2_BGimg_PL_6b.tpl",
+    "tpl2_BGimg_PL_ch1.tpl",
+    "tpl2_BGimg_PL_ch2.tpl",
+    "tpl2_BGimg_RR_1a.tpl",
+    "tpl2_BGimg_RR_1b.tpl",
+    "tpl2_BGimg_RR_2a.tpl",
+    "tpl2_BGimg_RR_2b.tpl",
+    "tpl2_BGimg_RR_3a.tpl",
+    "tpl2_BGimg_RR_3b.tpl",
+    "tpl2_BGimg_RR_4a.tpl",
+    "tpl2_BGimg_RR_4b.tpl",
+    "tpl2_BGimg_RR_5a.tpl",
+    "tpl2_BGimg_RR_5b.tpl",
+    "tpl2_BGimg_RR_6a.tpl",
+    "tpl2_BGimg_RR_6b.tpl",
+    "tpl2_BGimg_RR_7a.tpl",
+    "tpl2_BGimg_RR_7b.tpl",
+    "tpl2_BGimg_RR_8a.tpl",
+    "tpl2_BGimg_RR_8b.tpl",
+    "tpl2_BGimg_RR_ch1.tpl",
+    "tpl2_BGimg_RR_ch2.tpl",
+    "tpl2_BGimg_WS_1a.tpl",
+    "tpl2_BGimg_WS_1b.tpl",
+    "tpl2_BGimg_WS_2a.tpl",
+    "tpl2_BGimg_WS_2b.tpl",
+    "tpl2_BGimg_WS_3a.tpl",
+    "tpl2_BGimg_WS_3b.tpl",
+    "tpl2_BGimg_WS_4a.tpl",
+    "tpl2_BGimg_WS_4b.tpl",
+    "tpl2_BGimg_WS_ch1.tpl",
+    "tpl2_BGimg_WS_ch2.tpl",
+    "tpl2_BGimg_YP_1a.tpl",
+    "tpl2_BGimg_YP_1b.tpl",
+    "tpl2_BGimg_YP_2a.tpl",
+    "tpl2_BGimg_YP_2b.tpl",
+    "tpl2_BGimg_YP_3a.tpl",
+    "tpl2_BGimg_YP_3b.tpl",
+    "tpl2_BGimg_YP_4a.tpl",
+    "tpl2_BGimg_YP_4b.tpl",
+    "tpl2_BGimg_YP_ch1.tpl",
+    "tpl2_BGimg_YP_ch2.tpl",
+    "tpl2_c26_fire_mov_00.tpl",
+    "tpl2_c26_fire_mov_01.tpl",
+    "tpl2_c26_fire_mov_02.tpl",
+    "tpl2_c26_fire_mov_03.tpl",
+    "tpl2_c26_fire_mov_04.tpl",
+    "tpl2_c26_fire_mov_05.tpl",
+    "tpl2_c26_fire_mov_06.tpl",
+    "tpl2_c26_fire_mov_07.tpl",
+    "tpl2_c26_fire_mov_08.tpl",
+    "tpl2_c26_fire_mov_09.tpl",
+    "tpl2_c26_fire_mov_10.tpl",
+    "tpl2_c26_fire_mov_11.tpl",
+    "tpl2_c26_fire_mov_12.tpl",
+    "tpl2_c26_fire_mov_13.tpl",
+    "tpl2_c26_fire_mov_14.tpl",
+    "tpl2_c26_fire_mov_15.tpl",
+    "tpl2_c26_fire_mov_16.tpl",
+    "tpl2_c26_fire_mov_17.tpl",
+    "tpl2_c26_fire_mov_18.tpl",
+    "tpl2_c26_fire_mov_19.tpl",
+    "tpl2_c26_fire_mov_20.tpl",
+    "tpl2_c26_fire_mov_21.tpl",
+    "tpl2_c26_fire_mov_22.tpl",
+    "tpl2_c26_fire_mov_23.tpl",
+    "tpl2_c26_fire_mov_24.tpl",
+    "tpl2_c26_fire_mov_25.tpl",
+    "tpl2_c26_fire_mov_26.tpl",
+    "tpl2_c26_fire_mov_27.tpl",
+    "tpl2_c26_fire_mov_28.tpl",
+    "tpl2_c26_fire_mov_29.tpl",
+    "tpl2_c26_fire_mov_30.tpl",
+    "tpl2_c26_fire_mov_31.tpl",
+    "tpl2_c26_fire_mov_32.tpl",
+    "tpl2_c26_fire_mov_33.tpl",
+    "tpl2_c26_fire_mov_34.tpl",
+    "tpl2_c26_fire_mov_35.tpl",
+    "tpl2_c26_fire_mov_36.tpl",
+    "tpl2_c26_fire_mov_37.tpl",
+    "tpl2_c26_fire_mov_38.tpl",
+    "tpl2_c26_fire_mov_39.tpl",
+    "tpl2_c26_fire_mov_40.tpl",
+    "tpl2_c26_fire_mov_41.tpl",
+    "tpl2_c26_fire_mov_42.tpl",
+    "tpl2_c26_fire_mov_43.tpl",
+    "tpl2_c26_fire_mov_44.tpl",
+    "tpl2_c26_fire_mov_45.tpl",
+    "tpl2_c26_fire_mov_46.tpl",
+    "tpl2_c26_fire_mov_47.tpl",
+    "tpl2_c26_fire_mov_48.tpl",
+    "tpl2_c26_fire_mov_49.tpl",
+    "tpl2_c26_fire_mov_50.tpl",
+    "tpl2_c26_fire_mov_51.tpl",
+    "tpl2_c26_fire_mov_52.tpl",
+    "tpl2_c26_fire_mov_53.tpl",
+    "tpl2_c26_fire_mov_54.tpl",
+    "tpl2_c26_fire_mov_55.tpl",
+    "tpl2_c26_fire_mov_56.tpl",
+    "tpl2_c26_fire_mov_57.tpl",
+    "tpl2_c26_fire_mov_58.tpl",
+    "tpl2_c26_fire_mov_59.tpl",
+    "tpl2_c26_fire_mov_60.tpl",
+    "tpl2_c26_fire_mov_61.tpl",
+    "tpl2_c26_fire_mov_62.tpl",
+    "tpl2_c26_fire_mov_63.tpl",
+    "tpl2_c26_fire_mov_64.tpl",
+    "tpl2_c26_fire_mov_65.tpl",
+    "tpl2_c26_fire_mov_66.tpl",
+    "tpl2_c26_fire_mov_67.tpl",
+    "tpl2_challenge_pop.tpl",
+    "tpl2_challenge_pop_a.tpl",
+    "tpl2_count.tpl",
+    "tpl2_cp_001.tpl",
+    "tpl2_cp_001_mph.tpl",
+    "tpl2_cp_002.tpl",
+    "tpl2_cp_002_a.tpl",
+    "tpl2_cp_003.tpl",
+    "tpl2_cp_003_a.tpl",
+    "tpl2_cp_DEMO_prize.tpl",
+    "tpl2_cp_MAP_DC01.tpl",
+    "tpl2_cp_MAP_DC01_a.tpl",
+    "tpl2_cp_MAP_DC02.tpl",
+    "tpl2_cp_MAP_DC02_a.tpl",
+    "tpl2_cp_MAP_DK01.tpl",
+    "tpl2_cp_MAP_DK01_a.tpl",
+    "tpl2_cp_MAP_DK02.tpl",
+    "tpl2_cp_MAP_DK02_a.tpl",
+    "tpl2_cp_MAP_KC01.tpl",
+    "tpl2_cp_MAP_KC01_a.tpl",
+    "tpl2_cp_MAP_KC02.tpl",
+    "tpl2_cp_MAP_KC02_a.tpl",
+    "tpl2_cp_MAP_MH01.tpl",
+    "tpl2_cp_MAP_MH01_a.tpl",
+    "tpl2_cp_MAP_MH02.tpl",
+    "tpl2_cp_MAP_MH02_a.tpl",
+    "tpl2_cp_MAP_PL01.tpl",
+    "tpl2_cp_MAP_PL01_a.tpl",
+    "tpl2_cp_MAP_PL02_1.tpl",
+    "tpl2_cp_MAP_PL02_1_a.tpl",
+    "tpl2_cp_MAP_PL02_2.tpl",
+    "tpl2_cp_MAP_PL02_2_a.tpl",
+    "tpl2_cp_MAP_RR00.tpl",
+    "tpl2_cp_MAP_RR00_a.tpl",
+    "tpl2_cp_MAP_RR01.tpl",
+    "tpl2_cp_MAP_RR01_a.tpl",
+    "tpl2_cp_MAP_RR02.tpl",
+    "tpl2_cp_MAP_RR02_a.tpl",
+    "tpl2_cp_MAP_WS01.tpl",
+    "tpl2_cp_MAP_WS01_a.tpl",
+    "tpl2_cp_MAP_WS02.tpl",
+    "tpl2_cp_MAP_WS02_a.tpl",
+    "tpl2_cp_MAP_YP01.tpl",
+    "tpl2_cp_MAP_YP01_a.tpl",
+    "tpl2_cp_MAP_YP02.tpl",
+    "tpl2_cp_MAP_YP02_a.tpl",
+    "tpl2_cp_namCAM01.tpl",
+    "tpl2_cp_namCAM02.tpl",
+    "tpl2_cp_namCAM_14.tpl",
+    "tpl2_cp_namCAM_15.tpl",
+    "tpl2_cp_namCAM_16.tpl",
+    "tpl2_cp_namCAM_17.tpl",
+    "tpl2_cp_namCAM_18.tpl",
+    "tpl2_cp_namCAM_19.tpl",
+    "tpl2_cp_namCAM_20.tpl",
+    "tpl2_cp_namCAM_21.tpl",
+    "tpl2_cp_namCAM_22.tpl",
+    "tpl2_cp_namCAM_23.tpl",
+    "tpl2_cp_namCAM_CPU.tpl",
+    "tpl2_cp_namCAM_CPU2.tpl",
+    "tpl2_cp_namCAM_ef_men1.tpl",
+    "tpl2_cp_namCAM_ef_men2.tpl",
+    "tpl2_cp_namCAM_ef_men3.tpl",
+    "tpl2_cp_namCAM_ef_pen.tpl",
+    "tpl2_cp_namCAM_ef_pencil.tpl",
+    "tpl2_cp_namCAM_ef_pie.tpl",
+    "tpl2_cp_namCAM_ef_pump.tpl",
+    "tpl2_cp_namCAM_ef_waluige.tpl",
+    "tpl2_cp_namCAM_ef_wario.tpl",
+    "tpl2_cutin_pop01.tpl",
+    "tpl2_cutin_pop01_a.tpl",
+    "tpl2_cutin_pop02_add.tpl",
+    "tpl2_drop_point.tpl",
+    "tpl2_drop_point_a.tpl",
+    "tpl2_E_at_sp_bng_name.tpl",
+    "tpl2_E_at_sp_c10_akabei.tpl",
+    "tpl2_E_at_sp_c10_akabei_a.tpl",
+    "tpl2_E_at_sp_c10_blinky.tpl",
+    "tpl2_E_at_sp_c10_blinky_a.tpl",
+    "tpl2_E_at_sp_c10_bowser.tpl",
+    "tpl2_E_at_sp_c10_bowser_a.tpl",
+    "tpl2_E_at_sp_c10_kino.tpl",
+    "tpl2_E_at_sp_c10_kino_a.tpl",
+    "tpl2_E_at_sp_c10_koopa.tpl",
+    "tpl2_E_at_sp_c10_koopa_a.tpl",
+    "tpl2_E_at_sp_c10_toad.tpl",
+    "tpl2_E_at_sp_c10_toad_a.tpl",
+    "tpl2_E_at_sp_c11_new.tpl",
+    "tpl2_E_at_sp_c11_new_a.tpl",
+    "tpl2_E_at_sp_c13_word.tpl",
+    "tpl2_E_at_sp_c13_word_a.tpl",
+    "tpl2_E_at_sp_c17_mame01.tpl",
+    "tpl2_E_at_sp_c17_mame02.tpl",
+    "tpl2_E_at_sp_c17_word.tpl",
+    "tpl2_E_at_sp_c17_word_a.tpl",
+    "tpl2_E_at_sp_c19c21_word.tpl",
+    "tpl2_E_at_sp_c19c21_word_a.tpl",
+    "tpl2_E_at_sp_c22c23_word.tpl",
+    "tpl2_E_at_sp_c22c23_word_a.tpl",
+    "tpl2_E_at_sp_c24_word.tpl",
+    "tpl2_E_at_sp_c24_word_a.tpl",
+    "tpl2_E_at_sp_c27_co.tpl",
+    "tpl2_E_at_sp_c27_co_a.tpl",
+    "tpl2_E_at_sp_c7_scroll.tpl",
+    "tpl2_E_at_sp_c7_scroll_a.tpl",
+    "tpl2_E_at_sp_namcam.tpl",
+    "tpl2_E_at_sp_namcam_a.tpl",
+    "tpl2_E_at_sp_nintendo.tpl",
+    "tpl2_E_CHinfo_a.tpl",
+    "tpl2_E_CHinfo_DC.tpl",
+    "tpl2_E_CHinfo_DK.tpl",
+    "tpl2_E_CHinfo_KC.tpl",
+    "tpl2_E_CHinfo_MH.tpl",
+    "tpl2_E_CHinfo_PL.tpl",
+    "tpl2_E_CHinfo_RR.tpl",
+    "tpl2_E_CHinfo_WS.tpl",
+    "tpl2_E_CHinfo_YP.tpl",
+    "tpl2_E_cp_itw06.tpl",
+    "tpl2_E_cp_itw06_a.tpl",
+    "tpl2_E_cp_pop.tpl",
+    "tpl2_E_cp_pop_a.tpl",
+    "tpl2_E_DK_CHALLENGE.tpl",
+    "tpl2_E_DK_CHALLENGE_a.tpl",
+    "tpl2_E_res_award01.tpl",
+    "tpl2_E_res_award01_a.tpl",
+    "tpl2_E_res_award02.tpl",
+    "tpl2_E_res_award02_a.tpl",
+    "tpl2_E_res_clear_ALL.tpl",
+    "tpl2_E_res_clear_ALL_a.tpl",
+    "tpl2_E_res_clear_DC.tpl",
+    "tpl2_E_res_clear_DC_a.tpl",
+    "tpl2_E_res_clear_DK.tpl",
+    "tpl2_E_res_clear_DK_a.tpl",
+    "tpl2_E_res_clear_KC.tpl",
+    "tpl2_E_res_clear_KC_a.tpl",
+    "tpl2_E_res_clear_MH.tpl",
+    "tpl2_E_res_clear_MH_a.tpl",
+    "tpl2_E_res_clear_PL.tpl",
+    "tpl2_E_res_clear_PL_a.tpl",
+    "tpl2_E_res_clear_RR.tpl",
+    "tpl2_E_res_clear_RR_a.tpl",
+    "tpl2_E_res_clear_WS.tpl",
+    "tpl2_E_res_clear_WS_a.tpl",
+    "tpl2_E_res_clear_YP.tpl",
+    "tpl2_E_res_clear_YP_a.tpl",
+    "tpl2_E_res_SG_plate.tpl",
+    "tpl2_E_res_SG_plate_a.tpl",
+    "tpl2_E_res_TA.tpl",
+    "tpl2_E_res_TA_a.tpl",
+    "tpl2_E_sprite_card_error.tpl",
+    "tpl2_E_sprite_card_error_a.tpl",
+    "tpl2_E_sprite_itD_pop.tpl",
+    "tpl2_E_sprite_itD_pop_a.tpl",
+    "tpl2_E_sp_001.tpl",
+    "tpl2_E_sp_001_a.tpl",
+    "tpl2_E_sp_cansel_plate.tpl",
+    "tpl2_E_sp_cansel_plate_a.tpl",
+    "tpl2_E_sp_CARDinfo.tpl",
+    "tpl2_E_sp_cardinfo02.tpl",
+    "tpl2_E_sp_cardinfo02_a.tpl",
+    "tpl2_E_sp_CARDinfo_a.tpl",
+    "tpl2_E_sp_CCsel.tpl",
+    "tpl2_E_sp_CCsel_a.tpl",
+    "tpl2_E_sp_CCsel_msg.tpl",
+    "tpl2_E_sp_CCsel_msg_a.tpl",
+    "tpl2_E_sp_CHARAname.tpl",
+    "tpl2_E_sp_CHARAname_a.tpl",
+    "tpl2_E_sp_CHARAsel02.tpl",
+    "tpl2_E_sp_CHARAsel02_a.tpl",
+    "tpl2_E_sp_coin_mileage.tpl",
+    "tpl2_E_sp_coin_mileage_a.tpl",
+    "tpl2_E_sp_COURSEname01.tpl",
+    "tpl2_E_sp_COURSEname01_a.tpl",
+    "tpl2_E_sp_COURSEname02.tpl",
+    "tpl2_E_sp_COURSEname02_a.tpl",
+    "tpl2_E_sp_COURSEsel_eBG.tpl",
+    "tpl2_E_sp_COURSEsel_eBG_a.tpl",
+    "tpl2_E_sp_COURSEsel_hBG.tpl",
+    "tpl2_E_sp_COURSEsel_hBG_a.tpl",
+    "tpl2_E_sp_CUPname.tpl",
+    "tpl2_E_sp_CUPname_a.tpl",
+    "tpl2_E_sp_CUPsel01.tpl",
+    "tpl2_E_sp_CUPsel01_a.tpl",
+    "tpl2_E_sp_CUPsel02.tpl",
+    "tpl2_E_sp_CUPsel02_a.tpl",
+    "tpl2_E_sp_ed_allclear.tpl",
+    "tpl2_E_sp_ed_allclear2.tpl",
+    "tpl2_E_sp_ed_bngcredit.tpl",
+    "tpl2_E_sp_ITEMinfo.tpl",
+    "tpl2_E_sp_ITEMinfo_a.tpl",
+    "tpl2_E_sp_ITEMsel.tpl",
+    "tpl2_E_sp_ITEMsel_a.tpl",
+    "tpl2_E_sp_joutyuu.tpl",
+    "tpl2_E_sp_joutyuu_a.tpl",
+    "tpl2_E_sp_msg01.tpl",
+    "tpl2_E_sp_msg01_a.tpl",
+    "tpl2_E_sp_msg02.tpl",
+    "tpl2_E_sp_msg02_a.tpl",
+    "tpl2_E_sp_namCAMshot.tpl",
+    "tpl2_E_sp_namCAMshot_a.tpl",
+    "tpl2_E_sp_namCAMshot_Cname.tpl",
+    "tpl2_E_sp_namCAMshot_Cname_a.tpl",
+    "tpl2_E_sp_name.tpl",
+    "tpl2_E_sp_name_a.tpl",
+    "tpl2_E_sp_nextROUND.tpl",
+    "tpl2_E_sp_next_goods.tpl",
+    "tpl2_E_sp_next_goods_a.tpl",
+    "tpl2_E_sp_plate02.tpl",
+    "tpl2_E_sp_plate02_a.tpl",
+    "tpl2_E_sp_rare_goods.tpl",
+    "tpl2_E_sp_rare_goods_a.tpl",
+    "tpl2_E_sp_reverse_icon.tpl",
+    "tpl2_E_sp_reverse_icon_a.tpl",
+    "tpl2_E_sp_ROUNDsel00.tpl",
+    "tpl2_E_sp_ROUNDsel00_a.tpl",
+    "tpl2_E_sp_ROUNDsel01.tpl",
+    "tpl2_E_sp_ROUNDsel01_a.tpl",
+    "tpl2_E_sp_ROUNDsel02_DC.tpl",
+    "tpl2_E_sp_ROUNDsel02_DC_a.tpl",
+    "tpl2_E_sp_ROUNDsel02_DK.tpl",
+    "tpl2_E_sp_ROUNDsel02_DK_a.tpl",
+    "tpl2_E_sp_ROUNDsel02_KC.tpl",
+    "tpl2_E_sp_ROUNDsel02_KC_a.tpl",
+    "tpl2_E_sp_ROUNDsel02_MH.tpl",
+    "tpl2_E_sp_ROUNDsel02_MH_a.tpl",
+    "tpl2_E_sp_ROUNDsel02_PL.tpl",
+    "tpl2_E_sp_ROUNDsel02_PL_a.tpl",
+    "tpl2_E_sp_ROUNDsel02_RR.tpl",
+    "tpl2_E_sp_ROUNDsel02_RR_a.tpl",
+    "tpl2_E_sp_ROUNDsel02_WS.tpl",
+    "tpl2_E_sp_ROUNDsel02_WS_a.tpl",
+    "tpl2_E_sp_ROUNDsel02_YP.tpl",
+    "tpl2_E_sp_ROUNDsel02_YP_a.tpl",
+    "tpl2_E_sp_ROUNDsel03_DC.tpl",
+    "tpl2_E_sp_ROUNDsel03_DC_a.tpl",
+    "tpl2_E_sp_ROUNDsel03_DK.tpl",
+    "tpl2_E_sp_ROUNDsel03_DK_a.tpl",
+    "tpl2_E_sp_ROUNDsel03_KC.tpl",
+    "tpl2_E_sp_ROUNDsel03_KC_a.tpl",
+    "tpl2_E_sp_ROUNDsel03_MH.tpl",
+    "tpl2_E_sp_ROUNDsel03_MH_a.tpl",
+    "tpl2_E_sp_ROUNDsel03_PL.tpl",
+    "tpl2_E_sp_ROUNDsel03_PL_a.tpl",
+    "tpl2_E_sp_ROUNDsel03_RR.tpl",
+    "tpl2_E_sp_ROUNDsel03_RR_a.tpl",
+    "tpl2_E_sp_ROUNDsel03_WS.tpl",
+    "tpl2_E_sp_ROUNDsel03_WS_a.tpl",
+    "tpl2_E_sp_ROUNDsel03_YP.tpl",
+    "tpl2_E_sp_ROUNDsel03_YP_a.tpl",
+    "tpl2_E_sp_stgname02.tpl",
+    "tpl2_E_sp_stgname02_a.tpl",
+    "tpl2_E_sp_TAinfo.tpl",
+    "tpl2_E_sp_TAinfo_a.tpl",
+    "tpl2_E_sp_Tainfo_Cname01.tpl",
+    "tpl2_E_sp_Tainfo_Cname01_a.tpl",
+    "tpl2_E_sp_Tainfo_Cname02.tpl",
+    "tpl2_E_sp_Tainfo_Cname02_a.tpl",
+    "tpl2_E_sp_titleFONT_001.tpl",
+    "tpl2_E_sp_titleFONT_002.tpl",
+    "tpl2_E_sp_titleFONT_003.tpl",
+    "tpl2_E_sp_titleFONT_003_a.tpl",
+    "tpl2_E_sp_VSinfo.tpl",
+    "tpl2_E_sp_VSinfo_a.tpl",
+    "tpl2_E_sp_VSmsg_wait.tpl",
+    "tpl2_E_sp_VSmsg_wait_a.tpl",
+    "tpl2_E_sp_VSwait.tpl",
+    "tpl2_E_sp_VSwait02.tpl",
+    "tpl2_E_sp_VSwait_a.tpl",
+    "tpl2_E_sp_VSwait_credit.tpl",
+    "tpl2_E_sp_VSwait_credit_a.tpl",
+    "tpl2_E_sp_VSwait_msg.tpl",
+    "tpl2_E_sp_VSwait_msg_a.tpl",
+    "tpl2_E_title_coin_a.tpl",
+    "tpl2_E_title_logo01.tpl",
+    "tpl2_E_title_logo02.tpl",
+    "tpl2_E_WS_CHALLENGE_01.tpl",
+    "tpl2_E_WS_CHALLENGE_02.tpl",
+    "tpl2_E_WS_CHALLENGE_a.tpl",
+    "tpl2_goal.tpl",
+    "tpl2_goal_a.tpl",
+    "tpl2_homing_target.tpl",
+    "tpl2_homing_target_a.tpl",
+    "tpl2_Item_rock.tpl",
+    "tpl2_Item_rock_a.tpl",
+    "tpl2_it_a_00.tpl",
+    "tpl2_it_a_01.tpl",
+    "tpl2_it_a_02.tpl",
+    "tpl2_it_a_03.tpl",
+    "tpl2_it_a_04.tpl",
+    "tpl2_it_a_05.tpl",
+    "tpl2_it_a_06.tpl",
+    "tpl2_it_a_07.tpl",
+    "tpl2_it_b_01.tpl",
+    "tpl2_it_b_02.tpl",
+    "tpl2_it_b_03.tpl",
+    "tpl2_it_b_04.tpl",
+    "tpl2_it_b_05.tpl",
+    "tpl2_it_c_00.tpl",
+    "tpl2_it_c_01.tpl",
+    "tpl2_it_c_02.tpl",
+    "tpl2_it_c_03.tpl",
+    "tpl2_it_c_04.tpl",
+    "tpl2_it_c_05.tpl",
+    "tpl2_it_c_06.tpl",
+    "tpl2_it_c_07.tpl",
+    "tpl2_it_c_08.tpl",
+    "tpl2_it_c_09.tpl",
+    "tpl2_it_c_10.tpl",
+    "tpl2_it_c_11.tpl",
+    "tpl2_it_d_00.tpl",
+    "tpl2_it_d_01.tpl",
+    "tpl2_it_d_02.tpl",
+    "tpl2_it_d_03.tpl",
+    "tpl2_it_e_00.tpl",
+    "tpl2_it_e_02.tpl",
+    "tpl2_it_e_03.tpl",
+    "tpl2_it_e_05.tpl",
+    "tpl2_it_f_00.tpl",
+    "tpl2_it_f_02.tpl",
+    "tpl2_it_f_04.tpl",
+    "tpl2_it_f_07.tpl",
+    "tpl2_it_f_08_1.tpl",
+    "tpl2_it_f_08_2.tpl",
+    "tpl2_it_f_08_3.tpl",
+    "tpl2_it_g_00.tpl",
+    "tpl2_it_g_01.tpl",
+    "tpl2_it_j_00.tpl",
+    "tpl2_it_j_01.tpl",
+    "tpl2_it_j_02.tpl",
+    "tpl2_it_k_00_1.tpl",
+    "tpl2_it_k_00_2.tpl",
+    "tpl2_it_k_00_3.tpl",
+    "tpl2_it_k_01_1.tpl",
+    "tpl2_it_k_01_2.tpl",
+    "tpl2_it_k_01_3.tpl",
+    "tpl2_it_k_02_1.tpl",
+    "tpl2_it_k_02_2.tpl",
+    "tpl2_it_k_02_3.tpl",
+    "tpl2_it_k_03_1.tpl",
+    "tpl2_it_k_03_2.tpl",
+    "tpl2_it_k_03_3.tpl",
+    "tpl2_it_k_04_1.tpl",
+    "tpl2_it_k_04_2.tpl",
+    "tpl2_it_k_04_3.tpl",
+    "tpl2_it_k_05_1.tpl",
+    "tpl2_it_k_05_2.tpl",
+    "tpl2_it_k_05_3.tpl",
+    "tpl2_it_k_06_1.tpl",
+    "tpl2_it_k_06_2.tpl",
+    "tpl2_it_k_06_3.tpl",
+    "tpl2_it_k_07_1.tpl",
+    "tpl2_it_k_07_2.tpl",
+    "tpl2_it_k_07_3.tpl",
+    "tpl2_it_k_08_1.tpl",
+    "tpl2_it_k_08_2.tpl",
+    "tpl2_it_k_08_3.tpl",
+    "tpl2_it_k_09_1.tpl",
+    "tpl2_it_k_09_2.tpl",
+    "tpl2_it_k_09_3.tpl",
+    "tpl2_it_k_10_1.tpl",
+    "tpl2_it_k_10_2.tpl",
+    "tpl2_it_k_10_3.tpl",
+    "tpl2_it_k_11_1.tpl",
+    "tpl2_it_k_11_2.tpl",
+    "tpl2_it_k_11_3.tpl",
+    "tpl2_it_l_00.tpl",
+    "tpl2_it_l_01l.tpl",
+    "tpl2_it_l_01m.tpl",
+    "tpl2_it_l_02l.tpl",
+    "tpl2_it_l_02m.tpl",
+    "tpl2_it_l_03l.tpl",
+    "tpl2_it_l_03m.tpl",
+    "tpl2_it_l_04l.tpl",
+    "tpl2_it_l_04m.tpl",
+    "tpl2_it_l_05.tpl",
+    "tpl2_it_m_01.tpl",
+    "tpl2_it_m_02.tpl",
+    "tpl2_it_m_03.tpl",
+    "tpl2_it_m_04.tpl",
+    "tpl2_it_m_05.tpl",
+    "tpl2_it_n_01.tpl",
+    "tpl2_it_n_02.tpl",
+    "tpl2_it_n_03.tpl",
+    "tpl2_it_n_04.tpl",
+    "tpl2_it_n_05.tpl",
+    "tpl2_it_n_nn_a.tpl",
+    "tpl2_it_other_1.tpl",
+    "tpl2_it_other_2.tpl",
+    "tpl2_it_other_3.tpl",
+    "tpl2_it_other_4.tpl",
+    "tpl2_it_other_E.tpl",
+    "tpl2_it_other_N.tpl",
+    "tpl2_it_other_W.tpl",
+    "tpl2_it_o_01.tpl",
+    "tpl2_it_o_02.tpl",
+    "tpl2_it_o_03.tpl",
+    "tpl2_it_o_04.tpl",
+    "tpl2_it_o_05.tpl",
+    "tpl2_it_p_01.tpl",
+    "tpl2_it_p_02.tpl",
+    "tpl2_it_p_03.tpl",
+    "tpl2_it_p_04.tpl",
+    "tpl2_it_p_05.tpl",
+    "tpl2_it_q_01.tpl",
+    "tpl2_it_q_02.tpl",
+    "tpl2_it_q_03.tpl",
+    "tpl2_it_q_04.tpl",
+    "tpl2_it_q_05.tpl",
+    "tpl2_it_r_01.tpl",
+    "tpl2_it_r_02.tpl",
+    "tpl2_it_r_03.tpl",
+    "tpl2_it_r_04.tpl",
+    "tpl2_it_r_05.tpl",
+    "tpl2_it_s_01.tpl",
+    "tpl2_it_s_02.tpl",
+    "tpl2_it_s_02m.tpl",
+    "tpl2_it_s_03.tpl",
+    "tpl2_it_s_04.tpl",
+    "tpl2_it_s_05.tpl",
+    "tpl2_it_t_01.tpl",
+    "tpl2_it_t_02.tpl",
+    "tpl2_it_t_03.tpl",
+    "tpl2_it_t_04.tpl",
+    "tpl2_it_t_05.tpl",
+    "tpl2_it_u_01.tpl",
+    "tpl2_it_u_02.tpl",
+    "tpl2_it_u_03.tpl",
+    "tpl2_it_u_04.tpl",
+    "tpl2_it_u_05.tpl",
+    "tpl2_it_v_01.tpl",
+    "tpl2_it_v_02.tpl",
+    "tpl2_it_v_03.tpl",
+    "tpl2_it_v_04.tpl",
+    "tpl2_it_v_05.tpl",
+    "tpl2_it_w_00.tpl",
+    "tpl2_it_w_01.tpl",
+    "tpl2_it_w_02.tpl",
+    "tpl2_it_w_03.tpl",
+    "tpl2_it_w_04.tpl",
+    "tpl2_it_w_05.tpl",
+    "tpl2_it_w_06.tpl",
+    "tpl2_it_w_07.tpl",
+    "tpl2_it_w_08.tpl",
+    "tpl2_it_w_09.tpl",
+    "tpl2_JP_at_sp_bng_name.tpl",
+    "tpl2_JP_at_sp_c10_akabei.tpl",
+    "tpl2_JP_at_sp_c10_akabei_a.tpl",
+    "tpl2_JP_at_sp_c10_kino.tpl",
+    "tpl2_JP_at_sp_c10_kino_a.tpl",
+    "tpl2_JP_at_sp_c10_koopa.tpl",
+    "tpl2_JP_at_sp_c10_koopa_a.tpl",
+    "tpl2_JP_at_sp_c11_new.tpl",
+    "tpl2_JP_at_sp_c11_new_a.tpl",
+    "tpl2_JP_at_sp_c13_word.tpl",
+    "tpl2_JP_at_sp_c13_word_a.tpl",
+    "tpl2_JP_at_sp_c17_mame01.tpl",
+    "tpl2_JP_at_sp_c17_mame02.tpl",
+    "tpl2_JP_at_sp_c17_word.tpl",
+    "tpl2_JP_at_sp_c17_word_a.tpl",
+    "tpl2_JP_at_sp_c19c21_word.tpl",
+    "tpl2_JP_at_sp_c19c21_word_a.tpl",
+    "tpl2_JP_at_sp_c22c23_word.tpl",
+    "tpl2_JP_at_sp_c22c23_word_a.tpl",
+    "tpl2_JP_at_sp_c24_word.tpl",
+    "tpl2_JP_at_sp_c24_word_a.tpl",
+    "tpl2_JP_at_sp_c27_co.tpl",
+    "tpl2_JP_at_sp_c27_co_a.tpl",
+    "tpl2_JP_at_sp_c7_scroll.tpl",
+    "tpl2_JP_at_sp_c7_scroll_a.tpl",
+    "tpl2_JP_at_sp_namcam.tpl",
+    "tpl2_JP_at_sp_namcam_a.tpl",
+    "tpl2_JP_at_sp_nintendo.tpl",
+    "tpl2_JP_CHinfo_a.tpl",
+    "tpl2_JP_CHinfo_DC.tpl",
+    "tpl2_JP_CHinfo_DK.tpl",
+    "tpl2_JP_CHinfo_KC.tpl",
+    "tpl2_JP_CHinfo_MH.tpl",
+    "tpl2_JP_CHinfo_PL.tpl",
+    "tpl2_JP_CHinfo_RR.tpl",
+    "tpl2_JP_CHinfo_WS.tpl",
+    "tpl2_JP_CHinfo_YP.tpl",
+    "tpl2_JP_cp_itw06.tpl",
+    "tpl2_JP_cp_itw06_a.tpl",
+    "tpl2_JP_cp_pop.tpl",
+    "tpl2_JP_cp_pop_a.tpl",
+    "tpl2_JP_DK_CHALLENGE.tpl",
+    "tpl2_JP_DK_CHALLENGE_a.tpl",
+    "tpl2_JP_res_award01.tpl",
+    "tpl2_JP_res_award01_a.tpl",
+    "tpl2_JP_res_award02.tpl",
+    "tpl2_JP_res_award02_a.tpl",
+    "tpl2_JP_res_clear_ALL.tpl",
+    "tpl2_JP_res_clear_ALL_a.tpl",
+    "tpl2_JP_res_clear_DC.tpl",
+    "tpl2_JP_res_clear_DC_a.tpl",
+    "tpl2_JP_res_clear_DK.tpl",
+    "tpl2_JP_res_clear_DK_a.tpl",
+    "tpl2_JP_res_clear_ITEM.tpl",
+    "tpl2_JP_res_clear_ITEM_a.tpl",
+    "tpl2_JP_res_clear_KC.tpl",
+    "tpl2_JP_res_clear_KC_a.tpl",
+    "tpl2_JP_res_clear_MH.tpl",
+    "tpl2_JP_res_clear_MH_a.tpl",
+    "tpl2_JP_res_clear_PL.tpl",
+    "tpl2_JP_res_clear_PL_a.tpl",
+    "tpl2_JP_res_clear_RR.tpl",
+    "tpl2_JP_res_clear_RR_a.tpl",
+    "tpl2_JP_res_clear_WS.tpl",
+    "tpl2_JP_res_clear_WS_a.tpl",
+    "tpl2_JP_res_clear_YP.tpl",
+    "tpl2_JP_res_clear_YP_a.tpl",
+    "tpl2_JP_res_SG_plate.tpl",
+    "tpl2_JP_res_SG_plate_a.tpl",
+    "tpl2_JP_res_TA.tpl",
+    "tpl2_JP_res_TA_a.tpl",
+    "tpl2_JP_sprite_card_error.tpl",
+    "tpl2_JP_sprite_card_error_a.tpl",
+    "tpl2_JP_sprite_itD_pop.tpl",
+    "tpl2_JP_sprite_itD_pop_a.tpl",
+    "tpl2_JP_sp_001.tpl",
+    "tpl2_JP_sp_001_a.tpl",
+    "tpl2_JP_sp_cansel_plate.tpl",
+    "tpl2_JP_sp_cansel_plate_a.tpl",
+    "tpl2_JP_sp_CARDinfo.tpl",
+    "tpl2_JP_sp_cardinfo02.tpl",
+    "tpl2_JP_sp_cardinfo02_a.tpl",
+    "tpl2_JP_sp_CARDinfo_a.tpl",
+    "tpl2_JP_sp_CCsel.tpl",
+    "tpl2_JP_sp_CCsel_a.tpl",
+    "tpl2_JP_sp_CCsel_msg.tpl",
+    "tpl2_JP_sp_CCsel_msg_a.tpl",
+    "tpl2_JP_sp_CHARAname.tpl",
+    "tpl2_JP_sp_CHARAname_a.tpl",
+    "tpl2_JP_sp_CHARAsel02.tpl",
+    "tpl2_JP_sp_CHARAsel02_a.tpl",
+    "tpl2_JP_sp_coin_mileage.tpl",
+    "tpl2_JP_sp_coin_mileage_a.tpl",
+    "tpl2_JP_sp_COURSEname01.tpl",
+    "tpl2_JP_sp_COURSEname01_a.tpl",
+    "tpl2_JP_sp_COURSEname02.tpl",
+    "tpl2_JP_sp_COURSEname02_a.tpl",
+    "tpl2_JP_sp_COURSEsel_eBG.tpl",
+    "tpl2_JP_sp_COURSEsel_eBG_a.tpl",
+    "tpl2_JP_sp_COURSEsel_hBG.tpl",
+    "tpl2_JP_sp_COURSEsel_hBG_a.tpl",
+    "tpl2_JP_sp_CUPname.tpl",
+    "tpl2_JP_sp_CUPname_a.tpl",
+    "tpl2_JP_sp_CUPsel01.tpl",
+    "tpl2_JP_sp_CUPsel01_a.tpl",
+    "tpl2_JP_sp_CUPsel02.tpl",
+    "tpl2_JP_sp_CUPsel02_a.tpl",
+    "tpl2_JP_sp_ed_allclear.tpl",
+    "tpl2_JP_sp_ed_allclear2.tpl",
+    "tpl2_JP_sp_ed_bngcredit.tpl",
+    "tpl2_JP_sp_ITEMinfo.tpl",
+    "tpl2_JP_sp_ITEMinfo_a.tpl",
+    "tpl2_JP_sp_ITEMsel.tpl",
+    "tpl2_JP_sp_ITEMsel_a.tpl",
+    "tpl2_JP_sp_joutyuu.tpl",
+    "tpl2_JP_sp_joutyuu_a.tpl",
+    "tpl2_JP_sp_msg01.tpl",
+    "tpl2_JP_sp_msg01_a.tpl",
+    "tpl2_JP_sp_msg02.tpl",
+    "tpl2_JP_sp_msg02_a.tpl",
+    "tpl2_JP_sp_namCAMshot.tpl",
+    "tpl2_JP_sp_namCAMshot_a.tpl",
+    "tpl2_JP_sp_namCAMshot_Cname.tpl",
+    "tpl2_JP_sp_namCAMshot_Cname_a.tpl",
+    "tpl2_JP_sp_name.tpl",
+    "tpl2_JP_sp_name2.tpl",
+    "tpl2_JP_sp_name2_a.tpl",
+    "tpl2_JP_sp_name_a.tpl",
+    "tpl2_JP_sp_nextROUND.tpl",
+    "tpl2_JP_sp_next_goods.tpl",
+    "tpl2_JP_sp_next_goods_a.tpl",
+    "tpl2_JP_sp_plate02.tpl",
+    "tpl2_JP_sp_plate02_a.tpl",
+    "tpl2_JP_sp_rare_goods.tpl",
+    "tpl2_JP_sp_rare_goods_a.tpl",
+    "tpl2_JP_sp_reverse_icon.tpl",
+    "tpl2_JP_sp_reverse_icon_a.tpl",
+    "tpl2_JP_sp_ROUNDsel00.tpl",
+    "tpl2_JP_sp_ROUNDsel00_a.tpl",
+    "tpl2_JP_sp_ROUNDsel01.tpl",
+    "tpl2_JP_sp_ROUNDsel01_a.tpl",
+    "tpl2_JP_sp_ROUNDsel02_DC.tpl",
+    "tpl2_JP_sp_ROUNDsel02_DC_a.tpl",
+    "tpl2_JP_sp_ROUNDsel02_DK.tpl",
+    "tpl2_JP_sp_ROUNDsel02_DK_a.tpl",
+    "tpl2_JP_sp_ROUNDsel02_KC.tpl",
+    "tpl2_JP_sp_ROUNDsel02_KC_a.tpl",
+    "tpl2_JP_sp_ROUNDsel02_MH.tpl",
+    "tpl2_JP_sp_ROUNDsel02_MH_a.tpl",
+    "tpl2_JP_sp_ROUNDsel02_PL.tpl",
+    "tpl2_JP_sp_ROUNDsel02_PL_a.tpl",
+    "tpl2_JP_sp_ROUNDsel02_RR.tpl",
+    "tpl2_JP_sp_ROUNDsel02_RR_a.tpl",
+    "tpl2_JP_sp_ROUNDsel02_WS.tpl",
+    "tpl2_JP_sp_ROUNDsel02_WS_a.tpl",
+    "tpl2_JP_sp_ROUNDsel02_YP.tpl",
+    "tpl2_JP_sp_ROUNDsel02_YP_a.tpl",
+    "tpl2_JP_sp_ROUNDsel03_DC.tpl",
+    "tpl2_JP_sp_ROUNDsel03_DC_a.tpl",
+    "tpl2_JP_sp_ROUNDsel03_DK.tpl",
+    "tpl2_JP_sp_ROUNDsel03_DK_a.tpl",
+    "tpl2_JP_sp_ROUNDsel03_KC.tpl",
+    "tpl2_JP_sp_ROUNDsel03_KC_a.tpl",
+    "tpl2_JP_sp_ROUNDsel03_MH.tpl",
+    "tpl2_JP_sp_ROUNDsel03_MH_a.tpl",
+    "tpl2_JP_sp_ROUNDsel03_PL.tpl",
+    "tpl2_JP_sp_ROUNDsel03_PL_a.tpl",
+    "tpl2_JP_sp_ROUNDsel03_RR.tpl",
+    "tpl2_JP_sp_ROUNDsel03_RR_a.tpl",
+    "tpl2_JP_sp_ROUNDsel03_WS.tpl",
+    "tpl2_JP_sp_ROUNDsel03_WS_a.tpl",
+    "tpl2_JP_sp_ROUNDsel03_YP.tpl",
+    "tpl2_JP_sp_ROUNDsel03_YP_a.tpl",
+    "tpl2_JP_sp_stgname02.tpl",
+    "tpl2_JP_sp_stgname02_a.tpl",
+    "tpl2_JP_sp_TAinfo.tpl",
+    "tpl2_JP_sp_TAinfo_a.tpl",
+    "tpl2_JP_sp_Tainfo_Cname01.tpl",
+    "tpl2_JP_sp_Tainfo_Cname01_a.tpl",
+    "tpl2_JP_sp_Tainfo_Cname02.tpl",
+    "tpl2_JP_sp_Tainfo_Cname02_a.tpl",
+    "tpl2_JP_sp_titleFONT_001.tpl",
+    "tpl2_JP_sp_titleFONT_002.tpl",
+    "tpl2_JP_sp_titleFONT_003.tpl",
+    "tpl2_JP_sp_titleFONT_003_a.tpl",
+    "tpl2_JP_sp_VSinfo.tpl",
+    "tpl2_JP_sp_VSinfo_a.tpl",
+    "tpl2_JP_sp_VSmsg_wait.tpl",
+    "tpl2_JP_sp_VSmsg_wait_a.tpl",
+    "tpl2_JP_sp_VSwait.tpl",
+    "tpl2_JP_sp_VSwait02.tpl",
+    "tpl2_JP_sp_VSwait_a.tpl",
+    "tpl2_JP_sp_VSwait_credit.tpl",
+    "tpl2_JP_sp_VSwait_credit_a.tpl",
+    "tpl2_JP_sp_VSwait_msg.tpl",
+    "tpl2_JP_sp_VSwait_msg_a.tpl",
+    "tpl2_JP_title_coin.tpl",
+    "tpl2_JP_title_coin_a.tpl",
+    "tpl2_JP_title_logo01.tpl",
+    "tpl2_JP_title_logo02.tpl",
+    "tpl2_JP_WS_CHALLENGE.tpl",
+    "tpl2_JP_WS_CHALLENGE_a.tpl",
+    "tpl2_location_ed_1.tpl",
+    "tpl2_location_ed_2.tpl",
+    "tpl2_mini_it_a_00.tpl",
+    "tpl2_mini_it_a_00_a.tpl",
+    "tpl2_mini_it_a_01.tpl",
+    "tpl2_mini_it_a_01_a.tpl",
+    "tpl2_mini_it_a_02.tpl",
+    "tpl2_mini_it_a_02_a.tpl",
+    "tpl2_mini_it_a_03.tpl",
+    "tpl2_mini_it_a_03_a.tpl",
+    "tpl2_mini_it_a_04.tpl",
+    "tpl2_mini_it_a_04_a.tpl",
+    "tpl2_mini_it_a_05.tpl",
+    "tpl2_mini_it_a_05_a.tpl",
+    "tpl2_mini_it_a_06.tpl",
+    "tpl2_mini_it_a_06_a.tpl",
+    "tpl2_mini_it_a_07.tpl",
+    "tpl2_mini_it_a_07_a.tpl",
+    "tpl2_mini_it_b_01.tpl",
+    "tpl2_mini_it_b_01_a.tpl",
+    "tpl2_mini_it_b_02.tpl",
+    "tpl2_mini_it_b_02_a.tpl",
+    "tpl2_mini_it_b_03.tpl",
+    "tpl2_mini_it_b_03_a.tpl",
+    "tpl2_mini_it_b_04.tpl",
+    "tpl2_mini_it_b_04_a.tpl",
+    "tpl2_mini_it_b_05.tpl",
+    "tpl2_mini_it_b_05_a.tpl",
+    "tpl2_mini_it_c_00.tpl",
+    "tpl2_mini_it_c_00_a.tpl",
+    "tpl2_mini_it_c_01.tpl",
+    "tpl2_mini_it_c_01_a.tpl",
+    "tpl2_mini_it_c_02.tpl",
+    "tpl2_mini_it_c_02_a.tpl",
+    "tpl2_mini_it_c_03.tpl",
+    "tpl2_mini_it_c_03_a.tpl",
+    "tpl2_mini_it_c_04.tpl",
+    "tpl2_mini_it_c_04_a.tpl",
+    "tpl2_mini_it_c_05.tpl",
+    "tpl2_mini_it_c_05_a.tpl",
+    "tpl2_mini_it_c_06.tpl",
+    "tpl2_mini_it_c_06_a.tpl",
+    "tpl2_mini_it_c_07.tpl",
+    "tpl2_mini_it_c_07_a.tpl",
+    "tpl2_mini_it_c_08.tpl",
+    "tpl2_mini_it_c_08_a.tpl",
+    "tpl2_mini_it_c_09.tpl",
+    "tpl2_mini_it_c_09_a.tpl",
+    "tpl2_mini_it_c_10.tpl",
+    "tpl2_mini_it_c_10_a.tpl",
+    "tpl2_mini_it_c_11.tpl",
+    "tpl2_mini_it_c_11_a.tpl",
+    "tpl2_mini_it_d_00.tpl",
+    "tpl2_mini_it_d_00_a.tpl",
+    "tpl2_mini_it_d_01.tpl",
+    "tpl2_mini_it_d_01_a.tpl",
+    "tpl2_mini_it_d_02.tpl",
+    "tpl2_mini_it_d_02_a.tpl",
+    "tpl2_mini_it_d_03.tpl",
+    "tpl2_mini_it_d_03_a.tpl",
+    "tpl2_mini_it_e_00.tpl",
+    "tpl2_mini_it_e_00_a.tpl",
+    "tpl2_mini_it_e_02.tpl",
+    "tpl2_mini_it_e_02_a.tpl",
+    "tpl2_mini_it_e_03.tpl",
+    "tpl2_mini_it_e_03_a.tpl",
+    "tpl2_mini_it_e_05.tpl",
+    "tpl2_mini_it_e_05_a.tpl",
+    "tpl2_mini_it_f_00.tpl",
+    "tpl2_mini_it_f_00_a.tpl",
+    "tpl2_mini_it_f_02.tpl",
+    "tpl2_mini_it_f_02_a.tpl",
+    "tpl2_mini_it_f_04.tpl",
+    "tpl2_mini_it_f_04_a.tpl",
+    "tpl2_mini_it_f_07.tpl",
+    "tpl2_mini_it_f_07_a.tpl",
+    "tpl2_mini_it_g_00.tpl",
+    "tpl2_mini_it_g_00_a.tpl",
+    "tpl2_mini_it_g_01.tpl",
+    "tpl2_mini_it_g_01_a.tpl",
+    "tpl2_mini_it_j_00.tpl",
+    "tpl2_mini_it_j_00_a.tpl",
+    "tpl2_mini_it_j_01.tpl",
+    "tpl2_mini_it_j_01_a.tpl",
+    "tpl2_mini_it_j_02.tpl",
+    "tpl2_mini_it_j_02_a.tpl",
+    "tpl2_mini_it_k_00_1.tpl",
+    "tpl2_mini_it_k_00_1_a.tpl",
+    "tpl2_mini_it_k_00_2.tpl",
+    "tpl2_mini_it_k_00_2_a.tpl",
+    "tpl2_mini_it_k_00_3.tpl",
+    "tpl2_mini_it_k_00_3_a.tpl",
+    "tpl2_mini_it_k_01_1.tpl",
+    "tpl2_mini_it_k_01_1_a.tpl",
+    "tpl2_mini_it_k_01_2.tpl",
+    "tpl2_mini_it_k_01_2_a.tpl",
+    "tpl2_mini_it_k_01_3.tpl",
+    "tpl2_mini_it_k_01_3_a.tpl",
+    "tpl2_mini_it_k_02_1.tpl",
+    "tpl2_mini_it_k_02_1_a.tpl",
+    "tpl2_mini_it_k_02_2.tpl",
+    "tpl2_mini_it_k_02_2_a.tpl",
+    "tpl2_mini_it_k_02_3.tpl",
+    "tpl2_mini_it_k_02_3_a.tpl",
+    "tpl2_mini_it_k_03_1.tpl",
+    "tpl2_mini_it_k_03_1_a.tpl",
+    "tpl2_mini_it_k_03_2.tpl",
+    "tpl2_mini_it_k_03_2_a.tpl",
+    "tpl2_mini_it_k_03_3.tpl",
+    "tpl2_mini_it_k_03_3_a.tpl",
+    "tpl2_mini_it_k_04_1.tpl",
+    "tpl2_mini_it_k_04_1_a.tpl",
+    "tpl2_mini_it_k_04_2.tpl",
+    "tpl2_mini_it_k_04_2_a.tpl",
+    "tpl2_mini_it_k_04_3.tpl",
+    "tpl2_mini_it_k_04_3_a.tpl",
+    "tpl2_mini_it_k_05_1.tpl",
+    "tpl2_mini_it_k_05_1_a.tpl",
+    "tpl2_mini_it_k_05_2.tpl",
+    "tpl2_mini_it_k_05_2_a.tpl",
+    "tpl2_mini_it_k_05_3.tpl",
+    "tpl2_mini_it_k_05_3_a.tpl",
+    "tpl2_mini_it_k_06_1.tpl",
+    "tpl2_mini_it_k_06_1_a.tpl",
+    "tpl2_mini_it_k_06_2.tpl",
+    "tpl2_mini_it_k_06_2_a.tpl",
+    "tpl2_mini_it_k_06_3.tpl",
+    "tpl2_mini_it_k_06_3_a.tpl",
+    "tpl2_mini_it_k_07_1.tpl",
+    "tpl2_mini_it_k_07_1_a.tpl",
+    "tpl2_mini_it_k_07_2.tpl",
+    "tpl2_mini_it_k_07_2_a.tpl",
+    "tpl2_mini_it_k_07_3.tpl",
+    "tpl2_mini_it_k_07_3_a.tpl",
+    "tpl2_mini_it_k_08_1.tpl",
+    "tpl2_mini_it_k_08_1_a.tpl",
+    "tpl2_mini_it_k_08_2.tpl",
+    "tpl2_mini_it_k_08_2_a.tpl",
+    "tpl2_mini_it_k_08_3.tpl",
+    "tpl2_mini_it_k_08_3_a.tpl",
+    "tpl2_mini_it_k_09_1.tpl",
+    "tpl2_mini_it_k_09_1_a.tpl",
+    "tpl2_mini_it_k_09_2.tpl",
+    "tpl2_mini_it_k_09_2_a.tpl",
+    "tpl2_mini_it_k_09_3.tpl",
+    "tpl2_mini_it_k_09_3_a.tpl",
+    "tpl2_mini_it_k_10_1.tpl",
+    "tpl2_mini_it_k_10_1_a.tpl",
+    "tpl2_mini_it_k_10_2.tpl",
+    "tpl2_mini_it_k_10_2_a.tpl",
+    "tpl2_mini_it_k_10_3.tpl",
+    "tpl2_mini_it_k_10_3_a.tpl",
+    "tpl2_mini_it_k_11_1.tpl",
+    "tpl2_mini_it_k_11_1_a.tpl",
+    "tpl2_mini_it_k_11_2.tpl",
+    "tpl2_mini_it_k_11_2_a.tpl",
+    "tpl2_mini_it_k_11_3.tpl",
+    "tpl2_mini_it_k_11_3_a.tpl",
+    "tpl2_mini_it_l_00.tpl",
+    "tpl2_mini_it_l_00_a.tpl",
+    "tpl2_mini_it_l_01l.tpl",
+    "tpl2_mini_it_l_01l_a.tpl",
+    "tpl2_mini_it_l_01m.tpl",
+    "tpl2_mini_it_l_01m_a.tpl",
+    "tpl2_mini_it_l_02l.tpl",
+    "tpl2_mini_it_l_02l_a.tpl",
+    "tpl2_mini_it_l_02m.tpl",
+    "tpl2_mini_it_l_02m_a.tpl",
+    "tpl2_mini_it_l_03l.tpl",
+    "tpl2_mini_it_l_03l_a.tpl",
+    "tpl2_mini_it_l_03m.tpl",
+    "tpl2_mini_it_l_03m_a.tpl",
+    "tpl2_mini_it_l_04l.tpl",
+    "tpl2_mini_it_l_04l_a.tpl",
+    "tpl2_mini_it_l_04m.tpl",
+    "tpl2_mini_it_l_04m_a.tpl",
+    "tpl2_mini_it_l_05.tpl",
+    "tpl2_mini_it_l_05_a.tpl",
+    "tpl2_mini_it_m_01.tpl",
+    "tpl2_mini_it_m_01_a.tpl",
+    "tpl2_mini_it_m_02.tpl",
+    "tpl2_mini_it_m_02_a.tpl",
+    "tpl2_mini_it_m_03.tpl",
+    "tpl2_mini_it_m_03_a.tpl",
+    "tpl2_mini_it_m_04.tpl",
+    "tpl2_mini_it_m_04_a.tpl",
+    "tpl2_mini_it_m_05.tpl",
+    "tpl2_mini_it_m_05_a.tpl",
+    "tpl2_mini_it_n_01.tpl",
+    "tpl2_mini_it_n_01_a.tpl",
+    "tpl2_mini_it_n_02.tpl",
+    "tpl2_mini_it_n_02_a.tpl",
+    "tpl2_mini_it_n_03.tpl",
+    "tpl2_mini_it_n_03_a.tpl",
+    "tpl2_mini_it_n_04.tpl",
+    "tpl2_mini_it_n_04_a.tpl",
+    "tpl2_mini_it_n_05.tpl",
+    "tpl2_mini_it_n_05_a.tpl",
+    "tpl2_mini_it_o_01.tpl",
+    "tpl2_mini_it_o_01_a.tpl",
+    "tpl2_mini_it_o_02.tpl",
+    "tpl2_mini_it_o_02_a.tpl",
+    "tpl2_mini_it_o_03.tpl",
+    "tpl2_mini_it_o_03_a.tpl",
+    "tpl2_mini_it_o_04.tpl",
+    "tpl2_mini_it_o_04_a.tpl",
+    "tpl2_mini_it_o_05.tpl",
+    "tpl2_mini_it_o_05_a.tpl",
+    "tpl2_mini_it_p_01.tpl",
+    "tpl2_mini_it_p_01_a.tpl",
+    "tpl2_mini_it_p_02.tpl",
+    "tpl2_mini_it_p_02_a.tpl",
+    "tpl2_mini_it_p_03.tpl",
+    "tpl2_mini_it_p_03_a.tpl",
+    "tpl2_mini_it_p_04.tpl",
+    "tpl2_mini_it_p_04_a.tpl",
+    "tpl2_mini_it_p_05.tpl",
+    "tpl2_mini_it_p_05_a.tpl",
+    "tpl2_mini_it_q_01.tpl",
+    "tpl2_mini_it_q_01_a.tpl",
+    "tpl2_mini_it_q_02.tpl",
+    "tpl2_mini_it_q_02_a.tpl",
+    "tpl2_mini_it_q_03.tpl",
+    "tpl2_mini_it_q_03_a.tpl",
+    "tpl2_mini_it_q_04.tpl",
+    "tpl2_mini_it_q_04_a.tpl",
+    "tpl2_mini_it_q_05.tpl",
+    "tpl2_mini_it_q_05_a.tpl",
+    "tpl2_mini_it_r_01.tpl",
+    "tpl2_mini_it_r_01_a.tpl",
+    "tpl2_mini_it_r_02.tpl",
+    "tpl2_mini_it_r_02_a.tpl",
+    "tpl2_mini_it_r_03.tpl",
+    "tpl2_mini_it_r_03_a.tpl",
+    "tpl2_mini_it_r_04.tpl",
+    "tpl2_mini_it_r_04_a.tpl",
+    "tpl2_mini_it_r_05.tpl",
+    "tpl2_mini_it_r_05_a.tpl",
+    "tpl2_mini_it_s_01.tpl",
+    "tpl2_mini_it_s_01_a.tpl",
+    "tpl2_mini_it_s_02.tpl",
+    "tpl2_mini_it_s_02m.tpl",
+    "tpl2_mini_it_s_02m_a.tpl",
+    "tpl2_mini_it_s_02_a.tpl",
+    "tpl2_mini_it_s_03.tpl",
+    "tpl2_mini_it_s_03_a.tpl",
+    "tpl2_mini_it_s_04.tpl",
+    "tpl2_mini_it_s_04_a.tpl",
+    "tpl2_mini_it_s_05.tpl",
+    "tpl2_mini_it_s_05_a.tpl",
+    "tpl2_mini_it_t_01.tpl",
+    "tpl2_mini_it_t_01_a.tpl",
+    "tpl2_mini_it_t_02.tpl",
+    "tpl2_mini_it_t_02_a.tpl",
+    "tpl2_mini_it_t_03.tpl",
+    "tpl2_mini_it_t_03_a.tpl",
+    "tpl2_mini_it_t_04.tpl",
+    "tpl2_mini_it_t_04_a.tpl",
+    "tpl2_mini_it_t_05.tpl",
+    "tpl2_mini_it_t_05_a.tpl",
+    "tpl2_mini_it_u_01.tpl",
+    "tpl2_mini_it_u_01_a.tpl",
+    "tpl2_mini_it_u_02.tpl",
+    "tpl2_mini_it_u_02_a.tpl",
+    "tpl2_mini_it_u_03.tpl",
+    "tpl2_mini_it_u_03_a.tpl",
+    "tpl2_mini_it_u_04.tpl",
+    "tpl2_mini_it_u_04_a.tpl",
+    "tpl2_mini_it_u_05.tpl",
+    "tpl2_mini_it_u_05_a.tpl",
+    "tpl2_mini_it_v_01.tpl",
+    "tpl2_mini_it_v_01_a.tpl",
+    "tpl2_mini_it_v_02.tpl",
+    "tpl2_mini_it_v_02_a.tpl",
+    "tpl2_mini_it_v_03.tpl",
+    "tpl2_mini_it_v_03_a.tpl",
+    "tpl2_mini_it_v_04.tpl",
+    "tpl2_mini_it_v_04_a.tpl",
+    "tpl2_mini_it_v_05.tpl",
+    "tpl2_mini_it_v_05_a.tpl",
+    "tpl2_mini_it_w_00.tpl",
+    "tpl2_mini_it_w_00_a.tpl",
+    "tpl2_mini_it_w_01.tpl",
+    "tpl2_mini_it_w_01_a.tpl",
+    "tpl2_mini_it_w_02.tpl",
+    "tpl2_mini_it_w_02_a.tpl",
+    "tpl2_mini_it_w_03.tpl",
+    "tpl2_mini_it_w_03_a.tpl",
+    "tpl2_mini_it_w_04.tpl",
+    "tpl2_mini_it_w_04_a.tpl",
+    "tpl2_mini_it_w_05.tpl",
+    "tpl2_mini_it_w_05_a.tpl",
+    "tpl2_mini_it_w_06.tpl",
+    "tpl2_mini_it_w_06_a.tpl",
+    "tpl2_mini_it_w_07.tpl",
+    "tpl2_mini_it_w_07_a.tpl",
+    "tpl2_mini_it_w_08.tpl",
+    "tpl2_mini_it_w_08_a.tpl",
+    "tpl2_mini_it_w_09.tpl",
+    "tpl2_mini_it_w_09_a.tpl",
+    "tpl2_missile_target.tpl",
+    "tpl2_namCAMshot_frame01.tpl",
+    "tpl2_namCAMshot_frame02.tpl",
+    "tpl2_namCAMshot_frame03.tpl",
+    "tpl2_namCAMshot_frame04.tpl",
+    "tpl2_namCAMshot_frame05.tpl",
+    "tpl2_namCAMshot_frame06.tpl",
+    "tpl2_namCAMshot_frame07.tpl",
+    "tpl2_namCAMshot_frame08.tpl",
+    "tpl2_namCAMshot_frame09.tpl",
+    "tpl2_namCAMshot_frame10.tpl",
+    "tpl2_namCAMshot_frame11.tpl",
+    "tpl2_namCAMshot_frame12.tpl",
+    "tpl2_namCAMshot_frame13.tpl",
+    "tpl2_namCAMshot_frame14.tpl",
+    "tpl2_namCAMshot_frame15.tpl",
+    "tpl2_namCAMshot_frame16.tpl",
+    "tpl2_namCAMshot_frame17.tpl",
+    "tpl2_namCAMshot_frame18.tpl",
+    "tpl2_namCAMshot_frame19.tpl",
+    "tpl2_namCAMshot_frame20.tpl",
+    "tpl2_namCAMshot_frame21.tpl",
+    "tpl2_namCAMshot_frame22.tpl",
+    "tpl2_namCAMshot_frame23.tpl",
+    "tpl2_namCAMshot_frameID01.tpl",
+    "tpl2_namCAMshot_frameID02.tpl",
+    "tpl2_namCAMshot_frameID03.tpl",
+    "tpl2_namCAMshot_frameID04.tpl",
+    "tpl2_namCAMshot_frameID_a.tpl",
+    "tpl2_Nam_ITEM_ef.tpl",
+    "tpl2_Nam_target.tpl",
+    "tpl2_Nam_target_a.tpl",
+    "tpl2_res_msg_toCH.tpl",
+    "tpl2_res_msg_toCH_a.tpl",
+    "tpl2_res_TArank.tpl",
+    "tpl2_sp_002.tpl",
+    "tpl2_sp_002_a.tpl",
+    "tpl2_sp_cardinfo03.tpl",
+    "tpl2_sp_card_img01.tpl",
+    "tpl2_sp_card_img01_a.tpl",
+    "tpl2_sp_CHARAicon_mini.tpl",
+    "tpl2_sp_CHARAicon_mini_a.tpl",
+    "tpl2_sp_CHARAsel01.tpl",
+    "tpl2_sp_CHARAsel01_a.tpl",
+    "tpl2_sp_CHARAsel_ef_add.tpl",
+    "tpl2_sp_ch_coin_mileage.tpl",
+    "tpl2_sp_ch_coin_mileage_a.tpl",
+    "tpl2_sp_Coin_prize.tpl",
+    "tpl2_sp_Coin_prize_a.tpl",
+    "tpl2_sp_credit.tpl",
+    "tpl2_sp_credit_a.tpl",
+    "tpl2_sp_ed_100cc_01.tpl",
+    "tpl2_sp_ed_100cc_02.tpl",
+    "tpl2_sp_ed_100cc_03.tpl",
+    "tpl2_sp_ed_100cc_04.tpl",
+    "tpl2_sp_ed_100cc_05.tpl",
+    "tpl2_sp_ed_100cc_06.tpl",
+    "tpl2_sp_ed_100cc_07.tpl",
+    "tpl2_sp_ed_100cc_08.tpl",
+    "tpl2_sp_ed_100cc_09.tpl",
+    "tpl2_sp_ed_100cc_10.tpl",
+    "tpl2_sp_ed_100cc_11.tpl",
+    "tpl2_sp_ed_100cc_12.tpl",
+    "tpl2_sp_ed_100cc_13.tpl",
+    "tpl2_sp_ed_150cc_01.tpl",
+    "tpl2_sp_ed_150cc_02.tpl",
+    "tpl2_sp_ed_150cc_03.tpl",
+    "tpl2_sp_ed_150cc_04.tpl",
+    "tpl2_sp_ed_150cc_05.tpl",
+    "tpl2_sp_ed_150cc_06.tpl",
+    "tpl2_sp_ed_150cc_07.tpl",
+    "tpl2_sp_ed_150cc_08.tpl",
+    "tpl2_sp_ed_150cc_09.tpl",
+    "tpl2_sp_ed_150cc_10.tpl",
+    "tpl2_sp_ed_150cc_11.tpl",
+    "tpl2_sp_ed_150cc_12.tpl",
+    "tpl2_sp_ed_150cc_13.tpl",
+    "tpl2_sp_ed_50cc_01.tpl",
+    "tpl2_sp_ed_50cc_02.tpl",
+    "tpl2_sp_ed_50cc_03.tpl",
+    "tpl2_sp_ed_50cc_04.tpl",
+    "tpl2_sp_ed_50cc_05.tpl",
+    "tpl2_sp_ed_50cc_06.tpl",
+    "tpl2_sp_ed_50cc_07.tpl",
+    "tpl2_sp_ed_50cc_08.tpl",
+    "tpl2_sp_ed_50cc_09.tpl",
+    "tpl2_sp_ed_50cc_10.tpl",
+    "tpl2_sp_ed_50cc_11.tpl",
+    "tpl2_sp_ed_50cc_12.tpl",
+    "tpl2_sp_ed_50cc_13.tpl",
+    "tpl2_sp_ed_font.tpl",
+    "tpl2_sp_ed_font_a.tpl",
+    "tpl2_sp_ef_kira_add.tpl",
+    "tpl2_sp_ef_ring_add.tpl",
+    "tpl2_sp_ef_tiya.tpl",
+    "tpl2_sp_ef_tiya_a.tpl",
+    "tpl2_sp_gameover.tpl",
+    "tpl2_sp_gameover_a.tpl",
+    "tpl2_sp_gameover_bg1.tpl",
+    "tpl2_sp_gameover_bg2.tpl",
+    "tpl2_sp_goods_window.tpl",
+    "tpl2_sp_goods_window_a.tpl",
+    "tpl2_sp_hbg.tpl",
+    "tpl2_sp_hbg2.tpl",
+    "tpl2_sp_hbg3.tpl",
+    "tpl2_sp_hbg_logo_add.tpl",
+    "tpl2_sp_ITEMimg.tpl",
+    "tpl2_sp_ITEMimg_a.tpl",
+    "tpl2_sp_ITEMsel_add.tpl",
+    "tpl2_sp_ITEMsel_new_icon.tpl",
+    "tpl2_sp_ITEMsel_new_icon_a.tpl",
+    "tpl2_sp_MAPimg_DC01_mask.tpl",
+    "tpl2_sp_MAPimg_DC02_mask.tpl",
+    "tpl2_sp_MAPimg_DK01_mask.tpl",
+    "tpl2_sp_MAPimg_DK02_mask.tpl",
+    "tpl2_sp_MAPimg_ef.tpl",
+    "tpl2_sp_MAPimg_KC01_mask.tpl",
+    "tpl2_sp_MAPimg_KC02_mask.tpl",
+    "tpl2_sp_MAPimg_MH01_mask.tpl",
+    "tpl2_sp_MAPimg_MH02_mask.tpl",
+    "tpl2_sp_MAPimg_PL01_mask.tpl",
+    "tpl2_sp_MAPimg_WS01_mask.tpl",
+    "tpl2_sp_MAPimg_WS02_mask.tpl",
+    "tpl2_sp_MAPimg_YP01_mask.tpl",
+    "tpl2_sp_MAPimg_YP02_mask.tpl",
+    "tpl2_sp_MAP_DC01.tpl",
+    "tpl2_sp_MAP_DC01_a.tpl",
+    "tpl2_sp_MAP_DC02.tpl",
+    "tpl2_sp_MAP_DC02_a.tpl",
+    "tpl2_sp_MAP_DK01.tpl",
+    "tpl2_sp_MAP_DK01_a.tpl",
+    "tpl2_sp_MAP_DK02.tpl",
+    "tpl2_sp_MAP_DK02_a.tpl",
+    "tpl2_sp_MAP_KC01.tpl",
+    "tpl2_sp_MAP_KC01_a.tpl",
+    "tpl2_sp_MAP_KC02.tpl",
+    "tpl2_sp_MAP_KC02_a.tpl",
+    "tpl2_sp_MAP_MH01.tpl",
+    "tpl2_sp_MAP_MH01_a.tpl",
+    "tpl2_sp_MAP_MH02.tpl",
+    "tpl2_sp_MAP_MH02_a.tpl",
+    "tpl2_sp_MAP_PL01.tpl",
+    "tpl2_sp_MAP_PL01_a.tpl",
+    "tpl2_sp_MAP_PL02.tpl",
+    "tpl2_sp_MAP_PL02_a.tpl",
+    "tpl2_sp_MAP_RR01.tpl",
+    "tpl2_sp_MAP_RR01_a.tpl",
+    "tpl2_sp_MAP_RR02.tpl",
+    "tpl2_sp_MAP_RR02_a.tpl",
+    "tpl2_sp_MAP_WS01.tpl",
+    "tpl2_sp_MAP_WS01_a.tpl",
+    "tpl2_sp_MAP_WS02.tpl",
+    "tpl2_sp_MAP_WS02_a.tpl",
+    "tpl2_sp_MAP_YP01.tpl",
+    "tpl2_sp_MAP_YP01_a.tpl",
+    "tpl2_sp_MAP_YP02.tpl",
+    "tpl2_sp_MAP_YP02_a.tpl",
+    "tpl2_sp_namCAMshot_bg.tpl",
+    "tpl2_sp_namCAMshot_count.tpl",
+    "tpl2_sp_namCAMshot_count_a.tpl",
+    "tpl2_sp_namCAMshot_LR.tpl",
+    "tpl2_sp_namCAMshot_LR_a.tpl",
+    "tpl2_sp_plate01.tpl",
+    "tpl2_sp_plate01_a.tpl",
+    "tpl2_sp_plate03.tpl",
+    "tpl2_sp_plate03_a.tpl",
+    "tpl2_sp_plate04.tpl",
+    "tpl2_sp_plate04_a.tpl",
+    "tpl2_sp_plate05.tpl",
+    "tpl2_sp_plate05_a.tpl",
+    "tpl2_sp_res_no_1.tpl",
+    "tpl2_sp_res_no_1_2.tpl",
+    "tpl2_sp_res_no_1_2_a.tpl",
+    "tpl2_sp_res_no_1_a.tpl",
+    "tpl2_sp_res_no_2.tpl",
+    "tpl2_sp_res_no_2_a.tpl",
+    "tpl2_sp_res_no_3.tpl",
+    "tpl2_sp_res_no_3_a.tpl",
+    "tpl2_sp_res_no_4.tpl",
+    "tpl2_sp_res_no_4_a.tpl",
+    "tpl2_sp_res_no_5.tpl",
+    "tpl2_sp_res_no_5_a.tpl",
+    "tpl2_sp_res_no_6.tpl",
+    "tpl2_sp_res_no_6_a.tpl",
+    "tpl2_sp_TAinfo_BG.tpl",
+    "tpl2_sp_TAinfo_BG_a.tpl",
+    "tpl2_sp_trophy_01.tpl",
+    "tpl2_sp_trophy_02.tpl",
+    "tpl2_sp_trophy_03.tpl",
+    "tpl2_sp_trophy_a.tpl",
+    "tpl2_sp_VSwait_04.tpl",
+    "tpl2_sp_VSwait_04_a.tpl",
+    "tpl2_sp_VSwait_bg.tpl",
+    "tpl2_sp_VS_IDicon.tpl",
+    "tpl2_sp_VS_IDicon_a.tpl",
+    "tpl2_sysFONT_16_001.tpl",
+    "tpl2_sysFONT_16_001_a.tpl",
+    "tpl2_sysFONT_16_002.tpl",
+    "tpl2_sysFONT_16_002_a.tpl",
+    "tpl2_sysFONT_16_003.tpl",
+    "tpl2_sysFONT_16_003_a.tpl",
+    "tpl2_sysFONT_16_004.tpl",
+    "tpl2_sysFONT_16_004_a.tpl",
+    "tpl2_sysFONT_16_005.tpl",
+    "tpl2_sysFONT_16_005_a.tpl",
+    "tpl2_sysFONT_16_006.tpl",
+    "tpl2_sysFONT_16_006_a.tpl",
+    "tpl2_sysFONT_16_007.tpl",
+    "tpl2_sysFONT_16_007_a.tpl",
+    "tpl2_sysFONT_16_008.tpl",
+    "tpl2_sysFONT_16_008_a.tpl",
+    "tpl2_sysFONT_16_009.tpl",
+    "tpl2_sysFONT_16_009_a.tpl",
+    "tpl2_sysFONT_16_010.tpl",
+    "tpl2_sysFONT_16_010_a.tpl",
+    "tpl2_sysFONT_16_011.tpl",
+    "tpl2_sysFONT_16_011_a.tpl",
+    "tpl2_sysFONT_16_012.tpl",
+    "tpl2_sysFONT_16_012_a.tpl",
+    "tpl2_sysFONT_16_013.tpl",
+    "tpl2_sysFONT_16_013_a.tpl",
+    "tpl2_sysFONT_16_014.tpl",
+    "tpl2_sysFONT_16_014_a.tpl",
+    "tpl2_sysFONT_16_015.tpl",
+    "tpl2_sysFONT_16_015_a.tpl",
+    "tpl2_sysFONT_16_016.tpl",
+    "tpl2_sysFONT_16_016_a.tpl",
+    "tpl2_sysFONT_16_017.tpl",
+    "tpl2_sysFONT_16_017_a.tpl",
+    "tpl2_sysFONT_16_018.tpl",
+    "tpl2_sysFONT_16_018_a.tpl",
+    "tpl2_sysFONT_16_019.tpl",
+    "tpl2_sysFONT_16_019_a.tpl",
+    "tpl2_sysFONT_16_020.tpl",
+    "tpl2_sysFONT_16_020_a.tpl",
+    "tpl2_sysFONT_16_021.tpl",
+    "tpl2_sysFONT_16_021_a.tpl",
+    "tpl2_sysFONT_16_022.tpl",
+    "tpl2_sysFONT_16_022_a.tpl",
+    "tpl2_sysFONT_16_023.tpl",
+    "tpl2_sysFONT_16_023_a.tpl",
+    "tpl2_sysFONT_16_024.tpl",
+    "tpl2_sysFONT_16_024_a.tpl",
+    "tpl2_sysFONT_16_025.tpl",
+    "tpl2_sysFONT_16_025_a.tpl",
+    "tpl2_sysFONT_16_026.tpl",
+    "tpl2_sysFONT_16_026_a.tpl",
+    "tpl2_sysFONT_16_027.tpl",
+    "tpl2_sysFONT_16_027_a.tpl",
+    "tpl2_sysFONT_16_028.tpl",
+    "tpl2_sysFONT_16_028_a.tpl",
+    "tpl2_sysFONT_16_029.tpl",
+    "tpl2_sysFONT_16_029_a.tpl",
+    "tpl2_sysFONT_16_030.tpl",
+    "tpl2_sysFONT_16_030_a.tpl",
+    "tpl2_sysFONT_16_031.tpl",
+    "tpl2_sysFONT_16_031_a.tpl",
+    "tpl2_sysFONT_16_032.tpl",
+    "tpl2_sysFONT_16_032_a.tpl",
+    "tpl2_sysFONT_16_033.tpl",
+    "tpl2_sysFONT_16_033_a.tpl",
+    "tpl2_sysFONT_16_034.tpl",
+    "tpl2_sysFONT_16_034_a.tpl",
+    "tpl2_sysFONT_16_035.tpl",
+    "tpl2_sysFONT_16_035_a.tpl",
+    "tpl2_sysFONT_16_036.tpl",
+    "tpl2_sysFONT_16_036_a.tpl",
+    "tpl2_sysFONT_16_037.tpl",
+    "tpl2_sysFONT_16_037_a.tpl",
+    "tpl2_sysFONT_16_038.tpl",
+    "tpl2_sysFONT_16_038_a.tpl",
+    "tpl2_sysFONT_16_039.tpl",
+    "tpl2_sysFONT_16_039_a.tpl",
+    "tpl2_sysFONT_16_040.tpl",
+    "tpl2_sysFONT_16_040_a.tpl",
+    "tpl2_sysFONT_16_041.tpl",
+    "tpl2_sysFONT_16_041_a.tpl",
+    "tpl2_sysFONT_16_042.tpl",
+    "tpl2_sysFONT_16_042_a.tpl",
+    "tpl2_sysFONT_16_043.tpl",
+    "tpl2_sysFONT_16_043_a.tpl",
+    "tpl2_sysFONT_16_044.tpl",
+    "tpl2_sysFONT_16_044_a.tpl",
+    "tpl2_sysFONT_16_045.tpl",
+    "tpl2_sysFONT_16_045_a.tpl",
+    "tpl2_sysFONT_16_046.tpl",
+    "tpl2_sysFONT_16_046_a.tpl",
+    "tpl2_sysFONT_16_047.tpl",
+    "tpl2_sysFONT_16_047_a.tpl",
+    "tpl2_sysFONT_16_048.tpl",
+    "tpl2_sysFONT_16_048_a.tpl",
+    "tpl2_sysFONT_16_049.tpl",
+    "tpl2_sysFONT_16_049_a.tpl",
+    "tpl2_sysFONT_16_050.tpl",
+    "tpl2_sysFONT_16_050_a.tpl",
+    "tpl2_sysFONT_16_051.tpl",
+    "tpl2_sysFONT_16_051_a.tpl",
+    "tpl2_sysFONT_16_052.tpl",
+    "tpl2_sysFONT_16_052_a.tpl",
+    "tpl2_sysFONT_16_053.tpl",
+    "tpl2_sysFONT_16_053_a.tpl",
+    "tpl2_sysFONT_16_054.tpl",
+    "tpl2_sysFONT_16_054_a.tpl",
+    "tpl2_sysFONT_16_055.tpl",
+    "tpl2_sysFONT_16_055_a.tpl",
+    "tpl2_sysFONT_16_056.tpl",
+    "tpl2_sysFONT_16_056_a.tpl",
+    "tpl2_sysFONT_16_057.tpl",
+    "tpl2_sysFONT_16_057_a.tpl",
+    "tpl2_sysFONT_16_058.tpl",
+    "tpl2_sysFONT_16_058_a.tpl",
+    "tpl2_sysFONT_16_059.tpl",
+    "tpl2_sysFONT_16_059_a.tpl",
+    "tpl2_sysFONT_16_060.tpl",
+    "tpl2_sysFONT_16_060_a.tpl",
+    "tpl2_sysFONT_16_061.tpl",
+    "tpl2_sysFONT_16_061_a.tpl",
+    "tpl2_sysFONT_16_062.tpl",
+    "tpl2_sysFONT_16_062_a.tpl",
+    "tpl2_sysFONT_16_063.tpl",
+    "tpl2_sysFONT_16_063_a.tpl",
+    "tpl2_sysFONT_16_064.tpl",
+    "tpl2_sysFONT_16_064_a.tpl",
+    "tpl2_sysFONT_16_065.tpl",
+    "tpl2_sysFONT_16_065_a.tpl",
+    "tpl2_sysFONT_16_066.tpl",
+    "tpl2_sysFONT_16_066_a.tpl",
+    "tpl2_sysFONT_16_067.tpl",
+    "tpl2_sysFONT_16_067_a.tpl",
+    "tpl2_sysFONT_16_068.tpl",
+    "tpl2_sysFONT_16_068_a.tpl",
+    "tpl2_sysFONT_16_069.tpl",
+    "tpl2_sysFONT_16_069_a.tpl",
+    "tpl2_sysFONT_16_070.tpl",
+    "tpl2_sysFONT_16_070_a.tpl",
+    "tpl2_sysFONT_16_071.tpl",
+    "tpl2_sysFONT_16_071_a.tpl",
+    "tpl2_sysFONT_16_072.tpl",
+    "tpl2_sysFONT_16_072_a.tpl",
+    "tpl2_sysFONT_16_073.tpl",
+    "tpl2_sysFONT_16_073_a.tpl",
+    "tpl2_sysFONT_16_074.tpl",
+    "tpl2_sysFONT_16_074_a.tpl",
+    "tpl2_sysFONT_16_075.tpl",
+    "tpl2_sysFONT_16_075_a.tpl",
+    "tpl2_sysFONT_16_076.tpl",
+    "tpl2_sysFONT_16_076_a.tpl",
+    "tpl2_sysFONT_16_077.tpl",
+    "tpl2_sysFONT_16_077_a.tpl",
+    "tpl2_sysFONT_16_078.tpl",
+    "tpl2_sysFONT_16_078_a.tpl",
+    "tpl2_sysFONT_16_079.tpl",
+    "tpl2_sysFONT_16_079_a.tpl",
+    "tpl2_sysFONT_16_080.tpl",
+    "tpl2_sysFONT_16_080_a.tpl",
+    "tpl2_sysFONT_16_081.tpl",
+    "tpl2_sysFONT_16_081_a.tpl",
+    "tpl2_sysFONT_16_082.tpl",
+    "tpl2_sysFONT_16_082_a.tpl",
+    "tpl2_sysFONT_16_083.tpl",
+    "tpl2_sysFONT_16_083_a.tpl",
+    "tpl2_sysFONT_16_084.tpl",
+    "tpl2_sysFONT_16_084_a.tpl",
+    "tpl2_sysFONT_16_085.tpl",
+    "tpl2_sysFONT_16_085_a.tpl",
+    "tpl2_sysFONT_16_086.tpl",
+    "tpl2_sysFONT_16_086_a.tpl",
+    "tpl2_sysFONT_16_087.tpl",
+    "tpl2_sysFONT_16_087_a.tpl",
+    "tpl2_sysFONT_16_088.tpl",
+    "tpl2_sysFONT_16_088_a.tpl",
+    "tpl2_sysFONT_16_089.tpl",
+    "tpl2_sysFONT_16_089_a.tpl",
+    "tpl2_sysFONT_16_090.tpl",
+    "tpl2_sysFONT_16_090_a.tpl",
+    "tpl2_sysFONT_16_091.tpl",
+    "tpl2_sysFONT_16_091_a.tpl",
+    "tpl2_sysFONT_16_092.tpl",
+    "tpl2_sysFONT_16_092_a.tpl",
+    "tpl2_sysFONT_16_093.tpl",
+    "tpl2_sysFONT_16_093_a.tpl",
+    "tpl2_sysFONT_16_094.tpl",
+    "tpl2_sysFONT_16_094_a.tpl",
+    "tpl2_sysFONT_16_095.tpl",
+    "tpl2_sysFONT_16_095_a.tpl",
+    "tpl2_sysFONT_16_096.tpl",
+    "tpl2_sysFONT_16_096_a.tpl",
+    "tpl2_sysFONT_16_097.tpl",
+    "tpl2_sysFONT_16_097_a.tpl",
+    "tpl2_sysFONT_16_098.tpl",
+    "tpl2_sysFONT_16_098_a.tpl",
+    "tpl2_sysFONT_16_099.tpl",
+    "tpl2_sysFONT_16_099_a.tpl",
+    "tpl2_sysFONT_16_100.tpl",
+    "tpl2_sysFONT_16_100_a.tpl",
+    "tpl2_sysFONT_16_101.tpl",
+    "tpl2_sysFONT_16_101_a.tpl",
+    "tpl2_sysFONT_16_102.tpl",
+    "tpl2_sysFONT_16_102_a.tpl",
+    "tpl2_sysFONT_16_103.tpl",
+    "tpl2_sysFONT_16_103_a.tpl",
+    "tpl2_sysFONT_16_104.tpl",
+    "tpl2_sysFONT_16_104_a.tpl",
+    "tpl2_sysFONT_16_105.tpl",
+    "tpl2_sysFONT_16_105_a.tpl",
+    "tpl2_sysFONT_16_106.tpl",
+    "tpl2_sysFONT_16_106_a.tpl",
+    "tpl2_sysFONT_16_107.tpl",
+    "tpl2_sysFONT_16_107_a.tpl",
+    "tpl2_sysFONT_16_108.tpl",
+    "tpl2_sysFONT_16_108_a.tpl",
+    "tpl2_sysFONT_16_109.tpl",
+    "tpl2_sysFONT_16_109_a.tpl",
+    "tpl2_sysFONT_16_110.tpl",
+    "tpl2_sysFONT_16_110_a.tpl",
+    "tpl2_sysFONT_16_111.tpl",
+    "tpl2_sysFONT_16_111_a.tpl",
+    "tpl2_sysFONT_16_112.tpl",
+    "tpl2_sysFONT_16_112_a.tpl",
+    "tpl2_sysFONT_16_113.tpl",
+    "tpl2_sysFONT_16_113_a.tpl",
+    "tpl2_sysFONT_16_114.tpl",
+    "tpl2_sysFONT_16_114_a.tpl",
+    "tpl2_sysFONT_16_115.tpl",
+    "tpl2_sysFONT_16_115_a.tpl",
+    "tpl2_sysFONT_16_116.tpl",
+    "tpl2_sysFONT_16_116_a.tpl",
+    "tpl2_sysFONT_16_117.tpl",
+    "tpl2_sysFONT_16_117_a.tpl",
+    "tpl2_sysFONT_16_118.tpl",
+    "tpl2_sysFONT_16_118_a.tpl",
+    "tpl2_sysFONT_16_119.tpl",
+    "tpl2_sysFONT_16_119_a.tpl",
+    "tpl2_sysFONT_16_120.tpl",
+    "tpl2_sysFONT_16_120_a.tpl",
+    "tpl2_sysFONT_16_121.tpl",
+    "tpl2_sysFONT_16_121_a.tpl",
+    "tpl2_sysFONT_16_122.tpl",
+    "tpl2_sysFONT_16_122_a.tpl",
+    "tpl2_sysFONT_16_123.tpl",
+    "tpl2_sysFONT_16_123_a.tpl",
+    "tpl2_sysFONT_16_124.tpl",
+    "tpl2_sysFONT_16_124_a.tpl",
+    "tpl2_sysFONT_16_125.tpl",
+    "tpl2_sysFONT_16_125_a.tpl",
+    "tpl2_sysFONT_16_126.tpl",
+    "tpl2_sysFONT_16_126_a.tpl",
+    "tpl2_sysFONT_16_127.tpl",
+    "tpl2_sysFONT_16_127_a.tpl",
+    "tpl2_sysFONT_16_128.tpl",
+    "tpl2_sysFONT_16_128_a.tpl",
+    "tpl2_sysFONT_16_129.tpl",
+    "tpl2_sysFONT_16_129_a.tpl",
+    "tpl2_sysFONT_16_130.tpl",
+    "tpl2_sysFONT_16_130_a.tpl",
+    "tpl2_sysFONT_16_131.tpl",
+    "tpl2_sysFONT_16_131_a.tpl",
+    "tpl2_sysFONT_16_132.tpl",
+    "tpl2_sysFONT_16_132_a.tpl",
+    "tpl2_sysFONT_16_133.tpl",
+    "tpl2_sysFONT_16_133_a.tpl",
+    "tpl2_sysFONT_16_134.tpl",
+    "tpl2_sysFONT_16_134_a.tpl",
+    "tpl2_sysFONT_16_135.tpl",
+    "tpl2_sysFONT_16_135_a.tpl",
+    "tpl2_sysFONT_16_136.tpl",
+    "tpl2_sysFONT_16_136_a.tpl",
+    "tpl2_sysFONT_16_137.tpl",
+    "tpl2_sysFONT_16_137_a.tpl",
+    "tpl2_sysFONT_16_138.tpl",
+    "tpl2_sysFONT_16_138_a.tpl",
+    "tpl2_sysFONT_16_139.tpl",
+    "tpl2_sysFONT_16_139_a.tpl",
+    "tpl2_sysFONT_16_140.tpl",
+    "tpl2_sysFONT_16_140_a.tpl",
+    "tpl2_sysFONT_16_141.tpl",
+    "tpl2_sysFONT_16_141_a.tpl",
+    "tpl2_sysFONT_16_142.tpl",
+    "tpl2_sysFONT_16_142_a.tpl",
+    "tpl2_sysFONT_16_143.tpl",
+    "tpl2_sysFONT_16_143_a.tpl",
+    "tpl2_sysFONT_16_144.tpl",
+    "tpl2_sysFONT_16_144_a.tpl",
+    "tpl2_sysFONT_16_145.tpl",
+    "tpl2_sysFONT_16_145_a.tpl",
+    "tpl2_sysFONT_16_146.tpl",
+    "tpl2_sysFONT_16_146_a.tpl",
+    "tpl2_sysFONT_16_147.tpl",
+    "tpl2_sysFONT_16_147_a.tpl",
+    "tpl2_sysFONT_16_148.tpl",
+    "tpl2_sysFONT_16_148_a.tpl",
+    "tpl2_sysFONT_16_149.tpl",
+    "tpl2_sysFONT_16_149_a.tpl",
+    "tpl2_sysFONT_16_150.tpl",
+    "tpl2_sysFONT_16_150_a.tpl",
+    "tpl2_sysFONT_16_151.tpl",
+    "tpl2_sysFONT_16_151_a.tpl",
+    "tpl2_sysFONT_16_152.tpl",
+    "tpl2_sysFONT_16_152_a.tpl",
+    "tpl2_sysFONT_16_153.tpl",
+    "tpl2_sysFONT_16_153_a.tpl",
+    "tpl2_sysFONT_16_154.tpl",
+    "tpl2_sysFONT_16_154_a.tpl",
+    "tpl2_sysFONT_16_155.tpl",
+    "tpl2_sysFONT_16_155_a.tpl",
+    "tpl2_sysFONT_16_156.tpl",
+    "tpl2_sysFONT_16_156_a.tpl",
+    "tpl2_sysFONT_16_157.tpl",
+    "tpl2_sysFONT_16_157_a.tpl",
+    "tpl2_sysFONT_16_158.tpl",
+    "tpl2_sysFONT_16_158_a.tpl",
+    "tpl2_sysFONT_16_159.tpl",
+    "tpl2_sysFONT_16_159_a.tpl",
+    "tpl2_sysFONT_16_160.tpl",
+    "tpl2_sysFONT_16_160_a.tpl",
+    "tpl2_sysFONT_16_161.tpl",
+    "tpl2_sysFONT_16_161_a.tpl",
+    "tpl2_sysFONT_16_162.tpl",
+    "tpl2_sysFONT_16_162_a.tpl",
+    "tpl2_sysFONT_16_163.tpl",
+    "tpl2_sysFONT_16_163_a.tpl",
+    "tpl2_sysFONT_16_164.tpl",
+    "tpl2_sysFONT_16_164_a.tpl",
+    "tpl2_sysFONT_16_165.tpl",
+    "tpl2_sysFONT_16_165_a.tpl",
+    "tpl2_sysFONT_16_166.tpl",
+    "tpl2_sysFONT_16_166_a.tpl",
+    "tpl2_sysFONT_16_167.tpl",
+    "tpl2_sysFONT_16_167_a.tpl",
+    "tpl2_sysFONT_16_168.tpl",
+    "tpl2_sysFONT_16_168_a.tpl",
+    "tpl2_sysFONT_16_169.tpl",
+    "tpl2_sysFONT_16_169_a.tpl",
+    "tpl2_sysFONT_16_170.tpl",
+    "tpl2_sysFONT_16_170_a.tpl",
+    "tpl2_sysFONT_16_171.tpl",
+    "tpl2_sysFONT_16_171_a.tpl",
+    "tpl2_sysFONT_16_172.tpl",
+    "tpl2_sysFONT_16_172_a.tpl",
+    "tpl2_sysFONT_16_173.tpl",
+    "tpl2_sysFONT_16_173_a.tpl",
+    "tpl2_sysFONT_16_174.tpl",
+    "tpl2_sysFONT_16_174_a.tpl",
+    "tpl2_sysFONT_16_175.tpl",
+    "tpl2_sysFONT_16_175_a.tpl",
+    "tpl2_sysFONT_16_176.tpl",
+    "tpl2_sysFONT_16_176_a.tpl",
+    "tpl2_sysFONT_16_177.tpl",
+    "tpl2_sysFONT_16_177_a.tpl",
+    "tpl2_sysFONT_16_178.tpl",
+    "tpl2_sysFONT_16_178_a.tpl",
+    "tpl2_sysFONT_16_179.tpl",
+    "tpl2_sysFONT_16_179_a.tpl",
+    "tpl2_sysFONT_16_180.tpl",
+    "tpl2_sysFONT_16_180_a.tpl",
+    "tpl2_sysFONT_16_181.tpl",
+    "tpl2_sysFONT_16_181_a.tpl",
+    "tpl2_sysFONT_16_182.tpl",
+    "tpl2_sysFONT_16_182_a.tpl",
+    "tpl2_sysFONT_16_183.tpl",
+    "tpl2_sysFONT_16_183_a.tpl",
+    "tpl2_sysFONT_16_184.tpl",
+    "tpl2_sysFONT_16_184_a.tpl",
+    "tpl2_sysFONT_16_185.tpl",
+    "tpl2_sysFONT_16_185_a.tpl",
+    "tpl2_sysFONT_16_186.tpl",
+    "tpl2_sysFONT_16_186_a.tpl",
+    "tpl2_sysFONT_16_187.tpl",
+    "tpl2_sysFONT_16_187_a.tpl",
+    "tpl2_sysFONT_16_188.tpl",
+    "tpl2_sysFONT_16_188_a.tpl",
+    "tpl2_sysFONT_16_189.tpl",
+    "tpl2_sysFONT_16_189_a.tpl",
+    "tpl2_sysFONT_16_190.tpl",
+    "tpl2_sysFONT_16_190_a.tpl",
+    "tpl2_sysFONT_16_191.tpl",
+    "tpl2_sysFONT_16_191_a.tpl",
+    "tpl2_sysFONT_16_192.tpl",
+    "tpl2_sysFONT_16_192_a.tpl",
+    "tpl2_sysFONT_16_193.tpl",
+    "tpl2_sysFONT_16_193_a.tpl",
+    "tpl2_sysFONT_16_194.tpl",
+    "tpl2_sysFONT_16_194_a.tpl",
+    "tpl2_sysFONT_16_195.tpl",
+    "tpl2_sysFONT_16_195_a.tpl",
+    "tpl2_sysFONT_16_196.tpl",
+    "tpl2_sysFONT_16_196_a.tpl",
+    "tpl2_sysFONT_16_197.tpl",
+    "tpl2_sysFONT_16_197_a.tpl",
+    "tpl2_sysFONT_16_198.tpl",
+    "tpl2_sysFONT_16_198_a.tpl",
+    "tpl2_sysFONT_16_199.tpl",
+    "tpl2_sysFONT_16_199_a.tpl",
+    "tpl2_sysFONT_16_200.tpl",
+    "tpl2_sysFONT_16_200_a.tpl",
+    "tpl2_sysFONT_16_201.tpl",
+    "tpl2_sysFONT_16_201_a.tpl",
+    "tpl2_sysFONT_16_202.tpl",
+    "tpl2_sysFONT_16_202_a.tpl",
+    "tpl2_sysFONT_16_203.tpl",
+    "tpl2_sysFONT_16_203_a.tpl",
+    "tpl2_sysFONT_16_204.tpl",
+    "tpl2_sysFONT_16_204_a.tpl",
+    "tpl2_sysFONT_16_205.tpl",
+    "tpl2_sysFONT_16_205_a.tpl",
+    "tpl2_sysFONT_16_206.tpl",
+    "tpl2_sysFONT_16_206_a.tpl",
+    "tpl2_sysFONT_16_207.tpl",
+    "tpl2_sysFONT_16_207_a.tpl",
+    "tpl2_sysFONT_16_208.tpl",
+    "tpl2_sysFONT_16_208_a.tpl",
+    "tpl2_sysFONT_16_209.tpl",
+    "tpl2_sysFONT_16_209_a.tpl",
+    "tpl2_sysFONT_16_210.tpl",
+    "tpl2_sysFONT_16_210_a.tpl",
+    "tpl2_sysFONT_16_211.tpl",
+    "tpl2_sysFONT_16_211_a.tpl",
+    "tpl2_sysFONT_16_212.tpl",
+    "tpl2_sysFONT_16_212_a.tpl",
+    "tpl2_sysFONT_16_213.tpl",
+    "tpl2_sysFONT_16_213_a.tpl",
+    "tpl2_sysFONT_16_214.tpl",
+    "tpl2_sysFONT_16_214_a.tpl",
+    "tpl2_sysFONT_16_215.tpl",
+    "tpl2_sysFONT_16_215_a.tpl",
+    "tpl2_sysFONT_16_216.tpl",
+    "tpl2_sysFONT_16_216_a.tpl",
+    "tpl2_sysFONT_16_217.tpl",
+    "tpl2_sysFONT_16_217_a.tpl",
+    "tpl2_sysFONT_16_218.tpl",
+    "tpl2_sysFONT_16_218_a.tpl",
+    "tpl2_sysFONT_16_219.tpl",
+    "tpl2_sysFONT_16_219_a.tpl",
+    "tpl2_sysFONT_16_220.tpl",
+    "tpl2_sysFONT_16_220_a.tpl",
+    "tpl2_sysFONT_16_221.tpl",
+    "tpl2_sysFONT_16_221_a.tpl",
+    "tpl2_sysFONT_16_222.tpl",
+    "tpl2_sysFONT_16_222_a.tpl",
+    "tpl2_sysFONT_16_223.tpl",
+    "tpl2_sysFONT_16_223_a.tpl",
+    "tpl2_sysFONT_16_224.tpl",
+    "tpl2_sysFONT_16_224_a.tpl",
+    "tpl2_sysFONT_16_225.tpl",
+    "tpl2_sysFONT_16_225_a.tpl",
+    "tpl2_sysFONT_16_226.tpl",
+    "tpl2_sysFONT_16_226_a.tpl",
+    "tpl2_sysFONT_16_227.tpl",
+    "tpl2_sysFONT_16_227_a.tpl",
+    "tpl2_sysFONT_16_228.tpl",
+    "tpl2_sysFONT_16_228_a.tpl",
+    "tpl2_sysFONT_16_229.tpl",
+    "tpl2_sysFONT_16_229_a.tpl",
+    "tpl2_sysFONT_16_230.tpl",
+    "tpl2_sysFONT_16_230_a.tpl",
+    "tpl2_sysFONT_16_231.tpl",
+    "tpl2_sysFONT_16_231_a.tpl",
+    "tpl2_sysFONT_16_232.tpl",
+    "tpl2_sysFONT_16_232_a.tpl",
+    "tpl2_sysFONT_16_233.tpl",
+    "tpl2_sysFONT_16_233_a.tpl",
+    "tpl2_sysFONT_16_234.tpl",
+    "tpl2_sysFONT_16_234_a.tpl",
+    "tpl2_sysFONT_16_235.tpl",
+    "tpl2_sysFONT_16_235_a.tpl",
+    "tpl2_sysFONT_16_236.tpl",
+    "tpl2_sysFONT_16_236_a.tpl",
+    "tpl2_sysFONT_16_237.tpl",
+    "tpl2_sysFONT_16_237_a.tpl",
+    "tpl2_sysFONT_16_238.tpl",
+    "tpl2_sysFONT_16_238_a.tpl",
+    "tpl2_sysFONT_16_239.tpl",
+    "tpl2_sysFONT_16_239_a.tpl",
+    "tpl2_sysFONT_16_240.tpl",
+    "tpl2_sysFONT_16_240_a.tpl",
+    "tpl2_sysFONT_16_241.tpl",
+    "tpl2_sysFONT_16_241_a.tpl",
+    "tpl2_sysFONT_16_242.tpl",
+    "tpl2_sysFONT_16_242_a.tpl",
+    "tpl2_sysFONT_16_243.tpl",
+    "tpl2_sysFONT_16_243_a.tpl",
+    "tpl2_sysFONT_16_244.tpl",
+    "tpl2_sysFONT_16_244_a.tpl",
+    "tpl2_sysFONT_16_245.tpl",
+    "tpl2_sysFONT_16_245_a.tpl",
+    "tpl2_sysFONT_16_246.tpl",
+    "tpl2_sysFONT_16_246_a.tpl",
+    "tpl2_sysFONT_16_247.tpl",
+    "tpl2_sysFONT_16_247_a.tpl",
+    "tpl2_sysFONT_16_248.tpl",
+    "tpl2_sysFONT_16_248_a.tpl",
+    "tpl2_sysFONT_16_249.tpl",
+    "tpl2_sysFONT_16_249_a.tpl",
+    "tpl2_sysFONT_16_250.tpl",
+    "tpl2_sysFONT_16_250_a.tpl",
+    "tpl2_sysFONT_16_251.tpl",
+    "tpl2_sysFONT_16_251_a.tpl",
+    "tpl2_sysFONT_16_252.tpl",
+    "tpl2_sysFONT_16_252_a.tpl",
+    "tpl2_sysFONT_16_253.tpl",
+    "tpl2_sysFONT_16_253_a.tpl",
+    "tpl2_sysFONT_16_254.tpl",
+    "tpl2_sysFONT_16_254_a.tpl",
+    "tpl2_sysFONT_16_255.tpl",
+    "tpl2_sysFONT_16_255_a.tpl",
+    "tpl2_sysFONT_16_256.tpl",
+    "tpl2_sysFONT_16_256_a.tpl",
+    "tpl2_sysFONT_16_257.tpl",
+    "tpl2_sysFONT_16_257_a.tpl",
+    "tpl2_sysFONT_16_258.tpl",
+    "tpl2_sysFONT_16_258_a.tpl",
+    "tpl2_sysFONT_16_259.tpl",
+    "tpl2_sysFONT_16_259_a.tpl",
+    "tpl2_sysFONT_16_260.tpl",
+    "tpl2_sysFONT_16_260_a.tpl",
+    "tpl2_sysFONT_16_261.tpl",
+    "tpl2_sysFONT_16_261_a.tpl",
+    "tpl2_sysFONT_16_262.tpl",
+    "tpl2_sysFONT_16_262_a.tpl",
+    "tpl2_sysFONT_16_263.tpl",
+    "tpl2_sysFONT_16_263_a.tpl",
+    "tpl2_sysFONT_16_264.tpl",
+    "tpl2_sysFONT_16_264_a.tpl",
+    "tpl2_sysFONT_16_265.tpl",
+    "tpl2_sysFONT_16_265_a.tpl",
+    "tpl2_sysFONT_16_266.tpl",
+    "tpl2_sysFONT_16_266_a.tpl",
+    "tpl2_sysFONT_16_267.tpl",
+    "tpl2_sysFONT_16_267_a.tpl",
+    "tpl2_sysFONT_16_268.tpl",
+    "tpl2_sysFONT_16_268_a.tpl",
+    "tpl2_sysFONT_16_269.tpl",
+    "tpl2_sysFONT_16_269_a.tpl",
+    "tpl2_sysFONT_16_270.tpl",
+    "tpl2_sysFONT_16_270_a.tpl",
+    "tpl2_sysFONT_16_271.tpl",
+    "tpl2_sysFONT_16_271_a.tpl",
+    "tpl2_sysFONT_16_272.tpl",
+    "tpl2_sysFONT_16_272_a.tpl",
+    "tpl2_sysFONT_16_273.tpl",
+    "tpl2_sysFONT_16_273_a.tpl",
+    "tpl2_sysFONT_16_274.tpl",
+    "tpl2_sysFONT_16_274_a.tpl",
+    "tpl2_sysFONT_16_275.tpl",
+    "tpl2_sysFONT_16_275_a.tpl",
+    "tpl2_sysFONT_16_276.tpl",
+    "tpl2_sysFONT_16_276_a.tpl",
+    "tpl2_sysFONT_16_277.tpl",
+    "tpl2_sysFONT_16_277_a.tpl",
+    "tpl2_sysFONT_16_278.tpl",
+    "tpl2_sysFONT_16_278_a.tpl",
+    "tpl2_sysFONT_16_279.tpl",
+    "tpl2_sysFONT_16_279_a.tpl",
+    "tpl2_sysFONT_16_280.tpl",
+    "tpl2_sysFONT_16_280_a.tpl",
+    "tpl2_sysFONT_16_281.tpl",
+    "tpl2_sysFONT_16_281_a.tpl",
+    "tpl2_sysFONT_16_282.tpl",
+    "tpl2_sysFONT_16_282_a.tpl",
+    "tpl2_sysFONT_16_283.tpl",
+    "tpl2_sysFONT_16_283_a.tpl",
+    "tpl2_sysFONT_16_284.tpl",
+    "tpl2_sysFONT_16_284_a.tpl",
+    "tpl2_sysFONT_16_285.tpl",
+    "tpl2_sysFONT_16_285_a.tpl",
+    "tpl2_sysFONT_16_286.tpl",
+    "tpl2_sysFONT_16_286_a.tpl",
+    "tpl2_sysFONT_16_287.tpl",
+    "tpl2_sysFONT_16_287_a.tpl",
+    "tpl2_sysFONT_16_288.tpl",
+    "tpl2_sysFONT_16_288_a.tpl",
+    "tpl2_sysFONT_16_289.tpl",
+    "tpl2_sysFONT_16_289_a.tpl",
+    "tpl2_sysFONT_16_290.tpl",
+    "tpl2_sysFONT_16_290_a.tpl",
+    "tpl2_sysFONT_16_291.tpl",
+    "tpl2_sysFONT_16_291_a.tpl",
+    "tpl2_sysFONT_16_292.tpl",
+    "tpl2_sysFONT_16_292_a.tpl",
+    "tpl2_sysFONT_16_293.tpl",
+    "tpl2_sysFONT_16_293_a.tpl",
+    "tpl2_sysFONT_16_294.tpl",
+    "tpl2_sysFONT_16_294_a.tpl",
+    "tpl2_sysFONT_16_295.tpl",
+    "tpl2_sysFONT_16_295_a.tpl",
+    "tpl2_sysFONT_16_296.tpl",
+    "tpl2_sysFONT_16_296_a.tpl",
+    "tpl2_sysFONT_16_297.tpl",
+    "tpl2_sysFONT_16_297_a.tpl",
+    "tpl2_sysFONT_16_298.tpl",
+    "tpl2_sysFONT_16_298_a.tpl",
+    "tpl2_sysFONT_16_299.tpl",
+    "tpl2_sysFONT_16_299_a.tpl",
+    "tpl2_sysFONT_16_300.tpl",
+    "tpl2_sysFONT_16_300_a.tpl",
+    "tpl2_sysFONT_16_301.tpl",
+    "tpl2_sysFONT_16_301_a.tpl",
+    "tpl2_sysFONT_16_302.tpl",
+    "tpl2_sysFONT_16_302_a.tpl",
+    "tpl2_sysFONT_16_303.tpl",
+    "tpl2_sysFONT_16_303_a.tpl",
+    "tpl2_sysFONT_16_304.tpl",
+    "tpl2_sysFONT_16_304_a.tpl",
+    "tpl2_sysFONT_16_305.tpl",
+    "tpl2_sysFONT_16_305_a.tpl",
+    "tpl2_sysFONT_16_306.tpl",
+    "tpl2_sysFONT_16_306_a.tpl",
+    "tpl2_sysFONT_16_307.tpl",
+    "tpl2_sysFONT_16_307_a.tpl",
+    "tpl2_sysFONT_16_308.tpl",
+    "tpl2_sysFONT_16_308_a.tpl",
+    "tpl2_sysFONT_16_309.tpl",
+    "tpl2_sysFONT_16_309_a.tpl",
+    "tpl2_sysFONT_16_310.tpl",
+    "tpl2_sysFONT_16_310_a.tpl",
+    "tpl2_sysFONT_16_311.tpl",
+    "tpl2_sysFONT_16_311_a.tpl",
+    "tpl2_sysFONT_16_312.tpl",
+    "tpl2_sysFONT_16_312_a.tpl",
+    "tpl2_sysFONT_16_313.tpl",
+    "tpl2_sysFONT_16_313_a.tpl",
+    "tpl2_sysFONT_16_314.tpl",
+    "tpl2_sysFONT_16_314_a.tpl",
+    "tpl2_sysFONT_16_315.tpl",
+    "tpl2_sysFONT_16_315_a.tpl",
+    "tpl2_sysFONT_16_316.tpl",
+    "tpl2_sysFONT_16_316_a.tpl",
+    "tpl2_sysFONT_16_317.tpl",
+    "tpl2_sysFONT_16_317_a.tpl",
+    "tpl2_sysFONT_16_318.tpl",
+    "tpl2_sysFONT_16_318_a.tpl",
+    "tpl2_sysFONT_16_319.tpl",
+    "tpl2_sysFONT_16_319_a.tpl",
+    "tpl2_sysFONT_16_320.tpl",
+    "tpl2_sysFONT_16_320_a.tpl",
+    "tpl2_sysFONT_16_321.tpl",
+    "tpl2_sysFONT_16_321_a.tpl",
+    "tpl2_sysFONT_16_322.tpl",
+    "tpl2_sysFONT_16_322_a.tpl",
+    "tpl2_sysFONT_16_323.tpl",
+    "tpl2_sysFONT_16_323_a.tpl",
+    "tpl2_sysFONT_16_324.tpl",
+    "tpl2_sysFONT_16_324_a.tpl",
+    "tpl2_sysFONT_16_325.tpl",
+    "tpl2_sysFONT_16_325_a.tpl",
+    "tpl2_sysFONT_16_326.tpl",
+    "tpl2_sysFONT_16_326_a.tpl",
+    "tpl2_sysFONT_16_327.tpl",
+    "tpl2_sysFONT_16_327_a.tpl",
+    "tpl2_sysFONT_16_328.tpl",
+    "tpl2_sysFONT_16_328_a.tpl",
+    "tpl2_sysFONT_16_329.tpl",
+    "tpl2_sysFONT_16_329_a.tpl",
+    "tpl2_sysFONT_16_330.tpl",
+    "tpl2_sysFONT_16_330_a.tpl",
+    "tpl2_sysFONT_16_331.tpl",
+    "tpl2_sysFONT_16_331_a.tpl",
+    "tpl2_sysFONT_16_332.tpl",
+    "tpl2_sysFONT_16_332_a.tpl",
+    "tpl2_sysFONT_16_333.tpl",
+    "tpl2_sysFONT_16_333_a.tpl",
+    "tpl2_sysFONT_16_334.tpl",
+    "tpl2_sysFONT_16_334_a.tpl",
+    "tpl2_sysFONT_16_335.tpl",
+    "tpl2_sysFONT_16_335_a.tpl",
+    "tpl2_sysFONT_16_336.tpl",
+    "tpl2_sysFONT_16_336_a.tpl",
+    "tpl2_sysFONT_16_337.tpl",
+    "tpl2_sysFONT_16_337_a.tpl",
+    "tpl2_sysFONT_16_338.tpl",
+    "tpl2_sysFONT_16_338_a.tpl",
+    "tpl2_sysFONT_16_339.tpl",
+    "tpl2_sysFONT_16_339_a.tpl",
+    "tpl2_sysFONT_16_340.tpl",
+    "tpl2_sysFONT_16_340_a.tpl",
+    "tpl2_sysFONT_16_341.tpl",
+    "tpl2_sysFONT_16_341_a.tpl",
+    "tpl2_sysFONT_16_342.tpl",
+    "tpl2_sysFONT_16_342_a.tpl",
+    "tpl2_sysFONT_16_343.tpl",
+    "tpl2_sysFONT_16_343_a.tpl",
+    "tpl2_sysFONT_16_344.tpl",
+    "tpl2_sysFONT_16_344_a.tpl",
+    "tpl2_sysFONT_16_345.tpl",
+    "tpl2_sysFONT_16_345_a.tpl",
+    "tpl2_sysFONT_16_346.tpl",
+    "tpl2_sysFONT_16_346_a.tpl",
+    "tpl2_sysFONT_16_347.tpl",
+    "tpl2_sysFONT_16_347_a.tpl",
+    "tpl2_sysFONT_16_348.tpl",
+    "tpl2_sysFONT_16_348_a.tpl",
+    "tpl2_sysFONT_16_349.tpl",
+    "tpl2_sysFONT_16_349_a.tpl",
+    "tpl2_sysFONT_16_350.tpl",
+    "tpl2_sysFONT_16_350_a.tpl",
+    "tpl2_sysFONT_16_351.tpl",
+    "tpl2_sysFONT_16_351_a.tpl",
+    "tpl2_sysFONT_16_352.tpl",
+    "tpl2_sysFONT_16_352_a.tpl",
+    "tpl2_sysFONT_16_353.tpl",
+    "tpl2_sysFONT_16_353_a.tpl",
+    "tpl2_sysFONT_16_354.tpl",
+    "tpl2_sysFONT_16_354_a.tpl",
+    "tpl2_sysFONT_16_355.tpl",
+    "tpl2_sysFONT_16_355_a.tpl",
+    "tpl2_sysFONT_16_356.tpl",
+    "tpl2_sysFONT_16_356_a.tpl",
+    "tpl2_sysFONT_16_357.tpl",
+    "tpl2_sysFONT_16_357_a.tpl",
+    "tpl2_sysFONT_16_358.tpl",
+    "tpl2_sysFONT_16_358_a.tpl",
+    "tpl2_sysFONT_16_359.tpl",
+    "tpl2_sysFONT_16_359_a.tpl",
+    "tpl2_sysFONT_16_360.tpl",
+    "tpl2_sysFONT_16_360_a.tpl",
+    "tpl2_sysFONT_16_361.tpl",
+    "tpl2_sysFONT_16_361_a.tpl",
+    "tpl2_sysFONT_16_362.tpl",
+    "tpl2_sysFONT_16_362_a.tpl",
+    "tpl2_sysFONT_16_363.tpl",
+    "tpl2_sysFONT_16_363_a.tpl",
+    "tpl2_sysFONT_16_364.tpl",
+    "tpl2_sysFONT_16_364_a.tpl",
+    "tpl2_sysFONT_16_365.tpl",
+    "tpl2_sysFONT_16_365_a.tpl",
+    "tpl2_sysFONT_16_366.tpl",
+    "tpl2_sysFONT_16_366_a.tpl",
+    "tpl2_sysFONT_16_367.tpl",
+    "tpl2_sysFONT_16_367_a.tpl",
+    "tpl2_sysFONT_16_368.tpl",
+    "tpl2_sysFONT_16_368_a.tpl",
+    "tpl2_sysFONT_16_369.tpl",
+    "tpl2_sysFONT_16_369_a.tpl",
+    "tpl2_sysFONT_16_370.tpl",
+    "tpl2_sysFONT_16_370_a.tpl",
+    "tpl2_sysFONT_16_371.tpl",
+    "tpl2_sysFONT_16_371_a.tpl",
+    "tpl2_sysFONT_16_372.tpl",
+    "tpl2_sysFONT_16_372_a.tpl",
+    "tpl2_sysFONT_16_373.tpl",
+    "tpl2_sysFONT_16_373_a.tpl",
+    "tpl2_sysFONT_16_374.tpl",
+    "tpl2_sysFONT_16_374_a.tpl",
+    "tpl2_sysFONT_16_375.tpl",
+    "tpl2_sysFONT_16_375_a.tpl",
+    "tpl2_sysFONT_16_376.tpl",
+    "tpl2_sysFONT_16_376_a.tpl",
+    "tpl2_sysFONT_16_377.tpl",
+    "tpl2_sysFONT_16_377_a.tpl",
+    "tpl2_sysFONT_16_378.tpl",
+    "tpl2_sysFONT_16_378_a.tpl",
+    "tpl2_sysFONT_16_379.tpl",
+    "tpl2_sysFONT_16_379_a.tpl",
+    "tpl2_sysFONT_16_380.tpl",
+    "tpl2_sysFONT_16_380_a.tpl",
+    "tpl2_sysFONT_16_381.tpl",
+    "tpl2_sysFONT_16_381_a.tpl",
+    "tpl2_sysFONT_16_382.tpl",
+    "tpl2_sysFONT_16_382_a.tpl",
+    "tpl2_sysFONT_16_383.tpl",
+    "tpl2_sysFONT_16_383_a.tpl",
+    "tpl2_sysFONT_16_384.tpl",
+    "tpl2_sysFONT_16_384_a.tpl",
+    "tpl2_sysFONT_16_385.tpl",
+    "tpl2_sysFONT_16_385_a.tpl",
+    "tpl2_sysFONT_16_386.tpl",
+    "tpl2_sysFONT_16_386_a.tpl",
+    "tpl2_sysFONT_16_387.tpl",
+    "tpl2_sysFONT_16_387_a.tpl",
+    "tpl2_sysFONT_16_388.tpl",
+    "tpl2_sysFONT_16_388_a.tpl",
+    "tpl2_sysFONT_16_389.tpl",
+    "tpl2_sysFONT_16_389_a.tpl",
+    "tpl2_sysFONT_16_390.tpl",
+    "tpl2_sysFONT_16_390_a.tpl",
+    "tpl2_sysFONT_16_391.tpl",
+    "tpl2_sysFONT_16_391_a.tpl",
+    "tpl2_sysFONT_16_392.tpl",
+    "tpl2_sysFONT_16_392_a.tpl",
+    "tpl2_sysFONT_16_393.tpl",
+    "tpl2_sysFONT_16_393_a.tpl",
+    "tpl2_sysFONT_16_394.tpl",
+    "tpl2_sysFONT_16_394_a.tpl",
+    "tpl2_sysFONT_16_395.tpl",
+    "tpl2_sysFONT_16_395_a.tpl",
+    "tpl2_sysFONT_16_396.tpl",
+    "tpl2_sysFONT_16_396_a.tpl",
+    "tpl2_sysFONT_16_397.tpl",
+    "tpl2_sysFONT_16_397_a.tpl",
+    "tpl2_sysFONT_16_398.tpl",
+    "tpl2_sysFONT_16_398_a.tpl",
+    "tpl2_sysFONT_16_399.tpl",
+    "tpl2_sysFONT_16_399_a.tpl",
+    "tpl2_sysFONT_16_400.tpl",
+    "tpl2_sysFONT_16_400_a.tpl",
+    "tpl2_sysFONT_16_401.tpl",
+    "tpl2_sysFONT_16_401_a.tpl",
+    "tpl2_sysFONT_16_402.tpl",
+    "tpl2_sysFONT_16_402_a.tpl",
+    "tpl2_sysFONT_16_403.tpl",
+    "tpl2_sysFONT_16_403_a.tpl",
+    "tpl2_sysFONT_16_404.tpl",
+    "tpl2_sysFONT_16_404_a.tpl",
+    "tpl2_sysFONT_16_405.tpl",
+    "tpl2_sysFONT_16_405_a.tpl",
+    "tpl2_sysFONT_16_406.tpl",
+    "tpl2_sysFONT_16_406_a.tpl",
+    "tpl2_sysFONT_16_407.tpl",
+    "tpl2_sysFONT_16_407_a.tpl",
+    "tpl2_sysFONT_16_408.tpl",
+    "tpl2_sysFONT_16_408_a.tpl",
+    "tpl2_sysFONT_16_409.tpl",
+    "tpl2_sysFONT_16_409_a.tpl",
+    "tpl2_sysFONT_16_410.tpl",
+    "tpl2_sysFONT_16_410_a.tpl",
+    "tpl2_sysFONT_16_411.tpl",
+    "tpl2_sysFONT_16_411_a.tpl",
+    "tpl2_sysFONT_16_412.tpl",
+    "tpl2_sysFONT_16_412_a.tpl",
+    "tpl2_sysFONT_16_413.tpl",
+    "tpl2_sysFONT_16_413_a.tpl",
+    "tpl2_sysFONT_16_414.tpl",
+    "tpl2_sysFONT_16_414_a.tpl",
+    "tpl2_sysFONT_16_415.tpl",
+    "tpl2_sysFONT_16_415_a.tpl",
+    "tpl2_sysFONT_16_416.tpl",
+    "tpl2_sysFONT_16_416_a.tpl",
+    "tpl2_sysFONT_16_417.tpl",
+    "tpl2_sysFONT_16_417_a.tpl",
+    "tpl2_sysFONT_16_418.tpl",
+    "tpl2_sysFONT_16_418_a.tpl",
+    "tpl2_sysFONT_16_419.tpl",
+    "tpl2_sysFONT_16_419_a.tpl",
+    "tpl2_sysFONT_16_420.tpl",
+    "tpl2_sysFONT_16_420_a.tpl",
+    "tpl2_sysFONT_16_421.tpl",
+    "tpl2_sysFONT_16_421_a.tpl",
+    "tpl2_sysFONT_16_422.tpl",
+    "tpl2_sysFONT_16_422_a.tpl",
+    "tpl2_sysFONT_16_423.tpl",
+    "tpl2_sysFONT_16_423_a.tpl",
+    "tpl2_sysFONT_16_424.tpl",
+    "tpl2_sysFONT_16_424_a.tpl",
+    "tpl2_sysFONT_16_425.tpl",
+    "tpl2_sysFONT_16_425_a.tpl",
+    "tpl2_sysFONT_16_426.tpl",
+    "tpl2_sysFONT_16_426_a.tpl",
+    "tpl2_sysFONT_16_427.tpl",
+    "tpl2_sysFONT_16_427_a.tpl",
+    "tpl2_sysFONT_16_428.tpl",
+    "tpl2_sysFONT_16_428_a.tpl",
+    "tpl2_sysFONT_16_429.tpl",
+    "tpl2_sysFONT_16_429_a.tpl",
+    "tpl2_sysFONT_16_430.tpl",
+    "tpl2_sysFONT_16_430_a.tpl",
+    "tpl2_sysFONT_16_431.tpl",
+    "tpl2_sysFONT_16_431_a.tpl",
+    "tpl2_sysFONT_16_432.tpl",
+    "tpl2_sysFONT_16_432_a.tpl",
+    "tpl2_sysFONT_16_433.tpl",
+    "tpl2_sysFONT_16_433_a.tpl",
+    "tpl2_sysFONT_16_434.tpl",
+    "tpl2_sysFONT_16_434_a.tpl",
+    "tpl2_sysFONT_16_435.tpl",
+    "tpl2_sysFONT_16_435_a.tpl",
+    "tpl2_sysFONT_16_436.tpl",
+    "tpl2_sysFONT_16_436_a.tpl",
+    "tpl2_sysFONT_16_437.tpl",
+    "tpl2_sysFONT_16_437_a.tpl",
+    "tpl2_sysFONT_16_438.tpl",
+    "tpl2_sysFONT_16_438_a.tpl",
+    "tpl2_sysFONT_16_439.tpl",
+    "tpl2_sysFONT_16_439_a.tpl",
+    "tpl2_sysFONT_16_440.tpl",
+    "tpl2_sysFONT_16_440_a.tpl",
+    "tpl2_sysFONT_16_441.tpl",
+    "tpl2_sysFONT_16_441_a.tpl",
+    "tpl2_sysFONT_16_442.tpl",
+    "tpl2_sysFONT_16_442_a.tpl",
+    "tpl2_sysFONT_16_443.tpl",
+    "tpl2_sysFONT_16_443_a.tpl",
+    "tpl2_sysFONT_16_444.tpl",
+    "tpl2_sysFONT_16_444_a.tpl",
+    "tpl2_sysFONT_16_445.tpl",
+    "tpl2_sysFONT_16_445_a.tpl",
+    "tpl2_sysFONT_16_446.tpl",
+    "tpl2_sysFONT_16_446_a.tpl",
+    "tpl2_sysFONT_16_447.tpl",
+    "tpl2_sysFONT_16_447_a.tpl",
+    "tpl2_sysFONT_16_448.tpl",
+    "tpl2_sysFONT_16_448_a.tpl",
+    "tpl2_sysFONT_16_449.tpl",
+    "tpl2_sysFONT_16_449_a.tpl",
+    "tpl2_sysFONT_16_450.tpl",
+    "tpl2_sysFONT_16_450_a.tpl",
+    "tpl2_sysFONT_16_451.tpl",
+    "tpl2_sysFONT_16_451_a.tpl",
+    "tpl2_sysFONT_16_452.tpl",
+    "tpl2_sysFONT_16_452_a.tpl",
+    "tpl2_sysFONT_16_453.tpl",
+    "tpl2_sysFONT_16_453_a.tpl",
+    "tpl2_sysFONT_16_454.tpl",
+    "tpl2_sysFONT_16_454_a.tpl",
+    "tpl2_sysFONT_16_455.tpl",
+    "tpl2_sysFONT_16_455_a.tpl",
+    "tpl2_sysFONT_16_456.tpl",
+    "tpl2_sysFONT_16_456_a.tpl",
+    "tpl2_sysFONT_16_457.tpl",
+    "tpl2_sysFONT_16_457_a.tpl",
+    "tpl2_sysFONT_16_458.tpl",
+    "tpl2_sysFONT_16_458_a.tpl",
+    "tpl2_sysFONT_16_459.tpl",
+    "tpl2_sysFONT_16_459_a.tpl",
+    "tpl2_sysFONT_16_460.tpl",
+    "tpl2_sysFONT_16_460_a.tpl",
+    "tpl2_sysFONT_16_461.tpl",
+    "tpl2_sysFONT_16_461_a.tpl",
+    "tpl2_sysFONT_16_462.tpl",
+    "tpl2_sysFONT_16_462_a.tpl",
+    "tpl2_sysFONT_16_463.tpl",
+    "tpl2_sysFONT_16_463_a.tpl",
+    "tpl2_sysFONT_16_464.tpl",
+    "tpl2_sysFONT_16_464_a.tpl",
+    "tpl2_sysFONT_16_465.tpl",
+    "tpl2_sysFONT_16_465_a.tpl",
+    "tpl2_sysFONT_16_466.tpl",
+    "tpl2_sysFONT_16_466_a.tpl",
+    "tpl2_sysFONT_16_467.tpl",
+    "tpl2_sysFONT_16_467_a.tpl",
+    "tpl2_sysFONT_16_468.tpl",
+    "tpl2_sysFONT_16_468_a.tpl",
+    "tpl2_sysFONT_16_469.tpl",
+    "tpl2_sysFONT_16_469_a.tpl",
+    "tpl2_sysFONT_16_470.tpl",
+    "tpl2_sysFONT_16_470_a.tpl",
+    "tpl2_sysFONT_16_471.tpl",
+    "tpl2_sysFONT_16_471_a.tpl",
+    "tpl2_sysFONT_16_472.tpl",
+    "tpl2_sysFONT_16_472_a.tpl",
+    "tpl2_sysFONT_16_473.tpl",
+    "tpl2_sysFONT_16_473_a.tpl",
+    "tpl2_sysFONT_16_474.tpl",
+    "tpl2_sysFONT_16_474_a.tpl",
+    "tpl2_sysFONT_16_475.tpl",
+    "tpl2_sysFONT_16_475_a.tpl",
+    "tpl2_sysFONT_16_476.tpl",
+    "tpl2_sysFONT_16_476_a.tpl",
+    "tpl2_sysFONT_16_477.tpl",
+    "tpl2_sysFONT_16_477_a.tpl",
+    "tpl2_sysFONT_16_478.tpl",
+    "tpl2_sysFONT_16_478_a.tpl",
+    "tpl2_sysFONT_16_479.tpl",
+    "tpl2_sysFONT_16_479_a.tpl",
+    "tpl2_sysFONT_16_480.tpl",
+    "tpl2_sysFONT_16_480_a.tpl",
+    "tpl2_sysFONT_16_481.tpl",
+    "tpl2_sysFONT_16_481_a.tpl",
+    "tpl2_sysFONT_16_482.tpl",
+    "tpl2_sysFONT_16_482_a.tpl",
+    "tpl2_sysFONT_16_483.tpl",
+    "tpl2_sysFONT_16_483_a.tpl",
+    "tpl2_sysFONT_16_484.tpl",
+    "tpl2_sysFONT_16_484_a.tpl",
+    "tpl2_sysFONT_16_485.tpl",
+    "tpl2_sysFONT_16_485_a.tpl",
+    "tpl2_sysFONT_16_486.tpl",
+    "tpl2_sysFONT_16_486_a.tpl",
+    "tpl2_sysFONT_16_487.tpl",
+    "tpl2_sysFONT_16_487_a.tpl",
+    "tpl2_sysFONT_16_488.tpl",
+    "tpl2_sysFONT_16_488_a.tpl",
+    "tpl2_sysFONT_16_489.tpl",
+    "tpl2_sysFONT_16_489_a.tpl",
+    "tpl2_sysFONT_16_490.tpl",
+    "tpl2_sysFONT_16_490_a.tpl",
+    "tpl2_sysFONT_16_491.tpl",
+    "tpl2_sysFONT_16_491_a.tpl",
+    "tpl2_sysFONT_16_492.tpl",
+    "tpl2_sysFONT_16_492_a.tpl",
+    "tpl2_sysFONT_16_493.tpl",
+    "tpl2_sysFONT_16_493_a.tpl",
+    "tpl2_sysFONT_16_494.tpl",
+    "tpl2_sysFONT_16_494_a.tpl",
+    "tpl2_sysFONT_16_495.tpl",
+    "tpl2_sysFONT_16_495_a.tpl",
+    "tpl2_sysFONT_16_496.tpl",
+    "tpl2_sysFONT_16_496_a.tpl",
+    "tpl2_sysFONT_16_497.tpl",
+    "tpl2_sysFONT_16_497_a.tpl",
+    "tpl2_sysFONT_16_498.tpl",
+    "tpl2_sysFONT_16_498_a.tpl",
+    "tpl2_sysFONT_16_499.tpl",
+    "tpl2_sysFONT_16_499_a.tpl",
+    "tpl2_sysFONT_16_500.tpl",
+    "tpl2_sysFONT_16_500_a.tpl",
+    "tpl2_sysFONT_16_501.tpl",
+    "tpl2_sysFONT_16_501_a.tpl",
+    "tpl2_sysFONT_16_502.tpl",
+    "tpl2_sysFONT_16_502_a.tpl",
+    "tpl2_sysFONT_16_503.tpl",
+    "tpl2_sysFONT_16_503_a.tpl",
+    "tpl2_sysFONT_16_504.tpl",
+    "tpl2_sysFONT_16_504_a.tpl",
+    "tpl2_sysFONT_16_505.tpl",
+    "tpl2_sysFONT_16_505_a.tpl",
+    "tpl2_sysFONT_16_506.tpl",
+    "tpl2_sysFONT_16_506_a.tpl",
+    "tpl2_sysFONT_16_507.tpl",
+    "tpl2_sysFONT_16_507_a.tpl",
+    "tpl2_sysFONT_16_508.tpl",
+    "tpl2_sysFONT_16_508_a.tpl",
+    "tpl2_sysFONT_16_509.tpl",
+    "tpl2_sysFONT_16_509_a.tpl",
+    "tpl2_sysFONT_16_510.tpl",
+    "tpl2_sysFONT_16_510_a.tpl",
+    "tpl2_sysFONT_16_511.tpl",
+    "tpl2_sysFONT_16_511_a.tpl",
+    "tpl2_sysFONT_16_512.tpl",
+    "tpl2_sysFONT_16_512_a.tpl",
+    "tpl2_sysFONT_16_513.tpl",
+    "tpl2_sysFONT_16_513_a.tpl",
+    "tpl2_sysFONT_16_514.tpl",
+    "tpl2_sysFONT_16_514_a.tpl",
+    "tpl2_sysFONT_16_515.tpl",
+    "tpl2_sysFONT_16_515_a.tpl",
+    "tpl2_sysFONT_16_516.tpl",
+    "tpl2_sysFONT_16_516_a.tpl",
+    "tpl2_sysFONT_16_517.tpl",
+    "tpl2_sysFONT_16_517_a.tpl",
+    "tpl2_sysFONT_16_518.tpl",
+    "tpl2_sysFONT_16_518_a.tpl",
+    "tpl2_sysFONT_16_519.tpl",
+    "tpl2_sysFONT_16_519_a.tpl",
+    "tpl2_sysFONT_16_520.tpl",
+    "tpl2_sysFONT_16_520_a.tpl",
+    "tpl2_sysFONT_16_521.tpl",
+    "tpl2_sysFONT_16_521_a.tpl",
+    "tpl2_sysFONT_16_522.tpl",
+    "tpl2_sysFONT_16_522_a.tpl",
+    "tpl2_sysFONT_16_523.tpl",
+    "tpl2_sysFONT_16_523_a.tpl",
+    "tpl2_sysFONT_16_524.tpl",
+    "tpl2_sysFONT_16_524_a.tpl",
+    "tpl2_sysFONT_16_525.tpl",
+    "tpl2_sysFONT_16_525_a.tpl",
+    "tpl2_sysFONT_16_526.tpl",
+    "tpl2_sysFONT_16_526_a.tpl",
+    "tpl2_sysFONT_16_527.tpl",
+    "tpl2_sysFONT_16_527_a.tpl",
+    "tpl2_sysFONT_16_528.tpl",
+    "tpl2_sysFONT_16_528_a.tpl",
+    "tpl2_sysFONT_16_529.tpl",
+    "tpl2_sysFONT_16_529_a.tpl",
+    "tpl2_sysFONT_16_530.tpl",
+    "tpl2_sysFONT_16_530_a.tpl",
+    "tpl2_sysFONT_16_531.tpl",
+    "tpl2_sysFONT_16_531_a.tpl",
+    "tpl2_sysFONT_16_532.tpl",
+    "tpl2_sysFONT_16_532_a.tpl",
+    "tpl2_sysFONT_16_533.tpl",
+    "tpl2_sysFONT_16_533_a.tpl",
+    "tpl2_sysFONT_16_534.tpl",
+    "tpl2_sysFONT_16_534_a.tpl",
+    "tpl2_sysFONT_16_535.tpl",
+    "tpl2_sysFONT_16_535_a.tpl",
+    "tpl2_sysFONT_16_536.tpl",
+    "tpl2_sysFONT_16_536_a.tpl",
+    "tpl2_sysFONT_16_537.tpl",
+    "tpl2_sysFONT_16_537_a.tpl",
+    "tpl2_sysFONT_16_538.tpl",
+    "tpl2_sysFONT_16_538_a.tpl",
+    "tpl2_sysFONT_16_539.tpl",
+    "tpl2_sysFONT_16_539_a.tpl",
+    "tpl2_sysFONT_16_540.tpl",
+    "tpl2_sysFONT_16_540_a.tpl",
+    "tpl2_sysFONT_16_541.tpl",
+    "tpl2_sysFONT_16_541_a.tpl",
+    "tpl2_sysFONT_16_542.tpl",
+    "tpl2_sysFONT_16_542_a.tpl",
+    "tpl2_sysFONT_16_543.tpl",
+    "tpl2_sysFONT_16_543_a.tpl",
+    "tpl2_sysFONT_16_544.tpl",
+    "tpl2_sysFONT_16_544_a.tpl",
+    "tpl2_sysFONT_16_545.tpl",
+    "tpl2_sysFONT_16_545_a.tpl",
+    "tpl2_sysFONT_16_546.tpl",
+    "tpl2_sysFONT_16_546_a.tpl",
+    "tpl2_sysFONT_16_547.tpl",
+    "tpl2_sysFONT_16_547_a.tpl",
+    "tpl2_sysFONT_16_548.tpl",
+    "tpl2_sysFONT_16_548_a.tpl",
+    "tpl2_sysFONT_16_549.tpl",
+    "tpl2_sysFONT_16_549_a.tpl",
+    "tpl2_sysFONT_16_550.tpl",
+    "tpl2_sysFONT_16_550_a.tpl",
+    "tpl2_sysFONT_16_551.tpl",
+    "tpl2_sysFONT_16_551_a.tpl",
+    "tpl2_sysFONT_16_552.tpl",
+    "tpl2_sysFONT_16_552_a.tpl",
+    "tpl2_sysFONT_16_553.tpl",
+    "tpl2_sysFONT_16_553_a.tpl",
+    "tpl2_sysFONT_16_554.tpl",
+    "tpl2_sysFONT_16_554_a.tpl",
+    "tpl2_sysFONT_16_555.tpl",
+    "tpl2_sysFONT_16_555_a.tpl",
+    "tpl2_sysFONT_16_556.tpl",
+    "tpl2_sysFONT_16_556_a.tpl",
+    "tpl2_sysFONT_16_557.tpl",
+    "tpl2_sysFONT_16_557_a.tpl",
+    "tpl2_sysFONT_16_558.tpl",
+    "tpl2_sysFONT_16_558_a.tpl",
+    "tpl2_sysFONT_16_559.tpl",
+    "tpl2_sysFONT_16_559_a.tpl",
+    "tpl2_sysFONT_16_560.tpl",
+    "tpl2_sysFONT_16_560_a.tpl",
+    "tpl2_sysFONT_16_561.tpl",
+    "tpl2_sysFONT_16_561_a.tpl",
+    "tpl2_sysFONT_16_562.tpl",
+    "tpl2_sysFONT_16_562_a.tpl",
+    "tpl2_sysFONT_16_563.tpl",
+    "tpl2_sysFONT_16_563_a.tpl",
+    "tpl2_sysFONT_16_564.tpl",
+    "tpl2_sysFONT_16_564_a.tpl",
+    "tpl2_sysFONT_16_565.tpl",
+    "tpl2_sysFONT_16_565_a.tpl",
+    "tpl2_sysFONT_16_566.tpl",
+    "tpl2_sysFONT_16_566_a.tpl",
+    "tpl2_sysFONT_16_567.tpl",
+    "tpl2_sysFONT_16_567_a.tpl",
+    "tpl2_sysFONT_16_568.tpl",
+    "tpl2_sysFONT_16_568_a.tpl",
+    "tpl2_sysFONT_16_569.tpl",
+    "tpl2_sysFONT_16_569_a.tpl",
+    "tpl2_sysFONT_16_570.tpl",
+    "tpl2_sysFONT_16_570_a.tpl",
+    "tpl2_sysFONT_16_571.tpl",
+    "tpl2_sysFONT_16_571_a.tpl",
+    "tpl2_sysFONT_16_572.tpl",
+    "tpl2_sysFONT_16_572_a.tpl",
+    "tpl2_sysFONT_16_573.tpl",
+    "tpl2_sysFONT_16_573_a.tpl",
+    "tpl2_sysFONT_16_574.tpl",
+    "tpl2_sysFONT_16_574_a.tpl",
+    "tpl2_sysFONT_16_575.tpl",
+    "tpl2_sysFONT_16_575_a.tpl",
+    "tpl2_sysFONT_16_576.tpl",
+    "tpl2_sysFONT_16_576_a.tpl",
+    "tpl2_sysFONT_16_577.tpl",
+    "tpl2_sysFONT_16_577_a.tpl",
+    "tpl2_sysFONT_16_578.tpl",
+    "tpl2_sysFONT_16_578_a.tpl",
+    "tpl2_sysFONT_16_579.tpl",
+    "tpl2_sysFONT_16_579_a.tpl",
+    "tpl2_sysFONT_16_580.tpl",
+    "tpl2_sysFONT_16_580_a.tpl",
+    "tpl2_sysFONT_16_581.tpl",
+    "tpl2_sysFONT_16_581_a.tpl",
+    "tpl2_sysFONT_16_582.tpl",
+    "tpl2_sysFONT_16_582_a.tpl",
+    "tpl2_sysFONT_16_583.tpl",
+    "tpl2_sysFONT_16_583_a.tpl",
+    "tpl2_sysFONT_16_584.tpl",
+    "tpl2_sysFONT_16_584_a.tpl",
+    "tpl2_sysFONT_16_585.tpl",
+    "tpl2_sysFONT_16_585_a.tpl",
+    "tpl2_sysFONT_16_586.tpl",
+    "tpl2_sysFONT_16_586_a.tpl",
+    "tpl2_sysFONT_16_587.tpl",
+    "tpl2_sysFONT_16_587_a.tpl",
+    "tpl2_sysFONT_16_588.tpl",
+    "tpl2_sysFONT_16_588_a.tpl",
+    "tpl2_sysFONT_16_589.tpl",
+    "tpl2_sysFONT_16_589_a.tpl",
+    "tpl2_sysFONT_16_590.tpl",
+    "tpl2_sysFONT_16_590_a.tpl",
+    "tpl2_sysFONT_16_591.tpl",
+    "tpl2_sysFONT_16_591_a.tpl",
+    "tpl2_sysFONT_16_592.tpl",
+    "tpl2_sysFONT_16_592_a.tpl",
+    "tpl2_sysFONT_16_593.tpl",
+    "tpl2_sysFONT_16_593_a.tpl",
+    "tpl2_sysFONT_16_594.tpl",
+    "tpl2_sysFONT_16_594_a.tpl",
+    "tpl2_sysFONT_16_595.tpl",
+    "tpl2_sysFONT_16_595_a.tpl",
+    "tpl2_sysFONT_16_596.tpl",
+    "tpl2_sysFONT_16_596_a.tpl",
+    "tpl2_sysFONT_16_597.tpl",
+    "tpl2_sysFONT_16_597_a.tpl",
+    "tpl2_sysFONT_16_598.tpl",
+    "tpl2_sysFONT_16_598_a.tpl",
+    "tpl2_sysFONT_16_599.tpl",
+    "tpl2_sysFONT_16_599_a.tpl",
+    "tpl2_sysFONT_16_600.tpl",
+    "tpl2_sysFONT_16_600_a.tpl",
+    "tpl2_sysFONT_16_601.tpl",
+    "tpl2_sysFONT_16_601_a.tpl",
+    "tpl2_sysFONT_16_602.tpl",
+    "tpl2_sysFONT_16_602_a.tpl",
+    "tpl2_sysFONT_16_603.tpl",
+    "tpl2_sysFONT_16_603_a.tpl",
+    "tpl2_sysFONT_16_604.tpl",
+    "tpl2_sysFONT_16_604_a.tpl",
+    "tpl2_sysFONT_16_605.tpl",
+    "tpl2_sysFONT_16_605_a.tpl",
+    "tpl2_sysFONT_16_606.tpl",
+    "tpl2_sysFONT_16_606_a.tpl",
+    "tpl2_sysFONT_16_607.tpl",
+    "tpl2_sysFONT_16_607_a.tpl",
+    "tpl2_sysFONT_16_608.tpl",
+    "tpl2_sysFONT_16_608_a.tpl",
+    "tpl2_sysFONT_16_609.tpl",
+    "tpl2_sysFONT_16_609_a.tpl",
+    "tpl2_sysFONT_16_610.tpl",
+    "tpl2_sysFONT_16_610_a.tpl",
+    "tpl2_sysFONT_16_611.tpl",
+    "tpl2_sysFONT_16_611_a.tpl",
+    "tpl2_sysFONT_16_612.tpl",
+    "tpl2_sysFONT_16_612_a.tpl",
+    "tpl2_sysFONT_16_613.tpl",
+    "tpl2_sysFONT_16_613_a.tpl",
+    "tpl2_sysFONT_16_614.tpl",
+    "tpl2_sysFONT_16_614_a.tpl",
+    "tpl2_sysFONT_16_615.tpl",
+    "tpl2_sysFONT_16_615_a.tpl",
+    "tpl2_sysFONT_16_616.tpl",
+    "tpl2_sysFONT_16_616_a.tpl",
+    "tpl2_sysFONT_16_617.tpl",
+    "tpl2_sysFONT_16_617_a.tpl",
+    "tpl2_sysFONT_16_618.tpl",
+    "tpl2_sysFONT_16_618_a.tpl",
+    "tpl2_sysFONT_16_619.tpl",
+    "tpl2_sysFONT_16_619_a.tpl",
+    "tpl2_sysFONT_16_620.tpl",
+    "tpl2_sysFONT_16_620_a.tpl",
+    "tpl2_sysFONT_16_621.tpl",
+    "tpl2_sysFONT_16_621_a.tpl",
+    "tpl2_sysFONT_16_622.tpl",
+    "tpl2_sysFONT_16_622_a.tpl",
+    "tpl2_sysFONT_16_623.tpl",
+    "tpl2_sysFONT_16_623_a.tpl",
+    "tpl2_sysFONT_16_624.tpl",
+    "tpl2_sysFONT_16_624_a.tpl",
+    "tpl2_sysFONT_16_625.tpl",
+    "tpl2_sysFONT_16_625_a.tpl",
+    "tpl2_sysFONT_16_626.tpl",
+    "tpl2_sysFONT_16_626_a.tpl",
+    "tpl2_sysFONT_16_627.tpl",
+    "tpl2_sysFONT_16_627_a.tpl",
+    "tpl2_sysFONT_16_628.tpl",
+    "tpl2_sysFONT_16_628_a.tpl",
+    "tpl2_sysFONT_16_629.tpl",
+    "tpl2_sysFONT_16_629_a.tpl",
+    "tpl2_sysFONT_16_630.tpl",
+    "tpl2_sysFONT_16_630_a.tpl",
+    "tpl2_sysFONT_16_631.tpl",
+    "tpl2_sysFONT_16_631_a.tpl",
+    "tpl2_sysFONT_16_632.tpl",
+    "tpl2_sysFONT_16_632_a.tpl",
+    "tpl2_sysFONT_16_633.tpl",
+    "tpl2_sysFONT_16_633_a.tpl",
+    "tpl2_sysFONT_16_634.tpl",
+    "tpl2_sysFONT_16_634_a.tpl",
+    "tpl2_sysFONT_16_635.tpl",
+    "tpl2_sysFONT_16_635_a.tpl",
+    "tpl2_sysFONT_16_636.tpl",
+    "tpl2_sysFONT_16_636_a.tpl",
+    "tpl2_sysFONT_16_637.tpl",
+    "tpl2_sysFONT_16_637_a.tpl",
+    "tpl2_sysFONT_16_638.tpl",
+    "tpl2_sysFONT_16_638_a.tpl",
+    "tpl2_sysFONT_16_639.tpl",
+    "tpl2_sysFONT_16_639_a.tpl",
+    "tpl2_sysFONT_16_640.tpl",
+    "tpl2_sysFONT_16_640_a.tpl",
+    "tpl2_sysFONT_16_641.tpl",
+    "tpl2_sysFONT_16_641_a.tpl",
+    "tpl2_sysFONT_16_642.tpl",
+    "tpl2_sysFONT_16_642_a.tpl",
+    "tpl2_sysFONT_16_643.tpl",
+    "tpl2_sysFONT_16_643_a.tpl",
+    "tpl2_sysFONT_16_644.tpl",
+    "tpl2_sysFONT_16_644_a.tpl",
+    "tpl2_sysFONT_16_645.tpl",
+    "tpl2_sysFONT_16_645_a.tpl",
+    "tpl2_sysFONT_16_646.tpl",
+    "tpl2_sysFONT_16_646_a.tpl",
+    "tpl2_sysFONT_16_647.tpl",
+    "tpl2_sysFONT_16_647_a.tpl",
+    "tpl2_sysFONT_16_648.tpl",
+    "tpl2_sysFONT_16_648_a.tpl",
+    "tpl2_sysFONT_16_649.tpl",
+    "tpl2_sysFONT_16_649_a.tpl",
+    "tpl2_sysFONT_16_650.tpl",
+    "tpl2_sysFONT_16_650_a.tpl",
+    "tpl2_sysFONT_16_651.tpl",
+    "tpl2_sysFONT_16_651_a.tpl",
+    "tpl2_sysFONT_16_652.tpl",
+    "tpl2_sysFONT_16_652_a.tpl",
+    "tpl2_sysFONT_24_001.tpl",
+    "tpl2_sysFONT_24_001_a.tpl",
+    "tpl2_sysFONT_24_002.tpl",
+    "tpl2_sysFONT_24_002_a.tpl",
+    "tpl2_sysFONT_24_003.tpl",
+    "tpl2_sysFONT_24_003_a.tpl",
+    "tpl2_sysFONT_24_004.tpl",
+    "tpl2_sysFONT_24_004_a.tpl",
+    "tpl2_sysFONT_24_005.tpl",
+    "tpl2_sysFONT_24_005_a.tpl",
+    "tpl2_sysFONT_24_006.tpl",
+    "tpl2_sysFONT_24_006_a.tpl",
+    "tpl2_sysFONT_24_007.tpl",
+    "tpl2_sysFONT_24_007_a.tpl",
+    "tpl2_sysFONT_24_008.tpl",
+    "tpl2_sysFONT_24_008_a.tpl",
+    "tpl2_sysFONT_24_009.tpl",
+    "tpl2_sysFONT_24_009_a.tpl",
+    "tpl2_sysFONT_24_010.tpl",
+    "tpl2_sysFONT_24_010_a.tpl",
+    "tpl2_sysFONT_24_011.tpl",
+    "tpl2_sysFONT_24_011_a.tpl",
+    "tpl2_sysFONT_24_012.tpl",
+    "tpl2_sysFONT_24_012_a.tpl",
+    "tpl2_sysFONT_24_013.tpl",
+    "tpl2_sysFONT_24_013_a.tpl",
+    "tpl2_sysFONT_24_014.tpl",
+    "tpl2_sysFONT_24_014_a.tpl",
+    "tpl2_sysFONT_24_015.tpl",
+    "tpl2_sysFONT_24_015_a.tpl",
+    "tpl2_sysFONT_24_016.tpl",
+    "tpl2_sysFONT_24_016_a.tpl",
+    "tpl2_sysFONT_24_017.tpl",
+    "tpl2_sysFONT_24_017_a.tpl",
+    "tpl2_sysFONT_24_018.tpl",
+    "tpl2_sysFONT_24_018_a.tpl",
+    "tpl2_sysFONT_24_019.tpl",
+    "tpl2_sysFONT_24_019_a.tpl",
+    "tpl2_sysFONT_24_020.tpl",
+    "tpl2_sysFONT_24_020_a.tpl",
+    "tpl2_sysFONT_24_021.tpl",
+    "tpl2_sysFONT_24_021_a.tpl",
+    "tpl2_sysFONT_24_022.tpl",
+    "tpl2_sysFONT_24_022_a.tpl",
+    "tpl2_sysFONT_24_023.tpl",
+    "tpl2_sysFONT_24_023_a.tpl",
+    "tpl2_sysFONT_24_024.tpl",
+    "tpl2_sysFONT_24_024_a.tpl",
+    "tpl2_sysFONT_24_025.tpl",
+    "tpl2_sysFONT_24_025_a.tpl",
+    "tpl2_sysFONT_24_026.tpl",
+    "tpl2_sysFONT_24_026_a.tpl",
+    "tpl2_sysFONT_24_027.tpl",
+    "tpl2_sysFONT_24_027_a.tpl",
+    "tpl2_sysFONT_24_028.tpl",
+    "tpl2_sysFONT_24_028_a.tpl",
+    "tpl2_sysFONT_24_029.tpl",
+    "tpl2_sysFONT_24_029_a.tpl",
+    "tpl2_sysFONT_24_030.tpl",
+    "tpl2_sysFONT_24_030_a.tpl",
+    "tpl2_sysFONT_24_031.tpl",
+    "tpl2_sysFONT_24_031_a.tpl",
+    "tpl2_sysFONT_24_032.tpl",
+    "tpl2_sysFONT_24_032_a.tpl",
+    "tpl2_sysFONT_24_033.tpl",
+    "tpl2_sysFONT_24_033_a.tpl",
+    "tpl2_sysFONT_24_034.tpl",
+    "tpl2_sysFONT_24_034_a.tpl",
+    "tpl2_sysFONT_24_035.tpl",
+    "tpl2_sysFONT_24_035_a.tpl",
+    "tpl2_sysFONT_24_036.tpl",
+    "tpl2_sysFONT_24_036_a.tpl",
+    "tpl2_sysFONT_24_037.tpl",
+    "tpl2_sysFONT_24_037_a.tpl",
+    "tpl2_sysFONT_24_038.tpl",
+    "tpl2_sysFONT_24_038_a.tpl",
+    "tpl2_sysFONT_24_039.tpl",
+    "tpl2_sysFONT_24_039_a.tpl",
+    "tpl2_sysFONT_24_040.tpl",
+    "tpl2_sysFONT_24_040_a.tpl",
+    "tpl2_sysFONT_24_041.tpl",
+    "tpl2_sysFONT_24_041_a.tpl",
+    "tpl2_sysFONT_24_042.tpl",
+    "tpl2_sysFONT_24_042_a.tpl",
+    "tpl2_sysFONT_24_043.tpl",
+    "tpl2_sysFONT_24_043_a.tpl",
+    "tpl2_sysFONT_24_044.tpl",
+    "tpl2_sysFONT_24_044_a.tpl",
+    "tpl2_sysFONT_24_045.tpl",
+    "tpl2_sysFONT_24_045_a.tpl",
+    "tpl2_sysFONT_24_046.tpl",
+    "tpl2_sysFONT_24_046_a.tpl",
+    "tpl2_sysFONT_24_047.tpl",
+    "tpl2_sysFONT_24_047_a.tpl",
+    "tpl2_sysFONT_24_048.tpl",
+    "tpl2_sysFONT_24_048_a.tpl",
+    "tpl2_sysFONT_24_049.tpl",
+    "tpl2_sysFONT_24_049_a.tpl",
+    "tpl2_sysFONT_24_050.tpl",
+    "tpl2_sysFONT_24_050_a.tpl",
+    "tpl2_sysFONT_24_051.tpl",
+    "tpl2_sysFONT_24_051_a.tpl",
+    "tpl2_sysFONT_24_052.tpl",
+    "tpl2_sysFONT_24_052_a.tpl",
+    "tpl2_sysFONT_24_053.tpl",
+    "tpl2_sysFONT_24_053_a.tpl",
+    "tpl2_sysFONT_24_054.tpl",
+    "tpl2_sysFONT_24_054_a.tpl",
+    "tpl2_sysFONT_24_055.tpl",
+    "tpl2_sysFONT_24_055_a.tpl",
+    "tpl2_sysFONT_24_056.tpl",
+    "tpl2_sysFONT_24_056_a.tpl",
+    "tpl2_sysFONT_24_057.tpl",
+    "tpl2_sysFONT_24_057_a.tpl",
+    "tpl2_sysFONT_24_058.tpl",
+    "tpl2_sysFONT_24_058_a.tpl",
+    "tpl2_sysFONT_24_059.tpl",
+    "tpl2_sysFONT_24_059_a.tpl",
+    "tpl2_sysFONT_24_060.tpl",
+    "tpl2_sysFONT_24_060_a.tpl",
+    "tpl2_sysFONT_24_061.tpl",
+    "tpl2_sysFONT_24_061_a.tpl",
+    "tpl2_sysFONT_24_062.tpl",
+    "tpl2_sysFONT_24_062_a.tpl",
+    "tpl2_sysFONT_24_063.tpl",
+    "tpl2_sysFONT_24_063_a.tpl",
+    "tpl2_sysFONT_24_064.tpl",
+    "tpl2_sysFONT_24_064_a.tpl",
+    "tpl2_sysFONT_24_065.tpl",
+    "tpl2_sysFONT_24_065_a.tpl",
+    "tpl2_sysFONT_24_066.tpl",
+    "tpl2_sysFONT_24_066_a.tpl",
+    "tpl2_sysFONT_24_067.tpl",
+    "tpl2_sysFONT_24_067_a.tpl",
+    "tpl2_sysFONT_24_068.tpl",
+    "tpl2_sysFONT_24_068_a.tpl",
+    "tpl2_sysFONT_24_069.tpl",
+    "tpl2_sysFONT_24_069_a.tpl",
+    "tpl2_sysFONT_24_070.tpl",
+    "tpl2_sysFONT_24_070_a.tpl",
+    "tpl2_sysFONT_24_071.tpl",
+    "tpl2_sysFONT_24_071_a.tpl",
+    "tpl2_sysFONT_24_072.tpl",
+    "tpl2_sysFONT_24_072_a.tpl",
+    "tpl2_sysFONT_24_073.tpl",
+    "tpl2_sysFONT_24_073_a.tpl",
+    "tpl2_sysFONT_24_074.tpl",
+    "tpl2_sysFONT_24_074_a.tpl",
+    "tpl2_sysFONT_24_075.tpl",
+    "tpl2_sysFONT_24_075_a.tpl",
+    "tpl2_sysFONT_24_076.tpl",
+    "tpl2_sysFONT_24_076_a.tpl",
+    "tpl2_sysFONT_24_077.tpl",
+    "tpl2_sysFONT_24_077_a.tpl",
+    "tpl2_sysFONT_24_078.tpl",
+    "tpl2_sysFONT_24_078_a.tpl",
+    "tpl2_sysFONT_24_079.tpl",
+    "tpl2_sysFONT_24_079_a.tpl",
+    "tpl2_sysFONT_24_080.tpl",
+    "tpl2_sysFONT_24_080_a.tpl",
+    "tpl2_sysFONT_24_081.tpl",
+    "tpl2_sysFONT_24_081_a.tpl",
+    "tpl2_sysFONT_24_082.tpl",
+    "tpl2_sysFONT_24_082_a.tpl",
+    "tpl2_sysFONT_24_083.tpl",
+    "tpl2_sysFONT_24_083_a.tpl",
+    "tpl2_sysFONT_24_084.tpl",
+    "tpl2_sysFONT_24_084_a.tpl",
+    "tpl2_sysFONT_24_085.tpl",
+    "tpl2_sysFONT_24_085_a.tpl",
+    "tpl2_sysFONT_24_086.tpl",
+    "tpl2_sysFONT_24_086_a.tpl",
+    "tpl2_sysFONT_24_087.tpl",
+    "tpl2_sysFONT_24_087_a.tpl",
+    "tpl2_sysFONT_24_088.tpl",
+    "tpl2_sysFONT_24_088_a.tpl",
+    "tpl2_sysFONT_24_089.tpl",
+    "tpl2_sysFONT_24_089_a.tpl",
+    "tpl2_sysFONT_24_090.tpl",
+    "tpl2_sysFONT_24_090_a.tpl",
+    "tpl2_sysFONT_24_091.tpl",
+    "tpl2_sysFONT_24_091_a.tpl",
+    "tpl2_sysFONT_24_092.tpl",
+    "tpl2_sysFONT_24_092_a.tpl",
+    "tpl2_sysFONT_24_093.tpl",
+    "tpl2_sysFONT_24_093_a.tpl",
+    "tpl2_sysFONT_24_094.tpl",
+    "tpl2_sysFONT_24_094_a.tpl",
+    "tpl2_sysFONT_24_095.tpl",
+    "tpl2_sysFONT_24_095_a.tpl",
+    "tpl2_sysFONT_24_096.tpl",
+    "tpl2_sysFONT_24_096_a.tpl",
+    "tpl2_sysFONT_24_097.tpl",
+    "tpl2_sysFONT_24_097_a.tpl",
+    "tpl2_sysFONT_24_098.tpl",
+    "tpl2_sysFONT_24_098_a.tpl",
+    "tpl2_sysFONT_24_099.tpl",
+    "tpl2_sysFONT_24_099_a.tpl",
+    "tpl2_sysFONT_24_100.tpl",
+    "tpl2_sysFONT_24_100_a.tpl",
+    "tpl2_sysFONT_24_101.tpl",
+    "tpl2_sysFONT_24_101_a.tpl",
+    "tpl2_sysFONT_24_102.tpl",
+    "tpl2_sysFONT_24_102_a.tpl",
+    "tpl2_sysFONT_24_103.tpl",
+    "tpl2_sysFONT_24_103_a.tpl",
+    "tpl2_sysFONT_24_104.tpl",
+    "tpl2_sysFONT_24_104_a.tpl",
+    "tpl2_sysFONT_24_105.tpl",
+    "tpl2_sysFONT_24_105_a.tpl",
+    "tpl2_sysFONT_24_106.tpl",
+    "tpl2_sysFONT_24_106_a.tpl",
+    "tpl2_sysFONT_24_107.tpl",
+    "tpl2_sysFONT_24_107_a.tpl",
+    "tpl2_sysFONT_24_108.tpl",
+    "tpl2_sysFONT_24_108_a.tpl",
+    "tpl2_sysFONT_24_109.tpl",
+    "tpl2_sysFONT_24_109_a.tpl",
+    "tpl2_sysFONT_24_110.tpl",
+    "tpl2_sysFONT_24_110_a.tpl",
+    "tpl2_sysFONT_24_111.tpl",
+    "tpl2_sysFONT_24_111_a.tpl",
+    "tpl2_sysFONT_24_112.tpl",
+    "tpl2_sysFONT_24_112_a.tpl",
+    "tpl2_sysFONT_24_113.tpl",
+    "tpl2_sysFONT_24_113_a.tpl",
+    "tpl2_sysFONT_24_114.tpl",
+    "tpl2_sysFONT_24_114_a.tpl",
+    "tpl2_sysFONT_24_115.tpl",
+    "tpl2_sysFONT_24_115_a.tpl",
+    "tpl2_sysFONT_24_116.tpl",
+    "tpl2_sysFONT_24_116_a.tpl",
+    "tpl2_sysFONT_24_117.tpl",
+    "tpl2_sysFONT_24_117_a.tpl",
+    "tpl2_sysFONT_24_118.tpl",
+    "tpl2_sysFONT_24_118_a.tpl",
+    "tpl2_sysFONT_24_119.tpl",
+    "tpl2_sysFONT_24_119_a.tpl",
+    "tpl2_sysFONT_24_120.tpl",
+    "tpl2_sysFONT_24_120_a.tpl",
+    "tpl2_sysFONT_24_121.tpl",
+    "tpl2_sysFONT_24_121_a.tpl",
+    "tpl2_sysFONT_24_122.tpl",
+    "tpl2_sysFONT_24_122_a.tpl",
+    "tpl2_sysFONT_24_123.tpl",
+    "tpl2_sysFONT_24_123_a.tpl",
+    "tpl2_sysFONT_24_124.tpl",
+    "tpl2_sysFONT_24_124_a.tpl",
+    "tpl2_sysFONT_24_125.tpl",
+    "tpl2_sysFONT_24_125_a.tpl",
+    "tpl2_sysFONT_24_126.tpl",
+    "tpl2_sysFONT_24_126_a.tpl",
+    "tpl2_sysFONT_24_127.tpl",
+    "tpl2_sysFONT_24_127_a.tpl",
+    "tpl2_sysFONT_24_128.tpl",
+    "tpl2_sysFONT_24_128_a.tpl",
+    "tpl2_sysFONT_24_129.tpl",
+    "tpl2_sysFONT_24_129_a.tpl",
+    "tpl2_sysFONT_24_130.tpl",
+    "tpl2_sysFONT_24_130_a.tpl",
+    "tpl2_sysFONT_24_131.tpl",
+    "tpl2_sysFONT_24_131_a.tpl",
+    "tpl2_sysFONT_24_132.tpl",
+    "tpl2_sysFONT_24_132_a.tpl",
+    "tpl2_sysFONT_24_133.tpl",
+    "tpl2_sysFONT_24_133_a.tpl",
+    "tpl2_sysFONT_24_134.tpl",
+    "tpl2_sysFONT_24_134_a.tpl",
+    "tpl2_sysFONT_24_135.tpl",
+    "tpl2_sysFONT_24_135_a.tpl",
+    "tpl2_sysFONT_24_136.tpl",
+    "tpl2_sysFONT_24_136_a.tpl",
+    "tpl2_sysFONT_24_137.tpl",
+    "tpl2_sysFONT_24_137_a.tpl",
+    "tpl2_sysFONT_24_138.tpl",
+    "tpl2_sysFONT_24_138_a.tpl",
+    "tpl2_sysFONT_24_139.tpl",
+    "tpl2_sysFONT_24_139_a.tpl",
+    "tpl2_sysFONT_24_140.tpl",
+    "tpl2_sysFONT_24_140_a.tpl",
+    "tpl2_sysFONT_24_141.tpl",
+    "tpl2_sysFONT_24_141_a.tpl",
+    "tpl2_sysFONT_24_142.tpl",
+    "tpl2_sysFONT_24_142_a.tpl",
+    "tpl2_sysFONT_24_143.tpl",
+    "tpl2_sysFONT_24_143_a.tpl",
+    "tpl2_sysFONT_24_144.tpl",
+    "tpl2_sysFONT_24_144_a.tpl",
+    "tpl2_sysFONT_24_145.tpl",
+    "tpl2_sysFONT_24_145_a.tpl",
+    "tpl2_sysFONT_24_146.tpl",
+    "tpl2_sysFONT_24_146_a.tpl",
+    "tpl2_sysFONT_24_147.tpl",
+    "tpl2_sysFONT_24_147_a.tpl",
+    "tpl2_sysFONT_24_148.tpl",
+    "tpl2_sysFONT_24_148_a.tpl",
+    "tpl2_sysFONT_24_149.tpl",
+    "tpl2_sysFONT_24_149_a.tpl",
+    "tpl2_sysFONT_24_150.tpl",
+    "tpl2_sysFONT_24_150_a.tpl",
+    "tpl2_sysFONT_24_151.tpl",
+    "tpl2_sysFONT_24_151_a.tpl",
+    "tpl2_sysFONT_24_152.tpl",
+    "tpl2_sysFONT_24_152_a.tpl",
+    "tpl2_sysFONT_24_153.tpl",
+    "tpl2_sysFONT_24_153_a.tpl",
+    "tpl2_sysFONT_24_154.tpl",
+    "tpl2_sysFONT_24_154_a.tpl",
+    "tpl2_sysFONT_24_155.tpl",
+    "tpl2_sysFONT_24_155_a.tpl",
+    "tpl2_sysFONT_24_156.tpl",
+    "tpl2_sysFONT_24_156_a.tpl",
+    "tpl2_sysFONT_24_157.tpl",
+    "tpl2_sysFONT_24_157_a.tpl",
+    "tpl2_sysFONT_24_158.tpl",
+    "tpl2_sysFONT_24_158_a.tpl",
+    "tpl2_sysFONT_24_159.tpl",
+    "tpl2_sysFONT_24_159_a.tpl",
+    "tpl2_sysFONT_24_160.tpl",
+    "tpl2_sysFONT_24_160_a.tpl",
+    "tpl2_sysFONT_24_161.tpl",
+    "tpl2_sysFONT_24_161_a.tpl",
+    "tpl2_sysFONT_24_162.tpl",
+    "tpl2_sysFONT_24_162_a.tpl",
+    "tpl2_sysFONT_24_163.tpl",
+    "tpl2_sysFONT_24_163_a.tpl",
+    "tpl2_sysFONT_24_164.tpl",
+    "tpl2_sysFONT_24_164_a.tpl",
+    "tpl2_sysFONT_24_165.tpl",
+    "tpl2_sysFONT_24_165_a.tpl",
+    "tpl2_sysFONT_24_166.tpl",
+    "tpl2_sysFONT_24_166_a.tpl",
+    "tpl2_sysFONT_24_167.tpl",
+    "tpl2_sysFONT_24_167_a.tpl",
+    "tpl2_sysFONT_24_168.tpl",
+    "tpl2_sysFONT_24_168_a.tpl",
+    "tpl2_sysFONT_24_169.tpl",
+    "tpl2_sysFONT_24_169_a.tpl",
+    "tpl2_sysFONT_24_170.tpl",
+    "tpl2_sysFONT_24_170_a.tpl",
+    "tpl2_sysFONT_24_171.tpl",
+    "tpl2_sysFONT_24_171_a.tpl",
+    "tpl2_sysFONT_24_172.tpl",
+    "tpl2_sysFONT_24_172_a.tpl",
+    "tpl2_sysFONT_24_173.tpl",
+    "tpl2_sysFONT_24_173_a.tpl",
+    "tpl2_sysFONT_24_174.tpl",
+    "tpl2_sysFONT_24_174_a.tpl",
+    "tpl2_sysFONT_24_175.tpl",
+    "tpl2_sysFONT_24_175_a.tpl",
+    "tpl2_sysFONT_24_176.tpl",
+    "tpl2_sysFONT_24_176_a.tpl",
+    "tpl2_sysFONT_24_177.tpl",
+    "tpl2_sysFONT_24_177_a.tpl",
+    "tpl2_sysFONT_24_178.tpl",
+    "tpl2_sysFONT_24_178_a.tpl",
+    "tpl2_sysFONT_24_179.tpl",
+    "tpl2_sysFONT_24_179_a.tpl",
+    "tpl2_sysFONT_24_180.tpl",
+    "tpl2_sysFONT_24_180_a.tpl",
+    "tpl2_sysFONT_24_181.tpl",
+    "tpl2_sysFONT_24_181_a.tpl",
+    "tpl2_sysFONT_24_182.tpl",
+    "tpl2_sysFONT_24_182_a.tpl",
+    "tpl2_sysFONT_24_183.tpl",
+    "tpl2_sysFONT_24_183_a.tpl",
+    "tpl2_sysFONT_24_184.tpl",
+    "tpl2_sysFONT_24_184_a.tpl",
+    "tpl2_sysFONT_24_185.tpl",
+    "tpl2_sysFONT_24_185_a.tpl",
+    "tpl2_sysFONT_24_186.tpl",
+    "tpl2_sysFONT_24_186_a.tpl",
+    "tpl2_sysFONT_24_187.tpl",
+    "tpl2_sysFONT_24_187_a.tpl",
+    "tpl2_sysFONT_24_188.tpl",
+    "tpl2_sysFONT_24_188_a.tpl",
+    "tpl2_sysFONT_24_189.tpl",
+    "tpl2_sysFONT_24_189_a.tpl",
+    "tpl2_sysFONT_24_190.tpl",
+    "tpl2_sysFONT_24_190_a.tpl",
+    "tpl2_sysFONT_24_191.tpl",
+    "tpl2_sysFONT_24_191_a.tpl",
+    "tpl2_sysFONT_24_192.tpl",
+    "tpl2_sysFONT_24_192_a.tpl",
+    "tpl2_sysFONT_24_193.tpl",
+    "tpl2_sysFONT_24_193_a.tpl",
+    "tpl2_sysFONT_24_194.tpl",
+    "tpl2_sysFONT_24_194_a.tpl",
+    "tpl2_sysFONT_24_195.tpl",
+    "tpl2_sysFONT_24_195_a.tpl",
+    "tpl2_sysFONT_24_196.tpl",
+    "tpl2_sysFONT_24_196_a.tpl",
+    "tpl2_sysFONT_24_197.tpl",
+    "tpl2_sysFONT_24_197_a.tpl",
+    "tpl2_sysFONT_24_198.tpl",
+    "tpl2_sysFONT_24_198_a.tpl",
+    "tpl2_sysFONT_24_199.tpl",
+    "tpl2_sysFONT_24_199_a.tpl",
+    "tpl2_sysFONT_24_200.tpl",
+    "tpl2_sysFONT_24_200_a.tpl",
+    "tpl2_sysFONT_24_201.tpl",
+    "tpl2_sysFONT_24_201_a.tpl",
+    "tpl2_sysFONT_24_202.tpl",
+    "tpl2_sysFONT_24_202_a.tpl",
+    "tpl2_sysFONT_24_203.tpl",
+    "tpl2_sysFONT_24_203_a.tpl",
+    "tpl2_sysFONT_24_204.tpl",
+    "tpl2_sysFONT_24_204_a.tpl",
+    "tpl2_sysFONT_24_205.tpl",
+    "tpl2_sysFONT_24_205_a.tpl",
+    "tpl2_sysFONT_24_206.tpl",
+    "tpl2_sysFONT_24_206_a.tpl",
+    "tpl2_sysFONT_24_207.tpl",
+    "tpl2_sysFONT_24_207_a.tpl",
+    "tpl2_sysFONT_24_208.tpl",
+    "tpl2_sysFONT_24_208_a.tpl",
+    "tpl2_sysFONT_24_209.tpl",
+    "tpl2_sysFONT_24_209_a.tpl",
+    "tpl2_sysFONT_24_210.tpl",
+    "tpl2_sysFONT_24_210_a.tpl",
+    "tpl2_sysFONT_24_211.tpl",
+    "tpl2_sysFONT_24_211_a.tpl",
+    "tpl2_sysFONT_24_212.tpl",
+    "tpl2_sysFONT_24_212_a.tpl",
+    "tpl2_sysFONT_24_213.tpl",
+    "tpl2_sysFONT_24_213_a.tpl",
+    "tpl2_sysFONT_24_214.tpl",
+    "tpl2_sysFONT_24_214_a.tpl",
+    "tpl2_sysFONT_24_215.tpl",
+    "tpl2_sysFONT_24_215_a.tpl",
+    "tpl2_sysFONT_24_216.tpl",
+    "tpl2_sysFONT_24_216_a.tpl",
+    "tpl2_sysFONT_24_217.tpl",
+    "tpl2_sysFONT_24_217_a.tpl",
+    "tpl2_sysFONT_24_218.tpl",
+    "tpl2_sysFONT_24_218_a.tpl",
+    "tpl2_sysFONT_24_219.tpl",
+    "tpl2_sysFONT_24_219_a.tpl",
+    "tpl2_sysFONT_24_220.tpl",
+    "tpl2_sysFONT_24_220_a.tpl",
+    "tpl2_sysFONT_24_221.tpl",
+    "tpl2_sysFONT_24_221_a.tpl",
+    "tpl2_sysFONT_24_222.tpl",
+    "tpl2_sysFONT_24_222_a.tpl",
+    "tpl2_sysFONT_24_223.tpl",
+    "tpl2_sysFONT_24_223_a.tpl",
+    "tpl2_sysFONT_24_224.tpl",
+    "tpl2_sysFONT_24_224_a.tpl",
+    "tpl2_sysFONT_24_225.tpl",
+    "tpl2_sysFONT_24_225_a.tpl",
+    "tpl2_sysFONT_24_226.tpl",
+    "tpl2_sysFONT_24_226_a.tpl",
+    "tpl2_sysFONT_24_227.tpl",
+    "tpl2_sysFONT_24_227_a.tpl",
+    "tpl2_sysFONT_24_228.tpl",
+    "tpl2_sysFONT_24_228_a.tpl",
+    "tpl2_sysFONT_24_229.tpl",
+    "tpl2_sysFONT_24_229_a.tpl",
+    "tpl2_sysFONT_24_230.tpl",
+    "tpl2_sysFONT_24_230_a.tpl",
+    "tpl2_sysFONT_24_231.tpl",
+    "tpl2_sysFONT_24_231_a.tpl",
+    "tpl2_sysFONT_24_232.tpl",
+    "tpl2_sysFONT_24_232_a.tpl",
+    "tpl2_sysFONT_24_233.tpl",
+    "tpl2_sysFONT_24_233_a.tpl",
+    "tpl2_sysFONT_24_234.tpl",
+    "tpl2_sysFONT_24_234_a.tpl",
+    "tpl2_sysFONT_24_235.tpl",
+    "tpl2_sysFONT_24_235_a.tpl",
+    "tpl2_sysFONT_24_236.tpl",
+    "tpl2_sysFONT_24_236_a.tpl",
+    "tpl2_sysFONT_24_237.tpl",
+    "tpl2_sysFONT_24_237_a.tpl",
+    "tpl2_sysFONT_24_238.tpl",
+    "tpl2_sysFONT_24_238_a.tpl",
+    "tpl2_sysFONT_24_239.tpl",
+    "tpl2_sysFONT_24_239_a.tpl",
+    "tpl2_sysFONT_24_240.tpl",
+    "tpl2_sysFONT_24_240_a.tpl",
+    "tpl2_sysFONT_24_241.tpl",
+    "tpl2_sysFONT_24_241_a.tpl",
+    "tpl2_sysFONT_24_242.tpl",
+    "tpl2_sysFONT_24_242_a.tpl",
+    "tpl2_sysFONT_24_243.tpl",
+    "tpl2_sysFONT_24_243_a.tpl",
+    "tpl2_sysFONT_24_244.tpl",
+    "tpl2_sysFONT_24_244_a.tpl",
+    "tpl2_sysFONT_24_245.tpl",
+    "tpl2_sysFONT_24_245_a.tpl",
+    "tpl2_sysFONT_24_246.tpl",
+    "tpl2_sysFONT_24_246_a.tpl",
+    "tpl2_sysFONT_24_247.tpl",
+    "tpl2_sysFONT_24_247_a.tpl",
+    "tpl2_sysFONT_24_248.tpl",
+    "tpl2_sysFONT_24_248_a.tpl",
+    "tpl2_sysFONT_24_249.tpl",
+    "tpl2_sysFONT_24_249_a.tpl",
+    "tpl2_sysFONT_24_250.tpl",
+    "tpl2_sysFONT_24_250_a.tpl",
+    "tpl2_sysFONT_24_251.tpl",
+    "tpl2_sysFONT_24_251_a.tpl",
+    "tpl2_sysFONT_24_252.tpl",
+    "tpl2_sysFONT_24_252_a.tpl",
+    "tpl2_sysFONT_24_253.tpl",
+    "tpl2_sysFONT_24_253_a.tpl",
+    "tpl2_sysFONT_24_254.tpl",
+    "tpl2_sysFONT_24_254_a.tpl",
+    "tpl2_sysFONT_24_255.tpl",
+    "tpl2_sysFONT_24_255_a.tpl",
+    "tpl2_sysFONT_24_256.tpl",
+    "tpl2_sysFONT_24_256_a.tpl",
+    "tpl2_sysFONT_24_257.tpl",
+    "tpl2_sysFONT_24_257_a.tpl",
+    "tpl2_sysFONT_24_258.tpl",
+    "tpl2_sysFONT_24_258_a.tpl",
+    "tpl2_sysFONT_24_259.tpl",
+    "tpl2_sysFONT_24_259_a.tpl",
+    "tpl2_sysFONT_24_260.tpl",
+    "tpl2_sysFONT_24_260_a.tpl",
+    "tpl2_sysFONT_24_261.tpl",
+    "tpl2_sysFONT_24_261_a.tpl",
+    "tpl2_sysFONT_24_262.tpl",
+    "tpl2_sysFONT_24_262_a.tpl",
+    "tpl2_sysFONT_24_263.tpl",
+    "tpl2_sysFONT_24_263_a.tpl",
+    "tpl2_sysFONT_24_264.tpl",
+    "tpl2_sysFONT_24_264_a.tpl",
+    "tpl2_sysFONT_24_265.tpl",
+    "tpl2_sysFONT_24_265_a.tpl",
+    "tpl2_sysFONT_24_266.tpl",
+    "tpl2_sysFONT_24_266_a.tpl",
+    "tpl2_sysFONT_24_267.tpl",
+    "tpl2_sysFONT_24_267_a.tpl",
+    "tpl2_sysFONT_24_268.tpl",
+    "tpl2_sysFONT_24_268_a.tpl",
+    "tpl2_sysFONT_24_269.tpl",
+    "tpl2_sysFONT_24_269_a.tpl",
+    "tpl2_sysFONT_24_270.tpl",
+    "tpl2_sysFONT_24_270_a.tpl",
+    "tpl2_sysFONT_24_271.tpl",
+    "tpl2_sysFONT_24_271_a.tpl",
+    "tpl2_sysFONT_24_272.tpl",
+    "tpl2_sysFONT_24_272_a.tpl",
+    "tpl2_sysFONT_24_273.tpl",
+    "tpl2_sysFONT_24_273_a.tpl",
+    "tpl2_sysFONT_24_274.tpl",
+    "tpl2_sysFONT_24_274_a.tpl",
+    "tpl2_sysFONT_24_275.tpl",
+    "tpl2_sysFONT_24_275_a.tpl",
+    "tpl2_sysFONT_24_276.tpl",
+    "tpl2_sysFONT_24_276_a.tpl",
+    "tpl2_sysFONT_24_277.tpl",
+    "tpl2_sysFONT_24_277_a.tpl",
+    "tpl2_sysFONT_24_278.tpl",
+    "tpl2_sysFONT_24_278_a.tpl",
+    "tpl2_sysFONT_24_279.tpl",
+    "tpl2_sysFONT_24_279_a.tpl",
+    "tpl2_sysFONT_24_280.tpl",
+    "tpl2_sysFONT_24_280_a.tpl",
+    "tpl2_sysFONT_24_281.tpl",
+    "tpl2_sysFONT_24_281_a.tpl",
+    "tpl2_sysFONT_24_282.tpl",
+    "tpl2_sysFONT_24_282_a.tpl",
+    "tpl2_sysFONT_24_283.tpl",
+    "tpl2_sysFONT_24_283_a.tpl",
+    "tpl2_sysFONT_24_284.tpl",
+    "tpl2_sysFONT_24_284_a.tpl",
+    "tpl2_sysFONT_24_285.tpl",
+    "tpl2_sysFONT_24_285_a.tpl",
+    "tpl2_sysFONT_24_286.tpl",
+    "tpl2_sysFONT_24_286_a.tpl",
+    "tpl2_sysFONT_24_287.tpl",
+    "tpl2_sysFONT_24_287_a.tpl",
+    "tpl2_sysFONT_24_288.tpl",
+    "tpl2_sysFONT_24_288_a.tpl",
+    "tpl2_sysFONT_24_289.tpl",
+    "tpl2_sysFONT_24_289_a.tpl",
+    "tpl2_sysFONT_24_290.tpl",
+    "tpl2_sysFONT_24_290_a.tpl",
+    "tpl2_sysFONT_24_291.tpl",
+    "tpl2_sysFONT_24_291_a.tpl",
+    "tpl2_sysFONT_24_292.tpl",
+    "tpl2_sysFONT_24_292_a.tpl",
+    "tpl2_sysFONT_24_293.tpl",
+    "tpl2_sysFONT_24_293_a.tpl",
+    "tpl2_sysFONT_24_294.tpl",
+    "tpl2_sysFONT_24_294_a.tpl",
+    "tpl2_sysFONT_24_295.tpl",
+    "tpl2_sysFONT_24_295_a.tpl",
+    "tpl2_sysFONT_24_296.tpl",
+    "tpl2_sysFONT_24_296_a.tpl",
+    "tpl2_sysFONT_24_297.tpl",
+    "tpl2_sysFONT_24_297_a.tpl",
+    "tpl2_sysFONT_24_298.tpl",
+    "tpl2_sysFONT_24_298_a.tpl",
+    "tpl2_sysFONT_24_299.tpl",
+    "tpl2_sysFONT_24_299_a.tpl",
+    "tpl2_sysFONT_24_300.tpl",
+    "tpl2_sysFONT_24_300_a.tpl",
+    "tpl2_sysFONT_24_301.tpl",
+    "tpl2_sysFONT_24_301_a.tpl",
+    "tpl2_sysFONT_24_302.tpl",
+    "tpl2_sysFONT_24_302_a.tpl",
+    "tpl2_sysFONT_24_303.tpl",
+    "tpl2_sysFONT_24_303_a.tpl",
+    "tpl2_sysFONT_24_304.tpl",
+    "tpl2_sysFONT_24_304_a.tpl",
+    "tpl2_sysFONT_24_305.tpl",
+    "tpl2_sysFONT_24_305_a.tpl",
+    "tpl2_sysFONT_24_306.tpl",
+    "tpl2_sysFONT_24_306_a.tpl",
+    "tpl2_sysFONT_24_307.tpl",
+    "tpl2_sysFONT_24_307_a.tpl",
+    "tpl2_sysFONT_24_308.tpl",
+    "tpl2_sysFONT_24_308_a.tpl",
+    "tpl2_sysFONT_24_309.tpl",
+    "tpl2_sysFONT_24_309_a.tpl",
+    "tpl2_sysFONT_24_310.tpl",
+    "tpl2_sysFONT_24_310_a.tpl",
+    "tpl2_sysFONT_24_311.tpl",
+    "tpl2_sysFONT_24_311_a.tpl",
+    "tpl2_sysFONT_24_312.tpl",
+    "tpl2_sysFONT_24_312_a.tpl",
+    "tpl2_sysFONT_24_313.tpl",
+    "tpl2_sysFONT_24_313_a.tpl",
+    "tpl2_sysFONT_24_314.tpl",
+    "tpl2_sysFONT_24_314_a.tpl",
+    "tpl2_sysFONT_24_315.tpl",
+    "tpl2_sysFONT_24_315_a.tpl",
+    "tpl2_sysFONT_24_316.tpl",
+    "tpl2_sysFONT_24_316_a.tpl",
+    "tpl2_sysFONT_24_317.tpl",
+    "tpl2_sysFONT_24_317_a.tpl",
+    "tpl2_sysFONT_24_318.tpl",
+    "tpl2_sysFONT_24_318_a.tpl",
+    "tpl2_sysFONT_24_319.tpl",
+    "tpl2_sysFONT_24_319_a.tpl",
+    "tpl2_sysFONT_24_320.tpl",
+    "tpl2_sysFONT_24_320_a.tpl",
+    "tpl2_sysFONT_24_321.tpl",
+    "tpl2_sysFONT_24_321_a.tpl",
+    "tpl2_sysFONT_24_322.tpl",
+    "tpl2_sysFONT_24_322_a.tpl",
+    "tpl2_sysFONT_24_323.tpl",
+    "tpl2_sysFONT_24_323_a.tpl",
+    "tpl2_sysFONT_24_324.tpl",
+    "tpl2_sysFONT_24_324_a.tpl",
+    "tpl2_sysFONT_24_325.tpl",
+    "tpl2_sysFONT_24_325_a.tpl",
+    "tpl2_sysFONT_24_326.tpl",
+    "tpl2_sysFONT_24_326_a.tpl",
+    "tpl2_sysFONT_24_327.tpl",
+    "tpl2_sysFONT_24_327_a.tpl",
+    "tpl2_sysFONT_24_328.tpl",
+    "tpl2_sysFONT_24_328_a.tpl",
+    "tpl2_sysFONT_24_329.tpl",
+    "tpl2_sysFONT_24_329_a.tpl",
+    "tpl2_sysFONT_24_330.tpl",
+    "tpl2_sysFONT_24_330_a.tpl",
+    "tpl2_sysFONT_24_331.tpl",
+    "tpl2_sysFONT_24_331_a.tpl",
+    "tpl2_sysFONT_24_332.tpl",
+    "tpl2_sysFONT_24_332_a.tpl",
+    "tpl2_sysFONT_24_333.tpl",
+    "tpl2_sysFONT_24_333_a.tpl",
+    "tpl2_sysFONT_24_334.tpl",
+    "tpl2_sysFONT_24_334_a.tpl",
+    "tpl2_sysFONT_24_335.tpl",
+    "tpl2_sysFONT_24_335_a.tpl",
+    "tpl2_sysFONT_24_336.tpl",
+    "tpl2_sysFONT_24_336_a.tpl",
+    "tpl2_sysFONT_24_337.tpl",
+    "tpl2_sysFONT_24_337_a.tpl",
+    "tpl2_sysFONT_24_338.tpl",
+    "tpl2_sysFONT_24_338_a.tpl",
+    "tpl2_sysFONT_24_339.tpl",
+    "tpl2_sysFONT_24_339_a.tpl",
+    "tpl2_sysFONT_24_340.tpl",
+    "tpl2_sysFONT_24_340_a.tpl",
+    "tpl2_sysFONT_24_341.tpl",
+    "tpl2_sysFONT_24_341_a.tpl",
+    "tpl2_sysFONT_24_342.tpl",
+    "tpl2_sysFONT_24_342_a.tpl",
+    "tpl2_sysFONT_24_343.tpl",
+    "tpl2_sysFONT_24_343_a.tpl",
+    "tpl2_sysFONT_24_344.tpl",
+    "tpl2_sysFONT_24_344_a.tpl",
+    "tpl2_sysFONT_24_345.tpl",
+    "tpl2_sysFONT_24_345_a.tpl",
+    "tpl2_sysFONT_24_346.tpl",
+    "tpl2_sysFONT_24_346_a.tpl",
+    "tpl2_sysFONT_24_347.tpl",
+    "tpl2_sysFONT_24_347_a.tpl",
+    "tpl2_sysFONT_24_348.tpl",
+    "tpl2_sysFONT_24_348_a.tpl",
+    "tpl2_sysFONT_24_349.tpl",
+    "tpl2_sysFONT_24_349_a.tpl",
+    "tpl2_sysFONT_24_350.tpl",
+    "tpl2_sysFONT_24_350_a.tpl",
+    "tpl2_sysFONT_24_351.tpl",
+    "tpl2_sysFONT_24_351_a.tpl",
+    "tpl2_sysFONT_24_352.tpl",
+    "tpl2_sysFONT_24_352_a.tpl",
+    "tpl2_sysFONT_24_353.tpl",
+    "tpl2_sysFONT_24_353_a.tpl",
+    "tpl2_sysFONT_24_354.tpl",
+    "tpl2_sysFONT_24_354_a.tpl",
+    "tpl2_sysFONT_24_355.tpl",
+    "tpl2_sysFONT_24_355_a.tpl",
+    "tpl2_sysFONT_24_356.tpl",
+    "tpl2_sysFONT_24_356_a.tpl",
+    "tpl2_sysFONT_24_357.tpl",
+    "tpl2_sysFONT_24_357_a.tpl",
+    "tpl2_sysFONT_24_358.tpl",
+    "tpl2_sysFONT_24_358_a.tpl",
+    "tpl2_sysFONT_24_359.tpl",
+    "tpl2_sysFONT_24_359_a.tpl",
+    "tpl2_sysFONT_24_360.tpl",
+    "tpl2_sysFONT_24_360_a.tpl",
+    "tpl2_sysFONT_24_361.tpl",
+    "tpl2_sysFONT_24_361_a.tpl",
+    "tpl2_sysFONT_24_362.tpl",
+    "tpl2_sysFONT_24_362_a.tpl",
+    "tpl2_sysFONT_24_363.tpl",
+    "tpl2_sysFONT_24_363_a.tpl",
+    "tpl2_sysFONT_24_364.tpl",
+    "tpl2_sysFONT_24_364_a.tpl",
+    "tpl2_sysFONT_24_365.tpl",
+    "tpl2_sysFONT_24_365_a.tpl",
+    "tpl2_sysFONT_24_366.tpl",
+    "tpl2_sysFONT_24_366_a.tpl",
+    "tpl2_sysFONT_24_367.tpl",
+    "tpl2_sysFONT_24_367_a.tpl",
+    "tpl2_sysFONT_24_368.tpl",
+    "tpl2_sysFONT_24_368_a.tpl",
+    "tpl2_sysFONT_24_369.tpl",
+    "tpl2_sysFONT_24_369_a.tpl",
+    "tpl2_sysFONT_24_370.tpl",
+    "tpl2_sysFONT_24_370_a.tpl",
+    "tpl2_sysFONT_24_371.tpl",
+    "tpl2_sysFONT_24_371_a.tpl",
+    "tpl2_sysFONT_24_372.tpl",
+    "tpl2_sysFONT_24_372_a.tpl",
+    "tpl2_sysFONT_24_373.tpl",
+    "tpl2_sysFONT_24_373_a.tpl",
+    "tpl2_sysFONT_24_374.tpl",
+    "tpl2_sysFONT_24_374_a.tpl",
+    "tpl2_sysFONT_24_375.tpl",
+    "tpl2_sysFONT_24_375_a.tpl",
+    "tpl2_sysFONT_24_376.tpl",
+    "tpl2_sysFONT_24_376_a.tpl",
+    "tpl2_sysFONT_24_377.tpl",
+    "tpl2_sysFONT_24_377_a.tpl",
+    "tpl2_sysFONT_24_378.tpl",
+    "tpl2_sysFONT_24_378_a.tpl",
+    "tpl2_sysFONT_24_379.tpl",
+    "tpl2_sysFONT_24_379_a.tpl",
+    "tpl2_sysFONT_24_380.tpl",
+    "tpl2_sysFONT_24_380_a.tpl",
+    "tpl2_sysFONT_24_381.tpl",
+    "tpl2_sysFONT_24_381_a.tpl",
+    "tpl2_sysFONT_24_382.tpl",
+    "tpl2_sysFONT_24_382_a.tpl",
+    "tpl2_sysFONT_24_383.tpl",
+    "tpl2_sysFONT_24_383_a.tpl",
+    "tpl2_sysFONT_24_384.tpl",
+    "tpl2_sysFONT_24_384_a.tpl",
+    "tpl2_sysFONT_24_385.tpl",
+    "tpl2_sysFONT_24_385_a.tpl",
+    "tpl2_sysFONT_24_386.tpl",
+    "tpl2_sysFONT_24_386_a.tpl",
+    "tpl2_sysFONT_24_387.tpl",
+    "tpl2_sysFONT_24_387_a.tpl",
+    "tpl2_sysFONT_24_388.tpl",
+    "tpl2_sysFONT_24_388_a.tpl",
+    "tpl2_sysFONT_24_389.tpl",
+    "tpl2_sysFONT_24_389_a.tpl",
+    "tpl2_sysFONT_24_390.tpl",
+    "tpl2_sysFONT_24_390_a.tpl",
+    "tpl2_sysFONT_24_391.tpl",
+    "tpl2_sysFONT_24_391_a.tpl",
+    "tpl2_sysFONT_24_392.tpl",
+    "tpl2_sysFONT_24_392_a.tpl",
+    "tpl2_sysFONT_24_393.tpl",
+    "tpl2_sysFONT_24_393_a.tpl",
+    "tpl2_sysFONT_24_394.tpl",
+    "tpl2_sysFONT_24_394_a.tpl",
+    "tpl2_sysFONT_24_395.tpl",
+    "tpl2_sysFONT_24_395_a.tpl",
+    "tpl2_sysFONT_24_396.tpl",
+    "tpl2_sysFONT_24_396_a.tpl",
+    "tpl2_sysFONT_24_397.tpl",
+    "tpl2_sysFONT_24_397_a.tpl",
+    "tpl2_sysFONT_24_398.tpl",
+    "tpl2_sysFONT_24_398_a.tpl",
+    "tpl2_sysFONT_24_399.tpl",
+    "tpl2_sysFONT_24_399_a.tpl",
+    "tpl2_sysFONT_24_400.tpl",
+    "tpl2_sysFONT_24_400_a.tpl",
+    "tpl2_sysFONT_24_401.tpl",
+    "tpl2_sysFONT_24_401_a.tpl",
+    "tpl2_sysFONT_24_402.tpl",
+    "tpl2_sysFONT_24_402_a.tpl",
+    "tpl2_sysFONT_24_403.tpl",
+    "tpl2_sysFONT_24_403_a.tpl",
+    "tpl2_sysFONT_24_404.tpl",
+    "tpl2_sysFONT_24_404_a.tpl",
+    "tpl2_sysFONT_24_405.tpl",
+    "tpl2_sysFONT_24_405_a.tpl",
+    "tpl2_sysFONT_24_406.tpl",
+    "tpl2_sysFONT_24_406_a.tpl",
+    "tpl2_sysFONT_24_407.tpl",
+    "tpl2_sysFONT_24_407_a.tpl",
+    "tpl2_sysFONT_24_408.tpl",
+    "tpl2_sysFONT_24_408_a.tpl",
+    "tpl2_sysFONT_24_409.tpl",
+    "tpl2_sysFONT_24_409_a.tpl",
+    "tpl2_sysFONT_24_410.tpl",
+    "tpl2_sysFONT_24_410_a.tpl",
+    "tpl2_sysFONT_24_411.tpl",
+    "tpl2_sysFONT_24_411_a.tpl",
+    "tpl2_sysFONT_24_412.tpl",
+    "tpl2_sysFONT_24_412_a.tpl",
+    "tpl2_sysFONT_24_413.tpl",
+    "tpl2_sysFONT_24_413_a.tpl",
+    "tpl2_sysFONT_24_414.tpl",
+    "tpl2_sysFONT_24_414_a.tpl",
+    "tpl2_sysFONT_24_415.tpl",
+    "tpl2_sysFONT_24_415_a.tpl",
+    "tpl2_sysFONT_24_416.tpl",
+    "tpl2_sysFONT_24_416_a.tpl",
+    "tpl2_sysFONT_24_417.tpl",
+    "tpl2_sysFONT_24_417_a.tpl",
+    "tpl2_sysFONT_24_418.tpl",
+    "tpl2_sysFONT_24_418_a.tpl",
+    "tpl2_sysFONT_24_419.tpl",
+    "tpl2_sysFONT_24_419_a.tpl",
+    "tpl2_sysFONT_24_420.tpl",
+    "tpl2_sysFONT_24_420_a.tpl",
+    "tpl2_sysFONT_24_421.tpl",
+    "tpl2_sysFONT_24_421_a.tpl",
+    "tpl2_sysFONT_24_422.tpl",
+    "tpl2_sysFONT_24_422_a.tpl",
+    "tpl2_sysFONT_24_423.tpl",
+    "tpl2_sysFONT_24_423_a.tpl",
+    "tpl2_sysFONT_24_424.tpl",
+    "tpl2_sysFONT_24_424_a.tpl",
+    "tpl2_sysFONT_24_425.tpl",
+    "tpl2_sysFONT_24_425_a.tpl",
+    "tpl2_sysFONT_24_426.tpl",
+    "tpl2_sysFONT_24_426_a.tpl",
+    "tpl2_sysFONT_24_427.tpl",
+    "tpl2_sysFONT_24_427_a.tpl",
+    "tpl2_sysFONT_24_428.tpl",
+    "tpl2_sysFONT_24_428_a.tpl",
+    "tpl2_sysFONT_24_429.tpl",
+    "tpl2_sysFONT_24_429_a.tpl",
+    "tpl2_sysFONT_24_430.tpl",
+    "tpl2_sysFONT_24_430_a.tpl",
+    "tpl2_sysFONT_24_431.tpl",
+    "tpl2_sysFONT_24_431_a.tpl",
+    "tpl2_sysFONT_24_432.tpl",
+    "tpl2_sysFONT_24_432_a.tpl",
+    "tpl2_sysFONT_24_433.tpl",
+    "tpl2_sysFONT_24_433_a.tpl",
+    "tpl2_sysFONT_24_434.tpl",
+    "tpl2_sysFONT_24_434_a.tpl",
+    "tpl2_sysFONT_24_435.tpl",
+    "tpl2_sysFONT_24_435_a.tpl",
+    "tpl2_sysFONT_24_436.tpl",
+    "tpl2_sysFONT_24_436_a.tpl",
+    "tpl2_sysFONT_24_437.tpl",
+    "tpl2_sysFONT_24_437_a.tpl",
+    "tpl2_sysFONT_24_438.tpl",
+    "tpl2_sysFONT_24_438_a.tpl",
+    "tpl2_sysFONT_24_439.tpl",
+    "tpl2_sysFONT_24_439_a.tpl",
+    "tpl2_sysFONT_24_440.tpl",
+    "tpl2_sysFONT_24_440_a.tpl",
+    "tpl2_sysFONT_24_441.tpl",
+    "tpl2_sysFONT_24_441_a.tpl",
+    "tpl2_sysFONT_24_442.tpl",
+    "tpl2_sysFONT_24_442_a.tpl",
+    "tpl2_sysFONT_24_443.tpl",
+    "tpl2_sysFONT_24_443_a.tpl",
+    "tpl2_sysFONT_24_444.tpl",
+    "tpl2_sysFONT_24_444_a.tpl",
+    "tpl2_sysFONT_24_445.tpl",
+    "tpl2_sysFONT_24_445_a.tpl",
+    "tpl2_sysFONT_24_446.tpl",
+    "tpl2_sysFONT_24_446_a.tpl",
+    "tpl2_sysFONT_24_447.tpl",
+    "tpl2_sysFONT_24_447_a.tpl",
+    "tpl2_sysFONT_24_448.tpl",
+    "tpl2_sysFONT_24_448_a.tpl",
+    "tpl2_sysFONT_24_449.tpl",
+    "tpl2_sysFONT_24_449_a.tpl",
+    "tpl2_sysFONT_24_450.tpl",
+    "tpl2_sysFONT_24_450_a.tpl",
+    "tpl2_sysFONT_24_451.tpl",
+    "tpl2_sysFONT_24_451_a.tpl",
+    "tpl2_sysFONT_24_452.tpl",
+    "tpl2_sysFONT_24_452_a.tpl",
+    "tpl2_sysFONT_24_453.tpl",
+    "tpl2_sysFONT_24_453_a.tpl",
+    "tpl2_sysFONT_24_454.tpl",
+    "tpl2_sysFONT_24_454_a.tpl",
+    "tpl2_sysFONT_24_455.tpl",
+    "tpl2_sysFONT_24_455_a.tpl",
+    "tpl2_sysFONT_24_456.tpl",
+    "tpl2_sysFONT_24_456_a.tpl",
+    "tpl2_sysFONT_24_457.tpl",
+    "tpl2_sysFONT_24_457_a.tpl",
+    "tpl2_sysFONT_24_458.tpl",
+    "tpl2_sysFONT_24_458_a.tpl",
+    "tpl2_sysFONT_24_459.tpl",
+    "tpl2_sysFONT_24_459_a.tpl",
+    "tpl2_sysFONT_24_460.tpl",
+    "tpl2_sysFONT_24_460_a.tpl",
+    "tpl2_sysFONT_24_461.tpl",
+    "tpl2_sysFONT_24_461_a.tpl",
+    "tpl2_sysFONT_24_462.tpl",
+    "tpl2_sysFONT_24_462_a.tpl",
+    "tpl2_sysFONT_24_463.tpl",
+    "tpl2_sysFONT_24_463_a.tpl",
+    "tpl2_sysFONT_24_464.tpl",
+    "tpl2_sysFONT_24_464_a.tpl",
+    "tpl2_sysFONT_24_465.tpl",
+    "tpl2_sysFONT_24_465_a.tpl",
+    "tpl2_sysFONT_24_466.tpl",
+    "tpl2_sysFONT_24_466_a.tpl",
+    "tpl2_sysFONT_24_467.tpl",
+    "tpl2_sysFONT_24_467_a.tpl",
+    "tpl2_sysFONT_24_468.tpl",
+    "tpl2_sysFONT_24_468_a.tpl",
+    "tpl2_sysFONT_24_469.tpl",
+    "tpl2_sysFONT_24_469_a.tpl",
+    "tpl2_sysFONT_24_470.tpl",
+    "tpl2_sysFONT_24_470_a.tpl",
+    "tpl2_sysFONT_24_471.tpl",
+    "tpl2_sysFONT_24_471_a.tpl",
+    "tpl2_sysFONT_24_472.tpl",
+    "tpl2_sysFONT_24_472_a.tpl",
+    "tpl2_sysFONT_24_473.tpl",
+    "tpl2_sysFONT_24_473_a.tpl",
+    "tpl2_sysFONT_24_474.tpl",
+    "tpl2_sysFONT_24_474_a.tpl",
+    "tpl2_sysFONT_24_475.tpl",
+    "tpl2_sysFONT_24_475_a.tpl",
+    "tpl2_sysFONT_24_476.tpl",
+    "tpl2_sysFONT_24_476_a.tpl",
+    "tpl2_sysFONT_24_477.tpl",
+    "tpl2_sysFONT_24_477_a.tpl",
+    "tpl2_sysFONT_24_478.tpl",
+    "tpl2_sysFONT_24_478_a.tpl",
+    "tpl2_sysFONT_24_479.tpl",
+    "tpl2_sysFONT_24_479_a.tpl",
+    "tpl2_sysFONT_24_480.tpl",
+    "tpl2_sysFONT_24_480_a.tpl",
+    "tpl2_sysFONT_24_481.tpl",
+    "tpl2_sysFONT_24_481_a.tpl",
+    "tpl2_sysFONT_24_482.tpl",
+    "tpl2_sysFONT_24_482_a.tpl",
+    "tpl2_sysFONT_24_483.tpl",
+    "tpl2_sysFONT_24_483_a.tpl",
+    "tpl2_sysFONT_24_484.tpl",
+    "tpl2_sysFONT_24_484_a.tpl",
+    "tpl2_sysFONT_24_485.tpl",
+    "tpl2_sysFONT_24_485_a.tpl",
+    "tpl2_sysFONT_24_486.tpl",
+    "tpl2_sysFONT_24_486_a.tpl",
+    "tpl2_sysFONT_24_487.tpl",
+    "tpl2_sysFONT_24_487_a.tpl",
+    "tpl2_sysFONT_24_488.tpl",
+    "tpl2_sysFONT_24_488_a.tpl",
+    "tpl2_sysFONT_24_489.tpl",
+    "tpl2_sysFONT_24_489_a.tpl",
+    "tpl2_sysFONT_24_490.tpl",
+    "tpl2_sysFONT_24_490_a.tpl",
+    "tpl2_sysFONT_24_491.tpl",
+    "tpl2_sysFONT_24_491_a.tpl",
+    "tpl2_sysFONT_24_492.tpl",
+    "tpl2_sysFONT_24_492_a.tpl",
+    "tpl2_sysFONT_24_493.tpl",
+    "tpl2_sysFONT_24_493_a.tpl",
+    "tpl2_sysFONT_24_494.tpl",
+    "tpl2_sysFONT_24_494_a.tpl",
+    "tpl2_sysFONT_24_495.tpl",
+    "tpl2_sysFONT_24_495_a.tpl",
+    "tpl2_sysFONT_24_496.tpl",
+    "tpl2_sysFONT_24_496_a.tpl",
+    "tpl2_sysFONT_24_497.tpl",
+    "tpl2_sysFONT_24_497_a.tpl",
+    "tpl2_sysFONT_24_498.tpl",
+    "tpl2_sysFONT_24_498_a.tpl",
+    "tpl2_sysFONT_24_499.tpl",
+    "tpl2_sysFONT_24_499_a.tpl",
+    "tpl2_sysFONT_24_500.tpl",
+    "tpl2_sysFONT_24_500_a.tpl",
+    "tpl2_sysFONT_24_501.tpl",
+    "tpl2_sysFONT_24_501_a.tpl",
+    "tpl2_sysFONT_24_502.tpl",
+    "tpl2_sysFONT_24_502_a.tpl",
+    "tpl2_sysFONT_24_503.tpl",
+    "tpl2_sysFONT_24_503_a.tpl",
+    "tpl2_sysFONT_24_504.tpl",
+    "tpl2_sysFONT_24_504_a.tpl",
+    "tpl2_sysFONT_24_505.tpl",
+    "tpl2_sysFONT_24_505_a.tpl",
+    "tpl2_sysFONT_24_506.tpl",
+    "tpl2_sysFONT_24_506_a.tpl",
+    "tpl2_sysFONT_24_507.tpl",
+    "tpl2_sysFONT_24_507_a.tpl",
+    "tpl2_sysFONT_24_508.tpl",
+    "tpl2_sysFONT_24_508_a.tpl",
+    "tpl2_sysFONT_24_509.tpl",
+    "tpl2_sysFONT_24_509_a.tpl",
+    "tpl2_sysFONT_24_510.tpl",
+    "tpl2_sysFONT_24_510_a.tpl",
+    "tpl2_sysFONT_24_511.tpl",
+    "tpl2_sysFONT_24_511_a.tpl",
+    "tpl2_sysFONT_24_512.tpl",
+    "tpl2_sysFONT_24_512_a.tpl",
+    "tpl2_sysFONT_24_513.tpl",
+    "tpl2_sysFONT_24_513_a.tpl",
+    "tpl2_sysFONT_24_514.tpl",
+    "tpl2_sysFONT_24_514_a.tpl",
+    "tpl2_sysFONT_24_515.tpl",
+    "tpl2_sysFONT_24_515_a.tpl",
+    "tpl2_sysFONT_24_516.tpl",
+    "tpl2_sysFONT_24_516_a.tpl",
+    "tpl2_sysFONT_24_517.tpl",
+    "tpl2_sysFONT_24_517_a.tpl",
+    "tpl2_sysFONT_24_518.tpl",
+    "tpl2_sysFONT_24_518_a.tpl",
+    "tpl2_sysFONT_24_519.tpl",
+    "tpl2_sysFONT_24_519_a.tpl",
+    "tpl2_sysFONT_24_520.tpl",
+    "tpl2_sysFONT_24_520_a.tpl",
+    "tpl2_sysFONT_24_521.tpl",
+    "tpl2_sysFONT_24_521_a.tpl",
+    "tpl2_sysFONT_24_522.tpl",
+    "tpl2_sysFONT_24_522_a.tpl",
+    "tpl2_sysFONT_24_523.tpl",
+    "tpl2_sysFONT_24_523_a.tpl",
+    "tpl2_sysFONT_24_524.tpl",
+    "tpl2_sysFONT_24_524_a.tpl",
+    "tpl2_sysFONT_24_525.tpl",
+    "tpl2_sysFONT_24_525_a.tpl",
+    "tpl2_sysFONT_24_526.tpl",
+    "tpl2_sysFONT_24_526_a.tpl",
+    "tpl2_sysFONT_24_527.tpl",
+    "tpl2_sysFONT_24_527_a.tpl",
+    "tpl2_sysFONT_24_528.tpl",
+    "tpl2_sysFONT_24_528_a.tpl",
+    "tpl2_sysFONT_24_529.tpl",
+    "tpl2_sysFONT_24_529_a.tpl",
+    "tpl2_sysFONT_24_530.tpl",
+    "tpl2_sysFONT_24_530_a.tpl",
+    "tpl2_sysFONT_24_531.tpl",
+    "tpl2_sysFONT_24_531_a.tpl",
+    "tpl2_sysFONT_24_532.tpl",
+    "tpl2_sysFONT_24_532_a.tpl",
+    "tpl2_sysFONT_24_533.tpl",
+    "tpl2_sysFONT_24_533_a.tpl",
+    "tpl2_sysFONT_24_534.tpl",
+    "tpl2_sysFONT_24_534_a.tpl",
+    "tpl2_sysFONT_24_535.tpl",
+    "tpl2_sysFONT_24_535_a.tpl",
+    "tpl2_sysFONT_24_536.tpl",
+    "tpl2_sysFONT_24_536_a.tpl",
+    "tpl2_sysFONT_24_537.tpl",
+    "tpl2_sysFONT_24_537_a.tpl",
+    "tpl2_sysFONT_24_538.tpl",
+    "tpl2_sysFONT_24_538_a.tpl",
+    "tpl2_sysFONT_24_539.tpl",
+    "tpl2_sysFONT_24_539_a.tpl",
+    "tpl2_sysFONT_24_540.tpl",
+    "tpl2_sysFONT_24_540_a.tpl",
+    "tpl2_sysFONT_24_541.tpl",
+    "tpl2_sysFONT_24_541_a.tpl",
+    "tpl2_sysFONT_24_542.tpl",
+    "tpl2_sysFONT_24_542_a.tpl",
+    "tpl2_sysFONT_24_543.tpl",
+    "tpl2_sysFONT_24_543_a.tpl",
+    "tpl2_sysFONT_24_544.tpl",
+    "tpl2_sysFONT_24_544_a.tpl",
+    "tpl2_sysFONT_24_545.tpl",
+    "tpl2_sysFONT_24_545_a.tpl",
+    "tpl2_sysFONT_24_546.tpl",
+    "tpl2_sysFONT_24_546_a.tpl",
+    "tpl2_sysFONT_24_547.tpl",
+    "tpl2_sysFONT_24_547_a.tpl",
+    "tpl2_sysFONT_24_548.tpl",
+    "tpl2_sysFONT_24_548_a.tpl",
+    "tpl2_sysFONT_24_549.tpl",
+    "tpl2_sysFONT_24_549_a.tpl",
+    "tpl2_sysFONT_24_550.tpl",
+    "tpl2_sysFONT_24_550_a.tpl",
+    "tpl2_sysFONT_24_551.tpl",
+    "tpl2_sysFONT_24_551_a.tpl",
+    "tpl2_sysFONT_24_552.tpl",
+    "tpl2_sysFONT_24_552_a.tpl",
+    "tpl2_sysFONT_24_553.tpl",
+    "tpl2_sysFONT_24_553_a.tpl",
+    "tpl2_sysFONT_24_554.tpl",
+    "tpl2_sysFONT_24_554_a.tpl",
+    "tpl2_sysFONT_24_555.tpl",
+    "tpl2_sysFONT_24_555_a.tpl",
+    "tpl2_sysFONT_24_556.tpl",
+    "tpl2_sysFONT_24_556_a.tpl",
+    "tpl2_sysFONT_24_557.tpl",
+    "tpl2_sysFONT_24_557_a.tpl",
+    "tpl2_sysFONT_24_558.tpl",
+    "tpl2_sysFONT_24_558_a.tpl",
+    "tpl2_sysFONT_24_559.tpl",
+    "tpl2_sysFONT_24_559_a.tpl",
+    "tpl2_sysFONT_24_560.tpl",
+    "tpl2_sysFONT_24_560_a.tpl",
+    "tpl2_sysFONT_24_561.tpl",
+    "tpl2_sysFONT_24_561_a.tpl",
+    "tpl2_sysFONT_24_562.tpl",
+    "tpl2_sysFONT_24_562_a.tpl",
+    "tpl2_sysFONT_24_563.tpl",
+    "tpl2_sysFONT_24_563_a.tpl",
+    "tpl2_sysFONT_24_564.tpl",
+    "tpl2_sysFONT_24_564_a.tpl",
+    "tpl2_sysFONT_24_565.tpl",
+    "tpl2_sysFONT_24_565_a.tpl",
+    "tpl2_sysFONT_24_566.tpl",
+    "tpl2_sysFONT_24_566_a.tpl",
+    "tpl2_sysFONT_24_567.tpl",
+    "tpl2_sysFONT_24_567_a.tpl",
+    "tpl2_sysFONT_24_568.tpl",
+    "tpl2_sysFONT_24_568_a.tpl",
+    "tpl2_sysFONT_24_569.tpl",
+    "tpl2_sysFONT_24_569_a.tpl",
+    "tpl2_sysFONT_24_570.tpl",
+    "tpl2_sysFONT_24_570_a.tpl",
+    "tpl2_sysFONT_24_571.tpl",
+    "tpl2_sysFONT_24_571_a.tpl",
+    "tpl2_sysFONT_24_572.tpl",
+    "tpl2_sysFONT_24_572_a.tpl",
+    "tpl2_sysFONT_24_573.tpl",
+    "tpl2_sysFONT_24_573_a.tpl",
+    "tpl2_sysFONT_24_574.tpl",
+    "tpl2_sysFONT_24_574_a.tpl",
+    "tpl2_sysFONT_24_575.tpl",
+    "tpl2_sysFONT_24_575_a.tpl",
+    "tpl2_sysFONT_24_576.tpl",
+    "tpl2_sysFONT_24_576_a.tpl",
+    "tpl2_sysFONT_24_577.tpl",
+    "tpl2_sysFONT_24_577_a.tpl",
+    "tpl2_sysFONT_24_578.tpl",
+    "tpl2_sysFONT_24_578_a.tpl",
+    "tpl2_sysFONT_24_579.tpl",
+    "tpl2_sysFONT_24_579_a.tpl",
+    "tpl2_sysFONT_24_580.tpl",
+    "tpl2_sysFONT_24_580_a.tpl",
+    "tpl2_sysFONT_24_581.tpl",
+    "tpl2_sysFONT_24_581_a.tpl",
+    "tpl2_sysFONT_24_582.tpl",
+    "tpl2_sysFONT_24_582_a.tpl",
+    "tpl2_sysFONT_24_583.tpl",
+    "tpl2_sysFONT_24_583_a.tpl",
+    "tpl2_sysFONT_24_584.tpl",
+    "tpl2_sysFONT_24_584_a.tpl",
+    "tpl2_sysFONT_24_585.tpl",
+    "tpl2_sysFONT_24_585_a.tpl",
+    "tpl2_sysFONT_24_586.tpl",
+    "tpl2_sysFONT_24_586_a.tpl",
+    "tpl2_sysFONT_24_587.tpl",
+    "tpl2_sysFONT_24_587_a.tpl",
+    "tpl2_sysFONT_24_588.tpl",
+    "tpl2_sysFONT_24_588_a.tpl",
+    "tpl2_sysFONT_24_589.tpl",
+    "tpl2_sysFONT_24_589_a.tpl",
+    "tpl2_sysFONT_24_590.tpl",
+    "tpl2_sysFONT_24_590_a.tpl",
+    "tpl2_sysFONT_24_591.tpl",
+    "tpl2_sysFONT_24_591_a.tpl",
+    "tpl2_sysFONT_24_592.tpl",
+    "tpl2_sysFONT_24_592_a.tpl",
+    "tpl2_sysFONT_24_593.tpl",
+    "tpl2_sysFONT_24_593_a.tpl",
+    "tpl2_sysFONT_24_594.tpl",
+    "tpl2_sysFONT_24_594_a.tpl",
+    "tpl2_sysFONT_24_595.tpl",
+    "tpl2_sysFONT_24_595_a.tpl",
+    "tpl2_sysFONT_24_596.tpl",
+    "tpl2_sysFONT_24_596_a.tpl",
+    "tpl2_sysFONT_24_597.tpl",
+    "tpl2_sysFONT_24_597_a.tpl",
+    "tpl2_sysFONT_24_598.tpl",
+    "tpl2_sysFONT_24_598_a.tpl",
+    "tpl2_sysFONT_24_599.tpl",
+    "tpl2_sysFONT_24_599_a.tpl",
+    "tpl2_sysFONT_24_600.tpl",
+    "tpl2_sysFONT_24_600_a.tpl",
+    "tpl2_sysFONT_24_601.tpl",
+    "tpl2_sysFONT_24_601_a.tpl",
+    "tpl2_sysFONT_24_602.tpl",
+    "tpl2_sysFONT_24_602_a.tpl",
+    "tpl2_sysFONT_24_603.tpl",
+    "tpl2_sysFONT_24_603_a.tpl",
+    "tpl2_sysFONT_24_604.tpl",
+    "tpl2_sysFONT_24_604_a.tpl",
+    "tpl2_sysFONT_24_605.tpl",
+    "tpl2_sysFONT_24_605_a.tpl",
+    "tpl2_sysFONT_24_606.tpl",
+    "tpl2_sysFONT_24_606_a.tpl",
+    "tpl2_sysFONT_24_607.tpl",
+    "tpl2_sysFONT_24_607_a.tpl",
+    "tpl2_sysFONT_24_608.tpl",
+    "tpl2_sysFONT_24_608_a.tpl",
+    "tpl2_sysFONT_24_609.tpl",
+    "tpl2_sysFONT_24_609_a.tpl",
+    "tpl2_sysFONT_24_610.tpl",
+    "tpl2_sysFONT_24_610_a.tpl",
+    "tpl2_sysFONT_24_611.tpl",
+    "tpl2_sysFONT_24_611_a.tpl",
+    "tpl2_sysFONT_24_612.tpl",
+    "tpl2_sysFONT_24_612_a.tpl",
+    "tpl2_sysFONT_24_613.tpl",
+    "tpl2_sysFONT_24_613_a.tpl",
+    "tpl2_sysFONT_24_614.tpl",
+    "tpl2_sysFONT_24_614_a.tpl",
+    "tpl2_sysFONT_24_615.tpl",
+    "tpl2_sysFONT_24_615_a.tpl",
+    "tpl2_sysFONT_24_616.tpl",
+    "tpl2_sysFONT_24_616_a.tpl",
+    "tpl2_sysFONT_24_617.tpl",
+    "tpl2_sysFONT_24_617_a.tpl",
+    "tpl2_sysFONT_24_618.tpl",
+    "tpl2_sysFONT_24_618_a.tpl",
+    "tpl2_sysFONT_24_619.tpl",
+    "tpl2_sysFONT_24_619_a.tpl",
+    "tpl2_sysFONT_24_620.tpl",
+    "tpl2_sysFONT_24_620_a.tpl",
+    "tpl2_sysFONT_24_621.tpl",
+    "tpl2_sysFONT_24_621_a.tpl",
+    "tpl2_sysFONT_24_622.tpl",
+    "tpl2_sysFONT_24_622_a.tpl",
+    "tpl2_sysFONT_24_623.tpl",
+    "tpl2_sysFONT_24_623_a.tpl",
+    "tpl2_sysFONT_24_624.tpl",
+    "tpl2_sysFONT_24_624_a.tpl",
+    "tpl2_sysFONT_24_625.tpl",
+    "tpl2_sysFONT_24_625_a.tpl",
+    "tpl2_sysFONT_24_626.tpl",
+    "tpl2_sysFONT_24_626_a.tpl",
+    "tpl2_sysFONT_24_627.tpl",
+    "tpl2_sysFONT_24_627_a.tpl",
+    "tpl2_sysFONT_24_628.tpl",
+    "tpl2_sysFONT_24_628_a.tpl",
+    "tpl2_sysFONT_24_629.tpl",
+    "tpl2_sysFONT_24_629_a.tpl",
+    "tpl2_sysFONT_24_630.tpl",
+    "tpl2_sysFONT_24_630_a.tpl",
+    "tpl2_sysFONT_24_631.tpl",
+    "tpl2_sysFONT_24_631_a.tpl",
+    "tpl2_sysFONT_24_632.tpl",
+    "tpl2_sysFONT_24_632_a.tpl",
+    "tpl2_sysFONT_24_633.tpl",
+    "tpl2_sysFONT_24_633_a.tpl",
+    "tpl2_sysFONT_24_634.tpl",
+    "tpl2_sysFONT_24_634_a.tpl",
+    "tpl2_sysFONT_24_635.tpl",
+    "tpl2_sysFONT_24_635_a.tpl",
+    "tpl2_sysFONT_24_636.tpl",
+    "tpl2_sysFONT_24_636_a.tpl",
+    "tpl2_sysFONT_24_637.tpl",
+    "tpl2_sysFONT_24_637_a.tpl",
+    "tpl2_sysFONT_24_638.tpl",
+    "tpl2_sysFONT_24_638_a.tpl",
+    "tpl2_sysFONT_24_639.tpl",
+    "tpl2_sysFONT_24_639_a.tpl",
+    "tpl2_sysFONT_24_640.tpl",
+    "tpl2_sysFONT_24_640_a.tpl",
+    "tpl2_sysFONT_24_641.tpl",
+    "tpl2_sysFONT_24_641_a.tpl",
+    "tpl2_sysFONT_24_642.tpl",
+    "tpl2_sysFONT_24_642_a.tpl",
+    "tpl2_sysFONT_24_643.tpl",
+    "tpl2_sysFONT_24_643_a.tpl",
+    "tpl2_sysFONT_24_644.tpl",
+    "tpl2_sysFONT_24_644_a.tpl",
+    "tpl2_sysFONT_24_645.tpl",
+    "tpl2_sysFONT_24_645_a.tpl",
+    "tpl2_sysFONT_24_646.tpl",
+    "tpl2_sysFONT_24_646_a.tpl",
+    "tpl2_sysFONT_24_647.tpl",
+    "tpl2_sysFONT_24_647_a.tpl",
+    "tpl2_sysFONT_24_648.tpl",
+    "tpl2_sysFONT_24_648_a.tpl",
+    "tpl2_sysFONT_24_649.tpl",
+    "tpl2_sysFONT_24_649_a.tpl",
+    "tpl2_sysFONT_24_650.tpl",
+    "tpl2_sysFONT_24_650_a.tpl",
+    "tpl2_sysFONT_24_651.tpl",
+    "tpl2_sysFONT_24_651_a.tpl",
+    "tpl2_sysFONT_24_652.tpl",
+    "tpl2_sysFONT_24_652_a.tpl",
+    "tpl2_sysFONT_24_653.tpl",
+    "tpl2_sysFONT_24_653_a.tpl",
+    "tpl2_sysFONT_24_654.tpl",
+    "tpl2_sysFONT_24_654_a.tpl",
+    "tpl2_sysFONT_64_000.tpl",
+    "tpl2_sysFONT_64_000_a.tpl",
+    "tpl2_sysFONT_64_001.tpl",
+    "tpl2_sysFONT_64_001_a.tpl",
+    "tpl2_sysFONT_64_002.tpl",
+    "tpl2_sysFONT_64_002_a.tpl",
+    "tpl2_sysFONT_64_003.tpl",
+    "tpl2_sysFONT_64_003_a.tpl",
+    "tpl2_sysFONT_64_004.tpl",
+    "tpl2_sysFONT_64_004_a.tpl",
+    "tpl2_sysFONT_64_005.tpl",
+    "tpl2_sysFONT_64_005_a.tpl",
+    "tpl2_sysFONT_64_006.tpl",
+    "tpl2_sysFONT_64_006_a.tpl",
+    "tpl2_sysFONT_64_007.tpl",
+    "tpl2_sysFONT_64_007_a.tpl",
+    "tpl2_sysFONT_64_008.tpl",
+    "tpl2_sysFONT_64_008_a.tpl",
+    "tpl2_sysFONT_64_009.tpl",
+    "tpl2_sysFONT_64_009_a.tpl",
+    "tpl2_sysFONT_64_010.tpl",
+    "tpl2_sysFONT_64_010_a.tpl",
+    "tpl2_sysFONT_64_011.tpl",
+    "tpl2_sysFONT_64_011_a.tpl",
+    "tpl2_sysFONT_64_012.tpl",
+    "tpl2_sysFONT_64_012_a.tpl",
+    "tpl2_sysFONT_64_013.tpl",
+    "tpl2_sysFONT_64_013_a.tpl",
+    "tpl2_sysFONT_64_014.tpl",
+    "tpl2_sysFONT_64_014_a.tpl",
+    "tpl2_sysFONT_64_015.tpl",
+    "tpl2_sysFONT_64_015_a.tpl",
+    "tpl2_sysFONT_64_016.tpl",
+    "tpl2_sysFONT_64_016_a.tpl",
+    "tpl2_sysFONT_64_017.tpl",
+    "tpl2_sysFONT_64_017_a.tpl",
+    "tpl2_sysFONT_64_018.tpl",
+    "tpl2_sysFONT_64_018_a.tpl",
+    "tpl2_sysFONT_64_019.tpl",
+    "tpl2_sysFONT_64_019_a.tpl",
+    "tpl2_sysFONT_64_020.tpl",
+    "tpl2_sysFONT_64_020_a.tpl",
+    "tpl2_sysFONT_64_021.tpl",
+    "tpl2_sysFONT_64_021_a.tpl",
+    "tpl2_sysFONT_64_022.tpl",
+    "tpl2_sysFONT_64_022_a.tpl",
+    "tpl2_sysFONT_64_023.tpl",
+    "tpl2_sysFONT_64_023_a.tpl",
+    "tpl2_sysFONT_64_024.tpl",
+    "tpl2_sysFONT_64_024_a.tpl",
+    "tpl2_sysFONT_64_025.tpl",
+    "tpl2_sysFONT_64_025_a.tpl",
+    "tpl2_sysFONT_64_026.tpl",
+    "tpl2_sysFONT_64_026_a.tpl",
+    "tpl2_sysFONT_64_027.tpl",
+    "tpl2_sysFONT_64_027_a.tpl",
+    "tpl2_sysFONT_64_028.tpl",
+    "tpl2_sysFONT_64_028_a.tpl",
+    "tpl2_sysFONT_64_029.tpl",
+    "tpl2_sysFONT_64_029_a.tpl",
+    "tpl2_sysFONT_64_030.tpl",
+    "tpl2_sysFONT_64_030_a.tpl",
+    "tpl2_sysFONT_64_031.tpl",
+    "tpl2_sysFONT_64_031_a.tpl",
+    "tpl2_sysFONT_64_032.tpl",
+    "tpl2_sysFONT_64_032_a.tpl",
+    "tpl2_sysFONT_64_033.tpl",
+    "tpl2_sysFONT_64_033_a.tpl",
+    "tpl2_sysFONT_64_034.tpl",
+    "tpl2_sysFONT_64_034_a.tpl",
+    "tpl2_sysFONT_64_035.tpl",
+    "tpl2_sysFONT_64_035_a.tpl",
+    "tpl2_sysFONT_64_036.tpl",
+    "tpl2_sysFONT_64_036_a.tpl",
+    "tpl2_sysFONT_64_037.tpl",
+    "tpl2_sysFONT_64_037_a.tpl",
+    "tpl2_sysFONT_64_038.tpl",
+    "tpl2_sysFONT_64_038_a.tpl",
+    "tpl2_sysFONT_64_039.tpl",
+    "tpl2_sysFONT_64_039_a.tpl",
+    "tpl2_sysFONT_64_040.tpl",
+    "tpl2_sysFONT_64_040_a.tpl",
+    "tpl2_sysFONT_64_041.tpl",
+    "tpl2_sysFONT_64_041_a.tpl",
+    "tpl2_sysFONT_64_042.tpl",
+    "tpl2_sysFONT_64_042_a.tpl",
+    "tpl2_sysFONT_64_043.tpl",
+    "tpl2_sysFONT_64_043_a.tpl",
+    "tpl2_sysFONT_64_044.tpl",
+    "tpl2_sysFONT_64_044_a.tpl",
+    "tpl2_sysFONT_64_045.tpl",
+    "tpl2_sysFONT_64_045_a.tpl",
+    "tpl2_sysFONT_64_046.tpl",
+    "tpl2_sysFONT_64_046_a.tpl",
+    "tpl2_sysFONT_64_047.tpl",
+    "tpl2_sysFONT_64_047_a.tpl",
+    "tpl2_sysFONT_64_048.tpl",
+    "tpl2_sysFONT_64_048_a.tpl",
+    "tpl2_sysFONT_64_049.tpl",
+    "tpl2_sysFONT_64_049_a.tpl",
+    "tpl2_sysFONT_64_050.tpl",
+    "tpl2_sysFONT_64_050_a.tpl",
+    "tpl2_sysFONT_64_051.tpl",
+    "tpl2_sysFONT_64_051_a.tpl",
+    "tpl2_sysFONT_64_052.tpl",
+    "tpl2_sysFONT_64_052_a.tpl",
+    "tpl2_sysFONT_64_053.tpl",
+    "tpl2_sysFONT_64_053_a.tpl",
+    "tpl2_sysFONT_64_054.tpl",
+    "tpl2_sysFONT_64_054_a.tpl",
+    "tpl2_sysFONT_64_055.tpl",
+    "tpl2_sysFONT_64_055_a.tpl",
+    "tpl2_sysFONT_64_056.tpl",
+    "tpl2_sysFONT_64_056_a.tpl",
+    "tpl2_sysFONT_64_057.tpl",
+    "tpl2_sysFONT_64_057_a.tpl",
+    "tpl2_sysFONT_64_058.tpl",
+    "tpl2_sysFONT_64_058_a.tpl",
+    "tpl2_sysFONT_64_059.tpl",
+    "tpl2_sysFONT_64_059_a.tpl",
+    "tpl2_sysFONT_64_060.tpl",
+    "tpl2_sysFONT_64_060_a.tpl",
+    "tpl2_sysFONT_64_061.tpl",
+    "tpl2_sysFONT_64_061_a.tpl",
+    "tpl2_sysFONT_64_062.tpl",
+    "tpl2_sysFONT_64_062_a.tpl",
+    "tpl2_sysFONT_64_063.tpl",
+    "tpl2_sysFONT_64_063_a.tpl",
+    "tpl2_sysFONT_64_064.tpl",
+    "tpl2_sysFONT_64_064_a.tpl",
+    "tpl2_sysFONT_64_065.tpl",
+    "tpl2_sysFONT_64_065_a.tpl",
+    "tpl2_sysFONT_64_066.tpl",
+    "tpl2_sysFONT_64_066_a.tpl",
+    "tpl2_sysFONT_64_067.tpl",
+    "tpl2_sysFONT_64_067_a.tpl",
+    "tpl2_sysFONT_64_068.tpl",
+    "tpl2_sysFONT_64_068_a.tpl",
+    "tpl2_sysFONT_64_069.tpl",
+    "tpl2_sysFONT_64_069_a.tpl",
+    "tpl2_sysFONT_64_070.tpl",
+    "tpl2_sysFONT_64_070_a.tpl",
+    "tpl2_sysFONT_64_071.tpl",
+    "tpl2_sysFONT_64_071_a.tpl",
+    "tpl2_sysFONT_64_072.tpl",
+    "tpl2_sysFONT_64_072_a.tpl",
+    "tpl2_sysFONT_64_073.tpl",
+    "tpl2_sysFONT_64_073_a.tpl",
+    "tpl2_sysFONT_64_074.tpl",
+    "tpl2_sysFONT_64_074_a.tpl",
+    "tpl2_sysFONT_64_075.tpl",
+    "tpl2_sysFONT_64_075_a.tpl",
+    "tpl2_sysFONT_64_076.tpl",
+    "tpl2_sysFONT_64_076_a.tpl",
+    "tpl2_sysFONT_64_077.tpl",
+    "tpl2_sysFONT_64_077_a.tpl",
+    "tpl2_sysFONT_64_078.tpl",
+    "tpl2_sysFONT_64_078_a.tpl",
+    "tpl2_sysFONT_64_079.tpl",
+    "tpl2_sysFONT_64_079_a.tpl",
+    "tpl2_sysFONT_64_080.tpl",
+    "tpl2_sysFONT_64_080_a.tpl",
+    "tpl2_sysFONT_64_081.tpl",
+    "tpl2_sysFONT_64_081_a.tpl",
+    "tpl2_sysFONT_64_082.tpl",
+    "tpl2_sysFONT_64_082_a.tpl",
+    "tpl2_sysFONT_64_083.tpl",
+    "tpl2_sysFONT_64_083_a.tpl",
+    "tpl2_sysFONT_64_084.tpl",
+    "tpl2_sysFONT_64_084_a.tpl",
+    "tpl2_sysFONT_64_085.tpl",
+    "tpl2_sysFONT_64_085_a.tpl",
+    "tpl2_sysFONT_64_086.tpl",
+    "tpl2_sysFONT_64_086_a.tpl",
+    "tpl2_sysFONT_64_087.tpl",
+    "tpl2_sysFONT_64_087_a.tpl",
+    "tpl2_sysFONT_64_088.tpl",
+    "tpl2_sysFONT_64_088_a.tpl",
+    "tpl2_sysFONT_64_089.tpl",
+    "tpl2_sysFONT_64_089_a.tpl",
+    "tpl2_sysFONT_64_090.tpl",
+    "tpl2_sysFONT_64_090_a.tpl",
+    "tpl2_sysFONT_64_091.tpl",
+    "tpl2_sysFONT_64_091_a.tpl",
+    "tpl2_sysFONT_64_092.tpl",
+    "tpl2_sysFONT_64_092_a.tpl",
+    "tpl2_sysFONT_64_093.tpl",
+    "tpl2_sysFONT_64_093_a.tpl",
+    "tpl2_sysFONT_64_094.tpl",
+    "tpl2_sysFONT_64_094_a.tpl",
+    "tpl2_sysFONT_64_095.tpl",
+    "tpl2_sysFONT_64_095_a.tpl",
+    "tpl2_sysFONT_64_096.tpl",
+    "tpl2_sysFONT_64_096_a.tpl",
+    "tpl2_sysFONT_64_097.tpl",
+    "tpl2_sysFONT_64_097_a.tpl",
+    "tpl2_sysFONT_64_098.tpl",
+    "tpl2_sysFONT_64_098_a.tpl",
+    "tpl2_sysFONT_64_099.tpl",
+    "tpl2_sysFONT_64_099_a.tpl",
+    "tpl2_sysFONT_64_100.tpl",
+    "tpl2_sysFONT_64_100_a.tpl",
+    "tpl2_sysFONT_64_101.tpl",
+    "tpl2_sysFONT_64_101_a.tpl",
+    "tpl2_sysFONT_64_102.tpl",
+    "tpl2_sysFONT_64_102_a.tpl",
+    "tpl2_sysFONT_64_103.tpl",
+    "tpl2_sysFONT_64_103_a.tpl",
+    "tpl2_sysFONT_64_104.tpl",
+    "tpl2_sysFONT_64_104_a.tpl",
+    "tpl2_sysFONT_64_105.tpl",
+    "tpl2_sysFONT_64_105_a.tpl",
+    "tpl2_sysFONT_64_106.tpl",
+    "tpl2_sysFONT_64_106_a.tpl",
+    "tpl2_sysFONT_64_107.tpl",
+    "tpl2_sysFONT_64_107_a.tpl",
+    "tpl2_sysFONT_64_108.tpl",
+    "tpl2_sysFONT_64_108_a.tpl",
+    "tpl2_sysFONT_64_109.tpl",
+    "tpl2_sysFONT_64_109_a.tpl",
+    "tpl2_sysFONT_64_110.tpl",
+    "tpl2_sysFONT_64_110_a.tpl",
+    "tpl2_sysFONT_64_111.tpl",
+    "tpl2_sysFONT_64_111_a.tpl",
+    "tpl2_sysFONT_64_112.tpl",
+    "tpl2_sysFONT_64_112_a.tpl",
+    "tpl2_sysFONT_64_113.tpl",
+    "tpl2_sysFONT_64_113_a.tpl",
+    "tpl2_sysFONT_64_114.tpl",
+    "tpl2_sysFONT_64_114_a.tpl",
+    "tpl2_sysFONT_64_115.tpl",
+    "tpl2_sysFONT_64_115_a.tpl",
+    "tpl2_sysFONT_64_116.tpl",
+    "tpl2_sysFONT_64_116_a.tpl",
+    "tpl2_sysFONT_64_117.tpl",
+    "tpl2_sysFONT_64_117_a.tpl",
+    "tpl2_sysFONT_64_118.tpl",
+    "tpl2_sysFONT_64_118_a.tpl",
+    "tpl2_sysFONT_64_119.tpl",
+    "tpl2_sysFONT_64_119_a.tpl",
+    "tpl2_sysFONT_64_120.tpl",
+    "tpl2_sysFONT_64_120_a.tpl",
+    "tpl2_sysFONT_64_121.tpl",
+    "tpl2_sysFONT_64_121_a.tpl",
+    "tpl2_sysFONT_64_122.tpl",
+    "tpl2_sysFONT_64_122_a.tpl",
+    "tpl2_sysFONT_64_123.tpl",
+    "tpl2_sysFONT_64_123_a.tpl",
+    "tpl2_sysFONT_64_124.tpl",
+    "tpl2_sysFONT_64_124_a.tpl",
+    "tpl2_sysFONT_64_125.tpl",
+    "tpl2_sysFONT_64_125_a.tpl",
+    "tpl2_sysFONT_64_126.tpl",
+    "tpl2_sysFONT_64_126_a.tpl",
+    "tpl2_sysFONT_64_127.tpl",
+    "tpl2_sysFONT_64_127_a.tpl",
+    "tpl2_sysFONT_64_128.tpl",
+    "tpl2_sysFONT_64_128_a.tpl",
+    "tpl2_sysFONT_64_129.tpl",
+    "tpl2_sysFONT_64_129_a.tpl",
+    "tpl2_sysFONT_64_130.tpl",
+    "tpl2_sysFONT_64_130_a.tpl",
+    "tpl2_sysFONT_64_131.tpl",
+    "tpl2_sysFONT_64_131_a.tpl",
+    "tpl2_sysFONT_64_132.tpl",
+    "tpl2_sysFONT_64_132_a.tpl",
+    "tpl2_sysFONT_64_133.tpl",
+    "tpl2_sysFONT_64_133_a.tpl",
+    "tpl2_sysFONT_64_134.tpl",
+    "tpl2_sysFONT_64_134_a.tpl",
+    "tpl2_sysFONT_64_135.tpl",
+    "tpl2_sysFONT_64_135_a.tpl",
+    "tpl2_sysFONT_64_136.tpl",
+    "tpl2_sysFONT_64_136_a.tpl",
+    "tpl2_sysFONT_64_137.tpl",
+    "tpl2_sysFONT_64_137_a.tpl",
+    "tpl2_sysFONT_64_138.tpl",
+    "tpl2_sysFONT_64_138_a.tpl",
+    "tpl2_sysFONT_64_139.tpl",
+    "tpl2_sysFONT_64_139_a.tpl",
+    "tpl2_sysFONT_64_140.tpl",
+    "tpl2_sysFONT_64_140_a.tpl",
+    "tpl2_sysFONT_64_141.tpl",
+    "tpl2_sysFONT_64_141_a.tpl",
+    "tpl2_sysFONT_64_142.tpl",
+    "tpl2_sysFONT_64_142_a.tpl",
+    "tpl2_sysFONT_64_143.tpl",
+    "tpl2_sysFONT_64_143_a.tpl",
+    "tpl2_sysFONT_64_144.tpl",
+    "tpl2_sysFONT_64_144_a.tpl",
+    "tpl2_sysFONT_64_145.tpl",
+    "tpl2_sysFONT_64_145_a.tpl",
+    "tpl2_sysFONT_64_146.tpl",
+    "tpl2_sysFONT_64_146_a.tpl",
+    "tpl2_sysFONT_64_147.tpl",
+    "tpl2_sysFONT_64_147_a.tpl",
+    "tpl2_sysFONT_64_148.tpl",
+    "tpl2_sysFONT_64_148_a.tpl",
+    "tpl2_sysFONT_64_149.tpl",
+    "tpl2_sysFONT_64_149_a.tpl",
+    "tpl2_sysFONT_64_150.tpl",
+    "tpl2_sysFONT_64_150_a.tpl",
+    "tpl2_sysFONT_64_151.tpl",
+    "tpl2_sysFONT_64_151_a.tpl",
+    "tpl2_sysFONT_64_152.tpl",
+    "tpl2_sysFONT_64_152_a.tpl",
+    "tpl2_sysFONT_64_153.tpl",
+    "tpl2_sysFONT_64_153_a.tpl",
+    "tpl2_sysFONT_64_154.tpl",
+    "tpl2_sysFONT_64_154_a.tpl",
+    "tpl2_sysFONT_64_155.tpl",
+    "tpl2_sysFONT_64_155_a.tpl",
+    "tpl2_sysFONT_64_156.tpl",
+    "tpl2_sysFONT_64_156_a.tpl",
+    "tpl2_sysFONT_64_157.tpl",
+    "tpl2_sysFONT_64_157_a.tpl",
+    "tpl2_sysFONT_64_158.tpl",
+    "tpl2_sysFONT_64_158_a.tpl",
+    "tpl2_sysFONT_64_159.tpl",
+    "tpl2_sysFONT_64_159_a.tpl",
+    "tpl2_sysFONT_64_160.tpl",
+    "tpl2_sysFONT_64_160_a.tpl",
+    "tpl2_sysFONT_64_161.tpl",
+    "tpl2_sysFONT_64_161_a.tpl",
+    "tpl2_sysFONT_64_162.tpl",
+    "tpl2_sysFONT_64_162_a.tpl",
+    "tpl2_sysFONT_64_163.tpl",
+    "tpl2_sysFONT_64_163_a.tpl",
+    "tpl2_sysFONT_64_164.tpl",
+    "tpl2_sysFONT_64_164_a.tpl",
+    "tpl2_sysFONT_64_165.tpl",
+    "tpl2_sysFONT_64_165_a.tpl",
+    "tpl2_sysFONT_64_166.tpl",
+    "tpl2_sysFONT_64_166_a.tpl",
+    "tpl2_sysFONT_64_167.tpl",
+    "tpl2_sysFONT_64_167_a.tpl",
+    "tpl2_sysFONT_64_168.tpl",
+    "tpl2_sysFONT_64_168_a.tpl",
+    "tpl2_sysFONT_64_169.tpl",
+    "tpl2_sysFONT_64_169_a.tpl",
+    "tpl2_sysFONT_64_170.tpl",
+    "tpl2_sysFONT_64_170_a.tpl",
+    "tpl2_sysFONT_64_171.tpl",
+    "tpl2_sysFONT_64_171_a.tpl",
+    "tpl2_sysFONT_64_172.tpl",
+    "tpl2_sysFONT_64_172_a.tpl",
+    "tpl2_sysFONT_64_173.tpl",
+    "tpl2_sysFONT_64_173_a.tpl",
+    "tpl2_sysFONT_64_174.tpl",
+    "tpl2_sysFONT_64_174_a.tpl",
+    "tpl2_sysFONT_64_175.tpl",
+    "tpl2_sysFONT_64_175_a.tpl",
+    "tpl2_sysFONT_64_176.tpl",
+    "tpl2_sysFONT_64_176_a.tpl",
+    "tpl2_sysFONT_64_177.tpl",
+    "tpl2_sysFONT_64_177_a.tpl",
+    "tpl2_sysFONT_64_178.tpl",
+    "tpl2_sysFONT_64_178_a.tpl",
+    "tpl2_sysFONT_64_179.tpl",
+    "tpl2_sysFONT_64_179_a.tpl",
+    "tpl2_sysFONT_64_180.tpl",
+    "tpl2_sysFONT_64_180_a.tpl",
+    "tpl2_sysFONT_64_181.tpl",
+    "tpl2_sysFONT_64_181_a.tpl",
+    "tpl2_sysFONT_64_182.tpl",
+    "tpl2_sysFONT_64_182_a.tpl",
+    "tpl2_sysFONT_64_183.tpl",
+    "tpl2_sysFONT_64_183_a.tpl",
+    "tpl2_sysFONT_64_184.tpl",
+    "tpl2_sysFONT_64_184_a.tpl",
+    "tpl2_sysFONT_64_185.tpl",
+    "tpl2_sysFONT_64_185_a.tpl",
+    "tpl2_sysFONT_64_186.tpl",
+    "tpl2_sysFONT_64_186_a.tpl",
+    "tpl2_sysFONT_64_187.tpl",
+    "tpl2_sysFONT_64_187_a.tpl",
+    "tpl2_sysFONT_64_188.tpl",
+    "tpl2_sysFONT_64_188_a.tpl",
+    "tpl2_sysFONT_64_189.tpl",
+    "tpl2_sysFONT_64_189_a.tpl",
+    "tpl2_sysFONT_64_190.tpl",
+    "tpl2_sysFONT_64_190_a.tpl",
+    "tpl2_sysFONT_64_191.tpl",
+    "tpl2_sysFONT_64_191_a.tpl",
+    "tpl2_sysFONT_64_192.tpl",
+    "tpl2_sysFONT_64_192_a.tpl",
+    "tpl2_sysFONT_64_193.tpl",
+    "tpl2_sysFONT_64_193_a.tpl",
+    "tpl2_sysFONT_64_194.tpl",
+    "tpl2_sysFONT_64_194_a.tpl",
+    "tpl2_sysFONT_64_195.tpl",
+    "tpl2_sysFONT_64_195_a.tpl",
+    "tpl2_sysFONT_64_196.tpl",
+    "tpl2_sysFONT_64_196_a.tpl",
+    "tpl2_sysFONT_64_197.tpl",
+    "tpl2_sysFONT_64_197_a.tpl",
+    "tpl2_sysFONT_64_198.tpl",
+    "tpl2_sysFONT_64_198_a.tpl",
+    "tpl2_sysFONT_64_199.tpl",
+    "tpl2_sysFONT_64_199_a.tpl",
+    "tpl2_sysFONT_64_200.tpl",
+    "tpl2_sysFONT_64_200_a.tpl",
+    "tpl2_sysFONT_64_201.tpl",
+    "tpl2_sysFONT_64_201_a.tpl",
+    "tpl2_sysFONT_64_202.tpl",
+    "tpl2_sysFONT_64_202_a.tpl",
+    "tpl2_sysFONT_64_203.tpl",
+    "tpl2_sysFONT_64_203_a.tpl",
+    "tpl2_sysFONT_64_204.tpl",
+    "tpl2_sysFONT_64_204_a.tpl",
+    "tpl2_sysFONT_64_205.tpl",
+    "tpl2_sysFONT_64_205_a.tpl",
+    "tpl2_sysFONT_64_206.tpl",
+    "tpl2_sysFONT_64_206_a.tpl",
+    "tpl2_sysFONT_64_207.tpl",
+    "tpl2_sysFONT_64_207_a.tpl",
+    "tpl2_sysFONT_64_208.tpl",
+    "tpl2_sysFONT_64_208_a.tpl",
+    "tpl2_sysFONT_64_209.tpl",
+    "tpl2_sysFONT_64_209_a.tpl",
+    "tpl2_sysFONT_64_210.tpl",
+    "tpl2_sysFONT_64_210_a.tpl",
+    "tpl2_sysFONT_64_211.tpl",
+    "tpl2_sysFONT_64_211_a.tpl",
+    "tpl2_sysFONT_64_212.tpl",
+    "tpl2_sysFONT_64_212_a.tpl",
+    "tpl2_sysFONT_64_213.tpl",
+    "tpl2_sysFONT_64_213_a.tpl",
+    "tpl2_sysFONT_64_214.tpl",
+    "tpl2_sysFONT_64_214_a.tpl",
+    "tpl2_sysFONT_64_215.tpl",
+    "tpl2_sysFONT_64_215_a.tpl",
+    "tpl2_sysFONT_64_216.tpl",
+    "tpl2_sysFONT_64_216_a.tpl",
+    "tpl2_sysFONT_64_217.tpl",
+    "tpl2_sysFONT_64_217_a.tpl",
+    "tpl2_sysFONT_64_218.tpl",
+    "tpl2_sysFONT_64_218_a.tpl",
+    "tpl2_sysFONT_64_219.tpl",
+    "tpl2_sysFONT_64_219_a.tpl",
+    "tpl2_sysFONT_64_220.tpl",
+    "tpl2_sysFONT_64_220_a.tpl",
+    "tpl2_sysFONT_64_221.tpl",
+    "tpl2_sysFONT_64_221_a.tpl",
+    "tpl2_sysFONT_64_222.tpl",
+    "tpl2_sysFONT_64_222_a.tpl",
+    "tpl2_sysFONT_64_223.tpl",
+    "tpl2_sysFONT_64_223_a.tpl",
+    "tpl2_sysFONT_64_224.tpl",
+    "tpl2_sysFONT_64_224_a.tpl",
+    "tpl2_sysFONT_64_225.tpl",
+    "tpl2_sysFONT_64_225_a.tpl",
+    "tpl2_sysFONT_64_226.tpl",
+    "tpl2_sysFONT_64_226_a.tpl",
+    "tpl2_sysFONT_64_227.tpl",
+    "tpl2_sysFONT_64_227_a.tpl",
+    "tpl2_sysFONT_64_228.tpl",
+    "tpl2_sysFONT_64_228_a.tpl",
+    "tpl2_sysFONT_64_229.tpl",
+    "tpl2_sysFONT_64_229_a.tpl",
+    "tpl2_sysFONT_64_230.tpl",
+    "tpl2_sysFONT_64_230_a.tpl",
+    "tpl2_sysFONT_64_231.tpl",
+    "tpl2_sysFONT_64_231_a.tpl",
+    "tpl2_sysFONT_64_232.tpl",
+    "tpl2_sysFONT_64_232_a.tpl",
+    "tpl2_sysFONT_64_233.tpl",
+    "tpl2_sysFONT_64_233_a.tpl",
+    "tpl2_sysFONT_64_234.tpl",
+    "tpl2_sysFONT_64_234_a.tpl",
+    "tpl2_sysFONT_64_235.tpl",
+    "tpl2_sysFONT_64_235_a.tpl",
+    "tpl2_sysFONT_64_236.tpl",
+    "tpl2_sysFONT_64_236_a.tpl",
+    "tpl2_sysFONT_64_237.tpl",
+    "tpl2_sysFONT_64_237_a.tpl",
+    "tpl2_sysFONT_64_238.tpl",
+    "tpl2_sysFONT_64_238_a.tpl",
+    "tpl2_sysFONT_64_239.tpl",
+    "tpl2_sysFONT_64_239_a.tpl",
+    "tpl2_sysFONT_64_240.tpl",
+    "tpl2_sysFONT_64_240_a.tpl",
+    "tpl2_sysFONT_64_241.tpl",
+    "tpl2_sysFONT_64_241_a.tpl",
+    "tpl2_sysFONT_64_242.tpl",
+    "tpl2_sysFONT_64_242_a.tpl",
+    "tpl2_sysFONT_64_243.tpl",
+    "tpl2_sysFONT_64_243_a.tpl",
+    "tpl2_sysFONT_64_244.tpl",
+    "tpl2_sysFONT_64_244_a.tpl",
+    "tpl2_sysFONT_64_245.tpl",
+    "tpl2_sysFONT_64_245_a.tpl",
+    "tpl2_sysFONT_64_246.tpl",
+    "tpl2_sysFONT_64_246_a.tpl",
+    "tpl2_sysFONT_64_247.tpl",
+    "tpl2_sysFONT_64_247_a.tpl",
+    "tpl2_sysFONT_64_248.tpl",
+    "tpl2_sysFONT_64_248_a.tpl",
+    "tpl2_sysFONT_64_249.tpl",
+    "tpl2_sysFONT_64_249_a.tpl",
+    "tpl2_sysFONT_64_250.tpl",
+    "tpl2_sysFONT_64_250_a.tpl",
+    "tpl2_sysFONT_64_251.tpl",
+    "tpl2_sysFONT_64_251_a.tpl",
+    "tpl2_target_line.tpl",
+    "tpl2_TIME_UP.tpl",
+    "tpl2_TIME_UP_a.tpl"
 };
 const void *const ResourceTable_GetFilePathPtr_rodata_80355018[4] = {
     (void *)&lbl_806D6DEC,
@@ -9619,15 +4815,11 @@ const void *const ResourceTable_GetFilePathPtr_rodata_80355018[4] = {
     (void *)&lbl_806D6DFC,
     (void *)&lbl_806D6E04
 };
-const char lbl_80355028[] = "namcam_photo1";
-const char lbl_80355038[] = "namcam_photo2";
-const char lbl_80355048[] = "namcam_photo3";
-const char lbl_80355058[] = "namcam_photo4";
-const void *const lbl_80355068[4] = {
-    (void *)&lbl_80355028,
-    (void *)&lbl_80355038,
-    (void *)&lbl_80355048,
-    (void *)&lbl_80355058
+const char *const lbl_80355068[4] = {
+    "namcam_photo1",
+    "namcam_photo2",
+    "namcam_photo3",
+    "namcam_photo4"
 };
 /* --- owned .data 0x80422208..0x8048DAA8 (tools/own_data.py) --- */
 /* One sprite/texture resource record (stride 0x28). Field meanings from the accessors below. */
