@@ -1658,9 +1658,6 @@ game/BoomerangItem.c:
 game/autodata/rodata_80330794.c:
 	.rodata     start:0x803307E8 end:0x80331692
 
-game/autodata/rodata_80331698.c:
-	.rodata     start:0x80331698 end:0x80331BD8
-
 game/Item_KinokoNoKona.c:
 	extab       start:0x8000B7CC end:0x8000B7DC
 	extabindex  start:0x800240C8 end:0x800240E0
@@ -1723,6 +1720,7 @@ game/Item_Kumo.c:
 	extab       start:0x8000B8DC end:0x8000B8FC
 	extabindex  start:0x80024260 end:0x80024290
 	.text       start:0x8010BF20 end:0x8010DA90
+	.rodata     start:0x80331698 end:0x80331BD8
 	.data       start:0x80421C50 end:0x80421C78
 
 game/Item_ItemFuuinMisile.c:
