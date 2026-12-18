@@ -1644,13 +1644,11 @@ game/HandOverItem.c:
 	.text       start:0x800FCCAC end:0x800FD784
 	.rodata     start:0x8032FF50 end:0x8032FF60
 
-game/autodata/rodata_8032FF60.c:
-	.rodata     start:0x8032FF60 end:0x80330392
-
 game/StarItem.c:
 	extab       start:0x8000B78C end:0x8000B7B4
 	extabindex  start:0x80024068 end:0x800240A4
 	.text       start:0x800FD784 end:0x800FEE8C
+	.rodata     start:0x8032FF60 end:0x80330392
 	.data       start:0x80421840 end:0x80421868
 
 game/BoomerangItem.c:

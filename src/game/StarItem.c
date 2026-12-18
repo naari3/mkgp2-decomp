@@ -1,5 +1,6 @@
 #include "game/objview/item_state_private.h"
 #include "game/StarItemPrivate.h"
+#include "game/speed_curves.h"
 
 #include "game/types/BurstEffect.h"
 typedef Vec3 BurstVec3;
@@ -111,8 +112,11 @@ extern const float lbl_806D6458;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern Vec3 StarItem_BoundToVictimTick_rodata_80330374;
-extern char lbl_80330380[];
+/* .rodata 0x8032FF60..0x80330392, after the shared speed table. */
+static const Vec3 sRenderOffset = { 13.0f, 0.2f, 0.0f };
+static const Vec3 sRenderRotation = { 0.0f, 1.570796f, 0.0f };
+static const Vec3 sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
+static const char sCenterJoint[] = "item_center_joint";
 
 /* --- function index (1 fns, .text 0x800FD948..0x800FDF24) ---
  * [  0] 0x800FD948 size:0x5DC   global StarItem_BoundToVictimTick
@@ -141,7 +145,7 @@ void StarItem_BoundToVictimTick(Item *item, StarWork *work)
         item->step = 0;
     case 1:
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(work->target, 15));
-        endpoint = StarItem_BoundToVictimTick_rodata_80330374;
+        endpoint = sZeroEndpoint;
         switch (item->step) {
         case 0:
             GetSpawnPosition(&item->velocity, lbl_806D63F8, lbl_806D63F8, lbl_806D63F8);
@@ -210,7 +214,7 @@ void StarItem_BoundToVictimTick(Item *item, StarWork *work)
         }
         if (work->timer3 == 0 && (((KartDriver *)work->target)->itemBus->mask & 0x10000ULL)) {
             if (work->target != 0) Mtx44_GetTranslation_RowMajor(&work->delta, KartDriver_GetKartRootMtx(work->target));
-            JointByName_GetMatrix4x4Transposed(spriteMtx, item->sprite, lbl_80330380);
+            JointByName_GetMatrix4x4Transposed(spriteMtx, item->sprite, (char *)sCenterJoint);
             Mtx44_GetTranslation_ColMajor(&item->pos, spriteMtx);
             item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
             item->rotation.y = Mtx44_GetYawOfPosZ(spriteMtx);
@@ -385,18 +389,10 @@ void StarItem_FlightAndLockOnTick(Item *, StarWork *);
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 
 /* --- asm function bodies (.text order = fn address order) --- */
-typedef struct StarFlightConstants {
-    unsigned char pad0[0x3FC];
-    Vec3 first, second;
-    unsigned char pad414[0xC];
-    char jointName[1];
-} StarFlightConstants;
-extern StarFlightConstants StarItem_FlightAndLockOnTick_rodata_8032FF60;
 
 void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
 {
     Vec3 joint, wallNormal, wallPoint, correction, renderPos, renderRot, groundPos, hitPos, approachPos, approachVelocity, burstPos;
-    StarFlightConstants *constants = &StarItem_FlightAndLockOnTick_rodata_8032FF60;
     switch (item->subphase) {
     case 0:
         item->subphase++;
@@ -412,8 +408,8 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             item->param = lbl_806D645C;
             item->step++;
         case 1:
-            renderRot = constants->second;
-            renderPos = constants->first;
+            renderRot = sRenderRotation;
+            renderPos = sRenderOffset;
             Item_RenderCharacterScaledFromJoint12(item, &renderPos, &renderRot, 1, lbl_806D6430);
             if (FinalLapCoinJump_CheckActiveForObject(work->owner)) item->visible = 0;
             else item->visible = 1;
@@ -462,7 +458,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             RaceVoice_OnItemMove(&item->pos);
             break;
         }
-        JointByName_GetWorldPosition(&joint, item->sprite, constants->jointName);
+        JointByName_GetWorldPosition(&joint, item->sprite, (char *)sCenterJoint);
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         Item_DecayVelocityScalar(item, lbl_806D6430);
