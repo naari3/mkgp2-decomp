@@ -28,11 +28,6 @@
 struct VsVec {
     float x, y, z;
 };
-/* 0x80320D5C..0x80320D8C: the zero vectors of Update's debug camera */
-extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D5C = { 0.0f, 0.0f, 0.0f };
-extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D68 = { 0.0f, 0.0f, 0.0f };
-extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D74 = { 0.0f, 0.0f, 0.0f };
-extern "C" const VsVec VSMode_FrameUpdate_rodata_80320D80 = { 0.0f, 0.0f, 0.0f };
 
 #include "game/types/clGameBattle.h"
 
@@ -1136,10 +1131,10 @@ int clGameBattle::Update()
     if (IsRaceStarted() == 1) {
         float *cp0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 0);
         float *cp1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[g_vsMyPcb], 1);
-        VsVec a = VSMode_FrameUpdate_rodata_80320D5C;
+        VsVec a = {0.0f, 0.0f, 0.0f};
         a.x = cp0[1];
         a.z = cp0[3];
-        VsVec b = VSMode_FrameUpdate_rodata_80320D68;
+        VsVec b = {0.0f, 0.0f, 0.0f};
         b.x = cp1[1];
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(g_playerRenderObj, &a, &b) == 1) {
@@ -1161,10 +1156,10 @@ int clGameBattle::Update()
                     KartDriver *render = CarObject_GetRenderObj(g_carObjects[i]);
                     float *c0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 0);
                     float *c1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 1);
-                    VsVec p = VSMode_FrameUpdate_rodata_80320D74;
+                    VsVec p = {0.0f, 0.0f, 0.0f};
                     p.x = c0[1];
                     p.z = c0[3];
-                    VsVec q = VSMode_FrameUpdate_rodata_80320D80;
+                    VsVec q = {0.0f, 0.0f, 0.0f};
                     q.x = c1[1];
                     q.z = c1[3];
                     if (JObj_IsForwardDotBelowThreshold(render, &p, &q) == 1) {
