@@ -2880,13 +2880,10 @@ game/clstream/ClStream.c:
 	extab       start:0x80012314 end:0x80012354
 	extabindex  start:0x80027218 end:0x80027278
 	.text       start:0x80194184 end:0x801954F4
-	.rodata     start:0x8037D178 end:0x8037D1CC
+	.rodata     start:0x8037D178 end:0x8037D21C
 	.bss        start:0x80678718 end:0x80678970
 	.sbss       start:0x806D16D0 end:0x806D16E0
 	.sdata2     start:0x806D9538 end:0x806D9550
-
-game/autodata/rodata_8037D1CC.c:
-	.rodata     start:0x8037D1CC end:0x8037D21C
 
 game/objview/clWater.cpp:
 	extab       start:0x80012354 end:0x800123E8

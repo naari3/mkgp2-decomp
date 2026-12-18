@@ -183,7 +183,6 @@ void ClStream_UpdateAll(void) {
 
 extern int DVDReadPrio(DVDFileInfo *f, void *buf, int len, int off, int prio);
 extern void *memset(void *, int, unsigned long);
-extern const char lbl_8037D1CC[];
 
 void ClStream_FillChunk(ClStream *s) {
     unsigned int rem;
@@ -205,7 +204,7 @@ void ClStream_FillChunk(ClStream *s) {
             } else {
                 memset(g_clStreamReadBuffer + r, 0, len - r);
             }
-            DebugPrintf(lbl_8037D1CC, len, r);
+            DebugPrintf(" *** streaning error request:%d response:%d\n", len, r);
         }
         memcpy((void *)((unsigned int)s->base + s->head * 0x35a0 + s->fill), g_clStreamReadBuffer + (s->pos - aligned), n);
         s->pos += n;
@@ -509,7 +508,6 @@ void ClStream_Shutdown(void) {
 extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
     unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
     unsigned int, int (*)(int, unsigned int, int, unsigned int, StreamBuf *), ClStream *, unsigned int);
-extern const char lbl_8037D1FC[];
 
 void ClStream_Init(void) {
     int i;
@@ -531,7 +529,7 @@ void ClStream_Init(void) {
             0x17760, 0xbb80, 0x7f, 0x40, 0x40, 0, 0, 0, 0x30001,
             ClStream_FillCallback, &g_ClStreams[i], 0);
         if (g_ClStreams[i].handle == -1) {
-            DebugPrintf(lbl_8037D1FC);
+            DebugPrintf("sndStreamAllocEx() is failed.\n");
             goto fail;
         }
     }
