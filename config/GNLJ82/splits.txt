@@ -2703,9 +2703,6 @@ game/DebrisBurst.cpp:
 	.rodata     start:0x8036D690 end:0x8036D728
 	.sdata2     start:0x806D8B70 end:0x806D8BA8
 
-game/autodata/sdata2_806D8BA8.c:
-	.sdata2     start:0x806D8BA8 end:0x806D8BD0
-
 game/mapeffect/clKPChara.cpp:
 	extab       start:0x800105C4 end:0x80010628
 	extabindex  start:0x800262E8 end:0x8002633C
@@ -2713,6 +2710,7 @@ game/mapeffect/clKPChara.cpp:
 	.rodata     start:0x8036D728 end:0x8036D91C
 	.data       start:0x80491150 end:0x80491200
 	.sdata      start:0x806CFA50 end:0x806CFA78
+	.sdata2     start:0x806D8BA8 end:0x806D8BD0
 
 game/autodata/data_80491200.c:
 	.data       start:0x80491200 end:0x80491230
