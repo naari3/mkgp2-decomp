@@ -2042,9 +2042,6 @@ game/RivalRun.c:
 game/autodata/sdata2_806D7380.c:
 	.sdata2     start:0x806D7380 end:0x806D73E8
 
-game/autodata/sdata_806CF640.c:
-	.sdata      start:0x806CF640 end:0x806CF650
-
 game/Cull_SphereInFrustum.cpp:
 	extab       start:0x8000D228 end:0x8000D268
 	extabindex  start:0x80024C20 end:0x80024C68
@@ -2083,14 +2080,13 @@ game/OrthoCam.c:
 game/autodata/sdata2_806D74C0.c:
 	.sdata2     start:0x806D74C0 end:0x806D76F0
 
-game/autodata/data_8048E548.c:
-	.data       start:0x8048E548 end:0x8048EACC
-
 game/CourseTables.c:
 	extab       start:0x8000D3A8 end:0x8000D3D0
 	extabindex  start:0x80024D58 end:0x80024D94
 	.text       start:0x8013BE98 end:0x8013C2D4
 	.rodata     start:0x8035C6B8 end:0x803600E0
+	.data       start:0x8048E548 end:0x8048EA48
+	.sdata      start:0x806CF640 end:0x806CF648
 
 game/GetTextureByIdAndLang.c:
 	extab       start:0x8000D3D0 end:0x8000D3D8
@@ -2101,6 +2097,8 @@ game/RenderTargetSingleton.c:
 	extab       start:0x8000D3D8 end:0x8000D400
 	extabindex  start:0x80024DA0 end:0x80024DC4
 	.text       start:0x8013C334 end:0x8013C4A4
+	.data       start:0x8048EA48 end:0x8048EA98
+	.sdata      start:0x806CF648 end:0x806CF650
 	.sbss       start:0x806D1558 end:0x806D1560
 
 game/KartPreview.c:
@@ -2108,7 +2106,7 @@ game/KartPreview.c:
 	extabindex  start:0x80024DC4 end:0x80024F38
 	.text       start:0x8013C4A4 end:0x8013DD38
 	.rodata     start:0x803600E0 end:0x80360450
-	.data       start:0x8048EACC end:0x8048EB18
+	.data       start:0x8048EA98 end:0x8048EB18
 	.sdata      start:0x806CF650 end:0x806CF668
 	.sbss       start:0x806D1560 end:0x806D1568
 
