@@ -16,8 +16,14 @@ extern const float lbl_806DC098;
 extern const float lbl_806DC09C;
 extern const float lbl_806DC0A0;
 extern const float lbl_806DC0A4;
-extern int ItemBanner_rodata_803F0A70[][2];
-extern float ItemBanner_rodata_803F0A90[][2];
+extern const int ItemBanner_rodata_803F0A70[4][2];
+extern const float ItemBanner_rodata_803F0A90[4][2];
+const int ItemBanner_rodata_803F0A70[4][2] = {
+    { 5464, 3448 }, { 5465, 3449 }, { 5466, 3450 }, { 5467, 3451 },
+};
+const float ItemBanner_rodata_803F0A90[4][2] = {
+    { 81.0f, 9.0f }, { 84.0f, 10.0f }, { 81.0f, 16.0f }, { 86.0f, 4.0f },
+};
 void *SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(void *sprite);
 void SpriteHandle_SetActiveFlag(void *sprite, int active);
