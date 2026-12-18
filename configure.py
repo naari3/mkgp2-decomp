@@ -1700,7 +1700,6 @@ DATA_ALIGN4_TUS = [
     "game/autodata/data_803F776C",
     "game/clGame",
     "game/clFlow",
-    "game/clFlowEntry",
     "game/ItemSelect",
     "game/PreloadEffectResources",
     "sysdolphin/baselib/mobj",

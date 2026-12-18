@@ -11,7 +11,8 @@
 #include "game/types/Sprite.h"
 #include "game/types/clFlowEntry.h"
 extern "C" {
-extern int g_entryPeerAnimIds[];
+/* Entry-screen animation for 0..4 peers. */
+int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
 extern const float lbl_806D9968, lbl_806D996C, lbl_806D9978, lbl_806D997C;
 extern int g_gameMode, g_localPcbRole;
 void RumbleUpdate(); void card_cleaning_state_machine(); int CountPeersWithRole(int);
