@@ -103,7 +103,7 @@ ChallengeGoalCamera::~ChallengeGoalCamera()
 #include "game/DemoKartScene.h"
 
 extern "C" {
-extern const char lbl_80355978[];
+const char lbl_80355978[] = "cam_challenge_goal.dat";
 }
 
 ChallengeGoalCamera::ChallengeGoalCamera()

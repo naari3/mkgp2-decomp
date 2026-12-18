@@ -1916,19 +1916,18 @@ game/ZoneList_Attract.cpp:
 	.data       start:0x8048E1C0 end:0x8048E1E0
 	.sdata      start:0x806CF488 end:0x806CF498
 
-game/autodata/rodata_80355900.c:
-	.rodata     start:0x80355900 end:0x80355990
-
 game/SuikaBallObj.c:
 	extab       start:0x8000BE88 end:0x8000BEB8
 	extabindex  start:0x8002486C end:0x8002489C
 	.text       start:0x801240B4 end:0x80124AE8
+	.rodata     start:0x80355900 end:0x80355978
 	.sdata2     start:0x806D6E58 end:0x806D6EA8
 
 game/ChallengeGoalCamera.c:
 	extab       start:0x8000BEB8 end:0x8000BEE0
 	extabindex  start:0x8002489C end:0x800248C0
 	.text       start:0x80124AE8 end:0x80124DF8
+	.rodata     start:0x80355978 end:0x80355990
 	.sdata2     start:0x806D6EA8 end:0x806D6EB8
 
 game/ChallengeDemo_Create.cpp:
