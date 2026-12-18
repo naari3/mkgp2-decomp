@@ -2,8 +2,8 @@
  * 0x801E93AC..0x801EC404: the enemy (CPU kart) think boxes. One TU: the
  * three race kinds derive from clEnemyThinkBoxInterface and the unit emits
  * their tables and RTTI. -inline deferred, so the parts are in reverse
- * address order. The parts are the old units (tools/merge_tus.py, names
- * suffixed _pN and mapped back in tools/extab_user_renames.json); the
+ * address order. The parts are the old units (tools/merge_tus.py); their
+ * part suffixes are gone, each extern now has one prototype; the
  * members still read the object through their part's view type.
  */
 class clEnemyThinkBoxInterface {
@@ -77,7 +77,7 @@ extern AIPairRecord g_aiPairRecords[8];
 int GetKartSlotCharId(int);
 int Path_GetTotalCount(void *);
 void AIItemSlot_ResetAll();
-void MemoryManager_TimedFree_p17(void *);
+void MemoryManager_TimedFree(void *);
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
 car = 0;
@@ -106,7 +106,7 @@ break;
 }
 inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { AIItemSlot_ResetAll(); }
 inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { AIItemSlot_ResetAll(); }
-struct ThinkBoxStorage_p17 { void *storage_p17; };
+struct ThinkBoxStorage { void *storage; };
 extern "C"clEnemyThinkBoxInterface *ThinkBox_Create() {
 if (g_gameMode == 0) return new clEnemyThinkBoxGrandPrix;
 if (g_isCommHost) {
@@ -175,8 +175,8 @@ extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
 extern void *g_pathSystem, *g_aiCollisionMgr;
 extern void *Read_U32[8];
 void *GetEnemyParam();
-void fn_801DE1B0_p16();
-void PathFollower_EnsureGlobalAlloc();
+void *clEnemyParam4Player_Get();
+void *PathFollower_EnsureGlobalAlloc();
 void PathFollower_EnsureAuxAlloc();
 void EnemyItemTable_GetAux();
 void EnemyParam_GetAux();
@@ -184,12 +184,11 @@ void ProcessSystemTick(int);
 int RaceSlot_GetDriverId(int);
 int GetKartSlotCharId(int);
 int AI_GetPathId(AIKart *);
-void *KartController_GetRenderObj_p16(AIKart *);
+KartDriver *KartController_GetRenderObj(void *);
 void *GetKartTuningEntry(void *, int, int, int);
 void AI_SetAvoidance(AIKart *, int);
 void AI_PickRunChance(AIKart *);
 void *CarObjects_FindByEventType(int, int *);
-ThinkBoxBase *ThinkBox_Create_p16();
 }
 struct AISystemBox {
 ThinkBoxBase *p;
@@ -233,7 +232,7 @@ if (g_pathSystem && !Read_U32[i]) {
 AIKart *ctrl = new AIKart(character, i, flag, i);
 Read_U32[i] = ctrl;
 g_aiPairRecords[i].kartId = AI_GetPathId(ctrl);
-g_aiPairRecords[i].driver = KartController_GetRenderObj_p16(ctrl);
+g_aiPairRecords[i].driver = KartController_GetRenderObj(ctrl);
 if (g_gameMode == 0) {
 SlotTuning *tuning = GetSlotTuning(i);
 if (tuning->mode == 1) AI_SetAvoidance(ctrl, 0);
@@ -254,13 +253,13 @@ for (int i = 0; i < 8; ++i) ResetRecord(&g_aiPairRecords[i]);
 if (g_gameMode != 1) {
 g_aiCollisionMgr = coll;
 GetEnemyParam();
-fn_801DE1B0_p16();
+clEnemyParam4Player_Get();
 PathFollower_EnsureGlobalAlloc();
 PathFollower_EnsureAuxAlloc();
 EnemyItemTable_GetAux();
 EnemyParam_GetAux();
 for (int i = 0; i < 8; ++i) InitializeSlot(i, flag);
-box.reset(ThinkBox_Create_p16());
+box.reset((ThinkBoxBase *)ThinkBox_Create());
 } else {
 g_aiCollisionMgr = 0;
 if (box.p) { MemoryManager_TimedFree(box.p); box.p = 0; }
@@ -454,7 +453,7 @@ UpdateAll(self);
 /* ==== game/AISystem_RenderAll.c (0x801eb91c) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
-extern void *PathFollower_EnsureGlobalAlloc_p13(void);
+extern void *PathFollower_EnsureGlobalAlloc(void);
 extern void PathFollower_Render(void *pf, int arg);
 extern void AI_Render(void *kart, int arg);
 void AISystem_RenderAll(void *self, int arg) {
@@ -465,7 +464,7 @@ if (Read_U32[i] != 0) {
 AI_Render(Read_U32[i], arg);
 }
 }
-PathFollower_Render(PathFollower_EnsureGlobalAlloc_p13(), 0);
+PathFollower_Render(PathFollower_EnsureGlobalAlloc(), 0);
 }
 }
 C_REGION_END
@@ -511,7 +510,7 @@ void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXRotRad(Mtx m, char axis, float rad);
 void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
 void PSVECScale(const Vec *src, Vec *dst, float scale);
-float PSVECSquareDistance_p11(const Vec *a, const Vec *b);
+float PSVECSquareDistance(const Vec *a, const Vec *b);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 float Vec3_Magnitude(const Vec *v);
 float Vec3_Dot(const Vec *a, const Vec *b);
@@ -534,7 +533,7 @@ extern const float lbl_806DA40C, lbl_806DA414;
 float *KartDriver_GetKartRootMtx(void *);
 int Waypoint_FindNearest(void *, int, float, float, float, float);
 int Path_GetTotalCount(void *);
-void *GetKartTuningGPSpeedParams_p11(void *, int, int, int);
+struct GPSpeedParams *GetKartTuningGPSpeedParams(void *, int, int, int);
 void *clEnemyParam4Player_Get();
 float clEnemyParam4Player_GetLeadGap();
 float clEnemyParam4Player_GetTrailGap();
@@ -594,7 +593,7 @@ float *m = KartDriver_GetKartRootMtx(other->driver);
 Vec v;
 float y=m[7],z=m[11],x=m[3];
 v.x=x;v.y=y;v.z=z;
-float d = PSVECSquareDistance_p11(&v,&pos);
+float d = PSVECSquareDistance(&v,&pos);
 if (d < p->distanceSquared) {
 p->distanceSquared=d;
 p->nearestKart=j;
@@ -666,7 +665,7 @@ FramePairRecord *p=&FramePairs()[nearest];
 int cup, round;
 round=g_roundIndex; cup=g_cupId;
 struct Tuning { char pad[0x18];float duration; };
-Tuning *t=(Tuning *)GetKartTuningGPSpeedParams_p11(GetEnemyParam(),cup,round,nearest);
+Tuning *t=(Tuning *)GetKartTuningGPSpeedParams(GetEnemyParam(),cup,round,nearest);
 if (p->catchupTimer == 0) p->catchupTimer=(int)(lbl_806DA40C*t->duration);
 p->catchupDistanceSq=distance;
 } else {
@@ -791,7 +790,7 @@ void AI_SetItemBoxHit(void *, int);
 int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
-static inline int *ItemList_p10(int kart) {
+static inline int *ItemList(int kart) {
 int mode;
 int *items;
 int round;
@@ -815,7 +814,7 @@ self->Think(kart);
 KartController_TimedUpdate(ctrl);
 if (AI_HasItemBoxHit(ctrl)) {
 AI_SetItemBoxHit(ctrl, 0);
-int *items = ItemList_p10(kart);
+int *items = ItemList(kart);
 int *p = items;
 int count = 0;
 while (*p > -1) { ++p; ++count; }
@@ -832,8 +831,8 @@ typedef struct GPOwner { AISpeedOwner common; int field10, followDistance; } GPO
 typedef struct GPSpeedParams { float normalDistance, normalA, normalB, retreatDistance, retreatA, retreatB, cooldown; } GPSpeedParams;
 extern GPSpeedParams *GetKartTuningGPSpeedParams(void *, int, int, int);
 extern int abs(int);
-extern float AI_CalcItemSpeedBonus_p9(void *, int, float, float);
-extern void AI_UpdateItemUseLogic_p9(void *, int);
+extern float AI_CalcItemSpeedBonus(struct AIItemState *, int, float, float);
+extern void AI_UpdateItemUseLogic(struct AIItemOwner *, int);
 static inline void GPSetSpeed(void *ctrl, float min, float max) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
@@ -969,13 +968,13 @@ if (record->avoidTimer <= 0) { record->avoidState = 0; record->avoidTimer = -1; 
 }
 bonus = GPLapBonus(ctrl, kart);
 max += bonus; min += bonus;
-bonus = AI_CalcItemSpeedBonus_p9(self, kart, min, max);
+bonus = AI_CalcItemSpeedBonus((struct AIItemState *)self, kart, min, max);
 min += bonus; max += bonus;
 bonus = GPDistanceBonus(self, ctrl, kart);
 min += bonus; max += bonus;
 bonus = record->speedBonus;
 min += bonus; max += bonus;
-AI_UpdateItemUseLogic_p9(self, kart);
+AI_UpdateItemUseLogic((struct AIItemOwner *)self, kart);
 GPSetSpeed(ctrl, min, max);
 }
 }
@@ -1004,7 +1003,7 @@ int hitTimer;
 float hitPenalty;
 } AIItemState;
 extern void *clEnemyParam4Player_Get(void);
-extern KartDriver *CarObject_GetRenderObj_p8(void *car);
+extern KartDriver *CarObject_GetRenderObj(void *car);
 extern float clEnemyParam4Player_GetBoostBonus(void *param);
 extern float clEnemyParam4Player_GetBrakePenalty(void *param);
 extern int clEnemyParam4Player_GetBonkPenaltyFrames(void *param);
@@ -1017,14 +1016,14 @@ unsigned long long f = s->mask;
 f |= s->snapshot;
 return (f & mask) != 0;
 }
-float AI_CalcItemSpeedBonus(AIItemState *self, int kart) {
+float AI_CalcItemSpeedBonus(AIItemState *self, int kart, float min, float max) {
 ItemEffectBus *status;
 KartObj *kartObj;
 void *param;
 float bonus;
 kartObj = (KartObj *)Read_U32[kart];
 param = clEnemyParam4Player_Get();
-status = CarObject_GetRenderObj_p8(self->car)->itemBus;
+status = CarObject_GetRenderObj(self->car)->itemBus;
 bonus = 0.0f;
 if (self->useBoost) {
 bonus += clEnemyParam4Player_GetBoostBonus(param);
@@ -1082,8 +1081,8 @@ void *car;
 };
 extern "C"{
 extern int g_totalLaps;
-KartDriver *KartController_GetRenderObj_p7(void *);
-KartDriver *CarObject_GetRenderObj_p7(void *);
+KartDriver *KartController_GetRenderObj(void *);
+KartDriver *CarObject_GetRenderObj(void *);
 int AI_GetLapDifference(void *);
 unsigned char AI_CheckItemSuppression(int, int, int);
 unsigned char AI_HasItem(void *);
@@ -1103,7 +1102,7 @@ unsigned char AI_RollItemUseProbability(int);
 int GetCourseSectionType(int);
 void AI_UseItem(void *, void *);
 }
-static inline void Decrement_p7(int timer, int &result) {
+static inline void Decrement(int timer, int &result) {
 result = timer;
 if (timer > 0) result = timer - 1;
 }
@@ -1112,32 +1111,32 @@ AIItemController *ctrl = (AIItemController *)Read_U32[kart];
 int rank;
 int laps;
 int difference;
-laps = g_totalLaps - KartController_GetRenderObj_p7(ctrl)->lap;
+laps = g_totalLaps - KartController_GetRenderObj(ctrl)->lap;
 difference = AI_GetLapDifference(ctrl);
-rank = KartController_GetRenderObj_p7(ctrl)->rank;
+rank = KartController_GetRenderObj(ctrl)->rank;
 if (!AI_CheckItemSuppression(kart, laps, difference)) return;
 int hitTimer;
-Decrement_p7(ctrl->hitTimer, hitTimer);
+Decrement(ctrl->hitTimer, hitTimer);
 ctrl->hitTimer = hitTimer;
 if (!AI_HasItem(ctrl)) return;
 int timer;
-Decrement_p7(ctrl->itemTimer, timer);
+Decrement(ctrl->itemTimer, timer);
 ctrl->itemTimer = timer;
 if (hitTimer > 0) return;
 int use = 0;
-KartDriver *target = KartController_GetRenderObj_p7(ctrl);
+KartDriver *target = KartController_GetRenderObj(ctrl);
 if (timer <= 0) {
 use = 1;
 } else {
 Vec3 from;
 Vec3 to;
-Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(KartController_GetRenderObj_p7(ctrl)), &from);
+Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(KartController_GetRenderObj(ctrl)), &from);
 float yaw = AI_GetYaw(ctrl);
-Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(CarObject_GetRenderObj_p7(self->car)), &to);
+Object_GetJObjPositionVec(KartDriver_GetJObjRootIfReady(CarObject_GetRenderObj(self->car)), &to);
 if (AI_CheckTargetInRange(AI_GetItemType(ctrl), from, to, yaw)) {
 if (AI_RollItemUseProbability(rank)) {
 use = 1;
-target = CarObject_GetRenderObj_p7(self->car);
+target = CarObject_GetRenderObj(self->car);
 } else {
 ctrl->hitTimer = 120;
 return;
@@ -1150,7 +1149,7 @@ case 1:
 case 2:
 case 3:
 case 4:
-AI_UseItem(ctrl, KartController_GetRenderObj_p7(ctrl));
+AI_UseItem(ctrl, KartController_GetRenderObj(ctrl));
 return;
 case 5:
 case 6:
@@ -1174,7 +1173,6 @@ extern float *KartDriver_GetKartRootMtx(void *);
 extern const Vec3 lbl_803BD8A8;
 /* With the zero vector defined here, Update matches only with this. */
 extern int Waypoint_FindNearest(void *, int, float, float, float, float);
-extern float PSVECSquareDistance(const Vec3 *, const Vec3 *);
 extern int GroupBonusRule_Find(void);
 extern float GroupBonusRule_GetRadius( );
 extern int GroupBonusRule_GetMinCount(int);
@@ -1203,7 +1201,7 @@ float ny = n[7];
 float nz = n[11];
 float nx = n[3];
 to.x = nx; to.y = ny; to.z = nz;
-distance = PSVECSquareDistance(&to, &from);
+distance = PSVECSquareDistance((Vec *)&to, (Vec *)&from);
 if (distance < record->distanceSquared) {
 record->distanceSquared = distance;
 record->nearestKart = i;
@@ -1234,7 +1232,7 @@ if (lbl_806DA3F4 != previous) *result = 2;
 }
 }
 }
-static inline void ResetRecord_p6(AIPairRecord *record) {
+static inline void ResetSpeedBonus(AIPairRecord *record) {
 if (record) {
 record->speedBonus = lbl_806DA3F4;
 *(unsigned char *)&record->inSpeedRange = 0;
@@ -1287,7 +1285,7 @@ if (base && states[i] == 2) base->speedBonus = bonus;
 }
 }
 } else {
-for (i = 0, record = base; i < 8; ++i, ++record) ResetRecord_p6(record);
+for (i = 0, record = base; i < 8; ++i, ++record) ResetSpeedBonus(record);
 }
 }
 }
@@ -1314,17 +1312,6 @@ void AI_SetItemBoxHit(void *, int);
 int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
-static inline int *ItemList(int kart) {
-int mode;
-int *items;
-int round;
-int cup;
-cup = g_cupId;
-round = g_roundIndex;
-mode = g_gameMode;
-items = AI_GetItemList(GetEnemyParam(), mode, cup, round, kart);
-return items;
-}
 extern "C"{
 void AIItemSlot_SetItemUse(int, int);
 void AIItemSlot_SetPosition(int, int);
@@ -1333,7 +1320,7 @@ int AI_GetPosition(void *);
 float fn_801E6CFC(void *);
 float AI_GetMatrixYaw(void *);
 unsigned char AI_IsItemIdle(void *);
-void *KartController_GetRenderObj_p5(void *);
+KartDriver *KartController_GetRenderObj(void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
 }
 static inline int ItemAt(const int *items, unsigned int index) {
@@ -1358,7 +1345,7 @@ int item = -1;
 if (AI_HasItemBoxHit(ctrl)) {
 AI_SetItemBoxHit(ctrl, 0);
 if (AI_IsItemIdle(ctrl)) {
-if (KartMovement_CanReceiveItem(KartController_GetRenderObj_p5(ctrl), 1)) {
+if (KartMovement_CanReceiveItem(KartController_GetRenderObj(ctrl), 1)) {
 int *items = ItemList(0);
 int *p = items;
 int count = 0;
@@ -1383,7 +1370,7 @@ extern "C" {
 static inline void PairSetSpeed(void *ctrl, float min, float max) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
-extern void AI_DecideAndUseItem_PairTracking_p4(clEnemyThinkBoxVSsvr *, int);
+extern void AI_DecideAndUseItem_PairTracking(AISpeedOwner *, int);
 static inline float PairLapBonus(void *ctrl, int kart, int rank, int lap) {
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, (long)g_totalLaps - lap, difference, rank);
@@ -1449,7 +1436,7 @@ rank = KartController_GetRenderObj(ctrl)->rank;
 lap = KartController_GetRenderObj(ctrl)->lap;
 bonus = PairLapBonus(ctrl, kart, rank, lap);
 min += bonus; max += bonus;
-AI_DecideAndUseItem_PairTracking_p4(self, kart);
+AI_DecideAndUseItem_PairTracking((AISpeedOwner *)self, kart);
 bonus = record->speedBonus;
 min += bonus; max += bonus;
 PairSetSpeed(ctrl, min, max);
@@ -1480,10 +1467,6 @@ extern void AIItemSlot_SetItemUse(int, int);
 extern void AIItemSlot_SetItemTarget(int, int);
 extern int GetCourseSectionType(int);
 extern void AI_UseItem(void *, void *);
-static inline void Decrement(int timer, int &result) {
-result = timer;
-if (timer > 0) result = timer - 1;
-}
 void AI_DecideAndUseItem_PairTracking(AISpeedOwner *self, int kart) {
 PairItemController *ctrl = (PairItemController *)Read_U32[kart];
 AIPairRecord *record = &g_aiPairRecords[kart];
@@ -1549,7 +1532,6 @@ typedef Vec3 AIVec;
 extern const float lbl_806DA3E8;
 extern const float lbl_806DA3EC;
 extern const float lbl_806DA3F0;
-extern float PSVECSquareDistance(const AIVec *, const AIVec *);
 static inline void FindNearestKart(AIPairRecord *record, AIPairRecord *base, const AIVec *pos, AIVec *p) {
 AIPairRecord *other;
 int j;
@@ -1568,7 +1550,7 @@ float px, py, pz;
 m = KartDriver_GetKartRootMtx(other->driver);
 px = m[3]; py = m[7]; pz = m[11];
 p->x = px; p->y = py; p->z = pz;
-d = PSVECSquareDistance(p, pos);
+d = PSVECSquareDistance((const Vec *)p, (const Vec *)pos);
 if (d < record->distanceSquared) {
 record->distanceSquared = d;
 record->nearestKart = j;
