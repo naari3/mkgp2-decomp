@@ -3308,9 +3308,6 @@ game/clAdjustment.cpp:
 game/autodata/sdata_806CFEF0.c:
 	.sdata      start:0x806CFEF0 end:0x806CFF20
 
-game/autodata/data_8049BC30.c:
-	.data       start:0x8049BC30 end:0x8049D030
-
 game/autodata/rodata_8039FCF0.c:
 	.rodata     start:0x8039FCF0 end:0x8039FD18
 
@@ -3335,6 +3332,7 @@ game/EnemyItemTable.c:
 	extab       start:0x800156EC end:0x800156FC
 	extabindex  start:0x800282D4 end:0x800282EC
 	.text       start:0x801DB800 end:0x801DB928
+	.data       start:0x8049BC30 end:0x8049D010
 	.sbss       start:0x806D1888 end:0x806D1890
 
 game/EnemyItemTableAux.c:
@@ -3358,6 +3356,7 @@ game/PathData.c:
 	extab       start:0x80015908 end:0x80015920
 	extabindex  start:0x8002837C end:0x800283A0
 	.text       start:0x801DC510 end:0x801DC630
+	.data       start:0x8049D010 end:0x8049D030
 	.sbss       start:0x806D18A0 end:0x806D18A8
 
 game/PathFollowerAux.c:
