@@ -1809,10 +1809,15 @@ void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
                                     0.0f);
 }
 
-const unsigned int TwinSpriteOverlay_Render_rodata_80329498[21] = {
-    0x43960000, 0xC2200000, 0x00000000, 0x43AA0000, 0xC2C80000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x42B40000, 0xC1B00000, 0x00000000, 0x43960000, 0xC2A00000, 0x00000000, 0x44208000,
-    0xC2200000, 0x00000000, 0x3FDF66F0, 0x00000000, 0x405F66F0
+/* Screen offsets of the twin overlay sprites; Render copies the first three. */
+const Vec3 g_twinSpriteOffsets[7] = {
+    {300.0f, -40.0f, 0.0f},
+    {340.0f, -100.0f, 0.0f},
+    {0.0f, 0.0f, 0.0f},
+    {90.0f, -22.0f, 0.0f},
+    {300.0f, -80.0f, 0.0f},
+    {642.0f, -40.0f, 0.0f},
+    {1.7453289f, 0.0f, 3.4906578f},
 };
 
 static const TwinYaws twinYaws = {{0.0f, 3.141592f}};
@@ -1839,7 +1844,7 @@ void TwinSpriteOverlay_Render(void *arg) {
     int i;
 
     if (self->children[1] != 0 && self->animations[1] != 0) {
-        offsets = (*(TwinOffsets *)TwinSpriteOverlay_Render_rodata_80329498);
+        offsets = (*(TwinOffsets *)g_twinSpriteOffsets);
         yaws = twinYaws;
         wrap = self->children[1]->slot.slot;
         sx = AnimState_GetTotalScaleX(self->animations[1]);
@@ -2103,21 +2108,22 @@ void CelebPop17_SpawnAll(CelebEffect *parent) {
     DrawEffect_Free(parent);
 }
 
-const unsigned int VfxBannerSequence_Tick_rodata_803297E0[68] = {
-    0x00000AD6, 0x00000AD7, 0x00000AD8, 0x00000AD9, 0x00000ADA, 0x00000ADB, 0x00000ADC, 0x00000ADD,
-    0x00000ADE, 0x00000ADF, 0x00000AE0, 0x00000AE1, 0x00000AE2, 0x00000AE3, 0x00000AE4, 0x00000AE5,
-    0x00000AE6, 0x00000AE7, 0x00000AE8, 0x00000AE9, 0x00000AEA, 0x00000AEB, 0x00000AEC, 0x00000AED,
-    0x00000AEE, 0x00000AEF, 0x00000AF0, 0x00000AF1, 0x00000AF2, 0x00000AF3, 0x00000AF4, 0x00000AF5,
-    0x00000AF6, 0x00000AF7, 0x00000AF8, 0x00000AF9, 0x00000AFA, 0x00000AFB, 0x00000AFC, 0x00000AFD,
-    0x00000AFE, 0x00000AFF, 0x00000B00, 0x00000B01, 0x00000B02, 0x00000B03, 0x00000B04, 0x00000B05,
-    0x00000B06, 0x00000B07, 0x00000B08, 0x00000B09, 0x00000B0A, 0x00000B0B, 0x00000B0C, 0x00000B0D,
-    0x00000B0E, 0x00000B0F, 0x00000B10, 0x00000B11, 0x00000B12, 0x00000B13, 0x00000B14, 0x00000B15,
-    0x00000B16, 0x00000B17, 0x00000B18, 0x00000B19
+/* Sprite resource ids of the banner flipbook, one per frame. */
+const int g_vfxBannerFrames[68] = {
+    2774, 2775, 2776, 2777, 2778, 2779, 2780, 2781,
+    2782, 2783, 2784, 2785, 2786, 2787, 2788, 2789,
+    2790, 2791, 2792, 2793, 2794, 2795, 2796, 2797,
+    2798, 2799, 2800, 2801, 2802, 2803, 2804, 2805,
+    2806, 2807, 2808, 2809, 2810, 2811, 2812, 2813,
+    2814, 2815, 2816, 2817, 2818, 2819, 2820, 2821,
+    2822, 2823, 2824, 2825, 2826, 2827, 2828, 2829,
+    2830, 2831, 2832, 2833, 2834, 2835, 2836, 2837,
+    2838, 2839, 2840, 2841,
 };
 
 #pragma cplusplus on
 /* VfxBannerSequence_Tick (0x800B08FC): plays the 68-frame banner flipbook
- * (((void * *)VfxBannerSequence_Tick_rodata_803297E0)) from frame 82 on, preloading two frames ahead and
+ * (g_vfxBannerFrames) from frame 82 on, preloading two frames ahead and
  * releasing the previous one, then fades in a full-screen overlay after
  * frame 110 and tears both sprites down after frame 190. */
 extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
@@ -2128,7 +2134,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         ResCtrl banner;
 
         ResCtrl_Clear(&banner);
-        banner.resId = (int)((void * *)VfxBannerSequence_Tick_rodata_803297E0)[0];
+        banner.resId = g_vfxBannerFrames[0];
         banner.flag = 1;
         banner.x = 320.0f;
         banner.y = 240.0f;
@@ -2173,17 +2179,17 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         ahead = frame + 2;
         behind = frame - 1;
         if (frame >= 0 && frame < 68) {
-            SpriteLayer_SetResource(self->handle[0].ptr, ((void * *)VfxBannerSequence_Tick_rodata_803297E0)[frame]);
+            SpriteLayer_SetResource(self->handle[0].ptr, (void *)g_vfxBannerFrames[frame]);
             SpriteHandle_SetActiveFlag(self->handle[0].ptr, 1);
             SpriteHandle_RecomputeCull(self->handle[0].ptr);
         } else {
             SpriteHandle_SetActiveFlag(self->handle[0].ptr, 0);
         }
         if (ahead >= 0 && ahead < 68) {
-            PreloadResource(((void * *)VfxBannerSequence_Tick_rodata_803297E0)[ahead]);
+            PreloadResource((void *)g_vfxBannerFrames[ahead]);
         }
         if (behind >= 0 && behind < 68) {
-            ReleaseResource(((void * *)VfxBannerSequence_Tick_rodata_803297E0)[behind]);
+            ReleaseResource((void *)g_vfxBannerFrames[behind]);
         }
         if (self->timers[0] > 110) {
             self->param[0] += 0.1f;
