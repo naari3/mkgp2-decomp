@@ -555,19 +555,19 @@
     "@83": "@eti_80021A58"
   },
   "src/game/SeqMenuScene.c": {
+    "@71": "@etb_80005880",
+    "@72": "@eti_8001F4CC",
+    "@89": "@etb_80005888",
+    "@90": "@eti_8001F4D8",
+    "@93": "@etb_80005890",
+    "@94": "@eti_8001F4E4",
+    "@102": "@etb_80005898",
+    "@103": "@eti_8001F4F0",
+    "__ct__6clMenuFP9MenuEntry": "SeqMenuScene_Init",
+    "__dl__FPv": "MemoryManager_TimedFree",
     "@58": "lbl_806D22C0",
     "@60": "lbl_802E96A8",
-    "@59": "sdata_806CED20_data_803F5698",
-    "@69": "@etb_80005880",
-    "@70": "@eti_8001F4CC",
-    "@87": "@etb_80005888",
-    "@88": "@eti_8001F4D8",
-    "@91": "@etb_80005890",
-    "@92": "@eti_8001F4E4",
-    "@100": "@etb_80005898",
-    "@101": "@eti_8001F4F0",
-    "__ct__6clMenuFP9MenuEntry": "SeqMenuScene_Init",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "@59": "sdata_806CED20_data_803F5698"
   },
   "src/game/JyugemuFlag.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
