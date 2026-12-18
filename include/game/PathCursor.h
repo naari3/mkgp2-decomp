@@ -5,7 +5,6 @@
 
 #include "game/types/PathCursor.h"
 
-extern Vec3 Path_CountWaypointsAndSnapGround_rodata_802EAF00;
 
 extern unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height,
                                                             int a, int b, float range);

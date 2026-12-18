@@ -781,7 +781,7 @@ config.libs = [
             Object(Matching, "game/GetTextureByIdAndLang.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AssocTree.c"),
             Object(Matching, "game/ItemSelect.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clItemBox.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
+            Object(Matching, "game/clItemBox.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/clItemBoxManager.cpp", extab_padding=b"", mw_version="GC/2.0", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/MJObj_ColorFloat.c", extab_padding=b""),
             Object(Matching, "game/DrawEffectSpriteFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
