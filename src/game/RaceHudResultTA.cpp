@@ -38,14 +38,12 @@ extern const float taRankCurve[263] = {
 }
 #include "game/CSParts.h"
 
-
 #include "game/types/clResultTask.h"
 
 /* clCSPartsGoal (types/clCSPartsGoal.h) under another name: this unit's
  * `new` must see no class operator delete, or the constructor's EH cleanup
  * calls a weak clCTaskInterface::operator delete the target does not have. */
 #include "game/types/clCSPartsGoal.h"
-
 
 #include "game/types/clCSPartsMsgWindow.h"
 struct clCSPartsAppearGhost;
@@ -62,10 +60,6 @@ struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     virtual ~clCSPartsAppearGhost();
     void PrintClassNames();
 };
-
-
-
-
 
 #include "game/types/TaEntry.h"
 
@@ -85,8 +79,8 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     float t;
     LUT_Sin12Bit(3.0f * self->blinkT);
     if (self->slideT > 10.0f) {
-        t = Saturate_Double((self->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
-        Draw2D_SpriteRGBA(self->layer, 173.0f - 320.0f * (1.0f - t), 112.0f, 1.0f, 1.0f, 1.0f, a, 0x9A4, 0);
+        t = 1.0f - Saturate_Double((self->slideT - 10.0f) / 25.0f, 0.0f, 1.0f);
+        Draw2D_SpriteRGBA(self->layer, 173.0f - 320.0f * t, 112.0f, 1.0f, 1.0f, 1.0f, a, 0x9A4, 0);
     }
     for (i = 0; i < 9; i++) {
         if (!(self->slideT < 10.0f + 2.0f * (float)i)) {
@@ -110,31 +104,14 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     self->gauge->Draw();
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void clCSPartsAppearGhost::DrawMessage() {
-    Put(0x580, 0, 134.0f, lbl_806D7D68, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60);
+    Put(0x580, 0, 134.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     if (isJapanese() == 1) {
-        Print(-212.0f, -52.0f, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, "Staff ghost car");
-        Print(-212.0f, -22.0f, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, "     is available !");
+        Print(-212.0f, -52.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "Staff ghost car");
+        Print(-212.0f, -22.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "     is available !");
     } else {
-        Print(-212.0f, -52.0f, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, "スタッフゴーストが出現");
-        Print(-212.0f, -22.0f, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, lbl_806D7D60, "するようになりました！");
+        Print(-212.0f, -52.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "スタッフゴーストが出現");
+        Print(-212.0f, -22.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "するようになりました！");
     }
 }
 
@@ -151,12 +128,12 @@ void clCSPartsAppearGhost::PrintClassNames() {
 clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
-    timer = lbl_806D7D68;
-    slideT = lbl_806D7D68;
-    blinkT = lbl_806D7D68;
+    timer = 0.0f;
+    slideT = 0.0f;
+    blinkT = 0.0f;
     state = 0;
     time = g_totalRaceTime;
-    f30 = lbl_806D7E00;
+    f30 = (-1.0f);
     rank = TaRecord_GetLastInsertedRank();
     noRecord = Card_IsCardInReader();
     ghostAppeared = RoundResult_GetInstance()->firstClear;

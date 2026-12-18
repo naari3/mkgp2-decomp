@@ -154,3 +154,12 @@ SpeedInitOwner::SpeedInitOwner(void *p)
 
 nsEffectSpeed::clActionMueScale::~clActionMueScale() {}
 nsEffectSpeed::clActionSpeedScale::~clActionSpeedScale() {}
+
+/* ASSUMED: a function the linker dropped. The file is generated last
+ * function first, and its pool starts with the 60.0f of Start() although the
+ * two Reset() functions (1.0f, 0.0f) are generated before the two starters
+ * that survive. A third starter at the end of the file explains that; its
+ * name, mode and action are not known. */
+extern "C" bool EffectSpeed_StartUnused(SpeedInitOwner *o, float sec) {
+    return Start(o, 0, (SpeedInitAction *const *)&o->scale.p, sec);
+}

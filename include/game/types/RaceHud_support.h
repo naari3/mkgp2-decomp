@@ -20,7 +20,6 @@
 
 #include "game/types/Spark.h"
 
-
 #include "game/types/KartDriver.h"
 
 /* TOP-END */
@@ -65,8 +64,6 @@ void SpritePairOwner_FadeIn(void *box);
 unsigned char get_title_result(void *p, int *a, int *b, int flag);
 void wcscpy(void *dst, const short *src);
 extern void *g_rankLog;
-extern const float lbl_806D7D60;
-extern const float lbl_806D7D68;
 void StrPcb_ClearStatusBits(void *p, int bits);
 void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
@@ -76,7 +73,6 @@ void SpritePairOwner_SetFrontHandlePos(struct SpritePairOwner *p, float x, float
 void SpritePairOwner_SetFrontPos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_Reset(struct SpritePairOwner *p);
 extern float g_totalRaceTime;
-extern const float lbl_806D7E00;
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 #ifdef NON_MATCHING
