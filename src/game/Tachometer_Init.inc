@@ -13,8 +13,6 @@ extern const float lbl_806D4E80;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 #define TACH_IDX g_tachUnit
-typedef struct TachResTable { int body[4]; int needle[4]; char pad20[0xE0 - 0x20]; int digit[4]; } TachResTable;
-#define TACH_RES (*(TachResTable *)g_tachGlyphRes)
 #define TACH_ZERO (*(const float *)&lbl_806D4E68)
 
 C_REGION_END
@@ -45,14 +43,14 @@ extern "C" int Tachometer_Init(void)
     *(float *)&g_tachometer_slideX = TACH_ZERO;
     *(float *)&FLOAT_806cf25c = lbl_806D4E7C;
     Tachometer_UpdateDisplaySpeed(TACH_ZERO, lbl_806D4E80);
-    PreloadResource(TACH_RES.body[TACH_IDX]);
-    needle = TACH_RES.needle;
+    PreloadResource(g_tachGlyphRes[0][TACH_IDX]);
+    needle = g_tachGlyphRes[2];
     PreloadResource(needle[TACH_IDX]);
-    digit = TACH_RES.digit;
+    digit = g_tachGlyphRes[28];
     PreloadResource(digit[TACH_IDX]);
     {
         ResCtrl rc;
-        rc.resId = TACH_RES.body[TACH_IDX];
+        rc.resId = g_tachGlyphRes[0][TACH_IDX];
         g_tachSprites[1] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
     }
     {
