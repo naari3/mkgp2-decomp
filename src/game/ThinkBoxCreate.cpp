@@ -55,7 +55,7 @@ public:
 C_REGION_BEGIN
 typedef int s32;
 s32 EnemyParam_GetStartPhaseSeconds();
-extern int lbl_806D1920;
+extern int g_aiStartPhaseFrames;
 #include "game/ThinkBoxSinit.h"
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __sinit_ThinkBoxCreate_cpp;
 C_REGION_END
@@ -634,7 +634,7 @@ rivalProgress += rivalRemaining;
 #define self ((AIFrameOwner *)this)
 void clEnemyThinkBoxGrandPrix::Update() {
 float distance;
-int maxFrames = lbl_806D1920;
+int maxFrames = g_aiStartPhaseFrames;
 ++self->frame;
 if (maxFrames < self->frame) self->frame=maxFrames;
 KartDriver *player = CarObject_GetRenderObj(self->car);
@@ -906,7 +906,7 @@ return bonus;
 #define self ((GPOwner *)this)
 void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
 AIPairRecord *record = &g_aiPairRecords[kart];
-if (self->common.frame < lbl_806D1920) {
+if (self->common.frame < g_aiStartPhaseFrames) {
 GPInitialSpeed(kart);
 record->avoidState = 2;
 record->avoidTimer = 1;
@@ -1249,7 +1249,7 @@ AIPairRecord *record;
 int i;
 float zero;
 float pz;
-base = (AIPairRecord *)lbl_806D1920;
+base = (AIPairRecord *)g_aiStartPhaseFrames;
 ++self->frame;
 if ((int)base < self->frame) self->frame = (int)base;
 if (GetPlayerCarObject()) player = CarObject_GetRenderObj(GetPlayerCarObject());
@@ -1397,7 +1397,7 @@ float bonus;
 void *ictrl;
 int icup;
 int iround;
-if (self->frame < lbl_806D1920) {
+if (self->frame < g_aiStartPhaseFrames) {
 float imin, imax, scale;
 scaleOffset = kart * sizeof(float);
 ictrl = Read_U32[scaleOffset / sizeof(float)];
@@ -1567,7 +1567,7 @@ AIPairRecord *base;
 int i;
 AIVec p;
 AIVec pos;
-base = (AIPairRecord *)lbl_806D1920;
+base = (AIPairRecord *)g_aiStartPhaseFrames;
 self->frame++;
 if ((int)base < self->frame) self->frame = (int)base;
 base = g_aiPairRecords;
@@ -1652,7 +1652,7 @@ int rank1;
 void *ictrl;
 int icup;
 int iround;
-if (self->frame < lbl_806D1920) {
+if (self->frame < g_aiStartPhaseFrames) {
 float imin, imax, scale;
 scaleOffset = kart * sizeof(float);
 ictrl = Read_U32[scaleOffset / sizeof(float)];

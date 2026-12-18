@@ -230,4 +230,4 @@ int PathFollower_GetCooldown2Seconds(void);
 }
 
 extern const int g_pathFollowerCooldown = PathFollower_GetCooldownSeconds() * 60;
-extern const int lbl_806D189C = PathFollower_GetCooldown2Seconds() * 60;
+extern const int g_pathFollowerCooldown2 = PathFollower_GetCooldown2Seconds() * 60;

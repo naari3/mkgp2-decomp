@@ -14,7 +14,7 @@ void CreditHud_Draw(CreditHud *self) {
 }
 
 extern "C" {
-int lbl_806D1A58;
+int g_creditHudMode;
 int g_creditHudSlot;
 extern BackupData g_backupData;
 extern const float lbl_806DAF30;
@@ -92,7 +92,7 @@ CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E, 1, 0)) {
     if (m <= -1 || m >= 4) {
         m = 0;
     }
-    lbl_806D1A58 = m;
+    g_creditHudMode = m;
     Update();
 }
 

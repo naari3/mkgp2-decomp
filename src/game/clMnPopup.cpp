@@ -57,7 +57,7 @@ extern "C" {
 clMnTaskManager *g_popupTasks;
 int g_popupLayer;
 }
-int lbl_806D19F0;
+int g_popupCoinValue;
 extern const int lbl_803C210C[14];
 extern const int lbl_803C20D4[14];
 extern const int lbl_803C1650[30];
@@ -1701,7 +1701,7 @@ void clMnPopup::Draw() {
 }
 
 void clMnPopupCoin::Update() {
-    TexMgr_SetTexture(&texts[1], MsgPopup_GetText(msgId + (g_backupData.coin != 0), 1), lbl_806D19F0);
+    TexMgr_SetTexture(&texts[1], MsgPopup_GetText(msgId + (g_backupData.coin != 0), 1), g_popupCoinValue);
     clMnPopup::Update();
 }
 

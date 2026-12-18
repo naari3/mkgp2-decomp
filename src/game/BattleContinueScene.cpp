@@ -42,7 +42,7 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 extern const int lbl_806DA85C;
 #pragma force_active on
-extern const int lbl_806D1AC0 = lbl_806DA85C;
+extern const int g_battleContinueCountdownFrames = lbl_806DA85C;
 #pragma force_active reset
 }
 
