@@ -419,7 +419,11 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
  * a keyframe curve of the parent's animation. */
 
 static const char sChainJointName[] = "item_null_joint_joint"; /* .rodata */
-extern ChainScaleKey ItemObject_Tick_Kind2d_ChainShellPair_data_80421120[2];
+/* Scale curves of the two chain children (.data). */
+ChainScaleKey ItemObject_Tick_Kind2d_ChainShellPair_data_80421120[2] = {
+    { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
+    { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
+};
 extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
