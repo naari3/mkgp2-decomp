@@ -46,9 +46,6 @@ game/ObjectBase.cpp:
 	.data       start:0x803F5658 end:0x803F566C
 	.sdata      start:0x806CED20 end:0x806CED28
 
-game/autodata/sdata_806CED28.c:
-	.sdata      start:0x806CED28 end:0x806CED38
-
 game/Debug.c:
 	extab       start:0x80005708 end:0x80005720
 	extabindex  start:0x8001F40C end:0x8001F430
@@ -63,6 +60,7 @@ game/BootDispatcher.cpp:
 	.text       start:0x8002D0B0 end:0x8002F9B4
 	.rodata     start:0x802E8F48 end:0x802E96A8
 	.data       start:0x803F5670 end:0x803F5698
+	.sdata      start:0x806CED28 end:0x806CED38
 	.sdata2     start:0x806D2290 end:0x806D22C0
 
 game/SeqMenuScene.c:
@@ -77,9 +75,6 @@ game/SeqMenuScene.c:
 game/autodata/sdata2_806D22C8.c:
 	.sdata2     start:0x806D22C8 end:0x806D22D8
 
-game/autodata/sdata_806CED48.c:
-	.sdata      start:0x806CED48 end:0x806CED50
-
 game/DebugTextOutput.c:
 	extab       start:0x800058A0 end:0x800058B0
 	extabindex  start:0x8001F4FC end:0x8001F514
@@ -92,6 +87,7 @@ game/Profiler.cpp:
 	.text       start:0x8002FF08 end:0x8002FFB8
 	.ctors      start:0x802E88E4 end:0x802E88E8
 	.bss        start:0x805940E0 end:0x805940EC
+	.sdata      start:0x806CED48 end:0x806CED50
 	.sbss       start:0x806D0FB0 end:0x806D0FB8
 
 game/CObjLineBuffer.c:
@@ -400,10 +396,7 @@ game/CarBodyDamage.cpp:
 	.sdata      start:0x806CEE20 end:0x806CEE50
 
 game/autodata/data_803F776C.c:
-	.data       start:0x803F776C end:0x803F7798
-
-game/autodata/rodata_802EDC30.c:
-	.rodata     start:0x802EDC30 end:0x802EDC6C
+	.data       start:0x803F776C end:0x803F7780
 
 game/KartEffectFadeTransit.c:
 	extab       start:0x8000754C end:0x80007564
@@ -415,13 +408,14 @@ game/KartItemRender.c:
 	extab       start:0x80007564 end:0x800075FC
 	extabindex  start:0x80020708 end:0x800207EC
 	.text       start:0x80056388 end:0x80056CB0
-	.data       start:0x803F7798 end:0x803F9880
+	.data       start:0x803F7780 end:0x803F9880
 	.sdata2     start:0x806D28A8 end:0x806D28C8
 
 game/TornadoEffect.c:
 	extab       start:0x800075FC end:0x800076B0
 	extabindex  start:0x800207EC end:0x800208A0
 	.text       start:0x80056CB0 end:0x80058DE8
+	.rodata     start:0x802EDC30 end:0x802EDC6C
 	.data       start:0x803F9880 end:0x803F9968
 	.sdata2     start:0x806D28C8 end:0x806D2940
 
@@ -692,9 +686,6 @@ game/autodata/sdata_806CEFA0.c:
 game/autodata/data_803FE0F0.c:
 	.data       start:0x803FE0F0 end:0x803FE370
 
-game/autodata/rodata_80311CA0.c:
-	.rodata     start:0x80311CA0 end:0x80311D78
-
 game/DVDLoad.c:
 	extab       start:0x800087D8 end:0x80008820
 	extabindex  start:0x800215CC end:0x80021638
@@ -705,7 +696,7 @@ game/TransitionEffect.cpp:
 	extab       start:0x80008820 end:0x800089FC
 	extabindex  start:0x80021638 end:0x800216F8
 	.text       start:0x8007E390 end:0x800806D4
-	.rodata     start:0x80311D78 end:0x80311DB0
+	.rodata     start:0x80311CA0 end:0x80311DB0
 	.data       start:0x803FE370 end:0x803FE3D0
 	.sdata      start:0x806CEFA8 end:0x806CEFB8
 	.sdata2     start:0x806D2FD0 end:0x806D3060
@@ -1040,9 +1031,6 @@ game/clGame.c:
 game/autodata/sdata2_806D4750.c:
 	.sdata2     start:0x806D4750 end:0x806D47A0
 
-game/autodata/sdata_806CF140.c:
-	.sdata      start:0x806CF140 end:0x806CF150
-
 game/autodata/data_8040E4E8.c:
 	.data       start:0x8040E4E8 end:0x8040E728
 
@@ -1058,7 +1046,7 @@ game/clGameBattle.cpp:
 	.rodata     start:0x80320960 end:0x80321178
 	.data       start:0x8040E728 end:0x8040E780
 	.bss        start:0x805D2AA8 end:0x805D2AE0
-	.sdata      start:0x806CF150 end:0x806CF160
+	.sdata      start:0x806CF140 end:0x806CF160
 	.sdata2     start:0x806D47A0 end:0x806D47D8
 
 game/autodata/sdata_806CF160.c:

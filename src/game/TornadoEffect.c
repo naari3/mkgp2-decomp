@@ -5,9 +5,17 @@ C_REGION_BEGIN
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-/* Constants shared by the effect's animation and render functions. */
-extern unsigned int TornadoEffect_rodata_802EDC30[];
-#define TE_SPAWN_POS (*(const Vec *)TornadoEffect_rodata_802EDC30)
+#include "game/types/TEPtr3.h"
+
+/* Zero values the hit effect's position and the scale step's two pointer
+ * triples start from, .rodata 0x802EDC30..0x802EDC54.
+ * ASSUMED: file-scope constants. They stand in front of the zero template of
+ * TornadoEffect_InitDetails's `pos` and of "tornado.dat", although that
+ * function is the first one of the file; written as local initializers
+ * (`Vec pos = { 0, 0, 0 }`), the templates follow the string instead. */
+static const Vec sZeroSpawnPos = { 0.0f, 0.0f, 0.0f };
+static const TEPtr3 sZeroTargets = { { 0, 0, 0 } };
+static const TEPtr3 sZeroCurrents = { { 0, 0, 0 } };
 void DrawEffect_SetBytePairD4D5(void *, signed char, signed char);
 void DrawEffect_SetByte10C(void *, int);
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int);

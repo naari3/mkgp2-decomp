@@ -10,8 +10,6 @@ C_REGION_BEGIN
 extern void *DrawEffect_SetU32CC(void *eff, int v); /* +0xCC: the owning driver */
 extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern unsigned int TornadoEffect_InitDetails_rodata_802EDC54[];
-extern const unsigned int lbl_802EDC60[]; /* tornado.dat */
 
 C_REGION_END
 #pragma cplusplus on
@@ -20,10 +18,7 @@ C_REGION_END
 #pragma exceptions on
 extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z)
 {
-    Vec pos = *(const Vec *)TornadoEffect_InitDetails_rodata_802EDC54;
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
+    Vec pos = { x, y, z };
     self->effect = DrawEffect_SpawnWithDescriptor(1, pos);
     DrawEffect_SetU32CC(self->effect, (int)arg);
     self->matrixRow.x = 0.0f;
@@ -90,7 +85,7 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, 
     self->wheelScaleChange = 0;
     self->primaryItem = -1;
     self->secondaryItem = -1;
-    self->model = new clNormal3D((const char *)lbl_802EDC60, 1);
+    self->model = new clNormal3D("tornado.dat", 1);
     if (self->tireEffectsEnabled == 1) {
         Object_SetColorAlphaOnly(self->model, 0.3f, 0);
     } else {

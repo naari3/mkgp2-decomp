@@ -5,7 +5,8 @@
 extern "C" {
 extern unsigned char g_profilerBuf[0x2004];
 extern unsigned short Profiler_bss_806D0FB8[4];
-extern unsigned int DeadCounter_Set_ced48_data_806CED48[2];
+/* Eight bytes; only the first word is ever written. */
+unsigned int DeadCounter_Set_ced48_data_806CED48[2] = { 7, 0 };
 
 void DeadCounter_Set_ced48(unsigned int v) {
     DeadCounter_Set_ced48_data_806CED48[0] = v;

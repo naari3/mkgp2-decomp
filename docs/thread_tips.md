@@ -2496,3 +2496,33 @@ unit in splits.txt (keep the section lines in address order), the symbol's
 size in symbols.txt cut to the real object size (the autodata size included
 the padding), autodata file removed. Only the card names are left in
 `autodata/sdata_806CEF28.c`.
+
+## Local initializer templates are made when the function is read (12-18)
+
+`Vec eye = { 0.0f, 0.0f, -300.0f };` in a function makes a constant template
+in .rodata that the function copies. The template is created when the
+compiler reads the function's definition, not when an inline copy is
+expanded: an inline helper used five times has one set of templates, and the
+templates of several helpers stand in the order of their definitions.
+TransitionEffect.cpp's camera table (18 vectors, read through
+`camera[index]` before) is six helpers with three initializers each:
+IrisCamera, FadeCamera, ShakeCamera, FlashCamera (used by two passes),
+RouletteQuadCamera, RouletteOverlayCamera. The null-checking
+`TransformToView` helper that kept the table base in a saved register is
+gone with the table.
+
+TornadoEffect.c: the zero templates of SpawnHitEffect and of the scale step
+stand in front of InitDetails's template and "tornado.dat" although
+InitDetails is the first function, so they are file-scope `static const`
+objects (ASSUMED); as local initializers they follow the string. In C code
+`T x = { a, b, c }` with non-constant members does not compile, in a C++
+region it gives the zero template plus stores (`Vec pos = { x, y, z };`).
+
+Explicit `= 0` on a scalar goes to .sbss, not .sdata; an aggregate
+`= { 0, 0 }` goes to .sdata (g_frameHooks). `g_collisionData` (8 bytes of
+zeros in .sdata, read as one pointer) therefore stays in autodata: its real
+type is an aggregate nobody has seen the second half of.
+
+An object nothing references is dropped by the linker with its unit: list it
+under `force_active` in config/GNLJ82/config.yml (a `force_active` word in
+symbols.txt is erased by the next build).
