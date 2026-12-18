@@ -1989,6 +1989,7 @@ game/clCGameDemoKP.cpp:
 	.rodata     start:0x80355A58 end:0x80356070
 	.data       start:0x8048E238 end:0x8048E270
 	.sdata      start:0x806CF4B8 end:0x806CF4E0
+	.sbss       start:0x806D1508 end:0x806D1510
 	.sdata2     start:0x806D6EF8 end:0x806D6F90
 
 game/autodata/sdata_806CF4E0.c:
