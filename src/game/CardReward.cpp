@@ -203,6 +203,11 @@ int CardReward_Pick(int a, int b) {
 // Shared reward tables: 0x804EC568..0x804EC754.
 // The category table is also read by the preceding picker TU.
 extern "C" {
+/* The picks of the last roll, -1 for none. */
+int g_cardRewardCommonItems = -1;
+int g_cardRewardRandomItem = -1;
+int g_cardRewardItem = -1;
+int g_cardRewardPicked = -1;
 int g_cardRewardRoundItems[32] = {
     115, 113, 60, 44, 62, 34, 155, 29,
     105, 64, 108, 82, 49, 150, 25, 48,
@@ -251,7 +256,7 @@ void CardReward_RollRandomItem(void) {
     void *cards[4] = {0, 0, 0, 0};
     cards[0] = buf;
     card_pack(&g_playerData, buf, 1);
-    lbl_806D02D8 = CardSnapshot_ResolveCommonItems(cards);
+    g_cardRewardCommonItems = CardSnapshot_ResolveCommonItems(cards);
     int result = -1;
     PlayerData *pd = &g_playerData;
     int list[4] = {0, 0, 0, 0};
