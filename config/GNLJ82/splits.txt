@@ -1203,6 +1203,7 @@ game/ZlibInflate_BufferToBuffer.c:
 	extab       start:0x8000A0C4 end:0x8000A0CC
 	extabindex  start:0x80022760 end:0x8002276C
 	.text       start:0x800AB958 end:0x800ABAE8
+	.bss        start:0x805D3338 end:0x805DF338
 	.sdata2     start:0x806D4E88 end:0x806D4E90
 
 game/clLineManager.cpp:
