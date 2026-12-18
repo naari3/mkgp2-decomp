@@ -2007,3 +2007,16 @@ object.
   HomingTarget_Draw.c (duplicate body), DebugOverlay_KartPhysics.c (owns a
   .rodata pool, so a TU start). Known not joinable (fable thread):
   BBox_HideAll + BBox, clFlowTitle_PollEntry, KartMovement_SetReverse.
+
+### Pool pieces that start on 4 (2026-12-18)
+
+- `tools/own_pool.py` says "tail of ... may be 8-aligned but would start at
+  0x...4" when the piece left behind begins with a float and holds a double
+  later. Split the tail by hand into a 4-byte file and the rest, and add the
+  4-byte file to `src/game/autodata/align4.txt` (game/Scene3D.c:
+  sdata2_806D22F4.c + sdata2_806D22F8.c). After editing align4.txt delete the
+  object: ninja does not rebuild it for the changed rule.
+- "pool alignment 8 but run starts at 0x...4" for a unit usually means the
+  unit is the second half of a file: the neighbour in front owns the float
+  before it (TaRecord and the backup clear commands, now in Backup.c).
+- Scene3D.c's assert strings ("cobj.h", "cobj") are in .sdata2: `-rostr`.

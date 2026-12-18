@@ -35,8 +35,6 @@ extern void PSMTXCopy(const void *source, void *destination);
 extern void __assert(const char *, int, const char *);
 extern const char lbl_802E96D0[], lbl_802E96FC[];
 extern const Vec3 lbl_802E96B8;
-extern const char lbl_806D22E4[7];
-extern const char lbl_806D22EC[5];
 
 static inline Matrix3x4 *Scene3D_GetView(Scene3DView *self)
 {
@@ -148,7 +146,7 @@ int CObj_SetWorldMatrix(Scene3DView *self, const void *matrix) {
     CObjSDKCameraView *camera;
     if (self->active == 0) return 0;
     camera = (CObjSDKCameraView *)self->camera;
-    if (camera == 0) __assert(lbl_806D22E4, 0x1A2, lbl_806D22EC);
+    if (camera == 0) __assert("cobj.h", 0x1A2, "cobj");
     camera->flags |= 0x80000002;
     PSMTXCopy(matrix, camera->worldMatrix);
     return 1;
