@@ -2980,9 +2980,6 @@ game/misc3d/RainScreen.cpp:
 	.text       start:0x8018D64C end:0x8018D968
 	.sdata2     start:0x806D93E8 end:0x806D93F0
 
-game/autodata/sdata2_806D93F0.c:
-	.sdata2     start:0x806D93F0 end:0x806D9420
-
 game/objview/clRBBubble.cpp:
 	extab       start:0x80011F50 end:0x80011FB4
 	extabindex  start:0x80026F60 end:0x80026F9C
@@ -2990,6 +2987,7 @@ game/objview/clRBBubble.cpp:
 	.rodata     start:0x80377F70 end:0x80378078
 	.data       start:0x80495E50 end:0x80495E80
 	.sdata      start:0x806CFC18 end:0x806CFC30
+	.sdata2     start:0x806D93F0 end:0x806D9420
 
 game/objview/clRBSatellite.cpp:
 	extab       start:0x80011FB4 end:0x80011FC4
