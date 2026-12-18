@@ -17,11 +17,11 @@ extern void Draw__11clWCYukinkoFv();
 extern void Update__11clWCYukinkoFv();
 extern void __dt__11clWCYukinkoFv();
 extern char data_80495F98_data_806CFCC0[];
-extern char data_80495F98_data_806CFCC8[];
+extern char __RTTI__11clWCBlossom[];
 extern char data_80495F98_data_806CFCD8[];
-extern char data_80495F98_data_806CFCE0[];
+extern char __RTTI__8clWCSnow[];
 extern char data_80495F98_data_806CFCE8[];
-extern char data_80495F98_data_806CFCF0[];
+extern char __RTTI__11clWCYukinko[];
 
 /* row layout read off the values (each column all floats or all small integers), not from code */
 typedef struct BananaPositionData_Init_data_80495FC0_Row {
