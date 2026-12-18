@@ -2756,6 +2756,21 @@ when a side starts or leaves a row.
 | Marked fakematches to natural form | nobody | free |
 | Function, unit and data names | nobody | free; suggested for `sh`. One agent per address range, say the range on the board |
 
+### Zero data still linked from auto objects (2026-12-18)
+
+Not on the restoration page yet: .bss / .sbss that no source defines. The
+unit that uses it has only `extern` declarations and dtk links the bytes
+from an `auto_*` object. `python3 -I tools/zero_data_survey.py` lists the
+38 ranges left with the units that use each symbol; `python3 -I
+tools/own_zero_data.py game/<unit> <start> <end> [--write]` moves one range
+(recipe and pitfalls: docs/thread_tips.md, "Zero data to its owner").
+Done below 0x800A0000 (text): 25 units, .sbss 0x806D0FB0..0x806D1320 apart
+from BootDispatcher/VBlank, the card units and the singleton pointers.
+Open, by .sbss range: 0x806D1320..0x806D1898 (Rand, RaceScene_RenderPass,
+TaMode_FrameUpdate, RankLog and on), 0x806D18A0 and up; by .bss:
+0x805D2B10..0x80618C68 and the smaller ranges behind it. One unit per
+piece, with a unit-claim; a clean build after the splits.txt line.
+
 ## Not remaining work
 
 - Asm that is asm in the original sources (Dolphin OS/mtx, TRK, MusyX
