@@ -12,10 +12,10 @@ typedef struct PathPoint {
 
 int g_soundDirLookahead = 6;
 int g_soundDirLastSegment = -1;
-extern int CourseBgm_Load_bss_806D10E0;  /* .sbss: leading empty entries */
-extern PathPoint *g_soundDirPoint;    /* .sbss 0x806D10E4 */
-extern int *g_courseBgm;              /* .sbss 0x806D10E8 */
-extern int *g_courseBgmSize;          /* .sbss 0x806D10EC: the same pointer again */
+int *g_courseBgmSize;          /* .sbss 0x806D10EC: the same pointer again */
+int *g_courseBgm;              /* .sbss 0x806D10E8 */
+PathPoint *g_soundDirPoint;    /* .sbss 0x806D10E4 */
+int CourseBgm_Load_bss_806D10E0;  /* .sbss: leading empty entries */
 extern PathEntry *PathManager_GetEntrySubStruct(void *path, int index);
 extern PathPoint *Path_LookupMaxProgressOffset(void *path, int index, int depth);
 extern float (*KartDriver_GetKartRootMtx(void *kart))[4];

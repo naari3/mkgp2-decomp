@@ -32,14 +32,14 @@ extern "C" clItemBoxStep g_itemBoxStepTable[4];
 
 extern "C" {
 int g_itemBoxBoundChannel = -1; /* which of the three channels is bound, -1: none */
-extern GXChannel *g_itemBoxChannelB;
-extern GXChannel *g_itemBoxChannelA;
-extern GXChannel *g_itemBoxDebrisChannel;
-extern Normal3D *g_itemBoxModel;
-extern void *g_itemBoxJointB;
-extern void *g_itemBoxJointA;
-extern Normal3D *g_itemBoxDebrisModel;
-extern void *g_itemBoxDebrisJoint;
+GXChannel *g_itemBoxChannelB;
+GXChannel *g_itemBoxChannelA;
+GXChannel *g_itemBoxDebrisChannel;
+Normal3D *g_itemBoxModel;
+void *g_itemBoxJointB;
+void *g_itemBoxJointA;
+Normal3D *g_itemBoxDebrisModel;
+void *g_itemBoxDebrisJoint;
 
 void GXChannel_Bind(GXChannel *channel);
 void GXChannel_Unbind(GXChannel *channel);

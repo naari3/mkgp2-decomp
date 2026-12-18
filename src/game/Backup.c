@@ -37,7 +37,16 @@ extern int g_ccClass;
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
-extern int g_taLastInsertedRank; /* last inserted rank */
+/* The unit's small zero data, 0x806D1110..0x806D1130. A C unit emits these
+ * tentative definitions in reverse, so the highest address comes first. */
+int g_taLastInsertedRank; /* last inserted rank */
+int g_backupBusy;
+int g_backupWriteDelay;
+unsigned char g_backupAvailable;
+const char *g_buildDate; /* __DATE__ of the build, "Feb  6 2007" */
+const char *g_buildTime; /* __TIME__ of the build */
+int g_bootCountdownFrames;
+int g_frameCounter;
 /* The name and the kart of each cup's default records: full-width
  * "Mario", "DK", "Wario", "Pac", "KING" and "Peach" (Shift-JIS codes). */
 #define W_MARIO L"\x826C\x8281\x8292\x8289\x828F"
@@ -535,7 +544,6 @@ int Backup_PublishShadowCopy_Inline(void) {
 }
 
 extern unsigned char g_jvsOperatorBits[];
-extern int g_backupWriteDelay, g_bootCountdownFrames, g_frameCounter;
 
 static inline void FrameBackup_Copy(void)
 {
@@ -669,7 +677,6 @@ typedef char BootBackupSizeCheck[sizeof(BootBackup) == 0x6a20 ? 1 : -1];
 struct BootDescriptor { unsigned int words[2]; int size, type; };
 extern "C" {
 extern BootDescriptor g_backupReadDesc;
-extern const char *lbl_806D1118, *lbl_806D111C;
 void CreditMgr_ResetState(int);
 int BackupReadConfigured(int, BootBackup *, BootDescriptor *);
 void *memcpy(void *, const void *, unsigned long);
@@ -724,8 +731,8 @@ extern "C" void GameBoot_Init() {
     PcbIdToIpAndModify(0);
     FinishBootBackup((char *)&g_backupData);
     /* __TIME__ and __DATE__ of the original build. */
-    lbl_806D1118 = "20:29:25";
-    lbl_806D111C = "Feb  6 2007";
+    g_buildTime = "20:29:25";
+    g_buildDate = "Feb  6 2007";
 }
 #undef g_backupData
 #undef g_backupShadowCopy

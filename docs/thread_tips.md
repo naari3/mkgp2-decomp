@@ -3204,3 +3204,26 @@ at once (`nm -n -S` on the object), then a `.sbss` line in splits.txt and a
 clean build. Doing this first also removed the reason for most of the
 unit's `_pN` suffixes: with one definition, each part's private `extern`
 with its own type has to go.
+
+## Zero data to its owner: tools/own_zero_data.py (2026-12-18)
+
+`python3 -I tools/own_zero_data.py game/<unit> <start> <end> [--write]
+[--reverse]` turns the unit's own `extern` declarations of an unsplit
+.sbss/.bss range into definitions and checks the object's layout. Measured
+on 15 units (0x806D0FE0..0x806D11F8):
+- a C++ unit, or a `#pragma cplusplus on` region, lays variables out in
+  definition order (clRom, clInputJAMMA, clItemBox, cLNormal3DWrap, the
+  top of PCBCheck.c);
+- a C unit emits tentative definitions last and reversed: write them
+  highest address first (`--reverse`: NamCam, Backup, DVDLoad, TCPConn,
+  PlayStats, CalcSoundDirection, the globals of CreditMgr behind its static
+  locals);
+- a float followed by a one-byte flag, used through an "initialised?" test,
+  is a function-local `static float angle = 90.0f;`. TransitionEffect's
+  three camera helpers: the statics stand in the order of the inline
+  functions' definitions, not of their callers. Their symbols.txt entries
+  become scope:local.
+A pointer alone in an 8-byte slot is a unit boundary (section alignment 8),
+so ranges start on 8 bytes; CreditMgr's 4-byte piece was only half of its
+range. Still unsplit below 0x806D11F8: BootDispatcher/VBlank, model,
+SceneFlow, the singletons used by many units, and other lanes' units.

@@ -1265,8 +1265,8 @@ extern "C"{
 
 extern const char lbl_806D2D5C[6];
 extern const char lbl_806D2D64[3];
-extern int lbl_806D1118;
-extern int lbl_806D111C;
+extern int g_buildTime;
+extern int g_buildDate;
 void *BootStateStruct_Get(void);
 }
 
@@ -1300,7 +1300,7 @@ DrawText(self->text, 0xB6, 0x60, 7, 1.0f, pool + 0x1CCC);
 } else {
 DrawText(self->text, 0xB6, 0x60, 7, 1.0f, pool + 0x1CE4);
 }
-DrawText(self->text, 0xB6, 0x78, 7, 1.0f, lbl_806D2D5C, lbl_806D111C, lbl_806D1118);
+DrawText(self->text, 0xB6, 0x78, 7, 1.0f, lbl_806D2D5C, g_buildDate, g_buildTime);
 }
 DrawText(self->text, 0xB6, 0x90, 7, 1.0f, lbl_806D2D64, variants.name[self->variant]);
 }

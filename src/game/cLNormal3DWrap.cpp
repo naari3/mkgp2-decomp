@@ -21,8 +21,8 @@ void *memset(void *dst, int val, size_t n);
 void PSMTXIdentity(float m[3][4]);
 void AssocTree_FreeAll(void *tree, void *node);
 
-extern int g_normal3DWrapActiveCount; /* active slot count */
-extern int g_normal3DWrapPeakCount; /* peak active slot count */
+int g_normal3DWrapActiveCount; /* active slot count */
+int g_normal3DWrapPeakCount; /* peak active slot count */
 
 void *ResolveJointByName(void *obj, const char *name);
 void HSD_MtxGetTranslate(void *src, float *out);

@@ -6,10 +6,14 @@
  * functions are historical; KartItem_FlushRender is the user.) */
 typedef void (*DVDLoadCallback)(int result, void *arg);
 
-extern DVDLoadCallback g_tevStageHook; /* stage */
-extern DVDLoadCallback g_tevStageHookDone; /* done */
-extern void *g_tevStageHookArg;           /* arg */
-extern int g_tevStageHookResult;             /* last stage result */
+int g_tevStageHookResult;             /* last stage result */
+void *g_tevStageHookArg;           /* arg */
+DVDLoadCallback g_tevStageHookDone; /* done */
+DVDLoadCallback g_tevStageHook; /* stage */
+float g_dvdMaxReadSec;
+float g_dvdLastReadSec;
+unsigned long g_dvdLastReadTick; /* tick of the last read */
+unsigned long g_dvdLastReadPage; /* last read end sector (>> 10) */
 extern void HSD_MObjSetTevStageCallback(void *cb);
 extern void HSD_StateInvalidate(int state);
 
@@ -199,8 +203,6 @@ fail:
 }
 #pragma pop
 
-extern float g_dvdLastReadSec;
-extern float g_dvdMaxReadSec;
 
 float DVDLoad_GetMaxReadSec(void) {
     return g_dvdMaxReadSec;
@@ -230,10 +232,6 @@ extern long DVDGetCommandBlockStatus(void *block);
 extern u32 OSGetTick(void);
 extern s64 OSGetTime(void);
 
-extern u32 g_dvdLastReadPage; /* last read end sector (>> 10) */
-extern u32 g_dvdLastReadTick; /* tick of the last read */
-extern float g_dvdLastReadSec; /* last read seconds */
-extern float g_dvdMaxReadSec; /* max read seconds */
 
 unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long offset, int stage)
 {
@@ -275,7 +273,6 @@ unsigned char DVDLoad_ReadFileTimed(const char *path, void *buf, long len, long 
 
 /* Narrow DVD file ABI view: the SDK aggregate header imports unavailable MSL headers. */
 typedef signed long s32;
-extern u32 g_dvdLastReadPage, g_dvdLastReadTick;
 #pragma push
 #pragma use_lmw_stmw on
 int DVDLoad_ReadChunkHandle(DVDLoadFile *file, void *dst, s32 length, s32 offset, int stage)
