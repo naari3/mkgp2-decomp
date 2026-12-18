@@ -7,10 +7,10 @@ struct SoundSource;
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct KartAudioChannel KartAudioChannel;
 struct KartAudioChannel {
-    /* 0x000 */ void *owner;
-    /* 0x004 */ unsigned char muted;  /* also: playerType */
+    /* 0x000 */ int charId;  /* indexes the voice base table */
+    /* 0x004 */ unsigned char muted;  /* the player's own kart: no positional copy */
     /* 0x005 */ unsigned char enabled;
-    /* 0x006 */ unsigned char flag6;
+    /* 0x006 */ unsigned char flag6;  /* character voices on */
     /* 0x007 */ unsigned char pad_007[0x1];
     /* 0x008 */ int channel;
     /* 0x00C */ struct SoundSource *source;  /* also: mtx */
@@ -21,7 +21,7 @@ struct KartAudioChannel {
     /* 0x01C */ float targetPitch;  /* also: volume2 */
     /* 0x020 */ float pitch;  /* also: pitch2 */
     /* 0x024 */ int mode;  /* also: state */
-    /* 0x028 */ int pendingStopSE;
+    /* 0x028 */ int pendingStopSE;  /* the voice dispatchers reset it to -1 */
     /* 0x02C */ int stopTimer;
     /* 0x030 */ int skidState;  /* also: jumpKind */
     /* 0x034 */ int surfaceSE;

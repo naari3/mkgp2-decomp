@@ -477,49 +477,16 @@ game/TornadoEffect.c:
 	.data       start:0x803F9880 end:0x803F9968
 	.sdata2     start:0x806D28C8 end:0x806D2940
 
-game/AudioChannel_DtorWithSeStop.c:
-	extab       start:0x800076B0 end:0x800076B8
-	extabindex  start:0x800208A0 end:0x800208AC
-	.text       start:0x80058DE8 end:0x80058EA4
-
 game/KartAudioChannel.c:
-	extab       start:0x800076B8 end:0x800076F0
-	extabindex  start:0x800208AC end:0x80020900
-	.text       start:0x80058EA4 end:0x8005982C
-	.sdata2     start:0x806D2940 end:0x806D2958
-
-game/KartItemAudio_PlaySEByItemId.c:
-	extab       start:0x800076F0 end:0x800076F8
-	extabindex  start:0x80020900 end:0x8002090C
-	.text       start:0x8005982C end:0x80059E70
+	extab       start:0x800076B0 end:0x80007728
+	extabindex  start:0x800208A0 end:0x80020954
+	.text       start:0x80058DE8 end:0x8005AA04
 	.rodata     start:0x802EDC70 end:0x802EDD30
+	.data       start:0x803F9968 end:0x803F99DC
+	.sdata2     start:0x806D2940 end:0x806D2958
 
 game/autodata/rodata_802EDD30.c:
 	.rodata     start:0x802EDD30 end:0x802EDDC4
-
-game/SoundObj_PlaySE.c:
-	extab       start:0x800076F8 end:0x80007700
-	extabindex  start:0x8002090C end:0x80020918
-	.text       start:0x80059E70 end:0x80059F70
-
-game/KartAudioChannel_StopSE8a.c:
-	extab       start:0x80007700 end:0x80007708
-	extabindex  start:0x80020918 end:0x80020924
-	.text       start:0x80059F70 end:0x80059FD4
-
-game/KartAudioChannel_PlayJumpSE.c:
-	extab       start:0x80007708 end:0x80007710
-	extabindex  start:0x80020924 end:0x80020930
-	.text       start:0x80059FD4 end:0x8005A0BC
-
-game/IsAudioMutedItem.c:
-	.text       start:0x8005A0BC end:0x8005A140
-
-game/KartItemAudio.c:
-	extab       start:0x80007710 end:0x80007728
-	extabindex  start:0x80020930 end:0x80020954
-	.text       start:0x8005A140 end:0x8005AA04
-	.data       start:0x803F9968 end:0x803F99DC
 
 game/InputCmd.cpp:
 	extab       start:0x80007728 end:0x80007764
@@ -3241,9 +3208,6 @@ game/clFlowClass.cpp:
 	.sdata      start:0x806CFDB0 end:0x806CFDC0
 	.sdata2     start:0x806D9AF0 end:0x806D9B58
 
-game/autodata/sdata2_806D9B58.c:
-	.sdata2     start:0x806D9B58 end:0x806D9ED8
-
 game/clFlowChara.cpp:
 	extab       start:0x80013E64 end:0x80013FE0
 	extabindex  start:0x80027D4C end:0x80027DA0
@@ -3251,6 +3215,10 @@ game/clFlowChara.cpp:
 	.rodata     start:0x8039AA40 end:0x8039B1F4
 	.data       start:0x8049AA58 end:0x8049ACB0
 	.sdata      start:0x806CFDC0 end:0x806CFDD0
+	.sdata2     start:0x806D9B58 end:0x806D9BF0
+
+game/autodata/sdata2_806D9BF0.c:
+	.sdata2     start:0x806D9BF0 end:0x806D9ED8
 
 game/clFlowNamcam.cpp:
 	extab       start:0x80013FE0 end:0x80014204
