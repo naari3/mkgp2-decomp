@@ -2714,6 +2714,18 @@ piece of the port's C++ ABI bridge) and from typed members.
   - PlayerData_AllCupsCleared3rd under GC/2.6: 6 `addi` short of the
     target's pointer walk with every loop form and pragma tried, so the
     PlayerData units still cannot be joined.
+  - clYokome owning its whole .rodata from 0x803C2840 (the 255-float table,
+    the job names and a static job table, the Draw format strings as
+    literals): floats, names and table land at the target offsets, so Draw's
+    section-anchor offsets 0x4E0 and 0x568 come out right only if the RTTI
+    names "clYokome"/"clJobRunner" and the three format strings sit before
+    lbl_803C2DE8/lbl_803C2E04. Under -inline deferred those two tables are
+    placed at parse time and the names and strings only at the deferred
+    code generation, whatever their scope (file static, function static,
+    inline helper, non-static local array) or position; without deferred
+    (definitions reversed) the strings and tables are right but every class
+    name goes to the end. Neither data_order.json nor reorder_data.py can
+    fix it afterwards, because the anchor offsets are immediates in Draw.
 
 - Fakematch retries, lane 3 (2026-12-04, marks at 0x80180000 and up; lane 1
   has the rest). Landed: ISESlot (auto_inline pragma -> unit flag
