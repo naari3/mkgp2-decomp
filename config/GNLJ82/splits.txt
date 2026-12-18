@@ -706,6 +706,7 @@ game/PCBCheck.c:
 	.rodata     start:0x80311E38 end:0x803123A0
 	.bss        start:0x805A5EC0 end:0x805AC290
 	.sdata      start:0x806CEFC8 end:0x806CEFD0
+	.sbss       start:0x806D1188 end:0x806D11D0
 	.sdata2     start:0x806D3148 end:0x806D31A8
 
 game/PcbConn.c:
@@ -2630,7 +2631,7 @@ game/mapobject/mapobject.cpp:
 	.sdata2     start:0x806D8EA8 end:0x806D8ED0
 
 game/autodata/sdata2_806D8ED0.c:
-	.sdata2     start:0x806D8ED0 end:0x806D9248
+	.sdata2     start:0x806D8ED0 end:0x806D9080
 
 game/autodata/sdata_806CFB70.c:
 	.sdata      start:0x806CFB70 end:0x806CFB88
@@ -2645,6 +2646,7 @@ game/mapobject/clMiyazaki.cpp:
 	.rodata     start:0x80376220 end:0x80376E10
 	.data       start:0x80491874 end:0x80491988
 	.sdata      start:0x806CFB88 end:0x806CFB98
+	.sdata2     start:0x806D9080 end:0x806D9248
 
 game/autodata/sdata_806CFB98.c:
 	.sdata      start:0x806CFB98 end:0x806CFBA4

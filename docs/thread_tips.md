@@ -2776,6 +2776,24 @@ sits in front of the first function's own constants is a dropped function.
   linker dropped (nothing in .text sits between the two): a marked fakematch
   stub there places them. Sales2::Update's `s * 0.02f` swapped its fmuls
   operands as a literal; a local `float k = 0.02f;` keeps the order.
+- clMiyazaki.cpp owns its .sdata2 (0x806D9080..0x806D9248, -inline
+  deferred). own_pool's rewrite leaves `create_view::"Exit"` (a
+  namespace-qualified name turned literal): strip the qualifier. Three
+  string groups sit early in the target pool; each is a plain `static`
+  helper defined next to the handler it installs (compiled there first,
+  then inlined into the menu callback): the Console menu before
+  MiyazakiConsole_OnCharacterMenu, CreateNumberMenu before
+  MiyazakiConsole_OnNumberMenu, and the "ID:%03d" item before
+  MiyazakiConsole_FxPlayerMenu. Registers: the item helper holds only the
+  sprintf and AddItem (the loop with the caller's `id` and `menu` stays in
+  the callback), and the Console helper takes the caller's `Menu *&`, as
+  ListStreamFiles does; with its own Menu* local it got r30, not r29. A
+  global copy of the code left for the linker to drop takes "ID:%03d" out
+  of the pool entirely. After a change that shifts the @N numbering, the
+  unit's "@N": "lbl_8037...." string names in tools/extab_user_renames.json
+  point at the wrong strings (an extern use of lbl_80376B78 then links to
+  the wrong one): rename each from its offset in the .o (objdump -t) plus
+  the section base.
 
 ## Tables back in their units (thread B, 12-18)
 
@@ -3154,3 +3172,27 @@ r27/r28 (2 lines). All 24 declaration orders of slot/base/candidate/i, with
 `candidate = -1` at the declaration or after the check, leave at least
 those 2 lines; so do `base` initialised at its declaration, `slot` declared
 in the loop, an explicit walking `slot` and no `base` at all (133 lines).
+
+## PCBComm_Process phase-table clear, retried (2026-12-18)
+
+Target order in the unrolled header copy: `lwz word0; li r8,0; lbz byte0;
+la r29,phases`. Every plain loop (`phases = g_pcbSyncPhasePerPcb; for (i = 0;
+i < 4; ++i) { CopySyncHeader(sync, slots, i); phases[i] = 0; }`) gives
+`lwz; la; lbz; li`, 4 lines off, wherever `phases` is assigned (before
+`slots`, in the for init, through a reference parameter), with the clear in
+an inline function, a zero held in a local, `do`/`while` loops, or the store
+written `*(phases + i)`. Assigning `phases` after the loop (stores through
+the global) costs 90 lines of register renumbering, a walked pointer 113.
+Only the first store through the assignment itself (`*(phases = g) = 0`,
+the marked form) creates the zero before the address.
+
+## A unit can own .sbss that splits.txt leaves unsplit (2026-12-18)
+
+19 `.sbss` ranges (and 18 `.bss`) are still linked from dtk's `auto_*`
+objects; `grep '"name": "auto_' build/GNLJ82/config.json` lists them. They
+do not show up as src/autodata files. PCBCheck.c took 0x806D1188..0x806D11D0:
+definitions at the top of the file in address order gave the target layout
+at once (`nm -n -S` on the object), then a `.sbss` line in splits.txt and a
+clean build. Doing this first also removed the reason for most of the
+unit's `_pN` suffixes: with one definition, each part's private `extern`
+with its own type has to go.
