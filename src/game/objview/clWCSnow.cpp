@@ -26,28 +26,13 @@ void MemoryManager_Free(void *);
 void clNormal3D_SetFlags(clNormal3D *, unsigned int, int);
 void *AllocArray(unsigned long);
 }
-extern "C" const Vec3f lbl_8037DA90[2][5] = {
-  {
-    {154.16258239746094f, 0.0f, -3856.409423828125f},
-    {2851.61767578125f, 0.0f, -3856.40966796875f},
-    {2851.617431640625f, 0.0f, -2856.40966796875f},
-    {154.16261291503906f, 0.0f, -2856.409423828125f},
-    {0.0f, 0.0f, 0.0f}
-  },
-  {
-    {2431.533203125f, 0.0f, -3633.733642578125f},
-    {3803.733154296875f, 0.0f, -4088.46630859375f},
-    {4258.4658203125f, 0.0f, -2716.266357421875f},
-    {2886.265869140625f, 0.0f, -2261.53369140625f},
-    {0.0f, 0.0f, 0.0f}
-  }
+static const ZoneSrc sSnowZones[2] = {
+    {{{154.16258f, 0.0f, -3856.4094f}, {2851.6177f, 0.0f, -3856.4097f}, {2851.6174f, 0.0f, -2856.4097f}, {154.16261f, 0.0f, -2856.4094f}}, 0, 0.0f, 0.0f},
+    {{{2431.5332f, 0.0f, -3633.7336f}, {3803.7332f, 0.0f, -4088.4663f}, {4258.466f, 0.0f, -2716.2664f}, {2886.2659f, 0.0f, -2261.5337f}}, 0, 0.0f, 0.0f},
 };
-#define lbl_8037DB28 " DeleteMapEffect : clWCSnow\n"
-#define lbl_8037DB48 " CreateMapEffect : clWCSnow\n"
-#define lbl_8037DB68 "ef_snow.dat"
 clWCSnow::clWCSnow() {
     int i;
-    DebugPrintf(lbl_8037DB48);
+    DebugPrintf(" CreateMapEffect : clWCSnow\n");
     model = 0;
     table = 0;
     particles = 0;
@@ -61,9 +46,9 @@ clWCSnow::clWCSnow() {
     randomY = 0;
     randomParam = 0;
     randomDelay = 0;
-    model = new clNormal3D(lbl_8037DB68, 1);
+    model = new clNormal3D("ef_snow.dat", 1);
     clNormal3D_SetFlags(model, 0x40000000, 0);
-    table = new ZoneVolume((const ZoneSrc *)lbl_8037DA90, 2);
+    table = new ZoneVolume(sSnowZones, 2);
     particles = (ViewParticle *)AllocArray(50 * sizeof(ViewParticle));
     for (i = 0; i < 50; i++) {
         particles[i].active = 0;
@@ -73,7 +58,7 @@ clWCSnow::~clWCSnow() {
     delete model;
     delete table;
     MemoryManager_Free(particles);
-    DebugPrintf(lbl_8037DB28);
+    DebugPrintf(" DeleteMapEffect : clWCSnow\n");
 }
 static inline ViewParticle *FindFree(clWCSnow *o) {
     int i;

@@ -54,30 +54,19 @@ extern void SoundMgr_SetPos(int, Vec3f *);
 extern float g_randTable48[], g_randTable64[];
 }
 // Original shared pool: short/long placements, origin, type names and resources.
-extern "C" const Obj987Position lbl_8037DB78[2] = {
+static const Obj987Position sShortPositions[2] = {
     {{973.456787109375f, 447.79998779296875f, -2931.159912109375f}, -0.5060005784034729f},
     {{1366.4639892578125f, 447.79998779296875f, -2712.1298828125f}, -0.5060005784034729f},
 };
-extern "C" const Obj987Position lbl_8037DB98[4] = {
+static const Obj987Position sLongPositions[4] = {
     {{928.9713134765625f, 463.651611328125f, -2973.179931640625f}, -0.5152333974838257f},
     {{2680.0f, 295.0f, -3675.0f}, -9.155996322631836f},
     {{3530.0f, 190.0f, -3650.0f}, -9.805992126464844f},
     {{3750.0f, 63.0f, -2830.179931640625f}, 0.9075711965560913f},
 };
 // Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
-extern "C" const Vec3f lbl_8037DBD8 = {0.0f, 0.0f, 0.0f};
+static const Vec3f sZeroVec = {0.0f, 0.0f, 0.0f};
 
-#define lbl_8037DC04 " DeleteMapEffect : clWCYukinko\n"
-#define lbl_8037DC24 " CreateMapEffect : clWCYukinko\n"
-#define lbl_8037DC44 "map_chara_yukinko_short_A.dat"
-#define lbl_8037DC64 "map_chara_yukinko_short_B.dat"
-#define lbl_8037DC84 "map_chara_yukinko_short_C.dat"
-#define lbl_8037DCA4 "map_chara_yukinko_long_A.dat"
-#define lbl_8037DCC4 "map_chara_yukinko_long_B.dat"
-#define lbl_8037DCE4 "map_chara_yukinko_long_C.dat"
-#define lbl_8037DD04 "map_chara_uv_effect_joint"
-#define lbl_8037DD20 "map_chara_mouth_joint"
-#define lbl_8037DD38 "ef_snowmark.dat"
 extern "C" {
 extern int g_longRoundFlag, g_courseVariantIdx;
 void *AllocArray(unsigned long);
@@ -89,7 +78,7 @@ clWCYukinko::clWCYukinko() {
     int i;
     const char *resource;
     const Obj987Position *positions;
-    DebugPrintf(lbl_8037DC24);
+    DebugPrintf(" CreateMapEffect : clWCYukinko\n");
     items = 0;
     count = 0;
     model = 0;
@@ -100,19 +89,19 @@ clWCYukinko::clWCYukinko() {
     resource = 0;
     if (g_longRoundFlag == 0) {
         switch (g_courseVariantIdx) {
-        case 0: resource = lbl_8037DC44; break;
-        case 1: resource = lbl_8037DC64; break;
-        case 2: resource = lbl_8037DC84; break;
+        case 0: resource = "map_chara_yukinko_short_A.dat"; break;
+        case 1: resource = "map_chara_yukinko_short_B.dat"; break;
+        case 2: resource = "map_chara_yukinko_short_C.dat"; break;
         }
-        positions = lbl_8037DB78;
+        positions = sShortPositions;
         count = 2;
     } else {
         switch (g_courseVariantIdx) {
-        case 0: resource = lbl_8037DCA4; break;
-        case 1: resource = lbl_8037DCC4; break;
-        case 2: resource = lbl_8037DCE4; break;
+        case 0: resource = "map_chara_yukinko_long_A.dat"; break;
+        case 1: resource = "map_chara_yukinko_long_B.dat"; break;
+        case 2: resource = "map_chara_yukinko_long_C.dat"; break;
         }
-        positions = lbl_8037DB98;
+        positions = sLongPositions;
         count = 4;
     }
     if (resource == 0 || positions == 0 || count <= 0) return;
@@ -122,11 +111,11 @@ clWCYukinko::clWCYukinko() {
         clNormal3D_SetScale(items[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         Object_SetJObjPositionVec(items[i].model, &positions[i].pos);
         Object_SetJObjRotationY(items[i].model, positions[i].yaw);
-        items[i].scrollJoint = ResolveJointByName(items[i].model, lbl_8037DD04);
-        items[i].sourceJoint = ResolveJointByName(items[i].model, lbl_8037DD20);
+        items[i].scrollJoint = ResolveJointByName(items[i].model, "map_chara_uv_effect_joint");
+        items[i].sourceJoint = ResolveJointByName(items[i].model, "map_chara_mouth_joint");
         items[i].delay = 0;
     }
-    model = new clNormal3D(lbl_8037DD38, 1);
+    model = new clNormal3D("ef_snowmark.dat", 1);
     particles = (YukinkoParticle *)AllocArray(60 * sizeof(YukinkoParticle));
     for (i = 0; i < 60; i++) particles[i].alpha = -1.0f;
 }
@@ -142,7 +131,7 @@ clWCYukinko::~clWCYukinko() {
     delete model;
     MemoryManager_Free(particles);
     SoundMgr_Stop(0x2d);
-    DebugPrintf(lbl_8037DC04);
+    DebugPrintf(" DeleteMapEffect : clWCYukinko\n");
 }
 
 static inline float NextScale(Owner *o) {
@@ -220,7 +209,7 @@ void clWCYukinko::Update() {
     if (o->count != 0) {
         CObj_GetEyePosition(GetCourseScene3D(), &eye);
         nearestDist = (-1.0f);
-        Vec3f nearest = lbl_8037DBD8;
+        Vec3f nearest = sZeroVec;
         for (i = 0; i < o->count; i++) {
             entry = &o->items[i];
             Object_GetJObjPositionVec(entry->model, &pos);
