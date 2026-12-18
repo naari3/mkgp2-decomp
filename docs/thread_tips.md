@@ -3361,3 +3361,14 @@ Left, with what was found:
   a wrong key shows up as a .rodata size change.
 - `tools/unalias_renames.py [--functions] [--globals]` gives symbols.txt
   the unit's own name where the json only aliased it to an address label.
+- A pointer table of strings that sits in autodata right before its unit's
+  .data can move into the unit as written (`"..."` literals): long strings
+  land in .rodata at parse time where explicit `lbl_` strings stood, short
+  ones (<= 8 bytes) make up the unit's .sdata2 when it has none of its own
+  (clMiyazaki: 67 literals, sdata2_806D8ED0 gone). Name the new @N in the
+  json from the raw object (compile once without the post steps) and shift
+  the later keys. Blocked for PodiumPose: its ctor reads the pool's 0.0f
+  through a volatile extern (fakematch), and a `global:` literal plus that
+  extern shrinks .sdata2 by 8 at link.
+- When a unit's .data/.sdata start moves onto an 8-byte boundary, drop it
+  from DATA_ALIGN4_TUS / DATA_ALIGN4_WEAK_TUS in configure.py.
