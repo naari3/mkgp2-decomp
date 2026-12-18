@@ -20,6 +20,6 @@ extern char data_80491704_data_80491874[];
 
 unsigned int g_dbgConsoleCols = 0x32;
 unsigned int g_dbgConsoleRows = 0x1E;
-unsigned char lbl_806CFBA0 = 0x1;
+unsigned char g_dbgMenuPopupAtCursor = 0x1;
 unsigned char g_dbgMenuActive = 0x1;
 
