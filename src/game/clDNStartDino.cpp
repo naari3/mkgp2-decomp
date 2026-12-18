@@ -1,4 +1,5 @@
 #include "game/types/TrackKey.h"
+#include "game/types/DinoMotionFile.h"
 #include "game/types/text_word.h"
 /*
  * 0x80229998..0x8022ACE4: clDNStartDino (Dino Dino Jungle start gate).
@@ -899,14 +900,6 @@ extern const void *const kYIA_startB_b_Tracks[9] = {(const void *)0x00000000, (c
 extern const TrackKey kYIA_startB_a_Tracks7[12] = { { 0, 0, 1.0f }, { 15, 0, 1.0f }, { 30, 0, 0.99f }, { 90, 0, 0.91f }, { 105, 0, 0.9f }, { 120, 0, 0.9f }, { 135, 0, 0.9f }, { 150, 0, 0.91f }, { 210, 0, 0.99f }, { 225, 0, 1.0f }, { 240, 0, 1.0f }, { -1, 0, 0.0f } };
 extern const void *const kYIA_startB_a_Tracks[9] = {(const void *)0x00000000, (const void *)0x00000000, (const void *)0x00000000, (const void *)0x00000000, (const void *)0x00000000, (const void *)0x00000000, (const void *)0x00000000, kYIA_startB_a_Tracks7, (const void *)0x00000000};
 extern const void *const kYIA_startB_Joints[10] = {"YIA_startB_a_joint", kYIA_startB_a_Tracks, "YIA_startB_b_joint", kYIA_startB_b_Tracks, "YIA_startB_c_joint", kYIA_startB_c_Tracks, "YIA_startB_s_joint", kYIA_startB_s_Tracks, (const void *)0x00000000, kNoTracks};
-/* A motion file and the joint lists animated from it; the tables end with an
- * empty entry. */
-struct DinoMotionFile {
-    const char *file;
-    const void *const *joints;
-    const void *extra;
-    const void *names;
-};
 extern const DinoMotionFile kDinoMotionFiles[23] = {
     { "YIA_booB_a.dat", kYIA_booB_a_Joints, kYIA_booB_a_Extra, 0 },
     { "YIA_booB_b.dat", kYIA_booB_b_Joints, kYIA_booB_b_Extra, 0 },

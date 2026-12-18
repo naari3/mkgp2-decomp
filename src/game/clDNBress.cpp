@@ -156,17 +156,14 @@ static inline bool InRect(float x, float z, const float *r) {
 #pragma explicit_zero_data on
 #include "src/game/clDNBress_anim.inc"
 
-static const char lbl_803D01BC[] = "DNA_dino_e.dat";
-static const char lbl_803D01CC[] = "DNA_dino_er.dat";
-static void *const lbl_803D01DC[12] = {
-    (void *)lbl_803D01BC, (void *)lbl_803CF9D4, 0, 0,
-    (void *)lbl_803D01CC, (void *)lbl_803CFD64, 0, 0,
-    0, 0, 0, 0
+static const DinoMotionFile kDinoEMotions[3] = {
+    { "DNA_dino_e.dat", kDNA_dino_e_Joints, 0, 0 },
+    { "DNA_dino_er.dat", kDNA_dino_er_Joints, 0, 0 },
+    { 0, 0, 0, 0 }
 };
-static const char lbl_803D020C[] = "DNA_startgate_a.dat";
-static void *const lbl_803D0220[8] = {
-    (void *)lbl_803D020C, (void *)lbl_803CFFF4, 0, 0,
-    0, 0, 0, 0
+static const DinoMotionFile kStartGateMotions[2] = {
+    { "DNA_startgate_a.dat", kDNA_startgate_a_Joints, 0, 0 },
+    { 0, 0, 0, 0 }
 };
 
 extern "C" {
@@ -266,11 +263,11 @@ clDNBress::clDNBress(HSD_JObj *) {
     }
     anim = new clMapAnimManager;
     if (type == 0) {
-        model = new clNormal3D(lbl_803D01BC, 0);
-        MapAnim_LoadGroup(anim, lbl_803D01BC, 0, model, (const char **)lbl_803D01DC);
+        model = new clNormal3D("DNA_dino_e.dat", 0);
+        MapAnim_LoadGroup(anim, "DNA_dino_e.dat", 0, model, (const char **)kDinoEMotions);
     } else {
-        model = new clNormal3D(lbl_803D01CC, 0);
-        MapAnim_LoadGroup(anim, lbl_803D01CC, 0, model, (const char **)lbl_803D01DC);
+        model = new clNormal3D("DNA_dino_er.dat", 0);
+        MapAnim_LoadGroup(anim, "DNA_dino_er.dat", 0, model, (const char **)kDinoEMotions);
     }
     if (model) {
         clNormal3D_SetScale(model, lbl_806DB400, 0, lbl_806DB404, lbl_806DB400, lbl_806DB400);
