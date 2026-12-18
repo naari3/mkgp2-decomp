@@ -2868,17 +2868,13 @@ game/objview/clWCBlossom.cpp:
 	.sdata      start:0x806CFCC0 end:0x806CFCD0
 	.sdata2     start:0x806D9560 end:0x806D95B8
 
-game/autodata/sdata_806CFCD0.c:
-	.sdata      start:0x806CFCD0 end:0x806CFCD8
-
-game/autodata/data_80495FC0.c:
-	.data       start:0x80495FC0 end:0x80496370
-
 game/BananaField.c:
 	extab       start:0x800124B0 end:0x800124E0
 	extabindex  start:0x80027314 end:0x80027344
 	.text       start:0x80196AA0 end:0x80197130
 	.rodata     start:0x8037D9E0 end:0x8037DA90
+	.data       start:0x80495FC0 end:0x80496370
+	.sdata      start:0x806CFCD0 end:0x806CFCD8
 	.sdata2     start:0x806D95B8 end:0x806D95E8
 
 game/objview/clWCSnow.cpp:
