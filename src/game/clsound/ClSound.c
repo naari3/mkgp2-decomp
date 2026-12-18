@@ -548,24 +548,6 @@ const lbl_8037CEC4_Pool lbl_8037CEC4 = {
     "clStream::setSpeed( %d, %d ) is failed.\n",
     "clStream::setPan( %d, %d ) is failed.\n"
 };
-const char lbl_8037CF24[] = "clStream::setVolume( %d, %d ) is failed.\n";
-const char lbl_8037CF50[] = "clStream::stop( %d ) is failed.\n";
-const char lbl_8037CF74[128] = {
-    99, 108, 83, 116, 114, 101, 97, 109, 58, 58, 102, 97,
-    100, 101, 40, 32, 37, 100, 32, 41, 32, 105, 115, 32,
-    102, 97, 105, 108, 101, 100, 46, 10, 0, 0, 0, 0,
-    99, 108, 83, 111, 117, 110, 100, 58, 58, 112, 108, 97,
-    121, 83, 116, 114, 101, 97, 109, 40, 32, 37, 100, 32,
-    41, 32, 114, 101, 116, 117, 114, 110, 32, 102, 97, 108,
-    115, 101, 46, 10, 0, 0, 0, 0, 99, 108, 83, 111,
-    117, 110, 100, 58, 58, 112, 108, 97, 121, 83, 116, 114,
-    101, 97, 109, 40, 32, 37, 100, 32, 41, 32, 77, 65,
-    88, 95, 83, 84, 82, 69, 65, 77, 32, 111, 118, 101,
-    114, 33, 46, 10, 0, 0, 0, 0
-};
-const char lbl_8037CFF4[] = "sndFXStart( %d ) is failed.\n";
-const char lbl_8037D014[] = "clSound::setAttractVolume( %d )\n";
-const char lbl_8037D038[] = "clSound::setSystemVolume( %d )\n";
 
 /* The sound system's heap hooks (ASSUMED a file-scope constant: the target
  * places this initializer ahead of every float constant of the file). */
@@ -596,7 +578,7 @@ int clStream_setVolume(unsigned int id, unsigned char vol) {
     for (i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
             if (!ClStream_SetVolume(ClSound_ActiveStreams[i].handle, vol)) {
-                DebugPrintf(lbl_8037CF24, ClSound_ActiveStreams[i].handle, vol);
+                DebugPrintf("clStream::setVolume( %d, %d ) is failed.\n", ClSound_ActiveStreams[i].handle, vol);
                 return 0;
             }
             return 1;
@@ -628,7 +610,7 @@ int clStream_StopAll(void) {
     for (i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1) {
             if (!ClStream_Stop(ClSound_ActiveStreams[i].handle)) {
-                DebugPrintf(lbl_8037CF50, ClSound_ActiveStreams[i].handle);
+                DebugPrintf("clStream::stop( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
                 return 0;
             }
             ClSound_ActiveStreams[i].handle = -1;
@@ -645,7 +627,7 @@ int clStream_stop(unsigned int id) {
     for (i = 0; i < 4; i++) {
         if (ClSound_ActiveStreams[i].handle != -1 && id == ClSound_ActiveStreams[i].id) {
             if (!ClStream_Stop(ClSound_ActiveStreams[i].handle)) {
-                DebugPrintf(lbl_8037CF50, ClSound_ActiveStreams[i].handle);
+                DebugPrintf("clStream::stop( %d ) is failed.\n", ClSound_ActiveStreams[i].handle);
                 return 0;
             }
             ClSound_ActiveStreams[i].handle = -1;
@@ -656,6 +638,20 @@ int clStream_stop(unsigned int id) {
 
 extern unsigned char ClStream_FadeOut(unsigned int handle, unsigned int arg);
 
+/* clStream::fade's message and two the stream player no longer prints. */
+const char lbl_8037CF74[128] = {
+    99, 108, 83, 116, 114, 101, 97, 109, 58, 58, 102, 97,
+    100, 101, 40, 32, 37, 100, 32, 41, 32, 105, 115, 32,
+    102, 97, 105, 108, 101, 100, 46, 10, 0, 0, 0, 0,
+    99, 108, 83, 111, 117, 110, 100, 58, 58, 112, 108, 97,
+    121, 83, 116, 114, 101, 97, 109, 40, 32, 37, 100, 32,
+    41, 32, 114, 101, 116, 117, 114, 110, 32, 102, 97, 108,
+    115, 101, 46, 10, 0, 0, 0, 0, 99, 108, 83, 111,
+    117, 110, 100, 58, 58, 112, 108, 97, 121, 83, 116, 114,
+    101, 97, 109, 40, 32, 37, 100, 32, 41, 32, 77, 65,
+    88, 95, 83, 84, 82, 69, 65, 77, 32, 111, 118, 101,
+    114, 33, 46, 10, 0, 0, 0, 0
+};
 int clStream_fade(unsigned int id, unsigned int arg) {
     int i;
     if (!ClSound_Initialized) {
@@ -820,7 +816,7 @@ void ClSound_UpdateVoices(void) {
                     voice->handle=sndFXStartEx(g_soundDefs[id].effect,g_soundDefs[id].volume,255,0);
                 }
                 if (voice->handle == -1) {
-                    DebugPrintf(lbl_8037CFF4,g_soundDefs[id].effect);
+                    DebugPrintf("sndFXStart( %d ) is failed.\n",g_soundDefs[id].effect);
                     continue;
                 }
             } else if (sndFXCheck(voice->handle)==-1) {
@@ -1533,7 +1529,7 @@ void clSound_setAttractVolume(unsigned char v) {
         g_soundAttractVolume = v;
         ClStream_SetAttractVolume(v);
     }
-    DebugPrintf(lbl_8037D014, g_soundAttractVolume);
+    DebugPrintf("clSound::setAttractVolume( %d )\n", g_soundAttractVolume);
 }
 
 extern unsigned char g_soundGameVolume;
@@ -1558,7 +1554,7 @@ void clSound_setSystemVolume(unsigned char v) {
     if (g_soundSystemVolume != v) {
         g_soundSystemVolume = v;
     }
-    DebugPrintf(lbl_8037D038, g_soundSystemVolume);
+    DebugPrintf("clSound::setSystemVolume( %d )\n", g_soundSystemVolume);
 }
 
 /* --- owned .rodata 0x8037D058..0x8037D178 (tools/own_data.py) --- */
