@@ -19,12 +19,6 @@ typedef struct {
  * the section anchor, which is what schedules the pool address early in the
  * clStaffrollTask ctor. */
 extern "C" {
-extern const char lbl_806D8798[];
-extern const char lbl_806D879C[];
-extern const char lbl_806D87A4[];
-extern const char lbl_806D87AC[];
-extern const char lbl_806D87B4[];
-extern const char lbl_806D87BC[];
 extern const unsigned char resultscene_rodata_803682B0[0x408];
 extern const int lbl_803686B8[13];
 extern const float lbl_803686EC[3];
@@ -113,25 +107,6 @@ extern const char lbl_80368C60[];
 extern const char lbl_80368C74[];
 extern const int EndingIntroSpriteIds[6];
 extern const PopupAnim resultscene_nm1_rodata_80368D80[4] __attribute__((aligned(8)));
-extern const unsigned char resultscene_rodata_80368DF0[0xC];
-extern const unsigned char resultscene_rodata_80368DFC[0x10];
-extern const unsigned char resultscene_rodata_80368E0C[0x10];
-extern const unsigned char resultscene_rodata_80368E1C[0x10];
-extern const unsigned char resultscene_rodata_80368E2C[0xC];
-extern const unsigned char resultscene_rodata_80368E38[0xC];
-extern const unsigned char resultscene_rodata_80368E44[0xC];
-extern const unsigned char resultscene_rodata_80368E50[0xC];
-extern const unsigned char resultscene_rodata_80368E5C[0x10];
-extern const unsigned char resultscene_rodata_80368E6C[0x10];
-extern const unsigned char resultscene_rodata_80368E7C[0xC];
-extern const unsigned char resultscene_rodata_80368E88[0xC];
-extern const unsigned char resultscene_rodata_80368E94[0xC];
-extern const unsigned char resultscene_rodata_80368EA0[0xC];
-extern const void *const sdata_806CF750_rodata_80368EAC[96];
-extern const char lbl_8036902C[];
-extern const char lbl_80369038[];
-extern const char lbl_80369048[];
-extern const void *const sdata_806CF750_rodata_80369054[96];
 
 }
 
