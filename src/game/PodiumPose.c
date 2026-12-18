@@ -33,9 +33,57 @@ void *operator new(size_t);
 void operator delete(void *);
 
 extern "C" {
-extern const char *g_ceremonyJointNames[6];
-extern const char *g_podiumSetModelFiles[13];
-extern const char *g_podiumCharacterNames[13];
+extern const char lbl_806D7A18[];
+extern const char lbl_806D7A20[];
+extern const char lbl_806D7A28[];
+extern const char lbl_806D7A30[];
+extern const char lbl_806D7A38[];
+extern const char lbl_806D7A40[];
+extern const char lbl_806D7A48[];
+extern const char lbl_806D7A50[];
+extern const char lbl_806D7A58[];
+extern const char lbl_806D7A60[];
+extern const char lbl_806D7A68[];
+extern const char lbl_806D7A70[];
+extern const char lbl_80360BB4[0x9];
+const char *g_ceremonyJointNames[6] = {
+    "ceremony_take2_1_joint",
+    "ceremony_take2_2_joint",
+    "ceremony_take2_3_joint",
+    "ceremony_take2_4_joint",
+    "ceremony_take2_5_joint",
+    "ceremony_take2_6_joint",
+};
+const char *g_podiumSetModelFiles[13] = {
+    "mario_set.dat",
+    "luigi_set.dat",
+    "wario_set.dat",
+    "peach_set.dat",
+    "koopa_set.dat",
+    "kinopio_set.dat",
+    "donkey_set.dat",
+    "yoshi_set.dat",
+    "pacman_set.dat",
+    "mspacman_set.dat",
+    "monster_set.dat",
+    "waluigi_set.dat",
+    "mametch_set.dat",
+};
+const char *g_podiumCharacterNames[13] = {
+    lbl_806D7A18,
+    lbl_806D7A20,
+    lbl_806D7A28,
+    lbl_806D7A30,
+    lbl_806D7A38,
+    lbl_806D7A40,
+    lbl_806D7A48,
+    lbl_806D7A50,
+    lbl_806D7A58,
+    lbl_80360BB4,
+    lbl_806D7A60,
+    lbl_806D7A68,
+    lbl_806D7A70,
+};
 clNormal3D *g_podiumPropA;
 clNormal3D *g_podiumPropB;
 HSD_JObj *g_podiumPropJointA;
@@ -191,27 +239,6 @@ static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
  * scale table (+0x164), the joint-name format table (+0x2B4) and the two
  * prop file names (+0x384/+0x394) from the section start, so they are statics.
  * A C ctor draft that is 13 FPR instructions off is in the gave_up notes. */
-extern "C" {
-extern const char lbl_803608D0[0x17] = "ceremony_take2_1_joint";
-extern const char lbl_803608E8[0x17] = "ceremony_take2_2_joint";
-extern const char lbl_80360900[0x17] = "ceremony_take2_3_joint";
-extern const char lbl_80360918[0x17] = "ceremony_take2_4_joint";
-extern const char lbl_80360930[0x17] = "ceremony_take2_5_joint";
-extern const char lbl_80360948[0x17] = "ceremony_take2_6_joint";
-extern const char lbl_80360960[0xE] = "mario_set.dat";
-extern const char lbl_80360970[0xE] = "luigi_set.dat";
-extern const char lbl_80360980[0xE] = "wario_set.dat";
-extern const char lbl_80360990[0xE] = "peach_set.dat";
-extern const char lbl_803609A0[0xE] = "koopa_set.dat";
-extern const char lbl_803609B0[0x10] = "kinopio_set.dat";
-extern const char lbl_803609C0[0xF] = "donkey_set.dat";
-extern const char lbl_803609D0[0xE] = "yoshi_set.dat";
-extern const char lbl_803609E0[0xF] = "pacman_set.dat";
-extern const char lbl_803609F0[0x11] = "mspacman_set.dat";
-extern const char lbl_80360A04[0x10] = "monster_set.dat";
-extern const char lbl_80360A14[0x10] = "waluigi_set.dat";
-extern const char lbl_80360A24[0x10] = "mametch_set.dat";
-}
 static const float sPoseScale[13] = {
     0.9f, 0.9f, 0.9f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.9f, 0.9f, 1.0f, 0.87f, 1.0f,
 };
