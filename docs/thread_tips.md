@@ -2764,6 +2764,16 @@ sits in front of the first function's own constants is a dropped function.
   wrong: the reader is YIState::Update, a weak header function in a .text
   section of its own, and the check reads only the first .text section's
   relocations. own_pool_manual cut it after the rewrite.
+- clCSSceneAttract.cpp (.sdata2 0x806D7F00..0x806D8390, -inline deferred):
+  own_pool skips it because clCSScenePlayDemo reads lbl_806D8060 (30.0, the
+  fade length) too, so that one is a real global. A custom run that leaves
+  it out gets close: the kart ids {6, 0}, the logo size {269, 16}, the two
+  logo colours {255, 255, 255, 0}, {320, -50} and the clear colours are
+  file-scope constants defined before g_salesPages; lbl_806D8060 is defined
+  at the end of the file (defined earlier, the scenes fold it into a
+  literal). Still wrong: 100 1000 640 480 90 16 stand between Namcam2's 320
+  and 97 in the target. The work in progress is
+  /mnt/project-files/lane3/clCSSceneAttract_pool_wip.diff.
 
 ## Tables back in their units (thread B, 12-18)
 
