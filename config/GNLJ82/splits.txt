@@ -528,7 +528,9 @@ game/SceneDrawList.cpp:
 	extab       start:0x800080C8 end:0x800080F0
 	extabindex  start:0x80020FA8 end:0x80020FCC
 	.text       start:0x8006609C end:0x80066350
+	.bss        start:0x805987E0 end:0x80598A60
 	.sdata      start:0x806CEF20 end:0x806CEF28
+	.sbss       start:0x806D10F0 end:0x806D1100
 
 game/autodata/sdata_806CEF28.c:
 	.sdata      start:0x806CEF28 end:0x806CEF48
