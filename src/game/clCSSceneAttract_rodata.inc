@@ -27,9 +27,9 @@ struct RaceKartDescR {
 #pragma push
 #pragma force_active on
 extern "C" {
-/* Three vectors nothing reads, then the tables of two shared headers. */
-static const float sUnusedVecs[9] = { 0.0f, 0.0f, -300.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+/* The tables of three shared headers, which nothing reads. */
 }
+#include "game/shared_unused_vecs.h"
 #include "game/speed_curves.h"
 #include "game/shared_param_table.h"
 extern "C" {
