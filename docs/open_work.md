@@ -2146,7 +2146,7 @@ piece of the port's C++ ABI bridge) and from typed members.
   the face and name sprites (EName3D, FaceEffect, EnemyFace*, EnmyFaceEffect,
   clDN*) now take KartDriver; the mangled names became ...P10KartDriver...
   and the by-value KartStatus copy is ItemEffectBus's C++ copy ctor (its
-  dtor is dtor_80091284). clCGameDN.cpp and RivalRun.c keep local views.
+  dtor is ItemEffectBus_Dtor). clCGameDN.cpp and RivalRun.c keep local views.
   nsMenuUtil::clSpriteNode (12-04): one types/nsMenuUtilNodes.h for
   clCSPartsTARanking, clFlowGpPlease, clFlowBtPlease and clFlowCard; one
   constructor (x, y, id, layer, delay, flip), callers pass layer 7 and delay

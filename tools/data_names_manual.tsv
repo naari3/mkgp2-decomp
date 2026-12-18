@@ -31,8 +31,8 @@ lbl_806D1148	g_dvdLastReadSec	DVDLoad_GetLastReadSec
 lbl_806D114C	g_dvdMaxReadSec	DVDLoad_GetMaxReadSec
 lbl_806CEF18	g_sineLutIndexMask	mask applied to the angle index in LUT_Sine/LUT_Cosine
 lbl_803F7690	CarObjectManager_vtable_803F7690	vptr stored by the CarObjectManager ctor/dtor
-lbl_803FE068	clDrawMan_vtable_803FE068	vptr stored by DrawManager_GetOrCreate / clDrawMan_Dtor
-lbl_803FE0B8	SpecialFaceMesh_vtable_803FE0B8	vptr stored by SpecialFaceMesh_Ctor/Dtor
+lbl_803FE068	__vt__28teSingleton<13clDrawManager>	vptr stored by DrawManager_GetOrCreate / clDrawMan_Dtor
+lbl_803FE0B8	__vt__32teSingleton<17clPlaneHitManager>	vptr stored by SpecialFaceMesh_Ctor/Dtor
 lbl_803FE3C0	TransitionEffect_vtable_803FE3C0	vptr stored by TransitionEffect ctor/dtor
 lbl_803F9D00	clItemBoxResponder_vtable_803F9D00	vptr stored by clItemBoxResponder_Ctor
 lbl_80411DD0	WarpZone_vtable_80411DD0	vptr restored by WarpZone_VtableTrim / dtor

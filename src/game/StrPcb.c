@@ -3,7 +3,7 @@
  *
  * vtable-dispatched dtor with 13+ callers across KartMovement_Init,
  * WarpZone_*, WarpDashMgr_Init etc. Body is byte-identical to its
- * dead-code twin dtor_80036988 (see game/StrPcb_988.c) but the two
+ * dead-code twin TerrainStepper_Dtor (see game/StrPcb_988.c) but the two
  * functions live in separate vtable slots so the binary keeps both.
  *
  * Lives in its own TU because of the QuadFrame_FromPackedCorners/QuadFrame_FromCornerPtrs wedge

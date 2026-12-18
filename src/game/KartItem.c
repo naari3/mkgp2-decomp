@@ -3517,7 +3517,7 @@ void KartTireFX_Dtor(void *fx, int flags);
 void MemoryManager_TimedFree(void *p);
 void Object_DtorWithGXSync(void *obj, int flags);
 void SceneRender_CmdA_8a9e8(void *camera, void *jobj);
-void dtor_80091284(void *obj, int flags);
+void ItemEffectBus_Dtor(void *obj, int flags);
 void __dt__12HomingMarkerFv(void *obj, int flags);
 
 extern void *g_raceCamera;
@@ -3546,7 +3546,7 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
         Object_DtorWithGXSync(self->animation, 1);
         Object_DtorWithGXSync(self->other, 1);
         __dt__12HomingMarkerFv(self->driver_29C, 1);
-        dtor_80091284(self->itemBus, 1);
+        ItemEffectBus_Dtor(self->itemBus, 1);
         Object_DtorWithGXSync(self->shadow, 1);
         KartTireFX_Dtor(self->tireFX, 1);
         MemoryManager_TimedFree(self->effectState);

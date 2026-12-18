@@ -5,7 +5,7 @@
  *
  * Built with -RTTI on, -inline noauto,deferred and -sym on. Deferred
  * inlining emits the functions in reverse source order, so they are written
- * here from the last address to the first. The base dtor (dtor_800897B8) is
+ * here from the last address to the first. The base dtor (__dt__31clNodeManager<Pc,P10clNormal3D>Fv) is
  * the inline template dtor from game/types/clNodeManager.h: generated right
  * after the ctor that first uses the base vtable, placed in the header's
  * own .text after every function of this file.
