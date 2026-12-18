@@ -28,17 +28,17 @@ extern "C" clItemBoxStep g_itemBoxStepTable[4];
  * clItemBoxManager channel binding and asset lifetime, 0x8005F194..0x8005F53C.
  */
 
-#include "game/types/Normal3D.h"
+#include "game/types/clNormal3D.h"
 
 extern "C" {
 int g_itemBoxBoundChannel = -1; /* which of the three channels is bound, -1: none */
 GXChannel *g_itemBoxChannelB;
 GXChannel *g_itemBoxChannelA;
 GXChannel *g_itemBoxDebrisChannel;
-Normal3D *g_itemBoxModel;
+clNormal3D *g_itemBoxModel;
 void *g_itemBoxJointB;
 void *g_itemBoxJointA;
-Normal3D *g_itemBoxDebrisModel;
+clNormal3D *g_itemBoxDebrisModel;
 void *g_itemBoxDebrisJoint;
 
 void GXChannel_Bind(GXChannel *channel);
@@ -78,14 +78,14 @@ static inline void clItemBoxManager_UnbindInline(void)
 void clItemBoxManager_LoadAssets(void)
 {
     if (g_itemBoxModel == 0) {
-        g_itemBoxModel = new Normal3D((char *)"item_box.dat", 1);
+        g_itemBoxModel = new clNormal3D((const char *)"item_box.dat", 1);
         JObj_Hide(g_itemBoxModel, ResolveJointByName(g_itemBoxModel, "item_box_hahen_null1_joint"), 0x10);
         g_itemBoxJointB = ResolveJointByName(g_itemBoxModel, "item_box_b_box_joint");
         g_itemBoxJointA = ResolveJointByName(g_itemBoxModel, "item_box_a_box_joint");
         HSD_JObjSetFlags(g_itemBoxJointA, 0x400);
     }
     if (g_itemBoxDebrisModel == 0) {
-        g_itemBoxDebrisModel = new Normal3D((char *)"item_box.dat", 0);
+        g_itemBoxDebrisModel = new clNormal3D((const char *)"item_box.dat", 0);
         JObj_Hide(g_itemBoxDebrisModel, ResolveJointByName(g_itemBoxDebrisModel, "item_box_item_box_null_joint"), 0x10);
         g_itemBoxDebrisJoint = ResolveJointByName(g_itemBoxDebrisModel, "item_box_hahen_null1_joint");
     }

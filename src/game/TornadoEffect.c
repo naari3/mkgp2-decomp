@@ -9,6 +9,10 @@ C_REGION_BEGIN
  * initializers (TornadoEffect_SpawnHitEffect, TornadoEffect_Tick,
  * TornadoEffect_InitDetails) come out in .rodata in source order, in front of
  * "tornado.dat". */
+/* clNormal3D is a class: declared in C++ mode before the C views name it. */
+#pragma cplusplus on
+#include "game/types/clNormal3D.h"
+#pragma cplusplus reset
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
@@ -1089,7 +1093,6 @@ void TornadoEffect_RenderCallback(void *e) {
 }
 C_REGION_END
 #pragma cplusplus on
-#include "game/types/clNormal3D.h"
 
 extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z);
 

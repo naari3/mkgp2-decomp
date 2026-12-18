@@ -10145,7 +10145,6 @@
     "Tick__9clItemBoxFv": "clItemBox_Tick",
     "Draw__9clItemBoxFv": "clItemBox_Draw",
     "TransitionToDebris__9clItemBoxFfff": "clItemBox_TransitionToDebris",
-    "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCcUc",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PopOut__9clItemBoxFv": "clItemBox_StepFn_PopOut",
     "Bobbing__9clItemBoxFv": "clItemBox_StepFn_Bobbing",
@@ -10259,7 +10258,6 @@
   "src/game/KartItem.c": {
     "#preserve_comment": "1",
     "__ct__6TireFXFiiPvPvPvPv": "KartTireFX_Ctor",
-    "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCcUc",
     "__ct__9AccessoryFP10KartDriver": "HomingMarker_ctor",
     "__ct__11EffectStateFP10KartDriver": "ItemEffectState_DefaultInit",
     "__ct__9EffectBusFP10KartDriver": "ItemEffectBus_Init",
