@@ -11,7 +11,6 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-extern char lbl_803BD08C[], lbl_803BD0A8[], lbl_803BD0C4[], lbl_803BD0D8[];
 void DebugPrintf(const char *fmt, ...);
 void MemoryManager_TimedFree(void *);
 }
@@ -20,7 +19,7 @@ struct AISingleton {
     unsigned char dummy;
 
     AISingleton() {
-        DebugPrintf(lbl_803BD0A8);
+        DebugPrintf("clEnemyParam4Player _ct\n");
     }
 };
 
@@ -532,7 +531,7 @@ extern "C" {
 
 static inline void Delete4PlayerSingleton(void *p) {
     if (p != 0) {
-        DebugPrintf(lbl_803BD08C);
+        DebugPrintf("clEnemyParam4Player _dt\n");
         MemoryManager_TimedFree(p);
     }
 }
@@ -3782,7 +3781,7 @@ extern "C" {
 
 static inline void DeleteEnemyParamSingleton(void *p) {
     if (p != 0) {
-        DebugPrintf(lbl_803BD0C4);
+        DebugPrintf("clEnemyParam _dt\n");
         MemoryManager_TimedFree(p);
     }
 }
@@ -3810,7 +3809,7 @@ void clEnemyParam_Release(void) {
 
 
 inline clEnemyParam::clEnemyParam() {
-    DebugPrintf(lbl_803BD0D8);
+    DebugPrintf("clEnemyParam _ct\n");
     itemListIds[0] = -1;
     itemListIds[1] = -1;
     itemListIds[2] = -1;

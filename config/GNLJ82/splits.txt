@@ -3390,12 +3390,9 @@ game/clEnemyParam.cpp:
 	extab       start:0x80015950 end:0x800159E8
 	extabindex  start:0x800283E8 end:0x8002849C
 	.text       start:0x801DCC6C end:0x801DE7B0
-	.rodata     start:0x8039FD90 end:0x803BD08C
+	.rodata     start:0x8039FD90 end:0x803BD0EC
 	.data       start:0x8049D030 end:0x804E4828
 	.sbss       start:0x806D18B0 end:0x806D18C0
-
-game/autodata/rodata_803BD08C.c:
-	.rodata     start:0x803BD08C end:0x803BD0EC
 
 game/EnemyParamAux.c:
 	extab       start:0x800159E8 end:0x800159F8
