@@ -3071,9 +3071,6 @@ game/clFlowTitle_PollEntry.cpp:
 	.text       start:0x801B76C8 end:0x801B785C
 	.sdata2     start:0x806D9878 end:0x806D9880
 
-game/autodata/sdata2_806D9880.c:
-	.sdata2     start:0x806D9880 end:0x806D9AF0
-
 game/clFlowTitle.cpp:
 	extab       start:0x80012C04 end:0x80012C38
 	extabindex  start:0x80027860 end:0x80027890
@@ -3090,6 +3087,10 @@ game/clFlow.cpp:
 	.data       start:0x8049A248 end:0x8049A858
 	.bss        start:0x80679280 end:0x806792B0
 	.sdata      start:0x806CFD60 end:0x806CFD80
+	.sdata2     start:0x806D9880 end:0x806D9960
+
+game/autodata/sdata2_806D9960.c:
+	.sdata2     start:0x806D9960 end:0x806D9AF0
 
 game/autodata/data_8049A858.c:
 	.data       start:0x8049A858 end:0x8049A86C
