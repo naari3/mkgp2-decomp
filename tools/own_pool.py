@@ -342,6 +342,9 @@ def c_string(raw):
     return '"%s"' % out
 
 
+DEFINED = set()  # labels a unit defines itself (see rewrite)
+
+
 def rewrite(files, names, sizes, name2addr, rd):
     """Write the labels as literals in `files`. Returns (error, needs_rostr).
 
@@ -352,7 +355,7 @@ def rewrite(files, names, sizes, name2addr, rd):
     import pool_literals
     srcs = {f: open(os.path.join(ROOT, f)).read() for f in files}
     alltext = '\n'.join(srcs.values())
-    scalar = {}; array = {}; rostr = False; bad = []; fview = {}
+    scalar = {}; array = {}; rostr = False; bad = []; fview = {}; defined = set()
 
     def flit(raw, dbl):
         t = pool_literals.lit(raw, dbl)
@@ -365,6 +368,10 @@ def rewrite(files, names, sizes, name2addr, rd):
     FL = r'(?:float|f32)'; DB = r'(?:double|f64)'; CH = r'(?:unsigned char|signed char|char|u8|s8)'
     for n in names:
         if not re.search(r'\b%s\b' % n, alltext): continue
+        # defined in the unit by hand (a table the unit's pool holds in
+        # front of its literals): nothing to rewrite
+        if re.search(r'^[^;\n]*\bconst\b[^;\n]*\b%s\b\s*(\[[^\]]*\])?\s*=' % n, alltext, re.M):
+            defined.add(n); DEFINED.add(n); continue
         m = re.search(r'\bextern\s+(?:"C"\s+)?(?:(?:const|volatile|static)\s+)*(%s|%s|%s)\s+(?:const\s+)?[^;(){}]*?\b%s\b\s*(\[[^\]]*\])?' % (FL, DB, CH, n), alltext)
         if not m:
             # a float declared as an integer and read through a float view:
@@ -410,6 +417,7 @@ def rewrite(files, names, sizes, name2addr, rd):
                 src = re.sub(r'\b%s\(\s*%s\s*\)' % (re.escape(mac), L), lambda m: fview[m.group(1)], src)
             src = re.sub(r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*%s\s*\)?\s*\)' % L, lambda m: fview[m.group(1)], src)
             src = re.sub(r'\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*%s\b' % L, lambda m: fview[m.group(1)], src)
+        for n, vals in array.items():
             src = re.sub(r'\b%s\s*\[\s*(\d+)\s*\]' % n, lambda m: vals[int(m.group(1))] if int(m.group(1)) < len(vals) else m.group(0), src)
         src = re.sub(r'\blbl_[0-9A-F]{8}\b', lambda m: scalar.get(m.group(0), m.group(0)), src)
         src = re.sub(r'\((?:const )?char \*\)\s*(?=")', '', src)
@@ -578,7 +586,8 @@ def convert(unit, run, name2addr, rd, renames, sizes):
         os.replace(o2, o2 + '.before'); before[u2] = o2 + '.before'
     err, rostr = rewrite(files, names, sizes, name2addr, rd)
     if not err:
-        left = sh(args).stdout.split()
+        rest = [n for n in names if n not in DEFINED]
+        left = sh(['git', 'grep', '-l', '-w'] + [x for n in rest for x in ('-e', n)] + ['--', 'src', 'include', ':!src/game/autodata']).stdout.split() if rest else []
         if left: err = 'label still named after the rewrite in ' + ' '.join(left[:3])
     if not err:
         obj, err, rostr = compile_unit(unit, rostr)

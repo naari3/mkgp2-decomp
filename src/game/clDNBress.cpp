@@ -43,42 +43,13 @@ struct FireFuncs {
     UpdFn upd;
 };
 
-
 extern "C" {
 extern int g_gameMode;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern KartDriver *g_playerRenderObj;
-extern const char lbl_806DB3F0[7];
-extern const char lbl_806DB3F8[5];
-extern const int lbl_806DB3E8[2];
+const int lbl_806DB3E8[2] = {55, 10};
 extern float g_randTable48[48];
-extern const float lbl_806DB400;
-extern const float lbl_806DB404;
-extern const float lbl_806DB408;
-extern const float lbl_806DB40C;
-extern const float lbl_806DB410;
-extern const float lbl_806DB414;
-extern const float lbl_806DB418;
-extern const float lbl_806DB41C;
-extern const float lbl_806DB420;
-extern const float lbl_806DB424;
-extern const float lbl_806DB428;
-extern const float lbl_806DB42C;
-extern const float lbl_806DB430;
-extern const float lbl_806DB434;
-extern const float lbl_806DB438;
-extern const float lbl_806DB43C;
-extern const float lbl_806DB440;
-extern const float lbl_806DB444;
-extern const float lbl_806DB448;
-extern const float lbl_806DB45C;
-extern const float lbl_806DB460;
-extern const float lbl_806DB464;
-extern const float lbl_806DB468;
-extern const float lbl_806DB46C;
-extern const float lbl_806DB470;
-extern const float lbl_806DB484;
 void __assert(const char *file, int line, const char *cond);
 HSD_JObj *LinkedNode_GetField10_OrFallback(clNormal3D *m, int idx);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
@@ -113,18 +84,18 @@ void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 static inline HSD_JObj *GetJObj(clNormal3D *m) {
     HSD_JObj *jobj = LinkedNode_GetField10_OrFallback(m, 0);
     if (jobj == 0) {
-        __assert(lbl_806DB3F0, 0x3E4, lbl_806DB3F8);
+        __assert("jobj.h", 0x3E4, "jobj");
     }
     return jobj;
 }
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806DB3F0, 0x47C, lbl_806DB3F8);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806DB3F0, 0x25D, lbl_806DB3F8);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         unsigned int flags = jobj->flags;
         unsigned char dirty = 0;
@@ -242,14 +213,14 @@ clDNBress::clDNBress(HSD_JObj *) {
     x14 = 0;
     fx = 0;
     joint = 0;
-    x20 = lbl_806DB400;
+    x20 = 0.0f;
     randIdx = 0;
     sePlaying = 0;
     cooldown = 0;
     state = 0;
     x4c = 0;
     timer = 0;
-    x54 = lbl_806DB400;
+    x54 = 0.0f;
     hidden = 0;
     x68 = 0;
     freeSlot = 0;
@@ -270,7 +241,7 @@ clDNBress::clDNBress(HSD_JObj *) {
         MapAnim_LoadGroup(anim, "DNA_dino_er.dat", 0, model, (const char **)kDinoEMotions);
     }
     if (model) {
-        clNormal3D_SetScale(model, lbl_806DB400, 0, lbl_806DB404, lbl_806DB400, lbl_806DB400);
+        clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     }
     if (model) {
         if (type == 0) {
@@ -291,17 +262,17 @@ clDNBress::clDNBress(HSD_JObj *) {
     }
     for (int i = 0; i < 20; i++) {
         parts[i].active = 0;
-        parts[i].c[0] = parts[i].c[1] = parts[i].c[2] = lbl_806DB404;
+        parts[i].c[0] = parts[i].c[1] = parts[i].c[2] = 1.0f;
     }
     for (int i = 0; i < 4; i++) {
         smoke[i].active = 0;
         smoke[i].delay = i * 12 + 45;
-        smoke[i].c[0] = lbl_806DB404;
-        smoke[i].c[1] = smoke[i].c[2] = lbl_806DB484;
+        smoke[i].c[0] = 1.0f;
+        smoke[i].c[1] = smoke[i].c[2] = 0.6f;
     }
-    pos.x = pos.y = pos.z = lbl_806DB400;
-    dir.x = dir.y = dir.z = lbl_806DB400;
-    x58.x = x58.y = x58.z = lbl_806DB400;
+    pos.x = pos.y = pos.z = 0.0f;
+    dir.x = dir.y = dir.z = 0.0f;
+    x58.x = x58.y = x58.z = 0.0f;
     if (type == 1) {
         spawn = PMF_OF(&clDNBress::SpawnFire1);
         upd = PMF_OF(&clDNBress::UpdFire1);
@@ -381,7 +352,7 @@ void clDNBress::Breathe() {
         x68 = 0;
     }
     if (++timer >= g_dnBressPhaseFrames[1][type] * 4) {
-        x20 = lbl_806DB400;
+        x20 = 0.0f;
         x68 = 0;
         timer = 0;
         sePlaying = 0;
@@ -390,7 +361,6 @@ void clDNBress::Breathe() {
         SoundMgr_Stop(0x44);
     }
 }
-
 
 void clDNBress::SpawnFire2() {
     Particle *p = freeSlot;
@@ -430,26 +400,26 @@ void clDNBress::UpdFire2(Particle *p) {
     p->pos.z = p->v.z * p->speed + p->pos.z;
     p->scale += p->grow;
     p->v.y += p->dvy;
-    if (p->v.y > lbl_806DB448) {
-        p->dvy = lbl_806DB400;
-    } else if (p->v.y > lbl_806DB45C) {
-        p->speed -= lbl_806DB460;
-        p->v.x *= lbl_806DB464;
-        p->v.z *= lbl_806DB464;
-        p->c[1] = p->c[2] -= lbl_806DB430;
-    } else if (p->v.y > lbl_806DB468) {
-        p->v.x *= lbl_806DB464;
-        p->v.z *= lbl_806DB464;
-        p->c[1] = p->c[2] -= lbl_806DB43C;
+    if (p->v.y > 0.05f) {
+        p->dvy = 0.0f;
+    } else if (p->v.y > (-0.15f)) {
+        p->speed -= 0.06f;
+        p->v.x *= 0.93f;
+        p->v.z *= 0.93f;
+        p->c[1] = p->c[2] -= 0.03f;
+    } else if (p->v.y > (-0.3f)) {
+        p->v.x *= 0.93f;
+        p->v.z *= 0.93f;
+        p->c[1] = p->c[2] -= 0.02f;
     }
     p->v.x += p->dvx;
     p->v.z += p->dvz;
-    p->c[1] = p->c[2] -= lbl_806DB46C;
-    p->speed -= lbl_806DB470;
+    p->c[1] = p->c[2] -= 0.008f;
+    p->speed -= 0.04f;
     if (p->speed <= 0.1f) {
         p->speed = 0.1f;
     }
-    p->alpha -= lbl_806DB43C;
+    p->alpha -= 0.02f;
 }
 #undef self
 
@@ -495,25 +465,25 @@ void clDNBress::UpdFire1(Particle *p) {
     p->pos.z = p->v.z * p->speed + p->pos.z;
     p->scale += p->grow;
     p->v.y += p->dvy;
-    if (p->v.y > lbl_806DB424) {
-        p->v.x *= lbl_806DB428;
-        p->v.z *= lbl_806DB428;
-        p->v.y += lbl_806DB42C;
-        p->c[1] = p->c[2] -= lbl_806DB430;
-    } else if (p->v.y > lbl_806DB434) {
-        p->v.x *= lbl_806DB438;
-        p->v.z *= lbl_806DB438;
-        p->c[1] = p->c[2] -= lbl_806DB43C;
-        p->dvy *= lbl_806DB440;
+    if (p->v.y > 0.1f) {
+        p->v.x *= 0.96f;
+        p->v.z *= 0.96f;
+        p->v.y += 0.08f;
+        p->c[1] = p->c[2] -= 0.03f;
+    } else if (p->v.y > (-0.1f)) {
+        p->v.x *= 0.95f;
+        p->v.z *= 0.95f;
+        p->c[1] = p->c[2] -= 0.02f;
+        p->dvy *= 1.02f;
     }
     p->v.x += p->dvx;
     p->v.z += p->dvz;
-    p->c[1] = p->c[2] -= lbl_806DB444;
-    p->speed -= lbl_806DB448;
+    p->c[1] = p->c[2] -= 0.005f;
+    p->speed -= 0.05f;
     if (p->speed <= 0.1f) {
         p->speed = 0.1f;
     }
-    p->alpha -= lbl_806DB43C;
+    p->alpha -= 0.02f;
 }
 #undef self
 
@@ -523,7 +493,7 @@ void clDNBress::Tick() {
             freeSlot = &parts[i];
         } else {
             PMF_CALL(this, upd)(&parts[i]);
-            if (parts[i].alpha <= lbl_806DB400) {
+            if (parts[i].alpha <= 0.0f) {
                 parts[i].active = 0;
             }
         }
@@ -536,26 +506,26 @@ void clDNBress::Tick() {
         if (p->active == 1) {
             p->pos.y = p->v.y * p->speed + p->pos.y;
             p->scale += p->grow;
-            p->speed -= lbl_806DB40C;
-            p->alpha -= lbl_806DB40C;
-            p->c[1] = p->c[2] += lbl_806DB40C;
-            if (p->alpha < lbl_806DB400) {
+            p->speed -= 0.01f;
+            p->alpha -= 0.01f;
+            p->c[1] = p->c[2] += 0.01f;
+            if (p->alpha < 0.0f) {
                 p->active = 0;
             }
         } else if (p->delay > 0) {
             p->delay--;
         } else {
-            p->v.y = lbl_806DB414 * g_randTable48[randIdx] + lbl_806DB410;
+            p->v.y = 0.4f * g_randTable48[randIdx] + 0.7f;
             p->pos.x = g_dnBressSpawnSpread[type][0] * g_randTable48[randIdx] + g_dnBressSpawnOrigin[type].x;
             if (++randIdx >= 48) {
                 randIdx = 0;
             }
             p->pos.y = g_dnBressSpawnOrigin[type].y;
             p->pos.z = g_dnBressSpawnSpread[type][2] * g_randTable48[randIdx] + g_dnBressSpawnOrigin[type].z;
-            p->scale = lbl_806DB418;
-            p->alpha = lbl_806DB41C;
-            p->speed = lbl_806DB41C * g_randTable48[randIdx] + lbl_806DB404;
-            p->grow = lbl_806DB424 * g_randTable48[randIdx] + lbl_806DB420;
+            p->scale = 3.0f;
+            p->alpha = 0.5f;
+            p->speed = 0.5f * g_randTable48[randIdx] + 1.0f;
+            p->grow = 0.1f * g_randTable48[randIdx] + 0.3f;
             p->active = 1;
             p->c[0] = DNBress_tick_rodata_803D0260[0];
             p->c[1] = DNBress_tick_rodata_803D0260[1];
@@ -596,7 +566,7 @@ void clDNBress::Update() {
             d.y = jobj->translate.y;
             d.z = jobj->translate.z;
             d.x = KartDriver_GetKartRootMtx(kart)[3] - d.x;
-            d.y = lbl_806DB400;
+            d.y = 0.0f;
             d.z = KartDriver_GetKartRootMtx(kart)[11] - d.z;
             if (PSVECSquareMag(&d) < g_dnBressTriggerDistSq[type]) {
                 state = 1;
@@ -610,7 +580,7 @@ void clDNBress::Update() {
         if (timer == 0) {
             timer = 0;
             x4c = 0;
-            clNormal3D_SetScale(model, lbl_806DB400, 0, lbl_806DB404, lbl_806DB400, lbl_806DB400);
+            clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
             TaskBucket_SeekMapAnims(anim, 0, 0);
         } else if (timer == lbl_806DB3E8[type]) {
             HSD_JObj *jobj = joint;
@@ -621,7 +591,7 @@ void clDNBress::Update() {
             if (g_gameMode != 2) {
                 SoundMgr_PlaySE(0x3D);
                 SoundMgr_SetPos(0x3D, &pos);
-                SoundMgr_SetVolumeScale(0x3D, lbl_806DB408);
+                SoundMgr_SetVolumeScale(0x3D, 0.9f);
             }
         } else if (timer >= g_dnBressPhaseFrames[0][type]) {
             state = 2;
