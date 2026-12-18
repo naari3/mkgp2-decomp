@@ -2859,9 +2859,17 @@ sits in front of the first function's own constants is a dropped function.
   ChoicePanel ones (and Finish) after them. The -sym on header grouping
   (see CourseMarker.cpp) gives exactly that split if the ChoicePanel
   functions and Finish came from a second file; not tried.
-- clFlowGpPlease.cpp: our object pools two doubles (1.75, 2.125) that the
-  target pool does not have, from one of the weak MSL list copies the unit
-  instantiates; and 255 comes before 640/480 in the target.
+- clFlowGpPlease.cpp: the two "doubles" at the front of our pool are
+  std::sqrtf's weak local statics (_half, _three); the linker keeps the
+  first unit's copy and drops ours, so the run matches without them:
+  `OWN_POOL_DROP_WEAK=1 tools/own_pool_manual.py ...` leaves weak .sdata2
+  objects out of the comparison. Still open: clFilterNode::Draw
+  (FlowGpPleaseNodes.h) must pool 255 before 640/480 while its code loads
+  them and stores the ResCtrl before the multiply. `float full = 255.0f;`
+  as the first statement matches the code but pools 255 last; computing
+  the colour before SetSize (directly or as an argument of an inline
+  fill helper) pools it first but moves the multiply up. Work in progress
+  /mnt/project-files/lane3/clFlowGpPlease_pool_wip.diff.
 - clItemboxCheck.cpp (2 constants): with literals FindWithinRadiusXZ
   loads pos->z before 0.0f into the callee-saved registers (f29/f30
   swapped); local declaration order and a Vec local do not change it.

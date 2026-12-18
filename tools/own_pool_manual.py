@@ -11,7 +11,9 @@ the source by hand, then run this: it compiles the unit, checks that its
 file, adds the unit's `.sdata2` line to splits.txt and drops the unit's
 `extern:lbl_` rename keys in the run. Then: `ninja build/GNLJ82/config.json`
 (shows a split that ends inside a symbol), tools/extab_renumber.py --write
-for the unit, and a clean build.
+for the unit, and a clean build. OWN_POOL_DROP_WEAK=1 leaves the unit's
+weak .sdata2 objects out of the comparison (the linker drops the copies
+after the first unit's).
 """
 import os
 import sys
@@ -34,6 +36,20 @@ def main():
         if off + 4 <= len(got) and off + 4 <= len(want):
             got[off:off + 4] = want[off:off + 4]
     got = bytes(got)
+    if os.environ.get('OWN_POOL_DROP_WEAK'):
+        # weak objects (an inlined MSL function's local statics, such as
+        # std::sqrtf's _half and _three) are kept once by the linker, in
+        # the first unit that has them, and dropped from every later one
+        import subprocess
+        out = subprocess.run(['build/binutils/powerpc-eabi-objdump', '-t', obj],
+                             capture_output=True, text=True).stdout
+        weak = []
+        for line in out.split('\n'):
+            f = line.split()
+            if len(f) >= 6 and f[1] == 'w' and f[2] == 'O' and f[3] == '.sdata2':
+                weak.append((int(f[0], 16), int(f[4], 16)))
+        for off, size in sorted(weak, reverse=True):
+            got = got[:off] + got[off + size:]
     pad = len(want) - len(got)
     if not (0 <= pad < 8) or got != want[:len(got)] or any(want[len(got):]):
         sys.exit('.sdata2 of the unit is not the target run:\n got  %s\n want %s' % (got.hex(), want.hex()))
