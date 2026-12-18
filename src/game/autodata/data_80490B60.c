@@ -21,7 +21,7 @@ extern void Destroy__17clCSPartsPlayDemoFv();
 extern char data_80490ACC_data_806CF938[];
 extern char data_80490ACC_data_806CF940[];
 extern char data_80490ACC_data_806CF948[];
-extern char data_80490ACC_data_806CF950[];
+extern char __RTTI__17clCSSceneNextRace[];
 extern char data_80490ACC_data_806CF970[];
 extern char __RTTI__17clCSPartsPlayDemo[];
 

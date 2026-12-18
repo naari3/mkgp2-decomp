@@ -1105,7 +1105,6 @@ void TitleTracker_OnRaceStart_Stub(void) {}
  * other .data objects of the unit. */
 extern "C" {
 extern char lbl_806CF228[];
-extern char TitleTracker_data_806CF230[];
 extern char __RTTI__13clHitReaction[];
 extern char lbl_806CF248[];
 extern char __RTTI__15clShadowManager[];
