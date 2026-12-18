@@ -28,9 +28,9 @@ const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4B0[1] = {
 const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4BC[1] = {
     { 1.9198618f, 0.0f, 0.0f }
 };
-const unsigned int MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8[12] = {
-    0x40200000, 0x40400000, 0x3FC00000, 0x40000000, 0x3F000000, 0x40000000, 0x3F800000, 0x40000000,
-    0x40400000, 0x40400000, 0x3F800000, 0x0
+/* Mukade: how far above the head joint it rides, by character (11 used). */
+const float MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8[12] = {
+    2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f, 0.0f
 };
 const Vec3 OnchiSpeaker_State2_Active_rodata_8032F4F8[1] = {
     { 0.0f, 20.0f, 15.0f }

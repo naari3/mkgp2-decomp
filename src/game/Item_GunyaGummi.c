@@ -402,12 +402,12 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 }
 
 /* --- owned .data 0x80421FE0..0x8042209C (tools/own_data.py) --- */
-unsigned int g_gunyaGummiHeldAnimCh8Keys[6] = { 0x00000000, 0x00000001, 0x0000000C, 0x0000002A, 0x0000003C, 0xFFFFFFFE };
-unsigned int g_gunyaGummiHeldAnimCh8Values[5] = { 0x3F19999A, 0x3F0CCCCD, 0x3EA8F5C3, 0x3F933333, 0x3F19999A };
-unsigned int g_gunyaGummiHeldAnimCh9Keys[6] = { 0x00000000, 0x00000001, 0x0000000F, 0x00000028, 0x0000003C, 0xFFFFFFFE };
-unsigned int g_gunyaGummiHeldAnimCh9Values[5] = { 0x3F4CCCCD, 0x3F5C28F6, 0x3F947AE1, 0x3ECCCCCD, 0x3F4CCCCD };
-unsigned int g_gunyaGummiHeldAnimCh10Keys[6] = { 0x00000000, 0x00000001, 0x00000015, 0x0000002F, 0x0000003C, 0xFFFFFFFE };
-unsigned int g_gunyaGummiHeldAnimCh10Values[5] = { 0x3F0F5C29, 0x3F0F5C29, 0x3F6147AE, 0x3EB851EC, 0x3F0F5C29 };
+int g_gunyaGummiHeldAnimCh8Keys[6] = { 0, 1, 12, 42, 60, -2 };
+float g_gunyaGummiHeldAnimCh8Values[5] = { 0.6f, 0.55f, 0.33f, 1.15f, 0.6f };
+int g_gunyaGummiHeldAnimCh9Keys[6] = { 0, 1, 15, 40, 60, -2 };
+float g_gunyaGummiHeldAnimCh9Values[5] = { 0.8f, 0.86f, 1.16f, 0.4f, 0.8f };
+int g_gunyaGummiHeldAnimCh10Keys[6] = { 0, 1, 21, 47, 60, -2 };
+float g_gunyaGummiHeldAnimCh10Values[5] = { 0.56f, 0.56f, 0.88f, 0.36f, 0.56f };
 AnimEntry g_gunyaGummiHeldAnim[7] = {
     { 0, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh8Keys },
     { 8, { 0, 0, 0 }, &g_gunyaGummiHeldAnimCh8Values },

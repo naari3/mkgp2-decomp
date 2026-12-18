@@ -1600,8 +1600,8 @@ void CarrotItemEffect_Update(CarrotItemEffect *self)
     }
 }
 
-const unsigned int KartBurstShard_SpawnSet_rodata_80329474[6] = {
-    0xC2B40000, 0xC2580000, 0xC1900000, 0x41900000, 0x42580000, 0x42B40000
+const ShardAngles KartBurstShard_SpawnSet_rodata_80329474 = {
+    { -90.0f, -54.0f, -18.0f, 18.0f, 54.0f, 90.0f }
 };
 
 #pragma push
@@ -1619,7 +1619,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     float *angle;
     int i;
 
-    angles = (*(const ShardAngles *)KartBurstShard_SpawnSet_rodata_80329474);
+    angles = KartBurstShard_SpawnSet_rodata_80329474;
     Mtx_TransposeToMtx44(m, self->slot.mtx);
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(-pos.x, -pos.y, -pos.z, m, m);
