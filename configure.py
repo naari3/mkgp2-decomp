@@ -762,7 +762,7 @@ config.libs = [
             Object(Matching, "game/QuadFrame.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clInputJAMMA.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-rostr", "-inline deferred", "-Cpp_exceptions on"]),
             Object(Matching, "game/clInputInterface.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-rostr", "-inline deferred", "-Cpp_exceptions on"]),
-            Object(Matching, "game/Metrics.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/Metrics.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/ItemEffectBus.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/Sci2Card_PollAndAdvanceState.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CardSession_OnServiceTriggerAbort.c", extra_cflags=["-Cpp_exceptions on"]),

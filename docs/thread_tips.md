@@ -2379,3 +2379,19 @@ zero segment, which Terrain.c reaches through a non-const `static` renamed
 to the extern (a local `TerrainSegment seg = { 0 }` copies the four words
 before loading the index; the target loads the index in between, with
 `lwzu`).
+
+### Metrics.c owns the profiler slot names (12-18)
+
+The 48 slot names (.rodata 0x802E9968, six short ones in .sdata2
+0x806D2448) and their pointer table are one file-scope
+`static const char *const s_metricNames[]` at the top of Metrics.c
+(`-rostr`). Inside Profiler_DrawBar the table's short strings come after the
+file's float constants; at file scope they come first, as in the target.
+
+Not solved, shadow.cpp pool (0x806D24A8: 100, 9e4, 15, -10, 10, "shadow",
+1e6, 2^52, "0", 0): with literals ours starts with 1e6, because Exec's early
+`return` expands the timer's destructor before the first own literal, and
+"shadow" (only the constructor's inline accessors say it) comes after 2^52.
+The target numbers Exec's own five floats, then "shadow", then the timer's
+1e6. Scratch tests (deferred or not, divisor in the destructor or in a
+nested inline) always number the early expansion first.

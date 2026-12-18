@@ -222,19 +222,14 @@ game/clInputInterface.cpp:
 	.sdata      start:0x806CED88 end:0x806CED90
 	.sdata2     start:0x806D2440 end:0x806D2448
 
-game/autodata/sdata2_806D2448.c:
-	.sdata2     start:0x806D2448 end:0x806D2478
-
-game/autodata/rodata_802E9968.c:
-	.rodata     start:0x802E9968 end:0x802E9C4C
-
 game/Metrics.c:
 	extab       start:0x80005E80 end:0x80005EA0
 	extabindex  start:0x8001FAFC end:0x8001FB2C
 	.text       start:0x80039B1C end:0x80039E10
 	.ctors      start:0x802E88F0 end:0x802E88F4
+	.rodata     start:0x802E9968 end:0x802E9C4C
 	.bss        start:0x805985A8 end:0x80598674
-	.sdata2     start:0x806D2478 end:0x806D2480
+	.sdata2     start:0x806D2448 end:0x806D2480
 
 game/VolumeCalibration.cpp:
 	extab       start:0x80005EA0 end:0x80005ED0
