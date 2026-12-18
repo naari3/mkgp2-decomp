@@ -96,11 +96,11 @@ extern const float lbl_806DA870, lbl_806DA874;
 
 /* Four-byte sprite-group names kept as ints (the original data is a word). */
 extern "C" {
-int ResultFxScene_data_806CF6A8 = 122;
-int ResultFxScene_data_806CF6AC = 443;
-int ResultFxScene_data_806CF6B0 = 67;
-int ResultFxScene_data_806CF6B4 = 66;
-int ResultFxScene_data_806CF6B8 = 118;
+int sResultSceneTopId = 122;
+int sResultSceneBottomId = 443;
+int sResultSceneTopFxId = 67;
+int sResultSceneBottomFxId = 66;
+int sResultSceneMarkerId = 118;
 }
 
 #include "game/types/clCSPartsInerface.h"
@@ -177,7 +177,7 @@ void clCSPartsConquer::Update() {
         if (t >= 30.0f) {
             state = 3;
             t = 0.0f;
-            SpriteGroup_CreateOrInit(&anims[2], (const char *)&ResultFxScene_data_806CF6B8, 0, pos.x, pos.y);
+            SpriteGroup_CreateOrInit(&anims[2], (const char *)&sResultSceneMarkerId, 0, pos.x, pos.y);
             SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EA2, s_cupParam[slot][frameOff]);
             SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1EAA, s_cupParam[slot][frameOn]);
         }
@@ -302,10 +302,10 @@ clCSPartsConquer::clCSPartsConquer() {
     anims[2] = 0;
     anims[3] = 0;
     anims[4] = 0;
-    SpriteGroup_CreateOrInit(&anims[0], (const char *)&ResultFxScene_data_806CF6A8, 0, 320.0f, 85.0f);
-    SpriteGroup_CreateOrInit(&anims[1], (const char *)&ResultFxScene_data_806CF6AC, 0, 320.0f, 384.0f);
-    SpriteGroup_CreateOrInit(&anims[3], (const char *)&ResultFxScene_data_806CF6B0, 1, 320.0f, 85.0f);
-    SpriteGroup_CreateOrInit(&anims[4], (const char *)&ResultFxScene_data_806CF6B4, 1, 320.0f, 384.0f);
+    SpriteGroup_CreateOrInit(&anims[0], (const char *)&sResultSceneTopId, 0, 320.0f, 85.0f);
+    SpriteGroup_CreateOrInit(&anims[1], (const char *)&sResultSceneBottomId, 0, 320.0f, 384.0f);
+    SpriteGroup_CreateOrInit(&anims[3], (const char *)&sResultSceneTopFxId, 1, 320.0f, 85.0f);
+    SpriteGroup_CreateOrInit(&anims[4], (const char *)&sResultSceneBottomFxId, 1, 320.0f, 384.0f);
     SpriteAnimParamBlock_SetAnimParamCached(anims[0], 0x1529, s_cupAnim[slot]);
     ((SpriteRef *)anims[3])->spr->t = 0.0f;
     ((SpriteRef *)anims[4])->spr->t = 0.0f;

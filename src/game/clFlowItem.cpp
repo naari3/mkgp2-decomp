@@ -127,29 +127,29 @@ void UiSE_SelectChange();
 void clTimerDisp_SetTime(clTimerDisp *, float);
 void SpriteAnimHandle_Flush(void *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
-int ItemSelectState_data_806D0728 = 81;
-int ItemSelectState_data_806D072C = 88;
-int ItemSelectState_data_806D0730 = 87;
-int ItemSelectState_data_806D0734 = 419;
-float ItemSelectState_data_806D0738 = 180.0f;
-int ItemSelectState_data_806D073C = 73;
-int ItemSelectState_data_806D0740 = 424;
-int ItemSelectState_data_806D0744 = 423;
-int ItemSelectState_data_806D0748 = 415;
-int ItemSelectState_data_806D074C = 415;
-int ItemSelectState_data_806D0750 = 415;
-int ItemSelectState_data_806D0754 = 156;
-int clFlowItem_Update_data_806D0758 = 77;
-int ItemSelectState_data_806D075C = 63;
-int ItemSelectState_data_806D0760 = 63;
-int ItemSelectState_data_806D0764 = 421;
-int ItemSelectState_data_806D0768 = 417;
-int ItemSelectState_data_806D076C = 425;
-int ItemSelectState_data_806D0770 = 414;
-int ItemSelectState_data_806D0774 = 414;
-int ItemSelectState_data_806D0778 = 414;
-int clFlowItem_Init_data_806D077C = 74;
-int clFlowItem_Init_data_806D0780 = 116;
+int sRefillChoiceGroup1Id = 81;
+int sRefillChoiceGroup2Id = 88;
+int sRefillChoiceGroup3Id = 87;
+int sRefillChoiceGroup0Id = 419;
+float sGridCursorFlipDeg = 180.0f;
+int sItemGridGroup0Id = 73;
+int sItemGridGroup1Id = 424;
+int sItemGridGroup2Id = 423;
+int sItemGridGroup3Id = 415;
+int sItemGridGroup4Id = 415;
+int sItemGridGroup5Id = 415;
+int sItemGridGroup6Id = 156;
+int sFlowItemSelGroup0Id = 77;
+int sItemSelectGroup8Id = 63;
+int sItemSelectGroup7Id = 63;
+int sItemSelectGroup1Id = 421;
+int sItemSelectGroup2Id = 417;
+int sItemSelectGroup6Id = 425;
+int sItemSelectGroup3Id = 414;
+int sItemSelectGroup4Id = 414;
+int sItemSelectGroup5Id = 414;
+int sFlowItemBg1Id = 74;
+int sFlowItemBg0Id = 116;
 extern const float lbl_806DB888, lbl_806DB88C, lbl_806DB890, lbl_806DB894, lbl_806DB89C;
 extern const float lbl_806DB8A0, lbl_806DB8A4, lbl_806DB8A8, lbl_806DB8CC, lbl_806DB8D4;
 extern const float lbl_806DB8D8, lbl_806DB8DC, lbl_806DB8E0, lbl_806DB8E4, lbl_806DB8E8;
@@ -511,7 +511,7 @@ static inline void ItemSelect_Draw(ItemSelectState *sel) {
  * inlined parameter shares r31 with the &g_playerData cursor as in the
  * target. */
 static inline void ItemSel_Begin(ItemSelectState *sel) {
-    SpriteGroup_CreateOrInit(&sel->groups[0], &clFlowItem_Update_data_806D0758, 0, lbl_806DB88C, lbl_806DB890);
+    SpriteGroup_CreateOrInit(&sel->groups[0], &sFlowItemSelGroup0Id, 0, lbl_806DB88C, lbl_806DB890);
     GroupSprite(sel->groups[0])->layer = 5;
     sel->resultCode = 0;
     sel->phase = 1;
@@ -722,7 +722,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             PresentationScale(self->groups[other + 1]->sprite, lbl_806DB964);
             PresentationParams(self);
             if (self->selected == 0) self->groups[6]->sprite->rot = 0.0f;
-            else self->groups[6]->sprite->rot = lbl_806DB968 * ItemSelectState_data_806D0738;
+            else self->groups[6]->sprite->rot = lbl_806DB968 * sGridCursorFlipDeg;
         }
         if (self->selected == 0) {
             alpha -= 0.1f;
@@ -780,13 +780,13 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
 }
 
 extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
-    SpriteGroup_CreateOrInit(&self->groups[0], &ItemSelectState_data_806D073C, 0, lbl_806DB8DC, lbl_806DB940);
-    SpriteGroup_CreateOrInit(&self->groups[1], &ItemSelectState_data_806D0740, 0, lbl_806DB944, lbl_806DB948);
-    SpriteGroup_CreateOrInit(&self->groups[2], &ItemSelectState_data_806D0744, 0, lbl_806DB94C, lbl_806DB948);
-    SpriteGroup_CreateOrInit(&self->groups[3], &ItemSelectState_data_806D0748, 0, lbl_806DB950, lbl_806DB954);
-    SpriteGroup_CreateOrInit(&self->groups[4], &ItemSelectState_data_806D074C, 0, lbl_806DB8DC, lbl_806DB954);
-    SpriteGroup_CreateOrInit(&self->groups[5], &ItemSelectState_data_806D0750, 0, lbl_806DB958, lbl_806DB954);
-    SpriteGroup_CreateOrInit(&self->groups[6], &ItemSelectState_data_806D0754, 1, lbl_806DB95C, lbl_806DB960);
+    SpriteGroup_CreateOrInit(&self->groups[0], &sItemGridGroup0Id, 0, lbl_806DB8DC, lbl_806DB940);
+    SpriteGroup_CreateOrInit(&self->groups[1], &sItemGridGroup1Id, 0, lbl_806DB944, lbl_806DB948);
+    SpriteGroup_CreateOrInit(&self->groups[2], &sItemGridGroup2Id, 0, lbl_806DB94C, lbl_806DB948);
+    SpriteGroup_CreateOrInit(&self->groups[3], &sItemGridGroup3Id, 0, lbl_806DB950, lbl_806DB954);
+    SpriteGroup_CreateOrInit(&self->groups[4], &sItemGridGroup4Id, 0, lbl_806DB8DC, lbl_806DB954);
+    SpriteGroup_CreateOrInit(&self->groups[5], &sItemGridGroup5Id, 0, lbl_806DB958, lbl_806DB954);
+    SpriteGroup_CreateOrInit(&self->groups[6], &sItemGridGroup6Id, 1, lbl_806DB95C, lbl_806DB960);
     self->groups[0]->sprite->layer = 6;
     self->groups[1]->sprite->layer = 6;
     self->groups[2]->sprite->layer = 6;
@@ -1033,17 +1033,17 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
 }
 
 extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
-    SpriteGroup_CreateOrInit(&self->groups[8], &ItemSelectState_data_806D075C, 1, lbl_806DB8E4, lbl_806DB8E8);
-    SpriteGroup_CreateOrInit(&self->groups[7], &ItemSelectState_data_806D0760, 1, lbl_806DB8EC, lbl_806DB8E8);
+    SpriteGroup_CreateOrInit(&self->groups[8], &sItemSelectGroup8Id, 1, lbl_806DB8E4, lbl_806DB8E8);
+    SpriteGroup_CreateOrInit(&self->groups[7], &sItemSelectGroup7Id, 1, lbl_806DB8EC, lbl_806DB8E8);
     GroupSprite(self->groups[8])->layer = 6;
     GroupSprite(self->groups[7])->layer = 6;
     SpriteHandle_SetCornerAlpha(self->sprites[3], 255);
     SpriteHandle_SetActiveFlag(self->sprites[3], 1);
     RefillChoice *choice = (RefillChoice *)self->iconArray;
-    SpriteGroup_CreateOrInit(&choice->groups[1], &ItemSelectState_data_806D0728, 1, lbl_806DB888, lbl_806DB888);
-    SpriteGroup_CreateOrInit(&choice->groups[2], &ItemSelectState_data_806D072C, 1, lbl_806DB888, lbl_806DB888);
-    SpriteGroup_CreateOrInit(&choice->groups[3], &ItemSelectState_data_806D0730, 1, lbl_806DB888, lbl_806DB888);
-    SpriteGroup_CreateOrInit(&choice->groups[0], &ItemSelectState_data_806D0734, 0, lbl_806DB8F0, lbl_806DB8F4);
+    SpriteGroup_CreateOrInit(&choice->groups[1], &sRefillChoiceGroup1Id, 1, lbl_806DB888, lbl_806DB888);
+    SpriteGroup_CreateOrInit(&choice->groups[2], &sRefillChoiceGroup2Id, 1, lbl_806DB888, lbl_806DB888);
+    SpriteGroup_CreateOrInit(&choice->groups[3], &sRefillChoiceGroup3Id, 1, lbl_806DB888, lbl_806DB888);
+    SpriteGroup_CreateOrInit(&choice->groups[0], &sRefillChoiceGroup0Id, 0, lbl_806DB8F0, lbl_806DB8F4);
     choice->groups[1]->sprite->layer = 6;
     choice->groups[2]->sprite->layer = 6;
     choice->groups[3]->sprite->layer = 6;
@@ -1065,12 +1065,12 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     choice->active = 1;
     self->resultCode = 0;
     self->phase = 4;
-    SpriteGroup_CreateOrInit(&self->groups[1], &ItemSelectState_data_806D0764, 0, lbl_806DB888, lbl_806DB8FC);
-    SpriteGroup_CreateOrInit(&self->groups[2], &ItemSelectState_data_806D0768, 0, lbl_806DB900, lbl_806DB904);
-    SpriteGroup_CreateOrInit(&self->groups[6], &ItemSelectState_data_806D076C, 0, lbl_806DB908, lbl_806DB90C);
-    SpriteGroup_CreateOrInit(&self->groups[3], &ItemSelectState_data_806D0770, 0, lbl_806DB8F0, lbl_806DB8F4);
-    SpriteGroup_CreateOrInit(&self->groups[4], &ItemSelectState_data_806D0774, 0, lbl_806DB8F0, lbl_806DB8F4);
-    SpriteGroup_CreateOrInit(&self->groups[5], &ItemSelectState_data_806D0778, 0, lbl_806DB8F0, lbl_806DB8F4);
+    SpriteGroup_CreateOrInit(&self->groups[1], &sItemSelectGroup1Id, 0, lbl_806DB888, lbl_806DB8FC);
+    SpriteGroup_CreateOrInit(&self->groups[2], &sItemSelectGroup2Id, 0, lbl_806DB900, lbl_806DB904);
+    SpriteGroup_CreateOrInit(&self->groups[6], &sItemSelectGroup6Id, 0, lbl_806DB908, lbl_806DB90C);
+    SpriteGroup_CreateOrInit(&self->groups[3], &sItemSelectGroup3Id, 0, lbl_806DB8F0, lbl_806DB8F4);
+    SpriteGroup_CreateOrInit(&self->groups[4], &sItemSelectGroup4Id, 0, lbl_806DB8F0, lbl_806DB8F4);
+    SpriteGroup_CreateOrInit(&self->groups[5], &sItemSelectGroup5Id, 0, lbl_806DB8F0, lbl_806DB8F4);
     int character = CharacterOrder(g_characterId) * 3;
     SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x17bc, character + 0x17bc);
     SpriteAnimParamBlock_SetAnimParamCached(self->groups[2], 0x17bd, character + 0x17bd);
@@ -1134,8 +1134,8 @@ clFlowItem::clFlowItem() {
     }
     InitBGM();
     SetupBgSprites(1);
-    SpriteGroup_CreateOrInit(&this->bgSpr[1], &clFlowItem_Init_data_806D077C, 1, lbl_806DB8B8, lbl_806DB8BC);
-    SpriteGroup_CreateOrInit(&this->bgSpr[0], &clFlowItem_Init_data_806D0780, 1, lbl_806DB8C0, lbl_806DB8C4);
+    SpriteGroup_CreateOrInit(&this->bgSpr[1], &sFlowItemBg1Id, 1, lbl_806DB8B8, lbl_806DB8BC);
+    SpriteGroup_CreateOrInit(&this->bgSpr[0], &sFlowItemBg0Id, 1, lbl_806DB8C0, lbl_806DB8C4);
     GroupSprite(this->bgSpr[1])->layer = 6;
     GroupSprite(this->bgSpr[0])->layer = 6;
     {
