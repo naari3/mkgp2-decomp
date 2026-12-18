@@ -2723,6 +2723,14 @@ sits in front of the first function's own constants is a dropped function.
 - Plain `static` (not `static inline`) is what keeps the stand-alone copy;
   `inline` expands without one. A big body is not expanded automatically:
   keep the helper small or it becomes a call.
+- clFlowTaPlease.cpp (-inline deferred): 30 and the int-to-float double
+  ahead of Draw's 640. `static float FadeRatio(self) { return state / 30.0f; }`
+  written after Draw, expanded into it. With literals, `timer * 0.125f`
+  multiplies in the other operand order; `timer / 8.0f` (compiled to the
+  same multiply by 0.125) gives the target's. own_pool rewrites labels
+  mechanically, so when the literal form needs such an edit, keep its
+  rewrite (OWN_POOL_KEEP=1), fix the code, and cut the pool with
+  tools/own_pool_manual.py UNIT LO HI.
 
 - clGameBattle.cpp defines VS_MODE as `static VSRaceRow VS_MODE[8][3][2]`
   ([cup][class][round]: laps, time limit, bonus).

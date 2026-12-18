@@ -1995,6 +1995,7 @@
     "@5063": "@eti_80027D04"
   },
   "src/game/clFlowTaPlease.cpp": {
+    "#preserve_comment": "1",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__15SpritePairOwnerFiiiii": "SpritePairOwner_ctor",
@@ -2011,14 +2012,14 @@
     "@123": "lbl_8039B96C",
     "@125": "lbl_8039B97C",
     "@124": "sdata_806CFE08_data_8049B1C0",
-    "@154": "@etb_80014B08",
-    "@155": "@eti_80027F44",
-    "@198": "@etb_80014B20",
-    "@199": "@eti_80027F50",
-    "@236": "@etb_80014B28",
-    "@237": "@eti_80027F5C",
-    "@297": "@etb_80014B70",
-    "@298": "@eti_80027F68"
+    "@157": "@etb_80014B08",
+    "@158": "@eti_80027F44",
+    "@201": "@etb_80014B20",
+    "@202": "@eti_80027F50",
+    "@233": "@etb_80014B28",
+    "@234": "@eti_80027F5C",
+    "@294": "@etb_80014B70",
+    "@295": "@eti_80027F68"
   },
   "src/game/clTPLLoad.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
