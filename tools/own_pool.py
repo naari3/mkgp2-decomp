@@ -424,17 +424,20 @@ def rewrite(files, names, sizes, name2addr, rd):
     known = set(scalar) | set(array) | set(fview)
     VIEW = r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*(\w+)\s*\)?\s*\)'
     vmac = [m.group(1) for m in re.finditer(r'#\s*define\s+(\w+)\((\w+)\)\s+' + VIEW, alltext) if m.group(2) == m.group(3)]
+    # the labels by name: lbl_XXXXXXXX, or a name some session gave a pool
+    # constant (FLOAT_deg2rad)
+    KN = r'\b(?:%s)\b' % '|'.join(sorted(map(re.escape, known), key=len, reverse=True)) if known else r'\blbl_[0-9A-F]{8}\b'
     for f, src in srcs.items():
         def decl(m):
             parts = m.group(2).split(',')
-            lab = [re.search(r'\blbl_[0-9A-F]{8}\b', q) for q in parts]
+            lab = [re.search(KN, q) for q in parts]
             keep = [q for q, l in zip(parts, lab) if not (l and l.group(0) in known)]
             if len(keep) == len(parts): return m.group(0)
             if not keep: return ''
             if keep[0] is not parts[0]:  # the type is spelled in front of the first name
                 keep[0] = parts[0][:lab[0].start()] + keep[0].lstrip()
             return m.group(1) + ','.join(keep) + ';' + m.group(3) + '\n'
-        src = re.sub(r'^([ \t]*extern\s+)([^;(){}\n]*\blbl_[0-9A-F]{8}\b[^;(){}\n]*);([^\n]*)\n', decl, src, flags=re.M)
+        src = re.sub(r'^([ \t]*extern\s+)([^;(){}\n]*%s[^;(){}\n]*);([^\n]*)\n' % KN, decl, src, flags=re.M)
         if fview:
             L = '(%s)' % '|'.join(map(re.escape, fview))
             for mac in vmac:
@@ -443,7 +446,7 @@ def rewrite(files, names, sizes, name2addr, rd):
             src = re.sub(r'\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*%s\b' % L, lambda m: fview[m.group(1)], src)
         for n, vals in array.items():
             src = re.sub(r'\b%s\s*\[\s*(\d+)\s*\]' % n, lambda m: vals[int(m.group(1))] if int(m.group(1)) < len(vals) else m.group(0), src)
-        src = re.sub(r'\blbl_[0-9A-F]{8}\b', lambda m: scalar.get(m.group(0), m.group(0)), src)
+        src = re.sub(KN, lambda m: scalar.get(m.group(0), m.group(0)), src)
         src = re.sub(r'\((?:const )?char \*\)\s*(?=")', '', src)
         src = re.sub(r'\n{3,}', '\n\n', src)
         open(os.path.join(ROOT, f), 'w').write(src)
@@ -535,6 +538,15 @@ def remap_keys(unit, old, new, lo, hi, keys, strict=False):
         if sec == '.sdata2' and not strict:
             m = re.match(r'extern:lbl_([0-9A-F]{8})$', val) if isinstance(val, str) else None
             if m and lo <= int(m.group(1), 16) < hi: out[k] = None; continue
+            if m:
+                # a string literal another unit's pool holds (a shared RTTI name):
+                # it stays a literal, follow it to its new number by its bytes
+                od = eo.data('.sdata2'); nd = en.data('.sdata2')
+                want = od[v:od.find(b'\0', v) + 1] if b'\0' in od[v:] else b''
+                hits = [n for (s2, v2), n in nsym.items() if s2 == '.sdata2' and want and nd[v2:v2 + len(want)] == want]
+                if want and len(hits) == 1:
+                    if hits[0] != k: out[k] = hits[0]
+                    continue
             return 'rename key %s names a pool object as %s' % (k, val), None
         if (sec, v) not in nsym: return 'rename key %s (%s+%#x) has no object after the rewrite' % (k, sec, v), None
         if nsym[(sec, v)] != k: out[k] = nsym[(sec, v)]

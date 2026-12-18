@@ -2050,7 +2050,7 @@ game/RivalRun.c:
 	.sdata2     start:0x806D7378 end:0x806D7380
 
 game/autodata/sdata2_806D7380.c:
-	.sdata2     start:0x806D7380 end:0x806D73E8
+	.sdata2     start:0x806D7380 end:0x806D73E0
 
 game/Cull_SphereInFrustum.cpp:
 	extab       start:0x8000D228 end:0x8000D268
@@ -2058,6 +2058,7 @@ game/Cull_SphereInFrustum.cpp:
 	.text       start:0x801375D8 end:0x80138CE4
 	.bss        start:0x80677CB8 end:0x80677CC8
 	.sbss       start:0x806D1518 end:0x806D1528
+	.sdata2     start:0x806D73E0 end:0x806D73E8
 
 game/CoinSystem.c:
 	extab       start:0x8000D268 end:0x8000D328
@@ -3899,9 +3900,6 @@ game/clDNBress.cpp:
 	.sdata      start:0x806D0540 end:0x806D05A0
 	.sdata2     start:0x806DB3E8 end:0x806DB490
 
-game/autodata/sdata2_806DB490.c:
-	.sdata2     start:0x806DB490 end:0x806DB4B8
-
 game/clDNFlash.cpp:
 	extab       start:0x8001BB78 end:0x8001BC18
 	extabindex  start:0x8002A71C end:0x8002A77C
@@ -3910,6 +3908,7 @@ game/clDNFlash.cpp:
 	.rodata     start:0x803D0390 end:0x803D08A8
 	.data       start:0x804EE008 end:0x804EE090
 	.sdata      start:0x806D05A0 end:0x806D05B0
+	.sdata2     start:0x806DB490 end:0x806DB4B8
 
 game/DNLensflare.cpp:
 	extab       start:0x8001BC18 end:0x8001BCC8

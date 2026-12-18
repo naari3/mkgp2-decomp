@@ -43,13 +43,6 @@ extern "C" {
 extern KartDriver *g_playerRenderObj;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
-extern const char lbl_806DB4A4[7];
-extern const char lbl_806DB4AC[5];
-extern const float lbl_806DB490;
-extern const int lbl_806DB494;
-extern const float lbl_806DB498;
-extern const float lbl_806DB49C;
-extern const float lbl_806DB4A0;
 extern const Vec3f g_dnFlashAreaMin[4];
 extern const Vec3f g_dnFlashAreaMax[4];
 void __assert(const char *file, int line, const char *cond);
@@ -72,7 +65,6 @@ extern const float DNFlash_tail_rodata_803D0798[3];
 extern const float lbl_803D07A4[3];
 extern const float lbl_803D07B0[3];
 extern const TriggerBox DNFlash_tail_rodata_803D07BC[4];
-
 
 template <class T> T Min(const T &a, const T &b) {
     return a < b ? a : b;
@@ -122,7 +114,7 @@ static inline int AreaIndexV(const Vec3f &p) {
 
 static inline void GetTranslation(HSD_JObj *jobj, Vec3f *out) {
     if (jobj == 0) {
-        __assert(lbl_806DB4A4, 0x3E4, lbl_806DB4AC);
+        __assert("jobj.h", 0x3E4, "jobj");
     }
     *out = jobj->translate;
 }
@@ -140,6 +132,5 @@ static inline HSD_JObj *JObjChild(HSD_JObj *jobj) {
     }
     return jobj->child;
 }
-
 
 #endif
