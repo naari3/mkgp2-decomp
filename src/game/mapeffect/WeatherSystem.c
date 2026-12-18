@@ -29,7 +29,7 @@ extern unsigned char ClSound_PlayBgmStream(int, int);
 extern void clStream_fade(int, int);
 
 extern unsigned int g_cupId;
-extern unsigned char g_weatherSystemInitialized;
+unsigned char g_weatherSystemInitialized = 1;
 extern WeatherSystem *g_weatherSystem;
 /* the two BGM streams of each cup */
 static const int kBgmIdList_Cup1[2] = { 5, 6 };
