@@ -1,7 +1,7 @@
 #ifndef GAME_ENEMYFACECLASSES_H
 #define GAME_ENEMYFACECLASSES_H
 /* The EnemyFace classes, shared by the EnemyFace units through
- * types/clEnemyFace.h and EnemyFace_private.h; the includer defines Vec3c
+ * types/clEnemyFace.h; the includer defines Vec3c
  * (inline or out of line, per unit), KartDriver and FaceSprite first. */
 struct FaceIcon : FaceSprite {
     char iconState[0x10];

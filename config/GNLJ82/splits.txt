@@ -4123,16 +4123,11 @@ game/clDNStartDino.cpp:
 game/autodata/sdata_806D05F0.c:
 	.sdata      start:0x806D05F0 end:0x806D0608
 
-game/EnemyFace.cpp:
-	extab       start:0x8001BE64 end:0x8001BE84
-	extabindex  start:0x8002A824 end:0x8002A854
-	.text       start:0x8022ACE4 end:0x8022B39C
-	.rodata     start:0x803DA278 end:0x803DA710
-
 game/clEnemyFace.cpp:
-	extab       start:0x8001BE84 end:0x8001BFC0
-	extabindex  start:0x8002A854 end:0x8002A8B4
-	.text       start:0x8022B39C end:0x8022BF2C
+	extab       start:0x8001BE64 end:0x8001BFC0
+	extabindex  start:0x8002A824 end:0x8002A8B4
+	.text       start:0x8022ACE4 end:0x8022BF2C
+	.rodata     start:0x803DA278 end:0x803DA710
 	.data       start:0x804EE110 end:0x804EE140
 	.bss        start:0x80679CA0 end:0x80679CC0
 	.sdata      start:0x806D0608 end:0x806D0620
