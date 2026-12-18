@@ -15,9 +15,6 @@
 
 typedef struct Vec16B { float x,y,z; } Vec16B;
 #include "game/types/KartDriver.h"
-extern const float lbl_806D8AD0, kWeatherInitFloatA, kWeatherInitFloatB;
-extern const float lbl_806D8ADC, lbl_806D8AE0, lbl_806D8AE4, lbl_806D8AE8;
-extern const float lbl_806D8AEC, lbl_806D8AF0;
 extern KartDriver *GetKartSlotKartVariant(int);
 extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void PSMTXCopy(const float *, float *);
@@ -34,16 +31,17 @@ extern void clStream_fade(int, int);
 extern unsigned int g_cupId;
 extern unsigned char g_weatherSystemInitialized;
 extern WeatherSystem *g_weatherSystem;
-extern const int kBgmIdList_Cup1[2];
-extern const int kBgmIdList_Cup2[2];
-extern const int kBgmIdList_Cup3[2];
-extern const int kBgmIdList_Cup4[2];
-extern const int kBgmIdList_Cup5[2];
-extern const int kBgmIdList_Cup6[2];
-extern const int kBgmIdList_Cup7[2];
-extern const int kBgmIdList_Cup8[2];
-extern const int kBgmIdList_CupsExtra[2];
-extern const int kBgmIdList_DefaultFallback[2];
+/* the two BGM streams of each cup */
+static const int kBgmIdList_Cup1[2] = { 5, 6 };
+static const int kBgmIdList_Cup2[2] = { 7, 8 };
+static const int kBgmIdList_Cup3[2] = { 9, 10 };
+static const int kBgmIdList_Cup4[2] = { 11, 12 };
+static const int kBgmIdList_Cup5[2] = { 13, 14 };
+static const int kBgmIdList_Cup6[2] = { 15, 16 };
+static const int kBgmIdList_Cup7[2] = { 17, 18 };
+static const int kBgmIdList_Cup8[2] = { 19, 20 };
+static const int kBgmIdList_CupsExtra[2] = { 4, 4 };
+static const int kBgmIdList_DefaultFallback[2] = { 5, 6 };
 extern unsigned char WeatherSystem_PickVariant(int x);
 extern unsigned char clStream_IsPlaying(int);
 extern void clStream_stop(int);
@@ -85,12 +83,12 @@ WeatherSystem *WeatherSystem_Init(WeatherSystem *w, unsigned char kind) {
     w->mode = 0;
     w->phase = 0;
     w->flag10 = 0;
-    w->fade14 = kWeatherInitFloatA;
+    w->fade14 = 0.0f;
     w->flag18 = 0;
-    w->fade1c = kWeatherInitFloatA;
+    w->fade1c = 0.0f;
     w->level = 0;
-    w->fade24 = kWeatherInitFloatA;
-    w->duck = kWeatherInitFloatB;
+    w->fade24 = 0.0f;
+    w->duck = 1.0f;
     w->muted = 0;
     w->player = -1;
     g_weatherSystemInitialized = 1;
@@ -404,12 +402,12 @@ void WeatherSystem_Update(WeatherSystem *w) {
                     q.y=w->matrix[nearest][1][3];
                     q.z=w->matrix[nearest][2][3];
                     Vec3_Subtract(&p,&q,&delta);
-                    speed=Saturate_Double(Vec3_Magnitude(&delta)/lbl_806D8AD0,kWeatherInitFloatA,kWeatherInitFloatB);
-                    pitch=(int)(lbl_806D8ADC*speed)+0x2000;
-                    if (!(unsigned char)SoundMgr_IsActive(0x40000050)) { SoundMgr_PlaySE(0x40000050); SoundMgr_SetVolumeScale(0x40000050,lbl_806D8AE0); }
+                    speed=Saturate_Double(Vec3_Magnitude(&delta)/18.0f,0.0f,1.0f);
+                    pitch=(int)(8191.0f*speed)+0x2000;
+                    if (!(unsigned char)SoundMgr_IsActive(0x40000050)) { SoundMgr_PlaySE(0x40000050); SoundMgr_SetVolumeScale(0x40000050,0.8f); }
                     SoundMgr_SetPitch(0x40000050,pitch);
                     SoundMgr_SetPos(0x40000050,&p);
-                    if (speed < lbl_806D8AE4) {
+                    if (speed < 0.2f) {
                         if ((unsigned char)SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
                     } else {
                         q.x=w->matrix[nearest][0][2];
@@ -417,8 +415,8 @@ void WeatherSystem_Update(WeatherSystem *w) {
                         q.z=w->matrix[nearest][2][2];
                         Vec3_Normalize(&q,&q);
                         Vec3_Normalize(&delta,&delta);
-                        if (Vec3_Dot(&q,&delta) < lbl_806D8AE8) {
-                            if (!(unsigned char)SoundMgr_IsActive(0x40000051)) { SoundMgr_PlaySE(0x40000051); SoundMgr_SetVolumeScale(0x40000051,lbl_806D8AE0); }
+                        if (Vec3_Dot(&q,&delta) < 0.98f) {
+                            if (!(unsigned char)SoundMgr_IsActive(0x40000051)) { SoundMgr_PlaySE(0x40000051); SoundMgr_SetVolumeScale(0x40000051,0.8f); }
                             SoundMgr_SetPos(0x40000051,&p);
                         } else if ((unsigned char)SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
                     }
@@ -429,40 +427,40 @@ void WeatherSystem_Update(WeatherSystem *w) {
                 }
             }
             if (w->flag10) {
-                w->fade14 += lbl_806D8AEC;
+                w->fade14 += 0.02f;
                 if (w->fade14 > 1.0f) w->fade14=1.0f;
                 if (!(unsigned char)SoundMgr_IsActive(0xa8)) SoundMgr_PlaySE(0xa8);
-                SoundMgr_SetVolume(0xa8,(int)(lbl_806D8AF0*w->fade14));
+                SoundMgr_SetVolume(0xa8,(int)(127.0f*w->fade14));
             } else {
-                w->fade14 -= lbl_806D8AEC;
+                w->fade14 -= 0.02f;
                 if (w->fade14 < 0.0f) w->fade14=0.0f;
                 if ((unsigned char)SoundMgr_IsActive(0xa8)) {
-                    SoundMgr_SetVolume(0xa8,(int)(lbl_806D8AF0*w->fade14));
-                    if (kWeatherInitFloatA == w->fade14) SoundMgr_Stop(0xa8);
+                    SoundMgr_SetVolume(0xa8,(int)(127.0f*w->fade14));
+                    if (0.0f == w->fade14) SoundMgr_Stop(0xa8);
                 }
             }
             if (w->flag18) {
-                w->fade1c += lbl_806D8AEC;
+                w->fade1c += 0.02f;
                 if (w->fade1c > 1.0f) w->fade1c=1.0f;
                 if (!(unsigned char)SoundMgr_IsActive(0xca)) SoundMgr_PlaySE(0xca);
             } else {
-                w->fade1c -= lbl_806D8AEC;
+                w->fade1c -= 0.02f;
                 if (w->fade1c < 0.0f) w->fade1c=0.0f;
                 if ((unsigned char)SoundMgr_IsActive(0xca)) SoundMgr_Stop(0xca);
             }
             if (w->level > 0) {
                 if (!(unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_PlaySE(0xbf);
-                w->fade24 += lbl_806D8AEC;
+                w->fade24 += 0.02f;
                 if (w->fade24 > 1.0f) w->fade24=1.0f;
             } else {
-                w->fade24 -= lbl_806D8AEC;
+                w->fade24 -= 0.02f;
                 if (w->fade24 < 0.0f) {
                     w->fade24=0.0f;
                     if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_Stop(0xbf);
                 }
             }
-            if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,(int)(lbl_806D8AF0*w->fade24));
-            w->duck = kWeatherInitFloatB - Saturate_Double(w->fade24+(w->fade14+w->fade1c),kWeatherInitFloatA,kWeatherInitFloatB);
+            if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,(int)(127.0f*w->fade24));
+            w->duck = 1.0f - Saturate_Double(w->fade24+(w->fade14+w->fade1c),0.0f,1.0f);
         }
         if (old != w->duck) {
             if (clStream_IsPlaying(w->bgm[0])) clStream_setVolume(w->bgm[0],(float)w->volume*w->duck);

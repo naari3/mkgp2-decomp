@@ -2731,6 +2731,17 @@ sits in front of the first function's own constants is a dropped function.
   mechanically, so when the literal form needs such an edit, keep its
   rewrite (OWN_POOL_KEEP=1), fix the code, and cut the pool with
   tools/own_pool_manual.py UNIT LO HI.
+- ClSound.c (C, no deferred): 128 0 1 (SetVolumeScale) ahead of 127 64 63
+  (Update3DVoice, earlier in the file). A plain `static` VolumeFromScale
+  defined before Update3DVoice pools them at its definition; `static inline`
+  pools them where it is expanded. The pool opens with the
+  `SND_HOOKS { SoundHeap_Alloc, SoundHeap_Free }` initializer: a local
+  initializer holding addresses is pooled when its function is generated
+  (after Fog's 50), so it is a file-scope `static const` at the top
+  (ASSUMED). own_pool_manual now takes the relocated words of such an
+  initializer from the target. With literals, `volume * (b2F * 0.0078125f)`
+  converts volume first; `float gain = 0.0078125f;` and `b2F * gain` keeps
+  the target's order.
 
 ## Tables back in their units (thread B, 12-18)
 
@@ -2909,3 +2920,29 @@ linker removes it from .text and only the constants remain.
   `SetLight` using a shadow.h accessor is defined between Exec and Render.
 - Rule of thumb for deferred units: a dropped function has to be generated
   BEFORE the function whose constants it precedes, i.e. defined BEHIND it.
+
+## A unit in front of extlib.cpp: texconfig.cpp (2026-12-18)
+
+- Two autodata units gone (sdata2_806D2FB0.c, sdata_806CEFA0.c). New unit
+  `src/game/texconfig.cpp`, 0x8007D0D4..0x8007D11C (name ours, the original
+  one is not known): the weak clSceneInterface table, record, name and
+  destructor with their ASSUMED dead-stripped user (all moved out of
+  extlib.cpp), and `g_texPaletteCompressed` / `g_lightingSetupFlags`
+  (were lbl_806D2FB0 / lbl_806D2FB4).
+- How the pieces were told apart, reusable:
+  - a constant that a file reads from memory is not defined in that file
+    (defined there, `flags = g_lightingSetupFlags` folds to `li`), also not
+    with `extern const ... = 1;` in front of the use;
+  - small-data order is link order. g_texPaletteHeap (.sdata 0x806CEFA0)
+    lies in front of TransitionEffect.cpp's .sdata, so texPalette.cpp, its
+    only user and far behind in the link order, cannot define it; extlib.cpp
+    does;
+  - the compiler emits a class record (`__RTTI__`) at the END of a file. A
+    record that lies in front of a variable of the "same" file therefore
+    belongs to the file before (here: record 0x806CEF98, variable
+    0x806CEFA0).
+- The destructor has an exception-table entry (the first of the old
+  extlib.cpp range); dtk reports "Mismatched splits for extabindex" until
+  the new unit gets that pair.
+- tools/data_order.json and docs/notes/rtti_classes.* name the unit of a
+  table: update them when a table moves.

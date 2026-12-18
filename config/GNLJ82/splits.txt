@@ -647,20 +647,23 @@ game/DrawNamCamImage.c:
 	.text       start:0x8007CC9C end:0x8007D0D4
 	.sdata2     start:0x806D2F80 end:0x806D2FB0
 
-game/autodata/sdata2_806D2FB0.c:
+game/texconfig.cpp:
+	extab       start:0x800087A0 end:0x800087A8
+	extabindex  start:0x80021578 end:0x80021584
+	.text       start:0x8007D0D4 end:0x8007D11C
+	.rodata     start:0x80311C50 end:0x80311C68
+	.data       start:0x803FE0C8 end:0x803FE0E0
+	.sdata      start:0x806CEF98 end:0x806CEFA0
 	.sdata2     start:0x806D2FB0 end:0x806D2FB8
 
 game/extlib.cpp:
-	extab       start:0x800087A0 end:0x800087D8
-	extabindex  start:0x80021578 end:0x800215CC
-	.text       start:0x8007D0D4 end:0x8007DC08
-	.rodata     start:0x80311C50 end:0x80311CA0
-	.data       start:0x803FE0C8 end:0x803FE0F0
-	.sdata      start:0x806CEF98 end:0x806CEFA0
-	.sdata2     start:0x806D2FB8 end:0x806D2FC8
-
-game/autodata/sdata_806CEFA0.c:
+	extab       start:0x800087A8 end:0x800087D8
+	extabindex  start:0x80021584 end:0x800215CC
+	.text       start:0x8007D11C end:0x8007DC08
+	.rodata     start:0x80311C68 end:0x80311CA0
+	.data       start:0x803FE0E0 end:0x803FE0F0
 	.sdata      start:0x806CEFA0 end:0x806CEFA8
+	.sdata2     start:0x806D2FB8 end:0x806D2FC8
 
 game/DVDLoad.c:
 	extab       start:0x800087D8 end:0x80008820
@@ -2451,9 +2454,6 @@ game/mapeffect/Cave16ACtor.cpp:
 	.sdata      start:0x806CFA18 end:0x806CFA28
 	.sdata2     start:0x806D8A70 end:0x806D8A80
 
-game/autodata/sdata2_806D8A80.c:
-	.sdata2     start:0x806D8A80 end:0x806D8B08
-
 game/autodata/sdata_806CFA28.c:
 	.sdata      start:0x806CFA28 end:0x806CFA30
 
@@ -2467,6 +2467,10 @@ game/mapeffect/WeatherSystem.c:
 	extabindex  start:0x800260E4 end:0x8002621C
 	.text       start:0x8016B32C end:0x8016C850
 	.data       start:0x80491098 end:0x80491100
+	.sdata2     start:0x806D8A80 end:0x806D8B00
+
+game/autodata/sdata2_806D8B00.c:
+	.sdata2     start:0x806D8B00 end:0x806D8B08
 
 game/mapeffect/clItemboxCheck.cpp:
 	extab       start:0x8001045C end:0x8001048C
@@ -2824,9 +2828,6 @@ game/objview/clSea.cpp:
 	.sdata      start:0x806CFC78 end:0x806CFCA0
 	.sdata2     start:0x806D94C0 end:0x806D94F0
 
-game/autodata/sdata2_806D94F0.c:
-	.sdata2     start:0x806D94F0 end:0x806D9538
-
 game/autodata/sdata_806CFCA0.c:
 	.sdata      start:0x806CFCA0 end:0x806CFCAC
 
@@ -2846,6 +2847,7 @@ game/clsound/ClSound.c:
 	.rodata     start:0x8037D058 end:0x8037D178
 	.data       start:0x80495F20 end:0x80495F48
 	.bss        start:0x80677F40 end:0x80678718
+	.sdata2     start:0x806D94F0 end:0x806D9538
 
 game/clstream/ClStream.c:
 	extab       start:0x80012314 end:0x80012354
