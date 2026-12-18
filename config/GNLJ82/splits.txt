@@ -1989,9 +1989,6 @@ game/clCGameDK.cpp:
 game/autodata/sdata2_806D7048.c:
 	.sdata2     start:0x806D7048 end:0x806D7128
 
-game/autodata/rodata_80356708.c:
-	.rodata     start:0x80356708 end:0x80356730
-
 game/clCGameCoinBase_Dtor.c:
 	extab       start:0x8000C688 end:0x8000C690
 	extabindex  start:0x80024A10 end:0x80024A1C
@@ -2001,6 +1998,7 @@ game/KartPreviewObj.c:
 	extab       start:0x8000C690 end:0x8000C728
 	extabindex  start:0x80024A1C end:0x80024A58
 	.text       start:0x8012A61C end:0x8012BF5C
+	.rodata     start:0x80356708 end:0x80356730
 
 game/clCGameKP.cpp:
 	extab       start:0x8000C728 end:0x8000CBA0

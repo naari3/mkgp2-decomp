@@ -475,8 +475,6 @@ extern char *chara_mario_hand_fin_joint[];
 extern char *chara_mario_hand_goo_joint[];
 extern char *chara_mario_hand_pa_joint[];
 extern char *chara_mario_r_hand_null_joint[];
-extern char lbl_80356708[];
-extern char lbl_80356724[];
 extern char *mario_cart_body_joint[];
 extern char *mario_cart_engine_joint[];
 extern char *mario_cart_tire_fl_joint[];
@@ -566,8 +564,8 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
         KartTireFX_SetVisibleAll4Wheels(s->tireFx, 0);
     }
     if (s->id == 3) {
-        s->extraJoint = ResolveJointByName(s->body, lbl_80356708);
-        s->extra = new clNormal3D(lbl_80356724, 0);
+        s->extraJoint = ResolveJointByName(s->body, "chara_peach_pony_null_joint");
+        s->extra = new clNormal3D("pony.dat", 0);
         clNormal3D_SetScale(s->extra, lbl_806D70E0, 0, lbl_806D70EC, lbl_806D70E0, lbl_806D70F0);
     }
     s->engineY = JObjGetWorldY(s->engine);
