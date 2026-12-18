@@ -306,59 +306,19 @@ struct JointSetDesc {
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
-extern "C" const char lbl_80357410[] = "MH_challenge_kino_a_joint";
-extern "C" const char lbl_8035742C[] = "MH_challenge_kino_set_a1_joint";
-extern "C" const char lbl_8035744C[] = "MH_challenge_kino_set_a2_joint";
-extern "C" const char lbl_8035746C[] = "MH_challenge_kino_set_a3_joint";
-extern "C" const char lbl_8035748C[] = "MH_challenge_kino_b_joint";
-extern "C" const char lbl_803574A8[] = "MH_challenge_kino_set_b1_joint";
-extern "C" const char lbl_803574C8[] = "MH_challenge_kino_set_b2_joint";
-extern "C" const char lbl_803574E8[] = "MH_challenge_kino_set_b3_joint";
-extern "C" const char lbl_80357508[] = "MH_challenge_kino_c_joint";
-extern "C" const char lbl_80357524[] = "MH_challenge_kino_set_c1_joint";
-extern "C" const char lbl_80357544[] = "MH_challenge_kino_set_c2_joint";
-extern "C" const char lbl_80357564[] = "MH_challenge_kino_d_joint";
-extern "C" const char lbl_80357580[] = "MH_challenge_kino_set_d1_joint";
-extern "C" const char lbl_803575A0[] = "MH_challenge_kino_set_d2_joint";
 extern "C" const char *const SuikaBall_801313D0_rodata_803575C0[20] = {
-    lbl_80357410, lbl_8035742C, lbl_80357410, lbl_8035744C, lbl_80357410, lbl_8035746C, lbl_8035748C, lbl_803574A8, lbl_8035748C, lbl_803574C8, lbl_8035748C, lbl_803574E8, lbl_80357508, lbl_80357524, lbl_80357508, lbl_80357544, lbl_80357564, lbl_80357580, lbl_80357564, lbl_803575A0,
+    "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint", "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint", "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a3_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b1_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b2_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b3_joint", "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c1_joint", "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c2_joint", "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d1_joint", "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d2_joint",
 };
-extern "C" const char lbl_80357610[] = "MH_challenge_monte_a_joint";
-extern "C" const char lbl_8035762C[] = "MH_challenge_monte_set_a1_joint";
-extern "C" const char lbl_8035764C[] = "MH_challenge_monte_set_a2_joint";
-extern "C" const char lbl_8035766C[] = "MH_challenge_monte_set_a3_joint";
-extern "C" const char lbl_8035768C[] = "MH_challenge_monte_b_joint";
-extern "C" const char lbl_803576A8[] = "MH_challenge_monte_set_b1_joint";
-extern "C" const char lbl_803576C8[] = "MH_challenge_monte_set_b2_joint";
-extern "C" const char lbl_803576E8[] = "MH_challenge_monte_set_b3_joint";
 extern "C" const char *const SuikaBall_801313D0_rodata_80357708[12] = {
-    lbl_80357610, lbl_8035762C, lbl_80357610, lbl_8035764C, lbl_80357610, lbl_8035766C, lbl_8035768C, lbl_803576A8, lbl_8035768C, lbl_803576C8, lbl_8035768C, lbl_803576E8,
+    "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a1_joint", "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a2_joint", "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a3_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b1_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b2_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b3_joint",
 };
-extern "C" const char lbl_80357738[] = "MH_challenge_poihana_a_joint";
-extern "C" const char lbl_80357758[] = "MH_challenge_poihana_set_a1_joint";
-extern "C" const char lbl_8035777C[] = "MH_challenge_poihana_set_a2_joint";
-extern "C" const char lbl_803577A0[] = "MH_challenge_poihana_set_a3_joint";
-extern "C" const char lbl_803577C4[] = "MH_challenge_poihana_b_joint";
-extern "C" const char lbl_803577E4[] = "MH_challenge_poihana_set_b1_joint";
-extern "C" const char lbl_80357808[] = "MH_challenge_poihana_c_joint";
-extern "C" const char lbl_80357828[] = "MH_challenge_poihana_set_c1_joint";
-extern "C" const char lbl_8035784C[] = "MH_challenge_poihana_d_joint";
-extern "C" const char lbl_8035786C[] = "MH_challenge_poihana_set_d1_joint";
-extern "C" const char lbl_80357890[] = "MH_challenge_poihana_set_d2_joint";
-extern "C" const char lbl_803578B4[] = "MH_challenge_poihana_set_d3_joint";
 extern "C" const char *const SuikaBall_801313D0_rodata_803578D8[16] = {
-    lbl_80357738, lbl_80357758, lbl_80357738, lbl_8035777C, lbl_80357738, lbl_803577A0, lbl_803577C4, lbl_803577E4, lbl_80357808, lbl_80357828, lbl_8035784C, lbl_8035786C, lbl_8035784C, lbl_80357890, lbl_8035784C, lbl_803578B4,
+    "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a1_joint", "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a2_joint", "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a3_joint", "MH_challenge_poihana_b_joint", "MH_challenge_poihana_set_b1_joint", "MH_challenge_poihana_c_joint", "MH_challenge_poihana_set_c1_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d1_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d2_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint",
 };
-extern "C" const char lbl_80357918[] = "MH_challenge_kinopio.dat";
-extern "C" const char lbl_80357934[] = "MH_challenge_kinopio_set.dat";
-extern "C" const char lbl_80357954[] = "MH_challenge_monte.dat";
-extern "C" const char lbl_8035796C[] = "MH_challenge_monte_set.dat";
-extern "C" const char lbl_80357988[] = "MH_challenge_poihana.dat";
-extern "C" const char lbl_803579A4[] = "MH_challenge_poihana_set.dat";
 static const JointSetDesc s_jointSets[3] = {
-    { lbl_80357918, lbl_80357934, SuikaBall_801313D0_rodata_803575C0, 10 },
-    { lbl_80357954, lbl_8035796C, SuikaBall_801313D0_rodata_80357708, 6 },
-    { lbl_80357988, lbl_803579A4, SuikaBall_801313D0_rodata_803578D8, 8 },
+    { "MH_challenge_kinopio.dat", "MH_challenge_kinopio_set.dat", SuikaBall_801313D0_rodata_803575C0, 10 },
+    { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", SuikaBall_801313D0_rodata_80357708, 6 },
+    { "MH_challenge_poihana.dat", "MH_challenge_poihana_set.dat", SuikaBall_801313D0_rodata_803578D8, 8 },
 };
 extern "C" const Vec3 SuikaBall_Render_rodata_803579F4[4][2] = {
     { { 1603.87f, 0.0f, 875.05f }, { 1659.19f, 0.0f, 958.76f } },

@@ -540,47 +540,40 @@ static const ModelDef sDefs_MRA_poihana[10] = {
     { "MRA_poihana_poihana_z_joint", 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_5, -1 },
     { 0, -1 },
 };
-static const char sMRA_fuusen_A_dat[] = "MRA_fuusen_A.dat";
-static const char sMRA_fruitsship_A_dat[] = "MRA_fruitsship_A.dat";
-static const char sMRA_poihana_dat[] = "MRA_poihana.dat";
 static const ModelEntry sCup1Course0Short[4] = {
-    { sMRA_fuusen_A_dat, (ModelDef *)sDefs_MRA_fuusen_A },
-    { sMRA_fruitsship_A_dat, (ModelDef *)sDefs_MRA_fruitsship_A },
-    { sMRA_poihana_dat, (ModelDef *)sDefs_MRA_poihana },
+    { "MRA_fuusen_A.dat", (ModelDef *)sDefs_MRA_fuusen_A },
+    { "MRA_fruitsship_A.dat", (ModelDef *)sDefs_MRA_fruitsship_A },
+    { "MRA_poihana.dat", (ModelDef *)sDefs_MRA_poihana },
     { 0, 0 }
 };
-static const char sMRA_fuusen_B_dat[] = "MRA_fuusen_B.dat";
-static const char sMRA_fruitsship_B_dat[] = "MRA_fruitsship_B.dat";
 static const ModelEntry sCup1Course1Short[4] = {
-    { sMRA_fuusen_B_dat, (ModelDef *)sDefs_MRA_fuusen_A },
-    { sMRA_fruitsship_B_dat, (ModelDef *)sDefs_MRA_fruitsship_A },
-    { sMRA_poihana_dat, (ModelDef *)sDefs_MRA_poihana },
+    { "MRA_fuusen_B.dat", (ModelDef *)sDefs_MRA_fuusen_A },
+    { "MRA_fruitsship_B.dat", (ModelDef *)sDefs_MRA_fruitsship_A },
+    { "MRA_poihana.dat", (ModelDef *)sDefs_MRA_poihana },
     { 0, 0 }
 };
 static const ModelEntry sCup1Course2Short[4] = {
     { "MRA_fuusen_C.dat", (ModelDef *)sDefs_MRA_fuusen_A },
     { "MRA_fruitsship_C.dat", (ModelDef *)sDefs_MRA_fruitsship_A },
-    { sMRA_poihana_dat, (ModelDef *)sDefs_MRA_poihana },
+    { "MRA_poihana.dat", (ModelDef *)sDefs_MRA_poihana },
     { 0, 0 }
 };
-static const char sMRA_monte_dat[] = "MRA_monte.dat";
-static const char sMRA_kinopio_dat[] = "MRA_kinopio.dat";
 static const ModelEntry sCup1Course0Long[5] = {
-    { sMRA_fuusen_A_dat, (ModelDef *)sDefs_MRA_fuusen_A },
-    { sMRA_fruitsship_A_dat, (ModelDef *)sDefs_MRA_fruitsship_A },
-    { sMRA_monte_dat, (ModelDef *)sDefs_MRA_monte },
-    { sMRA_kinopio_dat, (ModelDef *)sDefs_MRA_kinopio },
+    { "MRA_fuusen_A.dat", (ModelDef *)sDefs_MRA_fuusen_A },
+    { "MRA_fruitsship_A.dat", (ModelDef *)sDefs_MRA_fruitsship_A },
+    { "MRA_monte.dat", (ModelDef *)sDefs_MRA_monte },
+    { "MRA_kinopio.dat", (ModelDef *)sDefs_MRA_kinopio },
     { 0, 0 }
 };
 static const ModelEntry sCup1Course1Long[5] = {
-    { sMRA_fuusen_B_dat, (ModelDef *)sDefs_MRA_fuusen_A },
-    { sMRA_fruitsship_B_dat, (ModelDef *)sDefs_MRA_fruitsship_A },
-    { sMRA_monte_dat, (ModelDef *)sDefs_MRA_monte },
-    { sMRA_kinopio_dat, (ModelDef *)sDefs_MRA_kinopio },
+    { "MRA_fuusen_B.dat", (ModelDef *)sDefs_MRA_fuusen_A },
+    { "MRA_fruitsship_B.dat", (ModelDef *)sDefs_MRA_fruitsship_A },
+    { "MRA_monte.dat", (ModelDef *)sDefs_MRA_monte },
+    { "MRA_kinopio.dat", (ModelDef *)sDefs_MRA_kinopio },
     { 0, 0 }
 };
 static const ModelEntry sCup1Course2Long[2] = {
-    { sMRA_kinopio_dat, (ModelDef *)sDefs_MRA_kinopio },
+    { "MRA_kinopio.dat", (ModelDef *)sDefs_MRA_kinopio },
     { 0, 0 }
 };
 static const ModelParam sPlace_DKA_kino = { { 1030.647f, 19.2742f, 130.6041f }, 0.0f, 0.0f, 0.0f };
@@ -588,17 +581,15 @@ static const ModelParam sPlace_DKA_kino_2_2 = { { -25.1618f, 77.9221f, -838.114f
 static const ModelParam sPlace_DKA_kino_2 = { { 1013.969f, 23.8873f, 541.3069f }, 0.0f, 0.0f, 0.0f };
 static const ModelParam sPlace_DKA_kino_3 = { { 126.2904f, 4.7678f, 354.2849f }, 0.0f, 0.93999946f, 0.0f };
 static const ModelParam sPlace_DKA_kino_2_3 = { { 7.6885f, 69.2606f, -724.418f }, 0.0f, 1.0920001f, 0.0f };
-static const char sDKA_chara_kino_A_joint[] = "DKA_chara_kino_A_joint";
-static const char sDKA_chara_kino_B_joint[] = "DKA_chara_kino_B_joint";
 static const ModelDef sDefs_DKA_kino[4] = {
-    { sDKA_chara_kino_A_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino, -1 },
-    { sDKA_chara_kino_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_2, -1 },
-    { sDKA_chara_kino_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_3, -1 },
+    { "DKA_chara_kino_A_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino, -1 },
+    { "DKA_chara_kino_B_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_2, -1 },
+    { "DKA_chara_kino_B_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_3, -1 },
     { 0, -1 },
 };
 static const ModelDef sDefs_DKA_kino_2[4] = {
-    { sDKA_chara_kino_A_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_2_2, -1 },
-    { sDKA_chara_kino_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_3, -1 },
+    { "DKA_chara_kino_A_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_2_2, -1 },
+    { "DKA_chara_kino_B_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_3, -1 },
     { "DKA_chara_kino_C_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_2_3, -1 },
     { 0, -1 },
 };
@@ -606,18 +597,16 @@ static const ModelParam sPlace_DKA_monkey_2_2 = { { 1004.685f, 19.0025f, 393.496
 static const ModelParam sPlace_DKA_monkey = { { 122.9054f, 115.9776f, 298.0747f }, 0.0f, -0.6799995f, 0.0f };
 static const ModelParam sPlace_DKA_monkey_2_3 = { { 1004.597f, 21.65f, 515.552f }, 0.0f, -1.5707964f, 0.0f };
 static const ModelParam sPlace_DKA_monkey_2 = { { 126.7017f, 5.528f, 396.0356f }, -0.07607366f, -0.87266463f, 0.08726646f };
-static const char sDKA_chara_monkey_B_joint[] = "DKA_chara_monkey_B_joint";
-static const char sDKA_chara_monkey_C_joint[] = "DKA_chara_monkey_C_joint";
 static const ModelDef sDefs_DKA_monkey[3] = {
-    { sDKA_chara_monkey_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey, -1 },
-    { sDKA_chara_monkey_C_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2, -1 },
+    { "DKA_chara_monkey_B_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey, -1 },
+    { "DKA_chara_monkey_C_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2, -1 },
     { 0, -1 },
 };
 static const ModelDef sDefs_DKA_monkey_2[5] = {
     { "DKA_chara_monkey_A_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2_2, -1 },
-    { sDKA_chara_monkey_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey, -1 },
-    { sDKA_chara_monkey_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2_3, -1 },
-    { sDKA_chara_monkey_C_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2, -1 },
+    { "DKA_chara_monkey_B_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey, -1 },
+    { "DKA_chara_monkey_B_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2_3, -1 },
+    { "DKA_chara_monkey_C_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2, -1 },
     { 0, -1 },
 };
 static const ModelParam sPlace_DKA_sai = { { 359.334f, 6.9159f, -1838.92f }, 0.31906536f, 4.0053997f, -0.16182694f };
@@ -631,18 +620,15 @@ static const ModelDef sDefs_DKA_sai[5] = {
     { "DKA_chara_sai_D_joint", 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai_4, -1 },
     { 0, -1 },
 };
-static const char sDKA_kino_dat[] = "DKA_kino.dat";
-static const char sDKA_monkey_dat[] = "DKA_monkey.dat";
-static const char sDKA_sai_dat[] = "DKA_sai.dat";
 static const ModelEntry sCup2Short[4] = {
-    { sDKA_kino_dat, (ModelDef *)sDefs_DKA_kino },
-    { sDKA_monkey_dat, (ModelDef *)sDefs_DKA_monkey },
-    { sDKA_sai_dat, (ModelDef *)sDefs_DKA_sai },
+    { "DKA_kino.dat", (ModelDef *)sDefs_DKA_kino },
+    { "DKA_monkey.dat", (ModelDef *)sDefs_DKA_monkey },
+    { "DKA_sai.dat", (ModelDef *)sDefs_DKA_sai },
     { 0, 0 }
 };
 static const ModelEntry sCup2Long[3] = {
-    { sDKA_kino_dat, (ModelDef *)sDefs_DKA_kino_2 },
-    { sDKA_monkey_dat, (ModelDef *)sDefs_DKA_monkey_2 },
+    { "DKA_kino.dat", (ModelDef *)sDefs_DKA_kino_2 },
+    { "DKA_monkey.dat", (ModelDef *)sDefs_DKA_monkey_2 },
     { 0, 0 }
 };
 static const ModelParam sPlace_map_chara_crane_A = { { 2490.0f, 215.0f, -3035.0f }, 0.0f, -2.740167f, 0.0f };
@@ -675,43 +661,37 @@ static const ModelDef sDefs_map_chara_warigate_A[2] = {
     { 0, 1, 50.0f, 60.0f, 0xD, (void *)&sPos_map_chara_warigate_A, -1 },
     { 0, -1 },
 };
-static const char smap_chara_tv_s_A_dat[] = "map_chara_tv_s_A.dat";
-static const char smap_chara_warigate_A_dat[] = "map_chara_warigate_A.dat";
 static const ModelEntry sCup3Course0Short[3] = {
-    { smap_chara_tv_s_A_dat, (ModelDef *)sDefs_map_chara_tv_s_A },
-    { smap_chara_warigate_A_dat, (ModelDef *)sDefs_map_chara_warigate_A },
+    { "map_chara_tv_s_A.dat", (ModelDef *)sDefs_map_chara_tv_s_A },
+    { "map_chara_warigate_A.dat", (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
 static const ModelEntry sCup3Course0Long[4] = {
     { "map_chara_crane_A.dat", (ModelDef *)sDefs_map_chara_crane_A },
     { "map_chara_tv_A.dat", (ModelDef *)sDefs_map_chara_tv_A },
-    { smap_chara_warigate_A_dat, (ModelDef *)sDefs_map_chara_warigate_A },
+    { "map_chara_warigate_A.dat", (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
-static const char smap_chara_tv_s_B_dat[] = "map_chara_tv_s_B.dat";
-static const char smap_chara_warigate_B_dat[] = "map_chara_warigate_B.dat";
 static const ModelEntry sCup3Course1Short[3] = {
-    { smap_chara_tv_s_B_dat, (ModelDef *)sDefs_map_chara_tv_s_A },
-    { smap_chara_warigate_B_dat, (ModelDef *)sDefs_map_chara_warigate_A },
+    { "map_chara_tv_s_B.dat", (ModelDef *)sDefs_map_chara_tv_s_A },
+    { "map_chara_warigate_B.dat", (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
 static const ModelEntry sCup3Course1Long[4] = {
     { "map_chara_crane_B.dat", (ModelDef *)sDefs_map_chara_crane_A },
     { "map_chara_tv_B.dat", (ModelDef *)sDefs_map_chara_tv_B },
-    { smap_chara_warigate_B_dat, (ModelDef *)sDefs_map_chara_warigate_A },
+    { "map_chara_warigate_B.dat", (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
-static const char smap_chara_tv_s_C_dat[] = "map_chara_tv_s_C.dat";
-static const char smap_chara_warigate_C_dat[] = "map_chara_warigate_C.dat";
 static const ModelEntry sCup3Course2Short[3] = {
-    { smap_chara_tv_s_C_dat, (ModelDef *)sDefs_map_chara_tv_s_A },
-    { smap_chara_warigate_C_dat, (ModelDef *)sDefs_map_chara_warigate_A },
+    { "map_chara_tv_s_C.dat", (ModelDef *)sDefs_map_chara_tv_s_A },
+    { "map_chara_warigate_C.dat", (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
 static const ModelEntry sCup3Course2Long[4] = {
     { "map_chara_crane_C.dat", (ModelDef *)sDefs_map_chara_crane_A },
     { "map_chara_tv_C.dat", (ModelDef *)sDefs_map_chara_tv_C },
-    { smap_chara_warigate_C_dat, (ModelDef *)sDefs_map_chara_warigate_A },
+    { "map_chara_warigate_C.dat", (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
 static const ModelParam sPlace_pac_jr = { { 340.0f, 3.0f, -580.0f }, 0.0f, -1.5707964f, 0.0f };
@@ -734,16 +714,14 @@ static const ModelDef sDefs_pac_turi_2[2] = {
 };
 static const ModelParam sPlace_pac_father = { { -4064.0f, 213.0f, -607.0f }, 0.0f, -2.5307274f, 0.0f };
 static const ModelParam sPlace_pac_father_2 = { { -4020.0f, 242.0f, -222.0f }, 0.0f, 0.0f, 0.0f };
-static const char spac_chara_pac_father_goo_joint[] = "pac_chara_pac_father_goo_joint";
-static const char spac_chara_father_pa_joint[] = "pac_chara_father_pa_joint";
 static const ModelDef sDefs_pac_father[3] = {
-    { spac_chara_pac_father_goo_joint, 2, 25.0f, 60.0f, 0x8, (void *)&sPlace_pac_father, -1 },
-    { spac_chara_father_pa_joint, 2, 25.0f, 60.0f, 0x8, (void *)&sPlace_pac_father_2, -1 },
+    { "pac_chara_pac_father_goo_joint", 2, 25.0f, 60.0f, 0x8, (void *)&sPlace_pac_father, -1 },
+    { "pac_chara_father_pa_joint", 2, 25.0f, 60.0f, 0x8, (void *)&sPlace_pac_father_2, -1 },
     { 0, -1 },
 };
 static const ModelDef sDefs_pac_father_2[3] = {
-    { spac_chara_pac_father_goo_joint, 2, 25.0f, 60.0f, 0x8, (void *)&sPlace_pac_father, 0x2 },
-    { spac_chara_father_pa_joint, 2, 25.0f, 60.0f, 0x8, (void *)&sPlace_pac_father_2, 0x2 },
+    { "pac_chara_pac_father_goo_joint", 2, 25.0f, 60.0f, 0x8, (void *)&sPlace_pac_father, 0x2 },
+    { "pac_chara_father_pa_joint", 2, 25.0f, 60.0f, 0x8, (void *)&sPlace_pac_father_2, 0x2 },
     { 0, -1 },
 };
 static const ModelParam sPlace_pac_friend = { { 340.0f, 3.0f, -540.0f }, 0.0f, -1.5707964f, 0.0f };
@@ -797,158 +775,147 @@ static const ModelDef sDefs_PCA_warp_lr[2] = {
     { 0, 0, 0.0f, 399.0f, 0x7, 0, -1 },
     { 0, -1 },
 };
-static const char sPCA_anim_a_dat[] = "PCA_anim_a.dat";
-static const char sPCA_anim_sa_dat[] = "PCA_anim_sa.dat";
 static const ModelEntry sCup4ModeShort[3] = {
-    { sPCA_anim_a_dat, (ModelDef *)sDefs_PCA_anim_a },
-    { sPCA_anim_sa_dat, (ModelDef *)sDefs_PCA_anim_sa },
+    { "PCA_anim_a.dat", (ModelDef *)sDefs_PCA_anim_a },
+    { "PCA_anim_sa.dat", (ModelDef *)sDefs_PCA_anim_sa },
     { 0, 0 }
 };
-static const char sPCA_warp_ln_dat[] = "PCA_warp_ln.dat";
-static const char sPCA_anim_la_dat[] = "PCA_anim_la.dat";
 static const ModelEntry sCup4ModeLong[3] = {
-    { sPCA_warp_ln_dat, (ModelDef *)sDefs_PCA_warp_ln },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_ln.dat", (ModelDef *)sDefs_PCA_warp_ln },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
     { 0, 0 }
 };
-static const char sPCA_warp_lr_dat[] = "PCA_warp_lr.dat";
 static const ModelEntry sCup4ModeLongReverse[3] = {
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_lr_dat, (ModelDef *)sDefs_PCA_warp_lr },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_lr.dat", (ModelDef *)sDefs_PCA_warp_lr },
     { 0, 0 }
 };
-static const char spac_jr_dat[] = "pac_jr.dat";
-static const char spac_turi_dat[] = "pac_turi.dat";
-static const char spac_father_dat[] = "pac_father.dat";
-static const char spac_friend_dat[] = "pac_friend.dat";
-static const char spac_lady_dat[] = "pac_lady.dat";
-static const char spac_baby_dat[] = "pac_baby.dat";
 static const ModelEntry sCup4Course0Short[8] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby },
-    { sPCA_anim_sa_dat, (ModelDef *)sDefs_PCA_anim_sa },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby },
+    { "PCA_anim_sa.dat", (ModelDef *)sDefs_PCA_anim_sa },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course0Long[9] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr_2 },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi_2 },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father_2 },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend_2 },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady_2 },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby_2 },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_ln_dat, (ModelDef *)sDefs_PCA_warp_ln },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr_2 },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi_2 },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father_2 },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend_2 },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady_2 },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby_2 },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_ln.dat", (ModelDef *)sDefs_PCA_warp_ln },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course0LongReverse[9] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr_2 },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi_2 },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father_2 },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend_2 },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady_2 },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby_2 },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_lr_dat, (ModelDef *)sDefs_PCA_warp_lr },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr_2 },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi_2 },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father_2 },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend_2 },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady_2 },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby_2 },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_lr.dat", (ModelDef *)sDefs_PCA_warp_lr },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course1Short[8] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby },
-    { sPCA_anim_sa_dat, (ModelDef *)sDefs_PCA_anim_sa },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby },
+    { "PCA_anim_sa.dat", (ModelDef *)sDefs_PCA_anim_sa },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course1Long[9] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr_2 },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi_2 },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father_2 },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend_2 },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady_2 },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby_2 },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_ln_dat, (ModelDef *)sDefs_PCA_warp_ln },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr_2 },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi_2 },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father_2 },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend_2 },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady_2 },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby_2 },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_ln.dat", (ModelDef *)sDefs_PCA_warp_ln },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course1LongReverse[9] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr_2 },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi_2 },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father_2 },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend_2 },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady_2 },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby_2 },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_lr_dat, (ModelDef *)sDefs_PCA_warp_lr },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr_2 },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi_2 },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father_2 },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend_2 },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady_2 },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby_2 },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_lr.dat", (ModelDef *)sDefs_PCA_warp_lr },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course2Short[8] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby },
-    { sPCA_anim_sa_dat, (ModelDef *)sDefs_PCA_anim_sa },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby },
+    { "PCA_anim_sa.dat", (ModelDef *)sDefs_PCA_anim_sa },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course2Long[9] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr_2 },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi_2 },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father_2 },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend_2 },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady_2 },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby_2 },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_ln_dat, (ModelDef *)sDefs_PCA_warp_ln },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr_2 },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi_2 },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father_2 },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend_2 },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady_2 },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby_2 },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_ln.dat", (ModelDef *)sDefs_PCA_warp_ln },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course2LongReverse[9] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr_2 },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi_2 },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father_2 },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend_2 },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady_2 },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby_2 },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_lr_dat, (ModelDef *)sDefs_PCA_warp_lr },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr_2 },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi_2 },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father_2 },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend_2 },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady_2 },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby_2 },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_lr.dat", (ModelDef *)sDefs_PCA_warp_lr },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course3Short[8] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby },
-    { sPCA_anim_sa_dat, (ModelDef *)sDefs_PCA_anim_sa },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby },
+    { "PCA_anim_sa.dat", (ModelDef *)sDefs_PCA_anim_sa },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course3Long[9] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr_2 },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi_2 },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father_2 },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend_2 },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady_2 },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby_2 },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_ln_dat, (ModelDef *)sDefs_PCA_warp_ln },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr_2 },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi_2 },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father_2 },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend_2 },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady_2 },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby_2 },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_ln.dat", (ModelDef *)sDefs_PCA_warp_ln },
     { 0, 0 }
 };
 static const ModelEntry sCup4Course3LongReverse[9] = {
-    { spac_jr_dat, (ModelDef *)sDefs_pac_jr_2 },
-    { spac_turi_dat, (ModelDef *)sDefs_pac_turi_2 },
-    { spac_father_dat, (ModelDef *)sDefs_pac_father_2 },
-    { spac_friend_dat, (ModelDef *)sDefs_pac_friend_2 },
-    { spac_lady_dat, (ModelDef *)sDefs_pac_lady_2 },
-    { spac_baby_dat, (ModelDef *)sDefs_pac_baby_2 },
-    { sPCA_anim_la_dat, (ModelDef *)sDefs_PCA_anim_la },
-    { sPCA_warp_lr_dat, (ModelDef *)sDefs_PCA_warp_lr },
+    { "pac_jr.dat", (ModelDef *)sDefs_pac_jr_2 },
+    { "pac_turi.dat", (ModelDef *)sDefs_pac_turi_2 },
+    { "pac_father.dat", (ModelDef *)sDefs_pac_father_2 },
+    { "pac_friend.dat", (ModelDef *)sDefs_pac_friend_2 },
+    { "pac_lady.dat", (ModelDef *)sDefs_pac_lady_2 },
+    { "pac_baby.dat", (ModelDef *)sDefs_pac_baby_2 },
+    { "PCA_anim_la.dat", (ModelDef *)sDefs_PCA_anim_la },
+    { "PCA_warp_lr.dat", (ModelDef *)sDefs_PCA_warp_lr },
     { 0, 0 }
 };
 static const ModelParam sPlace_KPC_d_pacn = { { 1104.0f, 0.0f, 1910.0f }, 0.0f, 0.0f, 0.0f };
@@ -956,17 +923,15 @@ static const ModelParam sPlace_KPC_d_pacn_2 = { { 885.0f, 0.0f, 1910.0f }, 0.0f,
 static const ModelParam sPlace_KPC_d_pacn_3 = { { 1000.0f, 0.0f, 2282.0f }, 0.0f, 3.1415927f, 0.0f };
 static const ModelParam sPlace_KPC_d_pacn_2_2 = { { 994.0f, 0.0f, -3304.0f }, 0.0f, -1.3962634f, 0.0f };
 static const ModelParam sPlace_KPC_d_pacn_2_3 = { { 672.0f, 0.0f, -3260.5f }, 0.0f, 1.6667894f, 0.0f };
-static const char sKPC_chara_KPC_d_pacn_red_joint[] = "KPC_chara_KPC_d_pacn_red_joint";
-static const char sKPC_chara_KPC_d_pacn_gr_joint[] = "KPC_chara_KPC_d_pacn_gr_joint";
 static const ModelDef sDefs_KPC_d_pacn[4] = {
-    { sKPC_chara_KPC_d_pacn_red_joint, 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn, -1 },
-    { sKPC_chara_KPC_d_pacn_gr_joint, 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn_2, -1 },
-    { sKPC_chara_KPC_d_pacn_gr_joint, 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn_3, -1 },
+    { "KPC_chara_KPC_d_pacn_red_joint", 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn, -1 },
+    { "KPC_chara_KPC_d_pacn_gr_joint", 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn_2, -1 },
+    { "KPC_chara_KPC_d_pacn_gr_joint", 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn_3, -1 },
     { 0, -1 },
 };
 static const ModelDef sDefs_KPC_d_pacn_2[3] = {
-    { sKPC_chara_KPC_d_pacn_red_joint, 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn_2_2, -1 },
-    { sKPC_chara_KPC_d_pacn_gr_joint, 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn_2_3, -1 },
+    { "KPC_chara_KPC_d_pacn_red_joint", 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn_2_2, -1 },
+    { "KPC_chara_KPC_d_pacn_gr_joint", 2, 30.0f, 60.0f, 0x9, (void *)&sPlace_KPC_d_pacn_2_3, -1 },
     { 0, -1 },
 };
 static const ModelParam sPlace_KPC_g_pacn = { { 720.0f, 85.0f, 2015.0f }, 0.0f, 1.5707964f, 0.0f };
@@ -981,36 +946,34 @@ static const ModelParam sPlace_KPC_g_pacn_3_4 = { { 910.0f, 78.0f, -3433.0f }, 0
 static const ModelParam sPlace_KPC_g_pacn_4 = { { 910.0f, 78.0f, -3460.0f }, 0.0f, 3.1415927f, 0.0f };
 static const ModelParam sPlace_KPC_g_pacn_4_2 = { { 853.0f, 94.0f, -3460.0f }, 0.0f, 3.1415927f, 0.0f };
 static const ModelParam sPlace_KPC_g_pacn_4_3 = { { 780.0f, 81.0f, -3460.0f }, 0.0f, 3.1415927f, 0.0f };
-static const char sKPC_chara_KPC_g_pacn_red_joint[] = "KPC_chara_KPC_g_pacn_red_joint";
-static const char sKPC_chara_KPC_g_pacn_gr_joint[] = "KPC_chara_KPC_g_pacn_gr_joint";
 static const ModelDef sDefs_KPC_g_pacn[4] = {
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn, -1 },
-    { sKPC_chara_KPC_g_pacn_gr_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2, -1 },
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_3, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn, -1 },
+    { "KPC_chara_KPC_g_pacn_gr_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_3, -1 },
     { 0, -1 },
 };
 static const ModelDef sDefs_KPC_g_pacn_2[4] = {
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_2, -1 },
-    { sKPC_chara_KPC_g_pacn_gr_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_3, -1 },
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_4, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_2, -1 },
+    { "KPC_chara_KPC_g_pacn_gr_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_3, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_4, -1 },
     { 0, -1 },
 };
 static const ModelDef sDefs_KPC_g_pacn_3[7] = {
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_2, -1 },
-    { sKPC_chara_KPC_g_pacn_gr_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_3, -1 },
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_4, -1 },
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_3_2, -1 },
-    { sKPC_chara_KPC_g_pacn_gr_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_3_3, -1 },
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_3_4, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_2, -1 },
+    { "KPC_chara_KPC_g_pacn_gr_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_3, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_4, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_3_2, -1 },
+    { "KPC_chara_KPC_g_pacn_gr_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_3_3, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_3_4, -1 },
     { 0, -1 },
 };
 static const ModelDef sDefs_KPC_g_pacn_4[7] = {
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_2, -1 },
-    { sKPC_chara_KPC_g_pacn_gr_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_3, -1 },
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_4, -1 },
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_4, -1 },
-    { sKPC_chara_KPC_g_pacn_gr_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_4_2, -1 },
-    { sKPC_chara_KPC_g_pacn_red_joint, 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_4_3, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_2, -1 },
+    { "KPC_chara_KPC_g_pacn_gr_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_3, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_2_4, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_4, -1 },
+    { "KPC_chara_KPC_g_pacn_gr_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_4_2, -1 },
+    { "KPC_chara_KPC_g_pacn_red_joint", 2, 40.0f, 60.0f, 0x1, (void *)&sPlace_KPC_g_pacn_4_3, -1 },
     { 0, -1 },
 };
 static const ModelParam sPlace_KPC_dosn = { { 1970.0f, 0.0f, -1220.0f }, 0.0f, -1.5707964f, 0.0f };
@@ -1022,28 +985,25 @@ static const ModelParam sPlace_KPC_dosn_6 = { { -567.0f, 5.5f, -1437.5f }, 0.0f,
 static const ModelParam sPlace_KPC_dosn_7 = { { -1131.5f, 101.0f, 2742.5f }, 0.0f, 2.7925267f, 0.0f };
 static const ModelParam sPlace_KPC_dosn_8 = { { -1157.0f, 25.5f, 2553.0f }, 0.0f, 2.7925267f, 0.0f };
 static const ModelParam sPlace_KPC_dosn_9 = { { -1079.0f, 11.2f, 2389.0f }, 0.0f, 2.7925267f, 0.0f };
-static const char sKPC_chara_KPC_dosn_blue_joint[] = "KPC_chara_KPC_dosn_blue_joint";
-static const char sKPC_chara_KPC_dosn_yellow_joint[] = "KPC_chara_KPC_dosn_yellow_joint";
-static const char sKPC_chara_KPC_dosn_red_joint[] = "KPC_chara_KPC_dosn_red_joint";
 static const ModelDef sDefs_KPC_dosn[10] = {
-    { sKPC_chara_KPC_dosn_blue_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn, -1 },
-    { sKPC_chara_KPC_dosn_yellow_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_2, -1 },
-    { sKPC_chara_KPC_dosn_red_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_3, -1 },
-    { sKPC_chara_KPC_dosn_blue_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_4, -1 },
-    { sKPC_chara_KPC_dosn_yellow_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_5, -1 },
-    { sKPC_chara_KPC_dosn_red_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_6, -1 },
-    { sKPC_chara_KPC_dosn_yellow_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_7, -1 },
-    { sKPC_chara_KPC_dosn_blue_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_8, -1 },
-    { sKPC_chara_KPC_dosn_red_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_9, -1 },
+    { "KPC_chara_KPC_dosn_blue_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn, -1 },
+    { "KPC_chara_KPC_dosn_yellow_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_2, -1 },
+    { "KPC_chara_KPC_dosn_red_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_3, -1 },
+    { "KPC_chara_KPC_dosn_blue_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_4, -1 },
+    { "KPC_chara_KPC_dosn_yellow_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_5, -1 },
+    { "KPC_chara_KPC_dosn_red_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_6, -1 },
+    { "KPC_chara_KPC_dosn_yellow_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_7, -1 },
+    { "KPC_chara_KPC_dosn_blue_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_8, -1 },
+    { "KPC_chara_KPC_dosn_red_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_9, -1 },
     { 0, -1 },
 };
 static const ModelDef sDefs_KPC_dosn_2[7] = {
-    { sKPC_chara_KPC_dosn_blue_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_4, -1 },
-    { sKPC_chara_KPC_dosn_yellow_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_5, -1 },
-    { sKPC_chara_KPC_dosn_red_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_6, -1 },
-    { sKPC_chara_KPC_dosn_yellow_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_7, -1 },
-    { sKPC_chara_KPC_dosn_blue_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_8, -1 },
-    { sKPC_chara_KPC_dosn_red_joint, 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_9, -1 },
+    { "KPC_chara_KPC_dosn_blue_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_4, -1 },
+    { "KPC_chara_KPC_dosn_yellow_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_5, -1 },
+    { "KPC_chara_KPC_dosn_red_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_6, -1 },
+    { "KPC_chara_KPC_dosn_yellow_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_7, -1 },
+    { "KPC_chara_KPC_dosn_blue_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_8, -1 },
+    { "KPC_chara_KPC_dosn_red_joint", 2, 80.0f, 120.0f, 0x9, (void *)&sPlace_KPC_dosn_9, -1 },
     { 0, -1 },
 };
 static const ModelParam sPlace_koopa_jr = { { -680.0f, 166.5f, -15.5f }, 0.0f, 1.5707964f, 0.0f };
@@ -1051,34 +1011,30 @@ static const ModelDef sDefs_koopa_jr[2] = {
     { 0, 2, 60.0f, 110.0f, 0xD, (void *)&sPlace_koopa_jr, -1 },
     { 0, -1 },
 };
-static const char sKPC_d_pacn_dat[] = "KPC_d_pacn.dat";
-static const char sKPC_g_pacn_dat[] = "KPC_g_pacn.dat";
-static const char sKPC_dosn_dat[] = "KPC_dosn.dat";
-static const char skoopa_jr_dat[] = "koopa_jr.dat";
 static const ModelEntry sCup5Short[5] = {
-    { sKPC_d_pacn_dat, (ModelDef *)sDefs_KPC_d_pacn },
-    { sKPC_g_pacn_dat, (ModelDef *)sDefs_KPC_g_pacn },
-    { sKPC_dosn_dat, (ModelDef *)sDefs_KPC_dosn },
-    { skoopa_jr_dat, (ModelDef *)sDefs_koopa_jr },
+    { "KPC_d_pacn.dat", (ModelDef *)sDefs_KPC_d_pacn },
+    { "KPC_g_pacn.dat", (ModelDef *)sDefs_KPC_g_pacn },
+    { "KPC_dosn.dat", (ModelDef *)sDefs_KPC_dosn },
+    { "koopa_jr.dat", (ModelDef *)sDefs_koopa_jr },
     { 0, 0 }
 };
 static const ModelEntry sCup5ShortReverse[5] = {
-    { sKPC_d_pacn_dat, (ModelDef *)sDefs_KPC_d_pacn_2 },
-    { sKPC_g_pacn_dat, (ModelDef *)sDefs_KPC_g_pacn_2 },
-    { sKPC_dosn_dat, (ModelDef *)sDefs_KPC_dosn },
-    { skoopa_jr_dat, (ModelDef *)sDefs_koopa_jr },
+    { "KPC_d_pacn.dat", (ModelDef *)sDefs_KPC_d_pacn_2 },
+    { "KPC_g_pacn.dat", (ModelDef *)sDefs_KPC_g_pacn_2 },
+    { "KPC_dosn.dat", (ModelDef *)sDefs_KPC_dosn },
+    { "koopa_jr.dat", (ModelDef *)sDefs_koopa_jr },
     { 0, 0 }
 };
 static const ModelEntry sCup5Long[4] = {
-    { sKPC_d_pacn_dat, (ModelDef *)sDefs_KPC_d_pacn_2 },
-    { sKPC_dosn_dat, (ModelDef *)sDefs_KPC_dosn_2 },
-    { sKPC_g_pacn_dat, (ModelDef *)sDefs_KPC_g_pacn_3 },
+    { "KPC_d_pacn.dat", (ModelDef *)sDefs_KPC_d_pacn_2 },
+    { "KPC_dosn.dat", (ModelDef *)sDefs_KPC_dosn_2 },
+    { "KPC_g_pacn.dat", (ModelDef *)sDefs_KPC_g_pacn_3 },
     { 0, 0 }
 };
 static const ModelEntry sCup5LongReverse[4] = {
-    { sKPC_d_pacn_dat, (ModelDef *)sDefs_KPC_d_pacn_2 },
-    { sKPC_dosn_dat, (ModelDef *)sDefs_KPC_dosn_2 },
-    { sKPC_g_pacn_dat, (ModelDef *)sDefs_KPC_g_pacn_4 },
+    { "KPC_d_pacn.dat", (ModelDef *)sDefs_KPC_d_pacn_2 },
+    { "KPC_dosn.dat", (ModelDef *)sDefs_KPC_dosn_2 },
+    { "KPC_g_pacn.dat", (ModelDef *)sDefs_KPC_g_pacn_4 },
     { 0, 0 }
 };
 static const ModelDef sDefs_RBA_s_warp[5] = {
@@ -1176,36 +1132,35 @@ static const ModelParam sPlace_Unused_8037515C_4 = { { -5146.07f, -450.817f, 572
 static const ModelParam sPlace_obj_geso_4 = { { -3514.5f, -609.82f, 2986.171f }, 0.0f, -0.87266463f, 0.0f };
 static const ModelParam sPlace_obj_geso_4_2 = { { -3787.39f, -1831.55f, 1893.304f }, 0.0f, 3.8397243f, 0.0f };
 static const ModelParam sPlace_obj_geso_4_3 = { { -4055.43f, -2366.17f, 806.6243f }, 0.0f, 2.268928f, 0.0f };
-static const char sobj_geso_joint[] = "obj_geso_joint";
 static const ModelDef sDefs_obj_geso[4] = {
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_2, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_2, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_geso_2[4] = {
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_2_2, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_2_3, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_2_4, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_2_2, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_2_3, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_2_4, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_geso_3[4] = {
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3_2, 0xE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3_3, 0xE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3_4, 0xE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3_2, 0xE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3_3, 0xE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3_4, 0xE },
     { 0, -1 },
 };
 static const ModelDef sUnusedDefs_8037515C[5] = {
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_2, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_3, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_4, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_2, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_3, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_4, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_geso_4[4] = {
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_4, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_4_2, 0x3FE },
-    { sobj_geso_joint, 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_4_3, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_4, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_4_2, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_4_3, 0x3FE },
     { 0, -1 },
 };
 static const ModelParam sPlace_obj_utubo = { { -3774.02f, 444.9935f, 5895.402f }, 0.011835078f, -3.160704f, -0.19925725f };
@@ -1214,20 +1169,19 @@ static const ModelParam sPlace_Unused_8037534C = { { -3447.12f, -2573.62f, 3433.
 static const ModelParam sPlace_Unused_8037534C_2 = { { -5086.0f, -2564.47f, 3663.878f }, -3.1559217f, -3.9062562f, 3.1378732f };
 static const ModelParam sPlace_obj_utubo_2_2 = { { -3532.29f, -3123.44f, -1516.24f }, 0.019062487f, 0.80928123f, 0.12202469f };
 static const ModelParam sPlace_obj_utubo_2_3 = { { -2793.44f, -3053.88f, 15.4991f }, -3.1559217f, -1.1262627f, 3.1415927f };
-static const char sobj_utubo_joint[] = "obj_utubo_joint";
 static const ModelDef sDefs_obj_utubo[3] = {
-    { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo, 0xE },
-    { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2, 0xE },
+    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo, 0xE },
+    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2, 0xE },
     { 0, -1 },
 };
 static const ModelDef sUnusedDefs_8037534C[3] = {
-    { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_Unused_8037534C, 0x3FE },
-    { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_Unused_8037534C_2, 0x3FE },
+    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_Unused_8037534C, 0x3FE },
+    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_Unused_8037534C_2, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_utubo_2[3] = {
-    { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2_2, 0x3FE },
-    { sobj_utubo_joint, 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2_3, 0x3FE },
+    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2_2, 0x3FE },
+    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2_3, 0x3FE },
     { 0, -1 },
 };
 static const Vec3f sPathPoints_obj_dolfin[8] = {
@@ -1362,35 +1316,34 @@ static const ModelPath sPath_Unused_80375A18_3 = { (Vec3f *)sPathPoints_Unused_8
 static const ModelPath sPath_obj_shark_3_2 = { (Vec3f *)sPathPoints_obj_shark_3_2, 4, 0.008333334f };
 static const ModelPath sPath_obj_shark_3_3 = { (Vec3f *)sPathPoints_obj_shark_3_3, 4, 0.008333334f };
 static const ModelPath sPath_obj_shark_3_4 = { (Vec3f *)sPathPoints_obj_shark_3_4, 4, 0.008333334f };
-static const char sobj_shark_joint[] = "obj_shark_joint";
 static const ModelDef sDefs_obj_shark[4] = {
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark, 0x3FE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2, 0x3FE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_shark_2[4] = {
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2_2, 0x3FE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2_3, 0x3FE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2_4, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2_2, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2_3, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2_4, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sUnusedDefs_803759A8[4] = {
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8, 0xE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8_2, 0xE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8_3, 0xE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8, 0xE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8_2, 0xE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8_3, 0xE },
     { 0, -1 },
 };
 static const ModelDef sUnusedDefs_80375A18[4] = {
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18, 0x3FE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18_2, 0x3FE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18_3, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18_2, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18_3, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_shark_3[4] = {
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3_2, 0x3FE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3_3, 0x3FE },
-    { sobj_shark_joint, 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3_4, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3_2, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3_3, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_3_4, 0x3FE },
     { 0, -1 },
 };
 static const Vec3f sPathPoints_obj_gyogun[4] = {
@@ -1474,106 +1427,93 @@ static const ModelDef sDefs_obj_gyogun_3[4] = {
     { 0, 3, 150.0f, 60.0f, 0x15, (void *)&sPath_obj_gyogun_3_4, 0x3FE },
     { 0, -1 },
 };
-static const char sRBA_s_warp_dat[] = "RBA_s_warp.dat";
-static const char sRBA_anim_as_dat[] = "RBA_anim_as.dat";
 static const ModelEntry sCup6Course0Short[3] = {
-    { sRBA_s_warp_dat, (ModelDef *)sDefs_RBA_s_warp },
-    { sRBA_anim_as_dat, (ModelDef *)sDefs_RBA_anim_as },
+    { "RBA_s_warp.dat", (ModelDef *)sDefs_RBA_s_warp },
+    { "RBA_anim_as.dat", (ModelDef *)sDefs_RBA_anim_as },
     { 0, 0 }
 };
-static const char sRBA_sr_warp_dat[] = "RBA_sr_warp.dat";
 static const ModelEntry sCup6Course0ShortReverse[3] = {
-    { sRBA_sr_warp_dat, (ModelDef *)sDefs_RBA_sr_warp },
-    { sRBA_anim_as_dat, (ModelDef *)sDefs_RBA_anim_as },
+    { "RBA_sr_warp.dat", (ModelDef *)sDefs_RBA_sr_warp },
+    { "RBA_anim_as.dat", (ModelDef *)sDefs_RBA_anim_as },
     { 0, 0 }
 };
-static const char sRBA_l_warp_dat[] = "RBA_l_warp.dat";
-static const char sRBA_anim_al_dat[] = "RBA_anim_al.dat";
 static const ModelEntry sCup6Course0Long[3] = {
-    { sRBA_l_warp_dat, (ModelDef *)sDefs_RBA_l_warp },
-    { sRBA_anim_al_dat, (ModelDef *)sDefs_RBA_anim_al },
+    { "RBA_l_warp.dat", (ModelDef *)sDefs_RBA_l_warp },
+    { "RBA_anim_al.dat", (ModelDef *)sDefs_RBA_anim_al },
     { 0, 0 }
 };
-static const char sRBA_lr_warp_dat[] = "RBA_lr_warp.dat";
-static const char sRBA_anim_al_r_dat[] = "RBA_anim_al_r.dat";
 static const ModelEntry sCup6Course0LongReverse[3] = {
-    { sRBA_lr_warp_dat, (ModelDef *)sDefs_RBA_lr_warp },
-    { sRBA_anim_al_r_dat, (ModelDef *)sDefs_RBA_anim_al_r },
+    { "RBA_lr_warp.dat", (ModelDef *)sDefs_RBA_lr_warp },
+    { "RBA_anim_al_r.dat", (ModelDef *)sDefs_RBA_anim_al_r },
     { 0, 0 }
 };
-static const char sRBA_anim_aurora_dat[] = "RBA_anim_aurora.dat";
 static const ModelEntry sCup6Course1Short[3] = {
-    { sRBA_s_warp_dat, (ModelDef *)sDefs_RBA_s_warp },
-    { sRBA_anim_aurora_dat, (ModelDef *)sDefs_RBA_anim_aurora },
+    { "RBA_s_warp.dat", (ModelDef *)sDefs_RBA_s_warp },
+    { "RBA_anim_aurora.dat", (ModelDef *)sDefs_RBA_anim_aurora },
     { 0, 0 }
 };
 static const ModelEntry sCup6Course1ShortReverse[3] = {
-    { sRBA_sr_warp_dat, (ModelDef *)sDefs_RBA_sr_warp },
-    { sRBA_anim_aurora_dat, (ModelDef *)sDefs_RBA_anim_aurora },
+    { "RBA_sr_warp.dat", (ModelDef *)sDefs_RBA_sr_warp },
+    { "RBA_anim_aurora.dat", (ModelDef *)sDefs_RBA_anim_aurora },
     { 0, 0 }
 };
 static const ModelEntry sCup6Course1Long[3] = {
-    { sRBA_l_warp_dat, (ModelDef *)sDefs_RBA_l_warp },
+    { "RBA_l_warp.dat", (ModelDef *)sDefs_RBA_l_warp },
     { "RBA_anim_auroralong.dat", (ModelDef *)sDefs_RBA_anim_auroralong },
     { 0, 0 }
 };
 static const ModelEntry sCup6Course1LongReverse[3] = {
-    { sRBA_lr_warp_dat, (ModelDef *)sDefs_RBA_lr_warp },
+    { "RBA_lr_warp.dat", (ModelDef *)sDefs_RBA_lr_warp },
     { "RBA_anim_auroralong_r.dat", (ModelDef *)sDefs_RBA_anim_auroralong_r },
     { 0, 0 }
 };
-static const char sobj_dolfin_dat[] = "obj_dolfin.dat";
-static const char sobj_gyogun_dat[] = "obj_gyogun.dat";
 static const ModelEntry sCup6Course2Short[4] = {
-    { sRBA_s_warp_dat, (ModelDef *)sDefs_RBA_s_warp },
-    { sobj_dolfin_dat, (ModelDef *)sDefs_obj_dolfin },
-    { sobj_gyogun_dat, (ModelDef *)sDefs_obj_gyogun },
+    { "RBA_s_warp.dat", (ModelDef *)sDefs_RBA_s_warp },
+    { "obj_dolfin.dat", (ModelDef *)sDefs_obj_dolfin },
+    { "obj_gyogun.dat", (ModelDef *)sDefs_obj_gyogun },
     { 0, 0 }
 };
 static const ModelEntry sCup6Course2ShortReverse[4] = {
-    { sRBA_sr_warp_dat, (ModelDef *)sDefs_RBA_sr_warp },
-    { sobj_dolfin_dat, (ModelDef *)sDefs_obj_dolfin },
-    { sobj_gyogun_dat, (ModelDef *)sDefs_obj_gyogun },
+    { "RBA_sr_warp.dat", (ModelDef *)sDefs_RBA_sr_warp },
+    { "obj_dolfin.dat", (ModelDef *)sDefs_obj_dolfin },
+    { "obj_gyogun.dat", (ModelDef *)sDefs_obj_gyogun },
     { 0, 0 }
 };
-static const char sobj_geso_dat[] = "obj_geso.dat";
-static const char sobj_shark_dat[] = "obj_shark.dat";
 static const ModelEntry sCup6Course2Long[5] = {
-    { sRBA_l_warp_dat, (ModelDef *)sDefs_RBA_l_warp },
-    { sobj_geso_dat, (ModelDef *)sDefs_obj_geso },
-    { sobj_shark_dat, (ModelDef *)sDefs_obj_shark },
-    { sobj_gyogun_dat, (ModelDef *)sDefs_obj_gyogun_2 },
+    { "RBA_l_warp.dat", (ModelDef *)sDefs_RBA_l_warp },
+    { "obj_geso.dat", (ModelDef *)sDefs_obj_geso },
+    { "obj_shark.dat", (ModelDef *)sDefs_obj_shark },
+    { "obj_gyogun.dat", (ModelDef *)sDefs_obj_gyogun_2 },
     { 0, 0 }
 };
 static const ModelEntry sCup6Course2LongReverse[5] = {
-    { sRBA_lr_warp_dat, (ModelDef *)sDefs_RBA_lr_warp },
-    { sobj_geso_dat, (ModelDef *)sDefs_obj_geso_2 },
-    { sobj_shark_dat, (ModelDef *)sDefs_obj_shark_2 },
-    { sobj_gyogun_dat, (ModelDef *)sDefs_obj_gyogun_3 },
+    { "RBA_lr_warp.dat", (ModelDef *)sDefs_RBA_lr_warp },
+    { "obj_geso.dat", (ModelDef *)sDefs_obj_geso_2 },
+    { "obj_shark.dat", (ModelDef *)sDefs_obj_shark_2 },
+    { "obj_gyogun.dat", (ModelDef *)sDefs_obj_gyogun_3 },
     { 0, 0 }
 };
-static const char sobj_utubo_dat[] = "obj_utubo.dat";
 static const ModelEntry sCup6Course3Short[4] = {
-    { sRBA_s_warp_dat, (ModelDef *)sDefs_RBA_s_warp },
-    { sobj_geso_dat, (ModelDef *)sDefs_obj_geso_3 },
-    { sobj_utubo_dat, (ModelDef *)sDefs_obj_utubo },
+    { "RBA_s_warp.dat", (ModelDef *)sDefs_RBA_s_warp },
+    { "obj_geso.dat", (ModelDef *)sDefs_obj_geso_3 },
+    { "obj_utubo.dat", (ModelDef *)sDefs_obj_utubo },
     { 0, 0 }
 };
 static const ModelEntry sCup6Course3ShortReverse[4] = {
-    { sRBA_sr_warp_dat, (ModelDef *)sDefs_RBA_sr_warp },
-    { sobj_geso_dat, (ModelDef *)sDefs_obj_geso_3 },
-    { sobj_utubo_dat, (ModelDef *)sDefs_obj_utubo },
+    { "RBA_sr_warp.dat", (ModelDef *)sDefs_RBA_sr_warp },
+    { "obj_geso.dat", (ModelDef *)sDefs_obj_geso_3 },
+    { "obj_utubo.dat", (ModelDef *)sDefs_obj_utubo },
     { 0, 0 }
 };
 static const ModelEntry sCup6Course3Long[2] = {
-    { sRBA_l_warp_dat, (ModelDef *)sDefs_RBA_l_warp },
+    { "RBA_l_warp.dat", (ModelDef *)sDefs_RBA_l_warp },
     { 0, 0 }
 };
 static const ModelEntry sCup6Course3LongReverse[5] = {
-    { sRBA_lr_warp_dat, (ModelDef *)sDefs_RBA_lr_warp },
-    { sobj_geso_dat, (ModelDef *)sDefs_obj_geso_4 },
-    { sobj_utubo_dat, (ModelDef *)sDefs_obj_utubo_2 },
-    { sobj_shark_dat, (ModelDef *)sDefs_obj_shark_3 },
+    { "RBA_lr_warp.dat", (ModelDef *)sDefs_RBA_lr_warp },
+    { "obj_geso.dat", (ModelDef *)sDefs_obj_geso_4 },
+    { "obj_utubo.dat", (ModelDef *)sDefs_obj_utubo_2 },
+    { "obj_shark.dat", (ModelDef *)sDefs_obj_shark_3 },
     { 0, 0 }
 };
 
