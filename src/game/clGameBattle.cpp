@@ -104,7 +104,51 @@ void operator delete(void*);
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/KartDriver.h"
 struct VSHostFlags { BITFIELDS2(unsigned char ready:1, unsigned char rest:7) };
-struct VSRaceRow { signed char laps; unsigned char pad[3]; float remaining, bonus; };
+struct VSRaceRow { signed char laps; float remaining, bonus; };
+
+/* Laps, time limit and time bonus of a versus race: [cup][class][round]. */
+static VSRaceRow VS_MODE[8][3][2] = {
+    {
+        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+        { { 6, 120.0f, 15.0f }, { 4, 120.0f, 20.0f } },
+        { { 9, 90.0f, 15.0f }, { 6, 90.0f, 20.0f } },
+    },
+    {
+        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+        { { 8, 120.0f, 10.0f }, { 4, 120.0f, 20.0f } },
+        { { 9, 90.0f, 10.0f }, { 6, 90.0f, 20.0f } },
+    },
+    {
+        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+        { { 4, 120.0f, 20.0f }, { 4, 120.0f, 30.0f } },
+        { { 6, 90.0f, 20.0f }, { 5, 90.0f, 30.0f } },
+    },
+    {
+        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+        { { 3, 120.0f, 40.0f }, { 3, 120.0f, 50.0f } },
+        { { 4, 100.0f, 40.0f }, { 4, 100.0f, 50.0f } },
+    },
+    {
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 35.0f } },
+        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 35.0f } },
+    },
+    {
+        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+        { { 2, 120.0f, 90.0f }, { 2, 120.0f, 100.0f } },
+        { { 3, 100.0f, 90.0f }, { 3, 100.0f, 100.0f } },
+    },
+    {
+        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+        { { 3, 120.0f, 90.0f }, { 2, 150.0f, 100.0f } },
+        { { 4, 100.0f, 90.0f }, { 3, 150.0f, 100.0f } },
+    },
+    {
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+        { { 4, 120.0f, 30.0f }, { 4, 120.0f, 30.0f } },
+        { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
+    },
+};
 
 extern "C" {
 
@@ -113,7 +157,6 @@ extern BackupData g_backupData;
 extern CarObject* g_carObjects[];
 extern ItemSelect* g_itemSelects[];
 extern int g_carPathIds[];
-extern unsigned char VS_MODE[];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
 extern int g_itemChoiceMode, lbl_806D129C;
 extern unsigned char g_vsRandSeed[4];
@@ -199,7 +242,7 @@ void VoiceSystem_SetCheckpointsForTotalLaps(int);
 /* Small getters: their results are inline temps, numbered above every optimizer
  * temp, so they are coloured first (cc takes r20 in the car loop; row keeps r4). */
 static inline int VS_cc() { return g_ccClass; }
-static inline VSRaceRow (*VS_row(int cup))[3][2] { return (VSRaceRow (*)[3][2])VS_MODE + cup; }
+static inline VSRaceRow (*VS_row(int cup))[3][2] { return VS_MODE + cup; }
 
 void VSMode_Init(void* self_)
 {

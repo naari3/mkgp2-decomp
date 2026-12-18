@@ -2723,3 +2723,17 @@ sits in front of the first function's own constants is a dropped function.
 - Plain `static` (not `static inline`) is what keeps the stand-alone copy;
   `inline` expands without one. A big body is not expanded automatically:
   keep the helper small or it becomes a call.
+
+- clGameBattle.cpp defines VS_MODE as `static VSRaceRow VS_MODE[8][3][2]`
+  ([cup][class][round]: laps, time limit, bonus).
+- model.c = MJObj_ColorFloat.c + model.c and defines its three class
+  records (`MJObjClassInfo g_mjobjClassInfo = { model_jobj_ClassInit };`
+  and the two MObj ones, .data 0x803F57E0). The records lie in the reverse
+  order of their init functions, as a sysdolphin file written last function
+  first would give them (each record behind its init function); not tried,
+  nothing else in the unit depends on it. MObjClassView was 4 bytes too
+  long (0x58, the class records are 0x54).
+- Merging a caller whose private prototype had `unsigned char` parameters
+  into the unit whose definition takes `int`: the masks at the call site
+  (`clrlwi`) come back with `x & 0xFF` arguments. `(unsigned char)x` casts
+  give the same instructions but load the first argument before them.

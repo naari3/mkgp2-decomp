@@ -325,10 +325,6 @@
     "@355": "@etb_80011D54",
     "@356": "@eti_80026DC8"
   },
-  "src/game/MJObj_ColorFloat.c": {
-    "extab_MJObj_SetColorRGBA_Float": "@etb_80005ED0",
-    "extabindex_MJObj_SetColorRGBA_Float": "@eti_8001FB5C"
-  },
   "src/game/ItemEffectBus.c": {
     "#preserve_comment": "1",
     "@241": "jumptable_803FF4E0",
@@ -11131,22 +11127,22 @@
     "@116": "@eti_800212D8"
   },
   "src/game/model.c": {
-    "@17": "@etb_80005ED8",
-    "@18": "@eti_8001FB68",
-    "@25": "@etb_80005EE0",
-    "@26": "@eti_8001FB74",
-    "@31": "@etb_80005EE8",
-    "@32": "@eti_8001FB80",
-    "@38": "@etb_80005EF0",
-    "@39": "@eti_8001FB8C",
-    "@46": "@etb_80005EF8",
-    "@47": "@eti_8001FB98",
-    "@53": "@etb_80005F00",
-    "@54": "@eti_8001FBA4",
-    "@61": "@etb_80005F08",
-    "@62": "@eti_8001FBB0",
-    "@95": "@etb_80005F10",
-    "@96": "@eti_8001FBBC"
+    "@39": "@etb_80005ED8",
+    "@40": "@eti_8001FB68",
+    "@47": "@etb_80005EE0",
+    "@48": "@eti_8001FB74",
+    "@53": "@etb_80005EE8",
+    "@54": "@eti_8001FB80",
+    "@60": "@etb_80005EF0",
+    "@61": "@eti_8001FB8C",
+    "@68": "@etb_80005EF8",
+    "@69": "@eti_8001FB98",
+    "@75": "@etb_80005F00",
+    "@76": "@eti_8001FBA4",
+    "@83": "@etb_80005F08",
+    "@84": "@eti_8001FBB0",
+    "@117": "@etb_80005F10",
+    "@118": "@eti_8001FBBC"
   },
   "src/game/GabyouItemUpdate.cpp": {
     "@90": "@etb_8000B68C",
