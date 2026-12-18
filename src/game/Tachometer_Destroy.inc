@@ -10,7 +10,7 @@ extern void ReleaseResource(unsigned int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned char g_tachometer_isInitialized;
-extern unsigned char Tachometer_bss_806D1459;
+extern unsigned char g_tachUnit;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -39,9 +39,9 @@ int Tachometer_Destroy(void) {
     for (i = 0; i < 5; i++) {
         SpriteHandle_Destroy(g_tachSprites[i]);
     }
-    ReleaseResource(g_tachGlyphRes[*(unsigned char *)&Tachometer_bss_806D1459]);
-    ReleaseResource(g_tachGlyphRes[*(unsigned char *)&Tachometer_bss_806D1459 + 4]);
-    ReleaseResource(g_tachGlyphRes[*(unsigned char *)&Tachometer_bss_806D1459 + 0x38]);
+    ReleaseResource(g_tachGlyphRes[g_tachUnit]);
+    ReleaseResource(g_tachGlyphRes[g_tachUnit + 4]);
+    ReleaseResource(g_tachGlyphRes[g_tachUnit + 0x38]);
     g_tachometer_isInitialized = 0;
     return 1;
 }

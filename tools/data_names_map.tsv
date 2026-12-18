@@ -6196,7 +6196,7 @@ lbl_806D1434	g_opponentDefeatCount
 lbl_806D1448	RankLog_bss_806D1448
 lbl_806D1449	RankLog_bss_806D1449
 lbl_806D144A	RankLog_InitStartRace_bss_806D144A
-lbl_806D1459	Tachometer_bss_806D1459
+lbl_806D1459	g_tachUnit
 lbl_806D145C	Tachometer_Init_bss_806D145C
 lbl_806D1478	g_hitMessageActive
 lbl_806D147C	g_hitMessageFrame
@@ -6215,7 +6215,7 @@ lbl_806D14C0	DbgMenu_bss_806D14C0
 lbl_806D14C4	DbgMenu_bss_806D14C4
 lbl_806D14C8	TestMenuScrollList_Update_bss_806D14C8
 lbl_806D14CC	TestMenuScrollList_Update_bss_806D14CC
-lbl_806D14D0	ItemObject_bss_806D14D0
+lbl_806D14D0	g_itemPoolCursor
 lbl_806D14D8	g_itemHitTotal
 lbl_806D14DC	ItemHitRegistry_bss_806D14DC
 lbl_806D14E0	ItemHitRegistry_bss_806D14E0

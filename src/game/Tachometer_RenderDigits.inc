@@ -15,7 +15,7 @@ extern unsigned int g_tachometer_slideX;
 extern int g_gameMode;
 extern unsigned int g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
-extern unsigned char Tachometer_bss_806D1459;
+extern unsigned char g_tachUnit;
 extern const float lbl_806D4E48;
 extern const float lbl_806D4E4C;
 extern const float lbl_806D4E50;
@@ -31,7 +31,7 @@ extern unsigned int g_tachSprites[];
  * [  0] 0x800AB324 size:0x398   global Tachometer_RenderDigits
  */
 
-#define TACH_UNIT (*(unsigned char *)&Tachometer_bss_806D1459) /* 1 = raw, else scaled */
+#define TACH_UNIT g_tachUnit /* 1 = raw, else scaled */
 
 static inline int Tach_GlyphRes(int glyph) {
     if (glyph < 0 || glyph >= 38) {

@@ -12,7 +12,7 @@ extern const float lbl_806D4E7C;
 extern const float lbl_806D4E80;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-#define TACH_IDX (*(unsigned char *)&Tachometer_bss_806D1459)
+#define TACH_IDX g_tachUnit
 typedef struct TachResTable { int body[4]; int needle[4]; char pad20[0xE0 - 0x20]; int digit[4]; } TachResTable;
 #define TACH_RES (*(TachResTable *)g_tachGlyphRes)
 #define TACH_ZERO (*(const float *)&lbl_806D4E68)

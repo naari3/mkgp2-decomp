@@ -573,4 +573,4 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
 }
 
 
-int ItemObject_bss_806D14D0;
+int g_itemPoolCursor;

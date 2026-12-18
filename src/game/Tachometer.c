@@ -103,6 +103,6 @@ unsigned int g_tachometer_offsetX;
 unsigned int g_tachometer_coinCount;
 unsigned int g_tachometer_coinTier;
 int g_tachometer_ccOffset;
-unsigned char Tachometer_bss_806D1459;
+unsigned char g_tachUnit;
 unsigned char g_tachometer_isInitialized;
 unsigned int g_tachSprites[6];
