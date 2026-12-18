@@ -667,34 +667,29 @@ static const char s_skydomeJoint[32] = "KP_castle_kp01_skydome_joint";
 static const char s_skycloudJoint[32] = "KP_castle_kp03_skycloud_joint";
 static const char s_coinFile[16] = "mario_coin.dat";
 static const char s_kiraFile[16] = "k_kira13.dat";
-extern "C" const unsigned int lbl_80356D60[0x9C] = {
-    TEXT_WORD('c', 'h', 'a', 'l'), TEXT_WORD('l', 'e', 'n', 'g'), TEXT_WORD('e', '_', 'd', 'e'), TEXT_WORD('m', 'o', '_', 'K'), TEXT_WORD('P', '_', 'e', 'n'), TEXT_WORD('d', '.', 'd', 'a'),
-    TEXT_WORD('t', 0, 0, 0), TEXT_WORD('b', 'o', 's', 's'), TEXT_WORD('_', 'm', 'e', 'k'), TEXT_WORD('a', '_', 'k', 'o'), TEXT_WORD('o', 'p', 'a', '_'), TEXT_WORD('e', 'n', 'd', '.'),
-    TEXT_WORD('d', 'a', 't', 0), TEXT_WORD('b', 'o', 's', 's'), TEXT_WORD('_', 'k', 'o', 'o'), TEXT_WORD('p', 'a', '_', 'e'), TEXT_WORD('n', 'd', '.', 'd'), TEXT_WORD('a', 't', 0, 0),
-    TEXT_WORD('k', 'o', 'o', 'p'), TEXT_WORD('a', 'd', 'e', 'a'), TEXT_WORD('d', '.', 'd', 'a'), TEXT_WORD('t', 0, 0, 0), TEXT_WORD('K', 'P', '_', 'c'), TEXT_WORD('a', 'l', 'l', 'e'),
-    TEXT_WORD('n', 'g', 'e', '_'), TEXT_WORD('z', 'y', 'o', 'u'), TEXT_WORD('g', 'a', 'n', '0'), TEXT_WORD('1', '_', 'j', 'o'), TEXT_WORD('i', 'n', 't', 0), TEXT_WORD('K', 'P', '_', 'c'),
-    TEXT_WORD('a', 'l', 'l', 'e'), TEXT_WORD('n', 'g', 'e', '_'), TEXT_WORD('z', 'y', 'o', 'u'), TEXT_WORD('g', 'a', 'n', '0'), TEXT_WORD('2', '_', 'j', 'o'), TEXT_WORD('i', 'n', 't', 0),
-    TEXT_WORD('K', 'P', '_', 'c'), TEXT_WORD('a', 'l', 'l', 'e'), TEXT_WORD('n', 'g', 'e', '_'), TEXT_WORD('z', 'y', 'o', 'u'), TEXT_WORD('g', 'a', 'n', '0'), TEXT_WORD('3', '_', 'j', 'o'),
-    TEXT_WORD('i', 'n', 't', 0), TEXT_WORD('K', 'P', '_', 'c'), TEXT_WORD('a', 'l', 'l', 'e'), TEXT_WORD('n', 'g', 'e', '_'), TEXT_WORD('k', 'p', '0', '1'), TEXT_WORD('_', 's', 'k', 'y'),
-    TEXT_WORD('d', 'o', 'm', 'e'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0), TEXT_WORD('K', 'P', '_', 'c'), TEXT_WORD('a', 'l', 'l', 'e'), TEXT_WORD('n', 'g', 'e', '_'),
-    TEXT_WORD('k', 'p', '0', '3'), TEXT_WORD('_', 's', 'k', 'y'), TEXT_WORD('c', 'l', 'o', 'u'), TEXT_WORD('d', '_', 'j', 'o'), TEXT_WORD('i', 'n', 't', 0), TEXT_WORD('k', 'p', 'c', 'h'),
-    TEXT_WORD('_', 'm', 'a', 'g'), TEXT_WORD('u', 'm', 'a', '_'), TEXT_WORD('f', 'l', 'u', 'i'), TEXT_WORD('d', '_', 'p', 'a'), TEXT_WORD('r', 't', 's', '_'), TEXT_WORD('c', 'h', 'm', 'f'),
-    TEXT_WORD('_', 'i', 'n', '_'), TEXT_WORD('j', 'o', 'i', 'n'), TEXT_WORD('t', 0, 0, 0), TEXT_WORD('k', 'o', 'o', 'p'), TEXT_WORD('a', '_', 'f', 'i'), TEXT_WORD('r', 'e', '.', 'd'),
-    TEXT_WORD('a', 't', 0, 0), TEXT_WORD('b', 'o', 's', 's'), TEXT_WORD('_', 'm', 'e', 'k'), TEXT_WORD('a', '_', 'k', 'o'), TEXT_WORD('o', 'p', 'a', '_'), TEXT_WORD('t', 'a', 'm', 'b'),
-    TEXT_WORD('.', 'd', 'a', 't'), 0x00000000, TEXT_WORD('b', 'o', 's', 's'), TEXT_WORD('_', 'm', 'e', 'k'), TEXT_WORD('a', '_', 'k', 'o'), TEXT_WORD('o', 'p', 'a', '_'),
-    TEXT_WORD('f', 'r', 'a', 'm'), TEXT_WORD('e', '.', 'd', 'a'), TEXT_WORD('t', 0, 0, 0), TEXT_WORD('b', 'o', 's', 's'), TEXT_WORD('_', 'm', 'e', 'k'), TEXT_WORD('a', '_', 'k', 'o'),
-    TEXT_WORD('o', 'p', 'a', '_'), TEXT_WORD('d', 'a', 'm', 'a'), TEXT_WORD('g', 'e', '_', 'l'), TEXT_WORD('.', 'd', 'a', 't'), 0x00000000, TEXT_WORD('b', 'o', 's', 's'),
-    TEXT_WORD('_', 'm', 'e', 'k'), TEXT_WORD('a', '_', 'k', 'o'), TEXT_WORD('o', 'p', 'a', '_'), TEXT_WORD('d', 'a', 'm', 'a'), TEXT_WORD('g', 'e', '_', 'r'), TEXT_WORD('.', 'd', 'a', 't'),
-    0x00000000, TEXT_WORD('_', '2', 'c', 'h'), TEXT_WORD('a', 'l', 'l', 'e'), TEXT_WORD('n', 'g', 'e', '_'), TEXT_WORD('m', 'e', 'k', 'a'), TEXT_WORD('_', 'k', 'o', 'o'),
-    TEXT_WORD('p', 'a', '_', 'f'), TEXT_WORD('l', 'a', 'm', 'e'), TEXT_WORD('_', 'n', 'u', 'l'), TEXT_WORD('l', '_', 'j', 'o'), TEXT_WORD('i', 'n', 't', 0), TEXT_WORD('b', 'o', 's', 's'),
-    TEXT_WORD('_', 'k', 'o', 'o'), TEXT_WORD('p', 'a', '_', 't'), TEXT_WORD('a', 'm', 'b', '.'), TEXT_WORD('d', 'a', 't', 0), TEXT_WORD('b', 'o', 's', 's'), TEXT_WORD('_', 'k', 'o', 'o'),
-    TEXT_WORD('p', 'a', '_', 'f'), TEXT_WORD('r', 'a', 'm', 'e'), TEXT_WORD('.', 'd', 'a', 't'), 0x00000000, TEXT_WORD('b', 'o', 's', 's'), TEXT_WORD('_', 'k', 'o', 'o'),
-    TEXT_WORD('p', 'a', '_', 'd'), TEXT_WORD('a', 'm', 'a', 'g'), TEXT_WORD('e', '_', 'l', '.'), TEXT_WORD('d', 'a', 't', 0), TEXT_WORD('b', 'o', 's', 's'), TEXT_WORD('_', 'k', 'o', 'o'),
-    TEXT_WORD('p', 'a', '_', 'd'), TEXT_WORD('a', 'm', 'a', 'g'), TEXT_WORD('e', '_', 'r', '.'), TEXT_WORD('d', 'a', 't', 0), TEXT_WORD('_', '2', 'c', 'h'), TEXT_WORD('a', 'l', 'l', 'e'),
-    TEXT_WORD('n', 'g', 'e', '_'), TEXT_WORD('k', 'o', 'o', 'p'), TEXT_WORD('a', '_', 'f', 'l'), TEXT_WORD('a', 'm', 'e', '_'), TEXT_WORD('n', 'u', 'l', 'l'), TEXT_WORD('_', '1', '_', 'j'),
-    TEXT_WORD('o', 'i', 'n', 't'), 0x00000000, TEXT_WORD('c', 'l', 'M', 'e'), TEXT_WORD('n', 'u', 'I', 'n'), TEXT_WORD('p', 'u', 't', 0), TEXT_WORD('t', 'e', 'S', 'i'),
-    TEXT_WORD('n', 'g', 'l', 'e'), TEXT_WORD('t', 'o', 'n', '<'), TEXT_WORD('c', 'l', 'M', 'e'), TEXT_WORD('n', 'u', 'I', 'n'), TEXT_WORD('p', 'u', 't', '>'), 0x00000000,
-};
+static const char s_challengeEndFile[28] = "challenge_demo_KP_end.dat";
+static const char s_mekaKoopaEndFile[24] = "boss_meka_koopa_end.dat";
+static const char s_koopaEndFile[20] = "boss_koopa_end.dat";
+static const char s_koopaDeadFile[16] = "koopadead.dat";
+static const char s_endLavaJoint1[28] = "KP_callenge_zyougan01_joint";
+static const char s_endLavaJoint2[28] = "KP_callenge_zyougan02_joint";
+static const char s_endLavaJoint3[28] = "KP_callenge_zyougan03_joint";
+static const char s_endSkydomeJoint[32] = "KP_callenge_kp01_skydome_joint";
+static const char s_endSkycloudJoint[32] = "KP_callenge_kp03_skycloud_joint";
+static const char s_magmaJoint[40] = "kpch_maguma_fluid_parts_chmf_in_joint";
+static const char s_koopaFireFile[16] = "koopa_fire.dat";
+static const char s_mekaKoopaTambFile[28] = "boss_meka_koopa_tamb.dat";
+static const char s_mekaKoopaFrameFile[28] = "boss_meka_koopa_frame.dat";
+static const char s_mekaKoopaDamageLFile[32] = "boss_meka_koopa_damage_l.dat";
+static const char s_mekaKoopaDamageRFile[32] = "boss_meka_koopa_damage_r.dat";
+static const char s_mekaKoopaFlameJoint[40] = "_2challenge_meka_koopa_flame_null_joint";
+static const char s_koopaTambFile[20] = "boss_koopa_tamb.dat";
+static const char s_koopaFrameFile[24] = "boss_koopa_frame.dat";
+static const char s_koopaDamageLFile[24] = "boss_koopa_damage_l.dat";
+static const char s_koopaDamageRFile[24] = "boss_koopa_damage_r.dat";
+static const char s_koopaFlameJoint[40] = "_2challenge_koopa_flame_null_1_joint";
+extern "C" const char lbl_80356FA8[12] = "clMenuInput";
+extern "C" const char lbl_80356FB4[28] = "teSingleton<clMenuInput>";
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): as above
  * for "clCGameCoinBase", after the file names. The
  * names "clCGameKPCoin", "clACamera" and "clCamera" that end the pool come
@@ -1968,7 +1963,6 @@ clCGameKP::clCGameKP() {
 }
 
 DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
-    const char *pool = CGameCoin_8012BF5C_rodata_80356730;
 
     body = 0;
     hand = 0;
@@ -1985,24 +1979,24 @@ DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
     wheelAngleB = 0.0f;
     flash = 0;
     if (g_characterId == 4) {
-        body = new clNormal3D(pool + 0x630, 0);
-        hand = new clNormal3D(pool + 0x64C, 0);
+        body = new clNormal3D(s_challengeEndFile, 0);
+        hand = new clNormal3D(s_mekaKoopaEndFile, 0);
     } else {
-        body = new clNormal3D(pool + 0x630, 0);
-        hand = new clNormal3D(pool + 0x664, 0);
+        body = new clNormal3D(s_challengeEndFile, 0);
+        hand = new clNormal3D(s_koopaEndFile, 0);
     }
-    effect = new clNormal3D(pool + 0x678, 0);
+    effect = new clNormal3D(s_koopaDeadFile, 0);
     clNormal3D_SetScale(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetScale(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    scene = new clACamera(pool + 0x630);
+    scene = new clACamera(s_challengeEndFile);
     scene->Start(0.0f, 1.0f);
-    spinA = ResolveJointByName(body, pool + 0x688);
-    spinB = ResolveJointByName(body, pool + 0x6A4);
-    spinC = ResolveJointByName(body, pool + 0x6C0);
-    wheelA = ResolveJointByName(body, pool + 0x6DC);
-    wheelB = ResolveJointByName(body, pool + 0x6FC);
-    flash = ResolveJointByName(effect, pool + 0x71C);
+    spinA = ResolveJointByName(body, s_endLavaJoint1);
+    spinB = ResolveJointByName(body, s_endLavaJoint2);
+    spinC = ResolveJointByName(body, s_endLavaJoint3);
+    wheelA = ResolveJointByName(body, s_endSkydomeJoint);
+    wheelB = ResolveJointByName(body, s_endSkycloudJoint);
+    flash = ResolveJointByName(effect, s_magmaJoint);
 }
 
 #define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
@@ -2010,7 +2004,6 @@ DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
 #define OSTicksToSeconds(ticks) ((ticks) / OS_TIMER_CLOCK)
 
 BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
-    const char *pool = CGameCoin_8012BF5C_rodata_80356730;
 
     anims[0] = 0;
     anims[1] = 0;
@@ -2028,20 +2021,20 @@ BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
     attackRndIdx = OSTicksToSeconds(OSGetTick()) % 48;
     this->waitMin = waitMin;
     this->waitMax = waitMax;
-    fireball = new KoopaFireball(pool + 0x744);
+    fireball = new KoopaFireball(s_koopaFireFile);
     if (g_characterId == 4) {
-        anims[0] = new clNormal3D(pool + 0x754, 0);
-        anims[1] = new clNormal3D(pool + 0x770, 0);
-        anims[2] = new clNormal3D(pool + 0x78C, 0);
-        anims[3] = new clNormal3D(pool + 0x7AC, 0);
-        fireball->jobj = ResolveJointByName(anims[1], pool + 0x7CC);
+        anims[0] = new clNormal3D(s_mekaKoopaTambFile, 0);
+        anims[1] = new clNormal3D(s_mekaKoopaFrameFile, 0);
+        anims[2] = new clNormal3D(s_mekaKoopaDamageLFile, 0);
+        anims[3] = new clNormal3D(s_mekaKoopaDamageRFile, 0);
+        fireball->jobj = ResolveJointByName(anims[1], s_mekaKoopaFlameJoint);
         fireball->angle = g_koopaFireballAngleKoopa;
     } else {
-        anims[0] = new clNormal3D(pool + 0x7F4, 0);
-        anims[1] = new clNormal3D(pool + 0x808, 0);
-        anims[2] = new clNormal3D(pool + 0x820, 0);
-        anims[3] = new clNormal3D(pool + 0x838, 0);
-        fireball->jobj = ResolveJointByName(anims[1], pool + 0x850);
+        anims[0] = new clNormal3D(s_koopaTambFile, 0);
+        anims[1] = new clNormal3D(s_koopaFrameFile, 0);
+        anims[2] = new clNormal3D(s_koopaDamageLFile, 0);
+        anims[3] = new clNormal3D(s_koopaDamageRFile, 0);
+        fireball->jobj = ResolveJointByName(anims[1], s_koopaFlameJoint);
         fireball->angle = g_koopaFireballAngleOther;
     }
     clNormal3D_SetScale(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
