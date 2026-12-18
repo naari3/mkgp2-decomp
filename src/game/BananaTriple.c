@@ -1,5 +1,48 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/BananaTripleStuckPrivate.h"
+#include "game/speed_curves.h"
+#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
+/* .rodata 0x8032EFF0..0x8032F544: after the shared speed table, the held
+ * banana render offsets, then the joint names and offsets of the item units
+ * that follow (TaruItem.c to ItemObject_Enraku.c), which have no .rodata of
+ * their own. */
+static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
+static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };
+static const Vec sHeldOffsetKind34 = { -2.0f, 1.0f, 0.0f };
+static const Vec sHeldRotationKind34 = { -2.356194f, 0.0f, -1.570796f };
+const char lbl_8032F41C[] = "it_a_01_banana_banana_atari_joint";
+const Vec3 TaruItem_Tick_HeldAndHoming_25_rodata_8032F440[1] = {
+    { 1.0f, 1.5f, 0.0f }
+};
+const Vec3 TaruItem_Tick_HeldAndHoming_25_rodata_8032F44C[1] = {
+    { 0.0f, -0.785398f, 0.0f }
+};
+const char lbl_8032F458[] = "item_taru_joint";
+const char lbl_8032F468[] = "item_hahen_taru_joint";
+const char lbl_8032F480[] = "item_goro_egg_joint";
+const char lbl_8032F494[] = "item_goro_egg_hahen_joint";
+const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4B0[1] = {
+    { 0.0f, 0.0f, -0.8f }
+};
+const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4BC[1] = {
+    { 1.9198618f, 0.0f, 0.0f }
+};
+const unsigned int MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8[12] = {
+    0x40200000, 0x40400000, 0x3FC00000, 0x40000000, 0x3F000000, 0x40000000, 0x3F800000, 0x40000000,
+    0x40400000, 0x40400000, 0x3F800000, 0x0
+};
+const Vec3 OnchiSpeaker_State2_Active_rodata_8032F4F8[1] = {
+    { 0.0f, 20.0f, 15.0f }
+};
+const char lbl_8032F504[] = "item_speaker2_joint";
+const Vec Enraku_State1_Held_rodata_8032F518[1] = {
+    { 0.0f, 1.0f, 0.0f }
+};
+const Vec Enraku_State1_Held_rodata_8032F524[1] = {
+    { 0.0f, 0.0f, -1.570796f }
+};
+const char lbl_8032F530[] = "enmaku_effect_joint";
 extern void *KartDriver_GetKartRootMtx(void *);
 extern void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
 extern void Item_PrepareHitRebound(Item *, Vec3 *, Vec3 *, unsigned int *);
@@ -248,7 +291,6 @@ extern void RaceVoice_OnItemBlocked(void *kart, void *target);
 extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, bool flag);
 
 extern int g_ccClass;
-extern unsigned char BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0[];
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */
 char g_bananaTripleJointNames[5][3][0x40] = {
@@ -287,7 +329,6 @@ static inline void BananaTriple_SetIdleAnim(ItemObject *self)
 #pragma use_lmw_stmw on
 void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
 {
-    unsigned char *base = BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0;
     Vec n;
     int landed;
     float groundY;
@@ -333,10 +374,10 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             /* fallthrough */
         case 1:
             if (self->kind != 0x34) {
-                Item_RenderCharacterScaledFromJoint12(self, *(Vec *)(base + 0x3fc), *(Vec *)(base + 0x408), 1,
+                Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1,
                                                       lbl_806D5DB8);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, *(Vec *)(base + 0x414), *(Vec *)(base + 0x420), 1,
+                Item_RenderCharacterScaledFromJoint12(self, sHeldOffsetKind34, sHeldRotationKind34, 1,
                                                       lbl_806D5DBC);
             }
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
@@ -668,7 +709,7 @@ void BananaTriple_Dispatch_32to36(Item *item)
     }
     SpriteSlot_TickAnim(item->sprite);
     if (item->id == 0x33) {
-        JointByName_GetWorldPosition(&position, item->sprite, lbl_8032F41C);
+        JointByName_GetWorldPosition(&position, item->sprite, (char *)lbl_8032F41C);
         /* This dispatcher consumes the visibility flag as a signed byte. */
         if (*(signed char *)&item->visible) Effect_SparkSpray_PlaceChildren(state->effect, position, 1.5f * item->param, item->scale);
         else Effect_SparkSpray_PlaceChildren(state->effect, position, 1.5f * item->param, 0.0f);

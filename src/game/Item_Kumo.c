@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/CameraView.h"
+#include "game/speed_curves.h"
 
 extern void JointByName_GetWorldPosition(void *, void *slot, const char *name);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -18,7 +19,38 @@ extern void Vec2_RotateY(void *, void *, float a);
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 static inline void SoundMgr_PlaySE_Positional_ByValue(int id, Vec pos, int a) { SoundMgr_PlaySE_Positional(id, &pos, a); }
-extern char lbl_80331698[];
+/* 4-key scalar curve and 5-key vector curve read by Item_Kumo_FollowKart. */
+typedef struct ScalarCurve4 {
+    float t[4];
+    float v[4];
+} ScalarCurve4;
+
+typedef struct VecCurve5 {
+    float t[5];
+    float x[5];
+    float y[5];
+    float z[5];
+} VecCurve5;
+
+/* .rodata 0x80331698..0x80331BD8, after the shared speed table. */
+static const Vec sFollowOffset = { 0.0f, 25.0f, 5.0f };
+static const ScalarCurve4 sGrowCurve = { { 0.0f, 10.0f, 20.0f, 30.0f }, { 1.0f, 0.5f, 1.4f, 1.0f } };
+static const VecCurve5 sWobbleCurve = {
+    { 0.0f, 8.0f, 15.0f, 23.0f, 30.0f },
+    { 1.0f, 1.3458f, 1.7f, 1.8f, 2.0f },
+    { 1.0f, 0.8496f, 1.1158f, 0.9f, 1.0f },
+    { 1.0f, 1.0817f, 0.9843f, 0.984f, 1.0f },
+};
+static const Vec sWobbleScaleInit = { 1.0f, 1.0f, 1.0f };
+static const char sRaiunCenterJoint[28] = "item_raiun_center1_joint";
+static const char sYukigumoCenterJoint[28] = "item_yukigumo_center1_joint";
+static const char sAmagumoCenterJoint[28] = "item_amagumo_center1_joint";
+static const char sModelJoint[20] = "item_model_joint";
+static const char sRaiunJoint[20] = "item_raiun_joint";
+static const char sChain6Joint[20] = "item_me_chn6_joint";
+static const char sYukigumoJoint[20] = "item_yukigumo_joint";
+static const char sAmagumoJoint[20] = "item_amagumo_joint";
+
 
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 {
@@ -27,17 +59,16 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
     Vec spos;
     int i;
     DrawEffect *e;
-    char *names = lbl_80331698;
 
     switch (self->kind) {
     case 0x71:
-        JointByName_GetWorldPosition(&pos, &self->sprite, names + 0x484);
+        JointByName_GetWorldPosition(&pos, &self->sprite, sRaiunCenterJoint);
         break;
     case 0x72:
-        JointByName_GetWorldPosition(&pos, &self->sprite, names + 0x4A0);
+        JointByName_GetWorldPosition(&pos, &self->sprite, sYukigumoCenterJoint);
         break;
     case 0x73:
-        JointByName_GetWorldPosition(&pos, &self->sprite, names + 0x4BC);
+        JointByName_GetWorldPosition(&pos, &self->sprite, sAmagumoCenterJoint);
         break;
     }
     switch (self->kind) {
@@ -74,18 +105,6 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
  * fades the attached effect, follows the kart toward the camera side, and
  * scales its joints along keyframe curves. */
 
-/* 4-key scalar curve and 5-key vector curve copied from the .rodata pool. */
-typedef struct ScalarCurve4 {
-    float t[4];
-    float v[4];
-} ScalarCurve4;
-
-typedef struct VecCurve5 {
-    float t[5];
-    float x[5];
-    float y[5];
-    float z[5];
-} VecCurve5;
 
 extern float BuildOrientationFromYaw(float yaw);
 extern void DrawEffect_Free(void *effect);
@@ -154,7 +173,6 @@ static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out)
 
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 {
-    const char *pool = lbl_80331698;
     Vec kartPos;
     Vec offset;
     Vec target;
@@ -302,7 +320,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     }
 
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
-    offset = *(const Vec *)(pool + 0x3FC);
+    offset = sFollowOffset;
     camera = (Vec *)(&g_drawEffectCamera.eye);
     Vec2_RotateY(&offset, &offset, Vec3_HorizontalYawTo(&kartPos, camera));
     Vec3_Add_DestFirst(&target, &kartPos, &offset);
@@ -316,9 +334,9 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
         SpriteSlot_SetScale(&self->sprite, 1.0f);
     }
 
-    curveA = *(const ScalarCurve4 *)(pool + 0x408);
-    curveB = *(const VecCurve5 *)(pool + 0x428);
-    scaleB = *(const Vec *)(pool + 0x478);
+    curveA = sGrowCurve;
+    curveB = sWobbleCurve;
+    scaleB = sWobbleScaleInit;
     scaleA = 1.0f;
     if (self->sprite.anim == 3) {
         x = self->sprite.frame;
@@ -353,19 +371,19 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 
     switch (self->kind) {
     case 0x71:
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x4D8, scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x4EC, scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x500, scaleC, scaleC, 1.0f);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sModelJoint, scaleA, scaleA, scaleA);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sRaiunJoint, scaleB.x, scaleB.y, scaleB.z);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sChain6Joint, scaleC, scaleC, 1.0f);
         break;
     case 0x72:
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x4D8, scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x514, scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x500, scaleC, scaleC, 1.0f);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sModelJoint, scaleA, scaleA, scaleA);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sYukigumoJoint, scaleB.x, scaleB.y, scaleB.z);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sChain6Joint, scaleC, scaleC, 1.0f);
         break;
     case 0x73:
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x4D8, scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x528, scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, pool + 0x500, scaleC, scaleC, 1.0f);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sModelJoint, scaleA, scaleA, scaleA);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sAmagumoJoint, scaleB.x, scaleB.y, scaleB.z);
+        SpriteSlot_SetJointScaleByName(&self->sprite, sChain6Joint, scaleC, scaleC, 1.0f);
         break;
     }
 
@@ -663,7 +681,6 @@ static inline void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
 
 void Item_Tick_Kumo(ItemObject *self)
 {
-    const char *str = lbl_80331698;
     CloudItemWork *sub = (CloudItemWork *)self->work;
     Vec jp;
     Vec pos;
@@ -779,7 +796,7 @@ void Item_Tick_Kumo(ItemObject *self)
     if (sub->fx) {
         switch (self->kind) {
         case 0x71:
-            JointByName_GetWorldPosition(&jp, &self->sprite, str + 0x484);
+            JointByName_GetWorldPosition(&jp, &self->sprite, sRaiunCenterJoint);
             jp.y -= 2.0f;
             if (self->sprite.animated != 0) {
                 c1 = jp;
@@ -790,7 +807,7 @@ void Item_Tick_Kumo(ItemObject *self)
             }
             break;
         case 0x72:
-            JointByName_GetWorldPosition(&jp, &self->sprite, str + 0x4A0);
+            JointByName_GetWorldPosition(&jp, &self->sprite, sYukigumoCenterJoint);
             jp.y -= 6.0f;
             if (self->sprite.animated != 0) {
                 c3 = jp;
@@ -803,7 +820,7 @@ void Item_Tick_Kumo(ItemObject *self)
             }
             break;
         case 0x73:
-            JointByName_GetWorldPosition(&jp, &self->sprite, str + 0x4BC);
+            JointByName_GetWorldPosition(&jp, &self->sprite, sAmagumoCenterJoint);
             jp.y -= 5.0f;
             if (self->sprite.animated != 0) {
                 c5 = jp;

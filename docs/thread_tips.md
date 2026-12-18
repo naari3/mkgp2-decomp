@@ -2856,6 +2856,12 @@ sits in front of the first function's own constants is a dropped function.
   `static ShellPileConfig` and writes `cfg = &sPile38`, which compiles to
   the same base-plus-offset code. It does not always hold: making
   ClSound's BGM table static and naming it added an instruction.
+  It worked for clCGameKP, BananaTriple, Item_Kumo and Item_SealMissile
+  (pool = sSpeedCurves from game/speed_curves.h, then the statics). It
+  failed for Item_KartPart's burst tables: a struct copy out of a `const`
+  object (static or global) is scheduled above the preceding byte store
+  `self->sprite.animated = 0`, while the target keeps the store first, as
+  the copy from the non-const `extern unsigned char` pool does.
 - When an autodata file loses its last object that another unit names, the
   linker drops the whole file: CardUnpackLegacy's messages (`lbl_803175A0`,
   now defined in CardUnpackLegacy.cpp, addressed only as an offset from

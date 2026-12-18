@@ -15,7 +15,7 @@ typedef struct BananaState {
 } BananaState;
 extern unsigned char g_bananaTripleSpriteAnims[6];
 extern char g_bananaTripleJointNames[][3][0x40];
-extern char lbl_8032F41C[];
+extern const char lbl_8032F41C[];
 extern void Effect_SparkSprayCompound_Update(void);
 extern void *DrawEffect_SpawnDirect(void (*)(void));
 extern void SpriteSlot_InitNonLoop(void *, int);
