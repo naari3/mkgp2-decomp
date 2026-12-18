@@ -348,7 +348,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void 
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
-extern void JointByName_GetWorldPosition(void *out, void *slot, char *name);
+extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 extern void KartBurstShard_SpawnSet(unsigned char *fx);
 extern int KartCharacterParam_GetIdentityIndex(void *kart);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
@@ -382,7 +382,7 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #endif
 extern void Mtx_TransposeToMtx44(void *, void *src);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
-extern void SpriteSlot_SetJointScaleByName(void *slot, char *name, float x, float y, float z);
+extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
 extern void SpriteSlot_TickAnim(void *slot);
 extern float Mtx44_GetZAxisScale(float m[4][4]);
 
@@ -390,20 +390,22 @@ extern float g_pumpSwingStep; /* swing speed */
 extern float g_pumpSwingMax; /* swing limit */
 extern float g_pumpAimRadius; /* aim radius */
 extern float g_pumpAimCone; /* aim cone */
-extern char lbl_80332498[];
-extern char lbl_803324AC[];
 extern Vec g_pumpMountOffsets[13];
 
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
-/* Places an effect's matrix so that its origin sits on the named joint of self. */
-static inline void PlaceAtJoint(unsigned char *fx, ItemObject *self, char *name)
+/* The pump's nozzle joint (where shots leave) and its body joint. */
+static const char sNozzleJoint[] = "item_jnt26_1_joint";
+static const char sBodyJoint[] = "item_jnt25_1_joint";
+
+/* Places an effect's matrix so that its origin sits on the pump's nozzle joint. */
+static inline void PlaceAtNozzle(unsigned char *fx, ItemObject *self)
 {
     float m[4][4];
     Vec jp;
     Vec tr;
 
-    JointByName_GetWorldPosition(&jp, &self->sprite, name);
+    JointByName_GetWorldPosition(&jp, &self->sprite, sNozzleJoint);
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
@@ -419,9 +421,9 @@ static inline void ScaleJointsByAnim(ItemObject *self, void *a, void *b)
     AnimState_SetEnabledTimers(b, self->sprite.frame);
     AnimState_Step(a);
     AnimState_Step(b);
-    SpriteSlot_SetJointScaleByName(&self->sprite, lbl_803324AC, AnimState_GetTotalScaleX(a),
+    SpriteSlot_SetJointScaleByName(&self->sprite, sBodyJoint, AnimState_GetTotalScaleX(a),
                                    AnimState_GetTotalScaleY(a), AnimState_GetTotalScaleZ(a));
-    SpriteSlot_SetJointScaleByName(&self->sprite, lbl_80332498, AnimState_GetTotalScaleX(b),
+    SpriteSlot_SetJointScaleByName(&self->sprite, sNozzleJoint, AnimState_GetTotalScaleX(b),
                                    AnimState_GetTotalScaleY(b), AnimState_GetTotalScaleZ(b));
 }
 
@@ -564,7 +566,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     if (sub->fire) {
         it = ItemObject_SpawnWithAlias(0x9E, 0xFF);
         if (it != 0) {
-            JointByName_GetWorldPosition(&it->position, &self->sprite, lbl_80332498);
+            JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
             it->rotation.y = BuildOrientationFromYaw(it->rotation.y + sub->swing);
             ((ItemWorkCommon *)it->work)->owner = sub->owner;
@@ -573,7 +575,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         }
         if (self->sprite.animated) {
             it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
-            PlaceAtJoint((unsigned char *)it, self, lbl_80332498);
+            PlaceAtNozzle((unsigned char *)it, self);
             ((DrawEffect *)it)->driver = sub->driver;
             KartBurstShard_SpawnSet((unsigned char *)it);
         }

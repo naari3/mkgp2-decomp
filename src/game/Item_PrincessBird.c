@@ -124,8 +124,6 @@ extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 extern int g_ccClass;
-extern char lbl_80332470[];
-extern char lbl_80332484[];
 
 void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -186,8 +184,8 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80332470, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80332484, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", 0x10, 0);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             g = self->position;
@@ -339,8 +337,8 @@ void Item_Tick_PrincessBird(ItemObject *self)
     switch (self->state) {
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, 0x73);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80332470, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80332484, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_1_joint", 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_null47_joint", 0x10, 1);
         self->hitPriority = 3;
         self->hitState = 0;
         self->state = 1;
