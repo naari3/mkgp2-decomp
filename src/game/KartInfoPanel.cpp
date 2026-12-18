@@ -81,7 +81,7 @@ void KartInfoPanel_SetPos(KartInfoPanel *self, float x, float y) {
 extern "C" {
 
 extern int Item_GetDescriptorField8(int item);
-extern int Item_GetDescriptorFieldC(int item);
+extern int Item_GetOverlayIcon(int item);
 extern int Item_GetDescriptorField0(int item, int variant);
 extern void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
 extern const char *Item_GetLocalizedName(int item);
@@ -99,7 +99,7 @@ void ItemInfoPanel_SetItem(KartInfoPanel *self, int item, unsigned char loadText
         Sprite_SetAnimParam(self->sprite.p, self->params[0], a);
         self->params[0] = a;
     }
-    v = Item_GetDescriptorFieldC(item);
+    v = Item_GetOverlayIcon(item);
     if (v >= 0) {
         a = v + 0x1E1D;
         Sprite_SetAnimParam(self->sprite.p, self->params[1], a);

@@ -256,7 +256,7 @@ const char *Item_GetLocalizedVariantText(int id, int idx);
 const char *Item_GetLocalizedName(int id);
 const void *ItemRes_LookupByKey_Thunk(int id);
 int Item_GetDescriptorField8(int id);
-int Item_GetDescriptorFieldC(int id);
+int Item_GetOverlayIcon(int id);
 short Item_GetDescriptorField0(int id, int a);
 void SoundMgr_Play(int id);
 void SetSyncTarget(int id);
@@ -1061,7 +1061,7 @@ void ItemWnd::ShowItem() {
     switch (sub) {
     case 0: {
         int a = Item_GetDescriptorField8(itemId);
-        int b = Item_GetDescriptorFieldC(itemId);
+        int b = Item_GetOverlayIcon(itemId);
         short ra = a >= 0 ? a + 0x17A3 : -1;
         short rb = b >= 0 ? b + 0x1E1D : -1;
         ItemClass_GetColor(a);

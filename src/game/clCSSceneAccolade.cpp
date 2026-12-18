@@ -89,7 +89,7 @@ void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
 void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
 extern unsigned int g_accoladeWinnerText[];
-int Item_GetDescriptorFieldC(int item);
+int Item_GetOverlayIcon(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void Draw2D_TextF0RGBA(void *obj, float x, float y, float r, float g, float b, float a, const char *s, ...);
@@ -843,7 +843,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     clCSSceneAccolade *self = this;
     int item = self->item;
     int a = Item_GetDescriptorField8(item);
-    int b = Item_GetDescriptorFieldC(item);
+    int b = Item_GetOverlayIcon(item);
     int idA;
     int idB;
     if (a >= 0) {

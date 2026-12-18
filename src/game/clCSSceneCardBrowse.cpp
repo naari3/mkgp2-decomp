@@ -63,7 +63,7 @@ int isJapanese(void);
 void Draw2D_TextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float a, const void *s, ...);
 extern int Item_GetDescriptorField0(int, int);
 extern int Item_GetDescriptorField8(int);
-extern int Item_GetDescriptorFieldC(int);
+extern int Item_GetOverlayIcon(int);
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
 extern ItemColor *ItemClass_GetColor(int);
@@ -227,7 +227,7 @@ void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 clMnPedalSprTask *clMnPedalSprTask_Create(int,int,int);
 void InitRumbleController(int); void SetRumbleOutput(int,int); void SetRumbleMode(int,int,int);
-void PreloadResource(int); int Item_GetDescriptorField0(int,int); int Item_GetDescriptorFieldC(int);
+void PreloadResource(int); int Item_GetDescriptorField0(int,int); int Item_GetOverlayIcon(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int ClSound_GetBgmVolume();
 void clStream_setVolume(int,int);
@@ -276,7 +276,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     PreloadResource(Item_GetDescriptorField0(0,0)); PreloadResource(0x7c5);
     for(i=0;i<60;++i) {
         itemId = PlayerData_GetUnlockedItemIdByIndex_U8(i);
-        extra = Item_GetDescriptorFieldC(itemId);
+        extra = Item_GetOverlayIcon(itemId);
         PreloadResource(Item_GetDescriptorField0(itemId,0));
         if (extra >= 0) PreloadResource(extra+0x4f3);
     }
@@ -523,7 +523,7 @@ extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, fl
         special = Item_IsSpecial(id);
         selX = 46.0f * (self->selItem % 12) + 65.0f;
         selY = 34.0f * (self->selItem / 12) + 155.0f;
-        int nameId = Item_GetDescriptorFieldC(id);
+        int nameId = Item_GetOverlayIcon(id);
         int kind = Item_GetDescriptorField8(id);
         int spr = Item_NameSprite(nameId);
         ItemColor *col = ItemClass_GetColor(kind);

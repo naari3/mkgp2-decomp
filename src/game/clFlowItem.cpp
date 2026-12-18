@@ -94,7 +94,7 @@ unsigned char ItemUnlock_Contains(int);
 int ItemUnlock_FindColumn(int);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
 int Item_GetDescriptorField0(int, void *);
-int Item_GetDescriptorFieldC(int);
+int Item_GetOverlayIcon(int);
 int Item_GetDescriptorField8(int);
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
@@ -806,7 +806,7 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         self->groups[group]->sprite->alpha = lbl_806DB888;
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x13b9, self->resources[i]);
         int item = PlayerData_ResolveUnlockedIdByIndex(player, self->itemIndices[i]);
-        int field = Item_GetDescriptorFieldC(item);
+        int field = Item_GetOverlayIcon(item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1e1d, field < 0 ? -1 : field + 0x1e1d);
         field = Item_GetDescriptorField8(item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x17a4, field < 0 ? -1 : field + 0x17a3);
