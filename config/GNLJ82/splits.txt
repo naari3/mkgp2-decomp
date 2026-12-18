@@ -3192,13 +3192,14 @@ game/clLiveTest.cpp:
 	.sdata      start:0x806CFD40 end:0x806CFD50
 	.sdata2     start:0x806D9848 end:0x806D9878
 
-game/autodata/sdata2_806D9878.c:
-	.sdata2     start:0x806D9878 end:0x806D9ED8
-
 game/clFlowTitle_PollEntry.cpp:
 	extab       start:0x80012BFC end:0x80012C04
 	extabindex  start:0x80027854 end:0x80027860
 	.text       start:0x801B76C8 end:0x801B785C
+	.sdata2     start:0x806D9878 end:0x806D9880
+
+game/autodata/sdata2_806D9880.c:
+	.sdata2     start:0x806D9880 end:0x806D9ED8
 
 game/clFlowTitle.cpp:
 	extab       start:0x80012C04 end:0x80012C38
