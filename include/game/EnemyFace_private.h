@@ -102,7 +102,6 @@ unsigned char FaceEffect_GetSlotRes(int *b, int *a, int *c, int slot, int course
 int FaceEffect_GetNameRes(int kind, int course, int z);
 }
 
-extern const unsigned int EnemyFace_rodata_803DA278[258];
 extern const float lbl_803DA680[8];
 extern const char lbl_803DA6A0[0x20];
 extern const char lbl_803DA6C0[0x1E];
