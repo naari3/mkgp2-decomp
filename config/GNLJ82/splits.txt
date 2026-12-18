@@ -2945,17 +2945,12 @@ game/objview/clWCYukinko.cpp:
 game/autodata/sdata_806CFCF8.c:
 	.sdata      start:0x806CFCF8 end:0x806CFD40
 
-game/autodata/data_804963C0.c:
-	.data       start:0x804963C0 end:0x804963D8
-
-game/autodata/rodata_8037DD48.c:
-	.rodata     start:0x8037DD48 end:0x8037DD78
-
 game/objview/Item_MameBlock.c:
 	extab       start:0x800125E0 end:0x800125F8
 	extabindex  start:0x800273A4 end:0x800273C8
 	.text       start:0x80198ABC end:0x801998F8
-	.data       start:0x804963D8 end:0x804963F8
+	.rodata     start:0x8037DD48 end:0x8037DD78
+	.data       start:0x804963C0 end:0x804963F8
 	.sdata2     start:0x806D9690 end:0x806D96D0
 
 game/autodata/sdata2_806D96D0.c:
@@ -3039,15 +3034,12 @@ game/clFlow.cpp:
 game/autodata/sdata2_806D9960.c:
 	.sdata2     start:0x806D9960 end:0x806D9AF0
 
-game/autodata/data_8049A858.c:
-	.data       start:0x8049A858 end:0x8049A86C
-
 game/clFlowEntry.cpp:
 	extab       start:0x8001311C end:0x800131A4
 	extabindex  start:0x800279C8 end:0x80027A04
 	.text       start:0x801BA1A4 end:0x801BA9A0
 	.rodata     start:0x80399850 end:0x80399870
-	.data       start:0x8049A86C end:0x8049A890
+	.data       start:0x8049A858 end:0x8049A890
 	.sdata      start:0x806CFD80 end:0x806CFD90
 
 game/clFlowCard.cpp:

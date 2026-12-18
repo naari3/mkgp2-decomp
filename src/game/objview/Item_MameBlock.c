@@ -1,7 +1,13 @@
 #include "game/objview/item_state_private.h"
 #include "game/types/HitEffect.h"
 
-extern const float lbl_8037DD48[];
+/* Per-character lift of the block above the kart (by identity index). */
+const float lbl_8037DD48[12] = {
+    2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f,
+    3.0f, 3.0f, 1.0f, 0.0f
+};
+Vec3 g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
+Vec3 g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
 extern void *KartDriver_GetKartRootMtx(void *);
 extern void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
 extern void GetSpawnPosition(Vec3 *, float, float, float);
@@ -328,7 +334,6 @@ void Item_MameBlock_Seek(Item *self, State *state) {
 }
 
 extern float g_mameBlockHeldScale;
-extern Vec3 g_mameBlockHeldPos, g_mameBlockHeldRot;
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void Item_RenderHandheldByCharacter(Item *, const Vec3 *, const Vec3 *, int, float);
