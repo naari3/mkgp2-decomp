@@ -2562,6 +2562,20 @@ copy stays a force_active global: as a static, mwld dropped its 0x420 bytes
 owns its .rodata (base scale, burst tables as local initializers, -rostr
 strings).
 
+Local table copies and pool order (12-18, lane 2): a table the code copies
+to the stack (`tbl = *(T *)(pool + N)`) becomes a local initializer in a
+block opened right where the copy was (NazoNoTamago pick table, Unibo yaws).
+A file-scope static or a global const defined in the unit gives the same
+bytes but schedules the copy differently. Block locals are given the lowest
+stack slots, so the other locals declared after it in the target (the end of
+tick transform vectors, the sound positions) have to become block locals too.
+Literal order is open: in PumpShot (jnt26 before jnt25), KartAlertPanel
+(Restart before Stop), GabyouTriple (Parent's triples before Child's) and
+Tachometer (RenderDigits' floats before UpdateDisplaySpeed's) the target
+pools them against source and text order, while a plain test file pools in
+order. Strings can take named statics in the target order (PumpShot);
+aggregates cannot (scheduling), so GabyouTriple keeps its autodata.
+
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
 The `Draw2D_Text*` / `Draw2D_WText*` family is
