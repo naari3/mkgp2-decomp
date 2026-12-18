@@ -1319,6 +1319,7 @@ game/DrawEffectSpriteFx.c:
 	extabindex  start:0x80022A6C end:0x80022C04
 	.text       start:0x800B0654 end:0x800B4C28
 	.rodata     start:0x80328EB8 end:0x80329908
+	.sbss       start:0x806D14B0 end:0x806D14B8
 	.sdata2     start:0x806D5018 end:0x806D5168
 
 game/autodata/sdata2_806D5168.c:

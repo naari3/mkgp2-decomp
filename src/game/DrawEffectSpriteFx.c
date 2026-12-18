@@ -531,7 +531,7 @@ extern float RisingTextSprite_Update_data_806CF300;        /* 2.0 boost accel */
 extern float RisingTextSprite_Update_data_806CF304;        /* 0.4 accel */
 extern float RisingTextSprite_Update_data_806CF308;        /* 1.5 boost growth */
 extern float RisingTextSprite_Update_data_806CF30C;        /* 15.0 max scale */
-extern float RisingTextSprite_Update_bss_806D14B0;        /* growth */
+float RisingTextSprite_Update_bss_806D14B0;        /* growth */
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 /* The callee takes the struct by value here: block-scope prototype. */
