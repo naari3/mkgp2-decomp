@@ -145,4 +145,14 @@ void clDKBirdB::Draw() {
     }
 }
 
+/* ASSUMED: a function the linker dropped. The pool starts with 1.0f and
+ * 0.0f, in that order, ahead of Draw's 30; under -inline deferred that is
+ * code written after Draw (generated first). Its name and body are not
+ * known; this one restarts a marker's flight. */
+void clDKBirdB_RestartMarker(DKBirdMarker *m) {
+    m->state = 1;
+    m->frame = 1.0f;
+    m->t = 0.0f;
+}
+
 #include "game/clMapEffectParts_impl.h"

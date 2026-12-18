@@ -1,5 +1,5 @@
 /* model.c (the name is in its assert): this game's HSD subclasses for
- * models, 0x8003A22C..0x8003A760. MJObj is a JObj with an RGBA colour at
+ * models, 0x8003A154..0x8003A71C. MJObj is a JObj with an RGBA colour at
  * 0x88, the model MObj remembers the MJObj it was loaded for at 0x20, and
  * MObj1 multiplies that colour into the TEV stages. */
 #include "game/types/MJObj.h"
@@ -9,15 +9,16 @@
 
 /* A JObj class info as far as this file uses it. */
 typedef struct MJObjClassInfo {
-    unsigned char pad00[0x2c];
+    void (*info_init)(void);
+    unsigned char pad04[0x28];
     int (*member_init)(MJObj *self);
+    unsigned char pad30[0x24];
 } MJObjClassInfo;
 
 typedef struct Tev Tev;
 
-extern MJObjClassInfo g_mjobjClassInfo; /* MJObj class info */
 extern MJObjClassInfo hsdJObj;
-extern MObjClassView g_mobj1ClassInfo, g_modelMObjClassInfo, hsdMObj;
+extern MObjClassView hsdMObj;
 extern char *g_mobjLoadOwner;
 
 extern int hsdObjIsDescendantOf(void *obj, void *info);
@@ -41,8 +42,34 @@ void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
 void *MObj1_TEVStateInit(MObjView *, void *, void **);
 int MObj_InitMember(MObjView *, void *);
 int MJObj_InitMember_RGBA(MJObj *self);
+void model_jobj_ClassInit(void);
+void MObj_ClassInit(void);
+void MObj1_ClassInit(void);
+
+/* The three classes, .data 0x803F57E0..0x803F58DC. Each record starts with
+ * the function that fills it in on first use. */
+MJObjClassInfo g_mjobjClassInfo = { model_jobj_ClassInit };
+MObjClassView g_modelMObjClassInfo = { MObj_ClassInit };
+MObjClassView g_mobj1ClassInfo = { MObj1_ClassInit };
 
 #pragma exceptions on
+
+/* Set an MJObj's RGBA colour from float channels (0.0 .. 1.0). */
+void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
+{
+    int ir = 0.5f * (255.0f * r);
+    int ig = 0.5f * (255.0f * g);
+    int ib = 0.5f * (255.0f * b);
+    int ia;
+
+    a = (a > 1.0f) ? 1.0f : a;
+    a = (a < 0.0f) ? 0.0f : a;
+    ia = 255.0f * a;
+
+    if (hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
+        MJObj_SetColorRGBA(self, ir & 0xFF, ig & 0xFF, ib & 0xFF, ia & 0xFF);
+    }
+}
 
 #pragma push
 #pragma use_lmw_stmw on
