@@ -534,13 +534,10 @@ game/ShadowBillboard.c:
 	.text       start:0x8006178C end:0x80064D28
 	.rodata     start:0x802EE320 end:0x802EE510
 
-game/NoopRenderHook_Pending_80064d28.c:
-	.text       start:0x80064D28 end:0x80064D2C
-
 game/CalcSoundDirection.c:
 	extab       start:0x80007F24 end:0x80007F3C
 	extabindex  start:0x80020E7C end:0x80020EA0
-	.text       start:0x80064D2C end:0x80064F58
+	.text       start:0x80064D28 end:0x80064F58
 	.sdata2     start:0x806D2C18 end:0x806D2C40
 
 game/ef_speed.cpp:
