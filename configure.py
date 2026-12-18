@@ -728,6 +728,7 @@ config.libs = [
             Object(Matching, "game/CardTaskPrintJob_InitStateVector.c"),
             Object(Matching, "game/CardPrinterChecker_Draw.c", extab_padding=b""),
             Object(Matching, "game/CardRW_GetSubState.c"),
+            Object(Matching, "game/KartJointData.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/CardSaveData_Parser.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CardUnpackLegacy.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Sci2Card_GetResponsePayload.c", extra_cflags=["-Cpp_exceptions on"]),

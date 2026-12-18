@@ -2979,3 +2979,21 @@ linker removes it from .text and only the constants remain.
   Sci2Card_BuildRetryReceiptLine.c, RankLog_rodata.inc,
   auto_ONKARTHIT_block.c, and the autodata units rodata_802E89A0.c,
   rodata_8032D098.c, rodata_803C2840.c (their first object).
+
+## KartJointData.c: the kart joint names and animation tuning (2026-12-18)
+
+- New data-only unit `src/game/KartJointData.c` (`-rostr`): .rodata
+  0x80313648..0x80315378 (258 joint names, written as literals in the
+  tables), .data 0x803FE918..0x803FED28 (20 tables of 13), .sdata
+  0x806CF018..0x806CF0D0 (g_kartSteerStep and the 44 g_kartAnim* floats).
+  rodata_80313648.c is gone; data_803FE8D8.c keeps the printer state
+  records in front (lane 2's), data_803FED28.c and sdata_806CF0D0.c hold
+  what follows (CardSaveData_Parser.c's side, lane 2's).
+- Why a unit of its own: its users (KartItem.c, KartPreviewObj.c) are far
+  away in link order, and in all three sections the block ends where
+  CardSaveData_Parser.c's objects begin. It may well be a header that file
+  included first; whoever joins the card units can turn KartJointData.c into
+  that header.
+- Splitting an autodata file by hand: every part needs the `#include`s and
+  the `extern` block of the original; the range in the first comment line is
+  only text.
