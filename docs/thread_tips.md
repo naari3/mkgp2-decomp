@@ -2776,6 +2776,23 @@ sits in front of the first function's own constants is a dropped function.
   linker dropped (nothing in .text sits between the two): a marked fakematch
   stub there places them. Sales2::Update's `s * 0.02f` swapped its fmuls
   operands as a literal; a local `float k = 0.02f;` keeps the order.
+- clMiyazaki.cpp (.sdata2 0x806D9080..0x806D9248, -inline deferred), not
+  landed; work in progress /mnt/project-files/lane3/clMiyazaki_pool_wip.diff.
+  own_pool's rewrite leaves `create_view::"Exit"` (a namespace-qualified
+  name turned literal): strip the qualifier. Three string groups sit early
+  in the target pool; each fits a plain `static` helper defined after the
+  function whose strings come before it (compiled first, then inlined):
+  the Console menu (case 4) before MiyazakiConsole_OnCharacterMenu,
+  CreateNumberMenu before MiyazakiConsole_OnNumberMenu, and the effect
+  player list ("ID:%03d") before MiyazakiConsole_FxPlayerMenu. The first
+  two match; the third gets the pool right but MenuCallback then keeps menu
+  in r29 and the loop id in r30 (target r30/r29) in every helper shape
+  tried. A global copy of that code left for the linker to drop takes
+  "ID:%03d" out of the pool entirely. After any change that shifts the
+  @N numbering, the unit's "@N": "lbl_8037...." string names in
+  tools/extab_user_renames.json point at the wrong strings (a extern use
+  of lbl_80376B78 then links to the wrong one): rename each from its
+  offset in the .o (objdump -t) plus the section base.
 
 ## Tables back in their units (thread B, 12-18)
 
