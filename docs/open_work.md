@@ -2770,6 +2770,27 @@ Open, by .sbss range: 0x806D1320..0x806D1898 (Rand, RaceScene_RenderPass,
 TaMode_FrameUpdate, RankLog and on), 0x806D18A0 and up; by .bss:
 0x805D2B10..0x80618C68 and the smaller ranges behind it. One unit per
 piece, with a unit-claim; a clean build after the splits.txt line.
+Done for text 0x800A0000..0x80140000 (lane 1, 12-18): RaceScene_RenderPass,
+TaMode_FrameUpdate (.bss cameras), RankLog, Tachometer, Zlib,
+ReverseChallenge, AnimState, HitMessageOverlay, DrawEffectSpriteFx,
+DrawEffectKartFx, ItemObjectManager, ItemHitRegistry, SpriteHandle,
+clCGameDemoKP, clCGameKP, clCGameDK, clCGameMR, BiribiriLand, RivalRun,
+Cull_SphereInFrustum, CoinSystem, OrthoCam, RenderTargetSingleton,
+KartPreview. Left there, with the reason:
+- TaMode_FrameUpdate .sbss 0x806D1388..0x806D13D0: the file is several
+  former units in namespaces whose headers declare the same globals with
+  different types; and g_taIdleSinceHi/Lo sit on an 8-byte boundary after
+  the 1-byte g_taAutoAccel, so they are probably one OSTime (`long long`)
+  whose halves the code reads separately.
+- g_spriteProfileTimes (.bss 0x80657208): only SpriteHandle reads it, but
+  with it inside SpriteHandle.cpp the code addresses the unit's .bss from
+  0x20 further on, so the target's section starts after it.
+- lbl_805DF3D0 (.bss 0x805DF3D0, 0x98 bytes): read by four of the seven
+  DrawEffect*Fx files; which one defines it is open.
+- DemoFlow_ResetTwoFlags .sbss 0x806D14A4 shares its 8-byte slot with
+  clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
+- Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
+  several users, owner not decided.
 
 ## Not remaining work
 
