@@ -3841,15 +3841,10 @@ game/clMnCardErr.cpp:
 game/autodata/rodata_803BFEF8.c:
 	.rodata     start:0x803BFEF8 end:0x803BFF2C
 
-game/clMnCardT0Interface_m2.cpp:
-	extab       start:0x80017C2C end:0x80017C5C
-	extabindex  start:0x80029318 end:0x80029330
-	.text       start:0x801FD800 end:0x801FD924
-
 game/clCardErrCheck.cpp:
-	extab       start:0x80017C5C end:0x80017CD4
-	extabindex  start:0x80029330 end:0x8002939C
-	.text       start:0x801FD924 end:0x801FE150
+	extab       start:0x80017C2C end:0x80017CD4
+	extabindex  start:0x80029318 end:0x8002939C
+	.text       start:0x801FD800 end:0x801FE150
 	.rodata     start:0x803BFF2C end:0x803BFF3B
 	.data       start:0x804EC0E8 end:0x804EC19C
 	.sdata      start:0x806D01B0 end:0x806D01B8
