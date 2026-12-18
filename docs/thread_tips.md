@@ -2859,9 +2859,17 @@ sits in front of the first function's own constants is a dropped function.
   ChoicePanel ones (and Finish) after them. The -sym on header grouping
   (see CourseMarker.cpp) gives exactly that split if the ChoicePanel
   functions and Finish came from a second file; not tried.
-- clFlowGpPlease.cpp: our object pools two doubles (1.75, 2.125) that the
-  target pool does not have, from one of the weak MSL list copies the unit
-  instantiates; and 255 comes before 640/480 in the target.
+- clFlowGpPlease.cpp: the two "doubles" at the front of our pool are
+  std::sqrtf's weak local statics (_half, _three); the linker keeps the
+  first unit's copy and drops ours, so the run matches without them:
+  `OWN_POOL_DROP_WEAK=1 tools/own_pool_manual.py ...` leaves weak .sdata2
+  objects out of the comparison. Still open: clFilterNode::Draw
+  (FlowGpPleaseNodes.h) must pool 255 before 640/480 while its code loads
+  them and stores the ResCtrl before the multiply. `float full = 255.0f;`
+  as the first statement matches the code but pools 255 last; computing
+  the colour before SetSize (directly or as an argument of an inline
+  fill helper) pools it first but moves the multiply up. Work in progress
+  /mnt/project-files/lane3/clFlowGpPlease_pool_wip.diff.
 - clItemboxCheck.cpp (2 constants): with literals FindWithinRadiusXZ
   loads pos->z before 0.0f into the callee-saved registers (f29/f30
   swapped); local declaration order and a Vec local do not change it.
@@ -3196,3 +3204,26 @@ at once (`nm -n -S` on the object), then a `.sbss` line in splits.txt and a
 clean build. Doing this first also removed the reason for most of the
 unit's `_pN` suffixes: with one definition, each part's private `extern`
 with its own type has to go.
+
+## Zero data to its owner: tools/own_zero_data.py (2026-12-18)
+
+`python3 -I tools/own_zero_data.py game/<unit> <start> <end> [--write]
+[--reverse]` turns the unit's own `extern` declarations of an unsplit
+.sbss/.bss range into definitions and checks the object's layout. Measured
+on 15 units (0x806D0FE0..0x806D11F8):
+- a C++ unit, or a `#pragma cplusplus on` region, lays variables out in
+  definition order (clRom, clInputJAMMA, clItemBox, cLNormal3DWrap, the
+  top of PCBCheck.c);
+- a C unit emits tentative definitions last and reversed: write them
+  highest address first (`--reverse`: NamCam, Backup, DVDLoad, TCPConn,
+  PlayStats, CalcSoundDirection, the globals of CreditMgr behind its static
+  locals);
+- a float followed by a one-byte flag, used through an "initialised?" test,
+  is a function-local `static float angle = 90.0f;`. TransitionEffect's
+  three camera helpers: the statics stand in the order of the inline
+  functions' definitions, not of their callers. Their symbols.txt entries
+  become scope:local.
+A pointer alone in an 8-byte slot is a unit boundary (section alignment 8),
+so ranges start on 8 bytes; CreditMgr's 4-byte piece was only half of its
+range. Still unsplit below 0x806D11F8: BootDispatcher/VBlank, model,
+SceneFlow, the singletons used by many units, and other lanes' units.

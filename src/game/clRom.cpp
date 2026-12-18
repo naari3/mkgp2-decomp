@@ -31,11 +31,11 @@ struct SpecialFace {
 struct SpecialFaceMesh;
 
 extern "C" {
-extern clRom *g_romListHead;
-extern clRom *g_romListTail;
-extern int g_romActiveCount;     /* live count */
-extern int g_romActiveCountPeak; /* peak count */
-extern unsigned char g_resourceLoadingFlag;
+clRom *g_romListHead;
+clRom *g_romListTail;
+int g_romActiveCount;     /* live count */
+int g_romActiveCountPeak; /* peak count */
+unsigned char g_resourceLoadingFlag;
 extern SpecialFaceMesh *g_specialFaceMesh;
 extern CollisionGlobals g_collisionData;
 int strcmp(const char *a, const char *b);

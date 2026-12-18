@@ -19,10 +19,10 @@ typedef struct CoinStatus {
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern int g_creditActiveSlot; /* active slot */
-extern int g_creditQueriedSlot; /* last queried slot */
-extern unsigned char g_noCreditAtTitle;
-extern unsigned char g_testModeActive; /* polling disabled */
+int g_creditQueriedSlot; /* last queried slot */
+int g_creditActiveSlot; /* active slot */
+unsigned char g_testModeActive; /* polling disabled */
+unsigned char g_noCreditAtTitle;
 
 unsigned int AmCoin_GetCreditString(int ch);
 int AmCoin_StartGame(int ch, int kind);

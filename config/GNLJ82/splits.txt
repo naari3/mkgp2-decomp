@@ -128,6 +128,7 @@ game/clRom.cpp:
 	extabindex  start:0x8001F814 end:0x8001F880
 	.text       start:0x80034A3C end:0x80035220
 	.rodata     start:0x802E9800 end:0x802E9828
+	.sbss       start:0x806D0FE0 end:0x806D0FF8
 
 game/autodata/rodata_802E9828.c:
 	.rodata     start:0x802E9828 end:0x802E9838
@@ -164,7 +165,7 @@ game/StrPcbDevice.c:
 	.ctors      start:0x802E88E8 end:0x802E88EC
 	.rodata     start:0x802E9838 end:0x802E9898
 	.bss        start:0x80598100 end:0x80598548
-	.sbss       start:0x806D1008 end:0x806D1010
+	.sbss       start:0x806D0FF8 end:0x806D1018
 	.sdata2     start:0x806D23D8 end:0x806D2420
 
 game/STLContainer.cpp:
@@ -197,6 +198,7 @@ game/InputMgr.c:
 	extab       start:0x80005DF0 end:0x80005E28
 	extabindex  start:0x8001FA54 end:0x8001FA78
 	.text       start:0x80039020 end:0x80039154
+	.sbss       start:0x806D1018 end:0x806D1020
 
 game/clInputJAMMA.cpp:
 	extab       start:0x80005E28 end:0x80005E78
@@ -205,6 +207,7 @@ game/clInputJAMMA.cpp:
 	.rodata     start:0x802E98E0 end:0x802E994C
 	.data       start:0x803F5720 end:0x803F5788
 	.sdata      start:0x806CED78 end:0x806CED88
+	.sbss       start:0x806D1020 end:0x806D1038
 	.sdata2     start:0x806D2420 end:0x806D2440
 
 game/clInputInterface.cpp:
@@ -339,6 +342,7 @@ game/NamCam.c:
 	.text       start:0x8004895C end:0x80049940
 	.rodata     start:0x802EB4E0 end:0x802EBA14
 	.data       start:0x803F74A8 end:0x803F75D0
+	.sbss       start:0x806D1070 end:0x806D1080
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
 game/ISESlot.c:
@@ -439,6 +443,7 @@ game/clItemBox.cpp:
 	.rodata     start:0x802EDEF8 end:0x802EDFD8
 	.data       start:0x803F9C60 end:0x803F9CD8
 	.sdata      start:0x806CEEA0 end:0x806CEEA8
+	.sbss       start:0x806D10B0 end:0x806D10D0
 	.sdata2     start:0x806D29A8 end:0x806D2A10
 
 game/autodata/sdata2_806D2A10.c:
@@ -488,6 +493,7 @@ game/CalcSoundDirection.c:
 	extabindex  start:0x80020E7C end:0x80020EA0
 	.text       start:0x80064D28 end:0x80064F58
 	.sdata      start:0x806CEEF8 end:0x806CEF00
+	.sbss       start:0x806D10E0 end:0x806D10F0
 	.sdata2     start:0x806D2C18 end:0x806D2C40
 
 game/ef_speed.cpp:
@@ -555,6 +561,7 @@ game/Backup.c:
 	.rodata     start:0x80310DE0 end:0x803114C0
 	.data       start:0x803FDF50 end:0x803FDF98
 	.sdata      start:0x806CEF68 end:0x806CEF70
+	.sbss       start:0x806D1110 end:0x806D1130
 	.sdata2     start:0x806D2EA0 end:0x806D2EB8
 
 game/autodata/sdata2_806D2EB8.c:
@@ -665,6 +672,7 @@ game/DVDLoad.c:
 	extab       start:0x800087D8 end:0x80008820
 	extabindex  start:0x800215CC end:0x80021638
 	.text       start:0x8007DC08 end:0x8007E390
+	.sbss       start:0x806D1140 end:0x806D1160
 	.sdata2     start:0x806D2FC8 end:0x806D2FD0
 
 game/TransitionEffect.cpp:
@@ -674,6 +682,7 @@ game/TransitionEffect.cpp:
 	.rodata     start:0x80311CA0 end:0x80311DB0
 	.data       start:0x803FE0F0 end:0x803FE3D0
 	.sdata      start:0x806CEFA8 end:0x806CEFB8
+	.sbss       start:0x806D1160 end:0x806D1178
 	.sdata2     start:0x806D2FD0 end:0x806D3060
 
 game/JyugemuFlag.cpp:
@@ -696,7 +705,7 @@ game/CreditMgr.c:
 	extab       start:0x80008A64 end:0x80008D0C
 	extabindex  start:0x80021764 end:0x800217E8
 	.text       start:0x80081184 end:0x8008299C
-	.sbss       start:0x806D1178 end:0x806D117C
+	.sbss       start:0x806D1178 end:0x806D1188
 	.sdata2     start:0x806D30A8 end:0x806D3148
 
 game/PCBCheck.c:
@@ -722,6 +731,7 @@ game/TCPConn.c:
 	.text       start:0x80087894 end:0x80087C34
 	.rodata     start:0x803123A0 end:0x803123B0
 	.data       start:0x803FE400 end:0x803FE430
+	.sbss       start:0x806D11D0 end:0x806D11D8
 	.sdata2     start:0x806D31D0 end:0x806D3228
 
 game/PcbListener.c:
@@ -756,6 +766,7 @@ game/cLNormal3DWrap.cpp:
 	.rodata     start:0x80312810 end:0x80312850
 	.data       start:0x803FE458 end:0x803FE480
 	.sdata      start:0x806CEFD0 end:0x806CEFE0
+	.sbss       start:0x806D11D8 end:0x806D11E0
 	.sdata2     start:0x806D3280 end:0x806D3290
 
 game/autodata/sdata2_806D3290.c:
@@ -787,6 +798,7 @@ game/PlayStats.c:
 	extabindex  start:0x80021D4C end:0x80021DAC
 	.text       start:0x8008CB3C end:0x8008E3E0
 	.sdata      start:0x806CF008 end:0x806CF010
+	.sbss       start:0x806D11E0 end:0x806D11F8
 
 game/texPalette.cpp:
 	extab       start:0x800092C0 end:0x800092E8

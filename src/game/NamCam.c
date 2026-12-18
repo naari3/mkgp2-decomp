@@ -32,7 +32,9 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
 
 #include "game/types/NamCamSocket.h"
 #include "game/types/NamCam.h"
-extern NamCam *g_namCam;
+char g_namCamInitialized;
+int NamCam_GetImageHandle_bss_806D1074;
+NamCam *g_namCam;
 extern volatile int __OSCurrHeap;
 
 void DebugPrintf(const char *fmt, ...);
@@ -87,9 +89,6 @@ extern unsigned int AcSock_WriteTxBuf(char *req, unsigned int offset, unsigned i
 extern void AcSock_ReadRxBuf(int a, char *dst, int len);
 extern void *memset(void *dst, int c, unsigned int n);
 
-extern NamCam *g_namCam;
-extern int NamCam_GetImageHandle_bss_806D1074;
-extern char g_namCamInitialized;
 extern const NamCamTimeout lbl_806DCF00;
 extern const NamCamTimeout lbl_806DCF08;
 
@@ -104,7 +103,6 @@ extern const NamCamTimeout lbl_806DCF08;
 
 #include "game/types/NamCam.h"
 
-extern NamCam *g_namCam;
 extern void DebugPrintf(const char *fmt, ...);
 extern void MemoryManager_TimedFree(void *p);
 
@@ -117,7 +115,6 @@ extern void MemoryManager_TimedFree(void *p);
 
 #include "game/types/NamCam.h"
 
-extern NamCam *g_namCam;
 extern void DebugPrintf(const char *fmt, ...);
 extern void MemoryManager_TimedFree(void *p);
 extern void Frame_PostDrawOverlay(void);
@@ -129,7 +126,6 @@ extern void Frame_UpdatePerFrameState(void);
  * the socket state, set up for port 80 on PCB 0's address. */
 #include "game/types/NamCam.h"
 
-extern NamCam *g_namCam;
 extern void *Alloc(unsigned long size);
 extern char *PcbIdToIpString(int pcb);
 extern unsigned int acInetAddr(const char *str);
