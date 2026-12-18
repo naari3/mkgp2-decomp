@@ -2760,6 +2760,10 @@ sits in front of the first function's own constants is a dropped function.
   (its .sdata2 sits among the clMn units: cutting it makes a link-order
   cycle), clFlowRound.c and clCSResultChallenge.cpp (Update's constants are
   split in three groups around the HUD functions) are still open.
+- mapeffect.cpp: own_pool's "pool entry at +0x54 is read by no code" was
+  wrong: the reader is YIState::Update, a weak header function in a .text
+  section of its own, and the check reads only the first .text section's
+  relocations. own_pool_manual cut it after the rewrite.
 
 ## Tables back in their units (thread B, 12-18)
 

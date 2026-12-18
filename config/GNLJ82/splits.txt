@@ -2609,9 +2609,6 @@ game/ShadowTree.c:
 	.text       start:0x80174698 end:0x801752C0
 	.sdata2     start:0x806D8E28 end:0x806D8E38
 
-game/autodata/sdata2_806D8E38.c:
-	.sdata2     start:0x806D8E38 end:0x806D8E98
-
 game/mapeffect/mapeffect.cpp:
 	extab       start:0x80010B10 end:0x80011878
 	extabindex  start:0x800265DC end:0x800268B8
@@ -2619,6 +2616,7 @@ game/mapeffect/mapeffect.cpp:
 	.rodata     start:0x80370870 end:0x80371E98
 	.data       start:0x804914B8 end:0x804916C8
 	.sdata      start:0x806CFAD0 end:0x806CFB50
+	.sdata2     start:0x806D8E38 end:0x806D8E98
 
 game/mapobject/DistanceSwitch.cpp:
 	extab       start:0x80011878 end:0x800118B0
