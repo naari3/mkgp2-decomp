@@ -75,23 +75,19 @@ game/SeqMenuScene.c:
 game/autodata/sdata2_806D22C8.c:
 	.sdata2     start:0x806D22C8 end:0x806D22D8
 
-game/DebugTextOutput.c:
-	extab       start:0x800058A0 end:0x800058B0
-	extabindex  start:0x8001F4FC end:0x8001F514
-	.text       start:0x8002FD4C end:0x8002FF08
-	.sdata2     start:0x806D22D8 end:0x806D22E0
-
 game/Profiler.cpp:
-	extab       start:0x800058B0 end:0x800058C0
-	extabindex  start:0x8001F514 end:0x8001F52C
-	.text       start:0x8002FF08 end:0x8002FFB8
+	extab       start:0x800058A0 end:0x800058C0
+	extabindex  start:0x8001F4FC end:0x8001F52C
+	.text       start:0x8002FD4C end:0x8002FFB8
 	.ctors      start:0x802E88E4 end:0x802E88E8
-	.bss        start:0x805940E0 end:0x805940EC
+	.bss        start:0x805940E0 end:0x80598100
 	.sdata      start:0x806CED48 end:0x806CED50
-	.sbss       start:0x806D0FB0 end:0x806D0FB8
+	.sbss       start:0x806D0FB0 end:0x806D0FC0
+	.sdata2     start:0x806D22D8 end:0x806D22E0
 
 game/CObjLineBuffer.c:
 	.text       start:0x8002FFB8 end:0x80030010
+	.sbss       start:0x806D0FC0 end:0x806D0FC8
 
 game/Scene3D.c:
 	extab       start:0x800058C0 end:0x80005900
@@ -243,6 +239,7 @@ game/model.c:
 	.text       start:0x8003A154 end:0x8003A71C
 	.rodata     start:0x802E9CC8 end:0x802E9D28
 	.data       start:0x803F57E0 end:0x803F58E0
+	.sbss       start:0x806D1038 end:0x806D1040
 	.sdata2     start:0x806D2490 end:0x806D24A8
 
 game/callback.cpp:
@@ -279,6 +276,8 @@ game/MemoryManager_Alloc.cpp:
 
 game/SceneFlow.c:
 	.text       start:0x8003B2D8 end:0x8003B314
+	.bss        start:0x805987B8 end:0x805987E0
+	.sbss       start:0x806D1040 end:0x806D1048
 
 game/PathManager.cpp:
 	extab       start:0x8000605C end:0x800060C0
@@ -731,6 +730,7 @@ game/TCPConn.c:
 	.text       start:0x80087894 end:0x80087C34
 	.rodata     start:0x803123A0 end:0x803123B0
 	.data       start:0x803FE400 end:0x803FE430
+	.bss        start:0x805AC290 end:0x805AC2E0
 	.sbss       start:0x806D11D0 end:0x806D11D8
 	.sdata2     start:0x806D31D0 end:0x806D3228
 
@@ -797,6 +797,7 @@ game/PlayStats.c:
 	extab       start:0x80009280 end:0x800092C0
 	extabindex  start:0x80021D4C end:0x80021DAC
 	.text       start:0x8008CB3C end:0x8008E3E0
+	.bss        start:0x805AC2E0 end:0x805AC550
 	.sdata      start:0x806CF008 end:0x806CF010
 	.sbss       start:0x806D11E0 end:0x806D11F8
 
