@@ -3056,21 +3056,6 @@ To compare one function of a `-sym on` object (one .text section per
 function, objdump mixes the labels up): `powerpc-eabi-ld -r -o merged.o x.o`
 first, then disassemble merged.o.
 
-## clGame.c's last three floats (2026-12-18, lead)
-
-sdata2_806D4790.c (0.0, 65535.0, 1000.0) is not a set of named objects: it
-is the float pool of clGame.c's functions, numbered behind all the
-file-level tables' short strings (those are numbered where the tables are
-defined, in front of the first function). The file's functions use only
-these three floats. They stay `extern` because the permuter fakematches of
-SetCourseParams and of the constructor's default reset read them through
-`*(volatile const float *)&lbl_...`. Remove those two fakematches and the
-three labels become literals and the autodata unit goes.
-Worth a look for the natural form: the block is guarded by
-g_courseRanksInitialized exactly like a function-static object's
-constructor (ten entries {0, 0|1, 0.0f, 1000.0f}, one more, a count of 4),
-followed by ResetCourseRanks.
-
 ## Mangled names for vtables, RTTI and template destructors (2026-12-18)
 
 symbols.txt takes mangled names with `<`, `,` and `@` as they are, so a
@@ -3082,3 +3067,36 @@ only referenced from C++ goes the same way by hand. Names that C sources
 spell (`ItemEffectBus_Dtor`, `TerrainStepper_Dtor`) keep a readable name and
 their entry. Weak RTTI copies (`__RTTI__11clJobRunner` in every user) cannot
 be named this way: one mangled name, many symbols.
+
+## clGame.c course reset: natural form, last pool floats owned (2026-12-18)
+
+- SetCourseParams matches with no `volatile`, no pragma and literal floats.
+  What it took:
+  - the two best-five tables are filled through a walking pointer
+    (`for (i = 0; i < 5; ++i, ++p)`), not by index. A walked pointer is
+    opaque to the scheduler, so the stores stay in source order and the
+    literal loads land between the first stores exactly as in the target.
+    Indexing a known global lets the scheduler hoist every load first, which
+    is what the `volatile` casts had been papering over;
+  - `volatile` on g_raceResultLatest / g_courseRanksInitialized /
+    g_latestRaceResult was wrong: it made the rank store hop over the four
+    stores in front of it;
+  - register order of the constants follows the order the locals come into
+    being: `i`, `rank`, `p` declared in that order and the second loop
+    written `for (i = 1; i <= 5; ...)` so the 1 lives in `i`'s register;
+  - the kart-slot loop is written out in the function, not in an inline
+    (the inline moved -1 and the two anchors to other saved registers).
+- The constructor and RaceFlow_ResetState_FullColdInit inline a second copy
+  (SetDefaultCourseParams). Inside an inline the numbering runs the other way
+  (`p`, `rank` declared in that order), and the 1 has to be a local declared
+  after them (`longRound`). Without `#pragma opt_dead_assignments off` the
+  compiler folds that local away and 0 and 1 swap registers, so the pragma
+  stays on those two functions as the one remaining fakematch. Tried without
+  it: `i` starting at 1 (always takes the highest register in an inline), a
+  block-local or separate counter (changes the loop to pointer increments),
+  pointer-bounded loops, a parameter reused as the local, a nested 2x5 loop.
+- With the labels gone the three floats (0.0, 65535.0, 1000.0) are the
+  functions' literals: clGame.c's .sdata2 now runs to 0x806D47A0 and
+  autodata/sdata2_806D4790.c is deleted.
+- The constructor's "first driver through the pool anchor" fakematch is
+  still there: one plain loop over the seven CPU slots is 140 lines off.
