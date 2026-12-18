@@ -511,9 +511,6 @@ game/LUT_Trig.c:
 	.sdata      start:0x806CEF18 end:0x806CEF20
 	.sdata2     start:0x806D2C50 end:0x806D2C68
 
-game/autodata/rodata_8030E588.c:
-	.rodata     start:0x8030E588 end:0x80310DB8
-
 game/TransparentDraw.c:
 	extab       start:0x800080B0 end:0x800080C8
 	extabindex  start:0x80020F84 end:0x80020FA8
@@ -527,6 +524,7 @@ game/SceneDrawList.cpp:
 	extab       start:0x800080C8 end:0x800080F0
 	extabindex  start:0x80020FA8 end:0x80020FCC
 	.text       start:0x8006609C end:0x80066350
+	.rodata     start:0x8030E588 end:0x8030E598
 	.bss        start:0x805987E0 end:0x80598A60
 	.sdata      start:0x806CEF20 end:0x806CEF28
 	.sbss       start:0x806D10F0 end:0x806D1100
@@ -540,6 +538,7 @@ game/CardCreate_Page.cpp:
 	extab       start:0x800080F8 end:0x800082A0
 	extabindex  start:0x80020FD8 end:0x800211B8
 	.text       start:0x800668FC end:0x80073E20
+	.rodata     start:0x8030E598 end:0x80310DB8
 	.data       start:0x803FBF80 end:0x803FDF28
 	.sdata      start:0x806CEF28 end:0x806CEF58
 
@@ -4212,12 +4211,9 @@ game/CardSetupFlowDraw.cpp:
 	extab       start:0x8001DD64 end:0x8001E1D4
 	extabindex  start:0x8002B46C end:0x8002B508
 	.text       start:0x80249E0C end:0x8024B77C
-	.rodata     start:0x803EF950 end:0x803EFDD4
+	.rodata     start:0x803EF950 end:0x803EFE3C
 	.data       start:0x804EED20 end:0x804EEE84
 	.sdata      start:0x806D08F0 end:0x806D0940
-
-game/autodata/rodata_803EFDD4.c:
-	.rodata     start:0x803EFDD4 end:0x803EFE3C
 
 game/CardPrintFlow.cpp:
 	extab       start:0x8001E1D4 end:0x8001E26C

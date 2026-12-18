@@ -27,171 +27,568 @@ void card_eject_state_machine();
 void card_read_state_machine();
 void card_send_cleaning_cmd_init();
 void card_send_read_cmd_init_dup_unused();
-extern char lbl_8030E598[];
-extern char lbl_8030E5A4[];
-extern char lbl_8030E5B0[];
-extern char lbl_8030E5E4[];
-extern char lbl_8030E5F0[];
-extern char lbl_8030EA38[];
-extern char lbl_8030EA5C[];
-extern char lbl_8030EA80[];
-extern char lbl_8030EAA4[];
-extern char lbl_8030EAC8[];
-extern char lbl_8030EAEC[];
-extern char lbl_8030EB10[];
-extern char lbl_8030EB34[];
-extern char lbl_8030EB58[];
-extern char lbl_8030EB7C[];
-extern char lbl_8030EBA0[];
-extern char lbl_8030EBC4[];
-extern char lbl_8030EBE8[];
-extern char lbl_8030EC0C[];
-extern char lbl_8030EC30[];
-extern char lbl_8030EC54[];
-extern char lbl_8030EC78[];
-extern char lbl_8030EC9C[];
-extern char lbl_8030ECC0[];
-extern char lbl_8030ECE4[];
-extern char lbl_8030ED08[];
-extern char lbl_8030ED2C[];
-extern char lbl_8030ED50[];
-extern char lbl_8030ED74[];
-extern char lbl_8030ED98[];
-extern char lbl_8030EDBC[];
-extern char lbl_8030EDE0[];
-extern char lbl_8030EE04[];
-extern char lbl_8030EE28[];
-extern char lbl_8030EE4C[];
-extern char lbl_8030EE70[];
-extern char lbl_8030EE94[];
-extern char lbl_8030EEB8[];
-extern char lbl_8030EEDC[];
-extern char lbl_8030EF00[];
-extern char lbl_8030EF24[];
-extern char lbl_8030EF50[];
-extern char lbl_8030EF74[];
-extern char lbl_8030EF98[];
-extern char lbl_8030EFBC[];
-extern char lbl_8030EFE0[];
-extern char lbl_8030F004[];
-extern char lbl_8030F028[];
-extern char lbl_8030F04C[];
-extern char lbl_8030F070[];
-extern char lbl_8030F094[];
-extern char lbl_8030F0B8[];
-extern char lbl_8030F0DC[];
-extern char lbl_8030F100[];
-extern char lbl_8030F114[];
-extern char lbl_8030F128[];
-extern char lbl_8030F150[];
-extern char lbl_8030F174[];
-extern char lbl_8030F198[];
-extern char lbl_8030F1BC[];
-extern char lbl_8030F1E0[];
-extern char lbl_8030F204[];
-extern char lbl_8030F228[];
-extern char lbl_8030F24C[];
-extern char lbl_8030F270[];
-extern char lbl_8030F294[];
-extern char lbl_8030F2B8[];
-extern char lbl_8030F2DC[];
-extern char lbl_8030F300[];
-extern char lbl_8030F324[];
-extern char lbl_8030F348[];
-extern char lbl_8030F36C[];
-extern char lbl_8030F390[];
-extern char lbl_8030F3B4[];
-extern char lbl_8030F3D8[];
-extern char lbl_8030F3FC[];
-extern char lbl_8030F420[];
-extern char lbl_8030F444[];
-extern char lbl_8030F468[];
-extern char lbl_8030F48C[];
-extern char lbl_8030F4B0[];
-extern char lbl_8030F4D4[];
-extern char lbl_8030F4F8[];
-extern char lbl_8030F51C[];
-extern char lbl_8030F540[];
-extern char lbl_8030F564[];
-extern char lbl_8030F588[];
-extern char lbl_8030F5AC[];
-extern char lbl_8030F5D0[];
-extern char lbl_8030F5F4[];
-extern char lbl_8030F618[];
-extern char lbl_8030F63C[];
-extern char lbl_8030F660[];
-extern char lbl_8030F684[];
-extern char lbl_8030F6A8[];
-extern char lbl_8030F6CC[];
-extern char lbl_8030F6F0[];
-extern char lbl_8030F714[];
-extern char lbl_8030F738[];
-extern char lbl_8030F75C[];
-extern char lbl_8030F780[];
-extern char lbl_8030F7A4[];
-extern char lbl_8030F7C8[];
-extern char lbl_8030F7EC[];
-extern char lbl_8030F810[];
-extern char lbl_8030F834[];
-extern char lbl_8030F858[];
-extern char lbl_8030F87C[];
-extern char lbl_8030F8A0[];
-extern char lbl_8030F8C4[];
-extern char lbl_8030F8E8[];
-extern char lbl_8030F90C[];
-extern char lbl_8030F930[];
-extern char lbl_8030F954[];
-extern char lbl_8030F978[];
-extern char lbl_8030F99C[];
-extern char lbl_8030F9C0[];
-extern char lbl_8030F9E4[];
-extern char lbl_8030FA08[];
-extern char lbl_8030FA2C[];
-extern char lbl_8030FA50[];
-extern char lbl_8030FA74[];
-extern char lbl_8030FA98[];
-extern char lbl_8030FABC[];
-extern char lbl_8030FAE0[];
-extern char lbl_8030FB04[];
-extern char lbl_8030FB28[];
-extern char lbl_8030FB4C[];
-extern char lbl_8030FB70[];
-extern char lbl_8030FB94[];
-extern char lbl_8030FBB8[];
-extern char lbl_8030FBDC[];
-extern char lbl_8030FC00[];
-extern char lbl_8030FC24[];
-extern char lbl_8030FC48[];
-extern char lbl_8030FC6C[];
-extern char lbl_8030FC90[];
-extern char lbl_8030FCB4[];
-extern char lbl_8030FCD8[];
-extern char lbl_8030FCFC[];
-extern char lbl_8030FD20[];
-extern char lbl_8030FD44[];
-extern char lbl_8030FD68[];
-extern char lbl_8030FD8C[];
-extern char lbl_8030FDB0[];
-extern char lbl_8030FDD4[];
-extern char lbl_8030FDF8[];
-extern char lbl_8030FE1C[];
-extern char lbl_8030FE40[];
-extern char lbl_8030FE64[];
-extern char lbl_8030FE8C[];
-extern char lbl_8030FEB0[];
-extern char lbl_8030FED4[];
-extern char lbl_8030FEF8[];
-extern char lbl_8030FF1C[];
-extern char lbl_8030FF40[];
-extern char lbl_8030FF64[];
-extern char lbl_8030FF88[];
-extern char lbl_8030FFAC[];
-extern char lbl_8030FFD0[];
-extern char lbl_8030FFF4[];
-extern char lbl_80310018[];
-extern char lbl_8031003C[];
-extern char lbl_80310060[];
-extern char CardCreate_Page_rodata_80310084[];
+/* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
+#include "game/types/text_word.h"
+
+extern char lbl_806D2D18[];
+extern char lbl_806D2D1C[];
+extern char lbl_806D2D20[];
+extern char lbl_806D2D24[];
+extern char lbl_806D2D28[];
+extern char lbl_806D2D2C[];
+extern char lbl_806D2D30[];
+extern char lbl_806D2D34[];
+extern char lbl_806D2D38[];
+extern char lbl_806D2D40[];
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct CardRW_TestTopMenu_Page_rodata_80310118_Pool {
+    char s_000[28];
+    char s_01C[28];
+    char s_038[24];
+    char s_050[24];
+    char s_068[24];
+    char s_080[20];
+    char s_094[16];
+    char s_0A4[16];
+    char s_0B4[36];
+    char s_0D8[20];
+    char s_0EC[12];
+    char s_0F8[24];
+    char s_110[36];
+    char s_134[24];
+    char s_14C[24];
+    char s_164[24];
+    char s_17C[20];
+    char s_190[28];
+    char s_1AC[24];
+    char s_1C4[28];
+    char s_1E0[32];
+    char s_200[24];
+    char s_218[28];
+    char s_234[24];
+    char s_24C[32];
+    char s_26C[36];
+    char s_290[28];
+    char s_2AC[32];
+    char s_2CC[28];
+    char s_2E8[32];
+    char s_308[40];
+} CardRW_TestTopMenu_Page_rodata_80310118_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct OperationTime_Page_rodata_803104C4_Pool {
+    char s_000[16];
+    char s_010[20];
+    char s_024[12];
+    char s_030[20];
+    char s_044[20];
+    char s_058[20];
+    char s_06C[20];
+    char s_080[20];
+    char s_094[20];
+    char s_0A8[20];
+    char s_0BC[20];
+    char s_0D0[20];
+    char s_0E4[20];
+    char s_0F8[20];
+    char s_10C[20];
+    char s_120[24];
+    char s_138[24];
+    char s_150[20];
+    char s_164[20];
+    char s_178[24];
+    char s_190[20];
+    char s_1A4[28];
+    char s_1C0[24];
+    char s_1D8[16];
+    char s_1E8[24];
+    char s_200[28];
+    char s_21C[28];
+    char s_238[32];
+    char s_258[28];
+    char s_274[28];
+    char s_290[24];
+    char s_2A8[28];
+    char s_2C4[36];
+    char s_2E8[36];
+    char s_30C[36];
+    char s_330[28];
+    char s_34C[24];
+    char s_364[28];
+    char s_380[16];
+    char s_390[28];
+    char s_3AC[32];
+    char s_3CC[28];
+    char s_3E8[32];
+    char s_408[20];
+    char s_41C[24];
+    char s_434[32];
+    char s_454[32];
+    char s_474[32];
+    char s_494[32];
+    char s_4B4[28];
+    char s_4D0[28];
+    char s_4EC[28];
+    char s_508[16];
+    char s_518[20];
+    char s_52C[28];
+} OperationTime_Page_rodata_803104C4_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct CardRW_TestTopMenu_Page_rodata_80310A0C_Pool {
+    char s_000[24];
+    char s_018[12];
+    char s_024[12];
+    char s_030[16];
+    char s_040[16];
+    char s_050[28];
+    char s_06C[12];
+    char s_078[40];
+    char s_0A0[40];
+    char s_0C8[12];
+    char s_0D4[40];
+    char s_0FC[40];
+    char s_124[28];
+    char s_140[20];
+    char s_154[28];
+    char s_170[40];
+    char s_198[28];
+    char s_1B4[24];
+    char s_1CC[28];
+} CardRW_TestTopMenu_Page_rodata_80310A0C_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct SwitchTest_Page_rodata_80310BF4_Pool {
+    char s_000[12];
+    char s_00C[24];
+    char s_024[32];
+    char s_044[28];
+    char s_060[32];
+} SwitchTest_Page_rodata_80310BF4_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct MonitorTest_Page_rodata_80310C90_Pool {
+    char s_000[16];
+    char s_010[12];
+    char s_01C[12];
+    char s_028[12];
+    char s_034[28];
+    char s_050[28];
+    char s_06C[12];
+    char s_078[12];
+    char s_084[12];
+    char s_090[16];
+    char s_0A0[32];
+    char s_0C0[36];
+    char s_0E4[12];
+    char s_0F0[28];
+    char s_10C[28];
+} MonitorTest_Page_rodata_80310C90_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct data_803FDF28_rodata_8031125C_Pool {
+    char s_000[12];
+} data_803FDF28_rodata_8031125C_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct data_803FDF28_rodata_80311268_Pool {
+    char s_000[12];
+} data_803FDF28_rodata_80311268_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct data_803FDF28_rodata_80311274_Pool {
+    char s_000[12];
+} data_803FDF28_rodata_80311274_Pool;
+
+/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
+ * not from code */
+typedef struct data_803FDF28_rodata_80311280_Pool {
+    char s_000[12];
+} data_803FDF28_rodata_80311280_Pool;
+/* 8-aligned in the original: probably the first object of a TU */
+/* decl: FlashVectors / char */
+const char lbl_8030E598[] __attribute__((aligned(8))) = "50cc URA";
+const char lbl_8030E5A4[] = "100cc URA";
+const char lbl_8030E5B0[] = "150cc URA";
+const char lbl_8030E5BC[] = "take RANDOM";
+const char lbl_8030E5C8[] = "take GOLD";
+const char lbl_8030E5D4[] = "LOCATION TEST";
+const char lbl_8030E5E4[] = "DONKEY KONG";
+const char lbl_8030E5F0[] = "Ms.PAC-MAN";
+const char lbl_8030E5FC[] = "Take Standard";
+const char CardCreate_Page_rodata_8030E60C[] = "Take All";
+/* element type read off the values (all floats), not from code; nothing
+ * references it (force_active in config.yml) */
+const float lbl_8030E618[264] = {
+    0.0f, 0.0f, -300.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.7f, 0.9f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
+    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
+    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
+    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
+    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
+    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
+    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
+    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
+    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
+    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
+    83.333336f, 5000.0f, 83.333336f
+};
+const char lbl_8030EA38[] = "               GAME TEST        ";
+const char lbl_8030EA5C[] = "                 MENU           ";
+const char lbl_8030EA80[] = "GAME OPTIONS                    ";
+const char lbl_8030EAA4[] = "I/O TEST                        ";
+const char lbl_8030EAC8[] = "MONITOR TEST                    ";
+const char lbl_8030EAEC[] = "SOUND SETTING                   ";
+const char lbl_8030EB10[] = "CARD TEST                       ";
+const char lbl_8030EB34[] = "CARD COST SETTING               ";
+const char lbl_8030EB58[] = "CLOSE SETTING                   ";
+const char lbl_8030EB7C[] = "BOOK KEEPING                    ";
+const char lbl_8030EBA0[] = "DATA CLEAR                      ";
+const char lbl_8030EBC4[] = "OTHERS                          ";
+const char lbl_8030EBE8[] = "EXIT                            ";
+const char lbl_8030EC0C[] = "      SELECT WITH SERVICE BUTTON";
+const char lbl_8030EC30[] = "        AND PRESS TEST BUTTON   ";
+const char lbl_8030EC54[] = "              GAME OPTIONS      ";
+const char lbl_8030EC78[] = "           [DEFAULT IN      ]   ";
+const char lbl_8030EC9C[] = "              LINK :            ";
+const char lbl_8030ECC0[] = "PCB ID                          ";
+const char lbl_8030ECE4[] = "                                ";
+const char lbl_8030ED08[] = "STEERING POWER                  ";
+const char lbl_8030ED2C[] = "CAMERA                          ";
+const char lbl_8030ED50[] = "COIN                            ";
+const char lbl_8030ED74[] = "ITEM BUTTON                     ";
+const char lbl_8030ED98[] = "*DEBUG DISPLAY                   ";
+const char lbl_8030EDBC[] = "SPEEDOMETER                     ";
+const char lbl_8030EDE0[] = "               I/O TEST         ";
+const char lbl_8030EE04[] = "GO TO [I/F] INITIALIZE          ";
+const char lbl_8030EE28[] = "SWITCH TEST                     ";
+const char lbl_8030EE4C[] = "LAMP TEST                       ";
+const char lbl_8030EE70[] = "            I/F INITIALIZE      ";
+const char lbl_8030EE94[] = "         STEERING               ";
+const char lbl_8030EEB8[] = "         GAS                    ";
+const char lbl_8030EEDC[] = "         BRAKE                  ";
+const char lbl_8030EF00[] = "      KEEP HANDLEBAR CENTER AND ";
+const char lbl_8030EF24[] = "PRESS SERVICE BUTTON TO STORE THE RESULT";
+const char lbl_8030EF50[] = "              SWITCH TEST       ";
+const char lbl_8030EF74[] = "               [ON:   ]         ";
+const char lbl_8030EF98[] = "SERVICE                         ";
+const char lbl_8030EFBC[] = "TEST                            ";
+const char lbl_8030EFE0[] = "STEERING                        ";
+const char lbl_8030F004[] = "GAS                             ";
+const char lbl_8030F028[] = "BRAKE                           ";
+const char lbl_8030F04C[] = "CANCEL BUTTON                   ";
+const char lbl_8030F070[] = "      HOLD SERVICE BUTTON ON AND";
+const char lbl_8030F094[] = "          PRESS TEST BUTTON     ";
+const char lbl_8030F0B8[] = "               TO EXIT          ";
+const char lbl_8030F0DC[] = "               LAMP TEST        ";
+const char lbl_8030F100[] = "I/O TEST         ";
+const char lbl_8030F114[] = "CAMERA CHECK       ";
+const char lbl_8030F128[] = "  TAKE A PHOTO AND RELEASE:ITEM BUTTON";
+const char lbl_8030F150[] = "              MONITOR TEST      ";
+const char lbl_8030F174[] = "GRADATION PATTERN               ";
+const char lbl_8030F198[] = "CROSSHATCH PATTERN              ";
+const char lbl_8030F1BC[] = "VIEW ANGLE ADJUST               ";
+const char lbl_8030F1E0[] = "FULL WHITE                      ";
+const char lbl_8030F204[] = "             SOUND SETTING      ";
+const char lbl_8030F228[] = "          GAME    (0- 15)       ";
+const char lbl_8030F24C[] = "          ATTRACT (0- 15)       ";
+const char lbl_8030F270[] = "               CARD TEST        ";
+const char lbl_8030F294[] = "CLEANING                        ";
+const char lbl_8030F2B8[] = "READ/WRITE TEST                 ";
+const char lbl_8030F2DC[] = "CARD DISPENSER TEST             ";
+const char lbl_8030F300[] = "PRINT TEST                      ";
+const char lbl_8030F324[] = "CHECK CARD DATA                 ";
+const char lbl_8030F348[] = "TRANSFER CARD DATA              ";
+const char lbl_8030F36C[] = "RESTORE CARD DATA               ";
+const char lbl_8030F390[] = "RESTORE CARD PRINT              ";
+const char lbl_8030F3B4[] = "INITIALIZE                      ";
+const char lbl_8030F3D8[] = "RENEW                           ";
+const char lbl_8030F3FC[] = "DEBUG CARD                      ";
+const char lbl_8030F420[] = "               CLEANING         ";
+const char lbl_8030F444[] = "    RPS:                        ";
+const char lbl_8030F468[] = "CLEANING START                  ";
+const char lbl_8030F48C[] = "            READ/WRITE TEST     ";
+const char lbl_8030F4B0[] = "TEST START                      ";
+const char lbl_8030F4D4[] = "          CARD DISPENSER TEST   ";
+const char lbl_8030F4F8[] = "              PRINT TEST        ";
+const char lbl_8030F51C[] = "PRINT START                     ";
+const char lbl_8030F540[] = "            CHECK CARD DATA     ";
+const char lbl_8030F564[] = "CHECK START                     ";
+const char lbl_8030F588[] = "          TRANSFER CARD DATA    ";
+const char lbl_8030F5AC[] = "TRANSFER START                  ";
+const char lbl_8030F5D0[] = "           RESTORE CARD DATA    ";
+const char lbl_8030F5F4[] = " BACK UP DATA:                  ";
+const char lbl_8030F618[] = "RESTORE START                   ";
+const char lbl_8030F63C[] = "          RESTORE CARD PRINT    ";
+const char lbl_8030F660[] = "              INITIALIZE        ";
+const char lbl_8030F684[] = "INITIALIZE START                ";
+const char lbl_8030F6A8[] = "                 RENEW          ";
+const char lbl_8030F6CC[] = "RENEW START                     ";
+const char lbl_8030F6F0[] = "           CARD COST SETTING    ";
+const char lbl_8030F714[] = "  BUY A CARD          FREE      ";
+const char lbl_8030F738[] = "  RENEW A CARD        FREE      ";
+const char lbl_8030F75C[] = "             CLOSE SETTING      ";
+const char lbl_8030F780[] = "  CLOCK                         ";
+const char lbl_8030F7A4[] = "           BOOKKEEPING [1/7]    ";
+const char lbl_8030F7C8[] = "POWER ON TIME                   ";
+const char lbl_8030F7EC[] = "TOTAL PLAY TIME                 ";
+const char lbl_8030F810[] = "AVE. PLAY TIME                  ";
+const char lbl_8030F834[] = "PLAY/ON RATIO                   ";
+const char lbl_8030F858[] = "PLAY COUNT                      ";
+const char lbl_8030F87C[] = "TOTAL COIN                      ";
+const char lbl_8030F8A0[] = "TOTAL SERVICE                   ";
+const char lbl_8030F8C4[] = "NEXT PAGE                       ";
+const char lbl_8030F8E8[] = "           BOOKKEEPING [2/7]    ";
+const char lbl_8030F90C[] = "CARD PLAY COUNT                 ";
+const char lbl_8030F930[] = "CARD PLAY RATIO                 ";
+const char lbl_8030F954[] = "CARD OUT COUNT                  ";
+const char lbl_8030F978[] = "CARD OUT RATIO                  ";
+const char lbl_8030F99C[] = "REWRITE CARD COUNT              ";
+const char lbl_8030F9C0[] = "MODE RATIO                      ";
+const char lbl_8030F9E4[] = "GRAND PRIX   50cc               ";
+const char lbl_8030FA08[] = "GRAND PRIX  100cc               ";
+const char lbl_8030FA2C[] = "GRAND PRIX  150cc               ";
+const char lbl_8030FA50[] = "VERSUS       50cc               ";
+const char lbl_8030FA74[] = "VERSUS      100cc               ";
+const char lbl_8030FA98[] = "VERSUS      150cc               ";
+const char lbl_8030FABC[] = "TIME ATTACK 100cc               ";
+const char lbl_8030FAE0[] = "TIME ATTACK 150cc               ";
+const char lbl_8030FB04[] = "           BOOKKEEPING [3/7]    ";
+const char lbl_8030FB28[] = "           *GRAND PRIX MODE*    ";
+const char lbl_8030FB4C[] = "NO 50cc  CUP COMPLETE COUNT     ";
+const char lbl_8030FB70[] = "NO 100cc CUP COMPLETE COUNT     ";
+const char lbl_8030FB94[] = "NO 150cc CUP COMPLETE COUNT     ";
+const char lbl_8030FBB8[] = "SP 50cc  CUP COMPLETE COUNT     ";
+const char lbl_8030FBDC[] = "SP 100cc CUP COMPLETE COUNT     ";
+const char lbl_8030FC00[] = "SP 150cc CUP COMPLETE COUNT     ";
+const char lbl_8030FC24[] = "           BOOKKEEPING [4/7]    ";
+const char lbl_8030FC48[] = "             *VERSUS MODE*      ";
+const char lbl_8030FC6C[] = "CARD  PLAY RATIO                ";
+const char lbl_8030FC90[] = "COURSE RATIO  S, L, SR, LR      ";
+const char lbl_8030FCB4[] = " [YS]                           ";
+const char lbl_8030FCD8[] = " [MS]                           ";
+const char lbl_8030FCFC[] = " [SS]                           ";
+const char lbl_8030FD20[] = " [DS]                           ";
+const char lbl_8030FD44[] = " [WS]                           ";
+const char lbl_8030FD68[] = " [PS]                           ";
+const char lbl_8030FD8C[] = " [KS]                           ";
+const char lbl_8030FDB0[] = " [RS]                           ";
+const char lbl_8030FDD4[] = " [BS]                           ";
+const char lbl_8030FDF8[] = "           BOOKKEEPING [5/7]    ";
+const char lbl_8030FE1C[] = "          *TIME ATTACK MODE*    ";
+const char lbl_8030FE40[] = "           BOOKKEEPING [6/7]    ";
+const char lbl_8030FE64[] = "STAFF GHOST PLAY NUMBER  S, L, SR, LR";
+const char lbl_8030FE8C[] = "           BOOKKEEPING [7/7]    ";
+const char lbl_8030FEB0[] = "CHARACTER                       ";
+const char lbl_8030FED4[] = "CARD BUYING                     ";
+const char lbl_8030FEF8[] = "MA        LU        PE        KO";
+const char lbl_8030FF1C[] = "KP        WA        DK        YO";
+const char lbl_8030FF40[] = "PC        MS        AK        MC";
+const char lbl_8030FF64[] = "NON CARD PLAY                   ";
+const char lbl_8030FF88[] = "MA        LU        PE        BO";
+const char lbl_8030FFAC[] = "TO        WA        DK        YO";
+const char lbl_8030FFD0[] = "PC        MS        BL        MC";
+const char lbl_8030FFF4[] = "                OTHERS          ";
+const char lbl_80310018[] = "CLOCK                           ";
+const char lbl_8031003C[] = "VER                             ";
+const char lbl_80310060[] = "LANGUAGE                        ";
+/* decl: char */
+const char CardCreate_Page_rodata_80310084[36] = "              DATA CLEAR        ";
+void *const lbl_803100A8[17] = {
+    (void *)&lbl_806D2D18,
+    (void *)&lbl_806D2D1C,
+    (void *)&lbl_806D2D20,
+    (void *)&lbl_806D2D24,
+    (void *)&lbl_806D2D28,
+    (void *)&lbl_806D2D2C,
+    (void *)&lbl_806D2D30,
+    (void *)&lbl_806D2D18,
+    (void *)&lbl_806D2D1C,
+    (void *)&lbl_806D2D20,
+    (void *)&lbl_806D2D24,
+    (void *)&lbl_806D2D28,
+    (void *)&lbl_806D2D2C,
+    (void *)&lbl_806D2D30,
+    (void *)&lbl_806D2D34,
+    (void *)&lbl_806D2D38,
+    (void *)&lbl_806D2D40
+};
+const char lbl_803100EC[] = "clTestMode";
+/* text only: a string pool (strings back to back, the code points into it) */
+const char CardCreate_Page_rodata_803100F8[32] =
+    "clJobRunner" "\0"
+    "CARD R/W LINK ERROR";
+const CardRW_TestTopMenu_Page_rodata_80310118_Pool CardRW_TestTopMenu_Page_rodata_80310118 = {
+    "PLEASE PRESS TEST BUTTON",
+    "CARD R/W DATA WRITE ERROR",
+    "CARD R/W CARD JAM ERROR",
+    "CARD R/W PRINTER ERROR",
+    "CARD R/W SYSTEM ERROR",
+    "CARD R/W CARD EMPTY",
+    "ERROR : NO CARD",
+    "ERROR : IN CARD",
+    "ERROR : THIS CARD CAN NOT BE USED",
+    "PLEASE TAKE CARD",
+    "ERROR : ???",
+    "   %02d   %02d   %02d",
+    "%04d/%02d/%02d  %s  %02d:%02d:%02d",
+    "MK2100-1-NA-MPR0-A36",
+    "MK2100-4-NA-MPR0-A36",
+    "MK2100-3-NA-MPR0-A36",
+    "HI-SCORE INITIALIZE",
+    "HI-SCORE INITIALIZE?  NO",
+    "HI-SCORE INITIALIZE?",
+    "HI-SCORE INITIALIZE?  YES",
+    "HI-SCORE INITIALIZE   COMPLETE!",
+    "BOOKKEEPING INITIALIZE",
+    "BOOKKEEPING INITIALIZE?  NO",
+    "BOOKKEEPING INITIALIZE?",
+    "BOOKKEEPING INITIALIZE?  YES",
+    "BOOKKEEPING INITIALIZE   COMPLETE!",
+    "BACKUP MEMORY INITIALIZE",
+    "BACKUP MEMORY INITIALIZE?  NO",
+    "BACKUP MEMORY INITIALIZE?",
+    "BACKUP MEMORY INITIALIZE?  YES",
+    "BACKUP MEMORY INITIALIZE   COMPLETE!"
+};
+const char lbl_80310448[] = "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%";
+const char lbl_80310478[] = "%05.1f%%";
+const char lbl_80310484[] = "%06d, %06d, %06d, %06d";
+const char lbl_8031049C[] = "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%";
+const OperationTime_Page_rodata_803104C4_Pool OperationTime_Page_rodata_803104C4 = {
+    "%04dh%02dm%02ds",
+    "%2d:%02d - %2d:%02d",
+    "CARD CREATE",
+    "CHR           %s",
+    "50CC CLEAR    %s",
+    "100CC CLEAR   %s",
+    "150CC CLEAR   %s",
+    "USED          %s",
+    "GOLD          %s",
+    "LOCATION TEST %s",
+    "WINS          %d",
+    "MILAGE        %d",
+    "NORMAL ITEM   %s",
+    "STARTING CARD RENEW",
+    "PLEASE INSERT CARD",
+    "NOW LOADING CARD DATA",
+    "PLEASE WAIT A MOMENT",
+    "DATA LOAD COMPLETED",
+    "NOW WRITING DATA",
+    "CARD RENEW COMPLETED",
+    "NOW INITIALIZING",
+    "INITIALIZATION COMPLETED",
+    "STARTING CARD REPRINT",
+    "NOW PRINTING",
+    "CARD REPRINT COMPLETED",
+    "PLEASE CHECK CARD PRINTING",
+    "%04d/%02d/%02d %02d:%02d",
+    "BACKUP DATA IS NOT AVAILABLE",
+    "CARD DATA CAN NOT RESTORE",
+    "STARTING CARD DATA REPAIR",
+    "NOW WRITING CARD DATA",
+    "CARD DATA REPAIR COMPLETED",
+    "             !!!CAUTION!!!      ",
+    "       ONCE DATA TRANSFER BEGINS,",
+    "     OLD CARD DATA WILL BE DELETED",
+    "STARTING CARD DATA TRANSFER",
+    "DATA TRANSFER COMPLETED",
+    "STARTING CARD DATA CHECK",
+    "NOW CHECKING",
+    "THIS CARD IS A SPECIAL CARD",
+    "THIS CARD IS NO LONGER VALID",
+    "THIS CARD IS A GAME CARD",
+    "STARTING CARD R/W PRINT TEST",
+    "NOW EJECTING CARD",
+    "PRINT TEST COMPLETED",
+    "STARTING CARD DISPENSING TEST",
+    "CARD DISPENSER TEST COMPLETED",
+    "STARTING CARD READ-WRITE TEST",
+    "NOW WRITING AND LOADING DATA",
+    "READ-WRITE TEST COMPLETED",
+    "STARTING CARD R/W CLEANING",
+    "PLEASE INSERT CLEANING CARD",
+    "NOW CLEANING",
+    "CLEANING COMPELTED",
+    "PLEASE REMOVE CLEANING CARD"
+};
+const CardRW_TestTopMenu_Page_rodata_80310A0C_Pool CardRW_TestTopMenu_Page_rodata_80310A0C = {
+    "CARD INITIALIZE WAIT",
+    "NO SOUND",
+    "LEFT+RIGHT",
+    "SAMPLE(GAME)",
+    "SAMPLE(ATTRACT)",
+    "CAMERA IP INITIALIZE WAIT",
+    "V POSITION",
+    "                UP    DOWN    [    ]",
+    "                               % 04d",
+    "H POSITION",
+    "                LEFT  RIGHT   [    ]",
+    "V POSITION                    [    ]",
+    "                UP    DOWN",
+    "                UP",
+    "                      DOWN",
+    "H POSITION                    [    ]",
+    "                LEFT  RIGHT",
+    "                LEFT",
+    "                      RIGHT"
+};
+const SwitchTest_Page_rodata_80310BF4_Pool SwitchTest_Page_rodata_80310BF4 = {
+    "RIGHT OK",
+    "HANDLE INITIALIZE WAIT",
+    "         GO TO [SWITCH TEST]",
+    "             !!WARNING!!",
+    "         PCB INITIALIZE ERROR"
+};
+const char lbl_80310C74[] = "CAMERA CHECK (WAIT %02d)";
+const MonitorTest_Page_rodata_80310C90_Pool MonitorTest_Page_rodata_80310C90 = {
+    "CAMERA CHECK",
+    "ON [LIGHT]",
+    "ON [NORMAL]",
+    "VS BONUS",
+    "VS BONUS              ON",
+    "VS BONUS              OFF",
+    "BLUE&RED",
+    "GAME MODE",
+    "CARD GAME",
+    "NON CARD GAME",
+    "GAME MODE             CARD GAME",
+    "GAME MODE             NON CARD GAME",
+    "CARD R/W",
+    "CARD R/W              ON",
+    "CARD R/W              OFF"
+};
 extern char lbl_806D2C70[];
 extern char lbl_806D2C74[];
 extern char lbl_806D2C7C[];
@@ -1238,7 +1635,6 @@ C_REGION_END
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -1273,7 +1669,7 @@ void *BootStateStruct_Get(void);
 
 extern "C"int SystemInfo_UI(TestPage *self, int phase, int arg)
 {
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 DayNames days;
 VariantNames variants;
 OSCalendarTime t;
@@ -1311,7 +1707,6 @@ return 1;
 
 /* ==== game/BackupMemoryInitialize_Page.cpp (0x80066e10) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -1328,7 +1723,7 @@ void Backup_PublishShadowCopy_Inline(void);
 
 extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg)
 {
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 InputPlayer *pl;
 if (phase == 0) {
 self->cursor = 3;
@@ -1468,14 +1863,12 @@ return 1;
 /* ==== game/NetDiag_QualityPage.c (0x80067494) ==== */
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-extern const char lbl_80310448[], lbl_80310478[];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
 int OperationTime_Page(TestPage *, int, int);
 int NetDiag_QualityPage(TestPage *self, int phase, int arg)
@@ -1574,7 +1967,6 @@ typedef struct NetStats {
 extern "C"{
 
 
-extern const char lbl_80310484[];
 extern const float lbl_806D2D44;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
@@ -1646,14 +2038,13 @@ return 1;
 
 /* ==== game/Stats_PacketStats_UI.cpp (0x8006830c) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-extern const char lbl_80310478[], lbl_8031049C[], lbl_806D2D80[5];
+extern const char lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
 int NetDiag_CounterPage(TestPage *, int, int);
 }
@@ -1750,14 +2141,13 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-extern const char lbl_80310478[], lbl_8031049C[], lbl_806D2D80[5];
+extern const char lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
 int Stats_PacketStats_UI(TestPage *, int, int);
 static inline unsigned int PacketTotal(TestPage *self)
@@ -1854,7 +2244,6 @@ return 1;
 
 /* ==== game/Stats_Display_UI.cpp (0x80069720) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -1862,7 +2251,6 @@ void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, 
 extern "C"{
 
 
-extern const char lbl_80310478[];
 extern const char lbl_806D2D80[5];
 extern const char lbl_806D2D88[5];
 int NetDiag_PacketPage(TestPage *, int, int);
@@ -1928,14 +2316,13 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-extern const char lbl_80310478[], lbl_806D2D80[5];
+extern const char lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
 int Stats_Display_UI(TestPage *, int, int);
 int NetDiag_PacketRatioPage(TestPage *self, int phase, int arg)
@@ -1999,7 +2386,6 @@ return 1;
 
 /* ==== game/OperationTime_Page.cpp (0x8006a160) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -2011,8 +2397,6 @@ unsigned int counters[3];
 };
 extern "C"{
 
-extern const char lbl_80310478[];
-extern const char OperationTime_Page_rodata_803104C4[];
 extern const char lbl_806D2D80[5];
 unsigned int OperationClock_GetLifetimeSeconds(void);
 void OperationClock_Commit(void);
@@ -2020,7 +2404,7 @@ int NetDiag_PacketRatioPage(TestPage *, int, int);
 }
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
-DrawText(self->text, 0x1A4, y, 7, 1.0f, OperationTime_Page_rodata_803104C4, secs / 3600, (secs / 60) % 60, secs % 60);
+DrawText(self->text, 0x1A4, y, 7, 1.0f, (const char *)&OperationTime_Page_rodata_803104C4, secs / 3600, (secs / 60) % 60, secs % 60);
 }
 
 
@@ -2082,7 +2466,6 @@ return 1;
 
 /* ==== game/ClockSetting_Page.cpp (0x8006a500) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -2114,7 +2497,7 @@ return &((ClockSettings *)self->data)->day[self->cursor];
 
 extern "C"int ClockSetting_Page(TestPage *self, int phase, int arg)
 {
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 DayNames days;
 OSCalendarTime t;
 int y;
@@ -2218,7 +2601,6 @@ return 1;
 
 /* ==== game/CabinetSetting_Page.cpp (0x8006aa84) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -2297,7 +2679,6 @@ return 1;
 
 /* ==== game/CardCreate_Page.cpp (0x8006ad0c) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -2318,8 +2699,6 @@ extern "C"{
 
 extern const float lbl_806D2D44;
 extern const char lbl_806D2C8C[], lbl_806D2C90[], lbl_806D2C94[];
-extern const char lbl_8030E5BC[], lbl_8030E5C8[], lbl_8030E5D4[], lbl_8030E5FC[];
-extern const char CardCreate_Page_rodata_8030E60C[];
 /* Option labels of the card-create debug page (.sdata). */
 const char *g_cardCreateUsedNames[2] = { lbl_806D2C8C, lbl_806D2C90 };
 const char *g_cardCreateGoldNames[2] = { lbl_8030E5BC, lbl_8030E5C8 };
@@ -2344,7 +2723,7 @@ int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 extern "C"int CardCreate_Page(TestPage *self, int phase, int arg)
 {
 
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 CardCreateState *st;
 InputPlayer *pl;
 unsigned char up;
@@ -2490,7 +2869,6 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -2557,7 +2935,7 @@ return 0;
 }
 extern "C"int CardRW_Renew_Page(TestPage *self, int phase, int arg)
 {
-char *strings = lbl_8030E598;
+const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -2671,7 +3049,6 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -2707,7 +3084,7 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
 {
-char *strings = lbl_8030E598;
+const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -2810,7 +3187,6 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -2872,7 +3248,7 @@ return 0;
 }
 extern "C"int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
 {
-char *strings = lbl_8030E598;
+const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -2971,7 +3347,6 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -3016,7 +3391,7 @@ return (RepairBackup *)self->data;
 }
 extern "C"int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
 {
-char *strings = lbl_8030E598;
+const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -3139,7 +3514,6 @@ return 1;
 
 /* ==== game/CardDataTransfer_UI.cpp (0x8006d308) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -3244,7 +3618,7 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 
 extern "C"int CardDataTransfer_UI(TestPage *self, int phase, int arg)
 {
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 InputPlayer *pl;
 if (phase == 0) {
 self->sub = 1;
@@ -3388,7 +3762,6 @@ return 1;
 
 /* ==== game/CardDataCheck_UI.cpp (0x8006db90) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -3488,7 +3861,7 @@ DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
 
 extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg)
 {
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 InputPlayer *pl;
 if (phase == 0) {
 self->sub = 1;
@@ -3628,7 +4001,6 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -3672,7 +4044,7 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
 {
-char *strings = lbl_8030E598;
+const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -3757,7 +4129,6 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -3801,7 +4172,7 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
 {
-char *strings = lbl_8030E598;
+const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -3880,7 +4251,6 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -3945,7 +4315,7 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_ReadWriteTest_Page(ReadWritePage *self, int phase, int arg)
 {
-char *strings = lbl_8030E598;
+const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->selection = 1;
 self->step = 0;
@@ -4044,7 +4414,6 @@ return 1;
 
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -4072,7 +4441,7 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
 {
-char *strings = lbl_8030E598;
+const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -4154,7 +4523,6 @@ return 1;
 /* ==== game/CardRW_TestTopMenu_Page.c (0x8006f608) ==== */
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -4162,7 +4530,6 @@ void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, 
 extern "C"{
 extern int g_printFontSent;
 extern const float lbl_806D2D44;
-extern const char CardRW_TestTopMenu_Page_rodata_80310118[], CardRW_TestTopMenu_Page_rodata_80310A0C[];
 
 
 void CardPrintJob_KickFontTransfer(void);
@@ -4248,10 +4615,10 @@ self->blink = 31;
 CardRW_ErrorDisplay(self, 1, 1, 0);
 self->blink = blink;
 if (self->blink <= 30)
-DrawText(self->text, 84, 264, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80310118);
+DrawText(self->text, 84, 264, 7, lbl_806D2D44, (const char *)&CardRW_TestTopMenu_Page_rodata_80310118);
 } else if (g_printFontSent == 0) {
 if (self->blink <= 30)
-DrawText(self->text, 154, 216, 7, lbl_806D2D44, CardRW_TestTopMenu_Page_rodata_80310A0C);
+DrawText(self->text, 154, 216, 7, lbl_806D2D44, (const char *)&CardRW_TestTopMenu_Page_rodata_80310A0C);
 } else {
 TestPage_DrawItems((TestPage *)self, g_cardRwTopItems, self->cursor + 1);
 }
@@ -4262,7 +4629,6 @@ return 1;
 
 /* ==== game/SpeakerTest_Page.cpp (0x8006fa1c) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -4293,7 +4659,7 @@ void ClSound_PlayBgmStream(int id, int arg);
 
 extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg)
 {
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 int streams[2] = { 5, 0 };
 InputPlayer *pl;
 if (phase == 0) {
@@ -4444,7 +4810,6 @@ return 1;
 
 /* ==== game/LampTest_Page.cpp (0x80070238) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -4514,7 +4879,6 @@ int adjustX;
 int adjustY;
 };
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -4600,7 +4964,7 @@ g_cameraTestImage = 0;
 
 extern "C"int CameraTest_Page(TestPage *self, int phase, int arg)
 {
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 CameraImage *img;
 InputPlayer *pl;
 if (phase == 0) {
@@ -4867,7 +5231,6 @@ C_REGION_END
 /* ==== game/LampTestIndiv_Page.cpp (0x800712d8) ==== */
 #pragma cplusplus on
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -4949,7 +5312,6 @@ return 1;
 
 /* ==== game/SwitchTest_Page.cpp (0x800715ac) ==== */
 extern "C" {
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -4964,7 +5326,6 @@ struct HandleCalib {
 extern "C" {
 extern unsigned short g_jvsOperatorBits[16];
 
-extern const char SwitchTest_Page_rodata_80310BF4[];
 extern const char lbl_806D2D94[4];
 extern const char lbl_806D2DAC[3];
 extern const char lbl_806D2DCC[3];
@@ -5055,7 +5416,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
             }
             DrawText(self->text, 0x15E, 0xC0, 7, 1.0f, lbl_806D2DCC, steer);
             if (steer >= 0x180) {
-                DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, SwitchTest_Page_rodata_80310BF4);
+                DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, (const char *)&SwitchTest_Page_rodata_80310BF4);
             }
             if (steer <= -0x180) {
                 DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, lbl_806D2E54);
@@ -5089,7 +5450,6 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
 
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -5114,7 +5474,7 @@ int SwitchTest_Page(TestPage *, int, int);
 
 extern "C"int HandleInitialize_Page(TestPage *self, int phase, int arg)
 {
-char *pool = lbl_8030E598;
+const char *pool = lbl_8030E598;
 int steer;
 int accel;
 int brake;
@@ -5188,15 +5548,12 @@ return 1;
 
 /* ==== game/MonitorTest_Page.cpp (0x80071e1c) ==== */
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-extern const char lbl_80310C74[];
-extern const char MonitorTest_Page_rodata_80310C90[];
 extern int g_bootCountdownFrames;
 int UI_PageDispatcher(TestPage *self, int phase);
 }
@@ -5245,9 +5602,9 @@ TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
 if (!MonitorTest_IsSettled()) {
 DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, lbl_80310C74, g_bootCountdownFrames / 60);
 } else if (self->cursor != 3) {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, MonitorTest_Page_rodata_80310C90);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, (const char *)&MonitorTest_Page_rodata_80310C90);
 } else if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, MonitorTest_Page_rodata_80310C90);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, (const char *)&MonitorTest_Page_rodata_80310C90);
 }
 }
 return 1;
@@ -5257,7 +5614,6 @@ return 1;
 /* ==== game/GameSetting.c (0x80072074) ==== */
 
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -5764,7 +6120,6 @@ C_REGION_END
 /* ==== game/GameTestTopMenu_Page.cpp (0x80073878) ==== */
 #pragma cplusplus on
 extern "C"{
-extern char lbl_8030E598[];
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
