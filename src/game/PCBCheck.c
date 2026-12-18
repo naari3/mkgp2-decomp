@@ -600,7 +600,9 @@ typedef struct CommStorage {
 
 #define PCBComm_ComputeSyncState_rodata_80312234 ((const CardPointers *)PCBComm_ComputeSyncState_rodata_80312234)
 extern int g_localPcbRole, g_currentSceneState;
-extern u8 PCBCheckRecv_data_806CEFC8;
+/* Clear until the first packet is taken: the sequence number starts
+ * counting from the second one. */
+u8 PCBCheckRecv_data_806CEFC8 = 1;
 /* Actual callee: no incoming arguments, r3 is a 15-bit integer. */
 extern int rand(void);
 /* Actual callee reads four pointer words through r3 and returns an integer. */
@@ -1986,7 +1988,6 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define g_pcbSyncReady g_pcbSyncReady
 #define g_ringReadIdx g_ringReadIdx
 #define g_backupData g_backupData
-#define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
 #define g_pcbLinkError g_pcbLinkError
 #define g_flowTitleActive g_flowTitleActive
@@ -2027,7 +2028,7 @@ struct Sync {
 extern "C" {
 extern BackupData g_backupData;
 extern u8 g_pcbCommEnabled, g_pcbLinkError, g_pcbSyncReady;
-extern u8 PCBCheckRecv_data_806CEFC8, g_flowTitleActive, g_confirmFlag, PCBComm_Init_bss_806D11AC;
+extern u8 g_flowTitleActive, g_confirmFlag, PCBComm_Init_bss_806D11AC;
 extern u8 g_isCommHost;
 extern int g_gameMode, g_myPcbId, g_ringReadIdx, g_ringWriteIdx;
 extern u32 PCBCheckRecv_bss_806D1188, g_pcbEntryPressed, g_pcbCreditChanged;
@@ -2122,7 +2123,6 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef g_pcbSyncReady
 #undef g_ringReadIdx
 #undef g_backupData
-#undef PCBCheckRecv_data_806CEFC8
 #undef PCBCheckRecv_bss_806D1188
 #undef g_pcbLinkError
 #undef g_flowTitleActive
@@ -2163,7 +2163,6 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define g_pcbSyncReady g_pcbSyncReady
 #define g_ringReadIdx g_ringReadIdx
 #define g_backupData g_backupData
-#define PCBCheckRecv_data_806CEFC8 lbl_806CEFC8_p23
 #define PCBCheckRecv_bss_806D1188 lbl_806D1188_p23
 #define g_pcbLinkError g_pcbLinkError
 #define g_flowTitleActive g_flowTitleActive
@@ -2375,7 +2374,6 @@ extern "C" int PCBComm_Init(void)
 #undef g_pcbSyncReady
 #undef g_ringReadIdx
 #undef g_backupData
-#undef PCBCheckRecv_data_806CEFC8
 #undef PCBCheckRecv_bss_806D1188
 #undef g_pcbLinkError
 #undef g_flowTitleActive

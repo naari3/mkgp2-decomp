@@ -562,9 +562,6 @@ game/clMenuInput.cpp:
 	.data       start:0x803FDF28 end:0x803FDF50
 	.sdata      start:0x806CEF58 end:0x806CEF68
 
-game/autodata/sdata_806CEF68.c:
-	.sdata      start:0x806CEF68 end:0x806CEF78
-
 game/autodata/data_803FDF50.c:
 	.data       start:0x803FDF50 end:0x803FE050
 
@@ -575,6 +572,10 @@ game/Backup.c:
 	extab       start:0x800082D8 end:0x80008358
 	extabindex  start:0x800211F4 end:0x800212B4
 	.text       start:0x80073F6C end:0x8007593C
+	.sdata      start:0x806CEF68 end:0x806CEF70
+
+game/autodata/sdata_806CEF70.c:
+	.sdata      start:0x806CEF70 end:0x806CEF78
 
 game/GameBoot_Init.cpp:
 	extab       start:0x80008358 end:0x80008360
@@ -701,14 +702,12 @@ game/TransitionEffect.cpp:
 	.sdata      start:0x806CEFA8 end:0x806CEFB8
 	.sdata2     start:0x806D2FD0 end:0x806D3060
 
-game/autodata/sdata_806CEFB8.c:
-	.sdata      start:0x806CEFB8 end:0x806CEFD0
-
 game/JyugemuFlag.cpp:
 	extab       start:0x800089FC end:0x80008A2C
 	extabindex  start:0x800216F8 end:0x80021728
 	.text       start:0x800806D4 end:0x80080B20
 	.rodata     start:0x80311DB0 end:0x80311DE9
+	.sdata      start:0x806CEFB8 end:0x806CEFC0
 	.sdata2     start:0x806D3060 end:0x806D3078
 
 game/JyugemuReverseFlag.cpp:
@@ -716,6 +715,7 @@ game/JyugemuReverseFlag.cpp:
 	extabindex  start:0x80021728 end:0x80021764
 	.text       start:0x80080B20 end:0x80081184
 	.rodata     start:0x80311DF0 end:0x80311E38
+	.sdata      start:0x806CEFC0 end:0x806CEFC8
 	.sdata2     start:0x806D3078 end:0x806D30A8
 
 game/CreditMgr.c:
@@ -731,6 +731,7 @@ game/PCBCheck.c:
 	.text       start:0x8008299C end:0x80086A0C
 	.rodata     start:0x80311E38 end:0x803123A0
 	.bss        start:0x805A5EC0 end:0x805AC290
+	.sdata      start:0x806CEFC8 end:0x806CEFD0
 	.sdata2     start:0x806D3148 end:0x806D31A8
 
 game/PcbConn.c:
@@ -800,9 +801,6 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.data       start:0x803FE480 end:0x803FE8D8
 	.sdata      start:0x806CEFE0 end:0x806CF008
 
-game/autodata/sdata_806CF008.c:
-	.sdata      start:0x806CF008 end:0x806CF130
-
 game/autodata/data_803FE8D8.c:
 	.data       start:0x803FE8D8 end:0x803FED70
 
@@ -815,6 +813,7 @@ game/PlayStats.c:
 	extab       start:0x80009280 end:0x800092C0
 	extabindex  start:0x80021D4C end:0x80021DAC
 	.text       start:0x8008CB3C end:0x8008E3E0
+	.sdata      start:0x806CF008 end:0x806CF010
 
 game/texPalette.cpp:
 	extab       start:0x800092C0 end:0x800092E8
@@ -831,6 +830,10 @@ game/OSAlloc_Game.c:
 	extabindex  start:0x80021DE8 end:0x80021DF4
 	.text       start:0x8008E9A0 end:0x8008F074
 	.rodata     start:0x80313048 end:0x803133E0
+	.sdata      start:0x806CF010 end:0x806CF018
+
+game/autodata/sdata_806CF018.c:
+	.sdata      start:0x806CF018 end:0x806CF130
 
 game/CardPrinterChecker_States.c:
 	extab       start:0x800092F0 end:0x80009310

@@ -2526,3 +2526,11 @@ type is an aggregate nobody has seen the second half of.
 An object nothing references is dropped by the linker with its unit: list it
 under `force_active` in config/GNLJ82/config.yml (a `force_active` word in
 symbols.txt is erased by the next build).
+
+More small .sdata owners (12-18): JyugemuFlag.cpp (two floats),
+JyugemuReverseFlag.cpp and PCBCheck.c (one flag byte each; the eight-byte
+size in symbols.txt was the unit padding), Backup.c (schedule gate bytes),
+PlayStats.c, OSAlloc_Game.c (`volatile int __OSCurrHeap = -1`).
+`g_texPaletteHeap` (-1, 0 at 0x806CEFA0) and the constants
+lbl_806D2FB0/lbl_806D2FB4 sit in extlib.cpp's link position, not
+texPalette.cpp's: left in autodata as the data of a file without code.

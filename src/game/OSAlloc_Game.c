@@ -50,11 +50,10 @@ extern HeapDesc *HeapArray;
 extern int NumHeaps;
 extern void *ArenaStart;
 extern void *ArenaEnd;
-extern volatile int __OSCurrHeap;
+volatile int __OSCurrHeap = -1;
 
 void DebugPrintf(const char *fmt, ...);
 
-#define __OSCurrHeap __OSCurrHeap
 
 #define InRange(cell, arenaStart, arenaEnd) \
     ((size_t)arenaStart <= (size_t)cell) && ((size_t)cell < (size_t)arenaEnd)

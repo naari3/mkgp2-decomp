@@ -7,7 +7,7 @@
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-extern unsigned char g_jyugemuReverseFlagEnabled[8];
+unsigned char g_jyugemuReverseFlagEnabled = 1;
 void __assert(const char *, int, const char *);
 HSD_JObj *Archive_GetRootJObj(void *);
 float (*KartDriver_GetKartRootMtx(void *))[4];
@@ -79,11 +79,11 @@ static inline void SetScale(HSD_JObj *j, Vec3 *scale) {
 static inline float FlagHeight(float y, float bob) { return y + bob; }
 
 void JyugemuReverseFlag::SetEnable(unsigned char enable) {
-    g_jyugemuReverseFlagEnabled[0] = enable;
+    g_jyugemuReverseFlagEnabled = enable;
 }
 
 JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
-    g_jyugemuReverseFlagEnabled[0] = 1;
+    g_jyugemuReverseFlagEnabled = 1;
     this->model = 0;
     this->phase = 1.0f;
     this->timer = 180;
@@ -109,7 +109,7 @@ int JyugemuReverseFlag::Tick() {
     Vec3 target, eye, direction;
     if (!this->model) return 0;
     if (!this->driver) return 0;
-    if (!g_jyugemuReverseFlagEnabled[0]) return 0;
+    if (!g_jyugemuReverseFlagEnabled) return 0;
     if (this->state == 1) {
         if (this->phase > 0.0f) {
             float step = 0.018f;
@@ -152,7 +152,7 @@ int JyugemuReverseFlag::Render() {
     if (this->phase >= 1.0f) {
         return 0;
     }
-    if (g_jyugemuReverseFlagEnabled[0] == 0) {
+    if (g_jyugemuReverseFlagEnabled == 0) {
         return 0;
     }
     Object_RenderJObjTree(model, 7);
