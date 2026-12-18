@@ -70,13 +70,13 @@ const float lbl_806DBE00[2] = {
 const char lbl_806DBE08[] = " ";
 /* text only: a string pool (strings back to back, the code points into it) */
 const char lbl_806DBE0C[8] =
-    "%d00\211~";
+    "%d00円";
 /* Shift-JIS text */
-const char lbl_806DBE14[8] = "\215\354\202\351";
+const char lbl_806DBE14[8] = "作る";
 /* Shift-JIS text */
-const char lbl_806DBE1C[8] = "\202\267\202\351";
+const char lbl_806DBE1C[8] = "する";
 const lbl_806DBE24_Pool lbl_806DBE24 = {
-    "\202\265\202\310\202\242"
+    "しない"
 };
 const char lbl_806DBE2C[] = "Please";
 const float lbl_806DBE34 = 244.0f;

@@ -1809,7 +1809,7 @@ extern "C" int DrawLinkErrorOverlay(void)
     tex.color = -1;
     TexMgr_SetPos(&tex, 202.0f, 210.0f);
     if (isJapanese() == 0) {
-        TexMgr_SetTexture(&tex, "\x8C" "W" "\x88" "\xF5" "\x82" "\xF0" "\x8C" "\xC4" "\x82" "\xF1" "\x82" "\xC5" "\x82" "\xAD" "\x82" "\xBE" "\x82" "\xB3" "\x82" "\xA2");
+        TexMgr_SetTexture(&tex, "係員を呼んでください");
     } else {
         TexMgr_SetTexture(&tex, "Please call an attendant.");
         TexMgr_SetPos(&tex, 102.0f, 210.0f);
@@ -1817,7 +1817,7 @@ extern "C" int DrawLinkErrorOverlay(void)
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
     TexMgr_SetPos(&tex, 178.0f, 242.0f);
     if (isJapanese() == 0) {
-        TexMgr_SetTexture(&tex, "\x92" "\xCA" "\x90" "M" "\x83" "G" "\x83" "\x89" "\x81" "[" "\x82" "\xAA" "\x94" "\xAD" "\x90" "\xB6" "\x82" "\xB5" "\x82" "\xDC" "\x82" "\xB5" "\x82" "\xBD");
+        TexMgr_SetTexture(&tex, "通信エラーが発生しました");
     } else {
         TexMgr_SetTexture(&tex, "   Link error occurred.");
         TexMgr_SetPos(&tex, 128.0f, 242.0f);

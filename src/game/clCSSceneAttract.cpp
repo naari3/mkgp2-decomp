@@ -2760,9 +2760,9 @@ inline void clCSPartsRanking::Update() {
     Draw2D_Sprite(0, 320.0f, 45.0f, 0x865, 0);
     Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + 0x76C, 0);
     if (isJapanese() == 1) {
-        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "TIME ATTACK\201@RANKING");
+        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "TIME ATTACK　RANKING");
     } else {
-        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "\203^\203C\203\200\203A\203^\203b\203N\201@\203\211\203\223\203L\203\223\203O");
+        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "タイムアタック　ランキング");
     }
     Draw2D_Sprite(0, 320.0f + slideL, 137.0f, 0x76A, 0);
     Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + 0x750, 0);

@@ -2083,6 +2083,8 @@ labels with #defines; plain literals now) and mapobject.
   `tools/words_to_strings.py FILE...` rewrites `TEXT_WORD` word arrays and
   `0x..` byte arrays that hold one padded string as literals (UTF-8 for
   Shift-JIS, checked by a cp932 round trip); build and check the DOL after.
+  `tools/sjis_literals.py FILE...` does the same for escaped literals
+  (`"\x83\x41..."`, `"\202\240"`); wide `L"..."` literals stay escaped.
 - **Open: strings and floats of one call pool in the other order.** In every
   test here (GC/1.3 to 2.7, with or without `-inline deferred`, variadic or
   not, float operand in an earlier statement or not) MWCC pools a

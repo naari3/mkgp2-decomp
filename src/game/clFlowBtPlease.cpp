@@ -121,25 +121,25 @@ public:
 #include "game/speed_curves.h"
 /* Character names for the ranking board: katakana and full-width roman
  * (Shift-JIS). The short ones (MARIO, WARIO, ...) are .sdata2 strings. */
-static const char nameLuigiKana[12] = "\x83\x8B\x83\x43\x81\x5B\x83\x57";
-static const char nameKinopioKana[12] = "\x83\x4C\x83\x6D\x83\x73\x83\x49";
-static const char nameDonkeyKana[12] = "\x83\x68\x83\x93\x83\x4C\x81\x5B";
-static const char nameYoshiKana[12] = "\x83\x88\x83\x62\x83\x56\x81\x5B";
-static const char namePacmanKana[12] = "\x83\x70\x83\x62\x83\x4E\x83\x7D\x83\x93";
-static const char nameMsPacmanKana[12] = "\x83\x7E\x83\x59\x83\x70\x83\x62\x83\x4E";
-static const char nameAkabeiKana[12] = "\x83\x41\x83\x4A\x83\x78\x83\x43";
-static const char nameWaluigiKana[12] = "\x83\x8F\x83\x8B\x83\x43\x81\x5B\x83\x57";
-static const char nameMametchiKana[12] = "\x82\xDC\x82\xDF\x82\xC1\x82\xBF";
-static const char nameMarioRoman[12] = "\x82\x6C\x82\x60\x82\x71\x82\x68\x82\x6E";
-static const char nameLuigiRoman[12] = "\x82\x6B\x82\x74\x82\x68\x82\x66\x82\x68";
-static const char nameWarioRoman[12] = "\x82\x76\x82\x60\x82\x71\x82\x68\x82\x6E";
-static const char namePeachRoman[12] = "\x82\x6F\x82\x64\x82\x60\x82\x62\x82\x67";
-static const char nameKingRoman[12] = "\x82\x6A\x82\x68\x82\x6D\x82\x66";
-static const char nameToadRoman[12] = "\x82\x73\x82\x6E\x82\x60\x82\x63";
-static const char nameYoshiRoman[12] = "\x82\x78\x82\x6E\x82\x72\x82\x67\x82\x68";
-static const char nameMsPacmanRoman[12] = "\x82\x6C\x82\x93\x81\x44\x82\x6F";
-static const char nameWaluigiRoman[12] = "\x82\x76\x82\x60\x82\x6B\x82\x74";
-static const char nameMametchiRoman[12] = "\x82\x6C\x82\x60\x82\x6C\x82\x64";
+static const char nameLuigiKana[12] = "ルイージ";
+static const char nameKinopioKana[12] = "キノピオ";
+static const char nameDonkeyKana[12] = "ドンキー";
+static const char nameYoshiKana[12] = "ヨッシー";
+static const char namePacmanKana[12] = "パックマン";
+static const char nameMsPacmanKana[12] = "ミズパック";
+static const char nameAkabeiKana[12] = "アカベイ";
+static const char nameWaluigiKana[12] = "ワルイージ";
+static const char nameMametchiKana[12] = "まめっち";
+static const char nameMarioRoman[12] = "ＭＡＲＩＯ";
+static const char nameLuigiRoman[12] = "ＬＵＩＧＩ";
+static const char nameWarioRoman[12] = "ＷＡＲＩＯ";
+static const char namePeachRoman[12] = "ＰＥＡＣＨ";
+static const char nameKingRoman[12] = "ＫＩＮＧ";
+static const char nameToadRoman[12] = "ＴＯＡＤ";
+static const char nameYoshiRoman[12] = "ＹＯＳＨＩ";
+static const char nameMsPacmanRoman[12] = "Ｍｓ．Ｐ";
+static const char nameWaluigiRoman[12] = "ＷＡＬＵ";
+static const char nameMametchiRoman[12] = "ＭＡＭＥ";
 static const char rankingEmptyName[12] = "";
 static const RankingPlacement rankingPlacements[4] = {
     { -8.2f, 1.5f, 3.0f, -34.2f, 1.5f, 3.0f, 20.0f, -20.0f },
