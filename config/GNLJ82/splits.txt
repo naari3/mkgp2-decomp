@@ -2050,7 +2050,7 @@ game/RivalRun.c:
 	.sdata2     start:0x806D7378 end:0x806D7380
 
 game/autodata/sdata2_806D7380.c:
-	.sdata2     start:0x806D7380 end:0x806D73E8
+	.sdata2     start:0x806D7380 end:0x806D73E0
 
 game/Cull_SphereInFrustum.cpp:
 	extab       start:0x8000D228 end:0x8000D268
@@ -2058,6 +2058,7 @@ game/Cull_SphereInFrustum.cpp:
 	.text       start:0x801375D8 end:0x80138CE4
 	.bss        start:0x80677CB8 end:0x80677CC8
 	.sbss       start:0x806D1518 end:0x806D1528
+	.sdata2     start:0x806D73E0 end:0x806D73E8
 
 game/CoinSystem.c:
 	extab       start:0x8000D268 end:0x8000D328

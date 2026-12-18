@@ -5,7 +5,7 @@
  * 0x80138CE4..0x80139898: course object activation and the per-frame update/draw.
  *
  * Split from CourseObjects_801375D8.cpp: the target has two separate 0.0f pool
- * entries (lbl_806D73E0 used only before 0x80138CE4, 0.0f only from here
+ * entries (the one at 0x806D73E0 used only before 0x80138CE4, 0.0f only from here
  * on), and MWCC pools every 0.0f literal of one TU into a single constant, so
  * this was an original TU boundary.
  */
