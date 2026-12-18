@@ -520,70 +520,28 @@ const ClSoundDef g_soundDefs[490] = {
     { 0x202, 0x15, 2, { 0, 0 }, 200.0f, 1200.0f, 0xCB, 0, 0x2000, 0x1E, 0, { 0, 0 }, 0 },
     { 0x1FA, 0x15, 2, { 0, 0 }, 200.0f, 1200.0f, 0xCB, 0, 0x2000, 0x1E, 0, { 0, 0 }, 0 }
 };
-const char lbl_8037CAEC[] = "bgm01_demoL.dsp";
-const char lbl_8037CAFC[] = "bgm01_demoR.dsp";
-const char lbl_8037CB0C[] = "bgm03_sysSltL.dsp";
-const char lbl_8037CB20[] = "bgm03_sysSltR.dsp";
-const char lbl_8037CB34[] = "bgm07_sysendL.dsp";
-const char lbl_8037CB48[] = "bgm07_sysendR.dsp";
-const char lbl_8037CB5C[] = "bgm08_chasysL.dsp";
-const char lbl_8037CB70[] = "bgm08_chasysR.dsp";
-const char lbl_8037CB84[] = "bgm09_chagamL.dsp";
-const char lbl_8037CB98[] = "bgm09_chagamR.dsp";
-const char lbl_8037CBAC[] = "bgm11_stg1_1L.dsp";
-const char lbl_8037CBC0[] = "bgm11_stg1_1R.dsp";
-const char lbl_8037CBD4[] = "bgm11_stg1_1sL.dsp";
-const char lbl_8037CBE8[] = "bgm11_stg1_1sR.dsp";
-const char lbl_8037CBFC[] = "bgm13_stg2_1L.dsp";
-const char lbl_8037CC10[] = "bgm13_stg2_1R.dsp";
-const char lbl_8037CC24[] = "bgm13_stg2_1sL.dsp";
-const char lbl_8037CC38[] = "bgm13_stg2_1sR.dsp";
-const char lbl_8037CC4C[] = "bgm15_stg3_1L.dsp";
-const char lbl_8037CC60[] = "bgm15_stg3_1R.dsp";
-const char lbl_8037CC74[] = "bgm15_stg3_1sL.dsp";
-const char lbl_8037CC88[] = "bgm15_stg3_1sR.dsp";
-const char lbl_8037CC9C[] = "bgm17_stg4_1L.dsp";
-const char lbl_8037CCB0[] = "bgm17_stg4_1R.dsp";
-const char lbl_8037CCC4[] = "bgm17_stg4_1sL.dsp";
-const char lbl_8037CCD8[] = "bgm17_stg4_1sR.dsp";
-const char lbl_8037CCEC[] = "bgm19_stg5_1L.dsp";
-const char lbl_8037CD00[] = "bgm19_stg5_1R.dsp";
-const char lbl_8037CD14[] = "bgm19_stg5_1sL.dsp";
-const char lbl_8037CD28[] = "bgm19_stg5_1sR.dsp";
-const char lbl_8037CD3C[] = "bgm21_stg6_1L.dsp";
-const char lbl_8037CD50[] = "bgm21_stg6_1R.dsp";
-const char lbl_8037CD64[] = "bgm21_stg6_1sL.dsp";
-const char lbl_8037CD78[] = "bgm21_stg6_1sR.dsp";
-const char lbl_8037CD8C[] = "bgm22_stg7L.dsp";
-const char lbl_8037CD9C[] = "bgm22_stg7R.dsp";
-const char lbl_8037CDAC[] = "bgm22_stg7sL.dsp";
-const char lbl_8037CDC0[] = "bgm22_stg7sR.dsp";
-const char lbl_8037CDD4[] = "bgm23_stg8L.dsp";
-const char lbl_8037CDE4[] = "bgm23_stg8R.dsp";
-const char lbl_8037CDF4[] = "bgm23_stg8sL.dsp";
-const char lbl_8037CE08[] = "bgm23_stg8sR.dsp";
 const char *const kBgmDspFilenameTable[42] = {
-    lbl_8037CAEC, lbl_8037CAFC,
-    lbl_8037CB0C, lbl_8037CB20,
-    lbl_8037CB34, lbl_8037CB48,
-    lbl_8037CB5C, lbl_8037CB70,
-    lbl_8037CB84, lbl_8037CB98,
-    lbl_8037CBAC, lbl_8037CBC0,
-    lbl_8037CBD4, lbl_8037CBE8,
-    lbl_8037CBFC, lbl_8037CC10,
-    lbl_8037CC24, lbl_8037CC38,
-    lbl_8037CC4C, lbl_8037CC60,
-    lbl_8037CC74, lbl_8037CC88,
-    lbl_8037CC9C, lbl_8037CCB0,
-    lbl_8037CCC4, lbl_8037CCD8,
-    lbl_8037CCEC, lbl_8037CD00,
-    lbl_8037CD14, lbl_8037CD28,
-    lbl_8037CD3C, lbl_8037CD50,
-    lbl_8037CD64, lbl_8037CD78,
-    lbl_8037CD8C, lbl_8037CD9C,
-    lbl_8037CDAC, lbl_8037CDC0,
-    lbl_8037CDD4, lbl_8037CDE4,
-    lbl_8037CDF4, lbl_8037CE08
+    "bgm01_demoL.dsp", "bgm01_demoR.dsp",
+    "bgm03_sysSltL.dsp", "bgm03_sysSltR.dsp",
+    "bgm07_sysendL.dsp", "bgm07_sysendR.dsp",
+    "bgm08_chasysL.dsp", "bgm08_chasysR.dsp",
+    "bgm09_chagamL.dsp", "bgm09_chagamR.dsp",
+    "bgm11_stg1_1L.dsp", "bgm11_stg1_1R.dsp",
+    "bgm11_stg1_1sL.dsp", "bgm11_stg1_1sR.dsp",
+    "bgm13_stg2_1L.dsp", "bgm13_stg2_1R.dsp",
+    "bgm13_stg2_1sL.dsp", "bgm13_stg2_1sR.dsp",
+    "bgm15_stg3_1L.dsp", "bgm15_stg3_1R.dsp",
+    "bgm15_stg3_1sL.dsp", "bgm15_stg3_1sR.dsp",
+    "bgm17_stg4_1L.dsp", "bgm17_stg4_1R.dsp",
+    "bgm17_stg4_1sL.dsp", "bgm17_stg4_1sR.dsp",
+    "bgm19_stg5_1L.dsp", "bgm19_stg5_1R.dsp",
+    "bgm19_stg5_1sL.dsp", "bgm19_stg5_1sR.dsp",
+    "bgm21_stg6_1L.dsp", "bgm21_stg6_1R.dsp",
+    "bgm21_stg6_1sL.dsp", "bgm21_stg6_1sR.dsp",
+    "bgm22_stg7L.dsp", "bgm22_stg7R.dsp",
+    "bgm22_stg7sL.dsp", "bgm22_stg7sR.dsp",
+    "bgm23_stg8L.dsp", "bgm23_stg8R.dsp",
+    "bgm23_stg8sL.dsp", "bgm23_stg8sR.dsp"
 };
 const lbl_8037CEC4_Pool lbl_8037CEC4 = {
     { 0.0f, 0.0f, 0.0f },
