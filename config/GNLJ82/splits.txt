@@ -3900,13 +3900,11 @@ game/clCrsDisp.cpp:
 	.sdata      start:0x806D0478 end:0x806D0488
 	.sdata2     start:0x806DAF40 end:0x806DAF60
 
-game/autodata/rodata_803C4E50.c:
-	.rodata     start:0x803C4E50 end:0x803C4E60
-
 game/FlashFx.cpp:
 	extab       start:0x8001AA90 end:0x8001AB40
 	extabindex  start:0x8002A224 end:0x8002A26C
 	.text       start:0x80219FF4 end:0x8021A430
+	.rodata     start:0x803C4E50 end:0x803C4E60
 	.sdata2     start:0x806DAF60 end:0x806DAF78
 
 game/ObjGroup.c:
