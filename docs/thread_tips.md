@@ -2845,6 +2845,12 @@ sits in front of the first function's own constants is a dropped function.
   follow it, which drops those compiler copies from the link. A unit whose
   .data now starts on an 8-byte boundary must leave DATA_ALIGN4(_WEAK)_TUS
   in configure.py.
+- Code that reaches a table as `base + 0x630` from the first object of its
+  unit's section is often the compiler's own addressing of `static` data:
+  ShellPile.c defines its blocks as `static ShellPilePieceDef` /
+  `static ShellPileConfig` and writes `cfg = &sPile38`, which compiles to
+  the same base-plus-offset code. It does not always hold: making
+  ClSound's BGM table static and naming it added an instruction.
 - When an autodata file loses its last object that another unit names, the
   linker drops the whole file: CardUnpackLegacy's messages (`lbl_803175A0`,
   now defined in CardUnpackLegacy.cpp, addressed only as an offset from

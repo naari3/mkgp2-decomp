@@ -1110,18 +1110,17 @@ game/VSModeIntro.cpp:
 game/autodata/sdata2_806D4910.c:
 	.sdata2     start:0x806D4910 end:0x806D4DE8
 
-game/autodata/sdata_806CF1C0.c:
-	.sdata      start:0x806CF1C0 end:0x806CF228
-
-game/autodata/data_8040F168.c:
-	.data       start:0x8040F168 end:0x80411458
-
 game/ItemRes_LookupDatPathByKey.c:
 	.text       start:0x800A58A0 end:0x800A59F0
 	.rodata     start:0x80322200 end:0x80324B10
 
-game/autodata/rodata_80324B10.c:
+game/SpecialFaceTables.c:
 	.rodata     start:0x80324B10 end:0x80324B98
+	.data       start:0x8040F168 end:0x80411458
+	.sdata      start:0x806CF1C0 end:0x806CF1E8
+
+game/autodata/sdata_806CF1E8.c:
+	.sdata      start:0x806CF1E8 end:0x806CF228
 
 game/RankLog.cpp:
 	extab       start:0x80009CC4 end:0x80009E04

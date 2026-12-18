@@ -452,7 +452,7 @@ int ShadowTree_GetDObjCount(void *);
 void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);
 void *CourseVariantTableLookup();
 void ShadowAreaMgr_GetOrCreate(void *);
-extern void *CourseScene_Load_rodata_80324B10[][2];
+extern void *const g_specialFaceGroupsByCup[][2];
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }
 void *operator new(size_t);
@@ -788,7 +788,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     self->collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(self->collision->collision, 0);
     ProcessSystemTick(0);
-    clPlaneHitManager_Create(CourseScene_Load_rodata_80324B10[g_cupId][g_longRoundFlag], 0);
+    clPlaneHitManager_Create(g_specialFaceGroupsByCup[g_cupId][g_longRoundFlag], 0);
     Collision_RegisterSpecialFaces();
     ProcessSystemTick(0);
     self->zoneVisibility = new ZoneVisibility(self->models[0]);
