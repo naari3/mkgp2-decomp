@@ -1000,8 +1000,6 @@ extern const char lbl_8031DC4C[];
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_courseVariantIdx;
-extern const float lbl_806D4790;
-extern const float lbl_806D4794;
 
 extern void *Block2[];
 extern void *mario_handle_dat[];
@@ -4772,7 +4770,7 @@ struct RaceContextArray {
 extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */
-volatile LatestResult g_latestRaceResult;
+LatestResult g_latestRaceResult;
 unsigned char g_displayContextBanks[0x20000]; /* four 0x8000 banks */
 #include "game/types/PlayerData.h"
 PlayerData g_playerData;
@@ -4793,7 +4791,7 @@ public:
     clGame();
     virtual ~clGame();
 };
-static inline void SetDefaultCourseParameters(void);
+static inline void SetDefaultCourseParams(void);
 C_REGION_BEGIN
 /* ==== RaceContext_EnsureSingleton.c ==== */
 #include "game/singleton.h"
@@ -4841,8 +4839,8 @@ extern BackupData g_backupData;
 }
 
 
-/* fakematch (permuter): retain the slot and rank temporaries when the default
- * course reset is inlined. natural: call the course reset with cup 1. */
+/* fakematch (pragma): the inlined default reset needs its local `longRound`
+ * kept as a variable; see SetDefaultCourseParams. */
 #pragma opt_dead_assignments off
 #define RACE_SLOTS ((RaceKartSlot *)g_raceKartSlots)
 clGame::clGame() {
@@ -4859,7 +4857,7 @@ clGame::clGame() {
     }
 
     g_timerModeEnabled = 1;
-    SetDefaultCourseParameters();
+    SetDefaultCourseParams();
 
     g_ccClass = 0;
     slot = 0;
@@ -4970,8 +4968,6 @@ void ProcessSystemTick(void) {
  * then applies the default course (SetDefaultCourseParameters), which on the
  * first call also resets the ranking table. */
 
-extern const float lbl_806D4790; /* 0.0 */
-extern const float lbl_806D4798; /* 1000.0 */
 
 extern unsigned char g_cardUse;
 extern unsigned char lbl_806D12AE;
@@ -4980,8 +4976,8 @@ extern unsigned char g_playConfirmed;
 extern int g_raceCounter;
 extern int g_rankSlotCount;
 extern unsigned char g_allCupsComplete[3];
-extern volatile unsigned char g_courseRanksInitialized;
-extern void *volatile g_raceResultLatest;
+extern unsigned char g_courseRanksInitialized;
+extern void *g_raceResultLatest;
 extern int SetCourseParams_data_806CF10C;
 extern unsigned char g_namCamFlag;
 extern unsigned char g_isCommHost;
@@ -5023,14 +5019,14 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 }
 
 #pragma push
-/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
- * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
+/* fakematch (pragma): the inlined default reset needs its local `longRound`
+ * kept as a variable; see SetDefaultCourseParams. */
 #pragma opt_dead_assignments off
 void RaceFlow_ResetState_FullColdInit(void)
 {
     memset(&g_playerData, 0, 0x1DC);
     PlayerData_Reset(&g_playerData, 1);
-    ResetCourseRanks(g_rankSlots, lbl_806D4790, 1);
+    ResetCourseRanks(g_rankSlots, 0.0f, 1);
     TaPassword_Clear();
 
     g_cardUse = 0;
@@ -5044,7 +5040,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_localPcbRole = 0;
     g_consecutiveWinsTier = 0;
     g_playConfirmed = 0;
-    SetDefaultCourseParameters();
+    SetDefaultCourseParams();
 
     g_ccClass = 0;
     g_nonFirstFinishFlag = 0;
@@ -5053,7 +5049,6 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_allCupsComplete[1] = 0;
     g_allCupsComplete[2] = 0;
 }
-
 #pragma pop
 
 
@@ -5100,16 +5095,82 @@ C_REGION_END
 
 extern "C" {
 
-extern const float lbl_806D4798;
-
-#pragma push
-/* fakematch (permuter): preserve the registers and ordered loads used by the lap reset.
- * natural: initialize each lap to zero and 1000.0f and reset the rank entries. */
-#pragma opt_dead_assignments off
-/* fakematch (permuter): share the loop index with the following lap reset.
- * natural: reset the eight kart slots with a local index. */
-static inline void ResetCourseKarts(int cup, int longRound, int variant, int reverse, int &i)
+/* SetCourseParams and the default reset below are two copies of one
+ * routine in the image; they differ in how the compiler numbered their
+ * locals, which the declaration order here reproduces. */
+static inline void SetDefaultCourseParams(void)
 {
+    int i;
+
+    g_cupId = 1;
+    g_longRoundFlag = 0;
+    g_courseVariantIdx = 0;
+    g_reverseRoundFlag = 0;
+    for (i = 0; i < 8; ++i) {
+        g_raceKartSlots[i].driverId = -1;
+        g_raceKartSlots[i].charId = -1;
+        g_raceKartSlots[i].field8 = 1;
+        g_raceKartSlots[i].items[0] = 0x24;
+        g_raceKartSlots[i].items[1] = 0x25;
+        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].kartVariant = 0;
+#ifdef __MWERKS__
+        g_raceSlotCounters[i] = 0;
+#else
+        {
+            /* Only four counters exist: this eight-word clear runs on into
+             * the first four words of the rank table that follows them. */
+            unsigned char *counter = i < 4
+                ? (unsigned char *)g_raceSlotCounters + 4 * i
+                : (unsigned char *)g_rankSlots + 4 * (i - 4);
+            for (int byte = 0; byte < 4; ++byte) {
+                counter[byte] = 0;
+            }
+        }
+#endif
+    }
+    if (g_cupId >= 0 && g_longRoundFlag >= 0) {
+        g_raceStarted = 0;
+    }
+    SetCourseParams_data_806CF10C = 0;
+    if (!g_courseRanksInitialized) {
+        RankEntry *p = g_raceResultRankEntries[0];
+        RankSlot *rank = g_rankSlots;
+        int longRound;
+
+        for (i = 0; i < 5; ++i, ++p) {
+            p->a = 0;
+            p->b = 0;
+            p->score = 0.0f;
+            p->time = 1000.0f;
+        }
+        longRound = 1;
+        for (i = 0; i < 5; ++i, ++p) {
+            p->a = 0;
+            p->b = longRound;
+            p->score = 0.0f;
+            p->time = 1000.0f;
+        }
+        g_latestRaceResult.entry.a = 0;
+        g_latestRaceResult.entry.b = 0;
+        g_latestRaceResult.entry.score = 0.0f;
+        g_latestRaceResult.entry.time = 1000.0f;
+        g_raceResultLatest = (void *)4;
+        g_courseRanksInitialized = 1;
+        ResetCourseRanks(rank, 0.0f, 1);
+    }
+}
+
+int SetCourseParams(int cup, int longRound, int variant, int reverse)
+{
+    int i;
+
+    if (cup < 0 || cup >= 17) {
+        return 0;
+    }
+    if (longRound < 0 || longRound >= 2) {
+        return 0;
+    }
     g_cupId = cup;
     g_longRoundFlag = longRound;
     g_courseVariantIdx = variant;
@@ -5125,112 +5186,51 @@ static inline void ResetCourseKarts(int cup, int longRound, int variant, int rev
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
 #else
-        /* This eight-word clear crosses from the four counters into the
-         * first four words of the adjacent rank table in the game image. */
-        unsigned char *counter = i < 4
-            ? (unsigned char *)g_raceSlotCounters + 4 * i
-            : (unsigned char *)g_rankSlots + 4 * (i - 4);
-        for (int byte = 0; byte < 4; ++byte) {
-            counter[byte] = 0;
+        {
+            /* Only four counters exist: this eight-word clear runs on into
+             * the first four words of the rank table that follows them. */
+            unsigned char *counter = i < 4
+                ? (unsigned char *)g_raceSlotCounters + 4 * i
+                : (unsigned char *)g_rankSlots + 4 * (i - 4);
+            for (int byte = 0; byte < 4; ++byte) {
+                counter[byte] = 0;
+            }
         }
 #endif
     }
     if (g_cupId >= 0 && g_longRoundFlag >= 0) {
         g_raceStarted = 0;
     }
-}
-
-int SetCourseParams(int cup, int longRound, int variant, int reverse)
-{
-    int i;
-
-    if (cup < 0 || cup >= 17) {
-        return 0;
-    }
-    if (longRound < 0 || longRound >= 2) {
-        return 0;
-    }
-    ResetCourseKarts(cup, longRound, variant, reverse, i);
     SetCourseParams_data_806CF10C = 0;
     if (!g_courseRanksInitialized) {
         RankSlot *rank = g_rankSlots;
-        volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
-        float limit, zero;
-        int enabled = 1;
+        RankEntry *p = g_raceResultRankEntries[0];
 
-        lap[0].a = 0;
-        zero = *(volatile const float *)&lbl_806D4790;
-        lap[0].b = 0;
-        limit = *(volatile const float *)&lbl_806D4798;
-        lap[0].score = zero;
-        lap[0].time = limit;
-        for (i = 1; i < 5; ++i) {
-            lap[i].a = 0;
-            lap[i].b = 0;
-            lap[i].score = zero;
-            lap[i].time = limit;
+        for (i = 0; i < 5; ++i, ++p) {
+            p->a = 0;
+            p->b = 0;
+            p->score = 0.0f;
+            p->time = 1000.0f;
         }
-        for (i = 5; i < 10; i++) {
-            lap[i].a = 0;
-            lap[i].b = enabled;
-            lap[i].score = zero;
-            lap[i].time = limit;
+        for (i = 1; i <= 5; ++i, ++p) {
+            p->a = 0;
+            p->b = 1;
+            p->score = 0.0f;
+            p->time = 1000.0f;
         }
         g_latestRaceResult.entry.a = 0;
         g_latestRaceResult.entry.b = 0;
-        g_latestRaceResult.entry.score = zero;
-        g_latestRaceResult.entry.time = limit;
+        g_latestRaceResult.entry.score = 0.0f;
+        g_latestRaceResult.entry.time = 1000.0f;
         g_raceResultLatest = (void *)4;
-        g_courseRanksInitialized = enabled;
-        ResetCourseRanks(rank, zero, enabled);
+        g_courseRanksInitialized = 1;
+        ResetCourseRanks(rank, 0.0f, 1);
     }
     return 1;
 }
 
 
-static inline void ResetDefaultLap(volatile RankEntry *lap, int enabled, float zero, float limit)
-{
-    lap->a = 0;
-    lap->b = enabled;
-    lap->score = zero;
-    lap->time = limit;
 }
-
-/* The constructor inlines the default course reset. Its lap loads and rank
- * stores use a different register order from the parameterized entry point. */
-static inline void SetDefaultCourseParameters(void)
-{
-    int i;
-
-    ResetCourseKarts(1, 0, 0, 0, i);
-    SetCourseParams_data_806CF10C = 0;
-    if (!g_courseRanksInitialized) {
-        volatile RankEntry *lap = (RankEntry *)g_raceResultRankEntries;
-        RankSlot *rank = g_rankSlots;
-        float zero, limit;
-        int enabled = 1;
-
-        lap[0].a = 0;
-        zero = *(volatile const float *)&lbl_806D4790;
-        lap[0].b = 0;
-        limit = *(volatile const float *)&lbl_806D4798;
-        lap[0].score = zero;
-        lap[0].time = limit;
-        for (i = 1; i < 5; ++i) {
-            ResetDefaultLap(&lap[i], 0, zero, limit);
-        }
-        for (i = 5; i < 10; i++) {
-            ResetDefaultLap(&lap[i], enabled, zero, limit);
-        }
-        ResetDefaultLap(&g_latestRaceResult.entry, 0, zero, limit);
-        g_raceResultLatest = (void *)4;
-        g_courseRanksInitialized = enabled;
-        ResetCourseRanks(rank, zero, 1);
-    }
-}
-
-}
-#pragma pop
 
 #undef g_raceKartSlots
 #undef g_raceSlotCounters
@@ -8307,10 +8307,10 @@ int GetStartPosition(int i, float *x, float *y, float *z)
 float GetCourseStartYaw(void)
 {
     if (g_cupId < 0) {
-        return lbl_806D4790;
+        return 0.0f;
     }
     if (g_longRoundFlag < 0) {
-        return lbl_806D4790;
+        return 0.0f;
     }
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startYaw;
 }
@@ -8514,7 +8514,7 @@ int RaceResult_InsertSortedRank(int a, int b, float score, float time)
     e = (RankEntry *)((unsigned char *)g_raceResultRankEntries + off);
 
     for (i = 0; i < 5; i++) {
-        if (lbl_806D4790 == e[i].time || time <= e[i].time) {
+        if (0.0f == e[i].time || time <= e[i].time) {
             break;
         }
     }
@@ -8702,8 +8702,8 @@ void ItemUse_ResetAllKartUseSlots(void)
         s->flag18 = 0;
         s->flag19 = 0;
         s->icon = 0;
-        s->value20 = lbl_806D4790;
-        s->value24 = lbl_806D4790;
+        s->value20 = 0.0f;
+        s->value24 = 0.0f;
         s->enabled = 1;
     }
     g_rankSlotCount = 0;
@@ -8764,13 +8764,13 @@ int Input_IsItemButtonPressed(int buttons)
 float RaceScene_GetPerspFovyForCup(void)
 {
     if (g_cupId < 0) {
-        return lbl_806D4790;
+        return 0.0f;
     }
     if (g_longRoundFlag < 0) {
-        return lbl_806D4790;
+        return 0.0f;
     }
     if (g_courseVariantIdx < 0) {
-        return lbl_806D4790;
+        return 0.0f;
     }
     switch (g_cupId) {
     case 2:
@@ -8784,7 +8784,7 @@ float RaceScene_GetPerspFovyForCup(void)
     case 6:
         return g_cupFarPlanes6[g_longRoundFlag][g_courseVariantIdx];
     }
-    return lbl_806D4794;
+    return 65535.0f;
 }
 
 /* ==== TaMode_GetDemoCameraBookend ==== */

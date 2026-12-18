@@ -41,7 +41,7 @@ void SetupBgSprites(int);
 void SpriteSystem_EnsureInit(void);
 void Sprite_SetAnimParam(void *spr, int a, int b);
 void SpriteAnim_Preload(void *spr);
-void FlowCaption_Decide(int);
+void FlowCaption_Decide(short);
 void FlowCaption_Open(int, int, int);
 int RoundTiles_SetState(clFlowRound *self, int i, int flag);
 extern int g_ccClass;

@@ -113,7 +113,7 @@ void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 void SprSlot_Create(int,int,int,int,int); void SprSlot_SetPos(float,float); void SprSlot_Commit();
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void SpriteAnim_Draw(void*);
 void RumbleUpdate(); void SetRumbleOutput(unsigned int,unsigned char);
-void PlaySelectChangeSE(); int FlowGuide_Close(); int FlowCaption_Close(int);
+void PlaySelectChangeSE(); int FlowGuide_Close(); int FlowCaption_Close(short);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 int Sprite_AdvanceAnim(Sprite*,float);
 void DestroyRumbleController(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
