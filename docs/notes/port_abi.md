@@ -827,9 +827,9 @@ Changed, all byte-identical under MWCC:
   written as `(void *)TEXT_WORD(kind, variant, 0xFF, 0xFF)`; the terminator
   word stays `0xFFFFFFFF` and the CourseZone `int` kinds stay plain numbers.
   All of them are still writable data.
-- `src/game/autodata/data_8041EEC0.c`: shell pile configuration blocks
-  (readers `ShellPile_Spawn.c`, `ShellPilePiece_Tick.c` take a name string at
-  +1 and bytes at +0x80..0x82): 12 words to `TEXT_WORD`.
+- Shell pile configuration blocks (ex `src/game/autodata/data_8041EEC0.c`):
+  now typed `ShellPilePieceDef` / `ShellPileConfig` statics in
+  `src/game/ShellPile.c`, read by name, so nothing is word-packed any more.
 - `JointTracks_rodata_803EB3DC`, `DNStartDino_tail_rodata_803D6850`: nine
   track pointers followed by six inline keys. The key frames are 16-bit, so
   they use the new `HALF_WORDS(a, b)` in `include/game/types/text_word.h`

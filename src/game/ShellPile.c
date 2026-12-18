@@ -3,12 +3,102 @@
 #include "game/types/ShellPileConfig.h"
 #include "game/types/Vec.h"
 
+/* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
+/* item kind 0x37 (ShellPile_data_8041EEC0) */
+static ShellPilePieceDef sPieces37[18] = {
+    { "item_hahen_taru_futa_joint", { -1.85f, 0.0f, 0.0f }, 0.0f },
+    { "item_hahen_taru_futa_joint", { 1.85f, 0.0f, 0.0f }, 0.0f },
+    { "item_hahen_taru1_joint", { 0.0722f, 1.412f, 0.3451f }, 0.0f },
+    { "item_hahen_taru1_joint", { 0.0722f, -0.3451f, 1.412f }, 90.0f },
+    { "item_hahen_taru1_joint", { 0.0722f, -1.412f, -0.3451f }, -180.0f },
+    { "item_hahen_taru1_joint", { 0.0722f, 0.3451f, -1.412f }, -90.0f },
+    { "item_hahen_taru2_joint", { 1.3688f, 0.8582f, 0.8582f }, 0.0f },
+    { "item_hahen_taru2_joint", { 1.3688f, -0.8582f, 0.8582f }, 90.0f },
+    { "item_hahen_taru2_joint", { 1.3688f, -0.8582f, -0.8582f }, -180.0f },
+    { "item_hahen_taru2_joint", { 1.3688f, 0.8582f, -0.8582f }, -90.0f },
+    { "item_hahen_taru3_joint", { -0.1078f, 0.3361f, 1.49f }, 0.0f },
+    { "item_hahen_taru3_joint", { -0.1078f, -1.49f, 0.3361f }, 90.0f },
+    { "item_hahen_taru3_joint", { -0.1078f, -0.3361f, -1.49f }, -180.0f },
+    { "item_hahen_taru3_joint", { -0.1078f, 1.49f, -0.3361f }, -90.0f },
+    { "item_hahen_taru4_joint", { -0.5562f, 1.0339f, 0.9682f }, 0.0f },
+    { "item_hahen_taru4_joint", { -0.5562f, -0.9682f, 1.0339f }, 90.0f },
+    { "item_hahen_taru4_joint", { -0.5562f, -1.0339f, -0.9682f }, -180.0f },
+    { "item_hahen_taru4_joint", { -0.5562f, 0.9682f, -1.0339f }, -90.0f }
+};
+static ShellPileConfig sPile37 = { 59, "item_center_taru_joint", "item_taru_joint", 18, 1, { 0 }, sPieces37, 1.0f };
+/* item kind 0x38 (lbl_8041F57C) */
+static ShellPilePieceDef sPieces38[8] = {
+    { "item_hahen_1_joint", { -0.8641f, 2.4943f, 0.349f }, 0.0f },
+    { "item_hahen_2_joint", { -0.3348f, -2.3975f, -1.5395f }, 0.0f },
+    { "item_hahen_3_joint", { 1.2224f, 1.9378f, 0.7083f }, 0.0f },
+    { "item_hahen_4_joint", { 1.8905f, -1.0804f, 1.1595f }, 0.0f },
+    { "item_hahen_5_joint", { -0.791f, 0.6837f, 1.8665f }, 0.0f },
+    { "item_hahen_6_joint", { -1.6972f, -1.9877f, 0.9294f }, 0.0f },
+    { "item_hahen_7_joint", { 1.1099f, 0.0561f, -1.8731f }, 0.0f },
+    { "item_hahen_8_joint", { -1.5214f, 1.1684f, -0.9563f }, 0.0f }
+};
+static ShellPileConfig sPile38 = { 60, "item_center_joint", "item_goro_egg_joint", 8, 1, { 0 }, sPieces38, 1.0f };
+/* item kind 0x77 (lbl_8041F8C8) */
+static ShellPilePieceDef sPieces77[8] = {
+    { "item_hahen_1_joint", { -0.8641f, 2.4943f, 0.349f }, 0.0f },
+    { "item_hahen_2_joint", { -0.3348f, -2.3975f, -1.5395f }, 0.0f },
+    { "item_hahen_3_joint", { 1.2224f, 1.9378f, 0.7083f }, 0.0f },
+    { "item_hahen_4_joint", { 1.8905f, -1.0804f, 1.1595f }, 0.0f },
+    { "item_hahen_5_joint", { -0.791f, 0.6837f, 1.8665f }, 0.0f },
+    { "item_hahen_6_joint", { -1.6972f, -1.9877f, 0.9294f }, 0.0f },
+    { "item_hahen_7_joint", { 1.1099f, 0.0561f, -1.8731f }, 0.0f },
+    { "item_hahen_8_joint", { 1.5214f, 1.1684f, -0.9563f }, 0.0f }
+};
+static ShellPileConfig sPile77 = { 114, "item_center_joint", "item_mystery_egg_joint", 8, 1, { 0 }, sPieces77, 1.0f };
+/* item kind 0x41 (lbl_8041FC14) */
+static ShellPilePieceDef sPieces41[8] = {
+    { "it_n_01_model1_joint", { 0.3961f, -0.0363f, 2.7422f }, 0.0f },
+    { "it_n_01_model2_joint", { -0.6787f, -1.2048f, 0.1429f }, 0.0f },
+    { "it_n_01_model3_joint", { 2.1774f, -0.2606f, 0.3582f }, 0.0f },
+    { "it_n_01_model4_joint", { -1.3047f, 0.4231f, -1.9023f }, 0.0f },
+    { "it_n_01_model5_joint", { 0.9834f, 0.8135f, -2.0628f }, 0.0f },
+    { "it_n_01_model6_joint", { -2.1133f, 1.0669f, 1.1196f }, 0.0f },
+    { "it_n_01_model7_joint", { 1.5395f, 1.5687f, 1.4008f }, 0.0f },
+    { "it_n_01_model8_joint", { 0.0417f, 2.2928f, 0.9503f }, 0.0f }
+};
+static ShellPileConfig sPile41 = { 69, "it_n_01_center_joint", "it_n_01_model_joint", 8, 1, { 0 }, sPieces41, 1.0f };
+/* item kind 0x43 (lbl_8041FF60) */
+static ShellPilePieceDef sPieces43[11] = {
+    { "item2_block_hahen1_joint", { 1.02f, 0.55f, -1.5637f }, 0.0f },
+    { "item2_block_hahen2_joint", { -1.775f, 0.55f, -0.5313f }, 0.0f },
+    { "item2_block_hahen3_joint", { 0.3f, 1.7f, 1.785f }, 0.0f },
+    { "item2_block_hahen4_joint", { 0.12f, 1.7f, -1.805f }, 0.0f },
+    { "item2_block_hahen5_joint", { -0.12f, 0.8937f, -0.085f }, 0.0f },
+    { "item2_block_hahen6_joint", { -1.6925f, 2.905f, -0.375f }, 0.0f },
+    { "item2_block_hahen7joint", { 1.775f, 0.55f, 1.4162f }, 0.0f },
+    { "item2_block_hahen8_joint", { -1.785f, 1.7f, 0.3163f }, 0.0f },
+    { "item2_block_hahen9_joint", { 1.18f, 2.85f, -1.5437f }, 0.0f },
+    { "item2_block_hahen10_joint", { -1.53f, 4.0f, -0.0139f }, 0.0f },
+    { "item2_block_hahen11_joint", { -1.2763f, 0.55f, 1.78f }, 0.0f }
+};
+static ShellPileConfig sPile43 = { 71, "item2_l_center_joint", "item2_l_block_joint", 11, 0, { 0 }, sPieces43, 1.0f };
+/* item kind 0x44 (lbl_804203B4) */
+static ShellPilePieceDef sPieces44[11] = {
+    { "item_block_hahen1_joint", { 1.02f, 0.55f, -1.5637f }, 0.0f },
+    { "item_block_hahen2_joint", { -1.775f, 0.55f, -0.5313f }, 0.0f },
+    { "item_block_hahen3_joint", { 0.3f, 1.7f, 1.785f }, 0.0f },
+    { "item_block_hahen4_joint", { 0.12f, 1.7f, -1.805f }, 0.0f },
+    { "item_block_hahen5_joint", { -0.12f, 0.8937f, -0.085f }, 0.0f },
+    { "item_block_hahen6_joint", { -1.6925f, 2.905f, -0.375f }, 0.0f },
+    { "item_block_hahen7_joint", { 1.775f, 0.55f, 1.4162f }, 0.0f },
+    { "item_block_hahen8_joint", { -1.785f, 1.7f, 0.3163f }, 0.0f },
+    { "item_block_hahen9_joint", { 1.18f, 2.85f, -1.5437f }, 0.0f },
+    { "item_block_hahen10_joint", { -1.53f, 4.0f, -0.0139f }, 0.0f },
+    { "item_block_hahen11_joint", { -1.2763f, 0.55f, 1.78f }, 0.0f }
+};
+static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_joint", 11, 0, { 0 }, sPieces44, 1.0f };
+
+
 /* ShellPilePiece_Tick (0x800DF56C): one shell fragment from a shell pile.
  * The model (per item kind in the work area) shows only this piece's joint. The
  * piece is flung outward and tumbles while dropping, rides along with the
  * owning kart's motion, and fades out after 30 frames. */
 
-extern unsigned char ShellPile_data_8041EEC0[];
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
@@ -49,7 +139,6 @@ void ShellPilePiece_Tick(ItemObject *self)
     Vec t1;
     Vec t2;
     Vec t3;
-    unsigned char *base = ShellPile_data_8041EEC0;
     ShellPileConfig *cfg;
     int i;
 
@@ -57,22 +146,22 @@ void ShellPilePiece_Tick(ItemObject *self)
     case 0:
         switch (w->u00.kind) {
         case 0x37:
-            cfg = (ShellPileConfig *)(base + 0x630);
+            cfg = &sPile37;
             break;
         case 0x38:
-            cfg = (ShellPileConfig *)(base + 0x97C);
+            cfg = &sPile38;
             break;
         case 0x77:
-            cfg = (ShellPileConfig *)(base + 0xCC8);
+            cfg = &sPile77;
             break;
         case 0x41:
-            cfg = (ShellPileConfig *)(base + 0x1014);
+            cfg = &sPile41;
             break;
         case 0x43:
-            cfg = (ShellPileConfig *)(base + 0x1468);
+            cfg = &sPile43;
             break;
         case 0x44:
-            cfg = (ShellPileConfig *)(base + 0x18BC);
+            cfg = &sPile44;
             break;
         case 0x42:
             break;
@@ -161,7 +250,6 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
     float scale[4][4];
     Vec center;
     Vec local;
-    unsigned char *base = ShellPile_data_8041EEC0;
     ShellPileConfig *cfg;
     ItemObject *e;
     unsigned char *fx;
@@ -186,22 +274,22 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
     }
     switch (item->kind) {
     case 0x37:
-        cfg = (ShellPileConfig *)(base + 0x630);
+        cfg = &sPile37;
         break;
     case 0x38:
-        cfg = (ShellPileConfig *)(base + 0x97C);
+        cfg = &sPile38;
         break;
     case 0x77:
-        cfg = (ShellPileConfig *)(base + 0xCC8);
+        cfg = &sPile77;
         break;
     case 0x41:
-        cfg = (ShellPileConfig *)(base + 0x1014);
+        cfg = &sPile41;
         break;
     case 0x43:
-        cfg = (ShellPileConfig *)(base + 0x1468);
+        cfg = &sPile43;
         break;
     case 0x44:
-        cfg = (ShellPileConfig *)(base + 0x18BC);
+        cfg = &sPile44;
         break;
     case 0x42:
         break;
