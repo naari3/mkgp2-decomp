@@ -2093,3 +2093,19 @@ labels with #defines; plain literals now) and mapobject.
 - CourseMarker.cpp: the target pool begins 1.0f, 0.0f (the constructor's
   clNormal3D_SetScale arguments, reversed) although the constructor is after
   Draw and Update in the text; not explained.
+
+### "padding inside the pool" is not a dead end (2026-12-18)
+
+`tools/own_pool.py` stops with "padding inside the pool at +0x.." when a float
+is followed by a double (4 bytes of alignment between them) and the target
+has that gap too. The gap only closes at link because the rename step
+rewrites the symbol table and drops the double's alignment record. Run with
+`OWN_POOL_PADOK=1`, then add `"#preserve_comment": "1"` as the first key of
+the unit's entry in tools/extab_user_renames.json (PCBCheck.c, KartItem.c).
+
+KartItem.c with literals: `obj->turnTransition + 0.1f` loads the constant
+before the member; the target loads the member first. A local
+`float step = 0.1f;` (next to the `float limit` that was already there)
+gives the target order. Same for `obj->turnBlend + 0.045f`. PCBCheck.c had
+leftover `#define lbl_X lbl_X` aliases from old merges; they only blocked the
+tool.

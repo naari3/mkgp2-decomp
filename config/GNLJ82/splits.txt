@@ -331,15 +331,13 @@ game/LakituStart.cpp:
 	.text       start:0x8003D2FC end:0x8003DCD4
 	.sdata2     start:0x806D2510 end:0x806D2540
 
-game/autodata/sdata2_806D2540.c:
-	.sdata2     start:0x806D2540 end:0x806D2660
-
 game/KartItem.c:
 	extab       start:0x800060F0 end:0x80006688
 	extabindex  start:0x8001FD00 end:0x8001FFA0
 	.text       start:0x8003DCD4 end:0x80045E20
 	.rodata     start:0x802E9F80 end:0x802EAF00
 	.data       start:0x803F5928 end:0x803F5C24
+	.sdata2     start:0x806D2540 end:0x806D2660
 
 game/autodata/rodata_802EAF00.c:
 	.rodata     start:0x802EAF00 end:0x802EAF10
@@ -893,15 +891,16 @@ game/CreditMgr.c:
 	.sbss       start:0x806D1178 end:0x806D117C
 	.sdata2     start:0x806D30A8 end:0x806D3148
 
-game/autodata/sdata2_806D3148.c:
-	.sdata2     start:0x806D3148 end:0x806D31C8
-
 game/PCBCheck.c:
 	extab       start:0x80008D0C end:0x80008E3C
 	extabindex  start:0x800217E8 end:0x80021920
 	.text       start:0x8008299C end:0x80086A0C
 	.rodata     start:0x80311E38 end:0x803123B0
 	.bss        start:0x805A5EC0 end:0x805AC290
+	.sdata2     start:0x806D3148 end:0x806D31A8
+
+game/autodata/sdata2_806D31A8.c:
+	.sdata2     start:0x806D31A8 end:0x806D31C8
 
 game/autodata/rodata_803123B0.c:
 	.rodata     start:0x803123B0 end:0x80312810
