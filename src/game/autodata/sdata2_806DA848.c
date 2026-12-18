@@ -19,10 +19,14 @@ const int lbl_806DA85C = 1200;
 const int lbl_806DA860[2] = {
     8448, 0
 };
-const float lbl_806DA868 = 89.0f;
-const float lbl_806DA86C = 458.0f;
-const float lbl_806DA870 = 315.0f;
-const float lbl_806DA874 = 457.0f;
+/* The prompt positions MnPromptPair.cpp and ResultFx.c read. MnPromptPair's
+ * .text sits far before clCardErrCheck.cpp, so its link order cannot reach
+ * this block: they are globals of whichever unit after clCardErrCheck
+ * defined this block, not MnPromptPair's literals. */
+const float g_handlePromptX = 89.0f;
+const float g_handlePromptY = 458.0f;
+const float g_pedalPromptX = 315.0f;
+const float g_pedalPromptY = 457.0f;
 const float lbl_806DA878 = 1.0f;
 const float lbl_806DA87C = 1.2f;
 const float lbl_806DA880 = 0.0f;
