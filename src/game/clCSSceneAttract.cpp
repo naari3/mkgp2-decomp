@@ -320,9 +320,9 @@ struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int Chara_GetIconId(int chr);
 int Time_GetClockDigit(int n, float t);
-void Draw2D_WTextF1(void *dst, const unsigned short *fmt, float x, float y, ...);
-void Draw2D_TextF1Scaled(void *dst, const char *fmt, float x, float y, float sx, float sy, ...);
-void Draw2D_TextF1(void *dst, const char *fmt, float x, float y, ...);
+void Draw2D_WTextF1(void *dst, float x, float y, const unsigned short *fmt, ...);
+void Draw2D_TextF1Scaled(void *dst, float x, float y, float sx, float sy, const char *fmt, ...);
+void Draw2D_TextF1(void *dst, float x, float y, const char *fmt, ...);
 const char *get_title_name(void *db, int title, int variant, int chr, int a);
 void TEXReleasePalette(void **pal);
 extern void GXLoadTexObj(void *obj, int id);
@@ -1446,9 +1446,9 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
         const char *name = get_title_name(db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
-                Draw2D_TextF1Scaled(0, name, x, y, 0.9f, 1.0f);
+                Draw2D_TextF1Scaled(0, x, y, 0.9f, 1.0f, name);
             } else {
-                Draw2D_TextF1Scaled(0, name, x, y, 0.8f, 1.0f);
+                Draw2D_TextF1Scaled(0, x, y, 0.8f, 1.0f, name);
             }
         }
     }
@@ -2788,9 +2788,9 @@ inline void clCSPartsRanking::Update() {
     Draw2D_Sprite(0, 320.0f, 45.0f, 0x865, 0);
     Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + 0x76C, 0);
     if (isJapanese() == 1) {
-        Draw2D_TextF1(0, (const char *)clCSSceneAttract_rodata_803677B0, 318.0f + slideR, 43.0f);
+        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, (const char *)clCSSceneAttract_rodata_803677B0);
     } else {
-        Draw2D_TextF1(0, (const char *)clCSSceneAttract_rodata_803677C8, 318.0f + slideR, 43.0f);
+        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, (const char *)clCSSceneAttract_rodata_803677C8);
     }
     Draw2D_Sprite(0, 320.0f + slideL, 137.0f, 0x76A, 0);
     Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + 0x750, 0);
@@ -2805,7 +2805,7 @@ inline void clCSPartsRanking::Update() {
 
     time = TaRecord_GetTime_Indexed(0, 1, cup, 0, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 0, 0);
-    Draw2D_WTextF1(0, e->name, 68.0f + slideR, 180.0f);
+    Draw2D_WTextF1(0, 68.0f + slideR, 180.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 177.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + 0x778, 0);
@@ -2814,14 +2814,14 @@ inline void clCSPartsRanking::Update() {
         name = get_title_name(db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
-                Draw2D_TextF1Scaled(0, name, 422.0f + slideR, 184.0f, 0.9f, 1.0f);
+                Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.9f, 1.0f, name);
             } else {
-                Draw2D_TextF1Scaled(0, name, 422.0f + slideR, 184.0f, 0.8f, 1.0f);
+                Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.8f, 1.0f, name);
             }
         }
     }
 
-    Draw2D_WTextF1(0, e->name, 68.0f + slideR, 236.0f);
+    Draw2D_WTextF1(0, 68.0f + slideR, 236.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 233.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 236.0f, Time_GetClockDigit(i, time) + 0x778, 0);
@@ -2830,7 +2830,7 @@ inline void clCSPartsRanking::Update() {
 
     time = TaRecord_GetTime_Indexed(0, 1, cup, 1, 0);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 1, 0);
-    Draw2D_WTextF1(0, e->name, 68.0f + slideR, 360.0f);
+    Draw2D_WTextF1(0, 68.0f + slideR, 360.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 357.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 360.0f, Time_GetClockDigit(i, time) + 0x778, 0);
@@ -2839,7 +2839,7 @@ inline void clCSPartsRanking::Update() {
 
     time = TaRecord_GetTime_Indexed(0, 1, cup, 1, 1);
     e = TaRecord_GetEntry_Indexed(0, 1, cup, 1, 1);
-    Draw2D_WTextF1(0, e->name, 68.0f + slideR, 416.0f);
+    Draw2D_WTextF1(0, 68.0f + slideR, 416.0f, e->name);
     Draw2D_Sprite(0, 209.0f + slideR, 412.0f, Chara_GetIconId(e->chara), 0);
     for (i = 0; i < 8; i++) {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 416.0f, Time_GetClockDigit(i, time) + 0x778, 0);

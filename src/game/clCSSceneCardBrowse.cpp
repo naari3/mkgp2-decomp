@@ -87,8 +87,8 @@ extern const float lbl_806D83C4;
 extern const float lbl_806D83C8;
 const char *GetTextureByIdAndLang(int id, int lang);
 int Time_GetClockDigit(int digit, float v);
-void Draw2D_TextF1Alpha(int layer, const void *s, float x, float y, float a, ...);
-void Draw2D_TextF0Alpha(int layer, const void *s, float x, float y, float a, ...);
+void Draw2D_TextF1Alpha(int layer, float x, float y, float a, const void *s, ...);
+void Draw2D_TextF0Alpha(int layer, float x, float y, float a, const void *s, ...);
 void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float a, int id, int f);
 void Draw2D_SpriteAlpha(int layer, float x, float y, float a, int id, int f);
 int isJapanese(void);
@@ -99,7 +99,7 @@ extern const float lbl_806D83DC;
 extern const float lbl_806D83E0;
 extern const float lbl_806D83EC;
 extern const float lbl_806D842C;
-void Draw2D_TextF1ScaledAlpha(int layer, const void *s, float x, float y, float sx, float sy, float a, ...);
+void Draw2D_TextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float a, const void *s, ...);
 extern const float lbl_806D84B0;
 extern const float lbl_806D84B4;
 extern const float lbl_806D84B8;
@@ -116,7 +116,7 @@ extern int Item_GetDescriptorFieldC(int);
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
 extern ItemColor *ItemClass_GetColor(int);
-void Draw2D_TextF0RGBA(int layer, const void *s, float x, float y, float r, float g, float b, float a, ...);
+void Draw2D_TextF0RGBA(int layer, float x, float y, float r, float g, float b, float a, const void *s, ...);
 void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int f);
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
@@ -130,7 +130,7 @@ void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, float x, floa
 
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
-void Draw2D_WTextF1Alpha(int,const void *,float,float,float,...);
+void Draw2D_WTextF1Alpha(int,float,float,float,const void *,...);
 struct RankLog;
 const char *get_title_name_global(RankLog *log);
 extern unsigned int g_rankLog;
@@ -404,17 +404,17 @@ extern "C" void CardBrowse_DrawBasicData(clCSSceneCardBrowse *self, int layer, f
     int count, i;
     const char *title;
     if (isJapanese() == 1) {
-        Draw2D_TextF1Alpha(layer, (const char *)lbl_806D8574, 388.0f+x, 112.0f+y, alpha);
-        Draw2D_TextF0Alpha(layer, (const char *)lbl_806D83E4, 436.0f+x, 114.0f+y, alpha);
+        Draw2D_TextF1Alpha(layer, 388.0f+x, 112.0f+y, alpha, (const char *)lbl_806D8574);
+        Draw2D_TextF0Alpha(layer, 436.0f+x, 114.0f+y, alpha, (const char *)lbl_806D83E4);
     } else {
-        Draw2D_TextF1Alpha(layer, "基本データ", 35.0f+x, rowOrigin.y=112.0f+y, alpha);
-        Draw2D_TextF1Alpha(layer, (const char *)lbl_806D8574, 366.0f+x, rowOrigin.y, alpha);
-        Draw2D_TextF0Alpha(layer, (const char *)lbl_806D83F0, 436.0f+x, 114.0f+y, alpha);
+        Draw2D_TextF1Alpha(layer, 35.0f+x, rowOrigin.y=112.0f+y, alpha, "基本データ");
+        Draw2D_TextF1Alpha(layer, 366.0f+x, rowOrigin.y, alpha, (const char *)lbl_806D8574);
+        Draw2D_TextF0Alpha(layer, 436.0f+x, 114.0f+y, alpha, (const char *)lbl_806D83F0);
     }
     const char *texture = GetTextureByIdAndLang(0x46,-1);
-    Draw2D_TextF0Alpha(layer, texture, 30.0f+x, tp.y=156.0f+y, alpha);
+    Draw2D_TextF0Alpha(layer, 30.0f+x, tp.y=156.0f+y, alpha, texture);
     texture = Chara_GetName(self->character,-1);
-    Draw2D_TextF1Alpha(layer, texture, 34.0f+x, nameY=184.0f+y, alpha);
+    Draw2D_TextF1Alpha(layer, 34.0f+x, nameY=184.0f+y, alpha, texture);
     clCSKartModel_SetViewOffset(self->driver,140.0f+x,370.0f+y);
     clCSKartModel_SetRotationY(self->driver,-0.13962634f);
     clCSKartModel_SetRotationX(self->driver,0.17453292f);
@@ -424,21 +424,21 @@ extern "C" void CardBrowse_DrawBasicData(clCSSceneCardBrowse *self, int layer, f
     PreviewModel_Queue(self->driver,layer);
     texture=GetTextureByIdAndLang(0x44,-1);
     imageX=268.0f+x;
-    Draw2D_TextF0Alpha(layer,texture,imageX,tp.y,alpha);
+    Draw2D_TextF0Alpha(layer,imageX,tp.y,alpha,texture);
     nameX=388.0f+x;
-    Draw2D_WTextF1Alpha(layer,self->player->name,nameX,152.0f+y,alpha);
-    Draw2D_TextF0Alpha(layer,GetTextureByIdAndLang(0x45,-1),imageX,188.0f+y,alpha);
+    Draw2D_WTextF1Alpha(layer,nameX,152.0f+y,alpha,self->player->name);
+    Draw2D_TextF0Alpha(layer,imageX,188.0f+y,alpha,GetTextureByIdAndLang(0x45,-1));
     RankLog *global=GetRankLog();
     title=(const char *)lbl_806D859C;
     if (global) title=get_title_name_global(global);
     if (isJapanese()==1)
-        Draw2D_TextF1ScaledAlpha(layer,title,nameX,nameY,1.0f,1.0f,alpha);
+        Draw2D_TextF1ScaledAlpha(layer,nameX,nameY,1.0f,1.0f,alpha,title);
     else
-        Draw2D_TextF1ScaledAlpha(layer,title,nameX,nameY,0.9f,1.0f,alpha);
-    Draw2D_TextF0Alpha(layer,GetTextureByIdAndLang(0x48,-1),imageX,220.0f+y,alpha);
+        Draw2D_TextF1ScaledAlpha(layer,nameX,nameY,0.9f,1.0f,alpha,title);
+    Draw2D_TextF0Alpha(layer,imageX,220.0f+y,alpha,GetTextureByIdAndLang(0x48,-1));
     count=self->player->playsLeft-1;
     count=count & (((unsigned int)count >> 31)-1);
-    Draw2D_TextF1Alpha(layer,GetTextureByIdAndLang(0x49,-1),nameX,216.0f+y,alpha,count);
+    Draw2D_TextF1Alpha(layer,nameX,216.0f+y,alpha,GetTextureByIdAndLang(0x49,-1),count);
     rowOrigin.x=435.0f+x;
     Draw2D_SpriteAlpha(layer, rowOrigin.x, 256.0f+y, alpha, 0x643, 0);
     if (self->camera) {
@@ -464,9 +464,9 @@ extern "C" void CardBrowse_DrawBasicData(clCSSceneCardBrowse *self, int layer, f
     }
     if(self->fade50<60.0f) {
         texture=GetTextureByIdAndLang(0x4B,-1);
-        Draw2D_TextF0RGBA(layer,texture,428.0f+x,rowY,1.0f,0.0f,0.0f,alpha);
+        Draw2D_TextF0RGBA(layer,428.0f+x,rowY,1.0f,0.0f,0.0f,alpha,texture);
     } else if(isJapanese()==0)
-        Draw2D_TextF0Alpha(layer,"音量を変更できます。",428.0f+x,rowY,alpha);
+        Draw2D_TextF0Alpha(layer,428.0f+x,rowY,alpha,"音量を変更できます。");
     self->item->SetLayer(layer);
     self->item->SetPos(526.0f+x, 388.0f+y);
     self->item->alpha=alpha;
@@ -502,14 +502,14 @@ extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, fl
     float rowY2;
 
     if (isJapanese() == 1) {
-        Draw2D_TextF0Alpha(layer, "Number of item(s) received %02d/%d", 35.0f + x, rowY = 112.0f + y, alpha, self->count, 0x3c);
-        Draw2D_TextF1Alpha(layer, lbl_806D84D8, 388.0f + x, rowY, alpha);
-        Draw2D_TextF0Alpha(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Number of item(s) received %02d/%d", self->count, 0x3c);
+        Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, lbl_806D84D8);
+        Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, lbl_806D83E4);
     } else {
-        Draw2D_TextF1Alpha(layer, "アイテム獲得数%02d", 35.0f + x, rowY = 112.0f + y, alpha, self->count);
-        Draw2D_TextF0Alpha(layer, "／%d個中", (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, 0x3c);
-        Draw2D_TextF1Alpha(layer, lbl_806D84D8, 366.0f + x, rowY, alpha);
-        Draw2D_TextF0Alpha(layer, lbl_806D83F0, 436.0f + x, rowY2, alpha);
+        Draw2D_TextF1Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "アイテム獲得数%02d", self->count);
+        Draw2D_TextF0Alpha(layer, (280.0f + x) - 16.0f, rowY2 = 114.0f + y, alpha, "／%d個中", 0x3c);
+        Draw2D_TextF1Alpha(layer, 366.0f + x, rowY, alpha, lbl_806D84D8);
+        Draw2D_TextF0Alpha(layer, 436.0f + x, rowY2, alpha, lbl_806D83F0);
     }
     int idx;
     int j;
@@ -633,13 +633,13 @@ extern "C" void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, fl
                 Draw2D_SpriteAlpha(layer, px - 20.0f, py - 6.0f, alpha, 0x7c5, 0);
             }
             if (col) {
-                Draw2D_TextF0RGBA(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha);
+                Draw2D_TextF0RGBA(layer, px - 192.0f, py - 29.0f, col->r, col->g, col->b, col->a * alpha, Item_GetLocalizedName(id));
             } else {
-                Draw2D_TextF0Alpha(layer, Item_GetLocalizedName(id), px - 192.0f, py - 29.0f, alpha);
+                Draw2D_TextF0Alpha(layer, px - 192.0f, py - 29.0f, alpha, Item_GetLocalizedName(id));
             }
-            Draw2D_TextF0Alpha(layer, Item_GetLocalizedVariantText(id, 0), tx = 12.0f + px, py - 25.0f, alpha);
-            Draw2D_TextF0Alpha(layer, Item_GetLocalizedVariantText(id, 1), tx, py - 3.0f, alpha);
-            Draw2D_TextF0Alpha(layer, Item_GetLocalizedVariantText(id, 2), tx, 19.0f + py, alpha);
+            Draw2D_TextF0Alpha(layer, tx = 12.0f + px, py - 25.0f, alpha, Item_GetLocalizedVariantText(id, 0));
+            Draw2D_TextF0Alpha(layer, tx, py - 3.0f, alpha, Item_GetLocalizedVariantText(id, 1));
+            Draw2D_TextF0Alpha(layer, tx, 19.0f + py, alpha, Item_GetLocalizedVariantText(id, 2));
         } else {
             Draw2D_SpriteScaledAlpha(layer, cx2, cy2, sx, sy, alpha, Item_GetDescriptorField0(0, 0), 0);
         }
@@ -651,13 +651,13 @@ extern "C" void CardBrowse_DrawGrandPrixData(clCSSceneCardBrowse *self, int laye
     float rowY;
 
     if (isJapanese() == 1) {
-        Draw2D_TextF0Alpha(layer, "Grand Prix mode", lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D84AC, lbl_806D83D4 + x, rowY, alpha);
-        Draw2D_TextF0Alpha(layer, lbl_806D83E4, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
+        Draw2D_TextF0Alpha(layer, lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha, "Grand Prix mode");
+        Draw2D_TextF1Alpha(layer, lbl_806D83D4 + x, rowY, alpha, lbl_806D84AC);
+        Draw2D_TextF0Alpha(layer, lbl_806D83DC + x, lbl_806D83E0 + y, alpha, lbl_806D83E4);
     } else {
-        Draw2D_TextF1Alpha(layer, "グランプリモード　データ", lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D84AC, lbl_806D83EC + x, rowY, alpha);
-        Draw2D_TextF0Alpha(layer, lbl_806D83F0, lbl_806D83DC + x, lbl_806D83E0 + y, alpha);
+        Draw2D_TextF1Alpha(layer, lbl_806D83CC + x, rowY = lbl_806D83D0 + y, alpha, "グランプリモード　データ");
+        Draw2D_TextF1Alpha(layer, lbl_806D83EC + x, rowY, alpha, lbl_806D84AC);
+        Draw2D_TextF0Alpha(layer, lbl_806D83DC + x, lbl_806D83E0 + y, alpha, lbl_806D83F0);
     }
     float colX = lbl_806D84B0 + x;
     float baseY = lbl_806D84B4 + y;
@@ -723,26 +723,26 @@ extern "C" void CardBrowse_DrawVersusData(clCSSceneCardBrowse *self, int layer, 
 
     if (isJapanese() == 1) {
         float rowY;
-        Draw2D_TextF0Alpha(layer, "Versus race result", 35.0f + x, rowY = 112.0f + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D8450, 388.0f + x, rowY, alpha);
-        Draw2D_TextF0Alpha(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Versus race result");
+        Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, lbl_806D8450);
+        Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, lbl_806D83E4);
     } else {
         float rowY;
-        Draw2D_TextF1Alpha(layer, "対戦成績　データ", 35.0f + x, rowY = 112.0f + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D8450, 366.0f + x, rowY, alpha);
-        Draw2D_TextF0Alpha(layer, lbl_806D83F0, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "対戦成績　データ");
+        Draw2D_TextF1Alpha(layer, 366.0f + x, rowY, alpha, lbl_806D8450);
+        Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, lbl_806D83F0);
     }
     rowY = 184.0f + y;
     DrawDigits(layer, self->digitsA, 100.0f + x, rowY, alpha);
     DrawDigits(layer, self->digitsB, 388.0f + x, rowY, alpha);
     if (isJapanese() == 1) {
         float rowY;
-        Draw2D_TextF1Alpha(layer, lbl_806D8468, 272.0f + x, rowY = 204.0f + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D8474, 560.0f + x, rowY, alpha);
+        Draw2D_TextF1Alpha(layer, 272.0f + x, rowY = 204.0f + y, alpha, lbl_806D8468);
+        Draw2D_TextF1Alpha(layer, 560.0f + x, rowY, alpha, lbl_806D8474);
     } else {
         float rowY;
-        Draw2D_TextF1Alpha(layer, lbl_806D847C, 272.0f + x, rowY = 204.0f + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D8480, 560.0f + x, rowY, alpha);
+        Draw2D_TextF1Alpha(layer, 272.0f + x, rowY = 204.0f + y, alpha, lbl_806D847C);
+        Draw2D_TextF1Alpha(layer, 560.0f + x, rowY, alpha, lbl_806D8480);
     }
     colX = 35.0f + x;
     gridY = 232.0f + y;
@@ -780,15 +780,15 @@ extern "C" void CardBrowse_DrawVersusData(clCSSceneCardBrowse *self, int layer, 
     }
     if (isJapanese() == 1) {
         float rowY;
-        Draw2D_TextF1ScaledAlpha(layer, "Versus Race count %03d", 56.0f + x, rowY = 392.0f + y, 0.7f, 1.0f, alpha,
+        Draw2D_TextF1ScaledAlpha(layer, 56.0f + x, rowY = 392.0f + y, 0.7f, 1.0f, alpha, "Versus Race count %03d",
                     self->wins + self->losses);
-        Draw2D_TextF1ScaledAlpha(layer, "Number of Wins %03d", 368.0f + x, rowY, 0.7f, 1.0f, alpha, self->wins);
+        Draw2D_TextF1ScaledAlpha(layer, 368.0f + x, rowY, 0.7f, 1.0f, alpha, "Number of Wins %03d", self->wins);
     } else {
         float rowY;
-        Draw2D_TextF1Alpha(layer, "対戦レース数", 56.0f + x, rowY = 392.0f + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D8498, 248.0f + x, rowY, alpha, self->wins + self->losses);
-        Draw2D_TextF1Alpha(layer, "優勝回数", 368.0f + x, rowY, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D84A4, 512.0f + x, rowY, alpha, self->wins);
+        Draw2D_TextF1Alpha(layer, 56.0f + x, rowY = 392.0f + y, alpha, "対戦レース数");
+        Draw2D_TextF1Alpha(layer, 248.0f + x, rowY, alpha, lbl_806D8498, self->wins + self->losses);
+        Draw2D_TextF1Alpha(layer, 368.0f + x, rowY, alpha, "優勝回数");
+        Draw2D_TextF1Alpha(layer, 512.0f + x, rowY, alpha, lbl_806D84A4, self->wins);
     }
 }
 
@@ -805,14 +805,14 @@ extern "C" void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int lay
 
     if (isJapanese() == 1) {
         float rowY;
-        Draw2D_TextF0Alpha(layer, "Time attack record", 35.0f + x, rowY = 112.0f + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D83D8, 388.0f + x, rowY, alpha);
-        Draw2D_TextF0Alpha(layer, lbl_806D83E4, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF0Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "Time attack record");
+        Draw2D_TextF1Alpha(layer, 388.0f + x, rowY, alpha, lbl_806D83D8);
+        Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, lbl_806D83E4);
     } else {
         float rowY;
-        Draw2D_TextF1Alpha(layer, "タイムアタック　データ", 35.0f + x, rowY = 112.0f + y, alpha);
-        Draw2D_TextF1Alpha(layer, lbl_806D83D8, 366.0f + x, rowY, alpha);
-        Draw2D_TextF0Alpha(layer, lbl_806D83F0, 436.0f + x, 114.0f + y, alpha);
+        Draw2D_TextF1Alpha(layer, 35.0f + x, rowY = 112.0f + y, alpha, "タイムアタック　データ");
+        Draw2D_TextF1Alpha(layer, 366.0f + x, rowY, alpha, lbl_806D83D8);
+        Draw2D_TextF0Alpha(layer, 436.0f + x, 114.0f + y, alpha, lbl_806D83F0);
     }
     bx = 80.0f + x;
     by = 238.0f + y;
@@ -829,11 +829,13 @@ extern "C" void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int lay
             Draw2D_SpriteAlpha(layer, px - 1.0f, 15.0f + by, alpha, 0x7e4 + self->course[i] * 2 + self->mode[i], 0);
             if (self->isNew[i] != 0) {
                 if (isJapanese() == 1) {
-                    Draw2D_TextF0Alpha(layer, GetTextureByIdAndLang(0x39, -1), px - 28.0f, 32.0f + by,
-                                alpha);
+                    Draw2D_TextF0Alpha(layer, px - 28.0f, 32.0f + by,
+                                alpha,
+                                GetTextureByIdAndLang(0x39, -1));
                 } else {
-                    Draw2D_TextF0Alpha(layer, GetTextureByIdAndLang(0x39, -1), px - 10.0f, 32.0f + by,
-                                alpha);
+                    Draw2D_TextF0Alpha(layer, px - 10.0f, 32.0f + by,
+                                alpha,
+                                GetTextureByIdAndLang(0x39, -1));
                 }
             }
             dy = 48.0f + by;
@@ -842,8 +844,8 @@ extern "C" void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int lay
                 Draw2D_SpriteAlpha(layer, 10.0f * (float)j + px, dy, alpha, Time_GetClockDigit(7 - j, self->time[i]) + 0x1ecd, 0);
             }
         } else {
-            Draw2D_TextF0Alpha(layer, lbl_806D8438, px - 6.0f, by - 8.0f, alpha);
-            Draw2D_TextF0Alpha(layer, lbl_806D8440, px - 18.0f, 10.0f + by, alpha);
+            Draw2D_TextF0Alpha(layer, px - 6.0f, by - 8.0f, alpha, lbl_806D8438);
+            Draw2D_TextF0Alpha(layer, px - 18.0f, 10.0f + by, alpha, lbl_806D8440);
         }
     }
 }

@@ -17,7 +17,7 @@ void TexMgr_SetScale(TextManager *tex, float x, float y);
 void TexMgr_SetTexture(TextManager *tex, const char *str, ...);
 void TexMgr_SetTextureW(TextManager *tex, const unsigned short *str, ...);
 void SpriteHandle_DrawOnce(ResCtrl *r, void *dst);
-void Draw2D_TextF1RGBA(void *, const char *, float, float, float, float, float, float, ...);
+void Draw2D_TextF1RGBA(void *, float, float, float, float, float, float, const char *, ...);
 
 /* The zeroed templates of the 256-character buffers, one per text function (narrow 0x100
  * bytes, wide 0x200). They are local initialisers of this TU's .rodata, which runs from
@@ -100,18 +100,18 @@ void Draw2D_TimeRGBA(void *dst, unsigned int flags, float x, float y, float red,
     digits[5] = Time_GetClockDigit(7, time);
     digits[6] = Time_GetClockDigit(8, time);
     if (flags & 1) {
-        Draw2D_TextF1RGBA(dst, (const char *)lbl_8036A390 + 0x24E0, x,y,red,green,blue,alpha,
+        Draw2D_TextF1RGBA(dst, x,y,red,green,blue,alpha,(const char *)lbl_8036A390 + 0x24E0,
           digits[6],digits[5],digits[4],digits[3],digits[2],digits[1],digits[0]);
     } else if (flags & 2) {
         if (digits[6] == 0) {
-            Draw2D_TextF1RGBA(dst, (const char *)lbl_8036A390 + 0x24F4, x,y,red,green,blue,alpha,
+            Draw2D_TextF1RGBA(dst, x,y,red,green,blue,alpha,(const char *)lbl_8036A390 + 0x24F4,
               digits[5],digits[4],digits[3],digits[2],digits[1],digits[0]);
         } else {
-            Draw2D_TextF1RGBA(dst, (const char *)lbl_8036A390 + 0x24E0, x,y,red,green,blue,alpha,
+            Draw2D_TextF1RGBA(dst, x,y,red,green,blue,alpha,(const char *)lbl_8036A390 + 0x24E0,
               digits[6],digits[5],digits[4],digits[3],digits[2],digits[1],digits[0]);
         }
     } else {
-        Draw2D_TextF1RGBA(dst, (const char *)lbl_8036A390 + 0x2508, x,y,red,green,blue,alpha,
+        Draw2D_TextF1RGBA(dst, x,y,red,green,blue,alpha,(const char *)lbl_8036A390 + 0x2508,
           digits[5],digits[4],digits[3],digits[2],digits[1],digits[0]);
     }
 }
@@ -121,12 +121,12 @@ void Draw2D_TimeRGBA(void *dst, unsigned int flags, float x, float y, float red,
 /* --- owned .rodata 0x8036BF90..0x8036C8B0 (tools/own_data.py) --- */
 extern "C" const unsigned int lbl_8036BF90[584] = { 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, TEXT_WORD('%', 'd', '%', 'd'), TEXT_WORD(0x81, 'f', '%', 'd'), TEXT_WORD('%', 'd', 0x81, 'h'), TEXT_WORD('%', 'd', '%', 'd'), TEXT_WORD('%', 'd', 0, 0), TEXT_WORD(0x81, '@', '%', 'd'), TEXT_WORD(0x81, 'f', '%', 'd'), TEXT_WORD('%', 'd', 0x81, 'h'), TEXT_WORD('%', 'd', '%', 'd'), TEXT_WORD('%', 'd', 0, 0), TEXT_WORD('%', 'd', 0x81, 'f'), TEXT_WORD('%', 'd', '%', 'd'), TEXT_WORD(0x81, 'h', '%', 'd'), TEXT_WORD('%', 'd', '%', 'd'), 0x00000000, 0x00000000 };
 
-extern "C" void Draw2D_WTextF1Alpha(void *dst, const unsigned short *fmt, float x, float y, float alpha, ...) {
+extern "C" void Draw2D_WTextF1Alpha(void *dst, float x, float y, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
     WBuf256 buf = *(const WBuf256 *)lbl_8036BF90;
 
-    va_start(args, alpha);
+    va_start(args, fmt);
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
     TexMgr_SetTextureW(&tex, buf.c);
@@ -137,12 +137,12 @@ extern "C" void Draw2D_WTextF1Alpha(void *dst, const unsigned short *fmt, float 
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_WTextF1(void *dst, const unsigned short *fmt, float x, float y, ...) {
+extern "C" void Draw2D_WTextF1(void *dst, float x, float y, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
     WBuf256 buf = *(const WBuf256 *)lbl_8036BB90;
 
-    va_start(args, y);
+    va_start(args, fmt);
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
     TexMgr_SetTextureW(&tex, buf.c);
@@ -152,12 +152,12 @@ extern "C" void Draw2D_WTextF1(void *dst, const unsigned short *fmt, float x, fl
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_WTextF0Alpha(void *dst, const unsigned short *fmt, float x, float y, float alpha, ...) {
+extern "C" void Draw2D_WTextF0Alpha(void *dst, float x, float y, float alpha, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
     WBuf256 buf = *(const WBuf256 *)lbl_8036B390;
 
-    va_start(args, alpha);
+    va_start(args, fmt);
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
     TexMgr_SetTextureW(&tex, buf.c);
@@ -168,12 +168,12 @@ extern "C" void Draw2D_WTextF0Alpha(void *dst, const unsigned short *fmt, float 
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_WTextF0(void *dst, const unsigned short *fmt, float x, float y, ...) {
+extern "C" void Draw2D_WTextF0(void *dst, float x, float y, const unsigned short *fmt, ...) {
     TextManager tex;
     va_list args;
     WBuf256 buf = *(const WBuf256 *)lbl_8036AF90;
 
-    va_start(args, y);
+    va_start(args, fmt);
     vswprintf(buf.c, 0x100, fmt, args);
     va_end(args);
     TexMgr_SetTextureW(&tex, buf.c);
@@ -183,12 +183,12 @@ extern "C" void Draw2D_WTextF0(void *dst, const unsigned short *fmt, float x, fl
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF1ScaledRGBA(void *dst, const char *fmt, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, ...) {
+extern "C" void Draw2D_TextF1ScaledRGBA(void *dst, float x, float y, float sx, float sy, float red, float green, float blue, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036AE90;
 
-    va_start(args, alpha);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
@@ -199,12 +199,12 @@ extern "C" void Draw2D_TextF1ScaledRGBA(void *dst, const char *fmt, float x, flo
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF1ScaledAlpha(void *dst, const char *fmt, float x, float y, float sx, float sy, float alpha, ...) {
+extern "C" void Draw2D_TextF1ScaledAlpha(void *dst, float x, float y, float sx, float sy, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036AD90;
 
-    va_start(args, alpha);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
@@ -215,12 +215,12 @@ extern "C" void Draw2D_TextF1ScaledAlpha(void *dst, const char *fmt, float x, fl
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF1RGBA(void *dst, const char *fmt, float x, float y, float red, float green, float blue, float alpha, ...) {
+extern "C" void Draw2D_TextF1RGBA(void *dst, float x, float y, float red, float green, float blue, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036AC90;
 
-    va_start(args, alpha);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
@@ -231,12 +231,12 @@ extern "C" void Draw2D_TextF1RGBA(void *dst, const char *fmt, float x, float y, 
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF1Alpha(void *dst, const char *fmt, float x, float y, float alpha, ...) {
+extern "C" void Draw2D_TextF1Alpha(void *dst, float x, float y, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036AB90;
 
-    va_start(args, alpha);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
@@ -247,12 +247,12 @@ extern "C" void Draw2D_TextF1Alpha(void *dst, const char *fmt, float x, float y,
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF1Scaled(void *dst, const char *fmt, float x, float y, float sx, float sy, ...) {
+extern "C" void Draw2D_TextF1Scaled(void *dst, float x, float y, float sx, float sy, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036AA90;
 
-    va_start(args, sy);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
@@ -262,12 +262,12 @@ extern "C" void Draw2D_TextF1Scaled(void *dst, const char *fmt, float x, float y
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF1(void *dst, const char *fmt, float x, float y, ...) {
+extern "C" void Draw2D_TextF1(void *dst, float x, float y, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036A990;
 
-    va_start(args, y);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
@@ -277,12 +277,12 @@ extern "C" void Draw2D_TextF1(void *dst, const char *fmt, float x, float y, ...)
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF0RGBA(void *dst, const char *fmt, float x, float y, float red, float green, float blue, float alpha, ...) {
+extern "C" void Draw2D_TextF0RGBA(void *dst, float x, float y, float red, float green, float blue, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036A690;
 
-    va_start(args, alpha);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
@@ -293,12 +293,12 @@ extern "C" void Draw2D_TextF0RGBA(void *dst, const char *fmt, float x, float y, 
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF0Alpha(void *dst, const char *fmt, float x, float y, float alpha, ...) {
+extern "C" void Draw2D_TextF0Alpha(void *dst, float x, float y, float alpha, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036A590;
 
-    va_start(args, alpha);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);
@@ -309,12 +309,12 @@ extern "C" void Draw2D_TextF0Alpha(void *dst, const char *fmt, float x, float y,
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, dst);
 }
 
-extern "C" void Draw2D_TextF0(void *dst, const char *fmt, float x, float y, ...) {
+extern "C" void Draw2D_TextF0(void *dst, float x, float y, const char *fmt, ...) {
     TextManager tex;
     va_list args;
     Buf256 buf = *(const Buf256 *)lbl_8036A390;
 
-    va_start(args, y);
+    va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     va_end(args);
     TexMgr_SetTexture(&tex, buf.c);

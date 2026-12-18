@@ -2361,7 +2361,7 @@ game/resultscene/resultscene.cpp:
 	.sdata2     start:0x806D8650 end:0x806D8798
 
 game/autodata/sdata2_806D8798.c:
-	.sdata2     start:0x806D8798 end:0x806D89E8
+	.sdata2     start:0x806D8798 end:0x806D8880
 
 game/autodata/sdata_806CF908.c:
 	.sdata      start:0x806CF908 end:0x806CF920
@@ -2387,6 +2387,10 @@ game/clCSSceneNextRace.cpp:
 	.rodata     start:0x80369288 end:0x80369798
 	.data       start:0x80490AF0 end:0x80490B5C
 	.sdata      start:0x806CF948 end:0x806CF970
+	.sdata2     start:0x806D8880 end:0x806D88F0
+
+game/autodata/sdata2_806D88F0.c:
+	.sdata2     start:0x806D88F0 end:0x806D89E8
 
 game/autodata/data_80490B60.c:
 	.data       start:0x80490B60 end:0x80490DA0

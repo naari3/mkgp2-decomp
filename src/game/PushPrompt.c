@@ -29,7 +29,7 @@ extern char __vt__18clCSPartsMsgWindow[];
 extern const TextBuf PushPrompt_rodata_803607A8 = { {0} };
 extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
-extern void Draw2D_TextF1ScaledRGBA(void *obj, const char *text, float x, float y, float sx, float sy, float r, float g, float b, float a, ...);
+extern void Draw2D_TextF1ScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, const char *text, ...);
 extern int vsprintf(char *buf, const char *fmt, va_list args);
 extern void ReleaseResource(int id);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
@@ -77,7 +77,7 @@ void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, floa
     TextBuf buf = PushPrompt_rodata_803607A8;
     va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
-    Draw2D_TextF1ScaledRGBA((void *)obj, buf.c, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade);
+    Draw2D_TextF1ScaledRGBA((void *)obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, buf.c);
 }
 
 void clCSPartsMsgWindow::Update()
