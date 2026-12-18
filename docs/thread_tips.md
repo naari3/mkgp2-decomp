@@ -2520,8 +2520,9 @@ region it gives the zero template plus stores (`Vec pos = { x, y, z };`).
 
 Explicit `= 0` on a scalar goes to .sbss, not .sdata; an aggregate
 `= { 0, 0 }` goes to .sdata (g_frameHooks). `g_collisionData` (8 bytes of
-zeros in .sdata, read as one pointer) therefore stays in autodata: its real
-type is an aggregate nobody has seen the second half of.
+zeros in .sdata, read as one pointer) is such an aggregate: since 12-18
+Terrain.c defines it as `CollisionGlobals { grid, arg }`, the two words
+Collision_SetGlobalData stores (sdata_806CED58.c is gone).
 
 An object nothing references is dropped by the linker with its unit: list it
 under `force_active` in config/GNLJ82/config.yml (a `force_active` word in
@@ -2953,3 +2954,14 @@ linker removes it from .text and only the constants remain.
   the new unit gets that pair.
 - tools/data_order.json and docs/notes/rtti_classes.* name the unit of a
   table: update them when a table moves.
+
+## Small things from 2026-12-18
+
+- `tools/extab_renumber.py --write` puts the entry of a NEW unit at the end
+  of tools/extab_user_renames.json. Every lane that adds a unit does the
+  same, so the next rebase conflicts there. Move the new entry next to a
+  neighbour unit's entry before committing (text edit, then `json.loads`).
+- land.sh stopping with "rebase conflict" leaves the rebase open: resolve,
+  `git add`, `GIT_EDITOR=true git rebase --continue`, reconfigure, rerun the
+  chain. Do not chain the landing behind `&&` after a rebase that can fail:
+  a failed step skips the log reset and the old LANDED line is still there.

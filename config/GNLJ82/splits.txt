@@ -113,9 +113,6 @@ game/clCamera.c:
 	.data       start:0x803F56B8 end:0x803F56D0
 	.sdata      start:0x806CED50 end:0x806CED58
 
-game/autodata/sdata_806CED58.c:
-	.sdata      start:0x806CED58 end:0x806CED60
-
 game/clNormal3D.cpp:
 	extab       start:0x80005950 end:0x80005BC0
 	extabindex  start:0x8001F604 end:0x8001F814
@@ -142,6 +139,7 @@ game/Terrain.c:
 	extab       start:0x80005C18 end:0x80005C90
 	extabindex  start:0x8001F880 end:0x8001F8D4
 	.text       start:0x80035268 end:0x80036988
+	.sdata      start:0x806CED58 end:0x806CED60
 
 game/StrPcb_988.c:
 	extab       start:0x80005C90 end:0x80005C98

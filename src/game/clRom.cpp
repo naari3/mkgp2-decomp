@@ -37,7 +37,7 @@ extern int g_romActiveCount;     /* live count */
 extern int g_romActiveCountPeak; /* peak count */
 extern unsigned char g_resourceLoadingFlag;
 extern SpecialFaceMesh *g_specialFaceMesh;
-extern TerrainGrid *g_collisionData;
+extern CollisionGlobals g_collisionData;
 int strcmp(const char *a, const char *b);
 void *DVDLoad_OpenAllocReadRelocSync(const char *path);
 int DVDLoad_GetFileLength(char *path);
@@ -241,7 +241,7 @@ extern "C" int Collision_RegisterSpecialFaces(void)
         return -1;
     }
     mesh = SpecialFaceMesh_Get();
-    cd = g_collisionData;
+    cd = g_collisionData.grid;
     count = 0;
     for (i = 0; cd->cells[i].tris != 0; i++) {
         TerrainTri *f = cd->cells[i].tris;
