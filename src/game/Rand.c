@@ -5,7 +5,8 @@ extern void DebugPrintf(const char *fmt, ...);
 
 /* Rand_SetSeedDebug reseeds only while this is set (.sdata). */
 unsigned char g_randSeedDebugEnable = 1;
-extern char lbl_80321178[];
+const char lbl_80321178[] = "***** RandSeed( %d ) *****\n";
+const char lbl_80321194[] = "***** SetRandSeedEnable( %d ) *****\n";
 
 #pragma exceptions on
 unsigned short Rand15(void) {
@@ -21,7 +22,6 @@ void Rand_SetSeedDebug(int seed) {
 
 /* ---- RandSeedDebug_SetEnable.c ---- */
 extern unsigned char g_randSeedDebugEnable;
-extern char lbl_80321194[];
 extern void DebugPrintf(const char *, ...);
 
 unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
