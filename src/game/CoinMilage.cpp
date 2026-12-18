@@ -163,19 +163,22 @@ static const CoinTimeTable kTimesRev = {{
     { { 2, lbl_803C4A04, 7558, 123.9000015258789f }, { 4, lbl_803C4A18, 8199, 134.60000610351562f } },
     { { 11, lbl_803C4A28, 7708, 126.4000015258789f }, { 0, lbl_803C4A3C, 7687, 126.0999984741211f } },
 }};
+/* Ticket label per kind, [i][isJapanese()]. */
+extern "C" const char * g_coinTicketTexts[10][2] = { (const char *)&lbl_803C44C4, "Special", (const char *)&lbl_803C44D0, "Special", "\x83\x41\x83\x74\x83\x8d", "Special", (const char *)&lbl_803C44E0, "Special", (const char *)&lbl_803C44EC, "Special", "\x82\xa9\x82\xd4\x82\xc6", "Special", (const char *)&lbl_803C44F8, "Special", (const char *)&lbl_803C4504, "Special", (const char *)&lbl_803C4510, "Special", (const char *)&lbl_803C451C, "Special" };
 } /* extern "C" */
 
 extern "C" {
 
-extern int g_extraCoinsToAdd;
+/* The bonuses of the last race; -1 = not awarded. */
+int winBonus = -1;
+int positionBonus = -1;
+int g_extraCoinsToAdd = -1;
+int battleBonus = -1;
+int extraBattleBonus = -1;
 int g_coinMilestoneRewardPos;
 int g_earnedCoins;
 int baseCoins;
 int g_coinMilageBeforeRace;
-extern int extraBattleBonus;
-extern int battleBonus;
-extern int positionBonus;
-extern int winBonus;
 extern int g_characterId;
 
 extern int g_coinMilestoneRewards[57];
@@ -442,10 +445,6 @@ int CalcEarnedCoins(void) {
 
 /* The coin ticket and milestone tables and their lookups. */
 /* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
-extern "C" char lbl_806DAE98[];
-extern "C" char lbl_806DAEA0[];
-extern "C" char lbl_806DAEA8[];
-extern "C" const char * g_coinTicketTexts[10][2] = { (const char *)&lbl_803C44C4, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44D0, (const char *)&lbl_806DAE98, (const char *)&lbl_806DAEA0, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44E0, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44EC, (const char *)&lbl_806DAE98, (const char *)&lbl_806DAEA8, (const char *)&lbl_806DAE98, (const char *)&lbl_803C44F8, (const char *)&lbl_806DAE98, (const char *)&lbl_803C4504, (const char *)&lbl_806DAE98, (const char *)&lbl_803C4510, (const char *)&lbl_806DAE98, (const char *)&lbl_803C451C, (const char *)&lbl_806DAE98 };
 extern "C" 
 #include "game/types/CoinTimeTable.h"
 

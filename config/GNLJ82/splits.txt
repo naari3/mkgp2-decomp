@@ -3887,12 +3887,6 @@ game/clCoinDisp.cpp:
 	.sdata      start:0x806D0428 end:0x806D0438
 	.sdata2     start:0x806DAE88 end:0x806DAE98
 
-game/autodata/sdata2_806DAE98.c:
-	.sdata2     start:0x806DAE98 end:0x806DAEB0
-
-game/autodata/sdata_806D0438.c:
-	.sdata      start:0x806D0438 end:0x806D0450
-
 game/CoinMilage.cpp:
 	extab       start:0x8001A514 end:0x8001A53C
 	extabindex  start:0x8002A074 end:0x8002A0B0
@@ -3901,8 +3895,9 @@ game/CoinMilage.cpp:
 	.rodata     start:0x803C3F50 end:0x803C4B90
 	.data       start:0x804EDB40 end:0x804EDB90
 	.bss        start:0x80679748 end:0x80679C88
+	.sdata      start:0x806D0438 end:0x806D0450
 	.sbss       start:0x806D1A48 end:0x806D1A58
-	.sdata2     start:0x806DAEB0 end:0x806DAEC0
+	.sdata2     start:0x806DAE98 end:0x806DAEC0
 
 game/autodata/sdata2_806DAEC0.c:
 	.sdata2     start:0x806DAEC0 end:0x806DAF40
