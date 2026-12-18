@@ -2384,9 +2384,6 @@ game/clCSSceneNextRace.cpp:
 	.sdata      start:0x806CF948 end:0x806CF970
 	.sdata2     start:0x806D8880 end:0x806D88F0
 
-game/autodata/sdata2_806D88F0.c:
-	.sdata2     start:0x806D88F0 end:0x806D8918
-
 game/autodata/data_80490B60.c:
 	.data       start:0x80490B60 end:0x80490DA0
 
@@ -2404,6 +2401,7 @@ game/clCSScenePlayDemo.cpp:
 	.rodata     start:0x80369798 end:0x80369D78
 	.data       start:0x80490DC8 end:0x80490E10
 	.sdata      start:0x806CF980 end:0x806CF990
+	.sdata2     start:0x806D88F0 end:0x806D8918
 
 game/clCSSceneTest.cpp:
 	extab       start:0x8000FC20 end:0x8000FF60
