@@ -2317,10 +2317,14 @@ unsigned char extra;
 extern "C"{
 
 extern const float lbl_806D2D44;
-extern const char *g_cardCreateUsedNames[2];
-extern const char *g_cardCreateGoldNames[2];
-extern const char *g_cardCreateLocTestNames[2];
-extern const char *g_cardCreateItemModeNames[2];
+extern const char lbl_806D2C8C[], lbl_806D2C90[], lbl_806D2C94[];
+extern const char lbl_8030E5BC[], lbl_8030E5C8[], lbl_8030E5D4[], lbl_8030E5FC[];
+extern const char CardCreate_Page_rodata_8030E60C[];
+/* Option labels of the card-create debug page (.sdata). */
+const char *g_cardCreateUsedNames[2] = { lbl_806D2C8C, lbl_806D2C90 };
+const char *g_cardCreateGoldNames[2] = { lbl_8030E5BC, lbl_8030E5C8 };
+const char *g_cardCreateLocTestNames[2] = { lbl_806D2C94, lbl_8030E5D4 };
+const char *g_cardCreateItemModeNames[2] = { lbl_8030E5FC, CardCreate_Page_rodata_8030E60C };
 extern const char lbl_806D2D68[5];
 extern const char lbl_806D2DB0[2];
 extern PlayerData g_playerData;

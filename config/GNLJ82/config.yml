@@ -34,6 +34,7 @@ force_active:
 - lbl_8049B550  # src/game/autodata/data_8049B550.c
 - lbl_803F776C  # src/game/autodata/data_803F776C.c
 - lbl_803175A0  # src/game/autodata/rodata_803175A0.c
+- lbl_8030E618  # src/game/autodata/rodata_8030E588.c
 - WarpZoneVector_rodata_80328518  # src/game/autodata/rodata_803284F8.c
 
 # 0x80010003 is a magic division constant (Rand15 % range), not "@etb_8000FFF8"+0xB.

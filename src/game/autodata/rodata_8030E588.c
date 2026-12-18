@@ -204,9 +204,11 @@ const char lbl_8030E5D4[] = "LOCATION TEST";
 const char lbl_8030E5E4[] = "DONKEY KONG";
 const char lbl_8030E5F0[] = "Ms.PAC-MAN";
 const char lbl_8030E5FC[] = "Take Standard";
-/* element type read off the values (all floats), not from code */
-const float CardCreate_Page_rodata_8030E60C[267] = {
-    3.8726777e+12f, 1.638361e-19f, 0.0f, 0.0f, 0.0f, -300.0f, 0.0f, 0.0f,
+const char CardCreate_Page_rodata_8030E60C[] = "Take All";
+/* element type read off the values (all floats), not from code; nothing
+ * references it (force_active in config.yml) */
+const float lbl_8030E618[264] = {
+    0.0f, 0.0f, -300.0f, 0.0f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.7f, 0.9f, 0.0f,
     0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
     66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
