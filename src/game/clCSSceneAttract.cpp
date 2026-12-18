@@ -4383,8 +4383,8 @@ clCSPartsExplain::clCSPartsExplain()
     cam = 0;
     lobjs = 0;
     scene = 0;
-    SoundDriver_GetOrCreate(kCoinSoundTable);
-    CoinSystem_Init(kCoinSoundTable, 2);
+    SoundDriver_GetOrCreate(kDemoCoinTable);
+    CoinSystem_Init(kDemoCoinTable, 2);
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();

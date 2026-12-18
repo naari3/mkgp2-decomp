@@ -1,4 +1,5 @@
 #include "game/types/text_word.h"
+#include "game/types/CoinSpawn.h"
 /* .rodata 0x80363D30..0x803678D8, owned by game/clCSSceneAttract.cpp.
  * Generated from the DOL; objects are in link order. Pointer slots are
  * struct fields so the relocations survive. */
@@ -580,8 +581,18 @@ static const DemoScriptEntry kSprTracksJpNoCard[30] = {
     {clCSSceneAttract_rodata_803667A8, 0x0000003D, 0x00000003},
     {0, 0x00000000, 0x00000000},
 };
-static const unsigned int kCoinSoundTable[40] = {
-    0xC2807454, 0x00000000, 0xBFC2233A, 0x00000000, 0xC241E666, 0x00000000, 0xC186F41F, 0x00000000, 0xC200FAE1, 0x00000000, 0xBFC2233A, 0x00000000, 0xC178999A, 0x00000000, 0xC186F41F, 0x00000000, 0x3E5BF488, 0x00000000, 0xBFC2233A, 0x00000000, 0x41838EBF, 0x00000000, 0xC186F41F, 0x00000000, 0x420A629C, 0x00000000, 0xBFC2233A, 0x00000000, 0x424964F7, 0x00000000, 0xC186F41F, 0x00000000, 0x42852831, 0x00000000, 0xBFC2233A, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
+/* The coins of the attract demo race (CoinSystem_Init; flags 2 ends it). */
+static const CoinSpawn kDemoCoinTable[10] = {
+    {-64.2272f, 0.0f, -1.5167f, 0},
+    {-48.475f, 0.0f, -16.8692f, 0},
+    {-32.245f, 0.0f, -1.5167f, 0},
+    {-15.5375f, 0.0f, -16.8692f, 0},
+    {0.2148f, 0.0f, -1.5167f, 0},
+    {16.4447f, 0.0f, -16.8692f, 0},
+    {34.5963f, 0.0f, -1.5167f, 0},
+    {50.3486f, 0.0f, -16.8692f, 0},
+    {66.5785f, 0.0f, -1.5167f, 0},
+    {0.0f, 0.0f, 0.0f, 2},
 };
 static const Vec3f kTitleCamEye = { 0.0f, 0.0f, 1.0f };
 static const Vec3f kTitleCamUp = { 0.0f, 1.0f, 0.0f };
@@ -667,15 +678,20 @@ static inline TextPanelIds TextPanelSpriteIds() {
     TextPanelIds ids = {{316, 314, 218, 217}};
     return ids;
 }
-static const unsigned int lbl_80367378[48] = {
-    0x43D90000, 0x42180000, 0x44028000, 0x42340000, 0x43DF0000, 0x42180000,
-    0x43F70000, 0x42240000, 0x43D90000, 0x42180000, 0x44028000, 0x42340000,
-    0x43D98000, 0x42140000, 0x44098000, 0x424C0000, 0x43D90000, 0x42180000,
-    0x44028000, 0x42340000, 0x43DD8000, 0x42140000, 0x4409C000, 0x42300000,
-    0x43DB0000, 0x42280000, 0x440D4000, 0x42400000, 0x43D98000, 0x42200000,
-    0x43F08000, 0x42300000, 0x43DB0000, 0x42300000, 0x440C0000, 0x423C0000,
-    0x43DA0000, 0x42240000, 0x4408C000, 0x42380000, 0x43DA8000, 0x42200000,
-    0x440F0000, 0x42380000, 0x43DA0000, 0x42240000, 0x440CC000, 0x42380000,
+/* Twelve x0, y0, x1, y1 boxes nothing reads. */
+static const float lbl_80367378[48] = {
+    434.0f, 38.0f, 522.0f, 45.0f,
+    446.0f, 38.0f, 494.0f, 41.0f,
+    434.0f, 38.0f, 522.0f, 45.0f,
+    435.0f, 37.0f, 550.0f, 51.0f,
+    434.0f, 38.0f, 522.0f, 45.0f,
+    443.0f, 37.0f, 551.0f, 44.0f,
+    438.0f, 42.0f, 565.0f, 48.0f,
+    435.0f, 40.0f, 481.0f, 44.0f,
+    438.0f, 44.0f, 560.0f, 47.0f,
+    436.0f, 41.0f, 547.0f, 46.0f,
+    437.0f, 40.0f, 572.0f, 46.0f,
+    436.0f, 41.0f, 563.0f, 46.0f,
 };
 extern const char lbl_80367438[] = "NINTENDO";
 extern const char lbl_80367444[] = "PLAYDEMOSALES2";
