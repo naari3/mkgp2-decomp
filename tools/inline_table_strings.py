@@ -15,6 +15,7 @@ stops at a string that short. Always rebuild and check main.dol.
 Usage: python3 -I tools/inline_table_strings.py FILE... [--dry-run]
 """
 import re
+import subprocess
 import sys
 
 DEF = re.compile(r'^(?:static |extern )?(?:const )?char (\w+)\[\w*\] = ("(?:[^"\\]|\\.)*");[ \t]*\n', re.M)
@@ -43,6 +44,11 @@ def literal_len(lit):
             i += 1
         n += 1
     return n + 1
+
+
+def used_elsewhere(name, path):
+    out = subprocess.run(['grep', '-rlw', name, 'src', 'include'], capture_output=True, text=True).stdout.split()
+    return any(f != path for f in out)
 
 
 def process(path, dry):
@@ -81,6 +87,8 @@ def process(path, dry):
                 if literal_len(lit) <= 8:
                     break
                 if len(re.findall(r'\b%s\b' % re.escape(n), s)) != 1 + refs.count(n):
+                    break
+                if used_elsewhere(n, path):
                     break
                 take.insert(0, run[i])
             while take and first[:len(take)] != [r[0] for r in take]:
