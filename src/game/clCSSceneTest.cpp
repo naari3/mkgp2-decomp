@@ -42,11 +42,11 @@ void PreviewModel_RenderAll(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
-void Draw2D_TextF1(void *, const char *, float, float, ...);
+void Draw2D_TextF1(void *, float, float, const char *, ...);
 char *Chara_GetName(int, int);
 void ReleaseResource(int);
 void Draw2D_Sprite(void *, float, float, int, unsigned int);
-void Draw2D_TextF0(void *, const char *, float, float, ...);
+void Draw2D_TextF0(void *, float, float, const char *, ...);
 void GXDrawDone();
 void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
@@ -59,10 +59,9 @@ char *Item_GetLocalizedName(int);
 char *Item_GetLocalizedVariantText(int, int);
 void Draw2D_SpriteScaledRGBA(void *, float, float, float, float, float, float, float, float, int, int);
 void Draw2D_SpriteRGBA(void *, float, float, float, float, float, float, int, int);
-void Draw2D_TextF1RGBA(void *, const char *, float, float, float, float, float, float, ...);
-void Draw2D_TextF1ScaledRGBA(void *, const char *, float, float, float, float, ...);
-void Draw2D_TextF0RGBA(void *, const char *, float, float, float, float, float, float, ...);
-extern const float lbl_806D8918;
+void Draw2D_TextF1RGBA(void *, float, float, float, float, float, float, const char *, ...);
+void Draw2D_TextF1ScaledRGBA(void *, float, float, float, float, float, float, float, float, const char *, ...);
+void Draw2D_TextF0RGBA(void *, float, float, float, float, float, float, const char *, ...);
 }
 struct clCSModel;
 extern "C" {
@@ -151,7 +150,7 @@ public:
         if (soundId >= 0x2b00) soundId = 0;
         if (old != soundId) ReleaseResource(old);
         Draw2D_Sprite(text, 320.0f, 240.0f, soundId, 0);
-        Draw2D_TextF0(text, "スプライトID %04d", 20.0f, 20.0f, soundId);
+        Draw2D_TextF0(text, 20.0f, 20.0f, "スプライトID %04d", soundId);
     }
     virtual void Draw() {}
 };
@@ -212,15 +211,15 @@ public:
                 break;
             }
         }
-        Draw2D_TextF1(text, "＞", 20.0f, 24.0f * cursor + 140.0f);
-        Draw2D_TextF1(text, "ＣＨＡＲＡ ： %s", 40.0f, 140.0f, Chara_GetName(character, -1));
-        Draw2D_TextF1(text, "ＴＩＴＬＥ ： %d", 40.0f, 164.0f, title);
-        Draw2D_TextF1(text, "ＰＡＲＡＭ ： %d", 40.0f, 188.0f, variant);
+        Draw2D_TextF1(text, 20.0f, 24.0f * cursor + 140.0f, "＞");
+        Draw2D_TextF1(text, 40.0f, 140.0f, "ＣＨＡＲＡ ： %s", Chara_GetName(character, -1));
+        Draw2D_TextF1(text, 40.0f, 164.0f, "ＴＩＴＬＥ ： %d", title);
+        Draw2D_TextF1(text, 40.0f, 188.0f, "ＰＡＲＡＭ ： %d", variant);
         void *db;
         if ((db = g_rankLog) == 0) db = 0;
         if (db) {
             char *name = get_title_name(db, title, variant, character, 0);
-            Draw2D_TextF1(text, "称号「 %s 」", 40.0f, 236.0f, name);
+            Draw2D_TextF1(text, 40.0f, 236.0f, "称号「 %s 」", name);
         }
         if (changed) {
             if (preview) {
@@ -358,15 +357,15 @@ public:
             clCSModel_SetRotation(model, 0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
             float scale = 0.02f * p->v[6];
             clCSModel_SetScale(model, scale, scale, scale);
-            Draw2D_TextF1(text, ">", 70.0f, 24.0f * (cursor + 1) + 50.0f);
-            Draw2D_TextF1(text, "アイテムＮＯ %03d", 100.0f, 50.0f, item);
-            Draw2D_TextF1(text, "ＴＸ：%f", 100.0f, 74.0f, p->v[0]);
-            Draw2D_TextF1(text, "ＴＹ：%f", 100.0f, 98.0f, p->v[1]);
-            Draw2D_TextF1(text, "ＴＺ：%f", 100.0f, 122.0f, p->v[2]);
-            Draw2D_TextF1(text, "ＲＸ：%f", 100.0f, 146.0f, p->v[3]);
-            Draw2D_TextF1(text, "ＲＹ：%f", 100.0f, 170.0f, p->v[4]);
-            Draw2D_TextF1(text, "ＲＺ：%f", 100.0f, 194.0f, p->v[5]);
-            Draw2D_TextF1(text, "Ｓ　：%f", 100.0f, 218.0f, p->v[6]);
+            Draw2D_TextF1(text, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");
+            Draw2D_TextF1(text, 100.0f, 50.0f, "アイテムＮＯ %03d", item);
+            Draw2D_TextF1(text, 100.0f, 74.0f, "ＴＸ：%f", p->v[0]);
+            Draw2D_TextF1(text, 100.0f, 98.0f, "ＴＹ：%f", p->v[1]);
+            Draw2D_TextF1(text, 100.0f, 122.0f, "ＴＺ：%f", p->v[2]);
+            Draw2D_TextF1(text, 100.0f, 146.0f, "ＲＸ：%f", p->v[3]);
+            Draw2D_TextF1(text, 100.0f, 170.0f, "ＲＹ：%f", p->v[4]);
+            Draw2D_TextF1(text, 100.0f, 194.0f, "ＲＺ：%f", p->v[5]);
+            Draw2D_TextF1(text, 100.0f, 218.0f, "Ｓ　：%f", p->v[6]);
             tier = Item_GetDescriptorField8(item);
             fieldC = Item_GetDescriptorFieldC(item);
             if (tier < 0) icon8 = -1;
@@ -381,14 +380,14 @@ public:
             Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);
             icon = Item_GetDescriptorField0(item, 0);
             Draw2D_SpriteRGBA(text, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
-            Draw2D_TextF1RGBA(text, "新しいアイテムを獲得しました！！", 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_TextF1RGBA(text, 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f, "新しいアイテムを獲得しました！！");
             if (params) {
                 char *name = Item_GetLocalizedName(item);
-                Draw2D_TextF1ScaledRGBA(text, name, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3]);
+                Draw2D_TextF1ScaledRGBA(text, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3], name);
             }
-            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 0), 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 1), 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-            Draw2D_TextF0RGBA(text, Item_GetLocalizedVariantText(item, 2), 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+            Draw2D_TextF0RGBA(text, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 0));
+            Draw2D_TextF0RGBA(text, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 1));
+            Draw2D_TextF0RGBA(text, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 2));
             clCSModel_SetAlpha(model, 1.0f);
             PreviewModel_Queue(model, 0);
         }
@@ -457,7 +456,7 @@ public:
             db = 0;
         }
         if (db) {
-            Draw2D_TextF1(text, get_title_name(db, titleId, variant, 0, 0), 20.0f, 20.0f);
+            Draw2D_TextF1(text, 20.0f, 20.0f, get_title_name(db, titleId, variant, 0, 0));
         }
     }
     virtual void Draw() {}
@@ -531,7 +530,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         panel = new clCSResultGP(0, 0);
         break;
     case 1:
-        TaRecord_InsertResult(&g_playerData, 0, 0, 0, g_characterId, lbl_806D8918);
+        TaRecord_InsertResult(&g_playerData, 0, 0, 0, g_characterId, 0.0f);
         panel = new clCSResultTA(0, 0);
         break;
     case 2:

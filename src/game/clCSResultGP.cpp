@@ -145,7 +145,7 @@ void clCSResultGP::Update() {
                         Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f * lbl_806D6DE4, 0.75f * lbl_806D6DE8, slot->icon + 0x2B00, 0);
                         Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f, 0.75f, FaceEffect_GetNameRes(slot->slot, slot->character, 0), 0);
                     }
-                    Draw2D_WTextF0(this->layer + 1, slot->name, -30.0f + x, 408.0f);
+                    Draw2D_WTextF0(this->layer + 1, -30.0f + x, 408.0f, slot->name);
                     nx = -20.0f + x;
                     Draw2D_Sprite(this->layer + 1, nx, 380.0f, i + 0x96B, 0);
                     if (slot->active) {

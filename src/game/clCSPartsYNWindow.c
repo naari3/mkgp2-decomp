@@ -42,7 +42,7 @@ extern const float g_ynWindowBurstDirs[2][2] = {
     { 320.0f - lbl_80362620[0][0], 262.0f - lbl_80362620[0][1] },
     { 320.0f - lbl_80362620[1][0], 262.0f - lbl_80362620[1][1] }
 };
-void Draw2D_TextF1ScaledRGBA(int ctx, const char *fmt, ...);
+void Draw2D_TextF1ScaledRGBA(int ctx, float x, float y, float sx, float sy, float r, float g, float b, float a, const char *fmt, ...);
 int vsprintf(char *buf, const char *fmt, va_list ap);
 class clCSPartsYNWindow;
 void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...);
@@ -407,7 +407,7 @@ extern "C" void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, con
     va_start(ap, c3);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    Draw2D_TextF1ScaledRGBA(self->obj, buf, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].red, c1 * self->slots[idx].green, c2 * self->slots[idx].blue, c3 * self->slots[idx].alpha);
+    Draw2D_TextF1ScaledRGBA(self->obj, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].red, c1 * self->slots[idx].green, c2 * self->slots[idx].blue, c3 * self->slots[idx].alpha, buf);
 }
 
 extern "C" void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3)

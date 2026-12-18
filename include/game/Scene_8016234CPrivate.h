@@ -28,9 +28,9 @@ int GetTextureByIdAndLang(int, int);
 int Item_GetLocalizedName(int);
 void Draw2D_SpriteAlpha(int, float, float, float, int, int);
 void Draw2D_Sprite(int, float, float, int, int);
-void Draw2D_TextF1Alpha(int, const char *, float, float, float, ...);
-void Draw2D_TextF0Alpha(int, int, float, float, float, ...);
-void Draw2D_TextF0RGBA(int, int, float, float, float, float, float, float, ...);
+void Draw2D_TextF1Alpha(int, float, float, float, const char *, ...);
+void Draw2D_TextF0Alpha(int, float, float, float, int, ...);
+void Draw2D_TextF0RGBA(int, float, float, float, float, float, float, int, ...);
 void SetRumbleOutput(int, int);
 void RumbleUpdate();
 }

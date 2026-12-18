@@ -38,7 +38,7 @@ void ReleaseResource(int id);
 int isJapanese(void);
 float LUT_Sin12Bit(float a);
 struct RankSlot *RankSlot_GetByIndex(int i);
-void Draw2D_WTextF0(int layer, const unsigned short *s, float x, float y, ...);
+void Draw2D_WTextF0(int layer, float x, float y, const unsigned short *s, ...);
 void Draw2D_SpriteRGBA(int layer, float x, float y, float r, float g, float b, float a, int id, int flag);
 void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
 void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
