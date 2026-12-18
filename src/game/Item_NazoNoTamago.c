@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/speed_curves.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -218,7 +219,6 @@ extern float BuildOrientationFromYaw(float yaw);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
-extern char lbl_80332038[];
 extern int g_gameMode;
 extern int g_tamagoPickCursor;
 
@@ -229,7 +229,7 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub, const char *str)
+static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
 {
     unsigned char *e;
 
@@ -237,10 +237,10 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub, const 
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         switch (sub->u00.directHit) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, str + 0x408, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 1);
             break;
         case 1:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, str + 0x408, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 1);
             e = ItemObject_SpawnWithAlias(0x2B, 0xFF);
             if (e != 0) {
                 *(int *)(e + 0x10) = 1;
@@ -262,7 +262,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub, const 
             break;
         }
     } else {
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, str + 0x408, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 1);
     }
     self->sprite.animated = 0;
     self->state = 3;
@@ -302,25 +302,26 @@ static inline void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
 
 void Item_Tick_NazoNoTamago(ItemObject *self)
 {
-    char *str = lbl_80332038;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    ItemPickTable tbl;
-    Vec pos;
-    Vec rot;
 
     switch (self->state) {
     case 0:
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x72);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, str + 0x408, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, str + 0x424, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_joint", 0x10, 1);
         self->hitPriority = 3;
         self->hitState = 0;
-        tbl = *(ItemPickTable *)(str + 0x3FC);
-        if (g_gameMode == 2) {
-            sub->u00.directHit = tbl.b[g_tamagoPickCursor++ % 9];
-        } else {
-            sub->u00.directHit = Rand_RangeIntMax(15) % 3;
+        {
+            /* Outcome of the egg (0 = direct hit, 1 = hit and explosion,
+             * 2 = item): in battle the fixed sequence, in turn. */
+            ItemPickTable tbl = { { 0, 2, 1, 2, 0, 1, 2, 0, 1 } };
+
+            if (g_gameMode == 2) {
+                sub->u00.directHit = tbl.b[g_tamagoPickCursor++ % 9];
+            } else {
+                sub->u00.directHit = Rand_RangeIntMax(15) % 3;
+            }
         }
         self->state = 1;
         self->step = 0;
@@ -330,7 +331,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 0:
-            Item_ResolveHit(self, sub, str);
+            Item_ResolveHit(self, sub);
             break;
         case 3:
             switch (self->step) {
@@ -350,7 +351,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
             }
             break;
         case 4:
-            Item_ResolveHit(self, sub, str);
+            Item_ResolveHit(self, sub);
             break;
         case 6:
             switch (self->step) {
@@ -384,9 +385,15 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    {
+        Vec pos;
+        Vec rot;
+
+        rot = self->rotation;
+        pos = self->position;
+
+        SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    }
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);
     ItemObject_TickTimer(&sub->timers[2]);
