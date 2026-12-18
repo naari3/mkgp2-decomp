@@ -270,6 +270,90 @@ static TargetCup sBattleTargets[8] = {
         { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
     },
 };
+/* The title names: their file names are literals, right after the speed
+ * table, ahead of the title table and of the functions' data. */
+extern "C" {
+extern char lbl_806D4910[];
+extern char lbl_806D4918[];
+extern char lbl_806D4920[];
+extern char lbl_806D4928[];
+extern char lbl_806D4930[];
+extern char lbl_806D4938[];
+extern char lbl_806D493C[];
+extern char lbl_806D4944[];
+extern char lbl_806D494C[];
+extern char lbl_806D4954[];
+extern char lbl_806D495C[];
+extern char lbl_806D4964[];
+extern char lbl_806D496C[];
+extern char lbl_806D4974[];
+extern char lbl_806D497C[];
+extern char lbl_806D4984[];
+extern char lbl_806D498C[];
+extern char lbl_806D4994[];
+extern char lbl_806D499C[];
+extern char lbl_806D49A4[];
+extern char lbl_806D49AC[];
+extern char lbl_806D49B4[];
+extern char lbl_806D49BC[];
+extern char lbl_806D49C4[];
+extern char lbl_806D49CC[];
+extern char lbl_806D49D4[];
+extern char lbl_806D49DC[];
+extern char lbl_806D49E4[];
+extern char lbl_806D49EC[];
+extern char lbl_806D49F4[];
+extern char lbl_806D49FC[];
+extern char lbl_806D4A04[];
+extern char lbl_806D4A0C[];
+extern char lbl_806D4A14[];
+extern char lbl_806D4A1C[];
+extern char lbl_806D4A24[];
+extern char lbl_806D4A2C[];
+extern char lbl_806D4A34[];
+extern char lbl_806D4A3C[];
+}
+TitleName g_titleNames[38] = {
+    { (char *)"\203\213\201[\203L\201[", (char *)&lbl_806D4910 },
+    { (char *)"\203A\203^\203b\203J\201[", (char *)"Attacker" },
+    { (char *)"\203h\203\211\203C\203o\201[", (char *)&lbl_806D4918 },
+    { (char *)"\203\214\201[\203T\201[", (char *)&lbl_806D4920 },
+    { (char *)"\203\212\201[\203_\201[", (char *)&lbl_806D4928 },
+    { (char *)&lbl_806D4930, (char *)&lbl_806D4938 },
+    { (char *)&lbl_806D493C, (char *)&lbl_806D4944 },
+    { (char *)"\203t\203@\203C\203^\201[", (char *)&lbl_806D494C },
+    { (char *)"\203}\203X\203^\201[", (char *)&lbl_806D4954 },
+    { (char *)"\203`\203\203\203\223\203v", (char *)&lbl_806D495C },
+    { (char *)"\203C\203i\203Y\203}", (char *)&lbl_806D4964 },
+    { (char *)"\203T\203\200\203\211\203C", (char *)&lbl_806D496C },
+    { (char *)&lbl_806D4974, (char *)&lbl_806D497C },
+    { (char *)"\203q\201[\203\215\201[", (char *)&lbl_806D4984 },
+    { (char *)"\203q\203\215\203C\203\223", (char *)&lbl_806D498C },
+    { (char *)"\203v\203\212\203\223\203X", (char *)&lbl_806D4994 },
+    { (char *)"\203v\203\212\203\223\203Z\203X", (char *)"Princess" },
+    { (char *)&lbl_806D499C, (char *)&lbl_806D49A4 },
+    { (char *)"\203N\203C\201[\203\223", (char *)&lbl_806D49AC },
+    { (char *)"\203J\203C\203U\201[", (char *)"Conqueror" },
+    { (char *)"\203}\203\212\203J\226\274\220l", (char *)&lbl_806D49B4 },
+    { (char *)&lbl_806D49BC, (char *)&lbl_806D49C4 },
+    { (char *)&lbl_806D49CC, (char *)"Lone Wolf" },
+    { (char *)&lbl_806D49D4, (char *)&lbl_806D49DC },
+    { (char *)&lbl_806D49E4, (char *)&lbl_806D49EC },
+    { (char *)&lbl_806D49F4, (char *)&lbl_806D49FC },
+    { (char *)&lbl_806D4A04, (char *)"WarMachine" },
+    { (char *)"\226\\\221\226\227\361\216\324", (char *)"TrainFleet" },
+    { (char *)&lbl_806D4A0C, (char *)&lbl_806D4A14 },
+    { (char *)&lbl_806D4A1C, (char *)"Lion King" },
+    { (char *)&lbl_806D4A24, (char *)"Blast King" },
+    { (char *)&lbl_806D4A2C, (char *)"Speed King" },
+    { (char *)"\203}\203\212\203J\221\345\211\244", (char *)&lbl_806D4A34 },
+    { (char *)"\203}\203\212\203J\224e\211\244", (char *)"MK Kaiser" },
+    { (char *)"\203}\203\212\203J\222\351\211\244", (char *)"MK Emperor" },
+    { (char *)"\203}\203\212\203J\226\202\211\244", (char *)"MK Demon" },
+    { (char *)"\203}\203\212\203J\213S\220_", (char *)&lbl_806D4A3C },
+    { (char *)"\215\305\213\255\223`\220\340", (char *)"Legendary" }
+};
+#include "src/game/RankLog_titles.inc"
 extern TitleCheckFn DetermineTitle_data_806CF220[1];
 extern TitleCheckFn DetermineTitle_data_806CF224[1];
 extern int g_characterId;
@@ -1017,7 +1101,7 @@ void TitleTracker_OnAttract_Stub(void) {}
 void TitleTracker_OnRaceStart_Stub(void) {}
 }
 
-/* Title-name and title-check table; defined last so that it follows the
+/* Title-check tables; defined last so that they follow the
  * other .data objects of the unit. */
 extern "C" {
 extern char lbl_806CF228[];
@@ -1025,85 +1109,6 @@ extern char TitleTracker_data_806CF230[];
 extern char __RTTI__13clHitReaction[];
 extern char lbl_806CF248[];
 extern char __RTTI__15clShadowManager[];
-extern char lbl_806D4910[];
-extern char lbl_806D4918[];
-extern char lbl_806D4920[];
-extern char lbl_806D4928[];
-extern char lbl_806D4930[];
-extern char lbl_806D4938[];
-extern char lbl_806D493C[];
-extern char lbl_806D4944[];
-extern char lbl_806D494C[];
-extern char lbl_806D4954[];
-extern char lbl_806D495C[];
-extern char lbl_806D4964[];
-extern char lbl_806D496C[];
-extern char lbl_806D4974[];
-extern char lbl_806D497C[];
-extern char lbl_806D4984[];
-extern char lbl_806D498C[];
-extern char lbl_806D4994[];
-extern char lbl_806D499C[];
-extern char lbl_806D49A4[];
-extern char lbl_806D49AC[];
-extern char lbl_806D49B4[];
-extern char lbl_806D49BC[];
-extern char lbl_806D49C4[];
-extern char lbl_806D49CC[];
-extern char lbl_806D49D4[];
-extern char lbl_806D49DC[];
-extern char lbl_806D49E4[];
-extern char lbl_806D49EC[];
-extern char lbl_806D49F4[];
-extern char lbl_806D49FC[];
-extern char lbl_806D4A04[];
-extern char lbl_806D4A0C[];
-extern char lbl_806D4A14[];
-extern char lbl_806D4A1C[];
-extern char lbl_806D4A24[];
-extern char lbl_806D4A2C[];
-extern char lbl_806D4A34[];
-extern char lbl_806D4A3C[];
-TitleName g_titleNames[38] = {
-    { (char *)&data_80411B18_rodata_80324F94, (char *)&lbl_806D4910 },
-    { (char *)&data_80411B18_rodata_80324FA0, (char *)&lbl_80324FAC },
-    { (char *)&data_80411B18_rodata_80324FB8, (char *)&lbl_806D4918 },
-    { (char *)&data_80411B18_rodata_80324FC4, (char *)&lbl_806D4920 },
-    { (char *)&data_80411B18_rodata_80324FD0, (char *)&lbl_806D4928 },
-    { (char *)&lbl_806D4930, (char *)&lbl_806D4938 },
-    { (char *)&lbl_806D493C, (char *)&lbl_806D4944 },
-    { (char *)&data_80411B18_rodata_80324FDC, (char *)&lbl_806D494C },
-    { (char *)&data_80411B18_rodata_80324FE8, (char *)&lbl_806D4954 },
-    { (char *)&data_80411B18_rodata_80324FF4, (char *)&lbl_806D495C },
-    { (char *)&data_80411B18_rodata_80325000, (char *)&lbl_806D4964 },
-    { (char *)&data_80411B18_rodata_8032500C, (char *)&lbl_806D496C },
-    { (char *)&lbl_806D4974, (char *)&lbl_806D497C },
-    { (char *)&data_80411B18_rodata_80325018, (char *)&lbl_806D4984 },
-    { (char *)&data_80411B18_rodata_80325024, (char *)&lbl_806D498C },
-    { (char *)&data_80411B18_rodata_80325030, (char *)&lbl_806D4994 },
-    { (char *)&data_80411B18_rodata_8032503C, (char *)&lbl_80325048 },
-    { (char *)&lbl_806D499C, (char *)&lbl_806D49A4 },
-    { (char *)&data_80411B18_rodata_80325054, (char *)&lbl_806D49AC },
-    { (char *)&data_80411B18_rodata_80325060, (char *)&lbl_8032506C },
-    { (char *)&data_80411B18_rodata_80325078, (char *)&lbl_806D49B4 },
-    { (char *)&lbl_806D49BC, (char *)&lbl_806D49C4 },
-    { (char *)&lbl_806D49CC, (char *)&lbl_80325084 },
-    { (char *)&lbl_806D49D4, (char *)&lbl_806D49DC },
-    { (char *)&lbl_806D49E4, (char *)&lbl_806D49EC },
-    { (char *)&lbl_806D49F4, (char *)&lbl_806D49FC },
-    { (char *)&lbl_806D4A04, (char *)&lbl_80325090 },
-    { (char *)&data_80411B18_rodata_8032509C, (char *)&lbl_803250A8 },
-    { (char *)&lbl_806D4A0C, (char *)&lbl_806D4A14 },
-    { (char *)&lbl_806D4A1C, (char *)&lbl_803250B4 },
-    { (char *)&lbl_806D4A24, (char *)&lbl_803250C0 },
-    { (char *)&lbl_806D4A2C, (char *)&lbl_803250CC },
-    { (char *)&data_80411B18_rodata_803250D8, (char *)&lbl_806D4A34 },
-    { (char *)&data_80411B18_rodata_803250E4, (char *)&lbl_803250F0 },
-    { (char *)&data_80411B18_rodata_803250FC, (char *)&lbl_80325108 },
-    { (char *)&data_80411B18_rodata_80325114, (char *)&lbl_80325120 },
-    { (char *)&data_80411B18_rodata_8032512C, (char *)&lbl_806D4A3C },
-    { (char *)&data_80411B18_rodata_80325138, (char *)&lbl_80325144 }
-};
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15,
