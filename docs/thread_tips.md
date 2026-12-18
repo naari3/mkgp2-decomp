@@ -2771,9 +2771,11 @@ sits in front of the first function's own constants is a dropped function.
   logo colours {255, 255, 255, 0}, {320, -50} and the clear colours are
   file-scope constants defined before g_salesPages; lbl_806D8060 is defined
   at the end of the file (defined earlier, the scenes fold it into a
-  literal). Still wrong: 100 1000 640 480 90 16 stand between Namcam2's 320
-  and 97 in the target. The work in progress is
-  /mnt/project-files/lane3/clCSSceneAttract_pool_wip.diff.
+  literal); it is now named g_attractFadeFrames. The group 320 100 1000 640
+  480 90 16 between Namcam2::Draw's and Update's constants is a function the
+  linker dropped (nothing in .text sits between the two): a marked fakematch
+  stub there places them. Sales2::Update's `s * 0.02f` swapped its fmuls
+  operands as a literal; a local `float k = 0.02f;` keeps the order.
 
 ## Tables back in their units (thread B, 12-18)
 
@@ -3100,3 +3102,26 @@ be named this way: one mangled name, many symbols.
   autodata/sdata2_806D4790.c is deleted.
 - The constructor's "first driver through the pool anchor" fakematch is
   still there: one plain loop over the seven CPU slots is 140 lines off.
+
+## Terrain.c sentinel, second round (2026-12-18)
+
+Target order in Terrain_GetGroundHeightWithPenetration: lfs K(f1); lfs
+pos[0](f0); stfs K; lfs pos[2]; lwz grid. Every plain form gives lfs
+pos[0](f1); lfs K(f0); stfs; lwz grid; lfs pos[2]: both pairs the other way
+round and K/x in each other's register. Tried on top of the 12-04 list, all
+with the literal -100000.0f: (x, store, grid, z); row computed before col;
+z read before the store; store first; `g_collisionData.grid` spelled in the
+expressions instead of a local; pos read through a struct pointer; K held in
+a fresh local, in `best` or in `bestHeight` (declaration or statement).
+A single-use local such as z is forwarded to its use, so its statement
+position does not matter; the grid load always wins over it. What the target
+needs is K evaluated before pos[0] is read while the store still comes after
+that read, and pos[2] read before the grid: unknown how to write that
+without `volatile`.
+
+## Shared destructors named (2026-12-18)
+
+dtor_80036E40 is `Vec3c_Dtor` (the weak empty destructor of the float-triple
+classes, 30 units map their own class's `__dt__` onto it) and dtor_800869D0
+is `TextManager_Dtor`. Older notes and board messages still use the address
+names.

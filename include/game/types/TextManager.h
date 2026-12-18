@@ -17,7 +17,7 @@
  * TextSprite / ...Text, with a constructor mapped to TexMgr_Init.
  *
  * The empty destructor is inline; units that use it emit a weak copy
- * (dtor_800869D0). A unit that did not emit one defines
+ * (TextManager_Dtor). A unit that did not emit one defines
  * TEXTMANAGER_EXTERN_DTOR to see an out-of-line declaration instead.
  * C units (TexMgr_Init.c) see the members only.
  */

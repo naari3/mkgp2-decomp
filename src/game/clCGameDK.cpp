@@ -135,7 +135,7 @@ extern unsigned int lbl_806DC190;
 extern unsigned int lbl_806DC1B0;
 extern unsigned int lbl_806DC1B8;
 extern const float lbl_806D7054;
-extern void dtor_80036E40();
+extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
 void MemoryManager_TimedFree(void *p);
@@ -234,7 +234,7 @@ static const char NkCourseHeaderName[] = "item_center_joint";
  * DK-coin shots fired at hit shells (CGameCoin.hpp inline), the defeated
  * counter icons and the nearest-shell arrow. */
 struct NkVec { float x, y, z; };
-/* empty out-of-line dtor is dtor_80036E40 (renamed in extab_user_renames.json) */
+/* empty out-of-line dtor is Vec3c_Dtor (renamed in extab_user_renames.json) */
 struct NkVelVec { float x, y, z; ~NkVelVec() {} };
 #include "game/types/clInputInterface.h"
 struct NkRender { char pad[0x290]; int x290; float x294; };

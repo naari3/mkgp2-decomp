@@ -1566,7 +1566,7 @@ About 4 hours, most of it on the merge.
   words; in C++ the copy goes through float registers. A cast to a struct
   of three ints gives the C copy back.
 - The weak inline dtors of `AIFramePosition` and `AISystemBox` are renamed
-  to the globals they duplicate (`dtor_80036E40`, `dtor_801EC388`) and mwld
+  to the globals they duplicate (`Vec3c_Dtor`, `dtor_801EC388`) and mwld
   drops them. Their extab entries remain in the object, so
   `tools/reorder_extab.py` now accepts a name once per entry (the n-th
   mention takes the n-th entry); the declaration lists `dtor_801EC388`

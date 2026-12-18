@@ -34,7 +34,7 @@ void PreloadResource(int id);
 void TexMgr_Init(void *t);
 void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
 extern int g_cupId;
-extern unsigned int dtor_800869D0[];
+extern unsigned int TextManager_Dtor[];
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 void SoundMgr_Play(int id);
@@ -349,7 +349,7 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
 
 #define FK(x) (*(const float *)&(x))
 
-/* 0x230-byte text drawer (ctor TexMgr_Init, inline dtor dtor_800869D0). */
+/* 0x230-byte text drawer (ctor TexMgr_Init, inline dtor TextManager_Dtor). */
 #include "game/types/TextManager.h"
 
 #define CLCSPARTS_EXTERN_DTOR /* the base destructor stays out of line (clCSPartsPedal.cpp) */

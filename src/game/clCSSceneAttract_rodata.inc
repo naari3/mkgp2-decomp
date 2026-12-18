@@ -26,37 +26,6 @@ struct RaceKartDescR {
 #pragma push
 #pragma force_active on
 extern "C" {
-extern char lbl_806D7F00[];
-extern char lbl_806D7F08[];
-extern char lbl_806D7F10[];
-extern char lbl_806D7F18[];
-extern char lbl_806D7F20[];
-extern char lbl_806D7F28[];
-extern char lbl_806D7F30[];
-extern char lbl_806D7F38[];
-extern char lbl_806D7F40[];
-extern char lbl_806D7F48[];
-extern char lbl_806D7F78[];
-extern char lbl_806D7F80[];
-extern char lbl_806D7F88[];
-extern char lbl_806D7F90[];
-extern char lbl_806D7F98[];
-extern char lbl_806D7FA0[];
-extern char lbl_806D7FA8[];
-extern char lbl_806D7FB0[];
-extern char lbl_806D7FB8[];
-extern char lbl_806D7FC0[];
-extern char lbl_806D7FC8[];
-extern char lbl_806D7FD0[];
-extern char lbl_806D7FD8[];
-extern char lbl_806D7FE0[];
-extern char lbl_806D7FE8[];
-extern char lbl_806D7FF0[];
-extern char lbl_806D7FF8[];
-extern char lbl_806D8000[];
-extern char lbl_806D8008[];
-extern char lbl_806D8010[];
-extern char lbl_806D8018[];
 extern const unsigned int clCSSceneAttract_rodata_80363D30[309] = {
     0x00000000, 0x00000000, 0xC3960000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x3F800000, 0x3F333333, 0x3F666666,
@@ -132,16 +101,16 @@ static const char lbl_80364340[] = "AT_demo_cut16.dat";
 static const char lbl_80364354[] = "AT_demo_cut17.dat";
 /* The attract demo's model, camera and light files, by cut. */
 extern const char *const g_attractModelFiles[29] = {
-    lbl_806D7F00,
-    lbl_806D7F08,
-    lbl_806D7F10,
-    lbl_806D7F18,
-    lbl_806D7F20,
-    lbl_806D7F28,
-    lbl_806D7F30,
-    lbl_806D7F38,
-    lbl_806D7F40,
-    lbl_806D7F48,
+    "s01.dat",
+    "s02.dat",
+    "s03.dat",
+    "s04.dat",
+    "s05.dat",
+    "s06.dat",
+    "s07.dat",
+    "s08.dat",
+    "s09.dat",
+    "s10.dat",
     lbl_80364204,
     lbl_80364210,
     lbl_8036421C,
@@ -812,28 +781,38 @@ static const DemoPhase g_salesCameraKeys[10] = {
     {240.0f, 9},
 };
 static const char lbl_80366ED8[] = "DN_stadium_short_a.dat";
+/* the characters of the two demo karts */
+static const int kDemoKartCharas[2] = {6, 0};
+/* the logo quad's width and height */
+static const float kLogoSize[2] = {269.0f, 16.0f};
+/* the logo quads' material colour (white; the alpha is the fade) */
+static const GXColorB kNintendoLogoColor = {0xFF, 0xFF, 0xFF, 0};
+static const GXColorB kNamcoLogoColor = {0xFF, 0xFF, 0xFF, 0};
+static const PairPos kPairPos = {320.0f, -50.0f};
+/* two frame clear colours, RGB */
+static const unsigned char kClearColors[8] = {0, 0, 0, 255, 255, 255, 0, 0};
 static const CourseModeInfo g_salesPages[21] = {
-    {0x1, -1, 0, 0, {0, 0}, 0x0, 0x0, lbl_806D7F78},
-    {0x78, 0xD, 1, 0, {0, 0}, 0x0, 0x0, lbl_806D7F80},
-    {0x78, 0xE, 1, 0, {0, 0}, 0x0, 0x0, lbl_806D7F88},
-    {0x78, 0xF, 1, 0, {0, 0}, 0x0, 0x0, lbl_806D7F90},
-    {0xF0, 0x10, 1, 1, {0, 0}, 0xF0, 0x0, lbl_806D7F98},
-    {0x78, 0x11, 1, 1, {0, 0}, 0x0, 0x0, lbl_806D7FA0},
-    {0xB4, 0x12, 1, 1, {0, 0}, 0xB4, 0x0, lbl_806D7FA8},
-    {0xF0, 0x13, 1, 1, {0, 0}, 0xAF, 0x0, lbl_806D7FB0},
-    {0xD2, 0x14, 1, 1, {0, 0}, 0xB4, 0x0, lbl_806D7FB8},
-    {0x59, -1, 0, 0, {0, 0}, 0x0, 0x0, lbl_806D7FC0},
-    {0x3C, 0x15, 0, 0, {0, 0}, 0x0, 0x1, lbl_806D7FC8},
-    {0x78, -1, 0, 0, {0, 0}, 0x0, 0x0, lbl_806D7FD0},
-    {0xB4, 0x16, 0, 0, {0, 0}, 0x0, 0x1, lbl_806D7FD8},
-    {0x78, -1, 0, 0, {0, 0}, 0x0, 0x0, lbl_806D7FE0},
-    {0x78, 0x17, 1, 1, {0, 0}, 0x0, 0x0, lbl_806D7FE8},
-    {0xB4, 0x18, 1, 1, {0, 0}, 0x0, 0x0, lbl_806D7FF0},
-    {0x5A, 0x19, 1, 1, {0, 0}, 0x0, 0x0, lbl_806D7FF8},
-    {0x96, 0x1A, 1, 1, {0, 0}, 0x0, 0x0, lbl_806D8000},
-    {0xF0, -1, 0, 0, {0, 0}, 0x0, 0x0, lbl_806D8008},
-    {0xF0, 0x1B, 1, 1, {0, 0}, 0xF0, 0x0, lbl_806D8010},
-    {0xBE, 0x1C, 0, 0, {0, 0}, 0x0, 0x0, lbl_806D8018},
+    {0x1, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut0"},
+    {0x78, 0xD, 1, 0, {0, 0}, 0x0, 0x0, "cut1"},
+    {0x78, 0xE, 1, 0, {0, 0}, 0x0, 0x0, "cut2"},
+    {0x78, 0xF, 1, 0, {0, 0}, 0x0, 0x0, "cut3"},
+    {0xF0, 0x10, 1, 1, {0, 0}, 0xF0, 0x0, "cut4"},
+    {0x78, 0x11, 1, 1, {0, 0}, 0x0, 0x0, "cut5"},
+    {0xB4, 0x12, 1, 1, {0, 0}, 0xB4, 0x0, "cut6"},
+    {0xF0, 0x13, 1, 1, {0, 0}, 0xAF, 0x0, "cut7"},
+    {0xD2, 0x14, 1, 1, {0, 0}, 0xB4, 0x0, "cut8"},
+    {0x59, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut9"},
+    {0x3C, 0x15, 0, 0, {0, 0}, 0x0, 0x1, "cut10"},
+    {0x78, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut11"},
+    {0xB4, 0x16, 0, 0, {0, 0}, 0x0, 0x1, "cut12"},
+    {0x78, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut13"},
+    {0x78, 0x17, 1, 1, {0, 0}, 0x0, 0x0, "cut14"},
+    {0xB4, 0x18, 1, 1, {0, 0}, 0x0, 0x0, "cut15"},
+    {0x5A, 0x19, 1, 1, {0, 0}, 0x0, 0x0, "cut16"},
+    {0x96, 0x1A, 1, 1, {0, 0}, 0x0, 0x0, "cut17"},
+    {0xF0, -1, 0, 0, {0, 0}, 0x0, 0x0, "cut18"},
+    {0xF0, 0x1B, 1, 1, {0, 0}, 0xF0, 0x0, "cut19"},
+    {0xBE, 0x1C, 0, 0, {0, 0}, 0x0, 0x0, "cut20"},
 };
 static const char lbl_803670E8[] = "chara_mario_null_joint";
 static const char lbl_80367100[] = "chara_peach_null_joint";
