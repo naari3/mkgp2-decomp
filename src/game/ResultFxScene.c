@@ -107,8 +107,9 @@ int ResultFxScene_data_806CF6B8 = 118;
 
 #include "game/types/SpriteRef.h"
 
-static inline float Lerp(float a, float b, float cur, float end) {
-    return (b - a) * (cur / end) + a;
+static inline float Lerp(float a, float b, float r) {
+    float d = b - a;
+    return d * r + a;
 }
 
 #include "game/types/clCSPartsConquer.h"
@@ -136,6 +137,7 @@ void clCSPartsConquer::Update() {
     float u;
     float s;
     float sc;
+    float r;
     int i;
 
     if (state < 0) {
@@ -168,8 +170,9 @@ void clCSPartsConquer::Update() {
         break;
     case 2:
         SpriteAnim_Sample(*(void **)anims[1], s_cupParam[slot][frameOff], &pos);
-        sc = (1.0f - t / 30.0f) * s_cupScale[slot];
-        clCSModel_SetScreenPos(trophy, Lerp(320.0f, pos.x, t, 30.0f), Lerp(300.0f, pos.y, t, 30.0f));
+        r = t / 30.0f;
+        sc = (1.0f - r) * s_cupScale[slot];
+        clCSModel_SetScreenPos(trophy, Lerp(320.0f, pos.x, r), Lerp(300.0f, pos.y, r));
         clCSModel_SetScale(trophy, sc, sc, sc);
         if (t >= 30.0f) {
             state = 3;

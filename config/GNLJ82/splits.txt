@@ -2348,9 +2348,6 @@ game/ConfettiField.c:
 	.text       start:0x8014017C end:0x8014095C
 	.sdata2     start:0x806D7868 end:0x806D78A0
 
-game/autodata/sdata2_806D78A0.c:
-	.sdata2     start:0x806D78A0 end:0x806D7900
-
 game/ResultFxScene.c:
 	extab       start:0x8000D734 end:0x8000D7AC
 	extabindex  start:0x80025010 end:0x8002504C
@@ -2358,6 +2355,7 @@ game/ResultFxScene.c:
 	.rodata     start:0x80360538 end:0x8036076C
 	.data       start:0x8048EC50 end:0x8048ECBC
 	.sdata      start:0x806CF6A8 end:0x806CF6CC
+	.sdata2     start:0x806D78A0 end:0x806D7900
 
 game/LogoAnim.c:
 	extab       start:0x8000D7AC end:0x8000D7DC
