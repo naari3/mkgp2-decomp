@@ -19,7 +19,6 @@ extern int g_dbgMenuBlinkTimer;
 extern unsigned int g_dbgMenuRepeatTimer;
 extern int g_dbgMenuX;
 extern int g_dbgMenuY;
-extern const TextBuffer lbl_80376E38;
 char *strncat(char *, const char *, unsigned long);
 void DbgConsole_Printf(int, int, const char *, ...);
 void *GetInputManager();
@@ -250,7 +249,8 @@ extern "C" void DbgMenu_DrawAll(void) {
 
 #pragma push
 #pragma use_lmw_stmw on
-static inline void DrawBorderFrame(TextBuffer &buf, int x, int y, int lines) {
+static inline void DrawBorderFrame(int x, int y, int lines) {
+    TextBuffer buf = {0};
     int col;
     int row;
     for (row = 0; row < lines; row++) {
@@ -269,20 +269,17 @@ static inline void DrawBorderFrame(TextBuffer &buf, int x, int y, int lines) {
     }
 }
 extern "C" void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim) {
-    const char *strings = lbl_80376E38.text;
     if (m->count == 0) {
-        TextBuffer buf = lbl_80376E38;
-        DrawBorderFrame(buf, x, y, 4);
-        DbgConsole_Printf(x+22, y, strings+0x100);
+        DrawBorderFrame(x, y, 4);
+        DbgConsole_Printf(x+22, y, "[0000/0000]");
         DbgConsole_Printf(x+1, y+1, m->title);
-        DbgConsole_Printf(x+2, y+2, strings+0x10c);
+        DbgConsole_Printf(x+2, y+2, "None Item...");
     } else {
         unsigned int start = 0;
         int lines;
         lines = (m->count < 9 ? m->count : 9) + 3;
-        TextBuffer buf = *(const TextBuffer *)strings;
-        DrawBorderFrame(buf, x, y, lines);
-        DbgConsole_Printf(x+22, y, strings+0x11c, m->cursor+1, m->count);
+        DrawBorderFrame(x, y, lines);
+        DbgConsole_Printf(x+22, y, "[%04d/%04d]", m->cursor+1, m->count);
         if (m->count > 9) {
             if (m->cursor < 4) start=0;
             else if (m->cursor+4 >= m->count) start=m->count-9;
@@ -397,8 +394,6 @@ extern char *g_dbgConsoleBuf;
 extern unsigned int g_dbgConsoleCols;
 extern unsigned int g_dbgConsoleRows;
 extern char g_dbgConsolePrintBuf[0x100];
-extern const char lbl_80376E10[];
-extern const char lbl_80376E24[];
 extern int vsprintf(char *buf, const char *fmt, va_list ap);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 
@@ -463,6 +458,10 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
     }
 }
 
+/* The file name and message sit in front of this unit's .rodata: the console
+ * part was probably its own TU (miyazakiconsole.cpp). */
+extern const char lbl_80376E10[];
+extern const char lbl_80376E24[];
 void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_list ap;
     int n;
