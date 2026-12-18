@@ -11131,7 +11131,13 @@
   },
   "src/game/ItemModelSet.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__nw__FUl": "Alloc"
+    "__nw__FUl": "Alloc",
+    "sServiceModels0": "lbl_804EBBD0",
+    "sServiceModels1": "lbl_804EBC08",
+    "sServiceModels2": "lbl_804EBC30",
+    "sDefaultModels0": "lbl_804EBC58",
+    "sDefaultModels1": "lbl_804EBCA0",
+    "sDefaultModels2": "lbl_804EBD00"
   },
   "src/game/ItemAliasSprite.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
