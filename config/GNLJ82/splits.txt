@@ -2318,7 +2318,7 @@ game/clCSSceneAccolade.cpp:
 	.sdata2     start:0x806D7E28 end:0x806D7F00
 
 game/autodata/sdata2_806D7F00.c:
-	.sdata2     start:0x806D7F00 end:0x806D85E8
+	.sdata2     start:0x806D7F00 end:0x806D8390
 
 game/clCSSceneAttract.cpp:
 	extab       start:0x8000E640 end:0x8000F0DC
@@ -2340,6 +2340,7 @@ game/clCSSceneCardBrowse.cpp:
 	.rodata     start:0x803678D8 end:0x80367F68
 	.data       start:0x80490030 end:0x80490054
 	.sdata      start:0x806CF8B8 end:0x806CF8C8
+	.sdata2     start:0x806D8390 end:0x806D85E8
 
 game/clCSSceneCourceAdj.cpp:
 	extab       start:0x8000F284 end:0x8000F2F0
