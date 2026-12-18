@@ -246,9 +246,6 @@ game/VolumeCalibration.cpp:
 game/autodata/data_803F57E0.c:
 	.data       start:0x803F57E0 end:0x803F58E0
 
-game/autodata/rodata_802E9CC8.c:
-	.rodata     start:0x802E9CC8 end:0x802E9D28
-
 game/MJObj_ColorFloat.c:
 	extab       start:0x80005ED0 end:0x80005ED8
 	extabindex  start:0x8001FB5C end:0x8001FB68
@@ -259,6 +256,7 @@ game/model.c:
 	extab       start:0x80005ED8 end:0x80005F18
 	extabindex  start:0x8001FB68 end:0x8001FBC8
 	.text       start:0x8003A22C end:0x8003A71C
+	.rodata     start:0x802E9CC8 end:0x802E9D28
 	.sdata2     start:0x806D24A0 end:0x806D24A8
 
 game/autodata/sdata2_806D24A8.c:
@@ -757,15 +755,12 @@ game/PCBCheck.c:
 	extab       start:0x80008D0C end:0x80008E3C
 	extabindex  start:0x800217E8 end:0x80021920
 	.text       start:0x8008299C end:0x80086A0C
-	.rodata     start:0x80311E38 end:0x803123B0
+	.rodata     start:0x80311E38 end:0x803123A0
 	.bss        start:0x805A5EC0 end:0x805AC290
 	.sdata2     start:0x806D3148 end:0x806D31A8
 
 game/autodata/sdata2_806D31A8.c:
 	.sdata2     start:0x806D31A8 end:0x806D31C8
-
-game/autodata/rodata_803123B0.c:
-	.rodata     start:0x803123B0 end:0x80312810
 
 game/PcbConn.c:
 	extab       start:0x80008E3C end:0x80008E94
@@ -774,16 +769,19 @@ game/PcbConn.c:
 	.data       start:0x803FE3D0 end:0x803FE3FC
 	.sdata2     start:0x806D31C8 end:0x806D31D0
 
-game/autodata/sdata2_806D31D0.c:
-	.sdata2     start:0x806D31D0 end:0x806D3250
-
-game/autodata/data_803FE400.c:
-	.data       start:0x803FE400 end:0x803FE430
-
 game/TCPConn.c:
 	extab       start:0x80008E94 end:0x80008EB4
 	extabindex  start:0x800219A4 end:0x800219D4
 	.text       start:0x80087894 end:0x80087C34
+	.rodata     start:0x803123A0 end:0x803123B0
+	.data       start:0x803FE400 end:0x803FE430
+	.sdata2     start:0x806D31D0 end:0x806D3228
+
+game/autodata/sdata2_806D3228.c:
+	.sdata2     start:0x806D3228 end:0x806D3250
+
+game/autodata/rodata_803123B0.c:
+	.rodata     start:0x803123B0 end:0x80312810
 
 game/PcbListener.c:
 	extab       start:0x80008EB4 end:0x80008ED4

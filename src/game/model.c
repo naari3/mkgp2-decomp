@@ -19,8 +19,6 @@ extern MJObjClassInfo g_mjobjClassInfo; /* MJObj class info */
 extern MJObjClassInfo hsdJObj;
 extern MObjClassView g_mobj1ClassInfo, g_modelMObjClassInfo, hsdMObj;
 extern char *g_mobjLoadOwner;
-extern const char lbl_802E9CC8[], lbl_802E9CDC[], lbl_802E9CEC[], lbl_802E9CF8[];
-extern char lbl_802E9D04[];           /* assert condition */
 
 extern int hsdObjIsDescendantOf(void *obj, void *info);
 extern char *hsdNew(void *);
@@ -72,7 +70,7 @@ void clModelM_Construct(ModelDesc *desc, void **outModel, void **outJObj) {
 #pragma pop
 
 void MObj1_ClassInit(void) {
-    hsdInitClassInfo(&g_mobj1ClassInfo, &g_modelMObjClassInfo, lbl_802E9CC8, lbl_802E9CDC, 0x54, 0x24);
+    hsdInitClassInfo(&g_mobj1ClassInfo, &g_modelMObjClassInfo, "my class library", "model mobj 1", 0x54, 0x24);
     g_mobj1ClassInfo.setupTev = MObj1_TEVStateInit;
 }
 
@@ -92,7 +90,7 @@ void *MObj1_TEVStateInit(MObjView *self, void *arg, void **list) {
 }
 
 void MObj_ClassInit(void) {
-    hsdInitClassInfo(&g_modelMObjClassInfo, &hsdMObj, lbl_802E9CC8, lbl_802E9CEC, 0x54, 0x24);
+    hsdInitClassInfo(&g_modelMObjClassInfo, &hsdMObj, "my class library", "model mobj", 0x54, 0x24);
     g_modelMObjClassInfo.load = MObj_InitMember;
 }
 
@@ -104,7 +102,7 @@ int MObj_InitMember(MObjView *self, void *arg) {
 }
 
 void model_jobj_ClassInit(void) {
-    hsdInitClassInfo(&g_mjobjClassInfo, &hsdJObj, lbl_802E9CC8, lbl_802E9CF8, 0x54, 0x8C);
+    hsdInitClassInfo(&g_mjobjClassInfo, &hsdJObj, "my class library", "model jobj", 0x54, 0x8C);
     g_mjobjClassInfo.member_init = MJObj_InitMember_RGBA;
 }
 
@@ -140,7 +138,7 @@ int MJObj_InitMember_RGBA(MJObj *self)
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a)
 {
     if (!hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {
-        __assert("model.c", 0x31, lbl_802E9D04);
+        __assert("model.c", 0x31, "hsdIsDerivedFrom(mjobj, &mJObj)");
     }
     CLAMP_U8(self->rgba[0], r);
     CLAMP_U8(self->rgba[1], g);
