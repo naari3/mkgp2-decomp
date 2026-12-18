@@ -38,10 +38,10 @@ extern "C" int Tachometer_Init(void)
     g_tachometer_coinCount = 0;
     *(float *)&g_tachometer_offsetX = TACH_ZERO;
     *(float *)&g_tachometer_offsetY = TACH_ZERO;
-    *(float *)&g_tachometer_maxDisplaySpeed = lbl_806D4E78;
+    g_tachometer_maxDisplaySpeed = lbl_806D4E78;
     *(float *)&g_tachometer_displaySpeed = TACH_ZERO;
     *(float *)&g_tachometer_slideX = TACH_ZERO;
-    *(float *)&FLOAT_806cf25c = lbl_806D4E7C;
+    g_tachometer_maxSpeedRef = lbl_806D4E7C;
     Tachometer_UpdateDisplaySpeed(TACH_ZERO, lbl_806D4E80);
     PreloadResource(g_tachGlyphRes[0][TACH_IDX]);
     needle = g_tachGlyphRes[2];

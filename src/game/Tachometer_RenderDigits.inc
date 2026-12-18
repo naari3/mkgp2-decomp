@@ -8,7 +8,7 @@ extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetPos(int h, float x, float y);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int FLOAT_806cf25c;
+extern float g_tachometer_maxSpeedRef;
 extern unsigned int g_tachometer_offsetX;
 extern unsigned int g_tachometer_offsetY;
 extern unsigned int g_tachometer_slideX;
@@ -89,7 +89,7 @@ int Tachometer_RenderDigits(void) {
                     lbl_806D4E5C + TACH_F(g_tachometer_offsetY));
         SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
         for (i = 0; i < 5; i++) {
-            SpriteHandle_SetScale(g_tachSprites[i], TACH_F(FLOAT_806cf25c), TACH_F(FLOAT_806cf25c));
+            SpriteHandle_SetScale(g_tachSprites[i], g_tachometer_maxSpeedRef, g_tachometer_maxSpeedRef);
             SpriteHandle_RecomputeCull(g_tachSprites[i]);
         }
     }

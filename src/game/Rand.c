@@ -3,7 +3,8 @@ extern unsigned short rand(void);
 extern void srand(int seed);
 extern void DebugPrintf(const char *fmt, ...);
 
-extern unsigned char g_randSeedDebugEnable;
+/* Rand_SetSeedDebug reseeds only while this is set (.sdata). */
+unsigned char g_randSeedDebugEnable = 1;
 extern char lbl_80321178[];
 
 #pragma exceptions on

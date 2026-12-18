@@ -1038,9 +1038,6 @@ game/clGameBattle.cpp:
 	.sbss       start:0x806D12E8 end:0x806D1320
 	.sdata2     start:0x806D47A0 end:0x806D47D8
 
-game/autodata/sdata_806CF160.c:
-	.sdata      start:0x806CF160 end:0x806CF168
-
 game/autodata/rodata_80321178.c:
 	.rodata     start:0x80321178 end:0x803211C0
 
@@ -1048,6 +1045,7 @@ game/Rand.c:
 	extab       start:0x80009768 end:0x80009780
 	extabindex  start:0x80022274 end:0x80022298
 	.text       start:0x800A06D0 end:0x800A07B4
+	.sdata      start:0x806CF160 end:0x806CF168
 
 game/clGameMain.cpp:
 	extab       start:0x80009780 end:0x8000981C
@@ -1182,15 +1180,13 @@ game/ShadowAreaMgr.cpp:
 game/autodata/sdata2_806D4E48.c:
 	.sdata2     start:0x806D4E48 end:0x806D4E88
 
-game/autodata/sdata_806CF258.c:
-	.sdata      start:0x806CF258 end:0x806CF260
-
 game/Tachometer.c:
 	extab       start:0x8000A074 end:0x8000A0C4
 	extabindex  start:0x80022730 end:0x80022760
 	.text       start:0x800AB17C end:0x800AB958
 	.data       start:0x80411E20 end:0x80412158
 	.bss        start:0x805D3320 end:0x805D3338
+	.sdata      start:0x806CF258 end:0x806CF260
 	.sbss       start:0x806D1458 end:0x806D1478
 
 game/ZlibInflate_BufferToBuffer.c:
@@ -2868,17 +2864,13 @@ game/objview/clWCBlossom.cpp:
 	.sdata      start:0x806CFCC0 end:0x806CFCD0
 	.sdata2     start:0x806D9560 end:0x806D95B8
 
-game/autodata/sdata_806CFCD0.c:
-	.sdata      start:0x806CFCD0 end:0x806CFCD8
-
-game/autodata/data_80495FC0.c:
-	.data       start:0x80495FC0 end:0x80496370
-
 game/BananaField.c:
 	extab       start:0x800124B0 end:0x800124E0
 	extabindex  start:0x80027314 end:0x80027344
 	.text       start:0x80196AA0 end:0x80197130
 	.rodata     start:0x8037D9E0 end:0x8037DA90
+	.data       start:0x80495FC0 end:0x80496370
+	.sdata      start:0x806CFCD0 end:0x806CFCD8
 	.sdata2     start:0x806D95B8 end:0x806D95E8
 
 game/objview/clWCSnow.cpp:
