@@ -4,6 +4,7 @@
     python3 -I tools/own_pool.py --list                 # units that qualify
     python3 -I tools/own_pool.py game/Terrain.c ...     # convert these units
     python3 -I tools/own_pool.py --all [--skip REGEX] [--max N]
+    python3 -I tools/own_pool.py game/clFlow.cpp --lo 0x806D9880   # pool opens below the first named literal
 
 A unit qualifies when the pool objects its target code reads (SDA21
 relocations of build/GNLJ82/obj/<unit>.o) are read by no other unit and form
@@ -206,7 +207,10 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     ext = sorted((v, z) for n, v, shndx, info, z in o.symsz if shndx == sd and z)
     for (v, z), (v2, z2) in zip(ext, ext[1:]):
         if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld closes it unless the rename entry has "#preserve_comment": "1"; rerun with OWN_POOL_PADOK=1 and add that key)' % (v + z)
-    used = set(info >> 8 for off, info, add in o.relocs('.text'))
+    # read by code, or by data: the RTTI type name (`"clFlow"`) can open the
+    # pool and only the class's typeinfo in .sdata points at it (clFlow.cpp)
+    used = set(info >> 8 for sec in ('.text', '.sdata', '.data', '.rodata') if o.index(sec) >= 0
+               for off, info, add in o.relocs(sec))
     for i, (n, v, shndx, info) in enumerate(o.syms):
         if shndx == sd and n and (info & 0xF) == 1 and i not in used:
             return 'pool entry at +%#x is read by no code (mwld would strip it)' % v
@@ -623,6 +627,12 @@ def main():
     skip = re.compile(a[a.index('--skip') + 1]) if '--skip' in a else None
     mx = int(a[a.index('--max') + 1]) if '--max' in a else 10 ** 9
     units = [u for u in a if not u.startswith('-') and u in cands or (u.endswith(('.c', '.cpp')) and not u.startswith('-'))]
+    if '--lo' in a:
+        # the pool starts below the first literal the source names, e.g. at
+        # the RTTI type name string: `--lo 0x806D9880` (one unit only)
+        lo = int(a[a.index('--lo') + 1], 16)
+        for u in units:
+            if u in cands: r = list(cands[u]); r[1] = lo; cands[u] = tuple(r) if isinstance(cands[u], tuple) else r
     if '--all' in a:
         units = [u for u, r in sorted(cands.items(), key=lambda x: x[1][1]) if not (skip and skip.search(u))]
     rd = dol_reader()

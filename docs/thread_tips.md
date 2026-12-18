@@ -2141,6 +2141,30 @@ labels with #defines; plain literals now) and mapobject.
     inline `new Cursor` in both constructors' initialiser lists pools 394
     after the bodies' 9.0 and 16.0), clFlowEntry (target pool order follows
     no function order).
+  - Second pass, lane 3 (2026-12-18 evening):
+    - The RTTI type name can open a unit's .sdata2 (`"clFlow"` at 0x806D9880
+      before clFlow's floats). Only the class's typeinfo in .sdata points at
+      it. `own_pool.py UNIT --lo 0x806D9880` starts the pool there, and the
+      read check now counts relocations from data sections too.
+    - Japanese texts in a table: decode the byte arrays as cp932 and write
+      UTF-8 literals (sjiswrap converts back). resultscene_nm1's popup texts
+      and clCSSceneNextRace's `"%s　%s"` / `"%d00円"` came out byte-identical.
+    - Same unsolved shape as clCSSceneTest: clCSSceneNextRace pools
+      `Draw2D_TextF1Alpha(0, "%s　%s", 185.0f, 93.0f, ...)` as 185, 93 and
+      then the string; every source form tried (inline wrapper with the
+      string inside or as a later parameter, a `fmt` local, float locals
+      hoisted, double literals) pools the string first.
+    - resultscene_nm1 (`-inline deferred`): moving ChoicePanel_Draw to the
+      end of the file moved its constants to the front of the pool, and
+      moving it up moved them back. No order of the whole file is known yet.
+    - A zero-initialised local aggregate (`TextBuffer buf = {0};` in an
+      inline helper, one template however often it is expanded) is emitted
+      before the unit's string literals in .rodata. DbgMenu's target has the
+      console's file name and message in front of the template, so those two
+      stay in autodata (0x80376E10..0x80376E38): the console part was
+      probably its own TU, miyazakiconsole.cpp.
+    - `__sinit_<file>` needs a place in the unit's tools/extab_order.json
+      entry when a static initialiser unit is joined back (resultscene: last).
 
 ### "padding inside the pool" is not a dead end (2026-12-18)
 
