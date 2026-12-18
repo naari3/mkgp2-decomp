@@ -75,12 +75,8 @@ const char lbl_8039DDBC[] = "RESULT-GP-DK";
 const char lbl_8039DDCC[] = "RESULT-GP-WC";
 const char lbl_8039DDDC[] = "RESULT-GP-PC";
 const char lbl_8039DDEC[] = "RESULT-GP-KP";
-/* pointers mixed with values */
-void *const lbl_8039DDFC[29] = {
-    (void *)TEXT_WORD('R', 'E', 'S', 'U'),
-    (void *)TEXT_WORD('L', 'T', '-', 'G'),
-    (void *)TEXT_WORD('P', '-', 'R', 'B'),
-    0,
+const char lbl_8039DDFC[] = "RESULT-GP-RB";
+void *const lbl_8039DE0C[22] = {
     (void *)&lbl_8039DDAC,
     (void *)&lbl_8039DDBC,
     (void *)&lbl_8039DDCC,
@@ -102,22 +98,16 @@ void *const lbl_8039DDFC[29] = {
     (void *)&lbl_8039DC90,
     (void *)&lbl_8039DCA0,
     (void *)&lbl_8039DCB0,
-    (void *)&lbl_8039DCC0,
-    (void *)TEXT_WORD('I', 'T', 'E', 'M'),
-    (void *)TEXT_WORD('P', 'A', 'C', 'K'),
-    (void *)TEXT_WORD('-', '2', 0, 0)
+    (void *)&lbl_8039DCC0
 };
+const char lbl_8039DE64[] = "ITEMPACK-2";
 const char lbl_8039DE70[] = "RESULT-CG-MR";
 const char lbl_8039DE80[] = "RESULT-CG-DK";
 const char lbl_8039DE90[] = "RESULT-CG-WC";
 const char lbl_8039DEA0[] = "RESULT-CG-PC";
 const char lbl_8039DEB0[] = "RESULT-CG-KP";
-/* pointers mixed with values */
-void *const lbl_8039DEC0[10] = {
-    (void *)TEXT_WORD('R', 'E', 'S', 'U'),
-    (void *)TEXT_WORD('L', 'T', '-', 'C'),
-    (void *)TEXT_WORD('G', '-', 'R', 'B'),
-    0,
+const char lbl_8039DEC0[] = "RESULT-CG-RB";
+void *const lbl_8039DED0[6] = {
     (void *)&lbl_8039DE70,
     (void *)&lbl_8039DE80,
     (void *)&lbl_8039DE90,
@@ -136,13 +126,8 @@ const char lbl_8039DF74[] = "BATTLE-LOSE-PC-TAG";
 const char lbl_8039DF88[] = "BATTLE-WIN-KP-TAG";
 const char lbl_8039DF9C[] = "BATTLE-LOSE-KP-TAG";
 const char lbl_8039DFB0[] = "BATTLE-WIN-RB-TAG";
-/* pointers mixed with values */
-void *const lbl_8039DFC4[337] = {
-    (void *)TEXT_WORD('B', 'A', 'T', 'T'),
-    (void *)TEXT_WORD('L', 'E', '-', 'L'),
-    (void *)TEXT_WORD('O', 'S', 'E', '-'),
-    (void *)TEXT_WORD('R', 'B', '-', 'T'),
-    (void *)TEXT_WORD('A', 'G', 0, 0),
+const char lbl_8039DFC4[] = "BATTLE-LOSE-RB-TAG";
+void *const lbl_8039DFD8[36] = {
     (void *)&lbl_8039DEE8,
     (void *)&lbl_8039DEFC,
     (void *)&lbl_8039DF10,
@@ -178,302 +163,53 @@ void *const lbl_8039DFC4[337] = {
     (void *)&lbl_8039DBA0,
     (void *)&lbl_8039DBB4,
     (void *)&lbl_8039DBC8,
-    (void *)&lbl_8039DBDC,
-    (void *)TEXT_WORD('b', 'a', 'd', ' '),
-    (void *)TEXT_WORD('n', 'a', 'm', 'e'),
-    (void *)TEXT_WORD(' ', 's', 't', 'r'),
-    (void *)TEXT_WORD('i', 'n', 'g', '\n'),
-    0,
-    (void *)TEXT_WORD('c', 'h', 'e', 'c'),
-    (void *)TEXT_WORD('k', 's', 'u', 'm'),
-    (void *)TEXT_WORD(' ', 'c', 'a', 'l'),
-    (void *)TEXT_WORD('c', ' ', '%', 'd'),
-    (void *)TEXT_WORD(' ', 'b', 'a', 'c'),
-    (void *)TEXT_WORD('k', 'u', 'p', ' '),
-    (void *)TEXT_WORD('%', 'd', '\n', 0),
-    (void *)TEXT_WORD('c', 'h', 'e', 'c'),
-    (void *)TEXT_WORD('k', ' ', 's', 'u'),
-    (void *)TEXT_WORD('m', ' ', 'e', 'r'),
-    (void *)TEXT_WORD('r', 'o', 'r', '\n'),
-    0,
-    (void *)TEXT_WORD('a', 'p', 'p', ' '),
-    (void *)TEXT_WORD('c', 'o', 'd', 'e'),
-    (void *)TEXT_WORD(' ', 0, 0, 0),
-    (void *)TEXT_WORD('v', 'e', 'r', 's'),
-    (void *)TEXT_WORD('i', 'o', 'n', ' '),
-    (void *)TEXT_WORD('%', 'd', '\n', 0),
-    (void *)TEXT_WORD('*', '*', '*', '*'),
-    (void *)TEXT_WORD('*', '*', '*', '*'),
-    (void *)TEXT_WORD(' ', 'c', 'a', 'r'),
-    (void *)TEXT_WORD('d', ' ', 'u', 'n'),
-    (void *)TEXT_WORD('p', 'a', 'c', 'k'),
-    (void *)TEXT_WORD(' ', '*', '*', '*'),
-    (void *)TEXT_WORD('*', '*', '*', '*'),
-    (void *)TEXT_WORD('*', '*', '*', '\n'),
-    0,
-    (void *)TEXT_WORD('m', 'e', 'm', 'o'),
-    (void *)TEXT_WORD('r', 'y', ' ', 'n'),
-    (void *)TEXT_WORD('u', 'l', 'l', '\n'),
-    0,
-    (void *)TEXT_WORD('_', 'g', 'a', 'm'),
-    (void *)TEXT_WORD('e', 'c', 'a', 'r'),
-    (void *)TEXT_WORD('d', '.', 'u', 'n'),
-    (void *)TEXT_WORD('p', 'a', 'c', 'k'),
-    (void *)TEXT_WORD(' ', 'i', 's', ' '),
-    (void *)TEXT_WORD('f', 'a', 'i', 'l'),
-    (void *)TEXT_WORD('e', 'd', '\n', 0),
-    (void *)TEXT_WORD('c', 'o', 'n', 'v'),
-    (void *)TEXT_WORD('e', 'r', 't', 'R'),
-    (void *)TEXT_WORD('2', ' ', 'i', 's'),
-    (void *)TEXT_WORD(' ', 'f', 'a', 'i'),
-    (void *)TEXT_WORD('l', 'e', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('c', 'o', 'n', 'v'),
-    (void *)TEXT_WORD('e', 'r', 't', '!'),
-    (void *)TEXT_WORD('!', '\n', 0, 0),
-    (void *)TEXT_WORD('n', 'o', ' ', 'c'),
-    (void *)TEXT_WORD('a', 'r', 'd', ' '),
-    (void *)TEXT_WORD('d', 'a', 't', 'a'),
-    (void *)TEXT_WORD('\n', 0, 0, 0),
-    (void *)TEXT_WORD('c', 'a', 'r', 'd'),
-    (void *)TEXT_WORD(' ', 'm', 'e', 'm'),
-    (void *)TEXT_WORD('o', 'r', 'y', ' '),
-    (void *)TEXT_WORD('%', 'd', '(', 'b'),
-    (void *)TEXT_WORD('y', 't', 'e', ')'),
-    (void *)TEXT_WORD(' ', '%', 'd', '('),
-    (void *)TEXT_WORD('b', 'i', 't', ')'),
-    (void *)TEXT_WORD(' ', 'r', 'e', 'm'),
-    (void *)TEXT_WORD('a', 'i', 'n', ' '),
-    (void *)TEXT_WORD('%', 'd', '(', 'b'),
-    (void *)TEXT_WORD('i', 't', ')', '\n'),
-    0,
-    (void *)TEXT_WORD('*', '*', '*', '*'),
-    (void *)TEXT_WORD('*', '*', '*', '*'),
-    (void *)TEXT_WORD(' ', 'c', 'a', 'r'),
-    (void *)TEXT_WORD('d', ' ', 'p', 'a'),
-    (void *)TEXT_WORD('c', 'k', ' ', '*'),
-    (void *)TEXT_WORD('*', '*', '*', '*'),
-    (void *)TEXT_WORD('*', '*', '*', '*'),
-    (void *)TEXT_WORD('*', '\n', 0, 0),
-    (void *)TEXT_WORD('c', 'a', 'r', 'd'),
-    (void *)TEXT_WORD(' ', 'm', 'e', 'm'),
-    (void *)TEXT_WORD('o', 'r', 'y', ' '),
-    (void *)TEXT_WORD('%', 'd', '(', 'b'),
-    (void *)TEXT_WORD('y', 't', 'e', ')'),
-    (void *)TEXT_WORD(' ', '%', 'd', '('),
-    (void *)TEXT_WORD('b', 'i', 't', ')'),
-    (void *)TEXT_WORD('\n', 0, 0, 0),
-    (void *)TEXT_WORD('o', 'v', 'e', 'r'),
-    (void *)TEXT_WORD(' ', 'c', 'a', 'r'),
-    (void *)TEXT_WORD('d', ' ', 'm', 'e'),
-    (void *)TEXT_WORD('m', 'o', 'r', 'y'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('n', 'a', 'm', 'e'),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', 0, 0, 0),
-    (void *)TEXT_WORD('v', 'o', 'l', 'u'),
-    (void *)TEXT_WORD('m', 'e', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('w', 'i', 'n', 's'),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('l', 'o', 's', 'e'),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'a', '_', 'r'),
-    (void *)TEXT_WORD('e', 'c', 'o', 'r'),
-    (void *)TEXT_WORD('d', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'a', '_', 'r'),
-    (void *)TEXT_WORD('e', 'c', 'S', 't'),
-    (void *)TEXT_WORD('g', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'a', '_', 'r'),
-    (void *)TEXT_WORD('e', 'c', 'C', 'r'),
-    (void *)TEXT_WORD('s', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'a', '_', 'r'),
-    (void *)TEXT_WORD('e', 'c', 'D', 'i'),
-    (void *)TEXT_WORD('r', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'a', '_', 'r'),
-    (void *)TEXT_WORD('e', 'c', 'C', 'l'),
-    (void *)TEXT_WORD('a', 's', 's', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'a', '_', 'r'),
-    (void *)TEXT_WORD('e', 'c', 'C', 'h'),
-    (void *)TEXT_WORD('a', 'r', 'a', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'a', '_', 'r'),
-    (void *)TEXT_WORD('e', 'c', 'K', 'a'),
-    (void *)TEXT_WORD('r', 't', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('p', 'l', 'a', 'y'),
-    (void *)TEXT_WORD('_', 'c', 'o', 'u'),
-    (void *)TEXT_WORD('n', 't', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('u', 's', 'e', 'd'),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('u', 'p', 'd', 'a'),
-    (void *)TEXT_WORD('t', 'e', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('m', 'i', 's', 's'),
-    (void *)TEXT_WORD('_', 'g', 'p', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'i', 't', 'l'),
-    (void *)TEXT_WORD('e', '_', 'i', 'd'),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'i', 't', 'l'),
-    (void *)TEXT_WORD('e', '_', 'p', 'a'),
-    (void *)TEXT_WORD('r', 'a', 'm', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('t', 'i', 't', 'l'),
-    (void *)TEXT_WORD('e', '_', 'n', 'a'),
-    (void *)TEXT_WORD('m', 'e', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('c', 'h', 'a', 'r'),
-    (void *)TEXT_WORD('a', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('k', 'a', 'r', 't'),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('c', 'a', 'm', 'e'),
-    (void *)TEXT_WORD('r', 'a', '_', 'u'),
-    (void *)TEXT_WORD('s', 'e', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('i', 'n', '_', 'f'),
-    (void *)TEXT_WORD('l', 'a', 'g', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('l', 'o', 'c', 'a'),
-    (void *)TEXT_WORD('t', 'i', 'o', 'n'),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('c', 'o', 'i', 'n'),
-    (void *)TEXT_WORD('_', 'm', 'i', 'l'),
-    (void *)TEXT_WORD('a', 'g', 'e', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('l', 'a', 's', 't'),
-    (void *)TEXT_WORD('_', 'g', 'e', 't'),
-    (void *)TEXT_WORD('_', 'i', 't', 'e'),
-    (void *)TEXT_WORD('m', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('i', 't', 'e', 'm'),
-    (void *)TEXT_WORD('p', 'a', 'c', 'k'),
-    (void *)TEXT_WORD(' ', ' ', ' ', ' '),
-    (void *)TEXT_WORD(' ', ' ', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', ','),
-    (void *)TEXT_WORD(' ', '%', 'd', ','),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD(0x8F, 0x8A, 0x8E, 0x9D),
-    (void *)TEXT_WORD(0x83, 'A', 0x83, 'C'),
-    (void *)TEXT_WORD(0x83, 'e', 0x83, 0x80),
-    (void *)TEXT_WORD(0x90, 0x94, ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD(0x95, 0xDB, 0x91, 0xB6),
-    (void *)TEXT_WORD(0x83, 'A', 0x83, 'C'),
-    (void *)TEXT_WORD(0x83, 'e', 0x83, 0x80),
-    (void *)TEXT_WORD(0x90, 0x94, ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('r', 'e', 's', 'u'),
-    (void *)TEXT_WORD('l', 't', 's', '('),
-    (void *)TEXT_WORD('s', 't', 'a', 'g'),
-    (void *)TEXT_WORD('e', '%', '0', '2'),
-    (void *)TEXT_WORD('d', ')', ' ', ':'),
-    (void *)TEXT_WORD(' ', '%', 'd', ','),
-    (void *)TEXT_WORD(' ', '%', 'd', ','),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('g', 'h', 'o', 's'),
-    (void *)TEXT_WORD('t', '[', '%', 'd'),
-    (void *)TEXT_WORD(']', '[', '%', '0'),
-    (void *)TEXT_WORD('2', 'd', ']', ' '),
-    (void *)TEXT_WORD('-', ' ', 'w', 'i'),
-    (void *)TEXT_WORD('n', ' ', ':', ' '),
-    (void *)TEXT_WORD('%', 'd', ' ', '-'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('M', 'i', 'l', 'a'),
-    (void *)TEXT_WORD('g', 'e', 'M', 'a'),
-    (void *)TEXT_WORD('x', '!', '!', ' '),
-    (void *)TEXT_WORD('-', ' ', 'g', 'a'),
-    (void *)TEXT_WORD('m', 'e', '/', 'c'),
-    (void *)TEXT_WORD('a', 'r', 'd', '2'),
-    (void *)TEXT_WORD('.', 'c', 'p', 'p'),
-    (void *)TEXT_WORD(' ', '%', 'd', '\n'),
-    0,
-    (void *)TEXT_WORD('G', 'e', 't', 'M'),
-    (void *)TEXT_WORD('i', 'l', 'a', 'g'),
-    (void *)TEXT_WORD('e', 'I', 't', 'e'),
-    (void *)TEXT_WORD('m', ':', ' ', '%'),
-    (void *)TEXT_WORD('d', ' ', '-', ' '),
-    (void *)TEXT_WORD('g', 'a', 'm', 'e'),
-    (void *)TEXT_WORD('/', 'c', 'a', 'r'),
-    (void *)TEXT_WORD('d', '2', '.', 'c'),
-    (void *)TEXT_WORD('p', 'p', ' ', '%'),
-    (void *)TEXT_WORD('d', '\n', 0, 0)
+    (void *)&lbl_8039DBDC
 };
+const char lbl_8039E068[] = "bad name string\n";
+const char lbl_8039E07C[] = "checksum calc %d backup %d\n";
+const char lbl_8039E098[] = "check sum error\n";
+const char lbl_8039E0AC[] = "app code ";
+const char lbl_8039E0B8[] = "version %d\n";
+const char lbl_8039E0C4[] = "******** card unpack **********\n";
+const char lbl_8039E0E8[] = "memory null\n";
+const char lbl_8039E0F8[] = "_gamecard.unpack is failed\n";
+const char lbl_8039E114[] = "convertR2 is failed\n";
+const char lbl_8039E12C[] = "convert!!\n";
+const char lbl_8039E138[] = "no card data\n";
+const char lbl_8039E148[] = "card memory %d(byte) %d(bit) remain %d(bit)\n";
+const char lbl_8039E178[] = "******** card pack **********\n";
+const char lbl_8039E198[] = "card memory %d(byte) %d(bit)\n";
+const char lbl_8039E1B8[] = "over card memory %d\n";
+const char lbl_8039E1D0[] = "name           : ";
+const char lbl_8039E1E4[] = "volume         : %d\n";
+const char lbl_8039E1FC[] = "wins           : %d\n";
+const char lbl_8039E214[] = "lose           : %d\n";
+const char lbl_8039E22C[] = "ta_record      : %d\n";
+const char lbl_8039E244[] = "ta_recStg      : %d\n";
+const char lbl_8039E25C[] = "ta_recCrs      : %d\n";
+const char lbl_8039E274[] = "ta_recDir      : %d\n";
+const char lbl_8039E28C[] = "ta_recClass    : %d\n";
+const char lbl_8039E2A4[] = "ta_recChara    : %d\n";
+const char lbl_8039E2BC[] = "ta_recKart     : %d\n";
+const char lbl_8039E2D4[] = "play_count     : %d\n";
+const char lbl_8039E2EC[] = "used           : %d\n";
+const char lbl_8039E304[] = "update         : %d\n";
+const char lbl_8039E31C[] = "miss_gp        : %d\n";
+const char lbl_8039E334[] = "title_id       : %d\n";
+const char lbl_8039E34C[] = "title_param    : %d\n";
+const char lbl_8039E364[] = "title_name     : %d\n";
+const char lbl_8039E37C[] = "chara          : %d\n";
+const char lbl_8039E394[] = "kart           : %d\n";
+const char lbl_8039E3AC[] = "camera_use     : %d\n";
+const char lbl_8039E3C4[] = "in_flag        : %d\n";
+const char lbl_8039E3DC[] = "location       : %d\n";
+const char lbl_8039E3F4[] = "coin_milage    : %d\n";
+const char lbl_8039E40C[] = "last_get_item  : %d\n";
+const char lbl_8039E424[] = "itempack       : %d, %d, %d\n";
+const char lbl_8039E444[] = "\217\212\216\235\203A\203C\203e\203\200\220\224 : %d\n";
+const char lbl_8039E45C[] = "\225\333\221\266\203A\203C\203e\203\200\220\224 : %d\n";
+const char lbl_8039E474[] = "results(stage%02d) : %d, %d, %d\n";
+const char lbl_8039E498[] = "ghost[%d][%02d] - win : %d - %d\n";
+const char lbl_8039E4BC[] = "MilageMax!! - game/card2.cpp %d\n";
+const char lbl_8039E4E0[] = "GetMilageItem: %d - game/card2.cpp %d\n";
 
