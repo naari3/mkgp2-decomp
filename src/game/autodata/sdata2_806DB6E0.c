@@ -157,7 +157,7 @@ typedef struct lbl_806DBB3C_Pool {
 } lbl_806DBB3C_Pool;
 
 
-const float lbl_806DB6E0[2] = {
+const float kGlowOffset[2] = {
     0.0f, 1e+01f
 };
 const int lbl_806DB6E8 = 0;

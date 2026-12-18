@@ -39,8 +39,8 @@ static inline void NamCamDrawBorders() {
     rc.Show(lbl_806DA588, lbl_806DA58C, lbl_806DA590);
     rc.SetColor(0x1BFFFF);
     SpriteHandle_DrawOnce(&rc, 0);
-    const float (*a)[2] = NamCamFlow_rodata_803BE3C4;
-    const float (*b)[2] = NamCamFlow_rodata_803BE3E4;
+    const float (*a)[2] = kNamCamBorderA;
+    const float (*b)[2] = kNamCamBorderB;
     for (int i = 0; i < 4; ++i, ++a, ++b) {
         ResCtrl_Clear(&rc);
         rc.resId = 0x50B;
