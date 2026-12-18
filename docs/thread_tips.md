@@ -2215,11 +2215,18 @@ join; extab_renumber only redoes the `@etb_/@eti_` ones). A unit built by the
 plain rule (no `extab_padding=`) gets NO renames at all: keep
 `extab_padding=b""` on a joined unit that has rename keys.
 
-Lead, not done: StrPcbDevice.c (0x80036E7C) + Clamp.c + the initializer unit
-StrPcb_RegisterAtExitCleanup.cpp are one file by the same argument (the
-initializer of the two tick stamps follows Saturate_Double / Saturate_Int /
-Clamp_Int). StrPcbDevice.c is built `-inline deferred -sym on`, Clamp.c with
-defaults, so join_units.py refuses; needs a hand join.
+Done the same day for StrPcbDevice.c + Clamp.c + StrPcb_RegisterAtExitCleanup.cpp
+(hand join, the flags differ so join_units.py refuses):
+- The two tick stamps are `Stopwatch` globals defined in the file (declared
+  in StrPcb.h inside `#pragma cplusplus on`; C regions use `.m_start`).
+- Saturate_Double / Saturate_Int / Clamp_Int stand after the file's inline
+  destructor: header functions of a `-sym on` file (game/Clamp.h, included
+  after StrPcbLifetimePrivate.h). `-inline deferred` emits a header's
+  functions last to first, so the header lists them in reverse.
+- With the definitions visible MWCC auto-inlined them into StrPcb_Init,
+  OutputTick and SetIntensityMode. The file was built WITHOUT automatic
+  inlining: `-inline noauto` before `-inline deferred` restores the calls and
+  nothing else changed (the file's own helpers are all `inline`).
 
 ### Header-defined members of a `-sym on` file (12-18)
 
