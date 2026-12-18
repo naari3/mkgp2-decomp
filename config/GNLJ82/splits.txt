@@ -1034,13 +1034,11 @@ game/clGameBattle.cpp:
 	.sbss       start:0x806D12E8 end:0x806D1320
 	.sdata2     start:0x806D47A0 end:0x806D47D8
 
-game/autodata/rodata_80321178.c:
-	.rodata     start:0x80321178 end:0x803211C0
-
 game/Rand.c:
 	extab       start:0x80009768 end:0x80009780
 	extabindex  start:0x80022274 end:0x80022298
 	.text       start:0x800A06D0 end:0x800A07B4
+	.rodata     start:0x80321178 end:0x803211C0
 	.sdata      start:0x806CF160 end:0x806CF168
 
 game/clGameMain.cpp:
