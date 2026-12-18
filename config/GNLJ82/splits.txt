@@ -1216,13 +1216,10 @@ game/GameMode_TitleSelect.cpp:
 	extab       start:0x8000A158 end:0x8000A1EC
 	extabindex  start:0x800227F0 end:0x80022868
 	.text       start:0x800AC8FC end:0x800ACD60
-	.rodata     start:0x80328D90 end:0x80328DB8
+	.rodata     start:0x80328D90 end:0x80328DD8
 	.data       start:0x80419DF0 end:0x80419E50
 	.sdata      start:0x806CF290 end:0x806CF2B0
 	.sdata2     start:0x806D4F34 end:0x806D4F3C
-
-game/autodata/rodata_80328DB8.c:
-	.rodata     start:0x80328DB8 end:0x80328DD8
 
 game/ReverseChallenge.cpp:
 	extab       start:0x8000A1EC end:0x8000A37C
