@@ -129,7 +129,6 @@ GXTexObj *BackupBuffer_InitAsTexture();
 float Saturate_Double(float, float, float);
 }
 #include "game/types/TransitionTextureVertex.h"
-extern "C" TransitionTextureVertex g_carRouletteQuadVerts[16];
 
 static inline void ScreenProjection(Mtx44 projection)
 {
@@ -245,7 +244,6 @@ void NamCamTexture_Restore(void *);
 void HSD_StateInvalidate(unsigned long);
 extern float g_transitionCamAngle3, g_transitionCamAngle6;
 extern signed char g_transitionCamAngle3Init, g_transitionCamAngle6Init;
-extern TransitionTextureVertex g_transitionQuadVerts[16];
 }
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *);
 
@@ -284,7 +282,25 @@ static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned cha
 static inline void ScreenTableQuad(float ox, float oy)
 {
     GXBegin(GX_QUADS, GX_VTXFMT0, 16);
-    TransitionTextureVertex *v = g_transitionQuadVerts;
+    static TransitionTextureVertex verts[16] = {
+        { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
+        { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 210.0f, 250.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 270.0f, 250.0f, 270.0f, 0xFFFFFF40 },
+        { 390.0f, 270.0f, 390.0f, 270.0f, 0xFFFFFF40 },
+        { 645.0f, 485.0f, 635.0f, 475.0f, 0xFFFFFFF0 },
+        { -5.0f, 485.0f, 5.0f, 475.0f, 0xFFFFFFF0 },
+        { 250.0f, 210.0f, 250.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 270.0f, 250.0f, 270.0f, 0xFFFFFF40 },
+        { -5.0f, 485.0f, 5.0f, 475.0f, 0xFFFFFFF0 },
+        { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, 485.0f, 635.0f, 475.0f, 0xFFFFFFF0 },
+        { 390.0f, 270.0f, 390.0f, 270.0f, 0xFFFFFF40 },
+        { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 }
+    };
+    TransitionTextureVertex *v = verts;
     for (int i = 0; i < 16; ++i) {
         ScreenPosition((v[0].x - 3.2e+02f) + ox, (v[0].y - 2.4e+02f) + oy);
         *(volatile unsigned int *)0xCC008000 = v[0].color;
@@ -437,10 +453,28 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
     GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
     GXSetNumChans(1);
     ScreenVertexFormat(true);
+    static TransitionTextureVertex verts[16] = {
+        { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
+        { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 210.0f, 250.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 270.0f, 250.0f, 270.0f, 0xFFFFFF40 },
+        { 390.0f, 270.0f, 390.0f, 270.0f, 0xFFFFFF40 },
+        { 645.0f, 485.0f, 635.0f, 475.0f, 0xFFFFFFF0 },
+        { -5.0f, 485.0f, 5.0f, 475.0f, 0xFFFFFFF0 },
+        { 250.0f, 210.0f, 250.0f, 210.0f, 0xFFFFFF40 },
+        { 250.0f, 270.0f, 250.0f, 270.0f, 0xFFFFFF40 },
+        { -5.0f, 485.0f, 5.0f, 475.0f, 0xFFFFFFF0 },
+        { -5.0f, -5.0f, 5.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, -5.0f, 635.0f, 5.0f, 0xFFFFFFF0 },
+        { 645.0f, 485.0f, 635.0f, 475.0f, 0xFFFFFFF0 },
+        { 390.0f, 270.0f, 390.0f, 270.0f, 0xFFFFFF40 },
+        { 390.0f, 210.0f, 390.0f, 210.0f, 0xFFFFFF40 }
+    };
     GXBegin(GX_QUADS, GX_VTXFMT0, 16);
     float ox = 0.0f, oy = 0.0f;
     for (int i = 0; i < 16; ++i) {
-        TransitionTextureVertex *v = &g_carRouletteQuadVerts[i];
+        TransitionTextureVertex *v = &verts[i];
         ScreenPosition((v->x - 3.2e+02f) + ox, (v->y - 2.4e+02f) + oy);
         *(volatile unsigned int *)0xCC008000 = v->color;
         ScreenPosition(0.0015625f * v->u, 0.0020833334f * v->v);

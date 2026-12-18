@@ -672,9 +672,6 @@ game/extlib.cpp:
 game/autodata/sdata_806CEFA0.c:
 	.sdata      start:0x806CEFA0 end:0x806CEFA8
 
-game/autodata/data_803FE0F0.c:
-	.data       start:0x803FE0F0 end:0x803FE370
-
 game/DVDLoad.c:
 	extab       start:0x800087D8 end:0x80008820
 	extabindex  start:0x800215CC end:0x80021638
@@ -686,7 +683,7 @@ game/TransitionEffect.cpp:
 	extabindex  start:0x80021638 end:0x800216F8
 	.text       start:0x8007E390 end:0x800806D4
 	.rodata     start:0x80311CA0 end:0x80311DB0
-	.data       start:0x803FE370 end:0x803FE3D0
+	.data       start:0x803FE0F0 end:0x803FE3D0
 	.sdata      start:0x806CEFA8 end:0x806CEFB8
 	.sdata2     start:0x806D2FD0 end:0x806D3060
 

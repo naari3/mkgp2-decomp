@@ -2690,3 +2690,8 @@ the form without it.
   name. The remaining users (CardTaskPrintJob_InitStateVector.c and the
   nsWakeup checker headers) still name the object and copy a 12-byte struct;
   with a PMF_TYPE member they become `step(0)` / `step = 0`.
+- TransitionEffect.cpp: the two identical 16-vertex tables in front of its
+  .data (0x803FE0F0, 0x803FE230) are a `static` local table in each of the
+  two functions that draw the quad (the inline ScreenTableQuad and the
+  roulette overlay). Two adjacent copies of one table in front of a unit's
+  own .data = the same local static written in two functions.
