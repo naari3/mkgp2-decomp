@@ -163,7 +163,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
-extern const char lbl_803324D8[];
+static const char sShardNullJoint[] = "item_hahen_null_joint";
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -190,7 +190,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x90);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         SpriteSlot_SetScale(&self->sprite, -1.0f);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_803324D8, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, sShardNullJoint, 0x10, 1);
         self->hitPriority = 2;
         self->hitState = 0;
         self->state = 1;
@@ -444,7 +444,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled
 extern void SpriteSlot_TickAnim(void *slot);
 extern float Vec3_ToYaw(void *v);
 extern float Mtx44_GetZAxisScale(Mtx44 m);
-extern const char lbl_803324F0[];
+static const char sBananaHeadJoint[] = "item_banana_head_joint";
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void SpriteSlot_Container_Free(void *self);
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
@@ -652,7 +652,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             if (ITEM(sub, i) != 0) {
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&ITEM(sub, i)->sprite, 1);
                 if (i != 0) {
-                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, lbl_803324F0, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, sBananaHeadJoint, 0x10, 1);
                 }
             }
         }
@@ -682,7 +682,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             for (i = 0; i < 3; i++) {
                 if (ITEM(sub, i) != 0) {
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&ITEM(sub, i)->sprite, 0);
-                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, lbl_803324F0, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, sBananaHeadJoint, 0x10, 0);
                     ITEM(sub, i)->sprite.alpha = 1.0f;
                     Mtx_TransposeToMtx44(m, ITEM(sub, i)->sprite.matrix);
                     ITEM(sub, i)->rotation.y = Mtx44_GetYawOfPosZ(m);

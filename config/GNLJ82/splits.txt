@@ -1747,7 +1747,7 @@ game/Item_Pooka.c:
 	.data       start:0x80421CC8 end:0x80421CF0
 
 game/autodata/rodata_80332038.c:
-	.rodata     start:0x80332038 end:0x80332528
+	.rodata     start:0x80332038 end:0x803324D8
 
 game/Item_NazoNoTamago.c:
 	extab       start:0x8000B93C end:0x8000B94C
@@ -1816,6 +1816,7 @@ game/Item_BikuriHako.c:
 	extab       start:0x8000BA54 end:0x8000BA84
 	extabindex  start:0x80024494 end:0x800244DC
 	.text       start:0x80118858 end:0x80119F80
+	.rodata     start:0x803324D8 end:0x80332508
 	.data       start:0x804220C8 end:0x80422188
 
 game/Item_OjamaFrame.c:
@@ -1828,7 +1829,11 @@ game/Item_Kamen.c:
 	extab       start:0x8000BA9C end:0x8000BABC
 	extabindex  start:0x80024500 end:0x80024530
 	.text       start:0x8011AD98 end:0x8011C008
+	.rodata     start:0x80332508 end:0x80332518
 	.data       start:0x804221A8 end:0x804221C8
+
+game/autodata/rodata_80332518.c:
+	.rodata     start:0x80332518 end:0x80332528
 
 game/Item_TibikkoGusuri.c:
 	extab       start:0x8000BABC end:0x8000BAD4
