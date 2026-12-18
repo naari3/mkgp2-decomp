@@ -4503,9 +4503,6 @@ game/KartAlertPanel.cpp:
 	.sdata      start:0x806D09E8 end:0x806D09F0
 	.sdata2     start:0x806DC0A8 end:0x806DC0F8
 
-game/autodata/sdata2_806DC0F8.c:
-	.sdata2     start:0x806DC0F8 end:0x806DC118
-
 game/autodata/rodata_803F1020.c:
 	.rodata     start:0x803F1020 end:0x803F1070
 
@@ -4516,6 +4513,7 @@ game/RacePopups.cpp:
 	.rodata     start:0x803F1070 end:0x803F10B0
 	.data       start:0x804EF140 end:0x804EF1A8
 	.sdata      start:0x806D09F0 end:0x806D0A10
+	.sdata2     start:0x806DC0F8 end:0x806DC118
 
 game/SpeedHud.cpp:
 	extab       start:0x8001EE38 end:0x8001EF8C
