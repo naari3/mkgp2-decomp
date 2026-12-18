@@ -1625,24 +1625,27 @@ game/TornadoFlight.c:
 	.rodata     start:0x8032FA78 end:0x8032FF0D
 	.data       start:0x804217F8 end:0x80421818
 
-game/autodata/rodata_8032FA78.c:
-	.rodata     start:0x8032FF10 end:0x80330392
-
 game/GabyouItem.cpp:
 	extab       start:0x8000B73C end:0x8000B75C
 	extabindex  start:0x80023FF0 end:0x80024020
 	.text       start:0x800FA3D8 end:0x800FBBD4
+	.rodata     start:0x8032FF10 end:0x8032FF40
 	.data       start:0x80421818 end:0x80421840
 
 game/BombItem.c:
 	extab       start:0x8000B75C end:0x8000B77C
 	extabindex  start:0x80024020 end:0x80024050
 	.text       start:0x800FBBD4 end:0x800FCCAC
+	.rodata     start:0x8032FF40 end:0x8032FF50
 
 game/HandOverItem.c:
 	extab       start:0x8000B77C end:0x8000B78C
 	extabindex  start:0x80024050 end:0x80024068
 	.text       start:0x800FCCAC end:0x800FD784
+	.rodata     start:0x8032FF50 end:0x8032FF60
+
+game/autodata/rodata_8032FF60.c:
+	.rodata     start:0x8032FF60 end:0x80330392
 
 game/StarItem.c:
 	extab       start:0x8000B78C end:0x8000B7B4

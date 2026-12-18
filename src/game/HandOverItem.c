@@ -52,7 +52,7 @@ extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 extern void KartDriver_GrantItemIfBounded(void *kart, int item, unsigned char force);
 
 extern ItemObject g_itemObjectManager[];
-extern Vec HandOverItem_HandToHandTick_rodata_8032FF50;
+const Vec HandOverItem_HandToHandTick_rodata_8032FF50 = { 0.0f, 7.0f, 10.0f };
 
 static inline float LerpF(float a, float b, float t)
 {

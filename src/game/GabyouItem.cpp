@@ -48,7 +48,7 @@ float AngleStepTowards_Shortest(float, float, float);
 float Vec3_PitchTo(const GabyouReturnVec *, const GabyouReturnVec *);
 float BuildOrientationFromYaw(float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
-extern const GabyouReturnTable GabyouItem_ReturnToHandTick_rodata_8032FF10;
+extern const GabyouReturnTable GabyouItem_ReturnToHandTick_rodata_8032FF10 = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
 extern const float lbl_806D62C0, lbl_806D62C4, lbl_806D62F0;
 extern const float lbl_806D62F8, lbl_806D62FC, lbl_806D630C;
 
