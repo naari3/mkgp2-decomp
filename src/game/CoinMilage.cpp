@@ -619,5 +619,6 @@ CoinMilestone g_coinMilestones[93] = {
     CoinMilestone(3670, 1, 55),
     CoinMilestone(4000, 2, 0),
 };
+int g_coinMilestoneRewards[57];
 
 } /* extern "C" */
