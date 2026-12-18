@@ -1145,14 +1145,12 @@ game/RankLog.cpp:
 	.sdata      start:0x806CF228 end:0x806CF238
 	.sbss       start:0x806D13D0 end:0x806D1458
 
-game/autodata/sdata_806CF238.c:
-	.sdata      start:0x806CF238 end:0x806CF240
-
 game/WarpDashMgr.c:
 	extab       start:0x80009E04 end:0x80009ED0
 	extabindex  start:0x800225A4 end:0x80022640
 	.text       start:0x800A8D34 end:0x800A9D84
 	.rodata     start:0x80326CB0 end:0x803284C0
+	.sdata      start:0x806CF238 end:0x806CF240
 	.sdata2     start:0x806D4DE8 end:0x806D4E28
 
 game/WarpZoneVector_Insert.cpp:
@@ -1512,13 +1510,11 @@ game/ItemObject_Tick_Kind2c_Horn.c:
 	.text       start:0x800E4F18 end:0x800E5380
 	.rodata     start:0x8032E648 end:0x8032EA98
 
-game/autodata/rodata_8032EA98.c:
-	.rodata     start:0x8032EA98 end:0x8032EAB0
-
 game/ItemObject_ChainShellPair.c:
 	extab       start:0x8000B56C end:0x8000B584
 	extabindex  start:0x80023D38 end:0x80023D5C
 	.text       start:0x800E5380 end:0x800E69E8
+	.rodata     start:0x8032EA98 end:0x8032EAB0
 	.data       start:0x80421160 end:0x80421188
 
 game/GabyouItemHeld.cpp:
@@ -1591,13 +1587,11 @@ game/ItemObject_KuppaShell.c:
 	.text       start:0x800F17F4 end:0x800F2620
 	.data       start:0x804216D8 end:0x804216F4
 
-game/autodata/data_804216F8.c:
-	.data       start:0x804216F8 end:0x80421710
-
 game/HeartCompoundItem.c:
 	extab       start:0x8000B674 end:0x8000B68C
 	extabindex  start:0x80023EC4 end:0x80023EE8
 	.text       start:0x800F2620 end:0x800F2D60
+	.data       start:0x804216F8 end:0x80421710
 
 game/GabyouItemUpdate.cpp:
 	extab       start:0x8000B68C end:0x8000B69C
@@ -1798,13 +1792,11 @@ game/Item_Tick_Triple.c:
 	.text       start:0x8011297C end:0x80112BE4
 	.data       start:0x80421D68 end:0x80421D9C
 
-game/autodata/data_80421DA0.c:
-	.data       start:0x80421DA0 end:0x80421DC8
-
 game/Item_SuperStar.c:
 	extab       start:0x8000B984 end:0x8000B994
 	extabindex  start:0x8002435C end:0x80024374
 	.text       start:0x80112BE4 end:0x80113114
+	.data       start:0x80421DA0 end:0x80421DC8
 
 game/Item_HigeMissile.c:
 	extab       start:0x8000B994 end:0x8000B9AC
@@ -2150,13 +2142,11 @@ game/ResultFx.c:
 	.sdata      start:0x806CF688 end:0x806CF6A4
 	.sdata2     start:0x806D77A8 end:0x806D7868
 
-game/autodata/rodata_80360520.c:
-	.rodata     start:0x80360520 end:0x80360538
-
 game/ConfettiField.c:
 	extab       start:0x8000D714 end:0x8000D734
 	extabindex  start:0x80024FE0 end:0x80025010
 	.text       start:0x8014017C end:0x8014095C
+	.rodata     start:0x80360520 end:0x80360538
 	.sdata2     start:0x806D7868 end:0x806D78A0
 
 game/ResultFxScene.c:

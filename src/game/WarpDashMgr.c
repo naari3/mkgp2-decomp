@@ -50,7 +50,10 @@ void WarpZoneVector_Insert(WarpZoneVectorStorage *, WarpZone *, unsigned long, c
 }
 
 typedef struct WarpDashMgr WarpDashMgr;
-extern "C" WarpDashMgr *g_warpDashMgrs[2];
+/* The two dash managers; an explicit zero initialiser keeps it in .sdata. */
+#pragma explicit_zero_data on
+extern "C" WarpDashMgr *g_warpDashMgrs[2] = { 0, 0 };
+#pragma explicit_zero_data reset
 
 /* .rodata 0x80326CB0..0x803284C0: per-course warp/dash zone tables. The
  * constructor addresses them from the section anchor, so they live here. */
