@@ -280,8 +280,8 @@ extern const float lbl_806D7338;
 extern const float lbl_806D733C;
 extern const float lbl_806D7340;
 extern const float lbl_806D7344;
-extern Vec g_biribiriCamEye;
-extern Vec g_biribiriCamInterest;
+Vec g_biribiriCamEye;
+Vec g_biribiriCamInterest;
 }
 
 static inline unsigned char BiribiriCheckObstacleHit(BiribiriObstacles *obs, Vec *pos)
