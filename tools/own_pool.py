@@ -424,17 +424,20 @@ def rewrite(files, names, sizes, name2addr, rd):
     known = set(scalar) | set(array) | set(fview)
     VIEW = r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*(\w+)\s*\)?\s*\)'
     vmac = [m.group(1) for m in re.finditer(r'#\s*define\s+(\w+)\((\w+)\)\s+' + VIEW, alltext) if m.group(2) == m.group(3)]
+    # the labels by name: lbl_XXXXXXXX, or a name some session gave a pool
+    # constant (FLOAT_deg2rad)
+    KN = r'\b(?:%s)\b' % '|'.join(sorted(map(re.escape, known), key=len, reverse=True)) if known else r'\blbl_[0-9A-F]{8}\b'
     for f, src in srcs.items():
         def decl(m):
             parts = m.group(2).split(',')
-            lab = [re.search(r'\blbl_[0-9A-F]{8}\b', q) for q in parts]
+            lab = [re.search(KN, q) for q in parts]
             keep = [q for q, l in zip(parts, lab) if not (l and l.group(0) in known)]
             if len(keep) == len(parts): return m.group(0)
             if not keep: return ''
             if keep[0] is not parts[0]:  # the type is spelled in front of the first name
                 keep[0] = parts[0][:lab[0].start()] + keep[0].lstrip()
             return m.group(1) + ','.join(keep) + ';' + m.group(3) + '\n'
-        src = re.sub(r'^([ \t]*extern\s+)([^;(){}\n]*\blbl_[0-9A-F]{8}\b[^;(){}\n]*);([^\n]*)\n', decl, src, flags=re.M)
+        src = re.sub(r'^([ \t]*extern\s+)([^;(){}\n]*%s[^;(){}\n]*);([^\n]*)\n' % KN, decl, src, flags=re.M)
         if fview:
             L = '(%s)' % '|'.join(map(re.escape, fview))
             for mac in vmac:
@@ -443,7 +446,7 @@ def rewrite(files, names, sizes, name2addr, rd):
             src = re.sub(r'\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*%s\b' % L, lambda m: fview[m.group(1)], src)
         for n, vals in array.items():
             src = re.sub(r'\b%s\s*\[\s*(\d+)\s*\]' % n, lambda m: vals[int(m.group(1))] if int(m.group(1)) < len(vals) else m.group(0), src)
-        src = re.sub(r'\blbl_[0-9A-F]{8}\b', lambda m: scalar.get(m.group(0), m.group(0)), src)
+        src = re.sub(KN, lambda m: scalar.get(m.group(0), m.group(0)), src)
         src = re.sub(r'\((?:const )?char \*\)\s*(?=")', '', src)
         src = re.sub(r'\n{3,}', '\n\n', src)
         open(os.path.join(ROOT, f), 'w').write(src)
