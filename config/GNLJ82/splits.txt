@@ -90,9 +90,6 @@ game/DebugTextOutput.c:
 	.text       start:0x8002FD4C end:0x8002FF08
 	.sdata2     start:0x806D22D8 end:0x806D22E0
 
-game/autodata/sdata2_806D22E0.c:
-	.sdata2     start:0x806D22E0 end:0x806D2340
-
 game/Profiler.c:
 	.text       start:0x8002FF08 end:0x8002FF48
 
@@ -111,6 +108,13 @@ game/Scene3D.c:
 	extab       start:0x800058C0 end:0x80005900
 	extabindex  start:0x8001F52C end:0x8001F58C
 	.text       start:0x80030010 end:0x800304E0
+	.sdata2     start:0x806D22E0 end:0x806D22F4
+
+game/autodata/sdata2_806D22F4.c:
+	.sdata2     start:0x806D22F4 end:0x806D22F8
+
+game/autodata/sdata2_806D22F8.c:
+	.sdata2     start:0x806D22F8 end:0x806D2340
 
 game/clCamera.c:
 	extab       start:0x80005900 end:0x80005950
@@ -729,15 +733,10 @@ game/autodata/data_803FDF50.c:
 game/autodata/rodata_80310DE0.c:
 	.rodata     start:0x80310DE0 end:0x803114CC
 
-game/PcbIdToIp.c:
-	extab       start:0x800082D8 end:0x800082E8
-	extabindex  start:0x800211F4 end:0x8002120C
-	.text       start:0x80073F6C end:0x80074190
-
 game/Backup.c:
-	extab       start:0x800082E8 end:0x80008358
-	extabindex  start:0x8002120C end:0x800212B4
-	.text       start:0x80074190 end:0x8007593C
+	extab       start:0x800082D8 end:0x80008358
+	extabindex  start:0x800211F4 end:0x800212B4
+	.text       start:0x80073F6C end:0x8007593C
 
 game/GameBoot_Init.cpp:
 	extab       start:0x80008358 end:0x80008360

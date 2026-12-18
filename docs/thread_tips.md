@@ -1488,7 +1488,13 @@ BackupRecord { BackupData d; BackupWords w; FrameBackup f; } and each
 routine names its view. GameBoot_Init.cpp (g_backupWriteDelay,
 g_backupReadDesc, lbl_806D1118/111C) comes right after and probably belongs
 to it too, but it is C++ with a third copy view (BootBackup, with a virtual
-member for the 8-byte pair); not joined yet. Tried and not possible as is: csAnim.c +
+member for the 8-byte pair); a `*(BootBackup *)&g_backupData` cast view
+changes its stack layout and block copies (257 lines), so it is not joined
+yet. PcbIdToIp.c (0x80073F6C..) joined Backup.c: it and GameBoot_Init read
+the same string pool lbl_80310DE0. The file's data are probably
+autodata/rodata_80310DE0.c (strings), data_803FDF50.c (holds
+g_defaultHiScoreNames) and sdata_806CEF68.c (the schedule gate bytes),
+which sit right after clMenuInput.cpp's. Tried and not possible as is: csAnim.c +
 csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the
@@ -2007,3 +2013,16 @@ object.
   HomingTarget_Draw.c (duplicate body), DebugOverlay_KartPhysics.c (owns a
   .rodata pool, so a TU start). Known not joinable (fable thread):
   BBox_HideAll + BBox, clFlowTitle_PollEntry, KartMovement_SetReverse.
+
+### Pool pieces that start on 4 (2026-12-18)
+
+- `tools/own_pool.py` says "tail of ... may be 8-aligned but would start at
+  0x...4" when the piece left behind begins with a float and holds a double
+  later. Split the tail by hand into a 4-byte file and the rest, and add the
+  4-byte file to `src/game/autodata/align4.txt` (game/Scene3D.c:
+  sdata2_806D22F4.c + sdata2_806D22F8.c). After editing align4.txt delete the
+  object: ninja does not rebuild it for the changed rule.
+- "pool alignment 8 but run starts at 0x...4" for a unit usually means the
+  unit is the second half of a file: the neighbour in front owns the float
+  before it (TaRecord and the backup clear commands, now in Backup.c).
+- Scene3D.c's assert strings ("cobj.h", "cobj") are in .sdata2: `-rostr`.
