@@ -2468,6 +2468,21 @@ views), PlayerData_GrantItem.c (card_pack, card_unpack, PlayerData.c and
 PlayerData_LoadFromCard.cpp name its copy: one original file split in
 five), clCSSceneAccoladeTA (0x660-byte object in an .inc).
 
+PlayerData pool, lane 2 (12-18): card_unpack, PlayerData_LoadFromCard,
+card_pack and PlayerData_CupRank are game/PlayerDataCard.cpp now (two
+copies of the cup rank test stay: RankReached with a u8 result for
+card_unpack, RankReachedInt for PlayerData_HasReachedRound). The speed
+table can only move to game/speed_curves.h once that file, GrantItem and
+PlayerData.c are one file, and PlayerData_AllCupsCleared3rd (GC/1.2.5n)
+sits between them. Its target walks a pointer (`lbz 443(r3); addi r3,1`)
+where GC/2.6 unrolls to constant offsets; tried under GC/2.6 with no luck:
+pointer walks (`*r++`, `r++`, shifted base, `r[1]`), unsigned/while/goto
+loops, and the pragmas opt_strength_reduction, opt_loop_invariants,
+opt_propagation, opt_common_subs, opt_lifetimes, opt_unroll_loops,
+opt_unroll_count, ppc_unroll_factor_limit (with opt_unroll_count 16 as in
+ReadCardVersion: 19 lines), ppc_unroll_instructions_limit,
+optimization_level 2/3, peephole.
+
 ## Small .sdata objects moved to their owners (12-18)
 
 `g_coinAlternatingSe` (CarObject_Head.c), `g_itemBoxBoundChannel`
