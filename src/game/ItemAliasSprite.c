@@ -1,3 +1,9 @@
+/* The item tables (descriptor, names, descriptions in both languages, the
+ * unlock grid) open the unit's .rodata; their short strings and the
+ * floats below make its .sdata2 (-rostr). */
+#include "game/types/ItemDescriptor.h"
+#include "src/game/ItemAliasSprite_tables.inc"
+
 /* ---- ItemAliasSprite_Render.c ---- */
 /* Item-alias sprite render hook, called by ItemSelectChildSprite_Draw before
  * the sprite layer is drawn. It is empty: the sprite handles are drawn by
@@ -42,12 +48,12 @@ void ItemAliasSprite::Draw() {
         show=1;
         if (self->style==0) {
             resource=0x7C5;
-            x=lbl_806DBD8C*self->scaleX+self->x;
-            y=lbl_806DBD90*self->scaleY+self->y;
+            x=20.0f*self->scaleX+self->x;
+            y=-14.0f*self->scaleY+self->y;
         } else {
             resource=0xB69;
-            x=lbl_806DBD94*self->scaleX+self->x;
-            y=lbl_806DBD98*self->scaleY+self->y;
+            x=19.0f*self->scaleX+self->x;
+            y=-13.0f*self->scaleY+self->y;
         }
         SpriteLayer_SetResource(self->handles[1],resource);
         SpriteHandle_SetPos(self->handles[1],x,y);
@@ -78,13 +84,13 @@ static inline int ResolveItem(int item, signed char *alias) {
         if (alias && item!=0) *alias=scratch;
         index=g_itemIdToIndexTable[source];
     }
-    return g_itemDescriptors[index].resource;
+    return g_itemDescriptors[index].spriteId;
 }
 extern "C" void ItemAliasSprite_SetItem(ItemAliasSprite *self,int item) {
     self->item=item;
     if (!((item>0 && item<0x115) || (item>0x115 && item<0x137))) self->item=0;
     if (item>0x115 && item<0x137) {
-        self->resource=ItemAliasSprite_rodata_803E57E8[item-0x115];
+        self->resource=sAliasSpriteIds[item-0x115];
         self->alias=0;
     } else self->resource=ResolveItem(self->item,&self->alias);
 }
@@ -93,8 +99,8 @@ ItemAliasSprite::~ItemAliasSprite() {
 }
 ItemAliasSprite::ItemAliasSprite(int style_,int layer_) {
     style=style_; layer=layer_;
-    x=lbl_806DBD9C; y=lbl_806DBD9C;
-    scaleX=lbl_806DBDA0; scaleY=lbl_806DBDA0;
+    x=0.0f; y=0.0f;
+    scaleX=1.0f; scaleY=1.0f;
     color=0xFFFFFFFF; active=1; item=0;
     resource=ResolveItem(0,&alias);
     ResCtrl rc;

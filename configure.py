@@ -607,7 +607,7 @@ config.libs = [
             Object(Matching, "game/clMrrDisp2.cpp", extab_padding=b"\x00\x00" * 3, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
 
             Object(Matching, "game/ShadowTree.c", extab_padding=b""),
-            Object(Matching, "game/ItemAliasSprite.c", extab_padding=b""),
+            Object(Matching, "game/ItemAliasSprite.c", extab_padding=b"", extra_cflags=["-rostr"]),
             Object(Matching, "game/FaceIcon_Reset.c"),
             Object(Matching, "game/clCSPartsYNWindow.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/ItemAlias.c"),

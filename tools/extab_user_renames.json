@@ -11134,7 +11134,8 @@
     "__nw__FUl": "Alloc"
   },
   "src/game/ItemAliasSprite.c": {
-    "__ct__7ResCtrlFv": "ResCtrl_Init"
+    "__ct__7ResCtrlFv": "ResCtrl_Init",
+    "sAliasSpriteIds": "ItemAliasSprite_rodata_803E57E8"
   },
   "src/game/InputMgr.c": {
     "__nw__FUl": "Alloc",
