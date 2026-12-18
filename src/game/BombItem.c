@@ -210,7 +210,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
     self->rotation.x = Mtx44_GetPitchOfPosZ(m);
     GetSpawnPosition(&self->position, 0.0f, 0.0f, 25.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
-    self->scale = 10.0f * Bomb_Scale(self);
+    self->scale = 10.0f * (1.5f * KartFxParam_GetConst1p5(((BombWork *)self->work)->driver));
     Item_PropagateHitToDriversInRadius(self, w->driver);
     GetSpawnPosition(&self->position, 0.0f, 0.0f, 50.0f);
     Mtx44_TransformVec3(&self->position, m, self->position);
@@ -379,8 +379,6 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
     }
 }
 
-extern const float lbl_806D63AC; /* 0.3 */
-
 extern void DrawEffect_NoopUpdate(unsigned char *self);
 extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 extern void SpriteSlot_Container_Free(ItemObject *self);
@@ -400,7 +398,7 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
             VfxSlot_BindResource(SLOT(work->fx[0]), 0x4F);
             VfxSlot_SetMatrixSourceEnabled(SLOT(work->fx[0]), 1);
             work->fx[0][0x14] = 4;
-            VfxSlot_SetAnimSpeed(SLOT(work->fx[0]), lbl_806D63AC);
+            VfxSlot_SetAnimSpeed(SLOT(work->fx[0]), 0.3f);
             work->fx[0][0x28] = 0;
         }
         for (i = 1; i < 4; i++) {
