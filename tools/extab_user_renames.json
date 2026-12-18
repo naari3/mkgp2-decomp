@@ -6886,7 +6886,6 @@
     "taReverseRecords__4tafu": "global:lbl_8040EF98",
     "taMemberFunction__4tafu": "global:lbl_8040F098",
     "@328": "global:sdata_806CEFE0_data_8040F0A4",
-    "taModeCurves": "global:TaMode_FrameUpdate_rodata_80321980",
     "__vt__11clGameWorld": "extern:__vt__11clGameWorld",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -10217,10 +10216,12 @@
     "@52": "@eti_80021A04",
     "@61": "@etb_80008EDC",
     "@62": "@eti_80021A10",
-    "@138": "@etb_80008EE4",
-    "@139": "@eti_80021A1C",
-    "@148": "@etb_80008EEC",
-    "@149": "@eti_80021A28"
+    "@139": "@etb_80008EE4",
+    "@140": "@eti_80021A1C",
+    "@149": "@etb_80008EEC",
+    "@150": "@eti_80021A28",
+    "@200": "@etb_80008EF4",
+    "@201": "@eti_80021A34"
   },
   "src/game/GabyouItem.cpp": {
     "@54": "@etb_8000B73C",

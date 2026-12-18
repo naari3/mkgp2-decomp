@@ -29,41 +29,9 @@
 #include "game/types/Int4.h"
 #include "game/TripleBladeRing.h"
 #include "game/types/WGPipe.h"
-/* .rodata 0x80328EB8..0x80329908: shared effect tables (section anchor of the original effects TU) */
-const unsigned int CelebPop17Update_rodata_80328EB8[255] = {
-    0x3F800000, 0x3F333333, 0x3F666666, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000,
-    0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000,
-    0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000,
-    0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000,
-    0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000,
-    0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000,
-    0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000,
-    0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000,
-    0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000,
-    0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000,
-    0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000,
-    0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000,
-    0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000,
-    0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000,
-    0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000,
-    0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000,
-    0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000,
-    0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000,
-    0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000,
-    0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000,
-    0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000,
-    0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000,
-    0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000,
-    0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000,
-    0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000,
-    0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000,
-    0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000,
-    0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB
-};
+/* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
+ * file's static tables are addressed from it. */
+#include "game/speed_curves.h"
 const unsigned char ParticleBurst_Draw_rodata_803292B4[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 /* ---- VfxSpritePopup.c ---- */
 
@@ -102,11 +70,9 @@ typedef struct CelebEffect CelebEffect;
 struct CelebEffect { char pad00[0x10]; int index; char pad14[0x78]; CelebVec position; };
 void CelebPop17_Update(CelebPopFx *e);
 /* ---- CelebPop17Update.c ---- */
-/* CelebPop17_Update. This TU owns the shared effect .rodata block
- * (0x80328EB8..0x80329908): the original effects file addressed it from one
- * section anchor, so the per-pop tables must live here to get the target's
- * addi+lwzx form. Layout follows target accesses; Ghidra exposes an untyped
- * self pointer.
+/* CelebPop17_Update. Its per-pop tables are file statics, read from the
+ * first static object of .rodata (the speed table) with addi+lwzx. Ghidra
+ * exposes an untyped self pointer.
  */
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -253,15 +219,6 @@ extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 /* ---- CarrotItemEffect_Render.c ---- */
-typedef struct CarrotF3 { float v[3]; } CarrotF3;
-typedef struct CarrotPts { Vec p[8]; } CarrotPts;
-typedef struct CarrotUvIdx { int i[4][2]; } CarrotUvIdx;
-typedef struct CarrotRodata {
-    unsigned char pad000[0x530];
-    CarrotF3 depth;     /* 0x530 */
-    CarrotPts pts;      /* 0x53C */
-    CarrotUvIdx uvIdx;  /* 0x59C */
-} CarrotRodata;
 typedef struct CarrotSub {
     unsigned char pad00[0x8];
     int ids[2];         /* 0x08 */
@@ -428,14 +385,6 @@ typedef struct RibbonPts { Vec p[8]; } RibbonPts;
 typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
 typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
-typedef struct RibbonRodata {
-    unsigned char pad000[0x438];
-    RibbonPts pts;      /* 0x438 */
-    RibbonSigns signs;  /* 0x498 */
-    RibbonF4 dims;      /* 0x4D8 */
-    RibbonF4 ctr;       /* 0x4E8 */
-    RibbonUvIdx uvIdx;  /* 0x4F8 */
-} RibbonRodata;
 extern const float lbl_806D6DE4;
 extern unsigned int __cvt_fp2unsigned(float f);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
@@ -1172,10 +1121,22 @@ void KartShellRibbon_DrawCb(KartShellRibbon *self)
     clDrawMan_AddSorted_DepthRange(DrawMan_Get(), (void *)KartShellRibbonDraw, self, at.x, at.y, at.z, 0.0f);
 }
 
-/* KartShellRibbonDraw local tables (pts, signs, dims, ctr, uvIdx), read through the section anchor. */
-const unsigned int KartShellRibbonDraw_rodata_803292F0[56] = {
-    0xBFCEA897, 0x3FC5C2E3, 0x3E9320DA, 0x3FCA46F1, 0x3FC5C2E3, 0x3E9320DA, 0x3FCA46F1, 0x40A128F6, 0x3E9320DA, 0xBFCEA897, 0x40A128F6, 0x3E9320DA, 0xBFCEA897, 0x3FC5C2E3, 0x3DB2E9CC, 0x3FCA46F1, 0x3FC5C2E3, 0x3DB2E9CC, 0x3FCA46F1, 0x40A128F6, 0x3DB2E9CC, 0xBFCEA897, 0x40A128F6, 0x3DB2E9CC, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000001, 0xFFFFFFFF, 0x00000001, 0x00000001, 0xFFFFFFFF, 0x00000001, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000001, 0xFFFFFFFF, 0x00000001, 0x00000001, 0xFFFFFFFF, 0x00000001, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000001, 0x00000001, 0x00000001, 0x00000001, 0x00000000, 0x00000000, 0x00000000
-};
+/* KartShellRibbonDraw's tables (copied into locals): panel corners (back
+ * then front), the corner signs, two zeroed scratch rows and the uv corners. */
+static const RibbonPts sRibbonPts = {{
+    {-1.61452f, 1.54501f, 0.28736f},
+    {1.58029f, 1.54501f, 0.28736f},
+    {1.58029f, 5.03625f, 0.28736f},
+    {-1.61452f, 5.03625f, 0.28736f},
+    {-1.61452f, 1.54501f, 0.087359995f},
+    {1.58029f, 1.54501f, 0.087359995f},
+    {1.58029f, 5.03625f, 0.087359995f},
+    {-1.61452f, 5.03625f, 0.087359995f}
+}};
+static const RibbonSigns sRibbonSigns = {{{-1, -1}, {1, -1}, {1, 1}, {-1, 1}, {-1, -1}, {1, -1}, {1, 1}, {-1, 1}}};
+static const RibbonF4 sRibbonDims = {{0.0f, 0.0f, 0.0f, 0.0f}};
+static const RibbonF4 sRibbonCtr = {{0.0f, 0.0f, 0.0f, 0.0f}};
+static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -1184,15 +1145,13 @@ const unsigned int KartShellRibbonDraw_rodata_803292F0[56] = {
  * back panel (texture 0x174) and the front ribbon (texture 0x170) as quads
  * through the effect's transposed world matrix. Front ribbons in the
  * "stretched" id ranges are rebuilt from the texture's own size, centred on
- * the panel. The local tables are copied from the shared .rodata block
- * that starts at (*(RibbonRodata *)CelebPop17Update_rodata_80328EB8).
+ * the panel. Its tables are file statics, which the compiler reads from
+ * the first static object of .rodata (the speed table) plus an offset.
  *
  * The stretched-ribbon loop shares its half-scale value with the width
  * calculation. */
 void KartShellRibbonDraw(unsigned char *self)
 {
-    RibbonRodata *rd = &(*(RibbonRodata *)CelebPop17Update_rodata_80328EB8);
-
     if (Ribbon_SetupGX()) {
         int color;
         Vec pts[8];
@@ -1211,19 +1170,19 @@ void KartShellRibbonDraw(unsigned char *self)
         /* 64-bit mask: GC/1.3.2 then loads -0x100 and ORs it (li, or) instead of oris/ori. */
         color = (int)(__cvt_fp2unsigned(255.0f * *(float *)(self + 0x2C)) | 0xFFFFFFFFFFFFFF00LL);
         Mtx_TransposeToMtx44(m, self + 0x48);
-        *(RibbonPts *)pts = rd->pts;
-        *(RibbonSigns *)signs = rd->signs;
-        *(RibbonF4 *)dims = rd->dims;
+        *(RibbonPts *)pts = sRibbonPts;
+        *(RibbonSigns *)signs = sRibbonSigns;
+        *(RibbonF4 *)dims = sRibbonDims;
         dims[0] = FAbs_FloatAsDouble(pts[0].x - pts[1].x);
         dims[1] = FAbs_FloatAsDouble(pts[1].y - pts[2].y);
         dims[2] = FAbs_FloatAsDouble(pts[4].x - pts[5].x);
         dims[3] = FAbs_FloatAsDouble(pts[5].y - pts[6].y);
-        *(RibbonF4 *)ctr = rd->ctr;
+        *(RibbonF4 *)ctr = sRibbonCtr;
         ctr[0] = (pts[0].x + pts[1].x) / 2.0f;
         ctr[1] = (pts[1].y + pts[2].y) / 2.0f;
         ctr[2] = (pts[4].x + pts[5].x) / 2.0f;
         ctr[3] = (pts[5].y + pts[6].y) / 2.0f;
-        *(RibbonUvIdx *)uvIdx = rd->uvIdx;
+        *(RibbonUvIdx *)uvIdx = sRibbonUvIdx;
 
         if (*(int *)(self + 0x174) != -1) {
             if (!Resource_LoadTexUV(*(int *)(self + 0x174), uv0, 0)) {
@@ -1478,37 +1437,28 @@ void CarrotItemEffect_AddDraw(char *self) {
     clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager, (void *)CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
-/* CarrotItemEffect_Render local tables (depth, pts, uvIdx), read through the section anchor. */
-const unsigned int CarrotItemEffect_Render_rodata_803293E8[35] = {
-    0x00000000, 0x3C23D70A, 0x3CA3D70A, 0xBFCEA897, 0x3FC5C2E3, 0x3E3FDB4C, 0x3FCA46F1, 0x3FC5C2E3, 0x3E3FDB4C, 0x3FCA46F1, 0x40A128F6, 0x3E3FDB4C, 0xBFCEA897, 0x40A128F6, 0x3E3FDB4C, 0xBFCEA897, 0x3FC5C2E3, 0x3DB2E9CC, 0x3FCA46F1, 0x3FC5C2E3, 0x3DB2E9CC, 0x3FCA46F1, 0x40A128F6, 0x3DB2E9CC, 0xBFCEA897, 0x40A128F6, 0x3DB2E9CC, 0x00000000, 0x00000001, 0x00000001, 0x00000001, 0x00000001, 0x00000000, 0x00000000, 0x00000000
-};
 
 #pragma push
 #pragma use_lmw_stmw on
 /* CarrotItemEffect_Render (0x800B23CC): draws the carrot item effect. Three
  * carrot models are placed at spawn points projected through the course
  * camera and rendered, then the two trailing ribbons are drawn as quads
- * through each carrot's matrix. The local tables are copied from the
- * shared .rodata block that starts at CelebPop17Update_rodata_80328EB8 (see KartShellRibbonDraw). */
+ * through each carrot's matrix. Its tables are initialized locals, whose
+ * templates the compiler reads from the first static object of .rodata. */
 void CarrotItemEffect_Render(CarrotEffect *self)
 {
     int i;
     int k;
     int j;
-    CarrotRodata *rd = &(*(CarrotRodata *)CelebPop17Update_rodata_80328EB8);
     CarrotSub *sub = &self->sub;
     Vec out[2][3][4];
     float m34[3][3][4];
     float m[3][4][4];
-    Vec pts[8];
-    int uvIdx[4][2];
-    CarrotF3 depth;
-    Vec pos;
-    float uv[2][2];
 
     for (i = 0; i < 3; i++) {
-        depth = rd->depth;
-        GetSpawnPosition(&pos, sub->pos[i][0], sub->pos[i][1], depth.v[i]);
+        float depth[3] = {0.0f, 0.01f, 0.02f};
+        Vec pos;
+        GetSpawnPosition(&pos, sub->pos[i][0], sub->pos[i][1], depth[i]);
         Carrot_ToCamera(&pos, pos);
         Carrot_Billboard(m[i]);
         Mtx44_Translate_ByValue__CarrotItemEffect_Render(m[i], m[i], pos);
@@ -1521,8 +1471,18 @@ void CarrotItemEffect_Render(CarrotEffect *self)
     }
 
     if (Carrot_SetupGX()) {
-        *(CarrotPts *)pts = rd->pts;
-        *(CarrotUvIdx *)uvIdx = rd->uvIdx;
+        Vec pts[8] = {
+        {-1.61452f, 1.54501f, 0.18735999f},
+        {1.58029f, 1.54501f, 0.18735999f},
+        {1.58029f, 5.03625f, 0.18735999f},
+        {-1.61452f, 5.03625f, 0.18735999f},
+        {-1.61452f, 1.54501f, 0.087359995f},
+        {1.58029f, 1.54501f, 0.087359995f},
+        {1.58029f, 5.03625f, 0.087359995f},
+        {-1.61452f, 5.03625f, 0.087359995f}
+        };
+        int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
+        float uv[2][2];
         if (sub->ids[1] != -1) {
             if (!FaceEffect_IsEmblemId__Fi(sub->ids[0])) {
                 pts[0].y += 0.47f;

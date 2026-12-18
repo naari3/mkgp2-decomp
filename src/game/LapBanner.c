@@ -22,13 +22,19 @@
  * 0x25D) matches the already-matched src/game/Object_SetJObjRotation.c.
  */
 
+#include "game/speed_curves.h"
 #include "game/types/HSD_JObj.h"
 
 typedef FinalLapBanner LapBannerScene;
 
 #include "game/types/Vec3.h"
 
-extern char LapBannerScene_UpdateAndDriveAnim_rodata_803127B8[0x58]; /* quaternion assert message */
+/* The banner's scale.
+ * ASSUMED: a file-scope constant. It stands between the speed table and the
+ * quaternion assert message of the update function; as a local initializer
+ * of the constructor it follows that message. */
+static const Vec3 sBannerScale = { 0.8f, 0.8f, 0.8f };
+
 
 extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
@@ -116,7 +122,7 @@ static inline void set_rotation_y(void *obj, float v) {
         __assert("jobj.h", 0x2B8, "jobj");
     }
     if (jobj->flags & 0x00020000) {
-        __assert("jobj.h", 0x2B9, LapBannerScene_UpdateAndDriveAnim_rodata_803127B8);
+        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = v;
     set_mtx_dirty(jobj);
@@ -205,14 +211,8 @@ void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
 void *operator new(size_t size);
 void operator delete(void *ptr);
 
-/* The word overlay keeps the copy in integer registers. */
-union Vec3Words {
-    struct { float x, y, z; } f;
-    unsigned int words[3];
-};
 
 extern "C" {
-extern unsigned char FinalLapBanner_Init_rodata_803123B0[];
 int isJapanese(void);
 }
 
@@ -234,33 +234,31 @@ static inline void dirty_matrix(HSD_JObj *jobj)
     }
 }
 
-static inline void set_scale(HSD_JObj *jobj, Vec3Words *v)
+static inline void set_scale(HSD_JObj *jobj, Vec3 *v)
 {
     if (jobj == 0) __assert("jobj.h", 0x316, "jobj");
-    jobj->scale.x = v->f.x;
-    jobj->scale.y = v->f.y;
-    jobj->scale.z = v->f.z;
+    jobj->scale.x = v->x;
+    jobj->scale.y = v->y;
+    jobj->scale.z = v->z;
     if (!(jobj->flags & 0x02000000)) dirty_matrix(jobj);
 }
 
 FinalLapBanner::FinalLapBanner(void *drv)
 {
-    unsigned char *data;
-    Vec3Words pos;
+    Vec3 pos;
 
     obj = 0;
-    data = FinalLapBanner_Init_rodata_803123B0;
     active = 0;
     if (isJapanese() == 0) {
-        obj = new clNormal3D((const char *)(data + 0x430), 0);
+        obj = new clNormal3D("jugem_finalrap.dat", 0);
     } else {
-        obj = new clNormal3D((const char *)(data + 0x444), 0);
+        obj = new clNormal3D("jugem_finalrap_usa.dat", 0);
     }
     if (obj == 0) {
         return;
     }
     clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
-    pos = *(Vec3Words *)(data + 0x3FC);
+    pos = sBannerScale;
     set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
     driver = drv;
 }

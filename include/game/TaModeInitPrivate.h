@@ -54,7 +54,6 @@ extern const float lbl_806D47EC;
 extern const float lbl_806D47F4;
 extern const float lbl_806D4824;
 
-extern const char TaMode_FrameUpdate_rodata_80321980[];
 extern const float lbl_806D4830, lbl_806D4834, lbl_806D4838, lbl_806D483C, lbl_806D484C, lbl_806D4860;
 
 extern int *HSD_RandSeedPtr;
