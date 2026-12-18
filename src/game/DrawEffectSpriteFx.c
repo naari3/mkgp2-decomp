@@ -1972,7 +1972,7 @@ const char lbl_803295A0[0x13] = "chara_pop_10_joint";
 const char lbl_803295B4[0x13] = "chara_pop_11_joint";
 const char lbl_803295C8[0x13] = "chara_pop_12_joint";
 const char lbl_803295DC[0x12] = "chara_null1_joint";
-const unsigned int data_80419FB8_rodata_803295F0[5] = {TEXT_WORD('c', 'h', 'a', 'r'), TEXT_WORD('a', '_', 'p', 'o'), TEXT_WORD('p', '_', '0', '0'), TEXT_WORD('_', 'j', 'o', 'i'), TEXT_WORD('n', 't', 0, 0)};
+const char data_80419FB8_rodata_803295F0[20] = "chara_pop_00_joint";
 
 /* ---- CharaPop12_Update.c ---- */
 /* CharaPop12_Update (0x800B1014): one part (joint +0x10 of 14) of the
