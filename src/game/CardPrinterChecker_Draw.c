@@ -7,17 +7,15 @@ extern char lbl_806D33E0[];
 extern char lbl_806D33E8[];
 extern char lbl_806D33F0[];
 extern char lbl_806D33F8[];
-const char CardPrinterChecker_Draw_rodata_803134C0[40] = "リーダライタの接続を確認してください";
-const char lbl_803134E8[] = "Please confirm card R/W connections.";
-const char CardPrinterChecker_Draw_rodata_80313510[36] = "データを正しく保存できませんでした";
-const char lbl_80313534[] = "Data save failure";
-const char CardPrinterChecker_Draw_rodata_80313548[24] = "カードが詰まりました";
-const char lbl_80313560[] = "Card jam.";
-const char CardPrinterChecker_Draw_rodata_8031356C[40] = "データを正しくプリントできませんでした";
-const char lbl_80313594[] = "Card printing has failed";
-const char CardPrinterChecker_Draw_rodata_803135B0[36] = "リーダライタに異常が発生しました";
-const char lbl_803135D4[] = "Card writer error";
-const char *const g_printerErrorLabels[6][2][2] = { (const char *)&CardPrinterChecker_Draw_rodata_803134C0, (const char *)&lbl_806D33D8, (const char *)&lbl_803134E8, (const char *)&lbl_806D33D8, (const char *)&CardPrinterChecker_Draw_rodata_80313510, (const char *)&lbl_806D33E0, (const char *)&lbl_80313534, (const char *)&lbl_806D33E0, (const char *)&CardPrinterChecker_Draw_rodata_80313548, (const char *)&lbl_806D33E8, (const char *)&lbl_80313560, (const char *)&lbl_806D33E8, (const char *)&CardPrinterChecker_Draw_rodata_8031356C, (const char *)&lbl_806D33F0, (const char *)&lbl_80313594, (const char *)&lbl_806D33F0, (const char *)&CardPrinterChecker_Draw_rodata_803135B0, (const char *)&lbl_806D33F8, (const char *)&lbl_803135D4, (const char *)&lbl_806D33F8, 0, 0, 0, 0 };
+/* [error code - 1][isJapanese() == 0 ? Japanese : English][line] */
+const char *const g_printerErrorLabels[6][2][2] = {
+    { { "リーダライタの接続を確認してください", lbl_806D33D8 }, { "Please confirm card R/W connections.", lbl_806D33D8 } },
+    { { "データを正しく保存できませんでした", lbl_806D33E0 }, { "Data save failure", lbl_806D33E0 } },
+    { { "カードが詰まりました", lbl_806D33E8 }, { "Card jam.", lbl_806D33E8 } },
+    { { "データを正しくプリントできませんでした", lbl_806D33F0 }, { "Card printing has failed", lbl_806D33F0 } },
+    { { "リーダライタに異常が発生しました", lbl_806D33F8 }, { "Card writer error", lbl_806D33F8 } },
+    { { 0, 0 }, { 0, 0 } },
+};
 /*
  * Formatted text helpers and CardPrinterChecker status drawing,
  * 0x8008F5D4..0x8008FA2C.
