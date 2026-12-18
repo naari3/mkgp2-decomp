@@ -2564,9 +2564,6 @@ game/LavaSplash.cpp:
 	.sdata      start:0x806CFAA8 end:0x806CFAB8
 	.sdata2     start:0x806D8D10 end:0x806D8D48
 
-game/autodata/sdata2_806D8D48.c:
-	.sdata2     start:0x806D8D48 end:0x806D8D90
-
 game/LensFlare.cpp:
 	extab       start:0x800108A4 end:0x8001094C
 	extabindex  start:0x8002645C end:0x80026498
@@ -2574,6 +2571,7 @@ game/LensFlare.cpp:
 	.rodata     start:0x8036E840 end:0x8036E8AC
 	.data       start:0x804912D0 end:0x804912F8
 	.sdata      start:0x806CFAB8 end:0x806CFAC8
+	.sdata2     start:0x806D8D48 end:0x806D8D90
 
 game/autodata/sdata_806CFAC8.c:
 	.sdata      start:0x806CFAC8 end:0x806CFAD0
