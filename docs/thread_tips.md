@@ -1460,10 +1460,18 @@ PcbLink), TexMgr.cpp (+ TexMgr_ApplyAlign), PlayerData_GrantItem.c
   clMnCardRenewFadeLength (same shape), TaskBucket_Init (JointTracks),
   FaceIcon_Reset (nothing ties it to EName3D), PlayerData.c into
   PlayerData_GrantItem.c (Construct's typed pool view changes its code).
+- After the pause (12-18): clMnCardT0Interface_m2.cpp joined into
+  clCardErrCheck.cpp (renames regenerated with tools/extab_renumber.py
+  --write; its jumptable/literal keys by hand), RankDispControls_tail.cpp
+  renamed clRnkDisp.cpp (it is the whole class). The survey of 0x801D0000
+  and up is complete: what is left there is listed above as not joinable.
 
-Left for lane 2: Backup_LoadFromMemoryOrInit + PublishShadowCopy +
-GetMinutesSinceBoot (the `BackupWords` word view of g_backupData in
-game/BackupShadowCopy.h against BackupData). Tried and not possible as is: csAnim.c +
+Backup.c (12-18, lane 2): Backup_LoadFromMemoryOrInit + PublishShadowCopy +
+GetMinutesSinceBoot + card_backup (card.c). g_backupData and
+g_backupShadowCopy are BackupData now; the publish code reads the packed
+`BackupWords` view through `BACKUP_WORDS(obj)` (game/BackupShadowCopy.h).
+PublishShadowCopy's `time` store has to go through that view as well, or
+&g_backupData is not kept in r14 across OSGetTime. Tried and not possible as is: csAnim.c +
 csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the

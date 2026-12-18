@@ -2,6 +2,7 @@
 #define GAME_BACKUP_SHADOW_COPY_H
 
 #include "game/os_time.h"
+#include "game/types/BackupData.h"
 
 /*
  * Word view of the backup record (BackupData in game/types/BackupData.h):
@@ -56,42 +57,45 @@ typedef struct BackupWords {
 
 extern unsigned char g_backupAvailable; /* backup available */
 extern int g_backupBusy;           /* backup busy */
-extern BackupWords g_backupData;    /* working copy */
-extern BackupWords g_backupShadowCopy;    /* published copy */
-extern void BackupWriteSlot1(int, BackupWords *);
+extern BackupData g_backupData;       /* working copy */
+extern BackupData g_backupShadowCopy; /* published copy */
+extern int BackupWriteSlot1(unsigned int chan, void *data);
+
+/* The publish routines move the record word by word through this view. */
+#define BACKUP_WORDS(obj) (*(BackupWords *)&(obj))
 
 /* Field-by-field publish of the working copy (alignment holes skipped). */
 static inline void Backup_CopyToPublished(void) {
-    g_backupShadowCopy.b00 = g_backupData.b00;
-    g_backupShadowCopy.w04 = g_backupData.w04;
-    g_backupShadowCopy.w08 = g_backupData.w08;
-    g_backupShadowCopy.w0c = g_backupData.w0c;
-    g_backupShadowCopy.w10 = g_backupData.w10;
-    g_backupShadowCopy.time = g_backupData.time;
-    g_backupShadowCopy.w20 = g_backupData.w20;
-    g_backupShadowCopy.w24 = g_backupData.w24;
-    g_backupShadowCopy.h28 = g_backupData.h28;
-    g_backupShadowCopy.b2a = g_backupData.b2a;
-    g_backupShadowCopy.w2b = g_backupData.w2b;
-    g_backupShadowCopy.h2f = g_backupData.h2f;
-    g_backupShadowCopy.b31 = g_backupData.b31;
-    g_backupShadowCopy.steerCalib = g_backupData.steerCalib;
-    g_backupShadowCopy.posCalib = g_backupData.posCalib;
-    g_backupShadowCopy.brakeCalib = g_backupData.brakeCalib;
-    g_backupShadowCopy.accelCalib = g_backupData.accelCalib;
-    g_backupShadowCopy.w44 = g_backupData.w44;
-    g_backupShadowCopy.w48 = g_backupData.w48;
-    g_backupShadowCopy.w4c = g_backupData.w4c;
-    g_backupShadowCopy.h50 = g_backupData.h50;
-    g_backupShadowCopy.b52 = g_backupData.b52;
-    g_backupShadowCopy.w53 = g_backupData.w53;
-    g_backupShadowCopy.s57 = g_backupData.s57;
-    g_backupShadowCopy.s5b = g_backupData.s5b;
-    g_backupShadowCopy.h5f = g_backupData.h5f;
-    g_backupShadowCopy.blk064 = g_backupData.blk064;
-    g_backupShadowCopy.stats = g_backupData.stats;
-    g_backupShadowCopy.blk4E0 = g_backupData.blk4E0;
-    g_backupShadowCopy.blk31E0 = g_backupData.blk31E0;
+    BACKUP_WORDS(g_backupShadowCopy).b00 = BACKUP_WORDS(g_backupData).b00;
+    BACKUP_WORDS(g_backupShadowCopy).w04 = BACKUP_WORDS(g_backupData).w04;
+    BACKUP_WORDS(g_backupShadowCopy).w08 = BACKUP_WORDS(g_backupData).w08;
+    BACKUP_WORDS(g_backupShadowCopy).w0c = BACKUP_WORDS(g_backupData).w0c;
+    BACKUP_WORDS(g_backupShadowCopy).w10 = BACKUP_WORDS(g_backupData).w10;
+    BACKUP_WORDS(g_backupShadowCopy).time = BACKUP_WORDS(g_backupData).time;
+    BACKUP_WORDS(g_backupShadowCopy).w20 = BACKUP_WORDS(g_backupData).w20;
+    BACKUP_WORDS(g_backupShadowCopy).w24 = BACKUP_WORDS(g_backupData).w24;
+    BACKUP_WORDS(g_backupShadowCopy).h28 = BACKUP_WORDS(g_backupData).h28;
+    BACKUP_WORDS(g_backupShadowCopy).b2a = BACKUP_WORDS(g_backupData).b2a;
+    BACKUP_WORDS(g_backupShadowCopy).w2b = BACKUP_WORDS(g_backupData).w2b;
+    BACKUP_WORDS(g_backupShadowCopy).h2f = BACKUP_WORDS(g_backupData).h2f;
+    BACKUP_WORDS(g_backupShadowCopy).b31 = BACKUP_WORDS(g_backupData).b31;
+    BACKUP_WORDS(g_backupShadowCopy).steerCalib = BACKUP_WORDS(g_backupData).steerCalib;
+    BACKUP_WORDS(g_backupShadowCopy).posCalib = BACKUP_WORDS(g_backupData).posCalib;
+    BACKUP_WORDS(g_backupShadowCopy).brakeCalib = BACKUP_WORDS(g_backupData).brakeCalib;
+    BACKUP_WORDS(g_backupShadowCopy).accelCalib = BACKUP_WORDS(g_backupData).accelCalib;
+    BACKUP_WORDS(g_backupShadowCopy).w44 = BACKUP_WORDS(g_backupData).w44;
+    BACKUP_WORDS(g_backupShadowCopy).w48 = BACKUP_WORDS(g_backupData).w48;
+    BACKUP_WORDS(g_backupShadowCopy).w4c = BACKUP_WORDS(g_backupData).w4c;
+    BACKUP_WORDS(g_backupShadowCopy).h50 = BACKUP_WORDS(g_backupData).h50;
+    BACKUP_WORDS(g_backupShadowCopy).b52 = BACKUP_WORDS(g_backupData).b52;
+    BACKUP_WORDS(g_backupShadowCopy).w53 = BACKUP_WORDS(g_backupData).w53;
+    BACKUP_WORDS(g_backupShadowCopy).s57 = BACKUP_WORDS(g_backupData).s57;
+    BACKUP_WORDS(g_backupShadowCopy).s5b = BACKUP_WORDS(g_backupData).s5b;
+    BACKUP_WORDS(g_backupShadowCopy).h5f = BACKUP_WORDS(g_backupData).h5f;
+    BACKUP_WORDS(g_backupShadowCopy).blk064 = BACKUP_WORDS(g_backupData).blk064;
+    BACKUP_WORDS(g_backupShadowCopy).stats = BACKUP_WORDS(g_backupData).stats;
+    BACKUP_WORDS(g_backupShadowCopy).blk4E0 = BACKUP_WORDS(g_backupData).blk4E0;
+    BACKUP_WORDS(g_backupShadowCopy).blk31E0 = BACKUP_WORDS(g_backupData).blk31E0;
 }
 
 #endif
