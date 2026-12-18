@@ -3900,9 +3900,6 @@ game/clDNBress.cpp:
 	.sdata      start:0x806D0540 end:0x806D05A0
 	.sdata2     start:0x806DB3E8 end:0x806DB490
 
-game/autodata/sdata2_806DB490.c:
-	.sdata2     start:0x806DB490 end:0x806DB4B8
-
 game/clDNFlash.cpp:
 	extab       start:0x8001BB78 end:0x8001BC18
 	extabindex  start:0x8002A71C end:0x8002A77C
@@ -3911,6 +3908,7 @@ game/clDNFlash.cpp:
 	.rodata     start:0x803D0390 end:0x803D08A8
 	.data       start:0x804EE008 end:0x804EE090
 	.sdata      start:0x806D05A0 end:0x806D05B0
+	.sdata2     start:0x806DB490 end:0x806DB4B8
 
 game/DNLensflare.cpp:
 	extab       start:0x8001BC18 end:0x8001BCC8
