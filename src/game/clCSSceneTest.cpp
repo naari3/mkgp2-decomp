@@ -62,7 +62,6 @@ void Draw2D_SpriteRGBA(void *, float, float, float, float, float, float, int, in
 void Draw2D_TextF1RGBA(void *, float, float, float, float, float, float, const char *, ...);
 void Draw2D_TextF1ScaledRGBA(void *, float, float, float, float, float, float, float, float, const char *, ...);
 void Draw2D_TextF0RGBA(void *, float, float, float, float, float, float, const char *, ...);
-extern const float lbl_806D8918;
 }
 struct clCSModel;
 extern "C" {
@@ -531,7 +530,7 @@ clCSSceneTest::clCSSceneTest(unsigned int id, unsigned int value) {
         panel = new clCSResultGP(0, 0);
         break;
     case 1:
-        TaRecord_InsertResult(&g_playerData, 0, 0, 0, g_characterId, lbl_806D8918);
+        TaRecord_InsertResult(&g_playerData, 0, 0, 0, g_characterId, 0.0f);
         panel = new clCSResultTA(0, 0);
         break;
     case 2:
