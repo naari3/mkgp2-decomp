@@ -148,7 +148,6 @@ unsigned char Sci2Card_PrintReceipt_PollState(void);
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
 extern int g_cardPrintErrorCode;
 extern int g_registerReceiptStep;
-extern int g_abortReceiptStep;
 extern int g_cardCmdRetriesLeft;
 extern int g_receiptErrorSource;
 extern int g_cardReceiptMode;
@@ -1211,33 +1210,9 @@ return 1;
 }
 
 /* ==== game/card_read_state_machine.c (0x800976c0) ==== */
-extern void PlayerData_ResetForFlow_p6();
-extern void Sci2Card_GetResponsePayload_p6();
-extern void Sci2Card_GetResponseStatus_p6();
 extern unsigned char Sci2Card_IsIdleOrExhausted(void *);
-extern void Sci2Card_IsRetryExhausted_p6();
-extern void Sci2Card_IsStatus2A_p6();
-extern void Sci2Card_IsStatus2Five_p6();
-extern void Sci2Card_IsStatus2One_p6();
-extern void Sci2Card_IsStatus2Three_p6();
-extern void Sci2Card_IsStatus2Two_p6();
-extern void Sci2Card_IsStatus3Five_p6();
 extern unsigned char Sci2Card_IsStatusOkNonTerm(void *);
-extern void Sci2Card_SendCmdOptions_p6();
-extern void Sci2Card_Singleton_Get_p6();
-extern void ServiceLatch_CheckTriggered_p6();
-extern void __copy();
 extern void card_backup();
-extern void fn_801D4FF4_p6();
-extern unsigned int lbl_806D1210_p6;
-extern unsigned int lbl_806D1214_p6;
-extern unsigned int lbl_806D121C_p6;
-extern unsigned int lbl_806D1224_p6;
-extern unsigned int lbl_806D122A_p6;
-extern unsigned int lbl_806D122B_p6;
-extern unsigned int lbl_80598A60_p6[];
-extern unsigned int lbl_805AC55C[];
-extern unsigned int lbl_805D275C[];
 #pragma push
 #pragma cplusplus on
 #pragma inline_max_size(10000)

@@ -74,8 +74,6 @@ extern const float lbl_806DB564;
 extern const float lbl_806DB568;
 extern const float lbl_806DB56C;
 extern const float lbl_806DB570;
-extern const float lbl_806DB584;
-extern const float lbl_806DB588;
 extern const char lbl_806DB574[7];
 extern const char lbl_806DB57C[5];
 void __assert(const char *file, int line, const char *cond);
