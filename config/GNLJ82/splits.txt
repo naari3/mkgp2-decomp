@@ -2451,9 +2451,6 @@ game/mapeffect/Cave16ACtor.cpp:
 	.sdata      start:0x806CFA18 end:0x806CFA28
 	.sdata2     start:0x806D8A70 end:0x806D8A80
 
-game/autodata/sdata2_806D8A80.c:
-	.sdata2     start:0x806D8A80 end:0x806D8B08
-
 game/autodata/sdata_806CFA28.c:
 	.sdata      start:0x806CFA28 end:0x806CFA30
 
@@ -2467,6 +2464,10 @@ game/mapeffect/WeatherSystem.c:
 	extabindex  start:0x800260E4 end:0x8002621C
 	.text       start:0x8016B32C end:0x8016C850
 	.data       start:0x80491098 end:0x80491100
+	.sdata2     start:0x806D8A80 end:0x806D8B00
+
+game/autodata/sdata2_806D8B00.c:
+	.sdata2     start:0x806D8B00 end:0x806D8B08
 
 game/mapeffect/clItemboxCheck.cpp:
 	extab       start:0x8001045C end:0x8001048C
