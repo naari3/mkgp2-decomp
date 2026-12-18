@@ -17,8 +17,71 @@ extern const float lbl_806DA8B4;
 extern const float lbl_806DA8B8;
 extern const float lbl_806DA8BC;
 extern const float lbl_806DA8C0;
-extern CountdownResStep lbl_803C0074[13];
-extern const char *const lbl_803C0064[4];
+/* The background files and the countdown, gauge and class tables open the
+ * unit's .rodata. */
+const char *const lbl_803C0064[4] = {
+    "select_bg.dat", "select_bg_150.dat", "select_bg_G.dat", "select_bg_R.dat"
+};
+const CountdownResStep lbl_803C0074[13] = {
+    { 0, 2205 },
+    { 24, 2206 },
+    { 28, 2207 },
+    { 32, 2208 },
+    { 45, 2207 },
+    { 50, 2206 },
+    { 58, 2205 },
+    { 84, 2204 },
+    { 88, 2203 },
+    { 92, 2209 },
+    { 105, 2203 },
+    { 110, 2204 },
+    { 116, 2205 }
+};
+const CountdownResStep lbl_803C00DC[14] = {
+    { 0, 2179 },
+    { 10, 2183 },
+    { 14, 2184 },
+    { 18, 2185 },
+    { 40, 2184 },
+    { 44, 2183 },
+    { 50, 2179 },
+    { 60, 2179 },
+    { 70, 2180 },
+    { 74, 2181 },
+    { 78, 2182 },
+    { 100, 2181 },
+    { 104, 2180 },
+    { 110, 2179 }
+};
+const float lbl_803C014C[15][2] = {
+    { -1.0f, -33.0f },
+    { 13.0f, -31.0f },
+    { 23.0f, -23.0f },
+    { 3e+01f, -12.0f },
+    { 32.0f, 3.0f },
+    { 28.0f, 16.0f },
+    { 19.0f, 26.0f },
+    { 6.0f, 32.0f },
+    { -8.0f, 32.0f },
+    { -2e+01f, 26.0f },
+    { -3e+01f, 17.0f },
+    { -33.0f, 4.0f },
+    { -31.0f, -11.0f },
+    { -25.0f, -23.0f },
+    { -14.0f, -3e+01f }
+};
+const int lbl_803C01C4[15] = {
+    2164, 2165, 2166, 2167, 2168, 2169, 2170, 2171,
+    2172, 2173, 2174, 2175, 2176, 2177, 2178
+};
+const int lbl_803C0200[10] = {
+    2154, 2155, 2156, 2157, 2158, 2159, 2160, 2161,
+    2162, 2163
+};
+const float lbl_803C0228[2][2] = {
+    { -16.0f, 2.0f },
+    { 14.0f, 2.0f }
+};
 extern int g_ccClass;
 void HSD_StateInvalidate(int);
 void LObjList_ApplyForCObj(void *);
@@ -243,7 +306,7 @@ extern "C" void clMnHandleTask_Close(clMnHandleTask *self) {
 void clMnHandleTask::Update() {
     clMnHandleTask *self = this;
     int i;
-    CountdownResStep *e = lbl_803C0074;
+    const CountdownResStep *e = lbl_803C0074;
     int res = 0;
     for (i = 0; i < 13; i++, e++) {
         if (self->counter < e->threshold) {

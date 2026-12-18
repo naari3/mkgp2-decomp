@@ -44,8 +44,8 @@ extern const float lbl_806DA894;
 extern const float lbl_806DA898;
 extern const float lbl_806DA884;
 extern const float lbl_806DA888;
-extern int lbl_803C0200[10];
-extern int lbl_803C01C4[15];
+extern const int lbl_803C0200[10];
+extern const int lbl_803C01C4[15];
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void PreloadResource(int id);
 #include "game/types/tween_set_order.h"
@@ -53,8 +53,8 @@ void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 float Tween_GetValue(clCounterInterface *fader);
 int TweenI_GetValue(clCounterInterface *fader);
-extern float lbl_803C014C[15][2];
-extern float lbl_803C0228[2][2];
+extern const float lbl_803C014C[15][2];
+extern const float lbl_803C0228[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);
 int Fraction_GetDigit(int value, int digit);
 }
@@ -128,7 +128,7 @@ struct clMnPedalFontLeft {
 #include "game/types/CountdownResStep.h"
 
 extern "C" {
-extern CountdownResStep lbl_803C00DC[14];
+extern const CountdownResStep lbl_803C00DC[14];
 
 
 

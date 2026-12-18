@@ -49,7 +49,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
         : clMnTaskInterface(id), layer(layer_), x(lbl_806DA880), y(lbl_806DA880), seconds(secs),
           scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         int i;
-        int *res;
+        const int *res;
         if (secs < 0 || secs > 99) {
             seconds = 0;
         }
