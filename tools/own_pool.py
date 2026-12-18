@@ -535,6 +535,15 @@ def remap_keys(unit, old, new, lo, hi, keys, strict=False):
         if sec == '.sdata2' and not strict:
             m = re.match(r'extern:lbl_([0-9A-F]{8})$', val) if isinstance(val, str) else None
             if m and lo <= int(m.group(1), 16) < hi: out[k] = None; continue
+            if m:
+                # a string literal another unit's pool holds (a shared RTTI name):
+                # it stays a literal, follow it to its new number by its bytes
+                od = eo.data('.sdata2'); nd = en.data('.sdata2')
+                want = od[v:od.find(b'\0', v) + 1] if b'\0' in od[v:] else b''
+                hits = [n for (s2, v2), n in nsym.items() if s2 == '.sdata2' and want and nd[v2:v2 + len(want)] == want]
+                if want and len(hits) == 1:
+                    if hits[0] != k: out[k] = hits[0]
+                    continue
             return 'rename key %s names a pool object as %s' % (k, val), None
         if (sec, v) not in nsym: return 'rename key %s (%s+%#x) has no object after the rewrite' % (k, sec, v), None
         if nsym[(sec, v)] != k: out[k] = nsym[(sec, v)]
