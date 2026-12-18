@@ -271,7 +271,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
 extern void Vec3_Copy(void *dst, void *src);
 extern void Mtx_Copy(void *dst, void *src);
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -429,7 +429,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    cam = &lbl_805DF3D0.eye;
+    cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(&m);

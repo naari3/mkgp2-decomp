@@ -1,7 +1,7 @@
 #include "game/DrawEffectAccess.h"
 #include "game/types/CameraView.h"
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 
@@ -214,7 +214,7 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                         float inv;
                         group->param[index]+=0.5f;
                         if(60.0f<group->param[index]) group->param[index]-=60.0f;
-                        Vec3_Subtract_DestFirst(&delta,&lbl_805DF3D0.eye,&child->pos);
+                        Vec3_Subtract_DestFirst(&delta,&g_drawEffectCamera.eye,&child->pos);
                         inv=1.0f/Vec3_Magnitude_Wrapper(&delta);
                         Vec3_Scale(scale*(5.0f*inv), &delta, &delta);
                         Vec3_Add_DestFirst(&child->pos,&child->pos,&delta);
@@ -241,7 +241,7 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                 child->slot.alpha=alpha;
                 group->param[4]+=1.0f;
                 if(360.0f<group->param[4]) group->param[4]-=360.0f;
-                Vec3_Subtract_DestFirst(&delta,&lbl_805DF3D0.eye,&child->pos);
+                Vec3_Subtract_DestFirst(&delta,&g_drawEffectCamera.eye,&child->pos);
                 inv=1.0f/Vec3_Magnitude_Wrapper(&delta);
                 Vec3_Scale(scale*(6.0f*inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos,&child->pos,&delta);
@@ -479,7 +479,7 @@ void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, const Vec *position, fl
         Vec *camera;
         float yaw;
         Vec3_Copy(&effect->pos, position);
-        camera = &lbl_805DF3D0.eye;
+        camera = &g_drawEffectCamera.eye;
         Vec3_Subtract_DestFirst(&delta, camera, &effect->pos);
         Vec3_Scale(0.5f * (1.0f / Vec3_Magnitude_Wrapper(&delta)), &delta, &delta);
         Vec3_Add_DestFirst(&effect->pos, &effect->pos, &delta);
@@ -643,7 +643,7 @@ void Effect_ApplyUvScrollAlong_E4(DrawEffect *effect, const Vec *position, float
     }
     effect->scale = scale;
     Vec3_Copy(&effect->pos, position);
-    Vec3_Subtract_DestFirst(&offset, &lbl_805DF3D0.eye, &effect->pos);
+    Vec3_Subtract_DestFirst(&offset, &g_drawEffectCamera.eye, &effect->pos);
     reciprocal = 1.0f / Vec3_Magnitude_Wrapper(&offset);
     Vec3_Scale((2.0f * scale) * reciprocal, &offset, &offset);
     Vec3_Add_DestFirst(&effect->pos, &effect->pos, &offset);
@@ -754,8 +754,8 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
         Vec cameraPoint;
         float speed;
         int even;
-        Vec3_Add_DestFirst(&cameraPoint,&lbl_805DF3D0.eye,&effect->vel);
-        Mtx44_TransformVec3_ByValue(&cameraPoint,lbl_805DF3D0.view,cameraPoint);
+        Vec3_Add_DestFirst(&cameraPoint,&g_drawEffectCamera.eye,&effect->vel);
+        Mtx44_TransformVec3_ByValue(&cameraPoint,g_drawEffectCamera.view,cameraPoint);
         if(0.0f < cameraPoint.x) effect->flags[0]=0; else effect->flags[0]=1;
         speed=Rand_RangeFloat(0.7f,1.3f);
         GetSpawnPosition(&effect->vel,speed,0.0f,0.0f);
@@ -799,8 +799,8 @@ void Effect_DustScatter_Update(DrawEffect *effect) {
     }
     {
         Vec worldDelta;
-        Mtx44_TransformVec3_ByValue(&worldDelta,lbl_805DF3D0.world,effect->origin);
-        Vec3_Subtract_DestFirst(&worldDelta,&worldDelta,&lbl_805DF3D0.eye);
+        Mtx44_TransformVec3_ByValue(&worldDelta,g_drawEffectCamera.world,effect->origin);
+        Vec3_Subtract_DestFirst(&worldDelta,&worldDelta,&g_drawEffectCamera.eye);
         Vec3_Add_DestFirst(&effect->pos,&effect->offset,&worldDelta);
     }
     effect->scale=effect->param[0]*effect->param[1];

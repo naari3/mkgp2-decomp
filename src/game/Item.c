@@ -1894,7 +1894,7 @@ C_REGION_END
 
 extern "C" {
 extern ItemClassRow g_itemClassTable[];
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 extern unsigned char g_finalLapCoinJumpEnabled;
 
 extern int ItemAlias_SourceToDest(unsigned char id);
@@ -2091,7 +2091,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
         Vec3_ScaleXZ(&d2, &d2, (1.0f / m) * scale);
         Vec3_Add_DestFirst(&out, &kp2, &d2);
         Mtx44_GetTranslation_RowMajor(&kp2, KartDriver_GetJointByIdx(target, 0xD));
-        Vec3_Subtract_DestFirst(&d2, &lbl_805DF3D0.eye, &kp2);
+        Vec3_Subtract_DestFirst(&d2, &g_drawEffectCamera.eye, &kp2);
         m = Vec3_Magnitude_Wrapper(&d2);
         Vec3_Scale(scale * (1.0f / m), &d2, &d2);
         Vec3_Add_DestFirst(&out, &kp2, &d2);

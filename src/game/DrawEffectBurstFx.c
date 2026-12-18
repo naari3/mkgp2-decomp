@@ -1,7 +1,7 @@
 #include "game/DrawEffectAccess.h"
 #include "game/types/CameraView.h"
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 extern float BuildOrientationFromYaw(float yaw);
 
@@ -166,7 +166,7 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
         if (work->children[i] != 0) {
             Vec d;
             Vec p;
-            Vec3_Subtract_DestFirst(&d, &self->pos, &lbl_805DF3D0.eye);
+            Vec3_Subtract_DestFirst(&d, &self->pos, &g_drawEffectCamera.eye);
             Vec3_Scale(dist[i] * (1.0f / Vec3_Magnitude_Wrapper(&d)), &d, &d);
             Vec3_Add_DestFirst(&work->children[i]->pos, &self->pos, &d);
             p = work->children[i]->pos;

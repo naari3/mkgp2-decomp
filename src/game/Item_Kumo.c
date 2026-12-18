@@ -121,7 +121,7 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern void Effect_Res5F_Init(unsigned char *effect);
 extern void Effect_Res7Eor62_Variant_Init(unsigned char *effect);
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 
 static inline unsigned char ItemBus_Has(ItemEffectBus *bus, ItemEffectMask bits)
@@ -303,7 +303,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     offset = *(const Vec *)(pool + 0x3FC);
-    camera = (Vec *)(&lbl_805DF3D0.eye);
+    camera = (Vec *)(&g_drawEffectCamera.eye);
     Vec2_RotateY(&offset, &offset, Vec3_HorizontalYawTo(&kartPos, camera));
     Vec3_Add_DestFirst(&target, &kartPos, &offset);
     Vec3_Lerp(&self->position, target, self->position, sub->u14.grow);

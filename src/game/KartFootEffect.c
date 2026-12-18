@@ -48,7 +48,7 @@ static const unsigned char footKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x
 static const float footRoleScale[3] = {0.0f, 2e+01f, 1e+02f};
 static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
 #include "game/types/CameraView.h"
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 extern const float lbl_806D5168,lbl_806D516C,lbl_806D5170,lbl_806D5174,lbl_806D5178;
 extern const float lbl_806D517C,lbl_806D5180,lbl_806D5184,lbl_806D5188,lbl_806D518C;
 extern const float lbl_806D5190,lbl_806D5194,lbl_806D5198;
@@ -106,7 +106,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     }
     self->scale*=lbl_806D518C;
     if(self->driver) Vec3_Add_DestFirst(&self->pos,&parent,&self->offset);
-    camera=(Vec *)(&lbl_805DF3D0.eye);
+    camera=(Vec *)(&g_drawEffectCamera.eye);
     phase=Vec3_DistanceSqrt(&self->pos,camera);
     if(lbl_806D5190<phase) self->scale*=lbl_806D5194*(phase-lbl_806D5190)+lbl_806D5178;
     pos=self->pos;VfxSlot_SetPositionFromVec(&self->slot,&pos);

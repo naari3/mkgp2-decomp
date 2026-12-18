@@ -173,7 +173,7 @@ extern void VfxSlot_BindResource(void *slot, int id);
 extern void DrawEffect_NoopUpdate(void);
 extern void *g_courseScene3D;
 extern void *g_drawManager;
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 extern unsigned char TwinSpriteOverlay_Update_data_8041A0E0[];
 extern unsigned char TwinSpriteOverlay_Update_data_8041A14C[];
 extern int Rand_RangeInt(int lo, int hi);
@@ -826,7 +826,7 @@ void ParticleBurst_Update(DrawEffect *self)
 
 void ParticleBurst_DrawCb(DrawEffect *self) {
     PBVec3 p = {0.0f, 0.0f, 1.0f};
-    Mtx44_TransformVec3_ByValue__ParticleBurst(p, &lbl_805DF3D0.world[0][0], p);
+    Mtx44_TransformVec3_ByValue__ParticleBurst(p, &g_drawEffectCamera.world[0][0], p);
     clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager, (void *)ParticleBurst_Draw, self, p.x, p.y, p.z, 0.0f);
 }
 
@@ -981,7 +981,7 @@ void TripleBladeRing_DrawCb(TripleBladeRing *self)
     void *mgr;
     float mag;
 
-    Vec3_Subtract_DestFirst((void *)&tmp, (void *)(TBRVec3 *)(&lbl_805DF3D0.eye), (void *)&self->pos);
+    Vec3_Subtract_DestFirst((void *)&tmp, (void *)(TBRVec3 *)(&g_drawEffectCamera.eye), (void *)&self->pos);
     mag = Vec3_Magnitude_Wrapper((void *)&tmp);
     Vec3_Scale(1.0f / mag, (void *)&tmp, (void *)&tmp);
     Vec3_Add_DestFirst((void *)&pos, (void *)&self->pos, (void *)&tmp);
@@ -1001,7 +1001,7 @@ void TripleBladeRing_DrawCb(TripleBladeRing *self)
  * manager; Draw renders 3 arms x 2 mirrored blades via cLNormal3DWrap.
  *
  * Both matched 100% (SHA-1 OK). Notes:
- * - lbl_805DF3D0.eye (camera position): the two-step addi (lis/addi +
+ * - g_drawEffectCamera.eye (camera position): the two-step addi (lis/addi +
  *   addi 0x80) comes out of the plain member address.
  * - 0.0f is declared `extern const float` (repo convention for
  *   sdata2 literal-pool floats), but Draw must RELOAD it at each call
@@ -1115,7 +1115,7 @@ void KartShellRibbon_DrawCb(KartShellRibbon *self)
     RibbonVec3 at;
     RibbonVec3 dir;
 
-    Vec3_Subtract_DestFirst((void *)&dir, (void *)(RibbonVec3 *)(&lbl_805DF3D0.eye), (void *)&self->pos);
+    Vec3_Subtract_DestFirst((void *)&dir, (void *)(RibbonVec3 *)(&g_drawEffectCamera.eye), (void *)&self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper((void *)&dir), (void *)&dir, (void *)&dir);
     Vec3_Add_DestFirst((void *)&at, (void *)&self->pos, (void *)&dir);
     clDrawMan_AddSorted_DepthRange(DrawMan_Get(), (void *)KartShellRibbonDraw, self, at.x, at.y, at.z, 0.0f);
@@ -1312,10 +1312,10 @@ void KartPair3ArmUpdate(ItemObject *self)
     if (c->se < 0) {
         c->se = SoundMgr_CountActiveSEInstances(0xCD);
         if (c->se >= 0) {
-            SoundMgr_PlaySE_Positional(0xCD, lbl_805DF3D0.eye, c->se);
+            SoundMgr_PlaySE_Positional(0xCD, g_drawEffectCamera.eye, c->se);
         }
     } else {
-        SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(0xCD, lbl_805DF3D0.eye, c->se);
+        SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(0xCD, g_drawEffectCamera.eye, c->se);
     }
 
     for (i = 0; i < 3; i++) {
@@ -1433,7 +1433,7 @@ void KartPair3ArmUpdate(ItemObject *self)
  * TwinSpriteOverlay_AddDraw). */
 void CarrotItemEffect_AddDraw(char *self) {
     Vec3 p = {0.0f, 0.0f, 1.0f};
-    Mtx44_TransformVec3_ByValue__CarrotItemEffect_AddDraw(p, &lbl_805DF3D0.world[0][0], p);
+    Mtx44_TransformVec3_ByValue__CarrotItemEffect_AddDraw(p, &g_drawEffectCamera.world[0][0], p);
     clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager, (void *)CarrotItemEffect_Render, self, p.x, p.y, p.z, 0.0f);
 }
 
@@ -1803,7 +1803,7 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
 
 void TwinSpriteOverlay_AddDraw(VfxSlot *self) {
     Vec3 p = {0.0f, 0.0f, 1.0f};
-    Mtx44_TransformVec3_ByValue__TwinSpriteOverlay(p, &lbl_805DF3D0.world[0][0], p);
+    Mtx44_TransformVec3_ByValue__TwinSpriteOverlay(p, &g_drawEffectCamera.world[0][0], p);
     clDrawMan_AddSorted_NoDepthBias(g_drawManager == 0 ? 0 : g_drawManager,
                                     TwinSpriteOverlay_Render, self, p.x, p.y, p.z,
                                     0.0f);
