@@ -2836,6 +2836,15 @@ sits in front of the first function's own constants is a dropped function.
   sets themselves are the data-only unit src/game/KartParamSets.c (ex
   autodata rodata_80383CF8.c; between RaceVoice and clLiveTest in link
   order, so it was its own file in the original).
+- `extern:` renames (tools/postprocess_extab_user.py make_undefined) also
+  undefine an explicit definition of the same name in that TU, so a unit that
+  defines its data explicitly cannot also own the compiler RTTI names it
+  redirects: CardSetupFlowDraw keeps g_rttiName_clSceneInterface /
+  g_rttiName_clRsCard in autodata rodata_803EFDD4.c (in align4.txt). The
+  compiler copies at the tail of the unit's .rodata are cut off because
+  make_undefined trims a section back to its last defined object. A unit
+  whose .data now starts on an 8-byte boundary must leave
+  DATA_ALIGN4(_WEAK)_TUS in configure.py.
 - When an autodata file loses its last object that another unit names, the
   linker drops the whole file: CardUnpackLegacy's messages (`lbl_803175A0`,
   now defined in CardUnpackLegacy.cpp, addressed only as an offset from
