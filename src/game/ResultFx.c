@@ -81,9 +81,9 @@ extern const float lbl_806DA870, lbl_806DA874;
 /* Sprite group ids of the trophy and its two halves (ResultFxScene.c reads
  * them too). */
 extern "C" {
-int ResultFx_data_806CF688 = 126;
-int ResultFx_data_806CF68C = 67;
-int ResultFx_data_806CF690 = 335;
+int sResultFxGroup0Id = 126;
+int sResultFxGroup2Id = 67;
+int sResultFxGroup1Id = 335;
 }
 
 /* The result-screen parts base. Its non-inline virtuals are defined in
@@ -135,8 +135,8 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x14F5);
     PreloadResource(0x1CDA);
     PreloadResource(0x1CDD);
-    SpriteGroup_CreateOrInit(&anims[0], (const char *)&ResultFx_data_806CF688, 0, 320.0f, 120.0f);
-    SpriteGroup_CreateOrInit(&anims[2], (const char *)&ResultFx_data_806CF68C, 1, 302.0f, 120.0f);
+    SpriteGroup_CreateOrInit(&anims[0], (const char *)&sResultFxGroup0Id, 0, 320.0f, 120.0f);
+    SpriteGroup_CreateOrInit(&anims[2], (const char *)&sResultFxGroup2Id, 1, 302.0f, 120.0f);
     ((SpriteRef *)anims[2])->spr->t = 0.0f;
     sprite = 0;
     PreloadResource(0x14E5);
@@ -237,7 +237,7 @@ void clCSPartsChallenge::Update() {
             done = 0;
             state++;
             t = 0.0f;
-            SpriteGroup_CreateOrInit(&anims[1], (const char *)&ResultFx_data_806CF690, 0, 320.0f, 240.0f);
+            SpriteGroup_CreateOrInit(&anims[1], (const char *)&sResultFxGroup1Id, 0, 320.0f, 240.0f);
             SoundMgr_Play(0x1A);
             int idx = cup - 1;
             SpriteAnimParamBlock_SetAnimParamCached(anims[1], 0xA9C, ResultFx_rodata_80360498[idx][0]);

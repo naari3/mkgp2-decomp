@@ -119,11 +119,11 @@ WeightedEntry *g_itemSelectWeights[3] = {
 };
 const int g_itemReelSizes[3] = {10, 16, 18};
 /* Sprite-group descriptors (.sdata 0x806CFE08..0x806CFE1C). */
-int clFlowItemSelect_Init_data_806CFE08 = 415;
-int clFlowItemSelect_Init_data_806CFE0C = 415;
-int clFlowItemSelect_Init_data_806CFE10 = 415;
-int clFlowItemSelect_Init_data_806CFE14 = 71;
-int clFlowItemSelect_Update_data_806CFE18 = 85;
+int sRouletteSlotLeftId = 415;
+int sRouletteSlotCenterId = 415;
+int sRouletteSlotRightId = 415;
+int sRouletteBottomId = 71;
+int sRouletteResultId = 85;
 }
 
 static inline int resolve_item(int id, const int *unlocked)
@@ -212,10 +212,10 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
     selected[1] = 0x3D;
     selected[2] = 0x32;
     for (int i = 0; i < 5; ++i) groups[i] = 0;
-    SpriteGroup_CreateOrInit(&groups[0], &clFlowItemSelect_Init_data_806CFE08, 0, 116.0f, 160.0f);
-    SpriteGroup_CreateOrInit(&groups[1], &clFlowItemSelect_Init_data_806CFE0C, 0, 320.0f, 160.0f);
-    SpriteGroup_CreateOrInit(&groups[2], &clFlowItemSelect_Init_data_806CFE10, 0, 524.0f, 160.0f);
-    SpriteGroup_CreateOrInit(&groups[3], &clFlowItemSelect_Init_data_806CFE14, 0, 320.0f, 360.0f);
+    SpriteGroup_CreateOrInit(&groups[0], &sRouletteSlotLeftId, 0, 116.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[1], &sRouletteSlotCenterId, 0, 320.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[2], &sRouletteSlotRightId, 0, 524.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[3], &sRouletteBottomId, 0, 320.0f, 360.0f);
     for (i = 0; i < 3; ++i) {
         SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ECF, 0x1ECD);
         SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ED1, 0x1ECD);
@@ -352,7 +352,7 @@ int clFlowRoulette::Update() {
             SpriteAnimParamBlock_Reload(self->groups[3], 70);
             SpriteAnim_SetFlag(self->groups[3]->sprite, 1);
             if (self->stage == 0) {
-                SpriteGroup_CreateOrInit(&self->groups[4], &clFlowItemSelect_Update_data_806CFE18, 1, 320.0f, 210.0f);
+                SpriteGroup_CreateOrInit(&self->groups[4], &sRouletteResultId, 1, 320.0f, 210.0f);
                 self->groups[4]->sprite->layer = 6;
             }
             SpriteHandle_SetCornerAlpha(self->sprite[0], 255);
