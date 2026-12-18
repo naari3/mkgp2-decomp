@@ -2038,3 +2038,21 @@ SetActiveCamera and BackupBuffer_InitAsTexture that nothing calls. mwld drops
 its code and its exception table; its literals stay in the pool. It is in the
 source as `BackupBuffer_Unused`, marked ASSUMED. Check this first whenever a
 pool has constants ahead of the first function that could use them.
+
+### QuadFrame.cpp, CourseEnvironment.cpp (2026-12-18)
+
+- Both own their pool now, each with an ASSUMED dropped function in front
+  (QuadFrame: 0.0f, 1.0f ahead of the midpoints' 0.5f; CourseEnvironment: 0.0f
+  ahead of the "jobj.h" strings its first function reaches first).
+- ObjectChain_RenderInZRange was a hand-written copy of the compiler
+  expanding the function into itself four levels deep; it is marked as a
+  fakematch now. The natural recursive form with `inline` jobj.h helpers
+  reproduces size, depth and which helper each level calls, and is 20 lines
+  off (r27/r28 of the outer level). The inliner's depth is on a knife's edge
+  there: one extra expression node (`!= 0`, a `const`) drops a level.
+  Variants tried are in the function's comment.
+- Camera_Create.cpp (clShadow, `-inline deferred`) is NOT this case: the
+  target pools Exec's own 100/90000/15/-10/10 first and the timer's 1e6f only
+  after the constructor's "shadow" string, although Exec's code loads 1e6f
+  first. A dropped function can only add entries in front, so something else
+  delays the timer's constant; moving the ScopedTimer include does nothing.

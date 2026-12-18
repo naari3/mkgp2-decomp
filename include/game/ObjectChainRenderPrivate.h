@@ -5,8 +5,6 @@ typedef float ChainMtx[3][4];
 typedef struct ChainVec { float x, y, z; } ChainVec;
 typedef struct ChainCamera { char pad[0x74]; ChainMtx view; ChainVec eye; } ChainCamera;
 extern void __assert(const char *, int, const char *);
-extern const char lbl_806D2684[7], lbl_806D268C[5];
-extern const float lbl_806D2680, lbl_806D2694, lbl_806D2698;
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern int JObj_NeedsEval(HSD_JObj *);
 extern void JObj_EvalIfDirty(HSD_JObj *);

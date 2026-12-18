@@ -131,7 +131,7 @@ game/clNormal3D.cpp:
 	.sdata2     start:0x806D2340 end:0x806D2380
 
 game/autodata/sdata2_806D2380.c:
-	.sdata2     start:0x806D2380 end:0x806D23D8
+	.sdata2     start:0x806D2380 end:0x806D23B0
 
 game/autodata/rodata_802E9800.c:
 	.rodata     start:0x802E9800 end:0x802E9898
@@ -158,6 +158,7 @@ game/QuadFrame.cpp:
 	extab       start:0x80005C98 end:0x80005CA8
 	extabindex  start:0x8001F8E0 end:0x8001F8F8
 	.text       start:0x800369C4 end:0x80036E40
+	.sdata2     start:0x806D23B0 end:0x806D23D8
 
 game/StrPcb.c:
 	extab       start:0x80005CA8 end:0x80005CB0
@@ -370,9 +371,6 @@ game/PathCursor.c:
 	.text       start:0x800461F0 end:0x80046960
 	.sdata2     start:0x806D2660 end:0x806D2680
 
-game/autodata/sdata2_806D2680.c:
-	.sdata2     start:0x806D2680 end:0x806D26B8
-
 game/CourseEnvironment.cpp:
 	extab       start:0x800066E0 end:0x80006848
 	extabindex  start:0x80020024 end:0x800200D8
@@ -380,6 +378,7 @@ game/CourseEnvironment.cpp:
 	.rodata     start:0x802EAF10 end:0x802EB4DC
 	.data       start:0x803F5CE8 end:0x803F74A8
 	.sdata      start:0x806CEDF0 end:0x806CEDF8
+	.sdata2     start:0x806D2680 end:0x806D26B8
 
 game/autodata/sdata_806CEDF8.c:
 	.sdata      start:0x806CEDF8 end:0x806CEE00
