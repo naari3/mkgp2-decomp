@@ -149,7 +149,7 @@ void ReleaseResource(int id);
 void DestroyRumbleController(void);
 void ClSound_SetAttractMode(int a);
 class clCSSceneAttract;
-extern clCSSceneAttract *g_attractScene;
+clCSSceneAttract *g_attractScene;
 void InitRumbleController(int on);
 unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);

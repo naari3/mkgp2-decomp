@@ -79,6 +79,10 @@ static inline void CapTime(float limit, float &value) { if (value > limit) value
 /* The scene and loader share one original file; definitions follow target order. */
 #include "game/types/clCSScenePlayDemo.h"
 
+/* The demo camera's eye and interest, handed to the effects every frame. */
+Vec g_playDemoEye;
+Vec g_playDemoInterest;
+
 /* fakematch: an uncalled diagnostic preserves the pooled base-name order,
  * following clLineManager::PrintLines. */
 void clCSScenePlayDemo::PrintClassName() { DebugPrintf("clSceneInterface"); }
@@ -286,10 +290,10 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     Jyugemu_ReverseFlag_Tick(s->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(s->banner);
     CourseEnvironment_UpdateAndCullZones_Timed(s->environment);
-    CObj_GetEyePosition(s->scene, &g_playDemoProjMtx);
-    CObj_GetInterest(s->scene, &g_playDemoScissor);
+    CObj_GetEyePosition(s->scene, &g_playDemoEye);
+    CObj_GetInterest(s->scene, &g_playDemoInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_playDemoProjMtx, g_playDemoScissor);
+    VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
         float zero = 0.0f;
         float raceTime = g_raceTimeRemaining;

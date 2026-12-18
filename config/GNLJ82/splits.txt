@@ -2234,6 +2234,7 @@ game/PodiumPose.c:
 	.rodata     start:0x803608D0 end:0x80360C70
 	.data       start:0x8048EDD8 end:0x8048EE08
 	.sdata      start:0x806CF6F8 end:0x806CF708
+	.sbss       start:0x806D1568 end:0x806D1580
 
 game/CSPartsResultRank.c:
 	extab       start:0x8000D92C end:0x8000DB00
@@ -2346,6 +2347,7 @@ game/clCSSceneAttract.cpp:
 	.rodata     start:0x80363D30 end:0x803678D8
 	.data       start:0x8048F178 end:0x80490030
 	.sdata      start:0x806CF828 end:0x806CF8B8
+	.sbss       start:0x806D1580 end:0x806D1588
 	.sdata2     start:0x806D7F00 end:0x806D8390
 
 game/SceneLists.cpp:
@@ -2368,7 +2370,9 @@ game/clCSSceneCourceAdj.cpp:
 	.text       start:0x8015B70C end:0x8015BED4
 	.rodata     start:0x80367F68 end:0x803682AC
 	.data       start:0x80490058 end:0x80490080
+	.bss        start:0x80677CD8 end:0x80677CE8
 	.sdata      start:0x806CF8C8 end:0x806CF8D8
+	.sbss       start:0x806D1588 end:0x806D15B0
 	.sdata2     start:0x806D85E8 end:0x806D8650
 
 game/resultscene/resultscene.cpp:
@@ -2426,6 +2430,7 @@ game/clCSScenePlayDemo.cpp:
 	.text       start:0x801636B4 end:0x8016504C
 	.rodata     start:0x80369798 end:0x80369D78
 	.data       start:0x80490DC8 end:0x80490E10
+	.bss        start:0x80677CE8 end:0x80677D00
 	.sdata      start:0x806CF980 end:0x806CF990
 	.sdata2     start:0x806D88F0 end:0x806D8918
 
