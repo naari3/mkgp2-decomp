@@ -21,6 +21,26 @@
 #include "game/types/clCoinDisp.h"
 #include "game/types/clMrrDisp2.h"
 #include "game/types/clCrsDisp.h"
+#include "game/HudPartMask.h"
+
+/* One bit per part slot, for DrawMasked; the race scenes combine them. */
+extern "C" const unsigned int g_hudPartMask0 = 0x1;
+extern "C" const unsigned int g_hudPartMask1 = 0x2;
+extern "C" const unsigned int g_hudPartMask2 = 0x4;
+extern "C" const unsigned int g_hudPartMask3 = 0x8;
+extern "C" const unsigned int g_hudPartMask4 = 0x10;
+extern "C" const unsigned int g_hudPartMask5 = 0x20;
+extern "C" const unsigned int g_hudPartMask6 = 0x40;
+extern "C" const unsigned int g_hudPartMask7 = 0x80;
+extern "C" const unsigned int g_hudPartMask8 = 0x100;
+extern "C" const unsigned int g_hudPartMask9 = 0x200;
+extern "C" const unsigned int g_hudPartMask10 = 0x400;
+extern "C" const unsigned int g_hudPartMask11 = 0x800;
+extern "C" const unsigned int g_hudPartMask12 = 0x1000;
+extern "C" const unsigned int g_hudPartMask13 = 0x2000;
+extern "C" const unsigned int g_hudPartMask14 = 0x4000;
+extern "C" const unsigned int g_hudPartMask15 = 0x8000;
+extern "C" const unsigned int g_hudPartMask16 = 0x10000;
 
 /* The race parts behind the manager's part slots. */
 static inline clTimDisp *AsTimDisp(void *p) { return dynamic_cast<clTimDisp *>((clCDispInterface *)p); }
@@ -494,11 +514,6 @@ void HUD_SetCurrentLap(RaceHudSlots *hud, int currentLap) {
  */
 
 extern "C" {
-extern const float lbl_806DC1C8;
-extern const float lbl_806DC1CC;
-extern const float lbl_806DC1D0;
-extern const float lbl_806DC1D4;
-extern const float lbl_806DC1D8;
 void SetValue__9clTimDispFf(void *gauge, float v);
 void TaskListBase_KillAll(FlowSceneList *list);
 void SpriteHandle_ResetAll(void);
@@ -509,19 +524,19 @@ void HudManager::SetSpeed(float v) {
         SetValue__9clTimDispFf(AsTimDisp(parts[6]), v);
     }
     timeLeft = v;
-    if (timeLeft <= lbl_806DC1C8 && timeLeft > lbl_806DC1CC && warnSecond < 0) {
+    if (timeLeft <= 3.0f && timeLeft > 2.0f && warnSecond < 0) {
         warnSecond = 1;
     }
-    if (timeLeft <= lbl_806DC1D0 && timeLeft > lbl_806DC1C8 && warnSecond < 1) {
+    if (timeLeft <= 4.0f && timeLeft > 3.0f && warnSecond < 1) {
         warnSecond = 2;
     }
-    if (timeLeft <= lbl_806DC1D4 && timeLeft > lbl_806DC1D0 && warnSecond < 2) {
+    if (timeLeft <= 5.0f && timeLeft > 4.0f && warnSecond < 2) {
         warnSecond = 3;
     }
-    if (timeLeft <= lbl_806DC1D8 && timeLeft > lbl_806DC1D4 && warnSecond < 3) {
+    if (timeLeft <= 6.0f && timeLeft > 5.0f && warnSecond < 3) {
         warnSecond = 4;
     }
-    if (timeLeft > lbl_806DC1D8 && warnSecond < 4) {
+    if (timeLeft > 6.0f && warnSecond < 4) {
         warnSecond = 5;
     }
 }
@@ -559,8 +574,6 @@ void clStartNum_Load(void);
 void clStartGo_Load(void);
 void clTitleDisp2_Load(void);
 extern int g_cupId;
-extern const float lbl_806DC1DC;
-extern const float lbl_806DC1E0;
 }
 
 struct HUDListBase {
@@ -597,9 +610,9 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
     warnSecond = 5;
     mode = value;
     lap = 0;
-    timeLeft = lbl_806DC1DC;
-    lapScale = lbl_806DC1E0;
-    field74 = lbl_806DC1E0;
+    timeLeft = 999.0f;
+    lapScale = 0.0f;
+    field74 = 0.0f;
     style = -1;
     memset(entries, 0, sizeof(entries));
     if (g_cupId >= 9 && g_cupId <= 16) {

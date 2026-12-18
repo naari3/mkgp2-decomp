@@ -1,4 +1,5 @@
 #include "game/singleton.h"
+#include "game/HudPartMask.h"
 extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
 /* clCGameDN::clCGameDN (0x80213210): constructor of the jump-distance
  * minigame mode. Builds the player kart, camera, HUD, goal lines and
@@ -924,9 +925,6 @@ extern "C" {
 extern VObj *g_drawManager;
 extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
-extern const unsigned int lbl_806DC190;
-extern const unsigned int lbl_806DC1B0;
-extern const unsigned int lbl_806DC1B8;
 void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_SetMaxClipZ(VObj *dm, float z);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
@@ -1000,7 +998,7 @@ void clCGameDN::Draw() {
             Subsystem36c_DispatchPass4_Timed(env);
             TransitionEffect_RenderPass(GetTransition(), 2);
             TransitionEffect_RenderPass(GetTransition(), 4);
-            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         int i;
@@ -1015,7 +1013,7 @@ void clCGameDN::Draw() {
                 }
             }
         }
-        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawMasked(hud, g_hudPartMask16);
         HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(GetTransition(), 1);
         HSD_StateInvalidate(0x7F);

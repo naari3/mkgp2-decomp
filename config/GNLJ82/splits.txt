@@ -4503,9 +4503,6 @@ game/KartAlertPanel.cpp:
 	.sdata      start:0x806D09E8 end:0x806D09F0
 	.sdata2     start:0x806DC0A8 end:0x806DC0F8
 
-game/autodata/sdata2_806DC0F8.c:
-	.sdata2     start:0x806DC0F8 end:0x806DC260
-
 game/autodata/rodata_803F1020.c:
 	.rodata     start:0x803F1020 end:0x803F1070
 
@@ -4516,17 +4513,16 @@ game/RacePopups.cpp:
 	.rodata     start:0x803F1070 end:0x803F10B0
 	.data       start:0x804EF140 end:0x804EF1A8
 	.sdata      start:0x806D09F0 end:0x806D0A10
-
-game/autodata/rodata_803F10B0.c:
-	.rodata     start:0x803F10B0 end:0x803F1150
+	.sdata2     start:0x806DC0F8 end:0x806DC118
 
 game/SpeedHud.cpp:
 	extab       start:0x8001EE38 end:0x8001EF8C
 	extabindex  start:0x8002B910 end:0x8002B940
 	.text       start:0x80251CD0 end:0x802529C8
-	.rodata     start:0x803F1150 end:0x803F1170
+	.rodata     start:0x803F10B0 end:0x803F1170
 	.data       start:0x804EF1A8 end:0x804EF1EC
 	.sdata      start:0x806D0A10 end:0x806D0A20
+	.sdata2     start:0x806DC118 end:0x806DC140
 
 game/autodata/data_804EF1F0.c:
 	.data       start:0x804EF1F0 end:0x804F2020
@@ -4538,6 +4534,7 @@ game/TitleNameHudUpdate.cpp:
 	.rodata     start:0x803F1170 end:0x803F11A0
 	.data       start:0x804F2020 end:0x804F2060
 	.sdata      start:0x806D0A20 end:0x806D0A30
+	.sdata2     start:0x806DC140 end:0x806DC178
 
 game/HudManager.cpp:
 	extab       start:0x8001F078 end:0x8001F184
@@ -4546,6 +4543,10 @@ game/HudManager.cpp:
 	.rodata     start:0x803F11A0 end:0x803F1208
 	.data       start:0x804F2060 end:0x804F2110
 	.sdata      start:0x806D0A30 end:0x806D0A70
+	.sdata2     start:0x806DC178 end:0x806DC1E8
+
+game/autodata/sdata2_806DC1E8.c:
+	.sdata2     start:0x806DC1E8 end:0x806DC260
 
 game/ItemViewer.cpp:
 	extab       start:0x8001F184 end:0x8001F218

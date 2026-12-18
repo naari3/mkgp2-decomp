@@ -1,4 +1,5 @@
 #include "game/types/text_word.h"
+#include "game/HudPartMask.h"
 #include "game/types/ZoneVolume.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
@@ -63,7 +64,6 @@ extern const float lbl_806D7150;
 extern void HSD_StateInvalidate(int);
 extern void HudManager_DrawMasked(void *, unsigned int);
 extern void HudManager_DrawAll(void *);
-extern const unsigned int lbl_806DC1B8;
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
@@ -545,7 +545,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             scene->Render();
         }
     }
-    HudManager_DrawMasked(hud, lbl_806DC1B8);
+    HudManager_DrawMasked(hud, g_hudPartMask16);
     HudManager_DrawAll(hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7F);

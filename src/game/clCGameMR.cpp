@@ -7,6 +7,7 @@ extern unsigned char lbl_806D7288[5];
  */
 
 #include "game/types/Vec3.h"
+#include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/Trail.h"
@@ -111,9 +112,6 @@ extern Deletable *g_screenEffect;
 extern Deletable *g_drawManager;
 extern unsigned int lbl_806D7290;
 extern unsigned int lbl_806D7294;
-extern const unsigned int lbl_806DC190;
-extern const unsigned int lbl_806DC1B0;
-extern const unsigned int lbl_806DC1B8;
 extern const Vec3 SuikaBall_Render_rodata_803579F4[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
@@ -1197,7 +1195,7 @@ void clCGameMR::Draw()
                 }
             }
         }
-        HudManager_DrawMasked(self->hud, lbl_806DC190);
+        HudManager_DrawMasked(self->hud, g_hudPartMask6);
         DrawEffect_TickAndCull();
         if (IsCardValid()) {
             DrawCardWalls();
@@ -1208,10 +1206,10 @@ void clCGameMR::Draw()
         Subsystem36c_DispatchPass4_Timed(self->environment);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
-        HudManager_DrawMasked(self->hud, lbl_806DC1B0 | lbl_806DC190);
+        HudManager_DrawMasked(self->hud, g_hudPartMask14 | g_hudPartMask6);
         self->scene->Render();
     }
-    HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+    HudManager_DrawMasked(self->hud, g_hudPartMask16);
     HudManager_DrawAll(self->hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);

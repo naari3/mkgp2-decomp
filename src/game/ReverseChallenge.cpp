@@ -1,5 +1,6 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/singleton.h"
+#include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
@@ -87,9 +88,6 @@ static inline void RCCameraRelease(clShadow *camera)
 /* --- extern decls --- */
 
 extern "C" {
-extern const unsigned int lbl_806DC1B0;
-extern const unsigned int lbl_806DC190;
-extern const unsigned int lbl_806DC1B8;
 void clDrawMan_Buckets_Reset(void *);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(void *);
@@ -611,17 +609,17 @@ void clCGameWC::Draw()
             Subsystem36c_DispatchPass2_Timed(environment);
             ItemObjectManager_Render();
             BananaField_Render(banana);
-            HudManager_DrawMasked(hud, lbl_806DC190);
+            HudManager_DrawMasked(hud, g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             Subsystem36c_DispatchPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 4);
-            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
-        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawMasked(hud, g_hudPartMask16);
         HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);

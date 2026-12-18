@@ -16,6 +16,7 @@
  * test and a ternary for the NokoNoko result did not change it.
  */
 #include "game/types/size_t.h"
+#include "game/HudPartMask.h"
 #include "game/singleton.h"
 
 void *operator new(size_t size);
@@ -57,9 +58,6 @@ extern "C" {
 extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern VObj *g_screenEffect;
-extern const unsigned int lbl_806DC1B0;
-extern const unsigned int lbl_806DC190;
-extern const unsigned int lbl_806DC1B8;
 extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
 extern unsigned char g_coinChallengeBonusPending[8];
 extern float g_raceTimeRemaining;
@@ -500,11 +498,11 @@ void clCGameYI::Draw() {
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 2);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 4);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 6);
-            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
             SpriteHandle_DrawSingleLayer(1);
             scene->Render();
         }
-        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawMasked(hud, g_hudPartMask16);
         HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);

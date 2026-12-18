@@ -1,22 +1,28 @@
 #include "game/types/sjis_word.h"
 #include "game/types/clTitleDisp2.h"
 
+/* Title position, and the per-character scale and spacing of the name
+ * (index isJapanese()). */
+static const Vec2 sTitlePos = {132.0f, 448.0f};
+static const float sCharScale[2] = {0.8f, 0.6f};
+static const float sCharWidth[2] = {16.0f, 9.96f};
+
 static inline void UpdateSprites(clTitleDisp2 *hud) {
     if (hud->title >= 0) {
         float off, x, y, s;
         off = Tween_GetValue(hud->slide.p);
-        y = lbl_806DC140.y;
-        x = lbl_806DC140.x - off;
+        y = sTitlePos.y;
+        x = sTitlePos.x - off;
         s = Tween_GetValue(hud->scale.p);
         SpriteHandle_SetScale(hud->sprites[0], s, s);
         SpriteHandle_SetPos(hud->sprites[0], x, y);
         SpriteHandle_SetActiveFlag(hud->sprites[0], 1);
         {
-            s *= lbl_806DC148[isJapanese()];
+            s *= sCharScale[isJapanese()];
             for (int i = 1; i < hud->count; i++) {
                 x = hud->xs[i - 1] - off;
                 SpriteHandle_SetScale(hud->sprites[i], s, s);
-                SpriteHandle_SetPos(hud->sprites[i], x, lbl_806DC140.y);
+                SpriteHandle_SetPos(hud->sprites[i], x, sTitlePos.y);
                 SpriteHandle_SetActiveFlag(hud->sprites[i], 1);
             }
         }
@@ -26,9 +32,9 @@ static inline void UpdateSprites(clTitleDisp2 *hud) {
 
 clTitleDisp2::clTitleDisp2(int layer_)
     : layer(layer_), count(0), state(-1), title(-1), titleParam(0), titleName(-1),
-      slide(new clFloatCounter(lbl_806DC160)), scale(new clFloatCounter(lbl_806DC160)) {
+      slide(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
     int i;
-    Tween_Set(scale.p, 1, lbl_806DC158, lbl_806DC158);
+    Tween_Set(scale.p, 1, 1.0f, 1.0f);
     title = g_playerData.title;
     titleParam = g_playerData.titleParam;
     titleName = g_playerData.titleName;
@@ -37,7 +43,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
         return;
     }
     strncpy(name, get_title_name_global(GetRankLog()), 0x200);
-    Tween_Set(slide.p, 7, lbl_806DC164, lbl_806DC160);
+    Tween_Set(slide.p, 7, 320.0f, 0.0f);
     for (i = 0; i < 24; i++) {
         sprites[i] = 0;
     }
@@ -66,11 +72,11 @@ clTitleDisp2::clTitleDisp2(int layer_)
     }
     {
         ResCtrl rc;
-        const float *ps = &lbl_806DC148[isJapanese()];
-        const float *pw = &lbl_806DC150[isJapanese()];
+        const float *ps = &sCharScale[isJapanese()];
+        const float *pw = &sCharWidth[isJapanese()];
         float w = *pw;
-        float span = lbl_806DC168 * (float)(count - 1);
-        float x = (lbl_806DC140.x - span * w) + lbl_806DC168 * w;
+        float span = 0.5f * (float)(count - 1);
+        float x = (sTitlePos.x - span * w) + 0.5f * w;
         {
             TextManager text;
             int j;
@@ -132,13 +138,13 @@ void clTitleDisp2::Update() {
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            Tween_Set(scale.p, 4, lbl_806DC158, lbl_806DC15C);
+            Tween_Set(scale.p, 4, 1.0f, 1.2f);
             state = 2;
         }
         break;
     case 2:
         if (scale.p->Done()) {
-            if (lbl_806DC158 == Tween_GetValue(scale.p)) {
+            if (1.0f == Tween_GetValue(scale.p)) {
                 state = 3;
             }
         }
@@ -162,7 +168,7 @@ void clTitleDisp2::Update() {
         if (id <= 0) {
             id = 0;
             state = 4;
-            Tween_Set(slide.p, 7, lbl_806DC160, lbl_806DC164);
+            Tween_Set(slide.p, 7, 0.0f, 320.0f);
         }
     }
     UpdateSprites(this);
@@ -172,10 +178,10 @@ void clTitleDisp2::Update() {
     scale.p->Step();
     if (scale.p->Done()) {
         float v = Tween_GetValue(scale.p);
-        if (lbl_806DC15C == v) {
-            Tween_Set(scale.p, 4, lbl_806DC15C, lbl_806DC158);
-        } else if (lbl_806DC158 == v) {
-            Tween_Set(scale.p, 1, lbl_806DC158, lbl_806DC158);
+        if (1.2f == v) {
+            Tween_Set(scale.p, 4, 1.2f, 1.0f);
+        } else if (1.0f == v) {
+            Tween_Set(scale.p, 1, 1.0f, 1.0f);
         }
     }
 }

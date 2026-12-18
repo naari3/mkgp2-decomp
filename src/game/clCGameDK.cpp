@@ -1,5 +1,6 @@
 
 #include "game/types/size_t.h"
+#include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/singleton.h"
@@ -131,9 +132,6 @@ extern VObj *g_screenEffect;
 extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern const float lbl_806D7048;
-extern unsigned int lbl_806DC190;
-extern unsigned int lbl_806DC1B0;
-extern unsigned int lbl_806DC1B8;
 extern const float lbl_806D7054;
 extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
@@ -961,11 +959,11 @@ void clCGameDK::Draw()
         Subsystem36c_DispatchPass4_Timed(input);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
-        HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+        HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
-    HudManager_DrawMasked(hud, lbl_806DC1B8);
+    HudManager_DrawMasked(hud, g_hudPartMask16);
     HudManager_DrawAll(hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
