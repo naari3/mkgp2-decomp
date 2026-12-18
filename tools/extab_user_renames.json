@@ -9391,7 +9391,7 @@
     "PcbLink_GetInstance__11create_viewFv": "PcbLink_GetInstance",
     "clMiyazaki_Create__Fv": "clMiyazaki_Create",
     "consoleData_57C__5view7": "MiyazakiConsoleData_57C",
-    "consoleData_4C8__5view7": "MiyazakiConsoleData_4C8",
+    "fxBankIdRanges__5view7": "MiyazakiFxBankIdRanges",
     "@828": "lbl_803767D0",
     "@830": "lbl_803767DC",
     "@829": "data_80491704_data_80491874",

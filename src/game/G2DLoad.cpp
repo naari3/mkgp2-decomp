@@ -24,6 +24,7 @@
 #include "game/types/size_t.h"
 #include "game/types/Vec2f.h"
 #include "game/types/ScrollState.h"
+#include <dolphin/gx/GXStruct.h>
 
 extern "C" {
 void GXBegin(int, int, unsigned short);
@@ -86,33 +87,36 @@ struct PaletteEntry801F { void *texture; void *tlut; };
 extern "C" PaletteEntry801F *TEXGetPaletteEntry(void *, unsigned int);
 
 /* ---- GX vertex descriptor and attribute format tables (0x803BEDC0) ---- */
-struct DrawFormatS56 { unsigned int words[4]; };
-extern "C" const unsigned int lbl_803BEDC0[8] = {9, 1, 11, 1, 255, 1, 0, 0};
-static const unsigned int colorFlatS56[16] = {9, 0, 4, 0, 11, 1, 5, 0, 255, 1, 4, 0, 0, 0, 0, 0};
-static const unsigned int colorDepthS56[16] = {9, 1, 4, 0, 11, 1, 5, 0, 255, 1, 4, 0, 0, 0, 0, 0};
-static const unsigned int texDescS56[8] = {9, 1, 13, 1, 255, 1, 0, 0};
-static const unsigned int texFlatS56[16] = {9, 0, 4, 0, 13, 1, 4, 0, 255, 1, 5, 0, 0, 0, 0, 0};
-static const unsigned int texDepthS56[16] = {9, 1, 4, 0, 13, 1, 4, 0, 255, 1, 5, 0, 0, 0, 0, 0};
-static const unsigned int mixDescS56[8] = {9, 1, 11, 1, 13, 1, 255, 1};
-static const DrawFormatS56 mixFlatS56[8] = {
-    {{9, 0, 4, 0}},
-    {{11, 1, 5, 0}},
-    {{13, 1, 4, 0}},
-    {{255, 1, 4, 0}},
-    {{9, 0, 4, 0}},
-    {{11, 1, 5, 0}},
-    {{13, 1, 4, 0}},
-    {{255, 1, 4, 0}}
+/* Vertex descriptions and attribute formats: position and colour, position
+ * and texture coordinates, or all three; xy (flat) or xyz (depth). The
+ * terminators' count and type words are leftovers. mix*S56 hold the list
+ * twice, read from an offset. */
+extern "C" const GXVtxDescList lbl_803BEDC0[4] = { { GX_VA_POS, GX_DIRECT }, { GX_VA_CLR0, GX_DIRECT }, { GX_VA_NULL, GX_DIRECT }, { (GXAttr)0, GX_NONE } };
+static const GXVtxAttrFmtList colorFlatS56[4] = { { GX_VA_POS, GX_POS_XY, GX_F32, 0 }, { GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0 }, { GX_VA_NULL, GX_POS_XYZ, GX_F32, 0 }, { (GXAttr)0, GX_POS_XY, GX_U8, 0 } };
+static const GXVtxAttrFmtList colorDepthS56[4] = { { GX_VA_POS, GX_POS_XYZ, GX_F32, 0 }, { GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0 }, { GX_VA_NULL, GX_POS_XYZ, GX_F32, 0 }, { (GXAttr)0, GX_POS_XY, GX_U8, 0 } };
+static const GXVtxDescList texDescS56[4] = { { GX_VA_POS, GX_DIRECT }, { GX_VA_TEX0, GX_DIRECT }, { GX_VA_NULL, GX_DIRECT }, { (GXAttr)0, GX_NONE } };
+static const GXVtxAttrFmtList texFlatS56[4] = { { GX_VA_POS, GX_POS_XY, GX_F32, 0 }, { GX_VA_TEX0, GX_TEX_ST, GX_F32, 0 }, { GX_VA_NULL, GX_POS_XYZ, GX_RGBA8, 0 }, { (GXAttr)0, GX_POS_XY, GX_U8, 0 } };
+static const GXVtxAttrFmtList texDepthS56[4] = { { GX_VA_POS, GX_POS_XYZ, GX_F32, 0 }, { GX_VA_TEX0, GX_TEX_ST, GX_F32, 0 }, { GX_VA_NULL, GX_POS_XYZ, GX_RGBA8, 0 }, { (GXAttr)0, GX_POS_XY, GX_U8, 0 } };
+static const GXVtxDescList mixDescS56[4] = { { GX_VA_POS, GX_DIRECT }, { GX_VA_CLR0, GX_DIRECT }, { GX_VA_TEX0, GX_DIRECT }, { GX_VA_NULL, GX_DIRECT } };
+static const GXVtxAttrFmtList mixFlatS56[8] = {
+    { GX_VA_POS, GX_POS_XY, GX_F32, 0 },
+    { GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0 },
+    { GX_VA_TEX0, GX_TEX_ST, GX_F32, 0 },
+    { GX_VA_NULL, GX_POS_XYZ, GX_F32, 0 },
+    { GX_VA_POS, GX_POS_XY, GX_F32, 0 },
+    { GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0 },
+    { GX_VA_TEX0, GX_TEX_ST, GX_F32, 0 },
+    { GX_VA_NULL, GX_POS_XYZ, GX_F32, 0 }
 };
-static const DrawFormatS56 mixDepthS56[8] = {
-    {{9, 1, 4, 0}},
-    {{11, 1, 5, 0}},
-    {{13, 1, 4, 0}},
-    {{255, 1, 4, 0}},
-    {{9, 1, 4, 0}},
-    {{11, 1, 5, 0}},
-    {{13, 1, 4, 0}},
-    {{255, 1, 4, 0}}
+static const GXVtxAttrFmtList mixDepthS56[8] = {
+    { GX_VA_POS, GX_POS_XYZ, GX_F32, 0 },
+    { GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0 },
+    { GX_VA_TEX0, GX_TEX_ST, GX_F32, 0 },
+    { GX_VA_NULL, GX_POS_XYZ, GX_F32, 0 },
+    { GX_VA_POS, GX_POS_XYZ, GX_F32, 0 },
+    { GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0 },
+    { GX_VA_TEX0, GX_TEX_ST, GX_F32, 0 },
+    { GX_VA_NULL, GX_POS_XYZ, GX_F32, 0 }
 };
 
 /* ---- the draw nodes ---- */
@@ -593,8 +597,8 @@ static inline void SetMixFormatS56(clSprite *node) {
     int offset = 0;
     if (node->mode == 1 || node->mode == 2) offset = 4;
     GXSetVtxDescv(mixDescS56);
-    if (node->depth) { const DrawFormatS56 *table = mixDepthS56; GXSetVtxAttrFmtv(0, &table[offset]); }
-    else { const DrawFormatS56 *table = mixFlatS56; GXSetVtxAttrFmtv(0, &table[offset]); }
+    if (node->depth) { const GXVtxAttrFmtList *table = mixDepthS56; GXSetVtxAttrFmtv(0, &table[offset]); }
+    else { const GXVtxAttrFmtList *table = mixFlatS56; GXSetVtxAttrFmtv(0, &table[offset]); }
 }
 static inline TextureEntry801F *GetTextureEntriesS56(const TextureBank801F *bank) { return bank->textures; }
 static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {

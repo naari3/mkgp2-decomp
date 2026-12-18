@@ -92,13 +92,13 @@ extern unsigned int g_rankLog;
 // Shared curve, color and layout tables, followed by the scene text pool.
 #include "game/speed_curves.h"
 
-static const unsigned int optionColors[42] = {
-    96, 255, 0, 200, 64, 0, 0, 96,
-    255, 0, 96, 255, 0, 96, 255, 0,
-    96, 255, 0, 96, 255, 0, 96, 255,
-    0, 96, 255, 0, 96, 255, 0, 96,
-    255, 0, 96, 255, 0, 96, 255, 0,
-    96, 255,
+/* RGB colours, three words each. */
+struct OptionColor { unsigned int r, g, b; };
+static const OptionColor optionColors[14] = {
+    { 96, 255, 0 }, { 200, 64, 0 }, { 0, 96, 255 }, { 0, 96, 255 },
+    { 0, 96, 255 }, { 0, 96, 255 }, { 0, 96, 255 }, { 0, 96, 255 },
+    { 0, 96, 255 }, { 0, 96, 255 }, { 0, 96, 255 }, { 0, 96, 255 },
+    { 0, 96, 255 }, { 0, 96, 255 },
 };
 
 static const float optionPositions[5] = {
