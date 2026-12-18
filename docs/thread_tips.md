@@ -2261,3 +2261,15 @@ table names it). Tried to let Terrain.c emit it:
 The neighbour StrPcb.c (dtor_80036E40) is the empty destructor of the common
 vector class (30 rename keys point at it); QuadFrame.cpp's target object
 does not refer to it, so it may be a one-function file of its own.
+
+### join_units.py follow-ups (12-18)
+
+Two things the tool did not carry over, both now handled by it:
+`extab_padding=` (it took the last unit's; a joined unit without it is built
+by the plain rule and gets no renames at all, so the link fails on the
+renamed constructors) and the stem lists in configure.py (`DATA_ALIGN4_TUS`:
+ItemBox_ProcessPickup's entry had to name ItemSelect, otherwise .data moves
+by 4 bytes). If you rename the joined file afterwards, rename the list entry
+too. A base class with its own vtable, name string and RTTI copy is its own
+file even between two units with the same flags (JvsInputStubs.c is now
+clInputInterface.cpp, not part of clInputJAMMA.cpp).

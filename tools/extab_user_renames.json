@@ -310,14 +310,6 @@
     "extab_MJObj_SetColorRGBA_Float": "@etb_80005ED0",
     "extabindex_MJObj_SetColorRGBA_Float": "@eti_8001FB5C"
   },
-  "src/game/ItemSelect_Pending.c": {
-    "@22": "global:@etb_80007DC0",
-    "@54": "@etb_80007DC8",
-    "@92": "@etb_80007DD0",
-    "@23": "@eti_80020D5C",
-    "@55": "@eti_80020D68",
-    "@93": "@eti_80020D74"
-  },
   "src/game/ItemEffectBus.c": {
     "#preserve_comment": "1",
     "@241": "jumptable_803FF4E0",
@@ -376,12 +368,22 @@
     "__ct__15ItemSelectChildFi": "__ct__21ItemSelectChildSpriteFi",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "@39": "@etb_80007DE8",
-    "@40": "@eti_80020D98",
-    "@56": "@etb_80007DF0",
-    "@57": "@eti_80020DA4",
-    "@77": "@etb_80007DF8",
-    "@78": "@eti_80020DB0"
+    "@22": "@etb_80007DC0",
+    "@23": "@eti_80020D5C",
+    "@54": "@etb_80007DC8",
+    "@55": "@eti_80020D68",
+    "@92": "@etb_80007DD0",
+    "@93": "@eti_80020D74",
+    "@101": "@etb_80007DD8",
+    "@102": "@eti_80020D80",
+    "@321": "@etb_80007DE0",
+    "@322": "@eti_80020D8C",
+    "@361": "@etb_80007DE8",
+    "@362": "@eti_80020D98",
+    "@378": "@etb_80007DF0",
+    "@379": "@eti_80020DA4",
+    "@399": "@etb_80007DF8",
+    "@400": "@eti_80020DB0"
   },
   "src/util/bitpack.c": {
     "@56": "@etb_80008F24",
@@ -7734,7 +7736,7 @@
     "@361": "@etb_80005E68",
     "@364": "@etb_80005E70"
   },
-  "src/game/JvsInputStubs.c": {
+  "src/game/clInputInterface.cpp": {
     "__RTTI__16clInputInterface": "JvsInput_data_806CED88",
     "Update__16clInputInterfaceFv": "InputObj_Update_Stub",
     "GetDefaultFloat__16clInputInterfaceFv": "InputObj_GetDefaultFloat",
@@ -9745,10 +9747,6 @@
     "@44": "@eti_80021E0C",
     "@75": "@etb_80009308",
     "@76": "@eti_80021E18"
-  },
-  "src/game/ItemBox_ProcessPickup.c": {
-    "@219": "@etb_80007DE0",
-    "@220": "@eti_80020D8C"
   },
   "src/game/FlowDispatcher.cpp": {
     "__nw__FUl": "Alloc",

@@ -211,7 +211,7 @@ game/clInputJAMMA.cpp:
 	.sdata      start:0x806CED78 end:0x806CED88
 	.sdata2     start:0x806D2420 end:0x806D2440
 
-game/JvsInputStubs.c:
+game/clInputInterface.cpp:
 	extab       start:0x80005E78 end:0x80005E80
 	extabindex  start:0x8001FAF0 end:0x8001FAFC
 	.text       start:0x80039A78 end:0x80039B1C
@@ -513,21 +513,11 @@ game/clItemBoxResponder.cpp:
 game/autodata/data_803F9D10.c:
 	.data       start:0x803F9D10 end:0x803F9DAC
 
-game/ItemSelect_Pending.c:
-	extab       start:0x80007DC0 end:0x80007DE0
-	extabindex  start:0x80020D5C end:0x80020D8C
-	.text       start:0x8006012C end:0x800604E8
-
-game/ItemBox_ProcessPickup.c:
-	extab       start:0x80007DE0 end:0x80007DE8
-	extabindex  start:0x80020D8C end:0x80020D98
-	.text       start:0x800604E8 end:0x80060D40
-	.data       start:0x803F9DAC end:0x803F9E14
-
 game/ItemSelect.c:
-	extab       start:0x80007DE8 end:0x80007E10
-	extabindex  start:0x80020D98 end:0x80020DBC
-	.text       start:0x80060D40 end:0x80061054
+	extab       start:0x80007DC0 end:0x80007E10
+	extabindex  start:0x80020D5C end:0x80020DBC
+	.text       start:0x8006012C end:0x80061054
+	.data       start:0x803F9DAC end:0x803F9E14
 
 game/clMiyoshiCardCreate.c:
 	extab       start:0x80007E10 end:0x80007E74
