@@ -140,38 +140,7 @@ struct MileageEntry {
     short label, title;
 };
 
-class clFlowNamcam : public clFlowProcess {
-public:
-    /* 0x04 */ int selection;
-    /* 0x08 */ int count;
-    /* 0x0C */ u8 complete;
-    /* 0x0D */ u8 available[0xB];
-    /* 0x18 */ u8 skip;
-    /* 0x19 */ u8 captured;
-    /* 0x1A */ u8 pad_0x1a[2];
-    /* 0x1C */ int counter;
-    /* 0x20 */ int slot;
-    /* 0x24 */ int ticks;
-    /* 0x28 */ int syncWait;
-    /* 0x2C */ int next;
-    /* 0x30 */ Sprite *background;
-    /* 0x34 */ Sprite *title;
-    /* 0x38 */ Sprite *frameA;
-    /* 0x3C */ Sprite *frameB;
-    /* 0x40 */ Sprite *slots[2];
-    /* 0x48 */ Sprite *cursorL;
-    /* 0x4C */ Sprite *cursorR;
-    /* 0x50 */ Sprite *icons[0xB];
-    /* 0x7C */ Sprite *labels[0xB];
-    /* 0xA8 */ Sprite *prompt;
-    /* 0xAC */ NamCamCapture *namcam;
-
-    clFlowNamcam();
-    int Confirm();
-    virtual ~clFlowNamcam();
-    virtual int Update();
-    virtual void Draw();
-};
+#include "game/types/clFlowNamcam.h"
 
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */

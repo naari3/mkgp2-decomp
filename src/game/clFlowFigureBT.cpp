@@ -70,28 +70,13 @@ void Sprite_SetAnimTime(Sprite *sprite, float t);
 void Sprite_Destroy(Sprite *sprite, int del);
 }
 
-struct clFlowFigureBT : clFlowProcess {
-    unsigned char f04;
-    signed char peerCount;
-    signed char role;
-    signed char wait;
-    float sync;
-    float coins;
-    int state;
-    int pad14;
-    OSTime startTime;
-    Sprite *sprites[5];
-    clFlowFigureBT();
-    virtual ~clFlowFigureBT();
-    virtual int Update();
-    virtual void Draw();
-    int Step();
-    inline void CheckCoins() {
-        if (coins != CreditMgr_GetCoinCount(0, -1)) {
-            g_pcbCreditChanged = 1;
-        }
+#include "game/types/clFlowFigureBT.h"
+
+inline void clFlowFigureBT::CheckCoins() {
+    if (coins != CreditMgr_GetCoinCount(0, -1)) {
+        g_pcbCreditChanged = 1;
     }
-};
+}
 
 int clFlowFigureBT::Step() {
     InputPlayer *in;

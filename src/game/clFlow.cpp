@@ -171,23 +171,27 @@ void __dt__11clJobRunnerFv(void *, int);
 #include "game/FlowScene.h"
 /* The flow scenes (each defined in its own unit), seen here only to be
  * created; the constructors are in those units. */
-struct clFlowTitle : clFlowProcess { char state[0x14 - 4]; clFlowTitle(); int Update(); void Draw(); };
-struct clFlowEntry : clFlowProcess { char state[0x20 - 4]; clFlowEntry(); int Update(); void Draw(); };
-struct clFlowFigure : clFlowProcess { char state[0x38 - 4]; clFlowFigure(); int Update(); void Draw(); };
-struct clFlowEntryBT : clFlowProcess { char state[0x28 - 4]; clFlowEntryBT(); int Update(); void Draw(); };
-struct clFlowFigureBT : clFlowProcess { char state[0x38 - 4]; clFlowFigureBT(); int Update(); void Draw(); };
-struct clFlowCard : clFlowProcess { char state[0x2c - 4]; clFlowCard(); int Update(); void Draw(); };
-struct clFlowClass : clFlowProcess { char state[0x58 - 4]; clFlowClass(); int Update(); void Draw(); };
-struct clFlowChara : clFlowProcess { char state[0x1d8 - 4]; clFlowChara(); int Update(); void Draw(); };
+/* The flow scenes this file creates. Four are still size-only stand-ins:
+ * clFlowGpPlease holds a std::list (this unit is not built with the MSL C++
+ * headers), clFlowCourse is CourseFlow in game/clFlowCourse.h, and
+ * clFlowKart / clFlowBtPlease have no header of their own yet. */
+#include "game/types/clFlowTitle.h"
+#include "game/types/clFlowEntry.h"
+#include "game/types/clFlowFigure.h"
+#include "game/types/clFlowEntryBT.h"
+#include "game/types/clFlowFigureBT.h"
+#include "game/types/clFlowCard.h"
+#include "game/types/clFlowClass.h"
+#include "game/types/clFlowChara.h"
 struct clFlowKart : clFlowProcess { char state[0xdc - 4]; clFlowKart(); int Update(); void Draw(); };
-struct clFlowNamcam : clFlowProcess { char state[0xb0 - 4]; clFlowNamcam(); int Update(); void Draw(); };
-struct clFlowCup : clFlowProcess { char state[0x158 - 4]; clFlowCup(); int Update(); void Draw(); };
-struct clFlowRound : clFlowProcess { char state[0x16c - 4]; clFlowRound(); int Update(); void Draw(); };
+#include "game/types/clFlowNamcam.h"
+#include "game/types/clFlowCup.h"
+#include "game/types/clFlowRound.h"
 struct clFlowCourse : clFlowProcess { char state[0x160 - 4]; clFlowCourse(); int Update(); void Draw(); };
-struct clFlowRoulette : clFlowProcess { char state[0xec - 4]; clFlowRoulette(); int Update(); void Draw(); };
-struct clFlowItem : clFlowProcess { char state[0x34 - 4]; clFlowItem(); int Update(); void Draw(); };
+#include "game/types/clFlowRoulette.h"
+#include "game/types/clFlowItem.h"
 struct clFlowGpPlease : clFlowProcess { char state[0x1c - 4]; clFlowGpPlease(); int Update(); void Draw(); };
-struct clFlowTaPlease : clFlowProcess { char state[0x3c - 4]; clFlowTaPlease(); int Update(); void Draw(); };
+#include "game/types/clFlowTaPlease.h"
 struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); int Update(); void Draw(); };
 
 extern "C"{
