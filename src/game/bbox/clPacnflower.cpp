@@ -1,7 +1,6 @@
 #include "game/types/clPacnflower.h"
 extern "C" {
 extern int g_cupId;
-extern void *g_pacnflowerModelName, *g_pacnModelName;
 void DebugPrintf(const char *, ...);
 void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 void *AllocArray(unsigned long);
@@ -24,6 +23,9 @@ extern "C" const Vec sPacnPos[5] = {
     {205.288696f, 1.63339996f, -1755.08997f},
 };
 extern "C" const float sPacnRot[5] = {0.620000303f, 0.0699999258f, -0.609999597f, 2.82318544f, -2.21998906f};
+/* The two model files the ctor picks from by cup (.sdata). */
+extern "C" void *g_pacnflowerModelName = (void *)lbl_80377AC4;
+extern "C" void *g_pacnModelName = (void *)lbl_80377AF0;
 
 
 extern "C" {

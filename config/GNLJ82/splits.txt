@@ -2710,9 +2710,6 @@ game/nokonoko/NokoNoko.c:
 	.sbss       start:0x806D1680 end:0x806D1690
 	.sdata2     start:0x806D9318 end:0x806D9358
 
-game/autodata/sdata_806CFBE0.c:
-	.sdata      start:0x806CFBE0 end:0x806CFBE8
-
 game/nokonoko/BBox_HideAll.c:
 	extab       start:0x80011DAC end:0x80011DBC
 	extabindex  start:0x80026DD4 end:0x80026DEC
@@ -2732,7 +2729,7 @@ game/bbox/clPacnflower.cpp:
 	.text       start:0x8018A32C end:0x8018A8D4
 	.rodata     start:0x803776C8 end:0x80377BC0
 	.data       start:0x80495DA8 end:0x80495DD0
-	.sdata      start:0x806CFBE8 end:0x806CFBF8
+	.sdata      start:0x806CFBE0 end:0x806CFBF8
 	.sdata2     start:0x806D9368 end:0x806D9388
 
 game/bitread/TaPassword.c:
