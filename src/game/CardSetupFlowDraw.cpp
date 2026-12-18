@@ -1,5 +1,60 @@
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
+#include "game/types/PrintErrorCaption.h"
+
+/* Name-entry keyboard rows (hiragana, katakana, then upper- and lower-case
+ * Latin with symbols), 60 two-byte Shift-JIS cells each. */
+extern "C" const char lbl_803EF950[0x78] = "\202\240\202\242\202\244\202\246\202\250\202\251\202\253\202\255\202\257\202\261\202\263\202\265\202\267\202\271\202\273\202\275\202\277\202\302\202\304\202\306\202\310\202\311\202\312\202\313\202\314\202\315\202\320\202\323\202\326\202\331\202\334\202\335\202\336\202\337\202\340\202\342\202\344\202\346\201J\201\213\202\347\202\350\202\351\202\352\202\353\202\355\202\360\202\361\202\301\201@\202\237\202\241\202\243\202\245\202\247\202\341\202\343\202\345\201[";
+extern "C" const char lbl_803EF9C8[0x78] = "\201@\201@\201@\201@\201@\202\252\202\254\202\256\202\260\202\262\202\264\202\266\202\270\202\272\202\274\202\276\202\300\202\303\202\305\202\307\201@\201@\201@\201@\201@\202\316\202\321\202\324\202\327\202\332\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@";
+extern "C" const char lbl_803EFA40[0x78] = "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\202\317\202\322\202\325\202\330\202\333\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@";
+extern "C" const char lbl_803EFAB8[0x78] = "\203A\203C\203E\203G\203I\203J\203L\203N\203P\203R\203T\203V\203X\203Z\203\\\203^\203`\203c\203e\203g\203i\203j\203k\203l\203m\203n\203q\203t\203w\203z\203}\203~\203\200\203\201\203\202\203\204\203\206\203\210\201J\201\213\203\211\203\212\203\213\203\214\203\215\203\217\203\222\203\223\203b\201@\203@\203B\203D\203F\203H\203\203\203\205\203\207\201[";
+extern "C" const char lbl_803EFB30[0x78] = "\201@\201@\201@\201@\201@\203K\203M\203O\203Q\203S\203U\203W\203Y\203[\203]\203_\203a\203d\203f\203h\201@\201@\201@\201@\201@\203o\203r\203u\203x\203{\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@";
+extern "C" const char lbl_803EFBA8[0x78] = "\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\203p\203s\203v\203y\203|\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@\201@";
+extern "C" const char lbl_803EFC20[0x78] = "\202`\202a\202b\202c\202d\202e\202f\202g\202h\202i\202j\202k\202l\202m\202n\202o\202p\202q\202r\202s\202t\202u\202v\202w\202x\202y\201I\201H\201\225\201\227\202P\202Q\202R\202S\202T\202U\202V\202W\202X\202O\201i\201j\201\203\201\204\201O\201{\201[\201~\201\200\201\201\201^\201_\201Q\201D\201E\201G\201F\201\226\201\236";
+extern "C" const char lbl_803EFC98[0x78] = "\202\201\202\202\202\203\202\204\202\205\202\206\202\207\202\210\202\211\202\212\202\213\202\214\202\215\202\216\202\217\202\220\202\221\202\222\202\223\202\224\202\225\202\226\202\227\202\230\202\231\202\232\201I\201H\201\225\201\227\202P\202Q\202R\202S\202T\202U\202V\202W\202X\202O\201i\201j\201\203\201\204\201O\201{\201[\201~\201\200\201\201\201^\201_\201Q\201D\201E\201G\201F\201\226\201\236";
+
+/* Hand-built RTTI for the menu tasks this flow dynamic_casts: names here,
+ * {name, base list} pairs in .sdata, and base lists in .data as {type,
+ * offset} pairs ending in a zero word. */
+extern "C" const char lbl_803EFD10[] = "clMnTimeSprTask";
+extern "C" const char lbl_803EFD20[] = "clYTaskInterface";
+extern "C" const char lbl_803EFD34[] = "clMnTaskInterface";
+extern "C" const char lbl_803EFD48[] = "clMnPedalSprTask";
+extern "C" const char lbl_803EFD5C[] = "clMnHandleTask";
+extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
+    { 55, 156 },
+    { 51, 155 },
+    { 52, 157 },
+    { 0, 0 },
+    { 53, 154 },
+    { 54, 158 },
+    { 55, 156 }
+};
+extern "C" const char lbl_803EFDA4[] = "clMnCardT01";
+extern "C" const char lbl_803EFDB0[] = "clMnCardT0Interface";
+extern "C" const char lbl_803EFDC4[] = "clMnCardRenew";
+extern "C" const char lbl_803EFDE8[], lbl_803EFE0C[];
+
+struct CardFlowTypeInfo { const char *name; const void *bases; };
+extern "C" {
+extern CardFlowTypeInfo lbl_806D08F0, lbl_806D08F8, lbl_806D0918;
+const char *CardPrintConfig_data_804EED20[12] = { 0 };
+const void *lbl_804EED50[3] = { &lbl_806D08F0, 0, 0 };
+const void *lbl_804EED5C[5] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, 0 };
+const void *lbl_804EED70[5] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, 0 };
+const void *lbl_804EED84[5] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, 0 };
+const void *lbl_804EED98[5] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, 0 };
+const void *sdata_806D0728_data_804EEDAC[7] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, &lbl_806D0918, 0, 0 };
+const void *sdata_806D0728_data_804EEDC8[7] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, &lbl_806D0918, 0, 0 };
+CardFlowTypeInfo lbl_806D08F0 = { lbl_803EFD20, 0 };
+CardFlowTypeInfo lbl_806D08F8 = { lbl_803EFD34, lbl_804EED50 };
+CardFlowTypeInfo lbl_806D0900 = { lbl_803EFD10, lbl_804EED5C };
+CardFlowTypeInfo lbl_806D0908 = { lbl_803EFD48, lbl_804EED70 };
+CardFlowTypeInfo lbl_806D0910 = { lbl_803EFD5C, lbl_804EED84 };
+CardFlowTypeInfo lbl_806D0918 = { lbl_803EFDB0, lbl_804EED98 };
+CardFlowTypeInfo CardSetupFlowSelect_data_806D0920 = { lbl_803EFDA4, sdata_806D0728_data_804EEDAC };
+CardFlowTypeInfo CardSetupFlowResult_data_806D0928 = { lbl_803EFDC4, sdata_806D0728_data_804EEDC8 };
+}
 struct SetupReceipt;
 
 #include "game/types/clRsCardT1.h"
@@ -91,7 +146,6 @@ struct SetupReceipt { int phase; char pad[0x1C]; unsigned char accepted; char ta
 #include "game/types/clMnCardRenew.h"
 struct SetupChoiceView { char pad[0x20]; int result; int selection; };
 extern "C" {
-extern char CardSetupFlowSelect_data_806D0920[8], lbl_806D0900[8], lbl_806D08F8[8], lbl_806D0910[8], lbl_806D0908[8];
 void *__dynamic_cast(void *, int, const void *, const void *, int);
 void clMnTimeSprTask_SetTimer(void *, int);
 void clMnHandleTask_Close(void *);
@@ -174,9 +228,9 @@ void clRsCard::Update() {
         case 12: Receipt(); break;
         case 13: {
             clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 6);
-            if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, lbl_806D0910, lbl_806D08F8, 0));
+            if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &lbl_806D0910, &lbl_806D08F8, 0));
             task = MnTaskManager_Find(this->list.p, 5);
-            if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, lbl_806D0908, lbl_806D08F8, 0));
+            if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &lbl_806D0908, &lbl_806D08F8, 0));
             clMnTaskManager_Kill(this->list.p, 4);
             this->state = 14;
             ItemDisplay_Hide(ItemDisplay_GetOrCreate());
@@ -227,20 +281,20 @@ void clRsCard::Receipt() {
 
 
 #include "game/types/PlayerData.h"
-extern "C" { extern PlayerData g_playerData, g_playerDataBackup; extern char CardSetupFlowResult_data_806D0928[8]; }
+extern "C" { extern PlayerData g_playerData, g_playerDataBackup; }
 void clRsCard::Result() {
     clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 2);
     if (task) {
-        this->selection = ((SetupChoiceView *)__dynamic_cast(task, 0, CardSetupFlowResult_data_806D0928, lbl_806D08F8, 0))->selection;
-        int result = ((SetupChoiceView *)__dynamic_cast(task, 0, CardSetupFlowResult_data_806D0928, lbl_806D08F8, 0))->result;
+        this->selection = ((SetupChoiceView *)__dynamic_cast(task, 0, &CardSetupFlowResult_data_806D0928, &lbl_806D08F8, 0))->selection;
+        int result = ((SetupChoiceView *)__dynamic_cast(task, 0, &CardSetupFlowResult_data_806D0928, &lbl_806D08F8, 0))->result;
         task = MnTaskManager_Find(this->list.p, 4);
-        if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, lbl_806D0900, lbl_806D08F8, 0), result);
+        if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, &lbl_806D0900, &lbl_806D08F8, 0), result);
     } else {
         task = MnTaskManager_Find(this->list.p, 6);
-        if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, lbl_806D0910, lbl_806D08F8, 0));
+        if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &lbl_806D0910, &lbl_806D08F8, 0));
         clMnTaskManager_Kill(this->list.p, 4);
         task = MnTaskManager_Find(this->list.p, 5);
-        if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, lbl_806D0908, lbl_806D08F8, 0));
+        if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &lbl_806D0908, &lbl_806D08F8, 0));
         if (this->selection == 0) {
             FlowSceneList *list = this->list.p;
             MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
@@ -272,16 +326,16 @@ void clRsCard::Name() {
 void clRsCard::Select() {
     clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 1);
     if (task) {
-        this->selection = ((SetupChoiceView *)__dynamic_cast(task, 0, CardSetupFlowSelect_data_806D0920, lbl_806D08F8, 0))->selection;
-        int result = ((SetupChoiceView *)__dynamic_cast(task, 0, CardSetupFlowSelect_data_806D0920, lbl_806D08F8, 0))->result;
+        this->selection = ((SetupChoiceView *)__dynamic_cast(task, 0, &CardSetupFlowSelect_data_806D0920, &lbl_806D08F8, 0))->selection;
+        int result = ((SetupChoiceView *)__dynamic_cast(task, 0, &CardSetupFlowSelect_data_806D0920, &lbl_806D08F8, 0))->result;
         task = MnTaskManager_Find(this->list.p, 4);
-        if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, lbl_806D0900, lbl_806D08F8, 0), result);
+        if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, &lbl_806D0900, &lbl_806D08F8, 0), result);
     } else {
         task = MnTaskManager_Find(this->list.p, 6);
-        if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, lbl_806D0910, lbl_806D08F8, 0));
+        if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &lbl_806D0910, &lbl_806D08F8, 0));
         clMnTaskManager_Kill(this->list.p, 4);
         task = MnTaskManager_Find(this->list.p, 5);
-        if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, lbl_806D0908, lbl_806D08F8, 0));
+        if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &lbl_806D0908, &lbl_806D08F8, 0));
         clMnTaskManager_Kill(this->list.p, 1);
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {
@@ -356,8 +410,6 @@ clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
 void clRsCardT1::Draw() {
     FlowPanel_Draw(this->kart.p);
 }
-
-extern "C" { extern const char lbl_803EFDE8[], lbl_803EFE0C[]; }
 
 void clRsCardT1::Update() {
     InputState *input = GetInput();
