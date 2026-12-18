@@ -1,7 +1,5 @@
 /* clMRAirShip: deferred generation emits these definitions in reverse order.
  * Class tables, RTTI records and name strings are compiler-generated. */
-#define lbl_806D8EA8 lbl_806D92AC
-#define lbl_806D8EB0 lbl_806D92B4
 #include "game/types/clMRAirShip_inlines.h"
 #include "game/types/clMapEffectParts.h"
 extern "C" {
