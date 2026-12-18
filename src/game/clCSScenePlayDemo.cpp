@@ -187,7 +187,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(s->scene);
             SceneFog_Apply();
-            Stub_NoOp_80030aec(s->scene);
+            clCamera_DebugDraw(s->scene);
             Object_RenderJObjIfWithinRange(s->lakitu);
             Jyugemu_Flag_Render(s->flag);
             Jyugemu_ReverseFlag_Render(s->reverseFlag);
@@ -196,7 +196,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             Subsystem36c_DispatchPass2_Timed(s->environment);
             AISystem_RenderAll(s->ai, 1);
             CollisionMgr_Render(s->collision);
-            NoopRenderHook_Pending_80064d28();
+            SoundDirection_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             for (int i = 0; i < 8; i++) {

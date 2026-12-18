@@ -72,7 +72,7 @@ void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, fl
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
 void CardBrowseList_Init(DoublyLinkedList *l);
-DataBuf *dtor_80157EC0(DataBuf *self, short flag);
+DataBuf *LGuard_dtor(DataBuf *self, short flag);
 void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode);
 void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
 void CardBrowse_DrawVersusData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
@@ -1013,7 +1013,7 @@ void clCSSceneCardBrowse::Draw()
     }
 }
 
-extern "C" DataBuf *dtor_80157EC0(DataBuf *self, short flag)
+extern "C" DataBuf *LGuard_dtor(DataBuf *self, short flag)
 {
     if (self) {
         if (self->data) {

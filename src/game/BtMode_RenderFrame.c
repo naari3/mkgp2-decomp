@@ -47,7 +47,7 @@ void KartItem_RenderPipelinedWithEffects(void *car, int flag);
 unsigned char IsRaceStarted(void);
 void *CarObject_GetRenderObj(void *car);
 ISESlotOwner *KartItem_GetCurrentISESlot(void *obj);
-void Stub_NoOp_80030aec(SceneCamera *cam);
+void clCamera_DebugDraw(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -55,7 +55,7 @@ void LapBannerScene_RenderIfActive(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
-void NoopRenderHook_Pending_80064d28(void);
+void SoundDirection_DebugDraw(void);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void CoinRows_DrawTimed(void);
@@ -119,14 +119,14 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
                 }
                 KartItem_RenderPipelinedWithEffects(g_taGhostCar, 0);
             }
-            Stub_NoOp_80030aec(self->camera);
+            clCamera_DebugDraw(self->camera);
             Object_RenderJObjIfWithinRange(self->object);
             Jyugemu_Flag_Render(self->jyugemuFlag);
             Jyugemu_ReverseFlag_Render(self->jyugemuReverse);
             LapBannerScene_RenderIfActive(self->lapBanner);
             CourseEnvironment_RenderObjects_Timed(self->environment);
             Subsystem36c_DispatchPass2_Timed(self->environment);
-            NoopRenderHook_Pending_80064d28();
+            SoundDirection_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             CoinRows_DrawTimed();

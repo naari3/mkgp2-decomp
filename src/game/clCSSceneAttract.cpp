@@ -546,8 +546,8 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
 struct ObjListSetFull;
 ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 void *CardBrowseList_ctor(void *l);
-ListHead *dtor_80157850(ListHead *self, short flag);
-ListHead *dtor_801578C8(ListHead *self, short flag);
+ListHead *SprListC_dtor(ListHead *self, short flag);
+ListHead *SceneListA_dtor(ListHead *self, short flag);
 
 }
 
@@ -1625,8 +1625,8 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 extern "C" void *CardBrowseList_ctor(void *l);
-extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
-extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
+extern "C" ListHead *SprListC_dtor(ListHead *self, short flag);
+extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag);
 
 inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
@@ -1635,7 +1635,7 @@ inline void clCSSceneAttract::clTaskInterface::Update() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
 #pragma use_lmw_stmw on
-extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
+extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
             if (self != 0) {
@@ -1653,7 +1653,7 @@ extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
     }
     return self;
 }
-extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
+extern "C" ListHead *SprListC_dtor(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
             if (self != 0) {

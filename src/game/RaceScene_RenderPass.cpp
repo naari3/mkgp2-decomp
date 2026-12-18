@@ -366,7 +366,7 @@ void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
-void Stub_NoOp_80030aec(clCamera *scene);
+void clCamera_DebugDraw(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -376,7 +376,7 @@ void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
 void CollisionMgr_Render(void *p);
-void NoopRenderHook_Pending_80064d28(void);
+void SoundDirection_DebugDraw(void);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void KartItem_TriggerStateAction(void *kart);
@@ -1058,7 +1058,7 @@ void clGameSingle::Draw()
         if (g_cupId == 0) {
             IsTimerModeEnabled();
         }
-        Stub_NoOp_80030aec(this->scene);
+        clCamera_DebugDraw(this->scene);
         if (this->lakitu != 0) {
             Object_RenderJObjIfWithinRange(this->lakitu);
         }
@@ -1069,7 +1069,7 @@ void clGameSingle::Draw()
         Subsystem36c_DispatchPass2_Timed(this->environment);
         AISystem_RenderAll(this->ai, 1);
         CollisionMgr_Render(this->coll);
-        NoopRenderHook_Pending_80064d28();
+        SoundDirection_DebugDraw();
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         for (i = 0; i < 8; i++) {
