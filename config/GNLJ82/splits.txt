@@ -1508,17 +1508,15 @@ game/GabyouItemHeld.cpp:
 	.rodata     start:0x8032EAB0 end:0x8032EFF0
 	.data       start:0x80421188 end:0x804211B0
 
-game/autodata/rodata_8032EFF0.c:
-	.rodata     start:0x8032EFF0 end:0x8032F544
-
-game/autodata/rodata_8032F548.c:
-	.rodata     start:0x8032F548 end:0x8032F598
-
 game/BananaTriple.c:
 	extab       start:0x8000B5A4 end:0x8000B5C4
 	extabindex  start:0x80023D8C end:0x80023DBC
 	.text       start:0x800E8818 end:0x800E9E94
+	.rodata     start:0x8032EFF0 end:0x8032F544
 	.data       start:0x804211B0 end:0x80421598
+
+game/autodata/rodata_8032F548.c:
+	.rodata     start:0x8032F548 end:0x8032F598
 
 game/TaruItem.c:
 	extab       start:0x8000B5C4 end:0x8000B5DC
