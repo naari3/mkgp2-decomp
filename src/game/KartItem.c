@@ -1154,6 +1154,12 @@ extern const char lbl_802EACC8[] = "chara_robo_mario_hand_pa_joint";
  * them through the unit's .rodata anchor. The first of each run has a name
  * because other code points at it. */
 extern const char KartDriver_InitFull_rodata_802EACE8[36] = "chara_robo_mario_head_null_joint";
+/* The robot driver's joint names KartDriver_InitFull looks up. */
+const char *g_jointNameInfo = lbl_802EAC60;
+const char *g_jointNameHandNull = lbl_802EAC84;
+const char *g_jointNameHandGoo = lbl_802EACA8;
+const char *g_jointNameHandPa = lbl_802EACC8;
+const char *g_jointNameHead = KartDriver_InitFull_rodata_802EACE8;
 static const char lbl_802EAD0C[20] = "item_bazooka.dat";
 static const char lbl_802EAD20[36] = "item_bazooka_item_position_joint";
 static const char lbl_802EAD44[28] = "item_bazooka_banana_joint";

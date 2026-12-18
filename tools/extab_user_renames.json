@@ -9899,12 +9899,14 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "@190": "@etb_800060C8",
-    "@191": "@eti_8001FCDC",
-    "@201": "@etb_800060D0",
-    "@202": "@eti_8001FCE8",
-    "@215": "@etb_800060D8",
-    "@216": "@eti_8001FCF4"
+    "@20": "@etb_800060C0",
+    "@21": "@eti_8001FCD0",
+    "@197": "@etb_800060C8",
+    "@198": "@eti_8001FCDC",
+    "@208": "@etb_800060D0",
+    "@209": "@eti_8001FCE8",
+    "@222": "@etb_800060D8",
+    "@223": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
     "__dt__13CollisionFileFv": "CollisionFile_Destroy",
