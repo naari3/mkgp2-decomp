@@ -451,7 +451,27 @@
     "extabindex_Mtx34_Orthonormalize": "@eti_80020E64",
     "__ct__12clPlayCameraFPviPvPvUcUcUcf": "PlayCamera_Init",
     "__dt__6PCVec3Fv": "dtor_80036E40",
-    "__dt__8PCMtxBufFv": "PCMtxBuf_Dtor"
+    "__dt__8PCMtxBufFv": "PCMtxBuf_Dtor",
+    "@50": "@etb_80007E84",
+    "@51": "@eti_80020E04",
+    "@184": "@etb_80007E8C",
+    "@185": "@eti_80020E64",
+    "@218": "@etb_80007E94",
+    "@219": "@eti_80020E10",
+    "@865": "@etb_80007E9C",
+    "@866": "@eti_80020E1C",
+    "@953": "@etb_80007EA4",
+    "@954": "@eti_80020E28",
+    "@971": "@etb_80007EAC",
+    "@972": "@eti_80020E34",
+    "@1039": "@etb_80007EB4",
+    "@1040": "@eti_80020E40",
+    "@1051": "@etb_80007EBC",
+    "@1052": "@eti_80020E4C",
+    "@1196": "@etb_80007EC4",
+    "@1197": "@eti_80020E58",
+    "@1200": "@etb_80007F1C",
+    "@1201": "@eti_80020E70"
   },
   "src/game/CreditMgr.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
@@ -10865,5 +10885,13 @@
     "@35": "@eti_800201C8",
     "@43": "@etb_800068F0",
     "@44": "@eti_800201D4"
+  },
+  "src/game/CalcSoundDirection.c": {
+    "@29": "@etb_80007F24",
+    "@30": "@eti_80020E7C",
+    "@35": "@etb_80007F2C",
+    "@36": "@eti_80020E88",
+    "@50": "@etb_80007F34",
+    "@51": "@eti_80020E94"
   }
 }
