@@ -2533,9 +2533,9 @@ inline void clCSPartsNintendo::Draw() {
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     GXSetProjection(proj, 1);
-    Vec3f eye = *(const Vec3f *)kNintendoCamEye;
-    Vec3f up = *(const Vec3f *)kNintendoCamUp;
-    Vec3f target = *(const Vec3f *)kNintendoCamTarget;
+    Vec3f eye = kNintendoCamEye;
+    Vec3f up = kNintendoCamUp;
+    Vec3f target = kNintendoCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, 0);
     GXSetCurrentMtx(0);
@@ -2615,9 +2615,9 @@ inline void clCSPartsNamco::Draw() {
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     GXSetProjection(proj, 1);
-    Vec3f eye = *(const Vec3f *)kNamcoCamEye;
-    Vec3f up = *(const Vec3f *)kNamcoCamUp;
-    Vec3f target = *(const Vec3f *)kNamcoCamTarget;
+    Vec3f eye = kNamcoCamEye;
+    Vec3f up = kNamcoCamUp;
+    Vec3f target = kNamcoCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, 0);
     GXSetCurrentMtx(0);
@@ -2891,9 +2891,9 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
     GXSetProjection(proj, 1);
-    Vec3f eye = *(const Vec3f *)kTitleCamEye;
-    Vec3f up = *(const Vec3f *)kTitleCamUp;
-    Vec3f target = *(const Vec3f *)kTitleCamTarget;
+    Vec3f eye = kTitleCamEye;
+    Vec3f up = kTitleCamUp;
+    Vec3f target = kTitleCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, 0);
     GXSetCurrentMtx(0);
