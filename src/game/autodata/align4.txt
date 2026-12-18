@@ -22,8 +22,6 @@ game/autodata/data_804EEFE4
 game/autodata/rodata_802EB03C
 game/autodata/rodata_80312DEC
 game/autodata/rodata_80328B7C
-game/autodata/rodata_8032EEAC
-game/autodata/rodata_8032F994
 game/autodata/rodata_80330794
 game/autodata/rodata_80360744
 game/autodata/rodata_803625E4

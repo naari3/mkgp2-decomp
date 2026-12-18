@@ -41,65 +41,13 @@ int PCBCheck_StateSet(TCPListenState* self)
 
 /* ---- TCPListen_Poll.c ---- */
 
-static inline unsigned char closeListener(TCPListenState *self)
-{
-    int result;
-    if (self->socket < 0) return 1;
-    result = acClosesocket(self->socket);
-    if (result < 0) {
-        TCPConn_LogError(result, self->socket, lbl_806D3240);
-        ++self->retries;
-        if (self->retries < 8) return 0;
-    }
-    if (++self->portCycle > 8) self->portCycle = 0;
-    self->port = 5000 + self->portCycle;
-    self->socket = -1;
-    self->state = 2;
-    self->pending = 0;
-    return 1;
-}
-static inline unsigned char openListener(TCPListenState *self)
-{
-    int result;
-    if (self->socket >= 0) return 1;
-    result = acSocket(2, 1, 0);
-    self->socket = result;
-    if (result < 0) {
-        TCPConn_LogError(self->socket, 0, lbl_806D3248);
-        return 0;
-    }
-    acSetTimeOuts(self->socket, 10000, 10000, 10000);
-    self->pending = 0;
-    self->timeout = 6000;
-    self->retries = 0;
-    return 1;
-}
-static inline unsigned char bindListener(TCPListenState *self)
-{
-    int result;
-    if (self->socket < 0) return 0;
-    result = acBind(self->socket, &self->addressLength, 16);
-    if (result < 0) {
-        TCPConn_LogError(result, self->socket, lbl_806D3238);
-        self->state = 1;
-        return 0;
-    }
-    return 1;
-}
-static inline unsigned char listenListener(TCPListenState *self)
-{
-    int result;
-    if (self->socket < 0) return 0;
-    result = acListen(self->socket, 5);
-    if (result < 0) {
-        TCPConn_LogError(result, self->socket, lbl_806D3230);
-        self->state = 1;
-        return 0;
-    }
-    self->retries = 0;
-    return 1;
-}
-static inline unsigned char acceptListener(TCPListenState *self)
+/* The five steps of the poll, in the order of their error strings in .sdata2
+ * (accept, listen, bind, close, open). They are ordinary functions: the
+ * compiler numbers a string when it compiles the function that holds it, so
+ * `inline` helpers would number them in the order the switch below reaches
+ * them (close first). -inline auto puts every one into TCPListen_Poll and the
+ * linker drops the unused copies. */
+static unsigned char acceptListener(TCPListenState *self)
 {
     if (self->socket < 0) return 0;
     if (self->state == 6) return 1;
@@ -112,7 +60,7 @@ static inline unsigned char acceptListener(TCPListenState *self)
         if (acPollResponse(self->socket) == 1) {
             self->acceptedSocket = acReadResponse(self->socket);
             if (self->acceptedSocket < 0) {
-                TCPConn_LogError(self->acceptedSocket, self->socket, lbl_806D3228);
+                TCPConn_LogError(self->acceptedSocket, self->socket, "accept");
                 self->pending = 0;
                 if (++self->retries > self->timeout) self->state = 1;
                 return 0;
@@ -123,6 +71,64 @@ static inline unsigned char acceptListener(TCPListenState *self)
         }
     }
     return 0;
+}
+static unsigned char listenListener(TCPListenState *self)
+{
+    int result;
+    if (self->socket < 0) return 0;
+    result = acListen(self->socket, 5);
+    if (result < 0) {
+        TCPConn_LogError(result, self->socket, "listen");
+        self->state = 1;
+        return 0;
+    }
+    self->retries = 0;
+    return 1;
+}
+static unsigned char bindListener(TCPListenState *self)
+{
+    int result;
+    if (self->socket < 0) return 0;
+    result = acBind(self->socket, &self->addressLength, 16);
+    if (result < 0) {
+        TCPConn_LogError(result, self->socket, "bind");
+        self->state = 1;
+        return 0;
+    }
+    return 1;
+}
+static unsigned char closeListener(TCPListenState *self)
+{
+    int result;
+    if (self->socket < 0) return 1;
+    result = acClosesocket(self->socket);
+    if (result < 0) {
+        TCPConn_LogError(result, self->socket, "close");
+        ++self->retries;
+        if (self->retries < 8) return 0;
+    }
+    if (++self->portCycle > 8) self->portCycle = 0;
+    self->port = 5000 + self->portCycle;
+    self->socket = -1;
+    self->state = 2;
+    self->pending = 0;
+    return 1;
+}
+static unsigned char openListener(TCPListenState *self)
+{
+    int result;
+    if (self->socket >= 0) return 1;
+    result = acSocket(2, 1, 0);
+    self->socket = result;
+    if (result < 0) {
+        TCPConn_LogError(self->socket, 0, "open");
+        return 0;
+    }
+    acSetTimeOuts(self->socket, 10000, 10000, 10000);
+    self->pending = 0;
+    self->timeout = 6000;
+    self->retries = 0;
+    return 1;
 }
 unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause)
 {
@@ -165,7 +171,6 @@ struct PcbBackupView {
     unsigned char remaining[0x22];
 };
 extern PcbBackupView g_backupData;
-extern const char lbl_806D3240[6];
 int Backup_PublishShadowCopy_Inline(void);
 int acClosesocket(int socket);
 int TCPConn_LogError(int result, int socket, const char* operation);
@@ -197,7 +202,7 @@ inline void PcbListener::closeSocket()
     if (socket >= 0) {
         int result = acClosesocket(socket);
         if (result < 0) {
-            TCPConn_LogError(result, socket, lbl_806D3240);
+            TCPConn_LogError(result, socket, "close");
             ++retries;
             if (retries < 8) {
                 return;

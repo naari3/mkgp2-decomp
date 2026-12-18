@@ -221,12 +221,12 @@ confirmed:
                     clear = 1;
                 }
             }
-            if (clear == 1 && !lbl_806D17F2) {
+            if (clear == 1 && !g_continueAfterGpClear) {
                 int round = g_roundIndex;
                 res->SetNext(cup, round);
             }
         } else if (g_gameMode == 2) {
-            lbl_806D17F1 = 1;
+            g_continueAsBattleGuest = 1;
         }
     }
     state = 7;

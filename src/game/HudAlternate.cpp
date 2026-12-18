@@ -2,7 +2,7 @@
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType02.h"
 extern "C" {
-extern unsigned char lbl_806D17F1, lbl_806D17F2;
+extern unsigned char g_continueAsBattleGuest, g_continueAfterGpClear;
 clSceneInterface *clRsContinueBT_Create();
 }
 void clResultType02::Destroy() { delete this; }
@@ -46,7 +46,7 @@ void clResultType02::Leave(unsigned int state) {
             } else this->state=6;
             FlashFx_FadeOut(g_flashFx); break;
         case 6:
-            g_continueChosen=0; lbl_806D17F1=0; lbl_806D17F2=0;
+            g_continueChosen=0; g_continueAsBattleGuest=0; g_continueAfterGpClear=0;
             this->state=-1; break;
         }
         if (this->child) { this->child->Destroy(); this->child=0; }

@@ -21,7 +21,6 @@ const char *PcbConn_GetStateName(TCPConn *self)
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
 extern unsigned int lbl_806DCF10;
 extern unsigned int lbl_806DCF14;
-extern const char lbl_806D31A8[7];
 extern int acPollResponse(int socket);
 extern int acReadResponse(int socket);
 extern int AcSock_ReadRxBuf(const void *source, void *destination, int length);
@@ -84,7 +83,7 @@ static inline unsigned char TCPConn_Readable(int socket)
         TCPConn_AddReadSocket(set, socket);
         result = acSelect(socket + 1, set, 0, 0, &timeout);
         if (result < 0) {
-            TCPConn_LogError(result, socket, lbl_806D31A8);
+            TCPConn_LogError(result, socket, "select");
             ready = 0;
         } else if ((set[(unsigned int)socket >> 5] & TCPConn_SelectMask(1U << (socket & 31))) == 0) {
             ready = 0;
@@ -117,6 +116,102 @@ int TCPConn_PollRecv(TCPConn *self)
     return result;
 }
 #pragma pop
+
+/* ---- TCPConnPoll.c: steps ---- */
+extern int acClosesocket(int socket);
+extern int acSocket(int family, int type, int protocol);
+extern int acSetTimeOuts(int socket, int send, int receive, int connect);
+extern int acConnect(int socket, const void* address, int length);
+extern int acPollResponse(int socket);
+extern int acReadResponse(int socket);
+extern int TCPConn_LogError(int result, int socket, const char* message);
+
+
+/* The three steps of TCPConn_Poll, in the order of their error strings in
+ * .sdata2 (connect, close, open; after "select", before "send"). They are
+ * ordinary functions: the compiler numbers a string when it compiles the
+ * function that holds it. -inline auto puts every one into TCPConn_Poll and
+ * the linker drops the unused copies. */
+static unsigned char TCPConn_PollConnect(TCPConn* self)
+{
+    int result;
+    if (self->socket < 0) return 0;
+    if (self->state == 6) return 1;
+    if (self->connectPhase == 0) {
+        acConnect(self->socket, &self->addressLength, 16);
+        ++self->connectPhase;
+    }
+    if (self->connectPhase == 1) {
+        if (acPollResponse(self->socket) == 1) {
+            result = acReadResponse(self->socket);
+            if (result < 0) {
+                TCPConn_LogError(result, self->socket, "connect");
+                self->state = 1;
+                return 0;
+            }
+            acSetTimeOuts(self->socket, 80000, 80000, 80000);
+            self->state = 6;
+            self->cycleEnabled = 0;
+            self->field1C = 1;
+            self->recvRetries = -1;
+            self->readPosition = 0;
+            self->recvWritePosition = 0;
+            self->sendWritePosition = 0;
+            self->headerPosition = 0;
+            self->headerActive = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static unsigned char TCPConn_PollClose(TCPConn* self)
+{
+    int result;
+    if (self->active == 0) return 0;
+    if (self->socket < 0) return 1;
+    result = acClosesocket(self->socket);
+    if (result < 0) {
+        TCPConn_LogError(result, self->socket, "close");
+        ++self->retry;
+        if (self->retry < 4) return 0;
+    }
+    if (self->cycleEnabled != 0) {
+        if (--self->portCycle < 0) self->portCycle = 8;
+        self->port = 5000 + self->portCycle;
+    }
+    self->cycleEnabled = 1;
+    self->socket = -1;
+    self->retry = 0;
+    self->countdown = 5;
+    self->state = 9;
+    if (++self->closeCount >= 16) {
+        self->state = 10;
+        return 0;
+    }
+    return 1;
+}
+
+static unsigned char TCPConn_PollOpen(TCPConn* self)
+{
+    if (self->socket >= 0) return 1;
+    if ((self->socket = acSocket(2, 1, 0)) < 0) {
+        TCPConn_LogError(self->socket, 0, "open");
+        return 0;
+    }
+    acSetTimeOuts(self->socket, 6000, 6000, 6000);
+    self->connectPhase = 0;
+    self->retry = 0;
+    self->field1C = 1;
+    self->recvRetries = -1;
+    self->readPosition = 0;
+    self->recvWritePosition = 0;
+    self->sendWritePosition = 0;
+    self->headerPosition = 0;
+    self->headerActive = 0;
+    return 1;
+}
+
 
 /* ---- PcbConn_TryReceiveAck.c ---- */
 #pragma push
@@ -161,7 +256,6 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
 
 extern unsigned int lbl_806DCF10;
 extern unsigned int lbl_806DCF14;
-extern const char lbl_806D31A8[7];
 extern int acSend(int socket, const void *source, int length, int flags);
 extern int AcSock_WriteTxBuf(const void *source, void *destination, int length);
 extern int TCPConn_LogError(int result, int socket, const char *operation);
@@ -193,7 +287,7 @@ static inline unsigned char TCPConn_Writable(int socket)
     TCPConn_AddWriteSocket(set, socket);
     result = acSelect(socket + 1, 0, set, 0, &timeout);
     if (result < 0) {
-        TCPConn_LogError(result, socket, lbl_806D31A8);
+        TCPConn_LogError(result, socket, "select");
         ready = 0;
     } else if ((set[(unsigned int)socket >> 5] & TCPConn_SendMask(1U << (socket & 31))) == 0) {
         ready = 0;
@@ -399,97 +493,6 @@ int TCPConn_Reset(TCPConn *conn) {
 /* ---- TCPConnPoll.c ---- */
 /* Only fields observed in the polling state machine are modeled here. */
 
-extern int acClosesocket(int socket);
-extern int acSocket(int family, int type, int protocol);
-extern int acSetTimeOuts(int socket, int send, int receive, int connect);
-extern int acConnect(int socket, const void* address, int length);
-extern int acPollResponse(int socket);
-extern int acReadResponse(int socket);
-extern int TCPConn_LogError(int result, int socket, const char* message);
-extern const char lbl_806D31B8[6];
-extern const char lbl_806D31C0[5];
-extern const char lbl_806D31B0[8];
-
-static inline unsigned char TCPConn_PollClose(TCPConn* self)
-{
-    int result;
-    if (self->active == 0) return 0;
-    if (self->socket < 0) return 1;
-    result = acClosesocket(self->socket);
-    if (result < 0) {
-        TCPConn_LogError(result, self->socket, lbl_806D31B8);
-        ++self->retry;
-        if (self->retry < 4) return 0;
-    }
-    if (self->cycleEnabled != 0) {
-        if (--self->portCycle < 0) self->portCycle = 8;
-        self->port = 5000 + self->portCycle;
-    }
-    self->cycleEnabled = 1;
-    self->socket = -1;
-    self->retry = 0;
-    self->countdown = 5;
-    self->state = 9;
-    if (++self->closeCount >= 16) {
-        self->state = 10;
-        return 0;
-    }
-    return 1;
-}
-
-static inline unsigned char TCPConn_PollOpen(TCPConn* self)
-{
-    if (self->socket >= 0) return 1;
-    if ((self->socket = acSocket(2, 1, 0)) < 0) {
-        TCPConn_LogError(self->socket, 0, lbl_806D31C0);
-        return 0;
-    }
-    acSetTimeOuts(self->socket, 6000, 6000, 6000);
-    self->connectPhase = 0;
-    self->retry = 0;
-    self->field1C = 1;
-    self->recvRetries = -1;
-    self->readPosition = 0;
-    self->recvWritePosition = 0;
-    self->sendWritePosition = 0;
-    self->headerPosition = 0;
-    self->headerActive = 0;
-    return 1;
-}
-
-static inline unsigned char TCPConn_PollConnect(TCPConn* self)
-{
-    int result;
-    if (self->socket < 0) return 0;
-    if (self->state == 6) return 1;
-    if (self->connectPhase == 0) {
-        acConnect(self->socket, &self->addressLength, 16);
-        ++self->connectPhase;
-    }
-    if (self->connectPhase == 1) {
-        if (acPollResponse(self->socket) == 1) {
-            result = acReadResponse(self->socket);
-            if (result < 0) {
-                TCPConn_LogError(result, self->socket, lbl_806D31B0);
-                self->state = 1;
-                return 0;
-            }
-            acSetTimeOuts(self->socket, 80000, 80000, 80000);
-            self->state = 6;
-            self->cycleEnabled = 0;
-            self->field1C = 1;
-            self->recvRetries = -1;
-            self->readPosition = 0;
-            self->recvWritePosition = 0;
-            self->sendWritePosition = 0;
-            self->headerPosition = 0;
-            self->headerActive = 0;
-            return 1;
-        }
-    }
-    return 0;
-}
-
 unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
 {
     if (self->active == 0) return 0;
@@ -526,7 +529,6 @@ extern int TCPConn_FreeTxBuffer(void* buffer);
 extern void* TCPConn_AllocTxBuffer(int* size);
 extern void *TCPConn_GetChannelDest(int channel, int mode);
 extern unsigned int PcbIdToIp_GetCached(int channel);
-extern const char lbl_806D31B8[6];
 
 static inline void TCPConn_CloseSocket(TCPConn* self)
 {
@@ -535,7 +537,7 @@ static inline void TCPConn_CloseSocket(TCPConn* self)
         if (self->socket >= 0) {
             result = acClosesocket(self->socket);
             if (result < 0) {
-                TCPConn_LogError(result, self->socket, lbl_806D31B8);
+                TCPConn_LogError(result, self->socket, "close");
                 ++self->retry;
                 if (self->retry < 4) {
                     return;
@@ -615,7 +617,6 @@ extern "C" {
 int acClosesocket(int socket);
 int TCPConn_LogError(int result, int socket, const char *message);
 int TCPConn_FreeTxBuffer(void *buffer);
-extern const char lbl_806D31B8[6];
 }
 
 class PcbConn {
@@ -630,7 +631,7 @@ public:
             if (m_socket >= 0) {
                 result = acClosesocket(m_socket);
                 if (result < 0) {
-                    TCPConn_LogError(result, m_socket, lbl_806D31B8);
+                    TCPConn_LogError(result, m_socket, "close");
                     ++m_retry;
                     if (m_retry < 4) {
                         return;

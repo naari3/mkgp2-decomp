@@ -1,4 +1,7 @@
+/* Transparent draw list, 0x8006609C..0x80066350: the slot pool and the
+ * registration of an archive's draw nodes. */
 #include "game/types/DrawNode.h"
+#include "game/types/TDrawEntry.h"
 struct DrawRoot { DrawNode* nodes; };
 struct DrawArchive { void* a; void* b; DrawRoot** roots; };
 #include "game/types/TDrawSlot.h"
@@ -6,6 +9,7 @@ extern "C" {
 extern TDrawSlot g_transparentDrawSlots[32];
 extern unsigned char g_transparentDrawActive;
 extern int g_sceneDrawListNextId, g_transparentDrawHead;
+unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
 extern char lbl_8030E588[];
 void* Archive_GetCurrent(void*);
 DrawArchive* HSD_ArchiveGetPublicAddress(void*, const char*);
@@ -62,4 +66,26 @@ extern "C" void SceneDrawList_Reset() {
         g_transparentDrawHead=0;
         g_transparentDrawActive=0;
     }
+}
+
+/* Set up the 32 transparent-draw slots (stride 0x14): each gets a
+ * `new TDrawEntry` (operator new = Alloc, constructor =
+ * TransparentDraw_ResetEntry through tools/extab_user_renames.json). */
+extern "C" void DMAChannelManager_Init(void) {
+    int i;
+
+    if (g_transparentDrawActive == 1) {
+        return;
+    }
+    for (i = 0; i < 0x20; i++) {
+        if (g_transparentDrawSlots[i].owner != -1) {
+            g_transparentDrawSlots[i].owner = -1;
+            g_transparentDrawSlots[i].state = 5;
+        }
+        g_transparentDrawSlots[i].entry = new TDrawEntry;
+    }
+    DMAChannelManager_Init_data_806CEF20 = 8;
+    g_sceneDrawListNextId = 0;
+    g_transparentDrawHead = 0;
+    g_transparentDrawActive = 1;
 }

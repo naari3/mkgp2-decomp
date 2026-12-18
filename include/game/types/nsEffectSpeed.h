@@ -53,5 +53,6 @@ struct SpeedInitOwner {
     SpeedScaleHolder scale;
     SpeedMueHolder mue;
     SpeedInitOwner(void *);
+    ~SpeedInitOwner();
 };
 #endif

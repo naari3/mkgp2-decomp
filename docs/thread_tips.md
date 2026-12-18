@@ -2038,3 +2038,446 @@ SetActiveCamera and BackupBuffer_InitAsTexture that nothing calls. mwld drops
 its code and its exception table; its literals stay in the pool. It is in the
 source as `BackupBuffer_Unused`, marked ASSUMED. Check this first whenever a
 pool has constants ahead of the first function that could use them.
+
+### QuadFrame.cpp, CourseEnvironment.cpp (2026-12-18)
+
+- Both own their pool now, each with an ASSUMED dropped function in front
+  (QuadFrame: 0.0f, 1.0f ahead of the midpoints' 0.5f; CourseEnvironment: 0.0f
+  ahead of the "jobj.h" strings its first function reaches first).
+- ObjectChain_RenderInZRange was a hand-written copy of the compiler
+  expanding the function into itself four levels deep; it is marked as a
+  fakematch now. The natural recursive form with `inline` jobj.h helpers
+  reproduces size, depth and which helper each level calls, and is 20 lines
+  off (r27/r28 of the outer level). The inliner's depth is on a knife's edge
+  there: one extra expression node (`!= 0`, a `const`) drops a level.
+  Variants tried are in the function's comment.
+- Camera_Create.cpp (clShadow, `-inline deferred`) is NOT this case: the
+  target pools Exec's own 100/90000/15/-10/10 first and the timer's 1e6f only
+  after the constructor's "shadow" string, although Exec's code loads 1e6f
+  first. A dropped function can only add entries in front, so something else
+  delays the timer's constant; moving the ScopedTimer include does nothing.
+
+### own_pool in 0x80140000..0x801D0000 (lane 3, 2026-12-18)
+
+Done: clFlowTitle_PollEntry, clPacnflower (its pool starts with an 8-byte
+`const float sPacnflowerRot[2]` read through a pointer like sPacnRot),
+clMRAirShip (its JObj assert header aliased mapobject's "jobj.h"/"jobj"
+labels with #defines; plain literals now) and mapobject.
+
+- **New literals renumber `@N` keys that own_pool refuses to carry over**
+  ("rename key @N names a pool object"). Commit the source change on a
+  scratch commit, compile the unit before and after into scratch dirs, map
+  each data `@N` key by (section, offset), apply the map to the unit's json
+  block (text edit, all keys at once), run `extab_renumber.py --write`, then
+  own_pool again. own_pool only runs on a clean tree.
+- **Shift-JIS labels** (`const unsigned char lbl_x[8] = {0x83, 0x79, ...}`)
+  are plain literals in UTF-8 source (`"ページ"`, `"%03d勝"`); sjiswrap
+  converts them. own_pool only handles ASCII, so replace them by hand first.
+- **Open: strings and floats of one call pool in the other order.** In every
+  test here (GC/1.3 to 2.7, with or without `-inline deferred`, variadic or
+  not, float operand in an earlier statement or not) MWCC pools a
+  statement's string literals before its float constants:
+  `Draw(l, "5/5", 388.0f + x, ...)` gives `"5/5", 388.0`. The target pools of
+  clCSSceneCardBrowse and clCSSceneNextRace have the floats first (`388.0,
+  "5/5"`, `436.0, 114.0, "page"`), with identical code. Not solved; most of
+  the remaining "order of literals" failures in this range are this.
+- clCSSceneNextRace: "%s　%s" and "%d00円"; clCSSceneCardBrowse: "ページ",
+  "勝", "敗", "%03d戦", "%03d勝" (also blocked by the order above).
+  RaceVoice.c's `lbl_806D97E8` is a `VoiceList3` local initialiser
+  (`VoiceList3 backList = {{0x26E, 0x26F, 0x270}};` in the `default:` block
+  matches the text), but the target pool has it first and 8.0f right after
+  1000.0f, so the file's function order differs from the original.
+- clItemboxCheck_FindWithinRadiusXZ with literals swaps the registers of the
+  hoisted 0.0f and pos->z (f29/f30); no declaration or assignment order of
+  the four locals fixes it.
+- CourseMarker.cpp: the target pool begins 1.0f, 0.0f (the constructor's
+  clNormal3D_SetScale arguments, reversed) although the constructor is after
+  Draw and Update in the text; not explained.
+- **"text differs" after own_pool, two loads swapped:** `t = frame + 1.0f;
+  frame = t;` with a literal loads the constant first; the target (field
+  first) comes back with the compound form `t = (frame += 1.0f);`
+  (clRBBubble, clKPChara: all four frame steps).
+- **`1.0f * r + 0.0f` folds away** once the labels become literals; inside an
+  inline helper with the constants as arguments it does not (clWCBlossom:
+  VelocityRandom/SpinRandom/PhaseRandom next to the existing PositionRandom).
+- **Probe results for the string/float order** (GC/2.6, -rostr): a string is
+  pooled when its statement is built, a float constant when its load is
+  generated. A float computed in an earlier statement into a local that is
+  used more than once pools before a later statement's string (`z = x * 4.0f;
+  Draw(l, "D", z, z, a)` gives 4.0, "D"); used once, the computation is
+  folded into the call and pools after the string. An inline wrapper around
+  the call changes nothing. So the target's `388.0, "5/5"` points at a value
+  the original computed ahead of the call and used again; not found yet.
+
+- **Later the same day: clFlowClass, RaceHudResultTA, ResultFxScene and
+  clFlowChara landed.** What the pool order needed:
+  - The order is not the load order. ResultFxScene loaded 30.0 before 1.0
+    in `(1.0f - t / 30.0f)` but pooled 1.0 first. RaceHudResultTA needed
+    `t = 1.0f - Saturate_Double((x - 10.0f) / 25.0f, 0.0f, 1.0f)` (1.0 before
+    25.0) where the old source had `320.0f * (1.0f - t)` later.
+  - The arguments of an inline call pool right to left, those of a real call
+    left to right: `SetScreenPos(m, Lerp(320.0f, ..), Lerp(300.0f, ..))`
+    gives 300, 320 with an inline Lerp, 320, 300 written out.
+  - A local used in several statements pools its constant in its own
+    statement (ResultFxScene: `r = t / 30.0f;` shared by the scale and both
+    Lerps; CSE had already merged the division in the target code). In the
+    inline, `d = b - a; return d * r + a;` keeps the target fmadds operand
+    order where `(b - a) * r + a` swaps it.
+  - A constant that sits between two functions' constants and is first used
+    in a third one is a function the linker dropped. clFlowChara's 0.36
+    (between CharaSelect_SetupCharacterDisplay and FrameSet_SetSprite, which
+    the deferred compile emits last-defined first) came back as an ASSUMED
+    `CharaSelect_SetupModelMatrix` defined between them and inlined into
+    Update; Update matched after declaring its three matrices
+    `scale, rotation, translation`.
+  - Named pool entries (FLOAT_ARROW_SCALE and the like in symbols.txt) are
+    literals too; replace them before own_pool, which refuses a named label.
+    Exception: `(int)FLOAT_NAMCAM_LEFT` in clFlowNamcam converts at run time
+    (fctiwz), which a literal folds away, so those four stay data defined in
+    the unit. clFlowNamcam still fails: the target pools 240, 0.0, 1.0 right
+    after Draw's double, which no function in the file explains.
+  - Not solved: clCSSceneTest (`Draw2D_TextF1(text, ">", 70.0f, 24.0f * (cursor
+    + 1) + 50.0f)` pools 70, 50, 24 before ">"), clCSPartsTARanking (the
+    inline `new Cursor` in both constructors' initialiser lists pools 394
+    after the bodies' 9.0 and 16.0), clFlowEntry (target pool order follows
+    no function order).
+  - Second pass, lane 3 (2026-12-18 evening):
+    - The RTTI type name can open a unit's .sdata2 (`"clFlow"` at 0x806D9880
+      before clFlow's floats). Only the class's typeinfo in .sdata points at
+      it. `own_pool.py UNIT --lo 0x806D9880` starts the pool there, and the
+      read check now counts relocations from data sections too.
+    - Japanese texts in a table: decode the byte arrays as cp932 and write
+      UTF-8 literals (sjiswrap converts back). resultscene_nm1's popup texts
+      and clCSSceneNextRace's `"%s　%s"` / `"%d00円"` came out byte-identical.
+    - Same unsolved shape as clCSSceneTest: clCSSceneNextRace pools
+      `Draw2D_TextF1Alpha(0, "%s　%s", 185.0f, 93.0f, ...)` as 185, 93 and
+      then the string; every source form tried (inline wrapper with the
+      string inside or as a later parameter, a `fmt` local, float locals
+      hoisted, double literals) pools the string first.
+    - resultscene_nm1 (`-inline deferred`): moving ChoicePanel_Draw to the
+      end of the file moved its constants to the front of the pool, and
+      moving it up moved them back. No order of the whole file is known yet.
+    - A zero-initialised local aggregate (`TextBuffer buf = {0};` in an
+      inline helper, one template however often it is expanded) is emitted
+      before the unit's string literals in .rodata. DbgMenu's target has the
+      console's file name and message in front of the template, so those two
+      stay in autodata (0x80376E10..0x80376E38): the console part was
+      probably its own TU, miyazakiconsole.cpp.
+    - `__sinit_<file>` needs a place in the unit's tools/extab_order.json
+      entry when a static initialiser unit is joined back (resultscene: last).
+
+### "padding inside the pool" is not a dead end (2026-12-18)
+
+`tools/own_pool.py` stops with "padding inside the pool at +0x.." when a float
+is followed by a double (4 bytes of alignment between them) and the target
+has that gap too. The gap only closes at link because the rename step
+rewrites the symbol table and drops the double's alignment record. Run with
+`OWN_POOL_PADOK=1`, then add `"#preserve_comment": "1"` as the first key of
+the unit's entry in tools/extab_user_renames.json (PCBCheck.c, KartItem.c).
+
+KartItem.c with literals: `obj->turnTransition + 0.1f` loads the constant
+before the member; the target loads the member first. A local
+`float step = 0.1f;` (next to the `float limit` that was already there)
+gives the target order. Same for `obj->turnBlend + 0.045f`. PCBCheck.c had
+leftover `#define lbl_X lbl_X` aliases from old merges; they only blocked the
+tool.
+
+### ItemEffectBus.c, ShadowBillboard.c (2026-12-18)
+
+- ItemEffectBus.c owns 0x806D34B0..0x806D3578. The pool is Init's 0.0f and
+  then named constants, so they are defined in the file right after
+  ItemEffectBus_Init: `const ItemEffectMask` (unsigned long long, always
+  read from memory) and four 32-bit event bits. Those four are the open
+  point: a visible `const unsigned int` is folded into `li`, a constant
+  defined after its use goes to .sdata, and the target reads them from
+  .sdata2. A one-member struct does that (ASSUMED, in the source). The
+  objects still carry their `lbl_` names; `lbl_806D34B0` was never an
+  `unsigned int`, it is the 0.0f literal.
+- ShadowBillboard.c: 25 `extern unsigned int lbl_...` lines named pool
+  entries nothing in the file uses (the code already has literals); removed.
+  With every label a literal the pool is still out of order. Target:
+  0.5f, 1, -1, 0, 0.1, deg-to-rad double, then 70, 0.6, the square root's
+  doubles, then 180, pi double, 15, 90, and only then 0.05 ... Ours starts
+  with 70, 0.6 (the first function) and has 180/pi/15/90 and the first group
+  spread further back. So one function that uses all of the first three
+  groups is generated first in the original, or a dropped one stands in
+  front (it would need 0.5f, 1, -1, 0, 0.1, deg-to-rad AND explain why
+  180/pi/15/90 come early). Not solved.
+
+### EffectSpeedAction_SpeedScale_Dtor.cpp, PcbListener.c (2026-12-18)
+
+- The effect-speed file (`-inline deferred`, generated last function first)
+  owns 0x806D2C40..0x806D2C50. Its pool starts with Start()'s 60.0f although
+  the two Reset() functions are generated before the surviving starters: an
+  ASSUMED dropped third starter at the END of the file (first generated).
+- PcbListener.c, not solved: with `-rostr` and literals the five error names
+  come out in use order (close, open, bind, listen, accept); the target has
+  accept, listen, bind, close, open. The order of the helper definitions
+  does not matter (expansion order decides). Neither plain reversal nor
+  "last referred first" gives close before open.
+
+### KartAudioChannel.c: eight units, one class (12-18)
+
+`tools/join_units.py` output does not compile when the pieces declared the
+same thing differently (`SoundMgr_PlaySE` returning int and void, a table as
+`int[26]` and as `SurfaceSE[13]`, `Vec` and `Vec3`). Recipe that worked: move
+the .rodata tables to the top of the file with their best type, delete every
+later `extern`/`#include`, keep one prototype block (the first declaration
+seen is the one that was in effect, so keep that one), then fold the per-unit
+struct views (`AudioChannel`, `SoundObj`, `KartItemAudio`) into the header
+type. `#pragma exceptions on/off` between the functions stay where they were.
+
+### Static initializer units end their file (12-18)
+
+A unit that is only `__sinit_*` plus an inline destructor is the END of the
+file before it, not a file of its own: Profiler.c + Cleanup_DtorMinimal.cpp
+became Profiler.cpp and the `#pragma force_active` hack went away (the
+file's other functions keep the object alive). After such a join rename the
+`__sinit_<file>_cpp` symbol in symbols.txt, and fix the non-extab `@N` keys
+in extab_user_renames.json by hand (`"@3": "..._bss_..."` was `@21` after the
+join; extab_renumber only redoes the `@etb_/@eti_` ones). A unit built by the
+plain rule (no `extab_padding=`) gets NO renames at all: keep
+`extab_padding=b""` on a joined unit that has rename keys.
+
+Done the same day for StrPcbDevice.c + Clamp.c + StrPcb_RegisterAtExitCleanup.cpp
+(hand join, the flags differ so join_units.py refuses):
+- The two tick stamps are `Stopwatch` globals defined in the file (declared
+  in StrPcb.h inside `#pragma cplusplus on`; C regions use `.m_start`).
+- Saturate_Double / Saturate_Int / Clamp_Int stand after the file's inline
+  destructor: header functions of a `-sym on` file (game/Clamp.h, included
+  after StrPcbLifetimePrivate.h). `-inline deferred` emits a header's
+  functions last to first, so the header lists them in reverse.
+- With the definitions visible MWCC auto-inlined them into StrPcb_Init,
+  OutputTick and SetIntensityMode. The file was built WITHOUT automatic
+  inlining: `-inline noauto` before `-inline deferred` restores the calls and
+  nothing else changed (the file's own helpers are all `inline`).
+
+### Header-defined members of a `-sym on` file (12-18)
+
+PCMtxBuf_Dtor.c was a one-function unit right after ShadowBillboard.c. With
+`-sym on` a function defined in a header goes to that header's own .text
+after the file's functions, one section per header in include order. Writing
+the destructor inline in the class inside ShadowBillboard.c put it BEFORE
+Mtx34_Orthonormalize (which comes from Mtx34Orthonormalize.h); moving the
+class to its own header included later (game/types/PCMtxBuf.h) put it after,
+as in the target. So a small weak function after a `-sym on` file is a hint
+for "inline member of a class from a later header".
+
+Joined later the same day: PlayCamera_ShakeSpinDtors.c and
+FinalLapCoinJump_SetEnable.c are the first functions of the play camera file
+(ShadowBillboard.c, playcamera.cpp in the original). The setter's object is
+CarObject +0x38, the camera (CoinJumpFlasher_Toggle passes it), and it writes
+the camera's flag18/flag19. The two destructors are real out-of-line C++
+destructors now (`PCShake::~PCShake() {}`), with the member classes defined
+at the top of the file.
+
+### Not solved: dtor_80036988 after Terrain.c (12-18)
+
+StrPcb_988.c is TerrainStepper's destructor (Terrain_RaycastWall's exception
+table names it). Tried to let Terrain.c emit it:
+- as it is (`~TerrainStepper() {}` inline, no -sym on): the weak copy comes
+  out right after Terrain_RaycastWall, mid-file; the target has it after the
+  file's last function.
+- with `-sym on` (class in a header): text lands at the end as in the
+  target and main.dol is 12 bytes off, all in extab/extabindex: the
+  destructor's entry is generated after RaycastWall's, the target has it
+  LAST. Would match with an extab_order entry, not taken.
+- implicit destructor (members with an empty destructor): still emitted
+  mid-file, and RaycastWall grows by 8 bytes.
+The neighbour StrPcb.c (dtor_80036E40) is the empty destructor of the common
+vector class (30 rename keys point at it); QuadFrame.cpp's target object
+does not refer to it, so it may be a one-function file of its own.
+
+### join_units.py follow-ups (12-18)
+
+Two things the tool did not carry over, both now handled by it:
+`extab_padding=` (it took the last unit's; a joined unit without it is built
+by the plain rule and gets no renames at all, so the link fails on the
+renamed constructors) and the stem lists in configure.py (`DATA_ALIGN4_TUS`:
+ItemBox_ProcessPickup's entry had to name ItemSelect, otherwise .data moves
+by 4 bytes). If you rename the joined file afterwards, rename the list entry
+too. A base class with its own vtable, name string and RTTI copy is its own
+file even between two units with the same flags (JvsInputStubs.c is now
+clInputInterface.cpp, not part of clInputJAMMA.cpp).
+
+### nsEffectSpeed.cpp (was EffectSpeedAction_SpeedScale_Dtor.cpp) (12-18)
+
+C7SpeedOwners_Dtor.cpp, the unit before it, was SpeedInitOwner's destructor
+(same layout: 0x20 bytes of state and two owning pointers). The file is
+`-inline deferred`, so the function at the lowest address is the LAST one in
+the source: `SpeedInitOwner::~SpeedInitOwner() {}` after the two action
+destructors matched at once. When a small unit sits right before a deferred
+file, try it as that file's last definition.
+
+### EffectState.cpp was the head of EffectSteering.c (12-18)
+
+Its three functions read inputMode (0x1C), the input listener (0x20) and the
+output value (0x44) of the nsEffectSteering owner, i.e. ESDtor's layout, and
+stand right before EffectSteering_InitForDelay. They are now the first
+functions of EffectSteering.c, written on ESDtor; EffectState.h and
+EffectResource.h are gone (KartDriver.h keeps the opaque `struct EffectState`
+tag for its pointer).
+
+### Original file names from strings; tools/rename_unit.py (12-18)
+
+`python3 -I tools/rename_unit.py game/Old.cpp game/New.cpp` renames a unit
+everywhere it is keyed (configure.py line and stem lists, splits.txt,
+extab_user_renames.json key, data_order.json, the `__sinit_` symbol).
+Renamed from names the binary itself holds (assert, debug print and
+placement-new strings): Camera_Create.cpp -> shadow.cpp, InputCmd.cpp ->
+cmd.cpp, nsEffectSpeed.cpp -> ef_speed.cpp; SceneRender.cpp -> callback.cpp
+by analogy (ASSUMED). Still to rename: ShadowBillboard.c is playcamera.cpp
+(needs its C parts wrapped first), auto_ONKARTHIT_block.c is car.cpp,
+clFlowCourse.cpp is flow_course.cpp and csAnim.c is csAnim.cpp (other lanes).
+
+### An autodata string right before a unit's .rodata is usually that unit's
+
+`rodata_802EDD30.c` held three things that each belonged to a neighbour:
+the second zero vector of KartAudioChannel.c plus two format strings no code
+uses (a dropped debug print, written back as ASSUMED; the file needs `-rostr`
+for them), the two error strings of cmd.cpp, and the one error string of
+EffectSteering.c. Signs to look for: the autodata range touches the unit's
+own `.rodata` range, and the code reaches the string through an
+`extern ... lbl_XXXX[]`. A `"#align4": ".rodata"` key in
+`tools/extab_user_renames.json` is the same thing seen from the other side:
+it was only there because the unit's first string had been cut off, and it
+must go when the string comes back. Removing a declaration shifts every
+`@N`; stale non-extab `@N` keys (jump tables, RTTI strings) then rename the
+wrong objects, so delete them (they are cosmetic) before `extab_renumber`.
+
+### More autodata blocks handed back (12-18)
+
+clItemBox.cpp: its eight strings are plain literals (`-rostr`); the
+`strings + 0x64` base arithmetic was only the compiler's pooled addressing
+written out by hand. PathCursor.c: the 16-byte zero block is the local
+`Vec3 pos = { 0.0f, 0.0f, 0.0f }` initializer. cmd.cpp: `g_inputJumpMode[2]`
+was one `static int s_jumpMode` plus padding.
+
+clDrawManager.cpp (`sdata2_806D2F20.c`: 1000, 0, 10, 1, 1e6), done later
+the same day: with literals the pool came out 0, 1000, ... because deferred
+mode compiles the file from its end and the DrawNode constructor (0 first)
+is reached before the clDrawManager constructor. In-class inline
+constructors give the right pool but land after the manager's constructor
+in .text. What fits both is a function of its own for the four range
+assignments, defined after the two constructors (so compiled before them):
+the constructor inlines it and the linker drops the copy. It is marked
+ASSUMED (`clDrawManager::SetDefaultRange`).
+
+### Network units and model.c strings (12-18)
+
+TCPConn.c owns the state-name table (`g_pcbConnStateNames`, .data
+0x803FE400), its eleven 8-byte names in .sdata2 and "PROCESS_ERROR", which
+had been parked at the end of PCBCheck.c's .rodata. model.c owns its five
+class-info and assert strings. All three files need `-rostr`; strings of up
+to 8 bytes land in .sdata2 with it.
+
+String order in PcbListener.c and PcbConn.c (solved). Target .sdata2:
+listener `accept, listen, bind, close, open`; connection `select, connect,
+close, open, send`. With `static inline` step helpers the compiler numbers
+the strings when it expands them, in the order the poll function's switch
+reaches them (`close, open, bind, listen, accept`), whatever the order of
+the definitions. **A string (and a float constant) gets its place when the
+function holding it is compiled.** So the steps are ordinary `static`
+functions, defined in the order of the strings and before the first later
+user (in PcbConn.c before the function that says "send"): `-inline auto`
+still puts each into the poll function, the out-of-line copies come out in
+the object, and the linker drops them because nothing refers to them. Code
+bytes of the poll function do not change. When a pool or string order
+cannot be had with inline helpers, look for helpers that were plain
+functions.
+
+Terrain.c pool (0x806D2380: 2, 0, 1, 1e6, 2^52, -1e5, 1e12, 0.5, 3): with
+literals ours starts 1e6, -1e5, 1e12, 0, 1, 2^52, 0.5, 3, 2. The target
+numbers 2.0 (only Terrain_StepAndResolve uses it) first and the timer's
+1e6 with its int-to-float constant before the ground-height sentinel, so
+some inline helpers (stepper move, segment test, ScopedTimer) were seen by
+the compiler before the first function of the file; likely a header with
+inline members. Same family as the TerrainStepper destructor unit.
+
+### .rodata 0x802E9800..0x802E9898 (12-18)
+
+clRom.cpp owns its two strings (`-rostr`), StrPcbDevice.c its effect table,
+intensity scales and the two "result code" strings. The 16 bytes between
+them (0x802E9828) stay in an autodata unit: they are Terrain_WallEdgeTest's
+zero segment, which Terrain.c reaches through a non-const `static` renamed
+to the extern (a local `TerrainSegment seg = { 0 }` copies the four words
+before loading the index; the target loads the index in between, with
+`lwzu`).
+
+### Metrics.c owns the profiler slot names (12-18)
+
+The 48 slot names (.rodata 0x802E9968, six short ones in .sdata2
+0x806D2448) and their pointer table are one file-scope
+`static const char *const s_metricNames[]` at the top of Metrics.c
+(`-rostr`). Inside Profiler_DrawBar the table's short strings come after the
+file's float constants; at file scope they come first, as in the target.
+
+Not solved, shadow.cpp pool (0x806D24A8: 100, 9e4, 15, -10, 10, "shadow",
+1e6, 2^52, "0", 0): with literals ours starts with 1e6, because Exec's early
+`return` expands the timer's destructor before the first own literal, and
+"shadow" (only the constructor's inline accessors say it) comes after 2^52.
+The target numbers Exec's own five floats, then "shadow", then the timer's
+1e6. Scratch tests (deferred or not, divisor in the destructor or in a
+nested inline) always number the early expansion first.
+
+### LakituStart.cpp and KartItem.c small data (12-18)
+
+LakituStart.cpp defines its seven tuning floats (.sdata 0x806CEDB8;
+`lbl_806CEDBC` is `g_lakituStartEndFrame`, `g_lakituStartInitScale` is one
+float plus padding) and the six lamp joint names as a pointer table with
+literal strings. KartItem.c defines the five `g_jointName*` pointers
+(0x806CEDD8) right after the strings they point at. Three autodata units
+gone.
+
+### Shared speed table, `game/speed_curves.h` (12-18)
+
+Lane 3 defined the 255-float table once (c900f1428). Converted here: the
+plain copies (clGameBattle, clEzTop, KartItem, clCGameDemoKP,
+clFlowKart_Init) and the copies with three zero floats before or after
+(clCGameMR, clDNFlash, clDNStartDino, EnemyFace: after; clCGameDN,
+CoinMilage, clDNStartCamera: before), where the zeros became a separate
+`static const float sUnusedZero[3]` (ASSUMED). `/tmp`-style finder: pack the
+255 floats big-endian and search every built object's .rodata; the symbol
+covering the hit and its size tell which kind of copy it is. Still to do:
+copies that are the base of a string pool or part of a bigger object
+(GabyouItemHeld/Update, CoinSystem, clCGameDK, DrawEffectSpriteFx,
+TaMode_FrameUpdate, EnmyFaceEffect, clCSSceneAccoladeTA) and
+PlayerData_GrantItem, whose copy other units name.
+
+GabyouItemUpdate.cpp and GabyouItemHeld.cpp (12-18): the table was also the
+base of `names + 0x428` style string offsets. With the header included at
+the top, `-rostr` and the strings as literals (in Held also the 132-byte
+radii table as the local initializer it is) the compiler lays out the same
+.rodata and addresses it the same way; the autodata units after them start
+later now (rodata_8032FA10.c, rodata_8032EFF0.c). Both old units were in
+`src/game/autodata/align4.txt` because they began at a 4-byte boundary; the
+shrunk ones begin at an 8-byte one, so their lines are removed. Renaming the
+lines instead made the clean build 8 bytes short in .rodata while the
+incremental build still matched: an autodata object is only re-aligned when
+it is recompiled, so after touching align4.txt delete the object (or build
+clean) before trusting cmp.
+
+Speed table, second round (12-18): CoinSystem.c (table, three zeros, three
+model names as literals), clCGameDK.cpp (table, three zeros, ten unread
+ids), EnmyFaceEffect.cpp (three zeros, table, an unread size and four
+corners; the corner value is 7.2000003f, one step above 7.2f). Left for
+their owners because the table there is the anchor of a whole pool that
+several functions or units reach by offset: DrawEffectSpriteFx.c
+(RibbonRodata / CarrotRodata views), TaMode_FrameUpdate.cpp (namespace
+views), PlayerData_GrantItem.c (card_pack, card_unpack, PlayerData.c and
+PlayerData_LoadFromCard.cpp name its copy: one original file split in
+five), clCSSceneAccoladeTA (0x660-byte object in an .inc).
+
+## Small .sdata objects moved to their owners (12-18)
+
+`g_coinAlternatingSe` (CarObject_Head.c), `g_itemBoxBoundChannel`
+(clItemBox.cpp), `g_multiItemByCount` (ItemSelect.c, .data),
+`PlayCamera_Init_data_806CEEF0` (ShadowBillboard.c), `g_soundDirLookahead` /
+`g_soundDirLastSegment` (CalcSoundDirection.c),
+`DMAChannelManager_Init_data_806CEF20` (SceneDrawList.cpp) and
+`g_sineLutIndexMask` (LUT_Trig.c) are now defined in the unit that uses them.
+The recipe: definition in the source, a `.sdata` (or `.data`) range for the
+unit in splits.txt (keep the section lines in address order), the symbol's
+size in symbols.txt cut to the real object size (the autodata size included
+the padding), autodata file removed. Only the card names are left in
+`autodata/sdata_806CEF28.c`.

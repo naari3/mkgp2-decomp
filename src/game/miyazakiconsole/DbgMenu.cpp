@@ -13,13 +13,12 @@ extern "C" {
 extern Menu *g_dbgMenuRoot;
 extern Menu *g_dbgMenuTop;
 extern Menu *g_dbgMenuPopup;
-extern unsigned char lbl_806CFBA0;
-extern unsigned char lbl_806CFBA1;
-extern int lbl_806D1664;
-extern unsigned int lbl_806D1668;
-extern int lbl_806D166C;
-extern int lbl_806D1670;
-extern const TextBuffer lbl_80376E38;
+extern unsigned char g_dbgMenuPopupAtCursor;
+extern unsigned char g_dbgMenuActive;
+extern int g_dbgMenuBlinkTimer;
+extern unsigned int g_dbgMenuRepeatTimer;
+extern int g_dbgMenuX;
+extern int g_dbgMenuY;
 char *strncat(char *, const char *, unsigned long);
 void DbgConsole_Printf(int, int, const char *, ...);
 void *GetInputManager();
@@ -77,10 +76,10 @@ extern "C" void DbgMenu_Update(void) {
     if (g_dbgMenuRoot == 0) {
         return;
     }
-    if (++lbl_806D1664 > 30) {
-        lbl_806D1664 = 0;
+    if (++g_dbgMenuBlinkTimer > 30) {
+        g_dbgMenuBlinkTimer = 0;
     }
-    if (lbl_806CFBA1 != 0) {
+    if (g_dbgMenuActive != 0) {
         if (g_dbgMenuPopup != 0) {
             switch (DbgMenu_ReadInput(g_dbgMenuPopup)) {
             case 1: {
@@ -114,27 +113,27 @@ extern "C" void DbgMenu_Update(void) {
     }
 }
 
-#define REPEAT() (++lbl_806D1668 > 15 && lbl_806D1668 % 5 == 0)
+#define REPEAT() (++g_dbgMenuRepeatTimer > 15 && g_dbgMenuRepeatTimer % 5 == 0)
 
 extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
     clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
 
     if (in->IsPressed(0x10)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 5;
     } else if (in->IsHeld(0x10)) {
         if (REPEAT()) {
-            lbl_806D1664 = 0;
+            g_dbgMenuBlinkTimer = 0;
             return 5;
         }
     } else if (in->IsPressed(0x20)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 6;
     } else if (in->IsHeld(0x20)) {
         if (REPEAT()) {
-            lbl_806D1664 = 0;
+            g_dbgMenuBlinkTimer = 0;
             return 6;
         }
     } else if (in->IsPressed(0x40)) {
@@ -144,8 +143,8 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             } else {
                 m->cursor = m->count - 1;
             }
-            lbl_806D1664 = 0;
-            lbl_806D1668 = 0;
+            g_dbgMenuBlinkTimer = 0;
+            g_dbgMenuRepeatTimer = 0;
             return 7;
         }
     } else if (in->IsHeld(0x40)) {
@@ -155,7 +154,7 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             } else {
                 m->cursor = m->count - 1;
             }
-            lbl_806D1664 = 0;
+            g_dbgMenuBlinkTimer = 0;
             return 7;
         }
     } else if (in->IsPressed(0x80)) {
@@ -165,8 +164,8 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             } else {
                 m->cursor = 0;
             }
-            lbl_806D1664 = 0;
-            lbl_806D1668 = 0;
+            g_dbgMenuBlinkTimer = 0;
+            g_dbgMenuRepeatTimer = 0;
             return 8;
         }
     } else if (in->IsHeld(0x80)) {
@@ -176,39 +175,39 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             } else {
                 m->cursor = 0;
             }
-            lbl_806D1664 = 0;
+            g_dbgMenuBlinkTimer = 0;
             return 8;
         }
     } else if (in->IsPressed(0x1)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 1;
     } else if (in->IsPressed(0x2)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 2;
     } else if (in->IsPressed(0x4)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 3;
     } else if (in->IsPressed(0x8)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 4;
     } else if (in->IsPressed(0x100)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 9;
     } else if (in->IsPressed(0x200)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 10;
     } else if (in->IsPressed(0x400)) {
-        lbl_806D1664 = 0;
-        lbl_806D1668 = 0;
+        g_dbgMenuBlinkTimer = 0;
+        g_dbgMenuRepeatTimer = 0;
         return 11;
     } else {
-        lbl_806D1668 = 0;
+        g_dbgMenuRepeatTimer = 0;
     }
     return 0;
 }
@@ -218,10 +217,10 @@ extern "C" void DbgMenu_DrawAll(void) {
     if (g_dbgMenuRoot == 0) {
         return;
     }
-    if (lbl_806CFBA1 != 0) {
+    if (g_dbgMenuActive != 0) {
         if (g_dbgMenuPopup != 0) {
-            DbgMenu_Draw(g_dbgMenuTop, lbl_806D166C, lbl_806D1670, 0);
-            if (lbl_806CFBA0 != 0) {
+            DbgMenu_Draw(g_dbgMenuTop, g_dbgMenuX, g_dbgMenuY, 0);
+            if (g_dbgMenuPopupAtCursor != 0) {
                 unsigned int n = g_dbgMenuTop->count;
                 int line;
                 if (n < 9) {
@@ -233,12 +232,12 @@ extern "C" void DbgMenu_DrawAll(void) {
                 } else {
                     line = 4;
                 }
-                DbgMenu_Draw(g_dbgMenuPopup, lbl_806D166C + 2, lbl_806D1670 + line + 3, 1);
+                DbgMenu_Draw(g_dbgMenuPopup, g_dbgMenuX + 2, g_dbgMenuY + line + 3, 1);
             } else {
-                DbgMenu_Draw(g_dbgMenuPopup, lbl_806D166C + 2, lbl_806D1670 + 2, 1);
+                DbgMenu_Draw(g_dbgMenuPopup, g_dbgMenuX + 2, g_dbgMenuY + 2, 1);
             }
         } else {
-            DbgMenu_Draw(g_dbgMenuTop, lbl_806D166C, lbl_806D1670, 1);
+            DbgMenu_Draw(g_dbgMenuTop, g_dbgMenuX, g_dbgMenuY, 1);
         }
     }
     for (m = g_dbgMenuRoot; m != 0; m = m->child) {
@@ -250,7 +249,8 @@ extern "C" void DbgMenu_DrawAll(void) {
 
 #pragma push
 #pragma use_lmw_stmw on
-static inline void DrawBorderFrame(TextBuffer &buf, int x, int y, int lines) {
+static inline void DrawBorderFrame(int x, int y, int lines) {
+    TextBuffer buf = {0};
     int col;
     int row;
     for (row = 0; row < lines; row++) {
@@ -269,20 +269,17 @@ static inline void DrawBorderFrame(TextBuffer &buf, int x, int y, int lines) {
     }
 }
 extern "C" void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim) {
-    const char *strings = lbl_80376E38.text;
     if (m->count == 0) {
-        TextBuffer buf = lbl_80376E38;
-        DrawBorderFrame(buf, x, y, 4);
-        DbgConsole_Printf(x+22, y, strings+0x100);
+        DrawBorderFrame(x, y, 4);
+        DbgConsole_Printf(x+22, y, "[0000/0000]");
         DbgConsole_Printf(x+1, y+1, m->title);
-        DbgConsole_Printf(x+2, y+2, strings+0x10c);
+        DbgConsole_Printf(x+2, y+2, "None Item...");
     } else {
         unsigned int start = 0;
         int lines;
         lines = (m->count < 9 ? m->count : 9) + 3;
-        TextBuffer buf = *(const TextBuffer *)strings;
-        DrawBorderFrame(buf, x, y, lines);
-        DbgConsole_Printf(x+22, y, strings+0x11c, m->cursor+1, m->count);
+        DrawBorderFrame(x, y, lines);
+        DbgConsole_Printf(x+22, y, "[%04d/%04d]", m->cursor+1, m->count);
         if (m->count > 9) {
             if (m->cursor < 4) start=0;
             else if (m->cursor+4 >= m->count) start=m->count-9;
@@ -298,7 +295,7 @@ extern "C" void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim) {
             if (item != 0) {
                 if (i>=start && i<start+9) {
                     if (i==m->cursor) {
-                        if (lbl_806D1664<=15 || !dim) DbgConsole_Printf(x+1, top+i-start, ">");
+                        if (g_dbgMenuBlinkTimer<=15 || !dim) DbgConsole_Printf(x+1, top+i-start, ">");
                     }
                     DbgConsole_Printf(x+2, top+i-start, item->name);
                 }
@@ -307,7 +304,6 @@ extern "C" void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim) {
         }
     }
 }
-#pragma pop
 
 extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char flag) {
     if (g_dbgMenuRoot == 0) {
@@ -318,7 +314,7 @@ extern "C" Menu *DbgMenu_OpenPopup(const char *name, unsigned char flag) {
         g_dbgMenuPopup = 0;
     }
     g_dbgMenuPopup = new Menu(name);
-    lbl_806CFBA0 = flag;
+    g_dbgMenuPopupAtCursor = flag;
     return g_dbgMenuPopup;
 }
 
@@ -383,7 +379,6 @@ extern "C" void DbgMenu_DeleteChildren(Menu *m) {
         m->child = 0;
     }
 }
-#pragma pop
 
 /* ---- DbgConsole.cpp ---- */
 /* 0x8017FF10: printf into the debug console's character grid at (x, y).
@@ -397,8 +392,6 @@ extern char *g_dbgConsoleBuf;
 extern unsigned int g_dbgConsoleCols;
 extern unsigned int g_dbgConsoleRows;
 extern char g_dbgConsolePrintBuf[0x100];
-extern const char lbl_80376E10[];
-extern const char lbl_80376E24[];
 extern int vsprintf(char *buf, const char *fmt, va_list ap);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 
@@ -463,6 +456,10 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
     }
 }
 
+/* The file name and message sit in front of this unit's .rodata: the console
+ * part was probably its own TU (miyazakiconsole.cpp). */
+extern const char lbl_80376E10[];
+extern const char lbl_80376E24[];
 void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_list ap;
     int n;

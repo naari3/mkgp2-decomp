@@ -20,7 +20,7 @@ extern unsigned char *RankSlot_GetByIndex(int i);
 extern int Cup_GetModelResource(int cup, int mode);
 }
 
-static const CSAnimKey CSPartsResultRank_rodata_80360C70[6] = {
+static const CSAnimKey sRankKeys[6] = {
     { CSANIM_WAIT, 60, 0.0f, 0.0f, 0.0f, 0.0f, 1.5707964f, 0.0f, 0.0f, 0.0f, 1.0f },
     { CSANIM_TWEEN, 15, 320.0f, -111.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f },
     { CSANIM_TWEEN, 2, 320.0f, 110.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f },
@@ -29,33 +29,33 @@ static const CSAnimKey CSPartsResultRank_rodata_80360C70[6] = {
     { CSANIM_HOLD, 0, 320.0f, 110.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-static const CSAnimKey lbl_80360D78[3] = {
+static const CSAnimKey sTitleKeys[3] = {
     { CSANIM_WAIT, 37, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 320.0f, 130.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_HOLD, 0, 320.0f, 130.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-static const CSAnimKey lbl_80360DFC[4] = {
+static const CSAnimKey sTitleKeysB[4] = {
     { CSANIM_WAIT, 37, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 320.0f, 130.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 320.0f, 130.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
     { CSANIM_END, 0, 320.0f, 130.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_80360EAC[3] = {
+static const CSAnimKey sCupKeys[3] = {
     { CSANIM_WAIT, 37, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 320.0f, 211.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_HOLD, 0, 320.0f, 211.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-static const CSAnimKey lbl_80360F30[4] = {
+static const CSAnimKey sCupKeysB[4] = {
     { CSANIM_WAIT, 37, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 320.0f, 211.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 320.0f, 211.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
     { CSANIM_END, 0, 320.0f, 211.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_80360FE0[6] = {
+static const CSAnimKey sPanelKeys[6] = {
     { CSANIM_WAIT, 25, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 12, 320.0f, 110.0f, 0.3f, 0.3f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 4, 320.0f, 117.5f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -64,7 +64,7 @@ static const CSAnimKey lbl_80360FE0[6] = {
     { CSANIM_HOLD, 0, 320.0f, 110.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-static const CSAnimKey lbl_803610E8[6] = {
+static const CSAnimKey sPanelKeysB[6] = {
     { CSANIM_WAIT, 25, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 12, 320.0f, 110.0f, 0.3f, 0.3f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 4, 320.0f, 117.5f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -73,13 +73,13 @@ static const CSAnimKey lbl_803610E8[6] = {
     { CSANIM_END, 0, 320.0f, 110.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_803611F0[3] = {
+static const CSAnimKey sPanelKeysC[3] = {
     { CSANIM_WAIT, 20, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 13, 320.0f, 110.0f, 0.5f, 0.5f, -1.5707964f, 1.0f, 1.0f, 1.0f, 1.0f },
     { CSANIM_END, 0, 320.0f, 110.0f, 2.5f, 2.5f, -0.17453292f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_80361274[9] = {
+static const CSAnimKey sEffectKeys1[9] = {
     { CSANIM_WAIT, 45, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 258.0f, 156.0f, 0.3f, 0.3f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.5f },
     { CSANIM_TWEEN, 5, 258.0f, 156.0f, 1.0f, 1.0f, -0.5235988f, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -91,7 +91,7 @@ static const CSAnimKey lbl_80361274[9] = {
     { CSANIM_END, 0, 368.0f, 166.0f, 1.5f, 1.5f, 1.5707964f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_80361400[19] = {
+static const CSAnimKey sEffectKeys2[19] = {
     { CSANIM_WAIT, 55, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 438.0f, 96.0f, 0.3f, 0.3f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.5f },
     { CSANIM_TWEEN, 5, 438.0f, 96.0f, 1.0f, 1.0f, -0.5235988f, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -113,7 +113,7 @@ static const CSAnimKey lbl_80361400[19] = {
     { CSANIM_GOTO, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_80361744[11] = {
+static const CSAnimKey sEffectKeys3[11] = {
     { CSANIM_WAIT, 65, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 258.0f, 146.0f, 0.3f, 0.3f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.5f },
     { CSANIM_TWEEN, 5, 258.0f, 146.0f, 1.0f, 1.0f, -0.5235988f, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -127,7 +127,7 @@ static const CSAnimKey lbl_80361744[11] = {
     { CSANIM_GOTO, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }
 };
 
-static const int CSPartsResultRank_rodata_80361928[5] = {0x1E94, 0x1E96, 0x1E98, 0x1E9A, 0x1E9C};
+static const int sRankSpriteIds[5] = {0x1E94, 0x1E96, 0x1E98, 0x1E9A, 0x1E9C};
 
 #include "game/types/clCSPartsResultRank.h"
 
@@ -144,7 +144,7 @@ extern "C" void clCSPartsResultRank_Preload(void) {
     PreloadResource(0x1E90);
     n = (g_gameMode == 2) ? 3 : 5;
     for (i = 0; i < n; i++) {
-        PreloadResource(CSPartsResultRank_rodata_80361928[i]);
+        PreloadResource(sRankSpriteIds[i]);
     }
     if (g_gameMode != 2) {
         PreloadResource(0x96A);
@@ -170,26 +170,26 @@ clCSPartsResultRank::clCSPartsResultRank() {
     }
     if (slot == 0) {
         PreloadResource(0x1E91);
-        Add(new clCSAnim(0x1E91, 0, 0, lbl_80360D78, 0));
-        Add(new clCSAnim(0x1E91, 3, 0, lbl_80360DFC, 0));
+        Add(new clCSAnim(0x1E91, 0, 0, sTitleKeys, 0));
+        Add(new clCSAnim(0x1E91, 3, 0, sTitleKeysB, 0));
         if (Cup_GetModelResource(cup, mode) != -1) {
             PreloadResource(Cup_GetModelResource(cup, mode));
-            Add(new clCSAnim(Cup_GetModelResource(cup, mode), 0, 0, lbl_80360EAC, 0));
-            Add(new clCSAnim(Cup_GetModelResource(cup, mode), 3, 0, lbl_80360F30, 0));
+            Add(new clCSAnim(Cup_GetModelResource(cup, mode), 0, 0, sCupKeys, 0));
+            Add(new clCSAnim(Cup_GetModelResource(cup, mode), 3, 0, sCupKeysB, 0));
         }
         PreloadResource(0x1E90);
-        Add(new clCSAnim(0x1E90, 0, 0, lbl_80360FE0, 0));
-        Add(new clCSAnim(0x1E90, 3, 0, lbl_803610E8, 0));
-        Add(new clCSAnim(0x1E90, 0, 1, lbl_803611F0, 0));
+        Add(new clCSAnim(0x1E90, 0, 0, sPanelKeys, 0));
+        Add(new clCSAnim(0x1E90, 3, 0, sPanelKeysB, 0));
+        Add(new clCSAnim(0x1E90, 0, 1, sPanelKeysC, 0));
         if (g_gameMode != 2) {
             PreloadResource(0x96A);
-            Add(new clCSAnim(0x96A, 0, 1, lbl_80361274, 0));
-            Add(new clCSAnim(0x96A, 0, 1, lbl_80361400, 0));
-            Add(new clCSAnim(0x96A, 0, 1, lbl_80361744, 0));
+            Add(new clCSAnim(0x96A, 0, 1, sEffectKeys1, 0));
+            Add(new clCSAnim(0x96A, 0, 1, sEffectKeys2, 0));
+            Add(new clCSAnim(0x96A, 0, 1, sEffectKeys3, 0));
         }
     } else {
-        PreloadResource(CSPartsResultRank_rodata_80361928[slot - 1]);
-        Add(new clCSAnim(CSPartsResultRank_rodata_80361928[slot - 1], 0, 0, CSPartsResultRank_rodata_80360C70, 0));
+        PreloadResource(sRankSpriteIds[slot - 1]);
+        Add(new clCSAnim(sRankSpriteIds[slot - 1], 0, 0, sRankKeys, 0));
     }
 }
 

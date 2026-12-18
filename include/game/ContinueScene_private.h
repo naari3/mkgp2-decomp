@@ -38,8 +38,8 @@ extern "C" {
 extern clTimerDisp *g_flowCardFader;
 extern const int g_continueTimerStart;
 extern unsigned char g_continueChosen;
-extern unsigned char lbl_806D17F1;
-extern unsigned char lbl_806D17F2;
+extern unsigned char g_continueAsBattleGuest;
+extern unsigned char g_continueAfterGpClear;
 extern int g_raceCounter;
 extern RankLog *g_rankLog;
 extern int g_gameMode;

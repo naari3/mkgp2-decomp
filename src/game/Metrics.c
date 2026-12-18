@@ -1,6 +1,22 @@
 #pragma cplusplus on
 #include "game/ProfilerMetrics.h"
 
+/* Slot names, in slot order, for the on-screen list. */
+static const char *const s_metricNames[METRIC_SLOT_COUNT] = {
+    "SYSTEM  ", "RENDER  ", "DRAW    ", "MAP     ",
+    "MODEL   ", "EFFECT  ", "NOWJOB  ", "MIYOSHI ",
+    "YAMANA  ", "HIDAKA  ", "YOKOME  ", "MIYAZAKI",
+    "FONT    ", "SPRITE  ", "ITEM    ", "ANIM    ",
+    "GRCHK   ", "LOAD    ", "SHADOW  ", "ALLOC   ",
+    "DRAWMAN ", "BACKUPBUFFER", "KART-EXEC", "KART-DRAW",
+    "KART-MOTION", "EFFECT-EXEC", "EFFECT-DRAW", "EFFECT-MOTION",
+    "ITEM-EXEC", "ITEM-DRAW", "ITEM-MOTION", "MAP-EXEC",
+    "MAP-DRAW", "MAP-EFFECT", "MAP-OBJ-EXEC", "MAP-OBJ-DRAW",
+    "ITEMBOX", "COIN", "NETWORK", "ENEMY",
+    "PLAYER", "DRAWMAN-ENTRY", "DRAWMAN-DRAW", "SCREFF-EXEC",
+    "SCREFF-DRAW", "SCREFF-CAPTURE", "NODE-SHARE", "N3WRAP",
+};
+
 extern "C" {
 
 void MetricsTable_ResetAll(void) {
@@ -25,8 +41,6 @@ float MetricsTable_Get(int index) {
 #pragma cplusplus reset
 #endif
 
-extern char *const Profiler_DrawBar_rodata_802E9B7C[METRIC_SLOT_COUNT];
-extern const char lbl_802E9C3C[];
 extern void OverlayText(int, int x, int y, const char *fmt, ...);
 
 float Profiler_DrawBar(int x, int y, int index) {
@@ -41,7 +55,7 @@ float Profiler_DrawBar(int x, int y, int index) {
     if (value > ratio) {
         ratio = value / 0.016666668f;
     }
-    OverlayText(1, x, y + 3, lbl_802E9C3C, Profiler_DrawBar_rodata_802E9B7C[index], ratio);
+    OverlayText(1, x, y + 3, "%16s -> %2.5f", s_metricNames[index], ratio);
     return ratio;
 }
 

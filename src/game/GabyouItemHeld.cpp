@@ -1,3 +1,4 @@
+#include "game/speed_curves.h"
 #include "game/types/Vec3.h"
 #include "game/types/CameraView.h"
 
@@ -287,7 +288,6 @@ struct HeldContext {
 };
 struct HeldRadii { Vec3 entry[11]; };
 extern "C" {
-extern const HeldRadii GabyouItem_Tick_HeldAndHoming_2Eto31_rodata_8032EEAC;
 extern int g_ccClass;
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char, float);
@@ -493,9 +493,20 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
         break;
     }
     case 3: {
-        /* The target performs a 132-byte aggregate copy before subphase dispatch.
-         * Its table remains externally owned; no surrounding rodata is claimed. */
-        HeldRadii radii = GabyouItem_Tick_HeldAndHoming_2Eto31_rodata_8032EEAC;
+        /* Copied whole (132 bytes) before the subphase dispatch. */
+        HeldRadii radii = { {
+            { 0.0f, 2.5f, 0.0f },
+            { 0.0f, 3.0f, 0.0f },
+            { 0.0f, 1.5f, 0.0f },
+            { 0.0f, 2.0f, 0.0f },
+            { 0.0f, 0.5f, 0.0f },
+            { 0.0f, 2.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f },
+            { 0.0f, 2.0f, 0.0f },
+            { 0.0f, 3.0f, 0.0f },
+            { 0.0f, 3.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f },
+        } };
         switch (item->subphase) {
         case 0: {
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
@@ -655,7 +666,6 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
 
 /* ---- GabyouItemDispatch.cpp ---- */
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
-extern "C" const char GabyouItem_Dispatch_2Eto31_rodata_8032EAB0[1020] = { 63, -128, 0, 0, 63, 51, 51, 51, 63, 102, 102, 102, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -123, 85, 86, 68, 122, 0, 0, 66, -123, 85, 86, 68, -6, 0, 0, 66, -123, 85, 86, 69, 59, -128, 0, 66, -123, 85, 86, 69, 122, 0, 0, 66, -123, 85, 86, 69, -100, 64, 0, 66, -123, 85, 86, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85, 0, 0, 0, 0, 0, 0, 0, 0, 67, -6, 0, 0, 66, -90, -86, -85, 68, 122, 0, 0, 66, -90, -86, -85, 68, -6, 0, 0, 66, -90, -86, -85, 69, 59, -128, 0, 66, -90, -86, -85, 69, 122, 0, 0, 66, -90, -86, -85, 69, -100, 64, 0, 66, -90, -86, -85 };
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
 struct Matrix4 { float m[4][4]; };
 struct GabyouDispatchView;
@@ -753,7 +763,6 @@ static inline void Finish(GabyouDispatchView *item) {
 
 void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
 {
-    const char *strings = GabyouItem_Dispatch_2Eto31_rodata_8032EAB0;
     unsigned int ones, tens;
     int childIndex;
     GabyouDispatchContext *context = &item->context;
@@ -892,11 +901,11 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
             int i = childIndex;
             if (context->children[i]) {
                 if (item->type == 0x2E) {
-                    if (i == 0) JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, strings + 0x480);
-                    else JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, strings + 0x49C);
+                    if (i == 0) JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, "bom_small2_right_time_joint");
+                    else JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, "bom_small2_left_time_joint");
                 } else {
-                    if (i == 0) JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, strings + 0x4B8);
-                    else JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, strings + 0x4D0);
+                    if (i == 0) JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, "item_right_time_joint");
+                    else JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, "item_left_time_joint");
                 }
                 Matrix4_Identity(&rotationMatrix);
                 Matrix4_PreMultiplyRotY(lbl_806D5D88, &rotationMatrix, &rotationMatrix);
@@ -916,8 +925,8 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
             }
         }
         if (context->effect) {
-            if (item->type == 0x2E) JointByName_GetWorldPosition(&effectPosition, item->sprite, strings + 0x4E8);
-            else JointByName_GetWorldPosition(&effectPosition, item->sprite, strings + 0x500);
+            if (item->type == 0x2E) JointByName_GetWorldPosition(&effectPosition, item->sprite, "bom_small2_effect_joint");
+            else JointByName_GetWorldPosition(&effectPosition, item->sprite, "item_null2_joint");
             if (item->active) VfxEffect_UpdateTwoChildSpinAndSound_Helper(context->effect, effectPosition, item->scale, item->lifetime);
             else VfxEffect_UpdateTwoChildSpinAndSound_Helper(context->effect, effectPosition, item->scale, lbl_806D5D20);
         }
@@ -925,7 +934,7 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
     }
     case 0x30:
         if (context->children[0]) {
-            JointByName_GetLocalMatrix4x3(context->children[0]->matrix, item->sprite, strings + 0x514);
+            JointByName_GetLocalMatrix4x3(context->children[0]->matrix, item->sprite, "item_handle_joint");
             Vec3_Copy(&context->children[0]->position, &item->position);
             context->children[0]->scale = item->scale;
             context->children[0]->lifetime = item->lifetime;
@@ -935,7 +944,7 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
         break;
     case 0x31:
         if (context->effect) {
-            JointByName_GetWorldPosition(&cameraEffectPosition, item->sprite, strings + 0x528);
+            JointByName_GetWorldPosition(&cameraEffectPosition, item->sprite, "item_center_joint");
             Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, (Vec3 *)(&lbl_805DF3D0.eye));
             float magnitude = Vec3_Magnitude_Wrapper(&cameraOffset);
             magnitude = lbl_806D5D24 / magnitude;

@@ -1,7 +1,5 @@
 /* ---- clFlowCup.c ---- */
-#pragma cplusplus on
 #pragma push
-#pragma use_lmw_stmw on
 
 /* sdata symbols referenced from asm */
 extern unsigned char g_allCupsComplete[1];
@@ -31,6 +29,7 @@ struct CupName {
     float xEn;
     float xJp;
 };
+#pragma pop
 
 struct SpriteInfo {
     float x;
@@ -896,14 +895,10 @@ void clFlowCup::Draw() {
     }
 }
 #undef self
-#pragma pop
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
 /* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
-#pragma cplusplus on
 #include "game/CupTileState_private.h"
 
 extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
@@ -986,12 +981,9 @@ extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
     }
     return 1;
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 #include "game/FigureSlotPrivate.h"
 
 static inline float InterpolateFigurePosition(float start, float delta, int ticks) {
@@ -1052,9 +1044,7 @@ extern "C" unsigned char FigureSlot_Tick(clFlowCup* self,int index) {
     }
     return 1;
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
 /* ---- clFlowFigure_Unlocks.c ---- */

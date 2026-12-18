@@ -1463,7 +1463,7 @@ first link, 3 compiles.
   same code everywhere (no cast needed).
 - The base class's slots had placeholder names (`GetValue0`, `GetState0`
   ...) without parameters, so the derived overrides did not override.
-  Renamed in `clInputInterface.h` / `JvsInputStubs.c` after what the
+  Renamed in `clInputInterface.h` / `clInputInterface.cpp` (was JvsInputStubs.c) after what the
   derived class does there (`GetSteering`, `IsPressed(unsigned int)` ...),
   renames updated; same code.
 - Left: the unit's `.bss` (`g_jvsOperatorBits`, `g_jvsPlayerButtons`) and

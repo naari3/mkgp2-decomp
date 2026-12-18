@@ -1,7 +1,5 @@
 /* clMRAirShip: deferred generation emits these definitions in reverse order.
  * Class tables, RTTI records and name strings are compiler-generated. */
-#define lbl_806D8EA8 lbl_806D92AC
-#define lbl_806D8EB0 lbl_806D92B4
 #include "game/types/clMRAirShip_inlines.h"
 #include "game/types/clMapEffectParts.h"
 extern "C" {
@@ -18,7 +16,7 @@ struct Path186Def {
     Vec3f *points;
     int count;
 };
-static const Vec3f lbl_80377030[12] = {
+static const Vec3f sRedShipPath[12] = {
     {2690.0f, 210.0f, -845.0f},
     {2196.0f, 210.0f, -1750.0f},
     {1450.0f, 240.0f, -1915.0f},
@@ -32,7 +30,7 @@ static const Vec3f lbl_80377030[12] = {
     {2100.0f, 210.0f, 760.0f},
     {2657.0f, 210.0f, 12.0f},
 };
-static const Vec3f lbl_803770C0[9] = {
+static const Vec3f sGreenShipPath[9] = {
     {-500.0f, 485.0f, -3600.0f},
     {-108.0f, 485.0f, -3100.0f},
     {540.0f, 485.0f, -3000.0f},
@@ -43,23 +41,10 @@ static const Vec3f lbl_803770C0[9] = {
     {1297.0f, 485.0f, -4623.0f},
     {-440.0f, 485.0f, -4200.0f},
 };
-static const char lbl_8037712C[14] = "MRA_red_joint";
-static const char lbl_8037713C[21] = "MRA_nlight_red_joint";
-static const char lbl_80377154[22] = "MRA_npera_red_l_joint";
-static const char lbl_8037716C[22] = "MRA_npera_red_r_joint";
-static const char lbl_80377184[16] = "MRA_green_joint";
-static const char lbl_80377194[23] = "MRA_nlight_green_joint";
-static const char lbl_803771AC[24] = "MRA_npera_green_l_joint";
-static const char lbl_803771C4[24] = "MRA_npera_green_r_joint";
-static const Path186Def lbl_803771DC[2] = {
-    {{lbl_8037712C, lbl_8037713C, lbl_80377154, lbl_8037716C}, (Vec3f *)lbl_80377030, 12},
-    {{lbl_80377184, lbl_80377194, lbl_803771AC, lbl_803771C4}, (Vec3f *)lbl_803770C0, 9}
+static const Path186Def sShipDefs[2] = {
+    {{"MRA_red_joint", "MRA_nlight_red_joint", "MRA_npera_red_l_joint", "MRA_npera_red_r_joint"}, (Vec3f *)sRedShipPath, 12},
+    {{"MRA_green_joint", "MRA_nlight_green_joint", "MRA_npera_green_l_joint", "MRA_npera_green_r_joint"}, (Vec3f *)sGreenShipPath, 9}
 };
-#define lbl_80377260 " DeleteMapEffect : clMRAirShip\n"
-#define lbl_80377280 " CreateMapEffect : clMRAirShip\n"
-#define lbl_803772A0 "MRA_airship_A.dat"
-#define lbl_803772B4 "MRA_airship_B.dat"
-#define lbl_803772C8 "MRA_airship_C.dat"
 static inline Vec3f *CyclicPoint(AirShipPathState *path, int count, int index) {
     if (index >= count) index -= count;
     return &path->points[index];
@@ -71,7 +56,7 @@ static inline void CopyPoint(Vec3f *dst, const Vec3f *src) {
 }
 clMRAirShip::clMRAirShip() {
     int i;
-    DebugPrintf(lbl_80377280);
+    DebugPrintf(" CreateMapEffect : clMRAirShip\n");
     object = 0;
     paths = 0;
     rotation = 0.0f;
@@ -79,15 +64,15 @@ clMRAirShip::clMRAirShip() {
     phase2 = 0.0f;
     const char *name = 0;
     switch (g_courseVariantIdx) {
-    case 0: name = lbl_803772A0; break;
-    case 1: name = lbl_803772B4; break;
-    case 2: name = lbl_803772C8; break;
+    case 0: name = "MRA_airship_A.dat"; break;
+    case 1: name = "MRA_airship_B.dat"; break;
+    case 2: name = "MRA_airship_C.dat"; break;
     }
     if (!name) return;
     object = new clNormal3D(name, 0);
     paths = (AirShipPathState *)AllocArray(2 * sizeof(*paths));
     for (i = 0; i < 2; i++) {
-        const Path186Def *def = &lbl_803771DC[i];
+        const Path186Def *def = &sShipDefs[i];
         paths[i].joint[0] = ResolveJointByName(object, def->joint[0]);
         paths[i].joint[1] = ResolveJointByName(object, def->joint[1]);
         paths[i].joint[2] = ResolveJointByName(object, def->joint[2]);
@@ -115,7 +100,7 @@ clMRAirShip::clMRAirShip() {
 clMRAirShip::~clMRAirShip() {
     if (object) delete object;
     if (paths) MemoryManager_Free(paths);
-    DebugPrintf(lbl_80377260);
+    DebugPrintf(" DeleteMapEffect : clMRAirShip\n");
 }
 void clMRAirShip::Update() {
     int i;

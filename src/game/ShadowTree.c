@@ -378,8 +378,6 @@ void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsig
         ShadowTree_CloneJoint(src->next, dst->next, parent, 0);
     } else dst->next = 0;
 }
-#pragma pop
-#pragma pop
 
 /* ---- HSD_DObjGetNext.c ---- */
 HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {

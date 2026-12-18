@@ -14,7 +14,6 @@ extern "C" void SetTimerModeEnabled(int);
 extern int g_gameMode;
 extern unsigned char g_noCreditAtTitle;
 extern signed char g_playConfirmed;
-extern const float lbl_806D9878;
 
 struct EntryWait {
     char pad_0[4];
@@ -31,7 +30,7 @@ extern "C" int clFlowTitle_PollEntry(EntryWait *self) {
         return self->next;
     }
     ready = 0;
-    if (PcbSync_AnyJoinedPcbHasReadyFlagBit1() && PcbSyncTable_GetMyValue() > lbl_806D9878) {
+    if (PcbSync_AnyJoinedPcbHasReadyFlagBit1() && PcbSyncTable_GetMyValue() > 1.5f) {
         ready = 1;
     }
     player = InputMgr_GetPlayer(GetInputManager(), 0);

@@ -67,7 +67,6 @@ extern int lbl_806D12BC;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern int g_consecutiveWinsTier, g_ringReadIdx, g_ringWriteIdx;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
-extern float lbl_806D3148;
 extern BroadcastInput** GetInputManager(void);
 extern BroadcastInput* InputMgr_GetPlayer(BroadcastInput**, unsigned int);
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
@@ -76,7 +75,7 @@ extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);
 
 static inline float QuantizeBroadcastInput(float value)
 {
-    return (float)(int)(lbl_806D3148 * value) / lbl_806D3148;
+    return (float)(int)(10000.0f * value) / 10000.0f;
 }
 
 void PCBComm_BuildBroadcastSlot(void)
@@ -380,7 +379,6 @@ extern const char lbl_80312338[21] = "\x8C" "W" "\x88" "\xF5" "\x82" "\xF0" "\x8
 extern const char lbl_80312350[26] = "Please call an attendant.";
 extern const char lbl_8031236C[25] = "\x92" "\xCA" "\x90" "M" "\x83" "G" "\x83" "\x89" "\x81" "[" "\x82" "\xAA" "\x94" "\xAD" "\x90" "\xB6" "\x82" "\xB5" "\x82" "\xDC" "\x82" "\xB5" "\x82" "\xBD";
 extern const char lbl_80312388[24] = "   Link error occurred.";
-extern const char lbl_803123A0[14] = "PROCESS_ERROR";
 /* Preserve the declaration order of the shared communication buffers. */
 C_REGION_END
 #pragma cplusplus on
@@ -795,8 +793,6 @@ extern float PCBCheckRecv_bss_806D11C0[2];
 extern long long PCBCheckRecv_bss_806D11C8;
 extern long long OSGetTime(void);
 extern long long __div2i(long long numerator, long long denominator);
-extern const float lbl_806D3158, lbl_806D315C, lbl_806D3160;
-extern const float lbl_806D3164, lbl_806D3168;
 
 int PCBComm_UpdateSyncPhase5(void)
 {
@@ -812,9 +808,9 @@ int PCBComm_UpdateSyncPhase5(void)
     int i;
     float elapsed = (float)__div2i(OSGetTime() - PCBCheckRecv_bss_806D11C8,
         (long long)((*(volatile unsigned int *)0x800000F8 >> 2) / 1000));
-    elapsed /= lbl_806D3158;
-    if (elapsed <= lbl_806D315C) {
-        PCBCheckRecv_bss_806D11C0[1] = lbl_806D3160;
+    elapsed /= 1000.0f;
+    if (elapsed <= 1.0f) {
+        PCBCheckRecv_bss_806D11C0[1] = (-1.0f);
         return 1;
     }
     slot = slots = g_pcbLinkSlots;
@@ -861,9 +857,9 @@ int PCBComm_UpdateSyncPhase5(void)
         unsigned char idle = 1;
         if (roleCount > 0) {
             float timer;
-            PCBCheckRecv_bss_806D11C0[1] -= lbl_806D3164;
+            PCBCheckRecv_bss_806D11C0[1] -= 0.016666668f;
             if (truncate) PCBCheckRecv_bss_806D11C0[1] = (int)PCBCheckRecv_bss_806D11C0[1];
-            if (reset) PCBCheckRecv_bss_806D11C0[1] = lbl_806D3168;
+            if (reset) PCBCheckRecv_bss_806D11C0[1] = 20.0f;
             timer = PCBCheckRecv_bss_806D11C0[1];
             {
                 char *cursor = phases;
@@ -876,7 +872,7 @@ int PCBComm_UpdateSyncPhase5(void)
                 }
             }
         }
-        if (idle) PCBCheckRecv_bss_806D11C0[1] = lbl_806D3168;
+        if (idle) PCBCheckRecv_bss_806D11C0[1] = 20.0f;
     }
     return 1;
 }
@@ -886,8 +882,6 @@ int PCBComm_UpdateSyncPhase5(void)
 extern char g_pcbSyncPhasePerPcb[4];
 
 extern float PCBCheckRecv_bss_806D11C0[2];
-extern const float lbl_806D3164;
-extern const float lbl_806D316C;
 
 int PCBComm_UpdateSyncPhase1(void)
 {
@@ -944,9 +938,9 @@ int PCBComm_UpdateSyncPhase1(void)
         unsigned char idle = 1;
         if (roleCount > 0) {
             float timer;
-            PCBCheckRecv_bss_806D11C0[0] -= lbl_806D3164;
+            PCBCheckRecv_bss_806D11C0[0] -= 0.016666668f;
             if (truncate) PCBCheckRecv_bss_806D11C0[0] = (int)PCBCheckRecv_bss_806D11C0[0];
-            if (reset) PCBCheckRecv_bss_806D11C0[0] = lbl_806D316C;
+            if (reset) PCBCheckRecv_bss_806D11C0[0] = 15.0f;
             timer = PCBCheckRecv_bss_806D11C0[0];
             {
                 unsigned char *out = g_pcbSyncTable;
@@ -959,7 +953,7 @@ int PCBComm_UpdateSyncPhase1(void)
                 }
             }
         }
-        if (idle) PCBCheckRecv_bss_806D11C0[0] = lbl_806D316C;
+        if (idle) PCBCheckRecv_bss_806D11C0[0] = 15.0f;
     }
     return 1;
 }
@@ -1072,10 +1066,7 @@ extern "C" {
 
 extern void *g_bootPcbCheckDisplay;
 extern int PCBCheckRecv_bss_806D11BC;
-extern const float lbl_806D315C;
 
-extern const char lbl_806D3170[5];
-extern const char lbl_806D3178[5];
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 void DisplayContext_Flush(void *ctx);
 }
@@ -1089,15 +1080,15 @@ extern "C" int BootPCBCheck_Display(void)
     }
     for (i = 0; i < 4; i++) {
         if (g_pcbLinkSlots[i].flags.byte.local == 1) {
-            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, lbl_80312244, i + 1);
         } else if (g_pcbLinkSlots[i].primary != 0 && g_pcbLinkSlots[i].secondary != 0) {
-            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312244, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, lbl_80312244, i + 1);
         } else {
-            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, lbl_806D315C, lbl_80312254, i + 1);
+            DrawText(g_bootPcbCheckDisplay, 0x54, (i + 1) * 0x18, 7, 1.0f, lbl_80312254, i + 1);
         }
     }
-    DrawText(g_bootPcbCheckDisplay, 0xE, 0x18, 7, lbl_806D315C, lbl_806D3170);
-    DrawText(g_bootPcbCheckDisplay, 0x24C, 0x18, 7, lbl_806D315C, lbl_806D3178, PCBCheckRecv_bss_806D11BC / 60);
+    DrawText(g_bootPcbCheckDisplay, 0xE, 0x18, 7, 1.0f, "LINK");
+    DrawText(g_bootPcbCheckDisplay, 0x24C, 0x18, 7, 1.0f, "%02d", PCBCheckRecv_bss_806D11BC / 60);
     DisplayContext_Flush(g_bootPcbCheckDisplay);
     return 1;
 }
@@ -1456,10 +1447,8 @@ void *RingBuffer_GetKartSlot(int kartIdx) {
 #undef g_ringBufferBase
 
 /* ==== PcbSlotSync.c ==== */
-#define lbl_806D3160 lbl_806D3160_p15
 
 extern int g_myPcbId;
-extern float lbl_806D3160;
 
 PcbLinkSlot *PcbSlot_GetByIndex(int index)
 {
@@ -1498,7 +1487,7 @@ float PcbSyncTable_LookupValueByState(int state)
         if (g_pcbSyncTable[4 + i] == state)
             return ((float *)(g_pcbSyncTable + 8))[i];
     }
-    return lbl_806D3160;
+    return (-1.0f);
 }
 
 float PcbSyncTable_GetMyValue(void)
@@ -1510,7 +1499,6 @@ int PcbSyncTable_MyFlagIsSet(void)
 {
     return g_pcbSyncTable[3 + g_myPcbId] != 0;
 }
-#undef lbl_806D3160
 
 /* ==== PCBCommHostConfirm.c ==== */
 /* Only the observed sync bytes are viewed here; globals retain their ownership. */
@@ -1811,12 +1799,6 @@ extern unsigned char g_pcbCommEnabled;
 extern unsigned char g_pcbLinkError;
 extern PcbListenerView *g_pcbListener;
 extern int g_myPcbId;
-extern const float lbl_806D3180;
-extern const float lbl_806D3184;
-extern const float lbl_806D3188;
-extern const float lbl_806D318C;
-extern const float lbl_806D3190;
-extern const float lbl_806D3194;
 
 extern void OverlayText(int layer, int x, int y, const char *fmt, ...);
 extern const char *PcbListener_GetStateName(PcbListenerView *listener);
@@ -1908,12 +1890,6 @@ C_REGION_END
 #define TexMgr_SetPos fn_801F93EC_p22
 #define isJapanese isJapanese
 #define g_pcbLinkError g_pcbLinkError
-#define lbl_806D3180 lbl_806D3180
-#define lbl_806D3184 lbl_806D3184
-#define lbl_806D3188 lbl_806D3188
-#define lbl_806D318C lbl_806D318C
-#define lbl_806D3190 lbl_806D3190
-#define lbl_806D3194 lbl_806D3194
 #define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
 /* Link-error screen, 0x8008604C..0x80086170.
  * The shared string pool stays in PcbDebugOverlay.c. A single pool base
@@ -1926,13 +1902,6 @@ typedef TexMgr FKTex;
 
 extern "C" {
 extern unsigned char g_pcbLinkError;
-
-extern const float lbl_806D3180;
-extern const float lbl_806D3184;
-extern const float lbl_806D3188;
-extern const float lbl_806D318C;
-extern const float lbl_806D3190;
-extern const float lbl_806D3194;
 
 extern void TexMgr_SetTexture(FKTex *tex, const char *name, ...);
 extern void TexMgr_SetPos(FKTex *tex, float x, float y);
@@ -1949,12 +1918,6 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 #undef TexMgr_SetPos
 #undef isJapanese
 #undef g_pcbLinkError
-#undef lbl_806D3180
-#undef lbl_806D3184
-#undef lbl_806D3188
-#undef lbl_806D318C
-#undef lbl_806D3190
-#undef lbl_806D3194
 #undef PCBCheckRecv_rodata_80311E38
 /* ==== PcbDebugOverlay_link.cpp ==== */
 #define TexMgr_SetTexture TexMgr_SetTexture_p22
@@ -1964,12 +1927,6 @@ extern void SpriteHandle_DrawSingleLayer(int arg);
 #define TexMgr_SetPos fn_801F93EC_p22
 #define isJapanese isJapanese
 #define g_pcbLinkError g_pcbLinkError
-#define lbl_806D3180 lbl_806D3180
-#define lbl_806D3184 lbl_806D3184
-#define lbl_806D3188 lbl_806D3188
-#define lbl_806D318C lbl_806D318C
-#define lbl_806D3190 lbl_806D3190
-#define lbl_806D3194 lbl_806D3194
 #define PCBCheckRecv_rodata_80311E38 ((const unsigned int *)PCBCheckRecv_rodata_80311E38)
 extern "C" int DrawLinkErrorOverlay(void)
 {
@@ -1979,20 +1936,20 @@ extern "C" int DrawLinkErrorOverlay(void)
     FKTex tex;
     tex.mode = 1;
     tex.color = -1;
-    TexMgr_SetPos(&tex, lbl_806D3180, lbl_806D3184);
+    TexMgr_SetPos(&tex, 202.0f, 210.0f);
     if (isJapanese() == 0) {
         TexMgr_SetTexture(&tex, lbl_80312338);
     } else {
         TexMgr_SetTexture(&tex, lbl_80312350);
-        TexMgr_SetPos(&tex, lbl_806D3188, lbl_806D3184);
+        TexMgr_SetPos(&tex, 102.0f, 210.0f);
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
-    TexMgr_SetPos(&tex, lbl_806D318C, lbl_806D3190);
+    TexMgr_SetPos(&tex, 178.0f, 242.0f);
     if (isJapanese() == 0) {
         TexMgr_SetTexture(&tex, lbl_8031236C);
     } else {
         TexMgr_SetTexture(&tex, lbl_80312388);
-        TexMgr_SetPos(&tex, lbl_806D3194, lbl_806D3190);
+        TexMgr_SetPos(&tex, 128.0f, 242.0f);
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
     SpriteHandle_DrawSingleLayer(0);
@@ -2005,12 +1962,6 @@ extern "C" int DrawLinkErrorOverlay(void)
 #undef TexMgr_SetPos
 #undef isJapanese
 #undef g_pcbLinkError
-#undef lbl_806D3180
-#undef lbl_806D3184
-#undef lbl_806D3188
-#undef lbl_806D318C
-#undef lbl_806D3190
-#undef lbl_806D3194
 #undef PCBCheckRecv_rodata_80311E38
 /* ==== PCBCommLifecycle.cpp  declarations ==== */
 #define OSGetTick OSGetTick
@@ -2046,8 +1997,6 @@ extern "C" int DrawLinkErrorOverlay(void)
 #define g_localDisplayContext lbl_806D11B0_p23
 #define PCBCheckRecv_bss_806D11C0 lbl_806D11C0_p23
 #define PCBCheckRecv_bss_806D11C8 lbl_806D11C8_p23
-#define lbl_806D3168 lbl_806D3168
-#define lbl_806D316C lbl_806D316C
 #define memset memset
 #define g_out ((TCPConn **)g_pcbOutgoingConns)
 #define g_in ((TCPConn **)g_pcbIncomingConns)
@@ -2087,7 +2036,6 @@ extern LifecycleListener *g_pcbListener;
 extern float PCBCheckRecv_bss_806D11C0[2];
 extern long long PCBCheckRecv_bss_806D11C8;
 extern signed char g_pcbSyncPhasePerPcb[4];
-extern const float lbl_806D3168, lbl_806D316C, lbl_806D3198;
 long long OSGetTime(void);
 u8 TCPListen_Poll(LifecycleListener *, u8);
 u32 PcbIdToIp_GetCached(int);
@@ -2185,8 +2133,6 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #undef g_localDisplayContext
 #undef PCBCheckRecv_bss_806D11C0
 #undef PCBCheckRecv_bss_806D11C8
-#undef lbl_806D3168
-#undef lbl_806D316C
 #undef memset
 #undef g_in
 #undef g_out
@@ -2228,8 +2174,6 @@ static inline void CopyHostSnapshot(u8 *snapshots, int next) {
 #define g_localDisplayContext lbl_806D11B0_p23
 #define PCBCheckRecv_bss_806D11C0 lbl_806D11C0_p23
 #define PCBCheckRecv_bss_806D11C8 lbl_806D11C8_p23
-#define lbl_806D3168 lbl_806D3168
-#define lbl_806D316C lbl_806D316C
 #define memset memset
 #define g_out ((TCPConn **)g_pcbOutgoingConns)
 #define g_in ((TCPConn **)g_pcbIncomingConns)
@@ -2300,8 +2244,8 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
             u8 *timerPtr = (u8 *)sync;
             for (i = 0; i < 4; ++i, ++phase, ++scenePtr, timerPtr += sizeof(float)) {
                 if (*phase == 0) {
-                    if (*scenePtr < 45) *(float *)(timerPtr + 8) = lbl_806D316C;
-                    else *(float *)(timerPtr + 8) = lbl_806D3168;
+                    if (*scenePtr < 45) *(float *)(timerPtr + 8) = 15.0f;
+                    else *(float *)(timerPtr + 8) = 20.0f;
                 }
             }
             g_pcbSyncTable.ready = 1;
@@ -2367,8 +2311,8 @@ extern "C" int PCBComm_Init(void)
     g_pcbCreditChanged = 0;
     PCBComm_Init_bss_806D11AC = 0;
     PCBCheckRecv_bss_806D1188 = OSGetTick();
-    PCBCheckRecv_bss_806D11C0[0] = lbl_806D316C;
-    PCBCheckRecv_bss_806D11C0[1] = lbl_806D3168;
+    PCBCheckRecv_bss_806D11C0[0] = 15.0f;
+    PCBCheckRecv_bss_806D11C0[1] = 20.0f;
     PCBCheckRecv_bss_806D11C8 = OSGetTime();
     TCPConn **outgoing = g_out;
     TCPConn **incoming = g_in;
@@ -2442,8 +2386,6 @@ extern "C" int PCBComm_Init(void)
 #undef g_localDisplayContext
 #undef PCBCheckRecv_bss_806D11C0
 #undef PCBCheckRecv_bss_806D11C8
-#undef lbl_806D3168
-#undef lbl_806D316C
 #undef memset
 #undef g_in
 #undef g_out

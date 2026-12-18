@@ -1,6 +1,5 @@
 #include "game/types/clPacnflower.h"
 extern "C" {
-extern float lbl_806D9368[2];
 extern int g_cupId;
 extern void *g_pacnflowerModelName, *g_pacnModelName;
 void DebugPrintf(const char *, ...);
@@ -81,6 +80,7 @@ extern const unsigned char lbl_803776C8[0x3FC] = {
 extern "C" const char lbl_80377AC4[0x13] = "MRA_pacnflower.dat";
 extern "C" const Vec sPacnflowerPos[2] = {{1864.099f, -209.300003f, -4210.87012f}, {1405.80701f, -209.300003f, -3928.46997f}};
 extern "C" const char lbl_80377AF0[0xD] = "DKA_pacn.dat";
+extern "C" const float sPacnflowerRot[2] = {0.0f, 3.1415927f};
 extern "C" const Vec sPacnPos[5] = {
     {41.6474991f, 125.972099f, -2110.48999f},
     {342.098785f, 127.375999f, -2234.55005f},
@@ -114,7 +114,7 @@ clPacnflower::clPacnflower() {
     case 1:
         resource = g_pacnflowerModelName;
         pos = (Vec *)sPacnflowerPos;
-        rot = lbl_806D9368;
+        rot = (float *)sPacnflowerRot;
         count = 2;
         radius = 90.0f;
         yoff = 45.0f;

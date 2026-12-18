@@ -61,8 +61,8 @@ extern char lbl_80368D28[];
 extern char lbl_80368D38[];
 extern char lbl_80368D5C[];
 extern char lbl_80368D6C[];
-extern char sdata_806CF750_rodata_80368EAC[];
-extern char sdata_806CF750_rodata_80369054[];
+extern char g_popupInfoJP[];
+extern char g_popupInfoEN[];
 extern char lbl_803691D4[];
 extern char lbl_803691E8[];
 extern char lbl_803691FC[];
@@ -115,8 +115,8 @@ extern char lbl_8036E740[];
 extern char lbl_8036E750[];
 extern char lbl_8036E840[];
 extern char lbl_8036E84C[];
-extern char lbl_8036E8B0[];
-extern char lbl_8036E8C4[];
+extern char kHomingTargetTpl[];
+extern char kTargetLineTpl[];
 extern char sdata_806CF750_data_8048EEE8[];
 extern char lbl_8048EF14[];
 extern char lbl_8048EF48[];
@@ -184,7 +184,7 @@ extern char sdata_806CF750_data_804912D0[];
 
 
 char *g_homingMarkerTextures[2] = {
-    (char *)&lbl_8036E8B0,
-    (char *)&lbl_8036E8C4
+    (char *)&kHomingTargetTpl,
+    (char *)&kTargetLineTpl
 };
 

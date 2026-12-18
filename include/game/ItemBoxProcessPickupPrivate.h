@@ -1,19 +1,20 @@
 #ifndef GAME_ITEMBOXPROCESSPICKUPPRIVATE_H
 #define GAME_ITEMBOXPROCESSPICKUPPRIVATE_H
-/* Slot item IDs are at +4+8*i; usage values are at +8+8*i.
- * Slot 3 is also used as the direct-give staging slot. */
-typedef struct PickupSlot { int uses; int itemId; } PickupSlot;
-typedef struct PickupState {
-    PickupSlot slots[10];
+/* A kart's item roulette (0x88 bytes; the C++ view for `new` is
+ * include/game/types/ItemSelect.h). Slot 3 is also the direct-give staging
+ * slot: the given item goes to slots[3].itemId and slots[4].uses is set. */
+typedef struct ItemSlot { int uses; int itemId; } ItemSlot;
+typedef struct ItemSelect {
+    ItemSlot slots[10];       /* 0x00; slots[0].uses holds the constructor's first argument */
     int pad_50;
-    int slot, lastSlot, result;
-    unsigned char spinning, active, pad62[2];
-    int timer, pad_68, state, queuedItem, pad_74;
-    void *hud;
-    unsigned char playSE, pad7d[3];
-    int cooldown;
-    unsigned char visible;
-} PickupState;
+    int slot, lastSlot, result; /* 0x54 */
+    unsigned char spinning, active, pad62[2]; /* 0x60 */
+    int timer, pad_68, state, queuedItem, pad_74; /* 0x64 */
+    void *hud;                /* 0x78: ItemSelectChildSprite */
+    unsigned char playSE, pad7d[3]; /* 0x7C: the player's roulette (sound, button lights) */
+    int cooldown;             /* 0x80 */
+    unsigned char visible;    /* 0x84: blink phase of the lights; set when a drop is cancelled */
+} ItemSelect;
 extern int g_gameMode, g_itemChoiceMode;
 extern unsigned char g_isCommHost;
 #include "game/types/BackupData.h"

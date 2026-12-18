@@ -50,19 +50,15 @@ float KartMovement_CalcMaxSpeed(KartMove *k) {
 /* ---- KartMovement_CalcCurrentSpeed ---- */
 #pragma cplusplus off
 #include "game/kartmove/speed_private.h"
-#pragma exceptions on
 float KartMovement_CalcCurrentSpeed(const KartSpeedState *k) {
     float s;
     s = k->velocity.z*k->velocity.z + (k->velocity.x*k->velocity.x + k->velocity.y*k->velocity.y);
     KART_SPEED_ROOT(s);
     return s * lbl_806D96DC;
 }
-#pragma cplusplus reset
 
 /* ---- KartMovement_CalcSpeedWithCoinBonus ---- */
-#pragma cplusplus off
 #include "game/kartmove/speed_private.h"
-#pragma exceptions on
 float KartMovement_CalcSpeedWithCoinBonus(const KartSpeedState *k, unsigned char bonus) {
     float result;
     float s;
@@ -527,7 +523,6 @@ static inline void ApplyHorizontalForce(KartForceState *k, Vec3 *velocity, const
     } \
 } while (0)
 
-#pragma exceptions on
 void KartMovement_AddHorizontalImpulse(KartForceState *k, const Vec3 *input) {
     Vec3 v;
     Vec3 n;

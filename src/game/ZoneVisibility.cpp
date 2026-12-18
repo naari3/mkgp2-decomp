@@ -1,3 +1,4 @@
+#pragma readonly_strings on
 /* ---- ZoneVisibilityUpdate.cpp ---- */
 #include "game/mapobject/mapobject.h"
 
@@ -45,7 +46,7 @@ void ZoneVisibility_Update(ZoneVisibility *self) {
  * constructor picks a joint-name list and a
  * zone list for the current cup and round, resolves the joints, and builds a
  * linked list of zones; each frame the first zone containing the camera
- * decides which joints are visible (Update, 0x80173FA4, is still asm).
+ * decides which joints are visible (ZoneVisibility_Update, at the top of the file).
  * Real C++ for the inlined zone deletes; mangled names are bridged in
  * tools/extab_user_renames.json.
  */
@@ -58,22 +59,27 @@ struct ZoneDesc {
     unsigned int mask;
 };
 
-extern const char lbl_8036E978[0x1C] = "WC_dcity_WC_southtown_joint";
-extern const char lbl_8036E994[0x1C] = "WC_dcity_WC_easttown_joint";
-extern const char lbl_8036E9B0[0x1C] = "WC_dcity_WC_westtown_joint";
-extern const char lbl_8036E9CC[0x1C] = "WC_dcity_WC_downtown_joint";
-extern const char lbl_8036E9E8[0x1C] = "WC_dcity_WC_wcshop_joint";
-extern const char lbl_8036EA04[0x1C] = "WC_dcity_WC_oyama_wc_joint";
-extern const char lbl_8036EA20[0x1C] = "WC_dcity_WC_snowzone_joint";
-extern const char lbl_8036EA3C[0x1C] = "WC_dcity_WC_ground_joint";
-extern const char lbl_8036EA58[0x20] = "WC_dcity_WC_oyama_shop_joint";
-extern const char lbl_8036EA78[0x1C] = "WC_dcity_wc_neon_na_joint";
-extern const char lbl_8036EA94[0x1C] = "WC_dcity_wc_neon_nb_joint";
-extern const char lbl_8036EAB0[0x1C] = "WC_dcity_wc_neon_nc_joint";
-extern const char lbl_8036EACC[0x1C] = "WC_dcity_wc_neon_ra_joint";
-extern const char lbl_8036EAE8[0x1C] = "WC_dcity_wc_neon_rb_joint";
-extern const char ZoneVisibility_rodata_8036EB04[0x1C] = "WC_dcity_wc_neon_rc_joint";
-extern const ZoneDesc lbl_8036EB20[11] = {
+static const char *sCityNames[16] = {
+    "WC_dcity_WC_southtown_joint",
+    "WC_dcity_WC_easttown_joint",
+    "WC_dcity_WC_westtown_joint",
+    "WC_dcity_WC_downtown_joint",
+    "WC_dcity_WC_wcshop_joint",
+    "WC_dcity_WC_oyama_wc_joint",
+    "WC_dcity_WC_snowzone_joint",
+    "WC_dcity_WC_ground_joint",
+    "WC_dcity_WC_oyama_shop_joint",
+    "WC_dcity_wc_neon_na_joint",
+    "WC_dcity_wc_neon_nb_joint",
+    "WC_dcity_wc_neon_nc_joint",
+    "WC_dcity_wc_neon_ra_joint",
+    "WC_dcity_wc_neon_rb_joint",
+    "WC_dcity_wc_neon_rc_joint",
+    0,
+};
+
+
+static const ZoneDesc sCityZones[11] = {
     {{{-140.0f, 0.0f, -1190.0f}, {140.0f, 0.0f, -1190.0f}, {140.0f, 0.0f, 10.0f}, {-140.0f, 0.0f, 10.0f}}, {0.0f, 0.0f, 0.0f}, 0x2A7},
     {{{-300.0f, 0.0f, -3300.0f}, {160.0f, 0.0f, -3300.0f}, {160.0f, 0.0f, -1180.0f}, {-300.0f, 0.0f, -1180.0f}}, {0.0f, 0.0f, 0.0f}, 0xA7},
     {{{-1100.0f, 0.0f, -5120.0f}, {520.0f, 0.0f, -5120.0f}, {520.0f, 0.0f, -3290.0f}, {-1100.0f, 0.0f, -3290.0f}}, {0.0f, 0.0f, 0.0f}, 0x5B3},
@@ -86,7 +92,7 @@ extern const ZoneDesc lbl_8036EB20[11] = {
     {{{-330.0f, 0.0f, 0.0f}, {150.0f, 0.0f, 0.0f}, {150.0f, 0.0f, 1110.0f}, {-330.0f, 0.0f, 1110.0f}}, {0.0f, 0.0f, 0.0f}, 0x2A3},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const ZoneDesc lbl_8036EDE0[11] = {
+static const ZoneDesc sCityReverseZones[11] = {
     {{{-140.0f, 0.0f, -1190.0f}, {140.0f, 0.0f, -1190.0f}, {140.0f, 0.0f, 10.0f}, {-140.0f, 0.0f, 10.0f}}, {0.0f, 0.0f, 0.0f}, 0x10A7},
     {{{-300.0f, 0.0f, -3300.0f}, {160.0f, 0.0f, -3300.0f}, {160.0f, 0.0f, -1180.0f}, {-300.0f, 0.0f, -1180.0f}}, {0.0f, 0.0f, 0.0f}, 0x10A7},
     {{{-1100.0f, 0.0f, -5120.0f}, {520.0f, 0.0f, -5120.0f}, {520.0f, 0.0f, -3290.0f}, {-1100.0f, 0.0f, -3290.0f}}, {0.0f, 0.0f, 0.0f}, 0x31B3},
@@ -99,7 +105,7 @@ extern const ZoneDesc lbl_8036EDE0[11] = {
     {{{-330.0f, 0.0f, 0.0f}, {150.0f, 0.0f, 0.0f}, {150.0f, 0.0f, 1110.0f}, {-330.0f, 0.0f, 1110.0f}}, {0.0f, 0.0f, 0.0f}, 0x10A3},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const ZoneDesc lbl_8036F0A0[11] = {
+static const ZoneDesc sCityLongZones[11] = {
     {{{-140.0f, 0.0f, -1210.0f}, {140.0f, 0.0f, -1210.0f}, {140.0f, 0.0f, 10.0f}, {-140.0f, 0.0f, 10.0f}}, {0.0f, 0.0f, 0.0f}, 0x2A7},
     {{{-300.0f, 0.0f, -3210.0f}, {160.0f, 0.0f, -3210.0f}, {160.0f, 0.0f, -1200.0f}, {-300.0f, 0.0f, -1200.0f}}, {0.0f, 0.0f, 0.0f}, 0xA7},
     {{{-1100.0f, 0.0f, -5120.0f}, {520.0f, 0.0f, -5120.0f}, {520.0f, 0.0f, -3200.0f}, {-1100.0f, 0.0f, -3200.0f}}, {0.0f, 0.0f, 0.0f}, 0x5B3},
@@ -112,7 +118,7 @@ extern const ZoneDesc lbl_8036F0A0[11] = {
     {{{-330.0f, 0.0f, 0.0f}, {150.0f, 0.0f, 0.0f}, {150.0f, 0.0f, 1110.0f}, {-330.0f, 0.0f, 1110.0f}}, {0.0f, 0.0f, 0.0f}, 0x2A3},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const ZoneDesc lbl_8036F360[11] = {
+static const ZoneDesc sCityLongReverseZones[11] = {
     {{{-140.0f, 0.0f, -1210.0f}, {140.0f, 0.0f, -1210.0f}, {140.0f, 0.0f, 10.0f}, {-140.0f, 0.0f, 10.0f}}, {0.0f, 0.0f, 0.0f}, 0x10A7},
     {{{-300.0f, 0.0f, -3210.0f}, {160.0f, 0.0f, -3210.0f}, {160.0f, 0.0f, -1200.0f}, {-300.0f, 0.0f, -1200.0f}}, {0.0f, 0.0f, 0.0f}, 0x10A7},
     {{{-1100.0f, 0.0f, -5120.0f}, {520.0f, 0.0f, -5120.0f}, {520.0f, 0.0f, -3200.0f}, {-1100.0f, 0.0f, -3200.0f}}, {0.0f, 0.0f, 0.0f}, 0x31B3},
@@ -125,37 +131,60 @@ extern const ZoneDesc lbl_8036F360[11] = {
     {{{-330.0f, 0.0f, 0.0f}, {150.0f, 0.0f, 0.0f}, {150.0f, 0.0f, 1110.0f}, {-330.0f, 0.0f, 1110.0f}}, {0.0f, 0.0f, 0.0f}, 0x10A3},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const char lbl_8036F620[0x1C] = "PC_land_x_share_alfa_joint";
-extern const char lbl_8036F63C[0x18] = "PC_land_ac_share_joint";
-extern const char lbl_8036F654[0x18] = "PC_land_aa_sora_joint";
-extern const char lbl_8036F66C[0x1C] = "PC_land_share_road_joint";
-extern const char lbl_8036F688[0x20] = "PC_land_ab_long_pacland_joint";
-extern const char lbl_8036F6A8[0x1C] = "PC_land_long_pacman_joint";
-extern const char lbl_8036F6C4[0x18] = "PC_land_long_road_joint";
-extern const char lbl_8036F6DC[0x1C] = "PC_land_long_normal_joint";
-extern const char ZoneVisibility_rodata_8036F6F8[0x1C] = "PC_land_long_reverse_joint";
-extern const ZoneDesc lbl_8036F714[3] = {
+static const char *sPacNormalNames[10] = {
+    "PC_land_x_share_alfa_joint",
+    "PC_land_ac_share_joint",
+    "PC_land_aa_sora_joint",
+    "PC_land_share_road_joint",
+    "PC_land_ab_long_pacland_joint",
+    "PC_land_long_pacman_joint",
+    "PC_land_long_road_joint",
+    "PC_land_long_normal_joint",
+    "PC_land_long_reverse_joint",
+    0,
+};
+
+static const char *sPacReverseNames[10] = {
+    "PC_land_x_share_alfa_joint",
+    "PC_land_ac_share_joint",
+    "PC_land_aa_sora_joint",
+    "PC_land_share_road_joint",
+    "PC_land_ab_long_pacland_joint",
+    "PC_land_long_pacman_joint",
+    "PC_land_long_road_joint",
+    "PC_land_long_normal_joint",
+    "PC_land_long_reverse_joint",
+    0,
+};
+
+
+static const ZoneDesc sPacZones[3] = {
     {{{5860.0f, 0.0f, -14175.0f}, {12040.0f, 0.0f, -14175.0f}, {12040.0f, 0.0f, 4254.0f}, {5860.0f, 0.0f, 4254.0f}}, {0.0f, 0.0f, 0.0f}, 0x60},
     {{{-5177.0f, 0.0f, -7943.0f}, {1004.0f, 0.0f, -7943.0f}, {1004.0f, 0.0f, 888.0f}, {-5177.0f, 0.0f, 888.0f}}, {0.0f, 0.0f, 0.0f}, 0x9F},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const ZoneDesc lbl_8036F7D4[3] = {
+static const ZoneDesc sPacReverseZones[3] = {
     {{{5860.0f, 0.0f, -14175.0f}, {12040.0f, 0.0f, -14175.0f}, {12040.0f, 0.0f, 4254.0f}, {5860.0f, 0.0f, 4254.0f}}, {0.0f, 0.0f, 0.0f}, 0x60},
     {{{-5177.0f, 0.0f, -7943.0f}, {1004.0f, 0.0f, -7943.0f}, {1004.0f, 0.0f, 888.0f}, {-5177.0f, 0.0f, 888.0f}}, {0.0f, 0.0f, 0.0f}, 0x11F},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const char lbl_8036F894[0x1C] = "KP_castle_kp_obj01_joint";
-extern const char lbl_8036F8B0[0x1C] = "KP_castle_kp_obj02_joint";
-extern const char lbl_8036F8CC[0x1C] = "KP_castle_kp_obj03_joint";
-extern const char lbl_8036F8E8[0x1C] = "KP_castle_kp_obj04_joint";
-extern const char lbl_8036F904[0x1C] = "KP_castle_kp_obj05_joint";
-extern const char lbl_8036F920[0x1C] = "KP_castle_kp_obj06_joint";
-extern const char lbl_8036F93C[0x1C] = "KP_castle_kp_obj07_joint";
-extern const char lbl_8036F958[0x1C] = "KP_castle_kp_obj08_joint";
-extern const char lbl_8036F974[0x1C] = "KP_castle_kp_obj09_joint";
-extern const char lbl_8036F990[0x1C] = "KP_castle_kp_obj10_joint";
-extern const char ZoneVisibility_rodata_8036F9AC[0x1C] = "KP_castle_kp_obj11_joint";
-extern const ZoneDesc lbl_8036F9C8[11] = {
+static const char *sCastleNames[12] = {
+    "KP_castle_kp_obj01_joint",
+    "KP_castle_kp_obj02_joint",
+    "KP_castle_kp_obj03_joint",
+    "KP_castle_kp_obj04_joint",
+    "KP_castle_kp_obj05_joint",
+    "KP_castle_kp_obj06_joint",
+    "KP_castle_kp_obj07_joint",
+    "KP_castle_kp_obj08_joint",
+    "KP_castle_kp_obj09_joint",
+    "KP_castle_kp_obj10_joint",
+    "KP_castle_kp_obj11_joint",
+    0,
+};
+
+
+static const ZoneDesc sCastleZones[11] = {
     {{{-1440.0f, 0.0f, 65.0f}, {-801.0f, 0.0f, 65.0f}, {-801.0f, 0.0f, 2300.0f}, {-1440.0f, 0.0f, 2300.0f}}, {0.0f, 0.0f, 0.0f}, 0x607},
     {{{-1350.0f, 0.0f, -1200.0f}, {-950.0f, 0.0f, -1200.0f}, {-950.0f, 0.0f, 75.0f}, {-1350.0f, 0.0f, 75.0f}}, {0.0f, 0.0f, 0.0f}, 0x407},
     {{{-1380.0f, 0.0f, -2760.0f}, {-200.0f, 0.0f, -2760.0f}, {-200.0f, 0.0f, -1180.0f}, {-1380.0f, 0.0f, -1180.0f}}, {0.0f, 0.0f, 0.0f}, 0x41F},
@@ -168,7 +197,7 @@ extern const ZoneDesc lbl_8036F9C8[11] = {
     {{{-860.0f, 0.0f, 1823.0f}, {1496.0f, 0.0f, 1823.0f}, {1496.0f, 0.0f, 2370.0f}, {-860.0f, 0.0f, 2370.0f}}, {0.0f, 0.0f, 0.0f}, 0x601},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const ZoneDesc lbl_8036FC88[8] = {
+static const ZoneDesc sCastleLongZones[8] = {
     {{{-1383.0f, 0.0f, 65.0f}, {710.0f, 0.0f, 95.0f}, {710.0f, 0.0f, 2283.0f}, {-1383.0f, 0.0f, 2283.0f}}, {0.0f, 0.0f, 0.0f}, 0x1C7},
     {{{-1335.0f, 0.0f, -1200.0f}, {-943.0f, 0.0f, -1200.0f}, {-943.0f, 0.0f, 74.0f}, {-1335.0f, 0.0f, 74.0f}}, {0.0f, 0.0f, 0.0f}, 0x8F},
     {{{-1352.0f, 0.0f, -3150.0f}, {1046.0f, 0.0f, -3150.0f}, {1046.0f, 0.0f, -1170.0f}, {-1352.0f, 0.0f, -1170.0f}}, {0.0f, 0.0f, 0.0f}, 0x9F},
@@ -178,39 +207,82 @@ extern const ZoneDesc lbl_8036FC88[8] = {
     {{{337.0f, 0.0f, 2265.0f}, {3223.0f, 0.0f, 2265.0f}, {3223.0f, 0.0f, 3390.0f}, {337.0f, 0.0f, 3390.0f}}, {0.0f, 0.0f, 0.0f}, 0x1E1},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const char lbl_8036FE88[0x14] = "RB_road_share_joint";
-extern const char lbl_8036FE9C[0x1C] = "RB_road_share_road_joint";
-extern const char lbl_8036FEB8[0x1C] = "RB_road_zzzalpha_01_joint";
-extern const char lbl_8036FED4[0x18] = "RB_road_asky_01_joint";
-extern const char lbl_8036FEEC[0x14] = "RB_road_short_joint";
-extern const char lbl_8036FF00[0x1C] = "RB_road_short_road_joint";
-extern const char lbl_8036FF1C[0x1C] = "RB_road_zzalpha_02_joint";
-extern const char lbl_8036FF38[0x18] = "RB_road_asky_02_joint";
-extern const char lbl_8036FF50[0x1C] = "RB_road_share_normal_joint";
-extern const char lbl_8036FF6C[0x18] = "RB_road_ss_normal_joint";
-extern const char lbl_8036FF84[0x1C] = "RB_road_neon_normal_joint";
-extern const char lbl_8036FFA0[0x1C] = "RB_road_neon_reverse_joint";
-extern const char lbl_8036FFBC[0x1C] = "RB_road_share_reverse_joint";
-extern const char lbl_8036FFD8[0x1C] = "RB_road_sr_reverse_joint";
-extern const char lbl_8036FFF4[0x14] = "RB_road_long_joint";
-extern const char lbl_80370008[0x18] = "RB_road_long_road_joint";
-extern const char lbl_80370020[0x1C] = "RB_road_long_normal_joint";
-extern const char ZoneVisibility_rodata_8037003C[0x1C] = "RB_road_long_reverse_joint";
-extern const ZoneDesc lbl_80370058[5] = {
+static const char *sRoadNames[13] = {
+    "RB_road_share_joint",
+    "RB_road_share_road_joint",
+    "RB_road_zzzalpha_01_joint",
+    "RB_road_asky_01_joint",
+    "RB_road_short_joint",
+    "RB_road_short_road_joint",
+    "RB_road_zzalpha_02_joint",
+    "RB_road_asky_02_joint",
+    "RB_road_share_normal_joint",
+    "RB_road_ss_normal_joint",
+    "RB_road_neon_normal_joint",
+    "RB_road_neon_reverse_joint",
+    0,
+};
+
+static const char *sRoadReverseNames[13] = {
+    "RB_road_share_joint",
+    "RB_road_share_road_joint",
+    "RB_road_zzzalpha_01_joint",
+    "RB_road_asky_01_joint",
+    "RB_road_short_joint",
+    "RB_road_short_road_joint",
+    "RB_road_zzalpha_02_joint",
+    "RB_road_asky_02_joint",
+    "RB_road_share_reverse_joint",
+    "RB_road_sr_reverse_joint",
+    "RB_road_neon_normal_joint",
+    "RB_road_neon_reverse_joint",
+    0,
+};
+
+static const char *sRoadLongNames[11] = {
+    "RB_road_share_joint",
+    "RB_road_share_road_joint",
+    "RB_road_zzzalpha_01_joint",
+    "RB_road_asky_01_joint",
+    "RB_road_long_joint",
+    "RB_road_long_road_joint",
+    "RB_road_zzalpha_02_joint",
+    "RB_road_asky_02_joint",
+    "RB_road_long_normal_joint",
+    "RB_road_neon_normal_joint",
+    0,
+};
+
+static const char *sRoadLongReverseNames[11] = {
+    "RB_road_share_joint",
+    "RB_road_share_road_joint",
+    "RB_road_zzzalpha_01_joint",
+    "RB_road_asky_01_joint",
+    "RB_road_long_joint",
+    "RB_road_long_road_joint",
+    "RB_road_zzalpha_02_joint",
+    "RB_road_asky_02_joint",
+    "RB_road_long_reverse_joint",
+    "RB_road_neon_reverse_joint",
+    0,
+};
+
+
+static const ZoneDesc sRoadZones[5] = {
     {{{3008.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, 2694.0f}, {3008.0f, 0.0f, 2694.0f}}, {0.0f, 0.0f, 0.0f}, 0x50F},
     {{{-7603.0f, 0.0f, -2549.0f}, {-2567.0f, 0.0f, -2549.0f}, {-2567.0f, 0.0f, -226.0f}, {-7603.0f, 0.0f, -226.0f}}, {0.0f, 0.0f, 0.0f}, 0x2F0},
     {{{-4400.0f, 0.0f, -236.0f}, {-3628.0f, 0.0f, -236.0f}, {-3628.0f, 0.0f, 4010.0f}, {-4400.0f, 0.0f, 4010.0f}}, {0.0f, 0.0f, 0.0f}, 0x2F0},
     {{{-6180.0f, 0.0f, 4000.0f}, {-2643.0f, 0.0f, 4000.0f}, {-2643.0f, 0.0f, 6585.0f}, {-6180.0f, 0.0f, 6585.0f}}, {0.0f, 0.0f, 0.0f}, 0x2F0},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const ZoneDesc lbl_80370198[5] = {
+static const ZoneDesc sRoadReverseZones[5] = {
     {{{3008.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, 2694.0f}, {3008.0f, 0.0f, 2694.0f}}, {0.0f, 0.0f, 0.0f}, 0x90F},
     {{{-7603.0f, 0.0f, -2549.0f}, {-2567.0f, 0.0f, -2549.0f}, {-2567.0f, 0.0f, -226.0f}, {-7603.0f, 0.0f, -226.0f}}, {0.0f, 0.0f, 0.0f}, 0x2F0},
     {{{-4400.0f, 0.0f, -236.0f}, {-3628.0f, 0.0f, -236.0f}, {-3628.0f, 0.0f, 4010.0f}, {-4400.0f, 0.0f, 4010.0f}}, {0.0f, 0.0f, 0.0f}, 0x2F0},
     {{{-6180.0f, 0.0f, 4000.0f}, {-2643.0f, 0.0f, 4000.0f}, {-2643.0f, 0.0f, 6585.0f}, {-6180.0f, 0.0f, 6585.0f}}, {0.0f, 0.0f, 0.0f}, 0x2F0},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const ZoneDesc lbl_803702D8[11] = {
+static const ZoneDesc sRoadLongZones[11] = {
     {{{3008.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, 2694.0f}, {3008.0f, 0.0f, 2694.0f}}, {0.0f, 0.0f, 0.0f}, 0x30F},
     {{{-3385.0f, 0.0f, -4010.0f}, {-2910.0f, 0.0f, -4010.0f}, {-2910.0f, 0.0f, -1192.0f}, {-3385.0f, 0.0f, -1192.0f}}, {0.0f, 0.0f, 0.0f}, 0xF0},
     {{{-6203.0f, 0.0f, -1202.0f}, {-2910.0f, 0.0f, -1202.0f}, {-2910.0f, 0.0f, -15.0f}, {-6203.0f, 0.0f, -15.0f}}, {0.0f, 0.0f, 0.0f}, 0xF0},
@@ -223,7 +295,7 @@ extern const ZoneDesc lbl_803702D8[11] = {
     {{{-6787.0f, 0.0f, 3460.0f}, {-3312.0f, 0.0f, 3460.0f}, {-3312.0f, 0.0f, 5366.0f}, {-6787.0f, 0.0f, 5366.0f}}, {0.0f, 0.0f, 0.0f}, 0xF0},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
 };
-extern const ZoneDesc lbl_80370598[11] = {
+static const ZoneDesc sRoadLongReverseZones[11] = {
     {{{3008.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, -3537.0f}, {5323.0f, 0.0f, 2694.0f}, {3008.0f, 0.0f, 2694.0f}}, {0.0f, 0.0f, 0.0f}, 0x30F},
     {{{-3385.0f, 0.0f, -4010.0f}, {-2910.0f, 0.0f, -4010.0f}, {-2910.0f, 0.0f, -1192.0f}, {-3385.0f, 0.0f, -1192.0f}}, {0.0f, 0.0f, 0.0f}, 0xF0},
     {{{-6203.0f, 0.0f, -1202.0f}, {-2910.0f, 0.0f, -1202.0f}, {-2910.0f, 0.0f, -15.0f}, {-6203.0f, 0.0f, -15.0f}}, {0.0f, 0.0f, 0.0f}, 0xF0},
@@ -235,126 +307,6 @@ extern const ZoneDesc lbl_80370598[11] = {
     {{{-4790.0f, 0.0f, 2779.0f}, {-3312.0f, 0.0f, 2779.0f}, {-3312.0f, 0.0f, 3470.0f}, {-4790.0f, 0.0f, 3470.0f}}, {0.0f, 0.0f, 0.0f}, 0xF0},
     {{{-6787.0f, 0.0f, 3460.0f}, {-3312.0f, 0.0f, 3460.0f}, {-3312.0f, 0.0f, 5366.0f}, {-6787.0f, 0.0f, 5366.0f}}, {0.0f, 0.0f, 0.0f}, 0xF0},
     {{{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, {0.0f, 0.0f, 0.0f}, 0x0},
-};
-
-static const char *sCityNames[16] = {
-    lbl_8036E978,
-    lbl_8036E994,
-    lbl_8036E9B0,
-    lbl_8036E9CC,
-    lbl_8036E9E8,
-    lbl_8036EA04,
-    lbl_8036EA20,
-    lbl_8036EA3C,
-    lbl_8036EA58,
-    lbl_8036EA78,
-    lbl_8036EA94,
-    lbl_8036EAB0,
-    lbl_8036EACC,
-    lbl_8036EAE8,
-    ZoneVisibility_rodata_8036EB04,
-    0,
-};
-
-static const char *sPacNormalNames[10] = {
-    lbl_8036F620,
-    lbl_8036F63C,
-    lbl_8036F654,
-    lbl_8036F66C,
-    lbl_8036F688,
-    lbl_8036F6A8,
-    lbl_8036F6C4,
-    lbl_8036F6DC,
-    ZoneVisibility_rodata_8036F6F8,
-    0,
-};
-
-static const char *sPacReverseNames[10] = {
-    lbl_8036F620,
-    lbl_8036F63C,
-    lbl_8036F654,
-    lbl_8036F66C,
-    lbl_8036F688,
-    lbl_8036F6A8,
-    lbl_8036F6C4,
-    lbl_8036F6DC,
-    ZoneVisibility_rodata_8036F6F8,
-    0,
-};
-
-static const char *sCastleNames[12] = {
-    lbl_8036F894,
-    lbl_8036F8B0,
-    lbl_8036F8CC,
-    lbl_8036F8E8,
-    lbl_8036F904,
-    lbl_8036F920,
-    lbl_8036F93C,
-    lbl_8036F958,
-    lbl_8036F974,
-    lbl_8036F990,
-    ZoneVisibility_rodata_8036F9AC,
-    0,
-};
-
-static const char *sRoadNames[13] = {
-    lbl_8036FE88,
-    lbl_8036FE9C,
-    lbl_8036FEB8,
-    lbl_8036FED4,
-    lbl_8036FEEC,
-    lbl_8036FF00,
-    lbl_8036FF1C,
-    lbl_8036FF38,
-    lbl_8036FF50,
-    lbl_8036FF6C,
-    lbl_8036FF84,
-    lbl_8036FFA0,
-    0,
-};
-
-static const char *sRoadReverseNames[13] = {
-    lbl_8036FE88,
-    lbl_8036FE9C,
-    lbl_8036FEB8,
-    lbl_8036FED4,
-    lbl_8036FEEC,
-    lbl_8036FF00,
-    lbl_8036FF1C,
-    lbl_8036FF38,
-    lbl_8036FFBC,
-    lbl_8036FFD8,
-    lbl_8036FF84,
-    lbl_8036FFA0,
-    0,
-};
-
-static const char *sRoadLongNames[11] = {
-    lbl_8036FE88,
-    lbl_8036FE9C,
-    lbl_8036FEB8,
-    lbl_8036FED4,
-    lbl_8036FFF4,
-    lbl_80370008,
-    lbl_8036FF1C,
-    lbl_8036FF38,
-    lbl_80370020,
-    lbl_8036FF84,
-    0,
-};
-
-static const char *sRoadLongReverseNames[11] = {
-    lbl_8036FE88,
-    lbl_8036FE9C,
-    lbl_8036FEB8,
-    lbl_8036FED4,
-    lbl_8036FFF4,
-    lbl_80370008,
-    lbl_8036FF1C,
-    lbl_8036FF38,
-    ZoneVisibility_rodata_8037003C,
-    lbl_8036FFA0,
-    0,
 };
 
 #include "game/types/ZoneVolume.h"
@@ -442,18 +394,18 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
         if (!g_longRoundFlag) {
             if (!g_reverseRoundFlag) {
                 names = sCityNames;
-                descs = lbl_8036EB20;
+                descs = sCityZones;
             } else {
                 names = sCityNames;
-                descs = lbl_8036EDE0;
+                descs = sCityReverseZones;
             }
         } else {
             if (!g_reverseRoundFlag) {
                 names = sCityNames;
-                descs = lbl_8036F0A0;
+                descs = sCityLongZones;
             } else {
                 names = sCityNames;
-                descs = lbl_8036F360;
+                descs = sCityLongReverseZones;
             }
         }
         break;
@@ -461,10 +413,10 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
         if (g_longRoundFlag == 1) {
             if (!g_reverseRoundFlag) {
                 names = sPacNormalNames;
-                descs = lbl_8036F714;
+                descs = sPacZones;
             } else {
                 names = sPacReverseNames;
-                descs = lbl_8036F7D4;
+                descs = sPacReverseZones;
             }
             break;
         }
@@ -472,27 +424,27 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
     case 5:
         names = sCastleNames;
         if (!g_longRoundFlag) {
-            descs = lbl_8036F9C8;
+            descs = sCastleZones;
         } else {
-            descs = lbl_8036FC88;
+            descs = sCastleLongZones;
         }
         break;
     case 6:
         if (!g_longRoundFlag) {
             if (!g_reverseRoundFlag) {
                 names = sRoadNames;
-                descs = lbl_80370058;
+                descs = sRoadZones;
             } else {
                 names = sRoadReverseNames;
-                descs = lbl_80370198;
+                descs = sRoadReverseZones;
             }
         } else {
             if (!g_reverseRoundFlag) {
                 names = sRoadLongNames;
-                descs = lbl_803702D8;
+                descs = sRoadLongZones;
             } else {
                 names = sRoadLongReverseNames;
-                descs = lbl_80370598;
+                descs = sRoadLongReverseZones;
             }
         }
         break;
@@ -508,7 +460,7 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
         return;
     case 14:
         names = sRoadNames;
-        descs = lbl_80370058;
+        descs = sRoadZones;
         break;
     default:
         return;

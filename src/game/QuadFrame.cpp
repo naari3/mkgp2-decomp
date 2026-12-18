@@ -1,5 +1,4 @@
 
-extern const float lbl_806D23B0, lbl_806D23B4;
 
 struct QuadVector {
     float x, y, z;
@@ -31,6 +30,15 @@ struct QuadVector {
 extern "C" void QuadFrame_FromCornerPtrs(QuadVector *a, QuadVector *b, QuadVector *c,
                                          QuadVector *d, float *out, float *height);
 
+/* ASSUMED: a function the linker dropped. The file's pool starts with 0.0f
+ * and 1.0f, but the code that survives uses 0.5f first (the midpoints) and
+ * 1.0f only after the square root's constants. Something generated in front
+ * used 0.0f and then 1.0f; its name and body are not known. */
+extern "C" void QuadFrame_Unused(float *frame) {
+    frame[1] = 0.0f;
+    frame[0] = 1.0f;
+}
+
 /* The four corners packed as one array of 12 floats. */
 extern "C" void QuadFrame_FromPackedCorners(float *corners, float *frame, float *height) {
     QuadFrame_FromCornerPtrs((QuadVector *)corners, (QuadVector *)(corners + 3), (QuadVector *)(corners + 6),
@@ -39,7 +47,7 @@ extern "C" void QuadFrame_FromPackedCorners(float *corners, float *frame, float 
 
 static inline float quadRoot(float x) {
     volatile float result;
-    if (x > lbl_806D23B0) {
+    if (x > 0.0f) {
         double g = __frsqrte(x);
         g = 0.5 * g * (3.0 - x * (g * g));
         g = 0.5 * g * (3.0 - x * (g * g));
@@ -68,12 +76,12 @@ static inline float length(const QuadVector &v) {
 
 static inline QuadVector &normalize(QuadVector &v) {
     float len = length(v);
-    if (len <= lbl_806D23B0) {
-        v.z = lbl_806D23B0;
-        v.y = lbl_806D23B0;
-        v.x = lbl_806D23B0;
+    if (len <= 0.0f) {
+        v.z = 0.0f;
+        v.y = 0.0f;
+        v.x = 0.0f;
     } else {
-        float scale = lbl_806D23B4 / len;
+        float scale = 1.0f / len;
         v.x *= scale;
         v.y *= scale;
         v.z *= scale;

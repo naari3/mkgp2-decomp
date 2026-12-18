@@ -70,10 +70,7 @@ void SoundMgr_SetPos(int, const Vec3 *);
 void *AllocArray(unsigned long);
 void MemoryManager_Free(void *p);
 void DebugPrintf(const char *fmt, ...);
-extern const float lbl_806D93F0, lbl_806D93F4, lbl_806D93F8;
-extern const float lbl_806D940C, lbl_806D9410, lbl_806D9414, lbl_806D9418, lbl_806D941C;
 extern float g_randTable64[64], g_randTable48[48];
-extern char lbl_806D93FC[7], lbl_806D9404[5];
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin. */
@@ -167,16 +164,15 @@ static inline void UpdateParticles(clRBBubble *o) {
         p->pos.y+=p->speed;
         p->offset=p->amplitude*LUT_Sin12Bit(p->age*p->frequency);
         start=fadeStart[p->type];
-        if(p->age<start) p->alpha=lbl_806D941C;
-        else p->alpha=lbl_806D941C-(p->age-start)/(fadeEnd[p->type]-start);
-        { float age=p->age+lbl_806D941C;
-        p->age=age;
+        if(p->age<start) p->alpha=1.0f;
+        else p->alpha=1.0f-(p->age-start)/(fadeEnd[p->type]-start);
+        { float age=(p->age+=1.0f);
         if(age>=fadeEnd[p->type]) p->type=3; }
     }
 }
 static inline HSD_JObj *GetJoint(BubbleEmitter *e) {
     HSD_JObj *joint=e->joint;
-    if(!joint) __assert(lbl_806D93FC,0x3e4,lbl_806D9404);
+    if(!joint) __assert("jobj.h",0x3e4,"jobj");
     return joint;
 }
 /* The joint is read through two inline levels: its temp is then created
@@ -198,8 +194,8 @@ void clRBBubble::Update() {
     if (!camera) return;
     CObj_GetEyePosition(camera,&eye);
     nearest=origin;
-    best=lbl_806D93F8;
-    zero=lbl_806D93F0;
+    best=(-1.0f);
+    zero=0.0f;
     for(i=0;i<o->count;i++) {
         e=&o->emitters[i];
         CopyPos(&pos, GetJoint(e));
@@ -207,21 +203,21 @@ void clRBBubble::Update() {
         dist=PSVECSquareMag(&delta);
         if(best<zero || dist<best) { best=dist; nearest.x=pos.x; nearest.y=pos.y; nearest.z=pos.z; }
         if(e->delay) { e->delay--; continue; }
-        if (!(dist<lbl_806D940C)) continue;
+        if (!(dist<2250000.0f)) continue;
         p=FreeParticle(o);
         if(!p) continue;
         if(++o->rand64>=64) o->rand64=0;
-        r=lbl_806D9410*g_randTable64[o->rand64]-lbl_806D9414;
+        r=0.2f*g_randTable64[o->rand64]-0.1f;
         p->pos.x=pos.x; p->pos.y=pos.y; p->pos.z=pos.z;
         if(++o->rand48>=48) o->rand48=0;
-        p->type=(int)(lbl_806D9418*g_randTable48[o->rand48]);
-        p->age=lbl_806D93F0;
+        p->type=(int)(3.0f*g_randTable48[o->rand48]);
+        p->age=0.0f;
         p->scale=r*scale[p->type]+scale[p->type];
         p->speed=r*speed[p->type]+speed[p->type];
         p->frequency=frequency[p->type]-r*frequency[p->type];
         p->amplitude=amplitude[p->type]-r*amplitude[p->type];
-        p->offset=lbl_806D93F0;
-        p->alpha=lbl_806D941C;
+        p->offset=0.0f;
+        p->alpha=1.0f;
         e->burst++;
         if(e->burst>=15) { e->burst=0; e->delay=60; }
         else e->delay=10;
@@ -245,14 +241,14 @@ void clRBBubble::Draw() {
     cobj = HSD_CObjGetCurrent();
     if (cobj == 0) return;
     PSMTXCopy(*HSD_CObjGetInvViewingMtxPtr(cobj), inv);
-    inv[0][3] = lbl_806D93F0;
-    inv[1][3] = lbl_806D93F0;
-    inv[2][3] = lbl_806D93F0;
+    inv[0][3] = 0.0f;
+    inv[1][3] = 0.0f;
+    inv[2][3] = 0.0f;
     for (i = 0; i < 3; i++) {
         GXChannel ch(Archive_GetRootJObj(o->models[i]), HSD_JObjGetDObj(Archive_GetRootJObj(o->models[i])), 0x40000000, 1);
         for (j = 0; j < 60; j++) {
             p = &o->parts[j];
-            if (p->type == i && Cull_SphereVisible(&p->pos, lbl_806D93F4)) {
+            if (p->type == i && Cull_SphereVisible(&p->pos, 10.0f)) {
                 PSMTXScale(sc, p->scale, p->scale, p->scale);
                 PSMTXConcat(sc, inv, m);
                 m[0][3] = p->offset * inv[0][0] + p->pos.x;

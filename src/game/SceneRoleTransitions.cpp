@@ -4,7 +4,7 @@
 struct ContinueSettings { char pad[12]; float value; };
 extern "C" {
 extern ContinueSettings *g_flashFx;
-extern unsigned char g_continueChosen, lbl_806D17F1, lbl_806D17F2;
+extern unsigned char g_continueChosen, g_continueAsBattleGuest, g_continueAfterGpClear;
 extern PlayerData g_playerData;
 void PreloadResource(int);
 void card_force_backup_now();
@@ -40,14 +40,14 @@ inline clRsContinue::clRsContinue()
     CardSession_AbortForService();
 }
 inline clRsContinueBT::clRsContinueBT() {
-    if (lbl_806D17F2) route = 4;
+    if (g_continueAfterGpClear) route = 4;
     else route = 5;
     Start(route);
 }
 inline clRsContinueTA::clRsContinueTA() { fader.p->Set(255, 0, 15); route = 5; Start(route); }
 inline clRsContinueGP::clRsContinueGP() {
     PlayerData_RefreshAllCupsComplete(&g_playerData);
-    if (lbl_806D17F2 && g_continueChosen)
+    if (g_continueAfterGpClear && g_continueChosen)
         route = 4;
     else
         route = 5;
@@ -217,14 +217,14 @@ void clRsContinueBT::Finish(int route) {
     if (child) {
         switch (route) {
         case 4:
-            if (lbl_806D17F1) {
+            if (g_continueAsBattleGuest) {
                 fader.p->Set(0, 255, 15);
                 this->route = 10;
             } else this->route = 6;
             break;
         case 5:
             if (g_continueChosen) {
-                if (lbl_806D17F1) {
+                if (g_continueAsBattleGuest) {
                     fader.p->Set(0, 255, 15);
                     this->route = 10;
                 } else this->route = 6;

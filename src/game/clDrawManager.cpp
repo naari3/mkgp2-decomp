@@ -13,7 +13,6 @@ void DebugPrintf(const char *, ...);
 int Clamp_Int(int, int, int);
 void *GetCourseScene3D(void);
 void CObj_UnprojectPoint(void *, float, float, float, float *, float *, float *);
-extern const float lbl_806D2F20, lbl_806D2F24, lbl_806D2F28, lbl_806D2F2C, lbl_806D2F30;
 }
 
 typedef void (*DrawCallback)(void *);
@@ -28,7 +27,7 @@ struct DrawNode {
     void Reset() {
         callback = 0;
         object = 0;
-        z = lbl_806D2F24;
+        z = 0.0f;
         prev = 0;
         next = 0;
     }
@@ -42,8 +41,8 @@ struct DrawBucket {
     void Reset() {
         head.Reset();
         tail.Reset();
-        head.z = lbl_806D2F20;
-        tail.z = lbl_806D2F24;
+        head.z = 1000.0f;
+        tail.z = 0.0f;
         head.next = &tail;
         tail.prev = &head;
     }
@@ -88,6 +87,7 @@ public:
     float maxClipZ, minClipZ, depthStep, inverseStep;
     clDrawManager();
     virtual ~clDrawManager();
+    void SetDefaultRange();
     void Reset() {
         int i = bucketCount;
         while (i-- > 0) buckets[i].Reset();
@@ -220,16 +220,28 @@ clDrawManager::clDrawManager() {
     buckets = new DrawBucket[bucketCount];
     nodeCapacity = 512;
     nodes = new DrawNode[nodeCapacity];
-    maxClipZ = lbl_806D2F20;
-    minClipZ = lbl_806D2F24;
-    depthStep = lbl_806D2F28;
-    inverseStep = lbl_806D2F2C / depthStep;
+    SetDefaultRange();
     Reset();
 }
 #pragma use_lmw_stmw off
 
 DrawBucket::DrawBucket() { Reset(); }
 DrawNode::DrawNode() { Reset(); }
+
+/* ASSUMED: the depth range the constructor sets is a function of its own.
+ * Deferred mode compiles the file from its end, and the float pool
+ * (0x806D2F20: 1000, 0, 10, 1, then 1e6) shows that something using these
+ * four values in this order was compiled before the DrawNode constructor
+ * (which would otherwise put 0 first). The constructor inlines it, nothing
+ * else calls it and the linker drops the copy. Name is a guess. */
+void clDrawManager::SetDefaultRange()
+{
+    maxClipZ = 1000.0f;
+    minClipZ = 0.0f;
+    depthStep = 10.0f;
+    inverseStep = 1.0f / depthStep;
+}
+
 DrawBucket::~DrawBucket() {}
 DrawNode::~DrawNode() {}
 

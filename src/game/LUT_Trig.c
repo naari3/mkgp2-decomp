@@ -1,6 +1,6 @@
 /* Sine and cosine by table: 0x8000 steps of half a period, angles in degrees
  * (the *_Wrap pair) or radians. */
-extern unsigned short g_sineLutIndexMask;
+unsigned short g_sineLutIndexMask = 0xFFFF;
 const float LUT_Sine_rodata_802EE580[32769] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
     1.0f, 1.0f, 1.0f, 0.999998987f, 0.999998987f, 0.999998987f, 0.999998987f, 0.999998987f,
