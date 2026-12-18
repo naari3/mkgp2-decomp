@@ -1488,7 +1488,13 @@ BackupRecord { BackupData d; BackupWords w; FrameBackup f; } and each
 routine names its view. GameBoot_Init.cpp (g_backupWriteDelay,
 g_backupReadDesc, lbl_806D1118/111C) comes right after and probably belongs
 to it too, but it is C++ with a third copy view (BootBackup, with a virtual
-member for the 8-byte pair); not joined yet. Tried and not possible as is: csAnim.c +
+member for the 8-byte pair); a `*(BootBackup *)&g_backupData` cast view
+changes its stack layout and block copies (257 lines), so it is not joined
+yet. PcbIdToIp.c (0x80073F6C..) joined Backup.c: it and GameBoot_Init read
+the same string pool lbl_80310DE0. The file's data are probably
+autodata/rodata_80310DE0.c (strings), data_803FDF50.c (holds
+g_defaultHiScoreNames) and sdata_806CEF68.c (the schedule gate bytes),
+which sit right after clMenuInput.cpp's. Tried and not possible as is: csAnim.c +
 csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the
@@ -2020,3 +2026,14 @@ object.
   unit is the second half of a file: the neighbour in front owns the float
   before it (TaRecord and the backup clear commands, now in Backup.c).
 - Scene3D.c's assert strings ("cobj.h", "cobj") are in .sdata2: `-rostr`.
+
+### Boot TU pool, solved (2026-12-18)
+
+game/BootDispatcher.cpp owns .sdata2 0x806D2290..0x806D22C0 (`-rostr`,
+literals). The open question of "Boot TU, second part" (1e6f and the tick
+double in front of BackupBuffer_InitAsTexture's 0.0f) is the dropped-function
+case of the allocator file: a function with a ScopedTimer between
+SetActiveCamera and BackupBuffer_InitAsTexture that nothing calls. mwld drops
+its code and its exception table; its literals stay in the pool. It is in the
+source as `BackupBuffer_Unused`, marked ASSUMED. Check this first whenever a
+pool has constants ahead of the first function that could use them.

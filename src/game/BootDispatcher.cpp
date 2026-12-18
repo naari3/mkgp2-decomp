@@ -127,13 +127,8 @@ extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
 extern unsigned char g_vblankValue, g_serviceValue, g_serviceLatchAux96, g_serviceLatchAux97;
 extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay, g_backupBufferCopyEnabled;
 extern BootTimer *g_bootTimer;
-/* The float pool 0x806D2290..0x806D22C0 is this file's. It stays in autodata:
- * 1e6f and the tick conversion double sit in front of BackupBuffer_InitAsTexture's
- * 0.0f (0x806D22A0) although no function in front of it uses them; see
- * docs/thread_tips.md, "Boot TU, second part". */
-extern const float lbl_806D2294, SAFE, lbl_806D22A8, lbl_806D22B4;
-extern const char lbl_806D22AC[4];
-extern const char lbl_806D2290[4];
+/* One frame, in seconds. */
+#define SAFE (1.0f / 60.0f)
 extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
 extern BootColor g_frameClearColor;
@@ -204,7 +199,7 @@ static const char lbl_802E967C[0x18] = "max alloc memory %d[kb]";
 static const char lbl_802E9694[0x14] = "memory block     %d";
 
 static const char *g_bootNoticeLines[10] = {
-    lbl_802E8F48, lbl_806D2290, lbl_802E8F5C, lbl_802E8F80,
+    lbl_802E8F48, "", lbl_802E8F5C, lbl_802E8F80,
     lbl_802E8F8C, lbl_802E8FB0, lbl_802E8FD4, lbl_802E8FF8,
     lbl_802E901C, lbl_802E9040
 };
@@ -217,7 +212,6 @@ inline void *operator new(size_t n) { return Alloc(n); }
 inline void operator delete(void *p) { MemoryManager_TimedFree(p); }
 #endif
 
-#define SCOPEDTIMER_DIVISOR lbl_806D2294
 #include "game/types/ScopedTimer.h"
 #include "game/BootDispatcher_classes.h"
 struct BootTextBuffer {
@@ -232,7 +226,7 @@ static inline unsigned char BootState_IsDue(void)
     BootTimer *timer = g_bootTimer;
     if ((float)((OSGetTick() - timer->lastTick) * 8 /
                 (*(unsigned int *)0x800000F8 / 4 / 125000)) /
-            lbl_806D2294 >= SAFE) {
+            1e+06f >= SAFE) {
         return 1;
     }
     return 0;
@@ -351,6 +345,16 @@ extern "C" BootHook *SetActiveCamera(int idx, BootHook *hook) {
     BootHook *old = (&g_frameHooks.begin)[idx];
     (&g_frameHooks.begin)[idx] = hook;
     return old;
+}
+
+/* ASSUMED: a function the linker dropped. The file's pool has the profile
+ * timer's constants (1e6f and the tick conversion double) in front of the
+ * 0.0f of BackupBuffer_InitAsTexture, and the first surviving function with
+ * a ScopedTimer (Frame_PostDraw_BackupBuffer) comes after it. A timed
+ * function generated here explains that order; a dropped function leaves no
+ * code and no exception table. Its name and body are not known. */
+extern "C" void BackupBuffer_Unused(void) {
+    ScopedTimer timer(21);
 }
 
 /* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
@@ -616,7 +620,7 @@ extern "C" int HeapStats_DumpForTag(const char *tag)
     MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
     total /= 1024;
     used /= 1024;
-    DebugPrintf(lbl_802E961C, total, tag, (float)total * lbl_806D22B4);
+    DebugPrintf(lbl_802E961C, total, tag, (float)total / 1024.0f);
     DebugPrintf(lbl_802E9634, used);
     DebugPrintf(lbl_802E9644, count);
     return 0;
