@@ -8686,6 +8686,9 @@
     "@239": "@eti_800289A0"
   },
   "src/game/mapobject/clMiyazaki.cpp": {
+    "__vt__11clMenuInput": "lbl_803FDF40",
+    "__vt__26teSingleton<11clMenuInput>": "lbl_803FDF28",
+    "ms_instance__26teSingleton<11clMenuInput>": "g_pInputState",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
