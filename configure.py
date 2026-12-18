@@ -677,8 +677,8 @@ config.libs = [
             Object(Matching, "game/DbgScene_InitAnimSlotArray.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),  #g2
             Object(Matching, "game/DbgScene_CopyMatrix3x4Transpose.c"),  #g2
             Object(Matching, "game/Mtx_TransposeToMtx44.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
-            Object(Matching, "game/ItemClassTable.c"),
-            Object(Matching, "game/ItemModelTables.c"),
+            Object(Matching, "game/ItemClassTable.c", extra_cflags=["-rostr"]),
+            Object(Matching, "game/ItemModelTables.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/AnimState.c", extab_padding=b""),  #g2
             Object(Matching, "game/ItemRes_LookupDatPathByKey.c", extra_cflags=["-rostr"]),  #g2
             Object(Matching, "game/MathLib.c", mw_version="GC/2.0", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
@@ -785,7 +785,7 @@ config.libs = [
             Object(Matching, "game/clItemBox.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/clItemBoxManager.cpp", extab_padding=b"", mw_version="GC/2.0", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/DrawEffectSpriteFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
-            Object(Matching, "game/nokonoko/NokoNoko.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/nokonoko/NokoNoko.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/clFlowNamcam.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
             Object(Matching, "game/clFlowCup.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/YamanaScene_Create.c"),
@@ -1117,13 +1117,13 @@ config.libs = [
             Object(Matching, "game/zprobe/ZProbe.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/objview/clRipple.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),
             Object(Matching, "game/objtable/ZoneTable.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clsound/ClSound.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/clsound/ClSound.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/clstream/ClStream.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/objview/clWCSnow.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/objview/clWCYukinko.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/objview/Item_MameBlock.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/kartmove/KartMovement_SetReverse.c"),
-            Object(Matching, "game/sprite/Sprite.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/sprite/Sprite.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/objview/clPCGrass.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/objview/clPCFruit.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/objview/clWater.cpp", mw_version="GC/1.3.2", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto"]),

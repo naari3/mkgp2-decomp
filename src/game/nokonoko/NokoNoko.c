@@ -53,10 +53,6 @@ const NokoKind NokoNoko_rodata_803775C4[4] = {
     { 1, 1, 120, 0.0f, 0.026179934f },
     { -1, 0, 0, 0.0f, 0.0f }
 };
-const char lbl_80377614[] = "nokonoko_tamb.dat";
-const char lbl_80377628[] = "nokonoko_work.dat";
-const char lbl_8037763C[] = "nokonoko_run.dat";
-const char lbl_80377650[] = "nokonoko_damage.dat";
 
 /* .data */
 SpawnRow g_nokoNokoSpawnTable[16] = {
@@ -81,7 +77,7 @@ const NokoKind *g_nokoNokoKindTables[3] = {
     NokoNoko_rodata_8037754C, NokoNoko_rodata_80377588, NokoNoko_rodata_803775C4
 };
 const char *g_nokoNokoAnimFiles[5] = {
-    lbl_80377614, lbl_80377628, lbl_8037763C, lbl_80377650, 0
+    "nokonoko_tamb.dat", "nokonoko_work.dat", "nokonoko_run.dat", "nokonoko_damage.dat", 0
 };
 
 /* .sdata */
