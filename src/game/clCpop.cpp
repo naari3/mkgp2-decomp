@@ -85,8 +85,10 @@ static inline float Advance(TextManager *t, float gap) {
 /* ---- "insert card" prompt ---- */
 
 
+/* Where the prompt sprites sit: the unit's first .rodata object. */
+static const float sPromptPos[6] = { 320.0f, 250.0f, 275.0f, 134.0f, 387.0f, 240.0f };
+
 extern "C" {
-extern const float lbl_803C4B90[6];
 extern const float lbl_806DAED8;
 extern const float lbl_806DAEDC;
 extern const float lbl_806DAEE0;
@@ -256,7 +258,7 @@ void clCpopSuccess::Intro() {
     ResCtrl rc;
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(lbl_803C4B90[0], lbl_803C4B90[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0], sPromptPos[1], lbl_806DAED8);
     rc.SetColor(a0 | 0xFFFFFF00);
     SpriteHandle_DrawOnce(&rc, layer);
     rc.mode = 3;
@@ -270,7 +272,7 @@ void clCpopSuccess::Intro() {
     rc.blendMode = 1;
     rc.blendSrc = 1;
     rc.blendDst = 1;
-    rc.Show(lbl_803C4B90[0], lbl_803C4B90[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0], sPromptPos[1], lbl_806DAED8);
     rc.SetColor(PackGray(g, g, g, 0xFF));
     SpriteHandle_DrawOnce(&rc, layer);
     alpha[2].Step();
@@ -326,7 +328,7 @@ void clCpopSuccess::Hold() {
     ResCtrl rc;
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(lbl_803C4B90[0], lbl_803C4B90[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0], sPromptPos[1], lbl_806DAED8);
     rc.SetColor(a0 | 0xFFFFFF00);
     SpriteHandle_DrawOnce(&rc, layer);
     rc.mode = 3;
@@ -342,10 +344,10 @@ void clCpopSuccess::Hold() {
     rc.blendMode = 1;
     rc.blendSrc = 1;
     rc.blendDst = 1;
-    rc.Show(lbl_803C4B90[0] + off, lbl_803C4B90[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0] + off, sPromptPos[1], lbl_806DAED8);
     rc.SetColor(PackGray(g, g, g, 0xFF));
     SpriteHandle_DrawOnce(&rc, layer);
-    rc.Show(lbl_803C4B90[0] - off, lbl_803C4B90[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0] - off, sPromptPos[1], lbl_806DAED8);
     SpriteHandle_DrawOnce(&rc, layer);
     alpha[0].Step();
     alpha[1].Step();
