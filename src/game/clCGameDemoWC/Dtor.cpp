@@ -4,7 +4,8 @@
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
-extern const char *g_challengeMapWCFile, *g_challengeDemoWCPlayerJoint;
+const char *g_challengeMapWCFile = "WC_challenge_map.dat";
+const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
 void KartItem_CancelAndQueueDefault(DemoDriver *);
 void SetAnimWallHitA(DemoDriver *);
 void SetAnimWallHitB(DemoDriver *);
