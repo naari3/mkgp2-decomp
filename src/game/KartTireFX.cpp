@@ -37,7 +37,9 @@ void Object_RenderJObjTree(clNormal3D *model, int mask);
 void JObj_Show(clNormal3D *model, HSD_JObj *jobj, int flag);
 void JObj_Hide(clNormal3D *model, HSD_JObj *jobj, int flag);
 
-extern float g_kartTireFxScaleByKind[];
+float g_kartTireFxScaleByKind[13] = {
+    1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.75f
+};
 }
 
 static inline bool HSD_JObjMtxIsDirty(HSD_JObj *jobj)
