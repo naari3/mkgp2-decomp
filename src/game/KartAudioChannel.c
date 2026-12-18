@@ -5,8 +5,6 @@
 #include "game/types/SoundSource.h"
 #include "game/types/Vec3.h"
 
-extern const Vec3 SoundVolumePan_Update_rodata_802EDD30;
-
 extern void SoundMgr_Stop(int id);
 extern int SoundMgr_PlaySE(unsigned int id);
 extern void SoundMgr_SetPos(unsigned int id, Vec3 *pos);
@@ -27,7 +25,7 @@ typedef struct SurfaceSE {
     int se;
 } SurfaceSE;
 
-/* .rodata 0x802EDC70..0x802EDD30 */
+/* .rodata 0x802EDC70..0x802EDD54 */
 /* per-character voice base */
 const int KartItemAudio_PlaySEByItemId_rodata_802EDC70[13] = {
     0xD7, 0xEC, 0x101, 0x116, 0x12B, 0x141, 0x156, 0x16B, 0x180, 0x195, 0x1AA, 0x1C0, 0x1D5,
@@ -40,6 +38,7 @@ const SurfaceSE KartAudioChannel_PlayColorMatchSE_rodata_802EDCBC[13] = {
     { 0, -1 }
 };
 const Vec3 KartItemAudio_PlaySEByItemId_rodata_802EDD24 = { 0.0f, 0.0f, 0.0f };
+const Vec3 SoundVolumePan_Update_rodata_802EDD30 = { 0.0f, 0.0f, 0.0f };
 
 
 
@@ -729,4 +728,13 @@ void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId) {
         KIA_PLAY_POSITIONAL(self, 0x64);
         break;
     }
+}
+
+/* ASSUMED: a debug print of the engine ("e") and skid ("s") sound levels.
+ * Nothing calls it and the linker dropped its code; only its two format
+ * strings are left, after the file's tables. Name and arguments are a guess. */
+extern void DebugPrintf(const char *fmt, ...);
+void KartAudioChannel_DebugPrint(float en, float et, float sn, float st) {
+    DebugPrintf("e n %f t %f", en, et);
+    DebugPrintf("s n %f t %f", sn, st);
 }
