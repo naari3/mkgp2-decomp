@@ -1147,6 +1147,7 @@ game/RankLog.cpp:
 	.text       start:0x800A59F0 end:0x800A8D34
 	.rodata     start:0x80324B98 end:0x80326CB0
 	.data       start:0x80411458 end:0x80411DD0
+	.bss        start:0x805D2F40 end:0x805D3320
 	.sdata      start:0x806CF228 end:0x806CF238
 	.sbss       start:0x806D13D0 end:0x806D1458
 

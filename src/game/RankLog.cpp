@@ -95,7 +95,7 @@ extern const float lbl_806D4DD4;
 #include "game/types/RankEntry.h"
 
 extern PlayerData g_playerData;
-extern PlayerData g_playerDataAtRaceStart;
+PlayerData g_playerDataAtRaceStart;
 extern void PlayerData_IncPlayCount(PlayerData *p);
 extern RankEntry *RaceResult_GetRankEntry(int i);
 extern void DebugPrintf(const char *fmt, ...);
@@ -104,7 +104,7 @@ extern char *g_rankLogEmptyText;
 extern char lbl_806D4A44[4];
 extern char lbl_806D4DD8[5];
 extern char lbl_806D4DE0[7];
-extern char g_titleTextBuf[0x200];
+char g_titleTextBuf[0x200];
 extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *memset(void *p, int c, unsigned long n);
