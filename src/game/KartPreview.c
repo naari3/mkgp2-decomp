@@ -502,7 +502,34 @@ const char lbl_803600F0[9] = "mspacman";
 #define sKPHidden17 "cart_punk_tire_fr_joint"
 #define sKPHidden18 "cart_punk_tire_rl_joint"
 #define sKPHidden19 "cart_punk_tire_rr_joint"
-extern char *g_kartPreviewCharaNames[];
+extern char lbl_806D7670[];
+extern char lbl_806D7678[];
+extern char lbl_806D7680[];
+extern char lbl_806D7688[];
+extern char lbl_806D7690[];
+extern char lbl_806D7698[];
+extern char lbl_806D76A0[];
+extern char lbl_806D76A8[];
+extern char lbl_806D76B0[];
+extern char lbl_806D76B8[];
+extern char lbl_806D76C0[];
+extern char lbl_806D76C8[];
+/* Character name stems of the preview model files (.data). */
+char *g_kartPreviewCharaNames[13] = {
+    (char *)&lbl_806D7670,
+    (char *)&lbl_806D7678,
+    (char *)&lbl_806D7680,
+    (char *)&lbl_806D7688,
+    (char *)&lbl_806D7690,
+    (char *)&lbl_806D7698,
+    (char *)&lbl_806D76A0,
+    (char *)&lbl_806D76A8,
+    (char *)&lbl_806D76B0,
+    (char *)&lbl_803600F0,
+    (char *)&lbl_806D76B8,
+    (char *)&lbl_806D76C0,
+    (char *)&lbl_806D76C8
+};
 extern void __dt__18clCSModelInterfaceFv();
 
 
