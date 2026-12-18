@@ -145,7 +145,7 @@ struct PreviewLists {
     }
 };
 
-extern "C" PreviewLists *g_previewLists;
+extern "C" { PreviewLists *g_previewLists; }
 
 extern "C" int PreviewModel_InitLists(void);
 

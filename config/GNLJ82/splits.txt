@@ -2145,6 +2145,7 @@ game/KartPreview.c:
 	.rodata     start:0x803600E0 end:0x80360450
 	.data       start:0x8048EACC end:0x8048EB18
 	.sdata      start:0x806CF650 end:0x806CF668
+	.sbss       start:0x806D1560 end:0x806D1568
 
 game/clCSPartsPedal.cpp:
 	extab       start:0x8000D630 end:0x8000D668
