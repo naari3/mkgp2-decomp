@@ -54,7 +54,7 @@ static inline void UpdateKart(void *kart) {
 }
 
 extern "C" {
-extern const int lbl_803BFF54[];
+extern const int g_cardMenuRetryTimeouts[];
 extern const float lbl_806DA81C, lbl_806DA800;
 
 extern PlayerData g_playerData;
@@ -83,7 +83,7 @@ clMnCardT01::clMnCardT01(int arg)
     in = GetInput();
     in->enabled = 1;
     in->held = 0;
-    int initialTimer = lbl_803BFF40[1];
+    int initialTimer = g_cardMenuTimeouts[1];
     in->edge = 0;
     subState = 1;
     timer = initialTimer + 1;
@@ -153,7 +153,7 @@ void clMnCardT01::Select() {
     if (selection < 0) self->cursor = 0;
     if (selection > 1) self->cursor = 1;
     int coins = CreditMgr_GetCoinCount(0, -1);
-    if (self->coins != coins) self->timer = lbl_803BFF54[1] + 1;
+    if (self->coins != coins) self->timer = g_cardMenuRetryTimeouts[1] + 1;
     self->coins = coins;
     creditOnly = IsCreditOnly();
     if (creditOnly && self->creditOnly != creditOnly && !self->creditOnlyShown && self->cursor > 0) {
@@ -168,7 +168,7 @@ void clMnCardT01::Select() {
                 CoinCounter_Show(self->counter); self->state = 5;
                 if (!creditOnly && !ready) {
                     if (self->retries < 1) {
-                        self->retries++; self->timer = lbl_803BFF54[1] + 1;
+                        self->retries++; self->timer = g_cardMenuRetryTimeouts[1] + 1;
                     }
                     ChoicePanel_Choose(self->detail, 0, 0);
                 }
@@ -230,7 +230,7 @@ void clMnCardT01::Update() {
         BuyFadeTick(f);
         if (((clIntCounter *)self->fader.p)->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
-            if (self->coins != coins) self->timer = lbl_803BFF54[1] + 1;
+            if (self->coins != coins) self->timer = g_cardMenuRetryTimeouts[1] + 1;
             self->coins = coins;
             unsigned char credit;
             if (CreditMgr_GetPlayState(0) == 3) credit = 1;

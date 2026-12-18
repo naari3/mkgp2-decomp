@@ -31,7 +31,7 @@ unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
 void UiSE_CountdownTick(int);
 extern const int lbl_806DA860;
-extern const int lbl_803BFF54[];
+extern const int g_cardMenuRetryTimeouts[];
 extern PlayerData g_playerData;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
@@ -87,7 +87,7 @@ void clMnCardT00::CleanCard() {
         } else if (!busy) {
             if (this->retries < 1) {
                 this->retries++;
-                this->timer = lbl_803BFF54[0] + 1;
+                this->timer = g_cardMenuRetryTimeouts[0] + 1;
             }
             UiSE_Decide2();
             YesNo_SetPromptActive(1);
@@ -242,7 +242,7 @@ void clMnCardT00::PrintCard() {
         break;
     case 5:
         if (MsgPopup_GetCurrent() == -1) {
-            this->timer = lbl_803BFF54[0] + 1;
+            this->timer = g_cardMenuRetryTimeouts[0] + 1;
             YesNo_ShowButtonText(1);
             card_send_cleaning_cmd_init();
             this->reading = 0;

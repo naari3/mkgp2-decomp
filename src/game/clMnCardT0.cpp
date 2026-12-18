@@ -73,7 +73,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     }
     p = MnTaskManager_Find(self->seq.p, 8);
     if (p != 0) {
-        clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)p), lbl_803BFF40[0] + 1);
+        clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)p), g_cardMenuTimeouts[0] + 1);
     }
     {
         StepSeq *seq = (StepSeq *)self->seq.p;
