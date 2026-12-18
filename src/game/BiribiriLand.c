@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/HudPartMask.h"
 C_REGION_BEGIN
 #include "game/types/size_t.h"
 #include "game/BiribiriLand_private.h"
@@ -39,7 +40,6 @@ float BiribiriLand_Render_data_806CF5F0 = -20.0f;
 extern void *g_screenEffect;
 extern void *g_drawManager;
 extern const float lbl_806D7320;
-extern unsigned int lbl_806DC1B8;
 
 typedef struct BiribiriObstacleDesc {
     Vec a;
@@ -179,7 +179,7 @@ void clCGamePC::Draw()
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();
     }
-    HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+    HudManager_DrawMasked(self->hud, g_hudPartMask16);
     HudManager_DrawAll(self->hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);

@@ -4536,9 +4536,6 @@ game/TitleNameHudUpdate.cpp:
 	.sdata      start:0x806D0A20 end:0x806D0A30
 	.sdata2     start:0x806DC140 end:0x806DC178
 
-game/autodata/sdata2_806DC178.c:
-	.sdata2     start:0x806DC178 end:0x806DC260
-
 game/HudManager.cpp:
 	extab       start:0x8001F078 end:0x8001F184
 	extabindex  start:0x8002B988 end:0x8002BA6C
@@ -4546,6 +4543,10 @@ game/HudManager.cpp:
 	.rodata     start:0x803F11A0 end:0x803F1208
 	.data       start:0x804F2060 end:0x804F2110
 	.sdata      start:0x806D0A30 end:0x806D0A70
+	.sdata2     start:0x806DC178 end:0x806DC1E8
+
+game/autodata/sdata2_806DC1E8.c:
+	.sdata2     start:0x806DC1E8 end:0x806DC260
 
 game/ItemViewer.cpp:
 	extab       start:0x8001F184 end:0x8001F218

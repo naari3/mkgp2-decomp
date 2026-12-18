@@ -3182,6 +3182,15 @@
     "__RTTI__16clCDispInterface": "data_804EF1F0_data_806D0A20"
   },
   "src/game/HudManager.cpp": {
+    "@254": "lbl_806DC1BC",
+    "@256": "lbl_806DC1C0",
+    "@518": "lbl_806DC1C8",
+    "@519": "lbl_806DC1CC",
+    "@520": "lbl_806DC1D0",
+    "@521": "lbl_806DC1D4",
+    "@522": "lbl_806DC1D8",
+    "@588": "lbl_806DC1DC",
+    "@589": "lbl_806DC1E0",
     "CreatePart__10HudManagerFiUc": "HudManager_CreatePart",
     "DrawMasked__10HudManagerFUi": "HudManager_DrawMasked",
     "DrawAll__10HudManagerFv": "HudManager_DrawAll",
@@ -3251,12 +3260,12 @@
     "@475": "@eti_8002BA30",
     "@483": "@etb_8001F120",
     "@484": "@eti_8002BA3C",
-    "@518": "@etb_8001F128",
-    "@519": "@eti_8002BA48",
-    "@565": "@etb_8001F130",
-    "@566": "@eti_8002BA54",
-    "@583": "@etb_8001F158",
-    "@584": "@eti_8002BA60"
+    "@523": "@etb_8001F128",
+    "@524": "@eti_8002BA48",
+    "@570": "@etb_8001F130",
+    "@571": "@eti_8002BA54",
+    "@590": "@etb_8001F158",
+    "@591": "@eti_8002BA60"
   },
   "src/game/ItemViewer.cpp": {
     "__dt__12clItemViewerFv": "clItemViewer_dtor",
