@@ -46,8 +46,8 @@ void BBox_EnsureChild(BBox *box, int oct) {
 #pragma cplusplus reset
 #endif
 
-extern int g_bboxEntryCount;
-extern int g_bboxNodeCount;
+int g_bboxNodeCount;
+int g_bboxEntryCount;
 extern void MemoryManager_TimedFree(void *p);
 BBox *__dt__4BBoxFv(BBox *n, short flag);
 

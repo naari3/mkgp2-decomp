@@ -33,7 +33,7 @@ struct clItemboxCheck {
     }
 };
 
-extern clItemboxCheck *g_itemboxCheck;
+clItemboxCheck *g_itemboxCheck;
 
 extern "C" int clItemboxCheck_FindWithinRadiusXZ(clItemboxCheck *l, Vec *pos) {
     int i;

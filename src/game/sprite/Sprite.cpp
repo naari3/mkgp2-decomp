@@ -557,7 +557,10 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
 
 /* The 0x30-byte sprite (game/types/Sprite.h) as this helper sees it. */
 
-extern int g_liveSpriteCount;            /* .sbss live-sprite counter */
+unsigned char g_spriteSystemActive;
+int g_liveSpriteCount;            /* .sbss live-sprite counter */
+int g_sprSlotCount;
+int g_spriteAnimDataRefCount;
 extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
 void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
@@ -577,7 +580,6 @@ void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
     return self;
 }
 
-extern int g_liveSpriteCount;
 
 static inline unsigned char LoadAnim(SpriteAnim *s, int id, unsigned char preload, short *params) {
     if (s->data != 0) {
@@ -650,7 +652,6 @@ SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, sh
     return s;
 }
 
-extern unsigned char g_spriteSystemActive;
 
 int SpriteSystem_End(unsigned char force) {
     if (!g_spriteSystemActive) {
@@ -703,7 +704,6 @@ int SprFile_Relocate(SpriteAnimData *f, short *params) {
 }
 
 extern int g_sprSlotHandles[200];
-extern int g_sprSlotCount;
 extern void SpriteHandle_SetActiveFlag(int h, int flag);
 extern void SpriteHandle_RecomputeCull(int h);
 
@@ -839,7 +839,6 @@ void SprSlot_ClearAll(void) {
 }
 
 extern int g_spriteSystemInited;
-extern int g_spriteAnimDataRefCount;
 extern void ReleaseResource(short id);
 extern void MemoryManager_Free(void *p);
 
@@ -973,4 +972,6 @@ int SpriteSystem_EnsureInit(void) {
 
 extern "C" {
 SprMgr g_sprSlotState;
+int g_sprSlotHandles[200];
+short g_spritePreloadIds[50];
 }

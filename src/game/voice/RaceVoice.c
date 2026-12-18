@@ -2977,7 +2977,7 @@ extern unsigned char g_voiceGoalTriggered, g_goalFanfarePhase_p19;
 extern int g_lastPlayerIndexCrossingCheckpoint, g_currentVoiceSubId;
 extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex, g_goalTriggerPlayerIndex, g_goalFanfarePlayerId;
 extern unsigned int g_goalFanfarePhaseTimeHi_p19, g_goalFanfarePhaseTimeLo, g_goalCloseCallTimeHi_p19, g_goalCloseCallTimeLo;
-extern RaceEntry *g_voiceRankEntries[8];
+RaceEntry *g_voiceRankEntries[8];
 static inline int Goal_Participant_p19(RaceEntry *entry) {
 return entry->kart->participantIndex;
 }

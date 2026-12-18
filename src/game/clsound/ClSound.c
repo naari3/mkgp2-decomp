@@ -13,7 +13,13 @@ static const SND_HOOKS s_soundHooks = { SoundHeap_Alloc, SoundHeap_Free };
 extern SoundEvent g_soundQueue[37];
 extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
-extern unsigned char ClSound_Initialized;
+unsigned int g_aramBlockLengths[2];
+unsigned char g_soundReverbOn;
+void *g_sndSampleDir;
+void *g_sndProjectData;
+void *g_sndPoolData;
+unsigned char g_soundAttractMode;
+unsigned char ClSound_Initialized;
 extern ClStreamSlot ClSound_ActiveStreams[4];
 extern void DebugPrintf(const char *fmt, ...);
 
@@ -882,7 +888,6 @@ int ClSound_Calc3DParams(unsigned int id, const ClSoundVec* position, unsigned c
     return 1;
 }
 
-extern unsigned char g_soundReverbOn;
 
 void ClSound_SetReverb(unsigned char v) {
     int i;
@@ -947,7 +952,6 @@ void Fog_UpdateFromCourseScene3D(void) {
     }
 }
 
-extern unsigned char g_soundAttractMode;
 extern void ClStream_SetAttractMode(unsigned char v);
 
 void ClSound_SetAttractMode(unsigned char v) {
@@ -1087,9 +1091,6 @@ void ClSound_Update(void) {
 }
 
 extern int __OSCurrHeap;
-extern void *g_sndPoolData;
-extern void *g_sndProjectData;
-extern void *g_sndSampleDir;
 extern void ClStream_Shutdown(void);
 extern void sndQuit(void);
 extern void ARReset(void);
@@ -1137,7 +1138,6 @@ ClSoundVoice g_soundVoices[32];
 ClStreamSlot ClSound_ActiveStreams[4];
 extern unsigned char ClSound_Initialized, g_soundGameVolume, g_soundAttractVolume, g_soundAttractMode;
 extern void *g_sndPoolData, *g_sndProjectData, *g_sndSampleDir;
-extern unsigned int g_aramBlockLengths[2];
 extern void DebugPrintf(const char *, ...);
 extern void *OSAllocFromHeap(int, unsigned long);
 extern void OSFreeToHeap(int, void *);

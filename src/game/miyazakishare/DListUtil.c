@@ -54,7 +54,11 @@ extern void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *out);
 #pragma cplusplus on
 extern "C" MObjClassView hsdMObj;
 extern "C" MObjClassView g_adjustColorMObjClass;
-extern "C" void *g_savedMObjDefaultClass;
+extern "C" {
+VtxAttrEntry g_dlistVtxAttrs[22];
+unsigned int g_dlistVtxSize;
+void *g_savedMObjDefaultClass;
+}
 extern "C" const char lbl_80376FC4[];
 extern "C" const char lbl_80376FD8[];
 extern "C" HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
@@ -126,8 +130,6 @@ extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y);
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 #pragma cplusplus reset
 
-extern VtxAttrEntry g_dlistVtxAttrs[22];
-extern unsigned int g_dlistVtxSize;
 extern const char lbl_80376F9C[];
 extern const char lbl_80376FB0[];
 extern void DList_SetupVtxLayout(VtxDesc *verts);

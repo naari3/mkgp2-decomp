@@ -2463,6 +2463,7 @@ game/Rumble.cpp:
 	extab       start:0x800101C0 end:0x800101D8
 	extabindex  start:0x80025FB8 end:0x80025FDC
 	.text       start:0x80169978 end:0x80169DF0
+	.sbss       start:0x806D15B0 end:0x806D15B8
 
 game/misc3d/Backup_Region.c:
 	extab       start:0x800101D8 end:0x800101E0
@@ -2512,6 +2513,7 @@ game/SceneFog.c:
 	extab       start:0x80010364 end:0x8001038C
 	extabindex  start:0x800260A8 end:0x800260E4
 	.text       start:0x8016B0A0 end:0x8016B32C
+	.sbss       start:0x806D15B8 end:0x806D15C0
 
 game/mapeffect/WeatherSystem.c:
 	extab       start:0x8001038C end:0x8001045C
@@ -2528,6 +2530,7 @@ game/mapeffect/clItemboxCheck.cpp:
 	extabindex  start:0x8002621C end:0x8002624C
 	.text       start:0x8016C850 end:0x8016CC04
 	.rodata     start:0x8036D540 end:0x8036D588
+	.sbss       start:0x806D15C8 end:0x806D15D0
 
 game/clKPBubble.cpp:
 	extab       start:0x8001048C end:0x80010530
@@ -2578,6 +2581,7 @@ game/mapeffect/MapEffectFA.cpp:
 	extabindex  start:0x8002636C end:0x8002639C
 	.text       start:0x8016F158 end:0x8016FC14
 	.rodata     start:0x8036D960 end:0x8036DD8C
+	.sbss       start:0x806D15D0 end:0x806D15E0
 	.sdata2     start:0x806D8C18 end:0x806D8C78
 
 game/autodata/rodata_8036DD8C.c:
@@ -2641,6 +2645,7 @@ game/HomingMarker.cpp:
 	extabindex  start:0x800264A4 end:0x8002651C
 	.text       start:0x801721B0 end:0x80173FA4
 	.rodata     start:0x8036E8B0 end:0x8036E978
+	.sbss       start:0x806D15E0 end:0x806D15E8
 	.sdata2     start:0x806D8D90 end:0x806D8E28
 
 game/ZoneVisibility.cpp:
@@ -2657,6 +2662,7 @@ game/ShadowTree.c:
 	extab       start:0x80010A94 end:0x80010B10
 	extabindex  start:0x80026558 end:0x800265DC
 	.text       start:0x80174698 end:0x801752C0
+	.sbss       start:0x806D15E8 end:0x806D15F0
 	.sdata2     start:0x806D8E28 end:0x806D8E38
 
 game/mapeffect/mapeffect.cpp:
@@ -2682,6 +2688,7 @@ game/mapobject/mapobject.cpp:
 	.rodata     start:0x80371F28 end:0x8037621C
 	.data       start:0x804916C8 end:0x80491768
 	.sdata      start:0x806CFB50 end:0x806CFB70
+	.sbss       start:0x806D15F0 end:0x806D15F8
 	.sdata2     start:0x806D8EA8 end:0x806D8ED0
 
 game/autodata/sdata2_806D8ED0.c:
@@ -2718,6 +2725,7 @@ game/miyazakiconsole/DbgMenu.cpp:
 	extabindex  start:0x80026A44 end:0x80026B1C
 	.text       start:0x8017FF10 end:0x80181790
 	.rodata     start:0x80376E38 end:0x80376F60
+	.bss        start:0x80677D18 end:0x80677E18
 	.sdata2     start:0x806D9248 end:0x806D9260
 
 game/autodata/rodata_80376F60.c:
@@ -2727,6 +2735,8 @@ game/miyazakishare/DListUtil.c:
 	extab       start:0x80011B08 end:0x80011C38
 	extabindex  start:0x80026B1C end:0x80026CE4
 	.text       start:0x80181790 end:0x801869F8
+	.bss        start:0x80677E18 end:0x80677EC8
+	.sbss       start:0x806D1678 end:0x806D1680
 	.sdata2     start:0x806D9260 end:0x806D9298
 
 game/objview/clMRAirShip.cpp:
@@ -2769,6 +2779,8 @@ game/nokonoko/NokoNoko.c:
 	extab       start:0x80011D1C end:0x80011DAC
 	extabindex  start:0x80026D74 end:0x80026DD4
 	.text       start:0x80187D2C end:0x801891C4
+	.bss        start:0x80677EC8 end:0x80677EE8
+	.sbss       start:0x806D1680 end:0x806D1690
 	.sdata2     start:0x806D9318 end:0x806D9358
 
 game/nokonoko/BBox_HideAll.c:
@@ -2780,6 +2792,7 @@ game/bbox/BBox.c:
 	extab       start:0x80011DBC end:0x80011E04
 	extabindex  start:0x80026DEC end:0x80026E40
 	.text       start:0x80189808 end:0x8018A32C
+	.sbss       start:0x806D1690 end:0x806D1698
 	.sdata2     start:0x806D9358 end:0x806D9368
 
 game/bbox/clPacnflower.cpp:
@@ -2797,6 +2810,7 @@ game/bitread/TaPassword.c:
 	.text       start:0x8018A8D4 end:0x8018CD68
 	.rodata     start:0x80377BC0 end:0x80377E60
 	.bss        start:0x80677EE8 end:0x80677F3C
+	.sbss       start:0x806D1698 end:0x806D16A0
 	.sdata2     start:0x806D9388 end:0x806D93A8
 
 game/objview/clPCFruit.cpp:
@@ -2860,6 +2874,7 @@ game/zprobe/ZProbe.c:
 	extab       start:0x80012044 end:0x80012054
 	extabindex  start:0x80026FE4 end:0x80026FFC
 	.text       start:0x8018F088 end:0x8018F1B0
+	.sbss       start:0x806D16A0 end:0x806D16A8
 
 game/objview/clRipple.cpp:
 	extab       start:0x80012054 end:0x800120D4
@@ -2888,6 +2903,7 @@ game/objtable/ZoneTable.cpp:
 	extabindex  start:0x80027080 end:0x800270B0
 	.text       start:0x8019032C end:0x80190768
 	.rodata     start:0x803785F8 end:0x803790FC
+	.sbss       start:0x806D16A8 end:0x806D16B0
 
 game/autodata/rodata_80379100.c:
 	.rodata     start:0x80379100 end:0x8037D058
@@ -2899,6 +2915,7 @@ game/clsound/ClSound.c:
 	.rodata     start:0x8037D058 end:0x8037D178
 	.data       start:0x80495F20 end:0x80495F48
 	.bss        start:0x80677F40 end:0x80678718
+	.sbss       start:0x806D16B0 end:0x806D16D0
 	.sdata2     start:0x806D94F0 end:0x806D9538
 
 game/clstream/ClStream.c:
@@ -2906,6 +2923,8 @@ game/clstream/ClStream.c:
 	extabindex  start:0x80027218 end:0x80027278
 	.text       start:0x80194184 end:0x801954F4
 	.rodata     start:0x8037D178 end:0x8037D1CC
+	.bss        start:0x80678718 end:0x80678970
+	.sbss       start:0x806D16D0 end:0x806D16E0
 	.sdata2     start:0x806D9538 end:0x806D9550
 
 game/autodata/rodata_8037D1CC.c:
@@ -3006,7 +3025,8 @@ game/sprite/Sprite.cpp:
 	extabindex  start:0x800274E8 end:0x80027638
 	.text       start:0x8019F5BC end:0x801A1798
 	.ctors      start:0x802E8914 end:0x802E8918
-	.bss        start:0x80678970 end:0x80678A0C
+	.bss        start:0x80678970 end:0x80678D90
+	.sbss       start:0x806D16E0 end:0x806D16F0
 	.sdata2     start:0x806D97D8 end:0x806D97E8
 
 game/voice/RaceVoice.c:
@@ -3015,7 +3035,7 @@ game/voice/RaceVoice.c:
 	.text       start:0x801A1798 end:0x801B70EC
 	.rodata     start:0x803810A8 end:0x80383CF8
 	.data       start:0x80496C38 end:0x8049A204
-	.bss        start:0x80678D90 end:0x80679260
+	.bss        start:0x80678D90 end:0x80679280
 	.sdata2     start:0x806D97E8 end:0x806D9848
 
 game/autodata/rodata_80383CF8.c:

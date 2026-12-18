@@ -29,7 +29,7 @@ struct ZoneTable {
     }
 };
 
-extern ZoneTable *g_zoneTable;
+ZoneTable *g_zoneTable;
 
 // Course geometry arrays share the original compiler-managed constant pool.
 static const ZoneSrc sDKLongZones[7] = {

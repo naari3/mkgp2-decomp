@@ -101,7 +101,8 @@ struct SharedEffect {
 
 
 extern "C" {
-extern SharedEffect *g_homingSharedEffect;
+SharedEffect *g_homingSharedEffect;
+int g_homingSharedEffectRefs;
 void GX_EndDraw(int);
 void GX_BeginDraw(void);
 float ClampFloat(float, float, float);
@@ -444,8 +445,6 @@ struct Handle {
 };
 
 extern "C" {
-extern SharedEffect *g_homingSharedEffect;
-extern int g_homingSharedEffectRefs;
 }
 
 

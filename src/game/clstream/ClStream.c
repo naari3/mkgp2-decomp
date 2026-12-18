@@ -45,12 +45,13 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
 #include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"
 #include "game/types/ClStream.h"
-extern unsigned char g_ClStream_Initialized;
-extern ClStream g_ClStreams[5];
-extern unsigned int g_ClStream_LockDepth;
-extern int g_ClStream_SavedInterruptLevel;
+unsigned char *g_clStreamReadBuffer;
+unsigned int g_ClStream_LockDepth;
+int g_ClStream_SavedInterruptLevel;
+unsigned char g_clStreamAttractMode;
+unsigned char g_ClStream_Initialized;
+ClStream g_ClStreams[5];
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
-extern unsigned char *g_clStreamReadBuffer;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 extern void *memcpy(void *, const void *, unsigned long);
@@ -440,7 +441,6 @@ int ClStream_PlayMono(const char *path, unsigned char a, unsigned char b) {
     return i;
 }
 
-extern unsigned char g_clStreamAttractMode;
 
 void ClStream_SetAttractMode(unsigned char v) {
     if (g_clStreamAttractMode != v) {
