@@ -91,8 +91,6 @@ extern const float RaceScene_rodata_803211D8[255] = {
     83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
 };
-extern const Vec RaceScene_FrameUpdate_rodata_803215D4 = { 0.0f, 0.0f, 0.0f };
-extern const Vec RaceScene_FrameUpdate_rodata_803215E0 = { 0.0f, 0.0f, 0.0f };
 
 }
 
@@ -861,10 +859,10 @@ int clGameSingle::Update()
     if (IsRaceStarted() == 1) {
         float *cp0 = Path_LookupCheckpointOffset(g_pathManager, 0, 0);
         float *cp1 = Path_LookupCheckpointOffset(g_pathManager, 0, 1);
-        Vec a = RaceScene_FrameUpdate_rodata_803215D4;
+        Vec a = {0.0f, 0.0f, 0.0f};
         a.x = cp0[1];
         a.z = cp0[3];
-        Vec b = RaceScene_FrameUpdate_rodata_803215E0;
+        Vec b = {0.0f, 0.0f, 0.0f};
         b.x = cp1[1];
         b.z = cp1[3];
         if (JObj_IsForwardDotBelowThreshold(CarObject_GetRenderObj(g_carObjects[0]), &a, &b) == 1) {
