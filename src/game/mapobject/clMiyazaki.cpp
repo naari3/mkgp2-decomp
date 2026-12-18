@@ -23,6 +23,19 @@
 #define TESINGLETON_DTOR_SPECIALIZED
 #include "game/types/clMenuInput.h"
 
+/* The console's initialised small data (.sdata 0x806CFB70..0x806CFB88), in
+ * address order: sound handles and settings, then viewer state. */
+extern "C" {
+unsigned int g_miyazakiFxHandle = 0xFFFFFFFF;
+unsigned int g_miyazakiStreamHandle = 0xFFFFFFFF;
+unsigned char g_miyazakiSoundVolume = 0x7F;
+unsigned short g_miyazakiSoundPitch = 0x2000;
+int g_miyazakiViewerDrawId = -1;
+float lbl_806CFB80 = 1.0f;
+bool g_miyazakiViewerDrawNormals = 1;
+unsigned char lbl_806CFB85 = 1;
+}
+
 /* The console's zero data (.sbss 0x806D15F8..0x806D1650, .bss
  * 0x80677D00..0x80677D18), in address order. */
 int g_miyazakiExitRequest;
@@ -208,8 +221,9 @@ namespace view8 {
 extern "C++" {
 extern const char lbl_80376220[];
 extern "C" const char *g_miyazakiSoundBankNames[9];
-extern unsigned char g_miyazakiSoundVolume, g_miyazakiViewerDrawNormals, lbl_806CFB85;
-extern unsigned short g_miyazakiSoundPitch;
+extern "C" unsigned char g_miyazakiSoundVolume, lbl_806CFB85;
+extern "C" bool g_miyazakiViewerDrawNormals;
+extern "C" unsigned short g_miyazakiSoundPitch;
 extern int g_characterId;
 extern PlayerData g_playerData;
 int sprintf(char *, const char *, ...);
@@ -383,9 +397,9 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
 namespace view7 {
 extern "C++" int MiyazakiConsole_VoicePlayerMenu(int, void *, int, int, unsigned int);
 extern "C++" {
-extern unsigned int g_miyazakiFxHandle;
-extern unsigned char g_miyazakiSoundVolume;
-extern unsigned short g_miyazakiSoundPitch;
+extern "C" unsigned int g_miyazakiFxHandle;
+extern "C" unsigned char g_miyazakiSoundVolume;
+extern "C" unsigned short g_miyazakiSoundPitch;
 extern int g_dbgMenuX, g_dbgMenuY;
 extern Menu *g_dbgMenuTop;
 void ClSound_Stop(unsigned int);
@@ -735,8 +749,8 @@ typedef struct Node {
     unsigned int idx;
 } Node;
 
-extern unsigned int g_miyazakiStreamHandle;
-extern unsigned char g_miyazakiSoundVolume;
+extern "C" unsigned int g_miyazakiStreamHandle;
+extern "C" unsigned char g_miyazakiSoundVolume;
 extern Node *g_dbgMenuTop;
 extern int g_dbgMenuX, g_dbgMenuY;
 extern const char lbl_80376B88[];
@@ -806,9 +820,9 @@ namespace view5 {
 
 extern "C++" {
 extern clCamera *g_miyazakiViewerCamera;
-extern int g_miyazakiViewerDrawId;
-extern float lbl_806CFB80;
-extern unsigned char g_miyazakiViewerDrawNormals;
+extern "C" int g_miyazakiViewerDrawId;
+extern "C" float lbl_806CFB80;
+extern "C" bool g_miyazakiViewerDrawNormals;
 extern const char lbl_80376B78[];
 void GXDrawDone(void);
 void SetCourseScene3D(clCamera *scene);
@@ -1090,7 +1104,7 @@ extern "C++" {
 char *strstr(const char *, const char *);
 extern "C" const char *g_miyazakiFileFilters[37];
 extern void *g_dbgMenuTop;
-extern int g_miyazakiViewerDrawId;
+extern "C" int g_miyazakiViewerDrawId;
 void *Archive_GetCurrent(void *);
 const char *HSD_ArchiveGetPublicName(void *, int);
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
