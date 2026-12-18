@@ -46,8 +46,6 @@ struct clFlowTaPlease : clFlowProcess {
 extern "C" {
 extern C8Input *g_pInputState;
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
-extern const float lbl_806D9EB8,lbl_806D9EA8,lbl_806D9EBC;
-extern const float lbl_806D9EC0,lbl_806D9EC4,lbl_806D9EC8,lbl_806D9ECC,lbl_806D9ED0;
 void Sprite_CreateWithParams(C8ParamSprite *,int,int,float,float,float,float,float,float);
 void SetSyncTarget(int);
 void SetupBgSprites(int);
@@ -66,9 +64,9 @@ void InitRumbleController(int);
 }
 inline C8Input *C8GetInput() { return SINGLETON_INSTANCE(g_pInputState); }
 inline C8ParamSprite::C8ParamSprite(int resource,int mode) {
-    float pos=lbl_806D9EB8;
-    float scale=lbl_806D9EA8;
-    float alpha=lbl_806D9EBC;
+    float pos=394.0f;
+    float scale=1.0f;
+    float alpha=0.0f;
     Sprite_CreateWithParams(this,resource,mode,pos,pos,scale,scale,alpha,alpha);
 }
 inline C8SpriteBox::C8SpriteBox() {

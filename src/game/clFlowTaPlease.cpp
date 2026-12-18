@@ -277,13 +277,13 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
     Sprite_SetAnimParam(sprite,0x1E1D,0x1E20);
     Sprite_SetAnimParam(sprite,0x17A4,0x17A6);
     SpriteAnim_Preload(sprite);
-    SpritePairOwner_SetFrontPos(prompt.p,lbl_806D9EC0,lbl_806D9EC4);
-    SpritePairOwner_SetFrontHandlePos(prompt.p,lbl_806D9EC8,lbl_806D9ECC);
+    SpritePairOwner_SetFrontPos(prompt.p,256.0f,454.0f);
+    SpritePairOwner_SetFrontHandlePos(prompt.p,345.0f,450.0f);
     if(g_reverseRoundFlag==1) {
         box.p->sprite->layer=5;
         float x=Course_GetRecordCursorX(g_cupId,g_longRoundFlag);
         box.p->sprite->x=x;
-        box.p->sprite->y=lbl_806D9ED0;
+        box.p->sprite->y=45.0f;
         C8SpriteBox *p=box.p;
         if(p->enabled!=1 || p->mode!=0) { p->enabled=1;p->mode=0;p->timer=0; }
     }
@@ -325,7 +325,6 @@ void FlowCoinDisplay_Show(int);
 extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
-extern const float lbl_806D9E88, lbl_806D9EA8, lbl_806D9EB0, lbl_806D9EB4;
 static inline PlayerCharacterView *GetPlayerCharacter() { return (PlayerCharacterView *)&g_playerData; }
 static inline void InitPlayerSlot(int seed, int character) {
     RaceSlot_InitSlot(seed, GetDisplayBufferIndex(), character, 1, 0);
@@ -362,30 +361,32 @@ int clFlowTaPlease::Update() {
     TexMgr_SetPos(self->texts[1], pos[0], pos[1]);
     SpriteAnim_Sample(self->sprite, *self->params[3], pos);
     TexMgr_SetPos(self->texts[2], pos[0], pos[1]);
-    Sprite_AdvanceAnim(self->sprite, lbl_806D9EB0);
+    Sprite_AdvanceAnim(self->sprite, 0.0165f);
     SpritePairOwner_Tick(self->prompt.p);
     C8SpriteBox *badge = self->box.p;
     if (badge->enabled) {
         if (badge->timer <= 8) {
             float scale;
-            if (badge->mode == 0) scale = badge->timer * lbl_806D9EB4;
-            else scale = lbl_806D9EA8 - badge->timer * lbl_806D9EB4;
+            if (badge->mode == 0) scale = badge->timer / 8.0f;
+            else scale = 1.0f - badge->timer / 8.0f;
             badge->sprite->alpha = scale;
             if (badge->timer++ == 8 && badge->mode) {
                 badge->enabled = 0;
                 badge->mode = 0;
             }
         }
-        Sprite_AdvanceAnim(badge->sprite, lbl_806D9EB0);
+        Sprite_AdvanceAnim(badge->sprite, 0.0165f);
     }
     if (self->selection != -1) return self->selection;
     UpdateFade(self);
-    if (self->flag == 1 && self->state > lbl_806D9E88) {
+    if (self->flag == 1 && self->state > 30.0f) {
         EnterRace(VSMode_SeedRandomItemSequence(0, g_characterId, 0));
         self->selection = 42;
     }
     return self->selection;
 }
+
+static float FadeRatio(clFlowTaPlease *self);
 
 void clFlowTaPlease::Draw()
 {
@@ -408,7 +409,15 @@ void clFlowTaPlease::Draw()
         ctrl.mode = 2;
         ctrl.SetSize(640.0f, 480.0f);
         ctrl.Show(320.0f, 240.0f, 1.0f);
-        ctrl.SetColor((unsigned char)(255.0f * (self->state / 30.0f)));
+        ctrl.SetColor((unsigned char)(255.0f * FadeRatio(self)));
         SpriteHandle_DrawOnce(&ctrl, 7);
     }
+}
+
+/* ASSUMED: the fade-out ratio is a static function written after Draw.
+ * Draw expands it, but under -inline deferred its stand-alone copy is
+ * generated first (and dropped by the linker), which is why the pool starts
+ * with 30 and the int-to-float double ahead of Draw's 640. */
+static float FadeRatio(clFlowTaPlease *self) {
+    return self->state / 30.0f;
 }
