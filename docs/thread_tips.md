@@ -2369,3 +2369,13 @@ numbers 2.0 (only Terrain_StepAndResolve uses it) first and the timer's
 some inline helpers (stepper move, segment test, ScopedTimer) were seen by
 the compiler before the first function of the file; likely a header with
 inline members. Same family as the TerrainStepper destructor unit.
+
+### .rodata 0x802E9800..0x802E9898 (12-18)
+
+clRom.cpp owns its two strings (`-rostr`), StrPcbDevice.c its effect table,
+intensity scales and the two "result code" strings. The 16 bytes between
+them (0x802E9828) stay in an autodata unit: they are Terrain_WallEdgeTest's
+zero segment, which Terrain.c reaches through a non-const `static` renamed
+to the extern (a local `TerrainSegment seg = { 0 }` copies the four words
+before loading the index; the target loads the index in between, with
+`lwzu`).

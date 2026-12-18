@@ -12,8 +12,6 @@ extern int g_strPcbRxLogPos;
 extern int StrPcb_InputTick_bss_806D0FFC;
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
-extern const char lbl_802E9854[];
-extern const char lbl_802E9874[];
 extern void *AmJvs_GetNodeCount(void);
 extern void AmJvs_GetErrorStats(void *chan, StrPcbChanStatus *status);
 extern int AmJvs_SetGpOut(void *chan, int count, u8 *data);
@@ -78,8 +76,10 @@ static inline u8 HasErr(StrPcbCmd *pcb)
     }
     return pcb->stickyError5C;
 }
-extern const float g_strPcbIntensityScales[3];
-extern int StrPcb_BeginEffect_rodata_802E9838[];
+/* Effect number to command byte. */
+const int g_strPcbEffectIds[4] = { 16, 80, 48, 112 };
+/* Output scale of the three intensity settings (weak, normal, strong). */
+const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 extern BackupData g_backupData;
 extern int Clamp_Int(int value, int min, int max);
 extern void AcLib_Update(void);
@@ -327,7 +327,7 @@ void StrPcb_DrainInputBuffer(void)
 
 void StrPcb_BeginEffect(StrPcbCmd *pcb, int effect)
 {
-    pcb->effectId = StrPcb_BeginEffect_rodata_802E9838[effect];
+    pcb->effectId = g_strPcbEffectIds[effect];
     pcb->state60 = 1;
 }
 
@@ -729,11 +729,11 @@ u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
             pcb->position28 = 0x1FF;
             return 1;
         }
-        sprintf(badCMsg, lbl_802E9854, resp[0], resp[1], resp[2]);
+        sprintf(badCMsg, "strpcb result code is %c%c%c\n", resp[0], resp[1], resp[2]);
         return 0;
     }
     if ((int)resp[0] == 'E') {
-        sprintf(errorMsg, lbl_802E9874, resp[0], resp[1], resp[2]);
+        sprintf(errorMsg, "strpcb(e) result code is %c%c%c\n", resp[0], resp[1], resp[2]);
         if ((int)resp[1] != '0' || (int)resp[2] != '0') {
             int i;
             for (i = 0; i < 3; i++) {
@@ -758,7 +758,7 @@ u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
             case '1':
             case '6':
             default:
-                sprintf(badE0Msg, lbl_802E9854, resp[0], resp[1], resp[2]);
+                sprintf(badE0Msg, "strpcb result code is %c%c%c\n", resp[0], resp[1], resp[2]);
                 StrPcb_SetCommError(pcb);
                 return 0;
             }
@@ -774,7 +774,7 @@ u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
                 StrPcb_SetCommError(pcb);
                 break;
             default:
-                sprintf(badE1Msg, lbl_802E9854, resp[0], resp[1], resp[2]);
+                sprintf(badE1Msg, "strpcb result code is %c%c%c\n", resp[0], resp[1], resp[2]);
                 StrPcb_SetCommError(pcb);
                 return 0;
             }
@@ -786,7 +786,7 @@ u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
                 StrPcb_SetCommError(pcb);
                 break;
             default:
-                sprintf(badE2Msg, lbl_802E9854, resp[0], resp[1], resp[2]);
+                sprintf(badE2Msg, "strpcb result code is %c%c%c\n", resp[0], resp[1], resp[2]);
                 StrPcb_SetCommError(pcb);
                 return 0;
             }
@@ -799,7 +799,7 @@ u8 StrPcb_ParseResponse(StrPcbCmd *pcb, const u8 *resp)
         pcb->positionAck27 = 1;
         return 1;
     }
-    sprintf(unknownMsg, lbl_802E9854, resp[0], resp[1], resp[2]);
+    sprintf(unknownMsg, "strpcb result code is %c%c%c\n", resp[0], resp[1], resp[2]);
     return 0;
 }
 
