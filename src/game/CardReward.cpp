@@ -233,6 +233,17 @@ int data_804EC754_data_804EC71C[14] = {
     123, 124, 127, 128, 129, 126, 130, 131,
     132, 133, 134, 135, 94, 47
 };
+/* The pickers' own copy of the round items, then the lists they draw from. */
+static int sPickerRoundItems[32] = {
+    115, 113, 60, 44, 62, 34, 155, 29,
+    105, 64, 108, 82, 49, 150, 25, 48,
+    114, 109, 28, 89, 116, 110, 35, 85,
+    148, 147, 149, 153, 152, 157, 151, 154
+};
+ItemList g_rewardItemLists[2] = {
+    { sPickerRoundItems, 32 },
+    { data_804EC754_data_804EC71C, 14 }
+};
 }
 
 void CardReward_RollRandomItem(void) {
