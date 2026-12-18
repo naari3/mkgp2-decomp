@@ -3,6 +3,21 @@
 #include "game/CardSaveParserPrivate.h"
 #include "game/CardChecksumPoolPrivate.h"
 #include "game/types/LegacyCardData.h"
+#include "game/types/BitpackEntry.h"
+
+/* .data: the item list of each item variant (Items.cpp reads them), and
+ * the header schema of the packed card record. */
+extern const char lbl_806D3440[8];
+int *g_variantItemTables[6] = {
+    (int *)data_803FE480_rodata_80315F88, (int *)data_803FE480_rodata_80315FBC,
+    (int *)data_803FE480_rodata_80315FF0, (int *)data_803FE480_rodata_80316024,
+    (int *)data_803FE480_rodata_80316058, (int *)data_803FE480_rodata_8031608C,
+};
+struct BitpackEntry g_cardHeaderFields[3] = {
+    { lbl_803170FC, 8, 3, 0 },
+    { lbl_80317108, 8, 1, 0 },
+    { lbl_806D3440, 3, 1, 0 },
+};
 
 /* Legacy card decoder: fills a LegacyCardData from the bitpack. The row
  * loops keep their byte pointers (a typed dest->gpResult[g][i] loop gives a
@@ -294,7 +309,6 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
 /* Packed card integrity check; the first argument is unused by this format. */
 extern void *bitpack_init(void *, void *, int, void *, u8);
 extern void bitpack_write_field(void *, u32, const char *, int);
-extern u8 g_cardHeaderFields[0x30];
 extern const signed char lbl_806D34A4[3];
 extern const char lbl_806D34A8[3];
 extern const char lbl_806D34AC[2];
