@@ -1840,9 +1840,6 @@ game/Item_Kamen.c:
 	.rodata     start:0x80332508 end:0x80332518
 	.data       start:0x804221A8 end:0x804221C8
 
-game/autodata/rodata_80332518.c:
-	.rodata     start:0x80332518 end:0x80332528
-
 game/Item_TibikkoGusuri.c:
 	extab       start:0x8000BABC end:0x8000BAD4
 	extabindex  start:0x80024530 end:0x80024554
@@ -1852,6 +1849,7 @@ game/Item_Unibo.c:
 	extab       start:0x8000BAD4 end:0x8000BAE4
 	extabindex  start:0x80024554 end:0x8002456C
 	.text       start:0x8011CC34 end:0x8011D118
+	.rodata     start:0x80332518 end:0x80332528
 	.sdata2     start:0x806D6D28 end:0x806D6D50
 
 game/autodata/sdata2_806D6D50.c:
