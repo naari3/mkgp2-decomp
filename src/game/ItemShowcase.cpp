@@ -25,17 +25,6 @@ struct ShowAnimSet {
 
 extern "C" {
 extern int g_humanPlayerCount;
-extern const float lbl_806DAC08;
-extern const float lbl_806DAC0C;
-extern const float lbl_806DAC10;
-extern const float lbl_806DAC14;
-extern const float lbl_806DAC18;
-extern const float lbl_806DAC1C;
-extern const float lbl_806DAC20;
-extern const float lbl_806DAC30;
-extern const float lbl_806DAC34;
-extern const float lbl_806DAC38;
-extern const float lbl_806DAC3C;
 
 void SpriteHandle_DrawAllLayersThunk2(void);
 void ReleaseResource(int res);
@@ -139,7 +128,7 @@ int ItemShowcase::Update() {
         }
     }
     if (loaded) {
-        Draw2D_SpriteScaledAlpha(0, lbl_806DAC18, lbl_806DAC1C, lbl_806DAC20, lbl_806DAC20, glow, 0xBFF, 0);
+        Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, 0xBFF, 0);
     }
     if (model != 0) {
         clCSModel_SetAlpha(model, alpha);
@@ -169,17 +158,6 @@ void operator delete(void *p) throw();
 
 extern "C" {
 extern int g_humanPlayerCount;
-extern const float lbl_806DAC08;
-extern const float lbl_806DAC0C;
-extern const float lbl_806DAC10;
-extern const float lbl_806DAC14;
-extern const float lbl_806DAC18;
-extern const float lbl_806DAC1C;
-extern const float lbl_806DAC20;
-extern const float lbl_806DAC30;
-extern const float lbl_806DAC34;
-extern const float lbl_806DAC38;
-extern const float lbl_806DAC3C;
 
 void SpriteHandle_DrawAllLayersThunk2(void);
 void ReleaseResource(int res);
@@ -271,8 +249,8 @@ ItemShowcase::ItemShowcase(int t) {
     itemId = 0;
     model = 0;
     loaded = false;
-    glow = lbl_806DAC10;
-    alpha = lbl_806DAC10;
+    glow = 0.0f;
+    alpha = 0.0f;
     shellA = 0;
     shellB = 0;
     anim = 0;
@@ -281,26 +259,26 @@ ItemShowcase::ItemShowcase(int t) {
         return;
     }
     timer = t;
-    glow = lbl_806DAC10;
+    glow = 0.0f;
     PreviewModel_InitLists();
     int id = itemId;
     if (id == 0x9B) {
-        shellA = new ShowShellA(7, lbl_806DAC18, lbl_806DAC30, lbl_806DAC34);
+        shellA = new ShowShellA(7, 320.0f, 150.0f, 0.028f);
         ItemTrio_SetAlpha(shellA, alpha);
     } else if (id == 0x9D) {
-        shellB = new ShowShellB(7, lbl_806DAC18, lbl_806DAC30, lbl_806DAC34);
+        shellB = new ShowShellB(7, 320.0f, 150.0f, 0.028f);
         PumpPair_SetAlpha(shellB, alpha);
     } else {
         ShowXform *xf = Item_GetDisplayXform(id);
         model = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
-        clCSModel_SetScreenScale(model, lbl_806DAC10, lbl_806DAC14);
-        clCSModel_SetScreenPos(model, lbl_806DAC18, lbl_806DAC30);
-        clCSModel_SetPos(model, lbl_806DAC34 * xf->pos[0], lbl_806DAC34 * xf->pos[1], lbl_806DAC34 * xf->pos[2]);
-        clCSModel_SetRotation(model, lbl_806DAC38 * xf->rot[0], lbl_806DAC38 * xf->rot[1], lbl_806DAC38 * xf->rot[2]);
-        float s = lbl_806DAC34 * xf->scale;
+        clCSModel_SetScreenScale(model, 0.0f, 1.0f);
+        clCSModel_SetScreenPos(model, 320.0f, 150.0f);
+        clCSModel_SetPos(model, 0.028f * xf->pos[0], 0.028f * xf->pos[1], 0.028f * xf->pos[2]);
+        clCSModel_SetRotation(model, 0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
+        float s = 0.028f * xf->scale;
         clCSModel_SetScale(model, s, s, s);
         if (itemId == 0x81) {
-            clCSModel_SetColor(model, lbl_806DAC3C, lbl_806DAC3C, lbl_806DAC3C, alpha);
+            clCSModel_SetColor(model, 1.3f, 1.3f, 1.3f, alpha);
         } else {
             clCSModel_SetAlpha(model, alpha);
         }
