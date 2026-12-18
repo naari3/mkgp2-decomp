@@ -1541,7 +1541,8 @@ config.libs = [
             Object(
                 Matching,
                 "game/autodata/" + p.name,
-                extra_cflags=["-sdata 4096", "-sdata2 4096"] if p.name.startswith("sdata") else ["-sdata 0", "-sdata2 0"],
+                # -rostr keeps the string literals of a .rodata unit's tables in .rodata.
+                extra_cflags=["-sdata 4096", "-sdata2 4096"] if p.name.startswith("sdata") else ["-sdata 0", "-sdata2 0"] + (["-rostr"] if p.name.startswith("rodata") else []),
             )
             for p in sorted(Path("src/game/autodata").glob("*.c"))
         ],

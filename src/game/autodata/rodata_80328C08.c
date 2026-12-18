@@ -42,15 +42,6 @@ extern char lbl_806D4F2C[];
 
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_80328C08[] __attribute__((aligned(8))) = "ModeSelect";
-const char lbl_80328C14[] = "GameMain";
-const char lbl_80328C20[] = "Miyoshi->main";
-const char lbl_80328C30[] = "Miyazaki";
-const char lbl_80328C3C[] = "TestMode";
-const char lbl_80328C48[] = "miyazaki>cdemo";
-const char lbl_80328C58[] = "miyazaki>cmain";
-const char lbl_80328C68[] = "Sprite Viewer";
-const char lbl_80328C78[] = "Flash  Viewer";
-const char lbl_80328C88[] = "Live Test";
 void * const main_rodata_80328C94[63] = {
     (void *)GameMode_Title_Ctor,
     (void *)&lbl_806D4EE8,
@@ -65,7 +56,7 @@ void * const main_rodata_80328C94[63] = {
     (void *)&lbl_806D4EF8,
     (void *)0x1000000,
     (void *)GameMode_DispatchSceneInit,
-    (void *)&lbl_80328C14,
+    (void *)"GameMain",
     (void *)0x10000,
     (void *)VolumeCalibration_Ctor,
     (void *)&lbl_806D4F00,
@@ -74,7 +65,7 @@ void * const main_rodata_80328C94[63] = {
     (void *)&lbl_806D4F04,
     (void *)0x1000000,
     (void *)clMiyoshiCardCreate_Ctor,
-    (void *)&lbl_80328C20,
+    (void *)"Miyoshi->main",
     (void *)0x10000,
     (void *)YamanaScene_Create,
     (void *)&lbl_806D4F0C,
@@ -86,28 +77,28 @@ void * const main_rodata_80328C94[63] = {
     (void *)&lbl_806D4F1C,
     0,
     (void *)clMiyazaki_Create,
-    (void *)&lbl_80328C30,
+    (void *)"Miyazaki",
     0,
     (void *)OpenFullServiceMenu,
-    (void *)&lbl_80328C3C,
+    (void *)"TestMode",
     0,
     (void *)clResult_Create,
     (void *)&lbl_806D4F24,
     (void *)0x10000,
     (void *)ChallengeDemo_Create,
-    (void *)&lbl_80328C48,
+    (void *)"miyazaki>cdemo",
     (void *)0x10000,
     (void *)MiniGame_CreateByCourseid,
-    (void *)&lbl_80328C58,
+    (void *)"miyazaki>cmain",
     (void *)0x10000,
     (void *)clSpriteViewer_Create,
-    (void *)&lbl_80328C68,
+    (void *)"Sprite Viewer",
     0,
     (void *)clFlashViewer_Create,
-    (void *)&lbl_80328C78,
+    (void *)"Flash  Viewer",
     0,
     (void *)clLiveTest_Create,
-    (void *)&lbl_80328C88,
+    (void *)"Live Test",
     0,
     (void *)GameMode_CharacterSelect_Ctor,
     (void *)&lbl_806D4F2C,

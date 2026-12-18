@@ -42,34 +42,20 @@ const float lbl_803C2840[255] = {
     83.333336f, 0.0f, 0.0f, 5e+02f, 83.333336f, 1e+03f, 83.333336f, 2e+03f,
     83.333336f, 3e+03f, 83.333336f, 4e+03f, 83.333336f, 5e+03f, 83.333336f
 };
-const char lbl_803C2C3C[] = "Menu Disp";
-const char lbl_803C2C48[] = "Menu test.";
-const char lbl_803C2C54[] = "Result Disp";
-const char lbl_803C2C60[] = "Item Setting";
-const char lbl_803C2C70[] = "Cup Select Viewer.";
-const char lbl_803C2C84[] = "TEV Setting test.";
-const char lbl_803C2C98[] = "Game parameter.";
-const char lbl_803C2CA8[] = "Screen Adjust.";
-const char lbl_803C2CB8[] = "GameFont test.";
-const char lbl_803C2CC8[] = "Ez title.";
-const char lbl_803C2CD4[] = "Particle test.";
-const char lbl_803C2CE4[] = "Performance test.";
-const char lbl_803C2CF8[] = "New sprite test.";
-const char lbl_803C2D0C[] = "Old sprite sample.";
 const JobEntry g_yokomeJobs[14] = {
-    { 14, (void *)&lbl_803C2C3C },
-    { 5, (void *)&lbl_803C2C48 },
-    { 15, (void *)&lbl_803C2C54 },
-    { 6, (void *)&lbl_803C2C60 },
-    { 7, (void *)&lbl_803C2C70 },
-    { 11, (void *)&lbl_803C2C84 },
-    { 0, (void *)&lbl_803C2C98 },
-    { 1, (void *)&lbl_803C2CA8 },
-    { 10, (void *)&lbl_803C2CB8 },
-    { 2, (void *)&lbl_803C2CC8 },
-    { 3, (void *)&lbl_803C2CD4 },
-    { 8, (void *)&lbl_803C2CE4 },
-    { 12, (void *)&lbl_803C2CF8 },
-    { 13, (void *)&lbl_803C2D0C }
+    { 14, (void *)"Menu Disp" },
+    { 5, (void *)"Menu test." },
+    { 15, (void *)"Result Disp" },
+    { 6, (void *)"Item Setting" },
+    { 7, (void *)"Cup Select Viewer." },
+    { 11, (void *)"TEV Setting test." },
+    { 0, (void *)"Game parameter." },
+    { 1, (void *)"Screen Adjust." },
+    { 10, (void *)"GameFont test." },
+    { 2, (void *)"Ez title." },
+    { 3, (void *)"Particle test." },
+    { 8, (void *)"Performance test." },
+    { 12, (void *)"New sprite test." },
+    { 13, (void *)"Old sprite sample." }
 };
 
