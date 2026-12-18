@@ -92,7 +92,16 @@ int Object_SetField8_AndDirty(void *, float);
 void clNormal3D_Exec(void *);
 unsigned char IsSpawnTableTerminator(void *);
 unsigned char Terrain_GetGroundHeight(float *pos, float *height, int, int);
-extern char lbl_8037DA7C[];
+/* .rodata: per-character half extents of the kart box BananaField_TestHitBox
+ * tests against, then the banana model. */
+const Vec g_bananaKartHalfExtents[13] = {
+    { 10.0f, 10.0f, 6.0f }, { 10.0f, 10.0f, 6.0f }, { 11.0f, 10.0f, 7.0f },
+    { 10.0f, 10.0f, 6.0f }, { 12.0f, 10.0f, 7.0f }, { 9.0f, 10.0f, 6.0f },
+    { 12.0f, 10.0f, 7.0f }, { 10.0f, 10.0f, 6.0f }, { 10.0f, 10.0f, 6.0f },
+    { 10.0f, 10.0f, 6.0f }, { 9.0f, 10.0f, 6.0f }, { 10.0f, 10.0f, 6.0f },
+    { 10.0f, 10.0f, 6.0f },
+};
+const char lbl_8037DA7C[] = "it_a_01_banana.dat";
 }
 
 struct SpawnEntry {
@@ -145,15 +154,14 @@ BananaField::BananaField(int course) {
 #endif
 
 /* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
- * matrix, using the per-character half extents in BananaField_TestHitBox_rodata_8037D9E0. */
+ * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
 
-extern Vec BananaField_TestHitBox_rodata_8037D9E0[];
 extern float Vec3_Dot(const Vec *a, const Vec *b);
 extern float Vec3_Magnitude(const Vec *v);
 extern void PSVECScale(const Vec *src, Vec *dst, float s);
 
 int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
-    Vec *ext = &BananaField_TestHitBox_rodata_8037D9E0[chara];
+    const Vec *ext = &g_bananaKartHalfExtents[chara];
     Vec rel;
     Vec axis;
     float mag;
