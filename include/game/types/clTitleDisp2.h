@@ -14,7 +14,6 @@
 
 #include "game/types/Vec2.h"
 
-#include "game/types/GlyphInfo.h"
 
 /* FlowScene.h sees the TextManager destructor out of line; the stack
  * TextManager in TitleNameHud_Update emits it. */
@@ -23,7 +22,6 @@ inline TextManager::~TextManager() {}
 struct RankLog;
 
 extern "C" {
-extern const GlyphInfo g_titleNameGlyphs[];
 extern PlayerData g_playerData;
 extern RankLog *g_rankLog;
 extern int g_countdownPhase;

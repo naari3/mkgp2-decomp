@@ -3179,7 +3179,8 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
     "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__RTTI__16clCDispInterface": "data_804EF1F0_data_806D0A20"
+    "__RTTI__16clCDispInterface": "data_804EF1F0_data_806D0A20",
+    "sGlyphTable": "g_titleNameGlyphs"
   },
   "src/game/HudManager.cpp": {
     "@254": "lbl_806DC1BC",
@@ -5036,7 +5037,8 @@
   "src/game/TextRenderer_Draw.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@91": "@etb_80017688",
-    "@92": "@eti_8002906C"
+    "@92": "@eti_8002906C",
+    "sGlyphTable": "global:g_glyphTable"
   },
   "src/game/clCpop.cpp": {
     "__ct__12clIntCounterFv": "FlowFaderI_ctor",
