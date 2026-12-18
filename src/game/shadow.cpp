@@ -1,6 +1,6 @@
 /* clShadow methods and constructor, 0x8003A764..0x8003AC84.
  * Deferred generation emits the definitions below in reverse source order.
- * clCallback keeps its out-of-line destructor in SceneRender.cpp; each TU
+ * clCallback keeps its out-of-line destructor in callback.cpp; each TU
  * emits its own RTTI record, as in the original shadow.cpp/callback.cpp.
  */
 

@@ -2291,3 +2291,15 @@ stand right before EffectSteering_InitForDelay. They are now the first
 functions of EffectSteering.c, written on ESDtor; EffectState.h and
 EffectResource.h are gone (KartDriver.h keeps the opaque `struct EffectState`
 tag for its pointer).
+
+### Original file names from strings; tools/rename_unit.py (12-18)
+
+`python3 -I tools/rename_unit.py game/Old.cpp game/New.cpp` renames a unit
+everywhere it is keyed (configure.py line and stem lists, splits.txt,
+extab_user_renames.json key, data_order.json, the `__sinit_` symbol).
+Renamed from names the binary itself holds (assert, debug print and
+placement-new strings): Camera_Create.cpp -> shadow.cpp, InputCmd.cpp ->
+cmd.cpp, nsEffectSpeed.cpp -> ef_speed.cpp; SceneRender.cpp -> callback.cpp
+by analogy (ASSUMED). Still to rename: ShadowBillboard.c is playcamera.cpp
+(needs its C parts wrapped first), auto_ONKARTHIT_block.c is car.cpp,
+clFlowCourse.cpp is flow_course.cpp and csAnim.c is csAnim.cpp (other lanes).

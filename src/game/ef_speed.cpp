@@ -131,7 +131,7 @@ void nsEffectSpeed::clActionSpeedScale::Reset() {
 }
 
 
-#include "src/game/nsEffectSpeed_holders.inc"
+#include "src/game/ef_speed_holders.inc"
 
 /* 0x8006520C */
 void nsEffectSpeed::clActionMueScale::Reset() {

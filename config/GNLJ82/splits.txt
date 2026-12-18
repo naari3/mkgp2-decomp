@@ -264,7 +264,7 @@ game/model.c:
 game/autodata/sdata2_806D24A8.c:
 	.sdata2     start:0x806D24A8 end:0x806D24D8
 
-game/SceneRender.cpp:
+game/callback.cpp:
 	extab       start:0x80005F18 end:0x80005F20
 	extabindex  start:0x8001FBC8 end:0x8001FBD4
 	.text       start:0x8003A71C end:0x8003A764
@@ -272,7 +272,7 @@ game/SceneRender.cpp:
 	.data       start:0x803F58E0 end:0x803F58F0
 	.sdata      start:0x806CEDA0 end:0x806CEDA8
 
-game/Camera_Create.cpp:
+game/shadow.cpp:
 	extab       start:0x80005F20 end:0x80005F6C
 	extabindex  start:0x8001FBD4 end:0x8001FC10
 	.text       start:0x8003A764 end:0x8003AC84
@@ -453,7 +453,7 @@ game/KartAudioChannel.c:
 game/autodata/rodata_802EDD30.c:
 	.rodata     start:0x802EDD30 end:0x802EDDC4
 
-game/InputCmd.cpp:
+game/cmd.cpp:
 	extab       start:0x80007728 end:0x80007764
 	extabindex  start:0x80020954 end:0x80020990
 	.text       start:0x8005AA04 end:0x8005B118
@@ -551,7 +551,7 @@ game/CalcSoundDirection.c:
 	.text       start:0x80064D2C end:0x80064F58
 	.sdata2     start:0x806D2C18 end:0x806D2C40
 
-game/nsEffectSpeed.cpp:
+game/ef_speed.cpp:
 	extab       start:0x80007F3C end:0x80008090
 	extabindex  start:0x80020EA0 end:0x80020F54
 	.text       start:0x80064F58 end:0x800657D8

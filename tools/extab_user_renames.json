@@ -1747,7 +1747,7 @@
     "@994": "lbl_802EDED4",
     "@920": "lbl_806D29A0"
   },
-  "src/game/InputCmd.cpp": {
+  "src/game/cmd.cpp": {
     "__dt__16InputCmdLifetimeFv": "InputCmd_Dtor",
     "__ct__16InputCmdLifetimeFi": "InputCmd_Init",
     "__ct__18InputCmdSampleViewFv": "InputCmdSampleView_ctor",
@@ -2019,7 +2019,7 @@
     "@36": "@etb_80009388",
     "@37": "@eti_80021EA8"
   },
-  "src/game/Camera_Create.cpp": {
+  "src/game/shadow.cpp": {
     "@58": "global:lbl_802E9D38",
     "@59": "global:data_803F57E0_data_803F58F0",
     "@60": "global:lbl_802E9D44",
@@ -7732,7 +7732,7 @@
     "@53": "@etb_80005E78",
     "@54": "@eti_8001FAF0"
   },
-  "src/game/SceneRender.cpp": {
+  "src/game/callback.cpp": {
     "@9": "global:lbl_802E9D28",
     "__RTTI__10clCallback": "data_803F57E0_data_806CEDA0",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -7751,7 +7751,7 @@
     "@51": "@etb_80007DB8",
     "@52": "@eti_80020D50"
   },
-  "src/game/nsEffectSpeed.cpp": {
+  "src/game/ef_speed.cpp": {
     "@149": "@etb_80007F3C",
     "@150": "@eti_80020EA0",
     "@155": "@etb_80007F84",
