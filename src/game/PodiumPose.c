@@ -224,7 +224,7 @@ static const char *const sPoseJointFmt[12] = {
 };
 extern "C" {
 extern const char lbl_80360BB4[0x9] = "mspacman";
-extern const Vec3 PodiumPose_rodata_80360BC0[6] = {
+extern const Vec3 g_podiumCamEyeAt[6] = {
     {0.0f, 20.0f, 36.5f},
     {0.0f, 13.0f, -28.0f},
     {-0.0f, 4.197254f, 43.202705f},
@@ -232,7 +232,7 @@ extern const Vec3 PodiumPose_rodata_80360BC0[6] = {
     {0.0f, 3.0f, 64.57f},
     {0.0f, 13.0f, -28.0f},
 };
-extern const int PodiumPose_rodata_80360C08[5] = {40, 140, 0, 40, 10};
+extern const int g_podiumCamPhaseFrames[5] = {40, 140, 0, 40, 10};
 }
 
 struct PoseChar {
@@ -350,43 +350,43 @@ void clCSPartsPlatform::Update() {
         CObj_GetInterest(cam, &viewport);
         switch (state) {
         case 0:
-            if (timer >= PodiumPose_rodata_80360C08[0]) {
+            if (timer >= g_podiumCamPhaseFrames[0]) {
                 timer = 0;
                 state = 1;
             }
             break;
         case 1: {
-            t = 0.5f * Sinf_LUT_Wrap(180.0f * (1.0f - (float)timer / (float)PodiumPose_rodata_80360C08[1])) + 0.5f;
-            p0 = PodiumPose_rodata_80360BC0[0];
-            p1 = PodiumPose_rodata_80360BC0[2];
-            p2 = PodiumPose_rodata_80360BC0[4];
+            t = 0.5f * Sinf_LUT_Wrap(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
+            p0 = g_podiumCamEyeAt[0];
+            p1 = g_podiumCamEyeAt[2];
+            p2 = g_podiumCamEyeAt[4];
             Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
-            if (timer >= PodiumPose_rodata_80360C08[1]) {
+            if (timer >= g_podiumCamPhaseFrames[1]) {
                 timer = 0;
                 state = 4;
             }
             break;
         }
         case 2:
-            if (timer >= PodiumPose_rodata_80360C08[2]) {
+            if (timer >= g_podiumCamPhaseFrames[2]) {
                 timer = 0;
                 state = 3;
             }
             break;
         case 3: {
-            t = 0.5f * ((float)timer / (float)PodiumPose_rodata_80360C08[3]) + 0.5f;
-            p0 = PodiumPose_rodata_80360BC0[0];
-            p1 = PodiumPose_rodata_80360BC0[2];
-            p2 = PodiumPose_rodata_80360BC0[4];
+            t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[3]) + 0.5f;
+            p0 = g_podiumCamEyeAt[0];
+            p1 = g_podiumCamEyeAt[2];
+            p2 = g_podiumCamEyeAt[4];
             Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
-            if (timer >= PodiumPose_rodata_80360C08[3]) {
+            if (timer >= g_podiumCamPhaseFrames[3]) {
                 timer = 0;
                 state = 4;
             }
             break;
         }
         case 4:
-            if (timer >= PodiumPose_rodata_80360C08[4]) {
+            if (timer >= g_podiumCamPhaseFrames[4]) {
                 timer = 0;
                 state = 5;
             }
@@ -479,13 +479,13 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     lights = new SceneModel("ceremony.dat", 1);
     if (setCam == 1) {
         Vec3 v;
-        v.x = PodiumPose_rodata_80360BC0[0].x;
-        v.y = PodiumPose_rodata_80360BC0[0].y;
-        v.z = PodiumPose_rodata_80360BC0[0].z;
+        v.x = g_podiumCamEyeAt[0].x;
+        v.y = g_podiumCamEyeAt[0].y;
+        v.z = g_podiumCamEyeAt[0].z;
         CObj_LoadIntoGX(cam, &v);
-        v.x = PodiumPose_rodata_80360BC0[1].x;
-        v.y = PodiumPose_rodata_80360BC0[1].y;
-        v.z = PodiumPose_rodata_80360BC0[1].z;
+        v.x = g_podiumCamEyeAt[1].x;
+        v.y = g_podiumCamEyeAt[1].y;
+        v.z = g_podiumCamEyeAt[1].z;
         CObj_ApplyViewport(cam, &v);
     }
 }

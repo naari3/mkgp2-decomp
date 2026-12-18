@@ -4,7 +4,7 @@
 #include "game/types/clMrrItem.h"
 #include "game/types/clMrrFace.h"
 extern "C" {
-extern const float ItemPanelDraw_rodata_803EF5B0[12];
+extern const float g_itemPanelFacePartOffsets[12];
 extern const float lbl_806D6DE4,lbl_806D6DE8;
 void ResCtrl_Clear(ResCtrl *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
