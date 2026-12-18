@@ -8,7 +8,10 @@ extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern void *g_courseData;
-extern char kDummyOnePointPath[];
+/* The path given for a round outside the course table: one point. */
+int kDummyOnePointPath[8] = {
+    1, 0, 0, 0, -1, 0, 0, 0
+};
 void *g_pathFollowerGlobalAlloc;
 extern void *CourseData_GetPath(void *courseData, int variant, int reverse);
 extern void *Alloc(int size);
