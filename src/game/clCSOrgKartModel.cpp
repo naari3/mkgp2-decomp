@@ -14,11 +14,7 @@
 
 #include "game/types/Vec3.h"
 
-struct clNormal3D {
-    char pad[0x5C];
-    clNormal3D(const char *file, unsigned char flag);
-    ~clNormal3D();
-};
+#include "game/types/clNormal3D.h"
 
 struct CharData {
     char pad00[0x4];

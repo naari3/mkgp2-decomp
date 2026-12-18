@@ -390,7 +390,7 @@ clNormal3DNodeManager::~clNormal3DNodeManager()
     delete[] m_handles;
 }
 
-extern "C" cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(clNormal3DNodeManager *mgr, int index, int flags)
+extern "C" cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(clNormal3DNodeManager *mgr, int index, unsigned char flags)
 {
     const char *archive;
     cLNormal3DWrap_Slot *slot;

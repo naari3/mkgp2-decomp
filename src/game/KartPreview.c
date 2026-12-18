@@ -30,25 +30,19 @@ extern int OrthoCam_Acquire(void);
 extern int PreviewLight_Apply(RenderTargetHolder *h);
 extern void PreviewLight_Deactivate(RenderTargetHolder *h);
 extern RenderTargetHolder *PreviewLight_Get(void);
-extern void __ct__10clNormal3DFPCci(void *self, const char *name, int flags);
+extern void __ct__10clNormal3DFPCcUc(void *self, const char *name, int flags);
 extern int clNormal3D_Exec(void *obj);
 extern void clNormal3D_SetFlags(void *obj, unsigned int set, unsigned int clear);
 extern int clNormal3D_SetScale(void *obj, float frame, void *anim, float a, float b, float c);
 }
 
-/* Stays a local view: the constructor call passes the unsigned char flag
- * unconverted, which the real clNormal3D(const char *, int) would widen. */
-struct Normal3D {
-    unsigned char opaque[0x5C];
-    Normal3D(void *resource, unsigned char mode);
-    ~Normal3D();
-};
+#include "game/types/clNormal3D.h"
 
 extern "C" {
 extern void *Alloc(unsigned long size);
 extern void MemoryManager_TimedFree(void *p);
-extern void Object_SetJObjRotationZ(Normal3D *obj, float r);
-extern void Object_SetJObjPositionXYZ(Normal3D *obj, float x, float y, float z);
+extern void Object_SetJObjRotationZ(clNormal3D *obj, float r);
+extern void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
 extern void *OrthoCam_GetView(void);
 extern unsigned char CamView_Begin(void *cam);
 extern void CamView_SetupLights(void *cam);
@@ -230,7 +224,7 @@ extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     r = lbl_806D76E4;
     g = lbl_806D76E4;
     b = lbl_806D76E4;
-    model = new Normal3D(resource, flag);
+    model = new clNormal3D((const char *)resource, flag);
     if (flag) {
         clNormal3D_SetFlags(model, 0x40000000, 0);
     }
@@ -393,10 +387,6 @@ extern int PreviewLight_Acquire(void);
 void *operator new(size_t size);
 void operator delete(void *p);
 
-struct clNormal3D {
-    unsigned char opaque[0x5C];
-    clNormal3D(const void *name, unsigned char flags);
-};
 
 #include "game/types/clCSKartModel.h"
 
@@ -592,8 +582,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         km = GetKartModelNameEntry(chara, -1);
         cd = GetCharacterDataEntry(chara);
         kart = new clNormal3D((char *)km->full, flag);
-        driver = new clNormal3D(cd->driver_model, flag);
-        obj10 = new clNormal3D(cd->kart_model, 0);
+        driver = new clNormal3D((const char *)cd->driver_model, flag);
+        obj10 = new clNormal3D((const char *)cd->kart_model, 0);
         clNormal3D_SetScale(driver, lbl_806D76E0, 0, lbl_806D76E4, lbl_806D76E0, lbl_806D76E0);
         switch (chara) {
         case 3:

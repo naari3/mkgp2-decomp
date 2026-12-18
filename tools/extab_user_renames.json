@@ -2457,10 +2457,9 @@
     "@403": "@eti_80024CF8"
   },
   "src/game/KartPreview.c": {
-    "__ct__10clNormal3DFPCvUc": "__ct__10clNormal3DFPCci",
     "__RTTI__18clCSModelInterface": "global:lbl_806CF650",
     "__dt__12PreviewModelFv": "__dt__9clCSModelFv",
-    "__dt__8Normal3DFv": "Object_DtorWithGXSync",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__8ListBaseFv": "DoublyLinkedList_Init",
     "erase__8ListBaseFQ28ListBase8iteratorQ28ListBase8iterator": "DoublyLinkedList_EraseRange",
     "insert__8ListBaseFQ28ListBase8iteratorRCP12PreviewModel": "DoublyLinkedList_PushBefore",
@@ -2476,7 +2475,6 @@
     "extabindex_dtor_8013DCBC": "@eti_80024F20",
     "__ct__16PreviewModelCtorFPvUc": "__ct__9clCSModelFPvUc",
     "__dt__14PreviewBaseOOLFv": "__dt__18clCSModelInterfaceFv",
-    "__ct__8Normal3DFPvUc": "__ct__10clNormal3DFPCci",
     "__dt__18clCSModelInterfaceFv": "global:__dt__18clCSModelInterfaceFv",
     "insert__8ListBaseFQ28ListBase8iteratorRCP9clCSModel": "DoublyLinkedList_PushBefore",
     "@364": "@etb_8000D400",
@@ -3737,7 +3735,6 @@
   "src/game/clCSOrgKartModel.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10clNormal3DFPCcUc": "__ct__10clNormal3DFPCci",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "drivers": "g_orgKartCharaNames",
     "@199": "@etb_8001AB68",
@@ -10148,7 +10145,7 @@
     "Tick__9clItemBoxFv": "clItemBox_Tick",
     "Draw__9clItemBoxFv": "clItemBox_Draw",
     "TransitionToDebris__9clItemBoxFfff": "clItemBox_TransitionToDebris",
-    "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCci",
+    "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCcUc",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "PopOut__9clItemBoxFv": "clItemBox_StepFn_PopOut",
     "Bobbing__9clItemBoxFv": "clItemBox_StepFn_Bobbing",
@@ -10262,7 +10259,7 @@
   "src/game/KartItem.c": {
     "#preserve_comment": "1",
     "__ct__6TireFXFiiPvPvPvPv": "KartTireFX_Ctor",
-    "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCci",
+    "__ct__8Normal3DFPvi": "__ct__10clNormal3DFPCcUc",
     "__ct__9AccessoryFP10KartDriver": "HomingMarker_ctor",
     "__ct__11EffectStateFP10KartDriver": "ItemEffectState_DefaultInit",
     "__ct__9EffectBusFP10KartDriver": "ItemEffectBus_Init",
