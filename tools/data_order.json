@@ -12,7 +12,7 @@
     ".rodata": ["lbl_803C2D90", "lbl_803C2D9C", "rodata_803C2DA8", "lbl_803C2DE8", "lbl_803C2E04", "lbl_803C2E20", "lbl_803C2E34"]
   },
   "src/game/CardCreate_Page.cpp": {
-    ".data": ["CardCreate_Page_data_803FDE58", "CardCreate_Page_data_803FDE64", "jumptable_803FDE78", "jumptable_803FDEFC"]
+    ".data": ["CardCreate_Page_data_803FDE58", "__vt__10clTestMode", "jumptable_803FDE78", "jumptable_803FDEFC"]
   },
   "src/game/auto_ONKARTHIT_block.c": {
     ".data": [
@@ -48,7 +48,7 @@
   "src/game/clTimeupDisp.cpp": {
     ".data": ["lbl_804ECA88", "sdata_806D0358_data_804ECA94", "__vt__12clTimeupDisp", "lbl_804ECAC0", "lbl_804ECAD4", "sdata_806D0358_data_804ECAE8", "__vt__12clTimeupTime", "__vt__17clTimeupInterface", "__vt__16clCTaskInterface", "__vt__16clYTaskInterface"],
     ".rodata": ["lbl_803C35F0", "lbl_803C3600", "lbl_803C3614", "lbl_803C3628", "lbl_803C364C", "lbl_803C365C"],
-    ".sdata": ["lbl_806D0358", "lbl_806D0360", "__RTTI__12clTimeupDisp", "lbl_806D0370", "__RTTI__17clTimeupInterface", "__RTTI__12clTimeupTime"]
+    ".sdata": ["__RTTI__16clYTaskInterface", "__RTTI__16clCTaskInterface", "__RTTI__12clTimeupDisp", "__RTTI__34clYTaskManager<16clCTaskInterface>", "__RTTI__17clTimeupInterface", "__RTTI__12clTimeupTime"]
   },
   "src/game/clFlowCard.cpp": {
     "_align4": [
@@ -161,7 +161,7 @@
       "lbl_803BDF0C"
     ],
     ".sdata": [
-      "data_804E5248_data_806CFFF0",
+      "__RTTI__16clSceneInterface",
       "__RTTI__8clEzMenu",
       "data_804E5248_data_806D0000",
       "__RTTI__12clIntCounter"

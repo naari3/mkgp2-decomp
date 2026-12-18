@@ -27,7 +27,8 @@ The json is edited as text (never json.dump).  tools/data_names_map.tsv is
 updated so `tools/data_names.py fixup` keeps working.
 
 Usage (after a full `ninja`):  python3 -I tools/unalias_renames.py [--dry-run] [--functions]
-(--functions also takes functions, which the unit must define itself.)
+(--functions also takes functions, which the unit must define itself;
+--exclude=TEXT leaves the units whose path contains TEXT alone.)
        python3 -I tools/unalias_renames.py --globals [--dry-run]
 (--globals handles "global:" entries; see globals_mode.)
 Then `rm -rf build/GNLJ82/src`, rebuild and check main.dol.
@@ -99,8 +100,9 @@ def main():
                     targets[v.split(":", 1)[-1]] += 1
 
     plan = {}  # value -> (unit, key)
+    skip = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--exclude=")]
     for unit, block in data.items():
-        if not isinstance(block, dict):
+        if not isinstance(block, dict) or any(x in unit for x in skip):
             continue
         rng = ranges.get(unit[len("src/"):] if unit.startswith("src/") else unit, [])
         for k, v in block.items():
@@ -123,7 +125,8 @@ def main():
         dirs += [os.path.join("config/GNLJ82", f) for f in os.listdir(os.path.join(ROOT, "config/GNLJ82"))
                  if f.endswith(".json")]
         used = subprocess.run(["grep", "-rowhFf", pat_file, "--exclude=data_names_map.tsv",
-                               "--exclude=extab_user_renames.json", *dirs],
+                               "--exclude=extab_user_renames.json", "--exclude=extab_order.json",
+                               "--exclude=data_order.json", *dirs],
                               cwd=ROOT, capture_output=True, text=True).stdout.split()
         os.remove(pat_file)
         for u in set(used):
@@ -153,6 +156,14 @@ def main():
             l = plan[v][1] + rest
         out.append(l)
     open(SYMS, "w").write("\n".join(out))
+    # The order lists name the symbols too.
+    for f in ("tools/extab_order.json", "tools/data_order.json"):
+        fp = os.path.join(ROOT, f)
+        s = open(fp).read()
+        s2 = re.sub(r'"([^"]+)"', lambda m: '"%s"' % plan[m.group(1)][1] if m.group(1) in plan else m.group(0), s)
+        if s2 != s:
+            json.loads(s2)
+            open(fp, "w").write(s2)
 
     # Drop the json entries, as text, unit by unit.
     jl = text.split("\n")
