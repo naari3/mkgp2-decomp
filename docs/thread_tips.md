@@ -2202,3 +2202,21 @@ later `extern`/`#include`, keep one prototype block (the first declaration
 seen is the one that was in effect, so keep that one), then fold the per-unit
 struct views (`AudioChannel`, `SoundObj`, `KartItemAudio`) into the header
 type. `#pragma exceptions on/off` between the functions stay where they were.
+
+### Static initializer units end their file (12-18)
+
+A unit that is only `__sinit_*` plus an inline destructor is the END of the
+file before it, not a file of its own: Profiler.c + Cleanup_DtorMinimal.cpp
+became Profiler.cpp and the `#pragma force_active` hack went away (the
+file's other functions keep the object alive). After such a join rename the
+`__sinit_<file>_cpp` symbol in symbols.txt, and fix the non-extab `@N` keys
+in extab_user_renames.json by hand (`"@3": "..._bss_..."` was `@21` after the
+join; extab_renumber only redoes the `@etb_/@eti_` ones). A unit built by the
+plain rule (no `extab_padding=`) gets NO renames at all: keep
+`extab_padding=b""` on a joined unit that has rename keys.
+
+Lead, not done: StrPcbDevice.c (0x80036E7C) + Clamp.c + the initializer unit
+StrPcb_RegisterAtExitCleanup.cpp are one file by the same argument (the
+initializer of the two tick stamps follows Saturate_Double / Saturate_Int /
+Clamp_Int). StrPcbDevice.c is built `-inline deferred -sym on`, Clamp.c with
+defaults, so join_units.py refuses; needs a hand join.

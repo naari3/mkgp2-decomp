@@ -86,13 +86,10 @@ game/DebugTextOutput.c:
 	.text       start:0x8002FD4C end:0x8002FF08
 	.sdata2     start:0x806D22D8 end:0x806D22E0
 
-game/Profiler.c:
-	.text       start:0x8002FF08 end:0x8002FF48
-
-game/Cleanup_DtorMinimal.cpp:
+game/Profiler.cpp:
 	extab       start:0x800058B0 end:0x800058C0
 	extabindex  start:0x8001F514 end:0x8001F52C
-	.text       start:0x8002FF48 end:0x8002FFB8
+	.text       start:0x8002FF08 end:0x8002FFB8
 	.ctors      start:0x802E88E4 end:0x802E88E8
 	.bss        start:0x805940E0 end:0x805940EC
 	.sbss       start:0x806D0FB0 end:0x806D0FB8
@@ -394,20 +391,10 @@ game/ISESlot.c:
 	extabindex  start:0x80020138 end:0x800201A4
 	.text       start:0x80049940 end:0x80049F3C
 
-game/CarObject_SetReverse.c:
-	extab       start:0x800068D0 end:0x800068D8
-	extabindex  start:0x800201A4 end:0x800201B0
-	.text       start:0x80049F3C end:0x80049F60
-
-game/CoinEvent.cpp:
-	extab       start:0x800068D8 end:0x800068F0
-	extabindex  start:0x800201B0 end:0x800201D4
-	.text       start:0x80049F60 end:0x8004A074
-
-game/DebugOverlay_KartPhysicsForLocalPlayer.c:
-	extab       start:0x800068F0 end:0x800068F8
-	extabindex  start:0x800201D4 end:0x800201E0
-	.text       start:0x8004A074 end:0x8004A0A4
+game/CarObject_Head.c:
+	extab       start:0x800068D0 end:0x800068F8
+	extabindex  start:0x800201A4 end:0x800201E0
+	.text       start:0x80049F3C end:0x8004A0A4
 
 game/ItemUse_Gateway.c:
 	extab       start:0x800068F8 end:0x80006900
