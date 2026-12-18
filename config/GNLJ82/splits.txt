@@ -2935,9 +2935,6 @@ game/bbox/BBox.c:
 	.text       start:0x80189808 end:0x8018A32C
 	.sdata2     start:0x806D9358 end:0x806D9368
 
-game/autodata/sdata2_806D9368.c:
-	.sdata2     start:0x806D9368 end:0x806D9388
-
 game/bbox/clPacnflower.cpp:
 	extab       start:0x80011E04 end:0x80011E50
 	extabindex  start:0x80026E40 end:0x80026E70
@@ -2945,6 +2942,7 @@ game/bbox/clPacnflower.cpp:
 	.rodata     start:0x803776C8 end:0x80377BC0
 	.data       start:0x80495DA8 end:0x80495DD0
 	.sdata      start:0x806CFBE8 end:0x806CFBF8
+	.sdata2     start:0x806D9368 end:0x806D9388
 
 game/bitread/TaPassword.c:
 	extab       start:0x80011E50 end:0x80011E90
