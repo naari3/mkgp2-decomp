@@ -3252,6 +3252,13 @@ Second round (2026-12-18), corrections to the list above:
   After such a merge check the `@N` keys of the unit in
   tools/extab_user_renames.json by hand: an old `@21` data rename silently
   took the number of a new exception table.
-- TransparentDraw.c and SceneDrawList.cpp share .sbss 0x806D10F0..0x806D1100
-  (g_sceneDrawListNextId sits between two TransparentDraw variables): a
-  merge candidate, not done yet.
+- TransparentDraw.c and SceneDrawList.cpp use the same .sbss
+  0x806D10F0..0x806D1100, but they are two units: merged, the entry's
+  constructor and destructor get inlined into DMAChannelManager_Init and
+  SceneDrawList_Reset, and the target calls them. The data is
+  SceneDrawList.cpp's; TransparentDraw.c only uses it. Shared data alone is
+  no reason to merge: check for calls that a merge would inline.
+- The singleton pointers (g_rankLog, g_drawManager, g_screenEffect ...) do
+  not follow the text order of their classes' units: 0x806D109C..0x806D10B0
+  holds three of them around a TornadoEffect.c counter. Probably template
+  static members emitted where first used; left alone.
