@@ -49,8 +49,6 @@ namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/TaMode_FrameUpdate_private.h"
 
-
-
 /* Shared BATTLE prefix, followed by the time-attack record tables. */
 struct TaBattlePrefix {
     RaceParams params[8][3][2];
@@ -155,7 +153,6 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
 {
     record = !reversed ? &taNormalRecords[cup - 1][g_longRoundFlag] : &taReverseRecords[cup - 1][g_longRoundFlag];
 }
-
 
 }
 namespace tadtor {
@@ -288,7 +285,6 @@ static inline void HsdRef_Unref(HsdRefObj *o)
     }
 }
 
-
 }
 static inline void ApplyTimeAttackRaceParams() {
     const RaceParams (*table)[3][2] = tafu::BATTLE.params;
@@ -323,7 +319,7 @@ clGameTimeAttack::clGameTimeAttack() {
     environment = new CourseEnvironment;
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     g_taShadowLight = HSD_LObjLoadDesc(GetCourseDataPtr());
-    camera = new clShadow(lbl_806D483C, lbl_806D4838, 0x200, 0x200, g_taShadowLight);
+    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_taShadowLight);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     ProcessSystemTick("OK shadow!");
@@ -369,7 +365,7 @@ clGameTimeAttack::clGameTimeAttack() {
         }
     } else { g_taGhostCar = 0; TaMode_FrameUpdate_bss_806D1390 = 0; }
     ProcessSystemTick("OK ghost!!");
-    lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot, lbl_806D4830, lbl_806D4830, lbl_806D4830);
+    lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(GetKartSlotCharId(g_taKartSlot), -1));
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
@@ -377,7 +373,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK jugemu & etc!!");
     float cameraX, cameraY;
     Scene3D_GetCameraPos(scene, &cameraX, &cameraY);
-    cameraX += lbl_806D4860;
+    cameraX += 10.0f;
     Scene3D_SetupProjection(scene, cameraX, cameraY);
     Tachometer_Init();
     hud = new RaceHud(g_taPathManager);
@@ -395,7 +391,7 @@ clGameTimeAttack::clGameTimeAttack() {
     HUD_RegisterOverlay(hud, 14, 0);
     if (IsTimerModeEnabled() == 1) HUD_RegisterOverlay(hud, 4, 0);
     HUD_RegisterOverlay(hud, 13, 0);
-    HudManager_SetScale(hud, lbl_806D484C);
+    HudManager_SetScale(hud, 100.0f);
     HUD_RegisterOverlay(hud, 8, 0);
     HUD_RegisterOverlay(hud, 9, 0);
     HUD_RegisterOverlay(hud, 21, 0);
@@ -406,9 +402,9 @@ clGameTimeAttack::clGameTimeAttack() {
     g_raceEnded = 0;
     finishFrames = 0;
     demoCamera = 0;
-    g_bestLapTime = lbl_806D4830;
-    g_currentLapTime = lbl_806D4830;
-    g_totalRaceTime = lbl_806D4830;
+    g_bestLapTime = 0.0f;
+    g_currentLapTime = 0.0f;
+    g_totalRaceTime = 0.0f;
     g_taFirstFrameDone = 0;
     g_finalRacePosition = 0;
     g_currentLap = 1;
@@ -416,7 +412,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
     ApplyTimeAttackRaceParams();
-    TaMode_FrameUpdate_data_806CF19C = lbl_806D4834;
+    TaMode_FrameUpdate_data_806CF19C = 10000.0f;
     HUD_SetTotalLaps(hud, g_totalLaps);
     ProcessSystemTick("OK TIME setting!");
     CourseBgm_Load();
@@ -764,7 +760,6 @@ int clGameTimeAttack::Update()
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;
 }
-
 
 extern "C" {
 tafu::Vec g_taCamEye;

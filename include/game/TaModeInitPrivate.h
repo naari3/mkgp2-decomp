@@ -29,7 +29,6 @@ void operator delete(void *);
 
 #include "game/types/clObjCollChecker.h"
 
-
 #include "game/types/ItemSelect.h"
 
 #include "game/types/WeatherSystem.h"
@@ -53,8 +52,6 @@ extern const float lbl_806D47E0;
 extern const float lbl_806D47EC;
 extern const float lbl_806D47F4;
 extern const float lbl_806D4824;
-
-extern const float lbl_806D4830, lbl_806D4834, lbl_806D4838, lbl_806D483C, lbl_806D484C, lbl_806D4860;
 
 extern int *HSD_RandSeedPtr;
 extern int g_raceSceneContextSwitch;
@@ -173,7 +170,6 @@ int CardReward_GetItem(void);
 void VoiceSystem_SetCheckpointsForTotalLaps(int laps);
 void VoiceQueue_Clear(int flag);
 }
-
 
 #include "game/ItemSelectChildSprite.h"
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };

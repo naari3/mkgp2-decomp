@@ -440,9 +440,6 @@ game/clItemBox.cpp:
 	.sbss       start:0x806D10B0 end:0x806D10D0
 	.sdata2     start:0x806D29A8 end:0x806D2A10
 
-game/autodata/sdata2_806D2A10.c:
-	.sdata2     start:0x806D2A10 end:0x806D2B58
-
 game/clItemBoxManager.cpp:
 	extab       start:0x80007C9C end:0x80007DA8
 	extabindex  start:0x80020C84 end:0x80020D38
@@ -450,6 +447,10 @@ game/clItemBoxManager.cpp:
 	.rodata     start:0x802EDFD8 end:0x802EE010
 	.data       start:0x803F9CD8 end:0x803F9D00
 	.sdata      start:0x806CEEA8 end:0x806CEEB8
+	.sdata2     start:0x806D2A10 end:0x806D2A28
+
+game/autodata/sdata2_806D2A28.c:
+	.sdata2     start:0x806D2A28 end:0x806D2B58
 
 game/clItemBoxResponder.cpp:
 	extab       start:0x80007DA8 end:0x80007DC0
@@ -1058,9 +1059,6 @@ game/RaceScene_RenderPass.cpp:
 game/autodata/sdata2_806D4800.c:
 	.sdata2     start:0x806D4800 end:0x806D4830
 
-game/autodata/sdata2_806D4830.c:
-	.sdata2     start:0x806D4830 end:0x806D4868
-
 game/autodata/sdata_806CF198.c:
 	.sdata      start:0x806CF198 end:0x806CF1B0
 
@@ -1076,6 +1074,7 @@ game/TaMode_FrameUpdate.cpp:
 	.rodata     start:0x80321980 end:0x80322120
 	.data       start:0x8040EA58 end:0x8040F0E8
 	.bss        start:0x805D2B28 end:0x805D2B40
+	.sdata2     start:0x806D4830 end:0x806D4868
 
 game/RaceContext.c:
 	extab       start:0x80009C5C end:0x80009C94
@@ -3095,12 +3094,6 @@ game/clFlashViewer.cpp:
 	.sdata      start:0x806CFE98 end:0x806CFEA8
 	.sdata2     start:0x806DA020 end:0x806DA058
 
-game/autodata/sdata2_806DA058.c:
-	.sdata2     start:0x806DA058 end:0x806DA080
-
-game/autodata/sdata2_806DA080.c:
-	.sdata2     start:0x806DA080 end:0x806DA200
-
 game/clSpriteViewer.cpp:
 	extab       start:0x80015260 end:0x800152BC
 	extabindex  start:0x80028064 end:0x80028094
@@ -3108,6 +3101,10 @@ game/clSpriteViewer.cpp:
 	.rodata     start:0x8039C6C0 end:0x8039C718
 	.data       start:0x8049B5E8 end:0x8049B608
 	.sdata      start:0x806CFEA8 end:0x806CFEC0
+	.sdata2     start:0x806DA058 end:0x806DA080
+
+game/autodata/sdata2_806DA080.c:
+	.sdata2     start:0x806DA080 end:0x806DA200
 
 game/autodata/data_8049B608.c:
 	.data       start:0x8049B608 end:0x8049BB30
@@ -3645,14 +3642,12 @@ game/ItemDisplay.cpp:
 	.sbss       start:0x806D1A28 end:0x806D1A30
 	.sdata2     start:0x806DABF8 end:0x806DAC08
 
-game/autodata/sdata2_806DAC08.c:
-	.sdata2     start:0x806DAC08 end:0x806DAC40
-
 game/ItemShowcase.cpp:
 	extab       start:0x800194B8 end:0x80019538
 	extabindex  start:0x80029BA0 end:0x80029BD0
 	.text       start:0x8020AF08 end:0x8020B4F8
 	.rodata     start:0x803C2E50 end:0x803C3504
+	.sdata2     start:0x806DAC08 end:0x806DAC40
 
 game/clMnSystem.cpp:
 	extab       start:0x80019538 end:0x800197E4
