@@ -806,7 +806,7 @@ game/OSAlloc_Game.c:
 	.sdata      start:0x806CF010 end:0x806CF018
 
 game/autodata/sdata_806CF018.c:
-	.sdata      start:0x806CF018 end:0x806CF130
+	.sdata      start:0x806CF018 end:0x806CF100
 
 game/CardPrinterChecker_States.c:
 	extab       start:0x800092F0 end:0x80009310
@@ -879,7 +879,7 @@ game/ItemEffectBus.c:
 	.sdata2     start:0x806D34B0 end:0x806D3578
 
 game/autodata/sdata2_806D3578.c:
-	.sdata2     start:0x806D3578 end:0x806D4748
+	.sdata2     start:0x806D3578 end:0x806D3600
 
 game/Sci2Card_PollAndAdvanceState.c:
 	extab       start:0x80009428 end:0x80009430
@@ -1002,8 +1002,8 @@ game/clGame.c:
 	.rodata     start:0x80318270 end:0x80320960
 	.data       start:0x80401118 end:0x8040E4E8
 	.bss        start:0x805AC600 end:0x805D2AA8
-	.sdata      start:0x806CF130 end:0x806CF140
-	.sdata2     start:0x806D4748 end:0x806D4790
+	.sdata      start:0x806CF100 end:0x806CF140
+	.sdata2     start:0x806D3600 end:0x806D4790
 
 game/autodata/sdata2_806D4790.c:
 	.sdata2     start:0x806D4790 end:0x806D47A0
