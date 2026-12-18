@@ -1217,6 +1217,7 @@ game/HitMessageOverlay.cpp:
 	.rodata     start:0x80328B98 end:0x80328C08
 	.data       start:0x80419DC8 end:0x80419DF0
 	.sdata      start:0x806CF270 end:0x806CF290
+	.sbss       start:0x806D1478 end:0x806D14A0
 	.sdata2     start:0x806D4E90 end:0x806D4EE8
 
 game/autodata/sdata2_806D4EE8.c:
