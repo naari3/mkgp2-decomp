@@ -23,8 +23,32 @@
 #define TESINGLETON_DTOR_SPECIALIZED
 #include "game/types/clMenuInput.h"
 
+/* The console's zero data (.sbss 0x806D15F8..0x806D1650, .bss
+ * 0x80677D00..0x80677D18), in address order. */
+int g_miyazakiExitRequest;
 /* The scene the debug menu started, 0 while the menu shows. */
-extern clSceneInterface *g_miyazakiScene;
+clSceneInterface *g_miyazakiScene;
+int g_miyazakiCloseHoldFrames;
+int g_miyazakiFxCount;
+int g_miyazakiFxBank;
+unsigned char g_miyazakiSoundParamLine;
+int g_miyazakiVoiceCharacter;
+unsigned int g_miyazakiViewerMode;
+MapDebugCamera *g_miyazakiViewerCamera;
+float g_miyazakiViewerRoll;
+clNormal3D *g_miyazakiViewerModel;
+float lbl_806D1624;
+int g_miyazakiViewerTool;
+int g_miyazakiViewerPopupKind;
+int g_miyazakiViewerFilter;
+int g_miyazakiAccelHeldFrames;
+int g_miyazakiBrakeHeldFrames;
+clPathNode *g_miyazakiPathHead;
+clPathNode *g_miyazakiPathCurrent;
+int g_miyazakiDemoMenuLevel;
+int g_miyazakiDemoSelection;
+Vec3f g_miyazakiViewerEye;
+Vec3f g_miyazakiViewerDir;
 
 struct clMiyazaki : clJobRunner {
     int unused;
@@ -41,7 +65,7 @@ struct ConsoleDisplay {
 };
 extern "C++" {
 extern const char lbl_80376220[];
-extern int g_miyazakiExitRequest, g_miyazakiCloseHoldFrames, g_dbgMenuX, g_dbgMenuY;
+extern int g_dbgMenuX, g_dbgMenuY;
 void DbgConsole_Init();
 Menu *DbgMenu_Push(const char *);
 void DbgMenu_SetCallback(Menu *, void *);
@@ -57,9 +81,9 @@ extern "C++" clMiyazaki *clMiyazaki_Create() {
 }
 clMiyazaki::clMiyazaki(const char *s) {
         using namespace create_view;
-        create_view::g_miyazakiExitRequest=0;
+        g_miyazakiExitRequest=0;
         g_miyazakiScene=0;
-        create_view::g_miyazakiCloseHoldFrames=0;
+        g_miyazakiCloseHoldFrames=0;
         create_view::DbgConsole_Init();
         create_view::g_dbgMenuX=0;
         create_view::g_dbgMenuY=5;
@@ -112,8 +136,6 @@ void DbgConsole_Clear();
 void CGameCoin_ProcessInput(InputState *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
-extern int g_miyazakiCloseHoldFrames;
-extern int g_miyazakiExitRequest;
 extern unsigned char g_dbgMenuActive;
 void clMnLabelManager_Free();
 void clMnLabelManager_Update();
@@ -132,9 +154,9 @@ int clMiyazaki::Update() {
     if (g_miyazakiScene != 0) {
         unsigned char close = 0;
         if (view10::InputMgr_GetPlayer(view10::GetInputManager(), 0)->IsHeld(0x400)) {
-            if (++view10::g_miyazakiCloseHoldFrames >= 60) close = 1;
+            if (++g_miyazakiCloseHoldFrames >= 60) close = 1;
         } else {
-            view10::g_miyazakiCloseHoldFrames = 0;
+            g_miyazakiCloseHoldFrames = 0;
         }
         if (g_miyazakiScene->done != 0 || close) {
             g_miyazakiScene->Destroy();
@@ -150,8 +172,8 @@ int clMiyazaki::Update() {
     } else {
         view10::DbgMenu_Update();
     }
-    if (view10::g_miyazakiExitRequest != 0) {
-        switch (view10::g_miyazakiExitRequest) {
+    if (g_miyazakiExitRequest != 0) {
+        switch (g_miyazakiExitRequest) {
         case 1:
             return -4;
         }
@@ -186,10 +208,8 @@ namespace view8 {
 extern "C++" {
 extern const char lbl_80376220[];
 extern const char *g_miyazakiSoundBankNames[9];
-extern int g_miyazakiExitRequest,g_miyazakiFxBank,g_miyazakiFxCount,g_miyazakiViewerMode,g_miyazakiViewerTool,g_miyazakiViewerFilter,g_miyazakiAccelHeldFrames,g_miyazakiBrakeHeldFrames;
-extern unsigned char g_miyazakiSoundVolume,g_miyazakiSoundParamLine,g_miyazakiViewerDrawNormals,lbl_806CFB85;
+extern unsigned char g_miyazakiSoundVolume, g_miyazakiViewerDrawNormals, lbl_806CFB85;
 extern unsigned short g_miyazakiSoundPitch;
-extern float lbl_806D1624;
 extern int g_characterId;
 extern PlayerData g_playerData;
 int sprintf(char *, const char *, ...);
@@ -364,9 +384,8 @@ namespace view7 {
 extern "C++" int MiyazakiConsole_VoicePlayerMenu(int, void *, int, int, unsigned int);
 extern "C++" {
 extern unsigned int g_miyazakiFxHandle;
-extern unsigned char g_miyazakiSoundVolume, g_miyazakiSoundParamLine;
+extern unsigned char g_miyazakiSoundVolume;
 extern unsigned short g_miyazakiSoundPitch;
-extern int g_miyazakiVoiceCharacter, g_miyazakiFxBank;
 extern int g_dbgMenuX, g_dbgMenuY;
 extern Menu *g_dbgMenuTop;
 void ClSound_Stop(unsigned int);
@@ -724,18 +743,10 @@ int MiyazakiConsole_OnNumberMenu(int msg, int a1, int arg, int a3, int sub) {
 namespace view5 {
 
 extern "C++" {
-extern clPathNode *g_miyazakiPathHead;
-extern clPathNode *g_miyazakiPathCurrent;
-extern unsigned int g_miyazakiViewerMode;
 extern clCamera *g_miyazakiViewerCamera;
-extern float g_miyazakiViewerRoll;
-extern clNormal3D *g_miyazakiViewerModel;
-extern float lbl_806D1624;
 extern int g_miyazakiViewerDrawId;
 extern float lbl_806CFB80;
 extern unsigned char g_miyazakiViewerDrawNormals;
-extern Vec3f g_miyazakiViewerEye;
-extern Vec3f g_miyazakiViewerDir;
 extern const char lbl_80376B78[];
 void GXDrawDone(void);
 void SetCourseScene3D(clCamera *scene);
@@ -861,8 +872,6 @@ void clPathNode::Append(clPathNode *n) {
 namespace view3 {
 
 extern "C++" {
-extern clPathNode *g_miyazakiPathHead;
-extern clPathNode *g_miyazakiPathCurrent;
 }
 
 extern "C++" int MiyazakiConsole_AddPathNode(void) {
@@ -1266,7 +1275,6 @@ extern "C++" {
 extern unsigned char g_dbgMenuActive;
 extern int g_characterId;
 extern PlayerData g_playerData;
-extern int g_miyazakiDemoMenuLevel, g_miyazakiDemoSelection;
 extern int g_cupId, g_longRoundFlag, g_courseVariantIdx;
 extern const char lbl_80376220[];
 void ItemUse_ResetAllKartUseSlots();
