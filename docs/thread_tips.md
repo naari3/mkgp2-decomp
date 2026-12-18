@@ -2146,3 +2146,15 @@ tool.
   groups is generated first in the original, or a dropped one stands in
   front (it would need 0.5f, 1, -1, 0, 0.1, deg-to-rad AND explain why
   180/pi/15/90 come early). Not solved.
+
+### EffectSpeedAction_SpeedScale_Dtor.cpp, PcbListener.c (2026-12-18)
+
+- The effect-speed file (`-inline deferred`, generated last function first)
+  owns 0x806D2C40..0x806D2C50. Its pool starts with Start()'s 60.0f although
+  the two Reset() functions are generated before the surviving starters: an
+  ASSUMED dropped third starter at the END of the file (first generated).
+- PcbListener.c, not solved: with `-rostr` and literals the five error names
+  come out in use order (close, open, bind, listen, accept); the target has
+  accept, listen, bind, close, open. The order of the helper definitions
+  does not matter (expansion order decides). Neither plain reversal nor
+  "last referred first" gives close before open.
