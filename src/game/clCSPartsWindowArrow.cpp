@@ -1,7 +1,8 @@
 /* clCSPartsWindowArrow: .text 0x801461B0..0x8014640C.
  * Canonical clCSParts base, compiler-emitted vtable and RTTI, with the
  * model descriptor pool preserved. Deferred definitions are in reverse
- * address order. Weak base destructors are discarded by the linker. */
+ * address order, so the arrow's track helpers (0x80146160..0x801461B0)
+ * close the file. Weak base destructors are discarded by the linker. */
 
 #include "game/types/InputPlayer.h"
 #include "game/types/CSAnimKey.h"
@@ -91,4 +92,20 @@ clCSPartsWindowArrow::clCSPartsWindowArrow() {
 clCSPartsWindowArrow::~clCSPartsWindowArrow() {
     if (model) { delete model; }
     model = 0;
+}
+
+/* The arrow's animation track at 0x18, restarted by clCSPartsYNWindow.
+ * Deferred inlining emits these in reverse, so Track0 comes first here. */
+#include "game/types/CSPartsArrow.h"
+
+extern "C" {
+extern void CSAnim_PlayTrack(int, int);
+
+void CSParts_PlayTrack0(CSPartsArrow *self) {
+    CSAnim_PlayTrack(self->anim, 0);
+}
+
+void CSParts_PlayTrack1(CSPartsArrow *self) {
+    CSAnim_PlayTrack(self->anim, 1);
+}
 }

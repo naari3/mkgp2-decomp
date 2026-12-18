@@ -1519,6 +1519,22 @@ declared in the order of their stack slots. Item_Tick_Triple.c is not
 joined to Item_BikuuriBall.c: its .data does not follow on (autodata gap at
 0x80421D64).
 
+Fakematch pragmas after the GC/2.6 default (2026-12-18, lane 1): each
+`#pragma` that sits under a fakematch comment was taken out alone and the
+dol rebuilt (18 of them: opt_propagation, opt_common_subs,
+opt_dead_assignments, opt_lifetimes, opt_loop_invariants, use_lmw_stmw,
+auto_inline, ppc_unroll_factor_limit, ppc_unroll_instructions_limit in
+clMnPopup, RaceHudResultTA, PCBCheck, CardCreate_Page, clFlowRound,
+CardSaveData_Parser, clMnYesNoWindow, clGame, PlayerData_LoadFromCard,
+clFlowCourse, clFlowCard, Sprite, KartMovement, amsrv, acsocket x4). Every
+one is still needed: the compiler switch did not make any of them
+redundant. Skipped: pack, force_active, exceptions off, scheduling 601 and
+the two clGame ones already tried. Plain-code retries that also failed:
+WarpDashMgr, PowItem, Terrain, RivalRun (notes in their comments), clGame
+first-driver store (plain loop over seven slots, with RACE_SLOTS or
+g_raceKartSlots, and with `slot = 0` moved: 18 to 22 diff lines, one more
+saved register).
+
 "Different mw_version" between adjacent units is a hint, not a wall
 (2026-12-04): try the whole group with the other compiler before giving up.
 - PlayStats.c: PlayStats.c and PlayStats_Clear.c were built with GC/1.3.2,
