@@ -2658,15 +2658,12 @@ game/autodata/sdata2_806D8ED0.c:
 game/autodata/sdata_806CFB70.c:
 	.sdata      start:0x806CFB70 end:0x806CFB88
 
-game/autodata/data_80491768.c:
-	.data       start:0x80491768 end:0x80491874
-
 game/mapobject/clMiyazaki.cpp:
 	extab       start:0x8001199C end:0x80011A58
 	extabindex  start:0x80026990 end:0x80026A44
 	.text       start:0x8017CE1C end:0x8017FF10
 	.rodata     start:0x80376220 end:0x80376E10
-	.data       start:0x80491874 end:0x80491988
+	.data       start:0x80491768 end:0x80491988
 	.bss        start:0x80677D00 end:0x80677D18
 	.sdata      start:0x806CFB88 end:0x806CFB98
 	.sbss       start:0x806D15F8 end:0x806D1650

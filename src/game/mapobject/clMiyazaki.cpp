@@ -207,7 +207,7 @@ void clMiyazaki::Draw() {
 namespace view8 {
 extern "C++" {
 extern const char lbl_80376220[];
-extern const char *g_miyazakiSoundBankNames[9];
+extern "C" const char *g_miyazakiSoundBankNames[9];
 extern unsigned char g_miyazakiSoundVolume, g_miyazakiViewerDrawNormals, lbl_806CFB85;
 extern unsigned short g_miyazakiSoundPitch;
 extern int g_characterId;
@@ -455,6 +455,135 @@ extern "C++" const char lbl_8037676C[9] = "DAMAGE02";
 extern "C++" const char lbl_80376778[9] = "DAMAGE03";
 extern "C++" const char lbl_80376784[9] = "DAMAGE04";
 extern "C++" const char lbl_80376790[9] = "DAMAGE05";
+/* Console menu tables (.data 0x80491768); the short names live in .sdata2. */
+extern "C" const char lbl_806D8ED0[];
+extern "C" const char lbl_806D8ED8[];
+extern "C" const char lbl_806D8EE0[];
+extern "C" const char lbl_806D8EE4[];
+extern "C" const char lbl_806D8EEC[];
+extern "C" const char lbl_806D8EF4[];
+extern "C" const char lbl_806D8EFC[];
+extern "C" const char lbl_806D8F04[];
+extern "C" const char lbl_806D8F0C[];
+extern "C" const char lbl_806D8F14[];
+extern "C" const char lbl_806D8F1C[];
+extern "C" const char lbl_806D8F24[];
+extern "C" const char lbl_806D8F2C[];
+extern "C" const char lbl_806D8F34[];
+extern "C" const char lbl_806D8F38[];
+extern "C" const char lbl_806D8F40[];
+extern "C" const char lbl_806D8F48[];
+extern "C" const char lbl_806D8F50[];
+extern "C" const char lbl_806D8F58[];
+extern "C" const char lbl_806D8F60[];
+extern "C" const char lbl_806D8F68[];
+extern "C" const char lbl_806D8F70[];
+extern "C" const char lbl_806D8F78[];
+extern "C" const char lbl_806D8F80[];
+extern "C" const char lbl_806D8F88[];
+extern "C" const char lbl_806D8F90[];
+extern "C" const char lbl_806D8F98[];
+extern "C" const char lbl_806D8FA0[];
+extern "C" const char lbl_806D8FA8[];
+extern "C" const char lbl_806D8FB0[];
+extern "C" const char lbl_806D8FB8[];
+extern "C" const char lbl_806D8FC0[];
+extern "C" const char lbl_806D8FC8[];
+extern "C" const char lbl_806D8FD0[];
+extern "C" const char lbl_806D8FD8[];
+extern "C" const char lbl_806D8FE0[];
+extern "C" const char lbl_806D8FE8[];
+extern "C" const char lbl_806D8FF0[];
+extern "C" const char lbl_806D8FF8[];
+extern "C" const char lbl_806D9000[];
+extern "C" const char lbl_806D9008[];
+extern "C" const char lbl_806D9010[];
+extern "C" const char lbl_806D9018[];
+extern "C" const char lbl_806D9020[];
+extern "C" const char lbl_806D9028[];
+extern "C" const char lbl_806D9030[];
+extern "C" const char lbl_806D9038[];
+extern "C" const char lbl_806D9040[];
+extern "C" const char lbl_806D9048[];
+extern "C" const char lbl_806D9050[];
+extern "C" const char lbl_806D9058[];
+extern "C" const char lbl_806D9060[];
+extern "C" const char lbl_806D9068[];
+extern "C" const char lbl_806D9070[];
+extern "C" const char lbl_806D9078[];
+extern "C" const char *g_miyazakiSoundBankNames[9] = {
+    lbl_803766C4,
+    lbl_806D8ED0,
+    lbl_806D8ED8,
+    lbl_806D8EE0,
+    lbl_806D8EE4,
+    lbl_803766D0,
+    lbl_806D8EEC,
+    lbl_806D8EF4,
+    lbl_803766DC,
+};
+extern "C" const char *g_miyazakiVoiceMenuItems[21] = {
+    lbl_806D8EFC,
+    lbl_806D8F04,
+    lbl_80376730,
+    lbl_806D8F0C,
+    lbl_8037673C,
+    lbl_806D8F14,
+    lbl_80376748,
+    lbl_806D8F1C,
+    lbl_806D8F24,
+    lbl_80376754,
+    lbl_806D8F2C,
+    lbl_806D8F34,
+    lbl_80376760,
+    lbl_8037676C,
+    lbl_80376778,
+    lbl_80376784,
+    lbl_80376790,
+    lbl_806D8F38,
+    lbl_806D8F40,
+    lbl_806D8F48,
+    lbl_806D8F50,
+};
+extern "C" const char *g_miyazakiFileFilters[37] = {
+    lbl_806D8F58,
+    lbl_806D8F60,
+    lbl_806D8F68,
+    lbl_806D8F70,
+    lbl_806D8F78,
+    lbl_806D8F80,
+    lbl_806D8F88,
+    lbl_806D8F90,
+    lbl_806D8F98,
+    lbl_806D8FA0,
+    lbl_806D8FA8,
+    lbl_806D8FB0,
+    lbl_806D8FB8,
+    lbl_806D8FC0,
+    lbl_806D8FC8,
+    lbl_806D8FD0,
+    lbl_806D8FD8,
+    lbl_806D8FE0,
+    lbl_806D8FE8,
+    lbl_806D8FF0,
+    lbl_806D8FF8,
+    lbl_806D9000,
+    lbl_806D9008,
+    lbl_806D9010,
+    lbl_806D9018,
+    lbl_806D9020,
+    lbl_806D9028,
+    lbl_806D9030,
+    lbl_806D9038,
+    lbl_806D9040,
+    lbl_806D9048,
+    lbl_806D9050,
+    lbl_806D9058,
+    lbl_806D9060,
+    lbl_806D9068,
+    lbl_806D9070,
+    lbl_806D9078,
+};
 static const unsigned int consoleData_57C[13] = {215, 236, 257, 278, 299, 321, 342, 363, 384, 405, 426, 448, 469};
 static inline int MenuBottom(Menu *m) {
     if (m==0) return 0;
@@ -492,7 +621,7 @@ static inline void SoundMenuDraw() {
 
 /* ---- MiyazakiConsole_OpenVoicePlayer: voice player menu (was miyazakiconsole/fn_8017EFFC.cpp) ---- */
 extern "C++" {
-extern const char *g_miyazakiVoiceMenuItems[21];
+extern "C" const char *g_miyazakiVoiceMenuItems[21];
 int sprintf(char *, const char *, ...);
 Menu *DbgMenu_Push(const char *);
 void DbgMenu_SetCallback(Menu *, void *);
@@ -1026,7 +1155,7 @@ void *memcpy(void *, const void *, unsigned long);
 
 extern "C++" {
 char *strstr(const char *, const char *);
-extern const char *g_miyazakiFileFilters[37];
+extern "C" const char *g_miyazakiFileFilters[37];
 extern void *g_dbgMenuTop;
 extern int g_miyazakiViewerDrawId;
 void *Archive_GetCurrent(void *);

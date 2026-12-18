@@ -1745,7 +1745,6 @@ def _inject_data_align4_tus() -> None:
 # only the .data alignment inside .comment and the section header is pinned.
 DATA_ALIGN4_WEAK_TUS = [
     "game/NamCam",
-    "game/mapobject/clMiyazaki",
     "game/SceneRoleTransitions",
     "game/ContinueScene",
     "game/clMrrDisp2",
