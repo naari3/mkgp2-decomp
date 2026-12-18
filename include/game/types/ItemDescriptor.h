@@ -5,7 +5,7 @@
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct ItemDescriptor ItemDescriptor;
 struct ItemDescriptor {
-    /* 0x000 */ unsigned int nameMsgId;
+    /* 0x000 */ unsigned int spriteId;   /* the item's icon sprite */
     /* 0x004 */ unsigned int resourceId;
     /* 0x008 */ unsigned int tier;
     /* 0x00C */ unsigned int field_C;

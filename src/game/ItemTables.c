@@ -213,7 +213,7 @@ unsigned int Item_GetResourceId(unsigned int itemDestId) {
 }
 
 /*
- * Item descriptor field accessor (nameMsgId / field_0 variant).
+ * Item descriptor field accessor (spriteId, field_0).
  *
  *   Item_GetDescriptorField0 @ 0x8023DC50 (size 0x9C)
  *
@@ -230,7 +230,7 @@ unsigned int Item_GetResourceId(unsigned int itemDestId) {
  * flag byte set by ItemAlias_DestToSource. The id==0 short-circuit
  * leaves *outAliasByte at the pre-cleared 0.
  *
- * Returns ItemDescriptor[descriptorIdx].nameMsgId (field_0).
+ * Returns ItemDescriptor[descriptorIdx].spriteId (field_0).
  */
 
 
@@ -254,5 +254,5 @@ unsigned int Item_GetDescriptorField0(unsigned int itemDestId, unsigned char *ou
         }
         descriptorIndex = g_itemIdToIndexTable[aliasedItemId];
     }
-    return g_itemDescriptors[descriptorIndex].nameMsgId;
+    return g_itemDescriptors[descriptorIndex].spriteId;
 }

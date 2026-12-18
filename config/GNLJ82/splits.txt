@@ -4165,17 +4165,11 @@ game/ItemSelectAllowed.c:
 	.text       start:0x8023C8B0 end:0x8023CC74
 	.rodata     start:0x803DC378 end:0x803DC530
 
-game/autodata/rodata_803DC530.c:
-	.rodata     start:0x803DC530 end:0x803E5878
-
 game/SpritePairOwner.cpp:
 	extab       start:0x8001CAB4 end:0x8001CB2C
 	extabindex  start:0x8002AD7C end:0x8002ADE8
 	.text       start:0x8023CC74 end:0x8023D1B4
 	.sdata2     start:0x806DB9D8 end:0x806DB9F0
-
-game/autodata/sdata2_806DB9F0.c:
-	.sdata2     start:0x806DB9F0 end:0x806DBDA8
 
 game/KartVariantBindings.cpp:
 	extab       start:0x8001CB2C end:0x8001CB3C
@@ -4187,6 +4181,8 @@ game/ItemAliasSprite.c:
 	extab       start:0x8001CB3C end:0x8001CB6C
 	extabindex  start:0x8002AE00 end:0x8002AE30
 	.text       start:0x8023D2B4 end:0x8023D6D4
+	.rodata     start:0x803DC530 end:0x803E5878
+	.sdata2     start:0x806DB9F0 end:0x806DBDA8
 
 game/ItemTables.c:
 	extab       start:0x8001CB6C end:0x8001CBC4
