@@ -1704,8 +1704,6 @@ DATA_ALIGN4_TUS = [
     "game/HudFlow",
     "game/PreloadEffectResources",
     "game/HudManager",
-    "game/clFlowFigureBT",
-    "game/clFlowEntryBT",
     "sysdolphin/baselib/mobj",
     "game/ContinueSceneTick",
     "game/Item_KannsyakuDama",

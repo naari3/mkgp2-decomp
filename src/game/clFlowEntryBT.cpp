@@ -22,7 +22,9 @@ extern int g_localPcbRole;
 extern int g_gameMode;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern const int g_entryBTPeerAnimIds[5];
+int g_entryBTPeerAnimIds[5] = {
+    6936, 6937, 6938, 6939, 7874
+};
 extern const float lbl_806DACA8;
 extern const float lbl_806DACAC;
 extern const float lbl_806DACB0;
