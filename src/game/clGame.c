@@ -10,986 +10,11 @@
 #include "game/types/text_word.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
+/* .rodata 0x80318270: the speed table every includer of the shared header
+ * carries; nothing in this file reads it. */
+#include "game/speed_curves.h"
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
-extern const char lbl_8031866C[];
-extern const char lbl_8031867C[];
-extern const char lbl_80318690[];
-extern const char lbl_803186A4[];
-extern const char lbl_803186B4[];
-extern const char lbl_803186C8[];
-extern const char lbl_803186DC[];
-extern const char lbl_803186EC[];
-extern const char lbl_80318700[];
-extern const char lbl_80318714[];
-extern const char lbl_80318724[];
-extern const char lbl_80318738[];
-extern const char lbl_8031874C[];
-extern const char lbl_8031875C[];
-extern const char lbl_80318770[];
-extern const char lbl_80318784[];
-extern const char lbl_80318798[];
-extern const char lbl_803187B0[];
-extern const char lbl_803187C8[];
-extern const char lbl_803187D8[];
-extern const char lbl_803187EC[];
-extern const char lbl_80318800[];
-extern const char lbl_80318810[];
-extern const char lbl_80318824[];
-extern const char lbl_80318838[];
-extern const char lbl_80318848[];
-extern const char lbl_8031885C[];
-extern const char lbl_80318870[];
-extern const char lbl_80318884[];
-extern const char lbl_8031889C[];
-extern const char lbl_803188B4[];
-extern const char lbl_803188C8[];
-extern const char lbl_803188E0[];
-extern const char lbl_803188F8[];
-extern const char lbl_8031890C[];
-extern const char lbl_80318924[];
-extern const char lbl_8031893C[];
-extern const char lbl_80318950[];
-extern const char lbl_80318968[];
-extern const char lbl_80318980[];
-extern const char lbl_80318990[];
-extern const char lbl_803189A4[];
-extern const char lbl_803189B8[];
-extern const char lbl_803189C8[];
-extern const char lbl_803189DC[];
-extern const char lbl_803189F0[];
-extern const char lbl_80318A00[];
-extern const char lbl_80318A14[];
-extern const char lbl_80318A28[];
-extern const char lbl_80318A38[];
-extern const char lbl_80318A4C[];
-extern const char lbl_80318A60[];
-extern const char lbl_80318A70[];
-extern const char lbl_80318A84[];
-extern const char lbl_80318A98[];
-extern const char lbl_80318AAC[];
-extern const char lbl_80318AC4[];
-extern const char lbl_80318ADC[];
-extern const char lbl_80318AEC[];
-extern const char lbl_80318B00[];
-extern const char lbl_80318B14[];
-extern const char lbl_80318B24[];
-extern const char lbl_80318B38[];
-extern const char lbl_80318B4C[];
-extern const char lbl_80318B5C[];
-extern const char lbl_80318B70[];
-extern const char lbl_80318B84[];
-extern const char lbl_80318B98[];
-extern const char lbl_80318BB0[];
-extern const char lbl_80318BC8[];
-extern const char lbl_80318BDC[];
-extern const char lbl_80318BF4[];
-extern const char lbl_80318C0C[];
-extern const char lbl_80318C20[];
-extern const char lbl_80318C38[];
-extern const char lbl_80318C50[];
-extern const char lbl_80318C64[];
-extern const char lbl_80318C7C[];
-extern const char lbl_80318C94[];
-extern const char lbl_80318CA8[];
-extern const char lbl_80318CC0[];
-extern const char lbl_80318CD8[];
-extern const char lbl_80318CEC[];
-extern const char lbl_80318D04[];
-extern const char lbl_80318D1C[];
-extern const char lbl_80318D30[];
-extern const char lbl_80318D48[];
-extern const char lbl_80318D60[];
-extern const char lbl_80318D74[];
-extern const char lbl_80318D8C[];
-extern const char lbl_80318DA4[];
-extern const char lbl_80318DB8[];
-extern const char lbl_80318DD0[];
-extern const char lbl_80318DE8[];
-extern const char lbl_80318DFC[];
-extern const char lbl_80318E14[];
-extern const char lbl_80318E2C[];
-extern const char lbl_80318E40[];
-extern const char lbl_80318E58[];
-extern const char lbl_80318E70[];
-extern const char lbl_80318E84[];
-extern const char lbl_80318E9C[];
-extern const char lbl_80318EB4[];
-extern const char lbl_80318EC8[];
-extern const char lbl_80318EE0[];
-extern const char lbl_80318EF8[];
-extern const char lbl_80318F10[];
-extern const char lbl_80318F2C[];
-extern const char lbl_80318F48[];
-extern const char lbl_80318F5C[];
-extern const char lbl_80318F74[];
-extern const char lbl_80318F8C[];
-extern const char lbl_80318FA0[];
-extern const char lbl_80318FB8[];
-extern const char lbl_80318FD0[];
-extern const char lbl_80318FE4[];
-extern const char lbl_80318FFC[];
-extern const char lbl_80319014[];
-extern const char lbl_80319028[];
-extern const char lbl_80319040[];
-extern const char lbl_80319054[];
-extern const char lbl_8031906C[];
-extern const char lbl_80319084[];
-extern const char lbl_80319098[];
-extern const char lbl_803190B4[];
-extern const char lbl_803190D0[];
-extern const char lbl_803190E4[];
-extern const char lbl_80319100[];
-extern const char lbl_8031911C[];
-extern const char lbl_80319130[];
-extern const char lbl_80319140[];
-extern const char lbl_80319150[];
-extern const char lbl_80319168[];
-extern const char lbl_80319178[];
-extern const char lbl_8031918C[];
-extern const char lbl_803191A4[];
-extern const char lbl_803191B8[];
-extern const char lbl_803191D4[];
-extern const char lbl_803191E4[];
-extern const char lbl_803191FC[];
-extern const char lbl_80319210[];
-extern const char lbl_80319228[];
-extern const char lbl_80319238[];
-extern const char lbl_80319250[];
-extern const char lbl_80319264[];
-extern const char lbl_80319278[];
-extern const char lbl_80319288[];
-extern const char lbl_80319298[];
-extern const char lbl_803192A8[];
-extern const char lbl_803192C0[];
-extern const char lbl_803192D4[];
-extern const char lbl_803192EC[];
-extern const char lbl_80319300[];
-extern const char lbl_80319318[];
-extern const char lbl_80319330[];
-extern const char lbl_80319344[];
-extern const char lbl_80319360[];
-extern const char lbl_8031937C[];
-extern const char lbl_80319390[];
-extern const char lbl_803193AC[];
-extern const char lbl_803193C8[];
-extern const char lbl_803193DC[];
-extern const char lbl_803193EC[];
-extern const char lbl_803193FC[];
-extern const char lbl_80319414[];
-extern const char lbl_80319424[];
-extern const char lbl_80319438[];
-extern const char lbl_80319450[];
-extern const char lbl_80319464[];
-extern const char lbl_80319480[];
-extern const char lbl_80319490[];
-extern const char lbl_803194A8[];
-extern const char lbl_803194BC[];
-extern const char lbl_803194D4[];
-extern const char lbl_803194E4[];
-extern const char lbl_803194FC[];
-extern const char lbl_80319510[];
-extern const char lbl_80319524[];
-extern const char lbl_80319534[];
-extern const char lbl_80319544[];
-extern const char lbl_80319554[];
-extern const char lbl_8031956C[];
-extern const char lbl_80319580[];
-extern const char lbl_80319598[];
-extern const char lbl_803195B0[];
-extern const char lbl_803195C8[];
-extern const char lbl_803195DC[];
-extern const char lbl_803195F4[];
-extern const char lbl_8031960C[];
-extern const char lbl_80319624[];
-extern const char lbl_8031963C[];
-extern const char lbl_80319650[];
-extern const char lbl_8031966C[];
-extern const char lbl_80319688[];
-extern const char lbl_803196A0[];
-extern const char lbl_803196B8[];
-extern const char lbl_803196CC[];
-extern const char lbl_803196E8[];
-extern const char lbl_80319704[];
-extern const char lbl_8031971C[];
-extern const char lbl_80319734[];
-extern const char lbl_80319748[];
-extern const char lbl_80319758[];
-extern const char lbl_80319768[];
-extern const char lbl_80319780[];
-extern const char lbl_80319790[];
-extern const char lbl_803197A4[];
-extern const char lbl_803197B8[];
-extern const char lbl_803197CC[];
-extern const char lbl_803197E4[];
-extern const char lbl_803197F8[];
-extern const char lbl_80319814[];
-extern const char lbl_80319824[];
-extern const char lbl_8031983C[];
-extern const char lbl_80319850[];
-extern const char lbl_80319868[];
-extern const char lbl_80319880[];
-extern const char lbl_80319898[];
-extern const char lbl_803198A8[];
-extern const char lbl_803198C0[];
-extern const char lbl_803198D4[];
-extern const char lbl_803198E8[];
-extern const char lbl_803198F8[];
-extern const char lbl_80319908[];
-extern const char lbl_80319918[];
-extern const char lbl_80319930[];
-extern const char lbl_80319948[];
-extern const char lbl_8031995C[];
-extern const char lbl_80319974[];
-extern const char lbl_80319988[];
-extern const char lbl_803199A0[];
-extern const char lbl_803199B4[];
-extern const char lbl_803199CC[];
-extern const char lbl_803199E4[];
-extern const char lbl_803199F8[];
-extern const char lbl_80319A14[];
-extern const char lbl_80319A30[];
-extern const char lbl_80319A44[];
-extern const char lbl_80319A60[];
-extern const char lbl_80319A7C[];
-extern const char lbl_80319A90[];
-extern const char lbl_80319AA0[];
-extern const char lbl_80319AB0[];
-extern const char lbl_80319AC8[];
-extern const char lbl_80319AD8[];
-extern const char lbl_80319AEC[];
-extern const char lbl_80319B04[];
-extern const char lbl_80319B18[];
-extern const char lbl_80319B34[];
-extern const char lbl_80319B44[];
-extern const char lbl_80319B5C[];
-extern const char lbl_80319B70[];
-extern const char lbl_80319B88[];
-extern const char lbl_80319B98[];
-extern const char lbl_80319BB0[];
-extern const char lbl_80319BC4[];
-extern const char lbl_80319BD8[];
-extern const char lbl_80319BE8[];
-extern const char lbl_80319BF8[];
-extern const char lbl_80319C08[];
-extern const char lbl_80319C20[];
-extern const char lbl_80319C38[];
-extern const char lbl_80319C4C[];
-extern const char lbl_80319C64[];
-extern const char lbl_80319C78[];
-extern const char lbl_80319C90[];
-extern const char lbl_80319CA8[];
-extern const char lbl_80319CBC[];
-extern const char lbl_80319CD8[];
-extern const char lbl_80319CF4[];
-extern const char lbl_80319D08[];
-extern const char lbl_80319D24[];
-extern const char lbl_80319D40[];
-extern const char lbl_80319D54[];
-extern const char lbl_80319D64[];
-extern const char lbl_80319D74[];
-extern const char lbl_80319D8C[];
-extern const char lbl_80319D9C[];
-extern const char lbl_80319DB0[];
-extern const char lbl_80319DC8[];
-extern const char lbl_80319DDC[];
-extern const char lbl_80319DF8[];
-extern const char lbl_80319E08[];
-extern const char lbl_80319E20[];
-extern const char lbl_80319E34[];
-extern const char lbl_80319E4C[];
-extern const char lbl_80319E5C[];
-extern const char lbl_80319E74[];
-extern const char lbl_80319E88[];
-extern const char lbl_80319E9C[];
-extern const char lbl_80319EAC[];
-extern const char lbl_80319EBC[];
-extern const char lbl_80319ECC[];
-extern const char lbl_80319EE4[];
-extern const char lbl_80319EF8[];
-extern const char lbl_80319F0C[];
-extern const char lbl_80319F24[];
-extern const char lbl_80319F38[];
-extern const char lbl_80319F50[];
-extern const char lbl_80319F68[];
-extern const char lbl_80319F84[];
-extern const char lbl_80319FA0[];
-extern const char lbl_80319FB4[];
-extern const char lbl_80319FD0[];
-extern const char lbl_80319FEC[];
-extern const char lbl_8031A000[];
-extern const char lbl_8031A01C[];
-extern const char lbl_8031A038[];
-extern const char lbl_8031A04C[];
-extern const char lbl_8031A060[];
-extern const char lbl_8031A074[];
-extern const char lbl_8031A08C[];
-extern const char lbl_8031A0A0[];
-extern const char lbl_8031A0B8[];
-extern const char lbl_8031A0D4[];
-extern const char lbl_8031A0EC[];
-extern const char lbl_8031A108[];
-extern const char lbl_8031A11C[];
-extern const char lbl_8031A134[];
-extern const char lbl_8031A14C[];
-extern const char lbl_8031A168[];
-extern const char lbl_8031A178[];
-extern const char lbl_8031A190[];
-extern const char lbl_8031A1A4[];
-extern const char lbl_8031A1B8[];
-extern const char lbl_8031A1CC[];
-extern const char lbl_8031A1DC[];
-extern const char lbl_8031A1F0[];
-extern const char lbl_8031A208[];
-extern const char lbl_8031A21C[];
-extern const char lbl_8031A234[];
-extern const char lbl_8031A250[];
-extern const char lbl_8031A264[];
-extern const char lbl_8031A27C[];
-extern const char lbl_8031A298[];
-extern const char lbl_8031A2B4[];
-extern const char lbl_8031A2C8[];
-extern const char lbl_8031A2E4[];
-extern const char lbl_8031A300[];
-extern const char lbl_8031A31C[];
-extern const char lbl_8031A330[];
-extern const char lbl_8031A34C[];
-extern const char lbl_8031A368[];
-extern const char lbl_8031A384[];
-extern const char lbl_8031A398[];
-extern const char lbl_8031A3AC[];
-extern const char lbl_8031A3C0[];
-extern const char lbl_8031A3D8[];
-extern const char lbl_8031A3E8[];
-extern const char lbl_8031A400[];
-extern const char lbl_8031A418[];
-extern const char lbl_8031A434[];
-extern const char lbl_8031A44C[];
-extern const char lbl_8031A468[];
-extern const char lbl_8031A47C[];
-extern const char lbl_8031A494[];
-extern const char lbl_8031A4A8[];
-extern const char lbl_8031A4C4[];
-extern const char lbl_8031A4E0[];
-extern const char lbl_8031A4F0[];
-extern const char lbl_8031A508[];
-extern const char lbl_8031A51C[];
-extern const char lbl_8031A530[];
-extern const char lbl_8031A540[];
-extern const char lbl_8031A550[];
-extern const char lbl_8031A564[];
-extern const char lbl_8031A57C[];
-extern const char lbl_8031A594[];
-extern const char lbl_8031A5B0[];
-extern const char lbl_8031A5C4[];
-extern const char lbl_8031A5D8[];
-extern const char lbl_8031A5EC[];
-extern const char lbl_8031A604[];
-extern const char lbl_8031A61C[];
-extern const char lbl_8031A630[];
-extern const char lbl_8031A648[];
-extern const char lbl_8031A660[];
-extern const char lbl_8031A678[];
-extern const char lbl_8031A68C[];
-extern const char lbl_8031A6A8[];
-extern const char lbl_8031A6C4[];
-extern const char lbl_8031A6DC[];
-extern const char lbl_8031A6F0[];
-extern const char lbl_8031A70C[];
-extern const char lbl_8031A728[];
-extern const char lbl_8031A740[];
-extern const char lbl_8031A754[];
-extern const char lbl_8031A764[];
-extern const char lbl_8031A774[];
-extern const char lbl_8031A78C[];
-extern const char lbl_8031A79C[];
-extern const char lbl_8031A7B0[];
-extern const char lbl_8031A7C4[];
-extern const char lbl_8031A7DC[];
-extern const char lbl_8031A7F0[];
-extern const char lbl_8031A80C[];
-extern const char lbl_8031A81C[];
-extern const char lbl_8031A834[];
-extern const char lbl_8031A848[];
-extern const char lbl_8031A860[];
-extern const char lbl_8031A878[];
-extern const char lbl_8031A888[];
-extern const char lbl_8031A8A0[];
-extern const char lbl_8031A8B4[];
-extern const char lbl_8031A8C8[];
-extern const char lbl_8031A8D8[];
-extern const char lbl_8031A8E8[];
-extern const char lbl_8031A8F8[];
-extern const char lbl_8031A910[];
-extern const char lbl_8031A928[];
-extern const char lbl_8031A93C[];
-extern const char lbl_8031A954[];
-extern const char lbl_8031A968[];
-extern const char lbl_8031A980[];
-extern const char lbl_8031A99C[];
-extern const char lbl_8031A9B0[];
-extern const char lbl_8031A9CC[];
-extern const char lbl_8031A9E8[];
-extern const char lbl_8031A9FC[];
-extern const char lbl_8031AA18[];
-extern const char lbl_8031AA34[];
-extern const char lbl_8031AA48[];
-extern const char lbl_8031AA5C[];
-extern const char lbl_8031AA70[];
-extern const char lbl_8031AA88[];
-extern const char lbl_8031AA98[];
-extern const char lbl_8031AAB0[];
-extern const char lbl_8031AACC[];
-extern const char lbl_8031AAE4[];
-extern const char lbl_8031AB00[];
-extern const char lbl_8031AB14[];
-extern const char lbl_8031AB2C[];
-extern const char lbl_8031AB40[];
-extern const char lbl_8031AB5C[];
-extern const char lbl_8031AB6C[];
-extern const char lbl_8031AB84[];
-extern const char lbl_8031AB98[];
-extern const char lbl_8031ABAC[];
-extern const char lbl_8031ABBC[];
-extern const char lbl_8031ABCC[];
-extern const char lbl_8031ABE0[];
-extern const char lbl_8031ABF8[];
-extern const char lbl_8031AC0C[];
-extern const char lbl_8031AC28[];
-extern const char lbl_8031AC40[];
-extern const char lbl_8031AC5C[];
-extern const char lbl_8031AC78[];
-extern const char lbl_8031AC8C[];
-extern const char lbl_8031ACA8[];
-extern const char lbl_8031ACC8[];
-extern const char lbl_8031ACDC[];
-extern const char lbl_8031ACF8[];
-extern const char lbl_8031AD18[];
-extern const char lbl_8031AD2C[];
-extern const char lbl_8031AD40[];
-extern const char lbl_8031AD54[];
-extern const char lbl_8031AD70[];
-extern const char lbl_8031AD84[];
-extern const char lbl_8031AD9C[];
-extern const char lbl_8031ADB8[];
-extern const char lbl_8031ADD0[];
-extern const char lbl_8031ADEC[];
-extern const char lbl_8031AE00[];
-extern const char lbl_8031AE18[];
-extern const char lbl_8031AE30[];
-extern const char lbl_8031AE4C[];
-extern const char lbl_8031AE60[];
-extern const char lbl_8031AE78[];
-extern const char lbl_8031AE90[];
-extern const char lbl_8031AEA4[];
-extern const char lbl_8031AEB8[];
-extern const char lbl_8031AECC[];
-extern const char lbl_8031AEE0[];
-extern const char lbl_8031AEFC[];
-extern const char lbl_8031AF10[];
-extern const char lbl_8031AF28[];
-extern const char lbl_8031AF40[];
-extern const char lbl_8031AF5C[];
-extern const char lbl_8031AF78[];
-extern const char lbl_8031AF8C[];
-extern const char lbl_8031AFA8[];
-extern const char lbl_8031AFC4[];
-extern const char lbl_8031AFD8[];
-extern const char lbl_8031AFF4[];
-extern const char lbl_8031B010[];
-extern const char lbl_8031B024[];
-extern const char lbl_8031B038[];
-extern const char lbl_8031B04C[];
-extern const char lbl_8031B064[];
-extern const char lbl_8031B078[];
-extern const char lbl_8031B090[];
-extern const char lbl_8031B0AC[];
-extern const char lbl_8031B0C4[];
-extern const char lbl_8031B0E0[];
-extern const char lbl_8031B0F4[];
-extern const char lbl_8031B10C[];
-extern const char lbl_8031B124[];
-extern const char lbl_8031B140[];
-extern const char lbl_8031B150[];
-extern const char lbl_8031B168[];
-extern const char lbl_8031B17C[];
-extern const char lbl_8031B190[];
-extern const char lbl_8031B1A4[];
-extern const char lbl_8031B1B4[];
-extern const char lbl_8031B1C8[];
-extern const char lbl_8031B1E0[];
-extern const char lbl_8031B1F8[];
-extern const char lbl_8031B20C[];
-extern const char lbl_8031B224[];
-extern const char lbl_8031B23C[];
-extern const char lbl_8031B258[];
-extern const char lbl_8031B274[];
-extern const char lbl_8031B288[];
-extern const char lbl_8031B2A4[];
-extern const char lbl_8031B2C0[];
-extern const char lbl_8031B2D4[];
-extern const char lbl_8031B2F0[];
-extern const char lbl_8031B30C[];
-extern const char lbl_8031B320[];
-extern const char lbl_8031B334[];
-extern const char lbl_8031B348[];
-extern const char lbl_8031B360[];
-extern const char lbl_8031B374[];
-extern const char lbl_8031B38C[];
-extern const char lbl_8031B3A8[];
-extern const char lbl_8031B3C0[];
-extern const char lbl_8031B3DC[];
-extern const char lbl_8031B3F0[];
-extern const char lbl_8031B408[];
-extern const char lbl_8031B420[];
-extern const char lbl_8031B43C[];
-extern const char lbl_8031B44C[];
-extern const char lbl_8031B464[];
-extern const char lbl_8031B478[];
-extern const char lbl_8031B48C[];
-extern const char lbl_8031B4A0[];
-extern const char lbl_8031B4B0[];
-extern const char lbl_8031B4C4[];
-extern const char lbl_8031B4DC[];
-extern const char lbl_8031B4F0[];
-extern const char lbl_8031B508[];
-extern const char lbl_8031B520[];
-extern const char lbl_8031B53C[];
-extern const char lbl_8031B558[];
-extern const char lbl_8031B56C[];
-extern const char lbl_8031B588[];
-extern const char lbl_8031B5A4[];
-extern const char lbl_8031B5B8[];
-extern const char lbl_8031B5D4[];
-extern const char lbl_8031B5F0[];
-extern const char lbl_8031B604[];
-extern const char lbl_8031B618[];
-extern const char lbl_8031B62C[];
-extern const char lbl_8031B644[];
-extern const char lbl_8031B658[];
-extern const char lbl_8031B670[];
-extern const char lbl_8031B68C[];
-extern const char lbl_8031B6A4[];
-extern const char lbl_8031B6C0[];
-extern const char lbl_8031B6D4[];
-extern const char lbl_8031B6EC[];
-extern const char lbl_8031B704[];
-extern const char lbl_8031B720[];
-extern const char lbl_8031B730[];
-extern const char lbl_8031B748[];
-extern const char lbl_8031B75C[];
-extern const char lbl_8031B770[];
-extern const char lbl_8031B784[];
-extern const char lbl_8031B794[];
-extern const char lbl_8031B7A8[];
-extern const char lbl_8031B7C0[];
-extern const char lbl_8031B7CC[];
-extern const char lbl_8031B7E0[];
-extern const char lbl_8031B7F4[];
-extern const char lbl_8031B808[];
-extern const char lbl_8031B818[];
-extern const char lbl_8031B82C[];
-extern const char lbl_8031B838[];
-extern const char lbl_8031B84C[];
-extern const char lbl_8031B860[];
-extern const char lbl_8031B874[];
-extern const char lbl_8031B884[];
-extern const char lbl_8031B898[];
-extern const char lbl_8031B8A4[];
-extern const char lbl_8031B8B8[];
-extern const char lbl_8031B8CC[];
-extern const char lbl_8031B8E0[];
-extern const char lbl_8031B8F0[];
-extern const char lbl_8031B904[];
-extern const char lbl_8031B910[];
-extern const char lbl_8031B924[];
-extern const char lbl_8031B938[];
-extern const char lbl_8031B94C[];
-extern const char lbl_8031B95C[];
-extern const char lbl_8031B970[];
-extern const char lbl_8031B97C[];
-extern const char lbl_8031B990[];
-extern const char lbl_8031B9A4[];
-extern const char lbl_8031B9B8[];
-extern const char lbl_8031B9C8[];
-extern const char lbl_8031B9DC[];
-extern const char lbl_8031B9E8[];
-extern const char lbl_8031B9FC[];
-extern const char lbl_8031BA10[];
-extern const char lbl_8031BA24[];
-extern const char lbl_8031BA34[];
-extern const char lbl_8031BA48[];
-extern const char lbl_8031BA54[];
-extern const char lbl_8031BA68[];
-extern const char lbl_8031BA7C[];
-extern const char lbl_8031BA90[];
-extern const char lbl_8031BAA0[];
-extern const char lbl_8031BAB4[];
-extern const char lbl_8031BAC0[];
-extern const char lbl_8031BAD4[];
-extern const char lbl_8031BAE8[];
-extern const char lbl_8031BAFC[];
-extern const char lbl_8031BB0C[];
-extern const char lbl_8031BB20[];
-extern const char lbl_8031BB2C[];
-extern const char lbl_8031BB40[];
-extern const char lbl_8031BB54[];
-extern const char lbl_8031BB68[];
-extern const char lbl_8031BB78[];
-extern const char lbl_8031BB8C[];
-extern const char lbl_8031BB98[];
-extern const char lbl_8031BBAC[];
-extern const char lbl_8031BBC0[];
-extern const char lbl_8031BBD4[];
-extern const char lbl_8031BBE8[];
-extern const char lbl_8031BBFC[];
-extern const char lbl_8031BC08[];
-extern const char lbl_8031BC1C[];
-extern const char lbl_8031BC30[];
-extern const char lbl_8031BC44[];
-extern const char lbl_8031BC54[];
-extern const char lbl_8031BC68[];
-extern const char lbl_8031BC74[];
-extern const char lbl_8031BC88[];
-extern const char lbl_8031BC9C[];
-extern const char lbl_8031BCB0[];
-extern const char lbl_8031BCC0[];
-extern const char lbl_8031BCD4[];
-extern const char lbl_8031BCE0[];
-extern const char lbl_8031BCF4[];
-extern const char lbl_8031BD08[];
-extern const char lbl_8031BD1C[];
-extern const char lbl_8031BD2C[];
-extern const char lbl_8031BD40[];
-extern const char lbl_8031BD4C[];
-extern const char lbl_8031BD60[];
-extern const char lbl_8031BD7C[];
-extern const char lbl_8031BD90[];
-extern const char lbl_8031BDAC[];
-extern const char lbl_8031BDC4[];
-extern const char lbl_8031BDD4[];
-extern const char lbl_8031BDE4[];
-extern const char lbl_8031BDF8[];
-extern const char lbl_8031BE0C[];
-extern const char lbl_8031BE1C[];
-extern const char lbl_8031BE30[];
-extern const char lbl_8031BE3C[];
-extern const char lbl_8031BE48[];
-extern const char lbl_8031BE54[];
-extern const char lbl_8031BE60[];
-extern const char lbl_8031BE6C[];
-extern const char lbl_8031BE84[];
-extern const char lbl_8031BE98[];
-extern const char lbl_8031BEAC[];
-extern const char lbl_8031BEC0[];
-extern const char lbl_8031BED4[];
-extern const char lbl_8031BEE8[];
-extern const char lbl_8031BEFC[];
-extern const char lbl_8031BF14[];
-extern const char lbl_8031BF30[];
-extern const char lbl_8031BF4C[];
-extern const char lbl_8031BF68[];
-extern const char lbl_8031BF88[];
-extern const char lbl_8031BFA8[];
-extern const char lbl_8031BFCC[];
-extern const char lbl_8031BFEC[];
-extern const char lbl_8031C004[];
-extern const char lbl_8031C01C[];
-extern const char lbl_8031C03C[];
-extern const char lbl_8031C058[];
-extern const char lbl_8031C078[];
-extern const char lbl_8031C098[];
-extern const char lbl_8031C0B8[];
-extern const char lbl_8031C0D8[];
-extern const char lbl_8031C0F4[];
-extern const char lbl_8031C110[];
-extern const char lbl_8031C12C[];
-extern const char lbl_8031C14C[];
-extern const char lbl_8031C168[];
-extern const char lbl_8031C188[];
-extern const char lbl_8031C1A8[];
-extern const char lbl_8031C1C0[];
-extern const char lbl_8031C1D8[];
-extern const char lbl_8031C1F4[];
-extern const char lbl_8031C210[];
-extern const char lbl_8031C230[];
-extern const char lbl_8031C24C[];
-extern const char lbl_8031C26C[];
-extern const char lbl_8031C28C[];
-extern const char lbl_8031C2A8[];
-extern const char lbl_8031C2C4[];
-extern const char lbl_8031C2E0[];
-extern const char lbl_8031C2FC[];
-extern const char lbl_8031C318[];
-extern const char lbl_8031C338[];
-extern const char lbl_8031C358[];
-extern const char lbl_8031C36C[];
-extern const char lbl_8031C384[];
-extern const char lbl_8031C3A0[];
-extern const char lbl_8031C3BC[];
-extern const char lbl_8031C3D8[];
-extern const char lbl_8031C3F4[];
-extern const char lbl_8031C414[];
-extern const char lbl_8031C430[];
-extern const char lbl_8031C44C[];
-extern const char lbl_8031C468[];
-extern const char lbl_8031C480[];
-extern const char lbl_8031C49C[];
-extern const char lbl_8031C4B8[];
-extern const char lbl_8031C4D8[];
-extern const char lbl_8031C4F8[];
-extern const char lbl_8031C50C[];
-extern const char lbl_8031C520[];
-extern const char lbl_8031C53C[];
-extern const char lbl_8031C558[];
-extern const char lbl_8031C574[];
-extern const char lbl_8031C590[];
-extern const char lbl_8031C5AC[];
-extern const char lbl_8031C5C8[];
-extern const char lbl_8031C5E4[];
-extern const char lbl_8031C600[];
-extern const char lbl_8031C61C[];
-extern const char lbl_8031C63C[];
-extern const char lbl_8031C658[];
-extern const char lbl_8031C678[];
-extern const char lbl_8031C698[];
-extern const char lbl_8031C6B0[];
-extern const char lbl_8031C6C8[];
-extern const char lbl_8031C6E4[];
-extern const char lbl_8031C700[];
-extern const char lbl_8031C718[];
-extern const char lbl_8031C738[];
-extern const char lbl_8031C754[];
-extern const char lbl_8031C774[];
-extern const char lbl_8031C794[];
-extern const char lbl_8031C7B0[];
-extern const char lbl_8031C7CC[];
-extern const char lbl_8031C7E4[];
-extern const char lbl_8031C800[];
-extern const char lbl_8031C81C[];
-extern const char lbl_8031C83C[];
-extern const char lbl_8031C85C[];
-extern const char lbl_8031C870[];
-extern const char lbl_8031C884[];
-extern const char lbl_8031C8A0[];
-extern const char lbl_8031C8BC[];
-extern const char lbl_8031C8D8[];
-extern const char lbl_8031C8F4[];
-extern const char lbl_8031C910[];
-extern const char lbl_8031C92C[];
-extern const char lbl_8031C948[];
-extern const char lbl_8031C964[];
-extern const char lbl_8031C97C[];
-extern const char lbl_8031C998[];
-extern const char lbl_8031C9B4[];
-extern const char lbl_8031C9D4[];
-extern const char lbl_8031C9F4[];
-extern const char lbl_8031CA08[];
-extern const char lbl_8031CA1C[];
-extern const char lbl_8031CA38[];
-extern const char lbl_8031CA54[];
-extern const char lbl_8031CA70[];
-extern const char lbl_8031CA8C[];
-extern const char lbl_8031CAA8[];
-extern const char lbl_8031CAC4[];
-extern const char lbl_8031CAE0[];
-extern const char lbl_8031CAFC[];
-extern const char lbl_8031CB18[];
-extern const char lbl_8031CB38[];
-extern const char lbl_8031CB58[];
-extern const char lbl_8031CB7C[];
-extern const char lbl_8031CB9C[];
-extern const char lbl_8031CBB4[];
-extern const char lbl_8031CBCC[];
-extern const char lbl_8031CBEC[];
-extern const char lbl_8031CC08[];
-extern const char lbl_8031CC28[];
-extern const char lbl_8031CC48[];
-extern const char lbl_8031CC68[];
-extern const char lbl_8031CC88[];
-extern const char lbl_8031CC98[];
-extern const char lbl_8031CCB4[];
-extern const char lbl_8031CCC4[];
-extern const char lbl_8031CCE0[];
-extern const char lbl_8031CCF0[];
-extern const char lbl_8031CD0C[];
-extern const char lbl_8031CD20[];
-extern const char lbl_8031CD44[];
-extern const char lbl_8031CD64[];
-extern const char lbl_8031CD74[];
-extern const char lbl_8031CD94[];
-extern const char lbl_8031CDAC[];
-extern const char lbl_8031CDC8[];
-extern const char lbl_8031CDE4[];
-extern const char lbl_8031CE04[];
-extern const char lbl_8031CE1C[];
-extern const char lbl_8031CE38[];
-extern const char lbl_8031CE48[];
-extern const char lbl_8031CE60[];
-extern const char lbl_8031CE70[];
-extern const char lbl_8031CE8C[];
-extern const char lbl_8031CEA8[];
-extern const char lbl_8031CEBC[];
-extern const char lbl_8031CECC[];
-extern const char lbl_8031CEDC[];
-extern const char lbl_8031CEEC[];
-extern const char lbl_8031CF08[];
-extern const char lbl_8031CF20[];
-extern const char lbl_8031CF38[];
-extern const char lbl_8031CF50[];
-extern const char lbl_8031CF68[];
-extern const char lbl_8031CF84[];
-extern const char lbl_8031CF9C[];
-extern const char lbl_8031CFB4[];
-extern const char lbl_8031CFCC[];
-extern const char lbl_8031CFE0[];
-extern const char lbl_8031CFF0[];
-extern const char lbl_8031D000[];
-extern const char lbl_8031D010[];
-extern const char lbl_8031D028[];
-extern const char lbl_8031D040[];
-extern const char lbl_8031D058[];
-extern const char lbl_8031D070[];
-extern const char lbl_8031D084[];
-extern const char lbl_8031D09C[];
-extern const char lbl_8031D0B4[];
-extern const char lbl_8031D0CC[];
-extern const char lbl_8031D0E0[];
-extern const char lbl_8031D0F0[];
-extern const char lbl_8031D100[];
-extern const char lbl_8031D110[];
-extern const char lbl_8031D128[];
-extern const char lbl_8031D144[];
-extern const char lbl_8031D15C[];
-extern const char lbl_8031D174[];
-extern const char lbl_8031D188[];
-extern const char lbl_8031D1A4[];
-extern const char lbl_8031D1B8[];
-extern const char lbl_8031D1C8[];
-extern const char lbl_8031D1D8[];
-extern const char lbl_8031D1E8[];
-extern const char lbl_8031D200[];
-extern const char lbl_8031D218[];
-extern const char lbl_8031D230[];
-extern const char lbl_8031D248[];
-extern const char lbl_8031D25C[];
-extern const char lbl_8031D278[];
-extern const char lbl_8031D28C[];
-extern const char lbl_8031D298[];
-extern const char lbl_8031D2A4[];
-extern const char lbl_8031D2B0[];
-extern const char lbl_8031D2C8[];
-extern const char lbl_8031D2E0[];
-extern const char lbl_8031D2F8[];
-extern const char lbl_8031D310[];
-extern const char lbl_8031D324[];
-extern const char lbl_8031D340[];
-extern const char lbl_8031D358[];
-extern const char lbl_8031D36C[];
-extern const char lbl_8031D384[];
-extern const char lbl_8031D398[];
-extern const char lbl_8031D3AC[];
-extern const char lbl_8031D3C0[];
-extern const char lbl_8031D3D4[];
-extern const char lbl_8031D3F0[];
-extern const char lbl_8031D408[];
-extern const char lbl_8031D418[];
-extern const char lbl_8031D428[];
-extern const char lbl_8031D440[];
-extern const char lbl_8031D454[];
-extern const char lbl_8031D468[];
-extern const char lbl_8031D47C[];
-extern const char lbl_8031D490[];
-extern const char lbl_8031D4A4[];
-extern const char lbl_8031D4C0[];
-extern const char lbl_8031D4D0[];
-extern const char lbl_8031D4E0[];
-extern const char lbl_8031D4F8[];
-extern const char lbl_8031D50C[];
-extern const char lbl_8031D520[];
-extern const char lbl_8031D534[];
-extern const char lbl_8031D548[];
-extern const char lbl_8031D55C[];
-extern const char lbl_8031D574[];
-extern const char lbl_8031D588[];
-extern const char lbl_8031D598[];
-extern const char lbl_8031D5B0[];
-extern const char lbl_8031D5CC[];
-extern const char lbl_8031D5E0[];
-extern const char lbl_8031D5FC[];
-extern const char lbl_8031D610[];
-extern const char lbl_8031D620[];
-extern const char lbl_8031D638[];
-extern const char lbl_8031D650[];
-extern const char lbl_8031D664[];
-extern const char lbl_8031D680[];
-extern const char lbl_8031D690[];
-extern const char lbl_8031D6A0[];
-extern const char lbl_8031D6B0[];
-extern const char lbl_8031D6C0[];
-extern const char lbl_8031D6D0[];
-extern const char lbl_8031D6E8[];
-extern const char lbl_8031D6FC[];
-extern const char lbl_8031D710[];
-extern const char lbl_8031D724[];
-extern const char lbl_8031D738[];
-extern const char lbl_8031D74C[];
-extern const char lbl_8031D768[];
-extern const char lbl_8031D778[];
-extern const char lbl_8031D790[];
-extern const char lbl_8031D7A4[];
-extern const char lbl_8031D7B8[];
-extern const char lbl_8031D7CC[];
-extern const char lbl_8031D7E0[];
-extern const char lbl_8031D7F4[];
-extern const char lbl_8031D80C[];
-extern const char lbl_8031D824[];
-extern const char lbl_8031D83C[];
-extern const char lbl_8031D854[];
-extern const char lbl_8031D86C[];
-extern const char lbl_8031D880[];
-extern const char lbl_8031D890[];
-extern const char lbl_8031D8A4[];
-extern const char lbl_8031D8BC[];
-extern const char lbl_8031D8D0[];
-extern const char lbl_8031D8EC[];
-extern const char lbl_8031D8FC[];
-extern const char lbl_8031D910[];
-extern const char lbl_8031D928[];
-extern const char lbl_8031D93C[];
-extern const char lbl_8031D954[];
-extern const char lbl_8031D968[];
-extern const char lbl_8031D980[];
-extern const char lbl_8031D99C[];
-extern const char lbl_8031D9B4[];
-extern const char lbl_8031D9D0[];
-extern const char lbl_8031D9E8[];
-extern const char lbl_8031D9FC[];
-extern const char lbl_8031DA14[];
-extern const char lbl_8031DA30[];
-extern const char lbl_8031DA44[];
-extern const char lbl_8031DA5C[];
-extern const char lbl_8031DA78[];
-extern const char lbl_8031DA90[];
-extern const char lbl_8031DAA8[];
-extern const char lbl_8031DAC4[];
-extern const char lbl_8031DAE0[];
-extern const char lbl_8031DAF4[];
-extern const char lbl_8031DB0C[];
-extern const char lbl_8031DB20[];
-extern const char lbl_8031DB38[];
-extern const char lbl_8031DB50[];
-extern const char lbl_8031DB64[];
-extern const char lbl_8031DB7C[];
-extern const char lbl_8031DB94[];
-extern const char lbl_8031DBA8[];
-extern const char lbl_8031DBC0[];
-extern const char lbl_8031DBD8[];
-extern const char lbl_8031DBEC[];
-extern const char lbl_8031DC04[];
-extern const char lbl_8031DC18[];
-extern const char lbl_8031DC30[];
-extern const char lbl_8031DC4C[];
 /* RaceScene_GetPerspFovyForCup (0x8009B9D0): per-cup far-plane table
  * lookup; the callers pass the value to CObj_UpdatePerspParam, which stores it
  * as the culling frustum's far plane (not a fovy). The original TU owned the race/course data .data block
@@ -1185,230 +210,230 @@ extern void *g_pcLandChallengeJointNames[];
 extern void *g_kpCastleChallengeJointNames[];
 
 void *RaceScene_GetPerspFovyForCup_data_80401118[3][13][3] = {
-    (void *)lbl_8031866C, (void *)lbl_8031867C, (void *)lbl_80318690, (void *)lbl_803186A4,
-    (void *)lbl_803186B4, (void *)lbl_803186C8, (void *)lbl_803186DC, (void *)lbl_803186EC,
-    (void *)lbl_80318700, (void *)lbl_80318714, (void *)lbl_80318724, (void *)lbl_80318738,
-    (void *)lbl_8031874C, (void *)lbl_8031875C, (void *)lbl_80318770, (void *)lbl_80318784,
-    (void *)lbl_80318798, (void *)lbl_803187B0, (void *)lbl_803187C8, (void *)lbl_803187D8,
-    (void *)lbl_803187EC, (void *)lbl_80318800, (void *)lbl_80318810, (void *)lbl_80318824,
-    (void *)lbl_80318838, (void *)lbl_80318848, (void *)lbl_8031885C, (void *)lbl_80318870,
-    (void *)lbl_80318884, (void *)lbl_8031889C, (void *)lbl_803188B4, (void *)lbl_803188C8,
-    (void *)lbl_803188E0, (void *)lbl_803188F8, (void *)lbl_8031890C, (void *)lbl_80318924,
-    (void *)lbl_8031893C, (void *)lbl_80318950, (void *)lbl_80318968, (void *)lbl_80318980,
-    (void *)lbl_80318990, (void *)lbl_803189A4, (void *)lbl_803189B8, (void *)lbl_803189C8,
-    (void *)lbl_803189DC, (void *)lbl_803189F0, (void *)lbl_80318A00, (void *)lbl_80318A14,
-    (void *)lbl_80318A28, (void *)lbl_80318A38, (void *)lbl_80318A4C, (void *)lbl_80318A60,
-    (void *)lbl_80318A70, (void *)lbl_80318A84, (void *)lbl_80318A98, (void *)lbl_80318AAC,
-    (void *)lbl_80318AC4, (void *)lbl_80318ADC, (void *)lbl_80318AEC, (void *)lbl_80318B00,
-    (void *)lbl_80318B14, (void *)lbl_80318B24, (void *)lbl_80318B38, (void *)lbl_80318B4C,
-    (void *)lbl_80318B5C, (void *)lbl_80318B70, (void *)lbl_80318B84, (void *)lbl_80318B98,
-    (void *)lbl_80318BB0, (void *)lbl_80318BC8, (void *)lbl_80318BDC, (void *)lbl_80318BF4,
-    (void *)lbl_80318C0C, (void *)lbl_80318C20, (void *)lbl_80318C38, (void *)lbl_80318C50,
-    (void *)lbl_80318C64, (void *)lbl_80318C7C, (void *)lbl_80318C94, (void *)lbl_80318CA8,
-    (void *)lbl_80318CC0, (void *)lbl_80318CD8, (void *)lbl_80318CEC, (void *)lbl_80318D04,
-    (void *)lbl_80318D1C, (void *)lbl_80318D30, (void *)lbl_80318D48, (void *)lbl_80318D60,
-    (void *)lbl_80318D74, (void *)lbl_80318D8C, (void *)lbl_80318DA4, (void *)lbl_80318DB8,
-    (void *)lbl_80318DD0, (void *)lbl_80318DE8, (void *)lbl_80318DFC, (void *)lbl_80318E14,
-    (void *)lbl_80318E2C, (void *)lbl_80318E40, (void *)lbl_80318E58, (void *)lbl_80318E70,
-    (void *)lbl_80318E84, (void *)lbl_80318E9C, (void *)lbl_80318EB4, (void *)lbl_80318EC8,
-    (void *)lbl_80318EE0, (void *)lbl_80318EF8, (void *)lbl_80318F10, (void *)lbl_80318F2C,
-    (void *)lbl_80318F48, (void *)lbl_80318F5C, (void *)lbl_80318F74, (void *)lbl_80318F8C,
-    (void *)lbl_80318FA0, (void *)lbl_80318FB8, (void *)lbl_80318FD0, (void *)lbl_80318FE4,
-    (void *)lbl_80318FFC,
+    "cart_mario.dat", "cart_mario_mid.dat", "cart_mario_low.dat", "cart_luigi.dat",
+    "cart_luigi_mid.dat", "cart_luigi_low.dat", "cart_wario.dat", "cart_wario_mid.dat",
+    "cart_wario_low.dat", "cart_peach.dat", "cart_peach_mid.dat", "cart_peach_low.dat",
+    "cart_koopa.dat", "cart_koopa_mid.dat", "cart_koopa_low.dat", "cart_kinopio.dat",
+    "cart_kinopio_mid.dat", "cart_kinopio_low.dat", "cart_donkey.dat", "cart_donkey_mid.dat",
+    "cart_donkey_low.dat", "cart_yoshi.dat", "cart_yoshi_mid.dat", "cart_yoshi_low.dat",
+    "cart_pacman.dat", "cart_pacman_mid.dat", "cart_pacman_low.dat", "cart_mspacman.dat",
+    "cart_mspacman_mid.dat", "cart_mspacman_low.dat", "cart_monster.dat", "cart_monster_mid.dat",
+    "cart_monster_low.dat", "cart_waluigi.dat", "cart_waluigi_mid.dat", "cart_waluigi_low.dat",
+    "cart_mametch.dat", "cart_mametch_mid.dat", "cart_mametch_low.dat", "gold_mario.dat",
+    "gold_mario_mid.dat", "gold_mario_low.dat", "gold_luigi.dat", "gold_luigi_mid.dat",
+    "gold_luigi_low.dat", "gold_wario.dat", "gold_wario_mid.dat", "gold_wario_low.dat",
+    "gold_peach.dat", "gold_peach_mid.dat", "gold_peach_low.dat", "gold_koopa.dat",
+    "gold_koopa_mid.dat", "gold_koopa_low.dat", "gold_kinopio.dat", "gold_kinopio_mid.dat",
+    "gold_kinopio_low.dat", "gold_donkey.dat", "gold_donkey_mid.dat", "gold_donkey_low.dat",
+    "gold_yoshi.dat", "gold_yoshi_mid.dat", "gold_yoshi_low.dat", "gold_pacman.dat",
+    "gold_pacman_mid.dat", "gold_pacman_low.dat", "gold_mspacman.dat", "gold_mspacman_mid.dat",
+    "gold_mspacman_low.dat", "gold_monster.dat", "gold_monster_mid.dat", "gold_monster_low.dat",
+    "gold_waluigi.dat", "gold_waluigi_mid.dat", "gold_waluigi_low.dat", "gold_mametch.dat",
+    "gold_mametch_mid.dat", "gold_mametch_low.dat", "sp_cart_mario.dat", "sp_cart_mario_mid.dat",
+    "sp_cart_mario_low.dat", "sp_cart_luigi.dat", "sp_cart_luigi_mid.dat", "sp_cart_luigi_low.dat",
+    "sp_cart_wario.dat", "sp_cart_wario_mid.dat", "sp_cart_wario_low.dat", "sp_cart_peach.dat",
+    "sp_cart_peach_mid.dat", "sp_cart_peach_low.dat", "sp_cart_koopa.dat", "sp_cart_koopa_mid.dat",
+    "sp_cart_koopa_low.dat", "sp_cart_kinopio.dat", "sp_cart_kinopio_mid.dat", "sp_cart_kinopio_low.dat",
+    "sp_cart_donkey.dat", "sp_cart_donkey_mid.dat", "sp_cart_donkey_low.dat", "sp_cart_yoshi.dat",
+    "sp_cart_yoshi_mid.dat", "sp_cart_yoshi_low.dat", "sp_cart_pacman.dat", "sp_cart_pacman_mid.dat",
+    "sp_cart_pacman_low.dat", "sp_cart_mspacman.dat", "sp_cart_mspacman_mid.dat", "sp_cart_mspacman_low.dat",
+    "sp_cart_monster.dat", "sp_cart_monster_mid.dat", "sp_cart_monster_low.dat", "sp_cart_waluigi.dat",
+    "sp_cart_waluigi_mid.dat", "sp_cart_waluigi_low.dat", "sp_cart_mametch.dat", "sp_cart_mametch_mid.dat",
+    "sp_cart_mametch_low.dat",
 };
 void *mario_handle_dat[49] = {
-    (void *)lbl_80319014, (void *)lbl_80319028, (void *)lbl_80319028, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_80319040, (void *)lbl_80319054, (void *)lbl_8031906C,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_80319084, (void *)lbl_80319098,
-    (void *)lbl_803190B4, (void *)0x00000000, (void *)0x00000000, (void *)lbl_803190D0,
-    (void *)lbl_803190E4, (void *)lbl_80319100, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031911C, (void *)lbl_80319130, (void *)lbl_80319140, (void *)lbl_80319150,
-    (void *)lbl_80319168, (void *)lbl_80319178, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031918C, (void *)lbl_803191A4, (void *)lbl_803191B8, (void *)lbl_803191D4,
-    (void *)lbl_803191E4, (void *)lbl_803191FC, (void *)lbl_80319210, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_80319228, (void *)lbl_80319238, (void *)lbl_80319250,
-    (void *)lbl_80319264, (void *)lbl_80319278, (void *)lbl_80319288, (void *)lbl_80319298,
-    (void *)lbl_803192A8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    "mario_handle.dat", "mario_item_handle.dat", "mario_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "mario_tamb_cen.dat", "mario_item_pa_tamb.dat", "mario_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "mario_tamb_l.dat", "mario_item_pa_tamb_l.dat",
+    "mario_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "mario_tamb_r.dat",
+    "mario_item_pa_tamb_r.dat", "mario_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "mario_damage.dat", "mario_hit_l.dat", "mario_hit_r.dat", "mario_item_attack.dat",
+    "mario_jump.dat", "mario_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "mario_item_b_attack.dat", "mario_turbo_lv1.dat", "mario_item_turbo_lv1.dat", "mario_brake.dat",
+    "mario_item_brake.dat", "mario_surprise.dat", "mario_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "mario_joy.dat", "mario_absorption.dat", "mario_bazooka.dat",
+    "mario_hammer.dat", "mario_take.dat", "mario_win.dat", "mario_loses.dat",
+    "mario_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *luigi_handle_dat[49] = {
-    (void *)lbl_803192C0, (void *)lbl_803192D4, (void *)lbl_803192D4, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_803192EC, (void *)lbl_80319300, (void *)lbl_80319318,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_80319330, (void *)lbl_80319344,
-    (void *)lbl_80319360, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031937C,
-    (void *)lbl_80319390, (void *)lbl_803193AC, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_803193C8, (void *)lbl_803193DC, (void *)lbl_803193EC, (void *)lbl_803193FC,
-    (void *)lbl_80319414, (void *)lbl_80319424, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_80319438, (void *)lbl_80319450, (void *)lbl_80319464, (void *)lbl_80319480,
-    (void *)lbl_80319490, (void *)lbl_803194A8, (void *)lbl_803194BC, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_803194D4, (void *)lbl_803194E4, (void *)lbl_803194FC,
-    (void *)lbl_80319510, (void *)lbl_80319524, (void *)lbl_80319534, (void *)lbl_80319544,
-    (void *)lbl_80319554, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    "luigi_handle.dat", "luigi_item_handle.dat", "luigi_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "luigi_tamb_cen.dat", "luigi_item_pa_tamb.dat", "luigi_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "luigi_tamb_l.dat", "luigi_item_pa_tamb_l.dat",
+    "luigi_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "luigi_tamb_r.dat",
+    "luigi_item_pa_tamb_r.dat", "luigi_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "luigi_damage.dat", "luigi_hit_l.dat", "luigi_hit_r.dat", "luigi_item_attack.dat",
+    "luigi_jump.dat", "luigi_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "luigi_item_b_attack.dat", "luigi_turbo_lv1.dat", "luigi_item_turbo_lv1.dat", "luigi_brake.dat",
+    "luigi_item_brake.dat", "luigi_surprise.dat", "luigi_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "luigi_joy.dat", "luigi_absorption.dat", "luigi_bazooka.dat",
+    "luigi_hammer.dat", "luigi_take.dat", "luigi_win.dat", "luigi_loses.dat",
+    "luigi_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *wario_handle_dat[49] = {
-    (void *)lbl_8031956C, (void *)lbl_80319580, (void *)lbl_80319580, (void *)lbl_80319598,
-    (void *)lbl_803195B0, (void *)lbl_803195C8, (void *)lbl_803195DC, (void *)lbl_803195F4,
-    (void *)lbl_8031960C, (void *)lbl_80319624, (void *)lbl_8031963C, (void *)lbl_80319650,
-    (void *)lbl_8031966C, (void *)lbl_80319688, (void *)lbl_803196A0, (void *)lbl_803196B8,
-    (void *)lbl_803196CC, (void *)lbl_803196E8, (void *)lbl_80319704, (void *)lbl_8031971C,
-    (void *)lbl_80319734, (void *)lbl_80319748, (void *)lbl_80319758, (void *)lbl_80319768,
-    (void *)lbl_80319780, (void *)lbl_80319790, (void *)lbl_803197A4, (void *)lbl_803197B8,
-    (void *)lbl_803197CC, (void *)lbl_803197E4, (void *)lbl_803197F8, (void *)lbl_80319814,
-    (void *)lbl_80319824, (void *)lbl_8031983C, (void *)lbl_80319850, (void *)lbl_80319868,
-    (void *)lbl_80319880, (void *)lbl_80319898, (void *)lbl_803198A8, (void *)lbl_803198C0,
-    (void *)lbl_803198D4, (void *)lbl_803198E8, (void *)lbl_803198F8, (void *)lbl_80319908,
-    (void *)lbl_80319918, (void *)lbl_80319930, (void *)lbl_80319948, (void *)lbl_8031995C,
+    "wario_handle.dat", "wario_item_handle.dat", "wario_item_handle.dat", "wario_fart_handle.dat",
+    "wario_pick_handle.dat", "wario_tamb_cen.dat", "wario_item_pa_tamb.dat", "wario_item_goo_tamb.dat",
+    "wario_fart_tamb_cen.dat", "wario_pick_tamb_cen.dat", "wario_tamb_l.dat", "wario_item_pa_tamb_l.dat",
+    "wario_item_goo_tamb_l.dat", "wario_fart_tamb_l.dat", "wario_pick_tamb_l.dat", "wario_tamb_r.dat",
+    "wario_item_pa_tamb_r.dat", "wario_item_goo_tamb_r.dat", "wario_fart_tamb_r.dat", "wario_pick_tamb_r.dat",
+    "wario_damage.dat", "wario_hit_l.dat", "wario_hit_r.dat", "wario_item_attack.dat",
+    "wario_jump.dat", "wario_item_jump.dat", "wario_fart_jump.dat", "wario_pick_jump.dat",
+    "wario_item_b_attack.dat", "wario_turbo_lv1.dat", "wario_item_turbo_lv1.dat", "wario_brake.dat",
+    "wario_item_brake.dat", "wario_surprise.dat", "wario_item_surprise.dat", "wario_fart_surprise.dat",
+    "wario_pick_surprise.dat", "wario_joy.dat", "wario_absorption.dat", "wario_bazooka.dat",
+    "wario_hammer.dat", "wario_take.dat", "wario_win.dat", "wario_loses.dat",
+    "wario_hit_thunder.dat", "wario_biyoyonpunch.dat", "wario_item_eat.dat", "wario_fart_attack.dat",
     (void *)0x00000000,
 };
 void *peach_handle_dat[49] = {
-    (void *)lbl_80319974, (void *)lbl_80319988, (void *)lbl_80319988, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_803199A0, (void *)lbl_803199B4, (void *)lbl_803199CC,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_803199E4, (void *)lbl_803199F8,
-    (void *)lbl_80319A14, (void *)0x00000000, (void *)0x00000000, (void *)lbl_80319A30,
-    (void *)lbl_80319A44, (void *)lbl_80319A60, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_80319A7C, (void *)lbl_80319A90, (void *)lbl_80319AA0, (void *)lbl_80319AB0,
-    (void *)lbl_80319AC8, (void *)lbl_80319AD8, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_80319AEC, (void *)lbl_80319B04, (void *)lbl_80319B18, (void *)lbl_80319B34,
-    (void *)lbl_80319B44, (void *)lbl_80319B5C, (void *)lbl_80319B70, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_80319B88, (void *)lbl_80319B98, (void *)lbl_80319BB0,
-    (void *)lbl_80319BC4, (void *)lbl_80319BD8, (void *)lbl_80319BE8, (void *)lbl_80319BF8,
-    (void *)lbl_80319C08, (void *)lbl_80319C20, (void *)0x00000000, (void *)0x00000000,
+    "peach_handle.dat", "peach_item_handle.dat", "peach_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "peach_tamb_cen.dat", "peach_item_pa_tamb.dat", "peach_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "peach_tamb_l.dat", "peach_item_pa_tamb_l.dat",
+    "peach_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "peach_tamb_r.dat",
+    "peach_item_pa_tamb_r.dat", "peach_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "peach_damage.dat", "peach_hit_l.dat", "peach_hit_r.dat", "peach_item_attack.dat",
+    "peach_jump.dat", "peach_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "peach_item_b_attack.dat", "peach_turbo_lv1.dat", "peach_item_turbo_lv1.dat", "peach_brake.dat",
+    "peach_item_brake.dat", "peach_surprise.dat", "peach_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "peach_joy.dat", "peach_absorption.dat", "peach_bazooka.dat",
+    "peach_hammer.dat", "peach_take.dat", "peach_win.dat", "peach_loses.dat",
+    "peach_hit_thunder.dat", "peach_item_drink.dat", (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *koopa_handle_dat[49] = {
-    (void *)lbl_80319C38, (void *)lbl_80319C4C, (void *)lbl_80319C4C, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_80319C64, (void *)lbl_80319C78, (void *)lbl_80319C90,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_80319CA8, (void *)lbl_80319CBC,
-    (void *)lbl_80319CD8, (void *)0x00000000, (void *)0x00000000, (void *)lbl_80319CF4,
-    (void *)lbl_80319D08, (void *)lbl_80319D24, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_80319D40, (void *)lbl_80319D54, (void *)lbl_80319D64, (void *)lbl_80319D74,
-    (void *)lbl_80319D8C, (void *)lbl_80319D9C, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_80319DB0, (void *)lbl_80319DC8, (void *)lbl_80319DDC, (void *)lbl_80319DF8,
-    (void *)lbl_80319E08, (void *)lbl_80319E20, (void *)lbl_80319E34, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_80319E4C, (void *)lbl_80319E5C, (void *)lbl_80319E74,
-    (void *)lbl_80319E88, (void *)lbl_80319E9C, (void *)lbl_80319EAC, (void *)lbl_80319EBC,
-    (void *)lbl_80319ECC, (void *)lbl_80319EE4, (void *)lbl_80319EF8, (void *)lbl_80319F0C,
+    "koopa_handle.dat", "koopa_item_handle.dat", "koopa_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "koopa_tamb_cen.dat", "koopa_item_pa_tamb.dat", "koopa_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "koopa_tamb_l.dat", "koopa_item_pa_tamb_l.dat",
+    "koopa_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "koopa_tamb_r.dat",
+    "koopa_item_pa_tamb_r.dat", "koopa_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "koopa_damage.dat", "koopa_hit_l.dat", "koopa_hit_r.dat", "koopa_item_attack.dat",
+    "koopa_jump.dat", "koopa_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "koopa_item_b_attack.dat", "koopa_turbo_lv1.dat", "koopa_item_turbo_lv1.dat", "koopa_brake.dat",
+    "koopa_item_brake.dat", "koopa_surprise.dat", "koopa_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "koopa_joy.dat", "koopa_absorption.dat", "koopa_bazooka.dat",
+    "koopa_hammer.dat", "koopa_take.dat", "koopa_win.dat", "koopa_loses.dat",
+    "koopa_hit_thunder.dat", "koopa_item_eat.dat", "koopa_b_bazooka.dat", "koopa_fire_attack.dat",
     (void *)0x00000000,
 };
 void *kinopio_handle_dat[49] = {
-    (void *)lbl_80319F24, (void *)lbl_80319F38, (void *)lbl_80319F38, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_80319F50, (void *)lbl_80319F68, (void *)lbl_80319F84,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_80319FA0, (void *)lbl_80319FB4,
-    (void *)lbl_80319FD0, (void *)0x00000000, (void *)0x00000000, (void *)lbl_80319FEC,
-    (void *)lbl_8031A000, (void *)lbl_8031A01C, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031A038, (void *)lbl_8031A04C, (void *)lbl_8031A060, (void *)lbl_8031A074,
-    (void *)lbl_8031A08C, (void *)lbl_8031A0A0, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031A0B8, (void *)lbl_8031A0D4, (void *)lbl_8031A0EC, (void *)lbl_8031A108,
-    (void *)lbl_8031A11C, (void *)lbl_8031A134, (void *)lbl_8031A14C, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031A168, (void *)lbl_8031A178, (void *)lbl_8031A190,
-    (void *)lbl_8031A1A4, (void *)lbl_8031A1B8, (void *)lbl_8031A1CC, (void *)lbl_8031A1DC,
-    (void *)lbl_8031A1F0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    "kinopio_handle.dat", "kinopio_item_handle.dat", "kinopio_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "kinopio_tamb_cen.dat", "kinopio_item_pa_tamb.dat", "kinopio_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "kinopio_tamb_l.dat", "kinopio_item_pa_tamb_l.dat",
+    "kinopio_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "kinopio_tamb_r.dat",
+    "kinopio_item_pa_tamb_r.dat", "kinopio_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "kinopio_damage.dat", "kinopio_hit_l.dat", "kinopio_hit_r.dat", "kinopio_item_attack.dat",
+    "kinopio_jump.dat", "kinopio_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "kinopio_item_b_attack.dat", "kinopio_turbo_lv1.dat", "kinopio_item_turbo_lv1.dat", "kinopio_brake.dat",
+    "kinopio_item_brake.dat", "kinopio_surprise.dat", "kinopio_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "kinopio_joy.dat", "kinopio_absorption.dat", "kinopio_bazooka.dat",
+    "kinopio_hammer.dat", "kinopio_take.dat", "kinopio_win.dat", "kinopio_loses.dat",
+    "kinopio_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *donkey_handle_dat[49] = {
-    (void *)lbl_8031A208, (void *)lbl_8031A21C, (void *)lbl_8031A21C, (void *)lbl_8031A234,
-    (void *)0x00000000, (void *)lbl_8031A250, (void *)lbl_8031A264, (void *)lbl_8031A27C,
-    (void *)lbl_8031A298, (void *)0x00000000, (void *)lbl_8031A2B4, (void *)lbl_8031A2C8,
-    (void *)lbl_8031A2E4, (void *)lbl_8031A300, (void *)0x00000000, (void *)lbl_8031A31C,
-    (void *)lbl_8031A330, (void *)lbl_8031A34C, (void *)lbl_8031A368, (void *)0x00000000,
-    (void *)lbl_8031A384, (void *)lbl_8031A398, (void *)lbl_8031A3AC, (void *)lbl_8031A3C0,
-    (void *)lbl_8031A3D8, (void *)lbl_8031A3E8, (void *)lbl_8031A400, (void *)0x00000000,
-    (void *)lbl_8031A418, (void *)lbl_8031A434, (void *)lbl_8031A44C, (void *)lbl_8031A468,
-    (void *)lbl_8031A47C, (void *)lbl_8031A494, (void *)lbl_8031A4A8, (void *)lbl_8031A4C4,
-    (void *)0x00000000, (void *)lbl_8031A4E0, (void *)lbl_8031A4F0, (void *)lbl_8031A508,
-    (void *)lbl_8031A51C, (void *)lbl_8031A530, (void *)lbl_8031A540, (void *)lbl_8031A550,
-    (void *)lbl_8031A564, (void *)lbl_8031A57C, (void *)lbl_8031A594, (void *)lbl_8031A5B0,
-    (void *)lbl_8031A5C4,
+    "donkey_handle.dat", "donkey_item_handle.dat", "donkey_item_handle.dat", "donkey_banana_handle.dat",
+    (void *)0x00000000, "donkey_tamb_cen.dat", "donkey_item_pa_tamb.dat", "donkey_item_goo_tamb.dat",
+    "donkey_banana_tamb_cen.dat", (void *)0x00000000, "donkey_tamb_l.dat", "donkey_item_pa_tamb_l.dat",
+    "donkey_item_goo_tamb_l.dat", "donkey_banana_tamb_l.dat", (void *)0x00000000, "donkey_tamb_r.dat",
+    "donkey_item_pa_tamb_r.dat", "donkey_item_goo_tamb_r.dat", "donkey_banana_tamb_r.dat", (void *)0x00000000,
+    "donkey_damage.dat", "donkey_hit_l.dat", "donkey_hit_r.dat", "donkey_item_attack.dat",
+    "donkey_jump.dat", "donkey_item_jump.dat", "donkey_banana_jump.dat", (void *)0x00000000,
+    "donkey_item_b_attack.dat", "donkey_turbo_lv1.dat", "donkey_item_turbo_lv1.dat", "donkey_brake.dat",
+    "donkey_item_brake.dat", "donkey_surprise.dat", "donkey_item_surprise.dat", "donkey_banana_surprise.dat",
+    (void *)0x00000000, "donkey_joy.dat", "donkey_absorption.dat", "donkey_bazooka.dat",
+    "donkey_hammer.dat", "donkey_take.dat", "donkey_win.dat", "donkey_loses.dat",
+    "donkey_hit_thunder.dat", "donkey_slack_attack.dat", "donkey_slack_b_attack.dat", "donkey_item_eat.dat",
+    "donkey_conga.dat",
 };
 void *yoshi_handle_dat[49] = {
-    (void *)lbl_8031A5D8, (void *)lbl_8031A5EC, (void *)lbl_8031A5EC, (void *)lbl_8031A604,
-    (void *)0x00000000, (void *)lbl_8031A61C, (void *)lbl_8031A630, (void *)lbl_8031A648,
-    (void *)lbl_8031A660, (void *)0x00000000, (void *)lbl_8031A678, (void *)lbl_8031A68C,
-    (void *)lbl_8031A6A8, (void *)lbl_8031A6C4, (void *)0x00000000, (void *)lbl_8031A6DC,
-    (void *)lbl_8031A6F0, (void *)lbl_8031A70C, (void *)lbl_8031A728, (void *)0x00000000,
-    (void *)lbl_8031A740, (void *)lbl_8031A754, (void *)lbl_8031A764, (void *)lbl_8031A774,
-    (void *)lbl_8031A78C, (void *)lbl_8031A79C, (void *)lbl_8031A7B0, (void *)0x00000000,
-    (void *)lbl_8031A7C4, (void *)lbl_8031A7DC, (void *)lbl_8031A7F0, (void *)lbl_8031A80C,
-    (void *)lbl_8031A81C, (void *)lbl_8031A834, (void *)lbl_8031A848, (void *)lbl_8031A860,
-    (void *)0x00000000, (void *)lbl_8031A878, (void *)lbl_8031A888, (void *)lbl_8031A8A0,
-    (void *)lbl_8031A8B4, (void *)lbl_8031A8C8, (void *)lbl_8031A8D8, (void *)lbl_8031A8E8,
-    (void *)lbl_8031A8F8, (void *)lbl_8031A910, (void *)0x00000000, (void *)0x00000000,
+    "yoshi_handle.dat", "yoshi_item_handle.dat", "yoshi_item_handle.dat", "yoshi_bero_handle.dat",
+    (void *)0x00000000, "yoshi_tamb_cen.dat", "yoshi_item_pa_tamb.dat", "yoshi_item_goo_tamb.dat",
+    "yoshi_bero_tamb_cen.dat", (void *)0x00000000, "yoshi_tamb_l.dat", "yoshi_item_pa_tamb_l.dat",
+    "yoshi_item_goo_tamb_l.dat", "yoshi_bero_tamb_l.dat", (void *)0x00000000, "yoshi_tamb_r.dat",
+    "yoshi_item_pa_tamb_r.dat", "yoshi_item_goo_tamb_r.dat", "yoshi_bero_tamb_r.dat", (void *)0x00000000,
+    "yoshi_damage.dat", "yoshi_hit_l.dat", "yoshi_hit_r.dat", "yoshi_item_attack.dat",
+    "yoshi_jump.dat", "yoshi_item_jump.dat", "yoshi_bero_jump.dat", (void *)0x00000000,
+    "yoshi_item_b_attack.dat", "yoshi_turbo_lv1.dat", "yoshi_item_turbo_lv1.dat", "yoshi_brake.dat",
+    "yoshi_item_brake.dat", "yoshi_surprise.dat", "yoshi_item_surprise.dat", "yoshi_bero_surprise.dat",
+    (void *)0x00000000, "yoshi_joy.dat", "yoshi_absorption.dat", "yoshi_bazooka.dat",
+    "yoshi_hammer.dat", "yoshi_take.dat", "yoshi_win.dat", "yoshi_loses.dat",
+    "yoshi_hit_thunder.dat", "yoshi_bero_attack.dat", (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *pacman_handle_dat[49] = {
-    (void *)lbl_8031A928, (void *)lbl_8031A93C, (void *)lbl_8031A93C, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031A954, (void *)lbl_8031A968, (void *)lbl_8031A980,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031A99C, (void *)lbl_8031A9B0,
-    (void *)lbl_8031A9CC, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031A9E8,
-    (void *)lbl_8031A9FC, (void *)lbl_8031AA18, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031AA34, (void *)lbl_8031AA48, (void *)lbl_8031AA5C, (void *)lbl_8031AA70,
-    (void *)lbl_8031AA88, (void *)lbl_8031AA98, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031AAB0, (void *)lbl_8031AACC, (void *)lbl_8031AAE4, (void *)lbl_8031AB00,
-    (void *)lbl_8031AB14, (void *)lbl_8031AB2C, (void *)lbl_8031AB40, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031AB5C, (void *)lbl_8031AB6C, (void *)lbl_8031AB84,
-    (void *)lbl_8031AB98, (void *)lbl_8031ABAC, (void *)lbl_8031ABBC, (void *)lbl_8031ABCC,
-    (void *)lbl_8031ABE0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    "pacman_handle.dat", "pacman_item_handle.dat", "pacman_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "pacman_tamb_cen.dat", "pacman_item_pa_tamb.dat", "pacman_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "pacman_tamb_l.dat", "pacman_item_pa_tamb_l.dat",
+    "pacman_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "pacman_tamb_r.dat",
+    "pacman_item_pa_tamb_r.dat", "pacman_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "pacman_damage.dat", "pacman_hit_l.dat", "pacman_hit_r.dat", "pacman_item_attack.dat",
+    "pacman_jump.dat", "pacman_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "pacman_item_b_attack.dat", "pacman_turbo_lv1.dat", "pacman_item_turbo_lv1.dat", "pacman_brake.dat",
+    "pacman_item_brake.dat", "pacman_surprise.dat", "pacman_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "pacman_joy.dat", "pacman_absorption.dat", "pacman_bazooka.dat",
+    "pacman_hammer.dat", "pacman_take.dat", "pacman_win.dat", "pacman_loses.dat",
+    "pacman_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *mspacman_handle_dat[49] = {
-    (void *)lbl_8031ABF8, (void *)lbl_8031AC0C, (void *)lbl_8031AC0C, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031AC28, (void *)lbl_8031AC40, (void *)lbl_8031AC5C,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031AC78, (void *)lbl_8031AC8C,
-    (void *)lbl_8031ACA8, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031ACC8,
-    (void *)lbl_8031ACDC, (void *)lbl_8031ACF8, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031AD18, (void *)lbl_8031AD2C, (void *)lbl_8031AD40, (void *)lbl_8031AD54,
-    (void *)lbl_8031AD70, (void *)lbl_8031AD84, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031AD9C, (void *)lbl_8031ADB8, (void *)lbl_8031ADD0, (void *)lbl_8031ADEC,
-    (void *)lbl_8031AE00, (void *)lbl_8031AE18, (void *)lbl_8031AE30, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031AE4C, (void *)lbl_8031AE60, (void *)lbl_8031AE78,
-    (void *)lbl_8031AE90, (void *)lbl_8031AEA4, (void *)lbl_8031AEB8, (void *)lbl_8031AECC,
-    (void *)lbl_8031AEE0, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    "mspacman_handle.dat", "mspacman_item_handle.dat", "mspacman_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "mspacman_tamb_cen.dat", "mspacman_item_pa_tamb.dat", "mspacman_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "mspacman_tamb_l.dat", "mspacman_item_pa_tamb_l.dat",
+    "mspacman_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "mspacman_tamb_r.dat",
+    "mspacman_item_pa_tamb_r.dat", "mspacman_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "mspacman_damage.dat", "mspacman_hit_l.dat", "mspacman_hit_r.dat", "mspacman_item_attack.dat",
+    "mspacman_jump.dat", "mspacman_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "mspacman_item_b_attack.dat", "mspacman_turbo_lv1.dat", "mspacman_item_turbo_lv1.dat", "mspacman_brake.dat",
+    "mspacman_item_brake.dat", "mspacman_surprise.dat", "mspacman_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "mspacman_joy.dat", "mspacman_absorption.dat", "mspacman_bazooka.dat",
+    "mspacman_hammer.dat", "mspacman_take.dat", "mspacman_win.dat", "mspacman_loses.dat",
+    "mspacman_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *monster_handle_dat[49] = {
-    (void *)lbl_8031AEFC, (void *)lbl_8031AF10, (void *)lbl_8031AF10, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031AF28, (void *)lbl_8031AF40, (void *)lbl_8031AF5C,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031AF78, (void *)lbl_8031AF8C,
-    (void *)lbl_8031AFA8, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031AFC4,
-    (void *)lbl_8031AFD8, (void *)lbl_8031AFF4, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031B010, (void *)lbl_8031B024, (void *)lbl_8031B038, (void *)lbl_8031B04C,
-    (void *)lbl_8031B064, (void *)lbl_8031B078, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031B090, (void *)lbl_8031B0AC, (void *)lbl_8031B0C4, (void *)lbl_8031B0E0,
-    (void *)lbl_8031B0F4, (void *)lbl_8031B10C, (void *)lbl_8031B124, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031B140, (void *)lbl_8031B150, (void *)lbl_8031B168,
-    (void *)lbl_8031B17C, (void *)lbl_8031B190, (void *)lbl_8031B1A4, (void *)lbl_8031B1B4,
-    (void *)lbl_8031B1C8, (void *)lbl_8031B1E0, (void *)0x00000000, (void *)0x00000000,
+    "monster_handle.dat", "monster_item_handle.dat", "monster_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "monster_tamb_cen.dat", "monster_item_pa_tamb.dat", "monster_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "monster_tamb_l.dat", "monster_item_pa_tamb_l.dat",
+    "monster_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "monster_tamb_r.dat",
+    "monster_item_pa_tamb_r.dat", "monster_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "monster_damage.dat", "monster_hit_l.dat", "monster_hit_r.dat", "monster_item_attack.dat",
+    "monster_jump.dat", "monster_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "monster_item_b_attack.dat", "monster_turbo_lv1.dat", "monster_item_turbo_lv1.dat", "monster_brake.dat",
+    "monster_item_brake.dat", "monster_surprise.dat", "monster_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "monster_joy.dat", "monster_absorption.dat", "monster_bazooka.dat",
+    "monster_hammer.dat", "monster_take.dat", "monster_win.dat", "monster_loses.dat",
+    "monster_hit_thunder.dat", "monster_item_eat.dat", (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *waluigi_handle_dat[49] = {
-    (void *)lbl_8031B1F8, (void *)lbl_8031B20C, (void *)lbl_8031B20C, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031B224, (void *)lbl_8031B23C, (void *)lbl_8031B258,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031B274, (void *)lbl_8031B288,
-    (void *)lbl_8031B2A4, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031B2C0,
-    (void *)lbl_8031B2D4, (void *)lbl_8031B2F0, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031B30C, (void *)lbl_8031B320, (void *)lbl_8031B334, (void *)lbl_8031B348,
-    (void *)lbl_8031B360, (void *)lbl_8031B374, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031B38C, (void *)lbl_8031B3A8, (void *)lbl_8031B3C0, (void *)lbl_8031B3DC,
-    (void *)lbl_8031B3F0, (void *)lbl_8031B408, (void *)lbl_8031B420, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031B43C, (void *)lbl_8031B44C, (void *)lbl_8031B464,
-    (void *)lbl_8031B478, (void *)lbl_8031B48C, (void *)lbl_8031B4A0, (void *)lbl_8031B4B0,
-    (void *)lbl_8031B4C4, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    "waluigi_handle.dat", "waluigi_item_handle.dat", "waluigi_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "waluigi_tamb_cen.dat", "waluigi_item_pa_tamb.dat", "waluigi_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "waluigi_tamb_l.dat", "waluigi_item_pa_tamb_l.dat",
+    "waluigi_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "waluigi_tamb_r.dat",
+    "waluigi_item_pa_tamb_r.dat", "waluigi_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "waluigi_damage.dat", "waluigi_hit_l.dat", "waluigi_hit_r.dat", "waluigi_item_attack.dat",
+    "waluigi_jump.dat", "waluigi_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "waluigi_item_b_attack.dat", "waluigi_turbo_lv1.dat", "waluigi_item_turbo_lv1.dat", "waluigi_brake.dat",
+    "waluigi_item_brake.dat", "waluigi_surprise.dat", "waluigi_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "waluigi_joy.dat", "waluigi_absorption.dat", "waluigi_bazooka.dat",
+    "waluigi_hammer.dat", "waluigi_take.dat", "waluigi_win.dat", "waluigi_loses.dat",
+    "waluigi_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 void *mametch_handle_dat[49] = {
-    (void *)lbl_8031B4DC, (void *)lbl_8031B4F0, (void *)lbl_8031B4F0, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031B508, (void *)lbl_8031B520, (void *)lbl_8031B53C,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031B558, (void *)lbl_8031B56C,
-    (void *)lbl_8031B588, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031B5A4,
-    (void *)lbl_8031B5B8, (void *)lbl_8031B5D4, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031B5F0, (void *)lbl_8031B604, (void *)lbl_8031B618, (void *)lbl_8031B62C,
-    (void *)lbl_8031B644, (void *)lbl_8031B658, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031B670, (void *)lbl_8031B68C, (void *)lbl_8031B6A4, (void *)lbl_8031B6C0,
-    (void *)lbl_8031B6D4, (void *)lbl_8031B6EC, (void *)lbl_8031B704, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031B720, (void *)lbl_8031B730, (void *)lbl_8031B748,
-    (void *)lbl_8031B75C, (void *)lbl_8031B770, (void *)lbl_8031B784, (void *)lbl_8031B794,
-    (void *)lbl_8031B7A8, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    "mametch_handle.dat", "mametch_item_handle.dat", "mametch_item_handle.dat", (void *)0x00000000,
+    (void *)0x00000000, "mametch_tamb_cen.dat", "mametch_item_pa_tamb.dat", "mametch_item_goo_tamb.dat",
+    (void *)0x00000000, (void *)0x00000000, "mametch_tamb_l.dat", "mametch_item_pa_tamb_l.dat",
+    "mametch_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "mametch_tamb_r.dat",
+    "mametch_item_pa_tamb_r.dat", "mametch_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+    "mametch_damage.dat", "mametch_hit_l.dat", "mametch_hit_r.dat", "mametch_item_attack.dat",
+    "mametch_jump.dat", "mametch_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "mametch_item_b_attack.dat", "mametch_turbo_lv1.dat", "mametch_item_turbo_lv1.dat", "mametch_brake.dat",
+    "mametch_item_brake.dat", "mametch_surprise.dat", "mametch_item_surprise.dat", (void *)0x00000000,
+    (void *)0x00000000, "mametch_joy.dat", "mametch_absorption.dat", "mametch_bazooka.dat",
+    "mametch_hammer.dat", "mametch_take.dat", "mametch_win.dat", "mametch_loses.dat",
+    "mametch_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000,
 };
 /* The layout readers know as CharacterData (include/game/types/CharacterData.h). */
@@ -1424,21 +449,21 @@ typedef struct CharacterDataRow {
     unsigned int x28;
 } CharacterDataRow;
 CharacterDataRow g_characterDataTable[15] = {
-    { (void *)lbl_8031B7C0, (void *)lbl_8031B7CC, (void *)lbl_8031B7E0, (void *)lbl_8031B7F4, (void *)lbl_8031B808, (void *)lbl_8031B818, mario_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { (void *)lbl_8031B82C, (void *)lbl_8031B838, (void *)lbl_8031B84C, (void *)lbl_8031B860, (void *)lbl_8031B874, (void *)lbl_8031B884, luigi_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { (void *)lbl_8031B898, (void *)lbl_8031B8A4, (void *)lbl_8031B8B8, (void *)lbl_8031B8CC, (void *)lbl_8031B8E0, (void *)lbl_8031B8F0, wario_handle_dat, 40.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { (void *)lbl_8031B904, (void *)lbl_8031B910, (void *)lbl_8031B924, (void *)lbl_8031B938, (void *)lbl_8031B94C, (void *)lbl_8031B95C, peach_handle_dat, 60.0f, 1, { 0, 0, 0 }, 50.0f, 0 },
-    { (void *)lbl_8031B970, (void *)lbl_8031B97C, (void *)lbl_8031B990, (void *)lbl_8031B9A4, (void *)lbl_8031B9B8, (void *)lbl_8031B9C8, koopa_handle_dat, 30.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { (void *)lbl_8031B9DC, (void *)lbl_8031B9E8, (void *)lbl_8031B9FC, (void *)lbl_8031BA10, (void *)lbl_8031BA24, (void *)lbl_8031BA34, kinopio_handle_dat, 60.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
-    { (void *)lbl_8031BA48, (void *)lbl_8031BA54, (void *)lbl_8031BA68, (void *)lbl_8031BA7C, (void *)lbl_8031BA90, (void *)lbl_8031BAA0, donkey_handle_dat, 40.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { (void *)lbl_8031BAB4, (void *)lbl_8031BAC0, (void *)lbl_8031BAD4, (void *)lbl_8031BAE8, (void *)lbl_8031BAFC, (void *)lbl_8031BB0C, yoshi_handle_dat, 60.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { (void *)lbl_8031BB20, (void *)lbl_8031BB2C, (void *)lbl_8031BB40, (void *)lbl_8031BB54, (void *)lbl_8031BB68, (void *)lbl_8031BB78, pacman_handle_dat, 60.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
-    { (void *)lbl_8031BB8C, (void *)lbl_8031BB98, (void *)lbl_8031BBAC, (void *)lbl_8031BBC0, (void *)lbl_8031BBD4, (void *)lbl_8031BBE8, mspacman_handle_dat, 40.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { (void *)lbl_8031BBFC, (void *)lbl_8031BC08, (void *)lbl_8031BC1C, (void *)lbl_8031BC30, (void *)lbl_8031BC44, (void *)lbl_8031BC54, monster_handle_dat, 60.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
-    { (void *)lbl_8031BC68, (void *)lbl_8031BC74, (void *)lbl_8031BC88, (void *)lbl_8031BC9C, (void *)lbl_8031BCB0, (void *)lbl_8031BCC0, waluigi_handle_dat, 60.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { (void *)lbl_8031BCD4, (void *)lbl_8031BCE0, (void *)lbl_8031BCF4, (void *)lbl_8031BD08, (void *)lbl_8031BD1C, (void *)lbl_8031BD2C, mametch_handle_dat, 60.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
-    { (void *)lbl_8031BD40, 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
-    { (void *)lbl_8031BD40, 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 }
+    { "MARIO    ", "mario_hyouji.dat", "mario_bone_a.dat", "mario_bone_b.dat", "lod_mario.dat", "mirror_mario.dat", mario_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
+    { "LUIGI    ", "luigi_hyouji.dat", "luigi_bone_a.dat", "luigi_bone_b.dat", "lod_luigi.dat", "mirror_luigi.dat", luigi_handle_dat, 30.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
+    { "WARIO    ", "wario_hyouji.dat", "wario_bone_a.dat", "wario_bone_b.dat", "lod_wario.dat", "mirror_wario.dat", wario_handle_dat, 40.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
+    { "PEACH    ", "peach_hyouji.dat", "peach_bone_a.dat", "peach_bone_b.dat", "lod_peach.dat", "mirror_peach.dat", peach_handle_dat, 60.0f, 1, { 0, 0, 0 }, 50.0f, 0 },
+    { "KOOPA    ", "koopa_hyouji.dat", "koopa_bone_a.dat", "koopa_bone_b.dat", "lod_koopa.dat", "mirror_koopa.dat", koopa_handle_dat, 30.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
+    { "KINOPIO  ", "kinopio_hyouji.dat", "kinopio_bone_a.dat", "kinopio_bone_b.dat", "lod_kinopio.dat", "mirror_kinopio.dat", kinopio_handle_dat, 60.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
+    { "DONKEY   ", "donkey_hyouji.dat", "donkey_bone_a.dat", "donkey_bone_b.dat", "lod_donkey.dat", "mirror_donkey.dat", donkey_handle_dat, 40.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
+    { "YOSHI    ", "yoshi_hyouji.dat", "yoshi_bone_a.dat", "yoshi_bone_b.dat", "lod_yoshi.dat", "mirror_yoshi.dat", yoshi_handle_dat, 60.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
+    { "PACMAN   ", "pacman_hyouji.dat", "pacman_bone_a.dat", "pacman_bone_b.dat", "lod_pacman.dat", "mirror_pacman.dat", pacman_handle_dat, 60.0f, 0, { 0, 0, 0 }, 50.0f, 0 },
+    { "MS PACMAN", "mspacman_hyouji.dat", "mspacman_bone_a.dat", "mspacman_bone_b.dat", "lod_mspacman.dat", "mirror_mspacman.dat", mspacman_handle_dat, 40.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
+    { "MONSTER  ", "monster_hyouji.dat", "monster_bone_a.dat", "monster_bone_b.dat", "lod_monster.dat", "mirror_monster.dat", monster_handle_dat, 60.0f, 0, { 0, 0, 0 }, 40.0f, 0 },
+    { "WALUIGI  ", "waluigi_hyouji.dat", "waluigi_bone_a.dat", "waluigi_bone_b.dat", "lod_waluigi.dat", "mirror_waluigi.dat", waluigi_handle_dat, 60.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
+    { "MAMETH   ", "mametch_hyouji.dat", "mametch_bone_a.dat", "mametch_bone_b.dat", "lod_mametch.dat", "mirror_mametch.dat", mametch_handle_dat, 60.0f, 0, { 0, 0, 0 }, 60.0f, 0 },
+    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 },
+    { "NO CHARA ", 0, 0, 0, 0, 0, 0, 30.0f, 0, { 0, 0, 0 }, 30.0f, 0 }
 };
 void *g_mrHighwayShortItemBoxes[80] = {
     (void *)0xC253982B, (void *)0x00000000, (void *)0xC2E54C64, (void *)0x00000001,
@@ -4063,7 +3088,7 @@ void *g_pcLandChallengeStartPos[3] = {
 };
 void *g_pcLandChallengeObjects[14] = {
     (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031BD4C, (void *)lbl_8031BD60, (void *)0x00000000,
+    (void *)0x00000000, "PCA_challenge.dat", "PC_land_PCA_challenge_joint", (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000,
 };
@@ -4090,19 +3115,19 @@ void *g_dnStadiumChallengeRevStartPos[3] = {
 };
 void *g_dnStadiumChallengeObjects[63] = {
     (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031BD7C, (void *)lbl_8031BD90, (void *)0x00000000,
+    (void *)0x00000000, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint", (void *)0x00000000,
     (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031BDAC, (void *)lbl_8031BD90, (void *)0x00000000, (void *)0xBF800000,
-    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031BDC4,
-    (void *)lbl_8031BD90, (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031BDD4, (void *)lbl_8031BD90,
+    "DNA_audience_all.dat", "DN_stadium_DNA_all_joint", (void *)0x00000000, (void *)0xBF800000,
+    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, "DNA_dino_f.dat",
+    "DN_stadium_DNA_all_joint", (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
+    (void *)0x00000000, (void *)0x00000000, "DNA_dino_as.dat", "DN_stadium_DNA_all_joint",
     (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031BDE4, (void *)lbl_8031BD90, (void *)0x00000000,
+    (void *)0x00000000, "DNA_dino_a_walk.dat", "DN_stadium_DNA_all_joint", (void *)0x00000000,
     (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031BDF8, (void *)lbl_8031BD90, (void *)0x00000000, (void *)0xBF800000,
-    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031BE0C,
-    (void *)lbl_8031BD90, (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031BE1C, (void *)lbl_8031BD90,
+    "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint", (void *)0x00000000, (void *)0xBF800000,
+    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, "DNA_dino_b.dat",
+    "DN_stadium_DNA_all_joint", (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
+    (void *)0x00000000, (void *)0x00000000, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint",
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
 };
@@ -4125,11 +3150,11 @@ void *g_courseCoinTables[8][2][2][2] = {
     g_dnStadiumLongCoins, g_dnStadiumLongCoinsClass2, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoinsClass2,
 };
 void *g_debugCupLabels[17] = {
-    "TEST", (void *)lbl_8031BE30, (void *)lbl_8031BE3C, (void *)lbl_8031BE48,
-    "PC land", (void *)lbl_8031BE54, "RB road", "YI land",
-    (void *)lbl_8031BE60, (void *)lbl_8031BE6C, (void *)lbl_8031BE84, (void *)lbl_8031BE98,
-    (void *)lbl_8031BEAC, (void *)lbl_8031BEC0, (void *)lbl_8031BED4, (void *)lbl_8031BEE8,
-    (void *)lbl_8031BEFC,
+    "TEST", "MR highway", "DK jungle", "WC dcity",
+    "PC land", "KP castle", "RB road", "YI land",
+    "DN stadium", "MR highway Challenge", "DK jungle Challenge", "WC dcity Challenge",
+    "PC land Challenge", "KP castle Challenge", "RB road Challenge", "YI land Challenge",
+    "DN stadium Challenge",
 };
 void *g_testCourseFinishLine[6] = {
     (void *)0xC30E0000, (void *)0x00000000, (void *)0x44628000, (void *)0x42A00000,
@@ -4156,111 +3181,111 @@ void *g_testCourseRevStartPos[24] = {
     (void *)0x44AA0000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x44B04000,
 };
 void *g_testCourseJointNames[18] = {
-    (void *)lbl_8031BF14, (void *)lbl_8031BF30, (void *)lbl_8031BF4C, (void *)lbl_8031BF68,
-    (void *)lbl_8031BF88, (void *)lbl_8031BFA8, (void *)lbl_8031BFCC, (void *)lbl_8031BF68,
-    (void *)lbl_8031BF88, (void *)lbl_8031BFEC, (void *)lbl_8031C004, (void *)lbl_8031C01C,
-    (void *)lbl_8031C03C, (void *)0x00000000, (void *)lbl_8031C058, (void *)lbl_8031C078,
-    (void *)lbl_8031C098, (void *)lbl_8031C0B8,
+    "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
+    "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
+    "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
+    "MR_highway_long_alpha_joint", (void *)0x00000000, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
+    "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
 void *g_mrHighwayJointNames[18] = {
-    (void *)lbl_8031BF14, (void *)lbl_8031BF30, (void *)lbl_8031BF4C, (void *)lbl_8031BF68,
-    (void *)lbl_8031BF88, (void *)lbl_8031BFA8, (void *)lbl_8031BFCC, (void *)lbl_8031BF68,
-    (void *)lbl_8031BF88, (void *)lbl_8031BFEC, (void *)lbl_8031C004, (void *)lbl_8031C01C,
-    (void *)lbl_8031C03C, (void *)0x00000000, (void *)lbl_8031C058, (void *)lbl_8031C078,
-    (void *)lbl_8031C098, (void *)lbl_8031C0B8,
+    "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
+    "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
+    "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
+    "MR_highway_long_alpha_joint", (void *)0x00000000, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
+    "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
 void *g_dkJungleJointNames[18] = {
-    (void *)lbl_8031C0D8, (void *)lbl_8031C0F4, (void *)lbl_8031C110, (void *)lbl_8031C12C,
-    (void *)lbl_8031C14C, (void *)lbl_8031C168, (void *)lbl_8031C188, (void *)lbl_8031C12C,
-    (void *)lbl_8031C14C, (void *)lbl_8031C1A8, (void *)lbl_8031C1C0, (void *)lbl_8031C1D8,
-    (void *)lbl_8031C1F4, (void *)0x00000000, (void *)lbl_8031C210, (void *)lbl_8031C230,
-    (void *)lbl_8031C24C, (void *)lbl_8031C26C,
+    "DK_jungle_share_road_joint", "DK_jungle_short_road_joint", "DK_jungle_long_road_joint", "DK_jungle_short_branch_joint",
+    "DK_jungle_long_branch_joint", "DK_jungle_short_occlusion_joint", "DK_jungle_long_occlusion_joint", "DK_jungle_short_branch_joint",
+    "DK_jungle_long_branch_joint", "DK_jungle_opac_joint", "DK_jungle_alpha_joint", "DK_jungle_short_alpha_joint",
+    "DK_jungle_long_alpha_joint", (void *)0x00000000, "DK_jungle_short_normal_joint", "DK_jungle_long_normal_joint",
+    "DK_jungle_short_reverse_joint", "DK_jungle_long_reverse_joint",
 };
 void *g_wcDcityJointNames[18] = {
-    (void *)lbl_8031C28C, (void *)lbl_8031C2A8, (void *)lbl_8031C2C4, (void *)lbl_8031C2E0,
-    (void *)lbl_8031C2FC, (void *)lbl_8031C318, (void *)lbl_8031C338, (void *)lbl_8031C2E0,
-    (void *)lbl_8031C2FC, (void *)lbl_8031C358, (void *)lbl_8031C36C, (void *)lbl_8031C384,
-    (void *)lbl_8031C3A0, (void *)0x00000000, (void *)lbl_8031C3BC, (void *)lbl_8031C3D8,
-    (void *)lbl_8031C3F4, (void *)lbl_8031C414,
+    "WC_dcity_share_road_joint", "WC_dcity_short_road_joint", "WC_dcity_long_road_joint", "WC_dcity_short_branch_joint",
+    "WC_dcity_long_branch_joint", "WC_dcity_short_occlusion_joint", "WC_dcity_long_occlusion_joint", "WC_dcity_short_branch_joint",
+    "WC_dcity_long_branch_joint", "WC_dcity_opac_joint", "WC_dcity_alpha_joint", "WC_dcity_short_alpha_joint",
+    "WC_dcity_long_alpha_joint", (void *)0x00000000, "WC_dcity_short_normal_joint", "WC_dcity_long_normal_joint",
+    "WC_dcity_short_reverse_joint", "WC_dcity_long_reverse_joint",
 };
 void *g_pcLandJointNames[18] = {
-    (void *)lbl_8031C430, (void *)lbl_8031C44C, (void *)lbl_8031C468, (void *)lbl_8031C480,
-    (void *)lbl_8031C49C, (void *)lbl_8031C4B8, (void *)lbl_8031C4D8, (void *)lbl_8031C480,
-    (void *)lbl_8031C49C, (void *)lbl_8031C4F8, (void *)lbl_8031C50C, (void *)lbl_8031C520,
-    (void *)lbl_8031C53C, (void *)0x00000000, (void *)lbl_8031C558, (void *)lbl_8031C574,
-    (void *)lbl_8031C590, (void *)lbl_8031C5AC,
+    "PC_land_share_road_joint", "PC_land_short_road_joint", "PC_land_long_road_joint", "PC_land_short_branch_joint",
+    "PC_land_long_branch_joint", "PC_land_short_occlusion_joint", "PC_land_long_occlusion_joint", "PC_land_short_branch_joint",
+    "PC_land_long_branch_joint", "PC_land_opac_joint", "PC_land_alpha_joint", "PC_land_short_alpha_joint",
+    "PC_land_long_alpha_joint", (void *)0x00000000, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
+    "PC_land_short_reverse_joint", "PC_land_long_reverse_joint",
 };
 void *g_kpCastleJointNames[18] = {
-    (void *)lbl_8031C5C8, (void *)lbl_8031C5E4, (void *)lbl_8031C600, (void *)lbl_8031C61C,
-    (void *)lbl_8031C63C, (void *)lbl_8031C658, (void *)lbl_8031C678, (void *)lbl_8031C61C,
-    (void *)lbl_8031C63C, (void *)lbl_8031C698, (void *)lbl_8031C6B0, (void *)lbl_8031C6C8,
-    (void *)lbl_8031C6E4, (void *)lbl_8031C700, (void *)lbl_8031C718, (void *)lbl_8031C738,
-    (void *)lbl_8031C754, (void *)lbl_8031C774,
+    "KP_castle_share_road_joint", "KP_castle_short_road_joint", "KP_castle_long_road_joint", "KP_castle_short_branch_joint",
+    "KP_castle_long_branch_joint", "KP_castle_short_occlusion_joint", "KP_castle_long_occlusion_joint", "KP_castle_short_branch_joint",
+    "KP_castle_long_branch_joint", "KP_castle_opac_joint", "KP_castle_alpha_joint", "KP_castle_short_alpha_joint",
+    "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
+    "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint",
 };
 void *g_rbRoadJointNames[18] = {
-    (void *)lbl_8031C794, (void *)lbl_8031C7B0, (void *)lbl_8031C7CC, (void *)lbl_8031C7E4,
-    (void *)lbl_8031C800, (void *)lbl_8031C81C, (void *)lbl_8031C83C, (void *)lbl_8031C7E4,
-    (void *)lbl_8031C800, (void *)lbl_8031C85C, (void *)lbl_8031C870, (void *)lbl_8031C884,
-    (void *)lbl_8031C8A0, (void *)0x00000000, (void *)lbl_8031C8BC, (void *)lbl_8031C8D8,
-    (void *)lbl_8031C8F4, (void *)lbl_8031C910,
+    "RB_road_share_road_joint", "RB_road_short_road_joint", "RB_road_long_road_joint", "RB_road_short_branch_joint",
+    "RB_road_long_branch_joint", "RB_road_short_occlusion_joint", "RB_road_long_occlusion_joint", "RB_road_short_branch_joint",
+    "RB_road_long_branch_joint", "RB_road_opac_joint", "RB_road_alpha_joint", "RB_road_short_alpha_joint",
+    "RB_road_long_alpha_joint", (void *)0x00000000, "RB_road_short_normal_joint", "RB_road_long_normal_joint",
+    "RB_road_short_reverse_joint", "RB_road_long_reverse_joint",
 };
 void *g_yiLandJointNames[18] = {
-    (void *)lbl_8031C92C, (void *)lbl_8031C948, (void *)lbl_8031C964, (void *)lbl_8031C97C,
-    (void *)lbl_8031C998, (void *)lbl_8031C9B4, (void *)lbl_8031C9D4, (void *)lbl_8031C97C,
-    (void *)lbl_8031C998, (void *)lbl_8031C9F4, (void *)lbl_8031CA08, (void *)lbl_8031CA1C,
-    (void *)lbl_8031CA38, (void *)0x00000000, (void *)lbl_8031CA54, (void *)lbl_8031CA70,
-    (void *)lbl_8031CA8C, (void *)lbl_8031CAA8,
+    "YI_land_share_road_joint", "YI_land_short_road_joint", "YI_land_long_road_joint", "YI_land_short_branch_joint",
+    "YI_land_long_branch_joint", "YI_land_short_occlusion_joint", "YI_land_long_occlusion_joint", "YI_land_short_branch_joint",
+    "YI_land_long_branch_joint", "YI_land_opac_joint", "YI_land_alpha_joint", "YI_land_short_alpha_joint",
+    "YI_land_long_alpha_joint", (void *)0x00000000, "YI_land_short_normal_joint", "YI_land_long_normal_joint",
+    "YI_land_short_reverse_joint", "YI_land_long_reverse_joint",
 };
 void *g_dnStadiumJointNames[18] = {
-    (void *)lbl_8031CAC4, (void *)lbl_8031CAE0, (void *)lbl_8031CAFC, (void *)lbl_8031CB18,
-    (void *)lbl_8031CB38, (void *)lbl_8031CB58, (void *)lbl_8031CB7C, (void *)lbl_8031CB18,
-    (void *)lbl_8031CB38, (void *)lbl_8031CB9C, (void *)lbl_8031CBB4, (void *)lbl_8031CBCC,
-    (void *)lbl_8031CBEC, (void *)0x00000000, (void *)lbl_8031CC08, (void *)lbl_8031CC28,
-    (void *)lbl_8031CC48, (void *)lbl_8031CC68,
+    "DN_stadium_share_road_joint", "DN_stadium_short_road_joint", "DN_stadium_long_road_joint", "DN_stadium_short_branch_joint",
+    "DN_stadium_long_branch_joint", "DN_stadium_short_occlusion_joint", "DN_stadium_long_occlusion_joint", "DN_stadium_short_branch_joint",
+    "DN_stadium_long_branch_joint", "DN_stadium_opac_joint", "DN_stadium_alpha_joint", "DN_stadium_short_alpha_joint",
+    "DN_stadium_long_alpha_joint", (void *)0x00000000, "DN_stadium_short_normal_joint", "DN_stadium_long_normal_joint",
+    "DN_stadium_short_reverse_joint", "DN_stadium_long_reverse_joint",
 };
 void *Block2[18] = {
-    (void *)lbl_8031BF14, (void *)lbl_8031BF30, (void *)lbl_8031BF4C, (void *)lbl_8031BF68,
-    (void *)lbl_8031BF88, (void *)lbl_8031BFA8, (void *)lbl_8031BFCC, (void *)lbl_8031BF68,
-    (void *)lbl_8031BF88, (void *)lbl_8031BFEC, (void *)lbl_8031C004, (void *)lbl_8031C01C,
-    (void *)lbl_8031C03C, (void *)0x00000000, (void *)lbl_8031C058, (void *)lbl_8031C078,
-    (void *)lbl_8031C098, (void *)lbl_8031C0B8,
+    "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
+    "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
+    "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
+    "MR_highway_long_alpha_joint", (void *)0x00000000, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
+    "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
 void *g_dkJungleChallengeJointNames[18] = {
-    (void *)lbl_8031C0D8, (void *)lbl_8031C0F4, (void *)lbl_8031C110, (void *)lbl_8031C12C,
-    (void *)lbl_8031C14C, (void *)lbl_8031C168, (void *)lbl_8031C188, (void *)lbl_8031C12C,
-    (void *)lbl_8031C14C, (void *)lbl_8031C1A8, (void *)lbl_8031C1C0, (void *)lbl_8031C1D8,
-    (void *)lbl_8031C1F4, (void *)0x00000000, (void *)lbl_8031C210, (void *)lbl_8031C230,
-    (void *)lbl_8031C24C, (void *)lbl_8031C26C,
+    "DK_jungle_share_road_joint", "DK_jungle_short_road_joint", "DK_jungle_long_road_joint", "DK_jungle_short_branch_joint",
+    "DK_jungle_long_branch_joint", "DK_jungle_short_occlusion_joint", "DK_jungle_long_occlusion_joint", "DK_jungle_short_branch_joint",
+    "DK_jungle_long_branch_joint", "DK_jungle_opac_joint", "DK_jungle_alpha_joint", "DK_jungle_short_alpha_joint",
+    "DK_jungle_long_alpha_joint", (void *)0x00000000, "DK_jungle_short_normal_joint", "DK_jungle_long_normal_joint",
+    "DK_jungle_short_reverse_joint", "DK_jungle_long_reverse_joint",
 };
 void *g_pcLandChallengeJointNames[18] = {
-    (void *)lbl_8031C430, (void *)lbl_8031C44C, (void *)lbl_8031C468, (void *)lbl_8031C480,
-    (void *)lbl_8031C49C, (void *)lbl_8031C4B8, (void *)lbl_8031C4D8, (void *)lbl_8031C480,
-    (void *)lbl_8031C49C, (void *)lbl_8031C4F8, (void *)lbl_8031C50C, (void *)lbl_8031C520,
-    (void *)lbl_8031C53C, (void *)0x00000000, (void *)lbl_8031C558, (void *)lbl_8031C574,
-    (void *)lbl_8031C590, (void *)lbl_8031C5AC,
+    "PC_land_share_road_joint", "PC_land_short_road_joint", "PC_land_long_road_joint", "PC_land_short_branch_joint",
+    "PC_land_long_branch_joint", "PC_land_short_occlusion_joint", "PC_land_long_occlusion_joint", "PC_land_short_branch_joint",
+    "PC_land_long_branch_joint", "PC_land_opac_joint", "PC_land_alpha_joint", "PC_land_short_alpha_joint",
+    "PC_land_long_alpha_joint", (void *)0x00000000, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
+    "PC_land_short_reverse_joint", "PC_land_long_reverse_joint",
 };
 void *g_kpCastleChallengeJointNames[88] = {
-    (void *)lbl_8031C5C8, (void *)lbl_8031C5E4, (void *)lbl_8031C600, (void *)lbl_8031C61C,
-    (void *)lbl_8031C63C, (void *)lbl_8031C658, (void *)lbl_8031C678, (void *)lbl_8031C61C,
-    (void *)lbl_8031C63C, (void *)lbl_8031C698, (void *)lbl_8031C6B0, (void *)lbl_8031C6C8,
-    (void *)lbl_8031C6E4, (void *)lbl_8031C700, (void *)lbl_8031C718, (void *)lbl_8031C738,
-    (void *)lbl_8031C754, (void *)lbl_8031C774, (void *)0x00000000, (void *)0xBF800000,
-    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031CC88,
-    (void *)lbl_8031CC98, (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031CCB4, (void *)lbl_8031CCC4,
+    "KP_castle_share_road_joint", "KP_castle_short_road_joint", "KP_castle_long_road_joint", "KP_castle_short_branch_joint",
+    "KP_castle_long_branch_joint", "KP_castle_short_occlusion_joint", "KP_castle_long_occlusion_joint", "KP_castle_short_branch_joint",
+    "KP_castle_long_branch_joint", "KP_castle_opac_joint", "KP_castle_alpha_joint", "KP_castle_short_alpha_joint",
+    "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
+    "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint", (void *)0x00000000, (void *)0xBF800000,
+    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, "poihana_b.dat",
+    "test_course_poihana_b_joint", (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
+    (void *)0x00000000, (void *)0x00000000, "poihana_r.dat", "test_course_poihana_r_joint",
     (void *)0x00000000, (void *)0x42C80000, (void *)0xC4160000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031CCE0, (void *)lbl_8031CCF0, (void *)0x00000000,
+    (void *)0x00000000, "p_flower.dat", "test_course_p_flower_joint", (void *)0x00000000,
     (void *)0x42C80000, (void *)0xC3C80000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031CD0C, (void *)lbl_8031CD20, (void *)0x00000000, (void *)0x42C80000,
-    (void *)0xC3C80000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031A08C,
-    (void *)lbl_8031CD44, (void *)0x00000000, (void *)0x42C80000, (void *)0xC3C80000,
-    (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031CD64, (void *)lbl_8031CD74,
+    "kinopio_byebye.dat", "test_course_kinopio_byebye_joint", (void *)0x00000000, (void *)0x42C80000,
+    (void *)0xC3C80000, (void *)0x00000000, (void *)0x00000000, "kinopio_jump.dat",
+    "test_course_kinopio_jump_joint", (void *)0x00000000, (void *)0x42C80000, (void *)0xC3C80000,
+    (void *)0x00000000, (void *)0x00000000, "kinopio_sit.dat", "test_course_kinopio_sit_joint",
     (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000,
-    (void *)0x00000000, (void *)lbl_8031CD94, (void *)lbl_8031CDAC, (void *)0x00000000,
+    (void *)0x00000000, "test_course_f_ship.dat", "test_course_f_ship_joint", (void *)0x00000000,
     (void *)0x43480000, (void *)0xC4960000, (void *)0x00000000, (void *)0x00000000,
-    (void *)lbl_8031CDC8, (void *)lbl_8031CDE4, (void *)0x01000000, (void *)0x42C80000,
-    (void *)0xC4960000, (void *)0x00000000, (void *)0x00000000, (void *)lbl_8031CE04,
-    (void *)lbl_8031CE1C, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    "test_course_start_gate.dat", "test_course_start_gate_joint", (void *)0x01000000, (void *)0x42C80000,
+    (void *)0xC4960000, (void *)0x00000000, (void *)0x00000000, "test_course_coconut.dat",
+    "test_course_coconut_joint", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
 };
 #include "game/types/Vec3f.h"
@@ -4289,374 +3314,374 @@ typedef struct CourseData {
 CourseData g_courseParamTable[17][2] = {
     {
         { /* [0][0] */
-            (void *)lbl_8031CE38,
+            "test : short",
             { g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames },
-            { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 },
+            { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" },
             {
-                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, 0, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
-                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, 0, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, 0, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, 0, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [0][1] */
-            (void *)lbl_8031CE60,
+            "test : long ",
             { g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames },
-            { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 },
+            { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" },
             {
-                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, (void *)lbl_8031CE70, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
-                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, (void *)lbl_8031CE8C, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48, (void *)lbl_8031CE48 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, "mr_highway_long_Auto.bin", { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, "mr_highway_long_Auto_R.bin", { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [1][0] */
-            (void *)lbl_8031CEA8,
+            "MR_highway : short",
             { g_mrHighwayJointNames, g_mrHighwayJointNames, g_mrHighwayJointNames, g_mrHighwayJointNames },
-            { (void *)lbl_8031CEBC, (void *)lbl_8031CECC, (void *)lbl_8031CEDC, (void *)lbl_8031CEBC },
+            { "MRA_s_day.dat", "MRA_s_eve.dat", "MRA_s_night.dat", "MRA_s_day.dat" },
             {
-                { g_mrHighwayFinishLine, (Vec3f *)g_mrHighwayStartPos, 180.0f, (void *)lbl_8031CEEC, { (void *)lbl_8031CF08, (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38 }, { (void *)lbl_8031CF08, (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38 }, { 0, 0, 0, 0 }, { g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes }, { g_mrHighwayShortCoins, g_mrHighwayShortCoins, g_mrHighwayShortCoins, g_mrHighwayShortCoins }, { (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50 } },
-                { g_mrHighwayRevFinishLine, (Vec3f *)g_mrHighwayRevStartPos, 0.0f, (void *)lbl_8031CF68, { (void *)lbl_8031CF08, (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38 }, { (void *)lbl_8031CF08, (void *)lbl_8031CF20, (void *)lbl_8031CF38, (void *)lbl_8031CF38 }, { 0, 0, 0, 0 }, { g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes }, { g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins }, { (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50, (void *)lbl_8031CF50 } },
+                { g_mrHighwayFinishLine, (Vec3f *)g_mrHighwayStartPos, 180.0f, "mr_highway_short_Auto.bin", { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes }, { g_mrHighwayShortCoins, g_mrHighwayShortCoins, g_mrHighwayShortCoins, g_mrHighwayShortCoins }, { "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin" } },
+                { g_mrHighwayRevFinishLine, (Vec3f *)g_mrHighwayRevStartPos, 0.0f, "mr_highway_short_Auto_R.bin", { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes }, { g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins }, { "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin" } },
             },
-            { (void *)lbl_8031CF84, (void *)lbl_8031CF9C, (void *)lbl_8031CFB4, (void *)lbl_8031CF84 },
+            { "MR_highway_shade_s.dat", "MR_highway_shade_bs.dat", "MR_highway_shade_cs.dat", "MR_highway_shade_s.dat" },
         },
         { /* [1][1] */
-            (void *)lbl_8031CFCC,
+            "MR_highway : long ",
             { g_mrHighwayJointNames, g_mrHighwayJointNames, g_mrHighwayJointNames, g_mrHighwayJointNames },
-            { (void *)lbl_8031CFE0, (void *)lbl_8031CFF0, (void *)lbl_8031D000, (void *)lbl_8031D010 },
+            { "MRA_l_day.dat", "MRA_l_eve.dat", "MRA_l_night.dat", "MR_highway_ground_C.dat" },
             {
-                { g_mrHighwayFinishLine, (Vec3f *)g_mrHighwayStartPos, 180.0f, (void *)lbl_8031CE70, { (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058 }, { (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058 }, { 0, 0, 0, 0 }, { g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes }, { g_mrHighwayLongCoins, g_mrHighwayLongCoins, g_mrHighwayLongCoins, g_mrHighwayLongCoins }, { (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070 } },
-                { g_mrHighwayRevFinishLine, (Vec3f *)g_mrHighwayRevStartPos, 0.0f, (void *)lbl_8031CE8C, { (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058 }, { (void *)lbl_8031D028, (void *)lbl_8031D040, (void *)lbl_8031D058, (void *)lbl_8031D058 }, { 0, 0, 0, 0 }, { g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes }, { g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins }, { (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070, (void *)lbl_8031D070 } },
+                { g_mrHighwayFinishLine, (Vec3f *)g_mrHighwayStartPos, 180.0f, "mr_highway_long_Auto.bin", { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes }, { g_mrHighwayLongCoins, g_mrHighwayLongCoins, g_mrHighwayLongCoins, g_mrHighwayLongCoins }, { "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin" } },
+                { g_mrHighwayRevFinishLine, (Vec3f *)g_mrHighwayRevStartPos, 0.0f, "mr_highway_long_Auto_R.bin", { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes }, { g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins }, { "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin" } },
             },
-            { (void *)lbl_8031D084, (void *)lbl_8031D09C, (void *)lbl_8031D0B4, (void *)lbl_8031D084 },
+            { "MR_highway_shade_l.dat", "MR_highway_shade_bl.dat", "MR_highway_shade_cl.dat", "MR_highway_shade_l.dat" },
         },
     },
     {
         { /* [2][0] */
-            (void *)lbl_8031D0CC,
+            "DK_jungle : short",
             { g_dkJungleJointNames, g_dkJungleJointNames, g_dkJungleJointNames, g_dkJungleJointNames },
-            { (void *)lbl_8031D0E0, (void *)lbl_8031D0F0, (void *)lbl_8031D100, (void *)lbl_8031D110 },
+            { "DKA_s_day.dat", "DKA_s_eve.dat", "DKA_s_night.dat", "DK_jungle_short_C.dat" },
             {
-                { g_dkJungleFinishLine, (Vec3f *)g_dkJungleStartPos, 180.0f, (void *)lbl_8031D128, { (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110, (void *)lbl_8031D110 }, { (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110, (void *)lbl_8031D110 }, { 0, 0, 0, 0 }, { g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes }, { g_dkJungleShortCoins, g_dkJungleShortCoins, g_dkJungleShortCoins, g_dkJungleShortCoins }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
-                { g_dkJungleRevFinishLine, (Vec3f *)g_dkJungleRevStartPos, 0.0f, (void *)lbl_8031D188, { (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110, (void *)lbl_8031D110 }, { (void *)lbl_8031D144, (void *)lbl_8031D15C, (void *)lbl_8031D110, (void *)lbl_8031D110 }, { 0, 0, 0, 0 }, { g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes }, { g_dkJungleShortRevCoins, g_dkJungleShortRevCoins, g_dkJungleShortRevCoins, g_dkJungleShortRevCoins }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+                { g_dkJungleFinishLine, (Vec3f *)g_dkJungleStartPos, 180.0f, "dk_jungle_short_Auto.bin", { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes }, { g_dkJungleShortCoins, g_dkJungleShortCoins, g_dkJungleShortCoins, g_dkJungleShortCoins }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleRevFinishLine, (Vec3f *)g_dkJungleRevStartPos, 0.0f, "dk_jungle_short_Auto_R.bin", { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes }, { g_dkJungleShortRevCoins, g_dkJungleShortRevCoins, g_dkJungleShortRevCoins, g_dkJungleShortRevCoins }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [2][1] */
-            (void *)lbl_8031D1A4,
+            "DK_jungle : long ",
             { g_dkJungleJointNames, g_dkJungleJointNames, g_dkJungleJointNames, g_dkJungleJointNames },
-            { (void *)lbl_8031D1B8, (void *)lbl_8031D1C8, (void *)lbl_8031D1D8, (void *)lbl_8031D1E8 },
+            { "DKA_l_day.dat", "DKA_l_eve.dat", "DKA_l_night.dat", "DK_jungle_long_C.dat" },
             {
-                { g_dkJungleFinishLine, (Vec3f *)g_dkJungleStartPos, 180.0f, (void *)lbl_8031D200, { (void *)lbl_8031D218, (void *)lbl_8031D230, (void *)lbl_8031D1E8, (void *)lbl_8031D1E8 }, { (void *)lbl_8031D218, (void *)lbl_8031D230, (void *)lbl_8031D1E8, (void *)lbl_8031D1E8 }, { 0, 0, 0, 0 }, { g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes }, { g_dkJungleLongCoins, g_dkJungleLongCoins, g_dkJungleLongCoins, g_dkJungleLongCoins }, { (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)lbl_8031D248 } },
-                { g_dkJungleRevFinishLine, (Vec3f *)g_dkJungleRevStartPos, 0.0f, (void *)lbl_8031D25C, { (void *)lbl_8031D218, (void *)lbl_8031D230, (void *)lbl_8031D1E8, (void *)lbl_8031D1E8 }, { (void *)lbl_8031D218, (void *)lbl_8031D230, (void *)lbl_8031D1E8, (void *)lbl_8031D1E8 }, { 0, 0, 0, 0 }, { g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes }, { g_dkJungleLongRevCoins, g_dkJungleLongRevCoins, g_dkJungleLongRevCoins, g_dkJungleLongRevCoins }, { (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)lbl_8031D248, (void *)lbl_8031D248 } },
+                { g_dkJungleFinishLine, (Vec3f *)g_dkJungleStartPos, 180.0f, "dk_jungle_long_Auto.bin", { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes }, { g_dkJungleLongCoins, g_dkJungleLongCoins, g_dkJungleLongCoins, g_dkJungleLongCoins }, { "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin" } },
+                { g_dkJungleRevFinishLine, (Vec3f *)g_dkJungleRevStartPos, 0.0f, "dk_jungle_long_Auto_R.bin", { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes }, { g_dkJungleLongRevCoins, g_dkJungleLongRevCoins, g_dkJungleLongRevCoins, g_dkJungleLongRevCoins }, { "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [3][0] */
-            (void *)lbl_8031D278,
+            "WC_dcity : short",
             { g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames },
-            { (void *)lbl_8031D28C, (void *)lbl_8031D298, (void *)lbl_8031D298, (void *)lbl_8031D2A4 },
+            { "WA_AS.dat", "WA_BS.dat", "WA_BS.dat", "WA_CS.dat" },
             {
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, (void *)lbl_8031D2B0, { (void *)lbl_8031D2C8, (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8 }, { (void *)lbl_8031D2C8, (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8 }, { 0, 0, 0, 0 }, { g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes }, { g_wcDcityShortCoins, g_wcDcityShortCoins, g_wcDcityShortCoins, g_wcDcityShortCoins }, { (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310 } },
-                { g_wcDcityRevFinishLine, (Vec3f *)g_wcDcityRevStartPos, 0.0f, (void *)lbl_8031D324, { (void *)lbl_8031D2C8, (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8 }, { (void *)lbl_8031D2C8, (void *)lbl_8031D2E0, (void *)lbl_8031D2F8, (void *)lbl_8031D2F8 }, { 0, 0, 0, 0 }, { g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes }, { g_wcDcityShortRevCoins, g_wcDcityShortRevCoins, g_wcDcityShortRevCoins, g_wcDcityShortRevCoins }, { (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310 } },
+                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, "wc_dcity_short_Auto.bin", { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes }, { g_wcDcityShortCoins, g_wcDcityShortCoins, g_wcDcityShortCoins, g_wcDcityShortCoins }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
+                { g_wcDcityRevFinishLine, (Vec3f *)g_wcDcityRevStartPos, 0.0f, "wc_dcity_short_Auto_R.bin", { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes }, { g_wcDcityShortRevCoins, g_wcDcityShortRevCoins, g_wcDcityShortRevCoins, g_wcDcityShortRevCoins }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
             },
-            { (void *)lbl_8031D340, 0, 0, (void *)lbl_8031D340 },
+            { "WC_dcity_shade_s.dat", 0, 0, "WC_dcity_shade_s.dat" },
         },
         { /* [3][1] */
-            (void *)lbl_8031D358,
+            "WC_dcity : long ",
             { g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames },
-            { (void *)lbl_8031D28C, (void *)lbl_8031D298, (void *)lbl_8031D298, (void *)lbl_8031D2A4 },
+            { "WA_AS.dat", "WA_BS.dat", "WA_BS.dat", "WA_CS.dat" },
             {
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, (void *)lbl_8031D36C, { (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC }, { (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC }, { 0, 0, 0, 0 }, { g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes }, { g_wcDcityLongCoins, g_wcDcityLongCoins, g_wcDcityLongCoins, g_wcDcityLongCoins }, { (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0 } },
-                { g_wcDcityRevFinishLine, (Vec3f *)g_wcDcityRevStartPos, 0.0f, (void *)lbl_8031D3D4, { (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC }, { (void *)lbl_8031D384, (void *)lbl_8031D398, (void *)lbl_8031D3AC, (void *)lbl_8031D3AC }, { 0, 0, 0, 0 }, { g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes }, { g_wcDcityLongRevCoins, g_wcDcityLongRevCoins, g_wcDcityLongRevCoins, g_wcDcityLongRevCoins }, { (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0, (void *)lbl_8031D3C0 } },
+                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, "wc_dcity_long_Auto.bin", { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes }, { g_wcDcityLongCoins, g_wcDcityLongCoins, g_wcDcityLongCoins, g_wcDcityLongCoins }, { "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin" } },
+                { g_wcDcityRevFinishLine, (Vec3f *)g_wcDcityRevStartPos, 0.0f, "wc_dcity_long_Auto_R.bin", { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes }, { g_wcDcityLongRevCoins, g_wcDcityLongRevCoins, g_wcDcityLongRevCoins, g_wcDcityLongRevCoins }, { "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin" } },
             },
-            { (void *)lbl_8031D3F0, 0, 0, (void *)lbl_8031D3F0 },
+            { "WC_dcity_shade_l.dat", 0, 0, "WC_dcity_shade_l.dat" },
         },
     },
     {
         { /* [4][0] */
-            (void *)lbl_8031D408,
+            "PC_land : short",
             { g_pcLandJointNames, g_pcLandJointNames, g_pcLandJointNames, g_pcLandJointNames },
-            { (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418 },
+            { "PCL_s_day.dat", "PCL_s_day.dat", "PCL_s_day.dat", "PCL_s_day.dat" },
             {
-                { g_pcLandShortFinishLine, (Vec3f *)g_pcLandShortStartPos, 180.0f, (void *)lbl_8031D428, { (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440 }, { (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440 }, { 0, 0, 0, 0 }, { g_pcLandShortItemBoxes, g_pcLandShortItemBoxes, g_pcLandShortItemBoxes, g_pcLandShortItemBoxes }, { g_pcLandShortCoins, g_pcLandShortCoins, g_pcLandShortCoins, g_pcLandShortCoins }, { (void *)lbl_8031D454, (void *)lbl_8031D468, (void *)lbl_8031D47C, (void *)lbl_8031D490 } },
-                { g_pcLandShortRevFinishLine, (Vec3f *)g_pcLandShortRevStartPos, 0.0f, (void *)lbl_8031D4A4, { (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440 }, { (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440, (void *)lbl_8031D440 }, { 0, 0, 0, 0 }, { g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes }, { g_pcLandShortRevCoins, g_pcLandShortRevCoins, g_pcLandShortRevCoins, g_pcLandShortRevCoins }, { (void *)lbl_8031D454, (void *)lbl_8031D468, (void *)lbl_8031D47C, (void *)lbl_8031D490 } },
+                { g_pcLandShortFinishLine, (Vec3f *)g_pcLandShortStartPos, 180.0f, "pc_land_short_Auto.bin", { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandShortItemBoxes, g_pcLandShortItemBoxes, g_pcLandShortItemBoxes, g_pcLandShortItemBoxes }, { g_pcLandShortCoins, g_pcLandShortCoins, g_pcLandShortCoins, g_pcLandShortCoins }, { "pc_land_short.bin", "pc_land_short_a.bin", "pc_land_short_b.bin", "pc_land_short_c.bin" } },
+                { g_pcLandShortRevFinishLine, (Vec3f *)g_pcLandShortRevStartPos, 0.0f, "pc_land_short_Auto_R.bin", { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes }, { g_pcLandShortRevCoins, g_pcLandShortRevCoins, g_pcLandShortRevCoins, g_pcLandShortRevCoins }, { "pc_land_short.bin", "pc_land_short_a.bin", "pc_land_short_b.bin", "pc_land_short_c.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [4][1] */
-            (void *)lbl_8031D4C0,
+            "PC_land : long ",
             { g_pcLandJointNames, g_pcLandJointNames, g_pcLandJointNames, g_pcLandJointNames },
-            { (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0 },
+            { "PCL_l_day.dat", "PCL_l_day.dat", "PCL_l_day.dat", "PCL_l_day.dat" },
             {
-                { g_pcLandLongFinishLine, (Vec3f *)g_pcLandLongStartPos, 0.0f, (void *)lbl_8031D4E0, { (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8 }, { (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8 }, { 0, 0, 0, 0 }, { g_pcLandLongItemBoxes, g_pcLandLongItemBoxes, g_pcLandLongItemBoxes, g_pcLandLongItemBoxes }, { g_pcLandLongCoins, g_pcLandLongCoins, g_pcLandLongCoins, g_pcLandLongCoins }, { (void *)lbl_8031D50C, (void *)lbl_8031D520, (void *)lbl_8031D534, (void *)lbl_8031D548 } },
-                { g_pcLandLongRevFinishLine, (Vec3f *)g_pcLandLongRevStartPos, 204.0f, (void *)lbl_8031D55C, { (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8 }, { (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8, (void *)lbl_8031D4F8 }, { 0, 0, 0, 0 }, { g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes }, { g_pcLandLongRevCoins, g_pcLandLongRevCoins, g_pcLandLongRevCoins, g_pcLandLongRevCoins }, { (void *)lbl_8031D50C, (void *)lbl_8031D520, (void *)lbl_8031D534, (void *)lbl_8031D548 } },
+                { g_pcLandLongFinishLine, (Vec3f *)g_pcLandLongStartPos, 0.0f, "pc_land_long_Auto.bin", { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandLongItemBoxes, g_pcLandLongItemBoxes, g_pcLandLongItemBoxes, g_pcLandLongItemBoxes }, { g_pcLandLongCoins, g_pcLandLongCoins, g_pcLandLongCoins, g_pcLandLongCoins }, { "pc_land_long.bin", "pc_land_long_a.bin", "pc_land_long_b.bin", "pc_land_long_c.bin" } },
+                { g_pcLandLongRevFinishLine, (Vec3f *)g_pcLandLongRevStartPos, 204.0f, "pc_land_long_Auto_R.bin", { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes }, { g_pcLandLongRevCoins, g_pcLandLongRevCoins, g_pcLandLongRevCoins, g_pcLandLongRevCoins }, { "pc_land_long.bin", "pc_land_long_a.bin", "pc_land_long_b.bin", "pc_land_long_c.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [5][0] */
-            (void *)lbl_8031D574,
+            "KP_castle : short",
             { g_kpCastleJointNames, g_kpCastleJointNames, g_kpCastleJointNames, g_kpCastleJointNames },
-            { (void *)lbl_8031D588, (void *)lbl_8031D588, (void *)lbl_8031D588, (void *)lbl_8031D598 },
+            { "KPC_s_day.dat", "KPC_s_day.dat", "KPC_s_day.dat", "KP_castle_ground_A.dat" },
             {
-                { g_kpCastleFinishLine, (Vec3f *)g_kpCastleStartPos, 180.0f, (void *)lbl_8031D5B0, { (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598 }, { (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598 }, { 0, 0, 0, 0 }, { g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes }, { g_kpCastleShortCoins, g_kpCastleShortCoins, g_kpCastleShortCoins, g_kpCastleShortCoins }, { (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC } },
-                { g_kpCastleRevFinishLine, (Vec3f *)g_kpCastleRevStartPos, 0.0f, (void *)lbl_8031D5E0, { (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598 }, { (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598, (void *)lbl_8031D598 }, { 0, 0, 0, 0 }, { g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes }, { g_kpCastleShortRevCoins, g_kpCastleShortRevCoins, g_kpCastleShortRevCoins, g_kpCastleShortRevCoins }, { (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC, (void *)lbl_8031D5CC } },
+                { g_kpCastleFinishLine, (Vec3f *)g_kpCastleStartPos, 180.0f, "kp_castle_short_Auto.bin", { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { 0, 0, 0, 0 }, { g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes }, { g_kpCastleShortCoins, g_kpCastleShortCoins, g_kpCastleShortCoins, g_kpCastleShortCoins }, { "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin" } },
+                { g_kpCastleRevFinishLine, (Vec3f *)g_kpCastleRevStartPos, 0.0f, "kp_castle_short_Auto_R.bin", { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { 0, 0, 0, 0 }, { g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes }, { g_kpCastleShortRevCoins, g_kpCastleShortRevCoins, g_kpCastleShortRevCoins, g_kpCastleShortRevCoins }, { "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [5][1] */
-            (void *)lbl_8031D5FC,
+            "KP_castle : long ",
             { g_kpCastleJointNames, g_kpCastleJointNames, g_kpCastleJointNames, g_kpCastleJointNames },
-            { (void *)lbl_8031D610, (void *)lbl_8031D610, (void *)lbl_8031D610, (void *)lbl_8031D620 },
+            { "KPC_l_day.dat", "KPC_l_day.dat", "KPC_l_day.dat", "KP_castle_ground_B.dat" },
             {
-                { g_kpCastleFinishLine, (Vec3f *)g_kpCastleStartPos, 180.0f, (void *)lbl_8031D638, { (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620 }, { (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620 }, { 0, 0, 0, 0 }, { g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes }, { g_kpCastleLongCoins, g_kpCastleLongCoins, g_kpCastleLongCoins, g_kpCastleLongCoins }, { (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650 } },
-                { g_kpCastleRevFinishLine, (Vec3f *)g_kpCastleRevStartPos, 0.0f, (void *)lbl_8031D664, { (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620 }, { (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620, (void *)lbl_8031D620 }, { 0, 0, 0, 0 }, { g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes }, { g_kpCastleLongRevCoins, g_kpCastleLongRevCoins, g_kpCastleLongRevCoins, g_kpCastleLongRevCoins }, { (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650, (void *)lbl_8031D650 } },
+                { g_kpCastleFinishLine, (Vec3f *)g_kpCastleStartPos, 180.0f, "kp_castle_long_Auto.bin", { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { 0, 0, 0, 0 }, { g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes }, { g_kpCastleLongCoins, g_kpCastleLongCoins, g_kpCastleLongCoins, g_kpCastleLongCoins }, { "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin" } },
+                { g_kpCastleRevFinishLine, (Vec3f *)g_kpCastleRevStartPos, 0.0f, "kp_castle_long_Auto_R.bin", { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { 0, 0, 0, 0 }, { g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes }, { g_kpCastleLongRevCoins, g_kpCastleLongRevCoins, g_kpCastleLongRevCoins, g_kpCastleLongRevCoins }, { "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [6][0] */
-            (void *)lbl_8031D680,
+            "RB_road : short",
             { g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames },
-            { (void *)lbl_8031D690, (void *)lbl_8031D6A0, (void *)lbl_8031D6B0, (void *)lbl_8031D6C0 },
+            { "rb_light_A.dat", "rb_light_B.dat", "rb_light_C.dat", "rb_light_D.dat" },
             {
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, (void *)lbl_8031D6D0, { (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710, (void *)lbl_8031D724 }, { (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710, (void *)lbl_8031D724 }, { 0, 0, 0, 0 }, { g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes }, { g_rbRoadShortCoins, g_rbRoadShortCoins, g_rbRoadShortCoins, g_rbRoadShortCoins }, { (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738 } },
-                { g_rbRoadRevFinishLine, (Vec3f *)g_rbRoadRevStartPos, 0.0f, (void *)lbl_8031D74C, { (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710, (void *)lbl_8031D724 }, { (void *)lbl_8031D6E8, (void *)lbl_8031D6FC, (void *)lbl_8031D710, (void *)lbl_8031D724 }, { 0, 0, 0, 0 }, { g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes }, { g_rbRoadShortRevCoins, g_rbRoadShortRevCoins, g_rbRoadShortRevCoins, g_rbRoadShortRevCoins }, { (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738 } },
+                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, "rb_road_short_Auto.bin", { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes }, { g_rbRoadShortCoins, g_rbRoadShortCoins, g_rbRoadShortCoins, g_rbRoadShortCoins }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
+                { g_rbRoadRevFinishLine, (Vec3f *)g_rbRoadRevStartPos, 0.0f, "rb_road_short_Auto_R.bin", { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes }, { g_rbRoadShortRevCoins, g_rbRoadShortRevCoins, g_rbRoadShortRevCoins, g_rbRoadShortRevCoins }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [6][1] */
-            (void *)lbl_8031D768,
+            "RB_road : long ",
             { g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames },
-            { (void *)lbl_8031D690, (void *)lbl_8031D6A0, (void *)lbl_8031D6B0, (void *)lbl_8031D6C0 },
+            { "rb_light_A.dat", "rb_light_B.dat", "rb_light_C.dat", "rb_light_D.dat" },
             {
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, (void *)lbl_8031D778, { (void *)lbl_8031D790, (void *)lbl_8031D7A4, (void *)lbl_8031D7B8, (void *)lbl_8031D7CC }, { (void *)lbl_8031D790, (void *)lbl_8031D7A4, (void *)lbl_8031D7B8, (void *)lbl_8031D7CC }, { 0, 0, 0, 0 }, { g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes }, { g_rbRoadLongCoins, g_rbRoadLongCoins, g_rbRoadLongCoins, g_rbRoadLongCoins }, { (void *)lbl_8031D7E0, (void *)lbl_8031D7E0, (void *)lbl_8031D7E0, (void *)lbl_8031D7E0 } },
-                { g_rbRoadRevFinishLine, (Vec3f *)g_rbRoadRevStartPos, 0.0f, (void *)lbl_8031D7F4, { (void *)lbl_8031D80C, (void *)lbl_8031D824, (void *)lbl_8031D83C, (void *)lbl_8031D854 }, { (void *)lbl_8031D80C, (void *)lbl_8031D824, (void *)lbl_8031D83C, (void *)lbl_8031D854 }, { 0, 0, 0, 0 }, { g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes }, { g_rbRoadLongRevCoins, g_rbRoadLongRevCoins, g_rbRoadLongRevCoins, g_rbRoadLongRevCoins }, { (void *)lbl_8031D86C, (void *)lbl_8031D86C, (void *)lbl_8031D86C, (void *)lbl_8031D86C } },
+                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, "rb_road_long_Auto.bin", { "RB_road_long_a.dat", "RB_road_long_b.dat", "RB_road_long_c.dat", "RB_road_long_d.dat" }, { "RB_road_long_a.dat", "RB_road_long_b.dat", "RB_road_long_c.dat", "RB_road_long_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes }, { g_rbRoadLongCoins, g_rbRoadLongCoins, g_rbRoadLongCoins, g_rbRoadLongCoins }, { "rb_road_long.bin", "rb_road_long.bin", "rb_road_long.bin", "rb_road_long.bin" } },
+                { g_rbRoadRevFinishLine, (Vec3f *)g_rbRoadRevStartPos, 0.0f, "rb_road_long_Auto_R.bin", { "RB_road_long_a_r.dat", "RB_road_long_b_r.dat", "RB_road_long_c_r.dat", "RB_road_long_d_r.dat" }, { "RB_road_long_a_r.dat", "RB_road_long_b_r.dat", "RB_road_long_c_r.dat", "RB_road_long_d_r.dat" }, { 0, 0, 0, 0 }, { g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes }, { g_rbRoadLongRevCoins, g_rbRoadLongRevCoins, g_rbRoadLongRevCoins, g_rbRoadLongRevCoins }, { "rb_road_long_r.bin", "rb_road_long_r.bin", "rb_road_long_r.bin", "rb_road_long_r.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [7][0] */
-            (void *)lbl_8031D880,
+            "YI_LAND : short",
             { g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames },
-            { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 },
+            { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" },
             {
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, (void *)lbl_8031D8A4, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { g_yiLandShortItemBoxes, g_yiLandShortItemBoxes, g_yiLandShortItemBoxes, g_yiLandShortItemBoxes }, { g_yiLandShortCoins, g_yiLandShortCoins, g_yiLandShortCoins, g_yiLandShortCoins }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
-                { g_yiLandRevFinishLine, (Vec3f *)g_yiLandRevStartPos, 0.0f, (void *)lbl_8031D8D0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes }, { g_yiLandShortRevCoins, g_yiLandShortRevCoins, g_yiLandShortRevCoins, g_yiLandShortRevCoins }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, "yi_land_short_Auto.bin", { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { g_yiLandShortItemBoxes, g_yiLandShortItemBoxes, g_yiLandShortItemBoxes, g_yiLandShortItemBoxes }, { g_yiLandShortCoins, g_yiLandShortCoins, g_yiLandShortCoins, g_yiLandShortCoins }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandRevFinishLine, (Vec3f *)g_yiLandRevStartPos, 0.0f, "yi_land_short_Auto_R.bin", { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes }, { g_yiLandShortRevCoins, g_yiLandShortRevCoins, g_yiLandShortRevCoins, g_yiLandShortRevCoins }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [7][1] */
-            (void *)lbl_8031D8EC,
+            "YI_LAND : long ",
             { g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames },
-            { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC },
+            { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" },
             {
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, (void *)lbl_8031D910, { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC }, { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC }, { g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects }, { g_yiLandLongItemBoxes, g_yiLandLongItemBoxes, g_yiLandLongItemBoxes, g_yiLandLongItemBoxes }, { g_yiLandLongCoins, g_yiLandLongCoins, g_yiLandLongCoins, g_yiLandLongCoins }, { (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928 } },
-                { g_yiLandRevFinishLine, (Vec3f *)g_yiLandRevStartPos, 0.0f, (void *)lbl_8031D93C, { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC }, { (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC, (void *)lbl_8031D8FC }, { g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects }, { g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes }, { g_yiLandLongRevCoins, g_yiLandLongRevCoins, g_yiLandLongRevCoins, g_yiLandLongRevCoins }, { (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928, (void *)lbl_8031D928 } },
+                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, "yi_land_long_Auto.bin", { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects }, { g_yiLandLongItemBoxes, g_yiLandLongItemBoxes, g_yiLandLongItemBoxes, g_yiLandLongItemBoxes }, { g_yiLandLongCoins, g_yiLandLongCoins, g_yiLandLongCoins, g_yiLandLongCoins }, { "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin" } },
+                { g_yiLandRevFinishLine, (Vec3f *)g_yiLandRevStartPos, 0.0f, "yi_land_long_Auto_R.bin", { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects }, { g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes }, { g_yiLandLongRevCoins, g_yiLandLongRevCoins, g_yiLandLongRevCoins, g_yiLandLongRevCoins }, { "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [8][0] */
-            (void *)lbl_8031D954,
+            "DN_stadium : short",
             { g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames },
-            { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 },
+            { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" },
             {
-                { g_dnStadiumFinishLine, (Vec3f *)g_dnStadiumStartPos, 180.0f, (void *)lbl_8031D980, { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 }, { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 }, { g_dnStadiumShortObjects, g_dnStadiumShortObjects, g_dnStadiumShortObjects, g_dnStadiumShortObjects }, { g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes }, { g_dnStadiumShortCoins, g_dnStadiumShortCoins, g_dnStadiumShortCoins, g_dnStadiumShortCoins }, { (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C } },
-                { g_dnStadiumRevFinishLine, (Vec3f *)g_dnStadiumRevStartPos, 0.0f, (void *)lbl_8031D9B4, { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 }, { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 }, { g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects }, { g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes }, { g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins }, { (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C, (void *)lbl_8031D99C } },
+                { g_dnStadiumFinishLine, (Vec3f *)g_dnStadiumStartPos, 180.0f, "dn_stadium_short_Auto.bin", { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { g_dnStadiumShortObjects, g_dnStadiumShortObjects, g_dnStadiumShortObjects, g_dnStadiumShortObjects }, { g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes }, { g_dnStadiumShortCoins, g_dnStadiumShortCoins, g_dnStadiumShortCoins, g_dnStadiumShortCoins }, { "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin" } },
+                { g_dnStadiumRevFinishLine, (Vec3f *)g_dnStadiumRevStartPos, 0.0f, "dn_stadium_short_Auto_R.bin", { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects }, { g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes }, { g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins }, { "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin" } },
             },
-            { (void *)lbl_8031D9D0, 0, 0, 0 },
+            { "dn_stadium_shade_as.dat", 0, 0, 0 },
         },
         { /* [8][1] */
-            (void *)lbl_8031D9E8,
+            "DN_stadium : long ",
             { g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames },
-            { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC },
+            { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" },
             {
-                { g_dnStadiumFinishLine, (Vec3f *)g_dnStadiumStartPos, 180.0f, (void *)lbl_8031DA14, { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC }, { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC }, { g_dnStadiumLongObjects, g_dnStadiumLongObjects, g_dnStadiumLongObjects, g_dnStadiumLongObjects }, { g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes }, { g_dnStadiumLongCoins, g_dnStadiumLongCoins, g_dnStadiumLongCoins, g_dnStadiumLongCoins }, { (void *)lbl_8031DA30, (void *)lbl_8031DA30, (void *)lbl_8031DA30, (void *)lbl_8031DA44 } },
-                { g_dnStadiumRevFinishLine, (Vec3f *)g_dnStadiumRevStartPos, 0.0f, (void *)lbl_8031DA5C, { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC }, { (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC, (void *)lbl_8031D9FC }, { g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects }, { g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes }, { g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins }, { (void *)lbl_8031DA30, (void *)lbl_8031DA30, (void *)lbl_8031DA30, (void *)lbl_8031DA44 } },
+                { g_dnStadiumFinishLine, (Vec3f *)g_dnStadiumStartPos, 180.0f, "dn_stadium_long_Auto.bin", { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { g_dnStadiumLongObjects, g_dnStadiumLongObjects, g_dnStadiumLongObjects, g_dnStadiumLongObjects }, { g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes }, { g_dnStadiumLongCoins, g_dnStadiumLongCoins, g_dnStadiumLongCoins, g_dnStadiumLongCoins }, { "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium__long.bin" } },
+                { g_dnStadiumRevFinishLine, (Vec3f *)g_dnStadiumRevStartPos, 0.0f, "dn_stadium_long_Auto_R.bin", { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects }, { g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes }, { g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins }, { "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium__long.bin" } },
             },
-            { (void *)lbl_8031DA78, 0, 0, 0 },
+            { "dn_stadium_shade_al.dat", 0, 0, 0 },
         },
     },
     {
         { /* [9][0] */
-            (void *)lbl_8031DA90,
+            "MR_highway challenge",
             { Block2, Block2, Block2, Block2 },
-            { (void *)lbl_8031CEBC, (void *)lbl_8031CEBC, (void *)lbl_8031CEBC, (void *)lbl_8031CEBC },
+            { "MRA_s_day.dat", "MRA_s_day.dat", "MRA_s_day.dat", "MRA_s_day.dat" },
             {
-                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4 } },
-                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4 } },
+                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
+                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [9][1] */
-            (void *)lbl_8031DA90,
+            "MR_highway challenge",
             { Block2, Block2, Block2, Block2 },
-            { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 },
+            { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" },
             {
-                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4 } },
-                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8, (void *)lbl_8031DAA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4, (void *)lbl_8031DAC4 } },
+                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
+                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [10][0] */
-            (void *)lbl_8031DAE0,
+            "DK_jungle challenge",
             { g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames },
-            { (void *)lbl_8031D0E0, (void *)lbl_8031D0E0, (void *)lbl_8031D0E0, (void *)lbl_8031D0E0 },
+            { "DKA_s_day.dat", "DKA_s_day.dat", "DKA_s_day.dat", "DKA_s_day.dat" },
             {
-                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
-                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [10][1] */
-            (void *)lbl_8031DAE0,
+            "DK_jungle challenge",
             { g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames },
-            { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 },
+            { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" },
             {
-                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
-                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4, (void *)lbl_8031DAF4 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174, (void *)lbl_8031D174 } },
+                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [11][0] */
-            (void *)lbl_8031DB0C,
+            "WC_dcity challenge",
             { g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames },
-            { (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C },
+            { "WA_AS.dat", "WA_AS.dat", "WA_AS.dat", "WA_AS.dat" },
             {
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310 } },
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310, (void *)lbl_8031D310 } },
+                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
+                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [11][1] */
-            (void *)lbl_8031DB0C,
+            "WC_dcity challenge",
             { g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames },
-            { (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C, (void *)lbl_8031D28C },
+            { "WA_AS.dat", "WA_AS.dat", "WA_AS.dat", "WA_AS.dat" },
             {
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38 } },
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20, (void *)lbl_8031DB20 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38, (void *)lbl_8031DB38 } },
+                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin" } },
+                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [12][0] */
-            (void *)lbl_8031DB50,
+            "PC_land challenge",
             { g_pcLandChallengeJointNames, g_pcLandChallengeJointNames, g_pcLandChallengeJointNames, g_pcLandChallengeJointNames },
-            { (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418, (void *)lbl_8031D418 },
+            { "PCL_s_day.dat", "PCL_s_day.dat", "PCL_s_day.dat", "PCL_s_day.dat" },
             {
-                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C } },
-                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C } },
+                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
+                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [12][1] */
-            (void *)lbl_8031DB50,
+            "PC_land challenge",
             { g_pcLandChallengeJointNames, g_pcLandChallengeJointNames, g_pcLandChallengeJointNames, g_pcLandChallengeJointNames },
-            { (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0, (void *)lbl_8031D4D0 },
+            { "PCL_l_day.dat", "PCL_l_day.dat", "PCL_l_day.dat", "PCL_l_day.dat" },
             {
-                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C } },
-                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64, (void *)lbl_8031DB64 }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C, (void *)lbl_8031DB7C } },
+                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
+                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [13][0] */
-            (void *)lbl_8031DB94,
+            "KP_castle challenge",
             { g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames },
-            { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 },
+            { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" },
             {
-                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0 } },
-                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0 } },
+                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
+                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [13][1] */
-            (void *)lbl_8031DB94,
+            "KP_castle challenge",
             { g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames },
-            { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 },
+            { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" },
             {
-                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0 } },
-                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8, (void *)lbl_8031DBA8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0, (void *)lbl_8031DBC0 } },
+                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
+                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [14][0] */
-            (void *)lbl_8031DBD8,
+            "RB_road challenge",
             { g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames },
-            { (void *)lbl_8031D6B0, (void *)lbl_8031D6B0, (void *)lbl_8031D6B0, (void *)lbl_8031D6B0 },
+            { "rb_light_C.dat", "rb_light_C.dat", "rb_light_C.dat", "rb_light_C.dat" },
             {
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710 }, { (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738 } },
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710 }, { (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710, (void *)lbl_8031D710 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738, (void *)lbl_8031D738 } },
+                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
+                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [14][1] */
-            (void *)lbl_8031DBD8,
+            "RB_road challenge",
             { g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames },
-            { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 },
+            { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" },
             {
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 }, { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC } },
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 }, { (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8, (void *)lbl_8031D7B8 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC, (void *)lbl_8031DBEC } },
+                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin" } },
+                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [15][0] */
-            (void *)lbl_8031DC04,
+            "YI_LAND challenge",
             { g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames },
-            { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 },
+            { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" },
             {
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [15][1] */
-            (void *)lbl_8031DC04,
+            "YI_LAND challenge",
             { g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames },
-            { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 },
+            { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" },
             {
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890, (void *)lbl_8031D890 }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC, (void *)lbl_8031D8BC } },
+                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
     },
     {
         { /* [16][0] */
-            (void *)lbl_8031DC18,
+            "DN_stadium challenge",
             { g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames },
-            { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 },
+            { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" },
             {
-                { g_dnStadiumChallengeFinishLine, (Vec3f *)g_dnStadiumChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C } },
-                { g_dnStadiumChallengeRevFinishLine, (Vec3f *)g_dnStadiumChallengeRevStartPos, 0.0f, 0, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C } },
+                { g_dnStadiumChallengeFinishLine, (Vec3f *)g_dnStadiumChallengeStartPos, 180.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
+                { g_dnStadiumChallengeRevFinishLine, (Vec3f *)g_dnStadiumChallengeRevStartPos, 0.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
         { /* [16][1] */
-            (void *)lbl_8031DC18,
+            "DN_stadium challenge",
             { g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames },
-            { (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968, (void *)lbl_8031D968 },
+            { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" },
             {
-                { g_dnStadiumChallengeFinishLine, (Vec3f *)g_dnStadiumChallengeStartPos, 180.0f, 0, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C } },
-                { g_dnStadiumChallengeRevFinishLine, (Vec3f *)g_dnStadiumChallengeRevStartPos, 0.0f, 0, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30, (void *)lbl_8031DC30 }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C, (void *)lbl_8031DC4C } },
+                { g_dnStadiumChallengeFinishLine, (Vec3f *)g_dnStadiumChallengeStartPos, 180.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
+                { g_dnStadiumChallengeRevFinishLine, (Vec3f *)g_dnStadiumChallengeRevStartPos, 0.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -5290,989 +4315,9 @@ C_REGION_BEGIN
 /* ==== constant data of the whole file, .rodata 0x80318270.. (address order) ==== */
 #include "game/types/text_word.h"
 #include "game/NameCheck_ScanBanned_private.h"
-/* .rodata 0x80318270: the speed table every includer of the shared header
- * carries; nothing in this file reads it. */
-#include "game/speed_curves.h"
-/* --- .rodata 0x8031866C..0x8031B7C0 (tools/data2c.py) --- */
-const char lbl_8031866C[] = "cart_mario.dat";
-const char lbl_8031867C[] = "cart_mario_mid.dat";
-const char lbl_80318690[] = "cart_mario_low.dat";
-const char lbl_803186A4[] = "cart_luigi.dat";
-const char lbl_803186B4[] = "cart_luigi_mid.dat";
-const char lbl_803186C8[] = "cart_luigi_low.dat";
-const char lbl_803186DC[] = "cart_wario.dat";
-const char lbl_803186EC[] = "cart_wario_mid.dat";
-const char lbl_80318700[] = "cart_wario_low.dat";
-const char lbl_80318714[] = "cart_peach.dat";
-const char lbl_80318724[] = "cart_peach_mid.dat";
-const char lbl_80318738[] = "cart_peach_low.dat";
-const char lbl_8031874C[] = "cart_koopa.dat";
-const char lbl_8031875C[] = "cart_koopa_mid.dat";
-const char lbl_80318770[] = "cart_koopa_low.dat";
-const char lbl_80318784[] = "cart_kinopio.dat";
-const char lbl_80318798[] = "cart_kinopio_mid.dat";
-const char lbl_803187B0[] = "cart_kinopio_low.dat";
-const char lbl_803187C8[] = "cart_donkey.dat";
-const char lbl_803187D8[] = "cart_donkey_mid.dat";
-const char lbl_803187EC[] = "cart_donkey_low.dat";
-const char lbl_80318800[] = "cart_yoshi.dat";
-const char lbl_80318810[] = "cart_yoshi_mid.dat";
-const char lbl_80318824[] = "cart_yoshi_low.dat";
-const char lbl_80318838[] = "cart_pacman.dat";
-const char lbl_80318848[] = "cart_pacman_mid.dat";
-const char lbl_8031885C[] = "cart_pacman_low.dat";
-const char lbl_80318870[] = "cart_mspacman.dat";
-const char lbl_80318884[] = "cart_mspacman_mid.dat";
-const char lbl_8031889C[] = "cart_mspacman_low.dat";
-const char lbl_803188B4[] = "cart_monster.dat";
-const char lbl_803188C8[] = "cart_monster_mid.dat";
-const char lbl_803188E0[] = "cart_monster_low.dat";
-const char lbl_803188F8[] = "cart_waluigi.dat";
-const char lbl_8031890C[] = "cart_waluigi_mid.dat";
-const char lbl_80318924[] = "cart_waluigi_low.dat";
-const char lbl_8031893C[] = "cart_mametch.dat";
-const char lbl_80318950[] = "cart_mametch_mid.dat";
-const char lbl_80318968[] = "cart_mametch_low.dat";
-const char lbl_80318980[] = "gold_mario.dat";
-const char lbl_80318990[] = "gold_mario_mid.dat";
-const char lbl_803189A4[] = "gold_mario_low.dat";
-const char lbl_803189B8[] = "gold_luigi.dat";
-const char lbl_803189C8[] = "gold_luigi_mid.dat";
-const char lbl_803189DC[] = "gold_luigi_low.dat";
-const char lbl_803189F0[] = "gold_wario.dat";
-const char lbl_80318A00[] = "gold_wario_mid.dat";
-const char lbl_80318A14[] = "gold_wario_low.dat";
-const char lbl_80318A28[] = "gold_peach.dat";
-const char lbl_80318A38[] = "gold_peach_mid.dat";
-const char lbl_80318A4C[] = "gold_peach_low.dat";
-const char lbl_80318A60[] = "gold_koopa.dat";
-const char lbl_80318A70[] = "gold_koopa_mid.dat";
-const char lbl_80318A84[] = "gold_koopa_low.dat";
-const char lbl_80318A98[] = "gold_kinopio.dat";
-const char lbl_80318AAC[] = "gold_kinopio_mid.dat";
-const char lbl_80318AC4[] = "gold_kinopio_low.dat";
-const char lbl_80318ADC[] = "gold_donkey.dat";
-const char lbl_80318AEC[] = "gold_donkey_mid.dat";
-const char lbl_80318B00[] = "gold_donkey_low.dat";
-const char lbl_80318B14[] = "gold_yoshi.dat";
-const char lbl_80318B24[] = "gold_yoshi_mid.dat";
-const char lbl_80318B38[] = "gold_yoshi_low.dat";
-const char lbl_80318B4C[] = "gold_pacman.dat";
-const char lbl_80318B5C[] = "gold_pacman_mid.dat";
-const char lbl_80318B70[] = "gold_pacman_low.dat";
-const char lbl_80318B84[] = "gold_mspacman.dat";
-const char lbl_80318B98[] = "gold_mspacman_mid.dat";
-const char lbl_80318BB0[] = "gold_mspacman_low.dat";
-const char lbl_80318BC8[] = "gold_monster.dat";
-const char lbl_80318BDC[] = "gold_monster_mid.dat";
-const char lbl_80318BF4[] = "gold_monster_low.dat";
-const char lbl_80318C0C[] = "gold_waluigi.dat";
-const char lbl_80318C20[] = "gold_waluigi_mid.dat";
-const char lbl_80318C38[] = "gold_waluigi_low.dat";
-const char lbl_80318C50[] = "gold_mametch.dat";
-const char lbl_80318C64[] = "gold_mametch_mid.dat";
-const char lbl_80318C7C[] = "gold_mametch_low.dat";
-const char lbl_80318C94[] = "sp_cart_mario.dat";
-const char lbl_80318CA8[] = "sp_cart_mario_mid.dat";
-const char lbl_80318CC0[] = "sp_cart_mario_low.dat";
-const char lbl_80318CD8[] = "sp_cart_luigi.dat";
-const char lbl_80318CEC[] = "sp_cart_luigi_mid.dat";
-const char lbl_80318D04[] = "sp_cart_luigi_low.dat";
-const char lbl_80318D1C[] = "sp_cart_wario.dat";
-const char lbl_80318D30[] = "sp_cart_wario_mid.dat";
-const char lbl_80318D48[] = "sp_cart_wario_low.dat";
-const char lbl_80318D60[] = "sp_cart_peach.dat";
-const char lbl_80318D74[] = "sp_cart_peach_mid.dat";
-const char lbl_80318D8C[] = "sp_cart_peach_low.dat";
-const char lbl_80318DA4[] = "sp_cart_koopa.dat";
-const char lbl_80318DB8[] = "sp_cart_koopa_mid.dat";
-const char lbl_80318DD0[] = "sp_cart_koopa_low.dat";
-const char lbl_80318DE8[] = "sp_cart_kinopio.dat";
-const char lbl_80318DFC[] = "sp_cart_kinopio_mid.dat";
-const char lbl_80318E14[] = "sp_cart_kinopio_low.dat";
-const char lbl_80318E2C[] = "sp_cart_donkey.dat";
-const char lbl_80318E40[] = "sp_cart_donkey_mid.dat";
-const char lbl_80318E58[] = "sp_cart_donkey_low.dat";
-const char lbl_80318E70[] = "sp_cart_yoshi.dat";
-const char lbl_80318E84[] = "sp_cart_yoshi_mid.dat";
-const char lbl_80318E9C[] = "sp_cart_yoshi_low.dat";
-const char lbl_80318EB4[] = "sp_cart_pacman.dat";
-const char lbl_80318EC8[] = "sp_cart_pacman_mid.dat";
-const char lbl_80318EE0[] = "sp_cart_pacman_low.dat";
-const char lbl_80318EF8[] = "sp_cart_mspacman.dat";
-const char lbl_80318F10[] = "sp_cart_mspacman_mid.dat";
-const char lbl_80318F2C[] = "sp_cart_mspacman_low.dat";
-const char lbl_80318F48[] = "sp_cart_monster.dat";
-const char lbl_80318F5C[] = "sp_cart_monster_mid.dat";
-const char lbl_80318F74[] = "sp_cart_monster_low.dat";
-const char lbl_80318F8C[] = "sp_cart_waluigi.dat";
-const char lbl_80318FA0[] = "sp_cart_waluigi_mid.dat";
-const char lbl_80318FB8[] = "sp_cart_waluigi_low.dat";
-const char lbl_80318FD0[] = "sp_cart_mametch.dat";
-const char lbl_80318FE4[] = "sp_cart_mametch_mid.dat";
-const char lbl_80318FFC[] = "sp_cart_mametch_low.dat";
-const char lbl_80319014[] = "mario_handle.dat";
-const char lbl_80319028[] = "mario_item_handle.dat";
-const char lbl_80319040[] = "mario_tamb_cen.dat";
-const char lbl_80319054[] = "mario_item_pa_tamb.dat";
-const char lbl_8031906C[] = "mario_item_goo_tamb.dat";
-const char lbl_80319084[] = "mario_tamb_l.dat";
-const char lbl_80319098[] = "mario_item_pa_tamb_l.dat";
-const char lbl_803190B4[] = "mario_item_goo_tamb_l.dat";
-const char lbl_803190D0[] = "mario_tamb_r.dat";
-const char lbl_803190E4[] = "mario_item_pa_tamb_r.dat";
-const char lbl_80319100[] = "mario_item_goo_tamb_r.dat";
-const char lbl_8031911C[] = "mario_damage.dat";
-const char lbl_80319130[] = "mario_hit_l.dat";
-const char lbl_80319140[] = "mario_hit_r.dat";
-const char lbl_80319150[] = "mario_item_attack.dat";
-const char lbl_80319168[] = "mario_jump.dat";
-const char lbl_80319178[] = "mario_item_jump.dat";
-const char lbl_8031918C[] = "mario_item_b_attack.dat";
-const char lbl_803191A4[] = "mario_turbo_lv1.dat";
-const char lbl_803191B8[] = "mario_item_turbo_lv1.dat";
-const char lbl_803191D4[] = "mario_brake.dat";
-const char lbl_803191E4[] = "mario_item_brake.dat";
-const char lbl_803191FC[] = "mario_surprise.dat";
-const char lbl_80319210[] = "mario_item_surprise.dat";
-const char lbl_80319228[] = "mario_joy.dat";
-const char lbl_80319238[] = "mario_absorption.dat";
-const char lbl_80319250[] = "mario_bazooka.dat";
-const char lbl_80319264[] = "mario_hammer.dat";
-const char lbl_80319278[] = "mario_take.dat";
-const char lbl_80319288[] = "mario_win.dat";
-const char lbl_80319298[] = "mario_loses.dat";
-const char lbl_803192A8[] = "mario_hit_thunder.dat";
-const char lbl_803192C0[] = "luigi_handle.dat";
-const char lbl_803192D4[] = "luigi_item_handle.dat";
-const char lbl_803192EC[] = "luigi_tamb_cen.dat";
-const char lbl_80319300[] = "luigi_item_pa_tamb.dat";
-const char lbl_80319318[] = "luigi_item_goo_tamb.dat";
-const char lbl_80319330[] = "luigi_tamb_l.dat";
-const char lbl_80319344[] = "luigi_item_pa_tamb_l.dat";
-const char lbl_80319360[] = "luigi_item_goo_tamb_l.dat";
-const char lbl_8031937C[] = "luigi_tamb_r.dat";
-const char lbl_80319390[] = "luigi_item_pa_tamb_r.dat";
-const char lbl_803193AC[] = "luigi_item_goo_tamb_r.dat";
-const char lbl_803193C8[] = "luigi_damage.dat";
-const char lbl_803193DC[] = "luigi_hit_l.dat";
-const char lbl_803193EC[] = "luigi_hit_r.dat";
-const char lbl_803193FC[] = "luigi_item_attack.dat";
-const char lbl_80319414[] = "luigi_jump.dat";
-const char lbl_80319424[] = "luigi_item_jump.dat";
-const char lbl_80319438[] = "luigi_item_b_attack.dat";
-const char lbl_80319450[] = "luigi_turbo_lv1.dat";
-const char lbl_80319464[] = "luigi_item_turbo_lv1.dat";
-const char lbl_80319480[] = "luigi_brake.dat";
-const char lbl_80319490[] = "luigi_item_brake.dat";
-const char lbl_803194A8[] = "luigi_surprise.dat";
-const char lbl_803194BC[] = "luigi_item_surprise.dat";
-const char lbl_803194D4[] = "luigi_joy.dat";
-const char lbl_803194E4[] = "luigi_absorption.dat";
-const char lbl_803194FC[] = "luigi_bazooka.dat";
-const char lbl_80319510[] = "luigi_hammer.dat";
-const char lbl_80319524[] = "luigi_take.dat";
-const char lbl_80319534[] = "luigi_win.dat";
-const char lbl_80319544[] = "luigi_loses.dat";
-const char lbl_80319554[] = "luigi_hit_thunder.dat";
-const char lbl_8031956C[] = "wario_handle.dat";
-const char lbl_80319580[] = "wario_item_handle.dat";
-const char lbl_80319598[] = "wario_fart_handle.dat";
-const char lbl_803195B0[] = "wario_pick_handle.dat";
-const char lbl_803195C8[] = "wario_tamb_cen.dat";
-const char lbl_803195DC[] = "wario_item_pa_tamb.dat";
-const char lbl_803195F4[] = "wario_item_goo_tamb.dat";
-const char lbl_8031960C[] = "wario_fart_tamb_cen.dat";
-const char lbl_80319624[] = "wario_pick_tamb_cen.dat";
-const char lbl_8031963C[] = "wario_tamb_l.dat";
-const char lbl_80319650[] = "wario_item_pa_tamb_l.dat";
-const char lbl_8031966C[] = "wario_item_goo_tamb_l.dat";
-const char lbl_80319688[] = "wario_fart_tamb_l.dat";
-const char lbl_803196A0[] = "wario_pick_tamb_l.dat";
-const char lbl_803196B8[] = "wario_tamb_r.dat";
-const char lbl_803196CC[] = "wario_item_pa_tamb_r.dat";
-const char lbl_803196E8[] = "wario_item_goo_tamb_r.dat";
-const char lbl_80319704[] = "wario_fart_tamb_r.dat";
-const char lbl_8031971C[] = "wario_pick_tamb_r.dat";
-const char lbl_80319734[] = "wario_damage.dat";
-const char lbl_80319748[] = "wario_hit_l.dat";
-const char lbl_80319758[] = "wario_hit_r.dat";
-const char lbl_80319768[] = "wario_item_attack.dat";
-const char lbl_80319780[] = "wario_jump.dat";
-const char lbl_80319790[] = "wario_item_jump.dat";
-const char lbl_803197A4[] = "wario_fart_jump.dat";
-const char lbl_803197B8[] = "wario_pick_jump.dat";
-const char lbl_803197CC[] = "wario_item_b_attack.dat";
-const char lbl_803197E4[] = "wario_turbo_lv1.dat";
-const char lbl_803197F8[] = "wario_item_turbo_lv1.dat";
-const char lbl_80319814[] = "wario_brake.dat";
-const char lbl_80319824[] = "wario_item_brake.dat";
-const char lbl_8031983C[] = "wario_surprise.dat";
-const char lbl_80319850[] = "wario_item_surprise.dat";
-const char lbl_80319868[] = "wario_fart_surprise.dat";
-const char lbl_80319880[] = "wario_pick_surprise.dat";
-const char lbl_80319898[] = "wario_joy.dat";
-const char lbl_803198A8[] = "wario_absorption.dat";
-const char lbl_803198C0[] = "wario_bazooka.dat";
-const char lbl_803198D4[] = "wario_hammer.dat";
-const char lbl_803198E8[] = "wario_take.dat";
-const char lbl_803198F8[] = "wario_win.dat";
-const char lbl_80319908[] = "wario_loses.dat";
-const char lbl_80319918[] = "wario_hit_thunder.dat";
-const char lbl_80319930[] = "wario_biyoyonpunch.dat";
-const char lbl_80319948[] = "wario_item_eat.dat";
-const char lbl_8031995C[] = "wario_fart_attack.dat";
-const char lbl_80319974[] = "peach_handle.dat";
-const char lbl_80319988[] = "peach_item_handle.dat";
-const char lbl_803199A0[] = "peach_tamb_cen.dat";
-const char lbl_803199B4[] = "peach_item_pa_tamb.dat";
-const char lbl_803199CC[] = "peach_item_goo_tamb.dat";
-const char lbl_803199E4[] = "peach_tamb_l.dat";
-const char lbl_803199F8[] = "peach_item_pa_tamb_l.dat";
-const char lbl_80319A14[] = "peach_item_goo_tamb_l.dat";
-const char lbl_80319A30[] = "peach_tamb_r.dat";
-const char lbl_80319A44[] = "peach_item_pa_tamb_r.dat";
-const char lbl_80319A60[] = "peach_item_goo_tamb_r.dat";
-const char lbl_80319A7C[] = "peach_damage.dat";
-const char lbl_80319A90[] = "peach_hit_l.dat";
-const char lbl_80319AA0[] = "peach_hit_r.dat";
-const char lbl_80319AB0[] = "peach_item_attack.dat";
-const char lbl_80319AC8[] = "peach_jump.dat";
-const char lbl_80319AD8[] = "peach_item_jump.dat";
-const char lbl_80319AEC[] = "peach_item_b_attack.dat";
-const char lbl_80319B04[] = "peach_turbo_lv1.dat";
-const char lbl_80319B18[] = "peach_item_turbo_lv1.dat";
-const char lbl_80319B34[] = "peach_brake.dat";
-const char lbl_80319B44[] = "peach_item_brake.dat";
-const char lbl_80319B5C[] = "peach_surprise.dat";
-const char lbl_80319B70[] = "peach_item_surprise.dat";
-const char lbl_80319B88[] = "peach_joy.dat";
-const char lbl_80319B98[] = "peach_absorption.dat";
-const char lbl_80319BB0[] = "peach_bazooka.dat";
-const char lbl_80319BC4[] = "peach_hammer.dat";
-const char lbl_80319BD8[] = "peach_take.dat";
-const char lbl_80319BE8[] = "peach_win.dat";
-const char lbl_80319BF8[] = "peach_loses.dat";
-const char lbl_80319C08[] = "peach_hit_thunder.dat";
-const char lbl_80319C20[] = "peach_item_drink.dat";
-const char lbl_80319C38[] = "koopa_handle.dat";
-const char lbl_80319C4C[] = "koopa_item_handle.dat";
-const char lbl_80319C64[] = "koopa_tamb_cen.dat";
-const char lbl_80319C78[] = "koopa_item_pa_tamb.dat";
-const char lbl_80319C90[] = "koopa_item_goo_tamb.dat";
-const char lbl_80319CA8[] = "koopa_tamb_l.dat";
-const char lbl_80319CBC[] = "koopa_item_pa_tamb_l.dat";
-const char lbl_80319CD8[] = "koopa_item_goo_tamb_l.dat";
-const char lbl_80319CF4[] = "koopa_tamb_r.dat";
-const char lbl_80319D08[] = "koopa_item_pa_tamb_r.dat";
-const char lbl_80319D24[] = "koopa_item_goo_tamb_r.dat";
-const char lbl_80319D40[] = "koopa_damage.dat";
-const char lbl_80319D54[] = "koopa_hit_l.dat";
-const char lbl_80319D64[] = "koopa_hit_r.dat";
-const char lbl_80319D74[] = "koopa_item_attack.dat";
-const char lbl_80319D8C[] = "koopa_jump.dat";
-const char lbl_80319D9C[] = "koopa_item_jump.dat";
-const char lbl_80319DB0[] = "koopa_item_b_attack.dat";
-const char lbl_80319DC8[] = "koopa_turbo_lv1.dat";
-const char lbl_80319DDC[] = "koopa_item_turbo_lv1.dat";
-const char lbl_80319DF8[] = "koopa_brake.dat";
-const char lbl_80319E08[] = "koopa_item_brake.dat";
-const char lbl_80319E20[] = "koopa_surprise.dat";
-const char lbl_80319E34[] = "koopa_item_surprise.dat";
-const char lbl_80319E4C[] = "koopa_joy.dat";
-const char lbl_80319E5C[] = "koopa_absorption.dat";
-const char lbl_80319E74[] = "koopa_bazooka.dat";
-const char lbl_80319E88[] = "koopa_hammer.dat";
-const char lbl_80319E9C[] = "koopa_take.dat";
-const char lbl_80319EAC[] = "koopa_win.dat";
-const char lbl_80319EBC[] = "koopa_loses.dat";
-const char lbl_80319ECC[] = "koopa_hit_thunder.dat";
-const char lbl_80319EE4[] = "koopa_item_eat.dat";
-const char lbl_80319EF8[] = "koopa_b_bazooka.dat";
-const char lbl_80319F0C[] = "koopa_fire_attack.dat";
-const char lbl_80319F24[] = "kinopio_handle.dat";
-const char lbl_80319F38[] = "kinopio_item_handle.dat";
-const char lbl_80319F50[] = "kinopio_tamb_cen.dat";
-const char lbl_80319F68[] = "kinopio_item_pa_tamb.dat";
-const char lbl_80319F84[] = "kinopio_item_goo_tamb.dat";
-const char lbl_80319FA0[] = "kinopio_tamb_l.dat";
-const char lbl_80319FB4[] = "kinopio_item_pa_tamb_l.dat";
-const char lbl_80319FD0[] = "kinopio_item_goo_tamb_l.dat";
-const char lbl_80319FEC[] = "kinopio_tamb_r.dat";
-const char lbl_8031A000[] = "kinopio_item_pa_tamb_r.dat";
-const char lbl_8031A01C[] = "kinopio_item_goo_tamb_r.dat";
-const char lbl_8031A038[] = "kinopio_damage.dat";
-const char lbl_8031A04C[] = "kinopio_hit_l.dat";
-const char lbl_8031A060[] = "kinopio_hit_r.dat";
-const char lbl_8031A074[] = "kinopio_item_attack.dat";
-const char lbl_8031A08C[] = "kinopio_jump.dat";
-const char lbl_8031A0A0[] = "kinopio_item_jump.dat";
-const char lbl_8031A0B8[] = "kinopio_item_b_attack.dat";
-const char lbl_8031A0D4[] = "kinopio_turbo_lv1.dat";
-const char lbl_8031A0EC[] = "kinopio_item_turbo_lv1.dat";
-const char lbl_8031A108[] = "kinopio_brake.dat";
-const char lbl_8031A11C[] = "kinopio_item_brake.dat";
-const char lbl_8031A134[] = "kinopio_surprise.dat";
-const char lbl_8031A14C[] = "kinopio_item_surprise.dat";
-const char lbl_8031A168[] = "kinopio_joy.dat";
-const char lbl_8031A178[] = "kinopio_absorption.dat";
-const char lbl_8031A190[] = "kinopio_bazooka.dat";
-const char lbl_8031A1A4[] = "kinopio_hammer.dat";
-const char lbl_8031A1B8[] = "kinopio_take.dat";
-const char lbl_8031A1CC[] = "kinopio_win.dat";
-const char lbl_8031A1DC[] = "kinopio_loses.dat";
-const char lbl_8031A1F0[] = "kinopio_hit_thunder.dat";
-const char lbl_8031A208[] = "donkey_handle.dat";
-const char lbl_8031A21C[] = "donkey_item_handle.dat";
-const char lbl_8031A234[] = "donkey_banana_handle.dat";
-const char lbl_8031A250[] = "donkey_tamb_cen.dat";
-const char lbl_8031A264[] = "donkey_item_pa_tamb.dat";
-const char lbl_8031A27C[] = "donkey_item_goo_tamb.dat";
-const char lbl_8031A298[] = "donkey_banana_tamb_cen.dat";
-const char lbl_8031A2B4[] = "donkey_tamb_l.dat";
-const char lbl_8031A2C8[] = "donkey_item_pa_tamb_l.dat";
-const char lbl_8031A2E4[] = "donkey_item_goo_tamb_l.dat";
-const char lbl_8031A300[] = "donkey_banana_tamb_l.dat";
-const char lbl_8031A31C[] = "donkey_tamb_r.dat";
-const char lbl_8031A330[] = "donkey_item_pa_tamb_r.dat";
-const char lbl_8031A34C[] = "donkey_item_goo_tamb_r.dat";
-const char lbl_8031A368[] = "donkey_banana_tamb_r.dat";
-const char lbl_8031A384[] = "donkey_damage.dat";
-const char lbl_8031A398[] = "donkey_hit_l.dat";
-const char lbl_8031A3AC[] = "donkey_hit_r.dat";
-const char lbl_8031A3C0[] = "donkey_item_attack.dat";
-const char lbl_8031A3D8[] = "donkey_jump.dat";
-const char lbl_8031A3E8[] = "donkey_item_jump.dat";
-const char lbl_8031A400[] = "donkey_banana_jump.dat";
-const char lbl_8031A418[] = "donkey_item_b_attack.dat";
-const char lbl_8031A434[] = "donkey_turbo_lv1.dat";
-const char lbl_8031A44C[] = "donkey_item_turbo_lv1.dat";
-const char lbl_8031A468[] = "donkey_brake.dat";
-const char lbl_8031A47C[] = "donkey_item_brake.dat";
-const char lbl_8031A494[] = "donkey_surprise.dat";
-const char lbl_8031A4A8[] = "donkey_item_surprise.dat";
-const char lbl_8031A4C4[] = "donkey_banana_surprise.dat";
-const char lbl_8031A4E0[] = "donkey_joy.dat";
-const char lbl_8031A4F0[] = "donkey_absorption.dat";
-const char lbl_8031A508[] = "donkey_bazooka.dat";
-const char lbl_8031A51C[] = "donkey_hammer.dat";
-const char lbl_8031A530[] = "donkey_take.dat";
-const char lbl_8031A540[] = "donkey_win.dat";
-const char lbl_8031A550[] = "donkey_loses.dat";
-const char lbl_8031A564[] = "donkey_hit_thunder.dat";
-const char lbl_8031A57C[] = "donkey_slack_attack.dat";
-const char lbl_8031A594[] = "donkey_slack_b_attack.dat";
-const char lbl_8031A5B0[] = "donkey_item_eat.dat";
-const char lbl_8031A5C4[] = "donkey_conga.dat";
-const char lbl_8031A5D8[] = "yoshi_handle.dat";
-const char lbl_8031A5EC[] = "yoshi_item_handle.dat";
-const char lbl_8031A604[] = "yoshi_bero_handle.dat";
-const char lbl_8031A61C[] = "yoshi_tamb_cen.dat";
-const char lbl_8031A630[] = "yoshi_item_pa_tamb.dat";
-const char lbl_8031A648[] = "yoshi_item_goo_tamb.dat";
-const char lbl_8031A660[] = "yoshi_bero_tamb_cen.dat";
-const char lbl_8031A678[] = "yoshi_tamb_l.dat";
-const char lbl_8031A68C[] = "yoshi_item_pa_tamb_l.dat";
-const char lbl_8031A6A8[] = "yoshi_item_goo_tamb_l.dat";
-const char lbl_8031A6C4[] = "yoshi_bero_tamb_l.dat";
-const char lbl_8031A6DC[] = "yoshi_tamb_r.dat";
-const char lbl_8031A6F0[] = "yoshi_item_pa_tamb_r.dat";
-const char lbl_8031A70C[] = "yoshi_item_goo_tamb_r.dat";
-const char lbl_8031A728[] = "yoshi_bero_tamb_r.dat";
-const char lbl_8031A740[] = "yoshi_damage.dat";
-const char lbl_8031A754[] = "yoshi_hit_l.dat";
-const char lbl_8031A764[] = "yoshi_hit_r.dat";
-const char lbl_8031A774[] = "yoshi_item_attack.dat";
-const char lbl_8031A78C[] = "yoshi_jump.dat";
-const char lbl_8031A79C[] = "yoshi_item_jump.dat";
-const char lbl_8031A7B0[] = "yoshi_bero_jump.dat";
-const char lbl_8031A7C4[] = "yoshi_item_b_attack.dat";
-const char lbl_8031A7DC[] = "yoshi_turbo_lv1.dat";
-const char lbl_8031A7F0[] = "yoshi_item_turbo_lv1.dat";
-const char lbl_8031A80C[] = "yoshi_brake.dat";
-const char lbl_8031A81C[] = "yoshi_item_brake.dat";
-const char lbl_8031A834[] = "yoshi_surprise.dat";
-const char lbl_8031A848[] = "yoshi_item_surprise.dat";
-const char lbl_8031A860[] = "yoshi_bero_surprise.dat";
-const char lbl_8031A878[] = "yoshi_joy.dat";
-const char lbl_8031A888[] = "yoshi_absorption.dat";
-const char lbl_8031A8A0[] = "yoshi_bazooka.dat";
-const char lbl_8031A8B4[] = "yoshi_hammer.dat";
-const char lbl_8031A8C8[] = "yoshi_take.dat";
-const char lbl_8031A8D8[] = "yoshi_win.dat";
-const char lbl_8031A8E8[] = "yoshi_loses.dat";
-const char lbl_8031A8F8[] = "yoshi_hit_thunder.dat";
-const char lbl_8031A910[] = "yoshi_bero_attack.dat";
-const char lbl_8031A928[] = "pacman_handle.dat";
-const char lbl_8031A93C[] = "pacman_item_handle.dat";
-const char lbl_8031A954[] = "pacman_tamb_cen.dat";
-const char lbl_8031A968[] = "pacman_item_pa_tamb.dat";
-const char lbl_8031A980[] = "pacman_item_goo_tamb.dat";
-const char lbl_8031A99C[] = "pacman_tamb_l.dat";
-const char lbl_8031A9B0[] = "pacman_item_pa_tamb_l.dat";
-const char lbl_8031A9CC[] = "pacman_item_goo_tamb_l.dat";
-const char lbl_8031A9E8[] = "pacman_tamb_r.dat";
-const char lbl_8031A9FC[] = "pacman_item_pa_tamb_r.dat";
-const char lbl_8031AA18[] = "pacman_item_goo_tamb_r.dat";
-const char lbl_8031AA34[] = "pacman_damage.dat";
-const char lbl_8031AA48[] = "pacman_hit_l.dat";
-const char lbl_8031AA5C[] = "pacman_hit_r.dat";
-const char lbl_8031AA70[] = "pacman_item_attack.dat";
-const char lbl_8031AA88[] = "pacman_jump.dat";
-const char lbl_8031AA98[] = "pacman_item_jump.dat";
-const char lbl_8031AAB0[] = "pacman_item_b_attack.dat";
-const char lbl_8031AACC[] = "pacman_turbo_lv1.dat";
-const char lbl_8031AAE4[] = "pacman_item_turbo_lv1.dat";
-const char lbl_8031AB00[] = "pacman_brake.dat";
-const char lbl_8031AB14[] = "pacman_item_brake.dat";
-const char lbl_8031AB2C[] = "pacman_surprise.dat";
-const char lbl_8031AB40[] = "pacman_item_surprise.dat";
-const char lbl_8031AB5C[] = "pacman_joy.dat";
-const char lbl_8031AB6C[] = "pacman_absorption.dat";
-const char lbl_8031AB84[] = "pacman_bazooka.dat";
-const char lbl_8031AB98[] = "pacman_hammer.dat";
-const char lbl_8031ABAC[] = "pacman_take.dat";
-const char lbl_8031ABBC[] = "pacman_win.dat";
-const char lbl_8031ABCC[] = "pacman_loses.dat";
-const char lbl_8031ABE0[] = "pacman_hit_thunder.dat";
-const char lbl_8031ABF8[] = "mspacman_handle.dat";
-const char lbl_8031AC0C[] = "mspacman_item_handle.dat";
-const char lbl_8031AC28[] = "mspacman_tamb_cen.dat";
-const char lbl_8031AC40[] = "mspacman_item_pa_tamb.dat";
-const char lbl_8031AC5C[] = "mspacman_item_goo_tamb.dat";
-const char lbl_8031AC78[] = "mspacman_tamb_l.dat";
-const char lbl_8031AC8C[] = "mspacman_item_pa_tamb_l.dat";
-const char lbl_8031ACA8[] = "mspacman_item_goo_tamb_l.dat";
-const char lbl_8031ACC8[] = "mspacman_tamb_r.dat";
-const char lbl_8031ACDC[] = "mspacman_item_pa_tamb_r.dat";
-const char lbl_8031ACF8[] = "mspacman_item_goo_tamb_r.dat";
-const char lbl_8031AD18[] = "mspacman_damage.dat";
-const char lbl_8031AD2C[] = "mspacman_hit_l.dat";
-const char lbl_8031AD40[] = "mspacman_hit_r.dat";
-const char lbl_8031AD54[] = "mspacman_item_attack.dat";
-const char lbl_8031AD70[] = "mspacman_jump.dat";
-const char lbl_8031AD84[] = "mspacman_item_jump.dat";
-const char lbl_8031AD9C[] = "mspacman_item_b_attack.dat";
-const char lbl_8031ADB8[] = "mspacman_turbo_lv1.dat";
-const char lbl_8031ADD0[] = "mspacman_item_turbo_lv1.dat";
-const char lbl_8031ADEC[] = "mspacman_brake.dat";
-const char lbl_8031AE00[] = "mspacman_item_brake.dat";
-const char lbl_8031AE18[] = "mspacman_surprise.dat";
-const char lbl_8031AE30[] = "mspacman_item_surprise.dat";
-const char lbl_8031AE4C[] = "mspacman_joy.dat";
-const char lbl_8031AE60[] = "mspacman_absorption.dat";
-const char lbl_8031AE78[] = "mspacman_bazooka.dat";
-const char lbl_8031AE90[] = "mspacman_hammer.dat";
-const char lbl_8031AEA4[] = "mspacman_take.dat";
-const char lbl_8031AEB8[] = "mspacman_win.dat";
-const char lbl_8031AECC[] = "mspacman_loses.dat";
-const char lbl_8031AEE0[] = "mspacman_hit_thunder.dat";
-const char lbl_8031AEFC[] = "monster_handle.dat";
-const char lbl_8031AF10[] = "monster_item_handle.dat";
-const char lbl_8031AF28[] = "monster_tamb_cen.dat";
-const char lbl_8031AF40[] = "monster_item_pa_tamb.dat";
-const char lbl_8031AF5C[] = "monster_item_goo_tamb.dat";
-const char lbl_8031AF78[] = "monster_tamb_l.dat";
-const char lbl_8031AF8C[] = "monster_item_pa_tamb_l.dat";
-const char lbl_8031AFA8[] = "monster_item_goo_tamb_l.dat";
-const char lbl_8031AFC4[] = "monster_tamb_r.dat";
-const char lbl_8031AFD8[] = "monster_item_pa_tamb_r.dat";
-const char lbl_8031AFF4[] = "monster_item_goo_tamb_r.dat";
-const char lbl_8031B010[] = "monster_damage.dat";
-const char lbl_8031B024[] = "monster_hit_l.dat";
-const char lbl_8031B038[] = "monster_hit_r.dat";
-const char lbl_8031B04C[] = "monster_item_attack.dat";
-const char lbl_8031B064[] = "monster_jump.dat";
-const char lbl_8031B078[] = "monster_item_jump.dat";
-const char lbl_8031B090[] = "monster_item_b_attack.dat";
-const char lbl_8031B0AC[] = "monster_turbo_lv1.dat";
-const char lbl_8031B0C4[] = "monster_item_turbo_lv1.dat";
-const char lbl_8031B0E0[] = "monster_brake.dat";
-const char lbl_8031B0F4[] = "monster_item_brake.dat";
-const char lbl_8031B10C[] = "monster_surprise.dat";
-const char lbl_8031B124[] = "monster_item_surprise.dat";
-const char lbl_8031B140[] = "monster_joy.dat";
-const char lbl_8031B150[] = "monster_absorption.dat";
-const char lbl_8031B168[] = "monster_bazooka.dat";
-const char lbl_8031B17C[] = "monster_hammer.dat";
-const char lbl_8031B190[] = "monster_take.dat";
-const char lbl_8031B1A4[] = "monster_win.dat";
-const char lbl_8031B1B4[] = "monster_loses.dat";
-const char lbl_8031B1C8[] = "monster_hit_thunder.dat";
-const char lbl_8031B1E0[] = "monster_item_eat.dat";
-const char lbl_8031B1F8[] = "waluigi_handle.dat";
-const char lbl_8031B20C[] = "waluigi_item_handle.dat";
-const char lbl_8031B224[] = "waluigi_tamb_cen.dat";
-const char lbl_8031B23C[] = "waluigi_item_pa_tamb.dat";
-const char lbl_8031B258[] = "waluigi_item_goo_tamb.dat";
-const char lbl_8031B274[] = "waluigi_tamb_l.dat";
-const char lbl_8031B288[] = "waluigi_item_pa_tamb_l.dat";
-const char lbl_8031B2A4[] = "waluigi_item_goo_tamb_l.dat";
-const char lbl_8031B2C0[] = "waluigi_tamb_r.dat";
-const char lbl_8031B2D4[] = "waluigi_item_pa_tamb_r.dat";
-const char lbl_8031B2F0[] = "waluigi_item_goo_tamb_r.dat";
-const char lbl_8031B30C[] = "waluigi_damage.dat";
-const char lbl_8031B320[] = "waluigi_hit_l.dat";
-const char lbl_8031B334[] = "waluigi_hit_r.dat";
-const char lbl_8031B348[] = "waluigi_item_attack.dat";
-const char lbl_8031B360[] = "waluigi_jump.dat";
-const char lbl_8031B374[] = "waluigi_item_jump.dat";
-const char lbl_8031B38C[] = "waluigi_item_b_attack.dat";
-const char lbl_8031B3A8[] = "waluigi_turbo_lv1.dat";
-const char lbl_8031B3C0[] = "waluigi_item_turbo_lv1.dat";
-const char lbl_8031B3DC[] = "waluigi_brake.dat";
-const char lbl_8031B3F0[] = "waluigi_item_brake.dat";
-const char lbl_8031B408[] = "waluigi_surprise.dat";
-const char lbl_8031B420[] = "waluigi_item_surprise.dat";
-const char lbl_8031B43C[] = "waluigi_joy.dat";
-const char lbl_8031B44C[] = "waluigi_absorption.dat";
-const char lbl_8031B464[] = "waluigi_bazooka.dat";
-const char lbl_8031B478[] = "waluigi_hammer.dat";
-const char lbl_8031B48C[] = "waluigi_take.dat";
-const char lbl_8031B4A0[] = "waluigi_win.dat";
-const char lbl_8031B4B0[] = "waluigi_loses.dat";
-const char lbl_8031B4C4[] = "waluigi_hit_thunder.dat";
-const char lbl_8031B4DC[] = "mametch_handle.dat";
-const char lbl_8031B4F0[] = "mametch_item_handle.dat";
-const char lbl_8031B508[] = "mametch_tamb_cen.dat";
-const char lbl_8031B520[] = "mametch_item_pa_tamb.dat";
-const char lbl_8031B53C[] = "mametch_item_goo_tamb.dat";
-const char lbl_8031B558[] = "mametch_tamb_l.dat";
-const char lbl_8031B56C[] = "mametch_item_pa_tamb_l.dat";
-const char lbl_8031B588[] = "mametch_item_goo_tamb_l.dat";
-const char lbl_8031B5A4[] = "mametch_tamb_r.dat";
-const char lbl_8031B5B8[] = "mametch_item_pa_tamb_r.dat";
-const char lbl_8031B5D4[] = "mametch_item_goo_tamb_r.dat";
-const char lbl_8031B5F0[] = "mametch_damage.dat";
-const char lbl_8031B604[] = "mametch_hit_l.dat";
-const char lbl_8031B618[] = "mametch_hit_r.dat";
-const char lbl_8031B62C[] = "mametch_item_attack.dat";
-const char lbl_8031B644[] = "mametch_jump.dat";
-const char lbl_8031B658[] = "mametch_item_jump.dat";
-const char lbl_8031B670[] = "mametch_item_b_attack.dat";
-const char lbl_8031B68C[] = "mametch_turbo_lv1.dat";
-const char lbl_8031B6A4[] = "mametch_item_turbo_lv1.dat";
-const char lbl_8031B6C0[] = "mametch_brake.dat";
-const char lbl_8031B6D4[] = "mametch_item_brake.dat";
-const char lbl_8031B6EC[] = "mametch_surprise.dat";
-const char lbl_8031B704[] = "mametch_item_surprise.dat";
-const char lbl_8031B720[] = "mametch_joy.dat";
-const char lbl_8031B730[] = "mametch_absorption.dat";
-const char lbl_8031B748[] = "mametch_bazooka.dat";
-const char lbl_8031B75C[] = "mametch_hammer.dat";
-const char lbl_8031B770[] = "mametch_take.dat";
-const char lbl_8031B784[] = "mametch_win.dat";
-const char lbl_8031B794[] = "mametch_loses.dat";
-const char lbl_8031B7A8[] = "mametch_hit_thunder.dat";
+/* .rodata 0x8031866C..0x8031B7C0: the file names of the course tables above,
+ * as literals there. */
 /* --- .rodata 0x8031B7C0..0x8032061C (moved from RaceData_8009BEF4) --- */
-const char lbl_8031B7C0[] = "MARIO    ";
-const char lbl_8031B7CC[] = "mario_hyouji.dat";
-const char lbl_8031B7E0[] = "mario_bone_a.dat";
-const char lbl_8031B7F4[] = "mario_bone_b.dat";
-const char lbl_8031B808[] = "lod_mario.dat";
-const char lbl_8031B818[] = "mirror_mario.dat";
-const char lbl_8031B82C[] = "LUIGI    ";
-const char lbl_8031B838[] = "luigi_hyouji.dat";
-const char lbl_8031B84C[] = "luigi_bone_a.dat";
-const char lbl_8031B860[] = "luigi_bone_b.dat";
-const char lbl_8031B874[] = "lod_luigi.dat";
-const char lbl_8031B884[] = "mirror_luigi.dat";
-const char lbl_8031B898[] = "WARIO    ";
-const char lbl_8031B8A4[] = "wario_hyouji.dat";
-const char lbl_8031B8B8[] = "wario_bone_a.dat";
-const char lbl_8031B8CC[] = "wario_bone_b.dat";
-const char lbl_8031B8E0[] = "lod_wario.dat";
-const char lbl_8031B8F0[] = "mirror_wario.dat";
-const char lbl_8031B904[] = "PEACH    ";
-const char lbl_8031B910[] = "peach_hyouji.dat";
-const char lbl_8031B924[] = "peach_bone_a.dat";
-const char lbl_8031B938[] = "peach_bone_b.dat";
-const char lbl_8031B94C[] = "lod_peach.dat";
-const char lbl_8031B95C[] = "mirror_peach.dat";
-const char lbl_8031B970[] = "KOOPA    ";
-const char lbl_8031B97C[] = "koopa_hyouji.dat";
-const char lbl_8031B990[] = "koopa_bone_a.dat";
-const char lbl_8031B9A4[] = "koopa_bone_b.dat";
-const char lbl_8031B9B8[] = "lod_koopa.dat";
-const char lbl_8031B9C8[] = "mirror_koopa.dat";
-const char lbl_8031B9DC[] = "KINOPIO  ";
-const char lbl_8031B9E8[] = "kinopio_hyouji.dat";
-const char lbl_8031B9FC[] = "kinopio_bone_a.dat";
-const char lbl_8031BA10[] = "kinopio_bone_b.dat";
-const char lbl_8031BA24[] = "lod_kinopio.dat";
-const char lbl_8031BA34[] = "mirror_kinopio.dat";
-const char lbl_8031BA48[] = "DONKEY   ";
-const char lbl_8031BA54[] = "donkey_hyouji.dat";
-const char lbl_8031BA68[] = "donkey_bone_a.dat";
-const char lbl_8031BA7C[] = "donkey_bone_b.dat";
-const char lbl_8031BA90[] = "lod_donkey.dat";
-const char lbl_8031BAA0[] = "mirror_donkey.dat";
-const char lbl_8031BAB4[] = "YOSHI    ";
-const char lbl_8031BAC0[] = "yoshi_hyouji.dat";
-const char lbl_8031BAD4[] = "yoshi_bone_a.dat";
-const char lbl_8031BAE8[] = "yoshi_bone_b.dat";
-const char lbl_8031BAFC[] = "lod_yoshi.dat";
-const char lbl_8031BB0C[] = "mirror_yoshi.dat";
-const char lbl_8031BB20[] = "PACMAN   ";
-const char lbl_8031BB2C[] = "pacman_hyouji.dat";
-const char lbl_8031BB40[] = "pacman_bone_a.dat";
-const char lbl_8031BB54[] = "pacman_bone_b.dat";
-const char lbl_8031BB68[] = "lod_pacman.dat";
-const char lbl_8031BB78[] = "mirror_pacman.dat";
-const char lbl_8031BB8C[] = "MS PACMAN";
-const char lbl_8031BB98[] = "mspacman_hyouji.dat";
-const char lbl_8031BBAC[] = "mspacman_bone_a.dat";
-const char lbl_8031BBC0[] = "mspacman_bone_b.dat";
-const char lbl_8031BBD4[] = "lod_mspacman.dat";
-const char lbl_8031BBE8[] = "mirror_mspacman.dat";
-const char lbl_8031BBFC[] = "MONSTER  ";
-const char lbl_8031BC08[] = "monster_hyouji.dat";
-const char lbl_8031BC1C[] = "monster_bone_a.dat";
-const char lbl_8031BC30[] = "monster_bone_b.dat";
-const char lbl_8031BC44[] = "lod_monster.dat";
-const char lbl_8031BC54[] = "mirror_monster.dat";
-const char lbl_8031BC68[] = "WALUIGI  ";
-const char lbl_8031BC74[] = "waluigi_hyouji.dat";
-const char lbl_8031BC88[] = "waluigi_bone_a.dat";
-const char lbl_8031BC9C[] = "waluigi_bone_b.dat";
-const char lbl_8031BCB0[] = "lod_waluigi.dat";
-const char lbl_8031BCC0[] = "mirror_waluigi.dat";
-const char lbl_8031BCD4[] = "MAMETH   ";
-const char lbl_8031BCE0[] = "mametch_hyouji.dat";
-const char lbl_8031BCF4[] = "mametch_bone_a.dat";
-const char lbl_8031BD08[] = "mametch_bone_b.dat";
-const char lbl_8031BD1C[] = "lod_mametch.dat";
-const char lbl_8031BD2C[] = "mirror_mametch.dat";
-const char lbl_8031BD40[] = "NO CHARA ";
-const char lbl_8031BD4C[] = "PCA_challenge.dat";
-const char lbl_8031BD60[] = "PC_land_PCA_challenge_joint";
-const char lbl_8031BD7C[] = "DNA_waluigi_tv.dat";
-const char lbl_8031BD90[] = "DN_stadium_DNA_all_joint";
-const char lbl_8031BDAC[] = "DNA_audience_all.dat";
-const char lbl_8031BDC4[] = "DNA_dino_f.dat";
-const char lbl_8031BDD4[] = "DNA_dino_as.dat";
-const char lbl_8031BDE4[] = "DNA_dino_a_walk.dat";
-const char lbl_8031BDF8[] = "DNA_spotlight_a.dat";
-const char lbl_8031BE0C[] = "DNA_dino_b.dat";
-const char lbl_8031BE1C[] = "DNA_airship_as.dat";
-const char lbl_8031BE30[] = "MR highway";
-const char lbl_8031BE3C[] = "DK jungle";
-const char lbl_8031BE48[] = "WC dcity";
-const char lbl_8031BE54[] = "KP castle";
-const char lbl_8031BE60[] = "DN stadium";
-const char lbl_8031BE6C[] = "MR highway Challenge";
-const char lbl_8031BE84[] = "DK jungle Challenge";
-const char lbl_8031BE98[] = "WC dcity Challenge";
-const char lbl_8031BEAC[] = "PC land Challenge";
-const char lbl_8031BEC0[] = "KP castle Challenge";
-const char lbl_8031BED4[] = "RB road Challenge";
-const char lbl_8031BEE8[] = "YI land Challenge";
-const char lbl_8031BEFC[] = "DN stadium Challenge";
-const char lbl_8031BF14[] = "MR_highway_share_road_joint";
-const char lbl_8031BF30[] = "MR_highway_short_road_joint";
-const char lbl_8031BF4C[] = "MR_highway_long_road_joint";
-const char lbl_8031BF68[] = "MR_highway_short_branch_joint";
-const char lbl_8031BF88[] = "MR_highway_long_branch_joint";
-const char lbl_8031BFA8[] = "MR_highway_short_occlusion_joint";
-const char lbl_8031BFCC[] = "MR_highway_long_occlusion_joint";
-const char lbl_8031BFEC[] = "MR_highway_opac_joint";
-const char lbl_8031C004[] = "MR_highway_alpha_joint";
-const char lbl_8031C01C[] = "MR_highway_short_alpha_joint";
-const char lbl_8031C03C[] = "MR_highway_long_alpha_joint";
-const char lbl_8031C058[] = "MR_highway_short_normal_joint";
-const char lbl_8031C078[] = "MR_highway_long_normal_joint";
-const char lbl_8031C098[] = "MR_highway_short_reverse_joint";
-const char lbl_8031C0B8[] = "MR_highway_long_reverse_joint";
-const char lbl_8031C0D8[] = "DK_jungle_share_road_joint";
-const char lbl_8031C0F4[] = "DK_jungle_short_road_joint";
-const char lbl_8031C110[] = "DK_jungle_long_road_joint";
-const char lbl_8031C12C[] = "DK_jungle_short_branch_joint";
-const char lbl_8031C14C[] = "DK_jungle_long_branch_joint";
-const char lbl_8031C168[] = "DK_jungle_short_occlusion_joint";
-const char lbl_8031C188[] = "DK_jungle_long_occlusion_joint";
-const char lbl_8031C1A8[] = "DK_jungle_opac_joint";
-const char lbl_8031C1C0[] = "DK_jungle_alpha_joint";
-const char lbl_8031C1D8[] = "DK_jungle_short_alpha_joint";
-const char lbl_8031C1F4[] = "DK_jungle_long_alpha_joint";
-const char lbl_8031C210[] = "DK_jungle_short_normal_joint";
-const char lbl_8031C230[] = "DK_jungle_long_normal_joint";
-const char lbl_8031C24C[] = "DK_jungle_short_reverse_joint";
-const char lbl_8031C26C[] = "DK_jungle_long_reverse_joint";
-const char lbl_8031C28C[] = "WC_dcity_share_road_joint";
-const char lbl_8031C2A8[] = "WC_dcity_short_road_joint";
-const char lbl_8031C2C4[] = "WC_dcity_long_road_joint";
-const char lbl_8031C2E0[] = "WC_dcity_short_branch_joint";
-const char lbl_8031C2FC[] = "WC_dcity_long_branch_joint";
-const char lbl_8031C318[] = "WC_dcity_short_occlusion_joint";
-const char lbl_8031C338[] = "WC_dcity_long_occlusion_joint";
-const char lbl_8031C358[] = "WC_dcity_opac_joint";
-const char lbl_8031C36C[] = "WC_dcity_alpha_joint";
-const char lbl_8031C384[] = "WC_dcity_short_alpha_joint";
-const char lbl_8031C3A0[] = "WC_dcity_long_alpha_joint";
-const char lbl_8031C3BC[] = "WC_dcity_short_normal_joint";
-const char lbl_8031C3D8[] = "WC_dcity_long_normal_joint";
-const char lbl_8031C3F4[] = "WC_dcity_short_reverse_joint";
-const char lbl_8031C414[] = "WC_dcity_long_reverse_joint";
-const char lbl_8031C430[] = "PC_land_share_road_joint";
-const char lbl_8031C44C[] = "PC_land_short_road_joint";
-const char lbl_8031C468[] = "PC_land_long_road_joint";
-const char lbl_8031C480[] = "PC_land_short_branch_joint";
-const char lbl_8031C49C[] = "PC_land_long_branch_joint";
-const char lbl_8031C4B8[] = "PC_land_short_occlusion_joint";
-const char lbl_8031C4D8[] = "PC_land_long_occlusion_joint";
-const char lbl_8031C4F8[] = "PC_land_opac_joint";
-const char lbl_8031C50C[] = "PC_land_alpha_joint";
-const char lbl_8031C520[] = "PC_land_short_alpha_joint";
-const char lbl_8031C53C[] = "PC_land_long_alpha_joint";
-const char lbl_8031C558[] = "PC_land_short_normal_joint";
-const char lbl_8031C574[] = "PC_land_long_normal_joint";
-const char lbl_8031C590[] = "PC_land_short_reverse_joint";
-const char lbl_8031C5AC[] = "PC_land_long_reverse_joint";
-const char lbl_8031C5C8[] = "KP_castle_share_road_joint";
-const char lbl_8031C5E4[] = "KP_castle_short_road_joint";
-const char lbl_8031C600[] = "KP_castle_long_road_joint";
-const char lbl_8031C61C[] = "KP_castle_short_branch_joint";
-const char lbl_8031C63C[] = "KP_castle_long_branch_joint";
-const char lbl_8031C658[] = "KP_castle_short_occlusion_joint";
-const char lbl_8031C678[] = "KP_castle_long_occlusion_joint";
-const char lbl_8031C698[] = "KP_castle_opac_joint";
-const char lbl_8031C6B0[] = "KP_castle_alpha_joint";
-const char lbl_8031C6C8[] = "KP_castle_short_alpha_joint";
-const char lbl_8031C6E4[] = "KP_castle_long_alpha_joint";
-const char lbl_8031C700[] = "KP_castle_nofog_joint";
-const char lbl_8031C718[] = "KP_castle_short_normal_joint";
-const char lbl_8031C738[] = "KP_castle_long_normal_joint";
-const char lbl_8031C754[] = "KP_castle_short_reverse_joint";
-const char lbl_8031C774[] = "KP_castle_long_reverse_joint";
-const char lbl_8031C794[] = "RB_road_share_road_joint";
-const char lbl_8031C7B0[] = "RB_road_short_road_joint";
-const char lbl_8031C7CC[] = "RB_road_long_road_joint";
-const char lbl_8031C7E4[] = "RB_road_short_branch_joint";
-const char lbl_8031C800[] = "RB_road_long_branch_joint";
-const char lbl_8031C81C[] = "RB_road_short_occlusion_joint";
-const char lbl_8031C83C[] = "RB_road_long_occlusion_joint";
-const char lbl_8031C85C[] = "RB_road_opac_joint";
-const char lbl_8031C870[] = "RB_road_alpha_joint";
-const char lbl_8031C884[] = "RB_road_short_alpha_joint";
-const char lbl_8031C8A0[] = "RB_road_long_alpha_joint";
-const char lbl_8031C8BC[] = "RB_road_short_normal_joint";
-const char lbl_8031C8D8[] = "RB_road_long_normal_joint";
-const char lbl_8031C8F4[] = "RB_road_short_reverse_joint";
-const char lbl_8031C910[] = "RB_road_long_reverse_joint";
-const char lbl_8031C92C[] = "YI_land_share_road_joint";
-const char lbl_8031C948[] = "YI_land_short_road_joint";
-const char lbl_8031C964[] = "YI_land_long_road_joint";
-const char lbl_8031C97C[] = "YI_land_short_branch_joint";
-const char lbl_8031C998[] = "YI_land_long_branch_joint";
-const char lbl_8031C9B4[] = "YI_land_short_occlusion_joint";
-const char lbl_8031C9D4[] = "YI_land_long_occlusion_joint";
-const char lbl_8031C9F4[] = "YI_land_opac_joint";
-const char lbl_8031CA08[] = "YI_land_alpha_joint";
-const char lbl_8031CA1C[] = "YI_land_short_alpha_joint";
-const char lbl_8031CA38[] = "YI_land_long_alpha_joint";
-const char lbl_8031CA54[] = "YI_land_short_normal_joint";
-const char lbl_8031CA70[] = "YI_land_long_normal_joint";
-const char lbl_8031CA8C[] = "YI_land_short_reverse_joint";
-const char lbl_8031CAA8[] = "YI_land_long_reverse_joint";
-const char lbl_8031CAC4[] = "DN_stadium_share_road_joint";
-const char lbl_8031CAE0[] = "DN_stadium_short_road_joint";
-const char lbl_8031CAFC[] = "DN_stadium_long_road_joint";
-const char lbl_8031CB18[] = "DN_stadium_short_branch_joint";
-const char lbl_8031CB38[] = "DN_stadium_long_branch_joint";
-const char lbl_8031CB58[] = "DN_stadium_short_occlusion_joint";
-const char lbl_8031CB7C[] = "DN_stadium_long_occlusion_joint";
-const char lbl_8031CB9C[] = "DN_stadium_opac_joint";
-const char lbl_8031CBB4[] = "DN_stadium_alpha_joint";
-const char lbl_8031CBCC[] = "DN_stadium_short_alpha_joint";
-const char lbl_8031CBEC[] = "DN_stadium_long_alpha_joint";
-const char lbl_8031CC08[] = "DN_stadium_short_normal_joint";
-const char lbl_8031CC28[] = "DN_stadium_long_normal_joint";
-const char lbl_8031CC48[] = "DN_stadium_short_reverse_joint";
-const char lbl_8031CC68[] = "DN_stadium_long_reverse_joint";
-const char lbl_8031CC88[] = "poihana_b.dat";
-const char lbl_8031CC98[] = "test_course_poihana_b_joint";
-const char lbl_8031CCB4[] = "poihana_r.dat";
-const char lbl_8031CCC4[] = "test_course_poihana_r_joint";
-const char lbl_8031CCE0[] = "p_flower.dat";
-const char lbl_8031CCF0[] = "test_course_p_flower_joint";
-const char lbl_8031CD0C[] = "kinopio_byebye.dat";
-const char lbl_8031CD20[] = "test_course_kinopio_byebye_joint";
-const char lbl_8031CD44[] = "test_course_kinopio_jump_joint";
-const char lbl_8031CD64[] = "kinopio_sit.dat";
-const char lbl_8031CD74[] = "test_course_kinopio_sit_joint";
-const char lbl_8031CD94[] = "test_course_f_ship.dat";
-const char lbl_8031CDAC[] = "test_course_f_ship_joint";
-const char lbl_8031CDC8[] = "test_course_start_gate.dat";
-const char lbl_8031CDE4[] = "test_course_start_gate_joint";
-const char lbl_8031CE04[] = "test_course_coconut.dat";
-const char lbl_8031CE1C[] = "test_course_coconut_joint";
-const char lbl_8031CE38[] = "test : short";
-const char lbl_8031CE48[] = "test_course_road.dat";
-const char lbl_8031CE60[] = "test : long ";
-const char lbl_8031CE70[] = "mr_highway_long_Auto.bin";
-const char lbl_8031CE8C[] = "mr_highway_long_Auto_R.bin";
-const char lbl_8031CEA8[] = "MR_highway : short";
-const char lbl_8031CEBC[] = "MRA_s_day.dat";
-const char lbl_8031CECC[] = "MRA_s_eve.dat";
-const char lbl_8031CEDC[] = "MRA_s_night.dat";
-const char lbl_8031CEEC[] = "mr_highway_short_Auto.bin";
-const char lbl_8031CF08[] = "MR_highway_short_A.dat";
-const char lbl_8031CF20[] = "MR_highway_short_B.dat";
-const char lbl_8031CF38[] = "MR_highway_short_C.dat";
-const char lbl_8031CF50[] = "mr_highway_short.bin";
-const char lbl_8031CF68[] = "mr_highway_short_Auto_R.bin";
-const char lbl_8031CF84[] = "MR_highway_shade_s.dat";
-const char lbl_8031CF9C[] = "MR_highway_shade_bs.dat";
-const char lbl_8031CFB4[] = "MR_highway_shade_cs.dat";
-const char lbl_8031CFCC[] = "MR_highway : long ";
-const char lbl_8031CFE0[] = "MRA_l_day.dat";
-const char lbl_8031CFF0[] = "MRA_l_eve.dat";
-const char lbl_8031D000[] = "MRA_l_night.dat";
-const char lbl_8031D010[] = "MR_highway_ground_C.dat";
-const char lbl_8031D028[] = "MR_highway_long_A.dat";
-const char lbl_8031D040[] = "MR_highway_long_B.dat";
-const char lbl_8031D058[] = "MR_highway_long_C.dat";
-const char lbl_8031D070[] = "mr_highway_long.bin";
-const char lbl_8031D084[] = "MR_highway_shade_l.dat";
-const char lbl_8031D09C[] = "MR_highway_shade_bl.dat";
-const char lbl_8031D0B4[] = "MR_highway_shade_cl.dat";
-const char lbl_8031D0CC[] = "DK_jungle : short";
-const char lbl_8031D0E0[] = "DKA_s_day.dat";
-const char lbl_8031D0F0[] = "DKA_s_eve.dat";
-const char lbl_8031D100[] = "DKA_s_night.dat";
-const char lbl_8031D110[] = "DK_jungle_short_C.dat";
-const char lbl_8031D128[] = "dk_jungle_short_Auto.bin";
-const char lbl_8031D144[] = "DK_jungle_short_A.dat";
-const char lbl_8031D15C[] = "DK_jungle_short_B.dat";
-const char lbl_8031D174[] = "dk_jungle_short.bin";
-const char lbl_8031D188[] = "dk_jungle_short_Auto_R.bin";
-const char lbl_8031D1A4[] = "DK_jungle : long ";
-const char lbl_8031D1B8[] = "DKA_l_day.dat";
-const char lbl_8031D1C8[] = "DKA_l_eve.dat";
-const char lbl_8031D1D8[] = "DKA_l_night.dat";
-const char lbl_8031D1E8[] = "DK_jungle_long_C.dat";
-const char lbl_8031D200[] = "dk_jungle_long_Auto.bin";
-const char lbl_8031D218[] = "DK_jungle_long_A.dat";
-const char lbl_8031D230[] = "DK_jungle_long_B.dat";
-const char lbl_8031D248[] = "dk_jungle_long.bin";
-const char lbl_8031D25C[] = "dk_jungle_long_Auto_R.bin";
-const char lbl_8031D278[] = "WC_dcity : short";
-const char lbl_8031D28C[] = "WA_AS.dat";
-const char lbl_8031D298[] = "WA_BS.dat";
-const char lbl_8031D2A4[] = "WA_CS.dat";
-const char lbl_8031D2B0[] = "wc_dcity_short_Auto.bin";
-const char lbl_8031D2C8[] = "WC_dcity_short_A.dat";
-const char lbl_8031D2E0[] = "WC_dcity_short_B.dat";
-const char lbl_8031D2F8[] = "WC_dcity_short_C.dat";
-const char lbl_8031D310[] = "wc_dcity_short.bin";
-const char lbl_8031D324[] = "wc_dcity_short_Auto_R.bin";
-const char lbl_8031D340[] = "WC_dcity_shade_s.dat";
-const char lbl_8031D358[] = "WC_dcity : long ";
-const char lbl_8031D36C[] = "wc_dcity_long_Auto.bin";
-const char lbl_8031D384[] = "WC_dcity_long_A.dat";
-const char lbl_8031D398[] = "WC_dcity_long_B.dat";
-const char lbl_8031D3AC[] = "WC_dcity_long_C.dat";
-const char lbl_8031D3C0[] = "wc_dcity_long.bin";
-const char lbl_8031D3D4[] = "wc_dcity_long_Auto_R.bin";
-const char lbl_8031D3F0[] = "WC_dcity_shade_l.dat";
-const char lbl_8031D408[] = "PC_land : short";
-const char lbl_8031D418[] = "PCL_s_day.dat";
-const char lbl_8031D428[] = "pc_land_short_Auto.bin";
-const char lbl_8031D440[] = "PC_land_short_a.dat";
-const char lbl_8031D454[] = "pc_land_short.bin";
-const char lbl_8031D468[] = "pc_land_short_a.bin";
-const char lbl_8031D47C[] = "pc_land_short_b.bin";
-const char lbl_8031D490[] = "pc_land_short_c.bin";
-const char lbl_8031D4A4[] = "pc_land_short_Auto_R.bin";
-const char lbl_8031D4C0[] = "PC_land : long ";
-const char lbl_8031D4D0[] = "PCL_l_day.dat";
-const char lbl_8031D4E0[] = "pc_land_long_Auto.bin";
-const char lbl_8031D4F8[] = "PC_land_long_a.dat";
-const char lbl_8031D50C[] = "pc_land_long.bin";
-const char lbl_8031D520[] = "pc_land_long_a.bin";
-const char lbl_8031D534[] = "pc_land_long_b.bin";
-const char lbl_8031D548[] = "pc_land_long_c.bin";
-const char lbl_8031D55C[] = "pc_land_long_Auto_R.bin";
-const char lbl_8031D574[] = "KP_castle : short";
-const char lbl_8031D588[] = "KPC_s_day.dat";
-const char lbl_8031D598[] = "KP_castle_ground_A.dat";
-const char lbl_8031D5B0[] = "kp_castle_short_Auto.bin";
-const char lbl_8031D5CC[] = "kp_castle_short.bin";
-const char lbl_8031D5E0[] = "kp_castle_short_Auto_R.bin";
-const char lbl_8031D5FC[] = "KP_castle : long ";
-const char lbl_8031D610[] = "KPC_l_day.dat";
-const char lbl_8031D620[] = "KP_castle_ground_B.dat";
-const char lbl_8031D638[] = "kp_castle_long_Auto.bin";
-const char lbl_8031D650[] = "kp_castle_long.bin";
-const char lbl_8031D664[] = "kp_castle_long_Auto_R.bin";
-const char lbl_8031D680[] = "RB_road : short";
-const char lbl_8031D690[] = "rb_light_A.dat";
-const char lbl_8031D6A0[] = "rb_light_B.dat";
-const char lbl_8031D6B0[] = "rb_light_C.dat";
-const char lbl_8031D6C0[] = "rb_light_D.dat";
-const char lbl_8031D6D0[] = "rb_road_short_Auto.bin";
-const char lbl_8031D6E8[] = "RB_road_short_a.dat";
-const char lbl_8031D6FC[] = "RB_road_short_b.dat";
-const char lbl_8031D710[] = "RB_road_short_c.dat";
-const char lbl_8031D724[] = "RB_road_short_d.dat";
-const char lbl_8031D738[] = "rb_road_short.bin";
-const char lbl_8031D74C[] = "rb_road_short_Auto_R.bin";
-const char lbl_8031D768[] = "RB_road : long ";
-const char lbl_8031D778[] = "rb_road_long_Auto.bin";
-const char lbl_8031D790[] = "RB_road_long_a.dat";
-const char lbl_8031D7A4[] = "RB_road_long_b.dat";
-const char lbl_8031D7B8[] = "RB_road_long_c.dat";
-const char lbl_8031D7CC[] = "RB_road_long_d.dat";
-const char lbl_8031D7E0[] = "rb_road_long.bin";
-const char lbl_8031D7F4[] = "rb_road_long_Auto_R.bin";
-const char lbl_8031D80C[] = "RB_road_long_a_r.dat";
-const char lbl_8031D824[] = "RB_road_long_b_r.dat";
-const char lbl_8031D83C[] = "RB_road_long_c_r.dat";
-const char lbl_8031D854[] = "RB_road_long_d_r.dat";
-const char lbl_8031D86C[] = "rb_road_long_r.bin";
-const char lbl_8031D880[] = "YI_LAND : short";
-const char lbl_8031D890[] = "YI_land_short_a.dat";
-const char lbl_8031D8A4[] = "yi_land_short_Auto.bin";
-const char lbl_8031D8BC[] = "yi_land_short.bin";
-const char lbl_8031D8D0[] = "yi_land_short_Auto_R.bin";
-const char lbl_8031D8EC[] = "YI_LAND : long ";
-const char lbl_8031D8FC[] = "YI_land_long_a.dat";
-const char lbl_8031D910[] = "yi_land_long_Auto.bin";
-const char lbl_8031D928[] = "yi_land_long.bin";
-const char lbl_8031D93C[] = "yi_land_long_Auto_R.bin";
-const char lbl_8031D954[] = "DN_stadium : short";
-const char lbl_8031D968[] = "dn_stadium_short_a.dat";
-const char lbl_8031D980[] = "dn_stadium_short_Auto.bin";
-const char lbl_8031D99C[] = "dn_stadium_short.bin";
-const char lbl_8031D9B4[] = "dn_stadium_short_Auto_R.bin";
-const char lbl_8031D9D0[] = "dn_stadium_shade_as.dat";
-const char lbl_8031D9E8[] = "DN_stadium : long ";
-const char lbl_8031D9FC[] = "dn_stadium_long_a.dat";
-const char lbl_8031DA14[] = "dn_stadium_long_Auto.bin";
-const char lbl_8031DA30[] = "dn_stadium_long.bin";
-const char lbl_8031DA44[] = "dn_stadium__long.bin";
-const char lbl_8031DA5C[] = "dn_stadium_long_Auto_R.bin";
-const char lbl_8031DA78[] = "dn_stadium_shade_al.dat";
-const char lbl_8031DA90[] = "MR_highway challenge";
-const char lbl_8031DAA8[] = "MR_highway_challenge.dat";
-const char lbl_8031DAC4[] = "mr_highway_challenge.bin";
-const char lbl_8031DAE0[] = "DK_jungle challenge";
-const char lbl_8031DAF4[] = "DK_jungle_challenge.dat";
-const char lbl_8031DB0C[] = "WC_dcity challenge";
-const char lbl_8031DB20[] = "WC_dcity_challenge.dat";
-const char lbl_8031DB38[] = "wc_dcity_challenge.bin";
-const char lbl_8031DB50[] = "PC_land challenge";
-const char lbl_8031DB64[] = "PC_land_challenge.dat";
-const char lbl_8031DB7C[] = "pc_land_challenge.bin";
-const char lbl_8031DB94[] = "KP_castle challenge";
-const char lbl_8031DBA8[] = "KP_castle_challenge.dat";
-const char lbl_8031DBC0[] = "kp_castle_challenge.bin";
-const char lbl_8031DBD8[] = "RB_road challenge";
-const char lbl_8031DBEC[] = "rb_road_challenge.bin";
-const char lbl_8031DC04[] = "YI_LAND challenge";
-const char lbl_8031DC18[] = "DN_stadium challenge";
-const char lbl_8031DC30[] = "dn_stadium_challenge.dat";
-const char lbl_8031DC4C[] = "dn_stadium_challenge.bin";
 /* banned-word table: anchor + 0x72E8, read by NameCheck_ScanBannedWords */
 static const char *const sBannedWords[1067] = {
     "\202\240\202\251",
