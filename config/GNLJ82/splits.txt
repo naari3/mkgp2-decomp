@@ -647,20 +647,23 @@ game/DrawNamCamImage.c:
 	.text       start:0x8007CC9C end:0x8007D0D4
 	.sdata2     start:0x806D2F80 end:0x806D2FB0
 
-game/autodata/sdata2_806D2FB0.c:
+game/texconfig.cpp:
+	extab       start:0x800087A0 end:0x800087A8
+	extabindex  start:0x80021578 end:0x80021584
+	.text       start:0x8007D0D4 end:0x8007D11C
+	.rodata     start:0x80311C50 end:0x80311C68
+	.data       start:0x803FE0C8 end:0x803FE0E0
+	.sdata      start:0x806CEF98 end:0x806CEFA0
 	.sdata2     start:0x806D2FB0 end:0x806D2FB8
 
 game/extlib.cpp:
-	extab       start:0x800087A0 end:0x800087D8
-	extabindex  start:0x80021578 end:0x800215CC
-	.text       start:0x8007D0D4 end:0x8007DC08
-	.rodata     start:0x80311C50 end:0x80311CA0
-	.data       start:0x803FE0C8 end:0x803FE0F0
-	.sdata      start:0x806CEF98 end:0x806CEFA0
-	.sdata2     start:0x806D2FB8 end:0x806D2FC8
-
-game/autodata/sdata_806CEFA0.c:
+	extab       start:0x800087A8 end:0x800087D8
+	extabindex  start:0x80021584 end:0x800215CC
+	.text       start:0x8007D11C end:0x8007DC08
+	.rodata     start:0x80311C68 end:0x80311CA0
+	.data       start:0x803FE0E0 end:0x803FE0F0
 	.sdata      start:0x806CEFA0 end:0x806CEFA8
+	.sdata2     start:0x806D2FB8 end:0x806D2FC8
 
 game/DVDLoad.c:
 	extab       start:0x800087D8 end:0x80008820

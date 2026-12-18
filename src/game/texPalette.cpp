@@ -16,7 +16,7 @@ extern int g_texPaletteHeap;
 extern unsigned int g_texPaletteTotalLoadedSize;
 extern int __OSCurrHeap;
 /* 1: palette files are compressed */
-extern const unsigned char lbl_806D2FB0;
+extern const unsigned char g_texPaletteCompressed;
 
 int sprintf(char *dst, const char *fmt, ...);
 int DVDOpen(const char *, DVDFileInfo *);
@@ -164,9 +164,9 @@ void TEXLoadPalette(TEXPalette **pal, const char *path)
         return;
     }
     void *compressed = OSAllocFromHeap(__OSCurrHeap, diskSize);
-    if (lbl_806D2FB0 == 1) DVDClose(&file);
+    if (g_texPaletteCompressed == 1) DVDClose(&file);
     g_texPaletteTotalLoadedSize += size;
-    if (lbl_806D2FB0 == 0) {
+    if (g_texPaletteCompressed == 0) {
         if (!DVDLoad_ReadChunkHandle(&file, *pal, size, 0, 9)) {
             OSFreeToHeap(__OSCurrHeap, *pal);
             *pal = 0;
@@ -184,7 +184,7 @@ void TEXLoadPalette(TEXPalette **pal, const char *path)
         DCFlushRange(*pal, size);
         OSFreeToHeap(__OSCurrHeap, compressed);
     }
-    if (lbl_806D2FB0 == 0) DVDClose(&file);
+    if (g_texPaletteCompressed == 0) DVDClose(&file);
     UnpackTexPalette(*pal);
 }
 

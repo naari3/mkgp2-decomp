@@ -2920,3 +2920,29 @@ linker removes it from .text and only the constants remain.
   `SetLight` using a shadow.h accessor is defined between Exec and Render.
 - Rule of thumb for deferred units: a dropped function has to be generated
   BEFORE the function whose constants it precedes, i.e. defined BEHIND it.
+
+## A unit in front of extlib.cpp: texconfig.cpp (2026-12-18)
+
+- Two autodata units gone (sdata2_806D2FB0.c, sdata_806CEFA0.c). New unit
+  `src/game/texconfig.cpp`, 0x8007D0D4..0x8007D11C (name ours, the original
+  one is not known): the weak clSceneInterface table, record, name and
+  destructor with their ASSUMED dead-stripped user (all moved out of
+  extlib.cpp), and `g_texPaletteCompressed` / `g_lightingSetupFlags`
+  (were lbl_806D2FB0 / lbl_806D2FB4).
+- How the pieces were told apart, reusable:
+  - a constant that a file reads from memory is not defined in that file
+    (defined there, `flags = g_lightingSetupFlags` folds to `li`), also not
+    with `extern const ... = 1;` in front of the use;
+  - small-data order is link order. g_texPaletteHeap (.sdata 0x806CEFA0)
+    lies in front of TransitionEffect.cpp's .sdata, so texPalette.cpp, its
+    only user and far behind in the link order, cannot define it; extlib.cpp
+    does;
+  - the compiler emits a class record (`__RTTI__`) at the END of a file. A
+    record that lies in front of a variable of the "same" file therefore
+    belongs to the file before (here: record 0x806CEF98, variable
+    0x806CEFA0).
+- The destructor has an exception-table entry (the first of the old
+  extlib.cpp range); dtk reports "Mismatched splits for extabindex" until
+  the new unit gets that pair.
+- tools/data_order.json and docs/notes/rtti_classes.* name the unit of a
+  table: update them when a table moves.
