@@ -25,7 +25,6 @@ struct ShowAnimSet {
 
 extern "C" {
 extern int g_humanPlayerCount;
-extern const struct ShowAnimSet lbl_803C2E50;
 extern const float lbl_806DAC08;
 extern const float lbl_806DAC0C;
 extern const float lbl_806DAC10;

@@ -16,7 +16,6 @@ extern const float lbl_806DC098;
 extern const float lbl_806DC09C;
 extern const float lbl_806DC0A0;
 extern const float lbl_806DC0A4;
-extern const unsigned char lbl_806DCF70[2];
 extern int ItemBanner_rodata_803F0A70[][2];
 extern float ItemBanner_rodata_803F0A90[][2];
 void *SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);

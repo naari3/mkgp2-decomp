@@ -47,8 +47,6 @@ extern const float JumpDistanceMode_HandlePhysics_rodata_803C3D64[7] = { 1900.0f
 extern const Vec3 JumpDistanceMode_rodata_803C3D80 = { 0.0f, 0.0f, 0.0f };
 
 
-extern char __vt__7clCGame[];
-extern char __vt__9clCGameDN[];
 extern int g_ccClass;
 extern int g_characterId;
 extern int g_kartStartSlot;
