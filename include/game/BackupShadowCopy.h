@@ -57,45 +57,76 @@ typedef struct BackupWords {
 
 extern unsigned char g_backupAvailable; /* backup available */
 extern int g_backupBusy;           /* backup busy */
-extern BackupData g_backupData;       /* working copy */
-extern BackupData g_backupShadowCopy; /* published copy */
+/* FrameUpdate's view: the head through locals, the packed groups and the
+ * four blocks as aggregates. */
+#pragma options align=packed
+struct BackupPacked8 { unsigned char byte2A; unsigned int word2B; unsigned short half2F; unsigned char byte31; };
+struct BackupPacked15 { unsigned char byte52; unsigned int word53, word57, word5B; unsigned short half5F; };
+#pragma options align=reset
+struct BackupWords210 { unsigned int words[0x84]; };
+struct BackupWords26C { unsigned int words[0x9B]; };
+struct BackupWords2D00 { unsigned int words[0xB40]; };
+struct BackupWords3840 { unsigned int words[0xE10]; };
+struct FrameBackup {
+    unsigned char byte00;
+    unsigned int word04, word08, word0C, word10, word14;
+    unsigned long long qw18;
+    unsigned int word20, word24;
+    unsigned short half28;
+    struct BackupPacked8 packed2A;
+    unsigned int word34, word38, word3C, word40, word44, word48, word4C;
+    unsigned short half50;
+    struct BackupPacked15 packed52;
+    struct BackupWords210 block64;
+    struct BackupWords26C block274;
+    struct BackupWords2D00 block4E0;
+    struct BackupWords3840 block31E0;
+};
+typedef char CheckFrameBackupSize[sizeof(struct FrameBackup) == 0x6A20 ? 1 : -1];
+/* The record and the views its copy routines use. */
+typedef union BackupRecord {
+    BackupData d;
+    BackupWords w;
+    struct FrameBackup f;
+} BackupRecord;
+
+extern BackupRecord g_backupData;       /* working copy */
+extern BackupRecord g_backupShadowCopy; /* published copy */
 extern int BackupWriteSlot1(unsigned int chan, void *data);
 
-/* The publish routines move the record word by word through this view. */
-#define BACKUP_WORDS(obj) (*(BackupWords *)&(obj))
 
 /* Field-by-field publish of the working copy (alignment holes skipped). */
 static inline void Backup_CopyToPublished(void) {
-    BACKUP_WORDS(g_backupShadowCopy).b00 = BACKUP_WORDS(g_backupData).b00;
-    BACKUP_WORDS(g_backupShadowCopy).w04 = BACKUP_WORDS(g_backupData).w04;
-    BACKUP_WORDS(g_backupShadowCopy).w08 = BACKUP_WORDS(g_backupData).w08;
-    BACKUP_WORDS(g_backupShadowCopy).w0c = BACKUP_WORDS(g_backupData).w0c;
-    BACKUP_WORDS(g_backupShadowCopy).w10 = BACKUP_WORDS(g_backupData).w10;
-    BACKUP_WORDS(g_backupShadowCopy).time = BACKUP_WORDS(g_backupData).time;
-    BACKUP_WORDS(g_backupShadowCopy).w20 = BACKUP_WORDS(g_backupData).w20;
-    BACKUP_WORDS(g_backupShadowCopy).w24 = BACKUP_WORDS(g_backupData).w24;
-    BACKUP_WORDS(g_backupShadowCopy).h28 = BACKUP_WORDS(g_backupData).h28;
-    BACKUP_WORDS(g_backupShadowCopy).b2a = BACKUP_WORDS(g_backupData).b2a;
-    BACKUP_WORDS(g_backupShadowCopy).w2b = BACKUP_WORDS(g_backupData).w2b;
-    BACKUP_WORDS(g_backupShadowCopy).h2f = BACKUP_WORDS(g_backupData).h2f;
-    BACKUP_WORDS(g_backupShadowCopy).b31 = BACKUP_WORDS(g_backupData).b31;
-    BACKUP_WORDS(g_backupShadowCopy).steerCalib = BACKUP_WORDS(g_backupData).steerCalib;
-    BACKUP_WORDS(g_backupShadowCopy).posCalib = BACKUP_WORDS(g_backupData).posCalib;
-    BACKUP_WORDS(g_backupShadowCopy).brakeCalib = BACKUP_WORDS(g_backupData).brakeCalib;
-    BACKUP_WORDS(g_backupShadowCopy).accelCalib = BACKUP_WORDS(g_backupData).accelCalib;
-    BACKUP_WORDS(g_backupShadowCopy).w44 = BACKUP_WORDS(g_backupData).w44;
-    BACKUP_WORDS(g_backupShadowCopy).w48 = BACKUP_WORDS(g_backupData).w48;
-    BACKUP_WORDS(g_backupShadowCopy).w4c = BACKUP_WORDS(g_backupData).w4c;
-    BACKUP_WORDS(g_backupShadowCopy).h50 = BACKUP_WORDS(g_backupData).h50;
-    BACKUP_WORDS(g_backupShadowCopy).b52 = BACKUP_WORDS(g_backupData).b52;
-    BACKUP_WORDS(g_backupShadowCopy).w53 = BACKUP_WORDS(g_backupData).w53;
-    BACKUP_WORDS(g_backupShadowCopy).s57 = BACKUP_WORDS(g_backupData).s57;
-    BACKUP_WORDS(g_backupShadowCopy).s5b = BACKUP_WORDS(g_backupData).s5b;
-    BACKUP_WORDS(g_backupShadowCopy).h5f = BACKUP_WORDS(g_backupData).h5f;
-    BACKUP_WORDS(g_backupShadowCopy).blk064 = BACKUP_WORDS(g_backupData).blk064;
-    BACKUP_WORDS(g_backupShadowCopy).stats = BACKUP_WORDS(g_backupData).stats;
-    BACKUP_WORDS(g_backupShadowCopy).blk4E0 = BACKUP_WORDS(g_backupData).blk4E0;
-    BACKUP_WORDS(g_backupShadowCopy).blk31E0 = BACKUP_WORDS(g_backupData).blk31E0;
+    g_backupShadowCopy.w.b00 = g_backupData.w.b00;
+    g_backupShadowCopy.w.w04 = g_backupData.w.w04;
+    g_backupShadowCopy.w.w08 = g_backupData.w.w08;
+    g_backupShadowCopy.w.w0c = g_backupData.w.w0c;
+    g_backupShadowCopy.w.w10 = g_backupData.w.w10;
+    g_backupShadowCopy.w.time = g_backupData.w.time;
+    g_backupShadowCopy.w.w20 = g_backupData.w.w20;
+    g_backupShadowCopy.w.w24 = g_backupData.w.w24;
+    g_backupShadowCopy.w.h28 = g_backupData.w.h28;
+    g_backupShadowCopy.w.b2a = g_backupData.w.b2a;
+    g_backupShadowCopy.w.w2b = g_backupData.w.w2b;
+    g_backupShadowCopy.w.h2f = g_backupData.w.h2f;
+    g_backupShadowCopy.w.b31 = g_backupData.w.b31;
+    g_backupShadowCopy.w.steerCalib = g_backupData.w.steerCalib;
+    g_backupShadowCopy.w.posCalib = g_backupData.w.posCalib;
+    g_backupShadowCopy.w.brakeCalib = g_backupData.w.brakeCalib;
+    g_backupShadowCopy.w.accelCalib = g_backupData.w.accelCalib;
+    g_backupShadowCopy.w.w44 = g_backupData.w.w44;
+    g_backupShadowCopy.w.w48 = g_backupData.w.w48;
+    g_backupShadowCopy.w.w4c = g_backupData.w.w4c;
+    g_backupShadowCopy.w.h50 = g_backupData.w.h50;
+    g_backupShadowCopy.w.b52 = g_backupData.w.b52;
+    g_backupShadowCopy.w.w53 = g_backupData.w.w53;
+    g_backupShadowCopy.w.s57 = g_backupData.w.s57;
+    g_backupShadowCopy.w.s5b = g_backupData.w.s5b;
+    g_backupShadowCopy.w.h5f = g_backupData.w.h5f;
+    g_backupShadowCopy.w.blk064 = g_backupData.w.blk064;
+    g_backupShadowCopy.w.stats = g_backupData.w.stats;
+    g_backupShadowCopy.w.blk4E0 = g_backupData.w.blk4E0;
+    g_backupShadowCopy.w.blk31E0 = g_backupData.w.blk31E0;
 }
 
 #endif

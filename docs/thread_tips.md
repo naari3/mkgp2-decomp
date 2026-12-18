@@ -1479,9 +1479,16 @@ g_backupAvailable, g_backupWriteDelay, g_backupBusy and
 g_taLastInsertedRank in one block, and .bss has g_backupData,
 g_backupShadowCopy, g_operationClock and g_backupReadDesc in a row, so
 the record, its time attack table and the clock are one file. FrameUpdate
-(GC/1.3.2) and GameBoot_Init.cpp (g_backupWriteDelay, g_backupReadDesc,
-lbl_806D1118/111C) come right after and probably belong to it too; the
-compiler difference stops that join for now. Tried and not possible as is: csAnim.c +
+(it matches under GC/2.6 as well; GC/1.3.2 was not needed) and
+Backup_Shutdown followed. The copy routines read the record through three
+views; a cast per access (`*(View *)&g_backupData`) makes FrameUpdate's
+inline copy too big to inline and changes the scheduling, so
+g_backupData/g_backupShadowCopy are declared in Backup.c as the union
+BackupRecord { BackupData d; BackupWords w; FrameBackup f; } and each
+routine names its view. GameBoot_Init.cpp (g_backupWriteDelay,
+g_backupReadDesc, lbl_806D1118/111C) comes right after and probably belongs
+to it too, but it is C++ with a third copy view (BootBackup, with a virtual
+member for the 8-byte pair); not joined yet. Tried and not possible as is: csAnim.c +
 csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the
