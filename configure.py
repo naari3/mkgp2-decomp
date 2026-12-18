@@ -1003,7 +1003,7 @@ config.libs = [
             Object(Matching, "game/PlayerData.c"),
             Object(Matching, "game/KartInfoPanel.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CourseUiTables.c"),
-            Object(Matching, "game/FlowPanel.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/FlowPanel.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/clAdjustment.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/clButtonLamp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/DisplayContext.c", extra_cflags=["-use_lmw_stmw on"]),
