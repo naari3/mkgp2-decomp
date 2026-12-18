@@ -80,25 +80,6 @@ extern const unsigned int clCSSceneAttract_rodata_80363D30[309] = {
     0x00000000, 0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF,
     0x00000000, 0x00000000, 0x00000000,
 };
-static const char lbl_80364204[] = "dk_01.dat";
-static const char lbl_80364210[] = "dk_02.dat";
-static const char lbl_8036421C[] = "dk_03.dat";
-static const char lbl_80364228[] = "AT_demo_cut1.dat";
-static const char lbl_8036423C[] = "AT_demo_cut2.dat";
-static const char lbl_80364250[] = "AT_demo_cut3.dat";
-static const char lbl_80364264[] = "AT_demo_cut4.dat";
-static const char lbl_80364278[] = "AT_demo_cut5.dat";
-static const char lbl_8036428C[] = "AT_demo_cut6.dat";
-static const char lbl_803642A0[] = "AT_demo_cut7.dat";
-static const char lbl_803642B4[] = "AT_demo_cut8.dat";
-static const char lbl_803642C8[] = "AT_demo_cut10.dat";
-static const char lbl_803642DC[] = "AT_demo_cut11.dat";
-static const char lbl_803642F0[] = "AT_demo_cut13.dat";
-static const char lbl_80364304[] = "AT_demo_cut14.dat";
-static const char lbl_80364318[] = "AT_demo_cut15_1.dat";
-static const char lbl_8036432C[] = "AT_demo_cut15_2.dat";
-static const char lbl_80364340[] = "AT_demo_cut16.dat";
-static const char lbl_80364354[] = "AT_demo_cut17.dat";
 /* The attract demo's model, camera and light files, by cut. */
 extern const char *const g_attractModelFiles[29] = {
     "s01.dat",
@@ -111,25 +92,25 @@ extern const char *const g_attractModelFiles[29] = {
     "s08.dat",
     "s09.dat",
     "s10.dat",
-    lbl_80364204,
-    lbl_80364210,
-    lbl_8036421C,
-    lbl_80364228,
-    lbl_8036423C,
-    lbl_80364250,
-    lbl_80364264,
-    lbl_80364278,
-    lbl_8036428C,
-    lbl_803642A0,
-    lbl_803642B4,
-    lbl_803642C8,
-    lbl_803642DC,
-    lbl_803642F0,
-    lbl_80364304,
-    lbl_80364318,
-    lbl_8036432C,
-    lbl_80364340,
-    lbl_80364354,
+    "dk_01.dat",
+    "dk_02.dat",
+    "dk_03.dat",
+    "AT_demo_cut1.dat",
+    "AT_demo_cut2.dat",
+    "AT_demo_cut3.dat",
+    "AT_demo_cut4.dat",
+    "AT_demo_cut5.dat",
+    "AT_demo_cut6.dat",
+    "AT_demo_cut7.dat",
+    "AT_demo_cut8.dat",
+    "AT_demo_cut10.dat",
+    "AT_demo_cut11.dat",
+    "AT_demo_cut13.dat",
+    "AT_demo_cut14.dat",
+    "AT_demo_cut15_1.dat",
+    "AT_demo_cut15_2.dat",
+    "AT_demo_cut16.dat",
+    "AT_demo_cut17.dat",
 };
 extern const char lbl_803643DC[] = "at_sp_sales01.tpl";
 extern const char lbl_803643F0[] = "at_sp_sales05.tpl";
@@ -236,7 +217,7 @@ extern const char lbl_80364B78[] = "op_demo_monster_joint";
 extern const char lbl_80364B90[] = "op_demo_pacman_joint";
 extern const char lbl_80364BA8[] = "DK_demo_donkey_null_joint";
 extern const char sdata_806CF750_rodata_80364BC4[] = "DK_demo_mario_null_joint";
-static const CourseItemEvent lbl_80364BE0[7] = {
+static const CourseItemEvent kDemoItemEvents[7] = {
     {695.0f, 2, 50, 1}, {719.0f, 2, 50, 0}, {750.0f, 3, 57, 1}, {779.0f, 3, 57, 0},
     {800.0f, 4, 8, 1}, {839.0f, 4, 8, 0}, {-1.0f, -1, -1, 0},
 };
@@ -618,7 +599,7 @@ static const unsigned int clCSSceneAttract_rodata_803667A8[40] = {
     0xBF800000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
-static const DemoScriptEntry lbl_80366848[27] = {
+static const DemoScriptEntry kSprTracksEnCard[27] = {
     {clCSSceneAttract_rodata_80364C50, 0x00000000, 0x00000000},
     {clCSSceneAttract_rodata_80364C50, 0x00000002, 0x00000001},
     {clCSSceneAttract_rodata_80364CC8, 0x00000001, 0x00000000},
@@ -647,7 +628,7 @@ static const DemoScriptEntry lbl_80366848[27] = {
     {clCSSceneAttract_rodata_803667A8, 0x0000000F, 0x00000003},
     {0, 0x00000000, 0x00000000},
 };
-static const DemoScriptEntry lbl_8036698C[18] = {
+static const DemoScriptEntry kSprTracksEnNoCard[18] = {
     {clCSSceneAttract_rodata_80364C50, 0x00000000, 0x00000000},
     {clCSSceneAttract_rodata_80364C50, 0x00000002, 0x00000001},
     {clCSSceneAttract_rodata_80364CC8, 0x00000001, 0x00000000},
@@ -667,7 +648,7 @@ static const DemoScriptEntry lbl_8036698C[18] = {
     {clCSSceneAttract_rodata_80365830, 0x0000000B, 0x00000003},
     {0, 0x00000000, 0x00000000},
 };
-static const DemoScriptEntry lbl_80366A64[31] = {
+static const DemoScriptEntry kSprTracksJpCard[31] = {
     {clCSSceneAttract_rodata_80364C50, 0x00000026, 0x00000000},
     {clCSSceneAttract_rodata_80364C50, 0x0000002B, 0x00000001},
     {clCSSceneAttract_rodata_80364CC8, 0x00000027, 0x00000000},
@@ -700,7 +681,7 @@ static const DemoScriptEntry lbl_80366A64[31] = {
     {clCSSceneAttract_rodata_803667A8, 0x0000003D, 0x00000003},
     {0, 0x00000000, 0x00000000},
 };
-static const DemoScriptEntry lbl_80366BD8[30] = {
+static const DemoScriptEntry kSprTracksJpNoCard[30] = {
     {clCSSceneAttract_rodata_80364C50, 0x00000026, 0x00000000},
     {clCSSceneAttract_rodata_80364C50, 0x0000002B, 0x00000001},
     {clCSSceneAttract_rodata_80364CC8, 0x00000027, 0x00000000},
@@ -732,40 +713,40 @@ static const DemoScriptEntry lbl_80366BD8[30] = {
     {clCSSceneAttract_rodata_803667A8, 0x0000003D, 0x00000003},
     {0, 0x00000000, 0x00000000},
 };
-static const unsigned int lbl_80366D40[40] = {
+static const unsigned int kCoinSoundTable[40] = {
     0xC2807454, 0x00000000, 0xBFC2233A, 0x00000000, 0xC241E666, 0x00000000, 0xC186F41F, 0x00000000, 0xC200FAE1, 0x00000000, 0xBFC2233A, 0x00000000, 0xC178999A, 0x00000000, 0xC186F41F, 0x00000000, 0x3E5BF488, 0x00000000, 0xBFC2233A, 0x00000000, 0x41838EBF, 0x00000000, 0xC186F41F, 0x00000000, 0x420A629C, 0x00000000, 0xBFC2233A, 0x00000000, 0x424964F7, 0x00000000, 0xC186F41F, 0x00000000, 0x42852831, 0x00000000, 0xBFC2233A, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000002,
 };
-static const unsigned int lbl_80366DE0[3] = {
+static const unsigned int kTitleCamEye[3] = {
     0x00000000, 0x00000000, 0x3F800000,
 };
-static const unsigned int lbl_80366DEC[3] = {
+static const unsigned int kTitleCamUp[3] = {
     0x00000000, 0x3F800000, 0x00000000,
 };
-static const unsigned int lbl_80366DF8[3] = {
+static const unsigned int kTitleCamTarget[3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
-static const unsigned int lbl_80366E04[3] = {
+static const unsigned int kNintendoCamEye[3] = {
     0x00000000, 0x00000000, 0x3F800000,
 };
-static const unsigned int lbl_80366E10[3] = {
+static const unsigned int kNintendoCamUp[3] = {
     0x00000000, 0x3F800000, 0x00000000,
 };
-static const unsigned int lbl_80366E1C[3] = {
+static const unsigned int kNintendoCamTarget[3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
-static const unsigned int lbl_80366E28[3] = {
+static const unsigned int kNamcoCamEye[3] = {
     0x00000000, 0x00000000, 0x3F800000,
 };
-static const unsigned int lbl_80366E34[3] = {
+static const unsigned int kNamcoCamUp[3] = {
     0x00000000, 0x3F800000, 0x00000000,
 };
-static const unsigned int lbl_80366E40[3] = {
+static const unsigned int kNamcoCamTarget[3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
-static const float lbl_80366E4C[10] = {
+static const float kPairPositions[10] = {
     20.0f, 30.0f, 320.0f, 40.0f, 560.0f, 20.0f, 10.0f, 440.0f, 580.0f, 450.0f,
 };
-static const float lbl_80366E74[5] = {
+static const float kPairStartTimes[5] = {
     6.0f, 8.0f, 10.0f, 5.0f, 7.0f,
 };
 static const DemoPhase g_salesCameraKeys[10] = {
@@ -814,36 +795,25 @@ static const CourseModeInfo g_salesPages[21] = {
     {0xF0, 0x1B, 1, 1, {0, 0}, 0xF0, 0x0, "cut19"},
     {0xBE, 0x1C, 0, 0, {0, 0}, 0x0, 0x0, "cut20"},
 };
-static const char lbl_803670E8[] = "chara_mario_null_joint";
-static const char lbl_80367100[] = "chara_peach_null_joint";
-static const char lbl_80367118[] = "chara_donkey_null_joint";
-static const char lbl_80367130[] = "chara_pacman_null_joint";
-static const char lbl_80367148[] = "chara_monster_null_joint";
-static const char lbl_80367164[] = "chara_yoshi_null_joint";
-static const char lbl_8036717C[] = "chara_wario_null_joint";
-static const char lbl_80367194[] = "chara_luigi_null_joint";
-static const char lbl_803671AC[] = "chara_kinopio_null_joint";
-static const char lbl_803671C8[] = "chara_mamechi_null_joint";
-static const char lbl_803671E4[] = "chara_waluigi_null_joint";
 static const RaceKartDescR g_salesKarts[11] = {
-    {0x00000000, lbl_803670E8, 1, 1},
-    {0x00000003, lbl_80367100, 1, 1},
-    {0x00000006, lbl_80367118, 1, 1},
-    {0x00000008, lbl_80367130, 1, 1},
-    {0x0000000A, lbl_80367148, 1, 1},
-    {0x00000007, lbl_80367164, 1, 0},
-    {0x00000002, lbl_8036717C, 0, 1},
-    {0x00000001, lbl_80367194, 0, 1},
-    {0x00000005, lbl_803671AC, 0, 1},
-    {0x0000000C, lbl_803671C8, 0, 1},
-    {0x0000000B, lbl_803671E4, 0, 1},
+    {0x00000000, "chara_mario_null_joint", 1, 1},
+    {0x00000003, "chara_peach_null_joint", 1, 1},
+    {0x00000006, "chara_donkey_null_joint", 1, 1},
+    {0x00000008, "chara_pacman_null_joint", 1, 1},
+    {0x0000000A, "chara_monster_null_joint", 1, 1},
+    {0x00000007, "chara_yoshi_null_joint", 1, 0},
+    {0x00000002, "chara_wario_null_joint", 0, 1},
+    {0x00000001, "chara_luigi_null_joint", 0, 1},
+    {0x00000005, "chara_kinopio_null_joint", 0, 1},
+    {0x0000000C, "chara_mamechi_null_joint", 0, 1},
+    {0x0000000B, "chara_waluigi_null_joint", 0, 1},
 };
 static const int g_salesSpriteIds[48] = {
     0x000000D3, 0x00000139, 0x000000D4, 0x000000D7, 0x000000D8, 0x000000D6, 0x000000D1, 0x000000CF, 0x000000CE, 0x0000012D, 0x000000D0, 0x0000012C, 0x0000012E, 0x0000012F, 0x00000130, 0x000000D2, 0x00000131, 0x00000132, 0x00000133, 0x00000134, 0x00000135, 0x00000136, 0x00000137, 0x00000138, 0x000000D3, 0x00000139, 0x000000D4, 0x000000D7, 0x000000D8, 0x000000D6, 0x000000D1, 0x000000CF, 0x000000CE, 0x0000012D, 0x000000D0, 0x0000012C, 0x0000012E, 0x0000012F, 0x00000130, 0x000000D2, 0x00000131, 0x00000132, 0x00000133, 0x00000134, 0x00000135, 0x00000136, 0x00000137, 0x00000138,
 };
-static const Vec3R lbl_80367344 = {0.0f, 0.0f, 0.0f};
-static const Vec3R lbl_80367350 = {0.0f, 0.0f, -1.0f};
-static const Vec3R lbl_8036735C = {0.0f, 0.0f, 0.0f};
+static const Vec3R kSales2ZeroPos = {0.0f, 0.0f, 0.0f};
+static const Vec3R kSales2CamEye = {0.0f, 0.0f, -1.0f};
+static const Vec3R kSales2CamTarget = {0.0f, 0.0f, 0.0f};
 static inline TextPanelIds TextPanelSpriteIds() {
     TextPanelIds ids = {{316, 314, 218, 217}};
     return ids;
@@ -880,40 +850,9 @@ extern const AttractStep g_attractStatusEntries[12] = {
 };
 /* lbl_80367518: clCSSceneAttract (RTTI name, emitted by the compiler) */
 /* lbl_8036752C: clSceneInterface (RTTI name, emitted by the compiler) */
-#define lbl_80367540 "dk_demo_map.dat"
-#define lbl_80367550 "MR_highway_DEMO_A.dat"
-#define lbl_80367568 "halation.dat"
-#define lbl_80367578 "MR_highway_sun_joint"
-#define lbl_80367590 "cream_l.dat"
-#define lbl_8036759C "eff_plate_cream_s.dat"
-#define lbl_803675B4 "MAIN  BD ID %s"
-#define lbl_803675C4 "MEDIA BD ID %s"
-#define lbl_803675D4 "e_at_sp_nintendo.tpl"
-#define lbl_803675EC "at_sp_nintendo_j.tpl"
-#define lbl_80367604 "e_at_sp_namco.tpl"
-#define lbl_80367618 "at_sp_namco.tpl"
-#define lbl_80367628 "LoopCount : %d"
-#define lbl_80367638 "TaskIndex : %d"
-#define lbl_80367648 "   TaskID : %d"
-#define lbl_80367658 " TaskName : %s"
-#define lbl_80367668 "chara_pop_01_joint"
-#define lbl_8036767C "chara_pop_02_joint"
-#define lbl_80367690 "chara_pop_03_joint"
-#define lbl_803676A4 "chara_pop_04_joint"
-#define lbl_803676B8 "chara_pop_05_joint"
-#define lbl_803676CC "chara_pop_06_joint"
-#define lbl_803676E0 "chara_pop_07_joint"
-#define lbl_803676F4 "chara_pop_08_joint"
-#define lbl_80367708 "chara_pop_09_joint"
-#define lbl_8036771C "chara_pop_10_joint"
-#define lbl_80367730 "chara_pop_11_joint"
-#define lbl_80367744 "chara_pop_12_joint"
-#define lbl_80367758 "mario_coin.dat"
 /* lbl_80367768: clCSPartsTitle (RTTI name, emitted by the compiler) */
 /* lbl_80367778: clCSSceneAttract::clTaskInterface (RTTI name, emitted by the compiler) */
 /* lbl_8036779C: clCSPartsRanking (RTTI name, emitted by the compiler) */
-#define clCSSceneAttract_rodata_803677B0 "TIME ATTACK\201@RANKING"
-#define clCSSceneAttract_rodata_803677C8 "\203^\203C\203\200\203A\203^\203b\203N\201@\203\211\203\223\203L\203\223\203O"
 /* lbl_803677E4: clCSPartsNamco (RTTI name, emitted by the compiler) */
 /* lbl_803677F4: clCSPartsNintendo (RTTI name, emitted by the compiler) */
 /* sdata_806CF750_rodata_80367808: teSingleton<clMenuInput>, clMenuInput (RTTI name, emitted by the compiler) */
