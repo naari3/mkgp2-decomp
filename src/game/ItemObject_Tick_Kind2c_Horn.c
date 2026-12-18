@@ -32,7 +32,20 @@ typedef struct { float v[6]; } FloatSix;
 
 #include "game/types/ScaleKey.h"
 
-extern ScaleKey ItemObject_Tick_Kind2c_Horn_data_80421030[2][3];
+/* Scale curves of the two bell joints (frame times, -1 = unused; scales),
+ * three per horn kind (.data). */
+ScaleKey ItemObject_Tick_Kind2c_Horn_data_80421030[2][3] = {
+    {
+        { { 0.0f, 9.0f, 15.0f, -1.0f, -1.0f }, { 1.0f, 1.3f, 1.0f, 0.0f, 0.0f } },
+        { { 0.0f, 4.0f, 10.0f, 15.0f, -1.0f }, { 1.0f, 2.0f, 1.0f, 1.0f, 0.0f } },
+        { { 0.0f, 6.0f, 10.0f, 13.0f, 15.0f }, { 1.0f, 2.0f, 1.2f, 1.0f, 1.0f } },
+    },
+    {
+        { { 0.0f, 4.0f, 9.0f, 15.0f, -1.0f }, { 1.0f, 1.1f, 1.55f, 1.0f, 0.0f } },
+        { { 0.0f, 5.0f, 10.0f, 12.0f, 15.0f }, { 1.0f, 0.25f, 1.625f, 0.84f, 1.0f } },
+        { { 0.0f, 5.0f, 10.0f, 12.0f, 15.0f }, { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f } },
+    },
+};
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
