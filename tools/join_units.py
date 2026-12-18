@@ -168,7 +168,7 @@ def main():
             en = op.Elf(new)
             nat = {}
             for n, v, sh, info_ in en.syms:
-                if 0 < sh < len(en.names): nat.setdefault((en.names[sh], v), n)
+                if n and 0 < sh < len(en.names): nat.setdefault((en.names[sh], v), n)
             exn = {}
             rl = {off: en.syms[ri >> 8][0] for off, ri, add in en.relocs('extabindex')}
             ei = en.index('extabindex')
@@ -182,7 +182,7 @@ def main():
                 if u not in old: continue
                 eo = op.Elf(old[u])
                 orl = {off: eo.syms[ri >> 8][0] for off, ri, add in eo.relocs('extabindex')}
-                osym = {n: (eo.names[sh], v) for n, v, sh, info_ in eo.syms if 0 < sh < len(eo.names)}
+                osym = {n: (eo.names[sh], v) for n, v, sh, info_ in eo.syms if n and 0 < sh < len(eo.names)}
                 oex = {}
                 for off in range(0, len(eo.data('extabindex')), 12):
                     fn, tb = orl.get(off), orl.get(off + 8)

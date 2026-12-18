@@ -10199,7 +10199,7 @@
   },
   "src/game/PcbIdToIp.c": {
     "@24": "@etb_800082D8",
-    "": "@eti_800211F4",
+    "@25": "@eti_800211F4",
     "@47": "@etb_800082E0",
     "@48": "@eti_80021200"
   },
@@ -10231,13 +10231,16 @@
   },
   "src/game/SoundMgr_SE.c": {
     "@12": "@etb_8000B4CC",
-    "": "@eti_80023C48",
+    "@13": "@eti_80023C48",
     "@23": "@etb_8000B4D4",
     "@24": "@eti_80023C54",
+    "@59": "@etb_8000B4DC",
+    "@60": "@eti_80023C60",
+    "@75": "@etb_8000B4E4",
+    "@76": "@eti_80023C6C",
     "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
     "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60",
-    "@eti_80023C6C": "@etb_8000B4E4",
-    "@76": "@eti_80023C6C"
+    "@eti_80023C6C": "@etb_8000B4E4"
   },
   "src/game/PathCursor.c": {
     "@280": "@etb_800066C8",
@@ -10316,7 +10319,9 @@
   },
   "src/game/GlobalTimer.c": {
     "@22": "@etb_80008EA4",
-    "": "@eti_800219BC"
+    "@23": "@eti_800219BC",
+    "@43": "@etb_80008EAC",
+    "@44": "@eti_800219C8"
   },
   "src/game/TCPConn.c": {
     "@54": "@etb_80008E9C",
