@@ -3,7 +3,10 @@
 /* keep emit order = target section layout (do not sort). */
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int FLOAT_806cf25c;
+/* .sdata: the speed the needle's full scale stands for, and the reference
+ * speed the game sets (also the digit scale). */
+float g_tachometer_maxDisplaySpeed = 1.0f;
+float g_tachometer_maxSpeedRef = 1.0f;
 extern unsigned int g_tachometer_slideX;
 extern unsigned int g_tachometer_coinCount;
 extern unsigned int g_tachometer_coinTier;
@@ -23,7 +26,7 @@ int Tachometer_SetCoinCount(int count);
 /* --- asm function bodies (.text order = fn address order) --- */
 int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
     if (!g_tachometer_isInitialized) return 0;
-    *(float *)&FLOAT_806cf25c = value;
+    g_tachometer_maxSpeedRef = value;
     return 1;
 }
 
