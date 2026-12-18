@@ -2093,6 +2093,8 @@ game/CoinSystem.c:
 	.text       start:0x80138CE4 end:0x8013AB74
 	.rodata     start:0x8035C240 end:0x8035C678
 	.data       start:0x8048E4B8 end:0x8048E4E4
+	.bss        start:0x80677CC8 end:0x80677CD8
+	.sbss       start:0x806D1528 end:0x806D1548
 	.sdata2     start:0x806D73E8 end:0x806D7480
 
 game/csAnim.c:

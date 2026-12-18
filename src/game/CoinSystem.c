@@ -16,11 +16,14 @@
 #include "game/types/Coin.h"
 
 extern "C" {
-extern Coin *g_coinRows;
-extern int g_coinRowCount;
-extern clNormal3D *g_itemCoinModel;
-extern clNormal3D *g_marioCoinModel;
-extern clNormal3D *g_coinSparkleModel;
+clNormal3D *g_itemCoinModel;
+clNormal3D *g_marioCoinModel;
+clNormal3D *g_coinSparkleModel;
+Coin *g_coinRows;
+int g_coinRowCount;
+int g_coinSparkDelay;
+int g_coinSparkAngleIdx;
+int g_coinSparkYIdx;
 
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 HSD_JObj *Archive_GetRootJObj(void *model);
@@ -252,14 +255,9 @@ typedef float Mtx[3][4];
 
 #include "game/types/RoundResult.h"
 
-extern Coin *g_coinRows;
-extern int g_coinRowCount;
-extern int g_coinSparkDelay;
-extern int g_coinSparkAngleIdx;
-extern int g_coinSparkYIdx;
 extern unsigned char g_coinChallengeBonusPending[8];
 extern unsigned char g_raceEnded;
-extern int g_coinsCollectedBySlot[];
+int g_coinsCollectedBySlot[4];
 extern float g_randTable64[64];
 extern float g_randTable48[48];
 
@@ -687,10 +685,6 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n)
 
 extern "C" {
 void MemoryManager_Free(void *p);
-extern clNormal3D *g_itemCoinModel;
-extern clNormal3D *g_marioCoinModel;
-extern clNormal3D *g_coinSparkleModel;
-extern int g_coinRowCount;
 void CoinSystem_Shutdown(void);
 
 }
@@ -732,7 +726,6 @@ void operator delete(void *);
 #include "game/types/CoinSpawn.h"
 extern "C" {
 extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
-extern Coin *g_coinRows;
 extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 extern void *g_rankLog;
 extern int g_coinsCollectedBySlot[4];
