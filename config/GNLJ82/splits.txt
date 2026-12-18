@@ -2405,7 +2405,7 @@ game/clCSSceneTest.cpp:
 	.sdata2     start:0x806D8918 end:0x806D89E8
 
 game/autodata/rodata_8036A390.c:
-	.rodata     start:0x8036A390 end:0x8036BF90
+	.rodata     start:0x8036A390 end:0x8036A590
 
 game/MnPromptPair.cpp:
 	extab       start:0x8000FF60 end:0x8000FFA0
@@ -2416,7 +2416,7 @@ game/misc3d/Draw2D.cpp:
 	extab       start:0x8000FFA0 end:0x800101C0
 	extabindex  start:0x80025E98 end:0x80025FB8
 	.text       start:0x80167744 end:0x80169978
-	.rodata     start:0x8036BF90 end:0x8036C8B0
+	.rodata     start:0x8036A590 end:0x8036C8B0
 	.data       start:0x80490FB8 end:0x80490FDC
 	.sdata2     start:0x806D89E8 end:0x806D8A18
 
