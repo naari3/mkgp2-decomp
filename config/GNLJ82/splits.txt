@@ -1462,13 +1462,11 @@ game/PreloadEffectResources.c:
 	.text       start:0x800DEF74 end:0x800DF56C
 	.data       start:0x8041EE3C end:0x8041EEC0
 
-game/autodata/data_8041EEC0.c:
-	.data       start:0x8041EEC0 end:0x80420F28
-
 game/ShellPile.c:
 	extab       start:0x8000B4BC end:0x8000B4CC
 	extabindex  start:0x80023C30 end:0x80023C48
 	.text       start:0x800DF56C end:0x800DFC9C
+	.data       start:0x8041EEC0 end:0x80420808
 	.sdata2     start:0x806D5B60 end:0x806D5B98
 
 game/SoundMgr_SE.c:
@@ -1484,7 +1482,7 @@ game/ItemObject_Tick.c:
 	extab       start:0x8000B4EC end:0x8000B54C
 	extabindex  start:0x80023C78 end:0x80023D08
 	.text       start:0x800DFF34 end:0x800E3C30
-	.data       start:0x80420F28 end:0x80421004
+	.data       start:0x80420808 end:0x80421004
 
 game/ItemObject_Teresa.c:
 	extab       start:0x8000B54C end:0x8000B564

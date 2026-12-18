@@ -14,6 +14,69 @@
 #include "game/types/ShellHoldWork.h"
 #include "game/types/ShellPose.h"
 
+/* Held-item and shell poses (.data 0x80420808..0x80420F28). */
+ShellPose g_shellPoses[13] = {
+    { 1, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 1, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -1.0f, 0.25f, 0.1f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 2, 92, 1.2f, { -1.0f, 0.25f, 0.1f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 2, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -1.0f, 0.25f, 0.1f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 3, 203, 1.2f, { -1.2f, 0.5f, 0.0f }, { 0.0f, -60.0f, -90.0f }, { 0, 0, 0, 3, 0, 0, 0, 0xCB, 0, 0, 0, 0 }, { 1.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 4, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 110.0f, -90.0f }, { 0, 0, 0, 4, 0, 0, 0, 0xC0, 0, 0, 0, 0 }, { 0.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 5, 192, 1.2f, { -1.5f, 0.5f, 0.0f }, { 0.0f, 90.0f, -90.0f }, { 0, 0, 0, 5, 0, 0, 0, 0xC0, 0, 0, 0, 0 }, { 0.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 6, 92, 0.72f, { -2.5f, 0.5f, 0.5f }, { 0.0f, 20.0f, -90.0f }, { 0, 0, 0, 6, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { -2.5f, 0.5f, 0.5f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 7, 187, 1.0f, { -2.5f, 0.5f, 0.0f }, { 180.0f, 90.0f, 0.0f }, { 0, 0, 0, 7, 0, 0, 0, 0xBB, 0, 0, 0, 0 }, { -2.5f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 9, 187, 2.0f, { -0.5f, 0.0f, 0.4f }, { 0.0f, 150.0f, -90.0f }, { 0, 0, 0, 9, 0, 0, 0, 0xBB, 0, 0, 0, 0 }, { -0.5f, 0.0f, 0.4f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 10, 133, 1.2f, { -1.0f, 0.5f, 0.0f }, { 0.0f, -10.0f, -90.0f }, { 0, 0, 0, 0xA, 0, 0, 0, 0x85, 0, 0, 0, 0 }, { -1.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 8, 144, 1.2f, { -2.0f, 0.5f, 0.0f }, { 0.0f, 60.0f, -90.0f }, { 0, 0, 0, 8, 0, 0, 0, 0x90, 0, 0, 0, 0 }, { -2.0f, 0.5f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 11, 203, 1.2f, { 0.0f, 0.0f, 0.0f }, { 180.0f, 30.0f, 0.0f }, { 0, 0, 0, 0xB, 0, 0, 0, 0xCB, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 129, 92, 1.2f, { 0.0f, 0.0f, 0.8f }, { 0.0f, 0.0f, -90.0f }, { 0, 0, 0, 0x81, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 134, 92, 1.2f, { -0.5f, 0.5f, 1.5f }, { 0.0f, 30.0f, -90.0f }, { 0, 0, 0, 0x86, 0, 0, 0, 0x5C, 0, 0, 0, 0 }, { 0.0f, 0.0f, 0.0f }, { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 } }
+};
+Vec g_shellLerpEnds[2] = {
+    { -1.0f, 0.0f, 2.5f },
+    { -1.0f, 0.0f, 0.0f }
+};
+/* decl: HandheldPose */
+HandheldPose g_handheldItemPoses[10] = {
+    { 0, { 0 }, 1.3f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 0.0f } },
+    { 0, { 0 }, 0.5f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 1.1f, { 0.0f, 3.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 1.1f, { 0.0f, 3.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 0.8f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 120.0f, 0.0f } },
+    { 0, { 0 }, 1.1f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 1.2f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 1, { 0 }, 1.0f, { -1.5f, 1.0f, 0.0f }, { -90.0f, 0.0f, -100.0f } },
+    { 0, { 0 }, 0.4f, { 0.0f, 4.0f, 0.0f }, { 0.0f, -50.0f, 0.0f } },
+    { 0, { 0 }, 0.8f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
+};
+EffectAnchor g_effectAnchorsKind0C[10] = {
+    { 1.0f, 2.0f },
+    { 3.0f, 4.5f },
+    { 0.0f, 1.5f },
+    { 0.0f, 1.8f },
+    { 4.5f, 2.5f },
+    { 2.5f, 2.5f },
+    { 0.0f, 1.5f },
+    { 2.5f, 1.5f },
+    { 3.0f, 7.0f },
+    { 3.0f, 2.0f }
+};
+HandheldPose g_handheldPosesKind1E[6] = {
+    { 0, { 0 }, 1.0f, { 0.0f, 2.0f, 0.0f }, { 20.0f, 125.0f, 0.0f } },
+    { 0, { 0 }, 0.9f, { 0.0f, 3.5f, 0.0f }, { 20.0f, 150.0f, 0.0f } },
+    { 0, { 0 }, 0.5f, { 0.0f, 2.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
+    { 0, { 0 }, 2.5f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } },
+    { 0, { 0 }, 0.8f, { 0.0f, 0.0f, 0.0f }, { 0.0f, 150.0f, 0.0f } }
+};
+HandheldPose g_handheldPosesKind24[6] = {
+    { 0, { 0 }, 0.9f, { 0.0f, 1.5f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 0.9f, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
+    { 0, { 0 }, 1.9f, { 0.0f, 0.5f, 0.0f }, { 0.0f, 90.0f, 0.0f } },
+    { 0, { 0 }, 2.2f, { 0.0f, 0.7f, 0.0f }, { 0.0f, 180.0f, 0.0f } },
+    { 0, { 0 }, 1.0f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
+};
+ScaleCurve ItemObject_Tick_Kind29_LightAttachment_data_80420ED8 = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
+
 /* ItemObject_TickHornBlastShockwave (0x800DFF34): horn shockwave item.
  * Phase 0 shows the horn in the character's hand and fades it in, starting
  * the horn SE once it is triggered. Phase 1 grows the ring over the kart
@@ -201,7 +264,6 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
  * its scale pulses along a 4-segment keyframe curve. */
 
 extern Vec ItemObject_Tick_Kind29_LightAttachment_rodata_8032E534;
-extern ScaleCurve ItemObject_Tick_Kind29_LightAttachment_data_80420ED8;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, void *driver);
@@ -686,7 +748,6 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * per-kind offset/rotation, launches or drops it on the hold flag, then runs
  * the kind's own tick. A child effect follows the item each frame. */
 
-extern HandheldPose g_handheldPosesKind24[];
 extern void SpriteSlot_TickAnim(void *slot);
 extern void Effect_SparkSprayCompound_Init(unsigned char *self);
 extern void Effect_BindRes25_Init(unsigned char *self);
@@ -981,7 +1042,6 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * offset/rotation (kind 0x21 spins) until the release flag is set, and a
  * child effect follows it each frame. */
 
-extern HandheldPose g_handheldPosesKind1E[];
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void Effect_BindRes31or34_Init(unsigned char *self);
 #ifdef __MWERKS__
@@ -1392,8 +1452,6 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
  * (kinds 0x14/0x15 play an SE when dropped). */
 
 extern const char ItemObject_Tick_DispatchcTo15_rodata_8032E5EC[];
-extern HandheldPose g_handheldItemPoses[];
-extern EffectAnchor g_effectAnchorsKind0C[];
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 #ifdef __MWERKS__
@@ -1604,8 +1662,6 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
  * drives a trail effect with a looping SE, kind 0xB animates its chain. */
 
 extern const char lbl_8032E618[];
-extern ShellPose g_shellPoses[];
-extern Vec g_shellLerpEnds[2];
 extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);

@@ -13,7 +13,7 @@ struct ShellPilePieceDef {
 };
 
 /* How a shell-type item breaks into pieces (ShellPile_Spawn,
- * ShellPilePiece_Tick); one per item kind in ShellPile_data_8041EEC0. */
+ * ShellPilePiece_Tick); one per item kind in ShellPile.c (sPile37...). */
 typedef struct ShellPileConfig ShellPileConfig;
 struct ShellPileConfig {
     /* 0x000 */ unsigned char anim;
