@@ -1,8 +1,9 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
+ * playcamera.cpp of the original (the name in its own strings):
  * ShadowBillboard (matrix blend, setters, update/flash) and the play camera,
- * 0x8006181C..0x80064CD4.
+ * 0x8006178C..0x80064D28.
  * Tick uses native matrix and camera updates. PlayCamera_Init is the C++
  * constructor of clPlayCamera; its mangled name and the member dtors are
  * bridged to the C symbols via tools/extab_user_renames.json.
@@ -32,6 +33,50 @@ extern const float ShadowBillboard_rodata_802EE320[13][2][4] = {
 extern const float lbl_802EE4C0[3] = {1.0f, 0.7f, 0.9f};
 extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.075f, 0.075f};
 #define sCamTable ShadowBillboard_rodata_802EE320
+
+#include "game/MathInline.h"
+
+#include "game/types/ShadowBillboard.h"
+
+/* The file's first functions, 0x8006178C..0x8006181C: the destructors of
+ * the camera's shake and spin members, and the setter CarObject calls on
+ * its camera (CoinJumpFlasher_Toggle). */
+extern unsigned char g_finalLapCoinJumpEnabled;
+
+#pragma cplusplus on
+struct PCSpin {
+    unsigned char on;
+    float b0;
+    float b4;
+    PCSpin() : on(0), b0(0.0f), b4(0.0f) {}
+    ~PCSpin();
+};
+
+struct PCShake {
+    int timer;
+    int fieldBC;
+    Vec3f offset;
+    PCShake() : timer(0), fieldBC(0) {
+        offset.x = 0.0f;
+        offset.y = 0.0f;
+        offset.z = 0.0f;
+    }
+    ~PCShake();
+};
+
+#pragma exceptions on
+PCShake::~PCShake() {}
+
+PCSpin::~PCSpin() {}
+#pragma exceptions reset
+#pragma cplusplus reset
+
+void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled)
+{
+    sb->flag18 = enabled;
+    sb->flag19 = 1;
+    g_finalLapCoinJumpEnabled = sb->flag18;
+}
 
 /* Matrix blend toward a target, 0x8006181C..0x80061918. */
 
@@ -840,25 +885,6 @@ struct PCVec3 {
 
 #include "game/types/PCMtxBuf.h"
 
-struct PCSpin {
-    unsigned char on;
-    float b0;
-    float b4;
-    PCSpin() : on(0), b0(0.0f), b4(0.0f) {}
-    ~PCSpin();
-};
-
-struct PCShake {
-    int timer;
-    int fieldBC;
-    Vec3f offset;
-    PCShake() : timer(0), fieldBC(0) {
-        offset.x = 0.0f;
-        offset.y = 0.0f;
-        offset.z = 0.0f;
-    }
-    ~PCShake();
-};
 
 struct clPlayCamera {
     unsigned char active;
