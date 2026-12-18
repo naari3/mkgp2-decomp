@@ -462,15 +462,10 @@ game/InputCmd.cpp:
 game/autodata/sdata2_806D2978.c:
 	.sdata2     start:0x806D2978 end:0x806D299C
 
-game/EffectState.cpp:
-	extab       start:0x80007764 end:0x80007774
-	extabindex  start:0x80020990 end:0x800209A8
-	.text       start:0x8005B118 end:0x8005B288
-
 game/EffectSteering.c:
-	extab       start:0x80007774 end:0x80007B4C
-	extabindex  start:0x800209A8 end:0x80020BA0
-	.text       start:0x8005B288 end:0x8005D954
+	extab       start:0x80007764 end:0x80007B4C
+	extabindex  start:0x80020990 end:0x80020BA0
+	.text       start:0x8005B118 end:0x8005D954
 	.rodata     start:0x802EDDC4 end:0x802EDEF8
 	.data       start:0x803F99E0 end:0x803F9C60
 	.sdata      start:0x806CEE58 end:0x806CEEA0
