@@ -6190,21 +6190,7 @@
     "Update__24clEnemyThinkBoxGrandPrixFv": "AI_UpdatePerFrameState",
     "__dt__11AISystemBoxFv": "AISystemBox_Dtor",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "AI_DecideAndUseItem_PairTracking_p4": "AI_DecideAndUseItem_PairTracking",
-    "KartController_GetRenderObj_p5": "KartController_GetRenderObj",
-    "KartController_GetRenderObj_p7": "KartController_GetRenderObj",
-    "CarObject_GetRenderObj_p7": "CarObject_GetRenderObj",
-    "CarObject_GetRenderObj_p8": "CarObject_GetRenderObj",
-    "AI_CalcItemSpeedBonus_p9": "AI_CalcItemSpeedBonus",
-    "AI_UpdateItemUseLogic_p9": "AI_UpdateItemUseLogic",
-    "PSVECSquareDistance_p11": "PSVECSquareDistance",
-    "GetKartTuningGPSpeedParams_p11": "GetKartTuningGPSpeedParams",
-    "PathFollower_EnsureGlobalAlloc_p13": "PathFollower_EnsureGlobalAlloc",
-    "fn_801DE1B0_p16": "clEnemyParam4Player_Get",
-    "KartController_GetRenderObj_p16": "KartController_GetRenderObj",
-    "ThinkBox_Create_p16": "ThinkBox_Create",
-    "MemoryManager_TimedFree_p17": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/objview/clRBShootingStar.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
