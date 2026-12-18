@@ -17,8 +17,8 @@ const float lbl_806DCB58 = 0.05f;
 const float lbl_806DCB5C = 0.8f;
 const double lbl_806DCB60 = 4503601774854144.0;
 const double lbl_806DCB68 = 4503601774854144.0;
-const float lbl_806DCB70 = 0.3f;
-const float lbl_806DCB74 = 0.6f;
+const float value0_3 = 0.3f;
+const float value0_6 = 0.6f;
 const float lbl_806DCB78 = 0.5f;
 const double i2fMagic = 4503601774854144.0;
 

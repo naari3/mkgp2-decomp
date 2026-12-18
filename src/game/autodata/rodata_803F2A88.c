@@ -6,11 +6,11 @@
 #include "game/autodata.h"
 
 
-const float sndSqrt_rodata_803F2A88[3] = {
+const float sqrtConsts[3] = {
     3.0f, 0.5f, 0.0f
 };
 /* element type read off the values (all floats), not from code */
-const float sndCos_rodata_803F2A94[9] = {
+const float _sinConsts[9] = {
     -0.16666667f, 0.008333332f, -0.000198409f, 2.7526e-06f, 0.63661975f, 1.5707964f, 0.0f, 2.39e-08f,
     0.0f
 };

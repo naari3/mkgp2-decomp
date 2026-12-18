@@ -7,7 +7,7 @@
 
 
 /* element type read off the values (all small integers), not from code */
-int sndRand_data_806D0C58[2] = {
+int last_rnd[2] = {
     1, 0
 };
 
