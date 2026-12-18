@@ -1000,7 +1000,7 @@ game/texPalette.cpp:
 	.sdata2     start:0x806D33A0 end:0x806D33A8
 
 game/autodata/sdata2_806D33A8.c:
-	.sdata2     start:0x806D33A8 end:0x806D4748
+	.sdata2     start:0x806D33A8 end:0x806D34B0
 
 game/OSAlloc_Game.c:
 	extab       start:0x800092E8 end:0x800092F0
@@ -1075,6 +1075,10 @@ game/ItemEffectBus.c:
 	extabindex  start:0x80021ECC end:0x80021F68
 	.text       start:0x8009107C end:0x80091FD4
 	.data       start:0x803FF4E0 end:0x803FFDF0
+	.sdata2     start:0x806D34B0 end:0x806D3578
+
+game/autodata/sdata2_806D3578.c:
+	.sdata2     start:0x806D3578 end:0x806D4748
 
 game/Sci2Card_PollAndAdvanceState.c:
 	extab       start:0x80009428 end:0x80009430
@@ -2536,7 +2540,7 @@ game/resultscene/resultscene.cpp:
 	.sdata2     start:0x806D8650 end:0x806D8798
 
 game/autodata/sdata2_806D8798.c:
-	.sdata2     start:0x806D8798 end:0x806D8A30
+	.sdata2     start:0x806D8798 end:0x806D89E8
 
 game/autodata/sdata_806CF908.c:
 	.sdata      start:0x806CF908 end:0x806CF920
@@ -2609,6 +2613,10 @@ game/misc3d/Draw2D.cpp:
 	.text       start:0x80167744 end:0x80169978
 	.rodata     start:0x8036BF90 end:0x8036C8B0
 	.data       start:0x80490FB8 end:0x80490FDC
+	.sdata2     start:0x806D89E8 end:0x806D8A18
+
+game/autodata/sdata2_806D8A18.c:
+	.sdata2     start:0x806D8A18 end:0x806D8A30
 
 game/Rumble.cpp:
 	extab       start:0x800101C0 end:0x800101D8
@@ -2703,9 +2711,6 @@ game/DebrisBurst.cpp:
 	.rodata     start:0x8036D690 end:0x8036D728
 	.sdata2     start:0x806D8B70 end:0x806D8BA8
 
-game/autodata/sdata2_806D8BA8.c:
-	.sdata2     start:0x806D8BA8 end:0x806D8BD0
-
 game/mapeffect/clKPChara.cpp:
 	extab       start:0x800105C4 end:0x80010628
 	extabindex  start:0x800262E8 end:0x8002633C
@@ -2713,6 +2718,7 @@ game/mapeffect/clKPChara.cpp:
 	.rodata     start:0x8036D728 end:0x8036D91C
 	.data       start:0x80491150 end:0x80491200
 	.sdata      start:0x806CFA50 end:0x806CFA78
+	.sdata2     start:0x806D8BA8 end:0x806D8BD0
 
 game/autodata/data_80491200.c:
 	.data       start:0x80491200 end:0x80491230
@@ -3190,7 +3196,7 @@ game/clFlowTitle_PollEntry.cpp:
 	.sdata2     start:0x806D9878 end:0x806D9880
 
 game/autodata/sdata2_806D9880.c:
-	.sdata2     start:0x806D9880 end:0x806D9ED8
+	.sdata2     start:0x806D9880 end:0x806D9AF0
 
 game/clFlowTitle.cpp:
 	extab       start:0x80012C04 end:0x80012C38
@@ -3236,6 +3242,10 @@ game/clFlowClass.cpp:
 	.rodata     start:0x8039A5A0 end:0x8039AA3A
 	.data       start:0x8049AA00 end:0x8049AA54
 	.sdata      start:0x806CFDB0 end:0x806CFDC0
+	.sdata2     start:0x806D9AF0 end:0x806D9B58
+
+game/autodata/sdata2_806D9B58.c:
+	.sdata2     start:0x806D9B58 end:0x806D9ED8
 
 game/clFlowChara.cpp:
 	extab       start:0x80013E64 end:0x80013FE0

@@ -75,7 +75,6 @@ void *dtor_80091284(void *bus, short deleting)
 /* keep emit order = target section layout (do not sort). */
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int lbl_806D34B0;
 
 /* --- function index (1 fns, .text 0x800912C0..0x80091300) ---
  * [  0] 0x800912C0 size:0x40    global ItemEffectBus_Init
@@ -100,6 +99,43 @@ void ItemEffectBus_Init(ItemEffectBus *bus, void *driver)
     bus->tornadoCooldown = 0;
 }
 
+/* The effect masks and event bits the functions below use, in pool order
+ * (.sdata2 0x806D34B8..0x806D3578; Init's 0.0f in front of them shows that
+ * they are defined here, after it).
+ * ASSUMED: the four 32-bit values are read from memory in
+ * ItemEffectBus_ApplyItemEventClear, which a visible `const unsigned int`
+ * is not (the compiler folds it into `li`), and a constant defined after its
+ * use lands in .sdata. A one-member struct gives the load; what the
+ * original type was is not known. */
+typedef struct ItemEventBits { unsigned int bits; } ItemEventBits;
+
+const ItemEffectMask lbl_806D34B8 = 0x6003AULL;
+const ItemEffectMask lbl_806D34C0 = 0x0ULL;
+const ItemEffectMask lbl_806D34C8 = 0x0ULL;
+const ItemEffectMask lbl_806D34D0 = 0x0ULL;
+const ItemEffectMask lbl_806D34D8 = 0x1000004000A0000ULL;
+const ItemEffectMask lbl_806D34E0 = 0x180300004C0ULL;
+const ItemEffectMask lbl_806D34E8 = 0x0ULL;
+const ItemEffectMask lbl_806D34F0 = 0x2700000ULL;
+const ItemEventBits lbl_806D34F8 = { 0x1 };
+const ItemEventBits lbl_806D34FC = { 0x80 };
+const ItemEventBits lbl_806D3500 = { 0x20 };
+const ItemEventBits lbl_806D3504 = { 0x10 };
+const ItemEffectMask lbl_806D3508 = 0x0ULL;
+const ItemEffectMask lbl_806D3510 = 0x40ULL;
+const ItemEffectMask lbl_806D3518 = 0x0ULL;
+const ItemEffectMask lbl_806D3520 = 0x1000ULL;
+const ItemEffectMask lbl_806D3528 = 0x1000000ULL;
+const ItemEffectMask lbl_806D3530 = 0x400ULL;
+const ItemEffectMask lbl_806D3538 = 0x4000000ULL;
+const ItemEffectMask lbl_806D3540 = 0x10000000ULL;
+const ItemEffectMask lbl_806D3548 = 0x200000000000ULL;
+const ItemEffectMask lbl_806D3550 = 0x800000000000ULL;
+const ItemEffectMask lbl_806D3558 = 0x400000000000ULL;
+const ItemEffectMask lbl_806D3560 = 0x1000000000000ULL;
+const ItemEffectMask lbl_806D3568 = 0x40000000000ULL;
+const ItemEffectMask lbl_806D3570 = 0x10000ULL;
+
 /* === extracted from auto_ItemEffectBus_ClearB_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -110,14 +146,6 @@ void ItemEffectBus_Init(ItemEffectBus *bus, void *driver)
 
 
 /* --- extern decls: sda21-referenced data (64-bit mask constants) --- */
-extern const ItemEffectMask lbl_806D34B8;
-extern const ItemEffectMask lbl_806D34C0;
-extern const ItemEffectMask lbl_806D34C8;
-extern const ItemEffectMask lbl_806D34D0;
-extern const ItemEffectMask lbl_806D34D8;
-extern const ItemEffectMask lbl_806D34E0;
-extern const ItemEffectMask lbl_806D34E8;
-extern const ItemEffectMask lbl_806D34F0;
 
 /* --- function index (1 fns, .text 0x80091300..0x800913F8) ---
  * [  0] 0x80091300 size:0xF8    global ItemEffectBus_ClearByTable8
@@ -194,11 +222,6 @@ void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *bus, float x, float y, fl
 
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int lbl_806D34B0;
-extern const unsigned int lbl_806D34F8;
-extern const unsigned int lbl_806D34FC;
-extern const unsigned int lbl_806D3500;
-extern const unsigned int lbl_806D3504;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -273,12 +296,12 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case 0x5C:
     case 0x5D:
     case 0x8D:
-        bits = lbl_806D34F8; break;
+        bits = lbl_806D34F8.bits; break;
     case 0x3C:
     case 0x71:
     case 0x72:
     case 0x73:
-        bits = lbl_806D34FC; break;
+        bits = lbl_806D34FC.bits; break;
     case 0xC:
     case 0xD:
     case 0xE:
@@ -306,13 +329,13 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case 0x28:
     case 0x8B:
     case 0x91:
-        bits = lbl_806D3500; break;
+        bits = lbl_806D3500.bits; break;
     case 0x1A:
     case 0x23:
         KartDriver_SetFlag2B1(bus->driver, 0);
         /* `|=` (bits is still 0 here), not `=`: the load goes through a temporary that
          * takes r0, so the zero above is `li r4` (regalloc_patterns 125). */
-        bits |= lbl_806D3500; break;
+        bits |= lbl_806D3500.bits; break;
     case 0x1:
     case 0x2:
     case 0x3:
@@ -349,7 +372,7 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case 0x11C:
     case 0x121:
         bus->timer28 = 0.0f;
-        bits = lbl_806D3504; break;
+        bits = lbl_806D3504.bits; break;
     case 0x59:
         ItemEffectBus_ClearMaskI(bus, 0x800000ULL);
         break;
@@ -601,19 +624,6 @@ int ItemEffectBus_ArmTornadoAndQuery(ItemEffectBus *bus)
 
 
 /* --- extern decls: sda21-referenced data (64-bit mask constants) --- */
-extern const ItemEffectMask lbl_806D3508;
-extern const ItemEffectMask lbl_806D3510;
-extern const ItemEffectMask lbl_806D3518;
-extern const ItemEffectMask lbl_806D3520;
-extern const ItemEffectMask lbl_806D3528;
-extern const ItemEffectMask lbl_806D3530;
-extern const ItemEffectMask lbl_806D3538;
-extern const ItemEffectMask lbl_806D3540;
-extern const ItemEffectMask lbl_806D3548;
-extern const ItemEffectMask lbl_806D3550;
-extern const ItemEffectMask lbl_806D3558;
-extern const ItemEffectMask lbl_806D3560;
-extern const ItemEffectMask lbl_806D3568;
 
 /* --- function index (1 fns, .text 0x80091B9C..0x80091E40) ---
  * [  0] 0x80091B9C size:0x2A4   global ItemEffectBus_ApplyItemConfirm
@@ -762,7 +772,6 @@ void ItemEffectBus_OrMask(ItemEffectBus *bus, ItemEffectMask mask)
 /* refine if the real prototype matters for header consumers. */
 
 
-extern const ItemEffectMask lbl_806D3570;
 
 /* --- forward decls --- */
 void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus);
@@ -813,7 +822,6 @@ void ItemEffectBus_SnapshotAndClearSpawnFlags(ItemEffectBus *bus)
 
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int lbl_806D34B0;
 
 /* --- function index (1 fns, .text 0x80091F58..0x80091FD4) ---
  * [  0] 0x80091F58 size:0x7C    global ItemEffectBus_SnapshotAndFullReset

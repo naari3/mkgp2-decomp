@@ -44,6 +44,15 @@ static inline unsigned int PackColor(unsigned char r, unsigned char g, unsigned 
     return ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
 }
 
+/* ASSUMED: a function the linker dropped. The unit's literal pool starts
+ * with 640.0f and 480.0f (DrawScreenFill's sprite size) ahead of the
+ * clock-digit constants, so something that sized a ResCtrl to the screen
+ * was generated in front of Time_GetClockDigit. Its name and exact body are
+ * not known. */
+void Draw2D_SetScreenSize(ResCtrl *r) {
+    r->SetSize(640.0f, 480.0f);
+}
+
 extern "C" {
 
 int Time_GetClockDigit(unsigned int digit, float t) {

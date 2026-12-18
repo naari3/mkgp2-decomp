@@ -2093,6 +2093,21 @@ labels with #defines; plain literals now) and mapobject.
 - CourseMarker.cpp: the target pool begins 1.0f, 0.0f (the constructor's
   clNormal3D_SetScale arguments, reversed) although the constructor is after
   Draw and Update in the text; not explained.
+- **"text differs" after own_pool, two loads swapped:** `t = frame + 1.0f;
+  frame = t;` with a literal loads the constant first; the target (field
+  first) comes back with the compound form `t = (frame += 1.0f);`
+  (clRBBubble, clKPChara: all four frame steps).
+- **`1.0f * r + 0.0f` folds away** once the labels become literals; inside an
+  inline helper with the constants as arguments it does not (clWCBlossom:
+  VelocityRandom/SpinRandom/PhaseRandom next to the existing PositionRandom).
+- **Probe results for the string/float order** (GC/2.6, -rostr): a string is
+  pooled when its statement is built, a float constant when its load is
+  generated. A float computed in an earlier statement into a local that is
+  used more than once pools before a later statement's string (`z = x * 4.0f;
+  Draw(l, "D", z, z, a)` gives 4.0, "D"); used once, the computation is
+  folded into the call and pools after the string. An inline wrapper around
+  the call changes nothing. So the target's `388.0, "5/5"` points at a value
+  the original computed ahead of the call and used again; not found yet.
 
 ### "padding inside the pool" is not a dead end (2026-12-18)
 
@@ -2109,3 +2124,25 @@ before the member; the target loads the member first. A local
 gives the target order. Same for `obj->turnBlend + 0.045f`. PCBCheck.c had
 leftover `#define lbl_X lbl_X` aliases from old merges; they only blocked the
 tool.
+
+### ItemEffectBus.c, ShadowBillboard.c (2026-12-18)
+
+- ItemEffectBus.c owns 0x806D34B0..0x806D3578. The pool is Init's 0.0f and
+  then named constants, so they are defined in the file right after
+  ItemEffectBus_Init: `const ItemEffectMask` (unsigned long long, always
+  read from memory) and four 32-bit event bits. Those four are the open
+  point: a visible `const unsigned int` is folded into `li`, a constant
+  defined after its use goes to .sdata, and the target reads them from
+  .sdata2. A one-member struct does that (ASSUMED, in the source). The
+  objects still carry their `lbl_` names; `lbl_806D34B0` was never an
+  `unsigned int`, it is the 0.0f literal.
+- ShadowBillboard.c: 25 `extern unsigned int lbl_...` lines named pool
+  entries nothing in the file uses (the code already has literals); removed.
+  With every label a literal the pool is still out of order. Target:
+  0.5f, 1, -1, 0, 0.1, deg-to-rad double, then 70, 0.6, the square root's
+  doubles, then 180, pi double, 15, 90, and only then 0.05 ... Ours starts
+  with 70, 0.6 (the first function) and has 180/pi/15/90 and the first group
+  spread further back. So one function that uses all of the first three
+  groups is generated first in the original, or a dropped one stands in
+  front (it would need 0.5f, 1, -1, 0, 0.1, deg-to-rad AND explain why
+  180/pi/15/90 come early). Not solved.

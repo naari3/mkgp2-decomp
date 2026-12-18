@@ -159,31 +159,6 @@ extern unsigned int g_longRoundFlag;
 extern unsigned int g_reverseRoundFlag;
 extern unsigned int g_roundIndex;
 extern unsigned int PlayCamera_Init_data_806CEEF0;
-extern unsigned int lbl_806D2B68;
-extern unsigned int lbl_806D2B70;
-extern unsigned int lbl_806D2B80;
-extern unsigned int lbl_806D2B90;
-extern unsigned int lbl_806D2B98;
-extern unsigned int lbl_806D2BA0;
-extern unsigned int lbl_806D2BA8;
-extern unsigned int lbl_806D2BB0;
-extern unsigned int lbl_806D2BB4;
-extern unsigned int lbl_806D2BB8;
-extern unsigned int lbl_806D2BBC;
-extern unsigned int lbl_806D2BC0;
-extern unsigned int lbl_806D2BC4;
-extern unsigned int lbl_806D2BC8;
-extern unsigned int lbl_806D2BDC;
-extern unsigned int lbl_806D2BE0;
-extern unsigned int lbl_806D2BE4;
-extern unsigned int lbl_806D2BE8;
-extern unsigned int lbl_806D2BEC;
-extern unsigned int lbl_806D2BF0;
-extern unsigned int lbl_806D2BF4;
-extern unsigned int lbl_806D2BF8;
-extern unsigned int lbl_806D2BFC;
-extern unsigned int lbl_806D2C00;
-extern unsigned int lbl_806D2C08;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
