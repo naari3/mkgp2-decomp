@@ -3,6 +3,43 @@
 
 extern struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 
+#include "game/types/RaceContextSlot.h"
+
+extern void ItemObject_SetByte18c(struct ItemObject *item, int val);
+extern RaceContextSlot *GetRaceContextPtr(void);
+extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int idx);
+extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
+                                               Vec *out, float magnitude);
+
+/* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
+ * 8.0, -1.0, 1.0, 10.0. The first three are the ones of the launch step of
+ * ISESlot_FrameUpdate, in its order, and they come in front of the two of
+ * ItemSpawner_TimedRemapAndSpawn, the first function of the text and of the
+ * exception table. So a function with the launch step was generated here
+ * and left no code: nobody calls it and the linker drops it. In the original
+ * this was probably the same function FrameUpdate expands; under
+ * -inline noauto no single definition is both expanded and generated here
+ * (tried: inline, extern inline, __inline, a prototype in front, always_inline;
+ * with auto-inlining on, FrameUpdate swallows TimedRemapAndSpawn too). */
+void ISESlot_Launch(ISESlot *self) {
+    Vec tmp;
+    Vec vec;
+
+    self->timer = 0.0f;
+    if (self->typeId != 0x12) {
+        ISE_ScaleColumnDirectionByMagnitude(
+            RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
+            self->target, &vec, 8.0f);
+        if (self->state == 6) {
+            vec.x *= -1.0f;
+            vec.y *= -1.0f;
+            vec.z *= -1.0f;
+        }
+        tmp = vec;
+        ItemObject_WriteVec3At0x190To(self->item, &tmp);
+    }
+}
+
 static inline int remap_item(int id) {
     int result = id;
 
@@ -116,9 +153,6 @@ unsigned char ISESlot_IsActive(ISESlot *slot)
 
 #include "game/types/RaceContextSlot.h"
 
-extern const float lbl_806D26C8;
-extern const float lbl_806D26CC;
-extern const float lbl_806D26D0;
 
 extern void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot);
 extern void ItemObject_SetByte18c(struct ItemObject *item, int val);
@@ -141,7 +175,7 @@ int ISESlot_FrameUpdate(ISESlot *self) {
         break;
     case 1:
         if (self->pending != 0) {
-            self->timer = lbl_806D26C8;
+            self->timer = 0.0f;
             if (self->typeId == 0x12) {
                 if (self->item != 0) {
                     ItemObject_SetByte18c(self->item, 2);
@@ -151,11 +185,11 @@ int ISESlot_FrameUpdate(ISESlot *self) {
             } else {
                 ISE_ScaleColumnDirectionByMagnitude(
                     RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
-                    self->target, &vec, lbl_806D26CC);
+                    self->target, &vec, 8.0f);
                 if (self->state == 6) {
-                    vec.x *= lbl_806D26D0;
-                    vec.y *= lbl_806D26D0;
-                    vec.z *= lbl_806D26D0;
+                    vec.x *= -1.0f;
+                    vec.y *= -1.0f;
+                    vec.z *= -1.0f;
                 }
                 tmp = vec;
                 ItemObject_WriteVec3At0x190To(self->item, &tmp);
@@ -226,7 +260,7 @@ void *ISESlot_Dtor(ISESlot *self, short freeFlag);
 typedef struct CoinJumpFlasher_Partial CoinJumpFlasher_Partial;
 void CoinJumpFlasher_Toggle(CoinJumpFlasher_Partial *self);
 
-/* Literal zero is externalized to lbl_806D26C8 by postprocess_sdata2. */
+/* Literal zero is externalized to 0.0f by postprocess_sdata2. */
 int ISESlot_Init(ISESlot *self, struct KartDriver *owner, int mode, int ownerSlot, int type) {
     if (self->active == 1) {
         return 0;
