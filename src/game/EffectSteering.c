@@ -206,12 +206,6 @@ float Saturate_Double(float v, float lo, float hi);
 int Clamp_Int(int v, int lo, int hi);
 int abs(int v);
 
-extern const float lbl_806D297C; /* 0.0f */
-extern const float lbl_806D2984; /* 0.7f */
-extern const float lbl_806D2988; /* 1.0f */
-extern const float lbl_806D2990; /* 0.01f */
-extern const float lbl_806D2994; /* -0.01f */
-extern const float lbl_806D2998; /* 1000.0f */
 }
 
 /* The owner's three small functions, 0x8005B118..0x8005B288 (they were the
@@ -298,14 +292,8 @@ extern "C" void *StrPcb_GetInstance(void);
 extern "C" float StrPcb_GetIntensityScale(void *pcb);
 extern "C" void KartItem_SetStrPcbCmd2dFromFloat(void *kart, float value);
 extern "C" void KartItem_SetStrPcbCmd2eFromFloat(void *kart, float value);
-extern "C" const float lbl_806D2984;
-extern "C" const float lbl_806D2988;
 
 /* --- extern decls: sda21-referenced data --- */
-extern "C" const float lbl_806D2978;
-extern "C" const float lbl_806D297C;
-extern "C" char lbl_806D298C;
-extern "C" const float lbl_806D2980;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -411,7 +399,7 @@ extern "C" int EffectSteering_InitForDelay(EffectSteeringScale *self, int sample
 reset_delay:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset_delay:
@@ -439,7 +427,7 @@ selected_delay:
 void clActionDelay::Reset() { /* 0x8005B43C size:0x54 */
     ESCtor *s = owner;
     KartItem_ResetStrPcbToIdle(s->owner);
-    s->out48 = *(float *)&lbl_806D297C;
+    s->out48 = 0.0f;
     ring.writeIndex = 0;
     ring.readIndex = 0;
     ring.remaining = 0;
@@ -462,7 +450,7 @@ extern "C" int EffectSteering_InitForScale(EffectSteeringScale *self, float dura
 reset:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset:
@@ -502,7 +490,7 @@ extern "C" int EffectSteering_InitForShake(EffectSteeringScale *self, float dura
 reset:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset:
@@ -525,7 +513,7 @@ selected:
     shake->reset();
     shake->amp = value;
     shake->out = final_value;
-    shake->period = (int)(lbl_806D2980 * (lbl_806D2978 * cycle));
+    shake->period = (int)(2.0f * (60.0f * cycle));
     half = shake->period / 2;
     if (shake->step > 0) {
         if (shake->end >= shake->start) goto shake_reset;
@@ -566,7 +554,7 @@ void clActionShake::Reset() { /* 0x8005B880 size:0x4C */
     accum = zero;
     s = owner;
     KartItem_ResetStrPcbToIdle(s->owner);
-    s->out48 = *(float *)&lbl_806D297C;
+    s->out48 = 0.0f;
 }
 
 
@@ -596,7 +584,7 @@ extern "C" int EffectSteering_InitForSplit(EffectSteeringScale *self, int value,
 reset_split:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset_split:
@@ -638,7 +626,7 @@ typedef struct ActionSplitResetState {
 void clActionSplit::Reset() { /* 0x8005BAB0 size:0x50 */
     ESCtor *s = owner;
     KartItem_ResetStrPcbToIdle(s->owner);
-    s->out48 = *(float *)&lbl_806D297C;
+    s->out48 = 0.0f;
     value = 0;
     timer = 0;
 }
@@ -670,7 +658,7 @@ extern "C" int EffectSteering_InitForViscosity(EffectSteeringScale *self, float 
 reset_viscosity:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset_viscosity:
@@ -715,7 +703,7 @@ extern "C" int EffectSteering_InitForViscosity_Uniform(EffectSteeringScale *self
 reset_uniform:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset_uniform:
@@ -735,7 +723,7 @@ no_reset_uniform:
 selected_uniform:
     if (!ok) return 0;
     input = (EffectInputViscosity *)self->inputs[2];
-    zero = *(float *)&lbl_806D297C;
+    zero = 0.0f;
     input->value = uniform_value;
     input->hi = uniform_value;
     input->lo = uniform_value;
@@ -758,7 +746,7 @@ extern "C" int EffectSteering_InitForVibrate_Sub(EffectSteeringScale *self, floa
 reset_vibrate_sub:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset_vibrate_sub:
@@ -801,7 +789,7 @@ done_vibrate_sub:
 void clActionVibrate::Reset() { /* 0x8005C0C4 size:0x38 */
     ESCtor *s = owner;
     KartItem_ResetStrPcbToIdle(s->owner);
-    s->out48 = *(float *)&lbl_806D297C;
+    s->out48 = 0.0f;
 }
 
 
@@ -823,7 +811,7 @@ extern "C" int EffectSteering_InitForVibrate(EffectSteeringScale *self, float du
 reset_vibrate:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset_vibrate:
@@ -845,7 +833,7 @@ selected_vibrate:
     input = (EffectInputVibrate *)self->inputs[1];
     input->reset();
     input->amp = value;
-    input->frames = (int)(lbl_806D2978 * input_duration);
+    input->frames = (int)(60.0f * input_duration);
     input_end = input->frames;
     if (input->step > 0) {
         if (input->end >= input->start) goto reset_input_vibrate;
@@ -858,7 +846,7 @@ reset_input_vibrate:
     input->step = 1;
     input->active = 1;
 done_input_vibrate:
-    DebugPrintf(&lbl_806D298C, value);
+    DebugPrintf("%f\n", value);
     return 1;
 }
 
@@ -876,7 +864,7 @@ extern "C" int EffectSteering_InitForLock(EffectSteeringScale *self, float durat
 reset_lock:
     self->start = 0;
     self->current = self->start;
-    self->end = (int)(lbl_806D2978 * duration);
+    self->end = (int)(60.0f * duration);
     self->step = 1;
     self->active = 1;
 no_reset_lock:
@@ -904,7 +892,7 @@ selected_lock:
 void clActionLock::Reset() {
     ESCtor *s = owner;
     KartItem_ResetStrPcbToIdle(s->owner);
-    s->out48 = *(float *)&lbl_806D297C;
+    s->out48 = 0.0f;
 }
 
 ESDtor::~ESDtor()
@@ -928,7 +916,7 @@ ESCtor::ESCtor(void *p, unsigned char m)
       viscosity(this), vibrate(this), lock(this), range(this)
 {
     delay = new clActionDelay(this, 13);
-    out44 = lbl_806D297C;
+    out44 = 0.0f;
 }
 inline unsigned char clActionSplit::SetValue(int v)
     {
@@ -940,7 +928,7 @@ inline unsigned char clActionSplit::SetValue(int v)
         return grew;
     }
 void clActionDelay::Step() {
-    volatile float out = lbl_806D297C;
+    volatile float out = 0.0f;
 
     ring.Pop((float *)&out);
     ring.Push(owner->owner->speed);
@@ -949,7 +937,7 @@ void clActionDelay::Step() {
 void clActionScale::Reset() {
     ESCtor *s = owner;
     KartItem_ResetStrPcbToIdle(s->owner);
-    s->out48 = lbl_806D297C;
+    s->out48 = 0.0f;
 }
 void clActionScale::Step() {
     owner->out44 = scale * owner->Speed();
@@ -957,14 +945,14 @@ void clActionScale::Step() {
 void clActionInputViscosity::Reset() {
     ESCtor *s = owner;
     KartItem_ResetStrPcbToIdle(s->owner);
-    s->out48 = lbl_806D297C;
+    s->out48 = 0.0f;
 }
 void clActionInputViscosity::Step() {
-    value = Saturate_Double(value + (target > value ? lbl_806D2990 : lbl_806D2994),
+    value = Saturate_Double(value + (target > value ? 0.01f : -0.01f),
                                   lo, hi);
     ESCmd2e(owner, value);
     owner->out44 = owner->owner->speed;
-    owner->out48 = lbl_806D297C;
+    owner->out48 = 0.0f;
     ESCmd2d(owner, out);
 }
 void clActionShake::Step() {
@@ -994,7 +982,7 @@ void clActionShake::Step() {
     ESCmd2d(owner, out);
 }
 void clActionSplit::Step() {
-    float k = lbl_806D2998;
+    float k = 1000.0f;
     ESCtor *s = owner;
     float speed = s->owner->speed;
     int t = k * speed;
@@ -1004,13 +992,13 @@ void clActionSplit::Step() {
         int n = t / q;
         s->out44 = (float)(n * q) / k;
     } else {
-        s->out44 = lbl_806D297C;
+        s->out44 = 0.0f;
     }
     if (SetValue(Clamp_Int(speed * steps, -steps, steps)) == 1) {
         timer = 2;
-        ESCmd2e(owner, lbl_806D297C);
-        owner->out48 = lbl_806D297C;
-        ESCmd2d(owner, lbl_806D297C);
+        ESCmd2e(owner, 0.0f);
+        owner->out48 = 0.0f;
+        ESCmd2d(owner, 0.0f);
     }
     if (timer > 0) {
         timer--;
@@ -1018,16 +1006,16 @@ void clActionSplit::Step() {
             timer = 0;
             s = owner;
             KartItem_ResetStrPcbToIdle(s->owner);
-            s->out48 = lbl_806D297C;
-            ESCmd2d(owner, lbl_806D2984);
-            ESCmd2e(owner, lbl_806D2988);
+            s->out48 = 0.0f;
+            ESCmd2d(owner, 0.7f);
+            ESCmd2e(owner, 1.0f);
         }
     }
 }
 void clActionViscosity::Reset() {
     ESCtor *s = owner;
     KartItem_ResetStrPcbToIdle(s->owner);
-    s->out48 = lbl_806D297C;
+    s->out48 = 0.0f;
 }
 void clActionViscosity::Step() {
     float v = value + vel;
@@ -1043,7 +1031,7 @@ void clActionViscosity::Step() {
     }
     ESCmd2e(owner, value);
     owner->out44 = owner->owner->speed;
-    owner->out48 = lbl_806D297C;
+    owner->out48 = 0.0f;
     ESCmd2d(owner, out);
 }
 void clActionVibrate::Step() {
@@ -1055,7 +1043,7 @@ void clActionVibrate::Step() {
     owner->out44 = owner->owner->speed;
     ESCmd2f(owner, amp);
     owner->out48 = amp;
-    ESCmd2d(owner, lbl_806D297C);
+    ESCmd2d(owner, 0.0f);
 }
 void clActionLock::Step() {
     owner->out44 = owner->owner->speed - offset;
