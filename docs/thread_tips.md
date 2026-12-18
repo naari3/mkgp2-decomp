@@ -2093,6 +2093,21 @@ labels with #defines; plain literals now) and mapobject.
 - CourseMarker.cpp: the target pool begins 1.0f, 0.0f (the constructor's
   clNormal3D_SetScale arguments, reversed) although the constructor is after
   Draw and Update in the text; not explained.
+- **"text differs" after own_pool, two loads swapped:** `t = frame + 1.0f;
+  frame = t;` with a literal loads the constant first; the target (field
+  first) comes back with the compound form `t = (frame += 1.0f);`
+  (clRBBubble, clKPChara: all four frame steps).
+- **`1.0f * r + 0.0f` folds away** once the labels become literals; inside an
+  inline helper with the constants as arguments it does not (clWCBlossom:
+  VelocityRandom/SpinRandom/PhaseRandom next to the existing PositionRandom).
+- **Probe results for the string/float order** (GC/2.6, -rostr): a string is
+  pooled when its statement is built, a float constant when its load is
+  generated. A float computed in an earlier statement into a local that is
+  used more than once pools before a later statement's string (`z = x * 4.0f;
+  Draw(l, "D", z, z, a)` gives 4.0, "D"); used once, the computation is
+  folded into the call and pools after the string. An inline wrapper around
+  the call changes nothing. So the target's `388.0, "5/5"` points at a value
+  the original computed ahead of the call and used again; not found yet.
 
 ### "padding inside the pool" is not a dead end (2026-12-18)
 
