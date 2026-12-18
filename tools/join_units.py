@@ -143,9 +143,20 @@ def main():
     line = m.group(0)
     lastpad = [i['pad'] for i in info if 'extab' in i['secs']]
     lastpad = lastpad[-1] if lastpad else None
+    # A unit without extab_padding is built by the plain rule, which applies
+    # no renames: keep the rule when any of the joined units had it.
+    if lastpad is None and any(i['pad'] is not None for i in info): lastpad = 'b""'
     line = re.sub(r',\s*extab_padding=b"[^"]*"', '', line)
     if lastpad is not None: line = line.replace('"%s"' % first['unit'], '"%s", extab_padding=%s' % (first['unit'], lastpad), 1)
     conf = conf[:m.start()] + line + conf[m.end():]
+    # name lists keyed by unit stem (DATA_ALIGN4_TUS ...): a joined unit's
+    # entry moves to the first unit
+    stem = lambda u: os.path.splitext(u)[0]
+    for i in info[1:]:
+        old, new = '    "%s",\n' % stem(i['unit']), '    "%s",\n' % stem(first['unit'])
+        if old in conf:
+            conf = conf.replace(old, '' if new in conf else new)
+            print('configure.py: list entry "%s" now names "%s"' % (stem(i['unit']), stem(first['unit'])))
     open(os.path.join(ROOT, 'configure.py'), 'w').write(conf)
     # splits.txt
     for i in info[1:]:

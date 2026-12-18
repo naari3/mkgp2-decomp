@@ -6,7 +6,7 @@
  * Compiled with `-inline deferred`: the class name strings lead `.rodata`
  * and the functions are generated in reverse source order, so the
  * definitions below run from the last function in the binary to the first.
- * The base class is defined in JvsInputStubs.c. */
+ * The base class is defined in clInputInterface.cpp. */
 #include "game/types/clInputInterface.h"
 #include "game/types/RawButtonMap.h"
 
