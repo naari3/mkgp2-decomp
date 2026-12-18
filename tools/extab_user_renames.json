@@ -1365,27 +1365,23 @@
     "@8": "@etb_80008320",
     "@9": "@eti_80021260"
   },
+  "src/game/Backup.c": {
+    "@21": "@etb_800082E8",
+    "@22": "@eti_8002120C",
+    "@34": "@etb_800082F0",
+    "@35": "@eti_80021218",
+    "@45": "@etb_800082F8",
+    "@46": "@eti_80021224",
+    "@58": "@etb_80008300",
+    "@59": "@eti_80021230"
+  },
   "src/game/Backup_Clear.c": {
     "@9": "@etb_80008310",
     "@10": "@eti_80021248"
   },
-  "src/game/Backup_GetMinutesSinceBoot.c": {
-    "extab_Backup_GetMinutesSinceBoot": "@etb_800082F8",
-    "extabindex_Backup_GetMinutesSinceBoot": "@eti_80021224"
-  },
   "src/game/Backup_ClearHiScores.c": {
     "extab_Backup_ClearHiScores": "@etb_80008318",
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
-  },
-  "src/game/Backup_LoadFromMemoryOrInit.c": {
-    "extab_Backup_LoadFromMemoryOrInit": "@etb_800082E8",
-    "extabindex_Backup_LoadFromMemoryOrInit": "@eti_8002120C",
-    "@18": "@etb_800082E8",
-    "@19": "@eti_8002120C"
-  },
-  "src/game/Backup_PublishShadowCopy.c": {
-    "extab_Backup_PublishShadowCopy": "@etb_800082F0",
-    "extabindex_Backup_PublishShadowCopy": "@eti_80021218"
   },
   "src/game/Backup_PublishShadowCopy_Inline.c": {
     "extab_Backup_PublishShadowCopy_Inline": "@etb_80008340",
