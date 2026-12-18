@@ -2695,3 +2695,31 @@ the form without it.
   two functions that draw the quad (the inline ScreenTableQuad and the
   roulette overlay). Two adjacent copies of one table in front of a unit's
   own .data = the same local static written in two functions.
+
+## Dropped helpers that fix pool order (lane 3, 12-18)
+
+Three more pools owned by assuming functions the linker dropped (see
+"Pool order: what a failed own_pool run means"). How to read the pool:
+group the target constants by the function that first loads each one
+(map the `lbl_` references per `.fn` in build/GNLJ82/asm); a group that
+sits in front of the first function's own constants is a dropped function.
+
+- CourseMarker.cpp (-inline deferred): 1.0, 0.0 ahead of Draw's 30. A
+  global `clDKBirdB_RestartMarker` written after Draw (so generated first)
+  that stores 1.0f then 0.0f. No other order of the real functions does it:
+  the constructor moved behind Draw gives 0, 1, and every argument form of
+  the clNormal3D_SetScale call pools 0 first.
+- NokoNoko.c (C): 15, 1, 60 (the per-shell part of NokoNoko_Render) ahead
+  of NokoNoko_Update's 0. `static void NokoNoko_Draw(NokoNoko *n)` before
+  Update: -inline auto expands it into Render (same size, same code) and
+  still emits the copy. The 10 of TryHit ahead of InitEntity's 3 needed a
+  separate unreferenced global: moving the effect spawn into a static
+  helper of TryHit pooled right but swapped two stack slots of
+  CheckHitAndKill. Also `f = (self->frame += 1.0f);`: with literals the
+  `f = self->frame + 1.0f; self->frame = f;` form loads the constant first.
+- Item_MameBlock.c (C): 2 7 1 0.1 0, 0.2618, 0.785 -0.1 ahead of HitKart's
+  11. Tick's phase 5, phase 6 and the fade are plain `static` functions
+  (Drop, Orbit, Fade) before HitKart, all expanded into the tick.
+- Plain `static` (not `static inline`) is what keeps the stand-alone copy;
+  `inline` expands without one. A big body is not expanded automatically:
+  keep the helper small or it becomes a call.

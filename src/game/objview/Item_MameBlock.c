@@ -32,6 +32,83 @@ extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
 extern void Item_DecayVelocityScalar(Item *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 
+extern int Item_AdvanceProjectileSimple(float, float, Item *, float *);
+extern int Item_OrbitAnchorKart(Item *, Vec3 *, unsigned int, float, float);
+#ifdef __MWERKS__
+extern char ItemObject_GetGroundTypeAt(Vec3 pos, float *height, void *normal);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern char ItemObject_GetGroundTypeAt(Vec3 *, float *, void *);
+static inline char ItemObject_GetGroundTypeAt_ByValue(Vec3 pos, float *height, void *normal) { return ItemObject_GetGroundTypeAt(&pos, height, normal); }
+#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#endif
+
+/* Phases 5, 6 and the fade of phases 1, 4 and 7 are static functions that
+ * Item_Tick_MameBlock expands. Their stand-alone copies come first in the
+ * object and are dropped by the linker; they are why the float pool starts
+ * with 2, 7, 1, 0.1, 0 (Drop), 0.2618 (Orbit) and 0.785, -0.1 (Fade) ahead
+ * of HitKart's 11. The split into these three functions is ASSUMED. */
+static void Drop(Item *self, State *state) {
+    switch (self->subphase) {
+    case 0:
+        ItemObject_GetGroundTypeAt(self->pos, &state->height, 0);
+        state->height = self->pos.y - state->height;
+        self->subphase++;
+    case 1:
+        Item_DecayVelocityScalar(self, 2.0f);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->height);
+        {
+            self->scale -= 0.1f;
+            if (self->scale < 0.0f) {
+                self->visible = 0;
+                self->phase = 3;
+                self->subphase = 0;
+            }
+        }
+        break;
+    }
+}
+
+static void Orbit(Item *self, State *state) {
+    switch (self->subphase) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->x3c = 0;
+        Vec3_Subtract_DestFirst(&state->delta, &self->pos, &self->anchor->pos);
+        state->timer = 30;
+        self->subphase++;
+        break;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &state->delta, state->timer, 0.26179934f, 0.26179934f)) {
+        self->visible = 0;
+        self->phase = 3;
+        self->subphase = 0;
+    }
+}
+
+static void Fade(Item *self, State *state) {
+    switch (self->subphase) {
+    case 0:
+        self->rotation.z = 0.785398f;
+        state->timer = 10;
+        self->subphase++;
+    case 1:
+        self->velocity.y += (-0.1f);
+        Item_DecayVelocityScalar(self, 2.0f);
+        if (state->timer == 0) {
+            self->scale -= 0.1f;
+            if (self->scale < 0.0f) {
+                self->visible = 0;
+                self->phase = 3;
+                self->subphase = 0;
+            }
+        }
+        break;
+    }
+}
 void Item_MameBlock_HitKart(Item *self, State *state) {
     Vec3 root;
     Vec3 joint;
@@ -153,16 +230,6 @@ void Item_MameBlock_HitKart(Item *self, State *state) {
 }
 
 extern int g_ccClass;
-extern const float lbl_806D9690, lbl_806D9694, lbl_806D9698;
-extern const float lbl_806D96A8, lbl_806D96B4, lbl_806D96C0, lbl_806D96C4, lbl_806D96C8;
-#ifdef __MWERKS__
-extern char ItemObject_GetGroundTypeAt(Vec3 pos, float *height, void *normal);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern char ItemObject_GetGroundTypeAt(Vec3 *, float *, void *);
-static inline char ItemObject_GetGroundTypeAt_ByValue(Vec3 pos, float *height, void *normal) { return ItemObject_GetGroundTypeAt(&pos, height, normal); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 extern void Item_AccelClampVelocity(Item *, float, float);
 extern float Vec3_ToYaw(Vec3 *);
 #ifdef __MWERKS__
@@ -183,7 +250,6 @@ extern void Item_BounceOffWall(float, float, Item *, Vec3 *, int, int);
 static inline void Item_BounceOffWall_ByValue(float a4, float a5, Item *a0, Vec3 a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceProjectileSimple(float, float, Item *, float *);
 
 void Item_MameBlock_Seek(Item *self, State *state) {
     Vec3 wall;
@@ -202,11 +268,11 @@ void Item_MameBlock_Seek(Item *self, State *state) {
     case 1:
         break;
     }
-    maxv = g_ccClass == 0 ? lbl_806D9698 : lbl_806D9690;
-    accel = g_ccClass == 0 ? lbl_806D96C0 : lbl_806D96C4;
+    maxv = g_ccClass == 0 ? 1.0f : 2.0f;
+    accel = g_ccClass == 0 ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, accel, maxv);
-    Item_DecayVelocityScalar(self, lbl_806D9690);
-    state->target = FindNearestDriverWithinConeAndRadius(self->pos, state->owner, 0, Vec3_ToYaw(&self->velocity), lbl_806D96A8, lbl_806D96C8);
+    Item_DecayVelocityScalar(self, 2.0f);
+    state->target = FindNearestDriverWithinConeAndRadius(self->pos, state->owner, 0, Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
     if (state->target != 0) {
         self->tracking = 0;
         ItemTracker_ReleaseLock(self);
@@ -220,9 +286,9 @@ void Item_MameBlock_Seek(Item *self, State *state) {
         self->tracking = 0;
         if (self->hit == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->impulse);
-            self->velocity.x *= lbl_806D96B4;
-            self->velocity.z *= lbl_806D96B4;
-            self->velocity.y = lbl_806D9690;
+            self->velocity.x *= 0.2f;
+            self->velocity.z *= 0.2f;
+            self->velocity.y = 2.0f;
             SoundMgr_PlaySE_Positional(0xCB, self->pos, 0);
             self->phase = 2;
             self->subphase = 0;
@@ -237,14 +303,14 @@ void Item_MameBlock_Seek(Item *self, State *state) {
     if (Item_CheckWallCollision(self, &wall, 0)) {
         ItemTracker_ReleaseLock(self);
         self->tracking = 0;
-        Item_BounceOffWall(lbl_806D96B4, lbl_806D9690, self, wall, 0, 0);
+        Item_BounceOffWall(0.2f, 2.0f, self, wall, 0, 0);
         SoundMgr_PlaySE_Positional(0xCB, self->pos, 0);
         self->phase = 2;
         self->subphase = 0;
         self->reason = 7;
         return;
     }
-    if (!Item_AdvanceProjectileSimple(lbl_806D9694, lbl_806D9698, self, &state->height)) {
+    if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->height)) {
         ItemTracker_ReleaseLock(self);
         self->tracking = 0;
         self->visible = 0;
@@ -263,41 +329,15 @@ void Item_MameBlock_Seek(Item *self, State *state) {
 
 extern float g_mameBlockHeldScale;
 extern Vec3 g_mameBlockHeldPos, g_mameBlockHeldRot;
-extern const float lbl_806D9690, lbl_806D9694, lbl_806D9698, lbl_806D969C;
-extern const float lbl_806D96A0, lbl_806D96A4, lbl_806D96A8, lbl_806D96AC, lbl_806D96BC;
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void Item_RenderHandheldByCharacter(Item *, const Vec3 *, const Vec3 *, int, float);
 extern void Item_InitLaunchFromKart(float, float, Item *, Vec3 *);
 extern void Item_MameBlock_Seek(Item *, State *);
 extern void Item_MameBlock_HitKart(Item *, State *);
-extern int Item_OrbitAnchorKart(Item *, Vec3 *, unsigned int, float, float);
-#ifdef __MWERKS__
-extern char ItemObject_GetGroundTypeAt(Vec3, float *, void *);
-#endif
 extern void ItemObject_DecrementCategoryBudget(Item *);
 extern void SpriteSlot_Container_Free(Item *);
 extern void SpriteSlot_SetTransform(void *, const Vec3 *, const Vec3 *, float);
-static inline void Fade(Item *self, State *state) {
-    switch (self->subphase) {
-    case 0:
-        self->rotation.z = lbl_806D96A8;
-        state->timer = 10;
-        self->subphase++;
-    case 1:
-        self->velocity.y += lbl_806D96AC;
-        Item_DecayVelocityScalar(self, lbl_806D9690);
-        if (state->timer == 0) {
-            self->scale -= lbl_806D969C;
-            if (self->scale < lbl_806D96A0) {
-                self->visible = 0;
-                self->phase = 3;
-                self->subphase = 0;
-            }
-        }
-        break;
-    }
-}
 void Item_Tick_MameBlock(Item *self) {
     /* Preserve the by-value vector copies used by these pointer ABIs. */
     Vec3 transformPos;
@@ -320,7 +360,7 @@ void Item_Tick_MameBlock(Item *self) {
             case 0:
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(self->sprite, 1);
                 self->visible = 1;
-                self->scale = lbl_806D96A0;
+                self->scale = 0.0f;
                 self->step++;
                 break;
             case 1:
@@ -335,9 +375,9 @@ void Item_Tick_MameBlock(Item *self) {
             case 1:
                 self->visible = 1;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(self->sprite, 0);
-                self->scale = lbl_806D9698;
+                self->scale = 1.0f;
                 state->action = 0;
-                Item_InitLaunchFromKart(lbl_806D96BC, lbl_806D96A0, self, &state->delta);
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->delta);
                 self->subphase++;
                 self->step = 0;
                 break;
@@ -369,46 +409,13 @@ void Item_Tick_MameBlock(Item *self) {
             Fade(self, state);
             break;
         case 6:
-            switch (self->subphase) {
-            case 0:
-                GetSpawnPosition(&self->velocity, lbl_806D96A0, lbl_806D96A0, lbl_806D96A0);
-                self->x3c = 0;
-                Vec3_Subtract_DestFirst(&state->delta, &self->pos, &self->anchor->pos);
-                state->timer = 30;
-                self->subphase++;
-                break;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, lbl_806D9690);
-            if (Item_OrbitAnchorKart(self, &state->delta, state->timer, lbl_806D96A4, lbl_806D96A4)) {
-                self->visible = 0;
-                self->phase = 3;
-                self->subphase = 0;
-            }
+            Orbit(self, state);
             break;
         case 7:
             Fade(self, state);
             break;
         case 5:
-            switch (self->subphase) {
-            case 0:
-                ItemObject_GetGroundTypeAt(self->pos, &state->height, 0);
-                state->height = self->pos.y - state->height;
-                self->subphase++;
-            case 1:
-                Item_DecayVelocityScalar(self, lbl_806D9690);
-                Item_AdvanceProjectileSimple(lbl_806D9694, lbl_806D9698, self, &state->height);
-                {
-                    self->scale -= lbl_806D969C;
-                    if (self->scale < lbl_806D96A0) {
-                        self->visible = 0;
-                        self->phase = 3;
-                        self->subphase = 0;
-                    }
-                }
-                break;
-            }
+            Drop(self, state);
             break;
         }
         break;

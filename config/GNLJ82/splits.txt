@@ -2417,9 +2417,6 @@ game/misc3d/Draw2D.cpp:
 	.data       start:0x80490FB8 end:0x80490FDC
 	.sdata2     start:0x806D89E8 end:0x806D8A18
 
-game/autodata/sdata2_806D8A18.c:
-	.sdata2     start:0x806D8A18 end:0x806D8A30
-
 game/Rumble.cpp:
 	extab       start:0x800101C0 end:0x800101D8
 	extabindex  start:0x80025FB8 end:0x80025FDC
@@ -2437,6 +2434,7 @@ game/CourseMarker.cpp:
 	.rodata     start:0x8036C8B0 end:0x8036C990
 	.data       start:0x80490FE0 end:0x80491020
 	.sdata      start:0x806CF9D8 end:0x806CF9F0
+	.sdata2     start:0x806D8A18 end:0x806D8A30
 
 game/clDKFallSound.cpp:
 	extab       start:0x80010234 end:0x80010260
@@ -2716,9 +2714,6 @@ game/objview/clMRPukupuku.cpp:
 	.sdata      start:0x806CFBC8 end:0x806CFBD8
 	.sdata2     start:0x806D92F0 end:0x806D9318
 
-game/autodata/sdata2_806D9318.c:
-	.sdata2     start:0x806D9318 end:0x806D9358
-
 game/autodata/sdata_806CFBD8.c:
 	.sdata      start:0x806CFBD8 end:0x806CFBE8
 
@@ -2732,6 +2727,7 @@ game/nokonoko/NokoNoko.c:
 	extab       start:0x80011D1C end:0x80011DAC
 	extabindex  start:0x80026D74 end:0x80026DD4
 	.text       start:0x80187D2C end:0x801891C4
+	.sdata2     start:0x806D9318 end:0x806D9358
 
 game/nokonoko/BBox_HideAll.c:
 	extab       start:0x80011DAC end:0x80011DBC
@@ -2926,9 +2922,6 @@ game/objview/clWCYukinko.cpp:
 	.sdata      start:0x806CFCE8 end:0x806CFCF8
 	.sdata2     start:0x806D9648 end:0x806D9690
 
-game/autodata/sdata2_806D9690.c:
-	.sdata2     start:0x806D9690 end:0x806D97D8
-
 game/autodata/sdata_806CFCF8.c:
 	.sdata      start:0x806CFCF8 end:0x806CFD40
 
@@ -2943,6 +2936,10 @@ game/objview/Item_MameBlock.c:
 	extabindex  start:0x800273A4 end:0x800273C8
 	.text       start:0x80198ABC end:0x801998F8
 	.data       start:0x804963D8 end:0x804963F8
+	.sdata2     start:0x806D9690 end:0x806D96D0
+
+game/autodata/sdata2_806D96D0.c:
+	.sdata2     start:0x806D96D0 end:0x806D97D8
 
 game/autodata/data_804963F8.c:
 	.data       start:0x804963F8 end:0x80496C38
