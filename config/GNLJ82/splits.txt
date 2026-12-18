@@ -2112,6 +2112,7 @@ game/OrthoCam.c:
 	extabindex  start:0x80024D04 end:0x80024D58
 	.text       start:0x8013BA90 end:0x8013BE98
 	.data       start:0x8048E4E8 end:0x8048E548
+	.sbss       start:0x806D1550 end:0x806D1558
 	.sdata2     start:0x806D74A0 end:0x806D74C0
 
 game/autodata/sdata2_806D74C0.c:
@@ -2135,6 +2136,7 @@ game/RenderTargetSingleton.c:
 	extab       start:0x8000D3D8 end:0x8000D400
 	extabindex  start:0x80024DA0 end:0x80024DC4
 	.text       start:0x8013C334 end:0x8013C4A4
+	.sbss       start:0x806D1558 end:0x806D1560
 
 game/KartPreview.c:
 	extab       start:0x8000D400 end:0x8000D630

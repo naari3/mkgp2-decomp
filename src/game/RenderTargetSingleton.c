@@ -13,8 +13,8 @@ C_REGION_BEGIN
 #include "game/types/CharacterData.h"
 
 
-extern unsigned int g_previewLightRefCount;
-extern RenderTargetHolder *g_previewLight;
+RenderTargetHolder *g_previewLight;
+unsigned int g_previewLightRefCount;
 extern char g_renderTargetLightDesc[];
 extern char lbl_806D76D0[];
 extern char lbl_806D76D8[];
