@@ -185,7 +185,7 @@ extern char lbl_806D7128[];
 extern char lbl_806D7278[];
 extern char lbl_806D7318[];
 extern char lbl_806D7378[];
-extern char lbl_806D74C0[];
+extern char g_emptyString[];
 
 
 unsigned char g_bananaTripleSpriteAnims[] = "7897:";

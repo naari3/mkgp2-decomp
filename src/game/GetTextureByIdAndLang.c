@@ -5,7 +5,7 @@
  * a sdata fallback pointer is returned. When lang is negative the auto
  * language is resolved via isJapanese() (0 = JP, 1 = EN).
  *
- * Table layout: g_courseLangTextures = void *[0xA0][2] (size 0x500). The id*2+lang
+ * Table layout: g_langTexts = const char *[0xA0][2] (size 0x500). The id*2+lang
  * computation is expressed as `id*8 + lang*4` byte offsets at the asm level
  * via slwi/add/lwzx.
  *
@@ -14,15 +14,15 @@
  */
 
 extern int isJapanese(void);
-extern void *g_courseTextureDefault;
-extern void *g_courseLangTextures[0xA0][2];
+extern void *g_langTextFallback;
+extern const char *g_langTexts[0xA0][2];
 
 void *GetTextureByIdAndLang(unsigned int id, int lang) {
     if (id >= 0xA0) {
-        return g_courseTextureDefault;
+        return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
     }
-    return g_courseLangTextures[id][lang];
+    return (void *)g_langTexts[id][lang];
 }
