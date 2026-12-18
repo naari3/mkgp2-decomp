@@ -16,10 +16,7 @@
  */
 #include "game/types/size_t.h"
 #include "game/MathInline.h"
-struct SpecialFaceSource {
-    Vec3f vertices[4];
-    int count;
-};
+#include "game/types/SpecialFaceSource.h"
 struct SpecialFaceVec {
     float x, y, z;
     SpecialFaceVec();
@@ -50,7 +47,6 @@ void PtrVec_InsertFill(void *, SpecialFaceNative **, unsigned int, SpecialFaceNa
 class clPlaneHitManager;
 #include "game/types/teSingleton.h"
 
-struct FaceSourceGroup { SpecialFaceSource *data; int count; };
 
 class clPlaneHitManager : public teSingleton<clPlaneHitManager> {
 public:
