@@ -2273,3 +2273,12 @@ by 4 bytes). If you rename the joined file afterwards, rename the list entry
 too. A base class with its own vtable, name string and RTTI copy is its own
 file even between two units with the same flags (JvsInputStubs.c is now
 clInputInterface.cpp, not part of clInputJAMMA.cpp).
+
+### nsEffectSpeed.cpp (was EffectSpeedAction_SpeedScale_Dtor.cpp) (12-18)
+
+C7SpeedOwners_Dtor.cpp, the unit before it, was SpeedInitOwner's destructor
+(same layout: 0x20 bytes of state and two owning pointers). The file is
+`-inline deferred`, so the function at the lowest address is the LAST one in
+the source: `SpeedInitOwner::~SpeedInitOwner() {}` after the two action
+destructors matched at once. When a small unit sits right before a deferred
+file, try it as that file's last definition.

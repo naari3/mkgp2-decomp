@@ -556,15 +556,10 @@ game/CalcSoundDirection.c:
 	.text       start:0x80064D2C end:0x80064F58
 	.sdata2     start:0x806D2C18 end:0x806D2C40
 
-game/C7SpeedOwners_Dtor.cpp:
-	extab       start:0x80007F3C end:0x80007F84
-	extabindex  start:0x80020EA0 end:0x80020EAC
-	.text       start:0x80064F58 end:0x80065028
-
-game/EffectSpeedAction_SpeedScale_Dtor.cpp:
-	extab       start:0x80007F84 end:0x80008090
-	extabindex  start:0x80020EAC end:0x80020F54
-	.text       start:0x80065028 end:0x800657D8
+game/nsEffectSpeed.cpp:
+	extab       start:0x80007F3C end:0x80008090
+	extabindex  start:0x80020EA0 end:0x80020F54
+	.text       start:0x80064F58 end:0x800657D8
 	.rodata     start:0x802EE510 end:0x802EE57A
 	.data       start:0x803FBF28 end:0x803FBF7C
 	.sdata      start:0x806CEF00 end:0x806CEF18

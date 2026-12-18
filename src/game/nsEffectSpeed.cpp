@@ -131,7 +131,7 @@ void nsEffectSpeed::clActionSpeedScale::Reset() {
 }
 
 
-#include "src/game/EffectSpeedAction_holders.inc"
+#include "src/game/nsEffectSpeed_holders.inc"
 
 /* 0x8006520C */
 void nsEffectSpeed::clActionMueScale::Reset() {
@@ -154,6 +154,9 @@ SpeedInitOwner::SpeedInitOwner(void *p)
 
 nsEffectSpeed::clActionMueScale::~clActionMueScale() {}
 nsEffectSpeed::clActionSpeedScale::~clActionSpeedScale() {}
+
+/* 0x80064F58: the first function of the file in the binary. */
+SpeedInitOwner::~SpeedInitOwner() {}
 
 /* ASSUMED: a function the linker dropped. The file is generated last
  * function first, and its pool starts with the 60.0f of Start() although the
