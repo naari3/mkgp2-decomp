@@ -16,6 +16,8 @@ public:
     virtual ~clShadow();
     virtual void Exec();
     void SetViewport(float, float, float, float, float, float);
+    void Render();
+    void SetLight(HSD_LObj *lobj);
     void DeleteObject(void *);
     void AddObject(void *);
 

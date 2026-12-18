@@ -2872,3 +2872,40 @@ linker removes it from .text and only the constants remain.
   remap_item is an ordinary function. Whoever finds what keeps
   TimedRemapAndSpawn out of FrameUpdate without `noauto` can delete the
   ASSUMED copy and call the function from FrameUpdate.
+
+## Terrain.c pool: order explained, ownership blocked by one fakematch (2026-12-18)
+
+- Target .sdata2 0x806D2380..0x806D23B0: 2.0, 0.0, 1.0, 1e6, 2^52, -1e5,
+  1e12, 0.5, 3.0. With every label a literal and ONE ordinary function in
+  front of the file that has a `ScopedTimer` and uses 2.0f, 1.0f and 0.0f,
+  the object's pool is 2, 1, 0, 1e6, 2^52, -1e5, 1e12, 0.5, 3: everything
+  but the order inside the invented function. So the original had a
+  function in front of Terrain_GetGroundHeightWithPenetration that the
+  linker dropped (a ground-height query with a fixed 2.0 offset would fit:
+  `pos[1] + 2.0f`, the edge test's 0.0f, `1.0f / b`).
+- Float literals are numbered when a function's expressions are built, the
+  int-to-float constant 2^52 only when its code is generated. That is why
+  1e6 and 2^52 are neighbours only if the timer's destructor was expanded in
+  a function generated earlier.
+- Blocker: Terrain_InitHeight reads the sentinel through
+  `const volatile float &sentinel = lbl_806D2398`, which needs the constant
+  as a named extern object. With the plain literal the first function is 2
+  lines off (target: load K, load pos[0], store K, load pos[2]; ours loads
+  pos[0] first). Retried with the pool in the right order: x/store/z,
+  store/x/z, store/grid/x/z and direct `pos[0]` uses, none matches. The
+  pool can be owned the moment that read order has a natural form.
+
+## shadow.cpp owns its constants (2026-12-18)
+
+- .sdata2 0x806D24A8..0x806D24D8, autodata sdata2_806D24A8.c gone. This
+  replaces the "Not solved, shadow.cpp pool" note above.
+- The body of `clShadow::Exec` is an ordinary member `Render()` defined
+  behind Exec. Under `-inline deferred` the file is generated last function
+  first, so Render's five floats are numbered before Exec's timer constant;
+  Exec expands Render (same code as before, `pos` declared before `up`) and
+  the linker drops the copy. An early `return` in front of the expansion no
+  longer puts 1e6 first.
+- "shadow" sits between Render's floats and 1e6: an ASSUMED member
+  `SetLight` using a shadow.h accessor is defined between Exec and Render.
+- Rule of thumb for deferred units: a dropped function has to be generated
+  BEFORE the function whose constants it precedes, i.e. defined BEHIND it.

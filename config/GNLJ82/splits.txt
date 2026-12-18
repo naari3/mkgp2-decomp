@@ -244,9 +244,6 @@ game/model.c:
 	.data       start:0x803F57E0 end:0x803F58E0
 	.sdata2     start:0x806D2490 end:0x806D24A8
 
-game/autodata/sdata2_806D24A8.c:
-	.sdata2     start:0x806D24A8 end:0x806D24D8
-
 game/callback.cpp:
 	extab       start:0x80005F18 end:0x80005F20
 	extabindex  start:0x8001FBC8 end:0x8001FBD4
@@ -262,6 +259,7 @@ game/shadow.cpp:
 	.rodata     start:0x802E9D38 end:0x802E9D8B
 	.data       start:0x803F58F0 end:0x803F590C
 	.sdata      start:0x806CEDA8 end:0x806CEDB8
+	.sdata2     start:0x806D24A8 end:0x806D24D8
 
 game/ClRomTable_PurgeAll.c:
 	extab       start:0x80005F6C end:0x80005F74

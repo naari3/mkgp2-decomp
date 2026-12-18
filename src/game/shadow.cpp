@@ -19,9 +19,6 @@ struct HSD_Shadow {
 };
 
 extern "C" {
-extern char lbl_806D24BC[7]; /* "shadow" */
-extern char lbl_806D24D0[2]; /* "0" */
-extern const float lbl_806D24D4;
 void __assert(const char *file, int line, const char *cond);
 void DebugPrintf(const char *fmt, ...);
 HSD_Shadow *HSD_ShadowAlloc(void);
@@ -36,7 +33,7 @@ void HSD_CObjSetFar(HSD_CObj *cobj, float far);
 static inline void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj)
 {
     if (shadow == 0) {
-        __assert("shadow.h", 0x76, lbl_806D24BC);
+        __assert("shadow.h", 0x76, "shadow");
     }
     shadow->lobj = lobj;
 }
@@ -44,7 +41,7 @@ static inline void HSD_ShadowSetLObj(HSD_Shadow *shadow, HSD_LObj *lobj)
 static inline void HSD_ShadowSetFlags80(HSD_Shadow *shadow)
 {
     if (shadow == 0) {
-        __assert("shadow.h", 0x67, lbl_806D24BC);
+        __assert("shadow.h", 0x67, "shadow");
     }
     shadow->flags = 0x80;
 }
@@ -72,12 +69,6 @@ void HSD_ShadowSetViewingRect(HSD_Shadow *shadow, float top, float bottom, float
 void HSD_ViewingRectInit(SRViewingRect *rect, SRVec3 *position, SRVec3 *interest, SRVec3 *up, int perspective);
 int HSD_ViewingRectCheck(SRViewingRect *rect);
 void HSD_ViewingRectAddSphere(SRViewingRect *rect, SRVec3 *position, float radius);
-extern const float lbl_806D24A8;
-extern const float lbl_806D24AC;
-extern const float lbl_806D24B0;
-extern const float lbl_806D24B4;
-extern const float lbl_806D24B8;
-extern const float lbl_806D24C4;
 }
 
 #include "game/types/ScopedTimer.h"
@@ -105,7 +96,7 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
         DebugPrintf("LOBJ_POINT or SPOT\n");
         break;
     default:
-        __assert("shadow.cpp", 0x28, lbl_806D24D0);
+        __assert("shadow.cpp", 0x28, "0");
         break;
     }
     HSD_ShadowSetSize(m_shadow, m_width, m_height);
@@ -113,7 +104,7 @@ clShadow::clShadow(float far, float near, int width, int height, HSD_LObj *lobj)
     HSD_CObjSetFar(m_shadow->cobj, far);
     HSD_ShadowSetActive(m_shadow, 1);
     HSD_ShadowSetFlags80(m_shadow);
-    interest.x = interest.y = interest.z = lbl_806D24D4;
+    interest.x = interest.y = interest.z = 0.0f;
 }
 
 clShadow::~clShadow() {
@@ -136,41 +127,61 @@ void clShadow::DeleteObject(void *jobj) {
 
 void clShadow::Exec() {
     ScopedTimer timer(0x12);
-    SRViewingRect rect;
-    SRVec3 up;
-    SRVec3 pos;
-    SRSList *node;
-
     if (m_shadow->objects == 0) {
         return;
     }
     if (m_lobj != 0) {
-        HSD_CObjSetInterest(m_shadow->cobj, &interest);
-        HSD_ShadowSetEyeFromLight(m_shadow, m_lobj, lbl_806D24A8);
-        HSD_CObjGetEyePosition(m_shadow->cobj, &pos);
-        HSD_CObjGetUpVector(m_shadow->cobj, &up);
-        HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & 3) != 1);
-        for (node = m_shadow->objects; node != 0; node = node->next) {
-            float dx, dy, dz;
-            HSD_MtxGetTranslate((char *)node->data + 0x44, &pos);
-            dx = pos.x - interest.x;
-            dy = pos.y - interest.y;
-            dz = pos.z - interest.z;
-            if (dx * dx + dy * dy + dz * dz < lbl_806D24AC) {
-                HSD_ViewingRectAddSphere(&rect, &pos, lbl_806D24B0);
-            }
-        }
-        if (HSD_ViewingRectCheck(&rect)) {
-            HSD_ShadowSetViewingRect(m_shadow, rect.top, rect.bottom, rect.left, rect.right);
-        } else {
-            HSD_ShadowSetViewingRect(m_shadow, lbl_806D24B0, lbl_806D24B4, lbl_806D24B4, lbl_806D24B8);
-        }
-        HSD_StartRender(3);
-        HSD_ShadowInit(m_shadow);
-        HSD_ShadowStartRender(m_shadow);
-        HSD_ShadowEndRender(m_shadow);
-        fn_802D47E8();
+        Render();
     }
+}
+
+
+/* ASSUMED: "shadow" (the condition text of shadow.h's assertions) is numbered
+ * between the constants of Render and the timer's 1e6 of Exec, so a function
+ * that uses one of the shadow.h accessors was generated between the two and
+ * left no code. Which accessor and what else the function did is not
+ * visible. */
+void clShadow::SetLight(HSD_LObj *lobj) {
+    m_lobj = lobj;
+    HSD_ShadowSetLObj(m_shadow, lobj);
+}
+
+
+/* The body of Exec. An ordinary member defined behind it: with deferred
+ * inlining it is generated first (its five constants open the file's
+ * .sdata2 0x806D24A8), expanded into Exec, and the copy is dropped by the
+ * linker because nothing calls it. */
+void clShadow::Render() {
+    SRViewingRect rect;
+    SRVec3 pos;
+    SRVec3 up;
+    SRSList *node;
+
+    HSD_CObjSetInterest(m_shadow->cobj, &interest);
+    HSD_ShadowSetEyeFromLight(m_shadow, m_lobj, 100.0f);
+    HSD_CObjGetEyePosition(m_shadow->cobj, &pos);
+    HSD_CObjGetUpVector(m_shadow->cobj, &up);
+    HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & 3) != 1);
+    for (node = m_shadow->objects; node != 0; node = node->next) {
+        float dx, dy, dz;
+        HSD_MtxGetTranslate((char *)node->data + 0x44, &pos);
+        dx = pos.x - interest.x;
+        dy = pos.y - interest.y;
+        dz = pos.z - interest.z;
+        if (dx * dx + dy * dy + dz * dz < 90000.0f) {
+            HSD_ViewingRectAddSphere(&rect, &pos, 15.0f);
+        }
+    }
+    if (HSD_ViewingRectCheck(&rect)) {
+        HSD_ShadowSetViewingRect(m_shadow, rect.top, rect.bottom, rect.left, rect.right);
+    } else {
+        HSD_ShadowSetViewingRect(m_shadow, 15.0f, -10.0f, -10.0f, 10.0f);
+    }
+    HSD_StartRender(3);
+    HSD_ShadowInit(m_shadow);
+    HSD_ShadowStartRender(m_shadow);
+    HSD_ShadowEndRender(m_shadow);
+    fn_802D47E8();
 }
 
 
