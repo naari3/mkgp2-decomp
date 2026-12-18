@@ -253,10 +253,10 @@ static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
     Draw2D_TextF1Alpha(0, 185.0f, 93.0f, alpha, "%s　%s", Round_GetName(s->b, -1), Course_GetName(s->a, s->c, -1));
     if (s->service && s->item != 0) {
         int special = (s->item >= 159) ? 1 : 0;
-        int descriptor = Item_GetDescriptorField8(s->item);
+        int descriptor = Item_GetTier(s->item);
         Item_GetOverlayIcon(s->item);
         ItemTransform162 *transform = ItemClass_GetColor(descriptor);
-        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetDescriptorField0(s->item, 0), 0);
+        Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item, 0), 0);
         if (special) Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
         Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, GetTextureByIdAndLang(0x4c, -1));
         if (transform) {

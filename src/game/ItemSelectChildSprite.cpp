@@ -9,7 +9,7 @@ extern unsigned char g_raceEnded;
 void SoundMgr_PlaySE(int);
 void ItemSelectChildSprite_ApplyLayout(ItemSelectChildSprite *, int);
 extern unsigned char g_roundItemChoices[3];
-int Item_GetDescriptorField0(int, void *);
+int Item_GetIconSprite(int, void *);
 void ReleaseResource(int);
 extern int g_gameMode, g_cupId;
 void PreloadResource(int);
@@ -287,7 +287,7 @@ inline ItemSelectChildOverlay::~ItemSelectChildOverlay() {
 ItemSelectChildSprite::~ItemSelectChildSprite() {
     SpriteHandle_Destroy(handle);
     for (int i=0; i<3; ++i)
-        ReleaseResource(Item_GetDescriptorField0(g_roundItemChoices[i], 0));
+        ReleaseResource(Item_GetIconSprite(g_roundItemChoices[i], 0));
     delete overlay;
     delete effect;
     delete item;
@@ -335,7 +335,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     PreloadResource(0xb4e);
     PreloadResource(0xb4f);
     PreloadResource(0xb50);
-    for (int i=0; i<3; ++i) PreloadResource(Item_GetDescriptorField0(g_roundItemChoices[i], 0));
+    for (int i=0; i<3; ++i) PreloadResource(Item_GetIconSprite(g_roundItemChoices[i], 0));
     Tween_Set(slide.p, 7, 220.0f, 0.0f);
     mode = mode_;
     countdown = 0;

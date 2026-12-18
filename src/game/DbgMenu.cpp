@@ -170,7 +170,7 @@ extern void clCSModel_SetScale(DbgModel *p, float x, float y, float z);
 extern void clCSModel_SetAlpha(DbgModel *p, float t);
 extern void PreviewModel_Queue(DbgModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
-extern int Item_GetDescriptorField0(int item, int a);
+extern int Item_GetIconSprite(int item, int a);
 extern void Draw2D_SpriteAlpha(int a, float x, float y, float z, int id, int b);
 extern void ItemShowcase_ctor(void *p, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
@@ -713,7 +713,7 @@ public:
         }
         if (p->flags & 2) {
             PreloadResource(0x14E2);
-            PreloadResource(Item_GetDescriptorField0(p->item, 0));
+            PreloadResource(Item_GetIconSprite(p->item, 0));
         }
     }
 };
@@ -1900,7 +1900,7 @@ unsigned char clHidaka_test12::Update()
     }
     if (self->flags & 2) {
         Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, 0x14E2, 0);
-        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, Item_GetDescriptorField0(self->item, 0), 0);
+        Draw2D_SpriteAlpha(0, 413.0f, 374.0f, 1.0f, Item_GetIconSprite(self->item, 0), 0);
     }
     return 0;
 }
@@ -1927,7 +1927,7 @@ clHidaka_test12::~clHidaka_test12()
     }
     if (self->flags & 2) {
         ReleaseResource(0x14E2);
-        ReleaseResource(Item_GetDescriptorField0(self->item, 0));
+        ReleaseResource(Item_GetIconSprite(self->item, 0));
     }
 }
 

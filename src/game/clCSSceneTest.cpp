@@ -50,11 +50,11 @@ void Draw2D_TextF0(void *, float, float, const char *, ...);
 void GXDrawDone();
 void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
-unsigned int Item_GetDescriptorField8(unsigned int);
+unsigned int Item_GetTier(unsigned int);
 unsigned int Item_GetOverlayIcon(unsigned int);
 float *ItemClass_GetColor(int);
 int Cup_GetModelResource(int, int);
-int Item_GetDescriptorField0(int, int);
+int Item_GetIconSprite(int, int);
 char *Item_GetLocalizedName(int);
 char *Item_GetLocalizedVariantText(int, int);
 void Draw2D_SpriteScaledRGBA(void *, float, float, float, float, float, float, float, float, int, int);
@@ -364,7 +364,7 @@ public:
             Draw2D_TextF1(text, 100.0f, 170.0f, "ＲＹ：%f", p->v[4]);
             Draw2D_TextF1(text, 100.0f, 194.0f, "ＲＺ：%f", p->v[5]);
             Draw2D_TextF1(text, 100.0f, 218.0f, "Ｓ　：%f", p->v[6]);
-            tier = Item_GetDescriptorField8(item);
+            tier = Item_GetTier(item);
             fieldC = Item_GetOverlayIcon(item);
             if (tier < 0) icon8 = -1;
             else icon8 = tier + 0x503;
@@ -376,7 +376,7 @@ public:
             Draw2D_SpriteRGBA((char *)text + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
             Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon8, 0);
             Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);
-            icon = Item_GetDescriptorField0(item, 0);
+            icon = Item_GetIconSprite(item, 0);
             Draw2D_SpriteRGBA(text, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
             Draw2D_TextF1RGBA(text, 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f, "新しいアイテムを獲得しました！！");
             if (params) {

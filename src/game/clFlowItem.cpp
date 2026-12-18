@@ -93,9 +93,9 @@ int ItemUnlock_Get(int, int);
 unsigned char ItemUnlock_Contains(int);
 int ItemUnlock_FindColumn(int);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
-int Item_GetDescriptorField0(int, void *);
+int Item_GetIconSprite(int, void *);
 int Item_GetOverlayIcon(int);
-int Item_GetDescriptorField8(int);
+int Item_GetTier(int);
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
 void SpriteAnimParamBlock_Reload(void *, int);
@@ -210,7 +210,7 @@ static inline void SelectChoice(RefillChoice *choice, int slot, const int *resou
     choice->selected = 1;
     choice->timer = 0;
     SpriteAnimParamBlock_Reload(choice->groups[1], slot + 0x4e);
-    int resource = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
+    int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
         GridItem(g_itemGridIds, choice->column, choice->row)), 0);
     SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], resources[slot], resource);
     SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], 0x13b9, resource);
@@ -244,7 +244,7 @@ static inline int RecordRefill(ItemSelectState *self, PlayerData *playerData,
     self->slots[self->slotIndex].col = row;
     self->slots[self->slotIndex].item = RefillItem(column, row);
     int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, self->slots[self->slotIndex].item);
-    item = Item_GetDescriptorField0(unlocked, 0);
+    item = Item_GetIconSprite(unlocked, 0);
     return column;
 }
 
@@ -352,7 +352,7 @@ static inline void InitializeGridItem(ItemGridState *self, PlayerData *player, i
     } else id=player->selected[i];
     ids[i]=id;
     self->itemIndices[i]=id;
-    self->resources[i]=Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
+    self->resources[i]=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,id),0);
 }
 static inline int ChoiceItem(RefillChoice *self) {
     int character = g_characterId;
@@ -387,7 +387,7 @@ static inline int ChoiceAdvanceRow(RefillChoice *self) {
     } while (ChoiceOccupied(self) == 1);
     PlayerData *player = ChoicePlayerData();
     self->done = player->unlockFlags[ChoiceItem(self)];
-    resource = (short)Item_GetDescriptorField0(
+    resource = (short)Item_GetIconSprite(
         PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItem(self)), 0);
     if (!self->done) resource = 0x1422;
     SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], self->resource, resource);
@@ -635,7 +635,7 @@ extern "C" void RefillChoice_MoveCursor(RefillChoice *self, int step) {
             occupied = ChoiceOccupied(self);
         } while (occupied == 1);
         self->done = player->unlockFlags[ChoiceItem(self)];
-        int resource = (short)Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,
+        int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,
             ChoiceItem(self)), 0);
         if (!self->done) resource = 0x1422;
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[1], self->resource, resource);
@@ -808,7 +808,7 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         int item = PlayerData_ResolveUnlockedIdByIndex(player, self->itemIndices[i]);
         int field = Item_GetOverlayIcon(item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x1e1d, field < 0 ? -1 : field + 0x1e1d);
-        field = Item_GetDescriptorField8(item);
+        field = Item_GetTier(item);
         SpriteAnimParamBlock_SetAnimParamCached(self->groups[group], 0x17a4, field < 0 ? -1 : field + 0x17a3);
         SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecd, &pos);
         TexMgr_SetPos(self->texts[i][0], pos.x, pos.y);
@@ -868,7 +868,7 @@ ItemSelectState::ItemSelectState() {
    if(character<0)character=0;if(character>=13)character=0;
    int index;
    if(col>=10)index=ItemUnlock_Get(character,row);else index=table[col];
-   if(player->unlockFlags[index]==1)resource=Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
+   if(player->unlockFlags[index]==1)resource=Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index),0);
    itemSprites[idx]=MakeCell(resource,ys);
  }
  }
@@ -910,7 +910,7 @@ ItemSelectState::~ItemSelectState() {
         int index;
         if(i%11>=10) index=ItemUnlock_Get(character,i/11);
         else index=g_itemGridIds[i/11][i%11];
-        ReleaseResource(Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
+        ReleaseResource(Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,index),0));
     }
     for(int i=0;i<5;i++) SpriteHandle_Destroy(sprites[i]);
     ReleaseResource(0x17bb);ReleaseResource(0x1d23);ReleaseResource(0x17ed);ReleaseResource(0x1e3d);
@@ -987,7 +987,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
                 view->slots[self->slotIndex][1] = row;
                 view->slots[self->slotIndex][2] = GridItem(g_itemGridIds, i, row);
                 SelectChoice((RefillChoice *)self->iconArray, self->slotIndex, choiceResources);
-                int item = Item_GetDescriptorField0(PlayerData_ResolveUnlockedIdByIndex(playerData,
+                int item = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
                     view->slots[self->slotIndex][2]), 0);
                 SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
                 Sprite *sprite = GroupSprite(self->groups[self->slotIndex + 3]);
