@@ -2244,3 +2244,20 @@ stand between the Miyoshi file and ShadowBillboard.c. The two destructors
 are PCShake/PCSpin's (declared in ShadowBillboard.c), but SetEnable is called
 with ISESlot's `coinSystem` and writes a flag far away in .sbss
 (0x806D12D4), so which file the three belong to is open.
+
+### Not solved: dtor_80036988 after Terrain.c (12-18)
+
+StrPcb_988.c is TerrainStepper's destructor (Terrain_RaycastWall's exception
+table names it). Tried to let Terrain.c emit it:
+- as it is (`~TerrainStepper() {}` inline, no -sym on): the weak copy comes
+  out right after Terrain_RaycastWall, mid-file; the target has it after the
+  file's last function.
+- with `-sym on` (class in a header): text lands at the end as in the
+  target and main.dol is 12 bytes off, all in extab/extabindex: the
+  destructor's entry is generated after RaycastWall's, the target has it
+  LAST. Would match with an extab_order entry, not taken.
+- implicit destructor (members with an empty destructor): still emitted
+  mid-file, and RaycastWall grows by 8 bytes.
+The neighbour StrPcb.c (dtor_80036E40) is the empty destructor of the common
+vector class (30 rename keys point at it); QuadFrame.cpp's target object
+does not refer to it, so it may be a one-function file of its own.

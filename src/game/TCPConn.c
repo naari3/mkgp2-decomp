@@ -1,5 +1,20 @@
-/* ---- TCPConn_LogError.c ---- */
+/* Link buffers and timer, 0x80087894..0x80087C34: the six 0xA000-byte
+ * transmit buffers, the per-cabinet address ranges and the global link
+ * timer. The tables are owned by their data units. */
+#include "game/types/BackupData.h"
+#include "game/types/MediaBuffer.h"
+
+extern const char lbl_803123A0[14];
+extern const char *g_pcbConnStateNames[12];
+extern int g_channelAddrRanges[4][2]; /* start, end */
+extern MediaBuffer g_mediaBuffers[6];
+extern BackupData g_backupData;
+extern int g_globalTimer;
+
 extern int acGetLastError(unsigned int socket);
+extern void *memset(void *dst, int c, unsigned int n);
+extern void MemoryManager_Free(void *p);
+extern void *AllocArray(int size);
 
 #pragma exceptions on
 int TCPConn_LogError(int result, unsigned int socket, const char *context) {
@@ -9,18 +24,9 @@ int TCPConn_LogError(int result, unsigned int socket, const char *context) {
     return result;
 }
 
-/* ---- TCPConnLeaf.c ---- */
-#pragma push
+/* The leaves have no exception table entry in the binary. */
 #pragma exceptions off
-/* External tables remain owned by their original data units. */
-extern const char lbl_803123A0[14];
-extern const char* g_pcbConnStateNames[12];
-extern int g_channelAddrRanges[4][2];
-
-#include "game/types/MediaBuffer.h"
-extern MediaBuffer g_mediaBuffers[6];
-
-const char* PcbConnStateIdToName(int state)
+const char *PcbConnStateIdToName(int state)
 {
     if (state < 0 || state >= 11) {
         return lbl_803123A0;
@@ -36,7 +42,7 @@ int TCPConn_GetChannelDest(int channel, int index)
     return g_channelAddrRanges[channel - 1][index];
 }
 
-int TCPConn_FreeTxBuffer(void* buffer)
+int TCPConn_FreeTxBuffer(void *buffer)
 {
     int i;
     for (i = 0; i < 6; ++i) {
@@ -47,22 +53,10 @@ int TCPConn_FreeTxBuffer(void* buffer)
     }
     return 0;
 }
-#pragma pop
 
-/* ---- TCPConn_AllocTxBuffer.c ---- */
-/*
- * TCPConn_AllocTxBuffer: scans the 6-slot g_mediaBuffers pool for a slot
- * whose busy flag is clear and pointer is non-NULL, marks it busy, zero-
- * fills the 0xA000-byte buffer, and returns the buffer pointer. Writes
- * 0xA000 to *out_size on success, 0 on exhaustion (when out_size != NULL).
- */
-
-#include "game/types/MediaBuffer.h"
-
-extern MediaBuffer g_mediaBuffers[6];
-
-extern void *memset(void *dst, int c, unsigned int n);
-
+/* Take a free buffer: mark it busy, clear it and return it; *out_size gets
+ * its size, or 0 when all six are in use. */
+#pragma exceptions on
 void *TCPConn_AllocTxBuffer(unsigned int *out_size)
 {
     MediaBuffer *buf = g_mediaBuffers;
@@ -82,4 +76,55 @@ void *TCPConn_AllocTxBuffer(unsigned int *out_size)
         *out_size = 0;
     }
     return 0;
+}
+
+#pragma exceptions off
+unsigned int IsGlobalTimerExpired(void) {
+    return ((unsigned int)(-g_globalTimer) & ~(unsigned int)g_globalTimer) >> 31;
+}
+
+void Timer_Decrement(void) {
+    if (g_globalTimer <= 0) {
+        return;
+    }
+    g_globalTimer = g_globalTimer - 1;
+}
+
+#pragma exceptions on
+void FreeMediaBuffers(void)
+{
+    int i;
+
+    for (i = 0; i < 6; i++) {
+        MemoryManager_Free(g_mediaBuffers[i].data);
+        g_mediaBuffers[i].busy = 0;
+        g_mediaBuffers[i].data = 0;
+    }
+}
+
+/* Allocate the buffers and give every cabinet but this one an address range
+ * of 0xE000, 0x1C000 apart. */
+void InitGlobalTimer(void) {
+    int i;
+    int addr;
+    int skip;
+    int j;
+
+    for (i = 0; i < 6; i++) {
+        g_mediaBuffers[i].busy = 0;
+        g_mediaBuffers[i].data = AllocArray(0xA000);
+    }
+    addr = 0xE000;
+    skip = g_backupData.cabinet - 1;
+    for (j = 0; j < 4; j++) {
+        if (j == skip) {
+            g_channelAddrRanges[j][0] = 0;
+            g_channelAddrRanges[j][1] = 0;
+        } else {
+            g_channelAddrRanges[j][0] = addr;
+            g_channelAddrRanges[j][1] = addr + 0xE000;
+            addr += 0x1C000;
+        }
+    }
+    g_globalTimer = 1200;
 }

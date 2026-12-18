@@ -1,13 +1,5 @@
 /* ---- resultscene.cpp ---- */
 extern "C" {
-/* Three short names of the staff roll records (g_resultMessageRecords, still
- * autodata; resultscene_init.cpp measures them). They are the string
- * literals of that table in the original and open the file's .sdata2. */
-extern const char lbl_806D8650[3] = "OA";
-extern const char lbl_806D8654[6] = "(WiZ)";
-extern const char lbl_806D865C[6] = "JINCO";
-/* First sprite of the 13-frame ending picture set per cup half. */
-extern const short lbl_806D8664[4] = {7572, 7546, 7559, 0};
 }
 
 #include "game/resultscene_shared.h"
@@ -88,89 +80,113 @@ extern const float resultscene_rodata_80368704[3][4] = {
     {1.0f, 0.5f, 0.0f, 1.0f},
     {1.0f, 1.0f, 1.0f, 1.0f},
 };
-extern const char lbl_80368734[] = "BANDAI NAMCO GAMES";
-extern const char lbl_80368748[] = " PRODUCTION STAFF";
-extern const char lbl_8036875C[] = "PRODUCER";
-extern const char lbl_80368768[] = "SHIN-ICHI ODAKE";
-extern const char lbl_80368778[] = "DIRECTOR";
-extern const char lbl_80368784[] = "TETSUYA SHINODA";
-extern const char lbl_80368794[] = "PLANNING ADVISERS";
-extern const char lbl_803687A8[] = "JYUN-ICHIRO KOYAMA";
-extern const char lbl_803687BC[] = "PROCESS MANAGER";
-extern const char lbl_803687CC[] = "YOSHIAKI NAKAUMA";
-extern const char lbl_803687E0[] = "ELECTRICAL ENGINEERS";
-extern const char lbl_803687F8[] = "KOUICHI ASANO";
-extern const char lbl_80368808[] = "FUMIO MUNEKATA";
-extern const char lbl_80368818[] = "MECHANICAL ENGINEERS";
-extern const char lbl_80368830[] = "KAZUYA KUWASAWA";
-extern const char lbl_80368840[] = "YASUHIRO WAKATSUKI";
-extern const char lbl_80368854[] = "INDUSTRIAL &";
-extern const char lbl_80368864[] = " GRAPHIC DESIGNERS";
-extern const char lbl_80368878[] = "KAZUO UTSUKI";
-extern const char lbl_80368888[] = "GRAPHIC SUPPORT";
-extern const char lbl_80368898[] = "MISAO YOSHIDA";
-extern const char lbl_803688A8[] = "SOUND STAFF";
-extern const char lbl_803688B4[] = "YOSHIE ARAKAWA";
-extern const char lbl_803688C4[] = "KOJI NAKAGAWA";
-extern const char lbl_803688D4[] = "YURI MISUMI";
-extern const char lbl_803688E0[] = "SOUND SUPPORT";
-extern const char lbl_803688F0[] = "MASAKO OGAMI";
-extern const char lbl_80368900[] = "PROGRAMMING ADVISER";
-extern const char lbl_80368914[] = "YOSHIKAZU TAKENAKA";
-extern const char lbl_80368928[] = "LOCALIZATION STAFF";
-extern const char lbl_8036893C[] = "YUTA FUJISHIGE";
-extern const char lbl_8036894C[] = "JASON ARNEY";
-extern const char lbl_80368958[] = "CASEY UTSUNOMIYA";
-extern const char lbl_8036896C[] = "     OTHER     ";
-extern const char lbl_8036897C[] = "PRODUCTION STAFF";
-extern const unsigned char data_8048FE08_rodata_80368990[0x10] = {
-    0x4B, 0x41, 0x5A, 0x55, 0x4F, 0x81, 0x40, 0x53, 0x48, 0x49, 0x4F, 0x4D, 0x49, 0x00, 0x00, 0x00,
+/* The staff roll. Each line keeps its strlen, measured when the game starts
+ * (the static initialiser at the end of the file). */
+#define STAFF(text, y, color, big) { text, strlen(text), y, -1, color, big }
+ResultMessageRecord g_resultMessageRecords[99] = {
+    STAFF("BANDAI NAMCO GAMES", 24.0f, 0, 1),
+    STAFF(" PRODUCTION STAFF", 48.0f, 0, 1),
+    STAFF("PRODUCER", 96.0f, 0, 1),
+    STAFF("SHIN-ICHI ODAKE", 120.0f, 2, 0),
+    STAFF("DIRECTOR", 168.0f, 0, 1),
+    STAFF("TETSUYA SHINODA", 192.0f, 2, 0),
+    STAFF("PLANNING ADVISERS", 240.0f, 0, 1),
+    STAFF("JYUN-ICHIRO KOYAMA", 264.0f, 2, 0),
+    STAFF("PROCESS MANAGER", 312.0f, 0, 1),
+    STAFF("YOSHIAKI NAKAUMA", 336.0f, 2, 0),
+    STAFF("ELECTRICAL ENGINEERS", 384.0f, 0, 1),
+    STAFF("KOUICHI ASANO", 408.0f, 2, 0),
+    STAFF("FUMIO MUNEKATA", 432.0f, 2, 0),
+    STAFF("MECHANICAL ENGINEERS", 480.0f, 0, 1),
+    STAFF("OA", 504.0f, 2, 0),
+    STAFF("KAZUYA KUWASAWA", 528.0f, 2, 0),
+    STAFF("YASUHIRO WAKATSUKI", 552.0f, 2, 0),
+    STAFF("INDUSTRIAL &", 600.0f, 0, 1),
+    STAFF(" GRAPHIC DESIGNERS", 624.0f, 0, 1),
+    STAFF("KAZUO UTSUKI", 648.0f, 2, 0),
+    STAFF("GRAPHIC SUPPORT", 696.0f, 0, 1),
+    STAFF("MISAO YOSHIDA", 720.0f, 2, 0),
+    STAFF("SOUND STAFF", 768.0f, 0, 1),
+    STAFF("YOSHIE ARAKAWA", 792.0f, 2, 0),
+    STAFF("KOJI NAKAGAWA", 816.0f, 2, 0),
+    STAFF("YURI MISUMI", 840.0f, 2, 0),
+    STAFF("SOUND SUPPORT", 888.0f, 0, 1),
+    STAFF("MASAKO OGAMI", 912.0f, 2, 0),
+    STAFF("PROGRAMMING ADVISER", 960.0f, 0, 1),
+    STAFF("YOSHIKAZU TAKENAKA", 984.0f, 2, 0),
+    STAFF("LOCALIZATION STAFF", 1032.0f, 0, 1),
+    STAFF("YUTA FUJISHIGE", 1056.0f, 2, 0),
+    STAFF("JASON ARNEY", 1080.0f, 2, 0),
+    STAFF("CASEY UTSUNOMIYA", 1104.0f, 2, 0),
+    STAFF("     OTHER     ", 1152.0f, 0, 1),
+    STAFF("PRODUCTION STAFF", 1176.0f, 0, 1),
+    STAFF("KAZUO　SHIOMI", 1200.0f, 2, 0),
+    STAFF("SAYAKA YAMATO", 1224.0f, 2, 0),
+    STAFF("SEIJI OOSHIMA", 1248.0f, 2, 0),
+    STAFF("MASAMI YAMANA", 1296.0f, 2, 0),
+    STAFF("AG+MM2+R+T+K+K+M+S", 1320.0f, 2, 0),
+    STAFF("MASAHIKO HIDAKA", 1344.0f, 2, 0),
+    STAFF("HIROSHI IMAMURA", 1368.0f, 2, 0),
+    STAFF("HIDEHIKO MOTONO", 1416.0f, 2, 0),
+    STAFF("DAISUKE MIYAHARA", 1440.0f, 2, 0),
+    STAFF("KAZUHITO USUI", 1464.0f, 2, 0),
+    STAFF("MASASHI KAJIKAWA", 1488.0f, 2, 0),
+    STAFF("MIHO HAYASHI", 1512.0f, 2, 0),
+    STAFF("SEIICHI FUDO", 1536.0f, 2, 0),
+    STAFF("KAZUKI KAWAMURA", 1560.0f, 2, 0),
+    STAFF("MEGUMI YAMASHITA", 1584.0f, 2, 0),
+    STAFF("SHIKANA KIMURA", 1608.0f, 2, 0),
+    STAFF("NAOKI MATSUE", 1632.0f, 2, 0),
+    STAFF("YUKI YAMAMOTO", 1656.0f, 2, 0),
+    STAFF("SPECIAL THANKS", 1728.0f, 0, 1),
+    STAFF("SHIGERU MIYAMOTO", 1776.0f, 2, 0),
+    STAFF("(NINTENDO)", 1800.0f, 2, 0),
+    STAFF("SHINJI HATANO", 1848.0f, 2, 0),
+    STAFF("(NINTENDO)", 1872.0f, 2, 0),
+    STAFF("HISASHI YUASA", 1920.0f, 2, 0),
+    STAFF("(NINTENDO)", 1944.0f, 2, 0),
+    STAFF("TADASHI SUGIYAMA", 1992.0f, 2, 0),
+    STAFF("(NINTENDO)", 2016.0f, 2, 0),
+    STAFF("JUN HIGASHIYAMA", 2064.0f, 2, 0),
+    STAFF("(NINTENDO)", 2088.0f, 2, 0),
+    STAFF("WATARU YAMAGUCHI", 2136.0f, 2, 0),
+    STAFF("(NINTENDO)", 2160.0f, 2, 0),
+    STAFF("AYA OYAMA", 2208.0f, 2, 0),
+    STAFF("(NINTENDO)", 2232.0f, 2, 0),
+    STAFF("YUSUKE NAKANO", 2280.0f, 2, 0),
+    STAFF("(NINTENDO)", 2304.0f, 2, 0),
+    STAFF("NARUHISA KAWANO", 2352.0f, 2, 0),
+    STAFF("(NINTENDO)", 2376.0f, 2, 0),
+    STAFF("KAZUE MURASE", 2448.0f, 2, 0),
+    STAFF("(BANDAI)", 2472.0f, 2, 0),
+    STAFF("MITSURU KATO", 2544.0f, 2, 0),
+    STAFF("(WiZ)", 2568.0f, 2, 0),
+    STAFF("NAOKO KUBO", 2616.0f, 2, 0),
+    STAFF("(WiZ)", 2640.0f, 2, 0),
+    STAFF("JINCO", 2712.0f, 2, 0),
+    STAFF("NINTENDO MARIOKART", 2784.0f, 2, 0),
+    STAFF("PROJECT TEAM", 2808.0f, 2, 0),
+    STAFF("BANDAI NAMCO GAMES", 2856.0f, 2, 0),
+    STAFF("WANGAN MIDNIGHT", 2880.0f, 2, 0),
+    STAFF("PROJECT TEAM", 2904.0f, 2, 0),
+    STAFF("BANDAI NAMCO GAMES", 2952.0f, 2, 0),
+    STAFF("AM SALES GROUP", 2976.0f, 2, 0),
+    STAFF("BANDAI NAMCO GAMES", 3024.0f, 2, 0),
+    STAFF("AM PRODUCTION GROUP", 3048.0f, 2, 0),
+    STAFF("ALL MEMBERS OF", 3096.0f, 2, 0),
+    STAFF("BANDAI NAMCO GAMES", 3120.0f, 2, 0),
+    STAFF("AM COMPANY", 3144.0f, 2, 0),
+    STAFF("FONT PROVIDER", 3216.0f, 0, 1),
+    STAFF("?RYOBI LIMITED", 3264.0f, 2, 0),
+    STAFF("THE TYPEFACES", 3312.0f, 2, 0),
+    STAFF("INCLUDED HEREIN", 3336.0f, 2, 0),
+    STAFF("ARE DEVELOPED BY", 3360.0f, 2, 0),
+    STAFF("DYNACOMWARE.", 3384.0f, 2, 0),
+    { 0, 0, 0.0f, 0, 0, 0 }
 };
-extern const char lbl_803689A0[] = "SAYAKA YAMATO";
-extern const char lbl_803689B0[] = "SEIJI OOSHIMA";
-extern const char lbl_803689C0[] = "MASAMI YAMANA";
-extern const char lbl_803689D0[] = "AG+MM2+R+T+K+K+M+S";
-extern const char lbl_803689E4[] = "MASAHIKO HIDAKA";
-extern const char lbl_803689F4[] = "HIROSHI IMAMURA";
-extern const char lbl_80368A04[] = "HIDEHIKO MOTONO";
-extern const char lbl_80368A14[] = "DAISUKE MIYAHARA";
-extern const char lbl_80368A28[] = "KAZUHITO USUI";
-extern const char lbl_80368A38[] = "MASASHI KAJIKAWA";
-extern const char lbl_80368A4C[] = "MIHO HAYASHI";
-extern const char lbl_80368A5C[] = "SEIICHI FUDO";
-extern const char lbl_80368A6C[] = "KAZUKI KAWAMURA";
-extern const char lbl_80368A7C[] = "MEGUMI YAMASHITA";
-extern const char lbl_80368A90[] = "SHIKANA KIMURA";
-extern const char lbl_80368AA0[] = "NAOKI MATSUE";
-extern const char lbl_80368AB0[] = "YUKI YAMAMOTO";
-extern const char lbl_80368AC0[] = "SPECIAL THANKS";
-extern const char lbl_80368AD0[] = "SHIGERU MIYAMOTO";
-extern const char lbl_80368AE4[] = "(NINTENDO)";
-extern const char lbl_80368AF0[] = "SHINJI HATANO";
-extern const char lbl_80368B00[] = "HISASHI YUASA";
-extern const char lbl_80368B10[] = "TADASHI SUGIYAMA";
-extern const char lbl_80368B24[] = "JUN HIGASHIYAMA";
-extern const char lbl_80368B34[] = "WATARU YAMAGUCHI";
-extern const char lbl_80368B48[] = "AYA OYAMA";
-extern const char lbl_80368B54[] = "YUSUKE NAKANO";
-extern const char lbl_80368B64[] = "NARUHISA KAWANO";
-extern const char lbl_80368B74[] = "KAZUE MURASE";
-extern const char lbl_80368B84[] = "(BANDAI)";
-extern const char lbl_80368B90[] = "MITSURU KATO";
-extern const char lbl_80368BA0[] = "NAOKO KUBO";
-extern const char lbl_80368BAC[] = "NINTENDO MARIOKART";
-extern const char lbl_80368BC0[] = "PROJECT TEAM";
-extern const char lbl_80368BD0[] = "WANGAN MIDNIGHT";
-extern const char lbl_80368BE0[] = "AM SALES GROUP";
-extern const char lbl_80368BF0[] = "AM PRODUCTION GROUP";
-extern const char lbl_80368C04[] = "ALL MEMBERS OF";
-extern const char lbl_80368C14[] = "AM COMPANY";
-extern const char lbl_80368C20[] = "FONT PROVIDER";
-extern const char lbl_80368C30[] = "?RYOBI LIMITED";
-extern const char lbl_80368C40[] = "THE TYPEFACES";
-extern const char lbl_80368C50[] = "INCLUDED HEREIN";
-extern const char lbl_80368C60[] = "ARE DEVELOPED BY";
-extern const char lbl_80368C74[] = "DYNACOMWARE.";
+#undef STAFF
+/* First sprite of the 13-frame ending picture set per cup half. */
+extern const short lbl_806D8664[4] = {7572, 7546, 7559, 0};
 extern const int EndingIntroSpriteIds[6] = {
     0x79, 0x7D, 0x77, 0x7B, 0x78, 0x7C,
 };
