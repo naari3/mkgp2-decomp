@@ -1368,24 +1368,32 @@
   "src/game/Backup.c": {
     "@21": "@etb_800082E8",
     "@22": "@eti_8002120C",
-    "@34": "@etb_800082F0",
-    "@35": "@eti_80021218",
-    "@45": "@etb_800082F8",
-    "@46": "@eti_80021224",
-    "@58": "@etb_80008300",
-    "@59": "@eti_80021230"
-  },
-  "src/game/Backup_Clear.c": {
-    "@9": "@etb_80008310",
-    "@10": "@eti_80021248"
+    "@35": "@etb_800082F0",
+    "@36": "@eti_80021218",
+    "@46": "@etb_800082F8",
+    "@47": "@eti_80021224",
+    "@59": "@etb_80008300",
+    "@60": "@eti_80021230",
+    "@218": "@etb_80008308",
+    "@219": "@eti_8002123C",
+    "@228": "@etb_80008310",
+    "@229": "@eti_80021248",
+    "@295": "@etb_80008318",
+    "@296": "@eti_80021254",
+    "@304": "@etb_80008320",
+    "@305": "@eti_80021260",
+    "@312": "@etb_80008328",
+    "@313": "@eti_8002126C",
+    "@320": "@etb_80008330",
+    "@321": "@eti_80021278",
+    "@367": "@etb_80008338",
+    "@368": "@eti_80021284",
+    "@381": "@etb_80008340",
+    "@382": "@eti_80021290"
   },
   "src/game/Backup_ClearHiScores.c": {
     "extab_Backup_ClearHiScores": "@etb_80008318",
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
-  },
-  "src/game/Backup_PublishShadowCopy_Inline.c": {
-    "extab_Backup_PublishShadowCopy_Inline": "@etb_80008340",
-    "extabindex_Backup_PublishShadowCopy_Inline": "@eti_80021290"
   },
   "src/game/clGameBattle.cpp": {
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
