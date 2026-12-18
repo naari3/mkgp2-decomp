@@ -7600,7 +7600,6 @@
     "g_raceCurrentSpeakerId_p30": "g_raceCurrentSpeakerId",
     "kVoiceMidRaceCheckpointByTotalLaps_p37": "kVoiceMidRaceCheckpointByTotalLaps",
     "kVoiceFinalLapCheckpointByTotalLaps_p37": "kVoiceFinalLapCheckpointByTotalLaps",
-    "g_currentRaceEventPlayer_p46": "g_currentRaceEventPlayer",
     "g_raceEventStartTimeHi_p46": "g_raceEventStartTimeHi",
     "g_lastRaceEventVoiceTime_p46": "g_lastRaceEventVoiceTime",
     "RaceVoice_KartDistanceBehind_p47": "RaceVoice_KartDistanceBehind",

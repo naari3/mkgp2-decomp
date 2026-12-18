@@ -333,7 +333,7 @@ void Item_MameBlock_Seek(Item *self, State *state) {
     }
 }
 
-extern float g_mameBlockHeldScale;
+float g_mameBlockHeldScale = 2.0f;
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void Item_RenderHandheldByCharacter(Item *, const Vec3 *, const Vec3 *, int, float);
