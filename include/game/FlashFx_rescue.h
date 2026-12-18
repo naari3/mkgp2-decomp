@@ -6,8 +6,10 @@
 
 #include "game/CreditHud.h"
 
+/* The body sprite of each game mode: the unit's .rodata. */
+static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
+
 extern "C" {
-extern const int lbl_803C4E50[];
 extern int g_gameMode;
 void Sprite_SetupAnim(Sprite *s, int res, int a, int b);
 void SpriteAnim_SetFlag(Sprite *s, int loop);
@@ -22,7 +24,7 @@ struct FlashFx {
     int state;
     float alpha;
     float speed;
-    FlashFx() : body(new Sprite(lbl_803C4E50[g_gameMode], 1, 0)), ring(new Sprite(0x4B, 1, 0)) {
+    FlashFx() : body(new Sprite(sFlashBodyRes[g_gameMode], 1, 0)), ring(new Sprite(0x4B, 1, 0)) {
         state = 0;
         alpha = 0.0f;
         speed = 0.0f;
