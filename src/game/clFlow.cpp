@@ -171,10 +171,9 @@ void __dt__11clJobRunnerFv(void *, int);
 #include "game/FlowScene.h"
 /* The flow scenes (each defined in its own unit), seen here only to be
  * created; the constructors are in those units. */
-/* The flow scenes this file creates. Four are still size-only stand-ins:
+/* The flow scenes this file creates. Two are still size-only stand-ins:
  * clFlowGpPlease holds a std::list (this unit is not built with the MSL C++
- * headers), clFlowCourse is CourseFlow in game/clFlowCourse.h, and
- * clFlowKart / clFlowBtPlease have no header of their own yet. */
+ * headers) and clFlowCourse is CourseFlow in game/clFlowCourse.h. */
 #include "game/types/clFlowTitle.h"
 #include "game/types/clFlowEntry.h"
 #include "game/types/clFlowFigure.h"
@@ -183,7 +182,7 @@ void __dt__11clJobRunnerFv(void *, int);
 #include "game/types/clFlowCard.h"
 #include "game/types/clFlowClass.h"
 #include "game/types/clFlowChara.h"
-struct clFlowKart : clFlowProcess { char state[0xdc - 4]; clFlowKart(); int Update(); void Draw(); };
+#include "game/types/clFlowKart.h"
 #include "game/types/clFlowNamcam.h"
 #include "game/types/clFlowCup.h"
 #include "game/types/clFlowRound.h"
@@ -192,7 +191,7 @@ struct clFlowCourse : clFlowProcess { char state[0x160 - 4]; clFlowCourse(); int
 #include "game/types/clFlowItem.h"
 struct clFlowGpPlease : clFlowProcess { char state[0x1c - 4]; clFlowGpPlease(); int Update(); void Draw(); };
 #include "game/types/clFlowTaPlease.h"
-struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); int Update(); void Draw(); };
+#include "game/types/clFlowBtPlease.h"
 
 extern "C"{
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }
