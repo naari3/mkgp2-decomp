@@ -1408,7 +1408,6 @@ const lbl_8035DB3C_Pool lbl_8035DB3C = {
 const lbl_8035DB5C_Pool lbl_8035DB5C = {
     "\203R\203C\203\223""5\226\207\202\305\203}\203\212\203I\203R\203C\203\223""1\226\207\203Q\203b\203g\201I"
 };
-const char lbl_8035DB80[32] = "\203W\203\203\203\223\203v\221\344\202\305\220\250\202\242\202\346\202\255\203W\203\203\203\223\203v\201I";
 const CourseTexRow lbl_8035DBA0[8] = {
     { 0x1, { (void *)&lbl_8035D9C0, (void *)&lbl_8035D9E0, 0, 0, 0 } },
     { 0x1, { (void *)&lbl_8035DA04, (void *)&lbl_8035DA28, 0, 0, 0 } },
@@ -1417,7 +1416,7 @@ const CourseTexRow lbl_8035DBA0[8] = {
     { 0x1, { (void *)&lbl_8035DAC0, (void *)&lbl_8035DAD8, 0, 0, 0 } },
     { 0x2, { (void *)&lbl_8035DAF4, (void *)&lbl_8035DB14, 0, 0, 0 } },
     { 0x1, { (void *)&lbl_8035DB3C, (void *)&lbl_8035DB5C, 0, 0, 0 } },
-    { 0x1, { (void *)&lbl_8035DB80, (void *)&lbl_8035D9E0, 0, 0, 0 } }
+    { 0x1, { (void *)"\203W\203\203\203\223\203v\221\344\202\305\220\250\202\242\202\346\202\255\203W\203\203\203\223\203v\201I", (void *)&lbl_8035D9E0, 0, 0, 0 } }
 };
 const char lbl_8035DC60[] = "Roll giant watermelon";
 const char lbl_8035DC78[] = "to the goal! Get Mario";
@@ -1452,30 +1451,15 @@ const CourseTexRow lbl_8035DE44[8] = {
     { 0x5, { (void *)&lbl_8035DDD8, (void *)&lbl_8035DDE8, (void *)&lbl_8035DDFC, 0, 0 } },
     { 0x6, { (void *)&lbl_8035DE0C, (void *)&lbl_8035DE20, (void *)&lbl_8035DE30, 0, 0 } }
 };
-const char lbl_8035DF04[] = "Roll the giant";
-const char lbl_8035DF14[] = "watermelon to goal";
-const char lbl_8035DF28[] = "within %d seconds!";
-const char lbl_8035DF3C[] = "Beat down %d KOOPAS";
-const char lbl_8035DF50[] = "using a hammer within";
-const char lbl_8035DF68[] = "%d seconds.";
-const char lbl_8035DF74[] = "Reach the Goal";
-const char lbl_8035DF84[] = "driving backward ";
-const char lbl_8035DF98[] = "within %d seconds.";
-const char lbl_8035DFAC[] = "Jump over MONSTERS";
-const char lbl_8035DFC0[] = "than Robo Mario! Watch";
-const char lbl_8035DFD8[] = "for missile attacks.";
-const char lbl_8035DFF0[] = "Collect %d coins";
-const char lbl_8035E004[] = "Run up and jump";
-const char lbl_8035E014[12] = "%d meters!";
 const CourseTexRow lbl_8035E020[8] = {
-    { 0x3, { (void *)&lbl_8035DF04, (void *)&lbl_8035DF14, (void *)&lbl_8035DF28, 0, 0 } },
-    { 0x3, { (void *)&lbl_8035DF3C, (void *)&lbl_8035DF50, (void *)&lbl_8035DF68, 0, 0 } },
-    { 0x2, { (void *)&lbl_8035DF74, (void *)&lbl_8035DF84, (void *)&lbl_8035DF98, 0, 0 } },
-    { 0x3, { (void *)&lbl_8035DFAC, (void *)&lbl_8035DF98, (void *)&lbl_806D74C0, 0, 0 } },
+    { 0x3, { (void *)"Roll the giant", (void *)"watermelon to goal", (void *)"within %d seconds!", 0, 0 } },
+    { 0x3, { (void *)"Beat down %d KOOPAS", (void *)"using a hammer within", (void *)"%d seconds.", 0, 0 } },
+    { 0x2, { (void *)"Reach the Goal", (void *)"driving backward ", (void *)"within %d seconds.", 0, 0 } },
+    { 0x3, { (void *)"Jump over MONSTERS", (void *)"within %d seconds.", (void *)&lbl_806D74C0, 0, 0 } },
     { 0x3, { (void *)&lbl_8035DD54, (void *)&lbl_8035DD64, (void *)&lbl_8035DD7C, 0, 0 } },
-    { 0x4, { (void *)&lbl_8035DD94, (void *)&lbl_8035DFC0, (void *)&lbl_8035DFD8, 0, 0 } },
-    { 0x5, { (void *)&lbl_8035DFF0, (void *)&lbl_8035DF98, (void *)&lbl_806D74C0, 0, 0 } },
-    { 0x6, { (void *)&lbl_8035E004, (void *)&lbl_8035E014, (void *)&lbl_806D74C0, 0, 0 } }
+    { 0x4, { (void *)&lbl_8035DD94, (void *)"than Robo Mario! Watch", (void *)"for missile attacks.", 0, 0 } },
+    { 0x5, { (void *)"Collect %d coins", (void *)"within %d seconds.", (void *)&lbl_806D74C0, 0, 0 } },
+    { 0x6, { (void *)"Run up and jump", (void *)"%d meters!", (void *)&lbl_806D74C0, 0, 0 } }
 };
 const int CourseTables_rodata_8035E0E0[8][2] = {
     { -1, -1 },
