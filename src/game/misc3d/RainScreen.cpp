@@ -152,4 +152,3 @@ RainScreen::RainScreen() {
         }
     }
 }
-#pragma pop

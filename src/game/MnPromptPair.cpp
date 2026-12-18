@@ -61,7 +61,6 @@ void MnPromptPair_ShowPedalAlt(MnPromptPair *self) {
 extern "C" {
 extern void MemoryManager_TimedFree(void *);
 
-#pragma exceptions on
 
 void MnPromptPair_Draw(MnPromptPair *self) {
     if (self->pedal) {

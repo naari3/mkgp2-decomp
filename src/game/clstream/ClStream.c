@@ -175,7 +175,6 @@ void ClStream_UpdateAll(void) {
         if (g_ClStream_LockDepth != 0 && --g_ClStream_LockDepth == 0) OSRestoreInterrupts(g_ClStream_SavedInterruptLevel);
     }
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -223,7 +222,6 @@ void ClStream_FillChunk(ClStream *s) {
         if ((s->flags & 0x1c0) != 0x100) s->flags += 0x40;
     }
 }
-#pragma pop
 
 extern ClStream g_ClStreams[];
 
@@ -413,7 +411,6 @@ int ClStream_PlayStereo(const char *left, const char *right, unsigned char a) {
     g_ClStreams[j].pair2 = s;
     return i;
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -442,7 +439,6 @@ int ClStream_PlayMono(const char *path, unsigned char a, unsigned char b) {
     g_ClStreams[i].bus = b;
     return i;
 }
-#pragma pop
 
 extern unsigned char g_clStreamAttractMode;
 
@@ -557,5 +553,4 @@ fail:
     }
     g_ClStream_Initialized = 0;
 }
-#pragma pop
 

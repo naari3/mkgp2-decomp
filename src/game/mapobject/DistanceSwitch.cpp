@@ -98,4 +98,3 @@ SwitchList::SwitchList(void *root) {
             break;
         }
     }
-#pragma pop

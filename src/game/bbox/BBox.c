@@ -118,7 +118,6 @@ void BBox_Insert(BBox *box, FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float
         l->next = NewEntry(jobj, dobj, pos, radius);
     }
 }
-#pragma pop
 
 /* Octree shadow entries: reconstructed from the target and adjacent box methods. */
 static inline void ClearBounds(BBox *box) {
