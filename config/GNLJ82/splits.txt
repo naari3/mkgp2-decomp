@@ -90,9 +90,6 @@ game/DebugTextOutput.c:
 	.text       start:0x8002FD4C end:0x8002FF08
 	.sdata2     start:0x806D22D8 end:0x806D22E0
 
-game/autodata/sdata2_806D22E0.c:
-	.sdata2     start:0x806D22E0 end:0x806D2340
-
 game/Profiler.c:
 	.text       start:0x8002FF08 end:0x8002FF48
 
@@ -111,6 +108,13 @@ game/Scene3D.c:
 	extab       start:0x800058C0 end:0x80005900
 	extabindex  start:0x8001F52C end:0x8001F58C
 	.text       start:0x80030010 end:0x800304E0
+	.sdata2     start:0x806D22E0 end:0x806D22F4
+
+game/autodata/sdata2_806D22F4.c:
+	.sdata2     start:0x806D22F4 end:0x806D22F8
+
+game/autodata/sdata2_806D22F8.c:
+	.sdata2     start:0x806D22F8 end:0x806D2340
 
 game/clCamera.c:
 	extab       start:0x80005900 end:0x80005950
@@ -734,60 +738,10 @@ game/PcbIdToIp.c:
 	extabindex  start:0x800211F4 end:0x8002120C
 	.text       start:0x80073F6C end:0x80074190
 
-game/Backup_LoadFromMemoryOrInit.c:
-	extab       start:0x800082E8 end:0x800082F0
-	extabindex  start:0x8002120C end:0x80021218
-	.text       start:0x80074190 end:0x80074370
-
-game/Backup_PublishShadowCopy.c:
-	extab       start:0x800082F0 end:0x800082F8
-	extabindex  start:0x80021218 end:0x80021224
-	.text       start:0x80074370 end:0x8007458C
-
-game/Backup_GetMinutesSinceBoot.c:
-	extab       start:0x800082F8 end:0x80008300
-	extabindex  start:0x80021224 end:0x80021230
-	.text       start:0x8007458C end:0x800746A8
-
-game/card.c:
-	extab       start:0x80008300 end:0x80008308
-	extabindex  start:0x80021230 end:0x8002123C
-	.text       start:0x800746A8 end:0x80074910
-
-game/TaRecord.c:
-	extab       start:0x80008308 end:0x80008310
-	extabindex  start:0x8002123C end:0x80021248
-	.text       start:0x80074910 end:0x80074FA4
-
-game/Backup_Clear.c:
-	extab       start:0x80008310 end:0x80008328
-	extabindex  start:0x80021248 end:0x8002126C
-	.text       start:0x80074FA4 end:0x8007526C
-
-game/OperationClock.cpp:
-	extab       start:0x80008328 end:0x80008338
-	extabindex  start:0x8002126C end:0x80021284
-	.text       start:0x8007526C end:0x80075330
-
-game/ServiceMode_UpdateScheduleGate.c:
-	extab       start:0x80008338 end:0x80008340
-	extabindex  start:0x80021284 end:0x80021290
-	.text       start:0x80075330 end:0x80075470
-
-game/Backup_PublishShadowCopy_Inline.c:
-	extab       start:0x80008340 end:0x80008348
-	extabindex  start:0x80021290 end:0x8002129C
-	.text       start:0x80075470 end:0x80075690
-
-game/FrameUpdate.c:
-	extab       start:0x80008348 end:0x80008350
-	extabindex  start:0x8002129C end:0x800212A8
-	.text       start:0x80075690 end:0x800758EC
-
-game/Backup_Shutdown.c:
-	extab       start:0x80008350 end:0x80008358
-	extabindex  start:0x800212A8 end:0x800212B4
-	.text       start:0x800758EC end:0x8007593C
+game/Backup.c:
+	extab       start:0x800082E8 end:0x80008358
+	extabindex  start:0x8002120C end:0x800212B4
+	.text       start:0x80074190 end:0x8007593C
 
 game/GameBoot_Init.cpp:
 	extab       start:0x80008358 end:0x80008360
@@ -2672,13 +2626,10 @@ game/Rumble.cpp:
 	extabindex  start:0x80025FB8 end:0x80025FDC
 	.text       start:0x80169978 end:0x80169DF0
 
-game/Card_IsCardInReader.c:
+game/misc3d/Backup_Region.c:
 	extab       start:0x800101D8 end:0x800101E0
 	extabindex  start:0x80025FDC end:0x80025FE8
-	.text       start:0x80169DF0 end:0x80169E10
-
-game/misc3d/Backup_Region.c:
-	.text       start:0x80169E10 end:0x80169E34
+	.text       start:0x80169DF0 end:0x80169E34
 
 game/CourseMarker.cpp:
 	extab       start:0x800101E0 end:0x80010234
@@ -3841,15 +3792,10 @@ game/clMnCardErr.cpp:
 game/autodata/rodata_803BFEF8.c:
 	.rodata     start:0x803BFEF8 end:0x803BFF2C
 
-game/clMnCardT0Interface_m2.cpp:
-	extab       start:0x80017C2C end:0x80017C5C
-	extabindex  start:0x80029318 end:0x80029330
-	.text       start:0x801FD800 end:0x801FD924
-
 game/clCardErrCheck.cpp:
-	extab       start:0x80017C5C end:0x80017CD4
-	extabindex  start:0x80029330 end:0x8002939C
-	.text       start:0x801FD924 end:0x801FE150
+	extab       start:0x80017C2C end:0x80017CD4
+	extabindex  start:0x80029318 end:0x8002939C
+	.text       start:0x801FD800 end:0x801FE150
 	.rodata     start:0x803BFF2C end:0x803BFF3B
 	.data       start:0x804EC0E8 end:0x804EC19C
 	.sdata      start:0x806D01B0 end:0x806D01B8
@@ -4615,7 +4561,7 @@ game/RaceHudDraw.cpp:
 	.data       start:0x804EEC98 end:0x804EECD0
 	.sdata      start:0x806D08D0 end:0x806D08E0
 
-game/RankDispControls_tail.cpp:
+game/clRnkDisp.cpp:
 	extab       start:0x8001DC50 end:0x8001DD64
 	extabindex  start:0x8002B430 end:0x8002B46C
 	.text       start:0x802494BC end:0x80249E0C

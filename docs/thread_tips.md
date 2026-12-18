@@ -1460,10 +1460,35 @@ PcbLink), TexMgr.cpp (+ TexMgr_ApplyAlign), PlayerData_GrantItem.c
   clMnCardRenewFadeLength (same shape), TaskBucket_Init (JointTracks),
   FaceIcon_Reset (nothing ties it to EName3D), PlayerData.c into
   PlayerData_GrantItem.c (Construct's typed pool view changes its code).
+- After the pause (12-18): clMnCardT0Interface_m2.cpp joined into
+  clCardErrCheck.cpp (renames regenerated with tools/extab_renumber.py
+  --write; its jumptable/literal keys by hand), RankDispControls_tail.cpp
+  renamed clRnkDisp.cpp (it is the whole class). The survey of 0x801D0000
+  and up is complete: what is left there is listed above as not joinable.
 
-Left for lane 2: Backup_LoadFromMemoryOrInit + PublishShadowCopy +
-GetMinutesSinceBoot (the `BackupWords` word view of g_backupData in
-game/BackupShadowCopy.h against BackupData). Tried and not possible as is: csAnim.c +
+Backup.c (12-18, lane 2): Backup_LoadFromMemoryOrInit + PublishShadowCopy +
+GetMinutesSinceBoot + card_backup (card.c). g_backupData and
+g_backupShadowCopy are BackupData now; the publish code reads the packed
+`BackupWords` view through `BACKUP_WORDS(obj)` (game/BackupShadowCopy.h).
+PublishShadowCopy's `time` store has to go through that view as well, or
+&g_backupData is not kept in r14 across OSGetTime. Then TaRecord.c,
+Backup_Clear.c, OperationClock.cpp (C in `extern "C"`),
+ServiceMode_UpdateScheduleGate.c and Backup_PublishShadowCopy_Inline.c
+joined it (0x80074190..0x80075690): .sbss 0x806D1120.. holds
+g_backupAvailable, g_backupWriteDelay, g_backupBusy and
+g_taLastInsertedRank in one block, and .bss has g_backupData,
+g_backupShadowCopy, g_operationClock and g_backupReadDesc in a row, so
+the record, its time attack table and the clock are one file. FrameUpdate
+(it matches under GC/2.6 as well; GC/1.3.2 was not needed) and
+Backup_Shutdown followed. The copy routines read the record through three
+views; a cast per access (`*(View *)&g_backupData`) makes FrameUpdate's
+inline copy too big to inline and changes the scheduling, so
+g_backupData/g_backupShadowCopy are declared in Backup.c as the union
+BackupRecord { BackupData d; BackupWords w; FrameBackup f; } and each
+routine names its view. GameBoot_Init.cpp (g_backupWriteDelay,
+g_backupReadDesc, lbl_806D1118/111C) comes right after and probably belongs
+to it too, but it is C++ with a third copy view (BootBackup, with a virtual
+member for the 8-byte pair); not joined yet. Tried and not possible as is: csAnim.c +
 csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the
@@ -1941,3 +1966,57 @@ and silently leaves the object as compiled. Symptom: every function matches,
 comparing the section sizes of `build/GNLJ82/src/<unit>.o` and
 `build/GNLJ82/obj/<unit>.o`, then fix the numbers from `nm` of the built
 object.
+
+## Lane 3 joins in 0x80140000..0x801D0000: what worked and what did not (2026-12-18)
+
+- **A C header struct later completed as a C++ class blocks a mixed join.**
+  Sprite.c + SprMgr_global.cpp: in a C unit the `SprMgr` global gets no
+  constructor or destructor, so the joined unit lost the `__sinit` and
+  `SprMgr_dtor` extab entries. Fix: make the whole file C++
+  (`rename_unit.py` to .cpp) and wrap the C part in `extern "C" { }`; the
+  same was needed for RainScreen.cpp and DbgMenu.cpp (DbgConsole).
+- **Under `-inline deferred`:** `#pragma readonly_strings` inside push/pop
+  does not hold (strings went to .sdata; use the unit flag `-rostr`), and
+  `#pragma opt_propagation off` lasts to the end of the file unless it is
+  reset (RainScreen's ctor grew 0xC). A small unit that sits *before* a
+  deferred unit in .text goes at the *end* of the joined source
+  (CSParts_PlayTrack into clCSPartsWindowArrow.cpp).
+- **Give the small unit the big unit's flags first**, confirm main.dol, then
+  join: join_units refuses differing non-pragma flags. Worked for
+  CSParts_PlayTrack, clFlowFigure_Unlocks, clCSSceneCardBrowse_Create,
+  clCSSceneEnding_Draw and Backup_Region (`-Cpp_exceptions on` only adds no
+  extab to a leaf getter).
+- **`extab_padding=b"\x00\x00"` breaks `dtk extab clean`** on an object with
+  no extab at all (FloatClampWrap): drop the padding.
+- **join_units takes units in address order even with `--reverse`;** the first
+  unit names the result, so rename afterwards with `tools/rename_unit.py`.
+  Until 99e6cd2b4 it wrote `"": ...` json keys for an object at offset 0 of
+  its section; after any join still check `grep -n '"": '
+  tools/extab_user_renames.json`.
+- **Abandoned:** PtrVector_ConstructFill into resultscene_nm1.cpp (the
+  "vector length error" static and the std exception RTTI name strings land
+  mid-.rodata instead of at its end). Turning clCSSceneAttract's
+  `dtor_80157850` / `dtor_801578C8` (json: `__dt__8SprListCFv`,
+  `__dt__10SceneListAFv`) into real `~SprListC` / `~SceneListA`
+  definitions gives the right size (0x78, with two nested inline null
+  checks) but deferred emission moves a whole block of functions
+  (CardBrowseList_ctor, SprScene_Draw, the clTaskInterface inlines) ~0x48B0
+  lower; the extern "C" form is what keeps the order.
+- **Left as their own TUs** (text-only, no shared data, unrelated
+  neighbours): SceneFog.c, zprobe/ZProbe.c, nokonoko/NokoNoko.c,
+  HomingTarget_Draw.c (duplicate body), DebugOverlay_KartPhysics.c (owns a
+  .rodata pool, so a TU start). Known not joinable (fable thread):
+  BBox_HideAll + BBox, clFlowTitle_PollEntry, KartMovement_SetReverse.
+
+### Pool pieces that start on 4 (2026-12-18)
+
+- `tools/own_pool.py` says "tail of ... may be 8-aligned but would start at
+  0x...4" when the piece left behind begins with a float and holds a double
+  later. Split the tail by hand into a 4-byte file and the rest, and add the
+  4-byte file to `src/game/autodata/align4.txt` (game/Scene3D.c:
+  sdata2_806D22F4.c + sdata2_806D22F8.c). After editing align4.txt delete the
+  object: ninja does not rebuild it for the changed rule.
+- "pool alignment 8 but run starts at 0x...4" for a unit usually means the
+  unit is the second half of a file: the neighbour in front owns the float
+  before it (TaRecord and the backup clear commands, now in Backup.c).
+- Scene3D.c's assert strings ("cobj.h", "cobj") are in .sdata2: `-rostr`.

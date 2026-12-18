@@ -1357,39 +1357,43 @@
     "@14": "@etb_80007708",
     "@15": "@eti_80020924"
   },
-  "src/game/Backup_Shutdown.c": {
-    "@7": "@etb_80008350",
-    "@8": "@eti_800212A8"
-  },
   "src/game/Backup_ClearAll.c": {
     "@8": "@etb_80008320",
     "@9": "@eti_80021260"
   },
-  "src/game/Backup_Clear.c": {
-    "@9": "@etb_80008310",
-    "@10": "@eti_80021248"
-  },
-  "src/game/Backup_GetMinutesSinceBoot.c": {
-    "extab_Backup_GetMinutesSinceBoot": "@etb_800082F8",
-    "extabindex_Backup_GetMinutesSinceBoot": "@eti_80021224"
+  "src/game/Backup.c": {
+    "@21": "@etb_800082E8",
+    "@22": "@eti_8002120C",
+    "@35": "@etb_800082F0",
+    "@36": "@eti_80021218",
+    "@46": "@etb_800082F8",
+    "@47": "@eti_80021224",
+    "@59": "@etb_80008300",
+    "@60": "@eti_80021230",
+    "@218": "@etb_80008308",
+    "@219": "@eti_8002123C",
+    "@228": "@etb_80008310",
+    "@229": "@eti_80021248",
+    "@295": "@etb_80008318",
+    "@296": "@eti_80021254",
+    "@304": "@etb_80008320",
+    "@305": "@eti_80021260",
+    "@312": "@etb_80008328",
+    "@313": "@eti_8002126C",
+    "@320": "@etb_80008330",
+    "@321": "@eti_80021278",
+    "@367": "@etb_80008338",
+    "@368": "@eti_80021284",
+    "@381": "@etb_80008340",
+    "@382": "@eti_80021290",
+    "@432": "@etb_80008348",
+    "@433": "@eti_8002129C",
+    "@440": "@etb_80008350",
+    "@441": "@eti_800212A8"
   },
   "src/game/Backup_ClearHiScores.c": {
     "extab_Backup_ClearHiScores": "@etb_80008318",
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
-  },
-  "src/game/Backup_LoadFromMemoryOrInit.c": {
-    "extab_Backup_LoadFromMemoryOrInit": "@etb_800082E8",
-    "extabindex_Backup_LoadFromMemoryOrInit": "@eti_8002120C",
-    "@18": "@etb_800082E8",
-    "@19": "@eti_8002120C"
-  },
-  "src/game/Backup_PublishShadowCopy.c": {
-    "extab_Backup_PublishShadowCopy": "@etb_800082F0",
-    "extabindex_Backup_PublishShadowCopy": "@eti_80021218"
-  },
-  "src/game/Backup_PublishShadowCopy_Inline.c": {
-    "extab_Backup_PublishShadowCopy_Inline": "@etb_80008340",
-    "extabindex_Backup_PublishShadowCopy_Inline": "@eti_80021290"
   },
   "src/game/clGameBattle.cpp": {
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
@@ -2188,31 +2192,35 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__13FlowSceneList": "lbl_804E533C",
     "__RTTI__14clCardErrCheck": "data_804EC190_data_806D01B0",
-    "@106": "jumptable_804EC0E8",
-    "@128": "jumptable_804EC104",
-    "@150": "jumptable_804EC120",
-    "@179": "jumptable_804EC13C",
-    "@201": "jumptable_804EC158",
-    "@225": "jumptable_804EC174",
-    "@228": "lbl_803BFF2C",
-    "@24": "@etb_80017C5C",
-    "@25": "@eti_80029330",
-    "@50": "@etb_80017C64",
-    "@51": "@eti_8002933C",
-    "@63": "@etb_80017C8C",
-    "@64": "@eti_80029348",
-    "@107": "@etb_80017CA4",
-    "@108": "@eti_80029354",
-    "@129": "@etb_80017CAC",
-    "@130": "@eti_80029360",
-    "@151": "@etb_80017CB4",
-    "@152": "@eti_8002936C",
-    "@180": "@etb_80017CBC",
-    "@181": "@eti_80029378",
-    "@202": "@etb_80017CC4",
-    "@203": "@eti_80029384",
-    "@226": "@etb_80017CCC",
-    "@227": "@eti_80029390"
+    "@135": "jumptable_804EC0E8",
+    "@157": "jumptable_804EC104",
+    "@179": "jumptable_804EC120",
+    "@208": "jumptable_804EC13C",
+    "@230": "jumptable_804EC158",
+    "@254": "jumptable_804EC174",
+    "@257": "lbl_803BFF2C",
+    "@24": "@etb_80017C2C",
+    "@25": "@eti_80029318",
+    "@47": "@etb_80017C34",
+    "@48": "@eti_80029324",
+    "@53": "@etb_80017C5C",
+    "@54": "@eti_80029330",
+    "@79": "@etb_80017C64",
+    "@80": "@eti_8002933C",
+    "@92": "@etb_80017C8C",
+    "@93": "@eti_80029348",
+    "@136": "@etb_80017CA4",
+    "@137": "@eti_80029354",
+    "@158": "@etb_80017CAC",
+    "@159": "@eti_80029360",
+    "@180": "@etb_80017CB4",
+    "@181": "@eti_8002936C",
+    "@209": "@etb_80017CBC",
+    "@210": "@eti_80029378",
+    "@231": "@etb_80017CC4",
+    "@232": "@eti_80029384",
+    "@255": "@etb_80017CCC",
+    "@256": "@eti_80029390"
   },
   "src/game/clMnSetting.cpp": {
     "@93": "@etb_80017D3C",
@@ -4603,14 +4611,6 @@
     "@71": "@eti_80029300",
     "@94": "@etb_80017C00",
     "@95": "@eti_8002930C"
-  },
-  "src/game/clMnCardT0Interface_m2.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@24": "@etb_80017C2C",
-    "@25": "@eti_80029318",
-    "@47": "@etb_80017C34",
-    "@48": "@eti_80029324"
   },
   "src/game/clDNStartCamera.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -7424,7 +7424,7 @@
     "@38": "lbl_8049A228",
     "@39": "lbl_8039981C"
   },
-  "src/game/RankDispControls_tail.cpp": {
+  "src/game/clRnkDisp.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "Set__14clFloatCounterFffs": "Tween_Set",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
@@ -10203,7 +10203,7 @@
   },
   "src/game/PcbIdToIp.c": {
     "@24": "@etb_800082D8",
-    "": "@eti_800211F4",
+    "@25": "@eti_800211F4",
     "@47": "@etb_800082E0",
     "@48": "@eti_80021200"
   },
@@ -10235,13 +10235,16 @@
   },
   "src/game/SoundMgr_SE.c": {
     "@12": "@etb_8000B4CC",
-    "": "@eti_80023C48",
+    "@13": "@eti_80023C48",
     "@23": "@etb_8000B4D4",
     "@24": "@eti_80023C54",
+    "@59": "@etb_8000B4DC",
+    "@60": "@eti_80023C60",
+    "@75": "@etb_8000B4E4",
+    "@76": "@eti_80023C6C",
     "extab_SoundMgr_PlaySE_Positional": "@etb_8000B4DC",
     "extabindex_SoundMgr_PlaySE_Positional": "@eti_80023C60",
-    "@eti_80023C6C": "@etb_8000B4E4",
-    "@76": "@eti_80023C6C"
+    "@eti_80023C6C": "@etb_8000B4E4"
   },
   "src/game/PathCursor.c": {
     "@280": "@etb_800066C8",
@@ -10320,7 +10323,9 @@
   },
   "src/game/GlobalTimer.c": {
     "@22": "@etb_80008EA4",
-    "": "@eti_800219BC"
+    "@23": "@eti_800219BC",
+    "@43": "@etb_80008EAC",
+    "@44": "@eti_800219C8"
   },
   "src/game/TCPConn.c": {
     "@54": "@etb_80008E9C",
@@ -10615,5 +10620,23 @@
     "@60": "@etb_8000DE6C",
     "@94": "@eti_800252A4",
     "@93": "@etb_8000DE74"
+  },
+  "src/game/Scene3D.c": {
+    "@14": "@etb_800058C0",
+    "@15": "@eti_8001F52C",
+    "@28": "@etb_800058C8",
+    "@29": "@eti_8001F538",
+    "@45": "@etb_800058D0",
+    "@46": "@eti_8001F544",
+    "@53": "@etb_800058D8",
+    "@54": "@eti_8001F550",
+    "@64": "@etb_800058E0",
+    "@65": "@eti_8001F55C",
+    "@73": "@etb_800058E8",
+    "@74": "@eti_8001F568",
+    "@82": "@etb_800058F0",
+    "@83": "@eti_8001F574",
+    "@95": "@etb_800058F8",
+    "@96": "@eti_8001F580"
   }
 }
