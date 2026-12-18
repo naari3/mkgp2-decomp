@@ -1,649 +1,8 @@
+#pragma readonly_strings on
 /* 53 TUs merged by tools/merge_tus.py, .text 0x801a1798..0x801b70ec.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== pool (tools/data2c.py) ==== */
-extern const char lbl_803814A4[];
-extern const char lbl_803814B4[];
-extern const char lbl_803814C4[];
-extern const char lbl_803814D4[];
-extern const char lbl_803814E4[];
-extern const char lbl_803814F4[];
-extern const char lbl_80381504[];
-extern const char lbl_80381514[];
-extern const char lbl_80381524[];
-extern const char lbl_80381534[];
-extern const char lbl_80381544[];
-extern const char lbl_80381554[];
-extern const char lbl_80381564[];
-extern const char lbl_80381574[];
-extern const char lbl_80381584[];
-extern const char lbl_80381594[];
-extern const char lbl_803815A4[];
-extern const char lbl_803815B4[];
-extern const char lbl_803815C4[];
-extern const char lbl_803815D4[];
-extern const char lbl_803815E4[];
-extern const char lbl_803815F4[];
-extern const char lbl_80381604[];
-extern const char lbl_80381614[];
-extern const char lbl_80381624[];
-extern const char lbl_80381634[];
-extern const char lbl_80381644[];
-extern const char lbl_80381654[];
-extern const char lbl_80381664[];
-extern const char lbl_80381674[];
-extern const char lbl_80381684[];
-extern const char lbl_80381694[];
-extern const char lbl_803816A4[];
-extern const char lbl_803816B4[];
-extern const char lbl_803816C4[];
-extern const char lbl_803816D4[];
-extern const char lbl_803816E4[];
-extern const char lbl_803816F4[];
-extern const char lbl_80381704[];
-extern const char lbl_80381714[];
-extern const char lbl_80381724[];
-extern const char lbl_80381734[];
-extern const char lbl_80381744[];
-extern const char lbl_80381754[];
-extern const char lbl_80381764[];
-extern const char lbl_80381774[];
-extern const char lbl_80381784[];
-extern const char lbl_80381794[];
-extern const char lbl_803817A4[];
-extern const char lbl_803817B4[];
-extern const char lbl_803817C4[];
-extern const char lbl_803817D4[];
-extern const char lbl_803817E4[];
-extern const char lbl_803817F4[];
-extern const char lbl_80381804[];
-extern const char lbl_80381814[];
-extern const char lbl_80381824[];
-extern const char lbl_80381834[];
-extern const char lbl_80381844[];
-extern const char lbl_80381854[];
-extern const char lbl_80381864[];
-extern const char lbl_80381874[];
-extern const char lbl_80381884[];
-extern const char lbl_80381894[];
-extern const char lbl_803818A4[];
-extern const char lbl_803818B4[];
-extern const char lbl_803818C4[];
-extern const char lbl_803818D4[];
-extern const char lbl_803818E4[];
-extern const char lbl_803818F4[];
-extern const char lbl_80381904[];
-extern const char lbl_80381914[];
-extern const char lbl_80381924[];
-extern const char lbl_80381934[];
-extern const char lbl_80381944[];
-extern const char lbl_80381954[];
-extern const char lbl_80381964[];
-extern const char lbl_80381974[];
-extern const char lbl_80381984[];
-extern const char lbl_80381994[];
-extern const char lbl_803819A4[];
-extern const char lbl_803819B4[];
-extern const char lbl_803819C4[];
-extern const char lbl_803819D4[];
-extern const char lbl_803819E4[];
-extern const char lbl_803819F4[];
-extern const char lbl_80381A04[];
-extern const char lbl_80381A14[];
-extern const char lbl_80381A24[];
-extern const char lbl_80381A34[];
-extern const char lbl_80381A44[];
-extern const char lbl_80381A54[];
-extern const char lbl_80381A64[];
-extern const char lbl_80381A74[];
-extern const char lbl_80381A84[];
-extern const char lbl_80381A94[];
-extern const char lbl_80381AA4[];
-extern const char lbl_80381AB4[];
-extern const char lbl_80381AC4[];
-extern const char lbl_80381AD4[];
-extern const char lbl_80381AE4[];
-extern const char lbl_80381AF4[];
-extern const char lbl_80381B04[];
-extern const char lbl_80381B14[];
-extern const char lbl_80381B24[];
-extern const char lbl_80381B34[];
-extern const char lbl_80381B44[];
-extern const char lbl_80381B54[];
-extern const char lbl_80381B64[];
-extern const char lbl_80381B74[];
-extern const char lbl_80381B84[];
-extern const char lbl_80381B94[];
-extern const char lbl_80381BA4[];
-extern const char lbl_80381BB4[];
-extern const char lbl_80381BC4[];
-extern const char lbl_80381BD4[];
-extern const char lbl_80381BE4[];
-extern const char lbl_80381BF4[];
-extern const char lbl_80381C04[];
-extern const char lbl_80381C14[];
-extern const char lbl_80381C24[];
-extern const char lbl_80381C34[];
-extern const char lbl_80381C44[];
-extern const char lbl_80381C54[];
-extern const char lbl_80381C64[];
-extern const char lbl_80381C74[];
-extern const char lbl_80381C84[];
-extern const char lbl_80381C94[];
-extern const char lbl_80381CA4[];
-extern const char lbl_80381CB4[];
-extern const char lbl_80381CC4[];
-extern const char lbl_80381CD4[];
-extern const char lbl_80381CE4[];
-extern const char lbl_80381CF4[];
-extern const char lbl_80381D04[];
-extern const char lbl_80381D14[];
-extern const char lbl_80381D24[];
-extern const char lbl_80381D34[];
-extern const char lbl_80381D44[];
-extern const char lbl_80381D54[];
-extern const char lbl_80381D64[];
-extern const char lbl_80381D74[];
-extern const char lbl_80381D84[];
-extern const char lbl_80381D94[];
-extern const char lbl_80381DA4[];
-extern const char lbl_80381DB4[];
-extern const char lbl_80381DC4[];
-extern const char lbl_80381DD4[];
-extern const char lbl_80381DE4[];
-extern const char lbl_80381DF4[];
-extern const char lbl_80381E04[];
-extern const char lbl_80381E14[];
-extern const char lbl_80381E24[];
-extern const char lbl_80381E34[];
-extern const char lbl_80381E44[];
-extern const char lbl_80381E54[];
-extern const char lbl_80381E64[];
-extern const char lbl_80381E74[];
-extern const char lbl_80381E84[];
-extern const char lbl_80381E94[];
-extern const char lbl_80381EA4[];
-extern const char lbl_80381EB4[];
-extern const char lbl_80381EC4[];
-extern const char lbl_80381ED4[];
-extern const char lbl_80381EE4[];
-extern const char lbl_80381EF4[];
-extern const char lbl_80381F04[];
-extern const char lbl_80381F14[];
-extern const char lbl_80381F24[];
-extern const char lbl_80381F34[];
-extern const char lbl_80381F44[];
-extern const char lbl_80381F54[];
-extern const char lbl_80381F64[];
-extern const char lbl_80381F74[];
-extern const char lbl_80381F84[];
-extern const char lbl_80381F94[];
-extern const char lbl_80381FA4[];
-extern const char lbl_80381FB4[];
-extern const char lbl_80381FC4[];
-extern const char lbl_80381FD4[];
-extern const char lbl_80381FE4[];
-extern const char lbl_80381FF4[];
-extern const char lbl_80382004[];
-extern const char lbl_80382014[];
-extern const char lbl_80382024[];
-extern const char lbl_80382034[];
-extern const char lbl_80382044[];
-extern const char lbl_80382054[];
-extern const char lbl_80382064[];
-extern const char lbl_80382074[];
-extern const char lbl_80382084[];
-extern const char lbl_80382094[];
-extern const char lbl_803820A4[];
-extern const char lbl_803820B4[];
-extern const char lbl_803820C4[];
-extern const char lbl_803820D4[];
-extern const char lbl_803820E4[];
-extern const char lbl_803820F4[];
-extern const char lbl_80382104[];
-extern const char lbl_80382114[];
-extern const char lbl_80382124[];
-extern const char lbl_80382134[];
-extern const char lbl_80382144[];
-extern const char lbl_80382154[];
-extern const char lbl_80382164[];
-extern const char lbl_80382174[];
-extern const char lbl_80382184[];
-extern const char lbl_80382194[];
-extern const char lbl_803821A4[];
-extern const char lbl_803821B4[];
-extern const char lbl_803821C4[];
-extern const char lbl_803821D4[];
-extern const char lbl_803821E4[];
-extern const char lbl_803821F4[];
-extern const char lbl_80382204[];
-extern const char lbl_80382214[];
-extern const char lbl_80382224[];
-extern const char lbl_80382234[];
-extern const char lbl_80382244[];
-extern const char lbl_80382254[];
-extern const char lbl_80382264[];
-extern const char lbl_80382274[];
-extern const char lbl_80382284[];
-extern const char lbl_80382294[];
-extern const char lbl_803822A4[];
-extern const char lbl_803822B4[];
-extern const char lbl_803822C4[];
-extern const char lbl_803822D4[];
-extern const char lbl_803822E4[];
-extern const char lbl_803822F4[];
-extern const char lbl_80382304[];
-extern const char lbl_80382314[];
-extern const char lbl_80382324[];
-extern const char lbl_80382334[];
-extern const char lbl_80382344[];
-extern const char lbl_80382354[];
-extern const char lbl_80382364[];
-extern const char lbl_80382374[];
-extern const char lbl_80382384[];
-extern const char lbl_80382394[];
-extern const char lbl_803823A4[];
-extern const char lbl_803823B4[];
-extern const char lbl_803823C4[];
-extern const char lbl_803823D4[];
-extern const char lbl_803823E4[];
-extern const char lbl_803823F4[];
-extern const char lbl_80382404[];
-extern const char lbl_80382414[];
-extern const char lbl_80382424[];
-extern const char lbl_80382434[];
-extern const char lbl_80382444[];
-extern const char lbl_80382454[];
-extern const char lbl_80382464[];
-extern const char lbl_80382474[];
-extern const char lbl_80382484[];
-extern const char lbl_80382494[];
-extern const char lbl_803824A4[];
-extern const char lbl_803824B4[];
-extern const char lbl_803824C4[];
-extern const char lbl_803824D4[];
-extern const char lbl_803824E4[];
-extern const char lbl_803824F4[];
-extern const char lbl_80382504[];
-extern const char lbl_80382514[];
-extern const char lbl_80382524[];
-extern const char lbl_80382534[];
-extern const char lbl_80382544[];
-extern const char lbl_80382554[];
-extern const char lbl_80382564[];
-extern const char lbl_80382574[];
-extern const char lbl_80382584[];
-extern const char lbl_80382594[];
-extern const char lbl_803825A4[];
-extern const char lbl_803825B4[];
-extern const char lbl_803825C4[];
-extern const char lbl_803825D4[];
-extern const char lbl_803825E4[];
-extern const char lbl_803825F4[];
-extern const char lbl_80382604[];
-extern const char lbl_80382614[];
-extern const char lbl_80382624[];
-extern const char lbl_80382634[];
-extern const char lbl_80382644[];
-extern const char lbl_80382654[];
-extern const char lbl_80382664[];
-extern const char lbl_80382674[];
-extern const char lbl_80382684[];
-extern const char lbl_80382694[];
-extern const char lbl_803826A4[];
-extern const char lbl_803826B4[];
-extern const char lbl_803826C4[];
-extern const char lbl_803826D4[];
-extern const char lbl_803826E4[];
-extern const char lbl_803826F4[];
-extern const char lbl_80382704[];
-extern const char lbl_80382714[];
-extern const char lbl_80382724[];
-extern const char lbl_80382734[];
-extern const char lbl_80382744[];
-extern const char lbl_80382754[];
-extern const char lbl_80382764[];
-extern const char lbl_80382774[];
-extern const char lbl_80382784[];
-extern const char lbl_80382794[];
-extern const char lbl_803827A4[];
-extern const char lbl_803827B4[];
-extern const char lbl_803827C4[];
-extern const char lbl_803827D4[];
-extern const char lbl_803827E4[];
-extern const char lbl_803827F4[];
-extern const char lbl_80382804[];
-extern const char lbl_80382814[];
-extern const char lbl_80382824[];
-extern const char lbl_80382834[];
-extern const char lbl_80382844[];
-extern const char lbl_80382854[];
-extern const char lbl_80382864[];
-extern const char lbl_80382874[];
-extern const char lbl_80382884[];
-extern const char lbl_80382894[];
-extern const char lbl_803828A4[];
-extern const char lbl_803828B4[];
-extern const char lbl_803828C4[];
-extern const char lbl_803828D4[];
-extern const char lbl_803828E4[];
-extern const char lbl_803828F4[];
-extern const char lbl_80382904[];
-extern const char lbl_80382914[];
-extern const char lbl_80382924[];
-extern const char lbl_80382934[];
-extern const char lbl_80382944[];
-extern const char lbl_80382954[];
-extern const char lbl_80382964[];
-extern const char lbl_80382974[];
-extern const char lbl_80382984[];
-extern const char lbl_80382994[];
-extern const char lbl_803829A4[];
-extern const char lbl_803829B4[];
-extern const char lbl_803829C4[];
-extern const char lbl_803829D4[];
-extern const char lbl_803829E4[];
-extern const char lbl_803829F4[];
-extern const char lbl_80382A04[];
-extern const char lbl_80382A14[];
-extern const char lbl_80382A24[];
-extern const char lbl_80382A34[];
-extern const char lbl_80382A44[];
-extern const char lbl_80382A54[];
-extern const char lbl_80382A64[];
-extern const char lbl_80382A74[];
-extern const char lbl_80382A84[];
-extern const char lbl_80382A94[];
-extern const char lbl_80382AA4[];
-extern const char lbl_80382AB4[];
-extern const char lbl_80382AC4[];
-extern const char lbl_80382AD4[];
-extern const char lbl_80382AE4[];
-extern const char lbl_80382AF4[];
-extern const char lbl_80382B04[];
-extern const char lbl_80382B14[];
-extern const char lbl_80382B24[];
-extern const char lbl_80382B34[];
-extern const char lbl_80382B44[];
-extern const char lbl_80382B54[];
-extern const char lbl_80382B64[];
-extern const char lbl_80382B74[];
-extern const char lbl_80382B84[];
-extern const char lbl_80382B94[];
-extern const char lbl_80382BA4[];
-extern const char lbl_80382BB4[];
-extern const char lbl_80382BC4[];
-extern const char lbl_80382BD4[];
-extern const char lbl_80382BE4[];
-extern const char lbl_80382BF4[];
-extern const char lbl_80382C04[];
-extern const char lbl_80382C14[];
-extern const char lbl_80382C24[];
-extern const char lbl_80382C34[];
-extern const char lbl_80382C44[];
-extern const char lbl_80382C54[];
-extern const char lbl_80382C64[];
-extern const char lbl_80382C74[];
-extern const char lbl_80382C84[];
-extern const char lbl_80382C94[];
-extern const char lbl_80382CA4[];
-extern const char lbl_80382CB4[];
-extern const char lbl_80382CC4[];
-extern const char lbl_80382CD4[];
-extern const char lbl_80382CE4[];
-extern const char lbl_80382CF4[];
-extern const char lbl_80382D04[];
-extern const char lbl_80382D14[];
-extern const char lbl_80382D24[];
-extern const char lbl_80382D34[];
-extern const char lbl_80382D44[];
-extern const char lbl_80382D54[];
-extern const char lbl_80382D64[];
-extern const char lbl_80382D74[];
-extern const char lbl_80382D84[];
-extern const char lbl_80382D94[];
-extern const char lbl_80382DA4[];
-extern const char lbl_80382DB4[];
-extern const char lbl_80382DC4[];
-extern const char lbl_80382DD4[];
-extern const char lbl_80382DE4[];
-extern const char lbl_80382DF4[];
-extern const char lbl_80382E04[];
-extern const char lbl_80382E14[];
-extern const char lbl_80382E24[];
-extern const char lbl_80382E34[];
-extern const char lbl_80382E44[];
-extern const char lbl_80382E54[];
-extern const char lbl_80382E64[];
-extern const char lbl_80382E74[];
-extern const char lbl_80382E84[];
-extern const char lbl_80382E94[];
-extern const char lbl_80382EA4[];
-extern const char lbl_80382EB4[];
-extern const char lbl_80382EC4[];
-extern const char lbl_80382ED4[];
-extern const char lbl_80382EE4[];
-extern const char lbl_80382EF4[];
-extern const char lbl_80382F04[];
-extern const char lbl_80382F14[];
-extern const char lbl_80382F24[];
-extern const char lbl_80382F34[];
-extern const char lbl_80382F44[];
-extern const char lbl_80382F54[];
-extern const char lbl_80382F64[];
-extern const char lbl_80382F74[];
-extern const char lbl_80382F84[];
-extern const char lbl_80382F94[];
-extern const char lbl_80382FA4[];
-extern const char lbl_80382FB4[];
-extern const char lbl_80382FC4[];
-extern const char lbl_80382FD4[];
-extern const char lbl_80382FE4[];
-extern const char lbl_80382FF4[];
-extern const char lbl_80383004[];
-extern const char lbl_80383014[];
-extern const char lbl_80383024[];
-extern const char lbl_80383034[];
-extern const char lbl_80383044[];
-extern const char lbl_80383054[];
-extern const char lbl_80383064[];
-extern const char lbl_80383074[];
-extern const char lbl_80383084[];
-extern const char lbl_80383094[];
-extern const char lbl_803830A4[];
-extern const char lbl_803830B4[];
-extern const char lbl_803830C4[];
-extern const char lbl_803830D4[];
-extern const char lbl_803830E4[];
-extern const char lbl_803830F4[];
-extern const char lbl_80383104[];
-extern const char lbl_80383114[];
-extern const char lbl_80383124[];
-extern const char lbl_80383134[];
-extern const char lbl_80383144[];
-extern const char lbl_80383154[];
-extern const char lbl_80383164[];
-extern const char lbl_80383174[];
-extern const char lbl_80383184[];
-extern const char lbl_80383194[];
-extern const char lbl_803831A4[];
-extern const char lbl_803831B4[];
-extern const char lbl_803831C4[];
-extern const char lbl_803831D4[];
-extern const char lbl_803831E4[];
-extern const char lbl_803831F4[];
-extern const char lbl_80383204[];
-extern const char lbl_80383214[];
-extern const char lbl_80383224[];
-extern const char lbl_80383234[];
-extern const char lbl_80383244[];
-extern const char lbl_80383254[];
-extern const char lbl_80383264[];
-extern const char lbl_80383274[];
-extern const char lbl_80383284[];
-extern const char lbl_80383294[];
-extern const char lbl_803832A4[];
-extern const char lbl_803832B4[];
-extern const char lbl_803832C4[];
-extern const char lbl_803832D4[];
-extern const char lbl_803832E4[];
-extern const char lbl_803832F4[];
-extern const char lbl_80383304[];
-extern const char lbl_80383314[];
-extern const char lbl_80383324[];
-extern const char lbl_80383334[];
-extern const char lbl_80383344[];
-extern const char lbl_80383354[];
-extern const char lbl_80383364[];
-extern const char lbl_80383374[];
-extern const char lbl_80383384[];
-extern const char lbl_80383394[];
-extern const char lbl_803833A4[];
-extern const char lbl_803833B4[];
-extern const char lbl_803833C4[];
-extern const char lbl_803833D4[];
-extern const char lbl_803833E4[];
-extern const char lbl_803833F4[];
-extern const char lbl_80383404[];
-extern const char lbl_80383414[];
-extern const char lbl_80383424[];
-extern const char lbl_80383434[];
-extern const char lbl_80383444[];
-extern const char lbl_80383454[];
-extern const char lbl_80383464[];
-extern const char lbl_80383474[];
-extern const char lbl_80383484[];
-extern const char lbl_80383494[];
-extern const char lbl_803834A4[];
-extern const char lbl_803834B4[];
-extern const char lbl_803834C4[];
-extern const char lbl_803834D4[];
-extern const char lbl_803834E4[];
-extern const char lbl_803834F4[];
-extern const char lbl_80383504[];
-extern const char lbl_80383514[];
-extern const char lbl_80383524[];
-extern const char lbl_80383534[];
-extern const char lbl_80383544[];
-extern const char lbl_80383554[];
-extern const char lbl_80383564[];
-extern const char lbl_80383574[];
-extern const char lbl_80383584[];
-extern const char lbl_80383594[];
-extern const char lbl_803835A4[];
-extern const char lbl_803835B4[];
-extern const char lbl_803835C4[];
-extern const char lbl_803835D4[];
-extern const char lbl_803835E4[];
-extern const char lbl_803835F4[];
-extern const char lbl_80383604[];
-extern const char lbl_80383614[];
-extern const char lbl_80383624[];
-extern const char lbl_80383634[];
-extern const char lbl_80383644[];
-extern const char lbl_80383654[];
-extern const char lbl_80383664[];
-extern const char lbl_80383674[];
-extern const char lbl_80383684[];
-extern const char lbl_80383694[];
-extern const char lbl_803836A4[];
-extern const char lbl_803836B4[];
-extern const char lbl_803836C4[];
-extern const char lbl_803836D4[];
-extern const char lbl_803836E4[];
-extern const char lbl_803836F4[];
-extern const char lbl_80383704[];
-extern const char lbl_80383714[];
-extern const char lbl_80383724[];
-extern const char lbl_80383734[];
-extern const char lbl_80383744[];
-extern const char lbl_80383754[];
-extern const char lbl_80383764[];
-extern const char lbl_80383774[];
-extern const char lbl_80383784[];
-extern const char lbl_80383794[];
-extern const char lbl_803837A4[];
-extern const char lbl_803837B4[];
-extern const char lbl_803837C4[];
-extern const char lbl_803837D4[];
-extern const char lbl_803837E4[];
-extern const char lbl_803837F4[];
-extern const char lbl_80383804[];
-extern const char lbl_80383814[];
-extern const char lbl_80383824[];
-extern const char lbl_80383834[];
-extern const char lbl_80383844[];
-extern const char lbl_80383854[];
-extern const char lbl_80383864[];
-extern const char lbl_80383874[];
-extern const char lbl_80383884[];
-extern const char lbl_80383894[];
-extern const char lbl_803838A4[];
-extern const char lbl_803838B4[];
-extern const char lbl_803838C4[];
-extern const char lbl_803838D4[];
-extern const char lbl_803838E4[];
-extern const char lbl_803838F4[];
-extern const char lbl_80383904[];
-extern const char lbl_80383914[];
-extern const char lbl_80383924[];
-extern const char lbl_80383934[];
-extern const char lbl_80383944[];
-extern const char lbl_80383954[];
-extern const char lbl_80383964[];
-extern const char lbl_80383974[];
-extern const char lbl_80383984[];
-extern const char lbl_80383994[];
-extern const char lbl_803839A4[];
-extern const char lbl_803839B4[];
-extern const char lbl_803839C4[];
-extern const char lbl_803839D4[];
-extern const char lbl_803839E4[];
-extern const char lbl_803839F4[];
-extern const char lbl_80383A04[];
-extern const char lbl_80383A14[];
-extern const char lbl_80383A24[];
-extern const char lbl_80383A34[];
-extern const char lbl_80383A44[];
-extern const char lbl_80383A54[];
-extern const char lbl_80383A64[];
-extern const char lbl_80383A74[];
-extern const char lbl_80383A84[];
-extern const char lbl_80383A94[];
-extern const char lbl_80383AA4[];
-extern const char lbl_80383AB4[];
-extern const char lbl_80383AC4[];
-extern const char lbl_80383AD4[];
-extern const char lbl_80383AE4[];
-extern const char lbl_80383AF4[];
-extern const char lbl_80383B04[];
-extern const char lbl_80383B14[];
-extern const char lbl_80383B24[];
-extern const char lbl_80383B34[];
-extern const char lbl_80383B44[];
-extern const char lbl_80383B54[];
-extern const char lbl_80383B64[];
-extern const char lbl_80383B74[];
-extern const char lbl_80383B84[];
-extern const char lbl_80383B94[];
-extern const char lbl_80383BA4[];
-extern const char lbl_80383BB4[];
-extern const char lbl_80383BC0[];
-extern const char lbl_80383BCC[];
-extern const char lbl_80383BD8[];
-extern const char lbl_80383BE4[];
-extern const char lbl_80383BF0[];
-extern const char lbl_80383BFC[];
-extern const char lbl_80383C08[];
-extern const char lbl_80383C14[];
-extern const char lbl_80383C20[];
-extern const char lbl_80383C2C[];
-extern const char lbl_80383C38[];
-extern const char lbl_80383C44[];
-extern const char lbl_80383C50[];
-extern const char lbl_80383C5C[];
-extern const char lbl_80383C68[];
-extern const char lbl_80383C74[];
 static short g_charGoalVoices[14] = { 302, 303, 306, 304, 308, 309, 307, 305, 311, 312, 313, 310, 314, 0 };
 static short g_characterVoices[14] = { 54, 55, 58, 56, 60, 61, 59, 57, 63, 64, 65, 62, 66, 0 };
 static short g_charRaceStartVoiceTable[14] = { 119, 120, 123, 121, 125, 126, 124, 122, 128, 129, 130, 127, 131, 0 };
@@ -659,649 +18,654 @@ static float g_voiceMidRaceLines[64] = { 1513.771f, -765.106f, 1846.669f, -766.3
 static unsigned char g_voiceMidRaceTriggers[20] = { 0x00, 0x01, 0x01, 0x01, 0x00, 0x01, 0x01, 0x01, 0x01, 0x00, 0x02, 0x01, 0x02, 0x00, 0x04, 0x01, 0x01, 0x01, 0x04, 0x01 };
 #include "game/types/VoiceClip.h"
 
+/* Speed curves of the shared kart parameter header (the same 255 floats sit
+ * in several units; nothing here reads them). */
+static const float sSpeedCurves[255] = {
+1.0f, 0.699999988079071f, 0.8999999761581421f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f
+};
 VoiceClip g_voicePlayCountTable[642] = {
-    { 0, { 0, 0, 0 }, 1.42f, (void *)lbl_803814A4 },
-    { 0, { 0, 0, 0 }, 1.46f, (void *)lbl_803814B4 },
-    { 0, { 0, 0, 0 }, 1.72f, (void *)lbl_803814C4 },
-    { 0, { 0, 0, 0 }, 1.52f, (void *)lbl_803814D4 },
-    { 0, { 0, 0, 0 }, 1.718f, (void *)lbl_803814E4 },
-    { 0, { 0, 0, 0 }, 1.49f, (void *)lbl_803814F4 },
-    { 0, { 0, 0, 0 }, 1.614f, (void *)lbl_80381504 },
-    { 0, { 0, 0, 0 }, 1.568f, (void *)lbl_80381514 },
-    { 0, { 0, 0, 0 }, 1.414f, (void *)lbl_80381524 },
-    { 0, { 0, 0, 0 }, 1.508f, (void *)lbl_80381534 },
-    { 0, { 0, 0, 0 }, 1.648f, (void *)lbl_80381544 },
-    { 0, { 0, 0, 0 }, 1.788f, (void *)lbl_80381554 },
-    { 0, { 0, 0, 0 }, 2.31f, (void *)lbl_80381564 },
-    { 0, { 0, 0, 0 }, 2.402f, (void *)lbl_80381574 },
-    { 0, { 0, 0, 0 }, 1.796f, (void *)lbl_80381584 },
-    { 0, { 0, 0, 0 }, 1.906f, (void *)lbl_80381594 },
-    { 0, { 0, 0, 0 }, 3.348f, (void *)lbl_803815A4 },
-    { 0, { 0, 0, 0 }, 2.876f, (void *)lbl_803815B4 },
-    { 0, { 0, 0, 0 }, 3.878f, (void *)lbl_803815C4 },
-    { 0, { 0, 0, 0 }, 3.734f, (void *)lbl_803815D4 },
-    { 0, { 0, 0, 0 }, 2.798f, (void *)lbl_803815E4 },
-    { 0, { 0, 0, 0 }, 2.782f, (void *)lbl_803815F4 },
-    { 0, { 0, 0, 0 }, 3.456f, (void *)lbl_80381604 },
-    { 0, { 0, 0, 0 }, 4.098f, (void *)lbl_80381614 },
-    { 0, { 0, 0, 0 }, 2.956f, (void *)lbl_80381624 },
-    { 0, { 0, 0, 0 }, 2.648f, (void *)lbl_80381634 },
-    { 0, { 0, 0, 0 }, 2.11f, (void *)lbl_80381644 },
-    { 0, { 0, 0, 0 }, 3.008f, (void *)lbl_80381654 },
-    { 0, { 0, 0, 0 }, 3.538f, (void *)lbl_80381664 },
-    { 0, { 0, 0, 0 }, 3.592f, (void *)lbl_80381674 },
-    { 0, { 0, 0, 0 }, 3.048f, (void *)lbl_80381684 },
-    { 0, { 0, 0, 0 }, 3.71f, (void *)lbl_80381694 },
-    { 0, { 0, 0, 0 }, 3.442f, (void *)lbl_803816A4 },
-    { 0, { 0, 0, 0 }, 2.984f, (void *)lbl_803816B4 },
-    { 0, { 0, 0, 0 }, 3.26f, (void *)lbl_803816C4 },
-    { 0, { 0, 0, 0 }, 3.732f, (void *)lbl_803816D4 },
-    { 0, { 0, 0, 0 }, 3.394f, (void *)lbl_803816E4 },
-    { 0, { 0, 0, 0 }, 3.256f, (void *)lbl_803816F4 },
-    { 0, { 0, 0, 0 }, 3.83f, (void *)lbl_80381704 },
-    { 0, { 0, 0, 0 }, 2.94f, (void *)lbl_80381714 },
-    { 0, { 0, 0, 0 }, 3.778f, (void *)lbl_80381724 },
-    { 0, { 0, 0, 0 }, 3.924f, (void *)lbl_80381734 },
-    { 0, { 0, 0, 0 }, 3.44f, (void *)lbl_80381744 },
-    { 0, { 0, 0, 0 }, 3.278f, (void *)lbl_80381754 },
-    { 0, { 0, 0, 0 }, 2.742f, (void *)lbl_80381764 },
-    { 0, { 0, 0, 0 }, 3.836f, (void *)lbl_80381774 },
-    { 0, { 0, 0, 0 }, 3.58f, (void *)lbl_80381784 },
-    { 0, { 0, 0, 0 }, 3.04f, (void *)lbl_80381794 },
-    { 0, { 0, 0, 0 }, 3.392f, (void *)lbl_803817A4 },
-    { 0, { 0, 0, 0 }, 4.052f, (void *)lbl_803817B4 },
-    { 0, { 0, 0, 0 }, 3.306f, (void *)lbl_803817C4 },
-    { 0, { 0, 0, 0 }, 3.68f, (void *)lbl_803817D4 },
-    { 0, { 0, 0, 0 }, 3.544f, (void *)lbl_803817E4 },
-    { 0, { 0, 0, 0 }, 2.698f, (void *)lbl_803817F4 },
-    { 0, { 0, 0, 0 }, 0.486f, (void *)lbl_80381804 },
-    { 0, { 0, 0, 0 }, 0.608f, (void *)lbl_80381814 },
-    { 0, { 0, 0, 0 }, 0.476f, (void *)lbl_80381824 },
-    { 0, { 0, 0, 0 }, 0.556f, (void *)lbl_80381834 },
-    { 0, { 0, 0, 0 }, 0.51f, (void *)lbl_80381844 },
-    { 0, { 0, 0, 0 }, 0.718f, (void *)lbl_80381854 },
-    { 0, { 0, 0, 0 }, 0.448f, (void *)lbl_80381864 },
-    { 0, { 0, 0, 0 }, 0.534f, (void *)lbl_80381874 },
-    { 0, { 0, 0, 0 }, 0.636f, (void *)lbl_80381884 },
-    { 0, { 0, 0, 0 }, 0.612f, (void *)lbl_80381894 },
-    { 0, { 0, 0, 0 }, 0.816f, (void *)lbl_803818A4 },
-    { 0, { 0, 0, 0 }, 0.516f, (void *)lbl_803818B4 },
-    { 0, { 0, 0, 0 }, 0.57f, (void *)lbl_803818C4 },
-    { 0, { 0, 0, 0 }, 0.926f, (void *)lbl_803818D4 },
-    { 0, { 0, 0, 0 }, 0.95f, (void *)lbl_803818E4 },
-    { 0, { 0, 0, 0 }, 0.896f, (void *)lbl_803818F4 },
-    { 0, { 0, 0, 0 }, 1.054f, (void *)lbl_80381904 },
-    { 0, { 0, 0, 0 }, 0.88f, (void *)lbl_80381914 },
-    { 0, { 0, 0, 0 }, 1.22f, (void *)lbl_80381924 },
-    { 0, { 0, 0, 0 }, 0.982f, (void *)lbl_80381934 },
-    { 0, { 0, 0, 0 }, 1.062f, (void *)lbl_80381944 },
-    { 0, { 0, 0, 0 }, 1.1f, (void *)lbl_80381954 },
-    { 0, { 0, 0, 0 }, 1.016f, (void *)lbl_80381964 },
-    { 0, { 0, 0, 0 }, 1.36f, (void *)lbl_80381974 },
-    { 0, { 0, 0, 0 }, 0.978f, (void *)lbl_80381984 },
-    { 0, { 0, 0, 0 }, 0.928f, (void *)lbl_80381994 },
-    { 0, { 0, 0, 0 }, 0.95f, (void *)lbl_803819A4 },
-    { 0, { 0, 0, 0 }, 1.0f, (void *)lbl_803819B4 },
-    { 0, { 0, 0, 0 }, 0.93f, (void *)lbl_803819C4 },
-    { 0, { 0, 0, 0 }, 1.05f, (void *)lbl_803819D4 },
-    { 0, { 0, 0, 0 }, 0.836f, (void *)lbl_803819E4 },
-    { 0, { 0, 0, 0 }, 1.162f, (void *)lbl_803819F4 },
-    { 0, { 0, 0, 0 }, 0.952f, (void *)lbl_80381A04 },
-    { 0, { 0, 0, 0 }, 0.948f, (void *)lbl_80381A14 },
-    { 0, { 0, 0, 0 }, 1.056f, (void *)lbl_80381A24 },
-    { 0, { 0, 0, 0 }, 0.874f, (void *)lbl_80381A34 },
-    { 0, { 0, 0, 0 }, 1.168f, (void *)lbl_80381A44 },
-    { 0, { 0, 0, 0 }, 1.098f, (void *)lbl_80381A54 },
-    { 0, { 0, 0, 0 }, 1.088f, (void *)lbl_80381A64 },
-    { 0, { 0, 0, 0 }, 1.054f, (void *)lbl_80381A74 },
-    { 0, { 0, 0, 0 }, 0.992f, (void *)lbl_80381A84 },
-    { 0, { 0, 0, 0 }, 1.098f, (void *)lbl_80381A94 },
-    { 0, { 0, 0, 0 }, 1.054f, (void *)lbl_80381AA4 },
-    { 0, { 0, 0, 0 }, 1.006f, (void *)lbl_80381AB4 },
-    { 0, { 0, 0, 0 }, 1.236f, (void *)lbl_80381AC4 },
-    { 0, { 0, 0, 0 }, 0.94f, (void *)lbl_80381AD4 },
-    { 0, { 0, 0, 0 }, 1.104f, (void *)lbl_80381AE4 },
-    { 0, { 0, 0, 0 }, 1.164f, (void *)lbl_80381AF4 },
-    { 0, { 0, 0, 0 }, 1.11f, (void *)lbl_80381B04 },
-    { 0, { 0, 0, 0 }, 1.25f, (void *)lbl_80381B14 },
-    { 0, { 0, 0, 0 }, 0.986f, (void *)lbl_80381B24 },
-    { 0, { 0, 0, 0 }, 1.012f, (void *)lbl_80381B34 },
-    { 0, { 0, 0, 0 }, 1.106f, (void *)lbl_80381B44 },
-    { 0, { 0, 0, 0 }, 1.058f, (void *)lbl_80381B54 },
-    { 0, { 0, 0, 0 }, 1.036f, (void *)lbl_80381B64 },
-    { 0, { 0, 0, 0 }, 1.104f, (void *)lbl_80381B74 },
-    { 0, { 0, 0, 0 }, 1.0f, (void *)lbl_80381B84 },
-    { 0, { 0, 0, 0 }, 1.31f, (void *)lbl_80381B94 },
-    { 0, { 0, 0, 0 }, 0.986f, (void *)lbl_80381BA4 },
-    { 0, { 0, 0, 0 }, 1.092f, (void *)lbl_80381BB4 },
-    { 0, { 0, 0, 0 }, 1.134f, (void *)lbl_80381BC4 },
-    { 0, { 0, 0, 0 }, 0.992f, (void *)lbl_80381BD4 },
-    { 0, { 0, 0, 0 }, 1.188f, (void *)lbl_80381BE4 },
-    { 0, { 0, 0, 0 }, 1.018f, (void *)lbl_80381BF4 },
-    { 0, { 0, 0, 0 }, 1.088f, (void *)lbl_80381C04 },
-    { 0, { 0, 0, 0 }, 0.886f, (void *)lbl_80381C14 },
-    { 0, { 0, 0, 0 }, 0.984f, (void *)lbl_80381C24 },
-    { 0, { 0, 0, 0 }, 0.796f, (void *)lbl_80381C34 },
-    { 0, { 0, 0, 0 }, 1.006f, (void *)lbl_80381C44 },
-    { 0, { 0, 0, 0 }, 0.84f, (void *)lbl_80381C54 },
-    { 0, { 0, 0, 0 }, 1.222f, (void *)lbl_80381C64 },
-    { 0, { 0, 0, 0 }, 0.818f, (void *)lbl_80381C74 },
-    { 0, { 0, 0, 0 }, 0.924f, (void *)lbl_80381C84 },
-    { 0, { 0, 0, 0 }, 1.06f, (void *)lbl_80381C94 },
-    { 0, { 0, 0, 0 }, 1.042f, (void *)lbl_80381CA4 },
-    { 0, { 0, 0, 0 }, 1.306f, (void *)lbl_80381CB4 },
-    { 0, { 0, 0, 0 }, 0.958f, (void *)lbl_80381CC4 },
-    { 0, { 0, 0, 0 }, 0.988f, (void *)lbl_80381CD4 },
-    { 0, { 0, 0, 0 }, 1.9f, (void *)lbl_80381CE4 },
-    { 0, { 0, 0, 0 }, 2.044f, (void *)lbl_80381CF4 },
-    { 0, { 0, 0, 0 }, 1.886f, (void *)lbl_80381D04 },
-    { 0, { 0, 0, 0 }, 2.094f, (void *)lbl_80381D14 },
-    { 0, { 0, 0, 0 }, 1.914f, (void *)lbl_80381D24 },
-    { 0, { 0, 0, 0 }, 2.316f, (void *)lbl_80381D34 },
-    { 0, { 0, 0, 0 }, 1.934f, (void *)lbl_80381D44 },
-    { 0, { 0, 0, 0 }, 2.066f, (void *)lbl_80381D54 },
-    { 0, { 0, 0, 0 }, 2.188f, (void *)lbl_80381D64 },
-    { 0, { 0, 0, 0 }, 2.138f, (void *)lbl_80381D74 },
-    { 0, { 0, 0, 0 }, 2.474f, (void *)lbl_80381D84 },
-    { 0, { 0, 0, 0 }, 2.128f, (void *)lbl_80381D94 },
-    { 0, { 0, 0, 0 }, 2.124f, (void *)lbl_80381DA4 },
-    { 0, { 0, 0, 0 }, 1.818f, (void *)lbl_80381DB4 },
-    { 0, { 0, 0, 0 }, 1.964f, (void *)lbl_80381DC4 },
-    { 0, { 0, 0, 0 }, 1.806f, (void *)lbl_80381DD4 },
-    { 0, { 0, 0, 0 }, 2.14f, (void *)lbl_80381DE4 },
-    { 0, { 0, 0, 0 }, 1.834f, (void *)lbl_80381DF4 },
-    { 0, { 0, 0, 0 }, 2.238f, (void *)lbl_80381E04 },
-    { 0, { 0, 0, 0 }, 1.854f, (void *)lbl_80381E14 },
-    { 0, { 0, 0, 0 }, 1.986f, (void *)lbl_80381E24 },
-    { 0, { 0, 0, 0 }, 2.11f, (void *)lbl_80381E34 },
-    { 0, { 0, 0, 0 }, 2.058f, (void *)lbl_80381E44 },
-    { 0, { 0, 0, 0 }, 2.394f, (void *)lbl_80381E54 },
-    { 0, { 0, 0, 0 }, 2.048f, (void *)lbl_80381E64 },
-    { 0, { 0, 0, 0 }, 2.044f, (void *)lbl_80381E74 },
-    { 0, { 0, 0, 0 }, 1.888f, (void *)lbl_80381E84 },
-    { 0, { 0, 0, 0 }, 2.03f, (void *)lbl_80381E94 },
-    { 0, { 0, 0, 0 }, 1.872f, (void *)lbl_80381EA4 },
-    { 0, { 0, 0, 0 }, 2.08f, (void *)lbl_80381EB4 },
-    { 0, { 0, 0, 0 }, 1.9f, (void *)lbl_80381EC4 },
-    { 0, { 0, 0, 0 }, 2.302f, (void *)lbl_80381ED4 },
-    { 0, { 0, 0, 0 }, 1.92f, (void *)lbl_80381EE4 },
-    { 0, { 0, 0, 0 }, 2.052f, (void *)lbl_80381EF4 },
-    { 0, { 0, 0, 0 }, 2.174f, (void *)lbl_80381F04 },
-    { 0, { 0, 0, 0 }, 2.124f, (void *)lbl_80381F14 },
-    { 0, { 0, 0, 0 }, 2.46f, (void *)lbl_80381F24 },
-    { 0, { 0, 0, 0 }, 2.114f, (void *)lbl_80381F34 },
-    { 0, { 0, 0, 0 }, 2.11f, (void *)lbl_80381F44 },
-    { 0, { 0, 0, 0 }, 1.862f, (void *)lbl_80381F54 },
-    { 0, { 0, 0, 0 }, 2.04f, (void *)lbl_80381F64 },
-    { 0, { 0, 0, 0 }, 1.846f, (void *)lbl_80381F74 },
-    { 0, { 0, 0, 0 }, 2.054f, (void *)lbl_80381F84 },
-    { 0, { 0, 0, 0 }, 1.876f, (void *)lbl_80381F94 },
-    { 0, { 0, 0, 0 }, 2.276f, (void *)lbl_80381FA4 },
-    { 0, { 0, 0, 0 }, 1.894f, (void *)lbl_80381FB4 },
-    { 0, { 0, 0, 0 }, 2.026f, (void *)lbl_80381FC4 },
-    { 0, { 0, 0, 0 }, 2.148f, (void *)lbl_80381FD4 },
-    { 0, { 0, 0, 0 }, 2.098f, (void *)lbl_80381FE4 },
-    { 0, { 0, 0, 0 }, 2.434f, (void *)lbl_80381FF4 },
-    { 0, { 0, 0, 0 }, 2.088f, (void *)lbl_80382004 },
-    { 0, { 0, 0, 0 }, 2.084f, (void *)lbl_80382014 },
-    { 0, { 0, 0, 0 }, 0.554f, (void *)lbl_80382024 },
-    { 0, { 0, 0, 0 }, 0.568f, (void *)lbl_80382034 },
-    { 0, { 0, 0, 0 }, 0.81f, (void *)lbl_80382044 },
-    { 0, { 0, 0, 0 }, 0.844f, (void *)lbl_80382054 },
-    { 0, { 0, 0, 0 }, 0.99f, (void *)lbl_80382064 },
-    { 0, { 0, 0, 0 }, 0.882f, (void *)lbl_80382074 },
-    { 0, { 0, 0, 0 }, 0.66f, (void *)lbl_80382084 },
-    { 0, { 0, 0, 0 }, 0.838f, (void *)lbl_80382094 },
-    { 0, { 0, 0, 0 }, 0.734f, (void *)lbl_803820A4 },
-    { 0, { 0, 0, 0 }, 0.996f, (void *)lbl_803820B4 },
-    { 0, { 0, 0, 0 }, 0.884f, (void *)lbl_803820C4 },
-    { 0, { 0, 0, 0 }, 0.762f, (void *)lbl_803820D4 },
-    { 0, { 0, 0, 0 }, 1.046f, (void *)lbl_803820E4 },
-    { 0, { 0, 0, 0 }, 1.146f, (void *)lbl_803820F4 },
-    { 0, { 0, 0, 0 }, 0.982f, (void *)lbl_80382104 },
-    { 0, { 0, 0, 0 }, 0.89f, (void *)lbl_80382114 },
-    { 0, { 0, 0, 0 }, 0.968f, (void *)lbl_80382124 },
-    { 0, { 0, 0, 0 }, 0.632f, (void *)lbl_80382134 },
-    { 0, { 0, 0, 0 }, 1.12f, (void *)lbl_80382144 },
-    { 0, { 0, 0, 0 }, 1.04f, (void *)lbl_80382154 },
-    { 0, { 0, 0, 0 }, 0.92f, (void *)lbl_80382164 },
-    { 0, { 0, 0, 0 }, 0.95f, (void *)lbl_80382174 },
-    { 0, { 0, 0, 0 }, 0.966f, (void *)lbl_80382184 },
-    { 0, { 0, 0, 0 }, 0.514f, (void *)lbl_80382194 },
-    { 0, { 0, 0, 0 }, 0.626f, (void *)lbl_803821A4 },
-    { 0, { 0, 0, 0 }, 0.69f, (void *)lbl_803821B4 },
-    { 0, { 0, 0, 0 }, 0.992f, (void *)lbl_803821C4 },
-    { 0, { 0, 0, 0 }, 0.638f, (void *)lbl_803821D4 },
-    { 0, { 0, 0, 0 }, 0.922f, (void *)lbl_803821E4 },
-    { 0, { 0, 0, 0 }, 0.89f, (void *)lbl_803821F4 },
-    { 0, { 0, 0, 0 }, 0.754f, (void *)lbl_80382204 },
-    { 0, { 0, 0, 0 }, 0.912f, (void *)lbl_80382214 },
-    { 0, { 0, 0, 0 }, 0.906f, (void *)lbl_80382224 },
-    { 0, { 0, 0, 0 }, 0.89f, (void *)lbl_80382234 },
-    { 0, { 0, 0, 0 }, 0.928f, (void *)lbl_80382244 },
-    { 0, { 0, 0, 0 }, 1.01f, (void *)lbl_80382254 },
-    { 0, { 0, 0, 0 }, 0.958f, (void *)lbl_80382264 },
-    { 0, { 0, 0, 0 }, 1.016f, (void *)lbl_80382274 },
-    { 0, { 0, 0, 0 }, 1.052f, (void *)lbl_80382284 },
-    { 0, { 0, 0, 0 }, 1.052f, (void *)lbl_80382294 },
-    { 0, { 0, 0, 0 }, 0.5f, (void *)lbl_803822A4 },
-    { 0, { 0, 0, 0 }, 1.056f, (void *)lbl_803822B4 },
-    { 0, { 0, 0, 0 }, 0.88f, (void *)lbl_803822C4 },
-    { 0, { 0, 0, 0 }, 0.884f, (void *)lbl_803822D4 },
-    { 0, { 0, 0, 0 }, 0.858f, (void *)lbl_803822E4 },
-    { 0, { 0, 0, 0 }, 0.816f, (void *)lbl_803822F4 },
-    { 0, { 0, 0, 0 }, 0.762f, (void *)lbl_80382304 },
-    { 0, { 0, 0, 0 }, 0.592f, (void *)lbl_80382314 },
-    { 0, { 0, 0, 0 }, 0.796f, (void *)lbl_80382324 },
-    { 0, { 0, 0, 0 }, 0.896f, (void *)lbl_80382334 },
-    { 0, { 0, 0, 0 }, 0.874f, (void *)lbl_80382344 },
-    { 0, { 0, 0, 0 }, 0.844f, (void *)lbl_80382354 },
-    { 0, { 0, 0, 0 }, 0.72f, (void *)lbl_80382364 },
-    { 0, { 0, 0, 0 }, 0.484f, (void *)lbl_80382374 },
-    { 0, { 0, 0, 0 }, 0.994f, (void *)lbl_80382384 },
-    { 0, { 0, 0, 0 }, 0.682f, (void *)lbl_80382394 },
-    { 0, { 0, 0, 0 }, 0.638f, (void *)lbl_803823A4 },
-    { 0, { 0, 0, 0 }, 1.0f, (void *)lbl_803823B4 },
-    { 0, { 0, 0, 0 }, 0.812f, (void *)lbl_803823C4 },
-    { 0, { 0, 0, 0 }, 0.69f, (void *)lbl_803823D4 },
-    { 0, { 0, 0, 0 }, 0.888f, (void *)lbl_803823E4 },
-    { 0, { 0, 0, 0 }, 1.01f, (void *)lbl_803823F4 },
-    { 0, { 0, 0, 0 }, 0.956f, (void *)lbl_80382404 },
-    { 0, { 0, 0, 0 }, 0.848f, (void *)lbl_80382414 },
-    { 0, { 0, 0, 0 }, 0.934f, (void *)lbl_80382424 },
-    { 0, { 0, 0, 0 }, 0.898f, (void *)lbl_80382434 },
-    { 0, { 0, 0, 0 }, 0.752f, (void *)lbl_80382444 },
-    { 0, { 0, 0, 0 }, 0.718f, (void *)lbl_80382454 },
-    { 0, { 0, 0, 0 }, 0.586f, (void *)lbl_80382464 },
-    { 0, { 0, 0, 0 }, 0.754f, (void *)lbl_80382474 },
-    { 0, { 0, 0, 0 }, 0.884f, (void *)lbl_80382484 },
-    { 0, { 0, 0, 0 }, 0.91f, (void *)lbl_80382494 },
-    { 0, { 0, 0, 0 }, 1.004f, (void *)lbl_803824A4 },
-    { 0, { 0, 0, 0 }, 0.886f, (void *)lbl_803824B4 },
-    { 0, { 0, 0, 0 }, 0.91f, (void *)lbl_803824C4 },
-    { 0, { 0, 0, 0 }, 0.838f, (void *)lbl_803824D4 },
-    { 0, { 0, 0, 0 }, 0.934f, (void *)lbl_803824E4 },
-    { 0, { 0, 0, 0 }, 1.132f, (void *)lbl_803824F4 },
-    { 0, { 0, 0, 0 }, 0.86f, (void *)lbl_80382504 },
-    { 0, { 0, 0, 0 }, 1.01f, (void *)lbl_80382514 },
-    { 0, { 0, 0, 0 }, 1.036f, (void *)lbl_80382524 },
-    { 0, { 0, 0, 0 }, 1.074f, (void *)lbl_80382534 },
-    { 0, { 0, 0, 0 }, 0.746f, (void *)lbl_80382544 },
-    { 0, { 0, 0, 0 }, 0.72f, (void *)lbl_80382554 },
-    { 0, { 0, 0, 0 }, 1.046f, (void *)lbl_80382564 },
-    { 0, { 0, 0, 0 }, 0.79f, (void *)lbl_80382574 },
-    { 0, { 0, 0, 0 }, 0.93f, (void *)lbl_80382584 },
-    { 0, { 0, 0, 0 }, 1.048f, (void *)lbl_80382594 },
-    { 0, { 0, 0, 0 }, 0.676f, (void *)lbl_803825A4 },
-    { 0, { 0, 0, 0 }, 1.116f, (void *)lbl_803825B4 },
-    { 0, { 0, 0, 0 }, 0.606f, (void *)lbl_803825C4 },
-    { 0, { 0, 0, 0 }, 0.778f, (void *)lbl_803825D4 },
-    { 0, { 0, 0, 0 }, 0.79f, (void *)lbl_803825E4 },
-    { 0, { 0, 0, 0 }, 0.764f, (void *)lbl_803825F4 },
-    { 0, { 0, 0, 0 }, 0.804f, (void *)lbl_80382604 },
-    { 0, { 0, 0, 0 }, 0.792f, (void *)lbl_80382614 },
-    { 0, { 0, 0, 0 }, 1.014f, (void *)lbl_80382624 },
-    { 0, { 0, 0, 0 }, 2.154f, (void *)lbl_80382634 },
-    { 0, { 0, 0, 0 }, 1.888f, (void *)lbl_80382644 },
-    { 0, { 0, 0, 0 }, 1.632f, (void *)lbl_80382654 },
-    { 0, { 0, 0, 0 }, 1.636f, (void *)lbl_80382664 },
-    { 0, { 0, 0, 0 }, 1.514f, (void *)lbl_80382674 },
-    { 0, { 0, 0, 0 }, 1.764f, (void *)lbl_80382684 },
-    { 0, { 0, 0, 0 }, 2.55f, (void *)lbl_80382694 },
-    { 0, { 0, 0, 0 }, 2.126f, (void *)lbl_803826A4 },
-    { 0, { 0, 0, 0 }, 2.694f, (void *)lbl_803826B4 },
-    { 0, { 0, 0, 0 }, 1.696f, (void *)lbl_803826C4 },
-    { 0, { 0, 0, 0 }, 1.676f, (void *)lbl_803826D4 },
-    { 0, { 0, 0, 0 }, 2.12f, (void *)lbl_803826E4 },
-    { 0, { 0, 0, 0 }, 2.08f, (void *)lbl_803826F4 },
-    { 0, { 0, 0, 0 }, 2.21f, (void *)lbl_80382704 },
-    { 0, { 0, 0, 0 }, 2.678f, (void *)lbl_80382714 },
-    { 0, { 0, 0, 0 }, 2.08f, (void *)lbl_80382724 },
-    { 0, { 0, 0, 0 }, 1.808f, (void *)lbl_80382734 },
-    { 0, { 0, 0, 0 }, 1.72f, (void *)lbl_80382744 },
-    { 0, { 0, 0, 0 }, 2.946f, (void *)lbl_80382754 },
-    { 0, { 0, 0, 0 }, 1.636f, (void *)lbl_80382764 },
-    { 0, { 0, 0, 0 }, 2.418f, (void *)lbl_80382774 },
-    { 0, { 0, 0, 0 }, 0.558f, (void *)lbl_80382784 },
-    { 0, { 0, 0, 0 }, 0.844f, (void *)lbl_80382794 },
-    { 0, { 0, 0, 0 }, 0.476f, (void *)lbl_803827A4 },
-    { 0, { 0, 0, 0 }, 0.616f, (void *)lbl_803827B4 },
-    { 0, { 0, 0, 0 }, 0.622f, (void *)lbl_803827C4 },
-    { 0, { 0, 0, 0 }, 0.886f, (void *)lbl_803827D4 },
-    { 0, { 0, 0, 0 }, 0.692f, (void *)lbl_803827E4 },
-    { 0, { 0, 0, 0 }, 0.7f, (void *)lbl_803827F4 },
-    { 0, { 0, 0, 0 }, 0.89f, (void *)lbl_80382804 },
-    { 0, { 0, 0, 0 }, 0.672f, (void *)lbl_80382814 },
-    { 0, { 0, 0, 0 }, 0.886f, (void *)lbl_80382824 },
-    { 0, { 0, 0, 0 }, 0.73f, (void *)lbl_80382834 },
-    { 0, { 0, 0, 0 }, 0.676f, (void *)lbl_80382844 },
-    { 0, { 0, 0, 0 }, 1.04f, (void *)lbl_80382854 },
-    { 0, { 0, 0, 0 }, 1.05f, (void *)lbl_80382864 },
-    { 0, { 0, 0, 0 }, 1.138f, (void *)lbl_80382874 },
-    { 0, { 0, 0, 0 }, 1.006f, (void *)lbl_80382884 },
-    { 0, { 0, 0, 0 }, 1.026f, (void *)lbl_80382894 },
-    { 0, { 0, 0, 0 }, 1.264f, (void *)lbl_803828A4 },
-    { 0, { 0, 0, 0 }, 0.96f, (void *)lbl_803828B4 },
-    { 0, { 0, 0, 0 }, 1.24f, (void *)lbl_803828C4 },
-    { 0, { 0, 0, 0 }, 1.202f, (void *)lbl_803828D4 },
-    { 0, { 0, 0, 0 }, 1.142f, (void *)lbl_803828E4 },
-    { 0, { 0, 0, 0 }, 1.25f, (void *)lbl_803828F4 },
-    { 0, { 0, 0, 0 }, 1.016f, (void *)lbl_80382904 },
-    { 0, { 0, 0, 0 }, 1.224f, (void *)lbl_80382914 },
-    { 0, { 0, 0, 0 }, 0.96f, (void *)lbl_80382924 },
-    { 0, { 0, 0, 0 }, 1.058f, (void *)lbl_80382934 },
-    { 0, { 0, 0, 0 }, 0.98f, (void *)lbl_80382944 },
-    { 0, { 0, 0, 0 }, 1.038f, (void *)lbl_80382954 },
-    { 0, { 0, 0, 0 }, 0.96f, (void *)lbl_80382964 },
-    { 0, { 0, 0, 0 }, 1.26f, (void *)lbl_80382974 },
-    { 0, { 0, 0, 0 }, 0.892f, (void *)lbl_80382984 },
-    { 0, { 0, 0, 0 }, 0.966f, (void *)lbl_80382994 },
-    { 0, { 0, 0, 0 }, 1.096f, (void *)lbl_803829A4 },
-    { 0, { 0, 0, 0 }, 1.004f, (void *)lbl_803829B4 },
-    { 0, { 0, 0, 0 }, 1.184f, (void *)lbl_803829C4 },
-    { 0, { 0, 0, 0 }, 1.04f, (void *)lbl_803829D4 },
-    { 0, { 0, 0, 0 }, 1.022f, (void *)lbl_803829E4 },
-    { 0, { 0, 0, 0 }, 0.994f, (void *)lbl_803829F4 },
-    { 0, { 0, 0, 0 }, 1.192f, (void *)lbl_80382A04 },
-    { 0, { 0, 0, 0 }, 1.076f, (void *)lbl_80382A14 },
-    { 0, { 0, 0, 0 }, 1.004f, (void *)lbl_80382A24 },
-    { 0, { 0, 0, 0 }, 1.058f, (void *)lbl_80382A34 },
-    { 0, { 0, 0, 0 }, 1.308f, (void *)lbl_80382A44 },
-    { 0, { 0, 0, 0 }, 0.976f, (void *)lbl_80382A54 },
-    { 0, { 0, 0, 0 }, 1.094f, (void *)lbl_80382A64 },
-    { 0, { 0, 0, 0 }, 1.148f, (void *)lbl_80382A74 },
-    { 0, { 0, 0, 0 }, 1.12f, (void *)lbl_80382A84 },
-    { 0, { 0, 0, 0 }, 1.36f, (void *)lbl_80382A94 },
-    { 0, { 0, 0, 0 }, 1.07f, (void *)lbl_80382AA4 },
-    { 0, { 0, 0, 0 }, 1.068f, (void *)lbl_80382AB4 },
-    { 0, { 0, 0, 0 }, 0.978f, (void *)lbl_80382AC4 },
-    { 0, { 0, 0, 0 }, 1.188f, (void *)lbl_80382AD4 },
-    { 0, { 0, 0, 0 }, 1.078f, (void *)lbl_80382AE4 },
-    { 0, { 0, 0, 0 }, 1.05f, (void *)lbl_80382AF4 },
-    { 0, { 0, 0, 0 }, 1.008f, (void *)lbl_80382B04 },
-    { 0, { 0, 0, 0 }, 1.396f, (void *)lbl_80382B14 },
-    { 0, { 0, 0, 0 }, 1.066f, (void *)lbl_80382B24 },
-    { 0, { 0, 0, 0 }, 1.184f, (void *)lbl_80382B34 },
-    { 0, { 0, 0, 0 }, 1.49f, (void *)lbl_80382B44 },
-    { 0, { 0, 0, 0 }, 1.054f, (void *)lbl_80382B54 },
-    { 0, { 0, 0, 0 }, 1.242f, (void *)lbl_80382B64 },
-    { 0, { 0, 0, 0 }, 0.998f, (void *)lbl_80382B74 },
-    { 0, { 0, 0, 0 }, 1.08f, (void *)lbl_80382B84 },
-    { 0, { 0, 0, 0 }, 1.24f, (void *)lbl_80382B94 },
-    { 0, { 0, 0, 0 }, 1.966f, (void *)lbl_80382BA4 },
-    { 0, { 0, 0, 0 }, 3.02f, (void *)lbl_80382BB4 },
-    { 0, { 0, 0, 0 }, 3.514f, (void *)lbl_80382BC4 },
-    { 0, { 0, 0, 0 }, 3.68f, (void *)lbl_80382BD4 },
-    { 0, { 0, 0, 0 }, 3.38f, (void *)lbl_80382BE4 },
-    { 0, { 0, 0, 0 }, 2.832f, (void *)lbl_80382BF4 },
-    { 0, { 0, 0, 0 }, 2.54f, (void *)lbl_80382C04 },
-    { 0, { 0, 0, 0 }, 2.992f, (void *)lbl_80382C14 },
-    { 0, { 0, 0, 0 }, 3.0f, (void *)lbl_80382C24 },
-    { 0, { 0, 0, 0 }, 1.1f, (void *)lbl_80382C34 },
-    { 0, { 0, 0, 0 }, 1.006f, (void *)lbl_80382C44 },
-    { 0, { 0, 0, 0 }, 0.834f, (void *)lbl_80382C54 },
-    { 0, { 0, 0, 0 }, 0.836f, (void *)lbl_80382C64 },
-    { 0, { 0, 0, 0 }, 2.898f, (void *)lbl_80382C74 },
-    { 0, { 0, 0, 0 }, 2.896f, (void *)lbl_80382C84 },
-    { 0, { 0, 0, 0 }, 1.362f, (void *)lbl_80382C94 },
-    { 0, { 0, 0, 0 }, 3.058f, (void *)lbl_80382CA4 },
-    { 0, { 0, 0, 0 }, 1.898f, (void *)lbl_80382CB4 },
-    { 0, { 0, 0, 0 }, 3.258f, (void *)lbl_80382CC4 },
-    { 0, { 0, 0, 0 }, 3.276f, (void *)lbl_80382CD4 },
-    { 0, { 0, 0, 0 }, 2.414f, (void *)lbl_80382CE4 },
-    { 0, { 0, 0, 0 }, 3.092f, (void *)lbl_80382CF4 },
-    { 0, { 0, 0, 0 }, 2.558f, (void *)lbl_80382D04 },
-    { 0, { 0, 0, 0 }, 1.918f, (void *)lbl_80382D14 },
-    { 0, { 0, 0, 0 }, 0.678f, (void *)lbl_80382D24 },
-    { 0, { 0, 0, 0 }, 1.308f, (void *)lbl_80382D34 },
-    { 0, { 0, 0, 0 }, 1.502f, (void *)lbl_80382D44 },
-    { 0, { 0, 0, 0 }, 2.196f, (void *)lbl_80382D54 },
-    { 0, { 0, 0, 0 }, 1.06f, (void *)lbl_80382D64 },
-    { 0, { 0, 0, 0 }, 0.904f, (void *)lbl_80382D74 },
-    { 0, { 0, 0, 0 }, 0.0f, (void *)lbl_80382D84 },
-    { 0, { 0, 0, 0 }, 2.61f, (void *)lbl_80382D94 },
-    { 0, { 0, 0, 0 }, 1.248f, (void *)lbl_80382DA4 },
-    { 0, { 0, 0, 0 }, 0.964f, (void *)lbl_80382DB4 },
-    { 0, { 0, 0, 0 }, 1.326f, (void *)lbl_80382DC4 },
-    { 0, { 0, 0, 0 }, 1.318f, (void *)lbl_80382DD4 },
-    { 0, { 0, 0, 0 }, 1.204f, (void *)lbl_80382DE4 },
-    { 0, { 0, 0, 0 }, 2.088f, (void *)lbl_80382DF4 },
-    { 0, { 0, 0, 0 }, 1.024f, (void *)lbl_80382E04 },
-    { 0, { 0, 0, 0 }, 3.072f, (void *)lbl_80382E14 },
-    { 0, { 0, 0, 0 }, 2.282f, (void *)lbl_80382E24 },
-    { 0, { 0, 0, 0 }, 2.562f, (void *)lbl_80382E34 },
-    { 0, { 0, 0, 0 }, 3.762f, (void *)lbl_80382E44 },
-    { 0, { 0, 0, 0 }, 1.352f, (void *)lbl_80382E54 },
-    { 0, { 0, 0, 0 }, 1.968f, (void *)lbl_80382E64 },
-    { 0, { 0, 0, 0 }, 0.0f, (void *)lbl_80382E74 },
-    { 0, { 0, 0, 0 }, 1.93f, (void *)lbl_80382E84 },
-    { 0, { 0, 0, 0 }, 4.244f, (void *)lbl_80382E94 },
-    { 0, { 0, 0, 0 }, 1.658f, (void *)lbl_80382EA4 },
-    { 0, { 0, 0, 0 }, 1.2f, (void *)lbl_80382EB4 },
-    { 0, { 0, 0, 0 }, 1.57f, (void *)lbl_80382EC4 },
-    { 0, { 0, 0, 0 }, 1.316f, (void *)lbl_80382ED4 },
-    { 0, { 0, 0, 0 }, 2.112f, (void *)lbl_80382EE4 },
-    { 0, { 0, 0, 0 }, 1.876f, (void *)lbl_80382EF4 },
-    { 0, { 0, 0, 0 }, 1.118f, (void *)lbl_80382F04 },
-    { 0, { 0, 0, 0 }, 2.076f, (void *)lbl_80382F14 },
-    { 0, { 0, 0, 0 }, 1.006f, (void *)lbl_80382F24 },
-    { 0, { 0, 0, 0 }, 1.298f, (void *)lbl_80382F34 },
-    { 0, { 0, 0, 0 }, 1.5f, (void *)lbl_80382F44 },
-    { 0, { 0, 0, 0 }, 1.84f, (void *)lbl_80382F54 },
-    { 0, { 0, 0, 0 }, 0.908f, (void *)lbl_80382F64 },
-    { 0, { 0, 0, 0 }, 1.71f, (void *)lbl_80382F74 },
-    { 0, { 0, 0, 0 }, 1.04f, (void *)lbl_80382F84 },
-    { 0, { 0, 0, 0 }, 1.19f, (void *)lbl_80382F94 },
-    { 0, { 0, 0, 0 }, 2.436f, (void *)lbl_80382FA4 },
-    { 0, { 0, 0, 0 }, 1.742f, (void *)lbl_80382FB4 },
-    { 0, { 0, 0, 0 }, 1.68f, (void *)lbl_80382FC4 },
-    { 0, { 0, 0, 0 }, 1.24f, (void *)lbl_80382FD4 },
-    { 0, { 0, 0, 0 }, 1.138f, (void *)lbl_80382FE4 },
-    { 0, { 0, 0, 0 }, 0.814f, (void *)lbl_80382FF4 },
-    { 0, { 0, 0, 0 }, 1.422f, (void *)lbl_80383004 },
-    { 0, { 0, 0, 0 }, 0.892f, (void *)lbl_80383014 },
-    { 0, { 0, 0, 0 }, 3.096f, (void *)lbl_80383024 },
-    { 0, { 0, 0, 0 }, 1.312f, (void *)lbl_80383034 },
-    { 0, { 0, 0, 0 }, 1.658f, (void *)lbl_80383044 },
-    { 0, { 0, 0, 0 }, 2.224f, (void *)lbl_80383054 },
-    { 0, { 0, 0, 0 }, 2.31f, (void *)lbl_80383064 },
-    { 0, { 0, 0, 0 }, 2.428f, (void *)lbl_80383074 },
-    { 0, { 0, 0, 0 }, 2.922f, (void *)lbl_80383084 },
-    { 0, { 0, 0, 0 }, 2.796f, (void *)lbl_80383094 },
-    { 0, { 0, 0, 0 }, 1.78f, (void *)lbl_803830A4 },
-    { 0, { 0, 0, 0 }, 1.668f, (void *)lbl_803830B4 },
-    { 0, { 0, 0, 0 }, 2.238f, (void *)lbl_803830C4 },
-    { 0, { 0, 0, 0 }, 1.772f, (void *)lbl_803830D4 },
-    { 0, { 0, 0, 0 }, 1.084f, (void *)lbl_803830E4 },
-    { 0, { 0, 0, 0 }, 0.698f, (void *)lbl_803830F4 },
-    { 0, { 0, 0, 0 }, 1.05f, (void *)lbl_80383104 },
-    { 0, { 0, 0, 0 }, 0.996f, (void *)lbl_80383114 },
-    { 0, { 0, 0, 0 }, 0.572f, (void *)lbl_80383124 },
-    { 0, { 0, 0, 0 }, 0.92f, (void *)lbl_80383134 },
-    { 0, { 0, 0, 0 }, 1.624f, (void *)lbl_80383144 },
-    { 0, { 0, 0, 0 }, 1.04f, (void *)lbl_80383154 },
-    { 0, { 0, 0, 0 }, 2.118f, (void *)lbl_80383164 },
-    { 0, { 0, 0, 0 }, 0.742f, (void *)lbl_80383174 },
-    { 0, { 0, 0, 0 }, 2.746f, (void *)lbl_80383184 },
-    { 0, { 0, 0, 0 }, 1.556f, (void *)lbl_80383194 },
-    { 0, { 0, 0, 0 }, 1.43f, (void *)lbl_803831A4 },
-    { 0, { 0, 0, 0 }, 1.342f, (void *)lbl_803831B4 },
-    { 0, { 0, 0, 0 }, 1.358f, (void *)lbl_803831C4 },
-    { 0, { 0, 0, 0 }, 1.096f, (void *)lbl_803831D4 },
-    { 0, { 0, 0, 0 }, 0.85f, (void *)lbl_803831E4 },
-    { 0, { 0, 0, 0 }, 0.882f, (void *)lbl_803831F4 },
-    { 0, { 0, 0, 0 }, 0.684f, (void *)lbl_80383204 },
-    { 0, { 0, 0, 0 }, 1.066f, (void *)lbl_80383214 },
-    { 0, { 0, 0, 0 }, 1.13f, (void *)lbl_80383224 },
-    { 0, { 0, 0, 0 }, 0.784f, (void *)lbl_80383234 },
-    { 0, { 0, 0, 0 }, 0.824f, (void *)lbl_80383244 },
-    { 0, { 0, 0, 0 }, 1.606f, (void *)lbl_80383254 },
-    { 0, { 0, 0, 0 }, 0.774f, (void *)lbl_80383264 },
-    { 0, { 0, 0, 0 }, 0.762f, (void *)lbl_80383274 },
-    { 0, { 0, 0, 0 }, 2.49f, (void *)lbl_80383284 },
-    { 0, { 0, 0, 0 }, 3.202f, (void *)lbl_80383294 },
-    { 0, { 0, 0, 0 }, 1.246f, (void *)lbl_803832A4 },
-    { 0, { 0, 0, 0 }, 1.302f, (void *)lbl_803832B4 },
-    { 0, { 0, 0, 0 }, 1.112f, (void *)lbl_803832C4 },
-    { 0, { 0, 0, 0 }, 1.478f, (void *)lbl_803832D4 },
-    { 0, { 0, 0, 0 }, 1.278f, (void *)lbl_803832E4 },
-    { 0, { 0, 0, 0 }, 2.586f, (void *)lbl_803832F4 },
-    { 0, { 0, 0, 0 }, 1.092f, (void *)lbl_80383304 },
-    { 0, { 0, 0, 0 }, 1.314f, (void *)lbl_80383314 },
-    { 0, { 0, 0, 0 }, 0.738f, (void *)lbl_80383324 },
-    { 0, { 0, 0, 0 }, 0.972f, (void *)lbl_80383334 },
-    { 0, { 0, 0, 0 }, 2.782f, (void *)lbl_80383344 },
-    { 0, { 0, 0, 0 }, 2.264f, (void *)lbl_80383354 },
-    { 0, { 0, 0, 0 }, 1.406f, (void *)lbl_80383364 },
-    { 0, { 0, 0, 0 }, 0.988f, (void *)lbl_80383374 },
-    { 0, { 0, 0, 0 }, 0.908f, (void *)lbl_80383384 },
-    { 0, { 0, 0, 0 }, 0.836f, (void *)lbl_80383394 },
-    { 0, { 0, 0, 0 }, 0.846f, (void *)lbl_803833A4 },
-    { 0, { 0, 0, 0 }, 0.94f, (void *)lbl_803833B4 },
-    { 0, { 0, 0, 0 }, 1.016f, (void *)lbl_803833C4 },
-    { 0, { 0, 0, 0 }, 0.854f, (void *)lbl_803833D4 },
-    { 0, { 0, 0, 0 }, 1.172f, (void *)lbl_803833E4 },
-    { 0, { 0, 0, 0 }, 1.468f, (void *)lbl_803833F4 },
-    { 0, { 0, 0, 0 }, 1.238f, (void *)lbl_80383404 },
-    { 0, { 0, 0, 0 }, 1.746f, (void *)lbl_80383414 },
-    { 0, { 0, 0, 0 }, 1.11f, (void *)lbl_80383424 },
-    { 0, { 0, 0, 0 }, 1.042f, (void *)lbl_80383434 },
-    { 0, { 0, 0, 0 }, 1.916f, (void *)lbl_80383444 },
-    { 0, { 0, 0, 0 }, 2.854f, (void *)lbl_80383454 },
-    { 0, { 0, 0, 0 }, 2.866f, (void *)lbl_80383464 },
-    { 0, { 0, 0, 0 }, 1.51f, (void *)lbl_80383474 },
-    { 0, { 0, 0, 0 }, 1.218f, (void *)lbl_80383484 },
-    { 0, { 0, 0, 0 }, 1.122f, (void *)lbl_80383494 },
-    { 0, { 0, 0, 0 }, 1.522f, (void *)lbl_803834A4 },
-    { 0, { 0, 0, 0 }, 1.318f, (void *)lbl_803834B4 },
-    { 0, { 0, 0, 0 }, 1.122f, (void *)lbl_803834C4 },
-    { 0, { 0, 0, 0 }, 1.744f, (void *)lbl_803834D4 },
-    { 0, { 0, 0, 0 }, 0.938f, (void *)lbl_803834E4 },
-    { 0, { 0, 0, 0 }, 1.108f, (void *)lbl_803834F4 },
-    { 0, { 0, 0, 0 }, 1.892f, (void *)lbl_80383504 },
-    { 0, { 0, 0, 0 }, 1.718f, (void *)lbl_80383514 },
-    { 0, { 0, 0, 0 }, 1.09f, (void *)lbl_80383524 },
-    { 0, { 0, 0, 0 }, 1.288f, (void *)lbl_80383534 },
-    { 0, { 0, 0, 0 }, 1.222f, (void *)lbl_80383544 },
-    { 0, { 0, 0, 0 }, 1.146f, (void *)lbl_80383554 },
-    { 0, { 0, 0, 0 }, 1.308f, (void *)lbl_80383564 },
-    { 0, { 0, 0, 0 }, 1.658f, (void *)lbl_80383574 },
-    { 0, { 0, 0, 0 }, 1.03f, (void *)lbl_80383584 },
-    { 0, { 0, 0, 0 }, 1.388f, (void *)lbl_80383594 },
-    { 0, { 0, 0, 0 }, 1.55f, (void *)lbl_803835A4 },
-    { 0, { 0, 0, 0 }, 2.048f, (void *)lbl_803835B4 },
-    { 0, { 0, 0, 0 }, 2.086f, (void *)lbl_803835C4 },
-    { 0, { 0, 0, 0 }, 1.854f, (void *)lbl_803835D4 },
-    { 0, { 0, 0, 0 }, 0.64f, (void *)lbl_803835E4 },
-    { 0, { 0, 0, 0 }, 2.026f, (void *)lbl_803835F4 },
-    { 0, { 0, 0, 0 }, 1.118f, (void *)lbl_80383604 },
-    { 0, { 0, 0, 0 }, 1.69f, (void *)lbl_80383614 },
-    { 0, { 0, 0, 0 }, 1.524f, (void *)lbl_80383624 },
-    { 0, { 0, 0, 0 }, 0.956f, (void *)lbl_80383634 },
-    { 0, { 0, 0, 0 }, 1.318f, (void *)lbl_80383644 },
-    { 0, { 0, 0, 0 }, 1.33f, (void *)lbl_80383654 },
-    { 0, { 0, 0, 0 }, 1.032f, (void *)lbl_80383664 },
-    { 0, { 0, 0, 0 }, 1.726f, (void *)lbl_80383674 },
-    { 0, { 0, 0, 0 }, 1.352f, (void *)lbl_80383684 },
-    { 0, { 0, 0, 0 }, 1.308f, (void *)lbl_80383694 },
-    { 0, { 0, 0, 0 }, 1.568f, (void *)lbl_803836A4 },
-    { 0, { 0, 0, 0 }, 1.49f, (void *)lbl_803836B4 },
-    { 0, { 0, 0, 0 }, 1.348f, (void *)lbl_803836C4 },
-    { 0, { 0, 0, 0 }, 1.012f, (void *)lbl_803836D4 },
-    { 0, { 0, 0, 0 }, 1.206f, (void *)lbl_803836E4 },
-    { 0, { 0, 0, 0 }, 0.996f, (void *)lbl_803836F4 },
-    { 0, { 0, 0, 0 }, 0.996f, (void *)lbl_80383704 },
-    { 0, { 0, 0, 0 }, 1.022f, (void *)lbl_80383714 },
-    { 0, { 0, 0, 0 }, 1.054f, (void *)lbl_80383724 },
-    { 0, { 0, 0, 0 }, 1.02f, (void *)lbl_80383734 },
-    { 0, { 0, 0, 0 }, 0.83f, (void *)lbl_80383744 },
-    { 0, { 0, 0, 0 }, 0.778f, (void *)lbl_80383754 },
-    { 0, { 0, 0, 0 }, 1.05f, (void *)lbl_80383764 },
-    { 0, { 0, 0, 0 }, 0.956f, (void *)lbl_80383774 },
-    { 0, { 0, 0, 0 }, 1.068f, (void *)lbl_80383784 },
-    { 0, { 0, 0, 0 }, 1.002f, (void *)lbl_80383794 },
-    { 0, { 0, 0, 0 }, 0.918f, (void *)lbl_803837A4 },
-    { 0, { 0, 0, 0 }, 0.78f, (void *)lbl_803837B4 },
-    { 0, { 0, 0, 0 }, 0.964f, (void *)lbl_803837C4 },
-    { 0, { 0, 0, 0 }, 0.794f, (void *)lbl_803837D4 },
-    { 0, { 0, 0, 0 }, 0.98f, (void *)lbl_803837E4 },
-    { 0, { 0, 0, 0 }, 2.108f, (void *)lbl_803837F4 },
-    { 0, { 0, 0, 0 }, 1.964f, (void *)lbl_80383804 },
-    { 0, { 0, 0, 0 }, 1.682f, (void *)lbl_80383814 },
-    { 0, { 0, 0, 0 }, 0.608f, (void *)lbl_80383824 },
-    { 0, { 0, 0, 0 }, 2.528f, (void *)lbl_80383834 },
-    { 0, { 0, 0, 0 }, 2.11f, (void *)lbl_80383844 },
-    { 0, { 0, 0, 0 }, 1.824f, (void *)lbl_80383854 },
-    { 0, { 0, 0, 0 }, 1.848f, (void *)lbl_80383864 },
-    { 0, { 0, 0, 0 }, 2.544f, (void *)lbl_80383874 },
-    { 0, { 0, 0, 0 }, 2.178f, (void *)lbl_80383884 },
-    { 0, { 0, 0, 0 }, 1.874f, (void *)lbl_80383894 },
-    { 0, { 0, 0, 0 }, 0.928f, (void *)lbl_803838A4 },
-    { 0, { 0, 0, 0 }, 1.168f, (void *)lbl_803838B4 },
-    { 0, { 0, 0, 0 }, 3.266f, (void *)lbl_803838C4 },
-    { 0, { 0, 0, 0 }, 3.074f, (void *)lbl_803838D4 },
-    { 0, { 0, 0, 0 }, 2.7f, (void *)lbl_803838E4 },
-    { 0, { 0, 0, 0 }, 3.17f, (void *)lbl_803838F4 },
-    { 0, { 0, 0, 0 }, 1.568f, (void *)lbl_80383904 },
-    { 0, { 0, 0, 0 }, 3.026f, (void *)lbl_80383914 },
-    { 0, { 0, 0, 0 }, 3.068f, (void *)lbl_80383924 },
-    { 0, { 0, 0, 0 }, 0.656f, (void *)lbl_80383934 },
-    { 0, { 0, 0, 0 }, 1.562f, (void *)lbl_80383944 },
-    { 0, { 0, 0, 0 }, 2.654f, (void *)lbl_80383954 },
-    { 0, { 0, 0, 0 }, 2.108f, (void *)lbl_80383964 },
-    { 0, { 0, 0, 0 }, 0.924f, (void *)lbl_80383974 },
-    { 0, { 0, 0, 0 }, 3.35f, (void *)lbl_80383984 },
-    { 0, { 0, 0, 0 }, 2.086f, (void *)lbl_80383994 },
-    { 0, { 0, 0, 0 }, 3.62f, (void *)lbl_803839A4 },
-    { 0, { 0, 0, 0 }, 3.816f, (void *)lbl_803839B4 },
-    { 0, { 0, 0, 0 }, 4.514f, (void *)lbl_803839C4 },
-    { 0, { 0, 0, 0 }, 3.704f, (void *)lbl_803839D4 },
-    { 0, { 0, 0, 0 }, 1.028f, (void *)lbl_803839E4 },
-    { 0, { 0, 0, 0 }, 1.356f, (void *)lbl_803839F4 },
-    { 0, { 0, 0, 0 }, 1.336f, (void *)lbl_80383A04 },
-    { 0, { 0, 0, 0 }, 1.206f, (void *)lbl_80383A14 },
-    { 0, { 0, 0, 0 }, 1.114f, (void *)lbl_80383A24 },
-    { 0, { 0, 0, 0 }, 1.372f, (void *)lbl_80383A34 },
-    { 0, { 0, 0, 0 }, 0.69f, (void *)lbl_80383A44 },
-    { 0, { 0, 0, 0 }, 0.766f, (void *)lbl_80383A54 },
-    { 0, { 0, 0, 0 }, 1.31f, (void *)lbl_80383A64 },
-    { 0, { 0, 0, 0 }, 1.404f, (void *)lbl_80383A74 },
-    { 0, { 0, 0, 0 }, 1.588f, (void *)lbl_80383A84 },
-    { 0, { 0, 0, 0 }, 1.228f, (void *)lbl_80383A94 },
-    { 0, { 0, 0, 0 }, 1.36f, (void *)lbl_80383AA4 },
-    { 0, { 0, 0, 0 }, 3.022f, (void *)lbl_80383AB4 },
-    { 0, { 0, 0, 0 }, 2.058f, (void *)lbl_80383AC4 },
-    { 0, { 0, 0, 0 }, 3.386f, (void *)lbl_80383AD4 },
-    { 0, { 0, 0, 0 }, 1.082f, (void *)lbl_80383AE4 },
-    { 0, { 0, 0, 0 }, 1.12f, (void *)lbl_80383AF4 },
-    { 0, { 0, 0, 0 }, 1.998f, (void *)lbl_80383B04 },
-    { 0, { 0, 0, 0 }, 2.082f, (void *)lbl_80383B14 },
-    { 0, { 0, 0, 0 }, 1.206f, (void *)lbl_80383B24 },
-    { 0, { 0, 0, 0 }, 1.726f, (void *)lbl_80383B34 },
-    { 0, { 0, 0, 0 }, 1.558f, (void *)lbl_80383B44 },
-    { 0, { 0, 0, 0 }, 1.542f, (void *)lbl_80383B54 },
-    { 0, { 0, 0, 0 }, 2.852f, (void *)lbl_80383B64 },
-    { 0, { 0, 0, 0 }, 1.864f, (void *)lbl_80383B74 },
-    { 0, { 0, 0, 0 }, 1.314f, (void *)lbl_80383B84 },
-    { 0, { 0, 0, 0 }, 1.754f, (void *)lbl_80383B94 },
-    { 0, { 0, 0, 0 }, 1.828f, (void *)lbl_80383BA4 },
-    { 0, { 0, 0, 0 }, 1.892f, (void *)lbl_80383BB4 },
-    { 0, { 0, 0, 0 }, 1.108f, (void *)lbl_80383BC0 },
-    { 0, { 0, 0, 0 }, 1.08f, (void *)lbl_80383BCC },
-    { 0, { 0, 0, 0 }, 1.006f, (void *)lbl_80383BD8 },
-    { 0, { 0, 0, 0 }, 0.878f, (void *)lbl_80383BE4 },
-    { 0, { 0, 0, 0 }, 0.458f, (void *)lbl_80383BF0 },
-    { 0, { 0, 0, 0 }, 0.362f, (void *)lbl_80383BFC },
-    { 0, { 0, 0, 0 }, 0.402f, (void *)lbl_80383C08 },
-    { 0, { 0, 0, 0 }, 0.582f, (void *)lbl_80383C14 },
-    { 0, { 0, 0, 0 }, 0.662f, (void *)lbl_80383C20 },
-    { 0, { 0, 0, 0 }, 1.15f, (void *)lbl_80383C2C },
-    { 0, { 0, 0, 0 }, 1.474f, (void *)lbl_80383C38 },
-    { 0, { 0, 0, 0 }, 1.926f, (void *)lbl_80383C44 },
-    { 0, { 0, 0, 0 }, 2.706f, (void *)lbl_80383C50 },
-    { 0, { 0, 0, 0 }, 0.328f, (void *)lbl_80383C5C },
-    { 0, { 0, 0, 0 }, 0.228f, (void *)lbl_80383C68 },
-    { 0, { 0, 0, 0 }, 0.632f, (void *)lbl_80383C74 },
+    { 0, { 0, 0, 0 }, 1.42f, (void *)"live_A01.dsp" },
+    { 0, { 0, 0, 0 }, 1.46f, (void *)"live_A02.dsp" },
+    { 0, { 0, 0, 0 }, 1.72f, (void *)"live_A03.dsp" },
+    { 0, { 0, 0, 0 }, 1.52f, (void *)"live_A04.dsp" },
+    { 0, { 0, 0, 0 }, 1.718f, (void *)"live_A05.dsp" },
+    { 0, { 0, 0, 0 }, 1.49f, (void *)"live_A06.dsp" },
+    { 0, { 0, 0, 0 }, 1.614f, (void *)"live_A07.dsp" },
+    { 0, { 0, 0, 0 }, 1.568f, (void *)"live_A08.dsp" },
+    { 0, { 0, 0, 0 }, 1.414f, (void *)"live_A09.dsp" },
+    { 0, { 0, 0, 0 }, 1.508f, (void *)"live_A10.dsp" },
+    { 0, { 0, 0, 0 }, 1.648f, (void *)"live_A11.dsp" },
+    { 0, { 0, 0, 0 }, 1.788f, (void *)"live_A12.dsp" },
+    { 0, { 0, 0, 0 }, 2.31f, (void *)"live_A13.dsp" },
+    { 0, { 0, 0, 0 }, 2.402f, (void *)"live_A14.dsp" },
+    { 0, { 0, 0, 0 }, 1.796f, (void *)"live_A15.dsp" },
+    { 0, { 0, 0, 0 }, 1.906f, (void *)"live_A16.dsp" },
+    { 0, { 0, 0, 0 }, 3.348f, (void *)"live_B01.dsp" },
+    { 0, { 0, 0, 0 }, 2.876f, (void *)"live_B02.dsp" },
+    { 0, { 0, 0, 0 }, 3.878f, (void *)"live_B03.dsp" },
+    { 0, { 0, 0, 0 }, 3.734f, (void *)"live_B04.dsp" },
+    { 0, { 0, 0, 0 }, 2.798f, (void *)"live_B05.dsp" },
+    { 0, { 0, 0, 0 }, 2.782f, (void *)"live_B06.dsp" },
+    { 0, { 0, 0, 0 }, 3.456f, (void *)"live_B07.dsp" },
+    { 0, { 0, 0, 0 }, 4.098f, (void *)"live_B08.dsp" },
+    { 0, { 0, 0, 0 }, 2.956f, (void *)"live_B09.dsp" },
+    { 0, { 0, 0, 0 }, 2.648f, (void *)"live_B10.dsp" },
+    { 0, { 0, 0, 0 }, 2.11f, (void *)"live_B11.dsp" },
+    { 0, { 0, 0, 0 }, 3.008f, (void *)"live_B12.dsp" },
+    { 0, { 0, 0, 0 }, 3.538f, (void *)"live_B13.dsp" },
+    { 0, { 0, 0, 0 }, 3.592f, (void *)"live_B14.dsp" },
+    { 0, { 0, 0, 0 }, 3.048f, (void *)"live_B15.dsp" },
+    { 0, { 0, 0, 0 }, 3.71f, (void *)"live_B16.dsp" },
+    { 0, { 0, 0, 0 }, 3.442f, (void *)"live_B17.dsp" },
+    { 0, { 0, 0, 0 }, 2.984f, (void *)"live_B18.dsp" },
+    { 0, { 0, 0, 0 }, 3.26f, (void *)"live_B19.dsp" },
+    { 0, { 0, 0, 0 }, 3.732f, (void *)"live_B20.dsp" },
+    { 0, { 0, 0, 0 }, 3.394f, (void *)"live_B21.dsp" },
+    { 0, { 0, 0, 0 }, 3.256f, (void *)"live_B22.dsp" },
+    { 0, { 0, 0, 0 }, 3.83f, (void *)"live_B23.dsp" },
+    { 0, { 0, 0, 0 }, 2.94f, (void *)"live_B24.dsp" },
+    { 0, { 0, 0, 0 }, 3.778f, (void *)"live_B25.dsp" },
+    { 0, { 0, 0, 0 }, 3.924f, (void *)"live_B26.dsp" },
+    { 0, { 0, 0, 0 }, 3.44f, (void *)"live_B27.dsp" },
+    { 0, { 0, 0, 0 }, 3.278f, (void *)"live_B28.dsp" },
+    { 0, { 0, 0, 0 }, 2.742f, (void *)"live_B29.dsp" },
+    { 0, { 0, 0, 0 }, 3.836f, (void *)"live_B30.dsp" },
+    { 0, { 0, 0, 0 }, 3.58f, (void *)"live_B31.dsp" },
+    { 0, { 0, 0, 0 }, 3.04f, (void *)"live_B32.dsp" },
+    { 0, { 0, 0, 0 }, 3.392f, (void *)"live_B35.dsp" },
+    { 0, { 0, 0, 0 }, 4.052f, (void *)"live_B36.dsp" },
+    { 0, { 0, 0, 0 }, 3.306f, (void *)"live_B33.dsp" },
+    { 0, { 0, 0, 0 }, 3.68f, (void *)"live_B34.dsp" },
+    { 0, { 0, 0, 0 }, 3.544f, (void *)"live_B37.dsp" },
+    { 0, { 0, 0, 0 }, 2.698f, (void *)"live_B38.dsp" },
+    { 0, { 0, 0, 0 }, 0.486f, (void *)"live_C001.dsp" },
+    { 0, { 0, 0, 0 }, 0.608f, (void *)"live_C002.dsp" },
+    { 0, { 0, 0, 0 }, 0.476f, (void *)"live_C003.dsp" },
+    { 0, { 0, 0, 0 }, 0.556f, (void *)"live_C004.dsp" },
+    { 0, { 0, 0, 0 }, 0.51f, (void *)"live_C005.dsp" },
+    { 0, { 0, 0, 0 }, 0.718f, (void *)"live_C006.dsp" },
+    { 0, { 0, 0, 0 }, 0.448f, (void *)"live_C007.dsp" },
+    { 0, { 0, 0, 0 }, 0.534f, (void *)"live_C008.dsp" },
+    { 0, { 0, 0, 0 }, 0.636f, (void *)"live_C009.dsp" },
+    { 0, { 0, 0, 0 }, 0.612f, (void *)"live_C010.dsp" },
+    { 0, { 0, 0, 0 }, 0.816f, (void *)"live_C011.dsp" },
+    { 0, { 0, 0, 0 }, 0.516f, (void *)"live_C012.dsp" },
+    { 0, { 0, 0, 0 }, 0.57f, (void *)"live_C013.dsp" },
+    { 0, { 0, 0, 0 }, 0.926f, (void *)"live_C101.dsp" },
+    { 0, { 0, 0, 0 }, 0.95f, (void *)"live_C102.dsp" },
+    { 0, { 0, 0, 0 }, 0.896f, (void *)"live_C103.dsp" },
+    { 0, { 0, 0, 0 }, 1.054f, (void *)"live_C104.dsp" },
+    { 0, { 0, 0, 0 }, 0.88f, (void *)"live_C105.dsp" },
+    { 0, { 0, 0, 0 }, 1.22f, (void *)"live_C106.dsp" },
+    { 0, { 0, 0, 0 }, 0.982f, (void *)"live_C107.dsp" },
+    { 0, { 0, 0, 0 }, 1.062f, (void *)"live_C108.dsp" },
+    { 0, { 0, 0, 0 }, 1.1f, (void *)"live_C109.dsp" },
+    { 0, { 0, 0, 0 }, 1.016f, (void *)"live_C110.dsp" },
+    { 0, { 0, 0, 0 }, 1.36f, (void *)"live_C111.dsp" },
+    { 0, { 0, 0, 0 }, 0.978f, (void *)"live_C112.dsp" },
+    { 0, { 0, 0, 0 }, 0.928f, (void *)"live_C113.dsp" },
+    { 0, { 0, 0, 0 }, 0.95f, (void *)"live_C201.dsp" },
+    { 0, { 0, 0, 0 }, 1.0f, (void *)"live_C202.dsp" },
+    { 0, { 0, 0, 0 }, 0.93f, (void *)"live_C203.dsp" },
+    { 0, { 0, 0, 0 }, 1.05f, (void *)"live_C204.dsp" },
+    { 0, { 0, 0, 0 }, 0.836f, (void *)"live_C205.dsp" },
+    { 0, { 0, 0, 0 }, 1.162f, (void *)"live_C206.dsp" },
+    { 0, { 0, 0, 0 }, 0.952f, (void *)"live_C207.dsp" },
+    { 0, { 0, 0, 0 }, 0.948f, (void *)"live_C208.dsp" },
+    { 0, { 0, 0, 0 }, 1.056f, (void *)"live_C209.dsp" },
+    { 0, { 0, 0, 0 }, 0.874f, (void *)"live_C210.dsp" },
+    { 0, { 0, 0, 0 }, 1.168f, (void *)"live_C211.dsp" },
+    { 0, { 0, 0, 0 }, 1.098f, (void *)"live_C212.dsp" },
+    { 0, { 0, 0, 0 }, 1.088f, (void *)"live_C213.dsp" },
+    { 0, { 0, 0, 0 }, 1.054f, (void *)"live_C301.dsp" },
+    { 0, { 0, 0, 0 }, 0.992f, (void *)"live_C302.dsp" },
+    { 0, { 0, 0, 0 }, 1.098f, (void *)"live_C303.dsp" },
+    { 0, { 0, 0, 0 }, 1.054f, (void *)"live_C304.dsp" },
+    { 0, { 0, 0, 0 }, 1.006f, (void *)"live_C305.dsp" },
+    { 0, { 0, 0, 0 }, 1.236f, (void *)"live_C306.dsp" },
+    { 0, { 0, 0, 0 }, 0.94f, (void *)"live_C307.dsp" },
+    { 0, { 0, 0, 0 }, 1.104f, (void *)"live_C308.dsp" },
+    { 0, { 0, 0, 0 }, 1.164f, (void *)"live_C309.dsp" },
+    { 0, { 0, 0, 0 }, 1.11f, (void *)"live_C310.dsp" },
+    { 0, { 0, 0, 0 }, 1.25f, (void *)"live_C311.dsp" },
+    { 0, { 0, 0, 0 }, 0.986f, (void *)"live_C312.dsp" },
+    { 0, { 0, 0, 0 }, 1.012f, (void *)"live_C313.dsp" },
+    { 0, { 0, 0, 0 }, 1.106f, (void *)"live_C401.dsp" },
+    { 0, { 0, 0, 0 }, 1.058f, (void *)"live_C402.dsp" },
+    { 0, { 0, 0, 0 }, 1.036f, (void *)"live_C403.dsp" },
+    { 0, { 0, 0, 0 }, 1.104f, (void *)"live_C404.dsp" },
+    { 0, { 0, 0, 0 }, 1.0f, (void *)"live_C405.dsp" },
+    { 0, { 0, 0, 0 }, 1.31f, (void *)"live_C406.dsp" },
+    { 0, { 0, 0, 0 }, 0.986f, (void *)"live_C407.dsp" },
+    { 0, { 0, 0, 0 }, 1.092f, (void *)"live_C408.dsp" },
+    { 0, { 0, 0, 0 }, 1.134f, (void *)"live_C409.dsp" },
+    { 0, { 0, 0, 0 }, 0.992f, (void *)"live_C410.dsp" },
+    { 0, { 0, 0, 0 }, 1.188f, (void *)"live_C411.dsp" },
+    { 0, { 0, 0, 0 }, 1.018f, (void *)"live_C412.dsp" },
+    { 0, { 0, 0, 0 }, 1.088f, (void *)"live_C413.dsp" },
+    { 0, { 0, 0, 0 }, 0.886f, (void *)"live_D001.dsp" },
+    { 0, { 0, 0, 0 }, 0.984f, (void *)"live_D002.dsp" },
+    { 0, { 0, 0, 0 }, 0.796f, (void *)"live_D003.dsp" },
+    { 0, { 0, 0, 0 }, 1.006f, (void *)"live_D004.dsp" },
+    { 0, { 0, 0, 0 }, 0.84f, (void *)"live_D005.dsp" },
+    { 0, { 0, 0, 0 }, 1.222f, (void *)"live_D006.dsp" },
+    { 0, { 0, 0, 0 }, 0.818f, (void *)"live_D007.dsp" },
+    { 0, { 0, 0, 0 }, 0.924f, (void *)"live_D008.dsp" },
+    { 0, { 0, 0, 0 }, 1.06f, (void *)"live_D009.dsp" },
+    { 0, { 0, 0, 0 }, 1.042f, (void *)"live_D010.dsp" },
+    { 0, { 0, 0, 0 }, 1.306f, (void *)"live_D011.dsp" },
+    { 0, { 0, 0, 0 }, 0.958f, (void *)"live_D012.dsp" },
+    { 0, { 0, 0, 0 }, 0.988f, (void *)"live_D013.dsp" },
+    { 0, { 0, 0, 0 }, 1.9f, (void *)"live_D101.dsp" },
+    { 0, { 0, 0, 0 }, 2.044f, (void *)"live_D102.dsp" },
+    { 0, { 0, 0, 0 }, 1.886f, (void *)"live_D103.dsp" },
+    { 0, { 0, 0, 0 }, 2.094f, (void *)"live_D104.dsp" },
+    { 0, { 0, 0, 0 }, 1.914f, (void *)"live_D105.dsp" },
+    { 0, { 0, 0, 0 }, 2.316f, (void *)"live_D106.dsp" },
+    { 0, { 0, 0, 0 }, 1.934f, (void *)"live_D107.dsp" },
+    { 0, { 0, 0, 0 }, 2.066f, (void *)"live_D108.dsp" },
+    { 0, { 0, 0, 0 }, 2.188f, (void *)"live_D109.dsp" },
+    { 0, { 0, 0, 0 }, 2.138f, (void *)"live_D110.dsp" },
+    { 0, { 0, 0, 0 }, 2.474f, (void *)"live_D111.dsp" },
+    { 0, { 0, 0, 0 }, 2.128f, (void *)"live_D112.dsp" },
+    { 0, { 0, 0, 0 }, 2.124f, (void *)"live_D113.dsp" },
+    { 0, { 0, 0, 0 }, 1.818f, (void *)"live_D201.dsp" },
+    { 0, { 0, 0, 0 }, 1.964f, (void *)"live_D202.dsp" },
+    { 0, { 0, 0, 0 }, 1.806f, (void *)"live_D203.dsp" },
+    { 0, { 0, 0, 0 }, 2.14f, (void *)"live_D204.dsp" },
+    { 0, { 0, 0, 0 }, 1.834f, (void *)"live_D205.dsp" },
+    { 0, { 0, 0, 0 }, 2.238f, (void *)"live_D206.dsp" },
+    { 0, { 0, 0, 0 }, 1.854f, (void *)"live_D207.dsp" },
+    { 0, { 0, 0, 0 }, 1.986f, (void *)"live_D208.dsp" },
+    { 0, { 0, 0, 0 }, 2.11f, (void *)"live_D209.dsp" },
+    { 0, { 0, 0, 0 }, 2.058f, (void *)"live_D210.dsp" },
+    { 0, { 0, 0, 0 }, 2.394f, (void *)"live_D211.dsp" },
+    { 0, { 0, 0, 0 }, 2.048f, (void *)"live_D212.dsp" },
+    { 0, { 0, 0, 0 }, 2.044f, (void *)"live_D213.dsp" },
+    { 0, { 0, 0, 0 }, 1.888f, (void *)"live_D301.dsp" },
+    { 0, { 0, 0, 0 }, 2.03f, (void *)"live_D302.dsp" },
+    { 0, { 0, 0, 0 }, 1.872f, (void *)"live_D303.dsp" },
+    { 0, { 0, 0, 0 }, 2.08f, (void *)"live_D304.dsp" },
+    { 0, { 0, 0, 0 }, 1.9f, (void *)"live_D305.dsp" },
+    { 0, { 0, 0, 0 }, 2.302f, (void *)"live_D306.dsp" },
+    { 0, { 0, 0, 0 }, 1.92f, (void *)"live_D307.dsp" },
+    { 0, { 0, 0, 0 }, 2.052f, (void *)"live_D308.dsp" },
+    { 0, { 0, 0, 0 }, 2.174f, (void *)"live_D309.dsp" },
+    { 0, { 0, 0, 0 }, 2.124f, (void *)"live_D310.dsp" },
+    { 0, { 0, 0, 0 }, 2.46f, (void *)"live_D311.dsp" },
+    { 0, { 0, 0, 0 }, 2.114f, (void *)"live_D312.dsp" },
+    { 0, { 0, 0, 0 }, 2.11f, (void *)"live_D313.dsp" },
+    { 0, { 0, 0, 0 }, 1.862f, (void *)"live_D401.dsp" },
+    { 0, { 0, 0, 0 }, 2.04f, (void *)"live_D402.dsp" },
+    { 0, { 0, 0, 0 }, 1.846f, (void *)"live_D403.dsp" },
+    { 0, { 0, 0, 0 }, 2.054f, (void *)"live_D404.dsp" },
+    { 0, { 0, 0, 0 }, 1.876f, (void *)"live_D405.dsp" },
+    { 0, { 0, 0, 0 }, 2.276f, (void *)"live_D406.dsp" },
+    { 0, { 0, 0, 0 }, 1.894f, (void *)"live_D407.dsp" },
+    { 0, { 0, 0, 0 }, 2.026f, (void *)"live_D408.dsp" },
+    { 0, { 0, 0, 0 }, 2.148f, (void *)"live_D409.dsp" },
+    { 0, { 0, 0, 0 }, 2.098f, (void *)"live_D410.dsp" },
+    { 0, { 0, 0, 0 }, 2.434f, (void *)"live_D411.dsp" },
+    { 0, { 0, 0, 0 }, 2.088f, (void *)"live_D412.dsp" },
+    { 0, { 0, 0, 0 }, 2.084f, (void *)"live_D413.dsp" },
+    { 0, { 0, 0, 0 }, 0.554f, (void *)"live_E001.dsp" },
+    { 0, { 0, 0, 0 }, 0.568f, (void *)"live_E002.dsp" },
+    { 0, { 0, 0, 0 }, 0.81f, (void *)"live_E003.dsp" },
+    { 0, { 0, 0, 0 }, 0.844f, (void *)"live_E004.dsp" },
+    { 0, { 0, 0, 0 }, 0.99f, (void *)"live_E005.dsp" },
+    { 0, { 0, 0, 0 }, 0.882f, (void *)"live_E006.dsp" },
+    { 0, { 0, 0, 0 }, 0.66f, (void *)"live_E007.dsp" },
+    { 0, { 0, 0, 0 }, 0.838f, (void *)"live_E008.dsp" },
+    { 0, { 0, 0, 0 }, 0.734f, (void *)"live_E009.dsp" },
+    { 0, { 0, 0, 0 }, 0.996f, (void *)"live_E010.dsp" },
+    { 0, { 0, 0, 0 }, 0.884f, (void *)"live_E011.dsp" },
+    { 0, { 0, 0, 0 }, 0.762f, (void *)"live_E012.dsp" },
+    { 0, { 0, 0, 0 }, 1.046f, (void *)"live_E013.dsp" },
+    { 0, { 0, 0, 0 }, 1.146f, (void *)"live_E014.dsp" },
+    { 0, { 0, 0, 0 }, 0.982f, (void *)"live_E015.dsp" },
+    { 0, { 0, 0, 0 }, 0.89f, (void *)"live_E016.dsp" },
+    { 0, { 0, 0, 0 }, 0.968f, (void *)"live_E017.dsp" },
+    { 0, { 0, 0, 0 }, 0.632f, (void *)"live_E018.dsp" },
+    { 0, { 0, 0, 0 }, 1.12f, (void *)"live_E019.dsp" },
+    { 0, { 0, 0, 0 }, 1.04f, (void *)"live_E020.dsp" },
+    { 0, { 0, 0, 0 }, 0.92f, (void *)"live_E021.dsp" },
+    { 0, { 0, 0, 0 }, 0.95f, (void *)"live_E022.dsp" },
+    { 0, { 0, 0, 0 }, 0.966f, (void *)"live_E023.dsp" },
+    { 0, { 0, 0, 0 }, 0.514f, (void *)"live_E024.dsp" },
+    { 0, { 0, 0, 0 }, 0.626f, (void *)"live_E025.dsp" },
+    { 0, { 0, 0, 0 }, 0.69f, (void *)"live_E026.dsp" },
+    { 0, { 0, 0, 0 }, 0.992f, (void *)"live_E027.dsp" },
+    { 0, { 0, 0, 0 }, 0.638f, (void *)"live_E028.dsp" },
+    { 0, { 0, 0, 0 }, 0.922f, (void *)"live_E029.dsp" },
+    { 0, { 0, 0, 0 }, 0.89f, (void *)"live_E030.dsp" },
+    { 0, { 0, 0, 0 }, 0.754f, (void *)"live_E031.dsp" },
+    { 0, { 0, 0, 0 }, 0.912f, (void *)"live_E032.dsp" },
+    { 0, { 0, 0, 0 }, 0.906f, (void *)"live_E033.dsp" },
+    { 0, { 0, 0, 0 }, 0.89f, (void *)"live_E034.dsp" },
+    { 0, { 0, 0, 0 }, 0.928f, (void *)"live_E035.dsp" },
+    { 0, { 0, 0, 0 }, 1.01f, (void *)"live_E036.dsp" },
+    { 0, { 0, 0, 0 }, 0.958f, (void *)"live_E037.dsp" },
+    { 0, { 0, 0, 0 }, 1.016f, (void *)"live_E038.dsp" },
+    { 0, { 0, 0, 0 }, 1.052f, (void *)"live_E039.dsp" },
+    { 0, { 0, 0, 0 }, 1.052f, (void *)"live_E040.dsp" },
+    { 0, { 0, 0, 0 }, 0.5f, (void *)"live_E041.dsp" },
+    { 0, { 0, 0, 0 }, 1.056f, (void *)"live_E042.dsp" },
+    { 0, { 0, 0, 0 }, 0.88f, (void *)"live_E043.dsp" },
+    { 0, { 0, 0, 0 }, 0.884f, (void *)"live_E044.dsp" },
+    { 0, { 0, 0, 0 }, 0.858f, (void *)"live_E045.dsp" },
+    { 0, { 0, 0, 0 }, 0.816f, (void *)"live_E046.dsp" },
+    { 0, { 0, 0, 0 }, 0.762f, (void *)"live_E047.dsp" },
+    { 0, { 0, 0, 0 }, 0.592f, (void *)"live_E048.dsp" },
+    { 0, { 0, 0, 0 }, 0.796f, (void *)"live_E049.dsp" },
+    { 0, { 0, 0, 0 }, 0.896f, (void *)"live_E050.dsp" },
+    { 0, { 0, 0, 0 }, 0.874f, (void *)"live_E051.dsp" },
+    { 0, { 0, 0, 0 }, 0.844f, (void *)"live_E052.dsp" },
+    { 0, { 0, 0, 0 }, 0.72f, (void *)"live_E053.dsp" },
+    { 0, { 0, 0, 0 }, 0.484f, (void *)"live_E054.dsp" },
+    { 0, { 0, 0, 0 }, 0.994f, (void *)"live_E055.dsp" },
+    { 0, { 0, 0, 0 }, 0.682f, (void *)"live_E056.dsp" },
+    { 0, { 0, 0, 0 }, 0.638f, (void *)"live_E057.dsp" },
+    { 0, { 0, 0, 0 }, 1.0f, (void *)"live_E058.dsp" },
+    { 0, { 0, 0, 0 }, 0.812f, (void *)"live_E059.dsp" },
+    { 0, { 0, 0, 0 }, 0.69f, (void *)"live_E060.dsp" },
+    { 0, { 0, 0, 0 }, 0.888f, (void *)"live_E061.dsp" },
+    { 0, { 0, 0, 0 }, 1.01f, (void *)"live_E062.dsp" },
+    { 0, { 0, 0, 0 }, 0.956f, (void *)"live_E063.dsp" },
+    { 0, { 0, 0, 0 }, 0.848f, (void *)"live_E064.dsp" },
+    { 0, { 0, 0, 0 }, 0.934f, (void *)"live_E065.dsp" },
+    { 0, { 0, 0, 0 }, 0.898f, (void *)"live_E066.dsp" },
+    { 0, { 0, 0, 0 }, 0.752f, (void *)"live_E067.dsp" },
+    { 0, { 0, 0, 0 }, 0.718f, (void *)"live_E068.dsp" },
+    { 0, { 0, 0, 0 }, 0.586f, (void *)"live_E069.dsp" },
+    { 0, { 0, 0, 0 }, 0.754f, (void *)"live_E070.dsp" },
+    { 0, { 0, 0, 0 }, 0.884f, (void *)"live_E071.dsp" },
+    { 0, { 0, 0, 0 }, 0.91f, (void *)"live_E072.dsp" },
+    { 0, { 0, 0, 0 }, 1.004f, (void *)"live_E073.dsp" },
+    { 0, { 0, 0, 0 }, 0.886f, (void *)"live_E074.dsp" },
+    { 0, { 0, 0, 0 }, 0.91f, (void *)"live_E075.dsp" },
+    { 0, { 0, 0, 0 }, 0.838f, (void *)"live_E076.dsp" },
+    { 0, { 0, 0, 0 }, 0.934f, (void *)"live_E077.dsp" },
+    { 0, { 0, 0, 0 }, 1.132f, (void *)"live_E078.dsp" },
+    { 0, { 0, 0, 0 }, 0.86f, (void *)"live_E079.dsp" },
+    { 0, { 0, 0, 0 }, 1.01f, (void *)"live_E080.dsp" },
+    { 0, { 0, 0, 0 }, 1.036f, (void *)"live_E081.dsp" },
+    { 0, { 0, 0, 0 }, 1.074f, (void *)"live_E082.dsp" },
+    { 0, { 0, 0, 0 }, 0.746f, (void *)"live_E083.dsp" },
+    { 0, { 0, 0, 0 }, 0.72f, (void *)"live_E084.dsp" },
+    { 0, { 0, 0, 0 }, 1.046f, (void *)"live_E085.dsp" },
+    { 0, { 0, 0, 0 }, 0.79f, (void *)"live_E086.dsp" },
+    { 0, { 0, 0, 0 }, 0.93f, (void *)"live_E087.dsp" },
+    { 0, { 0, 0, 0 }, 1.048f, (void *)"live_E088.dsp" },
+    { 0, { 0, 0, 0 }, 0.676f, (void *)"live_E089.dsp" },
+    { 0, { 0, 0, 0 }, 1.116f, (void *)"live_E090.dsp" },
+    { 0, { 0, 0, 0 }, 0.606f, (void *)"live_E107.dsp" },
+    { 0, { 0, 0, 0 }, 0.778f, (void *)"live_F01.dsp" },
+    { 0, { 0, 0, 0 }, 0.79f, (void *)"live_F02.dsp" },
+    { 0, { 0, 0, 0 }, 0.764f, (void *)"live_F03.dsp" },
+    { 0, { 0, 0, 0 }, 0.804f, (void *)"live_F04.dsp" },
+    { 0, { 0, 0, 0 }, 0.792f, (void *)"live_F05.dsp" },
+    { 0, { 0, 0, 0 }, 1.014f, (void *)"live_F06.dsp" },
+    { 0, { 0, 0, 0 }, 2.154f, (void *)"live_G01.dsp" },
+    { 0, { 0, 0, 0 }, 1.888f, (void *)"live_G02.dsp" },
+    { 0, { 0, 0, 0 }, 1.632f, (void *)"live_G03.dsp" },
+    { 0, { 0, 0, 0 }, 1.636f, (void *)"live_G04.dsp" },
+    { 0, { 0, 0, 0 }, 1.514f, (void *)"live_G05.dsp" },
+    { 0, { 0, 0, 0 }, 1.764f, (void *)"live_G06.dsp" },
+    { 0, { 0, 0, 0 }, 2.55f, (void *)"live_G07.dsp" },
+    { 0, { 0, 0, 0 }, 2.126f, (void *)"live_G08.dsp" },
+    { 0, { 0, 0, 0 }, 2.694f, (void *)"live_G09.dsp" },
+    { 0, { 0, 0, 0 }, 1.696f, (void *)"live_G10.dsp" },
+    { 0, { 0, 0, 0 }, 1.676f, (void *)"live_G11.dsp" },
+    { 0, { 0, 0, 0 }, 2.12f, (void *)"live_G12.dsp" },
+    { 0, { 0, 0, 0 }, 2.08f, (void *)"live_G13.dsp" },
+    { 0, { 0, 0, 0 }, 2.21f, (void *)"live_G14.dsp" },
+    { 0, { 0, 0, 0 }, 2.678f, (void *)"live_G15.dsp" },
+    { 0, { 0, 0, 0 }, 2.08f, (void *)"live_G16.dsp" },
+    { 0, { 0, 0, 0 }, 1.808f, (void *)"live_G17.dsp" },
+    { 0, { 0, 0, 0 }, 1.72f, (void *)"live_G18.dsp" },
+    { 0, { 0, 0, 0 }, 2.946f, (void *)"live_G19.dsp" },
+    { 0, { 0, 0, 0 }, 1.636f, (void *)"live_G20.dsp" },
+    { 0, { 0, 0, 0 }, 2.418f, (void *)"live_G21.dsp" },
+    { 0, { 0, 0, 0 }, 0.558f, (void *)"live_S001.dsp" },
+    { 0, { 0, 0, 0 }, 0.844f, (void *)"live_S002.dsp" },
+    { 0, { 0, 0, 0 }, 0.476f, (void *)"live_S003.dsp" },
+    { 0, { 0, 0, 0 }, 0.616f, (void *)"live_S004.dsp" },
+    { 0, { 0, 0, 0 }, 0.622f, (void *)"live_S005.dsp" },
+    { 0, { 0, 0, 0 }, 0.886f, (void *)"live_S006.dsp" },
+    { 0, { 0, 0, 0 }, 0.692f, (void *)"live_S007.dsp" },
+    { 0, { 0, 0, 0 }, 0.7f, (void *)"live_S008.dsp" },
+    { 0, { 0, 0, 0 }, 0.89f, (void *)"live_S009.dsp" },
+    { 0, { 0, 0, 0 }, 0.672f, (void *)"live_S010.dsp" },
+    { 0, { 0, 0, 0 }, 0.886f, (void *)"live_S011.dsp" },
+    { 0, { 0, 0, 0 }, 0.73f, (void *)"live_S012.dsp" },
+    { 0, { 0, 0, 0 }, 0.676f, (void *)"live_S013.dsp" },
+    { 0, { 0, 0, 0 }, 1.04f, (void *)"live_S101.dsp" },
+    { 0, { 0, 0, 0 }, 1.05f, (void *)"live_S102.dsp" },
+    { 0, { 0, 0, 0 }, 1.138f, (void *)"live_S103.dsp" },
+    { 0, { 0, 0, 0 }, 1.006f, (void *)"live_S104.dsp" },
+    { 0, { 0, 0, 0 }, 1.026f, (void *)"live_S105.dsp" },
+    { 0, { 0, 0, 0 }, 1.264f, (void *)"live_S106.dsp" },
+    { 0, { 0, 0, 0 }, 0.96f, (void *)"live_S107.dsp" },
+    { 0, { 0, 0, 0 }, 1.24f, (void *)"live_S108.dsp" },
+    { 0, { 0, 0, 0 }, 1.202f, (void *)"live_S109.dsp" },
+    { 0, { 0, 0, 0 }, 1.142f, (void *)"live_S110.dsp" },
+    { 0, { 0, 0, 0 }, 1.25f, (void *)"live_S111.dsp" },
+    { 0, { 0, 0, 0 }, 1.016f, (void *)"live_S112.dsp" },
+    { 0, { 0, 0, 0 }, 1.224f, (void *)"live_S113.dsp" },
+    { 0, { 0, 0, 0 }, 0.96f, (void *)"live_S201.dsp" },
+    { 0, { 0, 0, 0 }, 1.058f, (void *)"live_S202.dsp" },
+    { 0, { 0, 0, 0 }, 0.98f, (void *)"live_S203.dsp" },
+    { 0, { 0, 0, 0 }, 1.038f, (void *)"live_S204.dsp" },
+    { 0, { 0, 0, 0 }, 0.96f, (void *)"live_S205.dsp" },
+    { 0, { 0, 0, 0 }, 1.26f, (void *)"live_S206.dsp" },
+    { 0, { 0, 0, 0 }, 0.892f, (void *)"live_S207.dsp" },
+    { 0, { 0, 0, 0 }, 0.966f, (void *)"live_S208.dsp" },
+    { 0, { 0, 0, 0 }, 1.096f, (void *)"live_S209.dsp" },
+    { 0, { 0, 0, 0 }, 1.004f, (void *)"live_S210.dsp" },
+    { 0, { 0, 0, 0 }, 1.184f, (void *)"live_S211.dsp" },
+    { 0, { 0, 0, 0 }, 1.04f, (void *)"live_S212.dsp" },
+    { 0, { 0, 0, 0 }, 1.022f, (void *)"live_S213.dsp" },
+    { 0, { 0, 0, 0 }, 0.994f, (void *)"live_S301.dsp" },
+    { 0, { 0, 0, 0 }, 1.192f, (void *)"live_S302.dsp" },
+    { 0, { 0, 0, 0 }, 1.076f, (void *)"live_S303.dsp" },
+    { 0, { 0, 0, 0 }, 1.004f, (void *)"live_S304.dsp" },
+    { 0, { 0, 0, 0 }, 1.058f, (void *)"live_S305.dsp" },
+    { 0, { 0, 0, 0 }, 1.308f, (void *)"live_S306.dsp" },
+    { 0, { 0, 0, 0 }, 0.976f, (void *)"live_S307.dsp" },
+    { 0, { 0, 0, 0 }, 1.094f, (void *)"live_S308.dsp" },
+    { 0, { 0, 0, 0 }, 1.148f, (void *)"live_S309.dsp" },
+    { 0, { 0, 0, 0 }, 1.12f, (void *)"live_S310.dsp" },
+    { 0, { 0, 0, 0 }, 1.36f, (void *)"live_S311.dsp" },
+    { 0, { 0, 0, 0 }, 1.07f, (void *)"live_S312.dsp" },
+    { 0, { 0, 0, 0 }, 1.068f, (void *)"live_S313.dsp" },
+    { 0, { 0, 0, 0 }, 0.978f, (void *)"live_S401.dsp" },
+    { 0, { 0, 0, 0 }, 1.188f, (void *)"live_S402.dsp" },
+    { 0, { 0, 0, 0 }, 1.078f, (void *)"live_S403.dsp" },
+    { 0, { 0, 0, 0 }, 1.05f, (void *)"live_S404.dsp" },
+    { 0, { 0, 0, 0 }, 1.008f, (void *)"live_S405.dsp" },
+    { 0, { 0, 0, 0 }, 1.396f, (void *)"live_S406.dsp" },
+    { 0, { 0, 0, 0 }, 1.066f, (void *)"live_S407.dsp" },
+    { 0, { 0, 0, 0 }, 1.184f, (void *)"live_S408.dsp" },
+    { 0, { 0, 0, 0 }, 1.49f, (void *)"live_S409.dsp" },
+    { 0, { 0, 0, 0 }, 1.054f, (void *)"live_S410.dsp" },
+    { 0, { 0, 0, 0 }, 1.242f, (void *)"live_S411.dsp" },
+    { 0, { 0, 0, 0 }, 0.998f, (void *)"live_S412.dsp" },
+    { 0, { 0, 0, 0 }, 1.08f, (void *)"live_S413.dsp" },
+    { 0, { 0, 0, 0 }, 1.24f, (void *)"live_X001.dsp" },
+    { 0, { 0, 0, 0 }, 1.966f, (void *)"live_X002.dsp" },
+    { 0, { 0, 0, 0 }, 3.02f, (void *)"live_X003.dsp" },
+    { 0, { 0, 0, 0 }, 3.514f, (void *)"live_X004.dsp" },
+    { 0, { 0, 0, 0 }, 3.68f, (void *)"live_X005.dsp" },
+    { 0, { 0, 0, 0 }, 3.38f, (void *)"live_X006.dsp" },
+    { 0, { 0, 0, 0 }, 2.832f, (void *)"live_X007.dsp" },
+    { 0, { 0, 0, 0 }, 2.54f, (void *)"live_X008.dsp" },
+    { 0, { 0, 0, 0 }, 2.992f, (void *)"live_X009.dsp" },
+    { 0, { 0, 0, 0 }, 3.0f, (void *)"live_X010.dsp" },
+    { 0, { 0, 0, 0 }, 1.1f, (void *)"live_X011.dsp" },
+    { 0, { 0, 0, 0 }, 1.006f, (void *)"live_X012.dsp" },
+    { 0, { 0, 0, 0 }, 0.834f, (void *)"live_X013.dsp" },
+    { 0, { 0, 0, 0 }, 0.836f, (void *)"live_X014.dsp" },
+    { 0, { 0, 0, 0 }, 2.898f, (void *)"live_X015.dsp" },
+    { 0, { 0, 0, 0 }, 2.896f, (void *)"live_X016.dsp" },
+    { 0, { 0, 0, 0 }, 1.362f, (void *)"live_X017.dsp" },
+    { 0, { 0, 0, 0 }, 3.058f, (void *)"live_X018.dsp" },
+    { 0, { 0, 0, 0 }, 1.898f, (void *)"live_X019.dsp" },
+    { 0, { 0, 0, 0 }, 3.258f, (void *)"live_X020.dsp" },
+    { 0, { 0, 0, 0 }, 3.276f, (void *)"live_X021.dsp" },
+    { 0, { 0, 0, 0 }, 2.414f, (void *)"live_X022.dsp" },
+    { 0, { 0, 0, 0 }, 3.092f, (void *)"live_X023.dsp" },
+    { 0, { 0, 0, 0 }, 2.558f, (void *)"live_X024.dsp" },
+    { 0, { 0, 0, 0 }, 1.918f, (void *)"live_X025.dsp" },
+    { 0, { 0, 0, 0 }, 0.678f, (void *)"live_X026.dsp" },
+    { 0, { 0, 0, 0 }, 1.308f, (void *)"live_Z001.dsp" },
+    { 0, { 0, 0, 0 }, 1.502f, (void *)"live_Z002.dsp" },
+    { 0, { 0, 0, 0 }, 2.196f, (void *)"live_Z003.dsp" },
+    { 0, { 0, 0, 0 }, 1.06f, (void *)"live_Z009.dsp" },
+    { 0, { 0, 0, 0 }, 0.904f, (void *)"live_Z011.dsp" },
+    { 0, { 0, 0, 0 }, 0.0f, (void *)"live_Z013.dsp" },
+    { 0, { 0, 0, 0 }, 2.61f, (void *)"live_Z015.dsp" },
+    { 0, { 0, 0, 0 }, 1.248f, (void *)"live_Z016.dsp" },
+    { 0, { 0, 0, 0 }, 0.964f, (void *)"live_Z017.dsp" },
+    { 0, { 0, 0, 0 }, 1.326f, (void *)"live_Z018.dsp" },
+    { 0, { 0, 0, 0 }, 1.318f, (void *)"live_Z019.dsp" },
+    { 0, { 0, 0, 0 }, 1.204f, (void *)"live_Z020.dsp" },
+    { 0, { 0, 0, 0 }, 2.088f, (void *)"live_Z021.dsp" },
+    { 0, { 0, 0, 0 }, 1.024f, (void *)"live_Z022.dsp" },
+    { 0, { 0, 0, 0 }, 3.072f, (void *)"live_Z023.dsp" },
+    { 0, { 0, 0, 0 }, 2.282f, (void *)"live_Z025.dsp" },
+    { 0, { 0, 0, 0 }, 2.562f, (void *)"live_Z026.dsp" },
+    { 0, { 0, 0, 0 }, 3.762f, (void *)"live_Z027.dsp" },
+    { 0, { 0, 0, 0 }, 1.352f, (void *)"live_Z028.dsp" },
+    { 0, { 0, 0, 0 }, 1.968f, (void *)"live_Z029.dsp" },
+    { 0, { 0, 0, 0 }, 0.0f, (void *)"live_Z030.dsp" },
+    { 0, { 0, 0, 0 }, 1.93f, (void *)"live_Z031.dsp" },
+    { 0, { 0, 0, 0 }, 4.244f, (void *)"live_Z032.dsp" },
+    { 0, { 0, 0, 0 }, 1.658f, (void *)"live_Z033.dsp" },
+    { 0, { 0, 0, 0 }, 1.2f, (void *)"live_Z034.dsp" },
+    { 0, { 0, 0, 0 }, 1.57f, (void *)"live_Z035.dsp" },
+    { 0, { 0, 0, 0 }, 1.316f, (void *)"live_Z037.dsp" },
+    { 0, { 0, 0, 0 }, 2.112f, (void *)"live_Z038.dsp" },
+    { 0, { 0, 0, 0 }, 1.876f, (void *)"live_Z039.dsp" },
+    { 0, { 0, 0, 0 }, 1.118f, (void *)"live_Z040.dsp" },
+    { 0, { 0, 0, 0 }, 2.076f, (void *)"live_Z041.dsp" },
+    { 0, { 0, 0, 0 }, 1.006f, (void *)"live_Z042.dsp" },
+    { 0, { 0, 0, 0 }, 1.298f, (void *)"live_Z043.dsp" },
+    { 0, { 0, 0, 0 }, 1.5f, (void *)"live_Z044.dsp" },
+    { 0, { 0, 0, 0 }, 1.84f, (void *)"live_Z045.dsp" },
+    { 0, { 0, 0, 0 }, 0.908f, (void *)"live_Z046.dsp" },
+    { 0, { 0, 0, 0 }, 1.71f, (void *)"live_Z047.dsp" },
+    { 0, { 0, 0, 0 }, 1.04f, (void *)"live_Z048.dsp" },
+    { 0, { 0, 0, 0 }, 1.19f, (void *)"live_Z049.dsp" },
+    { 0, { 0, 0, 0 }, 2.436f, (void *)"live_Z050.dsp" },
+    { 0, { 0, 0, 0 }, 1.742f, (void *)"live_Z052.dsp" },
+    { 0, { 0, 0, 0 }, 1.68f, (void *)"live_Z053.dsp" },
+    { 0, { 0, 0, 0 }, 1.24f, (void *)"live_Z054.dsp" },
+    { 0, { 0, 0, 0 }, 1.138f, (void *)"live_Z055.dsp" },
+    { 0, { 0, 0, 0 }, 0.814f, (void *)"live_Z056.dsp" },
+    { 0, { 0, 0, 0 }, 1.422f, (void *)"live_Z057.dsp" },
+    { 0, { 0, 0, 0 }, 0.892f, (void *)"live_Z058.dsp" },
+    { 0, { 0, 0, 0 }, 3.096f, (void *)"live_Z060.dsp" },
+    { 0, { 0, 0, 0 }, 1.312f, (void *)"live_Z061.dsp" },
+    { 0, { 0, 0, 0 }, 1.658f, (void *)"live_Z062.dsp" },
+    { 0, { 0, 0, 0 }, 2.224f, (void *)"live_Z063.dsp" },
+    { 0, { 0, 0, 0 }, 2.31f, (void *)"live_Z064.dsp" },
+    { 0, { 0, 0, 0 }, 2.428f, (void *)"live_Z065.dsp" },
+    { 0, { 0, 0, 0 }, 2.922f, (void *)"live_Z067.dsp" },
+    { 0, { 0, 0, 0 }, 2.796f, (void *)"live_Z068.dsp" },
+    { 0, { 0, 0, 0 }, 1.78f, (void *)"live_Z069.dsp" },
+    { 0, { 0, 0, 0 }, 1.668f, (void *)"live_Z070.dsp" },
+    { 0, { 0, 0, 0 }, 2.238f, (void *)"live_Z071.dsp" },
+    { 0, { 0, 0, 0 }, 1.772f, (void *)"live_Z072.dsp" },
+    { 0, { 0, 0, 0 }, 1.084f, (void *)"live_Z073.dsp" },
+    { 0, { 0, 0, 0 }, 0.698f, (void *)"live_Z077.dsp" },
+    { 0, { 0, 0, 0 }, 1.05f, (void *)"live_Z078.dsp" },
+    { 0, { 0, 0, 0 }, 0.996f, (void *)"live_Z079.dsp" },
+    { 0, { 0, 0, 0 }, 0.572f, (void *)"live_Z080.dsp" },
+    { 0, { 0, 0, 0 }, 0.92f, (void *)"live_Z083.dsp" },
+    { 0, { 0, 0, 0 }, 1.624f, (void *)"live_Z084.dsp" },
+    { 0, { 0, 0, 0 }, 1.04f, (void *)"live_Z085.dsp" },
+    { 0, { 0, 0, 0 }, 2.118f, (void *)"live_Z086.dsp" },
+    { 0, { 0, 0, 0 }, 0.742f, (void *)"live_Z087.dsp" },
+    { 0, { 0, 0, 0 }, 2.746f, (void *)"live_Z088.dsp" },
+    { 0, { 0, 0, 0 }, 1.556f, (void *)"live_Z089.dsp" },
+    { 0, { 0, 0, 0 }, 1.43f, (void *)"live_Z091.dsp" },
+    { 0, { 0, 0, 0 }, 1.342f, (void *)"live_Z092.dsp" },
+    { 0, { 0, 0, 0 }, 1.358f, (void *)"live_Z093.dsp" },
+    { 0, { 0, 0, 0 }, 1.096f, (void *)"live_Z094.dsp" },
+    { 0, { 0, 0, 0 }, 0.85f, (void *)"live_Z097.dsp" },
+    { 0, { 0, 0, 0 }, 0.882f, (void *)"live_Z098.dsp" },
+    { 0, { 0, 0, 0 }, 0.684f, (void *)"live_Z100.dsp" },
+    { 0, { 0, 0, 0 }, 1.066f, (void *)"live_Z101.dsp" },
+    { 0, { 0, 0, 0 }, 1.13f, (void *)"live_Z102.dsp" },
+    { 0, { 0, 0, 0 }, 0.784f, (void *)"live_Z103.dsp" },
+    { 0, { 0, 0, 0 }, 0.824f, (void *)"live_Z104.dsp" },
+    { 0, { 0, 0, 0 }, 1.606f, (void *)"live_Z105.dsp" },
+    { 0, { 0, 0, 0 }, 0.774f, (void *)"live_Z106.dsp" },
+    { 0, { 0, 0, 0 }, 0.762f, (void *)"live_Z107.dsp" },
+    { 0, { 0, 0, 0 }, 2.49f, (void *)"live_Z108.dsp" },
+    { 0, { 0, 0, 0 }, 3.202f, (void *)"live_Z109.dsp" },
+    { 0, { 0, 0, 0 }, 1.246f, (void *)"live_Z110.dsp" },
+    { 0, { 0, 0, 0 }, 1.302f, (void *)"live_Z111.dsp" },
+    { 0, { 0, 0, 0 }, 1.112f, (void *)"live_Z114.dsp" },
+    { 0, { 0, 0, 0 }, 1.478f, (void *)"live_Z115.dsp" },
+    { 0, { 0, 0, 0 }, 1.278f, (void *)"live_Z116.dsp" },
+    { 0, { 0, 0, 0 }, 2.586f, (void *)"live_Z117.dsp" },
+    { 0, { 0, 0, 0 }, 1.092f, (void *)"live_Z118.dsp" },
+    { 0, { 0, 0, 0 }, 1.314f, (void *)"live_Z119.dsp" },
+    { 0, { 0, 0, 0 }, 0.738f, (void *)"live_Z120.dsp" },
+    { 0, { 0, 0, 0 }, 0.972f, (void *)"live_Z121.dsp" },
+    { 0, { 0, 0, 0 }, 2.782f, (void *)"live_Z122.dsp" },
+    { 0, { 0, 0, 0 }, 2.264f, (void *)"live_Z123.dsp" },
+    { 0, { 0, 0, 0 }, 1.406f, (void *)"live_Z124.dsp" },
+    { 0, { 0, 0, 0 }, 0.988f, (void *)"live_Z125.dsp" },
+    { 0, { 0, 0, 0 }, 0.908f, (void *)"live_Z126.dsp" },
+    { 0, { 0, 0, 0 }, 0.836f, (void *)"live_Z128.dsp" },
+    { 0, { 0, 0, 0 }, 0.846f, (void *)"live_Z129.dsp" },
+    { 0, { 0, 0, 0 }, 0.94f, (void *)"live_Z130.dsp" },
+    { 0, { 0, 0, 0 }, 1.016f, (void *)"live_Z131.dsp" },
+    { 0, { 0, 0, 0 }, 0.854f, (void *)"live_Z132.dsp" },
+    { 0, { 0, 0, 0 }, 1.172f, (void *)"live_Z133.dsp" },
+    { 0, { 0, 0, 0 }, 1.468f, (void *)"live_Z134.dsp" },
+    { 0, { 0, 0, 0 }, 1.238f, (void *)"live_Z135.dsp" },
+    { 0, { 0, 0, 0 }, 1.746f, (void *)"live_Z136.dsp" },
+    { 0, { 0, 0, 0 }, 1.11f, (void *)"live_Z137.dsp" },
+    { 0, { 0, 0, 0 }, 1.042f, (void *)"live_Z138.dsp" },
+    { 0, { 0, 0, 0 }, 1.916f, (void *)"live_Z139.dsp" },
+    { 0, { 0, 0, 0 }, 2.854f, (void *)"live_Z140.dsp" },
+    { 0, { 0, 0, 0 }, 2.866f, (void *)"live_Z141.dsp" },
+    { 0, { 0, 0, 0 }, 1.51f, (void *)"live_Z142.dsp" },
+    { 0, { 0, 0, 0 }, 1.218f, (void *)"live_Z143.dsp" },
+    { 0, { 0, 0, 0 }, 1.122f, (void *)"live_Z144.dsp" },
+    { 0, { 0, 0, 0 }, 1.522f, (void *)"live_Z145.dsp" },
+    { 0, { 0, 0, 0 }, 1.318f, (void *)"live_Z146.dsp" },
+    { 0, { 0, 0, 0 }, 1.122f, (void *)"live_Z147.dsp" },
+    { 0, { 0, 0, 0 }, 1.744f, (void *)"live_Z148.dsp" },
+    { 0, { 0, 0, 0 }, 0.938f, (void *)"live_Z149.dsp" },
+    { 0, { 0, 0, 0 }, 1.108f, (void *)"live_Z150.dsp" },
+    { 0, { 0, 0, 0 }, 1.892f, (void *)"live_Z151.dsp" },
+    { 0, { 0, 0, 0 }, 1.718f, (void *)"live_Z152.dsp" },
+    { 0, { 0, 0, 0 }, 1.09f, (void *)"live_Z153.dsp" },
+    { 0, { 0, 0, 0 }, 1.288f, (void *)"live_Z154.dsp" },
+    { 0, { 0, 0, 0 }, 1.222f, (void *)"live_Z155.dsp" },
+    { 0, { 0, 0, 0 }, 1.146f, (void *)"live_Z156.dsp" },
+    { 0, { 0, 0, 0 }, 1.308f, (void *)"live_Z157.dsp" },
+    { 0, { 0, 0, 0 }, 1.658f, (void *)"live_Z158.dsp" },
+    { 0, { 0, 0, 0 }, 1.03f, (void *)"live_Z159.dsp" },
+    { 0, { 0, 0, 0 }, 1.388f, (void *)"live_Z160.dsp" },
+    { 0, { 0, 0, 0 }, 1.55f, (void *)"live_Z161.dsp" },
+    { 0, { 0, 0, 0 }, 2.048f, (void *)"live_Z162.dsp" },
+    { 0, { 0, 0, 0 }, 2.086f, (void *)"live_Z163.dsp" },
+    { 0, { 0, 0, 0 }, 1.854f, (void *)"live_Z164.dsp" },
+    { 0, { 0, 0, 0 }, 0.64f, (void *)"live_Z166.dsp" },
+    { 0, { 0, 0, 0 }, 2.026f, (void *)"live_Z167.dsp" },
+    { 0, { 0, 0, 0 }, 1.118f, (void *)"live_Z168.dsp" },
+    { 0, { 0, 0, 0 }, 1.69f, (void *)"live_Z169.dsp" },
+    { 0, { 0, 0, 0 }, 1.524f, (void *)"live_Z170.dsp" },
+    { 0, { 0, 0, 0 }, 0.956f, (void *)"live_Z171.dsp" },
+    { 0, { 0, 0, 0 }, 1.318f, (void *)"live_Z172.dsp" },
+    { 0, { 0, 0, 0 }, 1.33f, (void *)"live_Z173.dsp" },
+    { 0, { 0, 0, 0 }, 1.032f, (void *)"live_Z174.dsp" },
+    { 0, { 0, 0, 0 }, 1.726f, (void *)"live_Z175.dsp" },
+    { 0, { 0, 0, 0 }, 1.352f, (void *)"live_Z176.dsp" },
+    { 0, { 0, 0, 0 }, 1.308f, (void *)"live_Z177.dsp" },
+    { 0, { 0, 0, 0 }, 1.568f, (void *)"live_Z178.dsp" },
+    { 0, { 0, 0, 0 }, 1.49f, (void *)"live_Z179.dsp" },
+    { 0, { 0, 0, 0 }, 1.348f, (void *)"live_Z180.dsp" },
+    { 0, { 0, 0, 0 }, 1.012f, (void *)"live_Z181.dsp" },
+    { 0, { 0, 0, 0 }, 1.206f, (void *)"live_Z182.dsp" },
+    { 0, { 0, 0, 0 }, 0.996f, (void *)"live_Z183.dsp" },
+    { 0, { 0, 0, 0 }, 0.996f, (void *)"live_Z184.dsp" },
+    { 0, { 0, 0, 0 }, 1.022f, (void *)"live_Z185.dsp" },
+    { 0, { 0, 0, 0 }, 1.054f, (void *)"live_Z186.dsp" },
+    { 0, { 0, 0, 0 }, 1.02f, (void *)"live_Z187.dsp" },
+    { 0, { 0, 0, 0 }, 0.83f, (void *)"live_Z188.dsp" },
+    { 0, { 0, 0, 0 }, 0.778f, (void *)"live_Z189.dsp" },
+    { 0, { 0, 0, 0 }, 1.05f, (void *)"live_Z190.dsp" },
+    { 0, { 0, 0, 0 }, 0.956f, (void *)"live_Z191.dsp" },
+    { 0, { 0, 0, 0 }, 1.068f, (void *)"live_Z192.dsp" },
+    { 0, { 0, 0, 0 }, 1.002f, (void *)"live_Z193.dsp" },
+    { 0, { 0, 0, 0 }, 0.918f, (void *)"live_Z194.dsp" },
+    { 0, { 0, 0, 0 }, 0.78f, (void *)"live_Z195.dsp" },
+    { 0, { 0, 0, 0 }, 0.964f, (void *)"live_Z196.dsp" },
+    { 0, { 0, 0, 0 }, 0.794f, (void *)"live_Z197.dsp" },
+    { 0, { 0, 0, 0 }, 0.98f, (void *)"live_Z198.dsp" },
+    { 0, { 0, 0, 0 }, 2.108f, (void *)"live_Z199.dsp" },
+    { 0, { 0, 0, 0 }, 1.964f, (void *)"live_Z200.dsp" },
+    { 0, { 0, 0, 0 }, 1.682f, (void *)"live_Z201.dsp" },
+    { 0, { 0, 0, 0 }, 0.608f, (void *)"live_Z202.dsp" },
+    { 0, { 0, 0, 0 }, 2.528f, (void *)"live_Z203.dsp" },
+    { 0, { 0, 0, 0 }, 2.11f, (void *)"live_Z204.dsp" },
+    { 0, { 0, 0, 0 }, 1.824f, (void *)"live_Z205.dsp" },
+    { 0, { 0, 0, 0 }, 1.848f, (void *)"live_Z206.dsp" },
+    { 0, { 0, 0, 0 }, 2.544f, (void *)"live_Z207.dsp" },
+    { 0, { 0, 0, 0 }, 2.178f, (void *)"live_Z208.dsp" },
+    { 0, { 0, 0, 0 }, 1.874f, (void *)"live_Z209.dsp" },
+    { 0, { 0, 0, 0 }, 0.928f, (void *)"live_Z210.dsp" },
+    { 0, { 0, 0, 0 }, 1.168f, (void *)"live_Z211.dsp" },
+    { 0, { 0, 0, 0 }, 3.266f, (void *)"live_Z212.dsp" },
+    { 0, { 0, 0, 0 }, 3.074f, (void *)"live_Z213.dsp" },
+    { 0, { 0, 0, 0 }, 2.7f, (void *)"live_Z214.dsp" },
+    { 0, { 0, 0, 0 }, 3.17f, (void *)"live_Z215.dsp" },
+    { 0, { 0, 0, 0 }, 1.568f, (void *)"live_Z216.dsp" },
+    { 0, { 0, 0, 0 }, 3.026f, (void *)"live_Z217.dsp" },
+    { 0, { 0, 0, 0 }, 3.068f, (void *)"live_Z218.dsp" },
+    { 0, { 0, 0, 0 }, 0.656f, (void *)"live_Z219.dsp" },
+    { 0, { 0, 0, 0 }, 1.562f, (void *)"live_Z220.dsp" },
+    { 0, { 0, 0, 0 }, 2.654f, (void *)"live_Z221.dsp" },
+    { 0, { 0, 0, 0 }, 2.108f, (void *)"live_Z222.dsp" },
+    { 0, { 0, 0, 0 }, 0.924f, (void *)"live_Z223.dsp" },
+    { 0, { 0, 0, 0 }, 3.35f, (void *)"live_Z224.dsp" },
+    { 0, { 0, 0, 0 }, 2.086f, (void *)"live_Z225.dsp" },
+    { 0, { 0, 0, 0 }, 3.62f, (void *)"live_Z226.dsp" },
+    { 0, { 0, 0, 0 }, 3.816f, (void *)"live_Z227.dsp" },
+    { 0, { 0, 0, 0 }, 4.514f, (void *)"live_Z228.dsp" },
+    { 0, { 0, 0, 0 }, 3.704f, (void *)"live_Z229.dsp" },
+    { 0, { 0, 0, 0 }, 1.028f, (void *)"live_Z230.dsp" },
+    { 0, { 0, 0, 0 }, 1.356f, (void *)"live_Z231.dsp" },
+    { 0, { 0, 0, 0 }, 1.336f, (void *)"live_Z232.dsp" },
+    { 0, { 0, 0, 0 }, 1.206f, (void *)"live_Z233.dsp" },
+    { 0, { 0, 0, 0 }, 1.114f, (void *)"live_Z234.dsp" },
+    { 0, { 0, 0, 0 }, 1.372f, (void *)"live_Z235.dsp" },
+    { 0, { 0, 0, 0 }, 0.69f, (void *)"live_Z236.dsp" },
+    { 0, { 0, 0, 0 }, 0.766f, (void *)"live_Z237.dsp" },
+    { 0, { 0, 0, 0 }, 1.31f, (void *)"live_Z238.dsp" },
+    { 0, { 0, 0, 0 }, 1.404f, (void *)"live_Z239.dsp" },
+    { 0, { 0, 0, 0 }, 1.588f, (void *)"live_Z240.dsp" },
+    { 0, { 0, 0, 0 }, 1.228f, (void *)"live_Z241.dsp" },
+    { 0, { 0, 0, 0 }, 1.36f, (void *)"live_Z242.dsp" },
+    { 0, { 0, 0, 0 }, 3.022f, (void *)"live_Z243.dsp" },
+    { 0, { 0, 0, 0 }, 2.058f, (void *)"live_Z244.dsp" },
+    { 0, { 0, 0, 0 }, 3.386f, (void *)"live_Z245.dsp" },
+    { 0, { 0, 0, 0 }, 1.082f, (void *)"live_Z246.dsp" },
+    { 0, { 0, 0, 0 }, 1.12f, (void *)"live_Z247.dsp" },
+    { 0, { 0, 0, 0 }, 1.998f, (void *)"live_Z248.dsp" },
+    { 0, { 0, 0, 0 }, 2.082f, (void *)"live_Z249.dsp" },
+    { 0, { 0, 0, 0 }, 1.206f, (void *)"live_Z250.dsp" },
+    { 0, { 0, 0, 0 }, 1.726f, (void *)"live_Z251.dsp" },
+    { 0, { 0, 0, 0 }, 1.558f, (void *)"live_Z252.dsp" },
+    { 0, { 0, 0, 0 }, 1.542f, (void *)"live_Z253.dsp" },
+    { 0, { 0, 0, 0 }, 2.852f, (void *)"live_Z254.dsp" },
+    { 0, { 0, 0, 0 }, 1.864f, (void *)"live_Z255.dsp" },
+    { 0, { 0, 0, 0 }, 1.314f, (void *)"live_Z256.dsp" },
+    { 0, { 0, 0, 0 }, 1.754f, (void *)"live_Z257.dsp" },
+    { 0, { 0, 0, 0 }, 1.828f, (void *)"live_Z258.dsp" },
+    { 0, { 0, 0, 0 }, 1.892f, (void *)"CAM01.dsp" },
+    { 0, { 0, 0, 0 }, 1.108f, (void *)"CAM02.dsp" },
+    { 0, { 0, 0, 0 }, 1.08f, (void *)"CAM03.dsp" },
+    { 0, { 0, 0, 0 }, 1.006f, (void *)"CAM04.dsp" },
+    { 0, { 0, 0, 0 }, 0.878f, (void *)"CAM05.dsp" },
+    { 0, { 0, 0, 0 }, 0.458f, (void *)"CAM06.dsp" },
+    { 0, { 0, 0, 0 }, 0.362f, (void *)"CAM07.dsp" },
+    { 0, { 0, 0, 0 }, 0.402f, (void *)"CAM08.dsp" },
+    { 0, { 0, 0, 0 }, 0.582f, (void *)"DEMO01.dsp" },
+    { 0, { 0, 0, 0 }, 0.662f, (void *)"DEMO02.dsp" },
+    { 0, { 0, 0, 0 }, 1.15f, (void *)"DEMO03.dsp" },
+    { 0, { 0, 0, 0 }, 1.474f, (void *)"DEMO04.dsp" },
+    { 0, { 0, 0, 0 }, 1.926f, (void *)"DEMO05.dsp" },
+    { 0, { 0, 0, 0 }, 2.706f, (void *)"DEMO06.dsp" },
+    { 0, { 0, 0, 0 }, 0.328f, (void *)"muon_05.dsp" },
+    { 0, { 0, 0, 0 }, 0.228f, (void *)"muon_08.dsp" },
+    { 0, { 0, 0, 0 }, 0.632f, (void *)"muon_10.dsp" },
 };
 /* row layout read off the values (per column: all floats, all small integers, one byte, or
  * two 16-bit values), not from code */
@@ -2139,651 +1503,6 @@ return 0;
 return 1;
 }
 typedef struct VoiceList3 { short v[3]; } VoiceList3;
-const float lbl_803810A8[255] = {
-1.0f, 0.699999988079071f, 0.8999999761581421f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f, 66.66667175292969f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f, 83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f
-};
-const char lbl_803814A4[13] = "live_A01.dsp";
-const char lbl_803814B4[13] = "live_A02.dsp";
-const char lbl_803814C4[13] = "live_A03.dsp";
-const char lbl_803814D4[13] = "live_A04.dsp";
-const char lbl_803814E4[13] = "live_A05.dsp";
-const char lbl_803814F4[13] = "live_A06.dsp";
-const char lbl_80381504[13] = "live_A07.dsp";
-const char lbl_80381514[13] = "live_A08.dsp";
-const char lbl_80381524[13] = "live_A09.dsp";
-const char lbl_80381534[13] = "live_A10.dsp";
-const char lbl_80381544[13] = "live_A11.dsp";
-const char lbl_80381554[13] = "live_A12.dsp";
-const char lbl_80381564[13] = "live_A13.dsp";
-const char lbl_80381574[13] = "live_A14.dsp";
-const char lbl_80381584[13] = "live_A15.dsp";
-const char lbl_80381594[13] = "live_A16.dsp";
-const char lbl_803815A4[13] = "live_B01.dsp";
-const char lbl_803815B4[13] = "live_B02.dsp";
-const char lbl_803815C4[13] = "live_B03.dsp";
-const char lbl_803815D4[13] = "live_B04.dsp";
-const char lbl_803815E4[13] = "live_B05.dsp";
-const char lbl_803815F4[13] = "live_B06.dsp";
-const char lbl_80381604[13] = "live_B07.dsp";
-const char lbl_80381614[13] = "live_B08.dsp";
-const char lbl_80381624[13] = "live_B09.dsp";
-const char lbl_80381634[13] = "live_B10.dsp";
-const char lbl_80381644[13] = "live_B11.dsp";
-const char lbl_80381654[13] = "live_B12.dsp";
-const char lbl_80381664[13] = "live_B13.dsp";
-const char lbl_80381674[13] = "live_B14.dsp";
-const char lbl_80381684[13] = "live_B15.dsp";
-const char lbl_80381694[13] = "live_B16.dsp";
-const char lbl_803816A4[13] = "live_B17.dsp";
-const char lbl_803816B4[13] = "live_B18.dsp";
-const char lbl_803816C4[13] = "live_B19.dsp";
-const char lbl_803816D4[13] = "live_B20.dsp";
-const char lbl_803816E4[13] = "live_B21.dsp";
-const char lbl_803816F4[13] = "live_B22.dsp";
-const char lbl_80381704[13] = "live_B23.dsp";
-const char lbl_80381714[13] = "live_B24.dsp";
-const char lbl_80381724[13] = "live_B25.dsp";
-const char lbl_80381734[13] = "live_B26.dsp";
-const char lbl_80381744[13] = "live_B27.dsp";
-const char lbl_80381754[13] = "live_B28.dsp";
-const char lbl_80381764[13] = "live_B29.dsp";
-const char lbl_80381774[13] = "live_B30.dsp";
-const char lbl_80381784[13] = "live_B31.dsp";
-const char lbl_80381794[13] = "live_B32.dsp";
-const char lbl_803817A4[13] = "live_B35.dsp";
-const char lbl_803817B4[13] = "live_B36.dsp";
-const char lbl_803817C4[13] = "live_B33.dsp";
-const char lbl_803817D4[13] = "live_B34.dsp";
-const char lbl_803817E4[13] = "live_B37.dsp";
-const char lbl_803817F4[13] = "live_B38.dsp";
-const char lbl_80381804[14] = "live_C001.dsp";
-const char lbl_80381814[14] = "live_C002.dsp";
-const char lbl_80381824[14] = "live_C003.dsp";
-const char lbl_80381834[14] = "live_C004.dsp";
-const char lbl_80381844[14] = "live_C005.dsp";
-const char lbl_80381854[14] = "live_C006.dsp";
-const char lbl_80381864[14] = "live_C007.dsp";
-const char lbl_80381874[14] = "live_C008.dsp";
-const char lbl_80381884[14] = "live_C009.dsp";
-const char lbl_80381894[14] = "live_C010.dsp";
-const char lbl_803818A4[14] = "live_C011.dsp";
-const char lbl_803818B4[14] = "live_C012.dsp";
-const char lbl_803818C4[14] = "live_C013.dsp";
-const char lbl_803818D4[14] = "live_C101.dsp";
-const char lbl_803818E4[14] = "live_C102.dsp";
-const char lbl_803818F4[14] = "live_C103.dsp";
-const char lbl_80381904[14] = "live_C104.dsp";
-const char lbl_80381914[14] = "live_C105.dsp";
-const char lbl_80381924[14] = "live_C106.dsp";
-const char lbl_80381934[14] = "live_C107.dsp";
-const char lbl_80381944[14] = "live_C108.dsp";
-const char lbl_80381954[14] = "live_C109.dsp";
-const char lbl_80381964[14] = "live_C110.dsp";
-const char lbl_80381974[14] = "live_C111.dsp";
-const char lbl_80381984[14] = "live_C112.dsp";
-const char lbl_80381994[14] = "live_C113.dsp";
-const char lbl_803819A4[14] = "live_C201.dsp";
-const char lbl_803819B4[14] = "live_C202.dsp";
-const char lbl_803819C4[14] = "live_C203.dsp";
-const char lbl_803819D4[14] = "live_C204.dsp";
-const char lbl_803819E4[14] = "live_C205.dsp";
-const char lbl_803819F4[14] = "live_C206.dsp";
-const char lbl_80381A04[14] = "live_C207.dsp";
-const char lbl_80381A14[14] = "live_C208.dsp";
-const char lbl_80381A24[14] = "live_C209.dsp";
-const char lbl_80381A34[14] = "live_C210.dsp";
-const char lbl_80381A44[14] = "live_C211.dsp";
-const char lbl_80381A54[14] = "live_C212.dsp";
-const char lbl_80381A64[14] = "live_C213.dsp";
-const char lbl_80381A74[14] = "live_C301.dsp";
-const char lbl_80381A84[14] = "live_C302.dsp";
-const char lbl_80381A94[14] = "live_C303.dsp";
-const char lbl_80381AA4[14] = "live_C304.dsp";
-const char lbl_80381AB4[14] = "live_C305.dsp";
-const char lbl_80381AC4[14] = "live_C306.dsp";
-const char lbl_80381AD4[14] = "live_C307.dsp";
-const char lbl_80381AE4[14] = "live_C308.dsp";
-const char lbl_80381AF4[14] = "live_C309.dsp";
-const char lbl_80381B04[14] = "live_C310.dsp";
-const char lbl_80381B14[14] = "live_C311.dsp";
-const char lbl_80381B24[14] = "live_C312.dsp";
-const char lbl_80381B34[14] = "live_C313.dsp";
-const char lbl_80381B44[14] = "live_C401.dsp";
-const char lbl_80381B54[14] = "live_C402.dsp";
-const char lbl_80381B64[14] = "live_C403.dsp";
-const char lbl_80381B74[14] = "live_C404.dsp";
-const char lbl_80381B84[14] = "live_C405.dsp";
-const char lbl_80381B94[14] = "live_C406.dsp";
-const char lbl_80381BA4[14] = "live_C407.dsp";
-const char lbl_80381BB4[14] = "live_C408.dsp";
-const char lbl_80381BC4[14] = "live_C409.dsp";
-const char lbl_80381BD4[14] = "live_C410.dsp";
-const char lbl_80381BE4[14] = "live_C411.dsp";
-const char lbl_80381BF4[14] = "live_C412.dsp";
-const char lbl_80381C04[14] = "live_C413.dsp";
-const char lbl_80381C14[14] = "live_D001.dsp";
-const char lbl_80381C24[14] = "live_D002.dsp";
-const char lbl_80381C34[14] = "live_D003.dsp";
-const char lbl_80381C44[14] = "live_D004.dsp";
-const char lbl_80381C54[14] = "live_D005.dsp";
-const char lbl_80381C64[14] = "live_D006.dsp";
-const char lbl_80381C74[14] = "live_D007.dsp";
-const char lbl_80381C84[14] = "live_D008.dsp";
-const char lbl_80381C94[14] = "live_D009.dsp";
-const char lbl_80381CA4[14] = "live_D010.dsp";
-const char lbl_80381CB4[14] = "live_D011.dsp";
-const char lbl_80381CC4[14] = "live_D012.dsp";
-const char lbl_80381CD4[14] = "live_D013.dsp";
-const char lbl_80381CE4[14] = "live_D101.dsp";
-const char lbl_80381CF4[14] = "live_D102.dsp";
-const char lbl_80381D04[14] = "live_D103.dsp";
-const char lbl_80381D14[14] = "live_D104.dsp";
-const char lbl_80381D24[14] = "live_D105.dsp";
-const char lbl_80381D34[14] = "live_D106.dsp";
-const char lbl_80381D44[14] = "live_D107.dsp";
-const char lbl_80381D54[14] = "live_D108.dsp";
-const char lbl_80381D64[14] = "live_D109.dsp";
-const char lbl_80381D74[14] = "live_D110.dsp";
-const char lbl_80381D84[14] = "live_D111.dsp";
-const char lbl_80381D94[14] = "live_D112.dsp";
-const char lbl_80381DA4[14] = "live_D113.dsp";
-const char lbl_80381DB4[14] = "live_D201.dsp";
-const char lbl_80381DC4[14] = "live_D202.dsp";
-const char lbl_80381DD4[14] = "live_D203.dsp";
-const char lbl_80381DE4[14] = "live_D204.dsp";
-const char lbl_80381DF4[14] = "live_D205.dsp";
-const char lbl_80381E04[14] = "live_D206.dsp";
-const char lbl_80381E14[14] = "live_D207.dsp";
-const char lbl_80381E24[14] = "live_D208.dsp";
-const char lbl_80381E34[14] = "live_D209.dsp";
-const char lbl_80381E44[14] = "live_D210.dsp";
-const char lbl_80381E54[14] = "live_D211.dsp";
-const char lbl_80381E64[14] = "live_D212.dsp";
-const char lbl_80381E74[14] = "live_D213.dsp";
-const char lbl_80381E84[14] = "live_D301.dsp";
-const char lbl_80381E94[14] = "live_D302.dsp";
-const char lbl_80381EA4[14] = "live_D303.dsp";
-const char lbl_80381EB4[14] = "live_D304.dsp";
-const char lbl_80381EC4[14] = "live_D305.dsp";
-const char lbl_80381ED4[14] = "live_D306.dsp";
-const char lbl_80381EE4[14] = "live_D307.dsp";
-const char lbl_80381EF4[14] = "live_D308.dsp";
-const char lbl_80381F04[14] = "live_D309.dsp";
-const char lbl_80381F14[14] = "live_D310.dsp";
-const char lbl_80381F24[14] = "live_D311.dsp";
-const char lbl_80381F34[14] = "live_D312.dsp";
-const char lbl_80381F44[14] = "live_D313.dsp";
-const char lbl_80381F54[14] = "live_D401.dsp";
-const char lbl_80381F64[14] = "live_D402.dsp";
-const char lbl_80381F74[14] = "live_D403.dsp";
-const char lbl_80381F84[14] = "live_D404.dsp";
-const char lbl_80381F94[14] = "live_D405.dsp";
-const char lbl_80381FA4[14] = "live_D406.dsp";
-const char lbl_80381FB4[14] = "live_D407.dsp";
-const char lbl_80381FC4[14] = "live_D408.dsp";
-const char lbl_80381FD4[14] = "live_D409.dsp";
-const char lbl_80381FE4[14] = "live_D410.dsp";
-const char lbl_80381FF4[14] = "live_D411.dsp";
-const char lbl_80382004[14] = "live_D412.dsp";
-const char lbl_80382014[14] = "live_D413.dsp";
-const char lbl_80382024[14] = "live_E001.dsp";
-const char lbl_80382034[14] = "live_E002.dsp";
-const char lbl_80382044[14] = "live_E003.dsp";
-const char lbl_80382054[14] = "live_E004.dsp";
-const char lbl_80382064[14] = "live_E005.dsp";
-const char lbl_80382074[14] = "live_E006.dsp";
-const char lbl_80382084[14] = "live_E007.dsp";
-const char lbl_80382094[14] = "live_E008.dsp";
-const char lbl_803820A4[14] = "live_E009.dsp";
-const char lbl_803820B4[14] = "live_E010.dsp";
-const char lbl_803820C4[14] = "live_E011.dsp";
-const char lbl_803820D4[14] = "live_E012.dsp";
-const char lbl_803820E4[14] = "live_E013.dsp";
-const char lbl_803820F4[14] = "live_E014.dsp";
-const char lbl_80382104[14] = "live_E015.dsp";
-const char lbl_80382114[14] = "live_E016.dsp";
-const char lbl_80382124[14] = "live_E017.dsp";
-const char lbl_80382134[14] = "live_E018.dsp";
-const char lbl_80382144[14] = "live_E019.dsp";
-const char lbl_80382154[14] = "live_E020.dsp";
-const char lbl_80382164[14] = "live_E021.dsp";
-const char lbl_80382174[14] = "live_E022.dsp";
-const char lbl_80382184[14] = "live_E023.dsp";
-const char lbl_80382194[14] = "live_E024.dsp";
-const char lbl_803821A4[14] = "live_E025.dsp";
-const char lbl_803821B4[14] = "live_E026.dsp";
-const char lbl_803821C4[14] = "live_E027.dsp";
-const char lbl_803821D4[14] = "live_E028.dsp";
-const char lbl_803821E4[14] = "live_E029.dsp";
-const char lbl_803821F4[14] = "live_E030.dsp";
-const char lbl_80382204[14] = "live_E031.dsp";
-const char lbl_80382214[14] = "live_E032.dsp";
-const char lbl_80382224[14] = "live_E033.dsp";
-const char lbl_80382234[14] = "live_E034.dsp";
-const char lbl_80382244[14] = "live_E035.dsp";
-const char lbl_80382254[14] = "live_E036.dsp";
-const char lbl_80382264[14] = "live_E037.dsp";
-const char lbl_80382274[14] = "live_E038.dsp";
-const char lbl_80382284[14] = "live_E039.dsp";
-const char lbl_80382294[14] = "live_E040.dsp";
-const char lbl_803822A4[14] = "live_E041.dsp";
-const char lbl_803822B4[14] = "live_E042.dsp";
-const char lbl_803822C4[14] = "live_E043.dsp";
-const char lbl_803822D4[14] = "live_E044.dsp";
-const char lbl_803822E4[14] = "live_E045.dsp";
-const char lbl_803822F4[14] = "live_E046.dsp";
-const char lbl_80382304[14] = "live_E047.dsp";
-const char lbl_80382314[14] = "live_E048.dsp";
-const char lbl_80382324[14] = "live_E049.dsp";
-const char lbl_80382334[14] = "live_E050.dsp";
-const char lbl_80382344[14] = "live_E051.dsp";
-const char lbl_80382354[14] = "live_E052.dsp";
-const char lbl_80382364[14] = "live_E053.dsp";
-const char lbl_80382374[14] = "live_E054.dsp";
-const char lbl_80382384[14] = "live_E055.dsp";
-const char lbl_80382394[14] = "live_E056.dsp";
-const char lbl_803823A4[14] = "live_E057.dsp";
-const char lbl_803823B4[14] = "live_E058.dsp";
-const char lbl_803823C4[14] = "live_E059.dsp";
-const char lbl_803823D4[14] = "live_E060.dsp";
-const char lbl_803823E4[14] = "live_E061.dsp";
-const char lbl_803823F4[14] = "live_E062.dsp";
-const char lbl_80382404[14] = "live_E063.dsp";
-const char lbl_80382414[14] = "live_E064.dsp";
-const char lbl_80382424[14] = "live_E065.dsp";
-const char lbl_80382434[14] = "live_E066.dsp";
-const char lbl_80382444[14] = "live_E067.dsp";
-const char lbl_80382454[14] = "live_E068.dsp";
-const char lbl_80382464[14] = "live_E069.dsp";
-const char lbl_80382474[14] = "live_E070.dsp";
-const char lbl_80382484[14] = "live_E071.dsp";
-const char lbl_80382494[14] = "live_E072.dsp";
-const char lbl_803824A4[14] = "live_E073.dsp";
-const char lbl_803824B4[14] = "live_E074.dsp";
-const char lbl_803824C4[14] = "live_E075.dsp";
-const char lbl_803824D4[14] = "live_E076.dsp";
-const char lbl_803824E4[14] = "live_E077.dsp";
-const char lbl_803824F4[14] = "live_E078.dsp";
-const char lbl_80382504[14] = "live_E079.dsp";
-const char lbl_80382514[14] = "live_E080.dsp";
-const char lbl_80382524[14] = "live_E081.dsp";
-const char lbl_80382534[14] = "live_E082.dsp";
-const char lbl_80382544[14] = "live_E083.dsp";
-const char lbl_80382554[14] = "live_E084.dsp";
-const char lbl_80382564[14] = "live_E085.dsp";
-const char lbl_80382574[14] = "live_E086.dsp";
-const char lbl_80382584[14] = "live_E087.dsp";
-const char lbl_80382594[14] = "live_E088.dsp";
-const char lbl_803825A4[14] = "live_E089.dsp";
-const char lbl_803825B4[14] = "live_E090.dsp";
-const char lbl_803825C4[14] = "live_E107.dsp";
-const char lbl_803825D4[13] = "live_F01.dsp";
-const char lbl_803825E4[13] = "live_F02.dsp";
-const char lbl_803825F4[13] = "live_F03.dsp";
-const char lbl_80382604[13] = "live_F04.dsp";
-const char lbl_80382614[13] = "live_F05.dsp";
-const char lbl_80382624[13] = "live_F06.dsp";
-const char lbl_80382634[13] = "live_G01.dsp";
-const char lbl_80382644[13] = "live_G02.dsp";
-const char lbl_80382654[13] = "live_G03.dsp";
-const char lbl_80382664[13] = "live_G04.dsp";
-const char lbl_80382674[13] = "live_G05.dsp";
-const char lbl_80382684[13] = "live_G06.dsp";
-const char lbl_80382694[13] = "live_G07.dsp";
-const char lbl_803826A4[13] = "live_G08.dsp";
-const char lbl_803826B4[13] = "live_G09.dsp";
-const char lbl_803826C4[13] = "live_G10.dsp";
-const char lbl_803826D4[13] = "live_G11.dsp";
-const char lbl_803826E4[13] = "live_G12.dsp";
-const char lbl_803826F4[13] = "live_G13.dsp";
-const char lbl_80382704[13] = "live_G14.dsp";
-const char lbl_80382714[13] = "live_G15.dsp";
-const char lbl_80382724[13] = "live_G16.dsp";
-const char lbl_80382734[13] = "live_G17.dsp";
-const char lbl_80382744[13] = "live_G18.dsp";
-const char lbl_80382754[13] = "live_G19.dsp";
-const char lbl_80382764[13] = "live_G20.dsp";
-const char lbl_80382774[13] = "live_G21.dsp";
-const char lbl_80382784[14] = "live_S001.dsp";
-const char lbl_80382794[14] = "live_S002.dsp";
-const char lbl_803827A4[14] = "live_S003.dsp";
-const char lbl_803827B4[14] = "live_S004.dsp";
-const char lbl_803827C4[14] = "live_S005.dsp";
-const char lbl_803827D4[14] = "live_S006.dsp";
-const char lbl_803827E4[14] = "live_S007.dsp";
-const char lbl_803827F4[14] = "live_S008.dsp";
-const char lbl_80382804[14] = "live_S009.dsp";
-const char lbl_80382814[14] = "live_S010.dsp";
-const char lbl_80382824[14] = "live_S011.dsp";
-const char lbl_80382834[14] = "live_S012.dsp";
-const char lbl_80382844[14] = "live_S013.dsp";
-const char lbl_80382854[14] = "live_S101.dsp";
-const char lbl_80382864[14] = "live_S102.dsp";
-const char lbl_80382874[14] = "live_S103.dsp";
-const char lbl_80382884[14] = "live_S104.dsp";
-const char lbl_80382894[14] = "live_S105.dsp";
-const char lbl_803828A4[14] = "live_S106.dsp";
-const char lbl_803828B4[14] = "live_S107.dsp";
-const char lbl_803828C4[14] = "live_S108.dsp";
-const char lbl_803828D4[14] = "live_S109.dsp";
-const char lbl_803828E4[14] = "live_S110.dsp";
-const char lbl_803828F4[14] = "live_S111.dsp";
-const char lbl_80382904[14] = "live_S112.dsp";
-const char lbl_80382914[14] = "live_S113.dsp";
-const char lbl_80382924[14] = "live_S201.dsp";
-const char lbl_80382934[14] = "live_S202.dsp";
-const char lbl_80382944[14] = "live_S203.dsp";
-const char lbl_80382954[14] = "live_S204.dsp";
-const char lbl_80382964[14] = "live_S205.dsp";
-const char lbl_80382974[14] = "live_S206.dsp";
-const char lbl_80382984[14] = "live_S207.dsp";
-const char lbl_80382994[14] = "live_S208.dsp";
-const char lbl_803829A4[14] = "live_S209.dsp";
-const char lbl_803829B4[14] = "live_S210.dsp";
-const char lbl_803829C4[14] = "live_S211.dsp";
-const char lbl_803829D4[14] = "live_S212.dsp";
-const char lbl_803829E4[14] = "live_S213.dsp";
-const char lbl_803829F4[14] = "live_S301.dsp";
-const char lbl_80382A04[14] = "live_S302.dsp";
-const char lbl_80382A14[14] = "live_S303.dsp";
-const char lbl_80382A24[14] = "live_S304.dsp";
-const char lbl_80382A34[14] = "live_S305.dsp";
-const char lbl_80382A44[14] = "live_S306.dsp";
-const char lbl_80382A54[14] = "live_S307.dsp";
-const char lbl_80382A64[14] = "live_S308.dsp";
-const char lbl_80382A74[14] = "live_S309.dsp";
-const char lbl_80382A84[14] = "live_S310.dsp";
-const char lbl_80382A94[14] = "live_S311.dsp";
-const char lbl_80382AA4[14] = "live_S312.dsp";
-const char lbl_80382AB4[14] = "live_S313.dsp";
-const char lbl_80382AC4[14] = "live_S401.dsp";
-const char lbl_80382AD4[14] = "live_S402.dsp";
-const char lbl_80382AE4[14] = "live_S403.dsp";
-const char lbl_80382AF4[14] = "live_S404.dsp";
-const char lbl_80382B04[14] = "live_S405.dsp";
-const char lbl_80382B14[14] = "live_S406.dsp";
-const char lbl_80382B24[14] = "live_S407.dsp";
-const char lbl_80382B34[14] = "live_S408.dsp";
-const char lbl_80382B44[14] = "live_S409.dsp";
-const char lbl_80382B54[14] = "live_S410.dsp";
-const char lbl_80382B64[14] = "live_S411.dsp";
-const char lbl_80382B74[14] = "live_S412.dsp";
-const char lbl_80382B84[14] = "live_S413.dsp";
-const char lbl_80382B94[14] = "live_X001.dsp";
-const char lbl_80382BA4[14] = "live_X002.dsp";
-const char lbl_80382BB4[14] = "live_X003.dsp";
-const char lbl_80382BC4[14] = "live_X004.dsp";
-const char lbl_80382BD4[14] = "live_X005.dsp";
-const char lbl_80382BE4[14] = "live_X006.dsp";
-const char lbl_80382BF4[14] = "live_X007.dsp";
-const char lbl_80382C04[14] = "live_X008.dsp";
-const char lbl_80382C14[14] = "live_X009.dsp";
-const char lbl_80382C24[14] = "live_X010.dsp";
-const char lbl_80382C34[14] = "live_X011.dsp";
-const char lbl_80382C44[14] = "live_X012.dsp";
-const char lbl_80382C54[14] = "live_X013.dsp";
-const char lbl_80382C64[14] = "live_X014.dsp";
-const char lbl_80382C74[14] = "live_X015.dsp";
-const char lbl_80382C84[14] = "live_X016.dsp";
-const char lbl_80382C94[14] = "live_X017.dsp";
-const char lbl_80382CA4[14] = "live_X018.dsp";
-const char lbl_80382CB4[14] = "live_X019.dsp";
-const char lbl_80382CC4[14] = "live_X020.dsp";
-const char lbl_80382CD4[14] = "live_X021.dsp";
-const char lbl_80382CE4[14] = "live_X022.dsp";
-const char lbl_80382CF4[14] = "live_X023.dsp";
-const char lbl_80382D04[14] = "live_X024.dsp";
-const char lbl_80382D14[14] = "live_X025.dsp";
-const char lbl_80382D24[14] = "live_X026.dsp";
-const char lbl_80382D34[14] = "live_Z001.dsp";
-const char lbl_80382D44[14] = "live_Z002.dsp";
-const char lbl_80382D54[14] = "live_Z003.dsp";
-const char lbl_80382D64[14] = "live_Z009.dsp";
-const char lbl_80382D74[14] = "live_Z011.dsp";
-const char lbl_80382D84[14] = "live_Z013.dsp";
-const char lbl_80382D94[14] = "live_Z015.dsp";
-const char lbl_80382DA4[14] = "live_Z016.dsp";
-const char lbl_80382DB4[14] = "live_Z017.dsp";
-const char lbl_80382DC4[14] = "live_Z018.dsp";
-const char lbl_80382DD4[14] = "live_Z019.dsp";
-const char lbl_80382DE4[14] = "live_Z020.dsp";
-const char lbl_80382DF4[14] = "live_Z021.dsp";
-const char lbl_80382E04[14] = "live_Z022.dsp";
-const char lbl_80382E14[14] = "live_Z023.dsp";
-const char lbl_80382E24[14] = "live_Z025.dsp";
-const char lbl_80382E34[14] = "live_Z026.dsp";
-const char lbl_80382E44[14] = "live_Z027.dsp";
-const char lbl_80382E54[14] = "live_Z028.dsp";
-const char lbl_80382E64[14] = "live_Z029.dsp";
-const char lbl_80382E74[14] = "live_Z030.dsp";
-const char lbl_80382E84[14] = "live_Z031.dsp";
-const char lbl_80382E94[14] = "live_Z032.dsp";
-const char lbl_80382EA4[14] = "live_Z033.dsp";
-const char lbl_80382EB4[14] = "live_Z034.dsp";
-const char lbl_80382EC4[14] = "live_Z035.dsp";
-const char lbl_80382ED4[14] = "live_Z037.dsp";
-const char lbl_80382EE4[14] = "live_Z038.dsp";
-const char lbl_80382EF4[14] = "live_Z039.dsp";
-const char lbl_80382F04[14] = "live_Z040.dsp";
-const char lbl_80382F14[14] = "live_Z041.dsp";
-const char lbl_80382F24[14] = "live_Z042.dsp";
-const char lbl_80382F34[14] = "live_Z043.dsp";
-const char lbl_80382F44[14] = "live_Z044.dsp";
-const char lbl_80382F54[14] = "live_Z045.dsp";
-const char lbl_80382F64[14] = "live_Z046.dsp";
-const char lbl_80382F74[14] = "live_Z047.dsp";
-const char lbl_80382F84[14] = "live_Z048.dsp";
-const char lbl_80382F94[14] = "live_Z049.dsp";
-const char lbl_80382FA4[14] = "live_Z050.dsp";
-const char lbl_80382FB4[14] = "live_Z052.dsp";
-const char lbl_80382FC4[14] = "live_Z053.dsp";
-const char lbl_80382FD4[14] = "live_Z054.dsp";
-const char lbl_80382FE4[14] = "live_Z055.dsp";
-const char lbl_80382FF4[14] = "live_Z056.dsp";
-const char lbl_80383004[14] = "live_Z057.dsp";
-const char lbl_80383014[14] = "live_Z058.dsp";
-const char lbl_80383024[14] = "live_Z060.dsp";
-const char lbl_80383034[14] = "live_Z061.dsp";
-const char lbl_80383044[14] = "live_Z062.dsp";
-const char lbl_80383054[14] = "live_Z063.dsp";
-const char lbl_80383064[14] = "live_Z064.dsp";
-const char lbl_80383074[14] = "live_Z065.dsp";
-const char lbl_80383084[14] = "live_Z067.dsp";
-const char lbl_80383094[14] = "live_Z068.dsp";
-const char lbl_803830A4[14] = "live_Z069.dsp";
-const char lbl_803830B4[14] = "live_Z070.dsp";
-const char lbl_803830C4[14] = "live_Z071.dsp";
-const char lbl_803830D4[14] = "live_Z072.dsp";
-const char lbl_803830E4[14] = "live_Z073.dsp";
-const char lbl_803830F4[14] = "live_Z077.dsp";
-const char lbl_80383104[14] = "live_Z078.dsp";
-const char lbl_80383114[14] = "live_Z079.dsp";
-const char lbl_80383124[14] = "live_Z080.dsp";
-const char lbl_80383134[14] = "live_Z083.dsp";
-const char lbl_80383144[14] = "live_Z084.dsp";
-const char lbl_80383154[14] = "live_Z085.dsp";
-const char lbl_80383164[14] = "live_Z086.dsp";
-const char lbl_80383174[14] = "live_Z087.dsp";
-const char lbl_80383184[14] = "live_Z088.dsp";
-const char lbl_80383194[14] = "live_Z089.dsp";
-const char lbl_803831A4[14] = "live_Z091.dsp";
-const char lbl_803831B4[14] = "live_Z092.dsp";
-const char lbl_803831C4[14] = "live_Z093.dsp";
-const char lbl_803831D4[14] = "live_Z094.dsp";
-const char lbl_803831E4[14] = "live_Z097.dsp";
-const char lbl_803831F4[14] = "live_Z098.dsp";
-const char lbl_80383204[14] = "live_Z100.dsp";
-const char lbl_80383214[14] = "live_Z101.dsp";
-const char lbl_80383224[14] = "live_Z102.dsp";
-const char lbl_80383234[14] = "live_Z103.dsp";
-const char lbl_80383244[14] = "live_Z104.dsp";
-const char lbl_80383254[14] = "live_Z105.dsp";
-const char lbl_80383264[14] = "live_Z106.dsp";
-const char lbl_80383274[14] = "live_Z107.dsp";
-const char lbl_80383284[14] = "live_Z108.dsp";
-const char lbl_80383294[14] = "live_Z109.dsp";
-const char lbl_803832A4[14] = "live_Z110.dsp";
-const char lbl_803832B4[14] = "live_Z111.dsp";
-const char lbl_803832C4[14] = "live_Z114.dsp";
-const char lbl_803832D4[14] = "live_Z115.dsp";
-const char lbl_803832E4[14] = "live_Z116.dsp";
-const char lbl_803832F4[14] = "live_Z117.dsp";
-const char lbl_80383304[14] = "live_Z118.dsp";
-const char lbl_80383314[14] = "live_Z119.dsp";
-const char lbl_80383324[14] = "live_Z120.dsp";
-const char lbl_80383334[14] = "live_Z121.dsp";
-const char lbl_80383344[14] = "live_Z122.dsp";
-const char lbl_80383354[14] = "live_Z123.dsp";
-const char lbl_80383364[14] = "live_Z124.dsp";
-const char lbl_80383374[14] = "live_Z125.dsp";
-const char lbl_80383384[14] = "live_Z126.dsp";
-const char lbl_80383394[14] = "live_Z128.dsp";
-const char lbl_803833A4[14] = "live_Z129.dsp";
-const char lbl_803833B4[14] = "live_Z130.dsp";
-const char lbl_803833C4[14] = "live_Z131.dsp";
-const char lbl_803833D4[14] = "live_Z132.dsp";
-const char lbl_803833E4[14] = "live_Z133.dsp";
-const char lbl_803833F4[14] = "live_Z134.dsp";
-const char lbl_80383404[14] = "live_Z135.dsp";
-const char lbl_80383414[14] = "live_Z136.dsp";
-const char lbl_80383424[14] = "live_Z137.dsp";
-const char lbl_80383434[14] = "live_Z138.dsp";
-const char lbl_80383444[14] = "live_Z139.dsp";
-const char lbl_80383454[14] = "live_Z140.dsp";
-const char lbl_80383464[14] = "live_Z141.dsp";
-const char lbl_80383474[14] = "live_Z142.dsp";
-const char lbl_80383484[14] = "live_Z143.dsp";
-const char lbl_80383494[14] = "live_Z144.dsp";
-const char lbl_803834A4[14] = "live_Z145.dsp";
-const char lbl_803834B4[14] = "live_Z146.dsp";
-const char lbl_803834C4[14] = "live_Z147.dsp";
-const char lbl_803834D4[14] = "live_Z148.dsp";
-const char lbl_803834E4[14] = "live_Z149.dsp";
-const char lbl_803834F4[14] = "live_Z150.dsp";
-const char lbl_80383504[14] = "live_Z151.dsp";
-const char lbl_80383514[14] = "live_Z152.dsp";
-const char lbl_80383524[14] = "live_Z153.dsp";
-const char lbl_80383534[14] = "live_Z154.dsp";
-const char lbl_80383544[14] = "live_Z155.dsp";
-const char lbl_80383554[14] = "live_Z156.dsp";
-const char lbl_80383564[14] = "live_Z157.dsp";
-const char lbl_80383574[14] = "live_Z158.dsp";
-const char lbl_80383584[14] = "live_Z159.dsp";
-const char lbl_80383594[14] = "live_Z160.dsp";
-const char lbl_803835A4[14] = "live_Z161.dsp";
-const char lbl_803835B4[14] = "live_Z162.dsp";
-const char lbl_803835C4[14] = "live_Z163.dsp";
-const char lbl_803835D4[14] = "live_Z164.dsp";
-const char lbl_803835E4[14] = "live_Z166.dsp";
-const char lbl_803835F4[14] = "live_Z167.dsp";
-const char lbl_80383604[14] = "live_Z168.dsp";
-const char lbl_80383614[14] = "live_Z169.dsp";
-const char lbl_80383624[14] = "live_Z170.dsp";
-const char lbl_80383634[14] = "live_Z171.dsp";
-const char lbl_80383644[14] = "live_Z172.dsp";
-const char lbl_80383654[14] = "live_Z173.dsp";
-const char lbl_80383664[14] = "live_Z174.dsp";
-const char lbl_80383674[14] = "live_Z175.dsp";
-const char lbl_80383684[14] = "live_Z176.dsp";
-const char lbl_80383694[14] = "live_Z177.dsp";
-const char lbl_803836A4[14] = "live_Z178.dsp";
-const char lbl_803836B4[14] = "live_Z179.dsp";
-const char lbl_803836C4[14] = "live_Z180.dsp";
-const char lbl_803836D4[14] = "live_Z181.dsp";
-const char lbl_803836E4[14] = "live_Z182.dsp";
-const char lbl_803836F4[14] = "live_Z183.dsp";
-const char lbl_80383704[14] = "live_Z184.dsp";
-const char lbl_80383714[14] = "live_Z185.dsp";
-const char lbl_80383724[14] = "live_Z186.dsp";
-const char lbl_80383734[14] = "live_Z187.dsp";
-const char lbl_80383744[14] = "live_Z188.dsp";
-const char lbl_80383754[14] = "live_Z189.dsp";
-const char lbl_80383764[14] = "live_Z190.dsp";
-const char lbl_80383774[14] = "live_Z191.dsp";
-const char lbl_80383784[14] = "live_Z192.dsp";
-const char lbl_80383794[14] = "live_Z193.dsp";
-const char lbl_803837A4[14] = "live_Z194.dsp";
-const char lbl_803837B4[14] = "live_Z195.dsp";
-const char lbl_803837C4[14] = "live_Z196.dsp";
-const char lbl_803837D4[14] = "live_Z197.dsp";
-const char lbl_803837E4[14] = "live_Z198.dsp";
-const char lbl_803837F4[14] = "live_Z199.dsp";
-const char lbl_80383804[14] = "live_Z200.dsp";
-const char lbl_80383814[14] = "live_Z201.dsp";
-const char lbl_80383824[14] = "live_Z202.dsp";
-const char lbl_80383834[14] = "live_Z203.dsp";
-const char lbl_80383844[14] = "live_Z204.dsp";
-const char lbl_80383854[14] = "live_Z205.dsp";
-const char lbl_80383864[14] = "live_Z206.dsp";
-const char lbl_80383874[14] = "live_Z207.dsp";
-const char lbl_80383884[14] = "live_Z208.dsp";
-const char lbl_80383894[14] = "live_Z209.dsp";
-const char lbl_803838A4[14] = "live_Z210.dsp";
-const char lbl_803838B4[14] = "live_Z211.dsp";
-const char lbl_803838C4[14] = "live_Z212.dsp";
-const char lbl_803838D4[14] = "live_Z213.dsp";
-const char lbl_803838E4[14] = "live_Z214.dsp";
-const char lbl_803838F4[14] = "live_Z215.dsp";
-const char lbl_80383904[14] = "live_Z216.dsp";
-const char lbl_80383914[14] = "live_Z217.dsp";
-const char lbl_80383924[14] = "live_Z218.dsp";
-const char lbl_80383934[14] = "live_Z219.dsp";
-const char lbl_80383944[14] = "live_Z220.dsp";
-const char lbl_80383954[14] = "live_Z221.dsp";
-const char lbl_80383964[14] = "live_Z222.dsp";
-const char lbl_80383974[14] = "live_Z223.dsp";
-const char lbl_80383984[14] = "live_Z224.dsp";
-const char lbl_80383994[14] = "live_Z225.dsp";
-const char lbl_803839A4[14] = "live_Z226.dsp";
-const char lbl_803839B4[14] = "live_Z227.dsp";
-const char lbl_803839C4[14] = "live_Z228.dsp";
-const char lbl_803839D4[14] = "live_Z229.dsp";
-const char lbl_803839E4[14] = "live_Z230.dsp";
-const char lbl_803839F4[14] = "live_Z231.dsp";
-const char lbl_80383A04[14] = "live_Z232.dsp";
-const char lbl_80383A14[14] = "live_Z233.dsp";
-const char lbl_80383A24[14] = "live_Z234.dsp";
-const char lbl_80383A34[14] = "live_Z235.dsp";
-const char lbl_80383A44[14] = "live_Z236.dsp";
-const char lbl_80383A54[14] = "live_Z237.dsp";
-const char lbl_80383A64[14] = "live_Z238.dsp";
-const char lbl_80383A74[14] = "live_Z239.dsp";
-const char lbl_80383A84[14] = "live_Z240.dsp";
-const char lbl_80383A94[14] = "live_Z241.dsp";
-const char lbl_80383AA4[14] = "live_Z242.dsp";
-const char lbl_80383AB4[14] = "live_Z243.dsp";
-const char lbl_80383AC4[14] = "live_Z244.dsp";
-const char lbl_80383AD4[14] = "live_Z245.dsp";
-const char lbl_80383AE4[14] = "live_Z246.dsp";
-const char lbl_80383AF4[14] = "live_Z247.dsp";
-const char lbl_80383B04[14] = "live_Z248.dsp";
-const char lbl_80383B14[14] = "live_Z249.dsp";
-const char lbl_80383B24[14] = "live_Z250.dsp";
-const char lbl_80383B34[14] = "live_Z251.dsp";
-const char lbl_80383B44[14] = "live_Z252.dsp";
-const char lbl_80383B54[14] = "live_Z253.dsp";
-const char lbl_80383B64[14] = "live_Z254.dsp";
-const char lbl_80383B74[14] = "live_Z255.dsp";
-const char lbl_80383B84[14] = "live_Z256.dsp";
-const char lbl_80383B94[14] = "live_Z257.dsp";
-const char lbl_80383BA4[14] = "live_Z258.dsp";
-const char lbl_80383BB4[10] = "CAM01.dsp";
-const char lbl_80383BC0[10] = "CAM02.dsp";
-const char lbl_80383BCC[10] = "CAM03.dsp";
-const char lbl_80383BD8[10] = "CAM04.dsp";
-const char lbl_80383BE4[10] = "CAM05.dsp";
-const char lbl_80383BF0[10] = "CAM06.dsp";
-const char lbl_80383BFC[10] = "CAM07.dsp";
-const char lbl_80383C08[10] = "CAM08.dsp";
-const char lbl_80383C14[11] = "DEMO01.dsp";
-const char lbl_80383C20[11] = "DEMO02.dsp";
-const char lbl_80383C2C[11] = "DEMO03.dsp";
-const char lbl_80383C38[11] = "DEMO04.dsp";
-const char lbl_80383C44[11] = "DEMO05.dsp";
-const char lbl_80383C50[11] = "DEMO06.dsp";
-const char lbl_80383C5C[12] = "muon_05.dsp";
-const char lbl_80383C68[12] = "muon_08.dsp";
-const char lbl_80383C74[12] = "muon_10.dsp";
 const int kVoiceFinalLapCheckpointByTotalLaps[8] = {-1, -1, -1, 1, 2, 3, 4, 4};
 const int kVoiceMidRaceCheckpointByTotalLaps[8] = {-1, -1, 0, 1, 2, -1, 3, 4};
 extern const VoiceList3 lbl_806D97E8;
