@@ -2432,3 +2432,14 @@ lines instead made the clean build 8 bytes short in .rodata while the
 incremental build still matched: an autodata object is only re-aligned when
 it is recompiled, so after touching align4.txt delete the object (or build
 clean) before trusting cmp.
+
+Speed table, second round (12-18): CoinSystem.c (table, three zeros, three
+model names as literals), clCGameDK.cpp (table, three zeros, ten unread
+ids), EnmyFaceEffect.cpp (three zeros, table, an unread size and four
+corners; the corner value is 7.2000003f, one step above 7.2f). Left for
+their owners because the table there is the anchor of a whole pool that
+several functions or units reach by offset: DrawEffectSpriteFx.c
+(RibbonRodata / CarrotRodata views), TaMode_FrameUpdate.cpp (namespace
+views), PlayerData_GrantItem.c (card_pack, card_unpack, PlayerData.c and
+PlayerData_LoadFromCard.cpp name its copy: one original file split in
+five), clCSSceneAccoladeTA (0x660-byte object in an .inc).
