@@ -5,6 +5,13 @@
 #include "game/types/clCamera.h"
 #include "libc/stddef.h"
 #include "game/speed_curves.h"
+/* The tire-sprite textures, palettes and TLUTs LoadEffect loads (.sdata,
+ * explicit zeros). */
+#pragma explicit_zero_data on
+void *g_tireSpriteTextures[2] = { 0, 0 };
+TPLPalette *g_tireSpritePalettes[2] = { 0, 0 };
+void *g_tireSpriteTluts[2] = { 0, 0 };
+#pragma explicit_zero_data reset
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
