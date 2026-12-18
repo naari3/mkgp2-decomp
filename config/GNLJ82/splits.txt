@@ -2888,17 +2888,11 @@ game/objview/Item_MameBlock.c:
 game/autodata/sdata2_806D96D0.c:
 	.sdata2     start:0x806D96D0 end:0x806D97D8
 
-game/autodata/data_804963F8.c:
-	.data       start:0x804963F8 end:0x80496C38
-
 game/kartmove/DebugOverlay_KartPhysics.c:
 	extab       start:0x800125F8 end:0x80012600
 	extabindex  start:0x800273C8 end:0x800273D4
 	.text       start:0x801998F8 end:0x801999D0
 	.rodata     start:0x8037DD78 end:0x8037DDC8
-
-game/autodata/rodata_8037DDC8.c:
-	.rodata     start:0x8037DDC8 end:0x803810A4
 
 game/kartmove/KartMovement_SetReverse.c:
 	.text       start:0x801999D0 end:0x801999E0
@@ -2907,12 +2901,16 @@ game/kartmove/KartMovement.cpp:
 	extab       start:0x80012600 end:0x80012980
 	extabindex  start:0x800273D4 end:0x800274E8
 	.text       start:0x801999E0 end:0x8019F5BC
+	.rodata     start:0x8037DDC8 end:0x8037DDE0
+	.data       start:0x804963F8 end:0x80496428
 
 game/sprite/Sprite.cpp:
 	extab       start:0x80012980 end:0x80012A60
 	extabindex  start:0x800274E8 end:0x80027638
 	.text       start:0x8019F5BC end:0x801A1798
 	.ctors      start:0x802E8914 end:0x802E8918
+	.rodata     start:0x8037DDE0 end:0x803810A4
+	.data       start:0x80496428 end:0x80496C38
 	.bss        start:0x80678970 end:0x80678D90
 	.sbss       start:0x806D16E0 end:0x806D16F0
 	.sdata2     start:0x806D97D8 end:0x806D97E8

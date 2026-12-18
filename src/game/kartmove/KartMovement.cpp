@@ -7,6 +7,16 @@
 #include "game/kartmove/carobject_init_private.h"
 #include "game/kartmove/rotation_private.h"
 #include "game/kartmove/collision_private.h"
+#include "game/types/SuspParam.h"
+
+/* Debug messages for a kart that falls out of the course, and the two
+ * suspension parameter sets. */
+extern "C" const char lbl_8037DDC8[] = "fall out 1\n";
+extern "C" const char lbl_8037DDD4[] = "fall out 2\n";
+SuspParam g_suspParams[2] = {
+    { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 2.0f, 1.0f, 0.4f, 0.3f, { 0, 0, 0, 0, 0, 0, 0, 0 } }
+};
 #include "game/kartmove/ground_private.h"
 
 /* ---- KartMovement_CalcMaxSpeed ---- */
@@ -916,7 +926,6 @@ void KartMovement_UpdateSuspension(Car *car) {
 extern SuspParam g_suspParams[2];
 extern const float lbl_806D9704, lbl_806D973C, lbl_806D9744;
 extern const float lbl_806D9748, lbl_806D974C, lbl_806D9728;
-extern const char lbl_8037DDC8[], lbl_8037DDD4[];
 extern "C" {
 float Terrain_GetTractionFactor(int);
 float Terrain_GetSlipFactor(int);
