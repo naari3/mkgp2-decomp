@@ -1546,14 +1546,14 @@ game/GabyouItemHeld.cpp:
 	extab       start:0x8000B584 end:0x8000B5A4
 	extabindex  start:0x80023D5C end:0x80023D8C
 	.text       start:0x800E69E8 end:0x800E8818
-	.rodata     start:0x8032EAB0 end:0x8032EEAC
+	.rodata     start:0x8032EAB0 end:0x8032EFF0
 	.data       start:0x80421188 end:0x804211B0
 
 game/autodata/data_804211B0.c:
 	.data       start:0x804211B0 end:0x80421570
 
-game/autodata/rodata_8032EEAC.c:
-	.rodata     start:0x8032EEAC end:0x8032F544
+game/autodata/rodata_8032EFF0.c:
+	.rodata     start:0x8032EFF0 end:0x8032F544
 
 game/autodata/rodata_8032F548.c:
 	.rodata     start:0x8032F548 end:0x8032F598
@@ -1624,11 +1624,11 @@ game/GabyouItemUpdate.cpp:
 	extab       start:0x8000B68C end:0x8000B69C
 	extabindex  start:0x80023EE8 end:0x80023F00
 	.text       start:0x800F2D60 end:0x800F38F8
-	.rodata     start:0x8032F598 end:0x8032F994
+	.rodata     start:0x8032F598 end:0x8032FA10
 	.data       start:0x80421710 end:0x80421738
 
-game/autodata/rodata_8032F994.c:
-	.rodata     start:0x8032F994 end:0x8032FA74
+game/autodata/rodata_8032FA10.c:
+	.rodata     start:0x8032FA10 end:0x8032FA74
 
 game/KartImpactRingItem_Update.c:
 	extab       start:0x8000B69C end:0x8000B6A4

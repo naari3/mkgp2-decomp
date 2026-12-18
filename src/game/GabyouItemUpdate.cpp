@@ -1,3 +1,4 @@
+#include "game/speed_curves.h"
 #include "game/types/Vec3.h"
 
 /* ---- GabyouItemActive.cpp ---- */
@@ -40,7 +41,6 @@ struct GabyouActiveContext {
 extern "C" {
 extern const float lbl_806D6088, lbl_806D608C, lbl_806D6094, lbl_806D6098;
 extern const float lbl_806D609C, lbl_806D60A0, lbl_806D60A4, lbl_806D60A8, lbl_806D60AC;
-extern const char lbl_8032F994[], GabyouItem_TickActive_rodata_8032F9AC[];
 void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, GabyouActiveView *, int);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 void Item_InitLaunchFromKart(float, float, GabyouActiveView *, const Vec3 *);
@@ -176,9 +176,9 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
             break;
         }
         if (item->alias == 0x43)
-            JointByName_GetWorldPosition(&jointPosition, item->sprite, lbl_8032F994);
+            JointByName_GetWorldPosition(&jointPosition, item->sprite, "item2_l_center_joint");
         else
-            JointByName_GetWorldPosition(&jointPosition, item->sprite, GabyouItem_TickActive_rodata_8032F9AC);
+            JointByName_GetWorldPosition(&jointPosition, item->sprite, "item_m_center_joint");
         item->velocity.y += lbl_806D6098;
         Item_DecayVelocityScalar(item, 3.0f);
         collision = ItemCollision_Check(item);
@@ -275,7 +275,6 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
 
 /* ---- GabyouItemUpdate.cpp ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
-extern "C" const unsigned int GabyouItem_Update_rodata_8032F598[255] = { 0x3F800000, 0x3F333333, 0x3F666666, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB };
 /* Observed Gabyou item fields; no unobserved layout is asserted. */
 struct GabyouUpdateContext {
     unsigned char matrixEnabled;
@@ -376,7 +375,6 @@ static inline void TickExpiry(GabyouUpdateItem *item, GabyouUpdateContext *conte
 void GabyouItem_Update(GabyouUpdateItem *item)
 {
     GabyouUpdateContext *context = &item->context;
-    const char *names = (const char *)GabyouItem_Update_rodata_8032F598;
     float matrix[16];
     switch (item->state) {
     case 0:
@@ -388,11 +386,11 @@ void GabyouItem_Update(GabyouUpdateItem *item)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 1);
         context->matrixEnabled = 1;
         if (item->type == 0x43) {
-            SpriteSlot_SetJointVisibilityByName(item->sprite, names + 0x428, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(item->sprite, names + 0x43C, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(item->sprite, "item2_l_block_joint", 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(item->sprite, "item2_hahen_joint", 0x10, 1);
         } else {
-            SpriteSlot_SetJointVisibilityByName(item->sprite, names + 0x450, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(item->sprite, names + 0x464, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(item->sprite, "item_m_block_joint", 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(item->sprite, "item_hahen_joint", 0x10, 1);
         }
         item->category = 4;
         item->categoryPhase = 0;

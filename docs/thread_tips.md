@@ -2419,3 +2419,16 @@ copies that are the base of a string pool or part of a bigger object
 (GabyouItemHeld/Update, CoinSystem, clCGameDK, DrawEffectSpriteFx,
 TaMode_FrameUpdate, EnmyFaceEffect, clCSSceneAccoladeTA) and
 PlayerData_GrantItem, whose copy other units name.
+
+GabyouItemUpdate.cpp and GabyouItemHeld.cpp (12-18): the table was also the
+base of `names + 0x428` style string offsets. With the header included at
+the top, `-rostr` and the strings as literals (in Held also the 132-byte
+radii table as the local initializer it is) the compiler lays out the same
+.rodata and addresses it the same way; the autodata units after them start
+later now (rodata_8032FA10.c, rodata_8032EFF0.c). Both old units were in
+`src/game/autodata/align4.txt` because they began at a 4-byte boundary; the
+shrunk ones begin at an 8-byte one, so their lines are removed. Renaming the
+lines instead made the clean build 8 bytes short in .rodata while the
+incremental build still matched: an autodata object is only re-aligned when
+it is recompiled, so after touching align4.txt delete the object (or build
+clean) before trusting cmp.
