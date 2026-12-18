@@ -51,6 +51,11 @@ int g_ClStream_SavedInterruptLevel;
 unsigned char g_clStreamAttractMode;
 unsigned char g_ClStream_Initialized;
 ClStream g_ClStreams[5];
+/* Stream volumes, 0x80 = full (.sdata). */
+unsigned char g_clStreamGameVolume = 0x80;
+unsigned char g_clStreamAttractVolume = 0x80;
+unsigned char g_clStreamBus0Volume = 0x80;
+unsigned char g_clStreamBus1Volume = 0x80;
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
