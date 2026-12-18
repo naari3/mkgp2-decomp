@@ -64,7 +64,7 @@ extern void SpriteSlot_TickAnim(void *slot);
 extern void Effect_KartAuraCompound_Update(char *self);
 extern void Effect_KartGlow_Update(DrawEffect *self);
 
-extern const char lbl_8032F580[];
+static const char sHeartCenterJoint[] = "heart_k_center_joint";
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
 Vec g_heartCarryRot = { 0.0f, 2.8797927f, 0.0f };
@@ -262,7 +262,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
                             self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     if (sub->fx != 0) {
-        JointByName_GetLocalMatrix4x3(&jm, &self->sprite, lbl_8032F580);
+        JointByName_GetLocalMatrix4x3(&jm, &self->sprite, sHeartCenterJoint);
         if (self->sprite.animated) {
             Effect_CompoundRing_PlaceChildren(sub->fx, &jm, self->rotation.y,
                                               self->scale, self->sprite.alpha);

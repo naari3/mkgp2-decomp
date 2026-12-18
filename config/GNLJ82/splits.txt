@@ -1515,9 +1515,6 @@ game/BananaTriple.c:
 	.rodata     start:0x8032EFF0 end:0x8032F544
 	.data       start:0x804211B0 end:0x80421598
 
-game/autodata/rodata_8032F548.c:
-	.rodata     start:0x8032F548 end:0x8032F598
-
 game/TaruItem.c:
 	extab       start:0x8000B5C4 end:0x8000B5DC
 	extabindex  start:0x80023DBC end:0x80023DE0
@@ -1564,12 +1561,14 @@ game/ItemObject_KuppaShell.c:
 	extab       start:0x8000B664 end:0x8000B674
 	extabindex  start:0x80023EAC end:0x80023EC4
 	.text       start:0x800F17F4 end:0x800F2620
+	.rodata     start:0x8032F548 end:0x8032F580
 	.data       start:0x804216D8 end:0x804216F4
 
 game/HeartCompoundItem.c:
 	extab       start:0x8000B674 end:0x8000B68C
 	extabindex  start:0x80023EC4 end:0x80023EE8
 	.text       start:0x800F2620 end:0x800F2D60
+	.rodata     start:0x8032F580 end:0x8032F598
 	.data       start:0x804216F8 end:0x80421710
 
 game/GabyouItemUpdate.cpp:
