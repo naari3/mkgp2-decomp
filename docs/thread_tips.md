@@ -2760,6 +2760,10 @@ sits in front of the first function's own constants is a dropped function.
   (its .sdata2 sits among the clMn units: cutting it makes a link-order
   cycle), clFlowRound.c and clCSResultChallenge.cpp (Update's constants are
   split in three groups around the HUD functions) are still open.
+- mapeffect.cpp: own_pool's "pool entry at +0x54 is read by no code" was
+  wrong: the reader is YIState::Update, a weak header function in a .text
+  section of its own, and the check reads only the first .text section's
+  relocations. own_pool_manual cut it after the rewrite.
 
 ## Tables back in their units (thread B, 12-18)
 
@@ -3025,3 +3029,34 @@ linker removes it from .text and only the constants remain.
   `.comment` kept). That is why the old attempt saw "the linker keeps it".
 - Exception tables do not keep a function alive: shadow.cpp's and this
   unit's dropped functions have an extab pair of their own.
+
+## CourseEnvironment.cpp, ObjectChain_RenderInZRange: more forms that do not help (2026-12-18)
+
+Starting point is the natural form in the function's comment (20 lines off:
+`node` r28 / matrix r27 in the outermost level, target r27 / r28). Tried on
+top of it, all worse or equal:
+- the `hi >= 0.0f` test as an ordinary function in front (it would also
+  explain the 0.0f at the head of the pool without the ASSUMED function):
+  28 lines;
+- the function as a wrapper around a `static inline` step that recurses
+  into the wrapper: 156 instructions instead of 266;
+- a local copy of `node` for the matrix part: 205 instructions;
+- the drawing part as an ordinary function taking the matrix: 224.
+To compare one function of a `-sym on` object (one .text section per
+function, objdump mixes the labels up): `powerpc-eabi-ld -r -o merged.o x.o`
+first, then disassemble merged.o.
+
+## clGame.c's last three floats (2026-12-18, lead)
+
+sdata2_806D4790.c (0.0, 65535.0, 1000.0) is not a set of named objects: it
+is the float pool of clGame.c's functions, numbered behind all the
+file-level tables' short strings (those are numbered where the tables are
+defined, in front of the first function). The file's functions use only
+these three floats. They stay `extern` because the permuter fakematches of
+SetCourseParams and of the constructor's default reset read them through
+`*(volatile const float *)&lbl_...`. Remove those two fakematches and the
+three labels become literals and the autodata unit goes.
+Worth a look for the natural form: the block is guarded by
+g_courseRanksInitialized exactly like a function-static object's
+constructor (ten entries {0, 0|1, 0.0f, 1000.0f}, one more, a count of 4),
+followed by ResetCourseRanks.

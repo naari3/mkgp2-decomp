@@ -45,8 +45,6 @@ struct YIState {
     void Update();
 };
 
-extern "C" const float lbl_806D8E90;
-
 static inline float QuadCross(float edgeX, float posZ, float edgeZ, float posX) {
     return edgeX * posZ - edgeZ * posX;
 }
@@ -104,7 +102,7 @@ inline void YIState::Update() {
                 SoundMgr_PlaySE(0x40);
                 c = 1;
             } else if (x14 < 1.0f) {
-                x14 += lbl_806D8E90;
+                x14 += 0.005f;
                 if (x14 >= 1.0f) {
                     x14 = 1.0f;
                 }
@@ -131,7 +129,7 @@ inline void YIState::Update() {
                     d = 1;
                     x1c = 1.0f;
                 } else if (x1c < 1.0f) {
-                    x1c += lbl_806D8E90;
+                    x1c += 0.005f;
                     if (x1c >= 1.0f) {
                         x1c = 1.0f;
                     }
