@@ -115,8 +115,8 @@ extern char lbl_8036E740[];
 extern char lbl_8036E750[];
 extern char lbl_8036E840[];
 extern char lbl_8036E84C[];
-extern char lbl_8036E8B0[];
-extern char lbl_8036E8C4[];
+extern char kHomingTargetTpl[];
+extern char kTargetLineTpl[];
 extern char sdata_806CF750_data_8048EEE8[];
 extern char lbl_8048EF14[];
 extern char lbl_8048EF48[];
@@ -184,7 +184,7 @@ extern char sdata_806CF750_data_804912D0[];
 
 
 char *g_homingMarkerTextures[2] = {
-    (char *)&lbl_8036E8B0,
-    (char *)&lbl_8036E8C4
+    (char *)&kHomingTargetTpl,
+    (char *)&kTargetLineTpl
 };
 
