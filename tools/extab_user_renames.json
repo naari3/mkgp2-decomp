@@ -2030,13 +2030,13 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/Cleanup_DtorMinimal.cpp": {
+  "src/game/Profiler.cpp": {
     "__dt__13CleanupObjectFv": "Cleanup_DtorMinimal",
-    "@3": "Cleanup_DtorMinimal_bss_805940E0",
-    "@5": "@etb_800058B0",
-    "@6": "@eti_8001F514",
-    "@9": "@etb_800058B8",
-    "@10": "@eti_8001F520"
+    "@21": "Cleanup_DtorMinimal_bss_805940E0",
+    "@23": "@etb_800058B0",
+    "@24": "@eti_8001F514",
+    "@27": "@etb_800058B8",
+    "@28": "@eti_8001F520"
   },
   "src/game/StrPcb_RegisterAtExitCleanup.cpp": {
     "__dt__10StrPcbTickFv": "__dt__8BootWaitFv",
@@ -10853,5 +10853,17 @@
     "@148": "@eti_8001FFC4",
     "@172": "@etb_800066A8",
     "@173": "@eti_8001FFD0"
+  },
+  "src/game/CarObject_Head.c": {
+    "@5": "@etb_800068D0",
+    "@6": "@eti_800201A4",
+    "@20": "@etb_800068D8",
+    "@21": "@eti_800201B0",
+    "@28": "@etb_800068E0",
+    "@29": "@eti_800201BC",
+    "@34": "@etb_800068E8",
+    "@35": "@eti_800201C8",
+    "@43": "@etb_800068F0",
+    "@44": "@eti_800201D4"
   }
 }
