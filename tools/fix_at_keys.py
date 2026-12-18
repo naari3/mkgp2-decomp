@@ -89,14 +89,17 @@ def fix_unit(src, renames):
             return None, f"{k}: {v} not in the target object"
         sec, off, size = tgt[name]
         hit = raw_at.get((sec, off))
-        if hit is None or (size and hit[0] and hit[0] > size):
-            # Keep a key that still names an object of that size in that section.
-            cur = raw_names.get(k)
-            if cur and cur[0] == sec and cur[2] == size:
-                result[k] = v
-                continue
+        cur = raw_names.get(k)
+        if hit is not None and hit[0] == size:
+            result[hit[1]] = v
+        elif cur and cur[0] == sec and cur[2] == size:
+            # A unit reordered after compiling: the old key still names an
+            # object of that size in that section.
+            result[k] = v
+        elif hit is not None and (not size or not hit[0] or hit[0] < size):
+            result[hit[1]] = v  # the target symbol spans several objects
+        else:
             return None, f"{k}: {v} ({sec}+{off:#x}) has no @N in the raw object"
-        result[hit[1]] = v
     # Two keys landing on one @N, or an extern: object (not in the target)
     # whose number moved, would lose a rename: leave such units alone.
     if any(v.startswith("extern:") for k, v in old.items() if E.is_anon(k)) and result != old:
