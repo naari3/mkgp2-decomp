@@ -2109,6 +2109,39 @@ labels with #defines; plain literals now) and mapobject.
   the call changes nothing. So the target's `388.0, "5/5"` points at a value
   the original computed ahead of the call and used again; not found yet.
 
+- **Later the same day: clFlowClass, RaceHudResultTA, ResultFxScene and
+  clFlowChara landed.** What the pool order needed:
+  - The order is not the load order. ResultFxScene loaded 30.0 before 1.0
+    in `(1.0f - t / 30.0f)` but pooled 1.0 first. RaceHudResultTA needed
+    `t = 1.0f - Saturate_Double((x - 10.0f) / 25.0f, 0.0f, 1.0f)` (1.0 before
+    25.0) where the old source had `320.0f * (1.0f - t)` later.
+  - The arguments of an inline call pool right to left, those of a real call
+    left to right: `SetScreenPos(m, Lerp(320.0f, ..), Lerp(300.0f, ..))`
+    gives 300, 320 with an inline Lerp, 320, 300 written out.
+  - A local used in several statements pools its constant in its own
+    statement (ResultFxScene: `r = t / 30.0f;` shared by the scale and both
+    Lerps; CSE had already merged the division in the target code). In the
+    inline, `d = b - a; return d * r + a;` keeps the target fmadds operand
+    order where `(b - a) * r + a` swaps it.
+  - A constant that sits between two functions' constants and is first used
+    in a third one is a function the linker dropped. clFlowChara's 0.36
+    (between CharaSelect_SetupCharacterDisplay and FrameSet_SetSprite, which
+    the deferred compile emits last-defined first) came back as an ASSUMED
+    `CharaSelect_SetupModelMatrix` defined between them and inlined into
+    Update; Update matched after declaring its three matrices
+    `scale, rotation, translation`.
+  - Named pool entries (FLOAT_ARROW_SCALE and the like in symbols.txt) are
+    literals too; replace them before own_pool, which refuses a named label.
+    Exception: `(int)FLOAT_NAMCAM_LEFT` in clFlowNamcam converts at run time
+    (fctiwz), which a literal folds away, so those four stay data defined in
+    the unit. clFlowNamcam still fails: the target pools 240, 0.0, 1.0 right
+    after Draw's double, which no function in the file explains.
+  - Not solved: clCSSceneTest (`Draw2D_TextF1(text, ">", 70.0f, 24.0f * (cursor
+    + 1) + 50.0f)` pools 70, 50, 24 before ">"), clCSPartsTARanking (the
+    inline `new Cursor` in both constructors' initialiser lists pools 394
+    after the bodies' 9.0 and 16.0), clFlowEntry (target pool order follows
+    no function order).
+
 ### "padding inside the pool" is not a dead end (2026-12-18)
 
 `tools/own_pool.py` stops with "padding inside the pool at +0x.." when a float
