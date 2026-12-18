@@ -619,7 +619,7 @@ config.libs = [
             Object(Matching, "game/CalcSoundDirection.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/PathManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/model.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/KartAudioChannel.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/KartAudioChannel.c", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/clItemBoxResponder.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"], extab_padding=b""),
             Object(Matching, "game/extlib.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/Mtx4x4_TransposeTo4x3.c", extra_cflags=["-Cpp_exceptions on"]),

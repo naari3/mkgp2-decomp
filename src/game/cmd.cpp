@@ -13,8 +13,6 @@ extern "C" {
 
 extern int WrapInRange(int value, int low, int high);
 extern void DebugPrintf(const char *format, ...);
-extern const char lbl_802EDD58[];
-extern const char lbl_802EDD78[];
 int InputCmd_DetectGesturePattern(InputCmdView *self);
 
 static void InputCmd_ClearSamples(InputCmdView *self) {
@@ -87,7 +85,7 @@ static int ScanAccelAddBrake(InputCmdView *self)
             if (y > 0.7f && z < 0.7f) return 1;
             break;
         default:
-            DebugPrintf(lbl_802EDD58, "cmd.cpp", 0xF1);
+            DebugPrintf("%s %d error switch case error\n", "cmd.cpp", 0xF1);
             return 0;
         }
         if (budget-- < 0) return 0;
@@ -133,7 +131,7 @@ int InputCmd_DetectGesturePattern(InputCmdView *self)
     case JUMP_INPUT_ACCEL_ADD_BRAKE: result = ScanAccelAddBrake(self); break;
     case JUMP_INPUT_DOUBLE_ACCEL: result = ScanDoubleAccel(self); break;
     default:
-        DebugPrintf(lbl_802EDD78, "cmd.cpp", 0x8E);
+        DebugPrintf("%s %d error type not found\n", "cmd.cpp", 0x8E);
         result = ScanAccelAndBrake(self);
         break;
     }

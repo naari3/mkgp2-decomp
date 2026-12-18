@@ -312,7 +312,6 @@ extern "C" const float lbl_806D2980;
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 extern "C" unsigned int jumptable_803F99E0[];
 extern "C" unsigned int jumptable_803F9A08[];
-extern "C" unsigned int lbl_802EDD98[];
 
 
 /* Reset callbacks use the enclosing steering state and its output at +0x48. */
@@ -426,7 +425,7 @@ no_reset_delay:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected_delay;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_delay;
     }
     ok = 1;
 selected_delay:
@@ -477,7 +476,7 @@ no_reset:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected;
     }
     ok = 1;
 selected:
@@ -517,7 +516,7 @@ no_reset:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected;
     }
     ok = 1;
 selected:
@@ -611,7 +610,7 @@ no_reset_split:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected_split;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_split;
     }
     ok = 1;
 selected_split:
@@ -685,7 +684,7 @@ no_reset_viscosity:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected_viscosity;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_viscosity;
     }
     ok = 1;
 selected_viscosity:
@@ -730,7 +729,7 @@ no_reset_uniform:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected_uniform;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_uniform;
     }
     ok = 1;
 selected_uniform:
@@ -773,7 +772,7 @@ no_reset_vibrate_sub:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected_vibrate_sub;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_vibrate_sub;
     }
     ok = 1;
 selected_vibrate_sub:
@@ -838,7 +837,7 @@ no_reset_vibrate:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected_vibrate;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_vibrate;
     }
     ok = 1;
 selected_vibrate:
@@ -891,7 +890,7 @@ no_reset_lock:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf((const char *)lbl_802EDD98); ok = 0; goto selected_lock;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_lock;
     }
     ok = 1;
 selected_lock:

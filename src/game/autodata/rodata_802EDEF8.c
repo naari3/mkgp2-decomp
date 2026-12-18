@@ -5,16 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct SoundVolumePan_Update_rodata_802EDD30_Pool {
-    int i_000[3];
-    char s_00C[12];
-    char s_018[12];
-    int i_024;
-} SoundVolumePan_Update_rodata_802EDD30_Pool;
-
-
 /* 8-aligned in the original: probably the first object of a TU */
 const char lbl_802EDEF8[] __attribute__((aligned(8))) = "before bind is no unbind\n";
 const char lbl_802EDF14[] = "error id\n";

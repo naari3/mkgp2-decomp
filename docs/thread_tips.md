@@ -2305,3 +2305,18 @@ cmd.cpp, nsEffectSpeed.cpp -> ef_speed.cpp; SceneRender.cpp -> callback.cpp
 by analogy (ASSUMED). Still to rename: ShadowBillboard.c is playcamera.cpp
 (needs its C parts wrapped first), auto_ONKARTHIT_block.c is car.cpp,
 clFlowCourse.cpp is flow_course.cpp and csAnim.c is csAnim.cpp (other lanes).
+
+### An autodata string right before a unit's .rodata is usually that unit's
+
+`rodata_802EDD30.c` held three things that each belonged to a neighbour:
+the second zero vector of KartAudioChannel.c plus two format strings no code
+uses (a dropped debug print, written back as ASSUMED; the file needs `-rostr`
+for them), the two error strings of cmd.cpp, and the one error string of
+EffectSteering.c. Signs to look for: the autodata range touches the unit's
+own `.rodata` range, and the code reaches the string through an
+`extern ... lbl_XXXX[]`. A `"#align4": ".rodata"` key in
+`tools/extab_user_renames.json` is the same thing seen from the other side:
+it was only there because the unit's first string had been cut off, and it
+must go when the string comes back. Removing a declaration shifts every
+`@N`; stale non-extab `@N` keys (jump tables, RTTI strings) then rename the
+wrong objects, so delete them (they are cosmetic) before `extab_renumber`.
