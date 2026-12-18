@@ -15,8 +15,8 @@ extern PlayStats g_playStats;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern PlayerData g_playerData;
-extern unsigned char g_playStatsEnabled; /* stats enabled */
-extern int g_playStatsFinishRank; /* finish rank */
+unsigned char g_playStatsEnabled = 1;
+int g_playStatsFinishRank = -1;
 extern int g_playStatsSinglePlayJoins;
 extern int g_gameMode;
 extern int g_ccClass;
@@ -265,8 +265,6 @@ void PlayStats_IncVsPeerCount(void) {
 #include "game/types/PlayStats.h"
 
 extern PlayStats g_playStats;
-extern unsigned char g_playStatsEnabled; /* stats enabled */
-extern int g_playStatsFinishRank;
 extern int g_playStatsSinglePlayJoins;
 extern unsigned char g_allCups3rdCounted0;
 extern unsigned char g_allCupsFinalCounted0;
@@ -463,7 +461,6 @@ extern unsigned char g_allCups3rdCounted2;
 extern unsigned char g_allCupsFinalCounted2;
 extern int g_playStatsSinglePlayJoins;
 extern int g_playSessionStartSeconds; /* session start seconds */
-extern int g_playStatsFinishRank;
 extern int g_gameMode;
 
 int DailyClock_GetCurrentSeconds(void *clock);
@@ -679,7 +676,6 @@ void PlayStats_ShutdownStub(void) {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern char g_operationClock[];
-extern unsigned char g_playStatsEnabled;
 extern void *g_playStatsClock;
 extern unsigned char g_playSessionActive;
 extern int g_playSessionStartSeconds;

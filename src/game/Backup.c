@@ -34,8 +34,8 @@ extern const float lbl_806D2EB4; /* 599.999f */
 extern const wchar *g_defaultHiScoreNames[9];
 extern const int Backup_ClearHiScores_rodata_8031128C[9];
 extern OperationClockState g_operationClock;
-extern unsigned char g_scheduleGateReload;
-extern unsigned char g_scheduleGateValue;
+unsigned char g_scheduleGateReload = 1;
+unsigned char g_scheduleGateValue = 1;
 
 extern void AmCoin_GetStats(CoinCounters *out);
 extern void *memset(void *dst, int c, unsigned long n);

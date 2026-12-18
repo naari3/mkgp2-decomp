@@ -9894,6 +9894,18 @@
   "src/game/PlayStats.c": {
     "@601": "@etb_80009280",
     "@602": "@eti_80021D4C",
+    "@826": "@etb_80009288",
+    "@827": "@eti_80021D58",
+    "@836": "@etb_80009290",
+    "@837": "@eti_80021D64",
+    "@844": "@etb_80009298",
+    "@845": "@eti_80021D70",
+    "@851": "@etb_800092A0",
+    "@852": "@eti_80021D7C",
+    "@857": "@etb_800092A8",
+    "@858": "@eti_80021D88",
+    "@868": "@etb_800092B0",
+    "@869": "@eti_80021D94",
     "@881": "@etb_800092B8",
     "@882": "@eti_80021DA0"
   },
@@ -10177,7 +10189,6 @@
     "TexMgr_SetTexture_p22": "TexMgr_SetTexture",
     "fn_801F93EC_p22": "TexMgr_SetPos",
     "fn_801F8A34_p22": "TextRenderer_Draw",
-    "lbl_806CEFC8_p23": "PCBCheckRecv_data_806CEFC8",
     "lbl_806D11AC_p23": "PCBComm_Init_bss_806D11AC",
     "lbl_806D11A0_p23": "g_ringWriteIdx",
     "lbl_806D1188_p23": "PCBCheckRecv_bss_806D1188",
@@ -11189,5 +11200,9 @@
     "@253": "@eti_800207D4",
     "@257": "@etb_800075F4",
     "@258": "@eti_800207E0"
+  },
+  "src/game/OSAlloc_Game.c": {
+    "@98": "@etb_800092E8",
+    "@99": "@eti_80021DE8"
   }
 }
