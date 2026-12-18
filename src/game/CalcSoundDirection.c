@@ -1,4 +1,4 @@
-/* Course BGM direction, 0x80064D2C..0x80064F58: the pan and volume of the
+/* Course BGM direction, 0x80064D28..0x80064F58: the pan and volume of the
  * course's positional BGM from the kart's place on the path, and the load
  * and release of the course BGM blob. */
 #include "game/types/PathEntry.h"
@@ -25,6 +25,17 @@ extern double atan2(double, double);
 extern void MemoryManager_Free(void *p);
 extern char *GetCourseBgmFilePath(void);
 extern int *DVDFile_LoadSync(char *path);
+
+/* ASSUMED to be this file's first function: a global render hook without
+ * arguments, empty in this build, that the race scenes call each frame
+ * between the collision and item passes; it stands right before
+ * CalcSoundDirection (a debug drawing of the BGM direction would fit). The
+ * file before it ends with its header functions. No exception table entry. */
+#pragma push
+#pragma exceptions off
+void NoopRenderHook_Pending_80064d28(void) {
+}
+#pragma pop
 
 float CalcSoundDirection(void *kart, void *path, float *outVolume, int index) {
     float out[3];
