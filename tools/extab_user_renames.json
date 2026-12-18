@@ -7420,7 +7420,7 @@
     "@38": "lbl_8049A228",
     "@39": "lbl_8039981C"
   },
-  "src/game/RankDispControls_tail.cpp": {
+  "src/game/clRnkDisp.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "Set__14clFloatCounterFffs": "Tween_Set",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor",

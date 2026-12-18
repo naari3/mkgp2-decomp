@@ -4610,7 +4610,7 @@ game/RaceHudDraw.cpp:
 	.data       start:0x804EEC98 end:0x804EECD0
 	.sdata      start:0x806D08D0 end:0x806D08E0
 
-game/RankDispControls_tail.cpp:
+game/clRnkDisp.cpp:
 	extab       start:0x8001DC50 end:0x8001DD64
 	extabindex  start:0x8002B430 end:0x8002B46C
 	.text       start:0x802494BC end:0x80249E0C
