@@ -2695,11 +2695,12 @@ piece of the port's C++ ABI bridge) and from typed members.
 
 - Address-named functions at 0x80180000 and up (lane 3, 2026-12-04): the
   58 dtor_ are named after the mangled destructors their units map to them,
-  13 fn_ by their callers. Left as they are, the evidence being too thin:
-  fn_801EC754 (a second getter of clEnemyRunInterface's `yaw`, next to
-  PhysicsState_GetYaw) and its only caller fn_801E6CFC (ThinkBoxCreate stores
-  the result in AIItemSlot `speed`, so the field name may be wrong), and
-  fn_802D47E8 (HSD initialize.c, an empty check of current_render_pass).
+  13 fn_ by their callers. PhysicsState_GetYawF (ex fn_801EC754, a second
+  getter of clEnemyRunInterface's `yaw`, next to PhysicsState_GetYaw) and its
+  only caller AI_GetYawF (ex fn_801E6CFC; ThinkBoxCreate stores the result in
+  AIItemSlot `speed`, so that field name may be wrong) carry ASSUMED names
+  (lane 2, 2026-12-18). Left as it is: fn_802D47E8 (HSD initialize.c, an
+  empty check of current_render_pass).
 
 - Fakematch retries, lane 3 (2026-12-04, marks at 0x80180000 and up; lane 1
   has the rest). Landed: ISESlot (auto_inline pragma -> unit flag
