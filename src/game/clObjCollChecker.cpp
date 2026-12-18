@@ -225,10 +225,21 @@ void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b) 
 
 extern "C" void CollisionMgr_Render(void) {}
 
+/* Clears the last test's result. Parsed before Update, so its zero vector
+ * is the first object of the unit's .rodata and Update's own is the second. */
+static inline void ClearHit(CollisionObject *o) {
+    Vec zero = {0.0f, 0.0f, 0.0f};
+    o->hit = 0;
+    o->depth = 0.0f;
+    o->normal = zero;
+    o->contact = zero;
+    o->other = 0;
+}
+
 void clObjCollChecker::Update() {
     PtrVec *v = lists;
     for (int i = 0; i < 2; i++, v++) {
-        Vec zero = lbl_803C2814;
+        Vec zero = {0.0f, 0.0f, 0.0f};
         for (CollisionObject **p = v->begin(); p != v->end(); p++) {
             for (CollisionObject *o = *p; o; o = o->next) {
                 o->hit = 0;
@@ -312,12 +323,7 @@ CollisionObject::CollisionObject(int type, int field2C) {
     rot.x = 0.0f;
     rot.y = 0.0f;
     rot.z = 0.0f;
-    Vec zero = lbl_803C2808;
-    hit = 0;
-    depth = 0.0f;
-    normal = zero;
-    contact = zero;
-    other = 0;
+    ClearHit(this);
 }
 
 static inline CollisionObject **PtrCopy(CollisionObject **first, CollisionObject **last, CollisionObject **out) {
