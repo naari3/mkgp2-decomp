@@ -25,9 +25,12 @@
 inline TextManager::~TextManager() {}
 
 extern "C" {
-extern float g_itemViewerColorR;
-extern float g_itemViewerColorG;
-extern float g_itemViewerColorB;
+#pragma push
+#pragma explicit_zero_data on
+float g_itemViewerColorR = 0.0f;
+float g_itemViewerColorG = 0.0f;
+float g_itemViewerColorB = 0.0f;
+#pragma pop
 extern const char lbl_806DC1E8[2];
 extern const char lbl_806DC218[8];
 void *ItemRes_LookupByKey_Thunk(int key);

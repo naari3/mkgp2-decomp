@@ -3196,7 +3196,6 @@
     "@584": "@eti_8002BA60"
   },
   "src/game/ItemViewer.cpp": {
-    "#align4": ".sdata",
     "__dt__12clItemViewerFv": "clItemViewer_dtor",
     "__RTTI__16clSceneInterface": "data_804F2110_data_806D0A7C",
     "__RTTI__12clItemViewer": "data_804F2110_data_806D0A84",
@@ -4404,7 +4403,6 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clDNStartDino.cpp": {
-    "#align4": ".sdata",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__16clMapAnimManagerFv": "clMapAnimManager_Ctor",
