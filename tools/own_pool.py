@@ -205,7 +205,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     # and clSpriteViewer.cpp lost 4 bytes that way)
     ext = sorted((v, z) for n, v, shndx, info, z in o.symsz if shndx == sd and z)
     for (v, z), (v2, z2) in zip(ext, ext[1:]):
-        if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld would close it)' % (v + z)
+        if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld closes it unless the rename entry has "#preserve_comment": "1"; rerun with OWN_POOL_PADOK=1 and add that key)' % (v + z)
     used = set(info >> 8 for off, info, add in o.relocs('.text'))
     for i, (n, v, shndx, info) in enumerate(o.syms):
         if shndx == sd and n and (info & 0xF) == 1 and i not in used:

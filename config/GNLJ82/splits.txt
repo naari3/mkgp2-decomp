@@ -331,15 +331,13 @@ game/LakituStart.cpp:
 	.text       start:0x8003D2FC end:0x8003DCD4
 	.sdata2     start:0x806D2510 end:0x806D2540
 
-game/autodata/sdata2_806D2540.c:
-	.sdata2     start:0x806D2540 end:0x806D2660
-
 game/KartItem.c:
 	extab       start:0x800060F0 end:0x80006688
 	extabindex  start:0x8001FD00 end:0x8001FFA0
 	.text       start:0x8003DCD4 end:0x80045E20
 	.rodata     start:0x802E9F80 end:0x802EAF00
 	.data       start:0x803F5928 end:0x803F5C24
+	.sdata2     start:0x806D2540 end:0x806D2660
 
 game/autodata/rodata_802EAF00.c:
 	.rodata     start:0x802EAF00 end:0x802EAF10
@@ -893,15 +891,16 @@ game/CreditMgr.c:
 	.sbss       start:0x806D1178 end:0x806D117C
 	.sdata2     start:0x806D30A8 end:0x806D3148
 
-game/autodata/sdata2_806D3148.c:
-	.sdata2     start:0x806D3148 end:0x806D31C8
-
 game/PCBCheck.c:
 	extab       start:0x80008D0C end:0x80008E3C
 	extabindex  start:0x800217E8 end:0x80021920
 	.text       start:0x8008299C end:0x80086A0C
 	.rodata     start:0x80311E38 end:0x803123B0
 	.bss        start:0x805A5EC0 end:0x805AC290
+	.sdata2     start:0x806D3148 end:0x806D31A8
+
+game/autodata/sdata2_806D31A8.c:
+	.sdata2     start:0x806D31A8 end:0x806D31C8
 
 game/autodata/rodata_803123B0.c:
 	.rodata     start:0x803123B0 end:0x80312810
@@ -2980,9 +2979,6 @@ game/misc3d/RainScreen.cpp:
 	.text       start:0x8018D64C end:0x8018D968
 	.sdata2     start:0x806D93E8 end:0x806D93F0
 
-game/autodata/sdata2_806D93F0.c:
-	.sdata2     start:0x806D93F0 end:0x806D9420
-
 game/objview/clRBBubble.cpp:
 	extab       start:0x80011F50 end:0x80011FB4
 	extabindex  start:0x80026F60 end:0x80026F9C
@@ -2990,6 +2986,7 @@ game/objview/clRBBubble.cpp:
 	.rodata     start:0x80377F70 end:0x80378078
 	.data       start:0x80495E50 end:0x80495E80
 	.sdata      start:0x806CFC18 end:0x806CFC30
+	.sdata2     start:0x806D93F0 end:0x806D9420
 
 game/objview/clRBSatellite.cpp:
 	extab       start:0x80011FB4 end:0x80011FC4
@@ -3075,9 +3072,6 @@ game/objview/clWater.cpp:
 	.sdata      start:0x806CFCB0 end:0x806CFCC0
 	.sdata2     start:0x806D9550 end:0x806D9560
 
-game/autodata/sdata2_806D9560.c:
-	.sdata2     start:0x806D9560 end:0x806D95B8
-
 game/objview/clWCBlossom.cpp:
 	extab       start:0x800123E8 end:0x800124B0
 	extabindex  start:0x800272E4 end:0x80027314
@@ -3085,6 +3079,7 @@ game/objview/clWCBlossom.cpp:
 	.rodata     start:0x8037D888 end:0x8037D9E0
 	.data       start:0x80495F98 end:0x80495FC0
 	.sdata      start:0x806CFCC0 end:0x806CFCD0
+	.sdata2     start:0x806D9560 end:0x806D95B8
 
 game/autodata/sdata_806CFCD0.c:
 	.sdata      start:0x806CFCD0 end:0x806CFCD8

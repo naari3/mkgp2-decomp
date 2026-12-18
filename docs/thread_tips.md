@@ -2056,3 +2056,56 @@ pool has constants ahead of the first function that could use them.
   after the constructor's "shadow" string, although Exec's code loads 1e6f
   first. A dropped function can only add entries in front, so something else
   delays the timer's constant; moving the ScopedTimer include does nothing.
+
+### own_pool in 0x80140000..0x801D0000 (lane 3, 2026-12-18)
+
+Done: clFlowTitle_PollEntry, clPacnflower (its pool starts with an 8-byte
+`const float sPacnflowerRot[2]` read through a pointer like sPacnRot),
+clMRAirShip (its JObj assert header aliased mapobject's "jobj.h"/"jobj"
+labels with #defines; plain literals now) and mapobject.
+
+- **New literals renumber `@N` keys that own_pool refuses to carry over**
+  ("rename key @N names a pool object"). Commit the source change on a
+  scratch commit, compile the unit before and after into scratch dirs, map
+  each data `@N` key by (section, offset), apply the map to the unit's json
+  block (text edit, all keys at once), run `extab_renumber.py --write`, then
+  own_pool again. own_pool only runs on a clean tree.
+- **Shift-JIS labels** (`const unsigned char lbl_x[8] = {0x83, 0x79, ...}`)
+  are plain literals in UTF-8 source (`"ページ"`, `"%03d勝"`); sjiswrap
+  converts them. own_pool only handles ASCII, so replace them by hand first.
+- **Open: strings and floats of one call pool in the other order.** In every
+  test here (GC/1.3 to 2.7, with or without `-inline deferred`, variadic or
+  not, float operand in an earlier statement or not) MWCC pools a
+  statement's string literals before its float constants:
+  `Draw(l, "5/5", 388.0f + x, ...)` gives `"5/5", 388.0`. The target pools of
+  clCSSceneCardBrowse and clCSSceneNextRace have the floats first (`388.0,
+  "5/5"`, `436.0, 114.0, "page"`), with identical code. Not solved; most of
+  the remaining "order of literals" failures in this range are this.
+- clCSSceneNextRace: "%s　%s" and "%d00円"; clCSSceneCardBrowse: "ページ",
+  "勝", "敗", "%03d戦", "%03d勝" (also blocked by the order above).
+  RaceVoice.c's `lbl_806D97E8` is a `VoiceList3` local initialiser
+  (`VoiceList3 backList = {{0x26E, 0x26F, 0x270}};` in the `default:` block
+  matches the text), but the target pool has it first and 8.0f right after
+  1000.0f, so the file's function order differs from the original.
+- clItemboxCheck_FindWithinRadiusXZ with literals swaps the registers of the
+  hoisted 0.0f and pos->z (f29/f30); no declaration or assignment order of
+  the four locals fixes it.
+- CourseMarker.cpp: the target pool begins 1.0f, 0.0f (the constructor's
+  clNormal3D_SetScale arguments, reversed) although the constructor is after
+  Draw and Update in the text; not explained.
+
+### "padding inside the pool" is not a dead end (2026-12-18)
+
+`tools/own_pool.py` stops with "padding inside the pool at +0x.." when a float
+is followed by a double (4 bytes of alignment between them) and the target
+has that gap too. The gap only closes at link because the rename step
+rewrites the symbol table and drops the double's alignment record. Run with
+`OWN_POOL_PADOK=1`, then add `"#preserve_comment": "1"` as the first key of
+the unit's entry in tools/extab_user_renames.json (PCBCheck.c, KartItem.c).
+
+KartItem.c with literals: `obj->turnTransition + 0.1f` loads the constant
+before the member; the target loads the member first. A local
+`float step = 0.1f;` (next to the `float limit` that was already there)
+gives the target order. Same for `obj->turnBlend + 0.045f`. PCBCheck.c had
+leftover `#define lbl_X lbl_X` aliases from old merges; they only blocked the
+tool.
