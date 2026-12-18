@@ -84,10 +84,12 @@ def fix_unit(src, renames):
                     raw_at[(sec, off)] = (size, name)
         raw_names = by_name(raw)
     tgt = by_name(target)
-    result = {}
-    for k, v in new_ext.items():
-        if not (E.is_anon(k) and not v.startswith(("@etb_", "@eti_"))):
-            result[k] = v
+    is_data = lambda k, v: E.is_anon(k) and not v.startswith(("@etb_", "@eti_"))
+    # extab_renumber's mapping can drop a data key whose number an extab
+    # entry now has, so the data keys come from the old block.
+    result = {k: v for k, v in new_ext.items() if not is_data(k, v)}
+    for k, v in old.items():
+        if not is_data(k, v):
             continue
         name = v.split(":", 1)[1] if v.startswith(("global:", "active:", "extern:")) else v
         if v.startswith("extern:"):
@@ -112,7 +114,19 @@ def fix_unit(src, renames):
     # whose number moved, would lose a rename: leave such units alone.
     if any(v.startswith("extern:") for k, v in old.items() if E.is_anon(k)) and result != old:
         return None, "has extern: @N keys"
-    lost = set(old.values()) - set(result.values())
+    # An extab entry extab_renumber could not tie to a function: place it by
+    # its offset in the extab/extabindex section, like the data above.
+    have = set(result.values())
+    for k, v in old.items():
+        if E.is_anon(k) and v.startswith(("@etb_", "@eti_")) and v not in have and v in tgt:
+            sec, off, size = tgt[v]
+            hit = raw_at.get((sec, off))
+            if hit is not None and hit[1] not in result and (not size or hit[0] == size):
+                result[hit[1]] = v
+    # A value the target object does not have (an extab entry of a function
+    # that moved to another unit) may go.
+    strip = lambda v: v.split(":", 1)[1] if v.startswith(("global:", "active:")) else v
+    lost = {v for v in old.values() if strip(v) in tgt or v.startswith("extern:")} - set(result.values())
     if lost:
         return None, f"would lose {sorted(lost)[:3]}"
     return result, problems
