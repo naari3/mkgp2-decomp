@@ -40,9 +40,12 @@ extern "C" {
 extern int g_cupId;
 extern int g_gameMode;
 extern float g_randTable64[64];
-extern float g_dnStartDinoFireDirX;
-extern float g_dnStartDinoFireDirY;
-extern float g_dnStartDinoFireDirZ;
+#pragma push
+#pragma explicit_zero_data on
+float g_dnStartDinoFireDirX = -1.0f;
+float g_dnStartDinoFireDirY = 0.0f;
+float g_dnStartDinoFireDirZ = 0.0f;
+#pragma pop
 extern float g_randTable48[48];
 extern const float lbl_806DB508;
 extern const float lbl_806DB50C;

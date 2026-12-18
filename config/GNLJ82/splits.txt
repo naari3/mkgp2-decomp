@@ -4069,9 +4069,6 @@ game/clDNStartCamera.cpp:
 game/autodata/sdata2_806DB500.c:
 	.sdata2     start:0x806DB500 end:0x806DB680
 
-game/autodata/sdata_806D05D0.c:
-	.sdata      start:0x806D05D0 end:0x806D05DC
-
 game/clDNStartDino.cpp:
 	extab       start:0x8001BD48 end:0x8001BE64
 	extabindex  start:0x8002A7DC end:0x8002A824
@@ -4079,7 +4076,7 @@ game/clDNStartDino.cpp:
 	.ctors      start:0x802E8950 end:0x802E8954
 	.rodata     start:0x803D0DB0 end:0x803DA278
 	.data       start:0x804EE0E0 end:0x804EE110
-	.sdata      start:0x806D05DC end:0x806D05F0
+	.sdata      start:0x806D05D0 end:0x806D05F0
 
 game/autodata/sdata_806D05F0.c:
 	.sdata      start:0x806D05F0 end:0x806D0608
@@ -4548,16 +4545,13 @@ game/HudManager.cpp:
 	.data       start:0x804F2060 end:0x804F2110
 	.sdata      start:0x806D0A30 end:0x806D0A70
 
-game/autodata/sdata_806D0A70.c:
-	.sdata      start:0x806D0A70 end:0x806D0A7C
-
 game/ItemViewer.cpp:
 	extab       start:0x8001F184 end:0x8001F218
 	extabindex  start:0x8002BA6C end:0x8002BAB4
 	.text       start:0x80254398 end:0x80255000
 	.rodata     start:0x803F1208 end:0x803F13B8
 	.data       start:0x804F2110 end:0x804F2160
-	.sdata      start:0x806D0A7C end:0x806D0A90
+	.sdata      start:0x806D0A70 end:0x806D0A90
 
 game/autodata/sdata_806D0A90.c:
 	.sdata      start:0x806D0A90 end:0x806D0A98
