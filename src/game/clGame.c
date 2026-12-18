@@ -4780,7 +4780,7 @@ void *g_raceCamera; /* 806D128C */
 unsigned char g_autoAccelerate; /* 806D1290 */
 int g_gameMode; /* 806D1294 */
 int g_roundIndex; /* 806D1298 */
-int lbl_806D129C; /* 806D129C */
+int g_battleLoadDone; /* 806D129C: 1 once the battle scene is loaded; sent to the other cabinets */
 unsigned char PCBComm_BuildBroadcastSlot_bss_806D12A0; /* 806D12A0 */
 int g_localPcbRole; /* 806D12A4 */
 float PCBComm_BuildBroadcastSlot_bss_806D12A8; /* 806D12A8 */

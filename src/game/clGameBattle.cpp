@@ -158,7 +158,7 @@ extern CarObject* g_carObjects[];
 extern ItemSelect* g_itemSelects[];
 extern int g_carPathIds[];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
-extern int g_itemChoiceMode, lbl_806D129C;
+extern int g_itemChoiceMode, g_battleLoadDone;
 extern unsigned char g_vsRandSeed[4];
 extern int g_vsKartSlot, g_vsSyncPhase, lbl_806D1050, g_kartStartSlot;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
@@ -250,7 +250,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("start battle load!");
     HSD_RandSeedPtr = (unsigned int *)g_vsRandSeed;
     *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1B];
-    lbl_806D129C = 0;
+    g_battleLoadDone = 0;
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
     TransitionEffect_GetOrCreate();
@@ -449,7 +449,7 @@ void VSMode_Init(void* self_)
     CourseBgm_Load();
     if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
     SetResourceLoadingFlag(1);
-    lbl_806D129C = 1;
+    g_battleLoadDone = 1;
     g_raceFrameCounterLo2digits = 0;
     switch (g_cupId) {
     case 1: PreloadEffectResources(1); break;
@@ -513,7 +513,7 @@ void VSMode_Init(void* self_)
 #include "game/Scene_801638B4Private.h"
 extern "C" {
 extern WeatherSystem *g_weatherSystem;
-extern int g_currentSceneState, lbl_806D129C;
+extern int g_currentSceneState, g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 extern HSD_LObj *g_vsShadowLight;
 
@@ -533,7 +533,7 @@ void HitMessageOverlay_Destroy();
 }
 clGameBattle::~clGameBattle() {
     VoiceSystem_Shutdown();
-    lbl_806D129C = 0;
+    g_battleLoadDone = 0;
     if (g_currentSceneState != 0x2a) {
         if (g_weatherSystem) {
             delete g_weatherSystem;

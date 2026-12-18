@@ -82,7 +82,7 @@ extern BackupData g_backupData;
 extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
 extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_806D12AE, g_isPcbHost;
 extern unsigned char g_roundItemChoices[3];
-extern int g_localPcbRole, lbl_806D129C, g_currentSceneState;
+extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
 extern unsigned int g_syncCupId;
 extern int lbl_806D12BC;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
@@ -113,7 +113,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->header.bytes.first.host = g_isCommHost;
     slot->header.bytes.first.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12A0;
     slot->header.bytes.state.active = 1;
-    slot->header.bytes.state.flag5 = lbl_806D129C;
+    slot->header.bytes.state.flag5 = g_battleLoadDone;
     PCB_HDR_SET_SCENE(slot->header, g_currentSceneState);
     slot->header.bytes.state.raceEnded = g_raceEnded;
     slot->header.bytes.state.entryPressed = g_pcbEntryPressed;
