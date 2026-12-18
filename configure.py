@@ -788,7 +788,7 @@ config.libs = [
             Object(Matching, "game/clFlowNamcam.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
             Object(Matching, "game/clFlowCup.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/YamanaScene_Create.c"),
-            Object(Matching, "game/NamCam.c", extab_padding=b""),
+            Object(Matching, "game/NamCam.c", extab_padding=b"", extra_cflags=["-rostr", "-inline deferred,noauto"]),
             Object(Matching, "game/WarpZoneVector_Insert.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr", "-inline noauto,deferred", "-sym on"]),
             Object(Matching, "game/WarpDashMgr.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/WarpZone_Dtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
@@ -1715,7 +1715,6 @@ DATA_ALIGN4_TUS = [
     "game/ContinueSceneTick",
     "game/Item_KannsyakuDama",
     "game/ItemUseStats",
-    "game/NamCam",
     "game/KartItemRender",
     "game/Item_GunyaGummi",
     "game/ItemObject_Tick",
@@ -1754,6 +1753,7 @@ def _inject_data_align4_tus() -> None:
 # (e.g. shared dtors). Dropping .comment would lose MWLD's weak flags, so
 # only the .data alignment inside .comment and the section header is pinned.
 DATA_ALIGN4_WEAK_TUS = [
+    "game/NamCam",
     "game/mapobject/clMiyazaki",
     "game/SceneRoleTransitions",
     "game/ContinueScene",

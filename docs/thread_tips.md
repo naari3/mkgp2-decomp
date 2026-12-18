@@ -3004,3 +3004,24 @@ linker removes it from .text and only the constants remain.
 - Splitting an autodata file by hand: every part needs the `#include`s and
   the `extern` block of the original; the range in the first comment line is
   only text.
+
+## NamCam.c owns its messages (2026-12-18)
+
+- .rodata 0x802EB4E0..0x802EBA14, autodata rodata_802EB4E0.c gone. This
+  finishes the "NamCam.c, tried and not landed" note above: functions last
+  to first, `-rostr -inline deferred,noauto`, every `strings + offset` a
+  literal, `char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";` in
+  NamCam_GetImageHandle.
+- The missing piece was a dropped function: an ASSUMED blocking fetch
+  defined behind NamCam_GetImageHandle (so generated just before it) with a
+  second request array and the four "ERROR ..." messages in the order
+  Socket, Connect, Send, Receive. It explains both the second copy of the
+  request text and the four messages standing in front of GetImageHandle's
+  other ones.
+- A unit in `DATA_ALIGN4_TUS` (configure.py) loses its `.comment` section,
+  and mwld then keeps every function of that object, also the ones nobody
+  calls: main.dol grows by the dropped function. A unit that needs a dropped
+  function goes into `DATA_ALIGN4_WEAK_TUS` instead (alignment pinned,
+  `.comment` kept). That is why the old attempt saw "the linker keeps it".
+- Exception tables do not keep a function alive: shadow.cpp's and this
+  unit's dropped functions have an extab pair of their own.
