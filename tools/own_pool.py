@@ -370,7 +370,7 @@ def rewrite(files, names, sizes, name2addr, rd):
         if not re.search(r'\b%s\b' % n, alltext): continue
         # defined in the unit by hand (a table the unit's pool holds in
         # front of its literals): nothing to rewrite
-        if re.search(r'^(?![ \t]*extern\b)[^;\n]*\b%s\b\s*(\[[^\]]*\])?\s*=' % n, alltext, re.M):
+        if re.search(r'^[^;\n]*\bconst\b[^;\n]*\b%s\b\s*(\[[^\]]*\])?\s*=' % n, alltext, re.M):
             defined.add(n); DEFINED.add(n); continue
         m = re.search(r'\bextern\s+(?:"C"\s+)?(?:(?:const|volatile|static)\s+)*(%s|%s|%s)\s+(?:const\s+)?[^;(){}]*?\b%s\b\s*(\[[^\]]*\])?' % (FL, DB, CH, n), alltext)
         if not m:
@@ -397,7 +397,7 @@ def rewrite(files, names, sizes, name2addr, rd):
             if arr: array[n] = [one(k) for k in range(sizes[n] // w)]
             else: scalar[n] = one(0)
     if bad: return 'declared as something else than float, double or an ASCII string: ' + ' '.join(bad[:4]), False
-    known = set(scalar) | set(array) | set(fview) | defined
+    known = set(scalar) | set(array) | set(fview)
     VIEW = r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*(\w+)\s*\)?\s*\)'
     vmac = [m.group(1) for m in re.finditer(r'#\s*define\s+(\w+)\((\w+)\)\s+' + VIEW, alltext) if m.group(2) == m.group(3)]
     for f, src in srcs.items():
@@ -417,6 +417,7 @@ def rewrite(files, names, sizes, name2addr, rd):
                 src = re.sub(r'\b%s\(\s*%s\s*\)' % (re.escape(mac), L), lambda m: fview[m.group(1)], src)
             src = re.sub(r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*%s\s*\)?\s*\)' % L, lambda m: fview[m.group(1)], src)
             src = re.sub(r'\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*%s\b' % L, lambda m: fview[m.group(1)], src)
+        for n, vals in array.items():
             src = re.sub(r'\b%s\s*\[\s*(\d+)\s*\]' % n, lambda m: vals[int(m.group(1))] if int(m.group(1)) < len(vals) else m.group(0), src)
         src = re.sub(r'\blbl_[0-9A-F]{8}\b', lambda m: scalar.get(m.group(0), m.group(0)), src)
         src = re.sub(r'\((?:const )?char \*\)\s*(?=")', '', src)
