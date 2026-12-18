@@ -881,9 +881,9 @@ typedef struct RaceEntry {
     unsigned char announced; /* 0x64 */
     unsigned char pad65[0x3];
 } RaceEntry;
-extern float *KartDriver_GetKartRootMtx_p3(KartDriver *kart);
+extern float *KartDriver_GetKartRootMtx(KartDriver *kart);
 int RaceVoice_EntryCrossedSegment(Seg *s, RaceEntry *entry) {
-float *m = KartDriver_GetKartRootMtx_p3(entry->kart);
+float *m = KartDriver_GetKartRootMtx(entry->kart);
 float px = m[3];
 float pz = m[11];
 float qx = entry->lastX;
@@ -4675,7 +4675,7 @@ extern const float lbl_806D9804, lbl_806D9808;
 
 
 extern unsigned char IsRaceStarted(void), RaceAnnouncer_TickAndEnqueue(void), VoiceEvent_PushRace(void), RaceVoice_CheckGoalTrigger_p50(void);
-extern float *KartDriver_GetKartRootMtx_p50(KartDriver *);
+extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern PcbSyncSnapshot *SyncSlot_GetHostSend_p50(void);
 extern unsigned char ClStream_IsActive(int);
 extern void ClStream_Stop(int);
@@ -4866,7 +4866,7 @@ TICK_PENDING.pendingFlag = 0;
 for (k = 0; k < 8; entries++, k++) {
 entry = entries;
 if (entry->id != -1) {
-float *matrix = KartDriver_GetKartRootMtx_p50(entry->kart);
+float *matrix = KartDriver_GetKartRootMtx(entry->kart);
 entry->lastX = matrix[3];
 entry->lastZ = matrix[11];
 entry->present = 0;

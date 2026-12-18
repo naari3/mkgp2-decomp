@@ -6800,7 +6800,6 @@
     "@2861": "@etb_8000961C"
   },
   "src/game/voice/RaceVoice.c": {
-    "KartDriver_GetKartRootMtx_p3": "KartDriver_GetKartRootMtx",
     "RaceVoice_EntryCrossedSegment_p11": "RaceVoice_EntryCrossedSegment",
     "RaceVoice_EntryCrossedSegment_p14": "RaceVoice_EntryCrossedSegment",
     "RaceVoice_FindEntryByPlayer_p14": "RaceVoice_FindEntryByPlayer",
@@ -6829,7 +6828,6 @@
     "g_raceRankingPathObject_p50": "g_raceRankingPathObject",
     "g_bgmStateTimeHi_p50": "g_bgmStateTimeHi",
     "RaceVoice_CheckGoalTrigger_p50": "RaceVoice_CheckGoalTrigger",
-    "KartDriver_GetKartRootMtx_p50": "KartDriver_GetKartRootMtx",
     "SyncSlot_GetHostSend_p50": "SyncSlot_GetHostSend",
     "fn_80194AE0_p50": "ClStream_SetVolume",
     "RaceVoice_TickItemAttackCall_p50": "RaceVoice_TickItemAttackCall",
