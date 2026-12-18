@@ -1579,7 +1579,7 @@ game/GabyouItemUpdate.cpp:
 	.data       start:0x80421710 end:0x80421738
 
 game/autodata/rodata_8032FA10.c:
-	.rodata     start:0x8032FA10 end:0x8032FA74
+	.rodata     start:0x8032FA10 end:0x8032FA38
 
 game/KartImpactRingItem_Update.c:
 	extab       start:0x8000B69C end:0x8000B6A4
@@ -1596,6 +1596,7 @@ game/ShellItem.c:
 	extab       start:0x8000B6C4 end:0x8000B6E4
 	extabindex  start:0x80023F3C end:0x80023F6C
 	.text       start:0x800F4C28 end:0x800F5B7C
+	.rodata     start:0x8032FA38 end:0x8032FA48
 	.data       start:0x80421760 end:0x80421788
 
 game/PowItem.c:
@@ -1608,6 +1609,7 @@ game/BombItem_Active.c:
 	extab       start:0x8000B6FC end:0x8000B70C
 	extabindex  start:0x80023F90 end:0x80023FA8
 	.text       start:0x800F6F54 end:0x800F7AFC
+	.rodata     start:0x8032FA48 end:0x8032FA74
 	.data       start:0x804217B0 end:0x804217D8
 
 game/TornadoItem.c:

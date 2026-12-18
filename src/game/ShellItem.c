@@ -105,7 +105,7 @@ extern const float lbl_806D6174;
 
 /* --- extern decls: other data --- */
 extern int g_ccClass;
-extern unsigned int ShellItem_TickActive_rodata_8032FA38[];
+static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
 
 void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -335,7 +335,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             if (sub->homing != 0) {
                 Mtx44_GetTranslation_RowMajor((float *)&kartPos,
                                               KartDriver_GetKartRootMtx(sub->homing));
-                relPos = *(Vec *)ShellItem_TickActive_rodata_8032FA38;
+                relPos = sZeroVec;
                 relPos.x = kartPos.x - self->position.x;
                 relPos.z = kartPos.z - self->position.z;
                 dist = Vec3_HorizontalMagnitude((float *)&relPos);
