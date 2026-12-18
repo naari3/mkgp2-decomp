@@ -4498,17 +4498,13 @@ game/ItemViewer.cpp:
 	.sdata      start:0x806D0A70 end:0x806D0A90
 	.sdata2     start:0x806DC1E8 end:0x806DC260
 
-game/autodata/sdata_806D0A90.c:
-	.sdata      start:0x806D0A90 end:0x806D0A98
-
-game/autodata/rodata_803F13B8.c:
-	.rodata     start:0x803F13B8 end:0x803F141C
-
 game/acLib.cpp:
 	extab       start:0x8001F218 end:0x8001F240
 	extabindex  start:0x8002BAB4 end:0x8002BAF0
 	.text       start:0x80255000 end:0x802557C0
+	.rodata     start:0x803F13B8 end:0x803F141C
 	.bss        start:0x80679E28 end:0x80679F00
+	.sdata      start:0x806D0A90 end:0x806D0A98
 	.sbss       start:0x806D1AD0 end:0x806D1AD8
 
 dolphin/base/PPCArch.c:
