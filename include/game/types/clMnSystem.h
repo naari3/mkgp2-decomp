@@ -36,7 +36,7 @@ void *Alloc(unsigned long size);
 clMnSetting *clMnSetting_GetInstance(void);
 void clMnCardInfo_Reset(clMnSetting *mgr);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void fn_8011F86C(void);
+void SpriteHandle_TeardownHook(void);
 void SpriteHandle_ResetAll(void);
 void CreditHud_Load(void);
 void ServiceMode_UpdateScheduleGate(void);

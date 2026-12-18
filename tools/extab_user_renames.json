@@ -4252,8 +4252,8 @@
     "extabindex_fn_80121FB4": "@eti_800246E0",
     "extab_dtor_80122068": "@etb_8000BB4C",
     "extabindex_dtor_80122068": "@eti_800246EC",
-    "extab_dtor_80122120": "@etb_8000BC7C",
-    "extabindex_dtor_80122120": "@eti_800246F8",
+    "extab_EffectSlot_dtor": "@etb_8000BC7C",
+    "extabindex_EffectSlot_dtor": "@eti_800246F8",
     "extab_fn_8012215C": "@etb_8000BC9C",
     "extabindex_fn_8012215C": "@eti_80024704",
     "extab_fn_801221D4": "@etb_8000BCBC",
@@ -4357,9 +4357,9 @@
     "__ct__18clItemBoxResponderFPf": "clItemBoxResponder_Ctor",
     "__ct__7DemoCamFPv": "HomingMarker_ctor",
     "__ct__10SceneListAFv": "ObjList_Init",
-    "__dt__10SceneListAFv": "dtor_801578C8",
+    "__dt__10SceneListAFv": "SceneListA_dtor",
     "__ct__8SprListCFv": "CacheList_Init",
-    "__dt__8SprListCFv": "dtor_80157850",
+    "__dt__8SprListCFv": "SprListC_dtor",
     "__ct__9LayerListFv": "CardBrowseList_ctor",
     "__dt__9LayerListFv": "LayerList_dtor",
     "__ct__11clLensFlareFPCcPvff": "__ct__11clLensFlareFPCcP8HSD_JObjff",
@@ -4515,7 +4515,7 @@
   },
   "src/game/SceneLists.cpp": {
     "__ct__4LBufFRC4LBuf": "LBuf_ctor",
-    "__dt__6LGuardFv": "dtor_80157EC0"
+    "__dt__6LGuardFv": "LGuard_dtor"
   },
   "src/game/clDNBress.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -8843,7 +8843,7 @@
     "DrawLevel__8clEzMenuFv": "clEzMenu_DrawLevel",
     "DrawNone__8clEzMenuFv": "clEzMenu_DrawNone",
     "menuSelectRects": "global:lbl_804E4D30",
-    "__dt__10EffectSlotFv": "dtor_80122120",
+    "__dt__10EffectSlotFv": "EffectSlot_dtor",
     "__vt__10FlowFaderI": "__vt__12clIntCounter",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_TimedFree",
@@ -11733,7 +11733,7 @@
   },
   "src/game/HomingMarker.cpp": {
     "__dt__9EffectObjFv": "TPLHolder_dtor",
-    "__dt__10EffectSlotFv": "dtor_80122120",
+    "__dt__10EffectSlotFv": "EffectSlot_dtor",
     "__ct__12EffectHandleFv": "EffectHandle_ctor",
     "__ct__9EffectObjFPCc": "TPLHolder_ctor",
     "__ct__10EffectSlotFv": "G2DNodeDesc_ctor",

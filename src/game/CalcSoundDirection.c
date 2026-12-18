@@ -33,7 +33,7 @@ extern int *DVDFile_LoadSync(char *path);
  * file before it ends with its header functions. No exception table entry. */
 #pragma push
 #pragma exceptions off
-void NoopRenderHook_Pending_80064d28(void) {
+void SoundDirection_DebugDraw(void) {
 }
 #pragma pop
 

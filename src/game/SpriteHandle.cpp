@@ -163,15 +163,15 @@ extern unsigned int g_spriteCachedTexObj2;
 extern unsigned char g_spriteCachedUseTex2;
 extern signed char g_nextTlutName;
 
-/* Stub_NoOp_80121c34 is an identity inline; ReleaseResource (below) inlines
+/* SpriteResId_Resolve is an identity inline; ReleaseResource (below) inlines
  * this function into itself's levels and calls the stub out of line where the
  * depth runs out. */
 #pragma cplusplus on
-extern "C" inline int Stub_NoOp_80121c34(int x) { return x; }
+extern "C" inline int SpriteResId_Resolve(int x) { return x; }
 #pragma cplusplus reset
 
 void ResEntry_Release(ResourceSlot *slot) {
-    if (slot->palette && Stub_NoOp_80121c34(slot->id) < 0x2B00) {
+    if (slot->palette && SpriteResId_Resolve(slot->id) < 0x2B00) {
         TEXReleasePalette(&slot->palette);
     }
     MemoryManager_Free(slot->texObjs);
@@ -777,7 +777,7 @@ void SpriteHandlePool_GC(void);
 void SpriteHandle_ResetAll(void);
 void SpriteHandle_InitSystem(void);
 void SpriteHandle_UpdateClipFlags(SpriteHandle *s);
-int Stub_NoOp_80121c34(int x);
+int SpriteResId_Resolve(int x);
 unsigned char ResCtrl_IsOnScreen(ResCtrl *r);
 void ResCtrl_Clear(ResCtrl *r);
 ResCtrl *ResCtrl_Init(ResCtrl *r);
@@ -1182,7 +1182,9 @@ extern "C" void SpriteHandle_SetPos(int h, float x, float y) {
     }
 }
 
-extern "C" void fn_8011F86C(void) {
+/* Empty in the game; the scene destructors call it before they reset the
+ * sprite handles. */
+extern "C" void SpriteHandle_TeardownHook(void) {
 }
 
 extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
@@ -1531,7 +1533,7 @@ extern "C" void ResEntry_ReleaseAll(void) {
 
 /*
  * ReleaseResource is a self-recursive inline: MWCC expands it into itself three
- * levels deep and only calls itself at the fourth. Stub_NoOp_80121c34 (an
+ * levels deep and only calls itself at the fourth. SpriteResId_Resolve (an
  * identity) and ResEntry_Release (the slot release, defined above) hit the
  * depth limit in the inner levels and are called there.
  * PreloadResource (0x80120D80) is the same pattern. Both are ordinary
@@ -1539,12 +1541,12 @@ extern "C" void ResEntry_ReleaseAll(void) {
  */
 #pragma use_lmw_stmw on
 extern "C" int ReleaseResource(int id) {
-    int a = Stub_NoOp_80121c34(id);
+    int a = SpriteResId_Resolve(id);
     int n = ResourceTable_GetChainNextId(a);
     if (n != -1) {
         ReleaseResource(n);
     }
-    int key = ResourceTable_GetGroupKey(Stub_NoOp_80121c34(a));
+    int key = ResourceTable_GetGroupKey(SpriteResId_Resolve(a));
     ResEntry *e = g_spriteResSlots;
     for (int i = 0; i < 600; e++, i++) {
         if (key == e->group) {
@@ -1559,7 +1561,7 @@ extern "C" int ReleaseResource(int id) {
 }
 
 extern "C" unsigned char PreloadResource(int id) {
-    int a = Stub_NoOp_80121c34(id);
+    int a = SpriteResId_Resolve(id);
     if (!IsValidResourceId(a)) {
         return 0;
     }

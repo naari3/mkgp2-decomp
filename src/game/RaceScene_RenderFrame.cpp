@@ -40,7 +40,7 @@ void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
 void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
-void Stub_NoOp_80030aec(SceneCamera *cam);
+void clCamera_DebugDraw(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -50,7 +50,7 @@ void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
 void CollisionMgr_Render(void *p);
-void NoopRenderHook_Pending_80064d28(void);
+void SoundDirection_DebugDraw(void);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void *GetKartSlotKartVariant(int slot);
@@ -107,7 +107,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }
-            Stub_NoOp_80030aec(self->camera);
+            clCamera_DebugDraw(self->camera);
             if (self->object != 0) {
                 Object_RenderJObjIfWithinRange(self->object);
             }
@@ -119,7 +119,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             ItemObjectManager_Render();
             AISystem_RenderAll(self->hud2C, 1);
             CollisionMgr_Render(self->hud30);
-            NoopRenderHook_Pending_80064d28();
+            SoundDirection_DebugDraw();
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {
                 if (i != g_vsMyPcb && g_carObjects[i] != 0) {

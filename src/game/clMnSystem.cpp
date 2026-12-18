@@ -57,7 +57,7 @@ clMnSystem::~clMnSystem() {
     g_roundItemChoices[0] = items[0];
     g_roundItemChoices[1] = items[1];
     g_roundItemChoices[2] = items[2];
-    fn_8011F86C();
+    SpriteHandle_TeardownHook();
     clRom_DumpListOverlay();
     if (clStream_IsPlaying(1)) {
         clStream_stop(1);

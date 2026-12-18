@@ -186,7 +186,7 @@ void clEzMenu::DrawNone() {}
 
 void clEzMenu::TickFinish() {
     clEzMenu *self = this;
-    if (!self->done) { clCGameDemoWC_StubBlr_800adda0(self); clCGameDemoWC_StubBlr_800adda4(); }
+    if (!self->done) { DebugHook_EzMenuDone(self); DebugHook_Flush(); }
     self->done = 1;
 }
 
@@ -443,7 +443,7 @@ void clEzMenu::TickSelectFadeIn() {
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         self->state = 5;
-        clCGameDemoWC_StubBlr_800adda8(2);
+        DebugHook_SetPhase(2);
     }
 }
 
@@ -483,7 +483,7 @@ void clEzMenu::TickTitleToSelect() {
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         self->state = 5;
-        clCGameDemoWC_StubBlr_800adda8(2);
+        DebugHook_SetPhase(2);
     }
 }
 

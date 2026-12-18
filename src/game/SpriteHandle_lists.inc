@@ -23,7 +23,7 @@ private:
 
 #elif SH_LIST_PART == 1
 
-extern "C" void *dtor_80122120(void *self, short flag) {
+extern "C" void *EffectSlot_dtor(void *self, short flag) {
     if (self != 0) {
         if (flag > 0) {
             MemoryManager_TimedFree(self);

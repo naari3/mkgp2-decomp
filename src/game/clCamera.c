@@ -252,7 +252,7 @@ unsigned char clCamera::Ready() {
     if (archive == 0) return 0;
     return HSD_CObjSetCurrent(cobj) != 0;
 }
-extern "C" void Stub_NoOp_80030aec(void) {}
+extern "C" void clCamera_DebugDraw(void) {}
 
 clCamera::~clCamera() {
     if (archive) {

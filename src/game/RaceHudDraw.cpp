@@ -17,7 +17,7 @@ clResultInterface::clResultInterface() : state(-1),child(0) {
 }
 clResultInterface::~clResultInterface() {
     if(g_flowCardFader) { clTimerDisp_dtor(g_flowCardFader,1); g_flowCardFader=0; }
-    fn_8011F86C(); PcbLink_GetInstance()->SetStatus(0);
+    SpriteHandle_TeardownHook(); PcbLink_GetInstance()->SetStatus(0);
     PcbLink_Destroy(); FlashFx_Destroy(); ItemDisplay_Destroy();
 }
 void clResultInterface::Update() {
