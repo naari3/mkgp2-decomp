@@ -1752,7 +1752,6 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/clMrrDisp2",
     "game/KartPreview",
     "game/clCSSceneNextRace",
-    "game/clCSSceneAccolade",
     "game/TransitionEffect",
     "game/ItemViewer",
     "game/clCoinDisp",
