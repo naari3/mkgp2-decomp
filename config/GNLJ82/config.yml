@@ -36,6 +36,7 @@ force_active:
 - lbl_803175A0  # src/game/CardUnpackLegacy.cpp (card pack messages)
 - lbl_8030E618  # src/game/autodata/rodata_8030E588.c
 - WarpZoneVector_rodata_80328518  # src/game/autodata/rodata_803284F8.c
+- kBgmDspFilenameTable  # src/game/clsound/ClSound.c (read as an offset from ClSound_rodata_80379100)
 
 # 0x80010003 is a magic division constant (Rand15 % range), not "@etb_8000FFF8"+0xB.
 block_relocations:
