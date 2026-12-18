@@ -2780,3 +2780,25 @@ sits in front of the first function's own constants is a dropped function.
   instructions differ). Tried: literals in the statements, one loop from 0,
   with and without the volatile array pointer. The floats stay extern until
   that fakematch has a natural form.
+
+## Pools still not owned in the 0x80140000 range: leads (lane 3, 12-18)
+
+- clFlowCup.c: the pool starts with pi/180 (double), 0.7, 320, 370 ahead
+  of FigureSlot_Tick's 0.0165. The double and 0.7 are UpdateSides' (the
+  arrow rotation and scale), 320/370 the music sprite position of the
+  constructor: a dropped function generated between FigureUnlocks_Refresh
+  and FigureSlot_Tick that rotates/scales the arrows and places the music
+  sprite. Not reconstructed.
+- resultscene_nm1.cpp: the target pool follows the extab order (Finish,
+  GetTitle::Draw, ChoicePanel_Draw, GetTitle::Update, ChoicePanel_Update,
+  ...), not the text order, so the original generated the two groups
+  interleaved while the text keeps the GetTitle functions first and the
+  ChoicePanel ones (and Finish) after them. The -sym on header grouping
+  (see CourseMarker.cpp) gives exactly that split if the ChoicePanel
+  functions and Finish came from a second file; not tried.
+- clFlowGpPlease.cpp: our object pools two doubles (1.75, 2.125) that the
+  target pool does not have, from one of the weak MSL list copies the unit
+  instantiates; and 255 comes before 640/480 in the target.
+- clItemboxCheck.cpp (2 constants): with literals FindWithinRadiusXZ
+  loads pos->z before 0.0f into the callee-saved registers (f29/f30
+  swapped); local declaration order and a Vec local do not change it.
