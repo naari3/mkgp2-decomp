@@ -21,6 +21,7 @@
 struct clNormal3D;
 
 #include "game/types/MoveTexDesc.h"
+#include "game/types/ZoneVolume.h"
 
 struct DrawEffect;
 
@@ -118,206 +119,122 @@ extern const unsigned int lbl_80370CB8[0x8] = {
     0xC48F6666, 0xC5BF0333, 0xC5201800, 0xC5DC6333, 0xC5BB899A, 0xC50BC000,
     0xC58E7333, 0xC49F099A,
 };
-extern const char lbl_80370CD8[0x1C] = "MR_highway_mr_neon_a_joint";
-extern const char lbl_80370CF4[0x1C] = "MR_highway_Amr_neon_n_joint";
-extern const char lbl_80370D10[0x1C] = "MR_highway_Amr_neon_r_joint";
-extern const MoveTexDesc lbl_80370D2C[4] = {
-    {lbl_80370CD8, 0.0f, 0.009999999776482582f},
-    {lbl_80370CF4, 0.0f, 0.009999999776482582f},
-    {lbl_80370D10, 0.0f, 0.009999999776482582f},
+static const MoveTexDesc sMoveTexMR[4] = {
+    {"MR_highway_mr_neon_a_joint", 0.0f, 0.009999999776482582f},
+    {"MR_highway_Amr_neon_n_joint", 0.0f, 0.009999999776482582f},
+    {"MR_highway_Amr_neon_r_joint", 0.0f, 0.009999999776482582f},
     {0, 0.0f, 0.0f},
 };
-extern const char lbl_80370D5C[0x1C] = "WC_dcity_wc_neon_na_joint";
-extern const char lbl_80370D78[0x1C] = "WC_dcity_wc_neon_nb_joint";
-extern const char lbl_80370D94[0x1C] = "WC_dcity_wc_neon_nc_joint";
-extern const char lbl_80370DB0[0x1C] = "WC_dcity_wc_neon_ra_joint";
-extern const char lbl_80370DCC[0x1C] = "WC_dcity_wc_neon_rb_joint";
-extern const char mapeffect_rodata_80370DE8[0x1C] = "WC_dcity_wc_neon_rc_joint";
-extern const MoveTexDesc lbl_80370E04[7] = {
-    {lbl_80370D5C, 0.0f, 0.014999999664723873f},
-    {lbl_80370D78, 0.0f, 0.014999999664723873f},
-    {lbl_80370D94, 0.0f, 0.014999999664723873f},
-    {lbl_80370DB0, 0.0f, 0.014999999664723873f},
-    {lbl_80370DCC, 0.0f, 0.014999999664723873f},
-    {mapeffect_rodata_80370DE8, 0.0f, 0.014999999664723873f},
+static const MoveTexDesc sMoveTexWC[7] = {
+    {"WC_dcity_wc_neon_na_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_nb_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_nc_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_ra_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_rb_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_rc_joint", 0.0f, 0.014999999664723873f},
     {0, 0.0f, 0.0f},
 };
-extern const MoveTexDesc mapeffect_rodata_80370E58[7] = {
-    {lbl_80370D5C, 0.0f, 0.014999999664723873f},
-    {lbl_80370D78, 0.0f, 0.014999999664723873f},
-    {lbl_80370D94, 0.0f, 0.014999999664723873f},
-    {lbl_80370DB0, 0.0f, 0.014999999664723873f},
-    {lbl_80370DCC, 0.0f, 0.014999999664723873f},
-    {mapeffect_rodata_80370DE8, 0.0f, 0.014999999664723873f},
+static const MoveTexDesc sMoveTexWCC[7] = {
+    {"WC_dcity_wc_neon_na_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_nb_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_nc_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_ra_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_rb_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_rc_joint", 0.0f, 0.014999999664723873f},
     {0, 0.0f, 0.0f},
 };
-extern const char lbl_80370EAC[0x20] = "KP_castle_KP_yougan_taki_joint";
-extern const char lbl_80370ECC[0x20] = "KP_castle_KP_yougan_yuka_joint";
-extern const MoveTexDesc lbl_80370EEC[3] = {
-    {lbl_80370EAC, 0.0f, -0.0020000000949949026f},
-    {lbl_80370ECC, 0.0f, -0.0010000000474974513f},
+static const MoveTexDesc sMoveTexKP[3] = {
+    {"KP_castle_KP_yougan_taki_joint", 0.0f, -0.0020000000949949026f},
+    {"KP_castle_KP_yougan_yuka_joint", 0.0f, -0.0010000000474974513f},
     {0, 0.0f, 0.0f},
 };
-extern const char lbl_80370F10[0x18] = "RB_road_rb_neon_a_joint";
-extern const char lbl_80370F28[0x18] = "RB_road_rb_neon_b_joint";
-extern const char lbl_80370F40[0x18] = "RB_road_rb_neon_c_joint";
-extern const char lbl_80370F58[0x18] = "RB_road_rb_neon_d_joint";
-extern const char lbl_80370F70[0x18] = "RB_road_rb_neon_e_joint";
-extern const char lbl_80370F88[0x18] = "RB_road_rb_hikari_joint";
-extern const char lbl_80370FA0[0x18] = "RB_road_rb_taki_joint";
-extern const char lbl_80370FB8[0x18] = "RB_road_rb_mizu_joint";
-extern const MoveTexDesc lbl_80370FD0[9] = {
-    {lbl_80370F10, 0.0f, 0.009999999776482582f},
-    {lbl_80370F28, 0.0f, 0.004999999888241291f},
-    {lbl_80370F40, 0.0f, 0.009999999776482582f},
-    {lbl_80370F58, 0.0f, 0.009999999776482582f},
-    {lbl_80370F70, 0.0005000000237487257f, 0.0003000000142492354f},
-    {lbl_80370F88, 0.0006000000284984708f, -0.008999999612569809f},
-    {lbl_80370FA0, 0.0f, 0.009999999776482582f},
-    {lbl_80370FB8, 0.0f, 0.009999999776482582f},
+static const MoveTexDesc sMoveTexRB[9] = {
+    {"RB_road_rb_neon_a_joint", 0.0f, 0.009999999776482582f},
+    {"RB_road_rb_neon_b_joint", 0.0f, 0.004999999888241291f},
+    {"RB_road_rb_neon_c_joint", 0.0f, 0.009999999776482582f},
+    {"RB_road_rb_neon_d_joint", 0.0f, 0.009999999776482582f},
+    {"RB_road_rb_neon_e_joint", 0.0005000000237487257f, 0.0003000000142492354f},
+    {"RB_road_rb_hikari_joint", 0.0006000000284984708f, -0.008999999612569809f},
+    {"RB_road_rb_taki_joint", 0.0f, 0.009999999776482582f},
+    {"RB_road_rb_mizu_joint", 0.0f, 0.009999999776482582f},
     {0, 0.0f, 0.0f},
 };
-extern const MoveTexDesc lbl_8037103C[1] = {
+static const MoveTexDesc sMoveTexYI[1] = {
     {0, 0.0f, 0.0f},
 };
-extern const char lbl_80371048[0x1C] = "DN_stadium_neon_na_joint";
-extern const char lbl_80371064[0x20] = "DN_stadium_neon_normal_joint";
-extern const char lbl_80371084[0x20] = "DN_stadium_neon_reverse_joint";
-extern const MoveTexDesc lbl_803710A4[4] = {
-    {lbl_80371048, 0.0f, 0.009999999776482582f},
-    {lbl_80371064, 0.0f, 0.004999999888241291f},
-    {lbl_80371084, 0.0f, 0.004999999888241291f},
+static const MoveTexDesc sMoveTexDN[4] = {
+    {"DN_stadium_neon_na_joint", 0.0f, 0.009999999776482582f},
+    {"DN_stadium_neon_normal_joint", 0.0f, 0.004999999888241291f},
+    {"DN_stadium_neon_reverse_joint", 0.0f, 0.004999999888241291f},
     {0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_803710D4[0x1E] = {
-    0xC3DC5551, 0x00000000, 0x4500DDD0, 0x4341DDDA, 0x00000000, 0x44E73318,
-    0x44172AB3, 0x00000000, 0x44E7EA94, 0x4423F77B, 0x00000000, 0x45358662,
-    0x00000004, 0x00000000, 0x00000000, 0x441499AC, 0x00000000, 0x44E7EA9A,
-    0x44643BB4, 0x00000000, 0x44E09DE4, 0x44BB6669, 0x00000000, 0x44EFFBA0,
-    0x44212233, 0x00000000, 0x45353114, 0x00000004, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbMR[2] = {
+    {{{-440.66653f, 0.0f, 2061.8633f}, {193.86661f, 0.0f, 1849.5967f}, {604.6672f, 0.0f, 1855.3306f}, {655.8669f, 0.0f, 2904.399f}}, 4, 0.0f, 0.0f},
+    {{{594.4011f, 0.0f, 1855.3313f}, {912.93286f, 0.0f, 1796.9341f}, {1499.2003f, 0.0f, 1919.8633f}, {644.53436f, 0.0f, 2899.0674f}}, 4, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_8037114C[0x3C] = {
-    0xC59A8AC3, 0x4392091C, 0xC5277021, 0xC59124BF, 0x4392091C, 0xC555F653,
-    0xC511B01C, 0x4392091C, 0xC51B8A54, 0xC5247C24, 0x4392091C, 0xC4DA0846,
-    0x00000004, 0x00000000, 0x00000000, 0xC5A4C698, 0x4392091C, 0xC4E98ED9,
-    0xC59A34E5, 0x4392091C, 0xC529191C, 0xC52E1C73, 0x4392091C, 0xC4E5AC4C,
-    0xC5433FDC, 0x4392091C, 0xC47A11D8, 0x00000004, 0x00000000, 0x00000000,
-    0xC446C000, 0x00000000, 0xC4210000, 0x43E2CCCD, 0x00000000, 0xC30B3333,
-    0x4373999A, 0x00000000, 0x43BDE666, 0xC47B4000, 0x00000000, 0xC2FA0000,
-    0x00000001, 0xC0A00000, 0x00000000, 0x43E2CCCD, 0x00000000, 0xC30B3333,
-    0x443FC000, 0x00000000, 0xC1500000, 0x440B4000, 0x00000000, 0x43FD0000,
-    0x4373999A, 0x00000000, 0x43BDE666, 0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbDKLong[4] = {
+    {{{-4945.345f, 292.07117f, -2679.008f}, {-4644.5933f, 292.07117f, -3423.3953f}, {-2331.0068f, 292.07117f, -2488.6455f}, {-2631.7588f, 292.07117f, -1744.2585f}}, 4, 0.0f, 0.0f},
+    {{{-5272.824f, 292.07117f, -1868.464f}, {-4934.612f, 292.07117f, -2705.5693f}, {-2785.778f, 292.07117f, -1837.3843f}, {-3123.9912f, 292.07117f, -1000.2788f}}, 4, 0.0f, 0.0f},
+    {{{-795.0f, 0.0f, -644.0f}, {453.6f, 0.0f, -139.2f}, {243.6f, 0.0f, 379.8f}, {-1005.0f, 0.0f, -125.0f}}, 1, -5.0f, 0.0f},
+    {{{453.6f, 0.0f, -139.2f}, {767.0f, 0.0f, -13.0f}, {557.0f, 0.0f, 506.0f}, {243.6f, 0.0f, 379.8f}}, 0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_8037123C[0x3C] = {
-    0xC4C5D99B, 0x00000000, 0xC5B53EE6, 0x4281999E, 0x00000000, 0xC5A7377F,
-    0xC3BA443B, 0x00000000, 0xC5914879, 0xC4C69DDA, 0x00000000, 0xC591C325,
-    0x00000004, 0x00000000, 0x00000000, 0xC4C69558, 0x00000000, 0xC5922332,
-    0xC3AEDDE3, 0x00000000, 0xC5917AAA, 0xC3AC88FF, 0x00000000, 0xC5834FE5,
-    0xC433C449, 0x00000000, 0xC55FAA7D, 0x00000004, 0x00000000, 0x00000000,
-    0x4404C3D4, 0x00000000, 0xC567E1BC, 0x4502AEC5, 0x00000000, 0xC5335967,
-    0x4501EA8D, 0x00000000, 0xC508CA79, 0x4381435B, 0x00000000, 0xC548DD7B,
-    0x00000004, 0x00000000, 0x00000000, 0x44BF10E1, 0x00000000, 0xC51EF742,
-    0x44FAC40C, 0x00000000, 0xC5110A69, 0x44EE2A72, 0x00000000, 0xC4F42E6F,
-    0x44B2151D, 0x00000000, 0xC505B50F, 0x00000004, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbWC[4] = {
+    {{{-1582.8002f, 0.0f, -5799.8623f}, {64.80003f, 0.0f, -5350.937f}, {-372.53305f, 0.0f, -4649.059f}, {-1588.9329f, 0.0f, -4664.393f}}, 4, 0.0f, 0.0f},
+    {{{-1588.667f, 0.0f, -4676.3994f}, {-349.7335f, 0.0f, -4655.333f}, {-345.07028f, 0.0f, -4201.987f}, {-719.06696f, 0.0f, -3578.6555f}}, 4, 0.0f, 0.0f},
+    {{{531.0598f, 0.0f, -3710.1084f}, {2090.923f, 0.0f, -2869.5876f}, {2078.6594f, 0.0f, -2188.6545f}, {258.5262f, 0.0f, -3213.8425f}}, 4, 0.0f, 0.0f},
+    {{{1528.5275f, 0.0f, -2543.4536f}, {2006.1265f, 0.0f, -2320.6506f}, {1905.3264f, 0.0f, -1953.451f}, {1424.6598f, 0.0f, -2139.3162f}}, 4, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_8037132C[0x3C] = {
-    0x42F50E5D, 0x00000000, 0xC5A49632, 0xC3AA4501, 0x00000000, 0xC590551F,
-    0xC4ABF79A, 0x00000000, 0xC5918647, 0xC4AA8022, 0x00000000, 0xC5AFFBB0,
-    0x00000004, 0x00000000, 0x00000000, 0xC3A49A44, 0x00000000, 0xC590FB83,
-    0xC3C3338D, 0x00000000, 0xC581FA70, 0xC47166CF, 0x00000000, 0xC5478615,
-    0xC4F78471, 0x00000000, 0xC592BFD1, 0x00000004, 0x00000000, 0x00000000,
-    0x43F2CC4C, 0x00000000, 0xC5659968, 0x44E14426, 0x00000000, 0xC55B2EC1,
-    0x4508B103, 0x00000000, 0xC51110E1, 0x435CCBD4, 0x00000000, 0xC549F525,
-    0x00000004, 0x00000000, 0x00000000, 0x45262875, 0x00000000, 0xC5284CA2,
-    0x454090F1, 0x00000000, 0xC50A9FD9, 0x452B0427, 0x00000000, 0xC4EDDD98,
-    0x450A086C, 0x00000000, 0xC50D7978, 0x00000004, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbWCLong[4] = {
+    {{{122.52805f, 0.0f, -5266.7744f}, {-340.5391f, 0.0f, -4618.64f}, {-1375.7375f, 0.0f, -4656.7847f}, {-1364.0042f, 0.0f, -5631.461f}}, 4, 0.0f, 0.0f},
+    {{{-329.2052f, 0.0f, -4639.439f}, {-390.40274f, 0.0f, -4159.3047f}, {-965.6064f, 0.0f, -3192.3801f}, {-1980.1388f, 0.0f, -4695.977f}}, 4, 0.0f, 0.0f},
+    {{{485.59607f, 0.0f, -3673.588f}, {1802.1296f, 0.0f, -3506.922f}, {2187.0632f, 0.0f, -2321.055f}, {220.7962f, 0.0f, -3231.3215f}}, 4, 0.0f, 0.0f},
+    {{{2658.5286f, 0.0f, -2692.7896f}, {3081.0588f, 0.0f, -2217.9905f}, {2736.2595f, 0.0f, -1902.9248f}, {2208.5264f, 0.0f, -2263.5918f}}, 4, 0.0f, 0.0f},
 };
-extern const unsigned int mapeffect_rodata_8037141C[0x1E] = {
-    0xC517E5E2, 0x42ADF3A0, 0x43691D98, 0xC517D3FA, 0x42ABE153, 0xC3191FD9,
-    0xC44F2268, 0x4293FE2F, 0xC3191F2B, 0xC44F225E, 0x429401CF, 0x43691E49,
-    0x00000004, 0x00000000, 0x00000000, 0xC5491A14, 0x43960065, 0xC5D32564,
-    0xC52A9A24, 0x43960016, 0xC5BAB927, 0xC550297A, 0x4395FA95, 0xC59F2FC7,
-    0xC58C8FAD, 0x439605D0, 0xC5A40718, 0x00000004, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbPC[2] = {
+    {{{-2430.3677f, 86.97583f, 233.1156f}, {-2429.2485f, 85.94009f, -153.1244f}, {-828.5376f, 73.99645f, -153.12175f}, {-828.537f, 74.00353f, 233.1183f}}, 4, 0.0f, 0.0f},
+    {{{-3217.63f, 300.00308f, -6756.674f}, {-2729.6338f, 300.00067f, -5975.144f}, {-3330.5923f, 299.95767f, -5093.972f}, {-4497.9595f, 300.0454f, -5248.8867f}}, 4, 0.0f, 0.0f},
 };
-extern const unsigned int mapeffect_rodata_80371494[0x1E] = {
-    0xC517D3FA, 0x00000000, 0xC3191FD9, 0xC4272268, 0x00000000, 0xC3191F2B,
-    0xC427225E, 0x00000000, 0x43691E49, 0xC517E5E2, 0x00000000, 0x43691D98,
-    0x00000004, 0x00000000, 0x00000000, 0xC56EF3C3, 0x00000000, 0xC5D8B861,
-    0xC554FA35, 0x00000000, 0xC5D70E70, 0xC562E97A, 0x00000000, 0xC5A06FC7,
-    0xC57CFF5A, 0x00000000, 0xC5A22718, 0x00000004, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbPCLong[2] = {
+    {{{-2429.2485f, 0.0f, -153.1244f}, {-668.5376f, 0.0f, -153.12175f}, {-668.537f, 0.0f, 233.1183f}, {-2430.3677f, 0.0f, 233.1156f}}, 4, 0.0f, 0.0f},
+    {{{-3823.235f, 0.0f, -6935.0474f}, {-3407.638f, 0.0f, -6881.8047f}, {-3630.5923f, 0.0f, -5133.972f}, {-4047.9595f, 0.0f, -5188.8867f}}, 4, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_8037150C[0x5A] = {
-    0x4481C000, 0x00000000, 0xC4E8C000, 0x44F11333, 0x00000000, 0xC4E8C000,
-    0x44F11333, 0x00000000, 0xC47A0000, 0x4481C000, 0x00000000, 0xC47A0000,
-    0x00000000, 0x00000000, 0x00000000, 0x44A2C000, 0x00000000, 0xC47D0000,
-    0x44F10000, 0x00000000, 0xC47D0000, 0x44F10000, 0x00000000, 0xC30A0000,
-    0x44A2C000, 0x00000000, 0xC30A0000, 0x00000000, 0x00000000, 0x00000000,
-    0x43330000, 0x00000000, 0xC40F4000, 0x44A4C000, 0x00000000, 0xC40F4000,
-    0x44A4C000, 0x00000000, 0xC30A0000, 0x43330000, 0x00000000, 0xC30A0000,
-    0x00000000, 0x00000000, 0x00000000, 0x449D4000, 0x00000000, 0x43838000,
-    0x450C4000, 0x00000000, 0x43838000, 0x450C4000, 0x00000000, 0x450EA000,
-    0x449D4000, 0x00000000, 0x450EA000, 0x00000000, 0x00000000, 0x00000000,
-    0xC4A38000, 0x00000000, 0xC4930000, 0xC473C000, 0x00000000, 0xC4930000,
-    0xC473C000, 0x00000000, 0x42940000, 0xC4A38000, 0x00000000, 0x42940000,
-    0x00000000, 0x00000000, 0x00000000, 0xC3390000, 0x00000000, 0xC4FA2000,
-    0x44832000, 0x00000000, 0xC4FA2000, 0x44832000, 0x00000000, 0xC4B80000,
-    0xC3390000, 0x00000000, 0xC4B80000, 0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbKP[6] = {
+    {{{1038.0f, 0.0f, -1862.0f}, {1928.6f, 0.0f, -1862.0f}, {1928.6f, 0.0f, -1000.0f}, {1038.0f, 0.0f, -1000.0f}}, 0, 0.0f, 0.0f},
+    {{{1302.0f, 0.0f, -1012.0f}, {1928.0f, 0.0f, -1012.0f}, {1928.0f, 0.0f, -138.0f}, {1302.0f, 0.0f, -138.0f}}, 0, 0.0f, 0.0f},
+    {{{179.0f, 0.0f, -573.0f}, {1318.0f, 0.0f, -573.0f}, {1318.0f, 0.0f, -138.0f}, {179.0f, 0.0f, -138.0f}}, 0, 0.0f, 0.0f},
+    {{{1258.0f, 0.0f, 263.0f}, {2244.0f, 0.0f, 263.0f}, {2244.0f, 0.0f, 2282.0f}, {1258.0f, 0.0f, 2282.0f}}, 0, 0.0f, 0.0f},
+    {{{-1308.0f, 0.0f, -1176.0f}, {-975.0f, 0.0f, -1176.0f}, {-975.0f, 0.0f, 74.0f}, {-1308.0f, 0.0f, 74.0f}}, 0, 0.0f, 0.0f},
+    {{{-185.0f, 0.0f, -2001.0f}, {1049.0f, 0.0f, -2001.0f}, {1049.0f, 0.0f, -1472.0f}, {-185.0f, 0.0f, -1472.0f}}, 0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_80371674[0x3C] = {
-    0x44CE8000, 0x00000000, 0xC5827800, 0x4539A000, 0x00000000, 0xC58FF800,
-    0x4539A000, 0x00000000, 0xC53D4000, 0x45049000, 0x00000000, 0xC5579000,
-    0x00000004, 0x00000000, 0x00000000, 0x4501A000, 0x00000000, 0xC4952000,
-    0x4533A000, 0x00000000, 0xC4E18000, 0x4541A000, 0x00000000, 0xC4888000,
-    0x4530F000, 0x00000000, 0xC40B8000, 0x00000004, 0x00000000, 0x00000000,
-    0xC4A38000, 0x00000000, 0xC4930000, 0xC473C000, 0x00000000, 0xC4930000,
-    0xC473C000, 0x00000000, 0x42940000, 0xC4A38000, 0x00000000, 0x42940000,
-    0x00000000, 0x00000000, 0x00000000, 0xC3390000, 0x00000000, 0xC4FA2000,
-    0x44832000, 0x00000000, 0xC4FA2000, 0x44832000, 0x00000000, 0xC4B80000,
-    0xC3390000, 0x00000000, 0xC4B80000, 0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbKPLong[4] = {
+    {{{1652.0f, 0.0f, -4175.0f}, {2970.0f, 0.0f, -4607.0f}, {2970.0f, 0.0f, -3028.0f}, {2121.0f, 0.0f, -3449.0f}}, 4, 0.0f, 0.0f},
+    {{{2074.0f, 0.0f, -1193.0f}, {2874.0f, 0.0f, -1804.0f}, {3098.0f, 0.0f, -1092.0f}, {2831.0f, 0.0f, -558.0f}}, 4, 0.0f, 0.0f},
+    {{{-1308.0f, 0.0f, -1176.0f}, {-975.0f, 0.0f, -1176.0f}, {-975.0f, 0.0f, 74.0f}, {-1308.0f, 0.0f, 74.0f}}, 0, 0.0f, 0.0f},
+    {{{-185.0f, 0.0f, -2001.0f}, {1049.0f, 0.0f, -2001.0f}, {1049.0f, 0.0f, -1472.0f}, {-185.0f, 0.0f, -1472.0f}}, 0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_80371764[0x1E] = {
-    0x45973000, 0x00000000, 0xC50ED000, 0x45A0A800, 0x00000000, 0xC50ED000,
-    0x45A0A800, 0x00000000, 0xC4982000, 0x45973000, 0x00000000, 0xC4982000,
-    0x00000000, 0x00000000, 0x00000000, 0x4596F000, 0x00000000, 0x423C0000,
-    0x45A40000, 0x00000000, 0x423C0000, 0x45A40000, 0x00000000, 0x44D86000,
-    0x4596F000, 0x00000000, 0x44D86000, 0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbRB[2] = {
+    {{{4838.0f, 0.0f, -2285.0f}, {5141.0f, 0.0f, -2285.0f}, {5141.0f, 0.0f, -1217.0f}, {4838.0f, 0.0f, -1217.0f}}, 0, 0.0f, 0.0f},
+    {{{4830.0f, 0.0f, 47.0f}, {5248.0f, 0.0f, 47.0f}, {5248.0f, 0.0f, 1731.0f}, {4830.0f, 0.0f, 1731.0f}}, 0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_803717DC[0x2D] = {
-    0x45973000, 0x00000000, 0xC50ED000, 0x45A0A800, 0x00000000, 0xC50ED000,
-    0x45A0A800, 0x00000000, 0xC4982000, 0x45973000, 0x00000000, 0xC4982000,
-    0x00000000, 0x00000000, 0x00000000, 0x4596F000, 0x00000000, 0x423C0000,
-    0x45A40000, 0x00000000, 0x423C0000, 0x45A40000, 0x00000000, 0x44D86000,
-    0x4596F000, 0x00000000, 0x44D86000, 0x00000000, 0x00000000, 0x00000000,
-    0xC5847000, 0x00000000, 0x45751000, 0xC526D000, 0x00000000, 0x45751000,
-    0xC526D000, 0x00000000, 0x45CC5800, 0xC5847000, 0x00000000, 0x45CC5800,
-    0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbRBVariant2[3] = {
+    {{{4838.0f, 0.0f, -2285.0f}, {5141.0f, 0.0f, -2285.0f}, {5141.0f, 0.0f, -1217.0f}, {4838.0f, 0.0f, -1217.0f}}, 0, 0.0f, 0.0f},
+    {{{4830.0f, 0.0f, 47.0f}, {5248.0f, 0.0f, 47.0f}, {5248.0f, 0.0f, 1731.0f}, {4830.0f, 0.0f, 1731.0f}}, 0, 0.0f, 0.0f},
+    {{{-4238.0f, 0.0f, 3921.0f}, {-2669.0f, 0.0f, 3921.0f}, {-2669.0f, 0.0f, 6539.0f}, {-4238.0f, 0.0f, 6539.0f}}, 0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_80371890[0x1E] = {
-    0xC5410000, 0x00000000, 0xC63D84CD, 0xC4828666, 0x00000000, 0xC63D84CD,
-    0xC4828666, 0x00000000, 0xC5D5E8CD, 0xC5410000, 0x00000000, 0xC5D5E8CD,
-    0x00000000, 0x00000000, 0x00000000, 0xC5674000, 0x00000000, 0xC6ABE000,
-    0xC4480000, 0x00000000, 0xC6ABE000, 0xC4480000, 0x00000000, 0xC67DAE66,
-    0xC5674000, 0x00000000, 0xC67DAE66, 0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbYI[2] = {
+    {{{-3088.0f, 0.0f, -12129.2f}, {-1044.2f, 0.0f, -12129.2f}, {-1044.2f, 0.0f, -6845.1f}, {-3088.0f, 0.0f, -6845.1f}}, 0, 0.0f, 0.0f},
+    {{{-3700.0f, 0.0f, -22000.0f}, {-800.0f, 0.0f, -22000.0f}, {-800.0f, 0.0f, -16235.6f}, {-3700.0f, 0.0f, -16235.6f}}, 0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_80371908[0x2D] = {
-    0xC432D99A, 0x00000000, 0xC642DB33, 0x43B90000, 0x00000000, 0xC642DB33,
-    0x43B90000, 0x00000000, 0xC5DDE000, 0xC432D99A, 0x00000000, 0xC5DDE000,
-    0x00000000, 0x00000000, 0x00000000, 0xC5DAC000, 0x00000000, 0xC653AC00,
-    0xC4FF2CCD, 0x00000000, 0xC653AC00, 0xC4FF2CCD, 0x00000000, 0xC604BACD,
-    0xC5DAC000, 0x00000000, 0xC604BACD, 0x00000000, 0x00000000, 0x00000000,
-    0xC50D1000, 0x00000000, 0xC5B52C00, 0xC51C64CD, 0x00000000, 0xC5BB9F33,
-    0xC591B8CD, 0x00000000, 0xC51CE000, 0xC598B000, 0x00000000, 0xC526B333,
-    0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbYILong[3] = {
+    {{{-715.4f, 0.0f, -12470.8f}, {370.0f, 0.0f, -12470.8f}, {370.0f, 0.0f, -7100.0f}, {-715.4f, 0.0f, -7100.0f}}, 0, 0.0f, 0.0f},
+    {{{-7000.0f, 0.0f, -13547.0f}, {-2041.4f, 0.0f, -13547.0f}, {-2041.4f, 0.0f, -8494.7f}, {-7000.0f, 0.0f, -8494.7f}}, 0, 0.0f, 0.0f},
+    {{{-2257.0f, 0.0f, -5797.5f}, {-2502.3f, 0.0f, -6003.9f}, {-4663.1f, 0.0f, -2510.0f}, {-4886.0f, 0.0f, -2667.2f}}, 0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_803719BC[0xF] = {
-    0x455AC000, 0x00000000, 0xC5F3C000, 0x4592E800, 0x00000000, 0xC5F3C000,
-    0x4592E800, 0x00000000, 0xC5B86000, 0x455AC000, 0x00000000, 0xC5B86000,
-    0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbDN[1] = {
+    {{{3500.0f, 0.0f, -7800.0f}, {4701.0f, 0.0f, -7800.0f}, {4701.0f, 0.0f, -5900.0f}, {3500.0f, 0.0f, -5900.0f}}, 0, 0.0f, 0.0f},
 };
-extern const unsigned int lbl_803719F8[0xF] = {
-    0x4541C000, 0x00000000, 0xC5610000, 0x45866000, 0x00000000, 0xC5610000,
-    0x45866000, 0x00000000, 0xC4FA0000, 0x4541C000, 0x00000000, 0xC4FA0000,
-    0x00000000, 0x00000000, 0x00000000,
+static const ZoneSrc sReverbDNLong[1] = {
+    {{{3100.0f, 0.0f, -3600.0f}, {4300.0f, 0.0f, -3600.0f}, {4300.0f, 0.0f, -2000.0f}, {3100.0f, 0.0f, -2000.0f}}, 0, 0.0f, 0.0f},
 };
 
 static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
@@ -391,7 +308,6 @@ static inline float (*JObjGetMtxPtr(HSD_JObj *jobj))[4] {
 
 #include "game/types/Vec3f.h"
 
-#include "game/types/ZoneVolume.h"
 
 #include "game/types/clMapEffectParts.h"
 
@@ -404,10 +320,10 @@ struct clReverbCtrl : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
 
-    clReverbCtrl(const unsigned int *desc, int n) {
+    clReverbCtrl(const ZoneSrc *desc, int n) {
         vol = 0;
         if (desc) {
-            vol = new ZoneVolume((const ZoneSrc *)desc, n);
+            vol = new ZoneVolume(desc, n);
         }
     }
 };
@@ -516,17 +432,12 @@ struct clMoveTex : clMapEffectParts {
 #include "game/types/clMapEffectDKC.h"
 
 inline ZoneVolume *NewKPZone() {
-    static const unsigned int mapeffect_rodata_80371A34[0x2D] = {
-        0xC4B18000, 0x00000000, 0xC52F0000, 0xC4B18000, 0x00000000, 0xC4918000,
-        0xC31D0000, 0x00000000, 0xC4918000, 0xC31D0000, 0x00000000, 0xC52F0000,
-        0x00000000, 0x00000000, 0x00000000, 0x4417C000, 0x00000000, 0xC544E000,
-        0x4417C000, 0x00000000, 0xC4F7A000, 0x4488C000, 0x00000000, 0xC4F7A000,
-        0x4488C000, 0x00000000, 0xC544E000, 0x00000000, 0x00000000, 0x00000000,
-        0x43490000, 0x00000000, 0x43910000, 0x43490000, 0x00000000, 0x440AC000,
-        0x449A6000, 0x00000000, 0x440AC000, 0x449A6000, 0x00000000, 0x43910000,
-        0x00000000, 0x00000000, 0x00000000,
+    static const ZoneSrc sKPZones[3] = {
+        {{{-1420.0f, 0.0f, -2800.0f}, {-1420.0f, 0.0f, -1164.0f}, {-157.0f, 0.0f, -1164.0f}, {-157.0f, 0.0f, -2800.0f}}, 0, 0.0f, 0.0f},
+        {{{607.0f, 0.0f, -3150.0f}, {607.0f, 0.0f, -1981.0f}, {1094.0f, 0.0f, -1981.0f}, {1094.0f, 0.0f, -3150.0f}}, 0, 0.0f, 0.0f},
+        {{{201.0f, 0.0f, 290.0f}, {201.0f, 0.0f, 555.0f}, {1235.0f, 0.0f, 555.0f}, {1235.0f, 0.0f, 290.0f}}, 0, 0.0f, 0.0f},
     };
-    return new ZoneVolume((const ZoneSrc *)mapeffect_rodata_80371A34, 3);
+    return new ZoneVolume(sKPZones, 3);
 }
 
 
@@ -536,7 +447,7 @@ inline clMapEffectWCC::clMapEffectWCC(clNormal3D *root, int arg) {
     parts = new PartsList();
     if (parts) {
         parts->Add(4, 2, new clWCBlossom());
-        parts->Add(0, 0, new clMoveTex(root, mapeffect_rodata_80370E58));
+        parts->Add(0, 0, new clMoveTex(root, sMoveTexWCC));
     }
 }
 
@@ -578,7 +489,7 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int arg) {
     done = 0;
     parts = new PartsList();
     if (parts) {
-        parts->Add(0, 0, new clMoveTex(root, lbl_803710A4));
+        parts->Add(0, 0, new clMoveTex(root, sMoveTexDN));
         parts->Add(2, 2, new clDNFlash(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
         parts->Add(4, 2, new clDNStartDino(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
         if (g_gameMode != 2) {
@@ -588,9 +499,9 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int arg) {
         if (g_longRoundFlag == 1 && g_cupId != 0x10) {
             parts->Add(1, 2, new clDNBress(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
             parts->Add(0x10, 2, new clWater());
-            parts->Add(0, 0, new clReverbCtrl(lbl_803719F8, 1));
+            parts->Add(0, 0, new clReverbCtrl(sReverbDNLong, 1));
         } else {
-            parts->Add(0, 0, new clReverbCtrl(lbl_803719BC, 1));
+            parts->Add(0, 0, new clReverbCtrl(sReverbDN, 1));
         }
     }
     SceneFog_Create(0);
@@ -605,12 +516,12 @@ inline clMapEffectYI::clMapEffectYI(clNormal3D *root, int arg) {
     state = 0;
     parts = new PartsList();
     if (parts) {
-        parts->Add(0, 0, new clMoveTex(root, lbl_8037103C));
+        parts->Add(0, 0, new clMoveTex(root, sMoveTexYI));
     }
     if (g_longRoundFlag == 1) {
-        parts->Add(0, 0, new clReverbCtrl(lbl_80371908, 3));
+        parts->Add(0, 0, new clReverbCtrl(sReverbYILong, 3));
     } else {
-        parts->Add(0, 0, new clReverbCtrl(lbl_80371890, 2));
+        parts->Add(0, 0, new clReverbCtrl(sReverbYI, 2));
     }
     state = new YIState();
 }
@@ -625,11 +536,11 @@ inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int arg) {
         parts->Add(1, 1, new clRBShootingStar(root));
         parts->Add(2, 2, new clRBBubble(root));
         parts->Add(4, 0, new clRBSatellite(ResolveJointByName(root, "RB_road_eisei_joint")));
-        parts->Add(0, 0, new clMoveTex(root, lbl_80370FD0));
+        parts->Add(0, 0, new clMoveTex(root, sMoveTexRB));
         if (!g_longRoundFlag && g_courseVariantIdx == 2) {
-            parts->Add(0, 0, new clReverbCtrl(lbl_803717DC, 3));
+            parts->Add(0, 0, new clReverbCtrl(sReverbRBVariant2, 3));
         } else {
-            parts->Add(0, 0, new clReverbCtrl(lbl_80371764, 2));
+            parts->Add(0, 0, new clReverbCtrl(sReverbRB, 2));
         }
     }
 }
@@ -676,11 +587,11 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int arg) {
             }
             break;
         }
-        parts->Add(0, 0, new clMoveTex(root, lbl_80370EEC));
+        parts->Add(0, 0, new clMoveTex(root, sMoveTexKP));
         if (!g_longRoundFlag) {
-            parts->Add(0, 0, new clReverbCtrl(lbl_8037150C, 6));
+            parts->Add(0, 0, new clReverbCtrl(sReverbKP, 6));
         } else {
-            parts->Add(0, 0, new clReverbCtrl(lbl_80371674, 4));
+            parts->Add(0, 0, new clReverbCtrl(sReverbKPLong, 4));
         }
         a = parts->Find(1);
         b = parts->Find(0x10);
@@ -729,10 +640,10 @@ inline clMapEffectPC::clMapEffectPC(clNormal3D *root, int arg) {
     if (parts) {
         parts->Add(4, 2, new clPCGrass());
         if (!g_longRoundFlag) {
-            parts->Add(0, 0, new clReverbCtrl(mapeffect_rodata_8037141C, 2));
+            parts->Add(0, 0, new clReverbCtrl(sReverbPC, 2));
         } else {
             parts->Add(8, 1, new clPCFruit());
-            parts->Add(0, 0, new clReverbCtrl(mapeffect_rodata_80371494, 2));
+            parts->Add(0, 0, new clReverbCtrl(sReverbPCLong, 2));
         }
     }
 }
@@ -747,11 +658,11 @@ inline clMapEffectWC::clMapEffectWC(clNormal3D *root, int arg) {
         if (g_longRoundFlag == 1) {
             parts->Add(2, 4, new clWCSnow());
         }
-        parts->Add(0, 0, new clMoveTex(root, lbl_80370E04));
+        parts->Add(0, 0, new clMoveTex(root, sMoveTexWC));
         if (!g_longRoundFlag) {
-            parts->Add(0, 0, new clReverbCtrl(lbl_8037123C, 4));
+            parts->Add(0, 0, new clReverbCtrl(sReverbWC, 4));
         } else {
-            parts->Add(0, 0, new clReverbCtrl(lbl_8037132C, 4));
+            parts->Add(0, 0, new clReverbCtrl(sReverbWCLong, 4));
         }
     }
 }
@@ -770,7 +681,7 @@ inline clMapEffectDK::clMapEffectDK(clNormal3D *root, int arg) {
             parts->Add(4, 2, new clDKBirdB());
         } else {
             parts->Add(0x100, 0, new clDKFallSound(ResolveJointByName(root, "DK_jungle_Ef_M2_02_kiri_joint")));
-            parts->Add(0, 0, new clReverbCtrl(lbl_8037114C, 4));
+            parts->Add(0, 0, new clReverbCtrl(sReverbDKLong, 4));
         }
         parts->Add(0x10, 2, new clWater());
         if (g_courseVariantIdx == 1) {
@@ -850,8 +761,8 @@ inline clMapEffectMR::clMapEffectMR(clNormal3D *root, int arg) {
             parts->Add(8, 2, new clPacnflower());
             parts->Add(0x10, 2, new clMRPukupuku());
         }
-        parts->Add(0, 0, new clMoveTex(root, lbl_80370D2C));
-        parts->Add(0, 0, new clReverbCtrl(lbl_803710D4, 2));
+        parts->Add(0, 0, new clMoveTex(root, sMoveTexMR));
+        parts->Add(0, 0, new clReverbCtrl(sReverbMR, 2));
     }
     j = ResolveJointByName(root, "MR_highway_volcano_joint");
     if (j) {
