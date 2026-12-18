@@ -3073,9 +3073,6 @@ game/objview/clWater.cpp:
 	.sdata      start:0x806CFCB0 end:0x806CFCC0
 	.sdata2     start:0x806D9550 end:0x806D9560
 
-game/autodata/sdata2_806D9560.c:
-	.sdata2     start:0x806D9560 end:0x806D95B8
-
 game/objview/clWCBlossom.cpp:
 	extab       start:0x800123E8 end:0x800124B0
 	extabindex  start:0x800272E4 end:0x80027314
@@ -3083,6 +3080,7 @@ game/objview/clWCBlossom.cpp:
 	.rodata     start:0x8037D888 end:0x8037D9E0
 	.data       start:0x80495F98 end:0x80495FC0
 	.sdata      start:0x806CFCC0 end:0x806CFCD0
+	.sdata2     start:0x806D9560 end:0x806D95B8
 
 game/autodata/sdata_806CFCD0.c:
 	.sdata      start:0x806CFCD0 end:0x806CFCD8

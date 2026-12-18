@@ -56,7 +56,7 @@ clWCBlossom::clWCBlossom() {
         directions[i].cooldown = 0;
     }
     for (i = 0; i < 70; i++) {
-        particles[i].age = lbl_806D9560;
+        particles[i].age = -1.0f;
     }
 }
 
@@ -66,7 +66,6 @@ clWCBlossom::~clWCBlossom() {
     MemoryManager_Free(particles);
     DebugPrintf(" DeleteMapEffect : clWCBlossom\n");
 }
-
 
 extern "C" {
 void *GetCourseScene3D();
@@ -81,13 +80,28 @@ float Saturate_Double(float, float, float);
 
 static inline ObjParticle *FindFreeParticle(clWCBlossom *self) {
     for (ObjParticle *p = self->particles; p < self->particles + 70; p++) {
-        if (lbl_806D9560 == p->age) return p;
+        if (-1.0f == p->age) return p;
     }
     return 0;
 }
 static inline float PositionRandom(clWCBlossom *self, float scale, float base) {
     if (self->positionRandom >= 64) self->positionRandom = 0;
     return scale * g_randTable64[self->positionRandom++] + base;
+}
+
+static inline float VelocityRandom(clWCBlossom *self, float scale, float base) {
+    if (self->velocityRandom >= 48) self->velocityRandom = 0;
+    return scale * g_randTable48[self->velocityRandom++] + base;
+}
+
+static inline float SpinRandom(clWCBlossom *self, float scale, float base) {
+    if (self->spinRandom >= 48) self->spinRandom = 0;
+    return scale * g_randTable48[self->spinRandom++] + base;
+}
+
+static inline float PhaseRandom(clWCBlossom *self, float scale, float base) {
+    if (self->phaseRandom >= 48) self->phaseRandom = 0;
+    return scale * g_randTable48[self->phaseRandom++] + base;
 }
 
 void clWCBlossom::Update() {
@@ -106,56 +120,48 @@ void clWCBlossom::Update() {
         Vec3_Subtract(&camera, &lbl_8037D888[i].start, &delta);
         float distance = PSVECSquareMag(&delta);
         float facing = Vec3_Dot(&delta, &self->directions[i].direction);
-        if (distance < lbl_806D956C && facing >= 0.0f) {
+        if (distance < 9000000.0f && facing >= 0.0f) {
             ObjParticle *p = FindFreeParticle(self);
             if (p != 0) {
-                p->age = lbl_806D9570;
-                p->position.x = PositionRandom(self, lbl_806D9578, lbl_806D9574) + lbl_8037D888[i].start.x;
-                p->position.y = PositionRandom(self, lbl_806D9580, lbl_806D957C) + lbl_8037D888[i].start.y;
-                p->position.z = PositionRandom(self, lbl_806D9578, lbl_806D9574) + lbl_8037D888[i].start.z;
-                p->rotation.x = lbl_806D9570;
-                p->rotation.y = lbl_806D9570;
-                p->rotation.z = lbl_806D9570;
-                p->alpha = lbl_806D9584;
-                if (self->velocityRandom >= 48) self->velocityRandom = 0;
-                p->ageStep = lbl_806D9588 * g_randTable48[self->velocityRandom++] + lbl_806D9588;
+                p->age = 0.0f;
+                p->position.x = PositionRandom(self, 50.0f, -25.0f) + lbl_8037D888[i].start.x;
+                p->position.y = PositionRandom(self, 40.0f, -20.0f) + lbl_8037D888[i].start.y;
+                p->position.z = PositionRandom(self, 50.0f, -25.0f) + lbl_8037D888[i].start.z;
+                p->rotation.x = 0.0f;
+                p->rotation.y = 0.0f;
+                p->rotation.z = 0.0f;
+                p->alpha = 1.0f;
+                p->ageStep = VelocityRandom(self, 1.5f, 1.5f);
                 p->velocity.x = p->ageStep * self->directions[i].direction.x;
                 p->velocity.y = p->ageStep * self->directions[i].direction.y;
                 p->velocity.z = p->ageStep * self->directions[i].direction.z;
-                if (self->velocityRandom >= 48) self->velocityRandom = 0;
-                PSMTXRotRad(rotation, 'Y', lbl_806D9584 * g_randTable48[self->velocityRandom++] + lbl_806D958C);
+                PSMTXRotRad(rotation, 'Y', VelocityRandom(self, 1.0f, -0.5f));
                 PSMTXMultVec(rotation, &p->velocity, &p->velocity);
-                if (self->spinRandom >= 48) self->spinRandom = 0;
-                p->spin.x = lbl_806D9594 * g_randTable48[self->spinRandom++] + lbl_806D9590;
-                if (self->spinRandom >= 48) self->spinRandom = 0;
-                p->spin.y = lbl_806D9594 * g_randTable48[self->spinRandom++] + lbl_806D9590;
-                if (self->spinRandom >= 48) self->spinRandom = 0;
-                p->spin.z = lbl_806D9594 * g_randTable48[self->spinRandom++] + lbl_806D9590;
-                if (self->phaseRandom >= 48) self->phaseRandom = 0;
-                p->sway = lbl_806D9584 * g_randTable48[self->phaseRandom++] + lbl_806D9570;
-                if (self->phaseRandom >= 48) self->phaseRandom = 0;
-                p->phase = lbl_806D9598 * g_randTable48[self->phaseRandom++] + lbl_806D9570;
-                if (self->phaseRandom >= 48) self->phaseRandom = 0;
-                p->phaseStep = lbl_806D95A0 * g_randTable48[self->phaseRandom++] + lbl_806D959C;
+                p->spin.x = SpinRandom(self, 0.2f, -0.1f);
+                p->spin.y = SpinRandom(self, 0.2f, -0.1f);
+                p->spin.z = SpinRandom(self, 0.2f, -0.1f);
+                p->sway = PhaseRandom(self, 1.0f, 0.0f);
+                p->phase = PhaseRandom(self, 360.0f, 0.0f);
+                p->phaseStep = PhaseRandom(self, 5.0f, 3.0f);
             }
             if (self->cooldownRandom >= 64) self->cooldownRandom = 0;
-            self->directions[i].cooldown = (int)(lbl_806D959C * g_randTable64[self->cooldownRandom++] + lbl_806D95A4);
+            self->directions[i].cooldown = (int)(3.0f * g_randTable64[self->cooldownRandom++] + 7.0f);
         }
     }
     for (ObjParticle *p = self->particles; p < self->particles + 70; p++) {
-        if (lbl_806D9560 != p->age) {
+        if (-1.0f != p->age) {
             PSVECAdd(&p->position, &p->velocity, &p->position);
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);
             p->position.x = p->sway * LUT_Sin12Bit(p->phase) + p->position.x;
             p->position.z = p->sway * LUT_CosineDeg(p->phase) + p->position.z;
             p->phase = p->phase + p->phaseStep;
             p->age = p->age + p->ageStep;
-            if (p->age < lbl_806D95A8) {
-                p->alpha = Saturate_Double(lbl_806D95AC * p->age, lbl_806D9570, lbl_806D9584);
+            if (p->age < 30.0f) {
+                p->alpha = Saturate_Double(0.03f * p->age, 0.0f, 1.0f);
             } else {
-                p->alpha = Saturate_Double(lbl_806D9584 - lbl_806D95B0 * (p->age - lbl_806D95B4), lbl_806D9570, lbl_806D9584);
+                p->alpha = Saturate_Double(1.0f - 0.016666668f * (p->age - 300.0f), 0.0f, 1.0f);
             }
-            if (p->alpha <= lbl_806D9570) p->age = lbl_806D9560;
+            if (p->alpha <= 0.0f) p->age = -1.0f;
         }
     }
 }
@@ -181,9 +187,6 @@ extern unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 extern void PSMTXScale(Mtx m, float x, float y, float z);
 extern void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 extern void GXChannel_PushTransform(GXChannel *ch, Mtx m);
-extern const float lbl_806D9560;
-extern const float lbl_806D9564;
-extern const float lbl_806D9568;
 }
 
 void clWCBlossom::Draw() {
@@ -194,8 +197,8 @@ void clWCBlossom::Draw() {
     Mtx m;
 
     for (e = (BlossomPetal *)o->particles; e < (BlossomPetal *)o->particles + 70; e++) {
-        if (lbl_806D9560 != e->active && Cull_SphereVisible(&e->pos, lbl_806D9564)) {
-            PSMTXScale(m, lbl_806D9568, lbl_806D9568, lbl_806D9568);
+        if (-1.0f != e->active && Cull_SphereVisible(&e->pos, 6.0f)) {
+            PSMTXScale(m, 0.6f, 0.6f, 0.6f);
             PSMTXRotRad(tmp, 'Z', e->rz);
             PSMTXConcat(m, tmp, m);
             PSMTXRotRad(tmp, 'X', e->rx);

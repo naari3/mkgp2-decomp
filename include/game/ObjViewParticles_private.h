@@ -37,25 +37,5 @@ extern "C" {
 extern ParticleEmitter lbl_8037D888[7];
 extern float g_randTable64[64];
 extern float g_randTable48[49];
-extern const float lbl_806D9560;
-extern const float lbl_806D956C;
-extern const float lbl_806D9570;
-extern const float lbl_806D9574;
-extern const float lbl_806D9578;
-extern const float lbl_806D957C;
-extern const float lbl_806D9580;
-extern const float lbl_806D9584;
-extern const float lbl_806D9588;
-extern const float lbl_806D958C;
-extern const float lbl_806D9590;
-extern const float lbl_806D9594;
-extern const float lbl_806D9598;
-extern const float lbl_806D959C;
-extern const float lbl_806D95A0;
-extern const float lbl_806D95A4;
-extern const float lbl_806D95A8;
-extern const float lbl_806D95AC;
-extern const float lbl_806D95B0;
-extern const float lbl_806D95B4;
 }
 #endif
