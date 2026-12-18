@@ -2819,9 +2819,6 @@ game/objview/clSea.cpp:
 	.sdata      start:0x806CFC78 end:0x806CFCA0
 	.sdata2     start:0x806D94C0 end:0x806D94F0
 
-game/autodata/sdata_806CFCA0.c:
-	.sdata      start:0x806CFCA0 end:0x806CFCAC
-
 game/objtable/ZoneTable.cpp:
 	extab       start:0x80012144 end:0x80012224
 	extabindex  start:0x80027080 end:0x800270B0
@@ -2839,6 +2836,7 @@ game/clsound/ClSound.c:
 	.rodata     start:0x8037D058 end:0x8037D178
 	.data       start:0x80495F20 end:0x80495F48
 	.bss        start:0x80677F40 end:0x80678718
+	.sdata      start:0x806CFCA0 end:0x806CFCA8
 	.sbss       start:0x806D16B0 end:0x806D16D0
 	.sdata2     start:0x806D94F0 end:0x806D9538
 
@@ -2848,6 +2846,7 @@ game/clstream/ClStream.c:
 	.text       start:0x80194184 end:0x801954F4
 	.rodata     start:0x8037D178 end:0x8037D21C
 	.bss        start:0x80678718 end:0x80678970
+	.sdata      start:0x806CFCA8 end:0x806CFCAC
 	.sbss       start:0x806D16D0 end:0x806D16E0
 	.sdata2     start:0x806D9538 end:0x806D9550
 

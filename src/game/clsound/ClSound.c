@@ -163,7 +163,11 @@ int ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern unsigned char g_soundSystemVolume, g_soundReverbOn;
+/* Volumes, 0x80 = full (.sdata). */
+unsigned char g_soundSystemVolume = 0x80;
+unsigned char g_soundGameVolume = 0x80;
+unsigned char g_soundAttractVolume = 0x80;
+extern unsigned char g_soundReverbOn;
 extern const char lbl_8037CFF4[];
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
