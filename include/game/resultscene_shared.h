@@ -19,7 +19,6 @@ typedef struct {
  * the section anchor, which is what schedules the pool address early in the
  * clStaffrollTask ctor. */
 extern "C" {
-extern const unsigned char resultscene_rodata_803682B0[0x408];
 extern const int lbl_803686B8[13];
 extern const float lbl_803686EC[3];
 extern const float lbl_803686F8[3];
