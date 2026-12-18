@@ -540,10 +540,6 @@ typedef unsigned int u32;
 
 typedef struct CardRow { u8 bytes[0x45]; } CardRow;
 typedef struct CardPointers { CardRow* row[4]; } CardPointers;
-/* ASSUMED: a file-scope constant. A local `CardPointers cards = { 0, 0, 0, 0 }`
- * in the block that uses it gives the same template, but the variable then
- * gets another stack slot (0x14 instead of 0x24). */
-static const CardPointers sNoCards = { 0, 0, 0, 0 };
 typedef struct CommStorage {
     u8 pad0[0x258];
     u8 sync[8];
@@ -656,8 +652,6 @@ int PCBComm_ComputeSyncState(void)
 {
     int trackVotes[16];
     int modeVotes[3];
-    CardPointers cards;
-    u8 usedCharacters[13];
     int optionVotes[2];
     u8 usedPositions[4];
     int positionCount;
@@ -704,10 +698,11 @@ int PCBComm_ComputeSyncState(void)
         out->choice.bytes.option = winner;
     }
     if ((int)out->scene == 26 && out->commonItem == -1) {
+        CardPointers cards = { 0, 0, 0, 0 };
+        u8 usedCharacters[13];
         CardRow* card = (CardRow *)g_pcbCardSnapshots;
         firstPeer = g_pcbLinkSlots;
         peer = firstPeer;
-        cards = sNoCards;
         role = g_localPcbRole;
         SelectRoleCards(peer, card, &cards, role);
         out->commonItem = CardSnapshot_ResolveCommonItems(cards.row);

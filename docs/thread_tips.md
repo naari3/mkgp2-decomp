@@ -2660,3 +2660,11 @@ the form without it.
     in exact reverse address order. Fragments holding several functions in
     address order must be reversed inside too: compare the symbol order of
     the object (`nm -n`) with the target, not only the per-function code.
+- PCBCheck.c: `sNoCards` (ASSUMED) is gone too. The stack slot of a
+  block-local aggregate depends on its block neighbours: with
+  `CardPointers cards = { 0, 0, 0, 0 };` followed by `u8 usedCharacters[13];`
+  both declared in the block that uses them, `cards` lands on its target
+  slot (0x24); alone, or behind the byte array, it lands on 0x14. When a
+  local initializer gives the right template but the wrong slot, move the
+  other locals that are used only in that block into it before reaching for
+  a file-scope constant.
