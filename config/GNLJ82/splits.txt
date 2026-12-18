@@ -649,9 +649,6 @@ game/KartTireFX.cpp:
 	.rodata     start:0x803115F0 end:0x80311B30
 	.sdata2     start:0x806D2EF8 end:0x806D2F20
 
-game/autodata/sdata2_806D2F20.c:
-	.sdata2     start:0x806D2F20 end:0x806D2F34
-
 game/clDrawManager.cpp:
 	extab       start:0x80008490 end:0x80008620
 	extabindex  start:0x80021428 end:0x80021494
@@ -659,7 +656,7 @@ game/clDrawManager.cpp:
 	.rodata     start:0x80311B30 end:0x80311BA8
 	.data       start:0x803FE050 end:0x803FE078
 	.sdata      start:0x806CEF78 end:0x806CEF88
-	.sdata2     start:0x806D2F38 end:0x806D2F40
+	.sdata2     start:0x806D2F20 end:0x806D2F40
 
 game/autodata/data_803FE078.c:
 	.data       start:0x803FE078 end:0x803FE0A0
