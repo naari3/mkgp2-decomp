@@ -1282,6 +1282,7 @@ game/AnimState.c:
 	extabindex  start:0x800228E0 end:0x80022934
 	.text       start:0x800AE724 end:0x800AF4F8
 	.data       start:0x80419F20 end:0x80419FB4
+	.bss        start:0x805DF350 end:0x805DF3D0
 	.sdata2     start:0x806D4FC8 end:0x806D4FD8
 	.sbss2      start:0x806DCF18 end:0x806DCF30
 
@@ -2018,6 +2019,7 @@ game/clCGameDK.cpp:
 	.text       start:0x801287F8 end:0x8012A5AC
 	.rodata     start:0x803561E8 end:0x80356708
 	.data       start:0x8048E318 end:0x8048E380
+	.bss        start:0x80677C58 end:0x80677C70
 	.sdata      start:0x806CF548 end:0x806CF570
 	.sdata2     start:0x806D7040 end:0x806D7048
 
@@ -2077,6 +2079,7 @@ game/RivalRun.c:
 	.text       start:0x8013558C end:0x801375D8
 	.rodata     start:0x803580F8 end:0x8035C240
 	.data       start:0x8048E480 end:0x8048E4B8
+	.bss        start:0x80677CA0 end:0x80677CB8
 	.sdata      start:0x806CF610 end:0x806CF640
 	.sdata2     start:0x806D7378 end:0x806D7380
 
