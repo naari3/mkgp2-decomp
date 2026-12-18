@@ -3,10 +3,22 @@
 #include "game/types/SealMissileWork.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
+#include "game/speed_curves.h"
 
 typedef struct JointNames {
     char n[3][0x40];
 } JointNames;
+
+/* .rodata 0x803307E8..0x80330D10, after the shared speed table. */
+static const Vec sRenderOffset59 = { 0.0f, 0.0f, 0.0f };
+static const Vec sRenderRotation59 = { -1.570796f, 1.570796f, 0.0f };
+static const Vec sRenderOffset = { 0.0f, 0.0f, 0.0f };
+static const Vec sRenderRotation = { 3.141592f, 2.0943947f, -0.5235987f };
+static const Vec sClampOffset59 = { 0.0f, 1.0f, -6.0f };
+static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
+static const JointNames sCenterJoints = { { "item_center_aka_joint", "item_center_midori_joint", "item_center_ao_joint" } };
+static const char sNull2Joint[20] = "item_null2_joint";
+static const char sKaseJoint[16] = "item_kase_joint";
 
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
@@ -86,13 +98,9 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
-extern unsigned char lbl_803307E8[];
 
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
 {
-    struct ConstPool { unsigned char pad[0x438]; Vec offset; JointNames names; };
-    struct ConstPool *pool = (struct ConstPool *)lbl_803307E8;
-    unsigned char *base = (unsigned char *)pool;
     float m[4][4];
     Vec pts[3];
     float m2[4][4];
@@ -111,7 +119,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
 
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(&w->target)));
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
-    Mtx44_TransformVec3(&target, m, pool->offset);
+    Mtx44_TransformVec3(&target, m, sClampOffset);
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -143,7 +151,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             self->sprite.animated = 1;
         }
         for (i = 0; i < 3; i++) {
-            JointNames names = *(JointNames *)(base + 0x444);
+            JointNames names = sCenterJoints;
             JointByName_GetWorldPosition(&pts[i], &self->sprite, names.n[i]);
             pts[i].y = pts[i].y - 3.0f * self->scale;
         }
@@ -154,7 +162,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)(base + 0x504), 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)sNull2Joint, 0x10, 1);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.flags = 4;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
@@ -305,7 +313,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)(base + 0x504), 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)sNull2Joint, 0x10, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
@@ -334,8 +342,6 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
 
 extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
 
-extern Vec lbl_80330C14;
-extern char lbl_80330D00[];
 
 void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
 {
@@ -354,7 +360,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
 
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(*(void **)(&w->target)));
     Mtx44_GetTranslation_ColMajor(&rootPos, m);
-    Mtx44_TransformVec3(&target, m, lbl_80330C14);
+    Mtx44_TransformVec3(&target, m, sClampOffset59);
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -396,7 +402,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80330D00, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)sKaseJoint, 0x10, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             w->timers[0] = 1200;
@@ -498,7 +504,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80330D00, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)sKaseJoint, 0x10, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
@@ -655,7 +661,6 @@ extern int g_ccClass;
 
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
 {
-    unsigned char *base = lbl_803307E8;
     Vec n;
 
     switch (self->step) {
@@ -673,9 +678,9 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             self->subStep++;
         case 1:
             if (self->kind == 0x59) {
-                Item_RenderCharacterScaledFromJoint12(self, *(Vec *)(base + 0x3FC), *(Vec *)(base + 0x408), 1, 2.0f);
+                Item_RenderCharacterScaledFromJoint12(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, *(Vec *)(base + 0x414), *(Vec *)(base + 0x420), 1, 1.4f);
+                Item_RenderCharacterScaledFromJoint12(self, sRenderOffset, sRenderRotation, 1, 1.4f);
             }
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
                 self->sprite.animated = 0;
