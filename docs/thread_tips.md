@@ -1471,7 +1471,17 @@ GetMinutesSinceBoot + card_backup (card.c). g_backupData and
 g_backupShadowCopy are BackupData now; the publish code reads the packed
 `BackupWords` view through `BACKUP_WORDS(obj)` (game/BackupShadowCopy.h).
 PublishShadowCopy's `time` store has to go through that view as well, or
-&g_backupData is not kept in r14 across OSGetTime. Tried and not possible as is: csAnim.c +
+&g_backupData is not kept in r14 across OSGetTime. Then TaRecord.c,
+Backup_Clear.c, OperationClock.cpp (C in `extern "C"`),
+ServiceMode_UpdateScheduleGate.c and Backup_PublishShadowCopy_Inline.c
+joined it (0x80074190..0x80075690): .sbss 0x806D1120.. holds
+g_backupAvailable, g_backupWriteDelay, g_backupBusy and
+g_taLastInsertedRank in one block, and .bss has g_backupData,
+g_backupShadowCopy, g_operationClock and g_backupReadDesc in a row, so
+the record, its time attack table and the clock are one file. FrameUpdate
+(GC/1.3.2) and GameBoot_Init.cpp (g_backupWriteDelay, g_backupReadDesc,
+lbl_806D1118/111C) come right after and probably belong to it too; the
+compiler difference stops that join for now. Tried and not possible as is: csAnim.c +
 csAnim_Reset.c. Dropping the separate `CSAnim_Reset` and letting the
 compiler's own out-of-line copy of the inline stand puts that copy right
 after its first caller (after CSAnim_ResetTrack), the target has it as the

@@ -1,12 +1,44 @@
-/* Backup record defaults, publishing and the card capture stamp
- * @ 0x80074190..0x80074910: Backup_LoadFromMemoryOrInit,
- * Backup_PublishShadowCopy, Backup_GetMinutesSinceBoot and card_backup. */
+/* The backup record (g_backupData, published as g_backupShadowCopy)
+ * @ 0x80074190..0x80075690: factory defaults, publishing, the card capture
+ * stamp, the time attack records, the clear commands of the test mode, the
+ * operation clock and the opening-hours gate. */
 #pragma use_lmw_stmw on
 
 #include "game/Backup_GetMinutesSinceBoot_private.h"
 #include "game/types/CoinCounters.h"
+#include "game/types/HiScoreName.h"
+#include "game/types/OperationClockState.h"
+#include "game/types/PlayStats.h"
+
+typedef unsigned short wchar;
+
+extern int g_ccClass;
+extern int g_cupId;
+extern int g_longRoundFlag;
+extern int g_reverseRoundFlag;
+extern int g_taLastInsertedRank; /* last inserted rank */
+extern const float lbl_806D2EB0; /* 0.0f */
+extern const float lbl_806D2EB4; /* 599.999f */
+extern const wchar *g_defaultHiScoreNames[9];
+extern const int Backup_ClearHiScores_rodata_8031128C[9];
+extern OperationClockState g_operationClock;
+extern unsigned char g_scheduleGateReload;
+extern unsigned char g_scheduleGateValue;
 
 extern void AmCoin_GetStats(CoinCounters *out);
+extern void *memset(void *dst, int c, unsigned long n);
+extern unsigned int wcslen(const wchar *s);
+extern void PlayStats_Clear(void);
+extern void PlayStats_AddTotalPlaySeconds(unsigned int);
+extern void PlayStats_PublishStatsBlockShadow(void);
+extern void OperationClockState_CommitDelta(OperationClockState *state);
+extern void OperationClockState_RefreshCurrent(OperationClockState *state);
+extern void OperationClockState_Reset(OperationClockState *state);
+extern void OperationClockState_StartTick(OperationClockState *state);
+extern unsigned char PcbSync_AlwaysZero_Stub(void);
+extern unsigned char ServiceValue_Get(void);
+extern void ServiceValue_Set(int);
+extern unsigned char ServiceEnable_Get(void);
 
 /* Fills the backup working copy with the factory settings: game options,
  * calibration defaults and the coin/credit counters read back from the
@@ -130,4 +162,269 @@ void card_backup(void)
         BackupWriteSlot1(0, &g_backupData);
         Backup_CopyToPublished();
     }
+}
+
+void *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
+    if (cc == 0) return 0;
+    if (cc < 0 || cc >= 3) return 0;
+    if (cup < 0 || cup >= 9) return 0;
+    if (longRound < 0 || longRound >= 2) return 0;
+    if (reverse < 0 || reverse >= 2) return 0;
+    if (index < 0 || index >= 10) return 0;
+    return &g_backupData.names[cc - 1][cup][longRound][reverse][index];
+}
+
+void *TaRecord_GetEntry_Current(int index) {
+    int cc = g_ccClass;
+    int cup = g_cupId;
+    int longRound = g_longRoundFlag;
+    int reverse = g_reverseRoundFlag;
+    if (cc == 0) return 0;
+    if (cc < 0 || cc >= 3) return 0;
+    if (cup < 0 || cup >= 9) return 0;
+    if (longRound < 0 || longRound >= 2) return 0;
+    if (reverse < 0 || reverse >= 2) return 0;
+    if (index < 0 || index >= 10) return 0;
+    return &g_backupData.names[cc - 1][cup][longRound][reverse][index];
+}
+
+float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse) {
+    if (cc == 0) return lbl_806D2EB0;
+    if (cc < 0 || cc >= 3) return lbl_806D2EB0;
+    if (cup < 0 || cup >= 9) return lbl_806D2EB0;
+    if (longRound < 0 || longRound >= 2) return lbl_806D2EB0;
+    if (reverse < 0 || reverse >= 2) return lbl_806D2EB0;
+    if (index < 0 || index >= 10) return lbl_806D2EB0;
+    return g_backupData.times[cc - 1][cup][longRound][reverse][index];
+}
+
+float TaRecord_GetTime_Current(int index) {
+    int cc = g_ccClass;
+    int cup = g_cupId;
+    int longRound = g_longRoundFlag;
+    int reverse = g_reverseRoundFlag;
+    if (cc == 0) return lbl_806D2EB0;
+    if (cc < 0 || cc >= 3) return lbl_806D2EB0;
+    if (cup < 0 || cup >= 9) return lbl_806D2EB0;
+    if (longRound < 0 || longRound >= 2) return lbl_806D2EB0;
+    if (reverse < 0 || reverse >= 2) return lbl_806D2EB0;
+    if (index < 0 || index >= 10) return lbl_806D2EB0;
+    return g_backupData.times[cc - 1][cup][longRound][reverse][index];
+}
+
+int TaRecord_GetLastInsertedRank(void) {
+    return g_taLastInsertedRank;
+}
+
+/* Inserts a finished time into the
+ * current course's best-time list and, for a top-10 time, its name record. */
+int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsigned char e2, unsigned char kart, float time)
+{
+    int cc = g_ccClass;
+    int cls = cc - 1;
+    int cup = g_cupId;
+    int longRound = g_longRoundFlag;
+    int reverse = g_reverseRoundFlag;
+    int i;
+    HiScoreName *names;
+    float *times;
+    int j;
+    int k;
+    int n;
+
+    g_taLastInsertedRank = -1;
+    if (cc == 0) return -1;
+    if (cls < 0 || cls >= 2) return -1;
+    if (cup < 0 || cup >= 9) return -1;
+    if (longRound < 0 || longRound >= 2) return -1;
+    if (reverse < 0 || reverse >= 2) return -1;
+
+    names = g_backupData.names[cls][cup][longRound][reverse];
+    times = g_backupData.times[cls][cup][longRound][reverse];
+    for (i = 0; i < 50; i++) {
+        if (time < times[i]) {
+            g_taLastInsertedRank = i;
+            break;
+        }
+    }
+    if (g_taLastInsertedRank >= 0) {
+        for (j = 49; j > g_taLastInsertedRank; j--) {
+            times[j] = times[j - 1];
+        }
+        times[g_taLastInsertedRank] = time;
+        if (g_taLastInsertedRank < 10) {
+            for (k = 9; k > g_taLastInsertedRank; k--) {
+                for (n = 0; n < 6; n++) {
+                    names[k].name[n] = names[k - 1].name[n];
+                }
+                names[k].kart = names[k - 1].kart;
+                names[k].extra[0] = names[k - 1].extra[0];
+                names[k].extra[1] = names[k - 1].extra[1];
+                names[k].extra[2] = names[k - 1].extra[2];
+            }
+            for (n = 0; n < 6; n++) {
+                names[g_taLastInsertedRank].name[n] = name[n];
+            }
+            names[g_taLastInsertedRank].kart = kart;
+            names[g_taLastInsertedRank].extra[0] = e0;
+            names[g_taLastInsertedRank].extra[1] = e1;
+            names[g_taLastInsertedRank].extra[2] = e2;
+        }
+    }
+    return g_taLastInsertedRank;
+}
+
+/* Clear the play stats and restart the operation clock. Only allowed on a
+ * cold start; returns 1 when cleared. */
+int Backup_ClearBookkeeping(void)
+{
+    if (g_backupAvailable == 0) {
+        return 0;
+    }
+    if (g_backupBusy != 0) {
+        return 0;
+    }
+    memset(g_backupData.stats, 0, sizeof(g_backupData.stats));
+    PlayStats_Clear();
+    OperationClockState_CommitDelta(&g_operationClock);
+    OperationClockState_Reset(&g_operationClock);
+    OperationClockState_StartTick(&g_operationClock);
+    return 1;
+}
+
+/* Resets every best-time slot of the backup working copy to 599.999 s and
+ * refills the top-10 name records with each course's default name/kart.
+ * Returns 0 when the backup is unavailable or busy. */
+int Backup_ClearHiScores(void)
+{
+    int i;
+    int course;
+    int j;
+    int k;
+    int rank;
+    int c;
+
+    if (g_backupAvailable == 0) {
+        return 0;
+    }
+    if (g_backupBusy != 0) {
+        return 0;
+    }
+    for (i = 0; i < 2; i++) {
+        for (course = 0; course < 9; course++) {
+            for (j = 0; j < 2; j++) {
+                for (k = 0; k < 2; k++) {
+                    HiScoreName *names = g_backupData.names[i][course][j][k];
+                    float *times = g_backupData.times[i][course][j][k];
+                    for (rank = 0; rank < 50; rank++) {
+                        times[rank] = lbl_806D2EB4;
+                        if (rank < 10) {
+                            HiScoreName *rec = &names[rank];
+                            rec->name[0] = 0;
+                            rec->name[1] = 0;
+                            rec->name[2] = 0;
+                            rec->name[3] = 0;
+                            rec->name[4] = 0;
+                            rec->name[5] = 0;
+                            for (c = 0; c < wcslen(g_defaultHiScoreNames[course]) && c < 5; c++) {
+                                rec->name[c] = g_defaultHiScoreNames[course][c];
+                            }
+                            rec->kart = Backup_ClearHiScores_rodata_8031128C[course];
+                            rec->extra[0] = 0;
+                            rec->extra[1] = 0;
+                            rec->extra[2] = 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 1;
+}
+
+/* Reset the backup to defaults; on a cold start also clear the play stats
+ * and restart the operation clock. */
+void Backup_ClearAll(void)
+{
+    Backup_LoadFromMemoryOrInit();
+    Backup_ClearHiScores();
+    if (g_backupAvailable != 0 && g_backupBusy == 0) {
+        memset(g_backupData.stats, 0, sizeof(g_backupData.stats));
+        PlayStats_Clear();
+        OperationClockState_CommitDelta(&g_operationClock);
+        OperationClockState_Reset(&g_operationClock);
+        OperationClockState_StartTick(&g_operationClock);
+    }
+}
+
+/* Session-time commit and lifetime statistics facade. */
+void OperationClock_Commit(void) {
+    if (g_backupAvailable) {
+        OperationClockState_CommitDelta(&g_operationClock);
+        PlayStats_AddTotalPlaySeconds(g_operationClock.deltaSeconds);
+        PlayStats_PublishStatsBlockShadow();
+        OperationClockState_Reset(&g_operationClock);
+        OperationClockState_StartTick(&g_operationClock);
+    }
+}
+
+unsigned int OperationClock_GetLifetimeSeconds(void) {
+    unsigned int seconds = ((PlayStats *)g_backupData.stats)->totalPlaySeconds;
+    OperationClockState_RefreshCurrent(&g_operationClock);
+    seconds += g_operationClock.currentSeconds;
+    if (seconds > 99999999U) seconds = 99999999U;
+    return seconds;
+}
+
+static inline int in_window(OSCalendarTime *time) {
+    int now = time->hour * 60 + time->min;
+    int start;
+    int day = time->wday;
+
+    start = g_backupData.schedule[day].hour * 60 + g_backupData.schedule[day].minute;
+    if (g_backupData.schedule[day].hour != 0 && start - 10 <= now && now <= start + 10) {
+        return 1;
+    }
+    if (time->hour != 0) {
+        return 0;
+    }
+    day -= 1;
+    if (day == -1) {
+        day = 6;
+    }
+    if (g_backupData.schedule[day].hour != 0) {
+        start = g_backupData.schedule[day].hour * 60 + g_backupData.schedule[day].minute;
+        now += 0x5A0;
+        if (start - 10 <= now && now <= start + 10) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void ServiceMode_UpdateScheduleGate(void) {
+    OSCalendarTime time;
+
+    if (PcbSync_AlwaysZero_Stub() || g_scheduleGateReload != 0) {
+        g_scheduleGateValue = ServiceValue_Get();
+        g_scheduleGateReload = 0;
+    }
+    if (ServiceEnable_Get() && g_scheduleGateValue != 1) {
+        OSTicksToCalendarTime(OSGetTime(), &time);
+        ServiceValue_Set(in_window(&time));
+    }
+}
+
+/* Publishes the working copy when the backup is available and idle;
+ * returns 1 on publish, 0 otherwise. */
+int Backup_PublishShadowCopy_Inline(void) {
+    if (g_backupAvailable == 0) {
+        return 0;
+    }
+    if (g_backupBusy != 0) {
+        return 0;
+    }
+    BackupWriteSlot1(0, &g_backupData);
+    Backup_CopyToPublished();
+    return 1;
 }

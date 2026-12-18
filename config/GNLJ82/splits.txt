@@ -735,34 +735,9 @@ game/PcbIdToIp.c:
 	.text       start:0x80073F6C end:0x80074190
 
 game/Backup.c:
-	extab       start:0x800082E8 end:0x80008308
-	extabindex  start:0x8002120C end:0x8002123C
-	.text       start:0x80074190 end:0x80074910
-
-game/TaRecord.c:
-	extab       start:0x80008308 end:0x80008310
-	extabindex  start:0x8002123C end:0x80021248
-	.text       start:0x80074910 end:0x80074FA4
-
-game/Backup_Clear.c:
-	extab       start:0x80008310 end:0x80008328
-	extabindex  start:0x80021248 end:0x8002126C
-	.text       start:0x80074FA4 end:0x8007526C
-
-game/OperationClock.cpp:
-	extab       start:0x80008328 end:0x80008338
-	extabindex  start:0x8002126C end:0x80021284
-	.text       start:0x8007526C end:0x80075330
-
-game/ServiceMode_UpdateScheduleGate.c:
-	extab       start:0x80008338 end:0x80008340
-	extabindex  start:0x80021284 end:0x80021290
-	.text       start:0x80075330 end:0x80075470
-
-game/Backup_PublishShadowCopy_Inline.c:
-	extab       start:0x80008340 end:0x80008348
-	extabindex  start:0x80021290 end:0x8002129C
-	.text       start:0x80075470 end:0x80075690
+	extab       start:0x800082E8 end:0x80008348
+	extabindex  start:0x8002120C end:0x8002129C
+	.text       start:0x80074190 end:0x80075690
 
 game/FrameUpdate.c:
 	extab       start:0x80008348 end:0x80008350
