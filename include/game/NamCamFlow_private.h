@@ -89,15 +89,9 @@ struct NamCamScaleHolder {
 };
 
 #include "game/NamCamCountTask.h"
-/* The scene list the camera scene owns (keyed in the popup unit; its
- * destructor __dt__15clMnTaskManagerFv is defined here, in NamCamFlow_mntask.inc). */
-class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
-public:
-    clMnTaskManager() {}
-    virtual void Update();
-    virtual void Draw();
-    virtual ~clMnTaskManager();
-};
+/* The scene list the camera scene owns (its destructor is defined here, in
+ * NamCamFlow_mntask.inc). */
+#include "game/types/clMnTaskManagerY.h"
 
 struct NamCamListHolder {
     clMnTaskManager *p;

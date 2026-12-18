@@ -65,14 +65,7 @@ extern const int lbl_803C1650[30];
 extern BackupData g_backupData;
 }
 
-class clMnTaskManager : public clYTaskManager<clMnTaskInterface> {
-public:
-    clMnTaskManager() {}
-    virtual void Update();
-    virtual void Draw();
-    void Sort();
-    void Kill(unsigned int id);
-};
+#include "game/types/clMnTaskManagerY.h"
 
 static inline bool CanUpdate(clMnTaskInterface *t) {
     if (t->wait > 0) {
