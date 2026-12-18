@@ -52,7 +52,12 @@ void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 void DebugPrintf(const char *fmt, ...);
 void PreloadResource(int id);
 void ReleaseResource(int id);
-extern int lbl_806D19F0;
+class clMnTaskManager;
+extern "C" {
+clMnTaskManager *g_popupTasks;
+int g_popupLayer;
+}
+int lbl_806D19F0;
 extern const int lbl_803C210C[14];
 extern const int lbl_803C20D4[14];
 extern const int lbl_803C1650[30];
@@ -122,8 +127,6 @@ public:
 extern "C" {
 extern clMnTaskManager *g_labelTasks;
 extern int g_labelLayer;
-extern clMnTaskManager *g_popupTasks;
-extern int g_popupLayer;
 }
 
 MsgPopupState g_popupState = { -1, -1 };

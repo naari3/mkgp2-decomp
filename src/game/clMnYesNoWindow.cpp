@@ -334,8 +334,8 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 extern const float lbl_806DAB34;
 extern const float lbl_806DAB38;
 extern const float lbl_806DAB3C;
-extern FlowSceneList *g_yesNoTasks;
-extern int g_yesNoLayer;
+FlowSceneList *g_yesNoTasks;
+int g_yesNoLayer;
 
 void YesNo_ShowButtonText(bool show);
 void clMnYesNoManager_Draw(void);

@@ -3620,6 +3620,7 @@ game/clMnSetting.cpp:
 	.rodata     start:0x803BFF68 end:0x803BFFD8
 	.data       start:0x804EC1A0 end:0x804EC1C8
 	.sdata      start:0x806D01B8 end:0x806D01C8
+	.sbss       start:0x806D19D8 end:0x806D19E0
 
 game/clFloatCntSchedule.cpp:
 	extab       start:0x80017D98 end:0x80017E48
@@ -3647,6 +3648,7 @@ game/clMnLabel.cpp:
 	.rodata     start:0x803C0300 end:0x803C038C
 	.data       start:0x804EC338 end:0x804EC370
 	.sdata      start:0x806D0238 end:0x806D0250
+	.sbss       start:0x806D19E0 end:0x806D19E8
 
 game/clMnPopup.cpp:
 	extab       start:0x80018974 end:0x80018C04
@@ -3655,6 +3657,7 @@ game/clMnPopup.cpp:
 	.rodata     start:0x803C0390 end:0x803C257C
 	.data       start:0x804EC370 end:0x804EC418
 	.sdata      start:0x806D0250 end:0x806D0288
+	.sbss       start:0x806D19E8 end:0x806D19F8
 	.sdata2     start:0x806DAAC8 end:0x806DAAD8
 
 game/autodata/sdata2_806DAAD8.c:
@@ -3675,6 +3678,7 @@ game/clMnYesNoWindow.cpp:
 	.rodata     start:0x803C25A8 end:0x803C2808
 	.data       start:0x804EC440 end:0x804EC568
 	.sdata      start:0x806D0298 end:0x806D02D8
+	.sbss       start:0x806D19F8 end:0x806D1A00
 
 game/autodata/sdata_806D02D8.c:
 	.sdata      start:0x806D02D8 end:0x806D02E8
@@ -3722,6 +3726,7 @@ game/ItemDisplay.cpp:
 	extab       start:0x80019460 end:0x800194B8
 	extabindex  start:0x80029B4C end:0x80029BA0
 	.text       start:0x8020AA98 end:0x8020AF08
+	.sbss       start:0x806D1A28 end:0x806D1A30
 
 game/ItemShowcase.cpp:
 	extab       start:0x800194B8 end:0x80019538
@@ -3809,6 +3814,7 @@ game/CardSession.cpp:
 	extab       start:0x80019C90 end:0x80019CB8
 	extabindex  start:0x80029E7C end:0x80029EB8
 	.text       start:0x8020F220 end:0x8020F44C
+	.sbss       start:0x806D1A38 end:0x806D1A48
 
 game/clCGameDemoDN.cpp:
 	extab       start:0x80019CB8 end:0x80019DF0
@@ -3884,6 +3890,7 @@ game/CoinMilage.cpp:
 	.rodata     start:0x803C3F50 end:0x803C4B90
 	.data       start:0x804EDB40 end:0x804EDB90
 	.bss        start:0x80679748 end:0x80679BA4
+	.sbss       start:0x806D1A48 end:0x806D1A58
 	.sdata2     start:0x806DAEB0 end:0x806DAEC0
 
 game/autodata/sdata2_806DAEC0.c:
@@ -3904,6 +3911,7 @@ game/CreditHud.cpp:
 	extab       start:0x8001A8D4 end:0x8001A940
 	extabindex  start:0x8002A1A0 end:0x8002A1DC
 	.text       start:0x80218B5C end:0x80218F40
+	.sbss       start:0x806D1A58 end:0x806D1A60
 
 game/clCrsDisp.cpp:
 	extab       start:0x8001A940 end:0x8001AA90
