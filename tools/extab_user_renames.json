@@ -9888,14 +9888,12 @@
     "__dt__10MetricSlotFv": "MetricsTable_DefaultDtor",
     "__ct__10MetricSlotFv": "MetricsTable_DefaultSlotInit",
     "@66": "global:MetricsTable_Init_bss_805985A8",
-    "@53": "@etb_80005E80",
-    "@54": "@eti_8001FAFC",
-    "@69": "@etb_80005E88",
-    "@70": "@eti_8001FB08",
-    "@72": "@etb_80005E90",
-    "@73": "@eti_8001FB14",
-    "@76": "@etb_80005E98",
-    "@77": "@eti_8001FB20"
+    "@102": "@etb_80005E80",
+    "@103": "@eti_8001FAFC",
+    "@118": "@etb_80005E88",
+    "@119": "@eti_8001FB08",
+    "@125": "@etb_80005E98",
+    "@126": "@eti_8001FB20"
   },
   "src/game/LakituStart.cpp": {
     "__nw__FUl": "Alloc",
