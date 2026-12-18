@@ -73,16 +73,6 @@ extern float g_heartCarryScale;
 extern float g_heartCarryPhaseStep;
 extern float g_heartCarryRollAmp;
 extern float g_heartCarryBobAmp;
-extern const float lbl_806D6060;
-extern const float lbl_806D6064;
-extern const float lbl_806D6068;
-extern const float lbl_806D606C;
-extern const float lbl_806D6070;
-extern const float lbl_806D6074;
-extern const float lbl_806D6080;
-extern const float lbl_806D6084;
-
-extern const double lbl_806D6078;
 
 #pragma exceptions on
 #pragma use_lmw_stmw on
@@ -96,9 +86,9 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
 
     switch (self->subStep) {
     case 0:
-        self->velocity.y = lbl_806D6060;
-        sub->u14.f = lbl_806D6060;
-        sub->u18.f = lbl_806D6060;
+        self->velocity.y = 0.0f;
+        sub->u14.f = 0.0f;
+        sub->u18.f = 0.0f;
         sub->timers[0] = 10;
         sub->timers[1] = 20;
         if (sub->fx != 0) {
@@ -113,7 +103,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
 
                     for (j = 0; j < 6; j++) {
                         eff = DrawEffect_SpawnDirect(Effect_KartGlow_Update);
-                        eff->param[0] = lbl_806D6064 * j;
+                        eff->param[0] = 1.0471973f * j;
                         eff->timers[0] = 0x28;
                         eff->driver = kart;
                     }
@@ -146,20 +136,20 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.animated = 1;
     }
     if (sub->timers[0] == 0) {
-        self->velocity.y += lbl_806D6068;
+        self->velocity.y += 0.08f;
     }
     sub->u14.f += self->velocity.y;
-    sub->u18.f += lbl_806D606C;
+    sub->u18.f += 0.69813156f;
     if (sub->timers[1] == 0) {
-        self->sprite.alpha -= lbl_806D6070;
-        if (self->sprite.alpha < lbl_806D6060) {
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
             return;
         }
     }
-    Item_DecayVelocityScalar(self, lbl_806D6074);
+    Item_DecayVelocityScalar(self, 0.8f);
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(&m, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
@@ -167,8 +157,6 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         self->rotation.y = BuildOrientationFromYaw(sub->u18.f + Mtx44_GetYawOfPosZ(&m));
     }
 }
-
-
 
 void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
@@ -180,8 +168,8 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
     case 0:
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.animated = 1;
-        self->sprite.alpha = lbl_806D6060;
-        sub->u14.f = lbl_806D6060;
+        self->sprite.alpha = 0.0f;
+        sub->u14.f = 0.0f;
         self->subStep++;
     case 1:
         sub->u14.f = BuildOrientationFromYaw(sub->u14.f + g_heartCarryPhaseStep);
@@ -189,7 +177,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         rot.y = g_heartCarryRot.y;
         rot.z = g_heartCarryRollAmp * (float)sin(sub->u14.f) + g_heartCarryRot.z;
         ofs.x = g_heartCarryOffset.x;
-        s = sin(lbl_806D6080 * sub->u14.f);
+        s = sin(2.0f * sub->u14.f);
         ofs.y = g_heartCarryOffset.y + (g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp);
         ofs.z = g_heartCarryOffset.z;
         Item_RenderHandheldByCharacter(self, ofs, rot, 1, g_heartCarryScale);
@@ -204,7 +192,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         case 1:
             sub->launch = 0;
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-            self->sprite.alpha = lbl_806D6084;
+            self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
                 Mtx_TransposeToMtx44(&m, KartDriver_GetKartRootMtx(sub->driver));
                 Mtx44_Inverse_GaussJordan(&m, &m);
@@ -268,7 +256,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
                                               self->scale, self->sprite.alpha);
         } else {
             Effect_CompoundRing_PlaceChildren(sub->fx, &jm, self->rotation.y,
-                                              self->scale, lbl_806D6060);
+                                              self->scale, 0.0f);
         }
     }
     if (sub->timers[0] != 0) {

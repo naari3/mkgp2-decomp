@@ -70,7 +70,6 @@ unsigned char ServiceValue_Get(void);
 void DebugPrintf(const char *fmt, ...);
 }
 
-
 inline ItemModelSet::~ItemModelSet()
 {
     ObjEntry *e;
@@ -114,7 +113,6 @@ extern "C" void ItemModelSet_Destroy(void)
 extern "C" {
 struct ItemModelPool { char pad0[0x708]; char extra[0x10]; char joint[0x1C]; char ready[4]; };
 extern const ItemModelPool lbl_803BF440;
-extern const float lbl_806DA7D8;
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 const void *ItemRes_GetDatPathByKey(int);
@@ -133,7 +131,7 @@ inline ItemModelSet::ItemModelSet(const ItemModelPool *pool) {
             const void *desc = ItemRes_GetDatPathByKey(e->id);
             if (desc) *o = new clNormal3D((const char *)desc, 1);
             else *o = 0;
-            if (*o) Object_SetColorAlphaOnly(*o, lbl_806DA7D8, 0);
+            if (*o) Object_SetColorAlphaOnly(*o, 1.0f, 0);
         }
         extra[i] = new clNormal3D(pool->extra, 1);
         JObj_Hide(extra[i], ResolveJointByName(extra[i], pool->joint), 0x10);

@@ -17,9 +17,6 @@
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 
-extern const float lbl_806D5A80; /* 60.0 */
-extern const float lbl_806D5A8C; /* 0.0 */
-extern const float lbl_806D5A90; /* 1.0 */
 extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
 
 void ItemObject_CheckKartCollision(ItemObject *kart, ItemObject *item)
@@ -45,7 +42,7 @@ void ItemObject_CheckKartCollision(ItemObject *kart, ItemObject *item)
     Vec3_Copy(&kartPos, &kart->position);
     scale = kart->scale;
     radiusScale = kart->kartCollision.radiusScale;
-    height = lbl_806D5A80 * scale;
+    height = 60.0f * scale;
     baseR = (10.0f * scale) * radiusScale;
     topR = (40.0f * scale) * radiusScale;
     Vec3_Copy(&itemPos, &item->center);
@@ -69,19 +66,19 @@ void ItemObject_CheckKartCollision(ItemObject *kart, ItemObject *item)
     }
 
     dist = Vec3_HorizontalDistance(&kartPos, &itemPos);
-    if (lbl_806D5A8C < dist - ((topR - baseR) / height * (y - kartY) + baseR) - itemR) {
+    if (0.0f < dist - ((topR - baseR) / height * (y - kartY) + baseR) - itemR) {
         return;
     }
 
     if (item->hitPriority == 1 || item->hitPriority == 2 || item->hitPriority == 3) {
         item->hitState = 2;
         item->hitSource = 2;
-        GetSpawnPosition(&item->hitImpulse, lbl_806D5A8C, lbl_806D5A90, lbl_806D5A8C);
+        GetSpawnPosition(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
         item->hitBy = kart;
     } else if (item->hitPriority == 4) {
         kart->hitState = 2;
         kart->hitSource = 1;
-        GetSpawnPosition(&kart->hitImpulse, lbl_806D5A8C, lbl_806D5A8C, lbl_806D5A8C);
+        GetSpawnPosition(&kart->hitImpulse, 0.0f, 0.0f, 0.0f);
     }
 }
 
@@ -271,9 +268,8 @@ extern "C" {
 unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
 void AnimStatePool_FreeAll(void);
-extern const float lbl_806D5A94;
 }
-#define SCOPEDTIMER_DIVISOR lbl_806D5A94
+#define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
 static inline void DestroySlots(ItemObject *first)
 {
@@ -391,8 +387,6 @@ extern void Object_SetColorRGBA(struct clNormal3D *obj, int mode, float r, float
 extern void SpriteSlot_RegisterDraw(SpriteSlot *slot);
 extern unsigned char Cull_SphereInFrustum(Vec *pos, float radius);
 
-extern const float lbl_806D5AB0; /* -pi/2 */
-
 static inline signed char ItemGround_RenderType(Vec pos, float *height)
 {
     return ItemGround_QueryType(&pos, height, 0);
@@ -418,7 +412,7 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     slot->center.y += 1.0f;
     Object_BindMatrixSource(mgr->shadowObj, mtx, 0);
     Matrix4_Identity(m);
-    Matrix4_PreMultiplyRotX(lbl_806D5AB0, m, m);
+    Matrix4_PreMultiplyRotX((-1.570796f), m, m);
     Mtx44_Scale_Uniform(scale, m, m);
     Matrix4_PreMultiplyRotZ(lat, m, m);
     Matrix4_PreMultiplyRotX(fwd, m, m);
@@ -571,6 +565,5 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     m->frame++;
     ItemHitRegistry_PruneStale();
 }
-
 
 int g_itemPoolCursor;

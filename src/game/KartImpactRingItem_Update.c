@@ -5,13 +5,6 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/DrawEffectAccess.h"
 
-extern const float lbl_806D60B0; /* 0.0 */
-extern const float lbl_806D60B4; /* 0.05 */
-extern const float lbl_806D60B8; /* 1.0 */
-extern const float lbl_806D60BC; /* 5.0 */
-extern const float lbl_806D60C0; /* 4.0 */
-extern const float lbl_806D60C4; /* 9.0 */
-extern const float lbl_806D60C8; /* 75.0 */
 extern void DrawEffect_Cb_KartVfx4B_StubInit(unsigned char *e);
 extern void Matrix4_Copy(void *dst, void *src);
 #ifdef __MWERKS__
@@ -47,12 +40,12 @@ void KartImpactRingItem_Update(ItemObject *self)
 
         Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(w->driver, 0x10));
         Matrix4_Copy(w->mtx, m);
-        w->u14.f += lbl_806D60B4;
+        w->u14.f += 0.05f;
         if (1.0f < w->u14.f) {
             w->u14.f = 1.0f;
         }
-        self->scale = lbl_806D60BC * (lbl_806D60C0 * (lbl_806D60C4 * w->u14.f));
-        GetSpawnPosition(&self->position, 0.0f, 0.0f, lbl_806D60C8);
+        self->scale = 5.0f * (4.0f * (9.0f * w->u14.f));
+        GetSpawnPosition(&self->position, 0.0f, 0.0f, 75.0f);
         Vec3_Scale(w->u14.f, &self->position, &self->position);
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);

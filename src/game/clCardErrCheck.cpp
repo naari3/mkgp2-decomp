@@ -15,7 +15,6 @@ extern int g_cardErrorCode;
 extern int g_cardErrorAction;
 extern PlayerData g_playerData;
 void PlayerData_Reset(PlayerData *data, int mode);
-extern const char lbl_806DA840[7];
 extern const char lbl_803BFEF8[];
 void DebugPrintf(const char *fmt, ...);
 void card_save_trigger(int mode);
@@ -184,7 +183,7 @@ extern "C" int CardErr_CheckRead(int code) {
     case 2:
     case 6:
     default:
-        DebugPrintf(lbl_806DA840, lbl_803BFEF8, 0xD7);
+        DebugPrintf("%s %d\n", lbl_803BFEF8, 0xD7);
         card_send_read_cmd_init();
         g_cardErrorAction = 9;
         break;
@@ -223,7 +222,7 @@ extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
     case 6:
     default:
         if (clean == 1) {
-            DebugPrintf(lbl_806DA840, lbl_803BFEF8, 0x6D);
+            DebugPrintf("%s %d\n", lbl_803BFEF8, 0x6D);
             card_send_cleaning_cmd_init();
         }
         g_cardErrorAction = 9;
