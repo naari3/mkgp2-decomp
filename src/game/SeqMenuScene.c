@@ -42,9 +42,6 @@ extern void *__dt__11clJobRunnerFv(void *self, short flag);
 extern void MemoryManager_TimedFree(void *);
 
 
-extern const char lbl_806D22C8[8];   /* header string  @ .sdata2:0x806D22C8 */
-extern const char lbl_806D22D0[3];   /* cursor string  @ .sdata2:0x806D22D0 */
-
 } // extern "C"
 
 clMenu::clMenu(MenuEntry *menuEntries) {
@@ -107,13 +104,13 @@ void clMenu::Draw() {
     int i;
 
     DeadCounter_SetIfPositive(0x10);
-    OverlayText(2, 1, 0, lbl_806D22C8);
+    OverlayText(2, 1, 0, "SeqMenu");
     row = 6;
     for (i = 0; i < this->count; i++) {
         if (this->entries[i].hidden == 0) {
             OverlayText(2, 3, row, this->entries[i].label);
             if (this->blink < 0x18 && this->cursor == i) {
-                OverlayText(2, 1, row, lbl_806D22D0);
+                OverlayText(2, 1, row, "=>");
             }
             row++;
         }

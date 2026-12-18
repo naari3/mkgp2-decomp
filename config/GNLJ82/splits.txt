@@ -70,10 +70,7 @@ game/SeqMenuScene.c:
 	.rodata     start:0x802E96A8 end:0x802E96B8
 	.data       start:0x803F5698 end:0x803F56B8
 	.sdata      start:0x806CED38 end:0x806CED48
-	.sdata2     start:0x806D22C0 end:0x806D22C8
-
-game/autodata/sdata2_806D22C8.c:
-	.sdata2     start:0x806D22C8 end:0x806D22D8
+	.sdata2     start:0x806D22C0 end:0x806D22D8
 
 game/Profiler.cpp:
 	extab       start:0x800058A0 end:0x800058C0
