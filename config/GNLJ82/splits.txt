@@ -19,15 +19,10 @@ game/autodata/sdata2_806D2260.c:
 game/autodata/rodata_802E89A0.c:
 	.rodata     start:0x802E89A0 end:0x802E8F38
 
-game/Flow_TransitionTo.cpp:
-	extab       start:0x80005600 end:0x80005608
-	extabindex  start:0x8001F3A0 end:0x8001F3AC
-	.text       start:0x8002BCA0 end:0x8002BE18
-
 game/FlowDispatcher.cpp:
-	extab       start:0x80005608 end:0x800056F0
-	extabindex  start:0x8001F3AC end:0x8001F3E8
-	.text       start:0x8002BE18 end:0x8002CD7C
+	extab       start:0x80005600 end:0x800056F0
+	extabindex  start:0x8001F3A0 end:0x8001F3E8
+	.text       start:0x8002BCA0 end:0x8002CD7C
 	.data       start:0x803F5620 end:0x803F5658
 
 game/WrapInRange.c:
