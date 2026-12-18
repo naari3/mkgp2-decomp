@@ -349,8 +349,14 @@
     "@416": "@etb_80009420",
     "@417": "@eti_80021F5C"
   },
-  "src/game/DMAChannelManager_Init.c": {
-    "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry"
+  "src/game/SceneDrawList.cpp": {
+    "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry",
+    "@56": "@etb_800080C8",
+    "@57": "@eti_80020FA8",
+    "@75": "@etb_800080D0",
+    "@76": "@eti_80020FB4",
+    "@93": "@etb_800080D8",
+    "@94": "@eti_80020FC0"
   },
   "src/game/TexMgr.cpp": {
     "extab_TexMgr_Apply": "@etb_800176C8",
@@ -10554,15 +10560,15 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/GlobalTimer.c": {
-    "@22": "@etb_80008EA4",
-    "@23": "@eti_800219BC",
-    "@43": "@etb_80008EAC",
-    "@44": "@eti_800219C8"
-  },
   "src/game/TCPConn.c": {
+    "@8": "@etb_80008E94",
+    "@9": "@eti_800219A4",
     "@54": "@etb_80008E9C",
-    "@55": "@eti_800219B0"
+    "@55": "@eti_800219B0",
+    "@77": "@etb_80008EA4",
+    "@78": "@eti_800219BC",
+    "@98": "@etb_80008EAC",
+    "@99": "@eti_800219C8"
   },
   "src/game/RaceDigitListErase.cpp": {},
   "src/game/CreditHud.cpp": {
@@ -10926,5 +10932,13 @@
     "@36": "@eti_80020E88",
     "@50": "@etb_80007F34",
     "@51": "@eti_80020E94"
+  },
+  "src/game/LObjList.cpp": {
+    "@16": "@etb_80008360",
+    "@17": "@eti_800212C0",
+    "@40": "@etb_80008368",
+    "@41": "@eti_800212CC",
+    "@114": "@etb_80008370",
+    "@115": "@eti_800212D8"
   }
 }

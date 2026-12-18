@@ -603,14 +603,9 @@ game/autodata/sdata2_806D2C70.c:
 	.sdata2     start:0x806D2C70 end:0x806D2EF8
 
 game/SceneDrawList.cpp:
-	extab       start:0x800080C8 end:0x800080D8
-	extabindex  start:0x80020FA8 end:0x80020FC0
-	.text       start:0x8006609C end:0x800662B4
-
-game/DMAChannelManager_Init.c:
-	extab       start:0x800080D8 end:0x800080F0
-	extabindex  start:0x80020FC0 end:0x80020FCC
-	.text       start:0x800662B4 end:0x80066350
+	extab       start:0x800080C8 end:0x800080F0
+	extabindex  start:0x80020FA8 end:0x80020FCC
+	.text       start:0x8006609C end:0x80066350
 
 game/CardRW_ErrorDisplay.c:
 	extab       start:0x800080F0 end:0x800080F8
@@ -652,14 +647,9 @@ game/GameBoot_Init.cpp:
 	.text       start:0x8007593C end:0x80076370
 
 game/LObjList.cpp:
-	extab       start:0x80008360 end:0x80008370
-	extabindex  start:0x800212C0 end:0x800212D8
-	.text       start:0x80076370 end:0x80076494
-
-game/SceneModel_Init.cpp:
-	extab       start:0x80008370 end:0x80008378
-	extabindex  start:0x800212D8 end:0x800212E4
-	.text       start:0x80076494 end:0x8007660C
+	extab       start:0x80008360 end:0x80008378
+	extabindex  start:0x800212C0 end:0x800212E4
+	.text       start:0x80076370 end:0x8007660C
 
 game/Sci2Card.cpp:
 	extab       start:0x80008378 end:0x800083C8
@@ -834,14 +824,9 @@ game/autodata/data_803FE400.c:
 	.data       start:0x803FE400 end:0x803FE430
 
 game/TCPConn.c:
-	extab       start:0x80008E94 end:0x80008EA4
-	extabindex  start:0x800219A4 end:0x800219BC
-	.text       start:0x80087894 end:0x80087A40
-
-game/GlobalTimer.c:
-	extab       start:0x80008EA4 end:0x80008EB4
-	extabindex  start:0x800219BC end:0x800219D4
-	.text       start:0x80087A40 end:0x80087C34
+	extab       start:0x80008E94 end:0x80008EB4
+	extabindex  start:0x800219A4 end:0x800219D4
+	.text       start:0x80087894 end:0x80087C34
 
 game/PcbListener.c:
 	extab       start:0x80008EB4 end:0x80008ED4
