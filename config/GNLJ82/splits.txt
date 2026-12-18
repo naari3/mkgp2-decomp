@@ -1383,11 +1383,15 @@ game/DbgMenu.cpp:
 game/autodata/sdata_806CF3C0.c:
 	.sdata      start:0x806CF3C0 end:0x806CF460
 
+game/autodata/rodata_8032D098.c:
+	.rodata     start:0x8032D098 end:0x8032D370
+
 game/ItemClassTable.c:
+	.rodata     start:0x8032D370 end:0x8032D9C8
 	.data       start:0x8041CBA8 end:0x8041E8B0
 
-game/autodata/rodata_8032D098.c:
-	.rodata     start:0x8032D098 end:0x8032E648
+game/autodata/rodata_8032D9C8.c:
+	.rodata     start:0x8032D9C8 end:0x8032E648
 
 game/DbgScene_InitAnimSlotArray.cpp:
 	extab       start:0x8000B0BC end:0x8000B0C4
