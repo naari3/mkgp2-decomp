@@ -2965,3 +2965,14 @@ linker removes it from .text and only the constants remain.
   `git add`, `GIT_EDITOR=true git rebase --continue`, reconfigure, rerun the
   chain. Do not chain the landing behind `&&` after a rebase that can fail:
   a failed step skips the log reset and the old LANDED line is still there.
+- clGame.c takes the 255-float speed table from `game/speed_curves.h` (was
+  an inline copy named NameCheck_CardName_rodata_80318270). Inline copies
+  that are still written out in other lanes' files (same 0x3FC bytes, first
+  floats 1.0, 0.7, 0.9; replace by the include and mark the symbol
+  `scope:local`): RaceScene_RenderPass.cpp, DrawEffectKartFx.c,
+  TornadoFlight.c, BoomerangItem.c, BiribiriLand.c, clCSPartsWindowArrow.cpp,
+  clCSScenePlayDemo.cpp, clCSSceneTest.cpp, MapEffectFA.cpp,
+  clFlowBtPlease.cpp, PlayerData_GrantItem.c, clEnemyThink.cpp,
+  Sci2Card_BuildRetryReceiptLine.c, RankLog_rodata.inc,
+  auto_ONKARTHIT_block.c, and the autodata units rodata_802E89A0.c,
+  rodata_8032D098.c, rodata_803C2840.c (their first object).
