@@ -2,7 +2,7 @@
 #define GAME_TYPES_CLNODEMANAGER_H
 /* clNodeManager<K, V>: a name -> object map (std::map at +4) with a virtual
  * destructor. Its inline destructor is this header's .text under -sym on,
- * so it lands after the .cpp's functions (cLNormal3DWrap dtor_800897B8). */
+ * so it lands after the .cpp's functions (cLNormal3DWrap __dt__31clNodeManager<Pc,P10clNormal3D>Fv). */
 
 extern "C" void AssocTree_FreeAll(void *tree, void *node);
 
