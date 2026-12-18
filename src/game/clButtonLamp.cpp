@@ -5,8 +5,6 @@
  * the unit.
  */
 extern "C" {
-extern char lbl_8039FCF0[];
-extern char lbl_8039FD04[];
 void MemoryManager_TimedFree(void *);
 void *StrPcb_GetInstance(void);
 void StrPcb_ClearStatusBits(void *pcb, int bits);
@@ -73,7 +71,7 @@ static inline void DeletePcbLink(void *p) {
         if (StrPcb_GetInstance() != 0) {
             StrPcb_ClearStatusBits(StrPcb_GetInstance(), 0xC);
         }
-        DebugPrintf(lbl_8039FCF0);
+        DebugPrintf("clButtonLamp _dt\n");
         MemoryManager_TimedFree(p);
     }
 }
