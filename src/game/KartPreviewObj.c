@@ -12,8 +12,6 @@ typedef struct KartPreviewDraw {
     HSD_JObj *attachJoint;
 } KartPreviewDraw;
 
-extern char lbl_806D70C8[7];
-extern char lbl_806D70D0[5];
 extern void __assert(const char *file, int line, const char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_RenderJObjTree(void *obj, int mask);
@@ -24,13 +22,13 @@ extern void Object_DriveAnimMatrix(void *obj);
 static inline void SetupJointMatrix(HSD_JObj *jobj)
 {
     if (jobj == 0) {
-        __assert(lbl_806D70C8, 0x47C, lbl_806D70D0);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         unsigned int flags;
         unsigned char dirty;
         if (jobj == 0) {
-            __assert(lbl_806D70C8, 0x25D, lbl_806D70D0);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         flags = jobj->flags;
         dirty = 0;
@@ -131,15 +129,13 @@ float Vec3_Magnitude(float *v);
 void __assert(const char *file, int line, const char *expr);
 void clNormal3D_Exec(void *obj);
 extern float g_kartSteerStep;
-extern char lbl_806D70C8[7];
-extern char lbl_806D70D0[5];
 }
 
 static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
 {
     unsigned char result;
     if (!jobj) {
-        __assert(lbl_806D70C8, 0x25d, lbl_806D70D0);
+        __assert("jobj.h", 0x25d, "jobj");
     }
     result = 0;
     if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
@@ -151,7 +147,7 @@ static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
 static inline void HSD_JObjSetTranslateY(HSD_JObj *jobj, float y)
 {
     if (!jobj) {
-        __assert(lbl_806D70C8, 0x3c6, lbl_806D70D0);
+        __assert("jobj.h", 0x3c6, "jobj");
     }
     jobj->translate.y = y;
     if (!(jobj->flags & 0x02000000)) {
@@ -164,7 +160,7 @@ static inline void HSD_JObjSetTranslateY(HSD_JObj *jobj, float y)
 static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
 {
     if (jobj == 0) {
-        __assert(lbl_806D70C8, 0x47C, lbl_806D70D0);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0 && HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetupMatrixSub(jobj);
@@ -466,11 +462,6 @@ struct ChallengeScene {
 };
 
 extern "C" {
-extern char lbl_806D70C8[7];
-extern char lbl_806D70D0[5];
-extern const float lbl_806D70E0;
-extern const float lbl_806D70EC;
-extern const float lbl_806D70F0;
 extern char *chara_mario_hand_fin_joint[];
 extern char *chara_mario_hand_goo_joint[];
 extern char *chara_mario_hand_pa_joint[];
@@ -493,7 +484,7 @@ void clNormal3D_SetScale(clNormal3D *obj, float t, int anim, float a, float b, f
 static inline bool JObjMtxIsDirty(HSD_JObj *jobj) {
     bool result;
     if (jobj == 0) {
-        __assert(lbl_806D70C8, 0x25D, lbl_806D70D0);
+        __assert("jobj.h", 0x25D, "jobj");
     }
     result = false;
     if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
@@ -513,7 +504,7 @@ static inline void JObjSetupMatrix(HSD_JObj *jobj) {
 
 static inline float JObjGetWorldY(HSD_JObj *jobj) {
     if (jobj == 0) {
-        __assert(lbl_806D70C8, 0x47C, lbl_806D70D0);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     JObjSetupMatrix(jobj);
     return jobj->mtx[1][3];
@@ -537,7 +528,7 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
     s->effect = new clNormal3D(chara->effect, 0);
     Object_SetAnimBinding(s->kart, (float (*)[4])anim, 0);
     Object_SetAnimBinding(s->body, (float (*)[4])anim, 0);
-    Object_DriveAnimAndSkin(s->body, lbl_806D70E0, lbl_806D70EC, 0);
+    Object_DriveAnimAndSkin(s->body, 0.0f, 1.0f, 0);
     for (i = 0; i < 0x31; i++) {
         if (chara->parts[i] != 0) {
             s->parts[i] = new clNormal3D(chara->parts[i], 0);
@@ -545,8 +536,8 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
             s->parts[i] = 0;
         }
     }
-    Object_DriveAnimAndSkin(s->hand, lbl_806D70F0, lbl_806D70E0, s->parts[0]);
-    ObjectTree_BlendOrCopy_Timed(s->body, (HSD_JObj *)Archive_GetRootJObj(s->hand), (HSD_JObj *)Archive_GetRootJObj(s->body), lbl_806D70E0, 0);
+    Object_DriveAnimAndSkin(s->hand, 30.0f, 0.0f, s->parts[0]);
+    ObjectTree_BlendOrCopy_Timed(s->body, (HSD_JObj *)Archive_GetRootJObj(s->hand), (HSD_JObj *)Archive_GetRootJObj(s->body), 0.0f, 0);
     s->tireFL = ResolveJointByName(s->kart, mario_cart_tire_fl_joint[s->id]);
     s->tireFR = ResolveJointByName(s->kart, mario_cart_tire_fr_joint[s->id]);
     s->tireRL = ResolveJointByName(s->kart, mario_cart_tire_rl_joint[s->id]);
@@ -566,12 +557,12 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
     if (s->id == 3) {
         s->extraJoint = ResolveJointByName(s->body, "chara_peach_pony_null_joint");
         s->extra = new clNormal3D("pony.dat", 0);
-        clNormal3D_SetScale(s->extra, lbl_806D70E0, 0, lbl_806D70EC, lbl_806D70E0, lbl_806D70F0);
+        clNormal3D_SetScale(s->extra, 0.0f, 0, 1.0f, 0.0f, 30.0f);
     }
     s->engineY = JObjGetWorldY(s->engine);
     s->bodyY = JObjGetWorldY(s->cartBody);
-    s->scale = lbl_806D70EC;
-    s->scale2 = lbl_806D70E0;
+    s->scale = 1.0f;
+    s->scale2 = 0.0f;
     return s;
 }
 #pragma pop
