@@ -3723,10 +3723,7 @@ game/CardReward.cpp:
 	extabindex  start:0x80029A8C end:0x80029AC8
 	.text       start:0x80209330 end:0x80209FA4
 	.rodata     start:0x803C2820 end:0x803C2840
-	.data       start:0x804EC568 end:0x804EC754
-
-game/autodata/data_804EC754.c:
-	.data       start:0x804EC754 end:0x804EC7E8
+	.data       start:0x804EC568 end:0x804EC7E8
 
 game/autodata/rodata_803C2840.c:
 	.rodata     start:0x803C2840 end:0x803C2D90
