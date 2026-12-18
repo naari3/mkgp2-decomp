@@ -50,7 +50,6 @@ int sprintf(char *buf, const char *fmt, ...);
 int rand(void);
 }
 
-extern const unsigned int DNStartCamera_m2_rodata_803D08F0[0x102];
 extern const float DNStartCamera_nm1_rodata_803D0CF8[4];
 
 static inline float JObjGetTranslationX(HSD_JObj *jobj) {

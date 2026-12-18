@@ -2404,3 +2404,18 @@ float plus padding) and the six lamp joint names as a pointer table with
 literal strings. KartItem.c defines the five `g_jointName*` pointers
 (0x806CEDD8) right after the strings they point at. Three autodata units
 gone.
+
+### Shared speed table, `game/speed_curves.h` (12-18)
+
+Lane 3 defined the 255-float table once (c900f1428). Converted here: the
+plain copies (clGameBattle, clEzTop, KartItem, clCGameDemoKP,
+clFlowKart_Init) and the copies with three zero floats before or after
+(clCGameMR, clDNFlash, clDNStartDino, EnemyFace: after; clCGameDN,
+CoinMilage, clDNStartCamera: before), where the zeros became a separate
+`static const float sUnusedZero[3]` (ASSUMED). `/tmp`-style finder: pack the
+255 floats big-endian and search every built object's .rodata; the symbol
+covering the hit and its size tell which kind of copy it is. Still to do:
+copies that are the base of a string pool or part of a bigger object
+(GabyouItemHeld/Update, CoinSystem, clCGameDK, DrawEffectSpriteFx,
+TaMode_FrameUpdate, EnmyFaceEffect, clCSSceneAccoladeTA) and
+PlayerData_GrantItem, whose copy other units name.
