@@ -14,7 +14,6 @@ void *AllocArray(unsigned long);
 }
 
 extern "C" {
-extern const char lbl_8036C9D8[];
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 }
 static inline unsigned char Dirty(HSD_JObj *j) {

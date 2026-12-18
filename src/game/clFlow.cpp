@@ -146,7 +146,6 @@ extern unsigned char lbl_806D0050, g_ezTopUseMenuSystem, g_autoAccelerate;
 extern unsigned char g_roundItemChoices[3];
 extern int g_itemChoiceMode;
 extern volatile int g_raceCounter;
-extern int lbl_804E53B0[3];
 extern char __RTTI__16clEzTopInterface[8], lbl_806D0054[8];
 extern PlayerData g_playerData;
 extern void *lbl_804E5444[], *lbl_804E549C[], *__vt__16clSceneInterface[], *lbl_804E54D8[];
