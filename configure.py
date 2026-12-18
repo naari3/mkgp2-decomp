@@ -785,7 +785,6 @@ config.libs = [
             Object(Matching, "game/CardSession_PollFsmStatus.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CardSavedata_LoadShadow_TriggerUnused.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/PlayCamera_ShakeSpinDtors.c"),
-            Object(Matching, "game/PCMtxBuf_Dtor.c"),
             Object(Matching, "game/KartItem.c", extab_padding=b"", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/ItemTables.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/GetTextureByIdAndLang.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -918,7 +917,6 @@ config.libs = [
             Object(Matching, "game/LUT_Trig.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemSelectChildSprite.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clLineManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
-            Object(Matching, "game/CourseBgm.c"),
             Object(Matching, "game/EffectSpeedAction_SpeedScale_Dtor.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr", "-sym on"], extab_padding=b""),
             Object(Matching, "game/cLNormal3DWrap.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline noauto,deferred", "-sym on"]),
             # Phase 3a-small: 11-fn dtk reversed-extab group bundle (no extab

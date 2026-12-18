@@ -2220,3 +2220,20 @@ StrPcb_RegisterAtExitCleanup.cpp are one file by the same argument (the
 initializer of the two tick stamps follows Saturate_Double / Saturate_Int /
 Clamp_Int). StrPcbDevice.c is built `-inline deferred -sym on`, Clamp.c with
 defaults, so join_units.py refuses; needs a hand join.
+
+### Header-defined members of a `-sym on` file (12-18)
+
+PCMtxBuf_Dtor.c was a one-function unit right after ShadowBillboard.c. With
+`-sym on` a function defined in a header goes to that header's own .text
+after the file's functions, one section per header in include order. Writing
+the destructor inline in the class inside ShadowBillboard.c put it BEFORE
+Mtx34_Orthonormalize (which comes from Mtx34Orthonormalize.h); moving the
+class to its own header included later (game/types/PCMtxBuf.h) put it after,
+as in the target. So a small weak function after a `-sym on` file is a hint
+for "inline member of a class from a later header".
+
+Not joined: PlayCamera_ShakeSpinDtors.c and FinalLapCoinJump_SetEnable.c
+stand between the Miyoshi file and ShadowBillboard.c. The two destructors
+are PCShake/PCSpin's (declared in ShadowBillboard.c), but SetEnable is called
+with ISESlot's `coinSystem` and writes a flag far away in .sbss
+(0x806D12D4), so which file the three belong to is open.

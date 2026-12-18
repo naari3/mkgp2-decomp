@@ -14,11 +14,11 @@ extern Menu *g_dbgMenuRoot;
 extern Menu *g_dbgMenuTop;
 extern Menu *g_dbgMenuPopup;
 extern unsigned char lbl_806CFBA0;
-extern unsigned char lbl_806CFBA1;
+extern unsigned char g_dbgMenuActive;
 extern int lbl_806D1664;
 extern unsigned int lbl_806D1668;
-extern int lbl_806D166C;
-extern int lbl_806D1670;
+extern int g_dbgMenuX;
+extern int g_dbgMenuY;
 extern const TextBuffer lbl_80376E38;
 char *strncat(char *, const char *, unsigned long);
 void DbgConsole_Printf(int, int, const char *, ...);
@@ -80,7 +80,7 @@ extern "C" void DbgMenu_Update(void) {
     if (++lbl_806D1664 > 30) {
         lbl_806D1664 = 0;
     }
-    if (lbl_806CFBA1 != 0) {
+    if (g_dbgMenuActive != 0) {
         if (g_dbgMenuPopup != 0) {
             switch (DbgMenu_ReadInput(g_dbgMenuPopup)) {
             case 1: {
@@ -218,9 +218,9 @@ extern "C" void DbgMenu_DrawAll(void) {
     if (g_dbgMenuRoot == 0) {
         return;
     }
-    if (lbl_806CFBA1 != 0) {
+    if (g_dbgMenuActive != 0) {
         if (g_dbgMenuPopup != 0) {
-            DbgMenu_Draw(g_dbgMenuTop, lbl_806D166C, lbl_806D1670, 0);
+            DbgMenu_Draw(g_dbgMenuTop, g_dbgMenuX, g_dbgMenuY, 0);
             if (lbl_806CFBA0 != 0) {
                 unsigned int n = g_dbgMenuTop->count;
                 int line;
@@ -233,12 +233,12 @@ extern "C" void DbgMenu_DrawAll(void) {
                 } else {
                     line = 4;
                 }
-                DbgMenu_Draw(g_dbgMenuPopup, lbl_806D166C + 2, lbl_806D1670 + line + 3, 1);
+                DbgMenu_Draw(g_dbgMenuPopup, g_dbgMenuX + 2, g_dbgMenuY + line + 3, 1);
             } else {
-                DbgMenu_Draw(g_dbgMenuPopup, lbl_806D166C + 2, lbl_806D1670 + 2, 1);
+                DbgMenu_Draw(g_dbgMenuPopup, g_dbgMenuX + 2, g_dbgMenuY + 2, 1);
             }
         } else {
-            DbgMenu_Draw(g_dbgMenuTop, lbl_806D166C, lbl_806D1670, 1);
+            DbgMenu_Draw(g_dbgMenuTop, g_dbgMenuX, g_dbgMenuY, 1);
         }
     }
     for (m = g_dbgMenuRoot; m != 0; m = m->child) {

@@ -838,12 +838,7 @@ struct PCVec3 {
     ~PCVec3();
 };
 
-/* heap-owned 4x4 view matrix (PCMtxBuf_Dtor frees it) */
-struct PCMtxBuf {
-    float *m;
-    PCMtxBuf(float *p) : m(p) {}
-    ~PCMtxBuf();
-};
+#include "game/types/PCMtxBuf.h"
 
 struct PCSpin {
     unsigned char on;
