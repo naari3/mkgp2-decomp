@@ -165,10 +165,9 @@ static RankKey sRankKeys[26] = {
     {0, 92}, {3, sRankKeys[26].value},
 };
 
-#ifdef __MWERKS__ /* two float literals of this unit (lbl_806DB6E0), named after compiling */
+#ifdef __MWERKS__ /* two float literals of this unit, defined in its .sdata2 pool */
 extern const float kGlowOffset[2];
 #else
-#define kGlowOffset lbl_806DB6E0
 extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #endif
 

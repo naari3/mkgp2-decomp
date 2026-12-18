@@ -276,10 +276,6 @@ static const NamCamPoolPrefix kNamCamPrefix = {
 }
 };
 #include "game/types/shared_data.h"
-#ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
-#define kNamCamBorderA NamCamFlow_rodata_803BE3C4
-#define kNamCamBorderB NamCamFlow_rodata_803BE3E4
-#endif
 SHARED_STATIC const float kNamCamBorderA[4][2] = {
     {96.0f, 144.0f},
     {288.0f, 144.0f},
