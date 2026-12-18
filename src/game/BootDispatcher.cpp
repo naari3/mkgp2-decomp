@@ -65,7 +65,7 @@ int CardTaskManager_Tick(void *);
 void CardTaskManager_RenderOverlay(void *);
 void CardTaskManager_Dtor(void *, int);
 void HSD_StartRender(int);
-void fn_802D47E8();
+void HSD_EndRender();
 void SpriteHandlePool_GC();
 unsigned int GXGetTexBufferSize(int,int,int,int,int);
 void GXSetTexCopySrc(int,int,int,int);
@@ -377,7 +377,7 @@ extern "C" void Frame_PostDrawOverlay(void)
 
 extern "C" void Frame_PostDraw_BackupBuffer(void)
 {
-    fn_802D47E8();
+    HSD_EndRender();
     SpriteHandlePool_GC();
     if (g_frameHooks.end) g_frameHooks.end->Tick();
     if (g_backupBufferCopyEnabled==1) {
