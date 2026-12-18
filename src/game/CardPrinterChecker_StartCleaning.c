@@ -8,7 +8,6 @@
 #include "game/types/CardPrinterChecker.h"
 
 extern CardPrinterStatePtr g_printerStateCardResetWait; /* State_CardResetWait */
-const char lbl_803134B0[] = "exec cleaning\n";
 
 void DebugPrintf(const char *fmt, ...);
 void MemoryManager_TimedFree(void *p);
@@ -26,7 +25,7 @@ void *MemoryManager_TimedFreeIfActive(void *p, short flag)
 
 void CardPrinterChecker_StartCleaningJob(CardPrinterChecker *self)
 {
-    DebugPrintf(lbl_803134B0);
+    DebugPrintf("exec cleaning\n");
     self->state = g_printerStateCardResetWait;
     self->stage = 2;
     card_send_cleaning_cmd_init();

@@ -1,8 +1,6 @@
 /* clItemboxCheck (name from its debug output): the item box positions of a
  * course reduced to at most 20 distinct XZ points, and the singleton that
  * holds it. */
-extern "C" const char lbl_8036D540[] = " ****** clItemboxCheck : area %d\n";
-extern "C" const char lbl_8036D564[] = " ****** clItemboxCheck : %f %f %f \n";
 
 extern "C" struct Vec { float x, y, z;
     Vec &operator=(const Vec &v) { x=v.x; y=v.y; z=v.z; return *this; }
@@ -82,7 +80,7 @@ clItemboxCheck::clItemboxCheck(const SpawnPoint *spawn) {
         ++cur;
     }
     if (n <= 0) return;
-    DebugPrintf(lbl_8036D540, n);
+    DebugPrintf(" ****** clItemboxCheck : area %d\n", n);
     l->count = n;
     l->pts = (Vec *)AllocArray(l->count * sizeof(Vec));
     if (!l->pts) {
@@ -94,7 +92,7 @@ clItemboxCheck::clItemboxCheck(const SpawnPoint *spawn) {
         l->pts[j] = points[j];
     }
     int k;
-    for (k = 0; k < l->count; ++k) DebugPrintf(lbl_8036D564, l->pts[k].x, l->pts[k].y, l->pts[k].z);
+    for (k = 0; k < l->count; ++k) DebugPrintf(" ****** clItemboxCheck : %f %f %f \n", l->pts[k].x, l->pts[k].y, l->pts[k].z);
     return;
 }
 
