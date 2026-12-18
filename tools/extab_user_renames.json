@@ -1452,7 +1452,27 @@
     "__ct__10PathCursorFP8Waypoint": "PathCursor_InitFromPath",
     "__dt__10PathCursorFv": "PathCursor_Free",
     "ResetToPath__10PathCursorFP8Waypoint": "PathCursor_ResetToPath",
-    "RegisterCarObject__11PathManagerFPfPfPfP9CarObjectPvi": "PathManager_RegisterCarObject"
+    "RegisterCarObject__11PathManagerFPfPfPfP9CarObjectPvi": "PathManager_RegisterCarObject",
+    "@69": "@etb_8000605C",
+    "@70": "@eti_8001FC58",
+    "@103": "@etb_80006064",
+    "@104": "@eti_8001FC64",
+    "@115": "@etb_8000606C",
+    "@116": "@eti_8001FC70",
+    "@129": "@etb_80006074",
+    "@130": "@eti_8001FC7C",
+    "@700": "@etb_8000607C",
+    "@701": "@eti_8001FC88",
+    "@720": "@etb_80006084",
+    "@721": "@eti_8001FC94",
+    "@730": "@etb_8000608C",
+    "@731": "@eti_8001FCA0",
+    "@752": "@etb_80006094",
+    "@753": "@eti_8001FCAC",
+    "@773": "@etb_8000609C",
+    "@774": "@eti_8001FCB8",
+    "@801": "@etb_800060A4",
+    "@802": "@eti_8001FCC4"
   },
   "src/game/KartDriver_New_Full.c": {
     "__ct__15KartFullDisplayFv": "DisplayStruct_Init",
@@ -3725,22 +3745,6 @@
     "@784": "@eti_80025268",
     "@793": "@etb_8000DE54",
     "@794": "@eti_80025274"
-  },
-  "src/game/clCSPartsWindowArrow.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__8clCSAnimFiiiPCvi": "clCSAnim_ctor",
-    "__RTTI__17clCSPartsInerface": "lbl_806CF788",
-    "__dt__8clCSAnimFv": "clCSAnim_dtor",
-    "@33": "global:lbl_803625E4",
-    "@35": "global:lbl_803625FC",
-    "@36": "global:lbl_80362610",
-    "@37": "global:sdata_806CF750_data_8048EF78",
-    "@34": "global:sdata_806CF750_data_8048EF84",
-    "@49": "@eti_80025298",
-    "@48": "@etb_8000DE6C",
-    "@82": "@eti_800252A4",
-    "@81": "@etb_8000DE74"
   },
   "src/game/clCGameDK.cpp": {
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
@@ -10343,7 +10347,7 @@
     "Draw__19clCSSceneCardBrowseFv": "clCSSceneCardBrowse_Draw",
     "__RTTI__16clSceneInterface": "data_8048FE08_data_806CF8B8",
     "@641": "@etb_8000F150",
-    "": "@eti_80025910",
+    "@642": "@eti_80025910",
     "@652": "@etb_8000F158",
     "@653": "@eti_8002591C",
     "@790": "@etb_8000F160",
@@ -10392,7 +10396,7 @@
     "@646": "global:lbl_80368C9C",
     "@648": "global:lbl_80368CAC",
     "__RTTI__16clSceneInterface": "global:data_8048FE08_data_806CF8D8",
-    "": "global:sdata_806CF750_data_804909C8",
+    "@647": "global:sdata_806CF750_data_804909C8",
     "__RTTI__15clCSSceneEnding": "global:__RTTI__15clCSSceneEnding",
     "@832": "global:lbl_80368CC0",
     "@844": "global:lbl_80368CCC",
@@ -10595,5 +10599,21 @@
   "src/game/DrawNamCamImage.c": {
     "@187": "@etb_80008798",
     "@188": "@eti_8002156C"
+  },
+  "src/game/clCSPartsWindowArrow.cpp": {
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__ct__8clCSAnimFiiiPCvi": "clCSAnim_ctor",
+    "__RTTI__17clCSPartsInerface": "lbl_806CF788",
+    "__dt__8clCSAnimFv": "clCSAnim_dtor",
+    "@39": "global:lbl_803625E4",
+    "@41": "global:lbl_803625FC",
+    "@42": "global:lbl_80362610",
+    "@43": "global:sdata_806CF750_data_8048EF78",
+    "@40": "global:sdata_806CF750_data_8048EF84",
+    "@61": "@eti_80025298",
+    "@60": "@etb_8000DE6C",
+    "@94": "@eti_800252A4",
+    "@93": "@etb_8000DE74"
   }
 }

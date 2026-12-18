@@ -1428,6 +1428,39 @@ ItemLocalized, CardChar, RaceDigitList, lobj, texpdag). What came up:
   are probably one file in the original; the GC/1.2.5n unit in the middle
   stops that join for now.
 
+Lane 2, second round (12-04): EnemyItemTableAux.c / PathFollowerAux.c /
+EnemyParamAux.c, KartInfoPanel.cpp (5 units, owns its kinds table now),
+UISeHelpers.c (+ the three UI_PlaySe units), ItemTables.c (8 item table
+accessors), CoinMilage.cpp (CoinBonus, AddCoinsFromExtraStage, CoinReward,
+CoinMilestoneTable: imamura/CoinMilage.cpp by its debug string), clCpop.cpp
+(+ TextRow_SetAlpha, FlowFaderI_ctor), SpriteGroupCreate.cpp (+ CreateOnce,
+IsCardValid, CardSlotFlag), RaceDigitList.cpp (+ RaceFloatListInsert,
+RaceDigitPositions), CupRoundTable.c (its getters moved out of
+GlyphLookup.c), CollisionFile.cpp, clButtonLamp.cpp (StatusOutput_Update +
+PcbLink), TexMgr.cpp (+ TexMgr_ApplyAlign), PlayerData_GrantItem.c
+(+ GetCoinMilage, PlayerProgress_MarkCourse). What came up:
+
+- A singleton release/get pair with nothing else is still a unit when its
+  pointer sits alone in an 8-byte .sbss slot (the aux singletons); a pair
+  after a class's methods ends that class's unit (clButtonLamp,
+  CupRoundTable).
+- Without `-rostr` a string literal goes to .data; CoinMilage.cpp needed it
+  to own its debug string in .rodata.
+- Under `-sym on` a function defined in another file (an .inc) gets its own
+  .text section after the main file's; with `-inline deferred` the one
+  first in the source comes last. clCpop.cpp's out-of-line clIntCounter
+  constructor sits in clCpop_counterctor.inc for that.
+- configure.py's `_inject_jvs_metrics_ctor_bridge` was gated on the
+  CoinReward_fader edge; once that unit was gone, jvsio lost its renames
+  and the link failed (undefined g_jvsCmd). It gates on jvsio now.
+- Weak inline copies that land in the middle of a joined unit's .text are
+  fine: the linker drops them (KartInfoPanel's TextManager dtor).
+- Not joined: clMnCardFadeLength (clMnCardT02's inline Finish comes before
+  the initializer, so the initializer is a unit of its own),
+  clMnCardRenewFadeLength (same shape), TaskBucket_Init (JointTracks),
+  FaceIcon_Reset (nothing ties it to EName3D), PlayerData.c into
+  PlayerData_GrantItem.c (Construct's typed pool view changes its code).
+
 Left for lane 2: Backup_LoadFromMemoryOrInit + PublishShadowCopy +
 GetMinutesSinceBoot (the `BackupWords` word view of g_backupData in
 game/BackupShadowCopy.h against BackupData). Tried and not possible as is: csAnim.c +
@@ -1485,6 +1518,22 @@ explicit copies passed by address gives the same code when the copies are
 declared in the order of their stack slots. Item_Tick_Triple.c is not
 joined to Item_BikuuriBall.c: its .data does not follow on (autodata gap at
 0x80421D64).
+
+Fakematch pragmas after the GC/2.6 default (2026-12-18, lane 1): each
+`#pragma` that sits under a fakematch comment was taken out alone and the
+dol rebuilt (18 of them: opt_propagation, opt_common_subs,
+opt_dead_assignments, opt_lifetimes, opt_loop_invariants, use_lmw_stmw,
+auto_inline, ppc_unroll_factor_limit, ppc_unroll_instructions_limit in
+clMnPopup, RaceHudResultTA, PCBCheck, CardCreate_Page, clFlowRound,
+CardSaveData_Parser, clMnYesNoWindow, clGame, PlayerData_LoadFromCard,
+clFlowCourse, clFlowCard, Sprite, KartMovement, amsrv, acsocket x4). Every
+one is still needed: the compiler switch did not make any of them
+redundant. Skipped: pack, force_active, exceptions off, scheduling 601 and
+the two clGame ones already tried. Plain-code retries that also failed:
+WarpDashMgr, PowItem, Terrain, RivalRun (notes in their comments), clGame
+first-driver store (plain loop over seven slots, with RACE_SLOTS or
+g_raceKartSlots, and with `slot = 0` moved: 18 to 22 diff lines, one more
+saved register).
 
 "Different mw_version" between adjacent units is a hint, not a wall
 (2026-12-04): try the whole group with the other compiler before giving up.
