@@ -2551,6 +2551,17 @@ PlayStats.c, OSAlloc_Game.c (`volatile int __OSCurrHeap = -1`).
 lbl_806D2FB0/lbl_806D2FB4 sit in extlib.cpp's link position, not
 texPalette.cpp's: left in autodata as the data of a file without code.
 
+Two more header tables sit beside it (12-18, lane 2):
+`game/shared_param_table.h` (42 ints, 96, 255, 0, 200, 64, ...) and
+`game/shared_unused_vecs.h` (0, 0, -300 and six zeros). Converted:
+clCSSceneAccolade (params, curves, zero3), clCSSceneAttract (vecs, curves,
+params, zero3), FaceEffect (curves, vecs, zero3), RaceHudResultTA (curves,
+eight row heights), clDKOstrich and clWater (curves). CardCreate_Page.cpp's
+copy stays a force_active global: as a static, mwld dropped its 0x420 bytes
+(why there and not in the units above is not known yet). Item_KartPart.c also starts with the curves and now
+owns its .rodata (base scale, burst tables as local initializers, -rostr
+strings).
+
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
 The `Draw2D_Text*` / `Draw2D_WText*` family is
