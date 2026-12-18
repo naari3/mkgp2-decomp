@@ -3804,9 +3804,6 @@ game/clCTaskManager.cpp:
 	.data       start:0x804ECB38 end:0x804ECB58
 	.sdata      start:0x806D0388 end:0x806D0398
 
-game/autodata/sdata_806D0398.c:
-	.sdata      start:0x806D0398 end:0x806D03A0
-
 game/CardSession.cpp:
 	extab       start:0x80019C90 end:0x80019CB8
 	extabindex  start:0x80029E7C end:0x80029EB8
@@ -3819,7 +3816,7 @@ game/clCGameDemoDN.cpp:
 	.text       start:0x8020F44C end:0x80210078
 	.rodata     start:0x803C36A8 end:0x803C37D5
 	.data       start:0x804ECB58 end:0x804ECBB0
-	.sdata      start:0x806D03A0 end:0x806D03B8
+	.sdata      start:0x806D0398 end:0x806D03B8
 	.sdata2     start:0x806DAD00 end:0x806DAD30
 
 game/clCGameDemoYI.cpp:
