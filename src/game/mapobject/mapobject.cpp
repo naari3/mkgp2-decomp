@@ -477,30 +477,22 @@ static const Vec3f sPos_MRA_monte = { 1082.385f, -272.146f, -3681.87f };
 static const Vec3f sPos_MRA_monte_2 = { 2922.692f, -195.723f, -3789.04f };
 static const Vec3f sPos_MRA_monte_3 = { 1093.147f, -257.342f, -3760.04f };
 static const Vec3f sPos_MRA_monte_4 = { 2574.245f, -229.68f, -3245.33f };
-static const char sMRA_chara_monte1_joint[] = "MRA_chara_monte1_joint";
-static const char sMRA_chara_monte2_joint[] = "MRA_chara_monte2_joint";
-static const char sMRA_chara_monte3_joint[] = "MRA_chara_monte3_joint";
-static const char sMRA_chara_monte4_joint[] = "MRA_chara_monte4_joint";
 static const ModelDef sDefs_MRA_monte[5] = {
-    { sMRA_chara_monte1_joint, 1, 50.0f, 70.0f, 0x9, (void *)&sPos_MRA_monte, -1 },
-    { sMRA_chara_monte2_joint, 1, 50.0f, 70.0f, 0x9, (void *)&sPos_MRA_monte_2, -1 },
-    { sMRA_chara_monte3_joint, 1, 50.0f, 70.0f, 0x9, (void *)&sPos_MRA_monte_3, -1 },
-    { sMRA_chara_monte4_joint, 1, 50.0f, 70.0f, 0x9, (void *)&sPos_MRA_monte_4, -1 },
+    { "MRA_chara_monte1_joint", 1, 50.0f, 70.0f, 0x9, (void *)&sPos_MRA_monte, -1 },
+    { "MRA_chara_monte2_joint", 1, 50.0f, 70.0f, 0x9, (void *)&sPos_MRA_monte_2, -1 },
+    { "MRA_chara_monte3_joint", 1, 50.0f, 70.0f, 0x9, (void *)&sPos_MRA_monte_3, -1 },
+    { "MRA_chara_monte4_joint", 1, 50.0f, 70.0f, 0x9, (void *)&sPos_MRA_monte_4, -1 },
     { 0, -1 },
 };
 static const Vec3f sPos_MRA_kinopio = { 2906.902f, -221.982f, -2922.8f };
 static const Vec3f sPos_MRA_kinopio_4 = { 2817.781f, -245.145f, -2121.43f };
 static const Vec3f sPos_MRA_kinopio_2 = { 2986.263f, -239.393f, -2301.03f };
 static const Vec3f sPos_MRA_kinopio_3 = { 2735.767f, -173.646f, -1967.05f };
-static const char sMRA_chara_kino_a_joint[] = "MRA_chara_kino_a_joint";
-static const char sMRA_chara_kino_b_joint[] = "MRA_chara_kino_b_joint";
-static const char sMRA_chara_kino_c_joint[] = "MRA_chara_kino_c_joint";
-static const char sMRA_chara_kino_d_joint[] = "MRA_chara_kino_d_joint";
 static const ModelDef sDefs_MRA_kinopio[5] = {
-    { sMRA_chara_kino_a_joint, 1, 20.0f, 100.0f, 0x9, (void *)&sPos_MRA_kinopio, -1 },
-    { sMRA_chara_kino_b_joint, 1, 20.0f, 100.0f, 0x9, (void *)&sPos_MRA_kinopio_2, -1 },
-    { sMRA_chara_kino_c_joint, 1, 20.0f, 100.0f, 0x9, (void *)&sPos_MRA_kinopio_3, -1 },
-    { sMRA_chara_kino_d_joint, 1, 20.0f, 100.0f, 0x9, (void *)&sPos_MRA_kinopio_4, -1 },
+    { "MRA_chara_kino_a_joint", 1, 20.0f, 100.0f, 0x9, (void *)&sPos_MRA_kinopio, -1 },
+    { "MRA_chara_kino_b_joint", 1, 20.0f, 100.0f, 0x9, (void *)&sPos_MRA_kinopio_2, -1 },
+    { "MRA_chara_kino_c_joint", 1, 20.0f, 100.0f, 0x9, (void *)&sPos_MRA_kinopio_3, -1 },
+    { "MRA_chara_kino_d_joint", 1, 20.0f, 100.0f, 0x9, (void *)&sPos_MRA_kinopio_4, -1 },
     { 0, -1 },
 };
 static const Vec3f sPathPoints_MRA_poihana[4] = {
@@ -536,23 +528,16 @@ static const Vec3f sPos_MRA_poihana_2 = { 2790.392f, -223.413f, 126.5819f };
 static const Vec3f sPos_MRA_poihana_3 = { 3337.182f, -223.413f, -1015.68f };
 static const Vec3f sPos_MRA_poihana_4 = { 2466.243f, -223.413f, 748.0596f };
 static const Vec3f sPos_MRA_poihana_5 = { 2579.112f, -220.892f, 625.8945f };
-static const char sMRA_poihana_poihana_a_joint[] = "MRA_poihana_poihana_a_joint";
-static const char sMRA_poihana_poihana_b_joint[] = "MRA_poihana_poihana_b_joint";
-static const char sMRA_poihana_poihana_v_joint[] = "MRA_poihana_poihana_v_joint";
-static const char sMRA_poihana_poihana_w_joint[] = "MRA_poihana_poihana_w_joint";
-static const char sMRA_poihana_poihana_x_joint[] = "MRA_poihana_poihana_x_joint";
-static const char sMRA_poihana_poihana_y_joint[] = "MRA_poihana_poihana_y_joint";
-static const char sMRA_poihana_poihana_z_joint[] = "MRA_poihana_poihana_z_joint";
 static const ModelDef sDefs_MRA_poihana[10] = {
-    { sMRA_poihana_poihana_a_joint, 3, 30.0f, 40.0f, 0x9, (void *)&sPath_MRA_poihana, -1 },
-    { sMRA_poihana_poihana_b_joint, 3, 30.0f, 40.0f, 0x9, (void *)&sPath_MRA_poihana_2, -1 },
-    { sMRA_poihana_poihana_b_joint, 3, 30.0f, 40.0f, 0x9, (void *)&sPath_MRA_poihana_3, -1 },
-    { sMRA_poihana_poihana_b_joint, 3, 30.0f, 40.0f, 0x9, (void *)&sPath_MRA_poihana_4, -1 },
-    { sMRA_poihana_poihana_v_joint, 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana, -1 },
-    { sMRA_poihana_poihana_w_joint, 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_2, -1 },
-    { sMRA_poihana_poihana_x_joint, 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_3, -1 },
-    { sMRA_poihana_poihana_y_joint, 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_4, -1 },
-    { sMRA_poihana_poihana_z_joint, 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_5, -1 },
+    { "MRA_poihana_poihana_a_joint", 3, 30.0f, 40.0f, 0x9, (void *)&sPath_MRA_poihana, -1 },
+    { "MRA_poihana_poihana_b_joint", 3, 30.0f, 40.0f, 0x9, (void *)&sPath_MRA_poihana_2, -1 },
+    { "MRA_poihana_poihana_b_joint", 3, 30.0f, 40.0f, 0x9, (void *)&sPath_MRA_poihana_3, -1 },
+    { "MRA_poihana_poihana_b_joint", 3, 30.0f, 40.0f, 0x9, (void *)&sPath_MRA_poihana_4, -1 },
+    { "MRA_poihana_poihana_v_joint", 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana, -1 },
+    { "MRA_poihana_poihana_w_joint", 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_2, -1 },
+    { "MRA_poihana_poihana_x_joint", 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_3, -1 },
+    { "MRA_poihana_poihana_y_joint", 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_4, -1 },
+    { "MRA_poihana_poihana_z_joint", 1, 30.0f, 0.0f, 0x0, (void *)&sPos_MRA_poihana_5, -1 },
     { 0, -1 },
 };
 static const char sMRA_fuusen_A_dat[] = "MRA_fuusen_A.dat";
@@ -572,11 +557,9 @@ static const ModelEntry sCup1Course1Short[4] = {
     { sMRA_poihana_dat, (ModelDef *)sDefs_MRA_poihana },
     { 0, 0 }
 };
-static const char sMRA_fuusen_C_dat[] = "MRA_fuusen_C.dat";
-static const char sMRA_fruitsship_C_dat[] = "MRA_fruitsship_C.dat";
 static const ModelEntry sCup1Course2Short[4] = {
-    { sMRA_fuusen_C_dat, (ModelDef *)sDefs_MRA_fuusen_A },
-    { sMRA_fruitsship_C_dat, (ModelDef *)sDefs_MRA_fruitsship_A },
+    { "MRA_fuusen_C.dat", (ModelDef *)sDefs_MRA_fuusen_A },
+    { "MRA_fruitsship_C.dat", (ModelDef *)sDefs_MRA_fruitsship_A },
     { sMRA_poihana_dat, (ModelDef *)sDefs_MRA_poihana },
     { 0, 0 }
 };
@@ -613,11 +596,10 @@ static const ModelDef sDefs_DKA_kino[4] = {
     { sDKA_chara_kino_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_3, -1 },
     { 0, -1 },
 };
-static const char sDKA_chara_kino_C_joint[] = "DKA_chara_kino_C_joint";
 static const ModelDef sDefs_DKA_kino_2[4] = {
     { sDKA_chara_kino_A_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_2_2, -1 },
     { sDKA_chara_kino_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_3, -1 },
-    { sDKA_chara_kino_C_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_2_3, -1 },
+    { "DKA_chara_kino_C_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_kino_2_3, -1 },
     { 0, -1 },
 };
 static const ModelParam sPlace_DKA_monkey_2_2 = { { 1004.685f, 19.0025f, 393.4964f }, 0.0f, -1.6099948f, 0.0f };
@@ -631,9 +613,8 @@ static const ModelDef sDefs_DKA_monkey[3] = {
     { sDKA_chara_monkey_C_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2, -1 },
     { 0, -1 },
 };
-static const char sDKA_chara_monkey_A_joint[] = "DKA_chara_monkey_A_joint";
 static const ModelDef sDefs_DKA_monkey_2[5] = {
-    { sDKA_chara_monkey_A_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2_2, -1 },
+    { "DKA_chara_monkey_A_joint", 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2_2, -1 },
     { sDKA_chara_monkey_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey, -1 },
     { sDKA_chara_monkey_B_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2_3, -1 },
     { sDKA_chara_monkey_C_joint, 2, 20.0f, 100.0f, 0x9, (void *)&sPlace_DKA_monkey_2, -1 },
@@ -643,15 +624,11 @@ static const ModelParam sPlace_DKA_sai = { { 359.334f, 6.9159f, -1838.92f }, 0.3
 static const ModelParam sPlace_DKA_sai_2 = { { 690.7874f, 0.0f, -127.537f }, 0.0f, 1.8199996f, 0.0f };
 static const ModelParam sPlace_DKA_sai_3 = { { 689.5113f, 0.2889f, -69.9727f }, 0.0f, 1.2561275f, 0.0f };
 static const ModelParam sPlace_DKA_sai_4 = { { 1047.516f, 0.2889f, -85.4281f }, 0.0f, -1.6738737f, 0.0f };
-static const char sDKA_chara_sai_A_joint[] = "DKA_chara_sai_A_joint";
-static const char sDKA_chara_sai_B_joint[] = "DKA_chara_sai_B_joint";
-static const char sDKA_chara_sai_C_joint[] = "DKA_chara_sai_C_joint";
-static const char sDKA_chara_sai_D_joint[] = "DKA_chara_sai_D_joint";
 static const ModelDef sDefs_DKA_sai[5] = {
-    { sDKA_chara_sai_A_joint, 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai, -1 },
-    { sDKA_chara_sai_B_joint, 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai_2, -1 },
-    { sDKA_chara_sai_C_joint, 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai_3, -1 },
-    { sDKA_chara_sai_D_joint, 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai_4, -1 },
+    { "DKA_chara_sai_A_joint", 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai, -1 },
+    { "DKA_chara_sai_B_joint", 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai_2, -1 },
+    { "DKA_chara_sai_C_joint", 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai_3, -1 },
+    { "DKA_chara_sai_D_joint", 2, 30.0f, 120.0f, 0x9, (void *)&sPlace_DKA_sai_4, -1 },
     { 0, -1 },
 };
 static const char sDKA_kino_dat[] = "DKA_kino.dat";
@@ -681,19 +658,16 @@ static const ModelDef sDefs_map_chara_tv_s_A[2] = {
     { 0, 2, 130.0f, 120.0f, 0x15, (void *)&sPlace_map_chara_tv_s_A, -1 },
     { 0, -1 },
 };
-static const char smap_chara_tv_A_joint[] = "map_chara_tv_A_joint";
 static const ModelDef sDefs_map_chara_tv_A[2] = {
-    { smap_chara_tv_A_joint, 2, 150.0f, 120.0f, 0x9, (void *)&sPlace_map_chara_tv_A, -1 },
+    { "map_chara_tv_A_joint", 2, 150.0f, 120.0f, 0x9, (void *)&sPlace_map_chara_tv_A, -1 },
     { 0, -1 },
 };
-static const char smap_chara_tv_B_joint[] = "map_chara_tv_B_joint";
 static const ModelDef sDefs_map_chara_tv_B[2] = {
-    { smap_chara_tv_B_joint, 2, 150.0f, 120.0f, 0x9, (void *)&sPlace_map_chara_tv_A, -1 },
+    { "map_chara_tv_B_joint", 2, 150.0f, 120.0f, 0x9, (void *)&sPlace_map_chara_tv_A, -1 },
     { 0, -1 },
 };
-static const char smap_chara_tv_C_joint[] = "map_chara_tv_C_joint";
 static const ModelDef sDefs_map_chara_tv_C[2] = {
-    { smap_chara_tv_C_joint, 2, 150.0f, 120.0f, 0x9, (void *)&sPlace_map_chara_tv_A, -1 },
+    { "map_chara_tv_C_joint", 2, 150.0f, 120.0f, 0x9, (void *)&sPlace_map_chara_tv_A, -1 },
     { 0, -1 },
 };
 static const Vec3f sPos_map_chara_warigate_A = { 810.0f, 236.44f, 84.3475f };
@@ -708,11 +682,9 @@ static const ModelEntry sCup3Course0Short[3] = {
     { smap_chara_warigate_A_dat, (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
-static const char smap_chara_crane_A_dat[] = "map_chara_crane_A.dat";
-static const char smap_chara_tv_A_dat[] = "map_chara_tv_A.dat";
 static const ModelEntry sCup3Course0Long[4] = {
-    { smap_chara_crane_A_dat, (ModelDef *)sDefs_map_chara_crane_A },
-    { smap_chara_tv_A_dat, (ModelDef *)sDefs_map_chara_tv_A },
+    { "map_chara_crane_A.dat", (ModelDef *)sDefs_map_chara_crane_A },
+    { "map_chara_tv_A.dat", (ModelDef *)sDefs_map_chara_tv_A },
     { smap_chara_warigate_A_dat, (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
@@ -723,11 +695,9 @@ static const ModelEntry sCup3Course1Short[3] = {
     { smap_chara_warigate_B_dat, (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
-static const char smap_chara_crane_B_dat[] = "map_chara_crane_B.dat";
-static const char smap_chara_tv_B_dat[] = "map_chara_tv_B.dat";
 static const ModelEntry sCup3Course1Long[4] = {
-    { smap_chara_crane_B_dat, (ModelDef *)sDefs_map_chara_crane_A },
-    { smap_chara_tv_B_dat, (ModelDef *)sDefs_map_chara_tv_B },
+    { "map_chara_crane_B.dat", (ModelDef *)sDefs_map_chara_crane_A },
+    { "map_chara_tv_B.dat", (ModelDef *)sDefs_map_chara_tv_B },
     { smap_chara_warigate_B_dat, (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
@@ -738,11 +708,9 @@ static const ModelEntry sCup3Course2Short[3] = {
     { smap_chara_warigate_C_dat, (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
-static const char smap_chara_crane_C_dat[] = "map_chara_crane_C.dat";
-static const char smap_chara_tv_C_dat[] = "map_chara_tv_C.dat";
 static const ModelEntry sCup3Course2Long[4] = {
-    { smap_chara_crane_C_dat, (ModelDef *)sDefs_map_chara_crane_A },
-    { smap_chara_tv_C_dat, (ModelDef *)sDefs_map_chara_tv_C },
+    { "map_chara_crane_C.dat", (ModelDef *)sDefs_map_chara_crane_A },
+    { "map_chara_tv_C.dat", (ModelDef *)sDefs_map_chara_tv_C },
     { smap_chara_warigate_C_dat, (ModelDef *)sDefs_map_chara_warigate_A },
     { 0, 0 }
 };
@@ -1113,48 +1081,32 @@ static const ModelEntry sCup5LongReverse[4] = {
     { sKPC_g_pacn_dat, (ModelDef *)sDefs_KPC_g_pacn_4 },
     { 0, 0 }
 };
-static const char sRB_gate_s_in_shr_joint[] = "RB_gate_s_in_shr_joint";
-static const char sRB_gate_s_out_shr_joint[] = "RB_gate_s_out_shr_joint";
-static const char sRB_gate_s_in_org_joint[] = "RB_gate_s_in_org_joint";
-static const char sRB_gate_s_out_org_joint[] = "RB_gate_s_out_org_joint";
 static const ModelDef sDefs_RBA_s_warp[5] = {
-    { sRB_gate_s_in_shr_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
-    { sRB_gate_s_out_shr_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
-    { sRB_gate_s_in_org_joint, 0, 800.0f, 600.0f, 0x1, 0, 0xE },
-    { sRB_gate_s_out_org_joint, 0, 800.0f, 600.0f, 0x1, 0, 0xE },
+    { "RB_gate_s_in_shr_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
+    { "RB_gate_s_out_shr_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
+    { "RB_gate_s_in_org_joint", 0, 800.0f, 600.0f, 0x1, 0, 0xE },
+    { "RB_gate_s_out_org_joint", 0, 800.0f, 600.0f, 0x1, 0, 0xE },
     { 0, -1 },
 };
-static const char sRB_gate_sr_in_shr_joint[] = "RB_gate_sr_in_shr_joint";
-static const char sRB_gate_sr_out_shr_joint[] = "RB_gate_sr_out_shr_joint";
-static const char sRB_gate_sr_in_org_joint[] = "RB_gate_sr_in_org_joint";
-static const char sRB_gate_sr_out_org_joint[] = "RB_gate_sr_out_org_joint";
 static const ModelDef sDefs_RBA_sr_warp[5] = {
-    { sRB_gate_sr_in_shr_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
-    { sRB_gate_sr_out_shr_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
-    { sRB_gate_sr_in_org_joint, 0, 800.0f, 600.0f, 0x1, 0, 0xE },
-    { sRB_gate_sr_out_org_joint, 0, 800.0f, 600.0f, 0x1, 0, 0xE },
+    { "RB_gate_sr_in_shr_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
+    { "RB_gate_sr_out_shr_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
+    { "RB_gate_sr_in_org_joint", 0, 800.0f, 600.0f, 0x1, 0, 0xE },
+    { "RB_gate_sr_out_org_joint", 0, 800.0f, 600.0f, 0x1, 0, 0xE },
     { 0, -1 },
 };
-static const char sRB_gate_l_in_shr_joint[] = "RB_gate_l_in_shr_joint";
-static const char sRB_gate_l_out_shr_joint[] = "RB_gate_l_out_shr_joint";
-static const char sRB_gate_l_in_org_joint[] = "RB_gate_l_in_org_joint";
-static const char sRB_gate_l_out_org_joint[] = "RB_gate_l_out_org_joint";
 static const ModelDef sDefs_RBA_l_warp[5] = {
-    { sRB_gate_l_in_shr_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
-    { sRB_gate_l_out_shr_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
-    { sRB_gate_l_in_org_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x3FE },
-    { sRB_gate_l_out_org_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x3FE },
+    { "RB_gate_l_in_shr_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
+    { "RB_gate_l_out_shr_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
+    { "RB_gate_l_in_org_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x3FE },
+    { "RB_gate_l_out_org_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x3FE },
     { 0, -1 },
 };
-static const char sRB_gate_lr_in_shr_joint[] = "RB_gate_lr_in_shr_joint";
-static const char sRB_gate_lr_out_shr_joint[] = "RB_gate_lr_out_shr_joint";
-static const char sRB_gate_lr_in_org_joint[] = "RB_gate_lr_in_org_joint";
-static const char sRB_gate_lr_out_org_joint[] = "RB_gate_lr_out_org_joint";
 static const ModelDef sDefs_RBA_lr_warp[5] = {
-    { sRB_gate_lr_in_shr_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
-    { sRB_gate_lr_out_shr_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
-    { sRB_gate_lr_in_org_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x3FE },
-    { sRB_gate_lr_out_org_joint, 0, 800.0f, 600.0f, 0x1, 0, 0x3FE },
+    { "RB_gate_lr_in_shr_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
+    { "RB_gate_lr_out_shr_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x1 },
+    { "RB_gate_lr_in_org_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x3FE },
+    { "RB_gate_lr_out_org_joint", 0, 800.0f, 600.0f, 0x1, 0, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_RBA_anim_aurora[1] = {
@@ -1166,79 +1118,46 @@ static const ModelDef sDefs_RBA_anim_auroralong[1] = {
 static const ModelDef sDefs_RBA_anim_auroralong_r[1] = {
     { 0, -1 },
 };
-static const char sRBA_anim_as_kino_a_joint[] = "RBA_anim_as_kino_a_joint";
-static const char sRBA_anim_as_kino_b_joint[] = "RBA_anim_as_kino_b_joint";
-static const char sRBA_anim_as_kino_c_joint[] = "RBA_anim_as_kino_c_joint";
-static const char sRBA_anim_as_kino_d_joint[] = "RBA_anim_as_kino_d_joint";
-static const char sRBA_anim_as_syabon_a_joint[] = "RBA_anim_as_syabon_a_joint";
-static const char sRBA_anim_as_syabon_b_joint[] = "RBA_anim_as_syabon_b_joint";
-static const char sRBA_anim_as_waterfall_a_joint[] = "RBA_anim_as_waterfall_a_joint";
-static const char sRBA_anim_as_waterfall_b_joint[] = "RBA_anim_as_waterfall_b_joint";
-static const char sRBA_anim_as_waterfall_c_joint[] = "RBA_anim_as_waterfall_c_joint";
-static const char sRBA_anim_as_waterfall_d_joint[] = "RBA_anim_as_waterfall_d_joint";
-static const char sRBA_anim_as_waterfall_e_joint[] = "RBA_anim_as_waterfall_e_joint";
 static const ModelDef sDefs_RBA_anim_as[12] = {
-    { sRBA_anim_as_kino_a_joint, 0, 300.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_kino_b_joint, 0, 50.0f, 360.0f, 0x11, 0, 0xE },
-    { sRBA_anim_as_kino_c_joint, 0, 350.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_kino_d_joint, 0, 520.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_syabon_a_joint, 0, 2200.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_syabon_b_joint, 0, 2100.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_waterfall_a_joint, 0, 750.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_waterfall_b_joint, 0, 1100.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_waterfall_c_joint, 0, 500.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_waterfall_d_joint, 0, 650.0f, 360.0f, 0x1, 0, 0xE },
-    { sRBA_anim_as_waterfall_e_joint, 0, 750.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_kino_a_joint", 0, 300.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_kino_b_joint", 0, 50.0f, 360.0f, 0x11, 0, 0xE },
+    { "RBA_anim_as_kino_c_joint", 0, 350.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_kino_d_joint", 0, 520.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_syabon_a_joint", 0, 2200.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_syabon_b_joint", 0, 2100.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_waterfall_a_joint", 0, 750.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_waterfall_b_joint", 0, 1100.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_waterfall_c_joint", 0, 500.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_waterfall_d_joint", 0, 650.0f, 360.0f, 0x1, 0, 0xE },
+    { "RBA_anim_as_waterfall_e_joint", 0, 750.0f, 360.0f, 0x1, 0, 0xE },
     { 0, -1 },
 };
-static const char sRBA_anim_la_kino_a_joint[] = "RBA_anim_la_kino_a_joint";
-static const char sRBA_anim_la_kino_b_joint[] = "RBA_anim_la_kino_b_joint";
-static const char sRBA_anim_la_kino_c_joint[] = "RBA_anim_la_kino_c_joint";
-static const char sRBA_anim_la_kino_d_joint[] = "RBA_anim_la_kino_d_joint";
-static const char sRBA_anim_la_kino_e_joint[] = "RBA_anim_la_kino_e_joint";
-static const char sRBA_anim_la_syabon_a_joint[] = "RBA_anim_la_syabon_a_joint";
-static const char sRBA_anim_la_waterfall_a_joint[] = "RBA_anim_la_waterfall_a_joint";
-static const char sRBA_anim_la_waterfall_b_joint[] = "RBA_anim_la_waterfall_b_joint";
-static const char sRBA_anim_la_waterfall_c_joint[] = "RBA_anim_la_waterfall_c_joint";
-static const char sRBA_anim_la_waterfall_d_joint[] = "RBA_anim_la_waterfall_d_joint";
-static const char sRBA_anim_la_waterfall_e_joint[] = "RBA_anim_la_waterfall_e_joint";
 static const ModelDef sDefs_RBA_anim_al[12] = {
-    { sRBA_anim_la_kino_a_joint, 0, 250.0f, 360.0f, 0x11, 0, 0x3FE },
-    { sRBA_anim_la_kino_b_joint, 0, 150.0f, 360.0f, 0x11, 0, 0x3FE },
-    { sRBA_anim_la_kino_c_joint, 0, 530.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_kino_d_joint, 0, 95.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_kino_e_joint, 0, 50.0f, 360.0f, 0x11, 0, 0x3FE },
-    { sRBA_anim_la_syabon_a_joint, 0, 2200.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_waterfall_a_joint, 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_waterfall_b_joint, 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_waterfall_c_joint, 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_waterfall_d_joint, 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_waterfall_e_joint, 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_kino_a_joint", 0, 250.0f, 360.0f, 0x11, 0, 0x3FE },
+    { "RBA_anim_la_kino_b_joint", 0, 150.0f, 360.0f, 0x11, 0, 0x3FE },
+    { "RBA_anim_la_kino_c_joint", 0, 530.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_kino_d_joint", 0, 95.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_kino_e_joint", 0, 50.0f, 360.0f, 0x11, 0, 0x3FE },
+    { "RBA_anim_la_syabon_a_joint", 0, 2200.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_waterfall_a_joint", 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_waterfall_b_joint", 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_waterfall_c_joint", 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_waterfall_d_joint", 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_waterfall_e_joint", 0, 550.0f, 360.0f, 0x1, 0, 0x3FE },
     { 0, -1 },
 };
-static const char sRBA_anim_la_r_kino_a_joint[] = "RBA_anim_la_r_kino_a_joint";
-static const char sRBA_anim_la_r_kino_b_joint[] = "RBA_anim_la_r_kino_b_joint";
-static const char sRBA_anim_la_r_kino_c_joint[] = "RBA_anim_la_r_kino_c_joint";
-static const char sRBA_anim_la_r_kino_d_joint[] = "RBA_anim_la_r_kino_d_joint";
-static const char sRBA_anim_la_r_kino_e_joint[] = "RBA_anim_la_r_kino_e_joint";
-static const char sRBA_anim_la_r_syabon_a_joint[] = "RBA_anim_la_r_syabon_a_joint";
-static const char sRBA_anim_la_r_waterfall_a_joint[] = "RBA_anim_la_r_waterfall_a_joint";
-static const char sRBA_anim_la_r_waterfall_b_joint[] = "RBA_anim_la_r_waterfall_b_joint";
-static const char sRBA_anim_la_r_waterfall_c_joint[] = "RBA_anim_la_r_waterfall_c_joint";
-static const char sRBA_anim_la_r_waterfall_d_joint[] = "RBA_anim_la_r_waterfall_d_joint";
-static const char sRBA_anim_la_r_waterfall_e_joint[] = "RBA_anim_la_r_waterfall_e_joint";
 static const ModelDef sDefs_RBA_anim_al_r[12] = {
-    { sRBA_anim_la_r_kino_a_joint, 0, 180.0f, 360.0f, 0x11, 0, 0x3FE },
-    { sRBA_anim_la_r_kino_b_joint, 0, 210.0f, 360.0f, 0x11, 0, 0x3FE },
-    { sRBA_anim_la_r_kino_c_joint, 0, 210.0f, 360.0f, 0x11, 0, 0x3FE },
-    { sRBA_anim_la_r_kino_d_joint, 0, 400.0f, 360.0f, 0x11, 0, 0x3FE },
-    { sRBA_anim_la_r_kino_e_joint, 0, 160.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_r_syabon_a_joint, 0, 1900.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_r_waterfall_a_joint, 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_r_waterfall_b_joint, 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_r_waterfall_c_joint, 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_r_waterfall_d_joint, 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
-    { sRBA_anim_la_r_waterfall_e_joint, 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_r_kino_a_joint", 0, 180.0f, 360.0f, 0x11, 0, 0x3FE },
+    { "RBA_anim_la_r_kino_b_joint", 0, 210.0f, 360.0f, 0x11, 0, 0x3FE },
+    { "RBA_anim_la_r_kino_c_joint", 0, 210.0f, 360.0f, 0x11, 0, 0x3FE },
+    { "RBA_anim_la_r_kino_d_joint", 0, 400.0f, 360.0f, 0x11, 0, 0x3FE },
+    { "RBA_anim_la_r_kino_e_joint", 0, 160.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_r_syabon_a_joint", 0, 1900.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_r_waterfall_a_joint", 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_r_waterfall_b_joint", 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_r_waterfall_c_joint", 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_r_waterfall_d_joint", 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
+    { "RBA_anim_la_r_waterfall_e_joint", 0, 500.0f, 360.0f, 0x1, 0, 0x3FE },
     { 0, -1 },
 };
 static const ModelParam sPlace_obj_geso = { { -5148.41f, -1994.93f, 1852.05f }, 0.0f, 3.1415927f, 0.0f };
@@ -1333,10 +1252,9 @@ static const Vec3f sPathPoints_obj_dolfin_2[8] = {
 };
 static const ModelPath sPath_obj_dolfin = { (Vec3f *)sPathPoints_obj_dolfin, 8, 0.008333334f };
 static const ModelPath sPath_obj_dolfin_2 = { (Vec3f *)sPathPoints_obj_dolfin_2, 8, 0.008333334f };
-static const char sobj_dolfin_joint[] = "obj_dolfin_joint";
 static const ModelDef sDefs_obj_dolfin[3] = {
-    { sobj_dolfin_joint, 3, 200.0f, 60.0f, 0x1, (void *)&sPath_obj_dolfin, 0xE },
-    { sobj_dolfin_joint, 3, 200.0f, 60.0f, 0x1, (void *)&sPath_obj_dolfin_2, 0xE },
+    { "obj_dolfin_joint", 3, 200.0f, 60.0f, 0x1, (void *)&sPath_obj_dolfin, 0xE },
+    { "obj_dolfin_joint", 3, 200.0f, 60.0f, 0x1, (void *)&sPath_obj_dolfin_2, 0xE },
     { 0, -1 },
 };
 static const Vec3f sPathPoints_obj_shark[4] = {
@@ -1594,16 +1512,14 @@ static const ModelEntry sCup6Course1ShortReverse[3] = {
     { sRBA_anim_aurora_dat, (ModelDef *)sDefs_RBA_anim_aurora },
     { 0, 0 }
 };
-static const char sRBA_anim_auroralong_dat[] = "RBA_anim_auroralong.dat";
 static const ModelEntry sCup6Course1Long[3] = {
     { sRBA_l_warp_dat, (ModelDef *)sDefs_RBA_l_warp },
-    { sRBA_anim_auroralong_dat, (ModelDef *)sDefs_RBA_anim_auroralong },
+    { "RBA_anim_auroralong.dat", (ModelDef *)sDefs_RBA_anim_auroralong },
     { 0, 0 }
 };
-static const char sRBA_anim_auroralong_r_dat[] = "RBA_anim_auroralong_r.dat";
 static const ModelEntry sCup6Course1LongReverse[3] = {
     { sRBA_lr_warp_dat, (ModelDef *)sDefs_RBA_lr_warp },
-    { sRBA_anim_auroralong_r_dat, (ModelDef *)sDefs_RBA_anim_auroralong_r },
+    { "RBA_anim_auroralong_r.dat", (ModelDef *)sDefs_RBA_anim_auroralong_r },
     { 0, 0 }
 };
 static const char sobj_dolfin_dat[] = "obj_dolfin.dat";

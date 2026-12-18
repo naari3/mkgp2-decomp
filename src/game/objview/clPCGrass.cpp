@@ -21,12 +21,7 @@ extern "C" float Float_Abs(float x) {
     return x;
 }
 #pragma pop
-static const char grassA[] = "PCA_grass_a.dat";
-static const char grassB[] = "PCA_grass_b.dat";
-static const char grassC[] = "PCA_grass_c.dat";
-static const char grassD[] = "PCA_grass_d.dat";
-static const char grassE[] = "PCA_grass_e.dat";
-static const char *grassFiles[5] = {grassA,grassB,grassC,grassD,grassE};
+static const char *grassFiles[5] = {"PCA_grass_a.dat","PCA_grass_b.dat","PCA_grass_c.dat","PCA_grass_d.dat","PCA_grass_e.dat"};
 clPCGrass::clPCGrass() {
     int mask=0;
     int i, n;
