@@ -10,7 +10,6 @@ extern u8 g_strPcbRespBuf[3];
 extern int g_strPcbRespLen;
 extern int g_strPcbRxLogPos;
 extern int StrPcb_InputTick_bss_806D0FFC;
-extern unsigned int g_strPcbLastOutputTick;
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
 extern const char lbl_802E9854[];
@@ -60,7 +59,7 @@ static inline u8 StrPcb_IsRunning(StrPcbCmd *pcb)
 }
 static inline u8 StrPcb_ResponseTimedOut(void)
 {
-    if ((float)OSTicksToMicroseconds(OSGetTick() - g_strPcbLastResponseTick) / 1000000.0f >= 60.0f) {
+    if ((float)OSTicksToMicroseconds(OSGetTick() - g_strPcbLastResponseTick.m_start) / 1000000.0f >= 60.0f) {
         return 1;
     }
     return 0;
@@ -97,6 +96,8 @@ u8 g_strPcbUartRxBuf[0x200];
 u8 g_strPcbUartTxBuf[0x200];
 u8 g_strPcbOutputPacket[0xC];
 u8 g_strPcbRxLog[0x24];
+Stopwatch g_strPcbLastOutputTick;
+Stopwatch g_strPcbLastResponseTick;
 }
 #pragma push
 #pragma use_lmw_stmw on
@@ -138,6 +139,7 @@ inline StrPcb::~StrPcb()
 }
 #pragma pop
 #pragma cplusplus reset
+#include "game/Clamp.h"
 
 void StrPcb_StateTick(StrPcbCmd *pcb);
 
@@ -320,7 +322,7 @@ void StrPcb_DrainInputBuffer(void)
             }
         }
     }
-    g_strPcbLastOutputTick = OSGetTick();
+    g_strPcbLastOutputTick.m_start = OSGetTick();
 }
 
 void StrPcb_BeginEffect(StrPcbCmd *pcb, int effect)
@@ -599,7 +601,7 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
         pcb->position28 = pcb->position10;
     }
     pcb->positionAck27 = 0;
-    g_strPcbLastOutputTick = OSGetTick();
+    g_strPcbLastOutputTick.m_start = OSGetTick();
     delta = Saturate_Int(pcb->positionTarget + pcb->counter14, 0, 0x3FF);
     delta = Saturate_Int(delta - pcb->position10, (-96.0f) * pcb->value48, 96.0f * pcb->value48);
     if (pcb->state20 == 1) {
@@ -675,7 +677,7 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
                 if (g_strPcbRespLen >= 3) {
                     if (StrPcb_ParseResponse(pcb, g_strPcbRespBuf) == 1) {
                         g_strPcbRespLen = 0;
-                        g_strPcbLastResponseTick = OSGetTick();
+                        g_strPcbLastResponseTick.m_start = OSGetTick();
                     } else {
                         memmove(g_strPcbRespBuf, g_strPcbRespBuf + 1, 2);
                         if (pcb->intensityMode == 0) {

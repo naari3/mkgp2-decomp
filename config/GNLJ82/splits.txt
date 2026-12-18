@@ -163,22 +163,13 @@ game/StrPcb.c:
 	.text       start:0x80036E40 end:0x80036E7C
 
 game/StrPcbDevice.c:
-	extab       start:0x80005CB0 end:0x80005D74
-	extabindex  start:0x8001F904 end:0x8001F9D0
-	.text       start:0x80036E7C end:0x80038778
-	.bss        start:0x80598100 end:0x80598530
-	.sdata2     start:0x806D23D8 end:0x806D2420
-
-game/Clamp.c:
-	.text       start:0x80038778 end:0x800387D8
-
-game/StrPcb_RegisterAtExitCleanup.cpp:
-	extab       start:0x80005D74 end:0x80005D7C
-	extabindex  start:0x8001F9D0 end:0x8001F9DC
-	.text       start:0x800387D8 end:0x80038824
+	extab       start:0x80005CB0 end:0x80005D7C
+	extabindex  start:0x8001F904 end:0x8001F9DC
+	.text       start:0x80036E7C end:0x80038824
 	.ctors      start:0x802E88E8 end:0x802E88EC
-	.bss        start:0x80598530 end:0x80598548
+	.bss        start:0x80598100 end:0x80598548
 	.sbss       start:0x806D1008 end:0x806D1010
+	.sdata2     start:0x806D23D8 end:0x806D2420
 
 game/STLContainer.cpp:
 	extab       start:0x80005D7C end:0x80005DE0
