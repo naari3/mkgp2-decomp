@@ -2191,3 +2191,14 @@ tool.
   accept, listen, bind, close, open. The order of the helper definitions
   does not matter (expansion order decides). Neither plain reversal nor
   "last referred first" gives close before open.
+
+### KartAudioChannel.c: eight units, one class (12-18)
+
+`tools/join_units.py` output does not compile when the pieces declared the
+same thing differently (`SoundMgr_PlaySE` returning int and void, a table as
+`int[26]` and as `SurfaceSE[13]`, `Vec` and `Vec3`). Recipe that worked: move
+the .rodata tables to the top of the file with their best type, delete every
+later `extern`/`#include`, keep one prototype block (the first declaration
+seen is the one that was in effect, so keep that one), then fold the per-unit
+struct views (`AudioChannel`, `SoundObj`, `KartItemAudio`) into the header
+type. `#pragma exceptions on/off` between the functions stay where they were.
