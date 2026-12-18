@@ -3411,3 +3411,14 @@ Left, with what was found:
   makes its value visible, which can fold it (Sci2Card's doubles) or change
   how copies out of it are scheduled (GabyouTriple, Item_Unibo). Those blocks
   stay in autodata for now; the autodata file says why.
+
+- String literals and explicit `const` objects share `.rodata` / `.sdata2`
+  in the order the compiler meets them: a literal when the function that
+  first uses it is compiled (inline bodies at their call sites; an unused
+  inline pools nothing), an explicit object at its definition. So a named
+  string between literals can still go: define the explicit object (or
+  block) right before the first function that uses it, between the
+  functions whose literals come before and after it (ClSound.c's
+  `lbl_8037CF74` before `clStream_fade`, `lbl_8037D058` before
+  `DrawSoundEvents`). The object must not be used before its definition
+  (see the `.data` note above).
