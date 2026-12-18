@@ -2769,3 +2769,14 @@ sits in front of the first function's own constants is a dropped function.
   (CardUnpackLegacy's messages, addressed as an offset from its own section)
   needed `lbl_803175A0` in config.yml `force_active`. Sign: one section of
   main.dol is shorter by exactly the leftover's size.
+- clGame.c owns the nine short strings of its .sdata2 (0x806D4750..90:
+  "%s\n", the name-check patterns "\202\162" and "\202\162\202\162" (the
+  full-width S, once and twice, searched with strstr), "SS: %s\n",
+  "no1:%s\n" .. "no5:%s\n"). The three floats behind them (0.0, 65535.0,
+  1000.0, autodata sdata2_806D4790.c) also come out in place from literals,
+  but SetCourseParams and SetDefaultCourseParameters read 0.0 and 1000.0
+  through `*(volatile const float *)&lbl_...` to pin the two loads between
+  the first stores; with literals both loads move to the top (266 and 14
+  instructions differ). Tried: literals in the statements, one loop from 0,
+  with and without the volatile array pointer. The floats stay extern until
+  that fakematch has a natural form.
