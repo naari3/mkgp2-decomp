@@ -2833,7 +2833,9 @@ sits in front of the first function's own constants is a dropped function.
 - GetKartParamBlock.c defines its tables (.rodata 0x80317680..0x80317948):
   one `[3][3]` pointer table per character, the table of those, and the
   `[16][3]` cc-variant table of which only 8 rows are set. The parameter
-  sets themselves stay in autodata rodata_80383CF8.c.
+  sets themselves are the data-only unit src/game/KartParamSets.c (ex
+  autodata rodata_80383CF8.c; between RaceVoice and clLiveTest in link
+  order, so it was its own file in the original).
 - When an autodata file loses its last object that another unit names, the
   linker drops the whole file: what is left of rodata_803175A0.c
   (CardUnpackLegacy's messages, addressed as an offset from its own section)
