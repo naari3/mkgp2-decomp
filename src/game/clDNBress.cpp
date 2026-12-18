@@ -176,7 +176,7 @@ extern "C" {
 inline const Vec3f *BreathStart() { extern const Vec3f g_dnBressSpawnOrigin[]; return g_dnBressSpawnOrigin; }
 inline const Vec3f *BreathEnd() { extern const float DNBressInit_rodata_803D02B8[]; return (const Vec3f *)DNBressInit_rodata_803D02B8; }
 
-extern const int lbl_803D0240[4][2] = {
+extern const int g_dnBressPhaseFrames[4][2] = {
     { 130, 60 },
     { 150, 160 },
     { 60, 50 },
@@ -376,17 +376,17 @@ void clDNBress::Breathe() {
     if (cooldown != 0) {
         cooldown--;
     }
-    if (++x68 >= lbl_803D0240[1][type]) {
-        TaskBucket_SeekMapAnims(anim, 0, lbl_803D0240[0][type]);
+    if (++x68 >= g_dnBressPhaseFrames[1][type]) {
+        TaskBucket_SeekMapAnims(anim, 0, g_dnBressPhaseFrames[0][type]);
         x68 = 0;
     }
-    if (++timer >= lbl_803D0240[1][type] * 4) {
+    if (++timer >= g_dnBressPhaseFrames[1][type] * 4) {
         x20 = lbl_806DB400;
         x68 = 0;
         timer = 0;
         sePlaying = 0;
         state = 3;
-        TaskBucket_SeekMapAnims(anim, 0, lbl_803D0240[1][type] + lbl_803D0240[0][type]);
+        TaskBucket_SeekMapAnims(anim, 0, g_dnBressPhaseFrames[1][type] + g_dnBressPhaseFrames[0][type]);
         SoundMgr_Stop(0x44);
     }
 }
@@ -623,11 +623,11 @@ void clDNBress::Update() {
                 SoundMgr_SetPos(0x3D, &pos);
                 SoundMgr_SetVolumeScale(0x3D, lbl_806DB408);
             }
-        } else if (timer >= lbl_803D0240[0][type]) {
+        } else if (timer >= g_dnBressPhaseFrames[0][type]) {
             state = 2;
             x4c = 1;
             timer = 0;
-            TaskBucket_SeekMapAnims(anim, 0, lbl_803D0240[0][type]);
+            TaskBucket_SeekMapAnims(anim, 0, g_dnBressPhaseFrames[0][type]);
             break;
         }
         timer++;
@@ -640,7 +640,7 @@ void clDNBress::Update() {
         Tick();
         if (timer == 0) {
             x4c = 2;
-        } else if (timer >= lbl_803D0240[2][type]) {
+        } else if (timer >= g_dnBressPhaseFrames[2][type]) {
             state = 4;
             timer = 0;
             break;
@@ -649,7 +649,7 @@ void clDNBress::Update() {
         break;
     case 4:
         Tick();
-        if (timer != 0 && timer >= lbl_803D0240[3][type]) {
+        if (timer != 0 && timer >= g_dnBressPhaseFrames[3][type]) {
             state = 1;
             timer = 0;
             break;

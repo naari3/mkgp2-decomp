@@ -350,7 +350,7 @@ static const FlowPanelEntry sPanelTextsEN[32] = {
     {{-1, 0x1D00}, {"Please call an attendant.", "Please confirm card", "R/W connections."}, 0, 0},
 };
 /* The panel layout: the panel position, then the text and icon offsets. */
-extern "C" const FKPosition lbl_8039FC60[10] = {
+extern "C" const FKPosition g_flowKartPositions[10] = {
     { 320.0f, 230.0f },
     { 0.0f, -45.0f },
     { 0.0f, -5.0f },
@@ -387,11 +387,11 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
     }
     if (isJapanese() == 1 && self->layout == 8) {
         Vec2 p;
-        p = ((const Vec2 *)lbl_8039FC60)[0] + ((const Vec2 *)lbl_8039FC60)[4];
+        p = ((const Vec2 *)g_flowKartPositions)[0] + ((const Vec2 *)g_flowKartPositions)[4];
         TexMgr_SetPos(self->texts[0], p.x - 10.0f, p.y);
-        p = ((const Vec2 *)lbl_8039FC60)[0] + ((const Vec2 *)lbl_8039FC60)[5];
+        p = ((const Vec2 *)g_flowKartPositions)[0] + ((const Vec2 *)g_flowKartPositions)[5];
         TexMgr_SetPos(self->texts[1], p.x - 10.0f, p.y);
-        p = ((const Vec2 *)lbl_8039FC60)[0] + ((const Vec2 *)lbl_8039FC60)[6];
+        p = ((const Vec2 *)g_flowKartPositions)[0] + ((const Vec2 *)g_flowKartPositions)[6];
         TexMgr_SetPos(self->texts[2], p.x - 10.0f, p.y);
         for (int i = 0; i < 3; i++) {
             TexMgr_SetScale(self->texts[i], 0.7f, 0.7f);
@@ -429,7 +429,7 @@ extern "C" unsigned char FlowPanel_Open(FlowPanel *self, const FlowPanelEntry *e
     self->mode=entry->mode;
     if (self->labelA) Sprite_SetupAnim(self->labelA,0x10,1,0);
     else self->labelA=new Sprite(0x10,1,0);
-    FKSetSpritePos(self->labelA,lbl_8039FC60[0].x,lbl_8039FC60[0].y);
+    FKSetSpritePos(self->labelA,g_flowKartPositions[0].x,g_flowKartPositions[0].y);
     self->labelA->layer=self->layer;
     TexMgr_SetTexture(self->texts[0],entry->text[0]);
     TexMgr_SetTexture(self->texts[1],entry->text[1]);
@@ -437,16 +437,16 @@ extern "C" unsigned char FlowPanel_Open(FlowPanel *self, const FlowPanelEntry *e
     for(i=0;i<3;++i) TexMgr_SetAlign(self->texts[i],entry->mode);
     if (entry->mode==1) {
         FKPlaceText(self->texts[0],
-                    FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[1]));
+                    FKTextOffset(g_flowKartPositions[0].x, g_flowKartPositions[0].y, g_flowKartPositions[1]));
         FKPlaceText(self->texts[1],
-                    FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[2]));
-        FKPlaceText(self->texts[2],lbl_8039FC60[0]+lbl_8039FC60[3]);
+                    FKTextOffset(g_flowKartPositions[0].x, g_flowKartPositions[0].y, g_flowKartPositions[2]));
+        FKPlaceText(self->texts[2],g_flowKartPositions[0]+g_flowKartPositions[3]);
     } else {
         FKPlaceText(self->texts[0],
-                    FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[4]));
+                    FKTextOffset(g_flowKartPositions[0].x, g_flowKartPositions[0].y, g_flowKartPositions[4]));
         FKPlaceText(self->texts[1],
-                    FKTextOffset(lbl_8039FC60[0].x, lbl_8039FC60[0].y, lbl_8039FC60[5]));
-        FKPlaceText(self->texts[2],lbl_8039FC60[0]+lbl_8039FC60[6]);
+                    FKTextOffset(g_flowKartPositions[0].x, g_flowKartPositions[0].y, g_flowKartPositions[5]));
+        FKPlaceText(self->texts[2],g_flowKartPositions[0]+g_flowKartPositions[6]);
     }
     float scale;
     if (isJapanese() == 0) scale=0.9f; else scale=0.75f;
@@ -457,20 +457,20 @@ extern "C" unsigned char FlowPanel_Open(FlowPanel *self, const FlowPanelEntry *e
     }
     ResCtrl_Clear(self->icons[1]);
     self->icons[1]->resId=entry->resource[1];
-    FKShowIcon(self->icons[1],lbl_8039FC60[0]+lbl_8039FC60[7]);
+    FKShowIcon(self->icons[1],g_flowKartPositions[0]+g_flowKartPositions[7]);
     self->icons[0]->resId=0x1E86;
-    ShowPanelIcon(self->icons[0], lbl_8039FC60[0]+lbl_8039FC60[9]);
+    ShowPanelIcon(self->icons[0], g_flowKartPositions[0]+g_flowKartPositions[9]);
     ResCtrl_Clear(self->icons[2]);
     self->icons[2]->resId=entry->resource[0];
-    FKShowIcon(self->icons[2],lbl_8039FC60[0]+lbl_8039FC60[8]);
+    FKShowIcon(self->icons[2],g_flowKartPositions[0]+g_flowKartPositions[8]);
     self->iconMode=entry->state;
-    if (self->iconMode==2) FKShowIcon(self->icons[1],lbl_8039FC60[0]+lbl_8039FC60[9]);
+    if (self->iconMode==2) FKShowIcon(self->icons[1],g_flowKartPositions[0]+g_flowKartPositions[9]);
     if (entry->state==3) {
         if (self->labelB) Sprite_SetupAnim(self->labelB,0x19,1,0);
         else self->labelB=new Sprite(0x19,1,0);
         SpriteAnim_SetFlag(self->labelB,1);
         self->labelB->layer=6;
-        FKSetSpritePos(self->labelB,lbl_8039FC60[0]+lbl_8039FC60[7]);
+        FKSetSpritePos(self->labelB,g_flowKartPositions[0]+g_flowKartPositions[7]);
     }
     if (self->layout==13) self->icons[1]->SetScale(0.9f);
     UiSE_PanelOpen();
@@ -559,19 +559,19 @@ static inline void SetPanelIconPosition(ResCtrl *icon, FKPosition position) {
 extern "C" void FlowPanel_SetPos(FlowPanel *self, float x, float y) {
     if (self->labelA) FKSetSpritePos(self->labelA,x,y);
     if (self->mode == 1) {
-        FKPlaceText(self->texts[0],FKTextOffset(x,y,lbl_8039FC60[1]));
-        FKPlaceText(self->texts[1],FKTextOffset(x,y,lbl_8039FC60[2]));
-        FKPlaceText(self->texts[2], FKOffset(x,y,lbl_8039FC60[3]));
+        FKPlaceText(self->texts[0],FKTextOffset(x,y,g_flowKartPositions[1]));
+        FKPlaceText(self->texts[1],FKTextOffset(x,y,g_flowKartPositions[2]));
+        FKPlaceText(self->texts[2], FKOffset(x,y,g_flowKartPositions[3]));
     } else {
-        FKPlaceText(self->texts[0],FKTextOffset(x,y,lbl_8039FC60[4]));
-        FKPlaceText(self->texts[1],FKTextOffset(x,y,lbl_8039FC60[5]));
-        FKPlaceText(self->texts[2], FKOffset(x,y,lbl_8039FC60[6]));
+        FKPlaceText(self->texts[0],FKTextOffset(x,y,g_flowKartPositions[4]));
+        FKPlaceText(self->texts[1],FKTextOffset(x,y,g_flowKartPositions[5]));
+        FKPlaceText(self->texts[2], FKOffset(x,y,g_flowKartPositions[6]));
     }
-    SetPanelIconPosition(self->icons[1], FKOffset(x,y,lbl_8039FC60[7]));
-    SetPanelIconPosition(self->icons[0], FKOffset(x,y,lbl_8039FC60[9]));
-    FKShowIconAt(self->icons[2],FKOffset(x,y,lbl_8039FC60[8]));
-    if (self->iconMode == 2) FKShowIconAt(self->icons[1],FKOffset(x,y,lbl_8039FC60[9]));
-    if (self->iconMode == 3) FKSetSpritePos(self->labelB,FKOffset(x,y,lbl_8039FC60[7]));
+    SetPanelIconPosition(self->icons[1], FKOffset(x,y,g_flowKartPositions[7]));
+    SetPanelIconPosition(self->icons[0], FKOffset(x,y,g_flowKartPositions[9]));
+    FKShowIconAt(self->icons[2],FKOffset(x,y,g_flowKartPositions[8]));
+    if (self->iconMode == 2) FKShowIconAt(self->icons[1],FKOffset(x,y,g_flowKartPositions[9]));
+    if (self->iconMode == 3) FKSetSpritePos(self->labelB,FKOffset(x,y,g_flowKartPositions[7]));
 }
 #pragma cplusplus reset
 #ifdef __MWERKS__

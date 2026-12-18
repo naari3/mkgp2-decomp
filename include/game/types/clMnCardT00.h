@@ -5,10 +5,10 @@
  * game/clMnCardT0.cpp casts to it. */
 #include "game/FlowScene.h"
 
-extern "C" const int lbl_803BFF40[];
+extern "C" const int g_cardMenuTimeouts[];
 struct clMnCardT00 : clMnCardT0Interface {
     clMnCardT00(int arg) : clMnCardT0Interface(arg), kind(2), retries(0), reading(0), flash(0) {
-        state = 0; subState = 0; timer = lbl_803BFF40[0] + 1;
+        state = 0; subState = 0; timer = g_cardMenuTimeouts[0] + 1;
     }
     virtual ~clMnCardT00();
     virtual void Finish(); virtual void Update(); virtual void Draw();

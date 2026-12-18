@@ -8,10 +8,10 @@
 
 
 /* 8-aligned in the original: probably the first object of a TU */
-const int lbl_803BFF40[5] __attribute__((aligned(8))) = {
+const int g_cardMenuTimeouts[5] __attribute__((aligned(8))) = {
     1200, 1200, 600, 600, 1200
 };
-const int lbl_803BFF54[5] = {
+const int g_cardMenuRetryTimeouts[5] = {
     1200, 1200, 1200, 600, 1200
 };
 

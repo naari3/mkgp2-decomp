@@ -15,7 +15,7 @@ struct ChoicePanel;
 extern "C" {
 extern InputState *g_pInputState;
 extern clTimerDisp *g_flowCardFader;
-extern const int lbl_803BFF40[];
+extern const int g_cardMenuTimeouts[];
 extern const char *g_noCardWarningText[][3];
 extern const float lbl_806DA800;
 extern const float lbl_806DA820;
