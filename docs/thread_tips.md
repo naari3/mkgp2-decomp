@@ -1959,3 +1959,44 @@ and silently leaves the object as compiled. Symptom: every function matches,
 comparing the section sizes of `build/GNLJ82/src/<unit>.o` and
 `build/GNLJ82/obj/<unit>.o`, then fix the numbers from `nm` of the built
 object.
+
+## Lane 3 joins in 0x80140000..0x801D0000: what worked and what did not (2026-12-18)
+
+- **A C header struct later completed as a C++ class blocks a mixed join.**
+  Sprite.c + SprMgr_global.cpp: in a C unit the `SprMgr` global gets no
+  constructor or destructor, so the joined unit lost the `__sinit` and
+  `SprMgr_dtor` extab entries. Fix: make the whole file C++
+  (`rename_unit.py` to .cpp) and wrap the C part in `extern "C" { }`; the
+  same was needed for RainScreen.cpp and DbgMenu.cpp (DbgConsole).
+- **Under `-inline deferred`:** `#pragma readonly_strings` inside push/pop
+  does not hold (strings went to .sdata; use the unit flag `-rostr`), and
+  `#pragma opt_propagation off` lasts to the end of the file unless it is
+  reset (RainScreen's ctor grew 0xC). A small unit that sits *before* a
+  deferred unit in .text goes at the *end* of the joined source
+  (CSParts_PlayTrack into clCSPartsWindowArrow.cpp).
+- **Give the small unit the big unit's flags first**, confirm main.dol, then
+  join: join_units refuses differing non-pragma flags. Worked for
+  CSParts_PlayTrack, clFlowFigure_Unlocks, clCSSceneCardBrowse_Create,
+  clCSSceneEnding_Draw and Backup_Region (`-Cpp_exceptions on` only adds no
+  extab to a leaf getter).
+- **`extab_padding=b"\x00\x00"` breaks `dtk extab clean`** on an object with
+  no extab at all (FloatClampWrap): drop the padding.
+- **join_units takes units in address order even with `--reverse`;** the first
+  unit names the result, so rename afterwards with `tools/rename_unit.py`.
+  Until 99e6cd2b4 it wrote `"": ...` json keys for an object at offset 0 of
+  its section; after any join still check `grep -n '"": '
+  tools/extab_user_renames.json`.
+- **Abandoned:** PtrVector_ConstructFill into resultscene_nm1.cpp (the
+  "vector length error" static and the std exception RTTI name strings land
+  mid-.rodata instead of at its end). Turning clCSSceneAttract's
+  `dtor_80157850` / `dtor_801578C8` (json: `__dt__8SprListCFv`,
+  `__dt__10SceneListAFv`) into real `~SprListC` / `~SceneListA`
+  definitions gives the right size (0x78, with two nested inline null
+  checks) but deferred emission moves a whole block of functions
+  (CardBrowseList_ctor, SprScene_Draw, the clTaskInterface inlines) ~0x48B0
+  lower; the extern "C" form is what keeps the order.
+- **Left as their own TUs** (text-only, no shared data, unrelated
+  neighbours): SceneFog.c, zprobe/ZProbe.c, nokonoko/NokoNoko.c,
+  HomingTarget_Draw.c (duplicate body), DebugOverlay_KartPhysics.c (owns a
+  .rodata pool, so a TU start). Known not joinable (fable thread):
+  BBox_HideAll + BBox, clFlowTitle_PollEntry, KartMovement_SetReverse.
