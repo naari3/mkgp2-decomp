@@ -2753,6 +2753,13 @@ sits in front of the first function's own constants is a dropped function.
   per-frame tick's 8-second item-call timeout (1000, 8) stands before
   TickItemAttackCall's 2.5: a plain `static int BgmStateTimedOut(void)`
   defined just before TickItemAttackCall, expanded at both call sites.
+- clFlowRoulette.cpp: own_pool's mechanical rewrite differed only in
+  Update's intro slide: `(float)intro / 8.0f` instead of `* 0.125f` (the
+  same operand-order effect as clFlowTaPlease). PodiumPose.c (its
+  constructor's zero store is a volatile-load fakematch), MnPromptPair.cpp
+  (its .sdata2 sits among the clMn units: cutting it makes a link-order
+  cycle), clFlowRound.c and clCSResultChallenge.cpp (Update's constants are
+  split in three groups around the HUD functions) are still open.
 
 ## Tables back in their units (thread B, 12-18)
 

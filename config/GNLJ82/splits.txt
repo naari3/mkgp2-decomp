@@ -3056,7 +3056,7 @@ game/clFlowNamcam.cpp:
 	.sdata2     start:0x806D9BF0 end:0x806D9C68
 
 game/autodata/sdata2_806D9C68.c:
-	.sdata2     start:0x806D9C68 end:0x806D9E88
+	.sdata2     start:0x806D9C68 end:0x806D9DB0
 
 game/autodata/rodata_8039B218.c:
 	.rodata     start:0x8039B218 end:0x8039B228
@@ -3084,6 +3084,10 @@ game/clFlowRoulette.cpp:
 	.rodata     start:0x8039B3C8 end:0x8039B3F8
 	.data       start:0x8049AFD0 end:0x8049B160
 	.sdata      start:0x806CFE08 end:0x806CFE30
+	.sdata2     start:0x806D9DB0 end:0x806D9E20
+
+game/autodata/sdata2_806D9E20.c:
+	.sdata2     start:0x806D9E20 end:0x806D9E88
 
 game/clFlowGpPlease.cpp:
 	extab       start:0x8001482C end:0x80014B08
