@@ -44,7 +44,6 @@ static const float s_gridY[3] = { 43.0f, 78.0f, 113.0f };
 static const Vec s_markerScale = { 0.0f, 0.0f, -5.0f };
 extern const Rect JumpDistanceMode_UpdateGameplay_rodata_803C3D54 = { 300.0f, -7500.0f, 1000.0f, -800.0f };
 extern const float JumpDistanceMode_HandlePhysics_rodata_803C3D64[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
-extern const Vec3 JumpDistanceMode_rodata_803C3D80 = { 0.0f, 0.0f, 0.0f };
 
 
 extern int g_ccClass;
@@ -1049,7 +1048,7 @@ static inline float WrapAngle(float a) {
 }
 
 static inline unsigned char IsInFront(GoalLine *goal, float *mtx) {
-    Vec3 pos = JumpDistanceMode_rodata_803C3D80;
+    Vec3 pos = {0.0f, 0.0f, 0.0f};
     Vec3 d;
 
     pos.x = mtx[3];
