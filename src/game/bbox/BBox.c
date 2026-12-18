@@ -8,7 +8,17 @@
 #include "game/types/BBox.h"
 
 extern "C" {
-extern Vec3 g_bboxOctantDirs[8];
+/* The eight corner directions of a box (.data). */
+Vec3 g_bboxOctantDirs[8] = {
+    { -1.0f, -1.0f, -1.0f },
+    { 1.0f, -1.0f, -1.0f },
+    { -1.0f, -1.0f, 1.0f },
+    { 1.0f, -1.0f, 1.0f },
+    { -1.0f, 1.0f, -1.0f },
+    { 1.0f, 1.0f, -1.0f },
+    { -1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f }
+};
 
 void BBox_EnsureChild(BBox *box, int oct) {
     BBox *c;
