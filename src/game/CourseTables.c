@@ -1,16 +1,15 @@
 /*
  * Static course/texture parameter tables and their lookups
- * (0x8013BE98..0x8013C2D4). The unit owns its .rodata (0x8035C6B8..0x803600E0:
- * the course, cup and challenge names, the texture name rows and the
- * parameter tables), so the row tables are addressed from the section base
- * as in the target. Sits right before GetTextureByIdAndLang, which uses the
- * same tables.
+ * (0x8013BE98..0x8013C2D4). The unit owns its .rodata (0x8035C6B8..0x803600E0)
+ * and .sdata2 (0x806D74C0..0x806D7670): the Japanese and English label texts
+ * are string literals of g_langTexts (short ones land in .sdata2), followed
+ * by the challenge text rows and the parameter tables. Sits right before
+ * GetTextureByIdAndLang, which uses the same tables.
  */
 
 #include "game/types/text_word.h"
 #include "game/autodata.h"
 
-extern char lbl_806D74C0[];
 
 #include "game/types/Entry1C.h"
 #include "game/types/Entry10.h"
@@ -21,852 +20,6 @@ typedef struct CourseTexRow {
     void *tex[5];
 } CourseTexRow;
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C6E0_Pool {
-    char s_000[12];
-} lbl_8035C6E0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C6EC_Pool {
-    char s_000[12];
-} lbl_8035C6EC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C6F8_Pool {
-    char s_000[12];
-} lbl_8035C6F8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C704_Pool {
-    char s_000[12];
-} lbl_8035C704_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C710_Pool {
-    char s_000[12];
-} lbl_8035C710_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C71C_Pool {
-    char s_000[12];
-} lbl_8035C71C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C728_Pool {
-    char s_000[16];
-} lbl_8035C728_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C744_Pool {
-    char s_000[12];
-} lbl_8035C744_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C750_Pool {
-    char s_000[12];
-} lbl_8035C750_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C75C_Pool {
-    char s_000[16];
-} lbl_8035C75C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C778_Pool {
-    char s_000[12];
-} lbl_8035C778_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C784_Pool {
-    char s_000[12];
-} lbl_8035C784_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C790_Pool {
-    char s_000[12];
-} lbl_8035C790_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C7A8_Pool {
-    char s_000[12];
-} lbl_8035C7A8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C7B4_Pool {
-    char s_000[12];
-} lbl_8035C7B4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C7C0_Pool {
-    char s_000[12];
-} lbl_8035C7C0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C7CC_Pool {
-    char s_000[12];
-} lbl_8035C7CC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C7D8_Pool {
-    char s_000[16];
-} lbl_8035C7D8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C800_Pool {
-    char s_000[16];
-} lbl_8035C800_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C81C_Pool {
-    char s_000[20];
-} lbl_8035C81C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C83C_Pool {
-    char s_000[16];
-} lbl_8035C83C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C858_Pool {
-    char s_000[20];
-} lbl_8035C858_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C878_Pool {
-    char s_000[16];
-} lbl_8035C878_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C894_Pool {
-    char s_000[20];
-} lbl_8035C894_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C8B4_Pool {
-    char s_000[16];
-} lbl_8035C8B4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C8E8_Pool {
-    char s_000[16];
-} lbl_8035C8E8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C904_Pool {
-    char s_000[20];
-} lbl_8035C904_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C928_Pool {
-    char s_000[16];
-} lbl_8035C928_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C948_Pool {
-    char s_000[20];
-} lbl_8035C948_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C96C_Pool {
-    char s_000[20];
-} lbl_8035C96C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C98C_Pool {
-    char s_000[20];
-} lbl_8035C98C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C9B0_Pool {
-    char s_000[20];
-} lbl_8035C9B0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C9D4_Pool {
-    char s_000[16];
-} lbl_8035C9D4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035C9F0_Pool {
-    char s_000[20];
-} lbl_8035C9F0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CA14_Pool {
-    char s_000[20];
-} lbl_8035CA14_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CA38_Pool {
-    char s_000[20];
-} lbl_8035CA38_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CA5C_Pool {
-    char s_000[24];
-} lbl_8035CA5C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CA84_Pool {
-    char s_000[20];
-} lbl_8035CA84_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CAA8_Pool {
-    char s_000[20];
-} lbl_8035CAA8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CACC_Pool {
-    char s_000[16];
-} lbl_8035CACC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CAE8_Pool {
-    char s_000[16];
-} lbl_8035CAE8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CB08_Pool {
-    char s_000[16];
-} lbl_8035CB08_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CB24_Pool {
-    char s_000[20];
-} lbl_8035CB24_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CB48_Pool {
-    char s_000[20];
-} lbl_8035CB48_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CB68_Pool {
-    char s_000[24];
-} lbl_8035CB68_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CB94_Pool {
-    char s_000[20];
-} lbl_8035CB94_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CBB8_Pool {
-    char s_000[24];
-} lbl_8035CBB8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CBEC_Pool {
-    char s_000[20];
-} lbl_8035CBEC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CC14_Pool {
-    char s_000[36];
-} lbl_8035CC14_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CC4C_Pool {
-    char s_000[12];
-} lbl_8035CC4C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CC64_Pool {
-    char s_000[16];
-} lbl_8035CC64_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CC88_Pool {
-    char s_000[36];
-} lbl_8035CC88_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CCC4_Pool {
-    char s_000[24];
-} lbl_8035CCC4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CCF0_Pool {
-    char s_000[48];
-} lbl_8035CCF0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CD40_Pool {
-    char s_000[16];
-} lbl_8035CD40_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CD5C_Pool {
-    char s_000[12];
-} lbl_8035CD5C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CD68_Pool {
-    char s_000[16];
-} lbl_8035CD68_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CD84_Pool {
-    char s_000[12];
-} lbl_8035CD84_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CDA8_Pool {
-    char s_000[24];
-} lbl_8035CDA8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CDD4_Pool {
-    char s_000[12];
-} lbl_8035CDD4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CDF0_Pool {
-    char s_000[36];
-} lbl_8035CDF0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CE2C_Pool {
-    char s_000[36];
-} lbl_8035CE2C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CE68_Pool {
-    char s_000[12];
-} lbl_8035CE68_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CE74_Pool {
-    char s_000[12];
-} lbl_8035CE74_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CE80_Pool {
-    char s_000[32];
-} lbl_8035CE80_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CEC8_Pool {
-    char s_000[12];
-} lbl_8035CEC8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CEE4_Pool {
-    char s_000[28];
-} lbl_8035CEE4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CF18_Pool {
-    char s_000[20];
-} lbl_8035CF18_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CF5C_Pool {
-    char s_000[28];
-} lbl_8035CF5C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CF88_Pool {
-    char s_000[16];
-} lbl_8035CF88_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CFC8_Pool {
-    char s_000[20];
-} lbl_8035CFC8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035CFEC_Pool {
-    char s_000[28];
-} lbl_8035CFEC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D018_Pool {
-    char s_000[28];
-} lbl_8035D018_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D044_Pool {
-    char s_000[24];
-} lbl_8035D044_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D06C_Pool {
-    char s_000[32];
-} lbl_8035D06C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D0C4_Pool {
-    char s_000[24];
-} lbl_8035D0C4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D0DC_Pool {
-    char s_000[20];
-} lbl_8035D0DC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D108_Pool {
-    char s_000[28];
-} lbl_8035D108_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D124_Pool {
-    char s_000[28];
-} lbl_8035D124_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D160_Pool {
-    char s_000[36];
-} lbl_8035D160_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D19C_Pool {
-    char s_000[16];
-} lbl_8035D19C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D1BC_Pool {
-    char s_000[16];
-} lbl_8035D1BC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D1CC_Pool {
-    char s_000[20];
-} lbl_8035D1CC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D1E0_Pool {
-    char s_000[12];
-} lbl_8035D1E0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D1EC_Pool {
-    char s_000[12];
-} lbl_8035D1EC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D1F8_Pool {
-    char s_000[20];
-} lbl_8035D1F8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D20C_Pool {
-    char s_000[32];
-} lbl_8035D20C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D22C_Pool {
-    char s_000[40];
-} lbl_8035D22C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D254_Pool {
-    char s_000[24];
-} lbl_8035D254_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D280_Pool {
-    char s_000[24];
-} lbl_8035D280_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D2A4_Pool {
-    char s_000[16];
-} lbl_8035D2A4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D2C4_Pool {
-    char s_000[28];
-} lbl_8035D2C4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D2F8_Pool {
-    char s_000[16];
-} lbl_8035D2F8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D314_Pool {
-    char s_000[24];
-} lbl_8035D314_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D340_Pool {
-    char s_000[16];
-} lbl_8035D340_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D350_Pool {
-    char s_000[52];
-} lbl_8035D350_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D3B0_Pool {
-    char s_000[44];
-} lbl_8035D3B0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D404_Pool {
-    char s_000[12];
-} lbl_8035D404_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D410_Pool {
-    char s_000[12];
-} lbl_8035D410_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D428_Pool {
-    char s_000[16];
-} lbl_8035D428_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D444_Pool {
-    char s_000[16];
-} lbl_8035D444_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D470_Pool {
-    char s_000[12];
-} lbl_8035D470_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D47C_Pool {
-    char s_000[28];
-} lbl_8035D47C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D498_Pool {
-    char s_000[20];
-} lbl_8035D498_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D4BC_Pool {
-    char s_000[16];
-} lbl_8035D4BC_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D4E0_Pool {
-    char s_000[16];
-} lbl_8035D4E0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D504_Pool {
-    char s_000[12];
-} lbl_8035D504_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D510_Pool {
-    char s_000[12];
-} lbl_8035D510_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D52C_Pool {
-    char s_000[60];
-} lbl_8035D52C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D594_Pool {
-    char s_000[76];
-} lbl_8035D594_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D624_Pool {
-    char s_000[68];
-} lbl_8035D624_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D6A8_Pool {
-    char s_000[12];
-} lbl_8035D6A8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D6C0_Pool {
-    char s_000[16];
-} lbl_8035D6C0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D6E0_Pool {
-    char s_000[12];
-} lbl_8035D6E0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D700_Pool {
-    char s_000[12];
-} lbl_8035D700_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D718_Pool {
-    char s_000[16];
-} lbl_8035D718_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D734_Pool {
-    char s_000[12];
-} lbl_8035D734_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D740_Pool {
-    char s_000[36];
-} lbl_8035D740_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D778_Pool {
-    char s_000[32];
-} lbl_8035D778_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D7B4_Pool {
-    char s_000[36];
-} lbl_8035D7B4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D7E8_Pool {
-    char s_000[36];
-} lbl_8035D7E8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D83C_Pool {
-    char s_000[24];
-} lbl_8035D83C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D870_Pool {
-    char s_000[24];
-} lbl_8035D870_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D894_Pool {
-    char s_000[40];
-} lbl_8035D894_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D8E4_Pool {
-    char s_000[36];
-} lbl_8035D8E4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D91C_Pool {
-    char s_000[40];
-} lbl_8035D91C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D958_Pool {
-    char s_000[40];
-} lbl_8035D958_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D99C_Pool {
-    char s_000[24];
-} lbl_8035D99C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D9C0_Pool {
-    char s_000[32];
-} lbl_8035D9C0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035D9E0_Pool {
-    char s_000[36];
-} lbl_8035D9E0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DA04_Pool {
-    char s_000[36];
-} lbl_8035DA04_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DA28_Pool {
-    char s_000[40];
-} lbl_8035DA28_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DA50_Pool {
-    char s_000[32];
-} lbl_8035DA50_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DA70_Pool {
-    char s_000[40];
-} lbl_8035DA70_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DA98_Pool {
-    char s_000[40];
-} lbl_8035DA98_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DAC0_Pool {
-    char s_000[24];
-} lbl_8035DAC0_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DAD8_Pool {
-    char s_000[28];
-} lbl_8035DAD8_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DAF4_Pool {
-    char s_000[32];
-} lbl_8035DAF4_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DB14_Pool {
-    char s_000[40];
-} lbl_8035DB14_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DB3C_Pool {
-    char s_000[32];
-} lbl_8035DB3C_Pool;
-
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct lbl_8035DB5C_Pool {
-    char s_000[36];
-} lbl_8035DB5C_Pool;
-
 
 /* decl: CourseTexTables */
 /* element type read off the values (all small integers), not from code */
@@ -876,547 +29,183 @@ const int CourseTables_rodata_8035C6B8[3] = {
 const Entry1C CourseTables_rodata_8035C6C4[1] = {
     { { 0, 0, 0, 0, 0, 0, 1065353216 } }
 };
-const lbl_8035C6E0_Pool lbl_8035C6E0 = {
-    "プレイヤー1"
+/* Japanese and English text of every course, cup, character and message
+ * label (.data); the fallback is the empty string (.sdata2). */
+const char g_emptyString[] = "";
+const char *g_langTexts[0xA0][2] = {
+    { "プレイヤー1", "player1" },
+    { "プレイヤー2", "player2" },
+    { "プレイヤー3", "player3" },
+    { "プレイヤー4", "player4" },
+    { "マリオ", "MARIO" },
+    { "ルイージ", "LUIGI" },
+    { "ワリオ", "WARIO" },
+    { "ピーチ", "PEACH" },
+    { "クッパ", "BOWSER" },
+    { "キノピオ", "TOAD" },
+    { "ドンキーコング", "DONKEY KONG" },
+    { "ヨッシー", "YOSHI" },
+    { "パックマン", "PAC-MAN" },
+    { "ミズパックマン", "Ms.PAC-MAN" },
+    { "アカベイ", "BLINKY" },
+    { "ワルイージ", "WALUIGI" },
+    { "まめっち", "MAMETCHI" },
+    { "ラウンド１", "Round1" },
+    { "ラウンド２", "Round2" },
+    { "ラウンド３", "Round3" },
+    { "ラウンド４", "Round4" },
+    { "ラウンド１", "Round1" },
+    { "ラウンド２", "Round2" },
+    { "ラウンド３", "Round3" },
+    { "ラウンド４", "Round4" },
+    { "マリオカップ", "MARIO CUP" },
+    { "DKカップ", "DK CUP" },
+    { "ワリオカップ", "WARIO CUP" },
+    { "パックマンカップ", "PAC-MAN CUP" },
+    { "クッパカップ", "BOWSER CUP" },
+    { "レインボーカップ", "RAINBOW CUP" },
+    { "ヨッシーカップ", "YOSHI CUP" },
+    { "ワルイージカップ", "WALUIGI CUP" },
+    { "マリオステージ", "MARIO STAGE" },
+    { "DKステージ", "DK STAGE" },
+    { "ワリオステージ", "WARIO STAGE" },
+    { "パックマンステージ", "PAC-MAN STAGE" },
+    { "クッパステージ", "BOWSER STAGE" },
+    { "レインボーステージ", "RAINBOW STAGE" },
+    { "ヨッシーステージ", "YOSHI STAGE" },
+    { "ワルイージステージ", "WALUIGI STAGE" },
+    { "マリオハイウェイ", "MARIO HIGHWAY" },
+    { "DKジャングル", "DK JUNGLE" },
+    { "ダイヤモンドシティ", "DIAMOND CITY" },
+    { "パックマウンテン", "PAC MOUNTAIN" },
+    { "クッパキャッスル", "BOWSER'S CASTLE" },
+    { "レインボーコースター", "RAINBOW COASTER" },
+    { "ヨッシーパーク　１", "YOSHI PARK 1" },
+    { "スタジアムアリーナ", "ARENA STADIUM" },
+    { "マリオビーチ", "MARIO BEACH" },
+    { "バナナン遺跡", "BANANAN RUINS" },
+    { "スノーパニック", "SNOW PANIC" },
+    { "パックラビリンス", "PAC LABYRINTH" },
+    { "キャッスルウォール", "CASTLE WALL" },
+    { "レインボーダウンヒル", "RAINBOW DOWNHILL" },
+    { "ヨッシーパーク　２", "YOSHI PARK 2" },
+    { "ワルイージスタジアム", "WALUIGI STADIUM" },
+    { "逆走", "REVERSE" },
+    { "順位", "Ranking" },
+    { "%2d位/50位", "%2d/50" },
+    { "筐体レコードタイム", "Cabinet Record Time" },
+    { "筐体レコードタイム", "Cabinet Record Time" },
+    { "筐体レコードタイムを更新しました！", "A new game record !" },
+    { "自己タイム", "Your Time" },
+    { "自己レコード", "Your Record Time" },
+    { "自己レコードタイムを更新しました！", "A new player record !" },
+    { "ランキングパスワード", "Ranking Password" },
+    { "スタッフゴーストが出現するようになりました！", "Staff ghost car is available !" },
+    { "名前", "Name" },
+    { "称号", "Rank" },
+    { "キャラクター", "Character" },
+    { "ドライバー", "Driver" },
+    { "カード更新まで", "Card Life" },
+    { "残り%02d回", "%02dgames" },
+    { "BGM音量", "BGM volume" },
+    { "設定を変更しました！", "Setting adjusted !" },
+    { "優勝賞品", "Winner's prize" },
+    { "新しいアイテムを手に入れました！", "You've got a new item !" },
+    { "優勝した%sには賞品が贈られました！", "Winner %s got a prize !" },
+    { "挑戦する", g_emptyString },
+    { "挑戦しない", g_emptyString },
+    { "新しい称号に書きかえますか？", "Do you want to rewrite the new rank?" },
+    { "現在の称号", "Current rank" },
+    { "はい", "YES" },
+    { "いいえ", "NO" },
+    { "%sを全てクリアしたあなたに", "You have cleared %s !" },
+    { "大会運営委員会から", "The GP committee formally invites you to the" },
+    { "チャレンジゲームへの招待状", "Challenge stage" },
+    { "が届きました！", "." },
+    { "大会運営委員会から", "The GP committee formally" },
+    { "チャレンジゲームへの招待状", "invites you to the " },
+    { "が届きました！", "Challenge stage" },
+    { "%sを制覇しました！", "%s completed !" },
+    { "%s専用アイテムをゲット！", "Get %s item! " },
+    { "新しいアイテムをゲット！", "Get new item!" },
+    { "%sのフレームをゲット！", "Get %s Frame!" },
+    { "写真撮影のときに選択できます。", "Selectable during photography" },
+    { "%sの", "Get %s original kart!" },
+    { "専用カートをゲット！", " " },
+    { "%sの専用カートを", "Get %s power up parts!" },
+    { "チューンナップしました！", " " },
+    { "対戦キャンセルボタンで、", "Hold the Versus Cancel button" },
+    { "視点変更できるようになりました。", "to change view point." },
+    { "%dコイン獲得！", "Get %d coin(s)!" },
+    { "次の賞品まで", "(英語)次の賞品まで" },
+    { "あと", "(英語)あと" },
+    { "%dコイン！", "(英語)%dコイン！" },
+    { "全てのアイテムを取得しました。", "(英語)全てのアイテムを取得しました。" },
+    { "マリオコインかくとく数", "MARIO COIN received" },
+    { "パーフェクトボーナス", "Perfect!" },
+    { "順位ボーナス", "Ranking bonus" },
+    { "チャレンジゲームボーナス", "Challenge game bonus" },
+    { "タイムボーナス", "Time bonus" },
+    { "ゴーストクリアボーナス", "Ghost clear bonus" },
+    { "パーフェクト！", "Perfect!" },
+    { "合計", "Total" },
+    { "他の参加者を待っています。しばらくお待ちください。", "Waiting for other challenger.Please wait!" },
+    { "今回のタイムのパスワードを記録しますか？", "Do you want to save your time record?" },
+    { "基本データ", " " },
+    { "%dプレイ", "%dgames" },
+    { "%d枚", "%dcoins" },
+    { "ページ", g_emptyString },
+    { "名前", "Name" },
+    { "カード更新まで", "Card life" },
+    { "マリオコイン", "MARIO COIN" },
+    { "称号", "Rank" },
+    { "アイテム獲得数", "Number of items received" },
+    { "%d/%d個中", "%d/%d" },
+    { "スペシャルアイテム獲得数", "Number of items received" },
+    { "グランプリモード", "Grand Prix Mode" },
+    { "対戦レース成績", "Versus race results" },
+    { "対戦レース数", "Versus race count" },
+    { "%dレース", "%d" },
+    { "優勝回数", "Number of Wins" },
+    { "%d回", "%d" },
+    { "このカードはマリオカートアーケードグランプリ1のカードです。", "This card is a MARIOKART ARCADE GP card." },
+    { "マリオカートアーケードグランプリ2のデータに書きかえますか？書きかえた場合", "Do you want to rewrite this card to MARIOKART ARCADE GP2? If you " },
+    { "マリオカートアーケードグランプリ1でこのカードは使えなくなります。", "rewrite this card, you cannot play MARIOKART ARCADE GP with it." },
+    { "マリオコインかくとく数", "MARIO COIN received" },
+    { "合計コイン", "Total coin" },
+    { "飛んだきょり", "Total length" },
+    { "退治した数", "Number of beat down" },
+    { "のこり時間", "Time left" },
+    { "こわした柱の数", "Destroyed" },
+    { "枚", g_emptyString },
+    { "メートル", "meter" },
+    { "匹", g_emptyString },
+    { "秒", "sec" },
+    { "/4本", "/4 pole" },
+    { "とにかく走りやすい初心者向けカート", "Easy control kart" },
+    { "加速バツグンの初級者向けカート", "Strong acceleration kart" },
+    { "バランスに優れた中級者向けカート", "Balanced kart" },
+    { "速いけどクセのある上級者向けカート", "High speed,yet tricky advanced player's kart" },
+    { "係員を呼んでください。", "Please call an attendant." },
+    { "カードが詰まりました。", "Card jam." },
+    { "リーダライタの接続を確認してください。", "Please confirm card R/W connections." },
+    { "リーダライタに異常が発生しました。", "Card writer error." },
+    { "データを正しく保存できませんでした。", "Data save failure" },
+    { "データを正しく印字できませんでした。", "Card printing has failed" },
+    { "カードがありません。", "Card Empty" }
 };
-const lbl_8035C6EC_Pool lbl_8035C6EC = {
-    "プレイヤー2"
-};
-const lbl_8035C6F8_Pool lbl_8035C6F8 = {
-    "プレイヤー3"
-};
-const lbl_8035C704_Pool lbl_8035C704 = {
-    "プレイヤー4"
-};
-const lbl_8035C710_Pool lbl_8035C710 = {
-    "ルイージ"
-};
-const lbl_8035C71C_Pool lbl_8035C71C = {
-    "キノピオ"
-};
-const lbl_8035C728_Pool lbl_8035C728 = {
-    "ドンキーコング"
-};
-const char lbl_8035C738[] = "DONKEY KONG";
-const lbl_8035C744_Pool lbl_8035C744 = {
-    "ヨッシー"
-};
-const lbl_8035C750_Pool lbl_8035C750 = {
-    "パックマン"
-};
-const lbl_8035C75C_Pool lbl_8035C75C = {
-    "ミズパックマン"
-};
-const char lbl_8035C76C[] = "Ms.PAC-MAN";
-const lbl_8035C778_Pool lbl_8035C778 = {
-    "アカベイ"
-};
-const lbl_8035C784_Pool lbl_8035C784 = {
-    "ワルイージ"
-};
-const lbl_8035C790_Pool lbl_8035C790 = {
-    "まめっち"
-};
-const char lbl_8035C79C[] = "MAMETCHI";
-const lbl_8035C7A8_Pool lbl_8035C7A8 = {
-    "ラウンド１"
-};
-const lbl_8035C7B4_Pool lbl_8035C7B4 = {
-    "ラウンド２"
-};
-const lbl_8035C7C0_Pool lbl_8035C7C0 = {
-    "ラウンド３"
-};
-const lbl_8035C7CC_Pool lbl_8035C7CC = {
-    "ラウンド４"
-};
-const lbl_8035C7D8_Pool lbl_8035C7D8 = {
-    "マリオカップ"
-};
-const char lbl_8035C7E8[] = "MARIO CUP";
 /* text only: a string pool (strings back to back, the code points into it) */
-const char lbl_8035C7F4[12] =
-    "DKカップ";
-const lbl_8035C800_Pool lbl_8035C800 = {
-    "ワリオカップ"
-};
-const char lbl_8035C810[] = "WARIO CUP";
-const lbl_8035C81C_Pool lbl_8035C81C = {
-    "パックマンカップ"
-};
-const char lbl_8035C830[] = "PAC-MAN CUP";
-const lbl_8035C83C_Pool lbl_8035C83C = {
-    "クッパカップ"
-};
-const char lbl_8035C84C[] = "BOWSER CUP";
-const lbl_8035C858_Pool lbl_8035C858 = {
-    "レインボーカップ"
-};
-const char lbl_8035C86C[] = "RAINBOW CUP";
-const lbl_8035C878_Pool lbl_8035C878 = {
-    "ヨッシーカップ"
-};
-const char lbl_8035C888[] = "YOSHI CUP";
-const lbl_8035C894_Pool lbl_8035C894 = {
-    "ワルイージカップ"
-};
-const char lbl_8035C8A8[] = "WALUIGI CUP";
-const lbl_8035C8B4_Pool lbl_8035C8B4 = {
-    "マリオステージ"
-};
-const char lbl_8035C8C4[] = "MARIO STAGE";
 /* text only: a string pool (strings back to back, the code points into it) */
-const char lbl_8035C8D0[12] =
-    "DKステージ";
-const char lbl_8035C8DC[] = "DK STAGE";
-const lbl_8035C8E8_Pool lbl_8035C8E8 = {
-    "ワリオステージ"
-};
-const char lbl_8035C8F8[] = "WARIO STAGE";
-const lbl_8035C904_Pool lbl_8035C904 = {
-    "パックマンステージ"
-};
-const char lbl_8035C918[] = "PAC-MAN STAGE";
-const lbl_8035C928_Pool lbl_8035C928 = {
-    "クッパステージ"
-};
-const char lbl_8035C938[] = "BOWSER STAGE";
-const lbl_8035C948_Pool lbl_8035C948 = {
-    "レインボーステージ"
-};
-const char lbl_8035C95C[] = "RAINBOW STAGE";
-const lbl_8035C96C_Pool lbl_8035C96C = {
-    "ヨッシーステージ"
-};
-const char lbl_8035C980[] = "YOSHI STAGE";
-const lbl_8035C98C_Pool lbl_8035C98C = {
-    "ワルイージステージ"
-};
-const char lbl_8035C9A0[] = "WALUIGI STAGE";
-const lbl_8035C9B0_Pool lbl_8035C9B0 = {
-    "マリオハイウェイ"
-};
-const char lbl_8035C9C4[] = "MARIO HIGHWAY";
-const lbl_8035C9D4_Pool lbl_8035C9D4 = {
-    "DKジャングル"
-};
-const char lbl_8035C9E4[] = "DK JUNGLE";
-const lbl_8035C9F0_Pool lbl_8035C9F0 = {
-    "ダイヤモンドシティ"
-};
-const char lbl_8035CA04[] = "DIAMOND CITY";
-const lbl_8035CA14_Pool lbl_8035CA14 = {
-    "パックマウンテン"
-};
-const char lbl_8035CA28[] = "PAC MOUNTAIN";
-const lbl_8035CA38_Pool lbl_8035CA38 = {
-    "クッパキャッスル"
-};
-const char lbl_8035CA4C[] = "BOWSER'S CASTLE";
-const lbl_8035CA5C_Pool lbl_8035CA5C = {
-    "レインボーコースター"
-};
-const char lbl_8035CA74[] = "RAINBOW COASTER";
-const lbl_8035CA84_Pool lbl_8035CA84 = {
-    "ヨッシーパーク　１"
-};
-const char lbl_8035CA98[] = "YOSHI PARK 1";
-const lbl_8035CAA8_Pool lbl_8035CAA8 = {
-    "スタジアムアリーナ"
-};
-const char lbl_8035CABC[] = "ARENA STADIUM";
-const lbl_8035CACC_Pool lbl_8035CACC = {
-    "マリオビーチ"
-};
-const char lbl_8035CADC[] = "MARIO BEACH";
-const lbl_8035CAE8_Pool lbl_8035CAE8 = {
-    "バナナン遺跡"
-};
-const char lbl_8035CAF8[] = "BANANAN RUINS";
-const lbl_8035CB08_Pool lbl_8035CB08 = {
-    "スノーパニック"
-};
-const char lbl_8035CB18[] = "SNOW PANIC";
-const lbl_8035CB24_Pool lbl_8035CB24 = {
-    "パックラビリンス"
-};
-const char lbl_8035CB38[] = "PAC LABYRINTH";
-const lbl_8035CB48_Pool lbl_8035CB48 = {
-    "キャッスルウォール"
-};
-const char lbl_8035CB5C[] = "CASTLE WALL";
-const lbl_8035CB68_Pool lbl_8035CB68 = {
-    "レインボーダウンヒル"
-};
-const char lbl_8035CB80[] = "RAINBOW DOWNHILL";
-const lbl_8035CB94_Pool lbl_8035CB94 = {
-    "ヨッシーパーク　２"
-};
-const char lbl_8035CBA8[] = "YOSHI PARK 2";
-const lbl_8035CBB8_Pool lbl_8035CBB8 = {
-    "ワルイージスタジアム"
-};
-const char lbl_8035CBD0[] = "WALUIGI STADIUM";
 /* text only: a string pool (strings back to back, the code points into it) */
-const char lbl_8035CBE0[12] =
-    "%2d位/50位";
-const lbl_8035CBEC_Pool lbl_8035CBEC = {
-    "筐体レコードタイム"
-};
-const char lbl_8035CC00[] = "Cabinet Record Time";
-const lbl_8035CC14_Pool lbl_8035CC14 = {
-    "筐体レコードタイムを更新しました！"
-};
-const char lbl_8035CC38[] = "A new game record !";
-const lbl_8035CC4C_Pool lbl_8035CC4C = {
-    "自己タイム"
-};
-const char lbl_8035CC58[] = "Your Time";
-const lbl_8035CC64_Pool lbl_8035CC64 = {
-    "自己レコード"
-};
-const char lbl_8035CC74[] = "Your Record Time";
-const lbl_8035CC88_Pool lbl_8035CC88 = {
-    "自己レコードタイムを更新しました！"
-};
-const char lbl_8035CCAC[] = "A new player record !";
-const lbl_8035CCC4_Pool lbl_8035CCC4 = {
-    "ランキングパスワード"
-};
-const char lbl_8035CCDC[] = "Ranking Password";
-const lbl_8035CCF0_Pool lbl_8035CCF0 = {
-    "スタッフゴーストが出現するようになりました！"
-};
-const char lbl_8035CD20[] = "Staff ghost car is available !";
-const lbl_8035CD40_Pool lbl_8035CD40 = {
-    "キャラクター"
-};
-const char lbl_8035CD50[] = "Character";
-const lbl_8035CD5C_Pool lbl_8035CD5C = {
-    "ドライバー"
-};
-const lbl_8035CD68_Pool lbl_8035CD68 = {
-    "カード更新まで"
-};
-const char lbl_8035CD78[] = "Card Life";
-const lbl_8035CD84_Pool lbl_8035CD84 = {
-    "残り%02d回"
-};
-const char lbl_8035CD90[] = "%02dgames";
-const char lbl_8035CD9C[] = "BGM volume";
-const lbl_8035CDA8_Pool lbl_8035CDA8 = {
-    "設定を変更しました！"
-};
-const char lbl_8035CDC0[] = "Setting adjusted !";
-const lbl_8035CDD4_Pool lbl_8035CDD4 = {
-    "優勝賞品"
-};
-const char lbl_8035CDE0[] = "Winner's prize";
-const lbl_8035CDF0_Pool lbl_8035CDF0 = {
-    "新しいアイテムを手に入れました！"
-};
-const char lbl_8035CE14[] = "You've got a new item !";
-const lbl_8035CE2C_Pool lbl_8035CE2C = {
-    "優勝した%sには賞品が贈られました！"
-};
-const char lbl_8035CE50[] = "Winner %s got a prize !";
-const lbl_8035CE68_Pool lbl_8035CE68 = {
-    "挑戦する"
-};
-const lbl_8035CE74_Pool lbl_8035CE74 = {
-    "挑戦しない"
-};
-const lbl_8035CE80_Pool lbl_8035CE80 = {
-    "新しい称号に書きかえますか？"
-};
-const char lbl_8035CEA0[] = "Do you want to rewrite the new rank?";
-const lbl_8035CEC8_Pool lbl_8035CEC8 = {
-    "現在の称号"
-};
-const char lbl_8035CED4[] = "Current rank";
-const lbl_8035CEE4_Pool lbl_8035CEE4 = {
-    "%sを全てクリアしたあなたに"
-};
-const char lbl_8035CF00[] = "You have cleared %s !";
-const lbl_8035CF18_Pool lbl_8035CF18 = {
-    "大会運営委員会から"
-};
-const char lbl_8035CF2C[] = "The GP committee formally invites you to the";
-const lbl_8035CF5C_Pool lbl_8035CF5C = {
-    "チャレンジゲームへの招待状"
-};
-const char lbl_8035CF78[] = "Challenge stage";
-const lbl_8035CF88_Pool lbl_8035CF88 = {
-    "が届きました！"
-};
-const char lbl_8035CF98[] = "The GP committee formally";
-const char lbl_8035CFB4[] = "invites you to the ";
-const lbl_8035CFC8_Pool lbl_8035CFC8 = {
-    "%sを制覇しました！"
-};
-const char lbl_8035CFDC[] = "%s completed !";
-const lbl_8035CFEC_Pool lbl_8035CFEC = {
-    "%s専用アイテムをゲット！"
-};
-const char lbl_8035D008[] = "Get %s item! ";
-const lbl_8035D018_Pool lbl_8035D018 = {
-    "新しいアイテムをゲット！"
-};
-const char lbl_8035D034[] = "Get new item!";
-const lbl_8035D044_Pool lbl_8035D044 = {
-    "%sのフレームをゲット！"
-};
-const char lbl_8035D05C[] = "Get %s Frame!";
-const lbl_8035D06C_Pool lbl_8035D06C = {
-    "写真撮影のときに選択できます。"
-};
-const char lbl_8035D08C[] = "Selectable during photography";
-const char lbl_8035D0AC[] = "Get %s original kart!";
-const lbl_8035D0C4_Pool lbl_8035D0C4 = {
-    "専用カートをゲット！"
-};
-const lbl_8035D0DC_Pool lbl_8035D0DC = {
-    "%sの専用カートを"
-};
-const char lbl_8035D0F0[] = "Get %s power up parts!";
-const lbl_8035D108_Pool lbl_8035D108 = {
-    "チューンナップしました！"
-};
-const lbl_8035D124_Pool lbl_8035D124 = {
-    "対戦キャンセルボタンで、"
-};
-const char lbl_8035D140[] = "Hold the Versus Cancel button";
-const lbl_8035D160_Pool lbl_8035D160 = {
-    "視点変更できるようになりました。"
-};
-const char lbl_8035D184[] = "to change view point.";
-const lbl_8035D19C_Pool lbl_8035D19C = {
-    "%dコイン獲得！"
-};
-const char lbl_8035D1AC[] = "Get %d coin(s)!";
-const lbl_8035D1BC_Pool lbl_8035D1BC = {
-    "次の賞品まで"
-};
-const lbl_8035D1CC_Pool lbl_8035D1CC = {
-    "(英語)次の賞品まで"
-};
-const lbl_8035D1E0_Pool lbl_8035D1E0 = {
-    "(英語)あと"
-};
-const lbl_8035D1EC_Pool lbl_8035D1EC = {
-    "%dコイン！"
-};
-const lbl_8035D1F8_Pool lbl_8035D1F8 = {
-    "(英語)%dコイン！"
-};
-const lbl_8035D20C_Pool lbl_8035D20C = {
-    "全てのアイテムを取得しました。"
-};
-const lbl_8035D22C_Pool lbl_8035D22C = {
-    "(英語)全てのアイテムを取得しました。"
-};
-const lbl_8035D254_Pool lbl_8035D254 = {
-    "マリオコインかくとく数"
-};
-const char lbl_8035D26C[] = "MARIO COIN received";
-const lbl_8035D280_Pool lbl_8035D280 = {
-    "パーフェクトボーナス"
-};
-const char lbl_8035D298[] = "Perfect!";
-const lbl_8035D2A4_Pool lbl_8035D2A4 = {
-    "順位ボーナス"
-};
-const char lbl_8035D2B4[] = "Ranking bonus";
-const lbl_8035D2C4_Pool lbl_8035D2C4 = {
-    "チャレンジゲームボーナス"
-};
-const char lbl_8035D2E0[] = "Challenge game bonus";
-const lbl_8035D2F8_Pool lbl_8035D2F8 = {
-    "タイムボーナス"
-};
-const char lbl_8035D308[] = "Time bonus";
-const lbl_8035D314_Pool lbl_8035D314 = {
-    "ゴーストクリアボーナス"
-};
-const char lbl_8035D32C[] = "Ghost clear bonus";
-const lbl_8035D340_Pool lbl_8035D340 = {
-    "パーフェクト！"
-};
-const lbl_8035D350_Pool lbl_8035D350 = {
-    "他の参加者を待っています。しばらくお待ちください。"
-};
-const char lbl_8035D384[] = "Waiting for other challenger.Please wait!";
-const lbl_8035D3B0_Pool lbl_8035D3B0 = {
-    "今回のタイムのパスワードを記録しますか？"
-};
-const char lbl_8035D3DC[] = "Do you want to save your time record?";
-const lbl_8035D404_Pool lbl_8035D404 = {
-    "基本データ"
-};
-const lbl_8035D410_Pool lbl_8035D410 = {
-    "%dプレイ"
-};
-const char lbl_8035D41C[] = "Card life";
-const lbl_8035D428_Pool lbl_8035D428 = {
-    "マリオコイン"
-};
-const char lbl_8035D438[] = "MARIO COIN";
-const lbl_8035D444_Pool lbl_8035D444 = {
-    "アイテム獲得数"
-};
-const char lbl_8035D454[] = "Number of items received";
-const lbl_8035D470_Pool lbl_8035D470 = {
-    "%d/%d個中"
-};
-const lbl_8035D47C_Pool lbl_8035D47C = {
-    "スペシャルアイテム獲得数"
-};
-const lbl_8035D498_Pool lbl_8035D498 = {
-    "グランプリモード"
-};
-const char lbl_8035D4AC[] = "Grand Prix Mode";
-const lbl_8035D4BC_Pool lbl_8035D4BC = {
-    "対戦レース成績"
-};
-const char lbl_8035D4CC[] = "Versus race results";
-const lbl_8035D4E0_Pool lbl_8035D4E0 = {
-    "対戦レース数"
-};
-const char lbl_8035D4F0[] = "Versus race count";
-const lbl_8035D504_Pool lbl_8035D504 = {
-    "%dレース"
-};
-const lbl_8035D510_Pool lbl_8035D510 = {
-    "優勝回数"
-};
-const char lbl_8035D51C[] = "Number of Wins";
-const lbl_8035D52C_Pool lbl_8035D52C = {
-    "このカードはマリオカートアーケードグランプリ1のカードです。"
-};
-const char lbl_8035D568[] = "This card is a MARIOKART ARCADE GP card.";
-const lbl_8035D594_Pool lbl_8035D594 = {
-    "マリオカートアーケードグランプリ2のデータに書きかえますか？書きかえた場合"
-};
-const char lbl_8035D5E0[] = "Do you want to rewrite this card to MARIOKART ARCADE GP2? If you ";
-const lbl_8035D624_Pool lbl_8035D624 = {
-    "マリオカートアーケードグランプリ1でこのカードは使えなくなります。"
-};
-const char lbl_8035D668[] = "rewrite this card, you cannot play MARIOKART ARCADE GP with it.";
-const lbl_8035D6A8_Pool lbl_8035D6A8 = {
-    "合計コイン"
-};
-const char lbl_8035D6B4[] = "Total coin";
-const lbl_8035D6C0_Pool lbl_8035D6C0 = {
-    "飛んだきょり"
-};
-const char lbl_8035D6D0[] = "Total length";
-const lbl_8035D6E0_Pool lbl_8035D6E0 = {
-    "退治した数"
-};
-const char lbl_8035D6EC[] = "Number of beat down";
-const lbl_8035D700_Pool lbl_8035D700 = {
-    "のこり時間"
-};
-const char lbl_8035D70C[] = "Time left";
-const lbl_8035D718_Pool lbl_8035D718 = {
-    "こわした柱の数"
-};
-const char lbl_8035D728[] = "Destroyed";
-const lbl_8035D734_Pool lbl_8035D734 = {
-    "メートル"
-};
-const lbl_8035D740_Pool lbl_8035D740 = {
-    "とにかく走りやすい初心者向けカート"
-};
-const char lbl_8035D764[] = "Easy control kart";
-const lbl_8035D778_Pool lbl_8035D778 = {
-    "加速バツグンの初級者向けカート"
-};
-const char lbl_8035D798[] = "Strong acceleration kart";
-const lbl_8035D7B4_Pool lbl_8035D7B4 = {
-    "バランスに優れた中級者向けカート"
-};
-const char lbl_8035D7D8[] = "Balanced kart";
-const lbl_8035D7E8_Pool lbl_8035D7E8 = {
-    "速いけどクセのある上級者向けカート"
-};
-const char lbl_8035D80C[] = "High speed,yet tricky advanced player's kart";
-const lbl_8035D83C_Pool lbl_8035D83C = {
-    "係員を呼んでください。"
-};
-const char lbl_8035D854[] = "Please call an attendant.";
-const lbl_8035D870_Pool lbl_8035D870 = {
-    "カードが詰まりました。"
-};
-const char lbl_8035D888[] = "Card jam.";
-const lbl_8035D894_Pool lbl_8035D894 = {
-    "リーダライタの接続を確認してください。"
-};
-const char lbl_8035D8BC[] = "Please confirm card R/W connections.";
-const lbl_8035D8E4_Pool lbl_8035D8E4 = {
-    "リーダライタに異常が発生しました。"
-};
-const char lbl_8035D908[] = "Card writer error.";
-const lbl_8035D91C_Pool lbl_8035D91C = {
-    "データを正しく保存できませんでした。"
-};
-const char lbl_8035D944[] = "Data save failure";
-const lbl_8035D958_Pool lbl_8035D958 = {
-    "データを正しく印字できませんでした。"
-};
-const char lbl_8035D980[] = "Card printing has failed";
-const lbl_8035D99C_Pool lbl_8035D99C = {
-    "カードがありません。"
-};
-const char lbl_8035D9B4[] = "Card Empty";
-const lbl_8035D9C0_Pool lbl_8035D9C0 = {
-    "巨大スイカをゴールまで運ぼう！"
-};
-const lbl_8035D9E0_Pool lbl_8035D9E0 = {
-    "距離に応じてマリオコインをゲット！"
-};
-const lbl_8035DA04_Pool lbl_8035DA04 = {
-    "ノコノコをハンマーで退治しよう！"
-};
-const lbl_8035DA28_Pool lbl_8035DA28 = {
-    "退治した数だけマリオコインをゲット！"
-};
-const lbl_8035DA50_Pool lbl_8035DA50 = {
-    "バック走行でゴールをめざそう！"
-};
-const lbl_8035DA70_Pool lbl_8035DA70 = {
-    "タイムに応じてマリオコインをゲット！"
-};
-const lbl_8035DA98_Pool lbl_8035DA98 = {
-    "ワナをジャンプでよけてゴールをめざせ！"
-};
-const lbl_8035DAC0_Pool lbl_8035DAC0 = {
-    "炎をジャンプでよけ、"
-};
-const lbl_8035DAD8_Pool lbl_8035DAD8 = {
-    "4本の柱をミサイルで壊そう！"
-};
-const lbl_8035DAF4_Pool lbl_8035DAF4 = {
-    "ロボマリオより先にゴールしろ！"
-};
-const lbl_8035DB14_Pool lbl_8035DB14 = {
-    "ロボマリオに勝てばマリオコインゲット！"
-};
-const lbl_8035DB3C_Pool lbl_8035DB3C = {
-    "コインをたくさんあつめよう！"
-};
-const lbl_8035DB5C_Pool lbl_8035DB5C = {
-    "コイン5枚でマリオコイン1枚ゲット！"
-};
 const CourseTexRow lbl_8035DBA0[8] = {
-    { 0x1, { (void *)&lbl_8035D9C0, (void *)&lbl_8035D9E0, 0, 0, 0 } },
-    { 0x1, { (void *)&lbl_8035DA04, (void *)&lbl_8035DA28, 0, 0, 0 } },
-    { 0x1, { (void *)&lbl_8035DA50, (void *)&lbl_8035DA70, 0, 0, 0 } },
-    { 0x1, { (void *)&lbl_8035DA98, (void *)&lbl_8035DA70, 0, 0, 0 } },
-    { 0x1, { (void *)&lbl_8035DAC0, (void *)&lbl_8035DAD8, 0, 0, 0 } },
-    { 0x2, { (void *)&lbl_8035DAF4, (void *)&lbl_8035DB14, 0, 0, 0 } },
-    { 0x1, { (void *)&lbl_8035DB3C, (void *)&lbl_8035DB5C, 0, 0, 0 } },
-    { 0x1, { (void *)"ジャンプ台で勢いよくジャンプ！", (void *)&lbl_8035D9E0, 0, 0, 0 } }
+    { 0x1, { (void *)"巨大スイカをゴールまで運ぼう！", (void *)"距離に応じてマリオコインをゲット！", 0, 0, 0 } },
+    { 0x1, { (void *)"ノコノコをハンマーで退治しよう！", (void *)"退治した数だけマリオコインをゲット！", 0, 0, 0 } },
+    { 0x1, { (void *)"バック走行でゴールをめざそう！", (void *)"タイムに応じてマリオコインをゲット！", 0, 0, 0 } },
+    { 0x1, { (void *)"ワナをジャンプでよけてゴールをめざせ！", (void *)"タイムに応じてマリオコインをゲット！", 0, 0, 0 } },
+    { 0x1, { (void *)"炎をジャンプでよけ、", (void *)"4本の柱をミサイルで壊そう！", 0, 0, 0 } },
+    { 0x2, { (void *)"ロボマリオより先にゴールしろ！", (void *)"ロボマリオに勝てばマリオコインゲット！", 0, 0, 0 } },
+    { 0x1, { (void *)"コインをたくさんあつめよう！", (void *)"コイン5枚でマリオコイン1枚ゲット！", 0, 0, 0 } },
+    { 0x1, { (void *)"ジャンプ台で勢いよくジャンプ！", (void *)"距離に応じてマリオコインをゲット！", 0, 0, 0 } }
 };
 const CourseTexRow lbl_8035DE44[8] = {
     { 0x3, { (void *)"Roll giant watermelon", (void *)"to the goal! Get Mario", (void *)"coin by the distance!", 0, 0 } },
@@ -1432,11 +221,11 @@ const CourseTexRow lbl_8035E020[8] = {
     { 0x3, { (void *)"Roll the giant", (void *)"watermelon to goal", (void *)"within %d seconds!", 0, 0 } },
     { 0x3, { (void *)"Beat down %d KOOPAS", (void *)"using a hammer within", (void *)"%d seconds.", 0, 0 } },
     { 0x2, { (void *)"Reach the Goal", (void *)"driving backward ", (void *)"within %d seconds.", 0, 0 } },
-    { 0x3, { (void *)"Jump over MONSTERS", (void *)"within %d seconds.", (void *)&lbl_806D74C0, 0, 0 } },
+    { 0x3, { (void *)"Jump over MONSTERS", (void *)"within %d seconds.", (void *)g_emptyString, 0, 0 } },
     { 0x3, { (void *)"Leap the flames", (void *)"and destroy the poles", (void *)"4 times with missiles.", 0, 0 } },
     { 0x4, { (void *)"Reach the goal faster", (void *)"than Robo Mario! Watch", (void *)"for missile attacks.", 0, 0 } },
-    { 0x5, { (void *)"Collect %d coins", (void *)"within %d seconds.", (void *)&lbl_806D74C0, 0, 0 } },
-    { 0x6, { (void *)"Run up and jump", (void *)"%d meters!", (void *)&lbl_806D74C0, 0, 0 } }
+    { 0x5, { (void *)"Collect %d coins", (void *)"within %d seconds.", (void *)g_emptyString, 0, 0 } },
+    { 0x6, { (void *)"Run up and jump", (void *)"%d meters!", (void *)g_emptyString, 0, 0 } }
 };
 const int CourseTables_rodata_8035E0E0[8][2] = {
     { -1, -1 },
@@ -1750,389 +539,7 @@ const int g_charaIconIds[13] = {
 
 
 
-extern char lbl_806D74C4[];
-extern char lbl_806D74CC[];
-extern char lbl_806D74D4[];
-extern char lbl_806D74DC[];
-extern char lbl_806D74E4[];
-extern char lbl_806D74EC[];
-extern char lbl_806D74F4[];
-extern char lbl_806D74FC[];
-extern char lbl_806D7504[];
-extern char lbl_806D750C[];
-extern char lbl_806D7514[];
-extern char lbl_806D751C[];
-extern char lbl_806D7524[];
-extern char lbl_806D752C[];
-extern char lbl_806D7534[];
-extern char lbl_806D753C[];
-extern char lbl_806D7544[];
-extern char lbl_806D754C[];
-extern char lbl_806D7554[];
-extern char lbl_806D755C[];
-extern char lbl_806D7564[];
-extern char lbl_806D756C[];
-extern char lbl_806D7574[];
-extern char lbl_806D757C[];
-extern char lbl_806D7584[];
-extern char lbl_806D758C[];
-extern char lbl_806D7594[];
-extern char lbl_806D759C[];
-extern char lbl_806D75A4[];
-extern char lbl_806D75AC[];
-extern char lbl_806D75B4[];
-extern char lbl_806D75BC[];
-extern char lbl_806D75C4[];
-extern char lbl_806D75CC[];
-extern char lbl_806D75D4[];
-extern char lbl_806D75DC[];
-extern char lbl_806D75E0[];
-extern char lbl_806D75E8[];
-extern char lbl_806D75EC[];
-extern char lbl_806D75F0[];
-extern char lbl_806D75F8[];
-extern char lbl_806D75FC[];
-extern char lbl_806D7604[];
-extern char lbl_806D760C[];
-extern char lbl_806D7614[];
-extern char lbl_806D761C[];
-extern char lbl_806D7624[];
-extern char lbl_806D762C[];
-extern char lbl_806D7634[];
-extern char lbl_806D763C[];
-extern char lbl_806D7640[];
-extern char lbl_806D7648[];
-extern char lbl_806D764C[];
-extern char lbl_806D7654[];
-extern char lbl_806D7658[];
-extern char lbl_806D765C[];
-extern char lbl_806D7660[];
-extern char lbl_806D7668[];
-/* Per-language texture names of the course and cup labels (.data), and
- * the fallback (.sdata). */
-void *g_courseLangTextures[0xA0][2] = {
-    (void *)&lbl_8035C6E0,
-    (void *)&lbl_806D74C4,
-    (void *)&lbl_8035C6EC,
-    (void *)&lbl_806D74CC,
-    (void *)&lbl_8035C6F8,
-    (void *)&lbl_806D74D4,
-    (void *)&lbl_8035C704,
-    (void *)&lbl_806D74DC,
-    (void *)&lbl_806D74E4,
-    (void *)&lbl_806D74EC,
-    (void *)&lbl_8035C710,
-    (void *)&lbl_806D74F4,
-    (void *)&lbl_806D74FC,
-    (void *)&lbl_806D7504,
-    (void *)&lbl_806D750C,
-    (void *)&lbl_806D7514,
-    (void *)&lbl_806D751C,
-    (void *)&lbl_806D7524,
-    (void *)&lbl_8035C71C,
-    (void *)&lbl_806D752C,
-    (void *)&lbl_8035C728,
-    (void *)&lbl_8035C738,
-    (void *)&lbl_8035C744,
-    (void *)&lbl_806D7534,
-    (void *)&lbl_8035C750,
-    (void *)&lbl_806D753C,
-    (void *)&lbl_8035C75C,
-    (void *)&lbl_8035C76C,
-    (void *)&lbl_8035C778,
-    (void *)&lbl_806D7544,
-    (void *)&lbl_8035C784,
-    (void *)&lbl_806D754C,
-    (void *)&lbl_8035C790,
-    (void *)&lbl_8035C79C,
-    (void *)&lbl_8035C7A8,
-    (void *)&lbl_806D7554,
-    (void *)&lbl_8035C7B4,
-    (void *)&lbl_806D755C,
-    (void *)&lbl_8035C7C0,
-    (void *)&lbl_806D7564,
-    (void *)&lbl_8035C7CC,
-    (void *)&lbl_806D756C,
-    (void *)&lbl_8035C7A8,
-    (void *)&lbl_806D7554,
-    (void *)&lbl_8035C7B4,
-    (void *)&lbl_806D755C,
-    (void *)&lbl_8035C7C0,
-    (void *)&lbl_806D7564,
-    (void *)&lbl_8035C7CC,
-    (void *)&lbl_806D756C,
-    (void *)&lbl_8035C7D8,
-    (void *)&lbl_8035C7E8,
-    (void *)&lbl_8035C7F4,
-    (void *)&lbl_806D7574,
-    (void *)&lbl_8035C800,
-    (void *)&lbl_8035C810,
-    (void *)&lbl_8035C81C,
-    (void *)&lbl_8035C830,
-    (void *)&lbl_8035C83C,
-    (void *)&lbl_8035C84C,
-    (void *)&lbl_8035C858,
-    (void *)&lbl_8035C86C,
-    (void *)&lbl_8035C878,
-    (void *)&lbl_8035C888,
-    (void *)&lbl_8035C894,
-    (void *)&lbl_8035C8A8,
-    (void *)&lbl_8035C8B4,
-    (void *)&lbl_8035C8C4,
-    (void *)&lbl_8035C8D0,
-    (void *)&lbl_8035C8DC,
-    (void *)&lbl_8035C8E8,
-    (void *)&lbl_8035C8F8,
-    (void *)&lbl_8035C904,
-    (void *)&lbl_8035C918,
-    (void *)&lbl_8035C928,
-    (void *)&lbl_8035C938,
-    (void *)&lbl_8035C948,
-    (void *)&lbl_8035C95C,
-    (void *)&lbl_8035C96C,
-    (void *)&lbl_8035C980,
-    (void *)&lbl_8035C98C,
-    (void *)&lbl_8035C9A0,
-    (void *)&lbl_8035C9B0,
-    (void *)&lbl_8035C9C4,
-    (void *)&lbl_8035C9D4,
-    (void *)&lbl_8035C9E4,
-    (void *)&lbl_8035C9F0,
-    (void *)&lbl_8035CA04,
-    (void *)&lbl_8035CA14,
-    (void *)&lbl_8035CA28,
-    (void *)&lbl_8035CA38,
-    (void *)&lbl_8035CA4C,
-    (void *)&lbl_8035CA5C,
-    (void *)&lbl_8035CA74,
-    (void *)&lbl_8035CA84,
-    (void *)&lbl_8035CA98,
-    (void *)&lbl_8035CAA8,
-    (void *)&lbl_8035CABC,
-    (void *)&lbl_8035CACC,
-    (void *)&lbl_8035CADC,
-    (void *)&lbl_8035CAE8,
-    (void *)&lbl_8035CAF8,
-    (void *)&lbl_8035CB08,
-    (void *)&lbl_8035CB18,
-    (void *)&lbl_8035CB24,
-    (void *)&lbl_8035CB38,
-    (void *)&lbl_8035CB48,
-    (void *)&lbl_8035CB5C,
-    (void *)&lbl_8035CB68,
-    (void *)&lbl_8035CB80,
-    (void *)&lbl_8035CB94,
-    (void *)&lbl_8035CBA8,
-    (void *)&lbl_8035CBB8,
-    (void *)&lbl_8035CBD0,
-    (void *)&lbl_806D757C,
-    (void *)&lbl_806D7584,
-    (void *)&lbl_806D758C,
-    (void *)&lbl_806D7594,
-    (void *)&lbl_8035CBE0,
-    (void *)&lbl_806D759C,
-    (void *)&lbl_8035CBEC,
-    (void *)&lbl_8035CC00,
-    (void *)&lbl_8035CBEC,
-    (void *)&lbl_8035CC00,
-    (void *)&lbl_8035CC14,
-    (void *)&lbl_8035CC38,
-    (void *)&lbl_8035CC4C,
-    (void *)&lbl_8035CC58,
-    (void *)&lbl_8035CC64,
-    (void *)&lbl_8035CC74,
-    (void *)&lbl_8035CC88,
-    (void *)&lbl_8035CCAC,
-    (void *)&lbl_8035CCC4,
-    (void *)&lbl_8035CCDC,
-    (void *)&lbl_8035CCF0,
-    (void *)&lbl_8035CD20,
-    (void *)&lbl_806D75A4,
-    (void *)&lbl_806D75AC,
-    (void *)&lbl_806D75B4,
-    (void *)&lbl_806D75BC,
-    (void *)&lbl_8035CD40,
-    (void *)&lbl_8035CD50,
-    (void *)&lbl_8035CD5C,
-    (void *)&lbl_806D75C4,
-    (void *)&lbl_8035CD68,
-    (void *)&lbl_8035CD78,
-    (void *)&lbl_8035CD84,
-    (void *)&lbl_8035CD90,
-    (void *)&lbl_806D75CC,
-    (void *)&lbl_8035CD9C,
-    (void *)&lbl_8035CDA8,
-    (void *)&lbl_8035CDC0,
-    (void *)&lbl_8035CDD4,
-    (void *)&lbl_8035CDE0,
-    (void *)&lbl_8035CDF0,
-    (void *)&lbl_8035CE14,
-    (void *)&lbl_8035CE2C,
-    (void *)&lbl_8035CE50,
-    (void *)&lbl_8035CE68,
-    (void *)&lbl_806D74C0,
-    (void *)&lbl_8035CE74,
-    (void *)&lbl_806D74C0,
-    (void *)&lbl_8035CE80,
-    (void *)&lbl_8035CEA0,
-    (void *)&lbl_8035CEC8,
-    (void *)&lbl_8035CED4,
-    (void *)&lbl_806D75D4,
-    (void *)&lbl_806D75DC,
-    (void *)&lbl_806D75E0,
-    (void *)&lbl_806D75E8,
-    (void *)&lbl_8035CEE4,
-    (void *)&lbl_8035CF00,
-    (void *)&lbl_8035CF18,
-    (void *)&lbl_8035CF2C,
-    (void *)&lbl_8035CF5C,
-    (void *)&lbl_8035CF78,
-    (void *)&lbl_8035CF88,
-    (void *)&lbl_806D75EC,
-    (void *)&lbl_8035CF18,
-    (void *)&lbl_8035CF98,
-    (void *)&lbl_8035CF5C,
-    (void *)&lbl_8035CFB4,
-    (void *)&lbl_8035CF88,
-    (void *)&lbl_8035CF78,
-    (void *)&lbl_8035CFC8,
-    (void *)&lbl_8035CFDC,
-    (void *)&lbl_8035CFEC,
-    (void *)&lbl_8035D008,
-    (void *)&lbl_8035D018,
-    (void *)&lbl_8035D034,
-    (void *)&lbl_8035D044,
-    (void *)&lbl_8035D05C,
-    (void *)&lbl_8035D06C,
-    (void *)&lbl_8035D08C,
-    (void *)&lbl_806D75F0,
-    (void *)&lbl_8035D0AC,
-    (void *)&lbl_8035D0C4,
-    (void *)&lbl_806D75F8,
-    (void *)&lbl_8035D0DC,
-    (void *)&lbl_8035D0F0,
-    (void *)&lbl_8035D108,
-    (void *)&lbl_806D75F8,
-    (void *)&lbl_8035D124,
-    (void *)&lbl_8035D140,
-    (void *)&lbl_8035D160,
-    (void *)&lbl_8035D184,
-    (void *)&lbl_8035D19C,
-    (void *)&lbl_8035D1AC,
-    (void *)&lbl_8035D1BC,
-    (void *)&lbl_8035D1CC,
-    (void *)&lbl_806D75FC,
-    (void *)&lbl_8035D1E0,
-    (void *)&lbl_8035D1EC,
-    (void *)&lbl_8035D1F8,
-    (void *)&lbl_8035D20C,
-    (void *)&lbl_8035D22C,
-    (void *)&lbl_8035D254,
-    (void *)&lbl_8035D26C,
-    (void *)&lbl_8035D280,
-    (void *)&lbl_8035D298,
-    (void *)&lbl_8035D2A4,
-    (void *)&lbl_8035D2B4,
-    (void *)&lbl_8035D2C4,
-    (void *)&lbl_8035D2E0,
-    (void *)&lbl_8035D2F8,
-    (void *)&lbl_8035D308,
-    (void *)&lbl_8035D314,
-    (void *)&lbl_8035D32C,
-    (void *)&lbl_8035D340,
-    (void *)&lbl_8035D298,
-    (void *)&lbl_806D7604,
-    (void *)&lbl_806D760C,
-    (void *)&lbl_8035D350,
-    (void *)&lbl_8035D384,
-    (void *)&lbl_8035D3B0,
-    (void *)&lbl_8035D3DC,
-    (void *)&lbl_8035D404,
-    (void *)&lbl_806D75F8,
-    (void *)&lbl_8035D410,
-    (void *)&lbl_806D7614,
-    (void *)&lbl_806D761C,
-    (void *)&lbl_806D7624,
-    (void *)&lbl_806D762C,
-    (void *)&lbl_806D74C0,
-    (void *)&lbl_806D75A4,
-    (void *)&lbl_806D75AC,
-    (void *)&lbl_8035CD68,
-    (void *)&lbl_8035D41C,
-    (void *)&lbl_8035D428,
-    (void *)&lbl_8035D438,
-    (void *)&lbl_806D75B4,
-    (void *)&lbl_806D75BC,
-    (void *)&lbl_8035D444,
-    (void *)&lbl_8035D454,
-    (void *)&lbl_8035D470,
-    (void *)&lbl_806D7634,
-    (void *)&lbl_8035D47C,
-    (void *)&lbl_8035D454,
-    (void *)&lbl_8035D498,
-    (void *)&lbl_8035D4AC,
-    (void *)&lbl_8035D4BC,
-    (void *)&lbl_8035D4CC,
-    (void *)&lbl_8035D4E0,
-    (void *)&lbl_8035D4F0,
-    (void *)&lbl_8035D504,
-    (void *)&lbl_806D763C,
-    (void *)&lbl_8035D510,
-    (void *)&lbl_8035D51C,
-    (void *)&lbl_806D7640,
-    (void *)&lbl_806D763C,
-    (void *)&lbl_8035D52C,
-    (void *)&lbl_8035D568,
-    (void *)&lbl_8035D594,
-    (void *)&lbl_8035D5E0,
-    (void *)&lbl_8035D624,
-    (void *)&lbl_8035D668,
-    (void *)&lbl_8035D254,
-    (void *)&lbl_8035D26C,
-    (void *)&lbl_8035D6A8,
-    (void *)&lbl_8035D6B4,
-    (void *)&lbl_8035D6C0,
-    (void *)&lbl_8035D6D0,
-    (void *)&lbl_8035D6E0,
-    (void *)&lbl_8035D6EC,
-    (void *)&lbl_8035D700,
-    (void *)&lbl_8035D70C,
-    (void *)&lbl_8035D718,
-    (void *)&lbl_8035D728,
-    (void *)&lbl_806D7648,
-    (void *)&lbl_806D74C0,
-    (void *)&lbl_8035D734,
-    (void *)&lbl_806D764C,
-    (void *)&lbl_806D7654,
-    (void *)&lbl_806D74C0,
-    (void *)&lbl_806D7658,
-    (void *)&lbl_806D765C,
-    (void *)&lbl_806D7660,
-    (void *)&lbl_806D7668,
-    (void *)&lbl_8035D740,
-    (void *)&lbl_8035D764,
-    (void *)&lbl_8035D778,
-    (void *)&lbl_8035D798,
-    (void *)&lbl_8035D7B4,
-    (void *)&lbl_8035D7D8,
-    (void *)&lbl_8035D7E8,
-    (void *)&lbl_8035D80C,
-    (void *)&lbl_8035D83C,
-    (void *)&lbl_8035D854,
-    (void *)&lbl_8035D870,
-    (void *)&lbl_8035D888,
-    (void *)&lbl_8035D894,
-    (void *)&lbl_8035D8BC,
-    (void *)&lbl_8035D8E4,
-    (void *)&lbl_8035D908,
-    (void *)&lbl_8035D91C,
-    (void *)&lbl_8035D944,
-    (void *)&lbl_8035D958,
-    (void *)&lbl_8035D980,
-    (void *)&lbl_8035D99C,
-    (void *)&lbl_8035D9B4
-};
-void *g_courseTextureDefault = (void *)&lbl_806D74C0;
+void *g_langTextFallback = (void *)g_emptyString;
 
 extern int isJapanese(void);
 
@@ -2202,10 +609,10 @@ void *Course_GetTexture(int course, int kind, int lang)
     const CourseTexRow *row;
 
     if (course <= 0 || course >= 0x11) {
-        return g_courseTextureDefault;
+        return g_langTextFallback;
     }
     if (kind < 0 || kind >= 5) {
-        return g_courseTextureDefault;
+        return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
@@ -2230,43 +637,43 @@ void *Course_GetTexture(int course, int kind, int lang)
 
 void *Course_GetName(int id, int kind, int lang) {
     if (id < 1 || id > 8) {
-        return g_courseTextureDefault;
+        return g_langTextFallback;
     }
     if (kind < 0 || kind >= 2) {
-        return g_courseTextureDefault;
+        return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
     }
-    return g_courseLangTextures[0x28 + id + kind * 8][lang];
+    return (void *)g_langTexts[0x28 + id + kind * 8][lang];
 }
 
 void *Cup_GetName(int id, int lang) {
     if (id < 1 || id > 8) {
-        return g_courseTextureDefault;
+        return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
     }
-    return g_courseLangTextures[id + 0x18][lang];
+    return (void *)g_langTexts[id + 0x18][lang];
 }
 
 void *Round_GetName(int id, int lang) {
     if (id < 0 || id >= 8) {
-        return g_courseTextureDefault;
+        return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
     }
-    return g_courseLangTextures[id + 0x11][lang];
+    return (void *)g_langTexts[id + 0x11][lang];
 }
 
 void *Chara_GetName(int id, int lang) {
     if (id < 0 || id >= 0xD) {
-        return g_courseTextureDefault;
+        return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
     }
-    return g_courseLangTextures[id + 4][lang];
+    return (void *)g_langTexts[id + 4][lang];
 }
