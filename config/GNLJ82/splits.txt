@@ -19,15 +19,10 @@ game/autodata/sdata2_806D2260.c:
 game/autodata/rodata_802E89A0.c:
 	.rodata     start:0x802E89A0 end:0x802E8F38
 
-game/Flow_TransitionTo.cpp:
-	extab       start:0x80005600 end:0x80005608
-	extabindex  start:0x8001F3A0 end:0x8001F3AC
-	.text       start:0x8002BCA0 end:0x8002BE18
-
 game/FlowDispatcher.cpp:
-	extab       start:0x80005608 end:0x800056F0
-	extabindex  start:0x8001F3AC end:0x8001F3E8
-	.text       start:0x8002BE18 end:0x8002CD7C
+	extab       start:0x80005600 end:0x800056F0
+	extabindex  start:0x8001F3A0 end:0x8001F3E8
+	.text       start:0x8002BCA0 end:0x8002CD7C
 	.data       start:0x803F5620 end:0x803F5658
 
 game/WrapInRange.c:
@@ -136,7 +131,7 @@ game/clNormal3D.cpp:
 	.sdata2     start:0x806D2340 end:0x806D2380
 
 game/autodata/sdata2_806D2380.c:
-	.sdata2     start:0x806D2380 end:0x806D23D8
+	.sdata2     start:0x806D2380 end:0x806D23B0
 
 game/autodata/rodata_802E9800.c:
 	.rodata     start:0x802E9800 end:0x802E9898
@@ -163,6 +158,7 @@ game/QuadFrame.cpp:
 	extab       start:0x80005C98 end:0x80005CA8
 	extabindex  start:0x8001F8E0 end:0x8001F8F8
 	.text       start:0x800369C4 end:0x80036E40
+	.sdata2     start:0x806D23B0 end:0x806D23D8
 
 game/StrPcb.c:
 	extab       start:0x80005CA8 end:0x80005CB0
@@ -375,9 +371,6 @@ game/PathCursor.c:
 	.text       start:0x800461F0 end:0x80046960
 	.sdata2     start:0x806D2660 end:0x806D2680
 
-game/autodata/sdata2_806D2680.c:
-	.sdata2     start:0x806D2680 end:0x806D26B8
-
 game/CourseEnvironment.cpp:
 	extab       start:0x800066E0 end:0x80006848
 	extabindex  start:0x80020024 end:0x800200D8
@@ -385,6 +378,7 @@ game/CourseEnvironment.cpp:
 	.rodata     start:0x802EAF10 end:0x802EB4DC
 	.data       start:0x803F5CE8 end:0x803F74A8
 	.sdata      start:0x806CEDF0 end:0x806CEDF8
+	.sdata2     start:0x806D2680 end:0x806D26B8
 
 game/autodata/sdata_806CEDF8.c:
 	.sdata      start:0x806CEDF8 end:0x806CEE00
@@ -2837,9 +2831,6 @@ game/mapobject/DistanceSwitch.cpp:
 	.rodata     start:0x80371E98 end:0x80371F28
 	.sdata2     start:0x806D8E98 end:0x806D8EA8
 
-game/autodata/sdata2_806D8EA8.c:
-	.sdata2     start:0x806D8EA8 end:0x806D9248
-
 game/mapobject/mapobject.cpp:
 	extab       start:0x800118B0 end:0x8001199C
 	extabindex  start:0x800268DC end:0x80026990
@@ -2847,6 +2838,10 @@ game/mapobject/mapobject.cpp:
 	.rodata     start:0x80371F28 end:0x8037621C
 	.data       start:0x804916C8 end:0x80491768
 	.sdata      start:0x806CFB50 end:0x806CFB70
+	.sdata2     start:0x806D8EA8 end:0x806D8ED0
+
+game/autodata/sdata2_806D8ED0.c:
+	.sdata2     start:0x806D8ED0 end:0x806D9248
 
 game/autodata/sdata_806CFB70.c:
 	.sdata      start:0x806CFB70 end:0x806CFB88
@@ -2883,9 +2878,6 @@ game/miyazakishare/DListUtil.c:
 	.text       start:0x80181790 end:0x801869F8
 	.sdata2     start:0x806D9260 end:0x806D9298
 
-game/autodata/sdata2_806D9298.c:
-	.sdata2     start:0x806D9298 end:0x806D92D8
-
 game/objview/clMRAirShip.cpp:
 	extab       start:0x80011C38 end:0x80011C84
 	extabindex  start:0x80026CE4 end:0x80026D14
@@ -2893,6 +2885,7 @@ game/objview/clMRAirShip.cpp:
 	.rodata     start:0x80377030 end:0x803772DC
 	.data       start:0x80495BB0 end:0x80495BD8
 	.sdata      start:0x806CFBA8 end:0x806CFBB8
+	.sdata2     start:0x806D9298 end:0x806D92D8
 
 game/objview/clMRLightHouse.cpp:
 	extab       start:0x80011C84 end:0x80011CD0
@@ -2940,9 +2933,6 @@ game/bbox/BBox.c:
 	.text       start:0x80189808 end:0x8018A32C
 	.sdata2     start:0x806D9358 end:0x806D9368
 
-game/autodata/sdata2_806D9368.c:
-	.sdata2     start:0x806D9368 end:0x806D9388
-
 game/bbox/clPacnflower.cpp:
 	extab       start:0x80011E04 end:0x80011E50
 	extabindex  start:0x80026E40 end:0x80026E70
@@ -2950,6 +2940,7 @@ game/bbox/clPacnflower.cpp:
 	.rodata     start:0x803776C8 end:0x80377BC0
 	.data       start:0x80495DA8 end:0x80495DD0
 	.sdata      start:0x806CFBE8 end:0x806CFBF8
+	.sdata2     start:0x806D9368 end:0x806D9388
 
 game/bitread/TaPassword.c:
 	extab       start:0x80011E50 end:0x80011E90
@@ -3197,13 +3188,14 @@ game/clLiveTest.cpp:
 	.sdata      start:0x806CFD40 end:0x806CFD50
 	.sdata2     start:0x806D9848 end:0x806D9878
 
-game/autodata/sdata2_806D9878.c:
-	.sdata2     start:0x806D9878 end:0x806D9ED8
-
 game/clFlowTitle_PollEntry.cpp:
 	extab       start:0x80012BFC end:0x80012C04
 	extabindex  start:0x80027854 end:0x80027860
 	.text       start:0x801B76C8 end:0x801B785C
+	.sdata2     start:0x806D9878 end:0x806D9880
+
+game/autodata/sdata2_806D9880.c:
+	.sdata2     start:0x806D9880 end:0x806D9ED8
 
 game/clFlowTitle.cpp:
 	extab       start:0x80012C04 end:0x80012C38

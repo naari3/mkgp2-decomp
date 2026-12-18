@@ -4,26 +4,47 @@
 #include "game/ObjectChainRenderPrivate.h"
 static inline unsigned char ChainNeedsEval(HSD_JObj *j) {
     unsigned char result;
-    if (!j) __assert(lbl_806D2684, 0x25d, lbl_806D268C);
+    if (!j) __assert("jobj.h", 0x25d, "jobj");
     result = 0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) result = 1;
     return result;
 }
+/* ASSUMED: a function the linker dropped. The file's pool starts with 0.0f
+ * in front of the "jobj.h" strings, but ObjectChain_RenderInZRange reaches
+ * the strings first. Something generated in front of it used 0.0f; its name
+ * and body are not known. */
+void ObjectChain_Unused(float *out) {
+    *out = 0.0f;
+}
+
+/* fakematch (hand-expanded inlining): the four nested copies are the
+ * compiler's own expansion of the function into itself, written out.
+ * natural: the body once, the matrix through the jobj.h inline
+ * (JObj_EvalIfDirtyAndGetMtxPtr as `inline`), and at the end
+ *     HSD_JObj *next = LinkedNode_GetField10_OrFallback(obj, node);
+ *     if (next) ObjectChain_RenderInZRange(cam, arg, next, obj, hi, lo);
+ * That gives the same 265 instructions and the same inlining depth at every
+ * level (assert + dirty test inline, then JObj_NeedsEval, JObj_EvalIfDirty,
+ * JObj_EvalIfDirtyAndGetMtxPtr called), with r27 and r28 swapped between
+ * `node` and the matrix pointer in the outermost level only (20 lines).
+ * Reassigning `node` instead of `next` saves r26 as well (64 lines); the
+ * order of the declarations, C or C++, and the accessor's return form do not
+ * move the outer pair. Any extra node (`!= 0`, `const`) costs one level. */
 void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, void *obj, float hi, float lo) {
     {
         ChainMtx *mtx;
         ChainVec pos;
-        if (!node) __assert(lbl_806D2684, 0x47c, lbl_806D268C);
+        if (!node) __assert("jobj.h", 0x47c, "jobj");
         if (node && ChainNeedsEval(node)) HSD_JObjSetupMatrixSub(node);
         mtx = (ChainMtx *)((char *)node + 0x44);
-        if (hi >= lbl_806D2680) {
+        if (hi >= 0.0f) {
             pos.x = (*mtx)[0][3] - cam->eye.x;
             pos.y = (*mtx)[1][3] - cam->eye.y;
             pos.z = (*mtx)[2][3] - cam->eye.z;
             PSMTXMultVec(cam->view, &pos, &pos);
         } else {
-            pos.z = hi - lbl_806D2694;
-            lo = hi - lbl_806D2698;
+            pos.z = hi - 1.0f;
+            lo = hi - 2.0f;
         }
         if (lo <= pos.z && pos.z <= hi) {
             Object_BindMatrixSource(obj, *mtx, 0);
@@ -35,17 +56,17 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
             {
                 ChainMtx *mtx;
                 ChainVec pos;
-                if (!node) __assert(lbl_806D2684, 0x47c, lbl_806D268C);
+                if (!node) __assert("jobj.h", 0x47c, "jobj");
                 if (node && JObj_NeedsEval(node)) HSD_JObjSetupMatrixSub(node);
                 mtx = (ChainMtx *)((char *)node + 0x44);
-                if (hi >= lbl_806D2680) {
+                if (hi >= 0.0f) {
                     pos.x = (*mtx)[0][3] - cam->eye.x;
                     pos.y = (*mtx)[1][3] - cam->eye.y;
                     pos.z = (*mtx)[2][3] - cam->eye.z;
                     PSMTXMultVec(cam->view, &pos, &pos);
                 } else {
-                    pos.z = hi - lbl_806D2694;
-                    lo = hi - lbl_806D2698;
+                    pos.z = hi - 1.0f;
+                    lo = hi - 2.0f;
                 }
                 if (lo <= pos.z && pos.z <= hi) {
                     Object_BindMatrixSource(obj, *mtx, 0);
@@ -57,17 +78,17 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                     {
                         ChainMtx *mtx;
                         ChainVec pos;
-                        if (!node) __assert(lbl_806D2684, 0x47c, lbl_806D268C);
+                        if (!node) __assert("jobj.h", 0x47c, "jobj");
                         JObj_EvalIfDirty(node);
                         mtx = (ChainMtx *)((char *)node + 0x44);
-                        if (hi >= lbl_806D2680) {
+                        if (hi >= 0.0f) {
                             pos.x = (*mtx)[0][3] - cam->eye.x;
                             pos.y = (*mtx)[1][3] - cam->eye.y;
                             pos.z = (*mtx)[2][3] - cam->eye.z;
                             PSMTXMultVec(cam->view, &pos, &pos);
                         } else {
-                            pos.z = hi - lbl_806D2694;
-                            lo = hi - lbl_806D2698;
+                            pos.z = hi - 1.0f;
+                            lo = hi - 2.0f;
                         }
                         if (lo <= pos.z && pos.z <= hi) {
                             Object_BindMatrixSource(obj, *mtx, 0);
@@ -80,14 +101,14 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                                 ChainMtx *mtx;
                                 ChainVec pos;
                                 mtx = (ChainMtx *)JObj_EvalIfDirtyAndGetMtxPtr(node);
-                                if (hi >= lbl_806D2680) {
+                                if (hi >= 0.0f) {
                                     pos.x = (*mtx)[0][3] - cam->eye.x;
                                     pos.y = (*mtx)[1][3] - cam->eye.y;
                                     pos.z = (*mtx)[2][3] - cam->eye.z;
                                     PSMTXMultVec(cam->view, &pos, &pos);
                                 } else {
-                                    pos.z = hi - lbl_806D2694;
-                                    lo = hi - lbl_806D2698;
+                                    pos.z = hi - 1.0f;
+                                    lo = hi - 2.0f;
                                 }
                                 if (lo <= pos.z && pos.z <= hi) {
                                     Object_BindMatrixSource(obj, *mtx, 0);
@@ -385,8 +406,6 @@ void __assert(const char *, int, const char *);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void *ResolveJointByName(void *, const char *);
 void MemoryManager_TimedFree(void *);
-extern const char lbl_806D2684[7], lbl_806D268C[5];
-extern const float lbl_806D2680, lbl_806D2694, lbl_806D269C, lbl_806D26A8;
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_courseObjectLap;
 void Caster_Cull(void *);
@@ -445,7 +464,6 @@ void *CourseVariantTableLookup();
 void ShadowAreaMgr_GetOrCreate(void *);
 extern void *CourseScene_Load_rodata_80324B10[][2];
 extern int g_bboxNodeCount, g_bboxEntryCount;
-extern const char lbl_806D26AC[4];
 }
 void *operator new(size_t);
 void operator delete(void *);
@@ -506,7 +524,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
             CourseZoneSlot *s = &self->slots[i];
             if (s->references && s->model) {
                 HSD_JObj *joint = LinkedNode_GetField10_OrFallback(s->model, s->joint);
-                if (joint) ObjectChain_RenderInZRange((ChainCamera *)self, 0, joint, s->model, lbl_806D26A8, lbl_806D26A8);
+                if (joint) ObjectChain_RenderInZRange((ChainCamera *)self, 0, joint, s->model, -1.0f, -1.0f);
                 TaskBucket_DrawGroup(self->zoneManager, i);
             }
         }
@@ -532,9 +550,9 @@ extern "C" {
 void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
     int i;
     PSMTXCopy(CObj_GetViewMatrix_Cached(GetCourseScene3D()), self->view);
-    self->view[2][3] = lbl_806D2680;
-    self->view[1][3] = lbl_806D2680;
-    self->view[0][3] = lbl_806D2680;
+    self->view[2][3] = 0.0f;
+    self->view[1][3] = 0.0f;
+    self->view[0][3] = 0.0f;
     CObj_GetEyePosition(GetCourseScene3D(), self->projection);
     for (i = 0; i < 8; ++i) if (self->models[i]) Object_DriveAnimMatrix(self->models[i]);
     if (self->secondaryModel) Object_DriveAnimMatrix(self->secondaryModel);
@@ -631,7 +649,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
             self->objects[i].model = new clNormal3D(self->objects[i].filename, 0);
             self->objects[i].joint = (HSD_JObj *)ResolveJointByName(self->models[0], self->objects[i].jointName);
             if (self->objects[i].model && g_gameMode != 2)
-                clNormal3D_SetScale(self->objects[i].model, lbl_806D2680, 0, lbl_806D2694, lbl_806D2680, lbl_806D2680);
+                clNormal3D_SetScale(self->objects[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     ProcessSystemTick(0);
@@ -689,7 +707,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                         slot->joint = (HSD_JObj *)ResolveJointByName(self->models[0], slot->jointName);
                         slot->references = 0;
                         if (slot->model)
-                            clNormal3D_SetScale(slot->model, lbl_806D2680, 0, lbl_806D2694, lbl_806D2680, lbl_806D2680);
+                            clNormal3D_SetScale(slot->model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
                     } else {
                         slot->filename = 0;
                         slot->jointName = o->jointName;
@@ -800,7 +818,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     if (self->models[0]) self->renderers[0] = new Caster(Archive_GetRootJObj(self->models[0]), 1);
     if (self->secondaryModel) self->secondaryRenderer = new Caster(Archive_GetRootJObj(self->secondaryModel), 1);
     OSGetTime();
-    DebugPrintf(lbl_806D26AC);
+    DebugPrintf("Octree\n");
     DebugPrintf(strings + 0x540, g_bboxNodeCount, g_bboxNodeCount * 64);
     DebugPrintf(strings + 0x55C, g_bboxEntryCount, g_bboxEntryCount * 28);
     DebugPrintf(strings + 0x578);
