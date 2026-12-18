@@ -1075,6 +1075,7 @@ game/RaceScene_RenderPass.cpp:
 	.data       start:0x8040EA10 end:0x8040EA54
 	.bss        start:0x805D2B10 end:0x805D2B28
 	.sdata      start:0x806CF188 end:0x806CF198
+	.sbss       start:0x806D1360 end:0x806D1388
 	.sdata2     start:0x806D47D8 end:0x806D4800
 
 game/autodata/sdata2_806D4800.c:
