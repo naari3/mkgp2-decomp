@@ -26,11 +26,9 @@ void operator delete(void *) throw();
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
 #include "game/types/SpritePairOwner.h"
-struct FlowChildOwner {
-    SpritePairOwner *payload;
-    FlowChildOwner() : payload(new SpritePairOwner(0x74, -1, 0x1875, -1, 5)) {}
-    ~FlowChildOwner() throw() { delete payload; }
-};
+#include "game/types/clFlowRoulette.h"
+inline FlowChildOwner::FlowChildOwner() : payload(new SpritePairOwner(0x74, -1, 0x1875, -1, 5)) {}
+inline FlowChildOwner::~FlowChildOwner() throw() { delete payload; }
 struct WeightedEntry { int id, weight; };
 
 extern "C" {
@@ -174,30 +172,6 @@ struct RandomState {
     }
 };
 
-class clFlowRoulette : public clFlowProcess {
-public:
-    int selected[3];             /* 0x04 */
-    int intro;                   /* 0x10 */
-    int countdown;               /* 0x14 */
-    int ticks;                   /* 0x18 */
-    int stage;                   /* 0x1C */
-    float timeLeft;            /* 0x20 */
-    ResCtrl resource;            /* 0x24 */
-    int result;                  /* 0x7C */
-    SpriteAnimHandle *groups[5]; /* 0x80: three reels, frame, prompt */
-    int sprite[1];               /* 0x94 */
-    TextManager *textures[3][4];      /* 0x98 */
-    int unlocked[5];             /* 0xC8 */
-    RandomState *random[3];      /* 0xDC */
-    FlowChildOwner child;        /* 0xE8 */
-
-    clFlowRoulette();
-    virtual ~clFlowRoulette();
-    virtual int Update();
-    virtual void Draw();
-    int Decide();
-    void CommitSlotAnim(int slot, int item);
-};
 
 static inline InputState *input_state()
 {

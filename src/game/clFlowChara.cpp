@@ -183,7 +183,7 @@ extern "C" {
 void LObjList_Destroy(void *l, int del);
 void MemoryManager_TimedFree(void *p);
 }
-typedef float CharaMatrix[3][4];
+#include "game/types/clFlowChara.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clCSOrgKartModel.h"
 #include "game/types/Sprite.h"
@@ -192,41 +192,6 @@ struct CharaJoint {
     unsigned char pad18[0x2C]; CharaMatrix matrix;
 };
 
-/* clFlowChara, the character select flow. */
-class clFlowChara : public clFlowProcess {
-public:
-    int selection;                  /* 0x004 */
-    int state;                      /* 0x008 */
-    unsigned char pending;          /* 0x00C */
-    unsigned char padD[3];
-    int frame;                      /* 0x010 */
-    Sprite* sprites[13];       /* 0x014 */
-    Sprite* leftArrow;         /* 0x048 */
-    Sprite* rightArrow;        /* 0x04C */
-    Sprite* stats[3];          /* 0x050 */
-    Sprite* header;            /* 0x05C */
-    int result;                     /* 0x060 */
-    unsigned char complete;         /* 0x064 */
-    unsigned char display;          /* 0x065 */
-    unsigned char pad66[2];
-    int cursor;                  /* 0x068 */
-    float timeLeft;               /* 0x06C */
-    clCamera* owner;                /* 0x070 the 3D scene camera */
-    LObjList* lightList;            /* 0x074 */
-    CharaMatrix matrix;             /* 0x078 */
-    int variants[13];               /* 0x0A8 */
-    clNormal3D* normals[13];       /* 0x0DC */
-    clNormal3D* alternateNormals[13]; /* 0x110 */
-    clCSOrgKartModel* models[13];         /* 0x144 */
-    TextManager* texMgr;                 /* 0x178 */
-    ResCtrl resCtrl;                /* 0x17C */
-    CharaJoint* joint;              /* 0x1D4 */
-
-    clFlowChara();
-    virtual ~clFlowChara();
-    virtual int Update();
-    virtual void Draw();
-};
 extern "C" {
 extern signed char g_flowHintFade, g_flowHintVariant;
 void RumbleUpdate();

@@ -2852,3 +2852,23 @@ linker removes it from .text and only the constants remain.
   once on the first run after the change; the second run is clean.
 - Worth trying on the other pools noted as unsolved above (ISESlot.c,
   Terrain.c, shadow.cpp).
+
+## ISESlot.c owns its constants (2026-12-18), with an ASSUMED dropped function
+
+- .sdata2 0x806D26C8..0x806D26DC (0.0, 8.0, -1.0, 1.0, 10.0; the 4 bytes
+  behind it are the next unit's alignment). This replaces the two "not
+  solved" notes above.
+- An ordinary function `ISESlot_Launch` holding the launch step of
+  ISESlot_FrameUpdate is defined first in the file. It is generated (its
+  constants open the pool), nobody calls it, the linker drops it.
+  FrameUpdate keeps the same statements written out.
+- Why not one definition: under `-inline noauto` a function is either
+  expanded (`inline`, `extern inline`, `__inline`, with or without a
+  prototype in front: not generated, pool 1, 10, 0, 8, -1) or generated
+  (plain, `static`, `always_inline` pragma: not expanded, FrameUpdate calls
+  it). Without `noauto` the plain function is expanded and generated, which
+  is the pool AND the code of the launch step, but FrameUpdate then expands
+  ItemSpawner_TimedRemapAndSpawn as well (10 calls instead of 9), also when
+  remap_item is an ordinary function. Whoever finds what keeps
+  TimedRemapAndSpawn out of FrameUpdate without `noauto` can delete the
+  ASSUMED copy and call the function from FrameUpdate.

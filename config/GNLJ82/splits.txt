@@ -347,13 +347,14 @@ game/NamCam.c:
 	.data       start:0x803F74A8 end:0x803F75D0
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
-game/autodata/sdata2_806D26C8.c:
-	.sdata2     start:0x806D26C8 end:0x806D2890
-
 game/ISESlot.c:
 	extab       start:0x80006888 end:0x800068D0
 	extabindex  start:0x80020138 end:0x800201A4
 	.text       start:0x80049940 end:0x80049F3C
+	.sdata2     start:0x806D26C8 end:0x806D26DC
+
+game/autodata/sdata2_806D26E0.c:
+	.sdata2     start:0x806D26E0 end:0x806D2890
 
 game/CarObject_Head.c:
 	extab       start:0x800068D0 end:0x800068F8

@@ -67,17 +67,7 @@ void StrPcb_ResetCommands_Zero(void *pcb, int arg);
 int clAttract_Create(void);
 }
 
-class clFlowTitle : public clFlowProcess {
-public:
-    clFlowTitle();
-    virtual ~clFlowTitle();
-    virtual int Update();
-    virtual void Draw();
-    int timer;
-    int next;
-    char pad_C[4];
-    SceneChild *child;
-};
+#include "game/types/clFlowTitle.h"
 
 clFlowTitle::clFlowTitle() {
     g_flowTitleActive = 1;
