@@ -2837,10 +2837,12 @@ sits in front of the first function's own constants is a dropped function.
   autodata rodata_80383CF8.c; between RaceVoice and clLiveTest in link
   order, so it was its own file in the original).
 - When an autodata file loses its last object that another unit names, the
-  linker drops the whole file: what is left of rodata_803175A0.c
-  (CardUnpackLegacy's messages, addressed as an offset from its own section)
-  needed `lbl_803175A0` in config.yml `force_active`. Sign: one section of
-  main.dol is shorter by exactly the leftover's size.
+  linker drops the whole file: CardUnpackLegacy's messages (`lbl_803175A0`,
+  now defined in CardUnpackLegacy.cpp, addressed only as an offset from
+  CardSaveData_Parser's .rodata) need `lbl_803175A0` in config.yml
+  `force_active`. Sign: one section of main.dol is shorter by exactly the
+  object's size. In a .cpp the definition also needs `extern const`, since a
+  namespace-scope const has internal linkage there.
 - clGame.c owns the nine short strings of its .sdata2 (0x806D4750..90:
   "%s\n", the name-check patterns "\202\162" and "\202\162\202\162" (the
   full-width S, once and twice, searched with strstr), "SS: %s\n",
