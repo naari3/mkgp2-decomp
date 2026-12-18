@@ -426,10 +426,7 @@ static const char s_kiraFile[16] = "k_kira13.dat";
 #include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int GetChara() { return g_characterId; }
-struct PlayerCar : CarObject {
-    PlayerCar(const float *x, const float *z, int chara)
-        : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0) {}
-};
+#include "game/types/PlayerCar.h"
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWater.h"
@@ -664,7 +661,7 @@ clCGameDK::clCGameDK() {
     lbl_806D12BC = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, 0, &z);
-    car = new PlayerCar(&x, &z, GetChara());
+    car = new PlayerCar(&x, &z, GetChara(), 0, 1);
     {
         KartDriver *r = CarObject_GetRenderObj(car);
         r->visible_238 = 1;

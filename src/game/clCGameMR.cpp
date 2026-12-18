@@ -576,10 +576,7 @@ static inline void FreeBufs(SuikaBall *self)
 #include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int GetChara() { return g_characterId; }
-struct PlayerCar : CarObject {
-    PlayerCar(const float *x, const float *z, int chara)
-        : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 0, 0, 0) {}
-};
+#include "game/types/PlayerCar.h"
 #include "game/types/clCamera.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
@@ -816,7 +813,7 @@ clCGameMR::clCGameMR() {
     lbl_806D12BC = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = (Destroyable *)new PlayerCar(&pos.x, &pos.z, GetChara());
+    car = (Destroyable *)new PlayerCar(&pos.x, &pos.z, GetChara(), 0, 0);
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
