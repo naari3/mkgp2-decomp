@@ -3072,6 +3072,7 @@ game/clFlow.cpp:
 	.data       start:0x8049A248 end:0x8049A858
 	.bss        start:0x80679280 end:0x806792B0
 	.sdata      start:0x806CFD60 end:0x806CFD80
+	.sbss       start:0x806D17F0 end:0x806D1860
 	.sdata2     start:0x806D9880 end:0x806D9960
 
 game/autodata/sdata2_806D9960.c:
