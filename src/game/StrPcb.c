@@ -13,7 +13,7 @@
 extern void MemoryManager_TimedFree(void *);
 
 #pragma exceptions on
-void *dtor_80036E40(void *this, short flag) {
+void *Vec3c_Dtor(void *this, short flag) {
     if (this != 0) {
         if (flag > 0) {
             MemoryManager_TimedFree(this);

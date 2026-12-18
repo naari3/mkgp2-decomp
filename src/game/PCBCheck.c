@@ -319,7 +319,7 @@ C_REGION_BEGIN
  * 0x805A5EC0..0x805AC290 off the same section anchor, every function between
  * them that touches >= 3 pool objects does too, and the weak inline TexMgr
  * destructor used by DrawLinkErrorOverlay sits at the very end of the range
- * (dtor_800869D0: built with -sym on, so the header's inline goes to the
+ * (TextManager_Dtor: built with -sym on, so the header's inline goes to the
  * header's .text after the file's own, while its extab entry stays where it
  * is generated, right after DrawLinkErrorOverlay). Merged from 24 over-split files; each part keeps its own
  * local views of the pool behind #define/#undef renames

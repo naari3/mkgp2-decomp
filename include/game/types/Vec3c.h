@@ -2,7 +2,7 @@
 #define GAME_TYPES_VEC3C_H
 
 /* A float triple with an empty inline ctor and dtor (the dtor is the
- * shared weak dtor_80036E40). C++ only. */
+ * shared weak Vec3c_Dtor). C++ only. */
 struct Vec3c {
     float x, y, z;
     Vec3c() {}

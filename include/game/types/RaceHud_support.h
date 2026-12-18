@@ -28,7 +28,7 @@ extern "C" {
 void MemoryManager_TimedFree(void *p);
 void PreloadResource(int id);
 extern int g_cupId;
-extern unsigned int dtor_800869D0[];
+extern unsigned int TextManager_Dtor[];
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 void clCSModel_SetAlpha(void *model, float a);

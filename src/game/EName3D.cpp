@@ -79,7 +79,7 @@ static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 
 void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 
-/* Badge position; its empty inline dtor is the shared dtor_80036E40. */
+/* Badge position; its empty inline dtor is the shared Vec3c_Dtor. */
 struct ENo3DPos {
     float x, y, z;
     ~ENo3DPos() {}
