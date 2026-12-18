@@ -522,70 +522,28 @@ const ClSoundDef g_soundDefs[490] = {
     { 0x202, 0x15, 2, { 0, 0 }, 200.0f, 1200.0f, 0xCB, 0, 0x2000, 0x1E, 0, { 0, 0 }, 0 },
     { 0x1FA, 0x15, 2, { 0, 0 }, 200.0f, 1200.0f, 0xCB, 0, 0x2000, 0x1E, 0, { 0, 0 }, 0 }
 };
-const char lbl_8037CAEC[] = "bgm01_demoL.dsp";
-const char lbl_8037CAFC[] = "bgm01_demoR.dsp";
-const char lbl_8037CB0C[] = "bgm03_sysSltL.dsp";
-const char lbl_8037CB20[] = "bgm03_sysSltR.dsp";
-const char lbl_8037CB34[] = "bgm07_sysendL.dsp";
-const char lbl_8037CB48[] = "bgm07_sysendR.dsp";
-const char lbl_8037CB5C[] = "bgm08_chasysL.dsp";
-const char lbl_8037CB70[] = "bgm08_chasysR.dsp";
-const char lbl_8037CB84[] = "bgm09_chagamL.dsp";
-const char lbl_8037CB98[] = "bgm09_chagamR.dsp";
-const char lbl_8037CBAC[] = "bgm11_stg1_1L.dsp";
-const char lbl_8037CBC0[] = "bgm11_stg1_1R.dsp";
-const char lbl_8037CBD4[] = "bgm11_stg1_1sL.dsp";
-const char lbl_8037CBE8[] = "bgm11_stg1_1sR.dsp";
-const char lbl_8037CBFC[] = "bgm13_stg2_1L.dsp";
-const char lbl_8037CC10[] = "bgm13_stg2_1R.dsp";
-const char lbl_8037CC24[] = "bgm13_stg2_1sL.dsp";
-const char lbl_8037CC38[] = "bgm13_stg2_1sR.dsp";
-const char lbl_8037CC4C[] = "bgm15_stg3_1L.dsp";
-const char lbl_8037CC60[] = "bgm15_stg3_1R.dsp";
-const char lbl_8037CC74[] = "bgm15_stg3_1sL.dsp";
-const char lbl_8037CC88[] = "bgm15_stg3_1sR.dsp";
-const char lbl_8037CC9C[] = "bgm17_stg4_1L.dsp";
-const char lbl_8037CCB0[] = "bgm17_stg4_1R.dsp";
-const char lbl_8037CCC4[] = "bgm17_stg4_1sL.dsp";
-const char lbl_8037CCD8[] = "bgm17_stg4_1sR.dsp";
-const char lbl_8037CCEC[] = "bgm19_stg5_1L.dsp";
-const char lbl_8037CD00[] = "bgm19_stg5_1R.dsp";
-const char lbl_8037CD14[] = "bgm19_stg5_1sL.dsp";
-const char lbl_8037CD28[] = "bgm19_stg5_1sR.dsp";
-const char lbl_8037CD3C[] = "bgm21_stg6_1L.dsp";
-const char lbl_8037CD50[] = "bgm21_stg6_1R.dsp";
-const char lbl_8037CD64[] = "bgm21_stg6_1sL.dsp";
-const char lbl_8037CD78[] = "bgm21_stg6_1sR.dsp";
-const char lbl_8037CD8C[] = "bgm22_stg7L.dsp";
-const char lbl_8037CD9C[] = "bgm22_stg7R.dsp";
-const char lbl_8037CDAC[] = "bgm22_stg7sL.dsp";
-const char lbl_8037CDC0[] = "bgm22_stg7sR.dsp";
-const char lbl_8037CDD4[] = "bgm23_stg8L.dsp";
-const char lbl_8037CDE4[] = "bgm23_stg8R.dsp";
-const char lbl_8037CDF4[] = "bgm23_stg8sL.dsp";
-const char lbl_8037CE08[] = "bgm23_stg8sR.dsp";
 const char *const kBgmDspFilenameTable[42] = {
-    (const char *)&lbl_8037CAEC, (const char *)&lbl_8037CAFC,
-    (const char *)&lbl_8037CB0C, (const char *)&lbl_8037CB20,
-    (const char *)&lbl_8037CB34, (const char *)&lbl_8037CB48,
-    (const char *)&lbl_8037CB5C, (const char *)&lbl_8037CB70,
-    (const char *)&lbl_8037CB84, (const char *)&lbl_8037CB98,
-    (const char *)&lbl_8037CBAC, (const char *)&lbl_8037CBC0,
-    (const char *)&lbl_8037CBD4, (const char *)&lbl_8037CBE8,
-    (const char *)&lbl_8037CBFC, (const char *)&lbl_8037CC10,
-    (const char *)&lbl_8037CC24, (const char *)&lbl_8037CC38,
-    (const char *)&lbl_8037CC4C, (const char *)&lbl_8037CC60,
-    (const char *)&lbl_8037CC74, (const char *)&lbl_8037CC88,
-    (const char *)&lbl_8037CC9C, (const char *)&lbl_8037CCB0,
-    (const char *)&lbl_8037CCC4, (const char *)&lbl_8037CCD8,
-    (const char *)&lbl_8037CCEC, (const char *)&lbl_8037CD00,
-    (const char *)&lbl_8037CD14, (const char *)&lbl_8037CD28,
-    (const char *)&lbl_8037CD3C, (const char *)&lbl_8037CD50,
-    (const char *)&lbl_8037CD64, (const char *)&lbl_8037CD78,
-    (const char *)&lbl_8037CD8C, (const char *)&lbl_8037CD9C,
-    (const char *)&lbl_8037CDAC, (const char *)&lbl_8037CDC0,
-    (const char *)&lbl_8037CDD4, (const char *)&lbl_8037CDE4,
-    (const char *)&lbl_8037CDF4, (const char *)&lbl_8037CE08
+    (const char *)"bgm01_demoL.dsp", (const char *)"bgm01_demoR.dsp",
+    (const char *)"bgm03_sysSltL.dsp", (const char *)"bgm03_sysSltR.dsp",
+    (const char *)"bgm07_sysendL.dsp", (const char *)"bgm07_sysendR.dsp",
+    (const char *)"bgm08_chasysL.dsp", (const char *)"bgm08_chasysR.dsp",
+    (const char *)"bgm09_chagamL.dsp", (const char *)"bgm09_chagamR.dsp",
+    (const char *)"bgm11_stg1_1L.dsp", (const char *)"bgm11_stg1_1R.dsp",
+    (const char *)"bgm11_stg1_1sL.dsp", (const char *)"bgm11_stg1_1sR.dsp",
+    (const char *)"bgm13_stg2_1L.dsp", (const char *)"bgm13_stg2_1R.dsp",
+    (const char *)"bgm13_stg2_1sL.dsp", (const char *)"bgm13_stg2_1sR.dsp",
+    (const char *)"bgm15_stg3_1L.dsp", (const char *)"bgm15_stg3_1R.dsp",
+    (const char *)"bgm15_stg3_1sL.dsp", (const char *)"bgm15_stg3_1sR.dsp",
+    (const char *)"bgm17_stg4_1L.dsp", (const char *)"bgm17_stg4_1R.dsp",
+    (const char *)"bgm17_stg4_1sL.dsp", (const char *)"bgm17_stg4_1sR.dsp",
+    (const char *)"bgm19_stg5_1L.dsp", (const char *)"bgm19_stg5_1R.dsp",
+    (const char *)"bgm19_stg5_1sL.dsp", (const char *)"bgm19_stg5_1sR.dsp",
+    (const char *)"bgm21_stg6_1L.dsp", (const char *)"bgm21_stg6_1R.dsp",
+    (const char *)"bgm21_stg6_1sL.dsp", (const char *)"bgm21_stg6_1sR.dsp",
+    (const char *)"bgm22_stg7L.dsp", (const char *)"bgm22_stg7R.dsp",
+    (const char *)"bgm22_stg7sL.dsp", (const char *)"bgm22_stg7sR.dsp",
+    (const char *)"bgm23_stg8L.dsp", (const char *)"bgm23_stg8R.dsp",
+    (const char *)"bgm23_stg8sL.dsp", (const char *)"bgm23_stg8sR.dsp"
 };
 /* decl: Vec3 */
 const lbl_8037CEC4_Pool lbl_8037CEC4 = {

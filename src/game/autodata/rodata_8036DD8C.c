@@ -101,18 +101,13 @@ const rodata_8036DD8C_rodata_8036DF30_Row rodata_8036DD8C_rodata_8036DF30[4] = {
     { 1, 3.0f, 1.0f, 2.8f, 0 },
     { 2, 0.0f, 1.0f, 1.5f, 0 }
 };
-const char lbl_8036DF80[] = "ef_magic_magic_stick_joint";
-const char lbl_8036DF9C[] = "ef_magic_pink_inazuma_joint";
-const char lbl_8036DFB8[] = "ef_magic_pink_obi_joint";
-const char lbl_8036DFD0[] = "ef_magic_green_joint";
-const char lbl_8036DFE8[] = "ef_magic_white_joint";
 const MapEffectDef EffectFA_Update_rodata_8036E000[6] = {
-    { 0, (void *)&lbl_8036DF80, (void *)&rodata_8036DD8C_rodata_8036DD8C },
-    { 1, (void *)&lbl_8036DF9C, (void *)&rodata_8036DD8C_rodata_8036DDC8 },
-    { 1, (void *)&lbl_8036DFB8, (void *)&rodata_8036DD8C_rodata_8036DE2C },
-    { 2, (void *)&lbl_8036DFD0, (void *)&rodata_8036DD8C_rodata_8036DE90 },
-    { 2, (void *)&lbl_8036DFE8, (void *)&rodata_8036DD8C_rodata_8036DEE0 },
-    { 2, (void *)&lbl_8036DFE8, (void *)&rodata_8036DD8C_rodata_8036DF30 }
+    { 0, (void *)"ef_magic_magic_stick_joint", (void *)&rodata_8036DD8C_rodata_8036DD8C },
+    { 1, (void *)"ef_magic_pink_inazuma_joint", (void *)&rodata_8036DD8C_rodata_8036DDC8 },
+    { 1, (void *)"ef_magic_pink_obi_joint", (void *)&rodata_8036DD8C_rodata_8036DE2C },
+    { 2, (void *)"ef_magic_green_joint", (void *)&rodata_8036DD8C_rodata_8036DE90 },
+    { 2, (void *)"ef_magic_white_joint", (void *)&rodata_8036DD8C_rodata_8036DEE0 },
+    { 2, (void *)"ef_magic_white_joint", (void *)&rodata_8036DD8C_rodata_8036DF30 }
 };
 const Vec3f EffectFA_Update_rodata_8036E048[1] = {
     { 0.0f, 0.0f, 0.0f }
