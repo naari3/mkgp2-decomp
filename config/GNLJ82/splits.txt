@@ -4306,6 +4306,7 @@ game/CardCreditFlow.cpp:
 	.rodata     start:0x803EF408 end:0x803EF418
 	.data       start:0x804EE6D8 end:0x804EE760
 	.sdata      start:0x806D07E8 end:0x806D0808
+	.sbss       start:0x806D1A90 end:0x806D1A98
 
 game/autodata/rodata_803EF418.c:
 	.rodata     start:0x803EF418 end:0x803EF5B0

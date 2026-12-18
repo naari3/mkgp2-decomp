@@ -2791,6 +2791,30 @@ KartPreview. Left there, with the reason:
   clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
 - Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
   several users, owner not decided.
+Done for text 0x801D0000 and up (lane 2, 12-18): clMnSetting, clMnLabel,
+clMnPopup, clMnYesNoWindow, ItemDisplay, CardSession, CoinMilage (.sbss and
+.bss), CreditHud, clButtonLamp, EnemyItemTable, EnemyItemTableAux,
+PathData, PathFollowerAux, clEnemyParam (+ g_tableVariant), EnemyParamAux,
+clEnemyItemDegu, TextRenderer_GetInstance, CollisionFile, clMnCardT02,
+clEnemyRunInterface (two function-local statics), clEnemyFace,
+CardCreditFlow. Left there, with the reason:
+- clYokome (g_jobRunner 0x806D1A00, storage 0x806D1A20) and CupRoundTable
+  (0x806D1980, storage 0x806D19A0): 0x1C bytes between the pointer and
+  its storage that no unit names.
+- g_itemModelSet / g_modelBank (0x806D19B0/19B4): two units in one 8-byte
+  slot. lbl_806D19B8 (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
+  Action (clCardErrCheck, deferred clMnCardErr), g_cc150RaceCount
+  (CoinMilage, KartChoiceFinish, NextRaceGP, in RoundResult's slot): more
+  than one user.
+- CardPrintFlow 0x806D1AA0..0x806D1AB8: g_cardFadeFrames is a const set by
+  an initializer (CardPrintConfig), not plain zero data.
+- NamCamFlow's delay and guard (0x806D1960): looks like a function-local
+  static, but the initializer is 0 (a static init needs no guard); the
+  unit is GC/1.3.2.
+- RoundResult .bss 0x80679DE8: 0x18 unnamed bytes before
+  g_roundResultBuffer. The 0x20 bytes after clEnemyFace's requests
+  (0x80679CC0) are read by nothing.
+- g_aiPairRecords, Read_U32 and 0x806D1920.. are ThinkBoxCreate's (lane 1).
 
 ## Not remaining work
 
