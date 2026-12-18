@@ -342,25 +342,15 @@ game/KartItem.c:
 game/autodata/rodata_802EAF00.c:
 	.rodata     start:0x802EAF00 end:0x802EAF10
 
-game/KartDriver_New_Full.c:
-	extab       start:0x80006688 end:0x80006690
-	extabindex  start:0x8001FFA0 end:0x8001FFAC
-	.text       start:0x80045E20 end:0x80045E88
-
-game/KartDriver_New_Empty.c:
-	extab       start:0x80006690 end:0x80006698
-	extabindex  start:0x8001FFAC end:0x8001FFB8
-	.text       start:0x80045E88 end:0x80045EB8
-
-game/GetItemDataEntry_Bounded.c:
-	extab       start:0x80006698 end:0x800066A0
-	extabindex  start:0x8001FFB8 end:0x8001FFC4
-	.text       start:0x80045EB8 end:0x80045EE8
+game/KartDriver_New.cpp:
+	extab       start:0x80006688 end:0x80006698
+	extabindex  start:0x8001FFA0 end:0x8001FFB8
+	.text       start:0x80045E20 end:0x80045EB8
 
 game/ItemUseStats.c:
-	extab       start:0x800066A0 end:0x800066B0
-	extabindex  start:0x8001FFC4 end:0x8001FFDC
-	.text       start:0x80045EE8 end:0x800461F0
+	extab       start:0x80006698 end:0x800066B0
+	extabindex  start:0x8001FFB8 end:0x8001FFDC
+	.text       start:0x80045EB8 end:0x800461F0
 	.data       start:0x803F5C24 end:0x803F5CE4
 
 game/PathCursor.c:
@@ -432,13 +422,10 @@ game/auto_ONKARTHIT_block.c:
 	.data       start:0x803F75D0 end:0x803F76B8
 	.sdata      start:0x806CEE00 end:0x806CEE20
 
-game/ItemStateGuard_PruneIfDeadAndReport.cpp:
+game/ItemStateGuard.cpp:
 	extab       start:0x8000718C end:0x80007194
 	extabindex  start:0x8002057C end:0x80020588
-	.text       start:0x80052F20 end:0x80052F9C
-
-game/ItemStateGuard_IsActive.c:
-	.text       start:0x80052F9C end:0x80052FB0
+	.text       start:0x80052F20 end:0x80052FB0
 
 game/CarBodyDamage.cpp:
 	extab       start:0x80007194 end:0x8000754C
@@ -498,14 +485,9 @@ game/autodata/sdata2_806D2978.c:
 	.sdata2     start:0x806D2978 end:0x806D299C
 
 game/EffectState.cpp:
-	extab       start:0x80007764 end:0x8000776C
-	extabindex  start:0x80020990 end:0x8002099C
-	.text       start:0x8005B118 end:0x8005B17C
-
-game/EffectSpeed_TickAndGet.cpp:
-	extab       start:0x8000776C end:0x80007774
-	extabindex  start:0x8002099C end:0x800209A8
-	.text       start:0x8005B17C end:0x8005B288
+	extab       start:0x80007764 end:0x80007774
+	extabindex  start:0x80020990 end:0x800209A8
+	.text       start:0x8005B118 end:0x8005B288
 
 game/EffectSteering.c:
 	extab       start:0x80007774 end:0x80007B4C

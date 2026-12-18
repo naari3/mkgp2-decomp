@@ -1,8 +1,13 @@
-/* Per-kart item use counters by item category, 0x80045EE8..0x800461F0. */
+/* Per-kart item use counters by item category, 0x80045EB8..0x800461F0. */
 
 #include "game/ItemClassTable.h"
 
 #include "game/types/ItemUseStats.h"
+
+ItemClassRow *GetItemDataEntry_Bounded(int id)
+{
+    return ItemClass_LookupBounded(id);
+}
 
 static inline void ItemUseStats_DecrementCategory(ItemUseStats *stats, int category)
 {
