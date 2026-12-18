@@ -2742,6 +2742,13 @@ sits in front of the first function's own constants is a dropped function.
   initializer from the target. With literals, `volume * (b2F * 0.0078125f)`
   converts volume first; `float gain = 0.0078125f;` and `b2F * gain` keeps
   the target's order.
+- WeatherSystem.c: the cup BGM lists are `static const int [2]` arrays at
+  file scope; own_pool refuses non-float objects, own_pool_manual takes them.
+- RaceVoice.c (C): the three "behind you" phrase ids (6 bytes) open the pool,
+  so they are a file-scope `static const VoiceList3` (ASSUMED), and the
+  per-frame tick's 8-second item-call timeout (1000, 8) stands before
+  TickItemAttackCall's 2.5: a plain `static int BgmStateTimedOut(void)`
+  defined just before TickItemAttackCall, expanded at both call sites.
 
 ## Tables back in their units (thread B, 12-18)
 

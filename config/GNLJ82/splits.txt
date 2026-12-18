@@ -2957,9 +2957,6 @@ game/sprite/Sprite.cpp:
 	.bss        start:0x80678970 end:0x80678A0C
 	.sdata2     start:0x806D97D8 end:0x806D97E8
 
-game/autodata/sdata2_806D97E8.c:
-	.sdata2     start:0x806D97E8 end:0x806D9848
-
 game/voice/RaceVoice.c:
 	extab       start:0x80012A60 end:0x80012BA8
 	extabindex  start:0x80027638 end:0x80027824
@@ -2967,6 +2964,7 @@ game/voice/RaceVoice.c:
 	.rodata     start:0x803810A8 end:0x80383CF8
 	.data       start:0x80496C38 end:0x8049A204
 	.bss        start:0x80678D90 end:0x80679260
+	.sdata2     start:0x806D97E8 end:0x806D9848
 
 game/autodata/rodata_80383CF8.c:
 	.rodata     start:0x80383CF8 end:0x803993A0
