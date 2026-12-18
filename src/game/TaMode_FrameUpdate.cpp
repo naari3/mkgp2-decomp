@@ -17,41 +17,11 @@ static inline int RegisterGhost(float *matrix, void *render) {
     return PathManager_RegisterCarObject(g_taPathManager, matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);
 }
 
-/* The shared speed table opens .rodata; ghost filenames and loading messages follow. */
+/* The shared speed table opens .rodata; the ghost file names (literals in
+ * the record tables below) and the loading messages follow. */
 #include "game/speed_curves.h"
+#pragma readonly_strings on
 extern "C" {
-extern const char lbl_80321D7C[0x10] = "ta_mr_short.bin";
-extern const char lbl_80321D8C[0xF] = "ta_mr_long.bin";
-extern const char lbl_80321D9C[0x10] = "ta_dk_short.bin";
-extern const char lbl_80321DAC[0xF] = "ta_dk_long.bin";
-extern const char lbl_80321DBC[0x10] = "ta_wc_short.bin";
-extern const char lbl_80321DCC[0xF] = "ta_wc_long.bin";
-extern const char lbl_80321DDC[0x10] = "ta_pc_short.bin";
-extern const char lbl_80321DEC[0xF] = "ta_pc_long.bin";
-extern const char lbl_80321DFC[0x10] = "ta_kp_short.bin";
-extern const char lbl_80321E0C[0xF] = "ta_kp_long.bin";
-extern const char lbl_80321E1C[0x10] = "ta_rb_short.bin";
-extern const char lbl_80321E2C[0xF] = "ta_rb_long.bin";
-extern const char lbl_80321E3C[0x10] = "ta_yi_short.bin";
-extern const char lbl_80321E4C[0xF] = "ta_yi_long.bin";
-extern const char lbl_80321E5C[0x10] = "ta_dn_short.bin";
-extern const char lbl_80321E6C[0xF] = "ta_dn_long.bin";
-extern const char lbl_80321E7C[0x11] = "ta_mr_shortR.bin";
-extern const char lbl_80321E90[0x10] = "ta_mr_longR.bin";
-extern const char lbl_80321EA0[0x11] = "ta_dk_shortR.bin";
-extern const char lbl_80321EB4[0x10] = "ta_dk_longR.bin";
-extern const char lbl_80321EC4[0x11] = "ta_wc_shortR.bin";
-extern const char lbl_80321ED8[0x10] = "ta_wc_longR.bin";
-extern const char lbl_80321EE8[0x11] = "ta_pc_shortR.bin";
-extern const char lbl_80321EFC[0x10] = "ta_pc_longR.bin";
-extern const char lbl_80321F0C[0x11] = "ta_kp_shortR.bin";
-extern const char lbl_80321F20[0x10] = "ta_kp_longR.bin";
-extern const char lbl_80321F30[0x11] = "ta_rb_shortR.bin";
-extern const char lbl_80321F44[0x10] = "ta_rb_longR.bin";
-extern const char lbl_80321F54[0x11] = "ta_yi_shortR.bin";
-extern const char lbl_80321F68[0x10] = "ta_yi_longR.bin";
-extern const char lbl_80321F78[0x11] = "ta_dn_shortR.bin";
-extern const char lbl_80321F8C[0x10] = "ta_dn_longR.bin";
 #ifndef __MWERKS__
 /* The console compiler emits these symbols in the RTTI and message pool. */
 extern const char lbl_80321F9C[0x11] = "clGameTimeAttack";
@@ -130,53 +100,53 @@ extern "C" TaBattlePrefix BATTLE = {
         },
     },
     {
-        { 0, lbl_80321D7C, 7128, 117.0f },
-        { 1, lbl_80321D8C, 7192, 118.0f },
-        { 6, lbl_80321D9C, 6653, 111.0f },
-        { 6, lbl_80321DAC, 6976, 120.0f },
-        { 2, lbl_80321DBC, 7052, 119.0f },
-        { 2, lbl_80321DCC, 8605, 144.0f },
-        { 8, lbl_80321DDC, 7793, 127.0f },
-        { 8, lbl_80321DEC, 8983, 150.0f },
-        { 4, lbl_80321DFC, 7730, 130.0f },
-        { 4, lbl_80321E0C, 7086, 119.0f },
-        { 3, lbl_80321E1C, 8575, 140.0f },
-        { 10, lbl_80321E2C, 8784, 147.0f },
-        { 3, lbl_80321E3C, 8575, 140.0f },
-        { 10, lbl_80321E2C, 8784, 147.0f },
-        { 3, lbl_80321E1C, 8575, 140.0f },
-        { 10, lbl_80321E2C, 8784, 147.0f },
+        { 0, "ta_mr_short.bin", 7128, 117.0f },
+        { 1, "ta_mr_long.bin", 7192, 118.0f },
+        { 6, "ta_dk_short.bin", 6653, 111.0f },
+        { 6, "ta_dk_long.bin", 6976, 120.0f },
+        { 2, "ta_wc_short.bin", 7052, 119.0f },
+        { 2, "ta_wc_long.bin", 8605, 144.0f },
+        { 8, "ta_pc_short.bin", 7793, 127.0f },
+        { 8, "ta_pc_long.bin", 8983, 150.0f },
+        { 4, "ta_kp_short.bin", 7730, 130.0f },
+        { 4, "ta_kp_long.bin", 7086, 119.0f },
+        { 3, "ta_rb_short.bin", 8575, 140.0f },
+        { 10, "ta_rb_long.bin", 8784, 147.0f },
+        { 3, "ta_yi_short.bin", 8575, 140.0f },
+        { 10, "ta_rb_long.bin", 8784, 147.0f },
+        { 3, "ta_rb_short.bin", 8575, 140.0f },
+        { 10, "ta_rb_long.bin", 8784, 147.0f },
     }
 };
 
 static TaRecord taNormalRecords[16][2] = {
-    { { 0, lbl_80321D7C, 7443, 122.0999984741211f }, { 1, lbl_80321D8C, 7714, 126.5f } },
-    { { 10, lbl_80321D9C, 6472, 105.9000015258789f }, { 8, lbl_80321DAC, 7686, 126.0999984741211f } },
-    { { 2, lbl_80321DBC, 7847, 128.6999969482422f }, { 12, lbl_80321DCC, 7876, 129.1999969482422f } },
-    { { 8, lbl_80321DDC, 7373, 120.80000305175781f }, { 9, lbl_80321DEC, 8542, 140.3000030517578f } },
-    { { 7, lbl_80321DFC, 7400, 121.30000305175781f }, { 3, lbl_80321E0C, 8932, 146.8000030517578f } },
-    { { 11, lbl_80321E1C, 9052, 148.8000030517578f }, { 5, lbl_80321E2C, 9548, 154.10000610351562f } },
-    { { 4, lbl_80321E3C, 7528, 123.4000015258789f }, { 2, lbl_80321E4C, 8170, 132.0f } },
-    { { 0, lbl_80321E5C, 7746, 127.0999984741211f }, { 4, lbl_80321E6C, 7580, 125.30000305175781f } },
-    { { 0, lbl_80321E7C, 7146, 117.5f }, { 1, lbl_80321E90, 7316, 118.5f } },
-    { { 6, lbl_80321EA0, 6748, 112.0f }, { 6, lbl_80321EB4, 7067, 119.5f } },
-    { { 2, lbl_80321EC4, 7143, 118.5f }, { 2, lbl_80321ED8, 8652, 142.0f } },
-    { { 8, lbl_80321EE8, 7727, 127.0f }, { 8, lbl_80321EFC, 9021, 152.0f } },
-    { { 4, lbl_80321F0C, 7880, 130.5f }, { 4, lbl_80321F20, 7216, 118.5f } },
-    { { 7, lbl_80321F30, 8577, 138.5f }, { 5, lbl_80321F44, 8829, 146.5f } },
-    { { 7, lbl_80321F30, 8577, 138.5f }, { 5, lbl_80321F44, 8829, 146.5f } },
-    { { 7, lbl_80321F30, 8577, 138.5f }, { 5, lbl_80321F44, 8829, 146.5f } },
+    { { 0, "ta_mr_short.bin", 7443, 122.0999984741211f }, { 1, "ta_mr_long.bin", 7714, 126.5f } },
+    { { 10, "ta_dk_short.bin", 6472, 105.9000015258789f }, { 8, "ta_dk_long.bin", 7686, 126.0999984741211f } },
+    { { 2, "ta_wc_short.bin", 7847, 128.6999969482422f }, { 12, "ta_wc_long.bin", 7876, 129.1999969482422f } },
+    { { 8, "ta_pc_short.bin", 7373, 120.80000305175781f }, { 9, "ta_pc_long.bin", 8542, 140.3000030517578f } },
+    { { 7, "ta_kp_short.bin", 7400, 121.30000305175781f }, { 3, "ta_kp_long.bin", 8932, 146.8000030517578f } },
+    { { 11, "ta_rb_short.bin", 9052, 148.8000030517578f }, { 5, "ta_rb_long.bin", 9548, 154.10000610351562f } },
+    { { 4, "ta_yi_short.bin", 7528, 123.4000015258789f }, { 2, "ta_yi_long.bin", 8170, 132.0f } },
+    { { 0, "ta_dn_short.bin", 7746, 127.0999984741211f }, { 4, "ta_dn_long.bin", 7580, 125.30000305175781f } },
+    { { 0, "ta_mr_shortR.bin", 7146, 117.5f }, { 1, "ta_mr_longR.bin", 7316, 118.5f } },
+    { { 6, "ta_dk_shortR.bin", 6748, 112.0f }, { 6, "ta_dk_longR.bin", 7067, 119.5f } },
+    { { 2, "ta_wc_shortR.bin", 7143, 118.5f }, { 2, "ta_wc_longR.bin", 8652, 142.0f } },
+    { { 8, "ta_pc_shortR.bin", 7727, 127.0f }, { 8, "ta_pc_longR.bin", 9021, 152.0f } },
+    { { 4, "ta_kp_shortR.bin", 7880, 130.5f }, { 4, "ta_kp_longR.bin", 7216, 118.5f } },
+    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
+    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
+    { { 7, "ta_rb_shortR.bin", 8577, 138.5f }, { 5, "ta_rb_longR.bin", 8829, 146.5f } },
 };
 
 static TaRecord taReverseRecords[8][2] = {
-    { { 6, lbl_80321E7C, 7503, 123.0999984741211f }, { 1, lbl_80321E90, 7627, 125.0999984741211f } },
-    { { 7, lbl_80321EA0, 6487, 106.0999984741211f }, { 12, lbl_80321EB4, 7626, 125.0999984741211f } },
-    { { 6, lbl_80321EC4, 7929, 130.10000610351562f }, { 5, lbl_80321ED8, 7818, 131.3000030517578f } },
-    { { 3, lbl_80321EE8, 7526, 123.4000015258789f }, { 10, lbl_80321EFC, 8630, 141.8000030517578f } },
-    { { 10, lbl_80321F0C, 7372, 120.80000305175781f }, { 12, lbl_80321F20, 8836, 145.1999969482422f } },
-    { { 9, lbl_80321F30, 9018, 148.1999969482422f }, { 7, lbl_80321F44, 9888, 162.6999969482422f } },
-    { { 2, lbl_80321F54, 7558, 123.9000015258789f }, { 4, lbl_80321F68, 8199, 134.60000610351562f } },
-    { { 11, lbl_80321F78, 7708, 126.4000015258789f }, { 0, lbl_80321F8C, 7687, 126.0999984741211f } },
+    { { 6, "ta_mr_shortR.bin", 7503, 123.0999984741211f }, { 1, "ta_mr_longR.bin", 7627, 125.0999984741211f } },
+    { { 7, "ta_dk_shortR.bin", 6487, 106.0999984741211f }, { 12, "ta_dk_longR.bin", 7626, 125.0999984741211f } },
+    { { 6, "ta_wc_shortR.bin", 7929, 130.10000610351562f }, { 5, "ta_wc_longR.bin", 7818, 131.3000030517578f } },
+    { { 3, "ta_pc_shortR.bin", 7526, 123.4000015258789f }, { 10, "ta_pc_longR.bin", 8630, 141.8000030517578f } },
+    { { 10, "ta_kp_shortR.bin", 7372, 120.80000305175781f }, { 12, "ta_kp_longR.bin", 8836, 145.1999969482422f } },
+    { { 9, "ta_rb_shortR.bin", 9018, 148.1999969482422f }, { 7, "ta_rb_longR.bin", 9888, 162.6999969482422f } },
+    { { 2, "ta_yi_shortR.bin", 7558, 123.9000015258789f }, { 4, "ta_yi_longR.bin", 8199, 134.60000610351562f } },
+    { { 11, "ta_dn_shortR.bin", 7708, 126.4000015258789f }, { 0, "ta_dn_longR.bin", 7687, 126.0999984741211f } },
 };
 
 static unsigned int taMemberFunction[3] = { 0, 16, 0 };
@@ -795,8 +765,6 @@ int clGameTimeAttack::Update()
     return -2;
 }
 
-
-#pragma readonly_strings on
 
 extern "C" {
 tafu::Vec g_taCamEye;
