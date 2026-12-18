@@ -561,7 +561,7 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 
 extern RayColors KartFx_BoostExhaustRayTick_data_8041A280[2];
 
-extern signed char KartFx_BoostExhaustRayTick_bss_806D14B8;
+signed char KartFx_BoostExhaustRayTick_bss_806D14B8;
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float m[4][4]);
 
