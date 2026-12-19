@@ -1,9 +1,9 @@
 /* clMenu: deferred generation, definitions in reverse target order. */
 typedef struct MenuEntry {
-    unsigned int field0;   /* 0x0 */
-    char *label;           /* 0x4 */
-    unsigned char pad8;    /* 0x8 */
-    unsigned char hidden;  /* 0x9 */
+    /* 0x0 */ struct FlowObject *(*create)(void);
+    /* 0x4 */ const char *name;
+    /* 0x8 */ unsigned char pad8;
+    /* 0x9 */ unsigned char hidden;
 } MenuEntry;
 
 #include "game/types/clJobRunner.h"
@@ -48,7 +48,7 @@ clMenu::clMenu(MenuEntry *menuEntries) {
     this->entries = menuEntries;
     this->blink = 0;
     this->count = 0;
-    while (this->entries[this->count].field0 != 0) {
+    while (this->entries[this->count].create != 0) {
         this->count++;
     }
     this->cursor = 0;
@@ -108,7 +108,7 @@ void clMenu::Draw() {
     row = 6;
     for (i = 0; i < this->count; i++) {
         if (this->entries[i].hidden == 0) {
-            OverlayText(2, 3, row, this->entries[i].label);
+            OverlayText(2, 3, row, this->entries[i].name);
             if (this->blink < 0x18 && this->cursor == i) {
                 OverlayText(2, 1, row, "=>");
             }
