@@ -164,6 +164,8 @@ void PCBComm_BuildBroadcastSlot(void)
 
 #pragma push
 #pragma use_lmw_stmw on
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* Observed link-slot storage only; no foreign data is owned by this TU. */
 #include "game/types/PcbLinkSlot.h"
 extern TCPConn* g_pcbOutgoingConns[];
@@ -328,8 +330,6 @@ int PCBCheck_ProcessLinks(void)
 #pragma push
 #pragma use_lmw_stmw on
 #include "game/types/reg_args.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* PCB link communication unit, .text 0x80083348..0x80086A0C: receive / send /
  * sync-state, sync phases, ring-buffer and slot accessors, boot PCB check,
  * debug overlays and the lifecycle (Process / Shutdown / Init).
@@ -1876,6 +1876,9 @@ void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 }
 #include "game/types/ScopedTimer.h"
+#ifdef __MWERKS__
+#include "libc/stddef.h"
+#endif
 
 static inline int SlotId(PcbLinkSlot *slot) { return PCB_FLAGS16_ID(slot->flags.value); }
 static inline void SetSlotId(PcbLinkSlot *slot, int id) {
@@ -1961,11 +1964,12 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
             for (i = 0; i < 4; ++i, ++slot) {
                 if (slot->flags.byte.local != 1 && address == PcbIdToIp_GetCached(SlotId(slot))) {
                     off = i * sizeof(PcbLinkSlot);
-                    PcbLinkSlot *sel = (PcbLinkSlot *)((u8 *)&g_slots[0].secondary + off);
-                    if (*(TCPConn **)sel != 0) TCPConn_Close(*(TCPConn **)sel);
-                    *(TCPConn **)sel = g_in[i];
+                    TCPConn **secondary = (TCPConn **)((u8 *)&g_slots[0].secondary + off);
+                    if (*secondary != 0) TCPConn_Close(*secondary);
+                    *secondary = g_in[i];
                     int socket = PcbListener_TakeAcceptedSocket(g_pcbListener);
-                    TCPConn_Init(*(TCPConn **)sel, PCB_FLAGS_ID(*(PcbLinkFlags *)((u8 *)g_slots + 0xa34 + off), half), socket, 1);
+                    PcbLinkFlags *flags = (PcbLinkFlags *)((u8 *)g_slots + offsetof(PcbLinkSlot, flags) + off);
+                    TCPConn_Init(*secondary, PCB_FLAGS_ID(*flags, half), socket, 1);
                     accepted = 1;
                     break;
                 }
