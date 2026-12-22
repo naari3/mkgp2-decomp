@@ -1712,7 +1712,6 @@ extern unsigned int __vt__7clCGame[];
 C_REGION_END
 #pragma cplusplus on
 void *operator new(size_t size);
-void operator delete(void *p);
 
 typedef struct RIVec { float x, y, z; } RIVec;
 #include "game/types/CourseEnvironment.h"

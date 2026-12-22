@@ -26,7 +26,6 @@ extern void Draw2D_SpriteRGBA(int layer, float x, float y, float sx, float sy, f
 extern void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
 extern void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 extern void PreloadResource(int resId);
-extern void MemoryManager_TimedFree(void *p);
 }
 
 /* The first user of the task interfaces in link order: it emits their weak

@@ -15,7 +15,6 @@
 #include "game/HudPartMask.h"
 #include "game/singleton.h"
 
-void *operator new(size_t size);
 void operator delete(void *p) throw();
 
 /* --- owned .data 0x804ECC20..0x804EDA78 (tools/own_data.py) --- */

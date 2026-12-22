@@ -12,7 +12,6 @@ extern unsigned char g_roundItemChoices[3];
 int Item_GetIconSprite(int, void *);
 void ReleaseResource(int);
 extern int g_gameMode, g_cupId;
-void PreloadResource(int);
 }
 
 /* Original shared animation curves and child layout pool at 0x803E5878. */

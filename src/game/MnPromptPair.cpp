@@ -64,7 +64,6 @@ void MnPromptPair_ShowPedalAlt(MnPromptPair *self) {
 #include "game/types/MnPromptPair.h"
 
 extern "C" {
-extern void MemoryManager_TimedFree(void *);
 
 
 void MnPromptPair_Draw(MnPromptPair *self) {
