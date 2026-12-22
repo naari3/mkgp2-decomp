@@ -2107,7 +2107,7 @@ game/CourseTables.c:
 	.sdata2     start:0x806D74C0 end:0x806D7670
 
 game/autodata/sdata2_806D7670.c:
-	.sdata2     start:0x806D7670 end:0x806D76F0
+	.sdata2     start:0x806D7670 end:0x806D76D0
 
 game/GetTextureByIdAndLang.c:
 	extab       start:0x8000D3D0 end:0x8000D3D8
@@ -2130,6 +2130,7 @@ game/KartPreview.c:
 	.data       start:0x8048EA98 end:0x8048EB18
 	.sdata      start:0x806CF650 end:0x806CF668
 	.sbss       start:0x806D1560 end:0x806D1568
+	.sdata2     start:0x806D76D0 end:0x806D76F0
 
 game/clCSPartsPedal.cpp:
 	extab       start:0x8000D630 end:0x8000D668

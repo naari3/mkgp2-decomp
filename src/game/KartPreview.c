@@ -59,8 +59,6 @@ void operator delete(void *p);
 
 extern "C" {
 extern void DoublyLinkedList_EraseRange();
-extern const float lbl_806D76E0;
-extern const float lbl_806D76E4;
 
 void PreviewModel_RenderLayer(int layer);
 void PreviewModel_RenderAll(void);
@@ -219,11 +217,11 @@ extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     OrthoCam_Acquire();
     PreviewLight_Acquire();
     model = 0;
-    x = lbl_806D76E0;
-    y = lbl_806D76E0;
-    r = lbl_806D76E4;
-    g = lbl_806D76E4;
-    b = lbl_806D76E4;
+    x = 0.0f;
+    y = 0.0f;
+    r = 1.0f;
+    g = 1.0f;
+    b = 1.0f;
     model = new clNormal3D((const char *)resource, flag);
     if (flag) {
         clNormal3D_SetFlags(model, 0x40000000, 0);
@@ -346,14 +344,9 @@ extern "C" {
 
 #include "game/types/CharacterData.h"
 
-
 extern unsigned int g_previewLightRefCount;
 extern RenderTargetHolder *g_previewLight;
 extern char g_renderTargetLightDesc[];
-extern char lbl_806D76D0[7];
-extern char lbl_806D76D8[5];
-extern const float lbl_806D76E0;
-extern const float lbl_806D76E4;
 
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
@@ -383,10 +376,8 @@ extern int PreviewLight_Acquire(void);
 
 }
 
-
 void *operator new(size_t size);
 void operator delete(void *p);
-
 
 #include "game/types/clCSKartModel.h"
 
@@ -399,7 +390,7 @@ static inline unsigned char HSD_JObjMtxIsDirty(HSD_JObj *jobj)
     unsigned char result;
 
     if (jobj == 0) {
-        __assert(lbl_806D76D0, 0x25D, lbl_806D76D8);
+        __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
     if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
@@ -421,7 +412,7 @@ static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
 static inline void *HSD_JObjGetMtxPtr(HSD_JObj *jobj)
 {
     if (jobj == 0) {
-        __assert(lbl_806D76D0, 0x47C, lbl_806D76D8);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     HSD_JObjSetupMatrix(jobj);
     return jobj->mtx;
@@ -459,8 +450,6 @@ extern HSD_JObj *ResolveJointByName(void *model, const char *name);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void HSD_JObjSetFlagsAll(void *jobj, int flags);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
-extern const float lbl_806D76E8;
-extern const float lbl_806D76EC;
 
 /* .rodata 0x803600E0..0x80360440 (TU-owned). The ctor addresses everything
  * from the section start, so the tables it reads are statics. */
@@ -532,10 +521,9 @@ char *g_kartPreviewCharaNames[13] = {
 };
 extern void __dt__18clCSModelInterfaceFv();
 
-
 static inline void KP_GetTranslate(HSD_JObj *j, Vec3 *v) {
     if (!j) {
-        __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);
+        __assert("jobj.h", 0x3e4, "jobj");
     }
     *v = j->translate;
 }
@@ -544,7 +532,7 @@ static inline unsigned char KP_MtxIsDirty(HSD_JObj *j) {
     unsigned char ret;
 
     if (!j) {
-        __assert(lbl_806D76D0, 0x25d, lbl_806D76D8);
+        __assert("jobj.h", 0x25d, "jobj");
     }
     ret = 0;
     if (!(j->flags & 0x800000) && (j->flags & 0x40)) {
@@ -561,7 +549,7 @@ static inline void KP_SetMtxDirty(HSD_JObj *j) {
 
 static inline void KP_SetTranslate(HSD_JObj *j, float x, float y, float z) {
     if (!j) {
-        __assert(lbl_806D76D0, 0x3a9, lbl_806D76D8);
+        __assert("jobj.h", 0x3a9, "jobj");
     }
     j->translate.x = x;
     j->translate.y = y;
@@ -586,12 +574,12 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
 
     OrthoCam_Acquire();
     PreviewLight_Acquire();
-    view_x = lbl_806D76E0;
-    view_y = lbl_806D76E0;
+    view_x = 0.0f;
+    view_y = 0.0f;
     chara = ch;
     anim_state = 0;
-    frame = lbl_806D76E0;
-    end_frame = lbl_806D76E8;
+    frame = 0.0f;
+    end_frame = 60.0f;
     kart = 0;
     obj8 = 0;
     driver = 0;
@@ -611,12 +599,12 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         kart = new clNormal3D((char *)km->full, flag);
         driver = new clNormal3D((const char *)cd->driver_model, flag);
         obj10 = new clNormal3D((const char *)cd->kart_model, 0);
-        clNormal3D_SetScale(driver, lbl_806D76E0, 0, lbl_806D76E4, lbl_806D76E0, lbl_806D76E0);
+        clNormal3D_SetScale(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (chara) {
         case 3:
             jobj28 = ResolveJointByName(driver, sKPWingJoint);
             obj24 = new clNormal3D(sKPWingModel, flag);
-            clNormal3D_SetScale(obj24, lbl_806D76E0, 0, lbl_806D76E4, lbl_806D76E0, lbl_806D76EC);
+            clNormal3D_SetScale(obj24, 0.0f, 0, 1.0f, 0.0f, 30.0f);
             break;
         }
         sprintf(buf, sKPFmtHead, g_kartPreviewCharaNames[chara]);
@@ -640,7 +628,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             sprintf(buf, sKPFmtDriver0, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             if (!src) {
-                __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);
+                __assert("jobj.h", 0x3e4, "jobj");
             }
             x = src->translate.x;
             y = src->translate.y;
@@ -654,7 +642,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             sprintf(buf, sKPFmtDriver1, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             if (!src) {
-                __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);
+                __assert("jobj.h", 0x3e4, "jobj");
             }
             x = src->translate.x;
             y = src->translate.y;
@@ -668,7 +656,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             sprintf(buf, sKPFmtDriver2, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             if (!src) {
-                __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);
+                __assert("jobj.h", 0x3e4, "jobj");
             }
             x = src->translate.x;
             y = src->translate.y;
@@ -682,7 +670,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             sprintf(buf, sKPFmtDriver3, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
             if (!src) {
-                __assert(lbl_806D76D0, 0x3e4, lbl_806D76D8);
+                __assert("jobj.h", 0x3e4, "jobj");
             }
             x = src->translate.x;
             y = src->translate.y;
@@ -714,8 +702,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         for (i = 0; i < 4; i++) {
             anims14[i] = new clNormal3D(((KPCharData *)cd)->anims[g_kartPreviewAnimIds[i]], 0);
         }
-        clNormal3D_SetScale(obj10, lbl_806D76EC, anims14[0], lbl_806D76E0, lbl_806D76E0, lbl_806D76E0);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), lbl_806D76E0, 0);
+        clNormal3D_SetScale(obj10, 30.0f, anims14[0], 0.0f, 0.0f, 0.0f);
+        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
             clNormal3D_SetFlags(kart, 0x40000000, 0);
             clNormal3D_SetFlags(driver, 0x40000000, 0);
@@ -791,16 +779,17 @@ extern "C" void clCSKartModel_Animate(clCSKartModel *p) {
         } else {
             anim = p->anims14[1];
         }
-        clNormal3D_SetScale(p->obj10, p->frame, anim, lbl_806D76E0, lbl_806D76E0, lbl_806D76E0);
-        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->obj10), Archive_GetRootJObj(p->driver), lbl_806D76E0, 0);
+        clNormal3D_SetScale(p->obj10, p->frame, anim, 0.0f, 0.0f, 0.0f);
+        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->obj10), Archive_GetRootJObj(p->driver), 0.0f, 0);
         Object_DriveAnimMatrix(p->driver);
         if (p->obj24) {
             clNormal3D_Exec(p->obj24);
         }
-        frame = p->frame + lbl_806D76E4;
+        frame = p->frame;
+        frame += 1.0f;
         p->frame = frame;
         if (frame >= p->end_frame) {
-            p->frame = lbl_806D76E0;
+            p->frame = 0.0f;
         }
     }
 }
