@@ -14,7 +14,6 @@ extern unsigned char lbl_806D7288[5];
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
 
-#include "game/types/ModelPair.h"
 
 #include "game/types/Deletable.h"
 

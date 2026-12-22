@@ -604,7 +604,6 @@ void CoinSystem_UpdateAll(void)
  * 0x8013A534..0x8013A5BC: timed coin system update.
  */
 
-#include "game/types/ModelPair.h"
 
 /* TOP-END */
 
