@@ -1073,6 +1073,7 @@ C_REGION_END
 /* ==== game/AI_UpdateItemUseLogic.cpp (0x801ea2fc) ==== */
 #pragma use_lmw_stmw on
 #include "game/types/Vec3.h"
+#include "game/clNormal3D.h"
 struct AIItemController {
 char pad[0xEC];
 int itemTimer;
@@ -1090,7 +1091,6 @@ int AI_GetLapDifference(void *);
 unsigned char AI_CheckItemSuppression(int, int, int);
 unsigned char AI_HasItem(void *);
 void *KartDriver_GetJObjRootIfReady(void *);
-void Object_GetJObjPositionVec(void *, Vec3 *);
 float AI_GetYaw(void *);
 int AI_GetItemType(void *);
 #ifdef __MWERKS__
@@ -1459,7 +1459,6 @@ typedef struct PairItemRender { char pad[0x248]; int kartId; } PairItemRender;
 extern unsigned char AI_HasItem(void *);
 extern unsigned char AI_CheckItemSuppression(int, int, int);
 extern void *KartDriver_GetJObjRootIfReady(void *);
-extern void Object_GetJObjPositionVec(void *, Vec3 *);
 extern float AI_GetYaw(void *);
 extern int AI_GetItemType(void *);
 #ifdef __MWERKS__

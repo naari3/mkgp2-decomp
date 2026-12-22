@@ -6,13 +6,11 @@
 extern "C" {
 void __assert(const char *, int, const char *);
 unsigned char Cull_SphereVisible(Vec3 *, float);
-void Object_RenderJObjEx(void *, HSD_JObj *, int);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-void Object_DtorWithGXSync(void *, int);
 void DebugPrintf(const char *, ...);
-HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 }
 #include "game/types/clPCFruit.h"
+#include "game/clNormal3D.h"
 static inline HSD_JObj *JObjGetChild(HSD_JObj *jobj) {
     if (jobj == 0) {
         return 0;

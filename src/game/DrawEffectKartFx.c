@@ -15,6 +15,7 @@
 
 /* Shared effect parameter pool, addressed from one section base. */
 #include "game/speed_curves.h"
+#include "game/PCBCheck.h"
 
 const float g_starAuraCharScales[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
 
@@ -435,7 +436,6 @@ extern int g_gameMode, g_kartVariant, g_cupId;
 
 double sin(double);
 
-extern unsigned char *PcbSlot_GetByIndex(int pcbIdx);
 
 extern float Mtx44_GetPitchOfPosZ_Padded(const void *);
 
