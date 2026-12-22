@@ -115,7 +115,7 @@ clMnCardT01::clMnCardT01(int arg)
     SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DA7E4, lbl_806DA7E8);
     SpritePairOwner_Tick(prompt.p);
     SpritePairOwner_FadeIn(prompt.p);
-    *((unsigned char *)window.p + 0x20) = 1;
+    window.p->showBg = 1;
 }
 
 clMnCardT01::~clMnCardT01() {
@@ -280,8 +280,8 @@ void clMnCardT01::Update() {
     }
     if (self->state >= 1 && self->state < 6) {
         TextRenderer_Draw(TextRenderer_GetInstance(), self->texts, 4);
-        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)self->texts + 0x230, 4);
-        TextRenderer_Draw(TextRenderer_GetInstance(), (char *)self->texts + 0x460, 4);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &self->texts[1], 4);
+        TextRenderer_Draw(TextRenderer_GetInstance(), &self->texts[2], 4);
     }
     if (self->detail) {
         if (self->state == 5) ChoicePanel_Update(self->detail, 0, 0);
