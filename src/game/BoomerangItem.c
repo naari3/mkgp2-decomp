@@ -492,9 +492,6 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
     }
 }
 
-static const char boomerangHatiJoint[] = "item_hati_joint";
-static const char boomerangFlowerJoint[] = "item_flower_joint";
-static const char boomerangTopJoint[] = "item_top_joint";
 /* BoomerangItem_Tick (0x800FFBB8): per-frame tick of the boomerang item.
  * On spawn it allocates its partner object (kind 0x57) and splits the two
  * blade joints between them. State 1 is held/flying, state 2 fades it out
@@ -550,8 +547,8 @@ void BoomerangItem_Tick(ItemObject *self)
     case 0:
         w->spawned = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x55);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, boomerangHatiJoint, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, boomerangFlowerJoint, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hati_joint", 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_flower_joint", 0x10, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->thrown = 1;
         self->sprite.flags = 4;
@@ -564,8 +561,8 @@ void BoomerangItem_Tick(ItemObject *self)
             w->sub->kind = 0x57;
             w->sub->parent = self;
             SpriteSlot_InitNonLoop(&w->sub->sprite, 0x56);
-            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, boomerangHatiJoint, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, boomerangFlowerJoint, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, "item_hati_joint", 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, "item_flower_joint", 0x10, 0);
             w->sub->common.ownerSlot = w->owner.slot;
             w->sub->common.driver = w->driver;
             w->sub->hitPriority = 4;
@@ -630,7 +627,7 @@ void BoomerangItem_Tick(ItemObject *self)
     }
     SpriteSlot_TickAnim(&self->sprite);
     if (w->sub != 0) {
-        JointByName_GetWorldPosition(&w->sub->position, &self->sprite, boomerangTopJoint);
+        JointByName_GetWorldPosition(&w->sub->position, &self->sprite, "item_top_joint");
         w->sub->scale = self->scale * w->pace;
         w->sub->sprite.alpha = self->sprite.alpha;
         w->sub->sprite.animated = self->sprite.animated;
