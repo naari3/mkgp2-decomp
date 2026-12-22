@@ -93,8 +93,6 @@ void Object_DriveAnimMatrix(clNormal3D *m);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
-unsigned char IsRaceStarted(void);
-void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *cobj, Vec3f *pos);
 unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 }

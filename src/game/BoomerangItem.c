@@ -9,7 +9,7 @@
  * turns toward it (5 deg/frame) until within 100 units or 30 frames, then
  * swings back (10 deg/frame) until the tracker reports the return. */
 
-extern RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *ctx, int idx);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char anim, float frame);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);

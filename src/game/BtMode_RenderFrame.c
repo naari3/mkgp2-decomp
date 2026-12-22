@@ -44,9 +44,8 @@ void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
 void SceneFog_Apply(void);
-void IsTimerModeEnabled(void);
+#include "game/clGame.h"
 #include "game/auto_ONKARTHIT_block.h"
-unsigned char IsRaceStarted(void);
 void clCamera_DebugDraw(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
@@ -64,7 +63,6 @@ void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemSelectChildSprite_Draw(void *p);
-void *GetKartSlotKartVariant(int slot);
 void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 }

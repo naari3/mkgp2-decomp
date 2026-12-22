@@ -81,7 +81,7 @@ extern const float lbl_806DA3F4;
 AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 void *Read_U32[8];
-int GetKartSlotCharId(int);
+#include "game/clGame.h"
 int Path_GetTotalCount(void *);
 void AIItemSlot_ResetAll();
 void MemoryManager_TimedFree(void *);
@@ -186,9 +186,6 @@ void *PathFollower_EnsureGlobalAlloc();
 void PathFollower_EnsureAuxAlloc();
 void EnemyItemTable_GetAux();
 void EnemyParam_GetAux();
-void ProcessSystemTick(int);
-int RaceSlot_GetDriverId(int);
-int GetKartSlotCharId(int);
 int AI_GetPathId(AIKart *);
 KartDriver *KartController_GetRenderObj(void *);
 void *GetKartTuningEntry(void *, int, int, int);
@@ -393,7 +390,6 @@ void *firstCar;
 };
 struct RankingManager { RankingThinkBox *box; };
 extern "C"{
-unsigned char IsRaceStarted();
 void *GetPlayerCarBySlot(int);
 void AIItemSlot_UpdateAll();
 int AI_GetCollidedObject(void *);
@@ -767,7 +763,6 @@ extern const float lbl_806DA3E0;
 extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
-unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
 void AI_SetMatrixYaw(void *kart, float v);
@@ -1170,7 +1165,6 @@ AI_UseItem(ctrl, target);
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-extern void *GetPlayerCarObject(void);
 extern float *KartDriver_GetKartRootMtx(void *);
 extern const Vec3 kThinkBoxZero;
 /* With the zero vector defined here, Update matches only with this. */
@@ -1298,7 +1292,6 @@ for (i = 0, record = base; i < 8; ++i, ++record) ResetSpeedBonus(record);
 extern "C"{
 void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
-unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
 void AI_SetMatrixYaw(void *kart, float v);
@@ -1585,7 +1578,6 @@ FindNearestKart(record, base, &pos, &p);
 extern "C"{
 void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
-unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
 void AI_SetMatrixYaw(void *kart, float v);
@@ -1622,7 +1614,6 @@ AI_SetItemRestore(ctrl, target);
 extern "C" {
 
 
-extern void *GetKartSlotKartVariant(int);
 static inline void VSSetSpeed(void *ctrl, float min, float max) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }

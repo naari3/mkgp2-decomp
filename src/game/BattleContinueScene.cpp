@@ -102,8 +102,6 @@ void CoinCounter_Draw(CoinCounter *p);
 void CoinCounter_Update(CoinCounter *p);
 void CoinCounter_Show(CoinCounter *p);
 void CourseBanner_Update(CourseBanner *b);
-void SetLocalPcbRole(int role);
-void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);

@@ -724,10 +724,8 @@ extern void CObj_GetEyePosition(void *, void *);
 extern void ChallengeGoalCamera_Update(void *, void *, void *);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 extern void *GetInputManager(void);
-extern void *GetRaceContextPtr();
 extern void HUD_FrameUpdate(void *);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
-extern unsigned char IsRaceStarted(void);
 extern void ItemObjectManager_PerFrameUpdate(void *);
 extern void ItemObjectManager_Update();
 extern float *KartDriver_GetKartRootMtx(void *render);
@@ -1205,7 +1203,6 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void *GetRaceContextPtr(void);
 extern void KartItem_CancelAndQueueDefault(void *render);
 extern void KartItem_CancelIfNotForced(void *render);
 extern unsigned char KartMovement_EquipItem(void *render, int item);
@@ -1534,7 +1531,6 @@ extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
 #include "game/BootDispatcher.h"
-extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
@@ -1660,22 +1656,15 @@ extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
 extern void DrawManager_GetOrCreate();
 extern void *GetCourseDataPtr(void);
-extern float GetCourseStartYaw(void);
-extern int GetDisplayBufferIndex(void);
-extern const char **GetKartModelNameEntry(int chara, int arg);
-extern void GetStartPosition(int idx, float *x, float *y, float *z);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
 extern void PreloadEffectResources(int id);
 extern void PreloadItemResources(int id);
-extern void ProcessSystemTick(int arg);
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
-extern void SetCourseScene3D(void *scene);
-extern void SetReverseRoundFlag(int flag);
 extern void SoundChannels_ClearAll();
 extern void SoundDriver_GetOrCreate(int arg);
 extern void TransitionEffect_GetOrCreate();

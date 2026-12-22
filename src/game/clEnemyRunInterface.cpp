@@ -57,8 +57,6 @@ char *PathFollower_GetWaypointAhead(void *, int);
 extern "C" {
 extern void *GetEnemyParam(void);
 extern char *GetKartTuningEntry(void *param, int cup, int round, int kart);
-void GetStartPosition(int,float *,float *,float *);
-float GetCourseStartYaw();
 }
 
 class clEnemyRunInterface {

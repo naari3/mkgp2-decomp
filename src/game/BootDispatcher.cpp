@@ -103,7 +103,6 @@ unsigned char BootPCBCheck_Poll();
 void Timer_Decrement();
 #include "game/PCBCheck.h"
 int BootNotice_CheckEnterCondition();
-void SetSyncTarget(int);
 void DisplayContext_Flush(void *);
 void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();

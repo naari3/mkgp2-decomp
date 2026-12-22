@@ -3,7 +3,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/RaceContextSlot.h"
 
-extern RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int index);
 extern int RaceContextSlot_Free(RaceContextSlot *slots, int index);
 extern int RaceContextSlot_AllocItem(RaceContextSlot *slots, int id, ItemObject *item,

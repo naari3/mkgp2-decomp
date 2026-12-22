@@ -91,7 +91,7 @@ extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
 extern BroadcastInput** GetInputManager(void);
 extern BroadcastInput* InputMgr_GetPlayer(BroadcastInput**, unsigned int);
 extern unsigned char GetVBlankFlag(void), VBlankValue_Get(void);
-extern int GetDisplayBufferIndex(void);
+#include "game/clGame.h"
 extern int PlayerData_AllCupsCleared3rd(PlayerData *, int);
 
 static inline float QuantizeBroadcastInput(float value)
@@ -369,7 +369,6 @@ extern int TCPConn_PollRecvComplete(void*);
 extern unsigned short TCPConn_PeekRxMessage(void*, unsigned short*, unsigned char**);
 extern unsigned char TCPConn_ConsumeRxMessage(void*);
 extern int TCPConn_PollRecv(void*);
-extern unsigned char* GetDisplayContext(int);
 
 static inline void PCBCheck_NextPeer(PcbLinkSlot** slot,
                                      unsigned char** output,
@@ -1104,7 +1103,6 @@ C_REGION_BEGIN
 
 extern unsigned int g_displayContext;   // .sbss size 0x8: notice overlay alloc slot
 extern void DisplayContext_Dtor(unsigned int p, int q);
-extern void SetSyncTarget(int target);
 
 int BootNotice_CheckEnterCondition(void) {
     if (g_bootPcbCheckDisplay == 0) {
@@ -1153,7 +1151,6 @@ int BootNotice_CheckEnterCondition(void) {
 
 extern void *Alloc(int size);
 extern void DisplayContext_Init(REG_ARGS1(void *self));
-extern void SetSyncTarget(int target);
 
 extern unsigned int g_displayContext;   // .sbss size 0x8: allocated state buffer ptr
 
@@ -1428,7 +1425,6 @@ int PcbSyncTable_MyFlagIsSet(void)
 
 extern int g_currentSceneState;
 extern unsigned char g_isCommHost;
-extern void SetLocalPcbRole(int role);
 
 int PCBComm_ConfirmHostBattle(void)
 {
@@ -1489,7 +1485,6 @@ int PcbSync_AnyPeerAtState5(void)
 }
 
 /* ==== PCBComm_PromoteToClientConfirmed.c ==== */
-extern void SetLocalPcbRole(int);
 
 int PCBComm_PromoteToClientConfirmed(void) {
     SetLocalPcbRole(5);
@@ -1679,7 +1674,6 @@ int PcbSync_AlwaysZero_Stub(void)
 extern unsigned int g_syncCupId;
 
 extern int *GetCourseSelectEntry(int cupId);
-extern void SetCourseParams(int arg0, int arg1, int arg2, int lapShifted);
 
 int SyncSlot_ApplyCourseChoice(void) {
     int *entry = GetCourseSelectEntry((g_pcbHostSnapshots[0] >> 4) & 0x7f);

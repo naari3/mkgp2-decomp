@@ -32,7 +32,6 @@ extern "C" {
 
 
 #include "game/clGame.h"
-extern int GetDisplayBufferIndex(void);
 
 unsigned char g_titleResultDetermined;
 int g_stagingTitleId;
@@ -555,8 +554,6 @@ extern int g_airStateFrames;  /* frames since air-state change, -1 = unset */
 extern int g_rankLogStandstillFrames;  /* current standstill frames */
 extern int g_maxCoins;    /* longest standstill frames */
 extern int g_rankLogPrevZone;  /* previous hazard zone */
-extern void *GetPlayerCarObject(void);
-extern unsigned char IsRaceStarted(void);
 extern float *KartDriver_GetKartRootMtx(void *driver);
 extern float KartItem_GetMaxSpeedWithBonus(void *car);
 extern float KartMovement_GetVelocityMagnitude(KartDriver *obj);

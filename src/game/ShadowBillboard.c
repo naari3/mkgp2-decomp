@@ -87,7 +87,6 @@ void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled)
  * degree-to-radian factor at the head of the file's constants
  * (.sdata2 0x806D2B68..0x806D2B88), in front of the ones of
  * ShadowBillboard_LerpMtx4x4. */
-void *GetCourseScene3D(void);
 float *CObj_GetViewMatrix_Cached(void *scene);
 
 unsigned char SBShake_IsActive(const SBShake *sh) {
@@ -179,7 +178,6 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 
 #include "game/types/ShadowBillboardSrc.h"
 
-void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *scene, Vec3f *out);
 
 void ShadowBillboard_SetField0xA4(ShadowBillboard *sb, float value)
@@ -208,7 +206,6 @@ void ShadowBillboard_SetVec3At0x70(ShadowBillboard *sb, const Vec3f *v)
 
 extern void *g_screenEffect; /* camera effect singleton */
 
-void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *scene, Vec3f *out);
 void CameraEffect_Apply(void *effect, float value, int kind);
 void MemoryManager_TimedFree(void *p);

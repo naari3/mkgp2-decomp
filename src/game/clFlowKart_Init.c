@@ -59,7 +59,6 @@ extern "C" {
 extern InputState* g_pInputState;
 extern PlayerData g_playerData;
 extern signed char g_flowHintFade, g_flowHintVariant;
-void SetSyncTarget(int);
 unsigned char PreloadResource(int);
 int CObj_LoadIntoGX(clCamera*, const FKVec*);
 int CObj_ApplyViewport(clCamera*, const FKVec*);
@@ -78,7 +77,6 @@ void TexMgr_SetPos(TextManager*, float, float);
 int GetCoinMilage(PlayerData *);
 void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);
-void SetKartVariant(int);
 void PlayDecideSE();
 unsigned char IsCardValid();
 

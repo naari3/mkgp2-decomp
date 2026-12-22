@@ -200,10 +200,8 @@ void CarObject_HandleObstacleHit(void *car, BiribiriHitInfo *info);
 void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void *GetInputManager(void);
-void *GetRaceContextPtr();
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-unsigned char IsRaceStarted(void);
 void ItemObjectManager_PerFrameUpdate(void *);
 BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
 void KartItem_CancelActiveEffect(void *car);
@@ -424,7 +422,6 @@ C_REGION_BEGIN
 
 
 /* === BiribiriLand_UpdateObstacles === */
-void *GetCourseScene3D(void);
 void clNormal3D_Exec(void *o);
 float PSVECSquareMag(Vec *v);
 extern const float lbl_806D7350;
@@ -519,13 +516,11 @@ C_REGION_BEGIN
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void *GetRaceContextPtr();
 extern void MemoryManager_TimedFree(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
 #include "game/BootDispatcher.h"
-extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
@@ -646,18 +641,12 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void ProcessSystemTick(int arg);
 void SoundDriver_GetOrCreate(int arg);
-int GetDisplayBufferIndex(void);
-void GetStartPosition(int idx, float *x, float *y, float *z);
-float GetCourseStartYaw(void);
 void CarObject_SetPosition(void *car, Vec *pos);
-const char **GetKartModelNameEntry(int chara, int arg);
 void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void SetCourseScene3D(void *scene);
 void PreloadEffectResources(int id);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);

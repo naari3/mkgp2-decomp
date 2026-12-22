@@ -67,19 +67,13 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void ProcessSystemTick(int arg);
-void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void SoundDriver_GetOrCreate(int arg);
-void GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/auto_ONKARTHIT_block.h"
 void KartMovement_EquipItem(void *obj, int item);
-void SetPlayerCarObject(void *car);
-const char **GetKartModelNameEntry(int chara, int arg);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void SetCourseScene3D(void *scene);
 void PreloadEffectResources(int id);
 void NokoNoko_Init(float speed);
 #include "game/SpriteHandle.h"
@@ -233,7 +227,6 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
-unsigned char IsRaceStarted();
 float (*KartDriver_GetKartRootMtx(void *))[4];
 void ChallengeGoalCamera_Update(void *, void *, void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
