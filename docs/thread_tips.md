@@ -2965,6 +2965,18 @@ sits in front of the first function's own constants is a dropped function.
   `force_active` line. Sign: one section of main.dol is shorter by exactly the
   object's size. In a .cpp the definition also needs `extern const`, since a
   namespace-scope const has internal linkage there.
+- CardCreate_Page.cpp code strings (12-22, lane 2): the 22 functions that
+  addressed `lbl_8030E598 + off` run from CardRW_ErrorDisplay to
+  SystemInfo_UI, so the order problem was not a TU boundary. All 219 offsets
+  are literals now (-rostr keeps the pool order, since the data section
+  stands before every function). Two things needed a name: the card R/W
+  status line "   %02d   %02d   %02d" (its slot follows ErrorDisplay's
+  messages, ahead of every page that prints it, so its first user was
+  probably a routine that is not linked; `sCardRwStatusFormat`), and the
+  local-initialiser templates of the day and variant names (three objects,
+  copied with `*(const DayNames *)kSystemDayNames`; one 17-word array gave
+  an extra `addi` base). After the change every `@N` of the unit moved:
+  remap the json block by (section, offset) before the build.
 - CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
   CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
   debug strings off the unit's first .rodata object (+0x2228), and the
