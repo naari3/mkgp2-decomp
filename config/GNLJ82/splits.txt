@@ -1818,13 +1818,14 @@ game/Item_SuperStar.c:
 	.data       start:0x80421DA0 end:0x80421DC8
 	.sdata2     start:0x806D69A8 end:0x806D69C0
 
-game/autodata/sdata2_806D69C0.c:
-	.sdata2     start:0x806D69C0 end:0x806D6A68
-
 game/Item_HigeMissile.c:
 	extab       start:0x8000B994 end:0x8000B9AC
 	extabindex  start:0x80024374 end:0x80024398
 	.text       start:0x80113114 end:0x80113F30
+	.sdata2     start:0x806D69C0 end:0x806D6A10
+
+game/autodata/sdata2_806D6A10.c:
+	.sdata2     start:0x806D6A10 end:0x806D6A68
 
 game/Item_PumpShot.c:
 	extab       start:0x8000B9AC end:0x8000B9D4
