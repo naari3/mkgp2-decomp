@@ -10,13 +10,11 @@
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

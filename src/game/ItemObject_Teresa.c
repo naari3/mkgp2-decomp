@@ -241,7 +241,6 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
  * hits, landing and timeouts end it with their own end codes in mode. */
 
 extern int g_ccClass;
-extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float Vec3_ToYaw(const Vec *v);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);

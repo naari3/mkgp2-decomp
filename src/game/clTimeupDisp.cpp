@@ -28,8 +28,6 @@
 #include "game/types/clFloatCntScheduler.h"
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-void ReleaseResource(int);
 }
 
 class clTimeupInterface : public clCTaskInterface {

@@ -36,7 +36,6 @@ void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
 void PlaySoundDSP(int id);
 void FlowTimer_Set(float v);
-void PreloadResource(int id);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
 void SpriteAnim_Draw(Sprite *sprite);

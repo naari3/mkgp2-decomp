@@ -11,8 +11,6 @@
 
 extern "C" {
 extern unsigned char g_finalLapCoinJumpEnabled;
-void PreloadResource(int id);
-void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 }
 
 #pragma force_active on

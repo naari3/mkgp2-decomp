@@ -70,7 +70,6 @@ extern "C" void CreditHud_SetActiveSlot(int value) {
 }
 
 extern "C" {
-void ReleaseResource(int res);
 short *SpriteAnim_FindParam(Sprite *s, int id);
 }
 

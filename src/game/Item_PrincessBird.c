@@ -5,10 +5,8 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void EffectVfx88_DustHelix_Tick(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
@@ -131,7 +129,6 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
@@ -140,7 +137,6 @@ extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void RaceVoice_OnItemMove(void *pos);
-extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);

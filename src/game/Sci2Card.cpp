@@ -53,7 +53,6 @@ extern "C" void Sci2Card_AllocAndOpenSci2(Sci2Card *card)
     port->Open();
 }
 
-#pragma dont_inline on
 Sci2Card::Sci2Card()
 {
     Sci2Card_AllocAndOpenSci2(this);
@@ -71,7 +70,6 @@ Sci2Card::Sci2Card()
     m_unk20 = 0;
     m_unk24 = 0;
 }
-#pragma dont_inline reset
 
 /*
  * Frame: type, length, sub-command, three zero bytes, payload, ETX (3),

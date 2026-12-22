@@ -8,7 +8,6 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 
-extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -18,7 +17,6 @@ extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int f
 extern void RaceVoice_OnItemBlocked(void *driver, void *target);
 extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void GetSpawnPosition(void *, float x, float y, float z);
 
 
 
@@ -211,7 +209,6 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 static inline void ItemObject_TickTimer(unsigned int *t)

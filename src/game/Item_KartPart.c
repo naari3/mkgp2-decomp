@@ -65,7 +65,6 @@ typedef struct KartPartScaleKeys {
     float v[12];
 } KartPartScaleKeys;
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void DrawEffect_KartWheel_TripleChildSpawn(unsigned char *self);
 extern void Effect_ExplosionPiece_Update(unsigned char *e);
 extern void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w);

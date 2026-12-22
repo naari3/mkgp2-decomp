@@ -22,8 +22,6 @@ extern "C" {
 void OverlayText(int layer, int flag, int row, const char *fmt, ...);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-void StrPcb_SetStatusBits(void *pcb, int bits, int arg);
-void StrPcb_SetPositionTarget(void *pcb, short target);
 void JvsInput_SetSteeringCalibration(int value);
 void JvsInput_SetAccelCalibration(int value);
 void JvsInput_SetBrakeCalibration(int value);

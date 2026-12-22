@@ -22,7 +22,6 @@ extern float Vec3_ToYaw(void *);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec3_Copy(void *dst, void *src);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void Effect_ExplosionPiece_Update(void);
@@ -377,7 +376,6 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);

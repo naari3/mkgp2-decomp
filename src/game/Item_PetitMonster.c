@@ -12,8 +12,6 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
-extern float BuildOrientationFromYaw(float a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 
@@ -117,7 +115,6 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);

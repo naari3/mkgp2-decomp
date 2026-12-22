@@ -40,7 +40,6 @@ extern const float lbl_806DAAEC;
 extern const float lbl_806DAAF0;
 const char *MsgPopup_GetText(int msg, int line);
 int MsgPopup_GetBadge(int msg);
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
@@ -50,7 +49,6 @@ void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 void DebugPrintf(const char *fmt, ...);
-void PreloadResource(int id);
 class clMnTaskManager;
 extern "C" {
 clMnTaskManager *g_popupTasks;

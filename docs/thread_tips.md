@@ -2965,6 +2965,51 @@ sits in front of the first function's own constants is a dropped function.
   `force_active` line. Sign: one section of main.dol is shorter by exactly the
   object's size. In a .cpp the definition also needs `extern const`, since a
   namespace-scope const has internal linkage there.
+- PlayerData.cpp is C++ again (12-22, lane 2; "game/card2.cpp"): the whole
+  file inside `extern "C"`, file-scope consts `extern const` (C++ gives a
+  namespace-scope const internal linkage), and RollRareItem returns
+  `(rand() % 20 == 0) ? 1 : 0` (a bare `==` result is a bool, masked with
+  rlwinm 24,31 where the target has srwi). The unit is built with
+  `-inline deferred,noauto` and its functions written in reverse address order
+  (data first, in parse order: pool tables, default names, then the
+  functions, then the card field tables). That is what put
+  PlayerData_Construct's `int modes[3] = { count, b, c }` template right
+  after the names and its two debug literals at the end of the pool, both
+  off the unit's .rodata base: the ConstructPool view is gone. Under
+  deferred the Reset epilogue fakematch is still needed (the void version
+  swaps lwz r0 / lwz r30).
+- PlayerDataCard.cpp + PlayerData.cpp (12-22): PlayerData_LoadFromCard and
+  two more PlayerDataCard functions print their messages off
+  PlayerData's first .rodata object (0x8039C718 + offset), the same sign that
+  joined CardSaveData_Parser and CardUnpackLegacy, so card2.cpp most likely
+  starts at PlayerDataCard. The one obstacle is PlayerData_AllCupsCleared3rd
+  between them, which matches only under GC/1.2.5n: the target checks the
+  eight cupRank bytes as `lbz 442(r3)`, then six times `lbz 443(r3); addi
+  r3,r3,1`, then `lbz 443(r3)`. GC/2.6 (also C++ with -inline deferred)
+  unrolls the plain loop to `lbz 442..449(r3)` (32 of 56 lines off). A 2.6
+  form of that loop would let the three units merge.
+- CardCreate_Page.cpp code strings (12-22, lane 2): the 22 functions that
+  addressed `lbl_8030E598 + off` run from CardRW_ErrorDisplay to
+  SystemInfo_UI, so the order problem was not a TU boundary. All 219 offsets
+  are literals now (-rostr keeps the pool order, since the data section
+  stands before every function). Two things needed a name: the card R/W
+  status line "   %02d   %02d   %02d" (its slot follows ErrorDisplay's
+  messages, ahead of every page that prints it, so its first user was
+  probably a routine that is not linked; `sCardRwStatusFormat`), and the
+  local-initialiser templates of the day and variant names (three objects,
+  copied with `*(const DayNames *)kSystemDayNames`; one 17-word array gave
+  an extra `addi` base). After the change every `@N` of the unit moved:
+  remap the json block by (section, offset) before the build. The menu
+  tables' 159 labels are literals too; the templates and the RTTI names
+  then go behind the tables. Still named: the ten strings ahead of the
+  shared float table ("50cc URA" .. "Take All", users s_cardCreateCc*Names
+  and the four .sdata option lists), because FlashFadeOverlay_Draw reads
+  its eye/up/target vectors as `lbl_8030E598 + 0x80` (the table's first
+  nine floats); that anchor has to go first. Tried 12-22: the strings as
+  literals in their tables moved ahead of `#include "game/shared_unused_vecs.h"`
+  and speed_curves.h keep the pool, but FlashFadeOverlay then reads
+  sSharedUnusedVecs off its own symbol (+0, +4, ...) instead of the pool
+  base (+0x80, ...): 18 lines.
 - CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
   CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
   debug strings off the unit's first .rodata object (+0x2228), and the
@@ -4193,13 +4238,80 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
 - MR's (and KP's) coin members name float objects of the unit's pool, so
   the header compiles those classes only for their unit (`CGAMECOIN_MR`)
   until the float pools are settled.
-- clCGameKP (text_order and extab_order) is the same family but not
-  done: its tables go coin Draw, DrawRace, Draw, Update,
-  DefeatDemo_Update, coin Update, ..., Shell_UpdateState, ProcessInput,
-  destructor, coin destructor, constructor, and the text ends with coin
-  Draw, coin Update, coin destructor, ProcessInput. Reading: coin Draw is
-  never named (calls go through the base type) and is generated for the
-  table, first; ProcessInput is a function of a second included file.
+- clCGameKP (was text_order and extab_order; the text_order entry is gone).
+  It is the same family with more inline functions. Measured rules of a
+  deferred unit:
+  - A plain function is put on the stack when read; an inline function when
+    a generated function first names it. Several inline functions named by
+    one function come out behind it in reverse order of naming, each
+    followed by what it names itself. Update names ProcessInput,
+    Shell_UpdateState, the coins' Update, BossKoopa_UpdateAnim and
+    DefeatDemo_Update in that order and the tables go Update,
+    DefeatDemo_Update, coins' Update, BossKoopa_UpdateAnim,
+    KoopaFireball_Update, Shell_UpdateState, ProcessInput. So the helper
+    classes' functions are inline, and ProcessInput is an inline function of
+    another header (its .text is a section behind the coin header's).
+  - A virtual call through a base-class pointer names nothing; the inline
+    virtual is then generated last of all, for the table (dtor, Update,
+    Draw in declaration order).
+  - An inline virtual named by the table of the class written first (the
+    class action) is generated first.
+  - With the real clMenuInput (`new clMenuInput`) instead of a hand-built
+    object, the names "clMenuInput", "teSingleton<clMenuInput>",
+    "clCGameCoinBase", "clCGameKPCoin", "clACamera", "clCamera" end the
+    .rodata as in the target and both invented CheckType functions and the
+    two name arrays go.
+  - Left (extab_order entry stays, marked in the source): the target
+    generates coins' Draw, DrawRace, Draw; this form gives DrawRace, coins'
+    Draw, Draw. Tried: DrawRace inline (Draw, coins' Draw, DrawRace), Draw
+    inline, Draw last, base-typed pointer. Something generated in front of
+    DrawRace would have to name the coins' Draw; a function the link drops
+    could do that but nothing shows what it was.
+  - tools/postprocess_sdata2.py and the `@N` hand keys depend on the number
+    of anonymous objects compiled before them: a class added to a shared
+    header renumbers every unit that compiles it (MR's keys moved by 50
+    when DK's class got its `CGAMECOIN_DK` guard). After touching
+    CGameCoin.hpp rebuild and compare, and remap by (section, size) with
+    `objdump -t build/own_pool/game__<unit>.o`.
+
+## Inlining pragmas that are a unit setting; thunk and __sinit behind a header function (12-22)
+
+- A pragma that only covers part of a file is a unit flag when the whole
+  object stays the same with the flag instead. Measured by hashing the
+  compiled object (`/tmp`-style variant compile, same source lines blanked):
+  `-inline noauto` replaces `#pragma auto_inline off` in AnimState.c,
+  ShadowTree.c, PlayerData.c and Tachometer.c, and `#pragma dont_inline on`
+  in Sci2Card.cpp. AnimState.c also takes `-Cpp_exceptions on` and
+  `-use_lmw_stmw on` as flags (the six functions in front of the old
+  `#pragma push` are frameless and get no table either way).
+- Compare the whole object, not the per-function diff: a variant that emits
+  one more weak function or loses one looks the same function by function.
+  BattleContinueScene.cpp without its pragma and clItemBoxManager.cpp with
+  `deferred,noauto` passed the per-function check and failed the link.
+- Not replaced by `-inline noauto` (object changes): NamCamFlow.cpp,
+  clFlowItem.cpp, clMnYesNoWindow.cpp, clInputJAMMA.cpp, clPCGrass.cpp,
+  clCSSceneAttract.cpp, ContinueScene.cpp. ShadowTree.c and Tachometer.c
+  keep `#pragma exceptions on`: `-Cpp_exceptions on` for the unit changes
+  the object.
+- HudFlow / HudResultFlow / HudAlternate and clGame.c have the same open
+  question. With `-sym on`, Destroy written in the class body (Hud) or the
+  generic `~teSingleton` of the header (clGame.c) gives the target's extab
+  order and the function's place in .text without any order entry. What is
+  left is one item the compiler writes at the end of the unit: the `@8@`
+  destructor thunk (Hud) and `__sinit_clGame_c`. Both go to the section of
+  the function generated last (clEnemyThink.cpp shows the rule: its
+  constructor is generated last, the AIOwn destructors it names follow, and
+  `__sinit` sits behind them in AIOwn.h's section). In the target they sit
+  behind the header function, although that function is generated early
+  (first in Hud, before RaceContext_EnsureSingleton in clGame.c). No
+  compiler from 1.0 to 2.7 puts the thunk there, 3.0 does but compiles
+  Destroy differently; `-sym full`, `-g` and the dwarf settings change
+  nothing. So the original generated something from a header last that the
+  link dropped. Ruled out: clGameOver (a unit of its own in front, and only
+  these three units create one), anything named by the constructor
+  (clResultType02's names only the base constructor and its table).
+  `~clSceneInterface` (weak, kept at 0x8007D0D4) is the candidate with the
+  right properties, but nothing in these units names it or the weak table.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

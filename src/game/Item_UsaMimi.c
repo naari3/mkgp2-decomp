@@ -182,7 +182,6 @@ extern void RaceVoice_OnItemMove(float *pos);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern int g_ccClass;
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
