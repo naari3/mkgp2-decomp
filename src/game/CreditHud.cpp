@@ -5,6 +5,7 @@
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"
 #include "game/SpriteHandle.h"
+#include "game/CreditMgr.h"
 
 extern "C" {
 extern void SpriteAnim_Draw(Sprite *);
@@ -19,8 +20,6 @@ int g_creditHudMode;
 int g_creditHudSlot;
 extern BackupData g_backupData;
 unsigned int CreditMgr_PollAcceptor(void);
-int CreditMgr_GetCoinCount(int slot, int mode);
-int CreditMgr_GetCoinsPerCredit(int mode);
 void Sprite_AdvanceAnim(Sprite *s, float step);
 }
 
