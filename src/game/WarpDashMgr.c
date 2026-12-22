@@ -27,15 +27,7 @@ typedef struct WarpNode {
     float speed;     /* 0x48 */
 } WarpNode;
 
-typedef struct WarpAutoRun {
-    int state;           /* 0x00 */
-    int zone;            /* 0x04 */
-    float timer;         /* 0x08 */
-    float yaw;           /* 0x0C */
-    float yawTarget;     /* 0x10 */
-    Vec3f vel;           /* 0x14 */
-    unsigned char mgrId; /* 0x20 */
-} WarpAutoRun;
+#include "game/types/WarpAutoRun.h"
 
 C_REGION_END
 #pragma cplusplus on

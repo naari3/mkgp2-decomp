@@ -1887,11 +1887,7 @@ C_REGION_END
 class clCarObject;
 class clHitReaction;
 #include "game/types/Vec3c.h"
-struct WarpAutoRun {
-    char opaque[0x24];
-    WarpAutoRun(bool);
-    ~WarpAutoRun();
-};
+#include "game/types/WarpAutoRun.h"
 struct EffectSpeed {
     char opaque[0x28];
     EffectSpeed(clCarObject *);
@@ -1902,26 +1898,10 @@ struct EffectSteering {
     EffectSteering(clCarObject *, unsigned char);
     ~EffectSteering();
 };
-struct KartEffectFadeTransit {
-    char opaque[0x1c];
-    KartEffectFadeTransit(struct KartMovement *, TornadoEffect *, struct PlayCamera *, unsigned char);
-    ~KartEffectFadeTransit();
-};
-struct PlayCamera {
-    char opaque[0xd4];
-    PlayCamera(int, int, int, struct KartMovement *, unsigned char, int, int, float);
-    ~PlayCamera();
-};
-struct InputCmd {
-    char opaque[0x30];
-    InputCmd(int);
-    ~InputCmd();
-};
-struct KartMovement {
-    char opaque[0x324];
-    KartMovement(int, void *, KartAudioChannel *, float, float, float);
-    ~KartMovement();
-};
+#include "game/types/KartEffectFadeTransit.h"
+#include "game/types/PlayCamera.h"
+#include "game/InputCmd.h"
+#include "game/KartMovement.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
 void *operator new(size_t, const char *, int);
