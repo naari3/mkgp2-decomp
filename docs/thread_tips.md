@@ -3067,6 +3067,12 @@ sits in front of the first function's own constants is a dropped function.
   255 before 640/480, all three only in clFilterNode::Draw
   (FlowGpPleaseNodes.h). Computing the alpha before SetSize gives the
   pool but changes the code; SetSize(640, 480) as ints changes nothing.
+  NamCamFlow (0x806DA570..0x806DA600, not landed; the rest of that
+  autodata file is clEzTop's): the two float pairs at the head are
+  `static const float[2]` positions and come out right, but 100.75, 38,
+  243.25 and 202 are read as floats and converted at run time
+  (`(int)lbl - width`), so as literals they fold away; they sit mid-pool,
+  where a named object cannot go under -inline deferred.
 - Sci2Card.cpp owns its .sdata2 (0x806D2EB8..F8): the singleton pointer
   first, then the two doubles Sci2Port's inline constructor turns into
   bytes at run time (lfd + fctiwz), then "NONE".."Disable" as literals.
