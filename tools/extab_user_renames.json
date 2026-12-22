@@ -11187,6 +11187,7 @@
     "@206": "@eti_8001F3D0"
   },
   "src/game/clCamera.c": {
+    "@204": "lbl_802E9774",
     "Render__8clCameraFv": "CObj_GlobalProjPushFrame",
     "DebugFlush__8clCameraFv": "CObj_DebugVizPathFlush",
     "Ready__8clCameraFv": "CObj_RenderPass_Execute",
@@ -11212,8 +11213,8 @@
     "@158": "@eti_8001F5E0",
     "@182": "@etb_80005940",
     "@183": "@eti_8001F5EC",
-    "@205": "@etb_80005948",
-    "@206": "@eti_8001F5F8"
+    "@206": "@etb_80005948",
+    "@207": "@eti_8001F5F8"
   },
   "src/game/Terrain.c": {
     "__dt__14TerrainStepperFv": "TerrainStepper_Dtor",
