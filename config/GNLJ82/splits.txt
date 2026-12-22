@@ -801,7 +801,7 @@ game/CardPrinterChecker_States.c:
 	.sdata2     start:0x806D33A8 end:0x806D33D8
 
 game/autodata/sdata2_806D33D8.c:
-	.sdata2     start:0x806D33D8 end:0x806D34B0
+	.sdata2     start:0x806D33D8 end:0x806D3440
 
 game/CardTaskPrintJob_IsRunning_Thunk.cpp:
 	extab       start:0x80009310 end:0x80009318
@@ -834,19 +834,13 @@ game/KartJointData.c:
 game/autodata/sdata_806CF0D0.c:
 	.sdata      start:0x806CF0D0 end:0x806CF100
 
-game/CardSaveData_Parser.c:
-	extab       start:0x80009370 end:0x80009388
-	extabindex  start:0x80021E84 end:0x80021EA8
-	.text       start:0x8008FA2C end:0x8009060C
-	.rodata     start:0x80315378 end:0x803175A0
-	.data       start:0x803FED28 end:0x803FED70
-
-game/CardUnpackLegacy.cpp:
-	extab       start:0x80009388 end:0x800093B0
-	extabindex  start:0x80021EA8 end:0x80021EB4
-	.text       start:0x8009060C end:0x80090848
-	.rodata     start:0x803175A0 end:0x80317680
-	.data       start:0x803FED70 end:0x803FF4E0
+game/CardSaveData_Parser.cpp:
+	extab       start:0x80009370 end:0x800093B0
+	extabindex  start:0x80021E84 end:0x80021EB4
+	.text       start:0x8008FA2C end:0x80090848
+	.rodata     start:0x80315378 end:0x80317680
+	.data       start:0x803FED28 end:0x803FF4E0
+	.sdata2     start:0x806D3440 end:0x806D34B0
 
 game/Items.cpp:
 	extab       start:0x800093B0 end:0x800093B8
@@ -3151,17 +3145,11 @@ game/PlayerDataCard.cpp:
 game/PlayerData_AllCupsCleared3rd.c:
 	.text       start:0x801D5C88 end:0x801D5D68
 
-game/PlayerData_GrantItem.c:
-	extab       start:0x800152F4 end:0x80015314
-	extabindex  start:0x800280D0 end:0x80028100
-	.text       start:0x801D5D68 end:0x801D67F4
-	.rodata     start:0x8039C718 end:0x8039D8C0
-
 game/PlayerData.c:
-	extab       start:0x80015314 end:0x80015334
-	extabindex  start:0x80028100 end:0x80028130
-	.text       start:0x801D67F4 end:0x801D7920
-	.rodata     start:0x8039D8C0 end:0x8039E508
+	extab       start:0x800152F4 end:0x80015334
+	extabindex  start:0x800280D0 end:0x80028130
+	.text       start:0x801D5D68 end:0x801D7920
+	.rodata     start:0x8039C718 end:0x8039E508
 	.data       start:0x8049B608 end:0x8049BB30
 
 game/clFlowKart_Init.c:

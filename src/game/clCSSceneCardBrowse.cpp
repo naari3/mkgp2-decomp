@@ -5,6 +5,7 @@
  * names are bridged in tools/extab_user_renames.json.
  */
 
+#include "game/misc3d/Draw2D.h"
 #include "game/types/clCSSceneCardBrowse.h"
 
 extern "C" clCSSceneCardBrowse *clCSSceneCardBrowse_Create(void) {
@@ -42,8 +43,6 @@ void SetSyncTarget(int id);
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
 void CardBrowse_DrawBasicData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha);
-void DrawScreenFill(int layer, float r, float g, float b, float a);
-void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 unsigned char clStream_IsPlaying(int ch);
 int ClSound_GetBgmVolume(void);
 void UiSE_CountdownTick(int t);
@@ -53,20 +52,12 @@ void clMnTimeSprTask_SetTimer(clMnTimeSprTask *obj, int t);
 void UiSE_CursorMove(void);
 extern struct InputState *g_pInputState;
 const char *GetTextureByIdAndLang(int id, int lang);
-int Time_GetClockDigit(int digit, float v);
-void Draw2D_TextF1Alpha(int layer, float x, float y, float a, const void *s, ...);
-void Draw2D_TextF0Alpha(int layer, float x, float y, float a, const void *s, ...);
-void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float a, int id, int f);
-void Draw2D_SpriteAlpha(int layer, float x, float y, float a, int id, int f);
-void Draw2D_TextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float a, const void *s, ...);
 extern int Item_GetIconSprite(int, int);
 extern int Item_GetTier(int);
 extern int Item_GetOverlayIcon(int);
 extern unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 struct ItemColor;
 extern ItemColor *ItemClass_GetColor(int);
-void Draw2D_TextF0RGBA(int layer, float x, float y, float r, float g, float b, float a, const void *s, ...);
-void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int f);
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
 void CardBrowseList_Init(DoublyLinkedList *l);
@@ -79,7 +70,6 @@ void CardBrowse_DrawItemData(clCSSceneCardBrowse *self, int layer, float x, floa
 
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
-void Draw2D_WTextF1Alpha(int,float,float,float,const void *,...);
 struct RankLog;
 const char *get_title_name_global(RankLog *log);
 extern unsigned int g_rankLog;

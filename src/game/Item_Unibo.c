@@ -5,6 +5,7 @@
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 
 typedef struct F3 { float v[3]; } F3;
 
@@ -19,7 +20,6 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern float BuildOrientationFromYaw(float yaw);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec2_RotateY(void *dst, void *src, float a);

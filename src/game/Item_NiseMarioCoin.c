@@ -3,6 +3,7 @@
 #include "game/types/c_region.h"
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
+#include "game/ItemObjectManager.h"
 
 C_REGION_BEGIN
 /* Item_NiseMarioCoin_FloatSine: state tick of a floating item that bobs up and down on a
@@ -32,7 +33,6 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern double sin(double);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -274,7 +274,6 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 
 extern void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
 extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);

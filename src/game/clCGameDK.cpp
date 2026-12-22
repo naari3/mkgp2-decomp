@@ -65,7 +65,6 @@ void SetResourceLoadingFlag(int on);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
-void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
@@ -83,9 +82,7 @@ void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 void SetCourseScene3D(void *scene);
-int MiniGame_GetTimerValue(void);
 void PreloadEffectResources(int id);
-float *MiniGame_GetCourseData(void);
 void NokoNoko_Init(float speed);
 void PreloadResource(int id);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
@@ -97,7 +94,6 @@ void CObj_DebugVizPathFlush(void *scene);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
-void ItemObjectManager_Render(void);
 void KartItem_RenderPipelinedWithEffects(void *car, int arg);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
@@ -119,7 +115,6 @@ extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
-void ItemObjectManager_Reset(void);
 void MemoryManager_TimedFree(void *p);
 void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
@@ -250,7 +245,6 @@ void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
-unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 void CarObject_ApplyInput(void *, float, float, float, unsigned char);
 void CarObject_FrameUpdate(void *, int);
 void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
@@ -303,11 +297,9 @@ void SpriteHandle_DrawOnce(ResCtrl *, int);
 void TransitionEffect_Tick(void *);
 int *NokoNokoChallenge_GetCoinDivisor();
 void SetCoinCount(int);
-int NokoNokoChallenge_CalcResultText(void *, int, int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
-void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
@@ -409,6 +401,8 @@ static inline int GetChara() { return g_characterId; }
 inline void ShotVec::Zero() { x = y = z = 0.0f; }
 
 #include "game/CGameCoin.hpp"
+#include "game/MiniGame.h"
+#include "game/ItemObjectManager.h"
 
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time

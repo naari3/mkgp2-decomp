@@ -1,6 +1,8 @@
 #ifndef GAME_SCENE_8016234C_PRIVATE_H
 #define GAME_SCENE_8016234C_PRIVATE_H
 
+#include "game/misc3d/Draw2D.h"
+
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 extern "C" {
 void clCSPartsYNWindow_SetTimer(void *, int);
@@ -25,12 +27,7 @@ int Item_GetOverlayIcon(int);
 ItemTransform162 *ItemClass_GetColor(int);
 int Item_GetIconSprite(int, int);
 int GetTextureByIdAndLang(int, int);
-int Item_GetLocalizedName(int);
-void Draw2D_SpriteAlpha(int, float, float, float, int, int);
-void Draw2D_Sprite(int, float, float, int, int);
-void Draw2D_TextF1Alpha(int, float, float, float, const char *, ...);
-void Draw2D_TextF0Alpha(int, float, float, float, int, ...);
-void Draw2D_TextF0RGBA(int, float, float, float, float, float, float, int, ...);
+const char *Item_GetLocalizedName(int);
 void SetRumbleOutput(int, int);
 void RumbleUpdate();
 }

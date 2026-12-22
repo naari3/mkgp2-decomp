@@ -2,6 +2,7 @@
  * clHidaka and clHidaka_test01..13 own compiler-emitted vtables and RTTI.
  * The unconverted test00 scene keeps its existing external table. */
 
+#include "game/misc3d/Draw2D.h"
 #include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
 #include "game/types/clNormal3D.h"
@@ -162,7 +163,6 @@ extern void clCSModel_SetAlpha(DbgModel *p, float t);
 extern void PreviewModel_Queue(DbgModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
 extern int Item_GetIconSprite(int item, int a);
-extern void Draw2D_SpriteAlpha(int a, float x, float y, float z, int id, int b);
 extern void ItemShowcase_ctor(void *p, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);

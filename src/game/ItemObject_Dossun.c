@@ -2,6 +2,7 @@
 #include "game/types/DossunWork.h"
 #include "game/types/Vec.h"
 #include "game/DrawEffectAccess.h"
+#include "game/ItemObjectManager.h"
 
 /* Dossun_State2_Drop (0x800ED010): drop state of the Dossun (Thwomp)
  * item. Sub-state 0 finds the ground under the item, sub-state 1 waits
@@ -10,7 +11,6 @@
  * the drift of the falling item. */
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
@@ -185,7 +185,6 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #endif
 extern void DrawEffect_Cb_ItemBoxBurstSpawner(unsigned char *self);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern float AngleStepForward_OrSnap(float current, float target, float step);
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);

@@ -3,6 +3,7 @@
 #include "game/SpritePairOwner.h"
 #include "game/types/clGameOver.h"
 #include "game/types/clInputInterface.h"
+#include "game/RankLog.h"
 extern "C" {
 extern int g_gameMode, g_pendingEnding, g_cc150RaceCount;
 extern unsigned char g_gameOverReturned;
@@ -13,7 +14,6 @@ void SpriteHandle_DrawAllLayersThunk2();
 unsigned char SpriteAnim_IsPlaying(Sprite *);
 void SetKartVariant(int);
 void CardSession_Reset();
-void RankLog_Reset(void *);
 void SpriteHandle_ResetAll();
 void ResEntry_ReleaseAll();
 void clRom_PurgeAll();

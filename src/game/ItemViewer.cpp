@@ -22,6 +22,8 @@
 
 #include "game/types/TextManager.h"
 #include "game/SpriteHandle.h"
+#include "game/KartPreview.h"
+#include "game/ItemTables.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
 inline TextManager::~TextManager() {}
 
@@ -31,13 +33,7 @@ extern "C" {
 float g_itemViewerColorR = 0.0f;
 float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
-void *ItemRes_LookupByKey_Thunk(int key);
 ShowXform *Item_GetDisplayXform(int item);
-void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
-void clCSModel_SetScale(clCSModel *m, float x, float y, float z);
-void clCSModel_SetPos(clCSModel *m, float x, float y, float z);
-void clCSModel_SetScreenPos(clCSModel *m, float x, float y);
-void clCSModel_SetScreenScale(clCSModel *m, float a, float b);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 const char *Item_GetLocalizedName(int item);

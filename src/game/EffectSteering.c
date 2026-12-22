@@ -21,6 +21,7 @@ void *operator new(size_t); void *operator new[](size_t);
 void operator delete(void *); void operator delete[](void *);
 #include "game/types/nsEffectSteering_clAction.h"
 #include "game/types/ESOwn.h"
+#include "game/StrPcbDevice.h"
 inline nsEffectSteering::clAction::~clAction() {}
 struct ESKart { char pad0[0x9C]; float speed; };
 struct ESCtor;
@@ -200,9 +201,7 @@ void KartItem_SetStrPcbIntensityFromSpeed(void *kart, float value);
 void KartItem_SetStrPcbCmd2dFromFloat(void *kart, float value);
 void KartItem_SetStrPcbCmd2eFromFloat(void *kart, float value);
 void KartItem_SetStrPcbCmd2fFromFloat(void *kart, float value);
-void *StrPcb_GetInstance(void);
 float StrPcb_GetIntensityScale(void *pcb);
-float Saturate_Double(float v, float lo, float hi);
 int Clamp_Int(int v, int lo, int hi);
 int abs(int v);
 
@@ -288,7 +287,6 @@ static inline void ESCmd2f(ESCtor *s, float v)
 
 extern "C" void DebugPrintf(const char *, ...);
 extern "C" void KartItem_ResetStrPcbToIdle(void *owner);
-extern "C" void *StrPcb_GetInstance(void);
 extern "C" float StrPcb_GetIntensityScale(void *pcb);
 extern "C" void KartItem_SetStrPcbCmd2dFromFloat(void *kart, float value);
 extern "C" void KartItem_SetStrPcbCmd2eFromFloat(void *kart, float value);

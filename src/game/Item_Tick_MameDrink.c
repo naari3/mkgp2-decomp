@@ -3,6 +3,7 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
+#include "game/ItemObjectManager.h"
 
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -24,7 +25,6 @@ extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *, Vec *, float, float
 static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float yaw) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, yaw); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern int g_mameDrinkSpriteClass;
 extern float g_mameDrinkHandHeight;
 extern float g_mameDrinkHandYaw;

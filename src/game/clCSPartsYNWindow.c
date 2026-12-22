@@ -1,3 +1,4 @@
+#include "game/misc3d/Draw2D.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
@@ -19,7 +20,6 @@ void **GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
 void UiSE_CountdownTick(int n);
 void UiSE_SelectChange(void);
-void Draw2D_SpriteScaledRGBA(int ctx, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, int a, int b);
 extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *c, int timer);
 extern void CSParts_PlayTrack1(LapItem *p);
 extern void CSParts_PlayTrack0(LapItem *p);
@@ -42,7 +42,6 @@ extern const float g_ynWindowBurstDirs[2][2] = {
     { 320.0f - g_ynWindowButtonOffsets[0][0], 262.0f - g_ynWindowButtonOffsets[0][1] },
     { 320.0f - g_ynWindowButtonOffsets[1][0], 262.0f - g_ynWindowButtonOffsets[1][1] }
 };
-void Draw2D_TextF1ScaledRGBA(int ctx, float x, float y, float sx, float sy, float r, float g, float b, float a, const char *fmt, ...);
 int vsprintf(char *buf, const char *fmt, va_list ap);
 class clCSPartsYNWindow;
 void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...);

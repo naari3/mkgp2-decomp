@@ -5,11 +5,9 @@
 typedef struct { const char *joints[3]; } StarJoints;
 
 
-extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
 
 extern int Rand_RangeIntMax(int max);
 
-extern void VfxSlot_ResolveJoint(void *slot, const char *name);
 
 extern double sin(double x);
 
@@ -37,6 +35,7 @@ int Rand_RangeIntMax(int);
 /* The item a flash tracks. */
 #include "game/types/HitItem.h"
 #include "game/Item.h"
+#include "game/VfxSlot.h"
 
 #define HIT_ITEM(e) ((HitItem *)(e)->target)
 

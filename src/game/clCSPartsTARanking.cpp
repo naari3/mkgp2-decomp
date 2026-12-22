@@ -1,3 +1,4 @@
+#include "game/misc3d/Draw2D.h"
 #include "game/types/SpriteNodeInfo.h"
 #include "game/types/sjis_word.h"
 #include "game/types/size_t.h"
@@ -180,13 +181,10 @@ TaEntry *TaRecord_GetEntry_Current(int row);
 int Chara_GetIconId(int chara);
 int Glyph_GetLargeResource(unsigned short part);
 int Glyph_GetNormalResource(unsigned short ch);
-int Time_GetClockDigit(int digit, float time);
 const char *get_title_name(void *mgr, int a, int b, int chara, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 float Course_GetRecordCursorX(int cup, int longRound);
 void SpriteAnim_SetFlag(Sprite *s, int a);
-}
-extern "C" {
 }
 
 using namespace std;

@@ -63,7 +63,6 @@ void SetResourceLoadingFlag(unsigned char on);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
-void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
@@ -189,6 +188,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 
 #include "game/types/VObj.h"
 #include "game/types/HsdObj.h"
+#include "game/ItemObjectManager.h"
 
 
 extern "C" {
@@ -201,7 +201,6 @@ void DestroyRumbleController(void);
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
-void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void *GetRaceContextPtr(void);
@@ -923,7 +922,6 @@ void Subsystem36c_DispatchPass2_Timed(void *env);
 void Subsystem36c_DispatchPass4_Timed(void *env);
 void ItemSelectChildSprite_Draw(void *p);
 void clItemBoxManager_Draw(VObj *m);
-void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void TransitionEffect_RenderPass(VObj *t, int pass);
 void HudManager_DrawMasked(void *p, unsigned int color);

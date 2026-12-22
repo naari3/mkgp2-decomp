@@ -9,7 +9,6 @@
 extern "C" {
 extern const char *g_roboMarioBFile;
 extern const char *g_roboMarioWFile;
-int IsUraCourseFromSubMode(void);
 extern const char *g_challengeMapFile;
 extern const char *g_challengeDemoRLPlayerJoint;
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
@@ -26,6 +25,7 @@ const char *g_roboMarioWFile = "robo_mario_w.dat";
 }
 
 #include "game/types/clCGameDemoRB.h"
+#include "game/MiniGame.h"
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {

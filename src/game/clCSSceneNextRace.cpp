@@ -258,7 +258,7 @@ static inline void DrawCredit162(clCSSceneNextRace *s, float alpha) {
         ItemTransform162 *transform = ItemClass_GetColor(descriptor);
         Draw2D_SpriteAlpha(0, 281.0f, 134.0f, alpha, Item_GetIconSprite(s->item, 0), 0);
         if (special) Draw2D_SpriteAlpha(0, 301.0f, 120.0f, alpha, 0x7c5, 0);
-        Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, GetTextureByIdAndLang(0x4c, -1));
+        Draw2D_TextF0Alpha(0, 332.0f, 121.0f, alpha, (const char *)GetTextureByIdAndLang(0x4c, -1));
         if (transform) {
             Draw2D_TextF0RGBA(0, 332.0f, 141.0f, transform->x, transform->y, transform->z, transform->scale * alpha, Item_GetLocalizedName(s->item));
         } else {
