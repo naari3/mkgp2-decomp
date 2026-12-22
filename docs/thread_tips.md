@@ -2960,12 +2960,21 @@ sits in front of the first function's own constants is a dropped function.
   happened for GabyouTriple, Item_NazoNoTamago and Item_Unibo (copies of
   small vectors and tables); those stay in autodata, declared non-const.
 - When an autodata file loses its last object that another unit names, the
-  linker drops the whole file: CardUnpackLegacy's messages (`lbl_803175A0`,
-  now defined in CardUnpackLegacy.cpp, addressed only as an offset from
-  CardSaveData_Parser's .rodata) need `lbl_803175A0` in config.yml
-  `force_active`. Sign: one section of main.dol is shorter by exactly the
+  linker drops the whole file. An object nothing references (the card pack
+  messages, `kCardPackMessages` in CardSaveData_Parser.cpp) needs a config.yml
+  `force_active` line. Sign: one section of main.dol is shorter by exactly the
   object's size. In a .cpp the definition also needs `extern const`, since a
   namespace-scope const has internal linkage there.
+- CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
+  CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
+  debug strings off the unit's first .rodata object (+0x2228), and the
+  v0/v1 field schemas in its .data name 34 strings that only it uses, in
+  the Parser's .rodata. Compiled as C++ inside `extern "C"`, the Parser
+  functions keep their code. With -rostr the dispatcher's four messages are
+  plain literals; the card pack routine's four messages follow as a named
+  object (that routine is not in main.dol). Items.cpp (next) stays split:
+  it names g_cardSlotItems / g_ownedItemAliasRows with lis/addi, has no
+  data of its own, and nothing ties it to the unit.
 - clGame.c owns the nine short strings of its .sdata2 (0x806D4750..90:
   "%s\n", the name-check patterns "\202\162" and "\202\162\202\162" (the
   full-width S, once and twice, searched with strstr), "SS: %s\n",

@@ -2513,12 +2513,6 @@
     "@51": "lbl_803BEDA4",
     "@50": "lbl_804E54F0"
   },
-  "src/game/CardUnpackLegacy.cpp": {
-    "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "@36": "@etb_80009388",
-    "@37": "@eti_80021EA8"
-  },
   "src/game/shadow.cpp": {
     "@58": "global:lbl_802E9D38",
     "@59": "global:data_803F57E0_data_803F58F0",
@@ -10231,7 +10225,7 @@
     "@52": "@etb_8001E614",
     "@53": "@eti_8002B658"
   },
-  "src/game/CardSaveData_Parser.c": {
+  "src/game/CardSaveData_Parser.cpp": {
     "cardPool_80315378": "global:CardSaveData_Parser_rodata_80315378",
     "g_cardSlotItems": "global:g_cardSlotItems",
     "g_ownedItemAliasRows": "global:g_ownedItemAliasRows",
@@ -10295,12 +10289,8 @@
     "lbl_80317424": "global:lbl_80317424",
     "lbl_80317434": "global:lbl_80317434",
     "lbl_80317444": "global:lbl_80317444",
-    "@110": "@etb_80009370",
-    "@111": "@eti_80021E84",
-    "@148": "@etb_80009378",
-    "@149": "@eti_80021E90",
-    "@175": "@etb_80009380",
-    "@176": "@eti_80021E9C"
+    "__nw__FUl": "Alloc",
+    "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/RankLog.cpp": {
     "ms_instance__23teSingleton<9clRankLog>": "g_rankLog",
