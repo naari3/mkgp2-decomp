@@ -2998,6 +2998,11 @@ sits in front of the first function's own constants is a dropped function.
   r3,r3,1`, then `lbz 443(r3)`. GC/2.6 (also C++ with -inline deferred)
   unrolls the plain loop to `lbz 442..449(r3)` (32 of 56 lines off). A 2.6
   form of that loop would let the three units merge.
+  The .sdata2 pool 0x806DA080..0x806DA120 says the same: PlayerData's
+  table names (VERSION, COUNTRY, ... MISS-GP) come first and
+  PlayerDataCard's code literals ("MKA", "%c", "\n") after them, which is
+  one file's parse-then-generate order; as separate units PlayerDataCard's
+  literals would come first (own_pool: "order of literals").
 - CardCreate_Page.cpp code strings (12-22, lane 2): the 22 functions that
   addressed `lbl_8030E598 + off` run from CardRW_ErrorDisplay to
   SystemInfo_UI, so the order problem was not a TU boundary. All 219 offsets
