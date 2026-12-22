@@ -391,7 +391,6 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[3]);
 }
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern ItemObject *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);

@@ -77,7 +77,6 @@ HudPart *clNameDisp_Create(int layer);
 HudPart *clNoDisp_Create(int layer);
 unsigned char Sci2Card_IsCardInReader(void);
 void SpriteHandle_DrawLayerMask(int flags);
-void SpriteHandle_DrawSingleLayer(int mode);
 void clCSResultGP_DrawModels(clMnTaskInterface *task);
 }
 

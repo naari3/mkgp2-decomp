@@ -202,7 +202,6 @@ void KartItem_SetStrPcbCmd2dFromFloat(void *kart, float value);
 void KartItem_SetStrPcbCmd2eFromFloat(void *kart, float value);
 void KartItem_SetStrPcbCmd2fFromFloat(void *kart, float value);
 float StrPcb_GetIntensityScale(void *pcb);
-int Clamp_Int(int v, int lo, int hi);
 int abs(int v);
 
 }
