@@ -10,7 +10,7 @@ struct CarTrivial {
     ~CarTrivial();
 };
 
-struct Matrix44 { float m[4][4]; };
+#include "game/types/Matrix44.h"
 
 struct InitVec : Vec3 {
     InitVec() {}
