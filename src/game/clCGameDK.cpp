@@ -74,9 +74,7 @@ void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void SoundDriver_GetOrCreate(int arg);
-int GetDisplayBufferIndex(void);
 void GetStartPosition(int idx, float *x, float *y, float *z);
-float GetCourseStartYaw(void);
 struct KartDriver *CarObject_GetRenderObj(void *car);
 void KartMovement_EquipItem(void *obj, int item);
 void SetPlayerCarObject(void *car);
@@ -156,7 +154,6 @@ unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *out, int 
 float LUT_CosineDeg(float x);
 extern float g_randTable64[];
 extern float g_randTable48[];
-void Object_DtorWithGXSync(void *o, int flag);
 
 #pragma section R ".extab_user"
 

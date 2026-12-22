@@ -32,8 +32,6 @@ struct SceneModel {
 };
 
 
-void *operator new(size_t);
-void operator delete(void *);
 
 extern "C" {
 extern const char lbl_806D7A18[];

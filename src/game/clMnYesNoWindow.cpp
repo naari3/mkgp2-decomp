@@ -73,8 +73,6 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
  */
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-void ResCtrl_Clear(ResCtrl *ctrl);
 float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);

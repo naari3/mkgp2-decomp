@@ -14,8 +14,6 @@
 #include "game/types/hsd_desc.h"
 #include "game/types/KartDriver.h"
 
-void *operator new(size_t);
-void operator delete(void *);
 
 /* The race world (clGameWorld) seen through its vtable: Destroy is the
  * deleting destructor. A delete on a clGameWorld * here emits clGameWorld's

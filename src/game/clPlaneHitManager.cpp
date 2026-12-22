@@ -34,11 +34,9 @@ extern "C" void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *, const Specia
 #include "game/WarpZoneInsertPrivate.h"
 #include "game/singleton.h"
 
-void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {
-void PtrVec_Reserve(void *, unsigned int);
 void PtrVec_InsertFill(void *, SpecialFaceNative **, unsigned int, SpecialFaceNative **);
 }
 
