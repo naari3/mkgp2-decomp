@@ -89,11 +89,7 @@ void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *h, int oldParam, 
 
 
 
-extern "C" const Vec2 lbl_806DB780;
-extern "C" const float lbl_806DB7A0;
-extern "C" const float lbl_806DB7AC;
-extern "C" const char lbl_806DB7F8[4];
-extern "C" const char lbl_806DB818[5];
+extern "C" const Vec2 g_cardCheckTitlePos;
 extern "C" {
 void ResCtrl_Clear(ResCtrl *ctrl);
 void SpriteAnimParamBlock_Reload(SpriteAnimHandle *group, int id);
@@ -104,31 +100,6 @@ void TexMgr_SetScale(TextManager *text, float sx, float sy);
 int GetCoinMilage(void *pd);
 const char *get_title_name_global(void *mgr);
 extern void *g_rankLog;
-extern const char lbl_806DB824[1];
-extern const char lbl_806DB82C[1];
-extern const char lbl_806DB850[4];
-extern const char lbl_806DB87C[4];
-extern const float lbl_806DB828;
-extern const float lbl_806DB830;
-extern const float lbl_806DB834;
-extern const float lbl_806DB838;
-extern const float lbl_806DB83C;
-extern const float lbl_806DB840;
-extern const float lbl_806DB844;
-extern const float lbl_806DB848;
-extern const float lbl_806DB84C;
-extern const float lbl_806DB854;
-extern const float lbl_806DB858;
-extern const float lbl_806DB85C;
-extern const float lbl_806DB860;
-extern const float lbl_806DB864;
-extern const float lbl_806DB868;
-extern const float lbl_806DB86C;
-extern const float lbl_806DB870;
-extern const float lbl_806DB874;
-extern const float lbl_806DB878;
-extern const float lbl_806DB880;
-extern const float lbl_806DB884;
 }
 
 class clFlowCCBattle;
