@@ -6,6 +6,7 @@
 #include "game/speed_curves.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void VfxLaughInner_Tick(unsigned char *self);
@@ -319,7 +320,6 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
  * by kind. */
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
@@ -597,7 +597,6 @@ extern void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *self);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
 #else

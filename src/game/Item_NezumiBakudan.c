@@ -16,6 +16,7 @@ C_REGION_END
 #pragma cplusplus on
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 extern "C" {
 
@@ -33,7 +34,6 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *);
 extern double sin(double);
 extern double cos(double);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -202,7 +202,6 @@ static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(void *e, 
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
 extern void Effect_Burst_Res8F_Update(void *e);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);

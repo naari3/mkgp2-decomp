@@ -17,6 +17,7 @@
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 /* --- extern decls: callees --- */
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
@@ -61,7 +62,6 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
 extern void ShellPile_Spawn(void *self, void *sub);
-extern void SpriteSlot_Container_Free(void *self);
 extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
 extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
 

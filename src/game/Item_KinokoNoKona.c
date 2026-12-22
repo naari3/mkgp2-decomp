@@ -3,6 +3,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void *ItemObject_AllocGabyou(void);
@@ -10,7 +11,6 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float a, float b, float c);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void SpriteSlot_Container_Free(void *self);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float BuildOrientationFromYaw(float yaw);
@@ -24,7 +24,6 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
 
-extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void Vec3_Copy(void *dst, void *src);
@@ -291,7 +290,6 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *w);
-extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Scale(float s, void *dst, void *src);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);

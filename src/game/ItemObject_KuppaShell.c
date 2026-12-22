@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 /* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
  * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
@@ -338,7 +339,6 @@ extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);

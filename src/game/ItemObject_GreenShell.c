@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 /* GreenShell_State1_Held (0x800EF2DC): held and flying states of the
  * green shell items (kinds 0x3D..0x3F). Sub-state 1 holds the shell in the
@@ -32,11 +33,9 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void SpriteSlot_Container_Free(void *self);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
@@ -120,7 +119,6 @@ extern void Vec3_Lerp(void *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 #ifdef __MWERKS__
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec b);
 #else

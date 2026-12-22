@@ -5,6 +5,7 @@
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 
 extern void ItemTracker_AcquireLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int enable);
@@ -18,7 +19,6 @@ extern short ItemAlias_HitRemapLookup(int itemId);
 extern int Item_CheckWallCollision(void *self, void *out, void *out2);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern void ItemObject_DecrementCategoryBudget(void *);
-extern void SpriteSlot_Container_Free(void *self);
 extern double sin(double);
 
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);

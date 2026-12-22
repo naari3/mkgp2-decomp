@@ -121,6 +121,7 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
 /* The boomerang tick addresses its joints relative to this table. */
 #include "game/speed_curves.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
     { 0.0f, 25.0f, 40.0f, 60.0f },
@@ -175,7 +176,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 extern int ItemCollision_Check(ItemObject *self);
 extern void KartDriver_CancelItem(void *kart);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
-extern void SpriteSlot_Container_Free(void *self);
 
 static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
 {
@@ -499,7 +499,6 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void ItemObject_NullTick(ItemObject *self);
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);

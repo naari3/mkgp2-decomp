@@ -3,6 +3,7 @@
 #include "game/types/EnrakuWork.h"
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 /* Enraku_State1_Held (0x800F091C): held and flying states of the Enraku
  * item. Sub-state 1 holds it on the kart's joint 12 with a smoke cloud
@@ -38,7 +39,6 @@ extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void Vec3_Scale(float s, void *out, void *in);
@@ -314,13 +314,11 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
 extern const char g_enrakuEffectJointName[];
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Scale(float s, void *out, void *in);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
