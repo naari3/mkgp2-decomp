@@ -1,6 +1,7 @@
 /*
  * The player record file, 0x801D5D68..0x801D7920 (the original is a C++ file,
- * "game/card2.cpp" in its debug strings; built here as C). First the coin
+ * "game/card2.cpp" in its debug strings; the functions keep C linkage).
+ * First the coin
  * mileage and counters, the item grants with their message pool (.rodata
  * 0x8039C718), and the course progress marks; then the record setup,
  * reset and the card tables. PlayerDataCard.cpp before it reads the same
@@ -8,6 +9,8 @@
  * the two.
  */
 #include "game/types/PlayerData.h"
+
+extern "C" {
 
 int GetCoinMilage(PlayerData *p) {
     return p->coinMilage;
@@ -87,7 +90,7 @@ int PlayerData_HasExtraItem(PlayerData *p) {
 #include "game/PlayerData_GrantItemPrivate.h"
 #include "game/types/shared_data.h"
 /* Shared player-card constant pool, 0x8039C718..0x8039D8C0. */
-const float PlayerData_GrantItem_rodata_8039C718[255] = {
+extern const float PlayerData_GrantItem_rodata_8039C718[255] = {
     1.0f, 0.699999988079071f, 0.8999999761581421f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f,
     66.66667175292969f, 2000.0f, 66.66667175292969f, 3000.0f, 66.66667175292969f, 4000.0f, 66.66667175292969f, 5000.0f,
     66.66667175292969f, 0.0f, 0.0f, 500.0f, 66.66667175292969f, 1000.0f, 66.66667175292969f, 2000.0f,
@@ -159,7 +162,7 @@ SHARED_STATIC const UnlockCategories lbl_8039CD14 = {
         {lbl_8039CD14.first, 3}
     }
 };
-const int kItemBaseIdTable[121] = {
+extern const int kItemBaseIdTable[121] = {
     57, 43, 45, 93, 92, 91, 61, 78,
     50, 70, 74, 80, 46, 8, 115, 113,
     60, 44, 62, 34, 155, 29, 105, 64,
@@ -177,7 +180,7 @@ const int kItemBaseIdTable[121] = {
     137, 138, 139, 140, 142, 143, 144, 145,
     146,
 };
-const UnlockRemap kItemUnlockRemap[3] = {
+extern const UnlockRemap kItemUnlockRemap[3] = {
     {61, 0, 63},
     {50, 1, 51},
     {57, 2, 58},
@@ -672,24 +675,24 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
 #include "game/PlayerDataConstructPrivate.h"
 #include "game/CoinMilestone.h"
 /* --- owned .rodata 0x8039D8C0..0x8039D9A4 (tools/own_data.py) --- */
-const char data_8049B530_rodata_8039D8C0[12] = "ｍａｒｉｏ";
-const char data_8049B530_rodata_8039D8CC[12] = "ｌｕｉｇｉ";
-const char data_8049B530_rodata_8039D8D8[12] = "ｗａｒｉｏ";
-const char data_8049B530_rodata_8039D8E4[12] = "ｐｅａｃｈ";
-const char data_8049B530_rodata_8039D8F0[12] = "ｋｉｎｇ";
-const char data_8049B530_rodata_8039D8FC[12] = "きのぴお";
-const char data_8049B530_rodata_8039D908[12] = "ｔｏａｄ";
-const char data_8049B530_rodata_8039D914[12] = "どんきー";
-const char data_8049B530_rodata_8039D920[12] = "よっしー";
-const char data_8049B530_rodata_8039D92C[12] = "ｙｏｓｈｉ";
-const char data_8049B530_rodata_8039D938[12] = "ぱっくまん";
-const char data_8049B530_rodata_8039D944[12] = "みずまっく";
-const char data_8049B530_rodata_8039D950[12] = "Ｍｓ．ｐ";
-const char data_8049B530_rodata_8039D95C[12] = "あかべい";
-const char data_8049B530_rodata_8039D968[12] = "わるいーじ";
-const char data_8049B530_rodata_8039D974[12] = "ｗａｌｕ";
-const char data_8049B530_rodata_8039D980[12] = "まめっち";
-const char data_8049B530_rodata_8039D98C[24] = "ｍａｍｅ";
+extern const char data_8049B530_rodata_8039D8C0[12] = "ｍａｒｉｏ";
+extern const char data_8049B530_rodata_8039D8CC[12] = "ｌｕｉｇｉ";
+extern const char data_8049B530_rodata_8039D8D8[12] = "ｗａｒｉｏ";
+extern const char data_8049B530_rodata_8039D8E4[12] = "ｐｅａｃｈ";
+extern const char data_8049B530_rodata_8039D8F0[12] = "ｋｉｎｇ";
+extern const char data_8049B530_rodata_8039D8FC[12] = "きのぴお";
+extern const char data_8049B530_rodata_8039D908[12] = "ｔｏａｄ";
+extern const char data_8049B530_rodata_8039D914[12] = "どんきー";
+extern const char data_8049B530_rodata_8039D920[12] = "よっしー";
+extern const char data_8049B530_rodata_8039D92C[12] = "ｙｏｓｈｉ";
+extern const char data_8049B530_rodata_8039D938[12] = "ぱっくまん";
+extern const char data_8049B530_rodata_8039D944[12] = "みずまっく";
+extern const char data_8049B530_rodata_8039D950[12] = "Ｍｓ．ｐ";
+extern const char data_8049B530_rodata_8039D95C[12] = "あかべい";
+extern const char data_8049B530_rodata_8039D968[12] = "わるいーじ";
+extern const char data_8049B530_rodata_8039D974[12] = "ｗａｌｕ";
+extern const char data_8049B530_rodata_8039D980[12] = "まめっち";
+extern const char data_8049B530_rodata_8039D98C[24] = "ｍａｍｅ";
 /* Several of the tables and strings below are read by nothing;
  * force_active keeps them, as the original link did. */
 #pragma force_active on
@@ -728,7 +731,7 @@ extern char lbl_806DA0F0[];
 extern char lbl_806DA0F8[];
 extern char lbl_806DA100[];
 extern char lbl_806DA108[];
-const char *g_defaultPlayerNames[13][2] = {
+extern const char *g_defaultPlayerNames[13][2] = {
     (char *)&lbl_806DA080,
     (char *)&data_8049B530_rodata_8039D8C0,
     (char *)&lbl_806DA088,
@@ -1092,7 +1095,7 @@ void *const lbl_8039DE0C[22] = {
     (void *)"WIN-GHOST-YI",
     (void *)"WIN-GHOST-DN"
 };
-const char lbl_8039DE64[] = "ITEMPACK-2";
+extern const char lbl_8039DE64[] = "ITEMPACK-2";
 void *const lbl_8039DED0[6] = {
     (void *)"RESULT-CG-MR",
     (void *)"RESULT-CG-DK",
@@ -1139,53 +1142,53 @@ void *const lbl_8039DFD8[36] = {
     (void *)"RESULT-GP-150-YI",
     (void *)"RESULT-GP-150-DN"
 };
-const char lbl_8039E068[] = "bad name string\n";
-const char lbl_8039E07C[] = "checksum calc %d backup %d\n";
-const char lbl_8039E098[] = "check sum error\n";
-const char lbl_8039E0AC[] = "app code ";
-const char lbl_8039E0B8[] = "version %d\n";
-const char lbl_8039E0C4[] = "******** card unpack **********\n";
-const char lbl_8039E0E8[] = "memory null\n";
-const char lbl_8039E0F8[] = "_gamecard.unpack is failed\n";
-const char lbl_8039E114[] = "convertR2 is failed\n";
-const char lbl_8039E12C[] = "convert!!\n";
-const char lbl_8039E138[] = "no card data\n";
-const char lbl_8039E148[] = "card memory %d(byte) %d(bit) remain %d(bit)\n";
-const char lbl_8039E178[] = "******** card pack **********\n";
-const char lbl_8039E198[] = "card memory %d(byte) %d(bit)\n";
-const char lbl_8039E1B8[] = "over card memory %d\n";
-const char lbl_8039E1D0[] = "name           : ";
-const char lbl_8039E1E4[] = "volume         : %d\n";
-const char lbl_8039E1FC[] = "wins           : %d\n";
-const char lbl_8039E214[] = "lose           : %d\n";
-const char lbl_8039E22C[] = "ta_record      : %d\n";
-const char lbl_8039E244[] = "ta_recStg      : %d\n";
-const char lbl_8039E25C[] = "ta_recCrs      : %d\n";
-const char lbl_8039E274[] = "ta_recDir      : %d\n";
-const char lbl_8039E28C[] = "ta_recClass    : %d\n";
-const char lbl_8039E2A4[] = "ta_recChara    : %d\n";
-const char lbl_8039E2BC[] = "ta_recKart     : %d\n";
-const char lbl_8039E2D4[] = "play_count     : %d\n";
-const char lbl_8039E2EC[] = "used           : %d\n";
-const char lbl_8039E304[] = "update         : %d\n";
-const char lbl_8039E31C[] = "miss_gp        : %d\n";
-const char lbl_8039E334[] = "title_id       : %d\n";
-const char lbl_8039E34C[] = "title_param    : %d\n";
-const char lbl_8039E364[] = "title_name     : %d\n";
-const char lbl_8039E37C[] = "chara          : %d\n";
-const char lbl_8039E394[] = "kart           : %d\n";
-const char lbl_8039E3AC[] = "camera_use     : %d\n";
-const char lbl_8039E3C4[] = "in_flag        : %d\n";
-const char lbl_8039E3DC[] = "location       : %d\n";
-const char lbl_8039E3F4[] = "coin_milage    : %d\n";
-const char lbl_8039E40C[] = "last_get_item  : %d\n";
-const char lbl_8039E424[] = "itempack       : %d, %d, %d\n";
-const char lbl_8039E444[] = "所持アイテム数 : %d\n";
-const char lbl_8039E45C[] = "保存アイテム数 : %d\n";
-const char lbl_8039E474[] = "results(stage%02d) : %d, %d, %d\n";
-const char lbl_8039E498[] = "ghost[%d][%02d] - win : %d - %d\n";
-const char lbl_8039E4BC[] = "MilageMax!! - game/card2.cpp %d\n";
-const char lbl_8039E4E0[] = "GetMilageItem: %d - game/card2.cpp %d\n";
+extern const char lbl_8039E068[] = "bad name string\n";
+extern const char lbl_8039E07C[] = "checksum calc %d backup %d\n";
+extern const char lbl_8039E098[] = "check sum error\n";
+extern const char lbl_8039E0AC[] = "app code ";
+extern const char lbl_8039E0B8[] = "version %d\n";
+extern const char lbl_8039E0C4[] = "******** card unpack **********\n";
+extern const char lbl_8039E0E8[] = "memory null\n";
+extern const char lbl_8039E0F8[] = "_gamecard.unpack is failed\n";
+extern const char lbl_8039E114[] = "convertR2 is failed\n";
+extern const char lbl_8039E12C[] = "convert!!\n";
+extern const char lbl_8039E138[] = "no card data\n";
+extern const char lbl_8039E148[] = "card memory %d(byte) %d(bit) remain %d(bit)\n";
+extern const char lbl_8039E178[] = "******** card pack **********\n";
+extern const char lbl_8039E198[] = "card memory %d(byte) %d(bit)\n";
+extern const char lbl_8039E1B8[] = "over card memory %d\n";
+extern const char lbl_8039E1D0[] = "name           : ";
+extern const char lbl_8039E1E4[] = "volume         : %d\n";
+extern const char lbl_8039E1FC[] = "wins           : %d\n";
+extern const char lbl_8039E214[] = "lose           : %d\n";
+extern const char lbl_8039E22C[] = "ta_record      : %d\n";
+extern const char lbl_8039E244[] = "ta_recStg      : %d\n";
+extern const char lbl_8039E25C[] = "ta_recCrs      : %d\n";
+extern const char lbl_8039E274[] = "ta_recDir      : %d\n";
+extern const char lbl_8039E28C[] = "ta_recClass    : %d\n";
+extern const char lbl_8039E2A4[] = "ta_recChara    : %d\n";
+extern const char lbl_8039E2BC[] = "ta_recKart     : %d\n";
+extern const char lbl_8039E2D4[] = "play_count     : %d\n";
+extern const char lbl_8039E2EC[] = "used           : %d\n";
+extern const char lbl_8039E304[] = "update         : %d\n";
+extern const char lbl_8039E31C[] = "miss_gp        : %d\n";
+extern const char lbl_8039E334[] = "title_id       : %d\n";
+extern const char lbl_8039E34C[] = "title_param    : %d\n";
+extern const char lbl_8039E364[] = "title_name     : %d\n";
+extern const char lbl_8039E37C[] = "chara          : %d\n";
+extern const char lbl_8039E394[] = "kart           : %d\n";
+extern const char lbl_8039E3AC[] = "camera_use     : %d\n";
+extern const char lbl_8039E3C4[] = "in_flag        : %d\n";
+extern const char lbl_8039E3DC[] = "location       : %d\n";
+extern const char lbl_8039E3F4[] = "coin_milage    : %d\n";
+extern const char lbl_8039E40C[] = "last_get_item  : %d\n";
+extern const char lbl_8039E424[] = "itempack       : %d, %d, %d\n";
+extern const char lbl_8039E444[] = "所持アイテム数 : %d\n";
+extern const char lbl_8039E45C[] = "保存アイテム数 : %d\n";
+extern const char lbl_8039E474[] = "results(stage%02d) : %d, %d, %d\n";
+extern const char lbl_8039E498[] = "ghost[%d][%02d] - win : %d - %d\n";
+extern const char lbl_8039E4BC[] = "MilageMax!! - game/card2.cpp %d\n";
+extern const char lbl_8039E4E0[] = "GetMilageItem: %d - game/card2.cpp %d\n";
 #pragma force_active reset
 extern int isJapanese(void);
 extern char *strcpy(char *, const char *);
@@ -1203,7 +1206,7 @@ extern int CardReward_GetPicked(void);
 extern void DebugPrintf(const char *, ...);
 
 static inline int RollRareItem(void) {
-    return rand() % 20 == 0;
+    return (rand() % 20 == 0) ? 1 : 0;
 }
 
 static inline void GrantMilageItem(int character, const ConstructPool *pool) {
@@ -1380,3 +1383,5 @@ unsigned char *PlayerData_Reset(PlayerData *self, unsigned char updateVolume) {
     return p;
 }
 #pragma pop
+
+}

@@ -2965,6 +2965,17 @@ sits in front of the first function's own constants is a dropped function.
   `force_active` line. Sign: one section of main.dol is shorter by exactly the
   object's size. In a .cpp the definition also needs `extern const`, since a
   namespace-scope const has internal linkage there.
+- PlayerData.cpp is C++ again (12-22, lane 2; "game/card2.cpp"): the whole
+  file inside `extern "C"`, file-scope consts `extern const` (C++ gives a
+  namespace-scope const internal linkage), and RollRareItem returns
+  `(rand() % 20 == 0) ? 1 : 0` (a bare `==` result is a bool, masked with
+  rlwinm 24,31 where the target has srwi). Construct with
+  `int modes[3] = { count, b, c }` then emits its {0,0,0} template where
+  the target has it (after the default names, once the names are literals
+  of g_defaultPlayerNames and the card tables follow Reset), but addresses
+  it off its own symbol until the code's debug strings are pool literals
+  too; as literals they land right behind the template, where the target
+  has the card-table strings first. The ConstructPool view stays.
 - CardCreate_Page.cpp code strings (12-22, lane 2): the 22 functions that
   addressed `lbl_8030E598 + off` run from CardRW_ErrorDisplay to
   SystemInfo_UI, so the order problem was not a TU boundary. All 219 offsets
