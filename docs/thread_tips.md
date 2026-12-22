@@ -3606,8 +3606,10 @@ the HEAD compile), not only the function you are looking at.
   `float angles[8]` template of zeros) and, after the eight
   BuildOrientationFromYaw calls, `color[3] = {0.5, 1.0, 1.6}` and
   `order[8] = {1, 1}` from base+0x5A8. Writing those locals (C89: the second
-  pair needs its own inner block) gives the template copies, but MWCC puts
-  the templates after all of the file's data (offset 0x8C0, not 0x588), so
-  the file-scope objects after 0x8032A3F4 must come from later in the source
-  or be templates themselves. Not landed; DrawEffectKartFx.c is the place to
-  try it.
+  pair needs its own inner block) gives the template copies. Templates and
+  file-scope objects land in .rodata in source order (functions too, under
+  -inline deferred), so the objects after the templates move down to just
+  before their functions. Landed in 0004ab0b4 (RingBurst, Slot5C, Slot60).
+  BurstSpawner_30Frame still reads g_driftSparkColors[7..9] through the
+  base: with `&g_driftSparkColors[7]` the compiler hoists the addresses
+  instead of keeping the section anchor in r31.
