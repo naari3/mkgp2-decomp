@@ -3885,6 +3885,13 @@ means one file:
   compiled pool then starts with doubles 0.5 and 3.0 (MSL math.h's sqrt
   helpers, from cflags_msl_cpp) that the target pool lacks, and 0, 1 and
   0.0333 come first in the target but late in ours (-inline deferred,noauto).
+- The other way round, a split: clEnemyFace.cpp's pool held 0.0 and 1.0
+  twice, and the first run (0x806DB590..0x806DB5B0, the tire resource ids
+  then 0, 0.5, 0.25, 255, 1, padded to 8) is read only by the TireSprite_*
+  functions. They are game/TireSprite.cpp now (same flags, its own .text,
+  extab, .rodata and .sdata head), and both files own their pools. The
+  resource id table is a static const int[2] in TireSprite.cpp: a named
+  object is the first thing of a -inline deferred unit's pool.
 - The rest of the shared labels are named globals (g_hudPartMask*,
   g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames): no join from
   those.
