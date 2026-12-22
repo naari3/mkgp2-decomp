@@ -4453,3 +4453,43 @@ and four triforce units converted only with it. The sysdolphin baselib units
 strings stay named. str2lit replaces the name everywhere, so a non-string
 array that symbols.txt tags data:string (RaceVoice's short table) breaks the
 compile; such names fall out of the greedy pass by themselves.
+
+## 0x801D0000+ marks by the compiler's own output (lane 1, 12-22 evening)
+
+`tools/regfix.py diag` on the natural form of each mark (all are register- or
+order-only: same opcodes). What the allocator needs, and what was ruled out:
+
+- FlowPanel_Open (ShowPanelIcon): x's load from the operator+ temp (f86)
+  must be coloured before y's (f87); both are backend temps. A named y
+  survives only as the volatile read; a plain named local, a reference
+  parameter, FKShowIconAt and a local copy are all propagated away. operator+
+  writing y first gives 63 differing lines; an aggregate initializer changes
+  the code (394 insns). Same Y-before-X family as FKTextPosition's copy ctor in
+  FlowKartPosition_private.h, so the cause is probably one type: how the
+  original FKPosition (or its operator+) was declared.
+- clEzNamCam2 ctor (NamCamFlow:194): two vregs off; the allocator would match
+  if the English and Japanese table addresses were ONE variable, or with the
+  creation order of `this->text` reload and the table address swapped. The
+  target reloads `this->text` (lwz 0x28) for every call and forms the table
+  address with `addi` before the y load while x is loaded directly. A shared
+  inline taking the table pointer gives 56 differing lines; typing the tables
+  as {x, y}[2] gives the natural result (12). Not solved.
+- NamCam_TickCountdown (NamCamFlow:311): `self` must be created later (a
+  frontend temp that should sit above the body locals); the named locals
+  time/id/number are coloured first.
+- ItemAliasSprite::Draw: `this` must be created after the first temps (r36,
+  r37...): i.e. a named receiver declared after `color` and `show`, which is
+  what the one-element loop gives. A plain `self = this` local is propagated.
+- clGetCoinLine::Layout (csSceneCoinMilage): the 0xFF scale load (f80) must be
+  created after f52 (the 1.0 load at line 1729): an earlier shared constant.
+- clMrrDisp2_CalcCenter: the z load of `end` must be created after `amount`
+  (fdivs): the projection is built after the division, from a copy taken late.
+- clNoDisp::Update (clNameDisp:190): call arguments loaded in another order
+  (the table address before `lwz r30,28(r31)`).
+- clDNStartDino Hinoko::Spawn: 9 FPRs off, no 2-step allocator edit fits
+  (the target's temp structure differs: velocityZ dies into f4, which then
+  holds vel.x). Needs the real Ember/Vec3f operations, not a spelling.
+- MsgPopup_GetCurrent: the target is the no-peephole output; `#pragma
+  peephole off` around it does nothing under -inline deferred (checked), so
+  either this function was in a TU with different settings or the read is
+  of a type the peephole pass does not merge.
