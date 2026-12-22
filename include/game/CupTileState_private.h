@@ -8,7 +8,6 @@ void Sprite_SetupAnim(Sprite *, int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, int);
 void SpriteAnim_Preload(Sprite *);
 void SpriteAnim_SetFlag(Sprite *, int);
-extern const float lbl_806D9C70, lbl_806D9C80, lbl_806D9C84, lbl_806D9C88;
 extern const float lbl_806D9D28, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D40;
 extern int g_cupId;
 }
@@ -26,7 +25,6 @@ struct CupTileOwner {
     unsigned char unlock154, unlock155;
 };
 struct CupTileInfo { short id, sub; float x, y; };
-
 
 struct RoundTileSlot {
     int state, variant, timer, frame;
