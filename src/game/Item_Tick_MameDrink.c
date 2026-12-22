@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/Item.h"
 
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -8,8 +9,6 @@ extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Effect_BindRes25_Init(void);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);
 #else

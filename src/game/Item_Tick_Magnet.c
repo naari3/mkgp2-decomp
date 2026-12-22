@@ -7,8 +7,6 @@ extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void TripleBladeRing_Update(void);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern float Vec3_PitchTo(void *a, void *b);
 extern float Vec3_HorizontalYawTo(void *a, void *b);
 extern void Matrix4_Identity(float *m);
@@ -19,6 +17,7 @@ extern void Mtx44_Translate(float *m, float *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
 extern void TripleBladeRing_SetWorldYaw(unsigned char *e, void *mtx, float yaw);
 #include "game/types/CameraView.h"
+#include "game/Item.h"
 extern CameraView g_drawEffectCamera;
 
 void Item_Tick_Magnet(ItemObject *self)
