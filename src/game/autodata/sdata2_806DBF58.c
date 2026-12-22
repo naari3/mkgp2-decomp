@@ -6,14 +6,14 @@
 #include "game/autodata.h"
 #include "game/types/Vec2.h"
 
-extern char lbl_803EF950[];
-extern char lbl_803EF9C8[];
-extern char lbl_803EFA40[];
-extern char lbl_803EFAB8[];
-extern char lbl_803EFB30[];
-extern char lbl_803EFBA8[];
-extern char lbl_803EFC20[];
-extern char lbl_803EFC98[];
+extern char g_nameKeysHiragana[];
+extern char g_nameKeysHiraganaDakuten[];
+extern char g_nameKeysHiraganaHandakuten[];
+extern char g_nameKeysKatakana[];
+extern char g_nameKeysKatakanaDakuten[];
+extern char g_nameKeysKatakanaHandakuten[];
+extern char g_nameKeysUpper[];
+extern char g_nameKeysLower[];
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
@@ -75,21 +75,21 @@ const float lbl_806DBF70 = 0.95f;
 const float lbl_806DBF74 = 0.1f;
 const float lbl_806DBF78 = 6.2744584f;
 const float lbl_806DBF7C = -2.2e+02f;
-char * const lbl_806DBF80 = (char *)&lbl_803EF950;
-void *const lbl_806DBF84[1] = {
-    (void *)&lbl_803EF9C8
+char * const g_nameKeysHiraganaPtr = (char *)&g_nameKeysHiragana;
+void *const g_nameKeysHiraganaDakutenPtr[1] = {
+    (void *)&g_nameKeysHiraganaDakuten
 };
-char * const lbl_806DBF88 = (char *)&lbl_803EFA40;
-void *const lbl_806DBF8C[1] = {
-    (void *)&lbl_803EFAB8
+char * const g_nameKeysHiraganaHandakutenPtr = (char *)&g_nameKeysHiraganaHandakuten;
+void *const g_nameKeysKatakanaPtr[1] = {
+    (void *)&g_nameKeysKatakana
 };
-char * const lbl_806DBF90 = (char *)&lbl_803EFB30;
-void *const lbl_806DBF94[1] = {
-    (void *)&lbl_803EFBA8
+char * const g_nameKeysKatakanaDakutenPtr = (char *)&g_nameKeysKatakanaDakuten;
+void *const g_nameKeysKatakanaHandakutenPtr[1] = {
+    (void *)&g_nameKeysKatakanaHandakuten
 };
-char * const lbl_806DBF98 = (char *)&lbl_803EFC20;
-void *const lbl_806DBF9C[1] = {
-    (void *)&lbl_803EFC98
+char * const g_nameKeysUpperPtr = (char *)&g_nameKeysUpper;
+void *const g_nameKeysLowerPtr[1] = {
+    (void *)&g_nameKeysLower
 };
 const float lbl_806DBFA0 = 1.0f;
 const float lbl_806DBFA4 = 6.4e+02f;
