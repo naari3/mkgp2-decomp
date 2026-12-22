@@ -3892,6 +3892,18 @@ means one file:
   extab, .rodata and .sdata head), and both files own their pools. The
   resource id table is a static const int[2] in TireSprite.cpp: a named
   object is the first thing of a -inline deferred unit's pool.
+- clMnYesNoWindow.cpp owns 0x806DAAF8..0x806DABA8. Its pool starts with
+  three named objects (the default YesNoPos and two {10, 0} pairs), now
+  defined at the top of the file; own_pool.py accepts a run that starts with
+  objects the unit defines itself. The target pools YesNo_SetPromptActive's
+  2.5 / 2.65 / 2.6 / 0.5 just before the window constructor's constants:
+  that block is a plain static helper defined between the constructor and
+  the destructor (-inline deferred generates it there; it is inlined and its
+  copy is dropped). An inline member called with a constant 0 from the
+  constructor does not pool the dead branch's constants, and passing the
+  member instead changes the constructor. The pool needs
+  "#preserve_comment". own_pool.py's own key renumbering went wrong with the
+  extra helper; the keys were mapped again by function (extab) and by place.
 - The rest of the shared labels are named globals (g_hudPartMask*,
   g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames): no join from
   those.
