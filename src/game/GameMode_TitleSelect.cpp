@@ -24,8 +24,7 @@ extern void *Alloc(unsigned long size);
 extern void DEMOPuts(int x, int y, int color, const char *text);
 extern clSceneInterface *clCSSceneEnding_Create(int arg);
 #include "game/SpriteHandle.h"
-extern void *clMenuInput_data_803FDF28[];
-extern void *clMenuInput_vtable_803FDF40[];
+#include "game/clMenuInput.h"
 extern InputState *g_pInputState;
 #include "game/clGame.h"
 }

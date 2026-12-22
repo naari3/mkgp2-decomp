@@ -205,8 +205,7 @@ extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
 void TransitionEffect_GetOrCreate(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
-extern void *clMenuInput_data_803FDF28[];
-extern void *clMenuInput_vtable_803FDF40[];
+#include "game/clMenuInput.h"
 extern struct HSD_JObj *ResolveJointByName(void *, const char *);
 extern void clNormal3D_SetScale(void *, float, int, float, float, float);
 extern unsigned long OSGetTick(void);
