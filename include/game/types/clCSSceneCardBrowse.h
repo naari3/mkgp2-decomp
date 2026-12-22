@@ -4,7 +4,6 @@
 #include "game/types/clSceneInterface.h"
 #include "game/types/clMnTimeSprTask.h"
 #include "game/types/clMnPedalTasks.h"
-#define CLCSPARTS_EXTERN_DTOR
 #include "game/types/clCSPartsPedal.h"
 #include "game/types/clCSKartModel.h"
 struct clCSSceneCardBrowse : clSceneInterface {
@@ -41,7 +40,6 @@ struct clCSSceneCardBrowse : clSceneInterface {
     char pad82[2];
     int scroll, scrollTimer; /* page 3 */
     float time[6]; int course[6]; int mode[6]; int isNew[6]; int kind[6]; /* page 4 records */
-    void PrintPartsInterfaceName();
     clCSSceneCardBrowse();
 };
 #endif

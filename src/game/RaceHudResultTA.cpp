@@ -22,9 +22,17 @@ struct clCSPartsAppearGhost;
 
 struct clCSPartsAppearGhost : clCSPartsMsgWindow {
     clCSPartsAppearGhost() : clCSPartsMsgWindow() {}
-    virtual void DrawMessage();
+    virtual void DrawMessage() {
+        Put(0x580, 0, 134.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+        if (isJapanese() == 1) {
+            Print(-212.0f, -52.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "Staff ghost car");
+            Print(-212.0f, -22.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "     is available !");
+        } else {
+            Print(-212.0f, -52.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "スタッフゴーストが出現");
+            Print(-212.0f, -22.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "するようになりました！");
+        }
+    }
     virtual ~clCSPartsAppearGhost();
-    void PrintClassNames();
 };
 
 #include "game/types/TaEntry.h"
@@ -68,26 +76,6 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     self->gauge->alpha = a;
     self->gauge->Update();
     self->gauge->Draw();
-}
-
-void clCSPartsAppearGhost::DrawMessage() {
-    Put(0x580, 0, 134.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
-    if (isJapanese() == 1) {
-        Print(-212.0f, -52.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "Staff ghost car");
-        Print(-212.0f, -22.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "     is available !");
-    } else {
-        Print(-212.0f, -52.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "スタッフゴーストが出現");
-        Print(-212.0f, -22.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, "するようになりました！");
-    }
-}
-
-/* fakematch: uncalled diagnostic member places the shared class-name pool,
- * following clLineManager::PrintLines. */
-extern "C" int printf(const char *, ...);
-void clCSPartsAppearGhost::PrintClassNames() {
-    printf("clCSPartsAppearGhost");
-    printf("clCSPartsInerface");
-    printf("clCSPartsMsgWindow");
 }
 
 #pragma use_lmw_stmw on

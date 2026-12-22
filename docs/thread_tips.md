@@ -3678,6 +3678,32 @@ where the source needs an object (KartMovement `*(const volatile float
     generation-order problem as their extab_order entries.
 
 
+## Class names left in a string pool: three real causes (12-22)
+
+The "uncalled diagnostic member that prints class names" marks hide an
+ordinary class fact. Read where the name sits in the target pool:
+
+- **A base name alone at the very end of the pool** (clCSSceneCardBrowse,
+  "clCSPartsInerface"): the unit saw the base with inline slots and an inline
+  destructor, so it emitted the weak base table (and its name) that the
+  linker later dropped. Give the unit the same view of the header (here: do
+  not define `CLCSPARTS_EXTERN_DTOR`).
+- **`clSceneInterface` before the scene's own name** (clCSScenePlayDemo):
+  `#define CLSCENEINTERFACE_WEAK_TABLE` before the header, as
+  docs/matching_rules.md already says.
+- **A class's names after another class's but before the literals of its
+  own member** (RaceHudResultTA, clCSPartsAppearGhost): in a deferred unit
+  the order at the end is [class action of the last queued key-function
+  class] [all normal functions, reverse order] [remaining class actions,
+  each followed by that class's inline members]. A member whose literals
+  follow its class's names and whose code is the last function of the unit
+  is an inline member (defined in the class body); it comes out weak at the
+  same address.
+
+Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
+(over 8 bytes, or the literal goes to .sdata) to each function and run
+`strings` on the object.
+
 ## Unrolled checksum loops need no pragma (12-22)
 
 `Card_VerifyChecksum` and `PlayerData_ReadCardVersion` carried
