@@ -5,14 +5,14 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char lbl_803C5A60[];
-extern char lbl_803C5AD8[];
-extern char lbl_803C5B50[];
-extern char lbl_803C5BC8[];
-extern char lbl_803C5C40[];
-extern char lbl_803C5CB8[];
-extern char lbl_803C5D30[];
-extern char lbl_803C5DA8[];
+extern char clCSSceneAccoladeTA_rodata_803C5A60[];
+extern char clCSSceneAccoladeTA_rodata_803C5AD8[];
+extern char clCSSceneAccoladeTA_rodata_803C5B50[];
+extern char clCSSceneAccoladeTA_rodata_803C5BC8[];
+extern char clCSSceneAccoladeTA_rodata_803C5C40[];
+extern char clCSSceneAccoladeTA_rodata_803C5CB8[];
+extern char clCSSceneAccoladeTA_rodata_803C5D30[];
+extern char clCSSceneAccoladeTA_rodata_803C5DA8[];
 
 
 const float lbl_806DB190 = 0.0f;

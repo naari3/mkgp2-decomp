@@ -42,9 +42,9 @@ extern const float lbl_806DA2D0, lbl_806DA2D4, lbl_806DA2DC;
 extern const float lbl_806DA30C;
 
 /* Tuning values, set up by the static initializer at the end of the file. */
-extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, lbl_806D18D8;
-extern const float g_enemyHitGaragaScale, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, lbl_806D18EC;
-extern const float lbl_806D18F0, g_enemyDriveType5Speed, g_enemyDriveType6Speed, g_enemyDriveType34Accel, lbl_806D1900;
+extern const float g_enemyHitSmallAngle, g_enemyHitMediumAngle, g_enemyHitLargeAngle, g_enemyHitFuttobiAngle, clEnemyHitPosture_bss_806D18D8;
+extern const float g_enemyHitGaragaScale, g_enemyHitSlipAngle, g_enemyWeaveLimit, g_enemyWeaveStep, clEnemyHitPosture_bss_806D18EC;
+extern const float clEnemyHitPosture_bss_806D18F0, g_enemyDriveType5Speed, g_enemyDriveType6Speed, g_enemyDriveType34Accel, clEnemyHitPosture_bss_806D1900;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -1104,15 +1104,15 @@ extern const float g_enemyHitSmallAngle = *(const float *)&lbl_806DA364;
 extern const float g_enemyHitMediumAngle = *(const float *)&lbl_806DA358;
 extern const float g_enemyHitLargeAngle = *(const float *)&lbl_806DA368;
 extern const float g_enemyHitFuttobiAngle = *(const float *)&lbl_806DA358;
-extern const float lbl_806D18D8 = *(const float *)&lbl_806DA358;
+extern const float clEnemyHitPosture_bss_806D18D8 = *(const float *)&lbl_806DA358;
 extern const float g_enemyHitGaragaScale = *(const float *)&lbl_806DA36C;
 extern const float g_enemyHitSlipAngle = *(const float *)&lbl_806DA368;
 extern const float g_enemyWeaveLimit = *(const float *)&lbl_806DA370;
 extern const float g_enemyWeaveStep = *(const float *)&lbl_806DA374;
-extern const float lbl_806D18EC = *(const float *)&lbl_806DA378;
-extern const float lbl_806D18F0 = *(const float *)&lbl_806DA374;
+extern const float clEnemyHitPosture_bss_806D18EC = *(const float *)&lbl_806DA378;
+extern const float clEnemyHitPosture_bss_806D18F0 = *(const float *)&lbl_806DA374;
 extern const float g_enemyDriveType5Speed = *(const float *)&lbl_806DA37C;
 extern const float g_enemyDriveType6Speed = *(const float *)&lbl_806DA380;
 extern const float g_enemyDriveType34Accel = *(const float *)&lbl_806DA2D0;
-extern const float lbl_806D1900 = *(const float *)&lbl_806DA384;
+extern const float clEnemyHitPosture_bss_806D1900 = *(const float *)&lbl_806DA384;
 }

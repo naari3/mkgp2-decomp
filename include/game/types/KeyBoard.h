@@ -7,8 +7,8 @@
 #include <vector>
 #include "game/types/KeyGroup.h"
 
-extern "C" const int lbl_80399E6C[4][3];
-extern "C" const KeyGroup lbl_80399E9C[5];
+extern "C" const int clFlowCard_rodata_80399E6C[4][3];
+extern "C" const KeyGroup NameEntry_ctor_rodata_80399E9C[5];
 
 /* fakematch (hand): the named owner keeps its out-of-line destructor beside
  * the keyboard destructor. The original vector has one storage base at this
@@ -32,7 +32,7 @@ public:
 #endif
     void RestoreLayout() {
         for (int i = 0; i < size(); i++) {
-            at(i) = lbl_80399E9C[i];
+            at(i) = NameEntry_ctor_rodata_80399E9C[i];
         }
     }
     using KeyboardGroupStorage::at;
@@ -73,7 +73,7 @@ struct KeyBoard {
         if (group == 4) {
             return 5;
         }
-        return lbl_80399E6C[page][group];
+        return clFlowCard_rodata_80399E6C[page][group];
     }
     int TakeAction() {
         if (shift == 0) {
@@ -86,7 +86,7 @@ struct KeyBoard {
         if (group == 4) {
             return 5;
         }
-        return page = lbl_80399E6C[page][group];
+        return page = clFlowCard_rodata_80399E6C[page][group];
     }
     KeyBoard(int a) : ascii(a) {
         group = -1;

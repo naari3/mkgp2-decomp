@@ -1687,7 +1687,7 @@ string literal) are one file. Scratch scan: for every symbol defined in an
 autodata .rodata unit, the units whose objects have a relocation to it.
 - NamCam.c now starts at AcError_LogIfError (0x8004895C) and holds
   NamCam_LoadImage and Asset_LoadAndDecompressByType: all of them index the
-  pool at lbl_802EB4E0 (GET request template at +0, messages after).
+  pool at NamCam_rodata_802EB4E0 (GET request template at +0, messages after).
 - clRom.cpp, 0x80034A3C..0x80035220, from clRomAccessors.c,
   FileLoader_LoadBin.c, clRomOverlay.c, resource/ResourceLoading.c,
   clRomLifecycle.c and FileLoader_Open.cpp. The retry message lbl_802E9800 is
@@ -2717,7 +2717,7 @@ TornadoEffect.c, PCBCheck.c and LapBanner.c the day before: try the
 reversal there before adding another stand-in.
 
 NamCam.c, tried and not landed (the unit still reads its pool through
-`lbl_802EB4E0 + offset`): functions reversed, `-rostr`,
+`NamCam_rodata_802EB4E0 + offset`): functions reversed, `-rostr`,
 `-inline deferred,noauto` (plain `deferred` inlines
 Asset_LoadAndDecompressByType into NamCam_LoadImage, 0x10C bytes more),
 `char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";` in
@@ -3514,7 +3514,7 @@ Left, with what was found:
   string between literals can still go: define the explicit object (or
   block) right before the first function that uses it, between the
   functions whose literals come before and after it (ClSound.c's
-  `lbl_8037CF74` before `clStream_fade`, `ClSound_rodata_8037D058` before
+  `clStream_fade_rodata_8037CF74` before `clStream_fade`, `ClSound_rodata_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
 
@@ -4225,7 +4225,7 @@ Lane 1 sweeps (12-22):
   into the objects the built .o defines (same names, sizes, local scope) keeps
   main.dol identical and gives the tables their names. Skip `.sdata2` pools,
   vtables and jumptables when doing this: their .o sizes do not tile the label.
-- DListUtil (miyazakishare): turning the `lbl_80376F60` base-pointer reads into
+- DListUtil (miyazakishare): turning the `DListUtil_rodata_80376F60` base-pointer reads into
   literals (`OSPanic("miyazakishare.cpp", 0x103, "Unknown DLCommand \n")`,
   `DebugPrintf("GX_VA_POS\n")`, the five zero `BoundsVec` initializers, the
   class-name strings in `AdjustColorMObj_InitClass`) matches every function

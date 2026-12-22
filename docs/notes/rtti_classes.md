@@ -1239,9 +1239,9 @@ the class data only has to come last, which it does. Flags as before plus
   slot.** The old autodata array was 9 words; the vtable is 8
   (`symbols.txt` size changed to 0x20, else dtk refuses a split ending
   inside it). 0x804EDD50 starts the time-attack result unit: its first
-  object `lbl_804EDD50` is the 12-word array that `fn_8021ED1C.cpp` (the
+  object `clCSSceneAccoladeTA_data_804EDD50` is the 12-word array that `fn_8021ED1C.cpp` (the
   `.ctors` entry of that unit) fills at start-up.
-- The table `lbl_803C53C0` (values of sprite key 0x157A per icon state) is
+- The table `clCSPartsContPlayerBT_Update_rodata_803C53C0` (values of sprite key 0x157A per icon state) is
   defined in the unit; with `-rostr` it lands in front of the two names as
   in the original.
 
@@ -2210,7 +2210,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   string-pointer tables and `KeyTable g_kanaMarkTables[4] = { 0 }` (an
   initialized aggregate stays in `.data`; the sinit fills it) are defined
   too. The CardBuy debug strings are literals again: the compiler addresses
-  them from the section base (`lbl_80399870 + 0xACC`) by itself.
+  them from the section base (`clFlowCard_rodata_80399870 + 0xACC`) by itself.
 - The MSL exception classes' local base lists, records and weak tables are
   dropped at link (the weak tables are renamed to the kept copies); only
   their names stay in `.rodata`, as in the target. So the lane 3 worry about
@@ -2317,7 +2317,7 @@ RankingCtorTables_801D286C.h are gone.
   three zero tables, six more zero words) and `autodata/rodata_8039C600.c`
   (the three names and a zero word). Nothing references them, so
   `config/GNLJ82/config.yml` lists both under `force_active` (the first use
-  of that key). The clMenuNode record is renamed `global:lbl_806CFE88` so
+  of that key). The clMenuNode record is renamed `global:clFlowBtPlease_data_806CFE88` so
   the base lists can point at it. A real inline definition would need our
   mwld to zero-fill dropped weak tables instead of removing them, and the
   records would still come out of a GC/1.3.2 compile.
@@ -2662,7 +2662,7 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
   `__list_deleter::erase`) are renamed to the clTimeupDisp TU's
   __dt__14clCTaskManagerFv / TaskListBase_dtor / fn_8012215C / DoublyLinkedList_EraseRange and
   mwld drops them, as it drops the weak clYTaskManager table (renamed to
-  lbl_804ECAC0). Both destructors compile byte-identical to the target here.
+  clTimeupDisp_data_804ECAC0). Both destructors compile byte-identical to the target here.
 - Sort matched only with `ta`, `tb` declared first and `tb = *b` assigned
   before `ta = *a` (the same order the hand version had).
 - The header takes `clYTaskInterface::CanDraw`/`CanUpdate` from

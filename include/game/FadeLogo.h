@@ -7,7 +7,7 @@
  *   clYTaskInterface (vtable __vt__16clYTaskInterface, inline) -> clCTaskInterface (vtable __vt__16clCTaskInterface, inline)
  *     FadeLogoScene (vtable __vt__12clTimeupDisp): owns a task list holding one FadeLogo.
  *     FadeTaskBase (vtable __vt__17clTimeupInterface) -> FadeLogo (vtable __vt__12clTimeupTime).
- *   TaskListBase (vtable lbl_804ECAC0) -> TaskListImpl (vtable __vt__14clCTaskManager).
+ *   TaskListBase (vtable clTimeupDisp_data_804ECAC0) -> TaskListImpl (vtable __vt__14clCTaskManager).
  */
 
 #include "game/FlowScene.h"

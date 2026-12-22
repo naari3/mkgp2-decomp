@@ -58,7 +58,7 @@ extern "C" ObjEntry *g_itemModelSetsService[3] = { sServiceModels0, sServiceMode
 extern "C" ObjEntry *g_itemModelSetsDefault[3] = { sDefaultModels0, sDefaultModels1, sDefaultModels2 };
 
 /* --- owned .rodata 0x803BFB30..0x803BFB90 (tools/own_data.py) --- */
-extern "C" const char lbl_803BFB30[96] = { 68, 101, 115, 116, 114, 111, 121, 32, 105, 116, 101, 109, 32, 109, 111, 100, 101, 108, 46, 46, 46, 10, 0, 0, 46, 47, 105, 116, 101, 109, 95, 98, 111, 120, 46, 100, 97, 116, 0, 0, 105, 116, 101, 109, 95, 98, 111, 120, 95, 104, 97, 104, 101, 110, 95, 110, 117, 108, 108, 49, 95, 106, 111, 105, 110, 116, 0, 0, 67, 114, 101, 97, 116, 101, 32, 105, 116, 101, 109, 32, 109, 111, 100, 101, 108, 46, 46, 46, 10, 0, 0, 0, 0, 0, 0, 0 };
+extern "C" const char ItemModelSet_Destroy_rodata_803BFB30[96] = { 68, 101, 115, 116, 114, 111, 121, 32, 105, 116, 101, 109, 32, 109, 111, 100, 101, 108, 46, 46, 46, 10, 0, 0, 46, 47, 105, 116, 101, 109, 95, 98, 111, 120, 46, 100, 97, 116, 0, 0, 105, 116, 101, 109, 95, 98, 111, 120, 95, 104, 97, 104, 101, 110, 95, 110, 117, 108, 108, 49, 95, 106, 111, 105, 110, 116, 0, 0, 67, 114, 101, 97, 116, 101, 32, 105, 116, 101, 109, 32, 109, 111, 100, 101, 108, 46, 46, 46, 10, 0, 0, 0, 0, 0, 0, 0 };
 extern "C" /* Item box model set owned by g_itemModelSet; deleted through its inline dtor. */
 struct HSD_Obj;
 #include "game/types/ObjEntry.h"
@@ -90,7 +90,7 @@ inline ItemModelSet::~ItemModelSet()
             }
         }
     }
-    DebugPrintf(lbl_803BFB30);
+    DebugPrintf(ItemModelSet_Destroy_rodata_803BFB30);
 }
 
 extern "C" {
@@ -112,7 +112,7 @@ extern "C" void ItemModelSet_Destroy(void)
 #include "game/types/ObjEntry.h"
 extern "C" {
 struct ItemModelPool { char pad0[0x708]; char extra[0x10]; char joint[0x1C]; char ready[4]; };
-extern const ItemModelPool lbl_803BF440;
+extern const ItemModelPool ModelBank_rodata_803BF440;
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 const void *ItemRes_GetDatPathByKey(int);
@@ -140,7 +140,7 @@ inline ItemModelSet::ItemModelSet(const ItemModelPool *pool) {
 }
 extern "C" ItemModelSet *g_itemModelSet;
 extern "C" ItemModelSet *ItemModelSet_GetInstance() {
-    const ItemModelPool *pool = &lbl_803BF440;
+    const ItemModelPool *pool = &ModelBank_rodata_803BF440;
     if (!g_itemModelSet) g_itemModelSet = new ItemModelSet(pool);
     return g_itemModelSet;
 }

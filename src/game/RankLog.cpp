@@ -1077,7 +1077,7 @@ void TitleTracker_OnRaceStart_Stub(void) {}
 extern "C" {
 extern char RankLog_data_806CF228[];
 extern char __RTTI__13clHitReaction[];
-extern char lbl_806CF248[];
+extern char ShadowAreaMgr_data_806CF248[];
 extern char __RTTI__15clShadowManager[];
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {

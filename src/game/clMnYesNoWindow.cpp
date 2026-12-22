@@ -10,7 +10,7 @@ const YesNoPos lbl_806DAAF8 = { 314.0f, 242.0f };
 const float lbl_806DAB00[2] = { 10.0f, 0.0f };
 const float lbl_806DAB08[2] = { 10.0f, 0.0f };
 extern "C" {
-extern const int lbl_803C25A8[42]  = {
+extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42]  = {
     96, 255, 0, 200, 64, 0, 0, 96,
     255, 0, 96, 255, 0, 96, 255, 0,
     96, 255, 0, 96, 255, 0, 96, 255,
@@ -172,7 +172,7 @@ extern "C" {
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern BackupData g_backupData;
-extern const int lbl_803C25A8[42];
+extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42];
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kYesLabelOffsetX[3];
@@ -219,7 +219,7 @@ static inline void DrawBackground(clMnSelYes *button) {
  */
 
 extern "C" {
-extern const int lbl_803C25A8[42];
+extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42];
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kYesLabelOffsetX[3];
@@ -620,7 +620,7 @@ void clMnSelYes::DrawLabel() {
 }
 
 void clMnSelYes::DrawCredits() {
-    const char *pool = (const char *)lbl_803C25A8;
+    const char *pool = (const char *)clMnSelYes_DrawCredits_rodata_803C25A8;
     int lay = layer;
     float oy;
     float f = -Tween_GetValue(fade.p);

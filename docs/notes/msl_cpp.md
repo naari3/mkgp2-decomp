@@ -53,7 +53,7 @@ Matched with the real headers after long hand sweeps had failed:
   list<T*> iterator, which is where the extra stack copies come from.
 - `std::vector<KeyGroup> groups(5)` + `for (int i = 0; i < groups.size(); i++)
   groups.at(i) = table[i];` (fn_801BF644).  `T()` for a POD is copied from a
-  zero .bss/.sbss object (`lbl_806792B8`), and the `int` index is what moves
+  zero .bss/.sbss object (`NameEntry_ctor_bss_806792B8`), and the `int` index is what moves
   the `mr r4, r30` copy into the loop test.
 - A ctor that `push_back`s panels into a `std::list` (clFlowGpPlease_Init):
   the hand-written `End()` sentinel caused an r0/r7 exchange; with the real

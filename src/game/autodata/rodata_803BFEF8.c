@@ -7,7 +7,7 @@
 #include "game/types/CountdownResStep.h"
 
 
-const char lbl_803BFEF8[52] = {
+const char clCardErrCheck_rodata_803BFEF8[52] = {
     77, 110, 67, 97, 114, 100, 83, 121, 115, 46, 99, 112,
     112, 0, 0, 0, 99, 108, 89, 84, 97, 115, 107, 77,
     97, 110, 97, 103, 101, 114, 60, 99, 108, 77, 110, 84,
