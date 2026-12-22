@@ -23,4 +23,9 @@ void __dt__7clCGameFv(void *, int);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+extern char MiniGame_data_8048E138[];
+extern unsigned int __vt__7clCGame[];
+
 #endif /* GAME_MINIGAME_H */
