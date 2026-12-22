@@ -2601,6 +2601,11 @@ MWCC still emits the helper's out-of-line copy; mwld strips it as unused.
 That stripping needs the object's .comment section: a unit in
 configure.py's DATA_ALIGN4_TUS (which drops .comment) keeps the copies and
 grows .text, so move it to DATA_ALIGN4_WEAK_TUS (Item_KannsyakuDama, 12-22).
+A pool that ends, skips to the next 8-byte boundary and starts again with
+constants it already holds (0.0, 1.0) is two original units: one unit's
+pool never repeats a constant. Item_Tick_Bero (from Item_BikuuriBall.c) and
+Item_Tick_EiyoDrink (from Item_GunyaGummi.c) were split back out on this
+(12-22); the earlier joins only looked at .text/.data adjacency.
 Tachometer (tried 12-22): the dial positions as a static helper above
 UpdateDisplaySpeed put 612/443/559/427 right, but the speed calculation
 (0.5, 1.6) either keeps 1.6 first (`if (unit != 1) v /= 1.6f; v * 0.5f`,
