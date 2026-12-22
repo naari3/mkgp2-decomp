@@ -3514,7 +3514,7 @@ Left, with what was found:
   string between literals can still go: define the explicit object (or
   block) right before the first function that uses it, between the
   functions whose literals come before and after it (ClSound.c's
-  `lbl_8037CF74` before `clStream_fade`, `lbl_8037D058` before
+  `lbl_8037CF74` before `clStream_fade`, `ClSound_rodata_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
 

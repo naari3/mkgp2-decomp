@@ -27,7 +27,7 @@ exactly the old tokens under MWCC; every landing was checked with
 Where one merged unit sees the shared name under two types, the declaration
 that conflicts is hidden from the defining unit only outside MWCC
 (`ANON_8021F088_POOL_OWNER`, NamCamFlow_missing_private.h), or the second view
-becomes a cast of the defining table (fn_801F27B4.cpp `lbl_804E5050`).
+becomes a cast of the defining table (fn_801F27B4.cpp `clEzMenu_data_804E5050`).
 jvsio.c puts its `#define cmd ...` in front of the headers because a struct
 member is also called `cmd`.
 

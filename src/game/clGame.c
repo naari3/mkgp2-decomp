@@ -3790,7 +3790,7 @@ int g_localPcbRole; /* 806D12A4 */
 float PCBComm_BuildBroadcastSlot_bss_806D12A8; /* 806D12A8 */
 unsigned char g_isCommHost; /* 806D12AC */
 unsigned char g_cardUse; /* 806D12AD */
-unsigned char lbl_806D12AE; /* 806D12AE */
+unsigned char clGame_bss_806D12AE; /* 806D12AE */
 unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
 void *g_playerRenderObj; /* 806D12B4 */
@@ -4024,7 +4024,7 @@ void ProcessSystemTick(void) {
 
 
 extern unsigned char g_cardUse;
-extern unsigned char lbl_806D12AE;
+extern unsigned char clGame_bss_806D12AE;
 extern unsigned char g_cardHasUra;
 extern unsigned char g_playConfirmed;
 extern int g_raceCounter;
@@ -4084,7 +4084,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     TaPassword_Clear();
 
     g_cardUse = 0;
-    lbl_806D12AE = 0;
+    clGame_bss_806D12AE = 0;
     g_cardHasUra = 0;
     g_namCamFlag = 0;
     g_raceCounter = 0;

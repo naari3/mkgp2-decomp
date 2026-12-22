@@ -1224,10 +1224,10 @@ extern const unsigned short *const lbl_806D9A00;
 extern const unsigned short *const lbl_806D9A04;
 extern const unsigned short *const lbl_806D9A08;
 /* Zero data, written by KanaMarkTables_Init. */
-const unsigned short *lbl_806D1860;
-const unsigned short *lbl_806D1864;
-const unsigned short *lbl_806D1868;
-const unsigned short *lbl_806D186C;
+const unsigned short *clFlowCard_bss_806D1860;
+const unsigned short *clFlowCard_bss_806D1864;
+const unsigned short *clFlowCard_bss_806D1868;
+const unsigned short *clFlowCard_bss_806D186C;
 
 }
 
@@ -1255,10 +1255,10 @@ KeyBoard::~KeyBoard() {}
 #pragma pop
 
 extern "C" void KanaMarkTables_Init() {
-    lbl_806D1860 = lbl_806D9A04;
-    lbl_806D1864 = lbl_806D9A04;
-    lbl_806D1868 = lbl_806D9A08;
-    lbl_806D186C = lbl_806D9A08;
+    clFlowCard_bss_806D1860 = lbl_806D9A04;
+    clFlowCard_bss_806D1864 = lbl_806D9A04;
+    clFlowCard_bss_806D1868 = lbl_806D9A08;
+    clFlowCard_bss_806D186C = lbl_806D9A08;
     g_kanaMarkTables[0].chars = lbl_806D99EC;
     g_kanaMarkTables[0].marks[0] = lbl_806D99F0;
     g_kanaMarkTables[0].marks[1] = lbl_806D99F4;

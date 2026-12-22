@@ -29,10 +29,10 @@ void DrawResultSprite(int layer, float x, float y, float alpha, int resource, in
 extern "C" {
 extern const unsigned int lbl_806DB018, lbl_806DB01C, lbl_806DB020, lbl_806DB024;
 extern const unsigned int lbl_806DB028, lbl_806DB02C, lbl_806DB030, lbl_806DB034;
-unsigned int lbl_806D1A68 = lbl_806DB030;
-unsigned int lbl_806D1A6C = lbl_806DB030;
-unsigned int lbl_806D1A70 = lbl_806DB034;
-unsigned int lbl_806D1A74 = lbl_806DB034;
+unsigned int clCSSceneAccoladeTA_bss_806D1A68 = lbl_806DB030;
+unsigned int clCSSceneAccoladeTA_bss_806D1A6C = lbl_806DB030;
+unsigned int clCSSceneAccoladeTA_bss_806D1A70 = lbl_806DB034;
+unsigned int clCSSceneAccoladeTA_bss_806D1A74 = lbl_806DB034;
 unsigned int lbl_804EDD50[12] = {
     lbl_806DB018, lbl_806DB01C, lbl_806DB020, lbl_806DB024, lbl_806DB028, lbl_806DB02C,
     lbl_806DB030, lbl_806DB030, lbl_806DB030, lbl_806DB034, lbl_806DB034, lbl_806DB034,

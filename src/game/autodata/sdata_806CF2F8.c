@@ -29,7 +29,7 @@ extern char lbl_80328E88[];
 extern char lbl_80328E94[];
 extern char lbl_8032D04C[];
 extern char lbl_8032D058[];
-extern char lbl_8032D270[];
+extern char DbgMenu_rodata_8032D270[];
 extern char lbl_8032D290[];
 extern char lbl_8032D2A0[];
 extern char lbl_8032D2B0[];

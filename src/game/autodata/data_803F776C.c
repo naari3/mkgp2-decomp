@@ -26,7 +26,7 @@ extern void __dt__Q215nsCarBodyDamage14clDamageActionFv();
 extern unsigned char g_kartItemFlashImage[];
 extern char lbl_806CEE10[];
 extern char __RTTI__12clCollPlayer[];
-extern char lbl_806CEE20[];
+extern char CarBodyDamage_data_806CEE20[];
 extern char data_803F7690_data_806CEE28[];
 extern char data_803F7690_data_806CEE30[];
 extern char data_803F7690_data_806CEE38[];

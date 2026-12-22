@@ -52,7 +52,7 @@ void ScrollState_SetPos(EffectSlot *s, const Rect *r, float speed);
 void G2DSprite_DrawAtZ(EffectObj *o, EffectSlot *s, float z);
 }
 
-float lbl_804E4C28[66] = {
+float clEzMenu_data_804E4C28[66] = {
     0.0f, 0.0f, 0.0f, 0.0f, 256.0f, 0.0f, 0.0f, 0.0f,
     512.0f, 0.0f, 0.0f, 0.0f, 0.0f, 256.0f, 0.0f, 0.0f,
     256.0f, 256.0f, 0.0f, 0.0f, 512.0f, 256.0f, 0.0f, 0.0f,
@@ -64,7 +64,7 @@ float lbl_804E4C28[66] = {
     232.0f, 40.0f,
 };
 
-Rect lbl_804E4D30[2] = {
+Rect clEzMenu_data_804E4D30[2] = {
     {55.0f, 386.0f, 0.0f, 0.0f},
     {355.0f, 386.0f, 0.0f, 0.0f},
 };
@@ -369,7 +369,7 @@ void clEzMenu::UpdSel() {
     } else if (pad->Pressed(0x20) == 1) {
         sel = 1;
     }
-    fn_801F6F7C(&slots[18], &lbl_804E4D30[sel], 1.0f);
+    fn_801F6F7C(&slots[18], &clEzMenu_data_804E4D30[sel], 1.0f);
     if (pad->Pressed(2) == 1) {
         fn_8020A7CC(fade.p, 0xFF, 0, 22);
         SetColors(0, 6, 0xFFFFFF00);
@@ -449,7 +449,7 @@ void clEzMenu::DrawTitle() {
 void clEzMenu::UpdTitle() {
     if (Pad()->Pressed(0x400)) {
         fn_8020A7CC(fade.p, 0xFF, 0, 22);
-        fn_801F6F7C(&slots[18], &lbl_804E4D30[sel], 1.0f);
+        fn_801F6F7C(&slots[18], &clEzMenu_data_804E4D30[sel], 1.0f);
         state = 2;
     }
 }

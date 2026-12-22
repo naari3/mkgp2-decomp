@@ -24,8 +24,8 @@ extern void DEMOPuts(int x, int y, int color, const char *text);
 extern clSceneInterface *clCSSceneEnding_Create(int arg);
 extern void SprSlot_ClearAll(void);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
-extern void *lbl_803FDF28[];
-extern void *lbl_803FDF40[];
+extern void *clMenuInput_data_803FDF28[];
+extern void *clMenuInput_vtable_803FDF40[];
 extern InputState *g_pInputState;
 extern int g_characterId;
 }
@@ -39,9 +39,9 @@ static inline void CreateInputState(void)
 {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vtable = lbl_803FDF28;
+        p->vtable = clMenuInput_data_803FDF28;
         g_pInputState = p;
-        p->vtable = lbl_803FDF40;
+        p->vtable = clMenuInput_vtable_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;

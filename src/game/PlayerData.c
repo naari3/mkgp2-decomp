@@ -430,13 +430,13 @@ const char lbl_8039E4E0[] = "GetMilageItem: %d - game/card2.cpp %d\n";
  * between them is built with another compiler. */
 extern char lbl_806CFE88[];
 extern char __RTTI__Q214nsFlowBtPlease13clPlayerPlate[];
-extern char lbl_806CFE98[];
+extern char clJobRunner_RTTI_806CFE98[];
 extern char __RTTI__13clFlashViewer[];
-extern char lbl_806CFEAC[];
+extern char clJobRunner_RTTI_806CFEAC[];
 extern char __RTTI__14clSpriteViewer[];
 extern char data_8049B530_data_806CFEC0[];
 extern char __RTTI__10clFlowKart[];
-extern char lbl_806CFED8[];
+extern char clFlowProcess_RTTI_806CFED8[];
 extern char __RTTI__12clFlowFigure[];
 extern char __RTTI__12clAdjustment[];
 extern char lbl_806DA080[];

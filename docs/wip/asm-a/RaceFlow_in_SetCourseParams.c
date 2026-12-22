@@ -163,7 +163,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 
 
 extern unsigned char lbl_806D12AD;
-extern unsigned char lbl_806D12AE;
+extern unsigned char clGame_bss_806D12AE;
 extern unsigned char lbl_806D12AF;
 extern unsigned char lbl_806D12B0;
 extern int lbl_806D12C0;
@@ -202,7 +202,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     fn_8018CC64();
 
     lbl_806D12AD = 0;
-    lbl_806D12AE = 0;
+    clGame_bss_806D12AE = 0;
     lbl_806D12AF = 0;
     g_namCamFlag = 0;
     lbl_806D12C0 = 0;

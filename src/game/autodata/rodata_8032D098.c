@@ -85,7 +85,7 @@ const char g_atrTestStrings[472] = {
     84, 0, 0, 0
 };
 /* text only: a string pool (strings back to back, the code points into it) */
-const char lbl_8032D270[32] =
+const char DbgMenu_rodata_8032D270[32] =
     "clHidaka_base" "\0"
     "" "\0"
     "" "\0"

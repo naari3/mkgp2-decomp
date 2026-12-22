@@ -39,7 +39,7 @@ extern void GXProject(float x, float y, float z, const Matrix3x4 mtx, const floa
 extern void PSMTXMultVec(const void *matrix, const void *source, void *destination);
 extern void PSMTXCopy(const void *source, void *destination);
 extern void __assert(const char *, int, const char *);
-extern const Vec3 lbl_802E96B8;
+extern const Vec3 CObj_GlobalProjPushFrame_rodata_802E96B8;
 
 static inline Matrix3x4 *Scene3D_GetView(Scene3DView *self)
 {
@@ -84,7 +84,7 @@ void CObj_ProjectPoint(Scene3DView *self, float *outX, float *outY,
     GXGetViewportv(viewport);
     matrix = Scene3D_GetView(self);
     GXProject(x, y, z, *matrix, projection, viewport, outX, outY, outDepth);
-    point = lbl_802E96B8;
+    point = CObj_GlobalProjPushFrame_rodata_802E96B8;
     point.x = x;
     point.y = y;
     point.z = z;
@@ -217,7 +217,7 @@ int CObj_LinePath_Step(CObjLinePathView *self, const float *matrix,
     volatile LinePoint vector;
     /* Preserve ordered component reads while assembling camera vectors. */
     const volatile float *translation = matrix;
-    const char *formats = (const char *)&lbl_802E96B8;
+    const char *formats = (const char *)&CObj_GlobalProjPushFrame_rodata_802E96B8;
     float x = 0.0f;
     if (self->ready == 0) return 0;
     vector.x = translation[3];

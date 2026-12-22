@@ -29,7 +29,7 @@ index b63b0a8..f40783f 100644
 -    slot->header.bytes.state.SetRaceEnded(g_raceEnded);
 -    slot->header.bytes.state.SetScratch(lbl_806D11A4);
 -    slot->header.bytes.state.SetScratchNext(lbl_806D11A8);
--    slot->header.bytes.state.SetFlag0(lbl_806D12AE);
+-    slot->header.bytes.state.SetFlag0(clGame_bss_806D12AE);
 -    slot->header.bytes.status.SetFlag2(PCBComm_BuildBroadcastSlot_bss_806D12C4);
 -    slot->header.bytes.status.SetHost(g_isPcbHost);
 -    slot->header.bytes.status.SetDisplayLow(lbl_80598A60[0x29]);
@@ -48,7 +48,7 @@ index b63b0a8..f40783f 100644
 +    slot->header.bytes.state.scratch = scratch;
 +    slot->header.bytes.status.confirmed = confirmed;
 +    slot->header.bytes.state.scratchNext = scratchNext;
-+    slot->header.bytes.state.flag0 = lbl_806D12AE;
++    slot->header.bytes.state.flag0 = clGame_bss_806D12AE;
 +    slot->header.bytes.status.display = lbl_80598A60[0x23];
 +    slot->header.bytes.status.flag2 = PCBComm_BuildBroadcastSlot_bss_806D12C4;
 +    slot->header.bytes.status.host = g_isPcbHost;

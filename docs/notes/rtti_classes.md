@@ -1824,7 +1824,7 @@ with the "clJobRunner" name), `.data` 0x804E53B0..0x804E54EC, `.sdata`
 RTTI tool misses this class because its 8-byte name sits in `.sdata2`).
 `MenuMode` was clEzTop : clJobRunner, `MenuModeBase` clEzTopInterface :
 clSceneInterface (keyless, pure Destroy/Update/Draw), `MenuScene`
-clEzTopForText. The `__dynamic_cast(..., __RTTI__16clEzTopInterface, lbl_806D0054, 0)` in
+clEzTopForText. The `__dynamic_cast(..., __RTTI__16clEzTopInterface, clSceneInterface_RTTI_806D0054, 0)` in
 clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
 
 - The data says deferred: the dynamic_cast typeinfos (and their names) at
@@ -2099,7 +2099,7 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   game/types/clEnemyItemInterface.h and the AIOwn destructors that of
   game/AIOwn.h, so both land after the constructor. __sinit_clEnemyThink_cpp is the real
   `__sinit_clEnemyThink_cpp` of two globals initialized from the float
-  constants (`float lbl_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
+  constants (`float clEnemyThink_bss_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
   in this unit's split); being compiler-generated it and the `this -= 12`
   thunks go to the section of the last generated function (AIOwn.h's), after
   the AIOwn destructors, as in the target.

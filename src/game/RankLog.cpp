@@ -1075,7 +1075,7 @@ void TitleTracker_OnRaceStart_Stub(void) {}
 /* Title-check tables; defined last so that they follow the
  * other .data objects of the unit. */
 extern "C" {
-extern char lbl_806CF228[];
+extern char RankLog_data_806CF228[];
 extern char __RTTI__13clHitReaction[];
 extern char lbl_806CF248[];
 extern char __RTTI__15clShadowManager[];

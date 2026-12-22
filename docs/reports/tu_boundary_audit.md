@@ -49,7 +49,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 ### M1. 25 TUs 801EC4B0..801F0B58 (score 475.0)
 - **note: 20 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/EnemyRunType2_CalcSteering.c, game/EnemyRunType2_Init.c, game/EnemyRunType1_CalcSteering.c, game/EnemyRunType1_Init.c, game/fn_801EC698.c, game/fn_801EC6CC.c**
 - TUs: `game/EnemyRunType2_CalcSteering.c` (Matching), `game/EnemyRunType2_Init.c` (Matching), `game/EnemyRunType1_CalcSteering.c` (Matching), `game/EnemyRunType1_Init.c` (Matching), `game/fn_801EC698.c` (Matching), `game/fn_801EC6CC.c` (Matching), `game/fn_801EC700.c` (Matching), `game/PhysicsState_GetSpeed.c` (Matching), `game/PhysicsState_AccelInterpolate.c` (Matching), `game/PhysicsState.c` (Matching), `game/fn_801EC9AC.c` (Matching), `game/fn_801ECA14.c` (Matching), `game/fn_801ECAFC.c` (Matching), `game/fn_801ECB04.c` (Matching) ...
-- evidence: 25 shared objects {".sdata2": 21, ".rodata": 4}, e.g. `lbl_803BD920`, `lbl_803BDD28`, `EnemyRun_BaseInit_rodata_803BDD58`, `lbl_803BDE24`, `lbl_806DA428`, `lbl_806DA42C`
+- evidence: 25 shared objects {".sdata2": 21, ".rodata": 4}, e.g. `clEnemyRunInterface_rodata_803BD920`, `clEnemyRunInterface_rodata_803BDD28`, `EnemyRun_BaseInit_rodata_803BDD58`, `clEnemyRunInterface_rodata_803BDE24`, `lbl_806DA428`, `lbl_806DA42C`
 - not yet matching: 5: PhysicsState_KartCollisionCheck [other] 99.39%, PhysicsState_WallCollisionCheck [sched] 99.15%, KartPhysics_ApplyCollisionForce [other] 98.64%, AI_CalcRivalAvoidance [reloc] 97.26%, KartPhysics_GroundedMovement [other] 97.73%; touching the shared data: 5
   - smallest merge for `PhysicsState_KartCollisionCheck [other] 99.39%`: 25 TUs `game/EnemyRunType2_CalcSteering.c` .. `game/EnemyRun_BaseInit.cpp` (20 Matching)
 
@@ -417,7 +417,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 ### M56. 6 TUs 80218F5C..80219FF4 (score 12.0)
 - **note: 5 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/anon_80218F40_nm1.cpp, game/anon_80218F40_setpath.cpp, game/anon_80218F40_exact2.cpp, game/anon_80218F40_nm2.cpp, game/anon_80218F40_exact3.cpp**
 - TUs: `game/anon_80218F40_nm1.cpp` (Matching), `game/anon_80218F40_nm1_tail.cpp` (NonMatching), `game/anon_80218F40_setpath.cpp` (Matching), `game/anon_80218F40_exact2.cpp` (Matching), `game/anon_80218F40_nm2.cpp` (Matching), `game/anon_80218F40_exact3.cpp` (Matching)
-- evidence: 4 shared objects {".rodata": 1, ".sdata2": 3}, e.g. `lbl_803C4BF8`, `lbl_806DAF40`, `lbl_806DAF44`, `lbl_806DAF48`
+- evidence: 4 shared objects {".rodata": 1, ".sdata2": 3}, e.g. `clCrsDisp_rodata_803C4BF8`, `lbl_806DAF40`, `lbl_806DAF44`, `lbl_806DAF48`
 - not yet matching: 1: UpdateMarkers__9clCrsDispFv [reg] 99.95%; touching the shared data: 1
   - smallest merge for `UpdateMarkers__9clCrsDispFv [reg] 99.95%`: 6 TUs `game/anon_80218F40_nm1.cpp` .. `game/anon_80218F40_exact3.cpp` (5 Matching)
 

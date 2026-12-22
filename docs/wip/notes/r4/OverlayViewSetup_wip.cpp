@@ -16,8 +16,8 @@ OverlayView OverlayViewSetup_bss_80679698;
 static struct { float a,b,c,d; } overlayRotation;
 static float overlayView[3][4];
 static inline void SetRot(float a_,float b_,double c_,double d_) { overlayRotation.a=a_; overlayRotation.b=b_; overlayRotation.c=c_; overlayRotation.d=d_; }
-extern "C" unsigned char lbl_806796F0[0xC];
-unsigned char lbl_806796F0[0xC];
+extern "C" unsigned char G2DLoad_bss_806796F0[0xC];
+unsigned char G2DLoad_bss_806796F0[0xC];
 extern "C" const float lbl_806DA6B0, lbl_806DA6B4, lbl_806DA6B8, lbl_806DA6BC;
 extern "C" const float lbl_806DA6C0, lbl_806DA6C4, lbl_806DA6C8, lbl_806DA6CC, lbl_806DA6D0;
 extern "C" const float lbl_806DA6D4, lbl_806DA6D8, lbl_806DA6DC, lbl_806DA6E0, lbl_806DA6E4, lbl_806DA6E8;
