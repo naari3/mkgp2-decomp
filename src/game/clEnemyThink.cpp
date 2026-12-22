@@ -87,10 +87,7 @@ extern int EnemyItemTable_GetDuration(void *, int);
 extern void ItemHolder_SetItem(void *, int, int);
 extern void ItemHolder_Update(void *);
 extern int ItemHolder_GetEffectCategory(void *);
-extern void ItemEffectBus_OrMask(void *, unsigned long long);
 extern void ItemEffectBus_ClearMask(void *, unsigned long long);
-extern void ItemEffectBus_ApplyItemConfirm(void *, int);
-extern void ItemEffectBus_ApplyItemEventClear(void *, int);
 extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 extern void PhysicsState_SetItemHitMode(void *, int);
@@ -360,6 +357,7 @@ extern "C" void KartController_TimedUpdate(clEnemyThink *self) {
 extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
+#include "game/ItemEffectBus.h"
 static const KCVec sKartBounds = {9.6f, 9.6f, 12.0f};
 static const KCVec sKartCorners[4] = {
     {7.20000029f, 0.0f, 9.6f},

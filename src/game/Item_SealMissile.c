@@ -5,6 +5,7 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
+#include "game/ItemEffectBus.h"
 
 typedef struct JointNames {
     char n[3][0x40];
@@ -379,7 +380,6 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
     Item_DecayVelocityScalar(self, 0.8f * KartFxParam_GetConst1p5(*(void **)(&w->target)));
 }
 
-extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
 
 void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
 {

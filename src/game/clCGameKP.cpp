@@ -87,8 +87,6 @@ extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 extern unsigned char IsCardValid(void);
 extern unsigned char IsRaceStarted(void);
-extern void ItemEffectBus_ApplyItemEventClear(void *, int);
-extern void ItemEffectBus_ApplyItemEventSet(void *, int, int);
 extern void ItemEffectBus_SnapshotAndFullReset(void *);
 extern void ItemEffectBus_TickTornadoCooldown(void *);
 extern void ItemObjectManager_PerFrameUpdate(void *);
@@ -915,6 +913,7 @@ struct KPRival {
 #include "game/types/EffectHandle.h"
 #include "game/types/CastleDebris.h"
 #include "game/types/DemoVfx.h"
+#include "game/ItemEffectBus.h"
 
 
 
