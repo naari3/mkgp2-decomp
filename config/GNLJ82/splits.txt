@@ -1853,7 +1853,7 @@ game/Item_NezumiBakudan.c:
 	.sdata2     start:0x806D6B38 end:0x806D6B70
 
 game/autodata/sdata2_806D6B70.c:
-	.sdata2     start:0x806D6B70 end:0x806D6D28
+	.sdata2     start:0x806D6B70 end:0x806D6C28
 
 game/Item_NiseMarioCoin.c:
 	extab       start:0x8000BA3C end:0x8000BA54
@@ -1872,6 +1872,10 @@ game/Item_OjamaFrame.c:
 	extabindex  start:0x800244DC end:0x80024500
 	.text       start:0x80119F80 end:0x8011AD98
 	.data       start:0x80422188 end:0x804221A8
+	.sdata2     start:0x806D6C28 end:0x806D6C68
+
+game/autodata/sdata2_806D6C68.c:
+	.sdata2     start:0x806D6C68 end:0x806D6D28
 
 game/Item_Kamen.c:
 	extab       start:0x8000BA9C end:0x8000BABC
