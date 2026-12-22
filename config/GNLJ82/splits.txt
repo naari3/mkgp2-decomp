@@ -2690,21 +2690,25 @@ game/mapobject/clMiyazaki.cpp:
 	.sdata2     start:0x806D8ED0 end:0x806D9080
 	.sdata2     start:0x806D9080 end:0x806D9248
 
-game/autodata/sdata_806CFB98.c:
-	.sdata      start:0x806CFB98 end:0x806CFBA4
-
 game/autodata/data_80491988.c:
 	.data       start:0x80491988 end:0x80495BB0
 
-game/autodata/rodata_80376E10.c:
+game/miyazakiconsole/miyazakiconsole.cpp:
+	extab       start:0x80011A58 end:0x80011A80
+	extabindex  start:0x80026A44 end:0x80026A80
+	.text       start:0x8017FF10 end:0x801801CC
 	.rodata     start:0x80376E10 end:0x80376E38
+	.bss        start:0x80677D18 end:0x80677E18
+	.sdata      start:0x806CFB98 end:0x806CFBA0
+	.sbss       start:0x806D1650 end:0x806D1658
 
 game/miyazakiconsole/DbgMenu.cpp:
-	extab       start:0x80011A58 end:0x80011B08
-	extabindex  start:0x80026A44 end:0x80026B1C
-	.text       start:0x8017FF10 end:0x80181790
+	extab       start:0x80011A80 end:0x80011B08
+	extabindex  start:0x80026A80 end:0x80026B1C
+	.text       start:0x801801CC end:0x80181790
 	.rodata     start:0x80376E38 end:0x80376F60
-	.bss        start:0x80677D18 end:0x80677E18
+	.sdata      start:0x806CFBA0 end:0x806CFBA4
+	.sbss       start:0x806D1658 end:0x806D1678
 	.sdata2     start:0x806D9248 end:0x806D9260
 
 game/miyazakishare/DListUtil.c:
