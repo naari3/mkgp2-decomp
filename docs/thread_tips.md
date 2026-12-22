@@ -1936,7 +1936,17 @@ the literals compile to the same code but reach .sdata2 in another order.
   (0.0f first): solved with an ASSUMED dropped function that clears the
   state through the same inline helper Init and Tick use; the helper alone
   does not move the constant (a literal in an inlined body is pooled where
-  the inlined statement is generated). QuadFrame.cpp has 0.0f and 1.0f in
+  the inlined statement is generated). Card screens (lane 2, 12-22): five
+  units open their pool with 244, 450, 400 in front of the first function's
+  constants (clMnCardT01 0x806DA7E4, CardCreditFlow 0x806DBE34,
+  ContinueScene 0x806DC00C, BattleContinueScene 0x806DC04C, and
+  resultscene_nm1 0x806D87E4 after 1.0/130). Their code reads them only in
+  the SpritePairOwner set-up, as BackHandle (244, 450) and FrontHandle
+  (400, 450), after FrontPos. resultscene_nm1 also draws the two handle
+  sprites 0x1875 at (244, 450) and 0x1874 at (400, 450) with ResCtrl, so
+  the dropped code is probably a shared handle-prompt draw that these files
+  had and the linker removed. Not reconstructed. CardPrintFlow's 1.0 in
+  front of DrawError's 640 is the same kind of case. QuadFrame.cpp has 0.0f and 1.0f in
   front of its first real constant (0.5f) and the square root's doubles
   behind it, so the dropped code used 0 and 1 without a square root; not
   reconstructed. CourseEnvironment.cpp (0.0f first), Camera_Create.cpp,
