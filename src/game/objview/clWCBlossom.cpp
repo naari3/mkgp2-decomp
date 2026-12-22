@@ -8,7 +8,7 @@ void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
-#define kEmitters lbl_8037D888
+#define kEmitters kBlossomEmitters
 #endif
 #ifdef __MWERKS__
 static const ParticleEmitter kEmitters[7] = {
@@ -117,16 +117,16 @@ void clWCBlossom::Update() {
             self->directions[i].cooldown--;
             continue;
         }
-        Vec3_Subtract(&camera, &lbl_8037D888[i].start, &delta);
+        Vec3_Subtract(&camera, &kBlossomEmitters[i].start, &delta);
         float distance = PSVECSquareMag(&delta);
         float facing = Vec3_Dot(&delta, &self->directions[i].direction);
         if (distance < 9000000.0f && facing >= 0.0f) {
             ObjParticle *p = FindFreeParticle(self);
             if (p != 0) {
                 p->age = 0.0f;
-                p->position.x = PositionRandom(self, 50.0f, -25.0f) + lbl_8037D888[i].start.x;
-                p->position.y = PositionRandom(self, 40.0f, -20.0f) + lbl_8037D888[i].start.y;
-                p->position.z = PositionRandom(self, 50.0f, -25.0f) + lbl_8037D888[i].start.z;
+                p->position.x = PositionRandom(self, 50.0f, -25.0f) + kBlossomEmitters[i].start.x;
+                p->position.y = PositionRandom(self, 40.0f, -20.0f) + kBlossomEmitters[i].start.y;
+                p->position.z = PositionRandom(self, 50.0f, -25.0f) + kBlossomEmitters[i].start.z;
                 p->rotation.x = 0.0f;
                 p->rotation.y = 0.0f;
                 p->rotation.z = 0.0f;

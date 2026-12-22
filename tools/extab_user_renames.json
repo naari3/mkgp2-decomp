@@ -1164,7 +1164,7 @@
   },
   "src/game/objview/clWCBlossom.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "kEmitters": "global:lbl_8037D888",
+    "kEmitters": "global:kBlossomEmitters",
     "__ct__9GXChannelFP8HSD_JObjP8HSD_DObjUii": "GXChannel_Init",
     "__dt__9GXChannelFv": "GXChannel_Dtor",
     "__RTTI__11clWCBlossom": "global:__RTTI__11clWCBlossom",

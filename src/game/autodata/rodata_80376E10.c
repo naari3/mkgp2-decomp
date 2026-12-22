@@ -5,5 +5,5 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-const char lbl_80376E10[] = "miyazakiconsole.cpp";
-const char lbl_80376E24[] = "buffer over!!\n";
+const char kDbgConsoleFileName[] = "miyazakiconsole.cpp";
+const char kDbgConsoleOverflowMsg[] = "buffer over!!\n";
