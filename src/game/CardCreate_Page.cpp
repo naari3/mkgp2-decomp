@@ -9,7 +9,6 @@
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
 #include "game/types/PcbLinkSlot.h"
-struct ReadWritePage;
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -1631,7 +1630,7 @@ int CardRW_DataRepair_Page(TestPage *, int, int);
 int CardRW_DispenseTest_Page(TestPage *, int, int);
 int CardRW_HardwareInit_Page(TestPage *, int, int);
 int CardRW_PrintTest_Page(TestPage *, int, int);
-int CardRW_ReadWriteTest_Page(struct ReadWritePage *, int, int);
+int CardRW_ReadWriteTest_Page(TestPage *, int, int);
 int CardRW_Renew_Page(TestPage *, int, int);
 int CardRW_Reprint_Page(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
@@ -1699,7 +1698,7 @@ case 15:
 CardRW_CleaningTest_Page(self, phase, -1);
 return 1;
 case 16:
-CardRW_ReadWriteTest_Page((struct ReadWritePage *)self, phase, -1);
+CardRW_ReadWriteTest_Page(self, phase, -1);
 return 1;
 case 17:
 CardRW_DispenseTest_Page(self, phase, -1);
@@ -3855,24 +3854,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct CardCheckSettings { unsigned int words[10]; };
-struct CardCheckRecords { unsigned int words[119]; };
-struct CardCheckData {
-unsigned char enabled;
-unsigned char reserved[3];
-CardCheckSettings settings;
-CardCheckRecords records;
-int count;
-unsigned char flag;
-};
-static inline CardCheckData *CardCheck_PageData(TestPage *self)
-{
-return (CardCheckData *)((char *)self + 0x60);
-}
-static inline CardCheckData *CardCheck_BackupData(TestPage *self)
-{
-return (CardCheckData *)((char *)self->data + 0x64);
-}
 extern "C"{
 
 
@@ -3947,6 +3928,11 @@ DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
 }
 
 
+/* Word images of the two records the card check pages keep. Assigning
+ * these copies each record as one block of words; assigning the typed
+ * records would copy member by member, which is not what these pages do. */
+struct CalendarImage { unsigned int words[sizeof(OSCalendarTime) / 4]; };
+struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; };
 extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg)
 {
 const char *pool = lbl_8030E598;
@@ -3956,13 +3942,12 @@ self->sub = 1;
 self->step = 0;
 self->tick = 0;
 self->error = 1;
-CardCheckData *backup = CardCheck_BackupData(self);
-CardCheckData *page = CardCheck_PageData(self);
-page->enabled = backup->enabled;
-page->settings = backup->settings;
-page->records = backup->records;
-page->count = backup->count;
-page->flag = backup->flag;
+BackupData *backup = self->data;
+self->keptCaptured = backup->captured;
+*(CalendarImage *)&self->keptSavedAt = *(CalendarImage *)&backup->savedAt;
+*(PlayerDataImage *)&self->keptPlayer = *(PlayerDataImage *)&backup->player;
+self->keptPrintCount = backup->printCount;
+self->keptReceiptTest = backup->receiptTest;
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -4026,13 +4011,12 @@ if (CardRW_ErrorDisplay(self, 0, 1, 0) && !pl->IsPressed(0x1000)) {
 done = 0;
 }
 if (!CardDataCheck_IsError(self) || done) {
-CardCheckData *backup = CardCheck_BackupData(self);
-CardCheckData *page = CardCheck_PageData(self);
-backup->enabled = page->enabled;
-backup->settings = page->settings;
-backup->records = page->records;
-backup->count = page->count;
-backup->flag = page->flag;
+BackupData *backup = self->data;
+backup->captured = self->keptCaptured;
+*(CalendarImage *)&backup->savedAt = *(CalendarImage *)&self->keptSavedAt;
+*(PlayerDataImage *)&backup->player = *(PlayerDataImage *)&self->keptPlayer;
+backup->printCount = self->keptPrintCount;
+backup->receiptTest = self->keptReceiptTest;
 Backup_PublishShadowCopy_Inline();
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 4);
@@ -4341,26 +4325,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct ReadWritePage {
-unsigned char pad0[8];
-int blink;
-unsigned char padC[4];
-int next;
-unsigned char pad14[8];
-int selection;
-unsigned char pad20[12];
-int step;
-unsigned char pad30[0x2b];
-unsigned char failed;
-unsigned char pad5C[4];
-CardCheckData cardData;
-void *text;
-void *data;
-int pad278;
-CardRWStepFn tick;
-int pad280;
-int error;
-};
 extern "C"{
 
 
@@ -4388,7 +4352,7 @@ else if (Sci2Card_IsStatus2A(card) == 1) error = 106;
 else if (Sci2Card_IsStatus3Five(card) == 1) error = 2;
 return error;
 }
-static inline void ReadWrite_DrawItems(ReadWritePage *self, MenuItem *it, int sel)
+static inline void ReadWrite_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -4398,32 +4362,31 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 }
-extern "C"int CardRW_ReadWriteTest_Page(ReadWritePage *self, int phase, int arg)
+extern "C"int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
 {
 const char *strings = lbl_8030E598;
 if (phase == 0) {
-self->selection = 1;
+self->sub = 1;
 self->step = 0;
 self->tick = 0;
 self->error = 1;
-CardCheckData *backup = (CardCheckData *)((char *)self->data + 0x64);
-CardCheckData *page = &self->cardData;
-page->enabled = backup->enabled;
-page->settings = backup->settings;
-page->records = backup->records;
-page->count = backup->count;
-page->flag = backup->flag;
+BackupData *backup = self->data;
+self->keptCaptured = backup->captured;
+*(CalendarImage *)&self->keptSavedAt = *(CalendarImage *)&backup->savedAt;
+*(PlayerDataImage *)&self->keptPlayer = *(PlayerDataImage *)&backup->player;
+self->keptPrintCount = backup->printCount;
+self->keptReceiptTest = backup->receiptTest;
 }
 if (phase == 1) {
 if (self->step == 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
-if (++self->selection > 1) self->selection = 0;
+if (++self->sub > 1) self->sub = 0;
 }
 if (input->IsPressed(0x1000)) {
-if (self->selection == 0) {
-self->selection = 100;
+if (self->sub == 0) {
+self->sub = 100;
 self->step = 1;
 self->blink = 0;
 self->tick = g_readWriteTestSteps[self->step].tick;
@@ -4448,13 +4411,12 @@ else {
 ++self->step;
 self->tick = g_readWriteTestSteps[self->step].tick;
 if (self->tick == 0) {
-CardCheckData *backup = (CardCheckData *)((char *)self->data + 0x64);
-CardCheckData *page = &self->cardData;
-backup->enabled = page->enabled;
-backup->settings = page->settings;
-backup->records = page->records;
-backup->count = page->count;
-backup->flag = page->flag;
+BackupData *backup = self->data;
+backup->captured = self->keptCaptured;
+*(CalendarImage *)&backup->savedAt = *(CalendarImage *)&self->keptSavedAt;
+*(PlayerDataImage *)&backup->player = *(PlayerDataImage *)&self->keptPlayer;
+backup->printCount = self->keptPrintCount;
+backup->receiptTest = self->keptReceiptTest;
 Backup_PublishShadowCopy_Inline();
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
@@ -4464,7 +4426,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
 }
 }
 if (phase == 2) {
-ReadWrite_DrawItems(self, g_readWriteTestItems, self->selection + 3);
+ReadWrite_DrawItems(self, g_readWriteTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
