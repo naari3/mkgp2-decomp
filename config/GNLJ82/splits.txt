@@ -3768,10 +3768,7 @@ game/CoinChallenge.cpp:
 	.rodata     start:0x803C3DD8 end:0x803C3E50
 	.data       start:0x804ECC20 end:0x804EDAB0
 	.sdata      start:0x806D03F8 end:0x806D0410
-	.sdata2     start:0x806DAE18 end:0x806DAE20
-
-game/autodata/sdata2_806DAE20.c:
-	.sdata2     start:0x806DAE20 end:0x806DAE60
+	.sdata2     start:0x806DAE18 end:0x806DAE60
 
 game/clRaceCountNum.cpp:
 	extab       start:0x8001A318 end:0x8001A3DC
