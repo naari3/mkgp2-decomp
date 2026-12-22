@@ -4,7 +4,8 @@
     python3 -I tools/owner_header.py survey                 # owners by repeated names
     python3 -I tools/owner_header.py plan OWNER             # names, chosen declaration, users
     python3 -I tools/owner_header.py write OWNER HEADER     # write the header
-    python3 -I tools/owner_header.py use HEADER FILE        # FILE: drop its local copies, include HEADER
+    python3 -I tools/owner_header.py use HEADER FILE [--loose]  # FILE: drop its local copies, include HEADER
+                                                            # (--loose: also those that differ only in pointer types)
 
 OWNER is a source path (src/game/Item.c). A function counts when symbols.txt
 places it in OWNER's .text and at least two other source files declare it
@@ -177,7 +178,24 @@ def main():
             if m:
                 forms[m.group(1)] = key(line)
         lines = open(f, encoding="utf-8").read().split("\n")
-        drop = {i for i, n in file_scope_protos(f, lines) if forms.get(n) == key(lines[i].strip())}
+        loose = "--loose" in sys.argv
+        def lkey(k):
+            # --loose: any pointer parameter reads as `void *` and parameter names go;
+            # the return type and the scalar parameter types stay exact.
+            m = re.match(r"^(.*?)\(([^()]*)\);$", k)
+            if not m:
+                return k
+            ps = []
+            for p in m.group(2).split(","):
+                p = p.strip()
+                if "*" in p or "&" in p:
+                    ps.append("P")
+                else:
+                    t = p.split()
+                    ps.append(" ".join(t[:-1]) if len(t) > 1 and t[-1] not in BUILTIN else p)
+            return m.group(1) + "(" + ",".join(ps) + ");"
+        same = (lambda a, b: a == b or lkey(a) == lkey(b)) if loose else (lambda a, b: a == b)
+        drop = {i for i, n in file_scope_protos(f, lines) if n in forms and same(forms[n], key(lines[i].strip()))}
         if not drop:
             print("%s: nothing" % f)
             return

@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/voice/RaceVoice.h"
+#include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
 #include "game/HudPartMask.h"
 #include "game/types/PlayerData.h"
@@ -67,6 +68,8 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/ItemTables.h"
 #include "game/ItemObjectManager.h"
+#include "game/BootDispatcher.h"
+#include "game/SpriteHandle.h"
 
 extern "C" {
 
@@ -174,14 +177,12 @@ void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
-int HeapStats_DumpForTag(const char *tag, int prev);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int index, clShadow *cam);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void *GetCourseBgmEntry(void);
@@ -209,7 +210,6 @@ void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
 int ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);
 void PreloadItemResources(int item);
-void PreloadResource(int id);
 void *GetEnemyParam(void);
 void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);
 int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
@@ -255,7 +255,6 @@ float *Path_LookupCheckpointOffset(void *path, int a, int b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void CollisionMgr_Update(void *coll);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
-void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void Jyugemu_Flag_Tick(void *flag);

@@ -76,8 +76,8 @@ static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 
 #include "game/types/ResCtrl.h"
 #include "game/BootDispatcher.h"
+#include "game/SpriteHandle.h"
 
-void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 
 /* Badge position; its empty inline dtor is the shared Vec3c_Dtor. */
 struct ENo3DPos {

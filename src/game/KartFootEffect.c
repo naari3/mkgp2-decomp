@@ -15,8 +15,8 @@ static const unsigned char footKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x
 static const float footRoleScale[3] = {0.0f, 2e+01f, 1e+02f};
 static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
 #include "game/types/CameraView.h"
+#include "game/KartItem.h"
 extern CameraView g_drawEffectCamera;
-extern void *KartDriver_GetKartRootMtx(void *);
 extern void Mtx44_GetTranslation_RowMajor(Vec *,void *);
 extern void VfxSlot_BindResourceEx(void *,unsigned int,int);
 extern void Vec3_Subtract_DestFirst(Vec *,const Vec *,const Vec *);

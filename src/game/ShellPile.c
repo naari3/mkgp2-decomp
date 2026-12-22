@@ -5,6 +5,7 @@
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
+#include "game/KartItem.h"
 
 /* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
 /* item kind 0x37 (ShellPile_data_8041EEC0) */
@@ -108,7 +109,6 @@ extern float Vec3_Magnitude_Wrapper(const Vec *v);
 extern float Vec3_ToYaw(const Vec *v);
 extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 extern float FAbs_FloatAsDouble(float x);
-extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);

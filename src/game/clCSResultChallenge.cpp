@@ -6,6 +6,7 @@ extern unsigned char lbl_806D7CC0[4];
  * countdowns and their text holders).
  */
 
+#include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
 
@@ -45,7 +46,6 @@ void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 extern const float lbl_806D7C38;
 extern const float lbl_806D7C40;
-void SoundMgr_Play(int id);
 unsigned char IsCardValid(void);
 void SpriteHandle_DrawSingleLayer(int layer);
 void SpriteHandle_DrawOnce(void *ctrl, int layer);

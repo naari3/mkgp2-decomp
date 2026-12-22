@@ -770,8 +770,6 @@ float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
-int AIItemSlot_GetGrantedItem(int kart);
-int AIItemSlot_GetEntry(int kart);
 void AI_SetMatrixYaw(void *kart, float v);
 void AI_SetYaw(void *kart, float v);
 void AI_SetPosition(void *kart, int v);
@@ -1074,6 +1072,7 @@ C_REGION_END
 #include "game/types/Vec3.h"
 #include "game/clNormal3D.h"
 #include "game/auto_ONKARTHIT_block.h"
+#include "game/AIItemSlot.h"
 struct AIItemController {
 char pad[0xEC];
 int itemTimer;
@@ -1302,8 +1301,6 @@ float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
-int AIItemSlot_GetGrantedItem(int kart);
-int AIItemSlot_GetEntry(int kart);
 void AI_SetMatrixYaw(void *kart, float v);
 void AI_SetYaw(void *kart, float v);
 void AI_SetPosition(void *kart, int v);
@@ -1316,9 +1313,6 @@ int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
 extern "C"{
-void AIItemSlot_SetItemUse(int, int);
-void AIItemSlot_SetPosition(int, int);
-void AIItemSlot_SetGrantedItem(int, int);
 int AI_GetPosition(void *);
 float AI_GetYawF(void *);
 float AI_GetMatrixYaw(void *);
@@ -1465,8 +1459,6 @@ extern int AI_GetItemType(void *);
 extern unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
 #endif
 extern unsigned char AI_RollItemUseProbability(int);
-extern void AIItemSlot_SetItemUse(int, int);
-extern void AIItemSlot_SetItemTarget(int, int);
 extern int GetCourseSectionType(int);
 extern void AI_UseItem(void *, void *);
 void AI_DecideAndUseItem_PairTracking(AISpeedOwner *self, int kart) {
@@ -1596,8 +1588,6 @@ float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
-int AIItemSlot_GetGrantedItem(int kart);
-int AIItemSlot_GetEntry(int kart);
 void AI_SetMatrixYaw(void *kart, float v);
 void AI_SetYaw(void *kart, float v);
 void AI_SetPosition(void *kart, int v);
@@ -1632,8 +1622,6 @@ AI_SetItemRestore(ctrl, target);
 extern "C" {
 
 
-extern int AIItemSlot_GetItemUse(int);
-extern int AIItemSlot_GetItemTarget(int);
 extern void *GetKartSlotKartVariant(int);
 static inline void VSSetSpeed(void *ctrl, float min, float max) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));

@@ -1,3 +1,4 @@
+#include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/HudPartMask.h"
 extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
@@ -66,7 +67,6 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int idx, void *camera);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *);
@@ -189,6 +189,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 #include "game/types/VObj.h"
 #include "game/types/HsdObj.h"
 #include "game/ItemObjectManager.h"
+#include "game/BootDispatcher.h"
 
 
 extern "C" {
@@ -199,7 +200,6 @@ extern VObj *g_drawManager;
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
 void WeatherSystem_Dtor(VObj *w, int del);
-void SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
@@ -664,7 +664,6 @@ void ItemObjectManager_PerFrameUpdate(void *);
 void ItemSelectChildSprite_Update(void *, unsigned char);
 void JumpDistanceMode_HandlePhysics(clCGameDN *);
 void JumpDistanceMode_UpdateGameplay(clCGameDN *);
-void Fog_UpdateFromCourseScene3D();
 int CObj_GetInterest(void *, Vec3 *);
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_LoadIntoGX(void *, Vec3 *);

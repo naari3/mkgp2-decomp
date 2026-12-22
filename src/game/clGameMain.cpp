@@ -49,7 +49,6 @@ extern void *DrawManager_GetOrCreate(void);
 extern void PlayStats_AccumulateCcClassPlay(void);
 extern void PlayStats_AccumulatePlayTime(int);
 extern void ZoneTable_Create(void);
-extern KartDriver *CarObject_GetRenderObj(void *);
 extern void *g_courseData;
 extern void *CourseData_GetDefaultPathKey(void *);
 }
@@ -80,6 +79,7 @@ int g_sceneTransitionTimer = -1;
 #include "game/types/clGameBattle.h"
 #include "game/types/clGameTimeAttack.h"
 #include "game/types/clGameSingle.h"
+#include "game/auto_ONKARTHIT_block.h"
 
 class clGameMain : public clJobRunner {
 public:

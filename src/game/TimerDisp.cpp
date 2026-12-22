@@ -4,6 +4,7 @@
  * card / continue screens.
  */
 
+#include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 void *operator new(size_t size);
 void operator delete(void *p) throw();
@@ -15,7 +16,6 @@ void SpriteAnim_Draw(Sprite *s);
 void SpriteAnim_SetFlag(Sprite *s, int on);
 short *SpriteAnim_FindParam(Sprite *s, int ch);
 void Sprite_SetAnimTime(Sprite *s, float t);
-void SoundMgr_Play(int id);
 }
 
 #include "game/types/clTimerDisp.h"

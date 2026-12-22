@@ -1,7 +1,6 @@
 extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *heap, void *ptr);
 extern void *OSAllocFromHeap(void *heap, unsigned long size);
-extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
 typedef struct StreamBuf {
     unsigned char state;
@@ -42,6 +41,7 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
 #pragma push
 #pragma use_lmw_stmw on
 #pragma readonly_strings on
+#include "game/clsound/ClSound.h"
 #include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"
 #include "game/types/ClStream.h"

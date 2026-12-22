@@ -3975,6 +3975,17 @@ means one file:
   first and the __sinit still loads them. Then the target has 1.0 before
   DrawError's 640 / 480 / 320 / 240 although Show(320, 240, 1.0) comes after
   SetSize(640, 480); no source reason found.
+- clFlowCard.cpp (not landed, lane 2 12-22): with the eight row pointers
+  defined above the first function and the three caption tables as
+  function-local statics of the CardEntry constructor, the pool head
+  (pointers, 0.8/0.65, 340/392, -4/-2.5) comes out right, and so does the
+  error-panel block (640 .. "E%d") but the rest follows another function
+  order: the target goes on 450, 128, 176, the int-to-float double, 0.05,
+  0.025, pi, 255, 0.25, 0.0165, ..., while this source generates 1.0, -2,
+  0.0165, 193, 450, 346, 454 and the double first. The pool is a record of
+  the original generation order, which differs from this file's. The
+  kNameCheck pointers and std::sqrtf's weak statics also sit in the
+  compiled .sdata2 (the linker drops them).
 - clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
   (a #define alias in a shared header) were not tried.
 - The rest of the shared labels are named globals (g_hudPartMask*,
@@ -4338,31 +4349,53 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   file's .text first, then one section per other file in the order in which
   its first function is GENERATED (not read).
 
-- resultscene.cpp (extab_order entry stays, measured 12-22). The entry
-  only moves `~SpriteHolder` and `~clTaskInterface` to slots 3 and 4, right
-  behind clCSSceneEnding::Update, which names both; their .text is at the
-  end of the unit (TI's Draw, Update, IsFinished, destructor, then
-  `~SpriteHolder`, then `__sinit`). The last two names of the entry
-  (`~clSceneInterface`, `~ResCtrl`) are weak copies the linker drops, their
-  place is free.
-  - All four clTaskInterface members inline in the class body plus
-    RESULTSCENE_INLINE_SPRITE_HOLDER, `-sym on` and the stripped stand-in
-    give the target's .text and extab order (160 bytes of main.dol left).
-    What fails is the class data: clTaskInterface is then keyless and its
-    table is written second (target: last), its name before
-    "clStaffrollTask" (target: after).
-  - Only the destructor inline in the class body: table and names are
-    right (key function Update, generated last), but `~SpriteHolder`
-    creates its section first and ends up in front of `~clTaskInterface`.
-  - Both destructors as out-of-class `inline` definitions in
-    resultscene_shared.h: one section, `~SpriteHolder` first, and the
-    table is second again.
-  - So the table says the key function of clTaskInterface is generated
-    last, and the extab says its destructor has slot 4. A toy unit with
-    the same shape (plain destructors defined first, named by a function
-    with an unwind table) never gives a plain function an early slot,
-    with or without automatic inlining. MapAnim.cpp (`~clMapAnimBase`)
-    shows the same split between slot and place.
+- resultscene.cpp (extab_order entry gone, 12-22). The entry moved
+  `~SpriteHolder` and `~clTaskInterface` to slots 3 and 4, right behind
+  clCSSceneEnding::Update, which names both; their .text is at the end of
+  the unit (TI's Draw, Update, IsFinished, destructor, then
+  `~SpriteHolder`, then `__sinit`). The last two names of the old entry
+  (`~clSceneInterface`, `~ResCtrl`) are weak copies the linker drops.
+  What fits everything: `-sym on`; clTaskInterface with the destructor and
+  IsFinished in the class body and Update, Draw in the .cpp (defined
+  first, so generated last: the end of the main .text, and Update is the
+  key function, so the table is written last); `~SpriteHolder` inline in
+  resultscene_shared.h; the stripped stand-in for `__sinit`.
+  - The inline IsFinished is what creates the class header's section
+    before `~SpriteHolder` creates its own; with only the destructor
+    inline `~SpriteHolder` comes first.
+  - All four members inline: .text and extab fit, but the class is keyless,
+    its table is written second and its name before "clStaffrollTask".
+  - Out-of-class `inline` definitions: the table is second as well.
+  - Only Draw in the .cpp (key function Draw) fits too; nothing in the
+    target tells the two apart.
+  - A class body changed for one unit needs a macro guard: the other units
+    that include the header get new `@N` numbers otherwise, and their hand
+    keys in tools/extab_user_renames.json then land on the wrong objects
+    (seen as thousands of symbols at wrong addresses, starting in extab).
+- MapAnim.cpp (12-22, entry stays): `virtual ~clMapAnimBase() {}` in the
+  class with `-sym on` gives the extab order, the .text run and the table
+  order, also with the base class in a header of its own, and then stops
+  the linker with ELF_gen.c 819 exactly as docs/open_work.md describes
+  (the dropped `~ChildVector`, AddAnimated and AddTracks entries in front
+  of kept ones). The old source with only `-sym on` added links. Nothing
+  new beyond the open_work notes; the question there (why the original
+  needed no ChildVector cleanup) is still the one to answer.
+- clItemBoxManager.cpp (12-22, entry stays): the entry only moves
+  `~teSingleton<clItemBoxManager>` to slot 5, behind the two member
+  destructors that clItemBoxManager's destructor names; its .text is the
+  last function of the unit and the destructor body is inlined into
+  `~clItemBoxManager`. With the header's generic inline destructor and
+  `-sym on` the .text is right but the function is generated at the end
+  (the inlined base call does not queue it; the only table that names it
+  is GetOrCreate's). As an out-of-class template member that is not inline
+  it is called instead of inlined and still generated at the end. clGame.c
+  differs only in having a constructor that is an ordinary function, whose
+  unwind table names the destructor early.
+- What the entries that are left have in common: a function whose extab
+  table is written early and whose .text is late. Where the late .text is
+  a header's section and something names the function early, the class
+  layout explains it (resultscene.cpp). Where nothing visible names it
+  early (clItemBoxManager.cpp), no layout tried so far does.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

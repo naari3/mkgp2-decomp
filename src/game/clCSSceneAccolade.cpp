@@ -1,3 +1,4 @@
+#include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/text_word.h"
 #include "game/types/PlayerData.h"
@@ -35,7 +36,6 @@ extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-void SoundMgr_Play(int id);
 void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
@@ -60,16 +60,10 @@ extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
-void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
-void clStream_setVolume(int slot, int vol);
 unsigned char clCSPartsPlatform_IsDone(void *p);
 void SetRumbleOutput(int a, int b);
-unsigned char clStream_IsPlaying(int slot);
-unsigned char ClSound_IsActive(int id);
-void ClSound_FadeOut(int id, int a);
-int ClSound_GetBgmVolume(void);
 int Item_GetIconSprite(int item, int a);
 int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
@@ -99,7 +93,6 @@ void PreviewModel_InitLists(void);
 void clCSPartsPlatform_Spawn(void *self, int idx, int kart);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
-void clStream_stop(int slot);
 void SpriteAnim_SetFlag(void *sprite, int flag);
 int PlayerData_GetCupRank(void *pd, int cc, int cup);
 void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);

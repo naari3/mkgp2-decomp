@@ -17,6 +17,7 @@ struct SpritePtr {
 #define KARTINFOPANEL_SPRITE SpritePtr
 #include "game/types/KartInfoPanel.h"
 #include "game/FlowKartDraw_private.h"
+#include "game/ItemTables.h"
 
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
@@ -80,12 +81,7 @@ void KartInfoPanel_SetPos(KartInfoPanel *self, float x, float y) {
 
 extern "C" {
 
-extern int Item_GetTier(int item);
-extern int Item_GetOverlayIcon(int item);
-extern int Item_GetIconSprite(int item, int variant);
 extern void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
-extern const char *Item_GetLocalizedName(int item);
-extern const char *Item_GetLocalizedAsset(int id, int variant);
 
 void ItemInfoPanel_SetItem(KartInfoPanel *self, int item, unsigned char loadText)
 {

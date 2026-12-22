@@ -23,6 +23,7 @@
  *     the namcam pointer in r30 as in the target.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/InputState.h"
@@ -44,7 +45,6 @@ int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int index);
 void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
 void GX_EndDraw(int);
-void SoundMgr_Play(int);
 void SprSlot_ClearAll(void);
 void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
 void SprSlot_Create(int, int, int, int, int);

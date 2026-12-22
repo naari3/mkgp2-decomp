@@ -1031,6 +1031,7 @@ const char CardCreate_Page_rodata_803100F8[] = "clJobRunner";
 
 /* ==== game/CardRW_ErrorDisplay.c (0x80066350) ==== */
 #pragma cplusplus on
+#include "game/clsound/ClSound.h"
 
 extern "C" {
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
@@ -4227,16 +4228,8 @@ extern const char lbl_806D2DE0[8];
 extern const char lbl_806D2DE8[6];
 extern const char lbl_806D2DF0[5];
 void Backup_PublishShadowCopy_Inline(void);
-void clSound_setSystemVolume(unsigned char vol);
-void ClSound_SetGameVolume(unsigned char vol);
-void clSound_setAttractVolume(unsigned char vol);
 void ClStream_SetBus0Volume(unsigned char v);
 void ClStream_SetBus1Volume(unsigned char v);
-void ClSound_SetAttractMode(int on);
-void ClSound_Stop(int id);
-void clStream_stop(int id);
-void SoundMgr_Play(int id);
-void ClSound_PlayBgmStream(int id, int arg);
 }
 
 
@@ -5774,8 +5767,6 @@ extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
 extern void PCBComm_Init(void);
-extern void ClSound_StopAll(void);
-extern void clStream_StopAll(void);
 extern void Frame_SetClearColor(int, int, int, int);
 extern int isJapanese(void);
 extern unsigned int AmJvs_GetBaseStatus(void);

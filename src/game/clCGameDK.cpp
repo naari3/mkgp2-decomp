@@ -1,4 +1,5 @@
 
+#include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
@@ -68,7 +69,6 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int idx, void *camera);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
@@ -253,7 +253,6 @@ float (*KartDriver_GetKartRootMtx(void *))[4];
 void ChallengeGoalCamera_Update(void *, void *, void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
-void Fog_UpdateFromCourseScene3D();
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 unsigned char NokoNoko_CheckHitAndKill(NkVec *pos, NkVec *hit, float radius);
@@ -270,7 +269,6 @@ void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void NokoNoko_UpdateAll();
 int NokoNoko_CountDefeated();
-int Clamp_Int(int, int, int);
 void ResCtrl_Clear(ResCtrl *);
 void NokoNoko_StopAllAlive();
 unsigned char NokoNoko_FindNearest(NkVec *pos, NkVec *out);
@@ -404,6 +402,8 @@ inline void ShotVec::Zero() { x = y = z = 0.0f; }
 #include "game/CGameCoin.hpp"
 #include "game/MiniGame.h"
 #include "game/ItemObjectManager.h"
+#include "game/BootDispatcher.h"
+#include "game/StrPcbDevice.h"
 
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time
