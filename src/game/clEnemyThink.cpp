@@ -249,7 +249,7 @@ unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
 void TornadoEffect_TriggerField140(void *),ItemEffectBus_TickTornadoCooldown(void *);
 unsigned char EnemyParam_IsDebugTextOn(void *);
 int PhysicsState_GetPath(void *),PhysicsState_GetWaypointIndex(void *);
-void OverlayText(int,int,void *,const char *,...);
+void OverlayText(int layer,int x,int y,const char *,...);
 }
 extern "C" {
 extern void *g_pathSystem;
@@ -514,11 +514,11 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     AI_UpdateItemEffects(self);
     ItemEffectBus_TickTornadoCooldown(bus);
     if(EnemyParam_IsDebugTextOn(GetEnemyParam())) {
-        void *pathpos=(char *)self->kartId+0x14;
+        int row=self->kartId+0x14;
         float s=PhysicsState_GetSpeed(self->run.p)/1000.0f/10.0f;
         int a=PhysicsState_GetPath(self->run.p);
         int b=PhysicsState_GetWaypointIndex(self->run.p);
-        OverlayText(1,1,pathpos,"GRID %d: speed %6.2f(km/h) line %d-%d",self->kartId,a,b,s);
+        OverlayText(1,1,row,"GRID %d: speed %6.2f(km/h) line %d-%d",self->kartId,a,b,s);
     }
 }
 
