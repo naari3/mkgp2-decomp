@@ -39,8 +39,6 @@ struct GabyouActiveContext {
     signed char request;
 };
 extern "C" {
-extern const float lbl_806D6088, lbl_806D608C, lbl_806D6094, lbl_806D6098;
-extern const float lbl_806D609C, lbl_806D60A0, lbl_806D60A4, lbl_806D60A8, lbl_806D60AC;
 void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, GabyouActiveView *, int);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 void Item_InitLaunchFromKart(float, float, GabyouActiveView *, const Vec3 *);
@@ -110,6 +108,108 @@ float AngleStepTowards_Shortest(float, float, float);
 void ItemObject_DecrementCategoryBudget(void *);
 void SpriteSlot_Container_Free(void *);
 
+}
+/* Observed Gabyou item fields; no unobserved layout is asserted. */
+struct GabyouUpdateContext {
+    unsigned char matrixEnabled;
+    unsigned char pad01[3];
+    unsigned int timer04, timer08, timer0C, timer10;
+    float tetherTime, tetherScale;
+    unsigned char pad1C[0x74];
+    unsigned char flag90;
+};
+struct GabyouUpdateItem {
+    unsigned char pad00[8];
+    int type;
+    unsigned char pad0C[8];
+    unsigned char sprite[0x14];
+    unsigned char active;
+    unsigned char pad29[3];
+    float lifetime;
+    unsigned char pad30[0xC];
+    unsigned char flag3C;
+    unsigned char pad3D[0xB];
+    float matrix[12];
+    unsigned char pad78[0x14];
+    unsigned char category, categoryPhase;
+    unsigned char pad8E[0x12];
+    Vec3 position;
+    float rotationX, rotationY, rotationZ;
+    Vec3 velocity;
+    float scale;
+    signed char state, phase;
+    unsigned char padCA;
+    unsigned char kind;
+    unsigned char padCC[0x20];
+    GabyouUpdateContext context;
+};
+extern "C" {
+void GetSpawnPosition(Vec3 *, float, float, float);
+int Item_AdvanceTetherToJoint13(float, float, float, GabyouUpdateItem *, float *);
+float BuildOrientationFromYaw(float);
+static inline void Retire(GabyouUpdateItem *item)
+{
+    item->active = 0;
+    item->state = 3;
+    item->phase = 0;
+}
+static inline bool DecayLifetime(GabyouUpdateItem *item, float decay)
+{
+    float minimum = 0.0f;
+    item->lifetime -= decay;
+    if (item->lifetime < minimum)
+        return true;
+    return false;
+}
+static inline void ApplyGravityAndTurn(GabyouUpdateItem *item, float turn)
+{
+    item->velocity.y += -0.1f;
+    item->rotationX = BuildOrientationFromYaw(turn + item->rotationX);
+}
+/* Plain static helpers of GabyouItem_Update, inlined there: defined here,
+ * in front of GabyouItem_TickActive, their constants open the unit's pool. */
+static void TetherToKart(GabyouUpdateItem *item, GabyouUpdateContext *context)
+{
+    switch (item->phase) {
+    case 0:
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        item->flag3C = 0;
+        context->tetherTime = 0.0f;
+        context->tetherScale = item->scale;
+        ++item->phase;
+        break;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(context->tetherScale, 0.087266445f, 0.087266445f, item, &context->tetherTime) != 0)
+        Retire(item);
+}
+static void TickExpiry(GabyouUpdateItem *item, GabyouUpdateContext *context, int kind)
+{
+    switch (item->phase) {
+    case 0:
+        if (kind != 5)
+            context->timer04 = 10;
+        else
+            context->timer04 = 0;
+        ++item->phase;
+        break;
+    case 1:
+        break;
+    }
+    if (context->timer04 == 0) {
+        if (DecayLifetime(item, 0.05f)) {
+            Retire(item);
+            return;
+        }
+    }
+    Item_DecayVelocityScalar(item, 3.0f);
+    if ((int)item->kind == 9) {
+        ApplyGravityAndTurn(item, 0.087266445f);
+    }
+}
+
+
 void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
 {
     Vec3 jointPosition;
@@ -132,7 +232,7 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
             item->lifetime = 0.0f;
             ++item->flightPhase;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D6088, lbl_806D609C, lbl_806D60A0, item, 1);
+            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, (-0.26179934f), 1.0f, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(context->ownerKart))
                 item->active = 0;
             else
@@ -179,7 +279,7 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
             JointByName_GetWorldPosition(&jointPosition, item->sprite, "item2_l_center_joint");
         else
             JointByName_GetWorldPosition(&jointPosition, item->sprite, "item_m_center_joint");
-        item->velocity.y += lbl_806D6098;
+        item->velocity.y += (-0.1f);
         Item_DecayVelocityScalar(item, 3.0f);
         collision = ItemCollision_Check(item);
         switch (collision) {
@@ -240,19 +340,19 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, 0))
-            Item_BounceOffWall(lbl_806D60A8, lbl_806D6088, item, wallNormal, 0xAA, 3);
-        if (Item_AdvanceFallingDrop(item, lbl_806D6088, &landed, &groundHeight)) {
+            Item_BounceOffWall(0.2f, 0.0f, item, wallNormal, 0xAA, 3);
+        if (Item_AdvanceFallingDrop(item, 0.0f, &landed, &groundHeight)) {
             if (landed) {
                 if ((int)(unsigned char)item->flightPhase == 1) {
                     DrawEffect_ItemHitBurst_Spawn(item->position, item->velocity, 3);
                     SoundMgr_PlaySE_Positional(0xAA, item->position, 0);
                     item->flightPhase = 2;
                 }
-                GetSpawnPosition(&item->velocity, lbl_806D6088, lbl_806D6088, lbl_806D6088);
-                groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, lbl_806D60AC, lbl_806D6088);
-                item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, lbl_806D608C);
-                lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, lbl_806D6088);
-                item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, lbl_806D608C);
+                GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+                groundPitch = Item_ProbeForwardGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
+                item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, groundPitch, 0.087266445f);
+                lateralPitch = Item_ProbeLateralGroundPitch(item->position, item->rotation.y, 5.0f, 0.0f);
+                item->rotation.z = AngleStepTowards_Shortest(item->rotation.z, lateralPitch, 0.087266445f);
             }
         } else {
             ItemTracker_ReleaseLock(item);
@@ -275,43 +375,7 @@ void GabyouItem_TickActive(GabyouActiveView *item, GabyouActiveContext *context)
 
 /* ---- GabyouItemUpdate.cpp ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
-/* Observed Gabyou item fields; no unobserved layout is asserted. */
-struct GabyouUpdateContext {
-    unsigned char matrixEnabled;
-    unsigned char pad01[3];
-    unsigned int timer04, timer08, timer0C, timer10;
-    float tetherTime, tetherScale;
-    unsigned char pad1C[0x74];
-    unsigned char flag90;
-};
-struct GabyouUpdateItem {
-    unsigned char pad00[8];
-    int type;
-    unsigned char pad0C[8];
-    unsigned char sprite[0x14];
-    unsigned char active;
-    unsigned char pad29[3];
-    float lifetime;
-    unsigned char pad30[0xC];
-    unsigned char flag3C;
-    unsigned char pad3D[0xB];
-    float matrix[12];
-    unsigned char pad78[0x14];
-    unsigned char category, categoryPhase;
-    unsigned char pad8E[0x12];
-    Vec3 position;
-    float rotationX, rotationY, rotationZ;
-    Vec3 velocity;
-    float scale;
-    signed char state, phase;
-    unsigned char padCA;
-    unsigned char kind;
-    unsigned char padCC[0x20];
-    GabyouUpdateContext context;
-};
 extern "C" {
-extern const float lbl_806D6088, lbl_806D608C, lbl_806D6090;
-extern const float lbl_806D6094, lbl_806D6098;
 void SpriteSlot_InitNonLoop(void *, int);
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetJointVisibilityByName(void *, const char *, int, int);
@@ -327,50 +391,6 @@ void Matrix4_PreMultiplyRotX(float, float *, const float *);
 void Matrix4_PreMultiplyRotY(float, float *, const float *);
 void Mtx44_Translate(float *, const float *, const Vec3 *);
 void DbgScene_CopyMatrix3x4Transpose(float *, const float *);
-
-static inline void Retire(GabyouUpdateItem *item)
-{
-    item->active = 0;
-    item->state = 3;
-    item->phase = 0;
-}
-static inline bool DecayLifetime(GabyouUpdateItem *item, float decay)
-{
-    float minimum = 0.0f;
-    item->lifetime -= decay;
-    if (item->lifetime < minimum)
-        return true;
-    return false;
-}
-static inline void ApplyGravityAndTurn(GabyouUpdateItem *item, float turn)
-{
-    item->velocity.y += -0.1f;
-    item->rotationX = BuildOrientationFromYaw(turn + item->rotationX);
-}
-static inline void TickExpiry(GabyouUpdateItem *item, GabyouUpdateContext *context, int kind)
-{
-    switch (item->phase) {
-    case 0:
-        if (kind != 5)
-            context->timer04 = 10;
-        else
-            context->timer04 = 0;
-        ++item->phase;
-        break;
-    case 1:
-        break;
-    }
-    if (context->timer04 == 0) {
-        if (DecayLifetime(item, lbl_806D6090)) {
-            Retire(item);
-            return;
-        }
-    }
-    Item_DecayVelocityScalar(item, lbl_806D6094);
-    if ((int)item->kind == 9) {
-        ApplyGravityAndTurn(item, 0.087266445f);
-    }
-}
 
 void GabyouItem_Update(GabyouUpdateItem *item)
 {
@@ -408,19 +428,7 @@ void GabyouItem_Update(GabyouUpdateItem *item)
             Retire(item);
             break;
         case 3:
-            switch (item->phase) {
-            case 0:
-                GetSpawnPosition(&item->velocity, lbl_806D6088, lbl_806D6088, lbl_806D6088);
-                item->flag3C = 0;
-                context->tetherTime = 0.0f;
-                context->tetherScale = item->scale;
-                ++item->phase;
-                break;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(context->tetherScale, lbl_806D608C, lbl_806D608C, item, &context->tetherTime) != 0)
-                Retire(item);
+            TetherToKart(item, context);
             break;
         case 4:
             ShellPile_Spawn(item, context);

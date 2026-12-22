@@ -1574,15 +1574,13 @@ game/HeartCompoundItem.c:
 	.data       start:0x804216F8 end:0x80421710
 	.sdata2     start:0x806D6060 end:0x806D6088
 
-game/autodata/sdata2_806D6088.c:
-	.sdata2     start:0x806D6088 end:0x806D60B0
-
 game/GabyouItemUpdate.cpp:
 	extab       start:0x8000B68C end:0x8000B69C
 	extabindex  start:0x80023EE8 end:0x80023F00
 	.text       start:0x800F2D60 end:0x800F38F8
 	.rodata     start:0x8032F598 end:0x8032FA10
 	.data       start:0x80421710 end:0x80421738
+	.sdata2     start:0x806D6088 end:0x806D60B0
 
 game/KartImpactRingItem_Update.c:
 	extab       start:0x8000B69C end:0x8000B6A4
@@ -1591,7 +1589,7 @@ game/KartImpactRingItem_Update.c:
 	.sdata2     start:0x806D60B0 end:0x806D60D0
 
 game/autodata/sdata2_806D60D0.c:
-	.sdata2     start:0x806D60D0 end:0x806D6348
+	.sdata2     start:0x806D60D0 end:0x806D61D0
 
 game/GabyouTriple.c:
 	extab       start:0x8000B6A4 end:0x8000B6C4
@@ -1619,6 +1617,10 @@ game/BombItem_Active.c:
 	.text       start:0x800F6F54 end:0x800F7AFC
 	.rodata     start:0x8032FA48 end:0x8032FA74
 	.data       start:0x804217B0 end:0x804217D8
+	.sdata2     start:0x806D61D0 end:0x806D61F0
+
+game/autodata/sdata2_806D61F0.c:
+	.sdata2     start:0x806D61F0 end:0x806D6348
 
 game/TornadoItem.c:
 	extab       start:0x8000B70C end:0x8000B71C
