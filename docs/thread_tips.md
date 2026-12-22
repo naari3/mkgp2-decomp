@@ -5184,3 +5184,13 @@ main this way (fixed by 9498af9a3).
   extab came out 0x20 short. Use tools/at_label_remap.py (snapshot before the
   edit), or map each `@N` of the HEAD raw object to the new raw object by
   (section, offset, size) and rename the keys as a text edit.
+- clCGameMR .sdata2 0x806D7278..0x806D7300 (landed): the pool starts with
+  the RTTI name "clCGame" (0x806D7278), which other units' type_info in
+  autodata .sdata read, so its `@N` key becomes `global:lbl_806D7278`
+  instead of `extern:`. The jobj.h assert strings are plain literals. The
+  last six floats (0x806D7300..0x806D7318: the ball's -195/539.1 and the goal
+  line's two end points) stay named in autodata: the target pools the first
+  end point first, but `new GoalSegment(MkVec(a...), MkVec(b...))` numbers
+  the second argument's literals first, while the code loads the first one
+  first. Named locals for the end points fix the pool and break the code
+  (the constants are then loaded before operator new).

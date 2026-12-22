@@ -1,7 +1,5 @@
 
 /* sdata symbols referenced from asm */
-extern unsigned char lbl_806D7280[7];
-extern unsigned char lbl_806D7288[5];
 /*
  * 0x801313D0..0x801341E4: Suika ball minigame.
  */
@@ -95,8 +93,6 @@ extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
 extern Deletable *g_screenEffect;
 extern Deletable *g_drawManager;
-extern unsigned int lbl_806D7290;
-extern unsigned int lbl_806D7294;
 extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
@@ -152,19 +148,6 @@ extern void HudManager_SetSpeed(void *hud, float t);
 #include "game/clGame.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern const float lbl_806D72A4;
-extern const float lbl_806D72B0;
-extern const float lbl_806D72B4;
-extern const float lbl_806D72B8;
-extern unsigned int lbl_806D72BC;
-extern unsigned int lbl_806D72C0;
-extern unsigned int lbl_806D72C4;
-extern unsigned int lbl_806D72C8;
-extern unsigned int lbl_806D72CC;
-extern unsigned int lbl_806D72D0;
-extern unsigned int lbl_806D72D4;
-extern unsigned int lbl_806D72D8;
-extern unsigned int lbl_806D72DC;
 extern unsigned int lbl_806D72E0;
 extern unsigned int lbl_806D72E4;
 extern unsigned int lbl_806D72E8;
@@ -185,10 +168,6 @@ void SuikaBallObj_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
-extern const float lbl_806D72FC;
-extern const float lbl_806D72F8;
-extern const float lbl_806D7300;
-extern const float lbl_806D7304;
 void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
@@ -211,17 +190,12 @@ float *MiniGame_GetCourseData(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 void *Archive_GetRootJObj(void *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
-extern const float lbl_806D7308;
-extern const float lbl_806D730C;
-extern const float lbl_806D7310;
-extern const float lbl_806D7314;
 void CarObject_SetPosition(void *car, Vec3 *pos);
 void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
 void *AllocArray(unsigned long size);
 void *ResolveJointByName(void *obj, const char *name);
 void SceneRender_CmdB_8aa20(void *cam, void *jobj);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
-extern const float lbl_806D729C;
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
 struct HSD_JObj *LinkedNode_GetField10_OrFallback(void *o, struct HSD_JObj *target);
@@ -230,14 +204,9 @@ void Object_SetColorAlphaOnly(void *o, float a, int idx);
 void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
 void Object_SetJObjRotationY(void *o, float r);
 void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
-extern const float lbl_806D7298;
-extern const float lbl_806D72A0;
 float LUT_Sin12Bit(float x);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, void *a, void *b, float r);
 float LUT_CosineDeg(float x);
-extern const float lbl_806D72EC;
-extern const float lbl_806D72F0;
-extern const float lbl_806D72F4;
 extern float g_randTable64[];
 extern float g_randTable48[];
 
@@ -314,7 +283,7 @@ static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
 {
     unsigned char result;
     if (!jobj) {
-        __assert((const char *)lbl_806D7280, 0x25d, (const char *)lbl_806D7288);
+        __assert("jobj.h", 0x25d, "jobj");
     }
     result = 0;
     if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
@@ -333,7 +302,7 @@ static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj)
 static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3 *t)
 {
     if (!jobj) {
-        __assert((const char *)lbl_806D7280, 0x3e4, (const char *)lbl_806D7288);
+        __assert("jobj.h", 0x3e4, "jobj");
     }
     t->x = jobj->translate.x;
     t->y = jobj->translate.y;
@@ -343,7 +312,7 @@ static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3 *t)
 static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3 *t)
 {
     if (!jobj) {
-        __assert((const char *)lbl_806D7280, 0x3a9, (const char *)lbl_806D7288);
+        __assert("jobj.h", 0x3a9, "jobj");
     }
     jobj->translate.x = t->x;
     jobj->translate.y = t->y;
@@ -356,7 +325,7 @@ static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3 *t)
 static inline void HSD_JObjGetRotation(HSD_JObj *jobj, Quat *q)
 {
     if (!jobj) {
-        __assert((const char *)lbl_806D7280, 0x2dd, (const char *)lbl_806D7288);
+        __assert("jobj.h", 0x2dd, "jobj");
     }
     q->x = jobj->rotate.x;
     q->y = jobj->rotate.y;
@@ -367,7 +336,7 @@ static inline void HSD_JObjGetRotation(HSD_JObj *jobj, Quat *q)
 static inline void HSD_JObjSetRotation(HSD_JObj *jobj, Quat *q)
 {
     if (!jobj) {
-        __assert((const char *)lbl_806D7280, 0x290, (const char *)lbl_806D7288);
+        __assert("jobj.h", 0x290, "jobj");
     }
     jobj->rotate.x = q->x;
     jobj->rotate.y = q->y;
@@ -381,7 +350,7 @@ static inline void HSD_JObjSetRotation(HSD_JObj *jobj, Quat *q)
 static inline void HSD_JObjGetScale(HSD_JObj *jobj, Vec3 *s)
 {
     if (!jobj) {
-        __assert((const char *)lbl_806D7280, 0x351, (const char *)lbl_806D7288);
+        __assert("jobj.h", 0x351, "jobj");
     }
     s->x = jobj->scale.x;
     s->y = jobj->scale.y;
@@ -391,7 +360,7 @@ static inline void HSD_JObjGetScale(HSD_JObj *jobj, Vec3 *s)
 static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec3 *s)
 {
     if (!jobj) {
-        __assert((const char *)lbl_806D7280, 0x316, (const char *)lbl_806D7288);
+        __assert("jobj.h", 0x316, "jobj");
     }
     jobj->scale.x = s->x;
     jobj->scale.y = s->y;
@@ -448,6 +417,11 @@ static inline void DrawCardWalls(void)
 
 /* A goal or checkpoint line: two end points, the direction between them
  * and its normal in the ground plane. */
+/* The goal line's end points and the ball's start height and depth stay
+ * named: the pool has the first end point before the second, while the
+ * literals of these by-value arguments are numbered last argument first. */
+extern const float lbl_806D7300, lbl_806D7304;
+extern const float lbl_806D7308, lbl_806D730C, lbl_806D7310, lbl_806D7314;
 struct GVec { float x, y, z; };
 static inline GVec MkVec(float x, float y, float z) { GVec v; v.x = x; v.y = y; v.z = z; return v; }
 struct GoalSegment {
@@ -552,11 +526,11 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/clNormal3D.h"
 
 #include "game/types/ShotVec.h"
-inline void ShotVec::Zero() { x = y = z = lbl_806D72B8; }
+inline void ShotVec::Zero() { x = y = z = 0.0f; }
 
 /* The coin base's constructor clears with this unit's own zero (float pool,
  * as ShotVec::Zero above). */
-#define CGAMECOIN_ZERO lbl_806D72B8
+#define CGAMECOIN_ZERO 0.0f
 #define CGAMECOIN_MR
 #include "game/CGameCoin.hpp"
 
@@ -651,7 +625,7 @@ clCGameMR::clCGameMR() {
     CourseObjectManager_Init();
     environment = new CourseEnvironment;
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
-    shadow = new clShadow(lbl_806D72F8, lbl_806D72B4, 0x100, 0x100, lights);
+    shadow = new clShadow(1000.0f, 0.1f, 0x100, 0x100, lights);
     SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
     ProcessSystemTick(0);
@@ -666,12 +640,12 @@ clCGameMR::clCGameMR() {
         r->visible_238 = 1;
     }
     SetPlayerCarObject(car);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806D72B8, lbl_806D72B8, lbl_806D72B8);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     m1C = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
-    camA += lbl_806D729C;
+    camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
     hud = new HUD(0);
     HUD_RegisterOverlay(hud, 6, 0);
@@ -690,12 +664,12 @@ clCGameMR::clCGameMR() {
     goalReached = 0;
     state = 0;
     bgmOn = 0;
-    speedScale = lbl_806D72A4;
-    prevPos.x = lbl_806D72B8;
-    prevPos.y = lbl_806D72B8;
-    prevPos.z = lbl_806D72B8;
+    speedScale = 1.0f;
+    prevPos.x = 0.0f;
+    prevPos.y = 0.0f;
+    prevPos.z = 0.0f;
     if ((m3C = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
-        m3C->SetPos(lbl_806D72FC, lbl_806D7300, lbl_806D7304);
+        m3C->SetPos(1950.6f, lbl_806D7300, lbl_806D7304);
         AddBallToCamera(g_raceCamera);
         if (courseData != 0) {
             m3C->SetParams(courseData[0], courseData[1], courseData[2], courseData[3], courseData[4], courseData[5]);
