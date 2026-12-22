@@ -29,7 +29,6 @@ struct clCSPartsPlatform : clCSPartsInerface {
     virtual void Update();
     virtual void Render();
     int IsDone();
-    void PoolNames();
     unsigned char Spawn(int slot, int kind);
 };
 

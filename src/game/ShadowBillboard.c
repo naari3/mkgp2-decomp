@@ -246,7 +246,7 @@ extern unsigned int g_gameMode;
 extern unsigned int g_longRoundFlag;
 extern unsigned int g_reverseRoundFlag;
 extern unsigned int g_roundIndex;
-unsigned int PlayCamera_Init_data_806CEEF0 = 0x42;
+unsigned int g_pcCourseCamCount = 0x42;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1071,7 +1071,7 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
         }
         cup = (int)g_cupId;
         cc = (int)g_ccClass;
-        for (i = 0; i < (int)PlayCamera_Init_data_806CEEF0; i++) {
+        for (i = 0; i < (int)g_pcCourseCamCount; i++) {
             e = &g_pcCourseCams[i];
             if ((e->gameMode == -1 || mode == e->gameMode) && (e->cupId == -1 || cup == e->cupId) &&
                 (e->ccClass == -1 || cc == e->ccClass) && (e->roundType == -1 || round == e->roundType)) {

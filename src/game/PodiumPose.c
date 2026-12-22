@@ -7,6 +7,9 @@ C_REGION_BEGIN
  * vtable (__vt__17clCSPartsPlatform), base list and RTTI. Two shared
  * prop models (g_podiumPropA/g_podiumPropB) are reference-counted across PoseChars and
  * have their matrices copied from character joints each frame.
+ * Built with -inline deferred, so the functions stand in reverse text order:
+ * the RTTI names are made when the first member function is read, before the
+ * file names the constructor and Spawn pool when they are generated.
  */
 #include "game/types/size_t.h"
 C_REGION_END
@@ -299,287 +302,8 @@ struct PoseChar {
 
 #include "game/types/clCSPartsPlatform.h"
 
-/* fakematch (pool order): this uncalled diagnostic member places RTTI names and
- * resource filenames in the original shared string pool (clLineManager precedent). */
-extern "C" void DebugPrintf(const char *, ...);
-void clCSPartsPlatform::PoolNames() {
-    DebugPrintf("clCSPartsPlatform");
-    DebugPrintf("clCSPartsInerface");
-    DebugPrintf("ceremony.dat");
-    DebugPrintf("trpy_hanyou.dat");
-    DebugPrintf("flower.dat");
-}
-
-int clCSPartsPlatform::IsDone() {
-    return (state == 5) ? 1 : 0;
-}
-
-void clCSPartsPlatform::Render() {
-    HSD_JObj *root;
-    HSD_JObj *front;
-    HSD_JObj *back;
-    int i;
-
-    if (cam->Ready()) {
-        LObjList_ApplyForCObj(lights);
-        CObj_DebugVizPathFlush(cam);
-        root = Archive_GetRootJObj(stage);
-        front = !root ? 0 : root->child;
-        back = !front ? 0 : front->next;
-        Object_RenderJObjTree(stage, 1);
-        Object_RenderJObjEx(stage, back, 6);
-        for (i = 5; i >= 0; i--) {
-            if (chars[i]) {
-                chars[i]->Draw();
-            }
-        }
-        Object_RenderJObjEx(stage, front, 6);
-        cam->Render();
-    }
-}
-
-void clCSPartsPlatform::Update() {
-    PoseChar *c;
-    int i;
-    float t;
-    Vec3 p0;
-    Vec3 p1;
-    Vec3 p2;
-    Vec3 eye;
-    Vec3 viewport;
-
-    clNormal3D_Exec(stage);
-    for (i = 0; i < 6; i++) {
-        c = chars[i];
-        if (c && c->kind >= 0 && c->kind < 13) {
-            c->frame += 1.0f;
-            if (c->mode == 0) {
-                if (c->frame >= 180.0f) {
-                    c->frame = 120.0f;
-                }
-            } else if (c->kind == 11 || c->kind == 12) {
-                if (c->frame >= 60.0f) {
-                    c->frame = 0.0f;
-                }
-            } else {
-                if (c->frame >= 30.0f) {
-                    c->frame = 0.0f;
-                }
-            }
-            Object_SetJObjPositionVec(c->model, &c->pos);
-            JObj_SetRotationQuat(c->model, c->rot.x, c->rot.y, c->rot.z);
-            Object_SetField8_AndDirty(c->model, c->frame);
-            clNormal3D_Exec(c->model);
-        }
-    }
-    if (started) {
-        CObj_GetEyePosition(cam, &eye);
-        CObj_GetInterest(cam, &viewport);
-        switch (state) {
-        case 0:
-            if (timer >= g_podiumCamPhaseFrames[0]) {
-                timer = 0;
-                state = 1;
-            }
-            break;
-        case 1: {
-            t = 0.5f * Sinf_LUT_Wrap(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
-            p0 = g_podiumCamEyeAt[0];
-            p1 = g_podiumCamEyeAt[2];
-            p2 = g_podiumCamEyeAt[4];
-            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
-            if (timer >= g_podiumCamPhaseFrames[1]) {
-                timer = 0;
-                state = 4;
-            }
-            break;
-        }
-        case 2:
-            if (timer >= g_podiumCamPhaseFrames[2]) {
-                timer = 0;
-                state = 3;
-            }
-            break;
-        case 3: {
-            t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[3]) + 0.5f;
-            p0 = g_podiumCamEyeAt[0];
-            p1 = g_podiumCamEyeAt[2];
-            p2 = g_podiumCamEyeAt[4];
-            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
-            if (timer >= g_podiumCamPhaseFrames[3]) {
-                timer = 0;
-                state = 4;
-            }
-            break;
-        }
-        case 4:
-            if (timer >= g_podiumCamPhaseFrames[4]) {
-                timer = 0;
-                state = 5;
-            }
-            break;
-        }
-        CObj_LoadIntoGX(cam, &eye);
-        CObj_ApplyViewport(cam, &viewport);
-        timer++;
-    }
-}
-
-static inline int SlotMode(int slot) { return slot < 3 ? slot : -1; }
-static inline int SlotMode2(int slot) { int m = -1; if (slot < 3) m = slot; return m; }
-
-unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
-    float scale;
-    Vec3 pos;
-    Vec3 rot;
-    int mode;
-    HSD_JObj *joint;
-
-    if (slot < 0 || slot >= 6) {
-        return 0;
-    }
-    if (kind < 0 || kind >= 13) {
-        return 0;
-    }
-    if (chars[slot]) {
-        return 0;
-    }
-    scale = 1.0f;
-    if (slot < 3) {
-        mode = slot;
-    } else {
-        mode = -1;
-    }
-    joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
-    JObjGetTranslation(joint, &pos);
-    joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
-    rot.x = 0.0f;
-    rot.y = 0.0f;
-    rot.z = 0.0f;
-    if (mode == 0) {
-        pos.z += 2.0f;
-    }
-    if (mode == 1) {
-        scale = 0.9f;
-    }
-    if (mode == 2) {
-        scale = 0.9f;
-    }
-    if (mode == -1) {
-        rot.y = JObjGetRotationY(joint) - 3.1415927f;
-    }
-    chars[slot] = new PoseChar(kind, mode, &pos, &rot, &scale);
-    return 1;
-}
-
-clCSPartsPlatform::~clCSPartsPlatform() {
-    int i;
-
-    Object_DtorWithGXSync(stage, 1);
-    delete cam;
-    LObjList_Destroy(lights, 1);
-    for (i = 0; i < 6; i++) {
-        if (chars[i]) {
-            delete chars[i];
-        }
-    }
-}
-
-clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
-    started = 0;
-    timer = 0;
-    state = 0;
-    stage = 0;
-    cam = 0;
-    lights = 0;
-    chars[0] = 0;
-    chars[1] = 0;
-    chars[2] = 0;
-    chars[3] = 0;
-    chars[4] = 0;
-    chars[5] = 0;
-    stage = new clNormal3D("ceremony.dat", 0);
-    Object_JObjUpdate_be4(stage, 0x10);
-    clNormal3D_SetFlags(stage, 0x40000000, 0);
-    clNormal3D_SetScale(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    cam = new clCamera("ceremony.dat");
-    lights = new SceneModel("ceremony.dat", 1);
-    if (setCam == 1) {
-        Vec3 v;
-        v.x = g_podiumCamEyeAt[0].x;
-        v.y = g_podiumCamEyeAt[0].y;
-        v.z = g_podiumCamEyeAt[0].z;
-        CObj_LoadIntoGX(cam, &v);
-        v.x = g_podiumCamEyeAt[1].x;
-        v.y = g_podiumCamEyeAt[1].y;
-        v.z = g_podiumCamEyeAt[1].z;
-        CObj_ApplyViewport(cam, &v);
-    }
-}
-
-void PoseChar::DrawScaled() {
-    Mtx a;
-    Mtx b;
-
-    Object_RenderJObjTree(model, 7);
-    if ((mode == 0 || mode == 1) && propJointA) {
-        InvWorldScale(propJointA, a);
-        a[0][0] *= 0.7f;
-        a[1][1] *= 0.7f;
-        a[2][2] *= 0.7f;
-        PSMTXConcat(JObjGetMtxPtr(propJointA), a, a);
-    }
-    if ((mode == 0 || mode == 2) && propJointB) {
-        InvWorldScale(propJointB, b);
-        b[0][0] *= 0.7f;
-        b[1][1] *= 0.7f;
-        b[2][2] *= 0.7f;
-        PSMTXConcat(JObjGetMtxPtr(propJointB), b, b);
-    }
-    if (mode == 0 && g_podiumPropJointA && propJointA) {
-        JObjCopyMtx(g_podiumPropJointA, a);
-        Object_RenderJObjTree(g_podiumPropA, 7);
-    }
-    if (mode == 1 && g_podiumPropJointB && propJointA) {
-        JObjCopyMtx(g_podiumPropJointB, a);
-        Object_RenderJObjTree(g_podiumPropB, 7);
-    }
-    if ((mode == 0 || mode == 2) && g_podiumPropJointB && propJointB) {
-        JObjCopyMtx(g_podiumPropJointB, b);
-        Object_RenderJObjTree(g_podiumPropB, 7);
-    }
-}
-
-void PoseChar::Draw() {
-    Mtx m;
-    Mtx s;
-
-    if (kind < 0 || kind >= 13) {
-        return;
-    }
-    if (kind == 12) {
-        DrawScaled();
-        return;
-    }
-    Object_RenderJObjTree(model, 7);
-    if (mode == 0 && g_podiumPropJointA && propJointA) {
-        PSMTXCopy(JObjGetMtxPtr(propJointA), m);
-        if (kind == 5) {
-            PSMTXIdentity(s);
-            PSMTXScale(s, 0.7f, 0.7f, 0.7f);
-            PSMTXConcat(m, s, m);
-        }
-        JObjCopyMtx(g_podiumPropJointA, m);
-        Object_RenderJObjTree(g_podiumPropA, 7);
-    }
-    if (mode == 1 && g_podiumPropJointB && propJointA) {
-        JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointA));
-        Object_RenderJObjTree(g_podiumPropB, 7);
-    }
-    if ((mode == 0 || mode == 2) && g_podiumPropJointB && propJointB) {
-        JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointB));
-        Object_RenderJObjTree(g_podiumPropB, 7);
-    }
+void clCSPartsPlatform::Start() {
+    started = 1;
 }
 
 PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale) {
@@ -672,6 +396,275 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale)
     }
 }
 
-void clCSPartsPlatform::Start() {
-    started = 1;
+void PoseChar::Draw() {
+    Mtx m;
+    Mtx s;
+
+    if (kind < 0 || kind >= 13) {
+        return;
+    }
+    if (kind == 12) {
+        DrawScaled();
+        return;
+    }
+    Object_RenderJObjTree(model, 7);
+    if (mode == 0 && g_podiumPropJointA && propJointA) {
+        PSMTXCopy(JObjGetMtxPtr(propJointA), m);
+        if (kind == 5) {
+            PSMTXIdentity(s);
+            PSMTXScale(s, 0.7f, 0.7f, 0.7f);
+            PSMTXConcat(m, s, m);
+        }
+        JObjCopyMtx(g_podiumPropJointA, m);
+        Object_RenderJObjTree(g_podiumPropA, 7);
+    }
+    if (mode == 1 && g_podiumPropJointB && propJointA) {
+        JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointA));
+        Object_RenderJObjTree(g_podiumPropB, 7);
+    }
+    if ((mode == 0 || mode == 2) && g_podiumPropJointB && propJointB) {
+        JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointB));
+        Object_RenderJObjTree(g_podiumPropB, 7);
+    }
 }
+
+void PoseChar::DrawScaled() {
+    Mtx a;
+    Mtx b;
+
+    Object_RenderJObjTree(model, 7);
+    if ((mode == 0 || mode == 1) && propJointA) {
+        InvWorldScale(propJointA, a);
+        a[0][0] *= 0.7f;
+        a[1][1] *= 0.7f;
+        a[2][2] *= 0.7f;
+        PSMTXConcat(JObjGetMtxPtr(propJointA), a, a);
+    }
+    if ((mode == 0 || mode == 2) && propJointB) {
+        InvWorldScale(propJointB, b);
+        b[0][0] *= 0.7f;
+        b[1][1] *= 0.7f;
+        b[2][2] *= 0.7f;
+        PSMTXConcat(JObjGetMtxPtr(propJointB), b, b);
+    }
+    if (mode == 0 && g_podiumPropJointA && propJointA) {
+        JObjCopyMtx(g_podiumPropJointA, a);
+        Object_RenderJObjTree(g_podiumPropA, 7);
+    }
+    if (mode == 1 && g_podiumPropJointB && propJointA) {
+        JObjCopyMtx(g_podiumPropJointB, a);
+        Object_RenderJObjTree(g_podiumPropB, 7);
+    }
+    if ((mode == 0 || mode == 2) && g_podiumPropJointB && propJointB) {
+        JObjCopyMtx(g_podiumPropJointB, b);
+        Object_RenderJObjTree(g_podiumPropB, 7);
+    }
+}
+
+clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
+    started = 0;
+    timer = 0;
+    state = 0;
+    stage = 0;
+    cam = 0;
+    lights = 0;
+    chars[0] = 0;
+    chars[1] = 0;
+    chars[2] = 0;
+    chars[3] = 0;
+    chars[4] = 0;
+    chars[5] = 0;
+    stage = new clNormal3D("ceremony.dat", 0);
+    Object_JObjUpdate_be4(stage, 0x10);
+    clNormal3D_SetFlags(stage, 0x40000000, 0);
+    clNormal3D_SetScale(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    cam = new clCamera("ceremony.dat");
+    lights = new SceneModel("ceremony.dat", 1);
+    if (setCam == 1) {
+        Vec3 v;
+        v.x = g_podiumCamEyeAt[0].x;
+        v.y = g_podiumCamEyeAt[0].y;
+        v.z = g_podiumCamEyeAt[0].z;
+        CObj_LoadIntoGX(cam, &v);
+        v.x = g_podiumCamEyeAt[1].x;
+        v.y = g_podiumCamEyeAt[1].y;
+        v.z = g_podiumCamEyeAt[1].z;
+        CObj_ApplyViewport(cam, &v);
+    }
+}
+
+clCSPartsPlatform::~clCSPartsPlatform() {
+    int i;
+
+    Object_DtorWithGXSync(stage, 1);
+    delete cam;
+    LObjList_Destroy(lights, 1);
+    for (i = 0; i < 6; i++) {
+        if (chars[i]) {
+            delete chars[i];
+        }
+    }
+}
+
+static inline int SlotMode(int slot) { return slot < 3 ? slot : -1; }
+static inline int SlotMode2(int slot) { int m = -1; if (slot < 3) m = slot; return m; }
+
+unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
+    float scale;
+    Vec3 pos;
+    Vec3 rot;
+    int mode;
+    HSD_JObj *joint;
+
+    if (slot < 0 || slot >= 6) {
+        return 0;
+    }
+    if (kind < 0 || kind >= 13) {
+        return 0;
+    }
+    if (chars[slot]) {
+        return 0;
+    }
+    scale = 1.0f;
+    if (slot < 3) {
+        mode = slot;
+    } else {
+        mode = -1;
+    }
+    joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
+    JObjGetTranslation(joint, &pos);
+    joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
+    rot.x = 0.0f;
+    rot.y = 0.0f;
+    rot.z = 0.0f;
+    if (mode == 0) {
+        pos.z += 2.0f;
+    }
+    if (mode == 1) {
+        scale = 0.9f;
+    }
+    if (mode == 2) {
+        scale = 0.9f;
+    }
+    if (mode == -1) {
+        rot.y = JObjGetRotationY(joint) - 3.1415927f;
+    }
+    chars[slot] = new PoseChar(kind, mode, &pos, &rot, &scale);
+    return 1;
+}
+
+void clCSPartsPlatform::Update() {
+    PoseChar *c;
+    int i;
+    float t;
+    Vec3 p0;
+    Vec3 p1;
+    Vec3 p2;
+    Vec3 eye;
+    Vec3 viewport;
+
+    clNormal3D_Exec(stage);
+    for (i = 0; i < 6; i++) {
+        c = chars[i];
+        if (c && c->kind >= 0 && c->kind < 13) {
+            c->frame += 1.0f;
+            if (c->mode == 0) {
+                if (c->frame >= 180.0f) {
+                    c->frame = 120.0f;
+                }
+            } else if (c->kind == 11 || c->kind == 12) {
+                if (c->frame >= 60.0f) {
+                    c->frame = 0.0f;
+                }
+            } else {
+                if (c->frame >= 30.0f) {
+                    c->frame = 0.0f;
+                }
+            }
+            Object_SetJObjPositionVec(c->model, &c->pos);
+            JObj_SetRotationQuat(c->model, c->rot.x, c->rot.y, c->rot.z);
+            Object_SetField8_AndDirty(c->model, c->frame);
+            clNormal3D_Exec(c->model);
+        }
+    }
+    if (started) {
+        CObj_GetEyePosition(cam, &eye);
+        CObj_GetInterest(cam, &viewport);
+        switch (state) {
+        case 0:
+            if (timer >= g_podiumCamPhaseFrames[0]) {
+                timer = 0;
+                state = 1;
+            }
+            break;
+        case 1: {
+            t = 0.5f * Sinf_LUT_Wrap(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
+            p0 = g_podiumCamEyeAt[0];
+            p1 = g_podiumCamEyeAt[2];
+            p2 = g_podiumCamEyeAt[4];
+            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
+            if (timer >= g_podiumCamPhaseFrames[1]) {
+                timer = 0;
+                state = 4;
+            }
+            break;
+        }
+        case 2:
+            if (timer >= g_podiumCamPhaseFrames[2]) {
+                timer = 0;
+                state = 3;
+            }
+            break;
+        case 3: {
+            t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[3]) + 0.5f;
+            p0 = g_podiumCamEyeAt[0];
+            p1 = g_podiumCamEyeAt[2];
+            p2 = g_podiumCamEyeAt[4];
+            Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
+            if (timer >= g_podiumCamPhaseFrames[3]) {
+                timer = 0;
+                state = 4;
+            }
+            break;
+        }
+        case 4:
+            if (timer >= g_podiumCamPhaseFrames[4]) {
+                timer = 0;
+                state = 5;
+            }
+            break;
+        }
+        CObj_LoadIntoGX(cam, &eye);
+        CObj_ApplyViewport(cam, &viewport);
+        timer++;
+    }
+}
+
+void clCSPartsPlatform::Render() {
+    HSD_JObj *root;
+    HSD_JObj *front;
+    HSD_JObj *back;
+    int i;
+
+    if (cam->Ready()) {
+        LObjList_ApplyForCObj(lights);
+        CObj_DebugVizPathFlush(cam);
+        root = Archive_GetRootJObj(stage);
+        front = !root ? 0 : root->child;
+        back = !front ? 0 : front->next;
+        Object_RenderJObjTree(stage, 1);
+        Object_RenderJObjEx(stage, back, 6);
+        for (i = 5; i >= 0; i--) {
+            if (chars[i]) {
+                chars[i]->Draw();
+            }
+        }
+        Object_RenderJObjEx(stage, front, 6);
+        cam->Render();
+    }
+}
+
+int clCSPartsPlatform::IsDone() {
+    return (state == 5) ? 1 : 0;
+}
+

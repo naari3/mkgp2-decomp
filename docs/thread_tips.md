@@ -2509,7 +2509,7 @@ optimization_level 2/3, peephole.
 
 `g_coinAlternatingSe` (CarObject_Head.c), `g_itemBoxBoundChannel`
 (clItemBox.cpp), `g_multiItemByCount` (ItemSelect.c, .data),
-`PlayCamera_Init_data_806CEEF0` (ShadowBillboard.c), `g_soundDirLookahead` /
+`g_pcCourseCamCount` (ShadowBillboard.c), `g_soundDirLookahead` /
 `g_soundDirLastSegment` (CalcSoundDirection.c),
 `DMAChannelManager_Init_data_806CEF20` (SceneDrawList.cpp) and
 `g_sineLutIndexMask` (LUT_Trig.c) are now defined in the unit that uses them.
@@ -2585,6 +2585,16 @@ child's trail end as a file static defined between the two. Still open:
 PumpShot (jnt26 before jnt25 inside one function; named statics used
 instead), KartAlertPanel (Restart before Stop) and Tachometer (RenderDigits'
 floats before UpdateDisplaySpeed's); try the deferred recipe there next.
+
+Static helpers place their literals where they are defined (12-22):
+a plain `static` function (no `inline` keyword) that MWCC inlines into its
+only caller and then drops is still compiled at its definition, so its
+literals enter the pool there, ahead of every later function, even ahead of
+the caller's earlier literals. `static inline` does not do this (its literals
+come at the call). Sign: a run of one function's constants sits in the pool
+ahead of an earlier function's. Item_Bagubaguti: the Tick's fade case
+(2.4, 0.0, 0.1) came before Dropped's constants; moving that case into
+`static void Item_Bagubaguti_Fade(ItemObject *self)` above Dropped matched.
 
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
@@ -3504,3 +3514,20 @@ the HEAD compile), not only the function you are looking at.
   FlashFadeOverlay_Draw in CardCreate_Page.cpp) is defined as a plain global
   in the owning unit and marked ASSUMED: the user is a C region and needs a
   linkable name.
+
+## Class-name string fakematches, lane 3 (2026-12-22)
+
+- PodiumPose.c: `clCSPartsPlatform::PoolNames` is gone. With `-inline
+  deferred` and the functions in reverse text order the RTTI names (with
+  the base's "clCSPartsInerface") come before the file names the
+  constructor and Spawn pool. Renumber the unit's `@N` keys afterwards
+  (string keys by .rodata offset, then extab_renumber.py --write).
+- RaceHudResultTA.cpp (already deferred): without PrintClassNames the
+  clCSPartsAppearGhost / clCSPartsInerface / clCSPartsMsgWindow names land
+  at the end of .rodata, after DrawMessage's "Staff ghost" literals; the
+  target has them before. Making the destructor the key function (declared
+  first) changes nothing.
+- clCSScenePlayDemo.cpp (`-inline noauto`): without PrintClassName the two
+  names come out derived first ("clCSScenePlayDemo", "clSceneInterface");
+  the target has the base first. A deferred, reversed attempt was not
+  finished (the DeleteView namespace block needs splitting by hand).

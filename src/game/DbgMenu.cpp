@@ -84,11 +84,6 @@ typedef struct SceneF2 {
 
 #include "game/types/Sprite.h"
 
-typedef struct SpritePair {
-    void *vt;
-    Sprite *s[4];
-} SpritePair;
-
 typedef struct SceneTpl {
     void *vt;
     int w4;
@@ -350,9 +345,7 @@ public:
 
 class clHidaka_test02;
 
-typedef struct NameEntry {
-    char *name;
-} NameEntry;
+#include "game/types/KartModelFiles.h"
 
 extern "C" {
 extern char DbgMenu_rodata_8032CB38[];
@@ -376,7 +369,7 @@ extern void clItemBoxManager_Update(DbgModel *m);
 extern void Object_JObjUpdate_870(void *o, int flags);
 extern void Object_SetJObjPositionVec(void *o, Vec3 *v);
 extern void CourseEnvironment_Ctor(void *p);
-extern NameEntry *GetKartModelNameEntry(int a, int b);
+extern KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 extern void GetStartPosition(int a, float *x, float *y, float *z);
 extern float GetCourseStartYaw(void);
 extern void GetSpawnPosition(Vec3 *out, float x, float y, float z);
@@ -1378,7 +1371,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         SetReverseRoundFlag(self->rev);
         g_courseVariantIdx = self->variant;
         self->env = new MenuInputManager;
-        self->scene = new clCamera(GetKartModelNameEntry(0, -1)->name);
+        self->scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
         GetStartPosition(0, &self->pos.x, &self->pos.y, &self->pos.z);
         self->pos.y += lbl_806D58E0;
         self->yaw = lbl_806D58E4 * GetCourseStartYaw();
@@ -1968,9 +1961,9 @@ extern "C" SceneItem *DbgScene13_PrxTest2_Ctor(void)
     return (SceneItem *)new clHidaka_test12;
 }
 
-extern "C" SpritePair *DbgScene12_PrzTest_Ctor(void)
+extern "C" clHidaka_test11 *DbgScene12_PrzTest_Ctor(void)
 {
-    return (SpritePair *)new clHidaka_test11;
+    return new clHidaka_test11;
 }
 
 extern "C" SceneHdr *DbgScene11_Empty_Ctor(void)
@@ -1978,9 +1971,9 @@ extern "C" SceneHdr *DbgScene11_Empty_Ctor(void)
     return (SceneHdr *)new clHidaka_test10;
 }
 
-extern "C" SpritePair *DbgScene10_TtlTest_Ctor(void)
+extern "C" clHidaka_test09 *DbgScene10_TtlTest_Ctor(void)
 {
-    return (SpritePair *)new clHidaka_test09;
+    return new clHidaka_test09;
 }
 
 extern "C" SceneWords *DbgScene09_Flash_Ctor(void)
