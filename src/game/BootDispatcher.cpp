@@ -245,15 +245,11 @@ void ServiceButtonExtra_Set(unsigned char value) {
 
 }
 
-extern "C" const char lbl_802E8F48[0x14] = "             NOTICE";
-static const char lbl_802E8F5C[0x22] = " THIS GAME IS FOR USE EXCLUSIVELY";
-static const char lbl_802E8F80[0xA] = "IN JAPAN.";
-static const char lbl_802E8F8C[0x22] = " THE SALE,EXPORT,USE OR OPERATION";
-static const char lbl_802E8FB0[0x22] = "OF THIS GAME OUTSIDE OF JAPAN MAY";
-static const char lbl_802E8FD4[0x21] = "BE  A VIOLATION OF INTERNATIONAL";
-static const char lbl_802E8FF8[0x22] = "COPYRIGHT, TRADEMARK AND/OR OTHER";
-static const char lbl_802E901C[0x22] = "RELATED LAWS SUBJECTING THE VIOL-";
-static const char lbl_802E9040[0x19] = "ATOR TO LEGAL PENALTIES.";
+static const char *g_bootNoticeLines[10] = {
+    "             NOTICE", "", " THIS GAME IS FOR USE EXCLUSIVELY", "IN JAPAN.",
+    " THE SALE,EXPORT,USE OR OPERATION", "OF THIS GAME OUTSIDE OF JAPAN MAY", "BE  A VIOLATION OF INTERNATIONAL", "COPYRIGHT, TRADEMARK AND/OR OTHER",
+    "RELATED LAWS SUBJECTING THE VIOL-", "ATOR TO LEGAL PENALTIES."
+};
 static const float lbl_802E905C[4][3] = {{0.0f,0.0f,-300.0f},{0.0f,0.0f,0.0f},{0.0f,0.0f,0.0f},{1.0f,0.7f,0.9f}};
 static const float lbl_802E908C[18][7][2] = {
     {{0.0f,0.0f},{500.0f,66.66667f},{1000.0f,66.66667f},{2000.0f,66.66667f},{3000.0f,66.66667f},{4000.0f,66.66667f},{5000.0f,66.66667f}},
@@ -286,30 +282,11 @@ static const char lbl_802E94D4[0xB] = "Ms.PAC-MAN";
 static const char lbl_802E94E0[0xE] = "Take Standard";
 static const char lbl_802E94F0[0x9] = "Take All";
 static const unsigned char lbl_802E94FC[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1,1,1,1};
+/* The two messages of Frame_PostDraw_BackupBuffer keep their names: as
+ * literals they come out behind the "BD ID" strings of the overlay, whose
+ * function is compiled first; the target has them ahead (docs/thread_tips.md). */
 static const char lbl_802E950C[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
 static const char lbl_802E9538[0x30] = "clLibrary::backupBuffer error buffer size over\n";
-extern "C" const char lbl_802E9568[0xF] = "MAIN  BD ID %s";
-extern "C" const char lbl_802E9578[0xF] = "MEDIA BD ID %s";
-static const char lbl_802E9588[0x10] = "wake test mode\n";
-static const char lbl_802E9598[0x11] = "enter test mode\n";
-static const char lbl_802E95AC[0x11] = "no device check\n";
-static const char lbl_802E95C0[0x1C] = "wakeup:: jump to test mode\n";
-static const char lbl_802E95DC[0x18] = "dvd location adrs %08x\n";
-static const char lbl_802E95F4[0x26] = "------------------------------------\n";
-static const char lbl_802E961C[0x18] = "all   %d[kb] %f[Mb] %s\n";
-static const char lbl_802E9634[0xE] = "max   %d[kb]\n";
-static const char lbl_802E9644[0xA] = "block %d\n";
-static const char lbl_802E9650[0x14] = "lv %d id %d msg:%s\n";
-/* Three strings nothing in the linked program uses. */
-static const char lbl_802E9664[0x18] = "all alloc memory %d[kb]";
-static const char lbl_802E967C[0x18] = "max alloc memory %d[kb]";
-static const char lbl_802E9694[0x14] = "memory block     %d";
-
-static const char *g_bootNoticeLines[10] = {
-    lbl_802E8F48, "", lbl_802E8F5C, lbl_802E8F80,
-    lbl_802E8F8C, lbl_802E8FB0, lbl_802E8FD4, lbl_802E8FF8,
-    lbl_802E901C, lbl_802E9040
-};
 
 #ifdef __MWERKS__
 void *operator new(size_t);
@@ -373,8 +350,8 @@ static inline void UpdatePerFrameState()
 static inline void PostDrawOverlay()
 {
     if (g_bootStatsOverlay==1) {
-        OverlayText(1,12,28,lbl_802E9568,&g_bootState.f18);
-        OverlayText(1,12,29,lbl_802E9578,&g_bootState.f2C);
+        OverlayText(1,12,28,"MAIN  BD ID %s",&g_bootState.f18);
+        OverlayText(1,12,29,"MEDIA BD ID %s",&g_bootState.f2C);
     }
     GXDrawDone();
     ZProbe_SampleAll();
@@ -536,7 +513,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     AmBoot_GetSavedRegion(bootInfo);
     int isService = bootInfo[0];
     isService = (unsigned char)(isService == 1);
-    if (isService==1) { DebugPrintf(lbl_802E9588); service=1; }
+    if (isService==1) { DebugPrintf("wake test mode\n"); service=1; }
     BootError error;
     memset(&error,0,24);
     int mode = 1;
@@ -618,7 +595,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     StrPcb_DrainInputBuffer(StrPcb_GetInstance());
     if (service==1) {
         *serviceMode=1;
-        DebugPrintf(lbl_802E9598);
+        DebugPrintf("enter test mode\n");
         SpriteHandle_InitSystem();
         return;
     }
@@ -628,7 +605,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         vblank_flag=0;
         g_vblankValue=1;
         g_bootDeviceCheck=0;
-        DebugPrintf(lbl_802E95AC);
+        DebugPrintf("no device check\n");
     } else g_bootDeviceCheck=1;
     SpriteHandle_InitSystem();
     if (g_bootDeviceCheck==1) {
@@ -645,7 +622,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
             Frame_UpdatePerFrameState();
             state=CardTaskManager_Tick(g_cardTaskManager);
             if (ServiceButton_Handler()==1) {
-                DebugPrintf(lbl_802E95C0);
+                DebugPrintf("wakeup:: jump to test mode\n");
                 state=3;
             }
         }
@@ -654,7 +631,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     CardTaskManager_Dtor(g_cardTaskManager,1);
     g_cardTaskManager=0;
     SpriteHandle_ResetAll();
-    DebugPrintf(lbl_802E95DC,DVDGetFSTLocation());
+    DebugPrintf("dvd location adrs %08x\n",DVDGetFSTLocation());
     for (;;) {
         BootState state=*AmSys_GetInfo();
         if (((unsigned char *)&state)[0x14] && ((unsigned char *)&state)[0x15]) break;
@@ -724,13 +701,13 @@ extern "C" int HeapStats_DumpForTag(const char *tag)
     int used;
     int count;
 
-    DebugPrintf(lbl_802E95F4);
+    DebugPrintf("------------------------------------\n");
     MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
     total /= 1024;
     used /= 1024;
-    DebugPrintf(lbl_802E961C, total, tag, (float)total / 1024.0f);
-    DebugPrintf(lbl_802E9634, used);
-    DebugPrintf(lbl_802E9644, count);
+    DebugPrintf("all   %d[kb] %f[Mb] %s\n", total, tag, (float)total / 1024.0f);
+    DebugPrintf("max   %d[kb]\n", used);
+    DebugPrintf("block %d\n", count);
     return 0;
 }
 
@@ -741,5 +718,10 @@ extern "C" int isJapanese(void)
 
 extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg)
 {
-    DebugPrintf(lbl_802E9650, lv, id, msg);
+    DebugPrintf("lv %d id %d msg:%s\n", lv, id, msg);
 }
+
+/* Three strings nothing in the linked program uses. */
+static const char lbl_802E9664[0x18] = "all alloc memory %d[kb]";
+static const char lbl_802E967C[0x18] = "max alloc memory %d[kb]";
+static const char lbl_802E9694[0x14] = "memory block     %d";
