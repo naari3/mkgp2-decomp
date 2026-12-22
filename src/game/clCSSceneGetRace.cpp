@@ -22,14 +22,14 @@ void clCSSceneGetRace::Update() {
     }
     switch (state) {
     case 0:
-        SpriteHandle_SetCornerAlpha(fade, (int)(lbl_806DB320 * (timer / lbl_806DB324)));
+        SpriteHandle_SetCornerAlpha(fade, (int)(255.0f * (timer / 30.0f)));
         if (timer >= 30) {
             state = 1;
             timer = 0;
         }
         break;
     case 1:
-        spr[0]->alpha = timer / lbl_806DB328;
+        spr[0]->alpha = timer / 20.0f;
         if (timer >= 20) {
             state = 2;
             timer = 0;
@@ -42,14 +42,17 @@ void clCSSceneGetRace::Update() {
         }
         break;
     case 3:
-        spr[0]->alpha = lbl_806DB32C - timer / lbl_806DB328;
+        spr[0]->alpha = 1.0f - timer / 20.0f;
         if (timer >= 20) {
             state = 4;
             timer = 0;
         }
         break;
     case 4:
-        SpriteHandle_SetCornerAlpha(fade, (int)lbl_806DB330);
+        {
+            float alpha = 0.0f;
+            SpriteHandle_SetCornerAlpha(fade, (int)alpha);
+        }
         if (timer >= 30) {
             done = 1;
         }
@@ -57,7 +60,7 @@ void clCSSceneGetRace::Update() {
     }
     timer++;
     if (spr[0]) {
-        Sprite_AdvanceAnim(spr[0], lbl_806DB334);
+        Sprite_AdvanceAnim(spr[0], 0.0165f);
     }
     obj->Tick();
     SpriteHandle_RecomputeCull(fade);
@@ -96,12 +99,12 @@ clCSSceneGetRace::clCSSceneGetRace() {
         state = 4;
         done = 1;
     }
-    Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, lbl_806DB340, lbl_806DB344);
-    spr[0]->alpha = lbl_806DB330;
+    Sprite_CreateOnce(&spr[0], &sBannerSprite, 1, 320.0f, 220.0f);
+    spr[0]->alpha = 0.0f;
     ResCtrl rc;
     rc.mode = 2;
-    rc.SetSize(lbl_806DB348, lbl_806DB34C);
-    rc.Show(lbl_806DB340, lbl_806DB350, lbl_806DB32C);
+    rc.SetSize(640.0f, 480.0f);
+    rc.Show(320.0f, 240.0f, 1.0f);
     rc.SetColor(0);
     fade = SpriteHandle_CreateDefault(&rc, 3);
 }
@@ -109,7 +112,6 @@ clCSSceneGetRace::clCSSceneGetRace() {
 void clCSSceneGetRace::Destroy() {
     delete this;
 }
-
 
 extern "C" clCSSceneGetRace *clCSSceneGetRace_Create(void) {
     return new clCSSceneGetRace;
