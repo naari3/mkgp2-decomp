@@ -508,26 +508,26 @@ char dspSlave[0x1EC0] = {
 };
 u16 dspSlaveLength = sizeof(dspSlave);
 
-/* File-local data is not split into this unit yet (src/game/autodata). */
-extern DSPTaskInfo dsp_task;
-extern u16 dram_image[4096];
+static DSPTaskInfo dsp_task ATTRIBUTE_ALIGN(32);
+static u16 dram_image[4096] ATTRIBUTE_ALIGN(32);
 
 #if MUSY_VERSION < MUSY_VERSION_CHECK(2, 0, 0) || MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 2)
 extern u8 *aramBase;
 extern u32 aramSize;
-extern SND_SOME_CALLBACK userCallback;
-extern u8 salAIBufferIndex;
-extern void *salAIBufferBase;
-extern volatile u32 salDspIsDone;
-extern volatile u32 salLogicIsWaiting;
-extern volatile u32 salLogicActive;
-extern volatile OSTick salLastTick;
-extern volatile u32 salDspInitIsDone;
+/* Tentative definitions: a C unit emits them last, in reverse order. */
+static SND_SOME_CALLBACK userCallback;
+static u8 salAIBufferIndex;
+static void *salAIBufferBase;
+static volatile u32 salDspIsDone;
+static volatile u32 salLogicIsWaiting;
+static volatile u32 salLogicActive;
+static volatile OSTick salLastTick;
+static volatile u32 salDspInitIsDone;
 #if MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 2)
-extern OSThreadQueue salWaitForDSPThreadQueue;
+static OSThreadQueue salWaitForDSPThreadQueue;
 #endif
-extern volatile u16 hwIrqLevel;
-extern volatile u32 oldState;
+static volatile u16 hwIrqLevel;
+static volatile u32 oldState;
 #else
 extern volatile u32 oldState;
 extern volatile u16 hwIrqLevel;
