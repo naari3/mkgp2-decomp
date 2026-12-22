@@ -1460,14 +1460,12 @@ game/SoundMgr_SE.c:
 	.text       start:0x800DFC9C end:0x800DFF34
 	.sdata2     start:0x806D5B98 end:0x806D5BB0
 
-game/autodata/sdata2_806D5BB0.c:
-	.sdata2     start:0x806D5BB0 end:0x806D5C60
-
 game/ItemObject_Tick.c:
 	extab       start:0x8000B4EC end:0x8000B54C
 	extabindex  start:0x80023C78 end:0x80023D08
 	.text       start:0x800DFF34 end:0x800E3C30
 	.data       start:0x80420808 end:0x80421004
+	.sdata2     start:0x806D5BB0 end:0x806D5C60
 
 game/ItemObject_Teresa.c:
 	extab       start:0x8000B54C end:0x8000B564
