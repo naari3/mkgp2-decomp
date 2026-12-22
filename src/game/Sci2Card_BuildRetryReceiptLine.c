@@ -12,7 +12,7 @@ C_REGION_BEGIN
 extern char lbl_806D3578[];
 extern char lbl_806D3580[];
 #include "game/speed_curves.h"
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317D44[12] = { 0x20, 0x20, 0x11, 0x25, 0x2D, 0x31, 0x31, 0x73, 0x14, 0x00, 0x00, 0x00 };
+static const unsigned char sScoreReceiptTitleFormat[12] = { 0x20, 0x20, 0x11, 0x25, 0x2D, 0x31, 0x31, 0x73, 0x14, 0x00, 0x00, 0x00 };
 static const char lbl_80317D50[] = "             %s %s";
 static const char lbl_80317D64[] = "                    %s";
 static const char lbl_80317D7C[] = "              %5d";
@@ -25,7 +25,7 @@ unsigned char line;
 unsigned char reserved[3];
 } ScoreReceiptFormat;
 static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
-    { (const char *)&Sci2Card_BuildRetryReceiptLine_rodata_80317D44, 0 },
+    { (const char *)&sScoreReceiptTitleFormat, 0 },
     { (const char *)&lbl_80317D50, 0 },
     { (const char *)&lbl_80317D64, 0 },
     { (const char *)&lbl_80317D7C, 0 },
@@ -37,7 +37,7 @@ static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
     { (const char *)&lbl_806D3580, 9 }
 };
 /* element type read off the values (all small integers), not from code */
-static const int Sci2Card_BuildItemGetReceiptLine_rodata_80317E00[67] = {
+static const int sReceiptClassedItems[67] = {
     60, 60, 61, 62, 70, 75, 80, 85,
     90, 95, 100, 101, 106, 63, 64, 71,
     76, 81, 86, 91, 96, 102, 102, 107,
@@ -48,27 +48,27 @@ static const int Sci2Card_BuildItemGetReceiptLine_rodata_80317E00[67] = {
     110, 111, 112, 113, 114, 115, 116, 117,
     118, 119, 120
 };
-static const unsigned int Sci2Card_BuildItemGetReceiptLine_rodata_80317F0C[12] = { 0x0000002E, 0x00000030, 0x00000033, 0x0000002F, 0x00000031, 0x00000032, 0x00000034, 0x00000035, 0x00000036, 0x00000039, 0x00000037, 0x00000038 };
-static const char Sci2Card_BuildRetryReceiptLine_rodata_80317F3C[28] = "%s%s%s個                 ";
-static const char Sci2Card_BuildRetryReceiptLine_rodata_80317F58[28] = "%s%s%s個 基本ｱｲﾃﾑｹﾞｯﾄ！  ";
-static const char Sci2Card_BuildRetryReceiptLine_rodata_80317F74[28] = "%s%s%s個 ｺﾞｰﾙﾄﾞｱｲﾃﾑｹﾞｯﾄ！";
-static const char Sci2Card_BuildRetryReceiptLine_rodata_80317F90[28] = "%s%s%s個 ﾌﾟﾗｽｱｲﾃﾑｹﾞｯﾄ！  ";
-static const char Sci2Card_BuildRetryReceiptLine_rodata_80317FAC[28] = "%s%s%s個 ｽﾍﾟｼｬﾙｱｲﾃﾑｹﾞｯﾄ！";
-static const char Sci2Card_BuildRetryReceiptLine_rodata_80317FC8[28] = "%s%s%s個 ☆残り%s個☆    ";
-static const char Sci2Card_BuildRetryReceiptLine_rodata_80317FE4[28] = "１１６個 ★ｱｲﾃﾑｺﾝﾌﾟﾘｰﾄ！ ";
-static const char Sci2Card_BuildRetryReceiptLine_rodata_80318000[28] = "%s%s%s個 ﾄﾘﾌﾟﾙｱｲﾃﾑｹﾞｯﾄ！ ";
-static const char lbl_8031801C[] = "%s%s%s                   ";
-static const char lbl_80318038[] = "%s%s%s Basic Item Get!   ";
-static const char lbl_80318054[] = "%s%s%s Gold Item Get!    ";
-static const char lbl_80318070[] = "%s%s%s Plus Item Get!    ";
-static const char lbl_8031808C[] = "%s%s%s SP Item Get!      ";
-static const char lbl_803180A8[] = "%s%s%s %s more left      ";
-static const char Sci2Card_BuildRetryReceiptLine_rodata_803180C4[28] = "１１６ item complete     ";
-static const char lbl_803180E0[28] = "%s%s%s triple item get   ";
-static const char lbl_803180FC[12] = "ＮＡＭＣＯ";
-static const char Sci2Card_BuildScoreReceiptLine_rodata_80318108[12] = "対戦レース";
-static const char lbl_80318114[12] = "TEST PRINT";
-static const char lbl_80318120[24] = "ＴＥＳＴ　ＰＲＩＮＴ";
+static const unsigned int sReceiptSpecialItems[12] = { 0x0000002E, 0x00000030, 0x00000033, 0x0000002F, 0x00000031, 0x00000032, 0x00000034, 0x00000035, 0x00000036, 0x00000039, 0x00000037, 0x00000038 };
+static const char sItemGetJa_Count[28] = "%s%s%s個                 ";
+static const char sItemGetJa_Basic[28] = "%s%s%s個 基本ｱｲﾃﾑｹﾞｯﾄ！  ";
+static const char sItemGetJa_Gold[28] = "%s%s%s個 ｺﾞｰﾙﾄﾞｱｲﾃﾑｹﾞｯﾄ！";
+static const char sItemGetJa_Plus[28] = "%s%s%s個 ﾌﾟﾗｽｱｲﾃﾑｹﾞｯﾄ！  ";
+static const char sItemGetJa_Special[28] = "%s%s%s個 ｽﾍﾟｼｬﾙｱｲﾃﾑｹﾞｯﾄ！";
+static const char sItemGetJa_Left[28] = "%s%s%s個 ☆残り%s個☆    ";
+static const char sItemGetJa_Complete[28] = "１１６個 ★ｱｲﾃﾑｺﾝﾌﾟﾘｰﾄ！ ";
+static const char sItemGetJa_Triple[28] = "%s%s%s個 ﾄﾘﾌﾟﾙｱｲﾃﾑｹﾞｯﾄ！ ";
+static const char sItemGetEn_Count[] = "%s%s%s                   ";
+static const char sItemGetEn_Basic[] = "%s%s%s Basic Item Get!   ";
+static const char sItemGetEn_Gold[] = "%s%s%s Gold Item Get!    ";
+static const char sItemGetEn_Plus[] = "%s%s%s Plus Item Get!    ";
+static const char sItemGetEn_Special[] = "%s%s%s SP Item Get!      ";
+static const char sItemGetEn_Left[] = "%s%s%s %s more left      ";
+static const char sItemGetEn_Complete[28] = "１１６ item complete     ";
+static const char sItemGetEn_Triple[28] = "%s%s%s triple item get   ";
+static const char sReceiptNamco[12] = "ＮＡＭＣＯ";
+static const char sReceiptVsRace[12] = "対戦レース";
+static const char sReceiptTestPrint[12] = "TEST PRINT";
+static const char sReceiptTestPrintJa[24] = "ＴＥＳＴ　ＰＲＩＮＴ";
 
 /* ItemGet receipt tables (.data 0x803FFDF0): defined before the first function so they precede the switch tables. */
 extern const char lbl_806D35D4[3];
@@ -87,10 +87,10 @@ extern const char *lbl_803FFDF0_p19[10] = {
 lbl_806D3594, lbl_806D3598, lbl_806D359C, lbl_806D35A0, lbl_806D35A4, lbl_806D35A8, lbl_806D35AC, lbl_806D35B0, lbl_806D35B4, lbl_806D35B8
 };
 static const char *sItemGetLinesJa[8] = {
-Sci2Card_BuildRetryReceiptLine_rodata_80317F3C, Sci2Card_BuildRetryReceiptLine_rodata_80317F58, Sci2Card_BuildRetryReceiptLine_rodata_80317F74, Sci2Card_BuildRetryReceiptLine_rodata_80317F90, Sci2Card_BuildRetryReceiptLine_rodata_80317FAC, Sci2Card_BuildRetryReceiptLine_rodata_80317FC8, Sci2Card_BuildRetryReceiptLine_rodata_80317FE4, Sci2Card_BuildRetryReceiptLine_rodata_80318000
+sItemGetJa_Count, sItemGetJa_Basic, sItemGetJa_Gold, sItemGetJa_Plus, sItemGetJa_Special, sItemGetJa_Left, sItemGetJa_Complete, sItemGetJa_Triple
 };
 static const char *sItemGetLinesEn[8] = {
-lbl_8031801C, lbl_80318038, lbl_80318054, lbl_80318070, lbl_8031808C, lbl_803180A8, Sci2Card_BuildRetryReceiptLine_rodata_803180C4, lbl_803180E0
+sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn_Special, sItemGetEn_Left, sItemGetEn_Complete, sItemGetEn_Triple
 };
 
 /* ==== game/Sci2Card_BuildRetryReceiptLine.c (0x80094d80) ==== */
@@ -280,7 +280,7 @@ const char *format;
 unsigned char rows;
 unsigned char reserved[3];
 } RetryReceiptFormat;
-static inline const char *Retry_WinLabel(void) { if (isJapanese() == 0) return (const char *)Sci2Card_BuildScoreReceiptLine_rodata_80318108; return lbl_806D35C8; }
+static inline const char *Retry_WinLabel(void) { if (isJapanese() == 0) return (const char *)sReceiptVsRace; return lbl_806D35C8; }
 static inline char *Retry_WinDigits(void)
 {
 char number[4];
@@ -311,7 +311,7 @@ memset(output, 0, 0x1400);
 switch (line) {
 case 0:
 memset(scratch, 0, 0x200) ;
-sprintf(output, sScoreReceiptFormats[line].format , (const char *)lbl_803180FC);
+sprintf(output, sScoreReceiptFormats[line].format , (const char *)sReceiptNamco);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, lbl_806D35BC) ;
 ++line;
@@ -361,14 +361,14 @@ break;
 case 5:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
-sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)lbl_80318114);
+sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)sReceiptTestPrint);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
 case 6:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
-sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)lbl_80318120);
+sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)sReceiptTestPrintJa);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35C4);
 ++line;
@@ -529,7 +529,7 @@ const char *label;
 const char *digits;
 const char *suffix;
 memset(row, 0, sizeof(row));
-label = isJapanese() == 0 ? Sci2Card_BuildScoreReceiptLine_rodata_80318108 : lbl_806D35C8;
+label = isJapanese() == 0 ? sReceiptVsRace : lbl_806D35C8;
 digits = Receipt_WinDigits();
 suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
 sprintf(row, sScoreReceiptFormats[line].format, label, digits, suffix);
@@ -1818,7 +1818,7 @@ signed char alias;
 int source = ItemAlias_DestToSource(item, (unsigned char *)&alias);
 int i;
 for (i = 0; i < 67; i++) {
-if (source == (*(const int (*)[67])&Sci2Card_BuildItemGetReceiptLine_rodata_80317E00)[i]) return (signed char)alias;
+if (source == (*(const int (*)[67])&sReceiptClassedItems)[i]) return (signed char)alias;
 }
 if (alias == 1) return 2;
 return -1;
@@ -1827,7 +1827,7 @@ static inline unsigned char Receipt_IsSpecialItem(int item)
 {
 int i;
 for (i = 0; i < 12; i++) {
-if (item == (*(const int (*)[12])&Sci2Card_BuildItemGetReceiptLine_rodata_80317F0C)[i]) return 1;
+if (item == (*(const int (*)[12])&sReceiptSpecialItems)[i]) return 1;
 }
 return 0;
 }
