@@ -1,6 +1,8 @@
 #ifndef NET_JOIN_PRIVATE_H
 #define NET_JOIN_PRIVATE_H
 
+#include "game/ChoicePanel.h"
+
 #include "game/sprite/Sprite.h"
 #include "game/types/clButtonLamp.h"
 /*
@@ -73,8 +75,6 @@ void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);
-void ChoicePanel_dtor(ChoicePanel *p, int flag);
-void ChoicePanel_Draw(ChoicePanel *p);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 void ResCtrl_Clear(ResCtrl *rc);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);

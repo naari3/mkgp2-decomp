@@ -3,6 +3,7 @@
  * the operator open the cleaning dialog and runs the card cleaning command.
  */
 
+#include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
@@ -41,11 +42,7 @@ InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);
-void ChoicePanel_dtor(ChoicePanel *dlg, int del);
-void ChoicePanel_Choose(ChoicePanel *dlg, int a, int b);
-void ChoicePanel_Close(ChoicePanel *dlg);
 void ChoicePanel_Update(ChoicePanel *dlg, int dir, unsigned char edge);
-void ChoicePanel_Draw(ChoicePanel *dlg);
 }
 
 #include "game/types/clFlowEntryBT.h"
