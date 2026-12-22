@@ -123,7 +123,6 @@ clMiyazaki::clMiyazaki(const char *s) {
 
 namespace view11 {
 extern "C++" {
-extern char __vt__10clMiyazaki[];
 void PcbLink_Destroy(void);
 void DbgMenu_CloseAll(void);
 void DbgConsole_Free(void);

@@ -29,8 +29,6 @@ extern "C" void *g_pacnModelName = (void *)kPacnModelFile;
 
 
 extern "C" {
-extern char __vt__12clPacnflower[];
-extern char __vt__16clMapEffectParts[];
 void Object_DtorWithGXSync(void *obj, int flag);
 void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);
