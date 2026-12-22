@@ -1,9 +1,10 @@
-/* Legacy card unpacking: the field-name pool and parameter tables
- * (.rodata 0x80315378..0x80317680), the v1 and v2 decoders, the checksum
- * check and the dispatcher. One TU: card_unpack_legacy_dispatch reaches the
- * card pack messages off this unit's .rodata base, and the v0/v1 field
- * schemas in .data name strings from the same pool. The decoders and the
- * checksum keep C linkage. */
+/* Legacy card unpacking: the parameter tables (.rodata 0x80315378..),
+ * the record schemas and their field names, the two decoders (v0 records
+ * through card_unpack_v1, v1 through CardSaveData_Parser), the checksum
+ * check and the dispatcher. One TU: the dispatcher reaches its messages off
+ * this unit's .rodata base, and the schemas' names share one string pool
+ * (-rostr; the names of 8 bytes or less are this unit's .sdata2). The
+ * decoders and the checksum keep C linkage. */
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
@@ -16,17 +17,163 @@ extern "C" {
 
 /* .data: the item list of each item variant (Items.cpp reads them), and
  * the header schema of the packed card record. */
-extern const char lbl_806D3440[8];
 int *g_variantItemTables[6] = {
     (int *)kVariantItems0, (int *)kVariantItems1,
     (int *)kVariantItems2, (int *)kVariantItems3,
     (int *)kVariantItems4, (int *)kVariantItems5,
 };
 struct BitpackEntry g_cardHeaderFields[3] = {
-    { lbl_803170FC, 8, 3, 0 },
-    { lbl_80317108, 8, 1, 0 },
-    { lbl_806D3440, 3, 1, 0 },
+    { "APP-CODE", 8, 3, 0 },
+    { "CHECKSUM", 8, 1, 0 },
+    { "VERSION", 3, 1, 0 },
 };
+
+/* The v0 and v1 record schemas. */
+BitpackEntry g_cardFieldsV0[55] = {
+    { "APP-CODE", 8, 3, 0 },
+    { "CHECKSUM", 8, 1, 0 },
+    { "VERSION", 3, 1, 0 },
+    { "LOCATION-TEST", 1, 1, 0 },
+    { "COUNTRY", 1, 1, 0 },
+    { "REMAIN", 6, 1, 0 },
+    { "UPDATE", 1, 1, 0 },
+    { "NAME", 8, 5, 0 },
+    { "CHARA", 4, 1, 0 },
+    { "TITLE", 8, 1, 0 },
+    { "TITLE-PARAM", 3, 1, 0 },
+    { "VOLUME", 3, 1, 0 },
+    { "URA", 1, 1, 0 },
+    { "WINS", 10, 1, 0 },
+    { "LOSE", 10, 1, 0 },
+    { "GET-ITEM-LIST", 1, 88, 0 },
+    { "LAST-GET-ITEM", 8, 1, 0 },
+    { "ITEMPACK-1", 7, 3, 0 },
+    { "ITEMPACK-2", 7, 3, 0 },
+    { "ITEMPACK-3", 7, 3, 0 },
+    { "RESULT-GP-MR", 1, 4, 0 },
+    { "RESULT-GP-DK", 1, 4, 0 },
+    { "RESULT-GP-WC", 1, 4, 0 },
+    { "RESULT-GP-PC", 1, 4, 0 },
+    { "RESULT-GP-KP", 1, 4, 0 },
+    { "RESULT-GP-RB", 1, 4, 0 },
+    { "GHOST-MR", 1, 4, 0 },
+    { "GHOST-DK", 1, 4, 0 },
+    { "GHOST-WC", 1, 4, 0 },
+    { "GHOST-PC", 1, 4, 0 },
+    { "GHOST-KP", 1, 4, 0 },
+    { "GHOST-RB", 1, 4, 0 },
+    { "WIN-GHOST-MR", 1, 4, 0 },
+    { "WIN-GHOST-DK", 1, 4, 0 },
+    { "WIN-GHOST-WC", 1, 4, 0 },
+    { "WIN-GHOST-PC", 1, 4, 0 },
+    { "WIN-GHOST-KP", 1, 4, 0 },
+    { "WIN-GHOST-RB", 1, 4, 0 },
+    { "RECORD-TA", 19, 6, 0 },
+    { "RECORD-STG", 3, 6, 0 },
+    { "RECORD-CRS", 1, 6, 0 },
+    { "RECORD-DIR", 1, 6, 0 },
+    { "MISS-GP", 1, 1, 0 },
+    { "BATTLE-WIN-MR-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-DK-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-WC-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-PC-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-KP-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-RB-TAG", 6, 1, 0 },
+    { "BATTLE-LOSE-MR-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-DK-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-WC-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-PC-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-KP-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-RB-TAG", 1, 1, 0 },
+};
+BitpackEntry g_cardFieldsV1[64] = {
+    { "APP-CODE", 8, 3, 0 },
+    { "CHECKSUM", 8, 1, 0 },
+    { "VERSION", 3, 1, 0 },
+    { "COUNTRY", 1, 1, 0 },
+    { "CAMERA-TAG", 1, 1, 0 },
+    { "REMAIN", 6, 1, 0 },
+    { "UPDATE", 1, 1, 0 },
+    { "NAME", 8, 5, 0 },
+    { "CHARA", 4, 1, 0 },
+    { "TITLE", 8, 1, 0 },
+    { "TITLE-PARAM", 3, 1, 0 },
+    { "VOLUME", 3, 1, 0 },
+    { "URA", 2, 1, 0 },
+    { "WINS", 10, 1, 0 },
+    { "LOSE", 10, 1, 0 },
+    { "GET-ITEM-LIST", 1, 100, 0 },
+    { "LAST-GET-ITEM", 8, 1, 0 },
+    { "ITEMPACK-1", 8, 3, 0 },
+    { "ITEMPACK-2", 8, 3, 0 },
+    { "RESULT-GP-MR", 1, 4, 0 },
+    { "RESULT-GP-DK", 1, 4, 0 },
+    { "RESULT-GP-WC", 1, 4, 0 },
+    { "RESULT-GP-PC", 1, 4, 0 },
+    { "RESULT-GP-KP", 1, 4, 0 },
+    { "RESULT-GP-RB", 1, 4, 0 },
+    { "GHOST-MR", 1, 4, 0 },
+    { "GHOST-DK", 1, 4, 0 },
+    { "GHOST-WC", 1, 4, 0 },
+    { "GHOST-PC", 1, 4, 0 },
+    { "GHOST-KP", 1, 4, 0 },
+    { "GHOST-RB", 1, 4, 0 },
+    { "WIN-GHOST-MR", 1, 4, 0 },
+    { "WIN-GHOST-DK", 1, 4, 0 },
+    { "WIN-GHOST-WC", 1, 4, 0 },
+    { "WIN-GHOST-PC", 1, 4, 0 },
+    { "WIN-GHOST-KP", 1, 4, 0 },
+    { "WIN-GHOST-RB", 1, 4, 0 },
+    { "RECORD-TA", 19, 4, 0 },
+    { "RECORD-STG", 3, 4, 0 },
+    { "RECORD-CRS", 1, 4, 0 },
+    { "RECORD-DIR", 1, 4, 0 },
+    { "RECORD-CLASS", 1, 4, 0 },
+    { "MISS-GP", 1, 1, 0 },
+    { "BATTLE-WIN-MR-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-DK-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-WC-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-PC-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-KP-TAG", 6, 1, 0 },
+    { "BATTLE-WIN-RB-TAG", 6, 1, 0 },
+    { "BATTLE-LOSE-MR-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-DK-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-WC-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-PC-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-KP-TAG", 1, 1, 0 },
+    { "BATTLE-LOSE-RB-TAG", 1, 1, 0 },
+    { "PLAYCOUNT-TAG", 6, 1, 0 },
+    { "PLAY-SUNDAYCOUNT-TAG", 6, 1, 0 },
+    { "ITEMPACK-LAST-TAG", 1, 1, 0 },
+    { "TA-RECORD-TA", 19, 1, 0 },
+    { "TA-RECORD-STG", 3, 1, 0 },
+    { "TA-RECORD-CRS", 1, 1, 0 },
+    { "TA-RECORD-DIR", 1, 1, 0 },
+    { "TITLE-PARAM2", 1, 1, 0 },
+    { "TA-RECORD-CLASS", 1, 1, 0 },
+};
+
+
+/* The field-name lists the decoder walks. */
+static const char *const kCupResultFields[6] = {
+    "RESULT-GP-MR", "RESULT-GP-DK", "RESULT-GP-WC", "RESULT-GP-PC", "RESULT-GP-KP", "RESULT-GP-RB"
+};
+static const char *const kGhostFields[6] = {
+    "GHOST-MR", "GHOST-DK", "GHOST-WC", "GHOST-PC", "GHOST-KP", "GHOST-RB"
+};
+static const char *const kWinGhostFields[6] = {
+    "WIN-GHOST-MR", "WIN-GHOST-DK", "WIN-GHOST-WC", "WIN-GHOST-PC", "WIN-GHOST-KP", "WIN-GHOST-RB"
+};
+static const char *const kCupResultCgFields[6] = {
+    "RESULT-CG-MR", "RESULT-CG-DK", "RESULT-CG-WC", "RESULT-CG-PC", "RESULT-CG-KP", "RESULT-CG-RB"
+};
+static const char *const kBattleTagFields[12] = {
+    "BATTLE-WIN-MR-TAG", "BATTLE-LOSE-MR-TAG", "BATTLE-WIN-DK-TAG", "BATTLE-LOSE-DK-TAG",
+    "BATTLE-WIN-WC-TAG", "BATTLE-LOSE-WC-TAG", "BATTLE-WIN-PC-TAG", "BATTLE-LOSE-PC-TAG",
+    "BATTLE-WIN-KP-TAG", "BATTLE-LOSE-KP-TAG", "BATTLE-WIN-RB-TAG", "BATTLE-LOSE-RB-TAG"
+};
+static const char *const kItemPackFields[2] = { "ITEMPACK-1", "ITEMPACK-2" };
+static const signed char kAppCode[3] = { 'M', 'K', 'A' };
 
 /* Legacy card decoder: fills a LegacyCardData from the bitpack. The row
  * loops keep their byte pointers (a typed dest->gpResult[g][i] loop gives a
@@ -36,11 +183,6 @@ extern void *memset(void *, int, unsigned int);
 extern u16 CardChar_ToSjis(u16);
 extern u8 NameCheck_CardName(u16 *);
 extern int g_characterId;
-extern const char lbl_806D3448[8], lbl_806D3450[7], lbl_806D3458[7];
-extern const char lbl_806D3460[5], lbl_806D3468[6], lbl_806D3470[6];
-extern const char lbl_806D3478[7], lbl_806D3480[4], lbl_806D3484[5], lbl_806D348C[5];
-extern const char lbl_806D3494[8];
-extern const char *const lbl_806D349C[2];
 
 /* `flag` is declared before `progress` so that, with copy propagation off,
  * the loaded word keeps its own low-numbered register and `progress` is
@@ -93,31 +235,31 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     int cupIndex;
     int i;
     const CardUnlockRule *rule;
-    bitpack_read_field_by_name(pack, lbl_806D3448, &locale, 0);
+    bitpack_read_field_by_name(pack, "COUNTRY", &locale, 0);
     if (locale != isJapanese()) return 0;
     memset(dest, 0, 12);
     for (nameIndex = 0, cardName = dest->name; nameIndex < 5; nameIndex++, cardName++) {
-        bitpack_read_field_by_name(pack, lbl_806D3460, &name, nameIndex);
+        bitpack_read_field_by_name(pack, "NAME", &name, nameIndex);
         *cardName = CardChar_ToSjis((u8)name);
     }
     if (NameCheck_CardName(dest->name) == 1) {
-        DebugPrintf((const char *)lbl_80317544);
+        DebugPrintf("bad name string\n");
         return 0;
     }
-    bitpack_read_field_by_name(pack, lbl_806D3468, &value, 0); dest->chara = value;
-    bitpack_read_field_by_name(pack, lbl_806D3470, &value, 0); dest->title = value;
-    bitpack_read_field_by_name(pack, (const char *)lbl_80317124, &value, 0); dest->titleParam = value;
-    bitpack_read_field_by_name(pack, (const char *)lbl_80317434, &value, 0); dest->titleParam |= (value << 3) & 8;
-    bitpack_read_field_by_name(pack, lbl_806D3478, &value, 0); dest->volume = value;
-    bitpack_read_field_by_name(pack, (const char *)lbl_80317140, &value, 0); dest->lastGetItem = value;
-    bitpack_read_field_by_name(pack, lbl_806D3480, &value, 0); dest->ura = value;
-    bitpack_read_field_by_name(pack, lbl_806D3484, &value, 0); dest->wins = value;
-    bitpack_read_field_by_name(pack, lbl_806D348C, &value, 0); dest->losses = value;
-    bitpack_read_field_by_name(pack, lbl_806D3450, &value, 0); dest->remain = value;
-    bitpack_read_field_by_name(pack, lbl_806D3458, &value, 0); dest->update = value != 0;
-    bitpack_read_field_by_name(pack, (const char *)lbl_8031739C, &value, 0); dest->camera = value != 0;
+    bitpack_read_field_by_name(pack, "CHARA", &value, 0); dest->chara = value;
+    bitpack_read_field_by_name(pack, "TITLE", &value, 0); dest->title = value;
+    bitpack_read_field_by_name(pack, "TITLE-PARAM", &value, 0); dest->titleParam = value;
+    bitpack_read_field_by_name(pack, "TITLE-PARAM2", &value, 0); dest->titleParam |= (value << 3) & 8;
+    bitpack_read_field_by_name(pack, "VOLUME", &value, 0); dest->volume = value;
+    bitpack_read_field_by_name(pack, "LAST-GET-ITEM", &value, 0); dest->lastGetItem = value;
+    bitpack_read_field_by_name(pack, "URA", &value, 0); dest->ura = value;
+    bitpack_read_field_by_name(pack, "WINS", &value, 0); dest->wins = value;
+    bitpack_read_field_by_name(pack, "LOSE", &value, 0); dest->losses = value;
+    bitpack_read_field_by_name(pack, "REMAIN", &value, 0); dest->remain = value;
+    bitpack_read_field_by_name(pack, "UPDATE", &value, 0); dest->update = value != 0;
+    bitpack_read_field_by_name(pack, "CAMERA-TAG", &value, 0); dest->camera = value != 0;
     cupRow = (u8 *)dest;
-    cupFields = lbl_80317454;
+    cupFields = kCupResultFields;
     for (cupGroup = 0; cupGroup < 6; cupRow += 4, cupGroup++, cupFields++) {
         for (cupIndex = 0, cupCursor = cupRow; cupIndex < 4; cupIndex++, cupCursor++) {
             bitpack_read_field_by_name(pack, *cupFields, &cupRank, cupIndex);
@@ -131,20 +273,20 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         u8 *cursor;
         const char *const *fields;
     for (i = 0, row = (u8 *)dest; i < 4; i++, row += 4) {
-        bitpack_read_field_by_name(pack, (const char *)lbl_8031727C, &rank, i);
-        bitpack_read_field_by_name(pack, (const char *)lbl_80317288, &wins, i);
-        bitpack_read_field_by_name(pack, (const char *)lbl_80317294, &cleared, i);
-        bitpack_read_field_by_name(pack, (const char *)lbl_803172A0, &visited, i);
-        bitpack_read_field_by_name(pack, (const char *)lbl_803173A8, &award, i);
+        bitpack_read_field_by_name(pack, "RECORD-TA", &rank, i);
+        bitpack_read_field_by_name(pack, "RECORD-STG", &wins, i);
+        bitpack_read_field_by_name(pack, "RECORD-CRS", &cleared, i);
+        bitpack_read_field_by_name(pack, "RECORD-DIR", &visited, i);
+        bitpack_read_field_by_name(pack, "RECORD-CLASS", &award, i);
         StoreCardRaceResult(row + 0x4C /* recordTa */, dest->recordStg + i,
             &rank, &wins, &cleared, &visited, &award);
     }
     }
-    bitpack_read_field_by_name(pack, (const char *)lbl_803173F4, &rank, 0);
-    bitpack_read_field_by_name(pack, (const char *)lbl_80317404, &wins, 0);
-    bitpack_read_field_by_name(pack, (const char *)lbl_80317414, &cleared, 0);
-    bitpack_read_field_by_name(pack, (const char *)lbl_80317424, &visited, 0);
-    bitpack_read_field_by_name(pack, (const char *)lbl_80317444, &award, 0);
+    bitpack_read_field_by_name(pack, "TA-RECORD-TA", &rank, 0);
+    bitpack_read_field_by_name(pack, "TA-RECORD-STG", &wins, 0);
+    bitpack_read_field_by_name(pack, "TA-RECORD-CRS", &cleared, 0);
+    bitpack_read_field_by_name(pack, "TA-RECORD-DIR", &visited, 0);
+    bitpack_read_field_by_name(pack, "TA-RECORD-CLASS", &award, 0);
     StoreCardTotalResult((u8 *)&dest->taRecordTa, &rank, &wins, &cleared, &visited, &award);
     {
         unsigned int group;
@@ -152,7 +294,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         u8 *cursor, *row;
         const char *const *fields;
     row = (u8 *)dest;
-    fields = lbl_80317484;
+    fields = kWinGhostFields;
     for (group = 0; group < 6; row += 4, group++, fields++) {
         for (i = 0, cursor = row; i < 4; i++, cursor++) {
             bitpack_read_field_by_name(pack, *fields, &grid, i);
@@ -166,7 +308,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         u8 *cursor, *row;
         const char *const *fields;
     row = (u8 *)dest;
-    fields = lbl_8031746C;
+    fields = kGhostFields;
     for (group = 0; group < 6; row += 4, group++, fields++) {
         extra = 0;
         cursor = row;
@@ -180,7 +322,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     {
     int unlockIndex;
     for (unlockIndex = 0; unlockIndex < 100; unlockIndex++) {
-        bitpack_read_field_by_name(pack, (const char *)lbl_80317130, &unlock, unlockIndex);
+        bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &unlock, unlockIndex);
         dest->getItemList[unlockIndex] = unlock != 0;
     }
     }
@@ -198,7 +340,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         u8 *cursor, *row;
         int j;
     row = (u8 *)dest;
-    for (group = 0, fields = lbl_806D349C; group < 2; row += 12, group++, fields++) {
+    for (group = 0, fields = kItemPackFields; group < 2; row += 12, group++, fields++) {
         counter = 0;
         cursor = row;
         for (j = 0; j < 3; j++, cursor += 4) {
@@ -208,11 +350,11 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     }
     }
     enabled = 0;
-    bitpack_read_field_by_name(pack, lbl_806D3494, &enabled, 0);
+    bitpack_read_field_by_name(pack, "MISS-GP", &enabled, 0);
     dest->missGp = enabled != 0;
     {
     unsigned int group;
-    fields = lbl_80317514;
+    fields = kBattleTagFields;
     for (group = 0; group < 6; group++, fields += 2) {
         selection = 0; selectedFlag = 0;
         bitpack_read_field_by_name(pack, fields[0], &selection, 0);
@@ -222,11 +364,11 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     }
     }
     mileage = 0;
-    bitpack_read_field_by_name(pack, (const char *)lbl_803173B8, &mileage, 0); dest->playCount = mileage;
-    bitpack_read_field_by_name(pack, (const char *)lbl_803173C8, &mileage, 0); dest->playSundayCount = mileage;
+    bitpack_read_field_by_name(pack, "PLAYCOUNT-TAG", &mileage, 0); dest->playCount = mileage;
+    bitpack_read_field_by_name(pack, "PLAY-SUNDAYCOUNT-TAG", &mileage, 0); dest->playSundayCount = mileage;
     dest->playTotal = dest->playSundayCount + dest->playCount;
     total = 0;
-    bitpack_read_field_by_name(pack, (const char *)lbl_803173E0, &total, 0); dest->itemPackLast = total;
+    bitpack_read_field_by_name(pack, "ITEMPACK-LAST-TAG", &total, 0); dest->itemPackLast = total;
     if (publish == 1) g_characterId = dest->chara;
     return 1;
 }
@@ -240,14 +382,6 @@ extern u8 NameCheck_CardName(u16 *name);
 extern int g_characterId;
 
 /* Sizes are the actual symbols.txt string extents, not guessed SDA hints. */
-extern const char lbl_806D3448[8];
-extern const char lbl_806D3450[7];
-extern const char lbl_806D3458[7];
-extern const char lbl_806D3460[5];
-extern const char lbl_806D3468[6];
-extern const char lbl_806D3478[7];
-extern const char lbl_806D3484[5];
-extern const char lbl_806D348C[5];
 
 u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
 {
@@ -262,7 +396,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
     int i;
     int unlock_index;
 
-    bitpack_read_field_by_name(pack, lbl_806D3448, &locale, 0);
+    bitpack_read_field_by_name(pack, "COUNTRY", &locale, 0);
     if (locale != isJapanese()) {
         return 0;
     }
@@ -270,31 +404,31 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
     i = 0;
     cursor = dest->name;
     for (; i < 5; i++, cursor++) {
-        bitpack_read_field_by_name(pack, lbl_806D3460, &name_value, i);
+        bitpack_read_field_by_name(pack, "NAME", &name_value, i);
         *cursor = CardChar_ToSjis((u8)name_value);
     }
     if (NameCheck_CardName(dest->name) == 1) {
-        DebugPrintf(lbl_80317544);
+        DebugPrintf("bad name string\n");
         return 0;
     }
 
-    bitpack_read_field_by_name(pack, lbl_806D3468, &value, 0);
+    bitpack_read_field_by_name(pack, "CHARA", &value, 0);
     dest->chara = value;
     dest->title = 0xFF;
     dest->titleParam = 0;
-    bitpack_read_field_by_name(pack, lbl_806D3478, &value, 0);
+    bitpack_read_field_by_name(pack, "VOLUME", &value, 0);
     dest->volume = value;
-    bitpack_read_field_by_name(pack, lbl_806D3484, &value, 0);
+    bitpack_read_field_by_name(pack, "WINS", &value, 0);
     dest->wins = value;
-    bitpack_read_field_by_name(pack, lbl_806D348C, &value, 0);
+    bitpack_read_field_by_name(pack, "LOSE", &value, 0);
     dest->losses = value;
-    bitpack_read_field_by_name(pack, lbl_806D3450, &value, 0);
+    bitpack_read_field_by_name(pack, "REMAIN", &value, 0);
     dest->remain = value;
-    bitpack_read_field_by_name(pack, lbl_806D3458, &value, 0);
+    bitpack_read_field_by_name(pack, "UPDATE", &value, 0);
     dest->update = value != 0;
     flag_value = 0;
     for (unlock_index = 0; unlock_index < 100; unlock_index++) {
-        bitpack_read_field_by_name(pack, lbl_80317130, &flag_value, unlock_index);
+        bitpack_read_field_by_name(pack, "GET-ITEM-LIST", &flag_value, unlock_index);
         if (flag_value == 1) {
             if (unlock_index == 0) flag0 = 1;
             if (unlock_index == 1) flag1 = 1;
@@ -315,10 +449,6 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
 
 /* Packed card integrity check; the first argument is unused by this format. */
 extern void bitpack_write_field(void *, u32, const char *, int);
-extern const signed char lbl_806D34A4[3];
-extern const char lbl_806D34A8[3];
-extern const char lbl_806D34AC[2];
-extern const char lbl_806D3440[8];
 
 int Card_VerifyChecksum(void *unused, u8 *raw)
 {
@@ -334,511 +464,31 @@ int Card_VerifyChecksum(void *unused, u8 *raw)
     p = raw;
     checksum = 0;
     sum = 0;
-    bitpack_read_field_by_name(&pack, lbl_80317108, &checksum, 0);
-    bitpack_write_field(&pack, 0, lbl_80317108, 0);
+    bitpack_read_field_by_name(&pack, "CHECKSUM", &checksum, 0);
+    bitpack_write_field(&pack, 0, "CHECKSUM", 0);
     for (i = 0; i < 0x45; i++) {
         sum += *p++;
     }
-    bitpack_write_field(&pack, checksum, lbl_80317108, 0);
-    DebugPrintf(lbl_80317558, sum &= 0xFF, checksum);
+    bitpack_write_field(&pack, checksum, "CHECKSUM", 0);
+    DebugPrintf("checksum calc %d backup %d\n", sum &= 0xFF, checksum);
     if (sum != checksum) {
-        DebugPrintf(lbl_80317574);
+        DebugPrintf("check sum error\n");
         return -1;
     }
-    DebugPrintf(lbl_80317588);
+    DebugPrintf("app code ");
     for (j = 0; j < 3; j++) {
-        bitpack_read_field_by_name(&pack, lbl_803170FC, &signature, j);
-        DebugPrintf(lbl_806D34A8, signature);
-        if (lbl_806D34A4[j] != signature) return -1;
+        bitpack_read_field_by_name(&pack, "APP-CODE", &signature, j);
+        DebugPrintf("%c", signature);
+        if (kAppCode[j] != signature) return -1;
     }
-    DebugPrintf(lbl_806D34AC);
+    DebugPrintf("\n");
     version = -1;
-    bitpack_read_field_by_name(&pack, lbl_806D3440, &version, 0);
-    DebugPrintf(lbl_80317594, version);
+    bitpack_read_field_by_name(&pack, "VERSION", &version, 0);
+    DebugPrintf("version %d\n", version);
     return version;
 }
 }
 
-extern "C" void *g_cardFieldsV0[220] = {
-    (void *)&lbl_803170FC,
-    (void *)0x8,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_80317108,
-    (void *)0x8,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3440,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317114,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3448,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3450,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3458,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3460,
-    (void *)0x8,
-    (void *)0x5,
-    (void *)0x0,
-    (void *)&lbl_806D3468,
-    (void *)0x4,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3470,
-    (void *)0x8,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317124,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3478,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3480,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3484,
-    (void *)0xA,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D348C,
-    (void *)0xA,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317130,
-    (void *)0x1,
-    (void *)0x58,
-    (void *)0x0,
-    (void *)&lbl_80317140,
-    (void *)0x8,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317150,
-    (void *)0x7,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8031715C,
-    (void *)0x7,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_80317168,
-    (void *)0x7,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_80317174,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317184,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317194,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171A4,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171B4,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171C4,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171D4,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171E0,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171EC,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171F8,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317204,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317210,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031721C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031722C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031723C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031724C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031725C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031726C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031727C,
-    (void *)0x13,
-    (void *)0x6,
-    (void *)0x0,
-    (void *)&lbl_80317288,
-    (void *)0x3,
-    (void *)0x6,
-    (void *)0x0,
-    (void *)&lbl_80317294,
-    (void *)0x1,
-    (void *)0x6,
-    (void *)0x0,
-    (void *)&lbl_803172A0,
-    (void *)0x1,
-    (void *)0x6,
-    (void *)0x0,
-    (void *)&lbl_806D3494,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172AC,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172C0,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172D4,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172E8,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172FC,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317310,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317324,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317338,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_8031734C,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317360,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317374,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317388,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0
-};
-extern "C" void *g_cardFieldsV1[256] = {
-    (void *)&lbl_803170FC,
-    (void *)0x8,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_80317108,
-    (void *)0x8,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3440,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3448,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_8031739C,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3450,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3458,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3460,
-    (void *)0x8,
-    (void *)0x5,
-    (void *)0x0,
-    (void *)&lbl_806D3468,
-    (void *)0x4,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3470,
-    (void *)0x8,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317124,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3478,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3480,
-    (void *)0x2,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D3484,
-    (void *)0xA,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_806D348C,
-    (void *)0xA,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317130,
-    (void *)0x1,
-    (void *)0x64,
-    (void *)0x0,
-    (void *)&lbl_80317140,
-    (void *)0x8,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317150,
-    (void *)0x8,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_8031715C,
-    (void *)0x8,
-    (void *)0x3,
-    (void *)0x0,
-    (void *)&lbl_80317174,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317184,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317194,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171A4,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171B4,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171C4,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171D4,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171E0,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171EC,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803171F8,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317204,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317210,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031721C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031722C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031723C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031724C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031725C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031726C,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_8031727C,
-    (void *)0x13,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317288,
-    (void *)0x3,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_80317294,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803172A0,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_803173A8,
-    (void *)0x1,
-    (void *)0x4,
-    (void *)0x0,
-    (void *)&lbl_806D3494,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172AC,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172C0,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172D4,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172E8,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803172FC,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317310,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317324,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317338,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_8031734C,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317360,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317374,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317388,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803173B8,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803173C8,
-    (void *)0x6,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803173E0,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_803173F4,
-    (void *)0x13,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317404,
-    (void *)0x3,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317414,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317424,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317434,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0,
-    (void *)&lbl_80317444,
-    (void *)0x1,
-    (void *)0x1,
-    (void *)0x0
-};
 /* Legacy card dispatch with native new-expression cleanup.
  * Keep usage queries as call arguments for right-to-left evaluation. */
 extern "C" {

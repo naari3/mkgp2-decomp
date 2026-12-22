@@ -801,7 +801,7 @@ game/CardPrinterChecker_States.c:
 	.sdata2     start:0x806D33A8 end:0x806D33D8
 
 game/autodata/sdata2_806D33D8.c:
-	.sdata2     start:0x806D33D8 end:0x806D34B0
+	.sdata2     start:0x806D33D8 end:0x806D3440
 
 game/CardTaskPrintJob_IsRunning_Thunk.cpp:
 	extab       start:0x80009310 end:0x80009318
@@ -840,6 +840,7 @@ game/CardSaveData_Parser.cpp:
 	.text       start:0x8008FA2C end:0x80090848
 	.rodata     start:0x80315378 end:0x80317680
 	.data       start:0x803FED28 end:0x803FF4E0
+	.sdata2     start:0x806D3440 end:0x806D34B0
 
 game/Items.cpp:
 	extab       start:0x800093B0 end:0x800093B8
