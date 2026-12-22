@@ -58,35 +58,26 @@ extern "C" const void *const kTrk_YIA_booB_a_ga_a[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E5FF8[] = "YIA_booB_a_boo_joint";
-extern "C" const char lbl_803E6010[] = "YIA_booB_a_ef_a_joint";
-extern "C" const char lbl_803E6028[] = "YIA_booB_a_ef_b_joint";
-extern "C" const char lbl_803E6040[] = "YIA_booB_a_ga_a_joint";
 extern "C" const void *const kAnim_YIA_booB_a_Tracks[10] = {
-    (void *)&lbl_803E5FF8,
+    (void *)"YIA_booB_a_boo_joint",
     (void *)&kTrk_YIA_booB_a_boo,
-    (void *)&lbl_803E6010,
+    (void *)"YIA_booB_a_ef_a_joint",
     (void *)&kTrk_YIA_booB_a_ef_a,
-    (void *)&lbl_803E6028,
+    (void *)"YIA_booB_a_ef_b_joint",
     (void *)&kTrk_YIA_booB_a_ef_b,
-    (void *)&lbl_803E6040,
+    (void *)"YIA_booB_a_ga_a_joint",
     (void *)&kTrk_YIA_booB_a_ga_a,
     (void *)0x0,
     (void *)&kTrk_None
 };
 extern "C" const char lbl_803E6080[] = "YIA_booB_a_ga_joint";
-extern "C" const char lbl_803E6094[] = "YIA_booB_a_ga_nullA_joint";
-extern "C" const char lbl_803E60B0[] = "YIA_booB_a_ga_nullB_joint";
-extern "C" const char lbl_803E60CC[] = "YIA_booB_a_ga_nullC_joint";
-extern "C" const char lbl_803E60E8[] = "YIA_booB_a_ga_nullD_joint";
-extern "C" const char lbl_803E6104[] = "YIA_booB_a_ga_nullE_joint";
 extern "C" const void *const kChildren_YIA_booB_a_ga[7] = {
     (void *)&lbl_803E6080,
-    (void *)&lbl_803E6094,
-    (void *)&lbl_803E60B0,
-    (void *)&lbl_803E60CC,
-    (void *)&lbl_803E60E8,
-    (void *)&lbl_803E6104,
+    (void *)"YIA_booB_a_ga_nullA_joint",
+    (void *)"YIA_booB_a_ga_nullB_joint",
+    (void *)"YIA_booB_a_ga_nullC_joint",
+    (void *)"YIA_booB_a_ga_nullD_joint",
+    (void *)"YIA_booB_a_ga_nullE_joint",
     (void *)0x0
 };
 extern "C" const void *const kAnim_YIA_booB_a_Children[4] = {
@@ -119,57 +110,40 @@ extern "C" const void *const kTrk_YIA_booB_b_t[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E61C4[] = "YIA_booB_b_t_a_joint";
-extern "C" const char lbl_803E61DC[] = "YIA_booB_b_t_b_joint";
-extern "C" const char lbl_803E61F4[] = "YIA_booB_b_t_c_joint";
-extern "C" const char lbl_803E620C[] = "YIA_booB_b_t_d_joint";
-extern "C" const char lbl_803E6224[] = "YIA_booB_b_t_e_joint";
-extern "C" const char lbl_803E623C[] = "YIA_booB_b_t_f_joint";
-extern "C" const char lbl_803E6254[] = "YIA_booB_b_t_joint";
-extern "C" const char lbl_803E6268[] = "YIA_booB_b_ef_a_joint";
-extern "C" const char lbl_803E6280[] = "YIA_booB_b_ef_b_joint";
-extern "C" const char lbl_803E6298[] = "YIA_booB_b_ga_a_joint";
 extern "C" const void *const kAnim_YIA_booB_b_Tracks[22] = {
-    (void *)&lbl_803E61C4,
+    (void *)"YIA_booB_b_t_a_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E61DC,
+    (void *)"YIA_booB_b_t_b_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E61F4,
+    (void *)"YIA_booB_b_t_c_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E620C,
+    (void *)"YIA_booB_b_t_d_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E6224,
+    (void *)"YIA_booB_b_t_e_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E623C,
+    (void *)"YIA_booB_b_t_f_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E6254,
+    (void *)"YIA_booB_b_t_joint",
     (void *)&kTrk_YIA_booB_b_t,
-    (void *)&lbl_803E6268,
+    (void *)"YIA_booB_b_ef_a_joint",
     (void *)&kTrk_YIA_booB_a_ef_a,
-    (void *)&lbl_803E6280,
+    (void *)"YIA_booB_b_ef_b_joint",
     (void *)&kTrk_YIA_booB_a_ef_b,
-    (void *)&lbl_803E6298,
+    (void *)"YIA_booB_b_ga_a_joint",
     (void *)&kTrk_YIA_booB_a_ga_a,
     (void *)0x0,
     (void *)&kTrk_None
 };
 extern "C" const char lbl_803E6308[] = "YIA_booB_b_ga_joint";
-extern "C" const char lbl_803E631C[] = "YIA_booB_b_ga_nullA_joint";
-extern "C" const char lbl_803E6338[] = "YIA_booB_b_ga_nullB_joint";
-extern "C" const char lbl_803E6354[] = "YIA_booB_b_ga_nullC_joint";
-extern "C" const char lbl_803E6370[] = "YIA_booB_b_ga_nullD_joint";
-extern "C" const char lbl_803E638C[] = "YIA_booB_b_ga_nullE_joint";
-extern "C" const char lbl_803E63A8[] = "YIA_booB_b_ga_nullF_joint";
-extern "C" const char lbl_803E63C4[] = "YIA_booB_b_ga_nullG_joint";
 extern "C" const void *const kChildren_YIA_booB_b_ga[9] = {
     (void *)&lbl_803E6308,
-    (void *)&lbl_803E631C,
-    (void *)&lbl_803E6338,
-    (void *)&lbl_803E6354,
-    (void *)&lbl_803E6370,
-    (void *)&lbl_803E638C,
-    (void *)&lbl_803E63A8,
-    (void *)&lbl_803E63C4,
+    (void *)"YIA_booB_b_ga_nullA_joint",
+    (void *)"YIA_booB_b_ga_nullB_joint",
+    (void *)"YIA_booB_b_ga_nullC_joint",
+    (void *)"YIA_booB_b_ga_nullD_joint",
+    (void *)"YIA_booB_b_ga_nullE_joint",
+    (void *)"YIA_booB_b_ga_nullF_joint",
+    (void *)"YIA_booB_b_ga_nullG_joint",
     (void *)0x0
 };
 extern "C" const void *const kAnim_YIA_booB_b_Children[4] = {
@@ -190,68 +164,46 @@ extern "C" const void *const kTrk_YIA_booB_c_ef_b[9] = {
     (void *)0x0,
     (void *)&kTrk_YIA_booB_a_ef_a_sz
 };
-extern "C" const char lbl_803E6478[] = "YIA_booB_c_boo_joint";
-extern "C" const char lbl_803E6490[] = "YIA_booB_c_t_a_joint";
-extern "C" const char lbl_803E64A8[] = "YIA_booB_c_t_b_joint";
-extern "C" const char lbl_803E64C0[] = "YIA_booB_c_t_c_joint";
-extern "C" const char lbl_803E64D8[] = "YIA_booB_c_t_d_joint";
-extern "C" const char lbl_803E64F0[] = "YIA_booB_c_t_e_joint";
-extern "C" const char lbl_803E6508[] = "YIA_booB_c_t_f_joint";
-extern "C" const char lbl_803E6520[] = "YIA_booB_c_t_joint";
-extern "C" const char lbl_803E6534[] = "YIA_booB_c_ef_a_joint";
-extern "C" const char lbl_803E654C[] = "YIA_booB_c_ef_b_joint";
-extern "C" const char lbl_803E6564[] = "YIA_booB_c_ga_a_joint";
 extern "C" const void *const kAnim_YIA_booB_c_Tracks[24] = {
-    (void *)&lbl_803E6478,
+    (void *)"YIA_booB_c_boo_joint",
     (void *)&kTrk_YIA_booB_a_boo,
-    (void *)&lbl_803E6490,
+    (void *)"YIA_booB_c_t_a_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E64A8,
+    (void *)"YIA_booB_c_t_b_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E64C0,
+    (void *)"YIA_booB_c_t_c_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E64D8,
+    (void *)"YIA_booB_c_t_d_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E64F0,
+    (void *)"YIA_booB_c_t_e_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E6508,
+    (void *)"YIA_booB_c_t_f_joint",
     (void *)&kTrk_YIA_booB_b_t_a,
-    (void *)&lbl_803E6520,
+    (void *)"YIA_booB_c_t_joint",
     (void *)&kTrk_YIA_booB_b_t,
-    (void *)&lbl_803E6534,
+    (void *)"YIA_booB_c_ef_a_joint",
     (void *)&kTrk_YIA_booB_a_ef_a,
-    (void *)&lbl_803E654C,
+    (void *)"YIA_booB_c_ef_b_joint",
     (void *)&kTrk_YIA_booB_c_ef_b,
-    (void *)&lbl_803E6564,
+    (void *)"YIA_booB_c_ga_a_joint",
     (void *)&kTrk_YIA_booB_a_ga_a,
     (void *)0x0,
     (void *)&kTrk_None
 };
 extern "C" const char lbl_803E65DC[] = "YIA_booB_c_ga_joint";
-extern "C" const char lbl_803E65F0[] = "YIA_booB_c_ga_nullA_joint";
-extern "C" const char lbl_803E660C[] = "YIA_booB_c_ga_nullB_joint";
-extern "C" const char lbl_803E6628[] = "YIA_booB_c_ga_nullC_joint";
-extern "C" const char lbl_803E6644[] = "YIA_booB_c_ga_nullD_joint";
-extern "C" const char lbl_803E6660[] = "YIA_booB_c_ga_nullE_joint";
-extern "C" const char lbl_803E667C[] = "YIA_booB_c_ga_nullF_joint";
-extern "C" const char lbl_803E6698[] = "YIA_booB_c_ga_nullG_joint";
-extern "C" const char lbl_803E66B4[] = "YIA_booB_c_ga_nullH_joint";
-extern "C" const char lbl_803E66D0[] = "YIA_booB_c_ga_nullI_joint";
-extern "C" const char lbl_803E66EC[] = "YIA_booB_c_ga_nullJ_joint";
-extern "C" const char lbl_803E6708[] = "YIA_booB_c_ga_nullK_joint";
 extern "C" const void *const kChildren_YIA_booB_c_ga[13] = {
     (void *)&lbl_803E65DC,
-    (void *)&lbl_803E65F0,
-    (void *)&lbl_803E660C,
-    (void *)&lbl_803E6628,
-    (void *)&lbl_803E6644,
-    (void *)&lbl_803E6660,
-    (void *)&lbl_803E667C,
-    (void *)&lbl_803E6698,
-    (void *)&lbl_803E66B4,
-    (void *)&lbl_803E66D0,
-    (void *)&lbl_803E66EC,
-    (void *)&lbl_803E6708,
+    (void *)"YIA_booB_c_ga_nullA_joint",
+    (void *)"YIA_booB_c_ga_nullB_joint",
+    (void *)"YIA_booB_c_ga_nullC_joint",
+    (void *)"YIA_booB_c_ga_nullD_joint",
+    (void *)"YIA_booB_c_ga_nullE_joint",
+    (void *)"YIA_booB_c_ga_nullF_joint",
+    (void *)"YIA_booB_c_ga_nullG_joint",
+    (void *)"YIA_booB_c_ga_nullH_joint",
+    (void *)"YIA_booB_c_ga_nullI_joint",
+    (void *)"YIA_booB_c_ga_nullJ_joint",
+    (void *)"YIA_booB_c_ga_nullK_joint",
     (void *)0x0
 };
 extern "C" const void *const kAnim_YIA_booB_c_Children[4] = {
@@ -334,33 +286,24 @@ extern "C" const void *const kTrk_YIA_cake_f[9] = {
     (void *)&kTrk_YIA_cake_f_sy,
     (void *)0x0
 };
-extern "C" const char lbl_803E6940[] = "YIA_cake_a_joint";
-extern "C" const char lbl_803E6954[] = "YIA_cake_b_joint";
-extern "C" const char lbl_803E6968[] = "YIA_cake_c_joint";
-extern "C" const char lbl_803E697C[] = "YIA_cake_d_joint";
-extern "C" const char lbl_803E6990[] = "YIA_cake_e_joint";
-extern "C" const char lbl_803E69A4[] = "YIA_cake_f_joint";
-extern "C" const char lbl_803E69B8[] = "YIA_cake_g_joint";
-extern "C" const char lbl_803E69CC[] = "YIA_cake_h_joint";
-extern "C" const char lbl_803E69E0[] = "YIA_cake_i_joint";
 extern "C" const void *const kAnim_YIA_cake_Tracks[20] = {
-    (void *)&lbl_803E6940,
+    (void *)"YIA_cake_a_joint",
     (void *)&kTrk_YIA_cake_a,
-    (void *)&lbl_803E6954,
+    (void *)"YIA_cake_b_joint",
     (void *)&kTrk_YIA_cake_b,
-    (void *)&lbl_803E6968,
+    (void *)"YIA_cake_c_joint",
     (void *)&kTrk_YIA_cake_c,
-    (void *)&lbl_803E697C,
+    (void *)"YIA_cake_d_joint",
     (void *)&kTrk_YIA_cake_d,
-    (void *)&lbl_803E6990,
+    (void *)"YIA_cake_e_joint",
     (void *)&kTrk_YIA_cake_e,
-    (void *)&lbl_803E69A4,
+    (void *)"YIA_cake_f_joint",
     (void *)&kTrk_YIA_cake_f,
-    (void *)&lbl_803E69B8,
+    (void *)"YIA_cake_g_joint",
     (void *)&kTrk_YIA_cake_c,
-    (void *)&lbl_803E69CC,
+    (void *)"YIA_cake_h_joint",
     (void *)&kTrk_YIA_cake_d,
-    (void *)&lbl_803E69E0,
+    (void *)"YIA_cake_i_joint",
     (void *)&kTrk_YIA_cake_d,
     (void *)0x0,
     (void *)&kTrk_None
@@ -377,16 +320,14 @@ extern "C" const void *const kTrk_YIA_cakeB_a[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E6AC8[] = "YIA_cakeB_a_joint";
 extern "C" const void *const kAnim_YIA_cakeB_a_Tracks[4] = {
-    (void *)&lbl_803E6AC8,
+    (void *)"YIA_cakeB_a_joint",
     (void *)&kTrk_YIA_cakeB_a,
     (void *)0x0,
     (void *)&kTrk_None
 };
-extern "C" const char lbl_803E6AEC[] = "YIA_cakeB_b_joint";
 extern "C" const void *const kAnim_YIA_cakeB_b_Tracks[4] = {
-    (void *)&lbl_803E6AEC,
+    (void *)"YIA_cakeB_b_joint",
     (void *)&kTrk_YIA_cakeB_a,
     (void *)0x0,
     (void *)&kTrk_None
@@ -519,75 +460,52 @@ extern "C" const void *const kTrk_YIA_egg_a_ya_ao_s[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E70B0[] = "YIA_egg_a_mizu_joint";
-extern "C" const char lbl_803E70C8[] = "YIA_egg_a_ore_joint";
-extern "C" const char lbl_803E70DC[] = "YIA_egg_a_ki_joint";
-extern "C" const char lbl_803E70F0[] = "YIA_egg_a_pink_joint";
-extern "C" const char lbl_803E7108[] = "YIA_egg_a_aka_joint";
-extern "C" const char lbl_803E711C[] = "YIA_egg_a_gre_joint";
-extern "C" const char lbl_803E7130[] = "YIA_egg_a_ao_joint";
-extern "C" const char lbl_803E7144[] = "YIA_egg_a_ya_star_joint";
-extern "C" const char lbl_803E715C[] = "YIA_egg_a_ya_yoshi_joint";
-extern "C" const char lbl_803E7178[] = "YIA_egg_a_ya_egg_joint";
-extern "C" const char lbl_803E7190[] = "YIA_egg_a_ya_ao_s_joint";
-extern "C" const char lbl_803E71A8[] = "YIA_egg_a_yb_star_joint";
-extern "C" const char lbl_803E71C0[] = "YIA_egg_a_yb_yoshi_joint";
-extern "C" const char lbl_803E71DC[] = "YIA_egg_a_yb_egg_joint";
-extern "C" const char lbl_803E71F4[] = "YIA_egg_a_yb_egg_s_joint";
-extern "C" const char lbl_803E7210[] = "YIA_egg_a_yc_star_joint";
-extern "C" const char lbl_803E7228[] = "YIA_egg_a_yc_yoshi_joint";
-extern "C" const char lbl_803E7244[] = "YIA_egg_a_yc_egg_joint";
-extern "C" const char lbl_803E725C[] = "YIA_egg_a_yc_s_joint";
-extern "C" const char lbl_803E7274[] = "YIA_egg_a_yd_star_joint";
-extern "C" const char lbl_803E728C[] = "YIA_egg_a_yd_yoshi_joint";
-extern "C" const char lbl_803E72A8[] = "YIA_egg_a_yd_egg_joint";
-extern "C" const char lbl_803E72C0[] = "YIA_egg_a_yd_egg_s_joint";
 extern "C" const void *const kAnim_YIA_egg_a_Tracks[48] = {
-    (void *)&lbl_803E70B0,
+    (void *)"YIA_egg_a_mizu_joint",
     (void *)&kTrk_YIA_egg_a_mizu,
-    (void *)&lbl_803E70C8,
+    (void *)"YIA_egg_a_ore_joint",
     (void *)&kTrk_YIA_egg_a_ore,
-    (void *)&lbl_803E70DC,
+    (void *)"YIA_egg_a_ki_joint",
     (void *)&kTrk_YIA_egg_a_ore,
-    (void *)&lbl_803E70F0,
+    (void *)"YIA_egg_a_pink_joint",
     (void *)&kTrk_YIA_egg_a_pink,
-    (void *)&lbl_803E7108,
+    (void *)"YIA_egg_a_aka_joint",
     (void *)&kTrk_YIA_egg_a_aka,
-    (void *)&lbl_803E711C,
+    (void *)"YIA_egg_a_gre_joint",
     (void *)&kTrk_YIA_egg_a_gre,
-    (void *)&lbl_803E7130,
+    (void *)"YIA_egg_a_ao_joint",
     (void *)&kTrk_YIA_egg_a_ao,
-    (void *)&lbl_803E7144,
+    (void *)"YIA_egg_a_ya_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E715C,
+    (void *)"YIA_egg_a_ya_yoshi_joint",
     (void *)&kTrk_YIA_egg_a_ya_yoshi,
-    (void *)&lbl_803E7178,
+    (void *)"YIA_egg_a_ya_egg_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E7190,
+    (void *)"YIA_egg_a_ya_ao_s_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
-    (void *)&lbl_803E71A8,
+    (void *)"YIA_egg_a_yb_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E71C0,
+    (void *)"YIA_egg_a_yb_yoshi_joint",
     (void *)&kTrk_YIA_egg_a_ya_yoshi,
-    (void *)&lbl_803E71DC,
+    (void *)"YIA_egg_a_yb_egg_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E71F4,
+    (void *)"YIA_egg_a_yb_egg_s_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
-    (void *)&lbl_803E7210,
+    (void *)"YIA_egg_a_yc_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E7228,
+    (void *)"YIA_egg_a_yc_yoshi_joint",
     (void *)&kTrk_YIA_egg_a_ya_yoshi,
-    (void *)&lbl_803E7244,
+    (void *)"YIA_egg_a_yc_egg_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E725C,
+    (void *)"YIA_egg_a_yc_s_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
-    (void *)&lbl_803E7274,
+    (void *)"YIA_egg_a_yd_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E728C,
+    (void *)"YIA_egg_a_yd_yoshi_joint",
     (void *)&kTrk_YIA_egg_a_ya_yoshi,
-    (void *)&lbl_803E72A8,
+    (void *)"YIA_egg_a_yd_egg_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E72C0,
+    (void *)"YIA_egg_a_yd_egg_s_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
     (void *)0x0,
     (void *)&kTrk_None
@@ -604,99 +522,68 @@ extern "C" const void *const kTrk_YIA_egg_b_la_luigi[9] = {
     (void *)&kTrk_YIA_egg_b_la_luigi_sx,
     (void *)&kTrk_YIA_egg_b_la_luigi_sx
 };
-extern "C" const char lbl_803E7428[] = "YIA_egg_b_mizu_joint";
-extern "C" const char lbl_803E7440[] = "YIA_egg_b_ore_joint";
-extern "C" const char lbl_803E7454[] = "YIA_egg_b_ki_joint";
-extern "C" const char lbl_803E7468[] = "YIA_egg_b_pink_joint";
-extern "C" const char lbl_803E7480[] = "YIA_egg_b_aka_joint";
-extern "C" const char lbl_803E7494[] = "YIA_egg_b_gre_joint";
-extern "C" const char lbl_803E74A8[] = "YIA_egg_b_ao_joint";
-extern "C" const char lbl_803E74BC[] = "YIA_egg_b_la_star_joint";
-extern "C" const char lbl_803E74D4[] = "YIA_egg_b_la_luigi_joint";
-extern "C" const char lbl_803E74F0[] = "YIA_egg_b_la_egg_a_joint";
-extern "C" const char lbl_803E750C[] = "YIA_egg_b_la_egg_b_joint";
-extern "C" const char lbl_803E7528[] = "YIA_egg_b_lb_star_joint";
-extern "C" const char lbl_803E7540[] = "YIA_egg_b_lb_luigi_joint";
-extern "C" const char lbl_803E755C[] = "YIA_egg_b_lb_egg_a_joint";
-extern "C" const char lbl_803E7578[] = "YIA_egg_b_lb_egg_b_joint";
-extern "C" const char lbl_803E7594[] = "YIA_egg_b_lc_star_joint";
-extern "C" const char lbl_803E75AC[] = "YIA_egg_b_lc_luigi_joint";
-extern "C" const char lbl_803E75C8[] = "YIA_egg_b_lc_egg_a_joint";
-extern "C" const char lbl_803E75E4[] = "YIA_egg_b_lc_egg_b_joint";
-extern "C" const char lbl_803E7600[] = "YIA_egg_b_ma_star_joint";
-extern "C" const char lbl_803E7618[] = "YIA_egg_b_ma_mario_joint";
-extern "C" const char lbl_803E7634[] = "YIA_egg_b_ma_egg_a_joint";
-extern "C" const char lbl_803E7650[] = "YIA_egg_b_ma_egg_b_joint";
-extern "C" const char lbl_803E766C[] = "YIA_egg_b_mb_star_joint";
-extern "C" const char lbl_803E7684[] = "YIA_egg_b_mb_mario_joint";
-extern "C" const char lbl_803E76A0[] = "YIA_egg_b_mb_egg_a_joint";
-extern "C" const char lbl_803E76BC[] = "YIA_egg_b_mb_egg_b_joint";
-extern "C" const char lbl_803E76D8[] = "YIA_egg_b_mc_star_joint";
-extern "C" const char lbl_803E76F0[] = "YIA_egg_b_mc_mario_joint";
-extern "C" const char lbl_803E770C[] = "YIA_egg_b_mc_egg_a_joint";
-extern "C" const char lbl_803E7728[] = "YIA_egg_b_mc_egg_b_joint";
 extern "C" const void *const kAnim_YIA_egg_b_Tracks[64] = {
-    (void *)&lbl_803E7428,
+    (void *)"YIA_egg_b_mizu_joint",
     (void *)&kTrk_YIA_egg_a_mizu,
-    (void *)&lbl_803E7440,
+    (void *)"YIA_egg_b_ore_joint",
     (void *)&kTrk_YIA_egg_a_ore,
-    (void *)&lbl_803E7454,
+    (void *)"YIA_egg_b_ki_joint",
     (void *)&kTrk_YIA_egg_a_ore,
-    (void *)&lbl_803E7468,
+    (void *)"YIA_egg_b_pink_joint",
     (void *)&kTrk_YIA_egg_a_pink,
-    (void *)&lbl_803E7480,
+    (void *)"YIA_egg_b_aka_joint",
     (void *)&kTrk_YIA_egg_a_aka,
-    (void *)&lbl_803E7494,
+    (void *)"YIA_egg_b_gre_joint",
     (void *)&kTrk_YIA_egg_a_gre,
-    (void *)&lbl_803E74A8,
+    (void *)"YIA_egg_b_ao_joint",
     (void *)&kTrk_YIA_egg_a_ao,
-    (void *)&lbl_803E74BC,
+    (void *)"YIA_egg_b_la_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E74D4,
+    (void *)"YIA_egg_b_la_luigi_joint",
     (void *)&kTrk_YIA_egg_b_la_luigi,
-    (void *)&lbl_803E74F0,
+    (void *)"YIA_egg_b_la_egg_a_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E750C,
+    (void *)"YIA_egg_b_la_egg_b_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
-    (void *)&lbl_803E7528,
+    (void *)"YIA_egg_b_lb_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E7540,
+    (void *)"YIA_egg_b_lb_luigi_joint",
     (void *)&kTrk_YIA_egg_b_la_luigi,
-    (void *)&lbl_803E755C,
+    (void *)"YIA_egg_b_lb_egg_a_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E7578,
+    (void *)"YIA_egg_b_lb_egg_b_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
-    (void *)&lbl_803E7594,
+    (void *)"YIA_egg_b_lc_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E75AC,
+    (void *)"YIA_egg_b_lc_luigi_joint",
     (void *)&kTrk_YIA_egg_b_la_luigi,
-    (void *)&lbl_803E75C8,
+    (void *)"YIA_egg_b_lc_egg_a_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E75E4,
+    (void *)"YIA_egg_b_lc_egg_b_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
-    (void *)&lbl_803E7600,
+    (void *)"YIA_egg_b_ma_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E7618,
+    (void *)"YIA_egg_b_ma_mario_joint",
     (void *)&kTrk_YIA_egg_b_la_luigi,
-    (void *)&lbl_803E7634,
+    (void *)"YIA_egg_b_ma_egg_a_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E7650,
+    (void *)"YIA_egg_b_ma_egg_b_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
-    (void *)&lbl_803E766C,
+    (void *)"YIA_egg_b_mb_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E7684,
+    (void *)"YIA_egg_b_mb_mario_joint",
     (void *)&kTrk_YIA_egg_b_la_luigi,
-    (void *)&lbl_803E76A0,
+    (void *)"YIA_egg_b_mb_egg_a_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E76BC,
+    (void *)"YIA_egg_b_mb_egg_b_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
-    (void *)&lbl_803E76D8,
+    (void *)"YIA_egg_b_mc_star_joint",
     (void *)&kTrk_YIA_egg_a_ya_star,
-    (void *)&lbl_803E76F0,
+    (void *)"YIA_egg_b_mc_mario_joint",
     (void *)&kTrk_YIA_egg_b_la_luigi,
-    (void *)&lbl_803E770C,
+    (void *)"YIA_egg_b_mc_egg_a_joint",
     (void *)&kTrk_YIA_egg_a_ya_egg,
-    (void *)&lbl_803E7728,
+    (void *)"YIA_egg_b_mc_egg_b_joint",
     (void *)&kTrk_YIA_egg_a_ya_ao_s,
     (void *)0x0,
     (void *)&kTrk_None
@@ -725,21 +612,18 @@ extern "C" const void *const kTrk_YIA_eggB_ya_te[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E796C[] = "YIA_eggB_ya_yoshi_joint";
-extern "C" const char lbl_803E7984[] = "YIA_eggB_ya_te_joint";
 extern "C" const void *const kAnim_YIA_eggB_Tracks[6] = {
-    (void *)&lbl_803E796C,
+    (void *)"YIA_eggB_ya_yoshi_joint",
     (void *)&kTrk_YIA_eggB_ya_yoshi,
-    (void *)&lbl_803E7984,
+    (void *)"YIA_eggB_ya_te_joint",
     (void *)&kTrk_YIA_eggB_ya_te,
     (void *)0x0,
     (void *)&kTrk_None
 };
 extern "C" const char lbl_803E79B4[] = "YIA_eggB_ya_joint";
-extern "C" const char lbl_803E79C8[] = "YIA_eggB_ya_null_joint";
 extern "C" const void *const kChildren_YIA_eggB_ya[3] = {
     (void *)&lbl_803E79B4,
-    (void *)&lbl_803E79C8,
+    (void *)"YIA_eggB_ya_null_joint",
     (void *)0x0
 };
 extern "C" const void *const kAnim_YIA_eggB_Children[4] = {
@@ -820,24 +704,18 @@ extern "C" const void *const kTrk_YIA_gear_f[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E7BBC[] = "YIA_gear_a_joint";
-extern "C" const char lbl_803E7BD0[] = "YIA_gear_b_joint";
-extern "C" const char lbl_803E7BE4[] = "YIA_gear_c_joint";
-extern "C" const char lbl_803E7BF8[] = "YIA_gear_d_joint";
-extern "C" const char lbl_803E7C0C[] = "YIA_gear_e_joint";
-extern "C" const char lbl_803E7C20[] = "YIA_gear_f_joint";
 extern "C" const void *const kAnim_YIA_gear_Tracks[14] = {
-    (void *)&lbl_803E7BBC,
+    (void *)"YIA_gear_a_joint",
     (void *)&kTrk_YIA_gear_a,
-    (void *)&lbl_803E7BD0,
+    (void *)"YIA_gear_b_joint",
     (void *)&kTrk_YIA_gear_b,
-    (void *)&lbl_803E7BE4,
+    (void *)"YIA_gear_c_joint",
     (void *)&kTrk_YIA_gear_c,
-    (void *)&lbl_803E7BF8,
+    (void *)"YIA_gear_d_joint",
     (void *)&kTrk_YIA_gear_d,
-    (void *)&lbl_803E7C0C,
+    (void *)"YIA_gear_e_joint",
     (void *)&kTrk_YIA_gear_e,
-    (void *)&lbl_803E7C20,
+    (void *)"YIA_gear_f_joint",
     (void *)&kTrk_YIA_gear_f,
     (void *)0x0,
     (void *)&kTrk_None
@@ -878,82 +756,58 @@ extern "C" const void *const kTrk_YIA_gearB_a_l[9] = {
     (void *)&kTrk_YIA_gearB_a_l_sy,
     (void *)0x0
 };
-extern "C" const char lbl_803E7D28[] = "YIA_gearB_a_a_joint";
-extern "C" const char lbl_803E7D3C[] = "YIA_gearB_a_b_joint";
-extern "C" const char lbl_803E7D50[] = "YIA_gearB_a_c_joint";
-extern "C" const char lbl_803E7D64[] = "YIA_gearB_a_d_joint";
-extern "C" const char lbl_803E7D78[] = "YIA_gearB_a_e_joint";
-extern "C" const char lbl_803E7D8C[] = "YIA_gearB_a_f_joint";
-extern "C" const char lbl_803E7DA0[] = "YIA_gearB_a_g_joint";
-extern "C" const char lbl_803E7DB4[] = "YIA_gearB_a_i_joint";
-extern "C" const char lbl_803E7DC8[] = "YIA_gearB_a_j_joint";
-extern "C" const char lbl_803E7DDC[] = "YIA_gearB_a_k_joint";
-extern "C" const char lbl_803E7DF0[] = "YIA_gearB_a_l_joint";
-extern "C" const char lbl_803E7E04[] = "YIA_gearB_a_m_joint";
 extern "C" const void *const kAnim_YIA_gearB_a_Tracks[26] = {
-    (void *)&lbl_803E7D28,
+    (void *)"YIA_gearB_a_a_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7D3C,
+    (void *)"YIA_gearB_a_b_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7D50,
+    (void *)"YIA_gearB_a_c_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7D64,
+    (void *)"YIA_gearB_a_d_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7D78,
+    (void *)"YIA_gearB_a_e_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7D8C,
+    (void *)"YIA_gearB_a_f_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7DA0,
+    (void *)"YIA_gearB_a_g_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7DB4,
+    (void *)"YIA_gearB_a_i_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7DC8,
+    (void *)"YIA_gearB_a_j_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7DDC,
+    (void *)"YIA_gearB_a_k_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7DF0,
+    (void *)"YIA_gearB_a_l_joint",
     (void *)&kTrk_YIA_gearB_a_l,
-    (void *)&lbl_803E7E04,
+    (void *)"YIA_gearB_a_m_joint",
     (void *)&kTrk_YIA_gearB_a_a,
     (void *)0x0,
     (void *)&kTrk_None
 };
-extern "C" const char lbl_803E7E80[] = "YIA_gearB_b_a_joint";
-extern "C" const char lbl_803E7E94[] = "YIA_gearB_b_b_joint";
-extern "C" const char lbl_803E7EA8[] = "YIA_gearB_b_c_joint";
-extern "C" const char lbl_803E7EBC[] = "YIA_gearB_b_d_joint";
-extern "C" const char lbl_803E7ED0[] = "YIA_gearB_b_e_joint";
-extern "C" const char lbl_803E7EE4[] = "YIA_gearB_b_f_joint";
-extern "C" const char lbl_803E7EF8[] = "YIA_gearB_b_g_joint";
-extern "C" const char lbl_803E7F0C[] = "YIA_gearB_b_h_joint";
-extern "C" const char lbl_803E7F20[] = "YIA_gearB_b_i_joint";
-extern "C" const char lbl_803E7F34[] = "YIA_gearB_b_j_joint";
-extern "C" const char lbl_803E7F48[] = "YIA_gearB_b_k_joint";
-extern "C" const char lbl_803E7F5C[] = "YIA_gearB_b_l_joint";
 extern "C" const void *const kAnim_YIA_gearB_b_Tracks[26] = {
-    (void *)&lbl_803E7E80,
+    (void *)"YIA_gearB_b_a_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7E94,
+    (void *)"YIA_gearB_b_b_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7EA8,
+    (void *)"YIA_gearB_b_c_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7EBC,
+    (void *)"YIA_gearB_b_d_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7ED0,
+    (void *)"YIA_gearB_b_e_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7EE4,
+    (void *)"YIA_gearB_b_f_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7EF8,
+    (void *)"YIA_gearB_b_g_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7F0C,
+    (void *)"YIA_gearB_b_h_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7F20,
+    (void *)"YIA_gearB_b_i_joint",
     (void *)&kTrk_YIA_gearB_a_a,
-    (void *)&lbl_803E7F34,
+    (void *)"YIA_gearB_b_j_joint",
     (void *)&kTrk_YIA_gearB_a_b,
-    (void *)&lbl_803E7F48,
+    (void *)"YIA_gearB_b_k_joint",
     (void *)&kTrk_YIA_gearB_a_l,
-    (void *)&lbl_803E7F5C,
+    (void *)"YIA_gearB_b_l_joint",
     (void *)&kTrk_YIA_gearB_a_a,
     (void *)0x0,
     (void *)&kTrk_None
@@ -994,28 +848,22 @@ extern "C" const void *const kTrk_YIA_circus_a_balloon_b[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E8154[] = "YIA_circus_b_yoshi_joint";
-extern "C" const char lbl_803E8170[] = "YIA_circus_b_balloon_a_joint";
-extern "C" const char lbl_803E8190[] = "YIA_circus_b_balloon_b_joint";
 extern "C" const void *const kAnim_YIA_circus_b_Tracks[8] = {
-    (void *)&lbl_803E8154,
+    (void *)"YIA_circus_b_yoshi_joint",
     (void *)&kTrk_YIA_circus_a_yoshi,
-    (void *)&lbl_803E8170,
+    (void *)"YIA_circus_b_balloon_a_joint",
     (void *)&kTrk_YIA_circus_a_balloon_a,
-    (void *)&lbl_803E8190,
+    (void *)"YIA_circus_b_balloon_b_joint",
     (void *)&kTrk_YIA_circus_a_balloon_b,
     (void *)0x0,
     (void *)&kTrk_None
 };
-extern "C" const char lbl_803E81D0[] = "YIA_circus_a_yoshi_joint";
-extern "C" const char lbl_803E81EC[] = "YIA_circus_a_balloon_a_joint";
-extern "C" const char lbl_803E820C[] = "YIA_circus_a_balloon_b_joint";
 extern "C" const void *const kAnim_YIA_circus_a_Tracks[8] = {
-    (void *)&lbl_803E81D0,
+    (void *)"YIA_circus_a_yoshi_joint",
     (void *)&kTrk_YIA_circus_a_yoshi,
-    (void *)&lbl_803E81EC,
+    (void *)"YIA_circus_a_balloon_a_joint",
     (void *)&kTrk_YIA_circus_a_balloon_a,
-    (void *)&lbl_803E820C,
+    (void *)"YIA_circus_a_balloon_b_joint",
     (void *)&kTrk_YIA_circus_a_balloon_b,
     (void *)0x0,
     (void *)&kTrk_None
@@ -1044,54 +892,40 @@ extern "C" const void *const kTrk_YIA_kanran_a[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E82C4[] = "YIA_b_kanran_joint";
-extern "C" const char lbl_803E82D8[] = "YIA_kanran_a_joint";
-extern "C" const char lbl_803E82EC[] = "YIA_kanran_b_joint";
-extern "C" const char lbl_803E8300[] = "YIA_kanran_c_joint";
-extern "C" const char lbl_803E8314[] = "YIA_kanran_d_joint";
-extern "C" const char lbl_803E8328[] = "YIA_kanran_e_joint";
-extern "C" const char lbl_803E833C[] = "YIA_kanran_f_joint";
-extern "C" const char lbl_803E8350[] = "YIA_kanran_g_joint";
-extern "C" const char lbl_803E8364[] = "YIA_kanran_h_joint";
-extern "C" const char lbl_803E8378[] = "YIA_kanran_i_joint";
-extern "C" const char lbl_803E838C[] = "YIA_kanran_j_joint";
-extern "C" const char lbl_803E83A0[] = "YIA_kanran_k_joint";
-extern "C" const char lbl_803E83B4[] = "YIA_kanran_l_joint";
 extern "C" const void *const kAnim_YIA_kanransya_Tracks[28] = {
-    (void *)&lbl_803E82C4,
+    (void *)"YIA_b_kanran_joint",
     (void *)&kTrk_YIA_b_kanran,
-    (void *)&lbl_803E82D8,
+    (void *)"YIA_kanran_a_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E82EC,
+    (void *)"YIA_kanran_b_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E8300,
+    (void *)"YIA_kanran_c_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E8314,
+    (void *)"YIA_kanran_d_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E8328,
+    (void *)"YIA_kanran_e_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E833C,
+    (void *)"YIA_kanran_f_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E8350,
+    (void *)"YIA_kanran_g_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E8364,
+    (void *)"YIA_kanran_h_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E8378,
+    (void *)"YIA_kanran_i_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E838C,
+    (void *)"YIA_kanran_j_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E83A0,
+    (void *)"YIA_kanran_k_joint",
     (void *)&kTrk_YIA_kanran_a,
-    (void *)&lbl_803E83B4,
+    (void *)"YIA_kanran_l_joint",
     (void *)&kTrk_YIA_kanran_a,
     (void *)0x0,
     (void *)&kTrk_None
 };
 extern "C" const char lbl_803E8438[] = "YIA_kanran_joint";
-extern "C" const char lbl_803E844C[] = "YIA_kanran_nullA_joint";
 extern "C" const void *const kChildren_YIA_kanran[3] = {
     (void *)&lbl_803E8438,
-    (void *)&lbl_803E844C,
+    (void *)"YIA_kanran_nullA_joint",
     (void *)0x0
 };
 extern "C" const void *const kAnim_YIA_kanransya_Children[4] = {
@@ -1138,18 +972,14 @@ extern "C" const void *const kTrk_YIA_d_waterfall_a[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E85B4[] = "YIA_d_waterfall_a_joint";
-extern "C" const char lbl_803E85CC[] = "YIA_waterfall_b_joint";
-extern "C" const char lbl_803E85E4[] = "YIA_waterfall_c_joint";
-extern "C" const char lbl_803E85FC[] = "YIA_waterfall_d_joint";
 extern "C" const void *const kAnim_YIA_waterfall_Tracks[10] = {
-    (void *)&lbl_803E85B4,
+    (void *)"YIA_d_waterfall_a_joint",
     (void *)&kTrk_YIA_d_waterfall_a,
-    (void *)&lbl_803E85CC,
+    (void *)"YIA_waterfall_b_joint",
     (void *)&kTrk_YIA_waterfall_b,
-    (void *)&lbl_803E85E4,
+    (void *)"YIA_waterfall_c_joint",
     (void *)&kTrk_YIA_waterfall_c,
-    (void *)&lbl_803E85FC,
+    (void *)"YIA_waterfall_d_joint",
     (void *)&kTrk_YIA_waterfall_c,
     (void *)0x0,
     (void *)&kTrk_None
@@ -1215,24 +1045,18 @@ extern "C" const void *const kTrk_YIA_a_viking[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E882C[] = "YIA_a_viking_joint";
-extern "C" const char lbl_803E8840[] = "YIA_b_viking_kamome_a_joint";
-extern "C" const char lbl_803E885C[] = "YIA_b_viking_kamome_b_joint";
-extern "C" const char lbl_803E8878[] = "YIA_b_viking_kamome_c_joint";
-extern "C" const char lbl_803E8894[] = "YIA_c_viking_nami_joint";
-extern "C" const char lbl_803E88AC[] = "YIA_d_viking_nami_joint";
 extern "C" const void *const kAnim_YIA_viking_Tracks[14] = {
-    (void *)&lbl_803E882C,
+    (void *)"YIA_a_viking_joint",
     (void *)&kTrk_YIA_a_viking,
-    (void *)&lbl_803E8840,
+    (void *)"YIA_b_viking_kamome_a_joint",
     (void *)&kTrk_YIA_b_viking_kamome_a,
-    (void *)&lbl_803E885C,
+    (void *)"YIA_b_viking_kamome_b_joint",
     (void *)&kTrk_YIA_b_viking_kamome_b,
-    (void *)&lbl_803E8878,
+    (void *)"YIA_b_viking_kamome_c_joint",
     (void *)&kTrk_YIA_b_viking_kamome_a,
-    (void *)&lbl_803E8894,
+    (void *)"YIA_c_viking_nami_joint",
     (void *)&kTrk_YIA_c_viking_nami,
-    (void *)&lbl_803E88AC,
+    (void *)"YIA_d_viking_nami_joint",
     (void *)&kTrk_YIA_d_viking_nami,
     (void *)0x0,
     (void *)&kTrk_None
@@ -1445,93 +1269,63 @@ extern "C" const void *const kTrk_YIA_ghost_candle_fire[9] = {
     (void *)&kTrk_YIA_ghost_candle_fire_sy,
     (void *)&kTrk_YIA_ghost_candle_fire_sx
 };
-extern "C" const char lbl_803E9008[] = "YIA_ghost_a_joint";
-extern "C" const char lbl_803E901C[] = "YIA_ghost_b_joint";
-extern "C" const char lbl_803E9030[] = "YIA_ghost_c_joint";
-extern "C" const char lbl_803E9044[] = "YIA_ghost_d_joint";
-extern "C" const char lbl_803E9058[] = "YIA_ghost_e_joint";
-extern "C" const char lbl_803E906C[] = "YIA_ghost_f_joint";
-extern "C" const char lbl_803E9080[] = "YIA_ghost_g_joint";
-extern "C" const char lbl_803E9094[] = "YIA_ghost_h_joint";
-extern "C" const char lbl_803E90A8[] = "YIA_ghost_i_joint";
-extern "C" const char lbl_803E90BC[] = "YIA_ghost_j_joint";
-extern "C" const char lbl_803E90D0[] = "YIA_ghost_k_joint";
-extern "C" const char lbl_803E90E4[] = "YIA_ghost_l_joint";
-extern "C" const char lbl_803E90F8[] = "YIA_ghost_m_joint";
-extern "C" const char lbl_803E910C[] = "YIA_ghost_candle_eff_joint";
-extern "C" const char lbl_803E9128[] = "YIA_ghost_candle_fire_joint";
 extern "C" const void *const kAnim_YIA_ghost_Tracks[32] = {
-    (void *)&lbl_803E9008,
+    (void *)"YIA_ghost_a_joint",
     (void *)&kTrk_YIA_ghost_a,
-    (void *)&lbl_803E901C,
+    (void *)"YIA_ghost_b_joint",
     (void *)&kTrk_YIA_ghost_b,
-    (void *)&lbl_803E9030,
+    (void *)"YIA_ghost_c_joint",
     (void *)&kTrk_YIA_ghost_c,
-    (void *)&lbl_803E9044,
+    (void *)"YIA_ghost_d_joint",
     (void *)&kTrk_YIA_ghost_d,
-    (void *)&lbl_803E9058,
+    (void *)"YIA_ghost_e_joint",
     (void *)&kTrk_YIA_ghost_e,
-    (void *)&lbl_803E906C,
+    (void *)"YIA_ghost_f_joint",
     (void *)&kTrk_YIA_ghost_f,
-    (void *)&lbl_803E9080,
+    (void *)"YIA_ghost_g_joint",
     (void *)&kTrk_YIA_ghost_g,
-    (void *)&lbl_803E9094,
+    (void *)"YIA_ghost_h_joint",
     (void *)&kTrk_YIA_ghost_h,
-    (void *)&lbl_803E90A8,
+    (void *)"YIA_ghost_i_joint",
     (void *)&kTrk_YIA_ghost_i,
-    (void *)&lbl_803E90BC,
+    (void *)"YIA_ghost_j_joint",
     (void *)&kTrk_YIA_ghost_j,
-    (void *)&lbl_803E90D0,
+    (void *)"YIA_ghost_k_joint",
     (void *)&kTrk_YIA_ghost_k,
-    (void *)&lbl_803E90E4,
+    (void *)"YIA_ghost_l_joint",
     (void *)&kTrk_YIA_ghost_l,
-    (void *)&lbl_803E90F8,
+    (void *)"YIA_ghost_m_joint",
     (void *)&kTrk_YIA_ghost_m,
-    (void *)&lbl_803E910C,
+    (void *)"YIA_ghost_candle_eff_joint",
     (void *)&kTrk_YIA_ghost_candle_eff,
-    (void *)&lbl_803E9128,
+    (void *)"YIA_ghost_candle_fire_joint",
     (void *)&kTrk_YIA_ghost_candle_fire,
     (void *)0x0,
     (void *)&kTrk_None
 };
 extern "C" const char lbl_803E91C4[] = "YIA_ghost_candle_joint";
-extern "C" const char lbl_803E91DC[] = "YIA_ghost_candle_nullA_joint";
-extern "C" const char lbl_803E91FC[] = "YIA_ghost_candle_nullB_joint";
-extern "C" const char lbl_803E921C[] = "YIA_ghost_candle_nullC_joint";
-extern "C" const char lbl_803E923C[] = "YIA_ghost_candle_nullD_joint";
-extern "C" const char lbl_803E925C[] = "YIA_ghost_candle_nullE_joint";
-extern "C" const char lbl_803E927C[] = "YIA_ghost_candle_nullF_joint";
-extern "C" const char lbl_803E929C[] = "YIA_ghost_candle_nullG_joint";
-extern "C" const char lbl_803E92BC[] = "YIA_ghost_candle_nullH_joint";
-extern "C" const char lbl_803E92DC[] = "YIA_ghost_candle_nullI_joint";
-extern "C" const char lbl_803E92FC[] = "YIA_ghost_candle_nullJ_joint";
-extern "C" const char lbl_803E931C[] = "YIA_ghost_candle_nullK_joint";
-extern "C" const char lbl_803E933C[] = "YIA_ghost_candle_nullL_joint";
-extern "C" const char lbl_803E935C[] = "YIA_ghost_candle_nullM_joint";
 extern "C" const void *const kChildren_YIA_ghost_candle[15] = {
     (void *)&lbl_803E91C4,
-    (void *)&lbl_803E91DC,
-    (void *)&lbl_803E91FC,
-    (void *)&lbl_803E921C,
-    (void *)&lbl_803E923C,
-    (void *)&lbl_803E925C,
-    (void *)&lbl_803E927C,
-    (void *)&lbl_803E929C,
-    (void *)&lbl_803E92BC,
-    (void *)&lbl_803E92DC,
-    (void *)&lbl_803E92FC,
-    (void *)&lbl_803E931C,
-    (void *)&lbl_803E933C,
-    (void *)&lbl_803E935C,
+    (void *)"YIA_ghost_candle_nullA_joint",
+    (void *)"YIA_ghost_candle_nullB_joint",
+    (void *)"YIA_ghost_candle_nullC_joint",
+    (void *)"YIA_ghost_candle_nullD_joint",
+    (void *)"YIA_ghost_candle_nullE_joint",
+    (void *)"YIA_ghost_candle_nullF_joint",
+    (void *)"YIA_ghost_candle_nullG_joint",
+    (void *)"YIA_ghost_candle_nullH_joint",
+    (void *)"YIA_ghost_candle_nullI_joint",
+    (void *)"YIA_ghost_candle_nullJ_joint",
+    (void *)"YIA_ghost_candle_nullK_joint",
+    (void *)"YIA_ghost_candle_nullL_joint",
+    (void *)"YIA_ghost_candle_nullM_joint",
     (void *)0x0
 };
 extern "C" const char lbl_803E93B8[] = "YIA_ghost_chandelier_joint";
-extern "C" const char lbl_803E93D4[] = "YIA_ghost_chandelier_nullA_joint";
-extern "C" const char lbl_803E93F8[] = "YIA_ghost_chandelier_nullB_joint";
 extern "C" const void *const kChildren_YIA_ghost_chandelier[4] = {
     (void *)&lbl_803E93B8,
-    (void *)&lbl_803E93D4,
-    (void *)&lbl_803E93F8,
+    (void *)"YIA_ghost_chandelier_nullA_joint",
+    (void *)"YIA_ghost_chandelier_nullB_joint",
     (void *)0x0
 };
 extern "C" const void *const kAnim_YIA_ghost_Children[6] = {
@@ -1542,27 +1336,17 @@ extern "C" const void *const kAnim_YIA_ghost_Children[6] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E9444[] = "YIA_a_ghost_UV_joint";
-extern "C" const char lbl_803E945C[] = "YIA_ghost_fire_f_joint";
-extern "C" const char lbl_803E9474[] = "YIA_ghost_fire_e_joint";
-extern "C" const char lbl_803E948C[] = "YIA_ghost_fire_d_joint";
-extern "C" const char lbl_803E94A4[] = "YIA_ghost_fire_c_joint";
-extern "C" const char lbl_803E94BC[] = "YIA_ghost_fire_b_joint";
-extern "C" const char lbl_803E94D4[] = "YIA_ghost_fire_a_joint";
-extern "C" const char lbl_803E94EC[] = "YIA_ghost_chandelier_a_joint";
-extern "C" const char lbl_803E950C[] = "YIA_ghost_a_a_joint";
-extern "C" const char lbl_803E9520[] = "YIA_ghost_a_b_joint";
 extern "C" const void *const kAnim_YIA_ghost_Animated[11] = {
-    (void *)&lbl_803E9444,
-    (void *)&lbl_803E945C,
-    (void *)&lbl_803E9474,
-    (void *)&lbl_803E948C,
-    (void *)&lbl_803E94A4,
-    (void *)&lbl_803E94BC,
-    (void *)&lbl_803E94D4,
-    (void *)&lbl_803E94EC,
-    (void *)&lbl_803E950C,
-    (void *)&lbl_803E9520,
+    (void *)"YIA_a_ghost_UV_joint",
+    (void *)"YIA_ghost_fire_f_joint",
+    (void *)"YIA_ghost_fire_e_joint",
+    (void *)"YIA_ghost_fire_d_joint",
+    (void *)"YIA_ghost_fire_c_joint",
+    (void *)"YIA_ghost_fire_b_joint",
+    (void *)"YIA_ghost_fire_a_joint",
+    (void *)"YIA_ghost_chandelier_a_joint",
+    (void *)"YIA_ghost_a_a_joint",
+    (void *)"YIA_ghost_a_b_joint",
     (void *)0x0
 };
 extern "C" const TrackKey kTrk_YIA_gondola_a_chara_rx[4] = { { 0, 0, 25.0f }, { 15, 0, -25.0f }, { 30, 0, 25.0f }, { -1, 0, 0.0f } };
@@ -1613,84 +1397,58 @@ extern "C" const void *const kTrk_YIA_gondola_kasa[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E9658[] = "YIA_gondola_a_chara_joint";
-extern "C" const char lbl_803E9674[] = "YIA_gondola_b_chara_joint";
-extern "C" const char lbl_803E9690[] = "YIA_gondola_c_chara_joint";
-extern "C" const char lbl_803E96AC[] = "YIA_gondola_d_chara_joint";
-extern "C" const char lbl_803E96C8[] = "YIA_gondola_e_chara_joint";
-extern "C" const char lbl_803E96E4[] = "YIA_gondola_f_chara_joint";
-extern "C" const char lbl_803E9700[] = "YIA_gondola_g_chara_joint";
-extern "C" const char lbl_803E971C[] = "YIA_gondola_h_chara_joint";
-extern "C" const char lbl_803E9738[] = "YIA_gondola_i_chara_joint";
-extern "C" const char lbl_803E9754[] = "YIA_gondola_j_chara_joint";
-extern "C" const char lbl_803E9770[] = "YIA_gondola_k_chara_joint";
-extern "C" const char lbl_803E978C[] = "YIA_gondola_l_chara_joint";
-extern "C" const char lbl_803E97A8[] = "YIA_gondola_a_egg_joint";
-extern "C" const char lbl_803E97C0[] = "YIA_gondola_b_egg_joint";
-extern "C" const char lbl_803E97D8[] = "YIA_gondola_c_egg_joint";
-extern "C" const char lbl_803E97F0[] = "YIA_gondola_d_egg_joint";
-extern "C" const char lbl_803E9808[] = "YIA_gondola_e_egg_joint";
-extern "C" const char lbl_803E9820[] = "YIA_gondola_f_egg_joint";
-extern "C" const char lbl_803E9838[] = "YIA_gondola_g_egg_joint";
-extern "C" const char lbl_803E9850[] = "YIA_gondola_h_egg_joint";
-extern "C" const char lbl_803E9868[] = "YIA_gondola_i_egg_joint";
-extern "C" const char lbl_803E9880[] = "YIA_gondola_j_egg_joint";
-extern "C" const char lbl_803E9898[] = "YIA_gondola_k_egg_joint";
-extern "C" const char lbl_803E98B0[] = "YIA_gondola_l_egg_joint";
-extern "C" const char lbl_803E98C8[] = "YIA_gondola_star_joint";
-extern "C" const char lbl_803E98E0[] = "YIA_gondola_kasa_joint";
 extern "C" const void *const kAnim_YIA_gondola_Tracks[54] = {
-    (void *)&lbl_803E9658,
+    (void *)"YIA_gondola_a_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E9674,
+    (void *)"YIA_gondola_b_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E9690,
+    (void *)"YIA_gondola_c_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E96AC,
+    (void *)"YIA_gondola_d_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E96C8,
+    (void *)"YIA_gondola_e_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E96E4,
+    (void *)"YIA_gondola_f_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E9700,
+    (void *)"YIA_gondola_g_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E971C,
+    (void *)"YIA_gondola_h_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E9738,
+    (void *)"YIA_gondola_i_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E9754,
+    (void *)"YIA_gondola_j_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E9770,
+    (void *)"YIA_gondola_k_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E978C,
+    (void *)"YIA_gondola_l_chara_joint",
     (void *)&kTrk_YIA_gondola_a_chara,
-    (void *)&lbl_803E97A8,
+    (void *)"YIA_gondola_a_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E97C0,
+    (void *)"YIA_gondola_b_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E97D8,
+    (void *)"YIA_gondola_c_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E97F0,
+    (void *)"YIA_gondola_d_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E9808,
+    (void *)"YIA_gondola_e_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E9820,
+    (void *)"YIA_gondola_f_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E9838,
+    (void *)"YIA_gondola_g_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E9850,
+    (void *)"YIA_gondola_h_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E9868,
+    (void *)"YIA_gondola_i_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E9880,
+    (void *)"YIA_gondola_j_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E9898,
+    (void *)"YIA_gondola_k_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E98B0,
+    (void *)"YIA_gondola_l_egg_joint",
     (void *)&kTrk_YIA_gondola_a_egg,
-    (void *)&lbl_803E98C8,
+    (void *)"YIA_gondola_star_joint",
     (void *)&kTrk_YIA_gondola_star,
-    (void *)&lbl_803E98E0,
+    (void *)"YIA_gondola_kasa_joint",
     (void *)&kTrk_YIA_gondola_kasa,
     (void *)0x0,
     (void *)&kTrk_None
@@ -1840,42 +1598,30 @@ extern "C" const void *const kTrk_YIA_train_a[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E9D98[] = "YIA_train_a_mini_a_joint";
-extern "C" const char lbl_803E9DB4[] = "YIA_train_a_mini_b_joint";
-extern "C" const char lbl_803E9DD0[] = "YIA_train_a_smoke_a_joint";
-extern "C" const char lbl_803E9DEC[] = "YIA_train_a_smoke_aa_joint";
-extern "C" const char lbl_803E9E08[] = "YIA_train_a_smoke_b_joint";
-extern "C" const char lbl_803E9E24[] = "YIA_train_a_smoke_bb_joint";
-extern "C" const char lbl_803E9E40[] = "YIA_train_a_smoke_c_joint";
-extern "C" const char lbl_803E9E5C[] = "YIA_train_a_smoke_cc_joint";
-extern "C" const char lbl_803E9E78[] = "YIA_train_a_train_a_joint";
-extern "C" const char lbl_803E9E94[] = "YIA_train_a_train_b_joint";
-extern "C" const char lbl_803E9EB0[] = "YIA_train_a_train_joint";
-extern "C" const char lbl_803E9EC8[] = "YIA_train_a_joint";
 extern "C" const void *const kAnim_YIA_train_a_Tracks[26] = {
-    (void *)&lbl_803E9D98,
+    (void *)"YIA_train_a_mini_a_joint",
     (void *)&kTrk_YIA_train_a_mini_a,
-    (void *)&lbl_803E9DB4,
+    (void *)"YIA_train_a_mini_b_joint",
     (void *)&kTrk_YIA_train_a_mini_b,
-    (void *)&lbl_803E9DD0,
+    (void *)"YIA_train_a_smoke_a_joint",
     (void *)&kTrk_YIA_train_a_smoke_a,
-    (void *)&lbl_803E9DEC,
+    (void *)"YIA_train_a_smoke_aa_joint",
     (void *)&kTrk_YIA_train_a_smoke_aa,
-    (void *)&lbl_803E9E08,
+    (void *)"YIA_train_a_smoke_b_joint",
     (void *)&kTrk_YIA_train_a_smoke_b,
-    (void *)&lbl_803E9E24,
+    (void *)"YIA_train_a_smoke_bb_joint",
     (void *)&kTrk_YIA_train_a_smoke_bb,
-    (void *)&lbl_803E9E40,
+    (void *)"YIA_train_a_smoke_c_joint",
     (void *)&kTrk_YIA_train_a_smoke_c,
-    (void *)&lbl_803E9E5C,
+    (void *)"YIA_train_a_smoke_cc_joint",
     (void *)&kTrk_YIA_train_a_smoke_cc,
-    (void *)&lbl_803E9E78,
+    (void *)"YIA_train_a_train_a_joint",
     (void *)&kTrk_YIA_train_a_train_a,
-    (void *)&lbl_803E9E94,
+    (void *)"YIA_train_a_train_b_joint",
     (void *)&kTrk_YIA_train_a_train_b,
-    (void *)&lbl_803E9EB0,
+    (void *)"YIA_train_a_train_joint",
     (void *)&kTrk_YIA_train_a_train,
-    (void *)&lbl_803E9EC8,
+    (void *)"YIA_train_a_joint",
     (void *)&kTrk_YIA_train_a,
     (void *)0x0,
     (void *)&kTrk_None
@@ -1894,42 +1640,30 @@ extern "C" const void *const kTrk_YIA_train_b[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803E9FE0[] = "YIA_train_b_mini_a_joint";
-extern "C" const char lbl_803E9FFC[] = "YIA_train_b_mini_b_joint";
-extern "C" const char lbl_803EA018[] = "YIA_train_b_smoke_a_joint";
-extern "C" const char lbl_803EA034[] = "YIA_train_b_smoke_aa_joint";
-extern "C" const char lbl_803EA050[] = "YIA_train_b_smoke_b_joint";
-extern "C" const char lbl_803EA06C[] = "YIA_train_b_smoke_bb_joint";
-extern "C" const char lbl_803EA088[] = "YIA_train_b_smoke_c_joint";
-extern "C" const char lbl_803EA0A4[] = "YIA_train_b_smoke_cc_joint";
-extern "C" const char lbl_803EA0C0[] = "YIA_train_b_train_a_joint";
-extern "C" const char lbl_803EA0DC[] = "YIA_train_b_train_b_joint";
-extern "C" const char lbl_803EA0F8[] = "YIA_train_b_train_joint";
-extern "C" const char lbl_803EA110[] = "YIA_train_b_joint";
 extern "C" const void *const kAnim_YIA_train_b_Tracks[26] = {
-    (void *)&lbl_803E9FE0,
+    (void *)"YIA_train_b_mini_a_joint",
     (void *)&kTrk_YIA_train_a_mini_a,
-    (void *)&lbl_803E9FFC,
+    (void *)"YIA_train_b_mini_b_joint",
     (void *)&kTrk_YIA_train_a_mini_b,
-    (void *)&lbl_803EA018,
+    (void *)"YIA_train_b_smoke_a_joint",
     (void *)&kTrk_YIA_train_a_smoke_a,
-    (void *)&lbl_803EA034,
+    (void *)"YIA_train_b_smoke_aa_joint",
     (void *)&kTrk_YIA_train_a_smoke_aa,
-    (void *)&lbl_803EA050,
+    (void *)"YIA_train_b_smoke_b_joint",
     (void *)&kTrk_YIA_train_a_smoke_b,
-    (void *)&lbl_803EA06C,
+    (void *)"YIA_train_b_smoke_bb_joint",
     (void *)&kTrk_YIA_train_a_smoke_bb,
-    (void *)&lbl_803EA088,
+    (void *)"YIA_train_b_smoke_c_joint",
     (void *)&kTrk_YIA_train_a_smoke_c,
-    (void *)&lbl_803EA0A4,
+    (void *)"YIA_train_b_smoke_cc_joint",
     (void *)&kTrk_YIA_train_a_smoke_cc,
-    (void *)&lbl_803EA0C0,
+    (void *)"YIA_train_b_train_a_joint",
     (void *)&kTrk_YIA_train_a_train_a,
-    (void *)&lbl_803EA0DC,
+    (void *)"YIA_train_b_train_b_joint",
     (void *)&kTrk_YIA_train_a_train_b,
-    (void *)&lbl_803EA0F8,
+    (void *)"YIA_train_b_train_joint",
     (void *)&kTrk_YIA_train_a_train,
-    (void *)&lbl_803EA110,
+    (void *)"YIA_train_b_joint",
     (void *)&kTrk_YIA_train_b,
     (void *)0x0,
     (void *)&kTrk_None
@@ -1982,130 +1716,104 @@ extern "C" const void *const kTrk_YIA_startB_a[9] = {
     (void *)&kTrk_YIA_startB_a_sy,
     (void *)0x0
 };
-extern "C" const char lbl_803EA3EC[] = "YIA_startB_a_joint";
-extern "C" const char lbl_803EA400[] = "YIA_startB_b_joint";
-extern "C" const char lbl_803EA414[] = "YIA_startB_c_joint";
-extern "C" const char lbl_803EA428[] = "YIA_startB_s_joint";
 extern "C" const void *const kAnim_YIA_startB_Tracks[10] = {
-    (void *)&lbl_803EA3EC,
+    (void *)"YIA_startB_a_joint",
     (void *)&kTrk_YIA_startB_a,
-    (void *)&lbl_803EA400,
+    (void *)"YIA_startB_b_joint",
     (void *)&kTrk_YIA_startB_b,
-    (void *)&lbl_803EA414,
+    (void *)"YIA_startB_c_joint",
     (void *)&kTrk_YIA_startB_c,
-    (void *)&lbl_803EA428,
+    (void *)"YIA_startB_s_joint",
     (void *)&kTrk_YIA_startB_s,
     (void *)0x0,
     (void *)&kTrk_None
 };
-extern "C" const char lbl_803EA464[] = "YIA_booB_a.dat";
-extern "C" const char lbl_803EA474[] = "YIA_booB_b.dat";
-extern "C" const char lbl_803EA484[] = "YIA_booB_c.dat";
-extern "C" const char lbl_803EA494[] = "YIA_cake.dat";
-extern "C" const char lbl_803EA4A4[] = "YIA_cakeB_a.dat";
-extern "C" const char lbl_803EA4B4[] = "YIA_cakeB_b.dat";
-extern "C" const char lbl_803EA4C4[] = "YIA_circus_a.dat";
-extern "C" const char lbl_803EA4D8[] = "YIA_circus_b.dat";
-extern "C" const char lbl_803EA4EC[] = "YIA_egg_a.dat";
-extern "C" const char lbl_803EA4FC[] = "YIA_egg_b.dat";
-extern "C" const char lbl_803EA50C[] = "YIA_eggB.dat";
-extern "C" const char lbl_803EA51C[] = "YIA_kanransya.dat";
-extern "C" const char lbl_803EA530[] = "YIA_ghost.dat";
-extern "C" const char lbl_803EA540[] = "YIA_gear.dat";
-extern "C" const char lbl_803EA550[] = "YIA_gearB_a.dat";
-extern "C" const char lbl_803EA560[] = "YIA_gearB_b.dat";
-extern "C" const char lbl_803EA570[] = "YIA_gondola.dat";
-extern "C" const char lbl_803EA580[] = "YIA_startB.dat";
-extern "C" const char lbl_803EA590[] = "YIA_train_a.dat";
-extern "C" const char lbl_803EA5A0[] = "YIA_train_b.dat";
-extern "C" const char lbl_803EA5B0[] = "YIA_viking.dat";
-extern "C" const char lbl_803EA5C0[] = "YIA_waterfall.dat";
 extern "C" const void *const kMapAnimGroups_YIA[92] = {
-    (void *)&lbl_803EA464,
+    (void *)"YIA_booB_a.dat",
     (void *)&kAnim_YIA_booB_a_Tracks,
     (void *)&kAnim_YIA_booB_a_Children,
     (void *)0x0,
-    (void *)&lbl_803EA474,
+    (void *)"YIA_booB_b.dat",
     (void *)&kAnim_YIA_booB_b_Tracks,
     (void *)&kAnim_YIA_booB_b_Children,
     (void *)0x0,
-    (void *)&lbl_803EA484,
+    (void *)"YIA_booB_c.dat",
     (void *)&kAnim_YIA_booB_c_Tracks,
     (void *)&kAnim_YIA_booB_c_Children,
     (void *)0x0,
-    (void *)&lbl_803EA494,
+    (void *)"YIA_cake.dat",
     (void *)&kAnim_YIA_cake_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA4A4,
+    (void *)"YIA_cakeB_a.dat",
     (void *)&kAnim_YIA_cakeB_a_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA4B4,
+    (void *)"YIA_cakeB_b.dat",
     (void *)&kAnim_YIA_cakeB_b_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA4C4,
+    (void *)"YIA_circus_a.dat",
     (void *)&kAnim_YIA_circus_a_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA4D8,
+    (void *)"YIA_circus_b.dat",
     (void *)&kAnim_YIA_circus_b_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA4EC,
+    (void *)"YIA_egg_a.dat",
     (void *)&kAnim_YIA_egg_a_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA4FC,
+    (void *)"YIA_egg_b.dat",
     (void *)&kAnim_YIA_egg_b_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA50C,
+    (void *)"YIA_eggB.dat",
     (void *)&kAnim_YIA_eggB_Tracks,
     (void *)&kAnim_YIA_eggB_Children,
     (void *)0x0,
-    (void *)&lbl_803EA51C,
+    (void *)"YIA_kanransya.dat",
     (void *)&kAnim_YIA_kanransya_Tracks,
     (void *)&kAnim_YIA_kanransya_Children,
     (void *)0x0,
-    (void *)&lbl_803EA530,
+    (void *)"YIA_ghost.dat",
     (void *)&kAnim_YIA_ghost_Tracks,
     (void *)&kAnim_YIA_ghost_Children,
     (void *)&kAnim_YIA_ghost_Animated,
-    (void *)&lbl_803EA540,
+    (void *)"YIA_gear.dat",
     (void *)&kAnim_YIA_gear_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA550,
+    (void *)"YIA_gearB_a.dat",
     (void *)&kAnim_YIA_gearB_a_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA560,
+    (void *)"YIA_gearB_b.dat",
     (void *)&kAnim_YIA_gearB_b_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA570,
+    (void *)"YIA_gondola.dat",
     (void *)&kAnim_YIA_gondola_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA580,
+    (void *)"YIA_startB.dat",
     (void *)&kAnim_YIA_startB_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA590,
+    (void *)"YIA_train_a.dat",
     (void *)&kAnim_YIA_train_a_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA5A0,
+    (void *)"YIA_train_b.dat",
     (void *)&kAnim_YIA_train_b_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA5B0,
+    (void *)"YIA_viking.dat",
     (void *)&kAnim_YIA_viking_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EA5C0,
+    (void *)"YIA_waterfall.dat",
     (void *)&kAnim_YIA_waterfall_Tracks,
     (void *)0x0,
     (void *)&lbl_806DBDD8,
@@ -2153,18 +1861,14 @@ extern "C" const void *const kTrk_DNA_b[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EA950[] = "DNA_airship_a_joint";
-extern "C" const char lbl_803EA964[] = "DNA_a_joint";
-extern "C" const char lbl_803EA970[] = "DNA_b_joint";
-extern "C" const char lbl_803EA97C[] = "DNA_c_joint";
 extern "C" const void *const kAnim_DNA_airship_as_Tracks[10] = {
-    (void *)&lbl_803EA950,
+    (void *)"DNA_airship_a_joint",
     (void *)&kTrk_DNA_airship_a,
-    (void *)&lbl_803EA964,
+    (void *)"DNA_a_joint",
     (void *)&kTrk_DNA_a,
-    (void *)&lbl_803EA970,
+    (void *)"DNA_b_joint",
     (void *)&kTrk_DNA_b,
-    (void *)&lbl_803EA97C,
+    (void *)"DNA_c_joint",
     (void *)&kTrk_DNA_b,
     (void *)0x0,
     (void *)&kTrk_None
@@ -2365,14 +2069,6 @@ extern "C" const char lbl_803EB10C[] = "DNA_dino_a3_a_joint";
 extern "C" const char lbl_803EB120[] = "DNA_dino_a3_b_joint";
 extern "C" const char lbl_803EB134[] = "DNA_dino_a3_c_joint";
 extern "C" const char lbl_803EB148[] = "DNA_dino_a3_d_joint";
-extern "C" const char lbl_803EB15C[] = "DNA_dino_al_a_joint";
-extern "C" const char lbl_803EB170[] = "DNA_dino_al_b_joint";
-extern "C" const char lbl_803EB184[] = "DNA_dino_al_c_joint";
-extern "C" const char lbl_803EB198[] = "DNA_dino_al_d_joint";
-extern "C" const char lbl_803EB1AC[] = "DNA_dino_al_e_joint";
-extern "C" const char lbl_803EB1C0[] = "DNA_dino_al_f_joint";
-extern "C" const char lbl_803EB1D4[] = "DNA_dino_al_g_joint";
-extern "C" const char lbl_803EB1E8[] = "DNA_dino_al_h_joint";
 extern "C" const void *const kAnim_DNA_dino_al_Tracks[46] = {
     (void *)&lbl_803EB044,
     (void *)&kTrk_DNA_dino_a1_a,
@@ -2402,29 +2098,25 @@ extern "C" const void *const kAnim_DNA_dino_al_Tracks[46] = {
     (void *)&kTrk_DNA_dino_a3_c,
     (void *)&lbl_803EB148,
     (void *)&kTrk_DNA_dino_a3_d,
-    (void *)&lbl_803EB15C,
+    (void *)"DNA_dino_al_a_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB170,
+    (void *)"DNA_dino_al_b_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB184,
+    (void *)"DNA_dino_al_c_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB198,
+    (void *)"DNA_dino_al_d_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB1AC,
+    (void *)"DNA_dino_al_e_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB1C0,
+    (void *)"DNA_dino_al_f_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB1D4,
+    (void *)"DNA_dino_al_g_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB1E8,
+    (void *)"DNA_dino_al_h_joint",
     (void *)&kTrk_DNA_dino_al_a,
     (void *)0x0,
     (void *)&kTrk_None
 };
-extern "C" const char lbl_803EB2B4[] = "DNA_dino_alr_a_joint";
-extern "C" const char lbl_803EB2CC[] = "DNA_dino_alr_b_joint";
-extern "C" const char lbl_803EB2E4[] = "DNA_dino_alr_c_joint";
-extern "C" const char lbl_803EB2FC[] = "DNA_dino_alr_d_joint";
 extern "C" const void *const kAnim_DNA_dino_alr_Tracks[38] = {
     (void *)&lbl_803EB044,
     (void *)&kTrk_DNA_dino_a1_a,
@@ -2454,13 +2146,13 @@ extern "C" const void *const kAnim_DNA_dino_alr_Tracks[38] = {
     (void *)&kTrk_DNA_dino_a3_c,
     (void *)&lbl_803EB148,
     (void *)&kTrk_DNA_dino_a3_d,
-    (void *)&lbl_803EB2B4,
+    (void *)"DNA_dino_alr_a_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB2CC,
+    (void *)"DNA_dino_alr_b_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB2E4,
+    (void *)"DNA_dino_alr_c_joint",
     (void *)&kTrk_DNA_dino_al_a,
-    (void *)&lbl_803EB2FC,
+    (void *)"DNA_dino_alr_d_joint",
     (void *)&kTrk_DNA_dino_al_a,
     (void *)0x0,
     (void *)&kTrk_None
@@ -2594,10 +2286,6 @@ extern "C" const char lbl_803EB7A0[] = "DNA_dino_a5_a_joint";
 extern "C" const char lbl_803EB7B4[] = "DNA_dino_a5_b_joint";
 extern "C" const char lbl_803EB7C8[] = "DNA_dino_a5_c_joint";
 extern "C" const char lbl_803EB7DC[] = "DNA_dino_a5_d_joint";
-extern "C" const char lbl_803EB7F0[] = "DNA_dino_as_a_joint";
-extern "C" const char lbl_803EB804[] = "DNA_dino_as_b_joint";
-extern "C" const char lbl_803EB818[] = "DNA_dino_as_c_joint";
-extern "C" const char lbl_803EB82C[] = "DNA_dino_as_d_joint";
 extern "C" const void *const kAnim_DNA_dino_as_Tracks[54] = {
     (void *)&lbl_803EB044,
     (void *)&kTrk_DNA_dino_a1_a,
@@ -2643,13 +2331,13 @@ extern "C" const void *const kAnim_DNA_dino_as_Tracks[54] = {
     (void *)&kTrk_DNA_dino_a5_c,
     (void *)&lbl_803EB7DC,
     (void *)&kTrk_DNA_dino_a5_d,
-    (void *)&lbl_803EB7F0,
+    (void *)"DNA_dino_as_a_joint",
     (void *)&kTrk_DNA_dino_as_a,
-    (void *)&lbl_803EB804,
+    (void *)"DNA_dino_as_b_joint",
     (void *)&kTrk_DNA_dino_as_a,
-    (void *)&lbl_803EB818,
+    (void *)"DNA_dino_as_c_joint",
     (void *)&kTrk_DNA_dino_as_a,
-    (void *)&lbl_803EB82C,
+    (void *)"DNA_dino_as_d_joint",
     (void *)&kTrk_DNA_dino_as_a,
     (void *)0x0,
     (void *)&kTrk_None
@@ -2666,10 +2354,6 @@ extern "C" const void *const kTrk_DNA_dino_a4_c_2[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EB96C[] = "DNA_dino_asr_a_joint";
-extern "C" const char lbl_803EB984[] = "DNA_dino_asr_b_joint";
-extern "C" const char lbl_803EB99C[] = "DNA_dino_asr_c_joint";
-extern "C" const char lbl_803EB9B4[] = "DNA_dino_asr_d_joint";
 extern "C" const void *const kAnim_DNA_dino_asr_Tracks[54] = {
     (void *)&lbl_803EB044,
     (void *)&kTrk_DNA_dino_a1_a,
@@ -2715,13 +2399,13 @@ extern "C" const void *const kAnim_DNA_dino_asr_Tracks[54] = {
     (void *)&kTrk_DNA_dino_a4_c_2,
     (void *)&lbl_803EB7DC,
     (void *)&kTrk_DNA_dino_a5_d,
-    (void *)&lbl_803EB96C,
+    (void *)"DNA_dino_asr_a_joint",
     (void *)&kTrk_DNA_dino_as_a,
-    (void *)&lbl_803EB984,
+    (void *)"DNA_dino_asr_b_joint",
     (void *)&kTrk_DNA_dino_as_a,
-    (void *)&lbl_803EB99C,
+    (void *)"DNA_dino_asr_c_joint",
     (void *)&kTrk_DNA_dino_as_a,
-    (void *)&lbl_803EB9B4,
+    (void *)"DNA_dino_asr_d_joint",
     (void *)&kTrk_DNA_dino_as_a,
     (void *)0x0,
     (void *)&kTrk_None
@@ -2827,30 +2511,22 @@ extern "C" const void *const kTrk_DNA_dino_c_h[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EC1F4[] = "DNA_dino_c_a_joint";
-extern "C" const char lbl_803EC208[] = "DNA_dino_c_b_joint";
-extern "C" const char lbl_803EC21C[] = "DNA_dino_c_c_joint";
-extern "C" const char lbl_803EC230[] = "DNA_dino_c_d_joint";
-extern "C" const char lbl_803EC244[] = "DNA_dino_c_e_joint";
-extern "C" const char lbl_803EC258[] = "DNA_dino_c_f_joint";
-extern "C" const char lbl_803EC26C[] = "DNA_dino_c_g_joint";
-extern "C" const char lbl_803EC280[] = "DNA_dino_c_h_joint";
 extern "C" const void *const kAnim_DNA_dino_c_Tracks[18] = {
-    (void *)&lbl_803EC1F4,
+    (void *)"DNA_dino_c_a_joint",
     (void *)&kTrk_DNA_dino_c_a,
-    (void *)&lbl_803EC208,
+    (void *)"DNA_dino_c_b_joint",
     (void *)&kTrk_DNA_dino_c_b,
-    (void *)&lbl_803EC21C,
+    (void *)"DNA_dino_c_c_joint",
     (void *)&kTrk_DNA_dino_c_c,
-    (void *)&lbl_803EC230,
+    (void *)"DNA_dino_c_d_joint",
     (void *)&kTrk_DNA_dino_c_d,
-    (void *)&lbl_803EC244,
+    (void *)"DNA_dino_c_e_joint",
     (void *)&kTrk_DNA_dino_c_e,
-    (void *)&lbl_803EC258,
+    (void *)"DNA_dino_c_f_joint",
     (void *)&kTrk_DNA_dino_c_f,
-    (void *)&lbl_803EC26C,
+    (void *)"DNA_dino_c_g_joint",
     (void *)&kTrk_DNA_dino_c_g,
-    (void *)&lbl_803EC280,
+    (void *)"DNA_dino_c_h_joint",
     (void *)&kTrk_DNA_dino_c_h,
     (void *)0x0,
     (void *)&kTrk_None
@@ -3163,84 +2839,58 @@ extern "C" const void *const kTrk_DNA_dino_d2_m[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803ECCA0[] = "DNA_dino_d1_a_joint";
-extern "C" const char lbl_803ECCB4[] = "DNA_dino_d1_b_joint";
-extern "C" const char lbl_803ECCC8[] = "DNA_dino_d1_c_joint";
-extern "C" const char lbl_803ECCDC[] = "DNA_dino_d1_d_joint";
-extern "C" const char lbl_803ECCF0[] = "DNA_dino_d1_e_joint";
-extern "C" const char lbl_803ECD04[] = "DNA_dino_d1_f_joint";
-extern "C" const char lbl_803ECD18[] = "DNA_dino_d1_g_joint";
-extern "C" const char lbl_803ECD2C[] = "DNA_dino_d1_h_joint";
-extern "C" const char lbl_803ECD40[] = "DNA_dino_d1_i_joint";
-extern "C" const char lbl_803ECD54[] = "DNA_dino_d1_j_joint";
-extern "C" const char lbl_803ECD68[] = "DNA_dino_d1_k_joint";
-extern "C" const char lbl_803ECD7C[] = "DNA_dino_d1_l_joint";
-extern "C" const char lbl_803ECD90[] = "DNA_dino_d1_m_joint";
-extern "C" const char lbl_803ECDA4[] = "DNA_dino_d2_a_joint";
-extern "C" const char lbl_803ECDB8[] = "DNA_dino_d2_b_joint";
-extern "C" const char lbl_803ECDCC[] = "DNA_dino_d2_c_joint";
-extern "C" const char lbl_803ECDE0[] = "DNA_dino_d2_d_joint";
-extern "C" const char lbl_803ECDF4[] = "DNA_dino_d2_e_joint";
-extern "C" const char lbl_803ECE08[] = "DNA_dino_d2_f_joint";
-extern "C" const char lbl_803ECE1C[] = "DNA_dino_d2_g_joint";
-extern "C" const char lbl_803ECE30[] = "DNA_dino_d2_h_joint";
-extern "C" const char lbl_803ECE44[] = "DNA_dino_d2_i_joint";
-extern "C" const char lbl_803ECE58[] = "DNA_dino_d2_j_joint";
-extern "C" const char lbl_803ECE6C[] = "DNA_dino_d2_k_joint";
-extern "C" const char lbl_803ECE80[] = "DNA_dino_d2_l_joint";
-extern "C" const char lbl_803ECE94[] = "DNA_dino_d2_m_joint";
 extern "C" const void *const kAnim_DNA_dino_d_Tracks[54] = {
-    (void *)&lbl_803ECCA0,
+    (void *)"DNA_dino_d1_a_joint",
     (void *)&kTrk_DNA_dino_d1_a,
-    (void *)&lbl_803ECCB4,
+    (void *)"DNA_dino_d1_b_joint",
     (void *)&kTrk_DNA_dino_d1_b,
-    (void *)&lbl_803ECCC8,
+    (void *)"DNA_dino_d1_c_joint",
     (void *)&kTrk_DNA_dino_d1_c,
-    (void *)&lbl_803ECCDC,
+    (void *)"DNA_dino_d1_d_joint",
     (void *)&kTrk_DNA_dino_d1_d,
-    (void *)&lbl_803ECCF0,
+    (void *)"DNA_dino_d1_e_joint",
     (void *)&kTrk_DNA_dino_d1_d,
-    (void *)&lbl_803ECD04,
+    (void *)"DNA_dino_d1_f_joint",
     (void *)&kTrk_DNA_dino_d1_f,
-    (void *)&lbl_803ECD18,
+    (void *)"DNA_dino_d1_g_joint",
     (void *)&kTrk_DNA_dino_d1_g,
-    (void *)&lbl_803ECD2C,
+    (void *)"DNA_dino_d1_h_joint",
     (void *)&kTrk_DNA_dino_d1_h,
-    (void *)&lbl_803ECD40,
+    (void *)"DNA_dino_d1_i_joint",
     (void *)&kTrk_DNA_dino_d1_i,
-    (void *)&lbl_803ECD54,
+    (void *)"DNA_dino_d1_j_joint",
     (void *)&kTrk_DNA_dino_d1_j,
-    (void *)&lbl_803ECD68,
+    (void *)"DNA_dino_d1_k_joint",
     (void *)&kTrk_DNA_dino_d1_k,
-    (void *)&lbl_803ECD7C,
+    (void *)"DNA_dino_d1_l_joint",
     (void *)&kTrk_DNA_dino_d1_l,
-    (void *)&lbl_803ECD90,
+    (void *)"DNA_dino_d1_m_joint",
     (void *)&kTrk_DNA_dino_d1_m,
-    (void *)&lbl_803ECDA4,
+    (void *)"DNA_dino_d2_a_joint",
     (void *)&kTrk_DNA_dino_d2_a,
-    (void *)&lbl_803ECDB8,
+    (void *)"DNA_dino_d2_b_joint",
     (void *)&kTrk_DNA_dino_d2_b,
-    (void *)&lbl_803ECDCC,
+    (void *)"DNA_dino_d2_c_joint",
     (void *)&kTrk_DNA_dino_d2_c,
-    (void *)&lbl_803ECDE0,
+    (void *)"DNA_dino_d2_d_joint",
     (void *)&kTrk_DNA_dino_d2_d,
-    (void *)&lbl_803ECDF4,
+    (void *)"DNA_dino_d2_e_joint",
     (void *)&kTrk_DNA_dino_d2_e,
-    (void *)&lbl_803ECE08,
+    (void *)"DNA_dino_d2_f_joint",
     (void *)&kTrk_DNA_dino_d2_f,
-    (void *)&lbl_803ECE1C,
+    (void *)"DNA_dino_d2_g_joint",
     (void *)&kTrk_DNA_dino_d2_g,
-    (void *)&lbl_803ECE30,
+    (void *)"DNA_dino_d2_h_joint",
     (void *)&kTrk_DNA_dino_d2_h,
-    (void *)&lbl_803ECE44,
+    (void *)"DNA_dino_d2_i_joint",
     (void *)&kTrk_DNA_dino_d2_i,
-    (void *)&lbl_803ECE58,
+    (void *)"DNA_dino_d2_j_joint",
     (void *)&kTrk_DNA_dino_d2_j,
-    (void *)&lbl_803ECE6C,
+    (void *)"DNA_dino_d2_k_joint",
     (void *)&kTrk_DNA_dino_d2_k,
-    (void *)&lbl_803ECE80,
+    (void *)"DNA_dino_d2_l_joint",
     (void *)&kTrk_DNA_dino_d2_l,
-    (void *)&lbl_803ECE94,
+    (void *)"DNA_dino_d2_m_joint",
     (void *)&kTrk_DNA_dino_d2_m,
     (void *)0x0,
     (void *)&kTrk_None
@@ -3347,30 +2997,22 @@ extern "C" const void *const kTrk_DNA_dino_f_h[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803ED490[] = "DNA_dino_f_a_joint";
-extern "C" const char lbl_803ED4A4[] = "DNA_dino_f_b_joint";
-extern "C" const char lbl_803ED4B8[] = "DNA_dino_f_c_joint";
-extern "C" const char lbl_803ED4CC[] = "DNA_dino_f_d_joint";
-extern "C" const char lbl_803ED4E0[] = "DNA_dino_f_e_joint";
-extern "C" const char lbl_803ED4F4[] = "DNA_dino_f_f_joint";
-extern "C" const char lbl_803ED508[] = "DNA_dino_f_g_joint";
-extern "C" const char lbl_803ED51C[] = "DNA_dino_f_h_joint";
 extern "C" const void *const kAnim_DNA_dino_f_Tracks[18] = {
-    (void *)&lbl_803ED490,
+    (void *)"DNA_dino_f_a_joint",
     (void *)&kTrk_DNA_dino_f_a,
-    (void *)&lbl_803ED4A4,
+    (void *)"DNA_dino_f_b_joint",
     (void *)&kTrk_DNA_dino_f_b,
-    (void *)&lbl_803ED4B8,
+    (void *)"DNA_dino_f_c_joint",
     (void *)&kTrk_DNA_dino_f_c,
-    (void *)&lbl_803ED4CC,
+    (void *)"DNA_dino_f_d_joint",
     (void *)&kTrk_DNA_dino_f_d,
-    (void *)&lbl_803ED4E0,
+    (void *)"DNA_dino_f_e_joint",
     (void *)&kTrk_DNA_dino_f_e,
-    (void *)&lbl_803ED4F4,
+    (void *)"DNA_dino_f_f_joint",
     (void *)&kTrk_DNA_dino_f_f,
-    (void *)&lbl_803ED508,
+    (void *)"DNA_dino_f_g_joint",
     (void *)&kTrk_DNA_dino_f_g,
-    (void *)&lbl_803ED51C,
+    (void *)"DNA_dino_f_h_joint",
     (void *)&kTrk_DNA_dino_f_h,
     (void *)0x0,
     (void *)&kTrk_None
@@ -3474,30 +3116,22 @@ extern "C" const void *const kTrk_DNA_dino_fr_h[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803ED990[] = "DNA_dino_fr_a_joint";
-extern "C" const char lbl_803ED9A4[] = "DNA_dino_fr_b_joint";
-extern "C" const char lbl_803ED9B8[] = "DNA_dino_fr_c_joint";
-extern "C" const char lbl_803ED9CC[] = "DNA_dino_fr_d_joint";
-extern "C" const char lbl_803ED9E0[] = "DNA_dino_fr_e_joint";
-extern "C" const char lbl_803ED9F4[] = "DNA_dino_fr_f_joint";
-extern "C" const char lbl_803EDA08[] = "DNA_dino_fr_g_joint";
-extern "C" const char lbl_803EDA1C[] = "DNA_dino_fr_h_joint";
 extern "C" const void *const kAnim_DNA_dino_fr_Tracks[18] = {
-    (void *)&lbl_803ED990,
+    (void *)"DNA_dino_fr_a_joint",
     (void *)&kTrk_DNA_dino_fr_a,
-    (void *)&lbl_803ED9A4,
+    (void *)"DNA_dino_fr_b_joint",
     (void *)&kTrk_DNA_dino_fr_b,
-    (void *)&lbl_803ED9B8,
+    (void *)"DNA_dino_fr_c_joint",
     (void *)&kTrk_DNA_dino_fr_c,
-    (void *)&lbl_803ED9CC,
+    (void *)"DNA_dino_fr_d_joint",
     (void *)&kTrk_DNA_dino_fr_d,
-    (void *)&lbl_803ED9E0,
+    (void *)"DNA_dino_fr_e_joint",
     (void *)&kTrk_DNA_dino_fr_e,
-    (void *)&lbl_803ED9F4,
+    (void *)"DNA_dino_fr_f_joint",
     (void *)&kTrk_DNA_dino_fr_f,
-    (void *)&lbl_803EDA08,
+    (void *)"DNA_dino_fr_g_joint",
     (void *)&kTrk_DNA_dino_fr_g,
-    (void *)&lbl_803EDA1C,
+    (void *)"DNA_dino_fr_h_joint",
     (void *)&kTrk_DNA_dino_fr_h,
     (void *)0x0,
     (void *)&kTrk_None
@@ -3514,18 +3148,14 @@ extern "C" const void *const kTrk_DNA_y[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EDAB4[] = "DNA_y_joint";
-extern "C" const char lbl_803EDAC0[] = "DNA_y1_joint";
-extern "C" const char lbl_803EDAD0[] = "DNA_y2_joint";
-extern "C" const char lbl_803EDAE0[] = "DNA_y3_joint";
 extern "C" const void *const kAnim_DNA_Rlamp_a_Tracks[10] = {
-    (void *)&lbl_803EDAB4,
+    (void *)"DNA_y_joint",
     (void *)&kTrk_DNA_y,
-    (void *)&lbl_803EDAC0,
+    (void *)"DNA_y1_joint",
     (void *)&kTrk_DNA_y,
-    (void *)&lbl_803EDAD0,
+    (void *)"DNA_y2_joint",
     (void *)&kTrk_DNA_y,
-    (void *)&lbl_803EDAE0,
+    (void *)"DNA_y3_joint",
     (void *)&kTrk_DNA_y,
     (void *)0x0,
     (void *)&kTrk_None
@@ -3626,30 +3256,22 @@ extern "C" const void *const kTrk_DNA_slight_a_h[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EDD38[] = "DNA_slight_a_a_joint";
-extern "C" const char lbl_803EDD50[] = "DNA_slight_a_b_joint";
-extern "C" const char lbl_803EDD68[] = "DNA_slight_a_c_joint";
-extern "C" const char lbl_803EDD80[] = "DNA_slight_a_d_joint";
-extern "C" const char lbl_803EDD98[] = "DNA_slight_a_e_joint";
-extern "C" const char lbl_803EDDB0[] = "DNA_slight_a_f_joint";
-extern "C" const char lbl_803EDDC8[] = "DNA_slight_a_g_joint";
-extern "C" const char lbl_803EDDE0[] = "DNA_slight_a_h_joint";
 extern "C" const void *const kAnim_DNA_spotlight_a_Tracks[18] = {
-    (void *)&lbl_803EDD38,
+    (void *)"DNA_slight_a_a_joint",
     (void *)&kTrk_DNA_slight_a_a,
-    (void *)&lbl_803EDD50,
+    (void *)"DNA_slight_a_b_joint",
     (void *)&kTrk_DNA_slight_a_b,
-    (void *)&lbl_803EDD68,
+    (void *)"DNA_slight_a_c_joint",
     (void *)&kTrk_DNA_slight_a_c,
-    (void *)&lbl_803EDD80,
+    (void *)"DNA_slight_a_d_joint",
     (void *)&kTrk_DNA_slight_a_d,
-    (void *)&lbl_803EDD98,
+    (void *)"DNA_slight_a_e_joint",
     (void *)&kTrk_DNA_slight_a_e,
-    (void *)&lbl_803EDDB0,
+    (void *)"DNA_slight_a_f_joint",
     (void *)&kTrk_DNA_slight_a_f,
-    (void *)&lbl_803EDDC8,
+    (void *)"DNA_slight_a_g_joint",
     (void *)&kTrk_DNA_slight_a_g,
-    (void *)&lbl_803EDDE0,
+    (void *)"DNA_slight_a_h_joint",
     (void *)&kTrk_DNA_slight_a_h,
     (void *)0x0,
     (void *)&kTrk_None
@@ -3765,33 +3387,24 @@ extern "C" const void *const kTrk_DNA_dino_e_i[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EE38C[] = "DNA_dino_e_a_joint";
-extern "C" const char lbl_803EE3A0[] = "DNA_dino_e_b_joint";
-extern "C" const char lbl_803EE3B4[] = "DNA_dino_e_c_joint";
-extern "C" const char lbl_803EE3C8[] = "DNA_dino_e_d_joint";
-extern "C" const char lbl_803EE3DC[] = "DNA_dino_e_e_joint";
-extern "C" const char lbl_803EE3F0[] = "DNA_dino_e_f_joint";
-extern "C" const char lbl_803EE404[] = "DNA_dino_e_g_joint";
-extern "C" const char lbl_803EE418[] = "DNA_dino_e_h_joint";
-extern "C" const char lbl_803EE42C[] = "DNA_dino_e_i_joint";
 extern "C" const void *const kAnim_DNA_dino_e_Tracks[20] = {
-    (void *)&lbl_803EE38C,
+    (void *)"DNA_dino_e_a_joint",
     (void *)&kTrk_DNA_dino_e_a,
-    (void *)&lbl_803EE3A0,
+    (void *)"DNA_dino_e_b_joint",
     (void *)&kTrk_DNA_dino_e_b,
-    (void *)&lbl_803EE3B4,
+    (void *)"DNA_dino_e_c_joint",
     (void *)&kTrk_DNA_dino_e_c,
-    (void *)&lbl_803EE3C8,
+    (void *)"DNA_dino_e_d_joint",
     (void *)&kTrk_DNA_dino_e_d,
-    (void *)&lbl_803EE3DC,
+    (void *)"DNA_dino_e_e_joint",
     (void *)&kTrk_DNA_dino_e_e,
-    (void *)&lbl_803EE3F0,
+    (void *)"DNA_dino_e_f_joint",
     (void *)&kTrk_DNA_dino_e_f,
-    (void *)&lbl_803EE404,
+    (void *)"DNA_dino_e_g_joint",
     (void *)&kTrk_DNA_dino_e_g,
-    (void *)&lbl_803EE418,
+    (void *)"DNA_dino_e_h_joint",
     (void *)&kTrk_DNA_dino_e_h,
-    (void *)&lbl_803EE42C,
+    (void *)"DNA_dino_e_i_joint",
     (void *)&kTrk_DNA_dino_e_i,
     (void *)0x0,
     (void *)&kTrk_None
@@ -3869,24 +3482,18 @@ extern "C" const void *const kTrk_DNA_dino_er_f[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EE758[] = "DNA_dino_er_a_joint";
-extern "C" const char lbl_803EE76C[] = "DNA_dino_er_b_joint";
-extern "C" const char lbl_803EE780[] = "DNA_dino_er_c_joint";
-extern "C" const char lbl_803EE794[] = "DNA_dino_er_d_joint";
-extern "C" const char lbl_803EE7A8[] = "DNA_dino_er_e_joint";
-extern "C" const char lbl_803EE7BC[] = "DNA_dino_er_f_joint";
 extern "C" const void *const kAnim_DNA_dino_er_Tracks[14] = {
-    (void *)&lbl_803EE758,
+    (void *)"DNA_dino_er_a_joint",
     (void *)&kTrk_DNA_dino_er_a,
-    (void *)&lbl_803EE76C,
+    (void *)"DNA_dino_er_b_joint",
     (void *)&kTrk_DNA_dino_er_b,
-    (void *)&lbl_803EE780,
+    (void *)"DNA_dino_er_c_joint",
     (void *)&kTrk_DNA_dino_er_c,
-    (void *)&lbl_803EE794,
+    (void *)"DNA_dino_er_d_joint",
     (void *)&kTrk_DNA_dino_er_d,
-    (void *)&lbl_803EE7A8,
+    (void *)"DNA_dino_er_e_joint",
     (void *)&kTrk_DNA_dino_er_e,
-    (void *)&lbl_803EE7BC,
+    (void *)"DNA_dino_er_f_joint",
     (void *)&kTrk_DNA_dino_er_f,
     (void *)0x0,
     (void *)&kTrk_None
@@ -3963,87 +3570,68 @@ extern "C" const void *const kTrk_DNA_sgate_ra_b[9] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EE9A0[] = "DNA_sgate_la_a_joint";
-extern "C" const char lbl_803EE9B8[] = "DNA_sgate_la_b_joint";
-extern "C" const char lbl_803EE9D0[] = "DNA_sgate_la_c_joint";
-extern "C" const char lbl_803EE9E8[] = "DNA_sgate_la_d_joint";
-extern "C" const char lbl_803EEA00[] = "DNA_sgate_ra_a_joint";
-extern "C" const char lbl_803EEA18[] = "DNA_sgate_ra_b_joint";
-extern "C" const char lbl_803EEA30[] = "DNA_sgate_ra_c_joint";
-extern "C" const char lbl_803EEA48[] = "DNA_sgate_ra_d_joint";
 extern "C" const void *const kAnim_DNA_startgate_a_Tracks[18] = {
-    (void *)&lbl_803EE9A0,
+    (void *)"DNA_sgate_la_a_joint",
     (void *)&kTrk_DNA_sgate_la_a,
-    (void *)&lbl_803EE9B8,
+    (void *)"DNA_sgate_la_b_joint",
     (void *)&kTrk_DNA_sgate_la_b,
-    (void *)&lbl_803EE9D0,
+    (void *)"DNA_sgate_la_c_joint",
     (void *)&kTrk_DNA_sgate_la_c,
-    (void *)&lbl_803EE9E8,
+    (void *)"DNA_sgate_la_d_joint",
     (void *)&kTrk_DNA_sgate_la_d,
-    (void *)&lbl_803EEA00,
+    (void *)"DNA_sgate_ra_a_joint",
     (void *)&kTrk_DNA_sgate_ra_a,
-    (void *)&lbl_803EEA18,
+    (void *)"DNA_sgate_ra_b_joint",
     (void *)&kTrk_DNA_sgate_ra_b,
-    (void *)&lbl_803EEA30,
+    (void *)"DNA_sgate_ra_c_joint",
     (void *)&kTrk_DNA_sgate_la_c,
-    (void *)&lbl_803EEA48,
+    (void *)"DNA_sgate_ra_d_joint",
     (void *)&kTrk_DNA_sgate_la_d,
     (void *)0x0,
     (void *)&kTrk_None
 };
-extern "C" const char lbl_803EEAA8[] = "DNA_airship_as.dat";
-extern "C" const char lbl_803EEABC[] = "DNA_dino_al.dat";
-extern "C" const char lbl_803EEACC[] = "DNA_dino_alr.dat";
-extern "C" const char lbl_803EEAE0[] = "DNA_dino_as.dat";
-extern "C" const char lbl_803EEAF0[] = "DNA_dino_asr.dat";
-extern "C" const char lbl_803EEB04[] = "DNA_dino_c.dat";
-extern "C" const char lbl_803EEB14[] = "DNA_dino_d.dat";
-extern "C" const char lbl_803EEB24[] = "DNA_dino_f.dat";
-extern "C" const char lbl_803EEB34[] = "DNA_dino_fr.dat";
-extern "C" const char lbl_803EEB44[] = "DNA_Rlamp_a.dat";
-extern "C" const char lbl_803EEB54[] = "DNA_spotlight_a.dat";
 extern "C" const void *const kMapAnimGroups_DNA[48] = {
-    (void *)&lbl_803EEAA8,
+    (void *)"DNA_airship_as.dat",
     (void *)&kAnim_DNA_airship_as_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEABC,
+    (void *)"DNA_dino_al.dat",
     (void *)&kAnim_DNA_dino_al_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEACC,
+    (void *)"DNA_dino_alr.dat",
     (void *)&kAnim_DNA_dino_alr_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEAE0,
+    (void *)"DNA_dino_as.dat",
     (void *)&kAnim_DNA_dino_as_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEAF0,
+    (void *)"DNA_dino_asr.dat",
     (void *)&kAnim_DNA_dino_asr_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEB04,
+    (void *)"DNA_dino_c.dat",
     (void *)&kAnim_DNA_dino_c_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEB14,
+    (void *)"DNA_dino_d.dat",
     (void *)&kAnim_DNA_dino_d_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEB24,
+    (void *)"DNA_dino_f.dat",
     (void *)&kAnim_DNA_dino_f_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEB34,
+    (void *)"DNA_dino_fr.dat",
     (void *)&kAnim_DNA_dino_fr_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEB44,
+    (void *)"DNA_Rlamp_a.dat",
     (void *)&kAnim_DNA_Rlamp_a_Tracks,
     (void *)0x0,
     (void *)0x0,
-    (void *)&lbl_803EEB54,
+    (void *)"DNA_spotlight_a.dat",
     (void *)&kAnim_DNA_spotlight_a_Tracks,
     (void *)0x0,
     (void *)0x0,
@@ -4052,13 +3640,12 @@ extern "C" const void *const kMapAnimGroups_DNA[48] = {
     (void *)0x0,
     (void *)0x0
 };
-extern "C" const char lbl_803EEC28[] = "DNA_dino_e.dat";
 extern "C" const void *const lbl_803EEC38[16] = {
     (void *)TEXT_WORD('D', 'N', 'A', '_'),
     (void *)TEXT_WORD('d', 'i', 'n', 'o'),
     (void *)TEXT_WORD('_', 'e', 'r', '.'),
     (void *)TEXT_WORD('d', 'a', 't', 0),
-    (void *)&lbl_803EEC28,
+    (void *)"DNA_dino_e.dat",
     (void *)&kAnim_DNA_dino_e_Tracks,
     (void *)0x0,
     (void *)0x0,
