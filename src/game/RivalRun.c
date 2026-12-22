@@ -768,12 +768,6 @@ extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
 extern unsigned int g_autoAccelerate;
-extern unsigned int lbl_806D7380;
-extern const float lbl_806D7384;
-extern unsigned int lbl_806D7388;
-extern const float lbl_806D738C;
-extern unsigned int lbl_806D7390;
-extern unsigned int lbl_806D7394;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -789,6 +783,12 @@ unsigned int g_rivalRunCamInterest[3];
 C_REGION_END
 #pragma cplusplus on
 #include "game/types/clInputInterface.h"
+
+/* The idle test is an inline helper: written in Update's body, its 0.1f is
+ * CSE'd early and lands before 1.0f in .sdata2. */
+static inline bool IsIdleInput(float accel, float brake) {
+    return accel < 0.1f && brake < 0.1f;
+}
 
 int clCGameRB::Update()
 {
@@ -809,15 +809,15 @@ int clCGameRB::Update()
         if (*(unsigned char *)&g_autoAccelerate == 0) {
             accelerator = input->GetAccelerator();
         } else {
-            accelerator = *(const float *)&lbl_806D7380;
+            accelerator = 0.8f;
         }
         brake = input->GetBrake();
         flag = 0;
-        if (accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) {
+        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) {
             flag = 1;
         }
         if (NokoNokoChallenge_HandleBrakeInput(this, flag) == 1) {
-            accelerator = lbl_806D7384;
+            accelerator = 1.0f;
         }
         CarObject_ApplyInput(car, input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
@@ -919,8 +919,6 @@ extern float g_rivalAiSteerDeadzone;
 extern float g_rivalAiSpeedBase;
 extern float g_rivalAiSpeedRange;
 extern float g_rivalAiSteerFull;
-extern const float lbl_806D7398;
-extern const float lbl_806D739C;
 
 /* --- function index (1 fns, .text 0x80135B7C..0x80135EFC) ---
  * [  0] 0x80135B7C size:0x380   global RivalRun_RivalAIUpdate
@@ -937,19 +935,19 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
     RRVec3 fwd;
     RRVec3 right;
 
-    accel = steer = lbl_806D738C;
+    accel = steer = 0.0f;
 
     mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
     speed = KartItem_GetCurrentSpeedWithBonus(self->car);
     RivalRun_RivalTactics(self);
     Vec3_Subtract(&self->aim, &self->pos, &toAim);
-    toAim.y = lbl_806D738C;
+    toAim.y = 0.0f;
     Vec3_Normalize(&toAim, &toAim);
     right.x = mtx[0];
-    right.y = lbl_806D738C;
+    right.y = 0.0f;
     right.z = mtx[8];
     fwd.x = mtx[2];
-    fwd.y = lbl_806D738C;
+    fwd.y = 0.0f;
     fwd.z = mtx[10];
     Vec3_Normalize(&right, &right);
     Vec3_Normalize(&fwd, &fwd);
@@ -959,28 +957,28 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
             self->holdFrames--;
         }
         side = Vec3_Dot(&toAim, &right);
-        if (Vec3_Dot(&toAim, &fwd) <= lbl_806D738C) {
-            if (side > lbl_806D738C) {
-                side = lbl_806D7384;
+        if (Vec3_Dot(&toAim, &fwd) <= 0.0f) {
+            if (side > 0.0f) {
+                side = 1.0f;
             } else {
-                side = lbl_806D7398;
+                side = -1.0f;
             }
         }
-        steer = Saturate_Double(-side * g_rivalAiSteerGain, lbl_806D7398, lbl_806D7384);
+        steer = Saturate_Double(-side * g_rivalAiSteerGain, -1.0f, 1.0f);
         t = (speed - g_rivalAiSpeedBase) / g_rivalAiSpeedRange;
         if (steer > g_rivalAiSteerDeadzone) {
-            accel = Saturate_Double(lbl_806D7384 - t * (steer - g_rivalAiSteerDeadzone), lbl_806D738C, lbl_806D7384);
+            accel = Saturate_Double(1.0f - t * (steer - g_rivalAiSteerDeadzone), 0.0f, 1.0f);
         } else if (steer < -g_rivalAiSteerDeadzone) {
-            accel = Saturate_Double(t * (steer + g_rivalAiSteerDeadzone) + lbl_806D7384, lbl_806D738C, lbl_806D7384);
+            accel = Saturate_Double(t * (steer + g_rivalAiSteerDeadzone) + 1.0f, 0.0f, 1.0f);
         } else {
-            accel = lbl_806D7384;
+            accel = 1.0f;
         }
         accel *= self->accelScale;
         if (self->driftDir == 0) {
-            if (speed > lbl_806D739C && !CarObject_IsAirborne(self->car)) {
+            if (speed > 80.0f && !CarObject_IsAirborne(self->car)) {
                 if (steer >= g_rivalAiSteerFull || steer <= -g_rivalAiSteerFull) {
                     KartItem_TryArmBoostOnLanding(self->car, 1);
-                    if (steer > lbl_806D738C) {
+                    if (steer > 0.0f) {
                         self->driftDir = 1;
                     } else {
                         self->driftDir = -1;
@@ -988,10 +986,10 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
                 }
             }
         } else {
-            if (self->driftDir == 1 && steer <= lbl_806D738C) {
+            if (self->driftDir == 1 && steer <= 0.0f) {
                 self->driftDir = 0;
             }
-            if (self->driftDir == -1 && steer >= lbl_806D738C) {
+            if (self->driftDir == -1 && steer >= 0.0f) {
                 self->driftDir = 0;
             }
         }
@@ -999,9 +997,9 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
 
     if (self->holdFrames != 0) {
         unsigned char started = IsRaceStarted();
-        CarObject_ApplyInput(self->car, lbl_806D738C, lbl_806D738C, lbl_806D738C, started);
+        CarObject_ApplyInput(self->car, 0.0f, 0.0f, 0.0f, started);
     } else {
-        CarObject_ApplyInput(self->car, steer, accel, lbl_806D738C, IsRaceStarted());
+        CarObject_ApplyInput(self->car, steer, accel, 0.0f, IsRaceStarted());
     }
     CarObject_FrameUpdate(self->car, 0);
     ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(self->car))->itemBus, 0x0080000000000000ULL);
@@ -1030,7 +1028,6 @@ void RivalRun_RivalAIUpdate(RRRivalAI *self) {
 extern float PSVECSquareMag(const RRVec3 *v);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int lbl_806D73A0;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1127,7 +1124,7 @@ static inline int RR_FindNearest(RRVec3 *pts, int count, const RRVec3 *pos) {
     float bestDist;
     float px, py, pz;
 
-    bestDist = lbl_806D738C;
+    bestDist = 0.0f;
     best = 0;
     px = pos->x;
     py = pos->y;
@@ -1146,6 +1143,12 @@ static inline int RR_FindNearest(RRVec3 *pts, int count, const RRVec3 *pos) {
     }
     return best;
 }
+
+/* These two zero/150 loads and RIRival's zero stay reads of the pool
+ * labels: as literals MWCC schedules the loads earlier, so the pool stays
+ * in autodata (sdata2_806D7380.c). */
+extern const float lbl_806D738C;
+extern unsigned int lbl_806D73A0;
 
 static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RRVec3 *pos, RRVec3 *relp) {
     float px;
@@ -1180,7 +1183,7 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
         dot = Vec3_Dot(relp, &pf->dir);
         if (pf->seg == last) {
             if (dot < pf->endDist) {
-                float t = *(const float *)&lbl_806D73A0 - dot;
+                float t = 150.0f - dot;
                 pf->target.x = pf->dir.x * t + pf->target.x;
                 pf->target.z = pf->dir.z * t + pf->target.z;
             }
@@ -1225,16 +1228,6 @@ float RivalRun_CalcPathDistance(RRPathFollower *f, RRVec3 *a, RRVec3 *b);
 extern unsigned char Terrain_RaycastWall(RRVec3 *from, RRVec3 *to, RRVec3 *hit, RRVec3 *nrm);
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D73A4;
-extern const float lbl_806D73A8;
-extern const float lbl_806D73AC;
-extern const float lbl_806D73B0;
-extern const float lbl_806D73B4;
-extern const float lbl_806D73B8;
-extern const float lbl_806D73BC;
-extern const float lbl_806D73C0;
-extern const float lbl_806D73C4;
-extern const float lbl_806D73C8;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1340,14 +1333,14 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
     Vec3_Normalize(&dir, &n);
     dot = Vec3_Dot(&dir, &side);
 
-    if (dist > lbl_806D73A4) {
+    if (dist > 800.0f) {
         self->accelScale = RR_INFO(self)->accelNear;
-    } else if (dist > lbl_806D73A8) {
-        self->accelScale = (dist - lbl_806D73A8) / lbl_806D73AC * (RR_INFO(self)->accelNear - RR_INFO(self)->accelMid) + RR_INFO(self)->accelMid;
-    } else if (dist > lbl_806D73B0) {
+    } else if (dist > 500.0f) {
+        self->accelScale = (dist - 500.0f) / 300.0f * (RR_INFO(self)->accelNear - RR_INFO(self)->accelMid) + RR_INFO(self)->accelMid;
+    } else if (dist > -500.0f) {
         self->accelScale = RR_INFO(self)->accelMid;
-    } else if (dist > lbl_806D73B4) {
-        self->accelScale = (lbl_806D73A4 + dist) / lbl_806D73AC * (RR_INFO(self)->accelMid - RR_INFO(self)->accelFar) + RR_INFO(self)->accelFar;
+    } else if (dist > -800.0f) {
+        self->accelScale = (800.0f + dist) / 300.0f * (RR_INFO(self)->accelMid - RR_INFO(self)->accelFar) + RR_INFO(self)->accelFar;
     } else {
         self->accelScale = RR_INFO(self)->accelFar;
     }
@@ -1355,20 +1348,20 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
     {
         f = self->follower;
         lane = f->lane;
-        if (dist > lbl_806D73AC || dist < lbl_806D73B8) {
+        if (dist > 300.0f || dist < -300.0f) {
             if (self->laneCooldown == 0) {
                 RivalRun_SetLane(f, 1);
                 self->laneCooldown = 120;
             }
-        } else if (dist > lbl_806D738C) {
-            if (dot > lbl_806D738C && dot < lbl_806D73BC) {
+        } else if (dist > 0.0f) {
+            if (dot > 0.0f && dot < 50.0f) {
                 if (f->lane == 2) {
                     lane = f->lane - 1;
                 } else {
                     lane = f->lane + 1;
                 }
             }
-            if (dot < 0.0f && dot > lbl_806D73C0) {
+            if (dot < 0.0f && dot > -50.0f) {
                 if (lane == 0) {
                     lane++;
                 } else {
@@ -1392,10 +1385,10 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         return;
     }
     if (self->item == 0) {
-        if (dist < lbl_806D73C0) {
+        if (dist < -50.0f) {
             self->item = 0x32;
-        } else if (dist > lbl_806D73BC) {
-            if (dist < lbl_806D73A8) {
+        } else if (dist > 50.0f) {
+            if (dist < 500.0f) {
                 r = (int)RR_MILLISECONDS() % (RR_INFO(self)->nearWeight[0] + RR_INFO(self)->nearWeight[1] + RR_INFO(self)->nearWeight[2]);
                 if (r < RR_INFO(self)->nearWeight[0]) {
                     self->item = 0x3E;
@@ -1426,20 +1419,20 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
                 self->item = 0;
             }
         }
-    } else if (dist < lbl_806D73BC && dist > lbl_806D73C0) {
+    } else if (dist < 50.0f && dist > -50.0f) {
         KartItem_CancelIfNotForced(CarObject_GetRenderObj(self->car));
         KartItem_CancelAndQueueDefault(CarObject_GetRenderObj(self->car));
         self->item = 0;
-        self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(lbl_806D73C4 * RivalRun_RandF());
+        self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
     } else if (self->aimFrames > 0) {
         self->aimFrames--;
         fwd.x = mtx[2];
-        fwd.y = lbl_806D738C;
+        fwd.y = 0.0f;
         fwd.z = mtx[10];
         Vec3_Normalize(&fwd, &fwd);
-        if (Vec3_Dot(&n, &fwd) > lbl_806D73C8) {
+        if (Vec3_Dot(&n, &fwd) > 0.98f) {
             self->aimFrames = 0;
-        } else if (self->item != 0x32 && dist > lbl_806D73BC) {
+        } else if (self->item != 0x32 && dist > 50.0f) {
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
                 self->aim.x = other.x;
                 self->aim.y = other.y;
@@ -1448,7 +1441,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         }
     } else if (RenderObj_UseItem(CarObject_GetRenderObj(self->car), 0, 0)) {
         self->item = 0;
-        self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(lbl_806D73C4 * RivalRun_RandF());
+        self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
     }
 }
 
@@ -1485,8 +1478,8 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     int b;
     int i;
 
-    a = RR_FindNearest2(pts, count, from, dist = lbl_806D738C);
-    b = RR_FindNearest3(pts, count, to, lbl_806D738C);
+    a = RR_FindNearest2(pts, count, from, dist = 0.0f);
+    b = RR_FindNearest3(pts, count, to, 0.0f);
     if (a != b) {
         if (a > b) {
             for (i = b; i < a; i++) {
@@ -1510,11 +1503,11 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     Vec3_Subtract(from, &rel, &rel);
     if (a == count - 1) {
         dir.x = pts[a].x - pts[a - 1].x;
-        dir.y = lbl_806D738C;
+        dir.y = 0.0f;
         dir.z = pts[a].z - pts[a - 1].z;
     } else {
         dir.x = pts[a + 1].x - pts[a].x;
-        dir.y = lbl_806D738C;
+        dir.y = 0.0f;
         dir.z = pts[a + 1].z - pts[a].z;
     }
     Vec3_Normalize(&dir, &dir);
@@ -1525,11 +1518,11 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
     Vec3_Subtract(to, &rel, &rel);
     if (b == count - 1) {
         dir.x = pts[b].x - pts[b - 1].x;
-        dir.y = lbl_806D738C;
+        dir.y = 0.0f;
         dir.z = pts[b].z - pts[b - 1].z;
     } else {
         dir.x = pts[b + 1].x - pts[b].x;
-        dir.y = lbl_806D738C;
+        dir.y = 0.0f;
         dir.z = pts[b + 1].z - pts[b].z;
     }
     Vec3_Normalize(&dir, &dir);
@@ -1709,9 +1702,6 @@ extern unsigned int g_kartStartSlot;
 extern unsigned int g_playerRenderObj;
 extern unsigned int g_totalLaps;
 extern unsigned int g_pcbSlotMode;
-extern unsigned int lbl_806D73CC;
-extern unsigned int lbl_806D73D0;
-extern unsigned int lbl_806D73D8;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
