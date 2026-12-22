@@ -24,15 +24,15 @@ extern "C" {
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 #include "game/speed_curves.h"
 #include "game/types/GoalLinePair.h"
-static const GoalLinePair lbl_803C3C60 = {
+static const GoalLinePair sGoalLine0 = {
     { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
     { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
 };
-static const GoalLinePair lbl_803C3C90 = {
+static const GoalLinePair sGoalLine1 = {
     { { 800.0f, 0.0f, -6500.0f }, { 400.0f, 0.0f, -6500.0f } },
     { { 400.0f, 0.0f, -1500.0f }, { 800.0f, 0.0f, -1500.0f } },
 };
-static const GoalLinePair lbl_803C3CC0 = {
+static const GoalLinePair sGoalLine2 = {
     { { 800.0f, 0.0f, -6850.0f }, { 400.0f, 0.0f, -6850.0f } },
     { { 400.0f, 0.0f, -1150.0f }, { 800.0f, 0.0f, -1150.0f } },
 };
@@ -43,8 +43,8 @@ extern const float g_jumpDistanceHudPos[14] = {
 static const float s_gridX[5] = { 490.0f, 523.0f, 556.0f, 589.0f, 622.0f };
 static const float s_gridY[3] = { 43.0f, 78.0f, 113.0f };
 static const Vec s_markerScale = { 0.0f, 0.0f, -5.0f };
-extern const Rect JumpDistanceMode_UpdateGameplay_rodata_803C3D54 = { 300.0f, -7500.0f, 1000.0f, -800.0f };
-extern const float JumpDistanceMode_HandlePhysics_rodata_803C3D64[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
+extern const Rect g_jumpDistanceStartZone = { 300.0f, -7500.0f, 1000.0f, -800.0f };
+extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
 
 
 extern int g_ccClass;
@@ -363,9 +363,9 @@ clCGameDN::clCGameDN() {
     goalCam = new ChallengeGoalCamera;
     sim = new KartMovement(*(KartMovement *)CarObject_GetKartMovementPtr(car));
     introCam = new JDCamera(scene);
-    lines[0] = new GoalLine(&lbl_803C3C60);
-    lines[1] = new GoalLine(&lbl_803C3C90);
-    lines[2] = new GoalLine(&lbl_803C3CC0);
+    lines[0] = new GoalLine(&sGoalLine0);
+    lines[1] = new GoalLine(&sGoalLine1);
+    lines[2] = new GoalLine(&sGoalLine2);
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
@@ -1182,7 +1182,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
 
         p.x = mtx[3];
         p.z = mtx[11];
-        if (InRect((const Rect *)JumpDistanceMode_HandlePhysics_rodata_803C3D64, p) == 1) {
+        if (InRect((const Rect *)g_jumpDistanceGoalZone, p) == 1) {
             self->pastGoal = 1;
         }
     }
@@ -1193,7 +1193,7 @@ static inline unsigned char InStartZone(float *mtx) {
 
     p.x = mtx[3];
     p.z = mtx[11];
-    return InRect(&JumpDistanceMode_UpdateGameplay_rodata_803C3D54, p);
+    return InRect(&g_jumpDistanceStartZone, p);
 }
 
 static inline unsigned char IsLeaving(clCGameDN *self) {
