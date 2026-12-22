@@ -6947,7 +6947,6 @@
   "src/game/WarpDashMgr.c": {
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
     "__ct__8WarpZoneFPC8WarpNode": "WarpZone_CalcEdgeVectors",
-    "__dt__8WarpZoneFv": "dtor_800A9CC8",
     "__ct__10WarpCornerFv": "__ct__14SpecialFaceVecFv",
     "__dt__10WarpCornerFv": "Vec3c_Dtor"
   },
