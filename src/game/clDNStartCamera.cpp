@@ -4,7 +4,7 @@
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 #include "game/speed_curves.h"
-extern const float DNStartCamera_nm1_rodata_803D0CF8[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
+extern const float g_dnStartCameraArea[4] = {300.0f, -7900.0f, 1500.0f, -300.0f};
 
 /* Deferred code generation: the definitions below are in reverse address
  * order (docs/notes/rtti_classes.md, clDNFlash). */
@@ -86,7 +86,7 @@ void clDNStartCamera::Update() {
     float a;
     float x = m[3];
     float z = m[11];
-    if (x >= DNStartCamera_nm1_rodata_803D0CF8[0] && x <= DNStartCamera_nm1_rodata_803D0CF8[2] && z >= DNStartCamera_nm1_rodata_803D0CF8[1] && z <= DNStartCamera_nm1_rodata_803D0CF8[3]) {
+    if (x >= g_dnStartCameraArea[0] && x <= g_dnStartCameraArea[2] && z >= g_dnStartCameraArea[1] && z <= g_dnStartCameraArea[3]) {
         hidden = 0;
         for (int i = 0; i < 10; i++) {
             a = JObjGetTranslationX(men[i]) - x;

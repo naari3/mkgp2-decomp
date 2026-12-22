@@ -50,7 +50,7 @@ int sprintf(char *buf, const char *fmt, ...);
 int rand(void);
 }
 
-extern const float DNStartCamera_nm1_rodata_803D0CF8[4];
+extern const float g_dnStartCameraArea[4];
 
 static inline float JObjGetTranslationX(HSD_JObj *jobj) {
     if (jobj == 0) {
