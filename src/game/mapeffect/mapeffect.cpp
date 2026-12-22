@@ -65,17 +65,19 @@ extern const float g_randTable48[];
 #include "game/speed_curves.h"
 /* Three zero floats follow the table in this unit. */
 static const float sZero3[3] = {0.0f, 0.0f, 0.0f};
-extern const unsigned int lbl_80370C78[0x8] = {
-    0xC5478B33, 0xC5986F33, 0x44BB6333, 0xC5E3F666, 0xC487CCCD, 0xC65FCACD,
-    0xC5B2199A, 0xC6313B9A,
+/* x, z corners of the quads whose crossing plays or stops the Yoshi Island
+ * ambient sounds (YIState.h). */
+extern const float kYIShortRoundSoundQuad[8] = {
+    -3192.7f, -4877.9f, 1499.1f, -7294.8f,
+    -1086.4f, -14322.7f, -5699.2f, -11342.9f,
 };
-extern const unsigned int lbl_80370C98[0x8] = {
-    0xC4158000, 0xC5CDE59A, 0x4465F333, 0xC5BA3D9A, 0x440CA000, 0xC657E133,
-    0xC4BD2333, 0xC64B6ACD,
+extern const float kYILongTimerQuad[8] = {
+    -598.0f, -6588.7f, 919.8f, -5959.7f,
+    562.5f, -13816.3f, -1513.1f, -13018.7f,
 };
-extern const unsigned int lbl_80370CB8[0x8] = {
-    0xC48F6666, 0xC5BF0333, 0xC5201800, 0xC5DC6333, 0xC5BB899A, 0xC50BC000,
-    0xC58E7333, 0xC49F099A,
+extern const float kYILongLoopQuad[8] = {
+    -1147.2f, -6112.4f, -2561.5f, -7052.4f,
+    -6001.2f, -2236.0f, -4558.4f, -1272.3f,
 };
 static const MoveTexDesc sMoveTexMR[4] = {
     {"MR_highway_mr_neon_a_joint", 0.0f, 0.009999999776482582f},

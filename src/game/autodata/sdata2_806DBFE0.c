@@ -6,14 +6,14 @@
 #include "game/autodata.h"
 #include "game/types/Vec2.h"
 
-extern char lbl_803EF950[];
-extern char lbl_803EF9C8[];
-extern char lbl_803EFA40[];
-extern char lbl_803EFAB8[];
-extern char lbl_803EFB30[];
-extern char lbl_803EFBA8[];
-extern char lbl_803EFC20[];
-extern char lbl_803EFC98[];
+extern char g_nameKeysHiragana[];
+extern char g_nameKeysHiraganaDakuten[];
+extern char g_nameKeysHiraganaHandakuten[];
+extern char g_nameKeysKatakana[];
+extern char g_nameKeysKatakanaDakuten[];
+extern char g_nameKeysKatakanaHandakuten[];
+extern char g_nameKeysUpper[];
+extern char g_nameKeysLower[];
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */

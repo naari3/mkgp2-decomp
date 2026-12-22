@@ -221,7 +221,6 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
 
 /* ---- PlayerData_LoadFromCard.cpp ---- */
 #pragma push
-#pragma use_lmw_stmw off
 /* ---- PlayerData_ReadCardVersion.cpp ---- */
 #include "game/types/size_t.h"
 typedef unsigned char u8;
@@ -237,12 +236,7 @@ extern u8 g_cardVersionBitFields[];
 extern signed char lbl_806DA110[4];
 extern const char lbl_806DA114[4], lbl_806DA118[4];
 }
-/* fakematch: keep the frontend's 16-byte checksum groups and the scalar
- * remainder, as in Card_VerifyChecksum.
- * natural: sum the 0x45 bytes in one loop. */
-#pragma push
-#pragma ppc_unroll_factor_limit 1
-#pragma opt_unroll_count 16
+#pragma pop
 extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     const char *const messages = lbl_8039C718;
     Bitpack pack;
@@ -252,20 +246,15 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     unsigned int sum;
     int j;
     int i;
-    const signed char *expected;
+    u8 *p;
     bitpack_init(&pack, (struct BitpackEntry *)g_cardVersionBitFields, 3, raw, 0);
+    p = raw;
     checksum = 0;
     sum = 0;
     bitpack_read_field_by_name(&pack, messages + 0x1298, &checksum, 0);
     bitpack_write_field(&pack, 0, messages + 0x1298, 0);
-    for (i = 0; i < (0x45 & ~15); i += 16) {
-        int k;
-        for (k = 0; k < 16; k++) {
-            sum += *raw++;
-        }
-    }
-    for (; i < 0x45; ++i) {
-        sum += *raw++;
+    for (i = 0; i < 0x45; i++) {
+        sum += *p++;
     }
     bitpack_write_field(&pack, checksum, messages + 0x1298, 0);
     DebugPrintf(messages + 0x1964, sum &= 0xFF, checksum);
@@ -274,12 +263,10 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
         return -1;
     }
     DebugPrintf(messages + 0x1994);
-    j = 0;
-    expected = lbl_806DA110;
-    for (; j < 3; j++, expected++) {
+    for (j = 0; j < 3; j++) {
         bitpack_read_field_by_name(&pack, messages + 0x128C, &value, j);
         DebugPrintf(lbl_806DA114, value);
-        if ((unsigned int)*expected != value) return -1;
+        if ((unsigned int)lbl_806DA110[j] != value) return -1;
     }
     DebugPrintf(lbl_806DA118);
     version = -1;
@@ -287,11 +274,9 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     DebugPrintf(messages + 0x19A0, version);
     return version;
 }
-#pragma pop
 
 /* ---- PlayerData_LoadFromCard.cpp ---- */
 #pragma push
-#pragma use_lmw_stmw on
 extern "C" {
 void DebugPrintf(const char *, ...);
 void *memcpy(void *, const void *, unsigned long);
@@ -351,7 +336,6 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
     }
     return result;
 }
-#pragma pop
 #pragma pop
 
 /* ---- card_pack.cpp ---- */
@@ -516,8 +500,6 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
 
 /* ---- PlayerData_CupRank.c ---- */
 #pragma push
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern "C" {
 #include "game/types/PlayerData.h"
 
@@ -528,6 +510,7 @@ extern int g_cupId;
 int PlayerData_GetStreak(PlayerData *p) {
     return p->streak;
 }
+#pragma pop
 
 void PlayerData_IncStreak(PlayerData *p) {
     if (++p->streak > 31) {
@@ -680,4 +663,3 @@ int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int flag) {
     return 0;
 }
 }
-#pragma pop

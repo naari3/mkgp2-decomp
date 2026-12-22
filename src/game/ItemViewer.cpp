@@ -30,7 +30,6 @@ extern "C" {
 float g_itemViewerColorR = 0.0f;
 float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
-#pragma pop
 void *ItemRes_LookupByKey_Thunk(int key);
 ShowXform *Item_GetDisplayXform(int item);
 void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
@@ -48,6 +47,7 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *ctx, TextManager *text, int a);
 }
+#pragma pop
 
 /* Leading zero object of the unit's .rodata; nothing in the unit reads it. */
 extern "C" const char ItemViewer_rodata_803F1208[12] = { 0 };

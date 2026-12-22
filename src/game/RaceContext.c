@@ -22,8 +22,6 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
 
 /* ---- RaceContext.c ---- */
 #pragma push
-#pragma exceptions on
-#pragma use_lmw_stmw on
 /* ---- ItemObjectManager_PerFrameUpdate.c ---- */
 /* ItemObjectManager_PerFrameUpdate (0x800A45B8): per-frame pass over the
  * race-context slot array. The first loop refreshes every live slot's
@@ -54,6 +52,7 @@ static inline float Vec_Distance(Vec *a, Vec *b)
     float dz = b->z - a->z;
     return MathInline_sqrtf(dx * dx + dy * dy + dz * dz);
 }
+#pragma pop
 
 static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlot *other, float radius)
 {
@@ -420,11 +419,9 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
     self->targetKart = target->ownerKart;
     return 1;
 }
-#pragma pop
 
 /* ---- RaceContextSlot_Dtor.c ---- */
 #pragma push
-#pragma exceptions on
 extern void MemoryManager_TimedFree(void *);
 
 void *RaceContextSlot_Dtor(void *self, short flag)

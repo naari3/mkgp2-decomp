@@ -2606,6 +2606,11 @@ constants it already holds (0.0, 1.0) is two original units: one unit's
 pool never repeats a constant. Item_Tick_Bero (from Item_BikuuriBall.c) and
 Item_Tick_EiyoDrink (from Item_GunyaGummi.c) were split back out on this
 (12-22); the earlier joins only looked at .text/.data adjacency.
+When a label becomes a literal, MWCC folds or reorders around it where it
+could not with an extern: `0.0f * t + ...` loses the multiply, and
+`(1.0f / d) * 25.0f` loads 25 before the division. Passing the constant
+through a small `static inline` parameter keeps the target's code
+(OnchiSpeaker_Blend, BananaTrain_SetLength, 12-22).
 Tachometer (tried 12-22): the dial positions as a static helper above
 UpdateDisplaySpeed put 612/443/559/427 right, but the speed calculation
 (0.5, 1.6) either keeps 1.6 first (`if (unit != 1) v /= 1.6f; v * 0.5f`,
@@ -2617,6 +2622,29 @@ an inlined helper are laid out after the caller's own blocks, later-declared
 higher: the rebound helper needed `Vec3 sound; Vec3 base; Vec3 velocity;` at
 its top, and the two identical "shatter" cases one shared static helper.
 `x = x + (-0.2f)` loaded the constant first where `x += -0.2f` matches.
+More from the item units (12-22, lane 2):
+- Item dispatchers' reason-6 (orbit back, 0.26) and reason-3 (tether,
+  0.087) cases are almost always static helpers defined before the first
+  function, orbit first (BananaTriple, Gabyou*, Hanakuso, PetitMonster,
+  Pow, Shell, Star, Mukade). Repeated fade-out cases are one shared helper.
+- `x = x * 0.2f` puts the constant in the wrong fmuls operand; `x *= 0.2f`
+  matches. For `x = x + (-0.1f)`, `+=` matched in some units, in others
+  only `static inline void Fall(float *v, float g) { *v = *v + g; }` did.
+- A float literal passed to an unprototyped call (`extern void f();`) or
+  compared with a double (`FAbs_FloatAsDouble(x) < 1.57f`) or given to
+  `atan` becomes an 8-byte double in the pool. The target loads a float:
+  give the callee its full prototype under MWCC, or go through a float
+  local (`float limit = 1.570796f;`). An inline parameter does not help.
+- `0.0f + x` and `a * (1.0f - t) + 0.0f * t` fold once literal; pass the
+  0.0f through an inline parameter (StarItem_Add, StarItem_Blend).
+- Under `-inline deferred` (GabyouTriple) functions compile in reverse
+  source order, so pool-first helpers go at the END of the file.
+- A big helper called four times is not auto-inlined as a plain static
+  (TornadoItem's launch fade-out: inline_max_size, always_inline and
+  -inline deferred did not change that), so that unit is still open.
+- Item_Tick_BikuuriBallBurst was the first function of Item_Explosion, not
+  the last of Item_RarryX: Explosion's pool starts at 0x806D66E0 with its
+  40.0 after RarryX's pool pads to 8.
 
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
@@ -3632,6 +3660,23 @@ where the source needs an object (KartMovement `*(const volatile float
   1.5/3, which no order of the five functions gives.
 
 
+## Unrolled checksum loops need no pragma (12-22)
+
+`Card_VerifyChecksum` and `PlayerData_ReadCardVersion` carried
+`#pragma ppc_unroll_factor_limit 1` / `opt_unroll_count 16` and a hand-split
+16-byte loop. The plain `for (i = 0; i < 0x45; i++) sum += *p++;` already
+gives the 16x unroll plus scalar remainder; the pragmas only fixed register
+numbers. What fixes them naturally:
+
+- a separate cursor `u8 *p;` assigned (`p = raw;`) in the statement right
+  after the call that still uses `raw` (before the call, or inside the
+  argument, gives other registers);
+- the later signature loop indexed (`table[j] != value`) instead of walking
+  an `expected` pointer.
+
+When a pragma-marked loop differs only by a register swap, try a copy of the
+pointer first.
+
 ## "Scaled index in the result register" fakematches: amnet, clCSSceneCourceAdj, amcoin (2026-12-22)
 
 Three markers are one shape: the target computes `index * size` into the
@@ -3734,3 +3779,16 @@ into literals (bytes from the DOL, Shift-JIS as UTF-8 text).
   rename entry got `"#preserve_comment": "1"`.
 - RankLog: a "" shared with a table entry decides the .sdata variables' place;
   define them after the table so the literal is pooled there.
+
+Lane 1 sweeps (12-22):
+- RTTI: unnamed `.sdata` {name, bases} pairs are `__RTTI__<len><class>`, scope:local;
+  their base lists and class-name strings are scope:local too. Check matched data per
+  unit after renaming (report.json): clMiyazaki and SceneRoleTransitions/Render drop
+  when their records get the name, so they keep lbl_.
+- 10k `.rodata` strings that no file names are scope:local (compiler literals).
+- tools/prune_pragmas.py with the default kinds can delete a trailing `#pragma pop`
+  (object identical, stack left unbalanced) and once moved a pop out of its
+  `#ifdef __MWERKS__`. Check push/pop counts per file after `--write`; rerun such
+  files with `--kinds` minus push,pop.
+- HudFlow's extab_order entry (Destroy generated first, placed last) is not fixed by
+  making Destroy an inline virtual: that also moves it to the start of .text.

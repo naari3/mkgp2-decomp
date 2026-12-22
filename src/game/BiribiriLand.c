@@ -54,13 +54,10 @@ typedef struct BiribiriObstacleDesc {
 #include "game/speed_curves.h"
 
 /* Model archives (referenced from the scene's .data table). */
-extern const char lbl_80357EFC[] = "obj_red.dat";
-extern const char lbl_80357F08[] = "obj_blue.dat";
-extern const char lbl_80357F18[] = "obj_yellow.dat";
-extern const char lbl_80357F28[] = "obj_pink.dat";
-extern const char lbl_80357F38[] = "obj_purple.dat";
-extern const char lbl_80357F48[] = "obj_UFO.dat";
-extern const char lbl_80357F54[] = "packland_biribiri.dat";
+/* Model archive table (the scene's .data). */
+extern const char *g_biribiriObjFiles[7] = {
+    "obj_red.dat", "obj_blue.dat", "obj_yellow.dat", "obj_pink.dat", "obj_purple.dat", "obj_UFO.dat", "packland_biribiri.dat",
+};
 
 /* Obstacle gates: two posts, gate yaw, post model, electric pole flag. */
 extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
@@ -507,10 +504,6 @@ void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
     }
 }
 
-/* Model archive table (the scene's .data). */
-extern const char *g_biribiriObjFiles[7] = {
-    lbl_80357EFC, lbl_80357F08, lbl_80357F18, lbl_80357F28, lbl_80357F38, lbl_80357F48, lbl_80357F54,
-};
 
 C_REGION_END
 #pragma cplusplus on
@@ -523,7 +516,6 @@ static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) { return dynamic_ca
 C_REGION_BEGIN
 
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
-extern const char lbl_803580E0[] = "jyugemu_start.dat";
 
 
 
@@ -781,7 +773,7 @@ clCGamePC::clCGamePC() {
         r->x238 = 1;
     }
     SetPlayerCarObject(car);
-    lakitu = new LakituStart(lbl_803580E0, 0, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);

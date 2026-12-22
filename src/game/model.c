@@ -52,7 +52,6 @@ MJObjClassInfo g_mjobjClassInfo = { model_jobj_ClassInit };
 MObjClassView g_modelMObjClassInfo = { MObj_ClassInit };
 MObjClassView g_mobj1ClassInfo = { MObj1_ClassInit };
 
-#pragma exceptions on
 
 /* Set an MJObj's RGBA colour from float channels (0.0 .. 1.0). */
 void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
@@ -72,7 +71,6 @@ void MJObj_SetColorRGBA_Float(MJObj *self, float r, float g, float b, float a)
 }
 
 #pragma push
-#pragma use_lmw_stmw on
 void clModelM_Construct(ModelDesc *desc, void **outModel, void **outJObj) {
     void *jobj;
     void *heap;
@@ -160,8 +158,6 @@ int MJObj_InitMember_RGBA(MJObj *self)
 
 /* Set an MJObj's RGBA colour, clamping each channel to 0..255. */
 #pragma push
-#pragma use_lmw_stmw on
-#pragma readonly_strings on
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a)
 {
     if (!hsdObjIsDescendantOf(self, &g_mjobjClassInfo)) {

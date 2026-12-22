@@ -35,6 +35,116 @@ extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
 extern int g_ccClass;
 
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Copy(void *dst, void *src);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+extern void Effect_DustScatter_Update(void);
+extern void Effect_HitFlash_Update(void);
+extern void EffectVfx82_FieldItemDropPuff_Tick(void);
+extern float Rand_RangeFloat(float lo, float hi);
+extern void Vec2_RotateX(void *dst, void *src, float a);
+extern void Vec2_RotateY(void *dst, void *src, float a);
+extern float BuildOrientationFromYaw(float yaw);
+
+static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec gpos;
+
+    switch (self->step) {
+    case 0:
+        gpos = self->position;
+        ItemObject_GetGroundTypeAt(&gpos, &sub->u14.groundY, 0);
+        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        self->step++;
+    case 1:
+        Item_DecayVelocityScalar(self, 3.0f);
+        Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+        }
+        break;
+    }
+}
+
+static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
+{
+    int i;
+    unsigned char *e;
+    for (i = 0; i < 5; i++) {
+        e = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        if (e) {
+            *(int *)(e + 0x10) = 2;
+            Vec3_Copy(e + 0x8C, &self->position);
+            GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateY(e + 0xA4, e + 0xA4,
+                         BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) +
+                                                 self->rotation.y));
+        }
+    }
+    e = (void *)DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+    if (e) {
+        Vec3_Copy(e + 0x8C, &self->position);
+        GetSpawnPosition(e + 0x98, 0.0f, 3.141592f + self->rotation.y, 0.0f);
+    }
+    self->sprite.animated = 0;
+    self->state = 3;
+}
+
+static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0: {
+        int i;
+        unsigned char *e;
+        for (i = 0; i < 5; i++) {
+            e = (void *)DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+            if (e) {
+                *(int *)(e + 0x10) = 2;
+                Vec3_Copy(e + 0x8C, &self->position);
+                *(int *)(e + 0xCC) = (int)self->hitBy;
+            }
+        }
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    }
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub)
+{
+    int i;
+    unsigned char *e;
+    for (i = 0; i < 5; i++) {
+        e = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        if (e) {
+            *(int *)(e + 0x10) = 2;
+            Vec3_Copy(e + 0x8C, &self->position);
+            GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            *(int *)(e + 0x11C) = (int)sub->target;
+        }
+    }
+    self->sprite.animated = 0;
+    self->state = 3;
+}
+
 void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallN;
@@ -167,14 +277,6 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
-extern void Effect_DustScatter_Update(void);
-extern void Effect_HitFlash_Update(void);
-extern void EffectVfx82_FieldItemDropPuff_Tick(void);
-extern void Vec3_Copy(void *dst, void *src);
-extern float Rand_RangeFloat(float lo, float hi);
-extern void Vec2_RotateX(void *dst, void *src, float a);
-extern void Vec2_RotateY(void *dst, void *src, float a);
-extern float BuildOrientationFromYaw(float yaw);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void SpriteSlot_Container_Free(ItemObject *self);
@@ -193,7 +295,6 @@ void Item_Tick_PumpShot(ItemObject *self)
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
-    Vec gpos;
 
     switch (self->state) {
     case 0:
@@ -208,110 +309,20 @@ void Item_Tick_PumpShot(ItemObject *self)
         break;
     case 2:
         switch (self->mode) {
-        case 0: {
-            int i;
-            unsigned char *e;
-            for (i = 0; i < 5; i++) {
-                e = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
-                if (e) {
-                    *(int *)(e + 0x10) = 2;
-                    Vec3_Copy(e + 0x8C, &self->position);
-                    GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-                    Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-                    Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    *(int *)(e + 0x11C) = (int)sub->target;
-                }
-            }
-            self->sprite.animated = 0;
-            self->state = 3;
-        } break;
-        case 4: {
-            int i;
-            unsigned char *e;
-            for (i = 0; i < 5; i++) {
-                e = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
-                if (e) {
-                    *(int *)(e + 0x10) = 2;
-                    Vec3_Copy(e + 0x8C, &self->position);
-                    GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-                    Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-                    Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    *(int *)(e + 0x11C) = (int)sub->target;
-                }
-            }
-            self->sprite.animated = 0;
-            self->state = 3;
-        } break;
-        case 6:
-            switch (self->step) {
-            case 0: {
-                int i;
-                unsigned char *e;
-                for (i = 0; i < 5; i++) {
-                    e = (void *)DrawEffect_SpawnDirect(Effect_HitFlash_Update);
-                    if (e) {
-                        *(int *)(e + 0x10) = 2;
-                        Vec3_Copy(e + 0x8C, &self->position);
-                        *(int *)(e + 0xCC) = (int)self->hitBy;
-                    }
-                }
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            }
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 3.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+        case 0:
+            Item_PumpShot_DustBurst(self, sub);
             break;
-        case 7: {
-            int i;
-            unsigned char *e;
-            for (i = 0; i < 5; i++) {
-                e = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
-                if (e) {
-                    *(int *)(e + 0x10) = 2;
-                    Vec3_Copy(e + 0x8C, &self->position);
-                    GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-                    Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-                    Vec2_RotateY(e + 0xA4, e + 0xA4,
-                                 BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) +
-                                                         self->rotation.y));
-                }
-            }
-            e = (void *)DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
-            if (e) {
-                Vec3_Copy(e + 0x8C, &self->position);
-                GetSpawnPosition(e + 0x98, 0.0f, 3.141592f + self->rotation.y, 0.0f);
-            }
-            self->sprite.animated = 0;
-            self->state = 3;
-        } break;
+        case 4:
+            Item_PumpShot_DustBurst(self, sub);
+            break;
+        case 6:
+            Item_PumpShot_OrbitBack(self, sub);
+            break;
+        case 7:
+            Item_PumpShot_SideBurst(self, sub);
+            break;
         case 5:
-            switch (self->step) {
-            case 0:
-                gpos = self->position;
-                ItemObject_GetGroundTypeAt(&gpos, &sub->u14.groundY, 0);
-                sub->u14.groundY = self->position.y - sub->u14.groundY;
-                self->step++;
-            case 1:
-                Item_DecayVelocityScalar(self, 3.0f);
-                Item_AdvanceProjectileSimple(15.0f, 1.0f, self, &sub->u14.groundY);
-                self->sprite.alpha = self->sprite.alpha - 0.1f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                }
-                break;
-            }
+            Item_PumpShot_GroundFade(self, sub);
             break;
         }
         break;
@@ -589,9 +600,6 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Mtx_Copy(void *dst, void *src);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
-extern const float lbl_806D6A20;
-extern const float lbl_806D6A18;
-extern const float lbl_806D6A60;
 extern const float g_pumpHandHeight;
 extern const float g_pumpHandYaw;
 extern const float g_pumpHandScale;
@@ -604,15 +612,15 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 
     switch (self->subStep) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, lbl_806D6A20);
-        self->sprite.alpha = lbl_806D6A20;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+        self->sprite.alpha = 0.0f;
         self->subStep++;
     case 1:
         GabyouItem_BuildLocalTransformFromHandJoint(g_pumpHandHeight, g_pumpHandYaw, g_pumpHandScale, self, 1);
         switch (sub->launch) {
         case 1:
             sub->launch = 0;
-            self->sprite.alpha = lbl_806D6A18;
+            self->sprite.alpha = 1.0f;
             self->step++;
             self->subStep = 0;
             break;
@@ -631,7 +639,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
         self->sprite.animated = 1;
     }
     Matrix4_Identity(m0);
-    Matrix4_PreMultiplyRotY(lbl_806D6A60, m0, m0);
+    Matrix4_PreMultiplyRotY(1.570796f, m0, m0);
     Mtx_TransposeToMtx44(m1, self->sprite.matrix);
     Matrix4_Multiply(m1, m0, m1);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m1);
@@ -647,7 +655,6 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 
 /* ---- Item_Tick_Pump.c ---- */
 #pragma push
-#pragma use_lmw_stmw off
 #include "game/types/ItemObject.h"
 #include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"
@@ -667,6 +674,7 @@ AnimEntry g_pumpAnimA[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimACh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
+#pragma pop
 int g_pumpAnimBCh8Keys[5] = { 0, 4, 9, 15, -2 };
 float g_pumpAnimBCh8Values[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
 int g_pumpAnimBCh9Keys[6] = { 0, 5, 10, 12, 15, -2 };
@@ -742,7 +750,6 @@ void Item_Tick_Pump(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[2]);
     ItemObject_TickTimer(&sub->timers[3]);
 }
-#pragma pop
 
 /* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */
 Vec g_pumpMountOffsets[13] = {

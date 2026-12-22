@@ -9,11 +9,6 @@
  * turns toward it (5 deg/frame) until within 100 units or 30 frames, then
  * swings back (10 deg/frame) until the tracker reports the return. */
 
-extern const float lbl_806D6478; /* 0.0 */
-extern const float lbl_806D647C; /* 300.0 */
-extern const float lbl_806D6480; /* 5 deg */
-extern const float lbl_806D6484; /* 100.0 */
-extern const float lbl_806D6488; /* 10 deg */
 extern RaceContextSlot *GetRaceContextPtr(void);
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *ctx, int idx);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char anim, float frame);
@@ -39,7 +34,7 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
     }
     switch (hand->boomerangReturn.state) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 1, lbl_806D6478);
+        SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 1, 0.0f);
         hand->boomerangReturn.state++;
         hand->boomerangReturn.step = 0;
     case 1: {
@@ -64,7 +59,7 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
                     yaw = Mtx44_GetYawOfPosZ(m);
                     BuildOrientationFromYaw(Vec3_HorizontalYawTo(&pos, &hand->position) - yaw);
                     dist = Vec3_HorizontalDistance(&hand->position, &pos);
-                    if (dist < lbl_806D647C && (hand->common.target == 0 || dist < bestDist)) {
+                    if (dist < 300.0f && (hand->common.target == 0 || dist < bestDist)) {
                         hand->common.target = kart;
                         bestDist = dist;
                     }
@@ -91,19 +86,19 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
             hand->common.timers[0] = 30;
             hand->boomerangReturn.step++;
         case 1:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, lbl_806D6480);
-            if (dist < lbl_806D6484) {
-                SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 2, lbl_806D6478);
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.087266445f);
+            if (dist < 100.0f) {
+                SpriteSlot_SetAnimFrameAndApplyScale(&hand->sprite, 2, 0.0f);
                 ItemTracker_SetTrackPhase(hand, 1);
                 SoundMgr_PlaySE_Positional(0xAF, item->position, 0);
                 hand->boomerangReturn.step++;
-            } else if (lbl_806D647C < dist || hand->common.timers[0] == 0) {
+            } else if (300.0f < dist || hand->common.timers[0] == 0) {
                 hand->boomerangReturn.state = 1;
                 hand->boomerangReturn.step = 0;
             }
             break;
         case 2:
-            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, lbl_806D6488);
+            hand->rotation.y = AngleStepTowards_Shortest(hand->rotation.y, yaw, 0.17453289f);
             if (hand->sprite.state == 1) {
                 ItemTracker_SetTrackPhase(hand, 0);
                 hand->boomerangReturn.state = 0;
@@ -184,6 +179,38 @@ extern int ItemCollision_Check(ItemObject *self);
 extern void KartDriver_CancelItem(void *kart);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 extern void SpriteSlot_Container_Free(void *self);
+
+static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
+{
+    switch (self->step) {
+    case 0:
+        if (self->mode != 5) {
+            w->timers[0] = 10;
+        } else {
+            w->timers[0] = 0;
+        }
+        if (w->sub != 0) {
+            SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 0, 0.0f);
+        }
+        w->pace = 1.0f;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    if (self->mode != 5) {
+        self->velocity.y += -0.1f;
+    }
+    Item_DecayVelocityScalar(self, 4.5f);
+}
 
 static inline void PaceKey_Eval(PaceKey *k, float x, float *out)
 {
@@ -553,64 +580,10 @@ void BoomerangItem_Tick(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 4:
-            switch (self->step) {
-            case 0:
-                if (self->mode != 5) {
-                    w->timers[0] = 10;
-                } else {
-                    w->timers[0] = 0;
-                }
-                if (w->sub != 0) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 0, 0.0f);
-                }
-                w->pace = 1.0f;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (w->timers[0] == 0) {
-                self->sprite.alpha -= 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                    break;
-                }
-            }
-            if (self->mode != 5) {
-                self->velocity.y += -0.1f;
-            }
-            Item_DecayVelocityScalar(self, 4.5f);
+            Boomerang_FadeOut(self, w);
             break;
         case 9:
-            switch (self->step) {
-            case 0:
-                if (self->mode != 5) {
-                    w->timers[0] = 10;
-                } else {
-                    w->timers[0] = 0;
-                }
-                if (w->sub != 0) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 0, 0.0f);
-                }
-                w->pace = 1.0f;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (w->timers[0] == 0) {
-                self->sprite.alpha -= 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                    break;
-                }
-            }
-            if (self->mode != 5) {
-                self->velocity.y += -0.1f;
-            }
-            Item_DecayVelocityScalar(self, 4.5f);
+            Boomerang_FadeOut(self, w);
             break;
         case 3:
             switch (self->step) {
@@ -634,34 +607,7 @@ void BoomerangItem_Tick(ItemObject *self)
             }
             break;
         case 5:
-            switch (self->step) {
-            case 0:
-                if (self->mode != 5) {
-                    w->timers[0] = 10;
-                } else {
-                    w->timers[0] = 0;
-                }
-                if (w->sub != 0) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(&w->sub->sprite, 0, 0.0f);
-                }
-                w->pace = 1.0f;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (w->timers[0] == 0) {
-                self->sprite.alpha -= 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                    break;
-                }
-            }
-            if (self->mode != 5) {
-                self->velocity.y += -0.1f;
-            }
-            Item_DecayVelocityScalar(self, 4.5f);
+            Boomerang_FadeOut(self, w);
             break;
         }
         break;

@@ -736,4 +736,3 @@ extern "C" void GameBoot_Init() {
 }
 #undef g_backupData
 #undef g_backupShadowCopy
-#pragma cplusplus reset

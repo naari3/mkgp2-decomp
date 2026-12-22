@@ -26,22 +26,6 @@ extern "C" {
 /* The console compiler emits these symbols in the RTTI and message pool. */
 extern const char lbl_80321F9C[0x11] = "clGameTimeAttack";
 extern const char lbl_80321FB0[0xC] = "clGameWorld";
-extern const char lbl_80321FBC[0xA] = "OK ghost!";
-extern const char lbl_80321FC8[0x1B] = "camera jugemu shadow free!";
-extern const char lbl_80321FE4[0xA] = "map free!";
-extern const char lbl_80321FF0[0x1B] = "effect autorun light free!";
-extern const char lbl_8032200C[0x15] = "OK clGame::setting()";
-extern const char lbl_80322024[0x23] = "OK ObjectWorkInit & EffectWorkInit";
-extern const char lbl_80322048[0xB] = "OK shadow!";
-extern const char lbl_80322054[0xE] = "OK Player car";
-extern const char lbl_80322064[0xB] = "OK ghost!!";
-extern const char lbl_80322070[0x12] = "jyugemu_start.dat";
-extern const char lbl_80322084[0x12] = "OK jugemu & etc!!";
-extern const char lbl_80322098[0x12] = "OK sprite cdisp()";
-extern const char lbl_803220AC[0x11] = "OK TIME setting!";
-extern const char lbl_803220C0[0x1A] = "OK ENEMY Item Model load!";
-extern const char lbl_803220DC[0xF] = "OK effect load";
-extern const char lbl_803220EC[0x32] = "---RACE ----------------------------------------\n";
 #endif
 
 }

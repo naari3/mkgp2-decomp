@@ -280,7 +280,6 @@ void TornadoEffect_TriggerField140(TornadoEffect *e) {
     e->shadowAreaFrames = 2;
 }
 
-#pragma use_lmw_stmw on
 void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
 {
     int prev = e->primaryItem;
@@ -347,7 +346,6 @@ void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
         TE_SetVisualState2(e, r2, flag);
     }
 }
-#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag)
@@ -449,7 +447,6 @@ void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int fla
         e->itemCooldown = 0x1E;
     }
 }
-#pragma use_lmw_stmw reset
 
 /* Undoes the visual state of an item; then re-applies whichever item is
  * still active. */
@@ -675,12 +672,10 @@ static inline void TE_Body(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
     }
 }
 
-#pragma use_lmw_stmw on
 void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
 {
     TE_Body(e, src, out);
 }
-#pragma use_lmw_stmw reset
 
 /* 0x80057A4C size:0x40 */
 void TornadoEffect_SetColorRGBLerp(TornadoEffect *e, float r, float g, float b, unsigned char now) {
@@ -1096,7 +1091,6 @@ C_REGION_END
 
 extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z);
 
-#pragma exceptions on
 /* TornadoEffect_Ctor @ 0x80056EC0 (size 0x5C). The three TEVec3 members have
  * an empty destructor (the shared Vec3c_Dtor), which gives the exception
  * table its destroy-member actions. */
@@ -1192,7 +1186,6 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, 
     }
     Object_SetJObjScaleXYZ(self->model, 1.0f, 3.0f, 1.0f);
 }
-#pragma exceptions reset
 #pragma cplusplus reset
 
 /* .sbss 0x806D10A8..0x806D10B0, last definition first (C unit). The draw

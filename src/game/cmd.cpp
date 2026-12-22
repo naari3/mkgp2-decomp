@@ -170,7 +170,6 @@ void InputCmd_PushSample(InputCmdView *self, int code, float x, float y, float z
 }
 
 #pragma push
-#pragma readonly_strings off
 #include "game/types/size_t.h"
 void *operator new[](size_t);
 void operator delete[](void *);
@@ -180,6 +179,7 @@ InputCmdSampleView::InputCmdSampleView()
 {
     InputCmdSampleView_ctor(this);
 }
+#pragma pop
 #endif
 
 struct InputCmdLifetime : InputCmdView {
@@ -204,7 +204,6 @@ InputCmdLifetime::InputCmdLifetime(int count)
     cooldown = 0;
 }
 
-#pragma exceptions off
 extern "C" {
 void InputCmd_SetCooldown(InputCmdView *self, int cooldown)
 {
@@ -233,4 +232,3 @@ InputCmdSampleView *InputCmdSampleView_ctor(InputCmdSampleView *self)
     return self;
 }
 }
-#pragma pop

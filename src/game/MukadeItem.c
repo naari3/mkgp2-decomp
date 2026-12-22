@@ -29,20 +29,6 @@ extern void RaceVoice_OnItemResult3();
 extern void RaceVoice_OnItemBlocked();
 extern void RaceVoice_OnItemHitKart();
 extern double sin(double);
-extern const float lbl_806D5E78;
-extern const float lbl_806D5E7C;
-extern const float lbl_806D5E80;
-extern const float lbl_806D5E84;
-extern const float lbl_806D5E88;
-extern const float lbl_806D5E8C;
-extern const float lbl_806D5E90;
-extern const float lbl_806D5E94;
-extern const float lbl_806D5E98;
-extern const float lbl_806D5E9C;
-extern const float lbl_806D5EA0;
-extern const float lbl_806D5EA4;
-extern const float lbl_806D5EA8;
-extern const float lbl_806D5EAC;
 extern unsigned int Effect_KartJoint15_Res7B_Update[];
 extern const float g_mukadeHeadHeights[];
 extern void *FindNearestDriverWithinConeAndRadius(void *, void *, int, float, float, float);
@@ -55,7 +41,7 @@ extern int Item_CheckWallCollision();
 extern void Item_HomingScanAndSteer();
 extern void Item_InitLaunchFromKart(float, float, void *, void *);
 #ifdef __MWERKS__
-extern void Item_RenderCharacterScaledFromJoint12();
+extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
@@ -66,14 +52,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern float Vec3_ToYaw();
 extern void RaceVoice_OnItemMove();
 extern int g_ccClass;
-extern const float lbl_806D5EB0;
-extern const float lbl_806D5EB4;
-extern const float lbl_806D5EB8;
-extern const float lbl_806D5EBC;
-extern const float lbl_806D5EC0;
-extern const float lbl_806D5EC4;
-extern const float lbl_806D5EC8;
-extern const float lbl_806D5ECC;
 extern const Vec3 g_mukadeBindOffset;
 extern const Vec3 g_mukadeBindRotation;
 extern void ItemObject_DecrementCategoryBudget();
@@ -91,6 +69,27 @@ static inline void MukadeItem_BeginRetreat(Item *item, State *state, unsigned ch
 }
 
 #pragma use_lmw_stmw on
+static void MukadeItem_OrbitBack(Item *item, State *state)
+{
+    switch (item->subphase) {
+    case 0:
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        item->x3c = 0;
+        Vec3_Subtract_DestFirst(&state->delta, &item->pos, &item->anchor->pos);
+        state->timer = 30;
+        item->subphase++;
+    case 1:
+    default:
+        break;
+    }
+    Item_DecayVelocityScalar(item, 3.0f);
+    if (Item_OrbitAnchorKart(item, &state->delta, (void *)state->timer, 0.26179934f, 0.26179934f)) {
+        item->visible = 0;
+        item->phase = 3;
+        item->subphase = 0;
+    }
+}
+
 void MukadeItem_Tick_HeldAndHoming_3839(Item *item, State *state)
 {
     struct Heights { float values[11]; } heights;
@@ -244,16 +243,16 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
     switch (item->subphase) {
     case 0:
         if (item->variant != 0) {
-            float speed = g_ccClass == 0 ? lbl_806D5EB0 : lbl_806D5EB4;
+            float speed = g_ccClass == 0 ? 17.0f : 22.0f;
             Vec3 probe = item->pos;
             Item_BendVelocityByGroundProbe(&item->velocity, &probe, item->rotation.y,
-                speed, lbl_806D5E78);
+                speed, 0.0f);
             {
                 Vec3 pos = item->pos;
                 KartDriver_TransformWorldToLocalY0(&item->pos, &pos, state->owner);
             }
-            item->param = lbl_806D5E7C;
-            item->scale = lbl_806D5E9C;
+            item->param = 3.0f;
+            item->scale = 1.0f;
             item->visible = 1;
             item->subphase = 2;
             item->step = 0;
@@ -266,25 +265,25 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 1);
             item->visible = 1;
-            item->scale = lbl_806D5E78;
+            item->scale = 0.0f;
             item->step++;
         case 1:
             if (FinalLapCoinJump_CheckActiveForObject(state->owner)) item->visible = 0;
             else item->visible = 1;
             bind = g_mukadeBindOffset;
-            bind.x = lbl_806D5EB8 + KartCharacterParam_GetVfxBindHeightOffset(state->owner);
+            bind.x = 1.8f + KartCharacterParam_GetVfxBindHeightOffset(state->owner);
             {
                 Vec3 offset;
                 Vec3 rotation = g_mukadeBindRotation;
                 offset = bind;
-                Item_RenderCharacterScaledFromJoint12(item, &offset, &rotation, 1, lbl_806D5E7C);
+                Item_RenderCharacterScaledFromJoint12(item, &offset, &rotation, 1, 3.0f);
             }
             switch (state->action) {
             case 1:
                 item->visible = 1;
                 state->action = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 0);
-                Item_InitLaunchFromKart(lbl_806D5EBC, lbl_806D5E78, item, &state->delta);
+                Item_InitLaunchFromKart(5.0f, 0.0f, item, &state->delta);
                 item->subphase++;
                 item->step = 0;
                 break;
@@ -312,7 +311,7 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
             }
             state->height = item->pos.y - state->height;
             state->timer = 300;
-            state->lift = lbl_806D5E78;
+            state->lift = 0.0f;
             item->step++;
             item->reason = 0;
         case 1:
@@ -320,17 +319,17 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
             break;
         }
         Item_HomingScanAndSteer(item, 0, 0);
-        Item_AccelClampVelocity(item, g_ccClass == 0 ? lbl_806D5EB0 : lbl_806D5EB4,
-            g_ccClass == 0 ? lbl_806D5E9C : lbl_806D5EA0);
+        Item_AccelClampVelocity(item, g_ccClass == 0 ? 17.0f : 22.0f,
+            g_ccClass == 0 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&item->pos);
-        item->rotation.y = BuildOrientationFromYaw(lbl_806D5E88 + item->rotation.y);
-        state->lift = BuildOrientationFromYaw(lbl_806D5E8C + state->lift);
-        item->rotation.x = lbl_806D5E80 * (float)sin(state->lift);
-        Item_DecayVelocityScalar(item, lbl_806D5E7C);
+        item->rotation.y = BuildOrientationFromYaw(0.34906578f + item->rotation.y);
+        state->lift = BuildOrientationFromYaw(0.5235987f + state->lift);
+        item->rotation.x = 0.26179934f * (float)sin(state->lift);
+        Item_DecayVelocityScalar(item, 3.0f);
         {
             Vec3 pos = item->pos;
             state->target = FindNearestDriverWithinConeAndRadius(&pos, state->owner, 0,
-                Vec3_ToYaw(&item->velocity), lbl_806D5EC0, lbl_806D5EC4);
+                Vec3_ToYaw(&item->velocity), 0.785398f, 30.0f);
         }
         if (state->target != 0) {
             item->tracking = 0;
@@ -345,9 +344,9 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
                 Vec3 pos = item->pos;
                 SoundMgr_PlaySE_Positional(0x86, &pos, 0);
                 Vec3_Add_DestFirst(&item->velocity, &item->velocity, &item->impulse);
-                item->velocity.y = lbl_806D5EA0;
-                item->velocity.x *= lbl_806D5EC8;
-                item->velocity.z *= lbl_806D5EC8;
+                item->velocity.y = 2.0f;
+                item->velocity.x *= 0.1f;
+                item->velocity.z *= 0.1f;
                 item->phase = 2;
                 item->subphase = 0;
                 item->reason = 4;
@@ -362,14 +361,14 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
             Vec3 normal;
             item->tracking = 0;
             normal = wall;
-            Item_BounceOffWall(lbl_806D5E98, lbl_806D5EA0, item, &normal, 0x86, 2);
-            item->rotation.x = BuildOrientationFromYaw(lbl_806D5EA4 + item->rotation.x);
+            Item_BounceOffWall(0.2f, 2.0f, item, &normal, 0x86, 2);
+            item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
             item->phase = 2;
             item->subphase = 0;
             item->reason = 7;
             break;
         }
-        if (!Item_AdvanceProjectileSimple(lbl_806D5ECC, lbl_806D5ECC, item, &state->height)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->height)) {
             item->tracking = 0;
             item->phase = 2;
             item->subphase = 0;
@@ -396,22 +395,22 @@ static inline void MukadeItem_FallAndFade(Item *item, State *state)
         }
         if (item->reason != 5) state->timer = 10;
         else state->timer = 0;
-        if (item->reason == 5) item->velocity.y = lbl_806D5E78;
+        if (item->reason == 5) item->velocity.y = 0.0f;
         item->subphase++;
     case 1:
     default:
         break;
     }
     if (state->timer == 0) {
-        item->scale -= lbl_806D5EA8;
-        if (item->scale < lbl_806D5E78) {
+        item->scale -= 0.05f;
+        if (item->scale < 0.0f) {
             item->visible = 0;
             item->phase = 3;
             item->subphase = 0;
             return;
         }
     }
-    if (item->reason != 5) item->velocity.y += lbl_806D5E94;
+    if (item->reason != 5) item->velocity.y += (-0.1f);
     {
         float height;
         Vec3 pos = item->pos;
@@ -420,8 +419,8 @@ static inline void MukadeItem_FallAndFade(Item *item, State *state)
             state->height = height;
         }
     }
-    if (item->reason != 5) item->rotation.x = BuildOrientationFromYaw(lbl_806D5EAC + item->rotation.x);
-    Item_DecayVelocityScalar(item, lbl_806D5E7C);
+    if (item->reason != 5) item->rotation.x = BuildOrientationFromYaw(0.052359864f + item->rotation.x);
+    Item_DecayVelocityScalar(item, 3.0f);
 }
 
 void MukadeItem_Dispatch_3839(Item *item)
@@ -447,23 +446,7 @@ void MukadeItem_Dispatch_3839(Item *item)
             MukadeItem_FallAndFade(item, state);
             break;
         case 6:
-            switch (item->subphase) {
-            case 0:
-                GetSpawnPosition(&item->velocity, lbl_806D5E78, lbl_806D5E78, lbl_806D5E78);
-                item->x3c = 0;
-                Vec3_Subtract_DestFirst(&state->delta, &item->pos, &item->anchor->pos);
-                state->timer = 30;
-                item->subphase++;
-            case 1:
-            default:
-                break;
-            }
-            Item_DecayVelocityScalar(item, lbl_806D5E7C);
-            if (Item_OrbitAnchorKart(item, &state->delta, (void *)state->timer, lbl_806D5E80, lbl_806D5E80)) {
-                item->visible = 0;
-                item->phase = 3;
-                item->subphase = 0;
-            }
+            MukadeItem_OrbitBack(item, state);
             break;
         case 7:
             MukadeItem_FallAndFade(item, state);

@@ -20,7 +20,6 @@ int PathRule_GetKind(int idx) {
 
 /* ---- PathRule_FindNext.c ---- */
 #pragma push
-#pragma exceptions on
 #include "game/types/KartCond.h"
 
 extern int g_gameMode;
@@ -48,6 +47,7 @@ static inline unsigned char KartCond_MatchesRace(KartCond c) {
     }
     return 1;
 }
+#pragma pop
 
 int PathRule_FindNext(int kart, int prev) {
     int i;
@@ -64,4 +64,3 @@ int PathRule_FindNext(int kart, int prev) {
     }
     return -1;
 }
-#pragma pop

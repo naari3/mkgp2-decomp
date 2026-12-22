@@ -98,6 +98,53 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
+
+static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
+{
+    switch (self->step) {
+    case 0:
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+        w->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (self->kind == 0x59) {
+        Item_DecayVelocityScalar(self, 2.0f);
+    } else {
+        Item_DecayVelocityScalar(self, 1.5f);
+    }
+    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        w->u14.tether = 0.0f;
+        w->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
 {
@@ -342,7 +389,6 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
 
 extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
 
-
 void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
 {
     float m[4][4];
@@ -536,14 +582,6 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
 
-extern const float lbl_806D64E8; /* 0.0 */
-extern const float lbl_806D64EC; /* 1.0 */
-extern const float lbl_806D64F0; /* 2.0 */
-extern const float lbl_806D64F4; /* 1.5 */
-extern const float lbl_806D6500; /* 3 deg */
-extern const float lbl_806D6548; /* 0.05 */
-extern const float lbl_806D6544; /* -0.2 */
-
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
@@ -555,18 +593,18 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
             w->timers[0] = 0;
         }
         if (self->mode == 5) {
-            self->velocity.y = lbl_806D64E8;
+            self->velocity.y = 0.0f;
         }
         if (w->target != 0) {
             Vec kartPos;
             Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &kartPos);
             Vec3_Copy(&w->motion, &self->velocity);
-            GetSpawnPosition(&self->velocity, lbl_806D64E8, lbl_806D64E8, lbl_806D64E8);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
         if (self->sprite.anim == 1) {
-            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, lbl_806D64E8);
-            SpriteSlot_SetScale(&self->sprite, lbl_806D64EC);
+            SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+            SpriteSlot_SetScale(&self->sprite, 1.0f);
         }
         self->step++;
     case 1:
@@ -574,8 +612,8 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
     }
 
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= lbl_806D6548;
-        if (self->sprite.alpha < lbl_806D64E8) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -585,7 +623,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
     if (w->target == 0) {
         float groundY;
         if (self->mode != 5) {
-            self->velocity.y += lbl_806D6544;
+            self->velocity.y += (-0.2f);
         }
         if (ItemObject_GetGroundTypeAt(self->position, &groundY, 0)) {
             self->position.y += groundY - w->u14.groundY;
@@ -593,29 +631,29 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
         }
     } else {
         Vec kartPos;
-        w->motion.y += lbl_806D6544;
+        w->motion.y += (-0.2f);
         Vec3_Add_DestFirst(&w->anchor, &w->anchor, &w->motion);
         Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->anchor);
     }
     switch (self->mode) {
     case 1:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D6500);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
         break;
     case 4:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D6500);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
         break;
     case 7:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D6500);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.052359864f);
         break;
     case 9:
-        self->rotation.x = BuildOrientationFromYaw(lbl_806D6500 + self->rotation.x);
+        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
         break;
     }
     if (self->kind == 0x59) {
-        Item_DecayVelocityScalar(self, lbl_806D64F0);
+        Item_DecayVelocityScalar(self, 2.0f);
     } else {
-        Item_DecayVelocityScalar(self, lbl_806D64F4);
+        Item_DecayVelocityScalar(self, 1.5f);
     }
 }
 
@@ -905,48 +943,13 @@ void Item_Tick_SealMissile(ItemObject *self)
             Item_SealMissile_BounceSettle(self, w);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                w->u14.tether = 0.0f;
-                w->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_SealMissile_TetherToKart(self, w);
             break;
         case 4:
             Item_SealMissile_BounceSettle(self, w);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
-                w->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (self->kind == 0x59) {
-                Item_DecayVelocityScalar(self, 2.0f);
-            } else {
-                Item_DecayVelocityScalar(self, 1.5f);
-            }
-            if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_SealMissile_OrbitBack(self, w);
             break;
         case 7:
             Item_SealMissile_BounceSettle(self, w);

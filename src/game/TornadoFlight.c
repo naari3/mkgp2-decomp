@@ -35,6 +35,71 @@ static const char tornadoHeldJoint2[] = "tornado_item_trunado_item2_joint";
 static const char tornadoHeldJoint3[] = "tornado_item_tornado_item3_joint";
 
 #include "src/game/tornado_fragments/ti_homing_child.inc"
+extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
+extern void Vec3_Scale(float k, void *dst, void *src);
+extern int Item_AdvanceTetherToJoint13(float, float, float, void *, void *);
+extern void GetSpawnPosition(void *out, float x, float y, float z);
+
+#pragma exceptions on
+static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        sub->common.u14.tether = 0.0f;
+        sub->scaleStep = self->scale;
+        self->step = self->step + 1;
+        /* fall through */
+    case 1:
+        if (Item_AdvanceTetherToJoint13(sub->scaleStep, 0.0f, 0.0f, self, &sub->common.u14.tether) != 0) {
+            self->sprite.alpha = 0.0f;
+            sub->common.timers[0] = 0x78;
+            self->step = self->step + 1;
+        }
+        break;
+    case 2:
+        if (sub->common.timers[0] == 0) {
+            self->state = 3;
+            self->step = 0;
+        }
+        break;
+    }
+}
+
+static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        sub->scaleStep = 0.2f;
+        self->step = self->step + 1;
+        /* fall through */
+    case 1:
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.alpha = 0.0f;
+            sub->common.timers[0] = 0x78;
+            self->step = self->step + 1;
+            break;
+        }
+        Vec3_Scale(0.9f, &self->velocity, &self->velocity);
+        if (Item_AdvanceFallingDrop(self, 0.0f, 0, 0) != 0) {
+            self->velocity.y += -0.6f;
+        } else {
+            self->velocity.y = 0.0f;
+        }
+        sub->scaleStep *= 0.8f;
+        sub->widthScale = sub->widthScale + sub->scaleStep;
+        break;
+    case 2:
+        if (sub->common.timers[0] == 0) {
+            self->state = 3;
+            self->step = 0;
+        }
+        break;
+    }
+}
+#pragma exceptions reset
+
 #include "src/game/tornado_fragments/ti_lock_on.inc"
 #include "src/game/tornado_fragments/ti_flight.inc"
 #include "src/game/tornado_fragments/ti_hold.inc"

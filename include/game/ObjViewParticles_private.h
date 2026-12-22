@@ -34,7 +34,7 @@ struct ParticleEmitter {
     Vec3f end;
 };
 extern "C" {
-extern ParticleEmitter lbl_8037D888[7];
+extern ParticleEmitter kBlossomEmitters[7];
 extern float g_randTable64[64];
 extern float g_randTable48[49];
 }

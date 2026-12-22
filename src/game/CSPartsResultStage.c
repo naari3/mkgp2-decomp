@@ -17,25 +17,25 @@ extern int g_longRoundFlag;
 extern int g_roundIndex;
 }
 
-static const CSAnimKey CSPartsResultStage_rodata_80361970[3] = {
+static const CSAnimKey kStageFinalRoundAnimKeys[3] = {
     { CSANIM_WAIT, 37, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 682.0f, 30.0f, 0.6f, 0.6f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
     { CSANIM_HOLD, 0, 420.0f, 30.0f, 0.6f, 0.6f, 0, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-static const CSAnimKey lbl_803619F4[3] = {
+static const CSAnimKey kStageCupAnimKeys[3] = {
     { CSANIM_WAIT, 40, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 725.0f, 30.0f, 0.6f, 0.6f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
     { CSANIM_HOLD, 0, 463.0f, 30.0f, 0.6f, 0.6f, 0, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-static const CSAnimKey lbl_80361A78[3] = {
+static const CSAnimKey kStageCourseAnimKeys[3] = {
     { CSANIM_WAIT, 43, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 15, 754.0f, 28.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
     { CSANIM_HOLD, 0, 559.0f, 28.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-static const int lbl_80361AFC[17][2] = {
+static const int kStageCupSprites[17][2] = {
     {-1, -1},
     {0x16EE, 0x16EE},
     {0x16F0, 0x16F0},
@@ -55,7 +55,7 @@ static const int lbl_80361AFC[17][2] = {
     {0x16EF, 0x16EF},
 };
 
-static const int lbl_80361B84[17][2] = {
+static const int kStageCourseSprites[17][2] = {
     {-1, -1},
     {0x1A7A, 0x1A7B},
     {0x1A7E, 0x1A7F},
@@ -85,13 +85,13 @@ clCSPartsResultStage::clCSPartsResultStage() {
     }
     cup = g_cupId;
     longRound = g_longRoundFlag;
-    PreloadResource(lbl_80361AFC[cup][mode]);
-    Add(new clCSAnim(lbl_80361AFC[cup][mode], 0, 0, lbl_803619F4, 0));
-    PreloadResource(lbl_80361B84[cup][longRound]);
-    Add(new clCSAnim(lbl_80361B84[cup][longRound], 0, 0, lbl_80361A78, 0));
+    PreloadResource(kStageCupSprites[cup][mode]);
+    Add(new clCSAnim(kStageCupSprites[cup][mode], 0, 0, kStageCupAnimKeys, 0));
+    PreloadResource(kStageCourseSprites[cup][longRound]);
+    Add(new clCSAnim(kStageCourseSprites[cup][longRound], 0, 0, kStageCourseAnimKeys, 0));
     if (g_roundIndex >= 4 && g_gameMode == 0) {
         PreloadResource(0x15F4);
-        Add(new clCSAnim(0x15F4, 0, 0, CSPartsResultStage_rodata_80361970, 0));
+        Add(new clCSAnim(0x15F4, 0, 0, kStageFinalRoundAnimKeys, 0));
     }
 }
 

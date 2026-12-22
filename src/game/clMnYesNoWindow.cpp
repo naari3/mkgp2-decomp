@@ -13,6 +13,7 @@ extern const int lbl_803C25A8[42]  = {
     255, 0, 96, 255, 0, 96, 255, 0,
     96, 255
 };
+#pragma pop
 }
 static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) {
     return dynamic_cast<clMnYesNoWindow *>(task);
@@ -1031,4 +1032,3 @@ void clMnYesNoWindow::PrintPoolStrings() {
     DebugPrintf("clIntCounter");
     DebugPrintf("clYTaskManager<clMnTaskInterface>");
 }
-#pragma pop

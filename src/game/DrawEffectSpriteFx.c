@@ -37,20 +37,6 @@
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
  * of TwinSpriteOverlay and the chara pop joint names. */
-extern const char lbl_803294EC[];
-extern const char lbl_80329500[];
-extern const char lbl_80329514[];
-extern const char lbl_80329528[];
-extern const char lbl_8032953C[];
-extern const char lbl_80329550[];
-extern const char lbl_80329564[];
-extern const char lbl_80329578[];
-extern const char lbl_8032958C[];
-extern const char lbl_803295A0[];
-extern const char lbl_803295B4[];
-extern const char lbl_803295C8[];
-extern const char lbl_803295DC[];
-extern const char data_80419FB8_rodata_803295F0[];
 Vec g_carrotEffectOffsets[13] = {
     { 0.0f, 3.0f, 0.0f },
     { 0.0f, 4.5f, 0.0f },
@@ -110,23 +96,6 @@ AnimEntry g_twinOverlayAnimB[6] = {
     { 0, { 0, 0, 0 }, &g_twinOverlayAnimB_track0b },
     { 11, { 0, 0, 0 }, &g_twinOverlayAnimB_track11 },
     { 13, { 0, 0, 0 }, 0 }
-};
-const char *g_charaPopJointNames[15] = {
-    lbl_803294EC,
-    lbl_80329500,
-    lbl_80329514,
-    lbl_80329528,
-    lbl_8032953C,
-    lbl_80329550,
-    lbl_80329564,
-    lbl_80329578,
-    lbl_8032958C,
-    lbl_803295A0,
-    lbl_803295B4,
-    lbl_803295C8,
-    lbl_803295DC,
-    data_80419FB8_rodata_803295F0,
-    0
 };
 
 
@@ -625,7 +594,7 @@ extern float g_risingTextBoostAccel;        /* 2.0 boost accel */
 extern float g_risingTextAccel;        /* 0.4 accel */
 extern float g_risingTextBoostGrowth;        /* 1.5 boost growth */
 extern float g_risingTextMaxScale;        /* 15.0 max scale */
-float RisingTextSprite_Update_bss_806D14B0;        /* growth */
+float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -807,7 +776,7 @@ void RisingTextSprite_Update(ItemObject *self)
         if ((w->timers[0]) != 0) {
             self->scale += g_risingTextBoostGrowth;
         } else {
-            self->scale += RisingTextSprite_Update_bss_806D14B0;
+            self->scale += g_risingTextGrowth;
         }
         if (g_risingTextMaxScale < self->scale) {
             self->scale = g_risingTextMaxScale;
@@ -2053,20 +2022,23 @@ void CourseInteractMover_Update(ItemObject *self)
     ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
-const char lbl_803294EC[0x13] = "chara_pop_01_joint";
-const char lbl_80329500[0x13] = "chara_pop_02_joint";
-const char lbl_80329514[0x13] = "chara_pop_03_joint";
-const char lbl_80329528[0x13] = "chara_pop_04_joint";
-const char lbl_8032953C[0x13] = "chara_pop_05_joint";
-const char lbl_80329550[0x13] = "chara_pop_06_joint";
-const char lbl_80329564[0x13] = "chara_pop_07_joint";
-const char lbl_80329578[0x13] = "chara_pop_08_joint";
-const char lbl_8032958C[0x13] = "chara_pop_09_joint";
-const char lbl_803295A0[0x13] = "chara_pop_10_joint";
-const char lbl_803295B4[0x13] = "chara_pop_11_joint";
-const char lbl_803295C8[0x13] = "chara_pop_12_joint";
-const char lbl_803295DC[0x12] = "chara_null1_joint";
-const char data_80419FB8_rodata_803295F0[20] = "chara_pop_00_joint";
+const char *g_charaPopJointNames[15] = {
+    "chara_pop_01_joint",
+    "chara_pop_02_joint",
+    "chara_pop_03_joint",
+    "chara_pop_04_joint",
+    "chara_pop_05_joint",
+    "chara_pop_06_joint",
+    "chara_pop_07_joint",
+    "chara_pop_08_joint",
+    "chara_pop_09_joint",
+    "chara_pop_10_joint",
+    "chara_pop_11_joint",
+    "chara_pop_12_joint",
+    "chara_null1_joint",
+    "chara_pop_00_joint",
+    0
+};
 
 /* ---- CharaPop12_Update.c ---- */
 /* CharaPop12_Update (0x800B1014): one part (joint +0x10 of 14) of the

@@ -51,7 +51,6 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
         OSRestoreInterrupts(enabled);
     }
 }
-#pragma exceptions off
 
 void DeadCounter_Set_ced48(unsigned int v) {
     sDeadCounterA[0] = v;
@@ -74,7 +73,6 @@ void DeadCounters_PostBootReset(void) {
 
 /* The four functions above have no exception table entry; the initializer
  * and the destructor have one. */
-#pragma exceptions on
 /* ASSUMED: two words. The object takes eight bytes of .sbss (the counter
  * behind it is not 8-aligned by itself); nothing reads them. */
 struct CleanupObject {

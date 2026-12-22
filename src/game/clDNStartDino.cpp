@@ -46,7 +46,6 @@ extern float g_randTable64[64];
 float g_dnStartDinoFireDirX = -1.0f;
 float g_dnStartDinoFireDirY = 0.0f;
 float g_dnStartDinoFireDirZ = 0.0f;
-#pragma pop
 extern float g_randTable48[48];
 extern const float lbl_806DB508;
 extern const float lbl_806DB50C;
@@ -102,6 +101,7 @@ unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 int SoundMgr_SetPos(int id, Vec3f *pos);
 int SoundMgr_Stop(int id);
 }
+#pragma pop
 
 struct Hinoko {
     unsigned char active;

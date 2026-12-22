@@ -371,7 +371,6 @@ void Menu::Clear() {
 MenuItem::~MenuItem() {}
 
 #pragma push
-#pragma use_lmw_stmw on
 extern "C" void DbgMenu_DeleteChildren(Menu *m) {
     if (m->child != 0) {
         DbgMenu_DeleteChildren(m->child);
@@ -458,8 +457,8 @@ static inline void Console_PutRow(char *row, int x, const char *s, int n) {
 
 /* The file name and message sit in front of this unit's .rodata: the console
  * part was probably its own TU (miyazakiconsole.cpp). */
-extern const char lbl_80376E10[];
-extern const char lbl_80376E24[];
+extern const char kDbgConsoleFileName[];
+extern const char kDbgConsoleOverflowMsg[];
 void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     va_list ap;
     int n;
@@ -467,7 +466,7 @@ void DbgConsole_Printf(int x, int y, const char *fmt, ...) {
     if (y < 0 || (unsigned int)y >= g_dbgConsoleRows) return;
     va_start(ap, fmt);
     n = vsprintf(g_dbgConsolePrintBuf, fmt, ap);
-    if (n >= 0x100) OSPanic(lbl_80376E10, 0x4c, lbl_80376E24);
+    if (n >= 0x100) OSPanic(kDbgConsoleFileName, 0x4c, kDbgConsoleOverflowMsg);
     Console_PutRow(g_dbgConsoleBuf + y * g_dbgConsoleCols, x, g_dbgConsolePrintBuf, n);
 }
 

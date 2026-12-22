@@ -15,13 +15,50 @@ extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern float BuildOrientationFromYaw(float a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern const float lbl_806D6754;
-extern const float lbl_806D6758;
-extern const float lbl_806D675C;
-extern const float lbl_806D6760;
-extern const float lbl_806D6748;
-extern const float lbl_806D6750;
-extern const float lbl_806D674C;
+
+extern void GetSpawnPosition(void *out, float x, float y, float z);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[1] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 5.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u14.f = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -49,19 +86,19 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            sub->anchor.y = lbl_806D6754;
-            sub->anchor.x *= lbl_806D6758;
-            sub->anchor.z *= lbl_806D6758;
+            sub->anchor.y = 2.0f;
+            sub->anchor.x *= 0.2f;
+            sub->anchor.z *= 0.2f;
             sub->timers[1] = 10;
             self->subStep++;
         case 1:
             break;
         }
-        sub->anchor.y += lbl_806D675C;
+        sub->anchor.y += (-0.1f);
         Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
         if (sub->timers[1] == 0) {
-            self->sprite.alpha = self->sprite.alpha - lbl_806D6760;
-            if (self->sprite.alpha < lbl_806D6748) {
+            self->sprite.alpha = self->sprite.alpha - 0.05f;
+            if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -72,8 +109,8 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     }
     Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    self->rotation.y = BuildOrientationFromYaw(lbl_806D6750 + self->rotation.y);
-    Item_DecayVelocityScalar(self, lbl_806D674C);
+    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    Item_DecayVelocityScalar(self, 5.0f);
     if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
         self->sprite.animated = 0;
     } else {
@@ -367,42 +404,13 @@ void Item_Tick_PetitMonster(ItemObject *self)
             Item_PetitMonster_HitRebound(self, sub);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                sub->u14.f = 0.0f;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            PetitMonster_TetherToKart(self, sub);
             break;
         case 4:
             Item_TickFallFade(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[1] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 5.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[1], 0.0f, 0.34906578f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            PetitMonster_OrbitBack(self, sub);
             break;
         case 7:
             Item_TickFallFade(self, sub);

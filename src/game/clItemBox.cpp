@@ -313,7 +313,6 @@ extern "C" void clItemBox_ResetTimer(clItemBox *self)
     self->timer = 0.0f;
 }
 
-#pragma exceptions on
 int clItemBox::PopOut()
 {
     timer += 1.0f / 60.0f;
@@ -329,7 +328,6 @@ int clItemBox::PopOut()
     return 0;
 }
 
-#pragma exceptions on
 int clItemBox::Bobbing()
 {
     float wave;

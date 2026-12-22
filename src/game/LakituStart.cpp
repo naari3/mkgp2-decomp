@@ -34,7 +34,6 @@ extern unsigned char g_lakituStartAnimDone;
 extern "C" void Object_RenderJObjTree(clNormal3D *, int mask);
 
 #pragma push
-#pragma exceptions off
 extern "C" void LakituStart_SetCountdownHoldFrames(LakituStart *self, int frames) {
     self->holdFrames = frames;
 }

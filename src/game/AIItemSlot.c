@@ -13,7 +13,6 @@ AIItemSlot *AIItemSlot_GetEntry(int idx) { return &g_aiItemSlots[idx]; }
 
 /* ---- AIItemSlot_SetPosition.c ---- */
 #pragma push
-#pragma exceptions on
 #include "game/types/AIItemSlot.h"
 
 extern AIItemSlot g_aiItemSlots[];

@@ -253,7 +253,6 @@ int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, flo
 
 /* ---- PathCursor_ResetToPath.c ---- */
 #pragma push
-#pragma use_lmw_stmw off
 /* Reset a path cursor onto the path with the given key. */
 #include "game/types/PathCursor.h"
 
@@ -273,10 +272,8 @@ void PathCursor_ResetToPath(PathCursor *self, Waypoint *points)
 
 /* ---- PathCursor_Free.c ---- */
 #pragma push
-#pragma use_lmw_stmw off
 extern void MemoryManager_TimedFree(void *p);
 
-#pragma exceptions on
 void *PathCursor_Free(void *p, short should_delete) {
     if ((p != 0) && (0 < should_delete)) {
         MemoryManager_TimedFree(p);
@@ -287,7 +284,6 @@ void *PathCursor_Free(void *p, short should_delete) {
 
 /* ---- PathCursor_InitFromPath.c ---- */
 #pragma push
-#pragma use_lmw_stmw off
 /* Initialise a path cursor onto the path with the given key. */
 #include "game/types/PathCursor.h"
 

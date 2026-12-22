@@ -2,25 +2,27 @@
 #include "game/types/clSceneInterface.h"
 #include "game/types/PrintErrorCaption.h"
 
-/* Name-entry keyboard rows (hiragana, katakana, then upper- and lower-case
- * Latin with symbols), 60 two-byte Shift-JIS cells each. */
-extern "C" const char lbl_803EF950[0x78] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
-extern "C" const char lbl_803EF9C8[0x78] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char lbl_803EFA40[0x78] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char lbl_803EFAB8[0x78] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
-extern "C" const char lbl_803EFB30[0x78] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char lbl_803EFBA8[0x78] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char lbl_803EFC20[0x78] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
-extern "C" const char lbl_803EFC98[0x78] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+/* Name-entry keyboard pages, 60 two-byte Shift-JIS cells each: hiragana
+ * and katakana, each with a dakuten (voiced) and a handakuten page that
+ * hold only the cells that take the mark, then upper- and lower-case Latin
+ * with symbols. CardPrintFlow.cpp's __sinit puts them in g_nameKeyPages. */
+extern "C" const char g_nameKeysHiragana[0x78] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
+extern "C" const char g_nameKeysHiraganaDakuten[0x78] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_nameKeysHiraganaHandakuten[0x78] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_nameKeysKatakana[0x78] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
+extern "C" const char g_nameKeysKatakanaDakuten[0x78] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_nameKeysKatakanaHandakuten[0x78] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_nameKeysUpper[0x78] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+extern "C" const char g_nameKeysLower[0x78] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
 
 /* Hand-built RTTI for the menu tasks this flow dynamic_casts: names here,
  * {name, base list} pairs in .sdata, and base lists in .data as {type,
  * offset} pairs ending in a zero word. */
-extern "C" const char lbl_803EFD10[] = "clMnTimeSprTask";
-extern "C" const char lbl_803EFD20[] = "clYTaskInterface";
-extern "C" const char lbl_803EFD34[] = "clMnTaskInterface";
-extern "C" const char lbl_803EFD48[] = "clMnPedalSprTask";
-extern "C" const char lbl_803EFD5C[] = "clMnHandleTask";
+extern "C" const char g_rttiName_clMnTimeSprTask[] = "clMnTimeSprTask";
+extern "C" const char g_rttiName_clYTaskInterface[] = "clYTaskInterface";
+extern "C" const char g_rttiName_clMnTaskInterface[] = "clMnTaskInterface";
+extern "C" const char g_rttiName_clMnPedalSprTask[] = "clMnPedalSprTask";
+extern "C" const char g_rttiName_clMnHandleTask[] = "clMnHandleTask";
 extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
     { 55, 156 },
     { 51, 155 },
@@ -30,18 +32,22 @@ extern "C" const PrintErrorCaption g_printErrorCaptions[7] = {
     { 54, 158 },
     { 55, 156 }
 };
-extern "C" const char lbl_803EFDA4[] = "clMnCardT01";
-extern "C" const char lbl_803EFDB0[] = "clMnCardT0Interface";
-extern "C" const char lbl_803EFDC4[] = "clMnCardRenew";
+extern "C" const char g_rttiName_clMnCardT01[] = "clMnCardT01";
+extern "C" const char g_rttiName_clMnCardT0Interface[] = "clMnCardT0Interface";
+extern "C" const char g_rttiName_clMnCardRenew[] = "clMnCardRenew";
 extern "C" const char g_rttiName_clSceneInterface[] = "clSceneInterface";
-extern "C" const char lbl_803EFDE8[] = "clRsCardT1::run Wait card printer\n";
-extern "C" const char lbl_803EFE0C[] = "clRsCardT1::run Card printer is ok\n";
+extern "C" const char g_rsCardWaitPrinterMsg[] = "clRsCardT1::run Wait card printer\n";
+extern "C" const char g_rsCardPrinterOkMsg[] = "clRsCardT1::run Card printer is ok\n";
 extern "C" const char g_rttiName_clRsCard[] = "clRsCard";
 
 struct CardFlowTypeInfo { const char *name; const void *bases; };
 extern "C" {
 extern CardFlowTypeInfo lbl_806D08F0, lbl_806D08F8, lbl_806D0918;
-const char *CardPrintConfig_data_804EED20[12] = { 0 };
+/* Set by CardPrintFlow.cpp's __sinit as four modes of three pages (base,
+ * dakuten, handakuten): hiragana, katakana, then upper- and lower-case Latin
+ * repeated three times. The grouping is a guess from the values; no code
+ * but that __sinit refers to it by address. */
+const char *g_nameKeyPages[12] = { 0 };
 const void *lbl_804EED50[3] = { &lbl_806D08F0, 0, 0 };
 const void *lbl_804EED5C[5] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, 0 };
 const void *lbl_804EED70[5] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, 0 };
@@ -49,14 +55,14 @@ const void *lbl_804EED84[5] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, 0 };
 const void *lbl_804EED98[5] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, 0 };
 const void *sdata_806D0728_data_804EEDAC[7] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, &lbl_806D0918, 0, 0 };
 const void *sdata_806D0728_data_804EEDC8[7] = { &lbl_806D08F0, 0, &lbl_806D08F8, 0, &lbl_806D0918, 0, 0 };
-CardFlowTypeInfo lbl_806D08F0 = { lbl_803EFD20, 0 };
-CardFlowTypeInfo lbl_806D08F8 = { lbl_803EFD34, lbl_804EED50 };
-CardFlowTypeInfo lbl_806D0900 = { lbl_803EFD10, lbl_804EED5C };
-CardFlowTypeInfo lbl_806D0908 = { lbl_803EFD48, lbl_804EED70 };
-CardFlowTypeInfo lbl_806D0910 = { lbl_803EFD5C, lbl_804EED84 };
-CardFlowTypeInfo lbl_806D0918 = { lbl_803EFDB0, lbl_804EED98 };
-CardFlowTypeInfo CardSetupFlowSelect_data_806D0920 = { lbl_803EFDA4, sdata_806D0728_data_804EEDAC };
-CardFlowTypeInfo CardSetupFlowResult_data_806D0928 = { lbl_803EFDC4, sdata_806D0728_data_804EEDC8 };
+CardFlowTypeInfo lbl_806D08F0 = { g_rttiName_clYTaskInterface, 0 };
+CardFlowTypeInfo lbl_806D08F8 = { g_rttiName_clMnTaskInterface, lbl_804EED50 };
+CardFlowTypeInfo lbl_806D0900 = { g_rttiName_clMnTimeSprTask, lbl_804EED5C };
+CardFlowTypeInfo lbl_806D0908 = { g_rttiName_clMnPedalSprTask, lbl_804EED70 };
+CardFlowTypeInfo lbl_806D0910 = { g_rttiName_clMnHandleTask, lbl_804EED84 };
+CardFlowTypeInfo lbl_806D0918 = { g_rttiName_clMnCardT0Interface, lbl_804EED98 };
+CardFlowTypeInfo CardSetupFlowSelect_data_806D0920 = { g_rttiName_clMnCardT01, sdata_806D0728_data_804EEDAC };
+CardFlowTypeInfo CardSetupFlowResult_data_806D0928 = { g_rttiName_clMnCardRenew, sdata_806D0728_data_804EEDC8 };
 }
 struct SetupReceipt;
 
@@ -418,8 +424,8 @@ void clRsCardT1::Update() {
     InputState *input = GetInput();
     switch (this->phase) {
     case 0:
-        if (!CardSession_IsRwStarted()) DebugPrintf(lbl_803EFDE8);
-        else { DebugPrintf(lbl_803EFE0C); this->phase = 7; }
+        if (!CardSession_IsRwStarted()) DebugPrintf(g_rsCardWaitPrinterMsg);
+        else { DebugPrintf(g_rsCardPrinterOkMsg); this->phase = 7; }
         break;
     case 7: CheckErrors(); break;
     case 8:

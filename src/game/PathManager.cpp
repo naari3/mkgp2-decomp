@@ -630,7 +630,6 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
 }
 
 #pragma push
-#pragma use_lmw_stmw off
 extern void MemoryManager_TimedFree(void *p);
 extern void PathCursor_Free(void *self, short flag);
 

@@ -1385,6 +1385,36 @@ Tried without result this round:
     answer. `-inline deferred` generates in reverse definition order. Left
     for a later attempt: steps as inline header functions that are too big
     to inline under the default size, without any pragma.
+    Original unit (12-22, n3): clFlowCard.cpp as split, 0x801BA9A0..
+    0x801C1F88. Its .sdata2 pool is 0x806D9988..0x806D9AF0 (now in
+    autodata/sdata2_806D9960.c): it starts on an 8-byte boundary right
+    after clFlowEntry's (which holds 1.0f again), never repeats a constant
+    (lbl_806D9AB4 is the empty string, not 0.0f), and only clFlowCard reads
+    it; clFlowClass's starts at 0x806D9AF0. The unit now also owns its
+    .sbss 0x806D1860..0x806D1878 (the four KanaMarkTables_Init pointers and
+    CardEntry's `quote` static with its guard; nothing else reads them).
+    The only file name in its data is "name_entry.hpp" (NameCheck).
+    Lead for the order work: the pool lists KanaMarkTables_Init's
+    constants (the __sinit, last in .text) first, then CardEntry_ctor's
+    float pairs, then the step Draws, which is generation order run
+    backwards from the end of the file, as -inline deferred would give.
+    Checked the same day: that lead is weak. The sinit's and CardEntry_ctor's
+    entries are named const objects (emitted at parse time), and the float
+    literals after them follow the extab order, which both build models give.
+    What does reproduce the extab pattern (a function followed by the
+    uninlined functions it calls, last call first, depth first) is deferred
+    on-demand generation of `inline` functions that are not inlined: with
+    the four step Draws marked `extern "C" inline` and `#pragma
+    inline_depth(1)` placed just before clFlowCard::Draw, Draw is 0xE8 and
+    CardEntry/CardBuy/CoinWait/CardRead_Draw come out weak at exactly the
+    target sizes, generated right after Draw. Under -inline deferred,
+    dont_inline (around caller or callee) and inline_max_size(16) do not
+    stop the inlining; inline_depth does, per caller (CardEntry_Draw stays
+    out of line up to depth 4, the others only at 1). A global
+    inline_depth(1) changes 116 functions, depth 3 still 36, so the original
+    either nested its steps' helpers more deeply than this source or set
+    the depth per region. Not landed (pragmas would be new fakematch
+    marks, and the weak copies need -sym on sections to land in .text order).
   - auto_ONKARTHIT_block.c (12-02, n3): fits the -sym on model with six
     files: the KartItem/CarObject main run; the ItemEffect dispatchers and
     ItemEffectDesc_OnApply_* (from CarObject_HandleItemEffect, generated
@@ -1406,6 +1436,18 @@ Tried without result this round:
     points to -inline deferred with the main functions written in reverse,
     not to plain -sym on. Also 11 manual extab entries keep the extab_order
     entry regardless. Not landed.
+    Original unit (12-22, n3): car.cpp. The .sdata2 pool
+    0x806D26E0..0x806D27F8 has no repeated constant and holds the string
+    "car.cpp" (lbl_806D27DC, the file name passed to the debug new), so it
+    is one unit's pool. ItemUse_Gateway.c (0x8004A0A4) reads 0.1f from it
+    (lbl_806D26E8), so it is the same unit, and CarObject_Head.c
+    (0x80049F3C) sits right before it in .text, extab and .sdata; both are
+    now joined at the top of auto_ONKARTHIT_block.c (as C, with small
+    CarObject/KartDriver/ItemEffectBus views: KartDriver.h and
+    ItemEffectBusPrivate.h declare struct tags that clash, in a C part,
+    with the classes the C++ part defines). ItemStateGuard.cpp after it
+    uses no pool constant and stays separate. The file keeps its name
+    until the order work above settles how the unit is built.
   - Scene_8014E0C4 (12-02, lane 2): without its text_order entry the
     deferred build puts the C++ member block 0x80152930..0x801576EC (names
     bridged by extab_user_renames) after fn_801578C8, every pair swapped
@@ -1427,6 +1469,20 @@ Tried without result this round:
     because EH actions in __ct__16clCSSceneAttractFiPv need the dtor early. Likely needs the
     std::list-like classes (dtor_801578C8/80157850, CardBrowseList_ctor, erase in
     SceneList_80157EA8.cpp) and ObjListSetFull as real classes. Reverted.
+    Original unit (12-22, n3): clCSSceneAttract.cpp (the unit's name now)
+    plus SceneLists.cpp, 0x80157940..0x80157EA8. Every caller of the ten
+    std::list helpers there is in clCSSceneAttract, their extab follows it
+    with no gap, and they have no data of their own: they are the list
+    template instances the compiler wrote after the unit's own code (the
+    -sym on header section). Joined at the end of the file; the helpers keep
+    their real signatures (ListPos by value) and the attract callers reach
+    the ones that clash with their ABI views through function-pointer casts,
+    as SetSubList_EraseRange's caller already did (an ABI-view definition
+    of EraseRange schedules the first load differently: a by-value iterator
+    cannot alias the register saves, a pointer can). The unit takes
+    SceneLists' extab padding 0x0255 (the attract entries have no padding
+    slot). The text_order and extab_order entries stay and gained the ten
+    helpers; the order work above is unchanged.
   - STLContainer (12-02, lane 2): -sym on with the MSL classes in an
     included file and the _RefCountedPtr members included again after
     RefCountedStringUser (so they are called, not inlined, and come out as
@@ -1512,6 +1568,25 @@ Tried without result this round:
     819 is about dropped entries before kept ones in general. Next idea:
     find why our build emits an out-of-line ~ChildVector (the target has
     none in this unit's extab) and keep AddTracks from being emitted.
+    (12-22, lane 1) The original unit is imamura/MapAnim.cpp (its own
+    DebugPrintf strings say so). TaskBuckets.cpp (clMapAnimManager::Update
+    and the group walkers, which dynamic_cast to clMapAnim) was its front
+    and is joined (b8c46c5de); TaskBucket_Init.c (end of .text, no extab)
+    is probably the TaskBucket default constructor that __construct_array
+    gets, left separate. With the join the first four extab entries are
+    kept ones, and then the in-class ~clMapAnimBase with AddTracks /
+    AddAnimated `static inline` and no order entry LINKS without -sym on
+    (extab then differs in one action: AddInstances' new-clMapAnim cleanup
+    names ~ChildVector where the target names ~clMapAnimBase, and
+    ~clMapAnimBase lands at the start of .text). With -sym on (needed for
+    the header .text run) ELF_gen.c 819 is back: the weak ~ChildVector copy
+    is still generated after AddInstances and dropped. So the remaining
+    question is why the original's inline clMapAnim constructor needed no
+    ChildVector cleanup. Giving ChildVector / ChildVectorData a constructor
+    fixes that action but generates out-of-line ~ChildVector,
+    ~ChildVectorBase (and ~ChildVectorData) instead. Probably the real type
+    is std::vector<MatrixChild *> (three layers) and the MSL vector
+    constructor's exception handling is what is missing.
   - StrPcb_Lifetime_nm1: SOLVED (12-02) with ~StrPcbBuffer defined in a
     header included after StrPcb_Shutdown and -sym on. Same for
     clFlowCourse (fn_801D1684). A function whose extab entry is earlier than
