@@ -3649,6 +3649,29 @@ that is not a float (clFlowCard, clFlowBtPlease, clButtonLamp), a literal
 where the source needs an object (KartMovement `*(const volatile float
 *)&`, PlayerDataCard, clEnemyHitPosture), text changes (clItemboxCheck),
 .ctors changes (clEnemyThink), padding (PodiumPose).
+- KartMovement.cpp (lane 3, 12-22), half done, diff in
+  /mnt/project-files/lane3/KartMovement_pool_wip.diff:
+  - 0.5f (0x806D9704) is pooled by PitchUpAndLift only when it reaches
+    sin/cos through a float variable: `float angle = 0.5f;` in the caller,
+    passed to SetAxisAngle(q, axis, angle). A `0.5f` written in the call
+    folds to the double 0.5 and the float lands much later. Text matches.
+  - 0.001f (0x806D9710) needs its object for the `*(const volatile float
+    *)&` read: `static const float kHorizontalForceScale = 0.001f;` is
+    emitted at the right place in the pool.
+  - Still wrong: 10.0f (0x806D973C, first read in UpdateGroundContact)
+    sits before UpdateSuspension's 0.1f, and the tail is 0.0 (double),
+    -0.5, -1.5, -2.5 (speed curves) before KartMovement_Init's 0.95/35,
+    although Init comes first in .text. Maybe the Car_*/SpeedCurve
+    functions were inline in the original and only emitted at the end.
+  - own_pool then also needs the json @N keys renumbered (@554 collides).
+  - Tried for the rest (diff on top of the first one:
+    /mnt/project-files/lane3/KartMovement_pool_wip2.diff): `extern const
+    float kGroundProbeHeight = 10.0f;` defined just before UpdateSuspension
+    puts 10.0 before 0.1 as in the target, but the compiler still folds
+    the object to a literal in UpdateGroundContact (a second 10.0 in the
+    pool). Init's 0.95/35 as `const float` objects defined at the end of
+    the file land in .sdata, not .sdata2, because Init needs a forward
+    declaration. So neither is the original form.
 - MnPromptPair.cpp is a false positive: the tool says OK, but its four
   constants are the named prompt positions in the shared block at
   0x806DA848, which sits between the clMn units' pools; dtk then reports a
@@ -3697,6 +3720,20 @@ where the source needs an object (KartMovement `*(const volatile float
     SetSize/Show before the colour. Computing the alpha first pools 255
     first but schedules the multiply earlier; a `float k = 255.0f` local is
     folded and pooled late. Unsolved.
+  - clFlowCup.c and clFlowKart_Init.c own their pools (12-22): small plain
+    static helpers (TurnArrow, CreateMusic, CountDown, StopTimer;
+    SetupDrivers) placed so that the reverse generation order of
+    -inline deferred pools their constants first. Keep each helper small:
+    a big one (the whole UpdateSides, the whole decide block) is not
+    auto-inlined. Moving a block with local arrays into a helper can swap
+    their stack slots; reorder the declarations.
+  - PlayerDataCard.cpp: its "doubles" are the card field names (VERSION,
+    COUNTRY, ...) at 0x806DA0C0..0x806DA11C, read by PlayerDataCard.cpp and
+    PlayerData.c, and PlayerData.c alone reads 0x806DA080..0x806DA0BF in
+    front of them although its .text comes after PlayerDataCard's. So the
+    run 0x806DA080..0x806DA120 is one unit's: the PlayerData* units between
+    0x801D4118 and 0x801D7920 look like one original file (but
+    PlayerData_AllCupsCleared3rd.c builds with GC/1.2.5n). Not merged.
 
 
 ## Class names left in a string pool: three real causes (12-22)
