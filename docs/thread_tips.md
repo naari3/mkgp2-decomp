@@ -5317,3 +5317,9 @@ main this way (fixed by 9498af9a3).
   literals pool exactly from 0x806DAED8, which supports TextRow being a unit
   of its own. When carrying `@N` keys over from the HEAD raw object, map
   them once only: a second pass sees the already renamed keys as unknown.
+- clButtonLamp .sdata2 0x806DA260 (not landed, 2 labels): the two lamp bits
+  are adjacent bytes (4, 8) read with `lbz ...@sda21`. Defined at the end of
+  the file as `extern "C" const unsigned char` they match the code but land
+  in .sdata; `static const` one-element arrays land in .sdata2 4-aligned; a
+  two-byte array or struct is read through a base register; `static const`
+  scalars fold and `const volatile` ones change the code.
