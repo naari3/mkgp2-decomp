@@ -1,5 +1,6 @@
 /* clNormal3D and BananaField are C++ classes: declare them before the C part names them. */
 #pragma cplusplus on
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Banana.h"
 #include "game/types/BananaField.h"
@@ -12,9 +13,6 @@ extern void Object_SetJObjRotationZ(void *obj, float v);
 extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjPositionXYZ(void *obj, float x, float y, float z);
 extern void Object_RenderJObjTree(void *obj, int flags);
-extern float LUT_Sin12Bit(float a);
-extern float LookupCos(float a);
-extern float LookupSin(float a);
 
 void BananaField_Render(BananaField *self) {
     Banana *b;

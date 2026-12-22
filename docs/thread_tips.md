@@ -4550,6 +4550,25 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   object and compare its hash. A compile error leaves the old object in
   place and looks like a pass, so the full clean build has to follow.
 
+## Two marks retried without result: clFlowRound, clMiyoshiCardCreate (12-22)
+
+- clFlowRound.c RoundTiles_SetState (`opt_common_subs off`): the target
+  loads the tile offset a second time for `offset = -C`. Without the pragma
+  seven forms were compared against the plain one (ternary both ways,
+  if/else both ways, a switch on the index, an inline helper taking the
+  constant by reference and one by value): all are further from the target
+  than the plain form. A literal does not explain it either: a toy with
+  `20.0f` / `-20.0f`, a `static const float`, `C * -1`, an inline `neg(C)`
+  and a double literal always folds the negation into a second pool
+  constant, never `lfs` + `fneg`. So the source negated a constant read
+  from memory, and what kept the two reads apart is still unknown.
+- clMiyoshiCardCreate.c clMiyoshi::Update (the goto before `return -2`):
+  moving the result into an inline function does not stop the peephole
+  either. Tried: an inline returning -4/-2, an inline `Done()` used in a
+  ternary and in both if orders, the result through a local, and the whole
+  body as an inline step function called from Update (if form and ternary).
+  All give `li r3,-2` ahead of the compare.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -5165,3 +5184,32 @@ main this way (fixed by 9498af9a3).
   extab came out 0x20 short. Use tools/at_label_remap.py (snapshot before the
   edit), or map each `@N` of the HEAD raw object to the new raw object by
   (section, offset, size) and rename the keys as a text edit.
+- clCGameMR .sdata2 0x806D7278..0x806D7300 (landed): the pool starts with
+  the RTTI name "clCGame" (0x806D7278), which other units' type_info in
+  autodata .sdata read, so its `@N` key becomes `global:lbl_806D7278`
+  instead of `extern:`. The jobj.h assert strings are plain literals. The
+  last six floats (0x806D7300..0x806D7318: the ball's -195/539.1 and the goal
+  line's two end points) stay named in autodata: the target pools the first
+  end point first, but `new GoalSegment(MkVec(a...), MkVec(b...))` numbers
+  the second argument's literals first, while the code loads the first one
+  first. Named locals for the end points fix the pool and break the code
+  (the constants are then loaded before operator new).
+- clEnemyThink .sdata2 0x806DA388..0x806DA3D8 (landed): the pool starts
+  `0, 0.5, 1, 10, 2` although 0.5 and 10 are first used by
+  KartController_Update, late in the text. Its velocity block (`HalfStep`)
+  and UpdateTerrainColors became plain `static` helpers defined right before
+  Respond (the last function in this reversed source), so they are compiled,
+  and pooled, right after Respond. With the literal, `dx*0.5f` and
+  `0.5f*dx` both give `fmuls f0,f2,f0`; the target's `fmuls f0,f0,f2` comes
+  from `float half=0.5f; ... dx*half` (a `const float` does not do it).
+  AI_GetYaw's `return 0.0f` became a double constant until AI_GetYaw and
+  PhysicsState_GetYaw were declared `float`, as their callers and definition
+  already were.
+- ThinkBoxCreate .sdata2 0x806DA3E0..0x806DA428 (not landed): the GP target
+  speed part pools `2.4, <int-to-float double>, 4.2, 60, 0.25`. Moving
+  FollowBonus out as a plain `static` defined after
+  clEnemyThinkBoxGrandPrix::CalcTargetSpeed puts its constants ahead of
+  GPCatchup's 60/0.25 with the code unchanged, but its literals then come
+  out `2.4, 4.2, <double>`: the conversion's 0x43300000_80000000 is made at
+  code generation, after both frontend literals, whatever form the ternary
+  takes (per-branch calls, `(float)delta` in each arm, if/else). Not solved.

@@ -14,6 +14,7 @@
  * file's (Enable, defined here first, is the file's last function).
  */
 
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec3f.h"
 
 #include "game/types/MarkerPath.h"
@@ -41,7 +42,6 @@ extern KartDriver *GetKartSlotKartVariant(int);
 extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void Vec3_Subtract(const Vec3f *, Vec3f *, Vec3f *);
 extern float PSVECSquareMag(Vec3f *);
-extern void Curve_SinArcPoint(const Vec3f *, const Vec3f *, const Vec3f *, Vec3f *, float);
 extern double atan2(double, double);
 extern void MemoryManager_Free(void *);
 extern void MemoryManager_TimedFree(void *);

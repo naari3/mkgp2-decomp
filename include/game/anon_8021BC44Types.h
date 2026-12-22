@@ -1,6 +1,8 @@
 #ifndef GAME_ANON_8021BC44_TYPES_H
 #define GAME_ANON_8021BC44_TYPES_H
 
+#include "game/miyazakishare/DListUtil.h"
+
 #include "game/sprite/Sprite.h"
 
 #include "game/Rumble.h"
@@ -273,7 +275,6 @@ int TaRecord_GetLastInsertedRank(void);
 float TaRecord_GetTime_Current(int idx);
 RecName *TaRecord_GetEntry_Current(int rank);
 unsigned char has_title_changed(void);
-float LUT_Sin12Bit(float x);
 float Saturate_Double(float x, float lo, float hi);
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 }

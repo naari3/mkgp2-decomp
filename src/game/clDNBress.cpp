@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/pmf.h"
 /*
  * 0x80226954..0x802280F8: clDNBress (dnBress.cpp), the ice dinosaur's breath
@@ -59,8 +60,6 @@ float PSVECSquareMag(Vec3f *v);
 void Object_SetColorRGBA(clNormal3D *m, int idx, float r, float g, float b, float a);
 void Object_DriveAnimMatrix(clNormal3D *m);
 void clNormal3D_SetScale(clNormal3D *m, float x, int idx, float y, float z, float w);
-KartDriver *GetKartSlotKartVariant(int slot);
-void *GetPlayerCarObject(void);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
@@ -69,7 +68,6 @@ float LUT_Sine(float a);
 void DebugPrintf(const char *fmt, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void JObj_Hide(clNormal3D *m, HSD_JObj *jobj, int flags);
-void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 }
 
 static inline HSD_JObj *GetJObj(clNormal3D *m) {

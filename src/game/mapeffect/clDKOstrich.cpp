@@ -10,6 +10,7 @@
  * 0x806CFA00..0x806CFA18 and .sdata2 0x806D8A40..0x806D8A70; the compiler
  * emits the class names, RTTI, base list and vtable.
  */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Vec3f.h"
@@ -28,7 +29,6 @@ unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
-float LUT_CosineDeg(float);
 void *GetCourseScene3D();
 void CObj_GetEyePosition(void *, Vec3f *);
 float *CObj_GetViewMatrix_Cached(void *);

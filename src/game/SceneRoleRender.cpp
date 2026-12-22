@@ -28,7 +28,6 @@ void HSD_StateInvalidate(unsigned int);
 void ItemDisplay_Start(ItemDisplay *, int);
 void CardSession_AbortForService();
 void CardSession_Start(int);
-void SetSyncTarget(int);
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
 clMnTaskInterface *clRsContinueTaskBT_Create(int);

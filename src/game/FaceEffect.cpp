@@ -24,7 +24,6 @@ void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXMultVec(const Mtx m, const Vec3 *src, Vec3 *dst);
 float Sinf_LUT_Wrap(float deg);
 float Cosf_LUT_Wrap(float deg);
-void *GetCourseScene3D(void);
 Mtx *CObj_GetProjMatrix_Cached(void *scene);
 }
 

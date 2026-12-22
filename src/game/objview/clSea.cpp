@@ -10,6 +10,7 @@
  * 0x806D94C0..0x806D94F0; the compiler emits the class name, RTTI, base list
  * and vtable.
  */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/UV.h"
@@ -42,14 +43,10 @@ unsigned char DList_GetIndices(VtxHandle *h, int attr, void *out, int count);
 unsigned char DList_SetSequentialIndices(VtxHandle *h, int attr);
 void DList_SetIndices(VtxHandle *h, int attr, void *indices, int count);
 void *HSD_MObjGetTObj(void *mobj);
-void TObjTranslate(void *tobj, float u, float v);
-float LUT_CosineDeg(float a);
-float LUT_Sin12Bit(float a);
 void DCFlushRange(void *p, unsigned int n);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int flag);
 void DebugPrintf(const char *fmt, ...);
 extern int g_cupId;
 extern int g_courseVariantIdx;
@@ -223,7 +220,7 @@ void clSea::Update() {
         if (w->phaseU >= 360.0f) w->phaseU -= 360.0f;
         w->phaseV += w->speedV;
         if (w->phaseV >= 360.0f) w->phaseV -= 360.0f;
-        TObjTranslate(HSD_MObjGetTObj(w->node ? w->node->mobj : 0), w->scaleU, w->scaleV);
+        TObjTranslate((HSD_TObj *)(HSD_MObjGetTObj(w->node ? w->node->mobj : 0)), w->scaleU, w->scaleV);
         w->UpdateUV();
         DCFlushRange(w->output, w->count * 8);
     }

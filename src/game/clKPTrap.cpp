@@ -1,5 +1,6 @@
 /* clKPTrap: draw, update, destructor and constructor (0x801706C8..0x80170EE0).
  * Deferred code generation emits these definitions in reverse source order. */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPTrap.h"
 #include "game/singleton.h"
 
@@ -45,7 +46,6 @@ KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
 unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3f *);
 void SpecialFaceMesh_AddFace(void *, GrowFace *);
-float LUT_Sin12Bit(float);
 void Object_DtorWithGXSync(void *, int);
 void __dt__10ZoneVolumeFv(void *, int);
 void MemoryManager_Free(void *);

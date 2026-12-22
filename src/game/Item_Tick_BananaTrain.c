@@ -12,7 +12,6 @@ typedef float Mtx44[4][4];
 
 #include "game/MathLib.h"
 extern void Item_DecayVelocityScalar(void *, float k);
-extern void Mtx44_TransformVec3(void *dst, Mtx44 m, Vec *v);
 extern int ItemCollision_Check(void *self);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
@@ -31,8 +30,6 @@ extern void Item_BendVelocityByGroundProbe(void *, Vec *, float, float, float);
 static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, float yaw, float a, float b) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, a, b); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
-extern float Mtx44_GetYawOfPosZ(Mtx44 m);
-extern float Mtx44_GetZAxisScale(Mtx44 m);
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void SpriteSlot_Container_Free(void *self);
 

@@ -1,10 +1,9 @@
 /* clKPThunder: deferred emission puts Draw, Update, destructor, constructor
  * in target order. RTTI, base list and vtable are compiler-emitted. */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clKPThunder.h"
 extern "C" {
 void DebugPrintf(const char *, ...);
-void MObjDefaultClass_Override();
-void MObjDefaultClass_Restore();
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 }
@@ -91,7 +90,6 @@ void __assert(char *, int, char *);
 unsigned char Cull_SphereVisible(float *, float);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
-void SetJObjDObjsFlag(HSD_JObj *, unsigned int);
 void Object_SetJObjPositionX(clNormal3D *, float);
 void Object_SetJObjPositionY(clNormal3D *, float);
 void Object_SetJObjField40(clNormal3D *, float);

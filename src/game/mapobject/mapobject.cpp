@@ -1514,8 +1514,6 @@ static const ModelEntry sCup6Course3LongReverse[5] = {
     { 0, 0 }
 };
 
-extern "C" {
-}
 
 clModelMgr::clModelMgr(void *arg) {
     const ModelEntry *e;

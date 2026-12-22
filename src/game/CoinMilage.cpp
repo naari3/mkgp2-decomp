@@ -271,7 +271,7 @@ extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
 extern unsigned char g_raceEnded;
 extern float g_totalRaceTime;
-extern int g_cc150RaceCount;
+#include "game/RoundResult.h"
 
 int GetCoinMilage(void *playerData);
 RankSlot *RankSlot_GetByIndex(int i);

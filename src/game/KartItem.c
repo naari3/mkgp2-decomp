@@ -10,6 +10,7 @@
  * them) are declared first, so the C parts below find the tags defined. */
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
@@ -2601,7 +2602,6 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void __assert(const char *, int, const char *);
 void JObj_Hide(void *, void *, unsigned int);
 void JObj_Show(void *, void *, unsigned int);
-float LUT_Sin12Bit(float);
 void KartTireFX_AddSpinBoth(void *, float);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs

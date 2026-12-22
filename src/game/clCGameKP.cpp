@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/text_word.h"
@@ -93,7 +94,6 @@ extern void ItemEffectBus_SnapshotAndFullReset(void *);
 extern void ItemEffectBus_TickTornadoCooldown(void *);
 extern void ItemObjectManager_PerFrameUpdate(void *);
 extern void ItemObjectManager_Update(void);
-extern float LUT_Sin12Bit(float);
 extern void LakituStart_UpdateCountdown(void *);
 extern int NokoNokoChallenge_CalcResultText(void *, unsigned char, int);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
@@ -131,7 +131,6 @@ extern void DemoVfx_Update(void *);
 extern void PosCache_SetPosition(void *, Vec3 *);
 extern void MarkerHandle_Reset(void *);
 extern void MarkerHandle_Arm(void *);
-extern void JObjTree_TranslateTObjs(void *, float, float);
 extern unsigned char HudManager_ResultOverlayDone(void *);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *, float);
@@ -205,8 +204,7 @@ extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
 void TransitionEffect_GetOrCreate(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
-extern void *clMenuInput_data_803FDF28[];
-extern void *clMenuInput_vtable_803FDF40[];
+#include "game/clMenuInput.h"
 extern struct HSD_JObj *ResolveJointByName(void *, const char *);
 extern void clNormal3D_SetScale(void *, float, int, float, float, float);
 extern unsigned long OSGetTick(void);
@@ -219,7 +217,6 @@ extern void Object_RenderJObjEx(void *, void *, int);
 extern void Object_SetJObjPositionVec(void *, void *);
 extern void Object_SetJObjRotationY(void *, float);
 extern void Object_SetJObjScaleXYZ(void *, float, float, float);
-extern float LUT_CosineDeg(float);
 extern int Clamp_Int(int, int, int);
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
@@ -1468,9 +1465,9 @@ extern "C" inline void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:
     clNormal3D_Exec(self->hand);
     Object_SetField8_AndDirty(self->effect, self->frame);
     clNormal3D_Exec(self->effect);
-    JObjTree_TranslateTObjs(self->spinA, 0.0f, 0.002f);
-    JObjTree_TranslateTObjs(self->spinB, 0.0f, -0.002f);
-    JObjTree_TranslateTObjs(self->spinC, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs((HSD_JObj *)self->spinA, 0.0f, 0.002f);
+    JObjTree_TranslateTObjs((HSD_JObj *)self->spinB, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs((HSD_JObj *)self->spinC, 0.0f, -0.002f);
     self->wheelAngleA += 0.00087266444f;
     if (self->wheelAngleA >= 6.283184f) {
         self->wheelAngleA -= 6.283184f;
@@ -1794,9 +1791,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     particles->Update();
     DebrisBurst_Update(debris);
     DemoVfx_Update(demoVfx);
-    JObjTree_TranslateTObjs(lavaJointA, 0.0f, 0.002f);
-    JObjTree_TranslateTObjs(lavaJointB, 0.0f, -0.002f);
-    JObjTree_TranslateTObjs(lavaJointC, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs((HSD_JObj *)lavaJointA, 0.0f, 0.002f);
+    JObjTree_TranslateTObjs((HSD_JObj *)lavaJointB, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs((HSD_JObj *)lavaJointC, 0.0f, -0.002f);
     skydomeAngle += 0.00087266444f;
     if (skydomeAngle >= 6.283184f) {
         skydomeAngle -= 6.283184f;

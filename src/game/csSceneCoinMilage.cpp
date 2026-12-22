@@ -99,7 +99,6 @@ void DebugPrintf(const char *fmt, ...);
 #include "game/SpriteHandle.h"
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
-void clCSModel_SetAlpha(clCSModel *m, float a);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *t, int layer);
 void TexMgr_ApplyAlign(void *t);

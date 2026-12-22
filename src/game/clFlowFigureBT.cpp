@@ -18,17 +18,12 @@ typedef clInputInterface InputPlayer;
 #include "game/types/clFlowProcess.h"
 
 extern "C" {
-extern unsigned char g_noCreditAtTitle;
-extern int g_pcbCreditChanged;
 int g_figureBTPeerCountFrames[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
-void SetSyncTarget(int target);
-void SetLocalPcbRole(int role);
-void SetTimerModeEnabled(int on);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
 }

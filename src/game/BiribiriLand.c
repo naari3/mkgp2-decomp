@@ -75,6 +75,7 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
 C_REGION_END
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
@@ -426,7 +427,6 @@ C_REGION_BEGIN
 
 /* === BiribiriLand_UpdateObstacles === */
 void *GetCourseScene3D(void);
-float LUT_Sin12Bit(float x);
 void clNormal3D_Exec(void *o);
 float PSVECSquareMag(Vec *v);
 extern const float lbl_806D7350;
@@ -522,7 +522,6 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
 extern void *GetRaceContextPtr();
-extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);

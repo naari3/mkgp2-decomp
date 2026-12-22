@@ -13,6 +13,7 @@
  * 0x806CFCB0..0x806CFCC0 and .sdata2 0x806D9550..0x806D9560; the compiler
  * emits the class names, RTTI, base list and vtable.
  */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clWater.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Vec3.h"
@@ -28,7 +29,6 @@ void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 float Vec3_Magnitude(Vec3 *v);
 void HSD_JObjClearFlags(HSD_JObj *jobj, unsigned int flags);
 unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
-void JObjTree_TranslateTObjs(HSD_JObj *jobj, float u, float v);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
 unsigned char IsRaceStarted(void);
 float (*KartDriver_GetKartRootMtx(void *kart))[4];

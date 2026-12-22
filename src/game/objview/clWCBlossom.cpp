@@ -1,5 +1,6 @@
 /* clWCBlossom: deferred generation, definitions in reverse address order.
  * The compiler emits the vtable, base list, RTTI records and class names. */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/ObjViewParticles_private.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWCBlossom.h"
@@ -73,8 +74,6 @@ void CObj_GetEyePosition(void *, Vec3f *);
 float PSVECSquareMag(const Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
-float LUT_Sin12Bit(float);
-float LUT_CosineDeg(float);
 float Saturate_Double(float, float, float);
 }
 

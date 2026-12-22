@@ -2,6 +2,7 @@
  * and the constructor. */
 struct HSD_JObj;
 struct HSD_MObj;
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec3.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
@@ -58,7 +59,6 @@ TexWrap g_rainScreenParams[2] = {
 extern void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
 HSD_TObj *HSD_MObjGetTObj(HSD_MObj *mobj);
-extern void TObjTranslate(void *tobj, float u, float v);
 
 static inline void *GetMObj(HSD_DObj *h) {
     if (h != 0) {
