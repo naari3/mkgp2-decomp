@@ -4956,3 +4956,15 @@ same shape in a unit compiled by the same compiler that matches naturally.
   the tables are addressed with lis/addi, not from the anchor, when Construct
   only sees an `extern` or tentative declaration (8 bytes longer). The C++
   form `int modes[3] = {count, b, c}` does not compile as C. Kept the view.
+
+## A clean build without the MSL headers skips 10 units
+
+configure.py builds the `MslObject` units (clCSSceneAccoladeTA, clFlowCard,
+csSceneCoinMilage, clMnPopup, ...) only when `build/msl_cw25` exists; without
+it they are not compiled at all, so `rm -rf build/GNLJ82/src` plus a build
+can still give ea30f3b1 while main fails for everyone who has the headers.
+Before landing a header change, unpack the headers
+(`tar xzf /mnt/project-files/msl_cw25.tar.gz -C build`, or
+`python3 -I tools/fetch_msl.py`), rerun configure, and check that
+`ninja -t targets all | grep clFlowCard.o` lists the unit. Draw2D.h broke
+main this way (fixed by 9498af9a3).
