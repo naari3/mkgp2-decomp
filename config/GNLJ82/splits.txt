@@ -1657,7 +1657,7 @@ game/HandOverItem.c:
 	.sdata2     start:0x806D63C0 end:0x806D63F8
 
 game/autodata/sdata2_806D63F8.c:
-	.sdata2     start:0x806D63F8 end:0x806D66C0
+	.sdata2     start:0x806D63F8 end:0x806D64B8
 
 game/StarItem.c:
 	extab       start:0x8000B78C end:0x8000B7B4
@@ -1677,6 +1677,10 @@ game/Item_KinokoNoKona.c:
 	extabindex  start:0x800240C8 end:0x800240E0
 	.text       start:0x80100284 end:0x80100F64
 	.data       start:0x80421868 end:0x80421890
+	.sdata2     start:0x806D64B8 end:0x806D64E8
+
+game/autodata/sdata2_806D64E8.c:
+	.sdata2     start:0x806D64E8 end:0x806D66C0
 
 game/Item_SealMissile.c:
 	extab       start:0x8000B7DC end:0x8000B804
