@@ -1,4 +1,5 @@
 // clWCSnow: compiler-emitted RTTI and virtual table, deferred function order.
+#include "game/miyazakishare/DListUtil.h"
 #include "game/objview/part_render_private.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/size_t.h"
@@ -17,7 +18,6 @@ void CObj_GetEyePosition(void *, Vec3f *);
 void CObj_GetInterest(void *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
-float LUT_Sin12Bit(float);
 extern float g_randTable64[];
 extern float g_randTable48[];
 void Object_DtorWithGXSync(void *, int);

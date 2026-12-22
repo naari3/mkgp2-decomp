@@ -1554,6 +1554,10 @@ Tried without result this round:
     `include/game/resultscene_gettitle_panel.h`, the unit has -sym on and no
     order entry; the two stay out of line through a marked
     `inline_max_size(360)` (see docs/thread_tips.md, "Inline size limit").
+  - KartMovement.cpp and clFlowCard.cpp (12-22): both orders are header
+    inline functions generated behind their first user, last named first;
+    what keeps those functions out of line is open. See docs/thread_tips.md,
+    "Out-of-line header functions come last-named-first".
   - StrPcb_Lifetime_nm1: ~StrPcbBuffer inline in the shared header puts a
     weak copy in StrPcb_Lifetime.cpp first (needs the TUs merged).
   - FlowCardCheck: ~clFlowCCInterface in the class body is generated last;

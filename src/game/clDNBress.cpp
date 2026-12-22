@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/pmf.h"
 /*
  * 0x80226954..0x802280F8: clDNBress (dnBress.cpp), the ice dinosaur's breath
@@ -67,7 +68,6 @@ float LUT_Sine(float a);
 void DebugPrintf(const char *fmt, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void JObj_Hide(clNormal3D *m, HSD_JObj *jobj, int flags);
-void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 }
 
 static inline HSD_JObj *GetJObj(clNormal3D *m) {

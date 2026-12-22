@@ -1,3 +1,4 @@
+#define JObjTree_SetAdjustColorAlpha JObjTree_SetAdjustColorAlpha_IntView
 /*
  * 0x80125948..0x80126CC4: clCGameDemoKP, the Koopa challenge demo. A real
  * class like clCGameDemoRB (ChallengeDemoUra.cpp): the unit emits its base
@@ -8,6 +9,7 @@
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
  * the end of the pool as in the target. */
 #define DEMO_SCENE_INLINE_DTOR
+#include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/ChallengeDemoPrivate.h"
 #include "game/types/clCGameDemo.h"
@@ -23,14 +25,16 @@ char *g_demoKPPlayerJointName = "KP_callenge_player_set_joint";
 extern "C" {
 float g_demoKPEffectTexU = 1.0f;
 extern void DemoVfx_Draw(void *);
-extern void MObjDefaultClass_Restore();
-extern void MObjDefaultClass_Override();
 }
 
 #include "game/types/DemoVfx.h"
 
 #include "game/types/clCGameDemoKP.h"
 #include "game/StrPcbDevice.h"
+#undef JObjTree_SetAdjustColorAlpha
+/* This unit passes the alpha as a byte (the target narrows it at each
+ * call); DListUtil.h declares the int view the other callers use. */
+extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha);
 
 extern "C" {
 extern float g_demoKPEffectTexU;
@@ -38,8 +42,6 @@ float g_demoKPEffectTexV;
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
-void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha);
-void JObjTree_TranslateTObjs(HSD_JObj *jobj, float u, float v);
 void DemoVfx_Update(DemoVfx *vfx);
 }
 

@@ -2032,7 +2032,7 @@ game/clCGameKP.cpp:
 	.sdata2     start:0x806D7128 end:0x806D7130
 
 game/autodata/sdata2_806D7130.c:
-	.sdata2     start:0x806D7130 end:0x806D7318
+	.sdata2     start:0x806D7130 end:0x806D7278
 
 game/clCGameMR.cpp:
 	extab       start:0x8000CBA0 end:0x8000CE64
@@ -2042,6 +2042,10 @@ game/clCGameMR.cpp:
 	.data       start:0x8048E3D8 end:0x8048E42C
 	.bss        start:0x80677C70 end:0x80677C88
 	.sdata      start:0x806CF5C8 end:0x806CF5F0
+	.sdata2     start:0x806D7278 end:0x806D7300
+
+game/autodata/sdata2_806D7300.c:
+	.sdata2     start:0x806D7300 end:0x806D7318
 
 game/BiribiriLand.c:
 	extab       start:0x8000CE64 end:0x8000D014
@@ -3287,9 +3291,6 @@ game/clEnemyHitPosture.cpp:
 	.sbss       start:0x806D18C8 end:0x806D1910
 	.sdata2     start:0x806DA2D0 end:0x806DA388
 
-game/autodata/sdata2_806DA388.c:
-	.sdata2     start:0x806DA388 end:0x806DA3D8
-
 game/clEnemyThink.cpp:
 	extab       start:0x80016490 end:0x80016A80
 	extabindex  start:0x800287D8 end:0x80028958
@@ -3299,6 +3300,7 @@ game/clEnemyThink.cpp:
 	.data       start:0x804E4A28 end:0x804E4B10
 	.sdata      start:0x806CFF90 end:0x806CFFA8
 	.sbss       start:0x806D1910 end:0x806D1918
+	.sdata2     start:0x806DA388 end:0x806DA3D8
 
 game/clEnemyItemDegu.cpp:
 	extab       start:0x80016A80 end:0x80016AB8

@@ -17,6 +17,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
@@ -116,7 +117,6 @@ extern unsigned int g_kartStartSlot;
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
 extern unsigned char IsCardValid(void);
-extern float LUT_Sin12Bit(float x);
 extern int PcbSync_CountJoinedPcbsAdvancedKarts(void);
 float Saturate_Double(float x, float lo, float hi);
 extern unsigned char Sci2Card_GetReceiptTestFlag(void);
@@ -313,8 +313,6 @@ void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
 void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
 void ConfettiField_Update(void *o);
-float LookupCos(float a);
-float LookupSin(float a);
 ListPos CacheList_Insert(List *l, const ListPos &pos, const struct ListValue &value);
 struct LPos LList_Insert(struct LList *l, const struct LPos &pos, const struct LValue &value);
 void SpriteTex_SetRect(void *d, void *name, int a, int b);

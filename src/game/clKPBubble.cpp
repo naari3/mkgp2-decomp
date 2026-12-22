@@ -1,6 +1,7 @@
 /* clKPBubble: placed bubbles and their shadow particles.
  * Deferred compilation emits the definitions in reverse source order.
  */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_DObj.h"
@@ -27,7 +28,6 @@ extern const float g_randTable48[];
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
-float LookupSin(float);
 double atan2(double, double);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);

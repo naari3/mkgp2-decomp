@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
@@ -570,7 +571,6 @@ extern "C" {
 void *memcpy(void *dst, const void *src, unsigned long n);
 unsigned char IsCardValid(void);
 float Cosf_LUT_Wrap(float x);
-float LUT_Sin12Bit(float x);
 extern const float g_randTable64[64];
 }
 

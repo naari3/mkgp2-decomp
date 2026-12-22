@@ -1,10 +1,10 @@
 /* clMRAirShip: deferred generation emits these definitions in reverse order.
  * Class tables, RTTI records and name strings are compiler-generated. */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRAirShip_inlines.h"
 #include "game/types/clMapEffectParts.h"
 extern "C" {
 extern int g_courseVariantIdx;
-float LUT_Sin12Bit(float);
 unsigned char Cull_SphereVisible(Vec3f *, float);
 void *AllocArray(unsigned long);
 void Object_DtorWithGXSync(void *, int);

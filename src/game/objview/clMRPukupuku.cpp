@@ -1,5 +1,6 @@
 /* clMRPukupuku, 0x8018791C..0x80187D2C. Deferred emission reverses
  * these out-of-line definitions. The compiler owns the vtable and RTTI. */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMRPukupuku.h"
 #include "game/types/Path.h"
 #include "game/types/size_t.h"
@@ -16,9 +17,7 @@ void Object_SetJObjRotationX(void *, float);
 void Object_SetJObjRotationY(void *, float);
 void Object_SetJObjRotationZ(void *, float);
 void Object_RenderJObjTree(void *, int);
-void Curve_SinArcPoint(const Vec3 *, const Vec3 *, const Vec3 *, Vec3 *, float);
 double atan2(double, double);
-float LookupSin(float);
 }
 
 extern const Path g_pukupukuArcs[3] = {

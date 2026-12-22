@@ -1,6 +1,8 @@
 #ifndef MAPOBJECT_H
 #define MAPOBJECT_H
 
+#include "game/miyazakishare/DListUtil.h"
+
 typedef float Mtx[3][4];
 
 #include "game/types/Vec3f.h"
@@ -23,7 +25,6 @@ void DebugPrintf(const char *fmt, ...);
 void PSMTXRotRad(Mtx m, char axis, float rad);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
-void Curve_QuadBezier(const Vec3f *p0, const Vec3f *p1, const Vec3f *p2, Vec3f *out, float t);
 double atan2(double y, double x);
 extern float g_modelCullScale;
 void __assert(char *, int, char *);

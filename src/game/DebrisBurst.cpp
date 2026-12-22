@@ -6,6 +6,7 @@
  * through one hoisted base.
  */
 
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec3f.h"
 
 #include "game/types/HSD_JObj.h"
@@ -53,8 +54,6 @@ void HSD_JObjSetFlagsAll(HSD_JObj *, int);
 void HSD_JObjClearFlags(HSD_JObj *, int);
 void Vec3_Subtract(Vec3f *, const Vec3f *, Vec3f *);
 float PSVECSquareMag(Vec3f *);
-float LUT_Sin12Bit(float);
-float LUT_CosineDeg(float);
 }
 
 static const DebrisSpawn sDebrisSpawn[4] = {

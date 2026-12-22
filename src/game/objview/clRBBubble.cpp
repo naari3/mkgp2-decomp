@@ -27,6 +27,7 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 struct HSD_JObj;
 struct HSD_MObj;
 struct HSD_CObj;
@@ -49,7 +50,6 @@ void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 void Object_RenderJObjTree(clNormal3D *, int);
 void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
-void TObjTranslate(HSD_TObj *tobj, float u, float v);
 HSD_CObj *HSD_CObjGetCurrent(void);
 Mtx *HSD_CObjGetInvViewingMtxPtr(HSD_CObj *cobj);
 void PSMTXCopy(const Mtx src, Mtx dst);
@@ -62,7 +62,6 @@ void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *, Vec3 *);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
-float LUT_Sin12Bit(float);
 void __assert(char *, int, char *);
 void *AllocArray(unsigned long);
 void MemoryManager_Free(void *p);

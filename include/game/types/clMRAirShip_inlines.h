@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLMRAIRSHIP_INLINES_H
 #define GAME_TYPES_CLMRAIRSHIP_INLINES_H
 
+#include "game/miyazakishare/DListUtil.h"
+
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec3f.h"
 #include "game/types/clNormal3D.h"
@@ -10,7 +12,6 @@ extern "C" {
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 void DebugPrintf(const char *, ...);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
-void Curve_QuadBezier(const Vec3f *, const Vec3f *, const Vec3f *, Vec3f *, float);
 double atan2(double, double);
 void __assert(char *, int, char *);
 void HSD_JObjDispAll(HSD_JObj *, int, int, int);

@@ -19,10 +19,6 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {
-extern const float lbl_806DA388, lbl_806DA38C, lbl_806DA390, lbl_806DA394;
-extern const float lbl_806DA398, lbl_806DA3B0, lbl_806DA3B4, lbl_806DA3B8;
-extern const float lbl_806DA3BC, lbl_806DA3C0, lbl_806DA3D0;
-extern const double lbl_806DA3A0, lbl_806DA3A8;
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void *GetEnemyParam();
 extern int g_roundIndex, g_cupId;
@@ -128,11 +124,11 @@ static inline unsigned char HasFlag(unsigned long long flags, unsigned long long
 }
 static inline float Length(float value) {
     volatile float result;
-    if (value > lbl_806DA388) {
+    if (value > 0.0f) {
         double estimate = __frsqrte(value);
-        estimate = lbl_806DA3A0 * estimate * (lbl_806DA3A8 - value * (estimate * estimate));
-        estimate = lbl_806DA3A0 * estimate * (lbl_806DA3A8 - value * (estimate * estimate));
-        estimate = lbl_806DA3A0 * estimate * (lbl_806DA3A8 - value * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
         result = value * estimate;
         return result;
     }
@@ -151,11 +147,11 @@ void KartItemAudio_PlaySEByItemId(void *, int);
 struct ItemVariants { int items[3]; };
 static inline void ItemVectorLength(float &value) {
     volatile float result;
-    if (value > lbl_806DA388) {
+    if (value > 0.0f) {
         double estimate = __frsqrte(value);
-        estimate = lbl_806DA3A0 * estimate * (lbl_806DA3A8 - value * (estimate * estimate));
-        estimate = lbl_806DA3A0 * estimate * (lbl_806DA3A8 - value * (estimate * estimate));
-        estimate = lbl_806DA3A0 * estimate * (lbl_806DA3A8 - value * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
+        estimate = 0.5 * estimate * (3.0 - value * (estimate * estimate));
         result = value * estimate;
         value = result;
     }
@@ -171,7 +167,7 @@ extern void PhysicsState_SetAvoidance(void *phys, int v);
 extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
 extern float PhysicsState_GetMatrixYaw(void *phys);
 extern float PhysicsState_GetYawF(void *phys);
-extern double PhysicsState_GetYaw(void *ctx);
+extern float PhysicsState_GetYaw(void *ctx);
 extern unsigned int ItemHolder_HasItem(void *holder);
 extern int PhysicsState_GetCollidedObject(void *phys);
 extern void EnemyRun_PickRunChance(void *phys);
@@ -190,7 +186,7 @@ struct KCMatrix {
         m[3][3]=m[2][2]=m[1][1]=m[0][0]=0.0f;
         m[1][3]=m[1][2]=m[1][0]=m[0][3]=m[0][2]=m[0][1]=0.0f;
         m[3][2]=m[3][1]=m[3][0]=m[2][3]=m[2][1]=m[2][0]=0.0f;
-        m[0][0]=m[1][1]=m[2][2]=m[3][3]=lbl_806DA390;
+        m[0][0]=m[1][1]=m[2][2]=m[3][3]=1.0f;
     }
     void setTranslation(const AIPosition &position) {
         float z=position.z, y=position.y, x=position.x;
@@ -269,7 +265,7 @@ extern "C" {
 void KartController_Update(clEnemyThink *self);
 }
 
-#define SCOPEDTIMER_DIVISOR lbl_806DA3C0
+#define SCOPEDTIMER_DIVISOR 1000000.0f
 #include "game/types/ScopedTimer.h"
 
 /* ==== definitions, last first ============================================
@@ -278,9 +274,10 @@ void KartController_Update(clEnemyThink *self);
  * the TU (0x801E8C7C) back to its start (0x801E5A84). */
 
 /* 0x801E8C7C: __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
+static inline float Tuned(float v) { return v; }
 extern "C" {
-float clEnemyThink_bss_806D1910 = lbl_806DA3C0;
-float clEnemyThink_bss_806D1914 = lbl_806DA3D0;
+float clEnemyThink_bss_806D1910 = Tuned(1000000.0f);
+float clEnemyThink_bss_806D1914 = Tuned(0.1134464f);
 }
 
 /* 0x801E83C8, 0x801E81D8. Under -sym on the weak ~clEnemyItemInterface and
@@ -394,37 +391,8 @@ static inline void TransformRearPoint(const KCVec &point, const KCMatrix &matrix
     }
 }
 
-static inline void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec &left, KCVec &right, KCVec &normal, float &ground, int &color) {
-    void *tornado=self->tornado.p;
-    TornadoEffect_SetScalePairB0BC(tornado,lbl_806DA388,lbl_806DA390);
-    int c0,c1; // Inline locals permit the shared zero to coalesce.
-    c0=0; c1=0;
-    const KCVec *coords=sKartCorners;
-    const KCVec &a=coords[3], &b=coords[2];
-
-    float leftXWorld, leftYWorld, leftZWorld;
-    float rightXWorld, rightYWorld, rightZWorld;
-    TransformRearPoint(a, mat, leftXWorld, leftYWorld, leftZWorld);
-    TransformRearPoint(b, mat, rightXWorld, rightYWorld, rightZWorld);
-    left.x = leftXWorld;
-    left.y = leftYWorld;
-    left.z = leftZWorld;
-    right.x = rightXWorld;
-    right.y = rightYWorld;
-    right.z = rightZWorld;
-#ifdef __MWERKS__
-    /* fakematch: retain the left point's address as a separate value in r3.
-     * Natural: query the two transformed points individually. */
-    for (int i = 0; i < 1; ++i) {
-        if (Terrain_GetGroundHeightWithPenetration(&left + i, &ground, &normal, &color, lbl_806DA394)) c0 = color;
-    }
-#else
-    if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, lbl_806DA394)) c0 = color;
-#endif
-    if(Terrain_GetGroundHeightWithPenetration(&right,&ground,&normal,&color,lbl_806DA394)) c1=color;
-    TornadoEffect_SetColorPairC8CC(tornado,c0,c1);
-    return tornado;
-}
+static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec &left, KCVec &right, KCVec &normal, float &ground, int &color);
+static void HalfStep(clEnemyThink *self, KCVec &velocity);
 extern "C" void KartController_Update(clEnemyThink *self) {
     if (!self->path) return;
     self->previous.x=self->position.x;
@@ -438,7 +406,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     float steeringScale=SteerMgr_GetScale(self->steering.p);
     float auxScale=DriveBehavior_GetSpeedFactor(aux);
     float scale=auxScale*steeringScale;
-    if(scale<lbl_806DA390) PhysicsState_SetSpeedImmediate(self->run.p,self->minSpeed*scale,self->maxSpeed*scale);
+    if(scale<1.0f) PhysicsState_SetSpeedImmediate(self->run.p,self->minSpeed*scale,self->maxSpeed*scale);
     else PhysicsState_AccelInterpolate(self->run.p,self->minSpeed*scale,self->maxSpeed*scale);
     void *physics=self->run.p;
     PhysicsState_SetField90(physics,DriveBehavior_GetSpeedScale(self->aux.p));
@@ -509,20 +477,15 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     /* fakematch: the indexed first row retains a coalesced address copy in the fifth product.
      * Natural: assign the scale to the first three diagonal entries. */
     for (int i = 0; i < 1; ++i) {
-        scaled.m[2][2] = scaled.m[1][1] = scaled.m[i][i] = lbl_806DA3B8;
+        scaled.m[2][2] = scaled.m[1][1] = scaled.m[i][i] = 1.2f;
     }
 #else
-    scaled.m[2][2] = scaled.m[1][1] = scaled.m[0][0] = lbl_806DA3B8;
+    scaled.m[2][2] = scaled.m[1][1] = scaled.m[0][0] = 1.2f;
 #endif
     scaled.multiply<const float *>(mat, scaled.m[0]);
     mat=scaled;
     KCVec rotation,bounds,center,velocity;
-    float dx=self->position.x-self->previous.x;
-    velocity.x=dx*lbl_806DA38C;
-    float dy=self->position.y-self->previous.y;
-    velocity.y=dy*lbl_806DA38C;
-    float dz=self->position.z-self->previous.z;
-    velocity.z=dz*lbl_806DA38C;
+    HalfStep(self,velocity);
     PSMTXMultVec(KartDriver_GetKartRootMtx(self->driver.p),&sKartCentreOffset,&center);
     PSVECAdd(&center,&velocity,&center);
     bounds=sKartBounds;
@@ -552,7 +515,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     ItemEffectBus_TickTornadoCooldown(bus);
     if(EnemyParam_IsDebugTextOn(GetEnemyParam())) {
         void *pathpos=(char *)self->kartId+0x14;
-        float s=PhysicsState_GetSpeed(self->run.p)/lbl_806DA3BC/lbl_806DA394;
+        float s=PhysicsState_GetSpeed(self->run.p)/1000.0f/10.0f;
         int a=PhysicsState_GetPath(self->run.p);
         int b=PhysicsState_GetWaypointIndex(self->run.p);
         OverlayText(1,1,pathpos,"GRID %d: speed %6.2f(km/h) line %d-%d",self->kartId,a,b,s);
@@ -618,12 +581,12 @@ void *AI_GetPosition(clEnemyThink *self) {
     return &self->position;
 }
 
-double AI_GetYaw(clEnemyThink *self) {
+float AI_GetYaw(clEnemyThink *self) {
     void *ctx = self->run.p;
     if (ctx) {
         return PhysicsState_GetYaw(ctx);
     }
-    return lbl_806DA388;
+    return 0.0f;
 }
 
 float AI_GetYawF(clEnemyThink *self) {
@@ -631,7 +594,7 @@ float AI_GetYawF(clEnemyThink *self) {
     if (phys != 0) {
         return PhysicsState_GetYawF(phys);
     }
-    return lbl_806DA388;
+    return 0.0f;
 }
 
 float AI_GetMatrixYaw(clEnemyThink *self) {
@@ -639,7 +602,7 @@ float AI_GetMatrixYaw(clEnemyThink *self) {
     if (phys != 0) {
         return PhysicsState_GetMatrixYaw(phys);
     }
-    return lbl_806DA388;
+    return 0.0f;
 }
 
 unsigned int AI_GetLapDifference(const clEnemyThink *self) {
@@ -725,12 +688,12 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     float length = (float)direction.x * (float)direction.x +
         (float)direction.y * (float)direction.y + (float)direction.z * (float)direction.z;
     ItemVectorLength(length);
-    if (length <= lbl_806DA388) {
-        direction.z = lbl_806DA388;
-        direction.y = lbl_806DA388;
-        direction.x = lbl_806DA388;
+    if (length <= 0.0f) {
+        direction.z = 0.0f;
+        direction.y = 0.0f;
+        direction.x = 0.0f;
     } else {
-        float scale = lbl_806DA390 / length;
+        float scale = 1.0f / length;
         direction.x *= scale;
         direction.y *= scale;
         direction.z *= scale;
@@ -778,8 +741,8 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     dz = m[11] - self->position.z;
     distance = Length(dx * dx + dy * dy + dz * dz);
     dx /= distance; dy /= distance; dz /= distance;
-    dx *= lbl_806DA3B0; dy *= lbl_806DA3B0; dz *= lbl_806DA3B0;
-    strength = lbl_806DA38C * (lbl_806DA3B4 - distance);
+    dx *= -1.0f; dy *= -1.0f; dz *= -1.0f;
+    strength = 0.5f * (16.0f - distance);
     dx *= strength; dy *= strength; dz *= strength;
     self->position.x += dx; self->position.y += dy; self->position.z += dz;
     if (((status->mask & 0x20000000) != 0)) SteerMgr_ForcePosture(self->steering.p, 2);
@@ -1021,9 +984,9 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
     }
     if (self->speedTimer > 0) {
         --self->speedTimer;
-        if (self->speedTimer > 0) self->fa4 = lbl_806DA398;
+        if (self->speedTimer > 0) self->fa4 = 2.0f;
         else {
-            self->fa4 = lbl_806DA390;
+            self->fa4 = 1.0f;
             self->category = -1;
         }
         PhysicsState_SetScale(self->run.p, self->fa4);
@@ -1079,12 +1042,58 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
 }
 
 /* 0x801E5A84: the key function; the class data come out here */
+/* KartController_Update's helpers. They are plain statics that the
+ * deferred inliner expands into their caller, but each is still compiled
+ * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
+ * after Respond's, as in the target. */
+static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec &left, KCVec &right, KCVec &normal, float &ground, int &color) {
+    void *tornado=self->tornado.p;
+    TornadoEffect_SetScalePairB0BC(tornado,0.0f,1.0f);
+    int c0,c1; // Inline locals permit the shared zero to coalesce.
+    c0=0; c1=0;
+    const KCVec *coords=sKartCorners;
+    const KCVec &a=coords[3], &b=coords[2];
+
+    float leftXWorld, leftYWorld, leftZWorld;
+    float rightXWorld, rightYWorld, rightZWorld;
+    TransformRearPoint(a, mat, leftXWorld, leftYWorld, leftZWorld);
+    TransformRearPoint(b, mat, rightXWorld, rightYWorld, rightZWorld);
+    left.x = leftXWorld;
+    left.y = leftYWorld;
+    left.z = leftZWorld;
+    right.x = rightXWorld;
+    right.y = rightYWorld;
+    right.z = rightZWorld;
+#ifdef __MWERKS__
+    /* fakematch: retain the left point's address as a separate value in r3.
+     * Natural: query the two transformed points individually. */
+    for (int i = 0; i < 1; ++i) {
+        if (Terrain_GetGroundHeightWithPenetration(&left + i, &ground, &normal, &color, 10.0f)) c0 = color;
+    }
+#else
+    if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, 10.0f)) c0 = color;
+#endif
+    if(Terrain_GetGroundHeightWithPenetration(&right,&ground,&normal,&color,10.0f)) c1=color;
+    TornadoEffect_SetColorPairC8CC(tornado,c0,c1);
+    return tornado;
+}
+
+static void HalfStep(clEnemyThink *self, KCVec &velocity) {
+    float half=0.5f;
+    float dx=self->position.x-self->previous.x;
+    velocity.x=dx*half;
+    float dy=self->position.y-self->previous.y;
+    velocity.y=dy*half;
+    float dz=self->position.z-self->previous.z;
+    velocity.z=dz*half;
+}
+
 int clEnemyThink::Respond(float *a, float *b, float *c) {
     int current;
 
-    *a = lbl_806DA388;
-    *b = lbl_806DA388;
-    *c = lbl_806DA388;
+    *a = 0.0f;
+    *b = 0.0f;
+    *c = 0.0f;
     if (driver.p->goalReached == 1) {
         return 0;
     }

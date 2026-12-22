@@ -61,6 +61,7 @@ void KartPreview_Draw(KartPreviewDraw *self)
 
 /* ---- KartPreviewObj.c ---- */
 #pragma cplusplus on
+#include "game/miyazakishare/DListUtil.h"
 /*
  * 0x8012A71C..0x8012B394: challenge scene update.
  * Steers the preview driver toward the target lean, blends the driver /
@@ -118,7 +119,6 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void JObj_Hide(void *obj, void *part, int flag);
 void JObj_Show(void *obj, void *part, int flag);
-float LUT_Sin12Bit(float deg);
 void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, void *c);
 void Object_DriveAnimAndSkin(void *obj, float frame, float rate, void *anim);
 void Object_DriveAnimMatrix(void *obj);
