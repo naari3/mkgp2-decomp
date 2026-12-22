@@ -23,75 +23,75 @@ static const char *const g_cardTaskStateNames[6] = {
     (const char *)lbl_806D3290, Card_rodata_80312850, (const char *)lbl_806D3294,
     (const char *)lbl_806D3298, (const char *)lbl_806D3290, (const char *)lbl_806D3290
 };
-extern const char data_803FE480_rodata_80312874[16] = "予想しない例外";
-extern const char lbl_80312884[] = "Program error";
-extern const char data_803FE480_rodata_80312894[36] = "ハンドルに手を触れないでください";
-extern const char lbl_803128B8[] = "Do not touch wheel";
-extern const char CardTaskManager_RenderOverlay_rodata_803128CC[24] = "係員を呼んでください";
-extern const char lbl_803128E4[] = "Please call an attendant";
-extern const char data_803FE480_rodata_80312900[28] = "ハンドルに異常があります";
-extern const char lbl_8031291C[] = "Wheel error";
-extern const char lbl_80312928[] = "JVS I/O ERROR";
-extern const char data_803FE480_rodata_80312938[32] = "アイテムボタンに異常があります";
-extern const char lbl_80312958[] = "Item button Error";
-extern const char data_803FE480_rodata_8031296C[40] = "対戦キャンセルボタンに異常があります";
-extern const char lbl_80312994[] = "Versus Cancel button Error";
-extern const char CardTaskManager_RenderOverlay_rodata_803129B0[28] = "カードR／Wは使用できません";
-extern const char lbl_803129CC[] = "Card R/W is out of order";
-extern const char CardTaskManager_RenderOverlay_rodata_803129E8[60] = "アイテムボタンまたは対戦キャンセルボタンを押してください";
-extern const char lbl_80312A24[] = "Press Item button or Versus Cancel button";
-extern const char CardTaskManager_RenderOverlay_rodata_80312A50[24] = "カードが払い出されます";
-extern const char lbl_80312A68[] = "Card will be ejected";
-extern const char CardTaskManager_RenderOverlay_rodata_80312A80[24] = "カードをお取りください";
-extern const char lbl_80312A98[] = "Take card";
-extern const char CardTaskManager_RenderOverlay_rodata_80312AA4[36] = "カードR／Wのクリーニング時期です";
-extern const char lbl_80312AC8[] = "Please clean the card R/W";
-extern const char CardTaskManager_RenderOverlay_rodata_80312AE4[44] = "カードR／Wのクリーニングを実行してください";
-extern const char CardTaskManager_RenderOverlay_rodata_80312B10[32] = "起動後にカードクリーニングを";
-extern const char lbl_80312B30[] = "          Skip";
-extern const char CardTaskManager_RenderOverlay_rodata_80312B40[12] = "して下さい";
-extern const char lbl_80312B4C[] = "when activating";
-extern const char CardTaskManager_RenderOverlay_rodata_80312B5C[24] = "カードクリーニングを";
-extern const char lbl_80312B74[] = "Card R/W will be cleaned";
-extern const char CardTaskManager_RenderOverlay_rodata_80312B90[12] = "実行します";
-extern const char CardTaskManager_RenderOverlay_rodata_80312B9C[12] = "スキップ";
+extern const char kMsgProgramErrorJa[16] = "予想しない例外";
+extern const char kMsgProgramError[] = "Program error";
+extern const char kMsgDoNotTouchWheelJa[36] = "ハンドルに手を触れないでください";
+extern const char kMsgDoNotTouchWheel[] = "Do not touch wheel";
+extern const char kMsgCallAttendantJa[24] = "係員を呼んでください";
+extern const char kMsgCallAttendant[] = "Please call an attendant";
+extern const char kMsgWheelErrorJa[28] = "ハンドルに異常があります";
+extern const char kMsgWheelError[] = "Wheel error";
+extern const char kMsgJvsIoError[] = "JVS I/O ERROR";
+extern const char kMsgItemButtonErrorJa[32] = "アイテムボタンに異常があります";
+extern const char kMsgItemButtonError[] = "Item button Error";
+extern const char kMsgVsCancelButtonErrorJa[40] = "対戦キャンセルボタンに異常があります";
+extern const char kMsgVsCancelButtonError[] = "Versus Cancel button Error";
+extern const char kMsgCardRwOutOfOrderJa[28] = "カードR／Wは使用できません";
+extern const char kMsgCardRwOutOfOrder[] = "Card R/W is out of order";
+extern const char kMsgPressItemOrCancelJa[60] = "アイテムボタンまたは対戦キャンセルボタンを押してください";
+extern const char kMsgPressItemOrCancel[] = "Press Item button or Versus Cancel button";
+extern const char kMsgCardEjectedJa[24] = "カードが払い出されます";
+extern const char kMsgCardEjected[] = "Card will be ejected";
+extern const char kMsgTakeCardJa[24] = "カードをお取りください";
+extern const char kMsgTakeCard[] = "Take card";
+extern const char kMsgCleanCardRwJa[36] = "カードR／Wのクリーニング時期です";
+extern const char kMsgCleanCardRw[] = "Please clean the card R/W";
+extern const char kMsgRunCardRwCleaningJa[44] = "カードR／Wのクリーニングを実行してください";
+extern const char kMsgCleanOnStartJa1[32] = "起動後にカードクリーニングを";
+extern const char kMsgSkipPadded[] = "          Skip";
+extern const char kMsgCleanOnStartJa2[12] = "して下さい";
+extern const char kMsgWhenActivating[] = "when activating";
+extern const char kMsgCleaningNowJa1[24] = "カードクリーニングを";
+extern const char kMsgCardRwWillBeCleaned[] = "Card R/W will be cleaned";
+extern const char kMsgCleaningNowJa2[12] = "実行します";
+extern const char kMsgSkipJa[12] = "スキップ";
 extern const void *const g_printerCheckerTexts[26] = {
-    (void *)&CardTaskManager_RenderOverlay_rodata_803128CC,
-    (void *)&lbl_803128E4,
-    (void *)&CardTaskManager_RenderOverlay_rodata_803129B0,
-    (void *)&lbl_803129CC,
-    (void *)&CardTaskManager_RenderOverlay_rodata_803129E8,
-    (void *)&lbl_80312A24,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312A50,
-    (void *)&lbl_80312A68,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312A80,
-    (void *)&lbl_80312A98,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312AA4,
-    (void *)&lbl_80312AC8,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312AE4,
+    (void *)&kMsgCallAttendantJa,
+    (void *)&kMsgCallAttendant,
+    (void *)&kMsgCardRwOutOfOrderJa,
+    (void *)&kMsgCardRwOutOfOrder,
+    (void *)&kMsgPressItemOrCancelJa,
+    (void *)&kMsgPressItemOrCancel,
+    (void *)&kMsgCardEjectedJa,
+    (void *)&kMsgCardEjected,
+    (void *)&kMsgTakeCardJa,
+    (void *)&kMsgTakeCard,
+    (void *)&kMsgCleanCardRwJa,
+    (void *)&kMsgCleanCardRw,
+    (void *)&kMsgRunCardRwCleaningJa,
     (void *)&lbl_806D32A0,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312B10,
-    (void *)&lbl_80312B30,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312B40,
-    (void *)&lbl_80312AC8,
+    (void *)&kMsgCleanOnStartJa1,
+    (void *)&kMsgSkipPadded,
+    (void *)&kMsgCleanOnStartJa2,
+    (void *)&kMsgCleanCardRw,
     (void *)&lbl_806D32A0,
-    (void *)&lbl_80312B4C,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312B5C,
-    (void *)&lbl_80312B74,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312B90,
+    (void *)&kMsgWhenActivating,
+    (void *)&kMsgCleaningNowJa1,
+    (void *)&kMsgCardRwWillBeCleaned,
+    (void *)&kMsgCleaningNowJa2,
     (void *)&lbl_806D32A0,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312B9C,
+    (void *)&kMsgSkipJa,
     (void *)&lbl_806D32A4
 };
-extern const char CardTaskManager_RenderOverlay_rodata_80312C10[24] = "カメラに異常があります";
-extern const char lbl_80312C28[] = "CAMERA ERROR";
-extern const char CardTaskManager_RenderOverlay_rodata_80312C38[24] = "カメラは使用できません";
-extern const char lbl_80312C50[] = "CAMERA DISABLED";
-extern const char CardTaskManager_RenderOverlay_rodata_80312C60[56] = "アイテムボタンまたは対戦キャンセルボタンを押して下さい";
+extern const char kMsgCameraErrorJa[24] = "カメラに異常があります";
+extern const char kMsgCameraError[] = "CAMERA ERROR";
+extern const char kMsgCameraDisabledJa[24] = "カメラは使用できません";
+extern const char kMsgCameraDisabled[] = "CAMERA DISABLED";
+extern const char kMsgPressItemOrCancelJa2[56] = "アイテムボタンまたは対戦キャンセルボタンを押して下さい";
 extern const void *const g_cameraCheckerTexts[64] = {
     (void *)0x43540000,
     (void *)0x43800000,
-    (void *)&CardTaskManager_RenderOverlay_rodata_803128CC,
+    (void *)&kMsgCallAttendantJa,
     (void *)0x1,
     (void *)0xFF,
     (void *)0xFF,
@@ -99,7 +99,7 @@ extern const void *const g_cameraCheckerTexts[64] = {
     (void *)0xFF,
     (void *)0x42EE0000,
     (void *)0x43700000,
-    (void *)&lbl_803128E4,
+    (void *)&kMsgCallAttendant,
     (void *)0x1,
     (void *)0xFF,
     (void *)0xFF,
@@ -107,7 +107,7 @@ extern const void *const g_cameraCheckerTexts[64] = {
     (void *)0xFF,
     (void *)0x43700000,
     (void *)0x43960000,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312C10,
+    (void *)&kMsgCameraErrorJa,
     (void *)0x0,
     (void *)0xFF,
     (void *)0xFF,
@@ -115,7 +115,7 @@ extern const void *const g_cameraCheckerTexts[64] = {
     (void *)0xFF,
     (void *)0x43820000,
     (void *)0x43960000,
-    (void *)&lbl_80312C28,
+    (void *)&kMsgCameraError,
     (void *)0x0,
     (void *)0xFF,
     (void *)0xFF,
@@ -123,7 +123,7 @@ extern const void *const g_cameraCheckerTexts[64] = {
     (void *)0xFF,
     (void *)0x43480000,
     (void *)0x43800000,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312C38,
+    (void *)&kMsgCameraDisabledJa,
     (void *)0x1,
     (void *)0xFF,
     (void *)0xFF,
@@ -131,7 +131,7 @@ extern const void *const g_cameraCheckerTexts[64] = {
     (void *)0xFF,
     (void *)0x43480000,
     (void *)0x43800000,
-    (void *)&lbl_80312C50,
+    (void *)&kMsgCameraDisabled,
     (void *)0x1,
     (void *)0xFF,
     (void *)0xFF,
@@ -139,7 +139,7 @@ extern const void *const g_cameraCheckerTexts[64] = {
     (void *)0xFF,
     (void *)0x42C80000,
     (void *)0x43B40000,
-    (void *)&CardTaskManager_RenderOverlay_rodata_80312C60,
+    (void *)&kMsgPressItemOrCancelJa2,
     (void *)0x0,
     (void *)0xFF,
     (void *)0xFF,

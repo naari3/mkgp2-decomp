@@ -2,16 +2,16 @@
 #define GAME_NSWAKEUP_CLSTEERCHECKER_H
 extern "C" {
 CardTextLine CardTaskChecks_data_803FE480[5][2] = {
-    { { 232.0f, 300.0f, (const char *)data_803FE480_rodata_80312874, 1, 255, 255, 255, 255 },
-      { 212.0f, 300.0f, (const char *)lbl_80312884, 1, 255, 255, 255, 255 } },
-    { { 144.0f, 348.0f, (const char *)data_803FE480_rodata_80312894, 1, 255, 0, 0, 255 },
-      { 184.0f, 348.0f, (const char *)lbl_803128B8, 1, 255, 0, 0, 255 } },
-    { { 212.0f, 256.0f, (const char *)CardTaskManager_RenderOverlay_rodata_803128CC, 1, 255, 255, 255, 255 },
-      { 119.0f, 240.0f, (const char *)lbl_803128E4, 1, 255, 255, 255, 255 } },
-    { { 188.0f, 325.0f, (const char *)data_803FE480_rodata_80312900, 1, 255, 255, 255, 255 },
-      { 232.0f, 332.0f, (const char *)lbl_8031291C, 1, 255, 255, 255, 255 } },
-    { { 208.0f, 332.0f, (const char *)lbl_80312928, 1, 255, 255, 255, 255 },
-      { 208.0f, 332.0f, (const char *)lbl_80312928, 1, 255, 255, 255, 255 } }
+    { { 232.0f, 300.0f, (const char *)kMsgProgramErrorJa, 1, 255, 255, 255, 255 },
+      { 212.0f, 300.0f, (const char *)kMsgProgramError, 1, 255, 255, 255, 255 } },
+    { { 144.0f, 348.0f, (const char *)kMsgDoNotTouchWheelJa, 1, 255, 0, 0, 255 },
+      { 184.0f, 348.0f, (const char *)kMsgDoNotTouchWheel, 1, 255, 0, 0, 255 } },
+    { { 212.0f, 256.0f, (const char *)kMsgCallAttendantJa, 1, 255, 255, 255, 255 },
+      { 119.0f, 240.0f, (const char *)kMsgCallAttendant, 1, 255, 255, 255, 255 } },
+    { { 188.0f, 325.0f, (const char *)kMsgWheelErrorJa, 1, 255, 255, 255, 255 },
+      { 232.0f, 332.0f, (const char *)kMsgWheelError, 1, 255, 255, 255, 255 } },
+    { { 208.0f, 332.0f, (const char *)kMsgJvsIoError, 1, 255, 255, 255, 255 },
+      { 208.0f, 332.0f, (const char *)kMsgJvsIoError, 1, 255, 255, 255, 255 } }
 };
 }
 extern "C" void CardTaskWelcome_DrawStatus(WelcomeObject *) {
