@@ -34,7 +34,7 @@ extern const float g_ynWindowButtonOffsets[2][2] = {
     { 178.0f, 306.0f },
     { 478.0f, 306.0f }
 };
-extern const float clCSPartsYNWindow_rodata_80362630[2][4] = {
+extern const float kYNWindowButtonTint[2][4] = {
     { 1.0f, 1.0f, 1.0f, 1.0f },
     { 0.5f, 0.5f, 1.0f, 1.0f }
 };
@@ -374,15 +374,15 @@ void clCSPartsYNWindow::Update()
         s->scx *= k;
         s->scy *= k;
         if (i == self->cur) {
-            s->red *= clCSPartsYNWindow_rodata_80362630[0][0];
-            s->green *= clCSPartsYNWindow_rodata_80362630[0][1];
-            s->blue *= clCSPartsYNWindow_rodata_80362630[0][2];
-            s->alpha *= clCSPartsYNWindow_rodata_80362630[0][3];
+            s->red *= kYNWindowButtonTint[0][0];
+            s->green *= kYNWindowButtonTint[0][1];
+            s->blue *= kYNWindowButtonTint[0][2];
+            s->alpha *= kYNWindowButtonTint[0][3];
         } else {
-            s->red *= clCSPartsYNWindow_rodata_80362630[1][0];
-            s->green *= clCSPartsYNWindow_rodata_80362630[1][1];
-            s->blue *= clCSPartsYNWindow_rodata_80362630[1][2];
-            s->alpha *= clCSPartsYNWindow_rodata_80362630[1][3];
+            s->red *= kYNWindowButtonTint[1][0];
+            s->green *= kYNWindowButtonTint[1][1];
+            s->blue *= kYNWindowButtonTint[1][2];
+            s->alpha *= kYNWindowButtonTint[1][3];
         }
         if (s->t >= 0.0f) {
             s->t += 1.0f;
