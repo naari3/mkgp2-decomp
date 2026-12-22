@@ -3916,9 +3916,6 @@ game/clCSSceneNextRaceBT.cpp:
 	.sbss       start:0x806D1A78 end:0x806D1A80
 	.sdata2     start:0x806DB358 end:0x806DB3D0
 
-game/autodata/sdata2_806DB3D0.c:
-	.sdata2     start:0x806DB3D0 end:0x806DB3E8
-
 game/clCSSceneNextRaceGP.cpp:
 	extab       start:0x8001BA2C end:0x8001BA88
 	extabindex  start:0x8002A680 end:0x8002A6BC
@@ -3926,6 +3923,10 @@ game/clCSSceneNextRaceGP.cpp:
 	.rodata     start:0x803C6EA8 end:0x803C6ED0
 	.data       start:0x804EDF58 end:0x804EDF80
 	.sdata      start:0x806D0530 end:0x806D0540
+	.sdata2     start:0x806DB3D0 end:0x806DB3E0
+
+game/autodata/sdata2_806DB3E0.c:
+	.sdata2     start:0x806DB3E0 end:0x806DB3E8
 
 game/clDNBress.cpp:
 	extab       start:0x8001BA88 end:0x8001BB78
