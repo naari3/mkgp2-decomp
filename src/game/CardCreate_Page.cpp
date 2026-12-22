@@ -5298,8 +5298,8 @@ extern "C"int LampTestIndiv_Page(TestPage *self, int phase, int arg)
 InputPlayer *pl;
 if (phase == 0) {
 self->cursor = 2;
-(((unsigned char *)(self))[0x51]) = 0;
-(((unsigned char *)(self))[0x52]) = 0;
+self->itemLamp = 0;
+self->cancelLamp = 0;
 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
 }
@@ -5313,20 +5313,20 @@ self->cursor = 0;
 }
 if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0) {
-if ((((unsigned char *)(self))[0x51]) == 0) {
-(((unsigned char *)(self))[0x51]) = 1;
+if (self->itemLamp == 0) {
+self->itemLamp = 1;
 StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 1);
 } else {
-(((unsigned char *)(self))[0x51]) = 0;
+self->itemLamp = 0;
 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
 }
 }
 if (self->cursor == 1) {
-if ((((unsigned char *)(self))[0x52]) == 0) {
-(((unsigned char *)(self))[0x52]) = 1;
+if (self->cancelLamp == 0) {
+self->cancelLamp = 1;
 StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 1);
 } else {
-(((unsigned char *)(self))[0x52]) = 0;
+self->cancelLamp = 0;
 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
 }
 }
@@ -5341,12 +5341,12 @@ MonitorTest_Page((TestPage *)self, 0, 2);
 if (phase == 2) {
 TestPage_DrawItems(self, g_lampTestIndivItems, self->cursor + 2);
 if (self->text != 0) {
-if ((((unsigned char *)(self))[0x51]) == 1) {
+if (self->itemLamp == 1) {
 DrawText(self->text, 0x15E, 0x78, 4, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15E, 0x78, 7, 1.0f, lbl_806D2D94);
 }
-if ((((unsigned char *)(self))[0x52]) == 1) {
+if (self->cancelLamp == 1) {
 DrawText(self->text, 0x15E, 0x90, 4, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15E, 0x90, 7, 1.0f, lbl_806D2D94);
