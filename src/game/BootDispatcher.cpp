@@ -146,7 +146,8 @@ unsigned char g_serviceLatchAux97;
 unsigned char g_serviceValue;
 unsigned char g_vblankValue;
 BootTimer *g_bootTimer;
-unsigned char Boot_bss_806D0FA0;
+/* 0 when the boot skips the device check ("no device check"). */
+unsigned char g_bootDeviceCheck;
 unsigned char g_memoryManagerReady;
 BootHooks g_frameHooks = { 0, 0 };
 unsigned char g_backupBufferCopyEnabled = 1;
@@ -168,7 +169,7 @@ void Frame_SetClearColor(unsigned char a, unsigned char b, unsigned char c, unsi
 }
 
 unsigned char BootConfigFlag_Get(void) {
-    return Boot_bss_806D0FA0;
+    return g_bootDeviceCheck;
 }
 
 int ServiceLatch_CheckTriggered(void) {
@@ -626,11 +627,11 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         g_serviceValue=1;
         vblank_flag=0;
         g_vblankValue=1;
-        Boot_bss_806D0FA0=0;
+        g_bootDeviceCheck=0;
         DebugPrintf(lbl_802E95AC);
-    } else Boot_bss_806D0FA0=1;
+    } else g_bootDeviceCheck=1;
     SpriteHandle_InitSystem();
-    if (Boot_bss_806D0FA0==1) {
+    if (g_bootDeviceCheck==1) {
         int card=1, other=1;
         if (!g_serviceEnable || g_serviceValue==1) card=0;
         if (!vblank_flag || g_vblankValue==1) other=0;
