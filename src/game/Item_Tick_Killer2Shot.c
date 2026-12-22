@@ -6,6 +6,9 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/MathLib.h"
+#include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
@@ -13,19 +16,9 @@ extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern short ItemAlias_HitRemapLookup(int id);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern float Vec3_ToYaw(void *v);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
-extern float Vec3_Magnitude_Wrapper(void *v);
-extern void Vec3_Scale(float s, void *dst, void *src);
 extern void Effect_Res76_MatrixSource_Init(void);
-extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
-extern void GetSpawnPosition(void *, float x, float y, float z);
-extern int g_ccClass;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -187,14 +180,10 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_PrepareHitRebound(ItemObject *self, void *pos, void *vel, void *timer);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
-extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_AddNormalizedXZ(void *self, void *a, void *b);
-extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern void DrawEffect_Free(void *e);
 extern void SpriteSlot_Container_Free(ItemObject *self);

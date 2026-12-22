@@ -4,6 +4,8 @@
 #include "game/types/ChainShellWork.h"
 #include "game/types/Vec.h"
 #include "game/types/ChainScaleKey.h"
+#include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 /* ItemObject_ChainShell_BoundOrbit_Sub (0x800E5380): per-frame motion of a
  * chain shell bound to a kart. State 0 picks a hit rebound or captures the
@@ -135,17 +137,12 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
-extern int g_ccClass;
 extern float Vec3_ToYaw(const Vec *v);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);

@@ -1,3 +1,5 @@
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
 #include "game/types/text_word.h"
 #include "game/types/PlayerData.h"
 #include "game/types/sjis_word.h"
@@ -103,9 +105,11 @@ extern const float lbl_806D9ADC;
 extern const float lbl_806D9AE0;
 extern const float lbl_806D9AE8;
 extern const float lbl_806D9AEC;
-extern const float lbl_806D9A0C[2];
-extern const float lbl_806D9A14[2];
-extern const float lbl_806D9A1C[2];
+/* CardEntry's caption layout per language, indexed by isJapanese(), which
+ * is 0 in this Japanese build: [0] Japanese, [1] English. */
+extern const float g_cardEntryCaptionScale[2];
+extern const float g_cardEntryCaptionX[2];
+extern const float g_cardEntryCaptionSpacing[2];
 extern const char lbl_806D9A44[4];
 extern char g_playerDataBackup[];
 extern PlayerData g_playerData;
@@ -113,8 +117,6 @@ extern PlayerData g_playerData;
 void DebugPrintf(const char *fmt, ...);
 void FlowTimer_Set(float b);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void SpriteAnim_Draw(Sprite *s);
-unsigned char Sprite_AdvanceAnim(Sprite *s, float step);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *t, int layer);
 void TexMgr_ApplyAlign(void *t);
@@ -145,8 +147,6 @@ void ItemDisplay_Draw(void *d);
 void ItemDisplay_Update(void *d);
 void ItemDisplay_Start(void *d, int id);
 
-void SetRumbleMode(int a, int b, int c);
-void SetRumbleOutput(int a, int b);
 void FlowGuide_Close(void);
 void FlowGuide_Open(int id);
 void PlayerData_Reset(void *p, int a);
@@ -475,17 +475,13 @@ extern "C" {
 extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
-void SpriteAnim_SetFlag(Sprite *s, int a);
-void RumbleUpdate(void);
 void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
-void DestroyRumbleController(void);
 void CardRegister_KickoffArm(void);
 void SetSyncTarget(int t);
 void InitBGM(void);
 void SetupBgSprites(int a);
 unsigned char IsCardValid(void);
-void InitRumbleController(int a);
 }
 
 struct NameEntry;
@@ -571,248 +567,112 @@ extern "C" const int clFlowCard_rodata_80399870[73] __attribute__((aligned(8))) 
     438, 109, 149, 147, 146, 148, 112, 439,
     111
 };
-extern "C" const char clFlowCard_rodata_80399994[12] = "カードを";
-extern "C" const char clFlowCard_rodata_803999A0[16] = "入れてください";
-extern "C" const char clFlowCard_rodata_803999B0[16] = "持っていない";
-extern "C" const char clFlowCard_rodata_803999C0[16] = "コインを%d枚";
-extern "C" const char clFlowCard_rodata_803999D0[12] = "作らない";
-extern "C" const char clFlowCard_rodata_803999DC[12] = "更新する";
-extern "C" const char clFlowCard_rodata_803999E8[12] = "更新しない";
-extern "C" const char clFlowCard_rodata_803999F4[12] = "書きかえる";
-extern "C" const char clFlowCard_rodata_80399A00[16] = "書きかえない";
-extern "C" const char clFlowCard_rodata_80399A10[16] = "コンティニュー";
-extern "C" const char clFlowCard_rodata_80399A20[12] = "対戦する";
-extern "C" const char clFlowCard_rodata_80399A2C[12] = "対戦しない";
-extern "C" const char clFlowCard_rodata_80399A38[12] = "記録する";
-/* pointers mixed with values */
-extern "C" void *const lbl_80399A44[99] = {
-    (void *)TEXT_WORD(0x8B, 'L', 0x98, '^'),
-    (void *)TEXT_WORD(0x82, 0xB5, 0x82, 0xC8),
-    (void *)TEXT_WORD(0x82, 0xA2, 0, 0),
-    0,
-    (void *)0x1CFB,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    (void *)0x2,
-    (void *)0x1CFD,
-    (void *)&clFlowCard_rodata_80399994,
-    (void *)&clFlowCard_rodata_803999A0,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_803999B0,
-    (void *)&lbl_806D9988,
-    (void *)0x2,
-    (void *)0x1CFE,
-    (void *)&clFlowCard_rodata_803999C0,
-    (void *)&clFlowCard_rodata_803999A0,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_803999D0,
-    (void *)&lbl_806D9988,
-    (void *)0x2,
-    (void *)0x1CFE,
-    (void *)&lbl_806D998C,
-    (void *)&clFlowCard_rodata_803999A0,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_803999D0,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1CFB,
-    (void *)&lbl_806D9994,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_803999D0,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D03,
-    (void *)&clFlowCard_rodata_803999DC,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_803999E8,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D03,
-    (void *)&clFlowCard_rodata_803999F4,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_80399A00,
-    (void *)&lbl_806D9988,
-    (void *)0x2,
-    (void *)0x1D02,
-    (void *)&clFlowCard_rodata_80399A10,
-    (void *)&lbl_806D999C,
-    (void *)0x2,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_80399A10,
-    (void *)&lbl_806D99A4,
-    (void *)0x1,
-    (void *)0x1D02,
-    (void *)&clFlowCard_rodata_80399A20,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_80399A2C,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D01,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D07,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D03,
-    (void *)&clFlowCard_rodata_803999F4,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&clFlowCard_rodata_80399A00,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1CFF,
-    (void *)&clFlowCard_rodata_80399A38,
-    (void *)&lbl_806D9988,
-    (void *)0x1,
-    (void *)0x1D05,
-    (void *)&lbl_80399A44,
-    (void *)&lbl_806D9988
+/* The card flow's captions as text, per screen: how many lines, the
+ * caption sprite they stand for and the lines (" " when unused). Japanese,
+ * then English. Nothing reads them; the sprites are drawn instead. */
+struct CardFlowCaption {
+    int lineCount;
+    int spriteId;
+    const char *line1;
+    const char *line2;
 };
-extern "C" const char lbl_80399BD0[] = "insert card";
-extern "C" const char lbl_80399BDC[] = "Please insert";
-/* pointers mixed with values */
-extern "C" void *const lbl_80399BEC[99] = {
-    (void *)TEXT_WORD('%', 'd', ' ', 'c'),
-    (void *)TEXT_WORD('o', 'i', 'n', '('),
-    (void *)TEXT_WORD('s', ')', 0, 0),
-    0,
-    (void *)0x1CFB,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    (void *)0x2,
-    (void *)0x1CFD,
-    (void *)&lbl_806D99AC,
-    (void *)&lbl_80399BD0,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    (void *)0x2,
-    (void *)0x1CFE,
-    (void *)&lbl_80399BDC,
-    (void *)&lbl_80399BEC,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    (void *)0x2,
-    (void *)0x1CFE,
-    (void *)&lbl_80399BDC,
-    (void *)&lbl_80399BEC,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1CFB,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D03,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D03,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D02,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D02,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D01,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D07,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D03,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1CFF,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988,
-    0,
-    (void *)0x1D05,
-    (void *)&lbl_806D9988,
-    (void *)&lbl_806D9988
+extern "C" const CardFlowCaption g_cardFlowCaptionsJa[24] = {
+    { 0, 0x1CFB, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 2, 0x1CFD, "カードを", "入れてください" },
+    { 1, 0x1D05, "持っていない", lbl_806D9988 },
+    { 2, 0x1CFE, "コインを%d枚", "入れてください" },
+    { 1, 0x1D05, "作らない", lbl_806D9988 },
+    { 2, 0x1CFE, lbl_806D998C, "入れてください" },
+    { 1, 0x1D05, "作らない", lbl_806D9988 },
+    { 1, 0x1CFB, lbl_806D9994, lbl_806D9988 },
+    { 1, 0x1D05, "作らない", lbl_806D9988 },
+    { 1, 0x1D03, "更新する", lbl_806D9988 },
+    { 1, 0x1D05, "更新しない", lbl_806D9988 },
+    { 1, 0x1D03, "書きかえる", lbl_806D9988 },
+    { 1, 0x1D05, "書きかえない", lbl_806D9988 },
+    { 2, 0x1D02, "コンティニュー", lbl_806D999C },
+    { 2, 0x1D05, "コンティニュー", lbl_806D99A4 },
+    { 1, 0x1D02, "対戦する", lbl_806D9988 },
+    { 1, 0x1D05, "対戦しない", lbl_806D9988 },
+    { 0, 0x1D01, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D07, lbl_806D9988, lbl_806D9988 },
+    { 1, 0x1D03, "書きかえる", lbl_806D9988 },
+    { 1, 0x1D05, "書きかえない", lbl_806D9988 },
+    { 1, 0x1CFF, "記録する", lbl_806D9988 },
+    { 1, 0x1D05, "記録しない", lbl_806D9988 },
 };
-extern "C" const char clFlowCard_rodata_80399D78[12] = "ルイージ";
-extern "C" const char clFlowCard_rodata_80399D84[12] = "キノピオ";
-extern "C" const char clFlowCard_rodata_80399D90[12] = "ドンキー";
-extern "C" const char clFlowCard_rodata_80399D9C[12] = "ヨッシー";
-extern "C" const char clFlowCard_rodata_80399DA8[12] = "パックマン";
-extern "C" const char clFlowCard_rodata_80399DB4[12] = "ミズパック";
-extern "C" const char clFlowCard_rodata_80399DC0[12] = "アカベイ";
-extern "C" const char clFlowCard_rodata_80399DCC[12] = "ワルイージ";
-extern "C" const char clFlowCard_rodata_80399DD8[12] = "まめっち";
-extern "C" const char clFlowCard_rodata_80399DE4[12] = "ＭＡＲＩＯ";
-extern "C" const char clFlowCard_rodata_80399DF0[12] = "ＬＵＩＧＩ";
-extern "C" const char clFlowCard_rodata_80399DFC[12] = "ＷＡＲＩＯ";
-extern "C" const char clFlowCard_rodata_80399E08[12] = "ＰＥＡＣＨ";
-extern "C" const char clFlowCard_rodata_80399E14[12] = "ＫＩＮＧ";
-extern "C" const char clFlowCard_rodata_80399E20[12] = "ＴＯＡＤ";
-extern "C" const char clFlowCard_rodata_80399E2C[12] = "ＹＯＳＨＩ";
-extern "C" const char clFlowCard_rodata_80399E38[12] = "Ｍｓ．Ｐ";
-extern "C" const char clFlowCard_rodata_80399E44[12] = "ＷＡＬＵ";
-extern "C" const char clFlowCard_rodata_80399E50[12] = "ＭＡＭＥ";
-extern "C" const int NameEntry_Draw_rodata_80399E5C[4] = {
+extern "C" const CardFlowCaption g_cardFlowCaptionsEn[24] = {
+    { 0, 0x1CFB, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 2, 0x1CFD, lbl_806D99AC, "insert card" },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 2, 0x1CFE, "Please insert", "%d coin(s)" },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 2, 0x1CFE, "Please insert", "%d coin(s)" },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1CFB, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D03, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D03, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D02, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D02, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D01, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D07, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D03, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1CFF, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+};
+/* The default card names, per character: katakana for this build, then the
+ * full-width Latin ones isJapanese() picks elsewhere. */
+extern "C" {
+extern const char lbl_806D99B4[];
+extern const char lbl_806D99BC[];
+extern const char lbl_806D99C4[];
+extern const char lbl_806D99CC[];
+extern const char lbl_806D99D4[];
+extern const char lbl_806D99DC[];
+extern const char lbl_806D99E4[];
+const unsigned short *g_defaultCharaNamesJa[13] = {
+    (const unsigned short *)lbl_806D99B4,
+    (const unsigned short *)"ルイージ",
+    (const unsigned short *)lbl_806D99BC,
+    (const unsigned short *)lbl_806D99C4,
+    (const unsigned short *)lbl_806D99CC,
+    (const unsigned short *)"キノピオ",
+    (const unsigned short *)"ドンキー",
+    (const unsigned short *)"ヨッシー",
+    (const unsigned short *)"パックマン",
+    (const unsigned short *)"ミズパック",
+    (const unsigned short *)"アカベイ",
+    (const unsigned short *)"ワルイージ",
+    (const unsigned short *)"まめっち",
+};
+const unsigned short *g_defaultCharaNamesEn[13] = {
+    (const unsigned short *)"ＭＡＲＩＯ",
+    (const unsigned short *)"ＬＵＩＧＩ",
+    (const unsigned short *)"ＷＡＲＩＯ",
+    (const unsigned short *)"ＰＥＡＣＨ",
+    (const unsigned short *)"ＫＩＮＧ",
+    (const unsigned short *)"ＴＯＡＤ",
+    (const unsigned short *)lbl_806D99D4,
+    (const unsigned short *)"ＹＯＳＨＩ",
+    (const unsigned short *)lbl_806D99DC,
+    (const unsigned short *)"Ｍｓ．Ｐ",
+    (const unsigned short *)lbl_806D99E4,
+    (const unsigned short *)"ＷＡＬＵ",
+    (const unsigned short *)"ＭＡＭＥ",
+};
+}
+extern "C" const int g_keyboardPageKeySprites[4] = {
     6421, 6413, 6415, 6414
 };
-extern "C" const int clFlowCard_rodata_80399E6C[4][3] = {
+extern "C" const int g_keyboardPageTargets[4][3] = {
     { 1, 2, 3 },
     { 0, 2, 3 },
     { 0, 1, 3 },
@@ -820,24 +680,25 @@ extern "C" const int clFlowCard_rodata_80399E6C[4][3] = {
 };
 /* decl: KeyGroup */
 /* KeyGroup of clFlowCard_Update.cpp */
-extern "C" const KeyGroup NameEntry_ctor_rodata_80399E9C[5] = {
+extern "C" const KeyGroup g_keyboardDefaultGroups[5] = {
     { { { 92, 388, 0x1909 }, { 92, 388, 0x190A } }, { 92, 388 }, 0x190D, { 0, 1, 2, 100 } },
     { { { 188, 388, 0x1909 }, { 188, 388, 0x190A } }, { 188, 388 }, 0x190F, { 3, 4, 100, 100 } },
     { { { 284, 388, 0x1909 }, { 284, 388, 0x190A } }, { 284, 388 }, 0x190E, { 5, 6, 7, 100 } },
     { { { 395, 388, 0x1909 }, { 395, 388, 0x190A } }, { 395, 388 }, 0x1910, { 8, 9, 10, 100 } },
     { { { 521, 388, 0x190B }, { 521, 388, 0x190C } }, { 521, 388 }, 0x1911, { 11, 12, 13, 14 } }
 };
-extern "C" const char clFlowCard_rodata_80399F28[120] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
-extern "C" const char clFlowCard_rodata_80399FA0[120] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char clFlowCard_rodata_8039A018[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char clFlowCard_rodata_8039A090[120] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
-extern "C" const char clFlowCard_rodata_8039A108[120] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char clFlowCard_rodata_8039A180[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char clFlowCard_rodata_8039A1F8[120] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
-extern "C" const char clFlowCard_rodata_8039A270[120] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
-/* element type read off the values (all small integers), not from code */
-extern "C" const int clFlowCard_Draw_rodata_8039A2E8[6] = {
-    6261, 244, 450, 6260, 400, 450
+extern "C" const char g_flowCardKeysHiragana[120] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
+extern "C" const char g_flowCardKeysHiraganaDakuten[120] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_flowCardKeysHiraganaHandakuten[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_flowCardKeysKatakana[120] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
+extern "C" const char g_flowCardKeysKatakanaDakuten[120] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_flowCardKeysKatakanaHandakuten[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_flowCardKeysUpper[120] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+extern "C" const char g_flowCardKeysLower[120] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+/* The two prompt sprites Draw shows under the pedal pair. */
+extern "C" const KeyLabel g_flowCardPromptLabels[2] = {
+    { 0x1875, 244, 450 },
+    { 0x1874, 400, 450 }
 };
 
 static inline int FindCol(const KeyGroup &kg, int dir) {
@@ -1039,7 +900,7 @@ static inline float CardSinF(float x) {
 static inline void DrawKeyGroup(KeyBoard &board, int g) {
     int res;
     if (g < 3) {
-        res = NameEntry_Draw_rodata_80399E5C[clFlowCard_rodata_80399E6C[board.page][g]];
+        res = g_keyboardPageKeySprites[g_keyboardPageTargets[board.page][g]];
     } else {
         res = g + 0x190D;
     }
@@ -1072,43 +933,6 @@ static inline void DrawKeyGroups(KeyBoard &board) {
 
 extern "C" {
 extern int g_characterId;
-extern const char lbl_806D99B4[];
-extern const char lbl_806D99BC[];
-extern const char lbl_806D99C4[];
-extern const char lbl_806D99CC[];
-extern const char lbl_806D99D4[];
-extern const char lbl_806D99DC[];
-extern const char lbl_806D99E4[];
-const unsigned short *g_defaultCharaNamesEn[13] = {
-    (const unsigned short *)lbl_806D99B4,
-    (const unsigned short *)&clFlowCard_rodata_80399D78,
-    (const unsigned short *)lbl_806D99BC,
-    (const unsigned short *)lbl_806D99C4,
-    (const unsigned short *)lbl_806D99CC,
-    (const unsigned short *)&clFlowCard_rodata_80399D84,
-    (const unsigned short *)&clFlowCard_rodata_80399D90,
-    (const unsigned short *)&clFlowCard_rodata_80399D9C,
-    (const unsigned short *)&clFlowCard_rodata_80399DA8,
-    (const unsigned short *)&clFlowCard_rodata_80399DB4,
-    (const unsigned short *)&clFlowCard_rodata_80399DC0,
-    (const unsigned short *)&clFlowCard_rodata_80399DCC,
-    (const unsigned short *)&clFlowCard_rodata_80399DD8,
-};
-const unsigned short *g_defaultCharaNamesJp[13] = {
-    (const unsigned short *)&clFlowCard_rodata_80399DE4,
-    (const unsigned short *)&clFlowCard_rodata_80399DF0,
-    (const unsigned short *)&clFlowCard_rodata_80399DFC,
-    (const unsigned short *)&clFlowCard_rodata_80399E08,
-    (const unsigned short *)&clFlowCard_rodata_80399E14,
-    (const unsigned short *)&clFlowCard_rodata_80399E20,
-    (const unsigned short *)lbl_806D99D4,
-    (const unsigned short *)&clFlowCard_rodata_80399E2C,
-    (const unsigned short *)lbl_806D99DC,
-    (const unsigned short *)&clFlowCard_rodata_80399E38,
-    (const unsigned short *)lbl_806D99E4,
-    (const unsigned short *)&clFlowCard_rodata_80399E44,
-    (const unsigned short *)&clFlowCard_rodata_80399E50,
-};
 KeyTable g_kanaMarkTables[4] = { 0 };
 /* The game library copies 16-bit code units on every host. Keep its C symbol
  * separate from the host CRT's wchar_t overload in this C++ file. */
@@ -1212,14 +1036,14 @@ inline void NameEntry::MoveKeys(int &vert, int &c, int &r, bool &wrap) {
 
 /* Initialize the shared keyboard tables before the card flow starts. */
 extern "C" {
-extern const unsigned short *const lbl_806D99EC;
-extern const unsigned short *const lbl_806D99F0;
-extern const unsigned short *const lbl_806D99F4;
-extern const unsigned short *const lbl_806D99F8;
-extern const unsigned short *const lbl_806D99FC;
-extern const unsigned short *const lbl_806D9A00;
-extern const unsigned short *const lbl_806D9A04;
-extern const unsigned short *const lbl_806D9A08;
+extern const unsigned short *const g_flowCardKeysHiraganaPtr;
+extern const unsigned short *const g_flowCardKeysHiraganaDakutenPtr;
+extern const unsigned short *const g_flowCardKeysHiraganaHandakutenPtr;
+extern const unsigned short *const g_flowCardKeysKatakanaPtr;
+extern const unsigned short *const g_flowCardKeysKatakanaDakutenPtr;
+extern const unsigned short *const g_flowCardKeysKatakanaHandakutenPtr;
+extern const unsigned short *const g_flowCardKeysUpperPtr;
+extern const unsigned short *const g_flowCardKeysLowerPtr;
 /* Zero data, written by KanaMarkTables_Init. */
 const unsigned short *clFlowCard_bss_806D1860;
 const unsigned short *clFlowCard_bss_806D1864;
@@ -1252,22 +1076,22 @@ KeyBoard::~KeyBoard() {}
 #pragma pop
 
 extern "C" void KanaMarkTables_Init() {
-    clFlowCard_bss_806D1860 = lbl_806D9A04;
-    clFlowCard_bss_806D1864 = lbl_806D9A04;
-    clFlowCard_bss_806D1868 = lbl_806D9A08;
-    clFlowCard_bss_806D186C = lbl_806D9A08;
-    g_kanaMarkTables[0].chars = lbl_806D99EC;
-    g_kanaMarkTables[0].marks[0] = lbl_806D99F0;
-    g_kanaMarkTables[0].marks[1] = lbl_806D99F4;
-    g_kanaMarkTables[1].chars = lbl_806D99F8;
-    g_kanaMarkTables[1].marks[0] = lbl_806D99FC;
-    g_kanaMarkTables[1].marks[1] = lbl_806D9A00;
-    g_kanaMarkTables[2].chars = lbl_806D9A04;
-    g_kanaMarkTables[2].marks[0] = lbl_806D9A04;
-    g_kanaMarkTables[2].marks[1] = lbl_806D9A04;
-    g_kanaMarkTables[3].chars = lbl_806D9A08;
-    g_kanaMarkTables[3].marks[0] = lbl_806D9A08;
-    g_kanaMarkTables[3].marks[1] = lbl_806D9A08;
+    clFlowCard_bss_806D1860 = g_flowCardKeysUpperPtr;
+    clFlowCard_bss_806D1864 = g_flowCardKeysUpperPtr;
+    clFlowCard_bss_806D1868 = g_flowCardKeysLowerPtr;
+    clFlowCard_bss_806D186C = g_flowCardKeysLowerPtr;
+    g_kanaMarkTables[0].chars = g_flowCardKeysHiraganaPtr;
+    g_kanaMarkTables[0].marks[0] = g_flowCardKeysHiraganaDakutenPtr;
+    g_kanaMarkTables[0].marks[1] = g_flowCardKeysHiraganaHandakutenPtr;
+    g_kanaMarkTables[1].chars = g_flowCardKeysKatakanaPtr;
+    g_kanaMarkTables[1].marks[0] = g_flowCardKeysKatakanaDakutenPtr;
+    g_kanaMarkTables[1].marks[1] = g_flowCardKeysKatakanaHandakutenPtr;
+    g_kanaMarkTables[2].chars = g_flowCardKeysUpperPtr;
+    g_kanaMarkTables[2].marks[0] = g_flowCardKeysUpperPtr;
+    g_kanaMarkTables[2].marks[1] = g_flowCardKeysUpperPtr;
+    g_kanaMarkTables[3].chars = g_flowCardKeysLowerPtr;
+    g_kanaMarkTables[3].marks[0] = g_flowCardKeysLowerPtr;
+    g_kanaMarkTables[3].marks[1] = g_flowCardKeysLowerPtr;
 }
 /* fakematch (hand): placing the existing KeyVecBase reverse-destruction loop
  * here emits clear after the storage destructor. The keyboard records use
@@ -2089,7 +1913,7 @@ void NameEntry::Commit() {
     if (n >= 5) {
         DebugPrintf("NameCheck %s\n", "name_entry.hpp");
         int chr = g_characterId;
-        CopyCardWide(buf, isJapanese() == 0 ? g_defaultCharaNamesEn[chr] : g_defaultCharaNamesJp[chr], 5);
+        CopyCardWide(buf, isJapanese() == 0 ? g_defaultCharaNamesJa[chr] : g_defaultCharaNamesEn[chr], 5);
         for (int i = 0; i < 5; i++) {
             name.Back();
         }
@@ -2580,18 +2404,9 @@ CardEntry::CardEntry(unsigned char items)
         clTimerDisp_SetTime(GetFader(), timeLeft);
     }
     SetInput(1);
-    int xOffset;
-    int scaleOffset;
-    int spacingOffset;
-    const float *pScale;
-    const float *pX;
-    const float *pSp;
-    scaleOffset = isJapanese() * sizeof(float);
-    pScale = (const float *)((const char *)lbl_806D9A0C + scaleOffset);
-    xOffset = isJapanese() * sizeof(float);
-    pX = (const float *)((const char *)lbl_806D9A14 + xOffset);
-    spacingOffset = isJapanese() * sizeof(float);
-    pSp = (const float *)((const char *)lbl_806D9A1C + spacingOffset);
+    const float *pScale = &g_cardEntryCaptionScale[isJapanese()];
+    const float *pX = &g_cardEntryCaptionX[isJapanese()];
+    const float *pSp = &g_cardEntryCaptionSpacing[isJapanese()];
     TextNode *n;
 
     n = new TextNode(*pX, lbl_806D9ADC, GetTextureByIdAndLang(0x87, -1));
@@ -2981,7 +2796,7 @@ void clFlowCard::Draw() {
     if (pair->show) {
         SpriteAnim_Draw(pair->a.get());
         SpriteAnim_Draw(pair->b.get());
-        KeyLabel_ShowList((const KeyLabel *)clFlowCard_Draw_rodata_8039A2E8, 2, 5);
+        KeyLabel_ShowList(g_flowCardPromptLabels, 2, 5);
     }
     if (state == 0) {
         CardRead_Draw(read);

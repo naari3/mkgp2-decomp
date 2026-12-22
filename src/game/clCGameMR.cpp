@@ -181,7 +181,6 @@ void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);
 void RankingTable_Init(void *ctx);
 extern void SceneDrawList_Reset();
-void SetActiveCamera(int idx, void *cam);
 void SetPlayerCarObject(void *car);
 void SetResourceLoadingFlag(int flag);
 extern void VfxSlotMgr_Shutdown();
@@ -583,6 +582,7 @@ struct JointSet {
 };
 #include "game/types/clSea.h"
 #include "game/types/clRipple.h"
+#include "game/BootDispatcher.h"
 
 /*
  * clCGameMR::clCGameMR: the mode's constructor. The goal-line constructor takes

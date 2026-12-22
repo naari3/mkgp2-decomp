@@ -1,4 +1,6 @@
 #ifdef __MWERKS__
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
 #include "libc/stddef.h"
 #else
 #include <stddef.h>
@@ -101,7 +103,6 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 }
 extern "C" {
 extern int g_gameMode;
-void SpriteAnim_Draw(Sprite *s);
 void SpriteHandle_DrawOnce(void *ctrl, int layer);
 }
 #include "game/clFlowCourse_Update_private.h"
@@ -182,7 +183,6 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-void RumbleUpdate();
 #ifdef __MWERKS__
 void CourseRows_SetState(clFlowCourse *, int, int);
 void CourseRows_Advance(clFlowCourse *, int);
@@ -191,27 +191,22 @@ static inline void CourseRows_SetState(clFlowCourse *a0, int a1, int a2) { ((voi
 static inline void CourseRows_Advance(clFlowCourse *a0, int a1) { ((void (*)(clFlowCourse *, int))&course_rows::CourseRows_Advance)(a0, a1); }
 #endif
 #ifdef __MWERKS__
-void Sprite_SetAnimParam(Sprite *, int, short);
 #else /* this namespace declares Sprite_SetAnimParam with other types: a view of the same object */
 static inline void Sprite_SetAnimParam(Sprite * a0, int a1, short a2) { ((void (*)(Sprite *, int, short))&course_rows::Sprite_SetAnimParam)(a0, a1, a2); }
 #endif
 #ifdef __MWERKS__
-void Sprite_SetupAnim(Sprite *, int, int, int);
 #else /* this namespace declares Sprite_SetupAnim with other types: a view of the same object */
 static inline void Sprite_SetupAnim(Sprite * a0, int a1, int a2, int a3) { ((void (*)(Sprite *, int, int, int))&course_rows::Sprite_SetupAnim)(a0, a1, a2, a3); }
 #endif
 #ifdef __MWERKS__
-unsigned char Sprite_AdvanceAnim(Sprite *, float);
 #else /* this namespace declares Sprite_AdvanceAnim with other types: a view of the same object */
 static inline unsigned char Sprite_AdvanceAnim(Sprite * a0, float a1) { return (unsigned char)((unsigned char (*)(Sprite *, float))&course_rows::Sprite_AdvanceAnim)(a0, a1); }
 #endif
 #ifdef __MWERKS__
-void SpriteAnim_Preload(Sprite *);
 #else /* this namespace declares SpriteAnim_Preload with other types: a view of the same object */
 static inline void SpriteAnim_Preload(Sprite * a0) { ((void (*)(Sprite *))&course_rows::SpriteAnim_Preload)(a0); }
 #endif
 #ifdef __MWERKS__
-void SpriteAnim_SetFlag(Sprite *, int);
 #else /* this namespace declares SpriteAnim_SetFlag with other types: a view of the same object */
 static inline void SpriteAnim_SetFlag(Sprite * a0, int a1) { ((void (*)(Sprite *, int))&course_rows::SpriteAnim_SetFlag)(a0, a1); }
 #endif
@@ -221,13 +216,11 @@ void ResCtrl_Clear(ResCtrl *);
 static inline void ResCtrl_Clear(ResCtrl * a0) { ((void (*)(ResCtrl *))&course_sel::ResCtrl_Clear)(a0); }
 #endif
 short GetCourseShortIdByCupAndMirror(int, int);
-void SetRumbleOutput(int, int);
 void PlaySelectChangeSE();
 void PlayDecideSE();
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 void FlowTimer_Set(float);
-void SetRumbleMode(int, int, int);
 CourseSelectEntry *GetCourseSelectEntry(int);
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
@@ -321,17 +314,13 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
 extern int g_syncCupId;
-void DestroyRumbleController();
 void FlowTimer_Set(float);
 void SetReverseRoundFlag(int);
 void FlowGuide_Close();
-void SpriteSystem_ReleaseResources();
-void SpriteSystem_EnsureInit();
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
 void PreloadResource(int);
 void SetSyncTarget(int);
-short *SpriteAnim_FindParam(Sprite *, int);
 #ifdef __MWERKS__
 void ResCtrl_Clear(ResCtrl *);
 #else /* declared above as ResCtrl_Clear(void *): a view of the same function */
@@ -341,7 +330,6 @@ short GetCourseShortIdByCupAndMirror(int, int);
 int FlowGuide_Open(int);
 void InitBGM();
 int SetupBgSprites(unsigned char);
-void InitRumbleController(int);
 }
 
 static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {

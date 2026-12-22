@@ -7,6 +7,8 @@
 #include "game/types/CameraView.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern float BuildOrientationFromYaw(float a);
@@ -145,10 +147,6 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
@@ -167,7 +165,6 @@ extern void Vec3_Add_DestFirst(void *, void *, void *);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
-extern int g_ccClass;
 
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 {

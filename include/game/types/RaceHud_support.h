@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_RACEHUD_SUPPORT_H
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
+#include "game/Rumble.h"
+
 #include "game/misc3d/Draw2D.h"
 
 #include "game/types/PlayerData.h"
@@ -50,7 +52,6 @@ void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
 extern int g_gameMode;
 void SpritePairOwner_Draw(void *p);
-void RumbleUpdate(void);
 float Saturate_Double(float v, float lo, float hi);
 void *StrPcb_GetInstance(void);
 void StrPcb_SetStatusBits(void *p, int bits, int flag);

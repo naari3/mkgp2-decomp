@@ -11,6 +11,7 @@ C_REGION_END
 #include "game/types/SceneCamera.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
+#include "game/clGameMain.h"
 
 struct ISESlotOwner {
     unsigned char pad00[0x18];
@@ -33,7 +34,6 @@ struct BtScene {
 extern "C" {
 extern unsigned char g_taFirstFrameDone;
 extern int g_cupId;
-extern void *g_carObjects[];
 extern void *g_taGhostCar;
 extern void *g_taSound;
 extern void *g_drawManager;

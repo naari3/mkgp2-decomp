@@ -1,5 +1,7 @@
 #ifndef GAME_FLASHFX_RESCUE_H
 #define GAME_FLASHFX_RESCUE_H
+
+#include "game/sprite/Sprite.h"
 /*
  * 0x80219FF4..0x8021A430: fading two-sprite flash (singleton g_flashFx).
  */
@@ -11,11 +13,6 @@ static const int sFlashBodyRes[4] = { 407, 409, 408, 0 };
 
 extern "C" {
 extern int g_gameMode;
-void Sprite_SetupAnim(Sprite *s, int res, int a, int b);
-void SpriteAnim_SetFlag(Sprite *s, int loop);
-unsigned char SpriteAnim_IsPlaying(Sprite *s);
-void SpriteAnim_Draw(Sprite *s);
-void Sprite_AdvanceAnim(Sprite *s, float step);
 }
 
 struct FlashFx {

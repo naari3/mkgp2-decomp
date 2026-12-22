@@ -19,9 +19,7 @@ struct RankLog;
 extern "C" {
 extern InputState *g_pInputState;
 extern RankLog *g_rankLog;
-extern int g_raceCounter;
 extern int g_cc150RaceCount;
-extern int g_ccClass;
 void FlowPanel_Update(FlowPanel *self, int pressed);
 void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
@@ -39,6 +37,7 @@ static inline RankLog *GetRankLog() {
 
 #include "game/types/clSceneInterface.h"
 #include "game/RankLog.h"
+#include "game/clGame.h"
 
 struct clCSSceneNextRaceGP : clSceneInterface {
     int state;

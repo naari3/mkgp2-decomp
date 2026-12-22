@@ -13,8 +13,6 @@ extern const char *g_challengeMapFile;
 extern const char *g_challengeDemoRLPlayerJoint;
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
 void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
-void ItemEffectBus_TickTornadoCooldown(void *bus);
-void ItemEffectBus_SnapshotAndFullReset(void *bus);
 }
 
 extern "C" {
@@ -26,6 +24,7 @@ const char *g_roboMarioWFile = "robo_mario_w.dat";
 
 #include "game/types/clCGameDemoRB.h"
 #include "game/MiniGame.h"
+#include "game/ItemEffectBus.h"
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {

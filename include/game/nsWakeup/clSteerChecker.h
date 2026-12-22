@@ -20,7 +20,7 @@ extern "C" void CardTaskWelcome_DrawStatus(WelcomeObject *) {
     if (!StrPcb_GetCommErrorFlag(pcb)) {
         CardDrawWelcome(0xC0);
         const char *error = StrPcb_GetErrorCodeString(pcb);
-        TexMgr_DrawText_Format_Variant2(0, 308.0f, 296.0f, lbl_806D3338,
+        TexMgr_DrawText_Format_Variant2(0, 308.0f, 296.0f, "%c%c%c",
             error[0], error[1], error[2]);
     } else CardDrawWelcome(0x100);
     CardDrawFrame();
@@ -97,7 +97,7 @@ inline void nsWakeup::clSteerChecker::Draw() {
             if (!StrPcb_GetCommErrorFlag(pcb)) {
                 CardDrawWelcome(0xC0);
                 const char *error = StrPcb_GetErrorCodeString(pcb);
-                TexMgr_DrawText_Format_Variant2(0,308.0f,296.0f,lbl_806D3338,
+                TexMgr_DrawText_Format_Variant2(0,308.0f,296.0f,"%c%c%c",
                     error[0],error[1],error[2]);
             } else CardDrawWelcome(0x100);
             CardDrawFrame();

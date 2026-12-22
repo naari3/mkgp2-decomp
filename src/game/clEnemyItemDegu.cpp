@@ -10,11 +10,7 @@ void operator delete(void *) throw();
 extern "C" {
 void *GetRaceContextPtr();
 RaceSlot *RaceContextSlot_GetIfAlive(void *, int);
-extern int g_gameMode;
-extern unsigned char g_isCommHost;
 int g_deguItemIndex;
-void AIItemSlot_SetItemTarget(int, int);
-int AIItemSlot_GetItemTarget(int);
 int GetAnimState(void *);
 unsigned char RenderObj_UseItem(void *, int, int);
 void *KartDriver_GetJObjRootIfReady(void *);
@@ -28,6 +24,8 @@ int KartItem_CancelIfNotForced(int);
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/types/clEnemyItemDegu.h"
 #include "game/clNormal3D.h"
+#include "game/AIItemSlot.h"
+#include "game/clGame.h"
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
     kart = (KartDriver *)o; x8=a; xC=b; x10=c;
     targetId=-1; pendingItem=0; state=0; grantedItem=0; cooldown=0;

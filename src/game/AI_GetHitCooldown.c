@@ -1,11 +1,8 @@
 #include "game/types/KartCond.h"
 
 #include "game/types/HitCooldownEntry.h"
+#include "game/clGame.h"
 
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_ccClass;
-extern int g_roundIndex;
 extern int g_aiHitCooldownCount;
 extern HitCooldownEntry g_aiHitCooldownTable[];
 

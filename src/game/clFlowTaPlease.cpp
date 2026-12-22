@@ -1,3 +1,5 @@
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clFlowTaPlease.h"
 
@@ -6,26 +8,21 @@
 extern "C" {
 extern C8Input *g_pInputState;
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
-void Sprite_CreateWithParams(C8ParamSprite *,int,int,float,float,float,float,float,float);
 void SetSyncTarget(int);
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int,int);
 
-short *SpriteAnim_FindParam(Sprite *,int);
-void Sprite_SetAnimParam(Sprite *,short,short);
 float TaRecord_GetTime_Current(int);
-void SpriteAnim_Preload(Sprite *);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *,float,float);
 void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *,float,float);
 float Course_GetRecordCursorX(int,int);
-void InitRumbleController(int);
 }
 inline C8Input *C8GetInput() { return SINGLETON_INSTANCE(g_pInputState); }
 inline C8ParamSprite::C8ParamSprite(int resource,int mode) {
     float pos=394.0f;
     float scale=1.0f;
     float alpha=0.0f;
-    Sprite_CreateWithParams(this,resource,mode,pos,pos,scale,scale,alpha,alpha);
+    Sprite_CreateWithParams((Sprite *)this,resource,mode,pos,pos,scale,scale,alpha,alpha);
 }
 inline C8SpriteBox::C8SpriteBox() {
     enabled=0; mode=0; timer=0;
@@ -35,12 +32,10 @@ inline C8SpriteBox::C8SpriteBox() {
 #include "game/GpPleaseUpdate_private.h"
 #include "game/clFlow.h"
 extern "C" {
-void SpriteAnim_Draw(void *);
 void SpritePairOwner_Draw(void *);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
-void DestroyRumbleController();
 void PcbSlot_ResetScratchAreas();
 void CommBroadcast_ClearTable();
 }
@@ -345,11 +340,7 @@ clFlowTaPlease::~clFlowTaPlease() {
 }
 
 extern "C" {
-void RumbleUpdate();
-void SpriteAnim_Sample(void *, int, float *);
-void Sprite_AdvanceAnim(void *, float);
 void SpritePairOwner_Tick(void *);
-void SetRumbleOutput(int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
@@ -385,13 +376,13 @@ int clFlowTaPlease::Update() {
     clFlowTaPlease *self = this;
     float pos[12]; // Complete 0x30-byte sprite node record.
     RumbleUpdate();
-    SpriteAnim_Sample(self->sprite, *self->params[0], pos);
+    SpriteAnim_Sample(self->sprite, (int)(*self->params[0]), (SpriteAnimSample *)pos);
     TexMgr_SetPos(self->text, pos[0], pos[1]);
-    SpriteAnim_Sample(self->sprite, *self->params[1], pos);
+    SpriteAnim_Sample(self->sprite, (int)(*self->params[1]), (SpriteAnimSample *)pos);
     TexMgr_SetPos(self->texts[0], pos[0], pos[1]);
-    SpriteAnim_Sample(self->sprite, *self->params[2], pos);
+    SpriteAnim_Sample(self->sprite, (int)(*self->params[2]), (SpriteAnimSample *)pos);
     TexMgr_SetPos(self->texts[1], pos[0], pos[1]);
-    SpriteAnim_Sample(self->sprite, *self->params[3], pos);
+    SpriteAnim_Sample(self->sprite, (int)(*self->params[3]), (SpriteAnimSample *)pos);
     TexMgr_SetPos(self->texts[2], pos[0], pos[1]);
     Sprite_AdvanceAnim(self->sprite, 0.0165f);
     SpritePairOwner_Tick(self->prompt.p);
@@ -407,7 +398,7 @@ int clFlowTaPlease::Update() {
                 badge->mode = 0;
             }
         }
-        Sprite_AdvanceAnim(badge->sprite, 0.0165f);
+        Sprite_AdvanceAnim((Sprite *)badge->sprite, 0.0165f);
     }
     if (self->selection != -1) return self->selection;
     UpdateFade(self);
@@ -429,7 +420,7 @@ void clFlowTaPlease::Draw()
     SpriteAnim_Draw(self->sprite);
     SpritePairOwner_Draw(self->prompt.p);
     if (self->box.p->enabled) {
-        SpriteAnim_Draw(self->box.p->sprite);
+        SpriteAnim_Draw((Sprite *)self->box.p->sprite);
     }
     mgr = TextRenderer_GetInstance();
     TextRenderer_Draw(mgr, self->text, 5);

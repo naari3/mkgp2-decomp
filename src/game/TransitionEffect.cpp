@@ -113,9 +113,9 @@ void Object_SetColorRGBA(void *, int, float, float, float, float);
 void JObjTree_TranslateAndMul(void *, float, float, int);
 void Object_RenderJObjTree(void *, int);
 GXTexObj *BackupBuffer_InitAsTexture();
-float Saturate_Double(float, float, float);
 }
 #include "game/types/TransitionTextureVertex.h"
+#include "game/StrPcbDevice.h"
 
 static inline void ScreenProjection(Mtx44 projection)
 {

@@ -36,6 +36,9 @@
 #include "game/types/AnimEntry.h"
 #include "game/Item.h"
 #include "game/BootDispatcher.h"
+#include "game/ItemEffectBus.h"
+#include "game/SpriteSlot.h"
+#include "game/clGame.h"
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
  * of TwinSpriteOverlay and the chara pop joint names. */
@@ -155,18 +158,12 @@ typedef struct ItemPoolObject {
 } ItemPoolObject;
 extern ItemPoolObject *ItemObject_AllocFromPool(void (*update)(ItemPoolObject *));
 extern void CharaPop12_Update();
-extern void SpriteSlot_InitNonLoop(void *slot, int id);
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
 #define SpriteSlot_SetTransform_ByValue__CharaPop12_Update(arg0_, arg1_, arg2_, arg3_) { extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale); SpriteSlot_SetTransform(arg0_, arg1_, arg2_, arg3_); }
 #else
 static inline void SpriteSlot_SetTransform_ByValue__CharaPop12_Update(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #endif
-extern void SpriteSlot_TickAnim(void *slot);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int on);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int flag, int hide);
-extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -177,7 +174,6 @@ static inline void Mtx44_Translate_ByValue__CharaPop12_Update(float dst[4][4], f
 #endif
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
     if (*t != 0) {
@@ -259,10 +255,6 @@ typedef struct CarrotItemEffect {
     unsigned char pad100[0x188 - 0x100];
     KartDriver *driver;         /* 0x188 */
 } CarrotItemEffect;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float frame);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int n, int visible);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
-extern void ItemEffectBus_ClearMask(ItemEffectBus *bus, unsigned long long mask);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -404,10 +396,7 @@ typedef struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 } Carrots;
-extern int g_gameMode;
-extern unsigned char g_namCamFlag;
 extern PlayerData g_playerData;
-extern void SpriteSlot_InitNonLoop(void *slot, int res);
 extern int FaceEffect_GetNameRes(int character, int set, int alt);
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
@@ -577,8 +566,6 @@ extern float g_risingTextAccel;        /* 0.4 accel */
 extern float g_risingTextBoostGrowth;        /* 1.5 boost growth */
 extern float g_risingTextMaxScale;        /* 15.0 max scale */
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
-extern void SpriteSlot_InitLoop(void *slot, int id);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
 #define SpriteSlot_SetTransform_ByValue__RisingTextSprite_Update(arg0_, arg1_, arg2_, arg3_) { extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale); SpriteSlot_SetTransform(arg0_, arg1_, arg2_, arg3_); }

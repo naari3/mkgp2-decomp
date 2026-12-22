@@ -2,12 +2,13 @@
  * The credit counter HUD @ 0x80218B5C..0x80218F40: draw, update, the
  * active slot setter, destructor, constructor and the resource preload.
  */
+#include "game/sprite/Sprite.h"
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"
 #include "game/SpriteHandle.h"
+#include "game/CreditMgr.h"
 
 extern "C" {
-extern void SpriteAnim_Draw(Sprite *);
 
 void CreditHud_Draw(CreditHud *self) {
     SpriteAnim_Draw(self->sprite.p);
@@ -19,9 +20,6 @@ int g_creditHudMode;
 int g_creditHudSlot;
 extern BackupData g_backupData;
 unsigned int CreditMgr_PollAcceptor(void);
-int CreditMgr_GetCoinCount(int slot, int mode);
-int CreditMgr_GetCoinsPerCredit(int mode);
-void Sprite_AdvanceAnim(Sprite *s, float step);
 }
 
 void CreditHud::Update() {
@@ -69,9 +67,6 @@ extern "C" void CreditHud_SetActiveSlot(int value) {
     g_creditHudSlot = value;
 }
 
-extern "C" {
-short *SpriteAnim_FindParam(Sprite *s, int id);
-}
 
 CreditHud::~CreditHud() {
     ReleaseResource(0x46);

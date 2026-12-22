@@ -14,11 +14,11 @@ void operator delete(void *p) throw();
 #include "game/types/clLensFlare.h"
 
 #include "game/types/clDNLensflare.h"
+#include "game/clGame.h"
 
 struct KartDriver;
 
 extern "C" {
-extern KartDriver *g_playerRenderObj;
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 }
 

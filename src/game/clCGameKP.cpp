@@ -87,8 +87,6 @@ extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 extern unsigned char IsCardValid(void);
 extern unsigned char IsRaceStarted(void);
-extern void ItemEffectBus_ApplyItemEventClear(void *, int);
-extern void ItemEffectBus_ApplyItemEventSet(void *, int, int);
 extern void ItemEffectBus_SnapshotAndFullReset(void *);
 extern void ItemEffectBus_TickTornadoCooldown(void *);
 extern void ItemObjectManager_PerFrameUpdate(void *);
@@ -114,11 +112,6 @@ extern void SoundMgr_PlaySE(int);
 extern void SoundObj_PlaySE(void *, int);
 extern void SoundObj_PlaySE_Direct(void *, int);
 extern void SoundVolumePan_Update(void *);
-extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
-extern void TornadoEffect_ApplyItemVisual_Secondary(void *, int, int);
-extern void TornadoEffect_ClearFlagC0AndSetC4(void *, float);
-extern void TornadoEffect_SetFlagC0(void *);
-extern void TornadoEffect_Tick(void *, int);
 extern void TransitionEffect_Tick(CoinVObj *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
@@ -219,8 +212,6 @@ struct CoinStrPcb {
 };
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
-void TireEffect_ResetSpin(void *o, float a, float b);
-void TornadoEffect_SetColorPairC8CC(void *o, int a, int b);
 void TransitionEffect_GetOrCreate(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
@@ -915,6 +906,8 @@ struct KPRival {
 #include "game/types/EffectHandle.h"
 #include "game/types/CastleDebris.h"
 #include "game/types/DemoVfx.h"
+#include "game/ItemEffectBus.h"
+#include "game/TornadoEffect.h"
 
 
 

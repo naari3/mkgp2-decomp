@@ -6,6 +6,8 @@
 #include "game/types/CameraView.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 typedef float Mtx44[4][4];
 
@@ -317,14 +319,10 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float speedCap, float range);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -338,7 +336,6 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern float Vec3_ToYaw(void *v);
 extern const Vec g_bossGaragaHeldOffset;
 extern const Vec g_bossGaragaHeldRotation;
-extern int g_ccClass;
 
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {

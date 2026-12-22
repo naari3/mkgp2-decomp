@@ -7,14 +7,14 @@
 
 extern void SoundHeap_Free();
 extern void SoundHeap_Alloc();
-extern char clFlowCard_rodata_80399F28[];
-extern char clFlowCard_rodata_80399FA0[];
-extern char clFlowCard_rodata_8039A018[];
-extern char clFlowCard_rodata_8039A090[];
-extern char clFlowCard_rodata_8039A108[];
-extern char clFlowCard_rodata_8039A180[];
-extern char clFlowCard_rodata_8039A1F8[];
-extern char clFlowCard_rodata_8039A270[];
+extern char g_flowCardKeysHiragana[];
+extern char g_flowCardKeysHiraganaDakuten[];
+extern char g_flowCardKeysHiraganaHandakuten[];
+extern char g_flowCardKeysKatakana[];
+extern char g_flowCardKeysKatakanaDakuten[];
+extern char g_flowCardKeysKatakanaHandakuten[];
+extern char g_flowCardKeysUpper[];
+extern char g_flowCardKeysLower[];
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
@@ -102,21 +102,21 @@ const lbl_806D99DC_Pool lbl_806D99DC = {
 const lbl_806D99E4_Pool lbl_806D99E4 = {
     "ＲＥＤ"
 };
-unsigned short * const lbl_806D99EC = (unsigned short *)&clFlowCard_rodata_80399F28;
-unsigned short * const lbl_806D99F0 = (unsigned short *)&clFlowCard_rodata_80399FA0;
-unsigned short * const lbl_806D99F4 = (unsigned short *)&clFlowCard_rodata_8039A018;
-unsigned short * const lbl_806D99F8 = (unsigned short *)&clFlowCard_rodata_8039A090;
-unsigned short * const lbl_806D99FC = (unsigned short *)&clFlowCard_rodata_8039A108;
-unsigned short * const lbl_806D9A00 = (unsigned short *)&clFlowCard_rodata_8039A180;
-unsigned short * const lbl_806D9A04 = (unsigned short *)&clFlowCard_rodata_8039A1F8;
-unsigned short * const lbl_806D9A08 = (unsigned short *)&clFlowCard_rodata_8039A270;
-const float lbl_806D9A0C[2] = {
+unsigned short * const g_flowCardKeysHiraganaPtr = (unsigned short *)&g_flowCardKeysHiragana;
+unsigned short * const g_flowCardKeysHiraganaDakutenPtr = (unsigned short *)&g_flowCardKeysHiraganaDakuten;
+unsigned short * const g_flowCardKeysHiraganaHandakutenPtr = (unsigned short *)&g_flowCardKeysHiraganaHandakuten;
+unsigned short * const g_flowCardKeysKatakanaPtr = (unsigned short *)&g_flowCardKeysKatakana;
+unsigned short * const g_flowCardKeysKatakanaDakutenPtr = (unsigned short *)&g_flowCardKeysKatakanaDakuten;
+unsigned short * const g_flowCardKeysKatakanaHandakutenPtr = (unsigned short *)&g_flowCardKeysKatakanaHandakuten;
+unsigned short * const g_flowCardKeysUpperPtr = (unsigned short *)&g_flowCardKeysUpper;
+unsigned short * const g_flowCardKeysLowerPtr = (unsigned short *)&g_flowCardKeysLower;
+const float g_cardEntryCaptionScale[2] = {
     0.8f, 0.65f
 };
-const float lbl_806D9A14[2] = {
+const float g_cardEntryCaptionX[2] = {
     3.4e+02f, 392.0f
 };
-const float lbl_806D9A1C[2] = {
+const float g_cardEntryCaptionSpacing[2] = {
     -4.0f, -2.5f
 };
 const float lbl_806D9A24 = 6.4e+02f;

@@ -7,6 +7,7 @@
  * GetCourseDataPtr() returns, the clGameMain vtable and the per-player slot
  * tables. kRaceParamsTable comes right after the vtable in .data, so it is
  * not this unit's (RaceScene_RenderPass.cpp, the next unit, defines it). */
+#include "game/sprite/Sprite.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/GameModeBase_private.h"
@@ -28,7 +29,6 @@ struct GMPlayerRecord;
 
 extern "C" {
 extern void CardRegister_Session_Tick(void);
-extern void SprSlot_ClearAll(void);
 extern void RankLog_UpdatePerFrame(void *);
 extern void *g_rankLog;
 extern int g_objCollChecker;
@@ -36,8 +36,6 @@ extern void Backup_PublishShadowCopy_Inline(void);
 extern void ZoneTable_Destroy(void);
 extern void HSD_FObjForceLinearInterp(int);
 extern PlayerData g_playerData;
-extern int g_cupId;
-extern int g_gameMode;
 extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
@@ -49,7 +47,6 @@ extern void *DrawManager_GetOrCreate(void);
 extern void PlayStats_AccumulateCcClassPlay(void);
 extern void PlayStats_AccumulatePlayTime(int);
 extern void ZoneTable_Create(void);
-extern KartDriver *CarObject_GetRenderObj(void *);
 extern void *g_courseData;
 extern void *CourseData_GetDefaultPathKey(void *);
 }
@@ -80,6 +77,8 @@ int g_sceneTransitionTimer = -1;
 #include "game/types/clGameBattle.h"
 #include "game/types/clGameTimeAttack.h"
 #include "game/types/clGameSingle.h"
+#include "game/auto_ONKARTHIT_block.h"
+#include "game/clGame.h"
 
 class clGameMain : public clJobRunner {
 public:

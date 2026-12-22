@@ -2998,6 +2998,11 @@ sits in front of the first function's own constants is a dropped function.
   r3,r3,1`, then `lbz 443(r3)`. GC/2.6 (also C++ with -inline deferred)
   unrolls the plain loop to `lbz 442..449(r3)` (32 of 56 lines off). A 2.6
   form of that loop would let the three units merge.
+  The .sdata2 pool 0x806DA080..0x806DA120 says the same: PlayerData's
+  table names (VERSION, COUNTRY, ... MISS-GP) come first and
+  PlayerDataCard's code literals ("MKA", "%c", "\n") after them, which is
+  one file's parse-then-generate order; as separate units PlayerDataCard's
+  literals would come first (own_pool: "order of literals").
 - CardCreate_Page.cpp code strings (12-22, lane 2): the 22 functions that
   addressed `lbl_8030E598 + off` run from CardRW_ErrorDisplay to
   SystemInfo_UI, so the order problem was not a TU boundary. All 219 offsets
@@ -3020,6 +3025,63 @@ sits in front of the first function's own constants is a dropped function.
   and speed_curves.h keep the pool, but FlashFadeOverlay then reads
   sSharedUnusedVecs off its own symbol (+0, +4, ...) instead of the pool
   base (+0x80, ...): 18 lines.
+- CardCreate_Page.cpp is a `-inline deferred,noauto` file (lane 2, 12-22
+  evening). Its .sdata2 pool (0x806D2C70..0x806D2EA0) opens with the data
+  tables' strings, then MIRROR/PHOTO and the {5, 0} pair (CameraTest and
+  SpeakerTest locals), then the day and model names (ClockSetting and
+  SystemInfo locals), and only then the code literals from ErrorDisplay on.
+  Local initialiser templates are made at parse time in deferred mode and
+  the code literals at generation, so this is the parse order of a source
+  written last function first. With the functions moved to the end in
+  reverse order (prototypes left in place, each C function in its own
+  `#pragma cplusplus off` + C_REGION), the four templates are plain local
+  initialisers again, the pool is the unit's own and all 90 labels are
+  literals; the .rodata day/variant templates come before the RTTI names
+  as in the target, the clTestMode base list before the jump tables
+  (tools/data_order.json no longer lists the unit), and the named RTTI
+  copies are gone. As named file-scope copies the templates had kept the
+  pool order but SpeakerTest's copy was scheduled above `stmw`. The status
+  line "   %02d ..." still needs a FAKEMATCH: under deferred a static is
+  placed at parse time, ahead of every code literal, so a never-called
+  routine right after ErrorDisplay prints it (the linker drops it, its
+  extab entry too). Remapping the json: extab keys by owning function
+  (extabindex relocations), .data objects by size and order.
+- csSceneCoinMilage.cpp owns its .sdata2 (12-22, lane 2): the pool opens
+  with 0.0, 1.0, 1/30 ahead of every literal of the scene, which no
+  function here makes first; a FAKEMATCH never-called fade start
+  (`track->Set(0.0f, 1.0f, 0.033333335f)`, defined last so -inline
+  deferred generates it first) stands in, and OWN_POOL_DROP_WEAK=1 skips
+  the weak std::sqrtf statics. clFlowBtPlease's pool (0x806D9F70) has the
+  same 0, 1, 1/30, 30, double head (its Update's fade start and timer)
+  but its Draw is generated first and our build makes clPlayerPlate's
+  1.0/0.0165 there; not landed. Stale build/GNLJ82/asm/game/*.s of
+  removed units (anon_801D286C, ranking_display, GpPleaseInit, ...) made
+  own_pool --list call these pools shared: delete them first.
+  clFlowEntryBT (0x806DACA8, not landed): 320, 240, 1.0 sit between Draw's
+  6.0 and Update's literals although .text is Step, Draw, Update, dtor,
+  ctor and the ctor's Sprite(…, 320, 240, 1, 1, 0, 1) would bring 0.0
+  along; another dropped routine, left alone (11 labels are not worth a
+  FAKEMATCH).
+  clFlowGpPlease (0x806D9E20, not landed): with the weak sqrtf statics
+  dropped the whole pool matches except the tail, where the target has
+  255 before 640/480, all three only in clFilterNode::Draw
+  (FlowGpPleaseNodes.h). Computing the alpha before SetSize gives the
+  pool but changes the code; SetSize(640, 480) as ints changes nothing.
+  NamCamFlow (0x806DA570..0x806DA600, not landed; the rest of that
+  autodata file is clEzTop's): the two float pairs at the head are
+  `static const float[2]` positions and come out right, but 100.75, 38,
+  243.25 and 202 are read as floats and converted at run time
+  (`(int)lbl - width`), so as literals they fold away; they sit mid-pool,
+  where a named object cannot go under -inline deferred.
+- Sci2Card.cpp owns its .sdata2 (0x806D2EB8..F8): the singleton pointer
+  first, then the two doubles Sci2Port's inline constructor turns into
+  bytes at run time (lfd + fctiwz), then "NONE".."Disable" as literals.
+  As literals, or as const objects whose value the constructor can see,
+  the doubles are folded into byte stores; declared `extern const double`
+  with no value ahead of the header and defined after the pointer, they
+  stay loads and land in place. After moving the split, delete the stale
+  build/GNLJ82/src/game/Sci2Card.o: postprocess_sdata2 had renamed its
+  literals to the old autodata labels (undefined at link).
 - CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
   CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
   debug strings off the unit's first .rodata object (+0x2228), and the
@@ -3899,15 +3961,11 @@ where the source needs an object (KartMovement `*(const volatile float
     the target has RenderDigits' 0.5/1.6/612/443/559/427 before
     UpdateDisplaySpeed's 1.08/15/0/double although UpdateDisplaySpeed comes
     first in .text (with or without its `#pragma auto_inline off`).
-  - CardTaskManager_RenderOverlay.cpp: own_pool cannot rewrite the one-line
-    `extern "C" { ...; extern const char a[5],b[3],...; }` block (compile
-    error); split into one declaration per line it runs. Then only the
-    first entries differ: the target pools the spinner "|\-/" before the
-    612/444 and "%c" of the same call; hoisting the character into a local
-    does not change it.
-  - Sci2Card.cpp: the run opens with lbl_806D2EB8, a 4-byte `Sci2Card
-    *const` object (the singleton pointer, written through a cast), so the
-    unit needs that object defined first; own_pool only handles literals.
+  - CardTaskManager_RenderOverlay.cpp and Sci2Card.cpp: solved 12-22
+    (lane 2). The spinner "|\-/" is a function-local static (placed at
+    parse time under -inline deferred) and the run really opens at
+    0x806D3290 with the .data tables' names; Sci2Card defines its pointer
+    and two doubles by name, see the Sci2Card note further up.
   - CardSaveData_Parser.c: 0x806D3440..0x806D34A4 are field-name strings
     that CardUnpackLegacy.cpp's tables take the address of (the same shape
     as PlayerDataCard), plus an 8-byte 4byte object at 0x806D349C.
@@ -3975,6 +4033,26 @@ means one file:
   first and the __sinit still loads them. Then the target has 1.0 before
   DrawError's 640 / 480 / 320 / 240 although Show(320, 240, 1.0) comes after
   SetSize(640, 480); no source reason found.
+- clFlowCard.cpp (not landed, lane 2 12-22): with the eight row pointers
+  defined above the first function and the three caption tables as
+  function-local statics of the CardEntry constructor, the pool head
+  (pointers, 0.8/0.65, 340/392, -4/-2.5) comes out right, and so does the
+  error-panel block (640 .. "E%d") but the rest follows another function
+  order: the target goes on 450, 128, 176, the int-to-float double, 0.05,
+  0.025, pi, 255, 0.25, 0.0165, ..., while this source generates 1.0, -2,
+  0.0165, 193, 450, 346, 454 and the double first. The pool is a record of
+  the original generation order, which differs from this file's. The
+  kNameCheck pointers and std::sqrtf's weak statics also sit in the
+  compiled .sdata2 (the linker drops them).
+  Lead (12-22, lane 2, not tried): tools/extab_order.json's list
+  for the unit is the generation order, and it groups by method across
+  the classes (every *_Draw first, then the Update and Tick functions,
+  the ctors near the end), while .text groups by class (clFlowCard's own
+  six, then CardEntry, CardBuy, NameEntry, CoinWait, CardRead, the
+  helpers). That is the `-sym on` picture (each file's functions in a
+  cloned .text section, see the extab vs .text note): one header per
+  class with in-class (inline) members, compiled -inline deferred, would
+  give both orders, and the pool would follow the extab list.
 - clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
   (a #define alias in a shared header) were not tried.
 - The rest of the shared labels are named globals (g_hudPartMask*,
@@ -4385,6 +4463,52 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   a header's section and something names the function early, the class
   layout explains it (resultscene.cpp). Where nothing visible names it
   early (clItemBoxManager.cpp), no layout tried so far does.
+
+## Inline size limit; resultscene_nm1 and KartMovement order (12-22)
+
+- resultscene_nm1.cpp has no extab_order entry any more. Finish and the
+  whole ChoicePanel are inline functions of
+  `include/game/resultscene_gettitle_panel.h`, the two list destructors are
+  inline in the class (RESULTBUF_INLINE_DTORS), the unit has -sym on. That
+  alone gives the target tables and text except that ChoicePanel_Draw and
+  ~ChoicePanel are inlined into their single callers.
+- How to measure why something is or is not inlined: compile the unit with
+  `-pragma "inline_max_size(N)"` for a row of N and watch the callers'
+  sizes. Each inline function flips at its own N, which is its size before
+  optimisation, with everything it inlines itself counted in. A toy with
+  one more statement per step shows the default limit is 512 for GC/1.3.2,
+  2.0, 2.5, 2.6 and 2.7 (no limit in 1.2.5n and 3.0a3), about 10.6 per
+  `g += ext(v + i) * k;`, and that -O, -opt space, -sym and -inline
+  smart/level do not move it.
+- Measured in resultscene_nm1: the helpers inlined into
+  clCSPartsGetTitle::Update need N >= 359, ChoicePanel_Draw flips near 380
+  as raw member stores and near 455 written with ResCtrl's SetSize, Show
+  and SetColor (same code), ~ChoicePanel near 392. begin()/end() on
+  ResultBuf added about 20 to both, an end() built from begin() + size()
+  another 20, all with unchanged code. So the original's bodies were
+  simply larger than 512 through inline members we do not have; the unit
+  carries `inline_max_size(360)` as a marked fakematch instead of invented
+  accessor layers.
+- Function templates do not behave like this: the same functions as
+  `template <class P>` are never inlined (good) but are generated at the
+  end of the unit, after every plain function, not behind their first
+  user.
+- `-inline level=1` / `level=2` (same as `#pragma inline_depth`) also kept
+  one or both out of line but cut Update's helpers.
+- KartMovement.cpp, not solved (entry stays): after
+  KartMovement_PhysicsStep the target tables come in the reverse of the
+  order in which PhysicsStep first names the helpers, depth first
+  (SpeedCurve_UpdateSpeedCap with LookupFromProgress/CatmullRomInverse and
+  LookupFromSpeed/CatmullRom, again reversed inside UpdateSpeedCap, then
+  Car_Vec3Length, Car_Mtx44PreRotateY, Car_Vec3Normalize; the frameless
+  Car_Vec3CrossInPlace and Car_Mtx44TransformPoint have no table), then
+  Dtor, Init and ~CarTrivial, while the text is in source order by group
+  (vector, matrix, speed curve, curve). Toys: header inline functions kept
+  out of line (-inline off, dont_inline) are generated behind their user in
+  the order named, first to last, in every compiler version, deferred or
+  not, so that form gives the wrong order; functions declared inline and
+  defined after their users come in definition order. What produces a
+  last-named-first order is not known.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -4945,3 +5069,15 @@ same shape in a unit compiled by the same compiler that matches naturally.
   the tables are addressed with lis/addi, not from the anchor, when Construct
   only sees an `extern` or tentative declaration (8 bytes longer). The C++
   form `int modes[3] = {count, b, c}` does not compile as C. Kept the view.
+
+## A clean build without the MSL headers skips 10 units
+
+configure.py builds the `MslObject` units (clCSSceneAccoladeTA, clFlowCard,
+csSceneCoinMilage, clMnPopup, ...) only when `build/msl_cw25` exists; without
+it they are not compiled at all, so `rm -rf build/GNLJ82/src` plus a build
+can still give ea30f3b1 while main fails for everyone who has the headers.
+Before landing a header change, unpack the headers
+(`tar xzf /mnt/project-files/msl_cw25.tar.gz -C build`, or
+`python3 -I tools/fetch_msl.py`), rerun configure, and check that
+`ninja -t targets all | grep clFlowCard.o` lists the unit. Draw2D.h broke
+main this way (fixed by 9498af9a3).

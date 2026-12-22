@@ -1,3 +1,5 @@
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
 #include "game/types/PlayerData.h"
 /* clFlowKart owns its methods, lookup tables and compiler-generated RTTI.
  * Deferred generation requires definitions in reverse target-address order.
@@ -76,25 +78,23 @@ void TexMgr_SetTexture(TextManager*, const char*, ...);
 void TexMgr_SetPos(TextManager*, float, float);
 int isJapanese();
 int GetCoinMilage(PlayerData *);
-unsigned char InitRumbleController(unsigned char);
 void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);
-void SetRumbleMode(int,int,int);
 void SetKartVariant(int);
 void PlayDecideSE();
 unsigned char IsCardValid();
-void Sprite_Destroy(Sprite*, int);
-void Sprite_SetAnimParam(Sprite*, short, short);
-void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
+
+
+void SpriteHandle_DrawAllLayersThunk2();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
-void SprSlot_Create(int,int,int,int,int); void SprSlot_SetPos(float,float); void SprSlot_Commit();
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int); void SpriteAnim_Draw(void*);
-void RumbleUpdate(); void SetRumbleOutput(unsigned int,unsigned char);
+
+void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int);
+
 void PlaySelectChangeSE(); int FlowGuide_Close(); int FlowCaption_Close(short);
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
-int Sprite_AdvanceAnim(Sprite*,float);
-void DestroyRumbleController(); void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
+
+void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
 }
 static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }

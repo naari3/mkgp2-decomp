@@ -57,9 +57,8 @@ C_REGION_END
 #include "game/types/ResCtrl.h"
 #include "game/ResCtrlDtor.h"
 #include "game/BootDispatcher.h"
+#include "game/SpriteHandle.h"
 
-extern "C" void ResCtrl_Clear(ResCtrl *ctrl);
-extern "C" void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 
 
 static void DrawBannerSprite(int id, float x, float y, unsigned int color) {

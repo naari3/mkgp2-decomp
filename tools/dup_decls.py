@@ -5,6 +5,7 @@
     python3 -I tools/dup_decls.py --files         # per unit
     python3 -I tools/dup_decls.py --apply FILE    # delete them from FILE
         [--only A,B]  only these names;  [--list]  print the names only
+        [--not-owned-by FILE]  keep names defined in the units FILE lists
 
 A unit (src/game, .c/.cpp) often repeats `void Foo(int);` or
 `extern "C" void Foo(int);` although a header it includes declares Foo.
@@ -95,6 +96,8 @@ def main():
     ap.add_argument("--files", action="store_true")
     ap.add_argument("--apply")
     ap.add_argument("--only", help="comma-separated names: remove only these")
+    ap.add_argument("--not-owned-by", metavar="FILE",
+                    help="with --apply: keep names whose definition is in a unit listed in FILE (one src path per line)")
     ap.add_argument("--list", action="store_true", help="with --apply FILE: print the names, change nothing")
     a = ap.parse_args()
     if a.apply:
@@ -102,6 +105,13 @@ def main():
         if a.only:
             keep = set(a.only.split(","))
             c = [(i, n) for i, n in c if n in keep]
+        if a.not_owned_by:
+            import sys
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import owner_header
+            skip = set(open(a.not_owned_by).read().split())
+            own = owner_header.owners()
+            c = [(i, n) for i, n in c if own.get(n) not in skip]
         if a.list:
             print(" ".join(n for _, n in c))
             return

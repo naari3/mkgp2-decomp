@@ -278,6 +278,28 @@ def nonmatching_numbers(root):
     return {'units': len(nm), 'names': nm}
 
 
+def unnamed_in_source(P, syms, root):
+    """Unnamed data symbols that a tracked source still writes by that name.
+
+    An unnamed one no source names is a literal or a pool entry the compiler
+    makes (`@N` in the original too): it needs no name. The ones a source
+    declares or uses as lbl_... are the names still to give."""
+    files = subprocess.run(['git', 'ls-files', '--', 'src', 'include'], cwd=root,
+                           capture_output=True, text=True).stdout.split('\n')
+    words = set()
+    for f in files:
+        if f.endswith(SRC_EXT + ('.s',)):
+            try:
+                words.update(re.findall(r'[A-Za-z_@$][\w@$]*', open(os.path.join(root, f), encoding='utf-8',
+                                                                     errors='replace').read()))
+            except OSError:
+                pass
+    secs = P.DATA_SECS + ('.bss', '.sbss', '.sbss2')
+    left = [n for n, sec, a, z, k in syms if k == 'object' and sec in secs
+            and not n.startswith(('gap_', 'pad_')) and P.UNNAMED.search(n) and n in words]
+    return {'unnamed_in_source': len(left)}
+
+
 def collect(root=ROOT, dol=None):
     mods = _modules(root, dol)
     P = mods['P']
@@ -298,6 +320,7 @@ def collect(root=ROOT, dol=None):
     part('types', lambda: type_numbers(src))
     part('data', lambda: P.data_numbers(syms, P.splits_ranges()))
     part('symbols', lambda: P.symbol_numbers(syms))
+    part('symbols_left', lambda: unnamed_in_source(P, syms, root))
     part('offsets', lambda: offset_numbers(src))
     part('units', lambda: unit_numbers(src))
     part('asm', P.asm_numbers)
@@ -331,6 +354,8 @@ def summary(d):
         if y['functions']['total']:
             s.update(fn_total=y['functions']['total'], fn_named=y['functions']['named'],
                      dsym_total=y['data']['total'], dsym_named=y['data']['named'])
+    if ok('symbols_left'):
+        s.update(dsym_unnamed_in_src=d['symbols_left']['unnamed_in_source'])
     if ok('offsets'):
         s.update(offset_accesses=d['offsets']['accesses'])
     if ok('units'):
@@ -371,6 +396,7 @@ def table(s):
         ('Initialised data defined by the unit that uses it', '%s / %s bytes' % (g('data_in_tu'), g('data_total')), pct(g('data_in_tu', 0), g('data_total', 0))),
         ('Functions with a name', '%s / %s' % (g('fn_named'), g('fn_total')), pct(g('fn_named', 0), g('fn_total', 0))),
         ('Data symbols with a name', '%s / %s' % (g('dsym_named'), g('dsym_total')), pct(g('dsym_named', 0), g('dsym_total', 0))),
+        ('  unnamed ones a source still uses by name', '%s' % g('dsym_unnamed_in_src'), ''),
         ('Accesses by byte offset', '%s' % g('offset_accesses'), ''),
         ('Source units still named by address', '%s / %s' % (g('units_addr_named'), g('units')), pct(g('units_addr_named', 0), g('units', 0))),
         ('Data-only units', '%s' % g('units_data_only'), ''),

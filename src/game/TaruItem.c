@@ -3,6 +3,9 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/TaruItemDispatch25Private.h"
+#include "game/ItemTracker.h"
+#include "game/SpriteSlot.h"
+#include "game/clGame.h"
 
 /* TaruItem_OnGroundDriftTick_25 (0x800E9E94): the barrel rolling loose on
  * the ground.  After an optional linger time (none for kind 5) it fades out
@@ -34,7 +37,6 @@ typedef struct TaruTimers {
 } TaruTimers;
 
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
-extern int g_ccClass;
 
 extern void Item_AccelClampVelocity(void *, float accel, float maxv);
 extern float BuildOrientationFromYaw(float yaw);
@@ -204,10 +206,6 @@ static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, in
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern int ItemCollision_Check(ItemObject *self);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, Vec pos, Vec curVel);
 #else
@@ -456,9 +454,6 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *, int);
-extern void SpriteSlot_SetJointVisibilityByName(void *, const void *, int, int);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void *KartDriver_GetKartRootMtx(void *);
 extern void Item_PrepareHitRebound(Item *, Vec3 *, Vec3 *, unsigned int *);
 extern void ItemHit_Dispatch(Item *, int, int, void *);

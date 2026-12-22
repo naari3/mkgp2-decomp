@@ -22,12 +22,9 @@ int PathRule_GetKind(int idx) {
 #pragma push
 #include "game/types/KartCond.h"
 
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_ccClass;
-extern int g_roundIndex;
 
 #include "game/types/PathVariantEntry.h"
+#include "game/clGame.h"
 
 extern int g_pathRuleCount;
 extern PathVariantEntry g_pathRules[];

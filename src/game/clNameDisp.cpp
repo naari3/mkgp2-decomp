@@ -23,18 +23,18 @@
 #include "game/types/clCDispInterface.h"
 #include "game/types/HudPosition.h"
 #include "game/types/HudSelectionPosition.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
 #undef clCounterInterface
 
 extern "C" {
 extern PlayerData g_playerData;
-extern int g_characterId;
 void CardName_ReleaseTexture();
 int TextRenderer_GetInstance();
 void TexMgr_SetTextureW(TextManager *, const char *, ...);
 void TexMgr_SetScale(TextManager *, float, float);
 void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
-void ReleaseResource(int);
 }
 
 static const char *internationalLabels[13] = {

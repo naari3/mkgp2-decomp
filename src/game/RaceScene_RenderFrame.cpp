@@ -7,6 +7,7 @@
 #include "game/auto_ONKARTHIT_block.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
+#include "game/clGameMain.h"
 
 struct VsScene {
     void *vtable;
@@ -32,8 +33,6 @@ extern int g_vsMyPcb;
 extern int g_cupId;
 extern int g_totalLaps;
 extern int g_currentLap;
-extern void *g_carObjects[];
-extern void *g_itemSelects[];
 extern void *g_drawManager;
 extern void *g_itemBoxManager;
 extern void *g_screenEffect;

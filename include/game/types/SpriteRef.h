@@ -1,13 +1,12 @@
 #ifndef GAME_TYPES_SPRITEREF_H
 #define GAME_TYPES_SPRITEREF_H
 
-/* Declare before including (each user already does): Sprite */
+#include "game/types/Sprite.h"
 
+/* An object whose first member is its Sprite (the result effects reach
+ * the sprite's alpha through it). */
 struct SpriteRef {
-    struct Sprite {
-        char pad[0x20];
-        float t;
-    } *spr;
+    struct Sprite *spr;
 };
 
 #endif /* GAME_TYPES_SPRITEREF_H */

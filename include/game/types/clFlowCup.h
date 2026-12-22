@@ -49,8 +49,8 @@ public:
     CupPair pairs[4];
     Sprite *pageTitle;    /* anim 0x184, 0x18E on page 1 */
     Sprite *pageCaption;  /* anim 0x1DD, 0x1C7 on page 1 */
-    int labelParam;       /* short * anim params of `message` (0x175B / 0x1EA3) */
-    int valueParam;
+    short *labelParam;    /* anim params of `message` (0x175B / 0x1EA3) */
+    short *valueParam;
     Sprite *arrowLeft;
     Sprite *arrowRight;
     unsigned char showArrowLeft;

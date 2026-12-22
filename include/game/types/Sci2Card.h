@@ -27,33 +27,33 @@ typedef struct Sci2Card {
     inline void SetState(int state)
     {
         m_state = state;
-        m_unk20 = 0;
-        m_unk24 = 120;
+        m_sendDelay = 0;
+        m_replyTimeout = 120;
     }
 
     inline void Retry(int state)
     {
         m_state = state;
         m_retry--;
-        m_unk20 = 0;
-        m_unk24 = 120;
+        m_sendDelay = 0;
+        m_replyTimeout = 120;
     }
 
     inline int SendByte(unsigned char c)
     {
         if (m_port->m_open == 0) {
-            DebugPrintf(lbl_803115B0);
+            DebugPrintf("no open sci\n");
             return 2;
         }
         switch (AmUart_PutByte(1, c)) {
         case 0:
             return 0;
         case 2:
-            DebugPrintf(lbl_803115C0);
+            DebugPrintf("sci send error.empty\n");
             return 1;
         case 1:
         default:
-            DebugPrintf(lbl_803115D8);
+            DebugPrintf("sci send other error\n");
             return 4;
         }
     }
@@ -283,8 +283,8 @@ typedef struct Sci2Card {
     int m_rxLen;
     struct Sci2Port *m_port;
     int m_retry;
-    int m_unk20;
-    int m_unk24;
+    int m_sendDelay;     /* frames to wait before the next send (0 after SetState) */
+    int m_replyTimeout;  /* frames left for the reply (120 after SetState) */
 } Sci2Card;
 
 #endif /* GAME_TYPES_SCI2CARD_H */

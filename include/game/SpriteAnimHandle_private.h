@@ -1,14 +1,12 @@
 #ifndef GAME_SPRITEANIMHANDLE_PRIVATE_H
 #define GAME_SPRITEANIMHANDLE_PRIVATE_H
+
+#include "game/sprite/Sprite.h"
 #include "game/CreditHud.h"
 struct HandleAnimResource { char pad[0x1c]; short *params; };
 struct HandleSpriteView { char pad[0x28]; HandleAnimResource *res; };
 extern "C" {
-void Sprite_SetAnimParam(Sprite *, short, short);
-void SpriteAnim_Release(Sprite *);
-void Sprite_Destroy(Sprite *, int);
 void MemoryManager_TimedFree(void *);
-void SpriteAnim_SetFlag(Sprite *, int);
 }
 /* A Sprite with a cached copy of its animation parameters (0xCC bytes):
  * keys are the values to show, params what the sprite has now; Flush pushes

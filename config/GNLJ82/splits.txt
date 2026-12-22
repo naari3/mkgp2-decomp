@@ -432,9 +432,6 @@ game/clItemBoxManager.cpp:
 	.sdata      start:0x806CEEA8 end:0x806CEEB8
 	.sdata2     start:0x806D2A10 end:0x806D2A28
 
-game/autodata/sdata2_806D2A28.c:
-	.sdata2     start:0x806D2A28 end:0x806D2B58
-
 game/clItemBoxResponder.cpp:
 	extab       start:0x80007DA8 end:0x80007DC0
 	extabindex  start:0x80020D38 end:0x80020D5C
@@ -457,7 +454,7 @@ game/clMiyoshiCardCreate.c:
 	.data       start:0x803F9E18 end:0x803F9F2C
 	.sdata      start:0x806CEEC0 end:0x806CEEF0
 	.sbss       start:0x806D10D8 end:0x806D10E0
-	.sdata2     start:0x806D2B58 end:0x806D2B68
+	.sdata2     start:0x806D2A28 end:0x806D2B68
 
 game/ShadowBillboard.c:
 	extab       start:0x80007E74 end:0x80007F24
@@ -499,9 +496,6 @@ game/TransparentDraw.c:
 	.text       start:0x80065990 end:0x8006609C
 	.sdata2     start:0x806D2C68 end:0x806D2C70
 
-game/autodata/sdata2_806D2C70.c:
-	.sdata2     start:0x806D2C70 end:0x806D2EA0
-
 game/SceneDrawList.cpp:
 	extab       start:0x800080C8 end:0x800080F0
 	extabindex  start:0x80020FA8 end:0x80020FCC
@@ -519,6 +513,7 @@ game/CardCreate_Page.cpp:
 	.data       start:0x803FBF80 end:0x803FDF28
 	.sdata      start:0x806CEF28 end:0x806CEF58
 	.sbss       start:0x806D1100 end:0x806D1110
+	.sdata2     start:0x806D2C70 end:0x806D2EA0
 
 game/clMenuInput.cpp:
 	extab       start:0x800082A0 end:0x800082D8
@@ -538,9 +533,6 @@ game/Backup.c:
 	.sbss       start:0x806D1110 end:0x806D1130
 	.sdata2     start:0x806D2EA0 end:0x806D2EB8
 
-game/autodata/sdata2_806D2EB8.c:
-	.sdata2     start:0x806D2EB8 end:0x806D2EF8
-
 game/LObjList.cpp:
 	extab       start:0x80008360 end:0x80008378
 	extabindex  start:0x800212C0 end:0x800212E4
@@ -555,6 +547,7 @@ game/Sci2Card.cpp:
 	extabindex  start:0x800212E4 end:0x8002132C
 	.text       start:0x8007660C end:0x8007723C
 	.rodata     start:0x803114D0 end:0x803115F0
+	.sdata2     start:0x806D2EB8 end:0x806D2EF8
 
 game/Sci2Card_SendCmds.c:
 	extab       start:0x800083C8 end:0x800083F0
@@ -745,9 +738,6 @@ game/cLNormal3DWrap.cpp:
 	.sbss       start:0x806D11D8 end:0x806D11E0
 	.sdata2     start:0x806D3280 end:0x806D3290
 
-game/autodata/sdata2_806D3290.c:
-	.sdata2     start:0x806D3290 end:0x806D33A0
-
 game/AssocTree.c:
 	extab       start:0x80008FE4 end:0x80008FF4
 	extabindex  start:0x80021ADC end:0x80021AF4
@@ -760,6 +750,7 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.rodata     start:0x80312850 end:0x80312FE1
 	.data       start:0x803FE480 end:0x803FE8D8
 	.sdata      start:0x806CEFE0 end:0x806CF008
+	.sdata2     start:0x806D3290 end:0x806D33A0
 
 game/autodata/data_803FE8D8.c:
 	.data       start:0x803FE8D8 end:0x803FE918
@@ -860,9 +851,6 @@ game/ItemEffectBus.c:
 	.text       start:0x8009107C end:0x80091FD4
 	.data       start:0x803FF4E0 end:0x803FFDF0
 	.sdata2     start:0x806D34B0 end:0x806D3578
-
-game/autodata/sdata2_806D3578.c:
-	.sdata2     start:0x806D3578 end:0x806D3600
 
 game/Sci2Card_PollAndAdvanceState.c:
 	extab       start:0x80009428 end:0x80009430
@@ -971,6 +959,7 @@ game/Sci2Card_BuildRetryReceiptLine.c:
 	.data       start:0x803FFDF0 end:0x803FFEA8
 	.bss        start:0x805AC550 end:0x805AC600
 	.sbss       start:0x806D1228 end:0x806D1248
+	.sdata2     start:0x806D3578 end:0x806D3600
 
 game/Sci2Card_ReceiptTables.c:
 	.text       start:0x80099958 end:0x80099994
@@ -3854,9 +3843,6 @@ game/clCSSceneChangeSingle.cpp:
 	.sdata      start:0x806D04C0 end:0x806D04D0
 	.sdata2     start:0x806DB188 end:0x806DB190
 
-game/autodata/sdata2_806DB190.c:
-	.sdata2     start:0x806DB190 end:0x806DB320
-
 game/csSceneCoinMilage.cpp:
 	extab       start:0x8001B184 end:0x8001B7B8
 	extabindex  start:0x8002A3EC end:0x8002A5C0
@@ -3864,6 +3850,7 @@ game/csSceneCoinMilage.cpp:
 	.rodata     start:0x803C6610 end:0x803C6E58
 	.data       start:0x804EDE38 end:0x804EDF08
 	.sdata      start:0x806D04D0 end:0x806D0508
+	.sdata2     start:0x806DB190 end:0x806DB320
 
 game/clCSSceneGetRace.cpp:
 	extab       start:0x8001B7B8 end:0x8001B840
@@ -4011,9 +3998,6 @@ game/TimerDisp.cpp:
 	.text       start:0x802321D4 end:0x80232884
 	.sdata2     start:0x806DB760 end:0x806DB780
 
-game/autodata/sdata2_806DB780.c:
-	.sdata2     start:0x806DB780 end:0x806DB888
-
 game/FlowCardCheck.cpp:
 	extab       start:0x8001C3CC end:0x8001C704
 	extabindex  start:0x8002AAAC end:0x8002AC14
@@ -4021,6 +4005,7 @@ game/FlowCardCheck.cpp:
 	.rodata     start:0x803DB6E0 end:0x803DC0C0
 	.data       start:0x804EE3A8 end:0x804EE520
 	.sdata      start:0x806D0650 end:0x806D0728
+	.sdata2     start:0x806DB780 end:0x806DB888
 
 game/FlowCardCheck_hooks.cpp:
 	.text       start:0x802379E8 end:0x802379F8

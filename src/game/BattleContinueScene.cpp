@@ -55,7 +55,6 @@ extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 extern int g_pcbCreditChanged;
 extern RankLog *g_rankLog;
-extern int g_localPcbRole;
 extern const float lbl_806DC038;
 extern const float lbl_806DC03C;
 extern const float lbl_806DC040;
@@ -107,7 +106,6 @@ void CoinCounter_Draw(CoinCounter *p);
 void CoinCounter_Update(CoinCounter *p);
 void CoinCounter_Show(CoinCounter *p);
 void CourseBanner_Update(CourseBanner *b);
-void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
@@ -145,6 +143,8 @@ static inline float ElapsedMs(OSTime start) {
 #include "game/types/CoinPromptHolder.h"
 #include "game/PCBCheck.h"
 #include "game/RankLog.h"
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
 
 inline CourseBanner::CourseBanner() : state(3), timer(0) {
     main.mode = 2;

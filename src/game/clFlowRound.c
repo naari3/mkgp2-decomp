@@ -1,3 +1,5 @@
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
 #include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
 /* clFlowRound: the round (race 1-4) select flow of a cup.
@@ -31,16 +33,12 @@ void operator delete(void *p);
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
 void InitBGM(void);
-void InitRumbleController(int);
 void PreloadResource(int id);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
 void FlowTimer_Set(float);
 void SetSyncTarget(int);
 void SetupBgSprites(int);
-void SpriteSystem_EnsureInit(void);
-void Sprite_SetAnimParam(void *spr, int a, int b);
-void SpriteAnim_Preload(void *spr);
 void FlowCaption_Decide(short);
 void FlowCaption_Open(int, int, int);
 int RoundTiles_SetState(clFlowRound *self, int i, int flag);
@@ -69,12 +67,6 @@ extern const float lbl_806D9DAC;
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 void SpriteHandle_DrawOnce(void *obj, int layer);
-void SpriteAnim_Draw(void *spr);
-void SprSlot_Commit(void);
-void SprSlot_SetColor(float r, float g, float b, float a);
-void SprSlot_SetScale(float sx, float sy);
-void SprSlot_SetPos(float x, float y);
-void SprSlot_Create(int id, int layer, int a, int b, int c);
 extern const float lbl_806D9D4C;
 extern const float lbl_806D9D50;
 extern const float lbl_806D9D54;
@@ -83,10 +75,7 @@ extern const float lbl_806D9D5C;
 extern const float lbl_806D9D60;
 extern const float lbl_806D9D64;
 void MemoryManager_TimedFree(void *);
-void Sprite_Destroy(void *, int);
 void ReleaseResource(int);
-void DestroyRumbleController(void);
-void SpriteSystem_ReleaseResources(void);
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
 struct RoundPos {
@@ -165,8 +154,6 @@ static inline InputState *input_state(void) {
 /* RoundTiles_SetState: sets one round tile's state and (re)creates its sprite. It reads the TU's
  * .data tables through the section anchor, so it lives here, ahead of Draw. */
 extern "C" {
-void Sprite_SetupAnim(void *spr, int id, int a, int b);
-void SpriteAnim_SetFlag(void *spr, int flag);
 extern const float lbl_806D9D40;
 /* fakematch (pragma): the target loads the offset constant again for the negated arm
  * (`lfs f31,C; ... lfs f0,C; fneg f31,f0`); natural code has no pragma and CSEs the load. */
@@ -380,7 +367,7 @@ int RoundTiles_SetState(clFlowRound *self, int index, int state) {
 extern "C" {
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
-        SpriteAnim_Draw(spr);
+        SpriteAnim_Draw((Sprite *)spr);
     }
 }
 
@@ -406,17 +393,17 @@ void clFlowRound::Draw() {
     SpriteHandle_DrawOnce(&self->modePanel, 5);
 
     cup = g_cupRoundResRow[g_cupId];
-    SprSlot_Create(g_roundMirrorLabels[self->round], 5, 0, 0, 0);
+    SprSlot_Create((int)g_roundMirrorLabels[self->round], 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D4C, lbl_806D9D50);
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->mirrorLabelAlpha);
     SprSlot_Commit();
 
-    SprSlot_Create(g_cupBannerRes[cup], 5, 0, 0, 0);
+    SprSlot_Create((int)g_cupBannerRes[cup], 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D54, lbl_806D9D58);
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->cupBannerAlpha);
     SprSlot_Commit();
 
-    SprSlot_Create(GetCourseShortIdByCupAndMirror(g_cupId, self->round), 5, 0, 0, 0);
+    SprSlot_Create((int)(GetCourseShortIdByCupAndMirror(g_cupId, self->round)), 5, 0, 0, 0);
     SprSlot_SetPos(lbl_806D9D5C, lbl_806D9D60);
     SprSlot_SetScale(lbl_806D9D64, lbl_806D9D64);
     SprSlot_SetColor(lbl_806D9D28, lbl_806D9D28, lbl_806D9D28, self->courseAlpha);
@@ -449,15 +436,10 @@ void clFlowRound::Draw() {
 #include "game/types/CupCourseEntry.h"
 
 extern "C" {
-void RumbleUpdate(void);
 void *GetInputManager(void);
 void InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsItemSelectAllowed(void);
 void SetCourseParams(int cup, int longRound, int variant, int reverse);
-void SetRumbleMode(int a, int b, int c);
-unsigned char Sprite_AdvanceAnim(void *spr, float dt);
-void Sprite_Destroy(void *spr, int flag);
-void SetRumbleOutput(int a, int b);
 void PlayDecideSE(void);
 void PlaySelectChangeSE(void);
 void FlowCaption_Exit(void);

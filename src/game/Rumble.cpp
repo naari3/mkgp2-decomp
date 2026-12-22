@@ -5,6 +5,7 @@
 
 #include "game/types/RumbleState.h"
 #include "game/types/clButtonLamp.h"
+#include "game/Rumble.h"
 
 extern "C" {
 RumbleState *g_rumble;
@@ -82,7 +83,7 @@ inline void RumbleState::operator delete(void *p) { MemoryManager_TimedFree(p); 
 
 #pragma push
 #pragma exceptions on
-extern "C" void RumbleUpdate() {
+extern "C" void RumbleUpdate(void) {
     int ch;
     RumbleState *cursor;
     RumbleState *r = g_rumble;
@@ -106,7 +107,7 @@ extern "C" void RumbleUpdate() {
 
 #pragma push
 #pragma exceptions on
-extern "C" void DestroyRumbleController() {
+extern "C" void DestroyRumbleController(void) {
     if (g_rumble) {
         delete g_rumble;
         g_rumble = 0;

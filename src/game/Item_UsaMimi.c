@@ -4,14 +4,14 @@
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/MathLib.h"
+#include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outY, int a);
-extern void GetSpawnPosition(void *, float x, float y, float z);
-extern float BuildOrientationFromYaw(float a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -82,23 +82,17 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void CarrotItemEffect_Update(void);
 extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
 extern void Effect_ExplosionPiece_Update(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
-extern void Vec3_Copy(void *dst, void *src);
-extern float Rand_RangeFloat(float lo, float hi);
-extern void Vec2_RotateX(void *dst, void *src, float a);
-extern void Vec2_RotateY(void *dst, void *src, float a);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, void *, int a);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
-extern void Vec3_Add_DestFirst(void *, void *, void *);
 
 static inline void SetForward(void *p, float z)
 {
@@ -164,22 +158,16 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
-extern float Vec3_ToYaw(float *v);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
-extern int g_ccClass;
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -322,7 +310,6 @@ extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *po
 extern void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);

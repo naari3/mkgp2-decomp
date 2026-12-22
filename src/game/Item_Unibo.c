@@ -6,13 +6,10 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
+#include "game/ItemTracker.h"
 
 typedef struct F3 { float v[3]; } F3;
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

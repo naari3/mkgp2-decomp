@@ -11,8 +11,6 @@ const char *g_challengeMapPLFile = "PL_challenge_map.dat";
 const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
 void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
-void ItemEffectBus_TickTornadoCooldown(void *bus);
-void ItemEffectBus_SnapshotAndFullReset(void *bus);
 void SetAnimSpin(DemoDriver *d);
 void TornadoEffect_SetFlagC0(TornadoEffect *t);
 void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *t, float f);
@@ -20,6 +18,7 @@ void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int b);
 }
 
 #include "game/types/clCGameDemoPC.h"
+#include "game/ItemEffectBus.h"
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {

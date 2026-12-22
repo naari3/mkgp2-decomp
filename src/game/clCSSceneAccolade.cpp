@@ -1,3 +1,5 @@
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/text_word.h"
@@ -52,18 +54,13 @@ struct RankSlot *RankSlot_GetByIndex(int i);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 extern int g_gameMode;
-void RumbleUpdate(void);
 void SpritePairOwner_dtor(void *p, int flag);
 extern void HSD_StateInvalidate(int n);
 extern void PreviewModel_RenderLayer(int i);
-extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
-void SetRumbleMode(int a, int b, int c);
-unsigned char Sprite_AdvanceAnim(void *s, float step);
 unsigned char clCSPartsPlatform_IsDone(void *p);
-void SetRumbleOutput(int a, int b);
 int Item_GetIconSprite(int item, int a);
 int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
@@ -75,14 +72,11 @@ int Item_GetOverlayIcon(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 const char *Item_GetLocalizedVariantText(int item, int line);
-void Sprite_Destroy(void *p, int flag);
 extern void clRom_PurgeAll();
 extern void ResEntry_ReleaseAll();
 extern void SpriteHandle_ResetAll();
 extern void PreviewModel_FreeLists();
-extern void DestroyRumbleController();
 void CalcEarnedCoins(void);
-void InitRumbleController(int on);
 const char *ItemRes_LookupByKey_Thunk(int key);
 void PlayerData_ApplyItemUnlockById(int id);
 void ProcessSystemTick(int t);
@@ -93,7 +87,6 @@ void PreviewModel_InitLists(void);
 void clCSPartsPlatform_Spawn(void *self, int idx, int kart);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
-void SpriteAnim_SetFlag(void *sprite, int flag);
 int PlayerData_GetCupRank(void *pd, int cc, int cup);
 void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);

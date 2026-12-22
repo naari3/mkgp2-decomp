@@ -5,34 +5,25 @@
 #include "game/types/ItemBendParam.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/MathLib.h"
 
 extern float KartFxParam_GetConst1p5(void *kart);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec *src, void *kart);
-extern float Vec3_ToYaw(void *v);
 extern void Item_BendVelocityByGroundProbe(void *vel, Vec *pos, float yaw, float speed, float pitch);
-extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void Vec2_RotateX(void *dst, void *src, float a);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern void ItemHit_Dispatch(ItemObject *self, int a, int b, int c);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void Item_ComputeBiasedTargetPos(void *dst, Vec *pos, void *target);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
 extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
 extern void Vec3_OrthoProjectThenScaleByLen(void *dst, Vec *v, Vec *n);
-extern void Vec3_Scale(float k, void *dst, void *src);
-extern float Vec3_Magnitude_Wrapper(void *v);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *);
@@ -48,7 +39,6 @@ ItemBendParam g_kannsyakuDamaPieceBends[7] = {
 };
 
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -289,11 +279,8 @@ extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_KartAttach_Res59_Update(void);
-extern void Vec3_Copy(void *dst, void *src);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern unsigned char g_kannsyakuDamaSpriteAnims[4];
 
 static inline void ItemObject_TickTimer(unsigned int *t)

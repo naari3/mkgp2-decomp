@@ -3,7 +3,9 @@
  * start" screen, waits for a credit and picks the next sync target.
  */
 
+#include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
+#include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 
@@ -18,39 +20,25 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 extern unsigned char g_noCreditAtTitle;
 extern int g_pcbCreditChanged;
-extern int g_gameMode;
 int g_figureBTPeerCountFrames[5] = {
     6936, 6937, 6938, 6939, 7874
 };
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-void SetRumbleMode(int a, int b, int c);
-void RumbleUpdate(void);
-void InitRumbleController(int arg);
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
-unsigned char CreditMgr_AcceptorIsAbsent(void);
-unsigned char CreditMgr_TryConfirmPlay(int slot);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
-void FlowTimer_Set(float v);
-void SetRumbleOutput(int a, int b);
-void DestroyRumbleController(void);
-void SpriteAnim_Draw(Sprite *sprite);
-void SprSlot_Create(int id, int a, int b, int c, int d);
-void SprSlot_SetPos(float x, float y);
-void SprSlot_Commit(void);
-unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
-void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
-void Sprite_SetAnimTime(Sprite *sprite, float t);
-void Sprite_Destroy(Sprite *sprite, int del);
 }
 
 #include "game/types/clFlowFigureBT.h"
 #include "game/PCBCheck.h"
 #include "game/SpriteHandle.h"
+#include "game/CreditMgr.h"
+#include "game/clFlow.h"
+#include "game/clGame.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {

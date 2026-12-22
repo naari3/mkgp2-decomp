@@ -18,6 +18,7 @@
 #include "game/PCBCheck.h"
 #include "game/VfxSlot.h"
 #include "game/ItemObjectManager.h"
+#include "game/clGame.h"
 
 const float g_starAuraCharScales[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
 
@@ -461,11 +462,8 @@ static inline int BurnCharacter(KartDriver *kart) {
     return c;
 }
 
-extern int g_kartVariant;
 
-extern int g_gameMode;
 
-extern int g_cupId;
 
 
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);

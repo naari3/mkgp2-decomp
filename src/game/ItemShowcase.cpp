@@ -25,10 +25,7 @@ struct ShowAnimSet {
 #include "game/types/ShowXform.h"
 
 extern "C" {
-extern int g_humanPlayerCount;
 
-void ReleaseResource(int res);
-void PreloadResource(int res);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
 void ItemTrio_Update(ShowShellA *s);
@@ -46,6 +43,7 @@ void CSAnim_Append(ShowAnim *a, ShowAnim *next);
 #include "game/SpriteHandle.h"
 #include "game/KartPreview.h"
 #include "game/ItemTables.h"
+#include "game/clGame.h"
 
 ItemShowcase::~ItemShowcase() {
     if (model != 0) {
@@ -146,10 +144,7 @@ void *operator new(size_t size);
 void operator delete(void *p) throw();
 
 extern "C" {
-extern int g_humanPlayerCount;
 
-void ReleaseResource(int res);
-void PreloadResource(int res);
 ShowXform *Item_GetDisplayXform(int item);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);

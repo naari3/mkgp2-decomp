@@ -6,6 +6,8 @@
  */
 #include "game/voice/RaceVoice.h"
 #include "game/types/Vec3.h"
+#include "game/KartItem.h"
+#include "game/clGame.h"
 typedef Vec3 GabyouReturnVec;
 struct GabyouReturnMatrix { float m[16]; };
 struct GabyouReturnTable { float value[11]; };
@@ -23,7 +25,6 @@ struct GabyouReturnContext {
     unsigned char pad40[0x5C]; void *kart;
 };
 extern "C" {
-void *KartDriver_GetJointByIdx(void *, int);
 void Mtx_TransposeToMtx44(GabyouReturnMatrix *, const void *);
 void Mtx44_GetTranslation_ColMajor(GabyouReturnVec *, const GabyouReturnMatrix *);
 float Vec3_ToYaw(const GabyouReturnVec *);
@@ -79,7 +80,6 @@ struct FlightEffect {
     unsigned char padD0[0x4C]; void *target;
 };
 extern "C" {
-extern int g_ccClass;
 #ifdef __MWERKS__
 void Item_BendVelocityByGroundProbe(FlightVec *,FlightVec,float,float,float);
 #else
@@ -128,7 +128,6 @@ float Rand_RangeFloat(float,float);
 void GetSpawnPosition(FlightVec *,float,float,float);
 void Vec2_RotateX(FlightVec *,const FlightVec *,float);
 void Vec2_RotateY(FlightVec *,const FlightVec *,float);
-void *KartDriver_GetJointByIdx(void *,int);
 void Mtx44_GetTranslation_RowMajor(FlightVec *,void *);
 float Vec3_DistanceSqrt(const FlightVec *,const FlightVec *);
 #ifdef __MWERKS__
@@ -398,7 +397,6 @@ extern signed char ItemObject_GetGroundTypeAt(Vec3 *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec3 a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-void *KartDriver_GetKartRootMtx(void *);
 void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
 void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Copy(Vec3 *, const Vec3 *);

@@ -1,13 +1,11 @@
 #ifndef CUP_TILE_STATE_PRIVATE_H
 #define CUP_TILE_STATE_PRIVATE_H
 
+#include "game/sprite/Sprite.h"
+
 #include "game/types/Sprite.h"
 
 extern "C" {
-void Sprite_SetupAnim(Sprite *, int, int, int);
-void Sprite_SetAnimParam(Sprite *, int, int);
-void SpriteAnim_Preload(Sprite *);
-void SpriteAnim_SetFlag(Sprite *, int);
 extern const float lbl_806D9D28, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D40;
 extern int g_cupId;
 }

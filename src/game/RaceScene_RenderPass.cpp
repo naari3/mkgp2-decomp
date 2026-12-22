@@ -68,6 +68,9 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/ItemTables.h"
 #include "game/ItemObjectManager.h"
+#include "game/BootDispatcher.h"
+#include "game/SpriteHandle.h"
+#include "game/HitMessageOverlay.h"
 
 extern "C" {
 
@@ -175,14 +178,12 @@ void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
-int HeapStats_DumpForTag(const char *tag, int prev);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int index, clShadow *cam);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void *GetCourseBgmEntry(void);
@@ -210,7 +211,6 @@ void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
 int ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);
 void PreloadItemResources(int item);
-void PreloadResource(int id);
 void *GetEnemyParam(void);
 void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);
 int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
@@ -233,7 +233,6 @@ Vec g_raceCamEye;
 Vec g_raceCamInterest;
 extern unsigned char g_rendererGateFlag;
 extern unsigned char g_nonFirstFinishFlag;
-extern unsigned char g_hitMessageEnabled;
 extern unsigned char g_ezTopUseMenuSystem;
 
 unsigned char ItemShowcase_Update(void *overlay);

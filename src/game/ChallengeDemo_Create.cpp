@@ -15,9 +15,9 @@ void *operator new(size_t size);
 #include "game/types/clCGameDemoRB.h"
 #include "game/types/clCGameDemoYI.h"
 #include "game/types/clCGameDemoDN.h"
+#include "game/clGame.h"
 
 extern "C" {
-extern int g_cupId;
 void PlayStats_OnMissionSceneInit_Stub(void);
 }
 

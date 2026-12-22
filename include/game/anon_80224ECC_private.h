@@ -1,3 +1,5 @@
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
 /*
  * 0x80224ECC..0x802253EC: fade-in/out banner scene (vtable __vt__16clCSSceneGetRace,
  * base clSceneInterface __vt__16clSceneInterface). Fades the screen in, shows a sprite
@@ -21,13 +23,9 @@ extern "C" {
 extern InputState *g_pInputState;
 extern int g_gameMode;
 extern int g_roundIndex;
-void DestroyRumbleController(void);
 void CreditMgr_SetActiveSlot(int slot);
-int InitRumbleController(int deviceId);
 #include "game/types/SpriteResourceId.h"
 void Sprite_CreateOnce(Sprite **out, const SpriteResourceId *resource, int enabled, float x, float y);
-void SpriteAnim_Draw(Sprite *spr);
-unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetCornerAlpha(int sprite, int alpha);

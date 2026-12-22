@@ -4,6 +4,9 @@
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/MathLib.h"
+#include "game/clGame.h"
 
 /* ItemObject_Teresa_TrackToKart_Sub (0x800E3C30): Teresa (Boo) item that
  * flies to the target kart's joint 13 and follows it. It plays its laugh
@@ -12,7 +15,6 @@
  * is not in the stolen state its lifetime is cut short. */
 
 extern const char lbl_8032E630[];
-extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -23,18 +25,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *self);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
-extern float Rand_RangeFloat(float lo, float hi);
-extern void Vec2_RotateX(Vec *out, const Vec *in, float angle);
-extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
-extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
-extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
-extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
-extern void Vec3_Scale(float s, Vec *out, const Vec *in);
-extern void Vec3_Add_DestFirst(Vec *out, const Vec *a, const Vec *b);
-extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
-extern float AngleStepTowards_Shortest(float current, float target, float step);
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
@@ -241,16 +232,9 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
  * result picks the outcome) and switches to the track-to-kart state. Wall
  * hits, landing and timeouts end it with their own end codes in mode. */
 
-extern int g_ccClass;
-extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
-extern float Vec3_ToYaw(const Vec *v);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);

@@ -7,6 +7,7 @@ C_REGION_BEGIN
  * in reverse address order. */
 C_REGION_END
 #pragma cplusplus on
+#include "game/Rumble.h"
 
 typedef struct { char c[256]; } TextBuf;
 #ifdef __MWERKS__
@@ -26,7 +27,6 @@ extern "C" void *__va_arg(va_list v_list, int type);
 
 extern "C" {
 extern int vsprintf(char *buf, const char *fmt, va_list args);
-extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 }
 
 #include "game/types/InputPlayer.h"

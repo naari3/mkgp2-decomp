@@ -20,14 +20,14 @@ public:
         m_rxSize = 0x400;
         m_rxBuf = (unsigned char *)AllocArray(m_rxSize);
         memset(m_rxBuf, 0, m_rxSize);
-        DebugPrintf(lbl_803114D0);
-        DebugPrintf(lbl_803114E4, m_dataBits + 5);
-        DebugPrintf(lbl_803114F8, !m_parityOn ? lbl_806D2ED0 : (!m_parityOdd ? lbl_806D2ED8 : lbl_806D2EE0));
-        DebugPrintf(lbl_80311508, (m_stop2 == 0) ? 1 : 2);
-        DebugPrintf(lbl_8031151C, !m_cts ? lbl_806D2EE4 : lbl_806D2EEC);
-        DebugPrintf(lbl_80311528, 9600);
-        DebugPrintf(lbl_80311538, m_txSize);
-        DebugPrintf(lbl_80311544, m_rxSize);
+        DebugPrintf("USE RS232C PORT#2\n");
+        DebugPrintf("  DATA BITS: %d\n", m_dataBits + 5);
+        DebugPrintf("  PARITY: %s\n", !m_parityOn ? "NONE" : (!m_parityOdd ? "EVEN" : "ODD"));
+        DebugPrintf("  STOP BITS: %d\n", (m_stop2 == 0) ? 1 : 2);
+        DebugPrintf("  CTS: %s\n", !m_cts ? "Enable" : "Disable");
+        DebugPrintf("  SPEED: %d\n", 9600);
+        DebugPrintf("  SEND: %d\n", m_txSize);
+        DebugPrintf("  RECV: %d\n", m_rxSize);
         m_open = 0;
     }
 
@@ -35,13 +35,13 @@ public:
     {
         if (m_open != 1) {
             if (AmUart_Open1(m_rxBuf, m_rxSize, m_txBuf, m_txSize, this) == 1) {
-                DebugPrintf(lbl_80311550);
+                DebugPrintf("clTriforceSci2Device::open::acSciPortInit2 error\n");
             } else {
                 if (AmUart_SetMaxRead(1, 0x52) != 0) {
-                    DebugPrintf(lbl_80311584);
+                    DebugPrintf("warning send size\n");
                 }
                 m_open = 1;
-                DebugPrintf(lbl_80311598);
+                DebugPrintf("sci2 open\n");
             }
         }
     }
@@ -51,7 +51,7 @@ public:
         if (m_open != 0) {
             if (AmUart_Close1() != 1) {
                 m_open = 0;
-                DebugPrintf(lbl_803115A4);
+                DebugPrintf("sci2 close\n");
             }
         }
     }

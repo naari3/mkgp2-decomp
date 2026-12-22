@@ -21,7 +21,6 @@ void DrawEffect_SetBytePairD4D5(void *, signed char, signed char);
 void DrawEffect_SetByte10C(void *, int);
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int);
 int Terrain_FlagsToTypeId(unsigned int);
-float Saturate_Double(float, float, float);
 #ifdef __MWERKS__
 void *DrawEffect_SpawnWithDescriptor(int, Vec);
 #else
@@ -40,6 +39,7 @@ C_REGION_END
 #pragma cplusplus on
 #include "game/types/TornadoEffect.h"
 #include "game/Item.h"
+#include "game/StrPcbDevice.h"
 /* The empty destructor shared by the game's vector classes (the linked copy
  * is Vec3c_Dtor). It belongs into TEVec3 itself; the other files that
  * read the header (clCGameKP.cpp, auto_ONKARTHIT_block.c, EnemyKartParts.h,

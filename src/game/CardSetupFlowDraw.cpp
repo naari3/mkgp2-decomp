@@ -1,3 +1,4 @@
+#include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/PrintErrorCaption.h"
@@ -48,21 +49,21 @@ extern CardFlowTypeInfo __RTTI__16clYTaskInterface, __RTTI__17clMnTaskInterface,
  * repeated three times. The grouping is a guess from the values; no code
  * but that __sinit refers to it by address. */
 const char *g_nameKeyPages[12] = { 0 };
-const void *CardSetupFlowDraw_data_804EED50[3] = { &__RTTI__16clYTaskInterface, 0, 0 };
-const void *CardSetupFlowDraw_data_804EED5C[5] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, 0 };
-const void *CardSetupFlowDraw_data_804EED70[5] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, 0 };
-const void *CardSetupFlowDraw_data_804EED84[5] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, 0 };
-const void *CardSetupFlowDraw_data_804EED98[5] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, 0 };
-const void *sdata_806D0728_data_804EEDAC[7] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, &__RTTI__19clMnCardT0Interface, 0, 0 };
-const void *sdata_806D0728_data_804EEDC8[7] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, &__RTTI__19clMnCardT0Interface, 0, 0 };
+const void *g_rttiBases_clMnTaskInterface[3] = { &__RTTI__16clYTaskInterface, 0, 0 };
+const void *g_rttiBases_clMnTimeSprTask[5] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, 0 };
+const void *g_rttiBases_clMnPedalSprTask[5] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, 0 };
+const void *g_rttiBases_clMnHandleTask[5] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, 0 };
+const void *g_rttiBases_clMnCardT0Interface[5] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, 0 };
+const void *g_rttiBases_clMnCardT01[7] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, &__RTTI__19clMnCardT0Interface, 0, 0 };
+const void *g_rttiBases_clMnCardRenew[7] = { &__RTTI__16clYTaskInterface, 0, &__RTTI__17clMnTaskInterface, 0, &__RTTI__19clMnCardT0Interface, 0, 0 };
 CardFlowTypeInfo __RTTI__16clYTaskInterface = { g_rttiName_clYTaskInterface, 0 };
-CardFlowTypeInfo __RTTI__17clMnTaskInterface = { g_rttiName_clMnTaskInterface, CardSetupFlowDraw_data_804EED50 };
-CardFlowTypeInfo __RTTI__15clMnTimeSprTask = { g_rttiName_clMnTimeSprTask, CardSetupFlowDraw_data_804EED5C };
-CardFlowTypeInfo __RTTI__16clMnPedalSprTask = { g_rttiName_clMnPedalSprTask, CardSetupFlowDraw_data_804EED70 };
-CardFlowTypeInfo __RTTI__14clMnHandleTask = { g_rttiName_clMnHandleTask, CardSetupFlowDraw_data_804EED84 };
-CardFlowTypeInfo __RTTI__19clMnCardT0Interface = { g_rttiName_clMnCardT0Interface, CardSetupFlowDraw_data_804EED98 };
-CardFlowTypeInfo __RTTI__11clMnCardT01 = { g_rttiName_clMnCardT01, sdata_806D0728_data_804EEDAC };
-CardFlowTypeInfo __RTTI__13clMnCardRenew = { g_rttiName_clMnCardRenew, sdata_806D0728_data_804EEDC8 };
+CardFlowTypeInfo __RTTI__17clMnTaskInterface = { g_rttiName_clMnTaskInterface, g_rttiBases_clMnTaskInterface };
+CardFlowTypeInfo __RTTI__15clMnTimeSprTask = { g_rttiName_clMnTimeSprTask, g_rttiBases_clMnTimeSprTask };
+CardFlowTypeInfo __RTTI__16clMnPedalSprTask = { g_rttiName_clMnPedalSprTask, g_rttiBases_clMnPedalSprTask };
+CardFlowTypeInfo __RTTI__14clMnHandleTask = { g_rttiName_clMnHandleTask, g_rttiBases_clMnHandleTask };
+CardFlowTypeInfo __RTTI__19clMnCardT0Interface = { g_rttiName_clMnCardT0Interface, g_rttiBases_clMnCardT0Interface };
+CardFlowTypeInfo __RTTI__11clMnCardT01 = { g_rttiName_clMnCardT01, g_rttiBases_clMnCardT01 };
+CardFlowTypeInfo __RTTI__13clMnCardRenew = { g_rttiName_clMnCardRenew, g_rttiBases_clMnCardRenew };
 }
 struct SetupReceipt;
 
@@ -112,7 +113,6 @@ struct SetupName {
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
 extern const int g_cardFadeFrames;
-void SetRumbleOutput(int, int);
 }
 static inline void SetInput(unsigned char enabled) {
     InputState *in = GetInput();

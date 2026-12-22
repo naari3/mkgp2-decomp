@@ -166,9 +166,8 @@ static inline float TextRow(float row, float origin) {
  */
 
 #include "game/types/BackupData.h"
+#include "game/CreditMgr.h"
 extern "C" {
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
 extern BackupData g_backupData;
 extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42];
 extern const float lbl_806DAB00[2];

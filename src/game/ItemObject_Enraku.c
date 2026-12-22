@@ -2,6 +2,9 @@
 #include "game/types/ItemObject.h"
 #include "game/types/EnrakuWork.h"
 #include "game/types/Vec.h"
+#include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
+#include "game/MathLib.h"
 
 /* Enraku_State1_Held (0x800F091C): held and flying states of the Enraku
  * item. Sub-state 1 holds it on the kart's joint 12 with a smoke cloud
@@ -14,16 +17,10 @@ extern const Vec g_enrakuHeldRotation;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Effect_SmokeCloud_Update(unsigned char *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void Vec3_Copy(void *dst, void *src);
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
@@ -36,16 +33,11 @@ extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-extern float Vec3_ToYaw(const void *v);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Scale(float s, void *out, void *in);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 static inline void Enraku_KillSmoke(EnrakuWork *w)
 {
@@ -317,14 +309,9 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
 extern const char g_enrakuEffectJointName[];
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
-extern void Vec3_Scale(float s, void *out, void *in);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *self);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
 #else
@@ -335,7 +322,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #endif
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
-extern float Vec3_Magnitude_Wrapper(const Vec *v);
 extern void Effect_SmokeCloud_DriveSubslots(unsigned char *e, Vec pos, Vec dir, float alpha);
 
 static inline void Timer_Tick(unsigned int *t)

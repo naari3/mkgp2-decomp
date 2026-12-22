@@ -24,6 +24,8 @@ SERIES = [
      'bytes of .rodata / .data / .sdata / .sdata2'),
     ('fnames', 'Functions with a name', lambda r: _ratio(r, 'fn_named', 'fn_total'), '%', 'up', 'symbols.txt'),
     ('dnames', 'Data symbols with a name', lambda r: _ratio(r, 'dsym_named', 'dsym_total'), '%', 'up', 'symbols.txt'),
+    ('dleft', 'Unnamed data a source still uses by name', lambda r: r.get('dsym_unnamed_in_src'), '', 'down',
+     'lbl_... objects that a source declares or uses; unnamed ones no source names are literals (@N in the original too)'),
     ('offsets', 'Accesses by byte offset', lambda r: r.get('offset_accesses'), '', 'down',
      'reads and writes like *(float *)(p + 0x1C) instead of a member'),
     ('unk', 'Members without a name', lambda r: r.get('unk_members'), '', 'down', 'unk_10, field_0x10 and the like'),
@@ -118,6 +120,9 @@ def tiles(s):
                         '%s of %s' % (fmt(s['fn_named']), fmt(s['fn_total'])), (s['fn_named'], s['fn_total'])))
         out.append(tile('Data symbols named', '%.1f%%' % (100.0 * s['dsym_named'] / s['dsym_total']),
                         '%s of %s' % (fmt(s['dsym_named']), fmt(s['dsym_total'])), (s['dsym_named'], s['dsym_total'])))
+    if 'dsym_unnamed_in_src' in s:
+        out.append(tile('Unnamed data used by name', fmt(s['dsym_unnamed_in_src']),
+                        'lbl_... objects a source writes; the other unnamed ones are literals'))
     if 'offset_accesses' in s:
         out.append(tile('Byte-offset accesses left', fmt(s['offset_accesses']), 'goal 0: every access goes through a member'))
     if 'unk_members' in s:

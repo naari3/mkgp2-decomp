@@ -6,6 +6,7 @@
  * The sprite member is the owning SpritePtr in the whole unit; the C-style
  * methods reach the raw Sprite through .p or operator->.
  */
+#include "game/sprite/Sprite.h"
 #include "game/types/SpriteNodeInfo.h"
 #include "game/types/Sprite.h"
 struct SpritePtr {
@@ -17,6 +18,7 @@ struct SpritePtr {
 #define KARTINFOPANEL_SPRITE SpritePtr
 #include "game/types/KartInfoPanel.h"
 #include "game/FlowKartDraw_private.h"
+#include "game/ItemTables.h"
 
 /* The panel kinds (one); the unit's .rodata is this table alone. Defined
  * above its first use, or it would go to .data. */
@@ -80,12 +82,6 @@ void KartInfoPanel_SetPos(KartInfoPanel *self, float x, float y) {
 
 extern "C" {
 
-extern int Item_GetTier(int item);
-extern int Item_GetOverlayIcon(int item);
-extern int Item_GetIconSprite(int item, int variant);
-extern void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
-extern const char *Item_GetLocalizedName(int item);
-extern const char *Item_GetLocalizedAsset(int id, int variant);
 
 void ItemInfoPanel_SetItem(KartInfoPanel *self, int item, unsigned char loadText)
 {
@@ -134,10 +130,6 @@ void KartInfoPanel_SetLayerAndSprite(KartInfoPanel *self, int v) {
 /* Output of SpriteAnim_Sample; only the leading position is read here. */
 extern "C" {
 extern const float lbl_806DA198, lbl_806DA19C;
-float SpriteAnim_GetTime(Sprite *);
-float SpriteAnim_GetLength(Sprite *);
-void Sprite_SetAnimTime(Sprite *, float);
-unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
 wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 }
 
@@ -166,7 +158,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     Sprite_SetAnimTime(spr, SpriteAnim_GetLength(spr));
     wmemset(name.buf, 0, 0x21);
     if (HasText(g_kartInfoPanelEntries[kind].name) == 1) {
-        if (SpriteAnim_Sample(sprite.p, g_kartInfoPanelEntries[kind].name, &pos) == 1) {
+        if (SpriteAnim_Sample(sprite.p, (int)g_kartInfoPanelEntries[kind].name, (SpriteAnimSample *)(&pos)) == 1) {
             name.x = pos.x;
             name.y = pos.y;
         }
@@ -174,7 +166,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     for (i = 0; i < 3; i++) {
         wmemset(subs[i].buf, 0, 0x21);
         if (HasText(g_kartInfoPanelEntries[kind].text[i]) == 1) {
-            if (SpriteAnim_Sample(sprite.p, g_kartInfoPanelEntries[kind].text[i], &pos) == 1) {
+            if (SpriteAnim_Sample(sprite.p, (int)g_kartInfoPanelEntries[kind].text[i], (SpriteAnimSample *)(&pos)) == 1) {
                 subs[i].x = pos.x;
                 subs[i].y = pos.y;
             }

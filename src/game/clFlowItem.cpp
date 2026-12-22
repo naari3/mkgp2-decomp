@@ -15,6 +15,8 @@
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
+#include "game/sprite/Sprite.h"
+#include "game/Rumble.h"
 #include "game/types/size_t.h"
 #ifdef __MWERKS__
 #include "libc/stddef.h"
@@ -107,10 +109,8 @@ void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(unsigned int);
-int Sprite_AdvanceAnim(Sprite *, float);
 void SpriteHandle_SetPos(int, float, float);
 void ReleaseResource(int);
-unsigned char SpriteAnim_Sample(Sprite *, int, void *);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
 int isJapanese();
 void TexMgr_SetTexture(TextManager *, const char *, ...);
@@ -399,7 +399,6 @@ static inline int ChoiceItemRC(int row, int column) {
 
 extern "C" {
 extern int g_gameMode;
-extern void SpriteAnim_Draw(void *obj);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 extern void *ItemDisplay_GetOrCreate(void);
@@ -410,11 +409,6 @@ extern void ItemDisplay_Destroy(void);
 extern void clTimerDisp_Draw(clTimerDisp *wnd);
 extern void clTimerDisp_dtor(clTimerDisp *wnd, int flag);
 extern void SpriteHandle_ResetAll(void);
-extern void DestroyRumbleController(void);
-extern void SetRumbleOutput(int a, int b);
-extern void SetRumbleMode(int a, int b, int c);
-extern void RumbleUpdate(void);
-extern void InitRumbleController(int mode);
 extern void SetSyncTarget(int id);
 }
 
@@ -542,16 +536,16 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
                 // before `player` in the first simplify sweep, so `player` is coloured
                 // after ChoiceAdvanceRow's `resource` and resource keeps r28.
                 SpriteAnimHandle *group;
-                SpriteAnim_Sample(self->groups[0]->sprite, 0x1ecd, &pos);
+                SpriteAnim_Sample(self->groups[0]->sprite, 0x1ecd, (SpriteAnimSample *)(&pos));
                 TexMgr_SetPos(self->text[0], pos.x, pos.y);
                 group = self->groups[0];
-                SpriteAnim_Sample(group->sprite, 0x1ecf, &pos);
+                SpriteAnim_Sample(group->sprite, 0x1ecf, (SpriteAnimSample *)(&pos));
                 TexMgr_SetPos(self->text[1], pos.x, pos.y);
                 group = self->groups[0];
-                SpriteAnim_Sample(group->sprite, 0x1ed1, &pos);
+                SpriteAnim_Sample(group->sprite, 0x1ed1, (SpriteAnimSample *)(&pos));
                 TexMgr_SetPos(self->text[2], pos.x, pos.y);
                 group = self->groups[0];
-                SpriteAnim_Sample(group->sprite, 0x1ed3, &pos);
+                SpriteAnim_Sample(group->sprite, 0x1ed3, (SpriteAnimSample *)(&pos));
                 TexMgr_SetPos(self->text[3], pos.x, pos.y);
                 int row = self->row;
                 int column = self->column;

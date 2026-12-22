@@ -6,6 +6,8 @@
 #include "game/types/AnimEntry.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void GetSpawnPosition(void *, float x, float y, float z);
@@ -192,10 +194,6 @@ extern float BuildOrientationFromYaw(float yaw);
 extern int ItemCollision_Check(void *);
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, int n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
-extern void ItemTracker_AcquireLock(void *);
-extern void * ItemTracker_GetTargetKart(void *);
-extern void ItemTracker_ReleaseLock(void *);
-extern void ItemTracker_SetTrackPhase(void *, int phase);
 extern void Item_BounceOffWall(float k1, float k2, void *, void *n, int se, int flag);
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
@@ -295,7 +293,6 @@ extern int ItemAlias_HitRemapLookup(int itemId);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
-extern int g_ccClass;
 
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 {

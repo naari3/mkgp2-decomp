@@ -87,10 +87,6 @@ extern int EnemyItemTable_GetDuration(void *, int);
 extern void ItemHolder_SetItem(void *, int, int);
 extern void ItemHolder_Update(void *);
 extern int ItemHolder_GetEffectCategory(void *);
-extern void ItemEffectBus_OrMask(void *, unsigned long long);
-extern void ItemEffectBus_ClearMask(void *, unsigned long long);
-extern void ItemEffectBus_ApplyItemConfirm(void *, int);
-extern void ItemEffectBus_ApplyItemEventClear(void *, int);
 extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 extern void PhysicsState_SetItemHitMode(void *, int);
@@ -145,7 +141,6 @@ static inline float Length(float value) {
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 extern "C" {
-unsigned char ItemEffectBus_ArmTornadoAndQuery(void *, int);
 unsigned char ItemObject_GetByteAt0xEC(void *, int);
 int EnemyItemTable_GetCooldown(void *, int);
 int EnemyItemTable_GetReaction(void *, int);
@@ -240,7 +235,6 @@ void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, 
 void PhysicsState_AddYaw(void *,float),PhysicsState_RenewLine(void *);
 void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(void *);
 void PhysicsState_AddPush(void *,int),SteerMgr_SetHold(void *,int),SteerMgr_Update(void *),DriveBehavior_Update(void *),PhysicsState_StartSpin(void *);
-void ItemEffectBus_SnapshotAndFullReset(void *);
 int PhysicsState_GetCollisionKartIdx(void *);
 KCMatrix *SteerMgr_GetRotMatrix(void *),*DriveBehavior_GetMatrix(void *),*PhysicsState_GetOrientMatrixPtr(void *),*SteerMgr_GetTransMatrix(void *);
 AIPosition *PhysicsState_GetPositionPtr(void *);
@@ -360,6 +354,7 @@ extern "C" void KartController_TimedUpdate(clEnemyThink *self) {
 extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
+#include "game/ItemEffectBus.h"
 static const KCVec sKartBounds = {9.6f, 9.6f, 12.0f};
 static const KCVec sKartCorners[4] = {
     {7.20000029f, 0.0f, 9.6f},

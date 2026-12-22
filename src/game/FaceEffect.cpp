@@ -1,3 +1,4 @@
+#include "game/sprite/Sprite.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
 #include "game/types/PcbLinkSlot.h"
@@ -27,10 +28,6 @@ void SoundMgr_Stop(int id);
 void SoundMgr_PlaySE(int id);
 void *GetCourseScene3D(void);
 Mtx *CObj_GetProjMatrix_Cached(void *scene);
-extern int g_cupId;
-extern int g_roundIndex;
-extern int g_consecutiveWinsTier;
-extern unsigned char g_namCamFlag;
 }
 
 #include "game/types/PlayerData.h"
@@ -38,8 +35,6 @@ extern "C" PlayerData g_playerData;
 
 #include "game/types/ResCtrl.h"
 
-extern "C" {
-}
 
 #include "game/ItemEffectBusPrivate.h"
 
@@ -49,10 +44,6 @@ extern "C" int KartSlot_GetHitFaceVariant(KartDriver *kart);
 
 #include "game/types/Sprite.h"
 
-extern "C" {
-void SpriteAnim_Draw(Sprite *s);
-unsigned char Sprite_AdvanceAnim(Sprite *s, float dt);
-}
 
 #include "game/types/clNormal3D.h"
 
@@ -127,6 +118,7 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #include "game/types/clFaceEffect.h"
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
+#include "game/clGame.h"
 
 static inline unsigned char TestBits(ItemEffectBus *st, unsigned long long mask) {
     unsigned char hit;

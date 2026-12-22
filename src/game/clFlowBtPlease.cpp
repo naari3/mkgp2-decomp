@@ -8,6 +8,10 @@
  * keyed elsewhere here; see docs/notes/rtti_classes.md ("clFlowBtPlease")
  * for the weak tables the original emitted after clPlayerPlate's table.
  */
+#include "game/sprite/Sprite.h"
+/* The target passes the value as a const short here (it changes register
+ * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
+int Sprite_SetAnimParam(Sprite *, short key, const short value);
 #include "game/types/PcbLinkSlot.h"
 #include "game/types/PlayerData.h"
 #include "game/RankingSpriteOwner_private.h"
@@ -31,10 +35,6 @@ extern void *g_rankLog;
 extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[];
 extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
-void SpriteAnim_Draw(Sprite *);
-void SpriteHandle_DrawAllLayersThunk2(void);
-void SprSlot_ClearAll(void);
-void Sprite_AdvanceAnim(Sprite *, float);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
 void FlowCoinDisplay_Show(int);
@@ -45,14 +45,11 @@ void CObj_ApplyViewport(void *, const float *);
 void SetupBgSprites(unsigned char);
 short Course_GetPreviewAnimId(int, int, int);
 short Cup_GetPanelSpriteId(int);
-int Sprite_SetAnimParam(Sprite *, short key, const short value);
 const char *Course_GetName(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
 unsigned char FaceEffect_IsSlotActive(int);
 const char *get_title_name(void *, int, int, int, int);
-void SpriteAnim_SetFlag(Sprite *, int);
-unsigned char SpriteAnim_Sample(Sprite *, int, void *);
 int GetDisplayBufferIndex();
 short FaceEffect_GetEmblemId(int);
 int FaceEffect_GetEmblemRes(int);
@@ -61,8 +58,6 @@ void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
 void LObjList_ApplyForCObj(void *);
 void KartDriver_RenderTimed(RankingDriver *, int, int);
-void SpriteHandle_DrawOnce(ResCtrl *, int);
-void ResCtrl_Clear(ResCtrl *);
 }
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
@@ -177,6 +172,7 @@ static const char *characterNamesRoman[13] = {
 
 
 #include "game/types/c_region.h"
+#include "game/SpriteHandle.h"
 C_REGION_BEGIN
 static inline const char *RankingCharacterName(int character) {
     if (isJapanese() == 0) return characterNamesKana[character];
@@ -361,7 +357,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     front.p->SetPos(lbl_806D9FA8, lbl_806D9FA8);
     TexMgr_SetTextureW(&text0, name);
     RankingNodeInfo pos;
-    SpriteAnim_Sample(front.p, 0x1ECD, &pos);
+    SpriteAnim_Sample(front.p, 0x1ECD, (SpriteAnimSample *)(&pos));
     labelPos[0][0] = pos.x;
     labelPos[0][1] = pos.y;
     TexMgr_SetPos(&text0, pos.x, pos.y);
@@ -372,21 +368,21 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     Sprite_SetAnimParam(front.p, 0x1ED5, 0x1ECD);
     TexMgr_SetTextureW(&text2, detail);
     text2.advance = lbl_806D9FF4;
-    SpriteAnim_Sample(front.p, 0x1ED7, &pos);
+    SpriteAnim_Sample(front.p, 0x1ED7, (SpriteAnimSample *)(&pos));
     labelPos[1][0] = pos.x;
     labelPos[1][1] = pos.y;
     TexMgr_SetPos(&text2, pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ED7, 0x1ECD);
     TexMgr_SetAlign(&text1, 0);
     TexMgr_SetTexture(&text1, lbl_806D9FF8, number);
-    SpriteAnim_Sample(front.p, 0x1ED9, &pos);
+    SpriteAnim_Sample(front.p, 0x1ED9, (SpriteAnimSample *)(&pos));
     int dx = RankingNameOffset();
     labelPos[2][0] = pos.x + dx;
     labelPos[2][1] = pos.y;
     TexMgr_SetPos(&text1, pos.x, pos.y);
     Sprite_SetAnimParam(front.p, 0x1ED9, 0x1ECD);
     TexMgr_SetAlign(&text1, 2);
-    SpriteAnim_Sample(front.p, 0xC24, &pos);
+    SpriteAnim_Sample(front.p, 0xC24, (SpriteAnimSample *)(&pos));
     labelPos[3][0] = pos.x;
     labelPos[3][1] = pos.y;
     const short (*params)[3] = rankingScreenParams;

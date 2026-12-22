@@ -1958,10 +1958,6 @@ out[3][2] = m[2][3];
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
-extern void HSD_AObjReqAnim(HSD_AObj* aobj, float frame);
-extern void HSD_DObjReqAnimAllByFlags(HSD_DObj* dobj, float frame, unsigned int flags);
-extern void HSD_RObjReqAnimAllByFlags(HSD_RObj* robj, float frame, unsigned int flags);
-void HSD_JObjReqAnimByFlags(HSD_JObj* jobj, unsigned int flags, float frame);
 typedef struct KartDriverJoints {
 unsigned char pad000[0xE8];
 HSD_JObj *joints[18];
@@ -2502,7 +2498,6 @@ KartDriver_Render_p26(driver, mode, context);
 }
 
 /* ==== game/RenderObj_ItemStateMachine.cpp (0x800426c8) ==== */
-void HSD_JObjReqAnimByFlags(HSD_JObj* jobj, unsigned int flags, float frame);
 #include "game/types/Vec3f.h"
 struct RenderFlags { char pad[0x10]; unsigned long long bits; };
 struct RenderVisibility { char pad[0x14]; unsigned char a, b; };
@@ -3360,6 +3355,7 @@ void *operator new(size_t size);
 
 
 #include "game/types/ISESlot.h"
+#include "sysdolphin/baselib/jobj.h"
 
 struct DisplayStruct {
     int f0;
