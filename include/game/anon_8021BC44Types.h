@@ -2,6 +2,7 @@
 #define GAME_ANON_8021BC44_TYPES_H
 
 #include "game/miyazakishare/DListUtil.h"
+#include "game/ChoicePanel.h"
 
 #include "game/sprite/Sprite.h"
 
@@ -224,9 +225,6 @@ void SpriteHandle_RecomputeCull(int sprite);
 void clCSPartsTARanking_Show(clCSPartsTARanking *p);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
-void ChoicePanel_Draw(ChoicePanel *p);
-void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
-void ChoicePanel_Close(ChoicePanel *p);
 unsigned char Card_IsCardInReader(void);
 float TaPassword_GetRecord(void);
 int TaPassword_GetDir(void);

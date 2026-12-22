@@ -1,5 +1,7 @@
 #ifndef GAME_TYPES_CLMNCARDT01_H
 #define GAME_TYPES_CLMNCARDT01_H
+
+#include "game/ChoicePanel.h"
 #include "game/types/clMnCardClasses.h"
 #include "game/singleton.h"
 #include "game/types/clTimerDisp.h"
@@ -32,7 +34,6 @@ int isJapanese(void);
 void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
-void ChoicePanel_dtor(ChoicePanel *p, int flag);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 
