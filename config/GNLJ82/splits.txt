@@ -4328,7 +4328,7 @@ game/SceneRoleTransitions.cpp:
 	.sdata2     start:0x806DBFC8 end:0x806DBFE0
 
 game/autodata/sdata2_806DBFE0.c:
-	.sdata2     start:0x806DBFE0 end:0x806DC0A8
+	.sdata2     start:0x806DBFE0 end:0x806DC088
 
 game/autodata/sdata_806D0970.c:
 	.sdata      start:0x806D0970 end:0x806D0990
@@ -4401,6 +4401,8 @@ game/ItemBanner.cpp:
 	.rodata     start:0x803F0A70 end:0x803F0AD8
 	.data       start:0x804EF0A0 end:0x804EF0C8
 	.sdata      start:0x806D09D0 end:0x806D09E8
+	.sdata2     start:0x806DC088 end:0x806DC0A8
+	.sbss2      start:0x806DCF70 end:0x806DCF78
 
 game/KartAlertPanel.cpp:
 	extab       start:0x8001EBD4 end:0x8001EC90
