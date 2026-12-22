@@ -31,7 +31,6 @@ int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
-unsigned char CreditMgr_AcceptorIsAbsent(void);
 unsigned char CreditMgr_TryConfirmPlay(int slot);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
@@ -51,6 +50,7 @@ void Sprite_Destroy(Sprite *sprite, int del);
 #include "game/types/clFlowFigureBT.h"
 #include "game/PCBCheck.h"
 #include "game/SpriteHandle.h"
+#include "game/CreditMgr.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {
