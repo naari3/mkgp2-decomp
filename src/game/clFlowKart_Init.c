@@ -59,7 +59,6 @@ extern InputState* g_pInputState;
 extern PlayerData g_playerData;
 extern int g_gameMode;
 extern signed char g_flowHintFade, g_flowHintVariant;
-extern const float lbl_806DA130, lbl_806DA134, lbl_806DA138, lbl_806DA13C, lbl_806DA144, lbl_806DA14C, lbl_806DA154, lbl_806DA15C, lbl_806DA174, lbl_806DA178, lbl_806DA17C, lbl_806DA180, lbl_806DA184, lbl_806DA188, lbl_806DA18C, lbl_806DA120, lbl_806DA124, lbl_806DA128, lbl_806DA12C, lbl_806DA140, lbl_806DA148, lbl_806DA150, lbl_806DA158, lbl_806DA160, lbl_806DA164, lbl_806DA168, lbl_806DA16C, lbl_806DA170;
 void SetSyncTarget(int);
 unsigned char PreloadResource(int);
 int CObj_LoadIntoGX(clCamera*, const FKVec*);
@@ -112,9 +111,10 @@ short g_kartSelectCharaSprites[14] = {
 
 }
 
+static void SetupDrivers(clFlowKart *self, int character);
+
 clFlowKart::clFlowKart() {
     FKVec vector;
-    float translation[12], rotation[12], scaling[12];
     float z, zero, initialScale;
     int character;
     SetSyncTarget(15);
@@ -127,9 +127,9 @@ clFlowKart::clFlowKart() {
     drivers[1] = 0;
     scene = new clCamera("cone.dat");
     model = new LObjList("cone.dat", 0);
-    initialScale = lbl_806DA174;
-    zero = lbl_806DA13C;
-    z = lbl_806DA178;
+    initialScale = 20.0f;
+    zero = 0.0f;
+    z = 50.0f;
     sprites[0] = 0;
     sprites[1] = 0;
     sprites[2] = 0;
@@ -142,44 +142,31 @@ clFlowKart::clFlowKart() {
     vector.y = zero;
     vector.z = z;
     CObj_LoadIntoGX(scene, &vector);
-    vector.x = lbl_806DA13C;
-    vector.y = lbl_806DA13C;
-    vector.z = lbl_806DA13C;
+    vector.x = 0.0f;
+    vector.y = 0.0f;
+    vector.z = 0.0f;
     CObj_ApplyViewport(scene, &vector);
     character = g_characterId;
-    PSMTXScale(scaling, lbl_806DA130, lbl_806DA130, lbl_806DA130);
-    copy_position(&position, &s_position);
-    PSMTXTrans(translation, position.x, position.y, position.z);
-    PSMTXIdentity(matrix);
-    PSMTXConcat(scaling, matrix, matrix);
-    PSMTXRotRad(rotation, 'x', lbl_806DA134);
-    PSMTXConcat(rotation, matrix, matrix);
-    PSMTXRotRad(rotation, 'y', lbl_806DA138);
-    PSMTXConcat(rotation, matrix, matrix);
-    PSMTXConcat(translation, matrix, matrix);
-    drivers[0] = new FKDriver(6, character, matrix, 0, 0, 0);
-    drivers[1] = new FKDriver(6, character, matrix, 0, 0, 2);
-    if (drivers[0]) RenderObj_ItemStateMachine_Timed(drivers[0], 0, lbl_806DA13C, lbl_806DA13C);
-    if (drivers[1]) RenderObj_ItemStateMachine_Timed(drivers[1], 0, lbl_806DA13C, lbl_806DA13C);
+    SetupDrivers(this, character);
     if (input()) {
         InputState* controller = input();
         controller->enabled = 1;
         controller->held = 0;
         controller->edge = 0;
     }
-    FlowTimer_Set(lbl_806DA144);
+    FlowTimer_Set((-1.0f));
     FlowGuide_Open(0x1ae2);
     texture = new TextManager;
     TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
-    TexMgr_SetPos(texture, lbl_806DA17C, lbl_806DA14C);
-    texture->advance = !isJapanese() ? lbl_806DA180 : lbl_806DA184;
+    TexMgr_SetPos(texture, 80.0f, 347.0f);
+    texture->advance = !isJapanese() ? (-2.0f) : (-2.5f);
     resource.resId = 0x1d5c;
-    resource.scaleX = lbl_806DA188;
-    resource.scaleY = lbl_806DA188;
+    resource.scaleX = 0.7f;
+    resource.scaleY = 0.7f;
     resource.flag = 1;
-    resource.x = lbl_806DA18C;
-    resource.y = lbl_806DA154;
-    resource.z = lbl_806DA15C;
+    resource.x = 330.0f;
+    resource.y = 192.0f;
+    resource.z = 1.0f;
     character = g_characterId;
     if (GetCoinMilage(&g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
         resource.colors[0] = -256;
@@ -199,7 +186,7 @@ clFlowKart::~clFlowKart() {
         state->held = 0;
         state->edge = 0;
     }
-    FlowTimer_Set(lbl_806DA144);
+    FlowTimer_Set((-1.0f));
     Sprite_Destroy(sprites[0], 1);
     Sprite_Destroy(sprites[1], 1);
     Sprite_Destroy(sprites[2], 1);
@@ -226,12 +213,12 @@ int clFlowKart::Update() {
     switch (state) {
     case 0:
         if (frame == 1) {
-            sprites[0] = new Sprite(0x16A, 1, lbl_806DA148, lbl_806DA158,
-                lbl_806DA15C, lbl_806DA15C, lbl_806DA13C, lbl_806DA15C);
-            sprites[1] = new Sprite(0x9C, 1, lbl_806DA160, lbl_806DA164,
-                lbl_806DA15C, lbl_806DA15C, lbl_806DA168, lbl_806DA15C);
-            sprites[2] = new Sprite(0x9C, 1, lbl_806DA16C, lbl_806DA164,
-                lbl_806DA15C, lbl_806DA15C, lbl_806DA13C, lbl_806DA15C);
+            sprites[0] = new Sprite(0x16A, 1, 240.0f, 312.0f,
+                1.0f, 1.0f, 0.0f, 1.0f);
+            sprites[1] = new Sprite(0x9C, 1, 305.0f, 260.0f,
+                1.0f, 1.0f, 3.1415927f, 1.0f);
+            sprites[2] = new Sprite(0x9C, 1, 556.0f, 260.0f,
+                1.0f, 1.0f, 0.0f, 1.0f);
             UpdateDisplay(g_characterId);
             FlowTimer_Set(timeLeft);
         }
@@ -300,21 +287,21 @@ int clFlowKart::Update() {
         return result;
     }
     if (sprites[0])
-        Sprite_AdvanceAnim(sprites[0], lbl_806DA170);
+        Sprite_AdvanceAnim(sprites[0], 0.0165f);
     if (sprites[1])
-        Sprite_AdvanceAnim(sprites[1], lbl_806DA170);
+        Sprite_AdvanceAnim(sprites[1], 0.0165f);
     if (sprites[2])
-        Sprite_AdvanceAnim(sprites[2], lbl_806DA170);
+        Sprite_AdvanceAnim(sprites[2], 0.0165f);
     if (drivers[0])
-        RenderObj_ItemStateMachine_Timed(drivers[0], 0, lbl_806DA13C, lbl_806DA13C);
+        RenderObj_ItemStateMachine_Timed(drivers[0], 0, 0.0f, 0.0f);
     if (drivers[1])
-        RenderObj_ItemStateMachine_Timed(drivers[1], 0, lbl_806DA13C, lbl_806DA13C);
+        RenderObj_ItemStateMachine_Timed(drivers[1], 0, 0.0f, 0.0f);
     if (sprites[3])
-        Sprite_AdvanceAnim(sprites[3], lbl_806DA170);
+        Sprite_AdvanceAnim(sprites[3], 0.0165f);
     if (sprites[4])
-        Sprite_AdvanceAnim(sprites[4], lbl_806DA170);
+        Sprite_AdvanceAnim(sprites[4], 0.0165f);
     if (sprites[5])
-        Sprite_AdvanceAnim(sprites[5], lbl_806DA170);
+        Sprite_AdvanceAnim(sprites[5], 0.0165f);
     return -1;
 }
 
@@ -335,10 +322,10 @@ void clFlowKart::Draw() {
     }
     if (state == 0 || state == 1 || state == 2) {
         SprSlot_Create(0x16ad, 4, 0, 0, 0);
-        SprSlot_SetPos(lbl_806DA148, lbl_806DA14C);
+        SprSlot_SetPos(240.0f, 347.0f);
         SprSlot_Commit();
         SprSlot_Create(g_kartSelectCharaSprites[g_characterId], 4, 0, 0, 0);
-        SprSlot_SetPos(lbl_806DA150, lbl_806DA154);
+        SprSlot_SetPos(186.0f, 192.0f);
         SprSlot_Commit();
         TextRenderer_Draw(TextRenderer_GetInstance(), texture, 5);
         if (selection == 1) {
@@ -364,10 +351,10 @@ int clFlowKart::HandleConfirm() {
     if (result != -1) {
         return result;
     }
-    timeLeft -= lbl_806DA140;
+    timeLeft -= 0.016666668f;
     InputMgr_GetPlayer(GetInputManager(), 0);
     input = (char*)SINGLETON_INSTANCE(g_pInputState);
-    if (*(int *)(input + 0x18) == 1 || timeLeft < lbl_806DA13C) {
+    if (*(int *)(input + 0x18) == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         if (selection == 0) {
             SetKartVariant(0);
@@ -400,11 +387,33 @@ int clFlowKart::HandleConfirm() {
         } else {
             result = 0x13;
         }
-        timeLeft = lbl_806DA144;
+        timeLeft = (-1.0f);
         PlayDecideSE();
     }
     FlowTimer_Set(timeLeft);
     return result;
+}
+
+/* The two drivers' pose: a plain static helper, so it is generated (and its
+ * constants pooled) between UpdateDisplay and HandleConfirm, then inlined
+ * into the ctor and stripped. */
+static void SetupDrivers(clFlowKart *self, int character) {
+    float scaling[12], rotation[12], translation[12];
+
+    PSMTXScale(scaling, 0.85f, 0.85f, 0.85f);
+    copy_position(&self->position, &s_position);
+    PSMTXTrans(translation, self->position.x, self->position.y, self->position.z);
+    PSMTXIdentity(self->matrix);
+    PSMTXConcat(scaling, self->matrix, self->matrix);
+    PSMTXRotRad(rotation, 'x', 0.17453292f);
+    PSMTXConcat(rotation, self->matrix, self->matrix);
+    PSMTXRotRad(rotation, 'y', 5.5850534f);
+    PSMTXConcat(rotation, self->matrix, self->matrix);
+    PSMTXConcat(translation, self->matrix, self->matrix);
+    self->drivers[0] = new FKDriver(6, character, self->matrix, 0, 0, 0);
+    self->drivers[1] = new FKDriver(6, character, self->matrix, 0, 0, 2);
+    if (self->drivers[0]) RenderObj_ItemStateMachine_Timed(self->drivers[0], 0, 0.0f, 0.0f);
+    if (self->drivers[1]) RenderObj_ItemStateMachine_Timed(self->drivers[1], 0, 0.0f, 0.0f);
 }
 
 #pragma push
@@ -421,9 +430,9 @@ void clFlowKart::UpdateDisplay(int kart) {
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
     Sprite_Destroy(sprites[5], 1);
-    sprites[3] = new Sprite(0x16B, 1, lbl_806DA120, lbl_806DA124);
-    sprites[4] = new Sprite(0x16B, 1, lbl_806DA120, lbl_806DA128);
-    sprites[5] = new Sprite(0x16B, 1, lbl_806DA120, lbl_806DA12C);
+    sprites[3] = new Sprite(0x16B, 1, 220.0f, 272.0f);
+    sprites[4] = new Sprite(0x16B, 1, 220.0f, 295.0f);
+    sprites[5] = new Sprite(0x16B, 1, 220.0f, 318.0f);
     {
     int arr[5] = {0x16B4, 0x16B3, 0x16B2, 0x16B1, 0x16B0};
     for (int a = 0; a < 5 - g_kartSelectStatTable[level][kart][0]; a++) Sprite_SetAnimParam(sprites[3], arr[a], -1);
