@@ -1679,15 +1679,13 @@ game/Item_KinokoNoKona.c:
 	.data       start:0x80421868 end:0x80421890
 	.sdata2     start:0x806D64B8 end:0x806D64E8
 
-game/autodata/sdata2_806D64E8.c:
-	.sdata2     start:0x806D64E8 end:0x806D6578
-
 game/Item_SealMissile.c:
 	extab       start:0x8000B7DC end:0x8000B804
 	extabindex  start:0x800240E0 end:0x8002411C
 	.text       start:0x80100F64 end:0x80103144
 	.rodata     start:0x803307E8 end:0x80330D10
 	.data       start:0x80421890 end:0x804218E0
+	.sdata2     start:0x806D64E8 end:0x806D6578
 
 game/Item_KartPart.c:
 	extab       start:0x8000B804 end:0x8000B814
