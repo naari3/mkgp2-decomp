@@ -829,7 +829,7 @@ void CourseEnvironment_ZeroInit(CourseEnvironmentView *self) {
     self->secondaryRenderer = 0; self->zoneVisibility = 0; self->effects = 0;
     self->subsystem = 0; self->objectManager = 0;
     self->joint28 = 0; self->joint2C = 0; self->joint48 = 0;
-    self->field378 = 0;
+    self->unused378 = 0;
     for (int i = 0; i < 8; ++i) { self->models[i] = 0; self->renderers[i] = 0; }
     self->zones = 0;
     for (int j = 0; j < 32; ++j) {

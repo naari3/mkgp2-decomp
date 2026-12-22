@@ -184,11 +184,11 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
 
 struct clRsContinueTaskBT : clMnCardT0Interface {
     float timeLeft;
-    int field2C;
+    int unused2C;
     int coins;
     unsigned char noCredit;
     unsigned char started;
-    int field38;
+    int unused38;
     int waiting;
     unsigned char autoQuit;
     OSTime waitStart;
@@ -211,8 +211,8 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
 /* Deferred generation: definitions in reverse target order. */
 
 clRsContinueTaskBT::clRsContinueTaskBT(int id)
-    : clMnCardT0Interface(id), field2C(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
-      field38(0), waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
+    : clMnCardT0Interface(id), unused2C(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
+      unused38(0), waiting(0), autoQuit(0), confirmed(0), waiter(0), counter(0), detail(0),
       prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)), panel(new CourseBanner) {
     SetLocalPcbRole(5);
     cursor = 0;
@@ -422,7 +422,7 @@ void clRsContinueTaskBT::Update() {
         clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
         if (waiter->CountFlagged() == 0 && waiting == 0) {
             waiting = 1;
-            field38 = 0;
+            unused38 = 0;
             waitStart = OSGetTime();
             waiter->BeginClose();
         }

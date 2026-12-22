@@ -313,7 +313,7 @@ clMrrCaution::~clMrrCaution() {}
 clMrrFace::~clMrrFace() {
     if (item) { delete item; item = 0; }
     if (mark) { delete mark; mark = 0; }
-    if (field34) { delete (VObject *)field34; field34 = 0; }
+    if (unusedObject) { delete (VObject *)unusedObject; unusedObject = 0; }
     if (caution) { delete caution; caution = 0; }
 }
 

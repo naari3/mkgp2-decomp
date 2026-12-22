@@ -767,7 +767,7 @@ static inline void CoinFill(CoinSpawn *table, int mode)
             ((Coin *)((unsigned char *)g_coinRows + offset))->mode = mode;
             ((Coin *)((unsigned char *)g_coinRows + offset))->state = 0;
             ((Coin *)((unsigned char *)g_coinRows + offset))->owner = 0;
-            ((Coin *)((unsigned char *)g_coinRows + offset))->field6C = 0;
+            ((Coin *)((unsigned char *)g_coinRows + offset))->unused6C = 0;
             ((Coin *)((unsigned char *)g_coinRows + offset))->count = -1;
             ((Coin *)((unsigned char *)g_coinRows + offset))->timer = 0.0f;
             ((Coin *)((unsigned char *)g_coinRows + offset))->scale = 0.0f;

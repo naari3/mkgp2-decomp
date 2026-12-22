@@ -957,6 +957,8 @@ config.libs = [
             Object(Matching, "game/Item_Tick_Magnet.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_Tick_BananaTrain.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_BossGaraga.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/Item_Tick_Killer2Shot.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/Item_Tick_Hou2.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_Explosion.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_Pooka.c", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/Item_Kamen.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),

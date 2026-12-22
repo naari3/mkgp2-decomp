@@ -14,7 +14,7 @@ typedef struct TCPConn {
     /* 0x10 */ int countdown;
     /* 0x14 */ int channel;      /* peer PCB id */
     /* 0x18 */ int connectPhase;
-    /* 0x1C */ int field1C;
+    /* 0x1C */ int unused1C;     /* set to 1 when a link comes up, never read */
     /* 0x20 */ int recvRetries;  /* the retry count TCPConnRecv uses */
     /* 0x24 */ int readPosition;       /* receive ring */
     /* 0x28 */ int recvWritePosition;
