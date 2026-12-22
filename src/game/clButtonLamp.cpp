@@ -6,13 +6,12 @@
  */
 extern "C" {
 void MemoryManager_TimedFree(void *);
-void *StrPcb_GetInstance(void);
-void StrPcb_ClearStatusBits(void *pcb, int bits);
 void DebugPrintf(const char *fmt, ...);
 }
 
 #define CLBUTTONLAMP_CTOR
 #include "game/types/clButtonLamp.h"
+#include "game/StrPcbDevice.h"
 
 extern "C" const unsigned char lbl_806DA260, lbl_806DA261;
 extern "C" void StrPcb_SetStatusBits(void *, int, int);

@@ -1,5 +1,7 @@
 #ifndef GAME_ANON_8021BC44_TYPES_H
 #define GAME_ANON_8021BC44_TYPES_H
+
+#include "game/misc3d/Draw2D.h"
 #include <vector>
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -219,10 +221,6 @@ void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 void ChoicePanel_Draw(ChoicePanel *p);
 void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
 void ChoicePanel_Close(ChoicePanel *p);
-int Time_GetClockDigit(int digit, float time);
-void Draw2D_TimeRGBA(int a, int b, float x, float y, float s, float sx, float sy, float alpha, float time);
-void Draw2D_TextF1RGBA(int a, float x, float y, float s, float sx, float sy, float alpha, void *tex, ...);
-void Draw2D_SpriteScaledAlpha(int a, float x, float y, float z, float s, float alpha, int res, int c);
 void SetRumbleOutput(int a, int b);
 unsigned char Card_IsCardInReader(void);
 float TaPassword_GetRecord(void);

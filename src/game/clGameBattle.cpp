@@ -622,6 +622,7 @@ struct VsCarObject {
     KartMove *move;
 };
 #include "game/types/clInputInterface.h"
+#include "game/RankLog.h"
 extern "C" {
 extern int g_currentSceneState;
 extern unsigned char g_isCommHost;
@@ -725,7 +726,6 @@ float *Path_LookupCheckpointOffset(void *path, int slot, int which);
 unsigned char JObj_IsForwardDotBelowThreshold(void *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
-void TitleStats_AccumDistanceCounter(void *stats, int display, int reverse);
 void RaceVoice_TickOvertakeTimer(int slot);
 void RaceVoice_ResetOvertakeCountdown(int slot);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
@@ -779,10 +779,8 @@ void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void CoinEvent_PlayResultSE(void *car, int pos);
-void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void WeatherSystem_OnLap(void);
-void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);

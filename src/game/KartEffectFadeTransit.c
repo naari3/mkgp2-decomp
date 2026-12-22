@@ -1,5 +1,6 @@
 #include "game/types/BoostKart.h"
 #include "game/types/KartEffectFadeTransit.h"
+#include "game/TornadoEffect.h"
 
 typedef struct KartEffectFadeTransitOwner {
     unsigned char pad[8];
@@ -9,7 +10,6 @@ typedef struct KartEffectFadeTransitOwner {
     int numSpeedCurves;
 } KartEffectFadeTransitOwner;
 
-extern void KartBody_SetWarpTransitFlag(void *kartBody, int enabled);
 extern void ShadowBillboard_BeginFadeCleanup(void *shadowBillboard);
 extern void ShadowBillboard_SetField0xA4(void *shadowBillboard, float value);
 

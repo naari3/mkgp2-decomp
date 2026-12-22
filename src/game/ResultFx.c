@@ -1,3 +1,4 @@
+#include "game/misc3d/Draw2D.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
@@ -39,9 +40,6 @@ extern void TextRenderer_Draw(void *p, void *tm, int n);
 inline ResCtrl::~ResCtrl() {}
 
 extern "C" {
-extern void DrawScreenFill(int layer, float r, float g, float b, float a);
-extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
-extern void Draw2D_SpriteScaledRGBA(int obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void SpriteHandle_DrawOnce(void *res, int n);
 extern const char *Course_GetTexture(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);

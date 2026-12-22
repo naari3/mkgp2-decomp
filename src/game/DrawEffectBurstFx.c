@@ -1,5 +1,6 @@
 #include "game/DrawEffectAccess.h"
 #include "game/types/CameraView.h"
+#include "game/VfxSlot.h"
 
 extern CameraView g_drawEffectCamera;
 
@@ -16,7 +17,6 @@ extern double cos(double x);
 
 extern float FAbs_FloatAsDouble(float x);
 
-extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
 
 
 int Rand_RangeIntMax(int max);

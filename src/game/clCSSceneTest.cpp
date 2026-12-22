@@ -14,6 +14,7 @@
  * gives the original's name/vtable/code interleaving one page at a time
  * (docs/notes/rtti_classes.md, "the test-mode scene").
  */
+#include "game/misc3d/Draw2D.h"
 #include "game/TestMenuPage.h"
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
@@ -38,11 +39,8 @@ void clCSResultGP_DrawModels(void *d);
 void PreviewModel_RenderAll(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
-void Draw2D_TextF1(void *, float, float, const char *, ...);
 char *Chara_GetName(int, int);
 void ReleaseResource(int);
-void Draw2D_Sprite(void *, float, float, int, unsigned int);
-void Draw2D_TextF0(void *, float, float, const char *, ...);
 void GXDrawDone();
 void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
@@ -53,11 +51,6 @@ int Cup_GetModelResource(int, int);
 int Item_GetIconSprite(int, int);
 char *Item_GetLocalizedName(int);
 char *Item_GetLocalizedVariantText(int, int);
-void Draw2D_SpriteScaledRGBA(void *, float, float, float, float, float, float, float, float, int, int);
-void Draw2D_SpriteRGBA(void *, float, float, float, float, float, float, int, int);
-void Draw2D_TextF1RGBA(void *, float, float, float, float, float, float, const char *, ...);
-void Draw2D_TextF1ScaledRGBA(void *, float, float, float, float, float, float, float, float, const char *, ...);
-void Draw2D_TextF0RGBA(void *, float, float, float, float, float, float, const char *, ...);
 }
 struct clCSModel;
 extern "C" {
@@ -109,16 +102,16 @@ struct TitlePreview {
     virtual void Update();
     virtual void Draw();
 };
-extern "C" TitlePreview *clTitleDisp2_Create(void *);
+extern "C" TitlePreview *clTitleDisp2_Create(int layer);
 
 /* Sprite/sound id viewer (scene 3). */
 class clCSPartsSpriteTest : public clCTaskInterface {
 public:
     unsigned char quit;
-    void *text;
+    int layer; /* sprite layer the test screens draw to */
     int soundId;
     int repeat;
-    clCSPartsSpriteTest() : clCTaskInterface(0) { quit = 0; text = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
+    clCSPartsSpriteTest() : clCTaskInterface(0) { quit = 0; layer = 0; soundId = 0x32e; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsSpriteTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
@@ -144,8 +137,8 @@ public:
         if (soundId <= -1) soundId = 0x2aff;
         if (soundId >= 0x2b00) soundId = 0;
         if (old != soundId) ReleaseResource(old);
-        Draw2D_Sprite(text, 320.0f, 240.0f, soundId, 0);
-        Draw2D_TextF0(text, 20.0f, 20.0f, "スプライトID %04d", soundId);
+        Draw2D_Sprite(layer, 320.0f, 240.0f, soundId, 0);
+        Draw2D_TextF0(layer, 20.0f, 20.0f, "スプライトID %04d", soundId);
     }
     virtual void Draw() {}
 };
@@ -153,7 +146,7 @@ public:
 /* Title preview: character, title and variant (scene 4). */
 class clCSPartsTitleTest : public clCTaskInterface {
 public:
-    void *text;
+    int layer; /* sprite layer the test screens draw to */
     int cursor;
     int repeat;
     int character;
@@ -161,7 +154,7 @@ public:
     int variant;
     TitlePreview *preview;
     clCSPartsTitleTest() : clCTaskInterface(0) {
-        text = 0; cursor = 0; repeat = 0; character = 0; title = 0; variant = 0; preview = 0;
+        layer = 0; cursor = 0; repeat = 0; character = 0; title = 0; variant = 0; preview = 0;
         SpriteHandle_ResetAll();
         clTitleDisp2_Load();
     }
@@ -206,15 +199,15 @@ public:
                 break;
             }
         }
-        Draw2D_TextF1(text, 20.0f, 24.0f * cursor + 140.0f, "＞");
-        Draw2D_TextF1(text, 40.0f, 140.0f, "ＣＨＡＲＡ ： %s", Chara_GetName(character, -1));
-        Draw2D_TextF1(text, 40.0f, 164.0f, "ＴＩＴＬＥ ： %d", title);
-        Draw2D_TextF1(text, 40.0f, 188.0f, "ＰＡＲＡＭ ： %d", variant);
+        Draw2D_TextF1(layer, 20.0f, 24.0f * cursor + 140.0f, "＞");
+        Draw2D_TextF1(layer, 40.0f, 140.0f, "ＣＨＡＲＡ ： %s", Chara_GetName(character, -1));
+        Draw2D_TextF1(layer, 40.0f, 164.0f, "ＴＩＴＬＥ ： %d", title);
+        Draw2D_TextF1(layer, 40.0f, 188.0f, "ＰＡＲＡＭ ： %d", variant);
         void *db;
         if ((db = g_rankLog) == 0) db = 0;
         if (db) {
             char *name = get_title_name(db, title, variant, character, 0);
-            Draw2D_TextF1(text, 40.0f, 236.0f, "称号「 %s 」", name);
+            Draw2D_TextF1(layer, 40.0f, 236.0f, "称号「 %s 」", name);
         }
         if (changed) {
             if (preview) {
@@ -226,7 +219,7 @@ public:
             g_playerData.variant = character;
             g_playerData.title = title;
             g_playerData.titleParam = variant;
-            preview = clTitleDisp2_Create(text);
+            preview = clTitleDisp2_Create(layer);
             if (!preview) return;
         }
         preview->Update();
@@ -243,7 +236,7 @@ public:
 class clCSPartsGetItemTest : public clCTaskInterface {
 public:
     unsigned char quit;
-    void *text;
+    int layer; /* sprite layer the test screens draw to */
     int item;
     clCSModel *model;
     int repeat;
@@ -252,7 +245,7 @@ public:
     ParamEntry *table;
     clCSPartsGetItemTest() : clCTaskInterface(0) {
         PreviewModel_InitLists();
-        quit = 0; text = 0; item = 1; model = 0;
+        quit = 0; layer = 0; item = 1; model = 0;
         table = (ParamEntry *)AllocArray(0x1e4c);
         cursor = 0; editRepeat = 0;
         for (int i = 0; i < 277; i++) table[i] = *Item_GetDisplayXform(i);
@@ -352,37 +345,37 @@ public:
             clCSModel_SetRotation(model, 0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
             float scale = 0.02f * p->v[6];
             clCSModel_SetScale(model, scale, scale, scale);
-            Draw2D_TextF1(text, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");
-            Draw2D_TextF1(text, 100.0f, 50.0f, "アイテムＮＯ %03d", item);
-            Draw2D_TextF1(text, 100.0f, 74.0f, "ＴＸ：%f", p->v[0]);
-            Draw2D_TextF1(text, 100.0f, 98.0f, "ＴＹ：%f", p->v[1]);
-            Draw2D_TextF1(text, 100.0f, 122.0f, "ＴＺ：%f", p->v[2]);
-            Draw2D_TextF1(text, 100.0f, 146.0f, "ＲＸ：%f", p->v[3]);
-            Draw2D_TextF1(text, 100.0f, 170.0f, "ＲＹ：%f", p->v[4]);
-            Draw2D_TextF1(text, 100.0f, 194.0f, "ＲＺ：%f", p->v[5]);
-            Draw2D_TextF1(text, 100.0f, 218.0f, "Ｓ　：%f", p->v[6]);
+            Draw2D_TextF1(layer, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");
+            Draw2D_TextF1(layer, 100.0f, 50.0f, "アイテムＮＯ %03d", item);
+            Draw2D_TextF1(layer, 100.0f, 74.0f, "ＴＸ：%f", p->v[0]);
+            Draw2D_TextF1(layer, 100.0f, 98.0f, "ＴＹ：%f", p->v[1]);
+            Draw2D_TextF1(layer, 100.0f, 122.0f, "ＴＺ：%f", p->v[2]);
+            Draw2D_TextF1(layer, 100.0f, 146.0f, "ＲＸ：%f", p->v[3]);
+            Draw2D_TextF1(layer, 100.0f, 170.0f, "ＲＹ：%f", p->v[4]);
+            Draw2D_TextF1(layer, 100.0f, 194.0f, "ＲＺ：%f", p->v[5]);
+            Draw2D_TextF1(layer, 100.0f, 218.0f, "Ｓ　：%f", p->v[6]);
             tier = Item_GetTier(item);
             overlay = Item_GetOverlayIcon(item);
             if (tier < 0) icon8 = -1;
             else icon8 = tier + 0x503;
             iconC = overlay < 0 ? -1 : overlay + 0x4f3;
             params = ItemClass_GetColor(tier);
-            Draw2D_SpriteScaledRGBA(text, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
-            Draw2D_SpriteRGBA(text, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
+            Draw2D_SpriteScaledRGBA(layer, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
+            Draw2D_SpriteRGBA(layer, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);
             int icon = Cup_GetModelResource(g_cupId, 0);
-            Draw2D_SpriteRGBA((char *)text + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
-            Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon8, 0);
-            Draw2D_SpriteRGBA(text, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);
+            Draw2D_SpriteRGBA(layer + 1, 114.0f, 418.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
+            Draw2D_SpriteRGBA(layer, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon8, 0);
+            Draw2D_SpriteRGBA(layer, 313.0f, 389.0f, 1.0f, 1.0f, 1.0f, 1.0f, iconC, 0);
             icon = Item_GetIconSprite(item, 0);
-            Draw2D_SpriteRGBA(text, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
-            Draw2D_TextF1RGBA(text, 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f, "新しいアイテムを獲得しました！！");
+            Draw2D_SpriteRGBA(layer, 377.0f, 395.0f, 1.0f, 1.0f, 1.0f, 1.0f, icon, 0);
+            Draw2D_TextF1RGBA(layer, 206.0f, 319.0f, 1.0f, 1.0f, 1.0f, 1.0f, "新しいアイテムを獲得しました！！");
             if (params) {
                 char *name = Item_GetLocalizedName(item);
-                Draw2D_TextF1ScaledRGBA(text, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3], name);
+                Draw2D_TextF1ScaledRGBA(layer, 224.0f, 362.0f, 0.66f, 0.66f, params[0], params[1], params[2], params[3], name);
             }
-            Draw2D_TextF0RGBA(text, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 0));
-            Draw2D_TextF0RGBA(text, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 1));
-            Draw2D_TextF0RGBA(text, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 2));
+            Draw2D_TextF0RGBA(layer, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 0));
+            Draw2D_TextF0RGBA(layer, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 1));
+            Draw2D_TextF0RGBA(layer, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 2));
             clCSModel_SetAlpha(model, 1.0f);
             PreviewModel_Queue(model, 0);
         }
@@ -394,11 +387,11 @@ public:
 class clCSPartsRankTest : public clCTaskInterface {
 public:
     unsigned char quit;
-    void *text;
+    int layer; /* sprite layer the test screens draw to */
     int titleId;
     int variant;
     int repeat;
-    clCSPartsRankTest() : clCTaskInterface(0) { quit = 0; text = 0; titleId = 0; variant = 0; repeat = 0; SpriteHandle_ResetAll(); }
+    clCSPartsRankTest() : clCTaskInterface(0) { quit = 0; layer = 0; titleId = 0; variant = 0; repeat = 0; SpriteHandle_ResetAll(); }
     virtual void Finish() { delete this; }
     virtual ~clCSPartsRankTest() { SpriteHandle_ResetAll(); }
     virtual void Update() {
@@ -451,7 +444,7 @@ public:
             db = 0;
         }
         if (db) {
-            Draw2D_TextF1(text, 20.0f, 20.0f, get_title_name(db, titleId, variant, 0, 0));
+            Draw2D_TextF1(layer, 20.0f, 20.0f, get_title_name(db, titleId, variant, 0, 0));
         }
     }
     virtual void Draw() {}

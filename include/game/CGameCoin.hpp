@@ -59,7 +59,9 @@ static inline bool Trail_Spawn(CoinShotTrail *t, float a, float b)
     return true;
 }
 
-/* The coins of the Donkey Kong challenge (clCGameDK.cpp). */
+/* The coins of the Donkey Kong challenge (clCGameDK.cpp); they use that
+ * unit's ShotSet view, so only that unit compiles the class for now. */
+#ifdef CGAMECOIN_DK
 struct clCGameDKCoin : clCGameCoinBase {
     clCGameDKCoin(const char *modelFile, const char *trailFile) : clCGameCoinBase(modelFile, trailFile) {
         Object_SetJObjScaleXYZ(model, 1.1f, 1.1f, 1.1f);
@@ -143,6 +145,7 @@ struct clCGameDKCoin : clCGameCoinBase {
         }
     }
 };
+#endif /* CGAMECOIN_DK */
 
 /* The fireworks of the Mario challenge (clCGameMR.cpp). Its members name
  * float objects of that unit's pool (a float-pool stand-in, docs/open_work.md),
@@ -229,5 +232,125 @@ struct clCGameMRCoin : clCGameCoinBase {
     }
 };
 #endif /* CGAMECOIN_MR */
+
+/* The coins of the Koopa challenge (clCGameKP.cpp), seven trail points
+ * each. As for MR, only that unit compiles the class for now. */
+#ifdef CGAMECOIN_KP
+inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile, int trails) {
+    xC = 0;
+    x10 = 0;
+    trailCount = trails;
+    model = new clNormal3D(modelFile, 1);
+    clNormal3D_SetFlags(model, 0x40000000, 0);
+    trailModel = new clNormal3D(trailFile, 1);
+    HSD_JObjSetFlags(Archive_GetRootJObj(trailModel), 0x200);
+    for (int i = 0; i < 6; i++) {
+        shots[i].active = 0;
+        shots[i].timer = 0;
+        shots[i].rot = CGAMECOIN_ZERO;
+        shots[i].alpha = CGAMECOIN_ZERO;
+        shots[i].x4 = 0;
+        shots[i].pos.Zero();
+        shots[i].vel.Zero();
+        for (int j = 0; j < 20; j++) {
+            shots[i].trail[j].age = -1;
+        }
+    }
+    if (trailCount >= 20) {
+        trailCount = 19;
+    }
+}
+
+static inline unsigned char CoinTrail_Spawn(CoinShotTrail *tr, float angle, float height) {
+    if (tr->age >= 0) {
+        return 0;
+    }
+    tr->age = 0;
+    angle = 360.0f * angle;
+    tr->pos.x = 5.0f * LUT_Sin12Bit(angle);
+    tr->pos.y = 10.0f * height;
+    tr->pos.z = 5.0f * LUT_CosineDeg(angle);
+    return 1;
+}
+
+struct clCGameKPCoin : clCGameCoinBase {
+    clCGameKPCoin(const char *modelFile, const char *trailFile) : clCGameCoinBase(modelFile, trailFile, 7) {}
+    virtual ~clCGameKPCoin() {}
+    virtual void Update() { /* 0x80130D2C size:0x2B0 */
+        CoinShotTrail *trail;
+        int i;
+        int j;
+
+        for (i = 0; i < 6; i++) {
+            if (shots[i].active != 0) {
+                trail = shots[i].trail;
+                shots[i].pos.x += shots[i].vel.x;
+                shots[i].pos.y += shots[i].vel.y;
+                shots[i].pos.z += shots[i].vel.z;
+                shots[i].vel.y -= 0.1f;
+                shots[i].rot += 5.0f;
+                if (shots[i].rot > 360.0f) {
+                    shots[i].rot -= 360.0f;
+                }
+                shots[i].alpha = 1.0f - shots[i].timer / 100.0f;
+                for (j = 0; j < trailCount; j++) {
+                    if (trail[j].age >= 0) {
+                        trail[j].pos.y -= 2.0f;
+                        if (++trail[j].age > 10) {
+                            trail[j].age = -1;
+                        }
+                    }
+                }
+                if ((shots[i].timer & 3) == 0) {
+                    for (j = 0; j < trailCount; j++) {
+                        if (CoinTrail_Spawn(&trail[j], g_randTable64[xC], g_randTable48[x10]) == 1) {
+                            trail[j].pos.x += shots[i].pos.x;
+                            trail[j].pos.y += shots[i].pos.y;
+                            trail[j].pos.z += shots[i].pos.z;
+                            break;
+                        }
+                    }
+                    if (++xC >= 64) {
+                        xC = 0;
+                    }
+                    if (++x10 >= 48) {
+                        x10 = 0;
+                    }
+                }
+                if (++shots[i].timer >= 100) {
+                    shots[i].active = 0;
+                }
+            }
+        }
+    }
+    virtual void Draw() { /* 0x80130B5C size:0x1D0 */
+        int i;
+        int j;
+        void *node;
+        float t;
+        float scale;
+
+        for (i = 0; i < 6; i++) {
+            if (shots[i].active != 0) {
+                Object_SetJObjPositionVec(model, &shots[i].pos);
+                Object_SetJObjRotationY(model, 0.017453289f * shots[i].rot);
+                Object_SetJObjScaleXYZ(model, 1.2f, 1.2f, 1.2f);
+                Object_SetColorAlphaOnly(model, shots[i].alpha, 0);
+                Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
+                node = LinkedNode_GetField10_OrFallback(model, 0);
+                Object_RenderJObjEx(model, node == 0 ? 0 : ((HSD_JObj *)node)->next, 7);
+                for (j = 0; j < trailCount; j++) {
+                    t = shots[i].trail[j].age / 10.0f;
+                    scale = 2.0f - t;
+                    Object_SetJObjPositionVec(trailModel, &shots[i].trail[j].pos);
+                    Object_SetJObjScaleXYZ(trailModel, scale, scale, scale);
+                    Object_SetColorAlphaOnly(trailModel, (1.0f - t) * shots[i].alpha, 0);
+                    Object_RenderJObjTree(trailModel, 7);
+                }
+            }
+        }
+    }
+};
+#endif /* CGAMECOIN_KP */
 
 #endif /* GAME_CGAMECOIN_HPP */

@@ -101,8 +101,6 @@ ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(ItemDisplay *d);
 void UiSE_CountdownTick(int t);
 void UiSE_Decide2(void);
-void TitleStats_ResetRaceStagingState(RankLog *log);
-void RankLog_OnRoundComplete(RankLog *log);
 void DebugPrintf(const char *fmt, ...);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CoinCounter_Draw(CoinCounter *p);
@@ -146,6 +144,7 @@ static inline float ElapsedMs(OSTime start) {
 
 #include "game/types/CoinPromptHolder.h"
 #include "game/PCBCheck.h"
+#include "game/RankLog.h"
 
 inline CourseBanner::CourseBanner() : state(3), timer(0) {
     main.mode = 2;

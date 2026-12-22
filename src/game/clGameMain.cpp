@@ -35,7 +35,7 @@ extern int g_objCollChecker;
 extern void Backup_PublishShadowCopy_Inline(void);
 extern void ZoneTable_Destroy(void);
 extern void HSD_FObjForceLinearInterp(int);
-extern GameModePlayerData g_playerData;
+extern PlayerData g_playerData;
 extern int g_cupId;
 extern int g_gameMode;
 extern int g_tamagoPickCursor;
@@ -148,7 +148,7 @@ clGameMain::~clGameMain() {
     }
     g_drawManager = 0;
     HSD_FObjForceLinearInterp(0);
-    g_playerData.DecrementRemaining();
+    PlayerData_UsePlay(&g_playerData);
 }
 
 

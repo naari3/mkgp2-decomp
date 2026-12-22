@@ -22,8 +22,6 @@ extern "C" {
 void OverlayText(int layer, int flag, int row, const char *fmt, ...);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-void *StrPcb_GetInstance(void);
-int StrPcb_GetReceivedPosData(void *pcb);
 void StrPcb_SetStatusBits(void *pcb, int bits, int arg);
 void StrPcb_SetPositionTarget(void *pcb, short target);
 void JvsInput_SetSteeringCalibration(int value);
@@ -40,6 +38,7 @@ static const char *const s_pedalNames[2] = { "RIGHT PEDAL", "LEFT  PEDAL" };
 static const char *const s_jobRunnerName = "clJobRunner";
 
 #include "game/types/clJobRunner.h"
+#include "game/StrPcbDevice.h"
 
 struct clCab : clJobRunner {
     int steer;     /* 0x04 */

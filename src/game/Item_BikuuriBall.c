@@ -6,6 +6,7 @@
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -212,8 +213,6 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

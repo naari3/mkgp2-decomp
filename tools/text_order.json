@@ -14,24 +14,6 @@
     "__dt__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>Fv",
     "SharedPtr_Init"
   ],
-  "src/game/clCGameKP.cpp": [
-    "clCGameKP_DrawRace",
-    "CGameCoin_Draw",
-    "CGameCoin_Update",
-    "DefeatDemo_Update",
-    "BossKoopa_UpdateAnim",
-    "KoopaFireball_Update",
-    "Shell_UpdateState",
-    "__dt__9clCGameKPFv",
-    "__ct__9clCGameKPFv",
-    "CGameCoin_InitDefeatDemo",
-    "BossKoopa_Init",
-    "CGameCoin_InitFields",
-    "CoinParticle_Draw",
-    "CoinParticle_Update",
-    "__dt__13clCGameKPCoinFv",
-    "CGameCoin_ProcessInput"
-  ],
 "src/game/clCSSceneAttract.cpp": [
 "__ct__16clCSSceneAttractFiPv",
 "clCSPartsExplain_Create",

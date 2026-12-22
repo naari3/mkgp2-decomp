@@ -16,6 +16,8 @@
 /* Shared effect parameter pool, addressed from one section base. */
 #include "game/speed_curves.h"
 #include "game/PCBCheck.h"
+#include "game/VfxSlot.h"
+#include "game/ItemObjectManager.h"
 
 const float g_starAuraCharScales[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
 
@@ -164,7 +166,6 @@ static inline void CoinJumpFx_UpdateParticleGrid_ByValue(void *fx, Vec pos, floa
 
 extern float KartFxParam_GetConst1p5(void *driver);
 
-extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
 
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
@@ -173,7 +174,6 @@ extern CameraView g_drawEffectCamera;
 
 extern int Rand_RangeIntMax(int max);
 
-extern void VfxSlot_ResolveJoint(void *slot, const char *name);
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 
@@ -196,7 +196,6 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
 
 extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
 
-extern void VfxSlot_SetUVScroll(void *slot, float u, float v);
 
 extern float KartCharacterParam_GetFxSizeFactor(void *driver);
 
@@ -349,7 +348,6 @@ extern void KartFx_DriftPuffParticleTick(DrawEffect *effect);
 
 double atan2(double, double);
 
-extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
 extern void Mtx44_Inverse_GaussJordan(float out[4][4], float m[4][4]);
 
@@ -424,7 +422,6 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
 }
 
 
-extern void VfxSlot_SetAnimFrame(void *slot, float frame);
 
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float sx, float sy, float sz);
 
@@ -980,7 +977,6 @@ void cLNormal3DWrap_Slot_SetRotationQuat(void *model, float x, float y, float z,
 void cLNormal3DWrap_Slot_Render(void *model);
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
@@ -1011,7 +1007,6 @@ extern double sin(double);
 extern const char lbl_8032A890[];
 
 
-void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
 extern void Mtx44_Scale_Uniform(float scale, float dst[4][4], float src[4][4]);
 

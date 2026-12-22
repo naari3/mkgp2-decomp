@@ -10,6 +10,7 @@ C_REGION_END
 
 #include "game/types/SceneCamera.h"
 #include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 
 struct ISESlotOwner {
     unsigned char pad00[0x18];
@@ -56,7 +57,6 @@ void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
 void SoundDirection_DebugDraw(void);
-void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);

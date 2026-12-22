@@ -217,28 +217,28 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         if (rank < 10) {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, pulse, pulse,
                         alpha,
-                        GetTextureByIdAndLang(0x3A, -1));
+                        (const char *)GetTextureByIdAndLang(0x3A, -1));
             Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, pulse, pulse,
                         alpha,
-                        GetTextureByIdAndLang(0x3B, -1), rank + 1);
+                        (const char *)GetTextureByIdAndLang(0x3B, -1), rank + 1);
         } else {
             Draw2D_TextF1RGBA(1, *lx, s_rowY[0], 1.0f, 1.0f, 1.0f,
                         alpha,
-                        GetTextureByIdAndLang(0x3A, -1));
+                        (const char *)GetTextureByIdAndLang(0x3A, -1));
             Draw2D_TextF1RGBA(1, *vx, s_rowY[0], 1.0f, 1.0f, 1.0f,
                         alpha,
-                        GetTextureByIdAndLang(0x3B, -1), rank + 1);
+                        (const char *)GetTextureByIdAndLang(0x3B, -1), rank + 1);
         }
     }
     if (time < best || best < 0.0f) {
         Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, pulse, pulse,
                     alpha,
-                    GetTextureByIdAndLang(0x40, -1));
+                    (const char *)(GetTextureByIdAndLang(0x40, -1)));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, pulse, pulse, alpha, time);
     } else {
         Draw2D_TextF1RGBA(1, *lx, s_rowY[1], 1.0f, 1.0f, 1.0f,
                     alpha,
-                    GetTextureByIdAndLang(0x40, -1));
+                    (const char *)(GetTextureByIdAndLang(0x40, -1)));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
     if (g_ccClass != 0) {
@@ -246,20 +246,20 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
         if (rank == 0) {
             if (isJapanese() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse,
-                            pulse, alpha, GetTextureByIdAndLang(0x3C, -1));
+                            pulse, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             } else {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, pulse,
-                            pulse, alpha, GetTextureByIdAndLang(0x3C, -1));
+                            pulse, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             }
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, pulse, pulse, alpha,
                         TaRecord_GetTime_Current(0));
         } else {
             if (isJapanese() == 1) {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f,
-                            1.0f, alpha, GetTextureByIdAndLang(0x3C, -1));
+                            1.0f, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             } else {
                 Draw2D_TextF1RGBA(1, *lx, s_rowY[2], 1.0f, 1.0f,
-                            1.0f, alpha, GetTextureByIdAndLang(0x3C, -1));
+                            1.0f, alpha, (const char *)(GetTextureByIdAndLang(0x3C, -1)));
             }
             Draw2D_TimeRGBA(1, 0, *vx, s_rowY[2], 1.0f, 1.0f, 1.0f, alpha,
                         TaRecord_GetTime_Current(0));

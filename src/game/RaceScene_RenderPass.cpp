@@ -63,6 +63,9 @@ extern "C" {
 
 #include "game/types/clGameSingle.h"
 #include "game/KartItem.h"
+#include "game/RankLog.h"
+#include "game/ItemTables.h"
+#include "game/ItemObjectManager.h"
 
 extern "C" {
 
@@ -174,7 +177,6 @@ void DMAChannelManager_Init(void);
 int HeapStats_DumpForTag(const char *tag, int prev);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
-void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
@@ -208,7 +210,6 @@ void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
 int ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);
 void PreloadItemResources(int item);
-int Item_GetResourceId(int item);
 void PreloadResource(int id);
 void *GetEnemyParam(void);
 void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);
@@ -259,7 +260,6 @@ float *Path_LookupCheckpointOffset(void *path, int a, int b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void RaceVoice_TickOvertakeTimer(int slot);
 void RaceVoice_ResetOvertakeCountdown(int slot);
-void TitleStats_AccumDistanceCounter(void *stats, int display, int reverse);
 void CollisionMgr_Update(void *coll);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
 void Fog_UpdateFromCourseScene3D(void);
@@ -271,7 +271,6 @@ void LapBannerScene_UpdateAndDriveAnim(void *banner);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void CObj_GetEyePosition(void *scene, Vec *v);
 void CObj_GetInterest(void *scene, Vec *v);
-void ItemObjectManager_Update(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec a, Vec b);
 #else
@@ -310,11 +309,9 @@ void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void PlayStats_OnRace1stPlace_Stub(void);
 void CoinEvent_PlayResultSE(void *car, int pos);
-void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
 void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void WeatherSystem_OnLap(void);
-void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
@@ -338,7 +335,6 @@ void Subsystem36c_DispatchPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
 void CollisionMgr_Render(void *p);
 void SoundDirection_DebugDraw(void);
-void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void KartItem_RenderPipelinedWithEffects(void *car, int flag);
 void CoinRows_DrawTimed(void);
@@ -360,7 +356,6 @@ void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
-void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);

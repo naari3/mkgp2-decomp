@@ -6,6 +6,7 @@
 #include "game/HudPartMask.h"
 #include "game/auto_ONKARTHIT_block.h"
 #include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 
 struct VsScene {
     void *vtable;
@@ -53,7 +54,6 @@ void Subsystem36c_DispatchPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
 void CollisionMgr_Render(void *p);
 void SoundDirection_DebugDraw(void);
-void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void *GetKartSlotKartVariant(int slot);
 void CoinRows_DrawTimed(void);

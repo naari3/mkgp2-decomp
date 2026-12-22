@@ -2960,12 +2960,21 @@ sits in front of the first function's own constants is a dropped function.
   happened for GabyouTriple, Item_NazoNoTamago and Item_Unibo (copies of
   small vectors and tables); those stay in autodata, declared non-const.
 - When an autodata file loses its last object that another unit names, the
-  linker drops the whole file: CardUnpackLegacy's messages (`lbl_803175A0`,
-  now defined in CardUnpackLegacy.cpp, addressed only as an offset from
-  CardSaveData_Parser's .rodata) need `lbl_803175A0` in config.yml
-  `force_active`. Sign: one section of main.dol is shorter by exactly the
+  linker drops the whole file. An object nothing references (the card pack
+  messages, `kCardPackMessages` in CardSaveData_Parser.cpp) needs a config.yml
+  `force_active` line. Sign: one section of main.dol is shorter by exactly the
   object's size. In a .cpp the definition also needs `extern const`, since a
   namespace-scope const has internal linkage there.
+- CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
+  CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
+  debug strings off the unit's first .rodata object (+0x2228), and the
+  v0/v1 field schemas in its .data name 34 strings that only it uses, in
+  the Parser's .rodata. Compiled as C++ inside `extern "C"`, the Parser
+  functions keep their code. With -rostr the dispatcher's four messages are
+  plain literals; the card pack routine's four messages follow as a named
+  object (that routine is not in main.dol). Items.cpp (next) stays split:
+  it names g_cardSlotItems / g_ownedItemAliasRows with lis/addi, has no
+  data of its own, and nothing ties it to the unit.
 - clGame.c owns the nine short strings of its .sdata2 (0x806D4750..90:
   "%s\n", the name-check patterns "\202\162" and "\202\162\202\162" (the
   full-width S, once and twice, searched with strstr), "SS: %s\n",
@@ -4184,13 +4193,41 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
 - MR's (and KP's) coin members name float objects of the unit's pool, so
   the header compiles those classes only for their unit (`CGAMECOIN_MR`)
   until the float pools are settled.
-- clCGameKP (text_order and extab_order) is the same family but not
-  done: its tables go coin Draw, DrawRace, Draw, Update,
-  DefeatDemo_Update, coin Update, ..., Shell_UpdateState, ProcessInput,
-  destructor, coin destructor, constructor, and the text ends with coin
-  Draw, coin Update, coin destructor, ProcessInput. Reading: coin Draw is
-  never named (calls go through the base type) and is generated for the
-  table, first; ProcessInput is a function of a second included file.
+- clCGameKP (was text_order and extab_order; the text_order entry is gone).
+  It is the same family with more inline functions. Measured rules of a
+  deferred unit:
+  - A plain function is put on the stack when read; an inline function when
+    a generated function first names it. Several inline functions named by
+    one function come out behind it in reverse order of naming, each
+    followed by what it names itself. Update names ProcessInput,
+    Shell_UpdateState, the coins' Update, BossKoopa_UpdateAnim and
+    DefeatDemo_Update in that order and the tables go Update,
+    DefeatDemo_Update, coins' Update, BossKoopa_UpdateAnim,
+    KoopaFireball_Update, Shell_UpdateState, ProcessInput. So the helper
+    classes' functions are inline, and ProcessInput is an inline function of
+    another header (its .text is a section behind the coin header's).
+  - A virtual call through a base-class pointer names nothing; the inline
+    virtual is then generated last of all, for the table (dtor, Update,
+    Draw in declaration order).
+  - An inline virtual named by the table of the class written first (the
+    class action) is generated first.
+  - With the real clMenuInput (`new clMenuInput`) instead of a hand-built
+    object, the names "clMenuInput", "teSingleton<clMenuInput>",
+    "clCGameCoinBase", "clCGameKPCoin", "clACamera", "clCamera" end the
+    .rodata as in the target and both invented CheckType functions and the
+    two name arrays go.
+  - Left (extab_order entry stays, marked in the source): the target
+    generates coins' Draw, DrawRace, Draw; this form gives DrawRace, coins'
+    Draw, Draw. Tried: DrawRace inline (Draw, coins' Draw, DrawRace), Draw
+    inline, Draw last, base-typed pointer. Something generated in front of
+    DrawRace would have to name the coins' Draw; a function the link drops
+    could do that but nothing shows what it was.
+  - tools/postprocess_sdata2.py and the `@N` hand keys depend on the number
+    of anonymous objects compiled before them: a class added to a shared
+    header renumbers every unit that compiles it (MR's keys moved by 50
+    when DK's class got its `CGAMECOIN_DK` guard). After touching
+    CGameCoin.hpp rebuild and compare, and remap by (section, size) with
+    `objdump -t build/own_pool/game__<unit>.o`.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -4685,3 +4722,65 @@ reference-returning accessor, an inline taking `const MsgPopupState *`, and a
 is read through `li rN, g_popupState@sda21` + 4), so two separate globals is
 not the answer either. Lead not closed: compare with a leaf function of the
 same shape in a unit compiled by the same compiler that matches naturally.
+
+## String objects that stay named arrays (lane 3, 2026-12-22)
+
+- MWCC puts a unit's named .rodata objects first, in source order, and the
+  string literals after all of them (the literals that initialise a
+  .rodata table are the exception: they come right before that table). So a
+  string the target has between two named tables cannot be a literal used by
+  a .data pointer table or by code. It was a named array in the original too.
+  Seen in clCSSceneAttract (the op_demo_* joint names moved to the end of
+  .rodata when tried as literals), clPacnflower (the model names sit before
+  the position tables), clYokome (the digit tables), and clKPTrap (three joint
+  names nothing reads, right after sSpeedCurves).
+- tools/string_objects.py also counts class names: every `clFlowX` that the
+  clFlow units name as a type counts as an extern use of the RTTI string.
+
+## Card and backup record views, lane 2 (12-22 evening)
+
+- A typed struct assignment of PlayerData (or OSCalendarTime) copies member
+  by member. Where the target copies the record as one block of words
+  (CardDataCheck_UI, CardRW_ReadWriteTest_Page), assign through a word-image
+  struct (`struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; }`)
+  and keep the typed fields around it.
+- Bookkeeping_CardPage: `PlayStats *stats = &self->data->stats` shifts one
+  register; `BackupData *data = self->data; data->stats.x` matches.
+- PlayerData.c strings: with `-rostr` the tag literals of the .data card
+  field layout and of the .rodata tag tables land in .rodata in the target
+  order only when the .rodata tables are defined after the field layout.
+  The short tags (.sdata2 0x806DA080..0x806DA110, autodata) are also read by
+  PlayerDataCard.cpp ("LOSE", "MISS-GP"), and the player names there are
+  Shift-JIS, so own_pool.py does not take them; the two units may be one TU.
+- own_pool.py on the card units (12-22): CardPrinterChecker_Draw gives
+  `"%s" 200 308 296 | "RPS:" 156 76 | "%02x" 284 368 452` where the target
+  has `200 "%s" 308 296 | 156 76 "RPS:" | 284 "%02x" 368 452` (each call's
+  floats before its string, except 308/296). CardTaskManager_RenderOverlay
+  compiles 4 bytes longer with its floats first. Sci2Card, CardSaveData_Parser,
+  clFlowCard and CardPrintFlow declare pool labels as non-float, non-ASCII
+  objects, which the tool does not handle.
+- CardSave_Tick_CaptureAndStart: `g_backupData.captured = 1;
+  g_backupData.player = g_playerData;` with the real types does not match
+  (the hand fakematch stays). Retried 12-22 after the card TU merges: the
+  snapshot as six struct members 311 lines off, as six bases (the
+  CardReadPlayer shape) 407, the nested members without operator= 279.
+- CardSaveData_Parser's .sdata2 (0x806D3440..0x806D34B0: VERSION, COUNTRY,
+  REMAIN, UPDATE, NAME, ..., MISS-GP, the two-pointer ITEMPACK list, "MKA",
+  "%c", "\n") is its -rostr short strings and small const objects; it has
+  the same tail as PlayerDataCard's (0x806DA0C0..0x806DA120).
+- BattleContinueScene own_pool (12-22): compiled `1000 .5 .6 0 | 640 480 320
+  240 1 | 232 213 217 426 346 454 | 400 450 193 244`, target `640 480 320
+  240 1 | 244 450 400 | 1000 .5 .6 0 | 232 213 217 426 346 454 193`. The
+  CourseBanner constants (new CourseBanner in the ctor's initialiser list)
+  come first, then the last two SpritePairOwner position calls' constants in
+  reverse, before the other functions' pools; not solved.
+- PlayerData.c after the GrantItem merge (12-22): PlayerData_Construct's
+  ConstructPool view (pool + 0x1280 = the three-word {0,0,0} template,
+  + 0x1DA4/0x1DC8 = the two debug strings) tried as natural code:
+  `int modes[3] = {0, 0, 0}` gives the template, but MWCC creates it when
+  Construct is generated, so the card tables must be defined after
+  Construct; then the two DebugPrintf literals land right after the
+  template instead of at the end of .rodata. Named strings defined after
+  the tables are addressed with lis/addi, not from the anchor, when Construct
+  only sees an `extern` or tentative declaration (8 bytes longer). The C++
+  form `int modes[3] = {count, b, c}` does not compile as C. Kept the view.

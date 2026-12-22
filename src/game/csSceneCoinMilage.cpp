@@ -195,13 +195,6 @@ void ResCtrl_Clear(ResCtrl *r);
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
 void clCSModel_SetAlpha(clCSModel *m, float a);
-void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
-void clCSModel_SetScale(clCSModel *m, float x, float y, float z);
-void clCSModel_SetPos(clCSModel *m, float x, float y, float z);
-void clCSModel_SetScreenPos(clCSModel *m, float x, float y);
-void clCSModel_SetScreenScale(clCSModel *m, float a, float b);
-void PreviewModel_Queue(clCSModel *m, int layer);
-void PreviewModel_InitLists(void);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
 void ClSound_FadeOut(int id, int a);
@@ -623,6 +616,7 @@ struct clCSSceneCoinMilage : SceneBase {
 #include "game/singleton.h"
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
+#include "game/KartPreview.h"
 
 
 

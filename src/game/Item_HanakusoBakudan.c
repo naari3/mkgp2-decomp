@@ -4,6 +4,7 @@
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Mtx_TransposeToMtx44(float *dst, void *src);
@@ -263,7 +264,6 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
 
 extern void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 
 static inline void ItemObject_TickTimer(unsigned int *t)

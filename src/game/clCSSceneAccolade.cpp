@@ -1,3 +1,4 @@
+#include "game/misc3d/Draw2D.h"
 #include "game/types/text_word.h"
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
@@ -52,12 +53,9 @@ extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 extern int g_gameMode;
 void RumbleUpdate(void);
-void DrawScreenFill(int layer, float r, float g, float b, float a);
 void SpritePairOwner_dtor(void *p, int flag);
 extern void HSD_StateInvalidate(int n);
 extern void PreviewModel_RenderLayer(int i);
-extern void Draw2D_WTextF0Alpha(int layer, float x, float y, float alpha, const unsigned short *s, ...);
-void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
@@ -76,17 +74,12 @@ int Item_GetIconSprite(int item, int a);
 int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
 const char *Chara_GetName(int id, int lang);
-void Draw2D_TextF1RGBA(void *obj, float x, float y, float r, float g, float b, float a, const char *s, ...);
-void Draw2D_TextF1Alpha(void *obj, float x, float y, float a, const char *s, ...);
-void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
 void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
 extern const char *g_accoladeWinnerText[4];
 int Item_GetOverlayIcon(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
-void Draw2D_TextF0RGBA(void *obj, float x, float y, float r, float g, float b, float a, const char *s, ...);
-void Draw2D_TextF0Alpha(void *obj, float x, float y, float a, const char *s, ...);
 const char *Item_GetLocalizedVariantText(int item, int line);
 void Sprite_Destroy(void *p, int flag);
 extern void clRom_PurgeAll();

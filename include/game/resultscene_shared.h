@@ -1,6 +1,8 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
+#include "game/misc3d/Draw2D.h"
+
 #include "game/resultscene_private.h"
 #include "game/types/PlayerData.h"
 #include "game/singleton.h"
@@ -280,7 +282,6 @@ extern void TexMgr_SetPos(void *t, float x, float y);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *a, void *b, int c);
 extern void ChoicePanel_Draw(ChoicePanel *p);
-extern void DrawScreenFill(int mode, float r, float g, float b, float a);
 
 extern void ResCtrl_Clear(ResCtrl *r);
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
@@ -659,7 +660,6 @@ extern ResultMessageRecord g_resultMessageRecords[99];
 
 extern "C" {
 extern const float kStaffRollColors[][4];
-extern void Draw2D_SpriteRGBA(int mode, float x, float y, float r, float g, float b, float alpha, int resource, int flags);
 
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 }
@@ -848,8 +848,6 @@ extern void KartDriver_TriggerSlotC3Action(ResultDriver *d, float t);
 extern void KartDriver_TickAction_79234(ResultDriver *d, float t);
 extern void RenderObj_ItemStateMachine_Timed(ResultDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
-extern void Draw2D_SpriteAlpha(int obj, float x, float y, float a, int id, int flag);
-extern void Draw2D_SpriteScaledAlpha(int obj, float x, float y, float z, float a, float b, int id, int flag);
 extern void clStream_fade(int a, int b);
 
 static inline void Slot_ResetPose(ResultKartSlot *k) {

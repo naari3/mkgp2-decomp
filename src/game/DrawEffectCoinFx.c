@@ -1,5 +1,7 @@
 #include "game/DrawEffectAccess.h"
 #include "game/types/CameraView.h"
+#include "game/VfxSlot.h"
+#include "game/ItemObjectManager.h"
 
 extern CameraView g_drawEffectCamera;
 
@@ -19,13 +21,11 @@ extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
-extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
 
 
 extern int Rand_RangeIntMax(int max);
 
-extern void VfxSlot_SetUVScroll(void *slot, float u, float v);
 
 extern int Rand_RangeInt(int lo, int hi);
 
@@ -48,7 +48,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float
 #endif
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
@@ -77,9 +76,7 @@ extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 
 extern float Mtx44_GetZAxisScale(float m[4][4]);
 
-extern void VfxSlot_Release(void *slot);
 
-extern void VfxSlot_SetAnimFrame(void *slot, float frame);
 
 extern int SoundMgr_CountActiveSEInstances(int sound);
 

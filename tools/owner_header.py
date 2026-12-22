@@ -163,6 +163,7 @@ def main():
         owner, hdr = sys.argv[2], sys.argv[3]
         names = plan(owner)
         guard = "GAME_" + re.sub(r"\W", "_", os.path.splitext(hdr.split("include/game/", 1)[-1])[0]).upper() + "_H"
+        os.makedirs(os.path.dirname(hdr), exist_ok=True)
         open(hdr, "w").write(header_text(guard, names))
         print("%s: %d declarations" % (hdr, len(names)))
     elif cmd == "use":

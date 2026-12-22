@@ -1,3 +1,4 @@
+#include "game/misc3d/Draw2D.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* clCSPartsMsgWindow: real six-slot sprite-parts descendant with the
@@ -24,9 +25,6 @@ extern "C" void *__va_arg(va_list v_list, int type);
 #endif
 
 extern "C" {
-extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
-extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
-extern void Draw2D_TextF1ScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, const char *text, ...);
 extern int vsprintf(char *buf, const char *fmt, va_list args);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 }
@@ -66,7 +64,7 @@ clCSPartsMsgWindow::~clCSPartsMsgWindow() {
 }
 
 void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a) {
-    Draw2D_SpriteScaledRGBA((void *)obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, id, flag);
+    Draw2D_SpriteScaledRGBA(obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, id, flag);
 }
 
 void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...) {
@@ -74,7 +72,7 @@ void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, floa
     TextBuf buf = {{0}};
     va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
-    Draw2D_TextF1ScaledRGBA((void *)obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, buf.c);
+    Draw2D_TextF1ScaledRGBA(obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, buf.c);
 }
 
 void clCSPartsMsgWindow::Update()
@@ -172,7 +170,7 @@ void clCSPartsMsgWindow::Update()
 
 void clCSPartsMsgWindow::Draw() {
     if (state != 3) {
-        Draw2D_SpriteScaledAlpha((void *)obj, px, py, sx, sy, fade, 0x57F, 0);
+        Draw2D_SpriteScaledAlpha(obj, px, py, sx, sy, fade, 0x57F, 0);
         DrawMessage();
         MnPromptPair_Update(prompts);
     }

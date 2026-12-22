@@ -2,6 +2,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 
 extern void Effect_KartOrbitSpark_Update(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
@@ -99,7 +100,6 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
 extern void Mtx44_Inverse_GaussJordan(float *dst, float *src);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 #ifdef __MWERKS__

@@ -4,6 +4,7 @@
 #include "game/speed_curves.h"
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
+#include "game/ItemObjectManager.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -29,13 +30,11 @@ extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int f
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 typedef struct ItemPickTable { unsigned char b[9]; } ItemPickTable;
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 

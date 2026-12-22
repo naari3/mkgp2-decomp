@@ -4,6 +4,8 @@
 #include "game/types/RingVec.h"
 #include "game/types/ChildOffsets.h"
 #include "game/types/DustCurve.h"
+#include "game/VfxSlot.h"
+#include "game/ItemObjectManager.h"
 
 
 
@@ -36,7 +38,6 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
-extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
@@ -152,7 +153,6 @@ typedef struct WheelWork {
 } WheelWork;
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
@@ -229,7 +229,6 @@ extern double sin(double);
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 
 
-void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
 extern void Mtx44_Scale_Uniform(float scale, float dst[4][4], float src[4][4]);
 
