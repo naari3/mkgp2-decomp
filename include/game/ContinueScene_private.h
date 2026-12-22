@@ -48,7 +48,7 @@ extern int g_ccClass;
 extern int g_roundIndex;
 extern PlayerData g_playerData;
 extern const char lbl_806DC020[4];
-extern const char lbl_803F0848[];
+extern const char ContinueScene_rodata_803F0848[];
 extern const char ContinueScene_rodata_803F0860[];
 extern const char lbl_803EFEA0[];
 extern const char *g_continueCreditFormats[2];

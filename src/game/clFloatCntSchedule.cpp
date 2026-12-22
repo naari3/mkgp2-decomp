@@ -1,27 +1,32 @@
 /*
- * clFloatCntSchedule.cpp, 0x801FE8B8..0x801FEBD8: the out-of-line
- * destructors of clFloatCntSchedule, clFloatCntScheduler and their two
- * interfaces (game/types/clFloatCntSchedule.h, clFloatCntScheduler.h), so this
- * TU owns the clCntSchedulerInterface, clCntScheduleInterface and
- * clFloatCntSchedule tables and records.
+ * clFloatCntSchedule.cpp, 0x801FE8B8..0x801FEBD8: the destructors of
+ * clFloatCntSchedule and clFloatCntScheduler, in address order (this unit
+ * does not defer code generation). clFloatCntSchedule's is its key
+ * function, so the table and record are here.
  *
- * The weak ~VHolder<clFloatCntScheduler> / ~VHolder<clFloatCntSchedule> that
- * follow them in the target need a user in this TU that the linker later
- * dead-stripped (nothing outside references it, so it is not in the DOL).
- * ScheduleOwner below is the smallest such user; it is a reconstruction, not
- * recovered code. Deferred generation runs last-first, so its weak helpers
- * come after the destructors defined below it.
+ * The two interfaces have inline destructors (clCntScheduleInterface.h).
+ * This unit is the first in the link that needs them, so the linker keeps
+ * its weak copies of both destructors, tables and records: that is why
+ * they sit here although no source file defines them. The class data
+ * comes out as the target has it (clCntSchedulerInterface,
+ * clCntScheduleInterface, clFloatCntSchedule: last named, first emitted).
  *
- * Built with -sym on like the original: the weak VHolder destructors come
- * from a header, so they go to that header's own .text section and land after
- * every function of this file, while extab keeps generation order. That puts
- * ~clCntSchedulerInterface (defined first, generated last) at the end of
- * extab but before the VHolder destructors in .text, as in the target.
+ * Built with -sym on like the original: every file's functions get a .text
+ * section of their own, so the interface destructors (their header) follow
+ * this file's functions and VHolder's follow those.
+ *
+ * The weak ~VHolder<clFloatCntScheduler> / ~VHolder<clFloatCntSchedule>
+ * need a user in this unit that the linker later dead-stripped (nothing
+ * outside references it, so it is not in the DOL). ScheduleOwner below is
+ * the smallest such user; it is a reconstruction, not recovered code.
  */
 
 #include "game/types/clFloatCntScheduler.h"
 
-clCntSchedulerInterface::~clCntSchedulerInterface() {
+clFloatCntSchedule::~clFloatCntSchedule() {
+}
+
+clFloatCntScheduler::~clFloatCntScheduler() {
 }
 
 struct ScheduleOwner {
@@ -33,13 +38,4 @@ struct ScheduleOwner {
 ScheduleOwner::ScheduleOwner(int dur, float from, float to, bool loop) {
     key.Reset(new clFloatCntSchedule(dur, from, to));
     seq.Reset(new clFloatCntScheduler(key.p, loop));
-}
-
-clCntScheduleInterface::~clCntScheduleInterface() {
-}
-
-clFloatCntScheduler::~clFloatCntScheduler() {
-}
-
-clFloatCntSchedule::~clFloatCntSchedule() {
 }

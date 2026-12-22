@@ -37,26 +37,26 @@ extern char __RTTI__17clMnTaskInterface[];
 extern char data_804EEE60_data_806D0930[];
 extern char __RTTI__8clRsCard[];
 extern char __RTTI__10clRsCardT1[];
-extern char lbl_806D0948[];
+extern char clSceneInterface_RTTI_806D0948[];
 extern char __RTTI__12clRsContinue[];
 extern char __RTTI__14clRsContinueBT[];
 extern char __RTTI__14clRsContinueTA[];
 extern char __RTTI__14clRsContinueGP[];
 extern char lbl_806D0978[];
-extern char lbl_806D0980[];
-extern char lbl_806D0990[];
+extern char clRsContinue00_Update_data_806D0980[];
+extern char clSceneInterface_RTTI_806D0990[];
 extern char __RTTI__14clRsContinue00[];
 
 
-void *lbl_804EEF78[3] = {
+void *clRsContinue00_Update_data_804EEF78[3] = {
     (void *)&lbl_806D0978,
     0,
     0
 };
-void *lbl_804EEF84[5] = {
+void *clRsContinue00_Update_data_804EEF84[5] = {
     (void *)&lbl_806D0978,
     0,
-    (void *)&lbl_806D0980,
+    (void *)&clRsContinue00_Update_data_806D0980,
     0,
     0
 };

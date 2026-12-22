@@ -22,7 +22,6 @@ void operator delete(void *p);
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
 
-#include "game/types/ModelPair.h"
 
 /* The kart object's vtable as the destructor uses it (slot 0x0C deletes);
  * CarObject itself is declared without virtuals so that the PlayerCar

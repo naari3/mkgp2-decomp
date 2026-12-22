@@ -82,7 +82,7 @@ byte-offset accesses and unit names are essentially done.
 | --- | --- | --- |
 | Vtables the compiler emits from a class | 425 of 425 | Done |
 | Game functions still inline asm | 0 | Done (SDK asm is original, `tools/original_asm.json`) |
-| Type names with one definition | 1495 of 1503 (8 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md`. Left (12-22): KeyBoard/NameEntry = clFlowCard.cpp's classes, viewed in anon_8021BC44*.h (clCSSceneAccoladeTA) with a hand vector: sharing them needs MSL <vector> in that unit; clCounterInterface: header variants for inline vs out-of-line dtor (NamCamCounters.h cannot include types/clCounterInterface.h: under -sym on the weak dtor's .text follows the header file, tried 12-22) plus a different 10-slot class in clNameDisp; clFlowGpPlease: clFlow.cpp cannot take <list> (see its comment); clFlowCCInterface: a signature fakematch copy; exception/logic_error/length_error: MSL copies |
+| Type names with one definition | 1495 of 1503 (8 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md`. Left (12-22): NameEntry = clFlowCard.cpp's class, viewed in anon_8021BC44Types.h (clCSSceneAccoladeTA; KeyBoard is shared since 12-22, types/KeyBoard.h). Tried a shared types/NameEntry.h (12-22, lane 1): clFlowCard stays byte-identical, but AccoladeTA inlines ~NameEntry into its own destructor, and (a) std::auto_ptr<Sprite> adds one extab action per inline site (this MSL defines ~auto_ptr out of the class; Own<Sprite> does not), (b) `delete` of a nodes element typed nsMenuUtil::clMenuNode makes MWCC emit the weak ~clMenuNode right after the AccoladeTA destructor instead of after ~CoinContinue (moving the inline definition does not help), so the original's element type there is not clMenuNode as seen at that point; clCounterInterface: header variants for inline vs out-of-line dtor (NamCamCounters.h cannot include types/clCounterInterface.h: under -sym on the weak dtor's .text follows the header file, tried 12-22) plus a different 10-slot class in clNameDisp; clFlowGpPlease: clFlow.cpp cannot take <list> (see its comment); clFlowCCInterface: a signature fakematch copy; exception/logic_error/length_error: MSL copies. Inside include/game/types (not counted above), 12-22 lane 1 unified 30 more names one commit each (KeyBoard, SpriteHandle, SuikaBallObj, Matrix44, CourseData, PlayerCar, TaskBucket, JointTransform, HudPart, clEzTopInterface, ...). Same-name pairs left there on purpose: nsEffectSpeed::clAction / nsEffectSteering::clAction (different namespaces); Particle = DbgParticle's class and clDNBress's struct (both in mangled symbol names, so a rename means a symbols.txt choice); clMnTaskManager (FlowSceneList view vs the clYTaskManager declaration, see the header comments); GXChannel / HSD_PObj / HSD_MObj / HSD_LObj (sysdolphin views); Vec3c (zeroing vs empty default ctor, and EnmyFaceEffect's Vec3-derived form); ListHead/ListIter/ListNode (local MSL list reconstructions); VObj (adding the virtuals changes clCSSceneAttract); Sci2Card (C view with status1..3 vs the C++ class with m_status[3] and inline methods: needs the class moved to a header under __cplusplus and the five C units renamed); MenuItem, NamCamCapture (units held by others) |
 | Members still called `unk_` / `field_` | 8 | the game ones left are only ever written (GabyouSprite.field100, LauncherItemWork.unk_01C, MovementInit field23/24c/250); the rest are SDK/MSL |
 | Accesses by byte offset | 2 | one at a time |
 | Functions with a name | 7602 of 7611 (9) | done: the 9 left are compiler `@N@` adjustor thunks, real names |
@@ -91,7 +91,7 @@ byte-offset accesses and unit names are essentially done.
 | Initialised data defined by the unit that uses it | 2173449 of 2214262 bytes (98.2 %) | `tools/own_data.py`, and `.sdata2` pools below |
 | `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
 | Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
-| Units reordered after compiling (text / data) | 12 (238 functions, 60 data) | `tools/text_order.json`, `tools/data_order.json` |
+| Units reordered after compiling (text / data) | 10 (238 functions, 120 data) | `tools/text_order.json`, `tools/data_order.json` |
 | Units with a declared extab order | 16 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22 |
 | Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
 | Units still NonMatching | 0 | |
@@ -2895,7 +2895,7 @@ from the card units and the singleton pointers. BootDispatcher.cpp owns its
 but linked behind CObjLineBuffer's data, so another unit defines it).
 Also done 12-22: PathManager, PathCursor, TornadoEffect, LObjList,
 texPalette, OSAlloc_Game. Four pointers below 0x806D1140 have no owner yet
-(lbl_806D1050, g_shadowAreaMgr, g_pInputState, g_specialFaceMesh): each is
+(g_vsPeerLap, g_shadowAreaMgr, g_pInputState, g_specialFaceMesh): each is
 an 8-byte unit of its own, and none of the units whose text lies between
 the .sbss neighbours uses it, so the defining unit only holds the pointer
 (`python3 -I tools/zero_data_survey.py` shows the users; the candidates are
@@ -2936,7 +2936,7 @@ CardCreditFlow. Left there, with the reason:
   (0x806D1980, storage 0x806D19A0): 0x1C bytes between the pointer and
   its storage that no unit names.
 - g_itemModelSet / g_modelBank (0x806D19B0/19B4): two units in one 8-byte
-  slot. lbl_806D19B8 (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
+  slot. g_cardMenuStep (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
   Action (clCardErrCheck, deferred clMnCardErr): more than one user.
   (g_cc150RaceCount shares RoundResult's 8-byte slot, so RoundResult.cpp
   defines it since 12-22.)

@@ -1,20 +1,32 @@
 #ifndef GAME_TYPES_SUIKABALLOBJ_H
 #define GAME_TYPES_SUIKABALLOBJ_H
 
+#include "game/types/Vec3.h"
+
 struct clNormal3D;
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* The watermelon ball of the Mario Raceway challenge (0x7C): its model,
+ * matrix and position, the hit / goal flags and six physics parameters from
+ * the course data. SuikaBallObj.c builds it (SuikaBallObj_Init = the
+ * constructor), clCGameMR.cpp drives it. */
 typedef struct SuikaBallObj SuikaBallObj;
 struct SuikaBallObj {
     /* 0x000 */ struct clNormal3D *obj;
     /* 0x004 */ float scale;
     /* 0x008 */ float mtx[3][4];
-    /* 0x038 */ float f38[10];
-    /* 0x060 */ unsigned char b60;
-    /* 0x061 */ unsigned char b61;
+    /* 0x038 */ Vec3 pos;
+    /* 0x044 */ float f44[7];
+    /* 0x060 */ unsigned char hit;
+    /* 0x061 */ unsigned char goal;
     /* 0x062 */ unsigned char pad_062[0x2];
-    /* 0x064 */ float f64[6];
+    /* 0x064 */ float params[6];
+#ifdef __cplusplus
+    SuikaBallObj(const char *file);
+    void SetPos(float x, float y, float z) { pos.x = x; pos.y = y; pos.z = z; }
+    void SetParams(float a, float b, float c, float d, float e, float f) {
+        params[0] = a; params[1] = b; params[2] = c; params[3] = d; params[4] = e; params[5] = f;
+    }
+#endif
 };
 
 #endif /* GAME_TYPES_SUIKABALLOBJ_H */

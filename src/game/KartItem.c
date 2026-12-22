@@ -3374,11 +3374,7 @@ void operator delete(void *ptr);
 extern "C" {
 }
 
-class ISESlot {
-public:
-    ISESlot();
-    unsigned char data[0x24];
-};
+#include "game/types/ISESlot.h"
 
 struct DisplayStruct {
     int f0;

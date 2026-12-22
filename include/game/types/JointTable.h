@@ -3,8 +3,7 @@
 
 #include "game/types/JointEntry.h"
 
-/* Merged from 3 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* A debug model's joint table (DbgMenu.cpp, the joint table data). */
 typedef struct JointTable JointTable;
 struct JointTable {
     /* 0x000 */ JointEntry e[0x22];

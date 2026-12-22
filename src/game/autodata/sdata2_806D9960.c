@@ -7,14 +7,14 @@
 
 extern void SoundHeap_Free();
 extern void SoundHeap_Alloc();
-extern char lbl_80399F28[];
-extern char lbl_80399FA0[];
-extern char lbl_8039A018[];
-extern char lbl_8039A090[];
-extern char lbl_8039A108[];
-extern char lbl_8039A180[];
-extern char lbl_8039A1F8[];
-extern char lbl_8039A270[];
+extern char clFlowCard_rodata_80399F28[];
+extern char clFlowCard_rodata_80399FA0[];
+extern char clFlowCard_rodata_8039A018[];
+extern char clFlowCard_rodata_8039A090[];
+extern char clFlowCard_rodata_8039A108[];
+extern char clFlowCard_rodata_8039A180[];
+extern char clFlowCard_rodata_8039A1F8[];
+extern char clFlowCard_rodata_8039A270[];
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
@@ -102,14 +102,14 @@ const lbl_806D99DC_Pool lbl_806D99DC = {
 const lbl_806D99E4_Pool lbl_806D99E4 = {
     "ＲＥＤ"
 };
-unsigned short * const lbl_806D99EC = (unsigned short *)&lbl_80399F28;
-unsigned short * const lbl_806D99F0 = (unsigned short *)&lbl_80399FA0;
-unsigned short * const lbl_806D99F4 = (unsigned short *)&lbl_8039A018;
-unsigned short * const lbl_806D99F8 = (unsigned short *)&lbl_8039A090;
-unsigned short * const lbl_806D99FC = (unsigned short *)&lbl_8039A108;
-unsigned short * const lbl_806D9A00 = (unsigned short *)&lbl_8039A180;
-unsigned short * const lbl_806D9A04 = (unsigned short *)&lbl_8039A1F8;
-unsigned short * const lbl_806D9A08 = (unsigned short *)&lbl_8039A270;
+unsigned short * const lbl_806D99EC = (unsigned short *)&clFlowCard_rodata_80399F28;
+unsigned short * const lbl_806D99F0 = (unsigned short *)&clFlowCard_rodata_80399FA0;
+unsigned short * const lbl_806D99F4 = (unsigned short *)&clFlowCard_rodata_8039A018;
+unsigned short * const lbl_806D99F8 = (unsigned short *)&clFlowCard_rodata_8039A090;
+unsigned short * const lbl_806D99FC = (unsigned short *)&clFlowCard_rodata_8039A108;
+unsigned short * const lbl_806D9A00 = (unsigned short *)&clFlowCard_rodata_8039A180;
+unsigned short * const lbl_806D9A04 = (unsigned short *)&clFlowCard_rodata_8039A1F8;
+unsigned short * const lbl_806D9A08 = (unsigned short *)&clFlowCard_rodata_8039A270;
 const float lbl_806D9A0C[2] = {
     0.8f, 0.65f
 };

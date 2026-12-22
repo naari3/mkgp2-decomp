@@ -311,7 +311,11 @@ def carve(lo, hi, af, arange, name2addr, pad8=False):
     before = ''.join(p for ad, p in pieces if ad < lo)
     taken = [ad for ad, p in pieces if lo <= ad < hi]
     after = [(ad, p) for ad, p in pieces if ad >= hi]
-    if not taken or taken[0] != lo: return 'run start %#x is not a definition in %s' % (lo, af)
+    # the run may start with objects the unit defines itself (moved out of the
+    # autodata file by hand: a named table in front of the literals)
+    own = sorted(name2addr[n] for n in DEFINED if n in name2addr and lo <= name2addr[n] < hi)
+    if not taken or (taken[0] != lo and not (own and own[0] == lo and own[-1] < taken[0])):
+        return 'run start %#x is not a definition in %s' % (lo, af)
     if after and after[0][0] != hi: return 'run end %#x is not a definition in %s' % (hi, af)
     # MWCC also gives .sdata2 alignment 8 for a char array of 8 bytes, so a
     # tail that does not start 8-aligned is only safe when nothing in it can
@@ -363,7 +367,7 @@ C_ESC = {0x0A: '\\n', 0x09: '\\t', 0x0D: '\\r', 0x22: '\\"', 0x5C: '\\\\'}
 
 
 def c_string(raw):
-    """C literal for the NUL-terminated bytes `raw`, or None when not plain ASCII."""
+    """C literal for the NUL-terminated bytes `raw` (bytes 0x80.. as octal escapes), or None."""
     if b'\0' not in raw: return None
     body = raw[:raw.index(b'\0')]
     if raw[len(body):].strip(b'\0'): return None
@@ -371,6 +375,7 @@ def c_string(raw):
     for c in body:
         if c in C_ESC: out += C_ESC[c]
         elif 0x20 <= c < 0x7F: out += chr(c)
+        elif c >= 0x80: out += '\\%03o' % c  # SJIS bytes: three-digit octal never runs on
         else: return None
     if '??' in out: return None  # trigraphs
     return '"%s"' % out

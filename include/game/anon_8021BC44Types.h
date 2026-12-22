@@ -3,7 +3,7 @@
 #include <vector>
 #include "game/types/size_t.h"
 #include "game/singleton.h"
-#include "game/anon_8021BC44Private.h"
+#include "game/types/KeyBoard.h"
 #include "game/types/PlayerData.h"
 
 /*

@@ -48,8 +48,8 @@ struct PhysicsCollisionHit {
 };
 
 extern "C" {
-extern char lbl_803BD920[];
-extern PhysicsCollisionVec lbl_803BDD28[4];
+extern char clEnemyRunInterface_rodata_803BD920[];
+extern PhysicsCollisionVec clEnemyRunInterface_rodata_803BDD28[4];
 extern void *Read_U32[];
 extern void *g_objCollChecker;
 extern float lbl_806DA42C, lbl_806DA444, lbl_806DA450;

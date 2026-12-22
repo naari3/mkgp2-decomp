@@ -18,7 +18,7 @@ index 9c6b9df..48090b0 100644
      char c[0x6B8 - 0x4D0];
  };
  
-+static const unsigned int lbl_803C2E50[99] = {
++static const unsigned int ItemShowcase_rodata_803C2E50[99] = {
 +0x00000001, 0x0000002D, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x3F800000,
 +0x3F800000, 0x3F800000, 0x00000000, 0x00000002, 0x0000000A, 0x43710000, 0x431C0000, 0x3E99999A,
 +0x3E99999A, 0xBFC90FDB, 0x3F800000, 0x3F800000, 0x3F800000, 0x3F000000, 0x00000002, 0x00000005,
@@ -88,7 +88,7 @@ index 9c6b9df..48090b0 100644
  
  extern "C" {
  extern int g_humanPlayerCount;
--extern const struct ShowAnimSet lbl_803C2E50;
+-extern const struct ShowAnimSet ItemShowcase_rodata_803C2E50;
  extern const float lbl_806DAC08;
  extern const float lbl_806DAC0C;
  extern const float lbl_806DAC10;
@@ -96,7 +96,7 @@ index 9c6b9df..48090b0 100644
  };
  
  ItemShowcase::ItemShowcase(int t) {
--    const ShowAnimSet *data = &lbl_803C2E50;
+-    const ShowAnimSet *data = &ItemShowcase_rodata_803C2E50;
 -    timer = 0;
 +        timer = 0;
      itemId = 0;
@@ -123,7 +123,7 @@ index 9c6b9df..48090b0 100644
 -    anim = new ShowAnim(0x96A, 0, 1, data->a, 0);
 -    fn_8013B7A8(anim, new ShowAnim(0x96A, 0, 1, data->b, 0));
 -    fn_8013B7A8(anim, new ShowAnim(0x96A, 0, 1, data->c, 0));
-+    anim = new ShowAnim(0x96A, 0, 1, lbl_803C2E50, 0);
++    anim = new ShowAnim(0x96A, 0, 1, ItemShowcase_rodata_803C2E50, 0);
 +    fn_8013B7A8(anim, new ShowAnim(0x96A, 0, 1, lbl_803C2FDC, 0));
 +    fn_8013B7A8(anim, new ShowAnim(0x96A, 0, 1, lbl_803C3320, 0));
      fn_8013B4FC(anim, -1);

@@ -7,10 +7,7 @@
 struct EzMenuRect { float x, y, w, h; };
 /* The 0x94-byte sprite draw record (SpriteParams_SetColor; trivial
  * destructor EffectSlot_dtor, as in HomingMarker.cpp). */
-struct EffectSlot {
-    char opaque[0x94];
-    ~EffectSlot();
-};
+#include "game/types/EffectSlot.h"
 #include "game/types/clSceneInterface.h"
 struct clEzMenu : clSceneInterface {
     virtual ~clEzMenu();
@@ -60,9 +57,9 @@ void clEzMenu::Destroy() { delete this; }
 PMF_TYPE(clEzMenuMethod, clEzMenu, void, ());
 typedef clEzMenuMethod MenuMethod801F;
 extern "C" {
-extern char lbl_804E4C28[];
-extern char lbl_804E4D30[];
-extern clEzMenuMethod lbl_804E5050[], lbl_804E51A0[];
+extern char clEzMenu_data_804E4C28[];
+extern char clEzMenu_data_804E4D30[];
+extern clEzMenuMethod clEzMenu_data_804E5050[], clEzMenu_data_804E51A0[];
 void DebugHook_EzMenuDone(clEzMenu *);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int);

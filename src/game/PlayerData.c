@@ -428,15 +428,15 @@ const char lbl_8039E4E0[] = "GetMilageItem: %d - game/card2.cpp %d\n";
  * just before PlayerDataCard's pool (autodata/sdata2_806DA080.c); the tables
  * may belong to one unit with PlayerDataCard.cpp, but PlayerData_AllCupsCleared3rd
  * between them is built with another compiler. */
-extern char lbl_806CFE88[];
+extern char clFlowBtPlease_data_806CFE88[];
 extern char __RTTI__Q214nsFlowBtPlease13clPlayerPlate[];
-extern char lbl_806CFE98[];
+extern char clJobRunner_RTTI_806CFE98[];
 extern char __RTTI__13clFlashViewer[];
-extern char lbl_806CFEAC[];
+extern char clJobRunner_RTTI_806CFEAC[];
 extern char __RTTI__14clSpriteViewer[];
 extern char data_8049B530_data_806CFEC0[];
 extern char __RTTI__10clFlowKart[];
-extern char lbl_806CFED8[];
+extern char clFlowProcess_RTTI_806CFED8[];
 extern char __RTTI__12clFlowFigure[];
 extern char __RTTI__12clAdjustment[];
 extern char lbl_806DA080[];
@@ -809,7 +809,7 @@ extern CoinMilestone *CoinMilestone_Get(int);
 extern int CardReward_PickForCategory(int);
 extern int CardReward_GetPicked(void);
 extern void DebugPrintf(const char *, ...);
-extern const ConstructPool lbl_8039C718;
+extern const ConstructPool PlayerData_GrantItem_rodata_8039C718;
 
 static inline int RollRareItem(void) {
     return rand() % 20 == 0;
@@ -826,7 +826,7 @@ static inline void GrantMilageItem(int character, const ConstructPool *pool) {
 void PlayerData_Construct(PlayerData *self, int character, int count, int b, int c,
     unsigned char freePlay, unsigned char allRare, unsigned char special,
     int value, int coins, unsigned char allItems) {
-    const ConstructPool *pool = &lbl_8039C718;
+    const ConstructPool *pool = &PlayerData_GrantItem_rodata_8039C718;
     strcpy((char *)self->name, g_defaultPlayerNames[character][isJapanese()]);
     self->wins = value;
     self->coinMilage = coins;

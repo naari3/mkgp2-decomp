@@ -58,9 +58,9 @@ clMnTaskManager *g_popupTasks;
 int g_popupLayer;
 }
 int g_popupCoinValue;
-extern const int lbl_803C210C[14];
-extern const int lbl_803C20D4[14];
-extern const int lbl_803C1650[30];
+extern const int YesNo_GetButtonResAlt_rodata_803C210C[14];
+extern const int YesNo_GetButtonRes_rodata_803C20D4[14];
+extern const int MsgPopup_GetBadge_rodata_803C1650[30];
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 }
@@ -129,8 +129,8 @@ MsgPopupState g_popupState = { -1, -1 };
 /* ---- message tables ---- */
 /* Message strings and pointer tables share the original read-only pool. */
 extern "C" {
-extern const char lbl_803C0784[];
-extern const char lbl_803C07A8[];
+extern const char clMnPopup_rodata_803C0784[];
+extern const char clMnPopup_rodata_803C07A8[];
 extern const char lbl_803C10E4[];
 extern const char lbl_803C10FC[];
 extern const char lbl_806DA910[];
@@ -246,9 +246,9 @@ extern "C" const char *const msgTable_803C0728[15] = {
 
 extern "C" const char msgString_803C0764[] = "他のプレイヤーを待っています";
 
-extern "C" const char lbl_803C0784[] = "アイテムボタンで好きなタイミングに";
+extern "C" const char clMnPopup_rodata_803C0784[] = "アイテムボタンで好きなタイミングに";
 
-extern "C" const char lbl_803C07A8[] = "シャッターをきることもできます。";
+extern "C" const char clMnPopup_rodata_803C07A8[] = "シャッターをきることもできます。";
 
 extern "C" const char *const msgTable_803C07CC[4] = {
     lbl_806DA954, lbl_806DA95C, lbl_806DA964, lbl_806DA96C,
@@ -419,7 +419,7 @@ extern "C" const char msgString_803C161C[] = "Use 3 dash mushrooms to ";
 
 extern "C" const char msgString_803C1638[] = " reach maximum speed.";
 
-extern "C" const int lbl_803C1650[30] = { 0x735, 0x735, 0x736, 0x737, 0x734, 0x73b, 0x73b, 0x73b, 0x734, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x0, 0x738, 0x734, 0x73b, 0x73b, 0x0, 0x0 };
+extern "C" const int MsgPopup_GetBadge_rodata_803C1650[30] = { 0x735, 0x735, 0x736, 0x737, 0x734, 0x73b, 0x73b, 0x73b, 0x734, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x735, 0x741, 0x741, 0x0, 0x738, 0x734, 0x73b, 0x73b, 0x0, 0x0 };
 
 extern "C" const char *const msgTable_803C1A30[120] = {
     lbl_806DA974, "カードが払い出されます。", lbl_806DA974, lbl_806DA974,
@@ -487,9 +487,9 @@ extern "C" const char *const msgTable_803C1EF4[120] = {
     lbl_806DA974, "Please insert %d coin(s)", lbl_806DA974, lbl_806DA974,
 };
 
-extern "C" const int lbl_803C20D4[14] = { 0x736, 0x737, 0x738, 0x73a, 0x73a, 0x73f, 0x73e, 0x73e, 0x73e, 0x747, 0x73a, 0x738, 0x738, 0x73a };
+extern "C" const int YesNo_GetButtonRes_rodata_803C20D4[14] = { 0x736, 0x737, 0x738, 0x73a, 0x73a, 0x73f, 0x73e, 0x73e, 0x73e, 0x747, 0x73a, 0x738, 0x738, 0x73a };
 
-extern "C" const int lbl_803C210C[14] = { 0x746, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73f, 0x73d, 0x73d, 0x73d, 0x73d };
+extern "C" const int YesNo_GetButtonResAlt_rodata_803C210C[14] = { 0x746, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73d, 0x73f, 0x73d, 0x73d, 0x73d, 0x73d };
 
 
 
@@ -1026,7 +1026,7 @@ extern "C" int MsgPopup_GetBadge(int msg) {
     if (msg <= -1 || msg >= 30) {
         return 0;
     }
-    return lbl_803C1650[msg];
+    return MsgPopup_GetBadge_rodata_803C1650[msg];
 }
 
 extern "C" const char *MsgPopup_GetText(int msg, int line) {
@@ -1047,14 +1047,14 @@ extern "C" int YesNo_GetButtonRes(int msg) {
     if (msg <= -1 || msg >= 14) {
         return 0x734;
     }
-    return lbl_803C20D4[msg];
+    return YesNo_GetButtonRes_rodata_803C20D4[msg];
 }
 
 extern "C" int YesNo_GetButtonResAlt(int msg) {
     if (msg <= -1 || msg >= 14) {
         return 0x734;
     }
-    return lbl_803C210C[msg];
+    return YesNo_GetButtonResAlt_rodata_803C210C[msg];
 }
 
 extern "C" const char *YesNo_GetText(int msg, int line) {

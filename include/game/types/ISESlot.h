@@ -17,6 +17,9 @@ struct ISESlot {
     /* 0x018 */ struct ItemObject *item;
     /* 0x01C */ struct KartDriver *owner;
     /* 0x020 */ struct RaceContextSlot *target;
+#ifdef __cplusplus
+    ISESlot();
+#endif
 };
 
 #endif /* GAME_TYPES_ISESLOT_H */

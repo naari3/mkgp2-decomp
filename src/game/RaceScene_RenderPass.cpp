@@ -126,7 +126,7 @@ extern int g_gameMode;
 extern unsigned char g_isCommHost;
 extern int g_spawnedKartCount;
 extern unsigned char g_finalLapCoinJumpEnabled;
-extern int lbl_806D1050;
+extern int g_vsPeerLap;
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
@@ -463,7 +463,7 @@ clGameSingle::clGameSingle()
     g_spawnedKartCount = 6;
     ItemUse_ResetAllKartUseSlots();
     g_finalLapCoinJumpEnabled = 0;
-    lbl_806D1050 = 0;
+    g_vsPeerLap = 0;
     RaceScene_ClearPlayerSlotPointers();
     ProcessSystemTick("OK clGame::setting()");
     VoiceSystem_Init();

@@ -464,7 +464,7 @@ values written as numbers of that type (MWCC output unchanged):
 use a wider type, and byte arrays whose bytes look like big-endian words. It
 reports 0 now. It does not see a byte pool that is read through a local
 pointer plus offset (`strings + 0x4E8`) when the bytes at that offset look
-like text. `lbl_802EB4E0` (declared `NamCamPool` by one user) is all text
+like text. `NamCam_rodata_802EB4E0` (declared `NamCamPool` by one user) is all text
 bytes and stays `char`.
 
 ## Prototypes whose return class differs from the definition
@@ -701,7 +701,7 @@ Changed, object files unchanged unless noted:
 | `s_defaultCourse` (clCGameKP.cpp) | `unsigned int[5]` | a struct, `loseShellOnHit` is a byte |
 | `g_cardRwTopSteps` (CardCreate_Page.cpp) | `void *[16]` | `CardRWTopStep[8]` |
 | `CarObject_HandleItemEffect_data_803F75D0` | `unsigned int[7]` | `short[14]` |
-| `lbl_80399E9C` (autodata/rodata_80399830.c) | `unk32[35]` | rows with the layout of `KeyGroup` |
+| `NameEntry_ctor_rodata_80399E9C` (autodata/rodata_80399830.c) | `unk32[35]` | rows with the layout of `KeyGroup` |
 | receipt text and 24x24 printer bitmaps in Sci2Card_BuildRetryReceiptLine.c (72 arrays) | `unsigned int[]` | `unsigned char[]` |
 | 3 arrays and 14 single words of Shift-JIS text in autodata/sdata2_806D3060.c, sdata2_806D5658.c, sdata2_806DB6E0.c | `unk32` / `unsigned int` | `unsigned char[]` |
 | `g_courseZoneObjectLists` (CourseEnvironment.cpp) | kind/variant bytes as `(void *)0x1010000` | `(void *)TEXT_WORD(1, 1, 0, 0)` |
@@ -767,7 +767,7 @@ constant offset and land in the objects that follow it (strings, tables):
 `GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8`,
 `ItemObject_Tick_rodata_8032E060`, `KartAlertPanel_rodata_803F0AD8`,
 `KartFxExhaustRay_rodata_80329E20`, `RaceScene_rodata_803211D8`,
-`RankLog_rodata_80324B98`, `lbl_803311D0`, `lbl_8039C718`. That is the
+`RankLog_rodata_80324B98`, `lbl_803311D0`, `PlayerData_GrantItem_rodata_8039C718`. That is the
 "object addressed from another object's name plus an offset" case of
 shared_data.md: right only while the objects keep the original order and
 spacing.

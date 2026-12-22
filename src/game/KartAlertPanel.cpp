@@ -16,7 +16,7 @@
 
 #include "game/types/Vec2.h"
 
-#include "game/types/NameBuf.h"
+#include "game/types/AlertPanelName.h"
 #include "game/types/PcbLinkSlot.h"
 
 #include "game/types/KartDriver.h"
@@ -66,7 +66,7 @@ const char *g_alertPanelRomanNames[13] = {
 }
 
 static const Vec2 sOffsets[4] = { { 0.0f, 0.0f }, { -74.0f, -14.0f }, { -54.0f, -10.0f }, { 44.0f, -10.0f } };
-static const NameBuf sNoName = { { (int)0xFFFF0000, 0, 0 } };
+static const AlertPanelName sNoName = { { (int)0xFFFF0000, 0, 0 } };
 static const Vec2 sBase = { 320.0f, 118.0f };
 
 #include "game/types/SpriteBox.h"
@@ -232,7 +232,7 @@ void clRubStar::Refresh() {
         int slot;
         unsigned char local;
         const char *tex;
-        NameBuf name;
+        AlertPanelName name;
         kart = k;
         active = 1;
         hold = 0;

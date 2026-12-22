@@ -83,24 +83,13 @@ game/CObjLineBuffer.c:
 	.sbss       start:0x806D0FC0 end:0x806D0FC8
 
 game/Scene3D.c:
-	extab       start:0x800058C0 end:0x80005900
-	extabindex  start:0x8001F52C end:0x8001F58C
-	.text       start:0x80030010 end:0x800304E0
-	.sdata2     start:0x806D22E0 end:0x806D22F4
-
-game/autodata/sdata2_806D22F4.c:
-	.sdata2     start:0x806D22F4 end:0x806D22F8
-
-game/autodata/sdata2_806D22F8.c:
-	.sdata2     start:0x806D22F8 end:0x806D2340
-
-game/clCamera.c:
-	extab       start:0x80005900 end:0x80005950
-	extabindex  start:0x8001F58C end:0x8001F604
-	.text       start:0x800304E0 end:0x80030D24
+	extab       start:0x800058C0 end:0x80005950
+	extabindex  start:0x8001F52C end:0x8001F604
+	.text       start:0x80030010 end:0x80030D24
 	.rodata     start:0x802E96B8 end:0x802E9780
 	.data       start:0x803F56B8 end:0x803F56D0
 	.sdata      start:0x806CED50 end:0x806CED58
+	.sdata2     start:0x806D22E0 end:0x806D2340
 
 game/clNormal3D.cpp:
 	extab       start:0x80005950 end:0x80005BC0
@@ -522,15 +511,10 @@ game/SceneDrawList.cpp:
 	.sdata      start:0x806CEF20 end:0x806CEF28
 	.sbss       start:0x806D10F0 end:0x806D1100
 
-game/CardRW_ErrorDisplay.c:
-	extab       start:0x800080F0 end:0x800080F8
-	extabindex  start:0x80020FCC end:0x80020FD8
-	.text       start:0x80066350 end:0x800668FC
-
 game/CardCreate_Page.cpp:
-	extab       start:0x800080F8 end:0x800082A0
-	extabindex  start:0x80020FD8 end:0x800211B8
-	.text       start:0x800668FC end:0x80073E20
+	extab       start:0x800080F0 end:0x800082A0
+	extabindex  start:0x80020FCC end:0x800211B8
+	.text       start:0x80066350 end:0x80073E20
 	.rodata     start:0x8030E598 end:0x80310DB8
 	.data       start:0x803FBF80 end:0x803FDF28
 	.sdata      start:0x806CEF28 end:0x806CEF58
@@ -2690,9 +2674,6 @@ game/mapobject/clMiyazaki.cpp:
 	.sdata2     start:0x806D8ED0 end:0x806D9080
 	.sdata2     start:0x806D9080 end:0x806D9248
 
-game/autodata/data_80491988.c:
-	.data       start:0x80491988 end:0x80495BB0
-
 game/miyazakiconsole/miyazakiconsole.cpp:
 	extab       start:0x80011A58 end:0x80011A80
 	extabindex  start:0x80026A44 end:0x80026A80
@@ -2716,6 +2697,7 @@ game/miyazakishare/DListUtil.c:
 	extabindex  start:0x80026B1C end:0x80026CE4
 	.text       start:0x80181790 end:0x801869F8
 	.rodata     start:0x80376F60 end:0x80377030
+	.data       start:0x80491988 end:0x80495BB0
 	.bss        start:0x80677E18 end:0x80677EC8
 	.sbss       start:0x806D1678 end:0x806D1680
 	.sdata2     start:0x806D9260 end:0x806D9298
@@ -3458,29 +3440,16 @@ game/G2DLoad.cpp:
 	.sbss       start:0x806D1968 end:0x806D1978
 	.sdata2     start:0x806DA710 end:0x806DA738
 
-game/autodata/sdata2_806DA738.c:
-	.sdata2     start:0x806DA738 end:0x806DA7D8
-
 game/TextRenderer_Draw.cpp:
-	extab       start:0x80017688 end:0x800176A0
-	extabindex  start:0x8002906C end:0x80029078
-	.text       start:0x801F8A34 end:0x801F8D58
-	.data       start:0x804E5590 end:0x804E83C0
-
-game/CardChar.c:
-	.text       start:0x801F8D58 end:0x801F8E58
-	.data       start:0x804E83C0 end:0x804EB6B0
-
-game/TextRenderer_GetInstance.c:
-	extab       start:0x800176A0 end:0x800176A8
-	extabindex  start:0x80029078 end:0x80029084
-	.text       start:0x801F8E58 end:0x801F8E90
+	extab       start:0x80017688 end:0x800176D0
+	extabindex  start:0x8002906C end:0x800290C0
+	.text       start:0x801F8A34 end:0x801F9518
+	.data       start:0x804E5590 end:0x804EB6B0
 	.sbss       start:0x806D1978 end:0x806D1980
+	.sdata2     start:0x806DA738 end:0x806DA778
 
-game/TexMgr.cpp:
-	extab       start:0x800176A8 end:0x800176D0
-	extabindex  start:0x80029084 end:0x800290C0
-	.text       start:0x801F8E90 end:0x801F9518
+game/autodata/sdata2_806DA778.c:
+	.sdata2     start:0x806DA778 end:0x806DA7D8
 
 game/TextDraw_ReleaseGlyphs.cpp:
 	extab       start:0x800176D0 end:0x800176E0
@@ -3647,7 +3616,7 @@ game/clMnPopup.cpp:
 	.sdata2     start:0x806DAAC8 end:0x806DAAD8
 
 game/autodata/sdata2_806DAAD8.c:
-	.sdata2     start:0x806DAAD8 end:0x806DABA8
+	.sdata2     start:0x806DAAD8 end:0x806DAAF8
 
 game/clMnTaskInterface.cpp:
 	extab       start:0x80018C04 end:0x80018C0C
@@ -3665,6 +3634,7 @@ game/clMnYesNoWindow.cpp:
 	.data       start:0x804EC440 end:0x804EC568
 	.sdata      start:0x806D0298 end:0x806D02D8
 	.sbss       start:0x806D19F8 end:0x806D1A00
+	.sdata2     start:0x806DAAF8 end:0x806DABA8
 
 game/clObjCollChecker.cpp:
 	extab       start:0x8001933C end:0x8001938C
@@ -3684,16 +3654,21 @@ game/CardReward.cpp:
 	.data       start:0x804EC568 end:0x804EC7E8
 	.sdata      start:0x806D02D8 end:0x806D02E8
 
-game/autodata/rodata_803C2840.c:
-	.rodata     start:0x803C2840 end:0x803C2D90
-
 game/clYokome.cpp:
-	extab       start:0x800193B4 end:0x80019460
-	extabindex  start:0x80029AC8 end:0x80029B4C
-	.text       start:0x80209FA4 end:0x8020AA98
-	.rodata     start:0x803C2D90 end:0x803C2E4C
-	.data       start:0x804EC7E8 end:0x804EC828
-	.sdata      start:0x806D02E8 end:0x806D0308
+	extab       start:0x800193B4 end:0x800193FC
+	extabindex  start:0x80029AC8 end:0x80029B04
+	.text       start:0x80209FA4 end:0x8020A454
+	.rodata     start:0x803C2840 end:0x803C2DE8
+	.data       start:0x804EC7E8 end:0x804EC808
+	.sdata      start:0x806D02E8 end:0x806D02F8
+
+game/clFloatCntScheduler.cpp:
+	extab       start:0x800193FC end:0x80019460
+	extabindex  start:0x80029B04 end:0x80029B4C
+	.text       start:0x8020A454 end:0x8020AA98
+	.rodata     start:0x803C2DE8 end:0x803C2E4C
+	.data       start:0x804EC808 end:0x804EC828
+	.sdata      start:0x806D02F8 end:0x806D0308
 
 game/ItemDisplay.cpp:
 	extab       start:0x80019460 end:0x800194B8
@@ -3995,7 +3970,7 @@ game/clDNStartCamera.cpp:
 	.sdata2     start:0x806DB4E0 end:0x806DB500
 
 game/autodata/sdata2_806DB500.c:
-	.sdata2     start:0x806DB500 end:0x806DB5E0
+	.sdata2     start:0x806DB500 end:0x806DB590
 
 game/clDNStartDino.cpp:
 	extab       start:0x8001BD48 end:0x8001BE64
@@ -4006,14 +3981,23 @@ game/clDNStartDino.cpp:
 	.data       start:0x804EE0E0 end:0x804EE110
 	.sdata      start:0x806D05D0 end:0x806D05F0
 
+game/TireSprite.cpp:
+	extab       start:0x8001BE64 end:0x8001BE84
+	extabindex  start:0x8002A824 end:0x8002A854
+	.text       start:0x8022ACE4 end:0x8022B39C
+	.rodata     start:0x803DA278 end:0x803DA6E0
+	.sdata      start:0x806D05F0 end:0x806D0608
+	.sdata2     start:0x806DB590 end:0x806DB5B0
+
 game/clEnemyFace.cpp:
-	extab       start:0x8001BE64 end:0x8001BFC0
-	extabindex  start:0x8002A824 end:0x8002A8B4
-	.text       start:0x8022ACE4 end:0x8022BF2C
-	.rodata     start:0x803DA278 end:0x803DA710
+	extab       start:0x8001BE84 end:0x8001BFC0
+	extabindex  start:0x8002A854 end:0x8002A8B4
+	.text       start:0x8022B39C end:0x8022BF2C
+	.rodata     start:0x803DA6E0 end:0x803DA710
 	.data       start:0x804EE110 end:0x804EE140
 	.bss        start:0x80679CA0 end:0x80679CC0
-	.sdata      start:0x806D05F0 end:0x806D0620
+	.sdata      start:0x806D0608 end:0x806D0620
+	.sdata2     start:0x806DB5B0 end:0x806DB5E0
 
 game/EnmyFaceEffect.cpp:
 	extab       start:0x8001BFC0 end:0x8001C15C

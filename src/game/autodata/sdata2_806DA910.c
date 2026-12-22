@@ -5,8 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char lbl_803C0784[];
-extern char lbl_803C07A8[];
+extern char clMnPopup_rodata_803C0784[];
+extern char clMnPopup_rodata_803C07A8[];
 extern char lbl_803C10E4[];
 extern char lbl_803C10FC[];
 
@@ -35,8 +35,8 @@ const char lbl_806DA944[8] = {
     -115, -59, -115, -126, -111, -84, 0, 0
 };
 char * const lbl_806DA94C[2] = {
-    (char *)&lbl_803C0784,
-    (char *)&lbl_803C07A8
+    (char *)&clMnPopup_rodata_803C0784,
+    (char *)&clMnPopup_rodata_803C07A8
 };
 const char lbl_806DA954[8] = {
     32, -113, -119, -117, -119, 32, 0, 0

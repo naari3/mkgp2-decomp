@@ -4,8 +4,13 @@
 /* Its tables leave Finish/Update/Draw pure (null slots). */
 #define CLYTASK_EMIT_VTABLES
 #include "game/types/clMnYesNo.h"
+/* The window's default position and the two button offset pairs: named
+ * objects, the head of the .sdata2 pool (0x806DAAF8..0x806DAB10). */
+const YesNoPos lbl_806DAAF8 = { 314.0f, 242.0f };
+const float lbl_806DAB00[2] = { 10.0f, 0.0f };
+const float lbl_806DAB08[2] = { 10.0f, 0.0f };
 extern "C" {
-extern const int lbl_803C25A8[42]  = {
+extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42]  = {
     96, 255, 0, 200, 64, 0, 0, 96,
     255, 0, 96, 255, 0, 96, 255, 0,
     96, 255, 0, 96, 255, 0, 96, 255,
@@ -74,11 +79,6 @@ float Tween_GetValue(clCounterInterface *fader);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
-extern const float lbl_806DAB58;
-extern const float lbl_806DAB5C;
-extern const float lbl_806DAB60;
-extern const float lbl_806DAB64;
-extern const float lbl_806DAB68;
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kNoLabelOffsetX[3];
@@ -90,11 +90,6 @@ extern const float kNoLabelOffsetY[3];
  */
 
 extern "C" {
-extern const float lbl_806DAB58;
-extern const float lbl_806DAB5C;
-extern const float lbl_806DAB60;
-extern const float lbl_806DAB64;
-extern const float lbl_806DAB68;
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kNoLabelOffsetX[3];
@@ -114,7 +109,7 @@ static inline void PlaceButton(clMnYesNoInterface *button, ResCtrl &c, unsigned 
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px = ButtonX(button, ox);
     float py = ButtonY(button, oy);
-    c.Show(px, py, lbl_806DAB20);
+    c.Show(px, py, 1.0f);
 }
 
 #define PUT_BUTTON(c, res, col, ox, oy, lay) \
@@ -138,7 +133,7 @@ static inline void PlaceButtonSprite(clMnYesNoInterface *button, ResCtrl &c, uns
     float px;
     px = SpriteX(button, ox);
     py = SpriteY(button, oy);
-    c.Show(px, py, lbl_806DAB20);
+    c.Show(px, py, 1.0f);
 }
 
 static inline void DrawButtonSprites(clMnSelNo *button) {
@@ -156,7 +151,7 @@ static inline void DrawButtonSprites(clMnSelNo *button) {
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px = ButtonX(button, lbl_806DAB00[1] + f);
     float py = SpriteY(button, lbl_806DAB08[1]);
-    c.Show(px, py, lbl_806DAB20);
+    c.Show(px, py, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
 }
 
@@ -177,24 +172,7 @@ extern "C" {
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 extern BackupData g_backupData;
-extern const int lbl_803C25A8[42];
-extern const float lbl_806DAB34;
-extern const float lbl_806DAB38;
-extern const float lbl_806DAB3C;
-extern const float lbl_806DAB4C;
-extern const float lbl_806DAB60;
-extern const float lbl_806DAB68;
-extern const float lbl_806DAB78;
-extern const float lbl_806DAB7C;
-extern const float lbl_806DAB80;
-extern const float lbl_806DAB84;
-extern const float lbl_806DAB88;
-extern const float lbl_806DAB8C;
-extern const float lbl_806DAB90;
-extern const float lbl_806DAB94;
-extern const float lbl_806DAB98;
-extern const float lbl_806DAB9C;
-extern const float lbl_806DABA0;
+extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42];
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kYesLabelOffsetX[3];
@@ -224,7 +202,7 @@ static inline void DrawBackground(clMnSelYes *button) {
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px = LocalX(button, lbl_806DAB00[0]);
     float py = LocalY(button, lbl_806DAB08[0]);
-    c.Show(px, py, lbl_806DAB20);
+    c.Show(px, py, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
     ResCtrl_Clear(&c);
     c.resId = 0x72E;
@@ -232,7 +210,7 @@ static inline void DrawBackground(clMnSelYes *button) {
     c.SetScaleXY(button->scaleX, button->scaleY);
     float px2 = SlidingX(button, lbl_806DAB00[1], f);
     float py2 = LocalY(button, lbl_806DAB08[1]);
-    c.Show(px2, py2, lbl_806DAB20);
+    c.Show(px2, py2, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
 }
 
@@ -241,24 +219,7 @@ static inline void DrawBackground(clMnSelYes *button) {
  */
 
 extern "C" {
-extern const int lbl_803C25A8[42];
-extern const float lbl_806DAB34;
-extern const float lbl_806DAB38;
-extern const float lbl_806DAB3C;
-extern const float lbl_806DAB4C;
-extern const float lbl_806DAB60;
-extern const float lbl_806DAB68;
-extern const float lbl_806DAB78;
-extern const float lbl_806DAB7C;
-extern const float lbl_806DAB80;
-extern const float lbl_806DAB84;
-extern const float lbl_806DAB88;
-extern const float lbl_806DAB8C;
-extern const float lbl_806DAB90;
-extern const float lbl_806DAB94;
-extern const float lbl_806DAB98;
-extern const float lbl_806DAB9C;
-extern const float lbl_806DABA0;
+extern const int clMnSelYes_DrawCredits_rodata_803C25A8[42];
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kYesLabelOffsetX[3];
@@ -299,23 +260,18 @@ int YesNo_GetButtonResAlt(int msg);
 const char *YesNo_GetText(int msg, int line);
 const char *YesNo_GetTextAlt(int msg, int line);
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
-extern const float lbl_806DAB34;
-extern const float lbl_806DAB38;
-extern const float lbl_806DAB3C;
-extern const float lbl_806DAB98;
-extern const float lbl_806DABA4;
 
 }
 
 static inline void CloseButton(clMnYesNoInterface *b) {
     if (b && b->state <= 1) {
         if (b->selected) {
-            Tween_Set(b->appear.p, 5, lbl_806DAB20, lbl_806DAB18);
-            Tween_Set(b->offX.p, 0xA, lbl_806DAB10, lbl_806DAB10);
-            Tween_Set(b->offY.p, 0xA, lbl_806DAB10, lbl_806DAB10);
+            Tween_Set(b->appear.p, 5, 1.0f, 0.8f);
+            Tween_Set(b->offX.p, 0xA, 0.0f, 0.0f);
+            Tween_Set(b->offY.p, 0xA, 0.0f, 0.0f);
             TweenI_Set(b->alphaF.p, 0xFF, 0xFF, 0xA);
         } else {
-            Tween_Set(b->appear.p, 0xA, lbl_806DAB20, lbl_806DAB10);
+            Tween_Set(b->appear.p, 0xA, 1.0f, 0.0f);
         }
         b->state = 2;
     }
@@ -331,9 +287,6 @@ static inline void CloseButton(clMnYesNoInterface *b) {
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
-extern const float lbl_806DAB34;
-extern const float lbl_806DAB38;
-extern const float lbl_806DAB3C;
 FlowSceneList *g_yesNoTasks;
 int g_yesNoLayer;
 
@@ -395,6 +348,8 @@ unsigned char YesNo_GetPromptActive(void) {
     return 0;
 }
 
+static void SetButtonPrompt(clMnSelYes *l, unsigned char v);
+
 int YesNo_SetPromptActive(unsigned char v) {
     if (g_yesNoTasks == 0) {
         return 0;
@@ -406,15 +361,7 @@ int YesNo_SetPromptActive(unsigned char v) {
         clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
         if (l) {
             if (l->promptActive != v) {
-                if (v) {
-                    TweenI_Set(l->fader70.p, 0, 0xFF, 0x14);
-                    Tween_Set(l->fader74.p, 0xF, lbl_806DAB34, lbl_806DAB38);
-                    Tween_Set(l->fader78.p, 0xF, lbl_806DAB34, lbl_806DAB3C);
-                } else {
-                    TweenI_Set(l->fader70.p, 0, 0, 1);
-                    Tween_Set(l->fader74.p, 1, lbl_806DAB40, lbl_806DAB40);
-                    Tween_Set(l->fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
-                }
+                SetButtonPrompt(l, v);
             }
             l->promptActive = v;
         }
@@ -482,11 +429,11 @@ void YesNo_ShowButtonText(bool show) {
 }
 
 clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
-    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter(lbl_806DAB10)), x(lbl_806DAB10),
-      y(lbl_806DABA4), slideX(lbl_806DAB10), slideY(lbl_806DAB10), scale(lbl_806DAB20), scaleX(lbl_806DAB20),
-      scaleY(lbl_806DAB20), alpha(0xFF), selected(0), appear(new clFloatCounter(lbl_806DAB10)),
-      offX(new clFloatCounter(lbl_806DAB10)), offY(new clFloatCounter(lbl_806DAB10)), alphaF(new clIntCounter),
-      pulse(new clFloatCounter(lbl_806DAB10)), zoomX(new clFloatCounter(lbl_806DAB10)), zoomY(new clFloatCounter(lbl_806DAB10)) {
+    : clMnTaskInterface(id), layer(layer_), kind(kind_), state(0), fade(new clFloatCounter(0.0f)), x(0.0f),
+      y((-10.0f)), slideX(0.0f), slideY(0.0f), scale(1.0f), scaleX(1.0f),
+      scaleY(1.0f), alpha(0xFF), selected(0), appear(new clFloatCounter(0.0f)),
+      offX(new clFloatCounter(0.0f)), offY(new clFloatCounter(0.0f)), alphaF(new clIntCounter),
+      pulse(new clFloatCounter(0.0f)), zoomX(new clFloatCounter(0.0f)), zoomY(new clFloatCounter(0.0f)) {
     PreloadResource(0x72F);
     PreloadResource(0x72E);
     if (flag) {
@@ -498,22 +445,22 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
         text0 = YesNo_GetTextAlt(kind_, 0);
         text1 = YesNo_GetTextAlt(kind_, 1);
     }
-    scale = lbl_806DAB10;
+    scale = 0.0f;
     scaleX = scale;
     scaleY = scale;
     alpha = 0xFF;
-    Tween_Set(fade.p, 1, lbl_806DAB10, lbl_806DAB10);
-    Tween_Set(appear.p, 0xF, lbl_806DAB10, lbl_806DAB98);
-    Tween_Set(offX.p, 1, lbl_806DAB10, lbl_806DAB10);
-    Tween_Set(offY.p, 1, lbl_806DAB10, lbl_806DAB10);
+    Tween_Set(fade.p, 1, 0.0f, 0.0f);
+    Tween_Set(appear.p, 0xF, 0.0f, 1.1f);
+    Tween_Set(offX.p, 1, 0.0f, 0.0f);
+    Tween_Set(offY.p, 1, 0.0f, 0.0f);
     TweenI_Set(alphaF.p, 0xFF, 0xFF, 1);
     if (selected) {
-        Tween_Set(pulse.p, 1, lbl_806DAB20, lbl_806DAB20);
+        Tween_Set(pulse.p, 1, 1.0f, 1.0f);
     } else {
-        Tween_Set(pulse.p, 1, lbl_806DAB18, lbl_806DAB18);
+        Tween_Set(pulse.p, 1, 0.8f, 0.8f);
     }
-    Tween_Set(zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);
-    Tween_Set(zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);
+    Tween_Set(zoomX.p, 1, 1.0f, 1.0f);
+    Tween_Set(zoomY.p, 1, 1.0f, 1.0f);
 }
 
 clMnYesNoInterface::~clMnYesNoInterface() {}
@@ -526,7 +473,7 @@ void clMnYesNoInterface::Animate() {
     float p = Tween_GetValue(pulse.p);
     float a = Tween_GetValue(ap);
     a *= p;
-    scale = lbl_806DAB18 * a;
+    scale = 0.8f * a;
     scaleX = scale * Tween_GetValue(zoomX.p);
     scaleY = scale * Tween_GetValue(zoomY.p);
     alpha = TweenI_GetValue(alphaF.p);
@@ -534,21 +481,21 @@ void clMnYesNoInterface::Animate() {
     pulse.p->Step();
     if (pulse.p->Done()) {
         float v = Tween_GetValue(pulse.p);
-        if (lbl_806DAB24 == v) {
+        if (1.06f == v) {
             if (sel) {
-                Tween_Set(fade.p, 5, lbl_806DAB30, lbl_806DAB2C);
-                Tween_Set(pulse.p, 5, lbl_806DAB24, lbl_806DAB20);
+                Tween_Set(fade.p, 5, 30.0f, 20.0f);
+                Tween_Set(pulse.p, 5, 1.06f, 1.0f);
             } else {
-                Tween_Set(fade.p, 5, lbl_806DAB30, lbl_806DAB14);
-                Tween_Set(pulse.p, 5, lbl_806DAB24, lbl_806DAB1C);
+                Tween_Set(fade.p, 5, 30.0f, (-1.0f));
+                Tween_Set(pulse.p, 5, 1.06f, 0.73f);
             }
-        } else if (lbl_806DAB1C == v) {
+        } else if (0.73f == v) {
             if (sel) {
-                Tween_Set(fade.p, 5, lbl_806DAB14, lbl_806DAB30);
-                Tween_Set(pulse.p, 5, lbl_806DAB1C, lbl_806DAB24);
+                Tween_Set(fade.p, 5, (-1.0f), 30.0f);
+                Tween_Set(pulse.p, 5, 0.73f, 1.06f);
             } else {
-                Tween_Set(fade.p, 5, lbl_806DAB14, lbl_806DAB10);
-                Tween_Set(pulse.p, 5, lbl_806DAB1C, lbl_806DAB18);
+                Tween_Set(fade.p, 5, (-1.0f), 0.0f);
+                Tween_Set(pulse.p, 5, 0.73f, 0.8f);
             }
         }
     }
@@ -557,21 +504,21 @@ void clMnYesNoInterface::Animate() {
     if (sel) {
         if (zoomX.p->Done()) {
             float v = Tween_GetValue(zoomX.p);
-            if (lbl_806DAB24 == v) {
-                Tween_Set(zoomX.p, 5, lbl_806DAB24, lbl_806DAB28);
-                Tween_Set(zoomY.p, 5, lbl_806DAB28, lbl_806DAB24);
-            } else if (lbl_806DAB28 == v) {
-                Tween_Set(zoomX.p, 0xF, lbl_806DAB28, lbl_806DAB90);
-                Tween_Set(zoomY.p, 0xF, lbl_806DAB24, lbl_806DAB94);
-            } else if (lbl_806DAB90 == v) {
-                Tween_Set(zoomX.p, 5, lbl_806DAB90, lbl_806DAB94);
-                Tween_Set(zoomY.p, 5, lbl_806DAB94, lbl_806DAB90);
-            } else if (lbl_806DAB94 == v) {
-                Tween_Set(zoomX.p, 0xA, lbl_806DAB94, lbl_806DAB20);
-                Tween_Set(zoomY.p, 0xA, lbl_806DAB90, lbl_806DAB20);
+            if (1.06f == v) {
+                Tween_Set(zoomX.p, 5, 1.06f, 1.04f);
+                Tween_Set(zoomY.p, 5, 1.04f, 1.06f);
+            } else if (1.04f == v) {
+                Tween_Set(zoomX.p, 0xF, 1.04f, 0.96f);
+                Tween_Set(zoomY.p, 0xF, 1.06f, 0.94f);
+            } else if (0.96f == v) {
+                Tween_Set(zoomX.p, 5, 0.96f, 0.94f);
+                Tween_Set(zoomY.p, 5, 0.94f, 0.96f);
+            } else if (0.94f == v) {
+                Tween_Set(zoomX.p, 0xA, 0.94f, 1.0f);
+                Tween_Set(zoomY.p, 0xA, 0.96f, 1.0f);
             } else {
-                Tween_Set(zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);
-                Tween_Set(zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);
+                Tween_Set(zoomX.p, 0xF, 1.0f, 1.06f);
+                Tween_Set(zoomY.p, 0xF, 1.0f, 1.04f);
             }
         }
     }
@@ -583,22 +530,22 @@ void clMnYesNoInterface::Animate() {
         float v = Tween_GetValue(appear.p);
         switch (state) {
         case 0:
-            if (lbl_806DAB98 == v) {
-                Tween_Set(appear.p, 5, lbl_806DAB98, lbl_806DAB20);
+            if (1.1f == v) {
+                Tween_Set(appear.p, 5, 1.1f, 1.0f);
                 return;
             }
-            Tween_Set(appear.p, 1, lbl_806DAB20, lbl_806DAB20);
+            Tween_Set(appear.p, 1, 1.0f, 1.0f);
             state = 1;
             return;
         case 2:
-            if (lbl_806DAB18 == v) {
-                Tween_Set(appear.p, 5, lbl_806DAB18, lbl_806DAB9C);
+            if (0.8f == v) {
+                Tween_Set(appear.p, 5, 0.8f, 0.75f);
                 return;
             }
-            if (lbl_806DAB9C == v) {
-                Tween_Set(appear.p, 0xF, lbl_806DAB9C, lbl_806DAB34);
-                Tween_Set(offX.p, 0xF, lbl_806DAB10, lbl_806DABA0 - x);
-                Tween_Set(offY.p, 0xF, lbl_806DAB10, lbl_806DAB4C - y);
+            if (0.75f == v) {
+                Tween_Set(appear.p, 0xF, 0.75f, 2.5f);
+                Tween_Set(offX.p, 0xF, 0.0f, 320.0f - x);
+                Tween_Set(offY.p, 0xF, 0.0f, 262.0f - y);
                 TweenI_Set(alphaF.p, 0xFF, 0, 0xF);
                 return;
             }
@@ -624,10 +571,10 @@ void clMnSelYes::DrawLabel() {
     ResCtrl c;
     int lay = layer;
     float f = -Tween_GetValue(fade.p);
-    float oy = lbl_806DAB10;
+    float oy = 0.0f;
     unsigned int col = Color();
     if (kind == 1) {
-        oy = lbl_806DAB8C;
+        oy = 16.0f;
     }
     if (promptActive && state <= 1) {
         ResCtrl_Clear(&c);
@@ -638,7 +585,7 @@ void clMnSelYes::DrawLabel() {
         c.SetScaleXY(sx, sy);
         float px = scaleX * (kYesLabelOffsetX[0] + f) + (x + slideX);
         float py = scaleY * (kYesLabelOffsetY[0] + oy) + (y + slideY);
-        c.Show(px, py, lbl_806DAB20);
+        c.Show(px, py, 1.0f);
         SpriteHandle_DrawOnce(&c, lay);
     }
     if (!isJapanese()) {
@@ -649,10 +596,10 @@ void clMnSelYes::DrawLabel() {
         py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         if (kind == 0) {
             res = 0x74C;
-            px += lbl_806DAB68 * scaleX;
+            px += 14.0f * scaleX;
         } else if (kind == 1) {
             res = 0x74E;
-            px += lbl_806DAB68 * scaleX;
+            px += 14.0f * scaleX;
         }
         PutAbs(c, res, col, px, py, lay);
     } else {
@@ -668,19 +615,19 @@ void clMnSelYes::DrawLabel() {
     c.SetScaleXY(scaleX, scaleY);
     float px = ButtonX(this, kYesLabelOffsetX[2] + f);
     float py = ButtonY(this, kYesLabelOffsetY[2] + oy);
-    c.Show(px, py, lbl_806DAB20);
+    c.Show(px, py, 1.0f);
     SpriteHandle_DrawOnce(&c, lay);
 }
 
 void clMnSelYes::DrawCredits() {
-    const char *pool = (const char *)lbl_803C25A8;
+    const char *pool = (const char *)clMnSelYes_DrawCredits_rodata_803C25A8;
     int lay = layer;
     float oy;
     float f = -Tween_GetValue(fade.p);
-    oy = lbl_806DAB10;
+    oy = 0.0f;
     unsigned int col = Color();
     if (kind == 1) {
-        oy = lbl_806DAB60;
+        oy = 8.0f;
     }
     bool show = 0;
     int credits = 0;
@@ -740,8 +687,8 @@ void clMnSelYes::DrawCredits() {
             TexMgr_SetTexture(&texts[1], text1);
         }
     }
-    oy = lbl_806DAB84 + oy;
-    float tx = lbl_806DAB88 + f;
+    oy = 82.0f + oy;
+    float tx = (-107.0f) + f;
     for (int i = 0; i < 2; i++) {
         float dy = (float)(i * 0x1C);
         texts[i].color = col;
@@ -764,31 +711,31 @@ void clMnSelYes::Update() {
         fader78.p->Step();
         if (fader74.p->Done()) {
             float v = Tween_GetValue(fader74.p);
-            if (lbl_806DAB38 == v) {
-                Tween_Set(fader74.p, 5, lbl_806DAB38, lbl_806DAB3C);
-                Tween_Set(fader78.p, 5, lbl_806DAB3C, lbl_806DAB38);
+            if (2.65f == v) {
+                Tween_Set(fader74.p, 5, 2.65f, 2.6f);
+                Tween_Set(fader78.p, 5, 2.6f, 2.65f);
                 return;
             }
-            if (lbl_806DAB3C == v) {
-                Tween_Set(fader74.p, 0xF, lbl_806DAB3C, lbl_806DAB78);
-                Tween_Set(fader78.p, 0xF, lbl_806DAB38, lbl_806DAB7C);
+            if (2.6f == v) {
+                Tween_Set(fader74.p, 0xF, 2.6f, 2.4f);
+                Tween_Set(fader78.p, 0xF, 2.65f, 2.35f);
                 return;
             }
-            if (lbl_806DAB78 == v) {
+            if (2.4f == v) {
                 TweenI_Set(fader70.p, 0xFF, 0, 0xF);
-                Tween_Set(fader74.p, 5, lbl_806DAB78, lbl_806DAB7C);
-                Tween_Set(fader78.p, 5, lbl_806DAB7C, lbl_806DAB78);
+                Tween_Set(fader74.p, 5, 2.4f, 2.35f);
+                Tween_Set(fader78.p, 5, 2.35f, 2.4f);
                 return;
             }
-            if (lbl_806DAB7C == v) {
+            if (2.35f == v) {
                 TweenI_Set(fader70.p, 0xFF, 0, 0xF);
-                Tween_Set(fader74.p, 0xA, lbl_806DAB7C, lbl_806DAB80);
-                Tween_Set(fader78.p, 0xA, lbl_806DAB78, lbl_806DAB80);
+                Tween_Set(fader74.p, 0xA, 2.35f, 2.47f);
+                Tween_Set(fader78.p, 0xA, 2.4f, 2.47f);
                 return;
             }
             TweenI_Set(fader70.p, 0, 0xFF, 0x14);
-            Tween_Set(fader74.p, 0xF, lbl_806DAB34, lbl_806DAB38);
-            Tween_Set(fader78.p, 0xF, lbl_806DAB34, lbl_806DAB3C);
+            Tween_Set(fader74.p, 0xF, 2.5f, 2.65f);
+            Tween_Set(fader78.p, 0xF, 2.5f, 2.6f);
         }
     }
 }
@@ -807,11 +754,11 @@ void clMnSelNo::DrawLabel() {
     ResCtrl c;
     int lay = layer;
     float f = Tween_GetValue(fade.p);
-    float oy = lbl_806DAB10;
+    float oy = 0.0f;
     float tx;
     unsigned int col = Color();
     if (kind == 1) {
-        oy = lbl_806DAB60;
+        oy = 8.0f;
     }
     if (!isJapanese()) {
         int res = 0x72A;
@@ -820,10 +767,10 @@ void clMnSelNo::DrawLabel() {
         py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
         if (kind == 0) {
             res = 0x74D;
-            px += lbl_806DAB64 * scaleX;
+            px += 22.0f * scaleX;
         } else if (kind == 1) {
             res = 0x74F;
-            px += lbl_806DAB68 * scaleX;
+            px += 14.0f * scaleX;
         }
         PutAbs(c, res, col, px, py, lay);
     } else {
@@ -864,7 +811,7 @@ void clMnCdAllowDraw::Update() {
     ResCtrl c;
     float off = Tween_GetValue(offset.p);
     float s = Tween_GetValue(scale.p);
-    unsigned int col = (unsigned int)(lbl_806DAB58 * Tween_GetValue(alpha.p)) | ~0xFF;
+    unsigned int col = (unsigned int)(255.0f * Tween_GetValue(alpha.p)) | ~0xFF;
     float px;
     if (flag) {
         px = x + off;
@@ -872,7 +819,7 @@ void clMnCdAllowDraw::Update() {
         px = x - off;
     }
     c.resId = 0x8A3;
-    c.Show(px, y, lbl_806DAB20);
+    c.Show(px, y, 1.0f);
     c.SetColor(col);
     c.SetScale(s);
     c.flipX = flag == 0;
@@ -882,8 +829,8 @@ void clMnCdAllowDraw::Update() {
     scale.p->Step();
     alpha.p->Step();
     if (alpha.p->Done()) {
-        if (lbl_806DAB20 == Tween_GetValue(alpha.p)) {
-            Tween_Set(alpha.p, 0xA, lbl_806DAB20, lbl_806DAB5C);
+        if (1.0f == Tween_GetValue(alpha.p)) {
+            Tween_Set(alpha.p, 0xA, 1.0f, 0.3f);
             return;
         }
         finishState = 1;
@@ -942,11 +889,11 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
         clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.p, 0));
         if (b) {
             if (kind_ == 0xD) {
-                b->x = lbl_806DAB44;
-                b->y = lbl_806DAB48;
+                b->x = 216.0f;
+                b->y = 242.0f;
             } else {
-                b->x = lbl_806DAB44;
-                b->y = lbl_806DAB4C;
+                b->x = 216.0f;
+                b->y = 262.0f;
             }
             b->SetSelected(choice == 0);
         }
@@ -955,11 +902,11 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
         clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.p, 1));
         if (b) {
             if (kind_ == 0xD) {
-                b->x = lbl_806DAB50;
-                b->y = lbl_806DAB48;
+                b->x = 442.0f;
+                b->y = 242.0f;
             } else {
-                b->x = lbl_806DAB50;
-                b->y = lbl_806DAB4C;
+                b->x = 442.0f;
+                b->y = 262.0f;
             }
             b->SetSelected(choice != 0);
         }
@@ -972,6 +919,23 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
     if (c) {
         bool v = choice == 0;
         CastYesNoCursor(c)->visible = v;
+    }
+}
+
+/* Fades the yes button's "insert card" prompt in or out (YesNo_SetPromptActive).
+ * A plain static defined here, between the constructor and the destructor:
+ * -inline deferred generates it just before the constructor, which is where
+ * the target pools its 2.5 / 2.65 / 2.6 / 0.5; it is inlined and the
+ * out-of-line copy is dropped at link. */
+static void SetButtonPrompt(clMnSelYes *l, unsigned char v) {
+    if (v) {
+        TweenI_Set(l->fader70.p, 0, 0xFF, 0x14);
+        Tween_Set(l->fader74.p, 0xF, 2.5f, 2.65f);
+        Tween_Set(l->fader78.p, 0xF, 2.5f, 2.6f);
+    } else {
+        TweenI_Set(l->fader70.p, 0, 0, 1);
+        Tween_Set(l->fader74.p, 1, 0.5f, 0.5f);
+        Tween_Set(l->fader78.p, 1, 0.5f, 0.5f);
     }
 }
 

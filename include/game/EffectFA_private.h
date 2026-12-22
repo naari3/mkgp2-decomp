@@ -11,7 +11,7 @@ extern HSD_JObj *g_mapEffectFASharedJoint;
 extern clNormal3D *g_mapEffectFAModels[3];
 extern const char *g_magicEffectFiles[3];
 extern const char EffectFA_Ctor_rodata_8036D960[];
-extern char lbl_80495988[];
+extern char g_mobjBufferMode1[];
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 void MObjDefaultClass_Override();
 void MObjDefaultClass_Restore();

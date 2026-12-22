@@ -39,7 +39,7 @@ for k,v in {"__dt__Q23std12length_errorFv":"ClStrPcb_Dtor","__dt__Q23std11logic_
  "__vt__Q23std9exception":"__vt__Q23std9exception","__vt__Q23std11logic_error":"__vt__Q23std11logic_error","__vt__Q23std12length_error":"__vt__Q23std12length_error"}.items():
     ren[k]=v
 # externs (std RTTI pieces live in another TU)
-ext={'__RTTI__Q23std9exception':'lbl_806CED60','__RTTI__Q23std11logic_error':'lbl_806CED68','__RTTI__Q23std12length_error':'lbl_806CED70'}
+ext={'__RTTI__Q23std9exception':'STLContainer_data_806CED60','__RTTI__Q23std11logic_error':'STLContainer_data_806CED68','__RTTI__Q23std12length_error':'lbl_806CED70'}
 strs={b'std::length_error':'lbl_802E9898',b'std::exception':'lbl_802E98AC',b'std::logic_error':'lbl_802E98BC',b'exception':'lbl_802E98D0'}
 def sdat(s): return bytes(elf.secs[s['shndx']]['data'][s['value']:s['value']+s['size']])
 for s in objs('.rodata'):

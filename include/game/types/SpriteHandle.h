@@ -1,8 +1,8 @@
 #ifndef GAME_TYPES_SPRITEHANDLE_H
 #define GAME_TYPES_SPRITEHANDLE_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* One sprite pool entry (g_SpriteHandlePool; SpriteHandle.cpp draws and
+ * sets them up). */
 typedef struct SpriteHandle SpriteHandle;
 struct SpriteHandle {
     /* 0x000 */ signed char active;
@@ -19,18 +19,18 @@ struct SpriteHandle {
     /* 0x01D */ unsigned char pad_01D[0x3];
     /* 0x020 */ int baseResId;
     /* 0x024 */ signed char tevMode;
-    /* 0x025 */ char posMode;
+    /* 0x025 */ unsigned char posMode;
     /* 0x026 */ unsigned char posMode_026;  /* also: posMode */
     /* 0x027 */ unsigned char pad_027[0x1];
     /* 0x028 */ float x;      /* position (ResCtrl 0x14) */
     /* 0x02C */ float y;
-    /* 0x030 */ char z[4];
+    /* 0x030 */ float z;
     /* 0x034 */ float rot;
     /* 0x038 */ float texW;
     /* 0x03C */ float texH;
     /* 0x040 */ float scaleX;  /* ResCtrl 0x2C */
     /* 0x044 */ float scaleY;
-    /* 0x048 */ unsigned char clipFlags;  /* also: uvFlip */
+    /* 0x048 */ signed char uvFlip;
     /* 0x049 */ unsigned char hasUV;
     /* 0x04A */ unsigned char pad_04A[0x2];
     /* 0x04C */ float uv[6];
@@ -48,13 +48,13 @@ struct SpriteHandle {
     /* 0x0BC */ int resId2;
     /* 0x0C0 */ void *texObj2;
     /* 0x0C4 */ void *tlut2;
-    /* 0x0C8 */ float uv2[4];
+    /* 0x0C8 */ float uv2[2][2];
     /* 0x0D8 */ unsigned char hasCallback;  /* also: activeFlag */
     /* 0x0D9 */ unsigned char callbackOn;  /* also: visible */
     /* 0x0DA */ signed char dirty;
     /* 0x0DB */ unsigned char pad_0DB[0x1];
-    /* 0x0DC */ int callback;  /* also: fDC */
-    /* 0x0E0 */ int callbackArg;
+    /* 0x0DC */ void (*callback)(void *arg);
+    /* 0x0E0 */ void *callbackArg;
 };
 
 #endif /* GAME_TYPES_SPRITEHANDLE_H */

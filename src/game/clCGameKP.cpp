@@ -227,8 +227,8 @@ void TornadoEffect_SetColorPairC8CC(void *o, int a, int b);
 void TransitionEffect_GetOrCreate(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
-extern void *lbl_803FDF28[];
-extern void *lbl_803FDF40[];
+extern void *clMenuInput_data_803FDF28[];
+extern void *clMenuInput_vtable_803FDF40[];
 extern void HSD_CObjAddAnim(void *, void *);
 extern struct HSD_JObj *ResolveJointByName(void *, const char *);
 extern void clNormal3D_SetScale(void *, float, int, float, float, float);
@@ -1681,9 +1681,9 @@ static inline void CreateInputState(void)
 {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vtable = lbl_803FDF28;
+        p->vtable = clMenuInput_data_803FDF28;
         g_pInputState = p;
-        p->vtable = lbl_803FDF40;
+        p->vtable = clMenuInput_vtable_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;

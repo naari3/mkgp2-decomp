@@ -12,7 +12,11 @@ rename to tools/data_names_map.tsv; after rebasing work that still uses an
 old name, `fixup` rewrites it.
 
 Names come from who uses the object, read from the disassembly dtk writes
-for every unit (build/GNLJ82/asm, so run a build first):
+for every unit (build/GNLJ82/asm, so run a build first).  dtk never deletes
+the .s of a unit that was renamed or merged away, and those stale files hide
+single users (a function still called fn_XXXXXXXX there): move
+build/GNLJ82/asm aside, `touch config/GNLJ82/config.yml` and run ninja
+before `plan` or `apply`:
 
   vtable / RTTI   <Class>_vtable_<ADDR> / <Class>_RTTI_<ADDR>, the class a
                   TU already maps it to in tools/extab_user_renames.json

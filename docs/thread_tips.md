@@ -1687,7 +1687,7 @@ string literal) are one file. Scratch scan: for every symbol defined in an
 autodata .rodata unit, the units whose objects have a relocation to it.
 - NamCam.c now starts at AcError_LogIfError (0x8004895C) and holds
   NamCam_LoadImage and Asset_LoadAndDecompressByType: all of them index the
-  pool at lbl_802EB4E0 (GET request template at +0, messages after).
+  pool at NamCam_rodata_802EB4E0 (GET request template at +0, messages after).
 - clRom.cpp, 0x80034A3C..0x80035220, from clRomAccessors.c,
   FileLoader_LoadBin.c, clRomOverlay.c, resource/ResourceLoading.c,
   clRomLifecycle.c and FileLoader_Open.cpp. The retry message lbl_802E9800 is
@@ -2717,7 +2717,7 @@ TornadoEffect.c, PCBCheck.c and LapBanner.c the day before: try the
 reversal there before adding another stand-in.
 
 NamCam.c, tried and not landed (the unit still reads its pool through
-`lbl_802EB4E0 + offset`): functions reversed, `-rostr`,
+`NamCam_rodata_802EB4E0 + offset`): functions reversed, `-rostr`,
 `-inline deferred,noauto` (plain `deferred` inlines
 Asset_LoadAndDecompressByType into NamCam_LoadImage, 0x10C bytes more),
 `char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";` in
@@ -3169,7 +3169,9 @@ linker removes it from .text and only the constants remain.
   clFlowBtPlease.cpp, PlayerData_GrantItem.c, clEnemyThink.cpp,
   Sci2Card_BuildRetryReceiptLine.c, RankLog_rodata.inc,
   auto_ONKARTHIT_block.c, and the autodata units rodata_802E89A0.c,
-  rodata_8032D098.c, rodata_803C2840.c (their first object).
+  rodata_8032D098.c (their first object). rodata_803C2840.c went into
+  clYokome.cpp on 12-22: an autodata file that starts with this table is
+  the head of the .rodata of the unit behind it.
 
 ## KartJointData.c: the kart joint names and animation tuning (2026-12-18)
 
@@ -3514,7 +3516,7 @@ Left, with what was found:
   string between literals can still go: define the explicit object (or
   block) right before the first function that uses it, between the
   functions whose literals come before and after it (ClSound.c's
-  `lbl_8037CF74` before `clStream_fade`, `lbl_8037D058` before
+  `clStream_fade_rodata_8037CF74` before `clStream_fade`, `ClSound_rodata_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
 
@@ -3845,6 +3847,75 @@ where the source needs an object (KartMovement `*(const volatile float
   - CardSaveData_Parser.c: 0x806D3440..0x806D34A4 are field-name strings
     that CardUnpackLegacy.cpp's tables take the address of (the same shape
     as PlayerDataCard), plus an 8-byte 4byte object at 0x806D349C.
+  - clYokome.cpp: the only difference is an unreferenced 4-byte zero at
+    0x806DABD4 (no label, so nothing in the target reads it; probably an
+    empty string "" from a function the linker dropped) between Draw's
+    ">"/"%2d. %s" and Tween::Set's 8.0.
+  - clMnCardT01.cpp: the prompt positions set in the constructor are pooled
+    in reverse statement order and split in two: 244/450/400 (back handle,
+    front handle) open the pool, then Update's constants and the
+    int-to-float double, then 193 (back) and 346/454 (front), then
+    Select's 60, then the rest of the ctor. Moving the four calls into
+    static inline helpers defined elsewhere changes nothing (their
+    constants stay at the call site). Same shape in CardCreditFlow,
+    ContinueScene and BattleContinueScene.
+  - clCpop.cpp: the target has two pools, 0x806DAEC0..0x806DAED8 (TextRow:
+    0, 16, 24, 0.5, 1, padded to 8) and 0x806DAED8.. (clCpop, again with 1
+    and 0), so TextRow probably was a unit of its own; not split again.
+
+Unit joins found from shared pool labels (12-22). A literal can't be shared
+between two files, so a .sdata2 label read by two units (not a named global)
+means one file:
+- TextRenderer_Draw.cpp now holds CardChar, TextRenderer_GetInstance and
+  TexMgr (the glyph cell size tables, then 0.5 / 0.0 / 1.0 / 2.0).
+- Scene3D.c now holds clCamera (0.017453292f read by both; clCamera's pool
+  follows at 0x806D22F4 without padding). Scene3D matched under clCamera's
+  GC/1.3.2 and flags first. What came up:
+  - MWCC puts a `const` object into .data instead of .rodata when a
+    file-scope declaration is used before the definition (C and C++ both).
+    A block-scope `extern` inside the function that uses it keeps .rodata.
+  - A literal can change the FPR allocation against the old extern load:
+    `float behind = 195.0f;` locals gave back clCamera's registers.
+- CardCreate_Page.cpp now starts with CardRW_ErrorDisplay (its 1.0f at
+  0x806D2D44 and its strings in the file's .rodata block). It matched under
+  the file's flags. Its block goes after the pool (data2c) definitions, so
+  that its use of lbl_8030E598 does not come before the definition (the
+  .data rule above; not tried the other way). The @N keys moved by place with extab +8 and
+  extabindex +12 (the new entry in front).
+- csSceneCoinMilage.cpp (own_pool, not landed): own_pool.py now writes
+  SJIS bytes in a pool string as octal escapes (its "%s\201\225%s"). The
+  compiled pool then starts with doubles 0.5 and 3.0 (MSL math.h's sqrt
+  helpers, from cflags_msl_cpp) that the target pool lacks, and 0, 1 and
+  0.0333 come first in the target but late in ours (-inline deferred,noauto).
+- The other way round, a split: clEnemyFace.cpp's pool held 0.0 and 1.0
+  twice, and the first run (0x806DB590..0x806DB5B0, the tire resource ids
+  then 0, 0.5, 0.25, 255, 1, padded to 8) is read only by the TireSprite_*
+  functions. They are game/TireSprite.cpp now (same flags, its own .text,
+  extab, .rodata and .sdata head), and both files own their pools. The
+  resource id table is a static const int[2] in TireSprite.cpp: a named
+  object is the first thing of a -inline deferred unit's pool.
+- clMnYesNoWindow.cpp owns 0x806DAAF8..0x806DABA8. Its pool starts with
+  three named objects (the default YesNoPos and two {10, 0} pairs), now
+  defined at the top of the file; own_pool.py accepts a run that starts with
+  objects the unit defines itself. The target pools YesNo_SetPromptActive's
+  2.5 / 2.65 / 2.6 / 0.5 just before the window constructor's constants:
+  that block is a plain static helper defined between the constructor and
+  the destructor (-inline deferred generates it there; it is inlined and its
+  copy is dropped). An inline member called with a constant 0 from the
+  constructor does not pool the dead branch's constants, and passing the
+  member instead changes the constructor. The pool needs
+  "#preserve_comment". own_pool.py's own key renumbering went wrong with the
+  extra helper; the keys were mapped again by function (extab) and by place.
+- CardPrintFlow.cpp (not landed): the pool starts with the eight key page
+  pointers (g_nameKeys*Ptr); defined in the file above DrawError they land
+  first and the __sinit still loads them. Then the target has 1.0 before
+  DrawError's 640 / 480 / 320 / 240 although Show(320, 240, 1.0) comes after
+  SetSize(640, 480); no source reason found.
+- clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
+  (a #define alias in a shared header) were not tried.
+- The rest of the shared labels are named globals (g_hudPartMask*,
+  g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames): no join from
+  those.
 
 
 ## Class names left in a string pool: three real causes (12-22)
@@ -3946,6 +4017,32 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
     function sizes first.
   - no compiler version gives this order with the inline destructor (1.3
     to 2.7 all the same; 3.0a3 differs from both).
+- **clFloatCntSchedule and clYokome: entries removed (12-22).** Two causes.
+  - clFloatCntSchedule.cpp: the interface destructors are inline (new
+    header clCntScheduleInterface.h) and the unit is not deferred. Signs
+    that were there to read: the target's tables are in the exact reverse
+    of what the deferred form gave; the derived destructors contain the
+    base destructor's body although it lies behind them; and the unit
+    "owned" tables whose destructors no other unit needed to call. A weak
+    table or destructor that the linker keeps looks exactly like a strong
+    one in the image: the first unit in the link that uses an inline class
+    gets them.
+  - clYokome.cpp was two units plus an autodata file (see
+    docs/notes/rtti_classes.md). What gave it away: `Draw` read its format
+    strings from a base 0x568 bytes in front of them (the start of the
+    real unit's .rodata), there were 4 bytes of padding to an 8-byte
+    boundary in the middle of "its" .rodata, and class names stood in front
+    of string literals.
+  - under `-sym on` the per-file .text sections come in the order in which
+    each file's first function BODY is read (a template's when it is first
+    instantiated), not in include order and not in generation order: with
+    the two interfaces in separate headers, VHolder.h's section came
+    between them (clFloatCntSchedule's inline constructor instantiates
+    VHolder before the second interface is read).
+  - a new unit needs its renames moved by hand: extab_renumber.py only
+    writes the @etb/@eti keys of the new block; the function renames of the
+    old block stay behind and the link fails with undefined symbols. Move
+    the lines (text edit), then `tools/fix_at_keys.py` for both units.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not
@@ -4147,3 +4244,22 @@ Lane 1 sweeps (12-22):
   files with `--kinds` minus push,pop.
 - HudFlow's extab_order entry (Destroy generated first, placed last) is not fixed by
   making Destroy an inline virtual: that also moves it to the start of .text.
+
+## Lane 3 naming pass, 12-22: symbols.txt blobs and the DListUtil literals
+
+- Many lane-3 units already name their tables in the source, but symbols.txt
+  still had one `lbl_`/`*_rodata_*` entry covering a string plus the tables
+  after it (dtk sized each label up to the next one). Splitting those entries
+  into the objects the built .o defines (same names, sizes, local scope) keeps
+  main.dol identical and gives the tables their names. Skip `.sdata2` pools,
+  vtables and jumptables when doing this: their .o sizes do not tile the label.
+- DListUtil (miyazakishare): turning the `DListUtil_rodata_80376F60` base-pointer reads into
+  literals (`OSPanic("miyazakishare.cpp", 0x103, "Unknown DLCommand \n")`,
+  `DebugPrintf("GX_VA_POS\n")`, the five zero `BoundsVec` initializers, the
+  class-name strings in `AdjustColorMObj_InitClass`) matches every function
+  (DObj_ExtendBounds needs the zero vector copied after the null check, in an
+  inner block), but the pool order comes out templates, class names, panic
+  strings, GX strings, while the DOL has the panic strings before the class
+  names. Moving the index inlines, wrapping the class init in an inline, or
+  making the class names static objects did not move them. WIP copy:
+  /mnt/project-files/lane3/DListUtil_literals_wip.c.

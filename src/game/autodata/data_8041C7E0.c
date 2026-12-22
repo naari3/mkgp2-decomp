@@ -80,19 +80,19 @@ ScrollEntry g_scrollListEntries[6] = {
     { 2650, 419.9f, 421.5f, -1.570796f }
 };
 DbgMenuEntry g_dbgSceneEntries[14] = {
-    { (void *)DbgScene01_SprMng2Test_Ctor, (void *)&lbl_8032CF94 },
-    { (void *)DbgScene02_MapViewer_Ctor, (void *)&lbl_8032CFA4 },
-    { (void *)DbgScene03_TplTest_Ctor, (void *)&lbl_8032CFB4 },
-    { (void *)DbgScene04_AnmTest_Ctor, (void *)&lbl_8032CFC4 },
-    { (void *)DbgScene05_TplTest2_Ctor, (void *)&lbl_8032CFD0 },
-    { (void *)DbgScene06_SprMng2Test_Ctor, (void *)&lbl_8032CFDC },
-    { (void *)DbgScene07_ScrEffTest_Ctor, (void *)&lbl_8032CFEC },
-    { (void *)DbgScene08_AtrTest_Ctor, (void *)&lbl_8032CFFC },
-    { (void *)DbgScene09_Flash_Ctor, (void *)&lbl_8032D00C },
-    { (void *)DbgScene10_TtlTest_Ctor, (void *)&lbl_8032D018 },
-    { (void *)DbgScene11_Empty_Ctor, (void *)&lbl_806D5868 },
-    { (void *)DbgScene12_PrzTest_Ctor, (void *)&lbl_8032D024 },
-    { (void *)DbgScene13_PrxTest2_Ctor, (void *)&lbl_8032D030 },
-    { (void *)TestMenuRaceStart_Ctor, (void *)&lbl_8032D03C }
+    { (DbgSceneCtor)DbgScene01_SprMng2Test_Ctor, (void *)&lbl_8032CF94 },
+    { (DbgSceneCtor)DbgScene02_MapViewer_Ctor, (void *)&lbl_8032CFA4 },
+    { (DbgSceneCtor)DbgScene03_TplTest_Ctor, (void *)&lbl_8032CFB4 },
+    { (DbgSceneCtor)DbgScene04_AnmTest_Ctor, (void *)&lbl_8032CFC4 },
+    { (DbgSceneCtor)DbgScene05_TplTest2_Ctor, (void *)&lbl_8032CFD0 },
+    { (DbgSceneCtor)DbgScene06_SprMng2Test_Ctor, (void *)&lbl_8032CFDC },
+    { (DbgSceneCtor)DbgScene07_ScrEffTest_Ctor, (void *)&lbl_8032CFEC },
+    { (DbgSceneCtor)DbgScene08_AtrTest_Ctor, (void *)&lbl_8032CFFC },
+    { (DbgSceneCtor)DbgScene09_Flash_Ctor, (void *)&lbl_8032D00C },
+    { (DbgSceneCtor)DbgScene10_TtlTest_Ctor, (void *)&lbl_8032D018 },
+    { (DbgSceneCtor)DbgScene11_Empty_Ctor, (void *)&lbl_806D5868 },
+    { (DbgSceneCtor)DbgScene12_PrzTest_Ctor, (void *)&lbl_8032D024 },
+    { (DbgSceneCtor)DbgScene13_PrxTest2_Ctor, (void *)&lbl_8032D030 },
+    { (DbgSceneCtor)TestMenuRaceStart_Ctor, (void *)&lbl_8032D03C }
 };
 

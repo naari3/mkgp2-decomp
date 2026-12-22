@@ -119,8 +119,8 @@ static clEzMenuMethod liveB[14] = {
 };
 #ifndef __MWERKS__
 /* The build gives the two static PMF tables their shared legacy names. */
-#define lbl_804E5050 ((clEzMenuMethod *)liveA)
-#define lbl_804E51A0 ((clEzMenuMethod *)liveB)
+#define clEzMenu_data_804E5050 ((clEzMenuMethod *)liveA)
+#define clEzMenu_data_804E51A0 ((clEzMenuMethod *)liveB)
 #endif
 
 static inline unsigned int MenuRGBA(unsigned int r, unsigned int g, unsigned int b, unsigned int a) {
@@ -530,13 +530,13 @@ void clEzMenu::TickTitleFadeIn() {
 void clEzMenu::Draw() {
     clEzMenu *self = this;
     GX_EndDraw(0);
-    PMF_CALL(self, lbl_804E51A0[self->state % 14])();
+    PMF_CALL(self, clEzMenu_data_804E51A0[self->state % 14])();
     GX_BeginDraw();
 }
 
 void clEzMenu::Update() {
     clEzMenu *self = this;
-    PMF_CALL(self, lbl_804E5050[self->state % 14])();
+    PMF_CALL(self, clEzMenu_data_804E5050[self->state % 14])();
 }
 
 clEzMenu::~clEzMenu() {

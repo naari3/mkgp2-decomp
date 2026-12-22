@@ -285,8 +285,8 @@ void KartController_Update(clEnemyThink *self);
 
 /* 0x801E8C7C: __sinit_clEnemyThink_cpp. Nothing in the game reads these. */
 extern "C" {
-float lbl_806D1910 = lbl_806DA3C0;
-float lbl_806D1914 = lbl_806DA3D0;
+float clEnemyThink_bss_806D1910 = lbl_806DA3C0;
+float clEnemyThink_bss_806D1914 = lbl_806DA3D0;
 }
 
 /* 0x801E83C8, 0x801E81D8. Under -sym on the weak ~clEnemyItemInterface and

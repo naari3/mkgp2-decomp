@@ -3288,28 +3288,7 @@ void *g_kpCastleChallengeJointNames[88] = {
     "test_course_coconut_joint", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
 };
-#include "game/types/Vec3f.h"
-/* The per-course table, indexed [cup][longRound]; read by the accessors below. */
-typedef struct CourseDir {
-    void *finishLine;           /* 0x00 */
-    Vec3f *startPos;            /* 0x04 */
-    float startYaw;             /* 0x08 */
-    void *bgmPath;              /* 0x0C */
-    void *model[4];             /* 0x10 */
-    void *modelTimer[4];        /* 0x20 */
-    void *objectTable[4];       /* 0x30 */
-    void *itemBoxes[4];         /* 0x40: clItemBoxManager placement table */
-    void *coins[4];             /* 0x50: coin placement (GetCoinSpawnTable) */
-    void *collision[4];         /* 0x60 */
-} CourseDir;
-
-typedef struct CourseData {
-    void *pad_0;                 /* 0x000 */
-    void *jointNames[4];        /* 0x004 */
-    void *collisionBin[4];      /* 0x014 */
-    CourseDir dir[2];           /* 0x024 */
-    void *variantTable[4];      /* 0x104 */
-} CourseData;
+#include "game/types/CourseData.h"
 
 CourseData g_courseParamTable[17][2] = {
     {
@@ -3811,7 +3790,7 @@ int g_localPcbRole; /* 806D12A4 */
 float PCBComm_BuildBroadcastSlot_bss_806D12A8; /* 806D12A8 */
 unsigned char g_isCommHost; /* 806D12AC */
 unsigned char g_cardUse; /* 806D12AD */
-unsigned char lbl_806D12AE; /* 806D12AE */
+unsigned char clGame_bss_806D12AE; /* 806D12AE */
 unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
 void *g_playerRenderObj; /* 806D12B4 */
@@ -4045,7 +4024,7 @@ void ProcessSystemTick(void) {
 
 
 extern unsigned char g_cardUse;
-extern unsigned char lbl_806D12AE;
+extern unsigned char clGame_bss_806D12AE;
 extern unsigned char g_cardHasUra;
 extern unsigned char g_playConfirmed;
 extern int g_raceCounter;
@@ -4105,7 +4084,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     TaPassword_Clear();
 
     g_cardUse = 0;
-    lbl_806D12AE = 0;
+    clGame_bss_806D12AE = 0;
     g_cardHasUra = 0;
     g_namCamFlag = 0;
     g_raceCounter = 0;

@@ -11,7 +11,7 @@ typedef float (*MtxPtr)[4];
 #include "game/types/HSD_PObj.h"
 extern VtxAttrEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;
-extern const char lbl_80376F60[];
+extern const char DListUtil_rodata_80376F60[];
 extern void DList_SetupVtxLayout(VtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);

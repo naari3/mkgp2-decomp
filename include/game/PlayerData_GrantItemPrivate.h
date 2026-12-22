@@ -3,7 +3,7 @@
 
 #include "game/PlayerDataProgressPrivate.h"
 
-/* The unlock table records; lbl_8039C718 is not declared here because this
+/* The unlock table records; PlayerData_GrantItem_rodata_8039C718 is not declared here because this
  * TU owns the actual constant pool. */
 #include "game/types/UnlockRemap.h"
 #include "game/types/UnlockGrant.h"
