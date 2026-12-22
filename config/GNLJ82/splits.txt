@@ -2918,6 +2918,7 @@ game/voice/RaceVoice.c:
 	.data       start:0x80496C38 end:0x8049A204
 	.bss        start:0x80678D90 end:0x80679280
 	.sdata      start:0x806CFD10 end:0x806CFD40
+	.sbss       start:0x806D16F0 end:0x806D17F0
 	.sdata2     start:0x806D97E8 end:0x806D9848
 
 game/KartParamSets.c:

@@ -5028,3 +5028,63 @@ entry->announced = 0;
 return 1;
 }
 
+
+/* The voice system's zero data (.sbss 0x806D16F0..0x806D17F0): a C unit
+ * emits tentative definitions last and reversed, so they stand here,
+ * highest address first. */
+OSTime g_goalCloseCallTime;
+OSTime g_goalFanfarePhaseTime;
+OSTime g_raceEventRepeatTime;
+OSTime g_lastRaceEventVoiceTime;
+OSTime g_raceEventStartTime;
+int g_goalFanfarePlayerId;
+int g_goalTriggerPlayerIndex;
+int g_goalFanfarePlayerIndex;
+signed char g_goalFanfarePhase;
+void *g_raceRankingPathObject;
+OSTime g_goalFanfareStartTime;
+OSTime g_voiceOpeningTime;
+OSTime g_coinStreakLastTime;
+float VoiceSystem_Init_bss_806D1790;
+signed char g_coinStreakCount;
+unsigned char VoiceSystem_Init_bss_806D178E;
+unsigned char g_voiceGoalTriggered;
+unsigned char g_goalFanfareTriggered;
+float g_itemCallVoiceLength;
+OSTime g_bgmStateTime;
+signed char g_itemCallTargetPlayer;
+int g_itemCallAttackerDistance;
+signed char g_itemCallAttackerPlayer;
+signed char g_itemCallTarget;
+signed char g_itemCallAttacker;
+signed char lbl_806D1774;
+unsigned char g_bgmStateId;
+unsigned char g_voiceQueueMuted;
+unsigned char g_goalFanfareSubState;
+unsigned char g_raceAnnouncerDone;
+int g_voiceMidRaceIndex;
+unsigned char g_voiceFinalLapPlayed;
+int g_voiceFirstLapCount;
+unsigned char g_voiceLeaderGoalCalled;
+unsigned char g_voiceFirstLapCallDone;
+unsigned char g_voiceOpeningCallDone;
+unsigned char g_voiceSystemInitDone;
+unsigned char g_voiceRaceStartLatched;
+unsigned int g_voiceTickCounter;
+RaceVoiceCourseLine *g_voiceCupLongRoundTable;
+unsigned char g_voicePhraseRotation;
+int g_taMinLapPlayerIndex;
+int g_goalTriggerCheckpoint;
+int g_voiceLapTimerScalar;
+int g_voiceQueueTail;
+int g_voiceQueueHead;
+unsigned char g_voiceRivalNearFlags[8];
+signed char g_voiceRivalNearCount;
+OSTime g_voiceRivalNearWindowStart;
+OSTime g_voiceTickTime;
+OSTime g_voiceLastTime;
+int g_goalFanfareVariant;
+OSTime g_voiceStreamLastPollTime;
+OSTime g_voiceStreamStartTime;
+OSTime g_voiceStreamTime;
+int g_voiceStreamVolume;
