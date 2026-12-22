@@ -3650,3 +3650,15 @@ Lane 1 pools (12-22): SpriteSlot, KartPreview and DbgMenu own their .sdata2.
   10, 2, 1.0, the int double) right after Draw's -180/-200 and Update's 5/360/70
   in the middle, while under `-inline deferred` they come out last. Same open
   question as FlowPanel's constructor constants.
+- Item.c .rodata (not done): 0x8032D9C8..0x8032E060 holds the speed table,
+  ItemHoming's two loop templates, two zero Vec templates that
+  GabyouItem_BuildOrUpdateAttachTransform reads through the section anchor
+  (base + 0x414/0x420), g_hitPropagateZero {0,5,0} (Item_PropagateHitToDriversInRadius),
+  ItemHitRegistry's g_itemHitKinds, and "gabyou_motion_EX_center_joint"
+  (Gabyou, base + 0x678). The Gabyou templates sit before the propagate one
+  although propagate comes first in .text, and ItemHitRegistry (in front of
+  Item.c) has a table in the middle. A test file (GC/2.6, -lang=c) shows the
+  rules that rule out the easy layouts: templates go out in function order;
+  a const object or a static that is declared (`extern`, or a tentative
+  `static const V z;`) before its definition goes to .data, not .rodata; a
+  plain string literal goes to .data without -rostr.

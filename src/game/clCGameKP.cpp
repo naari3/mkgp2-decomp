@@ -165,7 +165,6 @@ extern void Object_SetField8_AndDirty(void *, float);
 extern float Saturate_Double(float, float, float);
 extern void clNormal3D_Exec(void *);
 extern int g_characterId;
-extern const char DefeatDemo_Update_rodata_80356C58[];
 extern float g_randTable64[];
 extern float g_randTable48[];
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
@@ -586,47 +585,6 @@ float g_koopaFlameInnerAlpha = 1.0f;
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, after the default
  * course table; mwld strips the function. */
 clCGameKP *clCGameKP::CheckType(clJobRunner *p) { return dynamic_cast<clCGameKP *>(p); }
-static const char s_hitNo[16] = "Hit No = %d\n";
-static const char s_startCoin[44] = "Start to KPCoin. Coin kind is %d.  %s - %d\n";
-static const char s_coinHpp[16] = "CGameCoin.hpp";
-extern "C" const char DefeatDemo_Update_rodata_80356C58[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
-static const char s_lakituFile[20] = "jyugemu_start.dat";
-static const char s_shellFile[24] = "it_a_03_black_shell.dat";
-static const char s_lavaJoint1[28] = "KP_castle_zyougan01_joint";
-static const char s_lavaJoint2[28] = "KP_castle_zyougan02_joint";
-static const char s_lavaJoint3[28] = "KP_castle_zyougan03_joint";
-static const char s_skydomeJoint[32] = "KP_castle_kp01_skydome_joint";
-static const char s_skycloudJoint[32] = "KP_castle_kp03_skycloud_joint";
-static const char s_coinFile[16] = "mario_coin.dat";
-static const char s_kiraFile[16] = "k_kira13.dat";
-static const char s_challengeEndFile[28] = "challenge_demo_KP_end.dat";
-static const char s_mekaKoopaEndFile[24] = "boss_meka_koopa_end.dat";
-static const char s_koopaEndFile[20] = "boss_koopa_end.dat";
-static const char s_koopaDeadFile[16] = "koopadead.dat";
-static const char s_endLavaJoint1[28] = "KP_callenge_zyougan01_joint";
-static const char s_endLavaJoint2[28] = "KP_callenge_zyougan02_joint";
-static const char s_endLavaJoint3[28] = "KP_callenge_zyougan03_joint";
-static const char s_endSkydomeJoint[32] = "KP_callenge_kp01_skydome_joint";
-static const char s_endSkycloudJoint[32] = "KP_callenge_kp03_skycloud_joint";
-static const char s_magmaJoint[40] = "kpch_maguma_fluid_parts_chmf_in_joint";
-static const char s_koopaFireFile[16] = "koopa_fire.dat";
-static const char s_mekaKoopaTambFile[28] = "boss_meka_koopa_tamb.dat";
-static const char s_mekaKoopaFrameFile[28] = "boss_meka_koopa_frame.dat";
-static const char s_mekaKoopaDamageLFile[32] = "boss_meka_koopa_damage_l.dat";
-static const char s_mekaKoopaDamageRFile[32] = "boss_meka_koopa_damage_r.dat";
-static const char s_mekaKoopaFlameJoint[40] = "_2challenge_meka_koopa_flame_null_joint";
-static const char s_koopaTambFile[20] = "boss_koopa_tamb.dat";
-static const char s_koopaFrameFile[24] = "boss_koopa_frame.dat";
-static const char s_koopaDamageLFile[24] = "boss_koopa_damage_l.dat";
-static const char s_koopaDamageRFile[24] = "boss_koopa_damage_r.dat";
-static const char s_koopaFlameJoint[40] = "_2challenge_koopa_flame_null_1_joint";
-extern "C" const char lbl_80356FA8[12] = "clMenuInput";
-extern "C" const char lbl_80356FB4[28] = "teSingleton<clMenuInput>";
-/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): as above
- * for "clCGameCoinBase", after the file names. The
- * names "clCGameKPCoin", "clACamera" and "clCamera" that end the pool come
- * from the tables the compiler writes at the end of the unit. */
-clCGameCoinBase *clCGameKP::CheckCoinType(clJobRunner *p) { return dynamic_cast<clCGameCoinBase *>(p); }
 
 static inline void CoinJObj_SetMtxDirty(HSD_JObj *jobj) {
     unsigned int flags;
@@ -652,7 +610,7 @@ static inline void CoinJObj_SetRotationY(HSD_JObj *jobj, float y) {
         __assert(lbl_806D7174, 0x2B8, lbl_806D717C);
     }
     if (jobj->flags & 0x00020000) {
-        __assert(lbl_806D7174, 0x2B9, DefeatDemo_Update_rodata_80356C58);
+        __assert(lbl_806D7174, 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & 0x02000000)) {
@@ -793,7 +751,7 @@ static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec3 &pos
     if (!IsCardValid()) {
         return;
     }
-    DebugPrintf(s_startCoin, kind, s_coinHpp, 0x1F2);
+    DebugPrintf("Start to KPCoin. Coin kind is %d.  %s - %d\n", kind, "CGameCoin.hpp", 0x1F2);
     if (SoundMgr_IsActive(0xAB) == 1) {
         SoundMgr_Stop(0xAB);
     }
@@ -1082,7 +1040,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     SoundObj_PlaySE(audio, 0xB);
                     KartPreview_AnimShellHit(rival);
                     if (DebrisBurst_CountActive(debris) < 4) {
-                        DebugPrintf(s_hitNo, hit);
+                        DebugPrintf("Hit No = %d\n", hit);
                         shell.particleKind = CoinHitIsNear(hit);
                         CoinShot_Spawn(particles, shell.particleKind, shellPos, 30.0f);
                         CoinShot_Spawn(particles, shell.particleKind, shellPos, 0.0f);
@@ -1803,7 +1761,7 @@ inline CoinShell::CoinShell(int target, float spd) {
     aim.y = lbl_806D7150;
     aim.z = lbl_806D7150;
     effect = new EffectHandle;
-    model = new clNormal3D(s_shellFile, 1);
+    model = new clNormal3D("it_a_03_black_shell.dat", 1);
     clNormal3D_SetFlags(model, 0x40000000, 0);
     joint = (HSD_JObj *)target;
     speed = spd;
@@ -1845,7 +1803,7 @@ clCGameKP::clCGameKP() {
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
     rival = new KPRival(g_characterId, kartMtx);
-    lakitu = new LakituStart(s_lakituFile, 0, lbl_806D7150, lbl_806D7150, lbl_806D7150);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806D7150, lbl_806D7150, lbl_806D7150);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
@@ -1870,12 +1828,12 @@ clCGameKP::clCGameKP() {
     debris = new CastleDebris;
     demoVfx = new DemoVfx;
     defeatDemo = new DefeatDemo;
-    lavaJointA = CourseEnvironment_ResolveJointInSlot0(env, s_lavaJoint1);
-    lavaJointB = CourseEnvironment_ResolveJointInSlot0(env, s_lavaJoint2);
-    lavaJointC = CourseEnvironment_ResolveJointInSlot0(env, s_lavaJoint3);
-    skydome = CourseEnvironment_ResolveJointInSlot0(env, s_skydomeJoint);
-    skycloud = CourseEnvironment_ResolveJointInSlot0(env, s_skycloudJoint);
-    particles = new clCGameKPCoin(s_coinFile, s_kiraFile);
+    lavaJointA = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_zyougan01_joint");
+    lavaJointB = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_zyougan02_joint");
+    lavaJointC = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_zyougan03_joint");
+    skydome = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_kp01_skydome_joint");
+    skycloud = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_kp03_skycloud_joint");
+    particles = new clCGameKPCoin("mario_coin.dat", "k_kira13.dat");
     if (g_weatherSystem == 0) {
         g_weatherSystem = new WeatherSystem(1);
     }
@@ -1911,24 +1869,24 @@ DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
     wheelAngleB = 0.0f;
     flash = 0;
     if (g_characterId == 4) {
-        body = new clNormal3D(s_challengeEndFile, 0);
-        hand = new clNormal3D(s_mekaKoopaEndFile, 0);
+        body = new clNormal3D("challenge_demo_KP_end.dat", 0);
+        hand = new clNormal3D("boss_meka_koopa_end.dat", 0);
     } else {
-        body = new clNormal3D(s_challengeEndFile, 0);
-        hand = new clNormal3D(s_koopaEndFile, 0);
+        body = new clNormal3D("challenge_demo_KP_end.dat", 0);
+        hand = new clNormal3D("boss_koopa_end.dat", 0);
     }
-    effect = new clNormal3D(s_koopaDeadFile, 0);
+    effect = new clNormal3D("koopadead.dat", 0);
     clNormal3D_SetScale(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetScale(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    scene = new clACamera(s_challengeEndFile);
+    scene = new clACamera("challenge_demo_KP_end.dat");
     scene->Start(0.0f, 1.0f);
-    spinA = ResolveJointByName(body, s_endLavaJoint1);
-    spinB = ResolveJointByName(body, s_endLavaJoint2);
-    spinC = ResolveJointByName(body, s_endLavaJoint3);
-    wheelA = ResolveJointByName(body, s_endSkydomeJoint);
-    wheelB = ResolveJointByName(body, s_endSkycloudJoint);
-    flash = ResolveJointByName(effect, s_magmaJoint);
+    spinA = ResolveJointByName(body, "KP_callenge_zyougan01_joint");
+    spinB = ResolveJointByName(body, "KP_callenge_zyougan02_joint");
+    spinC = ResolveJointByName(body, "KP_callenge_zyougan03_joint");
+    wheelA = ResolveJointByName(body, "KP_callenge_kp01_skydome_joint");
+    wheelB = ResolveJointByName(body, "KP_callenge_kp03_skycloud_joint");
+    flash = ResolveJointByName(effect, "kpch_maguma_fluid_parts_chmf_in_joint");
 }
 
 #define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
@@ -1953,20 +1911,20 @@ BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
     attackRndIdx = OSTicksToSeconds(OSGetTick()) % 48;
     this->waitMin = waitMin;
     this->waitMax = waitMax;
-    fireball = new KoopaFireball(s_koopaFireFile);
+    fireball = new KoopaFireball("koopa_fire.dat");
     if (g_characterId == 4) {
-        anims[0] = new clNormal3D(s_mekaKoopaTambFile, 0);
-        anims[1] = new clNormal3D(s_mekaKoopaFrameFile, 0);
-        anims[2] = new clNormal3D(s_mekaKoopaDamageLFile, 0);
-        anims[3] = new clNormal3D(s_mekaKoopaDamageRFile, 0);
-        fireball->jobj = ResolveJointByName(anims[1], s_mekaKoopaFlameJoint);
+        anims[0] = new clNormal3D("boss_meka_koopa_tamb.dat", 0);
+        anims[1] = new clNormal3D("boss_meka_koopa_frame.dat", 0);
+        anims[2] = new clNormal3D("boss_meka_koopa_damage_l.dat", 0);
+        anims[3] = new clNormal3D("boss_meka_koopa_damage_r.dat", 0);
+        fireball->jobj = ResolveJointByName(anims[1], "_2challenge_meka_koopa_flame_null_joint");
         fireball->angle = g_koopaFireballAngleKoopa;
     } else {
-        anims[0] = new clNormal3D(s_koopaTambFile, 0);
-        anims[1] = new clNormal3D(s_koopaFrameFile, 0);
-        anims[2] = new clNormal3D(s_koopaDamageLFile, 0);
-        anims[3] = new clNormal3D(s_koopaDamageRFile, 0);
-        fireball->jobj = ResolveJointByName(anims[1], s_koopaFlameJoint);
+        anims[0] = new clNormal3D("boss_koopa_tamb.dat", 0);
+        anims[1] = new clNormal3D("boss_koopa_frame.dat", 0);
+        anims[2] = new clNormal3D("boss_koopa_damage_l.dat", 0);
+        anims[3] = new clNormal3D("boss_koopa_damage_r.dat", 0);
+        fireball->jobj = ResolveJointByName(anims[1], "_2challenge_koopa_flame_null_1_joint");
         fireball->angle = g_koopaFireballAngleOther;
     }
     clNormal3D_SetScale(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
@@ -1978,6 +1936,13 @@ BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC */
     clNormal3D_SetScale(anims[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[3], 0.0f, 15.0f, 40.0f);
 }
+extern "C" const char lbl_80356FA8[12] = "clMenuInput";
+extern "C" const char lbl_80356FB4[28] = "teSingleton<clMenuInput>";
+/* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): as above
+ * for "clCGameCoinBase", after the file names. The
+ * names "clCGameKPCoin", "clACamera" and "clCamera" that end the pool come
+ * from the tables the compiler writes at the end of the unit. */
+clCGameCoinBase *clCGameKP::CheckCoinType(clJobRunner *p) { return dynamic_cast<clCGameCoinBase *>(p); }
 
 
 extern "C" void CGameCoin_InitFields(clCGameKP *self) { /* 0x80130A88 size:0xD4 */

@@ -6,12 +6,29 @@ extern signed char ItemObject_GetGroundTypeAt(void *, float *outY, int a);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern float BuildOrientationFromYaw(float a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern const float lbl_806D6A74;
-extern const float lbl_806D6A78;
-extern const float lbl_806D6A68;
-extern const float lbl_806D6A7C;
-extern const float lbl_806D6A80;
-extern const float lbl_806D6A6C;
+
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -23,12 +40,12 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
     case 0:
         self->step++;
     case 1:
-        self->velocity.y += lbl_806D6A74;
+        self->velocity.y += (-0.1f);
         pos = self->position;
         if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0)) {
-            if (self->position.y - lbl_806D6A78 * self->scale < groundY) {
-                self->position.y = groundY + lbl_806D6A78 * self->scale;
-                GetSpawnPosition(&self->velocity, lbl_806D6A68, lbl_806D6A68, lbl_806D6A68);
+            if (self->position.y - 3.0f * self->scale < groundY) {
+                self->position.y = groundY + 3.0f * self->scale;
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 sub->timers[0] = 10;
                 self->step++;
             }
@@ -37,10 +54,10 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     case 2:
-        self->rotation.y = BuildOrientationFromYaw(lbl_806D6A7C + self->rotation.y);
+        self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - lbl_806D6A80;
-            if (self->sprite.alpha < lbl_806D6A68) {
+            self->sprite.alpha = self->sprite.alpha - 0.1f;
+            if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -49,9 +66,9 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     case 3:
-        self->velocity.y += lbl_806D6A74;
-        self->sprite.alpha = self->sprite.alpha - lbl_806D6A80;
-        if (self->sprite.alpha < lbl_806D6A68) {
+        self->velocity.y += (-0.1f);
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -59,7 +76,7 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     }
-    Item_DecayVelocityScalar(self, lbl_806D6A6C);
+    Item_DecayVelocityScalar(self, 2.0f);
 }
 
 extern void *KartDriver_GetKartRootMtx(void *kart);
@@ -81,14 +98,6 @@ extern void Vec2_RotateY(void *dst, void *src, float a);
 extern void SoundMgr_PlaySE_Positional(int id, void *, int a);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
 extern void Vec3_Add_DestFirst(void *, void *, void *);
-extern const float lbl_806D6A88;
-extern const float lbl_806D6A8C;
-extern const float lbl_806D6A84;
-extern const float lbl_806D6A94;
-extern const float lbl_806D6A90;
-extern const float lbl_806D6A98;
-extern const float lbl_806D6A9C;
-extern const float lbl_806D6AA0;
 
 static inline void SetForward(void *p, float z)
 {
@@ -122,14 +131,14 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e) {
                     Vec3_Copy(e + 0x8C, &hand);
-                    SetForward(e + 0xA4, lbl_806D6A84 * Rand_RangeFloat(lbl_806D6A88, lbl_806D6A8C));
-                    Vec2_RotateX(e + 0xA4, e + 0xA4, lbl_806D6A90 * Rand_RangeFloat(lbl_806D6A94, lbl_806D6A68));
-                    Vec2_RotateY(e + 0xA4, e + 0xA4, lbl_806D6A90 * Rand_RangeFloat(lbl_806D6A98, lbl_806D6A9C));
+                    SetForward(e + 0xA4, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+                    Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
+                    Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                     e[0x190] = 0;
                     e[0x191] = 1;
                     *(void **)(e + 0x11C) = sub->target;
                     e[0x192] = 1;
-                    GetSpawnPosition(e + 0x120, lbl_806D6AA0, lbl_806D6AA0, lbl_806D6AA0);
+                    GetSpawnPosition(e + 0x120, 1.0f, 1.0f, 1.0f);
                     e[0x193] = 1;
                 }
             }
@@ -139,8 +148,8 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     case 2:
-        self->sprite.alpha = self->sprite.alpha - lbl_806D6A80;
-        if (self->sprite.alpha < lbl_806D6A68) {
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -151,7 +160,7 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     dir = sub->anchor;
     Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
     Vec3_Add_DestFirst(&self->position, &root, &sub->vel);
-    Item_DecayVelocityScalar(self, lbl_806D6A6C);
+    Item_DecayVelocityScalar(self, 2.0f);
 }
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -399,22 +408,7 @@ void Item_Tick_UsaMimi(ItemObject *self)
             Item_UsaMimi_DropAndFade(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_UsaMimi_OrbitBack(self, sub);
             break;
         case 7:
             Item_UsaMimi_DropAndFade(self, sub);

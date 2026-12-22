@@ -53,7 +53,7 @@ extern const char *g_mutekiStarJointNames[3];
 
 /* .data: the curves and scales of the kart effects below, then the star
  * aura joint names. */
-HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3] = {
+HornBlastCurve g_hornBlastCurves[3] = {
     { { 0.0f, 2.0f, 4.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
     { { 2.0f, 3.0f, 4.0f }, { 0.0f, 0.5f, 1.0f }, { 1.0f, 1.0f, 1.0f } },
     { { 4.0f, 5.5f, 7.0f }, { 1.0f, 1.5f, 2.0f }, { 1.0f, 0.5f, 0.0f } }
@@ -62,7 +62,7 @@ FlameCurve g_subFlameCurves[2] = {
     { { 0.0f, 1.0f, 10.0f, 22.0f, 29.0f }, { 100.0f, 150.0f, 120.0f, 80.0f, 0.0f } },
     { { 0.0f, 5.0f, 10.0f, 40.0f, 54.0f }, { 60.0f, 80.0f, 100.0f, 50.0f, 30.0f } }
 };
-Vec EffectVfx10_KartTrail_Tick_data_8041A274 = { 1.0f, 0.6f, 1.0f };
+Vec g_kartTrailScale = { 1.0f, 0.6f, 1.0f };
 RayColors g_boostRayColors[2] = {
     { { { 0.5f, 1.5f, 0.5f }, { 0.0f, 0.0f, 1.0f } } },
     { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }
@@ -1436,7 +1436,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
             Vec pos;
 
             Vec3_Copy(&ext->children[i]->pos, &self->pos);
-            curve = &EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[i];
+            curve = &g_hornBlastCurves[i];
             if (curve->keys[0] <= ext->timer && ext->timer < curve->keys[2]) {
                 for (j = 0; j < 2; j++) {
                     if (curve->keys[j] <= ext->timer && ext->timer < curve->keys[j + 1]) {
@@ -2891,7 +2891,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         Mtx44_Translate(t, t, off);
         Matrix4_Multiply(m, t, m);
         Matrix4_Identity(t);
-        Mtx44_Scale_PerAxis(t, t, self->scale * EffectVfx10_KartTrail_Tick_data_8041A274.x, self->scale * EffectVfx10_KartTrail_Tick_data_8041A274.y, self->scale * EffectVfx10_KartTrail_Tick_data_8041A274.z);
+        Mtx44_Scale_PerAxis(t, t, self->scale * g_kartTrailScale.x, self->scale * g_kartTrailScale.y, self->scale * g_kartTrailScale.z);
         Matrix4_Multiply(m, t, m);
         DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);

@@ -621,10 +621,10 @@ static inline float cosf(float x)
 }
 extern unsigned int g_risingTextDuration; /* boost frames */
 extern float g_risingTextVelocityY;        /* -25.0 start velocity */
-extern float RisingTextSprite_Update_data_806CF300;        /* 2.0 boost accel */
-extern float RisingTextSprite_Update_data_806CF304;        /* 0.4 accel */
-extern float RisingTextSprite_Update_data_806CF308;        /* 1.5 boost growth */
-extern float RisingTextSprite_Update_data_806CF30C;        /* 15.0 max scale */
+extern float g_risingTextBoostAccel;        /* 2.0 boost accel */
+extern float g_risingTextAccel;        /* 0.4 accel */
+extern float g_risingTextBoostGrowth;        /* 1.5 boost growth */
+extern float g_risingTextMaxScale;        /* 15.0 max scale */
 float RisingTextSprite_Update_bss_806D14B0;        /* growth */
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
@@ -799,18 +799,18 @@ void RisingTextSprite_Update(ItemObject *self)
         self->state = 1;
     case 1:
         if ((w->timers[0]) != 0) {
-            self->velocity.y += RisingTextSprite_Update_data_806CF300;
+            self->velocity.y += g_risingTextBoostAccel;
         } else {
-            self->velocity.y += RisingTextSprite_Update_data_806CF304;
+            self->velocity.y += g_risingTextAccel;
         }
         self->position.y += self->velocity.y;
         if ((w->timers[0]) != 0) {
-            self->scale += RisingTextSprite_Update_data_806CF308;
+            self->scale += g_risingTextBoostGrowth;
         } else {
             self->scale += RisingTextSprite_Update_bss_806D14B0;
         }
-        if (RisingTextSprite_Update_data_806CF30C < self->scale) {
-            self->scale = RisingTextSprite_Update_data_806CF30C;
+        if (g_risingTextMaxScale < self->scale) {
+            self->scale = g_risingTextMaxScale;
         }
         if (720.0f < self->position.y) {
             SpriteSlot_Container_Free(self);

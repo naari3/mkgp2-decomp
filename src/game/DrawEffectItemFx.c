@@ -247,7 +247,7 @@ extern void Effect_DriftExplosion_Res7A_JointChain_Update(DrawEffect *effect);
 extern void Effect_Spark_Res72_Update(DrawEffect *effect);
 
 /* per child: three times, three scales, three alphas */
-float Effect_KartJoint12_3Stage_Update_data_8041A428[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
+float g_kartJointStageParams[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
 
 extern void Mtx_TransposeToMtx44(float (*)[4], const void *);
 
@@ -1253,7 +1253,7 @@ void Effect_KartJoint12_3Stage_Update(DrawEffect *effect) {
     Mtx_TransposeToMtx44(matrix, KartDriver_GetKartRootMtx(group->driver));
     Mtx44_TransformVec3_ByValue(&effect->pos, matrix, group->offset);
     for (i = 0; i < 3; ++i) {
-        updateChild(Effect_KartJoint12_3Stage_Update_data_8041A428[i], group, effect, i);
+        updateChild(g_kartJointStageParams[i], group, effect, i);
     }
 }
 

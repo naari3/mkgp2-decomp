@@ -20,17 +20,81 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float *m, Vec v) { Mtx
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern const float lbl_806D6C38;
-extern const float lbl_806D6C34;
-extern float lbl_806D6C48;
-extern float lbl_806D6C4C;
-extern float lbl_806D6C28;
-extern float lbl_806D6C50;
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
  * keeps Item_Tick_OjamaFrame from auto-inlining this function, which the
  * unit used to get from `#pragma auto_inline off`. */
 #define OJAMAFRAME_ASSERT(cond) ((void)0)
+
+extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec g;
+
+    switch (self->step) {
+    case 0:
+        g = self->position;
+        ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        self->step++;
+    case 1:
+        Item_DecayVelocityScalar(self, 2.0f);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+        }
+        break;
+    }
+}
+
+static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        self->rotation.z = 0.785398f;
+        sub->timers[0] = 10;
+        self->step++;
+    case 1:
+        self->velocity.y += -0.1f;
+        Item_DecayVelocityScalar(self, 2.0f);
+        if (sub->timers[0] == 0) {
+            self->sprite.alpha = self->sprite.alpha - 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+            }
+        }
+        break;
+    }
+}
 
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -41,8 +105,8 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     OJAMAFRAME_ASSERT(self != 0);
     switch (self->step) {
     case 0:
-        GetSpawnPosition(&self->velocity, lbl_806D6C38, lbl_806D6C38, lbl_806D6C38);
-        sub->u14.f = lbl_806D6C38;
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        sub->u14.f = 0.0f;
         sub->timers[0] = 600;
         sub->timers[1] = 3;
         sub->timers[2] = 60;
@@ -61,22 +125,22 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         }
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - lbl_806D6C34;
-        if (self->sprite.alpha < lbl_806D6C38) {
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
             return;
         }
     }
-    sub->u14.f = BuildOrientationFromYaw(lbl_806D6C48 + sub->u14.f);
-    v.x = lbl_806D6C4C * (float)cos(sub->u14.f);
-    t = sin(lbl_806D6C28 * sub->u14.f);
-    v.y = lbl_806D6C50 * t + lbl_806D6C50;
-    v.z = lbl_806D6C4C * (float)sin(sub->u14.f);
+    sub->u14.f = BuildOrientationFromYaw(0.087266445f + sub->u14.f);
+    v.x = 10.0f * (float)cos(sub->u14.f);
+    t = sin(2.0f * sub->u14.f);
+    v.y = 5.0f * t + 5.0f;
+    v.z = 10.0f * (float)sin(sub->u14.f);
     Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
     Mtx44_TransformVec3(&self->position, m, v);
-    Item_DecayVelocityScalar(self, lbl_806D6C28);
+    Item_DecayVelocityScalar(self, 2.0f);
 }
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -280,34 +344,11 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
-{
-    switch (self->step) {
-    case 0:
-        self->rotation.z = 0.785398f;
-        sub->timers[0] = 10;
-        self->step++;
-    case 1:
-        self->velocity.y += -0.1f;
-        Item_DecayVelocityScalar(self, 2.0f);
-        if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
-        }
-        break;
-    }
-}
-
 void Item_Tick_OjamaFrame(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
     Vec tp;
-    Vec g;
     Vec *cam;
     float pitch;
     float yaw;
@@ -379,44 +420,13 @@ void Item_Tick_OjamaFrame(ItemObject *self)
             Item_TickSpinFall(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_OjamaFrame_OrbitBack(self, sub);
             break;
         case 7:
             Item_TickSpinFall(self, sub);
             break;
         case 5:
-            switch (self->step) {
-            case 0:
-                g = self->position;
-                ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
-                sub->u14.groundY = self->position.y - sub->u14.groundY;
-                self->step++;
-            case 1:
-                Item_DecayVelocityScalar(self, 2.0f);
-                Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-                self->sprite.alpha = self->sprite.alpha - 0.1f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                }
-                break;
-            }
+            Item_OjamaFrame_GroundFade(self, sub);
             break;
         }
         break;
