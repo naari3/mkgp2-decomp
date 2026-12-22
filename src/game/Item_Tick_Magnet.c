@@ -4,8 +4,6 @@
 
 extern void SpriteSlot_Container_Free(void *self);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void TripleBladeRing_Update(void);
 extern float Vec3_PitchTo(void *a, void *b);
 extern float Vec3_HorizontalYawTo(void *a, void *b);
@@ -18,6 +16,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
 extern void TripleBladeRing_SetWorldYaw(unsigned char *e, void *mtx, float yaw);
 #include "game/types/CameraView.h"
 #include "game/Item.h"
+#include "game/SpriteSlot.h"
 extern CameraView g_drawEffectCamera;
 
 void Item_Tick_Magnet(ItemObject *self)

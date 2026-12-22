@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/types/PlayerData.h"
 C_REGION_BEGIN
 /*
  * clCSPartsConquer : clCSPartsInerface, the cup-conquered part of the result
@@ -46,10 +47,7 @@ extern unsigned char PlayerData_AllCupsCleared3rd(void *data, int cc);
 extern void clCSModel_SetColor(void *h, float sx, float sy, float sz, float a);
 extern int g_ccClass;
 extern int g_roundIndex;
-extern struct PlayerDataView {
-    unsigned char pad[0x1BA];
-    unsigned char cupRank[4][8];
-} g_playerData;
+extern PlayerData g_playerData;
 }
 
 static const int s_unk_80360538[3] = {0, 0, 0};

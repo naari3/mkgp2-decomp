@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/SpriteSlot.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
@@ -169,14 +170,11 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

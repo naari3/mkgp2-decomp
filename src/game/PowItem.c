@@ -9,6 +9,7 @@
 #include "game/objview/item_state_private.h"
 #include "game/types/HitEffect.h"
 #include "game/types/SpriteSlot.h"
+#include "game/SpriteSlot.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
@@ -28,7 +29,6 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(void *item, float scalar);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
 #ifdef __MWERKS__

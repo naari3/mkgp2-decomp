@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/SpriteSlot.h"
 
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
@@ -248,7 +249,6 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
@@ -263,7 +263,6 @@ extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

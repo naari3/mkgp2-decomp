@@ -1207,15 +1207,15 @@ extern void PlayerData_ResetForFlow(void);
 struct CardReadT3 { unsigned int a, b, c; };
 struct CardReadHead { CardReadT3 t; };
 struct CardReadRest {
-    unsigned char byte00C;
-    unsigned char byte00D;
-    unsigned short half00E;
-    unsigned short half010;
-    unsigned int word014;
-    unsigned char byte018;
-    unsigned char byte019;
-    unsigned char byte01A;
-    unsigned int word01C, word020, word024, word028, word02C;
+    unsigned char volume;
+    unsigned char lastGetItem;
+    unsigned short wins;
+    unsigned short losses;
+    unsigned int raceTime;
+    unsigned char cup;
+    unsigned char longRound;
+    unsigned char reverse;
+    unsigned int ccClass, character, kart, word028, word02C;
     unsigned int word030, word034, word038, word03C;
     unsigned int word040, word044, word048, word04C, word050;
     unsigned int word054, word058, word05C, word060, word064;
@@ -1232,17 +1232,17 @@ struct CardReadArr2 {
 };
 struct CardReadInv {
     CardReadT3 t18C;
-    signed char byte198; unsigned char byte199, byte19A, byte19B, byte19C;
-    unsigned char byte19D, byte19E, byte19F, byte1A0;
-    unsigned int word1A4;
-    unsigned char byte1A8;
-    unsigned int word1AC;
-    unsigned char byte1B0, byte1B1;
-    unsigned int word1B4;
-    unsigned char byte1B8, byte1B9;
-    struct CardPackedWords words1BA;
-    unsigned int word1D4;
-    unsigned char byte1D8, byte1D9, byte1DA;
+    signed char playsLeft; unsigned char update, missGp, title, titleParam;
+    unsigned char camera, live, volumeFlag, legacyCard;
+    unsigned int country;
+    unsigned char allItems;
+    unsigned int playCount;
+    unsigned char special, titleName;
+    unsigned int coinMilage;
+    unsigned char variant, kartVariant;
+    struct CardPackedWords cupRank;
+    unsigned int lastClearCupClass;
+    unsigned char lastClearCupUra, cardState, streak;
 };
 struct CardReadPlayer : CardReadHead, CardReadRest, CardReadRec, CardReadArr, CardReadArr2, CardReadInv {};
 #pragma pack(pop)
@@ -1296,7 +1296,7 @@ unsigned char card_read_state_machine(void)
                 (CardReadArr &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
                 (CardReadArr2 &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
                 (CardReadInv &)SetCourseParams_bss_805D275C_p23 = g_playerData_p23;
-                if (g_playerData_p23.byte198 > 0 && g_playerData_p23.byte199 == 0) {
+                if (g_playerData_p23.playsLeft > 0 && g_playerData_p23.update == 0) {
                     g_cardUnpackStatus = 2;
                     g_cardCmdBusy = 0;
                     g_cardPrintErrorCode = 1;
@@ -1306,8 +1306,8 @@ unsigned char card_read_state_machine(void)
                     g_cardCmdBusy = 0;
                     g_cardPrintErrorCode = 3;
                     g_cardReceiptRetry = 0;
-                    if (g_playerData_p23.byte199 == 1) {
-                        g_playerData_p23.byte198 = 0;
+                    if (g_playerData_p23.update == 1) {
+                        g_playerData_p23.playsLeft = 0;
                         g_cardUnpackStatus = 6;
                     } else {
                         g_cardUnpackStatus = 5;

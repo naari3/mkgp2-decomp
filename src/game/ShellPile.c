@@ -3,6 +3,7 @@
 #include "game/types/ShellPileConfig.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
+#include "game/SpriteSlot.h"
 
 /* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
 /* item kind 0x37 (ShellPile_data_8041EEC0) */
@@ -100,9 +101,6 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
  * piece is flung outward and tumbles while dropping, rides along with the
  * owning kart's motion, and fades out after 30 frames. */
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
@@ -232,7 +230,6 @@ void ShellPilePiece_Tick(ItemObject *self)
  * from the item's center. Not used in game mode 2. */
 
 extern int g_gameMode;
-extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void ShellPilePiece_Tick(ItemObject *self);
 extern void Matrix4_Identity(float m[4][4]);

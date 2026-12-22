@@ -3,6 +3,7 @@
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
 #include "game/MathLib.h"
+#include "game/SpriteSlot.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -32,14 +33,11 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 
 typedef struct ItemPickTable { unsigned char b[9]; } ItemPickTable;
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 extern int g_gameMode;
 extern int g_tamagoPickCursor;

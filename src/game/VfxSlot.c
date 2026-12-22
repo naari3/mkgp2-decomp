@@ -2,6 +2,7 @@
 #include "game/types/Vec3.h"
 #include "game/types/Vec.h"
 #include "game/ItemModelTables.h"
+#include "game/SpriteSlot.h"
 
 extern void cLNormal3DWrap_Slot_ResolveJoint(void* slot, void* joint);
 
@@ -12,7 +13,6 @@ void VfxSlot_ResolveJoint(VfxSlot* vfx, void* joint)
     }
 }
 
-extern void SpriteSlot_SetTranslateDxDy(void* slot, float dx, float dy);
 
 void VfxSlot_SetUVScroll(void* slot, float dx, float dy)
 {

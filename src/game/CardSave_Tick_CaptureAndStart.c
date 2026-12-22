@@ -13,15 +13,15 @@ extern "C" {
 
 struct CardStatsHead {
     unsigned int word000, word004, word008;
-    unsigned char byte00C;
-    unsigned char byte00D;
-    unsigned short half00E;
-    unsigned short half010;
-    unsigned int word014;
-    unsigned char byte018;
-    unsigned char byte019;
-    unsigned char byte01A;
-    unsigned int word01C, word020, word024, word028, word02C;
+    unsigned char volume;
+    unsigned char lastGetItem;
+    unsigned short wins;
+    unsigned short losses;
+    unsigned int raceTime;
+    unsigned char cup;
+    unsigned char longRound;
+    unsigned char reverse;
+    unsigned int ccClass, character, kart, word028, word02C;
     unsigned int word030, word034, word038, word03C;
     unsigned int word040, word044, word048, word04C, word050;
     unsigned int word054, word058, word05C, word060, word064;
@@ -45,17 +45,17 @@ struct CardBytes121 { unsigned char data[0x69]; };
 struct CardPlayerInventory {
     unsigned int unlockIdx;
     unsigned int word190, word194;
-    unsigned char byte198, byte199, byte19A, byte19B, byte19C;
-    unsigned char byte19D, byte19E, byte19F, byte1A0;
-    unsigned int word1A4;
-    unsigned char byte1A8;
-    unsigned int word1AC;
-    unsigned char byte1B0, byte1B1;
-    unsigned int word1B4;
-    unsigned char byte1B8, byte1B9;
-    struct CardPackedWords words1BA;
-    unsigned int word1D4;
-    unsigned char byte1D8, byte1D9, byte1DA;
+    unsigned char playsLeft, update, missGp, title, titleParam;
+    unsigned char camera, live, volumeFlag, legacyCard;
+    unsigned int country;
+    unsigned char allItems;
+    unsigned int playCount;
+    unsigned char special, titleName;
+    unsigned int coinMilage;
+    unsigned char variant, kartVariant;
+    struct CardPackedWords cupRank;
+    unsigned int lastClearCupClass;
+    unsigned char lastClearCupUra, cardState, streak;
 };
 struct CardPlayerSnapshot {
     CardPlayerStats stats;
@@ -133,8 +133,8 @@ unsigned char CardSave_Tick_CaptureAndStart(void)
                  * natural: g_backupData.captured = 1; g_backupData.player = g_playerData; */
                 CardBackupSnapshot *bk = &g_backupData;
                 CardPlayerSnapshot *dst;
-                g_playerData.inventory.byte199 = 0;
-                g_playerData.inventory.byte198 = 50;
+                g_playerData.inventory.update = 0;
+                g_playerData.inventory.playsLeft = 50;
                 dst = (CardPlayerSnapshot *)((char *)&bk->captured + 0x2C);
                 bk->captured = 1;
                 {

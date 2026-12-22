@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
+#include "game/SpriteSlot.h"
 
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
@@ -18,7 +19,6 @@ extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 
 
 static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -210,13 +210,10 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
-extern void SpriteSlot_SetScale(void *slot, float s);
 extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
