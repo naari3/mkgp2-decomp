@@ -33,6 +33,8 @@ extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern double sin(double);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 }
 
@@ -43,6 +45,55 @@ static inline float Bob(BobItemWork *w)
 }
 
 #pragma use_lmw_stmw on
+
+static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub)
+{
+    float s;
+
+    Item_DecayVelocityScalar(self, 0.8f);
+    s = sin(0.017453289f * (7.2e+02f * sub->phase));
+    self->position.y = self->position.y - (5.0f * s + 5.0f);
+    sub->phase += 0.004166667f;
+    if (1.0f <= sub->phase) {
+        sub->phase = 0.0f;
+    }
+    s = sin(0.017453289f * (7.2e+02f * sub->phase));
+    self->position.y = self->position.y + (5.0f * s + 5.0f);
+    s = sin(0.017453289f * (3.6e+02f * sub->phase));
+    self->rotation.y = 0.2f * s + self->rotation.y;
+    if (self->rotation.y < 6.283184f) {
+        self->rotation.y += 6.283184f;
+    }
+    if (6.283184f <= self->rotation.y) {
+        self->rotation.y -= 6.283184f;
+    }
+    self->sprite.alpha = self->sprite.alpha - 0.1f;
+    if (self->sprite.alpha < 0.0f) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 0.8f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 {
@@ -247,7 +298,6 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
     Vec pos;
     Vec rot;
     unsigned char *o;
-    float s;
 
     switch (self->state) {
     case 0:
@@ -292,47 +342,10 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
             self->step = 0;
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 0.8f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_NiseMarioCoin_OrbitBack(self, sub);
             break;
         case 5:
-            Item_DecayVelocityScalar(self, 0.8f);
-            s = sin(0.017453289f * (7.2e+02f * sub->phase));
-            self->position.y = self->position.y - (5.0f * s + 5.0f);
-            sub->phase += 0.004166667f;
-            if (1.0f <= sub->phase) {
-                sub->phase = 0.0f;
-            }
-            s = sin(0.017453289f * (7.2e+02f * sub->phase));
-            self->position.y = self->position.y + (5.0f * s + 5.0f);
-            s = sin(0.017453289f * (3.6e+02f * sub->phase));
-            self->rotation.y = 0.2f * s + self->rotation.y;
-            if (self->rotation.y < 6.283184f) {
-                self->rotation.y += 6.283184f;
-            }
-            if (6.283184f <= self->rotation.y) {
-                self->rotation.y -= 6.283184f;
-            }
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_NiseMarioCoin_BobFade(self, sub);
             break;
         }
         break;

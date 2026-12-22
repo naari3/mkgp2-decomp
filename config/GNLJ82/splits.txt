@@ -1861,13 +1861,14 @@ game/Item_NezumiBakudan.c:
 	.rodata     start:0x803324C0 end:0x803324D8
 	.sdata2     start:0x806D6B38 end:0x806D6B70
 
-game/autodata/sdata2_806D6B70.c:
-	.sdata2     start:0x806D6B70 end:0x806D6C28
-
 game/Item_NiseMarioCoin.c:
 	extab       start:0x8000BA3C end:0x8000BA54
 	extabindex  start:0x80024470 end:0x80024494
 	.text       start:0x80117E08 end:0x80118858
+	.sdata2     start:0x806D6B70 end:0x806D6BB8
+
+game/autodata/sdata2_806D6BB8.c:
+	.sdata2     start:0x806D6BB8 end:0x806D6C28
 
 game/Item_BikuriHako.c:
 	extab       start:0x8000BA54 end:0x8000BA84
