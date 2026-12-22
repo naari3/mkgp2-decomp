@@ -4361,8 +4361,30 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
     that include the header get new `@N` numbers otherwise, and their hand
     keys in tools/extab_user_renames.json then land on the wrong objects
     (seen as thousands of symbols at wrong addresses, starting in extab).
-- MapAnim.cpp (`~clMapAnimBase`: slot 5, .text between the two derived
-  destructors) has the same shape and is the next one to try this way.
+- MapAnim.cpp (12-22, entry stays): `virtual ~clMapAnimBase() {}` in the
+  class with `-sym on` gives the extab order, the .text run and the table
+  order, also with the base class in a header of its own, and then stops
+  the linker with ELF_gen.c 819 exactly as docs/open_work.md describes
+  (the dropped `~ChildVector`, AddAnimated and AddTracks entries in front
+  of kept ones). The old source with only `-sym on` added links. Nothing
+  new beyond the open_work notes; the question there (why the original
+  needed no ChildVector cleanup) is still the one to answer.
+- clItemBoxManager.cpp (12-22, entry stays): the entry only moves
+  `~teSingleton<clItemBoxManager>` to slot 5, behind the two member
+  destructors that clItemBoxManager's destructor names; its .text is the
+  last function of the unit and the destructor body is inlined into
+  `~clItemBoxManager`. With the header's generic inline destructor and
+  `-sym on` the .text is right but the function is generated at the end
+  (the inlined base call does not queue it; the only table that names it
+  is GetOrCreate's). As an out-of-class template member that is not inline
+  it is called instead of inlined and still generated at the end. clGame.c
+  differs only in having a constructor that is an ordinary function, whose
+  unwind table names the destructor early.
+- What the entries that are left have in common: a function whose extab
+  table is written early and whose .text is late. Where the late .text is
+  a header's section and something names the function early, the class
+  layout explains it (resultscene.cpp). Where nothing visible names it
+  early (clItemBoxManager.cpp), no layout tried so far does.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
