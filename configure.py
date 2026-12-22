@@ -1066,7 +1066,7 @@ config.libs = [
         "progress_category": "game",
         "objects": [
             Object(Matching, "game/clCSSceneCourceAdj.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
-            Object(Matching, "game/resultscene/resultscene.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-RTTI on", "-inline deferred", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/resultscene/resultscene.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-RTTI on", "-inline deferred", "-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/clCSSceneNextRace.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/PtrVector_ConstructFill.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/clCSPartsPlayDemo.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),

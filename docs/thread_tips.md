@@ -1936,7 +1936,17 @@ the literals compile to the same code but reach .sdata2 in another order.
   (0.0f first): solved with an ASSUMED dropped function that clears the
   state through the same inline helper Init and Tick use; the helper alone
   does not move the constant (a literal in an inlined body is pooled where
-  the inlined statement is generated). QuadFrame.cpp has 0.0f and 1.0f in
+  the inlined statement is generated). Card screens (lane 2, 12-22): five
+  units open their pool with 244, 450, 400 in front of the first function's
+  constants (clMnCardT01 0x806DA7E4, CardCreditFlow 0x806DBE34,
+  ContinueScene 0x806DC00C, BattleContinueScene 0x806DC04C, and
+  resultscene_nm1 0x806D87E4 after 1.0/130). Their code reads them only in
+  the SpritePairOwner set-up, as BackHandle (244, 450) and FrontHandle
+  (400, 450), after FrontPos. resultscene_nm1 also draws the two handle
+  sprites 0x1875 at (244, 450) and 0x1874 at (400, 450) with ResCtrl, so
+  the dropped code is probably a shared handle-prompt draw that these files
+  had and the linker removed. Not reconstructed. CardPrintFlow's 1.0 in
+  front of DrawError's 640 is the same kind of case. QuadFrame.cpp has 0.0f and 1.0f in
   front of its first real constant (0.5f) and the square root's doubles
   behind it, so the dropped code used 0 and 1 without a square root; not
   reconstructed. CourseEnvironment.cpp (0.0f first), Camera_Create.cpp,
@@ -4328,31 +4338,31 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   file's .text first, then one section per other file in the order in which
   its first function is GENERATED (not read).
 
-- resultscene.cpp (extab_order entry stays, measured 12-22). The entry
-  only moves `~SpriteHolder` and `~clTaskInterface` to slots 3 and 4, right
-  behind clCSSceneEnding::Update, which names both; their .text is at the
-  end of the unit (TI's Draw, Update, IsFinished, destructor, then
-  `~SpriteHolder`, then `__sinit`). The last two names of the entry
-  (`~clSceneInterface`, `~ResCtrl`) are weak copies the linker drops, their
-  place is free.
-  - All four clTaskInterface members inline in the class body plus
-    RESULTSCENE_INLINE_SPRITE_HOLDER, `-sym on` and the stripped stand-in
-    give the target's .text and extab order (160 bytes of main.dol left).
-    What fails is the class data: clTaskInterface is then keyless and its
-    table is written second (target: last), its name before
-    "clStaffrollTask" (target: after).
-  - Only the destructor inline in the class body: table and names are
-    right (key function Update, generated last), but `~SpriteHolder`
-    creates its section first and ends up in front of `~clTaskInterface`.
-  - Both destructors as out-of-class `inline` definitions in
-    resultscene_shared.h: one section, `~SpriteHolder` first, and the
-    table is second again.
-  - So the table says the key function of clTaskInterface is generated
-    last, and the extab says its destructor has slot 4. A toy unit with
-    the same shape (plain destructors defined first, named by a function
-    with an unwind table) never gives a plain function an early slot,
-    with or without automatic inlining. MapAnim.cpp (`~clMapAnimBase`)
-    shows the same split between slot and place.
+- resultscene.cpp (extab_order entry gone, 12-22). The entry moved
+  `~SpriteHolder` and `~clTaskInterface` to slots 3 and 4, right behind
+  clCSSceneEnding::Update, which names both; their .text is at the end of
+  the unit (TI's Draw, Update, IsFinished, destructor, then
+  `~SpriteHolder`, then `__sinit`). The last two names of the old entry
+  (`~clSceneInterface`, `~ResCtrl`) are weak copies the linker drops.
+  What fits everything: `-sym on`; clTaskInterface with the destructor and
+  IsFinished in the class body and Update, Draw in the .cpp (defined
+  first, so generated last: the end of the main .text, and Update is the
+  key function, so the table is written last); `~SpriteHolder` inline in
+  resultscene_shared.h; the stripped stand-in for `__sinit`.
+  - The inline IsFinished is what creates the class header's section
+    before `~SpriteHolder` creates its own; with only the destructor
+    inline `~SpriteHolder` comes first.
+  - All four members inline: .text and extab fit, but the class is keyless,
+    its table is written second and its name before "clStaffrollTask".
+  - Out-of-class `inline` definitions: the table is second as well.
+  - Only Draw in the .cpp (key function Draw) fits too; nothing in the
+    target tells the two apart.
+  - A class body changed for one unit needs a macro guard: the other units
+    that include the header get new `@N` numbers otherwise, and their hand
+    keys in tools/extab_user_renames.json then land on the wrong objects
+    (seen as thousands of symbols at wrong addresses, starting in extab).
+- MapAnim.cpp (`~clMapAnimBase`: slot 5, .text between the two derived
+  destructors) has the same shape and is the next one to try this way.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -4877,10 +4887,14 @@ same shape in a unit compiled by the same compiler that matches naturally.
   The short tags (.sdata2 0x806DA080..0x806DA110, autodata) are also read by
   PlayerDataCard.cpp ("LOSE", "MISS-GP"), and the player names there are
   Shift-JIS, so own_pool.py does not take them; the two units may be one TU.
-- own_pool.py on the card units (12-22): CardPrinterChecker_Draw gives
+- own_pool.py on the card units (12-22): CardPrinterChecker_Draw gave
   `"%s" 200 308 296 | "RPS:" 156 76 | "%02x" 284 368 452` where the target
   has `200 "%s" 308 296 | 156 76 "RPS:" | 284 "%02x" 368 452` (each call's
-  floats before its string, except 308/296). CardTaskManager_RenderOverlay
+  floats before its string). Solved: the text helpers take the position
+  before the format, `TexMgr_DrawText_Format_Variant3/4(int mode, float x,
+  float y, const char *fmt, ...)` (same registers, so the code is the
+  same), and the literals then come in the target's order; the unit owns
+  .sdata2 0x806D33D8..0x806D3440 with its E51..E55 codes. CardTaskManager_RenderOverlay
   compiles 4 bytes longer with its floats first. Sci2Card, CardSaveData_Parser,
   clFlowCard and CardPrintFlow declare pool labels as non-float, non-ASCII
   objects, which the tool does not handle.
