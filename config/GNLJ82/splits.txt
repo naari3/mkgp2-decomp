@@ -2499,6 +2499,7 @@ game/SceneFog.c:
 	extabindex  start:0x800260A8 end:0x800260E4
 	.text       start:0x8016B0A0 end:0x8016B32C
 	.sbss       start:0x806D15B8 end:0x806D15C0
+	.sbss2      start:0x806DCF40 end:0x806DCF48
 
 game/mapeffect/WeatherSystem.c:
 	extab       start:0x8001038C end:0x8001045C
@@ -2708,6 +2709,7 @@ game/miyazakishare/DListUtil.c:
 	.bss        start:0x80677E18 end:0x80677EC8
 	.sbss       start:0x806D1678 end:0x806D1680
 	.sdata2     start:0x806D9260 end:0x806D9298
+	.sbss2      start:0x806DCF48 end:0x806DCF58
 
 game/objview/clMRAirShip.cpp:
 	extab       start:0x80011C38 end:0x80011C84
