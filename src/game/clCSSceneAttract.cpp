@@ -17,6 +17,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/misc3d/Draw2D.h"
 #include "game/types/bitfields.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -121,7 +122,6 @@ extern unsigned char ServiceEnable_Get(void);
 extern void ServiceMode_UpdateScheduleGate(void);
 extern unsigned char ServiceValue_Get(void);
 void SpriteHandle_DrawSingleLayer(int layer);
-extern void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 int CreditMgr_GetCreditCount(int slot);
 void GXDrawDone(void);
 unsigned char GetVBlankFlag(void);
@@ -173,7 +173,6 @@ extern void NamCam_LoadImage(void *handle, void *buf, void *out);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
 extern void ResCtrl_Clear(struct ResCtrl *c);
-extern void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 void SpriteAnim_Draw(void *p);
 void SprSlot_ClearAll(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
@@ -222,7 +221,6 @@ void clDrawMan_Buckets_Dispatch(VObj *dm);
 void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
 void PreviewModel_RenderLayer(int layer);
-void Draw2D_SpriteAlpha(int layer, float x, float y, float s, int id, int c);
 void HSD_TObjSetReflectionOffset(float u, float v);
 void HSD_TObjClearReflectionOffset(void);
 float BuildOrientationFromYaw(float yaw);
@@ -308,10 +306,6 @@ extern const GXColorB lbl_806DCF38;
 struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d);
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int Chara_GetIconId(int chr);
-int Time_GetClockDigit(int n, float t);
-void Draw2D_WTextF1(void *dst, float x, float y, const unsigned short *fmt, ...);
-void Draw2D_TextF1Scaled(void *dst, float x, float y, float sx, float sy, const char *fmt, ...);
-void Draw2D_TextF1(void *dst, float x, float y, const char *fmt, ...);
 const char *get_title_name(void *db, int title, int variant, int chr, int a);
 void TEXReleasePalette(void **pal);
 extern void GXLoadTexObj(void *obj, int id);
@@ -327,7 +321,6 @@ void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
 void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
 void ConfettiField_Update(void *o);
-void Draw2D_SpriteRGBA(int layer, float x, float y, float sx, float sy, float a, float b, int id, int flags);
 float LookupCos(float a);
 float LookupSin(float a);
 ListPos CacheList_Insert(List *l, const ListPos &pos, const struct ListValue &value);
@@ -359,8 +352,6 @@ void HomingMarker_Start(void *o);
 void clItemBoxManager_Draw(VObj *m);
 void CoinRows_DrawTimed(void);
 void EffectHandle_Draw(void *p);
-extern void Draw2D_SpriteRotated(int layer, float x, float y, float rot, int id, int flag);
-extern void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
 void CardBrowseList_Init(void *l);
 #include "game/types/clCSModel.h"
 
@@ -1000,8 +991,6 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
 void *operator new(size_t);
 void operator delete(void *);
 
-extern "C" {
-}
 
 /* clACamera: the 3D scene that plays its camera animation. */
 #include "game/types/clACamera.h"

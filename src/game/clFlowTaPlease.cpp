@@ -1,3 +1,4 @@
+#include "game/misc3d/Draw2D.h"
 #include "game/types/clFlowTaPlease.h"
 
 /* Private to this file: prototypes as this unit calls them, and the
@@ -13,7 +14,6 @@ const char *Item_GetLocalizedAsset(int,int);
 short *SpriteAnim_FindParam(Sprite *,int);
 void Sprite_SetAnimParam(Sprite *,short,short);
 float TaRecord_GetTime_Current(int);
-int Time_GetClockDigit(int,float);
 void SpriteAnim_Preload(Sprite *);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *,float,float);
 void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *,float,float);

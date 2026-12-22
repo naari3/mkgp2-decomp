@@ -3,6 +3,7 @@
  * Vtable, base list and RTTI are emitted by MWCC from the real scene class.
  */
 
+#include "game/misc3d/Draw2D.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/ViewerVec.h"
 #include "game/types/clCamera.h"
@@ -31,8 +32,6 @@ float g_adjModelX;
 float g_adjModelZ;
 ViewerVec g_adjEyePos;
 void clCSSceneCourceAdj_LoadViewer(const char *, float);
-void Draw2D_TextF0(int, float, float, const char *, ...);
-void Draw2D_SpriteScaledRotAlpha(void *, float, float, float, float, float, float, int, unsigned int);
 void Object_SetJObjPositionX(void *, float);
 void Object_SetJObjField40(void *, float);
 void HSD_CObjSetEyePosition(void *, const ViewerVec *);

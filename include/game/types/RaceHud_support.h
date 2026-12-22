@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_RACEHUD_SUPPORT_H
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
+#include "game/misc3d/Draw2D.h"
+
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
 /* sdata symbols referenced from asm */
@@ -38,10 +40,6 @@ void ReleaseResource(int id);
 int isJapanese(void);
 float LUT_Sin12Bit(float a);
 struct RankSlot *RankSlot_GetByIndex(int i);
-void Draw2D_WTextF0(int layer, float x, float y, const unsigned short *s, ...);
-void Draw2D_SpriteRGBA(int layer, float x, float y, float r, float g, float b, float a, int id, int flag);
-void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);
-void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 float LUT_CosineDeg(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float g_faceIconScaleX;
@@ -57,7 +55,6 @@ float Saturate_Double(float v, float lo, float hi);
 void *StrPcb_GetInstance(void);
 void StrPcb_SetStatusBits(void *p, int bits, int flag);
 struct TaEntry *TaRecord_GetEntry_Current(int rank);
-void DrawScreenFill(int layer, float r, float g, float b, float a);
 void SpritePairOwner_Tick(void *box);
 void SpritePairOwner_FadeOut(void *box);
 void SpritePairOwner_FadeIn(void *box);
@@ -67,7 +64,6 @@ extern void *g_rankLog;
 void StrPcb_ClearStatusBits(void *p, int bits);
 void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
-int Time_GetClockDigit(int n, float t);
 unsigned char Card_IsCardInReader(void);
 void SpritePairOwner_SetFrontHandlePos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_SetFrontPos(struct SpritePairOwner *p, float x, float y);

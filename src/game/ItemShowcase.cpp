@@ -3,6 +3,7 @@
  * effect with a sparkle animation set) shown on the item get screen.
  */
 
+#include "game/misc3d/Draw2D.h"
 #include "game/types/size_t.h"
 void *operator new(size_t size);
 void operator delete(void *p) throw();
@@ -28,7 +29,6 @@ extern int g_humanPlayerCount;
 
 void ReleaseResource(int res);
 void PreloadResource(int res);
-void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
 void ItemTrio_Update(ShowShellA *s);
@@ -150,7 +150,6 @@ extern int g_humanPlayerCount;
 
 void ReleaseResource(int res);
 void PreloadResource(int res);
-void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 ShowXform *Item_GetDisplayXform(int item);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);

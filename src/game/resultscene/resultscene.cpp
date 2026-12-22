@@ -1,11 +1,7 @@
 /* ---- resultscene.cpp ---- */
-extern "C" {
-}
 
 #include "game/resultscene_shared.h"
 
-extern "C" {
-}
 #include "game/speed_curves.h"
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */

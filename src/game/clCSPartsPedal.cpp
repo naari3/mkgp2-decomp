@@ -16,11 +16,9 @@
  * section, after this file's functions, while their exception-table entries
  * stay in generation order.
  */
+#include "game/misc3d/Draw2D.h"
 #include "game/types/size_t.h"
 
-extern "C" {
-extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
-}
 
 void *operator new(size_t size);
 void operator delete(void *p);
@@ -103,7 +101,7 @@ void clCSPartsPageChange::Draw() {
         a = sx;
         dy = -4.0f;
     }
-    Draw2D_SpriteScaledRGBA((void *)obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A8, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A8, 0);
 }
 
 clCSPartsHandle::clCSPartsHandle(int mode) {
@@ -218,7 +216,7 @@ void clCSPartsHandle::Draw() {
             dy = 0.0f;
         }
     }
-    Draw2D_SpriteScaledRGBA((void *)obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
 }
 
 clCSPartsPedal::clCSPartsPedal() {
@@ -308,7 +306,7 @@ void clCSPartsPedal::Draw() {
         dx = -54.0f;
         dy = -2.0f;
     }
-    Draw2D_SpriteScaledRGBA((void *)obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
+    Draw2D_SpriteScaledRGBA(obj, x + dx, y + dy, sx, sx, 1.0f, 1.0f, 1.0f, a * alpha, 0x8A2, 0);
 }
 
 clCSPartsPedal::~clCSPartsPedal() {}
