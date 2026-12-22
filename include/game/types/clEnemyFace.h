@@ -39,7 +39,6 @@ extern "C" {
 extern void *g_tireSpriteTextures[2];
 extern TPLPalette *g_tireSpritePalettes[2];
 extern void *g_tireSpriteTluts[2];
-extern const int lbl_806DB590[2];
 
 extern void *g_drawManager;
 extern FaceRequest g_enemyFaceRequests[4];

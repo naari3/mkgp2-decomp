@@ -107,11 +107,7 @@ void SetRumbleOutput(int a, int b);
 #include "game/types/clCarObject.h"
 static inline int GetCC() { return g_ccClass; }
 static inline int GetChara() { return g_characterId; }
-struct CtorCar { char data[0x118]; CtorCar(int, int, float, float, float, int, int, int, int, int, int); };
-struct PlayerCar : CtorCar {
-    PlayerCar(Vec *pos, int chara, int cc)
-        : CtorCar(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, 7, 0, 0) {}
-};
+#include "game/types/PlayerCar.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
@@ -343,7 +339,7 @@ clCGameDN::clCGameDN() {
     SoundDriver_GetOrCreate(0);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = (clCarObject *)new PlayerCar(&pos, GetChara(), GetCC());
+    car = (clCarObject *)new PlayerCar(&pos.x, &pos.z, GetChara(), GetCC(), 7);
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = CarObject_GetRenderObj(car);

@@ -3964,7 +3964,7 @@ game/clDNStartCamera.cpp:
 	.sdata2     start:0x806DB4E0 end:0x806DB500
 
 game/autodata/sdata2_806DB500.c:
-	.sdata2     start:0x806DB500 end:0x806DB5E0
+	.sdata2     start:0x806DB500 end:0x806DB590
 
 game/clDNStartDino.cpp:
 	extab       start:0x8001BD48 end:0x8001BE64
@@ -3975,14 +3975,23 @@ game/clDNStartDino.cpp:
 	.data       start:0x804EE0E0 end:0x804EE110
 	.sdata      start:0x806D05D0 end:0x806D05F0
 
+game/TireSprite.cpp:
+	extab       start:0x8001BE64 end:0x8001BE84
+	extabindex  start:0x8002A824 end:0x8002A854
+	.text       start:0x8022ACE4 end:0x8022B39C
+	.rodata     start:0x803DA278 end:0x803DA6E0
+	.sdata      start:0x806D05F0 end:0x806D0608
+	.sdata2     start:0x806DB590 end:0x806DB5B0
+
 game/clEnemyFace.cpp:
-	extab       start:0x8001BE64 end:0x8001BFC0
-	extabindex  start:0x8002A824 end:0x8002A8B4
-	.text       start:0x8022ACE4 end:0x8022BF2C
-	.rodata     start:0x803DA278 end:0x803DA710
+	extab       start:0x8001BE84 end:0x8001BFC0
+	extabindex  start:0x8002A854 end:0x8002A8B4
+	.text       start:0x8022B39C end:0x8022BF2C
+	.rodata     start:0x803DA6E0 end:0x803DA710
 	.data       start:0x804EE110 end:0x804EE140
 	.bss        start:0x80679CA0 end:0x80679CC0
-	.sdata      start:0x806D05F0 end:0x806D0620
+	.sdata      start:0x806D0608 end:0x806D0620
+	.sdata2     start:0x806DB5B0 end:0x806DB5E0
 
 game/EnmyFaceEffect.cpp:
 	extab       start:0x8001BFC0 end:0x8001C15C

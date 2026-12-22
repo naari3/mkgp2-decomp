@@ -3880,6 +3880,18 @@ means one file:
   that its use of lbl_8030E598 does not come before the definition (the
   .data rule above; not tried the other way). The @N keys moved by place with extab +8 and
   extabindex +12 (the new entry in front).
+- csSceneCoinMilage.cpp (own_pool, not landed): own_pool.py now writes
+  SJIS bytes in a pool string as octal escapes (its "%s\201\225%s"). The
+  compiled pool then starts with doubles 0.5 and 3.0 (MSL math.h's sqrt
+  helpers, from cflags_msl_cpp) that the target pool lacks, and 0, 1 and
+  0.0333 come first in the target but late in ours (-inline deferred,noauto).
+- The other way round, a split: clEnemyFace.cpp's pool held 0.0 and 1.0
+  twice, and the first run (0x806DB590..0x806DB5B0, the tire resource ids
+  then 0, 0.5, 0.25, 255, 1, padded to 8) is read only by the TireSprite_*
+  functions. They are game/TireSprite.cpp now (same flags, its own .text,
+  extab, .rodata and .sdata head), and both files own their pools. The
+  resource id table is a static const int[2] in TireSprite.cpp: a named
+  object is the first thing of a -inline deferred unit's pool.
 - The rest of the shared labels are named globals (g_hudPartMask*,
   g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames): no join from
   those.

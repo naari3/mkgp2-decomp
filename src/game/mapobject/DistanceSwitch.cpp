@@ -35,20 +35,20 @@ void DistanceSwitchList_Update(SwitchList *self) {
 }
 }
 
-#include "game/types/Node.h"
+#include "game/types/DistanceSwitchNode.h"
 
-typedef struct List {
-    Node *head;
-} List;
+typedef struct DistanceSwitchList {
+    DistanceSwitchNode *head;
+} DistanceSwitchList;
 
 extern "C" {
 extern void MemoryManager_TimedFree(void *p);
 
-List *DistanceSwitchList_Destroy(List *self, short flag) {
+DistanceSwitchList *DistanceSwitchList_Destroy(DistanceSwitchList *self, short flag) {
     if (self) {
-        Node *p = self->head;
+        DistanceSwitchNode *p = self->head;
         while (p) {
-            Node *next = p->next;
+            DistanceSwitchNode *next = p->next;
             if (p) {
                 MemoryManager_TimedFree(p);
             }

@@ -16,11 +16,7 @@ extern unsigned char lbl_806D7288[5];
 
 #include "game/types/ModelPair.h"
 
-struct Deletable {
-    virtual ~Deletable();
-    virtual unsigned char Begin();
-    virtual void End();
-};
+#include "game/types/Deletable.h"
 
 struct Destroyable {
     virtual void v0();
@@ -469,9 +465,9 @@ static inline void DrawCardWalls(void)
  * and its normal in the ground plane. */
 struct GVec { float x, y, z; };
 static inline GVec MkVec(float x, float y, float z) { GVec v; v.x = x; v.y = y; v.z = z; return v; }
-struct GoalLine {
+struct GoalSegment {
     Vec3 p0, p1, dir, normal;
-    GoalLine(GVec a, GVec b) { Set(a, b); }
+    GoalSegment(GVec a, GVec b) { Set(a, b); }
     void Set(GVec a, GVec b) {
         p0.x = a.x; p0.y = a.y; p0.z = a.z;
         p1.x = b.x; p1.y = b.y; p1.z = b.z;
@@ -481,23 +477,23 @@ struct GoalLine {
     }
 };
 struct GoalLineSet {
-    GoalLine *lines[4];
+    GoalSegment *lines[4];
     int next;
     GoalLineSet(const Vec3 (*tbl)[2]) {
         next = 0;
         for (int i = 0; i < 4; i++) {
-            lines[i] = new GoalLine(*(const GVec *)&tbl[i][0], *(const GVec *)&tbl[i][1]);
+            lines[i] = new GoalSegment(*(const GVec *)&tbl[i][0], *(const GVec *)&tbl[i][1]);
         }
     }
 };
-static inline float Gate_Side(GoalLine *gate, Vec3 *pos)
+static inline float Gate_Side(GoalSegment *gate, Vec3 *pos)
 {
     Vec3 rel;
     Vec3_Subtract(pos, &gate->p0, &rel);
     return Vec3_Dot(&rel, &gate->normal);
 }
 
-static inline bool Gate_IsPassed(GoalLine *gate, Vec3 *pos)
+static inline bool Gate_IsPassed(GoalSegment *gate, Vec3 *pos)
 {
     if (Gate_Side(gate, pos) > 0.0f) {
         return true;
@@ -845,7 +841,7 @@ clCGameMR::clCGameMR() {
     }
     sea = new clSea;
     ripple = new clRipple;
-    goalLine = new GoalLine(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
+    goalLine = new GoalSegment(MkVec(lbl_806D7308, lbl_806D7300, lbl_806D730C), MkVec(lbl_806D7310, lbl_806D7300, lbl_806D7314));
     slots = (SuikaSlot *)AllocArray(sizeof(JointSet) * 3);
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];
