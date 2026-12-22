@@ -1775,15 +1775,16 @@ game/Item_NazoNoTamago.c:
 	.data       start:0x80421CF0 end:0x80421D18
 	.sdata2     start:0x806D6920 end:0x806D6948
 
-game/autodata/sdata2_806D6948.c:
-	.sdata2     start:0x806D6948 end:0x806D69A8
-
 game/Item_PrincessBird.c:
 	extab       start:0x8000B94C end:0x8000B964
 	extabindex  start:0x80024308 end:0x8002432C
 	.text       start:0x80111124 end:0x80111D8C
 	.rodata     start:0x80332470 end:0x80332498
 	.data       start:0x80421D18 end:0x80421D40
+	.sdata2     start:0x806D6948 end:0x806D6978
+
+game/autodata/sdata2_806D6978.c:
+	.sdata2     start:0x806D6978 end:0x806D69A8
 
 game/Item_BikuuriBall.c:
 	extab       start:0x8000B964 end:0x8000B97C
