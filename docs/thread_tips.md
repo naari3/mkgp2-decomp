@@ -1659,6 +1659,13 @@ shaped for the wrong compiler, so they keep their version:
 - JumpDistanceMode_CopyKartMovement: the plain `dst->f = src->f;` form is
   close under GC/2.6 but the r0/r5 phase flips at 0x40 and two pairs swap
   (466 lines); the 1.3.2 version with the a/b temporaries stays.
+  (12-22: solved. The function is KartMovement's implicit copy
+  constructor, generated in clCGameDN.cpp behind its constructor. It needs
+  the full member list in KartMovement.h (scalars as their own types,
+  vectors and matrices as aggregates, so they copy as words) and CarElem's
+  user constructor/destructor so the copy is memberwise, not a block copy.
+  TimerDisplay's constructor became `inline` so the two come after
+  clCGameDN's constructor in reverse statement order: TimerDisplay, copy.)
 - PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
 The large diffs in the others are whole dtors/templates moving (inline and
 emission order), not tried further.

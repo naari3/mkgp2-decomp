@@ -220,7 +220,7 @@ void clRom_PurgeAll(void);
 static inline void ResetDesc(ResCtrl *rc) {
     if (rc) ResCtrl_Clear(rc);
 }
-TimerDisplay::TimerDisplay(int input) {
+inline TimerDisplay::TimerDisplay(int input) {
     value = 0;
     target = input;
     exiting = 0;
