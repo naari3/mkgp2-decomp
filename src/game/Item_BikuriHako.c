@@ -17,7 +17,6 @@ extern short ItemAlias_HitRemapLookup(int itemId);
 extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
 extern void RaceVoice_OnItemBlocked(void *driver, void *target);
 extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void GetSpawnPosition(void *, float x, float y, float z);
 extern int Item_CheckWallCollision(void *self, void *out, void *out2);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern void ItemObject_DecrementCategoryBudget(void *);
@@ -170,15 +169,11 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 
 typedef float Mtx44[4][4];
 
-extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
 extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
-extern void Mtx44_Inverse_GaussJordan(Mtx44 dst, Mtx44 src);
-extern void Mtx44_TransformVec3(void *dst, Mtx44 m, Vec *v);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void SpawnRisingTextAndBurst(void);

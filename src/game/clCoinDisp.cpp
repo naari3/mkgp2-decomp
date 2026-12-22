@@ -4,9 +4,6 @@
 extern "C" {
 extern int g_countdownPhase;
 extern int g_gameMode;
-void PreloadResource(int res);
-void ReleaseResource(int res);
-void SpriteLayer_SetResource(int sprite, int res);
 int Fraction_GetDigit(int value, int digit);
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);

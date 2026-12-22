@@ -10,10 +10,6 @@ float Jyugemu_Flag_Ctor_data_806CEFBC = 120.0f;
 void __assert(const char *, int, const char *);
 float (*KartDriver_GetKartRootMtx(void *))[4];
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-void Object_DriveAnimMatrix(void *);
-void Object_RenderJObjTree(void *model, int mask);
-void Object_DtorWithGXSync(void *model, int del);
-void clNormal3D_SetScale(clNormal3D *n, float a, int mode, float b, float c, float d);
 }
 
 #include "game/types/clCamera.h"

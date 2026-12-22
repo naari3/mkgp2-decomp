@@ -2,16 +2,9 @@
 #include "game/types/clCDispInterface.h"
 extern "C" {
 extern int g_longRoundFlag, g_countdownPhase;
-int SpriteHandle_CreateDefault(ResCtrl *, int);
-void SpriteHandle_SetActiveFlag(int, int);
-void SpriteHandle_RecomputeCull(int);
-void SpriteLayer_SetResource(int, int);
-void SpriteHandle_Destroy(int);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clFloatCounter *,int,float,float);
 float Tween_GetValue(clFloatCounter *);
-void SpriteHandle_SetPos(int,float,float);
-void SpriteHandle_SetScale(int,float,float);
 }
 static const float sLapDispBasePos[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
 static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};

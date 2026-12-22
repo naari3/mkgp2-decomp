@@ -8,17 +8,8 @@ void Tween_Set(clFloatCounter *,int,float,float);
 float Tween_GetValue(clFloatCounter *);
 int TweenI_GetValue(clIntCounter *);
 void TweenI_Set(clIntCounter *,int,int,int);
-void ReleaseResource(int);
-void SpriteHandle_SetActiveFlag(int,int);
-void SpriteHandle_RecomputeCull(int);
-void SpriteHandle_SetCornerAlpha(int,unsigned char);
-void SpriteLayer_SetResource(int,int);
-void SpriteHandle_SetPos(int,float,float);
-void SpriteHandle_SetScale(int,float,float);
 void SpriteHandle_SetRot(int,float);
 
-int SpriteHandle_CreateDefault(ResCtrl *, int);
-void SpriteHandle_Destroy(int);
 }
 #include "game/types/clRnkDisp.h"
 #include "game/SpriteHandle.h"
