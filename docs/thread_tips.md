@@ -4459,8 +4459,13 @@ T = target, C = ours with every label written as a literal):
 - ThinkBoxCreate: T ... 0 2.4 M 4.2 60 0.25 ..., C ... 0 60 0.25 4.2 2.4 M.
 - clDNStartDino: T 0.5 0.7 -0.5 0.02 ... 0 3 ..., C 0 0.5 0.7 3 ... (0.0 is
   created first in ours, -0.5..0.975 later).
-- clFlowGpPlease: ours opens with 1.75 0 2.125 0 that the target pool does
-  not have at all (the target run starts at 0, 1, 1/30).
+- clFlowGpPlease: ours opens with 1.75 0 2.125 0 (the doubles 0.5 and 3.0,
+  MSL sqrtf's weak function-local statics, which the link drops). Past them
+  the only difference is the tail: T M 255 640 480, C M 640 480 255, all from
+  clFilterNode::Draw in FlowGpPleaseNodes.h. Computing the alpha into a local
+  before `ctrl.mode = 2` gives the target order but moves the multiply up
+  (text differs). No change from: a float local holding 255, the color
+  packed by hand instead of PackRGBA, SetSize inside a static inline helper.
 
 ## Strings back to literals, lane 1 pass (12-22 evening)
 
