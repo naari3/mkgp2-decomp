@@ -153,7 +153,6 @@ struct clRsCard : clSceneInterface {
 };
 struct SetupReceipt { int phase; char pad[0x1C]; unsigned char accepted; char tail[15]; SetupReceipt(int); unsigned char Done() { return phase == 5 ? true : false; } };
 #include "game/types/clMnCardRenew.h"
-struct SetupChoiceView { char pad[0x20]; int result; int selection; };
 extern "C" {
 void *__dynamic_cast(void *, int, const void *, const void *, int);
 void clMnTimeSprTask_SetTimer(void *, int);
@@ -294,8 +293,8 @@ extern "C" { extern PlayerData g_playerData, g_playerDataBackup; }
 void clRsCard::Result() {
     clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 2);
     if (task) {
-        this->selection = ((SetupChoiceView *)__dynamic_cast(task, 0, &__RTTI__13clMnCardRenew, &__RTTI__17clMnTaskInterface, 0))->selection;
-        int result = ((SetupChoiceView *)__dynamic_cast(task, 0, &__RTTI__13clMnCardRenew, &__RTTI__17clMnTaskInterface, 0))->result;
+        this->selection = ((clMnCardRenew *)__dynamic_cast(task, 0, &__RTTI__13clMnCardRenew, &__RTTI__17clMnTaskInterface, 0))->cursor;
+        int result = ((clMnCardRenew *)__dynamic_cast(task, 0, &__RTTI__13clMnCardRenew, &__RTTI__17clMnTaskInterface, 0))->timer;
         task = MnTaskManager_Find(this->list.p, 4);
         if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, &__RTTI__15clMnTimeSprTask, &__RTTI__17clMnTaskInterface, 0), result);
     } else {
@@ -335,8 +334,8 @@ void clRsCard::Name() {
 void clRsCard::Select() {
     clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 1);
     if (task) {
-        this->selection = ((SetupChoiceView *)__dynamic_cast(task, 0, &__RTTI__11clMnCardT01, &__RTTI__17clMnTaskInterface, 0))->selection;
-        int result = ((SetupChoiceView *)__dynamic_cast(task, 0, &__RTTI__11clMnCardT01, &__RTTI__17clMnTaskInterface, 0))->result;
+        this->selection = ((clMnCardT0Interface *)__dynamic_cast(task, 0, &__RTTI__11clMnCardT01, &__RTTI__17clMnTaskInterface, 0))->cursor;
+        int result = ((clMnCardT0Interface *)__dynamic_cast(task, 0, &__RTTI__11clMnCardT01, &__RTTI__17clMnTaskInterface, 0))->timer;
         task = MnTaskManager_Find(this->list.p, 4);
         if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, &__RTTI__15clMnTimeSprTask, &__RTTI__17clMnTaskInterface, 0), result);
     } else {

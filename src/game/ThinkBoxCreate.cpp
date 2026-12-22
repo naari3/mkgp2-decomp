@@ -172,7 +172,8 @@ unsigned char flag94;
 int f98, f9c, fa0;
 float fa4;
 int fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
-int fd0, fd4, fd8, fdc, fe0, fe4, fe8, fec, ff0;
+int fd0, fd4, fd8, fdc, fe0, fe4, fe8;
+int itemTimer, hitTimer; /* count down each frame in the item-use logic */
 AIKart(int, int, int, int);
 };
 struct ThinkBoxBase;
@@ -1068,11 +1069,6 @@ C_REGION_END
 #include "game/clNormal3D.h"
 #include "game/auto_ONKARTHIT_block.h"
 #include "game/AIItemSlot.h"
-struct AIItemController {
-char pad[0xEC];
-int itemTimer;
-int hitTimer;
-};
 struct AIItemOwner {
 void *vtable;
 void *car;
@@ -1104,7 +1100,7 @@ result = timer;
 if (timer > 0) result = timer - 1;
 }
 extern "C"void AI_UpdateItemUseLogic(AIItemOwner *self, int kart) {
-AIItemController *ctrl = (AIItemController *)Read_U32[kart];
+AIKart *ctrl = (AIKart *)Read_U32[kart];
 int rank;
 int laps;
 int difference;
@@ -1441,8 +1437,6 @@ Pair(this, kart);
 /* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
 #pragma use_lmw_stmw on
 extern "C"{
-typedef struct PairItemController { char pad[0xEC]; int itemTimer, hitTimer; } PairItemController;
-typedef struct PairItemRender { char pad[0x248]; int kartId; } PairItemRender;
 extern unsigned char AI_HasItem(void *);
 extern unsigned char AI_CheckItemSuppression(int, int, int);
 extern void *KartDriver_GetJObjRootIfReady(void *);
@@ -1455,7 +1449,7 @@ extern unsigned char AI_RollItemUseProbability(int);
 extern int GetCourseSectionType(int);
 extern void AI_UseItem(void *, void *);
 void AI_DecideAndUseItem_PairTracking(AISpeedOwner *self, int kart) {
-PairItemController *ctrl = (PairItemController *)Read_U32[kart];
+AIKart *ctrl = (AIKart *)Read_U32[kart];
 AIPairRecord *record = &g_aiPairRecords[kart];
 int decisionValue;
 Decrement(ctrl->hitTimer, decisionValue);
@@ -1491,14 +1485,14 @@ AIItemSlot_SetItemUse(kart, 1);
 switch (GetCourseSectionType(AI_GetItemType(ctrl))) {
 case 1: case 2: case 3: case 4:
 AI_UseItem(ctrl, KartController_GetRenderObj(ctrl));
-AIItemSlot_SetItemTarget(kart, ((PairItemRender *)KartController_GetRenderObj(ctrl))->kartId);
+AIItemSlot_SetItemTarget(kart, KartController_GetRenderObj(ctrl)->raceSlot);
 return;
 case 5: case 6: case 7: break;
 case 9: break;
 default: break;
 }
 AI_UseItem(ctrl, target);
-AIItemSlot_SetItemTarget(kart, ((PairItemRender *)target)->kartId);
+AIItemSlot_SetItemTarget(kart, ((KartDriver *)target)->raceSlot);
 }
 }
 }

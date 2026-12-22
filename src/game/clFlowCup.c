@@ -15,6 +15,7 @@ extern unsigned char g_allCupsComplete[1];
  *
  * Keep fragment order equal to target extab/extabindex and .text order.
  */
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/InputState.h"
@@ -53,7 +54,6 @@ extern "C" {
 extern CupName g_cupNames[];
 extern InputState *g_pInputState;
 extern int g_roundIndex;
-void FlowTimer_Set(float);
 void ReleaseResource(int);
 
 /* === extracted from auto_clFlowCup_Draw_text === */
@@ -122,12 +122,10 @@ CupName g_cupNames[9] = {
     { 0, 0, 0.0f, 0.0f },
 };
 
-extern void InitBGM(void);
 extern unsigned char IsCardValid(void);
 extern void PCBComm_PackAndTriggerCardSnapshot(void);
 extern void PreloadResource(int);
 extern void SetSyncTarget(int);
-extern void SetupBgSprites(int);
 extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
 
 static inline InputState *input_state(void) {
@@ -144,10 +142,6 @@ extern int CupTile_StateChange(clFlowCup *self, int idx, int mode);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void SetCourseParams(int course, int a, int b, int c);
-extern void PlayDecideSE(void);
-extern void PlaySelectChangeSE(void);
-extern void FlowCaption_Open(int a, int b, int c);
-extern void FlowGuide_Close(void);
 extern void FigureUnlocks_Refresh(struct FigureUnlocks *self, int round);
 extern unsigned char FigureSlot_Tick(clFlowCup *self, int idx);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);

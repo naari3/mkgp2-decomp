@@ -1,5 +1,6 @@
 extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 /* Attract-mode flow constructor. */
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
@@ -26,7 +27,6 @@ extern int g_figurePeerAnimIds[];
 extern "C" {
 
 
-#include "game/clFlow.h"
 extern int AttractJoin_Poll(void *self);
 extern int g_figurePeerAnimIds[];
 

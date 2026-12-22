@@ -1,6 +1,7 @@
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
+#include "game/clFlow.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
 struct BroadcastInput {
@@ -1673,10 +1674,9 @@ int PcbSync_AlwaysZero_Stub(void)
 
 extern unsigned int g_syncCupId;
 
-extern int *GetCourseSelectEntry(int cupId);
 
 int SyncSlot_ApplyCourseChoice(void) {
-    int *entry = GetCourseSelectEntry((g_pcbHostSnapshots[0] >> 4) & 0x7f);
+    int *entry = (int *)GetCourseSelectEntry((g_pcbHostSnapshots[0] >> 4) & 0x7f);
     SetCourseParams(entry[0], entry[1], entry[2],
                     (((unsigned char *)g_pcbHostSnapshots)[1] >> 3) & 1);
     g_syncCupId = (g_pcbHostSnapshots[0] >> 4) & 0x7f;

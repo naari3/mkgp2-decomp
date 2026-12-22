@@ -340,7 +340,7 @@ void clFlowKart::Draw() {
 }
 
 int clFlowKart::HandleConfirm() {
-    char *input;
+    InputState *state;
     PlayerData *pd;
     unsigned char flag;
 
@@ -349,8 +349,8 @@ int clFlowKart::HandleConfirm() {
     }
     timeLeft -= 0.016666668f;
     InputMgr_GetPlayer(GetInputManager(), 0);
-    input = (char*)SINGLETON_INSTANCE(g_pInputState);
-    if (*(int *)(input + 0x18) == 1 || timeLeft < 0.0f) {
+    state = SINGLETON_INSTANCE(g_pInputState);
+    if (state->held == 1 || timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         if (selection == 0) {
             SetKartVariant(0);

@@ -1,3 +1,4 @@
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/bitfields.h"
@@ -32,15 +33,10 @@ void operator delete(void *p);
 
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
-void InitBGM(void);
 void PreloadResource(int id);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
-void FlowTimer_Set(float);
 void SetSyncTarget(int);
-void SetupBgSprites(int);
-void FlowCaption_Decide(short);
-void FlowCaption_Open(int, int, int);
 int RoundTiles_SetState(clFlowRound *self, int i, int flag);
 extern int g_ccClass;
 extern int g_cupId;
@@ -440,11 +436,6 @@ void *GetInputManager(void);
 void InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsItemSelectAllowed(void);
 void SetCourseParams(int cup, int longRound, int variant, int reverse);
-void PlayDecideSE(void);
-void PlaySelectChangeSE(void);
-void FlowCaption_Exit(void);
-void FlowGuide_Close(void);
-CupCourseEntry *CupCourse_GetRoundEntry(int round);
 extern signed char g_flowHintFade;
 extern signed char g_flowHintVariant;
 extern const double lbl_806D9D08;

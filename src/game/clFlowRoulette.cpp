@@ -11,6 +11,7 @@
    defined below in reverse address order. The weak FlowChildOwner dtor
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
@@ -39,8 +40,6 @@ extern PlayerData g_playerData;
 extern InputState *g_pInputState;
 extern unsigned char g_roundItemChoices[4];
 void SetSyncTarget(int);
-int InitBGM();
-int SetupBgSprites(unsigned char);
 void *ItemDisplay_GetOrCreate();
 void ItemDisplay_Start(void *, int);
 void ItemDisplay_Update(void *);
@@ -81,8 +80,6 @@ int Item_GetTier(int);
 void UI_PlaySeDecide(void);
 void UI_PlaySeClSound4D();
 void UI_PlaySeToggle(int);
-unsigned char FlowTimer_Set(float);
-void FlowTimer_UpdateDigits(void);
 void SpriteHandle_ResetAll();
 
 /* Weighted item tables of the three reels (id < 0: the character's own

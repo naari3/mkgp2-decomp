@@ -7312,8 +7312,8 @@
     "__dt__10G2DGXStateFv": "__dt__39TransitionRenderState<14clScreenEffect>Fv",
     "__dt__9TPLHolderFv": "TPLHolder_dtor",
     "__ct__9TPLHolderFPCc": "TPLHolder_ctor",
-    "__as__8NodeDescFRC8NodeDesc": "LBuf_ctor",
-    "__ct__12NodeDescInitFv": "G2DNodeDesc_ctor",
+    "__as__13SpriteTex801FFRC13SpriteTex801F": "LBuf_ctor",
+    "__ct__13SpriteTex801FFv": "G2DNodeDesc_ctor",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMrrDisp2.cpp": {

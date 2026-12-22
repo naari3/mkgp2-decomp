@@ -1295,6 +1295,17 @@ Not done, with what is known:
   imamura/RsContinue00.cpp - %d"). The 0x924 bytes in front (float and
   pointer tables, autodata rodata_803EFEA0.c) are then const tables of this
   file or of headers it includes.
+- (12-22) Those headers are the same four CardCreditFlow.cpp includes, in
+  the same order: speed_curves.h (255 floats), a 3-float zero vector,
+  shared_param_table.h (42 ints), popup_tables.h (title anims, then the JP
+  and EN texts and tables). Checked value by value against
+  lbl_803EFEA0 (258 floats, 70 ints). popup_tables.h also explains the
+  .sdata2 head 0x806DBFE0..0x806DC00C: its short texts (" ", "%d00円",
+  "作る", "する", "しない", "Please") pooled with readonly strings, read
+  by nothing; CardCreditFlow's pool 0x806DBE08 starts with the same six.
+  After them come the file's own floats (CoinCounter prompt 244, 450, 400,
+  the conversion double, 0, 60, 346, 454, 193). So the pool can only be
+  owned by the joined file; the Update jump-table order below still blocks.
 - The RTTI names at 0x803F0800 ("clRsContinue00", "clSceneInterface") are
   SceneRoleRender.cpp's .rodata and lie inside that range: SceneRoleRender
   (.text 0x8024CFE8..0x8024D36C, right in front of Draw) is the scene class
