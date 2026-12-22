@@ -90,7 +90,7 @@ typedef struct KartMovement {
     /* +0x1EC */ Vec3 unk1EC;
     /* +0x1F8 */ Vec3 impulse;       /* KartForceState.impulse (speed_private.h) */
     /* +0x204 */ float matrix204[4][4];
-    /* +0x244 */ unsigned char gate244;
+    /* +0x244 */ unsigned char hit;  /* set on a collision (KartMovement.cpp), read and cleared by the hit check */
     /* +0x245 */ unsigned char frontHit;
     /* +0x246 */ unsigned char rearHit;
     /* +0x248 */ int hitTimer;
@@ -114,7 +114,7 @@ typedef struct KartMovement {
     /* +0x2C8 */ int terrainR;
     /* +0x2CC */ float unk2CC;
     /* +0x2D0 */ unsigned char unk2D0;
-    /* +0x2D4 */ float steer2d4;
+    /* +0x2D4 */ float maxFallSpeed; /* caps fallVelocity; 35 at rest, 80 for a jump (clCGameDN, car.cpp) */
     /* +0x2D8 */ float speedScale;   /* KartMovement_SetSpeedScale */
     /* +0x2DC */ unsigned char yawThresholdExceeded;
     /* +0x2E0 */ float coinBonus;

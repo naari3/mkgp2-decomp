@@ -1361,11 +1361,11 @@ extern "C" void JumpDistanceMode_PredictLanding(clCGameDN *self) {
         if (self->launchTimer < 1.0f) {
             self->launchTimer += 0.016666668f;
             if (self->launchTimer >= 1.0f) {
-                self->sim->steer2d4 = 80.0f;
+                self->sim->maxFallSpeed = 80.0f;
             }
         }
         KartMovement_PhysicsStep(self->sim, 0.0f, 0.0f, 0.0f, 1);
-        if (self->sim->gate244 == 1) {
+        if (self->sim->hit == 1) {
             grounded = 1;
         }
         if (self->sim->airborne == 0) {
