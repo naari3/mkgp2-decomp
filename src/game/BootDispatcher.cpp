@@ -665,7 +665,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
  * is where their exception tables are (docs/thread_tips.md). */
 extern "C" {
 void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
-extern void *__OSCurrHeap;
+#include "game/OSAlloc_Game.h"
 }
 
 /* ASSUMED: the initial value of the static below. The target sets the word

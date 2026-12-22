@@ -36,7 +36,7 @@ const CollisionTypeEntry g_collisionFileNames[14] = {
     { 0, 0 },
 };
 int g_collisionFileCount;
-extern void *__OSCurrHeap;
+#include "game/OSAlloc_Game.h"
 extern void OSFreeToHeap(void *, void *);
 extern void *OSAllocFromHeap(void *, u32);
 extern void DVDLoad_WaitIfSamePage(u32);
