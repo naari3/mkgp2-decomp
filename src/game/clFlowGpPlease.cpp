@@ -28,7 +28,6 @@ extern const float lbl_806D9E50, lbl_806D9E54, lbl_806D9E58, lbl_806D9E5C;
 extern const float lbl_806D9E60, lbl_806D9E64, lbl_806D9E68;
 extern const float lbl_806D9E78, lbl_806D9E7C, lbl_806D9E80;
 void SetSyncTarget(int);
-void SetupBgSprites(int);
 int Course_GetPreviewAnimId(int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, int);
 void Sprite_AdvanceAnim(Sprite *, float);
@@ -46,7 +45,6 @@ void KartInfoPanel_SetLayer(void *, int);
 void KartInfoPanel_SetAlpha(void *, float);
 void KartInfoPanel_Draw(void *);
 int VSMode_SeedRandomItemSequence(int, int, int);
-void FlowCoinDisplay_Show(int);
 void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
 void RaceSlot_InitSlot(int, int, int, int, int);
@@ -57,6 +55,7 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 #include "game/FlowGpPleasePayload.h"
 #include "game/FlowGpPleaseItemInfo.h"
 #include "game/SpriteHandle.h"
+#include "game/clFlow.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     KartInfoPanel_SetAlpha(holder.p, tracks[0].value);

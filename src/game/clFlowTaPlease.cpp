@@ -7,7 +7,6 @@ extern C8Input *g_pInputState;
 extern int g_cupId,g_longRoundFlag,g_reverseRoundFlag;
 void Sprite_CreateWithParams(C8ParamSprite *,int,int,float,float,float,float,float,float);
 void SetSyncTarget(int);
-void SetupBgSprites(int);
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int,int);
 
@@ -34,6 +33,7 @@ inline C8SpriteBox::C8SpriteBox() {
 }
 #include "game/types/PlayerData.h"
 #include "game/GpPleaseUpdate_private.h"
+#include "game/clFlow.h"
 extern "C" {
 void SpriteAnim_Draw(void *);
 void SpritePairOwner_Draw(void *);
@@ -354,7 +354,6 @@ int VSMode_SeedRandomItemSequence(int, int, int);
 void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
 void RaceSlot_InitSlot(int, int, int, int, int);
-void FlowCoinDisplay_Show(int);
 extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;

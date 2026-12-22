@@ -59,7 +59,6 @@ void NamCam_LoadImage(void *handle, void *tex, void *out);
 void NamCam_End(void);
 void NamCam_Init(void);
 void StartScreenFade(f32);
-void PlayCursorMoveSE(void);
 void PlaySoundDSP(int);
 void SetSyncTarget(int);
 int GetCoinMilage(void *playerData);
@@ -67,11 +66,9 @@ int rand(void);
 u8 IsCardValid(void);
 void *AllocArray(int);
 void MemoryManager_Free(void *p);
-void SetupBgSprites(int);
 void InitRumbleController(int);
 void SetRumbleOutput(int, int);
 void DestroyRumbleController(void);
-void EndScreenFade(int);
 
 extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
@@ -115,6 +112,7 @@ struct MileageEntry {
 
 #include "game/types/clFlowNamcam.h"
 #include "game/SpriteHandle.h"
+#include "game/clFlow.h"
 
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */
