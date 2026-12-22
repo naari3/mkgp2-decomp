@@ -3627,3 +3627,23 @@ header, perhaps). Both have to be explained before the pool can move.
   BurstSpawner_30Frame still reads g_driftSparkColors[7..9] through the
   base: with `&g_driftSparkColors[7]` the compiler hoists the addresses
   instead of keeping the section anchor in r31.
+
+Lane 1 pools (12-22): SpriteSlot, KartPreview and DbgMenu own their .sdata2.
+- SpriteSlot: the header inline SpriteSlot_SetAnimFrame passes 1.0f before
+  0.0f, the target pool has 0.0 first. The final `Object_SetField14_IfValid(...,
+  0.0f)` became a plain `static` helper defined above the inline
+  (SpriteSlotAnim.h), so its 0.0f is pooled first (see "Static helpers place
+  their literals where they are defined").
+- `x = x + 1.0f` loads the constant first; the target's `lfs x; lfs c` order is
+  `x += 1.0f` (DbgMenu TplTest_UpdateCamera) or `t = x; t += 1.0f`
+  (KartPreview Animate).
+- DbgMenu DrawTexturedQuad: the target loads 0.0f and 1.0f once each for the
+  four vertices; as literals the compiler reloads them per use. Two locals
+  (`float zero = 0.0f; float one = 1.0f;`) give the target.
+- Make such a fix while the labels are still externs, commit it locally (it
+  need not match yet), then run own_pool: it refuses a dirty tree and does the
+  `@N` key remap itself. `OWN_POOL_KEEP=1` leaves a failed rewrite to inspect.
+- clCGameMR (not done): its pool has clCGameMRCoin::Draw's constants (0.0174,
+  10, 2, 1.0, the int double) right after Draw's -180/-200 and Update's 5/360/70
+  in the middle, while under `-inline deferred` they come out last. Same open
+  question as FlowPanel's constructor constants.
