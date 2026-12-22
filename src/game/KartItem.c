@@ -1196,10 +1196,8 @@ static const char sMonsterKartPropellerJoint[32] = "monster_cart_propeller_joint
 static const char sMonsterKartWingJoint[24] = "monster_cart_wing_joint";
 static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
 static const char sPeachPonytailJoint[28] = "chara_peach_pony_null_joint";
-static const char sPeachPonytailModel[16] = "peach_pony.dat";
 /* [32]: four more zero bytes end the unit's .rodata (0x802EAEFC); kept here so the
  * section keeps its size */
-static const char lbl_802EAEE0[32] = "chara_koopa_fire_null_joint";
 
 
 /* ==== game/RenderObj_UseItem.c (0x8003f77c) ==== */
@@ -3107,7 +3105,7 @@ else self->barJoint=0;
 self->bouncePhase=0.0f;
 if (self->chara==3) {
 self->ponytailJoint=ResolveJointByName(self->driver,sPeachPonytailJoint);
-self->ponytail=new clNormal3D((const char *)sPeachPonytailModel,0);
+self->ponytail=new clNormal3D((const char *)"peach_pony.dat",0);
 clNormal3D_SetScale(self->ponytail,0.0f,0,1.0f,0.0f,30.0f);
 } else { self->ponytailJoint=0; self->ponytail=0; }
 if (self->headHappyJoint) JObj_Hide(self->driver,self->headHappyJoint,0x10);
@@ -3211,7 +3209,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
         self->head=ResolveJointByName(self->driver,chara_mario_head_null_joint[characterId]);
         self->handNull=ResolveJointByName(self->driver,chara_mario_r_hand_null_joint[characterId]);
         self->handFinJoint=ResolveJointByName(self->driver,chara_mario_hand_fin_joint[characterId]);
-        if (self->chara==4) self->fireJoint=ResolveJointByName(self->driver,lbl_802EAEE0);
+        if (self->chara==4) self->fireJoint=ResolveJointByName(self->driver,"chara_koopa_fire_null_joint");
         else self->fireJoint=0;
         if (self->chara==12) {
             self->handGoo=0; self->handPa=0;
@@ -3245,7 +3243,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->bouncePhase=0.0f;
     if (self->chara==3) {
         self->ponytailJoint=ResolveJointByName(self->driver,sPeachPonytailJoint);
-        self->ponytail=new clNormal3D((const char *)sPeachPonytailModel,0);
+        self->ponytail=new clNormal3D((const char *)"peach_pony.dat",0);
         clNormal3D_SetScale(self->ponytail,0.0f,0,1.0f,0.0f,30.0f);
     } else { self->ponytailJoint=0; self->ponytail=0; }
     if (self->headHappyJoint) JObj_Hide(self->driver,self->headHappyJoint,0x10);

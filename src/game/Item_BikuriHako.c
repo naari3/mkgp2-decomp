@@ -195,7 +195,6 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
-static const char sShardNullJoint[] = "item_hahen_null_joint";
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -222,7 +221,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x90);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         SpriteSlot_SetScale(&self->sprite, -1.0f);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, sShardNullJoint, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_null_joint", 0x10, 1);
         self->hitPriority = 2;
         self->hitState = 0;
         self->state = 1;

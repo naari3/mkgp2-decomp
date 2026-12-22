@@ -4080,6 +4080,27 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   the class body, the whole class inline with an inline destructor (the
   table then lands after the template's, before clMnPopup's).
 
+  Second look (12-22, with the stack model): the target needs the weak
+  template table BELOW clMnTaskManager in the queue (written after it), but
+  a weak table is queued when code first names it, on top. An explicit
+  `template class clYTaskManager<clMnTaskInterface>;` in front of the first
+  function changes nothing. The straight, non-deferred form (the answer for
+  CarBodyDamage) is out: it would write the tables as clMnTaskManager,
+  clMnPopup, clMnPopupCoin, the reverse of the target. Note for whoever
+  continues: here the dropped weak table sits between two kept tables and
+  leaves no bytes, while in clEzMenu the same situation left 12 zero bytes.
+
+- Lead for the `auto_inline off` pragmas, not followed up yet (12-22):
+  in a unit that is not deferred, a callee can only be expanded when it is
+  defined in front of its caller, so first compare the address order with
+  the source order. clCSResultChallenge.cpp: clCSResultChallenge_TickHud
+  (0xF4) lies in front of its only caller Update (0x9B0) and still is a
+  call, and it calls ChallengeResultHud_Update, which lies behind it.
+  Either the unit boundary is wrong (Load and TickHud, or TickHud up to
+  ChallengeResultHud_AnimExtra, as a unit of their own) or the function
+  has compiled-out assertions. Check the section boundaries (padding in
+  .rodata / .sdata2, extab order) before trying forms.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -4363,3 +4384,17 @@ clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
 - An autodata file that nothing reads is dropped by the link: list its object
   under force_active in config.yml (MapAnim's tail lbl_803EEE68 and
   CardCreditFlow's <vector> texts lbl_803EF4B4).
+
+## The "1.0f before 0.1f" pool order is shared by four challenge units (12-22, lane 2)
+
+CoinChallenge.cpp's open note (the target pool has 0.8 1 0.1 while Update
+loads 0.8, 0.1, then 1.0) is not one unit's oddity: ReverseChallenge.cpp
+(0x806D4F48), RivalRun.c and clCGameDK.cpp have the same input block and the
+same 0.8 1 0.1 head in their pools. With every `RCF(lbl_806D4Fxx)` in
+ReverseChallenge.cpp written as a literal, its whole pool (0x806D4F40..
+0x806D4F90, the autodata sdata2_806D4F48.c included) comes out right except
+those two. Also tried there: a float local for 1.0, `float accel = 1.0f`,
+`!(a >= 0.1f)`, and static inline helpers holding the 0.8 branch and the
+NokoNoko result. Fix it once and four trailing autodata pools can go.
+Note: ReverseChallenge's `3.141592f` (0x40490FD8) is the program's value, not
+a typo for 3.1415927f; literal_value_audit.py confirms it.

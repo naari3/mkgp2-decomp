@@ -2141,9 +2141,6 @@ game/CourseTables.c:
 	.sdata      start:0x806CF640 end:0x806CF648
 	.sdata2     start:0x806D74C0 end:0x806D7670
 
-game/autodata/sdata2_806D7670.c:
-	.sdata2     start:0x806D7670 end:0x806D76D0
-
 game/GetTextureByIdAndLang.c:
 	extab       start:0x8000D3D0 end:0x8000D3D8
 	extabindex  start:0x80024D94 end:0x80024DA0
@@ -2165,7 +2162,7 @@ game/KartPreview.c:
 	.data       start:0x8048EA98 end:0x8048EB18
 	.sdata      start:0x806CF650 end:0x806CF668
 	.sbss       start:0x806D1560 end:0x806D1568
-	.sdata2     start:0x806D76D0 end:0x806D76F0
+	.sdata2     start:0x806D7670 end:0x806D76F0
 
 game/clCSPartsPedal.cpp:
 	extab       start:0x8000D630 end:0x8000D668
@@ -3771,10 +3768,7 @@ game/CoinChallenge.cpp:
 	.rodata     start:0x803C3DD8 end:0x803C3E50
 	.data       start:0x804ECC20 end:0x804EDAB0
 	.sdata      start:0x806D03F8 end:0x806D0410
-	.sdata2     start:0x806DAE18 end:0x806DAE20
-
-game/autodata/sdata2_806DAE20.c:
-	.sdata2     start:0x806DAE20 end:0x806DAE60
+	.sdata2     start:0x806DAE18 end:0x806DAE60
 
 game/clRaceCountNum.cpp:
 	extab       start:0x8001A318 end:0x8001A3DC
@@ -3925,9 +3919,6 @@ game/clCSSceneNextRaceGP.cpp:
 	.sdata      start:0x806D0530 end:0x806D0540
 	.sdata2     start:0x806DB3D0 end:0x806DB3E0
 
-game/autodata/sdata2_806DB3E0.c:
-	.sdata2     start:0x806DB3E0 end:0x806DB3E8
-
 game/clDNBress.cpp:
 	extab       start:0x8001BA88 end:0x8001BB78
 	extabindex  start:0x8002A6BC end:0x8002A71C
@@ -3936,7 +3927,7 @@ game/clDNBress.cpp:
 	.rodata     start:0x803C6ED0 end:0x803D0390
 	.data       start:0x804EDF80 end:0x804EDFF0
 	.sdata      start:0x806D0540 end:0x806D05A0
-	.sdata2     start:0x806DB3E8 end:0x806DB490
+	.sdata2     start:0x806DB3E0 end:0x806DB490
 
 game/clDNFlash.cpp:
 	extab       start:0x8001BB78 end:0x8001BC18
@@ -4068,9 +4059,6 @@ game/clFlowItem.cpp:
 	.sdata      start:0x806D0728 end:0x806D0798
 	.sdata2     start:0x806DB888 end:0x806DB970
 
-game/autodata/sdata2_806DB970.c:
-	.sdata2     start:0x806DB970 end:0x806DB980
-
 game/ItemSelectChoiceInit.cpp:
 	extab       start:0x8001C920 end:0x8001C938
 	extabindex  start:0x8002ACBC end:0x8002ACC8
@@ -4083,7 +4071,7 @@ game/KartChoice.cpp:
 	.rodata     start:0x803DC318 end:0x803DC358
 	.data       start:0x804EE560 end:0x804EE5B0
 	.sdata      start:0x806D0798 end:0x806D07B0
-	.sdata2     start:0x806DB980 end:0x806DB9A8
+	.sdata2     start:0x806DB970 end:0x806DB9A8
 
 game/KartChoiceFinish.cpp:
 	extab       start:0x8001CA3C end:0x8001CAAC

@@ -30,8 +30,6 @@ typedef struct clCSAnim clCSAnim;
 const int kCSAnimFlagDone = 4;
 extern const int kCSAnimFlagPlaying;
 /* .rodata 0x8035C678..0x8035C6B8 (owned) */
-extern const char lbl_8035C678[] = "csAnim.cpp";
-extern const char lbl_8035C684[] = "clCSAnim::update() : ACT_JUMP    not found LABEL\n";
 
 extern void SpriteHandle_DrawOnce(void *res, void *arg);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
@@ -111,7 +109,7 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
             } else if (k->type == 3) {
                 for (i = 0;; i++) {
                     if (n->keys[i].type == 5) {
-                        OSPanic(lbl_8035C678, 0x86, lbl_8035C684);
+                        OSPanic("csAnim.cpp", 0x86, "clCSAnim::update() : ACT_JUMP    not found LABEL\012");
                     }
                     if (n->keys[i].type == 0 && k->count == n->keys[i].count) {
                         n->index = i;

@@ -9,6 +9,10 @@ extern "C" const float g_kartChoicePos[2][2] = {
     {64.399994f, 372.8f},
     {64.399994f, 408.2f}
 };
+/* Where the face slides back to when no choice is held; the head of the
+ * unit's .sdata2 pool (8 bytes, so a named object there, before the code's
+ * literals). */
+extern "C" const float g_kartChoiceHomePos[2] = { 320.0f, 100.0f };
 
 clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f),
@@ -259,20 +263,20 @@ extern "C" void KartChoiceOwner_UpdateChoice(clFRnkDisp *self) {
             self->selected = choice;
             self->x = g_kartChoicePos[self->choice][0];
             self->y = g_kartChoicePos[self->choice][1];
-            self->vx = lbl_806DB978 * (lbl_806DB970[0] - self->x);
-            self->vy = lbl_806DB978 * (lbl_806DB970[1] - self->y);
+            self->vx = 0.2f * (g_kartChoiceHomePos[0] - self->x);
+            self->vy = 0.2f * (g_kartChoiceHomePos[1] - self->y);
             self->state = 1;
             self->other->SetMode(self->selected);
         }
         break;
     case 1:
-        self->vx *= lbl_806DB97C;
-        self->vy *= lbl_806DB97C;
+        self->vx *= 0.9f;
+        self->vy *= 0.9f;
         self->x += self->vx;
         self->y += self->vy;
-        if (self->x >= lbl_806DB970[0]) {
-            self->x = lbl_806DB970[0];
-            self->y = lbl_806DB970[1];
+        if (self->x >= g_kartChoiceHomePos[0]) {
+            self->x = g_kartChoiceHomePos[0];
+            self->y = g_kartChoiceHomePos[1];
             self->state = 2;
             self->other->Force(self->selected);
         }
@@ -280,19 +284,19 @@ extern "C" void KartChoiceOwner_UpdateChoice(clFRnkDisp *self) {
     case 2:
         if (changed) self->other->Request(self->selected);
         if (self->other->IsIdle() == 1) {
-            self->vx = lbl_806DB978 * (g_kartChoicePos[self->choice][0] - self->x);
-            self->vy = lbl_806DB978 * (g_kartChoicePos[self->choice][1] - self->y);
+            self->vx = 0.2f * (g_kartChoicePos[self->choice][0] - self->x);
+            self->vy = 0.2f * (g_kartChoicePos[self->choice][1] - self->y);
             self->state = 3;
         }
         break;
     case 3:
         if (changed) {
-            self->vx = lbl_806DB978 * (lbl_806DB970[0] - self->x);
-            self->vy = lbl_806DB978 * (lbl_806DB970[1] - self->y);
+            self->vx = 0.2f * (g_kartChoiceHomePos[0] - self->x);
+            self->vy = 0.2f * (g_kartChoiceHomePos[1] - self->y);
             self->state = 1;
         } else {
-            self->vx *= lbl_806DB97C;
-            self->vy *= lbl_806DB97C;
+            self->vx *= 0.9f;
+            self->vy *= 0.9f;
             self->x += self->vx;
             self->y += self->vy;
             if (self->x <= g_kartChoicePos[self->choice][0]) {

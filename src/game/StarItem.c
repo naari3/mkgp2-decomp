@@ -103,7 +103,6 @@ float Vec3_ToYaw();
 static const Vec3 sRenderOffset = { 13.0f, 0.2f, 0.0f };
 static const Vec3 sRenderRotation = { 0.0f, 1.570796f, 0.0f };
 static const Vec3 sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
-static const char sCenterJoint[] = "item_center_joint";
 
 /* --- function index (1 fns, .text 0x800FD948..0x800FDF24) ---
  * [  0] 0x800FD948 size:0x5DC   global StarItem_BoundToVictimTick
@@ -292,7 +291,7 @@ void StarItem_BoundToVictimTick(Item *item, StarWork *work)
         }
         if (work->timer3 == 0 && (((KartDriver *)work->target)->itemBus->mask & 0x10000ULL)) {
             if (work->target != 0) Mtx44_GetTranslation_RowMajor(&work->delta, KartDriver_GetKartRootMtx(work->target));
-            JointByName_GetMatrix4x4Transposed(spriteMtx, item->sprite, (char *)sCenterJoint);
+            JointByName_GetMatrix4x4Transposed(spriteMtx, item->sprite, (char *)"item_center_joint");
             Mtx44_GetTranslation_ColMajor(&item->pos, spriteMtx);
             item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
             item->rotation.y = Mtx44_GetYawOfPosZ(spriteMtx);
@@ -528,7 +527,7 @@ void StarItem_FlightAndLockOnTick(Item *item, StarWork *work)
             RaceVoice_OnItemMove(&item->pos);
             break;
         }
-        JointByName_GetWorldPosition(&joint, item->sprite, (char *)sCenterJoint);
+        JointByName_GetWorldPosition(&joint, item->sprite, (char *)"item_center_joint");
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         Item_DecayVelocityScalar(item, 1.0f);
