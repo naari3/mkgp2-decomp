@@ -40,10 +40,12 @@ public:
     virtual void CalcTargetSpeed(int kart);
     int pathInterval;
     unsigned char flag18, flag19;
-    int field1C;
-    float field20;
-    int field24;
-    float field28;
+    /* Two (count, time) pairs the constructor clears and nothing in this
+     * TU reads; names are guesses. */
+    int pairCountA;
+    float pairTimeA;
+    int pairCountB;
+    float pairTimeB;
     int selectedKart;
 };
 /* 19 TUs merged by tools/merge_tus.py, .text 0x801e93ac..0x801ec404.
@@ -91,10 +93,10 @@ inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
 pathInterval = Path_GetTotalCount(g_pathSystem) / 10;
 flag18 = 0;
 flag19 = 0;
-field1C = 0;
-field20 = lbl_806DA3F4;
-field24 = 0;
-field28 = lbl_806DA3F4;
+pairCountA = 0;
+pairTimeA = lbl_806DA3F4;
+pairCountB = 0;
+pairTimeB = lbl_806DA3F4;
 selectedKart = -1;
 for (int i = 0; i < 8; ++i) {
 KartDriver *driver = (KartDriver *)g_aiPairRecords[i].driver;
@@ -1525,7 +1527,7 @@ extern "C" {
 typedef struct AISystemState {
 void *vtable;
 void *car;
-int field08;
+void *partnerCar; /* clEnemyThinkBoxInterface layout */
 int frame;
 } AISystemState;
 typedef Vec3 AIVec;
