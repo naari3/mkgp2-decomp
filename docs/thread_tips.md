@@ -4550,6 +4550,25 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   object and compare its hash. A compile error leaves the old object in
   place and looks like a pass, so the full clean build has to follow.
 
+## Two marks retried without result: clFlowRound, clMiyoshiCardCreate (12-22)
+
+- clFlowRound.c RoundTiles_SetState (`opt_common_subs off`): the target
+  loads the tile offset a second time for `offset = -C`. Without the pragma
+  seven forms were compared against the plain one (ternary both ways,
+  if/else both ways, a switch on the index, an inline helper taking the
+  constant by reference and one by value): all are further from the target
+  than the plain form. A literal does not explain it either: a toy with
+  `20.0f` / `-20.0f`, a `static const float`, `C * -1`, an inline `neg(C)`
+  and a double literal always folds the negation into a second pool
+  constant, never `lfs` + `fneg`. So the source negated a constant read
+  from memory, and what kept the two reads apart is still unknown.
+- clMiyoshiCardCreate.c clMiyoshi::Update (the goto before `return -2`):
+  moving the result into an inline function does not stop the peephole
+  either. Tried: an inline returning -4/-2, an inline `Done()` used in a
+  ternary and in both if orders, the result through a local, and the whole
+  body as an inline step function called from Update (if form and ternary).
+  All give `li r3,-2` ahead of the compare.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
