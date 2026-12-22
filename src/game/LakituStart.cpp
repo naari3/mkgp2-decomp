@@ -6,7 +6,6 @@ void CObj_GetEyePosition(void *, Vec3f *);
 void CObj_GetInterest(void *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 float Object_GetField8(clNormal3D *);
 unsigned char *SyncSlot_GetHostSend();
 void WeatherSystem_StartRace();
@@ -190,7 +189,6 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
 #include "game/types/LakituStart.h"
 #include "game/types/clNormal3D.h"
 
-void operator delete(void *p);
 
 LakituStart::~LakituStart() {
     if (model != 0) {

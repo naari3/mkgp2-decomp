@@ -29,7 +29,6 @@ extern "C" {
 extern PlayerData g_playerData;
 extern int g_characterId;
 void CardName_ReleaseTexture();
-void MemoryManager_TimedFree(void *);
 int TextRenderer_GetInstance();
 void TexMgr_SetTextureW(TextManager *, const char *, ...);
 void TexMgr_SetScale(TextManager *, float, float);

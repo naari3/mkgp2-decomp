@@ -9,7 +9,6 @@ unsigned char SoundMgr_PlaySE(int);
 void SoundMgr_SetPosNearest(int, void *, int);
 void SoundMgr_Stop(int);
 void MemoryManager_Free(void *);
-void DebugPrintf(const char *, ...);
 void *AllocArray(unsigned long);
 }
 

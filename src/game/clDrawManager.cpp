@@ -5,7 +5,6 @@
 
 void *operator new(size_t);
 void *operator new[](size_t);
-void operator delete(void *);
 void operator delete[](void *);
 
 extern "C" {

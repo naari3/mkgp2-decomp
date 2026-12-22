@@ -56,9 +56,7 @@ extern "C" int KartSlot_GetHitFaceVariant(KartDriver *kart);
 #include "game/types/Sprite.h"
 
 extern "C" {
-unsigned char SpriteAnim_IsPlaying(Sprite *s);
 void SpriteAnim_Draw(Sprite *s);
-void Sprite_SetAnimTime(Sprite *s, float t);
 unsigned char Sprite_AdvanceAnim(Sprite *s, float dt);
 }
 
