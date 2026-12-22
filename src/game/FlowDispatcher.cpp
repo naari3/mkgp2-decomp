@@ -298,7 +298,7 @@ unsigned char ServiceButton_Handler();
 void Profiler_ResetWriteIndex();
 void *GetInputManager();
 int WrapInRange(int, int, int);
-void *StrPcb_GetInstance();
+#include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get();
 const char *StrPcb_GetErrorCodeString(void *);
 unsigned char StrPcb_HasError(void *);
