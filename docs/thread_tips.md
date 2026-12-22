@@ -4059,6 +4059,18 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   Signs to look for elsewhere: a function that directly follows its only
   caller may be an inline member; a base destructor directly behind a
   constructor whose members can throw is an inline one.
+- clEzMenu, third round (12-22, after the three solved units): still open.
+  - a dropped weak table leaves its bytes as zeros IN PLACE here (measured:
+    with the weak clCounterInterface table between the two others the
+    linked image has 12 zero bytes there), so the target's zeros behind
+    clIntCounter's table do say the base table is emitted last. (In
+    clTimeupDisp the weak clYTaskInterface / clCTaskInterface copies vanish
+    without a trace; why the two cases differ is not known.)
+  - the constructor variant (tables right, names clIntCounter before
+    clCounterInterface) gives the same order under 1.2.5n to 2.7.
+  - nothing in the target unit names the counter records except the two
+    tables (no dynamic_cast), so what allocates the base name first is not
+    found. Everywhere else a derived name comes before its base's.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not
@@ -4351,3 +4363,17 @@ clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
 - An autodata file that nothing reads is dropped by the link: list its object
   under force_active in config.yml (MapAnim's tail lbl_803EEE68 and
   CardCreditFlow's <vector> texts lbl_803EF4B4).
+
+## The "1.0f before 0.1f" pool order is shared by four challenge units (12-22, lane 2)
+
+CoinChallenge.cpp's open note (the target pool has 0.8 1 0.1 while Update
+loads 0.8, 0.1, then 1.0) is not one unit's oddity: ReverseChallenge.cpp
+(0x806D4F48), RivalRun.c and clCGameDK.cpp have the same input block and the
+same 0.8 1 0.1 head in their pools. With every `RCF(lbl_806D4Fxx)` in
+ReverseChallenge.cpp written as a literal, its whole pool (0x806D4F40..
+0x806D4F90, the autodata sdata2_806D4F48.c included) comes out right except
+those two. Also tried there: a float local for 1.0, `float accel = 1.0f`,
+`!(a >= 0.1f)`, and static inline helpers holding the 0.8 branch and the
+NokoNoko result. Fix it once and four trailing autodata pools can go.
+Note: ReverseChallenge's `3.141592f` (0x40490FD8) is the program's value, not
+a typo for 3.1415927f; literal_value_audit.py confirms it.
