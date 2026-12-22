@@ -3054,9 +3054,11 @@ sits in front of the first function's own constants is a dropped function.
   the weak std::sqrtf statics. clFlowBtPlease's pool (0x806D9F70) has the
   same 0, 1, 1/30, 30, double head (its Update's fade start and timer)
   but its Draw is generated first and our build makes clPlayerPlate's
-  1.0/0.0165 there; not landed. Stale build/GNLJ82/asm/game/*.s of
-  removed units (anon_801D286C, ranking_display, GpPleaseInit, ...) made
-  own_pool --list call these pools shared: delete them first.
+  1.0/0.0165 there; not landed. When checking by hand who reads a label,
+  grep only the .s of live units: build/GNLJ82/asm/game keeps the .s of
+  units removed since (anon_801D286C, ranking_display, GpPleaseInit, ...).
+  own_pool itself reads build/GNLJ82/obj of the units in splits.txt and is
+  not affected.
   clFlowEntryBT (0x806DACA8, not landed): 320, 240, 1.0 sit between Draw's
   6.0 and Update's literals although .text is Step, Draw, Update, dtor,
   ctor and the ctor's Sprite(…, 320, 240, 1, 1, 0, 1) would bring 0.0
