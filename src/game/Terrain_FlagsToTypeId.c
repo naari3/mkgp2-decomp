@@ -1,6 +1,7 @@
 /* ---- Terrain_FlagsToTypeId.c ---- */
 #include "game/types/RaceContextSlot.h"
 #include "game/types/TerrainTypeEntry.h"
+#include "game/clGame.h"
 
 TerrainTypeEntry g_terrainTypeTable[9] = {
     { 3, 1 },
@@ -13,8 +14,6 @@ TerrainTypeEntry g_terrainTypeTable[9] = {
     { 0x800, 1 },
     { 0x1000, 1 }
 };
-extern int g_cupId;
-extern int g_courseVariantIdx;
 
 void RaceContextSlot_Init(RaceContextSlot *slot)
 {
@@ -64,8 +63,6 @@ unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags)
  * Terrain traction and slip factors for a face's flags, 0x800A5284..0x800A5384.
  * One unit: the two functions share their float literals.
  */
-extern int g_cupId;
-extern int g_courseVariantIdx;
 
 static inline unsigned int Terrain_PatchHi(unsigned int flags)
 {

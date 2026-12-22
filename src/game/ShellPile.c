@@ -7,6 +7,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
 #include "game/MathLib.h"
+#include "game/clGame.h"
 
 /* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
 /* item kind 0x37 (ShellPile_data_8041EEC0) */
@@ -217,7 +218,6 @@ void ShellPilePiece_Tick(ItemObject *self)
  * its rest pose in the item's (or a named joint's) matrix and is flung away
  * from the item's center. Not used in game mode 2. */
 
-extern int g_gameMode;
 extern void ShellPilePiece_Tick(ItemObject *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *self);

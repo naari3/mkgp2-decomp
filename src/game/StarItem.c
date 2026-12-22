@@ -210,6 +210,7 @@ void StarItem_BoundToVictimTick(Item *, StarWork *);
 /* --- asm function bodies (.text order = fn address order) --- */
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/clGame.h"
 
 void StarItem_BoundToVictimTick(Item *item, StarWork *work)
 {
@@ -435,7 +436,6 @@ extern void Vec3_Scale(float, void *, void *);
 float Vec3_ToYaw();
 
 /* --- extern decls: sda21-referenced data --- */
-extern int g_ccClass;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */

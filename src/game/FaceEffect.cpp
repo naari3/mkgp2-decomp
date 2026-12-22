@@ -28,10 +28,6 @@ void SoundMgr_Stop(int id);
 void SoundMgr_PlaySE(int id);
 void *GetCourseScene3D(void);
 Mtx *CObj_GetProjMatrix_Cached(void *scene);
-extern int g_cupId;
-extern int g_roundIndex;
-extern int g_consecutiveWinsTier;
-extern unsigned char g_namCamFlag;
 }
 
 #include "game/types/PlayerData.h"
@@ -122,6 +118,7 @@ extern const float kGlowOffset[2] = {0.0f, 10.0f};
 #include "game/types/clFaceEffect.h"
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
+#include "game/clGame.h"
 
 static inline unsigned char TestBits(ItemEffectBus *st, unsigned long long mask) {
     unsigned char hit;

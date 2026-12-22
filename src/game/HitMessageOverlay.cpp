@@ -53,8 +53,6 @@ clFloatCounter *g_hitMessageSlideTween;
 clFloatCounter *g_hitMessageBlinkTween;
 int g_hitMessageEmblemRes;
 int g_hitMessageScaleIndex;
-extern int g_gameMode;
-extern unsigned char g_namCamFlag;
 
 extern int SoundMgr_PlaySE(int se);
 extern int FaceEffect_GetNameRes(int set, int character, int alt);
@@ -63,6 +61,7 @@ extern unsigned char FaceEffect_IsEmblemId__Fi(int line);
 extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
 #include "game/types/tween_set_order.h"
 #include "game/SpriteHandle.h"
+#include "game/clGame.h"
 void Tween_Set(clFloatCounter *t, int frames, float from, float to);
 float Tween_GetValue(clFloatCounter *t);
 }

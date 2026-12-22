@@ -1,6 +1,8 @@
 #ifndef GAME_CLGAME_H
 #define GAME_CLGAME_H
 
+#include "game/types/reg_args.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
@@ -29,7 +31,7 @@ unsigned char Input_IsItemButtonPressed(void *input);
 unsigned char IsRaceStarted(void);
 void IsTimerModeEnabled(void);
 void ItemUse_ResetAllKartUseSlots(void);
-u8 NameCheck_CardName(u16 *);
+unsigned char NameCheck_CardName(unsigned short *);
 void PlayerData_ResetForFlow(void);
 void ProcessSystemTick(int arg);
 void RaceFlow_ResetState_FullColdInit(void);
@@ -41,7 +43,7 @@ void RaceSlot_InitSlot(int, int, int, int, int);
 void RaceSlot_ResetAll(void);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 unsigned char *RankSlot_GetByIndex(int i);
-void SetCardVolumeFlagByte(u8);
+void SetCardVolumeFlagByte(unsigned char);
 void SetCourseParams(int course, int a, int b, int c);
 void SetCourseScene3D(void *scene);
 void SetKartVariant(int);
@@ -56,5 +58,44 @@ int VSMode_SeedRandomItemSequence(int, int, int);
 #ifdef __cplusplus
 }
 #endif
+
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+struct KartDriver;
+extern unsigned char g_allCupsComplete[3];
+extern unsigned char g_autoAccelerate;
+extern unsigned char g_cardHasUra;
+extern int g_ccClass;
+extern int g_characterId;
+extern int g_consecutiveWinsTier;
+extern int g_countdownPhase;
+extern int g_courseVariantIdx;
+extern int g_cupId;
+extern int g_currentSceneState;
+extern unsigned char g_finalLapCoinJumpEnabled;
+extern int g_gameMode;
+extern unsigned char g_gameOverReturned;
+extern int g_humanPlayerCount;
+extern unsigned char g_isCommHost;
+extern int g_itemChoiceMode;
+extern int g_kartStartSlot;
+extern int g_kartVariant;
+extern unsigned char g_lakituStartAnimDone;
+extern int g_localPcbRole;
+extern int g_longRoundFlag;
+extern unsigned char g_namCamFlag;
+extern unsigned char g_nonFirstFinishFlag;
+extern int g_pcbSlotMode;
+extern unsigned char g_playConfirmed;
+extern struct KartDriver *g_playerRenderObj;
+extern void *g_raceCamera;
+extern int g_raceCounter;
+extern unsigned char g_raceEnded;
+extern unsigned char g_rendererGateFlag;
+extern int g_reverseRoundFlag;
+extern int g_roundIndex;
+extern unsigned char g_roundItemChoices[3];
+extern int g_spawnedKartCount;
+extern unsigned int g_syncCupId;
 
 #endif /* GAME_CLGAME_H */

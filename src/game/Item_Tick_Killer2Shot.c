@@ -8,6 +8,7 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
+#include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
@@ -18,7 +19,6 @@ extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Effect_Res76_MatrixSource_Init(void);
 extern int ItemCollision_Check(ItemObject *self);
-extern int g_ccClass;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

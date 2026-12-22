@@ -1,12 +1,10 @@
+#include "game/clGame.h"
 /*
  * The course path data singleton @ 0x801DC510..0x801DC630: the empty path
  * debug draw, the path lookup for the current round, and the release and
  * lazy getter of the singleton (an Alloc(1) handle) that the lookup takes
  * as its owner.
  */
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
 extern void *g_courseData;
 /* The path given for a round outside the course table: one point. */
 int kDummyOnePointPath[8] = {

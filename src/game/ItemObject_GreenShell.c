@@ -6,6 +6,7 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
+#include "game/clGame.h"
 
 /* GreenShell_State1_Held (0x800EF2DC): held and flying states of the
  * green shell items (kinds 0x3D..0x3F). Sub-state 1 holds the shell in the
@@ -13,7 +14,6 @@
  * with a spin, bouncing off walls a few times and leaving the flying
  * state on a kart hit, a wall stop, a fall or a timeout. */
 
-extern int g_ccClass;
 #ifdef __MWERKS__
 extern void Item_BendVelocityByGroundProbe(void *vel, Vec pos, float yaw, float speed, float pitch);
 #else

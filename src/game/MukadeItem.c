@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/objview/item_state_private.h"
+#include "game/clGame.h"
 
 extern float AngleStepTowards_Shortest(float, float, float);
 extern float BuildOrientationFromYaw(float);
@@ -47,7 +48,6 @@ extern float KartCharacterParam_GetVfxBindHeightOffset();
 extern void KartDriver_TransformWorldToLocalY0();
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern float Vec3_ToYaw();
-extern int g_ccClass;
 extern const Vec3 g_mukadeBindOffset;
 extern const Vec3 g_mukadeBindRotation;
 extern void ItemObject_DecrementCategoryBudget();

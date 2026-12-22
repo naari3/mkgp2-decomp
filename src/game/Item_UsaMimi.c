@@ -6,6 +6,7 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
+#include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outY, int a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -167,7 +168,6 @@ extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, fl
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
-extern int g_ccClass;
 
 void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
 {

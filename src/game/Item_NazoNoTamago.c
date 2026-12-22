@@ -7,6 +7,7 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
@@ -31,7 +32,6 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
-extern int g_gameMode;
 extern int g_tamagoPickCursor;
 
 static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub)

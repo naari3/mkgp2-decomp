@@ -30,6 +30,15 @@ BUILTIN = {"void", "int", "char", "short", "long", "float", "double", "unsigned"
            "volatile", "struct", "union", "enum", "bool", "u8", "u16", "u32", "s8", "s16", "s32", "f32",
            "f64", "size_t", "BOOL"}
 
+# The SDK's integer typedefs (dolphin/types.h) spelled as the builtins they
+# name, so a header needs no include for them.
+SDK_TYPES = {"u8": "unsigned char", "s8": "signed char", "u16": "unsigned short", "s16": "short",
+             "u32": "unsigned long", "s32": "long", "f32": "float", "f64": "double", "BOOL": "int"}
+
+
+def builtin_types(s):
+    return re.sub(r"\b(u8|s8|u16|s16|u32|s32|f32|f64|BOOL)\b", lambda m: SDK_TYPES[m.group(1)], s)
+
 
 def text_ranges():
     out, cur = [], None
@@ -97,7 +106,8 @@ def file_scope_protos(f, lines):
 
 
 def normalize(decl):
-    d = re.sub(r'^\s*extern\s+("C"\s+)?', "", decl).strip()
+    d = builtin_types(decl)
+    d = re.sub(r'^\s*extern\s+("C"\s+)?', "", d).strip()
     d = re.sub(r"\s+", " ", d)
     return d
 

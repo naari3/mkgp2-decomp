@@ -10,6 +10,7 @@
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
+#include "game/clGame.h"
 
 extern void Effect_ExplosionPiece_Update(void);
 extern DrawEffect *DrawEffect_SpawnDirect(void *);
@@ -454,7 +455,6 @@ extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void
 
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern int g_ccClass;
 
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
 {

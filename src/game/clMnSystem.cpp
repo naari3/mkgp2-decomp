@@ -233,7 +233,6 @@ void clMnSystem::OnTaskDone(int st) {
 #include "game/types/clMnSetting.h"
 
 extern "C" {
-extern int g_localPcbRole;
 void clMnLabelManager_Draw(void);
 void ModelBank_Destroy(void);
 void ModelBank_GetInstance(void);
@@ -506,6 +505,7 @@ void clMnSystem01Single::Draw() {
 
 /* Same menuFactory machine for the battle menu. */
 #include "game/types/clMnSystem01Battle.h"
+#include "game/clGame.h"
 
 clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new clIntCounter), task(0), state(0) {
     clMnLabelManager_Load(0);

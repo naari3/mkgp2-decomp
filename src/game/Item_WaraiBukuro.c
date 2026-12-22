@@ -7,6 +7,7 @@
 #include "game/DrawEffectAccess.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
+#include "game/clGame.h"
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void VfxLaughInner_Tick(unsigned char *self);
@@ -422,7 +423,6 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 #endif
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
-extern int g_ccClass;
 
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
 {

@@ -36,8 +36,6 @@ extern void Backup_PublishShadowCopy_Inline(void);
 extern void ZoneTable_Destroy(void);
 extern void HSD_FObjForceLinearInterp(int);
 extern PlayerData g_playerData;
-extern int g_cupId;
-extern int g_gameMode;
 extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
@@ -80,6 +78,7 @@ int g_sceneTransitionTimer = -1;
 #include "game/types/clGameTimeAttack.h"
 #include "game/types/clGameSingle.h"
 #include "game/auto_ONKARTHIT_block.h"
+#include "game/clGame.h"
 
 class clGameMain : public clJobRunner {
 public:

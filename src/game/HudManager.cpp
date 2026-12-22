@@ -24,6 +24,7 @@
 #include "game/HudPartMask.h"
 #include "game/SpriteHandle.h"
 #include "game/BootDispatcher.h"
+#include "game/clGame.h"
 
 /* One bit per part slot, for DrawMasked; the race scenes combine them. */
 extern "C" const unsigned int g_hudPartMask0 = 0x1;
@@ -54,7 +55,6 @@ static inline clMrrDisp2 *AsMrrDisp2(void *p) { return dynamic_cast<clMrrDisp2 *
 static inline clCrsDisp *AsCrsDisp(void *p) { return dynamic_cast<clCrsDisp *>((clCDispInterface *)p); }
 
 extern "C" {
-extern int g_gameMode;
 bool FlowSceneList_Contains(FlowSceneList *list, unsigned int id);
 clMnTaskInterface *FlowSceneList_Find(FlowSceneList *list, unsigned int id);
 void TaskList_Add(FlowSceneList *list, void *task, int mode);
@@ -209,8 +209,6 @@ void HudManager::DrawAll() {
 #define HUD_PART_TIMER 6
 
 extern "C" {
-extern int g_countdownPhase;
-extern unsigned char g_raceEnded;
 
 void SoundMgr_PlaySE(int se);
 unsigned char SoundMgr_IsActive(int se);
@@ -568,7 +566,6 @@ void clMrrDisp2_Load(void);
 void clStartNum_Load(void);
 void clStartGo_Load(void);
 void clTitleDisp2_Load(void);
-extern int g_cupId;
 }
 
 struct HUDListBase {

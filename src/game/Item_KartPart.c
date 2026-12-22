@@ -6,6 +6,7 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
@@ -43,7 +44,6 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
-extern int g_ccClass;
 
 typedef struct BurstIdx {
     unsigned char v[3][6];

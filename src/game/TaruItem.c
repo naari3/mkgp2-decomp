@@ -5,6 +5,7 @@
 #include "game/TaruItemDispatch25Private.h"
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
+#include "game/clGame.h"
 
 /* TaruItem_OnGroundDriftTick_25 (0x800E9E94): the barrel rolling loose on
  * the ground.  After an optional linger time (none for kind 5) it fades out
@@ -36,7 +37,6 @@ typedef struct TaruTimers {
 } TaruTimers;
 
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
-extern int g_ccClass;
 
 extern void Item_AccelClampVelocity(void *, float accel, float maxv);
 extern float BuildOrientationFromYaw(float yaw);

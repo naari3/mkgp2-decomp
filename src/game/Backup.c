@@ -20,6 +20,7 @@
  * (0x80310DE0..0x803114C0), as in every unit that includes it. */
 #include "game/speed_curves.h"
 #include "game/BootDispatcher.h"
+#include "game/clGame.h"
 
 /* Each cabinet's own address and the address of its peer. */
 PcbIpEntry g_pcbIpTable[4] = {
@@ -34,10 +35,6 @@ extern unsigned int AcSock_InetAddr(const char *ip);
 
 typedef unsigned short wchar;
 
-extern int g_ccClass;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
 /* The unit's small zero data, 0x806D1110..0x806D1130. A C unit emits these
  * tentative definitions in reverse, so the highest address comes first. */
 int g_taLastInsertedRank; /* last inserted rank */

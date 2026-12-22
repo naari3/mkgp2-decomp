@@ -18,6 +18,7 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
+#include "game/clGame.h"
 
 /* --- extern decls: callees --- */
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
@@ -67,7 +68,6 @@ extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
 /* --- extern decls: sdata2 float tuning bank --- */
 
 /* --- extern decls: other data --- */
-extern int g_ccClass;
 extern const char g_goroEggJointName[]; /* "item_goro_egg" joint name */
 extern const char g_goroEggShardJointName[]; /* "item_goro_egg_hahen" joint name */
 

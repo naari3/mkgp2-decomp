@@ -2,8 +2,6 @@
 #include "game/FadeLogo.h"
 
 extern "C" {
-extern int g_countdownPhase;
-extern int g_gameMode;
 int Fraction_GetDigit(int value, int digit);
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);
@@ -36,6 +34,7 @@ static const CountPos countPos[2][6] = {
 
 #include "game/types/clCoinDisp.h"
 #include "game/SpriteHandle.h"
+#include "game/clGame.h"
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)

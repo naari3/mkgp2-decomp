@@ -134,7 +134,6 @@ extern void WeatherSystem_Init();
 extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
 extern unsigned int ResCtrl_Init[];
-extern unsigned int __vt__7clCGame[];
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameDKCoin[];
 extern void __dt__15clCGameCoinBaseFv();

@@ -44,10 +44,6 @@ struct FireFuncs {
 };
 
 extern "C" {
-extern int g_gameMode;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
-extern KartDriver *g_playerRenderObj;
 extern float g_randTable48[48];
 void __assert(const char *file, int line, const char *cond);
 HSD_JObj *LinkedNode_GetField10_OrFallback(clNormal3D *m, int idx);
@@ -125,6 +121,7 @@ static inline bool InRect(float x, float z, const float *r) {
 #pragma explicit_zero_data on
 #include "src/game/clDNBress_anim.inc"
 #include "game/auto_ONKARTHIT_block.h"
+#include "game/clGame.h"
 /* After the animation tables: second in .sdata2, behind kYIA_waterfall_Names. */
 extern "C" const int lbl_806DB3E8[2] = {55, 10};
 

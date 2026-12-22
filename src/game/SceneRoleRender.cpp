@@ -3,6 +3,7 @@
 #include "game/types/clSceneInterface.h"
 #include "game/types/reg_args.h"
 #include "game/RankLog.h"
+#include "game/clGame.h"
 
 struct clRsContinue00 : clSceneInterface {
     virtual ~clRsContinue00();
@@ -27,7 +28,6 @@ void HSD_StateInvalidate(unsigned int);
 void ItemDisplay_Start(ItemDisplay *, int);
 void CardSession_AbortForService();
 void CardSession_Start(int);
-extern int g_gameMode;
 void SetSyncTarget(int);
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();

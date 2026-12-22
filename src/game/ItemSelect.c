@@ -14,8 +14,6 @@ int g_multiItemByCount[39] = {
     299, 79, 300, 301, 62, 302, 303
 };
 
-extern int g_gameMode;
-extern unsigned char g_isCommHost;
 extern int BattleRoulette_TickAndGetCounter(void);
 extern void KartItem_CancelAndQueueDefault(KartDriver *kart);
 extern void ItemSelectChildSprite_OnRouletteStart(void *hud);
@@ -305,8 +303,8 @@ C_REGION_BEGIN
 /* Slot helpers and lifecycle. The slot count depends on g_itemChoiceMode:
  * 4 slots when it is 1, 6 otherwise. For the player's roulette (playSE == 1)
  * the item button lights of the cabinet are cleared through the StrPcb. */
-extern int g_itemChoiceMode;
 #include "game/types/BackupData.h"
+#include "game/clGame.h"
 extern BackupData g_backupData;
 
 /* StrPcb-side helpers (renamed in Ghidra; not yet promoted in symbols.txt) */

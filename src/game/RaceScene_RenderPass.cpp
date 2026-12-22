@@ -70,6 +70,7 @@ extern "C" {
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
+#include "game/HitMessageOverlay.h"
 
 extern "C" {
 
@@ -232,7 +233,6 @@ Vec g_raceCamEye;
 Vec g_raceCamInterest;
 extern unsigned char g_rendererGateFlag;
 extern unsigned char g_nonFirstFinishFlag;
-extern unsigned char g_hitMessageEnabled;
 extern unsigned char g_ezTopUseMenuSystem;
 
 unsigned char ItemShowcase_Update(void *overlay);

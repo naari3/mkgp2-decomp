@@ -621,6 +621,7 @@ struct VsCarObject {
 };
 #include "game/types/clInputInterface.h"
 #include "game/RankLog.h"
+#include "game/HitMessageOverlay.h"
 extern "C" {
 extern int g_currentSceneState;
 extern unsigned char g_isCommHost;
@@ -651,7 +652,6 @@ extern float g_bestLapTime;
 extern float g_totalRaceTime;
 extern unsigned char g_finalLapBannerShown;
 extern int g_raceResultCode;
-extern unsigned char g_hitMessageEnabled;
 extern int g_vsKartSlot;
 extern int g_vsFramesSinceFinish;
 extern unsigned char g_lakituStartAnimDone;

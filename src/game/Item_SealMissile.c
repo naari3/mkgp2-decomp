@@ -7,6 +7,7 @@
 #include "game/speed_curves.h"
 #include "game/ItemEffectBus.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 typedef struct JointNames {
     char n[3][0x40];
@@ -678,7 +679,6 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 #endif
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
-extern int g_ccClass;
 
 void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
 {

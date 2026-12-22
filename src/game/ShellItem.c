@@ -19,6 +19,7 @@
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
@@ -75,7 +76,6 @@ static inline int Item_OrbitAnchorKart_Reordered(float k1, float k2, void *self,
 /* --- extern decls: sdata2 float tuning bank --- */
 
 /* --- extern decls: other data --- */
-extern int g_ccClass;
 static const Vec sZeroVec = { 0.0f, 0.0f, 0.0f };
 
 static inline void ShellItem_Fall(float *v, float g)

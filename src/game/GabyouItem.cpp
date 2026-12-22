@@ -7,6 +7,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/Vec3.h"
 #include "game/KartItem.h"
+#include "game/clGame.h"
 typedef Vec3 GabyouReturnVec;
 struct GabyouReturnMatrix { float m[16]; };
 struct GabyouReturnTable { float value[11]; };
@@ -79,7 +80,6 @@ struct FlightEffect {
     unsigned char padD0[0x4C]; void *target;
 };
 extern "C" {
-extern int g_ccClass;
 #ifdef __MWERKS__
 void Item_BendVelocityByGroundProbe(FlightVec *,FlightVec,float,float,float);
 #else
