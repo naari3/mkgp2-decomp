@@ -82,7 +82,7 @@ const float kCountdownDigitOffsets[2][2] = {
     { -16.0f, 2.0f },
     { 14.0f, 2.0f }
 };
-extern int g_ccClass;
+#include "game/clGame.h"
 void HSD_StateInvalidate(int);
 void LObjList_ApplyForCObj(void *);
 void CObj_DebugVizPathFlush(void *);

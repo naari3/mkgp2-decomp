@@ -31,7 +31,7 @@ extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
-extern int g_ccClass;
+#include "game/clGame.h"
 
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void Vec3_Copy(void *dst, void *src);

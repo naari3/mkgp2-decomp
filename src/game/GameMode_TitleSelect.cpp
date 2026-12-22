@@ -27,7 +27,7 @@ extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 extern InputState *g_pInputState;
-extern int g_characterId;
+#include "game/clGame.h"
 }
 
 static inline InputState *input_state(void)

@@ -110,7 +110,7 @@ extern const float lbl_806DAF1C;
 extern const float lbl_806DAF20;
 extern const float lbl_806DAF24;
 extern const float lbl_806DAF28;
-extern int g_cupId;
+#include "game/clGame.h"
 unsigned char IsCardValid(void);
 void PreloadResource(int res);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);

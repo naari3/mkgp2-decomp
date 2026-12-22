@@ -12,8 +12,7 @@
 #include "game/types/Vec2.h"
 
 extern "C" {
-extern int g_countdownPhase;
-extern int g_gameMode;
+#include "game/clGame.h"
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);
 void SpriteHandle_SetActiveFlag(int sprite, int active);

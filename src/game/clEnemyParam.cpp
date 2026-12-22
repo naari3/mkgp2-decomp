@@ -43,10 +43,7 @@ extern "C" {
 
 #include "game/types/PathVariantEntry.h"
 
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_ccClass;
-extern int g_roundIndex;
+#include "game/clGame.h"
 extern int g_PathVariantTableCount;
 extern PathVariantEntry g_PathVariantTable[];
 extern float PseudoRandom_Next(void);
@@ -106,10 +103,6 @@ float GroupBonusRule_GetRadius(int idx) {
     return g_groupBonusRules[idx].radius;
 }
 
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_ccClass;
-extern int g_roundIndex;
 extern int g_groupBonusRuleCount;
 
 static inline unsigned char PathCond_Matches(PathCond c) {
@@ -277,7 +270,6 @@ typedef struct AILapRule {
     float bonus;
 } AILapRule;
 #include "game/AI_CalcLapSpeedBonus_pool.h"
-extern int g_raceCounter;
 extern int g_roundIndex, g_cupId, g_gameMode, g_ccClass;
 static inline unsigned char FindBonus(signed char cc, const AILapRule *table, signed char round,
                                      int kart, signed char laps, int difference, signed char rank, float *bonus) {
@@ -455,7 +447,6 @@ typedef struct CourseTuning {
     int value2;
 } CourseTuning;
 
-extern unsigned char g_nonFirstFinishFlag;
 
 static inline int CourseTuning_Index(void) {
     int cup = g_cupId;
@@ -575,10 +566,6 @@ extern "C" AISingleton *clEnemyParam4Player_Get(void) {
 }
 
 extern "C" {
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_ccClass;
-extern int g_roundIndex;
 
 #include "game/types/EnemyItemListEntry.h"
 
@@ -623,8 +610,6 @@ typedef struct KartTuningEntry {
 
 #include "game/types/ItemList.h"
 
-extern int g_gameMode;
-extern int g_ccClass;
 extern ItemList g_aiItemLists[];
 
 /* this TU owns .data 0x8049D030..0x804E21B0 (generated from the dtk asm) */

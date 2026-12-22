@@ -258,7 +258,7 @@ typedef float Mtx[3][4];
 #include "game/types/RoundResult.h"
 
 extern unsigned char g_coinChallengeBonusPending[8];
-extern unsigned char g_raceEnded;
+#include "game/clGame.h"
 int g_coinsCollectedBySlot[4];
 extern float g_randTable64[64];
 extern float g_randTable48[48];

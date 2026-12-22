@@ -320,7 +320,7 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern float Vec3_ToPitch(void *v);
 extern float Vec3_ToYaw(void *v);
 
-extern int g_ccClass;
+#include "game/clGame.h"
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */
 char g_bananaTripleJointNames[5][3][0x40] = {

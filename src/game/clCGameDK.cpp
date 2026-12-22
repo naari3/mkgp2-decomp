@@ -54,13 +54,9 @@ struct CarObject; struct LakituStart; struct CourseEnvironment; struct clCamera;
 
 extern "C" {
 
-extern int g_characterId;
-extern unsigned char g_lakituStartAnimDone;
-extern void *g_raceCamera;
-extern unsigned char g_raceEnded;
+#include "game/clGame.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern int g_pcbSlotMode;
 
 void DrawManager_GetOrCreate(void);
 void SetResourceLoadingFlag(int on);
@@ -239,7 +235,6 @@ struct IconSet {
 };
 
 extern "C" {
-extern unsigned char g_autoAccelerate;
 Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();

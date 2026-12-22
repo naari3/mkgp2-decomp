@@ -149,11 +149,9 @@ extern void HudManager_ShowChallengeResult(void *hud, int goal, int text, int fl
 extern void HudManager_SetSpeedPercent(void *hud, float v);
 extern void HudManager_SetKartSpeed(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float t);
-extern unsigned char g_lakituStartAnimDone;
-extern unsigned char g_raceEnded;
+#include "game/clGame.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern unsigned char g_autoAccelerate;
 extern const float lbl_806D72A4;
 extern const float lbl_806D72B0;
 extern const float lbl_806D72B4;
@@ -185,15 +183,12 @@ extern void clRom_PurgeAll();
 void __dt__7clCGameFv(void *p, int flag);
 void SuikaBallObj_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
-extern void *g_raceCamera;
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 extern const float lbl_806D72FC;
 extern const float lbl_806D72F8;
 extern const float lbl_806D7300;
 extern const float lbl_806D7304;
-extern int g_characterId;
-extern int g_pcbSlotMode;
 void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);

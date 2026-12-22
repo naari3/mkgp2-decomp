@@ -31,7 +31,7 @@ extern "C" {
 #include "game/types/KartDriver.h"
 
 
-extern int g_gameMode;
+#include "game/clGame.h"
 extern int GetDisplayBufferIndex(void);
 
 unsigned char g_titleResultDetermined;
@@ -74,9 +74,6 @@ extern int g_technicalTitleGrade;
 extern int g_raceResult;
 extern int g_prevRaceResult;
 extern int g_prevPrevRaceResult;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
 extern int g_titleRoundRank;
 extern float g_titleRoundTime;
 extern int g_playCount;
@@ -328,7 +325,6 @@ extern TitleCheckFn g_otherModeTitleChecks[1];
 unsigned char TitleCheck_AlwaysFalse(void);
 TitleCheckFn g_bonusCupTitleChecks[1] = { TitleCheck_AlwaysFalse };
 TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
-extern int g_characterId;
 extern unsigned char PlayerData_HasReachedRound(PlayerData *p, int a, int b, int c);
 extern unsigned char PlayerData_IsCupCleared150(PlayerData *p, int a, int b);
 int DetermineNameId(int score, int chara);
@@ -339,9 +335,6 @@ extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td);
 extern void MemoryManager_TimedFree(void *p);
 extern void *TaRecord_GetEntry_Indexed(int a, int b, int c, int d, int e);
 extern int wcscmp(const void *a, const void *b);
-extern int g_roundIndex;
-extern int g_ccClass;
-extern int g_consecutiveWinsTier;
 
 void RankLog_InitStartRace(void *self);
 int DateTitle_GetMonthSeasonIndex(void);
@@ -488,7 +481,6 @@ static inline int CupSlot(int cup)
 
 extern int g_coinsCollectedBySlot[4];
 extern int *clItemboxCheck_Get(void);
-extern int g_kartVariant;
 extern int GetCoinMilage(PlayerData *p);
 extern signed char PlayerData_GetStreak(PlayerData *p);
 
@@ -558,7 +550,6 @@ static inline int TargetScore(void)
 
 #include "game/types/KartDriver.h"
 
-extern unsigned char g_raceEnded;
 extern int g_rankLogPrevAir;  /* previous air state */
 extern int g_airStateFrames;  /* frames since air-state change, -1 = unset */
 extern int g_rankLogStandstillFrames;  /* current standstill frames */
