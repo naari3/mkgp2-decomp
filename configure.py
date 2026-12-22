@@ -809,7 +809,7 @@ config.libs = [
             Object(Matching, "game/ItemObject_OnchiSpeaker.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/BananaTriple.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/PCBCheck.c", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"], extab_padding=b""),
-            Object(Matching, "game/CardCreate_Page.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-i include/libc"]),
+            Object(Matching, "game/CardCreate_Page.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto", "-i include/libc"]),
             Object(Matching, "game/BananaField.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/DVDLoad.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TransitionEffect.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i include/libc", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),

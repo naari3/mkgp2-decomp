@@ -499,9 +499,6 @@ game/TransparentDraw.c:
 	.text       start:0x80065990 end:0x8006609C
 	.sdata2     start:0x806D2C68 end:0x806D2C70
 
-game/autodata/sdata2_806D2C70.c:
-	.sdata2     start:0x806D2C70 end:0x806D2EA0
-
 game/SceneDrawList.cpp:
 	extab       start:0x800080C8 end:0x800080F0
 	extabindex  start:0x80020FA8 end:0x80020FCC
@@ -519,6 +516,7 @@ game/CardCreate_Page.cpp:
 	.data       start:0x803FBF80 end:0x803FDF28
 	.sdata      start:0x806CEF28 end:0x806CEF58
 	.sbss       start:0x806D1100 end:0x806D1110
+	.sdata2     start:0x806D2C70 end:0x806D2EA0
 
 game/clMenuInput.cpp:
 	extab       start:0x800082A0 end:0x800082D8

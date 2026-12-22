@@ -3020,6 +3020,27 @@ sits in front of the first function's own constants is a dropped function.
   and speed_curves.h keep the pool, but FlashFadeOverlay then reads
   sSharedUnusedVecs off its own symbol (+0, +4, ...) instead of the pool
   base (+0x80, ...): 18 lines.
+- CardCreate_Page.cpp is a `-inline deferred,noauto` file (lane 2, 12-22
+  evening). Its .sdata2 pool (0x806D2C70..0x806D2EA0) opens with the data
+  tables' strings, then MIRROR/PHOTO and the {5, 0} pair (CameraTest and
+  SpeakerTest locals), then the day and model names (ClockSetting and
+  SystemInfo locals), and only then the code literals from ErrorDisplay on.
+  Local initialiser templates are made at parse time in deferred mode and
+  the code literals at generation, so this is the parse order of a source
+  written last function first. With the functions moved to the end in
+  reverse order (prototypes left in place, each C function in its own
+  `#pragma cplusplus off` + C_REGION), the four templates are plain local
+  initialisers again, the pool is the unit's own and all 90 labels are
+  literals; the .rodata day/variant templates come before the RTTI names
+  as in the target, the clTestMode base list before the jump tables
+  (tools/data_order.json no longer lists the unit), and the named RTTI
+  copies are gone. As named file-scope copies the templates had kept the
+  pool order but SpeakerTest's copy was scheduled above `stmw`. The status
+  line "   %02d ..." still needs a FAKEMATCH: under deferred a static is
+  placed at parse time, ahead of every code literal, so a never-called
+  routine right after ErrorDisplay prints it (the linker drops it, its
+  extab entry too). Remapping the json: extab keys by owning function
+  (extabindex relocations), .data objects by size and order.
 - CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
   CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
   debug strings off the unit's first .rodata object (+0x2228), and the
