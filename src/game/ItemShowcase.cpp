@@ -30,18 +30,6 @@ void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
 void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
-void clCSModel_SetAlpha(clCSModel *m, float alpha);
-void clCSModel_SetColor(clCSModel *m, float r, float g, float b, float alpha);
-void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
-void clCSModel_SetScale(clCSModel *m, float x, float y, float z);
-void clCSModel_SetPos(clCSModel *m, float x, float y, float z);
-void clCSModel_SetScreenPos(clCSModel *m, float x, float y);
-void clCSModel_SetScreenScale(clCSModel *m, float a, float b);
-void PreviewModel_RenderLayer(int layer);
-void PreviewModel_RenderAll(void);
-void PreviewModel_Queue(clCSModel *m, int layer);
-void PreviewModel_FreeLists(void);
-void PreviewModel_InitLists(void);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
 void ItemTrio_Update(ShowShellA *s);
@@ -57,6 +45,7 @@ void CSAnim_Append(ShowAnim *a, ShowAnim *next);
 
 #include "game/types/ItemShowcase.h"
 #include "game/SpriteHandle.h"
+#include "game/KartPreview.h"
 
 ItemShowcase::~ItemShowcase() {
     if (model != 0) {
@@ -163,18 +152,6 @@ void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
 void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
-void clCSModel_SetAlpha(clCSModel *m, float alpha);
-void clCSModel_SetColor(clCSModel *m, float r, float g, float b, float alpha);
-void clCSModel_SetRotation(clCSModel *m, float x, float y, float z);
-void clCSModel_SetScale(clCSModel *m, float x, float y, float z);
-void clCSModel_SetPos(clCSModel *m, float x, float y, float z);
-void clCSModel_SetScreenPos(clCSModel *m, float x, float y);
-void clCSModel_SetScreenScale(clCSModel *m, float a, float b);
-void PreviewModel_RenderLayer(int layer);
-void PreviewModel_RenderAll(void);
-void PreviewModel_Queue(clCSModel *m, int layer);
-void PreviewModel_FreeLists(void);
-void PreviewModel_InitLists(void);
 ShowXform *Item_GetDisplayXform(int item);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
