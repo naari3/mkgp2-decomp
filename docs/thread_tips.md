@@ -4059,6 +4059,18 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   Signs to look for elsewhere: a function that directly follows its only
   caller may be an inline member; a base destructor directly behind a
   constructor whose members can throw is an inline one.
+- clEzMenu, third round (12-22, after the three solved units): still open.
+  - a dropped weak table leaves its bytes as zeros IN PLACE here (measured:
+    with the weak clCounterInterface table between the two others the
+    linked image has 12 zero bytes there), so the target's zeros behind
+    clIntCounter's table do say the base table is emitted last. (In
+    clTimeupDisp the weak clYTaskInterface / clCTaskInterface copies vanish
+    without a trace; why the two cases differ is not known.)
+  - the constructor variant (tables right, names clIntCounter before
+    clCounterInterface) gives the same order under 1.2.5n to 2.7.
+  - nothing in the target unit names the counter records except the two
+    tables (no dynamic_cast), so what allocates the base name first is not
+    found. Everywhere else a derived name comes before its base's.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not
