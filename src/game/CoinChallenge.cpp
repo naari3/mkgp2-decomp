@@ -97,7 +97,6 @@ void Fog_UpdateFromCourseScene3D();
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 void CoinSystem_TimedUpdate();
-int Clamp_Int(int, int, int);
 void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
 int CObj_GetEyePosition(void *, Vec3 *);
@@ -204,6 +203,7 @@ extern const float g_coinChallengeHudPos[18] = {
 
 #include "game/FlowScene.h"
 #include "game/KartItem.h"
+#include "game/StrPcbDevice.h"
 extern "C" {
 void PreloadResource(int res);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);

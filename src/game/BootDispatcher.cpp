@@ -46,7 +46,6 @@ void JvsInput_SetSteeringCalibration(int);
 void JvsInput_SetAccelCalibration(int);
 void JvsInput_SetBrakeCalibration(int);
 void *StrPcb_GetInstance();
-void StrPcb_SetPositionTarget(void *, short);
 void StrPcb_SetIntensityMode(void *, int);
 void ClSound_InitSoundSystem();
 void clSound_setSystemVolume(unsigned char);
@@ -488,6 +487,7 @@ extern "C" void Game_Shutdown(void)
 #pragma cplusplus off
 #include "game/types/c_region.h"
 #include "game/SpriteHandle.h"
+#include "game/StrPcbDevice.h"
 C_REGION_BEGIN
 static inline int BootOptionDisabled(unsigned char option) {
     return option == 0;
