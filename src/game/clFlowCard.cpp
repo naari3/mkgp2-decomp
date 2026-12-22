@@ -103,7 +103,8 @@ extern const float lbl_806D9ADC;
 extern const float lbl_806D9AE0;
 extern const float lbl_806D9AE8;
 extern const float lbl_806D9AEC;
-/* CardEntry's caption layout per language: [0] English, [1] Japanese. */
+/* CardEntry's caption layout per language, indexed by isJapanese(), which
+ * is 0 in this Japanese build: [0] Japanese, [1] English. */
 extern const float g_cardEntryCaptionScale[2];
 extern const float g_cardEntryCaptionX[2];
 extern const float g_cardEntryCaptionSpacing[2];
@@ -922,7 +923,7 @@ extern const char lbl_806D99CC[];
 extern const char lbl_806D99D4[];
 extern const char lbl_806D99DC[];
 extern const char lbl_806D99E4[];
-const unsigned short *g_defaultCharaNamesEn[13] = {
+const unsigned short *g_defaultCharaNamesJa[13] = {
     (const unsigned short *)lbl_806D99B4,
     (const unsigned short *)&clFlowCard_rodata_80399D78,
     (const unsigned short *)lbl_806D99BC,
@@ -937,7 +938,7 @@ const unsigned short *g_defaultCharaNamesEn[13] = {
     (const unsigned short *)&clFlowCard_rodata_80399DCC,
     (const unsigned short *)&clFlowCard_rodata_80399DD8,
 };
-const unsigned short *g_defaultCharaNamesJp[13] = {
+const unsigned short *g_defaultCharaNamesEn[13] = {
     (const unsigned short *)&clFlowCard_rodata_80399DE4,
     (const unsigned short *)&clFlowCard_rodata_80399DF0,
     (const unsigned short *)&clFlowCard_rodata_80399DFC,
@@ -1932,7 +1933,7 @@ void NameEntry::Commit() {
     if (n >= 5) {
         DebugPrintf("NameCheck %s\n", "name_entry.hpp");
         int chr = g_characterId;
-        CopyCardWide(buf, isJapanese() == 0 ? g_defaultCharaNamesEn[chr] : g_defaultCharaNamesJp[chr], 5);
+        CopyCardWide(buf, isJapanese() == 0 ? g_defaultCharaNamesJa[chr] : g_defaultCharaNamesEn[chr], 5);
         for (int i = 0; i < 5; i++) {
             name.Back();
         }
