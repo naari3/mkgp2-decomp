@@ -5,7 +5,7 @@
 #include "game/types/clRaceCountNum.h"
 
 extern "C" {
-extern const int lbl_803C3E50[6] = {2846, 2846, 2847, 2848, 2849, 2850};
+extern const int kRaceCountNumResIds[6] = {2846, 2846, 2847, 2848, 2849, 2850};
 void PreloadResource(int res);
 void ReleaseResource(int res);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
@@ -72,7 +72,7 @@ void clRaceCountNum::Update() {
     ResCtrl rc;
     unsigned int c = alpha.p->Value() | 0xFFFFFF00;
     float s = scale.p->Value();
-    rc.resId = lbl_803C3E50[kind];
+    rc.resId = kRaceCountNumResIds[kind];
     rc.Show(320.0f, 160.0f, 1.0f);
     rc.SetColor(c);
     rc.SetScale(s);

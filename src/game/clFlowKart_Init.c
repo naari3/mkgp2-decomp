@@ -20,8 +20,8 @@ extern "C" {
 /* tables used by other clFlowKart functions */
 #include "game/speed_curves.h"
 /* coin mileage for the first enhancement level per character */
-extern const int lbl_8039E904[13];
-const int lbl_8039E904[13] = {
+extern const int g_kartEnhancedFirstLevelMileage[13];
+const int g_kartEnhancedFirstLevelMileage[13] = {
     0x0000001E, 0x000005BE, 0x000004CE,
     0x00000096, 0x000002EE, 0x00000546, 0x0000010E, 0x00000276, 0x000003DE,
     0x00000186, 0x00000456, 0x000001FE, 0x00000366,
@@ -34,8 +34,8 @@ const int g_kartEnhancedUnlockThreshold[13] = {
     0x0000097E,
 };
 /* texture index per character */
-extern const int lbl_8039E96C[13];
-const int lbl_8039E96C[13] = {
+extern const int g_characterKartTextureIndex[13];
+const int g_characterKartTextureIndex[13] = {
     0x00000002, 0x00000002, 0x00000003, 0x00000001, 0x00000003, 0x00000000,
     0x00000003, 0x00000001, 0x00000002, 0x00000000, 0x00000001, 0x00000002,
     0x00000000,
@@ -157,7 +157,7 @@ clFlowKart::clFlowKart() {
     FlowTimer_Set((-1.0f));
     FlowGuide_Open(0x1ae2);
     texture = new TextManager;
-    TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(lbl_8039E96C, g_characterId) + 0x95, -1));
+    TexMgr_SetTexture(texture, GetTextureByIdAndLang(indexed_value(g_characterKartTextureIndex, g_characterId) + 0x95, -1));
     TexMgr_SetPos(texture, 80.0f, 347.0f);
     texture->advance = !isJapanese() ? (-2.0f) : (-2.5f);
     resource.resId = 0x1d5c;
@@ -423,7 +423,7 @@ void clFlowKart::UpdateDisplay(int kart) {
     int level = 0;
     FKParams params;
     if (selection >= 1) {
-        if (GetCoinMilage(&g_playerData) >= lbl_8039E904[kart]) level = 1;
+        if (GetCoinMilage(&g_playerData) >= g_kartEnhancedFirstLevelMileage[kart]) level = 1;
         if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) level = 2;
         if (!IsCardValid()) level = 1;
     }

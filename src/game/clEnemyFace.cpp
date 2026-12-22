@@ -13,7 +13,7 @@ void *g_tireSpriteTluts[2] = { 0, 0 };
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
-extern const float lbl_803DA680[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
+extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
 extern const char lbl_803DA6A0[0x20] = "Start LoadEffect - tire sprite\n";
 extern const char lbl_803DA6C0[0x1E] = "End LoadEffect - tire sprite\n";
 
@@ -392,7 +392,7 @@ static inline void TireTexCoord(float u, float v) {
 }
 
 static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, float v) {
-    const float *uv = lbl_803DA680;
+    const float *uv = kEnemyFaceUVs;
     /* fakematch (permuter): one cursor keeps all three position arrays on
      * the same base register. Reversing the second V addition gives both
      * texture stages the same rounded result in f0.

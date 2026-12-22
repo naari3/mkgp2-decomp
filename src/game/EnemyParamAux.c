@@ -12,10 +12,10 @@ void *g_enemyParamAux;
 
 /* Constant getters of the enemy parameters. The slip scale (60, a percent)
  * scales the AI kart's drift slip in clEnemyRunInterface. */
-extern char AI_CalcLapSpeedBonus_rodata_803A01C8[];
+extern char kAIKartSpeedScales[];
 
 float EnemyParam_GetSlipScalePercent(void) { return 60.0f; }
-void *EnemyParam_GetKartSpeedScales(void) { return AI_CalcLapSpeedBonus_rodata_803A01C8; }
+void *EnemyParam_GetKartSpeedScales(void) { return kAIKartSpeedScales; }
 int EnemyParam_GetStartPhaseSeconds(void) { return 4; }
 int PathFollower_GetCooldown2Seconds(void) { return 5; }
 int PathFollower_GetCooldownSeconds(void) { return 5; }
