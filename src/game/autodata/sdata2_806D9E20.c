@@ -7,14 +7,14 @@
 
 extern void SoundHeap_Free();
 extern void SoundHeap_Alloc();
-extern char clFlowCard_rodata_80399F28[];
-extern char clFlowCard_rodata_80399FA0[];
-extern char clFlowCard_rodata_8039A018[];
-extern char clFlowCard_rodata_8039A090[];
-extern char clFlowCard_rodata_8039A108[];
-extern char clFlowCard_rodata_8039A180[];
-extern char clFlowCard_rodata_8039A1F8[];
-extern char clFlowCard_rodata_8039A270[];
+extern char g_flowCardKeysHiragana[];
+extern char g_flowCardKeysHiraganaDakuten[];
+extern char g_flowCardKeysHiraganaHandakuten[];
+extern char g_flowCardKeysKatakana[];
+extern char g_flowCardKeysKatakanaDakuten[];
+extern char g_flowCardKeysKatakanaHandakuten[];
+extern char g_flowCardKeysUpper[];
+extern char g_flowCardKeysLower[];
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */

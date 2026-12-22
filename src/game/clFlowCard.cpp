@@ -693,14 +693,14 @@ extern "C" const KeyGroup NameEntry_ctor_rodata_80399E9C[5] = {
     { { { 395, 388, 0x1909 }, { 395, 388, 0x190A } }, { 395, 388 }, 0x1910, { 8, 9, 10, 100 } },
     { { { 521, 388, 0x190B }, { 521, 388, 0x190C } }, { 521, 388 }, 0x1911, { 11, 12, 13, 14 } }
 };
-extern "C" const char clFlowCard_rodata_80399F28[120] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
-extern "C" const char clFlowCard_rodata_80399FA0[120] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char clFlowCard_rodata_8039A018[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char clFlowCard_rodata_8039A090[120] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
-extern "C" const char clFlowCard_rodata_8039A108[120] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char clFlowCard_rodata_8039A180[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
-extern "C" const char clFlowCard_rodata_8039A1F8[120] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
-extern "C" const char clFlowCard_rodata_8039A270[120] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+extern "C" const char g_flowCardKeysHiragana[120] = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよ゛°らりるれろわをんっ　ぁぃぅぇぉゃゅょー";
+extern "C" const char g_flowCardKeysHiraganaDakuten[120] = "　　　　　がぎぐげござじずぜぞだぢづでど　　　　　ばびぶべぼ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_flowCardKeysHiraganaHandakuten[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　ぱぴぷぺぽ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_flowCardKeysKatakana[120] = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨ゛°ラリルレロワヲンッ　ァィゥェォャュョー";
+extern "C" const char g_flowCardKeysKatakanaDakuten[120] = "　　　　　ガギグゲゴザジズゼゾダヂヅデド　　　　　バビブベボ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_flowCardKeysKatakanaHandakuten[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
+extern "C" const char g_flowCardKeysUpper[120] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
+extern "C" const char g_flowCardKeysLower[120] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
 /* element type read off the values (all small integers), not from code */
 extern "C" const int clFlowCard_Draw_rodata_8039A2E8[6] = {
     6261, 244, 450, 6260, 400, 450
@@ -1041,14 +1041,14 @@ inline void NameEntry::MoveKeys(int &vert, int &c, int &r, bool &wrap) {
 
 /* Initialize the shared keyboard tables before the card flow starts. */
 extern "C" {
-extern const unsigned short *const lbl_806D99EC;
-extern const unsigned short *const lbl_806D99F0;
-extern const unsigned short *const lbl_806D99F4;
-extern const unsigned short *const lbl_806D99F8;
-extern const unsigned short *const lbl_806D99FC;
-extern const unsigned short *const lbl_806D9A00;
-extern const unsigned short *const lbl_806D9A04;
-extern const unsigned short *const lbl_806D9A08;
+extern const unsigned short *const g_flowCardKeysHiraganaPtr;
+extern const unsigned short *const g_flowCardKeysHiraganaDakutenPtr;
+extern const unsigned short *const g_flowCardKeysHiraganaHandakutenPtr;
+extern const unsigned short *const g_flowCardKeysKatakanaPtr;
+extern const unsigned short *const g_flowCardKeysKatakanaDakutenPtr;
+extern const unsigned short *const g_flowCardKeysKatakanaHandakutenPtr;
+extern const unsigned short *const g_flowCardKeysUpperPtr;
+extern const unsigned short *const g_flowCardKeysLowerPtr;
 /* Zero data, written by KanaMarkTables_Init. */
 const unsigned short *clFlowCard_bss_806D1860;
 const unsigned short *clFlowCard_bss_806D1864;
@@ -1081,22 +1081,22 @@ KeyBoard::~KeyBoard() {}
 #pragma pop
 
 extern "C" void KanaMarkTables_Init() {
-    clFlowCard_bss_806D1860 = lbl_806D9A04;
-    clFlowCard_bss_806D1864 = lbl_806D9A04;
-    clFlowCard_bss_806D1868 = lbl_806D9A08;
-    clFlowCard_bss_806D186C = lbl_806D9A08;
-    g_kanaMarkTables[0].chars = lbl_806D99EC;
-    g_kanaMarkTables[0].marks[0] = lbl_806D99F0;
-    g_kanaMarkTables[0].marks[1] = lbl_806D99F4;
-    g_kanaMarkTables[1].chars = lbl_806D99F8;
-    g_kanaMarkTables[1].marks[0] = lbl_806D99FC;
-    g_kanaMarkTables[1].marks[1] = lbl_806D9A00;
-    g_kanaMarkTables[2].chars = lbl_806D9A04;
-    g_kanaMarkTables[2].marks[0] = lbl_806D9A04;
-    g_kanaMarkTables[2].marks[1] = lbl_806D9A04;
-    g_kanaMarkTables[3].chars = lbl_806D9A08;
-    g_kanaMarkTables[3].marks[0] = lbl_806D9A08;
-    g_kanaMarkTables[3].marks[1] = lbl_806D9A08;
+    clFlowCard_bss_806D1860 = g_flowCardKeysUpperPtr;
+    clFlowCard_bss_806D1864 = g_flowCardKeysUpperPtr;
+    clFlowCard_bss_806D1868 = g_flowCardKeysLowerPtr;
+    clFlowCard_bss_806D186C = g_flowCardKeysLowerPtr;
+    g_kanaMarkTables[0].chars = g_flowCardKeysHiraganaPtr;
+    g_kanaMarkTables[0].marks[0] = g_flowCardKeysHiraganaDakutenPtr;
+    g_kanaMarkTables[0].marks[1] = g_flowCardKeysHiraganaHandakutenPtr;
+    g_kanaMarkTables[1].chars = g_flowCardKeysKatakanaPtr;
+    g_kanaMarkTables[1].marks[0] = g_flowCardKeysKatakanaDakutenPtr;
+    g_kanaMarkTables[1].marks[1] = g_flowCardKeysKatakanaHandakutenPtr;
+    g_kanaMarkTables[2].chars = g_flowCardKeysUpperPtr;
+    g_kanaMarkTables[2].marks[0] = g_flowCardKeysUpperPtr;
+    g_kanaMarkTables[2].marks[1] = g_flowCardKeysUpperPtr;
+    g_kanaMarkTables[3].chars = g_flowCardKeysLowerPtr;
+    g_kanaMarkTables[3].marks[0] = g_flowCardKeysLowerPtr;
+    g_kanaMarkTables[3].marks[1] = g_flowCardKeysLowerPtr;
 }
 /* fakematch (hand): placing the existing KeyVecBase reverse-destruction loop
  * here emits clear after the storage destructor. The keyboard records use
