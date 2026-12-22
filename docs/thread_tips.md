@@ -3649,6 +3649,21 @@ that is not a float (clFlowCard, clFlowBtPlease, clButtonLamp), a literal
 where the source needs an object (KartMovement `*(const volatile float
 *)&`, PlayerDataCard, clEnemyHitPosture), text changes (clItemboxCheck),
 .ctors changes (clEnemyThink), padding (PodiumPose).
+- KartMovement.cpp (lane 3, 12-22), half done, diff in
+  /mnt/project-files/lane3/KartMovement_pool_wip.diff:
+  - 0.5f (0x806D9704) is pooled by PitchUpAndLift only when it reaches
+    sin/cos through a float variable: `float angle = 0.5f;` in the caller,
+    passed to SetAxisAngle(q, axis, angle). A `0.5f` written in the call
+    folds to the double 0.5 and the float lands much later. Text matches.
+  - 0.001f (0x806D9710) needs its object for the `*(const volatile float
+    *)&` read: `static const float kHorizontalForceScale = 0.001f;` is
+    emitted at the right place in the pool.
+  - Still wrong: 10.0f (0x806D973C, first read in UpdateGroundContact)
+    sits before UpdateSuspension's 0.1f, and the tail is 0.0 (double),
+    -0.5, -1.5, -2.5 (speed curves) before KartMovement_Init's 0.95/35,
+    although Init comes first in .text. Maybe the Car_*/SpeedCurve
+    functions were inline in the original and only emitted at the end.
+  - own_pool then also needs the json @N keys renumbered (@554 collides).
 - MnPromptPair.cpp is a false positive: the tool says OK, but its four
   constants are the named prompt positions in the shared block at
   0x806DA848, which sits between the clMn units' pools; dtk then reports a
