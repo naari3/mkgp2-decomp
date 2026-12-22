@@ -37,7 +37,6 @@ const NetDispatch kAmSrvDispatch[3] = {
 };
 
 const u8 lbl_806DC930[] = {0x21, 0x29, 0};
-const char lbl_806DC934[] = "GCAM";
 
 /* Debug helper stripped from the final link; fixes the order of the statics. */
 void NetResetTrace(void) {
@@ -677,7 +676,7 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         u16 cmd[16];
         ReadDeviceInfo(0x80000040, info);
         memcpy(hdr, info, 8);
-        if (memcmp(&hdr[2], lbl_806DC934, 4) != 0) {
+        if (memcmp(&hdr[2], "GCAM", 4) != 0) {
             cmd[1] = 0;
             cmd[0] = 0x100;
             cmd[2] = 0;
