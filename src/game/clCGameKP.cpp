@@ -101,7 +101,7 @@ extern void Object_SetByte10_Return1(void *, int);
 extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
 extern float PSVECSquareMag(Vec3 *);
-extern void RenderObj_ItemStateMachine_Timed(void *, int, float, float);
+#include "game/KartItem.h"
 extern void SetCoinCount(int);
 extern void SetCourseScene3D(void *);
 extern float Sinf_LUT_Wrap(float);
@@ -161,7 +161,6 @@ extern void AudioChannel_DtorWithSeStop(void *, int);
 extern void ClRomTable_PurgeAll(void);
 extern void InputCmd_Dtor(void *, int);
 extern void ItemObjectManager_Reset(void);
-extern void KartDriver_Dtor(void *, int);
 extern void MemoryManager_TimedFree(void *);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset(void);
