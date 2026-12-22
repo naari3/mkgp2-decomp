@@ -144,7 +144,6 @@ extern s32 g_amSysExiRefCount;
 
 static const AmBackupDesc BackupDesc = {"ACBU0001", 0x1F4, 0x83};
 static const AmNetCfg DefaultNetCfg = {0x20, 0x0E, 0x1A, 0xFF, 0xFF, 0xFF};
-static const char FirmPath[] = "firmware.asic";
 
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : ((v) > (hi) ? (hi) : (v)))
 
@@ -446,7 +445,7 @@ s32 AmSys_LoadFirmware(u8 id) {
     }
     switch (id) {
     case 0x29:
-        entry = DVDConvertPathToEntrynum(FirmPath);
+        entry = DVDConvertPathToEntrynum("firmware.asic");
         if (entry < 0) {
             return 1;
         }
