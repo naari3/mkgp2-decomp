@@ -19,17 +19,13 @@ public:
     virtual ~DbgModel();
 };
 
-typedef DbgScene *(*DbgSceneCtor)(void);
+#include "game/types/DbgMenuEntry.h"
 
 typedef struct SceneObj {
     void *vt;
     void *obj;
 } SceneObj;
 
-typedef struct DbgMenuEntry {
-    DbgSceneCtor ctor;
-    char *name;
-} DbgMenuEntry;
 
 #include "game/types/clJobRunner.h"
 class clHidaka : public clJobRunner {
