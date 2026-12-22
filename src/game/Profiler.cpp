@@ -18,7 +18,7 @@ extern int vsprintf(char *, const char *, va_list);
 extern void OSReport(const char *msg, ...);
 
 extern BackupData g_backupData;
-extern char DebugTextOutput_bss_805960F0[0x2010];
+extern char g_debugTextBuffer[0x2010];
 extern unsigned char g_profilerBuf[0x2004];
 extern unsigned short sDeadCounterB[4];
 /* Eight bytes; only the first word is ever written. */
@@ -32,10 +32,10 @@ void DebugTextOutput(int channel, const char *fmt, ...) {
     if (IsDisplayModeEnabled(REG_ARGS1(channel)) && g_backupData.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
-        vsprintf(DebugTextOutput_bss_805960F0, fmt, args);
+        vsprintf(g_debugTextBuffer, fmt, args);
         va_end(args);
         OSRestoreInterrupts(enabled);
-        OSReport("%s", DebugTextOutput_bss_805960F0);
+        OSReport("%s", g_debugTextBuffer);
     }
 }
 
@@ -46,7 +46,7 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
     if (IsDisplayModeEnabled(REG_ARGS1(layer)) && g_backupData.debugDisplay != 0) {
         enabled = OSDisableInterrupts();
         va_start(args, fmt);
-        vsprintf(DebugTextOutput_bss_805960F0, fmt, args);
+        vsprintf(g_debugTextBuffer, fmt, args);
         va_end(args);
         OSRestoreInterrupts(enabled);
     }
@@ -86,5 +86,5 @@ CleanupObject sProfilerCleanup;
 
 /* Defined behind the object: that is their place in .bss and .sbss. */
 unsigned char g_profilerBuf[0x2004];
-char DebugTextOutput_bss_805960F0[0x2010];
+char g_debugTextBuffer[0x2010];
 unsigned short sDeadCounterB[4];

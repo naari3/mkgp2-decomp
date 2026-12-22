@@ -2509,7 +2509,7 @@ optimization_level 2/3, peephole.
 
 `g_coinAlternatingSe` (CarObject_Head.c), `g_itemBoxBoundChannel`
 (clItemBox.cpp), `g_multiItemByCount` (ItemSelect.c, .data),
-`PlayCamera_Init_data_806CEEF0` (ShadowBillboard.c), `g_soundDirLookahead` /
+`g_pcCourseCamCount` (ShadowBillboard.c), `g_soundDirLookahead` /
 `g_soundDirLastSegment` (CalcSoundDirection.c),
 `DMAChannelManager_Init_data_806CEF20` (SceneDrawList.cpp) and
 `g_sineLutIndexMask` (LUT_Trig.c) are now defined in the unit that uses them.

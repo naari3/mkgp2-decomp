@@ -9,7 +9,9 @@ typedef struct CObjLineBufferView {
     unsigned char lineBuffer[1];
 } CObjLineBufferView;
 
-int IsDisplayModeEnabled_bss_806D0FC0[2];
+/* One more display mode that counts as enabled, besides 1, 2 and 4. Nothing
+ * in the linked program sets it. */
+int g_enabledDisplayMode;
 
 unsigned char IsDisplayModeEnabled(int mode)
 {
@@ -22,7 +24,7 @@ unsigned char IsDisplayModeEnabled(int mode)
     if (mode == 4) {
         return 1;
     }
-    return mode == IsDisplayModeEnabled_bss_806D0FC0[0];
+    return mode == g_enabledDisplayMode;
 }
 
 int Object_SetByte10_Return1(ObjectByte10View *self, unsigned char value)
