@@ -21,10 +21,7 @@ C_REGION_BEGIN
 extern void *DrawEffect_SpawnDirect(void *);
 extern void DrawEffect_Free(void *e);
 extern void VfxSlot_BindResource(void *slot, int res);
-extern void VfxSlot_BindResourceEx(void *slot, unsigned int res, int flags);
 extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int enabled);
-extern void VfxSlot_SetPositionFromVec(void *slot, const Vec *pos);
-extern void VfxSlot_SetRotationZ(float angle, void *slot);
 extern void VfxSlot_SetRotationXYZFromVec(void *slot, const Vec *rot);
 extern void VfxSlot_SetRotationXYZ(void *slot, float x, float y, float z);
 extern float BuildOrientationFromYaw(float yaw);
@@ -34,7 +31,6 @@ extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[
 extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
-extern void VfxSlot_SetScaleUniform(float scale, void *slot);
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx44_GetTranslation_RowMajor(const void *, const void *);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
@@ -2255,6 +2251,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 #include "game/types/ItemObject.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
+#include "game/VfxSlot.h"
 
 extern "C" {
 extern void *g_rankLog;

@@ -26,7 +26,6 @@ extern float KartFxParam_GetConst1p5(void *kart);
 
 extern float KartFxParam_GetConst1p5(void *driver);
 
-extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
 
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
@@ -34,7 +33,6 @@ extern CameraView g_drawEffectCamera;
 
 extern int Rand_RangeIntMax(int max);
 
-extern void VfxSlot_ResolveJoint(void *slot, const char *name);
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 
@@ -44,7 +42,6 @@ extern double sin(double x);
 
 extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
 
-extern void VfxSlot_SetUVScroll(void *slot, float u, float v);
 
 extern int Rand_RangeInt(int lo, int hi);
 
@@ -62,7 +59,6 @@ extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
 double atan2(double, double);
 
-extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
 extern void Mtx44_Inverse_GaussJordan(float out[4][4], float m[4][4]);
 
@@ -76,7 +72,6 @@ extern void SoundMgr_PlaySE_WithChannel(int sound, Vec position, int channel);
 
 void SoundMgr_StopSE_OrSpecial(int id, int handle);
 
-extern void VfxSlot_SetAnimFrame(void *slot, float frame);
 
 double sin(double);
 
@@ -202,6 +197,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float
 
 /* The item a flash tracks. */
 #include "game/types/HitItem.h"
+#include "game/VfxSlot.h"
 
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
@@ -270,7 +266,6 @@ static inline void updateChild(float *row, DrawEffectLinks *group, DrawEffect *e
 /* ---- VfxEffect_UpdateChildPosScaleAlpha_Helper (0x800C7C0C): per-frame
  * update of a child sprite: restart its animation when scale and fade it. ---- */
 
-void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
 extern void Mtx44_Scale_Uniform(float scale, float dst[4][4], float src[4][4]);
 

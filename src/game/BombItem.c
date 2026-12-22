@@ -89,6 +89,7 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 #include "game/DrawEffectAccess.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/VfxSlot.h"
 
 /* BombExplosion_UpdateShockwaveVfx (0x800FBD88): places the bomb blast.
  * The blast hits drivers in two growing radii around the explosion matrix,
@@ -109,7 +110,6 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Item_PropagateHitToDriversInRadius(ItemObject *self, void *kart);
 extern void Mtx_Copy(void *dst, const void *src);
-extern void VfxSlot_TickAnim(void *slot, int step);
 extern float Vec3_HorizontalDistance(const Vec *a, const void *b);
 #ifdef __MWERKS__
 extern unsigned char ItemObject_RaycastWallStub(Vec from, Vec to, Vec *hit, Vec *normal);
@@ -371,7 +371,6 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
 }
 
 extern void DrawEffect_NoopUpdate(unsigned char *self);
-extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void BombExplosion_InitOrDestroy(ItemObject *self)
