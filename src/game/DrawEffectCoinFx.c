@@ -50,7 +50,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
@@ -100,7 +99,6 @@ extern void Effect_SparkSprayCompound_Update(DrawEffect *effect);
 
 extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *y, int flag);
 
 void Effect_DustScatter_Update(DrawEffect *effect);
 void Effect_SpinBurst_Update(DrawEffect *effect);

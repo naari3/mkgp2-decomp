@@ -97,8 +97,6 @@ extern void ItemTracker_AcquireLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int phase);
 extern void ItemTracker_ReleaseLock(void *self);
 extern void *ItemTracker_GetTargetKart(void *self);
-extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void SpriteSlot_Container_Free(void *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
@@ -171,7 +169,6 @@ void GabyouTripleChild_TickHitResolve(GabyouTripleChild *self, GabyouTripleChild
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 extern ItemObject *ItemObject_AllocGabyou(void);
 extern void ItemObject_NullTick(void);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
 extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)

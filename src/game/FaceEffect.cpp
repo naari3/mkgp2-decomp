@@ -22,7 +22,6 @@ void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXMultVec(const Mtx m, const Vec3 *src, Vec3 *dst);
 float Sinf_LUT_Wrap(float deg);
 float Cosf_LUT_Wrap(float deg);
-void PreloadResource(int id);
 unsigned char SoundMgr_IsActive(int id);
 void SoundMgr_Stop(int id);
 void SoundMgr_PlaySE(int id);
@@ -40,8 +39,6 @@ extern "C" PlayerData g_playerData;
 #include "game/types/ResCtrl.h"
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
-void ResCtrl_Clear(ResCtrl *r);
 }
 
 #include "game/ItemEffectBusPrivate.h"
