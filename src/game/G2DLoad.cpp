@@ -68,16 +68,19 @@ void HSD_StateInvalidate(unsigned int);
 /* ---- the sprite description the nodes draw ---- */
 struct DrawDesc801F {
     float x, y, anchorX, anchorY, z;
-    int i14;
-    unsigned short h18, h1A;
+    int texIndex;
+    unsigned short texWidth, texHeight;
     float u0, v1, u1, v0;
-    int i2C;
+    int drawMode;
     float width, height, angle, scaleX, scaleY;
     unsigned int colors[4];
 };
 struct SpriteTex801F : DrawDesc801F {
     int blend, src, dst, logic;
     float matrix[3][4];
+
+    SpriteTex801F();
+    SpriteTex801F &operator=(const SpriteTex801F &o);
 };
 struct TextureEntry801F { char pad[0x30]; unsigned short width, height; char tail[0x10]; };
 struct TextureBank801F { void *p0, *palette, *p8; unsigned int count; TextureEntry801F *textures; };
@@ -135,7 +138,7 @@ public:
 /* textured and coloured quad; mode = blend mode of the description */
 class clSprite : public clSprInterface {
 public:
-    clSprite(SpriteTex801F *d, unsigned char z) : clSprInterface(d, z) { mode = d->i2C; }
+    clSprite(SpriteTex801F *d, unsigned char z) : clSprInterface(d, z) { mode = d->drawMode; }
     virtual ~clSprite() {}
     virtual void Setup();
     virtual void Draw();
@@ -428,105 +431,58 @@ void clSprite::Draw() {
     }
 }
 
-/* Default constructor for a draw-node description (0x801F7E98). */
-struct NodeDescInit {
-    float color[4];
-    float f10;
-    int i14;
-    unsigned short h18;
-    unsigned short h1A;
-    float f1C;
-    float f20;
-    float f24;
-    float f28;
-    int i2C;
-    float f30;
-    float f34;
-    float f38;
-    float f3C;
-    float f40;
-    char tag[16];
-    int i54;
-    int i58;
-    int i5C;
-    int i60;
-    float mtx[3][4];
-
-    NodeDescInit();
-};
-
-NodeDescInit::NodeDescInit() {
-    i2C = 0;
-    f38 = 0.0f;
-    f3C = 1.0f;
-    f40 = 1.0f;
-    i54 = 1;
-    i58 = 4;
-    i5C = 5;
-    i60 = 15;
-    f34 = 1.0f;
-    f30 = 1.0f;
-    color[3] = 0.0f;
-    color[2] = 0.0f;
-    color[1] = 0.0f;
-    color[0] = 0.0f;
-    f10 = 0.0f;
-    i14 = 0;
-    h1A = 1;
-    h18 = 1;
-    f20 = 0.0f;
-    f1C = 0.0f;
-    f28 = 1.0f;
-    f24 = 1.0f;
-    memset(tag, -1, 16);
-    PSMTXIdentity(mtx);
+/* Default sprite description (0x801F7E98): at the origin, unit size and
+ * scale, full UV, white, blend 1 with GX factors 4/5 and logic op 15. */
+SpriteTex801F::SpriteTex801F() {
+    drawMode = 0;
+    angle = 0.0f;
+    scaleX = 1.0f;
+    scaleY = 1.0f;
+    blend = 1;
+    src = 4;
+    dst = 5;
+    logic = 15;
+    height = 1.0f;
+    width = 1.0f;
+    anchorY = 0.0f;
+    anchorX = 0.0f;
+    y = 0.0f;
+    x = 0.0f;
+    z = 0.0f;
+    texIndex = 0;
+    texHeight = 1;
+    texWidth = 1;
+    v1 = 0.0f;
+    u0 = 0.0f;
+    v0 = 1.0f;
+    u1 = 1.0f;
+    memset(colors, -1, sizeof(colors));
+    PSMTXIdentity(matrix);
 }
 
-/* Copy-assignment for a draw-node description (0x801F7DAC). */
-struct Rect4f {
-    float a, b, c, d;
-};
-
-struct Pair16 {
-    unsigned short a, b;
-};
-
-struct Quad32 {
-    int a, b, c, d;
-};
-
-struct Vec3fG2D {
-    float x, y, z;
-};
-
-struct NodeDesc {
-    char name[16];
-    float f10;
-    int i14;
-    Pair16 h18;
-    Rect4f r1C;
-    int i2C;
-    Vec2f v30;
-    Vec3fG2D v38;
-    char tag[16];
-    Quad32 q54;
-    float mtx[3][4];
-
-    NodeDesc &operator=(const NodeDesc &o);
-};
-
-NodeDesc &NodeDesc::operator=(const NodeDesc &o) {
-    i2C = o.i2C;
-    v38 = o.v38;
-    v30 = o.v30;
-    memcpy(name, o.name, 16);
-    f10 = o.f10;
-    i14 = o.i14;
-    h18 = o.h18;
-    r1C = o.r1C;
-    memcpy(tag, o.tag, 16);
-    q54 = o.q54;
-    PSMTXCopy(o.mtx, mtx);
+/* Copy-assignment of a sprite description (0x801F7DAC). */
+SpriteTex801F &SpriteTex801F::operator=(const SpriteTex801F &o) {
+    drawMode = o.drawMode;
+    angle = o.angle;
+    scaleX = o.scaleX;
+    scaleY = o.scaleY;
+    width = o.width;
+    height = o.height;
+    memcpy(&x, &o.x, 4 * sizeof(float)); /* x, y, anchorX, anchorY */
+    z = o.z;
+    texIndex = o.texIndex;
+    texWidth = o.texWidth;
+    texHeight = o.texHeight;
+    u0 = o.u0;
+    v1 = o.v1;
+    u1 = o.u1;
+    v0 = o.v0;
+    memcpy(colors, o.colors, sizeof(colors));
+    blend = o.blend;
+    src = o.src;
+    dst = o.dst;
+    logic = o.logic;
+    PSMTXCopy(o.matrix, matrix);
     return *this;
 }
 
@@ -604,11 +560,11 @@ static inline TextureEntry801F *GetTextureEntriesS56(const TextureBank801F *bank
 static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {
     TextureBank801F *bank = owner->bank;
     TextureEntry801F *entries = GetTextureEntriesS56(bank);
-    if (g_g2dCachedDraw.texture != &entries[s->i14]) {
-        g_g2dCachedDraw.texture = &entries[s->i14];
-        PaletteEntry801F *entry = TEXGetPaletteEntry(bank->palette, s->i14);
-        if (!entry->tlut) GXLoadTexObj(&entries[s->i14], 7);
-        else { GXLoadTlut((char *)&entries[s->i14] + 0x20, 0); GXLoadTexObj(&entries[s->i14], 7); }
+    if (g_g2dCachedDraw.texture != &entries[s->texIndex]) {
+        g_g2dCachedDraw.texture = &entries[s->texIndex];
+        PaletteEntry801F *entry = TEXGetPaletteEntry(bank->palette, s->texIndex);
+        if (!entry->tlut) GXLoadTexObj(&entries[s->texIndex], 7);
+        else { GXLoadTlut((char *)&entries[s->texIndex] + 0x20, 0); GXLoadTexObj(&entries[s->texIndex], 7); }
     }
 }
 
@@ -617,7 +573,7 @@ static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {
  * ~clTile (0x801F7AD0) and ~clSprInterface (0x801F7B2C) follow it. */
 extern "C" void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s) {
     unsigned char changed = 0;
-    if (g_g2dCachedDraw.mode != s->i2C) { g_g2dCachedDraw.mode = s->i2C; changed = 1; }
+    if (g_g2dCachedDraw.mode != s->drawMode) { g_g2dCachedDraw.mode = s->drawMode; changed = 1; }
     GXSetBlendMode(s->blend, s->src, s->dst, s->logic);
     if (g_g2dCachedDraw.mode == 4) {
         clTile node(s, g_g2dDrawMode);
@@ -673,17 +629,17 @@ static inline void SelectSpriteTextureU43(TextureOwner801F *owner, SpriteTex801F
     if ((count == 0) & 0xFF) __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
     unsigned int last = count - 1;
     while (index >= count) index = last;
-    s->i14 = index;
+    s->texIndex = index;
     TextureEntry801F *entries = owner->bank->textures;
-    s->h18 = entries[s->i14].width;
-    s->h1A = entries[s->i14].height;
-    float h = s->h1A;
-    float w = s->h18;
+    s->texWidth = entries[s->texIndex].width;
+    s->texHeight = entries[s->texIndex].height;
+    float h = s->texHeight;
+    float w = s->texWidth;
     Vec2f origin;
     origin.x = 0.0f;
     origin.y = 0.0f;
-    float invW = 1.0f / s->h18;
-    float invH = 1.0f / s->h1A;
+    float invW = 1.0f / s->texWidth;
+    float invH = 1.0f / s->texHeight;
     s->width = w;
     s->height = h;
     s->u0 = 0.5f * invW;
@@ -695,7 +651,7 @@ static inline void SelectSpriteTextureU43(TextureOwner801F *owner, SpriteTex801F
 
 extern "C" void G2DSprite_Init(TextureOwner801F *owner, SpriteTex801F *s) {
     SelectSpriteTextureU43(owner, s);
-    s->i2C = 0;
+    s->drawMode = 0;
     s->x = 320.0f;
     s->y = 240.0f;
     s->z = 1.0f;
@@ -719,17 +675,17 @@ static inline void SelectTexture(TextureOwner801F *owner, SpriteTex801F *s, unsi
     if ((unsigned char)(index >= count) > 0) __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
     unsigned int last = count - 1;
     while (index >= count) index = last;
-    s->i14 = index;
+    s->texIndex = index;
     TextureEntry801F *entries = owner->bank->textures;
-    s->h18 = entries[s->i14].width;
-    s->h1A = entries[s->i14].height;
-    float h = s->h1A;
-    float w = s->h18;
+    s->texWidth = entries[s->texIndex].width;
+    s->texHeight = entries[s->texIndex].height;
+    float h = s->texHeight;
+    float w = s->texWidth;
     Vec2f origin;
     origin.x = 0.0f;
     origin.y = 0.0f;
-    float invW = 1.0f / s->h18;
-    float invH = 1.0f / s->h1A;
+    float invW = 1.0f / s->texWidth;
+    float invH = 1.0f / s->texHeight;
     s->width = w;
     s->height = h;
     s->u0 = 0.5f * invW;
@@ -850,8 +806,8 @@ void SpriteParams_SetPos(SpriteParams *s, int x, int y) {
 
 /* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
 void SpriteTex_SetRect(SpriteTex801F *s, TextureRect801F *rect, unsigned char flipX, unsigned char flipY) {
-    float invW = 1.0f / s->h18;
-    float invH = 1.0f / s->h1A;
+    float invW = 1.0f / s->texWidth;
+    float invH = 1.0f / s->texHeight;
     float x, y, h;
     h = rect->height;
     y = rect->y;
@@ -894,8 +850,8 @@ extern "C" void TextureSprite_SetRect(TextureSprite801F *self, TextureRectB801F 
     float width;
     one = 1.0f;
     half = 0.5f;
-    invWidth = one / self->desc.h18;
-    invHeight = one / self->desc.h1A;
+    invWidth = one / self->desc.texWidth;
+    invHeight = one / self->desc.texHeight;
     height = rect->height;
     y = rect->y;
     x = rect->x;
