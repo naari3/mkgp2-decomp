@@ -23,6 +23,29 @@ extern float FAbs_FloatAsDouble(float x);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+
+/* A plain static helper of ItemObject_Tick_Kind3b_Dossun, inlined there:
+ * defined here, its constants open the unit's pool. */
+static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        w->groundY = 0.0f;
+        w->tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->groundY) != 0) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
 void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
 {
     switch (self->step) {
@@ -467,8 +490,6 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
  * sub-state, sub-state 3 reels the item back to the kart's joint 13 before
  * it is retired. */
 
-extern const float lbl_806D5ED0; /* 0.0 */
-extern const float lbl_806D5ED4; /* 5 deg */
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int on);
 extern void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
@@ -512,21 +533,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
             Dossun_State2_Drop(self, w);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, lbl_806D5ED0, lbl_806D5ED0, lbl_806D5ED0);
-                self->sprite.castShadow = 0;
-                w->groundY = lbl_806D5ED0;
-                w->tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(w->tetherScale, lbl_806D5ED4, lbl_806D5ED4, self, &w->groundY) != 0) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Dossun_TetherToKart(self, w);
             break;
         }
         break;
