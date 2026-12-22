@@ -237,7 +237,6 @@ extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self);
 int clFlowChara_HandleConfirm(clFlowChara *self);
 }
 
-#pragma use_lmw_stmw on
 clFlowChara::clFlowChara() {
     int i;
     int j;

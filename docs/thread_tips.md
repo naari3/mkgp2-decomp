@@ -3054,9 +3054,11 @@ sits in front of the first function's own constants is a dropped function.
   the weak std::sqrtf statics. clFlowBtPlease's pool (0x806D9F70) has the
   same 0, 1, 1/30, 30, double head (its Update's fade start and timer)
   but its Draw is generated first and our build makes clPlayerPlate's
-  1.0/0.0165 there; not landed. Stale build/GNLJ82/asm/game/*.s of
-  removed units (anon_801D286C, ranking_display, GpPleaseInit, ...) made
-  own_pool --list call these pools shared: delete them first.
+  1.0/0.0165 there; not landed. When checking by hand who reads a label,
+  grep only the .s of live units: build/GNLJ82/asm/game keeps the .s of
+  units removed since (anon_801D286C, ranking_display, GpPleaseInit, ...).
+  own_pool itself reads build/GNLJ82/obj of the units in splits.txt and is
+  not affected.
   clFlowEntryBT (0x806DACA8, not landed): 320, 240, 1.0 sit between Draw's
   6.0 and Update's literals although .text is Step, Draw, Update, dtor,
   ctor and the ctor's Sprite(…, 320, 240, 1, 1, 0, 1) would bring 0.0
@@ -4053,6 +4055,14 @@ means one file:
   cloned .text section, see the extab vs .text note): one header per
   class with in-class (inline) members, compiled -inline deferred, would
   give both orders, and the pool would follow the extab list.
+  Checked the same day: that does not hold with plain functions. Every
+  function in the unit is global (none weak), so none is an out-of-line
+  inline copy, and -inline deferred generates plain functions last-defined
+  first; a per-class header would keep each class's functions together in
+  the extab list, while the list interleaves them (CardEntry_Draw,
+  CardBuy_Draw, ..., then the Updates). It reads like a call-graph walk
+  from clFlowCard's own Draw/Update/dtor/ctor. Parked: no source form
+  known that generates in that order.
 - clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
   (a #define alias in a shared header) were not tried.
 - The rest of the shared labels are named globals (g_hudPartMask*,
@@ -4522,6 +4532,23 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   the bottom was only ever a way of writing the unit setting.
 - A new unit that needs its strings in .rodata gets the flag, not the
   pragma.
+
+## Single `use_lmw_stmw on` / `exceptions on` pragmas became unit flags (12-22)
+
+- 49 units had exactly one `#pragma use_lmw_stmw on` (45) or, in C++
+  units, one `#pragma exceptions on` (5), often with a push/pop pair
+  around it. They now carry `-use_lmw_stmw on` / `-Cpp_exceptions on` in
+  configure.py with identical objects, also where the pragma stood in the
+  middle of a merged unit: no function ahead of it saves enough registers
+  for the setting to show.
+- Tried the same way and left as pragmas because the object changes:
+  MnPromptPair.cpp (exceptions) and PowItem.c (use_lmw_stmw).
+- Not tried: a C unit's `#pragma exceptions on` (the flag is ignored for C,
+  see ShadowTree.c and Tachometer.c above) and units with more than one
+  pragma of a kind, where sections of a merged unit really differ.
+- The test that decides: remove the lines, add the flag, rebuild the one
+  object and compare its hash. A compile error leaves the old object in
+  place and looks like a pass, so the full clean build has to follow.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

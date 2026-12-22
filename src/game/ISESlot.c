@@ -228,8 +228,6 @@ int ISESlot_Deactivate(ISESlot *slot) {
     return 1;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 /*
  * ISESlot lifecycle trio @ 0x80049D78..0x80049EDC.
  *
@@ -285,7 +283,6 @@ int ISESlot_Init(ISESlot *self, struct KartDriver *owner, int mode, int ownerSlo
     self->subState = 0;
     return 1;
 }
-#pragma pop
 
 void *ISESlot_Dtor(ISESlot *self, short freeFlag) {
     if (self != 0) {
@@ -335,4 +332,3 @@ void CoinJumpFlasher_Toggle(CoinJumpFlasher_Partial *self) {
 void CoinJumpFlasher_SetArmed(CoinJumpFlasher_Partial *self, unsigned char armed) {
     self->armed = armed;
 }
-

@@ -1,3 +1,4 @@
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/text_word.h"
@@ -106,7 +107,6 @@ extern void RenderObj_ItemStateMachine_Timed(void *, int, float, float);
 extern void SetCoinCount(int);
 extern void SetCourseScene3D(void *);
 extern float Sinf_LUT_Wrap(float);
-extern void SoundMgr_PlaySE(int);
 extern void SoundObj_PlaySE(void *, int);
 extern void SoundObj_PlaySE_Direct(void *, int);
 extern void SoundVolumePan_Update(void *);
@@ -123,10 +123,6 @@ extern void KartPreview_AnimShellHit(void *);
 extern void KartPreview_AnimJump(void *);
 extern void KartPreview_AnimFireballHit(void *);
 extern void KartPreview_StartPose(void *);
-extern void WeatherSystem_Update(void *);
-extern unsigned char SoundMgr_IsActive(int);
-extern void SoundMgr_Stop(int);
-extern void WeatherSystem_OnFinish(int);
 extern void DebrisBurst_Update(void *);
 extern int DebrisBurst_TriggerNear(void *, Vec3 *, float);
 extern int DebrisBurst_CountActive(void *);

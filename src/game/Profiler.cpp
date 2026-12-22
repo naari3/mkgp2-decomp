@@ -24,7 +24,6 @@ extern unsigned short sDeadCounterB[4];
 /* Eight bytes; only the first word is ever written. */
 unsigned int sDeadCounterA[2] = { 7, 0 };
 
-#pragma exceptions on
 void DebugTextOutput(int channel, const char *fmt, ...) {
     va_list args;
     int enabled;

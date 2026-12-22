@@ -1,4 +1,5 @@
 /* ---- HomingMarker.cpp ---- */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/Vec3f.h"
 #include "game/types/SlotDesc.h"
 #include "game/types/RefSub.h"
@@ -432,8 +433,6 @@ struct MarkerHandle {
     float rate;
 };
 
-extern "C" {
-}
 
 
 inline void SharedRef::SetActive(unsigned char on) {
@@ -508,9 +507,6 @@ void *GetCourseScene3D(void);
 float *KartDriver_GetKartRootMtx(void *);
 void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float, float);
 float LUT_Sin12Bit(float);
-unsigned char SoundMgr_IsActive(int);
-void SoundMgr_Stop(int);
-void SoundMgr_PlaySE(int);
 }
 
 extern "C" {

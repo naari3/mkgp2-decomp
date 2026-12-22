@@ -62,8 +62,6 @@ DistanceSwitchList *DistanceSwitchList_Destroy(DistanceSwitchList *self, short f
 }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/MapSwitchBoundsPrivate.h"
 
 

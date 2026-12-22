@@ -1,8 +1,8 @@
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/HudPartMask.h"
-extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
 /* clCGameDN::clCGameDN (0x80213210): constructor of the jump-distance
  * minigame mode. Builds the player kart, camera, HUD, goal lines and
  * landing-grid objects. */
@@ -470,7 +470,7 @@ void Object_SetField14_IfValid(void *jobj, float v);
 }
 
 
-extern "C" { void *memcpy(void *,const void *,unsigned long); int SoundMgr_FadeOut(int,int); }
+extern "C" { void *memcpy(void *,const void *,unsigned long); }
 static inline float MultiplySpeed(float factor, float speed) {
     return factor * speed;
 }
@@ -571,8 +571,6 @@ void *memcpy(void *dst, const void *src, unsigned long n);
 unsigned char IsCardValid(void);
 float Cosf_LUT_Wrap(float x);
 float LUT_Sin12Bit(float x);
-int SoundMgr_FadeOut(int se, int a);
-void SoundMgr_PlaySE(int se);
 extern const float g_randTable64[64];
 }
 
@@ -698,7 +696,6 @@ void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
-void WeatherSystem_Update(void *);
 }
 
 static inline float JD_sqrtf(float x) {
@@ -1014,7 +1011,6 @@ float *KartMovement_GetVelocityPtr(void *ro);
 float Vec3_Dot(const void *a, const Vec3 *b);
 void ChallengeGoalCamera_Update(void *cam, void *view, float *mtx);
 unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *height, int a, int b);
-void SoundMgr_SetVolumeScale(int id, float v);
 void JumpDistanceMode_PredictLanding(clCGameDN *self);
 struct CoinStep { int threshold; int coins; };
 struct CoinTable { CoinStep *steps; };

@@ -542,7 +542,6 @@ item->scale = (0.9f) * item->scale + (0.1f) * scalar;
 }
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
-#pragma use_lmw_stmw on
 #include "game/types/Float3.h"
 extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 extern void Vec2_RotateY(Vec *out, const Vec *in, float yaw);
@@ -2449,4 +2448,3 @@ extern "C" int ItemCollision_Check(ItemObject *self)
     }
     return result;
 }
-

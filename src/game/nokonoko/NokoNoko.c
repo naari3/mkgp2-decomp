@@ -3,6 +3,7 @@
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
 #pragma cplusplus on
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/NokoNoko.h"
 #pragma cplusplus reset
@@ -84,8 +85,6 @@ const char *g_nokoNokoAnimFiles[5] = {
 /* .sdata */
 float g_nokoNokoSpeedScale = 1.0f;
 
-#pragma push
-#pragma use_lmw_stmw on
 /* NokoNoko_Update (0x80187D2C): walks / turns / falls one NokoNoko, makes it
  * turn back on contact with another NokoNoko, the player or a wall, and keeps
  * it on the ground. */
@@ -316,7 +315,6 @@ extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
 
 extern double atan2(double, double);
-extern void SoundMgr_PlaySE(int id);
 #ifdef __MWERKS__
 extern void DrawEffect_SpawnWithDescriptor(int kind, Vec pos);
 #else
@@ -682,4 +680,3 @@ extern "C" void NokoNoko_Init(float value) {
     g_nokonokoHitRadius = 0.0f;
     g_nokonokoEnable = 1;
 }
-

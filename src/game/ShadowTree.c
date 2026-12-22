@@ -280,7 +280,6 @@ Proxy::~Proxy() {
 /* ---- ShadowTree.c ---- */
 #pragma push
 #pragma exceptions on
-#pragma use_lmw_stmw on
 /* ---- ShadowTreeFree.c ---- */
 #include "game/ShadowTree_private.h"
 static inline void FreeJoint(HSD_JObj *j) {

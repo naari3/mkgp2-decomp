@@ -646,7 +646,6 @@ int clStream_fade(unsigned int id, unsigned int arg) {
     return 1;
 }
 
-#pragma use_lmw_stmw on
 typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
 extern void DebugPrintf(const char*, ...);
 extern unsigned char ClStream_Stop(unsigned int);

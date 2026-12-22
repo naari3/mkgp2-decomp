@@ -135,7 +135,6 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 #pragma cplusplus reset
 
 /* ==== game/fn_801B9928.cpp (0x801b9928) ==== */
-#pragma use_lmw_stmw on
 C_REGION_END
 void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
@@ -1260,4 +1259,3 @@ void EndScreenFade(unsigned char reset) {
         g_screenFadeOut = 1;
     }
 }
-

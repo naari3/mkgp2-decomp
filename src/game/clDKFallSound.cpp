@@ -1,13 +1,11 @@
 /* clDKFallSound: waterfall sound positions collected from child joints. */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
 
 void operator delete(void *) throw();
 #include "game/types/clDKFallSound.h"
 extern "C" {
-unsigned char SoundMgr_PlaySE(int);
-void SoundMgr_SetPosNearest(int, void *, int);
-void SoundMgr_Stop(int);
 void MemoryManager_Free(void *);
 void *AllocArray(unsigned long);
 }

@@ -289,7 +289,6 @@ extern "C" int CardTaskManager_Tick(CardTaskManager *self)
 }
 inline unsigned char nsWakeup::clInterface::Ready() { return 0; }
 inline void nsWakeup::clInterface::Draw() {}
-#pragma use_lmw_stmw on
 extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
     static const char spinner[] = "|\\-/";
     if (m->current < m->count) {

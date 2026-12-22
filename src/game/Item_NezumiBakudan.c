@@ -68,8 +68,6 @@ static inline void PullToRadius(Vec *p, Vec *c, float d, float r)
     p->z = c->z + dz;
 }
 
-#pragma use_lmw_stmw on
-
 extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w)
 {
     int landed;
@@ -336,4 +334,3 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[2]);
     ItemObject_TickTimer(&sub->timers[3]);
 }
-

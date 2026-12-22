@@ -347,7 +347,6 @@ void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag)
     }
 }
 
-#pragma use_lmw_stmw on
 void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag)
 {
     int prev = e->secondaryItem;

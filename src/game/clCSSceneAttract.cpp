@@ -1617,7 +1617,6 @@ inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
 inline void clCSSceneAttract::clTaskInterface::Update() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
-#pragma use_lmw_stmw on
 extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {

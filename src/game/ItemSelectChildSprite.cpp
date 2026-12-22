@@ -1,3 +1,4 @@
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/KartChoiceOwnerPrivate.h"
 #include "game/clGame.h"
@@ -6,7 +7,6 @@
 
 extern "C" {
 int TweenI_GetValue(clCounterInterface *);
-void SoundMgr_PlaySE(int);
 void ItemSelectChildSprite_ApplyLayout(ItemSelectChildSprite *, int);
 int Item_GetIconSprite(int, void *);
 void ReleaseResource(int);

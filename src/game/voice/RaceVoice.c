@@ -1322,7 +1322,6 @@ VoiceQueue_Push(0x243, -2, 0, 1);
 }
 
 /* ==== game/sprite/fn_801A5DC0.c (0x801a5dc0) ==== */
-#pragma use_lmw_stmw on
 
 extern int g_currentVoiceStreamHandle, g_goalFanfarePlayerIndex;
 extern signed char g_goalFanfarePhase;

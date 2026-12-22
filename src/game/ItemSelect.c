@@ -141,8 +141,6 @@ void ItemSelect_DrawUIHelperIfActive(ItemSelect *self)
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 /* Queued pickups, selection, HUD feedback and item use.
  * The two switches intentionally retain the per-item presentation mapping. */
 
@@ -296,7 +294,6 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
         }
     }
 }
-#pragma pop
 
 #include "game/types/c_region.h"
 C_REGION_BEGIN

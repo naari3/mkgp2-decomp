@@ -527,8 +527,6 @@ float SB_FadeAngle(float t) {
 }
 
 #pragma exceptions on
-#pragma push
-#pragma use_lmw_stmw on
 
 void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj) {
     float d;
@@ -772,7 +770,6 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
     }
 }
 
-#pragma pop
 #pragma exceptions reset
 
 #pragma exceptions on
@@ -1088,4 +1085,3 @@ C_REGION_END
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
-

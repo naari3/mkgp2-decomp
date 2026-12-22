@@ -3,8 +3,6 @@
 #include "game/types/clNormal3DNodeManager.h"
 #include "game/types/Matrix.h"
 
-#pragma push
-#pragma use_lmw_stmw on
 extern "C" {
 #include "game/DrawEffectPool.h"
 
@@ -147,7 +145,6 @@ void DrawEffect_TickAndCull(void)
     TickDrawEffectPool();
 }
 }
-#pragma pop
 
 /* Pool shutdown: release every slot, then the model manager. */
 extern "C" { void TireSprite_Release();

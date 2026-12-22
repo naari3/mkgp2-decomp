@@ -6,7 +6,6 @@
  * the shutdown commit. g_backupData is the BackupRecord union of
  * game/BackupShadowCopy.h: BackupData plus the two views the copy routines
  * read it through. */
-#pragma use_lmw_stmw on
 
 #include "game/Backup_GetMinutesSinceBoot_private.h"
 #include "game/types/CoinCounters.h"

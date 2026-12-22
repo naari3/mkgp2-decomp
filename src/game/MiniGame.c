@@ -9,6 +9,7 @@
  * factory's jump table in .data), so the functions are written from the last
  * address to the first.
  */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
@@ -549,7 +550,6 @@ struct CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
  * objects on purpose: stores into a non-const table get a scheduling edge
  * from the stmw and the prologue comes out in another order
  * (docs/regalloc_patterns.md section 121). */
-#pragma use_lmw_stmw on
 
 /* The challenge helpers at the start of the file's .text (0x80122BB0..0x80122E80),
  * written last because of -inline deferred: the result handlers, the scene
@@ -566,8 +566,6 @@ extern int g_characterId;
 extern PlayerData g_playerData;
 extern void *g_rankLog[2];
 
-extern void SoundMgr_PlaySE(int);
-extern void WeatherSystem_OnFinish(int);
 extern unsigned char RoundCupIsCompleted(void *, int, int, int);
 extern void PlayerData_RecordCupClear(void *, int, int, int);
 extern void PlayStats_OnMissionResult_Stub(void);

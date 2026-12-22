@@ -6,6 +6,7 @@ extern unsigned char lbl_806D7288[5];
  * 0x801313D0..0x801341E4: Suika ball minigame.
  */
 
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/Vec3.h"
 #include "game/HudPartMask.h"
@@ -129,7 +130,6 @@ extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char go
 extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern void Object_SetByte10_Return1(void *o, int v);
 extern void SetCoinCount(int n);
-extern void SoundMgr_PlaySE(int id);
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
 extern void TransitionEffect_Tick(void *te);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
@@ -144,9 +144,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #endif
 extern double atan2(double y, double x);
 extern void clNormal3D_Exec(void *o);
-extern void WeatherSystem_Update(void *ws);
-extern unsigned char SoundMgr_IsActive(int id);
-void SoundMgr_Stop(int n);
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *hud, int goal, int text, int flag);
 extern void HudManager_SetSpeedPercent(void *hud, float v);

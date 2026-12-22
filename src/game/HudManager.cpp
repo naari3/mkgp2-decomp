@@ -6,6 +6,7 @@
  * The manager owns a FlowSceneList at +0x00 and 23 HUD part slots at +0x10.
  */
 
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/HudManager.h"
 #include "game/FlowScene.h"
 #include "game/types/RaceHudSlots.h"
@@ -210,9 +211,6 @@ void HudManager::DrawAll() {
 
 extern "C" {
 
-void SoundMgr_PlaySE(int se);
-unsigned char SoundMgr_IsActive(int se);
-void SoundMgr_Stop(int se);
 void *clStartGo_Create(int layer, int id);
 void *clStartNum_Create(int kind, int layer, int id);
 void *clRaceCountNum_Create(int kind, int layer, int id);

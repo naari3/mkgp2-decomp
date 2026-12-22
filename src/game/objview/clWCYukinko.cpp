@@ -1,5 +1,6 @@
 /* clWCYukinko: deferred definitions follow reverse target address order.
  * The compiler owns the class vtable, base list, RTTI and type names. */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec3f.h"
@@ -39,7 +40,6 @@ unsigned char Cull_SphereVisibleEx(Vec3f *, Vec3f *, float);
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
-void SoundMgr_Stop(int);
 void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void CObj_GetEyePosition(void *, Vec3f *);
@@ -48,9 +48,6 @@ extern float PSVECSquareMag(const Vec3f *);
 extern void JObjTree_TranslateTObjs(HSD_JObj *, float, float);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern void __assert(char *, int, char *);
-extern unsigned char SoundMgr_IsActive(int);
-extern unsigned char SoundMgr_PlaySE(int);
-extern void SoundMgr_SetPos(int, Vec3f *);
 extern float g_randTable48[], g_randTable64[];
 }
 // Original shared pool: short/long placements, origin, type names and resources.
@@ -237,8 +234,6 @@ void clWCYukinko::Update() {
     }
 }
 
-extern "C" {
-}
 static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
     YukinkoParticle *p;
         GXChannel ch(Archive_GetRootJObj(o->model), HSD_JObjGetDObj(Archive_GetRootJObj(o->model)), 0x40000000, 1);

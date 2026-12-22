@@ -71,8 +71,6 @@ static inline int ReleasedButtons(volatile unsigned short *p)
     return previous & ~current;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 int clInputJAMMA::Poll()
 {
     unsigned short *operatorEdges;
@@ -143,7 +141,6 @@ int clInputJAMMA::Poll()
     AmUart_Update();
     return 1;
 }
-#pragma pop
 
 /* Default analog calibration values. */
 void clInputJAMMA::Initialize()

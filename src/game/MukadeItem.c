@@ -64,7 +64,6 @@ static inline void MukadeItem_BeginRetreat(Item *item, State *state, unsigned ch
     state->count = count;
 }
 
-#pragma use_lmw_stmw on
 static void MukadeItem_OrbitBack(Item *item, State *state)
 {
     switch (item->subphase) {
