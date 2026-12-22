@@ -1,6 +1,8 @@
 #ifndef GAME_DEMOKARTSCENE_H
 #define GAME_DEMOKARTSCENE_H
 
+#include "game/SceneFog.h"
+
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 
@@ -111,7 +113,6 @@ void clDrawMan_Buckets_Dispatch(DrawMan *dm);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void CObj_GetEyePosition(clCamera *scene, Vec *out);
 void CObj_GetInterest(clCamera *scene, Vec *out);
-void SceneFog_Apply(void);
 void KartDriver_RenderTimed(KartDriver *driver, int a, int b);
 void KartDriver_Dtor(KartDriver *driver, int del);
 void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);

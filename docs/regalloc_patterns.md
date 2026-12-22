@@ -162,7 +162,9 @@ MWCC schedules a block of up to 26 statements as one region.
   plus two words moved the region break to the target's place.
 - JumpDistanceMode_CopyKartMovement 98c46711: 209 field copies through two
   alternating temporaries per register class, in the target's load-ahead
-  order.
+  order. (12-22: superseded. It is KartMovement's compiler-generated copy
+  constructor, emitted in clCGameDN.cpp; that load-ahead pairing is simply
+  what GC/2.6 makes of a memberwise copy.)
 
 **Check:** a long run of loads and stores whose order matches except near one
 spot: count statements from the start of the block and change the grouping

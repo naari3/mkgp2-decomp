@@ -2,6 +2,7 @@
  * RaceScene_RenderPass. Only draws once the scene is running, and draws
  * the other karts before the local one. */
 
+#include "game/SceneFog.h"
 #include "game/types/SceneCamera.h"
 #include "game/HudPartMask.h"
 #include "game/auto_ONKARTHIT_block.h"
@@ -40,7 +41,6 @@ extern void *g_screenEffect;
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
-void SceneFog_Apply(void);
 #include "game/clGame.h"
 void clCamera_DebugDraw(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);

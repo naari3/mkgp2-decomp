@@ -1,3 +1,4 @@
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
@@ -219,7 +220,7 @@ void clRom_PurgeAll(void);
 static inline void ResetDesc(ResCtrl *rc) {
     if (rc) ResCtrl_Clear(rc);
 }
-TimerDisplay::TimerDisplay(int input) {
+inline TimerDisplay::TimerDisplay(int input) {
     value = 0;
     target = input;
     exiting = 0;
@@ -898,7 +899,6 @@ void clDrawMan_EndFrame_NoOp(VObj *dm);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
-void SceneFog_Apply(void);
 void Object_RenderJObjIfWithinRange(void *obj);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void Subsystem36c_DispatchPass2_Timed(void *env);
@@ -1361,11 +1361,11 @@ extern "C" void JumpDistanceMode_PredictLanding(clCGameDN *self) {
         if (self->launchTimer < 1.0f) {
             self->launchTimer += 0.016666668f;
             if (self->launchTimer >= 1.0f) {
-                self->sim->steer2d4 = 80.0f;
+                self->sim->maxFallSpeed = 80.0f;
             }
         }
         KartMovement_PhysicsStep(self->sim, 0.0f, 0.0f, 0.0f, 1);
-        if (self->sim->gate244 == 1) {
+        if (self->sim->hit == 1) {
             grounded = 1;
         }
         if (self->sim->airborne == 0) {

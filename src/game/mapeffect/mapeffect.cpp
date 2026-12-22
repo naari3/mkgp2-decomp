@@ -15,6 +15,7 @@
  */
 
 
+#include "game/SceneFog.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/HSD_JObj.h"
@@ -36,14 +37,6 @@ void __assert(const char *, int, const char *);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 DrawEffect *DrawEffect_SpawnWithMatrix(int id, float (*mtx)[4]);
 void DrawEffect_SetFlagsByte(DrawEffect *, unsigned char);
-void SceneFog_Create(void *desc);
-void SceneFog_SetType(int mode);
-void SceneFog_SetStart(float v);
-void SceneFog_SetEnd(float v);
-void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b);
-void SceneFog_Release(void);
-void SceneFog_Disable(void);
-void SceneFog_Apply(void);
 unsigned char SoundMgr_PlaySE(int id);
 unsigned char SoundMgr_IsActive(int id);
 unsigned char SoundMgr_Stop(int id);
