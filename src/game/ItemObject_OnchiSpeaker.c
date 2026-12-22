@@ -16,6 +16,7 @@ typedef struct OnchiEffect {
 
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
+#include "game/KartItem.h"
 
 typedef struct OnchiActiveState {
     unsigned char pad0[4];
@@ -40,7 +41,6 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 extern void GetSpawnPosition(Vec3 *, float, float, float);
 extern void Item_DecayVelocityScalar(Item *, float);
 extern void JointByName_GetWorldPosition(Vec3 *, void *, const char *);
-extern void *KartDriver_GetKartRootMtx(void *);
 extern float KartFxParam_GetConst1p5(void *);
 extern void Mtx44_GetTranslation_ColMajor(Vec3 *, float (*)[4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
@@ -318,7 +318,6 @@ void OnchiSpeaker_State2_Flight(Item *item, OnchiFlightState *state)
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, Item *, int);
 extern void Item_InitLaunchFromKart(float, float, Item *, Vec3 *);
-extern void *KartDriver_GetJointByIdx(void *, int);
 extern void ItemTracker_AcquireLock(Item *);
 extern void ItemTracker_SetTrackPhase(Item *, int);
 extern void Item_HomingScanAndSteer(Item *, float *, int);

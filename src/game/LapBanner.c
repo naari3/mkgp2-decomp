@@ -35,7 +35,6 @@ extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 extern void clNormal3D_SetScale(void *, float, int, float, float, float);
 extern void Jyugemu_ReverseFlag_SetEnable(unsigned char);
 extern void Object_RenderJObjTree(void *, int);
-extern void *KartDriver_GetKartRootMtx(void *);
 extern void *Archive_GetRootJObj(void *);
 extern void *GetCourseScene3D(void);
 extern void CObj_GetEyePosition(void *, Vec3 *);
@@ -133,6 +132,7 @@ static inline void set_rotation_y(void *obj, float v) {
  * its root JObj. */
 #include "game/types/size_t.h"
 #include "game/BootDispatcher.h"
+#include "game/KartItem.h"
 void *operator new(size_t size);
 void operator delete(void *ptr);
 
