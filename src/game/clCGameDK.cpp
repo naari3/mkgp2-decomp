@@ -117,7 +117,6 @@ void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void clRom_PurgeAll(void);
-void __dt__7clCGameFv(void *self, int del);
 void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
@@ -279,14 +278,12 @@ float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
 void TransitionEffect_Tick(void *);
-int *NokoNokoChallenge_GetCoinDivisor();
 void SetCoinCount(int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
-int NokoNokoChallenge_TransitionToResult(void *);
 }
 
 static inline NkRender *NkGetRender(clCGameDK *self) {
