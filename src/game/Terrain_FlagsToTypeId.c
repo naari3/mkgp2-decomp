@@ -145,7 +145,7 @@ float Terrain_GetSlipFactor(unsigned int flags)
 /* Terrain_FlagsToDebugString (0x800A5384): debug name for a terrain flag
  * word ("ROAD_ISIDATAMI_..."). In cup 2 a bit-0x80 surface reads as 0x40
  * and the slip bits are remapped. */
-extern char g_terrainDebugString[0x400];
+char g_terrainDebugString[0x400];
 extern void *memset(void *dst, int c, unsigned long n);
 extern char *strcat(char *dst, const char *src);
 

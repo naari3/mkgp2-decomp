@@ -57,7 +57,10 @@ public:
 C_REGION_BEGIN
 typedef int s32;
 s32 EnemyParam_GetStartPhaseSeconds();
-extern int g_aiStartPhaseFrames;
+int g_pseudoRandomCounter;
+void *g_aiCollisionMgr;
+void *g_pathSystem;
+int g_aiStartPhaseFrames;
 #include "game/ThinkBoxSinit.h"
 __declspec(section ".ctors") static void (*const s_fn_801EC3DC_ctor)(void) = __sinit_ThinkBoxCreate_cpp;
 C_REGION_END
@@ -66,6 +69,7 @@ C_REGION_END
 /* ==== game/ThinkBoxCreate.cpp (0x801ebf48) ==== */
 #include "game/types/size_t.h"
 #include "game/types/AIPairRecord.h"
+#include "game/types/AIItemSlot.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 void *operator new(size_t);
@@ -73,9 +77,10 @@ void operator delete(void *) throw();
 extern "C"{
 extern int g_gameMode;
 extern unsigned char g_isCommHost;
-extern void *g_pathSystem;
 extern const float lbl_806DA3F4;
-extern AIPairRecord g_aiPairRecords[8];
+AIItemSlot g_aiItemSlots[8];
+AIPairRecord g_aiPairRecords[8];
+void *Read_U32[8];
 int GetKartSlotCharId(int);
 int Path_GetTotalCount(void *);
 void AIItemSlot_ResetAll();
@@ -175,7 +180,6 @@ extern "C"{
 void MemoryManager_TimedFree(void *);
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
 extern void *g_pathSystem, *g_aiCollisionMgr;
-extern void *Read_U32[8];
 void *GetEnemyParam();
 void *clEnemyParam4Player_Get();
 void *PathFollower_EnsureGlobalAlloc();
@@ -278,7 +282,6 @@ public:
 };
 struct AISystemOwner { void *storage; };
 extern "C" {
-extern void *g_aiCollisionMgr;
 void EnemyParam_ReleaseAux();
 void EnemyItemTable_ReleaseAux();
 void PathFollower_ReleaseAuxAlloc();
@@ -477,7 +480,6 @@ C_REGION_END
 #pragma cplusplus off
 C_REGION_BEGIN
 #include "game/types/PcbLinkSlot.h"
-extern int g_pseudoRandomCounter;
 extern PcbSyncSnapshot *SyncSlot_GetRecv(void);
 float PseudoRandom_Next(void)
 {
@@ -761,7 +763,6 @@ virtual void Think(int kart);
 extern "C"{
 extern int g_cupId;
 extern int g_roundIndex;
-extern AIItemSlot g_aiItemSlots[8];
 extern const float lbl_806DA3E0;
 extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);

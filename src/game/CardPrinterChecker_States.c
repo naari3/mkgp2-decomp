@@ -35,10 +35,12 @@ unsigned char Sci2Card_GetResponseStatus(void *card, unsigned char *s1, unsigned
 void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);
 int Backup_PublishShadowCopy_Inline(void);
 
-/* Never emitted; its literal puts the overlay title first in the string pool. */
-static void CardPrinterChecker_PoolTitle(void)
+/* The overlay title. A plain static function defined first: it is generated
+ * (title string, 28.0 and the int-to-float constant pooled) before the
+ * state handlers, then inlined into CardPrinterChecker_DrawErrorOverlay. */
+static void CardPrinterChecker_DrawTitle(void)
 {
-    DebugPrintf("CLEANING START");
+    TexMgr_DrawText_Format_Variant3(1, "CLEANING START", 236 - (isJapanese() == 1 ? 40 : 0), 28.0f);
 }
 
 #pragma exceptions on
@@ -130,7 +132,7 @@ void CardPrinterChecker_DrawErrorOverlay(CardPrinterChecker *self)
 
     Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &s1, &s2, &s3);
     CardPrinterChecker_DrawResponseStatusBytes(s1, s2, s3);
-    TexMgr_DrawText_Format_Variant3(1, "CLEANING START", 236 - (isJapanese() == 1 ? 40 : 0), 28.0f);
+    CardPrinterChecker_DrawTitle();
 
     switch (self->stage) {
     case 2:
