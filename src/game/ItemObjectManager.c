@@ -352,7 +352,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(float (*dst)[4], float (*src)[4]);
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
+#include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
@@ -360,7 +360,6 @@ static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, flo
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif

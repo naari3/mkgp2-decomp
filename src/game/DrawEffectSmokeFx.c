@@ -72,7 +72,7 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, 
 extern float Item_ProbeForwardGroundPitch(Vec, float, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
+#include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeForwardGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
@@ -81,7 +81,6 @@ static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float
 extern float Item_ProbeLateralGroundPitch(Vec, float, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeLateralGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
