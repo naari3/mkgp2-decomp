@@ -1705,14 +1705,12 @@ game/Item_WaraiBukuro.c:
 	.data       start:0x80421A28 end:0x80421B08
 	.sdata2     start:0x806D65E0 end:0x806D6650
 
-game/autodata/sdata2_806D6650.c:
-	.sdata2     start:0x806D6650 end:0x806D66C0
-
 game/Item_FireBall.c:
 	extab       start:0x8000B834 end:0x8000B84C
 	extabindex  start:0x80024164 end:0x80024188
 	.text       start:0x80105CC4 end:0x80107040
 	.data       start:0x80421B08 end:0x80421B30
+	.sdata2     start:0x806D6650 end:0x806D66C0
 
 game/Item_RarryX.c:
 	extab       start:0x8000B84C end:0x8000B864
