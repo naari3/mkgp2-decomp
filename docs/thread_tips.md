@@ -3697,6 +3697,20 @@ where the source needs an object (KartMovement `*(const volatile float
     SetSize/Show before the colour. Computing the alpha first pools 255
     first but schedules the multiply earlier; a `float k = 255.0f` local is
     folded and pooled late. Unsolved.
+  - clFlowCup.c and clFlowKart_Init.c own their pools (12-22): small plain
+    static helpers (TurnArrow, CreateMusic, CountDown, StopTimer;
+    SetupDrivers) placed so that the reverse generation order of
+    -inline deferred pools their constants first. Keep each helper small:
+    a big one (the whole UpdateSides, the whole decide block) is not
+    auto-inlined. Moving a block with local arrays into a helper can swap
+    their stack slots; reorder the declarations.
+  - PlayerDataCard.cpp: its "doubles" are the card field names (VERSION,
+    COUNTRY, ...) at 0x806DA0C0..0x806DA11C, read by PlayerDataCard.cpp and
+    PlayerData.c, and PlayerData.c alone reads 0x806DA080..0x806DA0BF in
+    front of them although its .text comes after PlayerDataCard's. So the
+    run 0x806DA080..0x806DA120 is one unit's: the PlayerData* units between
+    0x801D4118 and 0x801D7920 look like one original file (but
+    PlayerData_AllCupsCleared3rd.c builds with GC/1.2.5n). Not merged.
 
 
 ## Class names left in a string pool: three real causes (12-22)
