@@ -180,8 +180,8 @@ extern const float lbl_806D5E14;
 extern const float lbl_806D5E18;
 extern const float lbl_806D5E1C;
 extern const float lbl_806D5E20;
-extern Vec TaruItem_Tick_HeldAndHoming_25_rodata_8032F440;
-extern Vec TaruItem_Tick_HeldAndHoming_25_rodata_8032F44C;
+extern Vec g_taruHeldOffset;
+extern Vec g_taruHeldRotation;
 
 static inline void TaruItem_StopRollSE(ItemWorkCommon *sub)
 {
@@ -214,7 +214,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             self->subStep = (unsigned char)self->subStep + 1;
             /* fallthrough */
         case 1:
-            Item_RenderCharacterScaledFromJoint12(self, TaruItem_Tick_HeldAndHoming_25_rodata_8032F440, TaruItem_Tick_HeldAndHoming_25_rodata_8032F44C, 1, lbl_806D5E18);
+            Item_RenderCharacterScaledFromJoint12(self, g_taruHeldOffset, g_taruHeldRotation, 1, lbl_806D5E18);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver) != 0) {
                 self->sprite.animated = 0;
             } else {
@@ -419,7 +419,7 @@ extern void Matrix4_PreMultiplyRotY(float, float *, float *);
 extern void Matrix4_PreMultiplyRotZ(float, float *, float *);
 extern void Mtx44_Translate(float *, float *, Vec3 *);
 extern void DbgScene_CopyMatrix3x4Transpose(void *, float *);
-extern char lbl_8032F458[], lbl_8032F468[];
+extern char g_taruJointName[], g_taruShardJointName[];
 void TaruItem_Dispatch_25(Item *item)
 {
     TaruState *state = (TaruState *)((char *)item + 0xec);
@@ -428,8 +428,8 @@ void TaruItem_Dispatch_25(Item *item)
     switch (item->phase) {
     case 0:
         SpriteSlot_InitNonLoop(item->sprite, 0x3b);
-        SpriteSlot_SetJointVisibilityByName(item->sprite, lbl_8032F458, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(item->sprite, lbl_8032F468, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(item->sprite, g_taruJointName, 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(item->sprite, g_taruShardJointName, 0x10, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 1);
         state->render = 1;
         item->flags8c = 4;

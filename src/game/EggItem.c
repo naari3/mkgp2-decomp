@@ -98,8 +98,8 @@ extern const float lbl_806D5E74;
 
 /* --- extern decls: other data --- */
 extern int g_ccClass;
-extern const char lbl_8032F480[]; /* "item_goro_egg" joint name */
-extern const char lbl_8032F494[]; /* "item_goro_egg_hahen" joint name */
+extern const char g_goroEggJointName[]; /* "item_goro_egg" joint name */
+extern const char g_goroEggShardJointName[]; /* "item_goro_egg_hahen" joint name */
 
 void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -406,8 +406,8 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
     switch (self->state) {
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, 0x3c);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_8032F480, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_8032F494, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggJointName, 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, g_goroEggShardJointName, 0x10, 1);
         self->hitPriority = 4;
         self->hitState = 0;
         self->state = 1;

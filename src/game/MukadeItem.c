@@ -44,7 +44,7 @@ extern const float lbl_806D5EA4;
 extern const float lbl_806D5EA8;
 extern const float lbl_806D5EAC;
 extern unsigned int Effect_KartJoint15_Res7B_Update[];
-extern const float MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8[];
+extern const float g_mukadeHeadHeights[];
 extern void *FindNearestDriverWithinConeAndRadius(void *, void *, int, float, float, float);
 extern signed char ItemObject_GetGroundTypeAt();
 extern void Item_AccelClampVelocity(void *, float, float);
@@ -74,8 +74,8 @@ extern const float lbl_806D5EC0;
 extern const float lbl_806D5EC4;
 extern const float lbl_806D5EC8;
 extern const float lbl_806D5ECC;
-extern const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4B0;
-extern const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4BC;
+extern const Vec3 g_mukadeBindOffset;
+extern const Vec3 g_mukadeBindRotation;
 extern void ItemObject_DecrementCategoryBudget();
 extern int Item_OrbitAnchorKart(void *, void *, void *, float, float);
 extern void SpriteSlot_Container_Free();
@@ -130,7 +130,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(Item *item, State *state)
             state->lift += state->gravity;
             if (state->lift <= zero) state->lift = zero;
         }
-        heights = *(const struct Heights *)MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8;
+        heights = *(const struct Heights *)g_mukadeHeadHeights;
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
         joint.y += state->lift + heights.values[KartCharacterParam_GetIdentityIndex(state->target)];
         state->height += 0.20000000298023224f;
@@ -271,11 +271,11 @@ void MukadeItem_TickHeldOrSnake_3839(Item *item, State *state)
         case 1:
             if (FinalLapCoinJump_CheckActiveForObject(state->owner)) item->visible = 0;
             else item->visible = 1;
-            bind = MukadeItem_TickHeldOrSnake_3839_rodata_8032F4B0;
+            bind = g_mukadeBindOffset;
             bind.x = lbl_806D5EB8 + KartCharacterParam_GetVfxBindHeightOffset(state->owner);
             {
                 Vec3 offset;
-                Vec3 rotation = MukadeItem_TickHeldOrSnake_3839_rodata_8032F4BC;
+                Vec3 rotation = g_mukadeBindRotation;
                 offset = bind;
                 Item_RenderCharacterScaledFromJoint12(item, &offset, &rotation, 1, lbl_806D5E7C);
             }
