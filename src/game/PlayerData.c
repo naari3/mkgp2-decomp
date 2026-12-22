@@ -334,8 +334,6 @@ static inline int Resolve(PlayerData *p, int idx) {
     }
     return id;
 }
-#pragma push
-#pragma auto_inline off
 void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
     int before = CountUnlocked(p);
     int flagIdx;
@@ -361,7 +359,6 @@ void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
         }
     }
 }
-#pragma pop
 
 #pragma push
 /* The same lookup as Resolve above, reading the extra flags as bytes of
