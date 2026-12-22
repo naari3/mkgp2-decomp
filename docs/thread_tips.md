@@ -4017,6 +4017,15 @@ means one file:
   the original generation order, which differs from this file's. The
   kNameCheck pointers and std::sqrtf's weak statics also sit in the
   compiled .sdata2 (the linker drops them).
+  Lead (12-22, lane 2, not tried): tools/extab_order.json's list
+  for the unit is the generation order, and it groups by method across
+  the classes (every *_Draw first, then the Update and Tick functions,
+  the ctors near the end), while .text groups by class (clFlowCard's own
+  six, then CardEntry, CardBuy, NameEntry, CoinWait, CardRead, the
+  helpers). That is the `-sym on` picture (each file's functions in a
+  cloned .text section, see the extab vs .text note): one header per
+  class with in-class (inline) members, compiled -inline deferred, would
+  give both orders, and the pool would follow the extab list.
 - clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
   (a #define alias in a shared header) were not tried.
 - The rest of the shared labels are named globals (g_hudPartMask*,
