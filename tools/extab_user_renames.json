@@ -6628,7 +6628,7 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__16clMapEffectParts": "data_80491988_data_806CFC48"
   },
-  "src/game/JointTracks.cpp": {
+  "src/game/MapAnim.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__9clMapAnim": "global:__RTTI__9clMapAnim",

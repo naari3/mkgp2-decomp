@@ -1,3 +1,6 @@
+/* imamura/MapAnim.cpp: clMapAnimManager (task buckets of map animations),
+ * clMapAnim (key-frame joint tracks) and clMapAnimHSD, with the course track
+ * tables. Was JointTracks.cpp + TaskBuckets.cpp. */
 #include "game/types/text_word.h"
 #include "game/types/clMapAnim.h"
 /* --- owned .rodata 0x803E5D38..0x803EEE30 (tools/own_data.py) --- */
