@@ -3725,6 +3725,31 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
 (over 8 bytes, or the literal goes to .sdata) to each function and run
 `strings` on the object.
 
+## Fakematch retries by shape, 12-22: what did not move
+
+- CardData_InitDefaults (LR loaded before r31/r30): `return;`, a one-pass
+  loop, `do {} while (0)`, an empty `if`, a zero-pass loop, chained tail
+  stores and a zero local all leave the 2-line difference.
+- clFlowCard CoinWait_TickChoice: with `unsigned char press = in->held == 1;`
+  the `(unsigned char)` cast is not needed, but the callee then has to take
+  `unsigned char` too, and CardEntry_TickChoice / CardBuy_TickChoice /
+  CardRead_TickCleaning need the `bool` parameter (they gain a `clrlwi`).
+  The dir-before-panel load order stays wrong without `opt_propagation off`
+  in six forms (inline wrapper, assignment in the argument, pointer local,
+  `operator->()`, inline readers for held and dir).
+- clFlowRound RoundTiles_SetState: solved in principle, see the message to
+  lane 2: with literals, `offset = <literal>; if (...) offset = -offset;`
+  gives the target's `lfs f0,C; fneg f31,f0` without `opt_common_subs off`.
+  The named-extern form can not do it (the load is CSE'd), so the mark goes
+  when the unit owns its float pool. Other marks on functions that still use
+  named float constants may have the same cause; retry them after their pool
+  is owned.
+- WarpAutoRun_Init (`scheduling 601`): chained zero stores, a zero local and
+  an inline three-float setter are all 8 lines off.
+- NamCamFlow NamCam_TickCountdown (volatile reload of `timer`): decrement
+  through an inline taking `int &` or `int *`, and post-decrement, are the
+  same 90 lines off as the plain form.
+
 ## Unrolled checksum loops need no pragma (12-22)
 
 `Card_VerifyChecksum` and `PlayerData_ReadCardVersion` carried

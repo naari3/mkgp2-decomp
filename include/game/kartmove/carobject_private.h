@@ -4,18 +4,6 @@
 #include "game/KartMovement.h"
 #include "game/types/KartParamSet.h"
 
-struct CarElem {
-    CarElem();
-    ~CarElem();
-    char pad[0xc];
-};
-
-struct CarObject {
-    char pad[0x258];
-    CarElem elems[4];
-    ~CarObject();
-};
-
 struct CarTrivial {
     CarTrivial();
     float x, y, z;

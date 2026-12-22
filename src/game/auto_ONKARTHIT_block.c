@@ -198,7 +198,7 @@ extern void AudioChannel_DtorWithSeStop();
 extern float *CObj_GetViewMatrix_Cached(void *scene);
 extern void CameraEffect_Apply(void *cam, float v, int kind);
 extern void Camera_RotateByYaw(void *cam, float yaw);
-extern void CarObject_Dtor();
+extern void KartMovement_Dtor();
 extern void CoinSystem_RemoveCoins(void *, int);
 extern float CollisionTest_CalcPenetration(void *checker, void *a, void *b);
 extern int DashZone_ProcessAutoRun(void *ctx, float x, float y, float z, float yaw);
