@@ -2791,7 +2791,10 @@ from an `auto_*` object. `python3 -I tools/zero_data_survey.py` lists the
 tools/own_zero_data.py game/<unit> <start> <end> [--write]` moves one range
 (recipe and pitfalls: docs/thread_tips.md, "Zero data to its owner").
 Done below 0x800A0000 (text): 25 units, .sbss 0x806D0FB0..0x806D1320 apart
-from BootDispatcher/VBlank, the card units and the singleton pointers.
+from the card units and the singleton pointers. BootDispatcher.cpp owns its
+.bss and .sbss since 12-22 (VBlank.c merged into it); left there:
+0x806D0FC8..0x806D0FE0 (the boot text console, used by BootDispatcher only
+but linked behind CObjLineBuffer's data, so another unit defines it).
 Open, by .sbss range: 0x806D1320..0x806D1898 (Rand, RaceScene_RenderPass,
 TaMode_FrameUpdate, RankLog and on), 0x806D18A0 and up; by .bss:
 0x805D2B10..0x80618C68 and the smaller ranges behind it. One unit per
