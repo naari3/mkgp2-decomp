@@ -3586,3 +3586,13 @@ the HEAD compile), not only the function you are looking at.
   `KeyGroup::HasCol` moved into a shared `KeyGroup.h`). Header-only type
   dedups need the same members in every copy, or a full rebuild
   (`rm -rf build/GNLJ82/src`) to catch this.
+- The `*SpeedCurves` bases are local aggregate initializer templates:
+  KartFx_DispatchGroupD_RingBurst copies 8 words from base+0x588 (a
+  `float angles[8]` template of zeros) and, after the eight
+  BuildOrientationFromYaw calls, `color[3] = {0.5, 1.0, 1.6}` and
+  `order[8] = {1, 1}` from base+0x5A8. Writing those locals (C89: the second
+  pair needs its own inner block) gives the template copies, but MWCC puts
+  the templates after all of the file's data (offset 0x8C0, not 0x588), so
+  the file-scope objects after 0x8032A3F4 must come from later in the source
+  or be templates themselves. Not landed; DrawEffectKartFx.c is the place to
+  try it.
