@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 /* ---- ZoneVisibilityUpdate.cpp ---- */
 #include "game/mapobject/mapobject.h"
 

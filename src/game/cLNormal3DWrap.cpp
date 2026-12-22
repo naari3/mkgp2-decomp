@@ -426,8 +426,6 @@ extern "C" void cLNormal3DWrap_Mgr_ReleaseSlot(clNormal3DNodeManager *mgr, cLNor
     }
 }
 
-#pragma readonly_strings on
-
 extern "C" int cLNormal3DWrap_Mgr_GetPeakActiveCount(void)
 {
     return g_normal3DWrapPeakCount;

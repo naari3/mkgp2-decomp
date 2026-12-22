@@ -329,8 +329,6 @@ void ShadowTree_Free(HSD_JObj *j, unsigned char keep) {
 }
 
 /* ---- ShadowTreeClone.c ---- */
-#pragma push
-#pragma readonly_strings on
 #include "game/ShadowTree_private.h"
 void ShadowTree_CloneJoint(HSD_JObj *src, HSD_JObj *dst, HSD_JObj *parent, unsigned char root) {
     ShadowJointFields *s = (ShadowJointFields *)src;
