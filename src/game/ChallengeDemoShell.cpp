@@ -1,7 +1,7 @@
 /*
  * 0x80124F2C..0x80125948: challenge demo with the nokonoko shells. The kart
  * gets a shell item, fires it at frame 100 and hit effects spawn on the
- * frames listed in ChallengeDemoShell_rodata_803559CC.
+ * frames listed in sShellHitFrames.
  */
 #include "game/DemoKartScene.h"
 #include "game/types/KartDriver.h"
@@ -19,7 +19,7 @@ void *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
 
 #include "game/types/clCGameDemoDK.h"
 
-static const float ChallengeDemoShell_rodata_803559CC[10] = {102.0f,120.0f,129.0f,151.0f,167.0f,170.0f,188.0f,210.0f,222.0f,228.0f};
+static const float sShellHitFrames[10] = {102.0f,120.0f,129.0f,151.0f,167.0f,170.0f,188.0f,210.0f,222.0f,228.0f};
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
@@ -151,7 +151,7 @@ int clCGameDemoDK::Update() {
     Vec eye;
     Vec target;
     for (unsigned int i = 0; i < 10; i++) {
-        if (time == ChallengeDemoShell_rodata_803559CC[i]) {
+        if (time == sShellHitFrames[i]) {
             char name[0x100];
             sprintf(name, "challenge_demo_hit_%d_joint", i + 1);
             HSD_JObj *hj = ResolveJointByName(shells, name);
