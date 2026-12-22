@@ -657,7 +657,7 @@ extern int g_vsKartSlot;
 extern int g_vsFramesSinceFinish;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
-extern unsigned char g_ezTopUseMenuSystem;
+#include "game/clEzTop.h"
 
 unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
