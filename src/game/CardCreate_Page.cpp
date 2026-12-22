@@ -67,15 +67,41 @@ typedef struct data_803FDF28_rodata_80311280_Pool {
 /* 8-aligned in the original: probably the first object of a TU */
 /* decl: FlashVectors / char */
 const char lbl_8030E598[] __attribute__((aligned(8))) = "50cc URA";
-const char lbl_8030E5A4[] = "100cc URA";
-const char lbl_8030E5B0[] = "150cc URA";
-const char lbl_8030E5BC[] = "take RANDOM";
-const char lbl_8030E5C8[] = "take GOLD";
-const char lbl_8030E5D4[] = "LOCATION TEST";
-const char lbl_8030E5E4[] = "DONKEY KONG";
-const char lbl_8030E5F0[] = "Ms.PAC-MAN";
-const char lbl_8030E5FC[] = "Take Standard";
-const char CardCreate_Page_rodata_8030E60C[] = "Take All";
+static const char * s_cardCreateCc0Names[3] = {
+    "Non",
+    "50cc",
+    (const char *)&lbl_8030E598,
+};
+static const char * s_cardCreateCc1Names[3] = {
+    "Non",
+    "100cc",
+    "100cc URA",
+};
+static const char * s_cardCreateCc2Names[3] = {
+    "Non",
+    "150cc",
+    "150cc URA",
+};
+/* Option labels of the card-create debug page (.sdata). */
+const char *g_cardCreateUsedNames[2] = { "50", "1" };
+const char *g_cardCreateGoldNames[2] = { "take RANDOM", "take GOLD" };
+const char *g_cardCreateLocTestNames[2] = { "MASTER", "LOCATION TEST" };
+static const char * s_cardCreateCharacterNames[13] = {
+    "MARIO",
+    "LUIGI",
+    "WARIO",
+    "PEACH",
+    "BOWSER",
+    "TOAD",
+    "DONKEY KONG",
+    "YOSHI",
+    "PAC-MAN",
+    "Ms.PAC-MAN",
+    "BLINKY",
+    "WALUIGI",
+    "MAMETCH",
+};
+const char *g_cardCreateItemModeNames[2] = { "Take Standard", "Take All" };
 /* element type read off the values (all floats), not from code; nothing
  * references it (force_active in config.yml) */
 const float lbl_8030E618[264] = {
@@ -113,41 +139,6 @@ const float lbl_8030E618[264] = {
     83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
     83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
     83.333336f, 5000.0f, 83.333336f
-};
-static const char * s_cardCreateCc0Names[3] = {
-    "Non",
-    "50cc",
-    (const char *)&lbl_8030E598,
-};
-static const char * s_cardCreateCc1Names[3] = {
-    "Non",
-    "100cc",
-    (const char *)&lbl_8030E5A4,
-};
-static const char * s_cardCreateCc2Names[3] = {
-    "Non",
-    "150cc",
-    (const char *)&lbl_8030E5B0,
-};
-/* Option labels of the card-create debug page (.sdata). */
-const char *g_cardCreateUsedNames[2] = { "50", "1" };
-const char *g_cardCreateGoldNames[2] = { lbl_8030E5BC, lbl_8030E5C8 };
-const char *g_cardCreateLocTestNames[2] = { "MASTER", lbl_8030E5D4 };
-const char *g_cardCreateItemModeNames[2] = { lbl_8030E5FC, CardCreate_Page_rodata_8030E60C };
-static const char * s_cardCreateCharacterNames[13] = {
-    "MARIO",
-    "LUIGI",
-    "WARIO",
-    "PEACH",
-    "BOWSER",
-    "TOAD",
-    (const char *)&lbl_8030E5E4,
-    "YOSHI",
-    "PAC-MAN",
-    (const char *)&lbl_8030E5F0,
-    "BLINKY",
-    "WALUIGI",
-    "MAMETCH",
 };
 static int s_cardCreateWins[16] = {
     (int)0x0,
