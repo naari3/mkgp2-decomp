@@ -785,7 +785,7 @@ typedef struct DriverStateView {
     int state1f8;                      /* 0x1f8 */
 } DriverStateView;
 
-/* item category tables inside the lbl_802EBA18 rodata blob
+/* item category tables inside the sSpeedCurves rodata blob
  * (+0x1b9c stride 0x14 x26, +0x1da4 stride 0x18 x11, +0x1eac stride 0xc x9,
  *  +0x1f18 stride 0xc x1, +0x1f24 stride 0x10 x1) */
 typedef struct ItemCatEntry12 {
@@ -811,7 +811,7 @@ typedef struct ItemCatEntry24 {
     char pad_0x4[0x14];                /* stride 0x18 */
 } ItemCatEntry24;
 
-/* item category sub-tables with their own labels (inside lbl_802EBA18 blob) */
+/* item category sub-tables with their own labels (inside sSpeedCurves blob) */
 
 /* 8-byte pair copied out of category tables into ItemStateBlock +0xc/+0x10 */
 typedef struct IdFlagPair {
@@ -935,7 +935,7 @@ struct ItemSecondaryLane {
     float blend;                       /* 0xc */
 };
 
-/* 7-entry x 0x18 item remap descriptor table (.rodata ItemEffect_SelectAndDispatch_rodata_802EBE64) */
+/* 7-entry x 0x18 item remap descriptor table (.rodata sItemRemapTable) */
 typedef struct ItemRemapEntry {
     int type;                          /* 0x0 */
     int itemId;                        /* 0x4 */
@@ -946,7 +946,7 @@ typedef struct ItemRemapEntry {
 /* vtable slot 13 (offset 0x34) dispatch fn used by ItemEffect_SelectAndDispatch */
 typedef int (*EffectDispatchFn)(void *obj, void *args, int mode);
 
-/* 58-entry x 0x64 item effect descriptor table (.rodata ItemEffect_GenericHandler_rodata_802EBF0C) */
+/* 58-entry x 0x64 item effect descriptor table (.rodata sItemEffectDescs) */
 struct ItemEffectDesc;
 
 /* per-desc apply hook at +0x50, invoked indirectly by ItemEffect_Dispatch
@@ -1099,7 +1099,7 @@ void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val);
 
 /* --- views for ItemEffect_Trap / ItemEffect_Projectile --- */
 
-/* trap effect table entry (stride 0x18, ItemEffect_Trap_rodata_802ED7BC) */
+/* trap effect table entry (stride 0x18, sTrapItems) */
 typedef struct TrapFxEntry {
     int id;             /* 0x0 */
     float scaleA;       /* 0x4: TryArm vector scale */
@@ -1110,7 +1110,7 @@ typedef struct TrapFxEntry {
 } TrapFxEntry;
 
 
-/* projectile effect table entry (stride 0x14, ItemEffect_Projectile_rodata_802ED5B4) */
+/* projectile effect table entry (stride 0x14, sProjectileItems) */
 typedef struct ProjFxEntry {
     int id;             /* 0x0 */
     float scaleA;       /* 0x4 */
@@ -1389,7 +1389,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, KartItemOps
  * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
  * ItemEffect_TryStartByCategory does. */
 /* element type read off the values (all floats), not from code */
-static const float lbl_802EBA18[255] = {
+static const float sSpeedCurves[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
     66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
     66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
@@ -1423,17 +1423,17 @@ static const float lbl_802EBA18[255] = {
     83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
 };
-static const float KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[8] = {
+static const float sBoostVisualBlend[8] = {
     0.625f, 0.5555556f, 0.1f, 0.0325f, 1.25f, 0.5555556f, 0.2f, 0.065f
 };
 /* Initial values of the half-extent / centre vectors in
  * CarObjectManager_RunKartKartCollisionSweep (kart A, then kart B). They are four
  * separate objects: the function addresses them from the pooled .rodata base. */
-static const Vec3 lbl_802EBE34 = { 0.0f, 0.0f, 0.0f };
-static const Vec3 lbl_802EBE40 = { 0.0f, 0.0f, 0.0f };
-static const Vec3 lbl_802EBE4C = { 0.0f, 0.0f, 0.0f };
-static const Vec3 lbl_802EBE58 = { 0.0f, 0.0f, 0.0f };
-static const ItemRemapEntry ItemEffect_SelectAndDispatch_rodata_802EBE64[7] = {
+static const Vec3 sSweepHalfExtentA = { 0.0f, 0.0f, 0.0f };
+static const Vec3 sSweepCentreA = { 0.0f, 0.0f, 0.0f };
+static const Vec3 sSweepHalfExtentB = { 0.0f, 0.0f, 0.0f };
+static const Vec3 sSweepCentreB = { 0.0f, 0.0f, 0.0f };
+static const ItemRemapEntry sItemRemapTable[7] = {
     {1, 119, 3, {23, 43, 62}},
     {0, 71, 2, {279, 23, -1}},
     {0, 3, 3, {285, 281, 282}},
@@ -1442,7 +1442,7 @@ static const ItemRemapEntry ItemEffect_SelectAndDispatch_rodata_802EBE64[7] = {
     {0, 3, 3, {285, 281, 23}},
     {0, 88, 3, {285, 281, 23}},
 };
-static const ItemEffectDesc ItemEffect_GenericHandler_rodata_802EBF0C[58] = {
+static const ItemEffectDesc sItemEffectDescs[58] = {
     {0, 43, 1, {0, 0, 0}, 30, 480, 0, {0, 0, 0}, 4, 8.0f, 0.8f, 0.8f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, 48, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, 49, 1, {0, 0, 0}, 30, 60, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 0, 0.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
@@ -1502,7 +1502,7 @@ static const ItemEffectDesc ItemEffect_GenericHandler_rodata_802EBF0C[58] = {
     {0, 282, 0, {0, 0, 0}, 30, 300, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 1, 5.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
     {0, 288, 0, {0, 0, 0}, 30, 600, 0, {0, 0, 0}, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f, 0.0f, 1, 10.0f, 0, {0, 0, 0, 0}, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
 };
-static const ProjFxEntry ItemEffect_Projectile_rodata_802ED5B4[26] = {
+static const ProjFxEntry sProjectileItems[26] = {
     {95, 0.3f, 1, -1, -1},
     {96, 0.3f, 1, -1, -1},
     {69, 0.5f, 1, -1, -1},
@@ -1530,7 +1530,7 @@ static const ProjFxEntry ItemEffect_Projectile_rodata_802ED5B4[26] = {
     {290, 0.9f, 2, -1, -1},
     {291, 0.9f, 1, -1, -1},
 };
-static const TrapFxEntry ItemEffect_Trap_rodata_802ED7BC[11] = {
+static const TrapFxEntry sTrapItems[11] = {
     {50, 0.5f, 24.0f, 30, -1, -1},
     {156, 0.5f, 24.0f, 30, -1, -1},
     {98, 0.5f, 24.0f, 45, -1, -1},
@@ -1543,7 +1543,7 @@ static const TrapFxEntry ItemEffect_Trap_rodata_802ED7BC[11] = {
     {284, 0.5f, 24.0f, 60, -1, -1},
     {97, 0.5f, 24.0f, 30, -1, -1},
 };
-static const ItemCatEntry12 ItemEffect_Explosion_rodata_802ED8C4[9] = {
+static const ItemCatEntry12 sExplosionItems[9] = {
     {112, -1, -1},
     {76, -1, -1},
     {99, -1, -1},
@@ -1554,10 +1554,10 @@ static const ItemCatEntry12 ItemEffect_Explosion_rodata_802ED8C4[9] = {
     {62, -1, -1},
     {77, -1, -1},
 };
-static const ItemCatEntry12 lbl_802ED930[1] = {
+static const ItemCatEntry12 sTornadoItems[1] = {
     {79, -1, -1},
 };
-static const ItemCatEntry16 lbl_802ED93C[1] = {
+static const ItemCatEntry16 sBossGrabItems[1] = {
     {107, 60, -1, -1},
 };
 /* element type read off the values (all small integers), not from code */
@@ -4877,7 +4877,7 @@ static inline int RemapPick(const ItemRemapEntry *e, int itemId, void *itemObj) 
     }
 }
 static inline int RemapItem(int itemId, void *itemObj) {
-    const ItemRemapEntry *e = ItemEffect_SelectAndDispatch_rodata_802EBE64;
+    const ItemRemapEntry *e = sItemRemapTable;
     int n = 7;
     do {
         int s = RemapPick(e, itemId, itemObj);
@@ -4929,7 +4929,7 @@ int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, 
         }
         return 2;
     }
-    desc = (ItemEffectDesc *)ItemEffect_GenericHandler_rodata_802EBF0C;
+    desc = (ItemEffectDesc *)sItemEffectDescs;
     for (n = 0; n < 0x3a; n++) {
         if ((unsigned char)(desc->itemId == itemId) == 1) {
             if (ItemStateGuard_IsActive(self->owner->stateBlock->guard) == 1 ||
@@ -5489,7 +5489,7 @@ int ItemEffect_TryStartByCategory_Wrap(ItemStateBlock *self, int itemId, void *a
 static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
     void *bb2;
     Vec3 vg;
-    ItemEffect_BossGrab(self->guard, self->owner->movement->transform, arg, lbl_802ED93C[idx].valA);
+    ItemEffect_BossGrab(self->guard, self->owner->movement->transform, arg, sBossGrabItems[idx].valA);
     bb2 = self->owner->billboard;
     ShadowBillboard_SetField0x6CAndComputeAxis(bb2, 4);
     {
@@ -5518,14 +5518,14 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
         m4->impact1b0 = lbl_806D26EC;
         m4->impact1b4 = lbl_806D26EC;
     }
-    self->activeId = lbl_802ED93C[idx].valB;
-    self->activeFlag = lbl_802ED93C[idx].valC;
+    self->activeId = sBossGrabItems[idx].valB;
+    self->activeFlag = sBossGrabItems[idx].valC;
 }
 int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) { /* 0x80051304 size:0x344 */
     int idx;
     Vec3 vt; /* sp+0x14, tornado branch */
 
-    idx = ItemTable_FindEntryByIdStride20((ItemCatEntry20 *)ItemEffect_Projectile_rodata_802ED5B4, 0x1a, itemId);
+    idx = ItemTable_FindEntryByIdStride20((ItemCatEntry20 *)sProjectileItems, 0x1a, itemId);
     if (idx >= 0) {
         if (self->curItemId >= 0) {
             return 2;
@@ -5540,7 +5540,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
         ItemEffect_Projectile(self, idx, arg);
         return 0;
     }
-    idx = ItemTable_FindEntryByIdStride24((ItemCatEntry24 *)ItemEffect_Trap_rodata_802ED7BC, 0xb, itemId);
+    idx = ItemTable_FindEntryByIdStride24((ItemCatEntry24 *)sTrapItems, 0xb, itemId);
     if (idx >= 0) {
         if (self->curItemId >= 0) {
             return 2;
@@ -5549,7 +5549,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
         ItemEffect_Trap(self, idx, arg);
         return 0;
     }
-    idx = ItemTable_FindEntryByIdStride12_v2((ItemCatEntry12 *)ItemEffect_Explosion_rodata_802ED8C4, 0x9, itemId);
+    idx = ItemTable_FindEntryByIdStride12_v2((ItemCatEntry12 *)sExplosionItems, 0x9, itemId);
     if (idx >= 0) {
         if (self->curItemId >= 0) {
             return 2;
@@ -5558,7 +5558,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
         ItemEffect_Explosion(self, idx, arg);
         return 0;
     }
-    idx = ItemTable_FindEntryByIdStride12_v1((ItemCatEntry12 *)lbl_802ED930, 0x1, itemId);
+    idx = ItemTable_FindEntryByIdStride12_v1((ItemCatEntry12 *)sTornadoItems, 0x1, itemId);
     if (idx >= 0) {
         void *bb;
 
@@ -5595,11 +5595,11 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
             vt.z = fz;
         }
         ShadowBillboard_SetVec3At0x70(bb, &vt);
-        self->activeId = lbl_802ED930[idx].valA;
-        self->activeFlag = lbl_802ED930[idx].valB;
+        self->activeId = sTornadoItems[idx].valA;
+        self->activeFlag = sTornadoItems[idx].valB;
         return 0;
     }
-    idx = ItemTable_FindEntryByIdStride16((ItemCatEntry16 *)lbl_802ED93C, 0x1, itemId);
+    idx = ItemTable_FindEntryByIdStride16((ItemCatEntry16 *)sBossGrabItems, 0x1, itemId);
     if (idx >= 0) {
         if (self->curItemId >= 0) {
             return 2;
@@ -5682,7 +5682,7 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
         p.z = fz;
     }
     ShadowBillboard_SetVec3At0x70(bb, &p);
-    *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&ItemEffect_Explosion_rodata_802ED8C4[idx].valA;
+    *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&sExplosionItems[idx].valA;
 }
 
 /* ItemEffect_Trap / ItemEffect_Projectile: matched 2026-11-10, see regalloc_patterns §83
@@ -5717,7 +5717,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
                 if (t2 + sum < lbl_806D26EC) scale = lbl_806D26E4;
             }
         }
-        scale *= ItemEffect_Trap_rodata_802ED7BC[idx].scaleB;
+        scale *= sTrapItems[idx].scaleB;
     }
     {
         KartMovementSpeedView *mv = self->owner->movement;
@@ -5734,15 +5734,15 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
         }
         {
             float *p = v;
-            Proj_scale(v, ItemEffect_Trap_rodata_802ED7BC[idx].scaleA);
+            Proj_scale(v, sTrapItems[idx].scaleA);
         }
         /* the declared sixth float (k) is not set up by this caller: f3 holds a leftover product */
-        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(self->guard, v, ItemEffect_Trap_rodata_802ED7BC[idx].mode, mv->accel1c8, scale);
+        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(self->guard, v, sTrapItems[idx].mode, mv->accel1c8, scale);
     }
     {
         typedef struct { int a, b; } TrapPair;
         self->owner->ownerDriver->itemBus->timer28 = scale;
-        *(TrapPair *)&self->activeId = *(const TrapPair *)&ItemEffect_Trap_rodata_802ED7BC[idx].valC;
+        *(TrapPair *)&self->activeId = *(const TrapPair *)&sTrapItems[idx].valC;
     }
 }
 
@@ -5795,11 +5795,11 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
     d.y = d.y * mag2;
     d.z = d.z * mag2;
     Proj_scale(&d.x, 1.0f / 60.0f);
-    Proj_scale(&d.x, ItemEffect_Projectile_rodata_802ED5B4[idx].scaleA);
-    ItemEffectImpact_TryArm(self->guard, &d.x, self->owner->movement->transform, ItemEffect_Projectile_rodata_802ED5B4[idx].mode8);
+    Proj_scale(&d.x, sProjectileItems[idx].scaleA);
+    ItemEffectImpact_TryArm(self->guard, &d.x, self->owner->movement->transform, sProjectileItems[idx].mode8);
     {
         typedef struct { int a, b; } ProjPair;
-        *(ProjPair *)&self->activeId = *(const ProjPair *)&ItemEffect_Projectile_rodata_802ED5B4[idx].valC;
+        *(ProjPair *)&self->activeId = *(const ProjPair *)&sProjectileItems[idx].valC;
     }
 }
 
@@ -5863,7 +5863,7 @@ void CarObject_GetField304Vec3(Vec3 *out, CarObjAux304View *car) { /* 0x80051DD0
 }
 
 /* Matched 2026-11-10 (regalloc_patterns 90). Levers: the four start vectors are separate
- * .rodata objects addressed from the pooled base (an out-of-bounds view of lbl_802EBA18
+ * .rodata objects addressed from the pooled base (an out-of-bounds view of sSpeedCurves
  * changes the 12-byte copies), the collide callback is a real virtual call, the index
  * of the outer loop reaches the bitset calls as int so no shared (unsigned long)i temp
  * is coalesced with it, and &bs is written at each use instead of a pointer local. */
@@ -5936,11 +5936,11 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
             mt = (float *)((char *)na->obj->body28 + 0x58);
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
-            halfA = lbl_802EBE34;
+            halfA = sSweepHalfExtentA;
             halfA.x = lbl_806D27AC * scrA[0];
             halfA.y = lbl_806D27AC * scrA[1];
             halfA.z = lbl_806D27AC * scrA[2];
-            centerA = lbl_802EBE40;
+            centerA = sSweepCentreA;
             centerA.x = mt[12];
             centerA.y = mt[13];
             centerA.z = mt[14];
@@ -5954,11 +5954,11 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
                         mt = (float *)((char *)nb->obj->body28 + 0x58);
                         Mtx4x4_TransposeTo4x3(mt, mtxB);
                         HSD_MtxGetRotation(mtxB, scrB);
-                        halfB = lbl_802EBE4C;
+                        halfB = sSweepHalfExtentB;
                         halfB.x = lbl_806D27AC * scrB[0];
                         halfB.y = lbl_806D27AC * scrB[1];
                         halfB.z = lbl_806D27AC * scrB[2];
-                        centerB = lbl_802EBE58;
+                        centerB = sSweepCentreB;
                         centerB.x = mt[12];
                         centerB.y = mt[13];
                         centerB.z = mt[14];
@@ -6204,11 +6204,11 @@ void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpe
         KartMovement_UpdateBoostVisualBlend_bss_806D1084 = 0.0f;
         if (*counter > 0) {
             (*counter)--;
-            mv->boostBlendR = KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[1];
-            mv->boostBlendG = KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[2];
-            mv->boostBlendB = KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[3];
+            mv->boostBlendR = sBoostVisualBlend[1];
+            mv->boostBlendG = sBoostVisualBlend[2];
+            mv->boostBlendB = sBoostVisualBlend[3];
             mv->accelFactor2c = 1.0f;
-            *outA = KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[0];
+            *outA = sBoostVisualBlend[0];
         } else {
             mv->boostBlendR = 0.0f;
             mv->boostBlendG = 0.0f;
@@ -6222,10 +6222,10 @@ void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpe
         sat = Saturate_Double((float)ticks - 1.0f, 0.0f, 2.0f);
         s = sat * lbl_806D2700;
         inv = 1.0f - s;
-        a = inv * KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[0] + s * KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[4];
-        r = inv * KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[1] + s * KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[5];
-        g = inv * KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[2] + s * KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[6];
-        b = inv * KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[3] + s * KartMovement_UpdateBoostVisualBlend_rodata_802EBE14[7];
+        a = inv * sBoostVisualBlend[0] + s * sBoostVisualBlend[4];
+        r = inv * sBoostVisualBlend[1] + s * sBoostVisualBlend[5];
+        g = inv * sBoostVisualBlend[2] + s * sBoostVisualBlend[6];
+        b = inv * sBoostVisualBlend[3] + s * sBoostVisualBlend[7];
         mv->boostBlendR = r;
         mv->boostBlendG = g;
         mv->boostBlendB = b;
