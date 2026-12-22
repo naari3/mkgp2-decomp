@@ -4043,6 +4043,22 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
     writes the @etb/@eti keys of the new block; the function renames of the
     old block stay behind and the link fails with undefined symbols. Move
     the lines (text edit), then `tools/fix_at_keys.py` for both units.
+- **CarBodyDamage: entry removed (12-22).** The unit is not deferred: its
+  functions are written in address order (the extab order is the address
+  order, which both forms give). clDamageAction's destructor is inline: its
+  out-of-line copy sits right behind the C7ItemOwners constructor because
+  that constructor's exception table is its first user, and the base class
+  is queued when ~clDamage (the first derived destructor) is generated,
+  between clDamage and clTornadoDamage. The straight form then had one
+  thing wrong: three pairs of 12-byte initialiser images in .rodata came
+  out in address order of their functions, the target has them reversed.
+  Images are allocated when a body is READ, so the two `Work` members and
+  `Snap` are inline functions read early (Tornado, Fly, TractorBeam); a big
+  inline member is not expanded and its copy lands behind its first caller,
+  which is where the target has both.
+  Signs to look for elsewhere: a function that directly follows its only
+  caller may be an inline member; a base destructor directly behind a
+  constructor whose members can throw is an inline one.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not

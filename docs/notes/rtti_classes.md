@@ -2331,6 +2331,13 @@ RankingCtorTables_801D286C.h are gone.
 
 ### nsCarBodyDamage: 20 units merged into CarBodyDamage.cpp (lane 2, landed 2026-12-01)
 
+Update 2026-12-22: the unit is NOT deferred and has no
+`tools/data_order.json` entry any more. Functions are in address order,
+`~clDamageAction` is inline, the two `Work` members and `Snap` are inline
+(docs/thread_tips.md, "data_order.json units, 12-22"). Where the text below
+says `-inline deferred`, reverse order or data_order, it describes the
+earlier form.
+
 `game/CarBodyDamage.cpp` replaces `ItemEffect_BossGrab.cpp` ..
 `ItemEffectTicks.cpp` (0x80052FB0..0x80056150: the ItemEffect*_Init /
 _Dtor / _TryArm units, `ExplosionTumble_Init.cpp`, `ItemEffect_TornadoLift.cpp`,
