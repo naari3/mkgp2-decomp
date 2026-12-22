@@ -358,7 +358,7 @@ extern "C" {
 unsigned char Sci2Card_IsCardInReader();
 unsigned char ServiceValue_Get();
 
-extern int lbl_806D19B8;
+extern int g_cardMenuStep;
 clMnTaskInterface *clMnCardT01_Create(int);
 }
 void clRsCard::Initial() {
@@ -374,7 +374,7 @@ void clRsCard::Initial() {
             this->fader.p->Set(0, duration, (short)duration);
             clFlowKart_SetupTextLayout(this->kart.p, 7);
         } else {
-            lbl_806D19B8 = 5;
+            g_cardMenuStep = 5;
             FlowSceneList *list = this->list.p;
             MnTaskManager_Add(list, clMnCardT01_Create(1), 40);
             ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD5);

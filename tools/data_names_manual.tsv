@@ -55,3 +55,5 @@ lbl_806CEFA0	g_texPaletteHeap	heap handle used by TEXLoadPalette / TEXReleasePal
 lbl_806D11F8	g_texPaletteTotalLoadedSize	TEXPalette_GetTotalLoadedSize
 lbl_806D1130	g_sceneLights	HSD_LObj list loaded by SceneModel_Init, freed by LObjList_Destroy
 lbl_806D1244	g_cardFontTransferStartTick	OSGetTick() when the print font transfer starts
+lbl_806D1050	g_vsPeerLap	zeroed by every game mode setup (VSMode/TaMode/DemoRace/clGameBattle), set from a peer packet byte 0x11 in clGameBattle; no reader in this build
+lbl_806D19B8	g_cardMenuStep	clMnCard ctor sets 0, CardSetupFlowDraw sets 5 when it opens clMnCardT01; no reader in this build

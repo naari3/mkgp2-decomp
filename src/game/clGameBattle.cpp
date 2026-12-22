@@ -53,7 +53,7 @@ int g_vsMyPcb = -1;
 int g_vsMasterPcb = -1;
 unsigned char g_vsFirstFinishPending = 1;
 int BtMode_Init_data_806CF14C = -1;
-extern int lbl_806D1050;
+extern int g_vsPeerLap;
 extern unsigned char BtMode_Init_bss_806D130C;
 }
 
@@ -69,7 +69,7 @@ clGameBattle::clGameBattle()
     ItemUse_ResetAllKartUseSlots();
     g_finalLapCoinJumpEnabled = 0;
     RaceScene_ClearPlayerSlotPointers();
-    lbl_806D1050 = 0;
+    g_vsPeerLap = 0;
     ProcessSystemTick("OK clGame::setting()");
     VoiceSystem_Init();
     ProcessSystemTick("OK clGame::clLive()");
@@ -155,7 +155,7 @@ extern int g_carPathIds[];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
 extern int g_itemChoiceMode, g_battleLoadDone;
 extern unsigned char g_vsRandSeed[4];
-extern int g_vsKartSlot, g_vsSyncPhase, lbl_806D1050, g_kartStartSlot;
+extern int g_vsKartSlot, g_vsSyncPhase, g_vsPeerLap, g_kartStartSlot;
 extern int g_sceneTransitionTimer, g_finalRacePosition, g_currentLap, g_raceResultCode;
 extern int VSMode_Init_bss_806D1304, VSMode_Init_bss_806D1308, g_vsFramesSinceFinish, g_totalLaps;
 extern int g_raceFrameCounterLo2digits, g_roundIndex, g_gameMode, g_humanPlayerCount;
@@ -304,7 +304,7 @@ void VSMode_Init(void* self_)
             cameraPeer = -1;
             if (i == g_vsMyPcb) human = 1;
             if (peer->hdr.bytes.status.confirmed) cameraPeer = i;
-            lbl_806D1050 = lap;
+            g_vsPeerLap = lap;
             RaceSlot_InitSlot(slot, i, peer->info.display.character, 1, 0);
             DebugPrintf("PCB%d : grid %d, p %d, chara %d\n", i, slot, i, peer->info.display.character);
             float x, z;

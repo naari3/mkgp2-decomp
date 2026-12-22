@@ -2895,7 +2895,7 @@ from the card units and the singleton pointers. BootDispatcher.cpp owns its
 but linked behind CObjLineBuffer's data, so another unit defines it).
 Also done 12-22: PathManager, PathCursor, TornadoEffect, LObjList,
 texPalette, OSAlloc_Game. Four pointers below 0x806D1140 have no owner yet
-(lbl_806D1050, g_shadowAreaMgr, g_pInputState, g_specialFaceMesh): each is
+(g_vsPeerLap, g_shadowAreaMgr, g_pInputState, g_specialFaceMesh): each is
 an 8-byte unit of its own, and none of the units whose text lies between
 the .sbss neighbours uses it, so the defining unit only holds the pointer
 (`python3 -I tools/zero_data_survey.py` shows the users; the candidates are
@@ -2936,7 +2936,7 @@ CardCreditFlow. Left there, with the reason:
   (0x806D1980, storage 0x806D19A0): 0x1C bytes between the pointer and
   its storage that no unit names.
 - g_itemModelSet / g_modelBank (0x806D19B0/19B4): two units in one 8-byte
-  slot. lbl_806D19B8 (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
+  slot. g_cardMenuStep (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
   Action (clCardErrCheck, deferred clMnCardErr): more than one user.
   (g_cc150RaceCount shares RoundResult's 8-byte slot, so RoundResult.cpp
   defines it since 12-22.)

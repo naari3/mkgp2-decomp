@@ -7568,6 +7568,7 @@ lbl_806D100C	g_strPcbLastResponseTick
 lbl_806D1010	g_strPcbInstance
 lbl_806D1040	g_sceneFlowCleanupTag
 lbl_806D1048	g_playDemoActive
+lbl_806D1050	g_vsPeerLap
 lbl_806D1060	g_shadowAreaMgr
 lbl_806D1070	g_namCam
 lbl_806D1074	NamCam_GetImageHandle_bss_806D1074
@@ -7834,6 +7835,7 @@ lbl_806D1958	AI_CalcRivalAvoidance_bss_806D1958
 lbl_806D1960	NamCamFlow_bss_806D1960
 lbl_806D1964	NamCamFlow_bss_806D1964
 lbl_806D19A8	g_collisionFileCount
+lbl_806D19B8	g_cardMenuStep
 lbl_806D19C0	g_cardT02PopupAlt
 lbl_806D19C4	g_cardT02WaitStep
 lbl_806D19C8	g_cardFadeLength

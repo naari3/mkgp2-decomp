@@ -408,7 +408,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
     ItemUse_ResetAllKartUseSlots();
-    lbl_806D1050 = 0;
+    g_vsPeerLap = 0;
     RaceScene_ClearPlayerSlotPointers();
     SetResourceLoadingFlag(0);
     DMAChannelManager_Init();
