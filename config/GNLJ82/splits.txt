@@ -3616,7 +3616,7 @@ game/clMnPopup.cpp:
 	.sdata2     start:0x806DAAC8 end:0x806DAAD8
 
 game/autodata/sdata2_806DAAD8.c:
-	.sdata2     start:0x806DAAD8 end:0x806DABA8
+	.sdata2     start:0x806DAAD8 end:0x806DAAF8
 
 game/clMnTaskInterface.cpp:
 	extab       start:0x80018C04 end:0x80018C0C
@@ -3634,6 +3634,7 @@ game/clMnYesNoWindow.cpp:
 	.data       start:0x804EC440 end:0x804EC568
 	.sdata      start:0x806D0298 end:0x806D02D8
 	.sbss       start:0x806D19F8 end:0x806D1A00
+	.sdata2     start:0x806DAAF8 end:0x806DABA8
 
 game/clObjCollChecker.cpp:
 	extab       start:0x8001933C end:0x8001938C

@@ -17,21 +17,6 @@
  */
 
 extern "C" {
-extern const float lbl_806DAB10;
-extern const float lbl_806DAB14;
-extern const float lbl_806DAB18;
-extern const float lbl_806DAB1C;
-extern const float lbl_806DAB20;
-extern const float lbl_806DAB24;
-extern const float lbl_806DAB28;
-extern const float lbl_806DAB2C;
-extern const float lbl_806DAB30;
-extern const float lbl_806DAB40;
-extern const float lbl_806DAB44;
-extern const float lbl_806DAB48;
-extern const float lbl_806DAB4C;
-extern const float lbl_806DAB50;
-extern const float lbl_806DAB54;
 
 #include "game/types/YesNoPos.h"
 extern const YesNoPos lbl_806DAAF8;
@@ -86,7 +71,7 @@ struct clMnYesNoInterface : clMnTaskInterface {
     void Place(ResCtrl &c, unsigned int col, float ox, float oy) {
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
-        c.Show(ox * scaleX + (x + slideX), oy * scaleY + (y + slideY), lbl_806DAB20);
+        c.Show(ox * scaleX + (x + slideX), oy * scaleY + (y + slideY), 1.0f);
     }
     /* Draws resource res at the absolute position (px, py). */
     void PutAbs(ResCtrl &c, int res, unsigned int col, float px, float py, int lay) {
@@ -94,29 +79,27 @@ struct clMnYesNoInterface : clMnTaskInterface {
         c.resId = res;
         c.SetColor(col);
         c.SetScaleXY(scaleX, scaleY);
-        c.Show(px, py, lbl_806DAB20);
+        c.Show(px, py, 1.0f);
         SpriteHandle_DrawOnce(&c, lay);
     }
 
     void SetSelected(bool sel) {
         if (selected != sel) {
             if (sel) {
-                Tween_Set(fade.p, 5, lbl_806DAB10, lbl_806DAB14);
-                Tween_Set(pulse.p, 5, lbl_806DAB18, lbl_806DAB1C);
-                Tween_Set(zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);
-                Tween_Set(zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);
+                Tween_Set(fade.p, 5, 0.0f, (-1.0f));
+                Tween_Set(pulse.p, 5, 0.8f, 0.73f);
+                Tween_Set(zoomX.p, 0xF, 1.0f, 1.06f);
+                Tween_Set(zoomY.p, 0xF, 1.0f, 1.04f);
             } else {
-                Tween_Set(fade.p, 5, lbl_806DAB2C, lbl_806DAB30);
-                Tween_Set(pulse.p, 5, lbl_806DAB20, lbl_806DAB24);
-                Tween_Set(zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);
-                Tween_Set(zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);
+                Tween_Set(fade.p, 5, 20.0f, 30.0f);
+                Tween_Set(pulse.p, 5, 1.0f, 1.06f);
+                Tween_Set(zoomX.p, 1, 1.0f, 1.0f);
+                Tween_Set(zoomY.p, 1, 1.0f, 1.0f);
             }
         }
         selected = sel;
     }
 };
-
-
 
 /* Draws resource res of a clMnYesNoInterface member function at (ox, oy) in button space. */
 #define YN_PUT(c, res, col, ox, oy, lay) \
@@ -130,15 +113,15 @@ struct clMnYesNoInterface : clMnTaskInterface {
     do {                                                                                \
         if ((b)->selected != (bool)(cond)) {                                            \
             if (cond) {                                                                 \
-                Tween_Set((b)->fade.p, 5, lbl_806DAB10, lbl_806DAB14);                \
-                Tween_Set((b)->pulse.p, 5, lbl_806DAB18, lbl_806DAB1C);                \
-                Tween_Set((b)->zoomX.p, 0xF, lbl_806DAB20, lbl_806DAB24);            \
-                Tween_Set((b)->zoomY.p, 0xF, lbl_806DAB20, lbl_806DAB28);            \
+                Tween_Set((b)->fade.p, 5, 0.0f, (-1.0f));                \
+                Tween_Set((b)->pulse.p, 5, 0.8f, 0.73f);                \
+                Tween_Set((b)->zoomX.p, 0xF, 1.0f, 1.06f);            \
+                Tween_Set((b)->zoomY.p, 0xF, 1.0f, 1.04f);            \
             } else {                                                                    \
-                Tween_Set((b)->fade.p, 5, lbl_806DAB2C, lbl_806DAB30);                \
-                Tween_Set((b)->pulse.p, 5, lbl_806DAB20, lbl_806DAB24);                \
-                Tween_Set((b)->zoomX.p, 1, lbl_806DAB20, lbl_806DAB20);              \
-                Tween_Set((b)->zoomY.p, 1, lbl_806DAB20, lbl_806DAB20);              \
+                Tween_Set((b)->fade.p, 5, 20.0f, 30.0f);                \
+                Tween_Set((b)->pulse.p, 5, 1.0f, 1.06f);                \
+                Tween_Set((b)->zoomX.p, 1, 1.0f, 1.0f);              \
+                Tween_Set((b)->zoomY.p, 1, 1.0f, 1.0f);              \
             }                                                                           \
         }                                                                               \
         (b)->selected = (cond);                                                         \
@@ -153,12 +136,12 @@ struct clMnSelYes : clMnYesNoInterface {
     TextManager *texts;
     bool noCredits;
     clMnSelYes(int kind_, int layer_) : clMnYesNoInterface(kind_, 1, layer_, 0), promptActive(0), showText(1),
-        fader70(new clIntCounter), fader74(new clFloatCounter(lbl_806DAB10)), fader78(new clFloatCounter(lbl_806DAB10)) {
+        fader70(new clIntCounter), fader74(new clFloatCounter(0.0f)), fader78(new clFloatCounter(0.0f)) {
         PreloadResource(0x729);
         PreloadResource(0x730);
         TweenI_Set(fader70.p, 0, 0, 1);
-        Tween_Set(fader74.p, 1, lbl_806DAB40, lbl_806DAB40);
-        Tween_Set(fader78.p, 1, lbl_806DAB40, lbl_806DAB40);
+        Tween_Set(fader74.p, 1, 0.5f, 0.5f);
+        Tween_Set(fader78.p, 1, 0.5f, 0.5f);
         texts = new TextManager[2];
         texts[0].font = 1;
         TexMgr_SetTexture(&texts[0], text0);
@@ -201,11 +184,11 @@ struct clMnCdAllowDraw : clMnTaskInterface {
     float y;
     unsigned char flag;
     clMnCdAllowDraw(int id, int layer_, float x_, float y_, unsigned char flag_)
-        : clMnTaskInterface(id), offset(new clFloatCounter(lbl_806DAB10)), scale(new clFloatCounter(lbl_806DAB10)), alpha(new clFloatCounter(lbl_806DAB10)),
+        : clMnTaskInterface(id), offset(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)), alpha(new clFloatCounter(0.0f)),
           layer(layer_), x(x_), y(y_), flag(flag_) {
-        Tween_Set(offset.p, 0x14, lbl_806DAB10, lbl_806DAB54);
-        Tween_Set(scale.p, 0xA, lbl_806DAB18, lbl_806DAB20);
-        Tween_Set(alpha.p, 0xA, lbl_806DAB10, lbl_806DAB20);
+        Tween_Set(offset.p, 0x14, 0.0f, 32.0f);
+        Tween_Set(scale.p, 0xA, 0.8f, 1.0f);
+        Tween_Set(alpha.p, 0xA, 0.0f, 1.0f);
     }
     ~clMnCdAllowDraw();
     virtual void Finish();

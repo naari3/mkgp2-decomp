@@ -21,12 +21,7 @@ typedef struct DListQuad {
     Vec vertex[4];
 } DListQuad;
 
-typedef struct DListQuadInfo {
-    Vec vertex[4];
-    int flags;
-    float value1;
-    float value2;
-} DListQuadInfo;
+#include "game/types/DListQuadInfo.h"
 
 extern DListVtxEntry g_dlistVtxAttrs[22];
 extern unsigned int g_dlistVtxSize;

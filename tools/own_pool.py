@@ -311,7 +311,11 @@ def carve(lo, hi, af, arange, name2addr, pad8=False):
     before = ''.join(p for ad, p in pieces if ad < lo)
     taken = [ad for ad, p in pieces if lo <= ad < hi]
     after = [(ad, p) for ad, p in pieces if ad >= hi]
-    if not taken or taken[0] != lo: return 'run start %#x is not a definition in %s' % (lo, af)
+    # the run may start with objects the unit defines itself (moved out of the
+    # autodata file by hand: a named table in front of the literals)
+    own = sorted(name2addr[n] for n in DEFINED if n in name2addr and lo <= name2addr[n] < hi)
+    if not taken or (taken[0] != lo and not (own and own[0] == lo and own[-1] < taken[0])):
+        return 'run start %#x is not a definition in %s' % (lo, af)
     if after and after[0][0] != hi: return 'run end %#x is not a definition in %s' % (hi, af)
     # MWCC also gives .sdata2 alignment 8 for a char array of 8 bytes, so a
     # tail that does not start 8-aligned is only safe when nothing in it can

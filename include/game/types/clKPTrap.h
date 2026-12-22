@@ -6,7 +6,7 @@
 #include "game/types/Vec3f.h"
 #include "game/types/GrowEntry.h"
 #include "game/types/KartDriver.h"
-struct DListQuadInfo { Vec3f vertex[4]; int flags; float value1, value2; };
+#include "game/types/DListQuadInfo.h"
 void *operator new(size_t);
 void operator delete(void *);
 #include "game/types/clNormal3D.h"

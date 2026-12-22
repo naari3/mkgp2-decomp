@@ -9,14 +9,14 @@
 
 #include "game/types/PlayerData.h"
 
-struct ItemList {
+struct RewardItemList {
     const int *items;
     int count;
 };
 
 extern "C" {
 extern int g_roundIndex;
-extern ItemList g_rewardItemLists[2];
+extern RewardItemList g_rewardItemLists[2];
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int mode);
 void PlayerData_Reset(PlayerData *pd, int a);
 unsigned char PlayerData_LoadFromCard(PlayerData *pd, void *src, int a);

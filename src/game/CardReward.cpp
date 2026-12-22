@@ -66,7 +66,7 @@ int CardReward_PickForCategory(int cat) {
 
 static inline bool HasAllItems(PlayerData *pd) {
     for (unsigned int k = 0; k < sizeof(g_rewardItemLists) / sizeof(g_rewardItemLists[0]); k++) {
-        const ItemList &l = g_rewardItemLists[k];
+        const RewardItemList &l = g_rewardItemLists[k];
         int j = l.count;
         while (j-- > 0) {
             if (!PlayerData_HasItem(pd, l.items[j], 1)) {
@@ -245,7 +245,7 @@ static int sPickerRoundItems[32] = {
     114, 109, 28, 89, 116, 110, 35, 85,
     148, 147, 149, 153, 152, 157, 151, 154
 };
-ItemList g_rewardItemLists[2] = {
+RewardItemList g_rewardItemLists[2] = {
     { sPickerRoundItems, 32 },
     { data_804EC754_data_804EC71C, 14 }
 };
