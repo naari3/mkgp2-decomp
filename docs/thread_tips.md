@@ -3739,3 +3739,16 @@ into literals (bytes from the DOL, Shift-JIS as UTF-8 text).
   rename entry got `"#preserve_comment": "1"`.
 - RankLog: a "" shared with a table entry decides the .sdata variables' place;
   define them after the table so the literal is pooled there.
+
+Lane 1 sweeps (12-22):
+- RTTI: unnamed `.sdata` {name, bases} pairs are `__RTTI__<len><class>`, scope:local;
+  their base lists and class-name strings are scope:local too. Check matched data per
+  unit after renaming (report.json): clMiyazaki and SceneRoleTransitions/Render drop
+  when their records get the name, so they keep lbl_.
+- 10k `.rodata` strings that no file names are scope:local (compiler literals).
+- tools/prune_pragmas.py with the default kinds can delete a trailing `#pragma pop`
+  (object identical, stack left unbalanced) and once moved a pop out of its
+  `#ifdef __MWERKS__`. Check push/pop counts per file after `--write`; rerun such
+  files with `--kinds` minus push,pop.
+- HudFlow's extab_order entry (Destroy generated first, placed last) is not fixed by
+  making Destroy an inline virtual: that also moves it to the start of .text.
