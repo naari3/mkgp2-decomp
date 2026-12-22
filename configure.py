@@ -809,7 +809,7 @@ config.libs = [
             Object(Matching, "game/GabyouItemHeld.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/GabyouItem.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/GabyouItemUpdate.cpp", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
-            Object(Matching, "game/GabyouTriple.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/GabyouTriple.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/TaruItem.c", extab_padding=b""),
             Object(Matching, "game/ReverseChallenge.cpp", extab_padding=b"\x00\x00", extra_cflags=["-i src/game", "-Cpp_exceptions on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
             Object(Matching, "game/ItemObject_OnchiSpeaker.c", extab_padding=b"\x00\x00"),

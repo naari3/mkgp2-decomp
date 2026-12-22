@@ -2576,12 +2576,15 @@ A file-scope static or a global const defined in the unit gives the same
 bytes but schedules the copy differently. Block locals are given the lowest
 stack slots, so the other locals declared after it in the target (the end of
 tick transform vectors, the sound positions) have to become block locals too.
-Literal order is open: in PumpShot (jnt26 before jnt25), KartAlertPanel
-(Restart before Stop), GabyouTriple (Parent's triples before Child's) and
-Tachometer (RenderDigits' floats before UpdateDisplaySpeed's) the target
-pools them against source and text order, while a plain test file pools in
-order. Strings can take named statics in the target order (PumpShot);
-aggregates cannot (scheduling), so GabyouTriple keeps its autodata.
+Pool order against text order: GabyouTriple (Parent's triples before
+Child's although Child comes first in .text) was `-inline deferred`: write
+the functions in reverse address order and build with the flag (text and
+extab come out in target order, initializer objects in parse order). Solved
+12-22 that way, with the parent's tables as block initializers and the
+child's trail end as a file static defined between the two. Still open:
+PumpShot (jnt26 before jnt25 inside one function; named statics used
+instead), KartAlertPanel (Restart before Stop) and Tachometer (RenderDigits'
+floats before UpdateDisplaySpeed's); try the deferred recipe there next.
 
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
