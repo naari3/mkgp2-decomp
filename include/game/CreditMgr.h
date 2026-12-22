@@ -21,4 +21,8 @@ unsigned char CreditMgr_TryConfirmPlay(int);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+extern unsigned char g_noCreditAtTitle;
+
 #endif /* GAME_CREDITMGR_H */

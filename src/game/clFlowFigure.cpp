@@ -163,7 +163,6 @@ struct AttractJoinState {
     int next;
 };
 extern "C" {
-extern unsigned char g_noCreditAtTitle;
 extern int g_pcbCreditChanged, g_gameMode;
 void PlayStats_IncPlayCount();
 void PlayStats_BeginPlaySession();
