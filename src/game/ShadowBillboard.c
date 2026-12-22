@@ -1003,7 +1003,7 @@ struct clPlayCamera {
     float saturation;
     float introFade;
     float heightA4;
-    float fieldA8;
+    float bumpA8;
     PCSpin spin;
     PCShake shake;
     int courseCam;
@@ -1039,7 +1039,7 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
       src(src_), flag18(flag18_), flag19(1),
       view((float *)MemoryManager_AllocTagged(0x40, lbl_802EE4FC, 0x8E)),
       fade60(0.0f), fade64(0.0f), fadeMode(0), holdMode(0),
-      targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightA4(0.0f), fieldA8(0.0f) {
+      targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightA4(0.0f), bumpA8(0.0f) {
     if (isPlayer == 1) {
         introFade = 1.0f;
     }

@@ -147,15 +147,15 @@ typedef struct DrawEffectParamView {
     unsigned char pad000[0xCC];
     int target;                 /* 0x0CC */
     unsigned char pad0d0[4];
-    unsigned char fieldD4;       /* 0x0D4 */
-    unsigned char fieldD5;       /* 0x0D5 */
+    unsigned char leftTerrainType;    /* 0x0D4 */
+    unsigned char rightTerrainType;   /* 0x0D5 */
     unsigned char pad0d6[0x104 - 0xD6];
-    unsigned char field104;      /* 0x104 */
+    unsigned char drawSpecialEffect;  /* 0x104 */
     unsigned char pad105[3];
-    float field108;              /* 0x108 */
-    unsigned char field10C;      /* 0x10C */
+    float averageTireStrength;        /* 0x108 */
+    unsigned char warpTransit;        /* 0x10C */
     unsigned char pad10d[3];
-    float field110;              /* 0x110 */
+    float pendingTireStrength;        /* 0x110 */
 } DrawEffectParamView;
 
 #define RELEASE(m, v)                                  \
@@ -1123,7 +1123,7 @@ extern double sin(double angle);
 void DrawEffect_SetFloat110(DrawEffectParamView *self, float value);
 void DrawEffect_SetByte10C(DrawEffectParamView *self, unsigned char value);
 void DrawEffect_SetByte104(DrawEffectParamView *self, unsigned char value);
-void DrawEffect_SetBytePairD4D5(DrawEffectParamView *self, unsigned char a, unsigned char b);
+void DrawEffect_SetBytePairD4D5(DrawEffectParamView *self, unsigned char left, unsigned char right);
 void DrawEffect_SetFloat108Avg(DrawEffectParamView *self, float a, float b);
 DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
@@ -5574,36 +5574,36 @@ void DrawEffect_SetFloat108Avg(DrawEffectParamView *self, float a, float b)
 {
     if (self != 0) {
         a += b;
-        self->field108 = a / 2.0f;
+        self->averageTireStrength = a / 2.0f;
     }
 }
 
-void DrawEffect_SetBytePairD4D5(DrawEffectParamView *self, unsigned char a, unsigned char b)
+void DrawEffect_SetBytePairD4D5(DrawEffectParamView *self, unsigned char left, unsigned char right)
 {
     if (self != 0) {
-        self->fieldD4 = a;
-        self->fieldD5 = b;
+        self->leftTerrainType = left;
+        self->rightTerrainType = right;
     }
 }
 
 void DrawEffect_SetByte104(DrawEffectParamView *self, unsigned char value)
 {
     if (self != 0) {
-        self->field104 = value;
+        self->drawSpecialEffect = value;
     }
 }
 
 void DrawEffect_SetByte10C(DrawEffectParamView *self, unsigned char value)
 {
     if (self != 0) {
-        self->field10C = value;
+        self->warpTransit = value;
     }
 }
 
 void DrawEffect_SetFloat110(DrawEffectParamView *self, float value)
 {
     if (self != 0) {
-        self->field110 = value;
+        self->pendingTireStrength = value;
     }
 }
 

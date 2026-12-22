@@ -1277,8 +1277,8 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     float turn;
     float grip = lbl_806D96D4;
     int wheelsOff = 0;
-    Scale((Vec3 &)k->v1ac, k->field1bc);
-    k->field2dc = 0;
+    Scale((Vec3 &)k->movementOffset, k->movementOffsetDecay);
+    k->yawThresholdExceeded = 0;
     if (k->hitTimer > 0) --k->hitTimer;
     if (k->flags[0] == 0) wheelsOff = 1;
     if (k->flags[1] == 0) ++wheelsOff;
@@ -1460,7 +1460,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         InitVec displacement(dxOut, dyOut, dzOut);
         ApplyDisplacement(k, displacement, lbl_806D973C+k->coinBonus);
         Add(k->pos, k->positionOffset);
-        Add(k->pos, (Vec3 &)k->v1ac);
+        Add(k->pos, (Vec3 &)k->movementOffset);
     }
     Copy(k->previousVelocity, k->velocity);
     Scale(k->previousVelocity, k->config->carryOver);
@@ -1477,7 +1477,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         angle = Saturate_Double(angle, -k->config->yawLimit, k->config->yawLimit);
         float yawCorrection = angle;
         if (Abs(angle) > k->config->yawThreshold) {
-            k->field2dc = 1;
+            k->yawThresholdExceeded = 1;
             if (k->field2fc == 1 || k->field2fd == 1) {
                 float basis = angle;
                 basis *= k->config->yawBoostBasis;
@@ -1616,16 +1616,16 @@ static inline int IsSpecialMovementMode() { return g_gameMode == 2 ? 1 : 0; }
 
 inline CarTrivial::CarTrivial() {}
 
-inline MovementState::MovementState(float a, float b) : scale(a), value(b) {
+inline MovementState::MovementState(float a, float b) : scale(a), decay(b) {
     vector.x = 0.0f;
     vector.y = 0.0f;
     vector.z = 0.0f;
 }
 
-inline MovementSettings::MovementSettings(int a, int b, bool special) {
+inline MovementSettings::MovementSettings(int table, int curveCount, bool special) {
     clamp = special;
-    speedTable = a;
-    field28 = b;
+    speedTable = table;
+    numSpeedCurves = curveCount;
     progress = 0.0f;
     throttle = 0.0f;
     driveSpeed = 0.0f;
@@ -1638,11 +1638,11 @@ inline MovementSettings::MovementSettings(int a, int b, bool special) {
 
 /* fakematch: expand four columns and two rows of the inlined product on GC/2.6. */
 #pragma ppc_unroll_instructions_limit 88
-CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, float x, float z, float angle)
+CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float x, float z, float angle)
     : owner(o), config((const KartParamSet *)cfg), settings((int)config->speedCurves, config->numSpeedCurves, IsSpecialMovementMode()),
       state(1.5f, 0.95f)
 {
-    field320 = context;
+    audioChannel = audio;
     gripLimit = config->gripLimit;
     responseScale = config->responseScale;
     pos.Set(x, 0.0f, z);
@@ -1682,7 +1682,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *context, flo
     liftVelocity.Set(0.0f, 0.0f, 0.0f);
     jumping = 0; airborne = 0;
     field2c0 = 1; flagsL = 1; flagsR = 1;
-    maxFallSpeed = 35.0f; speedScale = 1.0f; field2dc = 0;
+    maxFallSpeed = 35.0f; speedScale = 1.0f; yawThresholdExceeded = 0;
     coinBonus = 0.0f; spdScale = 1.0f; mueScale = 1.0f;
     field2fc = 0; field2fd = 0; atTargetSpeed = 0;
     boostSpeed = 0.0f; boostAccel = 0.0f; boostGrip = 0.0f;

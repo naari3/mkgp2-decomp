@@ -3,10 +3,10 @@
 
 typedef struct KartEffectFadeTransitOwner {
     unsigned char pad[8];
-    unsigned int field8;
-    float fieldC;
+    unsigned int speedClass;
+    float progress;
     unsigned char pad10[0x18];
-    int field28;
+    int numSpeedCurves;
 } KartEffectFadeTransitOwner;
 
 extern void KartBody_SetWarpTransitFlag(void *kartBody, int enabled);
@@ -48,11 +48,11 @@ void KartEffectFadeTransit_Tick(KartEffectFadeTransit *self)
             Clear(self);
 
             owner = self->owner;
-            if (owner->field28 > 0) {
-                if (owner->fieldC < 0.0f) {
-                    owner->fieldC = 0.0f;
+            if (owner->numSpeedCurves > 0) {
+                if (owner->progress < 0.0f) {
+                    owner->progress = 0.0f;
                 }
-                owner->field8 = 0;
+                owner->speedClass = 0;
             }
             KartBody_SetWarpTransitFlag(self->kartBody, 0);
             ShadowBillboard_BeginFadeCleanup(self->shadowBillboard);

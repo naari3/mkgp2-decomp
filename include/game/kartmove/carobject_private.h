@@ -60,15 +60,15 @@ struct MovementInit {
     unsigned char capped, reverse;
     bool clamp;
     unsigned char field23;
-    int speedTable, field28;
+    int speedTable, numSpeedCurves;
     float wallDamping;
     unsigned char reverseSteer, pad31[7];
     float gripLimit, responseScale;
     InitVec pos, prev;
     Matrix44 orientation, previous, matrixD8, matrix118;
     InitVec heading, velocityDelta, desiredVelocity, velocity, previousVelocity, fallVelocity, groundNormal;
-    CarTrivial v1ac;
-    float field1b8, field1bc, field1c0, steerTurn, yaw;
+    CarTrivial movementOffset;
+    float movementOffsetScale, movementOffsetDecay, field1c0, steerTurn, yaw;
     float yawDelta, prevYaw, pad1d4;
     float response, damping, currentSpeed, wheelSpin, driveWheelSpin;  /* wheel angles: speed / param 0x88, drive speed / param 0x8C (PhysicsStep) */
     InitVec v1ec, impulse;
@@ -83,13 +83,13 @@ struct MovementInit {
     unsigned char jumping, airborne, landed, pad2bf;
     int field2c0, flagsL, flagsR, pad2cc, pad2d0;
     float maxFallSpeed, speedScale;
-    unsigned char field2dc, pad2dd[3];
+    unsigned char yawThresholdExceeded, pad2dd[3];
     float coinBonus, boostSpeed, boostAccel, boostGrip, mueScale, spdScale, gripScale;
     unsigned char field2fc, field2fd, atTargetSpeed, pad2ff;
     float scale;
     InitVec v304, positionOffset;
     int pad31c;
-    void *field320;
+    void *audioChannel;
     MovementInit(void *, unsigned char *, void *, float, float, float);
 };
 

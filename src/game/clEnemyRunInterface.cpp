@@ -84,7 +84,7 @@ public:
     unsigned char grounded,colliding;
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
-    int collisionTimer,fieldC4,fieldC8;
+    int collisionTimer,itemHitMode,fieldC8;
     PhysicsCollisionVec push,collision;
     EnemyRunMatrix world;
     void *collidedObject;        /* 0x124: set by PhysicsState_SetCollidedObject */
@@ -154,7 +154,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     targetMaximumSpeed=0.0f;
     targetMinimumSpeed=0.0f;
     wallHit=0;
-    fieldC4=0;
+    itemHitMode=0;
     fieldC8=0;
     scale=1.0f;
     slipStrength=0.0f;
@@ -1844,9 +1844,9 @@ void PhysicsState_SetCollidedObject(clEnemyRunInterface *self, void *obj) { self
 void PhysicsState_SetAvoidance(clEnemyRunInterface *self, unsigned char v) { self->avoidanceEnabled = v; }
 void PhysicsState_SetItemHitMode(clEnemyRunInterface *self, unsigned char flag) {
     if (flag) {
-        self->fieldC4 = 2;
+        self->itemHitMode = 2;
     } else {
-        self->fieldC4 = 0;
+        self->itemHitMode = 0;
     }
 }
 void PhysicsState_SetScale(clEnemyRunInterface *self, float v) { self->scale = v; }
