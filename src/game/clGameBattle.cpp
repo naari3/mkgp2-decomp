@@ -628,7 +628,7 @@ extern int g_currentSceneState;
 extern unsigned char g_isCommHost;
 extern unsigned int *HSD_RandSeedPtr;
 extern int g_tamagoPickCursor;
-extern int lbl_806D1350;
+extern int g_vsSharedSeed;
 extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
 extern unsigned char g_raceEnded;
@@ -808,7 +808,7 @@ static inline void VsSeedRandom(void)
     *HSD_RandSeedPtr = SyncSlot_GetRecv()[0x1b];
     Rand_SetSeedDebug(SyncSlot_GetRecv()[0x1b]);
     g_tamagoPickCursor = SyncSlot_GetRecv()[0x1b];
-    lbl_806D1350 = SyncSlot_GetRecv()[0x1b];
+    g_vsSharedSeed = SyncSlot_GetRecv()[0x1b];
     ReplayRandCursor_Reset(REG_ARGS1(0)); /* the callee ignores its parameter */
 }
 
