@@ -4080,6 +4080,27 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   the class body, the whole class inline with an inline destructor (the
   table then lands after the template's, before clMnPopup's).
 
+  Second look (12-22, with the stack model): the target needs the weak
+  template table BELOW clMnTaskManager in the queue (written after it), but
+  a weak table is queued when code first names it, on top. An explicit
+  `template class clYTaskManager<clMnTaskInterface>;` in front of the first
+  function changes nothing. The straight, non-deferred form (the answer for
+  CarBodyDamage) is out: it would write the tables as clMnTaskManager,
+  clMnPopup, clMnPopupCoin, the reverse of the target. Note for whoever
+  continues: here the dropped weak table sits between two kept tables and
+  leaves no bytes, while in clEzMenu the same situation left 12 zero bytes.
+
+- Lead for the `auto_inline off` pragmas, not followed up yet (12-22):
+  in a unit that is not deferred, a callee can only be expanded when it is
+  defined in front of its caller, so first compare the address order with
+  the source order. clCSResultChallenge.cpp: clCSResultChallenge_TickHud
+  (0xF4) lies in front of its only caller Update (0x9B0) and still is a
+  call, and it calls ChallengeResultHud_Update, which lies behind it.
+  Either the unit boundary is wrong (Load and TickHud, or TickHud up to
+  ChallengeResultHud_AnimExtra, as a unit of their own) or the function
+  has compiled-out assertions. Check the section boundaries (padding in
+  .rodata / .sdata2, extab order) before trying forms.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
