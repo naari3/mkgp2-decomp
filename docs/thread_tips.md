@@ -3747,7 +3747,16 @@ where the source needs an object (KartMovement `*(const volatile float
     renumber them from the own_pool object: match each key's target name
     to the section+offset in the normal build object, then read the
     compiled name at that place in build/own_pool/game__X.o (values may
-    carry a `global:` prefix).
+    carry a `global:` prefix). In a unit without `-inline deferred` a
+    plain static helper keeps its own extab entry in the object, so the
+    entries of every function after it move: match by function instead
+    (`python3 -I tools/extab_remap_by_function.py build/GNLJ82/src/game/X.o
+    build/own_pool/game__X.o src/game/X.cpp` prints old key, new key).
+  - clMnLabel.cpp (landed 12-22): the pool opens with 1.0/0.0 from
+    `Tween_Set(c, 1, 1.0f, 1.0f)` / `(c, 1, 0.0f, 0.0f)` that the code
+    reaches only later, and 0.6 sits just before 320. Plain static
+    HoldOne/HoldZero before the first function and DimBackground before
+    Finish put them there; all three are inlined and stripped.
   - clCpop.cpp: two 0.0 and two 1.0 entries; 0x806DAEC0..0x806DAED8 (0, 16,
     24, 0.5, 1, padded to 8) is read only by the TextRow functions, and
     clCpop's own pool starts at 0x806DAED8, so TextRow looks like its own
@@ -3824,6 +3833,25 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   only declared (the weak table is emitted all the same), Update/Draw in
   the class body, the whole class inline with an inline destructor (the
   table then lands after the template's, before clMnPopup's).
+
+## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
+
+The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
+amsrv), so a library-wide compiler or flag was the obvious suspect. Measured
+on amnet.c with the natural `t = &g_amNetTrace[n & 7];` (baseline 24 lines of
+label noise, natural form 48):
+
+- compilers: GC/1.3.2 (the unit's), 2.0, 2.5, 2.6, 2.7 all 48; 1.3 636;
+  1.3.2r 371; 1.0, 1.1, 1.2.5, 1.2.5n about 4170;
+- flags on 1.3.2: `-proc 750`, `-fp fmadd`, `-opt speed`, `-opt
+  nolifetimes`, `-opt nodeadcode` 48; `-O3`, `-opt level=3`, `-opt nodead`
+  84; `-opt nostrength` 120; `-opt noloop` 239; `-opt nopropagation` 387;
+  `-O4,s`, `-opt space` 653; `-opt nocse` 875; `-O2` 1429; `-opt
+  nopeephole` 1667; `-proc 603/604/generic` 1200 to 2200; no scheduling
+  2701.
+
+So the cause is in the source of each function, not in how the library was
+built.
 
 ## Fakematch retries by shape, 12-22: what did not move
 

@@ -267,7 +267,6 @@ extern "C" const char lbl_802E96FC[] = "CObj ProjectionType is not PERSPECTIVE \
 extern "C" const char lbl_802E9728[] = "stLine2 line_no1[] = {\n";
 extern "C" const char lbl_802E9740[] = "\tLINE1(% 14ff, % 14ff, % 14ff),\n";
 extern "C" const char lbl_802E9764[] = "\tLINE_END(%d),\n";
-extern "C" const char lbl_802E9774[] = "scene_data";
 
 clCamera::clCamera(const char *name) {
 
@@ -282,7 +281,7 @@ clCamera::clCamera(const char *name) {
     farClip = lbl_806D22F4;
     archive = FileLoader_Open(name);
     if (archive) {
-        desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive), lbl_802E9774);
+        desc = (Scene3DDesc *)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive), "scene_data");
         if (desc->camera) {
             cobj = HSD_CObjLoadDesc(desc->camera->desc);
             nearClip = HSD_CObjGetNear(cobj);

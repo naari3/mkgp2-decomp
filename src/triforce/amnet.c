@@ -17,22 +17,22 @@ NetState g_amNet;
 
 /* Five board-config tables; separate objects so Net_SetupDevice addresses them off
  * one pooled .rodata base (addi rX, base, 0x0/0x28/0x40/0x50/0x78). */
-const u32 amnet_setup_nm_rodata_803F2798[10] = {0x00800000, 0x00001000, 0x00000020, 0x00000000, 0x00000200, 0x00000200, 0x00A00000, 0x00100000, 0x00B00000, 0x00100000};
-const u32 lbl_803F27C0[6] = {0x00D00000, 0x00100000, 0x000FF000, 0x00000000, 0x00D00000, 0x00100000};
-const u32 lbl_803F27D8[4] = {0x00C00000, 0x00001000, 0x00000020, 0x00000000};
-const u32 lbl_803F27E8[10] = {0x00040000, 0x00001000, 0x00000020, 0x00000000, 0x00000200, 0x00000200, 0x00100000, 0x00080000, 0x00180000, 0x00080000};
-const u32 lbl_803F2810[6] = {0x00080000, 0x00080000, 0x0007F000, 0x00000000, 0x00080000, 0x00080000};
+const u32 kNetSockCfgKind1[10] = {0x00800000, 0x00001000, 0x00000020, 0x00000000, 0x00000200, 0x00000200, 0x00A00000, 0x00100000, 0x00B00000, 0x00100000};
+const u32 kNetLinkACfgKind1[6] = {0x00D00000, 0x00100000, 0x000FF000, 0x00000000, 0x00D00000, 0x00100000};
+const u32 kNetLinkBCfgKind1[4] = {0x00C00000, 0x00001000, 0x00000020, 0x00000000};
+const u32 kNetSockCfgKind3[10] = {0x00040000, 0x00001000, 0x00000020, 0x00000000, 0x00000200, 0x00000200, 0x00100000, 0x00080000, 0x00180000, 0x00080000};
+const u32 kNetLinkACfgKind3[6] = {0x00080000, 0x00080000, 0x0007F000, 0x00000000, 0x00080000, 0x00080000};
 
-const NetHandler amnet_setup_nm_rodata_803F2828[12] = {
+const NetHandler kAmSrvHandlers0000[12] = {
     AmSrv_Ack, AmSrv_Ack, AmSrv_SetStateFlags_Cmd2, AmSrv_SetStateFlags_Cmd3, AmSrv_SetMemBase, AmSrv_ReadMem32,
     AmSrv_WriteMem32, AmSrv_SetStateWord7, AmSrv_ReadStateWord, AmSrv_Ack, AmSrv_ReadMemBlock, AmSrv_WriteMemBlock,
 };
 
-const NetHandler amnet_setup_nm_rodata_803F2858[4] = {AmSrv_Ack, AmSrv_Ack, AmSrv_SetStateWords9And10, AmSrv_Ack};
+const NetHandler kAmSrvHandlers0300[4] = {AmSrv_Ack, AmSrv_Ack, AmSrv_SetStateWords9And10, AmSrv_Ack};
 
-const NetDispatch amnet_nm3_rodata_803F2868[3] = {
-    {0x0000, 12, amnet_setup_nm_rodata_803F2828},
-    {0x0300, 4, amnet_setup_nm_rodata_803F2858},
+const NetDispatch kAmSrvDispatch[3] = {
+    {0x0000, 12, kAmSrvHandlers0000},
+    {0x0300, 4, kAmSrvHandlers0300},
     {0, 0, NULL},
 };
 
@@ -185,7 +185,7 @@ static inline NetHandler HandlerFor(NetPacket* pkt) {
     const NetDispatch* d;
     const NetHandler* fns;
     cmd = BSWAP16(pkt->flags);
-    d = amnet_nm3_rodata_803F2868;
+    d = kAmSrvDispatch;
     while ((fns = d->fns) != NULL) {
         if ((cmd & 0x7F00) == d->key) {
             idx = cmd & 0xFF;
@@ -704,16 +704,16 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
             dev->statAddr = off + 0x900020;
             InitializeDevCommand(dev);
             InitializeDevClear(dev->statAddr, dev);
-            memcpy(g_amNet.cfgA, amnet_setup_nm_rodata_803F2798, sizeof(g_amNet.cfgA));
+            memcpy(g_amNet.cfgA, kNetSockCfgKind1, sizeof(g_amNet.cfgA));
             g_amNet.cfgA[0] += off;
             g_amNet.cfgA[6] += off;
             g_amNet.cfgA[8] += off;
             AcSock_Init(g_amNet.cfgA);
-            memcpy(g_amNet.cfgB, lbl_803F27C0, sizeof(g_amNet.cfgB));
+            memcpy(g_amNet.cfgB, kNetLinkACfgKind1, sizeof(g_amNet.cfgB));
             g_amNet.cfgB[0] += off;
             g_amNet.cfgB[4] += off;
             AmSrv_InitLinkA(g_amNet.cfgB);
-            memcpy(g_amNet.cfgC, lbl_803F27D8, sizeof(g_amNet.cfgC));
+            memcpy(g_amNet.cfgC, kNetLinkBCfgKind1, sizeof(g_amNet.cfgC));
             g_amNet.cfgC[0] += off;
             AmSrv_InitLinkB(g_amNet.cfgC);
         }
@@ -750,12 +750,12 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
         dev->statAddr = 0x89000200;
         InitializeDevClear(dev->cmdAddr, dev);
         InitializeDevClear(dev->statAddr, dev);
-        memcpy(g_amNet.cfgA, lbl_803F27E8, sizeof(g_amNet.cfgA));
+        memcpy(g_amNet.cfgA, kNetSockCfgKind3, sizeof(g_amNet.cfgA));
         g_amNet.cfgA[0] += 0x89000000;
         g_amNet.cfgA[6] += 0x89000000;
         g_amNet.cfgA[8] += 0x89000000;
         AcSock_Init(g_amNet.cfgA);
-        memcpy(g_amNet.cfgB, lbl_803F2810, sizeof(g_amNet.cfgB));
+        memcpy(g_amNet.cfgB, kNetLinkACfgKind3, sizeof(g_amNet.cfgB));
         g_amNet.cfgB[0] += 0x89000000;
         g_amNet.cfgB[4] += 0x89000000;
         AmSrv_InitLinkA(g_amNet.cfgB);

@@ -1574,8 +1574,6 @@ static const unsigned int KartItem_ApplyImpactReflectAndDampVelocity_rodata_802E
 static const unsigned int KartItem_PerFrameStep_rodata_802ED9F4[3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
-static const char lbl_802EDA20[51] = "clCarObject::clBodyDamageEffector result is error\n";
-static const char lbl_802EDA80[34] = "vector::construction length error";
 
 
 int ItemEffect_TryStartByCategory_Wrap(ItemStateBlock *self, int itemId, void *arg);
@@ -3790,7 +3788,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
         break;
     }
     default:
-        ((void (*)(const char *, ...))DebugPrintf)((const char *)lbl_802EDA20);
+        ((void (*)(const char *, ...))DebugPrintf)((const char *)"clCarObject::clBodyDamageEffector result is error\n");
         break;
     }
     KartItem_TickActiveEffectsTwoLane((ItemEffectTable *)self->kartItem);
@@ -6038,7 +6036,7 @@ static inline unsigned long Bitset_FillWord(unsigned char value) {
 }
 
 extern "C" void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *pval) {
-    if (n > Bitset_MaxSize()) throw std::length_error((const char *)lbl_802EDA80);
+    if (n > Bitset_MaxSize()) throw std::length_error((const char *)"vector::construction length error");
     if (n != 0) {
         self->size = n;
         self->cap = n + 32 - (((n - 1) & 31) + 1);

@@ -38,9 +38,6 @@ int EnemyItemTable_Get(void);
 int EnemyItemTable_GetPosture(int ctx, int item);
 }
 
-extern const float lbl_806DB668;
-extern const float lbl_806DB66C;
-
 #include "game/types/Vec3.h"
 
 struct Vec3c : Vec3 {
@@ -131,7 +128,6 @@ static const Vec3 sQuadTop[4] = {
     {31.0f, 61.0f, 0.0f},
     {-31.0f, 61.0f, 0.0f}
 };
-
 
 struct PalSlot {
     unsigned char free;
@@ -360,7 +356,6 @@ extern "C" void OSReport(const char *fmt, ...);
 /* Built with -inline deferred: functions are emitted in reverse source order. */
 clEFacePolyEffect::~clEFacePolyEffect() {}
 
-
 void clEFacePolyEffect::Start(int item) {
     Clear();
     switch (EnemyItemTable_GetPosture(EnemyItemTable_Get(), item)) {
@@ -441,6 +436,12 @@ void clEFacePolyEffect::Start(int item) {
     }
 }
 
+static void FadeOutSlow(clEFacePolyEffect *e);
+static void FadeOutFast(clEFacePolyEffect *e);
+static void FadeIn(clEFacePolyEffect *e);
+static void RiseStep(Vec3c &v);
+static void RiseStart(Vec3c &v);
+
 void clEFacePolyEffect::Update() {
     switch (type) {
     case 1:
@@ -486,7 +487,7 @@ void clEFacePolyEffect::Update() {
             }
             break;
         case 3:
-            alpha -= 0.033333335f;
+            FadeOutSlow(this);
             if (alpha < 0.0f) {
                 alpha = 0.0f;
                 Clear();
@@ -515,7 +516,7 @@ void clEFacePolyEffect::Update() {
             }
             break;
         case 3:
-            alpha -= 0.04f;
+            FadeOutFast(this);
             if (alpha < 0.0f) {
                 alpha = 0.0f;
                 Clear();
@@ -530,16 +531,14 @@ void clEFacePolyEffect::Update() {
     case 13:
         switch (state) {
         case 0:
-            vF0.z = 10.0f;
-            vF0.y = -30.0f;
+            RiseStart(vF0);
             vF0.x = 0.0f;
             alpha = 1.0f;
             state = 1;
             timer = 0;
             break;
         case 1:
-            vF0.z += -0.25f;
-            vF0.y += 0.75f;
+            RiseStep(vF0);
             if (++timer >= 40) {
                 state = 2;
                 timer = 0;
@@ -565,15 +564,13 @@ void clEFacePolyEffect::Update() {
         }
         switch (state) {
         case 10:
-            pos2.z = 10.0f;
-            pos2.y = -30.0f;
+            RiseStart(pos2);
             anim = 7;
             state = 11;
             break;
         case 11:
-            pos2.z += -0.25f;
-            pos2.y += 0.75f;
-            alpha += 0.025f;
+            RiseStep(pos2);
+            FadeIn(this);
             if (alpha >= 1.0f) {
                 alpha = 1.0f;
                 state = 12;
@@ -788,8 +785,8 @@ void clEFacePolyEffect::UpdStar() {
         break;
     case 1:
         pos.y += speed;
-        speed -= lbl_806DB668;
-        if (pos.y < lbl_806DB66C) {
+        speed -= 0.4f;
+        if (pos.y < 1.2f) {
             speed = -speed;
         }
         if (--timer < 0) {
@@ -921,6 +918,17 @@ void clEFacePolyEffect::UpdWobble() {
     MakeMtx(mtxA, scale, pos, rot);
 }
 
+/* Plain static helpers: generated where they are defined (in reverse,
+ * under -inline deferred), so their constants are pooled here, then
+ * inlined into Update. */
+static void FadeOutSlow(clEFacePolyEffect *e) {
+    e->alpha -= 0.033333335f;
+}
+
+static void FadeOutFast(clEFacePolyEffect *e) {
+    e->alpha -= 0.04f;
+}
+
 void clEFacePolyEffect::UpdSlide() {
     switch (state) {
     case 0:
@@ -985,6 +993,20 @@ void clEFacePolyEffect::UpdSlide() {
         PSMTXConcat(rot, sc, sc);
         PSMTXConcat(mtxC, sc, mtxC);
     }
+}
+
+static void FadeIn(clEFacePolyEffect *e) {
+    e->alpha += 0.025f;
+}
+
+static void RiseStep(Vec3c &v) {
+    v.z += -0.25f;
+    v.y += 0.75f;
+}
+
+static void RiseStart(Vec3c &v) {
+    v.z = 10.0f;
+    v.y = -30.0f;
 }
 
 clEFacePoly::clEFacePoly(KartDriver *o, int a, int b, int c) {
@@ -1081,7 +1103,6 @@ volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000);
 #define FIFO GXWGFifo
 extern "C" {
 extern const float g_faceIconScaleX, g_faceIconScaleY;
-extern const float lbl_806DB5E0, lbl_806DB5E8, lbl_806DB5EC, lbl_806DB5F0, lbl_806DB5F4;
 void GXSetCullMode(int); void GXClearVtxDesc();
 void GXSetVtxDesc(int,int); void GXSetVtxAttrFmt(int,int,int,int,int);
 void GXSetNumChans(int); void GXSetChanCtrl(int,int,int,int,int,int,int);
@@ -1142,7 +1163,7 @@ static inline void TransformQuads(FaceDrawVec *vertices, const FaceDrawVec *quad
     }
 }
 static inline void FillFaceUV(float *uv, const float *rect) {
-    float mid = lbl_806DB5EC * (rect[3] - rect[1]) + rect[1];
+    float mid = 0.5f * (rect[3] - rect[1]) + rect[1];
     uv[0]=rect[0]; uv[1]=mid; uv[2]=rect[2]; uv[3]=mid;
     uv[4]=rect[2]; uv[5]=rect[1]; uv[6]=rect[0]; uv[7]=rect[1];
     uv[8]=rect[0]; uv[9]=rect[3]; uv[10]=rect[2]; uv[11]=rect[3];
@@ -1153,7 +1174,7 @@ static inline void FillFaceUVExpanded(float *uv, const float *rect) {
     float bottom, left, right, top, factor, mid, difference;
     top=rect[1]; bottom=rect[3]; left=rect[0];
     difference=bottom-top;
-    factor=lbl_806DB5EC;
+    factor=0.5f;
     mid=factor*difference+top;
     right=rect[2];
     uv[0]=left; uv[1]=mid; uv[2]=right; uv[3]=mid;
@@ -1166,7 +1187,7 @@ static inline void FillDisplacedFaceUV(float *uv, const float *rect, FaceDrawVec
     float bottom, left, mid, top, factor, right, difference;
     top=rect[1]; bottom=rect[3]; left=rect[0];
     difference=bottom-top;
-    factor=lbl_806DB5EC;
+    factor=0.5f;
     mid=factor*difference+top;
     right=rect[2];
     uv[0]=left; uv[1]=mid; uv[2]=right; uv[3]=mid;
@@ -1294,7 +1315,7 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     float rect[4];
     FaceDrawVec offset, eye;
     if (!self->kart) return;
-    if (self->scale <= lbl_806DB5E0) {
+    if (self->scale <= 0.0f) {
         if (self->sub->anim == 0) {
             if (++self->timer >= 160) self->sub->finished=1;
         } else if (self->sub->anim == 1) {
@@ -1316,19 +1337,19 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     PSMTXScale(scale,self->scale*g_faceIconScaleX,self->scale*g_faceIconScaleY,self->scale);
     PSMTXTrans(translation,self->x,self->y,self->z);
     PSMTXCopy(CObj_GetProjMatrix_Cached(GetCourseScene3D()),projection);
-    projection[2][3]=lbl_806DB5E0; projection[1][3]=lbl_806DB5E0; projection[0][3]=lbl_806DB5E0;
+    projection[2][3]=0.0f; projection[1][3]=0.0f; projection[0][3]=0.0f;
     PSMTXConcat(projection,scale,scale);
     PSMTXConcat(scale,self->sub->m[0],world[0]);
     PSMTXConcat(translation,world[0],world[0]);
     PSMTXConcat(scale,self->sub->m[1],world[1]);
     PSMTXConcat(translation,world[1],world[1]);
-    offset.z=lbl_806DB5E0; offset.y=lbl_806DB5E0; offset.x=lbl_806DB5E0;
+    offset.z=0.0f; offset.y=0.0f; offset.x=0.0f;
     clCamera *scene=GetCourseScene3D();
     if (scene) {
         CObj_GetEyePosition(scene,&eye);
         offset.x=eye.x-self->x; offset.z=eye.z-self->z;
         Vec3_Normalize(&offset,&offset);
-        offset.x*=lbl_806DB5E8; offset.z*=lbl_806DB5E8;
+        offset.x*=0.1f; offset.z*=0.1f;
     }
     if (self->left>0) {
         FaceDrawVec *draw=vertices;
@@ -1377,14 +1398,14 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
         offset.x+=offset.x; offset.z+=offset.z;
         FillFaceUVExpanded(uvBase,rect);
         unsigned int color=0xffffff00;
-        color=(color&~0xff)|((int)(lbl_806DB5F0*self->sub->alpha)&0xff);
+        color=(color&~0xff)|((int)(255.0f*self->sub->alpha)&0xff);
         DrawCachedQuads(vertexBase,uvBase,&offset,color);
     }
     HSD_StateInvalidate(0x7e); GXSetCullMode(2);
     kind=self->sub->anim;
     if (kind!=-1) {
         float frame=++self->timer;
-        if (kind==0) frame+=lbl_806DB5F4;
+        if (kind==0) frame+=360.0f;
         PSMTXConcat(projection,self->sub->animMtx,temporary);
         PSMTXConcat(translation,temporary,temporary);
         Object_SetAnimBinding(self->models[kind],temporary,0);

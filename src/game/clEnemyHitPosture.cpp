@@ -62,7 +62,7 @@ void ItemEffectBus_OrMask(ItemEffectBus *bus, unsigned long long mask);
 void TornadoEffect_ApplyItemVisual_Primary(void *effect, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *effect, int item, int on);
 
-extern const float lbl_803BD0F0[3] = {9.6f, 9.6f, 12.0f};
+extern const float kEnemyKartExtent[3] = {9.6f, 9.6f, 12.0f};
 }
 
 struct Mtx44f {
@@ -305,7 +305,7 @@ void clEnemyHitSmall::Update() {
         while (n < 0.0f) {
             n += 6.2831855f;
         }
-        h = lbl_803BD0F0[1];
+        h = kEnemyKartExtent[1];
         if (ang < 1.5707964f || 4.712389f < ang) {
             float sv = sin(ang);
             this->trans.m[3][0] = 0.0f;
@@ -345,7 +345,7 @@ void clEnemyHitMedium::Update() {
         while (n < 0.0f) {
             n += 6.2831855f;
         }
-        h = lbl_803BD0F0[1];
+        h = kEnemyKartExtent[1];
         if (ang < 1.5707964f || 4.712389f < ang) {
             float sv = sin(ang);
             this->trans.m[3][0] = 0.0f;
@@ -385,7 +385,7 @@ void clEnemyHitLarge::Update() {
         while (n < 0.0f) {
             n += 6.2831855f;
         }
-        h = lbl_803BD0F0[1];
+        h = kEnemyKartExtent[1];
         if (ang < 1.5707964f || 4.712389f < ang) {
             float sv = sin(ang);
             this->trans.m[3][0] = 0.0f;
@@ -887,7 +887,7 @@ public:
 };
 
 extern "C" {
-extern const int lbl_803BD0FC[11] = {0, 30, 60, 90, 60, 0, 30, 0, 1, 120, 0};
+extern const int kEnemyPostureDurations[11] = {0, 30, 60, 90, 60, 0, 30, 0, 1, 120, 0};
 void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint);
 }
 
@@ -1000,7 +1000,7 @@ extern "C" void DriveBehavior_QueueItemReaction(DriveBehavior *self, int wp) {
         p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), wp);
         p.waypoint = wp;
         self->queue.push_front(p);
-        q.duration = lbl_803BD0FC[EnemyItemTable_GetPosture(EnemyItemTable_Get(), wp)];
+        q.duration = kEnemyPostureDurations[EnemyItemTable_GetPosture(EnemyItemTable_Get(), wp)];
         q.waypoint = 0;
         self->queue.push_front(q);
         self->remaining = q.duration;

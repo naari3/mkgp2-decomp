@@ -61,10 +61,10 @@ void DebugPrintf(const char *fmt, ...);
 int rand(void);
 }
 
-extern const float DNFlash_tail_rodata_803D0798[3];
-extern const float lbl_803D07A4[3];
-extern const float lbl_803D07B0[3];
-extern const TriggerBox DNFlash_tail_rodata_803D07BC[4];
+extern const float g_dnFlashScales[3];
+extern const float g_dnFlashAreaX[3];
+extern const float g_dnFlashAreaZ[3];
+extern const TriggerBox g_dnFlashTriggerBoxes[4];
 
 template <class T> T Min(const T &a, const T &b) {
     return a < b ? a : b;
@@ -74,13 +74,13 @@ static inline int AreaIndex(float x, float z) {
     int ix = -1;
     int iz = ix;
     for (int i = 0; i < 3; i++) {
-        if (x < lbl_803D07A4[i]) {
+        if (x < g_dnFlashAreaX[i]) {
             ix = i;
             break;
         }
     }
     for (int i = 0; i < 3; i++) {
-        if (z > lbl_803D07B0[i]) {
+        if (z > g_dnFlashAreaZ[i]) {
             iz = i;
             break;
         }
@@ -95,13 +95,13 @@ static inline int AreaIndexV(const Vec3f &p) {
     int ix = -1;
     int iz = ix;
     for (int i = 0; i < 3; i++) {
-        if (p.x < lbl_803D07A4[i]) {
+        if (p.x < g_dnFlashAreaX[i]) {
             ix = i;
             break;
         }
     }
     for (int i = 0; i < 3; i++) {
-        if (p.z > lbl_803D07B0[i]) {
+        if (p.z > g_dnFlashAreaZ[i]) {
             iz = i;
             break;
         }

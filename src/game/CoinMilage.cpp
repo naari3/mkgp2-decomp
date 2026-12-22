@@ -51,14 +51,14 @@ static const float kParTime[8][2] = {
 extern const int g_coinMilestoneCharas[13] = { 0, 3, 6, 9, 11, 7, 4, 12, 8, 10, 2, 5, 1 };
 extern const int g_coinMilestoneTickets[10] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
 extern const int g_coinTicketAnimIds[10] = { 3140, 3136, 3135, 3137, 3138, 3141, 3143, 3139, 3144, 3142 };
-extern const char lbl_803C44C4[12] = "ちょんまげ";
-extern const char lbl_803C44D0[16] = "ウォンテッド";
-extern const char lbl_803C44E0[12] = "げいしゃ";
-extern const char lbl_803C44EC[12] = "かいぞく";
-extern const char lbl_803C44F8[12] = "くまちゃん";
-extern const char lbl_803C4504[12] = "ネコミミ";
-extern const char lbl_803C4510[12] = "マジシャン";
-extern const char lbl_803C451C[16] = "きょうりゅう";
+extern const char kTicketChonmage[12] = "ちょんまげ";
+extern const char kTicketWanted[16] = "ウォンテッド";
+extern const char kTicketGeisha[12] = "げいしゃ";
+extern const char kTicketKaizoku[12] = "かいぞく";
+extern const char kTicketKumachan[12] = "くまちゃん";
+extern const char kTicketNekomimi[12] = "ネコミミ";
+extern const char kTicketMagician[12] = "マジシャン";
+extern const char kTicketKyouryuu[16] = "きょうりゅう";
 static const CoinTimeTable kTimesFwdShort = {{
     { { 0, "ta_mr_short.bin", 7128, 117.0f }, { 1, "ta_mr_long.bin", 7192, 118.0f } },
     { { 6, "ta_dk_short.bin", 6653, 111.0f }, { 6, "ta_dk_long.bin", 6976, 120.0f } },
@@ -100,7 +100,7 @@ static const CoinTimeTable kTimesRev = {{
     { { 11, "ta_dn_shortR.bin", 7708, 126.4000015258789f }, { 0, "ta_dn_longR.bin", 7687, 126.0999984741211f } },
 }};
 /* Ticket label per kind, [i][isJapanese()]. */
-extern "C" const char * g_coinTicketTexts[10][2] = { lbl_803C44C4, "Special", lbl_803C44D0, "Special", "アフロ", "Special", lbl_803C44E0, "Special", lbl_803C44EC, "Special", "かぶと", "Special", lbl_803C44F8, "Special", lbl_803C4504, "Special", lbl_803C4510, "Special", lbl_803C451C, "Special" };
+extern "C" const char * g_coinTicketTexts[10][2] = { kTicketChonmage, "Special", kTicketWanted, "Special", "アフロ", "Special", kTicketGeisha, "Special", kTicketKaizoku, "Special", "かぶと", "Special", kTicketKumachan, "Special", kTicketNekomimi, "Special", kTicketMagician, "Special", kTicketKyouryuu, "Special" };
 } /* extern "C" */
 
 extern "C" {

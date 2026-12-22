@@ -88,7 +88,6 @@ void HSD_StateInitDirect(int vtxfmt, u32 rendermode)
     GXSetCurrentMtx(GX_PNMTX0);
 }
 
-const Vec3 zOne = { 0, 0, 1 };
 
 static void mkVBillBoardMtx(HSD_JObj* jobj, MtxPtr src, MtxPtr dst)
 {
@@ -106,7 +105,7 @@ static void mkVBillBoardMtx(HSD_JObj* jobj, MtxPtr src, MtxPtr dst)
         PSVECScale(&pos, &az, -1.0F / (FLT_EPSILON + VECMag(&pos)));
         VECCrossProduct(&uy, &az, &ax);
     } else {
-        Vec3 up = zOne;
+        Vec3 up = { 0, 0, 1 };
         VECCrossProduct(&uy, &up, &ax);
     }
     mag = VECMag(&ax);

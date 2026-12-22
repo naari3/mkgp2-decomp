@@ -33,7 +33,6 @@ extern float Rand_RangeFloat(float lo, float hi);
 extern void SoundMgr_PlaySE_Positional(int se, void *, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-static const Vec sTargetOffset = { 0.0f, 20.0f, 10.0f };
 
 static inline float Item_sqrtf(float x)
 {
@@ -137,7 +136,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
 
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec tgt = sTargetOffset;
+    Vec tgt = { 0.0f, 20.0f, 10.0f };
     float m[4][4];
     float l1;
     float l2;
