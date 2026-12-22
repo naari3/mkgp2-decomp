@@ -4328,6 +4328,32 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   file's .text first, then one section per other file in the order in which
   its first function is GENERATED (not read).
 
+- resultscene.cpp (extab_order entry stays, measured 12-22). The entry
+  only moves `~SpriteHolder` and `~clTaskInterface` to slots 3 and 4, right
+  behind clCSSceneEnding::Update, which names both; their .text is at the
+  end of the unit (TI's Draw, Update, IsFinished, destructor, then
+  `~SpriteHolder`, then `__sinit`). The last two names of the entry
+  (`~clSceneInterface`, `~ResCtrl`) are weak copies the linker drops, their
+  place is free.
+  - All four clTaskInterface members inline in the class body plus
+    RESULTSCENE_INLINE_SPRITE_HOLDER, `-sym on` and the stripped stand-in
+    give the target's .text and extab order (160 bytes of main.dol left).
+    What fails is the class data: clTaskInterface is then keyless and its
+    table is written second (target: last), its name before
+    "clStaffrollTask" (target: after).
+  - Only the destructor inline in the class body: table and names are
+    right (key function Update, generated last), but `~SpriteHolder`
+    creates its section first and ends up in front of `~clTaskInterface`.
+  - Both destructors as out-of-class `inline` definitions in
+    resultscene_shared.h: one section, `~SpriteHolder` first, and the
+    table is second again.
+  - So the table says the key function of clTaskInterface is generated
+    last, and the extab says its destructor has slot 4. A toy unit with
+    the same shape (plain destructors defined first, named by a function
+    with an unwind table) never gives a plain function an early slot,
+    with or without automatic inlining. MapAnim.cpp (`~clMapAnimBase`)
+    shows the same split between slot and place.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
