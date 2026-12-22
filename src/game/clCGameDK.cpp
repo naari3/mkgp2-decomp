@@ -269,7 +269,6 @@ void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void NokoNoko_UpdateAll();
 int NokoNoko_CountDefeated();
-int Clamp_Int(int, int, int);
 void ResCtrl_Clear(ResCtrl *);
 void NokoNoko_StopAllAlive();
 unsigned char NokoNoko_FindNearest(NkVec *pos, NkVec *out);
@@ -404,6 +403,7 @@ inline void ShotVec::Zero() { x = y = z = 0.0f; }
 #include "game/MiniGame.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
+#include "game/StrPcbDevice.h"
 
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time
