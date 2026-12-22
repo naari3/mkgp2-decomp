@@ -21,7 +21,6 @@ extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
-extern void SetActiveCamera(int, void *);
 extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
@@ -344,6 +343,7 @@ struct RCQuadEdges {
 
 
 #include "game/types/clCGameWC.h"
+#include "game/BootDispatcher.h"
 
 clCGameWC::clCGameWC() {
     Vec3 pos;

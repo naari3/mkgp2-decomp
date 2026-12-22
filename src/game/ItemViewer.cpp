@@ -21,6 +21,7 @@
 #include "game/types/InputPlayer.h"
 
 #include "game/types/TextManager.h"
+#include "game/SpriteHandle.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; this unit emits the destructor. */
 inline TextManager::~TextManager() {}
 
@@ -43,7 +44,6 @@ const char *Item_GetLocalizedName(int item);
 void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawOnce(ResCtrl *rc, int a);
 void SpriteHandle_DrawSingleLayer(int mode);
-void SpriteHandle_DrawAllLayersThunk2(void);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *ctx, TextManager *text, int a);
 }

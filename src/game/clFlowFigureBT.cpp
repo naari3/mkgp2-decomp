@@ -27,20 +27,16 @@ void SetRumbleMode(int a, int b, int c);
 void RumbleUpdate(void);
 void InitRumbleController(int arg);
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
-signed char PcbSync_AnyPeerAtState5(void);
-int CountPeersInBattleWithRole(int role);
-float PcbSyncTable_GetMyValue(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
 unsigned char CreditMgr_AcceptorIsAbsent(void);
 unsigned char CreditMgr_TryConfirmPlay(int slot);
-void PlayStats_IncSinglePlayJoin(void);
+void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
 void PlaySoundDSP(int id);
 void FlowTimer_Set(float v);
 void PreloadResource(int id);
-void ReleaseResource(int id);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
 void SpriteAnim_Draw(Sprite *sprite);
@@ -54,6 +50,8 @@ void Sprite_Destroy(Sprite *sprite, int del);
 }
 
 #include "game/types/clFlowFigureBT.h"
+#include "game/PCBCheck.h"
+#include "game/SpriteHandle.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {
@@ -91,7 +89,7 @@ int clFlowFigureBT::Step() {
         unsigned char ok = 0;
         if (CreditMgr_AcceptorIsAbsent()) {
             ok = 1;
-            PlayStats_IncSinglePlayJoin();
+            PlayStats_IncPlayCount();
             PlayStats_BeginPlaySession();
         } else if (CreditMgr_TryConfirmPlay(0)) {
             ok = 1;

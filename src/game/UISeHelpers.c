@@ -1,3 +1,4 @@
+#include "game/BootDispatcher.h"
 /*
  * UI sound-effect helpers @ 0x801FE150..0x801FE3BC: small SoundMgr_Play
  * wrappers used by the menu and result scenes, one unit.
@@ -22,7 +23,6 @@ void UI_PlaySeDecide(void) {
     SoundMgr_Play(0x4D);
 }
 
-extern int isJapanese(void);
 
 /* Hooks with no sound left in them. */
 void UiSE_PanelClose(void) {

@@ -566,9 +566,7 @@ extern int g_maxCoins;    /* longest standstill frames */
 extern int g_rankLogPrevZone;  /* previous hazard zone */
 extern void *GetPlayerCarObject(void);
 extern unsigned char IsRaceStarted(void);
-extern KartDriver *CarObject_GetRenderObj(void *car);
 extern float *KartDriver_GetKartRootMtx(void *driver);
-extern float KartItem_GetCurrentSpeedWithBonus(void *car);
 extern float KartItem_GetMaxSpeedWithBonus(void *car);
 extern float KartMovement_GetVelocityMagnitude(KartDriver *obj);
 extern void *ZoneTable_Get(void);
@@ -1113,6 +1111,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
  * in a file of its own so that under -sym on its .text follows the main
  * file's (docs/notes/rtti_classes.md). */
 #include "src/game/RankLog_singleton.inc"
+#include "game/auto_ONKARTHIT_block.h"
 
 clRankLog::~clRankLog() {}
 

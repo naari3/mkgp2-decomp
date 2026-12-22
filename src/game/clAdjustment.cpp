@@ -1,9 +1,8 @@
 /* clAdjustment: compiler-owned vtable and RTTI. */
 void operator delete(void *) throw();
-extern "C" void SpriteHandle_ResetAll(void);
-extern "C" void PreloadResource(int);
 
 #include "game/types/clAdjustment.h"
+#include "game/SpriteHandle.h"
 
 extern "C" const int resourceIds[4] = {0, 1, 3, 2};
 

@@ -2,9 +2,10 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemBendParam.h"
+#include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern float KartFxParam_GetConst1p5(void *kart);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec *src, void *kart);
 extern float Vec3_ToYaw(void *v);
@@ -284,7 +285,6 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -297,7 +297,6 @@ extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *se
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern unsigned char g_kannsyakuDamaSpriteAnims[4];
 
 static inline void ItemObject_TickTimer(unsigned int *t)
@@ -392,10 +391,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[3]);
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
-extern void SpriteSlot_SetScale(void *slot, float s);
 extern ItemObject *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);

@@ -113,8 +113,6 @@ void SpriteHandle_DrawOnce(ResCtrl *r, int mode);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
-void PCBComm_SetEntryPressed(void);
-unsigned char PCBComm_ConfirmHostBattle(void);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 }
@@ -147,6 +145,7 @@ static inline float ElapsedMs(OSTime start) {
 }
 
 #include "game/types/CoinPromptHolder.h"
+#include "game/PCBCheck.h"
 
 inline CourseBanner::CourseBanner() : state(3), timer(0) {
     main.mode = 2;

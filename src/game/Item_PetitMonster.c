@@ -2,6 +2,8 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
+#include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
@@ -10,7 +12,6 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern float BuildOrientationFromYaw(float a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -120,7 +121,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable)
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
@@ -310,15 +310,12 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 extern const char lbl_80331648[];
 extern const char lbl_80331658[];

@@ -3,19 +3,14 @@
  * Vtable, base lists, RTTI records and type names are compiler-emitted. */
 #include "game/FlowScene.h"
 #include "game/types/clRaceCountNum.h"
+#include "game/SpriteHandle.h"
 
 extern "C" {
 extern const int kRaceCountNumResIds[6] = {2846, 2846, 2847, 2848, 2849, 2850};
 void PreloadResource(int res);
 void ReleaseResource(int res);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
-void SpriteHandle_SetActiveFlag(int sprite, int active);
-void SpriteHandle_RecomputeCull(int sprite);
 void SpriteLayer_SetResource(int sprite, int res);
-void SpriteHandle_SetPos(int sprite, float x, float y);
-void SpriteHandle_SetScale(int sprite, float sx, float sy);
 int Fraction_GetDigit(int value, int digit);
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);

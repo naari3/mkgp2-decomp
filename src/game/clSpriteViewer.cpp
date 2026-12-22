@@ -4,9 +4,9 @@
  * because -inline deferred emits functions last-to-first. */
 #include "game/SpriteBrowser_private.h"
 #include "game/types/clJobRunner.h"
+#include "game/BootDispatcher.h"
 
 extern "C" {
-void Frame_SetClearColor(int, int, int, int);
 void SpriteAnim_SetFlag(Sprite *, int);
 void Sprite_Destroy(Sprite *, int);
 int SpriteAnim_Release(Sprite *);

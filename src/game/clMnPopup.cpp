@@ -51,7 +51,6 @@ void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 void DebugPrintf(const char *fmt, ...);
 void PreloadResource(int id);
-void ReleaseResource(int id);
 class clMnTaskManager;
 extern "C" {
 clMnTaskManager *g_popupTasks;
@@ -66,6 +65,7 @@ extern BackupData g_backupData;
 }
 
 #include "game/types/clMnTaskManagerY.h"
+#include "game/SpriteHandle.h"
 
 static inline bool CanUpdate(clMnTaskInterface *t) {
     if (t->wait > 0) {

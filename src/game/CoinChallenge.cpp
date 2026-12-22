@@ -123,8 +123,6 @@ void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
-void KartMovement_ResetOnGoal(void *);
-void KartMovement_ResetOnTimeout(void *);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
@@ -205,6 +203,7 @@ extern const float g_coinChallengeHudPos[18] = {
 };
 
 #include "game/FlowScene.h"
+#include "game/KartItem.h"
 extern "C" {
 void PreloadResource(int res);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);

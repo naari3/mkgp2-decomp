@@ -184,7 +184,6 @@ extern const float lbl_806DB310;
 extern const float lbl_806DB314;
 extern const float lbl_806DB318;
 extern const float lbl_806DB31C;
-int isJapanese(void);
 int rand(void);
 double cos(double x);
 int sprintf(char *buf, const char *fmt, ...);
@@ -259,7 +258,6 @@ int Item_GetOverlayIcon(int id);
 short Item_GetIconSprite(int id, int a);
 void SoundMgr_Play(int id);
 void SetSyncTarget(int id);
-unsigned char IsSyncReached(void);
 void SetRumbleMode(int a, int b, int c);
 void RumbleUpdate(void);
 void InitRumbleController(int a);
@@ -623,6 +621,8 @@ struct clCSSceneCoinMilage : SceneBase {
 
 
 #include "game/singleton.h"
+#include "game/PCBCheck.h"
+#include "game/BootDispatcher.h"
 
 
 

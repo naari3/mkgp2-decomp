@@ -93,7 +93,6 @@ extern "C" {
 extern const float lbl_806D7B40;
 extern const float lbl_806D7B44;
 extern const short g_taRankingColumnNodes[];
-int isJapanese(void);
 }
 
 inline Cursor::Cursor() {
@@ -172,6 +171,7 @@ static inline void PanelItem_Tick(PanelItem *p)
 
 /* time attack record row (TaRecord_GetEntry_Current) */
 #include "game/types/TaEntry.h"
+#include "game/BootDispatcher.h"
 
 extern "C" {
 int TaRecord_GetLastInsertedRank(void);

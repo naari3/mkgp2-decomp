@@ -162,6 +162,7 @@ void clFlowEntry::Draw() {
 
 /* ---- clFlowEntry_Poll (first in .text: -inline deferred emits in reverse order) ---- */
 #include "game/types/reg_args.h"
+#include "game/PCBCheck.h"
 typedef clInputInterface InputPlayer;
 
 struct CardReader {
@@ -182,13 +183,9 @@ extern int g_gameMode;
 extern const float lbl_806D9960;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
-int CountPeersWithRole(int role);
-int PcbSync_CountJoinedPcbsAdvancedKarts(void);
-float PcbSyncTable_GetMyValue(void);
 void SetTimerModeEnabled(int enable);
 void SetLocalPcbRole(int role);
 void SetRumbleMode(int a, int b, int c);
-void PCBComm_SetEntryPressed(void);
 }
 
 /* Update calls this and does not inline it: the unit is built with

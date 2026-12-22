@@ -26,7 +26,6 @@ struct ShowAnimSet {
 extern "C" {
 extern int g_humanPlayerCount;
 
-void SpriteHandle_DrawAllLayersThunk2(void);
 void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);
@@ -57,6 +56,7 @@ void CSAnim_Append(ShowAnim *a, ShowAnim *next);
 }
 
 #include "game/types/ItemShowcase.h"
+#include "game/SpriteHandle.h"
 
 ItemShowcase::~ItemShowcase() {
     if (model != 0) {
@@ -159,7 +159,6 @@ void operator delete(void *p) throw();
 extern "C" {
 extern int g_humanPlayerCount;
 
-void SpriteHandle_DrawAllLayersThunk2(void);
 void ReleaseResource(int res);
 void PreloadResource(int res);
 void *ItemRes_LookupByKey_Thunk(int key);

@@ -23,7 +23,6 @@ void RaceSlot_ResetAll(void);
 void *StrPcb_GetInstance(void);
 void StrPcb_ForceRun_Neutral(void *pcb);
 void StrPcb_ResetCommands_Neutral(void *pcb, int arg);
-void SpriteHandle_ResetAll(void);
 }
 
 static inline InputState *input_state() {
@@ -68,6 +67,7 @@ int clAttract_Create(void);
 }
 
 #include "game/types/clFlowTitle.h"
+#include "game/SpriteHandle.h"
 
 clFlowTitle::clFlowTitle() {
     g_flowTitleActive = 1;

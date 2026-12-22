@@ -22,6 +22,8 @@
 #include "game/types/clMrrDisp2.h"
 #include "game/types/clCrsDisp.h"
 #include "game/HudPartMask.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
 
 /* One bit per part slot, for DrawMasked; the race scenes combine them. */
 extern "C" const unsigned int g_hudPartMask0 = 0x1;
@@ -73,13 +75,10 @@ HudPart *clFRnkDisp_Create(int layer);
 HudPart *clMrrDisp2_Create(int layer);
 HudPart *clNameDisp_Create(int layer);
 HudPart *clNoDisp_Create(int layer);
-unsigned char ServiceEnable_Get(void);
-unsigned char ServiceValue_Get(void);
 unsigned char Sci2Card_IsCardInReader(void);
 void SpriteHandle_DrawLayerMask(int flags);
 void SpriteHandle_DrawSingleLayer(int mode);
 void clCSResultGP_DrawModels(clMnTaskInterface *task);
-void SpriteHandle_DrawAllLayersThunk2(void);
 }
 
 HudPart *HudManager::CreatePart(int idx, unsigned char force) {
@@ -516,7 +515,6 @@ void HUD_SetCurrentLap(RaceHudSlots *hud, int currentLap) {
 extern "C" {
 void SetValue__9clTimDispFf(void *gauge, float v);
 void TaskListBase_KillAll(FlowSceneList *list);
-void SpriteHandle_ResetAll(void);
 }
 
 void HudManager::SetSpeed(float v) {

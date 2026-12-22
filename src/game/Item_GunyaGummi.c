@@ -3,8 +3,9 @@
 #include "game/types/BounceItemWork.h"
 #include "game/types/Vec.h"
 #include "game/types/AnimEntry.h"
+#include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern void Item_DecayVelocityScalar(void *, float k);
@@ -107,7 +108,6 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
 }
 
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
@@ -202,7 +202,6 @@ extern int Item_CheckWallCollision(void *, void *, int flag);
 extern void Item_ComputeYawRelativeApproach(void *, void *target, void *pos, void *v);
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern float Vec3_ToYaw(void *);
 
 void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
@@ -526,7 +525,6 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
     Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetJointByIdx(w->driver, 12));
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w);
 extern void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *w);
 extern void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w);
@@ -536,7 +534,6 @@ extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

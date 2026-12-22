@@ -2,11 +2,10 @@
 #include "game/ObjViewS22_private.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/clPCGrass.h"
+#include "game/clNormal3D.h"
 extern "C" {
 extern int g_courseVariantIdx, g_longRoundFlag;
 void *AllocArray(unsigned long);
-void Object_RenderJObjTree(void *, int);
-void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
 /* Float_Abs (0x8018D638) follows the ctor in .text: -inline deferred emits
@@ -57,7 +56,6 @@ clPCGrass::~clPCGrass() {
 }
 extern "C" float LUT_Sin12Bit(float);
 extern "C" float LUT_CosineDeg(float);
-extern "C" HSD_JObj *Archive_GetRootJObj(void *);
 extern "C" void __assert(char *, int, char *);
 extern "C" void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 static inline unsigned char IsDirty(HSD_JObj *j) {

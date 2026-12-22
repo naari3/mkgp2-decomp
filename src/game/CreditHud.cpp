@@ -4,6 +4,7 @@
  */
 #include "game/CreditHud.h"
 #include "game/types/BackupData.h"
+#include "game/SpriteHandle.h"
 
 extern "C" {
 extern void SpriteAnim_Draw(Sprite *);
@@ -93,7 +94,6 @@ CreditHud::CreditHud(int mode) : sprite(new Sprite(0x17E, 1, 0)) {
     Update();
 }
 
-extern "C" void PreloadResource(int);
 
 extern "C" void CreditHud_Load(void) {
     PreloadResource(70);

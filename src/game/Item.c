@@ -1901,8 +1901,6 @@ extern int ItemAlias_SourceToDest(unsigned char id);
 extern void *memcpy(void *dst, const void *src, size_t n);
 extern void HitMessageOverlay_Show(void *owner, void *kart, int flag);
 extern void KartSlot_RecordItemHit(void *kart, int kind, unsigned char cls);
-extern void *KartDriver_GetKartRootMtx(void *kart);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern int JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
@@ -2256,6 +2254,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 #include "game/types/RaceContextSlot.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/KartItem.h"
 
 extern "C" {
 extern void *g_rankLog;

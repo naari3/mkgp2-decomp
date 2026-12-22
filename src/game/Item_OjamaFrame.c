@@ -4,12 +4,13 @@
 #include "game/types/Vec.h"
 #include "game/types/Mtx44.h"
 #include "game/types/CameraView.h"
+#include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern float BuildOrientationFromYaw(float a);
 extern double cos(double);
 extern double sin(double);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(float *dst, void *src);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(void *out, float *m, Vec v);
@@ -308,14 +309,12 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void KartShellRibbon_Update(void *e);
 extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);

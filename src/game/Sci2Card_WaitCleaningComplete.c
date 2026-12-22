@@ -1,3 +1,4 @@
+#include "game/types/BackupData.h"
 extern void *Sci2Card_Singleton_Get(void);
 extern unsigned char Sci2Card_IsIdleOrExhausted(void *card);
 extern unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
@@ -15,7 +16,7 @@ extern void Backup_PublishShadowCopy_Inline();
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardCmdBusy;
 extern unsigned char g_cardReceiptRetry;
-extern int g_backupData[];
+extern BackupData g_backupData;
 
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)
@@ -68,8 +69,8 @@ unsigned char Sci2Card_WaitCleaningComplete(void)
     }
     if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
         g_cardPrintErrorCode = 1;
-        g_backupData[0x26C / 4] = 0;
-        Backup_PublishShadowCopy(g_backupData);
+        g_backupData.printCount = 0;
+        Backup_PublishShadowCopy(&g_backupData);
         Backup_PublishShadowCopy_Inline();
         g_cardCmdBusy = 0;
         g_cardPrintErrorCode = 1;

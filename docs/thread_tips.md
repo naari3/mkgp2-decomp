@@ -4125,11 +4125,23 @@ with the functions written highest address first.
   destructor) is an inline function defined in the main file.
 - `use_lmw_stmw` pragmas around single functions can be the unit's flag:
   with the flag on for the whole unit the other functions did not change.
-  Worth testing in the other 84 units that carry these pragmas.
+  Measured for all 84 units that carried the pragma (compile with
+  `-use_lmw_stmw on` added, pragmas left in, compare with the target
+  object): only AssocTree.c, CardSave_Tick_CaptureAndStart.c,
+  PlayerData.c, card_save_trigger.c and util/bitpack.c are unchanged, and
+  they now have the flag instead of the pragmas. In the other 79 units
+  functions outside the pragma regions change, so there the regions are
+  real differences between functions (list: `grep -rl "pragma
+  use_lmw_stmw" src`); a region that covers exactly the functions of one
+  former file is probably a unit boundary.
 - Left: `#pragma auto_inline off` around clCSResultChallenge_TickHud.
   Update calls it and automatic inlining expands it (1280 bytes instead of
   1244). Tried without effect: a local, two inline helpers, an early
-  return, a switch (changes the code). With `-inline deferred,noauto`
+  return, a switch (changes the code), a destructor declared `inline` in
+  the class and defined without the keyword (generated lazily like any
+  inline function). Compiled-out assertions (`((void)0);`) stop the
+  inlining only from somewhere between 21 and 32 statements, far too
+  many to be believed, so the pragma stays. With `-inline deferred,noauto`
   everything else is right but PtrHolder's destructor is not expanded
   (class destructor 368 instead of 456); declared `inline` it is expanded
   but generated behind the constructor instead of last, also when an

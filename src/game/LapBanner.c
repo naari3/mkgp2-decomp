@@ -132,12 +132,12 @@ static inline void set_rotation_y(void *obj, float v) {
  * model (Japanese or overseas variant) used by LapBannerScene.c and places
  * its root JObj. */
 #include "game/types/size_t.h"
+#include "game/BootDispatcher.h"
 void *operator new(size_t size);
 void operator delete(void *ptr);
 
 
 extern "C" {
-int isJapanese(void);
 }
 
 static inline unsigned char matrix_is_clean(HSD_JObj *jobj)

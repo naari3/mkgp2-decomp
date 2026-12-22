@@ -3,6 +3,8 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 #include "game/types/CameraView.h"
+#include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 typedef float Mtx44[4][4];
 
@@ -10,7 +12,6 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_SeC2_PositionalUpdate(void);
 extern void Vec3_Copy(void *dst, void *src);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Vec3_Lerp(void *dst, Vec *a, Vec *b, float t);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
@@ -316,7 +317,6 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float speedCap, float range);
@@ -523,7 +523,6 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
@@ -531,7 +530,6 @@ extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *se
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

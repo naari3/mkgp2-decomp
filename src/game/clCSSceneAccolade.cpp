@@ -47,7 +47,6 @@ void ConfettiField_dtor(void *p, int flag);
 void clCSModel_SetPos(void *m, float x, float y, float z);
 void clCSModel_SetScreenScale(void *m, float a, float b);
 void TexMgr_SetPos(void *tm, float x, float y);
-int isJapanese(void);
 struct RankSlot *RankSlot_GetByIndex(int i);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
@@ -56,7 +55,6 @@ void RumbleUpdate(void);
 void DrawScreenFill(int layer, float r, float g, float b, float a);
 void SpritePairOwner_dtor(void *p, int flag);
 extern void HSD_StateInvalidate(int n);
-extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void PreviewModel_RenderLayer(int i);
 extern void Draw2D_WTextF0Alpha(int layer, float x, float y, float alpha, const unsigned short *s, ...);
 void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
@@ -101,8 +99,6 @@ void InitRumbleController(int on);
 const char *ItemRes_LookupByKey_Thunk(int key);
 void PlayerData_ApplyItemUnlockById(int id);
 void ProcessSystemTick(int t);
-unsigned char ServiceEnable_Get(void);
-unsigned char ServiceValue_Get(void);
 struct GtSync *SyncSlot_GetRecv(void);
 struct GtItemPose *Item_GetDisplayXform(int id);
 void clCSModel_SetRotation(void *m, float x, float y, float z);
@@ -316,6 +312,8 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 #include "game/types/ConfettiField.h"
 #include "game/types/clCSPartsChallenge.h"
 #include "game/types/clCSPartsConquer.h"
+#include "game/SpriteHandle.h"
+#include "game/BootDispatcher.h"
 struct GtItemPose {
     float pos[3];
     float rot[3];

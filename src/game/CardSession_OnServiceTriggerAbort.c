@@ -1,4 +1,4 @@
-extern unsigned char ServiceLatch_CheckTriggered(void);
+#include "game/BootDispatcher.h"
 
 extern int g_abortReceiptStep;
 extern unsigned char g_cardInReader;

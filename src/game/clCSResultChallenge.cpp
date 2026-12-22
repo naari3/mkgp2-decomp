@@ -80,7 +80,6 @@ extern const float lbl_806D7C98;
 extern "C" void DebugPrintf(const char *, ...);
 void TexMgr_ApplyAlign(void *);
 void TexMgr_SetPos(void *, float, float);
-int isJapanese(void);
 extern unsigned long strlen(const char *);
 extern const float lbl_806D7C9C;
 extern const float lbl_806D7CA0;
@@ -178,6 +177,7 @@ static const short sRecordDigitTex[10] = {
  * front of the functions: its .text is the unit's last and it is the last
  * function generated. */
 #include "src/game/clCSResultChallenge_holders.inc"
+#include "game/BootDispatcher.h"
 
 /* The unit defers code generation (-inline deferred, -sym on): the functions
  * are written highest address first. clCSResultChallenge's table, record and

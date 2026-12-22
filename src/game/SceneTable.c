@@ -1,3 +1,4 @@
+#include "game/clFlow.h"
 /* The scene table main() hands to FlowDispatcher_Create: each entry is a
  * scene's constructor, its name in the debug scene list and its flags.
  * A data-only TU between HitMessageOverlay.cpp and DemoFlow_ResetTwoFlags.c;
@@ -23,7 +24,6 @@ extern void VolumeCalibration_Ctor(void);
 extern void YamanaScene_Create(void);
 extern void clEzTop_Create(void);
 extern void clFlashViewer_Create(void);
-extern void clFlow_Create(void);
 extern void clLiveTest_Create(void);
 extern void clMiyazaki_Create(void);
 extern void clMiyoshiCardCreate_Ctor(void);

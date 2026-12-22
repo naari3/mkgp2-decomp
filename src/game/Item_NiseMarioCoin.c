@@ -2,6 +2,7 @@
 #include "game/types/BobItemWork.h"
 #include "game/types/c_region.h"
 #include "game/types/Vec.h"
+#include "game/SpriteSlot.h"
 
 C_REGION_BEGIN
 /* Item_NiseMarioCoin_FloatSine: state tick of a floating item that bobs up and down on a
@@ -206,7 +207,6 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 #pragma cplusplus reset
 #endif
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern double sin(double);
 extern void Mtx_TransposeToMtx44(float *dst, void *src);
@@ -272,7 +272,6 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
 extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
@@ -283,7 +282,6 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

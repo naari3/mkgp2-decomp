@@ -113,7 +113,6 @@ void PCBComm_Process(int,int);
 int BootNotice_CheckEnterCondition();
 void SetSyncTarget(int);
 void DisplayContext_Flush(void *);
-void SpriteHandle_DrawSingleLayer(int);
 void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();
 
@@ -488,6 +487,7 @@ extern "C" void Game_Shutdown(void)
 
 #pragma cplusplus off
 #include "game/types/c_region.h"
+#include "game/SpriteHandle.h"
 C_REGION_BEGIN
 static inline int BootOptionDisabled(unsigned char option) {
     return option == 0;

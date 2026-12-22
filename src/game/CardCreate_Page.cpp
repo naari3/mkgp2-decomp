@@ -9,7 +9,6 @@
 #include "game/types/PlayerData.h"
 #include "game/types/BackupData.h"
 #include "game/types/PcbLinkSlot.h"
-struct ReadWritePage;
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -1061,7 +1060,7 @@ struct MenuItem g_operationTimeItems[13] = {
     {3, 19, lbl_8030EC30},
     {0, 0, 0},
 };
-struct MenuItem g_packetRatioItems[20] = {
+struct MenuItem g_bookkeepingCardItems[20] = {
     {3, 0, lbl_8030F8E8},
     {3, 2, lbl_8030F90C},
     {3, 3, lbl_8030F930},
@@ -1083,7 +1082,7 @@ struct MenuItem g_packetRatioItems[20] = {
     {3, 19, lbl_8030EC30},
     {0, 0, 0},
 };
-struct MenuItem g_packetRatioItemsV2[15] = {
+struct MenuItem g_bookkeepingCardItemsV2[15] = {
     {3, 0, lbl_8030F8E8},
     {2, 2, lbl_8030F9C0},
     {3, 3, lbl_8030F9E4},
@@ -1100,7 +1099,7 @@ struct MenuItem g_packetRatioItemsV2[15] = {
     {3, 19, lbl_8030EC30},
     {0, 0, 0},
 };
-struct MenuItem g_statsItems[15] = {
+struct MenuItem g_bookkeepingGpItems[15] = {
     {3, 0, lbl_8030FB04},
     {3, 1, lbl_8030FB28},
     {3, 3, lbl_8030F858},
@@ -1117,7 +1116,7 @@ struct MenuItem g_statsItems[15] = {
     {3, 19, lbl_8030EC30},
     {0, 0, 0},
 };
-struct MenuItem g_statsItemsV2[120] = {
+struct MenuItem g_bookkeepingGpItemsV2[120] = {
     {3, 0, lbl_8030FB04},
     {3, 1, lbl_8030FB28},
     {3, 3, lbl_8030F858},
@@ -1239,7 +1238,7 @@ struct MenuItem g_statsItemsV2[120] = {
     {3, 19, lbl_8030EC30},
     {0, 0, 0},
 };
-struct MenuItem g_netCounterItems[16] = {
+struct MenuItem g_bookkeepingStaffGhostItems[16] = {
     {3, 0, lbl_8030FE40},
     {3, 1, lbl_8030FE1C},
     {3, 3, lbl_8030FE64},
@@ -1257,7 +1256,7 @@ struct MenuItem g_netCounterItems[16] = {
     {3, 19, lbl_8030EC30},
     {0, 0, 0},
 };
-struct MenuItem g_netCounterItemsV1[58] = {
+struct MenuItem g_bookkeepingStaffGhostItemsV1[58] = {
     {3, 0, lbl_8030FE40},
     {3, 1, lbl_8030FE1C},
     {3, 3, lbl_8030FE64},
@@ -1631,7 +1630,7 @@ int CardRW_DataRepair_Page(TestPage *, int, int);
 int CardRW_DispenseTest_Page(TestPage *, int, int);
 int CardRW_HardwareInit_Page(TestPage *, int, int);
 int CardRW_PrintTest_Page(TestPage *, int, int);
-int CardRW_ReadWriteTest_Page(struct ReadWritePage *, int, int);
+int CardRW_ReadWriteTest_Page(TestPage *, int, int);
 int CardRW_Renew_Page(TestPage *, int, int);
 int CardRW_Reprint_Page(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
@@ -1644,14 +1643,14 @@ int HandleInitialize_Page(TestPage *, int, int);
 int LampTestIndiv_Page(TestPage *, int, int);
 int LampTest_Page(TestPage *, int, int);
 int MonitorTest_Page(TestPage *, int, int);
-int NetDiag_CounterPage(TestPage *, int, int);
-int NetDiag_PacketPage(TestPage *, int, int);
-int NetDiag_PacketRatioPage(TestPage *, int, int);
-int NetDiag_QualityPage(TestPage *, int, int);
+int Bookkeeping_StaffGhostPage(TestPage *, int, int);
+int Bookkeeping_VersusPage(TestPage *, int, int);
+int Bookkeeping_CardPage(TestPage *, int, int);
+int Bookkeeping_CharacterPage(TestPage *, int, int);
 int OperationTime_Page(TestPage *, int, int);
 int SpeakerTest_Page(TestPage *, int, int);
-int Stats_Display_UI(TestPage *, int, int);
-int Stats_PacketStats_UI(TestPage *, int, int);
+int Bookkeeping_GrandPrixPage(TestPage *, int, int);
+int Bookkeeping_TimeAttackPage(TestPage *, int, int);
 int SwitchTest_Page(TestPage *, int, int);
 int SystemInfo_UI(TestPage *, int, int);
 
@@ -1699,7 +1698,7 @@ case 15:
 CardRW_CleaningTest_Page(self, phase, -1);
 return 1;
 case 16:
-CardRW_ReadWriteTest_Page((struct ReadWritePage *)self, phase, -1);
+CardRW_ReadWriteTest_Page(self, phase, -1);
 return 1;
 case 17:
 CardRW_DispenseTest_Page(self, phase, -1);
@@ -1738,22 +1737,22 @@ case 8:
 OperationTime_Page(self, phase, -1);
 return 1;
 case 26:
-NetDiag_PacketRatioPage((TestPage *)self, phase, -1);
+Bookkeeping_CardPage((TestPage *)self, phase, -1);
 return 1;
 case 27:
-Stats_Display_UI(self, phase, -1);
+Bookkeeping_GrandPrixPage(self, phase, -1);
 return 1;
 case 28:
-NetDiag_PacketPage((TestPage *)self, phase, -1);
+Bookkeeping_VersusPage((TestPage *)self, phase, -1);
 return 1;
 case 29:
-Stats_PacketStats_UI(self, phase, -1);
+Bookkeeping_TimeAttackPage(self, phase, -1);
 return 1;
 case 30:
-NetDiag_CounterPage(self, phase, -1);
+Bookkeeping_StaffGhostPage(self, phase, -1);
 return 1;
 case 31:
-NetDiag_QualityPage((TestPage *)self, phase, -1);
+Bookkeeping_CharacterPage((TestPage *)self, phase, -1);
 return 1;
 case 9:
 BackupMemoryInitialize_Page(self, phase, -1);
@@ -2010,7 +2009,7 @@ extern "C"{
 
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
 int OperationTime_Page(TestPage *, int, int);
-int NetDiag_QualityPage(TestPage *self, int phase, int arg)
+int Bookkeeping_CharacterPage(TestPage *self, int phase, int arg)
 {
 char *tables = (*(char (*)[])&s_cardCreateCc0Names);
 if (phase == 0) self->cursor = 0;
@@ -2028,39 +2027,39 @@ OperationTime_Page(self, 0, -1);
 }
 }
 if (phase == 2) {
-unsigned int *stats = (unsigned int *)self->data;
-float a0 = (float)stats[0x47C/4] / (float)stats[0x288/4];
-float a1 = (float)stats[0x484/4] / (float)stats[0x288/4];
-float a2 = (float)stats[0x48C/4] / (float)stats[0x288/4];
-float a3 = (float)stats[0x494/4] / (float)stats[0x288/4];
-float a4 = (float)stats[0x49C/4] / (float)stats[0x288/4];
-float a5 = (float)stats[0x4A4/4] / (float)stats[0x288/4];
-float a6 = (float)stats[0x4AC/4] / (float)stats[0x288/4];
-float a7 = (float)stats[0x4B4/4] / (float)stats[0x288/4];
-float a8 = (float)stats[0x4BC/4] / (float)stats[0x288/4];
-float a9 = (float)stats[0x4C4/4] / (float)stats[0x288/4];
-float a10 = (float)stats[0x4CC/4] / (float)stats[0x288/4];
-float a11 = (float)stats[0x4D4/4] / (float)stats[0x288/4];
-float a12 = (float)stats[0x4DC/4] / (float)stats[0x288/4];
-if (stats[0x288/4] == 0) {
+PlayStats *stats = &self->data->stats;
+float a0 = (float)stats->charPlays[0][1] / (float)stats->nonCardPlays;
+float a1 = (float)stats->charPlays[1][1] / (float)stats->nonCardPlays;
+float a2 = (float)stats->charPlays[2][1] / (float)stats->nonCardPlays;
+float a3 = (float)stats->charPlays[3][1] / (float)stats->nonCardPlays;
+float a4 = (float)stats->charPlays[4][1] / (float)stats->nonCardPlays;
+float a5 = (float)stats->charPlays[5][1] / (float)stats->nonCardPlays;
+float a6 = (float)stats->charPlays[6][1] / (float)stats->nonCardPlays;
+float a7 = (float)stats->charPlays[7][1] / (float)stats->nonCardPlays;
+float a8 = (float)stats->charPlays[8][1] / (float)stats->nonCardPlays;
+float a9 = (float)stats->charPlays[9][1] / (float)stats->nonCardPlays;
+float a10 = (float)stats->charPlays[10][1] / (float)stats->nonCardPlays;
+float a11 = (float)stats->charPlays[11][1] / (float)stats->nonCardPlays;
+float a12 = (float)stats->charPlays[12][1] / (float)stats->nonCardPlays;
+if (stats->nonCardPlays == 0) {
 a0 = a1 = a2 = a3 = a4 = a5 = a6 = a7 = a8 = a9 = a10 = a11 = a12 = lbl_806D2D70;
 }
 if (self->variant != 2) {
-unsigned int *s = (unsigned int *)self->data;
-float b0 = (float)s[0x478/4] / (float)s[0x290/4];
-float b1 = (float)s[0x480/4] / (float)s[0x290/4];
-float b2 = (float)s[0x488/4] / (float)s[0x290/4];
-float b3 = (float)s[0x490/4] / (float)s[0x290/4];
-float b4 = (float)s[0x498/4] / (float)s[0x290/4];
-float b5 = (float)s[0x4A0/4] / (float)s[0x290/4];
-float b6 = (float)s[0x4A8/4] / (float)s[0x290/4];
-float b7 = (float)s[0x4B0/4] / (float)s[0x290/4];
-float b8 = (float)s[0x4B8/4] / (float)s[0x290/4];
-float b9 = (float)s[0x4C0/4] / (float)s[0x290/4];
-float b10 = (float)s[0x4C8/4] / (float)s[0x290/4];
-float b11 = (float)s[0x4D0/4] / (float)s[0x290/4];
-float b12 = (float)s[0x4D8/4] / (float)s[0x290/4];
-if (s[0x290/4] == 0) {
+PlayStats *s = &self->data->stats;
+float b0 = (float)s->charPlays[0][0] / (float)s->cardBuys;
+float b1 = (float)s->charPlays[1][0] / (float)s->cardBuys;
+float b2 = (float)s->charPlays[2][0] / (float)s->cardBuys;
+float b3 = (float)s->charPlays[3][0] / (float)s->cardBuys;
+float b4 = (float)s->charPlays[4][0] / (float)s->cardBuys;
+float b5 = (float)s->charPlays[5][0] / (float)s->cardBuys;
+float b6 = (float)s->charPlays[6][0] / (float)s->cardBuys;
+float b7 = (float)s->charPlays[7][0] / (float)s->cardBuys;
+float b8 = (float)s->charPlays[8][0] / (float)s->cardBuys;
+float b9 = (float)s->charPlays[9][0] / (float)s->cardBuys;
+float b10 = (float)s->charPlays[10][0] / (float)s->cardBuys;
+float b11 = (float)s->charPlays[11][0] / (float)s->cardBuys;
+float b12 = (float)s->charPlays[12][0] / (float)s->cardBuys;
+if (s->cardBuys == 0) {
 b0 = b1 = b2 = b3 = b4 = b5 = b6 = b7 = b8 = b9 = b10 = b11 = b12 = lbl_806D2D70;
 }
 if (self->variant == 0)
@@ -2092,24 +2091,13 @@ return 1;
 
 #pragma use_lmw_stmw on
 
-typedef struct NetStats {
-    unsigned char pad00[0x2A0];
-    unsigned int received; /* 0x2A0 */
-    unsigned int dropped; /* 0x2A4 */
-    unsigned int corrupted; /* 0x2A8 */
-    unsigned char pad2AC[0x18];
-    unsigned int errors; /* 0x2C4 */
-    int counters[6]; /* 0x2C8 */
-    unsigned char pad2E0[0x9C];
-    int link[8][8]; /* 0x37C */
-} NetStats;
 extern "C"{
 
 
 extern const float lbl_806D2D44;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
-int NetDiag_QualityPage(TestPage *, int, int);
+int Bookkeeping_CharacterPage(TestPage *, int, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 static inline void DrawMenu(TestPage *self, MenuItem *items)
 {
@@ -2124,9 +2112,9 @@ DrawText(self->text, items[i].x * 14, items[i].y * 24, 7, lbl_806D2D44, items[i]
 }
 }
 }
-int NetDiag_CounterPage(TestPage *self, int mode, int arg)
+int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int arg)
 {
-NetStats *s;
+PlayStats *s;
 if (mode == 0) {
 self->cursor = 0;
 }
@@ -2141,35 +2129,35 @@ self->cursor = 0;
 if (player->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 0x1F;
-NetDiag_QualityPage((TestPage *)self, 0, -1);
+Bookkeeping_CharacterPage((TestPage *)self, 0, -1);
 } else {
 self->next = 0;
 }
 }
 }
 if (mode == 2) {
-s = ((NetStats *)self->data);
+s = &self->data->stats;
 if (self->variant == 0) {
-DrawMenu(self, g_netCounterItems);
+DrawMenu(self, g_bookkeepingStaffGhostItems);
 } else {
-DrawMenu(self, g_netCounterItemsV1);
+DrawMenu(self, g_bookkeepingStaffGhostItemsV1);
 }
 DrawText(self->text, 126, 96, 7, lbl_806D2D44, lbl_80310484,
-s->link[6][0], s->link[6][2], s->link[6][4], s->link[6][6]);
+s->ta[6][0].best, s->ta[6][1].best, s->ta[6][2].best, s->ta[6][3].best);
 DrawText(self->text, 126, 120, 7, lbl_806D2D44, lbl_80310484,
-s->link[0][0], s->link[0][2], s->link[0][4], s->link[0][6]);
+s->ta[0][0].best, s->ta[0][1].best, s->ta[0][2].best, s->ta[0][3].best);
 DrawText(self->text, 126, 144, 7, lbl_806D2D44, lbl_80310484,
-s->link[7][0], s->link[7][2], s->link[7][4], s->link[7][6]);
+s->ta[7][0].best, s->ta[7][1].best, s->ta[7][2].best, s->ta[7][3].best);
 DrawText(self->text, 126, 168, 7, lbl_806D2D44, lbl_80310484,
-s->link[1][0], s->link[1][2], s->link[1][4], s->link[1][6]);
+s->ta[1][0].best, s->ta[1][1].best, s->ta[1][2].best, s->ta[1][3].best);
 DrawText(self->text, 126, 192, 7, lbl_806D2D44, lbl_80310484,
-s->link[2][0], s->link[2][2], s->link[2][4], s->link[2][6]);
+s->ta[2][0].best, s->ta[2][1].best, s->ta[2][2].best, s->ta[2][3].best);
 DrawText(self->text, 126, 216, 7, lbl_806D2D44, lbl_80310484,
-s->link[3][0], s->link[3][2], s->link[3][4], s->link[3][6]);
+s->ta[3][0].best, s->ta[3][1].best, s->ta[3][2].best, s->ta[3][3].best);
 DrawText(self->text, 126, 240, 7, lbl_806D2D44, lbl_80310484,
-s->link[4][0], s->link[4][2], s->link[4][4], s->link[4][6]);
+s->ta[4][0].best, s->ta[4][1].best, s->ta[4][2].best, s->ta[4][3].best);
 DrawText(self->text, 126, 264, 7, lbl_806D2D44, lbl_80310484,
-s->link[5][0], s->link[5][2], s->link[5][4], s->link[5][6]);
+s->ta[5][0].best, s->ta[5][1].best, s->ta[5][2].best, s->ta[5][3].best);
 }
 return 1;
 }
@@ -2185,11 +2173,11 @@ extern "C"{
 
 extern const char lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int NetDiag_CounterPage(TestPage *, int, int);
+int Bookkeeping_StaffGhostPage(TestPage *, int, int);
 }
 
 
-extern "C"int Stats_PacketStats_UI(TestPage *self, int phase, int unused)
+extern "C"int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
 {
 char *tables = (*(char (*)[])&s_cardCreateCc0Names);
 if (phase == 0) self->cursor = 0;
@@ -2202,46 +2190,46 @@ if (++self->cursor > 1) self->cursor = 0;
 if (input->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 30;
-NetDiag_CounterPage(self, 0, -1);
+Bookkeeping_StaffGhostPage(self, 0, -1);
 } else self->next = 0;
 }
 }
 if (phase == 2) {
-unsigned int *stats = (unsigned int *)self->data;
-float total = (float)(stats[0x2B8/4] + stats[0x2BC/4]);
-float ratio0 = (float)stats[0x374/4] / total;
-float ratio1 = (float)stats[0x378/4] / total;
-float ratio2 = (float)stats[0x380/4] / total;
-float ratio3 = (float)stats[0x388/4] / total;
-float ratio4 = (float)stats[0x390/4] / total;
-float ratio5 = (float)stats[0x398/4] / total;
-float ratio6 = (float)stats[0x3A0/4] / total;
-float ratio7 = (float)stats[0x3A8/4] / total;
-float ratio8 = (float)stats[0x3B0/4] / total;
-float ratio9 = (float)stats[0x3B8/4] / total;
-float ratio10 = (float)stats[0x3C0/4] / total;
-float ratio11 = (float)stats[0x3C8/4] / total;
-float ratio12 = (float)stats[0x3D0/4] / total;
-float ratio13 = (float)stats[0x3D8/4] / total;
-float ratio14 = (float)stats[0x3E0/4] / total;
-float ratio15 = (float)stats[0x3E8/4] / total;
-float ratio16 = (float)stats[0x3F0/4] / total;
-float ratio17 = (float)stats[0x3F8/4] / total;
-float ratio18 = (float)stats[0x400/4] / total;
-float ratio19 = (float)stats[0x408/4] / total;
-float ratio20 = (float)stats[0x410/4] / total;
-float ratio21 = (float)stats[0x418/4] / total;
-float ratio22 = (float)stats[0x420/4] / total;
-float ratio23 = (float)stats[0x428/4] / total;
-float ratio24 = (float)stats[0x430/4] / total;
-float ratio25 = (float)stats[0x438/4] / total;
-float ratio26 = (float)stats[0x440/4] / total;
-float ratio27 = (float)stats[0x448/4] / total;
-float ratio28 = (float)stats[0x450/4] / total;
-float ratio29 = (float)stats[0x458/4] / total;
-float ratio30 = (float)stats[0x460/4] / total;
-float ratio31 = (float)stats[0x468/4] / total;
-float ratio32 = (float)stats[0x470/4] / total;
+PlayStats *stats = &self->data->stats;
+float total = (float)(stats->ta100cc + stats->ta150cc);
+float ratio0 = (float)stats->taCardPlays / total;
+float ratio1 = (float)stats->ta[0][0].plays / total;
+float ratio2 = (float)stats->ta[0][1].plays / total;
+float ratio3 = (float)stats->ta[0][2].plays / total;
+float ratio4 = (float)stats->ta[0][3].plays / total;
+float ratio5 = (float)stats->ta[1][0].plays / total;
+float ratio6 = (float)stats->ta[1][1].plays / total;
+float ratio7 = (float)stats->ta[1][2].plays / total;
+float ratio8 = (float)stats->ta[1][3].plays / total;
+float ratio9 = (float)stats->ta[2][0].plays / total;
+float ratio10 = (float)stats->ta[2][1].plays / total;
+float ratio11 = (float)stats->ta[2][2].plays / total;
+float ratio12 = (float)stats->ta[2][3].plays / total;
+float ratio13 = (float)stats->ta[3][0].plays / total;
+float ratio14 = (float)stats->ta[3][1].plays / total;
+float ratio15 = (float)stats->ta[3][2].plays / total;
+float ratio16 = (float)stats->ta[3][3].plays / total;
+float ratio17 = (float)stats->ta[4][0].plays / total;
+float ratio18 = (float)stats->ta[4][1].plays / total;
+float ratio19 = (float)stats->ta[4][2].plays / total;
+float ratio20 = (float)stats->ta[4][3].plays / total;
+float ratio21 = (float)stats->ta[5][0].plays / total;
+float ratio22 = (float)stats->ta[5][1].plays / total;
+float ratio23 = (float)stats->ta[5][2].plays / total;
+float ratio24 = (float)stats->ta[5][3].plays / total;
+float ratio25 = (float)stats->ta[6][0].plays / total;
+float ratio26 = (float)stats->ta[6][1].plays / total;
+float ratio27 = (float)stats->ta[6][2].plays / total;
+float ratio28 = (float)stats->ta[6][3].plays / total;
+float ratio29 = (float)stats->ta[7][0].plays / total;
+float ratio30 = (float)stats->ta[7][1].plays / total;
+float ratio31 = (float)stats->ta[7][2].plays / total;
+float ratio32 = (float)stats->ta[7][3].plays / total;
 if (lbl_806D2D70 == total) {
 ratio0 = lbl_806D2D70;
 ratio1 = ratio2 = ratio3 = ratio4 = ratio5 = ratio6 = ratio7 = ratio8 = lbl_806D2D70;
@@ -2288,13 +2276,13 @@ extern "C"{
 
 extern const char lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int Stats_PacketStats_UI(TestPage *, int, int);
-static inline unsigned int PacketTotal(TestPage *self)
+int Bookkeeping_TimeAttackPage(TestPage *, int, int);
+static inline unsigned int VersusPlayCount(TestPage *self)
 {
-unsigned int *stats = (unsigned int *)self->data;
-return stats[0x2AC/4] + stats[0x2B0/4] + stats[0x2B4/4];
+PlayStats *stats = &self->data->stats;
+return stats->vsByCc[0] + stats->vsByCc[1] + stats->vsByCc[2];
 }
-int NetDiag_PacketPage(TestPage *self, int phase, int arg)
+int Bookkeeping_VersusPage(TestPage *self, int phase, int arg)
 {
 char *tables = (*(char (*)[])&s_cardCreateCc0Names);
 if (phase == 0) self->cursor = 0;
@@ -2307,46 +2295,46 @@ if (++self->cursor > 1) self->cursor = 0;
 if (input->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 29;
-Stats_PacketStats_UI(self, 0, -1);
+Bookkeeping_TimeAttackPage(self, 0, -1);
 } else self->next = 0;
 }
 }
 if (phase == 2) {
-float total = (float)PacketTotal(self);
-unsigned int *stats = (unsigned int *)self->data;
-float ratio0 = (float)stats[0x2E0/4] / total;
-float ratio1 = (float)stats[0x2F4/4] / total;
-float ratio2 = (float)stats[0x2F8/4] / total;
-float ratio3 = (float)stats[0x2FC/4] / total;
-float ratio4 = (float)stats[0x300/4] / total;
-float ratio5 = (float)stats[0x304/4] / total;
-float ratio6 = (float)stats[0x308/4] / total;
-float ratio7 = (float)stats[0x30C/4] / total;
-float ratio8 = (float)stats[0x310/4] / total;
-float ratio9 = (float)stats[0x314/4] / total;
-float ratio10 = (float)stats[0x318/4] / total;
-float ratio11 = (float)stats[0x31C/4] / total;
-float ratio12 = (float)stats[0x320/4] / total;
-float ratio13 = (float)stats[0x324/4] / total;
-float ratio14 = (float)stats[0x328/4] / total;
-float ratio15 = (float)stats[0x32C/4] / total;
-float ratio16 = (float)stats[0x330/4] / total;
-float ratio17 = (float)stats[0x334/4] / total;
-float ratio18 = (float)stats[0x338/4] / total;
-float ratio19 = (float)stats[0x33C/4] / total;
-float ratio20 = (float)stats[0x340/4] / total;
-float ratio21 = (float)stats[0x344/4] / total;
-float ratio22 = (float)stats[0x348/4] / total;
-float ratio23 = (float)stats[0x34C/4] / total;
-float ratio24 = (float)stats[0x350/4] / total;
-float ratio25 = (float)stats[0x354/4] / total;
-float ratio26 = (float)stats[0x358/4] / total;
-float ratio27 = (float)stats[0x35C/4] / total;
-float ratio28 = (float)stats[0x360/4] / total;
-float ratio29 = (float)stats[0x364/4] / total;
-float ratio30 = (float)stats[0x368/4] / total;
-float ratio31 = (float)stats[0x36C/4] / total;
-float ratio32 = (float)stats[0x370/4] / total;
+float total = (float)VersusPlayCount(self);
+PlayStats *stats = &self->data->stats;
+float ratio0 = (float)stats->vsCardPlays / total;
+float ratio1 = (float)stats->vsPlays[0][0] / total;
+float ratio2 = (float)stats->vsPlays[0][1] / total;
+float ratio3 = (float)stats->vsPlays[0][2] / total;
+float ratio4 = (float)stats->vsPlays[0][3] / total;
+float ratio5 = (float)stats->vsPlays[1][0] / total;
+float ratio6 = (float)stats->vsPlays[1][1] / total;
+float ratio7 = (float)stats->vsPlays[1][2] / total;
+float ratio8 = (float)stats->vsPlays[1][3] / total;
+float ratio9 = (float)stats->vsPlays[2][0] / total;
+float ratio10 = (float)stats->vsPlays[2][1] / total;
+float ratio11 = (float)stats->vsPlays[2][2] / total;
+float ratio12 = (float)stats->vsPlays[2][3] / total;
+float ratio13 = (float)stats->vsPlays[3][0] / total;
+float ratio14 = (float)stats->vsPlays[3][1] / total;
+float ratio15 = (float)stats->vsPlays[3][2] / total;
+float ratio16 = (float)stats->vsPlays[3][3] / total;
+float ratio17 = (float)stats->vsPlays[4][0] / total;
+float ratio18 = (float)stats->vsPlays[4][1] / total;
+float ratio19 = (float)stats->vsPlays[4][2] / total;
+float ratio20 = (float)stats->vsPlays[4][3] / total;
+float ratio21 = (float)stats->vsPlays[5][0] / total;
+float ratio22 = (float)stats->vsPlays[5][1] / total;
+float ratio23 = (float)stats->vsPlays[5][2] / total;
+float ratio24 = (float)stats->vsPlays[5][3] / total;
+float ratio25 = (float)stats->vsPlays[6][0] / total;
+float ratio26 = (float)stats->vsPlays[6][1] / total;
+float ratio27 = (float)stats->vsPlays[6][2] / total;
+float ratio28 = (float)stats->vsPlays[6][3] / total;
+float ratio29 = (float)stats->vsPlays[7][0] / total;
+float ratio30 = (float)stats->vsPlays[7][1] / total;
+float ratio31 = (float)stats->vsPlays[7][2] / total;
+float ratio32 = (float)stats->vsPlays[7][3] / total;
 int row;
 if (lbl_806D2D70 == total) {
 ratio0 = lbl_806D2D70;
@@ -2392,14 +2380,14 @@ extern "C"{
 
 extern const char lbl_806D2D80[5];
 extern const char lbl_806D2D88[5];
-int NetDiag_PacketPage(TestPage *, int, int);
+int Bookkeeping_VersusPage(TestPage *, int, int);
 }
 
 
-extern "C"int Stats_Display_UI(TestPage *self, int phase, int arg)
+extern "C"int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
-NetStats *st;
+PlayStats *st;
 unsigned int total;
 float ratio;
 int row;
@@ -2417,34 +2405,34 @@ self->cursor = 0;
 if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 0x1C;
-NetDiag_PacketPage((TestPage *)self, 0, -1);
+Bookkeeping_VersusPage((TestPage *)self, 0, -1);
 } else {
 self->next = 0;
 }
 }
 }
 if (phase == 2) {
-st = (NetStats *)self->data;
-total = st->received + st->dropped + st->corrupted;
-ratio = (float)st->errors / (float)total;
+st = &self->data->stats;
+total = st->gpByCc[0] + st->gpByCc[1] + st->gpByCc[2];
+ratio = (float)st->gpCardPlays / (float)total;
 if (total == 0) {
 ratio = 0.0f;
 }
 if (self->variant != 2) {
-TestPage_DrawItems(self, g_statsItems, self->cursor + 10);
+TestPage_DrawItems(self, g_bookkeepingGpItems, self->cursor + 10);
 DrawText(self->text, 0x1A4, 0x60, 7, 1.0f, lbl_80310478, 100.0f * ratio);
 row = 6;
 } else {
-TestPage_DrawItems(self, g_statsItemsV2, self->cursor + 9);
+TestPage_DrawItems(self, g_bookkeepingGpItemsV2, self->cursor + 9);
 row = 5;
 }
 DrawText(self->text, 0x1A4, 0x48, 7, 1.0f, lbl_806D2D80, total);
-DrawText(self->text, 0x1C0, row * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[0]);
-DrawText(self->text, 0x1C0, (row + 1) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[1]);
-DrawText(self->text, 0x1C0, (row + 2) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[2]);
-DrawText(self->text, 0x1C0, (row + 4) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[3]);
-DrawText(self->text, 0x1C0, (row + 5) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[4]);
-DrawText(self->text, 0x1C0, (row + 6) * 24, 7, 1.0f, lbl_806D2D88, ((NetStats *)self->data)->counters[5]);
+DrawText(self->text, 0x1C0, row * 24, 7, 1.0f, lbl_806D2D88, self->data->stats.allCups3rd[0]);
+DrawText(self->text, 0x1C0, (row + 1) * 24, 7, 1.0f, lbl_806D2D88, self->data->stats.allCups3rd[1]);
+DrawText(self->text, 0x1C0, (row + 2) * 24, 7, 1.0f, lbl_806D2D88, self->data->stats.allCups3rd[2]);
+DrawText(self->text, 0x1C0, (row + 4) * 24, 7, 1.0f, lbl_806D2D88, self->data->stats.allCupsFinal[0]);
+DrawText(self->text, 0x1C0, (row + 5) * 24, 7, 1.0f, lbl_806D2D88, self->data->stats.allCupsFinal[1]);
+DrawText(self->text, 0x1C0, (row + 6) * 24, 7, 1.0f, lbl_806D2D88, self->data->stats.allCupsFinal[2]);
 }
 return 1;
 }
@@ -2463,8 +2451,8 @@ extern "C"{
 
 extern const char lbl_806D2D80[5];
 extern const float lbl_806D2D44, lbl_806D2D70, lbl_806D2D74;
-int Stats_Display_UI(TestPage *, int, int);
-int NetDiag_PacketRatioPage(TestPage *self, int phase, int arg)
+int Bookkeeping_GrandPrixPage(TestPage *, int, int);
+int Bookkeeping_CardPage(TestPage *self, int phase, int arg)
 {
 if (phase == 0) self->cursor = 0;
 if (phase == 1) {
@@ -2476,37 +2464,37 @@ if (++self->cursor > 1) self->cursor = 0;
 if (input->IsPressed(0x1000)) {
 if (self->cursor == 0) {
 self->next = 27;
-Stats_Display_UI(self, 0, -1);
+Bookkeeping_GrandPrixPage(self, 0, -1);
 } else self->next = 0;
 }
 }
 if (phase == 2) {
-unsigned int *stats = (unsigned int *)self->data;
-unsigned int total = stats[0x27C/4];
-float r0 = (float)stats[0x28C/4] / (float)total;
-float r1 = (float)stats[0x294/4] / (float)total;
-float r2 = (float)stats[0x2A0/4] / (float)total;
-float r3 = (float)stats[0x2A4/4] / (float)total;
-float r4 = (float)stats[0x2A8/4] / (float)total;
-float r5 = (float)stats[0x2AC/4] / (float)total;
-float r6 = (float)stats[0x2B0/4] / (float)total;
-float r7 = (float)stats[0x2B4/4] / (float)total;
-float r8 = (float)stats[0x2B8/4] / (float)total;
-float r9 = (float)stats[0x2BC/4] / (float)total;
+BackupData *data = self->data;
+unsigned int total = data->stats.playCount;
+float r0 = (float)data->stats.cardPlays / (float)total;
+float r1 = (float)data->stats.cardOuts / (float)total;
+float r2 = (float)data->stats.gpByCc[0] / (float)total;
+float r3 = (float)data->stats.gpByCc[1] / (float)total;
+float r4 = (float)data->stats.gpByCc[2] / (float)total;
+float r5 = (float)data->stats.vsByCc[0] / (float)total;
+float r6 = (float)data->stats.vsByCc[1] / (float)total;
+float r7 = (float)data->stats.vsByCc[2] / (float)total;
+float r8 = (float)data->stats.ta100cc / (float)total;
+float r9 = (float)data->stats.ta150cc / (float)total;
 int row;
 if (total == 0) {
 r0 = r1 = r8 = r9 = r5 = r6 = r7 = r2 = r3 = r4 = lbl_806D2D70;
 }
 if (self->variant != 2) {
-TestPage_DrawItems(self, g_packetRatioItems, self->cursor + 15);
-DrawText(self->text, 420, 48, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x28C/4]);
+TestPage_DrawItems(self, g_bookkeepingCardItems, self->cursor + 15);
+DrawText(self->text, 420, 48, 7, lbl_806D2D44, lbl_806D2D80, self->data->stats.cardPlays);
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r0);
-DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x294/4]);
+DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_806D2D80, self->data->stats.cardOuts);
 DrawText(self->text, 420, 120, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r1);
-DrawText(self->text, 420, 144, 7, lbl_806D2D44, lbl_806D2D80, ((unsigned int *)self->data)[0x29C/4]);
+DrawText(self->text, 420, 144, 7, lbl_806D2D44, lbl_806D2D80, self->data->stats.cardRewrites);
 row = 8;
 } else {
-TestPage_DrawItems(self, g_packetRatioItemsV2, self->cursor + 10);
+TestPage_DrawItems(self, g_bookkeepingCardItemsV2, self->cursor + 10);
 row = 3;
 }
 DrawText(self->text, 420, row * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r2);
@@ -2529,17 +2517,12 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct OperationStats {
-unsigned char pad_0[0x278];
-unsigned int playSeconds;
-unsigned int counters[3];
-};
 extern "C"{
 
 extern const char lbl_806D2D80[5];
 unsigned int OperationClock_GetLifetimeSeconds(void);
 void OperationClock_Commit(void);
-int NetDiag_PacketRatioPage(TestPage *, int, int);
+int Bookkeeping_CardPage(TestPage *, int, int);
 }
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
@@ -2550,7 +2533,7 @@ DrawText(self->text, 0x1A4, y, 7, 1.0f, (const char *)&OperationTime_Page_rodata
 extern "C"int OperationTime_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
-OperationStats *st;
+PlayStats *st;
 unsigned int life;
 unsigned int play;
 unsigned int avg;
@@ -2570,7 +2553,7 @@ if (pl->IsPressed(0x1000)) {
 OperationClock_Commit();
 if (self->cursor == 0) {
 self->next = 0x1A;
-NetDiag_PacketRatioPage((TestPage *)self, 0, -1);
+Bookkeeping_CardPage((TestPage *)self, 0, -1);
 } else {
 self->next = 0;
 }
@@ -2580,23 +2563,23 @@ if (phase == 2) {
 TestPage_DrawItems(self, g_operationTimeItems, self->cursor + 8);
 if (self->text != 0) {
 life = OperationClock_GetLifetimeSeconds();
-st = (OperationStats *)self->data;
+st = &self->data->stats;
 play = st->playSeconds;
-avg = play / st->counters[0];
+avg = play / st->playCount;
 ratio = (float)play / (float)life;
 if (life == 0) {
 ratio = 0.0f;
 }
-if (st->counters[0] == 0) {
+if (st->playCount == 0) {
 avg = 0;
 }
 OperationTime_DrawHMS(self, 0x30, life);
 OperationTime_DrawHMS(self, 0x48, play);
 OperationTime_DrawHMS(self, 0x60, avg);
 DrawText(self->text, 0x1A4, 0x78, 7, 1.0f, lbl_80310478, 100.0f * ratio);
-DrawText(self->text, 0x1A4, 0x90, 7, 1.0f, lbl_806D2D80, ((OperationStats *)self->data)->counters[0]);
-DrawText(self->text, 0x1A4, 0xA8, 7, 1.0f, lbl_806D2D80, ((OperationStats *)self->data)->counters[1]);
-DrawText(self->text, 0x1A4, 0xC0, 7, 1.0f, lbl_806D2D80, ((OperationStats *)self->data)->counters[2]);
+DrawText(self->text, 0x1A4, 0x90, 7, 1.0f, lbl_806D2D80, self->data->stats.playCount);
+DrawText(self->text, 0x1A4, 0xA8, 7, 1.0f, lbl_806D2D80, self->data->stats.coinsInserted);
+DrawText(self->text, 0x1A4, 0xC0, 7, 1.0f, lbl_806D2D80, self->data->stats.serviceCredits);
 }
 }
 return 1;
@@ -3871,24 +3854,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct CardCheckSettings { unsigned int words[10]; };
-struct CardCheckRecords { unsigned int words[119]; };
-struct CardCheckData {
-unsigned char enabled;
-unsigned char reserved[3];
-CardCheckSettings settings;
-CardCheckRecords records;
-int count;
-unsigned char flag;
-};
-static inline CardCheckData *CardCheck_PageData(TestPage *self)
-{
-return (CardCheckData *)((char *)self + 0x60);
-}
-static inline CardCheckData *CardCheck_BackupData(TestPage *self)
-{
-return (CardCheckData *)((char *)self->data + 0x64);
-}
 extern "C"{
 
 
@@ -3963,6 +3928,11 @@ DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
 }
 
 
+/* Word images of the two records the card check pages keep. Assigning
+ * these copies each record as one block of words; assigning the typed
+ * records would copy member by member, which is not what these pages do. */
+struct CalendarImage { unsigned int words[sizeof(OSCalendarTime) / 4]; };
+struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; };
 extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg)
 {
 const char *pool = lbl_8030E598;
@@ -3972,13 +3942,12 @@ self->sub = 1;
 self->step = 0;
 self->tick = 0;
 self->error = 1;
-CardCheckData *backup = CardCheck_BackupData(self);
-CardCheckData *page = CardCheck_PageData(self);
-page->enabled = backup->enabled;
-page->settings = backup->settings;
-page->records = backup->records;
-page->count = backup->count;
-page->flag = backup->flag;
+BackupData *backup = self->data;
+self->keptCaptured = backup->captured;
+*(CalendarImage *)&self->keptSavedAt = *(CalendarImage *)&backup->savedAt;
+*(PlayerDataImage *)&self->keptPlayer = *(PlayerDataImage *)&backup->player;
+self->keptPrintCount = backup->printCount;
+self->keptReceiptTest = backup->receiptTest;
 }
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -4042,13 +4011,12 @@ if (CardRW_ErrorDisplay(self, 0, 1, 0) && !pl->IsPressed(0x1000)) {
 done = 0;
 }
 if (!CardDataCheck_IsError(self) || done) {
-CardCheckData *backup = CardCheck_BackupData(self);
-CardCheckData *page = CardCheck_PageData(self);
-backup->enabled = page->enabled;
-backup->settings = page->settings;
-backup->records = page->records;
-backup->count = page->count;
-backup->flag = page->flag;
+BackupData *backup = self->data;
+backup->captured = self->keptCaptured;
+*(CalendarImage *)&backup->savedAt = *(CalendarImage *)&self->keptSavedAt;
+*(PlayerDataImage *)&backup->player = *(PlayerDataImage *)&self->keptPlayer;
+backup->printCount = self->keptPrintCount;
+backup->receiptTest = self->keptReceiptTest;
 Backup_PublishShadowCopy_Inline();
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 4);
@@ -4357,26 +4325,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct ReadWritePage {
-unsigned char pad0[8];
-int blink;
-unsigned char padC[4];
-int next;
-unsigned char pad14[8];
-int selection;
-unsigned char pad20[12];
-int step;
-unsigned char pad30[0x2b];
-unsigned char failed;
-unsigned char pad5C[4];
-CardCheckData cardData;
-void *text;
-void *data;
-int pad278;
-CardRWStepFn tick;
-int pad280;
-int error;
-};
 extern "C"{
 
 
@@ -4404,7 +4352,7 @@ else if (Sci2Card_IsStatus2A(card) == 1) error = 106;
 else if (Sci2Card_IsStatus3Five(card) == 1) error = 2;
 return error;
 }
-static inline void ReadWrite_DrawItems(ReadWritePage *self, MenuItem *it, int sel)
+static inline void ReadWrite_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
 int i;
 for (i = 0; it[i].text != 0; i++) {
@@ -4414,32 +4362,31 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 }
-extern "C"int CardRW_ReadWriteTest_Page(ReadWritePage *self, int phase, int arg)
+extern "C"int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
 {
 const char *strings = lbl_8030E598;
 if (phase == 0) {
-self->selection = 1;
+self->sub = 1;
 self->step = 0;
 self->tick = 0;
 self->error = 1;
-CardCheckData *backup = (CardCheckData *)((char *)self->data + 0x64);
-CardCheckData *page = &self->cardData;
-page->enabled = backup->enabled;
-page->settings = backup->settings;
-page->records = backup->records;
-page->count = backup->count;
-page->flag = backup->flag;
+BackupData *backup = self->data;
+self->keptCaptured = backup->captured;
+*(CalendarImage *)&self->keptSavedAt = *(CalendarImage *)&backup->savedAt;
+*(PlayerDataImage *)&self->keptPlayer = *(PlayerDataImage *)&backup->player;
+self->keptPrintCount = backup->printCount;
+self->keptReceiptTest = backup->receiptTest;
 }
 if (phase == 1) {
 if (self->step == 0) {
 InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
 if (self->error == 1 && input->IsPressed(0x800)) {
 self->blink = 31;
-if (++self->selection > 1) self->selection = 0;
+if (++self->sub > 1) self->sub = 0;
 }
 if (input->IsPressed(0x1000)) {
-if (self->selection == 0) {
-self->selection = 100;
+if (self->sub == 0) {
+self->sub = 100;
 self->step = 1;
 self->blink = 0;
 self->tick = g_readWriteTestSteps[self->step].tick;
@@ -4464,13 +4411,12 @@ else {
 ++self->step;
 self->tick = g_readWriteTestSteps[self->step].tick;
 if (self->tick == 0) {
-CardCheckData *backup = (CardCheckData *)((char *)self->data + 0x64);
-CardCheckData *page = &self->cardData;
-backup->enabled = page->enabled;
-backup->settings = page->settings;
-backup->records = page->records;
-backup->count = page->count;
-backup->flag = page->flag;
+BackupData *backup = self->data;
+backup->captured = self->keptCaptured;
+*(CalendarImage *)&backup->savedAt = *(CalendarImage *)&self->keptSavedAt;
+*(PlayerDataImage *)&backup->player = *(PlayerDataImage *)&self->keptPlayer;
+backup->printCount = self->keptPrintCount;
+backup->receiptTest = self->keptReceiptTest;
 Backup_PublishShadowCopy_Inline();
 self->next = 5;
 CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
@@ -4480,7 +4426,7 @@ CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
 }
 }
 if (phase == 2) {
-ReadWrite_DrawItems(self, g_readWriteTestItems, self->selection + 3);
+ReadWrite_DrawItems(self, g_readWriteTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
@@ -6307,7 +6253,7 @@ extern void *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_NeutralDefault(void *self);
 extern void SpriteSystem_Begin(void);
 
-extern char g_backupData[0x2A];
+extern BackupData g_backupData;
 extern void *g_testModeSprite;
 extern unsigned char g_testModeActive;
 extern float lbl_806D2E24;
@@ -6330,7 +6276,7 @@ int pageState;
 int subCursor;
 int sub;
 char pad_0x20[0x34 - 0x20];
-int cabinetType;
+int variant; /* BackupData::region */
 int state;
 char pad_0x3C[0x50 - 0x3C];
 unsigned char openedByExtra;
@@ -6338,7 +6284,7 @@ char pad_0x51[0x5C - 0x51];
 unsigned char ready;
 char pad_0x5D[0x270 - 0x5D];
 DisplayContext *displayCtx;
-void *cfg;
+BackupData *data;
 char pad_0x278[0x288 - 0x278];
 int status;
 clTestMode(int pageId);
@@ -6409,8 +6355,8 @@ this->blinkTimer = 0;
 this->clockTimer = 0;
 this->subCursor = 0;
 this->sub = 0;
-this->cfg = g_backupData;
-this->cabinetType = g_backupData[0x20];
+this->data = &g_backupData;
+this->variant = g_backupData.region;
 this->state = -2;
 this->ready = 0;
 this->status = 1;

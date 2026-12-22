@@ -9,6 +9,7 @@ C_REGION_END
 #pragma cplusplus on
 
 #include "game/types/SceneCamera.h"
+#include "game/KartItem.h"
 
 struct ISESlotOwner {
     unsigned char pad00[0x18];
@@ -46,7 +47,6 @@ void IsTimerModeEnabled(void);
 void KartItem_RenderPipelinedWithEffects(void *car, int flag);
 unsigned char IsRaceStarted(void);
 void *CarObject_GetRenderObj(void *car);
-ISESlotOwner *KartItem_GetCurrentISESlot(void *obj);
 void clCamera_DebugDraw(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
@@ -66,8 +66,6 @@ void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemSelectChildSprite_Draw(void *p);
 void *GetKartSlotKartVariant(int slot);
-void KartItem_TriggerStateAction(void *kart);
-void KartItem_IsAtStartSlot(void *kart);
 void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 }

@@ -4,6 +4,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/KartItem.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
@@ -195,7 +196,6 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_AddNormalizedXZ(void *self, void *a, void *b);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);

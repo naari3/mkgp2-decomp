@@ -35,6 +35,7 @@
 
 #include "game/types/AnimEntry.h"
 #include "game/Item.h"
+#include "game/BootDispatcher.h"
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
  * of TwinSpriteOverlay and the chara pop joint names. */
@@ -407,8 +408,6 @@ extern int g_gameMode;
 extern unsigned char g_namCamFlag;
 extern PlayerData g_playerData;
 extern void SpriteSlot_InitNonLoop(void *slot, int res);
-extern unsigned char GetVBlankFlag(void);
-extern unsigned char VBlankValue_Get(void);
 extern int FaceEffect_GetNameRes(int character, int set, int alt);
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);

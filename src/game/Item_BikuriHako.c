@@ -2,6 +2,8 @@
 #include "game/types/BobItemWork.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
+#include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void ItemTracker_AcquireLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int enable);
@@ -168,16 +170,12 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 
 typedef float Mtx44[4][4];
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
 extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
 extern void Mtx44_Inverse_GaussJordan(Mtx44 dst, Mtx44 src);
 extern void Mtx44_TransformVec3(void *dst, Mtx44 m, Vec *v);
@@ -190,7 +188,6 @@ extern void DebrisArray_Update(void);
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 
 static inline void ItemObject_TickTimer(unsigned int *t)

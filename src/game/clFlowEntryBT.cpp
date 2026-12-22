@@ -42,17 +42,11 @@ void SetRumbleMode(int a, int b, int c);
 void RumbleUpdate(void);
 void InitRumbleController(int arg);
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
-unsigned char PCBComm_ConfirmHostBattle(void);
-int CountPeersInBattleWithRole(int role);
-float PcbSyncTable_GetMyValue(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
-void PCBComm_SetEntryPressed(void);
 void FlowTimer_Set(float v);
 void SetupBgSprites(int arg);
-unsigned char ServiceEnable_Get(void);
-unsigned char ServiceValue_Get(void);
 void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);
 void SetRumbleOutput(int a, int b);
@@ -70,6 +64,8 @@ void ChoicePanel_Draw(ChoicePanel *dlg);
 }
 
 #include "game/types/clFlowEntryBT.h"
+#include "game/PCBCheck.h"
+#include "game/BootDispatcher.h"
 
 int clFlowEntryBT::Step() {
     SetSyncTarget(0x32);

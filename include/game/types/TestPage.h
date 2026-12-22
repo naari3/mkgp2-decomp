@@ -6,6 +6,9 @@
  * every page (phase 0 enters, 1 handles input, 2 draws), and each page keeps
  * its own state in the fields after 0x20. */
 
+#include "game/types/OSCalendarTime.h"
+#include "game/types/PlayerData.h"
+
 struct CardCreateState;
 
 /* One step of a card reader/writer sequence; returns 1 when done. */
@@ -48,7 +51,17 @@ typedef struct TestPage {
     unsigned char pad50[0xB];
     unsigned char failed; /* 0x5B */
     unsigned char ready; /* 0x5C */
-    unsigned char pad5D[0x213];
+    unsigned char pad5D[0x3];
+    /* 0x60..0x270: BackupData 0x64..0x274 (the captured player record and
+     * the printer counters) as CardDataCheck_UI and CardRW_ReadWriteTest_Page
+     * keep it while their card sequence runs; written back when it ends. */
+    unsigned char keptCaptured; /* 0x60 */
+    unsigned char pad61[0x3];
+    OSCalendarTime keptSavedAt; /* 0x64 */
+    PlayerData keptPlayer; /* 0x8C */
+    int keptPrintCount; /* 0x268 */
+    unsigned char keptReceiptTest; /* 0x26C */
+    unsigned char pad26D[0x3];
     void *text; /* 0x270 */
     struct BackupData *data; /* 0x274: &g_backupData (clTestMode's constructor) */
     void *lampTester; /* 0x278 */
@@ -57,5 +70,7 @@ typedef struct TestPage {
     int error; /* 0x284 */
     int status; /* 0x288 */
 } TestPage;
+
+typedef char TestPage_size_check[sizeof(TestPage) == 0x28C ? 1 : -1];
 
 #endif /* GAME_TYPES_TESTPAGE_H */

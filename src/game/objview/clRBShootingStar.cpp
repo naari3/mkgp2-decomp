@@ -7,8 +7,7 @@ void MemoryManager_Free(void *);
 void Object_DtorWithGXSync(void *, int);
 void *AllocArray(unsigned long);
 }
-const char kShootingStarModelFile[]  = "shooting_star.dat";
-const char kStarDustModelFile[] = "star_dust.dat";
+extern "C" { const char *g_shootingStarModelName = "shooting_star.dat"; const char *g_starDustModelName = "star_dust.dat"; }
 const Vec3f kShootingStarPoints[12] = {
     { -112.0f, -112.0f, 0.0f },
     { -188.0f, -194.0f, 0.0f },
@@ -24,7 +23,6 @@ const Vec3f kShootingStarPoints[12] = {
     { -650.0f, -724.0f, 0.0f }
 };
 
-extern "C" { const char *g_shootingStarModelName = kShootingStarModelFile; const char *g_starDustModelName = kStarDustModelFile; }
 static inline ViewJoint *child(ViewJoint *p) { if (p == 0) return 0; return p->child; }
 static inline ViewJoint *next(ViewJoint *p) { if (p == 0) return 0; return p->next; }
 clRBShootingStar::clRBShootingStar(clNormal3D *root) {

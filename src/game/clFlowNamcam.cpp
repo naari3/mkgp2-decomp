@@ -44,7 +44,6 @@ void *GetDisplayContext(int index);
 void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
 void GX_EndDraw(int);
 void SoundMgr_Play(int);
-void SpriteHandle_DrawAllLayersThunk2(void);
 void SprSlot_ClearAll(void);
 void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
 void SprSlot_Create(int, int, int, int, int);
@@ -60,22 +59,16 @@ void NamCam_LoadImage(void *handle, void *tex, void *out);
 void NamCam_End(void);
 void NamCam_Init(void);
 void StartScreenFade(f32);
-void PlayCursorMoveSE(void);
 void PlaySoundDSP(int);
 void SetSyncTarget(int);
-void PreloadResource(int);
 int GetCoinMilage(void *playerData);
 int rand(void);
 u8 IsCardValid(void);
 void *AllocArray(int);
 void MemoryManager_Free(void *p);
-void SetupBgSprites(int);
 void InitRumbleController(int);
 void SetRumbleOutput(int, int);
 void DestroyRumbleController(void);
-void EndScreenFade(int);
-void ReleaseResource(int id);
-void SpriteHandle_ResetAll(void);
 
 extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
@@ -118,6 +111,8 @@ struct MileageEntry {
 };
 
 #include "game/types/clFlowNamcam.h"
+#include "game/SpriteHandle.h"
+#include "game/clFlow.h"
 
 /* ------------------------------------------------------------------ */
 /* clFlowNamcam (0x801C5E00)                                          */

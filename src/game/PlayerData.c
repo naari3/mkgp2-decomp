@@ -8,7 +8,6 @@ void PlayerData_SetMissGp(char *self) {
 
 /* ---- PlayerData_RecordRoundClear.c ---- */
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/PlayerDataProgressPrivate.h"
 extern int g_pendingEnding;
 extern PlayerData g_playerData;
@@ -126,7 +125,6 @@ void PlayerData_RefreshAllCupsComplete(PlayerData *self) {
 
 /* ---- PlayerData_HasItem.c ---- */
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/types/UnlockRemap.h"
 extern int kItemBaseIdTable[];
 extern UnlockRemap kItemUnlockRemap[3];
@@ -191,7 +189,6 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
 
 /* ---- PlayerData_Construct.c ---- */
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/PlayerDataConstructPrivate.h"
 #include "game/CoinMilestone.h"
 /* --- owned .rodata 0x8039D8C0..0x8039D9A4 (tools/own_data.py) --- */

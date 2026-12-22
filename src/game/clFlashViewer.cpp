@@ -1,9 +1,9 @@
 /* clFlashViewer: sprite animation browser, original deferred translation unit. */
 #include "game/SpriteBrowser_private.h"
 #include "game/types/clJobRunner.h"
+#include "game/BootDispatcher.h"
 
 extern "C" {
-void Frame_SetClearColor(int, int, int, int);
 void SpriteAnim_SetFlag(Sprite *, int);
 void Sprite_Destroy(Sprite *, int);
 }

@@ -1,3 +1,4 @@
+#include "game/BootDispatcher.h"
 /*
  * GetTextureByIdAndLang @ 0x8013C2D4 (size 0x60).
  *
@@ -13,7 +14,6 @@
  * when wrapped in #pragma exceptions on/reset, same pattern as HUD_*.
  */
 
-extern int isJapanese(void);
 extern void *g_langTextFallback;
 extern const char *g_langTexts[0xA0][2];
 

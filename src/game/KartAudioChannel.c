@@ -4,6 +4,7 @@
 #include "game/types/KartAudioChannel.h"
 #include "game/types/SoundSource.h"
 #include "game/types/Vec3.h"
+#include "game/BootDispatcher.h"
 
 extern void SoundMgr_Stop(int id);
 extern int SoundMgr_PlaySE(unsigned int id);
@@ -14,7 +15,6 @@ extern int Clamp_Int(int v, int lo, int hi);
 extern float Saturate_Double(float v, float lo, float hi);
 extern unsigned int Terrain_ApplyCup2FlagPatch(int flags);
 extern int ItemAlias_DestToSource(unsigned int itemDestId, void *aliasOut);
-extern int isJapanese(void);
 extern void MemoryManager_TimedFree(void *);
 extern void WeatherSystem_SetDuckLoopCA();
 extern void WeatherSystem_SetDuckLoopA8();

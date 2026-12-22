@@ -3,10 +3,11 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
+#include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 typedef struct F3 { float v[3]; } F3;
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -22,7 +23,6 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 extern float BuildOrientationFromYaw(float yaw);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);
@@ -32,7 +32,6 @@ extern void Mtx44_TransformVec3(void *, float m[4][4], Vec *);
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -141,7 +140,6 @@ void Item_Tick_UniboAttached(ItemObject *self)
     ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 
 void Item_Tick_Unibo(ItemObject *self)

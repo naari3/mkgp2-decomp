@@ -19,7 +19,6 @@ typedef struct AssocTree {
  * the recursion depth of the original template instantiation. */
 #pragma push
 #pragma exceptions on
-#pragma use_lmw_stmw on
 static inline void FreeLeaf(void *tree, AssocNode *node)
 {
     if (node->left) AssocTree_FreeAll(tree, node->left);

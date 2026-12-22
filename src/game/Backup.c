@@ -19,6 +19,7 @@
 /* The speed table of the shared header opens this file's .rodata
  * (0x80310DE0..0x803114C0), as in every unit that includes it. */
 #include "game/speed_curves.h"
+#include "game/BootDispatcher.h"
 
 /* Each cabinet's own address and the address of its peer. */
 PcbIpEntry g_pcbIpTable[4] = {
@@ -74,9 +75,6 @@ extern void OperationClockState_RefreshCurrent(OperationClockState *state);
 extern void OperationClockState_Reset(OperationClockState *state);
 extern void OperationClockState_StartTick(OperationClockState *state);
 extern unsigned char PcbSync_AlwaysZero_Stub(void);
-extern unsigned char ServiceValue_Get(void);
-extern void ServiceValue_Set(int);
-extern unsigned char ServiceEnable_Get(void);
 
 /* Applies the IP address of PCB `id` (0: this cabinet) to the network
  * interface. */
@@ -235,7 +233,7 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.d.creditsSeen = coins.serviceCredits;
     g_backupData.d.version = 0x0F;
     g_backupData.d.w08 = 0;
-    g_backupData.d.id = -1;
+    g_backupData.d.listenSocket = -1;
     g_backupData.d.time = OSGetTime();
     return 1;
 }
@@ -398,7 +396,7 @@ int Backup_ClearBookkeeping(void)
     if (g_backupBusy != 0) {
         return 0;
     }
-    memset(g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
+    memset(&g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
     PlayStats_Clear();
     OperationClockState_CommitDelta(&g_operationClock);
     OperationClockState_Reset(&g_operationClock);
@@ -463,7 +461,7 @@ void Backup_ClearAll(void)
     Backup_LoadFromMemoryOrInit();
     Backup_ClearHiScores();
     if (g_backupAvailable != 0 && g_backupBusy == 0) {
-        memset(g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
+        memset(&g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
         PlayStats_Clear();
         OperationClockState_CommitDelta(&g_operationClock);
         OperationClockState_Reset(&g_operationClock);
@@ -483,7 +481,7 @@ void OperationClock_Commit(void) {
 }
 
 unsigned int OperationClock_GetLifetimeSeconds(void) {
-    unsigned int seconds = ((PlayStats *)g_backupData.d.stats)->totalPlaySeconds;
+    unsigned int seconds = g_backupData.d.stats.totalPlaySeconds;
     OperationClockState_RefreshCurrent(&g_operationClock);
     seconds += g_operationClock.currentSeconds;
     if (seconds > 99999999U) seconds = 99999999U;

@@ -2,14 +2,13 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
+#include "game/SpriteSlot.h"
 
 typedef float Mtx44[4][4];
 
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
 extern void SpriteSlot_Container_Free(void *self);
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Effect_BindRes25_Init(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 #ifdef __MWERKS__

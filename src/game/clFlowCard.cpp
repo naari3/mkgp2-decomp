@@ -111,7 +111,6 @@ extern char g_playerDataBackup[];
 extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
-int isJapanese(void);
 void FlowTimer_Set(float b);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteAnim_Draw(Sprite *s);
@@ -153,9 +152,7 @@ void FlowGuide_Open(int id);
 void PlayerData_Reset(void *p, int a);
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
 void PlayerData_ResetForFlow(void);
-void PlayStats_IncVs4PJoin(void);
-unsigned char ServiceValue_Get(void);
-unsigned char ServiceEnable_Get(void);
+void PlayStats_IncCardRewrite(void);
 
 unsigned char card_eject_state_machine(void);
 void card_eject_init(void);
@@ -968,6 +965,7 @@ struct SpritePair {
 class clFlowCCInterface;
 struct SpritePairOwner;
 #include "game/types/clFlowCardCheck.h"
+#include "game/BootDispatcher.h"
 
 
 static inline int IsAsciiKeyboard() {
@@ -2675,7 +2673,7 @@ extern "C" void CardEntry_TickChoice(CardEntry *self) {
         self->msg->autoClose = 0;
         self->ok = 0;
     } else if (self->panel->Choice() == 0) {
-        PlayStats_IncVs4PJoin();
+        PlayStats_IncCardRewrite();
         self->state = 2;
         self->timeLeft = lbl_806D9AB0;
         clFlowKart_SetupTextLayout(self->msg.p, 0x18);
