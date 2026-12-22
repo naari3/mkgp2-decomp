@@ -9,8 +9,6 @@ C_REGION_BEGIN
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== pool (tools/data2c.py) ==== */
-extern char lbl_806D3578[];
-extern char lbl_806D3580[];
 #include "game/speed_curves.h"
 static const unsigned char sScoreReceiptTitleFormat[12] = { 0x20, 0x20, 0x11, 0x25, 0x2D, 0x31, 0x31, 0x73, 0x14, 0x00, 0x00, 0x00 };
 static const char lbl_80317D50[] = "             %s %s";
@@ -30,12 +28,15 @@ static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
     { (const char *)&lbl_80317D64, 0 },
     { (const char *)&lbl_80317D7C, 0 },
     { (const char *)&lbl_80317D90, 0 },
-    { (const char *)&lbl_806D3578, 3 },
-    { (const char *)&lbl_806D3578, 3 },
+    { "  %s", 3 },
+    { "  %s", 3 },
     { (const char *)&lbl_80317D9C, 6 },
     { (const char *)&lbl_80317D9C, 7 },
-    { (const char *)&lbl_806D3580, 9 }
+    { " %s", 9 }
 };
+/* The two titles of g_receiptRetryTitle (still in autodata .sdata). */
+const char g_receiptRetryTitleJa[] = "使用済";
+const char g_receiptRetryTitleEn[] = "[used]";
 /* element type read off the values (all small integers), not from code */
 static const int sReceiptClassedItems[67] = {
     60, 60, 61, 62, 70, 75, 80, 85,
@@ -71,20 +72,8 @@ static const char sReceiptTestPrint[12] = "TEST PRINT";
 static const char sReceiptTestPrintJa[24] = "ＴＥＳＴ　ＰＲＩＮＴ";
 
 /* ItemGet receipt tables (.data 0x803FFDF0): defined before the first function so they precede the switch tables. */
-extern const char lbl_806D35D4[3];
-extern const char lbl_806D35E4[4];
-extern const char lbl_806D3594[];
-extern const char lbl_806D3598[];
-extern const char lbl_806D359C[];
-extern const char lbl_806D35A0[];
-extern const char lbl_806D35A4[];
-extern const char lbl_806D35A8[];
-extern const char lbl_806D35AC[];
-extern const char lbl_806D35B0[];
-extern const char lbl_806D35B4[];
-extern const char lbl_806D35B8[];
 extern const char *lbl_803FFDF0_p19[10] = {
-lbl_806D3594, lbl_806D3598, lbl_806D359C, lbl_806D35A0, lbl_806D35A4, lbl_806D35A8, lbl_806D35AC, lbl_806D35B0, lbl_806D35B4, lbl_806D35B8
+"０", "１", "２", "３", "４", "５", "６", "７", "８", "９"
 };
 static const char *sItemGetLinesJa[8] = {
 sItemGetJa_Count, sItemGetJa_Basic, sItemGetJa_Gold, sItemGetJa_Plus, sItemGetJa_Special, sItemGetJa_Left, sItemGetJa_Complete, sItemGetJa_Triple
@@ -272,26 +261,23 @@ extern const char *g_receiptDigitGlyphs[];
 extern const char *g_receiptRetryTitle[2];
 extern unsigned char g_cardSaveMode;
 extern char g_receiptNumberText[7];
-extern const char lbl_806D35BC[2], lbl_806D35C0[4], lbl_806D35C4[3];
-extern const char lbl_806D35C8[7], lbl_806D35D0[4], lbl_806D35D4[3];
-extern const char lbl_806D35D8[4], lbl_806D35DC[5];
 typedef struct RetryReceiptFormat {
 const char *format;
 unsigned char rows;
 unsigned char reserved[3];
 } RetryReceiptFormat;
-static inline const char *Retry_WinLabel(void) { if (isJapanese() == 0) return (const char *)sReceiptVsRace; return lbl_806D35C8; }
+static inline const char *Retry_WinLabel(void) { if (isJapanese() == 0) return (const char *)sReceiptVsRace; return "VERSUS"; }
 static inline char *Retry_WinDigits(void)
 {
 char number[4];
 char *cursor;
 int i;
 memset(g_receiptNumberText, 0, 7);
-sprintf(number, lbl_806D35D0, 999);
+sprintf(number, "%3d", 999);
 
 for (i = 0; i < 3; ++i) {
 if (number[i] != ' ') strcat(g_receiptNumberText, g_receiptDigitGlyphs[number[i] - '0']);
-else strcat(g_receiptNumberText, lbl_806D35D4);
+else strcat(g_receiptNumberText, "  ");
 }
 return g_receiptNumberText;
 }
@@ -313,7 +299,7 @@ case 0:
 memset(scratch, 0, 0x200) ;
 sprintf(output, sScoreReceiptFormats[line].format , (const char *)sReceiptNamco);
 if (g_receiptHighlightLine == line) update = 1 ;
-strcat(output, lbl_806D35BC) ;
+strcat(output, "\r") ;
 ++line;
 break;
 case 1: {
@@ -321,10 +307,10 @@ const char *text;
 memset(scratch, 0, 0x200) ;
 if (isJapanese() == 0) text = Sci2Card_GetReceiptStringEntry_p0(22);
 else text = Sci2Card_GetReceiptStringEntry_p0(23);
-sprintf(scratch, sScoreReceiptFormats[line].format , text, lbl_806D35C0);
+sprintf(scratch, sScoreReceiptFormats[line].format , text, "   ");
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
-strcat(output, lbl_806D35C4);
+strcat(output, "\r\r");
 ++line;
 break;
 }
@@ -334,14 +320,14 @@ if (g_receiptHighlightLine == line) update = 1 ;
 { const char *text = g_receiptRetryTitle[isJapanese()];
 sprintf(scratch, sScoreReceiptFormats[line].format , text); }
 strcat(output, scratch) ;
-strcat(output, lbl_806D35BC) ;
+strcat(output, "\r") ;
 ++line;
 case 3:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
 sprintf(scratch, sScoreReceiptFormats[line].format , 99999);
 strcat(output, scratch) ;
-strcat(output, lbl_806D35BC) ;
+strcat(output, "\r") ;
 ++line;
 case 4: {
 const char *label;
@@ -350,11 +336,11 @@ const char *suffix;
 memset(scratch, 0, 0x200) ;
 label = Retry_WinLabel();
 digits = Retry_WinDigits();
-suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
+suffix = isJapanese() == 0 ? "勝" : "Wins";
 sprintf(scratch, sScoreReceiptFormats[line].format , label, digits, suffix);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
-strcat(output, lbl_806D35BC) ;
+strcat(output, "\r") ;
 ++line;
 break;
 }
@@ -363,14 +349,14 @@ memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
 sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)sReceiptTestPrint);
 strcat(output, scratch) ;
-strcat(output, lbl_806D35BC) ;
+strcat(output, "\r") ;
 ++line;
 case 6:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
 sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)sReceiptTestPrintJa);
 strcat(output, scratch) ;
-strcat(output, lbl_806D35C4);
+strcat(output, "\r\r");
 ++line;
 break;
 case 7: {
@@ -383,7 +369,7 @@ d = Retry_Text(1);
 sprintf(scratch, sScoreReceiptFormats[line].format , Sci2Card_GetReceiptStringEntry_p0(18), a, b, c, d);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
-strcat(output, lbl_806D35BC) ;
+strcat(output, "\r") ;
 ++line;
 break;
 }
@@ -397,7 +383,7 @@ d = Retry_Text(5);
 sprintf(scratch, sScoreReceiptFormats[line].format , Sci2Card_GetReceiptStringEntry_p0(19), a, b, c, d);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
-strcat(output, lbl_806D35BC) ;
+strcat(output, "\r") ;
 ++line;
 break;
 }
@@ -422,12 +408,7 @@ return line;
 
 extern const char *g_receiptDigitGlyphs[26];
 extern void *g_rankLog;
-extern const char lbl_806D3580_p1[3], lbl_806D35BC[2], lbl_806D35C0[4];
-extern const char lbl_806D35C4[3], lbl_806D35C8[7], lbl_806D35D0[4];
-extern const char lbl_806D35D4[3], lbl_806D35D8[4], lbl_806D35DC[5];
-extern const char lbl_806D35E4[4], lbl_806D35E8[5];
 
-extern const float lbl_806D35F0;
 extern unsigned char Sci2Card_SendCmdLedSet_p1(void *, unsigned char, unsigned char);
 extern unsigned char Sci2Card_SendCmdRegister_p1(void *, char *, unsigned char, unsigned char, unsigned char);
 extern char *Sci2Card_GetReceiptStringEntry(int);
@@ -449,7 +430,7 @@ static inline const char *Receipt_RankText(unsigned char flag, unsigned char mod
 {
 int offset = 8;
 if (mode == 0) offset = 0;
-if (flag == 0) return lbl_806D35E8;
+if (flag == 0) return "    ";
 return Sci2Card_GetReceiptStringEntry(offset + rank);
 }
 static inline const char *Receipt_WinDigits(void)
@@ -459,11 +440,11 @@ char *numberCursor;
 int i;
 int wins = g_playerData.wins;
 memset(g_receiptNumberText, 0, 7);
-sprintf(number, lbl_806D35D0, wins > 999 ? 999 : wins);
+sprintf(number, "%3d", wins > 999 ? 999 : wins);
 numberCursor = number;
 for (i = 0; i < 3; i++, numberCursor++) {
 if (*numberCursor != ' ') strcat(g_receiptNumberText, g_receiptDigitGlyphs[*numberCursor - '0']);
-else strcat(g_receiptNumberText, lbl_806D35D4);
+else strcat(g_receiptNumberText, "  ");
 }
 return g_receiptNumberText;
 }
@@ -487,12 +468,12 @@ case 0:
 memset(row, 0, sizeof(row));
 sprintf(output, sScoreReceiptFormats[line].format, &g_playerData);
 if (g_receiptHighlightLine == line) highlight = 1;
-strcat(output, lbl_806D35BC);
+strcat(output, "\r");
 line++;
 break;
 case 1:
 memset(row, 0, sizeof(row));
-sprintf(scratch, lbl_806D35C0);
+sprintf(scratch, "   ");
 {
 const char *text;
 if (isJapanese() == 0) text = Sci2Card_GetReceiptStringEntry(22);
@@ -501,7 +482,7 @@ sprintf(row, sScoreReceiptFormats[line].format, text, scratch);
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
-strcat(output, lbl_806D35C4);
+strcat(output, "\r\r");
 line++;
 break;
 case 2:
@@ -509,19 +490,19 @@ memset(row, 0, sizeof(row));
 if (g_receiptHighlightLine == line) highlight = 1;
 {
 const char *title;
-if (g_playerData.update == 0) title = lbl_806D35E4;
+if (g_playerData.update == 0) title = "";
 else title = g_receiptRetryTitle[isJapanese()];
 sprintf(row, sScoreReceiptFormats[line].format, title);
 }
 strcat(output, row);
-strcat(output, lbl_806D35BC);
+strcat(output, "\r");
 line++;
 case 3:
 memset(row, 0, sizeof(row));
 if (g_receiptHighlightLine == line) highlight = 1;
 sprintf(row, sScoreReceiptFormats[line].format, GetCoinMilage(&g_playerData));
 strcat(output, row);
-strcat(output, lbl_806D35BC);
+strcat(output, "\r");
 line++;
 case 4:
 if (g_playerData.wins != 0) {
@@ -529,14 +510,14 @@ const char *label;
 const char *digits;
 const char *suffix;
 memset(row, 0, sizeof(row));
-label = isJapanese() == 0 ? sReceiptVsRace : lbl_806D35C8;
+label = isJapanese() == 0 ? sReceiptVsRace : "VERSUS";
 digits = Receipt_WinDigits();
-suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
+suffix = isJapanese() == 0 ? "勝" : "Wins";
 sprintf(row, sScoreReceiptFormats[line].format, label, digits, suffix);
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
-strcat(output, lbl_806D35BC);
-} else strcat(output, lbl_806D35BC);
+strcat(output, "\r");
+} else strcat(output, "\r");
 line++;
 break;
 case 5:
@@ -545,19 +526,19 @@ if (g_receiptHighlightLine == line) highlight = 1;
 {
 void *title = Receipt_TitleTracker();
 const char *text;
-if (title == 0) text = lbl_806D35E4;
+if (title == 0) text = "";
 else text = get_title_name_global(title);
 sprintf(row, sScoreReceiptFormats[line].format, text);
 }
 strcat(output, row);
-strcat(output, lbl_806D35BC);
+strcat(output, "\r");
 line++;
 case 6:
 memset(row, 0, sizeof(row));
 if (g_receiptHighlightLine == line) highlight = 1;
 sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_BuildItemGetReceiptLine());
 strcat(output, row);
-strcat(output, lbl_806D35C4);
+strcat(output, "\r\r");
 line++;
 break;
 case 7:
@@ -582,7 +563,7 @@ sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(k
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
-strcat(output, lbl_806D35BC);
+strcat(output, "\r");
 line++;
 break;
 case 8:
@@ -607,7 +588,7 @@ sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(k
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
-strcat(output, lbl_806D35BC);
+strcat(output, "\r");
 line++;
 break;
 case 9:
@@ -623,11 +604,11 @@ record = TaPassword_GetSavedText();
 if (record == 0) {
 TaPassword_Build(player, player->character, player->kart, player->ccClass,
 player->cup, player->longRound, player->reverse, GetCoinMilage(player),
-player->title, player->titleParam, player->titleName, 0, player->raceTime / lbl_806D35F0);
+player->title, player->titleParam, player->titleName, 0, player->raceTime / 1000.0f);
 record = TaPassword_GetText();
 }
 if (record != 0) {
-sprintf(row, lbl_806D3580_p1, record);
+sprintf(row, " %s", record);
 strcat(output, row);
 }
 line++;
@@ -1858,11 +1839,11 @@ if (itemClass >= 0 && itemClass <= 1) ordinary = 1;
 if (Receipt_IsSpecialItem(player->lastGetItem) == 1) special = 1;
 }
 memset(lbl_805AC5A4_p19, 0, 64);
-if (count / 100 == 0) hundreds = lbl_806D35E4;
+if (count / 100 == 0) hundreds = "";
 else hundreds = lbl_803FFDF0_p19[count / 100];
-if (count < 10) tens = lbl_806D35D4;
+if (count < 10) tens = "  ";
 else tens = lbl_803FFDF0_p19[(count / 10) % 10];
-if (count <= 0) ones = lbl_806D35D4;
+if (count <= 0) ones = "  ";
 else ones = lbl_803FFDF0_p19[count % 10];
 if (g_playerData.playsLeft >= 49 && extra == 1) {
 if (isJapanese() == 0) {

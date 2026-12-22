@@ -852,9 +852,6 @@ game/ItemEffectBus.c:
 	.data       start:0x803FF4E0 end:0x803FFDF0
 	.sdata2     start:0x806D34B0 end:0x806D3578
 
-game/autodata/sdata2_806D3578.c:
-	.sdata2     start:0x806D3578 end:0x806D3600
-
 game/Sci2Card_PollAndAdvanceState.c:
 	extab       start:0x80009428 end:0x80009430
 	extabindex  start:0x80021F68 end:0x80021F74
@@ -962,6 +959,7 @@ game/Sci2Card_BuildRetryReceiptLine.c:
 	.data       start:0x803FFDF0 end:0x803FFEA8
 	.bss        start:0x805AC550 end:0x805AC600
 	.sbss       start:0x806D1228 end:0x806D1248
+	.sdata2     start:0x806D3578 end:0x806D3600
 
 game/Sci2Card_ReceiptTables.c:
 	.text       start:0x80099958 end:0x80099994
