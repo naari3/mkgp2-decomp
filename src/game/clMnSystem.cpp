@@ -6,6 +6,8 @@
 #include "game/singleton.h"
 #include "game/types/clMnSystem.h"
 
+int g_cardMode;
+
 
 static inline int SelectCardMode(RoundResult *cfg) {
     int mode = 1;

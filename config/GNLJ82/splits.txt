@@ -3703,6 +3703,7 @@ game/clMnSystem.cpp:
 	.rodata     start:0x803C3508 end:0x803C35AB
 	.data       start:0x804EC828 end:0x804ECA18
 	.sdata      start:0x806D0308 end:0x806D0338
+	.sbss       start:0x806D1A30 end:0x806D1A38
 	.sdata2     start:0x806DAC40 end:0x806DAC58
 
 game/clFlowFigureBT.cpp:
