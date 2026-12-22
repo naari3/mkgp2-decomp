@@ -86,9 +86,6 @@ struct Int5 {
 
 extern "C" {
 extern InputState *g_pInputState;
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_characterId;
 extern PlayerData g_playerData;
 extern void *g_flashFx;
 int rand(void);

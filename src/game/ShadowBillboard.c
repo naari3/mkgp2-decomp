@@ -43,7 +43,7 @@ extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.07
 /* The file's first functions, 0x8006178C..0x8006181C: the destructors of
  * the camera's shake and spin members, and the setter CarObject calls on
  * its camera (CoinJumpFlasher_Toggle). */
-extern unsigned char g_finalLapCoinJumpEnabled;
+#include "game/clGame.h"
 
 #pragma cplusplus on
 struct PCSpin {
@@ -236,12 +236,6 @@ double cos(double x);
 double sin(double x);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_ccClass;
-extern unsigned int g_cupId;
-extern unsigned int g_gameMode;
-extern unsigned int g_longRoundFlag;
-extern unsigned int g_reverseRoundFlag;
-extern unsigned int g_roundIndex;
 unsigned int g_pcCourseCamCount = 0x42;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */

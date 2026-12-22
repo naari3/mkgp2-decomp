@@ -242,10 +242,8 @@ void HudManager_SetSpeed(void *hud, float v);
 void *memset(void *p, int c, unsigned long n);
 
 extern unsigned int g_weatherSystem;
-extern unsigned char g_lakituStartAnimDone;
-extern unsigned char g_raceEnded;
+#include "game/clGame.h"
 extern float g_raceTimeRemaining;
-extern unsigned char g_autoAccelerate;
 extern const float lbl_806D7324;
 extern const float lbl_806D7328;
 extern const float lbl_806D732C;
@@ -536,7 +534,6 @@ extern void WeatherSystem_Dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
-extern struct clShadow *g_raceCamera;
 extern unsigned int g_weatherSystem;
 extern unsigned int g_itemBoxManager;
 
@@ -664,8 +661,6 @@ void SetCourseScene3D(void *scene);
 void PreloadEffectResources(int id);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
-extern int g_characterId;
-extern int g_pcbSlotMode;
 extern const char *g_biribiriObjFiles[];
 extern char __vt__7clCGame[];
 }

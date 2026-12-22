@@ -762,11 +762,9 @@ extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *hud, float v);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_lakituStartAnimDone;
-extern unsigned int g_raceEnded;
+#include "game/clGame.h"
 extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
-extern unsigned int g_autoAccelerate;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1556,7 +1554,6 @@ extern void HudManager_dtor(void *, int);
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_courseData;
 extern unsigned int g_objCollChecker;
-extern struct clShadow *g_raceCamera;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1695,12 +1692,7 @@ extern void SoundDriver_GetOrCreate(int arg);
 extern void TransitionEffect_GetOrCreate();
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_ccClass;
-extern unsigned int g_characterId;
-extern unsigned int g_kartStartSlot;
-extern unsigned int g_playerRenderObj;
 extern unsigned int g_totalLaps;
-extern unsigned int g_pcbSlotMode;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */

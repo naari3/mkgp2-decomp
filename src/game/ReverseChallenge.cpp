@@ -31,7 +31,7 @@ extern void __dt__7clCGameFv(void *, int);
 extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
-extern clShadow *g_raceCamera;
+#include "game/clGame.h"
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern unsigned int g_screenEffect;
 extern unsigned int g_drawManager;
@@ -191,10 +191,7 @@ extern void HudManager_SetKartSpeed(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float v);
 #include "game/DrawEffectPool.h"
 
-extern unsigned int g_lakituStartAnimDone;
-extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
-extern unsigned char g_autoAccelerate;
 
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
@@ -266,8 +263,6 @@ extern void TransitionEffect_GetOrCreate();
 extern void Vec3_Normalize(void *src, void *dst);
 
 /* --- extern decls: sda21-referenced data --- */
-extern int g_characterId;
-extern int g_pcbSlotMode;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
