@@ -3664,6 +3664,14 @@ where the source needs an object (KartMovement `*(const volatile float
     although Init comes first in .text. Maybe the Car_*/SpeedCurve
     functions were inline in the original and only emitted at the end.
   - own_pool then also needs the json @N keys renumbered (@554 collides).
+  - Tried for the rest (diff on top of the first one:
+    /mnt/project-files/lane3/KartMovement_pool_wip2.diff): `extern const
+    float kGroundProbeHeight = 10.0f;` defined just before UpdateSuspension
+    puts 10.0 before 0.1 as in the target, but the compiler still folds
+    the object to a literal in UpdateGroundContact (a second 10.0 in the
+    pool). Init's 0.95/35 as `const float` objects defined at the end of
+    the file land in .sdata, not .sdata2, because Init needs a forward
+    declaration. So neither is the original form.
 - MnPromptPair.cpp is a false positive: the tool says OK, but its four
   constants are the named prompt positions in the shared block at
   0x806DA848, which sits between the clMn units' pools; dtk then reports a
