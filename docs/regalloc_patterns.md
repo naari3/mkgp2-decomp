@@ -2497,7 +2497,7 @@ Target copies each `Vec3` start value with three loads then three stores
 float multiplies). Ours gave `lwz, lwz, stw, stw, lwz, stw` with two
 registers, and the multiplies were scheduled after it. Source was the same
 `half = cfg->halfA;` in both cases. Cause: `cfg` was a struct view laid over
-`lbl_802EBA18[255]` and the fields sat at +0x41c, past the end of that array
+`sSpeedCurves (car.cpp, 0x802EBA18)[255]` and the fields sat at +0x41c, past the end of that array
 (inside the next object). For a load the compiler cannot place inside the
 object, the stack stores become dependencies of the third load (mwtrace:
 `LWZ ... preds=2`), which fixes the pairwise order.
@@ -2505,7 +2505,7 @@ object, the stack stores become dependencies of the third load (mwtrace:
 Fix = the real data layout: the values are separate `static const Vec3`
 objects (symbols.txt split of the neighbouring float table), referenced by
 name. Four objects in one function are addressed from the pooled `.rodata`
-base, so the code still uses `lbl_802EBA18 + 0x41c..`, as the target does.
+base, so the code still uses `sSpeedCurves (car.cpp, 0x802EBA18) + 0x41c..`, as the target does.
 A `base + big offset` access in asm is usually this pooling, not a struct
 view of the first object.
 

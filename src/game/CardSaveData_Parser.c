@@ -9,9 +9,9 @@
  * the header schema of the packed card record. */
 extern const char lbl_806D3440[8];
 int *g_variantItemTables[6] = {
-    (int *)data_803FE480_rodata_80315F88, (int *)data_803FE480_rodata_80315FBC,
-    (int *)data_803FE480_rodata_80315FF0, (int *)data_803FE480_rodata_80316024,
-    (int *)data_803FE480_rodata_80316058, (int *)data_803FE480_rodata_8031608C,
+    (int *)kVariantItems0, (int *)kVariantItems1,
+    (int *)kVariantItems2, (int *)kVariantItems3,
+    (int *)kVariantItems4, (int *)kVariantItems5,
 };
 struct BitpackEntry g_cardHeaderFields[3] = {
     { lbl_803170FC, 8, 3, 0 },

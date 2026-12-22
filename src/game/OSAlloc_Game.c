@@ -1,7 +1,7 @@
 #include "libc/stddef.h"
 
 /* --- owned .rodata 0x80313048..0x803133E0 (tools/own_data.py) --- */
-const char OSCheckHeap_rodata_80313048[920] =
+const char kOSAllocMessages[920] =
     "\nOSDumpHeap(%d):\n\0\0\0"
     "--------Inactive\n\0\0\0"
     "addr\tsize\t\tend\tprev\tnext\n\0\0\0"
@@ -91,7 +91,7 @@ long OSCheckHeap(int heap)
 {
     HeapDesc *hd;
     Cell *cell;
-    const char *strings = OSCheckHeap_rodata_80313048;
+    const char *strings = kOSAllocMessages;
     long total = 0;
     long free = 0;
 

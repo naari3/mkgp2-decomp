@@ -463,7 +463,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
 
 static const char sChainJointName[] = "item_null_joint_joint"; /* .rodata */
 /* Scale curves of the two chain children (.data). */
-ChainScaleKey ItemObject_Tick_Kind2d_ChainShellPair_data_80421120[2] = {
+ChainScaleKey g_chainShellScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
 };
@@ -622,7 +622,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
         if (sub->children[i] != 0) {
             sub->children[i]->sprite.animated = self->sprite.animated;
             if (sub->children[i]->sprite.animated) {
-                k = &ItemObject_Tick_Kind2d_ChainShellPair_data_80421120[i];
+                k = &g_chainShellScaleKeys[i];
                 s = 1.0f;
                 switch (self->sprite.anim) {
                 case 0:

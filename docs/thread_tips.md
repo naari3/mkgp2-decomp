@@ -3734,6 +3734,33 @@ where the source needs an object (KartMovement `*(const volatile float
     run 0x806DA080..0x806DA120 is one unit's: the PlayerData* units between
     0x801D4118 and 0x801D7920 look like one original file (but
     PlayerData_AllCupsCleared3rd.c builds with GC/1.2.5n). Not merged.
+  - Also landed 12-22: clTimeupDisp, clFlowItem (two `x * 0.125f` take the
+    factor from a `float k = 0.125f` local: with the literal the load order
+    of 0.125 and the int-to-float constant swaps), clRnkDisp (the screen
+    position is `static const float sRankPos[2]`: the target reads y at +4
+    from x through one base register), clCSSceneGetRace (`(int)0.0f` is
+    folded; `float alpha = 0.0f; (int)alpha` keeps the fctiwz), FaceEffect
+    (define kGlowOffset in the unit). own_pool refuses to run while a file
+    that names a run label is modified; for FaceEffect the definition went
+    in through a temporary local commit.
+  - When the extab @N keys of a unit shift (any new local or helper),
+    renumber them from the own_pool object: match each key's target name
+    to the section+offset in the normal build object, then read the
+    compiled name at that place in build/own_pool/game__X.o (values may
+    carry a `global:` prefix).
+  - clCpop.cpp: two 0.0 and two 1.0 entries; 0x806DAEC0..0x806DAED8 (0, 16,
+    24, 0.5, 1, padded to 8) is read only by the TextRow functions, and
+    clCpop's own pool starts at 0x806DAED8, so TextRow looks like its own
+    unit again despite the earlier join.
+  - ThinkBoxCreate.cpp: the target pools 2.4, the int-to-float constant,
+    4.2, then GPCatchup's 60/0.25, i.e. FollowBonus(mode 2) before
+    FollowBonus(mode 1) and before GPCatchup, against the source order of
+    CalcTargetSpeed. Splitting the ternary into branches does not change it.
+  - CardCreditFlow, ContinueScene, BattleContinueScene, clMnCardT01 all
+    pool the selection mark's 244, 450, 400 first and 193, 346, 454 later;
+    likely one shared inline/helper of the original. Not found yet.
+  - ItemBanner.cpp: own_pool says OK but main.dol differs (13 bytes, the
+    header's bss size among them). Not landed.
 
 
 ## Class names left in a string pool: three real causes (12-22)
@@ -3761,6 +3788,42 @@ ordinary class fact. Read where the name sits in the target pool:
 Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
 (over 8 bytes, or the literal goes to .sdata) to each function and run
 `strings` on the object.
+
+## data_order.json units, 12-22 (fakematch thread)
+
+- **extlib.cpp: entry removed.** The compiled .rodata already has id2 and the
+  two assert strings in target order, and the 8-byte padding comes from the
+  next unit's alignment. Every other entry is still needed, section by
+  section (clFloatCntSchedule, clEzMenu, clTimeupDisp: .data, .rodata and
+  .sdata each fail alone; clYokome, clMnPopup, CardCreate_Page fail whole).
+- **Class data order is a stack (measured again).** A class with a key
+  function is pushed when that definition is parsed (before its body is
+  generated); a keyless class is pushed when generated code first names its
+  table; the stack is emitted last in, first out. A constructor names the
+  base table first, a destructor the derived one first. Names follow the
+  type-info construction: a derived class built first pulls its ancestors'
+  names after its own.
+- clEzMenu (not deferred; target tables: clEzMenu, clIntCounter, weak
+  clCounterInterface; target names: clEzMenu, clSceneInterface,
+  clCounterInterface, clIntCounter). Including types/clIntCounter801F.h at
+  the top instead of the end gives the target's names and .sdata order with
+  no reordering, and tables clEzMenu, clCounterInterface, clIntCounter: only
+  the last two are exchanged. The target order needs the base table named
+  before clIntCounter is pushed, i.e. a constructor expansion before the
+  clEzMenu destructor is parsed; no kept function of the unit has one (only
+  `__dt__12clIntCounterFv` names the two tables). In-class counter
+  destructors emit nothing (no reference); NamCamCounters.h's fully inline
+  classes give clCounterInterface, clIntCounter, clEzMenu (the reverse).
+  The FlowFader rename at the top of the unit is only there because the
+  header is included at the end.
+- clMnPopup (deferred,noauto; only the names clMnTaskManager and
+  clYTaskManager<clMnTaskInterface> are exchanged). The target order means
+  clMnTaskManager's type info was built before the template's own. Did not
+  change it: destructor declared first (the table then leaves the unit), no
+  explicit constructor, the template destructor defined out of class or
+  only declared (the weak table is emitted all the same), Update/Draw in
+  the class body, the whole class inline with an inline destructor (the
+  table then lands after the template's, before clMnPopup's).
 
 ## Fakematch retries by shape, 12-22: what did not move
 

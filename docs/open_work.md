@@ -82,16 +82,16 @@ byte-offset accesses and unit names are essentially done.
 | --- | --- | --- |
 | Vtables the compiler emits from a class | 425 of 425 | Done |
 | Game functions still inline asm | 0 | Done (SDK asm is original, `tools/original_asm.json`) |
-| Type names with one definition | 1495 of 1504 (9 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md`. Left (12-22): KeyBoard/KeyGroup/NameEntry = clFlowCard.cpp's classes, viewed in anon_8021BC44*.h with a hand vector instead of MSL's; clCounterInterface: three header variants for inline vs out-of-line dtor plus a different 10-slot class in clNameDisp; clFlowCCInterface: a signature fakematch copy; exception/logic_error/length_error: MSL copies |
-| Members still called `unk_` / `field_` | 10 | one struct at a time; the game ones left are write-only (GabyouSprite.field100, LauncherItemWork.unk_01C) or KartMovement physics terms (MovementInit field18/1c/23/24c/250) |
+| Type names with one definition | 1495 of 1503 (8 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md`. Left (12-22): KeyBoard/NameEntry = clFlowCard.cpp's classes, viewed in anon_8021BC44*.h (clCSSceneAccoladeTA) with a hand vector: sharing them needs MSL <vector> in that unit; clCounterInterface: header variants for inline vs out-of-line dtor (NamCamCounters.h cannot include types/clCounterInterface.h: under -sym on the weak dtor's .text follows the header file, tried 12-22) plus a different 10-slot class in clNameDisp; clFlowGpPlease: clFlow.cpp cannot take <list> (see its comment); clFlowCCInterface: a signature fakematch copy; exception/logic_error/length_error: MSL copies |
+| Members still called `unk_` / `field_` | 8 | the game ones left are only ever written (GabyouSprite.field100, LauncherItemWork.unk_01C, MovementInit field23/24c/250); the rest are SDK/MSL |
 | Accesses by byte offset | 2 | one at a time |
 | Functions with a name | 7602 of 7611 (9) | done: the 9 left are compiler `@N@` adjustor thunks, real names |
 | Source units still named by address | 1 of 553 | |
-| Data symbols with a name | 7018 of 32650 | by owning unit; most of the rest are pool literals and strings that become literals |
+| Data symbols with a name | 7128 of 32650 | by owning unit; most of the rest are pool literals and strings that become literals. Below 0x80140000 (n3, 12-22) what is left is string literals, compiler-made local initialisers and RTTI base lists (`@N` in the original), `.sdata2` (lane 2), vtables whose users name them by address (clMenuInput, teSingleton<clCollPlayer>), and a few write-only globals whose use shows nothing (TornadoEffect 0x806D10A8, NamCam 0x806D1074, SceneDrawList 0x806CEF20) |
 | Initialised data defined by the unit that uses it | 2173449 of 2214262 bytes (98.2 %) | `tools/own_data.py`, and `.sdata2` pools below |
 | `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
 | Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
-| Units reordered after compiling (text / data) | 14 (238 functions, 85 data) | `tools/text_order.json`, `tools/data_order.json` |
+| Units reordered after compiling (text / data) | 13 (238 functions, 82 data) | `tools/text_order.json`, `tools/data_order.json` |
 | Units with a declared extab order | 16 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22 |
 | Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
 | Units still NonMatching | 0 | |

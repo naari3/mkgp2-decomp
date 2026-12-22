@@ -75,7 +75,7 @@ HandheldPose g_handheldPosesKind24[6] = {
     { 0, { 0 }, 2.2f, { 0.0f, 0.7f, 0.0f }, { 0.0f, 180.0f, 0.0f } },
     { 0, { 0 }, 1.0f, { 0.0f, 1.0f, 0.0f }, { 0.0f, -30.0f, 0.0f } }
 };
-ScaleCurve ItemObject_Tick_Kind29_LightAttachment_data_80420ED8 = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
+ScaleCurve g_lightAttachmentScaleCurve = { { 1.0f, 0.736f, 1.0834f, 1.26709f, 1.0f }, { 1.0f, 0.69324f, 1.3203f, 0.6579f, 1.0f }, { 1.0f, 0.985f, 0.8814f, 1.19209f, 1.0f }, { 80.0f, 97.0f, 108.0f, 115.0f, 120.0f } };
 
 /* ItemObject_TickHornBlastShockwave (0x800DFF34): horn shockwave item.
  * Phase 0 shows the horn in the character's hand and fades it in, starting
@@ -366,7 +366,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         t = 80.0f + self->sprite.frame;
         sp = &scale;
         Vec_SetUniform(sp, self->scale);
-        c = &ItemObject_Tick_Kind29_LightAttachment_data_80420ED8;
+        c = &g_lightAttachmentScaleCurve;
         off = 0;
         for (i = 0; i < 4; i++, off += 4) {
             if (c->t[i] <= t && t <= c->t[i + 1]) {
