@@ -2,6 +2,7 @@
  * with -sym on: each mode is its own .text, its inline virtuals are
  * generated after every create function, last mode first).
  * Nondeferred generation emits class data in reverse. */
+#include "game/sprite/Sprite.h"
 #include "game/singleton.h"
 
 #include "game/types/clSceneInterface.h"
@@ -22,7 +23,6 @@ extern "C" {
 extern void *Alloc(unsigned long size);
 extern void DEMOPuts(int x, int y, int color, const char *text);
 extern clSceneInterface *clCSSceneEnding_Create(int arg);
-extern void SprSlot_ClearAll(void);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];

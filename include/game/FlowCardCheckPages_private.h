@@ -1,6 +1,8 @@
 #ifndef GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 #define GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 
+#include "game/sprite/Sprite.h"
+
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
 /* Private layouts and declarations shared by the scene-update and page TUs. */
@@ -33,7 +35,6 @@ extern InputState *g_pInputState;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 int ItemUnlock_Get(int group, int slot);
-void SpriteAnim_SetFlag(Sprite *s, int flag);
 const char *Item_GetLocalizedName(int item);
 const char *Item_GetLocalizedVariantText(int item, int kind);
 void UiSE_SelectChange(void);
@@ -57,9 +58,6 @@ void InitBGM(void);
 void SetupBgSprites(int on);
 void FlowGuide_Open(int id);
 void FlowGuide_SetText(int id);
-void SpriteAnim_Draw(Sprite *s);
-void Sprite_SetAnimTime(Sprite *s, float t);
-int Sprite_AdvanceAnim(Sprite *s, float dt);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *list, TextManager *tm, int prio);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
@@ -79,7 +77,6 @@ void SpriteHandle_SetActiveFlag(int h, int flag);
 void SpritePairOwner_SetFrontHandleActive(SpritePairOwner *ind, int on);
 void SpritePairOwner_SetBackHandleActive(SpritePairOwner *ind, int on);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void SprSlot_ClearAll(void);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteHandle_SetPos(int h, float x, float y);
 void SpriteGroup_CreateOrInit(SpriteAnimHandle **slot, const int *ids, int flag, float x, float y);

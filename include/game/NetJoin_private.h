@@ -1,5 +1,7 @@
 #ifndef NET_JOIN_PRIVATE_H
 #define NET_JOIN_PRIVATE_H
+
+#include "game/sprite/Sprite.h"
 #include "game/types/clButtonLamp.h"
 /*
  * 0x802253EC..0x80226640: network single-play join scene (vtable
@@ -74,10 +76,6 @@ void RankLog_OnRoundComplete(RankLog *log);
 void ChoicePanel_dtor(ChoicePanel *p, int flag);
 void ChoicePanel_Draw(ChoicePanel *p);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
-void SpriteAnim_Draw(Sprite *spr);
-unsigned char SpriteAnim_IsPlaying(Sprite *spr);
-void Sprite_SetupAnim(Sprite *spr, int anim, int loop, int arg);
-unsigned char Sprite_AdvanceAnim(Sprite *spr, float dt);
 void ResCtrl_Clear(ResCtrl *rc);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);

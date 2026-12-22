@@ -1,3 +1,4 @@
+#include "game/sprite/Sprite.h"
 #include "game/types/bitfields.h"
 /* 13 TUs merged by tools/merge_tus.py, .text 0x800668fc..0x8006b32c; CardRW_ErrorDisplay
  * (0x80066350) joined in front 12-22: it reads this file's .rodata block and
@@ -1942,9 +1943,6 @@ void *StrPcb_GetInstance(void);
 unsigned char StrPcb_IsInErrorState(void *pcb);
 void Backup_PublishShadowCopy_Inline(void);
 int MonitorTest_Page(TestPage *self, int phase, int arg);
-void SprSlot_ClearAll(void);
-void Sprite_AdvanceAnim(void *sprite, float dt);
-void SpriteAnim_Draw(void *sprite);
 void SpriteHandle_DrawAllLayersThunk1(void);
 void SpriteHandlePool_GC(void);
 }
@@ -2203,9 +2201,6 @@ extern "C"{
 int UI_PageDispatcher(TestPage *, int);
 extern void DisplayContext_Flush(void *ctx);
 extern void OperationClock_Commit(void);
-extern void Sprite_Destroy(void *sprite, int flag);
-extern void SpriteSystem_End(int);
-extern void SpriteSystem_EnsureInit(void);
 extern void ReleaseResource(int resId);
 extern void DisplayContext_Dtor(void *ctx, int flag);
 extern void PcbComm_Shutdown(void);
@@ -2219,7 +2214,6 @@ extern void PreloadResource(int resId);
 extern void Backup_PublishShadowCopy_Inline(void);
 extern void *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_NeutralDefault(void *self);
-extern void SpriteSystem_Begin(void);
 
 extern BackupData g_backupData;
 extern void *g_testModeSprite;
@@ -2322,7 +2316,7 @@ g_testModeSprite = spr;
 }
 clTestMode::~clTestMode() {
 void *ctx;
-Sprite_Destroy(g_testModeSprite, 1);
+Sprite_Destroy((Sprite *)g_testModeSprite, 1);
 g_testModeSprite = 0;
 SpriteSystem_End(0);
 SpriteSystem_EnsureInit();
@@ -3384,8 +3378,8 @@ if (g_cameraTestImage != 0) {
 FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
 (float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
 SprSlot_ClearAll();
-Sprite_AdvanceAnim(g_testModeSprite, 0.0165f);
-SpriteAnim_Draw(g_testModeSprite);
+Sprite_AdvanceAnim((Sprite *)g_testModeSprite, 0.0165f);
+SpriteAnim_Draw((Sprite *)g_testModeSprite);
 SpriteHandle_DrawAllLayersThunk1();
 SpriteHandlePool_GC();
 }

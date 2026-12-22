@@ -33,6 +33,7 @@ typedef struct RRRivalAI {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
@@ -757,7 +758,6 @@ static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Up
 extern void clItemBoxManager_Update(void *);
 extern void WeatherSystem_Update(void *);
 extern void WeatherSystem_OnFinish(int);
-extern void SprSlot_ClearAll();
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *hud, float v);

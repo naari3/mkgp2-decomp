@@ -1,5 +1,7 @@
 #ifndef RANKING_SPRITE_OWNER_PRIVATE_H
 #define RANKING_SPRITE_OWNER_PRIVATE_H
+
+#include "game/sprite/Sprite.h"
 #include "game/FlowScene.h"
 #include "dolphin/mtx.h"
 
@@ -10,7 +12,6 @@ struct RankingDriver {
     ~RankingDriver();
 };
 extern "C" {
-void Sprite_Destroy(Sprite *, int);
 void KartDriver_Dtor(RankingDriver *, int);
 }
 struct RankingSpriteSlot {

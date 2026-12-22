@@ -11,6 +11,7 @@ extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288,
  */
 C_REGION_END
 #pragma cplusplus on
+#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 
@@ -30,7 +31,6 @@ extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
 extern void TexMgr_Apply(void *self);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
-extern void SpriteAnim_Draw(void *p);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *p, void *tm, int n);
 }
@@ -60,7 +60,6 @@ extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, int f);
-extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 extern void SpriteHandle_RecomputeCull(int h);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *, int);
@@ -276,7 +275,7 @@ void clCSPartsChallenge::Update() {
     t3 += 1.0f;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            Sprite_AdvanceAnim(*(void **)anims[i], 0.0165f);
+            Sprite_AdvanceAnim((Sprite *)(*(void **)anims[i]), 0.0165f);
         }
     }
     SpriteHandle_RecomputeCull(sprite);
@@ -516,7 +515,7 @@ void clCSPartsChallenge::Render() {
     int i;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            SpriteAnim_Draw(*(void **)anims[i]);
+            SpriteAnim_Draw((Sprite *)(*(void **)anims[i]));
         }
     }
 }

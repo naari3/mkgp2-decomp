@@ -1,12 +1,9 @@
 /* clFlashViewer: sprite animation browser, original deferred translation unit. */
+#include "game/sprite/Sprite.h"
 #include "game/SpriteBrowser_private.h"
 #include "game/types/clJobRunner.h"
 #include "game/BootDispatcher.h"
 
-extern "C" {
-void SpriteAnim_SetFlag(Sprite *, int);
-void Sprite_Destroy(Sprite *, int);
-}
 
 struct clFlashViewer : clJobRunner {
     virtual int Update();
@@ -35,12 +32,6 @@ clFlashViewer::~clFlashViewer() {
     Sprite_Destroy(sprite, 1);
 }
 
-extern "C" {
-void Sprite_SetupAnim(Sprite *, int, int, int);
-void SpriteAnim_SetFlag(Sprite *, int);
-void SprSlot_ClearAll();
-void Sprite_AdvanceAnim(Sprite *, float);
-}
 
 int clFlashViewer::Update() {
     float dt = 0.016666f;
@@ -109,9 +100,6 @@ const char lbl_806DA020[] = "OFF";
 const char lbl_806DA024[] = "ON";
 const char *const lbl_806DA028 = lbl_806DA020;
 const char *const lbl_806DA02C = lbl_806DA024;
-int SpriteAnim_GetName(Sprite *);
-float SpriteAnim_GetLength(Sprite *);
-float SpriteAnim_GetTime(Sprite *);
 }
 void clFlashViewer::Draw() {
     const char *states[2];

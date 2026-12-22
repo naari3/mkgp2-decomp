@@ -7,6 +7,7 @@
  * in tools/extab_user_renames.json); the clFlow members still read the object
  * through their part's view type.
  */
+#include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/c_region.h"
 #include "game/types/PlayerData.h"
@@ -242,13 +243,12 @@ void Frame_SetClearColor(int,int,int,int);
 void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(int); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 void PreloadResource(int); int FlowTimer_Set(float);
-short *SpriteAnim_FindParam(Sprite *, short);
 void *StrPcb_GetInstance(); void StrPcb_ForceRun_Neutral(void *); void StrPcb_ResetCommands_Neutral(void *, int);
 int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
 unsigned char PlayerData_IsCurrentCupStageCleared(void *);
 void FlowCoinDisplay_Show(int);
 }
-extern "C"void Sprite_CreateWithParams(Sprite *, int, int, float, float, float, float, float, float);
+
 inline Sprite::Sprite(int a, int b, float x, float y) {
 float scale = 1.0f;
 float zero = 0.0f;
@@ -412,20 +412,13 @@ extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
 extern signed char g_flowHintVariant;
 extern signed char g_screenFadeLevel;
 extern float g_screenFadeY, g_flowHintAlpha;
-void SprSlot_Create(int, int, int, int, int);
-void SprSlot_SetScale(float, float);
-void SprSlot_SetPos(float, float);
-void SprSlot_SetColor(float, float, float, float);
-void SprSlot_Commit();
 void SpriteHandle_DrawAllLayersThunk1();
 }
 extern "C"{
 void CGameCoin_ProcessInput(InputState *);
-void SprSlot_ClearAll(); void CardSession_Step();
+void CardSession_Step();
 void GXDrawDone(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
-void Sprite_SetupAnim(struct Sprite *, int, int, int);
-void Sprite_SetAnimParam(Sprite *sprite, int id, short value);
-void SpriteAnim_Preload(struct Sprite *); void Sprite_Destroy(struct Sprite *, int);
+
 int FlowTimer_UpdateDigits();
 int CreditMgr_GetCoinsPerCredit(int);
 extern int g_flowBannerState, g_flowGuideMsgId, g_flowGuideState, g_flowCaptionTimer, g_flowCaptionKind, g_flowCoinPlayer;
@@ -656,11 +649,6 @@ extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle;
 extern signed char g_flowHintVariant;
 extern signed char g_screenFadeLevel;
 extern float g_screenFadeY, g_flowHintAlpha;
-void SprSlot_Create(int, int, int, int, int);
-void SprSlot_SetScale(float, float);
-void SprSlot_SetPos(float, float);
-void SprSlot_SetColor(float, float, float, float);
-void SprSlot_Commit();
 void SpriteHandle_DrawAllLayersThunk1();
 }
 void clFlow::Draw() {
@@ -710,7 +698,6 @@ extern int g_gameMode;
 extern int g_flowBannerState;
 extern Sprite *g_flowBgSprite;
 extern Sprite *g_flowBannerSprite;
-void Sprite_Destroy(struct Sprite *, int);
 }
 extern "C"int SetupBgSprites(unsigned char enable) {
 if (g_flowBannerState >= 0 && enable == 1) {
@@ -750,7 +737,6 @@ C_REGION_BEGIN
 extern struct Sprite *g_flowBgSprite;
 extern struct Sprite *g_flowBannerSprite;
 extern int g_gameMode;
-void Sprite_SetupAnim(struct Sprite *, int, int, int);
 int FlowModeBanner_SetAnim(unsigned char flag) {
 void *sprite = g_flowBannerSprite;
 if (sprite == 0) {
@@ -783,8 +769,6 @@ extern Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
 extern int g_flowGuideState;
 extern unsigned char g_flowActive;
-void SpriteAnim_Preload(struct Sprite *);
-void Sprite_Destroy(struct Sprite *, int);
 }
 static inline void SpriteObj_SetPos(Sprite *sprite, float x, float y) {
 sprite->x = x;
@@ -811,11 +795,7 @@ extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
 extern int g_flowGuideState;
 extern unsigned char g_flowActive;
-void Sprite_SetupAnim(struct Sprite *, int, int, int);
-void SpriteAnim_Preload(struct Sprite *);
-void Sprite_Destroy(struct Sprite *, int);
 extern void *Alloc(unsigned long);
-extern void Sprite_InitWithAnim(void *sprite, int anim, int loop, int arg);
 int FlowGuide_SetText(int value) {
 struct Sprite *sprite = g_flowGuideSprite;
 if (sprite == 0) {
@@ -840,11 +820,7 @@ extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
 extern int g_flowGuideState;
 extern unsigned char g_flowActive;
-void Sprite_SetupAnim(struct Sprite *, int, int, int);
-void SpriteAnim_Preload(struct Sprite *);
-void Sprite_Destroy(struct Sprite *, int);
 extern void *Alloc(unsigned long);
-extern void Sprite_InitWithAnim(void *sprite, int anim, int loop, int arg);
 int FlowGuide_Close(void) {
 struct Sprite *sprite = g_flowGuideSprite;
 if (sprite == 0) {
@@ -930,8 +906,6 @@ extern struct Sprite *g_flowCaptionSprite;
 extern int g_flowCaptionTimer;
 extern int g_flowCaptionKind;
 extern signed char g_flowCaptionState;
-void Sprite_SetupAnim(struct Sprite *, int, int, int);
-void SpriteAnim_Preload(struct Sprite *);
 int FlowCaption_Decide(short value) {
 void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
@@ -954,8 +928,6 @@ return 1;
 extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
-void Sprite_SetupAnim(struct Sprite *, int, int, int);
-void SpriteAnim_Preload(struct Sprite *);
 int FlowCaption_SetValue(short value) {
 void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
@@ -975,8 +947,6 @@ return 1;
 extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
-void Sprite_SetupAnim(struct Sprite *, int, int, int);
-void SpriteAnim_Preload(struct Sprite *);
 int FlowCaption_Exit(void) {
 void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
@@ -998,8 +968,6 @@ return 1;
 extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
-void Sprite_SetupAnim(struct Sprite *, int, int, int);
-void SpriteAnim_Preload(struct Sprite *);
 int FlowCaption_Close(short value) {
 void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
@@ -1084,7 +1052,6 @@ unsigned short *glyphs[5];
 extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle, g_flowTimerSecond;
 extern float g_flowTimerShown, g_flowTimerValue;
 extern double modf(double, double *);
-extern void Sprite_SetAnimTime(void *, float);
 
 int FlowTimer_UpdateDigits(void) {
 double integral;
@@ -1134,8 +1101,6 @@ extern Sprite *g_flowCoinSprite;
 extern int g_flowCoinPlayer;
 extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
 int CreditMgr_GetCoinsPerCredit(int);
-short *SpriteAnim_FindParam(Sprite *, short);
-void Sprite_Destroy(struct Sprite *, int);
 }
 
 static inline void SetPosition(Sprite *sprite, float x, float y) {

@@ -1,5 +1,6 @@
 /* ---- Sprite.cpp ---- */
 extern "C" {
+#include "game/sprite/Sprite.h"
 #include "game/types/SpriteAnimData.h"
 #include "game/types/SpriteAnim.h"
 #include "game/SpriteAnimTraversal_private.h"
@@ -147,45 +148,13 @@ int g_sprSlotSpecialIds[24] = {
 
 extern SprMgr g_sprSlotState;
 
-const char *SpriteAnim_GetName(SpriteAnim *s);
-int SpriteAnim_IsPlaying(SpriteAnim *s);
-float SpriteAnim_GetLength(SpriteAnim *s);
-float SpriteAnim_GetTime(SpriteAnim *s);
-int SpriteAnim_SeekEnd(SpriteAnim *s);
-int Sprite_SetAnimTime(SpriteAnim *s, float t);
-unsigned char SpriteAnim_IsLooping(SpriteAnim *s);
-int SpriteAnim_SetFlag(SpriteAnim *s, unsigned char flag);
-unsigned char SpriteAnim_Sample(SpriteAnim *s, int wanted, SpriteAnimSample *out);
-int SpriteAnim_Draw(SpriteAnim *s);
-int SpriteAnim_IsPlaying2(SpriteAnim *s);
-int Sprite_AdvanceAnim(SpriteAnim *s, float dt);
-short *SpriteAnim_FindParam(SpriteAnim *s, short key);
-int Sprite_SetAnimParam(SpriteAnim *s, short key, short val);
-void Sprite_SetupAnim(SpriteAnim *s, int id, unsigned char preload, short *params);
-int SpriteAnim_Release(SpriteAnim *s);
-int SpriteAnim_Preload(SpriteAnim *s);
-int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params);
-void *Sprite_Destroy(Sprite *self, short deleteFlag);
-SpriteAnim *Sprite_CreateWithParams(SpriteAnim *s, int id, unsigned char flag, float c0, float c1, float c2, float c3, float c4, float c5);
-SpriteAnim *SpriteAnim_Create(SpriteAnim *s, int id, unsigned char flag, float x, float y);
-SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, short *params);
-int SpriteSystem_End(unsigned char force);
-int SpriteSystem_Begin(void);
 void SprFile_RelocateNodes(SpriteAnimData *base, SpriteAnimFrame *n);
 int SprFile_Relocate(SpriteAnimData *f, short *params);
-void SprSlot_Commit(void);
 void SprSlot_SetColorOffset(int r, int g, int b, int a);
-void SprSlot_SetColor(float r, float g, float b, float a);
 void SprSlot_SetUV(void *arg);
-void SprSlot_SetScale(float x, float y);
-void SprSlot_SetPos(float x, float y);
-void SprSlot_Create(int id, void *dst, short a, short b, short c);
-void SprSlot_ClearAll(void);
 int SpriteAnimData_Free(SpriteAnimData *d);
 int SpriteAnimData_Preload(SpriteAnimData *d);
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params);
-int SpriteSystem_ReleaseResources(void);
-int SpriteSystem_EnsureInit(void);
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -296,7 +265,7 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
     int first = draw->resource;
     int j;
     for (j = 0; j < n; j++) {
-        SprSlot_Create(s->data->params[first + j], (void *)s->layer, rr, gg, bb);
+        SprSlot_Create(s->data->params[first + j], s->layer, rr, gg, bb);
         SprSlot_SetUV(composed);
         SprSlot_SetColor(cr, cg, cb, newAlpha);
         SprSlot_SetColorOffset(rr, gg, bb, aa);
@@ -392,7 +361,7 @@ const char *SpriteAnim_GetName(SpriteAnim *s) {
     return s->name;
 }
 
-int SpriteAnim_IsPlaying(SpriteAnim *s) {
+unsigned char SpriteAnim_IsPlaying(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
@@ -442,7 +411,7 @@ unsigned char SpriteAnim_IsLooping(SpriteAnim *s) {
     return s->loop;
 }
 
-int SpriteAnim_SetFlag(SpriteAnim *s, unsigned char flag) {
+int SpriteAnim_SetFlag(SpriteAnim *s, int flag) {
     if (s->data == 0) {
         return 0;
     }
@@ -496,7 +465,7 @@ int SpriteAnim_Draw(SpriteAnim *s) {
     return 1;
 }
 
-int SpriteAnim_IsPlaying2(SpriteAnim *s) {
+unsigned char SpriteAnim_IsPlaying2(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
@@ -506,7 +475,7 @@ int SpriteAnim_IsPlaying2(SpriteAnim *s) {
     return 1;
 }
 
-int Sprite_AdvanceAnim(SpriteAnim *s, float dt) {
+unsigned char Sprite_AdvanceAnim(SpriteAnim *s, float dt) {
     if (s->data == 0) {
         return 0;
     }
@@ -901,7 +870,7 @@ void SprSlot_SetPos(float x, float y) {
 #pragma push
 
 extern void ResCtrl_Clear(ResCtrl *rc);
-extern int SpriteHandle_CreateDefault(ResCtrl *rc, void *dst);
+extern int SpriteHandle_CreateDefault(ResCtrl *rc, int layer);
 
 static inline int IsSpecial(int id) {
     int i;
@@ -913,7 +882,7 @@ static inline int IsSpecial(int id) {
     return 0;
 }
 
-void SprSlot_Create(int id, void *dst, short a, short b, short c) {
+void SprSlot_Create(int id, int layer, short a, short b, short c) {
     ResCtrl *rc;
     int i;
     if (g_sprSlotCount < 199) {
@@ -936,7 +905,7 @@ void SprSlot_Create(int id, void *dst, short a, short b, short c) {
         g_sprSlotState.rc.blendSrc = 4;
         g_sprSlotState.rc.blendDst = 5;
     done:
-        g_sprSlotHandles[g_sprSlotCount] = SpriteHandle_CreateDefault(rc, dst);
+        g_sprSlotHandles[g_sprSlotCount] = SpriteHandle_CreateDefault(rc, layer);
     }
 }
 

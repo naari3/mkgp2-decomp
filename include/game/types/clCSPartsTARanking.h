@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_CLCSPARTSTARANKING_H
 #define GAME_TYPES_CLCSPARTSTARANKING_H
 
+#include "game/sprite/Sprite.h"
+
 /* The time-attack ranking panel (game/clCSPartsTARanking.cpp): 0xD0 bytes.
  * vec holds its rows (MenuNodeVector.h's std::vector stand-in), cursor the
  * highlight sprite (Cursor is defined by the .cpp). */
@@ -13,7 +15,6 @@ struct Sprite;
 struct Cursor;
 extern "C" {
 extern const short g_taRankingColumnNodes[];
-void SpriteAnim_Sample(Sprite *s, int id, struct SpriteNodeInfo *out);
 }
 
 struct clCSPartsTARanking : clCSPartsInerface {
@@ -34,7 +35,7 @@ struct clCSPartsTARanking : clCSPartsInerface {
     void LoadColumns(Sprite *s) {
         for (int i = 0; i < 0x26; i++) {
             SpriteNodeInfo info;
-            SpriteAnim_Sample(s, g_taRankingColumnNodes[i], &info);
+            SpriteAnim_Sample(s, g_taRankingColumnNodes[i], (struct SpriteAnimSample *)&info);
             xs[i] = info.x;
         }
     }

@@ -1,5 +1,7 @@
 #ifndef C8_COURSE_ROWS_PRIVATE_H
 #define C8_COURSE_ROWS_PRIVATE_H
+
+#include "game/sprite/Sprite.h"
 #include "game/CreditHud.h"
 struct CourseRow { Sprite *sprite; int state; };
 struct CourseRows { char pad0[0x14]; float x; char pad18[0xC]; CourseRow rows[1]; };
@@ -9,11 +11,6 @@ struct RowSpriteView { int a,b,c; float x,y,scaleX,scaleY; };
 extern "C" {
 extern RowLayout g_courseRowLayouts[];
 extern RowAnimation g_courseRowAnims[];
-unsigned char Sprite_AdvanceAnim(Sprite *, float);
-void Sprite_SetupAnim(Sprite *, int, int, int);
-void Sprite_SetAnimParam(Sprite *, short, short);
-void SpriteAnim_Preload(Sprite *);
-void SpriteAnim_SetFlag(Sprite *, int);
 }
 inline void SetRowScale(Sprite *p, float scale) {
     RowSpriteView *v = (RowSpriteView *)p;

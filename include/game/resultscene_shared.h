@@ -1,6 +1,8 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
+#include "game/sprite/Sprite.h"
+
 #include "game/Rumble.h"
 
 #include "game/clsound/ClSound.h"
@@ -164,7 +166,6 @@ struct ResultBuf2 : ResultBufMid {
 };
 
 extern "C" {
-extern void Sprite_Destroy(void *s, int flag);
 extern void ConfettiField_dtor(void *p, int flag);
 extern void SpriteHandle_ResetAll(void);
 }
@@ -250,7 +251,6 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-extern void Sprite_AdvanceAnim(void *s, float dt);
 
 }
 
@@ -261,7 +261,6 @@ extern "C" {
 
 extern void MemoryManager_TimedFree(void *p);
 extern void SpriteHandle_DrawOnce(void *p, int n);
-extern void SpriteAnim_Draw(void *p);
 extern void ChoicePanel_Update(void *self, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(ChoicePanel *self);
 
@@ -274,7 +273,6 @@ clSceneInterface *clCSSceneGetTitle_Create(void) ;
 clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
 extern void SpritePairOwner_Draw(void *p);
-extern void SpriteAnim_Sample(void *obj, int id, float *out);
 extern void TexMgr_SetPos(void *t, float x, float y);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *a, void *b, int c);
@@ -299,8 +297,6 @@ extern PopupInfo *g_popupInfoByLang[2];
 extern const PopupAnim g_titlePopupAnims[];
 extern int isJapanese(void);
 extern void **PtrVec_At(void *v, int i);
-extern unsigned char SpriteAnim_IsPlaying2(void *s);
-extern void Sprite_SetupAnim(void *sprite, int anim, int loop, int arg);
 extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 
 static inline PopupInfo *PopupInfo_Get(int k) {
@@ -312,13 +308,11 @@ void ChoicePanel_TickHide(ChoicePanel *o) ;
 void ChoicePanel_StartConfirm(ChoicePanel *o) ;
 
 extern void UiSE_Decide2(void);
-extern void SpriteAnim_Release(void *s);
 extern void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 extern const char lbl_806D884C[4];
 
 void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
-extern void Sprite_SetAnimParam(void *spr, short from, short to);
 extern unsigned char g_backupData[0x2a];
 extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
 
@@ -450,7 +444,6 @@ extern "C" {
 extern int CreditMgr_GetCreditCount(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
 extern void TexMgr_ApplyAlign(void *text);
-extern void SpriteAnim_SetFlag(void *sprite, int enabled);
 extern InputState *g_pInputState;
 
 static inline InputState *PopupInput_Get() {
@@ -477,7 +470,7 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
     int cnt = 0;
     void **it;
     for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
-        if (!SpriteAnim_IsPlaying2(*it)) cnt++;
+        if (!SpriteAnim_IsPlaying2((struct Sprite *)*it)) cnt++;
     }
     return cnt;
 }
@@ -486,8 +479,6 @@ void ChoicePanel_Update(void *self, int step, bool confirm) ;
 }
 
 extern "C" {
-extern void Sprite_SetAnimTime(void *s, float time);
-extern unsigned char SpriteAnim_IsPlaying(void *s);
 extern void ConfettiField_Update(void *p);
 
 }
@@ -947,7 +938,7 @@ static inline void Fade_Update(ResultFade *f) {
  * this body available for the original member-destructor inline expansion. */
 #ifdef RESULTSCENE_INLINE_SPRITE_HOLDER
 inline SpriteHolder::~SpriteHolder() throw() {
-    Sprite_Destroy(s, 1);
+    Sprite_Destroy((Sprite *)s, 1);
 }
 #endif
 

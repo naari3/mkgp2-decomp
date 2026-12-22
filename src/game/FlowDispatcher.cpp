@@ -1,3 +1,4 @@
+#include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/FlowDispatcher_private.h"
 
@@ -310,7 +311,6 @@ void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void CreditHud_Draw(CreditHud *);
 void SpriteHandle_DrawSingleLayer(int);
-void SprSlot_ClearAll();
 void Game_Shutdown();
 }
 #include "game/types/clInputInterface.h"

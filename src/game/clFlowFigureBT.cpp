@@ -3,6 +3,7 @@
  * start" screen, waits for a credit and picks the next sync target.
  */
 
+#include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
@@ -31,14 +32,6 @@ void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
-void SpriteAnim_Draw(Sprite *sprite);
-void SprSlot_Create(int id, int a, int b, int c, int d);
-void SprSlot_SetPos(float x, float y);
-void SprSlot_Commit(void);
-unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
-void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
-void Sprite_SetAnimTime(Sprite *sprite, float t);
-void Sprite_Destroy(Sprite *sprite, int del);
 }
 
 #include "game/types/clFlowFigureBT.h"

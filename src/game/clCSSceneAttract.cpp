@@ -17,6 +17,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/bitfields.h"
@@ -142,13 +143,11 @@ void TitleTracker_OnAttract_Stub(struct TitleDB *db);
 unsigned char VBlankValue_Get(void);
 void Frame_SetClearColor(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
-void SpriteAnim_SeekEnd(void *spr);
 void FlowCoinDisplay_Show(int a);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
 extern struct TitleDB *g_rankLog;
 extern unsigned char g_attractKind13Seen;
-unsigned char Sprite_AdvanceAnim(void *s, float dt);
 extern const float g_attractFadeFrames;
 void CreditMgr_SetActiveSlot(int slot);
 void clRom_PurgeAll(void);
@@ -166,15 +165,12 @@ extern int g_backupData[];
 extern void __dt__16clSceneInterfaceFv();
 void OverlayText(int a, int b, int line, const char *fmt, ...);
 extern const char *g_attractKindNames[];
-void Sprite_Destroy(void *s, int flag);
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
 extern int NamCam_GetImageHandle(void *out, int arg);
 extern void NamCam_LoadImage(void *handle, void *buf, void *out);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
 extern void ResCtrl_Clear(struct ResCtrl *c);
-void SpriteAnim_Draw(void *p);
-void SprSlot_ClearAll(void);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void TextRenderer_Draw(void *a, void *b, int c);
 void *TextRenderer_GetInstance(void);
@@ -3129,7 +3125,7 @@ void clCSPartsSales2::Update() {
             int idx = this->script[this->scriptIdx].arg;
             for (j = 0; j < 48; j++) {
                 if (this->sprites[j] != 0 && j != idx) {
-                    Sprite_Destroy(this->sprites[j], 1);
+                    Sprite_Destroy((Sprite *)this->sprites[j], 1);
                     this->sprites[j] = 0;
                     this->spriteOn[j] = 3;
                 }
@@ -3267,8 +3263,8 @@ void clCSPartsSales2::Update() {
         SprSlot_ClearAll();
     }
     for (i = 0; i < 48; i++) {
-        if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !Sprite_AdvanceAnim(this->sprites[i], 0.0165f) && this->mode != 20) {
-            Sprite_Destroy(this->sprites[i], 1);
+        if (this->sprites[i] != 0 && this->spriteOn[i] == 2 && !Sprite_AdvanceAnim((Sprite *)this->sprites[i], 0.0165f) && this->mode != 20) {
+            Sprite_Destroy((Sprite *)this->sprites[i], 1);
             this->sprites[i] = 0;
             this->spriteOn[i] = 3;
         }
@@ -3382,7 +3378,7 @@ void clCSPartsSales2::Draw() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0 && this->spriteOn[i] == 2) {
-            SpriteAnim_Draw(this->sprites[i]);
+            SpriteAnim_Draw((Sprite *)this->sprites[i]);
         }
     }
     if (isJapanese() == 1) {
@@ -3478,7 +3474,7 @@ clCSPartsSales2::~clCSPartsSales2() {
     }
     for (i = 0; i < 48; i++) {
         if (this->sprites[i] != 0) {
-            Sprite_Destroy(this->sprites[i], 1);
+            Sprite_Destroy((Sprite *)this->sprites[i], 1);
         }
     }
     SetCourseScene3D(0);

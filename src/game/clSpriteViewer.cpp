@@ -2,17 +2,12 @@
  * One original deferred translation unit (0x801D3A70..0x801D4118): the
  * factory, destructor, Update and Draw, written in reverse address order
  * because -inline deferred emits functions last-to-first. */
+#include "game/sprite/Sprite.h"
 #include "game/SpriteBrowser_private.h"
 #include "game/types/clJobRunner.h"
 #include "game/BootDispatcher.h"
 
 extern "C" {
-void SpriteAnim_SetFlag(Sprite *, int);
-void Sprite_Destroy(Sprite *, int);
-int SpriteAnim_Release(Sprite *);
-int SpriteAnim_Load(Sprite *, int, int, short *);
-void SprSlot_ClearAll();
-void Sprite_AdvanceAnim(Sprite *, float);
 const char *ResourceTable_GetFilePathPtr(int entry);
 const char *ResourceTable_GetName(int entry);
 }

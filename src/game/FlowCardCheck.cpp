@@ -1,3 +1,4 @@
+#include "game/sprite/Sprite.h"
 #include "game/FlowCardCheckPages_private.h"
 
 static int kDateGrp0[] = {0x151};
@@ -134,7 +135,6 @@ static inline int CardRes(PlayerData *pd, int i) {
 
 #include "game/SpriteAnimTraversal_private.h"
 
-extern "C" unsigned char SpriteAnim_Sample(Sprite *s, int key, SpriteAnimSample *out);
 
 inline void clFlowCCItem::PositionSelection() {
     float x = kItemX[cursorColumn];
