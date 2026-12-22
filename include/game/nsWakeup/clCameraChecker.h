@@ -46,7 +46,7 @@ struct clCameraChecker : clInterface {
     int WaitButton2400() {
         CameraObject *self=this;
         if (!InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x2400)) return 3;
-        DebugPrintf(lbl_806D3310);
+        DebugPrintf("wait\n");
         self->result=0; self->step=PMF_OF_AS(CardStep, &clCameraChecker::ShutdownTick); return 3;
     }
     int ShutdownTick() {

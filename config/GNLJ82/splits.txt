@@ -741,9 +741,6 @@ game/cLNormal3DWrap.cpp:
 	.sbss       start:0x806D11D8 end:0x806D11E0
 	.sdata2     start:0x806D3280 end:0x806D3290
 
-game/autodata/sdata2_806D3290.c:
-	.sdata2     start:0x806D3290 end:0x806D33A0
-
 game/AssocTree.c:
 	extab       start:0x80008FE4 end:0x80008FF4
 	extabindex  start:0x80021ADC end:0x80021AF4
@@ -756,6 +753,7 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.rodata     start:0x80312850 end:0x80312FE1
 	.data       start:0x803FE480 end:0x803FE8D8
 	.sdata      start:0x806CEFE0 end:0x806CF008
+	.sdata2     start:0x806D3290 end:0x806D33A0
 
 game/autodata/data_803FE8D8.c:
 	.data       start:0x803FE8D8 end:0x803FE918

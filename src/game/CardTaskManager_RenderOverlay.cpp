@@ -16,12 +16,10 @@ extern "C" {
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned char lbl_806D3290[], lbl_806D3294[], lbl_806D3298[], lbl_806D32A0[], lbl_806D32A4[];
 /* owned pool .rodata 0x80312850..0x80312DEC (tools/data2c.py) */
-extern const char Card_rodata_80312850[12] = "CHECKING...";
+extern const char kMsgChecking[12] = "CHECKING...";
 static const char *const g_cardTaskStateNames[6] = {
-    (const char *)lbl_806D3290, Card_rodata_80312850, (const char *)lbl_806D3294,
-    (const char *)lbl_806D3298, (const char *)lbl_806D3290, (const char *)lbl_806D3290
+    "NG", kMsgChecking, "OK", "Error", "NG", "NG"
 };
 extern const char kMsgProgramErrorJa[16] = "予想しない例外";
 extern const char kMsgProgramError[] = "Program error";
@@ -69,19 +67,19 @@ extern const void *const g_printerCheckerTexts[26] = {
     (void *)&kMsgCleanCardRwJa,
     (void *)&kMsgCleanCardRw,
     (void *)&kMsgRunCardRwCleaningJa,
-    (void *)&lbl_806D32A0,
+    "",
     (void *)&kMsgCleanOnStartJa1,
     (void *)&kMsgSkipPadded,
     (void *)&kMsgCleanOnStartJa2,
     (void *)&kMsgCleanCardRw,
-    (void *)&lbl_806D32A0,
+    "",
     (void *)&kMsgWhenActivating,
     (void *)&kMsgCleaningNowJa1,
     (void *)&kMsgCardRwWillBeCleaned,
     (void *)&kMsgCleaningNowJa2,
-    (void *)&lbl_806D32A0,
+    "",
     (void *)&kMsgSkipJa,
-    (void *)&lbl_806D32A4
+    "Skip"
 };
 extern const char kMsgCameraErrorJa[24] = "カメラに異常があります";
 extern const char kMsgCameraError[] = "CAMERA ERROR";
@@ -189,7 +187,9 @@ extern const char lbl_80312F14[] = "error exec mode %d\n";
 #include "game/types/CardTaskEntry.h"
 #include "game/types/CardTaskManager.h"
 #include "game/types/CardTaskFactory.h"
-extern "C" { void SpriteHandle_DrawSingleLayer(int); extern const char lbl_806D32CC[5],lbl_806D32DC[3],lbl_806D32E0[6]; extern const float lbl_806D32D4,lbl_806D32D8,lbl_806D32E8,lbl_806D32F0; extern float lbl_806D32F4; }
+extern "C" {
+void SpriteHandle_DrawSingleLayer(int);
+}
 /* One header per nsWakeup task class: states inline in the class body (the
  * compiler's pointer-to-member constants for them are this unit's .data from
  * 803FE5C0), virtuals inline after it. Built with -inline deferred and
@@ -201,12 +201,11 @@ extern "C" { void SpriteHandle_DrawSingleLayer(int); extern const char lbl_806D3
 #include "game/nsWakeup/clCardPrinterChecker.h"
 #include "game/nsWakeup/clCameraChecker.h"
 extern "C" {
-extern char lbl_806D32AC[], lbl_806D32B4[], lbl_806D32BC[], lbl_806D32C4[];
 CardTaskFactory g_cardTaskFactories[4] = {
-    { CardTaskWelcome_New, lbl_806D32AC },
-    { CardTaskWaitInput_New, lbl_806D32B4 },
-    { CardTaskPrintJob_New, lbl_806D32BC },
-    { CameraChecker_Alloc, lbl_806D32C4 },
+    { CardTaskWelcome_New, "HANDLE" },
+    { CardTaskWaitInput_New, "BUTTON" },
+    { CardTaskPrintJob_New, "CARD" },
+    { CameraChecker_Alloc, "CAMERA" },
 };
 }
 static inline void AddTask(CardTaskManager *self, clInterface *task, int kind)
@@ -292,11 +291,12 @@ inline unsigned char nsWakeup::clInterface::Ready() { return 0; }
 inline void nsWakeup::clInterface::Draw() {}
 #pragma use_lmw_stmw on
 extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
+    static const char spinner[] = "|\\-/";
     if (m->current < m->count) {
         clInterface *t = m->entries[m->current].task;
         if (t != 0) {
-            TexMgr_DrawText_Format_Variant2(1, lbl_806D32D4, lbl_806D32D8, lbl_806D32DC,
-                                            lbl_806D32CC[(m->frame >> 4) % 4U]);
+            TexMgr_DrawText_Format_Variant2(1, 612.0f, 444.0f, "%c",
+                                            spinner[(m->frame >> 4) % 4U]);
             if (t->Ready() == 1) {
                 t->Draw();
                 for (int i = 0; i < 8; i++) {
@@ -313,12 +313,12 @@ extern "C" void CardTaskManager_RenderOverlay(CardTaskManager *m) {
         const char *desc = g_cardTaskFactories[e->kind].text;
         const char *name = g_cardTaskStateNames[t->state];
         if (i > m->current) {
-            name = lbl_806D32E0;
+            name = "CHECK";
         }
-        TexMgr_DrawText_Format_Variant2(1, lbl_806D32E8, 0x3C + i * 0x26, lbl_806D32EC, desc);
-        TexMgr_DrawText_Format_Variant2(1, lbl_806D32F0, 0x3C + i * 0x26, lbl_806D32EC, name);
-        TexMgr_DrawText_Format_Variant2(1, lbl_806D32F4, lbl_806D32F4, lbl_80312DC4);
-        TexMgr_DrawText_Format_Variant2(1, lbl_806D32F4, lbl_806D32D8, lbl_80312DD4);
+        TexMgr_DrawText_Format_Variant2(1, 60.0f, 0x3C + i * 0x26, "%s", desc);
+        TexMgr_DrawText_Format_Variant2(1, 250.0f, 0x3C + i * 0x26, "%s", name);
+        TexMgr_DrawText_Format_Variant2(1, 32.0f, 32.0f, lbl_80312DC4);
+        TexMgr_DrawText_Format_Variant2(1, 32.0f, 444.0f, lbl_80312DD4);
         if (i == m->current) {
             t->Draw();
         }
