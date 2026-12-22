@@ -5336,9 +5336,6 @@ musyx/runtime/hardware.c:
 	.sbss       start:0x806D2058 end:0x806D2060
 	.sdata2     start:0x806DCB10 end:0x806DCB38
 
-game/autodata/sdata2_806DCB38.c:
-	.sdata2     start:0x806DCB38 end:0x806DCB88
-
 musyx/runtime/hw_aramdma.c:
 	.text       start:0x802BA730 end:0x802BB460
 	.bss        start:0x806CA608 end:0x806CAF10
@@ -5360,6 +5357,10 @@ musyx/runtime/reverb_fx.c:
 musyx/runtime/reverb.c:
 	.text       start:0x802BBAD8 end:0x802BC754
 	.data       start:0x804FB020 end:0x804FB040
+	.sdata2     start:0x806DCB38 end:0x806DCB80
+
+game/autodata/sdata2_806DCB80.c:
+	.sdata2     start:0x806DCB80 end:0x806DCB88
 
 musyx/runtime/chorus_fx.c:
 	.text       start:0x802BC754 end:0x802BCF94
