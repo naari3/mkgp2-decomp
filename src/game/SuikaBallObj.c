@@ -23,7 +23,6 @@ int SuikaBallObj_Render(void **param_1) {
 
 /* ---- SuikaBallObj.c ---- */
 #pragma push
-#pragma exceptions on
 #include "game/SuikaBallObjPhysicsPrivate.h"
 #include "game/types/Vec3.h"
 
@@ -163,6 +162,7 @@ collision_done:
  }
  ball->velocity.y-=ball->gravity; ball->spin*=0.98f;
 }
+#pragma pop
 
 extern void Object_DtorWithGXSync(void *obj, int flag);
 extern void MemoryManager_TimedFree(void *p);
@@ -240,4 +240,3 @@ extern "C" SuikaBallObj *SuikaBallObj_Init(SuikaBallObj *self, void *res)
     }
     return self;
 }
-#pragma pop

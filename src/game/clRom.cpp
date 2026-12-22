@@ -148,11 +148,9 @@ extern "C" void clRom_DumpListOverlay(void)
     }
 }
 
-#pragma exceptions off
 extern "C" void SetResourceLoadingFlag(unsigned char flag) {
     g_resourceLoadingFlag = flag;
 }
-#pragma exceptions on
 
 extern "C" int clRom_PurgeAll(void)
 {

@@ -1320,10 +1320,11 @@ extern const unsigned short *const lbl_806D99FC;
 extern const unsigned short *const lbl_806D9A00;
 extern const unsigned short *const lbl_806D9A04;
 extern const unsigned short *const lbl_806D9A08;
-extern const unsigned short *lbl_806D1860;
-extern const unsigned short *lbl_806D1864;
-extern const unsigned short *lbl_806D1868;
-extern const unsigned short *lbl_806D186C;
+/* Zero data, written by KanaMarkTables_Init. */
+const unsigned short *lbl_806D1860;
+const unsigned short *lbl_806D1864;
+const unsigned short *lbl_806D1868;
+const unsigned short *lbl_806D186C;
 
 }
 

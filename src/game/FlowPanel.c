@@ -22,9 +22,7 @@
 #include "game/types/Vec2.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowPanelNative.h"
-#pragma cplusplus reset
 
-#pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
 static inline void InitIcons(FlowPanel *panel) {
@@ -72,12 +70,9 @@ FlowPanel::FlowPanel() {
     pending.state = -1;
 }
 #pragma pop
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" void MemoryManager_TimedFree(void *);
@@ -120,9 +115,7 @@ extern "C" void *FlowPanel_Destroy(FlowPanel *self, short flag) {
     return self;
 }
 #pragma pop
-#pragma cplusplus reset
 
-#pragma cplusplus on
 extern "C" {
 unsigned char SpriteAnim_IsPlaying(Sprite *);
 void SpriteAnim_Release(Sprite *);
@@ -217,12 +210,9 @@ extern "C" void FlowPanel_Update(FlowPanel *self, unsigned char pressed) {
     if (self->labelB) Sprite_AdvanceAnim(self->labelB, 0.0165f);
     self->timer++;
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *rc, int layer);
@@ -270,12 +260,9 @@ extern "C" void FlowPanel_Draw(FlowPanel *self) {
         }
     }
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 /* The panel texts of each layout, Japanese and English
  * (clFlowKart_SetupTextLayout picks one by isJapanese()). */
 /* " " and "": the pool's first two strings (.sdata2 0x806DA1A8), which
@@ -398,12 +385,9 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
         }
     }
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -477,12 +461,9 @@ extern "C" unsigned char FlowPanel_Open(FlowPanel *self, const FlowPanelEntry *e
     return 1;
 }
 #pragma pop
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 
@@ -525,12 +506,9 @@ extern "C" void FlowPanel_Close(FlowPanel *self) {
     }
     UiSE_PanelClose();
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 /* FlowPanel (types/FlowPanel.h): set the layer of the panel and of its
  * label sprite. */
 
@@ -542,9 +520,7 @@ extern "C" void FlowPanel_SetLayer(FlowPanel *self, int v) {
         p->layer = self->layer;
     }
 }
-#pragma cplusplus reset
 
-#pragma cplusplus on
 
 static inline void SetPanelIconPosition(ResCtrl *icon, FKPosition position) {
     icon->flag = 1;
@@ -573,16 +549,12 @@ extern "C" void FlowPanel_SetPos(FlowPanel *self, float x, float y) {
     if (self->iconMode == 2) FKShowIconAt(self->icons[1],FKOffset(x,y,g_flowKartPositions[9]));
     if (self->iconMode == 3) FKSetSpritePos(self->labelB,FKOffset(x,y,g_flowKartPositions[7]));
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 
 extern "C" void TexMgr_SetTexture(TextManager *tex, const char *fmt, ...);
 
 extern "C" void FlowPanel_SetText(FlowPanel *self, const char *text, int idx) {
     TexMgr_SetTexture(self->texts[idx], text);
 }
-#pragma cplusplus reset

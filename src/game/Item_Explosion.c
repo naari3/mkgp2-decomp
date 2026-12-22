@@ -30,11 +30,63 @@ extern void RaceVoice_OnItemResult3(void *kart, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
+extern void Effect_DustBurst4_Update(unsigned char *self);
+
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
     if (*t != 0) {
         (*t)--;
     }
+}
+
+void Item_Tick_BikuuriBallBurst(ItemObject *self)
+{
+    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
+    unsigned char *e;
+    Vec se;
+    int hit;
+
+    switch (self->state) {
+    case 0:
+        self->scale = 40.0f;
+        w->timers[0] = 10;
+        ItemTracker_AcquireLock(self);
+        ItemTracker_SetTrackPhase(self, 1);
+        e = DrawEffect_SpawnDirect(Effect_DustBurst4_Update);
+        if (e) {
+            Vec3_Copy(e + 0x8C, &self->position);
+        }
+        se = self->position;
+        SoundMgr_PlaySE_Positional(0xC4, &se, 0);
+        self->state = 1;
+        self->step = 0;
+    case 1:
+        hit = ItemCollision_Check(self);
+        switch (hit) {
+        case 0:
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            if (hit == 1) {
+                ItemHit_Dispatch(self, 0, &self->position, 0);
+            }
+            ItemTracker_SetTrackPhase(self, 1);
+            break;
+        }
+        if (w->timers[0] == 0) {
+            ItemTracker_ReleaseLock(self);
+            SpriteSlot_Container_Free(self);
+            return;
+        }
+        break;
+    }
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
 #define EFFECT (w->fx)
@@ -220,10 +272,6 @@ extern void Effect_Explosion_Compound_Update(void);
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern void Item_PropagateHitToDriversInRadius(ItemObject *self, int a);
-extern float lbl_806D6708;
-extern float lbl_806D670C;
-extern float lbl_806D66E4;
-extern float lbl_806D6710;
 
 void Item_Tick_Explosion(ItemObject *self)
 {
@@ -234,9 +282,9 @@ void Item_Tick_Explosion(ItemObject *self)
     case 0:
         self->sprite.cls = 0x9B;
         if (self->kind == 0x63) {
-            self->scale = lbl_806D6708;
+            self->scale = 65.0f;
         } else {
-            self->scale = lbl_806D670C;
+            self->scale = 19.5f;
         }
         if (self->kind == 0x63) {
             w->timers[0] = 1;
@@ -247,9 +295,9 @@ void Item_Tick_Explosion(ItemObject *self)
         if (w->fx) {
             Vec3_Copy(w->fx + 0x8C, &self->position);
             if (self->kind == 0x63) {
-                *(float *)(w->fx + 0xB0) = lbl_806D66E4;
+                *(float *)(w->fx + 0xB0) = 1.0f;
             } else {
-                *(float *)(w->fx + 0xB0) = lbl_806D6710;
+                *(float *)(w->fx + 0xB0) = 0.3f;
             }
             if (self->kind == 0x63) {
                 (w->fx)[0x190] = 0;

@@ -63,6 +63,13 @@ struct AttractStep {
 
 struct LNode;
 #include "game/types/LIter.h"
+#include "game/types/List.h"
+/* Iterator passed and returned by value (copy ctor: hidden pointer ABI). */
+struct ListPos {
+    ListNode *n;
+    ListPos(ListNode *p) : n(p) {}
+    ListPos(const ListPos &p) : n(p.n) {}
+};
 
 #include "game/types/ListHead.h"
 
@@ -96,8 +103,8 @@ void SpriteHandle_ResetAll(void);
 void *SceneCache_AcquireNormal(void *spr, int phase);
 void *SceneCache_AcquireModel(void *spr, int phase);
 void *SceneCache_AcquireACamera(void *spr, int phase);
-extern void ObjList_Init();
-extern void CacheList_Init();
+extern void ObjList_Init(struct List *l);
+extern void CacheList_Init(struct List *l);
 extern unsigned char Backup_IsCardRwAvailable(void);
 int Backup_GetRegion(void);
 char *AmSys_GetInfo(void);
@@ -315,8 +322,8 @@ extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, uns
 extern void NamCamTexture_Restore(void *p);
 void ConfettiField_dtor(void *p, int flag);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
-void ObjList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
-void CacheList_EraseRange(struct LIter *ret, void *list, struct LIter *b, struct LIter *e);
+ListPos ObjList_EraseRange(List *l, ListPos first, ListPos last);
+ListPos CacheList_EraseRange(List *l, ListPos first, ListPos last);
 void ItemEffectBus_ApplyItemEventClear(void *bus, int item);
 void ItemEffectBus_ApplyItemEventSet(void *bus, int item, int a);
 void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
@@ -326,8 +333,8 @@ void ConfettiField_Update(void *o);
 void Draw2D_SpriteRGBA(int layer, float x, float y, float sx, float sy, float a, float b, int id, int flags);
 float LookupCos(float a);
 float LookupSin(float a);
-void CacheList_Insert(void *ret, void *list, void *pos, const void *val);
-void LList_Insert(void *ret, void *list, void *pos, const void *val);
+ListPos CacheList_Insert(List *l, const ListPos &pos, const struct ListValue &value);
+struct LPos LList_Insert(struct LList *l, const struct LPos &pos, const struct LValue &value);
 void SpriteTex_SetRect(void *d, void *name, int a, int b);
 void SpriteParams_SetPos(void *d, int a, int b);
 void SpriteParams_SetRGBA(void *d, int r, int g, int b, int a);
@@ -860,7 +867,7 @@ static inline void SprCache_Insert(SprList *l, SprCacheVal *v) {
     SprIter ret;
     SprIter pos;
     pos.n = &l->end;
-    CacheList_Insert(&ret, l, &pos, v);
+    ((void (*)(void *, void *, void *, const void *))CacheList_Insert)(&ret, l, &pos, v);
 }
 
 static inline void *SprCache_Get(SprList *cache, unsigned int key) {
@@ -1450,7 +1457,7 @@ static inline void ModelsDtor1(ListHead *l) {
         LNode **a = &l->last;
         e.n = (LNode *)a;
         b.n = a[1];
-        CacheList_EraseRange(&r, l, &b, &e);
+        ((void (*)(LIter *, void *, LIter *, LIter *))CacheList_EraseRange)(&r, l, &b, &e);
     }
 }
 static inline void ModelsDtor2(ListHead *l) { if (l != 0) ModelsDtor1(l); }
@@ -1462,7 +1469,7 @@ static inline void ObjsDtor1(ListHead *l) {
         LIter e;
         e.n = (LNode *)&l->last;
         b.n = l->first;
-        ObjList_EraseRange(&r, l, &b, &e);
+        ((void (*)(LIter *, void *, LIter *, LIter *))ObjList_EraseRange)(&r, l, &b, &e);
     }
 }
 static inline void ObjsDtor2(ListHead *l) { if (l != 0) ObjsDtor1(l); }
@@ -1598,7 +1605,7 @@ static inline void SprList_PushBack(SprList *l, SprInst *h) {
     SprIter ret;
     SprIter pos;
     pos.n = &l->end;
-    LList_Insert(&ret, l, &pos, h);
+    ((void (*)(void *, void *, void *, const void *))LList_Insert)(&ret, l, &pos, h);
 }
 
 static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
@@ -1644,7 +1651,7 @@ extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag) {
                 LIter r;
                 e.n = (LNode *)&self->last;
                 b.n = self->first;
-                ObjList_EraseRange(&r, self, &b, &e);
+                ((void (*)(LIter *, void *, LIter *, LIter *))ObjList_EraseRange)(&r, self, &b, &e);
             }
         }
         if (flag > 0) {
@@ -1662,7 +1669,7 @@ extern "C" ListHead *SprListC_dtor(ListHead *self, short flag) {
                 LIter r;
                 e.n = (LNode *)&self->last;
                 b.n = self->first;
-                CacheList_EraseRange(&r, self, &b, &e);
+                ((void (*)(LIter *, void *, LIter *, LIter *))CacheList_EraseRange)(&r, self, &b, &e);
             }
         }
         if (flag > 0) {
@@ -4498,3 +4505,224 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
  * Defined last: the functions above must not see its value, or they fold
  * it into a literal of their own. */
 extern "C" const float g_attractFadeFrames = 30.0f;
+
+/* ---- was SceneLists.cpp (0x80157940): the std::list instances this unit
+ * uses, which the compiler put after the unit's own code ---- */
+/*
+ * 0x80157940..0x80157DE0: std::list helpers (erase range, erase, insert, init)
+ * for the object, cache and set lists of the attract / card browse scenes.
+ */
+#include "game/types/size_t.h"
+
+#include "game/types/ListNode.h"
+
+#include "game/types/ListIter.h"
+
+#include "game/types/List.h"
+
+extern "C" {
+void MemoryManager_TimedFree(void *p);
+void *Alloc(unsigned long size);
+}
+
+inline void *operator new(size_t, void *p) { return p; }
+inline void operator delete(void *, void *) {}
+
+
+struct ListValue {
+    int a, b, c;
+    ListValue(const ListValue &v) : a(v.a), b(v.b), c(v.c) {}
+};
+
+struct ListValueNode {
+    ListNode link;
+    ListValue value;
+};
+
+struct ListNodeGuard {
+    ListNode **allocator;
+    ListValueNode *node;
+    ListNodeGuard(ListNode **a, ListValueNode *n) : allocator(a), node(n) {}
+    ~ListNodeGuard() { if (node) MemoryManager_TimedFree(node); }
+    ListValueNode *Release() {
+        ListValueNode *p = node;
+        node = 0;
+        return p;
+    }
+};
+
+static inline void UnlinkRange(ListNode *head, ListNode *last)
+{
+    ListNode *tail = last->prev;
+    head->prev->next = tail->next;
+    tail->next->prev = head->prev;
+}
+
+static inline ListPos InsertNode(List *l, ListNode *at, ListValueNode *node)
+{
+    at->prev->next = &node->link;
+    node->link.prev = at->prev;
+    at->prev = &node->link;
+    node->link.next = at;
+    ++l->size;
+    return ListPos(&node->link);
+}
+
+extern "C" ListPos ObjList_EraseRange(List *l, ListPos first, ListPos last)
+{
+    if (first.n == last.n) {
+        return last;
+    }
+    UnlinkRange(first.n, last.n);
+    while (first.n != last.n) {
+        ListNode *p = first.n;
+        first.n = p->next;
+        MemoryManager_TimedFree(p);
+        --l->size;
+    }
+    return last;
+}
+
+extern "C" void ObjList_Erase(LIter *ret_, void *list, LIter *it_)
+{
+    ListIter *ret = (ListIter *)ret_;
+    List *l = (List *)list;
+    ListIter *it = (ListIter *)it_;
+    ListNode *p = it->n;
+    ListNode *next = p->next;
+    ListNode *prev = p->prev;
+    it->n = next;
+    prev->next = next;
+    p->next->prev = p->prev;
+    MemoryManager_TimedFree(p);
+    ListNode *r = it->n;
+    int s = l->size;
+    l->size = --s;
+    ret->n = r;
+}
+
+extern "C" ListPos ObjList_Insert(List *l, const ListPos &pos, const ListValue &value)
+{
+    ListNodeGuard guard(&l->head.prev, (ListValueNode *)Alloc(sizeof(ListValueNode)));
+    new (&guard.node->value) ListValue(value);
+    return InsertNode(l, pos.n, guard.Release());
+}
+
+extern "C" void ObjList_Init(List *l)
+{
+    ListNode *h = &l->head;
+    l->size = 0;
+    h->next = h;
+    h->prev = h;
+}
+
+extern "C" ListPos CacheList_EraseRange(List *l, ListPos first, ListPos last)
+{
+    if (first.n == last.n) {
+        return last;
+    }
+    UnlinkRange(first.n, last.n);
+    while (first.n != last.n) {
+        ListNode *p = first.n;
+        first.n = p->next;
+        MemoryManager_TimedFree(p);
+        --l->size;
+    }
+    return last;
+}
+
+extern "C" void CacheList_Erase(void *ret_, void *list, void *it_)
+{
+    ListIter *ret = (ListIter *)ret_;
+    List *l = (List *)list;
+    ListIter *it = (ListIter *)it_;
+    ListNode *p = it->n;
+    ListNode *next = p->next;
+    ListNode *prev = p->prev;
+    it->n = next;
+    prev->next = next;
+    p->next->prev = p->prev;
+    MemoryManager_TimedFree(p);
+    ListNode *r = it->n;
+    int s = l->size;
+    l->size = --s;
+    ret->n = r;
+}
+
+extern "C" ListPos CacheList_Insert(List *l, const ListPos &pos, const ListValue &value)
+{
+    ListNodeGuard guard(&l->head.prev, (ListValueNode *)Alloc(sizeof(ListValueNode)));
+    new (&guard.node->value) ListValue(value);
+    return InsertNode(l, pos.n, guard.Release());
+}
+
+extern "C" void CacheList_Init(List *l)
+{
+    ListNode *h = &l->head;
+    l->size = 0;
+    h->next = h;
+    h->prev = h;
+}
+
+static inline void SetUnlinkRange(SetLNode *head, SetLNode *last)
+{
+    SetLNode *tail = last->prev;
+    head->prev->next = tail->next;
+    tail->next->prev = head->prev;
+}
+
+extern "C" SetLIter SetSubList_EraseRange(SetSubList *l, SetLIter first, SetLIter last)
+{
+    if (first.n == last.n) {
+        return last;
+    }
+    SetUnlinkRange(first.n, last.n);
+    while (first.n != last.n) {
+        SetLNode *p = first.n;
+        first.n = p->next;
+        MemoryManager_TimedFree(p);
+        --l->size;
+    }
+    return last;
+}
+
+/* LList_Insert: the insert of the other list type (LList, 0x94-byte values). */
+#include "game/types/LNode.h"
+#include "game/types/LList.h"
+struct LPos { LNode *n; LPos(LNode *p) : n(p) {} LPos(const LPos &p) : n(p.n) {} };
+struct LBuf {
+    int pad0;
+    void *data;
+    char rest[0x94 - 8];
+    LBuf(const LBuf &o); /* LBuf_ctor */
+};
+struct LValue {
+    int a;
+    LBuf b;
+    LValue(const LValue &v) : a(v.a), b(v.b) {}
+};
+struct LValueNode { LNode link; LValue value; };
+struct LGuard {
+    LNode **allocator;
+    LValueNode *node;
+    LGuard(LNode **a, LValueNode *n) : allocator(a), node(n) {}
+    ~LGuard() { if (node) MemoryManager_TimedFree(node); } /* weak copy = LGuard_dtor */
+    LValueNode *Release() { LValueNode *p = node; node = 0; return p; }
+};
+
+static inline LPos LInsert(LList *l, LNode *at, LValueNode *node)
+{
+    at->prev->next = &node->link;
+    node->link.prev = at->prev;
+    at->prev = &node->link;
+    node->link.next = at;
+    ++l->count;
+    return LPos(&node->link);
+}
+
+extern "C" LPos LList_Insert(LList *l, const LPos &pos, const LValue &value)
+{
+    LGuard guard(&l->end.prev, (LValueNode *)Alloc(sizeof(LValueNode)));
+    new (&guard.node->value) LValue(value);
+    return LInsert(l, pos.n, guard.Release());
+}

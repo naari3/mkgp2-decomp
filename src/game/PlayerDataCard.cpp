@@ -221,7 +221,6 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
 
 /* ---- PlayerData_LoadFromCard.cpp ---- */
 #pragma push
-#pragma use_lmw_stmw off
 /* ---- PlayerData_ReadCardVersion.cpp ---- */
 #include "game/types/size_t.h"
 typedef unsigned char u8;
@@ -237,6 +236,7 @@ extern u8 g_cardVersionBitFields[];
 extern signed char lbl_806DA110[4];
 extern const char lbl_806DA114[4], lbl_806DA118[4];
 }
+#pragma pop
 /* fakematch: keep the frontend's 16-byte checksum groups and the scalar
  * remainder, as in Card_VerifyChecksum.
  * natural: sum the 0x45 bytes in one loop. */
@@ -287,11 +287,9 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     DebugPrintf(messages + 0x19A0, version);
     return version;
 }
-#pragma pop
 
 /* ---- PlayerData_LoadFromCard.cpp ---- */
 #pragma push
-#pragma use_lmw_stmw on
 extern "C" {
 void DebugPrintf(const char *, ...);
 void *memcpy(void *, const void *, unsigned long);
@@ -516,8 +514,6 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
 
 /* ---- PlayerData_CupRank.c ---- */
 #pragma push
-#pragma exceptions off
-#pragma use_lmw_stmw off
 extern "C" {
 #include "game/types/PlayerData.h"
 
@@ -528,6 +524,7 @@ extern int g_cupId;
 int PlayerData_GetStreak(PlayerData *p) {
     return p->streak;
 }
+#pragma pop
 
 void PlayerData_IncStreak(PlayerData *p) {
     if (++p->streak > 31) {
@@ -680,4 +677,3 @@ int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int flag) {
     return 0;
 }
 }
-#pragma pop

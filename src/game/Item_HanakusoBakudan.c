@@ -19,11 +19,48 @@ extern void Vec3_ScaleXZ(void *dst, void *src, float s);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern const float lbl_806D68C4;
-extern const float lbl_806D68C8;
-extern const float lbl_806D68C0;
-extern const float lbl_806D68CC;
-extern const float lbl_806D68D0;
+
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+
+static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 1.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u14.tether = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -40,16 +77,16 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
             Mtx_TransposeToMtx44(m1, KartDriver_GetKartRootMtx(sub->target));
             Mtx44_Inverse_GaussJordan(inv, m1);
             Mtx44_TransformVec3(&sub->anchor, inv, self->position);
-            Vec3_ScaleXZ(&sub->anchor, &sub->anchor, lbl_806D68C8 * (lbl_806D68C4 / Vec3_HorizontalMagnitude(&sub->anchor)));
-            GetSpawnPosition(&self->velocity, lbl_806D68C0, lbl_806D68C0, lbl_806D68C0);
+            Vec3_ScaleXZ(&sub->anchor, &sub->anchor, 6.0f * (1.0f / Vec3_HorizontalMagnitude(&sub->anchor)));
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
         self->step++;
     case 1:
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - lbl_806D68CC;
-        if (self->sprite.alpha < lbl_806D68C0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -58,7 +95,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     }
     if (sub->target == 0) {
         if (self->mode == 4 || self->mode == 9) {
-            self->velocity.y += lbl_806D68D0;
+            self->velocity.y += (-0.1f);
         }
     } else {
         if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
@@ -69,7 +106,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
     }
-    Item_DecayVelocityScalar(self, lbl_806D68C4);
+    Item_DecayVelocityScalar(self, 1.0f);
 }
 
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
@@ -272,42 +309,13 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
             Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, lbl_806D68C0, lbl_806D68C0, lbl_806D68C0);
-                self->sprite.castShadow = 0;
-                sub->u14.tether = lbl_806D68C0;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, lbl_806D68C0, lbl_806D68C0, self, &sub->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Hanakuso_TetherToKart(self, sub);
             break;
         case 4:
             Item_HanakusoBakudan_StickAndFade(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, lbl_806D68C0, lbl_806D68C0, lbl_806D68C0);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, lbl_806D68C4);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], lbl_806D68C0, lbl_806D68C0)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Hanakuso_OrbitBack(self, sub);
             break;
         case 7:
             Item_HanakusoBakudan_StickAndFade(self, sub);

@@ -263,7 +263,6 @@ void PlayStats_IncVsPeerCount(void) {
 
 /* ---- PlayStats_Counters.c ---- */
 #pragma push
-#pragma exceptions off
 /*
  * Operator play statistics counters, 0x8008D87C..0x8008DC70.
  * Every counter saturates at 99999999.
@@ -289,6 +288,7 @@ void PlayStats_OnAllItemsUnlocked_Stub(void)
         return;
     }
 }
+#pragma pop
 
 void PlayStats_IncAllCupsClearedFinalMilestone(void)
 {
@@ -440,7 +440,6 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
         g_playStats.totalPlaySeconds = PLAYSTATS_MAX;
     }
 }
-#pragma pop
 
 /* ---- PlayStats_Session.c ---- */
 /*
@@ -481,7 +480,6 @@ typedef struct PlayStatsBlock {
 
 void PlayStats_CopyStatsBlock(PlayStatsBlock *dst, const PlayStatsBlock *src);
 
-#pragma exceptions on
 
 int PlayStats_TickActiveSessionSeconds(void)
 {
@@ -553,7 +551,6 @@ int PlayStats_PublishStatsBlockShadow(void)
 
 /* ---- PlayStats_CopyStatsBlock.c ---- */
 #pragma push
-#pragma exceptions off
 /*
  * Statistics block copy, 0x8008DE60..0x8008E33C (GC/2.6).
  * The copy is three runs of struct copies. MWCC schedules each group of
@@ -656,7 +653,6 @@ void PlayStats_Clear(void) {
 
 /* ---- PlayStats_ShutdownStub.c ---- */
 #pragma push
-#pragma exceptions off
 void PlayStats_ShutdownStub(void) {
 }
 #pragma pop

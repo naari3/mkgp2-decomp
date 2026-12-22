@@ -838,7 +838,6 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *time,
                             unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
                             float f20, float f24, int index);
 
-#pragma exceptions on
 
 int KartItem_GetOrAssignId(KartDriver *kart) {
     if (kart->rankFixed == 1) {
@@ -871,7 +870,6 @@ void KartMovement_SetRemainingLaps(KartDriver *km, int laps) {
 
 /* ---- KartMovement_GetVelocityMagnitude.c ---- */
 
-#pragma exceptions on
 float KartMovement_GetVelocityMagnitude(KartDriver *km) {
     return Vec3_Magnitude((Vec3 *)km->velocity);
 }
@@ -912,7 +910,6 @@ int KartItem_SetVec3At338(KartItem *kart, float *vec) {
     return 1;
 }
 
-#pragma exceptions on
 int KartItem_IsAtStartSlot(KartItem *kart) {
     if (kart->slot != g_kartStartSlot) {
         return 0;
@@ -992,7 +989,6 @@ static inline void CancelCurrentItem(KartDriver *kart) {
     kart->hitDir = 0;
 }
 
-#pragma exceptions on
 
 int KartItem_CancelAndQueueDefault(KartDriver *kart) {
     if (kart->hitDir == 0) {
@@ -3291,8 +3287,6 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     return 1;
 }
 
-#pragma use_lmw_stmw reset
-#pragma cplusplus off
 /* ---- KartDriver_Dtor (0x80045950) ---- */
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -3303,7 +3297,6 @@ C_REGION_BEGIN
  * Compiled as C++ (the helpers are deleted through their virtual dtor).
  */
 C_REGION_END
-#pragma cplusplus on
 
 #include "game/types/KartHelper.h"
 
@@ -3330,7 +3323,6 @@ static inline void KartDriver_DetachModel(KartDriver *self)
     }
 }
 
-#pragma exceptions on
 
 extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
 {
@@ -3371,7 +3363,6 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
     return self;
 }
 
-#pragma cplusplus on
 /* ---- DisplayStruct_Init (0x80045B50) ---- */
 /* DisplayStruct_Init @ 0x80045B50..0x80045E20: constructor of the 0x380
  * byte kart display block that KartDriver_New_Full.c forwards to. Field

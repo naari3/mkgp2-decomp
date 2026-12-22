@@ -183,7 +183,6 @@ void ClStream_UpdateAll(void) {
 }
 
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/types/DVDFileInfo.h"
 
 extern int DVDReadPrio(DVDFileInfo *f, void *buf, int len, int off, int prio);
@@ -333,7 +332,6 @@ int ClStream_FadeOut(unsigned int i, unsigned char v) {
 }
 
 #pragma push
-#pragma use_lmw_stmw on
 
 extern int OSRestoreInterrupts(int level);
 extern int DVDOpen(const char *path, DVDFileInfo *file);
@@ -418,7 +416,6 @@ int ClStream_PlayStereo(const char *left, const char *right, unsigned char a) {
 }
 
 #pragma push
-#pragma use_lmw_stmw on
 
 int ClStream_PlayMono(const char *path, unsigned char a, unsigned char b) {
     unsigned int i;
@@ -508,7 +505,6 @@ void ClStream_Shutdown(void) {
 }
 
 #pragma push
-#pragma use_lmw_stmw on
 
 extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
     unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,

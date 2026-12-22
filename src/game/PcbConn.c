@@ -215,8 +215,6 @@ static unsigned char TCPConn_PollOpen(TCPConn* self)
 
 /* ---- PcbConn_TryReceiveAck.c ---- */
 #pragma push
-#pragma exceptions off
-#pragma readonly_strings on
 /* Wait for and consume a pending TCP acknowledgement, 0x80086CCC..0x80086D6C. */
 
 
@@ -224,7 +222,6 @@ extern int acPollResponse(int socket);
 extern int acReadResponse(int socket);
 extern int TCPConn_LogError(int result, int socket, const char *message);
 
-#pragma exceptions on
 int PcbConn_TryReceiveAck(TCPConn *conn)
 {
     int tries;
@@ -327,7 +324,6 @@ int TCPConn_PollSend(TCPConn *self)
 
 /* ---- TCPConn.c ---- */
 #pragma push
-#pragma exceptions off
 /* TCPConn rx-message peek/consume helpers.
  *
  * role 1 = incoming connection.
@@ -438,7 +434,6 @@ int TCPConn_EnqueueMessage(TCPConn* self, unsigned short type,
 
 /* ---- PcbConn_RecycleIfOver.c ---- */
 #pragma push
-#pragma exceptions off
 
 int PcbConn_RecycleIfOver(TCPConn *conn)
 {
@@ -454,7 +449,6 @@ int PcbConn_RecycleIfOver(TCPConn *conn)
 
 /* ---- TCPConn_Reset.c ---- */
 #pragma push
-#pragma exceptions off
 /* TCPConn_Reset @ 0x80087170 (size 0x68)
  *
  * Marks a TCP connection as resetting and seeds the retry/timeout counter
@@ -469,7 +463,6 @@ int PcbConn_RecycleIfOver(TCPConn *conn)
 
 extern unsigned int IsGlobalTimerExpired(void);
 
-#pragma exceptions on
 int TCPConn_Reset(TCPConn *conn) {
     int ret;
     unsigned char timerExpired;
@@ -690,7 +683,6 @@ PcbConn::~PcbConn()
 
 /* ---- PcbConn_MarkDisabled.c ---- */
 #pragma push
-#pragma exceptions off
 
 void PcbConn_MarkDisabled(TCPConn *conn) {
     conn->active = 0;

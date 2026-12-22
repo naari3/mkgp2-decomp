@@ -388,7 +388,6 @@ static inline unsigned char KartItemAudio_IsVoicedItem(int itemId) {
         self->pendingStopSE = -1;                                         \
     }
 
-#pragma exceptions on
 
 void KartItemAudio_PlaySEByItemId(KartAudioChannel *self, int itemId) {
     unsigned char aliasScratch[4];
@@ -462,7 +461,6 @@ void KartItemAudio_PlaySEByItemId(KartAudioChannel *self, int itemId) {
  * (voice base + offset) and its positional update.
  */
 
-#pragma exceptions on
 
 void SoundObj_PlaySE(KartAudioChannel *self, int ofs)
 {
@@ -536,7 +534,6 @@ void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind)
 }
 
 #pragma push
-#pragma exceptions off
 
 int IsAudioMutedItem(void *self, int id) {
     const int *p = IsAudioMutedItem_rodata_802EDCA4;
@@ -590,7 +587,6 @@ int IsAudioMutedItem(void *self, int id) {
         }                                                   \
     }
 
-#pragma exceptions on
 
 void KartItemAudio_StopSEByItemId(KartAudioChannel *self, int itemId) {
     unsigned char aliasScratch[4];

@@ -189,9 +189,7 @@ FaceSourceGroup g_specialFaceGroupCup2Long = { g_specialFacesCup2Long, 0x60 };
 FaceSourceGroup g_specialFaceGroupCup3Short = { g_specialFacesCup3Short, 0x12 };
 FaceSourceGroup g_specialFaceGroupCup3Long = { g_specialFacesCup3Long, 0x12 };
 FaceSourceGroup g_specialFaceGroupCup6Short = { g_specialFacesCup6Short, 0x24 };
-#pragma explicit_zero_data on
 FaceSourceGroup g_specialFaceGroupNone = { 0, 0 };
-#pragma explicit_zero_data reset
 
 /* [cup][long course] */
 FaceSourceGroup *const g_specialFaceGroupsByCup[17][2] = {

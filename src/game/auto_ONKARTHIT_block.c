@@ -1,5 +1,170 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
+/* ---- was CarObject_Head.c (0x80049F3C) ---- */
+/* The C part sees CarObject, KartDriver and ItemEffectBus through these views: KartDriver.h names
+ * `struct clHitReaction` (and the others `struct KartDriver`), which as C tags would clash with the classes the
+ * C++ part below defines. */
+typedef struct CarKartView {
+    char pad_000[0x1F8];
+    /* 0x1F8 */ int chara;
+    char pad_1FC[0x304 - 0x1FC];
+    /* 0x304 */ struct CarItemBusView *itemBus;
+} CarKartView;
+typedef struct CarHeadView {
+    /* 0x000 */ char pad_000[0x24];
+    /* 0x024 */ void *soundCtrl;
+    /* 0x028 */ void *movement;  /* KartMovement (kart physics) */
+    /* 0x02C */ struct CarKartView *driver;
+    /* 0x030 */ char pad_030[0xFD - 0x30];
+    /* 0x0FD */ unsigned char coinSePending;  /* CoinEvent_PlayResultSE clears it */
+    /* 0x0FE */ char pad_0FE[0x109 - 0xFE];
+    /* 0x109 */ unsigned char resultSePlayed;  /* CoinEvent_PlayResultSE sets it */
+} CarHeadView;
+
+extern unsigned int g_playerCarObject;
+extern signed char g_coinSeAlternateInit;
+extern int g_coinSeAlternate;
+/* The two coin pickup sounds, played in turn. */
+int g_coinAlternatingSe[2] = { 7, 8 };
+
+extern void KartMovement_SetReverse(void *, int);
+extern void SoundObj_PlaySE(void *, int);
+extern int WrapInRange(int, int, int);
+extern void DebugOverlay_KartPhysics(void *physics);
+
+#pragma exceptions on
+
+void CarObject_SetReverse(CarHeadView *self, int v) {
+    KartMovement_SetReverse(self->movement, v);
+}
+
+void CoinEvent_PlayResultSE(CarHeadView *self, int result) {
+    int se;
+    if (self->driver->chara == 12) {
+        if (result == 0) se = 0x13; else se = 4;
+    } else {
+        if (result == 0) se = 0x13; else se = 0xf;
+    }
+    SoundObj_PlaySE(self->soundCtrl, se);
+    self->resultSePlayed = 1;
+    self->coinSePending = 0;
+}
+
+void CoinEvent_PlayAlternatingSE(CarHeadView *self) {
+    if (g_coinSeAlternateInit == 0) {
+        g_coinSeAlternate = 0;
+        g_coinSeAlternateInit = 1;
+    }
+    g_coinSeAlternate = WrapInRange(g_coinSeAlternate + 1, 0, 1);
+    SoundObj_PlaySE(self->soundCtrl, g_coinAlternatingSe[g_coinSeAlternate]);
+}
+
+void CoinEvent_PlaySE_0x13(CarHeadView *self) {
+    SoundObj_PlaySE(self->soundCtrl, 0x13);
+}
+
+void DebugOverlay_KartPhysicsForLocalPlayer(void) {
+    if (g_playerCarObject != 0) {
+        DebugOverlay_KartPhysics(((CarHeadView *)g_playerCarObject)->movement);
+    }
+}
+#pragma exceptions reset
+/* ---- was ItemUse_Gateway.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
+typedef struct CarItemBusView {
+    char pad_00[0x10];
+    /* 0x10 */ unsigned long long mask;
+} CarItemBusView;
+
+typedef struct ItemGuardHolder {
+    unsigned char pad[4];
+    void *guard;
+} ItemGuardHolder;
+
+typedef struct KartItemUser {
+    unsigned char pad_00[0x10];
+    int player;
+    unsigned char pad_14[0x18];
+    CarKartView *movement;
+    unsigned char pad_30[0x10];
+    ItemGuardHolder *guards;
+    unsigned char pad_44[0xC];
+    void *carObject;
+    void *slot;
+} KartItemUser;
+
+extern void *g_rankLog;
+extern unsigned char Field4NotMinusOne(void *);
+extern unsigned char ItemStateGuard_IsActive(void *);
+extern unsigned char KartMovement_CanReceiveItem(void *, int);
+struct ItemSecondaryLane;
+extern int CarObject_HandleItemEffect(struct ItemSecondaryLane *, int);
+extern unsigned char RenderObj_UseItem(void *, unsigned char, unsigned char);
+extern int ItemClass_GetFlagByte1(int id);
+extern void RankLog_OnPlayerVictory(void *, int, int);
+
+static inline unsigned char has_flag(CarItemBusView *flags, unsigned long long mask) {
+    unsigned char result;
+
+    if ((flags->mask & mask) == 0) {
+        result = 0;
+    } else {
+        result = 1;
+    }
+    return result;
+}
+
+static inline void *rank_log(void) {
+    void *log = g_rankLog;
+
+    if (log == 0) {
+        return 0;
+    }
+    return log;
+}
+
+int ItemUse_Gateway(KartItemUser *kart, int item, float distance) {
+    int effect;
+    unsigned char strong;
+    unsigned char close;
+    void *log;
+
+    if (Field4NotMinusOne(kart->slot) == 1) {
+        return 0;
+    }
+    if (has_flag(kart->movement->itemBus, 0x40000000) == 1) {
+        return 0;
+    }
+    if (ItemStateGuard_IsActive(kart->guards->guard) == 1) {
+        return 0;
+    }
+    if (item == 0x7D) {
+        item = 0x17;
+    }
+    if (!KartMovement_CanReceiveItem(kart->movement, 1)) {
+        return 0;
+    }
+    effect = CarObject_HandleItemEffect((struct ItemSecondaryLane *)kart->carObject, item);
+    if (effect == 1) {
+        return 0;
+    }
+    strong = 0;
+    close = 0;
+    if (effect == 2) {
+        strong = 1;
+    }
+    if (distance < 0.1f) {
+        close = 1;
+    }
+    if (!RenderObj_UseItem(kart->movement, strong, close)) {
+        return 0;
+    }
+    log = rank_log();
+    if (log != 0 && item < 0x115) {
+        RankLog_OnPlayerVictory(log, kart->player, (signed char)ItemClass_GetFlagByte1(item));
+    }
+    return 1;
+}
+
 
 /* sdata symbols referenced from asm */
 #include "game/types/size_t.h"

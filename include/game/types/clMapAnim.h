@@ -127,12 +127,11 @@ struct clMapAnimHSD : clMapAnimBase {
         HSD_JObjReqAnim(joint, lbl_806DBDE0);
     }
 };
-struct DispatchTask { virtual ~DispatchTask(); };
 struct TaskBucket {
     void *allocation;
     unsigned int count;
-    DispatchTask **start;
-    DispatchTask **End() { return start + count; }
+    clMapAnimBase **start;
+    clMapAnimBase **End() { return start + count; }
 };
 struct TrackBinding { const char *name; const TrackSet *tracks; };
 struct ChildBinding { const char *name; const char **children; };

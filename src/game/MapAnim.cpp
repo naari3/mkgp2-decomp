@@ -1,3 +1,6 @@
+/* imamura/MapAnim.cpp: clMapAnimManager (task buckets of map animations),
+ * clMapAnim (key-frame joint tracks) and clMapAnimHSD, with the course track
+ * tables. Was JointTracks.cpp + TaskBuckets.cpp. */
 #include "game/types/text_word.h"
 #include "game/types/clMapAnim.h"
 /* --- owned .rodata 0x803E5D38..0x803EEE30 (tools/own_data.py) --- */
@@ -4256,7 +4259,7 @@ void *TaskBucket_Dtor(TaskBucket *self, short destroy) {
 void *clMapAnimManager_Dtor(TaskBucket *self, short destroy) {
     TaskBucket *bucket;
     int i;
-    DispatchTask **it;
+    clMapAnimBase **it;
     if (self) {
         i = 0;
         bucket = self;
@@ -4362,6 +4365,43 @@ static void AddAnimated(TaskBucket *self, const char **animated, int group, void
         clMapAnimHSD *task = new clMapAnimHSD(joint);
         TaskBucket *bucket = &self[group];
         Append(bucket, task);
+    }
+}
+}
+
+/* clMapAnimManager's group walkers (were TaskBuckets.cpp; generated first,
+ * so defined last under -inline deferred). */
+extern "C" {
+void Update__16clMapAnimManagerFv(TaskBucket *self) {
+    clMapAnimBase **it;
+    TaskBucket *bucket = self;
+    int i = 0;
+    do {
+        if (bucket->count != 0) {
+            for (it = bucket->start; it != bucket->End(); ++it) (*it)->Update();
+        }
+        ++i;
+        ++bucket;
+    } while (i < 32);
+}
+int TaskBucket_UpdateGroup(TaskBucket *self, int group) {
+    TaskBucket *bucket = &self[group];
+    if (bucket->count == 0) return 0;
+    for (clMapAnimBase **it = bucket->start; it != bucket->End(); ++it) (*it)->Update();
+    return 1;
+}
+void TaskBucket_DrawGroup(TaskBucket *self, int group) {
+    TaskBucket *bucket = &self[group];
+    if (bucket->count != 0) {
+        for (clMapAnimBase **it = bucket->start; it != bucket->End(); ++it) (*it)->Draw();
+    }
+}
+void TaskBucket_SeekMapAnims(TaskBucket *self, int group, int value) {
+    if (group < 0 || (unsigned int)group >= self[group].count) return;
+    TaskBucket *bucket = &self[group];
+    for (clMapAnimBase **it = bucket->start; it != bucket->End(); ++it) {
+        clMapAnim *p = dynamic_cast<clMapAnim *>(*it);
+        if (p) p->Seek(value);
     }
 }
 }

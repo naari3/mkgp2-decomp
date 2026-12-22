@@ -32,7 +32,6 @@ extern int *DVDFile_LoadSync(char *path);
  * CalcSoundDirection (a debug drawing of the BGM direction would fit). The
  * file before it ends with its header functions. No exception table entry. */
 #pragma push
-#pragma exceptions off
 void SoundDirection_DebugDraw(void) {
 }
 #pragma pop

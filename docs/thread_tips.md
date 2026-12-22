@@ -2622,6 +2622,29 @@ an inlined helper are laid out after the caller's own blocks, later-declared
 higher: the rebound helper needed `Vec3 sound; Vec3 base; Vec3 velocity;` at
 its top, and the two identical "shatter" cases one shared static helper.
 `x = x + (-0.2f)` loaded the constant first where `x += -0.2f` matches.
+More from the item units (12-22, lane 2):
+- Item dispatchers' reason-6 (orbit back, 0.26) and reason-3 (tether,
+  0.087) cases are almost always static helpers defined before the first
+  function, orbit first (BananaTriple, Gabyou*, Hanakuso, PetitMonster,
+  Pow, Shell, Star, Mukade). Repeated fade-out cases are one shared helper.
+- `x = x * 0.2f` puts the constant in the wrong fmuls operand; `x *= 0.2f`
+  matches. For `x = x + (-0.1f)`, `+=` matched in some units, in others
+  only `static inline void Fall(float *v, float g) { *v = *v + g; }` did.
+- A float literal passed to an unprototyped call (`extern void f();`) or
+  compared with a double (`FAbs_FloatAsDouble(x) < 1.57f`) or given to
+  `atan` becomes an 8-byte double in the pool. The target loads a float:
+  give the callee its full prototype under MWCC, or go through a float
+  local (`float limit = 1.570796f;`). An inline parameter does not help.
+- `0.0f + x` and `a * (1.0f - t) + 0.0f * t` fold once literal; pass the
+  0.0f through an inline parameter (StarItem_Add, StarItem_Blend).
+- Under `-inline deferred` (GabyouTriple) functions compile in reverse
+  source order, so pool-first helpers go at the END of the file.
+- A big helper called four times is not auto-inlined as a plain static
+  (TornadoItem's launch fade-out: inline_max_size, always_inline and
+  -inline deferred did not change that), so that unit is still open.
+- Item_Tick_BikuuriBallBurst was the first function of Item_Explosion, not
+  the last of Item_RarryX: Explosion's pool starts at 0x806D66E0 with its
+  40.0 after RarryX's pool pads to 8.
 
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
@@ -3739,3 +3762,16 @@ into literals (bytes from the DOL, Shift-JIS as UTF-8 text).
   rename entry got `"#preserve_comment": "1"`.
 - RankLog: a "" shared with a table entry decides the .sdata variables' place;
   define them after the table so the literal is pooled there.
+
+Lane 1 sweeps (12-22):
+- RTTI: unnamed `.sdata` {name, bases} pairs are `__RTTI__<len><class>`, scope:local;
+  their base lists and class-name strings are scope:local too. Check matched data per
+  unit after renaming (report.json): clMiyazaki and SceneRoleTransitions/Render drop
+  when their records get the name, so they keep lbl_.
+- 10k `.rodata` strings that no file names are scope:local (compiler literals).
+- tools/prune_pragmas.py with the default kinds can delete a trailing `#pragma pop`
+  (object identical, stack left unbalanced) and once moved a pop out of its
+  `#ifdef __MWERKS__`. Check push/pop counts per file after `--write`; rerun such
+  files with `--kinds` minus push,pop.
+- HudFlow's extab_order entry (Destroy generated first, placed last) is not fixed by
+  making Destroy an inline virtual: that also moves it to the start of .text.
