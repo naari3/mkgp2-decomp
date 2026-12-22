@@ -5,7 +5,7 @@
  * lazy getter of the singleton (an Alloc(1) handle) that the lookup takes
  * as its owner.
  */
-extern void *g_courseData;
+#include "game/PathCursor.h"
 /* The path given for a round outside the course table: one point. */
 int kDummyOnePointPath[8] = {
     1, 0, 0, 0, -1, 0, 0, 0

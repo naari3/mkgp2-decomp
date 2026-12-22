@@ -47,7 +47,7 @@ extern void *DrawManager_GetOrCreate(void);
 extern void PlayStats_AccumulateCcClassPlay(void);
 extern void PlayStats_AccumulatePlayTime(int);
 extern void ZoneTable_Create(void);
-extern void *g_courseData;
+#include "game/PathCursor.h"
 extern void *CourseData_GetDefaultPathKey(void *);
 }
 
