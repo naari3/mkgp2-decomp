@@ -178,7 +178,6 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec3 a0, float *a1,
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 
-#pragma exceptions on
 void BananaTriple_OnImpactTick_32to36(Item *item, State *state)
 {
     float height;
@@ -348,7 +347,6 @@ static inline void BananaTriple_SetIdleAnim(ItemObject *self)
     }
 }
 
-#pragma exceptions on
 #pragma use_lmw_stmw on
 void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
 {
@@ -638,7 +636,6 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
 /* Banana variants 0x32..0x36: initialize, dispatch their state, and update rendering. */
 #include "game/BananaTripleDispatchPrivate.h"
 
-#pragma exceptions on
 void BananaTriple_Dispatch_32to36(Item *item)
 {
     float matrix[4][4];

@@ -28,7 +28,6 @@ int TCPConn_LogError(int result, unsigned int socket, const char *context) {
 }
 
 /* The leaves have no exception table entry in the binary. */
-#pragma exceptions off
 const char *PcbConnStateIdToName(int state)
 {
     if (state < 0 || state >= 11) {
@@ -59,7 +58,6 @@ int TCPConn_FreeTxBuffer(void *buffer)
 
 /* Take a free buffer: mark it busy, clear it and return it; *out_size gets
  * its size, or 0 when all six are in use. */
-#pragma exceptions on
 void *TCPConn_AllocTxBuffer(unsigned int *out_size)
 {
     MediaBuffer *buf = g_mediaBuffers;
@@ -81,7 +79,6 @@ void *TCPConn_AllocTxBuffer(unsigned int *out_size)
     return 0;
 }
 
-#pragma exceptions off
 unsigned int IsGlobalTimerExpired(void) {
     return ((unsigned int)(-g_globalTimer) & ~(unsigned int)g_globalTimer) >> 31;
 }
@@ -93,7 +90,6 @@ void Timer_Decrement(void) {
     g_globalTimer = g_globalTimer - 1;
 }
 
-#pragma exceptions on
 void FreeMediaBuffers(void)
 {
     int i;

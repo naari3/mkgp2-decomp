@@ -175,7 +175,6 @@ int EnemyItemTable_GetDuration(void *self, int idx) { return g_enemyItemTable[id
 
 /* ---- EnemyItemTable_Release.c ---- */
 #pragma push
-#pragma exceptions on
 extern void MemoryManager_TimedFree(void *p);
 void *g_enemyItemTableInstance;
 
@@ -189,7 +188,6 @@ void EnemyItemTable_Release(void) {
 
 /* ---- EnemyItemTable_Get.c ---- */
 #pragma push
-#pragma exceptions on
 extern void *Alloc(int size);
 
 void *EnemyItemTable_Get(void) {

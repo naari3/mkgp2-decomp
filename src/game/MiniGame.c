@@ -674,4 +674,3 @@ unsigned char NokoNokoChallenge_HandleBrakeInput(BrakeHoldState *self, unsigned 
     }
     return 0;
 }
-#pragma cplusplus reset

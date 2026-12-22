@@ -83,7 +83,6 @@ int PlayerData_HasExtraItem(PlayerData *p) {
 }
 
 #pragma push
-#pragma exceptions on
 #include "game/PlayerData_GrantItemPrivate.h"
 #include "game/types/shared_data.h"
 /* Shared player-card constant pool, 0x8039C718..0x8039D8C0. */
@@ -121,6 +120,7 @@ const float lbl_8039C718[255] = {
     83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f,
     83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f,
 };
+#pragma pop
 SHARED_STATIC const int lbl_8039CB14[61] = {
     57, 43, 45, 93, 92, 91, 46, 61,
     50, 78, 70, 74, 80, 8, 115, 113,
@@ -360,7 +360,6 @@ void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
 }
 
 #pragma push
-#pragma exceptions off
 /* The same lookup as Resolve above, reading the extra flags as bytes of
  * the card record. */
 static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int id) {
@@ -369,6 +368,7 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
     }
     return -1;
 }
+#pragma pop
 
 int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
     int id;
@@ -390,7 +390,6 @@ int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
     }
     return id;
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -449,10 +448,8 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
     }
 }
 #pragma pop
-#pragma pop
 
 #pragma push
-#pragma exceptions on
 #include "game/PlayerDataProgressPrivate.h"
 void PlayerProgress_MarkCourseVisited(PlayerProgress *self) {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
@@ -464,6 +461,7 @@ void PlayerProgress_MarkCourseVisited(PlayerProgress *self) {
         self->visited[0][0] = 1;
     }
 }
+#pragma pop
 
 #include "game/PlayerDataProgressPrivate.h"
 void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
@@ -478,4 +476,3 @@ void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
         self->completed[0][0] = 1;
     }
 }
-#pragma pop

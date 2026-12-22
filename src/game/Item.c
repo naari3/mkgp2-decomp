@@ -2242,10 +2242,8 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     }
 }
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
-#pragma cplusplus on
 
 /* ---- ItemCollision_Check.cpp ---- */
 /* ItemCollision_Check (0x800DD1EC): resolve the item's hit-registry slot to

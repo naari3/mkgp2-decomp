@@ -1937,7 +1937,6 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
  * end distance on the same frame. Returns the follower for chained init.
  */
 
-#pragma exceptions on
 RRPathFollower *RivalRun_PathFollowerInit(RRPathFollower *self, const RRVec3 *pos) {
     self->needsSearch = 1;
     self->lane = 0;

@@ -101,7 +101,6 @@ void ItemTracker_AcquireLock(ItemObject *self) {
 
 /* ---- ItemObject_GetByteAt0xEC.c ---- */
 #pragma push
-#pragma exceptions off
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
@@ -114,6 +113,7 @@ unsigned char ItemObject_GetByteAt0xEC(ItemObject *item, int index) {
     }
     return item->work[index];
 }
+#pragma pop
 
 void ItemObject_SetByteAt0xEC(ItemObject *item, int index, unsigned char value) {
     if (item == 0) {
@@ -144,7 +144,6 @@ float *ItemObject_GetPositionPtr(ItemObject *item) {
     }
     return 0;
 }
-#pragma pop
 
 /* ---- ItemObject_WriteVectors.c ---- */
 #include "game/ItemObjectAccess.h"
@@ -168,7 +167,6 @@ void ItemObject_WriteVec3At0x190To(ItemObject *item, const Vec *direction)
 
 /* ---- ItemObject_SetByte18c.c ---- */
 #pragma push
-#pragma exceptions off
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 

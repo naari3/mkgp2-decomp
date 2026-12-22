@@ -1,4 +1,3 @@
-#pragma cplusplus on
 extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 /* Attract-mode flow constructor. */
 #include "game/os_time.h"
@@ -166,13 +165,10 @@ void clFlowFigure::Draw() {
         SpriteAnim_Draw(sprites[2]);
     }
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif
 
 /* ---- AttractJoinInput (first in .text: -inline deferred emits in reverse order) ---- */
-#pragma cplusplus on
 #include "game/FlowScene.h"
 #include "game/TestMenuPage.h"
 struct AttractJoinState {
@@ -236,7 +232,5 @@ int AttractJoin_Poll(void *figure) {
     return self->next;
 }
 }
-#pragma cplusplus reset
 #ifdef __MWERKS__
-#pragma cplusplus reset
 #endif

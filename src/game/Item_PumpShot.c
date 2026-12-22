@@ -655,7 +655,6 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 
 /* ---- Item_Tick_Pump.c ---- */
 #pragma push
-#pragma use_lmw_stmw off
 #include "game/types/ItemObject.h"
 #include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"
@@ -675,6 +674,7 @@ AnimEntry g_pumpAnimA[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimACh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
+#pragma pop
 int g_pumpAnimBCh8Keys[5] = { 0, 4, 9, 15, -2 };
 float g_pumpAnimBCh8Values[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
 int g_pumpAnimBCh9Keys[6] = { 0, 5, 10, 12, 15, -2 };
@@ -750,7 +750,6 @@ void Item_Tick_Pump(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[2]);
     ItemObject_TickTimer(&sub->timers[3]);
 }
-#pragma pop
 
 /* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */
 Vec g_pumpMountOffsets[13] = {

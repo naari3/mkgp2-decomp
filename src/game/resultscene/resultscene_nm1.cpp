@@ -8,7 +8,6 @@
 PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
 #pragma explicit_zero_data on
 void *g_resultBufFill = 0;
-#pragma explicit_zero_data reset
 int g_titleResultGroup0Id[1] = { 155 };
 int g_titleResultGroup1Id[1] = { 153 };
 int g_titleResultGroup2Id[1] = { 200 };

@@ -13,7 +13,6 @@ const char *PcbListener_GetStateName(TCPListenState *self)
 
 /* ---- PcbListenerAccept.c ---- */
 #pragma push
-#pragma exceptions off
 
 int PcbListener_TakeAcceptedSocket(TCPListenState* self)
 {
@@ -22,6 +21,7 @@ int PcbListener_TakeAcceptedSocket(TCPListenState* self)
     }
     return self->acceptedSocket;
 }
+#pragma pop
 
 int PCBCheck_StateSet(TCPListenState* self)
 {
@@ -37,7 +37,6 @@ int PCBCheck_StateSet(TCPListenState* self)
     }
     return 1;
 }
-#pragma pop
 
 /* ---- TCPListen_Poll.c ---- */
 

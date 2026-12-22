@@ -312,10 +312,8 @@ float KartMovement_GetWheelDrop(KartMovement *o, int i) {
     }
     return d;
 }
-#pragma cplusplus reset
 
 /* ---- KartMovement_SetTravelProgress ---- */
-#pragma cplusplus off
 #include "game/types/SpeedTable.h"
 
 #include "game/types/KartMove.h"
