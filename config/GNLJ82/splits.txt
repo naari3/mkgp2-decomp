@@ -4020,9 +4020,6 @@ game/EName3D.cpp:
 	.sdata      start:0x806D0630 end:0x806D0640
 	.sdata2     start:0x806DB680 end:0x806DB6DC
 
-game/autodata/sdata2_806DB6E0.c:
-	.sdata2     start:0x806DB6E0 end:0x806DB748
-
 game/FaceEffect.cpp:
 	extab       start:0x8001C1DC end:0x8001C27C
 	extabindex  start:0x8002A9D4 end:0x8002AA4C
@@ -4031,6 +4028,7 @@ game/FaceEffect.cpp:
 	.rodata     start:0x803DAF98 end:0x803DB630
 	.data       start:0x804EE248 end:0x804EE398
 	.sdata      start:0x806D0640 end:0x806D0648
+	.sdata2     start:0x806DB6E0 end:0x806DB748
 
 game/FAllDisp.cpp:
 	extab       start:0x8001C27C end:0x8001C334
