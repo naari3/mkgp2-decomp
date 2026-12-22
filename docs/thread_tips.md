@@ -4877,10 +4877,14 @@ same shape in a unit compiled by the same compiler that matches naturally.
   The short tags (.sdata2 0x806DA080..0x806DA110, autodata) are also read by
   PlayerDataCard.cpp ("LOSE", "MISS-GP"), and the player names there are
   Shift-JIS, so own_pool.py does not take them; the two units may be one TU.
-- own_pool.py on the card units (12-22): CardPrinterChecker_Draw gives
+- own_pool.py on the card units (12-22): CardPrinterChecker_Draw gave
   `"%s" 200 308 296 | "RPS:" 156 76 | "%02x" 284 368 452` where the target
   has `200 "%s" 308 296 | 156 76 "RPS:" | 284 "%02x" 368 452` (each call's
-  floats before its string, except 308/296). CardTaskManager_RenderOverlay
+  floats before its string). Solved: the text helpers take the position
+  before the format, `TexMgr_DrawText_Format_Variant3/4(int mode, float x,
+  float y, const char *fmt, ...)` (same registers, so the code is the
+  same), and the literals then come in the target's order; the unit owns
+  .sdata2 0x806D33D8..0x806D3440 with its E51..E55 codes. CardTaskManager_RenderOverlay
   compiles 4 bytes longer with its floats first. Sci2Card, CardSaveData_Parser,
   clFlowCard and CardPrintFlow declare pool labels as non-float, non-ASCII
   objects, which the tool does not handle.
