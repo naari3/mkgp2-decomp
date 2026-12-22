@@ -4569,6 +4569,88 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   body as an inline step function called from Update (if form and ternary).
   All give `li r3,-2` ahead of the compare.
 
+## Out-of-line header functions come last-named-first; KartMovement and clFlowCard (12-22)
+
+- Rule (toys /tmp-only, GC/2.6, with and without -inline deferred): an
+  inline function of an included file that is not inlined is generated
+  right behind the function that uses it. Several of them come in the
+  reverse of the order of the *statements* that name them (last statement
+  first), each followed at once by the ones it names itself. Inside one
+  expression the order is the expression's own (`a() + b()` gives a, b),
+  which is why an earlier toy looked "first to last". With -sym on each
+  file's section is created when its first function is generated (include
+  order does not matter).
+- Function templates are different: without deferred they are generated at
+  the end of the unit, after every plain function.
+- KartMovement.cpp fits this exactly. With the eleven helpers moved into
+  four headers as `inline` (vector, matrix, speed curve, curve) ahead of
+  KartMovement_PhysicsStep and -sym on, the tables come in the target
+  order: PhysicsStep, SpeedCurve_UpdateSpeedCap, LookupFromProgress,
+  Curve_EvalCatmullRomInverse, LookupFromSpeed, Curve_EvalCatmullRom,
+  Car_Vec3Length, Car_Mtx44PreRotateY, Car_Vec3Normalize, Dtor, Init,
+  ~CarTrivial. Two things are still open, so the entry stays:
+  - Inlining. As plain `inline` functions UpdateSpeedCap swallows the two
+    lookups (1336 bytes instead of 388) and PhysicsStep stops inlining
+    three of its own static helpers (4872 instead of 5240).
+    `#pragma dont_inline on` around the definitions changes nothing; left
+    on to the end of the file it gives the right helper sizes but also
+    keeps Mtx44S_Mul, the curve pieces and the constructors out of line.
+    The target never inlines one of the eleven anywhere.
+  - Section order. The target has vector, matrix, speed curve, curve, but
+    the first helper generated is UpdateSpeedCap. The vector and matrix
+    sections must already exist when PhysicsStep is generated, i.e. an
+    earlier KartMovement function used an inline function of those headers
+    whose copy the linker dropped (the entry's tail of dropped Vec3c / Quat
+    destructors points the same way).
+- clFlowCard.cpp is the same shape, at five classes. Its text is
+  clFlowCard's Draw, Update, destructor, constructor and the two KeyLabel
+  functions (the .cpp, written in the reverse order and generated last to
+  first under -inline deferred), then one block per class: CardEntry,
+  clStringNode, CardBuy, NameEntry, CoinWait, CardRead, the key vectors.
+  Its tables are a walk from clFlowCard::Draw (the five Draw functions),
+  then Update (each class's Update followed by its Tick functions in
+  reverse, e.g. CoinWait_Update, TickFinish, Finish, TickCardSave,
+  TickChoice, TickPanelOpen, ShowReceiptTest), then the destructor and
+  constructor. So the five state classes are header classes whose functions
+  are generated behind their first user; "name_entry.hpp" in
+  NameEntry::Commit's debug string names one of the headers. That the
+  symbols are global says nothing: the unit is first in the link among the
+  users. This replaces the earlier reading "not a per-class header layout".
+  Open before it can be built that way: the same inlining question, here
+  down to 32-byte functions (CoinWait_TickFinish) called once from a
+  switch and still out of line.
+- resultscene_nm1 has the question in its mildest form (two functions),
+  answered there by the marked size limit. Inlining off for the whole unit
+  is not the answer in any of the three: nm1 then loses the list and
+  holder destructors the target inlines, KartMovement the pieces above.
+
+## Marks below 0x801D0000: classes, and what was tried on 12-22
+
+- 49 marks besides the two decided ones (StrippedHeaderFunction.h and
+  resultscene_nm1's size limit): 35 shape a register choice or the order of
+  two instructions (hand or permuter forms, most with a section in
+  docs/regalloc_patterns.md), 8 are pragmas around one function
+  (opt_common_subs, opt_propagation, opt_dead_assignments x3, scheduling
+  x2, auto_inline), 5 are about a class or library form (FlowCardCheck's
+  SlideIn signature, KeyBoard's vector, clFlowCard's clear / reserve /
+  name index), 1 is the goto in clMiyoshiCardCreate.
+- None came off. Tried this round, besides clFlowRound and
+  clMiyoshiCardCreate above:
+  - clFlowCard.cpp CoinWait_TickChoice (`opt_propagation off`): without
+    the pragma the direction is loaded after the panel in every form:
+    `in->dir` as the argument, a local, the panel in a local declared
+    after it, an inline wrapper with the arguments in either order, a
+    wrapper taking the screen, an inline accessor for the direction, a
+    member call. All 4 lines off.
+  - clRipple.cpp MorphNode's constructor (`cur = n | n`): `cur = n`,
+    `cur = this`, the assignment in the for-init, ahead of or between the
+    two stack addresses: all 2 lines off (the move stays behind the
+    addresses); the loop written with an index is 38 off.
+- The register marks were not retried one by one: each records its natural
+  form and the difference it gives, and the unit-level discoveries of this
+  week (generation order, header functions, unit flags) do not bear on a
+  register choice inside one function.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
