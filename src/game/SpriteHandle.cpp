@@ -330,49 +330,9 @@ extern "C" {
 extern float g_spriteProfileTimes[];
 }
 
-/* This part keeps its own view of the pool entries (types/SpriteHandle.h
- * spells several fields differently). */
 #include "game/types/SpriteHandle.h"
 extern "C" SpriteHandle g_SpriteHandlePool[];
-#define SpriteHandle SpriteHandlePoolView
-#define POOL_ENTRY(i) (&((SpriteHandlePoolView *)g_SpriteHandlePool)[i])
-typedef struct SpriteHandle {
-    signed char active;
-    char pad1[3];
-    int type;
-    int next;
-    unsigned char keep;
-    unsigned char released;
-    char padE[0x14 - 0xE];
-    void *texObj;
-    void *tlut;
-    char pad1C[0x24 - 0x1C];
-    signed char tevMode;
-    unsigned char posMode;
-    char pad26[0x30 - 0x26];
-    float z;
-    char pad34[0x48 - 0x34];
-    signed char uvFlip;
-    char pad49[0x64 - 0x49];
-    unsigned int color[4];
-    char pad74[4];
-    int blendType;
-    int blendSrc;
-    int blendDst;
-    int blendOp;
-    float corner[4][2];
-    float uv[2][2];
-    unsigned char hasTex2;
-    char padB9[0xC0 - 0xB9];
-    void *texObj2;
-    void *tlut2;
-    float uv2[2][2];
-    unsigned char hasCallback;
-    unsigned char callbackOn;
-    char padDA[2];
-    void (*callback)(void *arg);
-    void *callbackArg;
-} SpriteHandle;
+#define POOL_ENTRY(i) (&g_SpriteHandlePool[i])
 
 extern "C" {
 extern int g_spriteHandleTypeCounts[];
@@ -635,7 +595,7 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
             GXColor1u32(h->color[i]);
         }
         if (useTex) {
-            GXTexCoord2f32(h->uv[tbl.idx[h->uvFlip][i][0]][0], h->uv[tbl.idx[h->uvFlip][i][1]][1]);
+            GXTexCoord2f32(h->texUV[tbl.idx[h->uvFlip][i][0]][0], h->texUV[tbl.idx[h->uvFlip][i][1]][1]);
         }
         if (useTex2) {
             GXTexCoord2f32(h->uv2[tbl.idx[h->uvFlip][i][0]][0], h->uv2[tbl.idx[h->uvFlip][i][1]][1]);
@@ -662,7 +622,6 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
 #pragma cplusplus reset
 #endif
 
-#undef SpriteHandle
 #undef POOL_ENTRY
 
 /* ---- handle API ---- */
@@ -1098,10 +1057,10 @@ extern "C" void SpriteLayer_SetResource(int h, int id) {
                         uv[1] = uv[3];
                         uv[3] = t;
                     }
-                    s->uv2[0] = uv[0];
-                    s->uv2[1] = uv[1];
-                    s->uv2[2] = uv[2];
-                    s->uv2[3] = uv[3];
+                    s->uv2[0][0] = uv[0];
+                    s->uv2[0][1] = uv[1];
+                    s->uv2[1][0] = uv[2];
+                    s->uv2[1][1] = uv[3];
                 }
             }
             s->dirty = 1;
@@ -1328,7 +1287,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     h->posMode_026 = a->flag;
     h->x = a->x;
     h->y = a->y;
-    *(float *)h->z = a->z;
+    h->z = a->z;
     h->rot = a->rotation;
     if (h->tevMode == 2) {
         h->texW = a->width;
@@ -1442,10 +1401,10 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
                     uv[0][1] = uv[1][1];
                     uv[1][1] = t;
                 }
-                h->uv2[0] = uv[0][0];
-                h->uv2[1] = uv[0][1];
-                h->uv2[2] = uv[1][0];
-                h->uv2[3] = uv[1][1];
+                h->uv2[0][0] = uv[0][0];
+                h->uv2[0][1] = uv[0][1];
+                h->uv2[1][0] = uv[1][0];
+                h->uv2[1][1] = uv[1][1];
             }
         }
     }
@@ -1642,12 +1601,12 @@ extern "C" void SpriteHandle_UpdateClipFlags(SpriteHandle *s) {
     int i;
     ResourceTable_GetScaleXY(s->resId, &sx, &sy);
     signed char kind = ResourceTable_GetFlagsByte(s->resId);
-    s->clipFlags = 0;
+    s->uvFlip = 0;
     if (s->scaleX < 0.0f) {
-        s->clipFlags |= 1;
+        s->uvFlip |= 1;
     }
     if (s->scaleY < 0.0f) {
-        s->clipFlags |= 2;
+        s->uvFlip |= 2;
     }
     float w = sx * (s->texW * (float)__fabs(s->scaleX));
     float h = sy * (s->texH * (float)__fabs(s->scaleY));

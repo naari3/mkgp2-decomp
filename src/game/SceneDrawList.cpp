@@ -1,8 +1,8 @@
 /* Transparent draw list, 0x8006609C..0x80066350: the slot pool and the
  * registration of an archive's draw nodes. */
-#include "game/types/DrawNode.h"
+#include "game/types/SceneDrawNode.h"
 #include "game/types/TDrawEntry.h"
-struct DrawRoot { DrawNode* nodes; };
+struct DrawRoot { SceneDrawNode* nodes; };
 struct DrawArchive { void* a; void* b; DrawRoot** roots; };
 #include "game/types/TDrawSlot.h"
 extern "C" {
@@ -17,7 +17,7 @@ unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
 extern const char lbl_8030E588[] = "scene_data";
 void* Archive_GetCurrent(void*);
 DrawArchive* HSD_ArchiveGetPublicAddress(void*, const char*);
-void TransparentDraw_InitEntry(void*, DrawNode*);
+void TransparentDraw_InitEntry(void*, SceneDrawNode*);
 void TransparentDraw_DestroyEntry(void*, int);
 }
 static inline TDrawSlot* FindSlot() {
@@ -34,7 +34,7 @@ extern "C" int SceneDrawList_RegisterArchive(void* archive, int mode) {
     if (!desc->roots) return -1;
     int count=0;
     for (int i=0;desc->roots[i];i++) {
-        for (DrawNode* node=desc->roots[i]->nodes;node;node=node->next) {
+        for (SceneDrawNode* node=desc->roots[i]->nodes;node;node=node->next) {
             int selected;
             if (mode==4) {
                 if (!(node->flags&3)) selected=0;

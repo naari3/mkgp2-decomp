@@ -83,24 +83,13 @@ game/CObjLineBuffer.c:
 	.sbss       start:0x806D0FC0 end:0x806D0FC8
 
 game/Scene3D.c:
-	extab       start:0x800058C0 end:0x80005900
-	extabindex  start:0x8001F52C end:0x8001F58C
-	.text       start:0x80030010 end:0x800304E0
-	.sdata2     start:0x806D22E0 end:0x806D22F4
-
-game/autodata/sdata2_806D22F4.c:
-	.sdata2     start:0x806D22F4 end:0x806D22F8
-
-game/autodata/sdata2_806D22F8.c:
-	.sdata2     start:0x806D22F8 end:0x806D2340
-
-game/clCamera.c:
-	extab       start:0x80005900 end:0x80005950
-	extabindex  start:0x8001F58C end:0x8001F604
-	.text       start:0x800304E0 end:0x80030D24
+	extab       start:0x800058C0 end:0x80005950
+	extabindex  start:0x8001F52C end:0x8001F604
+	.text       start:0x80030010 end:0x80030D24
 	.rodata     start:0x802E96B8 end:0x802E9780
 	.data       start:0x803F56B8 end:0x803F56D0
 	.sdata      start:0x806CED50 end:0x806CED58
+	.sdata2     start:0x806D22E0 end:0x806D2340
 
 game/clNormal3D.cpp:
 	extab       start:0x80005950 end:0x80005BC0

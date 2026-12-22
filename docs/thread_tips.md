@@ -3861,6 +3861,23 @@ where the source needs an object (KartMovement `*(const volatile float
     0, 16, 24, 0.5, 1, padded to 8) and 0x806DAED8.. (clCpop, again with 1
     and 0), so TextRow probably was a unit of its own; not split again.
 
+Unit joins found from shared pool labels (12-22). A literal can't be shared
+between two files, so a .sdata2 label read by two units (not a named global)
+means one file:
+- TextRenderer_Draw.cpp now holds CardChar, TextRenderer_GetInstance and
+  TexMgr (the glyph cell size tables, then 0.5 / 0.0 / 1.0 / 2.0).
+- Scene3D.c now holds clCamera (0.017453292f read by both; clCamera's pool
+  follows at 0x806D22F4 without padding). Scene3D matched under clCamera's
+  GC/1.3.2 and flags first. What came up:
+  - MWCC puts a `const` object into .data instead of .rodata when a
+    file-scope declaration is used before the definition (C and C++ both).
+    A block-scope `extern` inside the function that uses it keeps .rodata.
+  - A literal can change the FPR allocation against the old extern load:
+    `float behind = 195.0f;` locals gave back clCamera's registers.
+  - The rest of the shared labels are named globals (g_hudPartMask*,
+    g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames) or the
+    CardRW_ErrorDisplay 1.0 already noted: no join from those.
+
 
 ## Class names left in a string pool: three real causes (12-22)
 
