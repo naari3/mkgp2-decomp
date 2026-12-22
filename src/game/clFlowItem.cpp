@@ -23,7 +23,6 @@
 #include "game/ItemSelectState.h"
 #include "game/SpriteAnimTraversal_private.h"
 
-void *operator new(size_t);
 void operator delete(void *) throw();
 
 #include "game/types/Sprite.h"
@@ -101,7 +100,6 @@ const char *Item_GetLocalizedAsset(int, int);
 void SpriteAnimParamBlock_Reload(void *, int);
 void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 void SpriteGroup_CreateOrInit(void *, const void *, int, float, float);
-void SpriteAnimHandle_Destroy(void *, int);
 void PreloadResource(int);
 void ResCtrl_Clear(ResCtrl *);
 unsigned int SpriteHandle_CreateDefault(ResCtrl *, int);
@@ -112,7 +110,6 @@ void SpriteHandle_Destroy(unsigned int);
 int Sprite_AdvanceAnim(Sprite *, float);
 void SpriteHandle_SetPos(int, float, float);
 void ReleaseResource(int);
-void SpriteAnim_SetFlag(Sprite *, int);
 unsigned char SpriteAnim_Sample(Sprite *, int, void *);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
 int isJapanese();

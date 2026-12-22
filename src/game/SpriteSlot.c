@@ -519,9 +519,7 @@ struct SpriteSlotInit {
 };
 extern "C" {
 void Object_JObjUpdate_870(clNormal3D*, unsigned int);
-int Object_SetField14_IfValid(clNormal3D*, float);
 void GetSpawnPosition(Vec*, float, float, float);
-int clNormal3D_SetScale(clNormal3D*, float, clNormal3D*, float, float, float);
 
 static inline float SpriteSlotInit_GetFrame(SpriteSlotInit *slot)
 {
@@ -573,9 +571,7 @@ void* operator new(size_t);
 void operator delete(void*);
 
 extern "C" {
-int Object_SetField14_IfValid(clNormal3D*, float);
 void GetSpawnPosition(Vec*, float, float, float);
-int clNormal3D_SetScale(clNormal3D*, float, clNormal3D*, float, float, float);
 
 void SpriteSlot_InitNonLoop(SpriteSlotInit* self, unsigned char modelIndex)
 {

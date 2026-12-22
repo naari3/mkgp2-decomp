@@ -3,13 +3,10 @@
 
 extern CameraView g_drawEffectCamera;
 
-extern float BuildOrientationFromYaw(float yaw);
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
-extern void VfxSlot_SetScaleUniform(float scale, void *slot);
 
-extern float BuildOrientationFromYaw(float angle);
 
 extern int Rand_RangeIntMax(int max);
 
@@ -21,7 +18,6 @@ extern float FAbs_FloatAsDouble(float x);
 
 extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
 
-extern float Rand_RangeFloat(float lo, float hi);
 
 int Rand_RangeIntMax(int max);
 

@@ -593,7 +593,6 @@ static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
     GXFIFO.f32 = y;
     GXFIFO.f32 = z;
 }
-extern void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
 extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale);
 extern void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *out);
 
@@ -677,8 +676,6 @@ extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 
 extern const char lbl_80376F9C[];
 extern const char lbl_80376FB0[];
-extern void DList_SetupVtxLayout(VtxDesc *verts);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
 static inline unsigned char HasAttr__DList_Indices(int attr) {
     int i;
     if (g_dlistVtxSize == 0) {
@@ -916,7 +913,6 @@ int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int c
 
 int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, DListVec *a, DListVec *b, DListVec *c, DListVec *d);
 
-void DList_SetupVtxLayout(VtxDesc *verts);
 
 float LookupCos(float a);
 

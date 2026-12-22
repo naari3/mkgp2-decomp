@@ -5,8 +5,6 @@
 #include "game/speed_curves.h"
 #include "game/DrawEffectAccess.h"
 
-extern void *KartDriver_GetKartRootMtx(void *kart);
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void VfxLaughInner_Tick(unsigned char *self);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
@@ -25,14 +23,11 @@ extern float FAbs_FloatAsDouble(float x);
 extern float Vec3_HorizontalMagnitude(void *v);
 extern void Vec3_ScaleXZ(void *dst, void *src, float s);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
-extern void DrawEffect_Free(void *e);
-extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double);
 extern double cos(double);
 extern float Vec3_HorizontalYawTo(void *a, void *b);
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
 /* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
  * the data of the item units that follow (Item_FireBall.c to
@@ -400,7 +395,6 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);

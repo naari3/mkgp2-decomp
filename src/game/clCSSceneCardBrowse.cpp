@@ -31,7 +31,6 @@ typedef clInputInterface InputPlayer;
 /* TOP-END */
 
 extern "C" {
-void MemoryManager_TimedFree(void *p);
 void HSD_StateInvalidate(int state);
 void SpriteHandle_DrawSingleLayer(int i);
 void PreviewModel_RenderLayer(int i);
@@ -59,7 +58,6 @@ void Draw2D_TextF1Alpha(int layer, float x, float y, float a, const void *s, ...
 void Draw2D_TextF0Alpha(int layer, float x, float y, float a, const void *s, ...);
 void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, float a, int id, int f);
 void Draw2D_SpriteAlpha(int layer, float x, float y, float a, int id, int f);
-int isJapanese(void);
 void Draw2D_TextF1ScaledAlpha(int layer, float x, float y, float sx, float sy, float a, const void *s, ...);
 extern int Item_GetIconSprite(int, int);
 extern int Item_GetTier(int);
@@ -119,7 +117,6 @@ static const int optionThresholds[17] = {
     100,
 };
 
-extern "C" void DebugPrintf(const char *, ...);
 
 static inline InputState *input_state(void)
 {
@@ -202,7 +199,6 @@ static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; ret
  */
 
 extern "C" {
-extern void MemoryManager_TimedFree(void *);
 extern void SpriteHandle_ResetAll(void);
 extern void PreviewModel_FreeLists(void);
 extern unsigned char clStream_IsPlaying(int);
@@ -219,7 +215,6 @@ extern "C" {
 extern PlayerData g_playerData;
 void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
-clMnPedalSprTask *clMnPedalSprTask_Create(int,int,int);
 void InitRumbleController(int); void SetRumbleOutput(int,int); void SetRumbleMode(int,int,int);
 void PreloadResource(int); int Item_GetIconSprite(int,int); int Item_GetOverlayIcon(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);

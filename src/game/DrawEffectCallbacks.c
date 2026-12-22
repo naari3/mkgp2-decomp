@@ -9,13 +9,9 @@ extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
 extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 
-extern void Matrix4_Identity(float m[4][4]);
 
-extern float BuildOrientationFromYaw(float yaw);
 
-extern void VfxSlot_SetScaleUniform(float scale, void *slot);
 
-extern float BuildOrientationFromYaw(float angle);
 
 extern int Rand_RangeIntMax(int max);
 
@@ -67,7 +63,6 @@ extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 
 extern void Effect_ExplosionPiece_Update(unsigned char *e);
 
-extern float Rand_RangeFloat(float lo, float hi);
 
 static inline void TransformVelocity(Vec *v, float m[4][4])
 {
