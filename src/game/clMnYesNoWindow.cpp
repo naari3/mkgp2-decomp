@@ -19,16 +19,16 @@ static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) {
     return dynamic_cast<clMnYesNoWindow *>(task);
 }
 extern "C" {
-extern const float lbl_803C2688[3] = {
+extern const float kYesLabelOffsetX[3] = {
     -4.0f, -14.0f, 0.0f
 };
-extern const float lbl_803C2694[3] = {
+extern const float kYesLabelOffsetY[3] = {
     52.0f, -94.0f, 7.0f
 };
-extern const float lbl_803C26A0[3] = {
+extern const float kNoLabelOffsetX[3] = {
     -14.0f, 0.0f, -107.0f
 };
-extern const float lbl_803C26AC[3] = {
+extern const float kNoLabelOffsetY[3] = {
     -94.0f, 7.0f, 9e+01f
 };
 }
@@ -81,8 +81,8 @@ extern const float lbl_806DAB64;
 extern const float lbl_806DAB68;
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
-extern const float lbl_803C26A0[3];
-extern const float lbl_803C26AC[3];
+extern const float kNoLabelOffsetX[3];
+extern const float kNoLabelOffsetY[3];
 }
 
 /*
@@ -97,8 +97,8 @@ extern const float lbl_806DAB64;
 extern const float lbl_806DAB68;
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
-extern const float lbl_803C26A0[3];
-extern const float lbl_803C26AC[3];
+extern const float kNoLabelOffsetX[3];
+extern const float kNoLabelOffsetY[3];
 }
 
 static inline float ButtonX(const clMnYesNoInterface *button, float offset) {
@@ -197,8 +197,8 @@ extern const float lbl_806DAB9C;
 extern const float lbl_806DABA0;
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
-extern const float lbl_803C2688[3];
-extern const float lbl_803C2694[3];
+extern const float kYesLabelOffsetX[3];
+extern const float kYesLabelOffsetY[3];
 }
 
 static inline float LocalX(const clMnYesNoInterface *button, float offset) {
@@ -261,8 +261,8 @@ extern const float lbl_806DAB9C;
 extern const float lbl_806DABA0;
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
-extern const float lbl_803C2688[3];
-extern const float lbl_803C2694[3];
+extern const float kYesLabelOffsetX[3];
+extern const float kYesLabelOffsetY[3];
 }
 
 /*
@@ -636,8 +636,8 @@ void clMnSelYes::DrawLabel() {
         float sy = scaleY * Tween_GetValue(fader78.p);
         float sx = scaleX * Tween_GetValue(fader74.p);
         c.SetScaleXY(sx, sy);
-        float px = scaleX * (lbl_803C2688[0] + f) + (x + slideX);
-        float py = scaleY * (lbl_803C2694[0] + oy) + (y + slideY);
+        float px = scaleX * (kYesLabelOffsetX[0] + f) + (x + slideX);
+        float py = scaleY * (kYesLabelOffsetY[0] + oy) + (y + slideY);
         c.Show(px, py, lbl_806DAB20);
         SpriteHandle_DrawOnce(&c, lay);
     }
@@ -645,8 +645,8 @@ void clMnSelYes::DrawLabel() {
         int res = 0x729;
         float px;
         float py;
-        px = scaleX * (lbl_803C2688[1] + f) + (x + slideX);
-        py = scaleY * (lbl_803C2694[1] + oy) + (y + slideY);
+        px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
+        py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         if (kind == 0) {
             res = 0x74C;
             px += lbl_806DAB68 * scaleX;
@@ -658,16 +658,16 @@ void clMnSelYes::DrawLabel() {
     } else {
         float py;
         float px;
-        px = scaleX * (lbl_803C2688[1] + f) + (x + slideX);
-        py = scaleY * (lbl_803C2694[1] + oy) + (y + slideY);
+        px = scaleX * (kYesLabelOffsetX[1] + f) + (x + slideX);
+        py = scaleY * (kYesLabelOffsetY[1] + oy) + (y + slideY);
         PutAbs(c, 0x729, col, px, py, lay);
     }
     ResCtrl_Clear(&c);
     c.resId = buttonRes;
     c.SetColor(col);
     c.SetScaleXY(scaleX, scaleY);
-    float px = ButtonX(this, lbl_803C2688[2] + f);
-    float py = ButtonY(this, lbl_803C2694[2] + oy);
+    float px = ButtonX(this, kYesLabelOffsetX[2] + f);
+    float py = ButtonY(this, kYesLabelOffsetY[2] + oy);
     c.Show(px, py, lbl_806DAB20);
     SpriteHandle_DrawOnce(&c, lay);
 }
@@ -816,8 +816,8 @@ void clMnSelNo::DrawLabel() {
     if (!isJapanese()) {
         int res = 0x72A;
         float py;
-        float px = scaleX * (lbl_803C26A0[0] + f) + (x + slideX);
-        py = scaleY * (lbl_803C26AC[0] + oy) + (y + slideY);
+        float px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);
+        py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
         if (kind == 0) {
             res = 0x74D;
             px += lbl_806DAB64 * scaleX;
@@ -829,14 +829,14 @@ void clMnSelNo::DrawLabel() {
     } else {
         float py;
         float px;
-        px = scaleX * (lbl_803C26A0[0] + f) + (x + slideX);
-        py = scaleY * (lbl_803C26AC[0] + oy) + (y + slideY);
+        px = scaleX * (kNoLabelOffsetX[0] + f) + (x + slideX);
+        py = scaleY * (kNoLabelOffsetY[0] + oy) + (y + slideY);
         PutAbs(c, 0x72A, col, px, py, lay);
     }
-    PUT_BUTTON(c, buttonRes, col, lbl_803C26A0[1] + f, lbl_803C26AC[1] + oy, lay);
+    PUT_BUTTON(c, buttonRes, col, kNoLabelOffsetX[1] + f, kNoLabelOffsetY[1] + oy, lay);
     if (showText) {
-        tx = lbl_803C26A0[2] + f;
-        oy = lbl_803C26AC[2] + oy;
+        tx = kNoLabelOffsetX[2] + f;
+        oy = kNoLabelOffsetY[2] + oy;
         for (int i = 0; i < 2; i++) {
             texts[i].color = col;
             TexMgr_SetPos(&texts[i], scaleX * tx + (x + slideX), scaleY * TextRow((float)(i * 0x1C), oy) + (y + slideY));
