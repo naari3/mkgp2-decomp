@@ -73,10 +73,7 @@ extern const float lbl_806DC074;
 extern const float lbl_806DC078;
 extern const float lbl_806DC07C;
 extern const float lbl_806DC080;
-int CreditMgr_GetPlayState(int slot);
-int CreditMgr_GetCreditCount(int slot);
-int CreditMgr_GetCoinsPerCredit(int slot);
-bool CreditMgr_TryConfirmPlay(int slot);
+#include "game/CreditMgr.h"
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
