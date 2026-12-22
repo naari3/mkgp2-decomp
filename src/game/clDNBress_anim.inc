@@ -10,7 +10,6 @@
 #include "game/types/DinoMotionFile.h"
 
 extern "C" {
-extern char lbl_806DB3E0[]; /* sdata2 */
 }
 
 #include "game/speed_curves.h"
@@ -152,7 +151,8 @@ const TrackKey kYIA_d_waterfall_a_Tracks2[5] = { { 0, 0, -1150.0f }, { 75, 0, 18
 const TrackKey kYIA_d_waterfall_a_Tracks3[5] = { { 0, 0, 0.0f }, { 70, 0, 0.0f }, { 140, 0, 40.0f }, { 150, 0, 0.0f }, { -1, 0, 0.0f } };
 const void *const kYIA_d_waterfall_a_Tracks[9] = {0, kYIA_d_waterfall_a_Tracks1, kYIA_d_waterfall_a_Tracks2, kYIA_d_waterfall_a_Tracks3, 0, 0, 0, 0, 0};
 const void *const kYIA_waterfall_Joints[10] = {"YIA_d_waterfall_a_joint", kYIA_d_waterfall_a_Tracks, "YIA_waterfall_b_joint", kYIA_waterfall_b_Tracks, "YIA_waterfall_c_joint", kYIA_waterfall_c_Tracks, "YIA_waterfall_d_joint", kYIA_waterfall_c_Tracks, 0, kNoTracks};
-extern const char lbl_803C9BD0[] = "YIA_c_waterfall_UV_joint";
+/* 8 bytes, so .sdata2: the head of the unit's pool. */
+const void *const kYIA_waterfall_Names[2] = {"YIA_c_waterfall_UV_joint", 0};
 const TrackKey kYIA_b_viking_kamome_a_Tracks5[6] = { { 0, 0, -20.0f }, { 75, 0, 20.0f }, { 150, 0, -20.0f }, { 225, 0, 20.0f }, { 300, 0, -20.0f }, { -1, 0, 0.0f } };
 const void *const kYIA_b_viking_kamome_a_Tracks[9] = {0, 0, 0, 0, 0, kYIA_b_viking_kamome_a_Tracks5, 0, 0, 0};
 const TrackKey kYIA_b_viking_kamome_b_Tracks5[6] = { { 0, 0, 20.0f }, { 75, 0, -20.0f }, { 150, 0, 20.0f }, { 225, 0, -20.0f }, { 300, 0, 20.0f }, { -1, 0, 0.0f } };
@@ -280,7 +280,7 @@ const DinoMotionFile kDinoMotionFiles[23] = {
     { "YIA_train_a.dat", kYIA_train_a_Joints, 0, 0 },
     { "YIA_train_b.dat", kYIA_train_b_Joints, 0, 0 },
     { "YIA_viking.dat", kYIA_viking_Joints, 0, 0 },
-    { "YIA_waterfall.dat", kYIA_waterfall_Joints, 0, lbl_806DB3E0 },
+    { "YIA_waterfall.dat", kYIA_waterfall_Joints, 0, kYIA_waterfall_Names },
     { 0, 0, 0, 0 }
 };
 const TrackKey kDNA_airship_a_Tracks0[10] = { { 0, 0, 2502.95f }, { 562, 0, 768.05f }, { 1125, 0, 616.48f }, { 1612, 0, 934.33f }, { 2250, 0, 2502.95f }, { 2737, 0, 4448.04f }, { 3225, 0, 4593.63f }, { 3787, 0, 3681.13f }, { 4500, 0, 2502.95f }, { -1, 0, 0.0f } };
