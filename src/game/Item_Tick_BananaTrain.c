@@ -50,7 +50,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled
 extern void SpriteSlot_TickAnim(void *slot);
 extern float Vec3_ToYaw(void *v);
 extern float Mtx44_GetZAxisScale(Mtx44 m);
-static const char sBananaHeadJoint[] = "item_banana_head_joint";
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void SpriteSlot_Container_Free(void *self);
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
@@ -263,7 +262,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             if (ITEM(sub, i) != 0) {
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&ITEM(sub, i)->sprite, 1);
                 if (i != 0) {
-                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, sBananaHeadJoint, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, "item_banana_head_joint", 0x10, 1);
                 }
             }
         }
@@ -293,7 +292,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             for (i = 0; i < 3; i++) {
                 if (ITEM(sub, i) != 0) {
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&ITEM(sub, i)->sprite, 0);
-                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, sBananaHeadJoint, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, "item_banana_head_joint", 0x10, 0);
                     ITEM(sub, i)->sprite.alpha = 1.0f;
                     Mtx_TransposeToMtx44(m, ITEM(sub, i)->sprite.matrix);
                     ITEM(sub, i)->rotation.y = Mtx44_GetYawOfPosZ(m);
