@@ -244,17 +244,10 @@ extern void InterpolationStep(void *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 extern unsigned char IsRaceStarted(void);
 extern int ItemClass_GetFlagByte1(int id);
-extern void ItemEffectBus_ApplyItemConfirm(void *, int);
-extern void ItemEffectBus_ApplyItemEventClear(void *, int);
-extern void ItemEffectBus_ApplyItemEventSet(void *, int, int);
-extern unsigned char ItemEffectBus_ArmTornadoAndQuery(void *bus, int id);
+#include "game/ItemEffectBus.h"
 extern void ItemEffectBus_ClearByTable8(void *, int);
-extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
-extern void ItemEffectBus_OrMask(void *bus, unsigned long long mask);
 extern void ItemEffectBus_RegisterBonkPosition(void *, float, float, float);
 extern void ItemEffectBus_SnapshotAndClearSpawnFlags(void *);
-extern void ItemEffectBus_SnapshotAndFullReset(void *);
-extern void ItemEffectBus_TickTornadoCooldown(void *);
 extern void ItemEffectDamp_TryArm(void *guard, float *vec, int mode, float accel, float scale, float k);
 extern void ItemEffectImpact_TryArm(void *guard, float *vec, float *mtx, int mode);
 extern void ItemEffect_BossGrab(void *guard, float *mtx, void *arg, int param);

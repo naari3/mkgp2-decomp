@@ -340,8 +340,7 @@ extern void KartItem_SetCarObjectField2d4Float(void *car, float value);
 extern double sin(double);
 extern double cos(double);
 extern struct KartDriver *CarObject_GetRenderObj(void *car);
-extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
-void ItemEffectBus_OrMask(void *, unsigned long long);
+#include "game/ItemEffectBus.h"
 }
 
 namespace unit_ExplosionTumble_Init {
@@ -383,7 +382,6 @@ extern "C" int ItemEffect_BossGrab(C7ItemOwners *__restrict owners, const FxMatr
 /* 0x80053168..0x80053290 (was ItemState_InitKeyframeBufferAndArm.c) */
 extern "C" {
 extern struct KartDriver *CarObject_GetRenderObj(void *car);
-extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
 }
 namespace unit_ItemState_InitKeyframeBufferAndArm {
 extern "C" {

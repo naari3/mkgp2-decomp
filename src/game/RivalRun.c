@@ -900,7 +900,7 @@ C_REGION_BEGIN
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
 #endif
 extern unsigned char CarObject_IsAirborne(void *car);
-extern void ItemEffectBus_OrMask(void *bus, unsigned long long mask);
+#include "game/ItemEffectBus.h"
 extern float KartItem_GetCurrentSpeedWithBonus(void *car);
 extern void KartItem_TryArmBoostOnLanding(void *, int);
 extern void RivalRun_RivalTactics(RRRivalAI *self);

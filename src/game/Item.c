@@ -1072,7 +1072,7 @@ typedef struct HitMtx44 { float m[16]; } HitMtx44;
 #include "game/types/HitItem.h"
 extern void ItemHit_Dispatch(ItemObject *item, signed char mode,
 Vec *position, KartDriver *driver);
-extern void ItemEffectBus_OrMask(void *effects, unsigned long long mask);
+#include "game/ItemEffectBus.h"
 extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 extern const Vec g_hitPropagateZero;
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
@@ -2173,7 +2173,6 @@ static inline void SoundMgr_PlaySE_PositionalCopy(int id, Vec pos, int flags)
 }
 
 extern "C" {
-void ItemEffectBus_OrMask(void *, unsigned long long mask);
 void ItemHit_CommonKnockdown(void *owner, int slot);
 signed char ItemClass_GetFlagByte1(int kind);
 void RankLog_OnOpponentDefeated(void *log, int team, int flag);
