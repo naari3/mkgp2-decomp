@@ -5,11 +5,13 @@
  * spark models, confetti, the card prompt (clCpop) and the record panel. */
 #include "game/types/clYTaskInterface.h"
 #include "game/types/VObj.h"
+#include "game/types/VHolder.h"
 #include "game/types/PtrHolder.h"
 #include "game/types/Spark.h"
-#include "game/types/HudResHolder.h"
 
 struct ConfettiField;
+struct HudResSet;
+struct clCSModel;
 
 class clCSResultChallenge : public clCTaskInterface {
 public:
@@ -28,14 +30,13 @@ public:
     Spark sparks[5];
     ConfettiField *confetti;
     clCTaskInterface *counter;
-    HudResHolder step;
+    VHolder<HudResSet> step;
     unsigned char glow;
     clCSResultChallenge(int layer, unsigned char active, int mode, int id);
     virtual ~clCSResultChallenge();
-    virtual void Finish();
+    virtual void Finish() { delete this; }
     virtual void Update();
     virtual void Draw();
-    static clCSResultChallenge *CheckType(clYTaskInterface *);
 };
 
 #endif /* GAME_TYPES_CLCSRESULTCHALLENGE_H */
