@@ -23,11 +23,11 @@ extern "C" {
 extern void *Alloc(unsigned long size);
 extern void DEMOPuts(int x, int y, int color, const char *text);
 extern clSceneInterface *clCSSceneEnding_Create(int arg);
-extern void SpriteHandle_DrawAllLayersThunk2(void);
+#include "game/SpriteHandle.h"
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 extern InputState *g_pInputState;
-extern int g_characterId;
+#include "game/clGame.h"
 }
 
 static inline InputState *input_state(void)

@@ -74,8 +74,6 @@ void BBox_FreeEntries(BBox *o) {
     o->head = 0;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 /* Octree shadow entries: reconstructed from the target and adjacent box methods. */
 extern Vec3 g_bboxOctantDirs[8];
 extern void *Alloc(unsigned int);
@@ -307,4 +305,3 @@ BBox *__ct__4BBoxFv(BBox *box) {
     box->head = 0;
     return box;
 }
-

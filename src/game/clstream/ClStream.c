@@ -38,8 +38,6 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
     return freed;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/clsound/ClSound.h"
 #include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"

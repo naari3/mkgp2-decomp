@@ -33,7 +33,7 @@ extern int Rand_RangeInt(int lo, int hi);
 extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
+#include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeForwardGroundPitch(&pos, a, b, c); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
@@ -42,7 +42,6 @@ static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float a, float
 extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif

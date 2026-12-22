@@ -80,8 +80,6 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 }
 
 /* ---- BombItem.c ---- */
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/types/BombWork.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
@@ -563,4 +561,3 @@ void BombItem_Tick(ItemObject *self)
         self->common.timers[3]--;
     }
 }
-#pragma pop

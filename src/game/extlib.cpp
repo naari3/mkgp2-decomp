@@ -160,7 +160,6 @@ int g_tevKColorIds[4] = { 0, 1, 2, 3 }; /* GX_KCOLOR0..3 */
 
 static const int id2[3] = { 1, 2, 3 }; /* GX_TEVREG0..2 */
 
-#pragma use_lmw_stmw on
 /* Game-side copy of sysdolphin's HSD_TExpSetReg (texp.c), built in extlib.cpp. */
 void GXChannel_PushChannelColors(TECnst *clist)
 {

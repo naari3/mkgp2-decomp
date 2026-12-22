@@ -27,13 +27,7 @@ unsigned char g_allCupsFinalCounted0;
 unsigned char g_allCups3rdCounted0;
 unsigned char g_playSessionActive; /* session active */
 void *g_playStatsClock; /* daily clock */
-extern int g_gameMode;
-extern int g_ccClass;
-extern int g_cupId;
-extern int g_characterId;
-extern int g_reverseRoundFlag;
-extern int g_longRoundFlag;
-extern int g_localPcbRole;
+#include "game/clGame.h"
 
 
 #define PLAYSTATS_INC(field)                       \
@@ -271,8 +265,6 @@ void PlayStats_IncVsPeerCount(void) {
 
 #include "game/types/PlayStats.h"
 
-extern int g_ccClass;
-extern int g_roundIndex;
 
 #define PLAYSTATS_INC(field)                       \
     do {                                           \
@@ -449,7 +441,6 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
 #include "game/types/PlayStats.h"
 
 
-extern int g_gameMode;
 
 int DailyClock_GetCurrentSeconds(void *clock);
 void OperationClock_Commit(void);

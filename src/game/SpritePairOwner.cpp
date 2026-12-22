@@ -64,7 +64,6 @@ void SpritePairOwner_FadeIn(SpritePairOwner *self) {
 }
 }
 
-#pragma use_lmw_stmw on
 SpritePairOwner::~SpritePairOwner() {
     for (int i=0; i<2; ++i) {
         if (sprites[i]) { delete sprites[i]; sprites[i]=0; }

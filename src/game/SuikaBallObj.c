@@ -33,7 +33,6 @@ const Vec3 g_suikaBallZeroMax = { 0.0f, 0.0f, 0.0f };
 const BallProbes g_suikaBallZeroProbesOld = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
 const BallProbes g_suikaBallZeroProbesNew = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
 
-#pragma use_lmw_stmw on
 void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velocity, float radius)
 {
  Mtx kick_rotation;

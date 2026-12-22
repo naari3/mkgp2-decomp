@@ -14,7 +14,7 @@ void operator delete(void *) throw();
 
 extern "C" {
 void ServiceButtonExtra_Set(unsigned char value);
-void SetSyncTarget(int target);
+#include "game/clGame.h"
 void Sci2Card_PrintReceipt_StartFlow(int, int, int);
 }
 

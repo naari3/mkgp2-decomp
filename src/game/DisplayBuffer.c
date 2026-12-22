@@ -17,7 +17,7 @@ BufferEntry g_displayBufferEntries[4];
 BufferLink g_displayBufferLinks[4];
 DisplayBufferState g_displayBufferStates[4];
 }
-extern "C" int GetDisplayBufferIndex(void);
+#include "game/clGame.h"
 
 /* Out of range [0, 3]: the current display buffer. */
 extern "C" int *DisplayBuffer_GetByIndex(int idx) {
@@ -27,7 +27,6 @@ extern "C" int *DisplayBuffer_GetByIndex(int idx) {
     return &g_displayBufferEntries[idx].a;
 }
 
-extern "C" void *GetDisplayContext(int);
 extern "C" void DisplayBuffers_Reset(void) {
     DisplayBufferState *state;
     BufferLink *link;

@@ -1791,7 +1791,7 @@ extern void TexMgr_SetPos(TexMgr *tex, float x, float y);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *list, TexMgr *tex, int flags);
 extern int isJapanese(void);
-extern void SpriteHandle_DrawSingleLayer(int arg);
+#include "game/SpriteHandle.h"
 
 }
 extern "C" int DrawLinkErrorOverlay(void)

@@ -464,7 +464,6 @@ extern "C" void ModelView_Draw(RunnerOwner *o) {
     o->runner->m14();
     HSD_StateInvalidate(-1);
 }
-#pragma use_lmw_stmw on
 extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s) {
     const float *scale = sPumpTrioScale;
     const GtVec *pos = sPumpTrioPos;

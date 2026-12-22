@@ -7,10 +7,7 @@
 #include "game/types/DrawEffect.h"
 #include "game/ItemEffectBusPrivate.h"
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
+#include "game/ItemTracker.h"
 extern void Item_BendVelocityByGroundProbe(void *vel, float *pos, float yaw, float k1, float k2);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
@@ -31,7 +28,7 @@ extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
-extern int g_ccClass;
+#include "game/clGame.h"
 
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void Vec3_Copy(void *dst, void *src);
@@ -273,13 +270,12 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+#include "game/SpriteSlot.h"
 extern void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -357,7 +353,6 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void 
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
-extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 extern void KartBurstShard_SpawnSet(unsigned char *fx);
 extern int KartCharacterParam_GetIdentityIndex(void *kart);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
@@ -390,9 +385,6 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #endif
 extern void Mtx_TransposeToMtx44(void *, void *src);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
-extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
-extern void SpriteSlot_TickAnim(void *slot);
 extern float Mtx44_GetZAxisScale(float m[4][4]);
 
 extern float g_pumpSwingStep; /* swing speed */
@@ -593,7 +585,6 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     }
 }
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Mtx_Copy(void *dst, void *src);
@@ -688,8 +679,6 @@ AnimEntry g_pumpAnimB[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimBCh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void *AnimStatePool_Alloc(void *pool);

@@ -84,8 +84,6 @@ void *Archive_GetCurrent(clRom *self) {
 }
 }
 
-#pragma exceptions on
-
 clRom::~clRom() {
     --g_romActiveCount;
     if (archive != 0) {
@@ -175,8 +173,6 @@ extern "C" void clRom_Release(clRom* self)
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 static inline clRom *FileLoader_Find(const char *name)
 {
     clRom *p;
@@ -265,4 +261,3 @@ extern "C" int Collision_RegisterSpecialFaces(void)
     }
     return count;
 }
-#pragma pop

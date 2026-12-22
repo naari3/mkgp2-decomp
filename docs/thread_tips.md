@@ -4533,6 +4533,23 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
 - A new unit that needs its strings in .rodata gets the flag, not the
   pragma.
 
+## Single `use_lmw_stmw on` / `exceptions on` pragmas became unit flags (12-22)
+
+- 49 units had exactly one `#pragma use_lmw_stmw on` (45) or, in C++
+  units, one `#pragma exceptions on` (5), often with a push/pop pair
+  around it. They now carry `-use_lmw_stmw on` / `-Cpp_exceptions on` in
+  configure.py with identical objects, also where the pragma stood in the
+  middle of a merged unit: no function ahead of it saves enough registers
+  for the setting to show.
+- Tried the same way and left as pragmas because the object changes:
+  MnPromptPair.cpp (exceptions) and PowItem.c (use_lmw_stmw).
+- Not tried: a C unit's `#pragma exceptions on` (the flag is ignored for C,
+  see ShadowTree.c and Tachometer.c above) and units with more than one
+  pragma of a kind, where sections of a merged unit really differ.
+- The test that decides: remove the lines, add the flag, rebuild the one
+  object and compare its hash. A compile error leaves the old object in
+  place and looks like a pass, so the full clean build has to follow.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -5104,3 +5121,47 @@ Before landing a header change, unpack the headers
 `python3 -I tools/fetch_msl.py`), rerun configure, and check that
 `ninja -t targets all | grep clFlowCard.o` lists the unit. Draw2D.h broke
 main this way (fixed by 9498af9a3).
+
+## Literal pools outside the card code (lane 2, 12-22)
+
+- clEnemyRunInterface .sdata2 0x806DA428..0x806DA550 (not landed): the pool
+  ORDER can be matched. The target has `1.0f, 0.5, 3.0` right after
+  EnemyRun_PickRunChance's 60.0f, long before the first function that uses
+  them. Two plain `static` (not inline) helpers defined between
+  PhysicsState_RenewLine and EnemyRun_PickRunChance give exactly that:
+  `static float MovementLength(const CollisionVec &)` (the frsqrte loop) and,
+  defined after it, `static float MovementInverse(float length) { return
+  1.0f / length; }`, called as `MovementInverse(MovementLength(delta))` in
+  KartPhysics_ApplyMovementForce. Under `-inline deferred` each is still
+  compiled at its own source position (its literals are pooled there) and
+  auto-inlined into the callers; mwld strips the unused local copies. One
+  helper `1.0f / MovementLength(v)` pools 0.5/3.0 BEFORE 1.0 (the inlined
+  call's literals are created first), so the reciprocal must be its own
+  function. The globals take `float g = Tuned(1000000.0f)` with
+  `static inline float Tuned(float v) { return v; }` to stay dynamic (.sbss).
+- What blocks it is code: with literals, KartPhysics_GroundedMovement (the
+  `45.0f` clamp of the bend angle, and `savedStep != 0.0f`),
+  KartPhysics_UpdateSmoothing and the volatile stack slots of
+  ApplyMovementForce colour differently. A literal is a frontend
+  `createfloatconstant` temp, numbered before every backend temp, while the
+  old extern label was a codegen load (docs/mwcc_internals.md, "Vreg
+  numbering"). Swapping the comparison, `?:`, a local holding the limit and
+  `x >= 45.0f` change nothing. own_pool's automatic run also fails here,
+  because the old source aliased the labels through a `#define` in a shared
+  private header.
+- clEnemyHitPosture .sdata2 0x806DA2D0..0x806DA388 (landed): every label is a
+  literal; the __sinit tuning globals are `extern const float g = Tuned(x)`
+  (`static inline float Tuned(float v) { return v; }`), which keeps them
+  dynamic (.sbss) with their loads in first-use order, instead of the old
+  `*(const float *)&lbl_` reads. The weak `std::deque<DriveStep>::
+  default_bufsize_s` (0x40 at 0x806DA360) is first defined here, so the
+  target keeps it in this pool: `OWN_POOL_DROP_WEAK=1
+  OWN_POOL_KEEP_WEAK=default_bufsize_s tools/own_pool_manual.py ...`.
+- Turning labels into literals renumbers every later `@N` of the TU (each
+  literal takes a number), so ALL the TU's `@N` keys in
+  tools/extab_user_renames.json go stale, not only the extab ones that
+  tools/extab_renumber.py checks: here `"@3114": "extern:lbl_802E98BC"` came
+  to name the deque ctor's extab entry, its extabindex entry vanished and
+  extab came out 0x20 short. Use tools/at_label_remap.py (snapshot before the
+  edit), or map each `@N` of the HEAD raw object to the new raw object by
+  (section, offset, size) and rename the keys as a text edit.

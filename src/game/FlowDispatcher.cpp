@@ -295,7 +295,7 @@ void GXDrawDone();
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
 void Timer_Decrement();
-void PCBComm_Process(int, int);
+#include "game/PCBCheck.h"
 void Frame_PostDrawOverlay();
 void Frame_UpdatePerFrameState();
 unsigned char ServiceButton_Handler();
@@ -310,7 +310,7 @@ unsigned char StrPcb_GetCommErrorFlag(void *);
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void CreditHud_Draw(CreditHud *);
-void SpriteHandle_DrawSingleLayer(int);
+#include "game/SpriteHandle.h"
 void Game_Shutdown();
 }
 #include "game/types/clInputInterface.h"

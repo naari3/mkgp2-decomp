@@ -417,9 +417,6 @@ extern "C" Outer *clModelMgr_Delete(Outer *self, short flag) {
     return self;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
-
 inline clModel::~clModel() {
     if (next) delete next;
 }

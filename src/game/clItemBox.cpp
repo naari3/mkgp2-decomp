@@ -239,7 +239,7 @@ void clItemBox::Draw()
 
 extern "C" {
 extern float HSD_Randf(void);
-extern float Saturate_Double(float v, float lo, float hi);
+#include "game/StrPcbDevice.h"
 }
 
 static inline void DebrisBurst_Burst(DebrisBurst *debris, const Vec3f *pos, float dx, float dy, float dz)
@@ -370,7 +370,6 @@ BoxParticle::BoxParticle() : age(0.0f)
 
 extern "C" {
 float HSD_Randf(void);
-float Saturate_Double(float, float, float);
 }
 
 struct SpawnVec {
@@ -484,8 +483,6 @@ static inline void SetTranslation(Matrix *m, float x, float y, float z)
     m->v[12] = x; m->v[13] = y; m->v[14] = z;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 extern "C" void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
 {
     float transform[3][4];
@@ -500,7 +497,6 @@ extern "C" void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
     Mtx4x4_TransposeTo4x3(&m, transform);
     GXChannel_PushTransform(g_itemBoxDebrisChannel, transform);
 }
-#pragma pop
 
 extern "C" int clItemBoxResponder_DrawDebris(DebrisBurst *self)
 {

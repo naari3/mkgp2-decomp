@@ -139,7 +139,7 @@ float SB_Radians(float degrees) {
 #include "game/types/ShadowBillboard.h"
 
 
-float Saturate_Double(float v, float lo, float hi);
+#include "game/StrPcbDevice.h"
 void Mtx34_Orthonormalize(float (*m)[4]);
 
 static inline void CopyPosition(Vec3f *dst, const Vec3f *src)
@@ -179,7 +179,6 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 
 #include "game/types/ShadowBillboardSrc.h"
 
-float Saturate_Double(float v, float lo, float hi);
 void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *scene, Vec3f *out);
 
@@ -527,8 +526,6 @@ float SB_FadeAngle(float t) {
 }
 
 #pragma exceptions on
-#pragma push
-#pragma use_lmw_stmw on
 
 void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj) {
     float d;
@@ -772,7 +769,6 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
     }
 }
 
-#pragma pop
 #pragma exceptions reset
 
 #pragma exceptions on
@@ -1088,4 +1084,3 @@ C_REGION_END
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
-

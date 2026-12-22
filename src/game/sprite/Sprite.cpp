@@ -156,9 +156,6 @@ int SpriteAnimData_Free(SpriteAnimData *d);
 int SpriteAnimData_Preload(SpriteAnimData *d);
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params);
 
-#pragma push
-#pragma use_lmw_stmw on
-
 static inline float SpriteAnim_Cos(float angle) { return (float)cos(angle); }
 
 static inline float SpriteAnim_Sin(float angle) { return (float)sin(angle); }

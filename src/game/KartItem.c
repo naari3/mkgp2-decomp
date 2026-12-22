@@ -2622,7 +2622,7 @@ void Update__9clMslDispFv(void *);
 void Update__9clRubDispFv(void *);
 void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
-extern float g_kartSteerStep;
+#include "game/KartJointData.h"
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
 static inline unsigned char MatrixDirty(HSD_JObj *joint) {
@@ -2964,8 +2964,6 @@ return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 
 /* ==== game/KartDriver_Init.c (0x80044578) ==== */
 
-#pragma use_lmw_stmw on
-
 #include "game/types/KartDriver.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/CharacterEntry.h"
@@ -2973,7 +2971,6 @@ return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 extern "C" {
 extern int g_cupId,g_roundIndex; 
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
-extern const char *chara_mario_hand_fin_joint[];
 int HeapStats_DumpForTag(const char *,int);
 KartModelFiles *GetKartModelNameEntry(int,int);
 CharacterEntry *GetCharacterDataEntry(int);
@@ -2987,12 +2984,7 @@ int clNormal3D_SetScale(clNormal3D*,float,clNormal3D*,float,float,float);
 }
 extern "C"{
 extern int g_kartStartSlot; extern void *g_raceCamera;
-extern const char *chara_mario_hand_goo_joint[];
-extern const char *chara_mario_hand_pa_joint[];
 extern const char *chara_mario_head_null_joint[];
-extern const char *chara_mario_r_hand_null_joint[];
-extern const char *mario_cart_body_joint[];
-extern const char *mario_cart_engine_joint[];
 extern const char *mario_cart_ground_fl_joint[];
 extern const char *mario_cart_ground_fr_joint[];
 extern const char *mario_cart_ground_rl_joint[];
@@ -3002,10 +2994,6 @@ extern const char *mario_cart_muffler_l_joint[];
 extern const char *mario_cart_muffler_r_joint[];
 extern const char *mario_cart_position_joint[];
 extern const char *mario_cart_teresa_null_joint[];
-extern const char *mario_cart_tire_fl_joint[];
-extern const char *mario_cart_tire_fr_joint[];
-extern const char *mario_cart_tire_rl_joint[];
-extern const char *mario_cart_tire_rr_joint[];
 
 }
 extern "C"int KartDriver_Init(KartDriver *self,int id,int characterId,void *matrix,int slot,int unused,int mode) {

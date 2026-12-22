@@ -54,13 +54,9 @@ struct CarObject; struct LakituStart; struct CourseEnvironment; struct clCamera;
 
 extern "C" {
 
-extern int g_characterId;
-extern unsigned char g_lakituStartAnimDone;
-extern void *g_raceCamera;
-extern unsigned char g_raceEnded;
+#include "game/clGame.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern int g_pcbSlotMode;
 
 void DrawManager_GetOrCreate(void);
 void SetResourceLoadingFlag(int on);
@@ -85,7 +81,7 @@ void HUD_RegisterOverlay(void *hud, int id, int arg);
 void SetCourseScene3D(void *scene);
 void PreloadEffectResources(int id);
 void NokoNoko_Init(float speed);
-void PreloadResource(int id);
+#include "game/SpriteHandle.h"
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 void *Archive_GetRootJObj(void *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
@@ -107,7 +103,6 @@ void clDrawMan_Buckets_Reset(void *dm);
 void clDrawMan_EndFrame_NoOp(void *dm);
 void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
-void SpriteHandle_DrawSingleLayer(int arg);
 void SceneFog_Apply(void);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
@@ -122,7 +117,6 @@ void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void clRom_PurgeAll(void);
 void __dt__7clCGameFv(void *self, int del);
-void SpriteHandle_ResetAll(void);
 void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
@@ -239,7 +233,6 @@ struct IconSet {
 };
 
 extern "C" {
-extern unsigned char g_autoAccelerate;
 Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();
@@ -266,7 +259,6 @@ void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void NokoNoko_UpdateAll();
 int NokoNoko_CountDefeated();
-void ResCtrl_Clear(ResCtrl *);
 void NokoNoko_StopAllAlive();
 unsigned char NokoNoko_FindNearest(NkVec *pos, NkVec *out);
 void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
@@ -288,7 +280,6 @@ void HudManager_SetSpeedPercent(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
-void SpriteHandle_DrawOnce(ResCtrl *, int);
 void TransitionEffect_Tick(void *);
 int *NokoNokoChallenge_GetCoinDivisor();
 void SetCoinCount(int);

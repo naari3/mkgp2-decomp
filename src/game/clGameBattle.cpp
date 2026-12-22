@@ -226,7 +226,7 @@ void CourseBgm_Load();
 void PreloadEffectResources(int);
 void PreloadItemResources(int);
 int Item_GetResourceId(int);
-void PreloadResource(int);
+#include "game/SpriteHandle.h"
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
 int* AI_GetItemList(void*, int, int, int, int);

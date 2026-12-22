@@ -451,8 +451,6 @@ int NamCam_GetImageBlocking(char *buffer, int size)
     return n;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, void *tileU, void *tileV,
                                   signed char type, unsigned long width, unsigned long height,
                                   unsigned char alpha)
@@ -503,7 +501,6 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
     OSFreeToHeap(__OSCurrHeap, work);
     return 1;
 }
-#pragma pop
 
 int NamCam_LoadImage(void *imageData, int imageId, void *pParams) {
     return Asset_LoadAndDecompressByType((unsigned char *)imageData, pParams, (void *)imageId, 0, 0, 3, 0, 0, 0xFF);

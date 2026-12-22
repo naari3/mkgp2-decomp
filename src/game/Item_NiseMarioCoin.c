@@ -40,8 +40,6 @@ static inline float Bob(BobItemWork *w)
     return 5.0f + 5.0f * s;
 }
 
-#pragma use_lmw_stmw on
-
 static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub)
 {
     float s;
@@ -355,4 +353,3 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[2]);
     ItemObject_TickTimer(&sub->timers[3]);
 }
-

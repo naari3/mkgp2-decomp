@@ -83,7 +83,7 @@ unsigned char Sci2Card_IsIdleOrExhausted(void *);
 void AcLib_DisableCoinInput();
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
-extern int g_currentSceneState;
+#include "game/clGame.h"
 void PcbComm_Shutdown();
 void FreeMediaBuffers();
 void Sci2Card_Shutdown();
@@ -103,7 +103,7 @@ void BootPCBCheck_Init();
 void BootPCBCheck_Display();
 unsigned char BootPCBCheck_Poll();
 void Timer_Decrement();
-void PCBComm_Process(int,int);
+#include "game/PCBCheck.h"
 int BootNotice_CheckEnterCondition();
 void SetSyncTarget(int);
 void DisplayContext_Flush(void *);

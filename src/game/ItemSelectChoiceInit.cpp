@@ -2,8 +2,7 @@
 extern "C" {
 extern const int g_itemGridIds[6][10];
 const char *Item_GetLocalizedAsset(int, int);
-void TexMgr_SetTexture(TextManager *, const char *, ...);
-void TexMgr_Apply(TextManager *);
+#include "game/TextRenderer_Draw.h"
 }
 static inline int ChoiceCharacter() {
     int character = g_characterId;

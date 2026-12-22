@@ -13,7 +13,8 @@ file, adds the unit's `.sdata2` line to splits.txt and drops the unit's
 (shows a split that ends inside a symbol), tools/extab_renumber.py --write
 for the unit, and a clean build. OWN_POOL_DROP_WEAK=1 leaves the unit's
 weak .sdata2 objects out of the comparison (the linker drops the copies
-after the first unit's).
+after the first unit's); OWN_POOL_KEEP_WEAK=name,... keeps the named
+ones this unit defines first.
 """
 import os
 import sys
@@ -43,10 +44,15 @@ def main():
         import subprocess
         out = subprocess.run(['build/binutils/powerpc-eabi-objdump', '-t', obj],
                              capture_output=True, text=True).stdout
+        # OWN_POOL_KEEP_WEAK=name1,name2 keeps the weak objects whose name
+        # contains one of the words: this unit is their first definition, so
+        # the target keeps them here (a std::deque's default_bufsize_s)
+        keep = [k for k in os.environ.get('OWN_POOL_KEEP_WEAK', '').split(',') if k]
         weak = []
         for line in out.split('\n'):
             f = line.split()
-            if len(f) >= 6 and f[1] == 'w' and f[2] == 'O' and f[3] == '.sdata2':
+            if len(f) >= 6 and f[1] == 'w' and f[2] == 'O' and f[3] == '.sdata2' \
+                    and not any(k in f[-1] for k in keep):
                 weak.append((int(f[0], 16), int(f[4], 16)))
         for off, size in sorted(weak, reverse=True):
             got = got[:off] + got[off + size:]

@@ -320,7 +320,7 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern float Vec3_ToPitch(void *v);
 extern float Vec3_ToYaw(void *v);
 
-extern int g_ccClass;
+#include "game/clGame.h"
 /* The joints each variant shows and hides: the two banana bodies and the
  * hit joint (.data). */
 char g_bananaTripleJointNames[5][3][0x40] = {
@@ -344,7 +344,6 @@ static inline void BananaTriple_SetIdleAnim(ItemObject *self)
     }
 }
 
-#pragma use_lmw_stmw on
 void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
 {
     Vec n;
@@ -706,4 +705,3 @@ void BananaTriple_Dispatch_32to36(Item *item)
     if (state->timerC) state->timerC--;
     if (state->timer10) state->timer10--;
 }
-

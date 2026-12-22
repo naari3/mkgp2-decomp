@@ -28,19 +28,15 @@
 #include "game/C7ItemCtorPrivate.h"
 
 extern "C" {
-float Saturate_Double(float v, float lo, float hi);
-unsigned char CarObject_IsAirborne(void *kart);
+#include "game/StrPcbDevice.h"
+#include "game/auto_ONKARTHIT_block.h"
 unsigned char KartItem_GetCarObjectState_2bc(void *kart);
 void KartItem_SetCarObjectField2d4Float(void *kart, float v);
-void KartItem_SetCarObjectField1c8Float(void *kart, float v);
 void KartItem_SetCarVelocityVec3(void *kart, void *v);
 void KartItem_StopCarObjectSE(void *kart, float v);
-void CarObject_SetMatrix(void *kart, void *mtx);
 void CarObject_SetRotation(void *kart, void *mtx);
-void KartItem_TryArmBoostOnLanding(void *kart, int arg);
 unsigned char SpecialFaceMesh_RaycastThunk(void *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
 extern void *g_specialFaceMesh;
-void CarObject_SetPosition(void *kart, void *pos);
 double cos(double);
 double sin(double);
 }
@@ -115,7 +111,6 @@ static inline void FxSetTrans(FxMatrix *m, float x, float y, float z) {
 }
 
 extern "C" {
-unsigned char CarObject_IsAirborne(void *kart);
 unsigned char KartItem_GetCarObjectState_2bc(void *kart);
 }
 
@@ -339,9 +334,7 @@ extern "C" {
 extern void KartItem_SetCarObjectField2d4Float(void *car, float value);
 extern double sin(double);
 extern double cos(double);
-extern struct KartDriver *CarObject_GetRenderObj(void *car);
-extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
-void ItemEffectBus_OrMask(void *, unsigned long long);
+#include "game/ItemEffectBus.h"
 }
 
 namespace unit_ExplosionTumble_Init {
@@ -382,8 +375,6 @@ extern "C" int ItemEffect_BossGrab(C7ItemOwners *__restrict owners, const FxMatr
 
 /* 0x80053168..0x80053290 (was ItemState_InitKeyframeBufferAndArm.c) */
 extern "C" {
-extern struct KartDriver *CarObject_GetRenderObj(void *car);
-extern void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
 }
 namespace unit_ItemState_InitKeyframeBufferAndArm {
 extern "C" {
