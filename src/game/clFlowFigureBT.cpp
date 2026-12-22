@@ -27,9 +27,6 @@ void SetRumbleMode(int a, int b, int c);
 void RumbleUpdate(void);
 void InitRumbleController(int arg);
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
-signed char PcbSync_AnyPeerAtState5(void);
-int CountPeersInBattleWithRole(int role);
-float PcbSyncTable_GetMyValue(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
@@ -54,6 +51,7 @@ void Sprite_Destroy(Sprite *sprite, int del);
 }
 
 #include "game/types/clFlowFigureBT.h"
+#include "game/PCBCheck.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {

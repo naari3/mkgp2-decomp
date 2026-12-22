@@ -35,7 +35,6 @@ extern int g_reverseRoundFlag;
 extern int g_longRoundFlag;
 extern int g_localPcbRole;
 
-int CountPeersWithRole(int role);
 
 #define PLAYSTATS_INC(field)                       \
     do {                                           \
@@ -659,6 +658,7 @@ void PlayStats_ShutdownStub(void) {
 
 /* ---- PlayStats_LoadOrInitForBoot.c ---- */
 #include "game/types/BackupData.h"
+#include "game/PCBCheck.h"
 extern BackupData g_backupData;
 extern char g_operationClock[];
 extern unsigned char ServiceButtonExtra_Get(void);
