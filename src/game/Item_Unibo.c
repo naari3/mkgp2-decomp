@@ -140,7 +140,6 @@ void Item_Tick_UniboAttached(ItemObject *self)
     ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
-extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 
 void Item_Tick_Unibo(ItemObject *self)
 {

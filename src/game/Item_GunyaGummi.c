@@ -455,12 +455,9 @@ extern void AnimState_Step(void *anim);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern void Item_InitLaunchFromKart(float speed, float b, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 extern void Matrix4_Multiply(Mtx44 a, Mtx44 b, Mtx44 out);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *joint);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *sprite, int anim, float frame);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *sprite, int enable);
 
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
 {

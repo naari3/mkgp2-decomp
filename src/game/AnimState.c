@@ -45,10 +45,6 @@ void AnimState_SetEnabledTimers(AnimState *self, float t)
 }
 
 /* ---- AnimState.c ---- */
-#pragma push
-#pragma exceptions on
-#pragma use_lmw_stmw on
-#pragma auto_inline off
 #include "game/AnimState_Step_private.h"
 #include "game/types/Vec.h"
 #include "game/types/AnimEntry.h"
@@ -478,4 +474,3 @@ void AnimStatePool_ZeroInit(void) {
     g_animStatePool[31] = 0;
 }
 C_REGION_END
-#pragma pop

@@ -4229,6 +4229,45 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
     CGameCoin.hpp rebuild and compare, and remap by (section, size) with
     `objdump -t build/own_pool/game__<unit>.o`.
 
+## Inlining pragmas that are a unit setting; thunk and __sinit behind a header function (12-22)
+
+- A pragma that only covers part of a file is a unit flag when the whole
+  object stays the same with the flag instead. Measured by hashing the
+  compiled object (`/tmp`-style variant compile, same source lines blanked):
+  `-inline noauto` replaces `#pragma auto_inline off` in AnimState.c,
+  ShadowTree.c, PlayerData.c and Tachometer.c, and `#pragma dont_inline on`
+  in Sci2Card.cpp. AnimState.c also takes `-Cpp_exceptions on` and
+  `-use_lmw_stmw on` as flags (the six functions in front of the old
+  `#pragma push` are frameless and get no table either way).
+- Compare the whole object, not the per-function diff: a variant that emits
+  one more weak function or loses one looks the same function by function.
+  BattleContinueScene.cpp without its pragma and clItemBoxManager.cpp with
+  `deferred,noauto` passed the per-function check and failed the link.
+- Not replaced by `-inline noauto` (object changes): NamCamFlow.cpp,
+  clFlowItem.cpp, clMnYesNoWindow.cpp, clInputJAMMA.cpp, clPCGrass.cpp,
+  clCSSceneAttract.cpp, ContinueScene.cpp. ShadowTree.c and Tachometer.c
+  keep `#pragma exceptions on`: `-Cpp_exceptions on` for the unit changes
+  the object.
+- HudFlow / HudResultFlow / HudAlternate and clGame.c have the same open
+  question. With `-sym on`, Destroy written in the class body (Hud) or the
+  generic `~teSingleton` of the header (clGame.c) gives the target's extab
+  order and the function's place in .text without any order entry. What is
+  left is one item the compiler writes at the end of the unit: the `@8@`
+  destructor thunk (Hud) and `__sinit_clGame_c`. Both go to the section of
+  the function generated last (clEnemyThink.cpp shows the rule: its
+  constructor is generated last, the AIOwn destructors it names follow, and
+  `__sinit` sits behind them in AIOwn.h's section). In the target they sit
+  behind the header function, although that function is generated early
+  (first in Hud, before RaceContext_EnsureSingleton in clGame.c). No
+  compiler from 1.0 to 2.7 puts the thunk there, 3.0 does but compiles
+  Destroy differently; `-sym full`, `-g` and the dwarf settings change
+  nothing. So the original generated something from a header last that the
+  link dropped. Ruled out: clGameOver (a unit of its own in front, and only
+  these three units create one), anything named by the constructor
+  (clResultType02's names only the base constructor and its table).
+  `~clSceneInterface` (weak, kept at 0x8007D0D4) is the candidate with the
+  right properties, but nothing in these units names it or the weak table.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

@@ -57,7 +57,6 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, float *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void RaceVoice_OnItemMove(float *pos);
 extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void RaceVoice_OnItemResult3(void *driver, void *target);
@@ -69,7 +68,6 @@ extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *s
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
 extern void ShellPile_Spawn(void *self, void *sub);
 extern void SpriteSlot_Container_Free(void *self);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int visible);
 extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
 extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
 

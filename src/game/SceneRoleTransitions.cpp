@@ -11,7 +11,6 @@ void card_force_backup_now();
 void CardSession_AbortForService();
 void *ItemDisplay_GetOrCreate();
 void ItemDisplay_Hide(void *);
-void ReleaseResource(int);
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 clSceneInterface *clCSSceneNextRaceBT_Create();

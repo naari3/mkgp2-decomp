@@ -68,7 +68,6 @@ void CourseEnvironment_RenderObjects_Timed(void*);
 void CoinRows_DrawTimed();
 void clItemBoxManager_Draw(void*);
 void Subsystem36c_DispatchPass2_Timed(void*);
-void ItemObjectManager_Render();
 void DrawEffect_TickAndCull();
 void clDrawMan_EndFrame_NoOp(void*);
 void clDrawMan_Buckets_Dispatch(void*);
@@ -91,7 +90,6 @@ void CarObject_FrameUpdate(void *, int);
 void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
 void KartMovement_SetSpeedScale(void *, float);
 KartDriver *CarObject_GetRenderObj(void *);
-void *KartDriver_GetKartRootMtx(void *);
 void ChallengeGoalCamera_Update(void *, void *, void *);
 void Fog_UpdateFromCourseScene3D();
 void LakituStart_UpdateCountdown(void *);
@@ -101,7 +99,6 @@ void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_GetInterest(void *, Vec3 *);
-void ItemObjectManager_Update();
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
 #else

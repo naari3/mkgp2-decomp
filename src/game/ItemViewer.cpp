@@ -36,10 +36,7 @@ float g_itemViewerColorB = 0.0f;
 ShowXform *Item_GetDisplayXform(int item);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
-const char *Item_GetLocalizedName(int item);
 void DebugPrintf(const char *fmt, ...);
-void SpriteHandle_DrawOnce(ResCtrl *rc, int a);
-void SpriteHandle_DrawSingleLayer(int mode);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *ctx, TextManager *text, int a);
 }

@@ -5,7 +5,6 @@
 #include "game/types/clMslDisp.h"
 #include "game/SpriteHandle.h"
 
-extern "C" void ReleaseResource(int);
 
 void clMslDisp::Draw() {
 }

@@ -104,7 +104,6 @@ extern void DrawEffect_Free(void *effect);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void ItemEffectBus_OrMask(void *bus, ItemEffectMask mask);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern void *KartDriver_GetKartRootMtx(void *driver);
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Mtx44_GetTranslation_RowMajor(void *, void *mtx);
 extern int SoundMgr_CountActiveSEInstances(int se);

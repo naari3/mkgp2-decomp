@@ -29,7 +29,6 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(void *item, float scalar);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
 #ifdef __MWERKS__
 extern int Item_OrbitAnchorKart(float k1, float k2, void *self, float *offset, int timer);

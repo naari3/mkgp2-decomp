@@ -110,7 +110,6 @@ void ShadowTree_Free(HSD_JObj *, unsigned char);
 void HSD_JObjUnref(HSD_JObj *);
 }
 
-#pragma auto_inline off
 
 extern "C" {
 
