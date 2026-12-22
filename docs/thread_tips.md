@@ -3874,9 +3874,15 @@ means one file:
     A block-scope `extern` inside the function that uses it keeps .rodata.
   - A literal can change the FPR allocation against the old extern load:
     `float behind = 195.0f;` locals gave back clCamera's registers.
-  - The rest of the shared labels are named globals (g_hudPartMask*,
-    g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames) or the
-    CardRW_ErrorDisplay 1.0 already noted: no join from those.
+- CardCreate_Page.cpp now starts with CardRW_ErrorDisplay (its 1.0f at
+  0x806D2D44 and its strings in the file's .rodata block). It matched under
+  the file's flags. Its block goes after the pool (data2c) definitions, so
+  that its use of lbl_8030E598 does not come before the definition (the
+  .data rule above; not tried the other way). The @N keys moved by place with extab +8 and
+  extabindex +12 (the new entry in front).
+- The rest of the shared labels are named globals (g_hudPartMask*,
+  g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames): no join from
+  those.
 
 
 ## Class names left in a string pool: three real causes (12-22)

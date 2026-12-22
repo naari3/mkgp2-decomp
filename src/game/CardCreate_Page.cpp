@@ -1,5 +1,7 @@
 #include "game/types/bitfields.h"
-/* 13 TUs merged by tools/merge_tus.py, .text 0x800668fc..0x8006b32c.
+/* 13 TUs merged by tools/merge_tus.py, .text 0x800668fc..0x8006b32c; CardRW_ErrorDisplay
+ * (0x80066350) joined in front 12-22: it reads this file's .rodata block and
+ * its 1.0f (0x806D2D44) from the same .sdata2 pool.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== pool (tools/data2c.py) ==== */
@@ -1479,6 +1481,142 @@ struct RenewStep g_renewSteps[16] = {
 };
 C_REGION_END
 
+/* ==== game/CardRW_ErrorDisplay.c (0x80066350) ==== */
+#pragma cplusplus on
+
+extern "C" {
+void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
+extern const char lbl_806D2D48[4];
+extern const char lbl_806D2D4C[4];
+extern const char lbl_806D2D50[4];
+extern const char lbl_806D2D54[4];
+extern const char lbl_806D2D58[4];
+
+unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
+                                  unsigned char retry, unsigned char recover)
+{
+    const char *strings = lbl_8030E598;
+    int error = self->error;
+    if (error == 1) return 0;
+    if (self->text == 0) return 1;
+    if (error == 101) {
+        if (draw) {
+            DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D48);
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1b6c);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    if (error == 102) {
+        if (draw) {
+            DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D4C);
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1b9c);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    if (error == 104 || error == 100) {
+        if (draw) {
+            DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D50);
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1bb8);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    if (error == 105) {
+        if (draw) {
+            DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D54);
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1bd0);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    if (error == 106) {
+        if (draw) {
+            DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D58);
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1be8);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    if (error == 2) {
+        if (draw) {
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c00);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    if (error == 6) {
+        if (draw) {
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c14);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    if (error == 7) {
+        if (draw) {
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c24);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    if (retry && error == 103) {
+        if (draw) {
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c34);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1c58);
+            }
+        }
+        return 1;
+    }
+    if (retry && error == 5) {
+        if (draw) {
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c34);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1c58);
+            }
+        }
+        return 1;
+    }
+    if (retry && recover && error == 4) {
+        if (draw) {
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c34);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1c58);
+            }
+        }
+        return 1;
+    }
+    if (error == 255) {
+        if (draw) {
+            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c6c);
+            if (self->blink <= 30) {
+                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+}
+#pragma cplusplus off
+
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
 C_REGION_BEGIN
 int BackupMemoryInitialize_Page(TestPage *, int, int);
@@ -2882,7 +3020,6 @@ extern PlayerData g_playerData;
 
 
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
@@ -3057,7 +3194,6 @@ extern "C"{
 
 extern char lbl_806D2DB4[5];
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 void *Sci2Card_Singleton_Get();
 void Sci2Card_SendCmdRetry(void *, int);
 unsigned char Sci2Card_IsIdleOrExhausted(void *);
@@ -3195,7 +3331,6 @@ extern "C"{
 
 
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
@@ -3355,7 +3490,6 @@ extern "C"{
 
 
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
@@ -3533,7 +3667,6 @@ unsigned char Sci2Card_IsStatus3Five(void *card);
 int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
 void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned char *b, unsigned char *c);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 static inline unsigned char CardDataTransfer_IsError(TestPage *self)
@@ -3800,7 +3933,6 @@ unsigned char Sci2Card_IsStatus3Five(void *card);
 int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
 void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned char *b, unsigned char *c);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 static inline unsigned char CardDataCheck_IsError(TestPage *self)
@@ -4009,7 +4141,6 @@ extern "C"{
 
 
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
@@ -4137,7 +4268,6 @@ extern "C"{
 
 
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
@@ -4280,7 +4410,6 @@ extern "C"{
 
 void Backup_PublishShadowCopy_Inline();
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
@@ -4385,7 +4514,7 @@ unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
 DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
 }
-if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
+if (!CardRW_ErrorDisplay((TestPage *)self, 1, 1, 0) && self->text != 0) {
 switch (self->step) {
 case 1: case 2:
 DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x23a0);
@@ -4424,7 +4553,6 @@ extern "C"{
 void Backup_PublishShadowCopy();
 void Backup_PublishShadowCopy_Inline();
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 int Sci2Card_GetPrintErrorCode();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
@@ -4538,7 +4666,6 @@ int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_BeginSpace(void);
 unsigned char Sci2Card_WaitPingStatus(void);
 unsigned char Sci2Card_IsCardInReader(void);
-unsigned char CardRW_ErrorDisplay(void *, int, int, int);
 void UI_PageDispatcher_p23(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
 {

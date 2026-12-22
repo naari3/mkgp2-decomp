@@ -511,15 +511,10 @@ game/SceneDrawList.cpp:
 	.sdata      start:0x806CEF20 end:0x806CEF28
 	.sbss       start:0x806D10F0 end:0x806D1100
 
-game/CardRW_ErrorDisplay.c:
-	extab       start:0x800080F0 end:0x800080F8
-	extabindex  start:0x80020FCC end:0x80020FD8
-	.text       start:0x80066350 end:0x800668FC
-
 game/CardCreate_Page.cpp:
-	extab       start:0x800080F8 end:0x800082A0
-	extabindex  start:0x80020FD8 end:0x800211B8
-	.text       start:0x800668FC end:0x80073E20
+	extab       start:0x800080F0 end:0x800082A0
+	extabindex  start:0x80020FCC end:0x800211B8
+	.text       start:0x80066350 end:0x80073E20
 	.rodata     start:0x8030E598 end:0x80310DB8
 	.data       start:0x803FBF80 end:0x803FDF28
 	.sdata      start:0x806CEF28 end:0x806CEF58
