@@ -13,9 +13,7 @@ extern const char *g_homingMarkerTextures[2];
 /* The homing marker .rodata 0x8036E8B0..0x8036E978 (texture names, slot
    table, colors, wobble offsets; the zero initializer of the screen position
    follows from HomingTarget_Update). */
-extern const char kHomingTargetTpl[0x14] = "homing_target.tpl";
-extern const char kTargetLineTpl[0x10] = "target_line.tpl";
-extern "C" const char *g_homingMarkerTextures[2] = { kHomingTargetTpl, kTargetLineTpl };
+extern "C" const char *g_homingMarkerTextures[2] = { "homing_target.tpl", "target_line.tpl" };
 extern const SlotDesc kMarkerSlots[4] = {
     {{1.0f, 1.0f, 78.0f, 78.0f}, 0},
     {{80.0f, 1.0f, 113.0f, 113.0f}, 0},
