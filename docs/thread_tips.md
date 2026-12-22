@@ -5265,7 +5265,8 @@ main this way (fixed by 9498af9a3).
   to name the deque ctor's extab entry, its extabindex entry vanished and
   extab came out 0x20 short. Use tools/at_label_remap.py (snapshot before the
   edit), or map each `@N` of the HEAD raw object to the new raw object by
-  (section, offset, size) and rename the keys as a text edit.
+  (section, offset, size) and rename the keys as a text edit
+  (tools/rename_keys_by_place.py prints that map from two raw objects).
 - clCGameMR .sdata2 0x806D7278..0x806D7300 (landed): the pool starts with
   the RTTI name "clCGame" (0x806D7278), which other units' type_info in
   autodata .sdata read, so its `@N` key becomes `global:lbl_806D7278`
@@ -5305,3 +5306,9 @@ main this way (fixed by 9498af9a3).
   the END of the file. File-scope data is placed at parse time, after the
   tables' strings; a definition visible before a use (FlowPanel_Open) folds
   that use into a second literal.
+- DisplayContext .sdata2 0x806DA268..0x806DA290 (not landed, 4 labels): with
+  prototypes for C_MTXOrtho/GXSetViewport (the implicit declarations pass
+  doubles) the floats match, but the target pools the unsigned int-to-float
+  double, then the signed one, then 0.0f, while TextRenderer_DrawEntry uses
+  them signed, 0.0f, unsigned (code and source order alike); the compile
+  gives 0.0f first. Not solved.
