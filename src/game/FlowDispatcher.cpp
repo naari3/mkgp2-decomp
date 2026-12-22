@@ -38,9 +38,8 @@ static const float sSpeedCurves[255] = {
     83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
 };
-extern const char g_buildStamp[] = "BUILD Feb  6 2007 : 08:25:20";
 extern const char *const lbl_806D2260;
-const char *const lbl_806D2260 = g_buildStamp;
+const char *const lbl_806D2260 = "BUILD Feb  6 2007 : 08:25:20";
 extern "C" const char lbl_806D2264[] = "";
 extern const char kFlowDebugText[380] =
     "application\n\0\0\0\0"

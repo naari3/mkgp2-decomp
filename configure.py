@@ -551,7 +551,7 @@ config.libs = [
             # + tools/postprocess_extab_user.py rename). The extab_padding
             # kwarg routes this TU through the mwcc_sjis_extab build rule so
             # the postprocess hook runs.
-            Object(Matching, "game/FlowDispatcher.cpp", extab_padding=b"\x00\x00", extra_cflags=["-lang=c++", "-sym on"]),
+            Object(Matching, "game/FlowDispatcher.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-lang=c++", "-sym on"]),
             Object(Matching, "game/CardTaskManager_RenderOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
             Object(Matching, "game/RaceContext.c"),
             Object(Matching, "game/Items.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
