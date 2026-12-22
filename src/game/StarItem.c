@@ -78,8 +78,7 @@ float FAbs_FloatAsDouble(float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject();
 extern void Item_DecayVelocityScalar(Item *, float);
 extern void JointByName_GetMatrix4x4Transposed();
-void *KartDriver_GetJointByIdx();
-extern void * KartDriver_GetKartRootMtx();
+#include "game/KartItem.h"
 float KartFxParam_GetConst1p5();
 float Mtx44_GetPitchOfPosZ();
 extern void Mtx44_GetTranslation_ColMajor();
@@ -425,7 +424,6 @@ extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset
 extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #endif
 extern void JointByName_GetWorldPosition();
-void *KartDriver_GetJointByIdx();
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif

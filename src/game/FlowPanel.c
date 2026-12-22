@@ -44,15 +44,20 @@ static inline void InitIcons(FlowPanel *panel) {
     }
 }
 
+/* The texts' scale and advance, English and Japanese. They are read, not
+ * folded: the definitions are at the end of the file. */
+extern "C" const float g_flowPanelTextScale, g_flowPanelTextAdvance;
+extern "C" const float g_flowPanelTextAdvanceJP, g_flowPanelTextScaleJP;
+
 FlowPanel::FlowPanel() {
     InitIcons(this);
     float scale;
     float spacing;
-    spacing = 0.9f;
-    scale = -4.0f;
+    spacing = g_flowPanelTextScale;
+    scale = g_flowPanelTextAdvance;
     if (isJapanese()) {
-        scale = -2.3f;
-        spacing = 0.75f;
+        scale = g_flowPanelTextAdvanceJP;
+        spacing = g_flowPanelTextScaleJP;
     }
     for (int i = 0; i < 3; i++) {
         texts[i] = new TextManager;
@@ -258,75 +263,72 @@ extern "C" void FlowPanel_Draw(FlowPanel *self) {
 
 /* The panel texts of each layout, Japanese and English
  * (clFlowKart_SetupTextLayout picks one by isJapanese()). */
-/* " " and "": the pool's first two strings (.sdata2 0x806DA1A8), which
- * the unit cannot own yet (the constructor's constants come first in it). */
-extern "C" const char lbl_806DA1A8[], lbl_806DA1AC[];
 static const FlowPanelEntry sPanelTextsJP[32] = {
-    {{0x1AEB, 0x1D04}, {lbl_806DA1A8, "基本アイテム　ゲット！", lbl_806DA1A8}, 0, 0},
-    {{0x1AEB, 0x1D04}, {lbl_806DA1A8, "ゴールドアイテム　ゲット！", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1CFC}, {lbl_806DA1A8, "カードをおとりください。", lbl_806DA1AC}, 0, 0},
-    {{-1, 0x1CFC}, {lbl_806DA1A8, "使用済みカードを", "おとりください。"}, 0, 0},
-    {{-1, 0x1CFD}, {lbl_806DA1A8, "マリオカードを入れてください", lbl_806DA1A8}, 0, 0},
-    {{-1, -1}, {lbl_806DA1A8, "ゲームデータをセーブしています", lbl_806DA1A8}, 0, 3},
-    {{-1, 0x1D09}, {lbl_806DA1A8, "ただいまカードを使って", "遊ぶことができません"}, 0, 0},
-    {{-1, 0x1D09}, {lbl_806DA1A8, "ただいまカードの", "新規発行はできません"}, 0, 0},
+    {{0x1AEB, 0x1D04}, {" ", "基本アイテム　ゲット！", " "}, 0, 0},
+    {{0x1AEB, 0x1D04}, {" ", "ゴールドアイテム　ゲット！", " "}, 0, 0},
+    {{-1, 0x1CFC}, {" ", "カードをおとりください。", ""}, 0, 0},
+    {{-1, 0x1CFC}, {" ", "使用済みカードを", "おとりください。"}, 0, 0},
+    {{-1, 0x1CFD}, {" ", "マリオカードを入れてください", " "}, 0, 0},
+    {{-1, -1}, {" ", "ゲームデータをセーブしています", " "}, 0, 3},
+    {{-1, 0x1D09}, {" ", "ただいまカードを使って", "遊ぶことができません"}, 0, 0},
+    {{-1, 0x1D09}, {" ", "ただいまカードの", "新規発行はできません"}, 0, 0},
     {{-1, 0x1D03}, {"更新時期になりました。", "次回のプレイでカードを", "更新することができます。"}, 0, 0},
     {{-1, 0x1D03}, {"このカードは更新時期のため", "データを記録することが", "できません。"}, 0, 0},
-    {{-1, 0x1D04}, {lbl_806DA1A8, "カード更新中。", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D00}, {lbl_806DA1A8, "ロケテストカードです。", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D00}, {lbl_806DA1A8, "このカードはロケテストカードのため", "データを記録することができません。"}, 0, 0},
-    {{-1, 0x18D1}, {lbl_806DA1A8, lbl_806DA1A8, lbl_806DA1A8}, 0, 2},
-    {{-1, 0x18CF}, {lbl_806DA1A8, lbl_806DA1A8, lbl_806DA1A8}, 0, 2},
+    {{-1, 0x1D04}, {" ", "カード更新中。", " "}, 0, 0},
+    {{-1, 0x1D00}, {" ", "ロケテストカードです。", " "}, 0, 0},
+    {{-1, 0x1D00}, {" ", "このカードはロケテストカードのため", "データを記録することができません。"}, 0, 0},
+    {{-1, 0x18D1}, {" ", " ", " "}, 0, 2},
+    {{-1, 0x18CF}, {" ", " ", " "}, 0, 2},
     {{-1, 0x1D00}, {"対戦者は現れませんでした。", "シングルモードに", "切りかわります"}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "別のマリオカードを", "入れてください。"}, 0, 0},
+    {{-1, 0x1D06}, {" ", "別のマリオカードを", "入れてください。"}, 0, 0},
     {{-1, 0x1D06}, {"使用済みカードです。", "別のマリオカードを", "入れてください。"}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "このカードは使用できません", lbl_806DA1A8}, 0, 0},
+    {{-1, 0x1D06}, {" ", "このカードは使用できません", " "}, 0, 0},
     {{-1, 0x1D06}, {"データが破損している可能性が", "あります。別のマリオカードを", "入れてください"}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "データを読み取れません。", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "カードの向きを確認して", "もう一度入れてください"}, 0, 0},
+    {{-1, 0x1D06}, {" ", "データを読み取れません。", " "}, 0, 0},
+    {{-1, 0x1D06}, {" ", "カードの向きを確認して", "もう一度入れてください"}, 0, 0},
     {{-1, 0x1D06}, {"本日はテスト設置中のため", "前作のカードは使えません。", "もうしわけありません。"}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "このカードでゲームを", "することはできません。"}, 0, 0},
-    {{-1, 0x1D04}, {lbl_806DA1A8, "データを引継ぎました。", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "カードを使用せずに", "ゲームをスタートします"}, 0, 0},
-    {{-1, 0x1D08}, {lbl_806DA1A8, "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
+    {{-1, 0x1D06}, {" ", "このカードでゲームを", "することはできません。"}, 0, 0},
+    {{-1, 0x1D04}, {" ", "データを引継ぎました。", " "}, 0, 0},
+    {{-1, 0x1D06}, {" ", "カードを使用せずに", "ゲームをスタートします"}, 0, 0},
+    {{-1, 0x1D08}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
     {{-1, 0x1D00}, {"係員を呼んでください。", "データを正しく保存", "できませんでした。"}, 0, 0},
-    {{-1, 0x1D00}, {"係員を呼んでください。", "カードが詰まりました。", lbl_806DA1A8}, 0, 0},
+    {{-1, 0x1D00}, {"係員を呼んでください。", "カードが詰まりました。", " "}, 0, 0},
     {{-1, 0x1D00}, {"係員を呼んでください。", "データを正しく印字", "できませんでした。"}, 0, 0},
     {{-1, 0x1D00}, {"係員を呼んでください。", "リーダライタに異常が", "発生しました。"}, 0, 0},
     {{-1, 0x1D00}, {"係員を呼んでください。", "リーダライタの接続を", "確認してください。"}, 0, 0},
 };
 static const FlowPanelEntry sPanelTextsEN[32] = {
-    {{0x1AEB, 0x1D04}, {lbl_806DA1A8, "Basic Item", "Received!"}, 0, 0},
-    {{0x1AEB, 0x1D04}, {lbl_806DA1A8, "Gold Item", "Received!"}, 0, 0},
-    {{-1, 0x1CFC}, {lbl_806DA1A8, "Take card.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1CFC}, {lbl_806DA1A8, "Your old card will", "be ejected."}, 0, 0},
-    {{-1, 0x1CFD}, {lbl_806DA1A8, "Insert Mario card.", lbl_806DA1A8}, 0, 0},
-    {{-1, -1}, {lbl_806DA1A8, "Saving game data.", lbl_806DA1A8}, 0, 3},
-    {{-1, 0x1D09}, {"Card readers are", "not functional.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D09}, {lbl_806DA1A8, "New cards are", "not available"}, 0, 0},
+    {{0x1AEB, 0x1D04}, {" ", "Basic Item", "Received!"}, 0, 0},
+    {{0x1AEB, 0x1D04}, {" ", "Gold Item", "Received!"}, 0, 0},
+    {{-1, 0x1CFC}, {" ", "Take card.", " "}, 0, 0},
+    {{-1, 0x1CFC}, {" ", "Your old card will", "be ejected."}, 0, 0},
+    {{-1, 0x1CFD}, {" ", "Insert Mario card.", " "}, 0, 0},
+    {{-1, -1}, {" ", "Saving game data.", " "}, 0, 3},
+    {{-1, 0x1D09}, {"Card readers are", "not functional.", " "}, 0, 0},
+    {{-1, 0x1D09}, {" ", "New cards are", "not available"}, 0, 0},
     {{-1, 0x1D03}, {"Your card must be renewed", "Card can be renewed", " during the next game."}, 0, 0},
     {{-1, 0x1D03}, {"Your card cannot", "be saved since ", "it is not renewed."}, 0, 0},
-    {{-1, 0x1D04}, {lbl_806DA1A8, "Your card has", "been updated."}, 0, 0},
-    {{-1, 0x1D00}, {lbl_806DA1A8, "This is a test version card.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D00}, {"Data cannot be saved since", " this card is test version card.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x18D1}, {lbl_806DA1A8, lbl_806DA1A8, lbl_806DA1A8}, 0, 2},
-    {{-1, 0x18CF}, {lbl_806DA1A8, lbl_806DA1A8, lbl_806DA1A8}, 0, 2},
-    {{-1, 0x1D00}, {lbl_806DA1A8, "There was no", "challenging player."}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "Try again with a ", "different card."}, 0, 0},
+    {{-1, 0x1D04}, {" ", "Your card has", "been updated."}, 0, 0},
+    {{-1, 0x1D00}, {" ", "This is a test version card.", " "}, 0, 0},
+    {{-1, 0x1D00}, {"Data cannot be saved since", " this card is test version card.", " "}, 0, 0},
+    {{-1, 0x18D1}, {" ", " ", " "}, 0, 2},
+    {{-1, 0x18CF}, {" ", " ", " "}, 0, 2},
+    {{-1, 0x1D00}, {" ", "There was no", "challenging player."}, 0, 0},
+    {{-1, 0x1D06}, {" ", "Try again with a ", "different card."}, 0, 0},
     {{-1, 0x1D06}, {"This card is no longer", "valid. Try again with a", "different card."}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "This card is not valid.", lbl_806DA1A8}, 0, 0},
+    {{-1, 0x1D06}, {" ", "This card is not valid.", " "}, 0, 0},
     {{-1, 0x1D06}, {"Data may be corrupt.", "Try again with a", "different card."}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "Card data load error.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "Check card position", "and try again."}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "This card is not valid.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "This card cannot be used.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D04}, {lbl_806DA1A8, "Data transferred.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D06}, {lbl_806DA1A8, "Start game with out", "using card."}, 0, 0},
-    {{-1, 0x1D08}, {lbl_806DA1A8, "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Data save failure.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Card jam.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Card printing has failed.", lbl_806DA1A8}, 0, 0},
-    {{-1, 0x1D00}, {"Please call an attendant.", "Card writer error.", lbl_806DA1A8}, 0, 0},
+    {{-1, 0x1D06}, {" ", "Card data load error.", " "}, 0, 0},
+    {{-1, 0x1D06}, {" ", "Check card position", "and try again."}, 0, 0},
+    {{-1, 0x1D06}, {" ", "This card is not valid.", " "}, 0, 0},
+    {{-1, 0x1D06}, {" ", "This card cannot be used.", " "}, 0, 0},
+    {{-1, 0x1D04}, {" ", "Data transferred.", " "}, 0, 0},
+    {{-1, 0x1D06}, {" ", "Start game with out", "using card."}, 0, 0},
+    {{-1, 0x1D08}, {" ", "スタッフゴーストが出現", "するようになりました。"}, 0, 0},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Data save failure.", " "}, 0, 0},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Card jam.", " "}, 0, 0},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Card printing has failed.", " "}, 0, 0},
+    {{-1, 0x1D00}, {"Please call an attendant.", "Card writer error.", " "}, 0, 0},
     {{-1, 0x1D00}, {"Please call an attendant.", "Please confirm card", "R/W connections."}, 0, 0},
 };
 /* The panel layout: the panel position, then the text and icon offsets. */
@@ -421,7 +423,7 @@ extern "C" unsigned char FlowPanel_Open(FlowPanel *self, const FlowPanelEntry *e
         FKPlaceText(self->texts[2],g_flowKartPositions[0]+g_flowKartPositions[6]);
     }
     float scale;
-    if (isJapanese() == 0) scale=0.9f; else scale=0.75f;
+    if (isJapanese() == 0) scale=g_flowPanelTextScale; else scale=g_flowPanelTextScaleJP;
     for(i=0;i<3;++i) {
         TexMgr_SetScale(self->texts[i],scale,scale);
         TexMgr_ApplyAlign(self->texts[i]);
@@ -444,7 +446,7 @@ extern "C" unsigned char FlowPanel_Open(FlowPanel *self, const FlowPanelEntry *e
         self->labelB->layer=6;
         FKSetSpritePos(self->labelB,g_flowKartPositions[0]+g_flowKartPositions[7]);
     }
-    if (self->layout==13) self->icons[1]->SetScale(0.9f);
+    if (self->layout==13) self->icons[1]->SetScale(g_flowPanelTextScale);
     UiSE_PanelOpen();
     return 1;
 }
@@ -539,3 +541,9 @@ extern "C" void FlowPanel_SetPos(FlowPanel *self, float x, float y) {
 extern "C" void FlowPanel_SetText(FlowPanel *self, const char *text, int idx) {
     TexMgr_SetTexture(self->texts[idx], text);
 }
+
+/* Defined last, so that no use folds them. */
+extern "C" const float g_flowPanelTextScale = 0.9f;
+extern "C" const float g_flowPanelTextAdvance = -4.0f;
+extern "C" const float g_flowPanelTextAdvanceJP = -2.3f;
+extern "C" const float g_flowPanelTextScaleJP = 0.75f;

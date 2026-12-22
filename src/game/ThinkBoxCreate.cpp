@@ -81,7 +81,7 @@ extern const float lbl_806DA3F4;
 AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 void *Read_U32[8];
-int GetKartSlotCharId(int);
+#include "game/clGame.h"
 int Path_GetTotalCount(void *);
 void AIItemSlot_ResetAll();
 void MemoryManager_TimedFree(void *);
@@ -172,7 +172,8 @@ unsigned char flag94;
 int f98, f9c, fa0;
 float fa4;
 int fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
-int fd0, fd4, fd8, fdc, fe0, fe4, fe8, fec, ff0;
+int fd0, fd4, fd8, fdc, fe0, fe4, fe8;
+int itemTimer, hitTimer; /* count down each frame in the item-use logic */
 AIKart(int, int, int, int);
 };
 struct ThinkBoxBase;
@@ -186,9 +187,6 @@ void *PathFollower_EnsureGlobalAlloc();
 void PathFollower_EnsureAuxAlloc();
 void EnemyItemTable_GetAux();
 void EnemyParam_GetAux();
-void ProcessSystemTick(int);
-int RaceSlot_GetDriverId(int);
-int GetKartSlotCharId(int);
 int AI_GetPathId(AIKart *);
 KartDriver *KartController_GetRenderObj(void *);
 void *GetKartTuningEntry(void *, int, int, int);
@@ -393,7 +391,6 @@ void *firstCar;
 };
 struct RankingManager { RankingThinkBox *box; };
 extern "C"{
-unsigned char IsRaceStarted();
 void *GetPlayerCarBySlot(int);
 void AIItemSlot_UpdateAll();
 int AI_GetCollidedObject(void *);
@@ -767,7 +764,6 @@ extern const float lbl_806DA3E0;
 extern const float lbl_806DA3E4;
 void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
-unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
 void AI_SetMatrixYaw(void *kart, float v);
@@ -1073,11 +1069,6 @@ C_REGION_END
 #include "game/clNormal3D.h"
 #include "game/auto_ONKARTHIT_block.h"
 #include "game/AIItemSlot.h"
-struct AIItemController {
-char pad[0xEC];
-int itemTimer;
-int hitTimer;
-};
 struct AIItemOwner {
 void *vtable;
 void *car;
@@ -1109,7 +1100,7 @@ result = timer;
 if (timer > 0) result = timer - 1;
 }
 extern "C"void AI_UpdateItemUseLogic(AIItemOwner *self, int kart) {
-AIItemController *ctrl = (AIItemController *)Read_U32[kart];
+AIKart *ctrl = (AIKart *)Read_U32[kart];
 int rank;
 int laps;
 int difference;
@@ -1170,7 +1161,6 @@ AI_UseItem(ctrl, target);
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-extern void *GetPlayerCarObject(void);
 extern float *KartDriver_GetKartRootMtx(void *);
 extern const Vec3 kThinkBoxZero;
 /* With the zero vector defined here, Update matches only with this. */
@@ -1298,7 +1288,6 @@ for (i = 0, record = base; i < 8; ++i, ++record) ResetSpeedBonus(record);
 extern "C"{
 void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
-unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
 void AI_SetMatrixYaw(void *kart, float v);
@@ -1448,8 +1437,6 @@ Pair(this, kart);
 /* ==== game/AI_DecideAndUseItem_PairTracking.cpp (0x801e9840) ==== */
 #pragma use_lmw_stmw on
 extern "C"{
-typedef struct PairItemController { char pad[0xEC]; int itemTimer, hitTimer; } PairItemController;
-typedef struct PairItemRender { char pad[0x248]; int kartId; } PairItemRender;
 extern unsigned char AI_HasItem(void *);
 extern unsigned char AI_CheckItemSuppression(int, int, int);
 extern void *KartDriver_GetJObjRootIfReady(void *);
@@ -1462,7 +1449,7 @@ extern unsigned char AI_RollItemUseProbability(int);
 extern int GetCourseSectionType(int);
 extern void AI_UseItem(void *, void *);
 void AI_DecideAndUseItem_PairTracking(AISpeedOwner *self, int kart) {
-PairItemController *ctrl = (PairItemController *)Read_U32[kart];
+AIKart *ctrl = (AIKart *)Read_U32[kart];
 AIPairRecord *record = &g_aiPairRecords[kart];
 int decisionValue;
 Decrement(ctrl->hitTimer, decisionValue);
@@ -1498,14 +1485,14 @@ AIItemSlot_SetItemUse(kart, 1);
 switch (GetCourseSectionType(AI_GetItemType(ctrl))) {
 case 1: case 2: case 3: case 4:
 AI_UseItem(ctrl, KartController_GetRenderObj(ctrl));
-AIItemSlot_SetItemTarget(kart, ((PairItemRender *)KartController_GetRenderObj(ctrl))->kartId);
+AIItemSlot_SetItemTarget(kart, KartController_GetRenderObj(ctrl)->raceSlot);
 return;
 case 5: case 6: case 7: break;
 case 9: break;
 default: break;
 }
 AI_UseItem(ctrl, target);
-AIItemSlot_SetItemTarget(kart, ((PairItemRender *)target)->kartId);
+AIItemSlot_SetItemTarget(kart, ((KartDriver *)target)->raceSlot);
 }
 }
 }
@@ -1585,7 +1572,6 @@ FindNearestKart(record, base, &pos, &p);
 extern "C"{
 void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
-unsigned char IsRaceStarted(void);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
 void AI_SetMatrixYaw(void *kart, float v);
@@ -1622,7 +1608,6 @@ AI_SetItemRestore(ctrl, target);
 extern "C" {
 
 
-extern void *GetKartSlotKartVariant(int);
 static inline void VSSetSpeed(void *ctrl, float min, float max) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }

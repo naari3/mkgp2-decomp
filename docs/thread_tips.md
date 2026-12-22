@@ -1295,6 +1295,17 @@ Not done, with what is known:
   imamura/RsContinue00.cpp - %d"). The 0x924 bytes in front (float and
   pointer tables, autodata rodata_803EFEA0.c) are then const tables of this
   file or of headers it includes.
+- (12-22) Those headers are the same four CardCreditFlow.cpp includes, in
+  the same order: speed_curves.h (255 floats), a 3-float zero vector,
+  shared_param_table.h (42 ints), popup_tables.h (title anims, then the JP
+  and EN texts and tables). Checked value by value against
+  lbl_803EFEA0 (258 floats, 70 ints). popup_tables.h also explains the
+  .sdata2 head 0x806DBFE0..0x806DC00C: its short texts (" ", "%d00円",
+  "作る", "する", "しない", "Please") pooled with readonly strings, read
+  by nothing; CardCreditFlow's pool 0x806DBE08 starts with the same six.
+  After them come the file's own floats (CoinCounter prompt 244, 450, 400,
+  the conversion double, 0, 60, 346, 454, 193). So the pool can only be
+  owned by the joined file; the Update jump-table order below still blocks.
 - The RTTI names at 0x803F0800 ("clRsContinue00", "clSceneInterface") are
   SceneRoleRender.cpp's .rodata and lie inside that range: SceneRoleRender
   (.text 0x8024CFE8..0x8024D36C, right in front of Draw) is the scene class
@@ -4624,6 +4635,56 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   is not the answer in any of the three: nm1 then loses the list and
   holder destructors the target inlines, KartMovement the pieces above.
 
+## What does not explain "generated behind the user, never inlined" (12-22)
+
+The header functions of resultscene_nm1 (ChoicePanel), clFlowCard (five
+state classes) and KartMovement (vector, matrix, curves) are generated
+lazily behind their first user, which only inline functions do, and yet the
+target never expands one of them, down to `CoinWait_TickFinish` (32 bytes,
+`{ CoinWait_Finish(self); }`, called once from a switch). Ruled out by toys
+(a class with Tick / Tock / Update in a header, a user in the .cpp; GC/2.6,
+`-inline deferred,noauto` and `-inline noauto`, -sym on) and by trials in
+the units:
+
+- weak or global: not visible in the image. The binding in symbols.txt is
+  ours; only one copy of a weak function survives the link, in the first
+  unit that has it, and it looks like any other function there. "Every
+  function is global" is therefore no evidence against header functions.
+- How the member is written: bodies in the class, `inline` bodies below the
+  class (callers first or callees first), declared `inline` in the class,
+  static members, free `extern "C" inline` functions: all are expanded.
+- The body coming after the first call (the header included at the end of
+  resultscene_nm1.cpp, declarations plain): still expanded under deferred.
+- virtual: in-class virtual functions do stay out of line and are weak in
+  the header's section, but the classes here have no table pointer
+  (CardRead starts with `mode` at offset 0).
+- Plain or static functions in an included file: never lazy. Deferred
+  generates them last-defined first, otherwise in place.
+- Function templates: never expanded, but generated at the end of the unit.
+- Unit settings: `-inline off` and `dont_inline on` to the end of the file
+  also stop the expansions the targets do have (list and holder
+  destructors in nm1; Mtx44S_Mul, the curve pieces and constructors in
+  KartMovement). `level=1` / `level=2` cut by depth, not by function.
+  `inline_bottom_up off` blows Update up. No `-ipa` in this compiler.
+  `dont_inline on` around the definitions or around the callers does
+  nothing.
+- Size: works only where the sizes separate (nm1's two functions at 360).
+  It cannot keep a 32-byte wrapper out.
+- A caller's total budget is real but not the answer: in the KartMovement
+  trial `inline_max_total_size(20000)` makes PhysicsStep swallow all
+  eleven helpers (10608 bytes); at the default none is expanded there, but
+  three of its own static helpers stop being expanded as well, and
+  UpdateSpeedCap (a small caller) still swallows the two lookups. Including
+  the four headers behind the static helpers gives the same result.
+
+- Members with `throw()`, with a try block, with a local that has a
+  destructor, or with a local static: all expanded.
+- Calls through a constant member pointer (`(this->*(&A::Tick))()`): the
+  members stay out of line, but they are generated at the end of the unit
+  under deferred and ahead of everything otherwise, not behind the user.
+
+Not tried: the real MSL containers in place of our reconstructions.
+
 ## Marks below 0x801D0000: classes, and what was tried on 12-22
 
 - 49 marks besides the two decided ones (StrippedHeaderFunction.h and
@@ -5265,7 +5326,8 @@ main this way (fixed by 9498af9a3).
   to name the deque ctor's extab entry, its extabindex entry vanished and
   extab came out 0x20 short. Use tools/at_label_remap.py (snapshot before the
   edit), or map each `@N` of the HEAD raw object to the new raw object by
-  (section, offset, size) and rename the keys as a text edit.
+  (section, offset, size) and rename the keys as a text edit
+  (tools/rename_keys_by_place.py prints that map from two raw objects).
 - clCGameMR .sdata2 0x806D7278..0x806D7300 (landed): the pool starts with
   the RTTI name "clCGame" (0x806D7278), which other units' type_info in
   autodata .sdata read, so its `@N` key becomes `global:lbl_806D7278`
@@ -5295,3 +5357,43 @@ main this way (fixed by 9498af9a3).
   out `2.4, 4.2, <double>`: the conversion's 0x43300000_80000000 is made at
   code generation, after both frontend literals, whatever form the ternary
   takes (per-branch calls, `(float)delta` in each arm, if/else). Not solved.
+- FlowPanel .sdata2 0x806DA1A8..0x806DA200 (landed): the pool starts with
+  the table strings " " and "", then the constructor's 0.9, -4, -2.3, 0.75,
+  although the constructor is generated last (deferred, last in .text).
+  `#pragma defer_codegen off` on the constructor pools them early but also
+  moves the constructor to the front of .text. What fits: four named
+  `extern "C" const float` objects (g_flowPanelTextScale, ...Advance,
+  ...AdvanceJP, ...ScaleJP), declared before the constructor and defined at
+  the END of the file. File-scope data is placed at parse time, after the
+  tables' strings; a definition visible before a use (FlowPanel_Open) folds
+  that use into a second literal.
+- DisplayContext .sdata2 0x806DA268..0x806DA290 (not landed, 4 labels): with
+  prototypes for C_MTXOrtho/GXSetViewport (the implicit declarations pass
+  doubles) the floats match, but the target pools the unsigned int-to-float
+  double, then the signed one, then 0.0f, while TextRenderer_DrawEntry uses
+  them signed, 0.0f, unsigned (code and source order alike); the compile
+  gives 0.0f first. Not solved.
+- clCpop .sdata2 0x806DAED8..0x806DAF30 (landed): with the TextRow part's
+  five constants kept as named autodata labels, the rest of the file's
+  literals pool exactly from 0x806DAED8, which supports TextRow being a unit
+  of its own. When carrying `@N` keys over from the HEAD raw object, map
+  them once only: a second pass sees the already renamed keys as unknown.
+- clButtonLamp .sdata2 0x806DA260 (not landed, 2 labels): the two lamp bits
+  are adjacent bytes (4, 8) read with `lbz ...@sda21`. Defined at the end of
+  the file as `extern "C" const unsigned char` they match the code but land
+  in .sdata; `static const` one-element arrays land in .sdata2 4-aligned; a
+  two-byte array or struct is read through a base register; `static const`
+  scalars fold and `const volatile` ones change the code.
+- clFlowEntryBT .sdata2 0x806DACA8 (not landed, 11 labels): the pool holds
+  the ctor's fade-sprite numbers 320, 240, 1 between Draw's 6 and Update's
+  0.0165, but the ctor's own 0 after Update's 3. Plain literals give source
+  order (320/240/1 at the end); `extern "C" const` objects defined before
+  Update land after the literals, and declared early but defined at the end
+  they go to .sdata. Text order is Step, Draw, Update, dtor, ctor.
+- CardPrintFlow .sdata2 0x806DBF80 (not landed, 9 labels + 8 pointers): the
+  eight g_nameKeys*Ptr objects can be defined here (`extern const char *const
+  g_nameKeysXPtr = g_nameKeysX;` at the top lands them at the pool head), and
+  "E%d" lands in .sdata2 at the pool end only with `#pragma readonly_strings
+  on` (precedent: per-unit `-str reuse,readonly` in configure.py). Still
+  open: 1.0 (DrawError's Show z) must come before 640/480/320/240; a local,
+  `-inline deferred` and plain literals all give source order.

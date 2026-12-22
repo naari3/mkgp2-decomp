@@ -8,7 +8,7 @@
 extern "C" {
 int TweenI_GetValue(clCounterInterface *);
 void ItemSelectChildSprite_ApplyLayout(ItemSelectChildSprite *, int);
-int Item_GetIconSprite(int, void *);
+#include "game/ItemTables.h"
 void ReleaseResource(int);
 extern int g_gameMode, g_cupId;
 }

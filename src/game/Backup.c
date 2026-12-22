@@ -537,7 +537,7 @@ int Backup_PublishShadowCopy_Inline(void) {
     return 1;
 }
 
-extern unsigned char g_jvsOperatorBits[];
+#include "game/clInputJAMMA.h"
 
 static inline void FrameBackup_Copy(void)
 {

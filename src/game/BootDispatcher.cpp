@@ -53,7 +53,7 @@ void ClStream_SetBus1Volume(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 void *AllocArray(unsigned int);
-void TextRenderer_GetInstance();
+#include "game/TextRenderer_Draw.h"
 void StrPcb_BeginEffect(void *, int);
 void StrPcb_DrainInputBuffer(void *);
 void SpriteHandle_InitSystem();
@@ -84,7 +84,6 @@ void AcLib_DisableCoinInput();
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
 #include "game/clGame.h"
-void PcbComm_Shutdown();
 void FreeMediaBuffers();
 void Sci2Card_Shutdown();
 void InputMgr_Shutdown();
@@ -98,14 +97,12 @@ void *DVDGetFSTLocation();
 void AcSock_CloseAll();
 void AmSrv_LinkARequest106();
 void InitGlobalTimer();
-void PCBComm_Init();
 void BootPCBCheck_Init();
 void BootPCBCheck_Display();
 unsigned char BootPCBCheck_Poll();
 void Timer_Decrement();
 #include "game/PCBCheck.h"
 int BootNotice_CheckEnterCondition();
-void SetSyncTarget(int);
 void DisplayContext_Flush(void *);
 void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();

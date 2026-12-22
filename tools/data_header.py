@@ -4,7 +4,8 @@
     python3 -I tools/data_header.py survey                # owners by repeated names
     python3 -I tools/data_header.py plan OWNER            # names, chosen declaration, users
     python3 -I tools/data_header.py write OWNER HEADER    # add them to HEADER (made if missing)
-    python3 -I tools/data_header.py use HEADER FILE       # FILE: drop its local copies, include HEADER
+    python3 -I tools/data_header.py use HEADER FILE [--any]  # FILE: drop its local copies, include HEADER
+                                                          # (--any: also those of another type; the build decides)
 
 The data twin of tools/owner_header.py. A data symbol counts when
 config/GNLJ82/splits.txt places it in OWNER and at least two other source
@@ -161,10 +162,10 @@ def write(owner, hdr):
     print("%s: %d declarations added" % (hdr, len(add)))
 
 
-def use(hdr, f):
+def use(hdr, f, any_form=False):
     forms = header_declares(open(hdr).read())
     lines = open(f, encoding="utf-8").read().split("\n")
-    drop = {i for i, n, form in file_scope_data(f, lines) if forms.get(n) == form}
+    drop = {i for i, n, form in file_scope_data(f, lines) if n in forms and (any_form or forms[n] == form)}
     if not drop:
         print("%s: nothing" % f)
         return
@@ -199,7 +200,7 @@ def main():
     elif cmd == "write":
         write(sys.argv[2], sys.argv[3])
     elif cmd == "use":
-        use(sys.argv[2], sys.argv[3])
+        use(sys.argv[2], sys.argv[3], "--any" in sys.argv)
 
 
 if __name__ == "__main__":

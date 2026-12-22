@@ -12,8 +12,7 @@ extern void ItemHit_Dispatch();
 extern int Item_AdvanceTetherToJoint13(float, float, float, Item *, float *);
 extern void Item_DecayVelocityScalar(void *, float);
 extern int KartCharacterParam_GetIdentityIndex();
-extern void *KartDriver_GetJointByIdx();
-extern void *KartDriver_GetKartRootMtx();
+#include "game/KartItem.h"
 extern float KartFxParam_GetConst1p5();
 extern void KartItem_ApplyEffectToTarget();
 extern int KartItem_QueryEffectStateFromIse();

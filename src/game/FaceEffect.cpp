@@ -45,12 +45,7 @@ extern "C" int KartSlot_GetHitFaceVariant(KartDriver *kart);
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-void Object_JObjUpdate_870(clNormal3D *o, int flags);
-void Object_SetJObjScaleXYZ(clNormal3D *o, float x, float y, float z);
-void Object_SetAnimBinding(clNormal3D *o, Mtx m, int flag);
-void Object_SetColorAlphaOnly(clNormal3D *o, float a, int idx);
-void Object_DriveAnimMatrix(clNormal3D *o);
-void Object_RenderJObjTree(clNormal3D *o, int mask);
+#include "game/clNormal3D.h"
 }
 
 #include "game/speed_curves.h"

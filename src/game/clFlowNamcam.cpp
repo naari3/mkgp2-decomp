@@ -55,7 +55,6 @@ int NamCam_GetImageHandle(void *out, int);
 void NamCam_LoadImage(void *handle, void *tex, void *out);
 void NamCam_End(void);
 void NamCam_Init(void);
-void StartScreenFade(f32);
 void SetSyncTarget(int);
 int GetCoinMilage(void *playerData);
 int rand(void);

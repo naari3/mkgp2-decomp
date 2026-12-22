@@ -236,7 +236,7 @@ void EnemyFace_Request(KartDriver *kart, int arg) {
     if (kart == 0) {
         return;
     }
-    if (*((unsigned char *)kart + 0x2D0) == 1) {
+    if (kart->localPlayer == 1) {
         return;
     }
     for (int i = 0; i < 4; i++) {

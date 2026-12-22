@@ -648,7 +648,7 @@ extern void CObj_DebugVizPathFlush(void *);
 extern void CourseEnvironment_RenderObjects_Timed(void *);
 extern void DrawEffect_TickAndCull();
 extern void ItemObjectManager_Render();
-extern void KartItem_RenderPipelinedWithEffects(void *, int);
+#include "game/auto_ONKARTHIT_block.h"
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void Subsystem36c_DispatchPass2_Timed(void *);
 extern void Subsystem36c_DispatchPass4_Timed(void *);
@@ -721,23 +721,16 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
-extern void CarObject_ApplyInput(void *car, float steer, float accel, float brake, unsigned char started);
-extern void CarObject_FrameUpdate(void *car, int flag);
-extern void *CarObject_GetRenderObj(void *car);
 extern void ChallengeGoalCamera_Update(void *, void *, void *);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 extern void *GetInputManager(void);
-extern void *GetRaceContextPtr();
 extern void HUD_FrameUpdate(void *);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
-extern unsigned char IsRaceStarted(void);
 extern void ItemObjectManager_PerFrameUpdate(void *);
 extern void ItemObjectManager_Update();
 extern float *KartDriver_GetKartRootMtx(void *render);
-extern void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
 extern void KartMovement_ResetOnGoal(void *);
 extern void KartMovement_ResetOnTimeout(void *);
-extern void KartMovement_SetSpeedScale(void *car, float scale);
 extern void LakituStart_UpdateCountdown(void *);
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
@@ -762,11 +755,9 @@ extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *hud, float v);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_lakituStartAnimDone;
-extern unsigned int g_raceEnded;
+#include "game/clGame.h"
 extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
-extern unsigned int g_autoAccelerate;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -899,10 +890,7 @@ C_REGION_BEGIN
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
 #endif
-extern unsigned char CarObject_IsAirborne(void *car);
 #include "game/ItemEffectBus.h"
-extern float KartItem_GetCurrentSpeedWithBonus(void *car);
-extern void KartItem_TryArmBoostOnLanding(void *, int);
 extern void RivalRun_RivalTactics(RRRivalAI *self);
 extern void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos);
 #include "game/StrPcbDevice.h"
@@ -1215,8 +1203,6 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern unsigned char CarObject_ApplyDriftBoost(void *car, int kind, float amount);
-extern void *GetRaceContextPtr(void);
 extern void KartItem_CancelAndQueueDefault(void *render);
 extern void KartItem_CancelIfNotForced(void *render);
 extern unsigned char KartMovement_EquipItem(void *render, int item);
@@ -1544,8 +1530,7 @@ extern void PathParticipantArray_Dtor(void *, int);
 extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
-extern void SetActiveCamera(int, void *);
-extern void SetPlayerCarObject(void *);
+#include "game/BootDispatcher.h"
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
@@ -1556,7 +1541,6 @@ extern void HudManager_dtor(void *, int);
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_courseData;
 extern unsigned int g_objCollChecker;
-extern struct clShadow *g_raceCamera;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1666,41 +1650,27 @@ C_REGION_BEGIN
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float *CarObject_GetTransformMatrix(void *car);
-extern void CarObject_SetPosition(void *car, void *pos);
 extern void *CourseData_GetDefaultPathKey_Safe(void);
 extern void CourseData_GetOrCreate(int a, int b, int c);
 extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
 extern void DrawManager_GetOrCreate();
 extern void *GetCourseDataPtr(void);
-extern float GetCourseStartYaw(void);
-extern int GetDisplayBufferIndex(void);
-extern const char **GetKartModelNameEntry(int chara, int arg);
-extern void GetStartPosition(int idx, float *x, float *y, float *z);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
 extern void PreloadEffectResources(int id);
 extern void PreloadItemResources(int id);
-extern void ProcessSystemTick(int arg);
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
-extern void SetCourseScene3D(void *scene);
-extern void SetReverseRoundFlag(int flag);
 extern void SoundChannels_ClearAll();
 extern void SoundDriver_GetOrCreate(int arg);
 extern void TransitionEffect_GetOrCreate();
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_ccClass;
-extern unsigned int g_characterId;
-extern unsigned int g_kartStartSlot;
-extern unsigned int g_playerRenderObj;
 extern unsigned int g_totalLaps;
-extern unsigned int g_pcbSlotMode;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */

@@ -16,10 +16,9 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 #ifdef __MWERKS__
-extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, void *n);
+#include "game/ItemObjectManager.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
@@ -82,7 +81,6 @@ extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *self);
 extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);

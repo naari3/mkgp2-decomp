@@ -17,7 +17,7 @@ void CardSession_Reset();
 void SpriteHandle_ResetAll();
 void ResEntry_ReleaseAll();
 void clRom_PurgeAll();
-void *StrPcb_GetInstance();
+#include "game/StrPcbDevice.h"
 void StrPcb_WaitForState1(void *);
 void SetSyncTarget(int);
 void ProcessSystemTick(int);

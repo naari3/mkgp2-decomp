@@ -105,7 +105,7 @@ inline TransitionEffectView *clScreenEffect::Create()
 extern "C" {
 double cos(double);
 double sin(double);
-void *GetCourseScene3D();
+#include "game/clGame.h"
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 void Object_SetJObjPositionXYZ(void *, float, float, float);
 void Object_SetJObjScaleXYZ(void *, float, float, float);

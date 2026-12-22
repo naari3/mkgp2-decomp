@@ -286,22 +286,19 @@ extern "C" {
 extern BackupData g_backupData;
 void MetricsTable_ResetAll();
 void Sci2Card_PollAndAdvanceState();
-void Frame_Begin();
+#include "game/BootDispatcher.h"
 void Scene_Draw(FlowObject *);
-void Frame_PostDraw_BackupBuffer();
 int Vtable_CallSlot2(FlowObject *);
 void GXDrawDone();
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
 void Timer_Decrement();
 #include "game/PCBCheck.h"
-void Frame_PostDrawOverlay();
-void Frame_UpdatePerFrameState();
 unsigned char ServiceButton_Handler();
 void Profiler_ResetWriteIndex();
 void *GetInputManager();
 int WrapInRange(int, int, int);
-void *StrPcb_GetInstance();
+#include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get();
 const char *StrPcb_GetErrorCodeString(void *);
 unsigned char StrPcb_HasError(void *);
@@ -310,7 +307,6 @@ void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void CreditHud_Draw(CreditHud *);
 #include "game/SpriteHandle.h"
-void Game_Shutdown();
 }
 #include "game/types/clInputInterface.h"
 extern "C" clInputInterface *InputMgr_GetPlayer(void *, unsigned int);

@@ -64,7 +64,7 @@ extern void clNormal3D_SetScale(void *obj, float frame, void *anim, float a, flo
 extern void *Archive_GetRootJObj(void *obj);
 extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, int);
 extern void clNormal3D_Exec(void *obj);
-extern CharacterData *GetCharacterDataEntry(int chara);
+#include "game/clGame.h"
 extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 extern void Object_DtorWithGXSync(void *obj, int flag);

@@ -8,7 +8,7 @@ void CObj_GetInterest(void *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
 float Object_GetField8(clNormal3D *);
-unsigned char *SyncSlot_GetHostSend();
+#include "game/PCBCheck.h"
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 void JObj_Show(clNormal3D *, HSD_JObj *, int);
 void clNormal3D_Exec(clNormal3D *);

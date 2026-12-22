@@ -65,8 +65,7 @@ struct HSD_Obj;
 #include "game/types/ItemModelSet.h"
 extern "C" {
 void Object_DtorWithGXSync(clNormal3D *obj, int del);
-unsigned char ServiceEnable_Get(void);
-unsigned char ServiceValue_Get(void);
+#include "game/BootDispatcher.h"
 void DebugPrintf(const char *fmt, ...);
 }
 
@@ -113,8 +112,6 @@ extern "C" void ItemModelSet_Destroy(void)
 extern "C" {
 struct ItemModelPool { char pad0[0x708]; char extra[0x10]; char joint[0x1C]; char ready[4]; };
 extern const ItemModelPool ModelBank_rodata_803BF440;
-unsigned char ServiceEnable_Get();
-unsigned char ServiceValue_Get();
 const void *ItemRes_GetDatPathByKey(int);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
