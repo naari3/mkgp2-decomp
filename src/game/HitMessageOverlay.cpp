@@ -31,16 +31,13 @@ extern void *Alloc(unsigned long size);
 
 extern "C" {
 /* Sound effect per character, the frame-update scale per line kind and the
- * generic voice lines. */
-extern const int HitMessageOverlay_Show_rodata_80328B98[11] = {
+ * generic voice lines (a local of Show). */
+extern const int g_hitCharaSE[11] = {
     235, 256, 277, 298, 319, 341, 362, 383,
     404, 425, 446
 };
-extern const float HitMessageOverlay_FrameUpdate_rodata_80328BC4[3] = {
+extern const float g_hitMessageScales[3] = {
     1.3f, 1.0f, 1.0f
-};
-extern const LineTable HitMessageOverlay_Show_rodata_80328BD0 = {
-    { 11008, 11009, 11010, 11011 }
 };
 
 unsigned char g_hitMessageEnabled = 1;
@@ -201,7 +198,7 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
             off = (-10.0f);
         }
         c.Show(450.0f, off + (36.0f + (34.0f - Tween_GetValue(g_hitMessageSlideTween))), 1.0f);
-        c.SetScale(HitMessageOverlay_FrameUpdate_rodata_80328BC4[g_hitMessageScaleIndex]);
+        c.SetScale(g_hitMessageScales[g_hitMessageScaleIndex]);
         c.rotation = 0.017453292f * g_hitMessageSwing;
         SpriteHandle_DrawOnce(&c, 4);
     }
@@ -222,7 +219,6 @@ extern "C" int HitMessageOverlay_FrameUpdate(void)
 extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned char playSe)
 {
     int line;
-    LineTable voices;
     int set;
 
     if (src == 0 || dst == 0) {
@@ -238,10 +234,10 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
         return 0;
     }
     if (playSe == 1) {
-        SoundMgr_PlaySE(HitMessageOverlay_Show_rodata_80328B98[src->chara]);
+        SoundMgr_PlaySE(g_hitCharaSE[src->chara]);
     }
     line = -1;
-    voices = HitMessageOverlay_Show_rodata_80328BD0;
+    LineTable voices = { { 11008, 11009, 11010, 11011 } };
     set = src->slot;
     if (g_gameMode == 0) {
         if (set != 6 && g_namCamFlag == 1) {
