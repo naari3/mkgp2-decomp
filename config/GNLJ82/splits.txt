@@ -1202,10 +1202,7 @@ game/ReverseChallenge.cpp:
 	.data       start:0x80419E50 end:0x80419E88
 	.bss        start:0x805DF338 end:0x805DF350
 	.sdata      start:0x806CF2B0 end:0x806CF2C8
-	.sdata2     start:0x806D4F40 end:0x806D4F48
-
-game/autodata/sdata2_806D4F48.c:
-	.sdata2     start:0x806D4F48 end:0x806D4F90
+	.sdata2     start:0x806D4F40 end:0x806D4F90
 
 game/clCGameDemoWC/Dtor.cpp:
 	extab       start:0x8000A37C end:0x8000A468

@@ -4398,3 +4398,18 @@ those two. Also tried there: a float local for 1.0, `float accel = 1.0f`,
 NokoNoko result. Fix it once and four trailing autodata pools can go.
 Note: ReverseChallenge's `3.141592f` (0x40490FD8) is the program's value, not
 a typo for 3.1415927f; literal_value_audit.py confirms it.
+
+## Strings back to literals, lane 1 pass (12-22 evening)
+
+`python3 -I tools/string_objects.py` counts them; per unit, try every name with
+tools/str2lit.py, drop names the linker then reports undefined (another
+unit's data points at them), and add names one at a time when the whole set
+moves bytes. Units compiled without `-rostr` need the flag first (literals
+otherwise go to .data): FlowDispatcher, SceneDrawList, DrawEffectKartFx,
+ItemObject_KuppaShell, HeartCompoundItem, StarItem, BoomerangItem,
+Item_SealMissile, Item_BikuriHako, Item_Tick_BananaTrain, csAnim, Item_Kumo
+and four triforce units converted only with it. The sysdolphin baselib units
+(tobj, mobj, lobj, cobj, texp, texpdag) change other bytes under -rostr; their
+strings stay named. str2lit replaces the name everywhere, so a non-string
+array that symbols.txt tags data:string (RaceVoice's short table) breaks the
+compile; such names fall out of the greedy pass by themselves.

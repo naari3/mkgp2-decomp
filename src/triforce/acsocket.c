@@ -522,7 +522,6 @@ s32 acAccept(s32 s, void* addr, u32* len) {
 #pragma cplusplus reset
 #endif
 
-const char lbl_806DC940[] = " \t\n.";
 
 s32 AcSock_CloseAll(void) {
     s32 i;
@@ -544,14 +543,14 @@ u32 AcSock_InetAddr(const char* str) {
     s32 i;
 
     strncpy(buf, str, 0x1F);
-    tok = strtok(buf, lbl_806DC940);
+    tok = strtok(buf, " \011\012.");
     p = ip;
     for (i = 0; i < 4; i++, p++) {
         if (tok == NULL) {
             break;
         }
         *p = strtol(tok, NULL, 10);
-        tok = strtok(NULL, lbl_806DC940);
+        tok = strtok(NULL, " \011\012.");
     }
     return *(u32*)ip;
 }

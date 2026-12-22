@@ -199,15 +199,6 @@ extern unsigned int g_lakituStartAnimDone;
 extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
 extern unsigned char g_autoAccelerate;
-extern unsigned int lbl_806D4F48;
-extern unsigned int lbl_806D4F4C;
-extern unsigned int lbl_806D4F50;
-extern unsigned int lbl_806D4F54;
-extern unsigned int lbl_806D4F58;
-extern unsigned int lbl_806D4F5C;
-extern unsigned int lbl_806D4F60;
-extern unsigned int lbl_806D4F64;
-extern unsigned int lbl_806D4F68;
 
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
@@ -223,7 +214,7 @@ static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
 {
     float dx = p->x - g_reverseStartQuad.p[1][0];
     float dz = -(p->z - g_reverseStartQuad.p[1][1]);
-    float zero = RCF(lbl_806D4F54);
+    float zero = 0.0f;
     if (dz * n[0] + dx * n[1] > zero) {
         return 0;
     }
@@ -283,12 +274,6 @@ extern void Vec3_Normalize(void *src, void *dst);
 /* --- extern decls: sda21-referenced data --- */
 extern int g_characterId;
 extern int g_pcbSlotMode;
-extern unsigned int lbl_806D4F70;
-extern unsigned int lbl_806D4F78;
-extern unsigned int lbl_806D4F7C;
-extern unsigned int lbl_806D4F80;
-extern unsigned int lbl_806D4F84;
-extern unsigned int lbl_806D4F88;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -339,7 +324,7 @@ static inline int RC_PastGoal(Vec3 *p, RCDirLine *goal)
 {
     Vec3 v;
     Vec3_Subtract(p, &goal->a, &v);
-    return Vec3_Dot(&v, &goal->normal) > RCF(lbl_806D4F54);
+    return Vec3_Dot(&v, &goal->normal) > 0.0f;
 }
 
 struct RCQuadPts { float p[4][2]; };
@@ -425,6 +410,13 @@ clCGameWC::clCGameWC() {
     SetResourceLoadingFlag(1);
 }
 
+/* The idle test is an inline helper: written in Update's body, its 0.1f is
+ * CSE'd early and lands before 1.0f in .sdata2. */
+static inline bool IsIdleInput(float accel, float brake)
+{
+    return accel < 0.1f && brake < 0.1f;
+}
+
 int clCGameWC::Update()
 {
     RCHitInfo info;
@@ -453,17 +445,17 @@ int clCGameWC::Update()
         if (g_autoAccelerate == 0) {
             a = input->GetAccelerator();
         } else {
-            a = RCF(lbl_806D4F48);
+            a = 0.8f;
         }
         accel = a;
         brake = input->GetBrake();
         steer = input->GetSteering();
         holding = 0;
-        if (a < RCF(lbl_806D4F50) && brake < RCF(lbl_806D4F50) && IsRaceStarted()) {
+        if (IsIdleInput(a, brake) && IsRaceStarted()) {
             holding = 1;
         }
         if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) {
-            accel = RCF(lbl_806D4F4C);
+            accel = 1.0f;
         }
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((RCCar *)car))));
         if (RC_InsideStartQuad(&pos, (float *)edges) == 1) {
@@ -474,12 +466,12 @@ int clCGameWC::Update()
                 yaw = yaw % 360;
             }
             if (yaw >= 0 && yaw < 170) {
-                steer = RCF(lbl_806D4F4C);
+                steer = 1.0f;
             }
             if (yaw > 190 && yaw < 360) {
-                steer = RCF(lbl_806D4F58);
+                steer = -1.0f;
             }
-            accel = RCF(lbl_806D4F4C);
+            accel = 1.0f;
         }
         CarObject_ApplyInput(((RCCar *)car), steer, accel, brake, IsRaceStarted());
         CarObject_FrameUpdate(((RCCar *)car), 0);
@@ -489,15 +481,15 @@ int clCGameWC::Update()
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
         Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((RCCar *)car))));
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
-        Vec2_RotateY(&off, &off, RCF(lbl_806D4F5C));
+        Vec2_RotateY(&off, &off, 3.141592f);
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
-        Vec2_RotateY(&dir, &dir, RCF(lbl_806D4F5C));
+        Vec2_RotateY(&dir, &dir, 3.141592f);
         Vec3_Add_DestFirst(&at, &eye, &dir);
         CObj_LoadIntoGX(scene, &eye);
         CObj_ApplyViewport(scene, &at);
     } else {
-        CarObject_ApplyInput(((RCCar *)car), RCF(lbl_806D4F54), RCF(lbl_806D4F54), RCF(lbl_806D4F54), 1);
-        KartMovement_SetSpeedScale(((RCCar *)car), RCF(lbl_806D4F60));
+        CarObject_ApplyInput(((RCCar *)car), 0.0f, 0.0f, 0.0f, 1);
+        KartMovement_SetSpeedScale(((RCCar *)car), 0.5f);
         CarObject_FrameUpdate(((RCCar *)car), 0);
         ChallengeGoalCamera_Update(goalCam, scene,
                                    KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((RCCar *)car))));
@@ -539,12 +531,9 @@ int clCGameWC::Update()
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && x41 == 0) {
-        float t;
-        float zero;
-        zero = RCF(lbl_806D4F54);
-        t = RC_TIME;
-        if (zero <= t) {
-            RC_TIME = t - RCF(lbl_806D4F64);
+        float zero = 0.0f;
+        if (zero <= RC_TIME) {
+            RC_TIME -= 0.016666668f;
             if (RC_TIME < zero) {
                 RC_TIME = zero;
                 x41 = 1;
@@ -553,7 +542,7 @@ int clCGameWC::Update()
         }
     }
     HudManager_SetSpeed(hud, RC_TIME);
-    HudManager_SetSpeedPercent(hud, RCF(lbl_806D4F68) * CarObject_CalcSpeedRatio(((RCCar *)car)));
+    HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(((RCCar *)car)));
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(((RCCar *)car)));
     HUD_FrameUpdate(hud);
     TransitionEffect_Tick(SINGLETON_INSTANCE(*(void **)&g_screenEffect));

@@ -575,7 +575,6 @@ s32 AmJvs_Update(void) {
     InitTimer = 0;    \
     InitNode = 0
 
-static const char lbl_803F2768[] = "namco ltd.;GC-AM BASE PCB;Ver1.00;JPN,TRIFORCE";
 
 s32 AmJvs_InitStep(void) {
     u8* res = Jvs_GetTxResultPtr();
@@ -696,7 +695,7 @@ s32 AmJvs_InitStep(void) {
     case 8:
         JvsTx_Begin();
         JvsReq_Begin(InitNode);
-        JvsReq_MainBoardId(lbl_803F2768);
+        JvsReq_MainBoardId("namco ltd.;GC-AM BASE PCB;Ver1.00;JPN,TRIFORCE");
         JvsReq_End();
         JvsTx_Finish();
         JvsTx_Send();
