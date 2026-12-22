@@ -4686,6 +4686,20 @@ is read through `li rN, g_popupState@sda21` + 4), so two separate globals is
 not the answer either. Lead not closed: compare with a leaf function of the
 same shape in a unit compiled by the same compiler that matches naturally.
 
+## String objects that stay named arrays (lane 3, 2026-12-22)
+
+- MWCC puts a unit's named .rodata objects first, in source order, and the
+  string literals after all of them (the literals that initialise a
+  .rodata table are the exception: they come right before that table). So a
+  string the target has between two named tables cannot be a literal used by
+  a .data pointer table or by code. It was a named array in the original too.
+  Seen in clCSSceneAttract (the op_demo_* joint names moved to the end of
+  .rodata when tried as literals), clPacnflower (the model names sit before
+  the position tables), clYokome (the digit tables), and clKPTrap (three joint
+  names nothing reads, right after sSpeedCurves).
+- tools/string_objects.py also counts class names: every `clFlowX` that the
+  clFlow units name as a type counts as an extern use of the RTTI string.
+
 ## Card and backup record views, lane 2 (12-22 evening)
 
 - A typed struct assignment of PlayerData (or OSCalendarTime) copies member
