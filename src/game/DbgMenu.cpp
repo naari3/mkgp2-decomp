@@ -172,9 +172,9 @@ extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
 
-extern DbgMenuEntry DbgMenu_HandleInput_data_8041C920[];
-extern int DbgMenu_HandleInput_data_806CF330;
-extern int TestMenuScrollList_Update_data_806CF32C;
+extern DbgMenuEntry g_dbgSceneEntries[];
+extern int g_dbgSceneCount;
+extern int g_scrollListCount;
 extern char lbl_806D5870[4];
 extern char lbl_806D5874[4];
 extern void *__vt__8clHidaka[];
@@ -191,17 +191,17 @@ extern void *__vt__15clHidaka_test05[];
 extern void *__vt__15clHidaka_test03[];
 extern void *__vt__15clHidaka_test02[];
 extern void *__vt__15clHidaka_test01[];
-extern int DbgMenu_bss_806D14C4;
-extern int DbgMenu_bss_806D14C0;
-extern int DbgMenu_data_8041C7E0[16];
-extern PaletteSet DbgMenu_bss_8063825C;
-extern PaletteSet DbgMenu_bss_806382AC;
+extern int g_dbgSprMng2TestResId;
+extern int g_dbgNextPaletteColor;
+extern int g_dbgPaletteColors[16];
+extern PaletteSet g_dbgAkabeiPalette;
+extern PaletteSet g_dbgJoutyuuPalette;
 extern char lbl_8032D064[];
 extern char lbl_8032D084[];
-extern char DbgScene08_AtrTest_Ctor_rodata_8032D098[];
-extern ScrollEntry TestMenuScrollList_Update_data_8041C8C0[];
-extern float TestMenuScrollList_Update_bss_806D14C8;
-extern signed char TestMenuScrollList_Update_bss_806D14CC;
+extern char g_atrTestStrings[];
+extern ScrollEntry g_scrollListEntries[];
+extern float g_scrollListY;
+extern signed char g_scrollListInit;
 extern const float lbl_806D5878;
 extern const float lbl_806D587C;
 extern const float lbl_806D5880;
@@ -247,7 +247,7 @@ extern "C" {
 extern void ModelView_Draw(DbgModel *p);
 extern unsigned char ModelView_UpdateDone(DbgModel *view);
 extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
-extern JointTable TestMenuJointBrowser_Update_rodata_8032CC64;
+extern JointTable g_jointBrowserTable;
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
 extern void GXSetCullMode(int a);
@@ -272,9 +272,9 @@ extern unsigned char AnimState_Step(void *anim);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void SpriteHandle_Destroy(int h);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
-extern unsigned char DbgMenu_data_8041C8A0[];
-extern Particle DbgScene_bss_80618C68[500];
-extern char DbgMenu_bss_80638068[500];
+extern unsigned char g_dbgParticleResTree[];
+extern Particle g_dbgParticles[500];
+extern char g_dbgParticleUsed[500];
 extern void *__vt__15clHidaka_test04[];
 extern char lbl_806D58CC[8];
 extern const float lbl_806D58AC;
@@ -348,7 +348,7 @@ class clHidaka_test02;
 #include "game/types/KartModelFiles.h"
 
 extern "C" {
-extern char DbgMenu_rodata_8032CB38[];
+extern char g_tplTestStageNames[];
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
 extern char lbl_806D58F8[8];
@@ -399,9 +399,9 @@ extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
 #define STR(off) (str + (off))
 
 extern "C" {
-extern int DbgScene01_SprMng2Test_InputCheck_data_806CF320;
-extern int DbgScene01_SprMng2Test_InputCheck_data_8041C860[];
-extern void *DbgScene_DrawTexturedQuad_data_8041C820[16];
+extern int g_sprMng2TestResStopCount;
+extern int g_sprMng2TestResStops[];
+extern void *g_dbgLoadedTlut[16];
 extern char lbl_806D5914[8];
 extern void AnimState_New(void *anim, void *src);
 }
@@ -442,7 +442,7 @@ public:
     virtual void Draw();
     virtual ~clHidaka_test00();
     clHidaka_test00() {
-        DbgMenu_bss_806D14C4 = 0x2AFA;
+        g_dbgSprMng2TestResId = 0x2AFA;
         PreloadResource(0x2AFA);
     }
 };
@@ -529,11 +529,11 @@ public:
 
 inline void PaletteSet::NextColor(void)
 {
-    int i = DbgMenu_bss_806D14C0;
-    color = DbgMenu_data_8041C7E0[i];
-    DbgMenu_bss_806D14C0 = i + 1;
-    if (DbgMenu_bss_806D14C0 >= 16) {
-        DbgMenu_bss_806D14C0 = 0;
+    int i = g_dbgNextPaletteColor;
+    color = g_dbgPaletteColors[i];
+    g_dbgNextPaletteColor = i + 1;
+    if (g_dbgNextPaletteColor >= 16) {
+        g_dbgNextPaletteColor = 0;
     }
 }
 
@@ -563,7 +563,7 @@ public:
     virtual ~clHidaka_test03();
 public:
     clHidaka_test03() {
-        LOAD_PALETTE_SET(DbgMenu_bss_8063825C, "tpl2_JP_at_sp_c10_akabei_a.tpl")
+        LOAD_PALETTE_SET(g_dbgAkabeiPalette, "tpl2_JP_at_sp_c10_akabei_a.tpl")
     }
 };
 
@@ -583,7 +583,7 @@ public:
     virtual ~clHidaka_test05();
 public:
     clHidaka_test05() {
-        LOAD_PALETTE_SET(DbgMenu_bss_806382AC, "tpl2_sp_joutyuu.tpl")
+        LOAD_PALETTE_SET(g_dbgJoutyuuPalette, "tpl2_sp_joutyuu.tpl")
         Frame_SetClearColor(0, 0x80, 0, 0);
     }
 };
@@ -615,7 +615,7 @@ public:
 public:
     clHidaka_test07() {
         clHidaka_test07 *p = this;
-        p->obj = new clNormal3D(DbgScene08_AtrTest_Ctor_rodata_8032D098, 1);
+        p->obj = new clNormal3D(g_atrTestStrings, 1);
     }
 };
 
@@ -793,11 +793,11 @@ static inline int Particle_Spawn(void *anim)
         return 0;
     }
     for (i = 0; i < 500; i++) {
-        if (!DbgMenu_bss_80638068[i]) {
-            e = &DbgScene_bss_80618C68[i];
+        if (!g_dbgParticleUsed[i]) {
+            e = &g_dbgParticles[i];
             Particle_Reset(e, anim);
             e->handle = 0;
-            DbgMenu_bss_80638068[i] = 1;
+            g_dbgParticleUsed[i] = 1;
             return i + 1;
         }
     }
@@ -807,15 +807,15 @@ static inline int Particle_Spawn(void *anim)
 static inline void Particle_SetPos(int h, float x, float y)
 {
     if (h != 0) {
-        DbgScene_bss_80618C68[h - 1].x = x;
-        DbgScene_bss_80618C68[h - 1].y = y;
+        g_dbgParticles[h - 1].x = x;
+        g_dbgParticles[h - 1].y = y;
     }
 }
 
 static inline void Particle_SetState(int h, char state)
 {
     if (h != 0) {
-        DbgMenu_bss_80638068[h - 1] = state;
+        g_dbgParticleUsed[h - 1] = state;
     }
 }
 
@@ -823,8 +823,8 @@ static inline void Particle_UpdatePool(void)
 {
     int i;
     for (i = 0; i < 500; i++) {
-        char *state = &DbgMenu_bss_80638068[i];
-        Particle *e = &DbgScene_bss_80618C68[i];
+        char *state = &g_dbgParticleUsed[i];
+        Particle *e = &g_dbgParticles[i];
         if (*state) {
             e->done = AnimState_Step(e->anim);
             if (e->handle == 0 && e->id != -1) {
@@ -847,9 +847,9 @@ static inline void ResetParticlePool(void)
 {
     int i;
     for (i = 0; i < 500; i++) {
-        Particle_Reset(&DbgScene_bss_80618C68[i], 0);
-        DbgScene_bss_80618C68[i].handle = 0;
-        DbgMenu_bss_80638068[i] = 0;
+        Particle_Reset(&g_dbgParticles[i], 0);
+        g_dbgParticles[i].handle = 0;
+        g_dbgParticleUsed[i] = 0;
     }
 }
 
@@ -939,7 +939,7 @@ static inline void QuadVtx(float x, float y, float u, float v)
 
 
 extern "C" {
-int DbgMenu_HandleInput_data_806CF330 = 14;
+int g_dbgSceneCount = 14;
 
 }
 
@@ -970,13 +970,13 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     if (e->ci != 0) {
         int k;
         for (k = 0; k < 16; k++) {
-            if (set->color == DbgMenu_data_8041C7E0[k]) {
+            if (set->color == g_dbgPaletteColors[k]) {
                 break;
             }
         }
-        if (DbgScene_DrawTexturedQuad_data_8041C820[k] != set->ci) {
+        if (g_dbgLoadedTlut[k] != set->ci) {
             GXLoadTlut(set->ci + idx * 0xC, set->color);
-            DbgScene_DrawTexturedQuad_data_8041C820[k] = set->ci;
+            g_dbgLoadedTlut[k] = set->ci;
         }
         GXLoadTexObj(set->rgb + idx * 0x20, 0);
     } else {
@@ -1040,24 +1040,24 @@ unsigned char clHidaka_test00::Update()
     if (pad->IsPressed(0x400) == 1) {
         return 1;
     }
-    prev = DbgMenu_bss_806D14C4;
+    prev = g_dbgSprMng2TestResId;
     if (pad->IsPressed(0x20) || (pad->IsHeld(0x20) && pad->IsHeld(1))) {
-        if (++DbgMenu_bss_806D14C4 >= 0x2B00) {
-            DbgMenu_bss_806D14C4 = 0;
+        if (++g_dbgSprMng2TestResId >= 0x2B00) {
+            g_dbgSprMng2TestResId = 0;
         }
     } else if (pad->IsPressed(0x10) || (pad->IsHeld(0x10) && pad->IsHeld(1))) {
-        if (--DbgMenu_bss_806D14C4 <= -1) {
-            DbgMenu_bss_806D14C4 = 0x2AFF;
+        if (--g_dbgSprMng2TestResId <= -1) {
+            g_dbgSprMng2TestResId = 0x2AFF;
         }
     } else if (pad->IsPressed(4) || pad->IsPressed(2)) {
         int i;
 
-        for (i = 0; i < DbgScene01_SprMng2Test_InputCheck_data_806CF320; i++) {
-            if (i == DbgScene01_SprMng2Test_InputCheck_data_806CF320 - 1) {
-                if (DbgScene01_SprMng2Test_InputCheck_data_8041C860[i] <= DbgMenu_bss_806D14C4) {
+        for (i = 0; i < g_sprMng2TestResStopCount; i++) {
+            if (i == g_sprMng2TestResStopCount - 1) {
+                if (g_sprMng2TestResStops[i] <= g_dbgSprMng2TestResId) {
                     break;
                 }
-            } else if (DbgScene01_SprMng2Test_InputCheck_data_8041C860[i] <= DbgMenu_bss_806D14C4 && DbgMenu_bss_806D14C4 < DbgScene01_SprMng2Test_InputCheck_data_8041C860[i + 1]) {
+            } else if (g_sprMng2TestResStops[i] <= g_dbgSprMng2TestResId && g_dbgSprMng2TestResId < g_sprMng2TestResStops[i + 1]) {
                 break;
             }
         }
@@ -1067,20 +1067,20 @@ unsigned char clHidaka_test00::Update()
             i--;
         }
         if (i <= -1) {
-            i = DbgScene01_SprMng2Test_InputCheck_data_806CF320 - 1;
+            i = g_sprMng2TestResStopCount - 1;
         }
-        if (DbgScene01_SprMng2Test_InputCheck_data_806CF320 <= i) {
+        if (g_sprMng2TestResStopCount <= i) {
             i = 0;
         }
-        DbgMenu_bss_806D14C4 = DbgScene01_SprMng2Test_InputCheck_data_8041C860[i];
+        g_dbgSprMng2TestResId = g_sprMng2TestResStops[i];
     }
-    OverlayText(2, 0, 0, lbl_806D5914, DbgMenu_bss_806D14C4);
-    if (prev != DbgMenu_bss_806D14C4) {
+    OverlayText(2, 0, 0, lbl_806D5914, g_dbgSprMng2TestResId);
+    if (prev != g_dbgSprMng2TestResId) {
         ReleaseResource(prev);
     }
     ResCtrl r;
     ResCtrl_Clear(&r);
-    r.resId = DbgMenu_bss_806D14C4;
+    r.resId = g_dbgSprMng2TestResId;
     r.flag = 1;
     r.x = 320.0f;
     r.y = 240.0f;
@@ -1255,7 +1255,7 @@ extern "C" void DbgScene03_TplTest_PollInput(clHidaka_test02 *self)
 
 extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
 {
-    char *str = DbgMenu_rodata_8032CB38;
+    char *str = g_tplTestStageNames;
     int row;
 
     if (self->next) {
@@ -1362,7 +1362,7 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
 
 extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
 {
-    char *str = DbgMenu_rodata_8032CB38;
+    char *str = g_tplTestStageNames;
     int row;
 
     if (self->inited == 0) {
@@ -1607,10 +1607,10 @@ void clHidaka_test03::Draw()
     GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
     GXSetVtxDesc(0xE, 1);
     GXSetVtxAttrFmt(0, 0xE, 1, 4, 0);
-    set = &DbgMenu_bss_8063825C;
+    set = &g_dbgAkabeiPalette;
     e0 = (TexPalEntry *)TEXGetPaletteEntry(set->pal, 0);
-    e1 = (TexPalEntry *)TEXGetPaletteEntry(DbgMenu_bss_8063825C.pal, 1);
-    GXLoadTexObj(DbgMenu_bss_8063825C.rgb, 0);
+    e1 = (TexPalEntry *)TEXGetPaletteEntry(g_dbgAkabeiPalette.pal, 1);
+    GXLoadTexObj(g_dbgAkabeiPalette.rgb, 0);
     if (e0->ci != 0) {
         GXLoadTlut(set->ci, 0);
     }
@@ -1650,7 +1650,7 @@ clHidaka_test03::~clHidaka_test03()
 clHidaka_test04::clHidaka_test04()
 {
     ResetParticlePool();
-    DbgScene_PreloadResourceTree((ResNode *)DbgMenu_data_8041C8A0);
+    DbgScene_PreloadResourceTree((ResNode *)g_dbgParticleResTree);
 }
 
 unsigned char clHidaka_test04::Update()
@@ -1660,7 +1660,7 @@ unsigned char clHidaka_test04::Update()
     if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
-    h = Particle_Spawn(DbgMenu_data_8041C8A0);
+    h = Particle_Spawn(g_dbgParticleResTree);
     Particle_SetPos(h, Rand_RangeFloat(0.0f, 640.0f), Rand_RangeFloat(0.0f, 480.0f));
     Particle_SetState(h, 2);
     Particle_UpdatePool();
@@ -1691,7 +1691,7 @@ void clHidaka_test05::Draw()
     r.x = 0.0f;
     r.y = 0.0f;
     r.z = 1.0f;
-    DbgScene_DrawTexturedQuad(&DbgMenu_bss_806382AC, &r, 0);
+    DbgScene_DrawTexturedQuad(&g_dbgJoutyuuPalette, &r, 0);
 }
 
 clHidaka_test05::~clHidaka_test05()
@@ -1749,7 +1749,7 @@ unsigned char clHidaka_test08::Update()
         return 1;
     }
     if (!self->view) {
-        JointTable t = TestMenuJointBrowser_Update_rodata_8032CC64;
+        JointTable t = g_jointBrowserTable;
 
         if (pad->IsPressed(2)) {
             self->sel++;
@@ -1843,24 +1843,24 @@ unsigned char clHidaka_test11::Update()
     InputPlayer *pad;
     int i;
 
-    if (!TestMenuScrollList_Update_bss_806D14CC) {
-        TestMenuScrollList_Update_bss_806D14CC = 1;
-        TestMenuScrollList_Update_bss_806D14C8 = -0.2f;
+    if (!g_scrollListInit) {
+        g_scrollListInit = 1;
+        g_scrollListY = -0.2f;
     }
     pad = Pad0();
     if (pad->IsPressed(0x400) == 1) {
         return 1;
     }
     if (pad->IsHeld(1) == 1) {
-        for (i = 0; i < TestMenuScrollList_Update_data_806CF32C; i++) {
+        for (i = 0; i < g_scrollListCount; i++) {
             ResCtrl r;
             ResCtrl_Clear(&r);
-            r.resId = TestMenuScrollList_Update_data_8041C8C0[i].id;
+            r.resId = g_scrollListEntries[i].id;
             r.flag = 1;
-            r.x = TestMenuScrollList_Update_data_8041C8C0[i].x;
-            r.y = TestMenuScrollList_Update_bss_806D14C8 + TestMenuScrollList_Update_data_8041C8C0[i].y;
+            r.x = g_scrollListEntries[i].x;
+            r.y = g_scrollListY + g_scrollListEntries[i].y;
             r.z = 1.0f;
-            r.rotation = TestMenuScrollList_Update_data_8041C8C0[i].w;
+            r.rotation = g_scrollListEntries[i].w;
             SpriteHandle_DrawOnce(&r, 7);
         }
     }
@@ -2037,17 +2037,17 @@ int clHidaka::Update()
             return -4;
         }
         if (pad->IsPressed(0x40) == 1) {
-            self->sel = (self->sel + DbgMenu_HandleInput_data_806CF330 - 1) % DbgMenu_HandleInput_data_806CF330;
+            self->sel = (self->sel + g_dbgSceneCount - 1) % g_dbgSceneCount;
         }
         if (pad->IsPressed(0x80) == 1) {
-            self->sel = (self->sel + DbgMenu_HandleInput_data_806CF330 + 1) % DbgMenu_HandleInput_data_806CF330;
+            self->sel = (self->sel + g_dbgSceneCount + 1) % g_dbgSceneCount;
         }
         if (pad->IsPressed(1) == 1) {
-            self->sub = DbgMenu_HandleInput_data_8041C920[self->sel].ctor();
+            self->sub = g_dbgSceneEntries[self->sel].ctor();
         }
         OverlayText(2, 0, self->sel, lbl_806D5870);
-        for (i = 0; i < DbgMenu_HandleInput_data_806CF330; i++) {
-            OverlayText(2, 2, i, lbl_806D5874, DbgMenu_HandleInput_data_8041C920[i].name);
+        for (i = 0; i < g_dbgSceneCount; i++) {
+            OverlayText(2, 2, i, lbl_806D5874, g_dbgSceneEntries[i].name);
         }
     } else if (self->sub->Update()) {
         delete self->sub;

@@ -196,9 +196,9 @@ float RisingTextSprite_Update_data_806CF308 = 1.5f;
 float RisingTextSprite_Update_data_806CF30C = 15.0f;
 unsigned char lbl_806CF310[] = "?@ABC";
 unsigned char lbl_806CF318[] = "DEFGH";
-int DbgScene01_SprMng2Test_InputCheck_data_806CF320 = 13;
+int g_sprMng2TestResStopCount = 13;
 float data_8041A4F8_data_806CF324[2] = {
     0.0f, 1.0f
 };
-int TestMenuScrollList_Update_data_806CF32C = 6;
+int g_scrollListCount = 6;
 

@@ -42,7 +42,7 @@ typedef struct ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool {
 } ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool;
 
 
-const char DbgScene08_AtrTest_Ctor_rodata_8032D098[472] = {
+const char g_atrTestStrings[472] = {
     105, 116, 95, 119, 95, 48, 52, 95, 101, 102, 102, 101,
     99, 116, 46, 100, 97, 116, 0, 0, 91, 118, 105, 101,
     119, 101, 114, 93, 0, 0, 0, 0, 109, 111, 118, 101,
