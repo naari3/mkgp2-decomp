@@ -3369,7 +3369,9 @@ game/ThinkBoxCreate.cpp:
 	.ctors      start:0x802E8928 end:0x802E892C
 	.rodata     start:0x803BD828 end:0x803BD91C
 	.data       start:0x804E4B68 end:0x804E4BE0
+	.bss        start:0x806792D8 end:0x806795B8
 	.sdata      start:0x806CFFB8 end:0x806CFFD8
+	.sbss       start:0x806D1920 end:0x806D1930
 
 game/clEnemyRunInterface.cpp:
 	extab       start:0x80016BDC end:0x80016E94
