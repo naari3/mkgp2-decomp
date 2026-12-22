@@ -1398,6 +1398,23 @@ Tried without result this round:
     constants (the __sinit, last in .text) first, then CardEntry_ctor's
     float pairs, then the step Draws, which is generation order run
     backwards from the end of the file, as -inline deferred would give.
+    Checked the same day: that lead is weak. The sinit's and CardEntry_ctor's
+    entries are named const objects (emitted at parse time), and the float
+    literals after them follow the extab order, which both build models give.
+    What does reproduce the extab pattern (a function followed by the
+    uninlined functions it calls, last call first, depth first) is deferred
+    on-demand generation of `inline` functions that are not inlined: with
+    the four step Draws marked `extern "C" inline` and `#pragma
+    inline_depth(1)` placed just before clFlowCard::Draw, Draw is 0xE8 and
+    CardEntry/CardBuy/CoinWait/CardRead_Draw come out weak at exactly the
+    target sizes, generated right after Draw. Under -inline deferred,
+    dont_inline (around caller or callee) and inline_max_size(16) do not
+    stop the inlining; inline_depth does, per caller (CardEntry_Draw stays
+    out of line up to depth 4, the others only at 1). A global
+    inline_depth(1) changes 116 functions, depth 3 still 36, so the original
+    either nested its steps' helpers more deeply than this source or set
+    the depth per region. Not landed (pragmas would be new fakematch
+    marks, and the weak copies need -sym on sections to land in .text order).
   - auto_ONKARTHIT_block.c (12-02, n3): fits the -sym on model with six
     files: the KartItem/CarObject main run; the ItemEffect dispatchers and
     ItemEffectDesc_OnApply_* (from CarObject_HandleItemEffect, generated
