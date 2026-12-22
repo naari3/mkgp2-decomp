@@ -103,7 +103,7 @@ void BootPCBCheck_Init();
 void BootPCBCheck_Display();
 unsigned char BootPCBCheck_Poll();
 void Timer_Decrement();
-void PCBComm_Process(int,int);
+#include "game/PCBCheck.h"
 int BootNotice_CheckEnterCondition();
 void SetSyncTarget(int);
 void DisplayContext_Flush(void *);

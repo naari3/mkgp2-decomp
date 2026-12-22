@@ -17,9 +17,8 @@ extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 extern "C" {
 extern InputState *g_pInputState;
 extern int g_figurePeerAnimIds[];
-int CountPeersWithRole(int role);
+#include "game/PCBCheck.h"
 #include "game/CreditMgr.h"
-float PcbSyncTable_GetMyValue(void);
 void PreloadResource(int id);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
@@ -28,8 +27,6 @@ void SetSyncTarget(int target);
 extern "C" {
 
 
-extern int CountPeersWithRole(int role);
-extern float PcbSyncTable_GetMyValue(void);
 extern void FlowTimer_Set(float timeLeft);
 extern int AttractJoin_Poll(void *self);
 extern int g_figurePeerAnimIds[];
@@ -169,7 +166,6 @@ struct AttractJoinState {
 extern "C" {
 extern unsigned char g_noCreditAtTitle;
 extern int g_pcbCreditChanged, g_gameMode;
-int CountPeersWithRole(int);
 unsigned char CreditMgr_AcceptorIsAbsent();
 void PlayStats_IncPlayCount();
 void PlayStats_BeginPlaySession();

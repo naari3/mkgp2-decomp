@@ -295,7 +295,7 @@ void GXDrawDone();
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
 void Timer_Decrement();
-void PCBComm_Process(int, int);
+#include "game/PCBCheck.h"
 void Frame_PostDrawOverlay();
 void Frame_UpdatePerFrameState();
 unsigned char ServiceButton_Handler();

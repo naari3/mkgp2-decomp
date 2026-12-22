@@ -4002,7 +4002,7 @@ extern void Frame_Begin(void);
 extern void SpriteHandlePool_GC(void);
 extern void Frame_PostDraw_BackupBuffer(void);
 extern void Timer_Decrement(void);
-extern void PCBComm_Process(int a, int b);
+#include "game/PCBCheck.h"
 extern void Frame_PostDrawOverlay(void);
 extern void Frame_UpdatePerFrameState(void);
 
