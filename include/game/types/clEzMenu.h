@@ -7,10 +7,7 @@
 struct EzMenuRect { float x, y, w, h; };
 /* The 0x94-byte sprite draw record (SpriteParams_SetColor; trivial
  * destructor EffectSlot_dtor, as in HomingMarker.cpp). */
-struct EffectSlot {
-    char opaque[0x94];
-    ~EffectSlot();
-};
+#include "game/types/EffectSlot.h"
 #include "game/types/clSceneInterface.h"
 struct clEzMenu : clSceneInterface {
     virtual ~clEzMenu();

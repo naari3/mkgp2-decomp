@@ -31,19 +31,8 @@ extern const Vec2f kWobbleAmplitude[3] = {
     {4.0f, 4.0f},
 };
 
-struct EffectObj {
-    EffectObj(const char *name);
-    ~EffectObj();
-    char pad00[0x4];
-};
-
-struct EffectSlot {
-    EffectSlot();
-    ~EffectSlot();
-    char pad00[0x2C];
-    int mode;
-    char pad30[0x64];
-};
+#include "game/types/EffectObj.h"
+#include "game/types/EffectSlot.h"
 
 
 extern "C" {

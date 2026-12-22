@@ -1125,10 +1125,10 @@ static const ModelParam sPlace_obj_geso_2_4 = { { -3190.2f, -3112.55f, 4308.61f 
 static const ModelParam sPlace_obj_geso_3_2 = { { -4238.25f, 41.0404f, 1308.0f }, 0.0f, 2.6179938f, 0.0f };
 static const ModelParam sPlace_obj_geso_3_3 = { { -3398.65f, 101.5633f, 2738.811f }, 0.0f, 4.1887903f, 0.0f };
 static const ModelParam sPlace_obj_geso_3_4 = { { -4236.25f, 103.2298f, 3668.012f }, 0.0f, 2.443461f, 0.0f };
-static const ModelParam sPlace_Unused_8037515C = { { -4261.62f, -433.46f, 610.8665f }, 0.0f, 2.268928f, 0.0f };
-static const ModelParam sPlace_Unused_8037515C_2 = { { -2995.97f, -1283.85f, 1211.873f }, 0.0f, 3.4906585f, 0.0f };
-static const ModelParam sPlace_Unused_8037515C_3 = { { -7055.93f, -2077.01f, 1679.653f }, 0.0f, 1.7453293f, 0.0f };
-static const ModelParam sPlace_Unused_8037515C_4 = { { -5146.07f, -450.817f, 572.424f }, 0.0f, 0.87266463f, 0.0f };
+static const ModelParam sPlace_obj_geso_unused = { { -4261.62f, -433.46f, 610.8665f }, 0.0f, 2.268928f, 0.0f };
+static const ModelParam sPlace_obj_geso_unused_2 = { { -2995.97f, -1283.85f, 1211.873f }, 0.0f, 3.4906585f, 0.0f };
+static const ModelParam sPlace_obj_geso_unused_3 = { { -7055.93f, -2077.01f, 1679.653f }, 0.0f, 1.7453293f, 0.0f };
+static const ModelParam sPlace_obj_geso_unused_4 = { { -5146.07f, -450.817f, 572.424f }, 0.0f, 0.87266463f, 0.0f };
 static const ModelParam sPlace_obj_geso_4 = { { -3514.5f, -609.82f, 2986.171f }, 0.0f, -0.87266463f, 0.0f };
 static const ModelParam sPlace_obj_geso_4_2 = { { -3787.39f, -1831.55f, 1893.304f }, 0.0f, 3.8397243f, 0.0f };
 static const ModelParam sPlace_obj_geso_4_3 = { { -4055.43f, -2366.17f, 806.6243f }, 0.0f, 2.268928f, 0.0f };
@@ -1150,11 +1150,11 @@ static const ModelDef sDefs_obj_geso_3[4] = {
     { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_3_4, 0xE },
     { 0, -1 },
 };
-static const ModelDef sUnusedDefs_8037515C[5] = {
-    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C, 0x3FE },
-    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_2, 0x3FE },
-    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_3, 0x3FE },
-    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_Unused_8037515C_4, 0x3FE },
+static const ModelDef sDefs_obj_geso_unused[5] = {
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_unused, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_unused_2, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_unused_3, 0x3FE },
+    { "obj_geso_joint", 2, 120.0f, 100.0f, 0x11, (void *)&sPlace_obj_geso_unused_4, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_geso_4[4] = {
@@ -1165,8 +1165,8 @@ static const ModelDef sDefs_obj_geso_4[4] = {
 };
 static const ModelParam sPlace_obj_utubo = { { -3774.02f, 444.9935f, 5895.402f }, 0.011835078f, -3.160704f, -0.19925725f };
 static const ModelParam sPlace_obj_utubo_2 = { { -4598.34f, 103.9875f, 178.5016f }, -0.21816616f, -2.6006978f, 0.26074347f };
-static const ModelParam sPlace_Unused_8037534C = { { -3447.12f, -2573.62f, 3433.146f }, -0.39673254f, -2.0587728f, 0.42558283f };
-static const ModelParam sPlace_Unused_8037534C_2 = { { -5086.0f, -2564.47f, 3663.878f }, -3.1559217f, -3.9062562f, 3.1378732f };
+static const ModelParam sPlace_obj_utubo_unused = { { -3447.12f, -2573.62f, 3433.146f }, -0.39673254f, -2.0587728f, 0.42558283f };
+static const ModelParam sPlace_obj_utubo_unused_2 = { { -5086.0f, -2564.47f, 3663.878f }, -3.1559217f, -3.9062562f, 3.1378732f };
 static const ModelParam sPlace_obj_utubo_2_2 = { { -3532.29f, -3123.44f, -1516.24f }, 0.019062487f, 0.80928123f, 0.12202469f };
 static const ModelParam sPlace_obj_utubo_2_3 = { { -2793.44f, -3053.88f, 15.4991f }, -3.1559217f, -1.1262627f, 3.1415927f };
 static const ModelDef sDefs_obj_utubo[3] = {
@@ -1174,9 +1174,9 @@ static const ModelDef sDefs_obj_utubo[3] = {
     { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_2, 0xE },
     { 0, -1 },
 };
-static const ModelDef sUnusedDefs_8037534C[3] = {
-    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_Unused_8037534C, 0x3FE },
-    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_Unused_8037534C_2, 0x3FE },
+static const ModelDef sDefs_obj_utubo_unused[3] = {
+    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_unused, 0x3FE },
+    { "obj_utubo_joint", 2, 800.0f, 120.0f, 0x1, (void *)&sPlace_obj_utubo_unused_2, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_utubo_2[3] = {
@@ -1247,37 +1247,37 @@ static const Vec3f sPathPoints_obj_shark_2_4[4] = {
     { -3537.13f, -2938.47f, -3806.89f },
     { -6934.71f, -2894.52f, -4189.61f },
 };
-static const Vec3f sPathPoints_Unused_803759A8[4] = {
+static const Vec3f sPathPoints_obj_shark_unused[4] = {
     { -2151.58f, 295.8005f, -1862.38f },
     { -2361.06f, 283.741f, -2436.7f },
     { -2846.74f, 260.5587f, -2211.5f },
     { -2649.72f, 253.1692f, -1698.06f },
 };
-static const Vec3f sPathPoints_Unused_803759A8_2[4] = {
+static const Vec3f sPathPoints_obj_shark_unused_2[4] = {
     { -4329.53f, 386.092f, 2637.034f },
     { -5082.75f, 380.3309f, 2571.108f },
     { -5184.02f, 396.67f, 3297.25f },
     { -4397.26f, 373.9259f, 3398.868f },
 };
-static const Vec3f sPathPoints_Unused_803759A8_3[4] = {
+static const Vec3f sPathPoints_obj_shark_unused_3[4] = {
     { -2689.4f, 443.419f, 4038.055f },
     { -3257.71f, 432.616f, 4069.248f },
     { -3270.57f, 457.6185f, 4694.567f },
     { -2696.29f, 438.1711f, 4691.373f },
 };
-static const Vec3f sPathPoints_Unused_80375A18[4] = {
+static const Vec3f sPathPoints_obj_shark_unused2[4] = {
     { -3572.55f, 95.0f, 50.0f },
     { -4204.98f, -90.0f, 23.6817f },
     { -4231.06f, -66.2141f, 550.0f },
     { -3577.47f, 88.5355f, 520.0f },
 };
-static const Vec3f sPathPoints_Unused_80375A18_2[4] = {
+static const Vec3f sPathPoints_obj_shark_unused2_2[4] = {
     { -1908.07f, -868.433f, 553.109f },
     { -2661.3f, -1064.66f, 487.1829f },
     { -2762.56f, -1084.27f, 1213.324f },
     { -1975.8f, -916.547f, 1314.943f },
 };
-static const Vec3f sPathPoints_Unused_80375A18_3[4] = {
+static const Vec3f sPathPoints_obj_shark_unused2_3[4] = {
     { -5889.93f, -1622.31f, 1465.602f },
     { -6172.36f, -1634.37f, 892.8392f },
     { -6658.04f, -1657.55f, 1159.735f },
@@ -1307,12 +1307,12 @@ static const ModelPath sPath_obj_shark_3 = { (Vec3f *)sPathPoints_obj_shark_3, 4
 static const ModelPath sPath_obj_shark_2_2 = { (Vec3f *)sPathPoints_obj_shark_2_2, 4, 0.008333334f };
 static const ModelPath sPath_obj_shark_2_3 = { (Vec3f *)sPathPoints_obj_shark_2_3, 4, 0.008333334f };
 static const ModelPath sPath_obj_shark_2_4 = { (Vec3f *)sPathPoints_obj_shark_2_4, 4, 0.008333334f };
-static const ModelPath sPath_Unused_803759A8 = { (Vec3f *)sPathPoints_Unused_803759A8, 4, 0.008333334f };
-static const ModelPath sPath_Unused_803759A8_2 = { (Vec3f *)sPathPoints_Unused_803759A8_2, 4, 0.008333334f };
-static const ModelPath sPath_Unused_803759A8_3 = { (Vec3f *)sPathPoints_Unused_803759A8_3, 4, 0.008333334f };
-static const ModelPath sPath_Unused_80375A18 = { (Vec3f *)sPathPoints_Unused_80375A18, 4, 0.008333334f };
-static const ModelPath sPath_Unused_80375A18_2 = { (Vec3f *)sPathPoints_Unused_80375A18_2, 4, 0.008333334f };
-static const ModelPath sPath_Unused_80375A18_3 = { (Vec3f *)sPathPoints_Unused_80375A18_3, 4, 0.008333334f };
+static const ModelPath sPath_obj_shark_unused = { (Vec3f *)sPathPoints_obj_shark_unused, 4, 0.008333334f };
+static const ModelPath sPath_obj_shark_unused_2 = { (Vec3f *)sPathPoints_obj_shark_unused_2, 4, 0.008333334f };
+static const ModelPath sPath_obj_shark_unused_3 = { (Vec3f *)sPathPoints_obj_shark_unused_3, 4, 0.008333334f };
+static const ModelPath sPath_obj_shark_unused2 = { (Vec3f *)sPathPoints_obj_shark_unused2, 4, 0.008333334f };
+static const ModelPath sPath_obj_shark_unused2_2 = { (Vec3f *)sPathPoints_obj_shark_unused2_2, 4, 0.008333334f };
+static const ModelPath sPath_obj_shark_unused2_3 = { (Vec3f *)sPathPoints_obj_shark_unused2_3, 4, 0.008333334f };
 static const ModelPath sPath_obj_shark_3_2 = { (Vec3f *)sPathPoints_obj_shark_3_2, 4, 0.008333334f };
 static const ModelPath sPath_obj_shark_3_3 = { (Vec3f *)sPathPoints_obj_shark_3_3, 4, 0.008333334f };
 static const ModelPath sPath_obj_shark_3_4 = { (Vec3f *)sPathPoints_obj_shark_3_4, 4, 0.008333334f };
@@ -1328,16 +1328,16 @@ static const ModelDef sDefs_obj_shark_2[4] = {
     { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_2_4, 0x3FE },
     { 0, -1 },
 };
-static const ModelDef sUnusedDefs_803759A8[4] = {
-    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8, 0xE },
-    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8_2, 0xE },
-    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_803759A8_3, 0xE },
+static const ModelDef sDefs_obj_shark_unused[4] = {
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_unused, 0xE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_unused_2, 0xE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_unused_3, 0xE },
     { 0, -1 },
 };
-static const ModelDef sUnusedDefs_80375A18[4] = {
-    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18, 0x3FE },
-    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18_2, 0x3FE },
-    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_Unused_80375A18_3, 0x3FE },
+static const ModelDef sDefs_obj_shark_unused2[4] = {
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_unused2, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_unused2_2, 0x3FE },
+    { "obj_shark_joint", 3, 260.0f, 60.0f, 0x1, (void *)&sPath_obj_shark_unused2_3, 0x3FE },
     { 0, -1 },
 };
 static const ModelDef sDefs_obj_shark_3[4] = {

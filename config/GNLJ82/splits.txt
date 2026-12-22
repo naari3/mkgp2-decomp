@@ -2690,9 +2690,6 @@ game/mapobject/clMiyazaki.cpp:
 	.sdata2     start:0x806D8ED0 end:0x806D9080
 	.sdata2     start:0x806D9080 end:0x806D9248
 
-game/autodata/data_80491988.c:
-	.data       start:0x80491988 end:0x80495BB0
-
 game/miyazakiconsole/miyazakiconsole.cpp:
 	extab       start:0x80011A58 end:0x80011A80
 	extabindex  start:0x80026A44 end:0x80026A80
@@ -2716,6 +2713,7 @@ game/miyazakishare/DListUtil.c:
 	extabindex  start:0x80026B1C end:0x80026CE4
 	.text       start:0x80181790 end:0x801869F8
 	.rodata     start:0x80376F60 end:0x80377030
+	.data       start:0x80491988 end:0x80495BB0
 	.bss        start:0x80677E18 end:0x80677EC8
 	.sbss       start:0x806D1678 end:0x806D1680
 	.sdata2     start:0x806D9260 end:0x806D9298
@@ -3458,29 +3456,16 @@ game/G2DLoad.cpp:
 	.sbss       start:0x806D1968 end:0x806D1978
 	.sdata2     start:0x806DA710 end:0x806DA738
 
-game/autodata/sdata2_806DA738.c:
-	.sdata2     start:0x806DA738 end:0x806DA7D8
-
 game/TextRenderer_Draw.cpp:
-	extab       start:0x80017688 end:0x800176A0
-	extabindex  start:0x8002906C end:0x80029078
-	.text       start:0x801F8A34 end:0x801F8D58
-	.data       start:0x804E5590 end:0x804E83C0
-
-game/CardChar.c:
-	.text       start:0x801F8D58 end:0x801F8E58
-	.data       start:0x804E83C0 end:0x804EB6B0
-
-game/TextRenderer_GetInstance.c:
-	extab       start:0x800176A0 end:0x800176A8
-	extabindex  start:0x80029078 end:0x80029084
-	.text       start:0x801F8E58 end:0x801F8E90
+	extab       start:0x80017688 end:0x800176D0
+	extabindex  start:0x8002906C end:0x800290C0
+	.text       start:0x801F8A34 end:0x801F9518
+	.data       start:0x804E5590 end:0x804EB6B0
 	.sbss       start:0x806D1978 end:0x806D1980
+	.sdata2     start:0x806DA738 end:0x806DA778
 
-game/TexMgr.cpp:
-	extab       start:0x800176A8 end:0x800176D0
-	extabindex  start:0x80029084 end:0x800290C0
-	.text       start:0x801F8E90 end:0x801F9518
+game/autodata/sdata2_806DA778.c:
+	.sdata2     start:0x806DA778 end:0x806DA7D8
 
 game/TextDraw_ReleaseGlyphs.cpp:
 	extab       start:0x800176D0 end:0x800176E0

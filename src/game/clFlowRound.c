@@ -129,7 +129,7 @@ short g_cupBannerRes[8] = {
 short g_roundMirrorLabels[4] = { 0x1977, 0x1978, 0x1979, 0x197A };
 
 /* === .rodata 0x8039B308..0x8039B3C8 (class names and the debug string follow) === */
-extern const short clFlowRound_Init_rodata_8039B308[8][3];
+extern const short kCupPanelResIds[8][3];
 struct RoundArrow {
     float lx;
     float ly;
@@ -138,13 +138,15 @@ struct RoundArrow {
     float ry;
     float rrot;
 };
-extern const RoundArrow clFlowRound_Update_rodata_8039B338[4];
-const short clFlowRound_Init_rodata_8039B308[8][3] = {
+extern const RoundArrow kRoundArrows[4];
+/* Cup panel resource per cup, by how far the cup is cleared (locked, unlocked, completed). */
+const short kCupPanelResIds[8][3] = {
     { 0x1A24, 0x1A25, 0x1A26 }, { 0x1A00, 0x1A01, 0x1A02 }, { 0x19EE, 0x19EF, 0x19F0 },
     { 0x1A36, 0x1A37, 0x1A38 }, { 0x1A12, 0x1A13, 0x1A14 }, { 0x1A48, 0x1A49, 0x1A4A },
     { 0x1A6C, 0x1A6D, 0x1A6E }, { 0x1A5A, 0x1A5B, 0x1A5C },
 };
-const RoundArrow clFlowRound_Update_rodata_8039B338[4] = {
+/* Left and right arrow position and angle around each round tile. */
+const RoundArrow kRoundArrows[4] = {
     { 0.0f, 0.0f, 0.0f, 144.0f, 204.0f, -40.0f }, { 124.0f, 195.0f, 150.0f, 260.0f, 195.0f, 40.0f },
     { 254.0f, 204.0f, -150.0f, 388.0f, 204.0f, -40.0f }, { 384.0f, 195.0f, 150.0f, 0.0f, 0.0f, 0.0f },
 };
@@ -492,16 +494,16 @@ static inline void SetScale(Sprite *spr, float x, float y) {
 static inline void PlaceArrows(clFlowRound *self) {
     self->showArrowLeft = 0;
     if (self->arrowLeft != 0) {
-        SetPos(self->arrowLeft, clFlowRound_Update_rodata_8039B338[self->round].lx, clFlowRound_Update_rodata_8039B338[self->round].ly);
-        self->arrowLeft->rot = lbl_806D9D08 * clFlowRound_Update_rodata_8039B338[self->round].lrot;
+        SetPos(self->arrowLeft, kRoundArrows[self->round].lx, kRoundArrows[self->round].ly);
+        self->arrowLeft->rot = lbl_806D9D08 * kRoundArrows[self->round].lrot;
         if (self->round != 0) {
             self->showArrowLeft = 1;
         }
     }
     self->showArrowRight = 0;
     if (self->arrowRight != 0) {
-        SetPos(self->arrowRight, clFlowRound_Update_rodata_8039B338[self->round].rx, clFlowRound_Update_rodata_8039B338[self->round].ry);
-        self->arrowRight->rot = lbl_806D9D08 * clFlowRound_Update_rodata_8039B338[self->round].rrot;
+        SetPos(self->arrowRight, kRoundArrows[self->round].rx, kRoundArrows[self->round].ry);
+        self->arrowRight->rot = lbl_806D9D08 * kRoundArrows[self->round].rrot;
         if (self->round != 3 && self->round < self->unlocked - 1) {
             self->showArrowRight = 1;
         }
@@ -879,8 +881,8 @@ clFlowRound::clFlowRound() {
     PreloadResource(s_roundRes[cup][1].b + 6);
     PreloadResource(s_roundRes[cup][1].a);
     PreloadResource(s_roundRes[cup][1].a + 9);
-    PreloadResource(clFlowRound_Init_rodata_8039B308[cup][0]);
-    PreloadResource(clFlowRound_Init_rodata_8039B308[cup][0] + 9);
+    PreloadResource(kCupPanelResIds[cup][0]);
+    PreloadResource(kCupPanelResIds[cup][0] + 9);
     PreloadResource(0x194C);
     PreloadResource(0x195E);
     PreloadResource(0x196F);
@@ -944,7 +946,7 @@ clFlowRound::clFlowRound() {
     if (RoundCupIsCompleted(&g_playerData, g_ccClass, g_cupId, self->mode == 1 ? 1 : 0)) {
         level = 2;
     }
-    self->cupPanel.resId = clFlowRound_Init_rodata_8039B308[g_cupId - 1][level];
+    self->cupPanel.resId = kCupPanelResIds[g_cupId - 1][level];
     self->cupPanel.flag = 1;
     self->cupPanel.x = lbl_806D9D68;
     self->cupPanel.y = lbl_806D9D6C;

@@ -579,10 +579,6 @@
     "@93": "@etb_800080D8",
     "@94": "@eti_80020FC0"
   },
-  "src/game/TexMgr.cpp": {
-    "extab_TexMgr_Apply": "@etb_800176C8",
-    "extabindex_TexMgr_Apply": "@eti_800290B4"
-  },
   "src/game/LUT_Trig.c": {
     "@20": "@etb_80008090",
     "@21": "@eti_80020F54",
@@ -5413,8 +5409,10 @@
   },
   "src/game/TextRenderer_Draw.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "@91": "@etb_80017688",
-    "@92": "@eti_8002906C",
+    "@94": "@etb_80017688",
+    "@95": "@eti_8002906C",
+    "@344": "@etb_800176C8",
+    "@345": "@eti_800290B4",
     "sGlyphTable": "global:g_glyphTable"
   },
   "src/game/clCpop.cpp": {
@@ -8443,17 +8441,6 @@
   },
   "src/game/objview/clMRAirShip.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "lbl_80377030": "global:lbl_80377030",
-    "lbl_803770C0": "global:lbl_803770C0",
-    "lbl_8037712C": "global:lbl_8037712C",
-    "lbl_8037713C": "global:lbl_8037713C",
-    "lbl_80377154": "global:lbl_80377154",
-    "lbl_8037716C": "global:lbl_8037716C",
-    "lbl_80377184": "global:lbl_80377184",
-    "lbl_80377194": "global:lbl_80377194",
-    "lbl_803771AC": "global:lbl_803771AC",
-    "lbl_803771C4": "global:lbl_803771C4",
-    "lbl_803771DC": "global:lbl_803771DC",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__RTTI__11clMRAirShip": "global:__RTTI__11clMRAirShip",
