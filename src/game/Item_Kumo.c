@@ -42,14 +42,6 @@ static const VecCurve5 sWobbleCurve = {
     { 1.0f, 1.0817f, 0.9843f, 0.984f, 1.0f },
 };
 static const Vec sWobbleScaleInit = { 1.0f, 1.0f, 1.0f };
-static const char sRaiunCenterJoint[28] = "item_raiun_center1_joint";
-static const char sYukigumoCenterJoint[28] = "item_yukigumo_center1_joint";
-static const char sAmagumoCenterJoint[28] = "item_amagumo_center1_joint";
-static const char sModelJoint[20] = "item_model_joint";
-static const char sRaiunJoint[20] = "item_raiun_joint";
-static const char sChain6Joint[20] = "item_me_chn6_joint";
-static const char sYukigumoJoint[20] = "item_yukigumo_joint";
-static const char sAmagumoJoint[20] = "item_amagumo_joint";
 
 
 void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
@@ -62,13 +54,13 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 
     switch (self->kind) {
     case 0x71:
-        JointByName_GetWorldPosition(&pos, &self->sprite, sRaiunCenterJoint);
+        JointByName_GetWorldPosition(&pos, &self->sprite, "item_raiun_center1_joint");
         break;
     case 0x72:
-        JointByName_GetWorldPosition(&pos, &self->sprite, sYukigumoCenterJoint);
+        JointByName_GetWorldPosition(&pos, &self->sprite, "item_yukigumo_center1_joint");
         break;
     case 0x73:
-        JointByName_GetWorldPosition(&pos, &self->sprite, sAmagumoCenterJoint);
+        JointByName_GetWorldPosition(&pos, &self->sprite, "item_amagumo_center1_joint");
         break;
     }
     switch (self->kind) {
@@ -418,19 +410,19 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 
     switch (self->kind) {
     case 0x71:
-        SpriteSlot_SetJointScaleByName(&self->sprite, sModelJoint, scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, sRaiunJoint, scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, sChain6Joint, scaleC, scaleC, 1.0f);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_raiun_joint", scaleB.x, scaleB.y, scaleB.z);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
     case 0x72:
-        SpriteSlot_SetJointScaleByName(&self->sprite, sModelJoint, scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, sYukigumoJoint, scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, sChain6Joint, scaleC, scaleC, 1.0f);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_yukigumo_joint", scaleB.x, scaleB.y, scaleB.z);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
     case 0x73:
-        SpriteSlot_SetJointScaleByName(&self->sprite, sModelJoint, scaleA, scaleA, scaleA);
-        SpriteSlot_SetJointScaleByName(&self->sprite, sAmagumoJoint, scaleB.x, scaleB.y, scaleB.z);
-        SpriteSlot_SetJointScaleByName(&self->sprite, sChain6Joint, scaleC, scaleC, 1.0f);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_amagumo_joint", scaleB.x, scaleB.y, scaleB.z);
+        SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
     }
 
@@ -810,7 +802,7 @@ void Item_Tick_Kumo(ItemObject *self)
     if (sub->fx) {
         switch (self->kind) {
         case 0x71:
-            JointByName_GetWorldPosition(&jp, &self->sprite, sRaiunCenterJoint);
+            JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
             jp.y -= 2.0f;
             if (self->sprite.animated != 0) {
                 c1 = jp;
@@ -821,7 +813,7 @@ void Item_Tick_Kumo(ItemObject *self)
             }
             break;
         case 0x72:
-            JointByName_GetWorldPosition(&jp, &self->sprite, sYukigumoCenterJoint);
+            JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
             jp.y -= 6.0f;
             if (self->sprite.animated != 0) {
                 c3 = jp;
@@ -834,7 +826,7 @@ void Item_Tick_Kumo(ItemObject *self)
             }
             break;
         case 0x73:
-            JointByName_GetWorldPosition(&jp, &self->sprite, sAmagumoCenterJoint);
+            JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
             jp.y -= 5.0f;
             if (self->sprite.animated != 0) {
                 c5 = jp;

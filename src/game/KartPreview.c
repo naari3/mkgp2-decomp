@@ -454,9 +454,7 @@ extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 /* .rodata 0x803600E0..0x80360440 (TU-owned). The ctor addresses everything
  * from the section start, so the tables it reads are statics. */
 extern const int g_kartPreviewAnimIds[4];
-extern const char lbl_803600F0[9];
 const int g_kartPreviewAnimIds[4] = {0, 5, 42, 43};
-const char lbl_803600F0[9] = "mspacman";
 #define sKPWingJoint "chara_peach_pony_null_joint"
 #define sKPWingModel "pony.dat"
 #define sKPFmtHead "chara_%s_hand_goo_joint"
@@ -491,33 +489,21 @@ const char lbl_803600F0[9] = "mspacman";
 #define sKPHidden17 "cart_punk_tire_fr_joint"
 #define sKPHidden18 "cart_punk_tire_rl_joint"
 #define sKPHidden19 "cart_punk_tire_rr_joint"
-extern char lbl_806D7670[];
-extern char lbl_806D7678[];
-extern char lbl_806D7680[];
-extern char lbl_806D7688[];
-extern char lbl_806D7690[];
-extern char lbl_806D7698[];
-extern char lbl_806D76A0[];
-extern char lbl_806D76A8[];
-extern char lbl_806D76B0[];
-extern char lbl_806D76B8[];
-extern char lbl_806D76C0[];
-extern char lbl_806D76C8[];
 /* Character name stems of the preview model files (.data). */
 char *g_kartPreviewCharaNames[13] = {
-    (char *)&lbl_806D7670,
-    (char *)&lbl_806D7678,
-    (char *)&lbl_806D7680,
-    (char *)&lbl_806D7688,
-    (char *)&lbl_806D7690,
-    (char *)&lbl_806D7698,
-    (char *)&lbl_806D76A0,
-    (char *)&lbl_806D76A8,
-    (char *)&lbl_806D76B0,
-    (char *)&lbl_803600F0,
-    (char *)&lbl_806D76B8,
-    (char *)&lbl_806D76C0,
-    (char *)&lbl_806D76C8
+    "mario",
+    "luigi",
+    "wario",
+    "peach",
+    "koopa",
+    "kinopio",
+    "donkey",
+    "yoshi",
+    "pacman",
+    "mspacman",
+    "monster",
+    "waluigi",
+    "mametch"
 };
 extern void __dt__18clCSModelInterfaceFv();
 
