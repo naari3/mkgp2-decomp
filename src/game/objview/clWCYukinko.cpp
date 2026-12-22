@@ -65,7 +65,6 @@ static const Obj987Position sLongPositions[4] = {
     {{3750.0f, 63.0f, -2830.179931640625f}, 0.9075711965560913f},
 };
 // Shared origin used by the nearest-particle calculation in Update__11clWCYukinkoFv.
-static const Vec3f sZeroVec = {0.0f, 0.0f, 0.0f};
 
 extern "C" {
 extern int g_longRoundFlag, g_courseVariantIdx;
@@ -209,7 +208,7 @@ void clWCYukinko::Update() {
     if (o->count != 0) {
         CObj_GetEyePosition(GetCourseScene3D(), &eye);
         nearestDist = (-1.0f);
-        Vec3f nearest = sZeroVec;
+        Vec3f nearest = {0.0f, 0.0f, 0.0f};
         for (i = 0; i < o->count; i++) {
             entry = &o->items[i];
             Object_GetJObjPositionVec(entry->model, &pos);

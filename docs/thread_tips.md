@@ -3834,6 +3834,25 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   the class body, the whole class inline with an inline destructor (the
   table then lands after the template's, before clMnPopup's).
 
+## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
+
+The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
+amsrv), so a library-wide compiler or flag was the obvious suspect. Measured
+on amnet.c with the natural `t = &g_amNetTrace[n & 7];` (baseline 24 lines of
+label noise, natural form 48):
+
+- compilers: GC/1.3.2 (the unit's), 2.0, 2.5, 2.6, 2.7 all 48; 1.3 636;
+  1.3.2r 371; 1.0, 1.1, 1.2.5, 1.2.5n about 4170;
+- flags on 1.3.2: `-proc 750`, `-fp fmadd`, `-opt speed`, `-opt
+  nolifetimes`, `-opt nodeadcode` 48; `-O3`, `-opt level=3`, `-opt nodead`
+  84; `-opt nostrength` 120; `-opt noloop` 239; `-opt nopropagation` 387;
+  `-O4,s`, `-opt space` 653; `-opt nocse` 875; `-O2` 1429; `-opt
+  nopeephole` 1667; `-proc 603/604/generic` 1200 to 2200; no scheduling
+  2701.
+
+So the cause is in the source of each function, not in how the library was
+built.
+
 ## Fakematch retries by shape, 12-22: what did not move
 
 - CardData_InitDefaults (LR loaded before r31/r30): `return;`, a one-pass

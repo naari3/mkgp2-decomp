@@ -46,7 +46,6 @@ const DigitPosition g_raceDigitPositions[2][4] = {
     { { 62.0f, 146.0f }, { 62.0f, 99.0f }, { 80.0f, 155.0f }, { 80.0f, 107.0f } },
     { { 62.0f, 106.0f }, { 75.0f, 30.0f }, { 80.0f, 115.0f }, { 105.0f, 50.0f } }
 };
-const DigitMap g_raceDigitMap = { { 0, 1, -1, 2, 3, -1, -1, 4, 5, 6 } };
 int RaceDigits_data_806D0860[1] = { 0 };
 }
 
@@ -118,7 +117,7 @@ void DigitPanel::Update() {
         break;
     default: return;
     }
-    DigitMap map=g_raceDigitMap;
+    DigitMap map= { { 0, 1, -1, 2, 3, -1, -1, 4, 5, 6 } };
     int style=0;
     if(g_gameMode==1) {
         style=1;

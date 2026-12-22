@@ -96,7 +96,6 @@ const float lbl_803DB4B8[56] = {
 #include "game/types/Vec2.h"
 
 static const Vec2 kIconOffset[13] = {{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 8.0f}, {0.0f, 0.0f}, {0.0f, 10.0f}, {0.0f, 0.0f}, {0.0f, -16.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 8.0f}};
-static const Vec3 sPenOrigin = {0.0f, 0.0f, -3.0f};
 
 struct EmblemRes {
     int score;
@@ -613,7 +612,7 @@ void clFaceEffect::UpdateSpecial(unsigned char draw, float px, float py) {
             PSMTXIdentity(m);
             PSMTXIdentity(s);
             RotMtx(m, 0.0f, 0.0f, penRot);
-            Vec3 v = sPenOrigin;
+            Vec3 v = {0.0f, 0.0f, -3.0f};
             v.x = penX;
             v.y = penY;
             PSMTXMultVec(*CObj_GetProjMatrix_Cached(GetCourseScene3D()), &v, &v);

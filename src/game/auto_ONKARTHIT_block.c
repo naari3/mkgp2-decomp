@@ -21,9 +21,14 @@ typedef struct CarHeadView {
     /* 0x109 */ unsigned char resultSePlayed;  /* CoinEvent_PlayResultSE sets it */
 } CarHeadView;
 
-extern unsigned int g_playerCarObject;
-extern signed char g_coinSeAlternateInit;
-extern int g_coinSeAlternate;
+void *g_screenEffect;
+unsigned int g_playerCarObject;
+signed char g_coinSeAlternateInit;
+int g_coinSeAlternate;
+unsigned int g_carObjectList;
+int g_carObjectCount;
+float g_boostBlendScale;
+float g_boostBlendLevel;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
 
@@ -424,18 +429,12 @@ extern void *memset(void *, int, unsigned long);
 extern unsigned long strlen(const char *);
 
 /* --- extern decls: sda21-referenced data --- */
-extern int g_carObjectCount;
-extern unsigned int g_carObjectList;
 extern unsigned int g_gameMode;
 extern unsigned char g_lakituDropStarted;
 extern void *g_objCollChecker;
-extern unsigned int g_playerCarObject;
 extern unsigned int g_raceCamera;
 extern unsigned int g_ezTopUseMenuSystem;
 extern void *g_shadowAreaMgr;
-extern float KartMovement_UpdateBoostVisualBlend_bss_806D1080;
-extern float KartMovement_UpdateBoostVisualBlend_bss_806D1084;
-extern void *g_screenEffect;
 extern void *g_rankLog;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E4;
@@ -1574,8 +1573,6 @@ static const unsigned int KartItem_ApplyImpactReflectAndDampVelocity_rodata_802E
 static const unsigned int KartItem_PerFrameStep_rodata_802ED9F4[3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
-static const char lbl_802EDA20[51] = "clCarObject::clBodyDamageEffector result is error\n";
-static const char lbl_802EDA80[34] = "vector::construction length error";
 
 
 int ItemEffect_TryStartByCategory_Wrap(ItemStateBlock *self, int itemId, void *arg);
@@ -3790,7 +3787,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
         break;
     }
     default:
-        ((void (*)(const char *, ...))DebugPrintf)((const char *)lbl_802EDA20);
+        ((void (*)(const char *, ...))DebugPrintf)((const char *)"clCarObject::clBodyDamageEffector result is error\n");
         break;
     }
     KartItem_TickActiveEffectsTwoLane((ItemEffectTable *)self->kartItem);
@@ -6038,7 +6035,7 @@ static inline unsigned long Bitset_FillWord(unsigned char value) {
 }
 
 extern "C" void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *pval) {
-    if (n > Bitset_MaxSize()) throw std::length_error((const char *)lbl_802EDA80);
+    if (n > Bitset_MaxSize()) throw std::length_error((const char *)"vector::construction length error");
     if (n != 0) {
         self->size = n;
         self->cap = n + 32 - (((n - 1) & 31) + 1);
@@ -6200,8 +6197,8 @@ void StlList_InitEmpty(StlList *l) { /* 0x8005272C size:0x18 */
 void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpeedView *mv, float *outA, float *outB, int *counter) { /* 0x80052DBC size:0x164 */
     int ticks = drv->boostTicks1b4;
     if (ticks <= 0) {
-        KartMovement_UpdateBoostVisualBlend_bss_806D1080 = 0.0f;
-        KartMovement_UpdateBoostVisualBlend_bss_806D1084 = 0.0f;
+        g_boostBlendLevel = 0.0f;
+        g_boostBlendScale = 0.0f;
         if (*counter > 0) {
             (*counter)--;
             mv->boostBlendR = sBoostVisualBlend[1];
@@ -6231,8 +6228,8 @@ void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpe
         mv->boostBlendB = b;
         mv->accelFactor2c = 1.0f;
         *outA = a;
-        KartMovement_UpdateBoostVisualBlend_bss_806D1080 = sat;
-        KartMovement_UpdateBoostVisualBlend_bss_806D1084 = s;
+        g_boostBlendLevel = sat;
+        g_boostBlendScale = s;
     }
 }
 C_REGION_END

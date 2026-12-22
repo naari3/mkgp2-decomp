@@ -38,7 +38,6 @@ const SurfaceSE kSurfaceSeTable[13] = {
     { 0, -1 }
 };
 const Vec3 kKartAudioZeroPos = { 0.0f, 0.0f, 0.0f };
-const Vec3 kVolumePanZeroPos = { 0.0f, 0.0f, 0.0f };
 
 
 
@@ -218,7 +217,7 @@ void SoundVolumePan_Update(KartAudioChannel *self)
             }
             if (self->source != 0) {
                 float *mtx = (float *)self->source;
-                Vec3 pos = kVolumePanZeroPos;
+                Vec3 pos = { 0.0f, 0.0f, 0.0f };
                 pos.x = mtx[3];
                 pos.y = mtx[7];
                 pos.z = mtx[11];
