@@ -3880,6 +3880,11 @@ means one file:
   that its use of lbl_8030E598 does not come before the definition (the
   .data rule above; not tried the other way). The @N keys moved by place with extab +8 and
   extabindex +12 (the new entry in front).
+- csSceneCoinMilage.cpp (own_pool, not landed): own_pool.py now writes
+  SJIS bytes in a pool string as octal escapes (its "%s\201\225%s"). The
+  compiled pool then starts with doubles 0.5 and 3.0 (MSL math.h's sqrt
+  helpers, from cflags_msl_cpp) that the target pool lacks, and 0, 1 and
+  0.0333 come first in the target but late in ours (-inline deferred,noauto).
 - The rest of the shared labels are named globals (g_hudPartMask*,
   g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames): no join from
   those.

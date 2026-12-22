@@ -363,7 +363,7 @@ C_ESC = {0x0A: '\\n', 0x09: '\\t', 0x0D: '\\r', 0x22: '\\"', 0x5C: '\\\\'}
 
 
 def c_string(raw):
-    """C literal for the NUL-terminated bytes `raw`, or None when not plain ASCII."""
+    """C literal for the NUL-terminated bytes `raw` (bytes 0x80.. as octal escapes), or None."""
     if b'\0' not in raw: return None
     body = raw[:raw.index(b'\0')]
     if raw[len(body):].strip(b'\0'): return None
@@ -371,6 +371,7 @@ def c_string(raw):
     for c in body:
         if c in C_ESC: out += C_ESC[c]
         elif 0x20 <= c < 0x7F: out += chr(c)
+        elif c >= 0x80: out += '\\%03o' % c  # SJIS bytes: three-digit octal never runs on
         else: return None
     if '??' in out: return None  # trigraphs
     return '"%s"' % out
