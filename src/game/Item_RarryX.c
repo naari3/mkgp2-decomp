@@ -3,6 +3,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
+#include "game/MathLib.h"
 
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
@@ -20,10 +21,6 @@ extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(unsigned char *e);
-extern void Vec3_Copy(void *dst, void *src);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
 #else
@@ -221,7 +218,6 @@ extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 #ifdef __MWERKS__
-extern void Vec3_Lerp(void *dst, Vec a, Vec b, float t);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Vec3_Lerp(void *, Vec *, Vec *, float);

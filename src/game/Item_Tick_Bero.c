@@ -2,6 +2,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
+#include "game/MathLib.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
@@ -16,7 +17,6 @@ extern void SpriteSlot_SetScale(void *slot, float s);
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
-extern void Mtx_Copy(void *dst, void *src);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 

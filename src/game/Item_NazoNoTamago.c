@@ -2,12 +2,12 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
+#include "game/MathLib.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
-extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
@@ -22,7 +22,6 @@ extern void RaceVoice_OnItemResult3(void *kart, void *target);
 extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
@@ -35,16 +34,11 @@ typedef struct ItemPickTable { unsigned char b[9]; } ItemPickTable;
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
-extern int Rand_RangeIntMax(int max);
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
-extern void Vec3_Copy(void *dst, void *src);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern float BuildOrientationFromYaw(float yaw);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 extern int g_gameMode;

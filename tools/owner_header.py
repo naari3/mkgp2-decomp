@@ -11,7 +11,8 @@ places it in OWNER's .text and at least two other source files declare it
 locally (whole-line prototypes at file scope, as tools/dup_decls.py reads
 them). The header gets, per name, the declaration most users wrote (types
 written as `struct Tag *`, with forward declarations), inside `extern "C"`
-for C-linkage names. `use` is one unit at a time: build and check the SHA,
+for C-linkage names. `use` drops only the local copies that read the same as the header's
+(the others stay), one unit at a time: build and check the SHA,
 and put the file back when it fails (a user whose declaration differs, e.g.
 `int` for a `signed char` parameter, gets different code).
 """
@@ -166,9 +167,16 @@ def main():
         print("%s: %d declarations" % (hdr, len(names)))
     elif cmd == "use":
         hdr, f = sys.argv[2], sys.argv[3]
-        names = set(re.findall(r"([A-Za-z_]\w*)\(", open(hdr).read()))
+        def key(d):
+            d = normalize(d).replace("struct ", "")
+            return re.sub(r"\s*([*(),&])\s*", r"\1", d)
+        forms = {}
+        for line in open(hdr).read().split("\n"):
+            m = re.match(r"^[^#/ ].*?\b([A-Za-z_]\w*)\(.*\);$", line)
+            if m:
+                forms[m.group(1)] = key(line)
         lines = open(f, encoding="utf-8").read().split("\n")
-        drop = {i for i, n in file_scope_protos(f, lines) if n in names}
+        drop = {i for i, n in file_scope_protos(f, lines) if forms.get(n) == key(lines[i].strip())}
         if not drop:
             print("%s: nothing" % f)
             return

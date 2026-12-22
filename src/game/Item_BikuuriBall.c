@@ -3,6 +3,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
+#include "game/MathLib.h"
 
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
@@ -19,7 +20,6 @@ extern void GetSpawnPosition(void *, float x, float y, float z);
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -215,10 +215,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
-extern void Vec3_Copy(void *dst, void *src);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
