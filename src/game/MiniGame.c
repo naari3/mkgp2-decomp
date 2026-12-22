@@ -16,17 +16,12 @@
 
 
 extern "C" {
-extern int g_courseVariantIdx;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_roundIndex;
-extern int g_ccClass;
+#include "game/clGame.h"
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
 extern unsigned char IsCardValid(void);
 void HSD_FObjForceLinearInterp(int);
 void clEnemyParam_Release();
-void SetCourseScene3D(void *);
 struct CoinTable;
 
 
@@ -396,9 +391,6 @@ const float * g_miniGameCourseData[8][3][2] = { (const float *)&g_mgCourseMR_cc0
 /* Cup-to-course helpers for the NokoNoko challenge coin tables. MiniGame
  * emits the card-valid table before the card-invalid table.
  */
-extern int g_cupId;
-extern int g_roundIndex;
-extern int g_ccClass;
 extern unsigned char IsCardValid(void);
 
 static inline int course_index(void) {
@@ -562,7 +554,6 @@ struct CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
 #include "game/types/RoundResult.h"
 #include "game/singleton.h"
 
-extern int g_characterId;
 extern PlayerData g_playerData;
 extern void *g_rankLog[2];
 
@@ -570,7 +561,6 @@ extern unsigned char RoundCupIsCompleted(void *, int, int, int);
 extern void PlayerData_RecordCupClear(void *, int, int, int);
 extern void PlayStats_OnMissionResult_Stub(void);
 extern void Empty_NokoNokoHook(int, int, int);
-extern void SetSyncTarget(int);
 
 int NokoNokoChallenge_TransitionToResult(void) {
     SetSyncTarget(0x34);

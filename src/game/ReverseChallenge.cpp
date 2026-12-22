@@ -165,7 +165,7 @@ extern void KartMovement_ResetOnTimeout(void *obj);
 extern void KartMovement_SetSpeedScale(RCCar *car, float scale);
 extern void LakituStart_UpdateCountdown(void *lakitu);
 extern int MiniGame_GetTimerValue(void);
-extern void Mtx44_GetTranslation_RowMajor(Vec3 *out, void *mtx);
+#include "game/MathLib.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int won, int arg);
 extern RCCoinTier **NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, int holding);
@@ -174,11 +174,8 @@ extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern int Object_SetByte10_Return1(void *obj, int value);
 extern void SetCoinCount(int coins);
 extern void TransitionEffect_Tick(void *fx);
-extern void Vec2_RotateY(Vec3 *out, Vec3 *in, float angle);
-extern void Vec3_Add_DestFirst(Vec3 *out, Vec3 *a, Vec3 *b);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(void *a, void *b, void *out);
-extern void Vec3_Subtract_DestFirst(Vec3 *out, Vec3 *a, Vec3 *b);
 #ifdef __MWERKS__
 extern void VfxSlotMgr_Update(Vec3 proj, Vec3 scissor);
 #else
@@ -192,7 +189,7 @@ extern void HudManager_ShowChallengeResult(void *hud, int won, int text, int tim
 extern void HudManager_SetSpeedPercent(void *hud, float v);
 extern void HudManager_SetKartSpeed(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float v);
-extern void *memset(void *p, int c, unsigned long n);
+#include "game/DrawEffectPool.h"
 
 extern unsigned int g_lakituStartAnimDone;
 extern unsigned int g_raceEnded;
@@ -245,7 +242,6 @@ extern "C" {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/types/size_t.h"
-extern float BuildOrientationFromYaw(float yaw);
 extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
@@ -255,7 +251,6 @@ extern void *GetCourseDataPtr(void);
 extern float GetCourseStartYaw(void);
 extern int GetDisplayBufferIndex(void);
 extern const char **GetKartModelNameEntry(int chara, int arg);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();

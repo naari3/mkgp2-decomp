@@ -20,7 +20,7 @@ void Vec3_Normalize(Vec3 *, Vec3 *);
 float Vec3_Dot(Vec3 *, Vec3 *);
 void SetAnimWallHitA(KartDriver *);
 void SetAnimWallHitB(KartDriver *);
-KartDriver *GetKartSlotKartVariant(int slot);
+#include "game/clGame.h"
 }
 
 struct RearTarget {

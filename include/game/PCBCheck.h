@@ -36,4 +36,9 @@ struct PcbSyncSnapshot *SyncSlot_GetRecv(void);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+extern int g_pcbCreditChanged;
+extern unsigned char g_pcbLinkError;
+
 #endif /* GAME_PCBCHECK_H */

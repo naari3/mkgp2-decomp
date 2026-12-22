@@ -35,10 +35,9 @@ extern void *g_rankLog;
 extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[];
 extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
-void SetSyncTarget(int);
+#include "game/clGame.h"
 unsigned char IsSyncReached();
 void FlowCoinDisplay_Show(int);
-void SetTimerModeEnabled(int);
 void SyncSlot_ApplyCourseChoice();
 void CObj_LoadIntoGX(void *, const float *);
 void CObj_ApplyViewport(void *, const float *);
@@ -62,7 +61,6 @@ void KartDriver_RenderTimed(RankingDriver *, int, int);
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
 extern "C" {
-void SetCourseScene3D(clCamera *);
 void CObj_DebugVizPathFlush(clCamera *);
 }
 

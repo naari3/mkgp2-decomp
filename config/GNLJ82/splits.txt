@@ -3276,9 +3276,6 @@ game/EnemyParamAux.c:
 	.sbss       start:0x806D18C0 end:0x806D18C8
 	.sdata2     start:0x806DA2C8 end:0x806DA2D0
 
-game/autodata/sdata2_806DA2D0.c:
-	.sdata2     start:0x806DA2D0 end:0x806DA3D8
-
 game/clEnemyHitPosture.cpp:
 	extab       start:0x800159F8 end:0x80016490
 	extabindex  start:0x800284B4 end:0x800287D8
@@ -3288,6 +3285,10 @@ game/clEnemyHitPosture.cpp:
 	.data       start:0x804E4828 end:0x804E4A28
 	.sdata      start:0x806CFF20 end:0x806CFF90
 	.sbss       start:0x806D18C8 end:0x806D1910
+	.sdata2     start:0x806DA2D0 end:0x806DA388
+
+game/autodata/sdata2_806DA388.c:
+	.sdata2     start:0x806DA388 end:0x806DA3D8
 
 game/clEnemyThink.cpp:
 	extab       start:0x80016490 end:0x80016A80

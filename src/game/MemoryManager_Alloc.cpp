@@ -31,7 +31,7 @@ void OSFreeToHeap(void *heap, void *ptr);
 int snprintf(char *, unsigned long, const char *, ...);
 
 extern unsigned char g_memoryManagerReady;
-extern void *__OSCurrHeap;
+#include "game/OSAlloc_Game.h"
 }
 
 void *operator new(unsigned long size, char *tag);

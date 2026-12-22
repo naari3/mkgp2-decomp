@@ -226,7 +226,7 @@ void CourseBgm_Load();
 void PreloadEffectResources(int);
 void PreloadItemResources(int);
 int Item_GetResourceId(int);
-void PreloadResource(int);
+#include "game/SpriteHandle.h"
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
 int* AI_GetItemList(void*, int, int, int, int);
@@ -657,7 +657,7 @@ extern int g_vsKartSlot;
 extern int g_vsFramesSinceFinish;
 extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
-extern unsigned char g_ezTopUseMenuSystem;
+#include "game/clEzTop.h"
 
 unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);

@@ -12,24 +12,14 @@
 #include "game/types/Vec2.h"
 
 extern "C" {
-extern int g_countdownPhase;
-extern int g_gameMode;
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
-void SpriteHandle_SetActiveFlag(int sprite, int active);
-void SpriteHandle_RecomputeCull(int sprite);
-void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
-void SpriteLayer_SetResource(int sprite, int id);
-void SpriteHandle_SetPos(int sprite, float x, float y);
-void SpriteHandle_SetScale(int sprite, float sx, float sy);
-void SpriteHandle_SetRGB(int sprite, unsigned char r, unsigned char g, unsigned char b);
+#include "game/clGame.h"
+#include "game/SpriteHandle.h"
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 float Tween_GetValue(clCounterInterface *fader);
 int TweenI_GetValue(clCounterInterface *fader);
 int Fraction_GetDigit(int value, int digit);
-void PreloadResource(int id);
 }
 
 /* Gauge origin per side (left, right) and the digit positions behind it. */

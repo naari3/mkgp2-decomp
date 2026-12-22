@@ -43,7 +43,7 @@ float Rand_RangeFloat(float, float);
 void SoundMgr_PlaySE_Positional(int, Vec3, int);
 int KartItem_QueryEffectStateFromIse(void *);
 void ItemHit_Dispatch(void *, void *, const Vec3 *, void *);
-void *memset(void *, int, unsigned long);
+#include "game/DrawEffectPool.h"
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
 struct Matrix4 { float m[4][4]; };
@@ -292,7 +292,7 @@ extern signed char ItemObject_GetGroundTypeAt(Vec3 *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec3 a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-void * KartDriver_GetKartRootMtx(void *);
+#include "game/KartItem.h"
 void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
 void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
@@ -427,7 +427,6 @@ void SpriteSlot_SetScale(HeldSprite *, float);
 void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, HeldItem *, int);
 unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *);
 void Item_InitLaunchFromKart(float, float, HeldItem *, const Vec3 *);
-void *KartDriver_GetJointByIdx(KartDriver *, int);
 void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
 float Mtx44_GetYawOfPosZ_Padded(const void *);
 void ItemTracker_AcquireLock(HeldItem *);

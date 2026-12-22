@@ -64,7 +64,7 @@ void clDrawMan_SetMaxClipZ(void*, float);
 void TransparentDraw_SortAndDispatch();
 void CObj_DebugVizPathFlush(void*);
 void SceneFog_Apply();
-void KartItem_RenderPipelinedWithEffects(void*, int);
+#include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjIfWithinRange(void*);
 void CourseEnvironment_RenderObjects_Timed(void*);
 void CoinRows_DrawTimed();
@@ -87,11 +87,6 @@ void *GetInputManager();
 InputPlayer *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
-void CarObject_ApplyInput(void *, float, float, float, unsigned char);
-void CarObject_FrameUpdate(void *, int);
-void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
-void KartMovement_SetSpeedScale(void *, float);
-KartDriver *CarObject_GetRenderObj(void *);
 void ChallengeGoalCamera_Update(void *, void *, void *);
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
@@ -109,9 +104,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HudManager_SetSpeed(void *, float);
-float CarObject_CalcSpeedRatio(void *);
 void HudManager_SetSpeedPercent(void *, float);
-float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
 void SpriteHandle_SetPos(void *, float, float);
@@ -149,7 +142,6 @@ void* SoundDriver_GetOrCreate(void*);
 int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
 int GetDisplayBufferIndex();
 struct CICar;
-void CarObject_Init(CICar*,int,int,int,int,unsigned char,int,int,unsigned char,float,float,float);
 const char** GetKartModelNameEntry(int,int);
 void Scene3D_GetCameraPos(clCamera*,float*,float*);
 int Scene3D_SetupProjection(clCamera*,float,float);

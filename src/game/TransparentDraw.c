@@ -61,7 +61,7 @@ extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
 
 extern TDrawObj *HSD_LObjLoadDesc(void *);
 extern void MemoryManager_TimedFree(void *);
-extern void *GetCourseScene3D(void);
+#include "game/clGame.h"
 extern void *CObj_GetViewMatrix_Cached(void *);
 extern void CObj_GetEyePosition(void *, Vec3 *);
 extern void PSMTXCopy(void *, float (*)[4]);

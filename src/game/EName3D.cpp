@@ -13,17 +13,10 @@ void operator delete(void *p) throw();
 
 extern "C" {
 void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
-void TexMgr_SetTexture(void *tex, const char *name, ...);
-void TexMgr_SetTextureW(void *tex, const unsigned short *name, ...);
-void TexMgr_SetAlign(void *tex, int on);
+#include "game/TextRenderer_Draw.h"
 void TexMgr_SetMode(void *tex, int on);
-void TexMgr_ApplyAlign(void *tex);
-void TexMgr_Apply(void *tex);
-void *TextRenderer_GetInstance(void);
 void CardName_ReleaseTexture(void);
 void TexMgr_SetPosZ(void *tex, float x, float y, float z);
-void TexMgr_SetScale(void *tex, float sx, float sy);
-void TextRenderer_Draw(void *list, void *tex, int prio);
 }
 
 #include "game/ItemEffectBusPrivate.h"

@@ -234,7 +234,7 @@ Vec g_raceCamEye;
 Vec g_raceCamInterest;
 extern unsigned char g_rendererGateFlag;
 extern unsigned char g_nonFirstFinishFlag;
-extern unsigned char g_ezTopUseMenuSystem;
+#include "game/clEzTop.h"
 
 unsigned char ItemShowcase_Update(void *overlay);
 void ItemShowcase_dtor(void *overlay, int flag);

@@ -15,7 +15,7 @@ C_REGION_BEGIN
 void CObj_DebugVizPathFlush(void *scene);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
-void ItemObjectManager_Render(void);
+#include "game/ItemObjectManager.h"
 void KartItem_RenderPipelinedWithEffects(void *car, int arg);
 void Object_RenderJObjIfWithinRange(void *o);
 void Object_RenderJObjTree(void *o, int mask);
@@ -204,7 +204,6 @@ void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsRaceStarted(void);
 void ItemObjectManager_PerFrameUpdate(void *);
-void ItemObjectManager_Update(void);
 BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
 void KartItem_CancelActiveEffect(void *car);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
@@ -523,7 +522,6 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
 extern void *GetRaceContextPtr();
-extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);
@@ -648,7 +646,6 @@ void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
-void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);

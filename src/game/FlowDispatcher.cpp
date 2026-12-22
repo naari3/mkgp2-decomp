@@ -118,7 +118,7 @@ void OverlayText(int, int, int, const char *, ...);
 int clRom_GetActiveCount();
 int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 void MemoryHeap_GetStats(void *, int *, int *, int *);
-extern void *__OSCurrHeap;
+#include "game/OSAlloc_Game.h"
 extern const char *const lbl_806D2260;
 extern PlayerData g_playerData;
 void DebugOverlay_DumpPcbState();
@@ -282,7 +282,6 @@ extern "C" FlowDispatcher *FlowDispatcher_Dtor(FlowDispatcher *self, short flag)
 #include "game/FlowDispatcher_private.h"
 #include "game/CreditHud.h"
 extern "C" {
-extern unsigned char g_pcbLinkError;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 void MetricsTable_ResetAll();
@@ -295,7 +294,7 @@ void GXDrawDone();
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
 void Timer_Decrement();
-void PCBComm_Process(int, int);
+#include "game/PCBCheck.h"
 void Frame_PostDrawOverlay();
 void Frame_UpdatePerFrameState();
 unsigned char ServiceButton_Handler();
@@ -310,7 +309,7 @@ unsigned char StrPcb_GetCommErrorFlag(void *);
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void CreditHud_Draw(CreditHud *);
-void SpriteHandle_DrawSingleLayer(int);
+#include "game/SpriteHandle.h"
 void Game_Shutdown();
 }
 #include "game/types/clInputInterface.h"

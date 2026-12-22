@@ -15,7 +15,7 @@ float (*KartDriver_GetKartRootMtx(void *))[4];
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void clNormal3D_Exec(void *);
 void Object_DriveAnimMatrix(void *);
-void *GetCourseScene3D(void);
+#include "game/clGame.h"
 void CObj_GetEyePosition(void *, Vec3 *);
 void CObj_GetInterest(void *, Vec3 *);
 void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);

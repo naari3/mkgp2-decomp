@@ -96,12 +96,9 @@ double cos(double x);
 int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
 void DebugPrintf(const char *fmt, ...);
-void SpriteHandle_DrawSingleLayer(int a);
-void SpriteHandle_DrawAllLayersThunk2(void);
-void ResCtrl_Clear(ResCtrl *r);
+#include "game/SpriteHandle.h"
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
-void clCSModel_SetAlpha(clCSModel *m, float a);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *t, int layer);
 void TexMgr_ApplyAlign(void *t);
@@ -145,7 +142,7 @@ const void *ItemRes_LookupByKey_Thunk(int id);
 int Item_GetTier(int id);
 int Item_GetOverlayIcon(int id);
 short Item_GetIconSprite(int id, int a);
-void SetSyncTarget(int id);
+#include "game/clGame.h"
 unsigned char IsCardValid(void);
 void AddCoinsFromExtraStage(void);
 void CalcEarnedCoins(void);

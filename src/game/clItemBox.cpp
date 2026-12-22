@@ -239,7 +239,7 @@ void clItemBox::Draw()
 
 extern "C" {
 extern float HSD_Randf(void);
-extern float Saturate_Double(float v, float lo, float hi);
+#include "game/StrPcbDevice.h"
 }
 
 static inline void DebrisBurst_Burst(DebrisBurst *debris, const Vec3f *pos, float dx, float dy, float dz)
@@ -370,7 +370,6 @@ BoxParticle::BoxParticle() : age(0.0f)
 
 extern "C" {
 float HSD_Randf(void);
-float Saturate_Double(float, float, float);
 }
 
 struct SpawnVec {

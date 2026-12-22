@@ -10,10 +10,8 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 #include "game/SpriteSlot.h"
 typedef float Mtx44[4][4];
 
-extern void GetSpawnPosition(void *, float x, float y, float z);
+#include "game/MathLib.h"
 extern void Item_DecayVelocityScalar(void *, float k);
-extern void Mtx44_TransformVec3(void *dst, Mtx44 m, Vec *v);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int ItemCollision_Check(void *self);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
@@ -21,11 +19,6 @@ extern short ItemAlias_HitRemapLookup(int id);
 extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
 extern void Mtx_TransposeToMtx44(Mtx44 out, void *src);
-extern void Vec3_Add_DestFirst(void *out, void *a, void *b);
-extern void Vec3_Copy(void *dst, void *src);
-extern float Vec3_HorizontalYawTo(void *from, void *to);
-extern float Vec3_Magnitude_Wrapper(Vec *v);
-extern void Vec3_Scale(float s, void *out, void *v);
 extern unsigned int CourseInteractMover_Update[];
 extern unsigned int KartAttachedSpin_Update[];
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -37,10 +30,6 @@ extern void Item_BendVelocityByGroundProbe(void *, Vec *, float, float, float);
 static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, float yaw, float a, float b) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, a, b); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
-extern void Mtx44_GetTranslation_RowMajor(void *out, void *m);
-extern float Mtx44_GetYawOfPosZ(Mtx44 m);
-extern float Vec3_ToYaw(void *v);
-extern float Mtx44_GetZAxisScale(Mtx44 m);
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void SpriteSlot_Container_Free(void *self);
 
