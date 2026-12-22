@@ -5149,3 +5149,19 @@ main this way (fixed by 9498af9a3).
   `x >= 45.0f` change nothing. own_pool's automatic run also fails here,
   because the old source aliased the labels through a `#define` in a shared
   private header.
+- clEnemyHitPosture .sdata2 0x806DA2D0..0x806DA388 (landed): every label is a
+  literal; the __sinit tuning globals are `extern const float g = Tuned(x)`
+  (`static inline float Tuned(float v) { return v; }`), which keeps them
+  dynamic (.sbss) with their loads in first-use order, instead of the old
+  `*(const float *)&lbl_` reads. The weak `std::deque<DriveStep>::
+  default_bufsize_s` (0x40 at 0x806DA360) is first defined here, so the
+  target keeps it in this pool: `OWN_POOL_DROP_WEAK=1
+  OWN_POOL_KEEP_WEAK=default_bufsize_s tools/own_pool_manual.py ...`.
+- Turning labels into literals renumbers every later `@N` of the TU (each
+  literal takes a number), so ALL the TU's `@N` keys in
+  tools/extab_user_renames.json go stale, not only the extab ones that
+  tools/extab_renumber.py checks: here `"@3114": "extern:lbl_802E98BC"` came
+  to name the deque ctor's extab entry, its extabindex entry vanished and
+  extab came out 0x20 short. Use tools/at_label_remap.py (snapshot before the
+  edit), or map each `@N` of the HEAD raw object to the new raw object by
+  (section, offset, size) and rename the keys as a text edit.
