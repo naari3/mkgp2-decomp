@@ -2,6 +2,7 @@
 #include "game/singleton.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/reg_args.h"
+#include "game/RankLog.h"
 
 struct clRsContinue00 : clSceneInterface {
     virtual ~clRsContinue00();
@@ -22,8 +23,6 @@ extern RankLog *g_rankLog;
 extern unsigned char g_continueChosen;
 ItemDisplay *ItemDisplay_GetOrCreate();
 void ItemDisplay_Hide(ItemDisplay *);
-void TitleStats_ResetRaceStagingState(RankLog *);
-void RankLog_Reset(RankLog *);
 void HSD_StateInvalidate(unsigned int);
 void ItemDisplay_Start(ItemDisplay *, int);
 void CardSession_AbortForService();
