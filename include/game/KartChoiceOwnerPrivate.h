@@ -19,7 +19,7 @@ public:
     clFaceRank(KartDriver *, int);
 };
 extern "C" {
-extern const float lbl_806D6DE4, lbl_806D6DE8;
+extern const float g_faceIconScaleX, g_faceIconScaleY;
 extern const float lbl_806DB970[2], lbl_806DB978, lbl_806DB97C;
 extern const float g_kartChoicePos[2][2];
 extern int g_gameMode, g_countdownPhase;

@@ -41,7 +41,7 @@ extern GameModePlayerData g_playerData;
 extern int g_cupId;
 extern int g_gameMode;
 extern int g_tamagoPickCursor;
-extern int lbl_806D1350;
+extern int g_vsSharedSeed;
 #include "game/types/RoundResult.h"
 extern void *ChallengeDemo_Create(void);
 extern void RankLog_InitStartRace(GMPlayerRecord *rec);
@@ -96,7 +96,7 @@ public:
         Backup_PublishShadowCopy_Inline();
         ZoneTable_Create();
         g_tamagoPickCursor = 0;
-        lbl_806D1350 = 0;
+        g_vsSharedSeed = 0;
         if (g_gameMode == 2) {
             scene = (Scene *)new clGameBattle;
         } else if (g_gameMode == 1) {

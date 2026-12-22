@@ -479,7 +479,7 @@ typedef struct RibbonPts { Vec p[8]; } RibbonPts;
 typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
 typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
-extern const float lbl_806D6DE4;
+extern const float g_faceIconScaleX;
 extern unsigned int __cvt_fp2unsigned(float f);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -1307,7 +1307,7 @@ void KartShellRibbonDraw(unsigned char *self)
                 float sy;
                 float h;
                 float cy;
-                float scale = 1.0f / (1.4f * lbl_806D6DE4);
+                float scale = 1.0f / (1.4f * g_faceIconScaleX);
                 float off = 0.0f;
 
                 if (kind == 1) {

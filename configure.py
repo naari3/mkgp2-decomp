@@ -949,6 +949,7 @@ config.libs = [
             Object(Matching, "game/Item_Bagubaguti.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_PumpShot.c", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/Item_BikuuriBall.c", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/Item_Tick_Bero.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_KannsyakuDama.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_NazoNoTamago.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/Item_BikuriHako.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),

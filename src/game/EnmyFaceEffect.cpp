@@ -1080,7 +1080,7 @@ union FaceDrawPipe { float f32; unsigned int u32; };
 volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000);
 #define FIFO GXWGFifo
 extern "C" {
-extern const float lbl_806D6DE4, lbl_806D6DE8;
+extern const float g_faceIconScaleX, g_faceIconScaleY;
 extern const float lbl_806DB5E0, lbl_806DB5E8, lbl_806DB5EC, lbl_806DB5F0, lbl_806DB5F4;
 void GXSetCullMode(int); void GXClearVtxDesc();
 void GXSetVtxDesc(int,int); void GXSetVtxAttrFmt(int,int,int,int,int);
@@ -1313,7 +1313,7 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     GXSetCurrentMtx(0);
     HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj,view);
     GXLoadPosMtxImm(view,0);
-    PSMTXScale(scale,self->scale*lbl_806D6DE4,self->scale*lbl_806D6DE8,self->scale);
+    PSMTXScale(scale,self->scale*g_faceIconScaleX,self->scale*g_faceIconScaleY,self->scale);
     PSMTXTrans(translation,self->x,self->y,self->z);
     PSMTXCopy(CObj_GetProjMatrix_Cached(GetCourseScene3D()),projection);
     projection[2][3]=lbl_806DB5E0; projection[1][3]=lbl_806DB5E0; projection[0][3]=lbl_806DB5E0;
