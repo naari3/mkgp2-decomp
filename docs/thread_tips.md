@@ -4732,3 +4732,9 @@ same shape in a unit compiled by the same compiler that matches naturally.
   CardSaveData_Parser's .rodata but CardUnpackLegacy's tables point at them.
   The legacy card code is probably one TU (CardSaveData_Parser +
   CardUnpackLegacy) shaped like the current one (PlayerDataCard + PlayerData).
+- BattleContinueScene own_pool (12-22): compiled `1000 .5 .6 0 | 640 480 320
+  240 1 | 232 213 217 426 346 454 | 400 450 193 244`, target `640 480 320
+  240 1 | 244 450 400 | 1000 .5 .6 0 | 232 213 217 426 346 454 193`. The
+  CourseBanner constants (new CourseBanner in the ctor's initialiser list)
+  come first, then the last two SpritePairOwner position calls' constants in
+  reverse, before the other functions' pools; not solved.
