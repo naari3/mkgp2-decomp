@@ -1573,6 +1573,13 @@ first-driver store (plain loop over seven slots, with RACE_SLOTS or
 g_raceKartSlots, and with `slot = 0` moved: 18 to 22 diff lines, one more
 saved register).
 
+Natural-form retries 2026-12-22 (lane 1, GC/2.6 default): clMrrDisp2
+projection copy (copy then scale: 12 diff lines in CalcCenter),
+csSceneCoinMilage flash cast (plain temporary: register changes),
+amnet trace slot (`&g_amNetTrace[n & 7]`: 6 and 15 lines in two
+functions), ItemAliasSprite Draw (`DrawPrimarySprite(this)`: 21 lines).
+None lands; the comments' explanations hold under GC/2.6 as well.
+
 "Different mw_version" between adjacent units is a hint, not a wall
 (2026-12-04): try the whole group with the other compiler before giving up.
 - PlayStats.c: PlayStats.c and PlayStats_Clear.c were built with GC/1.3.2,
