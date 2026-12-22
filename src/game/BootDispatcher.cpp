@@ -53,7 +53,7 @@ void ClStream_SetBus1Volume(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 void *AllocArray(unsigned int);
-void TextRenderer_GetInstance();
+#include "game/TextRenderer_Draw.h"
 void StrPcb_BeginEffect(void *, int);
 void StrPcb_DrainInputBuffer(void *);
 void SpriteHandle_InitSystem();
