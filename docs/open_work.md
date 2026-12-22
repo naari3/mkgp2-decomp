@@ -1439,6 +1439,20 @@ Tried without result this round:
     because EH actions in __ct__16clCSSceneAttractFiPv need the dtor early. Likely needs the
     std::list-like classes (dtor_801578C8/80157850, CardBrowseList_ctor, erase in
     SceneList_80157EA8.cpp) and ObjListSetFull as real classes. Reverted.
+    Original unit (12-22, n3): clCSSceneAttract.cpp (the unit's name now)
+    plus SceneLists.cpp, 0x80157940..0x80157EA8. Every caller of the ten
+    std::list helpers there is in clCSSceneAttract, their extab follows it
+    with no gap, and they have no data of their own: they are the list
+    template instances the compiler wrote after the unit's own code (the
+    -sym on header section). Joined at the end of the file; the helpers keep
+    their real signatures (ListPos by value) and the attract callers reach
+    the ones that clash with their ABI views through function-pointer casts,
+    as SetSubList_EraseRange's caller already did (an ABI-view definition
+    of EraseRange schedules the first load differently: a by-value iterator
+    cannot alias the register saves, a pointer can). The unit takes
+    SceneLists' extab padding 0x0255 (the attract entries have no padding
+    slot). The text_order and extab_order entries stay and gained the ten
+    helpers; the order work above is unchanged.
   - STLContainer (12-02, lane 2): -sym on with the MSL classes in an
     included file and the _RefCountedPtr members included again after
     RefCountedStringUser (so they are called, not inlined, and come out as

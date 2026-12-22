@@ -2345,19 +2345,14 @@ game/clCSSceneAccolade.cpp:
 	.sdata2     start:0x806D7E20 end:0x806D7F00
 
 game/clCSSceneAttract.cpp:
-	extab       start:0x8000E640 end:0x8000F0DC
-	extabindex  start:0x8002555C end:0x800258B0
-	.text       start:0x8014D540 end:0x80157940
+	extab       start:0x8000E640 end:0x8000F150
+	extabindex  start:0x8002555C end:0x80025910
+	.text       start:0x8014D540 end:0x80157EA8
 	.rodata     start:0x80363D30 end:0x803678D8
 	.data       start:0x8048F178 end:0x80490030
 	.sdata      start:0x806CF828 end:0x806CF8B8
 	.sbss       start:0x806D1580 end:0x806D1588
 	.sdata2     start:0x806D7F00 end:0x806D8390
-
-game/SceneLists.cpp:
-	extab       start:0x8000F0DC end:0x8000F150
-	extabindex  start:0x800258B0 end:0x80025910
-	.text       start:0x80157940 end:0x80157EA8
 
 game/clCSSceneCardBrowse.cpp:
 	extab       start:0x8000F150 end:0x8000F284
