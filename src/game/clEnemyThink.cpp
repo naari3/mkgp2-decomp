@@ -165,7 +165,7 @@ static inline void ItemVectorLength(float &value) {
         value = result;
     }
 }
-extern "C" const int KartController_Update_rodata_803BD770[3];
+extern "C" const int kEnemyItemVariants[3];
 
 extern "C" {
 extern void PhysicsState_SetMatrixYaw(void *phys, float v);
@@ -360,16 +360,16 @@ extern "C" void KartController_TimedUpdate(clEnemyThink *self) {
 extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
-static const KCVec lbl_803BD71C = {9.6f, 9.6f, 12.0f};
-static const KCVec lbl_803BD728[4] = {
+static const KCVec sKartBounds = {9.6f, 9.6f, 12.0f};
+static const KCVec sKartCorners[4] = {
     {7.20000029f, 0.0f, 9.6f},
     {-7.20000029f, 0.0f, 9.6f},
     {7.20000029f, 0.0f, -9.6f},
     {-7.20000029f, 0.0f, -9.6f},
 };
-static const KCVec lbl_803BD758 = {0.0f, 4.8f, 2.4f};
-static const KCVec lbl_803BD764 = {0.0f, 12.0f, 0.0f};
-extern const int KartController_Update_rodata_803BD770[3] = {73,43,62};
+static const KCVec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
+static const KCVec sKartAttachOffset = {0.0f, 12.0f, 0.0f};
+extern const int kEnemyItemVariants[3] = {73,43,62};
 }
 
 #pragma inline_max_size(10000)
@@ -404,7 +404,7 @@ static inline void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat,
     TornadoEffect_SetScalePairB0BC(tornado,lbl_806DA388,lbl_806DA390);
     int c0,c1; // Inline locals permit the shared zero to coalesce.
     c0=0; c1=0;
-    const KCVec *coords=lbl_803BD728;
+    const KCVec *coords=sKartCorners;
     const KCVec &a=coords[3], &b=coords[2];
 
     float leftXWorld, leftYWorld, leftZWorld;
@@ -528,9 +528,9 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     velocity.y=dy*lbl_806DA38C;
     float dz=self->position.z-self->previous.z;
     velocity.z=dz*lbl_806DA38C;
-    PSMTXMultVec(KartDriver_GetKartRootMtx(self->driver.p),&lbl_803BD758,&center);
+    PSMTXMultVec(KartDriver_GetKartRootMtx(self->driver.p),&sKartCentreOffset,&center);
     PSVECAdd(&center,&velocity,&center);
-    bounds=lbl_803BD71C;
+    bounds=sKartBounds;
     PSVECScale(&bounds,&bounds,self->fa4);
     float z=Object_GetJObjRotationZ(KartDriver_GetJObjRootIfReady(self->driver.p));
     float heading=PhysicsState_GetHeading(self->run.p);
@@ -546,7 +546,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     float ground;
     int color;
     void *tornado=UpdateTerrainColors(self,mat,left,right,normal,ground,color);
-    const KCVec *offsetData=&lbl_803BD764;
+    const KCVec *offsetData=&sKartAttachOffset;
     offset.x=offsetData->x; offset.y=offsetData->y; offset.z=offsetData->z;
     TransformOffset(&mat,&offset);
     TornadoEffect_SetMatrixRow0_5c(tornado,offset.x,offset.y,offset.z);
@@ -741,7 +741,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         direction.z *= scale;
     }
     if (item == 0x77) {
-        ItemVariants variants = *(const ItemVariants *)KartController_Update_rodata_803BD770;
+        ItemVariants variants = *(const ItemVariants *)kEnemyItemVariants;
         item = variants.items[ItemObject_GetByteAt0xEC(itemObj, 0)];
     }
     self->cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);

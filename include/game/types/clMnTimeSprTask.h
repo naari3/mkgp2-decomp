@@ -23,7 +23,7 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
         } else {
             index = idx;
         }
-        PreloadResource(lbl_803C01C4[index]);
+        PreloadResource(kCountdownLightResIds[index]);
         Tween_Set(scale.p, 1, lbl_806DA878, lbl_806DA878);
         TweenI_Set(fade.p, 0, 0, 1);
     }
@@ -53,7 +53,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
         if (secs < 0 || secs > 99) {
             seconds = 0;
         }
-        for (i = 0, res = lbl_803C0200; i < 10; i++, res++) {
+        for (i = 0, res = kCountdownDigitResIds; i < 10; i++, res++) {
             PreloadResource(*res);
         }
         Tween_Set(scale.p, 0x1E, lbl_806DA878, lbl_806DA87C);

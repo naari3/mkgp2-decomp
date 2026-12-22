@@ -4,10 +4,10 @@
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
-extern const float DNFlash_tail_rodata_803D0798[3] = {9.0f, 11.0f, 7.0f};
-extern const float lbl_803D07A4[3] = {2000.0f, 3300.0f, 10000.0f};
-extern const float lbl_803D07B0[3] = {-3700.0f, -5700.0f, -15000.0f};
-extern const TriggerBox DNFlash_tail_rodata_803D07BC[4] = {
+extern const float g_dnFlashScales[3] = {9.0f, 11.0f, 7.0f};
+extern const float g_dnFlashAreaX[3] = {2000.0f, 3300.0f, 10000.0f};
+extern const float g_dnFlashAreaZ[3] = {-3700.0f, -5700.0f, -15000.0f};
+extern const TriggerBox g_dnFlashTriggerBoxes[4] = {
     {{4709.0f, 0.0f, -5895.0f}, {4493.0f, 0.0f, -5820.0f}},
     {{3515.0f, 0.0f, -7468.0f}, {3428.0f, 0.0f, -7700.0f}},
     {{4300.0f, 0.0f, -2580.0f}, {4265.0f, 0.0f, -2455.0f}},
@@ -18,10 +18,10 @@ static inline int SpawnArea(const float *xLimits, const float *zLimits, float x,
     int ix = -1;
     int iz = ix;
     for (int i = 0; i < 3; i++) {
-        if (x < lbl_803D07A4[i]) { ix = i; break; }
+        if (x < g_dnFlashAreaX[i]) { ix = i; break; }
     }
     for (int i = 0; i < 3; i++) {
-        if (z > lbl_803D07B0[i]) { iz = i; break; }
+        if (z > g_dnFlashAreaZ[i]) { iz = i; break; }
     }
     if (ix < 0 || iz < 0) return -1;
     return ix + iz * 3;
@@ -32,7 +32,7 @@ static inline void StartPart(FlashPart *p, FlashPoint *pt) {
     p->owner = pt;
     p->active = 1;
     p->life = 8;
-    p->scale = DNFlash_tail_rodata_803D0798[rand() % 3];
+    p->scale = g_dnFlashScales[rand() % 3];
     p->dscale = 3.0f;
     p->alpha = 1.0f;
 }
@@ -44,7 +44,7 @@ template <class T> T Max(const T &a, const T &b) {
     return a > b ? a : b;
 }
 
-#define BOX(i) DNFlash_tail_rodata_803D07BC[i]
+#define BOX(i) g_dnFlashTriggerBoxes[i]
 /* Bounds of the trigger boxes. Dynamically initialized: the compiler's
  * static initializer is __sinit_clDNFlash_cpp, Min<float> / Max<float> follow it. */
 const Vec3f g_dnFlashAreaMin[4] = {
@@ -183,7 +183,7 @@ void clDNFlash::Spawn() {
         return;
     }
     const float *m = KartDriver_GetKartRootMtx(g_playerRenderObj);
-    int area = SpawnArea(lbl_803D07A4, lbl_803D07B0, m[3], m[11]);
+    int area = SpawnArea(g_dnFlashAreaX, g_dnFlashAreaZ, m[3], m[11]);
     if (area < 0) {
         return;
     }
@@ -269,8 +269,8 @@ unsigned char clDNFlash::Check() {
         return 0;
     }
     float nx, nz;
-    float dx = DNFlash_tail_rodata_803D07BC[t].b.x - DNFlash_tail_rodata_803D07BC[t].a.x;
-    nz = DNFlash_tail_rodata_803D07BC[t].b.z - DNFlash_tail_rodata_803D07BC[t].a.z;
+    float dx = g_dnFlashTriggerBoxes[t].b.x - g_dnFlashTriggerBoxes[t].a.x;
+    nz = g_dnFlashTriggerBoxes[t].b.z - g_dnFlashTriggerBoxes[t].a.z;
     nx = -dx;
     nx *= KartMovement_GetVelocityPtr(k)[2];
     if (nz * KartMovement_GetVelocityPtr(k)[0] + nx < 0.0f) {

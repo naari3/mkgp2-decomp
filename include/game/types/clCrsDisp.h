@@ -25,7 +25,7 @@ struct PathManager;
 
 extern "C" {
 extern const float lbl_803C4BF8[3][2];
-extern const MapInfo lbl_803C4C10[][3];
+extern const MapInfo kCourseMapInfo[][3];
 extern int g_countdownPhase;
 extern int g_gameMode;
 extern int g_cupId;

@@ -1172,7 +1172,7 @@ AI_UseItem(ctrl, target);
 extern "C" {
 extern void *GetPlayerCarObject(void);
 extern float *KartDriver_GetKartRootMtx(void *);
-extern const Vec3 lbl_803BD8A8;
+extern const Vec3 kThinkBoxZero;
 /* With the zero vector defined here, Update matches only with this. */
 extern int Waypoint_FindNearest(void *, int, float, float, float, float);
 extern int GroupBonusRule_Find(void);
@@ -1256,7 +1256,7 @@ base = (AIPairRecord *)g_aiStartPhaseFrames;
 if ((int)base < self->frame) self->frame = (int)base;
 if (GetPlayerCarObject()) player = CarObject_GetRenderObj(GetPlayerCarObject());
 else player = 0;
-{ struct Words { int w[3]; }; *(Words *)&position = *(const Words *)&lbl_803BD8A8; }
+{ struct Words { int w[3]; }; *(Words *)&position = *(const Words *)&kThinkBoxZero; }
 if (player) {
 position.x = KartDriver_GetKartRootMtx(player)[3];
 position.z = KartDriver_GetKartRootMtx(player)[11];
@@ -1694,4 +1694,4 @@ Speed(this, kart);
 #pragma use_lmw_stmw reset
 
 
-extern "C" const Vec3 lbl_803BD8A8 = {0.0f, 0.0f, 0.0f};
+extern "C" const Vec3 kThinkBoxZero = {0.0f, 0.0f, 0.0f};

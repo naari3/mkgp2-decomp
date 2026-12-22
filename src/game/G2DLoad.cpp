@@ -91,7 +91,7 @@ extern "C" PaletteEntry801F *TEXGetPaletteEntry(void *, unsigned int);
  * and texture coordinates, or all three; xy (flat) or xyz (depth). The
  * terminators' count and type words are leftovers. mix*S56 hold the list
  * twice, read from an offset. */
-extern "C" const GXVtxDescList lbl_803BEDC0[4] = { { GX_VA_POS, GX_DIRECT }, { GX_VA_CLR0, GX_DIRECT }, { GX_VA_NULL, GX_DIRECT }, { (GXAttr)0, GX_NONE } };
+extern "C" const GXVtxDescList kG2DPosColorVtxDesc[4] = { { GX_VA_POS, GX_DIRECT }, { GX_VA_CLR0, GX_DIRECT }, { GX_VA_NULL, GX_DIRECT }, { (GXAttr)0, GX_NONE } };
 static const GXVtxAttrFmtList colorFlatS56[4] = { { GX_VA_POS, GX_POS_XY, GX_F32, 0 }, { GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0 }, { GX_VA_NULL, GX_POS_XYZ, GX_F32, 0 }, { (GXAttr)0, GX_POS_XY, GX_U8, 0 } };
 static const GXVtxAttrFmtList colorDepthS56[4] = { { GX_VA_POS, GX_POS_XYZ, GX_F32, 0 }, { GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0 }, { GX_VA_NULL, GX_POS_XYZ, GX_F32, 0 }, { (GXAttr)0, GX_POS_XY, GX_U8, 0 } };
 static const GXVtxDescList texDescS56[4] = { { GX_VA_POS, GX_DIRECT }, { GX_VA_TEX0, GX_DIRECT }, { GX_VA_NULL, GX_DIRECT }, { (GXAttr)0, GX_NONE } };
@@ -286,7 +286,7 @@ void clTile::Setup() {
     GXSetTevOrder(0, 255, 255, 4);
     GXSetTevOp(0, 4);
     GXClearVtxDesc();
-    GXSetVtxDescv(lbl_803BEDC0);
+    GXSetVtxDescv(kG2DPosColorVtxDesc);
     if (depth) {
         GXSetVtxAttrFmtv(0, colorDepthS56);
     } else {
@@ -624,7 +624,7 @@ extern "C" void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s) {
         if (changed) {
             GXSetNumTexGens(0); GXSetNumChans(1); GXSetNumTevStages(1);
             GXSetTevOrder(0, 255, 255, 4); GXSetTevOp(0, 4);
-            GXClearVtxDesc(); GXSetVtxDescv(lbl_803BEDC0);
+            GXClearVtxDesc(); GXSetVtxDescv(kG2DPosColorVtxDesc);
             if (node.depth) GXSetVtxAttrFmtv(0, colorDepthS56); else GXSetVtxAttrFmtv(0, colorFlatS56);
         }
         node.Draw();

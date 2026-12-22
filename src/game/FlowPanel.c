@@ -349,7 +349,7 @@ extern "C" const FKPosition g_flowKartPositions[10] = {
     { 0.0f, -90.0f },
     { 0.0f, 0.0f }
 };
-extern "C" FlowPanelEntry *clFlowKart_SetupTextLayout_data_806CFED0[2] = {
+extern "C" FlowPanelEntry *g_flowPanelTexts[2] = {
     (FlowPanelEntry *)sPanelTextsJP, (FlowPanelEntry *)sPanelTextsEN
 };
 static inline Vec2 operator+(const Vec2 &a, const Vec2 &b)
@@ -367,7 +367,7 @@ void TexMgr_SetScale(TextManager *tm, float x, float y);
 
 extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
 {
-    if (FlowPanel_Open(self, &clFlowKart_SetupTextLayout_data_806CFED0[isJapanese()][kind]) == 1) {
+    if (FlowPanel_Open(self, &g_flowPanelTexts[isJapanese()][kind]) == 1) {
         self->layout = kind;
     } else {
         self->nextLayout = kind;
