@@ -4457,6 +4457,25 @@ T = target, C = ours with every label written as a literal):
   keep the constants at the call site. Not written, since it would be an
   invented function.
 - ThinkBoxCreate: T ... 0 2.4 M 4.2 60 0.25 ..., C ... 0 60 0.25 4.2 2.4 M.
+  The 2.4/4.2/M belong to FollowBonus (inlined three times into
+  clEnemyThinkBoxGrandPrix::CalcTargetSpeed), 60/0.25 to GPCatchup. Making
+  FollowBonus a plain `static` function (not inline) defined after
+  CalcTargetSpeed gets close: MWCC still inlines all three calls, generates
+  the out-of-line copy first (the link drops it) and the pool becomes
+  0 2.4 4.2 M 60 0.25; only M versus 4.2 is left. No change to that from
+  splitting the ternary into if/else, an explicit `float value = delta`, or
+  multiplying in each arm.
+- Probe facts for this: a plain static function defined after its callers is
+  inlined at every call and also generated out of line in its own place in
+  the reverse order; its constants are created there. `static inline` or
+  `inline` keeps them at the call sites. Within one function, constants
+  assigned to a variable (and CSE'd ones) come before constants used only
+  inside expressions, nested inline calls included.
+- clDNStartDino: T opens with Hinoko::Spawn's 0.5 (SetEmberPosition's `half`)
+  and 0.7, then all of Hinoko::Update's (-0.5 0.02 0.008 0.01 0.975 0), then
+  the rest of Spawn (3 2.5 0.1 1 -0.01 0.005). Ours opens with the 0 of the
+  Hinoko constructor (defined last on purpose, see its comment) and keeps
+  Spawn together. Not tried further.
 - clDNStartDino: T 0.5 0.7 -0.5 0.02 ... 0 3 ..., C 0 0.5 0.7 3 ... (0.0 is
   created first in ours, -0.5..0.975 later).
 - clFlowGpPlease: ours opens with 1.75 0 2.125 0 (the doubles 0.5 and 3.0,
