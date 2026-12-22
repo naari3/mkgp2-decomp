@@ -20,13 +20,54 @@ extern void Vec2_RotateY(void *dst, void *src, float a);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
-extern const float lbl_806D6CF4;
-extern const float lbl_806D6CF8;
-extern const float lbl_806D6CF0;
-extern const float lbl_806D6D00;
-extern const float lbl_806D6CFC;
-extern const float lbl_806D6D04;
-extern const float lbl_806D6D08;
+
+extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
+extern void Item_DecayVelocityScalar(ItemObject *self, float k);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+
+static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec g;
+
+    switch (self->step) {
+    case 0:
+        g = self->position;
+        ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        self->step++;
+    case 1:
+        Item_DecayVelocityScalar(self, 2.0f);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+        }
+        break;
+    }
+}
+
+static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -57,10 +98,10 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
             e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (e) {
                 Vec3_Copy(e + 0x8C, &self->position);
-                r = lbl_806D6CF0 * Rand_RangeFloat(lbl_806D6CF4, lbl_806D6CF8);
+                r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
                 GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, r);
-                Vec2_RotateX(e + 0xA4, e + 0xA4, lbl_806D6CFC * Rand_RangeFloat(lbl_806D6D00, 0.0f));
-                Vec2_RotateY(e + 0xA4, e + 0xA4, lbl_806D6CFC * Rand_RangeFloat(lbl_806D6D04, lbl_806D6D08));
+                Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
+                Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                 e[0x190] = 1;
                 e[0x191] = 3;
                 *(void **)(e + 0x11C) = sub->target;
@@ -259,29 +300,6 @@ static inline void Item_Explode(ItemObject *self)
     self->step = 0;
 }
 
-static inline void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
-{
-    Vec g;
-
-    switch (self->step) {
-    case 0:
-        g = self->position;
-        ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
-        self->step++;
-    case 1:
-        Item_DecayVelocityScalar(self, 2.0f);
-        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-        self->sprite.alpha = self->sprite.alpha - 0.1f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-        }
-        break;
-    }
-}
-
 void Item_Tick_TibikkoGusuri(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
@@ -349,22 +367,7 @@ void Item_Tick_TibikkoGusuri(ItemObject *self)
             Item_Explode(self);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_TibikkoGusuri_OrbitBack(self, sub);
             break;
         case 7:
             Item_Explode(self);

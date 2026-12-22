@@ -1875,7 +1875,7 @@ game/Item_OjamaFrame.c:
 	.sdata2     start:0x806D6C28 end:0x806D6C68
 
 game/autodata/sdata2_806D6C68.c:
-	.sdata2     start:0x806D6C68 end:0x806D6D28
+	.sdata2     start:0x806D6C68 end:0x806D6CD8
 
 game/Item_Kamen.c:
 	extab       start:0x8000BA9C end:0x8000BABC
@@ -1888,6 +1888,7 @@ game/Item_TibikkoGusuri.c:
 	extab       start:0x8000BABC end:0x8000BAD4
 	extabindex  start:0x80024530 end:0x80024554
 	.text       start:0x8011C008 end:0x8011CC34
+	.sdata2     start:0x806D6CD8 end:0x806D6D28
 
 game/Item_Unibo.c:
 	extab       start:0x8000BAD4 end:0x8000BAE4
