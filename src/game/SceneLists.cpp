@@ -93,9 +93,9 @@ extern void Draw2D_SpriteScaledAlpha();
 extern void Draw2D_SpriteAlpha();
 extern void isJapanese();
 extern void Draw2D_TextF1ScaledAlpha();
-extern void Item_GetDescriptorField0();
-extern void Item_GetDescriptorField8();
-extern void Item_GetDescriptorFieldC();
+extern void Item_GetIconSprite();
+extern void Item_GetTier();
+extern void Item_GetOverlayIcon();
 extern void PlayerData_GetUnlockedItemIdByIndex_U8();
 extern void ItemClass_GetColor();
 extern void Draw2D_TextF0RGBA();
@@ -112,7 +112,7 @@ ListPos CacheList_Insert(List *l, const ListPos &pos, const ListValue &value);
 void CacheList_Init(List *l);
 ListPos SetSubList_EraseRange(List *l, ListPos first, ListPos last);
 void CardBrowseList_Init(List *l);
-DataBuf *dtor_80157EC0(DataBuf *self, short flag);
+DataBuf *LGuard_dtor(DataBuf *self, short flag);
 void clCSSceneCardBrowse_Draw(DrawScene *self);
 void clCSSceneCardBrowse_Update(void);
 void CardBrowse_DrawTimeAttackData(void);
@@ -274,7 +274,7 @@ struct LGuard {
     LNode **allocator;
     LValueNode *node;
     LGuard(LNode **a, LValueNode *n) : allocator(a), node(n) {}
-    ~LGuard() { if (node) MemoryManager_TimedFree(node); } /* weak copy = dtor_80157EC0 */
+    ~LGuard() { if (node) MemoryManager_TimedFree(node); } /* weak copy = LGuard_dtor */
     LValueNode *Release() { LValueNode *p = node; node = 0; return p; }
 };
 

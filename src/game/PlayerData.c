@@ -194,28 +194,27 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
 #pragma push
 #pragma exceptions on
 #pragma use_lmw_stmw on
-#include "game/types/text_word.h"
 #include "game/PlayerDataConstructPrivate.h"
 #include "game/CoinMilestone.h"
 /* --- owned .rodata 0x8039D8C0..0x8039D9A4 (tools/own_data.py) --- */
-const unsigned int data_8049B530_rodata_8039D8C0[3] = { TEXT_WORD(0x82, 0x8D, 0x82, 0x81), TEXT_WORD(0x82, 0x92, 0x82, 0x89), TEXT_WORD(0x82, 0x8F, 0, 0) };
-const unsigned int data_8049B530_rodata_8039D8CC[3] = { TEXT_WORD(0x82, 0x8C, 0x82, 0x95), TEXT_WORD(0x82, 0x89, 0x82, 0x87), TEXT_WORD(0x82, 0x89, 0, 0) };
-const unsigned int data_8049B530_rodata_8039D8D8[3] = { TEXT_WORD(0x82, 0x97, 0x82, 0x81), TEXT_WORD(0x82, 0x92, 0x82, 0x89), TEXT_WORD(0x82, 0x8F, 0, 0) };
-const unsigned int data_8049B530_rodata_8039D8E4[3] = { TEXT_WORD(0x82, 0x90, 0x82, 0x85), TEXT_WORD(0x82, 0x81, 0x82, 0x83), TEXT_WORD(0x82, 0x88, 0, 0) };
-const unsigned int data_8049B530_rodata_8039D8F0[3] = { TEXT_WORD(0x82, 0x8B, 0x82, 0x89), TEXT_WORD(0x82, 0x8E, 0x82, 0x87), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D8FC[3] = { TEXT_WORD(0x82, 0xAB, 0x82, 0xCC), TEXT_WORD(0x82, 0xD2, 0x82, 0xA8), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D908[3] = { TEXT_WORD(0x82, 0x94, 0x82, 0x8F), TEXT_WORD(0x82, 0x81, 0x82, 0x84), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D914[3] = { TEXT_WORD(0x82, 0xC7, 0x82, 0xF1), TEXT_WORD(0x82, 0xAB, 0x81, '['), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D920[3] = { TEXT_WORD(0x82, 0xE6, 0x82, 0xC1), TEXT_WORD(0x82, 0xB5, 0x81, '['), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D92C[3] = { TEXT_WORD(0x82, 0x99, 0x82, 0x8F), TEXT_WORD(0x82, 0x93, 0x82, 0x88), TEXT_WORD(0x82, 0x89, 0, 0) };
-const unsigned int data_8049B530_rodata_8039D938[3] = { TEXT_WORD(0x82, 0xCF, 0x82, 0xC1), TEXT_WORD(0x82, 0xAD, 0x82, 0xDC), TEXT_WORD(0x82, 0xF1, 0, 0) };
-const unsigned int data_8049B530_rodata_8039D944[3] = { TEXT_WORD(0x82, 0xDD, 0x82, 0xB8), TEXT_WORD(0x82, 0xDC, 0x82, 0xC1), TEXT_WORD(0x82, 0xAD, 0, 0) };
-const unsigned int data_8049B530_rodata_8039D950[3] = { TEXT_WORD(0x82, 'l', 0x82, 0x93), TEXT_WORD(0x81, 'D', 0x82, 0x90), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D95C[3] = { TEXT_WORD(0x82, 0xA0, 0x82, 0xA9), TEXT_WORD(0x82, 0xD7, 0x82, 0xA2), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D968[3] = { TEXT_WORD(0x82, 0xED, 0x82, 0xE9), TEXT_WORD(0x82, 0xA2, 0x81, '['), TEXT_WORD(0x82, 0xB6, 0, 0) };
-const unsigned int data_8049B530_rodata_8039D974[3] = { TEXT_WORD(0x82, 0x97, 0x82, 0x81), TEXT_WORD(0x82, 0x8C, 0x82, 0x95), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D980[3] = { TEXT_WORD(0x82, 0xDC, 0x82, 0xDF), TEXT_WORD(0x82, 0xC1, 0x82, 0xBF), 0x00000000 };
-const unsigned int data_8049B530_rodata_8039D98C[6] = { TEXT_WORD(0x82, 0x8D, 0x82, 0x81), TEXT_WORD(0x82, 0x8D, 0x82, 0x85), 0x00000000, 0x00000000, 0x00000000, 0x00000000 };
+const char data_8049B530_rodata_8039D8C0[12] = "ｍａｒｉｏ";
+const char data_8049B530_rodata_8039D8CC[12] = "ｌｕｉｇｉ";
+const char data_8049B530_rodata_8039D8D8[12] = "ｗａｒｉｏ";
+const char data_8049B530_rodata_8039D8E4[12] = "ｐｅａｃｈ";
+const char data_8049B530_rodata_8039D8F0[12] = "ｋｉｎｇ";
+const char data_8049B530_rodata_8039D8FC[12] = "きのぴお";
+const char data_8049B530_rodata_8039D908[12] = "ｔｏａｄ";
+const char data_8049B530_rodata_8039D914[12] = "どんきー";
+const char data_8049B530_rodata_8039D920[12] = "よっしー";
+const char data_8049B530_rodata_8039D92C[12] = "ｙｏｓｈｉ";
+const char data_8049B530_rodata_8039D938[12] = "ぱっくまん";
+const char data_8049B530_rodata_8039D944[12] = "みずまっく";
+const char data_8049B530_rodata_8039D950[12] = "Ｍｓ．ｐ";
+const char data_8049B530_rodata_8039D95C[12] = "あかべい";
+const char data_8049B530_rodata_8039D968[12] = "わるいーじ";
+const char data_8049B530_rodata_8039D974[12] = "ｗａｌｕ";
+const char data_8049B530_rodata_8039D980[12] = "まめっち";
+const char data_8049B530_rodata_8039D98C[24] = "ｍａｍｅ";
 extern int isJapanese(void);
 extern char *strcpy(char *, const char *);
 extern int rand(void);

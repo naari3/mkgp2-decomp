@@ -5,7 +5,7 @@
 #include "game/types/clFRnkDisp.h"
 #include "game/KartChoiceOwnerPrivate.h"
 
-extern "C" const float lbl_803DC318[2][2] = {
+extern "C" const float g_kartChoicePos[2][2] = {
     {64.399994f, 372.8f},
     {64.399994f, 408.2f}
 };
@@ -158,8 +158,8 @@ void clFRnkDisp::Update() {
     case 4: {
         HideFaceRank(this->child);
         this->phase = 5;
-        this->x = lbl_803DC318[this->choice][0];
-        this->y = lbl_803DC318[this->choice][1];
+        this->x = g_kartChoicePos[this->choice][0];
+        this->y = g_kartChoicePos[this->choice][1];
         this->selected = 0;
         this->state = 0;
         break;
@@ -177,8 +177,8 @@ void clFRnkDisp::Update() {
     }
     float value = this->fade.p->Value();
     float x, y;
-    y = lbl_803DC318[this->choice][1];
-    x = lbl_803DC318[this->choice][0] - value;
+    y = g_kartChoicePos[this->choice][1];
+    x = g_kartChoicePos[this->choice][0] - value;
     KartChoiceOwner_UpdateChoice(this);
     if (this->state != 0) {
         value = this->fade.p->Value();
@@ -257,8 +257,8 @@ extern "C" void KartChoiceOwner_UpdateChoice(clFRnkDisp *self) {
     case 0:
         if (changed) {
             self->selected = choice;
-            self->x = lbl_803DC318[self->choice][0];
-            self->y = lbl_803DC318[self->choice][1];
+            self->x = g_kartChoicePos[self->choice][0];
+            self->y = g_kartChoicePos[self->choice][1];
             self->vx = lbl_806DB978 * (lbl_806DB970[0] - self->x);
             self->vy = lbl_806DB978 * (lbl_806DB970[1] - self->y);
             self->state = 1;
@@ -280,8 +280,8 @@ extern "C" void KartChoiceOwner_UpdateChoice(clFRnkDisp *self) {
     case 2:
         if (changed) self->other->Request(self->selected);
         if (self->other->IsIdle() == 1) {
-            self->vx = lbl_806DB978 * (lbl_803DC318[self->choice][0] - self->x);
-            self->vy = lbl_806DB978 * (lbl_803DC318[self->choice][1] - self->y);
+            self->vx = lbl_806DB978 * (g_kartChoicePos[self->choice][0] - self->x);
+            self->vy = lbl_806DB978 * (g_kartChoicePos[self->choice][1] - self->y);
             self->state = 3;
         }
         break;
@@ -295,17 +295,17 @@ extern "C" void KartChoiceOwner_UpdateChoice(clFRnkDisp *self) {
             self->vy *= lbl_806DB97C;
             self->x += self->vx;
             self->y += self->vy;
-            if (self->x <= lbl_803DC318[self->choice][0]) {
-                self->x = lbl_803DC318[self->choice][0];
-                self->y = lbl_803DC318[self->choice][1];
+            if (self->x <= g_kartChoicePos[self->choice][0]) {
+                self->x = g_kartChoicePos[self->choice][0];
+                self->y = g_kartChoicePos[self->choice][1];
                 self->state = 4;
                 self->other->FadeOut();
             }
         }
         break;
     case 4:
-        self->x = lbl_803DC318[self->choice][0];
-        self->y = lbl_803DC318[self->choice][1];
+        self->x = g_kartChoicePos[self->choice][0];
+        self->y = g_kartChoicePos[self->choice][1];
         self->state = 0;
         self->selected = 0;
         break;

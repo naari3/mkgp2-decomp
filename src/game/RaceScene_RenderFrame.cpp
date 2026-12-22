@@ -3,6 +3,7 @@
  * the other karts before the local one. */
 
 #include "game/types/SceneCamera.h"
+#include "game/HudPartMask.h"
 
 struct VsScene {
     void *vtable;
@@ -33,30 +34,13 @@ extern void *g_itemSelects[];
 extern void *g_drawManager;
 extern void *g_itemBoxManager;
 extern void *g_screenEffect;
-extern unsigned int lbl_806DC178;
-extern unsigned int lbl_806DC17C;
-extern unsigned int lbl_806DC180;
-extern unsigned int lbl_806DC184;
-extern unsigned int lbl_806DC188;
-extern unsigned int lbl_806DC18C;
-extern unsigned int lbl_806DC190;
-extern unsigned int lbl_806DC194;
-extern unsigned int lbl_806DC198;
-extern unsigned int lbl_806DC19C;
-extern unsigned int lbl_806DC1A0;
-extern unsigned int lbl_806DC1A4;
-extern unsigned int lbl_806DC1A8;
-extern unsigned int lbl_806DC1AC;
-extern unsigned int lbl_806DC1B0;
-extern unsigned int lbl_806DC1B4;
-extern unsigned int lbl_806DC1B8;
 
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
 void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
-void Stub_NoOp_80030aec(SceneCamera *cam);
+void clCamera_DebugDraw(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -66,7 +50,7 @@ void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
 void CollisionMgr_Render(void *p);
-void NoopRenderHook_Pending_80064d28(void);
+void SoundDirection_DebugDraw(void);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void *GetKartSlotKartVariant(int slot);
@@ -123,7 +107,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }
-            Stub_NoOp_80030aec(self->camera);
+            clCamera_DebugDraw(self->camera);
             if (self->object != 0) {
                 Object_RenderJObjIfWithinRange(self->object);
             }
@@ -135,7 +119,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             ItemObjectManager_Render();
             AISystem_RenderAll(self->hud2C, 1);
             CollisionMgr_Render(self->hud30);
-            NoopRenderHook_Pending_80064d28();
+            SoundDirection_DebugDraw();
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {
                 if (i != g_vsMyPcb && g_carObjects[i] != 0) {
@@ -158,21 +142,21 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (IsRaceStarted() == 1) {
-                HudManager_DrawMasked(self->hud, lbl_806DC178);
+                HudManager_DrawMasked(self->hud, g_hudPartMask0);
             }
-            HudManager_DrawMasked(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
+            HudManager_DrawMasked(self->hud, g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_currentLap < g_totalLaps + 1) {
                 ItemSelect_DrawUIHelperIfActive(g_itemSelects[g_vsMyPcb]);
             }
-            HudManager_DrawMasked(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
-                                       lbl_806DC194 | lbl_806DC1B0 | lbl_806DC1B4);
-            HudManager_DrawMasked(self->hud, lbl_806DC1A8);
+            HudManager_DrawMasked(self->hud, g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
+                                       g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
+            HudManager_DrawMasked(self->hud, g_hudPartMask12);
             TransitionEffect_RenderPass(Transition(), 2);
             TransitionEffect_RenderPass(Transition(), 4);
             TransitionEffect_RenderPass(Transition(), 6);
             self->camera->End();
         }
-        HudManager_DrawMasked(self->hud, lbl_806DC1B8);
+        HudManager_DrawMasked(self->hud, g_hudPartMask16);
         TransitionEffect_RenderPass(Transition(), 1);
         if (self->overlay != 0) {
             ItemShowcase_Draw(self->overlay);

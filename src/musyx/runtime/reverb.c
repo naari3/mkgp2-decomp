@@ -118,8 +118,6 @@ bool ReverbHIModify(struct _SND_REVHI_WORK *rv, float coloration, float time, fl
 
 #ifdef __MWERKS__
 /* File-local constants are not split into this unit yet: refer to them by address. */
-#define value0_3 lbl_806DCB70
-#define value0_6 lbl_806DCB74
 #define i2fMagic lbl_806DCB68
 extern const float value0_3;
 extern const float value0_6;

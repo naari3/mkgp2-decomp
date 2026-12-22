@@ -43,21 +43,7 @@ static const CountPos countPos[2][6] = {
     },
 };
 
-class clCoinDisp : public clCDispInterface {
-public:
-    int layer;
-    int sprites[6];
-    int state;
-    int value;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> zoom;
-    clCoinDisp(int layer_);
-    virtual ~clCoinDisp();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Start(int delay);
-    void SetValue(int v);
-};
+#include "game/types/clCoinDisp.h"
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)

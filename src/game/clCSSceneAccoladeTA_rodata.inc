@@ -131,8 +131,6 @@ const void *const lbl_803C5F40[99] = {
     (void *)&lbl_803C5F40,
     (void *)&lbl_806DB038
 };
-const char lbl_803C60CC[] = "insert card";
-const char lbl_803C60D8[] = "Please insert";
 const void *const lbl_803C60E8[139] = {
     (void *)TEXT_WORD('%', 'd', ' ', 'c'),
     (void *)TEXT_WORD('o', 'i', 'n', '('),
@@ -148,14 +146,14 @@ const void *const lbl_803C60E8[139] = {
     (void *)0x2,
     (void *)0x1CFD,
     (void *)&lbl_806DB05C,
-    (void *)&lbl_803C60CC,
+    (void *)"insert card",
     (void *)0x0,
     (void *)0x1D05,
     (void *)&lbl_806DB038,
     (void *)&lbl_806DB038,
     (void *)0x2,
     (void *)0x1CFE,
-    (void *)&lbl_803C60D8,
+    (void *)"Please insert",
     (void *)&lbl_803C60E8,
     (void *)0x0,
     (void *)0x1D05,
@@ -163,7 +161,7 @@ const void *const lbl_803C60E8[139] = {
     (void *)&lbl_806DB038,
     (void *)0x2,
     (void *)0x1CFE,
-    (void *)&lbl_803C60D8,
+    (void *)"Please insert",
     (void *)&lbl_803C60E8,
     (void *)0x0,
     (void *)0x1D05,

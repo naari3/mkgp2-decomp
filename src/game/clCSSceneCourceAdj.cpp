@@ -20,11 +20,16 @@ void HSD_StateInvalidate(int);
 
 extern "C" {
 void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
-extern int g_adjCourse, g_adjAxis, g_adjCourseRepeat, g_adjValueRepeat;
-extern float g_adjModelX, g_adjModelZ;
-extern clCamera *g_adjViewerScene;
-extern clNormal3D *g_adjViewerModel;
-extern ViewerVec g_adjEyePos;
+clCamera *g_adjViewerScene;
+clNormal3D *g_adjViewerModel;
+float g_courseAdjFov;
+int g_adjCourse;
+int g_adjAxis;
+int g_adjCourseRepeat;
+int g_adjValueRepeat;
+float g_adjModelX;
+float g_adjModelZ;
+ViewerVec g_adjEyePos;
 void clCSSceneCourceAdj_LoadViewer(const char *, float);
 void Draw2D_TextF0(int, float, float, const char *, ...);
 void Draw2D_SpriteScaledRotAlpha(void *, float, float, float, float, float, float, int, unsigned int);
@@ -70,7 +75,6 @@ extern "C" clCSSceneCourceAdj *clCSSceneCourceAdj_Create() { return new clCSScen
 void clCSSceneCourceAdj::Destroy() { delete this; }
 extern "C" {
 
-extern float g_courseAdjFov;
 void HSD_CObjSetInterest(void *, const ViewerVec *);
 void HSD_CObjSetRoll(void *, float);
 float HSD_CObjGetFov(void *);

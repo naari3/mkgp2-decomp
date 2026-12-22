@@ -7,17 +7,13 @@
 extern "C" {
 #endif // __cplusplus
 
-/* Data is not split into this unit yet: refer to it by address. */
-#define i2fMagic lbl_806DCB08
-#define sqrtConsts sndSqrt_rodata_803F2A88
-#define _sinConsts sndCos_rodata_803F2A94
-#define sndSintab sndSin_data_804F8950
-#define last_rnd sndRand_data_806D0C58
-extern const double i2fMagic;
-extern const float sqrtConsts[3];
-extern const float _sinConsts[8];
+static const double i2fMagic = 4503601774854144.0;
+const float sqrtConsts[3] = {3.0f, 0.5f, 0.0f};
+const float _sinConsts[8] = {
+    -0.16666667f, 0.008333332f, -0.000198409f, 2.7526e-06f, 0.63661975f, 1.5707964f, 0.0f, 2.39e-08f,
+};
 /* Owned .data 0x804F8950..0x804F9150 (the 0x10 after it is alignment padding). */
-s16 sndSin_data_804F8950[1024] = {
+s16 sndSintab[1024] = {
     0, 6, 12, 18, 25, 31, 37, 43, 50, 56, 62, 69, 75, 81, 87, 94,
     100, 106, 113, 119, 125, 131, 138, 144, 150, 157, 163, 169, 175, 182, 188, 194,
     200, 207, 213, 219, 226, 232, 238, 244, 251, 257, 263, 269, 276, 282, 288, 295,
@@ -83,7 +79,7 @@ s16 sndSin_data_804F8950[1024] = {
     4091, 4091, 4091, 4091, 4092, 4092, 4092, 4092, 4093, 4093, 4093, 4093, 4094, 4094, 4094, 4094,
     4094, 4094, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095, 4095
 };
-extern u32 last_rnd;
+u32 last_rnd = 1;
 
 #define SINTAB_ELEMENT_COUNT (sizeof(sndSintab) / sizeof(u16) - 1)
 

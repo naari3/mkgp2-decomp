@@ -4,7 +4,7 @@
 /*
  * 0x8014ADB4..0x8014CE74: clCSSceneGetTitle (rank board / prize panel) result-screen
  * controller. Split out of RaceHud_80147470.cpp because this TU owns the pooled
- * .rodata 0x80362D90..0x80363D30 (anchor clCSSceneAccolade_rodata_80362D90).
+ * .rodata 0x80362D90..0x80363D30.
  */
 
 /* sdata symbols referenced from asm */
@@ -68,7 +68,6 @@ extern void SpriteAnim_Draw(void *spr);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
-extern const unsigned int clCSSceneAccolade_rodata_80362D90[];
 void ClSound_PlayBgmStream(int slot, int id);
 void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *s, float step);
@@ -79,8 +78,8 @@ unsigned char clStream_IsPlaying(int slot);
 unsigned char ClSound_IsActive(int id);
 void ClSound_FadeOut(int id, int a);
 int ClSound_GetBgmVolume(void);
-int Item_GetDescriptorField0(int item, int a);
-int Item_GetDescriptorField8(int item);
+int Item_GetIconSprite(int item, int a);
+int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
 const char *Chara_GetName(int id, int lang);
 void Draw2D_TextF1RGBA(void *obj, float x, float y, float r, float g, float b, float a, const char *s, ...);
@@ -88,8 +87,8 @@ void Draw2D_TextF1Alpha(void *obj, float x, float y, float a, const char *s, ...
 void Draw2D_SpriteAlpha(void *obj, float x, float y, float a, int id, int flag);
 void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
-extern unsigned int g_accoladeWinnerText[];
-int Item_GetDescriptorFieldC(int item);
+extern const char *g_accoladeWinnerText[4];
+int Item_GetOverlayIcon(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void Draw2D_TextF0RGBA(void *obj, float x, float y, float r, float g, float b, float a, const char *s, ...);
@@ -204,51 +203,15 @@ struct GtVec {
     float x, y, z;
 };
 
-/* .rodata 0x80362D90..0x80363D30 (raw for now) */
+/* .rodata 0x80362D90..0x80363D30 */
 struct RankVec2 {
     float x, y;
 };
 
-extern "C" const unsigned int clCSSceneAccolade_rodata_80362D90[300] = {
-    0x00000060, 0x000000FF, 0x00000000, 0x000000C8, 0x00000040, 0x00000000, 0x00000000, 0x00000060,
-    0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000,
-    0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF,
-    0x00000000, 0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000, 0x00000060,
-    0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000, 0x00000060, 0x000000FF, 0x00000000,
-    0x00000060, 0x000000FF, 0x3F800000, 0x3F333333, 0x3F666666, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000,
-    0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000,
-    0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000,
-    0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000,
-    0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000,
-    0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000,
-    0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000,
-    0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000,
-    0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000,
-    0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000,
-    0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000,
-    0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000,
-    0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000,
-    0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000,
-    0x42855556, 0x44FA0000, 0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000,
-    0x42855556, 0x00000000, 0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000,
-    0x42855556, 0x453B8000, 0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000,
-    0x00000000, 0x43FA0000, 0x42855556, 0x447A0000, 0x42855556, 0x44FA0000, 0x42855556, 0x453B8000,
-    0x42855556, 0x457A0000, 0x42855556, 0x459C4000, 0x42855556, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000,
-    0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000,
-    0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000,
-    0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000,
-    0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000,
-    0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000,
-    0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000,
-    0x42A6AAAB, 0x447A0000, 0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000,
-    0x42A6AAAB, 0x459C4000, 0x42A6AAAB, 0x00000000, 0x00000000, 0x43FA0000, 0x42A6AAAB, 0x447A0000,
-    0x42A6AAAB, 0x44FA0000, 0x42A6AAAB, 0x453B8000, 0x42A6AAAB, 0x457A0000, 0x42A6AAAB, 0x459C4000,
-    0x42A6AAAB, 0x00000000, 0x00000000, 0x00000000,
-};
+#include "game/shared_param_table.h"
+#include "game/speed_curves.h"
+/* Three zero floats after the curves; nothing reads them either. */
+static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 /* rank board layout per kart count (13) and slot (6) */
 /* only the asm functions read these for now */
 extern "C" const RankVec2 sRankPortraitPos[13][6] = {
@@ -344,6 +307,13 @@ extern "C" const unsigned int data_8048EEE8_rodata_80363CC8[3] = {
 };
 extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
     TEXT_WORD(0x82, 0xC9, 0x82, 0xCD), TEXT_WORD(0x8F, 0xDC, 0x95, 'i'), TEXT_WORD(0x82, 0xAA, 0x91, 0xA1), TEXT_WORD(0x82, 0xE7, 0x82, 0xEA), TEXT_WORD(0x82, 0xDC, 0x82, 0xB5), TEXT_WORD(0x82, 0xBD, 0x81, 'I'), 0x00000000,
+};
+/* "Winner <name> got a prize !" and its Japanese form. */
+extern "C" const char *g_accoladeWinnerText[4] = {
+    "Winner ",
+    (const char *)lbl_80363CB8,
+    (const char *)data_8048EEE8_rodata_80363CC8,
+    (const char *)data_8048EEE8_rodata_80363CD4,
 };
 #define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 
@@ -469,7 +439,6 @@ TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s)
 
 }
 
-struct PartVec { float x, y, z; };
 
 /* Three-model holder ctor body: one preview model per slot, placed from
  * this area's pooled layout tables (positions, rotations in degrees, scales).
@@ -535,9 +504,9 @@ extern "C" void ModelView_Draw(RunnerOwner *o) {
 }
 #pragma use_lmw_stmw on
 extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s) {
-    float *scale = (float *)((char *)clCSSceneAccolade_rodata_80362D90 + 0xEB8);
-    PartVec *pos = (PartVec *)((char *)clCSSceneAccolade_rodata_80362D90 + 0xE70);
-    PartVec *rot = (PartVec *)((char *)clCSSceneAccolade_rodata_80362D90 + 0xE94);
+    const float *scale = sPumpTrioScale;
+    const GtVec *pos = sPumpTrioPos;
+    const GtVec *rot = sPumpTrioRot;
     TripleHolder *c = h;
     float k;
     int i;
@@ -842,8 +811,8 @@ clCSSceneAccolade::~clCSSceneAccolade() {
 void clCSSceneAccolade::DrawItem(float alpha) {
     clCSSceneAccolade *self = this;
     int item = self->item;
-    int a = Item_GetDescriptorField8(item);
-    int b = Item_GetDescriptorFieldC(item);
+    int a = Item_GetTier(item);
+    int b = Item_GetOverlayIcon(item);
     int idA;
     int idB;
     if (a >= 0) {
@@ -860,7 +829,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
     Draw2D_SpriteScaledAlpha(0, 305.0f, 399.0f, 1.0f, 1.0f, alpha, 0x14EA, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idA, 0);
     Draw2D_SpriteAlpha(0, 305.0f, 398.0f, alpha, idB, 0);
-    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetDescriptorField0(item, 0), 0);
+    Draw2D_SpriteAlpha(0, 365.0f, 402.0f, alpha, Item_GetIconSprite(item, 0), 0);
     Draw2D_SpriteAlpha(0, 418.0f, 316.0f, alpha, 0x14E6, 0);
     Draw2D_TextF1Alpha(0, 228.0f, 316.0f, alpha, GetTextureByIdAndLang(0x4D, -1));
     if (col != 0) {
@@ -886,7 +855,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
 void clCSSceneAccolade::DrawPrize(float alpha) {
     clCSSceneAccolade *self = this;
     int item = self->item;
-    float *col = ItemClass_GetColor(Item_GetDescriptorField8(item));
+    float *col = ItemClass_GetColor(Item_GetTier(item));
     TextManager tm;
     void *ctx;
     RankSlot *slot;
@@ -896,7 +865,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     Draw2D_SpriteScaledAlpha(0, 320.0f, 373.0f, 1.25f, 1.0f, alpha, 0x14E5, 0);
     Draw2D_SpriteAlpha(0, 287.0f, 392.0f, alpha, 0x14E3, 0);
     Draw2D_SpriteAlpha(0, 495.0f, 392.0f, alpha, 0x14E4, 0);
-    Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetDescriptorField0(item, 0), 0);
+    Draw2D_SpriteAlpha(0, 185.0f, 390.0f, alpha, Item_GetIconSprite(item, 0), 0);
     if (!isJapanese()) {
         if (col != 0) {
             Draw2D_TextF1RGBA(0, 287.0f, 395.0f, col[0], col[1], col[2], col[3] * alpha, Item_GetLocalizedName(item));
@@ -929,9 +898,9 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     if (name[0] != 0) {
         TexMgr_Init(&tm);
         if (!isJapanese()) {
-            TexMgr_SetTexture(&tm, "%s%s%s", ((const char **)g_accoladeWinnerText)[2], name, ((const char **)g_accoladeWinnerText)[3]);
+            TexMgr_SetTexture(&tm, "%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
         } else {
-            TexMgr_SetTexture(&tm, "%s%s%s", ((const char **)g_accoladeWinnerText)[0], name, ((const char **)g_accoladeWinnerText)[1]);
+            TexMgr_SetTexture(&tm, "%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);
         }
         tm.font = 1;
         TexMgr_SetPos(&tm, 44.0f, 325.0f);

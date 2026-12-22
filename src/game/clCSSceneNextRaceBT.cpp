@@ -4,7 +4,7 @@
  * with its static initializer. */
 extern "C" {
 extern const int lbl_806DA85C;
-extern const int lbl_806D1A78 = lbl_806DA85C;
+extern const int g_nextRaceCountdownFrames = lbl_806DA85C;
 }
 
 void clCSSceneNextRaceBT::Draw() {
@@ -207,7 +207,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     time = 0.0f;
     x10 = 0;
     x14 = 1;
-    x18 = lbl_806D1A78 + 1;
+    x18 = g_nextRaceCountdownFrames + 1;
     x1c = 0;
     scroll = 640.0f;
     joined = 0;

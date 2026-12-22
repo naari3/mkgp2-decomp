@@ -2695,11 +2695,37 @@ piece of the port's C++ ABI bridge) and from typed members.
 
 - Address-named functions at 0x80180000 and up (lane 3, 2026-12-04): the
   58 dtor_ are named after the mangled destructors their units map to them,
-  13 fn_ by their callers. Left as they are, the evidence being too thin:
-  fn_801EC754 (a second getter of clEnemyRunInterface's `yaw`, next to
-  PhysicsState_GetYaw) and its only caller fn_801E6CFC (ThinkBoxCreate stores
-  the result in AIItemSlot `speed`, so the field name may be wrong), and
-  fn_802D47E8 (HSD initialize.c, an empty check of current_render_pass).
+  13 fn_ by their callers. PhysicsState_GetYawF (ex fn_801EC754, a second
+  getter of clEnemyRunInterface's `yaw`, next to PhysicsState_GetYaw) and its
+  only caller AI_GetYawF (ex fn_801E6CFC; ThinkBoxCreate stores the result in
+  AIItemSlot `speed`, so that field name may be wrong) carry ASSUMED names
+  (lane 2, 2026-12-18). Left as it is: fn_802D47E8 (HSD initialize.c, an
+  empty check of current_render_pass).
+
+- Literal tables tried and put back (lane 2, 2026-12-18):
+  - clNameDisp's two character-name tables as string literals (-rostr):
+    .sdata2 and .rodata come out in the target order, but the first literal
+    is 4-aligned, so mwld puts the unit at 0x803EF664 instead of 0x803EF668
+    (the 12-byte arrays need `aligned(8)` on the first). Either clMslDisp
+    owned 4 more bytes at 0x803EF664 or the first object was not a literal.
+  - MWRTTI_bad_cast owning "std::exception", "std::bad_cast", "bad_cast"
+    (-rostr, returning the literal): MWCC emits bad_cast's RTTI name before
+    its base's, whatever the definition order or -inline mode.
+  - PlayerData_AllCupsCleared3rd under GC/2.6: 6 `addi` short of the
+    target's pointer walk with every loop form and pragma tried, so the
+    PlayerData units still cannot be joined.
+  - clYokome owning its whole .rodata from 0x803C2840 (the 255-float table,
+    the job names and a static job table, the Draw format strings as
+    literals): floats, names and table land at the target offsets, so Draw's
+    section-anchor offsets 0x4E0 and 0x568 come out right only if the RTTI
+    names "clYokome"/"clJobRunner" and the three format strings sit before
+    lbl_803C2DE8/lbl_803C2E04. Under -inline deferred those two tables are
+    placed at parse time and the names and strings only at the deferred
+    code generation, whatever their scope (file static, function static,
+    inline helper, non-static local array) or position; without deferred
+    (definitions reversed) the strings and tables are right but every class
+    name goes to the end. Neither data_order.json nor reorder_data.py can
+    fix it afterwards, because the anchor offsets are immediates in Draw.
 
 - Fakematch retries, lane 3 (2026-12-04, marks at 0x80180000 and up; lane 1
   has the rest). Landed: ISESlot (auto_inline pragma -> unit flag
@@ -2815,6 +2841,25 @@ CardCreditFlow. Left there, with the reason:
   g_roundResultBuffer. The 0x20 bytes after clEnemyFace's requests
   (0x80679CC0) are read by nothing.
 - g_aiPairRecords, Read_U32 and 0x806D1920.. are ThinkBoxCreate's (lane 1).
+Done for text 0x80140000..0x801D0000 (lane 3, 12-18): clMiyazaki,
+PodiumPose, clCSSceneAttract, clCSSceneCourceAdj, clCSScenePlayDemo (its two
+.bss vectors are the demo camera's eye and interest), Rumble, SceneFog,
+clItemboxCheck, MapEffectFA, HomingMarker, ShadowTree, mapobject,
+DbgMenu (.bss), DListUtil, NokoNoko, BBox, TaPassword, ZProbe, ZoneTable,
+ClSound, ClStream, Sprite (.bss behind its slot manager), RaceVoice (.bss
+rank entries), clFlow (with the three continue flags at 0x806D17F0).
+Left there, with the reason:
+- DbgMenu .sbss 0x806D1650..0x806D1678: g_dbgConsoleBuf is followed by 4
+  bytes no unit names, then g_dbgMenuRoot on the next 8-byte boundary. In
+  one object the variables come out packed, so DbgConsole (the start
+  of the unit's text, "---- DbgConsole.cpp ----" in the file) was probably
+  a TU of its own with an 8-byte .sbss.
+- RaceVoice .sbss 0x806D16F0..0x806D17F0: OSTime values split into
+  ...Hi / ...Lo names and `_p19` / `_p46` aliases of the same globals;
+  join them into `OSTime` first. g_raceRankingPathObject and the voice
+  stream times are also read by RaceScene_RenderPass, clGameBattle and
+  clLiveTest.
+- clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): deferred with the unit.
 
 ## Not remaining work
 

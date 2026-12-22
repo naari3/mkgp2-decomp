@@ -1,6 +1,14 @@
 #ifndef GAME_FLOW_CARD_CHECK_UNLOCK_PRIVATE_H
 #define GAME_FLOW_CARD_CHECK_UNLOCK_PRIVATE_H
 
+/* fakematch (signature): a second copy of game/FlowCardCheckInterface.h
+ * in which SlideIn and SlideOut take no argument
+ * (tools/extab_user_renames.json maps them onto the real ...Fi names). With the real `SlideIn(int t)` and Open passing t,
+ * clFlowCardCheck::Update loads the 18 twice (li r5 for inTimer, li r4 for
+ * the argument); the target loads it once, so the argument there is the
+ * value already in r4. Tried: SlideIn(inTimer), the call first, and
+ * SlideIn(inTimer = t); none gives the single load. */
+
 class clFlowCCInterface {
 public:
     clFlowCCInterface() : dir(0), inTimer(0), outTimer(0), active(0) {

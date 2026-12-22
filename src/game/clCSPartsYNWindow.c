@@ -30,7 +30,7 @@ extern clMnTimeSprTask *clMnTimeSprTask_Create(int a, int b);
  * not, and how far each rests from the middle of the window (320, 262),
  * which is where they fly in from. The last table is computed: the unit's
  * static initializer fills it. */
-extern const float lbl_80362620[2][2] = {
+extern const float g_ynWindowButtonOffsets[2][2] = {
     { 178.0f, 306.0f },
     { 478.0f, 306.0f }
 };
@@ -39,8 +39,8 @@ extern const float clCSPartsYNWindow_rodata_80362630[2][4] = {
     { 0.5f, 0.5f, 1.0f, 1.0f }
 };
 extern const float g_ynWindowBurstDirs[2][2] = {
-    { 320.0f - lbl_80362620[0][0], 262.0f - lbl_80362620[0][1] },
-    { 320.0f - lbl_80362620[1][0], 262.0f - lbl_80362620[1][1] }
+    { 320.0f - g_ynWindowButtonOffsets[0][0], 262.0f - g_ynWindowButtonOffsets[0][1] },
+    { 320.0f - g_ynWindowButtonOffsets[1][0], 262.0f - g_ynWindowButtonOffsets[1][1] }
 };
 void Draw2D_TextF1ScaledRGBA(int ctx, float x, float y, float sx, float sy, float r, float g, float b, float a, const char *fmt, ...);
 int vsprintf(char *buf, const char *fmt, va_list ap);
@@ -361,8 +361,8 @@ void clCSPartsYNWindow::Update()
                 }
             }
         }
-        s->ox += lbl_80362620[i][0];
-        s->oy += lbl_80362620[i][1];
+        s->ox += g_ynWindowButtonOffsets[i][0];
+        s->oy += g_ynWindowButtonOffsets[i][1];
         float k;
         if (s->sel < 5.0f) {
             k = 0.75f - 0.08f * (0.2f * s->sel);

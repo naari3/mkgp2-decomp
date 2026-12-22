@@ -16,7 +16,7 @@ struct ItemList {
 
 extern "C" {
 extern int g_roundIndex;
-extern const ItemList g_rewardItemLists[2];
+extern ItemList g_rewardItemLists[2];
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int mode);
 void PlayerData_Reset(PlayerData *pd, int a);
 unsigned char PlayerData_LoadFromCard(PlayerData *pd, void *src, int a);
@@ -33,7 +33,7 @@ extern int g_cardRewardPicked;
 extern int g_cardRewardCategoryItems[65];
 int CardReward_PickForCategory(int);
 extern int g_ccClass;
-extern int lbl_806D02D8;
+extern int g_cardRewardCommonItems;
 extern int g_cardRewardRandomItem;
 unsigned char PlayerData_HasReachedRound(PlayerData *pd, int cc, int course, int stage);
 void card_pack(PlayerData *pd, void *buf, int mode);

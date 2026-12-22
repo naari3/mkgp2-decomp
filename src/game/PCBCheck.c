@@ -164,6 +164,8 @@ void PCBComm_BuildBroadcastSlot(void)
 
 #pragma push
 #pragma use_lmw_stmw on
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* Observed link-slot storage only; no foreign data is owned by this TU. */
 #include "game/types/PcbLinkSlot.h"
 extern TCPConn* g_pcbOutgoingConns[];
@@ -328,8 +330,6 @@ int PCBCheck_ProcessLinks(void)
 #pragma push
 #pragma use_lmw_stmw on
 #include "game/types/reg_args.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* PCB link communication unit, .text 0x80083348..0x80086A0C: receive / send /
  * sync-state, sync phases, ring-buffer and slot accessors, boot PCB check,
  * debug overlays and the lifecycle (Process / Shutdown / Init).
@@ -1809,7 +1809,7 @@ extern "C" int DrawLinkErrorOverlay(void)
     tex.color = -1;
     TexMgr_SetPos(&tex, 202.0f, 210.0f);
     if (isJapanese() == 0) {
-        TexMgr_SetTexture(&tex, "\x8C" "W" "\x88" "\xF5" "\x82" "\xF0" "\x8C" "\xC4" "\x82" "\xF1" "\x82" "\xC5" "\x82" "\xAD" "\x82" "\xBE" "\x82" "\xB3" "\x82" "\xA2");
+        TexMgr_SetTexture(&tex, "係員を呼んでください");
     } else {
         TexMgr_SetTexture(&tex, "Please call an attendant.");
         TexMgr_SetPos(&tex, 102.0f, 210.0f);
@@ -1817,7 +1817,7 @@ extern "C" int DrawLinkErrorOverlay(void)
     TextRenderer_Draw(TextRenderer_GetInstance(), &tex, 0);
     TexMgr_SetPos(&tex, 178.0f, 242.0f);
     if (isJapanese() == 0) {
-        TexMgr_SetTexture(&tex, "\x92" "\xCA" "\x90" "M" "\x83" "G" "\x83" "\x89" "\x81" "[" "\x82" "\xAA" "\x94" "\xAD" "\x90" "\xB6" "\x82" "\xB5" "\x82" "\xDC" "\x82" "\xB5" "\x82" "\xBD");
+        TexMgr_SetTexture(&tex, "通信エラーが発生しました");
     } else {
         TexMgr_SetTexture(&tex, "   Link error occurred.");
         TexMgr_SetPos(&tex, 128.0f, 242.0f);
@@ -1876,6 +1876,9 @@ void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 }
 #include "game/types/ScopedTimer.h"
+#ifdef __MWERKS__
+#include "libc/stddef.h"
+#endif
 
 static inline int SlotId(PcbLinkSlot *slot) { return PCB_FLAGS16_ID(slot->flags.value); }
 static inline void SetSlotId(PcbLinkSlot *slot, int id) {
@@ -1961,11 +1964,12 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
             for (i = 0; i < 4; ++i, ++slot) {
                 if (slot->flags.byte.local != 1 && address == PcbIdToIp_GetCached(SlotId(slot))) {
                     off = i * sizeof(PcbLinkSlot);
-                    PcbLinkSlot *sel = (PcbLinkSlot *)((u8 *)&g_slots[0].secondary + off);
-                    if (*(TCPConn **)sel != 0) TCPConn_Close(*(TCPConn **)sel);
-                    *(TCPConn **)sel = g_in[i];
+                    TCPConn **secondary = (TCPConn **)((u8 *)&g_slots[0].secondary + off);
+                    if (*secondary != 0) TCPConn_Close(*secondary);
+                    *secondary = g_in[i];
                     int socket = PcbListener_TakeAcceptedSocket(g_pcbListener);
-                    TCPConn_Init(*(TCPConn **)sel, PCB_FLAGS_ID(*(PcbLinkFlags *)((u8 *)g_slots + 0xa34 + off), half), socket, 1);
+                    PcbLinkFlags *flags = (PcbLinkFlags *)((u8 *)g_slots + offsetof(PcbLinkSlot, flags) + off);
+                    TCPConn_Init(*secondary, PCB_FLAGS_ID(*flags, half), socket, 1);
                     accepted = 1;
                     break;
                 }

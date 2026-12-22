@@ -15,6 +15,7 @@ extern const char *g_homingMarkerTextures[2];
    follows from HomingTarget_Update). */
 extern const char kHomingTargetTpl[0x14] = "homing_target.tpl";
 extern const char kTargetLineTpl[0x10] = "target_line.tpl";
+extern "C" const char *g_homingMarkerTextures[2] = { kHomingTargetTpl, kTargetLineTpl };
 extern const SlotDesc kMarkerSlots[4] = {
     {{1.0f, 1.0f, 78.0f, 78.0f}, 0},
     {{80.0f, 1.0f, 113.0f, 113.0f}, 0},
@@ -101,7 +102,8 @@ struct SharedEffect {
 
 
 extern "C" {
-extern SharedEffect *g_homingSharedEffect;
+SharedEffect *g_homingSharedEffect;
+int g_homingSharedEffectRefs;
 void GX_EndDraw(int);
 void GX_BeginDraw(void);
 float ClampFloat(float, float, float);
@@ -444,8 +446,6 @@ struct Handle {
 };
 
 extern "C" {
-extern SharedEffect *g_homingSharedEffect;
-extern int g_homingSharedEffectRefs;
 }
 
 

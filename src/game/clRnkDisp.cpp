@@ -24,21 +24,7 @@ void PreloadResource(int);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);
 }
-struct clRnkDisp : clCDispInterface {
-    virtual ~clRnkDisp();
-    virtual void Update();
-    virtual void Draw();
-    virtual void Finish();
-    int layer;
-    int sprites[2];
-    int state, position;
-    float offset;
-    int countdown;
-    VHolder<clFloatCounter> fade, scale, rotation;
-    VHolder<clIntCounter> alpha;
-    clRnkDisp(int);
-    void SetPosition(int);
-};
+#include "game/types/clRnkDisp.h"
 clRnkDisp::clRnkDisp(int layer_)
     : layer(layer_), state(-1), position(0), offset(lbl_806DBF7C), countdown(0),
       fade(new clFloatCounter(lbl_806DBF60)), scale(new clFloatCounter(lbl_806DBF60)),

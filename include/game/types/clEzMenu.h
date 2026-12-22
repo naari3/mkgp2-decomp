@@ -6,7 +6,7 @@
 
 struct EzMenuRect { float x, y, w, h; };
 /* The 0x94-byte sprite draw record (SpriteParams_SetColor; trivial
- * destructor dtor_80122120, as in HomingMarker.cpp). */
+ * destructor EffectSlot_dtor, as in HomingMarker.cpp). */
 struct EffectSlot {
     char opaque[0x94];
     ~EffectSlot();
@@ -63,9 +63,9 @@ extern "C" {
 extern char lbl_804E4C28[];
 extern char lbl_804E4D30[];
 extern clEzMenuMethod lbl_804E5050[], lbl_804E51A0[];
-void clCGameDemoWC_StubBlr_800adda0(clEzMenu *);
-void clCGameDemoWC_StubBlr_800adda4();
-void clCGameDemoWC_StubBlr_800adda8(int);
+void DebugHook_EzMenuDone(clEzMenu *);
+void DebugHook_Flush();
+void DebugHook_SetPhase(int);
 int TweenI_GetValue(clIntCounter *);
 void TweenI_Set(clIntCounter *, int, int, int);
 void SpriteParams_SetColor(EffectSlot *, unsigned int);

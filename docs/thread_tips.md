@@ -1050,10 +1050,17 @@ trees take about 10 GB with `--keep`.
 - When cutting an autodata file in two, the second half needs the `#include` lines and those `extern` declarations of the first half that its own definitions use.
 
 ## Rival face TUs: game/EnmyFaceEffect.cpp and game/EName3D.cpp (2026-12-04)
-- EnemyFace_exact5.cpp (clEFaceModel::Trigger, 0x8022BF2C) is the last function of EnmyFaceEffect.cpp's source (deferred, so first in the text). It is written like the file's Draw, as `extern "C" void Trigger__12clEFaceModelFi(FaceDrawModel *self, int arg)`: the file's own FaceDrawModel view and EnemyFace_private.h's clEFaceModel cannot be included together yet (Vec3c, KartRender are defined twice). Unifying those views is open.
+- EnemyFace_exact5.cpp (clEFaceModel::Trigger, 0x8022BF2C) is the last function of EnmyFaceEffect.cpp's source (deferred, so first in the text). It is written like the file's Draw, as `extern "C" void Trigger__12clEFaceModelFi(FaceDrawModel *self, int arg)`: the file's own FaceDrawModel view and types/clEnemyFace.h's clEFaceModel cannot be included together yet (Vec3c, KartRender are defined twice). Unifying those views is open.
 - EnmyFaceEffect's pool (0x806DB5E0..0x806DB680) is not owned. With every label replaced by its literal the object has the right set of values in the wrong order: the target numbers 10, -30, -0.25, 0.75, 0.025 right after FaceDrawModel_Draw's values and 0.04, 0.0333 before 8.0, the plain build has them later. Lead: dropped static helpers again (see the three TUs above), probably the per-item set-up blocks of clEFacePolyEffect::Start/Update.
 - EName3D.cpp, FaceRing_Reset.c and ENo3D.cpp are one deferred GC/2.6 TU (0x802300CC..0x80230644): source order is clENo3D (ctor, dtor, SetPos, Draw, Reset), then clEName3D. It owns .sdata2 0x806DB680..0x806DB6DC. What was the label `lbl_806DB6B8` (-35.0) is the first element of a two-float `static const` table (-35, -51) that sits in .sdata2 because it is 8 bytes; the 8-byte character names of the name tables are there for the same reason (-rostr). An unreferenced float right after a referenced one in the pool is a hint for such a small table.
-- The empty `Reset__8FaceRingFv` at 0x80230400 is clENo3D::Reset (EnemyFace.cpp calls it through its FaceRing view; a rename entry keeps the symbol name).
+- The empty `Reset__8FaceRingFv` at 0x80230400 is clENo3D::Reset (clEnemyFace.cpp calls it through its FaceRing view; a rename entry keeps the symbol name).
+- clMnSystem01Battle, clMnSystem01Single, clMnSystem01 and clMnSystem were one TU (joined into clMnSystem.cpp 2026-12-18, lane 2), with the autodata pieces in front of them (the clEzTopInterface/clSceneInterface names, RTTI records and hierarchy). Clues: Single used Battle's class-name string, three of them were in DATA_ALIGN4_TUS (their .data started mid-TU), and the four .rodata pieces are contiguous from the 8-aligned 0x803C3508. Source order is the reverse of .text (deferred): clMnSystem, clMnSystem01, Single, Battle. Single had been matched without `-inline deferred,noauto`; with its functions reversed it builds the same under the TU's flags. `tools`-free check of a join: compile the joined file raw and map every data symbol to the target symbol at (section start + offset); here all of them landed on the right address first time.
+- clCardErrCheck.cpp is MnCardSys.cpp (the `__FILE__` string of its two DebugPrintf calls, autodata rodata_803BFEF8.c). Its .rodata starts there, 8-aligned: "MnCardSys.cpp", "clYTaskManager<clMnTaskInterface>", "clCardErrCheck"; with the file name as a literal the build places it right, but the template's RTTI name only comes out if the unit sees the real clYTaskManager<clMnTaskInterface> (game/types/clMnTaskManagerY.h, an MSL unit) instead of the FlowSceneList view, so the unit keeps `#align4` for now.
+- HudFlow.cpp / HudResultFlow.cpp / HudAlternate.cpp (clResultType00/01/02, tools/extab_order.json entries; tried 2026-12-18, lane 2): with `-sym on` and `Destroy() { delete this; }` inline in the class header, HudFlow's extab comes out in the target order without the entry, but the non-virtual-base destructor thunk `@8@__dt__14clResultType00Fv` stays in the file's own .text, so it lands in front of Destroy instead of behind it (one extabindex word off by 8). Something must make the thunk come from the header too.
+- KartAlertPanel.cpp (2026-12-18, lane 2): `base + 0x50C/0x524/0x534` from 0x803F0AD8 was the compiler's pooled .rodata base. The unit now owns .rodata 0x803F0AD8..0x803F1020 (speed table + three zeros, the 26 character-name literals of the two name tables, a Vec2[4] offset table, a 12-byte "no name" NameBuf, "clRubStar", "Super Star End/Start"), .data 0x804EF0C8..0x804EF140 and .sdata2 0x806DC0A8..0x806DC0F8, with `-rostr -inline deferred` and the functions reversed: that is what puts the RTTI name "clRubStar" in front of Refresh's strings (the class name is made when the first function, the constructor, is read; the literals when each function is generated). Left in autodata/rodata_803F1020.c: "Super Star Restart" and "Stop" come out Stop first (an inline Release() helper for the two Restart sites does not change that), and "clCounterInterface"/"clFloatCounter" are not emitted (the original's clFloatCounter probably had its table emitted here).
+- HUD and flow units taking their pools (2026-12-18, lane 2): RacePopups, SpeedHud, TitleNameHudUpdate, HudManager, ItemViewer, KartChoiceFinish, CoinMilage, clCSOrgKartModel own their .sdata2 now (floats as literals, short strings as literals under -rostr). Two things to watch: a pool whose int-to-float double sits after an odd number of floats needs `"#preserve_comment": "1"` once the unit has `global:` renames (RacePopups, TitleNameHudUpdate: without it the double is packed 4 bytes early); and `x * 0.125f` creates 0.125 before the 8.0f of `(t - 8.0f)`, where the target has 8.0 first: write `/ 8.0f` and let the compiler make the reciprocal (FlowPanel_Update). The 17 words at 0x806DC178 are HudManager's part masks (g_hudPartMask0..16, game/HudPartMask.h). clCSOrgKartModel needed `-rostr` (the character names are 6..8-byte literals in .sdata2) and `t = animTime; t += 1.0f` for the old `animTime + lbl` load order.
+- FlowPanel.c (2026-12-18, lane 2): now `-inline deferred -rostr` with the regions in reverse; the two panel text tables are `FlowPanelEntry[32]` with Japanese literals and the unit owns .rodata 0x8039ECC8..0x8039FCB0 and the table pair in .sdata. Its pool (.sdata2 0x806DA1A8..0x806DA200, inside the shared autodata sdata2_806DA080.c) is still extern: the target pool runs " ", "", then the constructor's 0.9/-4/-2.3/0.75, then SetPos's 1.0 and the rest in code order, i.e. the constructor's constants are made before any other function's although it is generated last. Not found yet how; the two volatile-Y fakematches (SetPos, Open) are still needed under deferred.
+- EnemyFace.cpp (tire sprites) and clEnemyFace.cpp were one TU, built like clEnemyFace with `-RTTI on -rostr -inline deferred` (joined 2026-12-18, lane 2). The clue: clEnemyFace's class-name strings sat at the end of EnemyFace's .rodata, behind the tire-sprite strings, and EnemyFace had a copy of the speed table, EnmyFaceEffect another (so EnmyFaceEffect stays a TU of its own). Under deferred generation the tire functions come last in the source (Load, Release, Queue, Draw), and the compiler's own class names land exactly where the hand-written `lbl_803DA6E0`/`6EC`/`700` were.
 
 ## Boot TU: game/BootDispatcher.cpp, 0x8002D7DC..0x8002F9B4 (2026-12-04)
 - Frame.c (4 per-frame functions), Game_Shutdown.c and HeapStats.c were pieces of BootDispatcher.cpp: BootDispatcher had `static inline` copies of all five bodies. The real functions now stand in front of it (text order) and BootDispatcher calls them; automatic inlining gives the same code, so the copies are gone.
@@ -1112,7 +1119,7 @@ trees take about 10 GB with `--keep`.
 
 ## Pool ownership in bulk: tools/own_pool.py (2026-12-04)
 
-- `python3 -I tools/own_pool.py --list` shows the units whose .sdata2 literals are read by no other unit and sit in one run of an autodata file; `--all --skip REGEX` converts them. Per unit: the labels become literals in every file that names them (float, double, float array with constant index, ASCII string; the type is taken from the `extern` in the sources, the autodata type is a guess), the unit is compiled before and after, and it is taken only when every function is byte-identical to the target object, every literal lands on the address the target reads, the pool bytes are the run's bytes and every other section is unchanged. Then the autodata file is cut and splits.txt gets the range. A unit that fails is restored and the reason printed. Landed 12-04: 14 units (f23691856), then 69 more.
+- `python3 -I tools/own_pool.py --list` shows the units whose .sdata2 literals are read by no other unit and sit in one run of an autodata file; `--all --skip REGEX` converts them. Per unit: the labels become literals in every file that names them (float, double, float array with constant index, ASCII string; the type is taken from the `extern` in the sources, the autodata type is a guess), the unit is compiled before and after, and it is taken only when every function is byte-identical to the target object, every literal lands on the address the target reads, the pool bytes are the run's bytes and every other section is unchanged. Then the autodata file is cut and splits.txt gets the range. A unit that fails is restored and the reason printed. Landed 12-04: 14 units (f23691856), then 69 more. 12-18: 21 more; ItemBanner.cpp passed the tool but broke the link (its `unsigned char alpha[2] = {0, 0}` initializer is an .sbss2 object that tools/postprocess_sdata2.py folds into the pool only while the unit reads no literals of its own, so .sbss2 grew by 8): after `--all` always check the DOL and drop a unit that shows up in .sbss2. A pool that opens with a table or pointer the code reads as data (not a literal): define that object in the unit, in front of its first function and keeping the `extern`, and run own_pool.py (with `--lo` when strings stand in front): it leaves labels the unit defines alone and resolves pointers in .sdata2 against symbols.txt (clDNBress int[2], FlowDispatcher BUILD-string pointer + "", clFlashViewer "OFF"/"ON" + pointers). CardPrintFlow (8 kana-row pointers) and clMnYesNoWindow/clEnemyFace still fail on literal order. Named string tables: when a file defines each string as `const char lbl_X[] = "..."` and lists them again by address in one table, in the same order and nowhere else, the table can hold the literals (under `-rostr`, which a file with no other code literals can take): the strings land in the same order in front of the table. Done for ResourceTable (4808), ItemModelTables, ItemClassTable, Sprite.cpp, ClSound (BGM .dsp names), NokoNoko. CourseTables too (12-18), once g_langTexts moved up to right after its first two objects, so that its literals come before the challenge rows.
 - After a run ALWAYS do a clean build (`rm -rf build/GNLJ82/src`). Incremental builds lied in both directions: ninja compiles units while dtk is still rewriting the target objects, and tools/postprocess_sdata2.py then passes the raw object through (pool not renamed, link shifts) or keeps a stale result. build.ninja also keeps old flags until configure.py runs again, so a trial compile can see a `-rostr` that configure.py no longer has.
 - What the runs taught (each one broke the link or the layout once):
   - tools/postprocess_sdata2.py decides from the TARGET object whether a literal stays in the unit; a built object from before the split change gives `undefined: lbl_806Dxxxx` or `multiply-defined`.
@@ -1565,6 +1572,13 @@ WarpDashMgr, PowItem, Terrain, RivalRun (notes in their comments), clGame
 first-driver store (plain loop over seven slots, with RACE_SLOTS or
 g_raceKartSlots, and with `slot = 0` moved: 18 to 22 diff lines, one more
 saved register).
+
+Natural-form retries 2026-12-22 (lane 1, GC/2.6 default): clMrrDisp2
+projection copy (copy then scale: 12 diff lines in CalcCenter),
+csSceneCoinMilage flash cast (plain temporary: register changes),
+amnet trace slot (`&g_amNetTrace[n & 7]`: 6 and 15 lines in two
+functions), ItemAliasSprite Draw (`DrawPrimarySprite(this)`: 21 lines).
+None lands; the comments' explanations hold under GC/2.6 as well.
 
 "Different mw_version" between adjacent units is a hint, not a wall
 (2026-12-04): try the whole group with the other compiler before giving up.
@@ -2073,6 +2087,11 @@ labels with #defines; plain literals now) and mapobject.
 - **Shift-JIS labels** (`const unsigned char lbl_x[8] = {0x83, 0x79, ...}`)
   are plain literals in UTF-8 source (`"ページ"`, `"%03d勝"`); sjiswrap
   converts them. own_pool only handles ASCII, so replace them by hand first.
+  `tools/words_to_strings.py FILE...` rewrites `TEXT_WORD` word arrays and
+  `0x..` byte arrays that hold one padded string as literals (UTF-8 for
+  Shift-JIS, checked by a cp932 round trip); build and check the DOL after.
+  `tools/sjis_literals.py FILE...` does the same for escaped literals
+  (`"\x83\x41..."`, `"\202\240"`); wide `L"..."` literals stay escaped.
 - **Open: strings and floats of one call pool in the other order.** In every
   test here (GC/1.3 to 2.7, with or without `-inline deferred`, variadic or
   not, float operand in an earlier statement or not) MWCC pools a
@@ -2539,6 +2558,34 @@ PlayStats.c, OSAlloc_Game.c (`volatile int __OSCurrHeap = -1`).
 lbl_806D2FB0/lbl_806D2FB4 sit in extlib.cpp's link position, not
 texPalette.cpp's: left in autodata as the data of a file without code.
 
+Two more header tables sit beside it (12-18, lane 2):
+`game/shared_param_table.h` (42 ints, 96, 255, 0, 200, 64, ...) and
+`game/shared_unused_vecs.h` (0, 0, -300 and six zeros). Converted:
+clCSSceneAccolade (params, curves, zero3), clCSSceneAttract (vecs, curves,
+params, zero3), FaceEffect (curves, vecs, zero3), RaceHudResultTA (curves,
+eight row heights), clDKOstrich and clWater (curves). CardCreate_Page.cpp's
+copy stays a force_active global: as a static, mwld dropped its 0x420 bytes
+(why there and not in the units above is not known yet). Item_KartPart.c also starts with the curves and now
+owns its .rodata (base scale, burst tables as local initializers, -rostr
+strings).
+
+Local table copies and pool order (12-18, lane 2): a table the code copies
+to the stack (`tbl = *(T *)(pool + N)`) becomes a local initializer in a
+block opened right where the copy was (NazoNoTamago pick table, Unibo yaws).
+A file-scope static or a global const defined in the unit gives the same
+bytes but schedules the copy differently. Block locals are given the lowest
+stack slots, so the other locals declared after it in the target (the end of
+tick transform vectors, the sound positions) have to become block locals too.
+Pool order against text order: GabyouTriple (Parent's triples before
+Child's although Child comes first in .text) was `-inline deferred`: write
+the functions in reverse address order and build with the flag (text and
+extab come out in target order, initializer objects in parse order). Solved
+12-22 that way, with the parent's tables as block initializers and the
+child's trail end as a file static defined between the two. Still open:
+PumpShot (jnt26 before jnt25 inside one function; named statics used
+instead), KartAlertPanel (Restart before Stop) and Tachometer (RenderDigits'
+floats before UpdateDisplaySpeed's); try the deferred recipe there next.
+
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
 The `Draw2D_Text*` / `Draw2D_WText*` family is
@@ -2826,12 +2873,39 @@ sits in front of the first function's own constants is a dropped function.
 - GetKartParamBlock.c defines its tables (.rodata 0x80317680..0x80317948):
   one `[3][3]` pointer table per character, the table of those, and the
   `[16][3]` cc-variant table of which only 8 rows are set. The parameter
-  sets themselves stay in autodata rodata_80383CF8.c.
+  sets themselves are the data-only unit src/game/KartParamSets.c (ex
+  autodata rodata_80383CF8.c; between RaceVoice and clLiveTest in link
+  order, so it was its own file in the original).
+- `extern:` renames (tools/postprocess_extab_user.py) undefine the compiler's
+  object under its own @N name before renaming it, so the same TU may define
+  the target name explicitly: CardSetupFlowDraw and CardCreate_Page define
+  their RTTI type names (g_rttiName_clRsCard, lbl_803100EC, ...) among their
+  other .rodata and keep `extern:` for the compiler copies. make_undefined
+  cuts a section back to its last defined object when only undefined objects
+  follow it, which drops those compiler copies from the link. A unit whose
+  .data now starts on an 8-byte boundary must leave DATA_ALIGN4(_WEAK)_TUS
+  in configure.py.
+- Code that reaches a table as `base + 0x630` from the first object of its
+  unit's section is often the compiler's own addressing of `static` data:
+  ShellPile.c defines its blocks as `static ShellPilePieceDef` /
+  `static ShellPileConfig` and writes `cfg = &sPile38`, which compiles to
+  the same base-plus-offset code. It does not always hold: making
+  ClSound's BGM table static and naming it added an instruction.
+  It worked for clCGameKP, BananaTriple, Item_Kumo and Item_SealMissile
+  (pool = sSpeedCurves from game/speed_curves.h, then the statics). It
+  failed for Item_KartPart's burst tables: a struct copy out of a `const`
+  object (static or global) is scheduled above the preceding byte store
+  `self->sprite.animated = 0`, while the target keeps the store first, as
+  the copy from the non-const `extern unsigned char` pool does. The same
+  happened for GabyouTriple, Item_NazoNoTamago and Item_Unibo (copies of
+  small vectors and tables); those stay in autodata, declared non-const.
 - When an autodata file loses its last object that another unit names, the
-  linker drops the whole file: what is left of rodata_803175A0.c
-  (CardUnpackLegacy's messages, addressed as an offset from its own section)
-  needed `lbl_803175A0` in config.yml `force_active`. Sign: one section of
-  main.dol is shorter by exactly the leftover's size.
+  linker drops the whole file: CardUnpackLegacy's messages (`lbl_803175A0`,
+  now defined in CardUnpackLegacy.cpp, addressed only as an offset from
+  CardSaveData_Parser's .rodata) need `lbl_803175A0` in config.yml
+  `force_active`. Sign: one section of main.dol is shorter by exactly the
+  object's size. In a .cpp the definition also needs `extern const`, since a
+  namespace-scope const has internal linkage there.
 - clGame.c owns the nine short strings of its .sdata2 (0x806D4750..90:
   "%s\n", the name-check patterns "\202\162" and "\202\162\202\162" (the
   full-width S, once and twice, searched with strstr), "SS: %s\n",
@@ -3282,3 +3356,122 @@ instead of `s` (13). BootDispatcher/VBlank zero data: .sbss 0x806D0F88
 starts with a static local that CardCreate_Page.cpp also uses and
 0x806D0FC8 sits behind Profiler's data, so the boot text code is not laid
 out like one unit; not moved.
+
+## Raw `__dynamic_cast` calls back to `dynamic_cast<>` (2026-12-18, lane 2)
+
+Units that called `__dynamic_cast(p, 0, lbl_X, lbl_Y, 0)` with label RTTI
+records: clMnCardT0, HudManager, clMnSystem and SceneRoleRender now use
+`dynamic_cast<>` (main 8b69ac78a, 22e19b1e4, eb1a3a03d). What helps:
+
+- MWCC emits a cast's RTTI record, name and hierarchy when it *parses* the
+  cast, not when it generates the function. The target's record order is
+  therefore the order the casts first appear in the source. Small inline
+  helpers at the top of the file (`static inline clTimDisp *AsTimDisp(void
+  *p) { return dynamic_cast<clTimDisp *>((clCDispInterface *)p); }`, one per
+  class, in the target's record order) give that order wherever the casts
+  are used (HudManager). clMnCardT0 needed state 8 (pedal / handle close)
+  as an inline helper defined before Advance, and clMnCard (its ctor casts
+  to clMnCardT0) after clMnCardT0's members.
+- The cast target has to be a complete class in the unit. HudManager got
+  its six display classes from new types/ headers (clTimDisp, clLapDisp,
+  clRecDisp, clRnkDisp, clCoinDisp, clMrrDisp2), cut out of their units.
+- When the records sit next to the unit's own data in autodata, give the
+  unit those ranges and delete the autodata objects; rename the compiler's
+  objects to the target names. A unit that does not own them maps each
+  emitted object with `extern:` (clMnSystem, SceneRoleRender, as
+  ContinueScene already did): the emitted bytes are dropped at link time.
+  Names go to .rodata only with `-rostr`; HudManager needed the flag.
+- `tools/extab_renumber.py --write` drops non-extab keys whose number an
+  old extab key used (it prints `!! @N is now a .data object`). Add those
+  keys back by hand after it runs.
+
+Left, with what was found:
+
+- CardSetupFlowDraw (+ CardPrintFlow): the records (sdata 0x806D08F0) and
+  hierarchies (data 0x804EED50) are adjacent to the unit and come out in
+  the right order with inline helpers (TimeSpr, Pedal, Handle, then T01,
+  Renew). But the names (rodata 0x803EFD10..0x803EFE3C) have
+  g_printErrorCaptions (CardPrintFlow's table) between Handle and T01, and
+  clSceneInterface's name before the clRsCardT1::run debug strings while
+  clRsCard's name ends the range. Defining the table there gives
+  everything but the clSceneInterface name, which comes out last. The two
+  units are probably one TU; what references clSceneInterface's RTTI
+  early is unknown.
+- SceneRoleRender + ContinueScene*: ContinueScene's hierarchies use
+  SceneRoleRender's records, and g_continueCreditFormats (ContinueScene)
+  sits just before them in .sdata: one TU. Its .rodata starts before
+  0x803F07A4 (0x803F07C4 is not 8-aligned), in the 12-byte table above.
+- TaskBuckets: casts to clMapAnim, whose records are JointTracks's
+  (deferred area); TaskBuckets + JointTracks look like one TU.
+
+## Strings back to literals, and keeping the @N keys right (lane 2, 12-18)
+
+- A named `const char lbl_X[] = "..."` that only data initializers use, in
+  the order they first name it, was a literal in the original: MWCC
+  creates an initializer's literals while it parses it and places them
+  where the parse is. `tools/inline_table_strings.py` does the easy case
+  (the strings sit right before their table). For the rest, move what has
+  to stay ahead (the speed table include, a .data neighbour) and let the
+  tables come first: clGame, RankLog (g_titleNames moved up behind
+  sBattleTargets, RankLog_titles.inc after it), CourseEnvironment (pool
+  defined after the tables), TaMode (`#pragma readonly_strings on` moved
+  up). Without `-rostr` or that pragma the literals land in .data.
+  Literals of 8 bytes or less go to .sdata2 instead.
+- Function-body literals come at the end under `-inline deferred` but not
+  always before later file-scope ones; when a unit's functions sit
+  between, move the tables above them.
+- New literals shift the @N numbers: run
+  `python3 -I tools/fix_at_keys.py --shift src/...` (keys right at HEAD)
+  or `python3 -I tools/fix_at_keys.py src/...` (places data keys by
+  offset in the target object, extab keys by extab_renumber), then check
+  with `tools/extab_renumber.py`. A data_order.json entry names such a key:
+  a wrong key shows up as a .rodata size change.
+- `tools/unalias_renames.py [--functions] [--globals]` gives symbols.txt
+  the unit's own name where the json only aliased it to an address label.
+- A pointer table of strings that sits in autodata right before its unit's
+  .data can move into the unit as written (`"..."` literals): long strings
+  land in .rodata at parse time where explicit `lbl_` strings stood, short
+  ones (<= 8 bytes) make up the unit's .sdata2 when it has none of its own
+  (clMiyazaki: 67 literals, sdata2_806D8ED0 gone). Name the new @N in the
+  json from the raw object (compile once without the post steps) and shift
+  the later keys. Blocked for PodiumPose: its ctor reads the pool's 0.0f
+  through a volatile extern (fakematch), and a `global:` literal plus that
+  extern shrinks .sdata2 by 8 at link.
+- When a unit's .data/.sdata start moves onto an 8-byte boundary, drop it
+  from DATA_ALIGN4_TUS / DATA_ALIGN4_WEAK_TUS in configure.py.
+
+- A `const` object that a function in the unit already used before the
+  definition lands in `.data` / `.sdata`, not `.rodata` / `.sdata2` (MWCC
+  picks the section at the first use). Defining it before the code instead
+  makes its value visible, which can fold it (Sci2Card's doubles) or change
+  how copies out of it are scheduled (GabyouTriple, Item_Unibo). Those blocks
+  stay in autodata for now; the autodata file says why.
+
+- String literals and explicit `const` objects share `.rodata` / `.sdata2`
+  in the order the compiler meets them: a literal when the function that
+  first uses it is compiled (inline bodies at their call sites; an unused
+  inline pools nothing), an explicit object at its definition. So a named
+  string between literals can still go: define the explicit object (or
+  block) right before the first function that uses it, between the
+  functions whose literals come before and after it (ClSound.c's
+  `lbl_8037CF74` before `clStream_fade`, `lbl_8037D058` before
+  `DrawSoundEvents`). The object must not be used before its definition
+  (see the `.data` note above).
+
+## clNormal3D PrepareRotations pointer call, retried (2026-12-22)
+
+- The direct call `clNormal3D_CountJObjs(self, self->root, 0)` (also as
+  `(&f)(...)`, `(*f)(...)`, or through a one-line inline) leaves
+  PrepareRotations out of line: 350 instructions in
+  Object_DriveAnimAndSkin instead of 463.
+- `#pragma auto_inline off` (or `dont_inline on`) around
+  clNormal3D_CountJObjs makes the direct call match in
+  Object_DriveAnimAndSkin, but the counter itself then loses the four
+  levels of its own recursion that the target has expanded (86
+  instructions shorter). So the counter is an inline candidate in the
+  original, and still PrepareRotations got inlined: not explained.
+- The block written straight into Object_DriveAnimAndSkin: 132 to 144
+  lines off for all six orders of `joint` / `index` / `clearIndex` at the
+  top, block-local declarations, and one shared index.
+Check the whole unit after such a change (`diff` of every function against
+the HEAD compile), not only the function you are looking at.

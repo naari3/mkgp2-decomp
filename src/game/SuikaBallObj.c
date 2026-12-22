@@ -25,6 +25,14 @@ int SuikaBallObj_Render(void **param_1) {
 #pragma push
 #pragma exceptions on
 #include "game/SuikaBallObjPhysicsPrivate.h"
+#include "game/types/Vec3.h"
+
+/* .rodata 0x80355900..0x80355978: the zero bounds Init copies and the two
+ * probe sets UpdatePhysics starts from. */
+const Vec3 SuikaBallObj_Init_rodata_80355900 = { 0.0f, 0.0f, 0.0f };
+const Vec3 SuikaBallObj_Init_rodata_8035590C = { 0.0f, 0.0f, 0.0f };
+const BallProbes SuikaBallObj_UpdatePhysics_rodata_80355918 = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
+const BallProbes SuikaBallObj_UpdatePhysics_rodata_80355948 = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
 
 #pragma use_lmw_stmw on
 void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velocity, float radius)

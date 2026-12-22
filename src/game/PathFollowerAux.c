@@ -8,18 +8,18 @@
  */
 extern void *Alloc(int size);
 extern void MemoryManager_TimedFree(void *p);
-void *lbl_806D18A8;
+void *g_pathFollowerAuxAlloc;
 
 void PathFollower_ReleaseAuxAlloc(void) {
-    if (lbl_806D18A8 != 0) {
-        MemoryManager_TimedFree(lbl_806D18A8);
+    if (g_pathFollowerAuxAlloc != 0) {
+        MemoryManager_TimedFree(g_pathFollowerAuxAlloc);
     }
-    lbl_806D18A8 = 0;
+    g_pathFollowerAuxAlloc = 0;
 }
 
 void *PathFollower_EnsureAuxAlloc(void) {
-    if (lbl_806D18A8 == 0) {
-        lbl_806D18A8 = Alloc(1);
+    if (g_pathFollowerAuxAlloc == 0) {
+        g_pathFollowerAuxAlloc = Alloc(1);
     }
-    return lbl_806D18A8;
+    return g_pathFollowerAuxAlloc;
 }

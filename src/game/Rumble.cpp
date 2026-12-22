@@ -7,7 +7,7 @@
 #include "game/types/clButtonLamp.h"
 
 extern "C" {
-extern RumbleState *g_rumble;
+RumbleState *g_rumble;
 extern void *Alloc(int size);
 
 

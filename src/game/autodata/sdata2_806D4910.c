@@ -191,11 +191,11 @@ const char lbl_806D4918[] = "Driver";
 const char lbl_806D4920[] = "Racer";
 const char lbl_806D4928[] = "Leader";
 const lbl_806D4930_Pool lbl_806D4930 = {
-    "\203G\201[\203X"
+    "エース"
 };
 const char lbl_806D4938[] = "Ace";
 const lbl_806D493C_Pool lbl_806D493C = {
-    "\203X\203^\201["
+    "スター"
 };
 const char lbl_806D4944[] = "Star";
 const char lbl_806D494C[] = "Fighter";
@@ -204,51 +204,51 @@ const char lbl_806D495C[] = "Champ";
 const char lbl_806D4964[] = "Thunder";
 const char lbl_806D496C[] = "Samurai";
 const lbl_806D4974_Pool lbl_806D4974 = {
-    "\203i\203C\203g"
+    "ナイト"
 };
 const char lbl_806D497C[] = "Knight";
 const char lbl_806D4984[] = "Hero";
 const char lbl_806D498C[] = "Heroine";
 const char lbl_806D4994[] = "Prince";
 const lbl_806D499C_Pool lbl_806D499C = {
-    "\203L\203\223\203O"
+    "キング"
 };
 const char lbl_806D49A4[] = "King";
 const char lbl_806D49AC[] = "Queen";
 const char lbl_806D49B4[] = "Artist";
 const lbl_806D49BC_Pool lbl_806D49BC = {
-    "\221\226\202\350\211\256"
+    "走り屋"
 };
 const char lbl_806D49C4[] = "Runner";
 const lbl_806D49CC_Pool lbl_806D49CC = {
-    "\210\352\225C\230T"
+    "一匹狼"
 };
 const lbl_806D49D4_Pool lbl_806D49D4 = {
-    "\226\\\202\352\224n"
+    "暴れ馬"
 };
 const char lbl_806D49DC[] = "Mustang";
 /* Shift-JIS text */
-const char lbl_806D49E4[8] = "\215\225\225^";
+const char lbl_806D49E4[8] = "黒豹";
 const char lbl_806D49EC[] = "Panther";
 const lbl_806D49F4_Pool lbl_806D49F4 = {
-    "\217\237\225\211\216t"
+    "勝負師"
 };
 const char lbl_806D49FC[] = "Duelist";
 const lbl_806D4A04_Pool lbl_806D4A04 = {
-    "\220\355\223\254\213@"
+    "戦闘機"
 };
 const lbl_806D4A0C_Pool lbl_806D4A0C = {
-    "\350\350\221\312\223V"
+    "韋駄天"
 };
 const char lbl_806D4A14[] = "Idaten";
 const lbl_806D4A1C_Pool lbl_806D4A1C = {
-    "\216\202\216q\211\244"
+    "獅子王"
 };
 const lbl_806D4A24_Pool lbl_806D4A24 = {
-    "\214\202\222\304\211\244"
+    "撃墜王"
 };
 const lbl_806D4A2C_Pool lbl_806D4A2C = {
-    "\224\232\221\226\211\244"
+    "爆走王"
 };
 const char lbl_806D4A34[] = "MK King";
 const char lbl_806D4A3C[] = "MK Lord";
@@ -256,9 +256,9 @@ const char lbl_806D4A44[4] = {
     0, 0, 0, 0
 };
 /* Shift-JIS text */
-const char lbl_806D4A48[8] = "\226\263\224s";
+const char lbl_806D4A48[8] = "無敗";
 const lbl_806D4A50_Pool lbl_806D4A50 = {
-    "\214\263\226\263\224s"
+    "元無敗"
 };
 const char lbl_806D4A58[] = "Strong";
 const char lbl_806D4A60[] = "10 Wins";
@@ -274,129 +274,129 @@ const char lbl_806D4AA8[] = "Genius";
 const char lbl_806D4AB0[] = "Reputed";
 const char lbl_806D4AB8[] = "Fearful";
 /* Shift-JIS text */
-const char lbl_806D4AC0[8] = "\223\254\215\260";
+const char lbl_806D4AC0[8] = "闘魂";
 const char lbl_806D4AC8[] = "Blazing";
 /* Shift-JIS text */
-const char lbl_806D4AD0[8] = "\221\254\202\253";
+const char lbl_806D4AD0[8] = "速き";
 const char lbl_806D4AD8[] = "Speedy";
 /* Shift-JIS text */
-const char lbl_806D4AE0[8] = "\222e\212\333";
+const char lbl_806D4AE0[8] = "弾丸";
 const char lbl_806D4AE8[] = "Bullet";
 /* Shift-JIS text */
-const char lbl_806D4AF0[8] = "\226\322\227\363";
+const char lbl_806D4AF0[8] = "猛烈";
 const char lbl_806D4AF8[] = "Fierce";
 /* Shift-JIS text */
-const char lbl_806D4B00[8] = "\221S\212J";
+const char lbl_806D4B00[8] = "全開";
 /* Shift-JIS text */
-const char lbl_806D4B08[8] = "\224\232\221\226";
+const char lbl_806D4B08[8] = "爆走";
 /* Shift-JIS text */
-const char lbl_806D4B10[8] = "\215\202\221\254";
+const char lbl_806D4B10[8] = "高速";
 const char lbl_806D4B18[] = "Speed";
 /* Shift-JIS text */
-const char lbl_806D4B20[8] = "\211\365\221\254";
+const char lbl_806D4B20[8] = "快速";
 const char lbl_806D4B28[] = "Swift";
 /* Shift-JIS text */
-const char lbl_806D4B30[8] = "\217x\221\254";
+const char lbl_806D4B30[8] = "駿速";
 const char lbl_806D4B38[] = "Fleet";
 /* Shift-JIS text */
-const char lbl_806D4B40[8] = "\211\271\221\254";
+const char lbl_806D4B40[8] = "音速";
 const char lbl_806D4B48[] = "Sonic";
 /* Shift-JIS text */
-const char lbl_806D4B50[8] = "\214\365\221\254";
+const char lbl_806D4B50[8] = "光速";
 /* Shift-JIS text */
-const char lbl_806D4B58[8] = "\214\203\221\254";
+const char lbl_806D4B58[8] = "激速";
 const char lbl_806D4B60[] = "Rapid";
 /* Shift-JIS text */
-const char lbl_806D4B68[8] = "\222\264\221\254";
+const char lbl_806D4B68[8] = "超速";
 /* Shift-JIS text */
-const char lbl_806D4B70[8] = "\213\301\221\254";
+const char lbl_806D4B70[8] = "驚速";
 const char lbl_806D4B78[] = "Arrow";
 /* Shift-JIS text */
-const char lbl_806D4B80[8] = "\211\366\221\254";
+const char lbl_806D4B80[8] = "怪速";
 /* Shift-JIS text */
-const char lbl_806D4B88[8] = "\213S\221\254";
+const char lbl_806D4B88[8] = "鬼速";
 const char lbl_806D4B90[] = "Zippy";
 /* Shift-JIS text */
-const char lbl_806D4B98[8] = "\213\206\213\311";
+const char lbl_806D4B98[8] = "究極";
 const char lbl_806D4BA0[] = "Massive";
 const lbl_806D4BA8_Pool lbl_806D4BA8 = {
-    "\202u\202h\202o"
+    "ＶＩＰ"
 };
 const char lbl_806D4BB0[] = "VIP";
 const char lbl_806D4BB4[] = "Veteran";
 const char lbl_806D4BBC[] = "Golden";
 const char lbl_806D4BC4[] = "Loving";
 const lbl_806D4BCC_Pool lbl_806D4BCC = {
-    "\225s\211^\202\310"
+    "不運な"
 };
 const char lbl_806D4BD4[] = "Unlucky";
 const char lbl_806D4BDC[] = "Miracle";
 const char lbl_806D4BE4[] = "Drift";
 const lbl_806D4BEC_Pool lbl_806D4BEC = {
-    "\213\363\224\362\202\324"
+    "空飛ぶ"
 };
 const char lbl_806D4BF4[] = "Flying";
 const lbl_806D4BFC_Pool lbl_806D4BFC = {
-    "\220\263\213`\202\314"
+    "正義の"
 };
 const char lbl_806D4C04[] = "Justice";
 const lbl_806D4C0C_Pool lbl_806D4C0C = {
-    "\225\220\223\254\224h"
+    "武闘派"
 };
 const lbl_806D4C14_Pool lbl_806D4C14 = {
-    "\213Z\215I\224h"
+    "技巧派"
 };
 const char lbl_806D4C1C[] = "Evading";
 const lbl_806D4C24_Pool lbl_806D4C24 = {
-    "\215\213\211\365\202\310"
+    "豪快な"
 };
 const char lbl_806D4C2C[] = "Dynamic";
 const char lbl_806D4C34[] = "Sniper";
 const char lbl_806D4C3C[] = "Kind";
 /* Shift-JIS text */
-const char lbl_806D4C44[8] = "\221\356\224z";
+const char lbl_806D4C44[8] = "宅配";
 const char lbl_806D4C4C[] = "Passing";
 const char lbl_806D4C54[] = "Top";
 const char lbl_806D4C58[] = "Perfect";
 /* Shift-JIS text */
-const char lbl_806D4C60[8] = "\211\\\202\314";
+const char lbl_806D4C60[8] = "噂の";
 const char lbl_806D4C68[] = "Rumored";
 const char lbl_806D4C70[] = "Close";
 const char lbl_806D4C78[] = "Dancing";
 const lbl_806D4C80_Pool lbl_806D4C80 = {
-    "\226G\202\246\214n"
+    "萌え系"
 };
 const char lbl_806D4C88[] = "Manga";
 const char lbl_806D4C90[] = "Cute";
 const lbl_806D4C98_Pool lbl_806D4C98 = {
-    "\220\355\215\221\202\314"
+    "戦国の"
 };
 const char lbl_806D4CA0[] = "Warring";
 const char lbl_806D4CA8[] = "Magical";
 /* Shift-JIS text */
-const char lbl_806D4CB0[8] = "\213\311\210\253";
+const char lbl_806D4CB0[8] = "極悪";
 const char lbl_806D4CB8[] = "Evil";
 const char lbl_806D4CC0[] = "Crisis";
 const lbl_806D4CC8_Pool lbl_806D4CC8 = {
-    "\215U\214\202\223I"
+    "攻撃的"
 };
 const char lbl_806D4CD0[] = "Hostile";
 const char lbl_806D4CD8[] = "Litter";
 const char lbl_806D4CE0[] = "Armed";
 const char lbl_806D4CE8[] = "Sunday";
 const lbl_806D4CF0_Pool lbl_806D4CF0 = {
-    "\203o\203g\203\213"
+    "バトル"
 };
 const char lbl_806D4CF8[] = "Battle";
 const char lbl_806D4D00[] = "Early";
 const char lbl_806D4D08[] = "Groggy";
 const char lbl_806D4D10[] = "Hungry";
 const lbl_806D4D18_Pool lbl_806D4D18 = {
-    "\220^\222\213\202\314"
+    "真昼の"
 };
 const char lbl_806D4D20[] = "Noon";
 const lbl_806D4D28_Pool lbl_806D4D28 = {
-    "\216\334\224M\202\314"
+    "灼熱の"
 };
 const char lbl_806D4D30[] = "Evening";
 const char lbl_806D4D38[] = "Sunset";
@@ -408,19 +408,19 @@ const char lbl_806D4D60[] = "Jungle";
 const char lbl_806D4D68[] = "Dirty";
 const char lbl_806D4D70[] = "Street";
 const lbl_806D4D78_Pool lbl_806D4D78 = {
-    "\220\341\223\271\202\314"
+    "雪道の"
 };
 const char lbl_806D4D80[] = "Snow";
 /* Shift-JIS text */
-const char lbl_806D4D88[8] = "\223\273\202\314";
+const char lbl_806D4D88[8] = "峠の";
 const char lbl_806D4D90[] = "Peak";
 const lbl_806D4D98_Pool lbl_806D4D98 = {
-    "\226\300\213{\202\314"
+    "迷宮の"
 };
 const char lbl_806D4DA0[] = "Maze";
 const char lbl_806D4DA8[] = "Castle";
 const lbl_806D4DB0_Pool lbl_806D4DB0 = {
-    "\217\351\225\307\202\314"
+    "城壁の"
 };
 const char lbl_806D4DB8[] = "Rampart";
 const char lbl_806D4DC0[] = "Coaster";

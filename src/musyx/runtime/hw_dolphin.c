@@ -506,40 +506,28 @@ char dspSlave[0x1EC0] = {
     0x00, 0x45, 0x00, 0x21, 0x26, 0xFE, 0x02, 0xC0, 0x80, 0x00, 0x02, 0x9C, 0x0F, 0x52, 0x02, 0xDF,
     0x27, 0xFE, 0x03, 0xC0, 0x80, 0x00, 0x02, 0x9C, 0x0F, 0x58, 0x02, 0xDF, 0x00, 0x00, 0x00, 0x00
 };
+u16 dspSlaveLength = sizeof(dspSlave);
 
-/* File-local data is not split into this unit yet: refer to it by address. */
-#define dsp_task hw_dolphin_bss_806CAF20
-#define dram_image salInitDsp_bss_806CAF80
-#define userCallback hw_dolphin_bss_806D20AC
-#define salAIBufferBase hw_dolphin_bss_806D20A4
-#define salDspIsDone hw_dolphin_bss_806D20A0
-#define salLogicIsWaiting hw_dolphin_bss_806D209C
-#define salLogicActive hw_dolphin_bss_806D2098
-#define salLastTick hw_dolphin_bss_806D2094
-#define salDspInitIsDone hw_dolphin_bss_806D2090
-#define salWaitForDSPThreadQueue hw_dolphin_bss_806D2088
-#define hwIrqLevel hw_dolphin_bss_806D2084
-#define oldState hw_dolphin_bss_806D2080
-
-extern DSPTaskInfo dsp_task;
-extern u16 dram_image[4096];
+static DSPTaskInfo dsp_task ATTRIBUTE_ALIGN(32);
+static u16 dram_image[4096] ATTRIBUTE_ALIGN(32);
 
 #if MUSY_VERSION < MUSY_VERSION_CHECK(2, 0, 0) || MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 2)
 extern u8 *aramBase;
 extern u32 aramSize;
-extern SND_SOME_CALLBACK userCallback;
-extern u8 salAIBufferIndex;
-extern void *salAIBufferBase;
-extern volatile u32 salDspIsDone;
-extern volatile u32 salLogicIsWaiting;
-extern volatile u32 salLogicActive;
-extern volatile OSTick salLastTick;
-extern volatile u32 salDspInitIsDone;
+/* Tentative definitions: a C unit emits them last, in reverse order. */
+static SND_SOME_CALLBACK userCallback;
+static u8 salAIBufferIndex;
+static void *salAIBufferBase;
+static volatile u32 salDspIsDone;
+static volatile u32 salLogicIsWaiting;
+static volatile u32 salLogicActive;
+static volatile OSTick salLastTick;
+static volatile u32 salDspInitIsDone;
 #if MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 2)
-extern OSThreadQueue salWaitForDSPThreadQueue;
+static OSThreadQueue salWaitForDSPThreadQueue;
 #endif
-extern volatile u16 hwIrqLevel;
-extern volatile u32 oldState;
+static volatile u16 hwIrqLevel;
+static volatile u32 oldState;
 #else
 extern volatile u32 oldState;
 extern volatile u16 hwIrqLevel;

@@ -8,23 +8,23 @@ struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
 struct KartHelper;
-struct Normal3D;
+struct clNormal3D;
 struct TireFX;
 
 /* Merged from 53 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct KartDriver KartDriver;
 struct KartDriver {
-    /* 0x000 */ struct Normal3D *model;  /* also: kart */
-    /* 0x004 */ struct Normal3D *lodMid;  /* also: wheelA */
-    /* 0x008 */ struct Normal3D *lodFar;  /* also: wheelB */
-    /* 0x00C */ struct Normal3D *driver;  /* also: character */
-    /* 0x010 */ struct Normal3D *animation;
-    /* 0x014 */ struct Normal3D *other;
-    /* 0x018 */ struct Normal3D *shadow;  /* mario_shadow_dat model (far table for modes 2/3) */
-    /* 0x01C */ struct Normal3D *accessory;
-    /* 0x020 */ struct Normal3D *ponytail;  /* Peach only: sPeachPonytailModel */
-    /* 0x024 */ struct Normal3D *parts[49];  /* also: slots */
+    /* 0x000 */ struct clNormal3D *model;  /* also: kart */
+    /* 0x004 */ struct clNormal3D *lodMid;  /* also: wheelA */
+    /* 0x008 */ struct clNormal3D *lodFar;  /* also: wheelB */
+    /* 0x00C */ struct clNormal3D *driver;  /* also: character */
+    /* 0x010 */ struct clNormal3D *animation;
+    /* 0x014 */ struct clNormal3D *other;
+    /* 0x018 */ struct clNormal3D *shadow;  /* mario_shadow_dat model (far table for modes 2/3) */
+    /* 0x01C */ struct clNormal3D *accessory;
+    /* 0x020 */ struct clNormal3D *ponytail;  /* Peach only: sPeachPonytailModel */
+    /* 0x024 */ struct clNormal3D *parts[49];  /* also: slots */
     /* 0x0E8 */ struct HSD_JObj *wheel[4];  /* also: tires */
     /* 0x0F8 */ void *ground[4];
     /* 0x108 */ void *barJoint;  /* Mametchi kart bar joint (modes 2/3) */

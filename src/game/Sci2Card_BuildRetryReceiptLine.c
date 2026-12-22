@@ -11,41 +11,7 @@ C_REGION_BEGIN
 /* ==== pool (tools/data2c.py) ==== */
 extern char lbl_806D3578[];
 extern char lbl_806D3580[];
-/* element type read off the values (all floats), not from code */
-static const float Sci2Card_BuildRetryReceiptLine_rodata_80317948[255] = {
-    1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
-    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
-    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
-    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
-};
+#include "game/speed_curves.h"
 static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317D44[12] = { 0x20, 0x20, 0x11, 0x25, 0x2D, 0x31, 0x31, 0x73, 0x14, 0x00, 0x00, 0x00 };
 static const char lbl_80317D50[] = "             %s %s";
 static const char lbl_80317D64[] = "                    %s";
@@ -58,7 +24,7 @@ const char *format;
 unsigned char line;
 unsigned char reserved[3];
 } ScoreReceiptFormat;
-static const ScoreReceiptFormat Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[10] = {
+static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
     { (const char *)&Sci2Card_BuildRetryReceiptLine_rodata_80317D44, 0 },
     { (const char *)&lbl_80317D50, 0 },
     { (const char *)&lbl_80317D64, 0 },
@@ -83,26 +49,26 @@ static const int Sci2Card_BuildItemGetReceiptLine_rodata_80317E00[67] = {
     118, 119, 120
 };
 static const unsigned int Sci2Card_BuildItemGetReceiptLine_rodata_80317F0C[12] = { 0x0000002E, 0x00000030, 0x00000033, 0x0000002F, 0x00000031, 0x00000032, 0x00000034, 0x00000035, 0x00000036, 0x00000039, 0x00000037, 0x00000038 };
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317F3C[28] = { 0x25, 0x73, 0x25, 0x73, 0x25, 0x73, 0x8C, 0xC2, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00 };
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317F58[28] = { 0x25, 0x73, 0x25, 0x73, 0x25, 0x73, 0x8C, 0xC2, 0x20, 0x8A, 0xEE, 0x96, 0x7B, 0xB1, 0xB2, 0xC3, 0xD1, 0xB9, 0xDE, 0xAF, 0xC4, 0x81, 0x49, 0x20, 0x20, 0x00, 0x00, 0x00 };
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317F74[28] = { 0x25, 0x73, 0x25, 0x73, 0x25, 0x73, 0x8C, 0xC2, 0x20, 0xBA, 0xDE, 0xB0, 0xD9, 0xC4, 0xDE, 0xB1, 0xB2, 0xC3, 0xD1, 0xB9, 0xDE, 0xAF, 0xC4, 0x81, 0x49, 0x00, 0x00, 0x00 };
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317F90[28] = { 0x25, 0x73, 0x25, 0x73, 0x25, 0x73, 0x8C, 0xC2, 0x20, 0xCC, 0xDF, 0xD7, 0xBD, 0xB1, 0xB2, 0xC3, 0xD1, 0xB9, 0xDE, 0xAF, 0xC4, 0x81, 0x49, 0x20, 0x20, 0x00, 0x00, 0x00 };
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317FAC[28] = { 0x25, 0x73, 0x25, 0x73, 0x25, 0x73, 0x8C, 0xC2, 0x20, 0xBD, 0xCD, 0xDF, 0xBC, 0xAC, 0xD9, 0xB1, 0xB2, 0xC3, 0xD1, 0xB9, 0xDE, 0xAF, 0xC4, 0x81, 0x49, 0x00, 0x00, 0x00 };
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317FC8[28] = { 0x25, 0x73, 0x25, 0x73, 0x25, 0x73, 0x8C, 0xC2, 0x20, 0x81, 0x99, 0x8E, 0x63, 0x82, 0xE8, 0x25, 0x73, 0x8C, 0xC2, 0x81, 0x99, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00 };
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80317FE4[28] = { 0x82, 0x50, 0x82, 0x50, 0x82, 0x55, 0x8C, 0xC2, 0x20, 0x81, 0x9A, 0xB1, 0xB2, 0xC3, 0xD1, 0xBA, 0xDD, 0xCC, 0xDF, 0xD8, 0xB0, 0xC4, 0x81, 0x49, 0x20, 0x00, 0x00, 0x00 };
-static const unsigned char Sci2Card_BuildRetryReceiptLine_rodata_80318000[28] = { 0x25, 0x73, 0x25, 0x73, 0x25, 0x73, 0x8C, 0xC2, 0x20, 0xC4, 0xD8, 0xCC, 0xDF, 0xD9, 0xB1, 0xB2, 0xC3, 0xD1, 0xB9, 0xDE, 0xAF, 0xC4, 0x81, 0x49, 0x20, 0x00, 0x00, 0x00 };
+static const char Sci2Card_BuildRetryReceiptLine_rodata_80317F3C[28] = "%s%s%s個                 ";
+static const char Sci2Card_BuildRetryReceiptLine_rodata_80317F58[28] = "%s%s%s個 基本ｱｲﾃﾑｹﾞｯﾄ！  ";
+static const char Sci2Card_BuildRetryReceiptLine_rodata_80317F74[28] = "%s%s%s個 ｺﾞｰﾙﾄﾞｱｲﾃﾑｹﾞｯﾄ！";
+static const char Sci2Card_BuildRetryReceiptLine_rodata_80317F90[28] = "%s%s%s個 ﾌﾟﾗｽｱｲﾃﾑｹﾞｯﾄ！  ";
+static const char Sci2Card_BuildRetryReceiptLine_rodata_80317FAC[28] = "%s%s%s個 ｽﾍﾟｼｬﾙｱｲﾃﾑｹﾞｯﾄ！";
+static const char Sci2Card_BuildRetryReceiptLine_rodata_80317FC8[28] = "%s%s%s個 ☆残り%s個☆    ";
+static const char Sci2Card_BuildRetryReceiptLine_rodata_80317FE4[28] = "１１６個 ★ｱｲﾃﾑｺﾝﾌﾟﾘｰﾄ！ ";
+static const char Sci2Card_BuildRetryReceiptLine_rodata_80318000[28] = "%s%s%s個 ﾄﾘﾌﾟﾙｱｲﾃﾑｹﾞｯﾄ！ ";
 static const char lbl_8031801C[] = "%s%s%s                   ";
 static const char lbl_80318038[] = "%s%s%s Basic Item Get!   ";
 static const char lbl_80318054[] = "%s%s%s Gold Item Get!    ";
 static const char lbl_80318070[] = "%s%s%s Plus Item Get!    ";
 static const char lbl_8031808C[] = "%s%s%s SP Item Get!      ";
 static const char lbl_803180A8[] = "%s%s%s %s more left      ";
-static const unsigned int Sci2Card_BuildRetryReceiptLine_rodata_803180C4[7] = { TEXT_WORD(0x82, 'P', 0x82, 'P'), TEXT_WORD(0x82, 'U', ' ', 'i'), TEXT_WORD('t', 'e', 'm', ' '), TEXT_WORD('c', 'o', 'm', 'p'), TEXT_WORD('l', 'e', 't', 'e'), TEXT_WORD(' ', ' ', ' ', ' '), TEXT_WORD(' ', 0, 0, 0) };
-static const unsigned int lbl_803180E0[7] = { TEXT_WORD('%', 's', '%', 's'), TEXT_WORD('%', 's', ' ', 't'), TEXT_WORD('r', 'i', 'p', 'l'), TEXT_WORD('e', ' ', 'i', 't'), TEXT_WORD('e', 'm', ' ', 'g'), TEXT_WORD('e', 't', ' ', ' '), TEXT_WORD(' ', 0, 0, 0) };
-static const unsigned int lbl_803180FC[3] = { TEXT_WORD(0x82, 'm', 0x82, '`'), TEXT_WORD(0x82, 'l', 0x82, 'b'), TEXT_WORD(0x82, 'n', 0, 0) };
-static const unsigned int Sci2Card_BuildScoreReceiptLine_rodata_80318108[3] = { TEXT_WORD(0x91, 0xCE, 0x90, 0xED), TEXT_WORD(0x83, 0x8C, 0x81, '['), TEXT_WORD(0x83, 'X', 0, 0) };
-static const unsigned int lbl_80318114[3] = { TEXT_WORD('T', 'E', 'S', 'T'), TEXT_WORD(' ', 'P', 'R', 'I'), TEXT_WORD('N', 'T', 0, 0) };
-static const unsigned int lbl_80318120[6] = { TEXT_WORD(0x82, 's', 0x82, 'd'), TEXT_WORD(0x82, 'r', 0x82, 's'), TEXT_WORD(0x81, '@', 0x82, 'o'), TEXT_WORD(0x82, 'q', 0x82, 'h'), TEXT_WORD(0x82, 'm', 0x82, 's'), 0x00000000 };
+static const char Sci2Card_BuildRetryReceiptLine_rodata_803180C4[28] = "１１６ item complete     ";
+static const char lbl_803180E0[28] = "%s%s%s triple item get   ";
+static const char lbl_803180FC[12] = "ＮＡＭＣＯ";
+static const char Sci2Card_BuildScoreReceiptLine_rodata_80318108[12] = "対戦レース";
+static const char lbl_80318114[12] = "TEST PRINT";
+static const char lbl_80318120[24] = "ＴＥＳＴ　ＰＲＩＮＴ";
 
 /* ItemGet receipt tables (.data 0x803FFDF0): defined before the first function so they precede the switch tables. */
 extern const char lbl_806D35D4[3];
@@ -120,11 +86,11 @@ extern const char lbl_806D35B8[];
 extern const char *lbl_803FFDF0_p19[10] = {
 lbl_806D3594, lbl_806D3598, lbl_806D359C, lbl_806D35A0, lbl_806D35A4, lbl_806D35A8, lbl_806D35AC, lbl_806D35B0, lbl_806D35B4, lbl_806D35B8
 };
-static const char *receiptEnglish[8] = {
-(*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_80317F3C), (*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_80317F58), (*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_80317F74), (*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_80317F90), (*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_80317FAC), (*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_80317FC8), (*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_80317FE4), (*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_80318000)
+static const char *sItemGetLinesJa[8] = {
+Sci2Card_BuildRetryReceiptLine_rodata_80317F3C, Sci2Card_BuildRetryReceiptLine_rodata_80317F58, Sci2Card_BuildRetryReceiptLine_rodata_80317F74, Sci2Card_BuildRetryReceiptLine_rodata_80317F90, Sci2Card_BuildRetryReceiptLine_rodata_80317FAC, Sci2Card_BuildRetryReceiptLine_rodata_80317FC8, Sci2Card_BuildRetryReceiptLine_rodata_80317FE4, Sci2Card_BuildRetryReceiptLine_rodata_80318000
 };
-static const char *receiptJapanese[8] = {
-(*(const char (*)[])&lbl_8031801C), (*(const char (*)[])&lbl_80318038), (*(const char (*)[])&lbl_80318054), (*(const char (*)[])&lbl_80318070), (*(const char (*)[])&lbl_8031808C), (*(const char (*)[])&lbl_803180A8), (*(const char (*)[])&Sci2Card_BuildRetryReceiptLine_rodata_803180C4), (*(const char (*)[])&lbl_803180E0)
+static const char *sItemGetLinesEn[8] = {
+lbl_8031801C, lbl_80318038, lbl_80318054, lbl_80318070, lbl_8031808C, lbl_803180A8, Sci2Card_BuildRetryReceiptLine_rodata_803180C4, lbl_803180E0
 };
 
 /* ==== game/Sci2Card_BuildRetryReceiptLine.c (0x80094d80) ==== */
@@ -148,7 +114,6 @@ unsigned char Sci2Card_PrintReceipt_PollState(void);
 unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
 extern int g_cardPrintErrorCode;
 extern int g_registerReceiptStep;
-extern int g_abortReceiptStep;
 extern int g_cardCmdRetriesLeft;
 extern int g_receiptErrorSource;
 extern int g_cardReceiptMode;
@@ -346,7 +311,7 @@ memset(output, 0, 0x1400);
 switch (line) {
 case 0:
 memset(scratch, 0, 0x200) ;
-sprintf(output, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_803180FC);
+sprintf(output, sScoreReceiptFormats[line].format , (const char *)lbl_803180FC);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, lbl_806D35BC) ;
 ++line;
@@ -356,7 +321,7 @@ const char *text;
 memset(scratch, 0, 0x200) ;
 if (isJapanese() == 0) text = Sci2Card_GetReceiptStringEntry_p0(22);
 else text = Sci2Card_GetReceiptStringEntry_p0(23);
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , text, lbl_806D35C0);
+sprintf(scratch, sScoreReceiptFormats[line].format , text, lbl_806D35C0);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35C4);
@@ -367,14 +332,14 @@ case 2:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
 { const char *text = g_receiptRetryTitle[isJapanese()];
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , text); }
+sprintf(scratch, sScoreReceiptFormats[line].format , text); }
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
 case 3:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , 99999);
+sprintf(scratch, sScoreReceiptFormats[line].format , 99999);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
@@ -386,7 +351,7 @@ memset(scratch, 0, 0x200) ;
 label = Retry_WinLabel();
 digits = Retry_WinDigits();
 suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , label, digits, suffix);
+sprintf(scratch, sScoreReceiptFormats[line].format , label, digits, suffix);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
@@ -396,14 +361,14 @@ break;
 case 5:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_80318114);
+sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)lbl_80318114);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
 ++line;
 case 6:
 memset(scratch, 0, 0x200) ;
 if (g_receiptHighlightLine == line) update = 1 ;
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , (const char *)lbl_80318120);
+sprintf(scratch, sScoreReceiptFormats[line].format , (const char *)lbl_80318120);
 strcat(output, scratch) ;
 strcat(output, lbl_806D35C4);
 ++line;
@@ -415,7 +380,7 @@ a = Retry_Text(6);
 b = Retry_Text(0);
 c = Retry_Text(7);
 d = Retry_Text(1);
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , Sci2Card_GetReceiptStringEntry_p0(18), a, b, c, d);
+sprintf(scratch, sScoreReceiptFormats[line].format , Sci2Card_GetReceiptStringEntry_p0(18), a, b, c, d);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
@@ -429,7 +394,7 @@ a = Retry_Text(2);
 b = Retry_Text(3);
 c = Retry_Text(4);
 d = Retry_Text(5);
-sprintf(scratch, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format , Sci2Card_GetReceiptStringEntry_p0(19), a, b, c, d);
+sprintf(scratch, sScoreReceiptFormats[line].format , Sci2Card_GetReceiptStringEntry_p0(19), a, b, c, d);
 if (g_receiptHighlightLine == line) update = 1 ;
 strcat(output, scratch) ;
 strcat(output, lbl_806D35BC) ;
@@ -448,7 +413,7 @@ break;
 default: return line;
 }
 Sci2Card_SendCmdRegister(card, output,
-(unsigned char)(Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line - 1].line + 1),
+(unsigned char)(sScoreReceiptFormats[line - 1].line + 1),
 finish, update);
 return line;
 }
@@ -520,7 +485,7 @@ memset(output, 0, sizeof(output));
 switch (line) {
 case 0:
 memset(row, 0, sizeof(row));
-sprintf(output, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, &g_playerData);
+sprintf(output, sScoreReceiptFormats[line].format, &g_playerData);
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, lbl_806D35BC);
 line++;
@@ -532,7 +497,7 @@ sprintf(scratch, lbl_806D35C0);
 const char *text;
 if (isJapanese() == 0) text = Sci2Card_GetReceiptStringEntry(22);
 else text = Sci2Card_GetReceiptStringEntry(23);
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, text, scratch);
+sprintf(row, sScoreReceiptFormats[line].format, text, scratch);
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
@@ -546,7 +511,7 @@ if (g_receiptHighlightLine == line) highlight = 1;
 const char *title;
 if (g_playerData.update == 0) title = lbl_806D35E4;
 else title = g_receiptRetryTitle[isJapanese()];
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, title);
+sprintf(row, sScoreReceiptFormats[line].format, title);
 }
 strcat(output, row);
 strcat(output, lbl_806D35BC);
@@ -554,7 +519,7 @@ line++;
 case 3:
 memset(row, 0, sizeof(row));
 if (g_receiptHighlightLine == line) highlight = 1;
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, GetCoinMilage(&g_playerData));
+sprintf(row, sScoreReceiptFormats[line].format, GetCoinMilage(&g_playerData));
 strcat(output, row);
 strcat(output, lbl_806D35BC);
 line++;
@@ -564,10 +529,10 @@ const char *label;
 const char *digits;
 const char *suffix;
 memset(row, 0, sizeof(row));
-label = isJapanese() == 0 ? (*(const char (*)[])&Sci2Card_BuildScoreReceiptLine_rodata_80318108) : lbl_806D35C8;
+label = isJapanese() == 0 ? Sci2Card_BuildScoreReceiptLine_rodata_80318108 : lbl_806D35C8;
 digits = Receipt_WinDigits();
 suffix = isJapanese() == 0 ? lbl_806D35D8 : lbl_806D35DC;
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, label, digits, suffix);
+sprintf(row, sScoreReceiptFormats[line].format, label, digits, suffix);
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
 strcat(output, lbl_806D35BC);
@@ -582,7 +547,7 @@ void *title = Receipt_TitleTracker();
 const char *text;
 if (title == 0) text = lbl_806D35E4;
 else text = get_title_name_global(title);
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, text);
+sprintf(row, sScoreReceiptFormats[line].format, text);
 }
 strcat(output, row);
 strcat(output, lbl_806D35BC);
@@ -590,7 +555,7 @@ line++;
 case 6:
 memset(row, 0, sizeof(row));
 if (g_receiptHighlightLine == line) highlight = 1;
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_BuildItemGetReceiptLine());
+sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_BuildItemGetReceiptLine());
 strcat(output, row);
 strcat(output, lbl_806D35C4);
 line++;
@@ -613,7 +578,7 @@ a = Receipt_RankText(ranks[6], mode, 6);
 b = Receipt_RankText(ranks[0], mode, 0);
 c = Receipt_RankText(ranks[7], mode, 7);
 d = Receipt_RankText(ranks[1], mode, 1);
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_GetReceiptStringEntry(key7 * 2 + 16), a, b, c, d);
+sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key7 * 2 + 16), a, b, c, d);
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
@@ -638,7 +603,7 @@ a = Receipt_RankText(ranks[2], mode, 2);
 b = Receipt_RankText(ranks[3], mode, 3);
 c = Receipt_RankText(ranks[4], mode, 4);
 d = Receipt_RankText(ranks[5], mode, 5);
-sprintf(row, Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line].format, Sci2Card_GetReceiptStringEntry(key8 * 2 + 17), a, b, c, d);
+sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key8 * 2 + 17), a, b, c, d);
 }
 if (g_receiptHighlightLine == line) highlight = 1;
 strcat(output, row);
@@ -671,7 +636,7 @@ break;
 default:
 return line;
 }
-Sci2Card_SendCmdRegister_p1(card, output, (unsigned char)(Sci2Card_BuildScoreReceiptLine_rodata_80317DB0[line - 1].line + 1), final, highlight);
+Sci2Card_SendCmdRegister_p1(card, output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
 return line;
 }
 
@@ -1211,33 +1176,9 @@ return 1;
 }
 
 /* ==== game/card_read_state_machine.c (0x800976c0) ==== */
-extern void PlayerData_ResetForFlow_p6();
-extern void Sci2Card_GetResponsePayload_p6();
-extern void Sci2Card_GetResponseStatus_p6();
 extern unsigned char Sci2Card_IsIdleOrExhausted(void *);
-extern void Sci2Card_IsRetryExhausted_p6();
-extern void Sci2Card_IsStatus2A_p6();
-extern void Sci2Card_IsStatus2Five_p6();
-extern void Sci2Card_IsStatus2One_p6();
-extern void Sci2Card_IsStatus2Three_p6();
-extern void Sci2Card_IsStatus2Two_p6();
-extern void Sci2Card_IsStatus3Five_p6();
 extern unsigned char Sci2Card_IsStatusOkNonTerm(void *);
-extern void Sci2Card_SendCmdOptions_p6();
-extern void Sci2Card_Singleton_Get_p6();
-extern void ServiceLatch_CheckTriggered_p6();
-extern void __copy();
 extern void card_backup();
-extern void fn_801D4FF4_p6();
-extern unsigned int lbl_806D1210_p6;
-extern unsigned int lbl_806D1214_p6;
-extern unsigned int lbl_806D121C_p6;
-extern unsigned int lbl_806D1224_p6;
-extern unsigned int lbl_806D122A_p6;
-extern unsigned int lbl_806D122B_p6;
-extern unsigned int lbl_80598A60_p6[];
-extern unsigned int lbl_805AC55C[];
-extern unsigned int lbl_805D275C[];
 #pragma push
 #pragma cplusplus on
 #pragma inline_max_size(10000)
@@ -1307,20 +1248,12 @@ struct CardReadPlayer : CardReadHead, CardReadRest, CardReadRec, CardReadArr, Ca
 #pragma pack(pop)
 typedef char CheckCardReadPlayer[sizeof(CardReadPlayer) == 0x1DC ? 1 : -1];
 
-struct CardReadBackup {
-    unsigned char prefix000[0x64];
-    unsigned char captured;
-    unsigned char prefix065[0x90 - 0x65];
-    CardReadPlayer player;
-    int receiptCount;
-};
 extern CardReadPlayer g_playerData_p23;
 extern CardReadPlayer SetCourseParams_bss_805D275C_p23;
-extern CardReadBackup lbl_80598A60_p23;
 static inline void CardSM_Snapshot(void)
 {
-    lbl_80598A60_p23.captured = 1;
-    *(CardReadPlayer *)&lbl_80598A60_p23.player = g_playerData_p23;
+    g_backupData.captured = 1;
+    *(CardReadPlayer *)&g_backupData.player = g_playerData_p23;
     card_backup();
 }
 
@@ -1912,8 +1845,8 @@ const char *ones;
 player = &g_playerData;
 count = PlayerData_CountItems(player);
 if (count >= PlayerData_GetItemTotal(&g_playerData)) {
-if (isJapanese() == 0) return (char *)receiptEnglish[6];
-else return (char *)receiptJapanese[6];
+if (isJapanese() == 0) return (char *)sItemGetLinesJa[6];
+else return (char *)sItemGetLinesEn[6];
 }
 extra = PlayerData_HasExtraItem(player);
 ordinary = 0;
@@ -1933,44 +1866,44 @@ if (count <= 0) ones = lbl_806D35D4;
 else ones = lbl_803FFDF0_p19[count % 10];
 if (g_playerData.playsLeft >= 49 && extra == 1) {
 if (isJapanese() == 0) {
-sprintf(lbl_805AC5A4_p19, receiptEnglish[2], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[2], hundreds, tens, ones);
 } else {
-sprintf(lbl_805AC5A4_p19, receiptJapanese[2], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[2], hundreds, tens, ones);
 }
 }
 else if (g_playerData.playsLeft >= 49 && count == 14) {
 if (isJapanese() == 0) {
-sprintf(lbl_805AC5A4_p19, receiptEnglish[1], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[1], hundreds, tens, ones);
 } else {
-sprintf(lbl_805AC5A4_p19, receiptJapanese[1], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[1], hundreds, tens, ones);
 }
 }
 else if (ordinary == 1) {
 if (isJapanese() == 0) {
-sprintf(lbl_805AC5A4_p19, receiptEnglish[4], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[4], hundreds, tens, ones);
 } else {
-sprintf(lbl_805AC5A4_p19, receiptJapanese[4], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[4], hundreds, tens, ones);
 }
 }
 else if (special == 1) {
 if (isJapanese() == 0) {
-sprintf(lbl_805AC5A4_p19, receiptEnglish[7], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[7], hundreds, tens, ones);
 } else {
-sprintf(lbl_805AC5A4_p19, receiptJapanese[7], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[7], hundreds, tens, ones);
 }
 }
 else if (remaining <= 5) {
 if (isJapanese() == 0) {
-sprintf(lbl_805AC5A4_p19, receiptEnglish[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
 } else {
-sprintf(lbl_805AC5A4_p19, receiptJapanese[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
 }
 }
 else {
 if (isJapanese() == 0) {
-sprintf(lbl_805AC5A4_p19, receiptEnglish[0], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[0], hundreds, tens, ones);
 } else {
-sprintf(lbl_805AC5A4_p19, receiptJapanese[0], hundreds, tens, ones);
+sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[0], hundreds, tens, ones);
 }
 }
 return lbl_805AC5A4_p19;

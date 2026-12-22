@@ -38,7 +38,7 @@ struct clNormal3D {
     float colorG;       /* +0x50 */
     float colorB;       /* +0x54 */
     float colorA;       /* +0x58 */
-    clNormal3D(const char *file, int useSkinModel);
+    clNormal3D(const char *file, unsigned char useSkinModel);
     ~clNormal3D();
 };
 

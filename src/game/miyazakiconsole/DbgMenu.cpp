@@ -391,7 +391,7 @@ extern "C" {
 extern char *g_dbgConsoleBuf;
 extern unsigned int g_dbgConsoleCols;
 extern unsigned int g_dbgConsoleRows;
-extern char g_dbgConsolePrintBuf[0x100];
+char g_dbgConsolePrintBuf[0x100];
 extern int vsprintf(char *buf, const char *fmt, va_list ap);
 extern void OSPanic(const char *file, int line, const char *msg, ...);
 

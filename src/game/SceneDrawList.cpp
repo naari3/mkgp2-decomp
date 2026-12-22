@@ -14,7 +14,7 @@ int g_sceneDrawListNextId;
 struct TDrawObj *g_transparentDrawHead;
 TDrawSlot g_transparentDrawSlots[32];
 unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
-extern char lbl_8030E588[];
+extern const char lbl_8030E588[] = "scene_data";
 void* Archive_GetCurrent(void*);
 DrawArchive* HSD_ArchiveGetPublicAddress(void*, const char*);
 void TransparentDraw_InitEntry(void*, DrawNode*);

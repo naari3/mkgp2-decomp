@@ -348,7 +348,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void 
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
-extern void JointByName_GetWorldPosition(void *out, void *slot, char *name);
+extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 extern void KartBurstShard_SpawnSet(unsigned char *fx);
 extern int KartCharacterParam_GetIdentityIndex(void *kart);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
@@ -382,7 +382,7 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #endif
 extern void Mtx_TransposeToMtx44(void *, void *src);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
-extern void SpriteSlot_SetJointScaleByName(void *slot, char *name, float x, float y, float z);
+extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
 extern void SpriteSlot_TickAnim(void *slot);
 extern float Mtx44_GetZAxisScale(float m[4][4]);
 
@@ -390,20 +390,22 @@ extern float g_pumpSwingStep; /* swing speed */
 extern float g_pumpSwingMax; /* swing limit */
 extern float g_pumpAimRadius; /* aim radius */
 extern float g_pumpAimCone; /* aim cone */
-extern char lbl_80332498[];
-extern char lbl_803324AC[];
-extern Vec g_pumpMountOffsets[];
+extern Vec g_pumpMountOffsets[13];
 
 #define KART_FLAGS(k) ((k)->itemBus->mask)
 
-/* Places an effect's matrix so that its origin sits on the named joint of self. */
-static inline void PlaceAtJoint(unsigned char *fx, ItemObject *self, char *name)
+/* The pump's nozzle joint (where shots leave) and its body joint. */
+static const char sNozzleJoint[] = "item_jnt26_1_joint";
+static const char sBodyJoint[] = "item_jnt25_1_joint";
+
+/* Places an effect's matrix so that its origin sits on the pump's nozzle joint. */
+static inline void PlaceAtNozzle(unsigned char *fx, ItemObject *self)
 {
     float m[4][4];
     Vec jp;
     Vec tr;
 
-    JointByName_GetWorldPosition(&jp, &self->sprite, name);
+    JointByName_GetWorldPosition(&jp, &self->sprite, sNozzleJoint);
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     Mtx44_GetTranslation_ColMajor(&tr, m);
     Matrix4_PreMultiplyTranslation(-tr.x + jp.x, -tr.y + jp.y, -tr.z + jp.z, m, m);
@@ -419,9 +421,9 @@ static inline void ScaleJointsByAnim(ItemObject *self, void *a, void *b)
     AnimState_SetEnabledTimers(b, self->sprite.frame);
     AnimState_Step(a);
     AnimState_Step(b);
-    SpriteSlot_SetJointScaleByName(&self->sprite, lbl_803324AC, AnimState_GetTotalScaleX(a),
+    SpriteSlot_SetJointScaleByName(&self->sprite, sBodyJoint, AnimState_GetTotalScaleX(a),
                                    AnimState_GetTotalScaleY(a), AnimState_GetTotalScaleZ(a));
-    SpriteSlot_SetJointScaleByName(&self->sprite, lbl_80332498, AnimState_GetTotalScaleX(b),
+    SpriteSlot_SetJointScaleByName(&self->sprite, sNozzleJoint, AnimState_GetTotalScaleX(b),
                                    AnimState_GetTotalScaleY(b), AnimState_GetTotalScaleZ(b));
 }
 
@@ -564,7 +566,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
     if (sub->fire) {
         it = ItemObject_SpawnWithAlias(0x9E, 0xFF);
         if (it != 0) {
-            JointByName_GetWorldPosition(&it->position, &self->sprite, lbl_80332498);
+            JointByName_GetWorldPosition(&it->position, &self->sprite, sNozzleJoint);
             it->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(sub->driver));
             it->rotation.y = BuildOrientationFromYaw(it->rotation.y + sub->swing);
             ((ItemWorkCommon *)it->work)->owner = sub->owner;
@@ -573,7 +575,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         }
         if (self->sprite.animated) {
             it = (ItemObject *)DrawEffect_SpawnDirect(KartBurstShard_SpawnSet);
-            PlaceAtJoint((unsigned char *)it, self, lbl_80332498);
+            PlaceAtNozzle((unsigned char *)it, self);
             ((DrawEffect *)it)->driver = sub->driver;
             KartBurstShard_SpawnSet((unsigned char *)it);
         }
@@ -650,12 +652,12 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
 #include "game/types/LauncherItemWork.h"
 #include "game/types/AnimEntry.h"
 /* --- owned .data 0x80421DC8..0x80421F20 (tools/own_data.py) --- */
-unsigned int g_pumpAnimACh8Keys[4] = { 0x00000000, 0x00000009, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimACh8Values[3] = { 0x3F800000, 0x3FA66666, 0x3F800000 };
-unsigned int g_pumpAnimACh9Keys[5] = { 0x00000000, 0x00000004, 0x0000000A, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimACh9Values[4] = { 0x3F800000, 0x40000000, 0x3F800000, 0x3F800000 };
-unsigned int g_pumpAnimACh10Keys[6] = { 0x00000000, 0x00000006, 0x0000000A, 0x0000000D, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimACh10Values[5] = { 0x3F800000, 0x40000000, 0x3F99999A, 0x3F800000, 0x3F800000 };
+int g_pumpAnimACh8Keys[4] = { 0, 9, 15, -2 };
+float g_pumpAnimACh8Values[3] = { 1.0f, 1.3f, 1.0f };
+int g_pumpAnimACh9Keys[5] = { 0, 4, 10, 15, -2 };
+float g_pumpAnimACh9Values[4] = { 1.0f, 2.0f, 1.0f, 1.0f };
+int g_pumpAnimACh10Keys[6] = { 0, 6, 10, 13, 15, -2 };
+float g_pumpAnimACh10Values[5] = { 1.0f, 2.0f, 1.2f, 1.0f, 1.0f };
 AnimEntry g_pumpAnimA[7] = {
     { 0, { 0, 0, 0 }, &g_pumpAnimACh8Keys },
     { 8, { 0, 0, 0 }, &g_pumpAnimACh8Values },
@@ -665,12 +667,12 @@ AnimEntry g_pumpAnimA[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimACh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
-unsigned int g_pumpAnimBCh8Keys[5] = { 0x00000000, 0x00000004, 0x00000009, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimBCh8Values[4] = { 0x3F800000, 0x3F8CCCCD, 0x3FC66666, 0x3F800000 };
-unsigned int g_pumpAnimBCh9Keys[6] = { 0x00000000, 0x00000005, 0x0000000A, 0x0000000C, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimBCh9Values[5] = { 0x3F800000, 0x3E800000, 0x3FD00000, 0x3F570A3D, 0x3F800000 };
-unsigned int g_pumpAnimBCh10Keys[6] = { 0x00000000, 0x00000005, 0x0000000A, 0x0000000C, 0x0000000F, 0xFFFFFFFE };
-unsigned int g_pumpAnimBCh10Values[5] = { 0x3F800000, 0x3EB851EC, 0x3FAA3D71, 0x3F800000, 0x3F800000 };
+int g_pumpAnimBCh8Keys[5] = { 0, 4, 9, 15, -2 };
+float g_pumpAnimBCh8Values[4] = { 1.0f, 1.1f, 1.55f, 1.0f };
+int g_pumpAnimBCh9Keys[6] = { 0, 5, 10, 12, 15, -2 };
+float g_pumpAnimBCh9Values[5] = { 1.0f, 0.25f, 1.625f, 0.84f, 1.0f };
+int g_pumpAnimBCh10Keys[6] = { 0, 5, 10, 12, 15, -2 };
+float g_pumpAnimBCh10Values[5] = { 1.0f, 0.36f, 1.33f, 1.0f, 1.0f };
 AnimEntry g_pumpAnimB[7] = {
     { 0, { 0, 0, 0 }, &g_pumpAnimBCh8Keys },
     { 8, { 0, 0, 0 }, &g_pumpAnimBCh8Values },
@@ -741,3 +743,12 @@ void Item_Tick_Pump(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[3]);
 }
 #pragma pop
+
+/* Where the pump sits on each kart, by KartCharacterParam_GetIdentityIndex. */
+Vec g_pumpMountOffsets[13] = {
+    { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f },
+    { 0.0f, 2.5f, 0.0f }, { 0.0f, 1.0f, -2.5f }, { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 1.5f, -0.5f }, { 0.0f, 3.0f, 0.0f }, { 0.0f, 4.0f, 0.0f },
+    { 0.0f, 4.0f, 0.0f }, { 0.0f, 2.0f, 0.0f }, { 0.0f, 2.5f, 0.0f },
+    { 0.0f, 1.5f, -1.0f }
+};

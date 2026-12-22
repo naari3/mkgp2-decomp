@@ -18,30 +18,11 @@ extern const char lbl_802EE074[] = "DONKEY KONG";
 extern const char lbl_802EE080[] = "Ms.PAC-MAN";
 extern const char lbl_802EE08C[] = "Take Standard";
 extern const char lbl_802EE09C[] = "Take All";
-extern const char lbl_802EE0A8[] = "CMD RESET";
-extern const char lbl_802EE0B4[] = "GET CARD";
-extern const char lbl_802EE0C0[] = "READ CARD ONLY";
-extern const char lbl_802EE0D0[] = "READ CARD AND DATA";
-extern const char lbl_802EE0E4[] = "WRITE DATA";
-extern const char lbl_802EE0F0[] = "CLEANING";
-extern const char lbl_802EE0FC[] = "cp::Eject";
-extern const char lbl_802EE108[] = "cp::Insert";
-extern const char lbl_802EE114[] = "cp::Read";
-extern const char lbl_802EE120[] = "cp::Write";
-extern const char lbl_802EE12C[] = "cp::Print";
 extern const char *const lbl_802EE138[18] = {
-    lbl_802EE0A8, lbl_806D2AAC, lbl_806D2AB4, lbl_806D2ABC, lbl_802EE0B4, lbl_806D2AC4, lbl_802EE0C0, lbl_802EE0D0, lbl_802EE0E4, lbl_806D2ACC, lbl_806D2AD4, lbl_806D2ADC, lbl_802EE0F0, lbl_802EE0FC, lbl_802EE108, lbl_802EE114, lbl_802EE120, lbl_802EE12C
+    "CMD RESET", lbl_806D2AAC, lbl_806D2AB4, lbl_806D2ABC, "GET CARD", lbl_806D2AC4, "READ CARD ONLY", "READ CARD AND DATA", "WRITE DATA", lbl_806D2ACC, lbl_806D2AD4, lbl_806D2ADC, "CLEANING", "cp::Eject", "cp::Insert", "cp::Read", "cp::Write", "cp::Print"
 };
-extern const char lbl_802EE180[] = "MARIO KART";
-extern const char lbl_802EE18C[] = "YAMASITA";
-extern const char lbl_802EE198[] = "YAMAZAKI";
-extern const char lbl_802EE1A4[] = "1234567890";
-extern const char lbl_802EE1B0[] = "ABCDEFGHIJ";
-extern const char lbl_802EE1BC[] = "BLUE BACK";
-extern const char lbl_802EE1C8[] = "ALPHA BLEND";
-extern const char lbl_802EE1D4[] = "flying disc";
 extern const char *const lbl_802EE1E0[20] = {
-    lbl_802EE180, lbl_806D2AE4, lbl_802EE18C, lbl_806D2AEC, lbl_806D2AF4, lbl_802EE198, lbl_806D2A54, lbl_806D2AFC, lbl_806D2B04, lbl_806D2B08, lbl_806D2B10, lbl_802EE1A4, lbl_802EE1B0, lbl_802EE1BC, lbl_802EE1C8, lbl_806D2B18, lbl_802EE1D4, lbl_806D2B20, lbl_806D2B28, lbl_806D2B30
+    "MARIO KART", lbl_806D2AE4, "YAMASITA", lbl_806D2AEC, lbl_806D2AF4, "YAMAZAKI", lbl_806D2A54, lbl_806D2AFC, lbl_806D2B04, lbl_806D2B08, lbl_806D2B10, "1234567890", "ABCDEFGHIJ", "BLUE BACK", "ALPHA BLEND", lbl_806D2B18, "flying disc", lbl_806D2B20, lbl_806D2B28, lbl_806D2B30
 };
 /* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
  * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
@@ -107,9 +88,6 @@ public:
 extern "C" {
 void DrawText(void *, int, int, int, float, const char *, ...);
 void DisplayContext_Flush(void *);
-extern const float lbl_806D2B58;
-extern const char lbl_806D2B5C[5];
-extern const char lbl_806D2B64[2];
 }
 struct MiyoshiDisplay {
     DebugDisplayContext context;
@@ -235,23 +213,23 @@ static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
     int y;
 
     state = g_miyoshiState;
-    DrawText(context, 14, 24, 7, lbl_806D2B58, "CARD CREATE");
-    DrawText(context, 28, 72, 7, lbl_806D2B58, "CHR           %s", sMiyChara[state->character]);
-    DrawText(context, 28, 96, 7, lbl_806D2B58, "50CC CLEAR    %s", sMiyCC0[state->cc0]);
-    DrawText(context, 28, 120, 7, lbl_806D2B58, "100CC CLEAR   %s", sMiyCC1[state->cc1]);
-    DrawText(context, 28, 144, 7, lbl_806D2B58, "150CC CLEAR   %s", sMiyCC2[state->cc2]);
-    DrawText(context, 28, 168, 7, lbl_806D2B58, "USED          %s", sMiyUsedNames[state->flag0 != 0]);
-    DrawText(context, 28, 192, 7, lbl_806D2B58, "GOLD          %s", sMiyGoldNames[state->flag1 != 0]);
-    DrawText(context, 28, 216, 7, lbl_806D2B58, "LOCATION TEST %s", sMiyLocTestNames[state->flag2 != 0]);
-    DrawText(context, 28, 240, 7, lbl_806D2B58, "WINS          %d", sMiyWins[state->kart]);
+    DrawText(context, 14, 24, 7, 1.0f, "CARD CREATE");
+    DrawText(context, 28, 72, 7, 1.0f, "CHR           %s", sMiyChara[state->character]);
+    DrawText(context, 28, 96, 7, 1.0f, "50CC CLEAR    %s", sMiyCC0[state->cc0]);
+    DrawText(context, 28, 120, 7, 1.0f, "100CC CLEAR   %s", sMiyCC1[state->cc1]);
+    DrawText(context, 28, 144, 7, 1.0f, "150CC CLEAR   %s", sMiyCC2[state->cc2]);
+    DrawText(context, 28, 168, 7, 1.0f, "USED          %s", sMiyUsedNames[state->flag0 != 0]);
+    DrawText(context, 28, 192, 7, 1.0f, "GOLD          %s", sMiyGoldNames[state->flag1 != 0]);
+    DrawText(context, 28, 216, 7, 1.0f, "LOCATION TEST %s", sMiyLocTestNames[state->flag2 != 0]);
+    DrawText(context, 28, 240, 7, 1.0f, "WINS          %d", sMiyWins[state->kart]);
     if (state->points <= 0) {
         points = 0;
     } else {
         points = state->points * 100 - 1;
     }
-    DrawText(context, 28, 264, 7, lbl_806D2B58, "MILAGE        %d", points);
-    DrawText(context, 28, 288, 7, lbl_806D2B58, "NORMAL ITEM   %s", sMiyItemModeNames[state->flag3 != 0]);
-    DrawText(context, 28, 312, 7, lbl_806D2B58, lbl_806D2B5C);
+    DrawText(context, 28, 264, 7, 1.0f, "MILAGE        %d", points);
+    DrawText(context, 28, 288, 7, 1.0f, "NORMAL ITEM   %s", sMiyItemModeNames[state->flag3 != 0]);
+    DrawText(context, 28, 312, 7, 1.0f, "EXIT");
     if (state->selection == 10) {
         y = 312;
     } else {
@@ -259,7 +237,7 @@ static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
     }
     state->counter &= 31;
     if (state->counter < 24) {
-        DrawText(context, 14, y, 7, lbl_806D2B58, lbl_806D2B64);
+        DrawText(context, 14, y, 7, 1.0f, "*");
     }
     Miyoshi_EnsureContext();
     DisplayContext_Flush(g_displayContext);
@@ -268,6 +246,4 @@ void clMiyoshi::Draw() {
     Miyoshi_EnsureContext();
     Miyoshi_DrawMenu(g_displayContext);
 }
-
-
 

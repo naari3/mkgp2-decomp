@@ -14,7 +14,6 @@ extern const TriggerBox DNFlash_tail_rodata_803D07BC[4] = {
     {{3150.0f, 0.0f, -3577.0f}, {3220.0f, 0.0f, -3683.0f}},
 };
 
-
 static inline int SpawnArea(const float *xLimits, const float *zLimits, float x, float z) {
     int ix = -1;
     int iz = ix;
@@ -34,8 +33,8 @@ static inline void StartPart(FlashPart *p, FlashPoint *pt) {
     p->active = 1;
     p->life = 8;
     p->scale = DNFlash_tail_rodata_803D0798[rand() % 3];
-    p->dscale = lbl_806DB498;
-    p->alpha = lbl_806DB49C;
+    p->dscale = 3.0f;
+    p->alpha = 1.0f;
 }
 
 /* Deferred code generation: the definitions below are in reverse address
@@ -62,16 +61,16 @@ const Vec3f g_dnFlashAreaMax[4] = {
 };
 #undef BOX
 
+static const int maxFlashCount = 50;
+
 void FlashPart::Init() {
     active = 0;
-    scale = lbl_806DB49C;
-    alpha = lbl_806DB490;
-    dscale = lbl_806DB490;
+    scale = 1.0f;
+    alpha = 0.0f;
+    dscale = 0.0f;
     life = 0;
     owner = 0;
 }
-
-
 
 void FlashPart::Start(FlashPoint *pt) {
     StartPart(this, pt);
@@ -89,7 +88,7 @@ void FlashPart::Tick() {
     }
     scale += dscale;
     if (life <= 5) {
-        alpha -= lbl_806DB4A0;
+        alpha -= 0.2f;
     }
 }
 
@@ -171,7 +170,7 @@ void clDNFlash::Update() {
         } else {
             parts[i].scale += parts[i].dscale;
             if (parts[i].life <= 5) {
-                parts[i].alpha -= lbl_806DB4A0;
+                parts[i].alpha -= 0.2f;
             }
         }
     }
@@ -206,7 +205,7 @@ void clDNFlash::Spawn() {
     int start = rand() % 5;
     for (int tries = 0; tries < 5; tries++) {
         int k = rand() % counts[list[start]];
-        int count = Min(counts[list[start]], lbl_806DB494);
+        int count = Min(counts[list[start]], maxFlashCount);
         for (int j = 0; j < count; j++) {
             if (k >= counts[list[start]]) {
                 k = 0;
@@ -235,7 +234,6 @@ void clDNFlash::Spawn() {
         }
     }
 }
-
 
 unsigned char clDNFlash::Check() {
     if (burst > 0) {
@@ -275,13 +273,12 @@ unsigned char clDNFlash::Check() {
     nz = DNFlash_tail_rodata_803D07BC[t].b.z - DNFlash_tail_rodata_803D07BC[t].a.z;
     nx = -dx;
     nx *= KartMovement_GetVelocityPtr(k)[2];
-    if (nz * KartMovement_GetVelocityPtr(k)[0] + nx < lbl_806DB490) {
+    if (nz * KartMovement_GetVelocityPtr(k)[0] + nx < 0.0f) {
         return 0;
     }
     inside = 1;
     return prev != 1;
 }
-
 
 void clDNFlash::Draw() {
     Mtx m;

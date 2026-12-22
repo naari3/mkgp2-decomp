@@ -82,9 +82,9 @@ void Rand_SetSeedDebug(unsigned int);
 int Rand15();
 const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int, int);
-int Item_GetDescriptorField0(int, unsigned char *);
-int Item_GetDescriptorFieldC(int);
-int Item_GetDescriptorField8(int);
+int Item_GetIconSprite(int, unsigned char *);
+int Item_GetOverlayIcon(int);
+int Item_GetTier(int);
 int InitRumbleController(unsigned char);
 void SetRumbleMode(int, int, int);
 void RumbleUpdate(void);
@@ -119,11 +119,11 @@ WeightedEntry *g_itemSelectWeights[3] = {
 };
 const int g_itemReelSizes[3] = {10, 16, 18};
 /* Sprite-group descriptors (.sdata 0x806CFE08..0x806CFE1C). */
-int clFlowItemSelect_Init_data_806CFE08 = 415;
-int clFlowItemSelect_Init_data_806CFE0C = 415;
-int clFlowItemSelect_Init_data_806CFE10 = 415;
-int clFlowItemSelect_Init_data_806CFE14 = 71;
-int clFlowItemSelect_Update_data_806CFE18 = 85;
+int sRouletteSlotLeftId = 415;
+int sRouletteSlotCenterId = 415;
+int sRouletteSlotRightId = 415;
+int sRouletteBottomId = 71;
+int sRouletteResultId = 85;
 }
 
 static inline int resolve_item(int id, const int *unlocked)
@@ -212,10 +212,10 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
     selected[1] = 0x3D;
     selected[2] = 0x32;
     for (int i = 0; i < 5; ++i) groups[i] = 0;
-    SpriteGroup_CreateOrInit(&groups[0], &clFlowItemSelect_Init_data_806CFE08, 0, 116.0f, 160.0f);
-    SpriteGroup_CreateOrInit(&groups[1], &clFlowItemSelect_Init_data_806CFE0C, 0, 320.0f, 160.0f);
-    SpriteGroup_CreateOrInit(&groups[2], &clFlowItemSelect_Init_data_806CFE10, 0, 524.0f, 160.0f);
-    SpriteGroup_CreateOrInit(&groups[3], &clFlowItemSelect_Init_data_806CFE14, 0, 320.0f, 360.0f);
+    SpriteGroup_CreateOrInit(&groups[0], &sRouletteSlotLeftId, 0, 116.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[1], &sRouletteSlotCenterId, 0, 320.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[2], &sRouletteSlotRightId, 0, 524.0f, 160.0f);
+    SpriteGroup_CreateOrInit(&groups[3], &sRouletteBottomId, 0, 320.0f, 360.0f);
     for (i = 0; i < 3; ++i) {
         SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ECF, 0x1ECD);
         SpriteAnimParamBlock_SetAnimParamCached(groups[i], 0x1ED1, 0x1ECD);
@@ -276,9 +276,9 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
     for (i = 0; i < 3; ++i) {
         for (j = 0; j < g_itemReelSizes[i]; ++j) {
             int id = g_itemSelectWeights[i][j].id;
-            PreloadResource(Item_GetDescriptorField0(id, 0));
-            PreloadResource(Item_GetDescriptorFieldC(id) + 0x1E1D);
-            PreloadResource(Item_GetDescriptorField8(id) + 0x17A3);
+            PreloadResource(Item_GetIconSprite(id, 0));
+            PreloadResource(Item_GetOverlayIcon(id) + 0x1E1D);
+            PreloadResource(Item_GetTier(id) + 0x17A3);
         }
     }
     PreloadResource(0x17AB);
@@ -352,7 +352,7 @@ int clFlowRoulette::Update() {
             SpriteAnimParamBlock_Reload(self->groups[3], 70);
             SpriteAnim_SetFlag(self->groups[3]->sprite, 1);
             if (self->stage == 0) {
-                SpriteGroup_CreateOrInit(&self->groups[4], &clFlowItemSelect_Update_data_806CFE18, 1, 320.0f, 210.0f);
+                SpriteGroup_CreateOrInit(&self->groups[4], &sRouletteResultId, 1, 320.0f, 210.0f);
                 self->groups[4]->sprite->layer = 6;
             }
             SpriteHandle_SetCornerAlpha(self->sprite[0], 255);
@@ -378,10 +378,10 @@ int clFlowRoulette::Update() {
             roll->counter = 6;
         }
         item = cursor->random[0]->last;
-        SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x13b9, Item_GetDescriptorField0(item, 0));
-        value = Item_GetDescriptorFieldC(item);
+        SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x13b9, Item_GetIconSprite(item, 0));
+        value = Item_GetOverlayIcon(item);
         SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x1e1d, value < 0 ? -1 : value + 0x1e1d);
-        value = Item_GetDescriptorField8(item);
+        value = Item_GetTier(item);
         SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x17a4, value < 0 ? -1 : value + 0x17a3);
     }
     clFlowRoulette *animCursor;
@@ -507,10 +507,10 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
 
     SpriteAnimParamBlock_Reload(this->groups[slot], 0x53);
     SpriteAnim_Preload(this->groups[slot]->sprite);
-    SpriteAnimParamBlock_SetKey(this->groups[slot], 0x13B9, Item_GetDescriptorField0(item, 0));
-    n = Item_GetDescriptorFieldC(item);
+    SpriteAnimParamBlock_SetKey(this->groups[slot], 0x13B9, Item_GetIconSprite(item, 0));
+    n = Item_GetOverlayIcon(item);
     SpriteAnimParamBlock_SetKey(this->groups[slot], 0x1E1D, n < 0 ? -1 : n + 0x1E1D);
-    n = Item_GetDescriptorField8(item);
+    n = Item_GetTier(item);
     SpriteAnimParamBlock_SetKey(this->groups[slot], 0x17A4, n < 0 ? -1 : n + 0x17A3);
 
     for (i = 0; i < 4; i++) {

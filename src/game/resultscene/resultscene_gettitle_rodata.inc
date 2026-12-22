@@ -2,7 +2,7 @@
 extern "C" {
 /* Short texts live in .sdata2, still shared through the pool file. */
 extern const char lbl_806D8798[], lbl_806D879C[], lbl_806D87A4[], lbl_806D87AC[], lbl_806D87B4[], lbl_806D87BC[];
-extern const PopupAnim resultscene_nm1_rodata_80368D80[4] __attribute__((aligned(8))) = {
+extern const PopupAnim g_titlePopupAnims[4] __attribute__((aligned(8))) = {
     {137, 135, 134, 136, 106, 436, 105},
     {141, 139, 138, 140, 108, 437, 107},
     {145, 143, 142, 144, 110, 438, 109},

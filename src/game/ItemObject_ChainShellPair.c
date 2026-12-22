@@ -418,8 +418,12 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
  * out). Every frame the children follow the parent's null joint, scaled by
  * a keyframe curve of the parent's animation. */
 
-extern const char lbl_8032EA98[];
-extern ChainScaleKey ItemObject_Tick_Kind2d_ChainShellPair_data_80421120[2];
+static const char sChainJointName[] = "item_null_joint_joint"; /* .rodata */
+/* Scale curves of the two chain children (.data). */
+ChainScaleKey ItemObject_Tick_Kind2d_ChainShellPair_data_80421120[2] = {
+    { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
+    { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
+};
 extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
@@ -603,7 +607,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
-    JointByName_GetMatrix4x4Transposed(m, &self->sprite, lbl_8032EA98);
+    JointByName_GetMatrix4x4Transposed(m, &self->sprite, sChainJointName);
     for (i = 0; i < 2; i++) {
         if (sub->children[i] != 0) {
             sub->children[i]->sprite.animated = self->sprite.animated;

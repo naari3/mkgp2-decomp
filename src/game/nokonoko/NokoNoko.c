@@ -10,6 +10,78 @@
 #include "game/types/NokoKind.h"
 #include "game/types/NokoNoko.h"
 #include "game/types/Quad.h"
+#include "game/types/SpawnRow.h"
+
+/* NokoNoko's .rodata: the path the walkers follow, the three behaviour
+ * tables (one row per step, state -1 ends a table) and the model files. */
+const Vec NokoNoko_InitEntity_rodata_80377450[21] = {
+    { 0.0f, 0.0f, 0.0f },
+    { 1.493047f, 0.0f, -242.65889f },
+    { 4.056378f, 0.0f, -601.4776f },
+    { -22.345526f, 0.0f, -921.381f },
+    { -16.991966f, 0.0f, -1435.6628f },
+    { 134.62973f, 0.0f, -1832.4192f },
+    { 465.47156f, 0.0f, -1970.9429f },
+    { 748.8264f, 0.0f, -1788.9553f },
+    { 819.2118f, 0.0f, -1387.4492f },
+    { 827.81134f, 0.0f, -903.74207f },
+    { 845.88794f, 0.0f, -511.83994f },
+    { 853.3076f, 0.0f, -134.58167f },
+    { 856.0699f, 0.0f, 226.98029f },
+    { 859.05963f, 0.0f, 648.0602f },
+    { 872.08936f, 0.0f, 984.2251f },
+    { 830.0011f, 0.0f, 1372.6128f },
+    { 597.60583f, 0.0f, 1715.3751f },
+    { 214.77362f, 0.0f, 1748.6566f },
+    { -4.925331f, 0.0f, 1416.0548f },
+    { -16.69406f, 0.0f, 1000.6227f },
+    { -6.274629f, 0.0f, 512.3508f }
+};
+const NokoKind NokoNoko_rodata_8037754C[3] = {
+    { 3, 2, 600, 0.4f, 0.010471974f },
+    { 3, 2, 600, 0.4f, -0.010471974f },
+    { -1, 0, 0, 0.0f, 0.0f }
+};
+const NokoKind NokoNoko_rodata_80377588[3] = {
+    { 2, 1, 300, 0.2f, 0.0f },
+    { 1, 1, 120, 0.0f, 0.026179934f },
+    { -1, 0, 0, 0.0f, 0.0f }
+};
+const NokoKind NokoNoko_rodata_803775C4[4] = {
+    { 3, 2, 300, 0.4f, 0.0f },
+    { 0, 0, 120, 0.0f, 0.0f },
+    { 1, 1, 120, 0.0f, 0.026179934f },
+    { -1, 0, 0, 0.0f, 0.0f }
+};
+
+/* .data */
+SpawnRow g_nokoNokoSpawnTable[16] = {
+    { -9.913177f, 0.0f, 1027.423f, 1 },
+    { -6.332718f, 0.0f, -660.8345f, 1 },
+    { -2.063799f, 0.0f, -892.5297f, 1 },
+    { 853.63f, 0.0f, 1147.386f, 1 },
+    { -4.590913f, 0.0f, 738.0172f, 1 },
+    { 852.908f, 0.0f, -911.6636f, 1 },
+    { 862.3956f, 0.0f, -609.6684f, 1 },
+    { 857.0541f, 0.0f, 583.4113f, 1 },
+    { -7.55184f, 0.0f, -1359.082f, 1 },
+    { -1.52098f, 0.0f, -382.6711f, 1 },
+    { 840.804f, 0.0f, -1180.145f, 1 },
+    { 856.4055f, 0.0f, 294.809f, 1 },
+    { 855.5702f, 0.0f, 895.7411f, 1 },
+    { -7.107473f, 0.0f, -1138.65f, 1 },
+    { 1.812272f, 0.0f, 454.6984f, 1 },
+    { 0.0f, 0.0f, 0.0f, 2 }
+};
+const NokoKind *g_nokoNokoKindTables[3] = {
+    NokoNoko_rodata_8037754C, NokoNoko_rodata_80377588, NokoNoko_rodata_803775C4
+};
+const char *g_nokoNokoAnimFiles[5] = {
+    "nokonoko_tamb.dat", "nokonoko_work.dat", "nokonoko_run.dat", "nokonoko_damage.dat", 0
+};
+
+/* .sdata */
+float g_nokoNokoSpeedScale = 1.0f;
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -17,14 +89,17 @@
  * turn back on contact with another NokoNoko, the player or a wall, and keeps
  * it on the ground. */
 
-extern NokoNoko *g_nokonokoHead;
+Vec g_nokonokoHitPos;
+struct clNormal3D *g_nokonokoModels[4];
+float g_nokonokoHitRadius;
+unsigned char g_nokonokoEnable;
+int g_nokonokoRandIndex;
+NokoNoko *g_nokonokoHead;
 
-extern const Quad NokoNoko_Update_rodata_80377664;
-extern const Quad NokoNoko_Update_rodata_80377694;
-extern NokoKind *g_nokoNokoKindTables[];
-extern Vec g_nokonokoHitPos;
-extern float g_nokoNokoSpeedScale;
-extern float g_nokonokoHitRadius;
+/* Zero quads NokoNoko_Update copies into its probe segments (the tail of
+ * the unit's .rodata). */
+const Quad NokoNoko_Update_rodata_80377664 = { 0 };
+const Quad NokoNoko_Update_rodata_80377694 = { 0 };
 extern float LookupSin(float a);
 extern float LookupCos(float a);
 extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
@@ -237,13 +312,10 @@ void NokoNoko_Update(NokoNoko *self) {
  * kind from the shared random table and faces it along the nearest path
  * segment. */
 
-extern int g_nokonokoRandIndex;
 extern float g_randTable64[];
-extern Vec NokoNoko_InitEntity_rodata_80377450[];
 extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
 
-extern unsigned char g_nokonokoEnable;
 extern double atan2(double, double);
 extern void SoundMgr_PlaySE(int id);
 #ifdef __MWERKS__
@@ -540,14 +612,11 @@ void NokoNoko_Shutdown(void) {
  * Automatic new-expression cleanup replaces the old manual exception tables. */
 #include "game/types/SpawnRow.h"
 extern "C" {
-extern unsigned char g_nokonokoEnable;
-extern NokoNoko *g_nokonokoHead;
 extern struct clNormal3D *g_nokonokoModels[];
 extern Vec g_nokonokoHitPos;
 extern const char *g_nokoNokoAnimFiles[];
 extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
-extern int g_nokonokoRandIndex;
 unsigned int OSGetTick(void);
 unsigned char IsSpawnTableTerminator(const SpawnRow *);
 int clNormal3D_SetScale(clNormal3D *, float, unsigned int, float, float, float);

@@ -6,7 +6,6 @@
 
 extern "C" void ReleaseResource(int);
 extern "C" void PreloadResource(int);
-extern "C" const float lbl_806DBEDC;
 
 void clMslDisp::Draw() {
 }
@@ -19,7 +18,7 @@ void clMslDisp::Update() {
         c.resId=0x1CB6;
         float x=self->x;
         float y=self->y;
-        c.Show(x,y,lbl_806DBED8);
+        c.Show(x,y,1.0f);
         c.blendMode=1;
         c.blendSrc=1;
         c.blendDst=1;
@@ -33,7 +32,7 @@ clMslDisp::~clMslDisp() {
 
 clMslDisp::clMslDisp() {
     flag = 0;
-    x = lbl_806DBEDC;
-    y = lbl_806DBEDC;
+    x = 0.0f;
+    y = 0.0f;
     PreloadResource(0x1CB6);
 }

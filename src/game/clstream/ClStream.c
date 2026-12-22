@@ -45,12 +45,18 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
 #include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"
 #include "game/types/ClStream.h"
-extern unsigned char g_ClStream_Initialized;
-extern ClStream g_ClStreams[5];
-extern unsigned int g_ClStream_LockDepth;
-extern int g_ClStream_SavedInterruptLevel;
+unsigned char *g_clStreamReadBuffer;
+unsigned int g_ClStream_LockDepth;
+int g_ClStream_SavedInterruptLevel;
+unsigned char g_clStreamAttractMode;
+unsigned char g_ClStream_Initialized;
+ClStream g_ClStreams[5];
+/* Stream volumes, 0x80 = full (.sdata). */
+unsigned char g_clStreamGameVolume = 0x80;
+unsigned char g_clStreamAttractVolume = 0x80;
+unsigned char g_clStreamBus0Volume = 0x80;
+unsigned char g_clStreamBus1Volume = 0x80;
 extern unsigned char g_clStreamAttractMode, g_clStreamBus1Volume, g_clStreamBus0Volume, g_clStreamAttractVolume, g_clStreamGameVolume;
-extern unsigned char *g_clStreamReadBuffer;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 extern void *memcpy(void *, const void *, unsigned long);
@@ -182,7 +188,6 @@ void ClStream_UpdateAll(void) {
 
 extern int DVDReadPrio(DVDFileInfo *f, void *buf, int len, int off, int prio);
 extern void *memset(void *, int, unsigned long);
-extern const char lbl_8037D1CC[];
 
 void ClStream_FillChunk(ClStream *s) {
     unsigned int rem;
@@ -204,7 +209,7 @@ void ClStream_FillChunk(ClStream *s) {
             } else {
                 memset(g_clStreamReadBuffer + r, 0, len - r);
             }
-            DebugPrintf(lbl_8037D1CC, len, r);
+            DebugPrintf(" *** streaning error request:%d response:%d\n", len, r);
         }
         memcpy((void *)((unsigned int)s->base + s->head * 0x35a0 + s->fill), g_clStreamReadBuffer + (s->pos - aligned), n);
         s->pos += n;
@@ -440,7 +445,6 @@ int ClStream_PlayMono(const char *path, unsigned char a, unsigned char b) {
     return i;
 }
 
-extern unsigned char g_clStreamAttractMode;
 
 void ClStream_SetAttractMode(unsigned char v) {
     if (g_clStreamAttractMode != v) {
@@ -509,7 +513,6 @@ void ClStream_Shutdown(void) {
 extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
     unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
     unsigned int, int (*)(int, unsigned int, int, unsigned int, StreamBuf *), ClStream *, unsigned int);
-extern const char lbl_8037D1FC[];
 
 void ClStream_Init(void) {
     int i;
@@ -531,7 +534,7 @@ void ClStream_Init(void) {
             0x17760, 0xbb80, 0x7f, 0x40, 0x40, 0, 0, 0, 0x30001,
             ClStream_FillCallback, &g_ClStreams[i], 0);
         if (g_ClStreams[i].handle == -1) {
-            DebugPrintf(lbl_8037D1FC);
+            DebugPrintf("sndStreamAllocEx() is failed.\n");
             goto fail;
         }
     }

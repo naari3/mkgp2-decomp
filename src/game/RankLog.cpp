@@ -102,6 +102,20 @@ extern void DebugPrintf(const char *fmt, ...);
 void DetermineTitle(unsigned char arg);
 extern char *g_rankLogEmptyText;
 extern char lbl_806D4A44[4];
+char *g_rankLogEmptyText = lbl_806D4A44;
+int g_rankingPosition = -1;
+int g_raceResult = -1;
+int g_rankLogPrevAir = -1;
+int g_airStateFrames = -1;
+int g_technicalTitleGrade = -1;
+int g_playCount = -1;
+int RankLog_data_806CF204 = -1;
+float RankLog_data_806CF208 = -1.0f;
+int g_rankLogStandstillFrames = -1;
+int g_maxCoins = -1;
+int g_prevRaceResult = -1;
+int g_prevPrevRaceResult = -1;
+int g_rankLogPrevZone = -1;
 extern char lbl_806D4DD8[5];
 extern char lbl_806D4DE0[7];
 char g_titleTextBuf[0x200];
@@ -270,8 +284,95 @@ static TargetCup sBattleTargets[8] = {
         { { 5, 100.0f, 30.0f }, { 5, 100.0f, 30.0f } },
     },
 };
+/* The title names: their file names are literals, right after the speed
+ * table, ahead of the title table and of the functions' data. */
+extern "C" {
+extern char lbl_806D4910[];
+extern char lbl_806D4918[];
+extern char lbl_806D4920[];
+extern char lbl_806D4928[];
+extern char lbl_806D4930[];
+extern char lbl_806D4938[];
+extern char lbl_806D493C[];
+extern char lbl_806D4944[];
+extern char lbl_806D494C[];
+extern char lbl_806D4954[];
+extern char lbl_806D495C[];
+extern char lbl_806D4964[];
+extern char lbl_806D496C[];
+extern char lbl_806D4974[];
+extern char lbl_806D497C[];
+extern char lbl_806D4984[];
+extern char lbl_806D498C[];
+extern char lbl_806D4994[];
+extern char lbl_806D499C[];
+extern char lbl_806D49A4[];
+extern char lbl_806D49AC[];
+extern char lbl_806D49B4[];
+extern char lbl_806D49BC[];
+extern char lbl_806D49C4[];
+extern char lbl_806D49CC[];
+extern char lbl_806D49D4[];
+extern char lbl_806D49DC[];
+extern char lbl_806D49E4[];
+extern char lbl_806D49EC[];
+extern char lbl_806D49F4[];
+extern char lbl_806D49FC[];
+extern char lbl_806D4A04[];
+extern char lbl_806D4A0C[];
+extern char lbl_806D4A14[];
+extern char lbl_806D4A1C[];
+extern char lbl_806D4A24[];
+extern char lbl_806D4A2C[];
+extern char lbl_806D4A34[];
+extern char lbl_806D4A3C[];
+}
+TitleName g_titleNames[38] = {
+    { (char *)"ルーキー", (char *)&lbl_806D4910 },
+    { (char *)"アタッカー", (char *)"Attacker" },
+    { (char *)"ドライバー", (char *)&lbl_806D4918 },
+    { (char *)"レーサー", (char *)&lbl_806D4920 },
+    { (char *)"リーダー", (char *)&lbl_806D4928 },
+    { (char *)&lbl_806D4930, (char *)&lbl_806D4938 },
+    { (char *)&lbl_806D493C, (char *)&lbl_806D4944 },
+    { (char *)"ファイター", (char *)&lbl_806D494C },
+    { (char *)"マスター", (char *)&lbl_806D4954 },
+    { (char *)"チャンプ", (char *)&lbl_806D495C },
+    { (char *)"イナズマ", (char *)&lbl_806D4964 },
+    { (char *)"サムライ", (char *)&lbl_806D496C },
+    { (char *)&lbl_806D4974, (char *)&lbl_806D497C },
+    { (char *)"ヒーロー", (char *)&lbl_806D4984 },
+    { (char *)"ヒロイン", (char *)&lbl_806D498C },
+    { (char *)"プリンス", (char *)&lbl_806D4994 },
+    { (char *)"プリンセス", (char *)"Princess" },
+    { (char *)&lbl_806D499C, (char *)&lbl_806D49A4 },
+    { (char *)"クイーン", (char *)&lbl_806D49AC },
+    { (char *)"カイザー", (char *)"Conqueror" },
+    { (char *)"マリカ名人", (char *)&lbl_806D49B4 },
+    { (char *)&lbl_806D49BC, (char *)&lbl_806D49C4 },
+    { (char *)&lbl_806D49CC, (char *)"Lone Wolf" },
+    { (char *)&lbl_806D49D4, (char *)&lbl_806D49DC },
+    { (char *)&lbl_806D49E4, (char *)&lbl_806D49EC },
+    { (char *)&lbl_806D49F4, (char *)&lbl_806D49FC },
+    { (char *)&lbl_806D4A04, (char *)"WarMachine" },
+    { (char *)"暴走列車", (char *)"TrainFleet" },
+    { (char *)&lbl_806D4A0C, (char *)&lbl_806D4A14 },
+    { (char *)&lbl_806D4A1C, (char *)"Lion King" },
+    { (char *)&lbl_806D4A24, (char *)"Blast King" },
+    { (char *)&lbl_806D4A2C, (char *)"Speed King" },
+    { (char *)"マリカ大王", (char *)&lbl_806D4A34 },
+    { (char *)"マリカ覇王", (char *)"MK Kaiser" },
+    { (char *)"マリカ帝王", (char *)"MK Emperor" },
+    { (char *)"マリカ魔王", (char *)"MK Demon" },
+    { (char *)"マリカ鬼神", (char *)&lbl_806D4A3C },
+    { (char *)"最強伝説", (char *)"Legendary" }
+};
+#include "src/game/RankLog_titles.inc"
 extern TitleCheckFn DetermineTitle_data_806CF220[1];
 extern TitleCheckFn DetermineTitle_data_806CF224[1];
+unsigned char TitleCheck_AlwaysFalse(void);
+TitleCheckFn DetermineTitle_data_806CF220[1] = { TitleCheck_AlwaysFalse };
+TitleCheckFn DetermineTitle_data_806CF224[1] = { TitleCheck_AlwaysFalse };
 extern int g_characterId;
 extern unsigned char PlayerData_HasReachedRound(PlayerData *p, int a, int b, int c);
 extern unsigned char PlayerData_IsCupCleared150(PlayerData *p, int a, int b);
@@ -1017,93 +1118,13 @@ void TitleTracker_OnAttract_Stub(void) {}
 void TitleTracker_OnRaceStart_Stub(void) {}
 }
 
-/* Title-name and title-check table; defined last so that it follows the
+/* Title-check tables; defined last so that they follow the
  * other .data objects of the unit. */
 extern "C" {
 extern char lbl_806CF228[];
-extern char TitleTracker_data_806CF230[];
 extern char __RTTI__13clHitReaction[];
 extern char lbl_806CF248[];
 extern char __RTTI__15clShadowManager[];
-extern char lbl_806D4910[];
-extern char lbl_806D4918[];
-extern char lbl_806D4920[];
-extern char lbl_806D4928[];
-extern char lbl_806D4930[];
-extern char lbl_806D4938[];
-extern char lbl_806D493C[];
-extern char lbl_806D4944[];
-extern char lbl_806D494C[];
-extern char lbl_806D4954[];
-extern char lbl_806D495C[];
-extern char lbl_806D4964[];
-extern char lbl_806D496C[];
-extern char lbl_806D4974[];
-extern char lbl_806D497C[];
-extern char lbl_806D4984[];
-extern char lbl_806D498C[];
-extern char lbl_806D4994[];
-extern char lbl_806D499C[];
-extern char lbl_806D49A4[];
-extern char lbl_806D49AC[];
-extern char lbl_806D49B4[];
-extern char lbl_806D49BC[];
-extern char lbl_806D49C4[];
-extern char lbl_806D49CC[];
-extern char lbl_806D49D4[];
-extern char lbl_806D49DC[];
-extern char lbl_806D49E4[];
-extern char lbl_806D49EC[];
-extern char lbl_806D49F4[];
-extern char lbl_806D49FC[];
-extern char lbl_806D4A04[];
-extern char lbl_806D4A0C[];
-extern char lbl_806D4A14[];
-extern char lbl_806D4A1C[];
-extern char lbl_806D4A24[];
-extern char lbl_806D4A2C[];
-extern char lbl_806D4A34[];
-extern char lbl_806D4A3C[];
-TitleName g_titleNames[38] = {
-    { (char *)&data_80411B18_rodata_80324F94, (char *)&lbl_806D4910 },
-    { (char *)&data_80411B18_rodata_80324FA0, (char *)&lbl_80324FAC },
-    { (char *)&data_80411B18_rodata_80324FB8, (char *)&lbl_806D4918 },
-    { (char *)&data_80411B18_rodata_80324FC4, (char *)&lbl_806D4920 },
-    { (char *)&data_80411B18_rodata_80324FD0, (char *)&lbl_806D4928 },
-    { (char *)&lbl_806D4930, (char *)&lbl_806D4938 },
-    { (char *)&lbl_806D493C, (char *)&lbl_806D4944 },
-    { (char *)&data_80411B18_rodata_80324FDC, (char *)&lbl_806D494C },
-    { (char *)&data_80411B18_rodata_80324FE8, (char *)&lbl_806D4954 },
-    { (char *)&data_80411B18_rodata_80324FF4, (char *)&lbl_806D495C },
-    { (char *)&data_80411B18_rodata_80325000, (char *)&lbl_806D4964 },
-    { (char *)&data_80411B18_rodata_8032500C, (char *)&lbl_806D496C },
-    { (char *)&lbl_806D4974, (char *)&lbl_806D497C },
-    { (char *)&data_80411B18_rodata_80325018, (char *)&lbl_806D4984 },
-    { (char *)&data_80411B18_rodata_80325024, (char *)&lbl_806D498C },
-    { (char *)&data_80411B18_rodata_80325030, (char *)&lbl_806D4994 },
-    { (char *)&data_80411B18_rodata_8032503C, (char *)&lbl_80325048 },
-    { (char *)&lbl_806D499C, (char *)&lbl_806D49A4 },
-    { (char *)&data_80411B18_rodata_80325054, (char *)&lbl_806D49AC },
-    { (char *)&data_80411B18_rodata_80325060, (char *)&lbl_8032506C },
-    { (char *)&data_80411B18_rodata_80325078, (char *)&lbl_806D49B4 },
-    { (char *)&lbl_806D49BC, (char *)&lbl_806D49C4 },
-    { (char *)&lbl_806D49CC, (char *)&lbl_80325084 },
-    { (char *)&lbl_806D49D4, (char *)&lbl_806D49DC },
-    { (char *)&lbl_806D49E4, (char *)&lbl_806D49EC },
-    { (char *)&lbl_806D49F4, (char *)&lbl_806D49FC },
-    { (char *)&lbl_806D4A04, (char *)&lbl_80325090 },
-    { (char *)&data_80411B18_rodata_8032509C, (char *)&lbl_803250A8 },
-    { (char *)&lbl_806D4A0C, (char *)&lbl_806D4A14 },
-    { (char *)&lbl_806D4A1C, (char *)&lbl_803250B4 },
-    { (char *)&lbl_806D4A24, (char *)&lbl_803250C0 },
-    { (char *)&lbl_806D4A2C, (char *)&lbl_803250CC },
-    { (char *)&data_80411B18_rodata_803250D8, (char *)&lbl_806D4A34 },
-    { (char *)&data_80411B18_rodata_803250E4, (char *)&lbl_803250F0 },
-    { (char *)&data_80411B18_rodata_803250FC, (char *)&lbl_80325108 },
-    { (char *)&data_80411B18_rodata_80325114, (char *)&lbl_80325120 },
-    { (char *)&data_80411B18_rodata_8032512C, (char *)&lbl_806D4A3C },
-    { (char *)&data_80411B18_rodata_80325138, (char *)&lbl_80325144 }
-};
 /* The title checks DetermineTitle runs, per game mode. */
 TitleCheckFn RankLog_GpTitleChecks[32] = {
     TitleCheck_FirstPlayEver, CheckTitle_OriginalKartCoinMilage, TitleCheck_BattleWinsMilestone, TitleCheck_UndefeatedStreak15,

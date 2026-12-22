@@ -97,22 +97,22 @@ int PcbIdToIpAndModify(int id)
     result = acModifyMyIPaddr(g_pcbIpTable[id - 1].ip, 0xFFFFFF00);
     DebugPrintf("\nPCB ID%d : 0x%08x = acModifyMyIPaddr(%s, htonl(0xffffff00))\n", id, result, g_pcbIpTable[id - 1].ip);
     if (result == 0) {
-        DebugPrintf("    AC_MEDIACMD_OK : \x90\xB3\x8F\xED\x8FI\x97\xB9\n");
+        DebugPrintf("    AC_MEDIACMD_OK : 正常終了\n");
     }
     if (result == -1) {
-        DebugPrintf("    AC_MEDIACMD_ERR : \x8E\xB8\x94s (\x83G\x83\x89\x81[\x8FI\x97\xB9)\n");
+        DebugPrintf("    AC_MEDIACMD_ERR : 失敗 (エラー終了)\n");
     }
     if (result == -2) {
-        DebugPrintf("    AC_MEDIACMD_ERR_CANNOT_OPEN : \x8E\xB8\x94s (\x91\x97\x90M\x82\xC5\x82\xAB\x82\xC8\x82\xA9\x82\xC1\x82\xBD or \x88\xF8\x90\x94\x88\xD9\x8F\xED or \x92\xCA\x90M\x8F\xF0\x8C\x8F\x88\xE1\x94\xBD)\n");
+        DebugPrintf("    AC_MEDIACMD_ERR_CANNOT_OPEN : 失敗 (送信できなかった or 引数異常 or 通信条件違反)\n");
     }
     if (result == -3) {
-        DebugPrintf("    AC_MEDIACMD_ERR_NOT_SUPPORTED : \x90\xAC\x8C\xF7 (\x96\xA2\x91\xCE\x89\x9E\x83R\x83}\x83\x93\x83h)\n");
+        DebugPrintf("    AC_MEDIACMD_ERR_NOT_SUPPORTED : 成功 (未対応コマンド)\n");
     }
     if (result == -4) {
-        DebugPrintf("    AC_MEDIACMD_ERR_ARG : \x8E\xB8\x94s (\x88\xF8\x90\x94\x88\xD9\x8F\xED)\n");
+        DebugPrintf("    AC_MEDIACMD_ERR_ARG : 失敗 (引数異常)\n");
     }
     if (result == -6) {
-        DebugPrintf("    AC_MEDIACMD_ERR_RES_TIMEOUT : \x8E\xB8\x94s (\x89\x9E\x93\x9A\x83^\x83" "C\x83\x80\x83" "A\x83" "E\x83g)\n");
+        DebugPrintf("    AC_MEDIACMD_ERR_RES_TIMEOUT : 失敗 (応答タイムアウト)\n");
     }
     DebugPrintf("-------------------END %d = acModifyMyIPAddr();\n", result);
     return 1;

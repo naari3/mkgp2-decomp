@@ -9,9 +9,14 @@ C_REGION_END
 
 typedef float Mtx[3][4];
 #include "game/types/Vec3f.h"
+#include "game/types/text_word.h"
 
 extern "C" {
-extern unsigned int ConfettiField_rodata_80360520[];
+/* Piece colours, r, g, b, a (read as one word through ConfettiColor). */
+const unsigned int ConfettiField_rodata_80360520[6] = {
+    TEXT_WORD(0xFF, 0xFF, 0xFF, 0xBF), TEXT_WORD(0xFF, 0, 0, 0xBF), TEXT_WORD(0, 0xFF, 0, 0xBF),
+    TEXT_WORD(0, 0, 0xFF, 0xBF), TEXT_WORD(0xFF, 0xFF, 0, 0xBF), TEXT_WORD(0xFF, 0, 0xFF, 0xBF)
+};
 extern float g_randTable64[];
 extern float g_randTable48[];
 extern void *OrthoCam_GetView(void);

@@ -164,7 +164,7 @@ static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles
 #define Mtx44_FromEulerXYZTrans Mtx44_FromEulerXYZTrans_ByValue
 #endif
 void Mtx44_Inverse_GaussJordan(Matrix*,const Matrix*);
-extern Camera lbl_805DF3D0;
+extern Camera g_drawEffectCamera;
 }
 static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
     EulerAngles rotation;
@@ -172,10 +172,10 @@ static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
     Vec3_Subtract_DestFirst(&direction,&target,&origin);
     Vec3_ToYawPitch(&direction,&rotation.x,&rotation.y);
     rotation.z=0.0f;
-    Mtx44_FromEulerXYZTrans(&lbl_805DF3D0.view,origin,rotation);
-    Mtx44_Inverse_GaussJordan(&lbl_805DF3D0.inverse,&lbl_805DF3D0.view);
-    Vec3_Copy((Vec *)&lbl_805DF3D0.position,(const Vec *)&origin);
-    Vec3_Copy((Vec *)&lbl_805DF3D0.target,(const Vec *)&target);
+    Mtx44_FromEulerXYZTrans(&g_drawEffectCamera.view,origin,rotation);
+    Mtx44_Inverse_GaussJordan(&g_drawEffectCamera.inverse,&g_drawEffectCamera.view);
+    Vec3_Copy((Vec *)&g_drawEffectCamera.position,(const Vec *)&origin);
+    Vec3_Copy((Vec *)&g_drawEffectCamera.target,(const Vec *)&target);
 }
 /* Retain both input vectors while the camera matrices are rebuilt. */
 struct CameraInputs {

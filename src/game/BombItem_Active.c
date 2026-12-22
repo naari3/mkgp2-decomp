@@ -7,8 +7,9 @@
  * sub-state 2 flies it forward with homing, bounces it off walls and
  * leaves the flying state on a kart hit, a landing or a timeout. */
 
-extern const Vec BombItem_TickActive_rodata_8032FA48;
-extern const Vec BombItem_TickActive_rodata_8032FA54;
+static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
+static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
+static const char sEffectJoint[] = "item_effect_joint";
 extern void Effect_TwoChild_Res8F_Update(unsigned char *self);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
@@ -89,7 +90,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            Item_RenderHandheldByCharacter(self, BombItem_TickActive_rodata_8032FA48, BombItem_TickActive_rodata_8032FA54, 1, 1.0f);
+            Item_RenderHandheldByCharacter(self, sHeldOffset, sHeldRotation, 1, 1.0f);
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -254,7 +255,6 @@ extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern void Vec3_Copy(Vec *, Vec *);
 extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *, Vec *, float, float);
-extern char lbl_8032FA60[];
 
 static inline void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
 {
@@ -389,7 +389,7 @@ void BombItem_Update(ItemObject *item)
     position = item->position;
     SpriteSlot_SetTransform(&item->sprite, &position, &rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
-    joint = JointByName_GetWorldPosition(&item->sprite, lbl_8032FA60);
+    joint = JointByName_GetWorldPosition(&item->sprite, (char *)sEffectJoint);
     effectPosition = joint;
     VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->fx, &effectPosition, item->scale, item->sprite.alpha);
     if (work->timers[0]) work->timers[0]--;

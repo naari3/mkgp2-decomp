@@ -1,4 +1,5 @@
 #include "game/singleton.h"
+#include "game/HudPartMask.h"
 extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
 /* clCGameDN::clCGameDN (0x80213210): constructor of the jump-distance
  * minigame mode. Builds the player kart, camera, HUD, goal lines and
@@ -22,19 +23,20 @@ extern "C" {
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 #include "game/speed_curves.h"
-static const unsigned int lbl_803C3C60[12] = {
-    0x44340000, 0x00000000, 0xC5AFF000, 0x43F00000, 0x00000000, 0xC5AFF000,
-    0x43F00000, 0x00000000, 0xC505C000, 0x44340000, 0x00000000, 0xC505C000,
+#include "game/types/GoalLinePair.h"
+static const GoalLinePair lbl_803C3C60 = {
+    { { 720.0f, 0.0f, -5630.0f }, { 480.0f, 0.0f, -5630.0f } },
+    { { 480.0f, 0.0f, -2140.0f }, { 720.0f, 0.0f, -2140.0f } },
 };
-static const unsigned int lbl_803C3C90[12] = {
-    0x44480000, 0x00000000, 0xC5CB2000, 0x43C80000, 0x00000000, 0xC5CB2000,
-    0x43C80000, 0x00000000, 0xC4BB8000, 0x44480000, 0x00000000, 0xC4BB8000,
+static const GoalLinePair lbl_803C3C90 = {
+    { { 800.0f, 0.0f, -6500.0f }, { 400.0f, 0.0f, -6500.0f } },
+    { { 400.0f, 0.0f, -1500.0f }, { 800.0f, 0.0f, -1500.0f } },
 };
-static const unsigned int lbl_803C3CC0[12] = {
-    0x44480000, 0x00000000, 0xC5D61000, 0x43C80000, 0x00000000, 0xC5D61000,
-    0x43C80000, 0x00000000, 0xC48FC000, 0x44480000, 0x00000000, 0xC48FC000,
+static const GoalLinePair lbl_803C3CC0 = {
+    { { 800.0f, 0.0f, -6850.0f }, { 400.0f, 0.0f, -6850.0f } },
+    { { 400.0f, 0.0f, -1150.0f }, { 800.0f, 0.0f, -1150.0f } },
 };
-extern const float JumpDistanceMode_rodata_803C3CF0[14] = {
+extern const float g_jumpDistanceHudPos[14] = {
     330.0f, 63.25f, 318.0f, 79.25f, 358.0f, 79.25f, 399.0f, 79.25f,
     355.0f, 38.25f, 380.0f, 38.25f, 405.0f, 38.25f,
 };
@@ -43,11 +45,8 @@ static const float s_gridY[3] = { 43.0f, 78.0f, 113.0f };
 static const Vec s_markerScale = { 0.0f, 0.0f, -5.0f };
 extern const Rect JumpDistanceMode_UpdateGameplay_rodata_803C3D54 = { 300.0f, -7500.0f, 1000.0f, -800.0f };
 extern const float JumpDistanceMode_HandlePhysics_rodata_803C3D64[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
-extern const Vec3 JumpDistanceMode_rodata_803C3D80 = { 0.0f, 0.0f, 0.0f };
 
 
-extern char __vt__7clCGame[];
-extern char __vt__9clCGameDN[];
 extern int g_ccClass;
 extern int g_characterId;
 extern int g_kartStartSlot;
@@ -113,7 +112,7 @@ struct PlayerCar : CtorCar {
     PlayerCar(Vec *pos, int chara, int cc)
         : CtorCar(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, 7, 0, 0) {}
 };
-struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
+#include "game/ItemSelectChildSprite.h"
 #include "game/types/LakituStart.h"
 #include "game/types/clCamera.h"
 #include "game/types/ChallengeGoalCamera.h"
@@ -121,7 +120,6 @@ struct ItemSlot { char data[0x44]; ItemSlot(int arg); ~ItemSlot(); };
 #include "game/KartMovement.h"
 #include "game/types/HUD.h"
 struct SpriteHandle;
-extern "C" void SpriteHandle_Destroy(SpriteHandle *);
 #include "game/types/clCGameDN.h"
 inline TimerDisplay::~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destroy(digits[i]); }
 #include "game/types/WeatherSystem.h"
@@ -210,7 +208,6 @@ void DestroyRumbleController(void);
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
-void SpriteHandle_Destroy(SpriteHandle *h);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
@@ -223,7 +220,6 @@ void clRom_PurgeAll(void);
 }
 
 
-extern "C" SpriteHandle *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern "C" void ResCtrl_Clear(ResCtrl *);
 
 /* TimerDisplay::TimerDisplay (0x80213A64): builds the seven digit/label sprites
@@ -242,27 +238,27 @@ TimerDisplay::TimerDisplay(int input) {
     ResCtrl desc;
     desc.resId = 0x1b72;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[0];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[1];
+    desc.x = g_jumpDistanceHudPos[0];
+    desc.y = g_jumpDistanceHudPos[1];
     desc.z = 1.0f;
     digits[0] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = 0x1ecd;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[2];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[3];
+    desc.x = g_jumpDistanceHudPos[2];
+    desc.y = g_jumpDistanceHudPos[3];
     desc.z = 1.0f;
     digits[1] = SpriteHandle_CreateDefault(&desc, 4);
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[4];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[5];
+    desc.x = g_jumpDistanceHudPos[4];
+    desc.y = g_jumpDistanceHudPos[5];
     desc.z = 1.0f;
     digits[2] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = 0x1b73;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[6];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[7];
+    desc.x = g_jumpDistanceHudPos[6];
+    desc.y = g_jumpDistanceHudPos[7];
     desc.z = 1.0f;
     digits[3] = SpriteHandle_CreateDefault(&desc, 4);
     int digit = (input / 100) % 10;
@@ -271,8 +267,8 @@ TimerDisplay::TimerDisplay(int input) {
     if (digit != 0) id = digit + 0x1b73;
     desc.resId = id;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[8];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[9];
+    desc.x = g_jumpDistanceHudPos[8];
+    desc.y = g_jumpDistanceHudPos[9];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
     digits[4] = SpriteHandle_CreateDefault(&desc, 4);
@@ -280,16 +276,16 @@ TimerDisplay::TimerDisplay(int input) {
     ResetDesc(&desc);
     desc.resId = tens + 0x1b73;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[10];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[11];
+    desc.x = g_jumpDistanceHudPos[10];
+    desc.y = g_jumpDistanceHudPos[11];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
     digits[5] = SpriteHandle_CreateDefault(&desc, 4);
     ResetDesc(&desc);
     desc.resId = input % 10 + 0x1b73;
     desc.flag = 1;
-    desc.x = JumpDistanceMode_rodata_803C3CF0[12];
-    desc.y = JumpDistanceMode_rodata_803C3CF0[13];
+    desc.x = g_jumpDistanceHudPos[12];
+    desc.y = g_jumpDistanceHudPos[13];
     desc.z = 1.0f;
     desc.scaleY = desc.scaleX = 0.7f;
     digits[6] = SpriteHandle_CreateDefault(&desc, 4);
@@ -358,7 +354,7 @@ clCGameDN::clCGameDN() {
         r->localPlayer = 1;
     }
     KartMovement_EquipItem(CarObject_GetRenderObj(car), 0x17);
-    itemSlot = new ItemSlot(0);
+    itemSlot = new ItemSelectChildSprite(0);
     ItemSelectChildSprite_SetItem(itemSlot, 0x17, 0);
     SetPlayerCarObject(car);
     g_playerRenderObj = CarObject_GetRenderObj(car);
@@ -367,9 +363,9 @@ clCGameDN::clCGameDN() {
     goalCam = new ChallengeGoalCamera;
     sim = new KartMovement(*(KartMovement *)CarObject_GetKartMovementPtr(car));
     introCam = new JDCamera(scene);
-    lines[0] = new GoalLine((const GoalLinePair *)lbl_803C3C60);
-    lines[1] = new GoalLine((const GoalLinePair *)lbl_803C3C90);
-    lines[2] = new GoalLine((const GoalLinePair *)lbl_803C3CC0);
+    lines[0] = new GoalLine(&lbl_803C3C60);
+    lines[1] = new GoalLine(&lbl_803C3C90);
+    lines[2] = new GoalLine(&lbl_803C3CC0);
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
@@ -670,7 +666,7 @@ extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern VObj *g_screenEffect;
-extern const float JumpDistanceMode_rodata_803C3CF0[14];
+extern const float g_jumpDistanceHudPos[14];
 void *GetRaceContextPtr();
 void ItemObjectManager_PerFrameUpdate(void *);
 
@@ -704,9 +700,6 @@ void HudManager_SetSpeedPercent(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
-void SpriteHandle_SetPos(void *, float, float);
-void SpriteLayer_SetResource(void *, int);
-void SpriteHandle_RecomputeCull(void *);
 void RumbleUpdate();
 void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
@@ -803,7 +796,7 @@ static inline void UpdateTimer(TimerDisplay *timer) {
         k = -640.0f;
         timer->slide += 0.1f;
         for (i = 0; i < 7; i++) {
-            SpriteHandle_SetPos(timer->digits[i], k * timer->slide + JumpDistanceMode_rodata_803C3CF0[i * 2], JumpDistanceMode_rodata_803C3CF0[i * 2 + 1]);
+            SpriteHandle_SetPos(timer->digits[i], k * timer->slide + g_jumpDistanceHudPos[i * 2], g_jumpDistanceHudPos[i * 2 + 1]);
         }
     }
     {
@@ -924,9 +917,6 @@ extern "C" {
 extern VObj *g_drawManager;
 extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
-extern const unsigned int lbl_806DC190;
-extern const unsigned int lbl_806DC1B0;
-extern const unsigned int lbl_806DC1B8;
 void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_SetMaxClipZ(VObj *dm, float z);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
@@ -1000,7 +990,7 @@ void clCGameDN::Draw() {
             Subsystem36c_DispatchPass4_Timed(env);
             TransitionEffect_RenderPass(GetTransition(), 2);
             TransitionEffect_RenderPass(GetTransition(), 4);
-            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         int i;
@@ -1015,7 +1005,7 @@ void clCGameDN::Draw() {
                 }
             }
         }
-        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawMasked(hud, g_hudPartMask16);
         HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(GetTransition(), 1);
         HSD_StateInvalidate(0x7F);
@@ -1059,7 +1049,7 @@ static inline float WrapAngle(float a) {
 }
 
 static inline unsigned char IsInFront(GoalLine *goal, float *mtx) {
-    Vec3 pos = JumpDistanceMode_rodata_803C3D80;
+    Vec3 pos = {0.0f, 0.0f, 0.0f};
     Vec3 d;
 
     pos.x = mtx[3];

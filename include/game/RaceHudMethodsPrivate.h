@@ -18,7 +18,7 @@ unsigned char FlowSceneHost_HasEjectTask(void *);
 void SpriteHandle_DrawSingleLayer(int); void PreviewModel_RenderLayer(int);
 void CGameCoin_ProcessInput(InputState *);
 void clTimerDisp_dtor(clTimerDisp *,int);
-void fn_8011F86C(); void FlashFx_Destroy();
+void SpriteHandle_TeardownHook(); void FlashFx_Destroy();
 void ItemDisplay_Destroy(); void __dt__14clCardErrCheckFv(void *,int);
 void MemoryManager_TimedFree(void *);
 }

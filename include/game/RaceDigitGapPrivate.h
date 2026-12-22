@@ -14,7 +14,7 @@ void RaceDigitList_Insert(void *, DigitList *, LapNode **,float *);
 }
 struct AdvanceCard : DigitHudBase {
     int layer;
-    void *sprite;
+    int sprite;
     int state,enabled;
     VHolder<clFloatCounter> slide,scale;
     AdvanceCard(int);

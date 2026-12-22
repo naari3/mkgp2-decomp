@@ -13,12 +13,28 @@ extern "C" {
 
 extern "C" {
 
+/* The collision file of each course, short and long layout. */
 typedef struct CollisionTypeEntry {
     const char *name;
-    u32 type;
+    const char *longName;
 } CollisionTypeEntry;
 
-extern CollisionTypeEntry g_collisionFileNames[];
+const CollisionTypeEntry g_collisionFileNames[14] = {
+    { "grd_short.bin", "grd_long.bin" },
+    { "mr_highway_short.bin", "mr_highway_long.bin" },
+    { "dk_jungle_short.bin", "dk_jungle_long.bin" },
+    { "wc_dcity_short.bin", "wc_dcity_long.bin" },
+    { "pc_land_short.bin", "pc_land_long.bin" },
+    { "kp_castle_short.bin", "kp_castle_long.bin" },
+    { "rb_road_short.bin", "rb_road_long.bin" },
+    { "mr_highway_challenge.bin", "mr_highway_challenge.bin" },
+    { "dk_jungle_short.bin", "dk_jungle_long.bin" },
+    { "wc_dcity_short.bin", "wc_dcity_long.bin" },
+    { "pc_land_short.bin", "pc_land_long.bin" },
+    { "kp_castle_short.bin", "kp_castle_long.bin" },
+    { "rb_road_short.bin", "rb_road_long.bin" },
+    { 0, 0 },
+};
 int g_collisionFileCount;
 extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *, void *);

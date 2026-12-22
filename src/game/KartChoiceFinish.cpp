@@ -4,8 +4,6 @@
 #include "game/types/clGameOver.h"
 #include "game/types/clInputInterface.h"
 extern "C" {
-extern const float lbl_806DB9A8, lbl_806DB9AC, lbl_806DB9B0, lbl_806DB9B4;
-extern const float lbl_806DB9C0, lbl_806DB9C4, lbl_806DB9C8, lbl_806DB9CC, lbl_806DB9D0, lbl_806DB9D4;
 extern int g_gameMode, g_pendingEnding, g_cc150RaceCount;
 extern unsigned char g_gameOverReturned;
 extern void *g_rankLog;
@@ -46,16 +44,16 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     }
     sprite = new Sprite(0x147, 1, 0);
     Sprite *positioned = sprite;
-    positioned->x = lbl_806DB9C0;
-    positioned->y = lbl_806DB9C0;
+    positioned->x = 0.0f;
+    positioned->y = 0.0f;
     ResCtrl res;
     res.mode = 2;
-    res.width = lbl_806DB9C4;
-    res.height = lbl_806DB9C8;
+    res.width = 640.0f;
+    res.height = 480.0f;
     res.flag = 1;
-    res.x = lbl_806DB9CC;
-    res.y = lbl_806DB9D0;
-    res.z = lbl_806DB9D4;
+    res.x = 320.0f;
+    res.y = 240.0f;
+    res.z = 1.0f;
     res.colors[0] = 0;
     res.colors[1] = 0;
     res.colors[2] = 0;
@@ -95,7 +93,7 @@ void clGameOver::Update() {
     unsigned char pressed;
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     pressed = 1;
-    if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= lbl_806DB9A8)) pressed = 0;
+    if (!input->GetPressed(0x2000) && !(input->GetAccelerator() >= 0.5f)) pressed = 0;
     switch (state) {
     case 0:
         if (!SpriteAnim_IsPlaying(sprite)) { state = 1; timer = 0; }
@@ -114,7 +112,7 @@ void clGameOver::Update() {
         }
         break;
     case 2:
-        SpriteHandle_SetCornerAlpha(handle, lbl_806DB9AC * (timer / lbl_806DB9B0));
+        SpriteHandle_SetCornerAlpha(handle, 255.0f * (timer / 30.0f));
         if (timer >= 30) state = 3;
         break;
     case 3:
@@ -123,7 +121,7 @@ void clGameOver::Update() {
         break;
     }
     ++timer;
-    Sprite_AdvanceAnim(sprite, lbl_806DB9B4);
+    Sprite_AdvanceAnim(sprite, 0.0165f);
     SpriteHandle_RecomputeCull(handle);
 }
 

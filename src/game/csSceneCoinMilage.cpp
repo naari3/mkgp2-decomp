@@ -255,9 +255,9 @@ int ItemUnlockGrid_FindRow(int id);
 const char *Item_GetLocalizedVariantText(int id, int idx);
 const char *Item_GetLocalizedName(int id);
 const void *ItemRes_LookupByKey_Thunk(int id);
-int Item_GetDescriptorField8(int id);
-int Item_GetDescriptorFieldC(int id);
-short Item_GetDescriptorField0(int id, int a);
+int Item_GetTier(int id);
+int Item_GetOverlayIcon(int id);
+short Item_GetIconSprite(int id, int a);
 void SoundMgr_Play(int id);
 void SetSyncTarget(int id);
 unsigned char IsSyncReached(void);
@@ -275,42 +275,11 @@ void AddCoinMilage(PlayerData *pd, int coins);
 
 KartPose *Item_GetDisplayXform(int id);
 
-/* Coin mileage animation, display poses, and diagnostic resource pool. */
-static const float kCoinAnimation[258] = {
-    0.0f, 0.0f, 0.0f, 1.0f, 0.7f, 0.9f, 0.0f, 0.0f,
-    500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f,
-    4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-    1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f,
-    5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f,
-    2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f,
-    0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f,
-    3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f,
-    500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f,
-    4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-    1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f,
-    5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f,
-    2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f,
-    0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f,
-    3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f,
-    500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f,
-    4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f,
-    1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f,
-    5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f,
-    2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f,
-    0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f,
-    3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f,
-    500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f,
-    4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f,
-    1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f,
-    5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f,
-    2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f,
-    0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f,
-    3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f,
-    500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f,
-    4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f,
-    1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f,
-    5000.0f, 83.333336f,
-};
+/* Coin mileage display poses and diagnostic resource pool. */
+/* Three zero floats next to the table in .rodata. Nothing reads them
+ * (ASSUMED: one more unused static constant of a shared header). */
+static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
+#include "game/speed_curves.h"
 static const float kOrigin[3] = {
     0.0f, 0.0f, 0.0f,
 };
@@ -1091,8 +1060,8 @@ void ItemWnd::ShowItem() {
     bool pressed = SINGLETON_INSTANCE(g_pInputState)->held == 1;
     switch (sub) {
     case 0: {
-        int a = Item_GetDescriptorField8(itemId);
-        int b = Item_GetDescriptorFieldC(itemId);
+        int a = Item_GetTier(itemId);
+        int b = Item_GetOverlayIcon(itemId);
         short ra = a >= 0 ? a + 0x17A3 : -1;
         short rb = b >= 0 ? b + 0x1E1D : -1;
         ItemClass_GetColor(a);
@@ -1104,7 +1073,7 @@ void ItemWnd::ShowItem() {
         spr[1]->SetPos(lbl_806DB298, lbl_806DB29C);
         spr[1]->SetAnimParam(0x1E1D, rb);
         spr[1]->SetAnimParam(0x17A4, ra);
-        spr[1]->SetAnimParam(0x13B9, (short)Item_GetDescriptorField0(itemId, 0));
+        spr[1]->SetAnimParam(0x13B9, (short)Item_GetIconSprite(itemId, 0));
         spr[1]->layer = 5;
         spr[1]->alpha = lbl_806DB190;
         float pos[12];

@@ -1,5 +1,48 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/BananaTripleStuckPrivate.h"
+#include "game/speed_curves.h"
+#include "game/types/Vec3.h"
+#include "game/types/Vec.h"
+/* .rodata 0x8032EFF0..0x8032F544: after the shared speed table, the held
+ * banana render offsets, then the joint names and offsets of the item units
+ * that follow (TaruItem.c to ItemObject_Enraku.c), which have no .rodata of
+ * their own. */
+static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
+static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };
+static const Vec sHeldOffsetKind34 = { -2.0f, 1.0f, 0.0f };
+static const Vec sHeldRotationKind34 = { -2.356194f, 0.0f, -1.570796f };
+const char lbl_8032F41C[] = "it_a_01_banana_banana_atari_joint";
+const Vec3 TaruItem_Tick_HeldAndHoming_25_rodata_8032F440[1] = {
+    { 1.0f, 1.5f, 0.0f }
+};
+const Vec3 TaruItem_Tick_HeldAndHoming_25_rodata_8032F44C[1] = {
+    { 0.0f, -0.785398f, 0.0f }
+};
+const char lbl_8032F458[] = "item_taru_joint";
+const char lbl_8032F468[] = "item_hahen_taru_joint";
+const char lbl_8032F480[] = "item_goro_egg_joint";
+const char lbl_8032F494[] = "item_goro_egg_hahen_joint";
+const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4B0[1] = {
+    { 0.0f, 0.0f, -0.8f }
+};
+const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4BC[1] = {
+    { 1.9198618f, 0.0f, 0.0f }
+};
+/* Mukade: how far above the head joint it rides, by character (11 used). */
+const float MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8[12] = {
+    2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f, 0.0f
+};
+const Vec3 OnchiSpeaker_State2_Active_rodata_8032F4F8[1] = {
+    { 0.0f, 20.0f, 15.0f }
+};
+const char lbl_8032F504[] = "item_speaker2_joint";
+const Vec Enraku_State1_Held_rodata_8032F518[1] = {
+    { 0.0f, 1.0f, 0.0f }
+};
+const Vec Enraku_State1_Held_rodata_8032F524[1] = {
+    { 0.0f, 0.0f, -1.570796f }
+};
+const char lbl_8032F530[] = "enmaku_effect_joint";
 extern void *KartDriver_GetKartRootMtx(void *);
 extern void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
 extern void Item_PrepareHitRebound(Item *, Vec3 *, Vec3 *, unsigned int *);
@@ -248,8 +291,15 @@ extern void RaceVoice_OnItemBlocked(void *kart, void *target);
 extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, bool flag);
 
 extern int g_ccClass;
-extern unsigned char BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0[];
-extern char g_bananaTripleJointNames[][0xC0];
+/* The joints each variant shows and hides: the two banana bodies and the
+ * hit joint (.data). */
+char g_bananaTripleJointNames[5][3][0x40] = {
+    { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" },
+    { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" },
+    { "it_r_03_jbanana_jbanana_01_obj_joint", "it_r_03_jbanana_jbanana_02_obj_joint", "it_r_03_jbanana_jbanana_center_joint" },
+    { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" },
+    { "it_a_01_banana_banana_01_obj_joint", "it_a_01_banana_banana_02_obj_joint", "it_a_01_banana_banana_atari_joint" }
+};
 extern const float lbl_806D5D90;
 extern const float lbl_806D5D94;
 extern const float lbl_806D5D98;
@@ -279,7 +329,6 @@ static inline void BananaTriple_SetIdleAnim(ItemObject *self)
 #pragma use_lmw_stmw on
 void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
 {
-    unsigned char *base = BananaTriple_Tick_HeldAndHoming_32to36_rodata_8032EFF0;
     Vec n;
     int landed;
     float groundY;
@@ -325,10 +374,10 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             /* fallthrough */
         case 1:
             if (self->kind != 0x34) {
-                Item_RenderCharacterScaledFromJoint12(self, *(Vec *)(base + 0x3fc), *(Vec *)(base + 0x408), 1,
+                Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1,
                                                       lbl_806D5DB8);
             } else {
-                Item_RenderCharacterScaledFromJoint12(self, *(Vec *)(base + 0x414), *(Vec *)(base + 0x420), 1,
+                Item_RenderCharacterScaledFromJoint12(self, sHeldOffsetKind34, sHeldRotationKind34, 1,
                                                       lbl_806D5DBC);
             }
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
@@ -363,8 +412,8 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant], 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant] + 0x40, 0x10,
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][0], 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][1], 0x10,
                                                 1);
             ItemObject_GetGroundTypeAt(*(Vec3 *)&self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
@@ -586,8 +635,8 @@ void BananaTriple_Dispatch_32to36(Item *item)
         item->sprite[0] = 4;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 1);
         state->matrixEnabled = 1;
-        SpriteSlot_SetJointVisibilityByName(item->sprite, g_bananaTripleJointNames[state->variant], 16, 1);
-        SpriteSlot_SetJointVisibilityByName(item->sprite, g_bananaTripleJointNames[state->variant] + 0x40, 16, 0);
+        SpriteSlot_SetJointVisibilityByName(item->sprite, g_bananaTripleJointNames[state->variant][0], 16, 1);
+        SpriteSlot_SetJointVisibilityByName(item->sprite, g_bananaTripleJointNames[state->variant][1], 16, 0);
         switch (item->id) {
         case 0x32: case 0x33: case 0x35:
             item->flags8c = 2; item->tracking = 0; break;
@@ -660,7 +709,7 @@ void BananaTriple_Dispatch_32to36(Item *item)
     }
     SpriteSlot_TickAnim(item->sprite);
     if (item->id == 0x33) {
-        JointByName_GetWorldPosition(&position, item->sprite, lbl_8032F41C);
+        JointByName_GetWorldPosition(&position, item->sprite, (char *)lbl_8032F41C);
         /* This dispatcher consumes the visibility flag as a signed byte. */
         if (*(signed char *)&item->visible) Effect_SparkSpray_PlaceChildren(state->effect, position, 1.5f * item->param, item->scale);
         else Effect_SparkSpray_PlaceChildren(state->effect, position, 1.5f * item->param, 0.0f);

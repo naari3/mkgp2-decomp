@@ -31,7 +31,7 @@ extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
 
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 extern int Rand_RangeIntMax(int max);
 
@@ -433,7 +433,7 @@ void DrawEffect_KartImpactRing_AdvanceByVfxDelta(DrawEffect *self, const Vec *or
     Vec pos;
 
     if (self != 0) {
-        Vec3_Subtract_DestFirst(&delta, origin, &lbl_805DF3D0.eye);
+        Vec3_Subtract_DestFirst(&delta, origin, &g_drawEffectCamera.eye);
         Vec3_Scale(speed * (2.0f * (1.0f / Vec3_Magnitude_Wrapper(&delta))), &delta, &delta);
         Vec3_Add_DestFirst(&self->pos, origin, &delta);
         self->scale = 1.5f * speed;
@@ -756,7 +756,7 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *
     if (self != 0) {
         Mtx_TransposeToMtx44(m, mtx);
         Mtx44_Inverse_GaussJordan(inv, m);
-        eye = lbl_805DF3D0.eye;
+        eye = g_drawEffectCamera.eye;
         Mtx44_TransformVec3(&local, inv, &eye);
         Matrix4_Identity(inv);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.0001f, inv, inv);
@@ -972,7 +972,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
     }
 
     if (self->flags[1]) {
-        d = (Vec3_DistanceSqrt(&self->pos, &lbl_805DF3D0.eye) - 40.0f) / 20.0f;
+        d = (Vec3_DistanceSqrt(&self->pos, &g_drawEffectCamera.eye) - 40.0f) / 20.0f;
         if (1.0f < d) {
             d = 1.0f;
         }
@@ -1070,10 +1070,10 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
         Vec3_Add_DestFirst(&self->origin, &self->origin, &delta);
         Vec3_Copy(&self->kartPos, &cur);
     }
-    Mtx44_Inverse_GaussJordan(inv, lbl_805DF3D0.world);
+    Mtx44_Inverse_GaussJordan(inv, g_drawEffectCamera.world);
     local = self->offset;
-    Mtx44_TransformVec3(&v, lbl_805DF3D0.world, &local);
-    Vec3_Subtract_DestFirst(&v, &v, &lbl_805DF3D0.eye);
+    Mtx44_TransformVec3(&v, g_drawEffectCamera.world, &local);
+    Vec3_Subtract_DestFirst(&v, &v, &g_drawEffectCamera.eye);
     Vec3_Add_DestFirst(&self->pos, &self->origin, &v);
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
@@ -1344,7 +1344,7 @@ void Effect_Res77or78_Variant_Update(DrawEffect *effect) {
         effect->param[1] = 0.0f;
         effect->slot.alpha = 1.0f;
         if (effect->variant != 0) {
-            Vec3_Subtract_DestFirst(&direction, &lbl_805DF3D0.eye, &effect->pos);
+            Vec3_Subtract_DestFirst(&direction, &g_drawEffectCamera.eye, &effect->pos);
             Vec3_Scale(0.1f * (1.0f / Vec3_Magnitude_Wrapper(&direction)), &direction, &direction);
             Vec3_Add_DestFirst(&effect->pos, &effect->pos, &direction);
         }

@@ -1,8 +1,74 @@
 #include "game/FlowDispatcher_private.h"
 
+/* .rodata 0x802E89A0..0x802E8F38: a float table, the build stamp and the
+ * dispatcher's debug messages (read as offsets from lbl_802E89A0 and from
+ * FlowDispatcher_Create_rodata_802E8DBC). */
+extern "C" {
+extern const float lbl_802E89A0[255] = {
+    1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
+    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
+    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
+    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
+    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
+    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
+    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
+    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
+    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
+    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
+    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
+    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
+    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
+    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
+    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
+    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
+    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
+    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
+};
+extern const char lbl_802E8D9C[] = "BUILD Feb  6 2007 : 08:25:20";
+extern const char *const lbl_806D2260;
+const char *const lbl_806D2260 = lbl_802E8D9C;
+extern "C" const char lbl_806D2264[] = "";
+extern const char FlowDispatcher_Create_rodata_802E8DBC[380] =
+    "application\n\0\0\0\0"
+    "return main menu\n\0\0\0"
+    "--- construct before ---\n\0\0\0"
+    "--- construct after ---\n\0\0\0\0"
+    "JOB    ave  %f\0\0"
+    "DRAW   ave  %f\0\0"
+    "RENDER ave  %f\0\0"
+    "SYNC        %f\0\0"
+    "ALL         %f\0\0"
+    "clRom          %04d\0"
+    "cLNormal3DWrap %04d\0"
+    "all alloc memory %d[kb]\0"
+    "max alloc memory %d[kb]\0"
+    "memory block     %d\0"
+    "all %2.5f\0\0\0"
+    "CARD REMAIN %d\n\0"
+    "draw after 0\n\0\0\0"
+    "run after 0\n\0\0\0\0"
+    "end of application\n\0"
+    "jump to test mode\n\0"
+    "";
+}
+
 extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
 {
-    const char *text = lbl_802E89A0;
+    const char *text = (const char *)lbl_802E89A0;
     if (self->currentIndex != -4) {
         if (self->current) {
             delete self->current;
@@ -52,9 +118,7 @@ int clRom_GetActiveCount();
 int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 void MemoryHeap_GetStats(void *, int *, int *, int *);
 extern void *__OSCurrHeap;
-extern const float lbl_806D2268;
-extern float lbl_806D226C, lbl_806D2270;
-extern const char *lbl_806D2260;
+extern const char *const lbl_806D2260;
 extern PlayerData g_playerData;
 void ClSound_DrawDebugEvents();
 void DebugOverlay_DumpPcbState();
@@ -62,7 +126,7 @@ void DebugOverlay_KartPhysicsForLocalPlayer();
 }
 extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 {
-    const char *text = lbl_802E89A0;
+    const char *text = (const char *)lbl_802E89A0;
     float frame;
     float update;
     float draw;
@@ -154,7 +218,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     case 9: {
         float accumulated;
         float drawTime;
-        accumulated = lbl_806D2268;
+        accumulated = 0.0f;
         Profiler_DrawBar(2, 0, 16);
         accumulated += Profiler_DrawBar(2, 1, 21);
         accumulated += Profiler_DrawBar(2, 2, 20);
@@ -173,7 +237,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         accumulated += Profiler_DrawBar(2, 14, 28);
         accumulated += Profiler_DrawBar(2, 15, 29);
         accumulated += Profiler_DrawBar(2, 16, 40);
-        accumulated += Profiler_DrawBar(2, 17, 39) - lbl_806D226C * (lbl_806D2270 * drawTime);
+        accumulated += Profiler_DrawBar(2, 17, 39) - 5.0f * (0.16666667f * drawTime);
         OverlayText(1, 2, 20, text + 0x534, accumulated);
         break;
     }
@@ -218,7 +282,6 @@ extern "C" FlowDispatcher *FlowDispatcher_Dtor(FlowDispatcher *self, short flag)
 #include "game/FlowDispatcher_private.h"
 #include "game/CreditHud.h"
 extern "C" {
-extern const float lbl_806D2280;
 extern unsigned char g_pcbLinkError;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -256,7 +319,7 @@ extern "C" clInputInterface *InputMgr_GetPlayer(void *, unsigned int);
 #include "game/types/ScopedTimer.h"
 extern "C" void MainGameLoop(FlowDispatcher *self)
 {
-    const char *text = lbl_802E89A0;
+    const char *text = (const char *)lbl_802E89A0;
     unsigned char error = 0;
     while (!error) {
         DebugOverlay_Dispatch(self);
@@ -349,7 +412,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
  * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
  * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
 #include "game/types/size_t.h"
-extern "C" const char lbl_806D2264[4];
+extern "C" const char lbl_806D2264[];
 /* === extracted from auto_FlowDispatcher_Creat_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -370,7 +433,6 @@ extern "C" void Profiler_RecordFrame(int, float);
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern "C" const char FlowDispatcher_Create_rodata_802E8DBC[];
 
 #include "game/types/FlowEntry.h"
 
@@ -395,12 +457,12 @@ inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
     for (count = 0; entries[count].create != 0; count++) {
     }
     overlay = 0;
-    total[0] = lbl_806D2268;
-    total[1] = lbl_806D2268;
-    total[2] = lbl_806D2268;
-    average[0] = lbl_806D2268;
-    average[1] = lbl_806D2268;
-    average[2] = lbl_806D2268;
+    total[0] = 0.0f;
+    total[1] = 0.0f;
+    total[2] = 0.0f;
+    average[0] = 0.0f;
+    average[1] = 0.0f;
+    average[2] = 0.0f;
     frames = 0;
     cleanupTag = 0;
     HeapStats_DumpForTag(lbl_806D2264, 0);

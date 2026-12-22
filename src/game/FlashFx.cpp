@@ -12,7 +12,7 @@ void FlashFx::Restart() {
         state = 0;
         Sprite_SetupAnim(ring.p, 0x4B, 1, 0);
         SpriteAnim_SetFlag(ring.p, 0);
-        Sprite_SetupAnim(body.p, lbl_803C4E50[g_gameMode], 1, 0);
+        Sprite_SetupAnim(body.p, sFlashBodyRes[g_gameMode], 1, 0);
     }
     alpha = 1.0f;
 }
@@ -36,7 +36,7 @@ void FlashFx::Show() {
     state = 0;
     Sprite_SetupAnim(ring.p, 0x4B, 1, 0);
     SpriteAnim_SetFlag(ring.p, 0);
-    Sprite_SetupAnim(body.p, lbl_803C4E50[g_gameMode], 1, 0);
+    Sprite_SetupAnim(body.p, sFlashBodyRes[g_gameMode], 1, 0);
 }
 
 void FlashFx::Draw() {

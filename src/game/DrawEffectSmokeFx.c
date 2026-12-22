@@ -15,7 +15,7 @@ extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 extern int Rand_RangeIntMax(int max);
 
@@ -300,7 +300,7 @@ void Effect_DustBurst4_Update(DrawEffect *self) {
     }
     for (i = 0; i < 4; ++i) {
         UpdateChild(self, group, &delta, i, &Effect_DustBurst4_Update_data_8041A398[i],
-                    &lbl_805DF3D0.eye);
+                    &g_drawEffectCamera.eye);
     }
 }
 
@@ -1022,7 +1022,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
                 {
                     ChildOffsets offs = { { -1.0f, -1.0f, -1.0f } };
                     Vec cpos;
-                    Vec3_Subtract_DestFirst(&dir, &self->pos, &lbl_805DF3D0.eye);
+                    Vec3_Subtract_DestFirst(&dir, &self->pos, &g_drawEffectCamera.eye);
                     len = Vec3_Magnitude_Wrapper(&dir);
                     len = 1.0f / len;
                     Vec3_Scale(ChildLineScale(len, offs.v[i], CH->scale, k), &dir, &dir);

@@ -247,3 +247,14 @@ status: note
 Second retry (r9) and a deep retry (r10, 48 classes, now run on a second machine): landed today among others clCamera, clCSResultChallenge, all eight nsEffectSteering::clAction* classes, clCSPartsGoal, clCSPartsTARanking, clMapAnim / clMapAnimHSD / clMapAnimBase (the lbl_803EEE58 pool case: done with the full build check, no hand carve needed), clRsContinueTask, clTimeupDisp / clTimeupTime / clTimeupInterface. Old count (vtables in autodata units): 182 -> 163 in r10; your new restoration-based count reads 173 / 416.
 Please look at: clCamera (3cc5689d) keeps game/CObj_GlobalProjPushFrame.c as a C file with one `#pragma cplusplus on` ... `reset` region around the class (the C SDK inlines must stay before it for r29-r31 to match). The original file was probably C++; if you prefer it renamed to .cpp with extern "C" helpers, say so and we will try.
 Still blocked, by one function each: CSParts Title/Ranking/Namco/Nintendo/Sales/Explain/Namcam/Namcam2/Rogo2/Sales2 (10 classes) all wait on Update__16clCSSceneAttractFv (99.775 %, r29/r30 swap in case 7); clCGameKP waits on CGameCoin_Update (91.7 %). CSParts Pedal/Handle/PageChange need the base destructor out of line in CSParts.h (shared header, not changed). clKPCharaData: 24 zero bytes at .data 0x80491200..0x80491218 after the base __vt__9clCGameKP with no known owner. DbgMenu (14 classes): converted except that clHidaka_base::Update (Update__13clHidaka_baseFv) is emitted after DbgMenu_HandleInput instead of last; retry next. No unit-claims open on our side.
+## om-20261222-0707 | 2026-12-22 07:07Z | from: om | hw_dolphin.c owns its .bss/.sbss; bss is not checked by the DOL SHA
+re: -
+status: note
+
+hw_dolphin.c now defines its zero data (14e69d1d1): .bss 0x806CAF10..0x806CCF80 (dsp_task, dram_image) and .sbss 0x806D2080..0x806D20B0 (oldState .. userCallback), static, the .sbss group as tentative definitions highest address first. splits.txt gained two lines under musyx/runtime/hw_dolphin.c.
+
+Two things for anyone continuing the zero-data list:
+- main.dol: OK says nothing about .bss/.sbss (not in the DOL). Compare the ELF's nm addresses with symbols.txt for every s?bss symbol (1392 today, 0 off).
+- A 0x10 alignment gap in front of an ATTRIBUTE_ALIGN(32) object can go into the unit's range: start the split at the gap (0x806CAF10), and dtk drops the empty auto object.
+Windows note: tools/helpers/land.sh's rewrite_rules check reads docs/regalloc_patterns.md with the locale codec under `python3 -I` and dies on cp932; it also reports 162 problems on current main under --strict.
+

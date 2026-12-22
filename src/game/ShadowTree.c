@@ -1,6 +1,6 @@
 /* ---- ShadowTree_Counts.c ---- */
-extern int g_shadowJObjCount;
-extern int g_shadowDObjCount;
+int g_shadowDObjCount;
+int g_shadowJObjCount;
 
 /* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
@@ -43,7 +43,6 @@ void BBox_Cull(BBox *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 HSD_JObj *HSD_JObjAlloc(void);
 void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
-extern int g_shadowJObjCount;
 }
 
 struct Proxy {
@@ -104,8 +103,6 @@ static inline HSD_JObj *JObjParent(HSD_JObj *j) {
 #include "game/types/ShadowCaster.h"
 
 extern "C" {
-extern const Vec3f ShadowCaster_rodata_80370858;
-extern const Vec3f ShadowCaster_rodata_80370864;
 void BBox_Clear(BBox *);
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
 void BBox_SetBounds(BBox *, Vec3f *, Vec3f *);
@@ -245,8 +242,8 @@ int Caster_Setup(Caster *self, HSD_JObj *root, unsigned char proxy) {
         Caster_CollectProxies(self);
     }
     {
-        Vec3f min = ShadowCaster_rodata_80370858;
-        Vec3f max = ShadowCaster_rodata_80370864;
+        Vec3f min = {0.0f, 0.0f, 0.0f};
+        Vec3f max = {0.0f, 0.0f, 0.0f};
 
         if (JObjTree_GetBounds(self->root, &min, &max)) {
             BBox_SetBounds(&self->sub, &min, &max);

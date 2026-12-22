@@ -6,7 +6,7 @@
  * CourseData.c, in address order (normal mode). It owns the built-in light
  * GetCourseDataPtr() returns, the clGameMain vtable and the per-player slot
  * tables. kRaceParamsTable comes right after the vtable in .data, so it is
- * not this unit's (RaceScene_RenderPass.cpp, the next unit, reads it). */
+ * not this unit's (RaceScene_RenderPass.cpp, the next unit, defines it). */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/GameModeBase_private.h"

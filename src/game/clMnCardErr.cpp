@@ -13,52 +13,47 @@ extern "C" {
 extern int g_cardErrorCode;
 extern int g_cardErrorAction;
 
-extern const float lbl_806DA830;
-extern const float lbl_806DA834;
-extern const float lbl_806DA838;
-extern const float lbl_806DA83C;
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int mode);
 }
-
 
 clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     float x;
     texts = new TextManager[2];
     texts[0].font = 1;
     if (isJapanese() == 0) {
-        x = lbl_806DA830;
+        x = 200.0f;
         TexMgr_SetTexture(&texts[0], "係員を呼んでください");
     } else {
-        x = lbl_806DA834;
+        x = 320.0f;
         TexMgr_SetAlign(&texts[0], 1);
         TexMgr_SetTexture(&texts[0], "Please call an attendant");
         TexMgr_ApplyAlign(&texts[0]);
     }
-    TexMgr_SetPos(&texts[0], x, lbl_806DA830);
+    TexMgr_SetPos(&texts[0], x, 200.0f);
     texts[1].font = 1;
     if (g_cardErrorAction == 5) {
         if (isJapanese() == 0) {
-            x = lbl_806DA838;
+            x = 212.0f;
             TexMgr_SetTexture(&texts[1], "カードがありません");
         } else {
-            x = lbl_806DA834;
+            x = 320.0f;
             TexMgr_SetAlign(&texts[1], 1);
             TexMgr_SetTexture(&texts[1], "CARD EMPTY");
             TexMgr_ApplyAlign(&texts[1]);
         }
-        TexMgr_SetPos(&texts[1], x, lbl_806DA83C);
+        TexMgr_SetPos(&texts[1], x, 260.0f);
     } else {
         if (isJapanese() == 0) {
-            x = lbl_806DA830;
+            x = 200.0f;
             TexMgr_SetTexture(&texts[1], "エラーコード：E%02d", g_cardErrorCode);
         } else {
-            x = lbl_806DA834;
+            x = 320.0f;
             TexMgr_SetAlign(&texts[1], 1);
             TexMgr_SetTexture(&texts[1], "ERROR CODE：E%02d", g_cardErrorCode);
             TexMgr_ApplyAlign(&texts[1]);
         }
-        TexMgr_SetPos(&texts[1], x, lbl_806DA83C);
+        TexMgr_SetPos(&texts[1], x, 260.0f);
     }
 }
 

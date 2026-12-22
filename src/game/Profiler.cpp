@@ -20,9 +20,9 @@ extern void OSReport(const char *msg, ...);
 extern BackupData g_backupData;
 extern char DebugTextOutput_bss_805960F0[0x2010];
 extern unsigned char g_profilerBuf[0x2004];
-extern unsigned short Profiler_bss_806D0FB8[4];
+extern unsigned short sDeadCounterB[4];
 /* Eight bytes; only the first word is ever written. */
-unsigned int DeadCounter_Set_ced48_data_806CED48[2] = { 7, 0 };
+unsigned int sDeadCounterA[2] = { 7, 0 };
 
 #pragma exceptions on
 void DebugTextOutput(int channel, const char *fmt, ...) {
@@ -54,7 +54,7 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
 #pragma exceptions off
 
 void DeadCounter_Set_ced48(unsigned int v) {
-    DeadCounter_Set_ced48_data_806CED48[0] = v;
+    sDeadCounterA[0] = v;
 }
 
 void Profiler_ResetWriteIndex(void) {
@@ -63,11 +63,11 @@ void Profiler_ResetWriteIndex(void) {
 
 void DeadCounter_SetIfPositive(int v) {
     if (v <= 0) return;
-    Profiler_bss_806D0FB8[0] = (unsigned short)v;
+    sDeadCounterB[0] = (unsigned short)v;
 }
 
 void DeadCounters_PostBootReset(void) {
-    Profiler_bss_806D0FB8[0] = 0x10;
+    sDeadCounterB[0] = 0x10;
     g_profilerBuf[0] = 0;
 }
 }
@@ -82,9 +82,9 @@ struct CleanupObject {
     ~CleanupObject() {}
 };
 
-CleanupObject Cleanup_DtorMinimal_bss_806D0FB0;
+CleanupObject sProfilerCleanup;
 
 /* Defined behind the object: that is their place in .bss and .sbss. */
 unsigned char g_profilerBuf[0x2004];
 char DebugTextOutput_bss_805960F0[0x2010];
-unsigned short Profiler_bss_806D0FB8[4];
+unsigned short sDeadCounterB[4];

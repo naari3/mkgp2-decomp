@@ -203,6 +203,11 @@ int CardReward_Pick(int a, int b) {
 // Shared reward tables: 0x804EC568..0x804EC754.
 // The category table is also read by the preceding picker TU.
 extern "C" {
+/* The picks of the last roll, -1 for none. */
+int g_cardRewardCommonItems = -1;
+int g_cardRewardRandomItem = -1;
+int g_cardRewardItem = -1;
+int g_cardRewardPicked = -1;
 int g_cardRewardRoundItems[32] = {
     115, 113, 60, 44, 62, 34, 155, 29,
     105, 64, 108, 82, 49, 150, 25, 48,
@@ -233,6 +238,17 @@ int data_804EC754_data_804EC71C[14] = {
     123, 124, 127, 128, 129, 126, 130, 131,
     132, 133, 134, 135, 94, 47
 };
+/* The pickers' own copy of the round items, then the lists they draw from. */
+static int sPickerRoundItems[32] = {
+    115, 113, 60, 44, 62, 34, 155, 29,
+    105, 64, 108, 82, 49, 150, 25, 48,
+    114, 109, 28, 89, 116, 110, 35, 85,
+    148, 147, 149, 153, 152, 157, 151, 154
+};
+ItemList g_rewardItemLists[2] = {
+    { sPickerRoundItems, 32 },
+    { data_804EC754_data_804EC71C, 14 }
+};
 }
 
 void CardReward_RollRandomItem(void) {
@@ -240,7 +256,7 @@ void CardReward_RollRandomItem(void) {
     void *cards[4] = {0, 0, 0, 0};
     cards[0] = buf;
     card_pack(&g_playerData, buf, 1);
-    lbl_806D02D8 = CardSnapshot_ResolveCommonItems(cards);
+    g_cardRewardCommonItems = CardSnapshot_ResolveCommonItems(cards);
     int result = -1;
     PlayerData *pd = &g_playerData;
     int list[4] = {0, 0, 0, 0};

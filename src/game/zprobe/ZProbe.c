@@ -1,6 +1,6 @@
 #include "game/types/ZProbe.h"
 
-extern ZProbe *g_zProbeList;
+ZProbe *g_zProbeList;
 extern void MemoryManager_TimedFree(void *p);
 
 ZProbe *__dt__6ZProbeFv(ZProbe *self, short flag) {

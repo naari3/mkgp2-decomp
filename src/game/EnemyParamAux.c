@@ -8,29 +8,28 @@
  */
 extern void *Alloc(int size);
 extern void MemoryManager_TimedFree(void *p);
-void *lbl_806D18C0;
+void *g_enemyParamAux;
 
 /* Constant getters of the enemy parameters. The slip scale (60, a percent)
  * scales the AI kart's drift slip in clEnemyRunInterface. */
-extern const float lbl_806DA2C8;
 extern char AI_CalcLapSpeedBonus_rodata_803A01C8[];
 
-float EnemyParam_GetSlipScalePercent(void) { return lbl_806DA2C8; }
+float EnemyParam_GetSlipScalePercent(void) { return 60.0f; }
 void *EnemyParam_GetKartSpeedScales(void) { return AI_CalcLapSpeedBonus_rodata_803A01C8; }
 int EnemyParam_GetStartPhaseSeconds(void) { return 4; }
 int PathFollower_GetCooldown2Seconds(void) { return 5; }
 int PathFollower_GetCooldownSeconds(void) { return 5; }
 
 void EnemyParam_ReleaseAux(void) {
-    if (lbl_806D18C0 != 0) {
-        MemoryManager_TimedFree(lbl_806D18C0);
+    if (g_enemyParamAux != 0) {
+        MemoryManager_TimedFree(g_enemyParamAux);
     }
-    lbl_806D18C0 = 0;
+    g_enemyParamAux = 0;
 }
 
 void *EnemyParam_GetAux(void) {
-    if (lbl_806D18C0 == 0) {
-        lbl_806D18C0 = Alloc(1);
+    if (g_enemyParamAux == 0) {
+        g_enemyParamAux = Alloc(1);
     }
-    return lbl_806D18C0;
+    return g_enemyParamAux;
 }

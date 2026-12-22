@@ -14,7 +14,7 @@
  * the rumble code also set lamp 1.
  *
  * CLBUTTONLAMP_CTOR: the inline constructor, for the unit that declares
- * DebugPrintf and the "clButtonLamp _ct\n" string lbl_8039FD04.
+ * DebugPrintf (clButtonLamp.cpp).
  */
 
 /* mode[] values */
@@ -49,7 +49,7 @@ struct clButtonLamp {
         out[0] = 0;
         out[1] = 0;
         status = 0;
-        DebugPrintf(lbl_8039FD04);
+        DebugPrintf("clButtonLamp _ct\n");
     }
 #endif
 };

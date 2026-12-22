@@ -90,7 +90,7 @@ extern void SoundChannels_ClearAll();
 void TexMgr_SetTexture(void *t, const char *fmt, ...);
 void TornadoEffect_SetFlagC0(void *e);
 extern void __construct_array();
-extern void __ct__10clNormal3DFPCci();
+extern void __ct__10clNormal3DFPCcUc();
 void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
 void SpriteHandle_ResetAll(void);
 void *SceneCache_AcquireNormal(void *spr, int phase);
@@ -149,7 +149,7 @@ void ReleaseResource(int id);
 void DestroyRumbleController(void);
 void ClSound_SetAttractMode(int a);
 class clCSSceneAttract;
-extern clCSSceneAttract *g_attractScene;
+clCSSceneAttract *g_attractScene;
 void InitRumbleController(int on);
 unsigned char PreloadResource(int id);
 void SetLocalPcbRole(int role);
@@ -546,8 +546,8 @@ void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, floa
 struct ObjListSetFull;
 ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 void *CardBrowseList_ctor(void *l);
-ListHead *dtor_80157850(ListHead *self, short flag);
-ListHead *dtor_801578C8(ListHead *self, short flag);
+ListHead *SprListC_dtor(ListHead *self, short flag);
+ListHead *SceneListA_dtor(ListHead *self, short flag);
 
 }
 
@@ -1625,8 +1625,8 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
 extern "C" void *CardBrowseList_ctor(void *l);
-extern "C" ListHead *dtor_80157850(ListHead *self, short flag);
-extern "C" ListHead *dtor_801578C8(ListHead *self, short flag);
+extern "C" ListHead *SprListC_dtor(ListHead *self, short flag);
+extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag);
 
 inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
@@ -1635,7 +1635,7 @@ inline void clCSSceneAttract::clTaskInterface::Update() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
 #pragma use_lmw_stmw on
-extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
+extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
             if (self != 0) {
@@ -1653,7 +1653,7 @@ extern "C" ListHead *dtor_801578C8(ListHead *self, short flag) {
     }
     return self;
 }
-extern "C" ListHead *dtor_80157850(ListHead *self, short flag) {
+extern "C" ListHead *SprListC_dtor(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
             if (self != 0) {
@@ -2533,9 +2533,9 @@ inline void clCSPartsNintendo::Draw() {
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     GXSetProjection(proj, 1);
-    Vec3f eye = *(const Vec3f *)kNintendoCamEye;
-    Vec3f up = *(const Vec3f *)kNintendoCamUp;
-    Vec3f target = *(const Vec3f *)kNintendoCamTarget;
+    Vec3f eye = kNintendoCamEye;
+    Vec3f up = kNintendoCamUp;
+    Vec3f target = kNintendoCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, 0);
     GXSetCurrentMtx(0);
@@ -2615,9 +2615,9 @@ inline void clCSPartsNamco::Draw() {
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, -23.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     GXSetProjection(proj, 1);
-    Vec3f eye = *(const Vec3f *)kNamcoCamEye;
-    Vec3f up = *(const Vec3f *)kNamcoCamUp;
-    Vec3f target = *(const Vec3f *)kNamcoCamTarget;
+    Vec3f eye = kNamcoCamEye;
+    Vec3f up = kNamcoCamUp;
+    Vec3f target = kNamcoCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, 0);
     GXSetCurrentMtx(0);
@@ -2760,9 +2760,9 @@ inline void clCSPartsRanking::Update() {
     Draw2D_Sprite(0, 320.0f, 45.0f, 0x865, 0);
     Draw2D_Sprite(0, 110.0f + slideL, 60.0f, course + 0x76C, 0);
     if (isJapanese() == 1) {
-        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "TIME ATTACK\201@RANKING");
+        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "TIME ATTACK　RANKING");
     } else {
-        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "\203^\203C\203\200\203A\203^\203b\203N\201@\203\211\203\223\203L\203\223\203O");
+        Draw2D_TextF1(0, 318.0f + slideR, 43.0f, "タイムアタック　ランキング");
     }
     Draw2D_Sprite(0, 320.0f + slideL, 137.0f, 0x76A, 0);
     Draw2D_Sprite(0, 144.0f + slideL, 127.0f, course * 2 + 0x750, 0);
@@ -2891,9 +2891,9 @@ extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, fl
     GXSetScissor(0, 0, 640, 480);
     C_MTXOrtho(proj, 0.0f, 480.0f, 0.0f, 640.0f, 0.0f, 100.0f);
     GXSetProjection(proj, 1);
-    Vec3f eye = *(const Vec3f *)kTitleCamEye;
-    Vec3f up = *(const Vec3f *)kTitleCamUp;
-    Vec3f target = *(const Vec3f *)kTitleCamTarget;
+    Vec3f eye = kTitleCamEye;
+    Vec3f up = kTitleCamUp;
+    Vec3f target = kTitleCamTarget;
     C_MTXLookAt(view, &eye, &up, &target);
     GXLoadPosMtxImm(view, 0);
     GXSetCurrentMtx(0);
@@ -4383,8 +4383,8 @@ clCSPartsExplain::clCSPartsExplain()
     cam = 0;
     lobjs = 0;
     scene = 0;
-    SoundDriver_GetOrCreate(kCoinSoundTable);
-    CoinSystem_Init(kCoinSoundTable, 2);
+    SoundDriver_GetOrCreate(kDemoCoinTable);
+    CoinSystem_Init(kDemoCoinTable, 2);
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();

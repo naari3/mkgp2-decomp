@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/HudPartMask.h"
 C_REGION_BEGIN
 /* Exact asm_fn implementation for the remaining RivalRun unit members. */
 /* Generated from the nine dtk auto_RivalRun_* target assembly fragments. */
@@ -663,9 +664,6 @@ extern void HSD_StateInvalidate(int);
 extern void *g_screenEffect;
 extern void *g_drawManager;
 extern void *g_itemBoxManager;
-extern unsigned int lbl_806DC190;
-extern unsigned int lbl_806DC1B0;
-extern unsigned int lbl_806DC1B8;
 
 /* --- function index (1 fns, .text 0x8013558C..0x80135734) ---
  * [  0] 0x8013558C size:0x1A8   global RivalRun_Draw
@@ -690,7 +688,7 @@ void clCGameRB::Draw() {
             KartItem_RenderPipelinedWithEffects(((RRRival *)rival)->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
-            HudManager_DrawMasked(hud, lbl_806DC190);
+            HudManager_DrawMasked(hud, g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
@@ -698,10 +696,10 @@ void clCGameRB::Draw() {
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 6);
-            HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+            HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
-        HudManager_DrawMasked(hud, lbl_806DC1B8);
+        HudManager_DrawMasked(hud, g_hudPartMask16);
         HudManager_DrawAll(hud);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7F);

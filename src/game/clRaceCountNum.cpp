@@ -6,8 +6,6 @@
 
 extern "C" {
 extern const int lbl_803C3E50[6] = {2846, 2846, 2847, 2848, 2849, 2850};
-extern int g_countdownPhase;
-extern int g_gameMode;
 void PreloadResource(int res);
 void ReleaseResource(int res);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);

@@ -2,6 +2,11 @@
 /* acLib reset handling. */
 #include "game/acLib_private.h"
 
+extern "C" {
+/* The banner (the original builds it from __DATE__ and __TIME__). */
+const char *g_acLibVersion = "\nacLib Ver.0.76 Build:Feb  6 2007 22:36:18\n";
+}
+
 extern "C" int acLibUpdateMedia(void) {
     ResetState *rs = Net_GetResetState();
     int reset = 0;
@@ -25,7 +30,7 @@ extern "C" int acLibUpdateMedia(void) {
         if (g_mediaConfig.onReset != 0 && g_mediaConfig.onReset(error) == 0) {
             return 0;
         }
-        sprintf(msg, lbl_803F13E4, rs->error);
+        sprintf(msg, "acLibUpdateMedia - Reset request has come.[Error %d]\n", rs->error);
         OSReport(msg);
         memset(info, 0, sizeof(info));
         if (rs->kind == 3) {
@@ -229,7 +234,7 @@ extern "C" int AcLib_Init(int a, int b, int c) {
         g_coinPulseTimers[i] = 0;
     }
     g_coinHistoryPos = 0;
-    if (acLib_tail_data_806D0A90 == 0) {
+    if (g_acLibVersion == 0) {
         return 1;
     }
     memset(&g_mediaConfig, 0, 0xC);

@@ -3,12 +3,12 @@
 
 #include "game/types/clCSModelInterface.h"
 
-struct Normal3D;
+struct clNormal3D;
 
 /* A 0x20-byte coloured 3D model (game/PreviewModel.c): the constructor loads
- * `resource` into a Normal3D; Draw renders it at (x, y) in (r, g, b, a). */
+ * `resource` into a clNormal3D; Draw renders it at (x, y) in (r, g, b, a). */
 struct clCSModel : clCSModelInterface {
-    Normal3D *model;
+    clNormal3D *model;
     float x, y;
     float r, g, b, a;
     clCSModel(void *resource, unsigned char flag);

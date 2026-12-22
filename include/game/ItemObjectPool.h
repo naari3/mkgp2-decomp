@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 extern ItemObjectManager g_itemObjectManager;
-extern int ItemObject_bss_806D14D0;
+extern int g_itemPoolCursor;
 void *memset(void *, int, size_t);
 void SpriteSlot_Destroy(SpriteSlot *slot);
 #ifdef __cplusplus
@@ -17,7 +17,7 @@ void SpriteSlot_Destroy(SpriteSlot *slot);
 
 static inline ItemObject *ItemPool_Alloc(void)
 {
-    int cursor = ItemObject_bss_806D14D0;
+    int cursor = g_itemPoolCursor;
     int i;
 
     for (i = 0; i < 256; i++) {
@@ -26,7 +26,7 @@ static inline ItemObject *ItemPool_Alloc(void)
             ItemObject *item = &g_itemObjectManager.slots[index];
 
             memset(item, 0, sizeof(*item));
-            ItemObject_bss_806D14D0 = index;
+            g_itemPoolCursor = index;
             item->inUse = 1;
             return item;
         }

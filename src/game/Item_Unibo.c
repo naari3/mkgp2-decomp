@@ -35,7 +35,6 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-extern F3 lbl_80332518;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -57,9 +56,6 @@ void Item_Tick_UniboAttached(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec v;
-    F3 tbl;
-    Vec sePos;
-    Vec sePos2;
     float m[4][4];
 
     switch (self->state) {
@@ -69,8 +65,12 @@ void Item_Tick_UniboAttached(ItemObject *self)
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         w->u14.f = 0.0f;
-        tbl = lbl_80332518;
-        w->u18.f = tbl.v[self->variant];
+        {
+            /* Starting yaw of each of the three spiny balls: 0, 120 and 240 degrees. */
+            F3 tbl = { { 0.0f, 2.0943947f, 4.1887894f } };
+
+            w->u18.f = tbl.v[self->variant];
+        }
         w->timers[0] = 600;
         w->timers[1] = 0;
         w->timers[2] = 0;
@@ -89,12 +89,14 @@ void Item_Tick_UniboAttached(ItemObject *self)
         if (w->seCh < 0) {
             w->seCh = SoundMgr_CountActiveSEInstances(0xCC);
             if (w->seCh >= 0) {
-                sePos = self->position;
+                Vec sePos = self->position;
+
                 SoundMgr_PlaySE_Positional(0xCC, &sePos, w->seCh);
             }
         } else {
-            sePos2 = self->position;
-            SoundMgr_PlaySE_WithChannel(0xCC, &sePos2, w->seCh);
+            Vec sePos = self->position;
+
+            SoundMgr_PlaySE_WithChannel(0xCC, &sePos, w->seCh);
         }
     }
     if (ItemCollision_Check(self) == 1 && w->driver != ItemTracker_GetTargetKart(self)) {
@@ -144,9 +146,6 @@ void Item_Tick_UniboAttached(ItemObject *self)
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern float lbl_806D6D28;
-extern float lbl_806D6D3C;
-extern float lbl_806D6D4C;
 
 void Item_Tick_Unibo(ItemObject *self)
 {
@@ -158,7 +157,7 @@ void Item_Tick_Unibo(ItemObject *self)
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, 0x84);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->sprite.alpha = lbl_806D6D28;
+        self->sprite.alpha = 0.0f;
         self->state = 1;
     case 1:
         break;
@@ -181,7 +180,7 @@ void Item_Tick_Unibo(ItemObject *self)
         }
         SpriteSlot_Container_Free(self);
     } else {
-        GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D6D3C, lbl_806D6D28, lbl_806D6D4C, self, 1);
+        GabyouItem_BuildLocalTransformFromHandJoint(5.0f, 0.0f, 0.5f, self, 1);
     }
 }
 

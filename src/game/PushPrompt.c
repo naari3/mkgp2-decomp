@@ -26,7 +26,6 @@ extern "C" void *__va_arg(va_list v_list, int type);
 extern "C" {
 extern char __vt__17clCSPartsInerface[];
 extern char __vt__18clCSPartsMsgWindow[];
-extern const TextBuf PushPrompt_rodata_803607A8 = { {0} };
 extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void Draw2D_TextF1ScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, const char *text, ...);
@@ -74,7 +73,7 @@ void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float 
 
 void clCSPartsMsgWindow::Print(float x, float y, float w, float h, float r, float g, float b, float a, const char *fmt, ...) {
     va_list args;
-    TextBuf buf = PushPrompt_rodata_803607A8;
+    TextBuf buf = {{0}};
     va_start(args, fmt);
     vsprintf(buf.c, fmt, args);
     Draw2D_TextF1ScaledRGBA((void *)obj, x * sx + px, y * sy + py, w * sy, h * sy, r, g, b, a * fade, buf.c);

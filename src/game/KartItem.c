@@ -18,7 +18,7 @@ struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28
 struct HUD16 { unsigned char pad00[8]; float x,y; HUD16(); };
 struct HUD12 { unsigned char opaque[12]; HUD12(); };
 struct HUD36 { unsigned char opaque[36]; HUD36(); };
-#include "game/types/Normal3D.h"
+#include "game/types/clNormal3D.h"
 #include "game/types/EffectBus.h"
 #include "game/types/TireFX.h"
 #include "game/types/ItemUseStats.h"
@@ -1963,7 +1963,7 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 typedef struct KartDriverView KartDriverView;
-/* The C view of KartDriver (game/types/KartDriver.h). Its Normal3D, Accessory,
+/* The C view of KartDriver (game/types/KartDriver.h). Its clNormal3D, Accessory,
  * EffectState, ItemUseStats and TireFX pointers are void * here: those are C++
  * types the later C++ part defines, and a tag first declared in C mode cannot
  * be defined there. */
@@ -3209,10 +3209,10 @@ CharacterEntry *GetCharacterDataEntry(int);
 void *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
 int RaceSlot_SetDriverPtr(int,KartDriver*);
-void *ResolveJointByName(Normal3D*,const char*);
+void *ResolveJointByName(clNormal3D*,const char*);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 void SceneRender_CmdB_8aa20(void*,void*);
-int clNormal3D_SetScale(Normal3D*,float,Normal3D*,float,float,float);
+int clNormal3D_SetScale(clNormal3D*,float,clNormal3D*,float,float,float);
 }
 extern "C"{
 extern int g_kartStartSlot; extern void *g_raceCamera;
@@ -3242,10 +3242,10 @@ int heap=HeapStats_DumpForTag("driver",0);
 KartModelFiles *model=GetKartModelNameEntry(characterId,mode);
 CharacterEntry *character=GetCharacterDataEntry(characterId);
 self->slot=id; self->chara=characterId;
-self->model=new Normal3D((void *)model->full,0);
-self->driver=new Normal3D((void *)character->file,0);
-self->animation=new Normal3D((void *)character->anim,0);
-self->other=new Normal3D((void *)character->other,0);
+self->model=new clNormal3D((const char *)model->full,0);
+self->driver=new clNormal3D((const char *)character->file,0);
+self->animation=new clNormal3D((const char *)character->anim,0);
+self->other=new clNormal3D((const char *)character->other,0);
 self->rank=slot; self->raceSlot=slot;
 if (!self->model || !self->driver || !self->animation || !self->other) return 0;
 RaceSlot_SetDriverPtr(self->raceSlot,self);
@@ -3256,7 +3256,7 @@ Object_BindMatrixSource(self->model,(float (*)[4])matrix,0);
 Object_BindMatrixSource(self->driver,(float (*)[4])matrix,0);
 Object_DriveAnimAndSkin(self->driver,0.0f,1.0f,0);
 for (int i=0;i<49;++i) {
-if (i==0) self->parts[i]=new Normal3D((void *)character->motion[i],0);
+if (i==0) self->parts[i]=new clNormal3D((const char *)character->motion[i],0);
 else self->parts[i]=0;
 }
 self->freezeAnim=1;
@@ -3312,7 +3312,7 @@ else self->barJoint=0;
 self->bouncePhase=0.0f;
 if (self->chara==3) {
 self->ponytailJoint=ResolveJointByName(self->driver,sPeachPonytailJoint);
-self->ponytail=new Normal3D((void *)sPeachPonytailModel,0);
+self->ponytail=new clNormal3D((const char *)sPeachPonytailModel,0);
 clNormal3D_SetScale(self->ponytail,0.0f,0,1.0f,0.0f,30.0f);
 } else { self->ponytailJoint=0; self->ponytail=0; }
 if (self->headHappyJoint) JObj_Hide(self->driver,self->headHappyJoint,0x10);
@@ -3322,7 +3322,7 @@ self->engineRestY=KartDriver_GetJointByIdx(self,8)->value;
 self->bodyRestY=KartDriver_GetJointByIdx(self,9)->value;
 self->sway=1.0f; self->swayPhase=0.0f;
 if (g_raceCamera) {
-self->shadow=new Normal3D((void *)(*(const char * (*)[])&mario_shadow_dat)[characterId],0);
+self->shadow=new clNormal3D((const char *)(*(const char * (*)[])&mario_shadow_dat)[characterId],0);
 void *camera=g_raceCamera;
 SceneRender_CmdB_8aa20(camera,Archive_GetRootJObj(self->shadow));
 } else self->shadow=0;
@@ -3340,7 +3340,7 @@ return 1;
 #define shadowFar ((const char **)mario_sp_shadow_dat)
 #define overrideTbl ((const char *(*)[4])mario_b_handle_dat)
 #define specialEntries ((CharacterEntry *)s_specialCharacterEntries)
-static inline Normal3D *LoadNormal(const char **resource) { return new Normal3D((void *)*resource,0); }
+static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, 0.0f, 0);
 }
@@ -3358,15 +3358,15 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
         character=GetCharacterDataEntry(characterId);
     }
     self->slot=id; self->chara=characterId;
-    self->model=new Normal3D((void *)model->full,0);
-    self->driver=new Normal3D((void *)character->file,0);
-    self->animation=new Normal3D((void *)character->anim,0);
-    self->other=new Normal3D((void *)character->other,0);
+    self->model=new clNormal3D((const char *)model->full,0);
+    self->driver=new clNormal3D((const char *)character->file,0);
+    self->animation=new clNormal3D((const char *)character->anim,0);
+    self->other=new clNormal3D((const char *)character->other,0);
     self->driver_29C=new Accessory(self);
     self->a22C=a8; self->rank=slot; self->raceSlot=slot; self->a24C=0;
     if (!self->model || !self->driver || !self->animation || !self->other) return 0;
     if (mode==2 || mode==3) { self->lodMid=0; self->lodFar=0; }
-    else { self->lodMid=new Normal3D((void *)model->mid,0); self->lodFar=new Normal3D((void *)model->low,0); }
+    else { self->lodMid=new clNormal3D((const char *)model->mid,0); self->lodFar=new clNormal3D((const char *)model->low,0); }
     RaceSlot_SetDriverPtr(self->raceSlot,self);
     if ((int)(unsigned long)self->raceSlot==g_kartStartSlot) self->localPlayer=1; else self->localPlayer=0;
     self->matrixSource=matrix;
@@ -3376,14 +3376,14 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     Object_DriveAnimAndSkin(self->driver, 0.0f, 1.0f, 0);
     for (int i=0;i<49;++i) {
         if (g_cupId!=11) {
-            if (character->motion[i]) self->parts[i]=new Normal3D((void *)character->motion[i],0);
+            if (character->motion[i]) self->parts[i]=new clNormal3D((const char *)character->motion[i],0);
             else self->parts[i]=0;
         } else {
-            if (i==0) self->parts[i]=new Normal3D((void *)overrideTbl[characterId][0],0);
-            else if (i==5) self->parts[i]=new Normal3D((void *)overrideTbl[characterId][1],0);
-            else if (i==10) self->parts[i]=new Normal3D((void *)overrideTbl[characterId][2],0);
-            else if (i==15) self->parts[i]=new Normal3D((void *)overrideTbl[characterId][3],0);
-            else if (character->motion[i]) self->parts[i]=new Normal3D((void *)character->motion[i],0);
+            if (i==0) self->parts[i]=new clNormal3D((const char *)overrideTbl[characterId][0],0);
+            else if (i==5) self->parts[i]=new clNormal3D((const char *)overrideTbl[characterId][1],0);
+            else if (i==10) self->parts[i]=new clNormal3D((const char *)overrideTbl[characterId][2],0);
+            else if (i==15) self->parts[i]=new clNormal3D((const char *)overrideTbl[characterId][3],0);
+            else if (character->motion[i]) self->parts[i]=new clNormal3D((const char *)character->motion[i],0);
             else self->parts[i]=0;
         }
     }
@@ -3450,7 +3450,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->bouncePhase=0.0f;
     if (self->chara==3) {
         self->ponytailJoint=ResolveJointByName(self->driver,sPeachPonytailJoint);
-        self->ponytail=new Normal3D((void *)sPeachPonytailModel,0);
+        self->ponytail=new clNormal3D((const char *)sPeachPonytailModel,0);
         clNormal3D_SetScale(self->ponytail,0.0f,0,1.0f,0.0f,30.0f);
     } else { self->ponytailJoint=0; self->ponytail=0; }
     if (self->headHappyJoint) JObj_Hide(self->driver,self->headHappyJoint,0x10);
@@ -3460,12 +3460,12 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,void 
     self->bodyRestY=KartDriver_GetJointByIdx(self,9)->value;
     self->sway=1.0f; self->swayPhase=0.0f;
     if (g_raceCamera) {
-        if (mode==2 || mode==3) self->shadow=new Normal3D((void *)shadowFar[characterId],0);
-        else self->shadow=new Normal3D((void *)shadowNear[characterId],0);
+        if (mode==2 || mode==3) self->shadow=new clNormal3D((const char *)shadowFar[characterId],0);
+        else self->shadow=new clNormal3D((const char *)shadowNear[characterId],0);
         void *camera=g_raceCamera;
         SceneRender_CmdB_8aa20(camera,Archive_GetRootJObj(self->shadow));
     } else self->shadow=0;
-    self->accessory=new Normal3D((void *)lbl_802EAD0C,0);
+    self->accessory=new clNormal3D((const char *)lbl_802EAD0C,0);
     if (self->accessory) {
         self->showAccessory=0; self->a178=0;
         self->bazookaItemJoint=ResolveJointByName(self->accessory,lbl_802EAD20);

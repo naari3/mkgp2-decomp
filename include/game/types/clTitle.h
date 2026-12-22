@@ -14,7 +14,7 @@ struct clTitle : clJobRunner {
     }
     virtual void Draw()
     {
-        DEMOPuts(10, 10, 0, lbl_80328DC8);
+        DEMOPuts(10, 10, 0, "SeqTitle");
     }
     int counter;
     clTitle() : counter(0) {}

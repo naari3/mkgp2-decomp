@@ -34,7 +34,6 @@ struct MediaRequestSlot {
 };
 
 extern "C" {
-extern const char lbl_803F13E4[];
 ResetState *Net_GetResetState(void);
 int sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
@@ -70,7 +69,7 @@ extern unsigned int g_coinPulseTimers[32];
 extern MediaRequestSlot g_mediaRequestSlot;
 extern int g_acLibCoinInputDisabled;
 extern int g_coinHistoryPos;
-extern void *acLib_tail_data_806D0A90;
+extern const char *g_acLibVersion;
 int AmSys_Init(int a, int b, int c);
 int AmJvs_InitStep(void);
 void AmCoin_SetChuteModes(int a, int b);

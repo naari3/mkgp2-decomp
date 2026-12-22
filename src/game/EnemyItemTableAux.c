@@ -8,18 +8,18 @@
  */
 extern void *Alloc(int size);
 extern void MemoryManager_TimedFree(void *p);
-void *lbl_806D1890;
+void *g_enemyItemTableAux;
 
 void EnemyItemTable_ReleaseAux(void) {
-    if (lbl_806D1890 != 0) {
-        MemoryManager_TimedFree(lbl_806D1890);
+    if (g_enemyItemTableAux != 0) {
+        MemoryManager_TimedFree(g_enemyItemTableAux);
     }
-    lbl_806D1890 = 0;
+    g_enemyItemTableAux = 0;
 }
 
 void *EnemyItemTable_GetAux(void) {
-    if (lbl_806D1890 == 0) {
-        lbl_806D1890 = Alloc(1);
+    if (g_enemyItemTableAux == 0) {
+        g_enemyItemTableAux = Alloc(1);
     }
-    return lbl_806D1890;
+    return g_enemyItemTableAux;
 }

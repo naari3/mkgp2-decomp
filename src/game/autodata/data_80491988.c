@@ -58,7 +58,7 @@ extern char lbl_80377F70[];
 extern char lbl_80377F84[];
 extern char lbl_80377F98[];
 extern char data_80491988_data_806CFBA8[];
-extern char data_80491988_data_806CFBB0[];
+extern char __RTTI__11clMRAirShip[];
 extern char data_80491988_data_806CFBB8[];
 extern char __RTTI__14clMRLightHouse[];
 extern char data_80491988_data_806CFBC8[];

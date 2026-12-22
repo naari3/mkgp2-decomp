@@ -73,34 +73,34 @@ const float lbl_806D9980[2] = {
 const char lbl_806D9988[] = " ";
 /* text only: a string pool (strings back to back, the code points into it) */
 const char lbl_806D998C[8] =
-    "%d00\211~";
+    "%d00円";
 /* Shift-JIS text */
-const char lbl_806D9994[8] = "\215\354\202\351";
+const char lbl_806D9994[8] = "作る";
 /* Shift-JIS text */
-const char lbl_806D999C[8] = "\202\267\202\351";
+const char lbl_806D999C[8] = "する";
 const lbl_806D99A4_Pool lbl_806D99A4 = {
-    "\202\265\202\310\202\242"
+    "しない"
 };
 const char lbl_806D99AC[] = "Please";
 const lbl_806D99B4_Pool lbl_806D99B4 = {
-    "\203}\203\212\203I"
+    "マリオ"
 };
 const lbl_806D99BC_Pool lbl_806D99BC = {
-    "\203\217\203\212\203I"
+    "ワリオ"
 };
 const lbl_806D99C4_Pool lbl_806D99C4 = {
-    "\203s\201[\203`"
+    "ピーチ"
 };
 const lbl_806D99CC_Pool lbl_806D99CC = {
-    "\203N\203b\203p"
+    "クッパ"
 };
 /* Shift-JIS text */
-const char lbl_806D99D4[8] = "\202c\202j";
+const char lbl_806D99D4[8] = "ＤＫ";
 const lbl_806D99DC_Pool lbl_806D99DC = {
-    "\202o\202`\202b"
+    "ＰＡＣ"
 };
 const lbl_806D99E4_Pool lbl_806D99E4 = {
-    "\202q\202d\202c"
+    "ＲＥＤ"
 };
 unsigned short * const lbl_806D99EC = (unsigned short *)&lbl_80399F28;
 unsigned short * const lbl_806D99F0 = (unsigned short *)&lbl_80399FA0;

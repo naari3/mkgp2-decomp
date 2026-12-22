@@ -1,5 +1,6 @@
 
 #include "game/types/size_t.h"
+#include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/singleton.h"
@@ -131,9 +132,6 @@ extern VObj *g_screenEffect;
 extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern const float lbl_806D7048;
-extern unsigned int lbl_806DC190;
-extern unsigned int lbl_806DC1B0;
-extern unsigned int lbl_806DC1B8;
 extern const float lbl_806D7054;
 extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
@@ -155,7 +153,7 @@ extern void HUD_Init();
 extern void CourseEnvironment_Ctor();
 extern void WeatherSystem_Init();
 extern void __construct_array();
-extern void __ct__10clNormal3DFPCci();
+extern void __ct__10clNormal3DFPCcUc();
 extern unsigned int lbl_806D7060;
 extern unsigned int ResCtrl_Init[];
 extern unsigned int __vt__7clCGame[];
@@ -428,10 +426,7 @@ static const char s_kiraFile[16] = "k_kira13.dat";
 #include "game/types/clShadow.h"
 #include "game/types/CarObject.h"
 static inline int GetChara() { return g_characterId; }
-struct PlayerCar : CarObject {
-    PlayerCar(const float *x, const float *z, int chara)
-        : CarObject(GetDisplayBufferIndex(), chara, *x, *z, GetCourseStartYaw(), 0, 0, 1, 1, 0, 0) {}
-};
+#include "game/types/PlayerCar.h"
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWater.h"
@@ -666,7 +661,7 @@ clCGameDK::clCGameDK() {
     lbl_806D12BC = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, 0, &z);
-    car = new PlayerCar(&x, &z, GetChara());
+    car = new PlayerCar(&x, &z, GetChara(), 0, 1);
     {
         KartDriver *r = CarObject_GetRenderObj(car);
         r->visible_238 = 1;
@@ -961,11 +956,11 @@ void clCGameDK::Draw()
         Subsystem36c_DispatchPass4_Timed(input);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
-        HudManager_DrawMasked(hud, lbl_806DC1B0 | lbl_806DC190);
+        HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
         SpriteHandle_DrawSingleLayer(1);
         scene->Render();
     }
-    HudManager_DrawMasked(hud, lbl_806DC1B8);
+    HudManager_DrawMasked(hud, g_hudPartMask16);
     HudManager_DrawAll(hud);
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);

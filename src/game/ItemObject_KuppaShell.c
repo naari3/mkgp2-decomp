@@ -270,8 +270,8 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
  * it left the flying state: tether back to the kart, break into a shell
  * pile, or keep rolling while it fades out. */
 
-extern const char lbl_8032F548[];
-extern const char lbl_8032F564[];
+static const char sKouraNullJoint[] = "it_n_01_k_koura_null_joint";
+static const char sKowareJoint[] = "it_n_01_koware_joint";
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
@@ -349,8 +349,8 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
     switch (self->state) {
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, 0x45);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_8032F548, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_8032F564, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, sKouraNullJoint, 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, sKowareJoint, 0x10, 1);
         self->hitPriority = 4;
         self->hitState = 0;
         self->state = 1;

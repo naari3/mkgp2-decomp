@@ -454,10 +454,9 @@ values written as numbers of that type (MWCC output unchanged):
 
 - `lbl_806D97E8`: `const short[3]`.
 - twelve one-entry sprite resource lists passed to `SpriteGroup_CreateOrInit`
-  (`int *resource`), e.g. `ResultFx_data_806CF688`: `int[1]`.
-- twelve float-and-count records in autodata/rodata_80355078.c
-  (`lbl_803551C8`.., `NokoNokoChallenge_GetCoinDivisor_rodata_80355630`..):
-  `Rodata80355078_FloatInt`; two five-word records there: `Rodata80355078_Row5`.
+  (`int *resource`), e.g. `sResultFxGroup0Id`: `int[1]`.
+- twelve float-and-count records in MiniGame.c (`g_mgCardDK`, `g_mgCourseDK`):
+  `MiniGameDKParams`; the five-word records there: `MiniGameKPParams`.
 - `EndingIntroSpriteIds`: `const int[6]`.
 
 `python3 tools/port_abi/data_width.py --content` finds them: definitions with a
@@ -717,7 +716,7 @@ difference in the object file; main.dol is the same).
 Left as they are, with the reason:
 
 - Floats and whole numbers stored in `void *` tables (most of the hits in
-  autodata/rodata_80383CF8.c): a word is a word on both machines.
+  autodata/rodata_80383CF8.c, now src/game/KartParamSets.c): a word is a word on both machines.
 - `main_rodata_80328C94` (scene table, third word 0x10000 / 0x1000000),
   `RaceScene_GetPerspFovyForCup_data_8040B7AC` (0x01000000 in 7-word rows),
   `lbl_8041FF60` / `lbl_804203B4` (0xB0000): no C reader of those words, so the
@@ -828,9 +827,9 @@ Changed, all byte-identical under MWCC:
   written as `(void *)TEXT_WORD(kind, variant, 0xFF, 0xFF)`; the terminator
   word stays `0xFFFFFFFF` and the CourseZone `int` kinds stay plain numbers.
   All of them are still writable data.
-- `src/game/autodata/data_8041EEC0.c`: shell pile configuration blocks
-  (readers `ShellPile_Spawn.c`, `ShellPilePiece_Tick.c` take a name string at
-  +1 and bytes at +0x80..0x82): 12 words to `TEXT_WORD`.
+- Shell pile configuration blocks (ex `src/game/autodata/data_8041EEC0.c`):
+  now typed `ShellPilePieceDef` / `ShellPileConfig` statics in
+  `src/game/ShellPile.c`, read by name, so nothing is word-packed any more.
 - `JointTracks_rodata_803EB3DC`, `DNStartDino_tail_rodata_803D6850`: nine
   track pointers followed by six inline keys. The key frames are 16-bit, so
   they use the new `HALF_WORDS(a, b)` in `include/game/types/text_word.h`

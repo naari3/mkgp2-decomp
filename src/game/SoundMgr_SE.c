@@ -49,7 +49,7 @@ typedef unsigned int u32;
 
 #include "game/types/CameraView.h"
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 extern void SoundMgr_PlaySE(u32 se);
 #ifdef __MWERKS__
@@ -85,7 +85,7 @@ void SoundMgr_PlaySE_Positional(u32 se, Vec pos, int ch)
     }
     SoundMgr_PlaySE(se);
 
-    Mtx44_TransformVec3(&local, lbl_805DF3D0.view, pos);
+    Mtx44_TransformVec3(&local, g_drawEffectCamera.view, pos);
 
     volume = 127.0f - 127.0f * ((Vec3_Magnitude_Wrapper(&local) - 400.0f) / 400.0f);
     if (volume < 0.0f) {

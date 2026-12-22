@@ -8,14 +8,14 @@ extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetPos(int h, float x, float y);
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int FLOAT_806cf25c;
+extern float g_tachometer_maxSpeedRef;
 extern unsigned int g_tachometer_offsetX;
 extern unsigned int g_tachometer_offsetY;
 extern unsigned int g_tachometer_slideX;
 extern int g_gameMode;
 extern unsigned int g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
-extern unsigned char Tachometer_bss_806D1459;
+extern unsigned char g_tachUnit;
 extern const float lbl_806D4E48;
 extern const float lbl_806D4E4C;
 extern const float lbl_806D4E50;
@@ -24,20 +24,20 @@ extern const float lbl_806D4E58;
 extern const float lbl_806D4E5C;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
-extern unsigned int g_tachGlyphRes[];
+extern int g_tachGlyphRes[38][2];
 extern unsigned int g_tachSprites[];
 
 /* --- function index (1 fns, .text 0x800AB324..0x800AB6BC) ---
  * [  0] 0x800AB324 size:0x398   global Tachometer_RenderDigits
  */
 
-#define TACH_UNIT (*(unsigned char *)&Tachometer_bss_806D1459) /* 1 = raw, else scaled */
+#define TACH_UNIT g_tachUnit /* 1 = raw, else scaled */
 
 static inline int Tach_GlyphRes(int glyph) {
     if (glyph < 0 || glyph >= 38) {
         return 0;
     }
-    return ((int (*)[2])g_tachGlyphRes)[glyph][TACH_UNIT];
+    return g_tachGlyphRes[glyph][TACH_UNIT];
 }
 
 #pragma exceptions on
@@ -89,7 +89,7 @@ int Tachometer_RenderDigits(void) {
                     lbl_806D4E5C + TACH_F(g_tachometer_offsetY));
         SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
         for (i = 0; i < 5; i++) {
-            SpriteHandle_SetScale(g_tachSprites[i], TACH_F(FLOAT_806cf25c), TACH_F(FLOAT_806cf25c));
+            SpriteHandle_SetScale(g_tachSprites[i], g_tachometer_maxSpeedRef, g_tachometer_maxSpeedRef);
             SpriteHandle_RecomputeCull(g_tachSprites[i]);
         }
     }

@@ -11,21 +11,15 @@
 #include "game/types/clDNStartCamera.h"
 
 extern "C" {
-extern const char lbl_803C36A8[] = "challenge_demo_dn.dat";
-extern const char lbl_803C36C0[] = "DN_stadium_waluigi_null_joint";
-extern const char lbl_803C36E0[] = "DNA_waluigi_tv.dat";
-extern const char lbl_803C36F4[] = "DNA_audience_all.dat";
-extern const char lbl_803C370C[] = "DNA_dino_f.dat";
-extern const char lbl_803C371C[] = "DNA_dino_as.dat";
-extern const char lbl_803C372C[] = "DNA_dino_a_walk.dat";
-extern const char lbl_803C3740[] = "DNA_spotlight_a.dat";
-extern const char lbl_803C3754[] = "DNA_dino_b.dat";
-extern const char lbl_803C3764[] = "DNA_airship_as.dat";
-extern const char lbl_803C3778[] = "DNA_startgate_challenge.dat";
-const char *g_demoDNStadiumModels[9] = {lbl_803C36E0, lbl_803C36F4, lbl_803C370C, lbl_803C371C, lbl_803C372C, lbl_803C3740, lbl_803C3754, lbl_803C3764, lbl_803C3778};
-extern const char *g_demoDNDatName;
-extern const char *g_demoDNWaluigiJointName;
-
+/* The demo scene's model file and the joint the Waluigi TV hangs from. */
+const char *g_demoDNDatName = "challenge_demo_dn.dat";
+const char *g_demoDNWaluigiJointName = "DN_stadium_waluigi_null_joint";
+/* The stadium props loaded with the scene. */
+const char *g_demoDNStadiumModels[9] = {
+    "DNA_waluigi_tv.dat", "DNA_audience_all.dat", "DNA_dino_f.dat",
+    "DNA_dino_as.dat", "DNA_dino_a_walk.dat", "DNA_spotlight_a.dat",
+    "DNA_dino_b.dat", "DNA_airship_as.dat", "DNA_startgate_challenge.dat",
+};
 }
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {

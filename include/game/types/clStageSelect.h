@@ -13,7 +13,7 @@ struct clStageSelect : clJobRunner {
     }
     virtual void Draw()
     {
-        DEMOPuts(10, 10, 0, lbl_80328DB8);
+        DEMOPuts(10, 10, 0, "SeqStageSelect");
     }
     int counter;
     clStageSelect() : counter(0) {}

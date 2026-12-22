@@ -59,7 +59,7 @@ void HSD_CObjSetInterest(void *cobj, SRVec3 *interest);
 void HSD_CObjGetEyePosition(void *cobj, SRVec3 *out);
 void HSD_CObjGetUpVector(void *cobj, SRVec3 *out);
 void HSD_StartRender(int pass);
-void fn_802D47E8(void);
+void HSD_EndRender(void);
 void HSD_MtxGetTranslate(void *mtx, SRVec3 *out);
 void HSD_ShadowInit(HSD_Shadow *shadow);
 void HSD_ShadowStartRender(HSD_Shadow *shadow);
@@ -181,7 +181,7 @@ void clShadow::Render() {
     HSD_ShadowInit(m_shadow);
     HSD_ShadowStartRender(m_shadow);
     HSD_ShadowEndRender(m_shadow);
-    fn_802D47E8();
+    HSD_EndRender();
 }
 
 

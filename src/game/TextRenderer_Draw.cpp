@@ -1,4 +1,5 @@
 #include "game/TextDraw801F.h"
+#include "game/GlyphTable.h"
 
 extern "C" void TextRenderer_Draw(void *, TextManager *manager, int layer) {
     struct {

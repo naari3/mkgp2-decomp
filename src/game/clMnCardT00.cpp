@@ -7,16 +7,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/FlowScene.h"
 #include "game/types/clMnSetting.h"
-extern "C" const int lbl_803BFF40[];
-struct clMnCardT00 : clMnCardT0Interface {
-    clMnCardT00(int arg) : clMnCardT0Interface(arg), kind(2), retries(0), reading(0), flash(0) {
-        state = 0; subState = 0; timer = lbl_803BFF40[0] + 1;
-    }
-    virtual ~clMnCardT00();
-    virtual void Finish(); virtual void Update(); virtual void Draw();
-    void PrintCard(); void CleanCard();
-    int kind, retries; unsigned char reading; char pad31[3]; int flash;
-};
+#include "game/types/clMnCardT00.h"
 extern "C" {
 extern unsigned char g_yesNoHideButtonText;
 void YesNo_Open(int, int);
@@ -40,7 +31,7 @@ unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
 void UiSE_CountdownTick(int);
 extern const int lbl_806DA860;
-extern const int lbl_803BFF54[];
+extern const int g_cardMenuRetryTimeouts[];
 extern PlayerData g_playerData;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
@@ -96,7 +87,7 @@ void clMnCardT00::CleanCard() {
         } else if (!busy) {
             if (this->retries < 1) {
                 this->retries++;
-                this->timer = lbl_803BFF54[0] + 1;
+                this->timer = g_cardMenuRetryTimeouts[0] + 1;
             }
             UiSE_Decide2();
             YesNo_SetPromptActive(1);
@@ -251,7 +242,7 @@ void clMnCardT00::PrintCard() {
         break;
     case 5:
         if (MsgPopup_GetCurrent() == -1) {
-            this->timer = lbl_803BFF54[0] + 1;
+            this->timer = g_cardMenuRetryTimeouts[0] + 1;
             YesNo_ShowButtonText(1);
             card_send_cleaning_cmd_init();
             this->reading = 0;

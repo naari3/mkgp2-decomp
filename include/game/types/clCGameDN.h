@@ -14,7 +14,7 @@ struct LakituStart;
 struct CourseEnvironment;
 struct clCamera;
 struct ChallengeGoalCamera;
-struct ItemSlot;
+struct ItemSelectChildSprite;
 struct clShadow;
 struct HSD_LObj;
 struct HUD;
@@ -34,10 +34,7 @@ struct JDCamera {
     JDCamera(void *s);
 };
 
-struct GoalLinePair {
-    Vec3 fwd[2];
-    Vec3 rev[2];
-};
+#include "game/types/GoalLinePair.h"
 
 /* A line across the course; normal points the way the kart must cross. */
 struct GoalLine {
@@ -89,7 +86,7 @@ struct clCGameDN : clCGame {
     CourseEnvironment *env;
     clCamera *scene;
     ChallengeGoalCamera *goalCam;
-    ItemSlot *itemSlot;
+    struct ItemSelectChildSprite *itemSlot;
     clShadow *shadow;
     HSD_LObj *lights;
     HUD *hud;

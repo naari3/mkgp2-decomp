@@ -15,14 +15,11 @@ struct clRsContinue00 : clSceneInterface {
     clRsContinue00();
 };
 
-struct SceneRoleResult { unsigned char pad00[0x24]; int value; };
 struct ItemDisplay;
 struct RankLog;
 extern "C" {
-extern unsigned char lbl_806D0988[8], lbl_806D0980[8];
 extern RankLog *g_rankLog;
 extern unsigned char g_continueChosen;
-SceneRoleResult *__dynamic_cast(void *, int, void *, void *, int);
 ItemDisplay *ItemDisplay_GetOrCreate();
 void ItemDisplay_Hide(ItemDisplay *);
 void TitleStats_ResetRaceStagingState(RankLog *);
@@ -72,7 +69,7 @@ void clRsContinue00::Update() {
     if (!done) {
         clMnTaskInterface *task = MnTaskManager_Find(list.p, 0);
         if (task) {
-            result = __dynamic_cast(task, 0, lbl_806D0988, lbl_806D0980, 0)->value;
+            result = dynamic_cast<clMnCardT0Interface *>(task)->cursor;
         } else {
             ItemDisplay_Hide(ItemDisplay_GetOrCreate());
             missing = 1;

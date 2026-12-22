@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/HudPartMask.h"
 C_REGION_BEGIN
 /* BtMode_RenderFrame (0x800A28D4): battle-mode counterpart of
  * RaceScene_RenderFrame. Draws the scene while battle mode is active: the
@@ -36,21 +37,6 @@ extern void *g_taSound;
 extern void *g_drawManager;
 extern void *g_itemBoxManager;
 extern void *g_screenEffect;
-extern unsigned int lbl_806DC17C;
-extern unsigned int lbl_806DC180;
-extern unsigned int lbl_806DC184;
-extern unsigned int lbl_806DC188;
-extern unsigned int lbl_806DC18C;
-extern unsigned int lbl_806DC190;
-extern unsigned int lbl_806DC194;
-extern unsigned int lbl_806DC198;
-extern unsigned int lbl_806DC19C;
-extern unsigned int lbl_806DC1A0;
-extern unsigned int lbl_806DC1A4;
-extern unsigned int lbl_806DC1AC;
-extern unsigned int lbl_806DC1B0;
-extern unsigned int lbl_806DC1B4;
-extern unsigned int lbl_806DC1B8;
 
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
@@ -61,7 +47,7 @@ void KartItem_RenderPipelinedWithEffects(void *car, int flag);
 unsigned char IsRaceStarted(void);
 void *CarObject_GetRenderObj(void *car);
 ISESlotOwner *KartItem_GetCurrentISESlot(void *obj);
-void Stub_NoOp_80030aec(SceneCamera *cam);
+void clCamera_DebugDraw(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -69,7 +55,7 @@ void LapBannerScene_RenderIfActive(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
-void NoopRenderHook_Pending_80064d28(void);
+void SoundDirection_DebugDraw(void);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void CoinRows_DrawTimed(void);
@@ -133,14 +119,14 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
                 }
                 KartItem_RenderPipelinedWithEffects(g_taGhostCar, 0);
             }
-            Stub_NoOp_80030aec(self->camera);
+            clCamera_DebugDraw(self->camera);
             Object_RenderJObjIfWithinRange(self->object);
             Jyugemu_Flag_Render(self->jyugemuFlag);
             Jyugemu_ReverseFlag_Render(self->jyugemuReverse);
             LapBannerScene_RenderIfActive(self->lapBanner);
             CourseEnvironment_RenderObjects_Timed(self->environment);
             Subsystem36c_DispatchPass2_Timed(self->environment);
-            NoopRenderHook_Pending_80064d28();
+            SoundDirection_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             CoinRows_DrawTimed();
@@ -149,12 +135,12 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
             clDrawMan_Buckets_Dispatch(DrawMan());
             Subsystem36c_DispatchPass4_Timed(self->environment);
             TransitionEffect_RenderPass(Transition(), 5);
-            HudManager_DrawMasked(self->hud, lbl_806DC190 | lbl_806DC188 | lbl_806DC18C | lbl_806DC184 | lbl_806DC198 | lbl_806DC19C);
+            HudManager_DrawMasked(self->hud, g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {
                 ItemSelectChildSprite_Draw(g_taSound);
             }
-            HudManager_DrawMasked(self->hud, lbl_806DC180 | lbl_806DC17C | lbl_806DC1A0 | lbl_806DC1A4 | lbl_806DC1AC |
-                                       lbl_806DC194 | lbl_806DC1B0 | lbl_806DC1B4 | lbl_806DC1B8);
+            HudManager_DrawMasked(self->hud, g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
+                                       g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15 | g_hudPartMask16);
             for (i = 0; i < 8; i++) {
                 void *kart = GetKartSlotKartVariant(i);
                 if (kart != 0) {

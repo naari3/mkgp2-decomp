@@ -4,7 +4,8 @@
 #include "game/types/clCGameDemo.h"
 #include "game/singleton.h"
 extern "C" {
-extern const char *g_challengeMapWCFile, *g_challengeDemoWCPlayerJoint;
+const char *g_challengeMapWCFile = "WC_challenge_map.dat";
+const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
 void KartItem_CancelAndQueueDefault(DemoDriver *);
 void SetAnimWallHitA(DemoDriver *);
 void SetAnimWallHitB(DemoDriver *);
@@ -174,11 +175,11 @@ clCGameDemoWC::~clCGameDemoWC()
 /* Empty debug hooks (called from clEzMenu with arguments); the original
  * bodies were compiled out. Last in the file, so -inline deferred emits
  * them first, at 0x800ADDA0. */
-extern "C" void clCGameDemoWC_StubBlr_800adda8(void) {
+extern "C" void DebugHook_SetPhase(void) {
 }
 
-extern "C" void clCGameDemoWC_StubBlr_800adda4(void) {
+extern "C" void DebugHook_Flush(void) {
 }
 
-extern "C" void clCGameDemoWC_StubBlr_800adda0(void) {
+extern "C" void DebugHook_EzMenuDone(void) {
 }

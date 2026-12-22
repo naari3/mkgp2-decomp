@@ -32,7 +32,7 @@ extern void Mtx44_Translate(Mtx44 dst, Mtx44 src, Vec *v);
 extern void Effect_BindRes5Aor5B_AnimSpeed(void *e, Mtx44 m, float speed);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 
 #define KART_FLAGS(k) (((KartDriver *)(k))->itemBus->mask)
 
@@ -136,7 +136,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
         w = sub->u14.f;
         self->rotation.y =
-            self->rotation.y * (1.0f - w) + w * Vec3_HorizontalYawTo(&self->position, &lbl_805DF3D0.eye);
+            self->rotation.y * (1.0f - w) + w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
         Item_DecayVelocityScalar(self, KartFxParam_GetConst1p5(sub->target));
         if (sub->target && sub->timers[1] == 0) {
             ItemEffectBus *fl = sub->target->itemBus;

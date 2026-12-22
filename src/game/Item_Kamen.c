@@ -33,7 +33,7 @@ extern float Rand_RangeFloat(float lo, float hi);
 extern void SoundMgr_PlaySE_Positional(int se, void *, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern Vec lbl_80332508;
+static const Vec sTargetOffset = { 0.0f, 20.0f, 10.0f };
 extern const double lbl_806D6C88;
 extern const double lbl_806D6C90;
 
@@ -69,7 +69,7 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
 
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec tgt = lbl_80332508;
+    Vec tgt = sTargetOffset;
     float m[4][4];
     float l1;
     float l2;
@@ -335,7 +335,7 @@ extern void Matrix4_PreMultiplyRotY(float a, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
 
-extern CameraView lbl_805DF3D0;
+extern CameraView g_drawEffectCamera;
 extern int g_gameMode;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
@@ -503,7 +503,7 @@ void Item_Tick_Kamen(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    cam = &lbl_805DF3D0.eye;
+    cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
     Matrix4_Identity(&m);

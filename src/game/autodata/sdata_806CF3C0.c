@@ -111,10 +111,6 @@ extern char lbl_803608A8[];
 extern char lbl_803608BC[];
 extern char lbl_80360C1C[];
 extern char lbl_80360C30[];
-extern char sdata_806CF1C0_data_8040F168[];
-extern char sdata_806CF1C0_data_8041051C[];
-extern char sdata_806CF1C0_data_804108F8[];
-extern char sdata_806CF1C0_data_80410CD4[];
 extern char TitleTracker_data_80411DA8[];
 extern char sdata_806CF1C0_data_80411DF8[];
 extern char sdata_806CF1C0_data_80419DA4[];
@@ -189,7 +185,7 @@ extern char lbl_806D7128[];
 extern char lbl_806D7278[];
 extern char lbl_806D7318[];
 extern char lbl_806D7378[];
-extern char lbl_806D74C0[];
+extern char g_emptyString[];
 
 
 unsigned char g_bananaTripleSpriteAnims[] = "7897:";

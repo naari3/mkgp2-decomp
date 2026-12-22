@@ -44,7 +44,7 @@ extern const float lbl_806D5EA4;
 extern const float lbl_806D5EA8;
 extern const float lbl_806D5EAC;
 extern unsigned int Effect_KartJoint15_Res7B_Update[];
-extern unsigned int MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8[];
+extern const float MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8[];
 extern void *FindNearestDriverWithinConeAndRadius(void *, void *, int, float, float, float);
 extern signed char ItemObject_GetGroundTypeAt();
 extern void Item_AccelClampVelocity(void *, float, float);

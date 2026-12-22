@@ -14,7 +14,6 @@
 
 #include "game/types/Vec2.h"
 
-#include "game/types/GlyphInfo.h"
 
 /* Stack TextManager built by TexMgr_Init; glyph codes start at +0x24. */
 #include "game/types/TextManager.h"

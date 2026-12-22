@@ -21,7 +21,6 @@ void SpriteHandle_DrawOnce(ResCtrl *, int);
 #include "game/types/tween_set_order.h"
 void Tween_Set(HudTween *, int, float, float);
 void MemoryManager_TimedFree(void *);
-extern float lbl_806DBED8;
 }
 inline void HudTweenTick(HudTween *t) {
     t->frame++;

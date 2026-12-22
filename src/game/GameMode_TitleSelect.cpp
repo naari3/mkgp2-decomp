@@ -24,8 +24,6 @@ extern void DEMOPuts(int x, int y, int color, const char *text);
 extern clSceneInterface *clCSSceneEnding_Create(int arg);
 extern void SprSlot_ClearAll(void);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
-extern char lbl_80328DC8[];
-extern char lbl_80328DB8[];
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 extern InputState *g_pInputState;

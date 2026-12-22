@@ -17,8 +17,6 @@ inline void *operator new(size_t, void *p) { return p; }
 extern "C" {
 unsigned long OSGetTick(void);
 void Profiler_RecordFrame(int slot, float value);
-extern const float lbl_806D2A10;
-extern const float lbl_806D2A20;
 bool clItemBox_IsPickedUp(clItemBox *box);
 void clItemBox_ResetTimer(clItemBox *box);
 clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry);
@@ -135,7 +133,6 @@ return n;
 };
 extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self);
 extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self);
-
 
 struct BoxVec3 {
 float x, y, z;
@@ -300,7 +297,7 @@ BoxVec3 d(p[0], p[1], p[2]);
 d.x -= box->position.x;
 d.y -= box->position.y;
 d.z -= box->position.z;
-if (d.x * d.x + d.y * d.y + d.z * d.z < lbl_806D2A20) {
+if (d.x * d.x + d.y * d.y + d.z * d.z < 225.0f) {
 if (clItemBox_IsPickedUp(box) == 1) {
 clItemBox_ResetTimer(box);
 } else if (clItemBoxResponder_IsCmdSlotFree(responder) == 1) {

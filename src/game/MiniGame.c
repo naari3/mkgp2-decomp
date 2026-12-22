@@ -8,9 +8,6 @@
  * Compiled with -inline deferred (base list and vtable come before the
  * factory's jump table in .data), so the functions are written from the last
  * address to the first.
- *
- * The constant tables in .rodata 0x80355078..0x80355840 are still defined in
- * game/autodata/rodata_80355078.c.
  */
 #include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
@@ -24,134 +21,14 @@ extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_roundIndex;
 extern int g_ccClass;
-extern const int MiniGame_GetTimerValue_rodata_80355078[][3][2];
-extern const int MiniGame_GetTimerValue_rodata_803554E0[][3][2];
+extern const int g_mgTimeLimitCard[][3][2];
+extern const int g_mgTimeLimit[][3][2];
 extern unsigned char IsCardValid(void);
 void HSD_FObjForceLinearInterp(int);
 void clEnemyParam_Release();
 void SetCourseScene3D(void *);
 struct CoinTable;
 
-extern char lbl_80355138[];
-extern char lbl_80355150[];
-extern char lbl_80355168[];
-extern char lbl_80355180[];
-extern char lbl_80355198[];
-extern char lbl_803551B0[];
-extern char lbl_803551C8[];
-extern char lbl_803551D0[];
-extern char lbl_803551D8[];
-extern char lbl_803551E0[];
-extern char lbl_803551E8[];
-extern char lbl_803551F0[];
-extern char lbl_803551F8[];
-extern char lbl_8035520C[];
-extern char lbl_80355220[];
-extern char lbl_80355234[];
-extern char lbl_80355248[];
-extern char lbl_8035525C[];
-extern char lbl_80355270[];
-extern char lbl_803552A4[];
-extern char lbl_803552D8[];
-extern char lbl_8035530C[];
-extern char lbl_80355340[];
-extern char lbl_80355374[];
-extern char lbl_803553A8[];
-extern char lbl_803553AC[];
-extern char lbl_803553B0[];
-extern char lbl_803553B4[];
-extern char lbl_803553B8[];
-extern char lbl_803553BC[];
-extern char lbl_803553C0[];
-extern char lbl_803553C4[];
-extern char lbl_803553C8[];
-extern char lbl_803553CC[];
-extern char lbl_803553D0[];
-extern char lbl_803553D4[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803553D8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803553DC[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803553E0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803553E4[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803553E8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803553EC[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803553F0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355400[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355410[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355420[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355430[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355440[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355450[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355454[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355458[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035545C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355460[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355464[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355468[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035546C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355470[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355474[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355478[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035547C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355480[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355484[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355488[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035548C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355490[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355494[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355498[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035549C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554A0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554A4[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554A8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554AC[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554B0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554B4[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554B8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554BC[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554C0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554C4[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554C8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554CC[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554D0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554D4[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554D8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803554DC[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803555A0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803555B8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803555D0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803555E8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355600[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355618[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355630[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355638[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355640[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355648[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355650[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355658[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355660[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355674[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355688[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035569C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803556B0[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803556C4[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803556D8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035570C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355740[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355774[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803557A8[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_803557DC[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355810[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355814[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355818[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035581C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355820[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355824[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355828[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035582C[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355830[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355834[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_80355838[];
-extern char NokoNokoChallenge_GetCoinDivisor_rodata_8035583C[];
 
 /* A step table: (threshold, value) pairs closed by an end marker. */
 struct MiniGameStep {
@@ -172,20 +49,284 @@ extern const MiniGameStep lbl_806D6E30 = { -1, -1 };
 #define kStepEnd2 lbl_806D6E28
 #define kStepEnd3 lbl_806D6E30
 
+/* Defined in .data below; the coin tables point at them. */
+extern const MiniGameStep g_miniGameCoinStepsA0[];
+extern const MiniGameStep g_miniGameCoinStepsA1[];
+extern const MiniGameStep g_miniGameCoinStepsA2[];
+extern const MiniGameStep g_miniGameCoinStepsA3[];
+extern const MiniGameStep g_miniGameCoinStepsA4[];
+extern const MiniGameStep g_miniGameCoinStepsA5[];
+extern const MiniGameStep g_miniGameCoinStepsB0[];
+extern const MiniGameStep g_miniGameCoinStepsB1[];
+extern const MiniGameStep g_miniGameCoinStepsB2[];
+extern const MiniGameStep g_miniGameCoinStepsB3[];
+extern const MiniGameStep g_miniGameCoinStepsB4[];
+extern const MiniGameStep g_miniGameCoinStepsB5[];
+extern const MiniGameStep g_miniGameCoinStepsC0[];
+extern const MiniGameStep g_miniGameCoinStepsC1[];
+extern const MiniGameStep g_miniGameCoinStepsC2[];
+extern const MiniGameStep g_miniGameCoinStepsC3[];
+extern const MiniGameStep g_miniGameCoinStepsC4[];
+extern const MiniGameStep g_miniGameCoinStepsC5[];
+extern const MiniGameStep g_miniGameCoinStepsD0[];
+extern const MiniGameStep g_miniGameCoinStepsD1[];
+extern const MiniGameStep g_miniGameCoinStepsD2[];
+extern const MiniGameStep g_miniGameCoinStepsD3[];
+extern const MiniGameStep g_miniGameCoinStepsD4[];
+extern const MiniGameStep g_miniGameCoinStepsD5[];
+
+/* .rodata 0x80355078..0x80355840: the timer, card and coin tables the lookups
+ * below index. */
+/* Per-course parameter records (member types read off the values, not from
+ * code): DK a float and a count, KP five words with a flag byte last, RB
+ * thirteen words. */
+typedef struct MiniGameKPParams {
+    int i_00;
+    float f_04;
+    int i_08[2];
+    unsigned char flag;
+} MiniGameKPParams;
+typedef struct MiniGameDKParams {
+    float f_00;
+    int i_04;
+} MiniGameDKParams;
+
+typedef struct MiniGameRBParams {
+    int i_00;
+    float f_04[4];
+    int i_14[8];
+} MiniGameRBParams;
+
+
+const int g_mgTimeLimitCard[8][3][2] = {
+    { { 20, 15 }, { 20, 15 }, { 20, 15 } },
+    { { 35, 30 }, { 35, 30 }, { 35, 30 } },
+    { { 30, 25 }, { 30, 20 }, { 30, 15 } },
+    { { 45, 40 }, { 45, 38 }, { 45, 32 } },
+    { { 35, 32 }, { 30, 38 }, { 30, 32 } },
+    { { 120, 120 }, { 90, 80 }, { 90, 80 } },
+    { { 60, 50 }, { 60, 50 }, { 60, 50 } },
+    { { 30, 30 }, { 30, 30 }, { 30, 30 } }
+};
+const float g_mgCardMR_cc0h0[6] = {
+    0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
+};
+const float g_mgCardMR_cc0h1[6] = {
+    0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
+};
+const float g_mgCardMR_cc1h0[6] = {
+    0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
+};
+const float g_mgCardMR_cc1h1[6] = {
+    0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
+};
+const float g_mgCardMR_cc2h0[6] = {
+    0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
+};
+const float g_mgCardMR_cc2h1[6] = {
+    0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
+};
+const MiniGameDKParams g_mgCardDK[6] = {
+    { 0.5f, 15 },
+    { 1.0f, 15 },
+    { 0.5f, 15 },
+    { 1.0f, 15 },
+    { 0.5f, 15 },
+    { 1.0f, 15 }
+};
+const MiniGameKPParams g_mgCardKP_cc0h0 = { 0, 6.0f, { 70, 120 }, 0 };
+const MiniGameKPParams g_mgCardKP_cc0h1 = { 0, 5.0f, { 60, 120 }, 0 };
+const MiniGameKPParams g_mgCardKP_cc1h0 = { 0, 6.0f, { 50, 120 }, 0 };
+const MiniGameKPParams g_mgCardKP_cc1h1 = { 0, 5.0f, { 40, 120 }, 0 };
+const MiniGameKPParams g_mgCardKP_cc2h0 = { 0, 6.0f, { 50, 120 }, 1 };
+const MiniGameKPParams g_mgCardKP_cc2h1 = { 0, 5.0f, { 40, 120 }, 1 };
+const MiniGameRBParams g_mgCardRB_cc0h0 = { 0, { 3.0f, 0.8f, 0.85f, 0.95f }, { 60, 60, 1, 2, 3, 2, 1, 3 } };
+const MiniGameRBParams g_mgCardRB_cc0h1 = { 0, { 4.5f, 0.9f, 1.0f, 1.0f }, { 30, 30, 1, 3, 2, 2, 1, 3 } };
+const MiniGameRBParams g_mgCardRB_cc1h0 = { 0, { 3.0f, 0.9f, 1.0f, 1.0f }, { 45, 30, 1, 2, 3, 2, 1, 3 } };
+const MiniGameRBParams g_mgCardRB_cc1h1 = { 0, { 4.5f, 0.95f, 1.0f, 1.0f }, { 30, 30, 1, 3, 2, 2, 1, 3 } };
+const MiniGameRBParams g_mgCardRB_cc2h0 = { 0, { 3.0f, 0.9f, 1.0f, 1.0f }, { 30, 30, 1, 2, 3, 2, 1, 3 } };
+const MiniGameRBParams g_mgCardRB_cc2h1 = { 0, { 4.5f, 0.95f, 1.0f, 1.0f }, { 15, 30, 1, 3, 2, 2, 1, 3 } };
+const float g_mgCardYI[6] = {
+    75.0f,
+    75.0f,
+    75.0f,
+    75.0f,
+    75.0f,
+    75.0f
+};
+const float g_mgCardDN[6] = {
+    7e+01f,
+    7e+01f,
+    7e+01f,
+    7e+01f,
+    7e+01f,
+    7e+01f
+};
+const int g_mgCoinDK[6] = {
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+};
+/* element type read off the values (all small integers), not from code */
+const int g_mgCoinKP_cc0h0[4] = {
+    3, 6, 9, 15
+};
+/* element type read off the values (all small integers), not from code */
+const int g_mgCoinKP_cc0h1[4] = {
+    3, 6, 9, 15
+};
+/* element type read off the values (all small integers), not from code */
+const int g_mgCoinKP_cc1h0[4] = {
+    3, 6, 9, 15
+};
+/* element type read off the values (all small integers), not from code */
+const int g_mgCoinKP_cc1h1[4] = {
+    3, 6, 9, 15
+};
+/* element type read off the values (all small integers), not from code */
+const int g_mgCoinKP_cc2h0[4] = {
+    3, 6, 9, 15
+};
+/* element type read off the values (all small integers), not from code */
+const int g_mgCoinKP_cc2h1[4] = {
+    3, 6, 9, 15
+};
+const int g_mgCoinRB[6] = {
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+};
+const int g_mgCoinYI[6] = {
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+};
+void *const g_mgCoinMR[6] = {
+    (void *)&g_miniGameCoinStepsA0,
+    (void *)&g_miniGameCoinStepsA1,
+    (void *)&g_miniGameCoinStepsA2,
+    (void *)&g_miniGameCoinStepsA3,
+    (void *)&g_miniGameCoinStepsA4,
+    (void *)&g_miniGameCoinStepsA5
+};
+void *const g_mgCoinWC[6] = {
+    (void *)&g_miniGameCoinStepsB0,
+    (void *)&g_miniGameCoinStepsB1,
+    (void *)&g_miniGameCoinStepsB2,
+    (void *)&g_miniGameCoinStepsB3,
+    (void *)&g_miniGameCoinStepsB4,
+    (void *)&g_miniGameCoinStepsB5
+};
+void *const g_mgCoinPC[6] = {
+    (void *)&g_miniGameCoinStepsC0,
+    (void *)&g_miniGameCoinStepsC1,
+    (void *)&g_miniGameCoinStepsC2,
+    (void *)&g_miniGameCoinStepsC3,
+    (void *)&g_miniGameCoinStepsC4,
+    (void *)&g_miniGameCoinStepsC5
+};
+void *const g_mgCoinDN[6] = {
+    (void *)&g_miniGameCoinStepsD0,
+    (void *)&g_miniGameCoinStepsD1,
+    (void *)&g_miniGameCoinStepsD2,
+    (void *)&g_miniGameCoinStepsD3,
+    (void *)&g_miniGameCoinStepsD4,
+    (void *)&g_miniGameCoinStepsD5
+};
+const int g_mgTimeLimit[8][3][2] = {
+    { { 20, 15 }, { 20, 15 }, { 20, 15 } },
+    { { 35, 30 }, { 35, 30 }, { 35, 30 } },
+    { { 30, 25 }, { 30, 20 }, { 30, 15 } },
+    { { 45, 40 }, { 45, 38 }, { 45, 32 } },
+    { { 35, 32 }, { 30, 38 }, { 30, 32 } },
+    { { 120, 120 }, { 90, 80 }, { 90, 80 } },
+    { { 60, 50 }, { 60, 50 }, { 60, 50 } },
+    { { 30, 30 }, { 30, 30 }, { 30, 30 } }
+};
+/* element type read off the values (all floats), not from code */
+const float g_mgCourseMR_cc0h0[6] = {
+    0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
+};
+/* element type read off the values (all floats), not from code */
+const float g_mgCourseMR_cc0h1[6] = {
+    0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
+};
+/* element type read off the values (all floats), not from code */
+const float g_mgCourseMR_cc1h0[6] = {
+    0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
+};
+/* element type read off the values (all floats), not from code */
+const float g_mgCourseMR_cc1h1[6] = {
+    0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
+};
+/* element type read off the values (all floats), not from code */
+const float g_mgCourseMR_cc2h0[6] = {
+    0.34f, 0.45f, 0.74f, 0.1f, 0.98f, 0.98f
+};
+/* element type read off the values (all floats), not from code */
+const float g_mgCourseMR_cc2h1[6] = {
+    0.25f, 0.45f, 0.78f, 0.1f, 0.98f, 0.9f
+};
+const MiniGameDKParams g_mgCourseDK[6] = {
+    { 0.5f, 15 },
+    { 1.0f, 15 },
+    { 0.5f, 15 },
+    { 1.0f, 15 },
+    { 0.5f, 15 },
+    { 1.0f, 15 }
+};
+const MiniGameKPParams g_mgCourseKP_cc0h0 = { 0, 6.0f, { 70, 120 }, 0 };
+const MiniGameKPParams g_mgCourseKP_cc0h1 = { 0, 5.0f, { 60, 120 }, 0 };
+const MiniGameKPParams g_mgCourseKP_cc1h0 = { 0, 6.0f, { 50, 120 }, 0 };
+const MiniGameKPParams g_mgCourseKP_cc1h1 = { 0, 5.0f, { 40, 120 }, 0 };
+const MiniGameKPParams g_mgCourseKP_cc2h0 = { 0, 6.0f, { 50, 120 }, 1 };
+const MiniGameKPParams g_mgCourseKP_cc2h1 = { 0, 5.0f, { 40, 120 }, 1 };
+const MiniGameRBParams g_mgCourseRB_cc0h0 = { 0, { 3.0f, 0.65f, 0.75f, 0.85f }, { 180, 60, 1, 2, 3, 3, 1, 2 } };
+const MiniGameRBParams g_mgCourseRB_cc0h1 = { 0, { 4.5f, 0.7f, 0.75f, 0.92f }, { 90, 60, 1, 3, 2, 1, 3, 2 } };
+const MiniGameRBParams g_mgCourseRB_cc1h0 = { 0, { 3.0f, 0.75f, 0.95f, 0.95f }, { 90, 60, 1, 2, 3, 2, 3, 1 } };
+const MiniGameRBParams g_mgCourseRB_cc1h1 = { 0, { 4.5f, 0.8f, 1.0f, 1.0f }, { 60, 60, 1, 3, 2, 1, 3, 2 } };
+const MiniGameRBParams g_mgCourseRB_cc2h0 = { 0, { 3.0f, 0.85f, 1.0f, 1.0f }, { 90, 60, 1, 2, 3, 2, 3, 1 } };
+const MiniGameRBParams g_mgCourseRB_cc2h1 = { 0, { 4.5f, 0.9f, 1.0f, 1.0f }, { 60, 60, 1, 3, 2, 1, 3, 2 } };
+const float g_mgCourseYI[6] = {
+    75.0f,
+    75.0f,
+    75.0f,
+    75.0f,
+    75.0f,
+    75.0f
+};
+const float g_mgCourseDN[6] = {
+    70.0f,
+    70.0f,
+    70.0f,
+    70.0f,
+    70.0f,
+    70.0f
+};
+
 /* .data 0x8048DAA8..0x8048E138 */
 const float *g_miniGameCardCourseData[8][3][2] = {
-    (const float *)&lbl_80355138,
-    (const float *)&lbl_80355150,
-    (const float *)&lbl_80355168,
-    (const float *)&lbl_80355180,
-    (const float *)&lbl_80355198,
-    (const float *)&lbl_803551B0,
-    (const float *)&lbl_803551C8,
-    (const float *)&lbl_803551D0,
-    (const float *)&lbl_803551D8,
-    (const float *)&lbl_803551E0,
-    (const float *)&lbl_803551E8,
-    (const float *)&lbl_803551F0,
+    (const float *)&g_mgCardMR_cc0h0,
+    (const float *)&g_mgCardMR_cc0h1,
+    (const float *)&g_mgCardMR_cc1h0,
+    (const float *)&g_mgCardMR_cc1h1,
+    (const float *)&g_mgCardMR_cc2h0,
+    (const float *)&g_mgCardMR_cc2h1,
+    (const float *)&g_mgCardDK[0],
+    (const float *)&g_mgCardDK[1],
+    (const float *)&g_mgCardDK[2],
+    (const float *)&g_mgCardDK[3],
+    (const float *)&g_mgCardDK[4],
+    (const float *)&g_mgCardDK[5],
     0,
     0,
     0,
@@ -198,30 +339,30 @@ const float *g_miniGameCardCourseData[8][3][2] = {
     0,
     0,
     0,
-    (const float *)&lbl_803551F8,
-    (const float *)&lbl_8035520C,
-    (const float *)&lbl_80355220,
-    (const float *)&lbl_80355234,
-    (const float *)&lbl_80355248,
-    (const float *)&lbl_8035525C,
-    (const float *)&lbl_80355270,
-    (const float *)&lbl_803552A4,
-    (const float *)&lbl_803552D8,
-    (const float *)&lbl_8035530C,
-    (const float *)&lbl_80355340,
-    (const float *)&lbl_80355374,
-    (const float *)&lbl_803553A8,
-    (const float *)&lbl_803553AC,
-    (const float *)&lbl_803553B0,
-    (const float *)&lbl_803553B4,
-    (const float *)&lbl_803553B8,
-    (const float *)&lbl_803553BC,
-    (const float *)&lbl_803553C0,
-    (const float *)&lbl_803553C4,
-    (const float *)&lbl_803553C8,
-    (const float *)&lbl_803553CC,
-    (const float *)&lbl_803553D0,
-    (const float *)&lbl_803553D4
+    (const float *)&g_mgCardKP_cc0h0,
+    (const float *)&g_mgCardKP_cc0h1,
+    (const float *)&g_mgCardKP_cc1h0,
+    (const float *)&g_mgCardKP_cc1h1,
+    (const float *)&g_mgCardKP_cc2h0,
+    (const float *)&g_mgCardKP_cc2h1,
+    (const float *)&g_mgCardRB_cc0h0,
+    (const float *)&g_mgCardRB_cc0h1,
+    (const float *)&g_mgCardRB_cc1h0,
+    (const float *)&g_mgCardRB_cc1h1,
+    (const float *)&g_mgCardRB_cc2h0,
+    (const float *)&g_mgCardRB_cc2h1,
+    (const float *)&g_mgCardYI[0],
+    (const float *)&g_mgCardYI[1],
+    (const float *)&g_mgCardYI[2],
+    (const float *)&g_mgCardYI[3],
+    (const float *)&g_mgCardYI[4],
+    (const float *)&g_mgCardYI[5],
+    (const float *)&g_mgCardDN[0],
+    (const float *)&g_mgCardDN[1],
+    (const float *)&g_mgCardDN[2],
+    (const float *)&g_mgCardDN[3],
+    (const float *)&g_mgCardDN[4],
+    (const float *)&g_mgCardDN[5]
 };
 /* Coin step tables, {threshold, coins} pairs ending in a {-1, -1} sentinel,
  * reached through g_nokoNokoCoinTables. The four groups A-D hold six copies
@@ -250,8 +391,8 @@ extern const MiniGameStep g_miniGameCoinStepsD2[7] = { { 1, 2 }, { 30, 4 }, { 40
 extern const MiniGameStep g_miniGameCoinStepsD3[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
 extern const MiniGameStep g_miniGameCoinStepsD4[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
 extern const MiniGameStep g_miniGameCoinStepsD5[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
-struct CoinTable * g_nokoNokoCoinTables[8][3][2] = { (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355480, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355484, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355488, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035548C, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355490, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355494, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803553D8, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803553DC, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803553E0, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803553E4, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803553E8, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803553EC, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355498, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035549C, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554A0, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554A4, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554A8, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554AC, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554B0, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554B4, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554B8, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554BC, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554C0, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554C4, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803553F0, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355400, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355410, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355420, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355430, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355440, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355450, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355454, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355458, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035545C, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355460, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355464, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355468, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035546C, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355470, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355474, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355478, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035547C, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554C8, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554CC, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554D0, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554D4, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554D8, (struct CoinTable *)&NokoNokoChallenge_GetCoinDivisor_rodata_803554DC };
-const float * g_miniGameCourseData[8][3][2] = { (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803555A0, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803555B8, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803555D0, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803555E8, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355600, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355618, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355630, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355638, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355640, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355648, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355650, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355658, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355660, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355674, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355688, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035569C, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803556B0, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803556C4, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803556D8, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035570C, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355740, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355774, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803557A8, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_803557DC, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355810, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355814, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355818, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035581C, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355820, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355824, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355828, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035582C, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355830, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355834, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_80355838, (const float *)&NokoNokoChallenge_GetCoinDivisor_rodata_8035583C };
+struct CoinTable * g_nokoNokoCoinTables[8][3][2] = { (struct CoinTable *)&g_mgCoinMR[0], (struct CoinTable *)&g_mgCoinMR[1], (struct CoinTable *)&g_mgCoinMR[2], (struct CoinTable *)&g_mgCoinMR[3], (struct CoinTable *)&g_mgCoinMR[4], (struct CoinTable *)&g_mgCoinMR[5], (struct CoinTable *)&g_mgCoinDK[0], (struct CoinTable *)&g_mgCoinDK[1], (struct CoinTable *)&g_mgCoinDK[2], (struct CoinTable *)&g_mgCoinDK[3], (struct CoinTable *)&g_mgCoinDK[4], (struct CoinTable *)&g_mgCoinDK[5], (struct CoinTable *)&g_mgCoinWC[0], (struct CoinTable *)&g_mgCoinWC[1], (struct CoinTable *)&g_mgCoinWC[2], (struct CoinTable *)&g_mgCoinWC[3], (struct CoinTable *)&g_mgCoinWC[4], (struct CoinTable *)&g_mgCoinWC[5], (struct CoinTable *)&g_mgCoinPC[0], (struct CoinTable *)&g_mgCoinPC[1], (struct CoinTable *)&g_mgCoinPC[2], (struct CoinTable *)&g_mgCoinPC[3], (struct CoinTable *)&g_mgCoinPC[4], (struct CoinTable *)&g_mgCoinPC[5], (struct CoinTable *)&g_mgCoinKP_cc0h0, (struct CoinTable *)&g_mgCoinKP_cc0h1, (struct CoinTable *)&g_mgCoinKP_cc1h0, (struct CoinTable *)&g_mgCoinKP_cc1h1, (struct CoinTable *)&g_mgCoinKP_cc2h0, (struct CoinTable *)&g_mgCoinKP_cc2h1, (struct CoinTable *)&g_mgCoinRB[0], (struct CoinTable *)&g_mgCoinRB[1], (struct CoinTable *)&g_mgCoinRB[2], (struct CoinTable *)&g_mgCoinRB[3], (struct CoinTable *)&g_mgCoinRB[4], (struct CoinTable *)&g_mgCoinRB[5], (struct CoinTable *)&g_mgCoinYI[0], (struct CoinTable *)&g_mgCoinYI[1], (struct CoinTable *)&g_mgCoinYI[2], (struct CoinTable *)&g_mgCoinYI[3], (struct CoinTable *)&g_mgCoinYI[4], (struct CoinTable *)&g_mgCoinYI[5], (struct CoinTable *)&g_mgCoinDN[0], (struct CoinTable *)&g_mgCoinDN[1], (struct CoinTable *)&g_mgCoinDN[2], (struct CoinTable *)&g_mgCoinDN[3], (struct CoinTable *)&g_mgCoinDN[4], (struct CoinTable *)&g_mgCoinDN[5] };
+const float * g_miniGameCourseData[8][3][2] = { (const float *)&g_mgCourseMR_cc0h0, (const float *)&g_mgCourseMR_cc0h1, (const float *)&g_mgCourseMR_cc1h0, (const float *)&g_mgCourseMR_cc1h1, (const float *)&g_mgCourseMR_cc2h0, (const float *)&g_mgCourseMR_cc2h1, (const float *)&g_mgCourseDK[0], (const float *)&g_mgCourseDK[1], (const float *)&g_mgCourseDK[2], (const float *)&g_mgCourseDK[3], (const float *)&g_mgCourseDK[4], (const float *)&g_mgCourseDK[5], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (const float *)&g_mgCourseKP_cc0h0, (const float *)&g_mgCourseKP_cc0h1, (const float *)&g_mgCourseKP_cc1h0, (const float *)&g_mgCourseKP_cc1h1, (const float *)&g_mgCourseKP_cc2h0, (const float *)&g_mgCourseKP_cc2h1, (const float *)&g_mgCourseRB_cc0h0, (const float *)&g_mgCourseRB_cc0h1, (const float *)&g_mgCourseRB_cc1h0, (const float *)&g_mgCourseRB_cc1h1, (const float *)&g_mgCourseRB_cc2h0, (const float *)&g_mgCourseRB_cc2h1, (const float *)&g_mgCourseYI[0], (const float *)&g_mgCourseYI[1], (const float *)&g_mgCourseYI[2], (const float *)&g_mgCourseYI[3], (const float *)&g_mgCourseYI[4], (const float *)&g_mgCourseYI[5], (const float *)&g_mgCourseDN[0], (const float *)&g_mgCourseDN[1], (const float *)&g_mgCourseDN[2], (const float *)&g_mgCourseDN[3], (const float *)&g_mgCourseDN[4], (const float *)&g_mgCourseDN[5] };
 /* Cup-to-course helpers for the NokoNoko challenge coin tables. MiniGame
  * emits the card-valid table before the card-invalid table.
  */
@@ -325,9 +466,9 @@ extern "C" int MiniGame_GetTimerValue(void) {
         return 0;
     }
     if (IsCardValid() == 0) {
-        return MiniGame_GetTimerValue_rodata_803554E0[cup][cc][ura];
+        return g_mgTimeLimit[cup][cc][ura];
     }
-    return MiniGame_GetTimerValue_rodata_80355078[cup][cc][ura];
+    return g_mgTimeLimitCard[cup][cc][ura];
 }
 
 /* The distance the jump-distance game (clCGameDN) must reach; the table

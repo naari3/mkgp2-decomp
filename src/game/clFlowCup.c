@@ -1,6 +1,9 @@
 /* ---- clFlowCup.c ---- */
 #pragma push
 
+/* Figure screen: the first label of each cup (+8 for the second page). */
+extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849};
+
 /* sdata symbols referenced from asm */
 extern unsigned char g_allCupsComplete[1];
 /* clFlowCup extab bundle: generated from target assembly. */
@@ -1060,7 +1063,6 @@ typedef struct FigureUnlocks {
     char pad108[0x118-0x108]; unsigned char second;
 } FigureUnlocks;
 extern PlayerData g_playerData;
-extern short clFlowFigure_Unlocks_rodata_8039B218[];
 extern "C" void SetCourseParams(int,int,int,int);
 extern "C" unsigned char RoundIsUnlocked(PlayerData *,int);
 /* Cup labels and their page/completion variants form blocks of eight IDs. */
@@ -1069,7 +1071,7 @@ typedef enum {
     FIGURE_LABEL_VARIANT_LAST = 0x1EB9
 } FigureLabelId;
 static inline FigureLabelId FigureLabel(FigureUnlocks* self) {
-    int label = clFlowFigure_Unlocks_rodata_8039B218[self->cup];
+    int label = g_figureCupLabelIds[self->cup];
     int page = self->second == 1 ? 8 : 0;
     return (FigureLabelId)(label + page);
 }
@@ -1100,7 +1102,7 @@ extern "C" void FigureUnlocks_Refresh(FigureUnlocks* self, int) {
             *self->value=FigureLabel(self)+8;
         } else {
             *self->label=0x175b;
-            *self->value=clFlowFigure_Unlocks_rodata_8039B218[self->cup];
+            *self->value=g_figureCupLabelIds[self->cup];
         }
     }
 }

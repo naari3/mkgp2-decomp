@@ -1,6 +1,8 @@
 /* Item tick callbacks and aliases indexed by the game item id. */
 #include "game/ItemClassTable.h"
 
+/* Item names for the debug menus (.rodata 0x8032D370..0x8032D9C8). */
+
 extern void BananaTriple_Dispatch_32to36(struct ItemObject *);
 extern void BombItem_DropAndSpawnExplosionTick(struct ItemObject *);
 extern void BombItem_Tick(struct ItemObject *);
@@ -81,114 +83,6 @@ extern void Item_Tick_Unibo(struct ItemObject *);
 extern void Item_Tick_Bagubaguti(struct ItemObject *);
 extern void Item_Tick_MameBlock(struct ItemObject *);
 
-extern char lbl_8032D370[];
-extern char lbl_8032D37C[];
-extern char lbl_8032D388[];
-extern char lbl_8032D398[];
-extern char lbl_8032D3A8[];
-extern char lbl_8032D3BC[];
-extern char lbl_8032D3C8[];
-extern char lbl_8032D3D8[];
-extern char lbl_8032D3E8[];
-extern char lbl_8032D3F4[];
-extern char lbl_8032D404[];
-extern char lbl_8032D410[];
-extern char lbl_8032D41C[];
-extern char lbl_8032D428[];
-extern char lbl_8032D438[];
-extern char lbl_8032D448[];
-extern char lbl_8032D458[];
-extern char lbl_8032D468[];
-extern char lbl_8032D474[];
-extern char lbl_8032D484[];
-extern char lbl_8032D494[];
-extern char lbl_8032D4A4[];
-extern char lbl_8032D4B4[];
-extern char lbl_8032D4C4[];
-extern char lbl_8032D4D4[];
-extern char lbl_8032D4E0[];
-extern char lbl_8032D4EC[];
-extern char lbl_8032D4F8[];
-extern char lbl_8032D504[];
-extern char lbl_8032D514[];
-extern char lbl_8032D528[];
-extern char lbl_8032D53C[];
-extern char lbl_8032D54C[];
-extern char lbl_8032D558[];
-extern char lbl_8032D564[];
-extern char lbl_8032D57C[];
-extern char lbl_8032D590[];
-extern char lbl_8032D59C[];
-extern char lbl_8032D5A8[];
-extern char lbl_8032D5B4[];
-extern char lbl_8032D5C4[];
-extern char lbl_8032D5D4[];
-extern char lbl_8032D5E0[];
-extern char lbl_8032D5F0[];
-extern char lbl_8032D600[];
-extern char lbl_8032D60C[];
-extern char lbl_8032D618[];
-extern char lbl_8032D628[];
-extern char lbl_8032D634[];
-extern char lbl_8032D640[];
-extern char lbl_8032D64C[];
-extern char lbl_8032D65C[];
-extern char lbl_8032D66C[];
-extern char lbl_8032D678[];
-extern char lbl_8032D684[];
-extern char lbl_8032D690[];
-extern char lbl_8032D6A0[];
-extern char lbl_8032D6B0[];
-extern char lbl_8032D6C0[];
-extern char lbl_8032D6D4[];
-extern char lbl_8032D6E4[];
-extern char lbl_8032D6F4[];
-extern char lbl_8032D704[];
-extern char lbl_8032D714[];
-extern char lbl_8032D724[];
-extern char lbl_8032D734[];
-extern char lbl_8032D744[];
-extern char lbl_8032D754[];
-extern char lbl_8032D760[];
-extern char lbl_8032D770[];
-extern char lbl_8032D784[];
-extern char lbl_8032D794[];
-extern char lbl_8032D7A0[];
-extern char lbl_8032D7AC[];
-extern char lbl_8032D7B8[];
-extern char lbl_8032D7CC[];
-extern char lbl_8032D7E0[];
-extern char lbl_8032D7F0[];
-extern char lbl_8032D800[];
-extern char lbl_8032D810[];
-extern char lbl_8032D820[];
-extern char lbl_8032D830[];
-extern char lbl_8032D840[];
-extern char lbl_8032D84C[];
-extern char lbl_8032D85C[];
-extern char lbl_8032D86C[];
-extern char lbl_8032D87C[];
-extern char lbl_8032D88C[];
-extern char lbl_8032D8A4[];
-extern char lbl_8032D8B8[];
-extern char lbl_8032D8CC[];
-extern char lbl_8032D8DC[];
-extern char lbl_8032D8F0[];
-extern char lbl_8032D900[];
-extern char lbl_8032D910[];
-extern char lbl_8032D91C[];
-extern char lbl_8032D928[];
-extern char lbl_8032D938[];
-extern char lbl_8032D944[];
-extern char lbl_8032D950[];
-extern char lbl_8032D960[];
-extern char lbl_8032D96C[];
-extern char lbl_8032D978[];
-extern char lbl_8032D988[];
-extern char lbl_8032D994[];
-extern char lbl_8032D9A0[];
-extern char lbl_8032D9AC[];
-extern char lbl_8032D9BC[];
 extern char lbl_806D5978[];
 extern char lbl_806D5980[];
 extern char lbl_806D5988[];
@@ -224,105 +118,104 @@ extern char lbl_806D5A68[];
 extern char lbl_806D5A70[];
 extern char lbl_806D5A78[];
 
-
 ItemClassRow g_itemClassTable[278] = {
     { ItemObject_Tick_AwaitInitThenFree, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D5978, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D370, 4, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D37C, 4, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D388, 2, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D398, 4, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D3A8, 4, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D3BC, 4, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D3C8, 2, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D3D8, 3, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "hammer (L)", 4, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "hammer (M)", 4, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "kinoko hammer", 2, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "pikopiko hammer", 4, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "pikopiko hammer (W)", 4, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "10t hammer", 4, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "monster hammer", 2, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "dengeki stick", 3, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_806D5980, 4, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D3E8, 4, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D3F4, 0, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "frying pan", 4, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "biyoyon punch", 0, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_806D5988, 0, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_806D5990, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D404, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D410, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D41C, 0, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, "power esa", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, "monster esa", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, "star banana", 0, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_806D5998, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D428, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 1, -1, { 0, 0, 0 }, lbl_8032D438, 0, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, "honoo no moto", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 1, -1, { 0, 0, 0 }, "oisii banana", 0, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_806D59A0, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D448, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D458, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch16To1d, 1, 11, 0, 0, -1, { 0, 0, 0 }, lbl_8032D468, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D474, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D484, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D494, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D4A4, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D4B4, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D4C4, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D4D4, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D4E0, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D4EC, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D4F8, 0, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchcTo15, 1, 3, 0, 0, -1, { 0, 0, 0 }, "princess drink", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, "miracle kinoko", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch16To1d, 1, 11, 0, 0, -1, { 0, 0, 0 }, "dash kinoko", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, "genki kinoko", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, "kyodaika kinoko", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, "kyuusyuu kinoko", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, "nurunuru kinoko", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, "toumei kinoko", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch16To1d, 1, 3, 0, 0, -1, { 0, 0, 0 }, "heavy kinoko", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, "wario car", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, "shell body", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, "tamago body", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, "reikonka", 0, { 0, 0, 0 } },
     { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D59A8, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D504, 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch1eTo23, 1, 4, 0, 0, -1, { 0, 0, 0 }, "hansya shield", 0, { 0, 0, 0 } },
     { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_806D59B0, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D514, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D528, 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, "special coin (L)", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, "special coin (M)", 0, { 0, 0, 0 } },
     { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_806D59B8, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D53C, 0, { 0, 0, 0 } },
-    { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D54C, 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, "monster shield", 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Dispatch24To29, 1, 2, 0, 0, -1, { 0, 0, 0 }, "uso alarm", 0, { 0, 0, 0 } },
     { ItemObject_TickHornBlastShockwave, 1, 10, 0, 0, -1, { 0, 0, 0 }, lbl_806D59C0, 0, { 0, 0, 0 } },
     { ItemObject_Tick_Kind2b_Teresa, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D59C8, 2, { 0, 0, 0 } },
     { ItemObject_Tick_Kind2c_Horn, 1, 4, 0, 1, -1, { 0, 0, 0 }, lbl_806D59D0, 2, { 0, 0, 0 } },
-    { ItemObject_Tick_Kind2d_ChainShellPair, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D558, 2, { 0, 0, 0 } },
-    { GabyouItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D564, 0, { 0, 0, 0 } },
-    { GabyouItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D57C, 0, { 0, 0, 0 } },
-    { GabyouItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D590, 0, { 0, 0, 0 } },
-    { GabyouItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D59C, 0, { 0, 0, 0 } },
+    { ItemObject_Tick_Kind2d_ChainShellPair, 1, 5, 0, 0, 6, { 0, 0, 0 }, "harisenbon", 2, { 0, 0, 0 } },
+    { GabyouItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, "jigen bakudan (SMALL)", 0, { 0, 0, 0 } },
+    { GabyouItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, "jigen bakudan (BIG)", 0, { 0, 0, 0 } },
+    { GabyouItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, "handle kin", 0, { 0, 0, 0 } },
+    { GabyouItem_Dispatch_2Eto31, 1, 5, 0, 0, 6, { 0, 0, 0 }, "memai kin", 0, { 0, 0, 0 } },
     { BananaTriple_Dispatch_32to36, 1, 7, 0, 1, 2, { 0, 0, 0 }, lbl_806D59D8, 2, { 0, 0, 0 } },
-    { BananaTriple_Dispatch_32to36, 1, 7, 0, 1, 2, { 0, 0, 0 }, lbl_8032D5A8, 2, { 0, 0, 0 } },
-    { BananaTriple_Dispatch_32to36, 1, 7, 0, 1, -1, { 0, 0, 0 }, lbl_8032D5B4, 2, { 0, 0, 0 } },
+    { BananaTriple_Dispatch_32to36, 1, 7, 0, 1, 2, { 0, 0, 0 }, "gold banana", 2, { 0, 0, 0 } },
+    { BananaTriple_Dispatch_32to36, 1, 7, 0, 1, -1, { 0, 0, 0 }, "jumbo banana", 2, { 0, 0, 0 } },
     { BananaTriple_Dispatch_32to36, 0, 0, 0, 0, 6, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { BananaTriple_Dispatch_32to36, 0, 0, 0, 0, 6, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { TaruItem_Dispatch_25, 1, 5, 1, 1, -1, { 0, 0, 0 }, lbl_806D59E4, 3, { 0, 0, 0 } },
-    { EggItem_Dispatch_3B3C, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D5C4, 3, { 0, 0, 0 } },
+    { EggItem_Dispatch_3B3C, 1, 5, 1, 0, -1, { 0, 0, 0 }, "gorogor tamago", 3, { 0, 0, 0 } },
     { MukadeItem_Dispatch_3839, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D59EC, 2, { 0, 0, 0 } },
-    { MukadeItem_Dispatch_3839, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D5D4, 2, { 0, 0, 0 } },
+    { MukadeItem_Dispatch_3839, 1, 5, 0, 0, 6, { 0, 0, 0 }, "gold tarai", 2, { 0, 0, 0 } },
     { ItemObject_Tick_Kind3b_Dossun, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_806D59F4, 3, { 0, 0, 0 } },
-    { ItemObject_Tick_Kind3c_OnchiSpeaker, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D5E0, 2, { 0, 0, 0 } },
-    { ItemObject_Tick_Kind3dTo3f_GreenShell, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D5F0, 3, { 0, 0, 0 } },
-    { ItemObject_Tick_Kind3dTo3f_GreenShell, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D600, 3, { 0, 0, 0 } },
-    { ItemObject_Tick_Kind3dTo3f_GreenShell, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D60C, 3, { 0, 0, 0 } },
+    { ItemObject_Tick_Kind3c_OnchiSpeaker, 1, 5, 0, 0, 6, { 0, 0, 0 }, "onchi speaker", 2, { 0, 0, 0 } },
+    { ItemObject_Tick_Kind3dTo3f_GreenShell, 1, 5, 0, 0, -1, { 0, 0, 0 }, "midori koura", 3, { 0, 0, 0 } },
+    { ItemObject_Tick_Kind3dTo3f_GreenShell, 1, 5, 0, 0, -1, { 0, 0, 0 }, "black koura", 3, { 0, 0, 0 } },
+    { ItemObject_Tick_Kind3dTo3f_GreenShell, 1, 5, 0, 0, -1, { 0, 0, 0 }, "gold koura", 3, { 0, 0, 0 } },
     { ItemObject_Tick_Kind40_Enraku, 1, 7, 0, 1, -1, { 0, 0, 0 }, lbl_806D59FC, 2, { 0, 0, 0 } },
-    { ItemObject_Tick_Kind41_KuppaShell, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D618, 3, { 0, 0, 0 } },
+    { ItemObject_Tick_Kind41_KuppaShell, 1, 5, 1, 0, -1, { 0, 0, 0 }, "kuppa no koura", 3, { 0, 0, 0 } },
     { HeartCompoundItem_Update, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A04, 0, { 0, 0, 0 } },
-    { GabyouItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D628, 3, { 0, 0, 0 } },
-    { GabyouItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D634, 3, { 0, 0, 0 } },
+    { GabyouItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "block (L)", 3, { 0, 0, 0 } },
+    { GabyouItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "block (M)", 3, { 0, 0, 0 } },
     { KartImpactRingItem_Update, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
     { GabyouTripleParent_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A0C, 2, { 0, 0, 0 } },
-    { ShellItem_Update, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D640, 2, { 0, 0, 0 } },
-    { ShellItem_Update, 1, 6, 0, 0, -1, { 0, 0, 0 }, lbl_8032D64C, 2, { 0, 0, 0 } },
+    { ShellItem_Update, 1, 5, 1, 0, -1, { 0, 0, 0 }, "doku kinoko", 2, { 0, 0, 0 } },
+    { ShellItem_Update, 1, 6, 0, 0, -1, { 0, 0, 0 }, "genkaku kinoko", 2, { 0, 0, 0 } },
     { ShellItem_Update, 0, 0, 0, 0, 6, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { PowItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D65C, 2, { 0, 0, 0 } },
+    { PowItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, "nebaneba oil", 2, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
     { BombItem_Update, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A14, 3, { 0, 0, 0 } },
     { TornadoLaunch_Tick, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D5A1C, 4, { 0, 0, 0 } },
-    { TornadoItem_HoldTick, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D66C, 0, { 0, 0, 0 } },
+    { TornadoItem_HoldTick, 1, 5, 0, 0, -1, { 0, 0, 0 }, "tatumaki", 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 3, { 0, 0, 0 } },
     { GabyouItem_Tick, 1, 6, 0, 0, 2, { 0, 0, 0 }, lbl_806D5A24, 2, { 0, 0, 0 } },
     { BombItem_DropAndSpawnExplosionTick, 0, 10, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A28, 0, { 0, 0, 0 } },
-    { BombItem_Tick, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D678, 0, { 0, 0, 0 } },
+    { BombItem_Tick, 1, 4, 0, 0, -1, { 0, 0, 0 }, "high beam", 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
-    { HandOverItem_Tick, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D684, 2, { 0, 0, 0 } },
-    { StarItem_Tick, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_8032D690, 2, { 0, 0, 0 } },
-    { BoomerangItem_Tick, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D6A0, 0, { 0, 0, 0 } },
+    { HandOverItem_Tick, 1, 2, 0, 0, -1, { 0, 0, 0 }, "magic hand", 2, { 0, 0, 0 } },
+    { StarItem_Tick, 1, 5, 0, 1, 6, { 0, 0, 0 }, "rakugaki pen", 2, { 0, 0, 0 } },
+    { BoomerangItem_Tick, 1, 7, 0, 0, -1, { 0, 0, 0 }, "pakkun flower", 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { Item_Tick_KinokoNoKona, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D6B0, 2, { 0, 0, 0 } },
-    { Item_Tick_SealMissile, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_8032D6C0, 2, { 0, 0, 0 } },
+    { Item_Tick_KinokoNoKona, 1, 7, 0, 0, -1, { 0, 0, 0 }, "kinoko no kona", 2, { 0, 0, 0 } },
+    { Item_Tick_SealMissile, 1, 5, 0, 1, 6, { 0, 0, 0 }, "jump fuuin misile", 2, { 0, 0, 0 } },
     { Item_Tick_SealMissile, 1, 5, 0, 1, 6, { 0, 0, 0 }, lbl_806D5A30, 2, { 0, 0, 0 } },
-    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6D4, 2, { 0, 0, 0 } },
-    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6E4, 2, { 0, 0, 0 } },
-    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D6F4, 2, { 0, 0, 0 } },
-    { Item_Tick_WaraiBukuro, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D704, 2, { 0, 0, 0 } },
-    { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D714, 3, { 0, 0, 0 } },
-    { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D724, 3, { 0, 0, 0 } },
+    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, "onboro handle", 2, { 0, 0, 0 } },
+    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, "dekatibi tiya", 2, { 0, 0, 0 } },
+    { Item_Tick_KartPart, 1, 5, 0, 0, 6, { 0, 0, 0 }, "kakukaku tiya", 2, { 0, 0, 0 } },
+    { Item_Tick_WaraiBukuro, 1, 5, 0, 0, 6, { 0, 0, 0 }, "warai bukuro", 2, { 0, 0, 0 } },
+    { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, "fire ball (M)", 3, { 0, 0, 0 } },
+    { Item_Tick_FireBall, 1, 5, 1, 0, -1, { 0, 0, 0 }, "fire ball (L)", 3, { 0, 0, 0 } },
     { Item_Tick_RarryX, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A38, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_Explosion, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
@@ -331,61 +224,61 @@ ItemClassRow g_itemClassTable[278] = {
     { Item_Tick_SwarmCloud, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_SwarmCloud, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_BikuuriBallBurst, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 0, { 0, 0, 0 } },
-    { Item_Tick_KannsyakuDama, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D734, 2, { 0, 0, 0 } },
-    { Item_Tick_PetitMonster, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D744, 3, { 0, 0, 0 } },
-    { Item_Tick_BossGaraga, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D754, 2, { 0, 0, 0 } },
-    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D760, 0, { 0, 0, 0 } },
-    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D770, 0, { 0, 0, 0 } },
-    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D784, 0, { 0, 0, 0 } },
-    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, lbl_8032D794, 0, { 0, 0, 0 } },
+    { Item_Tick_KannsyakuDama, 1, 7, 0, 0, -1, { 0, 0, 0 }, "kannsyaku dama", 2, { 0, 0, 0 } },
+    { Item_Tick_PetitMonster, 1, 5, 1, 0, -1, { 0, 0, 0 }, "petit monster", 3, { 0, 0, 0 } },
+    { Item_Tick_BossGaraga, 1, 5, 0, 0, -1, { 0, 0, 0 }, "boss garaga", 2, { 0, 0, 0 } },
+    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, "banana hou 2", 0, { 0, 0, 0 } },
+    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, "doku banana hou 2", 0, { 0, 0, 0 } },
+    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, "kinoko hou 2", 0, { 0, 0, 0 } },
+    { Item_Tick_Hou2, 1, 9, 0, 1, -1, { 0, 0, 0 }, "killer 2", 0, { 0, 0, 0 } },
     { Item_Tick_Killer2Shot, 0, 0, 0, 0, -1, { 0, 0, 0 }, lbl_806D59E0, 3, { 0, 0, 0 } },
     { Item_Tick_Kumo, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D5A40, 2, { 0, 0, 0 } },
-    { Item_Tick_Kumo, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7A0, 2, { 0, 0, 0 } },
-    { Item_Tick_Kumo, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7AC, 2, { 0, 0, 0 } },
-    { Item_Tick_ItemFuuinMisile, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D7B8, 2, { 0, 0, 0 } },
-    { Item_Tick_HanakusoBakudan, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D7CC, 3, { 0, 0, 0 } },
+    { Item_Tick_Kumo, 1, 5, 0, 0, 6, { 0, 0, 0 }, "yuki gumo", 2, { 0, 0, 0 } },
+    { Item_Tick_Kumo, 1, 5, 0, 0, 6, { 0, 0, 0 }, "ama gumo", 2, { 0, 0, 0 } },
+    { Item_Tick_ItemFuuinMisile, 1, 5, 0, 0, 6, { 0, 0, 0 }, "item fuuin misile", 2, { 0, 0, 0 } },
+    { Item_Tick_HanakusoBakudan, 1, 5, 1, 0, -1, { 0, 0, 0 }, "hanakuso bakudan", 3, { 0, 0, 0 } },
     { Item_Tick_Pooka, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_806D5A48, 3, { 0, 0, 0 } },
-    { Item_Tick_NazoNoTamago, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D7E0, 2, { 0, 0, 0 } },
-    { Item_Tick_PrincessBird, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D7F0, 3, { 0, 0, 0 } },
-    { Item_Tick_BikuuriBall, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D800, 3, { 0, 0, 0 } },
+    { Item_Tick_NazoNoTamago, 1, 7, 0, 0, -1, { 0, 0, 0 }, "nazo no tamago", 2, { 0, 0, 0 } },
+    { Item_Tick_PrincessBird, 1, 5, 1, 0, -1, { 0, 0, 0 }, "princess bird", 3, { 0, 0, 0 } },
+    { Item_Tick_BikuuriBall, 1, 7, 0, 0, 2, { 0, 0, 0 }, "bikuuri ball", 3, { 0, 0, 0 } },
     { Item_Tick_Bero, 1, 1, 0, 1, 9, { 0, 0, 0 }, lbl_806D5A50, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D810, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 7, 0, 1, 2, { 0, 0, 0 }, lbl_8032D820, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 3, 0, 0, -1, { 0, 0, 0 }, lbl_8032D830, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 6, 0, 0, 2, { 0, 0, 0 }, lbl_8032D840, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D84C, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 7, 0, 1, -1, { 0, 0, 0 }, lbl_8032D85C, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D86C, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D87C, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D88C, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8A4, 0, { 0, 0, 0 } },
-    { StarItem_Tick, 1, 5, 0, 1, -1, { 0, 0, 0 }, lbl_8032D8B8, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8CC, 0, { 0, 0, 0 } },
-    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, lbl_8032D8DC, 0, { 0, 0, 0 } },
-    { Item_Tick_HigeMissile, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D8F0, 3, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, "triple shell", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 7, 0, 1, 2, { 0, 0, 0 }, "triple banana", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 3, 0, 0, -1, { 0, 0, 0 }, "triple kinoko", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 6, 0, 0, 2, { 0, 0, 0 }, "triple pie", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, "triple tarai", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 7, 0, 1, -1, { 0, 0, 0 }, "triple enmaku", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, "triple teresa", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 7, 0, 0, -1, { 0, 0, 0 }, "triple gabyou", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, "triple kakukaku tiya", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, "triple harisenbon", 0, { 0, 0, 0 } },
+    { StarItem_Tick, 1, 5, 0, 1, -1, { 0, 0, 0 }, "triple rakugaki pen", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, "triple tatumaki", 0, { 0, 0, 0 } },
+    { Item_Tick_Triple, 1, 5, 0, 0, -1, { 0, 0, 0 }, "triple kuro koura", 0, { 0, 0, 0 } },
+    { Item_Tick_HigeMissile, 1, 5, 1, 0, -1, { 0, 0, 0 }, "hige missile", 3, { 0, 0, 0 } },
     { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_806D5A58, 4, { 0, 0, 0 } },
-    { Item_Tick_NiseMarioCoin, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D900, 3, { 0, 0, 0 } },
-    { Item_Tick_EiyoDrink, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D910, 0, { 0, 0, 0 } },
+    { Item_Tick_NiseMarioCoin, 1, 7, 0, 0, 2, { 0, 0, 0 }, "nise mario coin", 3, { 0, 0, 0 } },
+    { Item_Tick_EiyoDrink, 1, 4, 0, 0, -1, { 0, 0, 0 }, "eiyo drink", 0, { 0, 0, 0 } },
     { Item_Tick_Unibo, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A60, 0, { 0, 0, 0 } },
     { Item_Tick_UniboAttached, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { Item_Tick_MameBlock, 1, 5, 1, 0, -1, { 0, 0, 0 }, lbl_8032D91C, 2, { 0, 0, 0 } },
-    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, lbl_8032D928, 3, { 0, 0, 0 } },
-    { Item_Tick_Bagubaguti, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D938, 2, { 0, 0, 0 } },
-    { Item_Tick_MameDrink, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_8032D944, 0, { 0, 0, 0 } },
-    { Item_Tick_TibikkoGusuri, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D950, 2, { 0, 0, 0 } },
+    { Item_Tick_MameBlock, 1, 5, 1, 0, -1, { 0, 0, 0 }, "mame block", 2, { 0, 0, 0 } },
+    { ItemObject_Tick_DispatchShellGroup, 1, 1, 0, 1, 1, { 0, 0, 0 }, "dodeka enpitu", 3, { 0, 0, 0 } },
+    { Item_Tick_Bagubaguti, 1, 7, 0, 0, 2, { 0, 0, 0 }, "bagubaguti", 2, { 0, 0, 0 } },
+    { Item_Tick_MameDrink, 1, 4, 0, 0, -1, { 0, 0, 0 }, "mame drink", 0, { 0, 0, 0 } },
+    { Item_Tick_TibikkoGusuri, 1, 5, 0, 0, 6, { 0, 0, 0 }, "tibikko gusuri", 2, { 0, 0, 0 } },
     { Item_Tick_Kamen, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_806D5A68, 2, { 0, 0, 0 } },
-    { Item_Tick_OjamaFrame, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D960, 2, { 0, 0, 0 } },
-    { Item_Tick_UsaMimi, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D96C, 2, { 0, 0, 0 } },
-    { Item_Tick_NezumiBakudan, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D978, 3, { 0, 0, 0 } },
-    { Item_Tick_BikuriHako, 1, 7, 0, 0, 2, { 0, 0, 0 }, lbl_8032D988, 2, { 0, 0, 0 } },
-    { Item_Tick_GunyaGummi, 1, 5, 0, 0, 6, { 0, 0, 0 }, lbl_8032D994, 2, { 0, 0, 0 } },
-    { Item_Tick_SuperStar, 1, 2, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9A0, 0, { 0, 0, 0 } },
+    { Item_Tick_OjamaFrame, 1, 5, 0, 0, 6, { 0, 0, 0 }, "ojama frame", 2, { 0, 0, 0 } },
+    { Item_Tick_UsaMimi, 1, 5, 0, 0, 6, { 0, 0, 0 }, "usa mimi", 2, { 0, 0, 0 } },
+    { Item_Tick_NezumiBakudan, 1, 7, 0, 0, 2, { 0, 0, 0 }, "nezumi bakudan", 3, { 0, 0, 0 } },
+    { Item_Tick_BikuriHako, 1, 7, 0, 0, 2, { 0, 0, 0 }, "bikuri hako", 2, { 0, 0, 0 } },
+    { Item_Tick_GunyaGummi, 1, 5, 0, 0, 6, { 0, 0, 0 }, "gunya gummi", 2, { 0, 0, 0 } },
+    { Item_Tick_SuperStar, 1, 2, 0, 0, -1, { 0, 0, 0 }, "super star", 0, { 0, 0, 0 } },
     { Item_Tick_Magnet, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A70, 0, { 0, 0, 0 } },
-    { Item_Tick_BananaTrain, 1, 7, 0, 0, -1, { 0, 0, 0 }, lbl_8032D9AC, 2, { 0, 0, 0 } },
+    { Item_Tick_BananaTrain, 1, 7, 0, 0, -1, { 0, 0, 0 }, "banana train", 2, { 0, 0, 0 } },
     { ItemObject_NullTick, 0, 1, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
     { Item_Tick_Pump, 1, 4, 0, 0, -1, { 0, 0, 0 }, lbl_806D5A78, 0, { 0, 0, 0 } },
     { Item_Tick_PumpShot, 0, 0, 0, 0, 0, { 0, 0, 0 }, lbl_806D59E0, 2, { 0, 0, 0 } },
-    { 0, 0, -1, 0, 255, -1, { 0, 0, 0 }, lbl_8032D9BC, 0, { 0, 0, 0 } },
+    { 0, 0, -1, 0, 255, -1, { 0, 0, 0 }, "no equip", 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },
     { 0, 0, 0, 0, 0, 0, { 0, 0, 0 }, 0, 0, { 0, 0, 0 } },

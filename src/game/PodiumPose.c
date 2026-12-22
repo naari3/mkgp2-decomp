@@ -33,14 +33,62 @@ void *operator new(size_t);
 void operator delete(void *);
 
 extern "C" {
-extern const char *g_ceremonyJointNames[6];
-extern const char *g_podiumSetModelFiles[13];
-extern const char *g_podiumCharacterNames[13];
-extern clNormal3D *g_podiumPropA;
-extern clNormal3D *g_podiumPropB;
-extern HSD_JObj *g_podiumPropJointA;
-extern HSD_JObj *g_podiumPropJointB;
-extern int g_podiumPropRefs;
+extern const char lbl_806D7A18[];
+extern const char lbl_806D7A20[];
+extern const char lbl_806D7A28[];
+extern const char lbl_806D7A30[];
+extern const char lbl_806D7A38[];
+extern const char lbl_806D7A40[];
+extern const char lbl_806D7A48[];
+extern const char lbl_806D7A50[];
+extern const char lbl_806D7A58[];
+extern const char lbl_806D7A60[];
+extern const char lbl_806D7A68[];
+extern const char lbl_806D7A70[];
+extern const char lbl_80360BB4[0x9];
+const char *g_ceremonyJointNames[6] = {
+    "ceremony_take2_1_joint",
+    "ceremony_take2_2_joint",
+    "ceremony_take2_3_joint",
+    "ceremony_take2_4_joint",
+    "ceremony_take2_5_joint",
+    "ceremony_take2_6_joint",
+};
+const char *g_podiumSetModelFiles[13] = {
+    "mario_set.dat",
+    "luigi_set.dat",
+    "wario_set.dat",
+    "peach_set.dat",
+    "koopa_set.dat",
+    "kinopio_set.dat",
+    "donkey_set.dat",
+    "yoshi_set.dat",
+    "pacman_set.dat",
+    "mspacman_set.dat",
+    "monster_set.dat",
+    "waluigi_set.dat",
+    "mametch_set.dat",
+};
+const char *g_podiumCharacterNames[13] = {
+    lbl_806D7A18,
+    lbl_806D7A20,
+    lbl_806D7A28,
+    lbl_806D7A30,
+    lbl_806D7A38,
+    lbl_806D7A40,
+    lbl_806D7A48,
+    lbl_806D7A50,
+    lbl_806D7A58,
+    lbl_80360BB4,
+    lbl_806D7A60,
+    lbl_806D7A68,
+    lbl_806D7A70,
+};
+clNormal3D *g_podiumPropA;
+clNormal3D *g_podiumPropB;
+HSD_JObj *g_podiumPropJointA;
+HSD_JObj *g_podiumPropJointB;
+int g_podiumPropRefs;
 
 extern const char lbl_806D7AA0[7]; /* lbl_806D7AA0 */
 extern const char lbl_806D7AA8[5]; /* "jobj" */
@@ -191,52 +239,19 @@ static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
  * scale table (+0x164), the joint-name format table (+0x2B4) and the two
  * prop file names (+0x384/+0x394) from the section start, so they are statics.
  * A C ctor draft that is 13 FPR instructions off is in the gave_up notes. */
-extern "C" {
-extern const char lbl_803608D0[0x17] = "ceremony_take2_1_joint";
-extern const char lbl_803608E8[0x17] = "ceremony_take2_2_joint";
-extern const char lbl_80360900[0x17] = "ceremony_take2_3_joint";
-extern const char lbl_80360918[0x17] = "ceremony_take2_4_joint";
-extern const char lbl_80360930[0x17] = "ceremony_take2_5_joint";
-extern const char lbl_80360948[0x17] = "ceremony_take2_6_joint";
-extern const char lbl_80360960[0xE] = "mario_set.dat";
-extern const char lbl_80360970[0xE] = "luigi_set.dat";
-extern const char lbl_80360980[0xE] = "wario_set.dat";
-extern const char lbl_80360990[0xE] = "peach_set.dat";
-extern const char lbl_803609A0[0xE] = "koopa_set.dat";
-extern const char lbl_803609B0[0x10] = "kinopio_set.dat";
-extern const char lbl_803609C0[0xF] = "donkey_set.dat";
-extern const char lbl_803609D0[0xE] = "yoshi_set.dat";
-extern const char lbl_803609E0[0xF] = "pacman_set.dat";
-extern const char lbl_803609F0[0x11] = "mspacman_set.dat";
-extern const char lbl_80360A04[0x10] = "monster_set.dat";
-extern const char lbl_80360A14[0x10] = "waluigi_set.dat";
-extern const char lbl_80360A24[0x10] = "mametch_set.dat";
-}
 static const float sPoseScale[13] = {
     0.9f, 0.9f, 0.9f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.9f, 0.9f, 1.0f, 0.87f, 1.0f,
 };
 extern "C" {
-extern const char lbl_80360A68[0x13] = "chara_%s_1st_joint";
-extern const char lbl_80360A7C[0x13] = "chara_%s_2st_joint";
-extern const char lbl_80360A90[0x13] = "chara_%s_3st_joint";
-extern const char lbl_80360AA4[0x15] = "chara_%s_other_joint";
-extern const char lbl_80360ABC[0x17] = "chara_1st_l_hand_joint";
-extern const char lbl_80360AD4[0x17] = "chara_1st_r_hand_joint";
-extern const char lbl_80360AEC[0x17] = "chara_2st_l_hand_joint";
-extern const char lbl_80360B04[0x17] = "chara_2st_r_hand_joint";
-extern const char lbl_80360B1C[0x17] = "chara_3st_l_hand_joint";
-extern const char lbl_80360B34[0x17] = "chara_3st_r_hand_joint";
-extern const char lbl_80360B4C[0x19] = "chara_other_l_hand_joint";
-extern const char lbl_80360B68[0x19] = "chara_other_r_hand_joint";
 }
 static const char *const sPoseJointFmt[12] = {
-    lbl_80360A68, lbl_80360A7C, lbl_80360A90, lbl_80360AA4,
-    lbl_80360ABC, lbl_80360AD4, lbl_80360AEC, lbl_80360B04,
-    lbl_80360B1C, lbl_80360B34, lbl_80360B4C, lbl_80360B68,
+    "chara_%s_1st_joint", "chara_%s_2st_joint", "chara_%s_3st_joint", "chara_%s_other_joint",
+    "chara_1st_l_hand_joint", "chara_1st_r_hand_joint", "chara_2st_l_hand_joint", "chara_2st_r_hand_joint",
+    "chara_3st_l_hand_joint", "chara_3st_r_hand_joint", "chara_other_l_hand_joint", "chara_other_r_hand_joint",
 };
 extern "C" {
 extern const char lbl_80360BB4[0x9] = "mspacman";
-extern const Vec3 PodiumPose_rodata_80360BC0[6] = {
+extern const Vec3 g_podiumCamEyeAt[6] = {
     {0.0f, 20.0f, 36.5f},
     {0.0f, 13.0f, -28.0f},
     {-0.0f, 4.197254f, 43.202705f},
@@ -244,7 +259,7 @@ extern const Vec3 PodiumPose_rodata_80360BC0[6] = {
     {0.0f, 3.0f, 64.57f},
     {0.0f, 13.0f, -28.0f},
 };
-extern const int PodiumPose_rodata_80360C08[5] = {40, 140, 0, 40, 10};
+extern const int g_podiumCamPhaseFrames[5] = {40, 140, 0, 40, 10};
 }
 
 struct PoseChar {
@@ -362,43 +377,43 @@ void clCSPartsPlatform::Update() {
         CObj_GetInterest(cam, &viewport);
         switch (state) {
         case 0:
-            if (timer >= PodiumPose_rodata_80360C08[0]) {
+            if (timer >= g_podiumCamPhaseFrames[0]) {
                 timer = 0;
                 state = 1;
             }
             break;
         case 1: {
-            t = 0.5f * Sinf_LUT_Wrap(180.0f * (1.0f - (float)timer / (float)PodiumPose_rodata_80360C08[1])) + 0.5f;
-            p0 = PodiumPose_rodata_80360BC0[0];
-            p1 = PodiumPose_rodata_80360BC0[2];
-            p2 = PodiumPose_rodata_80360BC0[4];
+            t = 0.5f * Sinf_LUT_Wrap(180.0f * (1.0f - (float)timer / (float)g_podiumCamPhaseFrames[1])) + 0.5f;
+            p0 = g_podiumCamEyeAt[0];
+            p1 = g_podiumCamEyeAt[2];
+            p2 = g_podiumCamEyeAt[4];
             Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
-            if (timer >= PodiumPose_rodata_80360C08[1]) {
+            if (timer >= g_podiumCamPhaseFrames[1]) {
                 timer = 0;
                 state = 4;
             }
             break;
         }
         case 2:
-            if (timer >= PodiumPose_rodata_80360C08[2]) {
+            if (timer >= g_podiumCamPhaseFrames[2]) {
                 timer = 0;
                 state = 3;
             }
             break;
         case 3: {
-            t = 0.5f * ((float)timer / (float)PodiumPose_rodata_80360C08[3]) + 0.5f;
-            p0 = PodiumPose_rodata_80360BC0[0];
-            p1 = PodiumPose_rodata_80360BC0[2];
-            p2 = PodiumPose_rodata_80360BC0[4];
+            t = 0.5f * ((float)timer / (float)g_podiumCamPhaseFrames[3]) + 0.5f;
+            p0 = g_podiumCamEyeAt[0];
+            p1 = g_podiumCamEyeAt[2];
+            p2 = g_podiumCamEyeAt[4];
             Curve_SinArcPoint(&p0, &p1, &p2, &eye, t);
-            if (timer >= PodiumPose_rodata_80360C08[3]) {
+            if (timer >= g_podiumCamPhaseFrames[3]) {
                 timer = 0;
                 state = 4;
             }
             break;
         }
         case 4:
-            if (timer >= PodiumPose_rodata_80360C08[4]) {
+            if (timer >= g_podiumCamPhaseFrames[4]) {
                 timer = 0;
                 state = 5;
             }
@@ -491,13 +506,13 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     lights = new SceneModel("ceremony.dat", 1);
     if (setCam == 1) {
         Vec3 v;
-        v.x = PodiumPose_rodata_80360BC0[0].x;
-        v.y = PodiumPose_rodata_80360BC0[0].y;
-        v.z = PodiumPose_rodata_80360BC0[0].z;
+        v.x = g_podiumCamEyeAt[0].x;
+        v.y = g_podiumCamEyeAt[0].y;
+        v.z = g_podiumCamEyeAt[0].z;
         CObj_LoadIntoGX(cam, &v);
-        v.x = PodiumPose_rodata_80360BC0[1].x;
-        v.y = PodiumPose_rodata_80360BC0[1].y;
-        v.z = PodiumPose_rodata_80360BC0[1].z;
+        v.x = g_podiumCamEyeAt[1].x;
+        v.y = g_podiumCamEyeAt[1].y;
+        v.z = g_podiumCamEyeAt[1].z;
         CObj_ApplyViewport(cam, &v);
     }
 }

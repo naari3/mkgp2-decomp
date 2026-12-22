@@ -15,8 +15,6 @@ void SprSlot_ClearAll();
 void Sprite_AdvanceAnim(Sprite *, float);
 const char *ResourceTable_GetFilePathPtr(int entry);
 const char *ResourceTable_GetName(int entry);
-extern const float lbl_806DA058, lbl_806DA068, lbl_806DA06C, lbl_806DA070, lbl_806DA074, lbl_806DA078, lbl_806DA07C;
-extern const double lbl_806DA060;
 }
 
 /* Parameter list handed to the sprite (one value, -1 terminated); Update and
@@ -37,7 +35,7 @@ struct clSpriteViewer : clJobRunner {
         repeat = 0;
         g_spriteViewerResList[0] = resource;
         sprite = new Sprite(0x1EB, 1, g_spriteViewerResList);
-        sprite->SetPos(lbl_806DA07C, lbl_806DA07C);
+        sprite->SetPos(100.0f, 100.0f);
         SpriteAnim_SetFlag(sprite, 1);
     }
     void Reload() {
@@ -62,7 +60,7 @@ clSpriteViewer::~clSpriteViewer() {
 
 int clSpriteViewer::Update() {
     clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (in->GetAccelerator() > lbl_806DA058) {
+    if (in->GetAccelerator() > 0.6f) {
         if (in->IsPressed(0x2000)) {
             if ((resource += 50) >= 0x2B00) resource -= 0x2B00;
             Reload();
@@ -72,11 +70,11 @@ int clSpriteViewer::Update() {
             Reload();
         }
         if (repeat <= 0) {
-            if (in->GetSteering() >= lbl_806DA060) {
+            if (in->GetSteering() >= 0.5) {
                 if ((resource += 50) >= 0x2B00) resource -= 0x2B00;
                 Reload(resource);
                 repeat += 10;
-            } else if (in->GetSteering() <= lbl_806DA068) {
+            } else if (in->GetSteering() <= (-0.5f)) {
                 if ((resource -= 50) < 0) resource += 0x2B00;
                 Reload(resource);
                 repeat += 10;
@@ -92,11 +90,11 @@ int clSpriteViewer::Update() {
             Reload();
         }
         if (repeat <= 0) {
-            if (in->GetSteering() >= lbl_806DA060) {
+            if (in->GetSteering() >= 0.5) {
                 if ((++resource) >= 0x2B00) resource -= 0x2B00;
                 Reload(resource);
                 repeat += 10;
-            } else if (in->GetSteering() <= lbl_806DA068) {
+            } else if (in->GetSteering() <= (-0.5f)) {
                 if ((--resource) < 0) resource += 0x2B00;
                 Reload(resource);
                 repeat += 10;
@@ -104,19 +102,19 @@ int clSpriteViewer::Update() {
         }
     }
     if (in->IsPressed(0x800)) resource = 0;
-    if (in->GetBrake() > lbl_806DA058) {
-        sprite->SetPos(lbl_806DA06C, lbl_806DA070);
+    if (in->GetBrake() > 0.6f) {
+        sprite->SetPos(0.0f, 240.0f);
     } else {
-        sprite->SetPos(lbl_806DA074, lbl_806DA070);
+        sprite->SetPos(320.0f, 240.0f);
     }
     if (repeat > 0) repeat--;
     SprSlot_ClearAll();
-    Sprite_AdvanceAnim(sprite, lbl_806DA078);
+    Sprite_AdvanceAnim(sprite, 0.0165f);
     return -2;
 }
 
 void clSpriteViewer::Draw() {
-    if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() <= lbl_806DA058) {
+    if (InputMgr_GetPlayer(GetInputManager(), 0)->GetBrake() <= 0.6f) {
         OverlayText(2, 0, 0, "[SPRITE TEST MODE]");
         OverlayText(2, 0, 1, "ID   : %05d", resource);
         if (ResourceTable_GetFilePathPtr(resource) != 0) {

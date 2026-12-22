@@ -7,8 +7,6 @@
 
 extern "C" {
 void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b);
-extern Vec lbl_803C2808;
-extern Vec lbl_803C2814;
 }
 
 #include "game/types/clObjCollChecker.h"

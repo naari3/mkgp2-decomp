@@ -190,7 +190,6 @@ static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(void *e, 
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
 extern void Effect_Burst_Res8F_Update(void *e);
-extern char lbl_803324C0[];
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void Vec3_Copy(void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -338,7 +337,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     if (sub->fx) {
-        JointByName_GetWorldPosition(&wp, &self->sprite, lbl_803324C0);
+        JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         VfxEffect_UpdateTwoChildSpinAndSound_Helper(sub->fx, wp, self->scale, self->sprite.alpha);
         o = DrawEffect_SpawnDirect(Effect_Burst_Res8F_Update);
         Vec3_Copy(o + 0x8C, &wp);

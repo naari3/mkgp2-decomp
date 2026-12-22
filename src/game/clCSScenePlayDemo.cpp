@@ -31,15 +31,11 @@ extern "C" const float Scene_80164614_rodata_80369798[255] = {
     83.3333359f, 5000.0f, 83.3333359f,
 };
 
-extern "C" const char lbl_80369B94[0x13] = "playlog7_short.bin";
-extern "C" const char lbl_80369BA8[0x13] = "playlog8_short.bin";
-extern "C" const char lbl_80369BBC[0x12] = "playlog7_long.bin";
-extern "C" const char lbl_80369BD0[0x12] = "playlog8_long.bin";
 static const DemoEntry163 demoEntries[4] = {
-    {12, 7, 0, 0, 0, lbl_80369B94},
-    {11, 8, 0, 0, 0, lbl_80369BA8},
-    {12, 7, 1, 0, 0, lbl_80369BBC},
-    {11, 8, 1, 0, 0, lbl_80369BD0},
+    {12, 7, 0, 0, 0, "playlog7_short.bin"},
+    {11, 8, 0, 0, 0, "playlog8_short.bin"},
+    {12, 7, 1, 0, 0, "playlog7_long.bin"},
+    {11, 8, 1, 0, 0, "playlog8_long.bin"},
 };
 #include "game/types/shared_data.h"
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
@@ -78,6 +74,10 @@ static inline void CapTime(float limit, float &value) { if (value > limit) value
 
 /* The scene and loader share one original file; definitions follow target order. */
 #include "game/types/clCSScenePlayDemo.h"
+
+/* The demo camera's eye and interest, handed to the effects every frame. */
+Vec g_playDemoEye;
+Vec g_playDemoInterest;
 
 /* fakematch: an uncalled diagnostic preserves the pooled base-name order,
  * following clLineManager::PrintLines. */
@@ -187,7 +187,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(s->scene);
             SceneFog_Apply();
-            Stub_NoOp_80030aec(s->scene);
+            clCamera_DebugDraw(s->scene);
             Object_RenderJObjIfWithinRange(s->lakitu);
             Jyugemu_Flag_Render(s->flag);
             Jyugemu_ReverseFlag_Render(s->reverseFlag);
@@ -196,7 +196,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             Subsystem36c_DispatchPass2_Timed(s->environment);
             AISystem_RenderAll(s->ai, 1);
             CollisionMgr_Render(s->collision);
-            NoopRenderHook_Pending_80064d28();
+            SoundDirection_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             for (int i = 0; i < 8; i++) {
@@ -286,10 +286,10 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     Jyugemu_ReverseFlag_Tick(s->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(s->banner);
     CourseEnvironment_UpdateAndCullZones_Timed(s->environment);
-    CObj_GetEyePosition(s->scene, &g_playDemoProjMtx);
-    CObj_GetInterest(s->scene, &g_playDemoScissor);
+    CObj_GetEyePosition(s->scene, &g_playDemoEye);
+    CObj_GetInterest(s->scene, &g_playDemoInterest);
     ItemObjectManager_Update();
-    VfxSlotMgr_Update(g_playDemoProjMtx, g_playDemoScissor);
+    VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
         float zero = 0.0f;
         float raceTime = g_raceTimeRemaining;

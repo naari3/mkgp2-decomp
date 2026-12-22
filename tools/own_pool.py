@@ -112,6 +112,18 @@ class Elf:
         return [struct.unpack('>IIi', self.d[s[4] + k * 12:s[4] + k * 12 + 12]) for k in range(s[5] // 12)]
 
 
+_ALL = {}
+
+
+def all_addrs():
+    """Every symbols.txt name with its address (any section)."""
+    if not _ALL:
+        for l in open(SYMS):
+            m = re.match(r'(\S+) = [.\w]+:0x([0-9A-F]+);', l)
+            if m: _ALL[m.group(1)] = int(m.group(2), 16)
+    return _ALL
+
+
 def load():
     sp = open(SPLITS).read()
     units = UNIT_RE.findall(sp)
@@ -186,6 +198,18 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     t = Elf(os.path.join(ROOT, 'build', VER, 'obj', base + '.o')); o = Elf(obj)
     pool = o.data('.sdata2'); pad8 = None
     if not pool: return 'no .sdata2 in the compiled object (literals are not in this unit?)'
+    # a pointer the unit defines in its pool (`const char *const p = "OFF"`
+    # or the address of a named object) is a relocation in the object
+    pool = bytearray(pool)
+    for off, info, add in o.relocs('.sdata2'):
+        if info & 0xFF != 1: return 'relocation type %d in .sdata2' % (info & 0xFF)
+        n, v, shndx = o.syms[info >> 8][:3]
+        if shndx == o.index('.sdata2'): to = lo + v  # a literal of the pool itself
+        else:
+            to = all_addrs().get(n)
+            if to is None: return 'pointer in .sdata2 to %s, which has no address in symbols.txt' % (n or 'a local')
+        pool[off:off + 4] = struct.pack('>I', to + add)
+    pool = bytes(pool)
     if len(pool) > hi - lo: return 'compiled pool is longer than the run (%#x > %#x)' % (len(pool), hi - lo)
     if pool != rd(lo, len(pool)): return 'pool bytes differ (order of literals)'
     if len(pool) < hi - lo:
@@ -209,7 +233,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
         if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld closes it unless the rename entry has "#preserve_comment": "1"; rerun with OWN_POOL_PADOK=1 and add that key)' % (v + z)
     # read by code, or by data: the RTTI type name (`"clFlow"`) can open the
     # pool and only the class's typeinfo in .sdata points at it (clFlow.cpp)
-    used = set(info >> 8 for sec in ('.text', '.sdata', '.data', '.rodata') if o.index(sec) >= 0
+    used = set(info >> 8 for sec in ('.text', '.sdata', '.data', '.rodata', '.sdata2') if o.index(sec) >= 0
                for off, info, add in o.relocs(sec))
     for i, (n, v, shndx, info) in enumerate(o.syms):
         if shndx == sd and n and (info & 0xF) == 1 and i not in used:
@@ -342,6 +366,9 @@ def c_string(raw):
     return '"%s"' % out
 
 
+DEFINED = set()  # labels a unit defines itself (see rewrite)
+
+
 def rewrite(files, names, sizes, name2addr, rd):
     """Write the labels as literals in `files`. Returns (error, needs_rostr).
 
@@ -352,7 +379,7 @@ def rewrite(files, names, sizes, name2addr, rd):
     import pool_literals
     srcs = {f: open(os.path.join(ROOT, f)).read() for f in files}
     alltext = '\n'.join(srcs.values())
-    scalar = {}; array = {}; rostr = False; bad = []; fview = {}
+    scalar = {}; array = {}; rostr = False; bad = []; fview = {}; defined = set()
 
     def flit(raw, dbl):
         t = pool_literals.lit(raw, dbl)
@@ -365,6 +392,10 @@ def rewrite(files, names, sizes, name2addr, rd):
     FL = r'(?:float|f32)'; DB = r'(?:double|f64)'; CH = r'(?:unsigned char|signed char|char|u8|s8)'
     for n in names:
         if not re.search(r'\b%s\b' % n, alltext): continue
+        # defined in the unit by hand (a table the unit's pool holds in
+        # front of its literals): nothing to rewrite
+        if re.search(r'^[^;\n]*\bconst\b[^;\n]*\b%s\b\s*(\[[^\]]*\])?\s*=' % n, alltext, re.M):
+            defined.add(n); DEFINED.add(n); continue
         m = re.search(r'\bextern\s+(?:"C"\s+)?(?:(?:const|volatile|static)\s+)*(%s|%s|%s)\s+(?:const\s+)?[^;(){}]*?\b%s\b\s*(\[[^\]]*\])?' % (FL, DB, CH, n), alltext)
         if not m:
             # a float declared as an integer and read through a float view:
@@ -393,25 +424,29 @@ def rewrite(files, names, sizes, name2addr, rd):
     known = set(scalar) | set(array) | set(fview)
     VIEW = r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*(\w+)\s*\)?\s*\)'
     vmac = [m.group(1) for m in re.finditer(r'#\s*define\s+(\w+)\((\w+)\)\s+' + VIEW, alltext) if m.group(2) == m.group(3)]
+    # the labels by name: lbl_XXXXXXXX, or a name some session gave a pool
+    # constant (FLOAT_deg2rad)
+    KN = r'\b(?:%s)\b' % '|'.join(sorted(map(re.escape, known), key=len, reverse=True)) if known else r'\blbl_[0-9A-F]{8}\b'
     for f, src in srcs.items():
         def decl(m):
             parts = m.group(2).split(',')
-            lab = [re.search(r'\blbl_[0-9A-F]{8}\b', q) for q in parts]
+            lab = [re.search(KN, q) for q in parts]
             keep = [q for q, l in zip(parts, lab) if not (l and l.group(0) in known)]
             if len(keep) == len(parts): return m.group(0)
             if not keep: return ''
             if keep[0] is not parts[0]:  # the type is spelled in front of the first name
                 keep[0] = parts[0][:lab[0].start()] + keep[0].lstrip()
             return m.group(1) + ','.join(keep) + ';' + m.group(3) + '\n'
-        src = re.sub(r'^([ \t]*extern\s+)([^;(){}\n]*\blbl_[0-9A-F]{8}\b[^;(){}\n]*);([^\n]*)\n', decl, src, flags=re.M)
+        src = re.sub(r'^([ \t]*extern\s+)([^;(){}\n]*%s[^;(){}\n]*);([^\n]*)\n' % KN, decl, src, flags=re.M)
         if fview:
             L = '(%s)' % '|'.join(map(re.escape, fview))
             for mac in vmac:
                 src = re.sub(r'\b%s\(\s*%s\s*\)' % (re.escape(mac), L), lambda m: fview[m.group(1)], src)
             src = re.sub(r'\(\s*\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*\(?\s*%s\s*\)?\s*\)' % L, lambda m: fview[m.group(1)], src)
             src = re.sub(r'\*\s*\(\s*(?:const\s+)?float\s*\*\s*\)\s*&\s*%s\b' % L, lambda m: fview[m.group(1)], src)
+        for n, vals in array.items():
             src = re.sub(r'\b%s\s*\[\s*(\d+)\s*\]' % n, lambda m: vals[int(m.group(1))] if int(m.group(1)) < len(vals) else m.group(0), src)
-        src = re.sub(r'\blbl_[0-9A-F]{8}\b', lambda m: scalar.get(m.group(0), m.group(0)), src)
+        src = re.sub(KN, lambda m: scalar.get(m.group(0), m.group(0)), src)
         src = re.sub(r'\((?:const )?char \*\)\s*(?=")', '', src)
         src = re.sub(r'\n{3,}', '\n\n', src)
         open(os.path.join(ROOT, f), 'w').write(src)
@@ -503,6 +538,15 @@ def remap_keys(unit, old, new, lo, hi, keys, strict=False):
         if sec == '.sdata2' and not strict:
             m = re.match(r'extern:lbl_([0-9A-F]{8})$', val) if isinstance(val, str) else None
             if m and lo <= int(m.group(1), 16) < hi: out[k] = None; continue
+            if m:
+                # a string literal another unit's pool holds (a shared RTTI name):
+                # it stays a literal, follow it to its new number by its bytes
+                od = eo.data('.sdata2'); nd = en.data('.sdata2')
+                want = od[v:od.find(b'\0', v) + 1] if b'\0' in od[v:] else b''
+                hits = [n for (s2, v2), n in nsym.items() if s2 == '.sdata2' and want and nd[v2:v2 + len(want)] == want]
+                if want and len(hits) == 1:
+                    if hits[0] != k: out[k] = hits[0]
+                    continue
             return 'rename key %s names a pool object as %s' % (k, val), None
         if (sec, v) not in nsym: return 'rename key %s (%s+%#x) has no object after the rewrite' % (k, sec, v), None
         if nsym[(sec, v)] != k: out[k] = nsym[(sec, v)]
@@ -578,7 +622,8 @@ def convert(unit, run, name2addr, rd, renames, sizes):
         os.replace(o2, o2 + '.before'); before[u2] = o2 + '.before'
     err, rostr = rewrite(files, names, sizes, name2addr, rd)
     if not err:
-        left = sh(args).stdout.split()
+        rest = [n for n in names if n not in DEFINED]
+        left = sh(['git', 'grep', '-l', '-w'] + [x for n in rest for x in ('-e', n)] + ['--', 'src', 'include', ':!src/game/autodata']).stdout.split() if rest else []
         if left: err = 'label still named after the rewrite in ' + ' '.join(left[:3])
     if not err:
         obj, err, rostr = compile_unit(unit, rostr)

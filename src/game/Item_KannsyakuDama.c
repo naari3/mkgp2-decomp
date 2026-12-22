@@ -39,7 +39,15 @@ extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int f
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *);
 
-extern ItemBendParam g_kannsyakuDamaPieceBends[7];
+ItemBendParam g_kannsyakuDamaPieceBends[7] = {
+    { -0.12217302f, 0.20943946f, 0.0f },
+    { -0.14835295f, 0.13962631f, 0.0f },
+    { -0.17453289f, 0.069813155f, 0.0f },
+    { -0.069813155f, 0.0f, 0.0f },
+    { -0.017453289f, -0.069813155f, 0.0f },
+    { -0.09599309f, -0.13962631f, 0.0f },
+    { -0.043633223f, -0.20943946f, 0.0f }
+};
 
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
 {

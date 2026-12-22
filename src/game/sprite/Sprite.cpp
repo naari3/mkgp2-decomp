@@ -23,6 +23,139 @@ typedef struct SpriteView {
 /* The sprite being built by the SprSlot_ calls. */
 #include "game/types/SprMgr.h"
 
+/* Sprite animation file names (.rodata 0x8037DDE0..0x803810A4) and the
+ * table that maps animation ids to them (.data from 0x80496428). */
+const char *g_spriteAnimNames[492] = {
+    "ani_100cc_nonsel_end.bin", "ani_100cc_sel_end.bin", "ani_100cc_sel_loop.bin", "ani_100cc_sel_ok.bin",
+    "ani_100cc_start.bin", "ani_150cc_nonsel_end.bin", "ani_150cc_sel_end.bin", "ani_150cc_sel_loop.bin",
+    "ani_150cc_sel_ok.bin", "ani_150cc_start.bin", "ani_50cc_nonsel_end.bin", "ani_50cc_sel_end.bin",
+    "ani_50cc_sel_loop.bin", "ani_50cc_sel_ok.bin", "ani_50cc_start.bin", "ani_blue_plate01_end.bin",
+    "ani_blue_plate01_start.bin", "ani_blue_plate02_end.bin", "ani_blue_plate02_start.bin", "ani_blue_plate_03_end.bin",
+    "ani_cansel_button.bin", "ani_CARDinfo_Iinfo_cursol_L.bin", "ani_CARDinfo_Iinfo_cursol_R.bin", "ani_CARDinfo_ITEM_sel_loop.bin",
+    "ani_CARDinfo_VSstar_gold.bin", "ani_card_img_017.bin", "ani_CHARAsel_base_change.bin", "ani_CHARAsel_base_end.bin",
+    "ani_CHARAsel_base_start.bin", "ani_CHARAsel_icon_sel_end.bin", "ani_CHARAsel_icon_sel_loop.bin", "ani_CHARAsel_icon_sel_ok.bin",
+    "ani_CHARAsel_icon_start.bin", "ani_Coin_prize_power.bin", "ani_COURSEimg_start.bin", "ani_COURSEsel_eBG_end.bin",
+    "ani_COURSEsel_eBG_start.bin", "ani_COURSEsel_eBG_toHARD_loop.bin", "ani_COURSEsel_hBG_end.bin", "ani_COURSEsel_hBG_start.bin",
+    "ani_COURSEsel_hBG_toEASY_loop.bin", "ani_cp_count.bin", "ani_cp_GPstart.bin", "ani_cp_ITEMBOX_open.bin",
+    "ani_cp_MAP_MYicon.bin", "ani_cp_rank_change.bin", "ani_cp_TAstart.bin", "ani_cp_timer_X_last5.bin",
+    "ani_cp_VSstart.bin", "ani_CUPfig_nonsel_end.bin", "ani_CUPfig_sel_loop.bin", "ani_CUPfig_sel_ok.bin",
+    "ani_CUPfig_start.bin", "ani_CUPsel_INFObase_end.bin", "ani_CUPsel_INFObase_start.bin", "ani_CUPsel_oBG_end.bin",
+    "ani_CUPsel_oBG_start.bin", "ani_CUPsel_uBG_end.bin", "ani_CUPsel_uBG_start.bin", "ani_C_ROUNDimg_nonsel_end.bin",
+    "ani_C_ROUNDimg_sel_end.bin", "ani_C_ROUNDimg_sel_loop.bin", "ani_C_ROUNDimg_sel_ok.bin", "ani_down_cursol.bin",
+    "ani_ef_resA_prizeicon.bin", "ani_ef_resA_prizeinfo_base.bin", "ani_ef_resA_trophy_base.bin", "ani_ef_res_clear_msg.bin",
+    "ani_GPinfo_start.bin", "ani_green_plate01_end.bin", "ani_green_plate01_loop.bin", "ani_green_plate01_start.bin",
+    "ani_green_plate02_end.bin", "ani_green_plate02_start.bin", "ani_handle_rot.bin", "ani_hbg_001.bin",
+    "ani_hbg_002.bin", "ani_ITEMicon_base_start.bin", "ani_ITEMicon_sel_1_ok.bin", "ani_ITEMicon_sel_2_ok.bin",
+    "ani_ITEMicon_sel_3_ok.bin", "ani_ITEMicon_sel_loop.bin", "ani_ITEMicon_sel_ok.bin", "ani_ITEMinfo_card_ok.bin",
+    "ani_ITEMru_msg01_end.bin", "ani_ITEMru_msg01_loop.bin", "ani_ITEMru_msg01_start.bin", "ani_ITEMsel_cursol_L.bin",
+    "ani_ITEMsel_cursol_R.bin", "ani_ITEMsel_PACKsel_ok.bin", "ani_ITEMsel_PACK_plate_start.bin", "ani_namCAMshot_count.bin",
+    "ani_namCAMshot_cursol_L.bin", "ani_namCAMshot_cursol_R.bin", "ani_namCAMshot_ef_loop.bin", "ani_namCAMshot_Lcursol.bin",
+    "ani_namCAMshot_msg_a.bin", "ani_namCAMshot_msg_b.bin", "ani_namCAMshot_msg_loop.bin", "ani_namCAMshot_Rcursol.bin",
+    "ani_namCAM_ef_cry.bin", "ani_Name_e_24ok.bin", "ani_Name_e_24sel.bin", "ani_Name_e_64ok.bin",
+    "ani_nextROUNDinfo.bin", "ani_nonsel_card00_end.bin", "ani_nonsel_card00_start.bin", "ani_nonsel_card01_end.bin",
+    "ani_nonsel_card01_start.bin", "ani_nonsel_card02_end.bin", "ani_nonsel_card02_start.bin", "ani_nonsel_card03_end.bin",
+    "ani_nonsel_card03_start.bin", "ani_nonsel_COURSEimg_end.bin", "ani_N_ROUNDimg_nonsel_end.bin", "ani_ok_button.bin",
+    "ani_pedal_A.bin", "ani_pedal_B.bin", "ani_resA_trophy_change.bin", "ani_res_clear_100cc.bin",
+    "ani_res_clear_150cc.bin", "ani_res_clear_50cc.bin", "ani_res_clear_msg.bin", "ani_res_clear_sp100cc.bin",
+    "ani_res_clear_sp150cc.bin", "ani_res_clear_sp50cc.bin", "ani_res_msg_toCH_start.bin", "ani_ROUNDimg_nonsel_end.bin",
+    "ani_ROUNDimg_sel_end.bin", "ani_ROUNDimg_sel_loop.bin", "ani_ROUNDimg_sel_ok.bin", "ani_ROUNDinfo_base_end.bin",
+    "ani_ROUNDinfo_base_start.bin", "ani_ROUNDsel_msg_chok.bin", "ani_sel_card00_end.bin", "ani_sel_card00_loop.bin",
+    "ani_sel_card00_ok.bin", "ani_sel_card00_start.bin", "ani_sel_card01_end.bin", "ani_sel_card01_loop.bin",
+    "ani_sel_card01_ok.bin", "ani_sel_card01_start.bin", "ani_sel_card02_end.bin", "ani_sel_card02_loop.bin",
+    "ani_sel_card02_ok.bin", "ani_sel_card02_start.bin", "ani_sel_card03_end.bin", "ani_sel_card03_loop.bin",
+    "ani_sel_card03_ok.bin", "ani_sel_card03_start.bin", "ani_sel_COURSEimg_end.bin", "ani_sel_COURSEimg_loop.bin",
+    "ani_sel_COURSEimg_ok.bin", "ani_SGplate_ef_add.bin", "ani_SGplate_end.bin", "ani_SGplate_start.bin",
+    "ani_sp_cursol_loop.bin", "ani_sp_cursol_start.bin", "ani_sp_reverse_icon.bin", "ani_TAinfo_start.bin",
+    "ani_TIMER_number_last.bin", "ani_TIMER_number_X.bin", "ani_TIMER_number_XX.bin", "ani_TIMER_ring_last5_loop.bin",
+    "ani_TIMER_ring_last5_start.bin", "ani_TIMER_ring_loop.bin", "ani_TIMER_ring_start.bin", "ani_title_FONT001_end.bin",
+    "ani_title_FONT001_start.bin", "ani_title_FONT002_end.bin", "ani_title_FONT002_start.bin", "ani_title_FONT003_end.bin",
+    "ani_title_FONT003_start.bin", "ani_title_FONT008_end.bin", "ani_title_FONT008_start.bin", "ani_title_FONT009_end.bin",
+    "ani_title_FONT009_start.bin", "ani_title_FONT010_end.bin", "ani_title_FONT010_start.bin", "ani_title_FONT011_end.bin",
+    "ani_title_FONT011_start.bin", "ani_title_FONT012_end.bin", "ani_title_FONT012_start.bin", "ani_title_FONT013_end.bin",
+    "ani_title_FONT013_start.bin", "ani_title_FONT014_end.bin", "ani_title_FONT014_start.bin", "ani_title_FONT015_end.bin",
+    "ani_title_FONT015_start.bin", "ani_title_FONT016_end.bin", "ani_title_FONT016_start.bin", "ani_title_FONT017_end.bin",
+    "ani_title_FONT017_start.bin", "ani_title_FONT018_end.bin", "ani_title_FONT018_start.bin", "ani_title_FONT019_end.bin",
+    "ani_title_FONT019_start.bin", "ani_title_FONT020_end.bin", "ani_title_FONT020_start.bin", "ani_title_FONT_end.bin",
+    "ani_title_FONT_start.bin", "ani_VSID_plate_standby.bin", "ani_VSwait_add.bin", "ani_VSwait_msg_loop.bin",
+    "ani_VSwait_seat.bin", "ani_white_BG.bin", "at_anim_c10_chara_dk.bin", "at_anim_c10_chara_mpac.bin",
+    "at_anim_c10_chara_wario.bin", "at_anim_c10_chara_yoshi.bin", "at_anim_c15_smoke.bin", "at_anim_c5_title.bin",
+    "at_anim_c8_chara.bin", "at_anim_c9_chara.bin", "at_anim_c9_chara_luigi.bin", "at_anim_c9_chara_pac.bin",
+    "at_anim_c9_chara_peach.bin", "at_anim_co_logo_BNGmark.bin", "at_anim_co_logo_nam.bin", "E_ani_title_FONT001_end.bin",
+    "E_ani_title_FONT001_start.bin", "E_ani_title_FONT002_end.bin", "E_ani_title_FONT002_start.bin", "E_ani_title_FONT003_end.bin",
+    "E_ani_title_FONT003_start.bin", "E_ani_title_FONT008_end.bin", "E_ani_title_FONT008_start.bin", "E_ani_title_FONT009_end.bin",
+    "E_ani_title_FONT009_start.bin", "E_ani_title_FONT010_end.bin", "E_ani_title_FONT010_start.bin", "E_ani_title_FONT011_end.bin",
+    "E_ani_title_FONT011_start.bin", "E_ani_title_FONT012_end.bin", "E_ani_title_FONT012_start.bin", "E_ani_title_FONT013_end.bin",
+    "E_ani_title_FONT013_start.bin", "E_ani_title_FONT014_end.bin", "E_ani_title_FONT014_start.bin", "E_ani_title_FONT015_end.bin",
+    "E_ani_title_FONT015_start.bin", "E_ani_title_FONT016_end.bin", "E_ani_title_FONT016_start.bin", "E_ani_title_FONT017_end.bin",
+    "E_ani_title_FONT017_start.bin", "E_ani_title_FONT018_end.bin", "E_ani_title_FONT018_start.bin", "E_ani_title_FONT019_end.bin",
+    "E_ani_title_FONT019_start.bin", "E_ani_title_FONT020_end.bin", "E_ani_title_FONT020_start.bin", "E_at_anim_c10_chara_akabei.bin",
+    "E_at_anim_c10_chara_kino.bin", "E_at_anim_c10_chara_koopa.bin", "E_at_anim_c11_word.bin", "E_at_anim_c13_chara.bin",
+    "E_at_anim_c17_chara.bin", "E_at_anim_c19_word.bin", "E_at_anim_c20_word.bin", "E_at_anim_c21_word.bin",
+    "E_at_anim_c22_word.bin", "E_at_anim_c23_word.bin", "E_at_anim_c24_word.bin", "E_at_anim_c27_title.bin",
+    "E_at_anim_c7_word.bin", "E_at_anim_co_logo_bng_name.bin", "E_at_anim_co_logo_nin.bin", "E_at_namCAM_msg.bin",
+    "E_sp_next_goods.bin", "E_sp_rare_goods.bin", "E_tab_title_FONT_base_001.bin", "E_tab_title_FONT_base_002.bin",
+    "E_tab_title_FONT_base_003.bin", "E_tab_title_FONT_base_004.bin", "E_tab_title_FONT_base_005.bin", "E_tab_title_FONT_base_006.bin",
+    "E_tab_title_FONT_base_007.bin", "E_tab_title_FONT_base_008.bin", "E_tab_title_FONT_base_009.bin", "E_tab_title_FONT_base_010.bin",
+    "E_tab_title_FONT_base_011.bin", "E_tab_title_FONT_base_012.bin", "E_tab_title_FONT_base_013.bin", "E_tab_title_FONT_base_014.bin",
+    "E_tab_title_FONT_base_015.bin", "E_tab_title_FONT_base_016.bin", "E_tab_title_FONT_base_016_02.bin", "E_tab_title_FONT_base_017.bin",
+    "E_tab_title_FONT_base_018.bin", "E_tab_title_FONT_base_019.bin", "E_tab_title_FONT_base_020.bin", "E_tab_title_FONT_base_023.bin",
+    "E_tab_title_FONT_base_025.bin", "E_tab_VSwait_cre_msg01.bin", "E_tab_VSwait_cre_msg02.bin", "E_tab_VSwait_cre_msg03.bin",
+    "E_tab_VSwait_cre_msg04.bin", "E_tab_VSwait_msg02.bin", "E_tab_VSwait_std.bin", "JP_at_anim_c10_chara.bin",
+    "JP_at_anim_c10_chara_akabei.bin", "JP_at_anim_c10_chara_kino.bin", "JP_at_anim_c10_chara_koopa.bin", "JP_at_anim_c11_word.bin",
+    "JP_at_anim_c13_chara.bin", "JP_at_anim_c17_chara.bin", "JP_at_anim_c19_word.bin", "JP_at_anim_c20_word.bin",
+    "JP_at_anim_c21_word.bin", "JP_at_anim_c22_word.bin", "JP_at_anim_c23_word.bin", "JP_at_anim_c24_word.bin",
+    "JP_at_anim_c27_title.bin", "JP_at_anim_c7_word.bin", "JP_at_anim_co_logo_BNGname.bin", "JP_at_anim_co_logo_bng_name.bin",
+    "JP_at_anim_co_logo_nin.bin", "JP_at_namCAM_msg.bin", "JP_sp_coin_mileage_bar.bin", "JP_sp_coin_mileage_base.bin",
+    "JP_sp_coin_mileage_line.bin", "JP_tab_VSwait_cre_msg01.bin", "JP_tab_VSwait_cre_msg02.bin", "JP_tab_VSwait_cre_msg03.bin",
+    "JP_tab_VSwait_cre_msg04.bin", "JP_tab_VSwait_cre_msg05.bin", "JP_tab_VSwait_cre_msg06.bin", "sp_anim_gameover.bin",
+    "sp_ch_coin_mileage_base.bin", "sp_next_goods.bin", "sp_rare_goods.bin", "tab_100cc_nonsel_loop.bin",
+    "tab_150cc_nonsel_loop.bin", "tab_50cc_nonsel_loop.bin", "tab_at_namCAM_msg.bin", "tab_BGimg.bin",
+    "tab_blue_plate_03.bin", "tab_CARDinfo_base_BG.bin", "tab_CARDinfo_card01.bin", "tab_CARDinfo_card02.bin",
+    "tab_CARDinfo_card03.bin", "tab_CARDinfo_GP_DC.bin", "tab_CARDinfo_GP_DK.bin", "tab_CARDinfo_GP_KC.bin",
+    "tab_CARDinfo_GP_MH.bin", "tab_CARDinfo_GP_PL.bin", "tab_CARDinfo_GP_RR1.bin", "tab_CARDinfo_GP_RR2.bin",
+    "tab_CARDinfo_GP_WS.bin", "tab_CARDinfo_GP_YP.bin", "tab_CARDinfo_ITEMbase_nonsel.bin", "tab_CARDinfo_ITEMbase_sel.bin",
+    "tab_CARDinfo_ITEM_new.bin", "tab_CARDinfo_msg2_noB.bin", "tab_CARDinfo_msg2_yesB.bin", "tab_CARDinfo_msg_noA.bin",
+    "tab_CARDinfo_msg_noB.bin", "tab_CARDinfo_msg_yesA.bin", "tab_CARDinfo_msg_yesB.bin", "tab_CHARAsel_base.bin",
+    "tab_CHARAsel_icon_nonsel_loop.bin", "tab_CHARAsel_icon_std.bin", "tab_CHARAsel_msgbase.bin", "tab_CHARAsel_stars.bin",
+    "tab_COURSEimg_std.bin", "tab_COURSEsel_eBG.bin", "tab_COURSEsel_eBG_line.bin", "tab_COURSEsel_hBG.bin",
+    "tab_COURSEsel_hBG_line.bin", "tab_cp_coins.bin", "tab_cp_ITEMBOX_close.bin", "tab_cp_ITEMBOX_open.bin",
+    "tab_cp_LAP.bin", "tab_cp_meter.bin", "tab_cp_record_LAP.bin", "tab_cp_record_LAP_X.bin",
+    "tab_cp_record_TOTAL.bin", "tab_cp_TArecord.bin", "tab_cp_timer_X.bin", "tab_cp_timer_XX.bin",
+    "tab_cp_timer_XXX.bin", "tab_cp_VS_coins.bin", "tab_credit.bin", "tab_CUPfig.bin",
+    "tab_CUPfig_nonsel_std.bin", "tab_CUPfig_sel_std.bin", "tab_CUPfig_std.bin", "tab_CUPsel_INFObase.bin",
+    "tab_CUPsel_oBG.bin", "tab_CUPsel_o_line.bin", "tab_CUPsel_R_1.bin", "tab_CUPsel_R_2.bin",
+    "tab_CUPsel_R_3.bin", "tab_CUPsel_R_4.bin", "tab_CUPsel_R_C1.bin", "tab_CUPsel_R_C2.bin",
+    "tab_CUPsel_R_C3.bin", "tab_CUPsel_R_C4.bin", "tab_CUPsel_uBG.bin", "tab_CUPsel_u_line.bin",
+    "tab_C_ROUNDimg_nonsel_loop.bin", "tab_C_ROUNDimg_std.bin", "tab_goods_window.bin", "tab_GPinfo_BG.bin",
+    "tab_GPinfo_msgline.bin", "tab_GPinfo_round.bin", "tab_GPinfo_std.bin", "tab_hbg.bin",
+    "tab_hbg2.bin", "tab_hbg3.bin", "tab_ITEMicon_nonsel_std.bin", "tab_ITEMicon_sel_1.bin",
+    "tab_ITEMicon_sel_2.bin", "tab_ITEMicon_sel_3.bin", "tab_ITEMicon_sel_std.bin", "tab_ITEMinfo_card.bin",
+    "tab_ITEMinfo_msgline.bin", "tab_ITEMsel_ICONbase.bin", "tab_ITEMsel_INFObase.bin", "tab_ITEMsel_INFObase_B.bin",
+    "tab_ITEMsel_INFObase_T.bin", "tab_ITEMsel_msgbase.bin", "tab_ITEMsel_new_icon.bin", "tab_ITEMsel_PACKsel_nonsel.bin",
+    "tab_ITEMsel_PACKsel_sel.bin", "tab_ITEMsel_PACK_std.bin", "tab_ITEMsel_PACsel_nonsel.bin", "tab_ITEMsel_PACsel_sel.bin",
+    "tab_itw06.bin", "tab_namCAMshot_BG.bin", "tab_namCAMshot_frame.bin", "tab_namCAMshot_IDplate.bin",
+    "tab_namCAMshot_nameplate.bin", "tab_namCAMshot_unknown.bin", "tab_namCAM_chara.bin", "tab_namCAM_ori.bin",
+    "tab_nonsel_card00_loop.bin", "tab_nonsel_card01_loop.bin", "tab_nonsel_card02_loop.bin", "tab_nonsel_card03_loop.bin",
+    "tab_nonsel_COURSEimg_loop.bin", "tab_N_ROUNDimg_nonsel_loop.bin", "tab_N_ROUNDimg_std.bin", "tab_resA_trophy_base.bin",
+    "tab_res_msg_toCH.bin", "tab_ROUNDimg_nonsel_loop.bin", "tab_ROUNDimg_std.bin", "tab_ROUNDinfo_base.bin",
+    "tab_ROUNDsel_line.bin", "tab_SGplate.bin", "tab_TAinfo_BG.bin", "tab_TAinfo_record.bin",
+    "tab_TAinfo_std.bin", "tab_TArank_set.bin", "tab_title_FONT008.bin", "tab_title_FONT016_2.bin",
+    "tab_title_FONT_base_001.bin", "tab_title_FONT_base_002.bin", "tab_title_FONT_base_003.bin", "tab_title_FONT_base_004.bin",
+    "tab_title_FONT_base_005.bin", "tab_title_FONT_base_006.bin", "tab_title_FONT_base_007.bin", "tab_title_FONT_base_008.bin",
+    "tab_title_FONT_base_009.bin", "tab_title_FONT_base_010.bin", "tab_title_FONT_base_011.bin", "tab_title_FONT_base_012.bin",
+    "tab_title_FONT_base_013.bin", "tab_title_FONT_base_014.bin", "tab_title_FONT_base_015.bin", "tab_title_FONT_base_016.bin",
+    "tab_title_FONT_base_017.bin", "tab_title_FONT_base_018.bin", "tab_title_FONT_base_019.bin", "tab_title_FONT_base_020.bin",
+    "tab_title_FONT_base_023.bin", "tab_title_FONT_loop.bin", "tab_trophy.bin", "tab_VSID_plate.bin",
+    "tab_VSinfo_names.bin", "tab_VSinfo_plate.bin", "tab_VSwait_BG.bin", "tab_VSwait_cre_msg01.bin",
+    "tab_VSwait_msg02.bin", "tab_VSwait_std.bin", "tab_VS_IDicon_ID1.bin", "tab_VS_IDicon_ID2.bin",
+    "tab_VS_IDicon_ID3.bin", "tab_VS_IDicon_ID4.bin", "tab_white_BG.bin", "test.bin"
+};
+int g_sprSlotSpecialIds[24] = {
+    3182, 5440, 5484, 7350, 7379, 7704, 7705, 7706,
+    7707, 7708, 7741, 11001, 7509, 6025, 6906, 6907,
+    6419, 7659, 5254, 5255, 5256, 5257, 5258, 7660
+};
+
 extern SprMgr g_sprSlotState;
 
 const char *SpriteAnim_GetName(SpriteAnim *s);
@@ -264,11 +397,9 @@ void SpriteAnim_DrawFrames(SpriteAnim *s, SpriteAnimFrame *frames, float *matrix
 }
 #pragma pop
 
-extern const char lbl_80381098[];
-
 const char *SpriteAnim_GetName(SpriteAnim *s) {
     if (s->data == 0) {
-        return lbl_80381098;
+        return "No-Flash";
     }
     return s->name;
 }
@@ -437,7 +568,8 @@ int Sprite_SetAnimParam(SpriteAnim *s, short key, short val) {
 
 extern BackupData g_backupData;
 extern Remap g_spriteAnimRegionRemap[1];
-extern const char *g_spriteAnimNames[];
+Remap g_spriteAnimRegionRemap[1] = { { -1, -1 } };
+int g_spriteSystemInited = -1;
 
 static inline int Remap_(int id) {
     int i;
@@ -557,7 +689,10 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
 
 /* The 0x30-byte sprite (game/types/Sprite.h) as this helper sees it. */
 
-extern int g_liveSpriteCount;            /* .sbss live-sprite counter */
+unsigned char g_spriteSystemActive;
+int g_liveSpriteCount;            /* .sbss live-sprite counter */
+int g_sprSlotCount;
+int g_spriteAnimDataRefCount;
 extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
 void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
@@ -576,8 +711,6 @@ void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
     }
     return self;
 }
-
-extern int g_liveSpriteCount;
 
 static inline unsigned char LoadAnim(SpriteAnim *s, int id, unsigned char preload, short *params) {
     if (s->data != 0) {
@@ -650,8 +783,6 @@ SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, sh
     return s;
 }
 
-extern unsigned char g_spriteSystemActive;
-
 int SpriteSystem_End(unsigned char force) {
     if (!g_spriteSystemActive) {
         return 1;
@@ -703,7 +834,6 @@ int SprFile_Relocate(SpriteAnimData *f, short *params) {
 }
 
 extern int g_sprSlotHandles[200];
-extern int g_sprSlotCount;
 extern void SpriteHandle_SetActiveFlag(int h, int flag);
 extern void SpriteHandle_RecomputeCull(int h);
 
@@ -784,7 +914,6 @@ void SprSlot_SetPos(float x, float y) {
 #pragma push
 #pragma use_lmw_stmw on
 
-extern int g_sprSlotSpecialIds[24];
 extern void ResCtrl_Clear(ResCtrl *rc);
 extern int SpriteHandle_CreateDefault(ResCtrl *rc, void *dst);
 
@@ -839,7 +968,6 @@ void SprSlot_ClearAll(void) {
 }
 
 extern int g_spriteSystemInited;
-extern int g_spriteAnimDataRefCount;
 extern void ReleaseResource(short id);
 extern void MemoryManager_Free(void *p);
 
@@ -973,4 +1101,6 @@ int SpriteSystem_EnsureInit(void) {
 
 extern "C" {
 SprMgr g_sprSlotState;
+int g_sprSlotHandles[200];
+short g_spritePreloadIds[50];
 }

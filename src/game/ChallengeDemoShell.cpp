@@ -9,8 +9,8 @@
 
 extern "C" {
 
-extern const char *g_challengeDemoDKFile;
-extern const char *g_challengeDemoDKPlayerJoint;
+const char *g_challengeDemoDKFile = "challenge_demo_DK.dat";
+const char *g_challengeDemoDKPlayerJoint = "DK_challenge_demo_player_set_joint";
 int sprintf(char *s, const char *format, ...);
 void KartMovement_EquipItem(DemoDriver *driver, int item);
 unsigned char RenderObj_UseItem(DemoDriver *driver, unsigned char a, unsigned char b);

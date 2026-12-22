@@ -323,7 +323,9 @@ void HSD_StartRender(HSD_RenderPass pass)
     }
 }
 
-void fn_802D47E8(void)
+/* Closes the pass HSD_StartRender opened (callers: the shadow pass and
+ * the frame's post-draw hook); nothing is left to do here. Name ASSUMED. */
+void HSD_EndRender(void)
 {
     // Does nothing, but needs the comparison to match
     if (current_render_pass == HSD_RP_OFFSCREEN) {

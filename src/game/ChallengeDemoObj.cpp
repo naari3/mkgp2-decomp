@@ -6,10 +6,8 @@
 #include "game/types/clCGameDemoMR.h"
 
 extern "C" {
-extern const char lbl_80356070[21] = "MH_challenge_map.dat";
-extern const char lbl_80356088[35] = "MH_challenge_demo_player_set_joint";
-extern const char *g_challengeMapMHFile;
-extern const char *g_challengeDemoMHPlayerJoint;
+const char *g_challengeMapMHFile = "MH_challenge_map.dat";
+const char *g_challengeDemoMHPlayerJoint = "MH_challenge_demo_player_set_joint";
 }
 
 static inline void SetupJointMatrix(HSD_JObj *jobj) {

@@ -2,6 +2,7 @@
 #include "game/types/StickyItemWork.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
+#include "game/speed_curves.h"
 #include "game/DrawEffectAccess.h"
 
 extern void *KartDriver_GetKartRootMtx(void *kart);
@@ -33,7 +34,33 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
-extern Vec lbl_803315D8;
+
+/* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
+ * the data of the item units that follow (Item_FireBall.c to
+ * Item_BossGaraga.c), which have no .rodata of their own. */
+static const Vec sScaleInit = { 1.0f, 1.0f, 1.0f };
+static const Vec sHomeOffset = { 0.0f, 12.0f, 15.0f };
+static const char sChain6Joint[16] = "item_chn6_joint";
+static const char sEffectJoint[28] = "item_warai_effect_joint";
+const Vec lbl_80331610 = { 0.0f, 1.0f, 0.0f };
+const Vec lbl_8033161C = { 0.26179934f, 2.530727f, 0.0f };
+const char lbl_80331628[] = "kansaku_motion_80f_purple_joint";
+const char lbl_80331648[] = "item_eye1_joint";
+const char lbl_80331658[] = "item_eye2_joint";
+const Vec lbl_80331668 = { 0.0f, 2.0f, 0.0f };
+const Vec lbl_80331674 = { 0.785398f, 2.356194f, 0.0f };
+const char lbl_80331680[] = "item_center_joint";
+
+/* Scale keyframes of the two laugh-bag animations (.data, ahead of the
+ * jump tables of the functions below). */
+typedef struct WaraiBukuroScaleKeys {
+    float t[9];
+    float v[9];
+} WaraiBukuroScaleKeys;
+WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2] = {
+    { { 680.0f, 692.0f, 701.0f, 712.0f, 724.0f, 737.0f, 744.0f, 760.0f, 770.0f }, { 0.85f, 1.2f, 0.87f, 1.2f, 0.88f, 1.2f, 0.87f, 1.2f, 0.85f } },
+    { { 680.0f, 693.0f, 702.0f, 713.0f, 726.0f, 734.0f, 750.0f, 761.0f, 770.0f }, { 1.2f, 0.8f, 1.2f, 0.84f, 1.2f, 0.83f, 1.2f, 0.84f, 1.2f } }
+};
 
 static inline unsigned char Bus_TestFlag(ItemEffectBus *bus, ItemEffectMask mask)
 {
@@ -54,7 +81,7 @@ static inline float LerpF(float a, float b, float t)
 
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
 {
-    Vec home = lbl_803315D8;
+    Vec home = sHomeOffset;
     float m[4][4];
     float inv[4][4];
     Vec root;
@@ -536,10 +563,6 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     }
 }
 
-typedef struct WaraiBukuroScaleKeys {
-    float t[9];
-    float v[9];
-} WaraiBukuroScaleKeys;
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
@@ -570,8 +593,6 @@ static inline void VfxLaugh_Tick_ByValue(void *e, Vec pos, unsigned char visible
 #define VfxLaugh_Tick VfxLaugh_Tick_ByValue
 #endif
 
-extern unsigned char lbl_803311D0[];
-extern WaraiBukuroScaleKeys g_waraiBukuroScaleKeys[2];
 
 static inline void Timer_Tick(unsigned int *t)
 {
@@ -582,7 +603,6 @@ static inline void Timer_Tick(unsigned int *t)
 
 void Item_Tick_WaraiBukuro(ItemObject *self)
 {
-    unsigned char *base = lbl_803311D0;
     StickyItemWork *w = (StickyItemWork *)self->work;
     Vec scale;
     Vec jp;
@@ -673,7 +693,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    scale = *(Vec *)(base + 0x3FC);
+    scale = sScaleInit;
     if (self->sprite.anim == 1) {
         x = 680.0f + self->sprite.frame;
         for (i = 0; i < 2; i++) {
@@ -690,10 +710,10 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
             }
         }
     }
-    SpriteSlot_SetJointScaleByName(&self->sprite, base + 0x414, scale.x, scale.y, scale.z);
+    SpriteSlot_SetJointScaleByName(&self->sprite, (const unsigned char *)sChain6Joint, scale.x, scale.y, scale.z);
     SpriteSlot_TickAnim(&self->sprite);
     if (w->fx != 0) {
-        JointByName_GetWorldPosition(&jp, &self->sprite, base + 0x424);
+        JointByName_GetWorldPosition(&jp, &self->sprite, (const unsigned char *)sEffectJoint);
         if (self->sprite.anim == 2 || self->sprite.anim == 3) {
             vis = self->sprite.animated;
         } else {

@@ -9,9 +9,6 @@
  */
 #define WARPZONE_INSERT_UNIT
 #include "game/WarpZoneInsertPrivate.h"
-extern "C" {
-extern const char WarpZoneVector_Reserve_rodata_803284F8[];
-}
 inline void *operator new(size_t, WarpZone *p) throw() { return p; }
 inline void operator delete(void *, WarpZone *) throw() {}
 
@@ -35,7 +32,7 @@ WarpZoneVectorStorage::~WarpZoneVectorStorage() {
 }
 extern "C" void WarpZoneVector_Reserve(WarpZoneVectorStorage *s, unsigned long n) {
     if (n > s->capacity) {
-        if (n > 0x03333333) throw std::length_error(WarpZoneVector_Reserve_rodata_803284F8);
+        if (n > 0x03333333) throw std::length_error("vector::reserve length error");
         WarpZoneVectorStorage temp;
         temp.data = (WarpZone *)Alloc(n * sizeof(WarpZone));
         temp.capacity = n;
