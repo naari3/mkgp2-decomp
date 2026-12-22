@@ -3565,6 +3565,21 @@ the HEAD compile), not only the function you are looking at.
   source. Whoever restores the order of those functions gets the literals
   for free.
 
+
+## BootDispatcher.cpp strings (2026-12-22)
+
+- The notice table moved to the top with its nine strings as literals, and
+  twelve function strings are literals at their use sites. The three unused
+  "alloc memory" strings are explicit objects at the end of the file.
+- The two `clLibrary::backupBuffer error` messages keep their names. Target
+  order: backupBuffer messages, then the overlay's "BD ID" strings; but the
+  overlay (Frame_PostDrawOverlay) is compiled before
+  Frame_PostDraw_BackupBuffer. Tried: the copy block as a `static inline`
+  defined ahead of PostDrawOverlay. No change, which confirms that an
+  inline's literals are pooled where it is expanded, not where it is
+  defined. So some function compiled before Frame_PostDrawOverlay expands
+  the backup copy in code that leaves no instructions; not found.
+
 ## Lane 1 naming pass, 12-22: renames table and header pitfalls
 
 - `tools/extab_user_renames.json` still maps some real source names onto
