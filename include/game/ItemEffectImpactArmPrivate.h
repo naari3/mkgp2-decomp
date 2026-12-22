@@ -3,15 +3,13 @@
 #include "game/C7ItemCtorPrivate.h"
 
 extern "C" {
-extern const float lbl_806D27F8, lbl_806D27FC, lbl_806D2828, lbl_806D281C, lbl_806D2824;
-extern const double lbl_806D2808, lbl_806D2810;
 extern double sin(double);
 extern double cos(double);
 }
 struct ImpactArmQuat { float x,y,z,w; ~ImpactArmQuat() {} };
 static inline float Root(float x) {
     volatile float y;
-    if(x>lbl_806D27F8) {
+    if(x>0.0f) {
         double guess=__frsqrte(x);
         guess=0.5*guess*(3.0-x*(guess*guess));
         guess=0.5*guess*(3.0-x*(guess*guess));
@@ -22,14 +20,14 @@ static inline float Root(float x) {
 }
 static inline void Normalize(C7Vec* v) {
     float length=Root(v->z*v->z+(v->x*v->x+v->y*v->y));
-    if(length<=lbl_806D27F8) { v->z=lbl_806D27F8; v->y=lbl_806D27F8; v->x=lbl_806D27F8; }
-    else { float inv=lbl_806D27FC/length; v->x*=inv; v->y*=inv; v->z*=inv; }
+    if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
+    else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }
 static inline void NormalizeCopy(C7Vec* v, const C7Vec* src) {
     float x=src->z*src->z+(src->x*src->x+src->y*src->y);
     *v=*src;
     float length=Root(x);
-    if(length<=lbl_806D27F8) {v->z=lbl_806D27F8;v->y=lbl_806D27F8;v->x=lbl_806D27F8;}
-    else {float inv=lbl_806D27FC/length;v->x*=inv;v->y*=inv;v->z*=inv;}
+    if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
+    else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
 }
 #endif

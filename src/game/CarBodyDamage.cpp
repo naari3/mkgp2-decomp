@@ -34,7 +34,6 @@ void CarObject_SetRotation(void *kart, void *mtx);
 void KartItem_TryArmBoostOnLanding(void *kart, int arg);
 unsigned char SpecialFaceMesh_RaycastThunk(void *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
 extern void *g_specialFaceMesh;
-extern const float lbl_806D2888; /* 0.2513274f (= 0.08 * pi) */
 void CarObject_SetPosition(void *kart, void *pos);
 double cos(double);
 double sin(double);
@@ -113,7 +112,6 @@ extern "C" {
 unsigned char CarObject_IsAirborne(void *kart);
 unsigned char KartItem_GetCarObjectState_2bc(void *kart);
 }
-
 
 namespace nsCarBodyDamage {
 class clDamageAction;
@@ -235,7 +233,6 @@ public:
     int count;
 };
 
-
 }
 
 inline void nsCarBodyDamage::clDamageAction::SetKartPos(float x, float y, float z) {
@@ -255,7 +252,7 @@ bool nsCarBodyDamage::clDamage::Tick() {
     if (timer <= 0) {
         return false;
     }
-    angle += lbl_806D2888;
+    angle += 0.2513274f;
     count++;
     if (count > 25) {
         count = 0;
@@ -329,7 +326,6 @@ bool nsCarBodyDamage::clTornadoDamage::Tick() {
     }
     return true;
 }
-
 
 /* Defined here, after the tornado functions: the initializer templates of
  * its two Vec3f locals come after theirs in .rodata. */
@@ -455,8 +451,6 @@ C7ItemOwners::~C7ItemOwners() {}
 
 /* 0x8005453C..0x80054660 (was ItemEffectImpact_Init.c) */
 extern "C" {
-extern const float lbl_806D27F8;
-extern const float lbl_806D27FC;
 }
 namespace unit_ItemEffectImpact_Init {
 extern "C" {
@@ -484,8 +478,8 @@ static inline void ImpactMtx_Identity(FxMatrix *m, float zero, float one)
 void nsCarBodyDamage::clDamage::Init()
 {
     using namespace unit_ItemEffectImpact_Init;
-    float one = lbl_806D27FC;
-    float zero = lbl_806D27F8;
+    float one = 1.0f;
+    float zero = 0.0f;
 
     vel.x = zero;
     vel.y = zero;
@@ -516,8 +510,8 @@ static inline void ArmNormalizeCopy(C7Vec* v, const C7Vec* src) {
     float squared=ArmLengthSquared(src->x,src->y,src->z);
     *v=*src;
     float length=Root(squared);
-    if(length<=lbl_806D27F8) {v->z=lbl_806D27F8;v->y=lbl_806D27F8;v->x=lbl_806D27F8;}
-    else {float inv=lbl_806D27FC/length;v->x*=inv;v->y*=inv;v->z*=inv;}
+    if(length<=0.0f) {v->z=0.0f;v->y=0.0f;v->x=0.0f;}
+    else {float inv=1.0f/length;v->x*=inv;v->y*=inv;v->z*=inv;}
 }
 
 // Axis normalization uses zero consistently for the degenerate-vector checks.
@@ -535,7 +529,7 @@ static inline float ArmAxisRoot(float x) {
 static inline void ArmAxisNormalize(C7Vec* v) {
     float length=ArmAxisRoot(v->z*v->z+(v->x*v->x+v->y*v->y));
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
-    else { float inv=lbl_806D27FC/length; v->x*=inv; v->y*=inv; v->z*=inv; }
+    else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }
 
 /* fakematch (register allocation): the copy of `src` and the cross product share one inline and
@@ -557,14 +551,16 @@ static inline void ArmSet(C7Vec* v,float x,float y,float z){v->x=x;v->y=y;v->z=z
 static inline void ArmAxisAngle(ImpactArmQuat* q, const C7Vec* axis) {
     float az,ax,ay;
     az=axis->z; ay=axis->y; ax=axis->x;
-    float sine=(float)sin(lbl_806D2828);
+    float half=0.1256637f;
+    float sine=(float)sin(half);
     q->x=ax*sine; q->y=ay*sine; q->z=az*sine;
 }
 // The cosine is a local of the same inline as the products, declared after yy and xx, so that it
 // is coloured before them (w f29, xx f30, yy f31).
 static inline void ArmHalfAngleMatrix(FxMatrix* m, ImpactArmQuat* q) {
     float yy,xx,w,zz,xy,xz,yz,wx,wy,wz;
-    w=(float)cos(lbl_806D2828); q->w=w;
+    float half=0.1256637f;
+    w=(float)cos(half); q->w=w;
     xx=q->x*q->x;
     yy=q->y*q->y;
     zz=q->z*q->z;
@@ -574,23 +570,23 @@ static inline void ArmHalfAngleMatrix(FxMatrix* m, ImpactArmQuat* q) {
     wx=w*q->x;
     wy=w*q->y;
     wz=w*q->z;
-    m->m[0][0]=lbl_806D27FC-lbl_806D281C*(yy+zz);
-    m->m[1][0]=lbl_806D281C*(xy-wz);
-    m->m[2][0]=lbl_806D281C*(xz+wy);
-    m->m[0][1]=lbl_806D281C*(xy+wz);
-    m->m[1][1]=lbl_806D27FC-lbl_806D281C*(xx+zz);
-    m->m[2][1]=lbl_806D281C*(yz-wx);
-    m->m[0][2]=lbl_806D281C*(xz-wy);
-    m->m[1][2]=lbl_806D281C*(yz+wx);
-    m->m[2][2]=lbl_806D27FC-lbl_806D281C*(xx+yy);
+    m->m[0][0]=1.0f-2.0f*(yy+zz);
+    m->m[1][0]=2.0f*(xy-wz);
+    m->m[2][0]=2.0f*(xz+wy);
+    m->m[0][1]=2.0f*(xy+wz);
+    m->m[1][1]=1.0f-2.0f*(xx+zz);
+    m->m[2][1]=2.0f*(yz-wx);
+    m->m[0][2]=2.0f*(xz-wy);
+    m->m[1][2]=2.0f*(yz+wx);
+    m->m[2][2]=1.0f-2.0f*(xx+yy);
 }
 extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, C7Vec* __restrict velocity, FxMatrix* __restrict pose, int timer) {
     self->Init();
     self->vel=*velocity;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
     for(int i=0;i<16;i++) self->mtx.v[i]=pose->v[i];
-    for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=lbl_806D27F8;
-    self->rot.m[3][3]=lbl_806D27FC; self->rot.m[2][2]=lbl_806D27FC; self->rot.m[1][1]=lbl_806D27FC; self->rot.m[0][0]=lbl_806D27FC;
+    for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=0.0f;
+    self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
     self->timer=timer;
     C7Vec up;
     ArmNormalizeCopy(&up,(C7Vec*)&self->start.m[1][0]);
@@ -607,14 +603,14 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restric
     if(length2>0.0f) { ArmAxisNormalize(&axis); self->axis=axis; }
     else ArmSet(&self->axis,self->start.m[0][0],self->start.m[0][1],self->start.m[0][2]);
     ImpactArmQuat q;
-    q.w=lbl_806D27F8; q.z=lbl_806D27F8; q.y=lbl_806D27F8; q.x=lbl_806D27F8;
+    q.w=0.0f; q.z=0.0f; q.y=0.0f; q.x=0.0f;
     ArmAxisAngle(&q,&self->axis);
     ArmHalfAngleMatrix(&self->rot,&q);
-    self->angle=lbl_806D27F8;
+    self->angle=0.0f;
     self->count=0;
-    self->vel.x*=lbl_806D2824;
-    self->vel.y*=lbl_806D2824;
-    self->vel.z*=lbl_806D2824;
+    self->vel.x*=60.0f;
+    self->vel.y*=60.0f;
+    self->vel.z*=60.0f;
 }
 
 }
@@ -643,25 +639,22 @@ extern "C" {
 namespace unit_ItemEffectDamp_Init {
 extern "C" {
 
-
 }
 }
 void nsCarBodyDamage::clSlipDamage::Init()
 {
     using namespace unit_ItemEffectDamp_Init;
-    vel.x = lbl_806D27F8;
-    vel.y = lbl_806D27F8;
-    vel.z = lbl_806D27F8;
-    value = lbl_806D27F8;
-    step = lbl_806D27F8;
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 0.0f;
+    value = 0.0f;
+    step = 0.0f;
     timer = 0;
 }
 
 /* 0x80053D80..0x80053E68 (was ItemEffectDamp_TryArm.cpp) */
 namespace unit_ItemEffectDamp_TryArm {
 /* Built with GC/2.6 (constant load scheduling). */
-
-extern "C" const float lbl_806D2824;
 
 extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const C7Vec *__restrict velocity,
                                     int timer, float value, float step)
@@ -671,9 +664,9 @@ extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const C7Vec *__restri
     nsCarBodyDamage::clSlipDamage *slip = owners->damp.p;
     slip->Init();
     slip->vel = *velocity;
-    slip->vel.x *= lbl_806D2824;
-    slip->vel.y *= lbl_806D2824;
-    slip->vel.z *= lbl_806D2824;
+    slip->vel.x *= 60.0f;
+    slip->vel.y *= 60.0f;
+    slip->vel.z *= 60.0f;
     slip->value = value;
     slip->step = step;
     slip->timer = timer;
@@ -685,7 +678,6 @@ extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const C7Vec *__restri
 /* 0x80053C70..0x80053D80 (was ItemEffectQuake_Init.c) */
 extern "C" {
 extern void KartItem_SetCarObjectField2d4Float(void *car, float value);
-extern const float lbl_806D2800;
 }
 namespace unit_ItemEffectQuake_Init {
 extern "C" {
@@ -713,8 +705,8 @@ static inline void QuakeMtx_Identity(FxMatrix *m, float zero, float one)
 void nsCarBodyDamage::clTornadoDamage::Init()
 {
     using namespace unit_ItemEffectQuake_Init;
-    float one = lbl_806D27FC;
-    float zero = lbl_806D27F8;
+    float one = 1.0f;
+    float zero = 0.0f;
 
     base.x = zero;
     base.y = zero;
@@ -725,7 +717,7 @@ void nsCarBodyDamage::clTornadoDamage::Init()
     QuakeMtx_Identity(&start, zero, one);
     QuakeMtx_Identity(&mtx, zero, one);
     timer = 0;
-    KartItem_SetCarObjectField2d4Float(owner->kart, lbl_806D2800);
+    KartItem_SetCarObjectField2d4Float(owner->kart, 35.0f);
     ((unsigned char *)owner->kart)[0xD4] = 1;
 }
 
@@ -738,8 +730,6 @@ namespace unit_ItemEffect_TornadoLift {
  * in registers across both matrix copies as in the target. */
 
 extern "C" {
-extern const float lbl_806D27F8; /* 0.0f */
-extern const float lbl_806D2820;
 }
 
 extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const FxMatrix *pose)
@@ -754,9 +744,9 @@ extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const FxMatrix *pose
     st = owners->quake.p;
     st->Init();
     st->count = 0;
-    st->axis.x = lbl_806D27F8;
-    st->axis.y = lbl_806D2820;
-    st->axis.z = lbl_806D27F8;
+    st->axis.x = 0.0f;
+    st->axis.y = 10.0f;
+    st->axis.z = 0.0f;
     for (i = 0; i < 16; i++) {
         st->start.v[i] = pose->v[i];
     }
@@ -806,8 +796,8 @@ static inline void JumpMtx_Identity(FxMatrix *m, float zero, float one)
 void nsCarBodyDamage::clFlyDamage::Init()
 {
     using namespace unit_ItemEffectJump_Init;
-    float one = lbl_806D27FC;
-    float zero = lbl_806D27F8;
+    float one = 1.0f;
+    float zero = 0.0f;
 
     vel.x = zero;
     vel.y = zero;
@@ -819,15 +809,13 @@ void nsCarBodyDamage::clFlyDamage::Init()
     spin.y = zero;
     spin.z = zero;
     timer = 0x22;
-    KartItem_SetCarObjectField2d4Float(owner->kart, lbl_806D2800);
+    KartItem_SetCarObjectField2d4Float(owner->kart, 35.0f);
 }
 
 /* 0x800532D4..0x8005399C (was ExplosionTumble_Init.cpp) */
 namespace unit_ExplosionTumble_Init {
 
 extern "C" {
-extern const float lbl_806D27F8, lbl_806D27FC, lbl_806D2818, lbl_806D281C;
-extern const double lbl_806D2808, lbl_806D2810;
 extern double sin(double);
 extern double cos(double);
 }
@@ -897,9 +885,10 @@ static inline void Scale(C7Vec* a, float scale) {
 static inline void Subtract(C7Vec* a, const C7Vec* b) {
     a->x-=b->x; a->y-=b->y; a->z-=b->z;
 }
-static inline float HalfCos() { return (float)cos(lbl_806D2818); }
+static inline float HalfCos() { float half=0.08975979f; return (float)cos(half); }
 static inline void AxisAngle(C7Quat* q, float x, float y, float z) {
-    float sine=(float)sin(lbl_806D2818);
+    float half=0.08975979f;
+    float sine=(float)sin(half);
     q->x=x*sine; q->y=y*sine; q->z=z*sine;
 }
 static inline void QuaternionMatrix(FxMatrix* m, const C7Quat* q) {
@@ -1028,8 +1017,8 @@ static inline void KeyframeMtx_Identity(FxMatrix *m, float zero, float one)
 void nsCarBodyDamage::clTractorBeamDamage::Init()
 {
     using namespace unit_ItemState_InitKeyframeBufferAndArm;
-    float one = lbl_806D27FC;
-    float zero = lbl_806D27F8;
+    float one = 1.0f;
+    float zero = 0.0f;
 
     pos.x = zero;
     pos.y = zero;
@@ -1037,7 +1026,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init()
     KeyframeMtx_Identity(&start, zero, one);
     KeyframeMtx_Identity(&mtx, zero, one);
     timer = 0;
-    KartItem_SetCarObjectField2d4Float(owner->kart, lbl_806D2800);
+    KartItem_SetCarObjectField2d4Float(owner->kart, 35.0f);
     ((unsigned char *)owner->kart)[0xD4] = 1;
     ItemEffectBus_ClearMask(CarObject_GetRenderObj(owner->kart)->itemBus, 0x20000000000ULL);
     armed = 0;
@@ -1059,7 +1048,7 @@ extern "C" int ItemEffect_BossGrab(C7ItemOwners *__restrict owners, const FxMatr
     nsCarBodyDamage::clTractorBeamDamage *spin = owners->spin.p;
     spin->Init();
     spin->count = 0;
-    spin->t = lbl_806D27F8;
+    spin->t = 0.0f;
     for (int i=0;i<16;i++) spin->start.v[i]=pose->v[i];
     for (int i=0;i<16;i++) spin->mtx.v[i]=pose->v[i];
     spin->timer = duration;

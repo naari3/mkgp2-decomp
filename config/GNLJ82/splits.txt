@@ -347,7 +347,7 @@ game/ISESlot.c:
 	.sdata2     start:0x806D26C8 end:0x806D26DC
 
 game/autodata/sdata2_806D26E0.c:
-	.sdata2     start:0x806D26E0 end:0x806D2890
+	.sdata2     start:0x806D26E0 end:0x806D27F8
 
 game/auto_ONKARTHIT_block.c:
 	extab       start:0x800068D0 end:0x8000718C
@@ -370,6 +370,7 @@ game/CarBodyDamage.cpp:
 	.rodata     start:0x802EDB20 end:0x802EDC30
 	.data       start:0x803F76B8 end:0x803F776C
 	.sdata      start:0x806CEE20 end:0x806CEE50
+	.sdata2     start:0x806D27F8 end:0x806D2890
 
 game/autodata/data_803F776C.c:
 	.data       start:0x803F776C end:0x803F7780
