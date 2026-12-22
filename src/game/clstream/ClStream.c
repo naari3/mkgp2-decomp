@@ -185,7 +185,6 @@ void ClStream_UpdateAll(void) {
 #pragma push
 #include "game/types/DVDFileInfo.h"
 
-extern int DVDReadPrio(DVDFileInfo *f, void *buf, int len, int off, int prio);
 extern void *memset(void *, int, unsigned long);
 
 void ClStream_FillChunk(ClStream *s) {
@@ -272,7 +271,6 @@ int ClStream_SetVolume(unsigned int i, unsigned char vol) {
 
 extern void sndStreamMixParameter(unsigned int stid, unsigned char vol, unsigned char pan, unsigned char span, unsigned char fxvol);
 extern void sndStreamDeactivate(unsigned int stid);
-extern int DVDClose(DVDFileInfo *file);
 
 static inline void StopStream(ClStream *s) {
     if (s->state != 0) {
@@ -334,7 +332,6 @@ int ClStream_FadeOut(unsigned int i, unsigned char v) {
 #pragma push
 
 extern int OSRestoreInterrupts(int level);
-extern int DVDOpen(const char *path, DVDFileInfo *file);
 
 static inline void Lock(void) {
     if (g_ClStream_LockDepth++ == 0) {

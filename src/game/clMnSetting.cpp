@@ -5,11 +5,8 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 typedef unsigned char u8;
 extern "C" {
-void DebugPrintf(const char *, ...);
 unsigned char ServiceValue_Get(void);
 unsigned char ServiceEnable_Get(void);
-void CupRoundTable_GetInstance(void);
-void JobRunner_GetInstance(void);
 void CupRoundTable_Destroy(void);
 void JobRunner_Destroy(void);
 void wcsncpy(void *, const void *, int);

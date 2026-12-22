@@ -12,11 +12,7 @@ extern void *AmJvs_GetNodeCount(void);
 extern void AmJvs_GetErrorStats(void *chan, StrPcbChanStatus *status);
 extern int AmJvs_SetGpOut(void *chan, int count, u8 *data);
 extern int sprintf(char *buf, const char *fmt, ...);
-extern int AmUart_GetRxCount(int chan, int *count);
-extern u8 AmUart_GetByte(int chan);
 extern int AmUart_PutByte(int chan, u8 data);
-extern int Saturate_Int(int value, int min, int max);
-extern float Saturate_Double(float value, float min, float max);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern void *memmove(void *dst, const void *src, unsigned long n);
 #define OS_BUS_CLOCK (*(unsigned int *)0x800000F8)
@@ -77,7 +73,6 @@ const int g_strPcbEffectIds[4] = { 16, 80, 48, 112 };
 /* Output scale of the three intensity settings (weak, normal, strong). */
 const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 extern BackupData g_backupData;
-extern int Clamp_Int(int value, int min, int max);
 extern void AcLib_Update(void);
 extern void Jvs_SendMainBoardId(void);
 /* The class part: constructor, destructor and accessors, written as C++. */

@@ -12,11 +12,8 @@ typedef struct ItemBoxSpawnEntry {
     unsigned int flags;
 } ItemBoxSpawnEntry;
 void *operator new(size_t size);
-void operator delete(void *ptr);
 inline void *operator new(size_t, void *p) { return p; }
 extern "C" {
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 bool clItemBox_IsPickedUp(clItemBox *box);
 void clItemBox_ResetTimer(clItemBox *box);
 clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry);
@@ -354,7 +351,6 @@ self->responders.remove_if_p5(pred);
 }
 
 /* ==== game/clItemBoxManager_ListDtors.cpp (0x8005f778) ==== */
-void operator delete(void *ptr);
 struct ItemBoxListNode {
 ItemBoxListNode *prev;
 ItemBoxListNode *next;
@@ -389,10 +385,7 @@ ItemBoxBoxes::~ItemBoxBoxes() {}
 
 /* ==== game/clItemBoxManager.cpp (0x8005f65c) ==== */
 void *operator new(size_t size);
-void operator delete(void *ptr);
 extern "C" {
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 float *clItemBoxResponder_GetBoundPosVec3(void *responder);
 unsigned char clItemBoxResponder_IsCmdSlotFree(void *responder);
 void clItemBoxResponder_CmdGetWorldPos(void *responder, float *x, float *y, float *z);
@@ -479,7 +472,6 @@ clItemboxCheck_Destroy();
 
 /* ==== game/clItemBox_FactoryCreate.cpp (0x8005f5d8) ==== */
 void *operator new(size_t size);
-void operator delete(void *p);
 extern "C" clItemBox *clItemBox_FactoryCreate(const ItemBoxSpawnEntry *entry) {
 if (entry->flags & 1) {
 return new clItemBox(entry->x, entry->z);

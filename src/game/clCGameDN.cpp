@@ -14,7 +14,6 @@ extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
 #include "game/types/ResCtrl.h"
 typedef Vec3 Vec;
 
-void *operator new(size_t size);
 void operator delete(void *p) throw();
 
 extern "C" {
@@ -73,10 +72,8 @@ void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *);
 void SoundDriver_GetOrCreate(int arg);
-int GetDisplayBufferIndex(void);
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
-float GetCourseStartYaw(void);
 void CarObject_SetPosition(void *car, Vec *pos);
 struct KartDriver *CarObject_GetRenderObj(struct clCarObject *car);
 void *CarObject_GetKartMovementPtr(void *car);
@@ -216,7 +213,6 @@ void clRom_PurgeAll(void);
 }
 
 
-extern "C" void ResCtrl_Clear(ResCtrl *);
 
 /* TimerDisplay::TimerDisplay (0x80213A64): builds the seven digit/label sprites
  * from one local ResCtrl descriptor, resetting it between sprites. */

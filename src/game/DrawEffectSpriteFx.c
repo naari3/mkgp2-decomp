@@ -110,7 +110,6 @@ struct Popup {
 extern "C" void ResCtrl_Clear(ResCtrl *);
 extern "C" void *SpriteHandle_CreateDefault(ResCtrl *,int);
 extern "C" void SpriteHandle_Destroy(void *);
-extern "C" void DrawEffect_Free(void *);
 extern "C" void SpriteHandle_SetCornerAlpha(void *,unsigned char);
 extern "C" void SpriteHandle_RecomputeCull(void *);
 
@@ -147,8 +146,6 @@ void CelebPop17_Update(CelebPopFx *e);
 #else
 static inline void VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(void*a0, Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #endif
-void VfxSlot_SetScaleUniform(float, void*);
-void Vec3_Add_DestFirst(Vec*,const Vec*,const Vec*);
 /* ---- CharaPop12_SpawnAll.c ---- */
 typedef struct ItemPoolObject {
     unsigned char pad[0x10];
@@ -156,7 +153,6 @@ typedef struct ItemPoolObject {
 } ItemPoolObject;
 extern ItemPoolObject *ItemObject_AllocFromPool(void (*update)(ItemPoolObject *));
 extern void CharaPop12_Update();
-extern void DrawEffect_Free(void *);
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -233,9 +229,6 @@ extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *
 extern void *AnimStatePool_Alloc(void *desc);
 extern void AnimStatePool_Free(void *anim);
 extern int AnimState_Step(AnimState *anim);
-extern void DrawEffect_Free(void *eff);
-extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
-extern void VfxSlot_BindResource(void *slot, int id);
 extern void DrawEffect_NoopUpdate(void);
 extern void *g_courseScene3D;
 extern void *g_drawManager;
@@ -269,7 +262,6 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float frame)
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int n, int visible);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void ItemEffectBus_ClearMask(ItemEffectBus *bus, unsigned long long mask);
-extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 extern int KartCharacterParam_GetIdentityIndex(KartDriver *driver);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -278,9 +270,6 @@ extern int KartCharacterParam_GetIdentityIndex(KartDriver *driver);
 #else
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #endif
-extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
-extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 /* ---- CarrotItemEffect_Render.c ---- */
 typedef struct CarrotSub {
     unsigned char pad00[0x8];
@@ -314,7 +303,6 @@ extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int attr, int type);
 extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, int frac);
 extern void GXBegin(int prim, int fmt, int n);
-extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -433,7 +421,6 @@ extern void SoundMgr_PlaySE_WithChannel(int, Vec *, int);
 static inline void SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
 #endif
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern float BuildOrientationFromYaw(float yaw);
 extern float Rand_RangeFloatMax(float max);
 extern double sin(double);
 extern double cos(double);
@@ -450,7 +437,6 @@ typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
 extern const float g_faceIconScaleX;
 extern unsigned int __cvt_fp2unsigned(float f);
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
 #define Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(arg0_, arg1_, arg2_) { extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v); Mtx44_TransformVec3(arg0_, arg1_, arg2_); }
@@ -529,7 +515,6 @@ extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);
 extern void *g_drawManager;               /* draw manager instance */
 /* sdata2 literal pool constants */
 extern double sin(double x); /* sin */
-extern void DrawEffect_Free(void *p);
 extern void DrawEffect_NoopUpdate(void); /* draw-effect factory descriptor */
 /* ---- ParticleBurst.c ---- */
 /*
@@ -568,7 +553,6 @@ static inline void GXColor4u8(unsigned char r, unsigned char g, unsigned char b,
 extern void HSD_StateInitDirect(int a, int flags);
 extern BurstParticle *AllocArray(unsigned long size);
 extern void MemoryManager_Free(void *p);
-extern float Rand_RangeFloat(float lo, float hi);
 void ParticleBurst_Draw(DrawEffect *self);
 typedef struct PBVec3 {
     float x, y, z;
@@ -680,13 +664,9 @@ void KartShellRibbon_DrawCb(KartShellRibbon *self);
 
 void KartShellRibbon_Update(DrawEffect *self);
 
-void TripleBladeRing_Draw(TripleBladeRing *self);
 
-void TripleBladeRing_DrawCb(TripleBladeRing *self);
 
-void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float yaw);
 
-void TripleBladeRing_Update(TripleBladeRing *self);
 
 void ParticleBurst_Draw(DrawEffect *self);
 

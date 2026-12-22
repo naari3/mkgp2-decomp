@@ -28,10 +28,7 @@
 /* TOP-END */
 
 extern "C" {
-void MemoryManager_TimedFree(void *p);
 const char *GetTextureByIdAndLang(int id, int lang);
-void PreloadResource(int id);
-void TexMgr_Init(void *t);
 void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
@@ -399,8 +396,6 @@ inline ObjPair::ObjPair() {
  * game/CSPartsHolders.c, merged so PumpPair_Init reaches sPumpPair* /
  * "it_w_09_pump.dat" through the section anchor, docs/regalloc_patterns.md §13). */
 
-void *operator new(size_t);
-void operator delete(void *);
 
 struct PairHolder {
     int arg;

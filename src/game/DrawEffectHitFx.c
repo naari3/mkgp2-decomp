@@ -4,7 +4,6 @@
 
 typedef struct { const char *joints[3]; } StarJoints;
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
 extern void VfxSlot_SetScaleVec3(void *slot, float x, float y, float z);
 
@@ -26,19 +25,14 @@ extern float FAbs_FloatAsDouble(float x);
 
 double sin(double);
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
 /* rear-wheel joint table {2, 3} */
 
-extern void DrawEffect_Free(void *self);
 
-DrawEffect *DrawEffect_SpawnDirect(void *callback);
 
-void Vec3_Copy(Vec *, const Vec *);
 
 int Rand_RangeIntMax(int);
 
-float BuildOrientationFromYaw(float);
 
 /* The item a flash tracks. */
 #include "game/types/HitItem.h"
@@ -49,7 +43,6 @@ int Item_AdvanceTrackedHomingState(HitItem *, Vec *, float);
 
 /* Target-observed field view; live Ghidra types were unavailable. */
 
-float Rand_RangeFloat(float, float);
 
 float FAbs_FloatAsDouble(float);
 
