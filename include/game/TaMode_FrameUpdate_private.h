@@ -171,7 +171,7 @@ static unsigned int &g_taIdleSinceHi = *(unsigned int *)&::g_taIdleSinceHi;
 static unsigned int &g_taIdleSinceLo = *(unsigned int *)&::g_taIdleSinceLo;
 #endif
 extern int g_longRoundFlag, g_reverseRoundFlag;
-extern float TaMode_FrameUpdate_data_806CF19C;
+extern float g_taFinishTime;
 int __ptmf_test(const void *);
 void ItemSelectChildSprite_Update(void *, int);
 int KartMovement_GetCurrentItemId(::KartDriver *);

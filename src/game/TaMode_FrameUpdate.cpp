@@ -412,7 +412,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_finalLapBannerShown = 0;
     g_lapChangePending = 0;
     ApplyTimeAttackRaceParams();
-    TaMode_FrameUpdate_data_806CF19C = 10000.0f;
+    g_taFinishTime = 10000.0f;
     HUD_SetTotalLaps(hud, g_totalLaps);
     ProcessSystemTick("OK TIME setting!");
     CourseBgm_Load();
@@ -737,7 +737,7 @@ int clGameTimeAttack::Update()
             tafu::g_raceEnded = 1;
             tafu::g_lakituStartAnimDone = 0;
             ++finishFrames;
-            tafu::TaMode_FrameUpdate_data_806CF19C = tafu::g_totalRaceTime;
+            tafu::g_taFinishTime = tafu::g_totalRaceTime;
         } else if (tafu::g_lapChangePending) {
             if (tafu::g_finalLapBannerShown) {
                 WeatherSystem_OnFinalLap();

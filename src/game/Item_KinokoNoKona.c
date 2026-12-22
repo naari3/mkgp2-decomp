@@ -30,6 +30,102 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
 
+extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
+extern void Vec3_Copy(void *dst, void *src);
+extern void Vec3_Scale(float s, void *dst, void *src);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+        w->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        w->u14.tether = 0.0f;
+        w->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
+{
+    unsigned char *p;
+
+    switch (self->step) {
+    case 0:
+        p = ItemObject_SpawnWithAlias(0x66, 0xFF);
+        if (p != 0) {
+            p[0x1DC] = w->aliased;
+            *(unsigned int *)(p + 0x1E0) = (unsigned int)w->aliasKind;
+            Vec3_Copy(p + 0xA0, &self->position);
+            Vec3_Copy(p + 0xB8, &self->velocity);
+            *(unsigned int *)(p + 0x180) = (unsigned int)w->owner;
+            *(unsigned int *)(p + 0x184) = (unsigned int)w->driver;
+        }
+        self->step++;
+    case 1:
+        break;
+    }
+    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
+    self->sprite.alpha -= 0.1f;
+    if (self->sprite.alpha < 0.0f) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w)
+{
+    switch (self->step) {
+    case 0:
+        w->timers[0] = 10;
+        self->step++;
+    case 1:
+        break;
+    }
+    self->velocity.y += -0.1f;
+    self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+        }
+    }
+}
+
 void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec apPos;
@@ -218,34 +314,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-static inline void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
-{
-    unsigned char *p;
-
-    switch (self->step) {
-    case 0:
-        p = ItemObject_SpawnWithAlias(0x66, 0xFF);
-        if (p != 0) {
-            p[0x1DC] = w->aliased;
-            *(unsigned int *)(p + 0x1E0) = (unsigned int)w->aliasKind;
-            Vec3_Copy(p + 0xA0, &self->position);
-            Vec3_Copy(p + 0xB8, &self->velocity);
-            *(unsigned int *)(p + 0x180) = (unsigned int)w->owner;
-            *(unsigned int *)(p + 0x184) = (unsigned int)w->driver;
-        }
-        self->step++;
-    case 1:
-        break;
-    }
-    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-    self->sprite.alpha -= 0.1f;
-    if (self->sprite.alpha < 0.0f) {
-        self->sprite.animated = 0;
-        self->state = 3;
-        self->step = 0;
-    }
-}
-
 static inline void Timer_Tick(unsigned int *t)
 {
     if (*t != 0) {
@@ -275,42 +343,13 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
             Item80100828_SpawnAndFade(self, w);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                w->u14.tether = 0.0f;
-                w->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_KinokoNoKona_TetherToKart(self, w);
             break;
         case 4:
             Item80100828_SpawnAndFade(self, w);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
-                w->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_KinokoNoKona_OrbitBack(self, w);
             break;
         case 7:
             Item80100828_SpawnAndFade(self, w);
@@ -319,24 +358,7 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
             Item80100828_SpawnAndFade(self, w);
             break;
         case 9:
-            switch (self->step) {
-            case 0:
-                w->timers[0] = 10;
-                self->step++;
-            case 1:
-                break;
-            }
-            self->velocity.y += -0.1f;
-            self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (w->timers[0] == 0) {
-                self->sprite.alpha -= 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                }
-            }
+            Item_KinokoNoKona_Fall(self, w);
             break;
         case 5:
             Item80100828_SpawnAndFade(self, w);

@@ -174,7 +174,7 @@ extern void *g_taGhostFileData, *g_taGhostCursor;
 extern HSD_LObj *g_taShadowLight;
 extern unsigned long g_taGhostFrameCount;
 extern ItemSelectChildSprite *g_taSound;
-extern float TaMode_FrameUpdate_data_806CF19C;
+extern float g_taFinishTime;
 extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;
 void RaceSlot_ResetAll();
 void RaceSlot_InitSlot(int, int, int, int, int);
