@@ -3531,3 +3531,22 @@ the HEAD compile), not only the function you are looking at.
   names come out derived first ("clCSScenePlayDemo", "clSceneInterface");
   the target has the base first. A deferred, reversed attempt was not
   finished (the DeleteView namespace block needs splitting by hand).
+
+## KartItem.c: 104 table strings back to literals; the function strings stay (2026-12-22)
+
+- The model file tables (`mario_shadow_dat` .. `s_specialCharacterEntries`)
+  and the five `g_jointName*` pointers named 104 `lbl_802EAxxx` strings in
+  address order, so they are literals now: the tables moved up to where the
+  strings stood (with the 120-byte .data block that precedes them), then
+  `python3 -I tools/fix_at_keys.py --shift` and extab_renumber. A string
+  two tables name twice is still one object (the compiler reuses equal
+  literals).
+- Not done: the 17 strings the functions use (`item_bazooka*`, the jobj.h
+  assert text, the Mametchi/Waluigi/Monster/Peach joints,
+  `chara_koopa_fire_null_joint`). As literals at their use sites they come
+  out in source order (assert, Mametchi.., koopa fire, bazooka); the target
+  has bazooka, assert, Mametchi.., koopa fire. The bazooka and koopa strings
+  are both in KartDriver_InitFull, with the Mametchi block between them, so
+  the original function order or an inlined helper differs from the
+  source. Whoever restores the order of those functions gets the literals
+  for free.
