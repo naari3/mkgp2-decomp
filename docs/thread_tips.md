@@ -2969,13 +2969,15 @@ sits in front of the first function's own constants is a dropped function.
   file inside `extern "C"`, file-scope consts `extern const` (C++ gives a
   namespace-scope const internal linkage), and RollRareItem returns
   `(rand() % 20 == 0) ? 1 : 0` (a bare `==` result is a bool, masked with
-  rlwinm 24,31 where the target has srwi). Construct with
-  `int modes[3] = { count, b, c }` then emits its {0,0,0} template where
-  the target has it (after the default names, once the names are literals
-  of g_defaultPlayerNames and the card tables follow Reset), but addresses
-  it off its own symbol until the code's debug strings are pool literals
-  too; as literals they land right behind the template, where the target
-  has the card-table strings first. The ConstructPool view stays.
+  rlwinm 24,31 where the target has srwi). The unit is built with
+  `-inline deferred,noauto` and its functions written in reverse address order
+  (data first, in parse order: pool tables, default names, then the
+  functions, then the card field tables). That is what put
+  PlayerData_Construct's `int modes[3] = { count, b, c }` template right
+  after the names and its two debug literals at the end of the pool, both
+  off the unit's .rodata base: the ConstructPool view is gone. Under
+  deferred the Reset epilogue fakematch is still needed (the void version
+  swaps lwz r0 / lwz r30).
 - CardCreate_Page.cpp code strings (12-22, lane 2): the 22 functions that
   addressed `lbl_8030E598 + off` run from CardRW_ErrorDisplay to
   SystemInfo_UI, so the order problem was not a TU boundary. All 219 offsets

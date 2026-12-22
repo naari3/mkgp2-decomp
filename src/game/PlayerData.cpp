@@ -1,47 +1,24 @@
 /*
- * The player record file, 0x801D5D68..0x801D7920 (the original is a C++ file,
- * "game/card2.cpp" in its debug strings; the functions keep C linkage).
- * First the coin
- * mileage and counters, the item grants with their message pool (.rodata
- * 0x8039C718), and the course progress marks; then the record setup,
- * reset and the card tables. PlayerDataCard.cpp before it reads the same
- * pools, but the GC/1.2.5n unit PlayerData_AllCupsCleared3rd sits between
- * the two.
+ * The player record file, 0x801D5D68..0x801D7920: the original is a C++ file,
+ * "game/card2.cpp" in its debug strings, built with -inline deferred,noauto, so its
+ * functions are emitted last-defined first: the definitions below the data
+ * stand in reverse address order (Reset first, GetCoinMilage last). The data
+ * keeps its parse order: the item grant tables with the unit's pool (.rodata
+ * 0x8039C718), the default player names, PlayerData_Construct's {0,0,0}
+ * template, then the card field tables. The functions keep C linkage.
+ * PlayerDataCard.cpp before it reads the same pools, but the GC/1.2.5n unit
+ * PlayerData_AllCupsCleared3rd sits between the two.
  */
 #include "game/types/PlayerData.h"
 
 extern "C" {
 
-int GetCoinMilage(PlayerData *p) {
-    return p->coinMilage;
-}
+void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select);
 
-void AddCoinMilage(PlayerData *p, int n) {
-    p->coinMilage += n;
-    if (p->coinMilage >= 99999) {
-        p->coinMilage = 99999;
-    }
-}
 
-void SetKartVariantOnPlayer(PlayerData *p, int v) {
-    if (v < 0 || v >= 4) {
-        v = 0;
-    }
-    p->kartVariant = v;
-}
 
-void PlayerData_SetVariant(PlayerData *p, int v) {
-    if (v < 0 || v >= 13) {
-        v = 0;
-    }
-    p->variant = v;
-}
 
-void PlayerData_IncPlayCount(PlayerData *p) {
-    if (p->playCount < 50) {
-        p->playCount++;
-    }
-}
+
 
 #define PAIR(a, b) (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1)
 
@@ -64,27 +41,8 @@ static inline int ExcludePairs(PlayerData *p, int n) {
     return n;
 }
 
-int PlayerData_GetItemTotal(PlayerData *p) {
-    return ExcludePairs(p, 0x79);
-}
 
-int PlayerData_CountItems(PlayerData *p) {
-    int n = 0;
-    int i;
-    for (i = 0; i < 0x79; i++) {
-        if (p->unlockFlags[i] == 1) {
-            n++;
-        }
-    }
-    return ExcludePairs(p, n);
-}
 
-int PlayerData_HasExtraItem(PlayerData *p) {
-    if (p->extraFlags[0] == 1 || p->extraFlags[1] == 1 || p->extraFlags[2] == 1) {
-        return 1;
-    }
-    return 0;
-}
 
 #pragma push
 #include "game/PlayerData_GrantItemPrivate.h"
@@ -337,31 +295,6 @@ static inline int Resolve(PlayerData *p, int idx) {
     }
     return id;
 }
-void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
-    int before = CountUnlocked(p);
-    int flagIdx;
-    int i;
-    for (i = 0; i < 120; i++) {
-        const UnlockGrant *grant = &kItemUnlockGrants[i];
-        if (id == grant->id) {
-            flagIdx = grant->flagIdx;
-            if (flagIdx >= 0) p->unlockFlags[flagIdx] = 1;
-            flagIdx = grant->extraIdx;
-            if (flagIdx >= 0) p->extraFlags[flagIdx] = 1;
-        }
-    }
-    if (select == 1) {
-        int after;
-        for (i = 0; i < 0x79; i++) {
-            if (id == Resolve(p, i)) { p->lastGetItem = i; break; }
-        }
-        after = CountUnlocked(p);
-        if (before != after && after == ExcludePairsFlags(p, 0x79)) {
-            p->allItems = 1;
-            PlayStats_OnAllItemsUnlocked_Stub();
-        }
-    }
-}
 
 #pragma push
 /* The same lookup as Resolve above, reading the extra flags as bytes of
@@ -374,124 +307,26 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 }
 #pragma pop
 
-int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
-    int id;
-    int i;
-    int r;
-    const UnlockRemap *remap;
-
-    if (idx < 0 || (unsigned int)idx >= 0x79) {
-        return 0;
-    }
-    id = kItemBaseIdTable[idx];
-    remap = kItemUnlockRemap;
-    for (i = 0; i < 3; i++, remap++) {
-        r = CheckRemapBytes(self, remap, id);
-        if (r >= 0) {
-            id = r;
-            break;
-        }
-    }
-    return id;
-}
 
 #pragma push
-#pragma use_lmw_stmw on
 extern void SoundMgr_Play(int id);
 extern void SetCardVolumeFlagByte(unsigned char flag);
 
-void PlayerData_GrantSpecialItems(PlayerData *self, unsigned char a, unsigned char b, unsigned char c, int d) {
-    if (a == 1) {
-        PlayerData_GrantItem(self, 0x3A, 1);
-    }
-    if (b == 1) {
-        PlayerData_GrantItem(self, 0x3F, 1);
-    }
-    if (c == 1) {
-        PlayerData_GrantItem(self, 0x33, 1);
-    }
-    if (a == 1 || b == 1 || c == 1) {
-        SoundMgr_Play(1);
-        if (self->title == 0) {
-            self->title = 0x72;
-        }
-    }
-    self->volumeFlag = 1;
-    SetCardVolumeFlagByte(self->volumeFlag);
-    if (d == 0) {
-        return;
-    }
-}
 #pragma pop
 
 #pragma push
-#pragma use_lmw_stmw on
 #include "game/PlayerDataProgressPrivate.h"
 extern int g_pendingEnding;
-void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update) {
-    int pending = g_pendingEnding;
-    RoundResult *result = RoundResult_GetInstance();
-    result->ending = pending;
-    g_pendingEnding = -1;
-    if (update) {
-        PlayerData old = *self;
-        int normalized = cup;
-        int cc = g_ccClass;
-        if (cup >= 9 && cup <= 16) normalized = cup - 8;
-        if (mode == 0) {
-            if (CupRank(&old, cc, normalized) < 5) {
-                RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
-            }
-            if (self->cupRank[cc][normalized - 1] < 5) self->cupRank[cc][normalized - 1] = 5;
-        } else {
-            if (CupRank(&old, cc, normalized) < 10) {
-                RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
-            }
-            if (self->cupRank[cc][normalized - 1] < 10) self->cupRank[cc][normalized - 1] = 10;
-        }
-    }
-}
 #pragma pop
 
 #pragma push
 #include "game/PlayerDataProgressPrivate.h"
-void PlayerProgress_MarkCourseVisited(PlayerProgress *self) {
-    int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
-    int cc = g_ccClass;
-    if (cc <= 0 || cc > 2) return;
-    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
-    self = (PlayerProgress *)((unsigned char *)self + index);
-    if (self->visited[0][0] == 0) {
-        self->visited[0][0] = 1;
-    }
-}
 #pragma pop
 
 #include "game/PlayerDataProgressPrivate.h"
-void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
-    int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
-    int cc = g_ccClass;
-    if (cc <= 0 || cc > 2) return;
-    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
-    self = (PlayerProgress *)((unsigned char *)self + index);
-    if (self->completed[0][0] == 0) {
-        RoundResult *result = RoundResult_GetInstance();
-        result->firstClear = 1;
-        self->completed[0][0] = 1;
-    }
-}
 
-/* ---- PlayerData.c (0x801D67F4) ---- */
-#pragma use_lmw_stmw on
 #include "game/types/text_word.h"
-/* ---- PlayerData_SetMissGp.c ---- */
-void PlayerData_SetMissGp(PlayerData *self) {
-    if (self->missGp == 0) {
-        self->missGp = 1;
-    }
-}
 
-/* ---- PlayerData_RecordRoundClear.c ---- */
 #pragma push
 #include "game/PlayerDataProgressPrivate.h"
 extern int g_pendingEnding;
@@ -536,6 +371,345 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     }
     return all;
 }
+#pragma pop
+
+#include "game/PlayerDataProgressPrivate.h"
+extern unsigned char g_allCupsComplete[3];
+/* Same test as RankReached above without the unsigned index of the class
+ * row; the two readers were compiled from different spellings. */
+static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
+    if (cc < 0 || cc > 2) return 0;
+    if (cup < 1 || cup >= 17) return 0;
+    if (cup >= 9) cup -= 9; else cup -= 1;
+    { int rank = p->cupRank[cc][cup];
+    if (rank >= 4) return 1; }
+    return 0;
+}
+static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
+    unsigned char all = 1;
+    int cup;
+    for (cup = 1; cup <= 8; cup++) {
+        if (cup != 6 && RankReachedSigned(self, cc, cup) == 0) { all = 0; break; }
+    }
+    return all;
+}
+
+#pragma push
+#include "game/types/UnlockRemap.h"
+
+static inline int HeldRemap(unsigned char *self, const UnlockRemap *r, int id) {
+    if (r->baseId == id && self[r->flagIdx + 0x121] == 1) {
+        return r->resultId;
+    }
+    return -1;
+}
+
+static inline int ResolveHeld(unsigned char *self, int idx) {
+    int id;
+    int i;
+    int r;
+    const UnlockRemap *remap;
+
+    if (idx < 0 || (unsigned int)idx >= 0x79) {
+        return 0;
+    }
+    id = kItemBaseIdTable[idx];
+    remap = kItemUnlockRemap;
+    for (i = 0; i < 3; i++, remap++) {
+        r = HeldRemap(self, remap, id);
+        if (r >= 0) {
+            id = r;
+            break;
+        }
+    }
+    return id;
+}
+
+extern int ItemAlias_DestToSource(int, signed char *);
+#pragma pop
+
+#pragma push
+#include "game/CoinMilestone.h"
+/* The default player names (.data 0x8049B608); their strings come right
+ * before PlayerData_Construct's pool slot. */
+extern char lbl_806DA080[];
+extern char lbl_806DA088[];
+extern char lbl_806DA090[];
+extern char lbl_806DA098[];
+extern char lbl_806DA0A0[];
+extern char lbl_806DA0A8[];
+extern char lbl_806DA0B0[];
+extern char lbl_806DA0B8[];
+extern const char *g_defaultPlayerNames[13][2] = {
+    (char *)&lbl_806DA080,
+    "ｍａｒｉｏ",
+    (char *)&lbl_806DA088,
+    "ｌｕｉｇｉ",
+    (char *)&lbl_806DA090,
+    "ｗａｒｉｏ",
+    (char *)&lbl_806DA098,
+    "ｐｅａｃｈ",
+    (char *)&lbl_806DA0A0,
+    "ｋｉｎｇ",
+    "きのぴお",
+    "ｔｏａｄ",
+    "どんきー",
+    (char *)&lbl_806DA0A8,
+    "よっしー",
+    "ｙｏｓｈｉ",
+    "ぱっくまん",
+    (char *)&lbl_806DA0B0,
+    "みずまっく",
+    "Ｍｓ．ｐ",
+    "あかべい",
+    (char *)&lbl_806DA0B8,
+    "わるいーじ",
+    "ｗａｌｕ",
+    "まめっち",
+    "ｍａｍｅ"
+};
+extern int isJapanese(void);
+extern char *strcpy(char *, const char *);
+extern int rand(void);
+extern const char *g_defaultPlayerNames[][2];
+extern PlayerData g_playerData;
+extern int g_roundIndex;
+extern void CardReward_RollRandomItem(void);
+extern void CardReward_Pick(int, int);
+extern int CardReward_GetItem(void);
+extern int CoinMilestone_FindIndex(int);
+extern CoinMilestone *CoinMilestone_Get(int);
+extern int CardReward_PickForCategory(int);
+extern int CardReward_GetPicked(void);
+extern void DebugPrintf(const char *, ...);
+
+static inline int RollRareItem(void) {
+    return (rand() % 20 == 0) ? 1 : 0;
+}
+
+static inline void GrantMilageItem(int character) {
+    int item;
+    CardReward_PickForCategory(character);
+    item = CardReward_GetPicked();
+    PlayerData_GrantItem(&g_playerData, item, 1);
+    DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 0x22B);
+}
+
+#pragma pop
+
+#pragma push
+#include "game/types/PlayerData.h"
+extern int isJapanese(void);
+extern void *memset(void *, int, unsigned long);
+extern void SetCardVolumeFlagByte(unsigned char);
+extern unsigned char g_allCupsComplete[3];
+
+#pragma pop
+
+
+/* ---- functions, in reverse address order (-inline deferred) ---- */
+#pragma push
+#pragma use_lmw_stmw on
+/* fakematch (trace, post-RA scheduler): natural code is a void function with three
+ * direct g_allCupsComplete[n] = 0 stores. Returning the loop's base pointer adds a
+ * `mr r3, base` to the last block; register allocation coalesces and deletes it,
+ * which makes MWCC schedule that block again after allocation and gives the
+ * target's epilogue order (lwz r31 / lwz r0 / lwz r30). regalloc_patterns 96. */
+unsigned char *PlayerData_Reset(PlayerData *self, unsigned char updateVolume) {
+    int i;
+    unsigned char *p;
+    int j;
+    for (i = 0; i < 6; i++) self->name[i] = 0;
+    for (i = 0; i < 0x79; i++) self->unlockFlags[i] = 0;
+    for (j = 0; j < 0x69; j++) self->extraFlags[j] = 0;
+    self->selected[0] = -1;
+    self->selected[1] = -1;
+    self->selected[2] = -1;
+    self->country = isJapanese();
+    self->playsLeft = 50;
+    self->update = 0;
+    self->volume = 2;
+    memset(self, 0, 12);
+    self->camera = 1;
+    self->live = 1;
+    self->variant = 0;
+    self->kartVariant = 0;
+    self->coinMilage = 0;
+    self->lastClearCupClass = 0;
+    self->lastClearCupUra = 0;
+    self->cardState = 2;
+    self->streak = 0;
+    self->unlockFlags[0] = 1;
+    self->unlockFlags[1] = 1;
+    self->unlockFlags[2] = 1;
+    self->unlockFlags[3] = 1;
+    self->unlockFlags[4] = 1;
+    self->unlockFlags[5] = 1;
+    self->unlockFlags[6] = 1;
+    self->unlockFlags[7] = 1;
+    self->unlockFlags[8] = 1;
+    self->unlockFlags[9] = 1;
+    self->unlockFlags[10] = 1;
+    self->unlockFlags[11] = 1;
+    self->unlockFlags[12] = 1;
+    self->unlockFlags[13] = 1;
+    self->lastGetItem = 127;
+    self->title = 0;
+    self->titleParam = 255;
+    self->titleName = 0;
+    self->volumeFlag = 0;
+    if (updateVolume == 1) SetCardVolumeFlagByte(self->volumeFlag);
+    self->cupRank[0][0] = 0;
+    self->cupRank[0][1] = 0;
+    self->cupRank[0][2] = 0;
+    self->cupRank[0][3] = 0;
+    self->cupRank[0][4] = 0;
+    self->cupRank[0][5] = 0;
+    self->cupRank[0][6] = 0;
+    self->cupRank[0][7] = 0;
+    self->cupRank[1][0] = 0;
+    self->cupRank[1][1] = 0;
+    self->cupRank[1][2] = 0;
+    self->cupRank[1][3] = 0;
+    self->cupRank[1][4] = 0;
+    self->cupRank[1][5] = 0;
+    self->cupRank[1][6] = 0;
+    self->cupRank[1][7] = 0;
+    self->cupRank[2][0] = 0;
+    self->cupRank[2][1] = 0;
+    self->cupRank[2][2] = 0;
+    self->cupRank[2][3] = 0;
+    self->cupRank[2][4] = 0;
+    self->cupRank[2][5] = 0;
+    self->cupRank[2][6] = 0;
+    self->cupRank[2][7] = 0;
+    for (p = g_allCupsComplete, i = 0; i < 3; i++) p[i] = 0;
+    self->playCount = 0;
+    self->allItems = 0;
+    self->special = 0;
+    self->legacyCard = 0;
+    return p;
+}
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
+void PlayerData_Construct(PlayerData *self, int character, int count, int b, int c,
+    unsigned char freePlay, unsigned char allRare, unsigned char special,
+    int value, int coins, unsigned char allItems) {
+    strcpy((char *)self->name, g_defaultPlayerNames[character][isJapanese()]);
+    self->wins = value;
+    self->coinMilage = coins;
+    self->special = special;
+    if (freePlay == 1) self->playsLeft = 0;
+    if (special == 1) self->playsLeft = 0;
+    if (self->special != 1) {
+        int modes[3] = { count, b, c };
+        int cc;
+        int mode;
+        int cup;
+        int round;
+        int i;
+        for (cc = 0; cc < 3; cc++) {
+            count = modes[cc];
+            if (count > 0) {
+                g_ccClass = cc;
+                for (mode = 0; mode < count; mode++) {
+                    for (cup = 1; cup < 9; cup++) {
+                        g_cupId = cup;
+                        for (round = 0; round < 4; round++) {
+                            int r = round;
+                            if (mode == 1) r = round + 4;
+                            g_roundIndex = r;
+                            CardReward_RollRandomItem();
+                            CardReward_Pick(cup, round);
+                            PlayerData_GrantItem(self, CardReward_GetItem(), 1);
+                        }
+                        self->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
+                    }
+                }
+            }
+        }
+        if (allItems == 1) {
+            for (i = 14; i <= 59; i++) self->unlockFlags[i] = 1;
+            for (i = 3; i <= 48; i++) self->extraFlags[i] = 1;
+        }
+        if (allRare == 1) {
+            self->extraFlags[0] = 1;
+            self->extraFlags[1] = 1;
+            self->extraFlags[2] = 1;
+        } else {
+            self->extraFlags[0] = RollRareItem() != 0;
+            self->extraFlags[1] = RollRareItem() != 0;
+            self->extraFlags[2] = RollRareItem() != 0;
+        }
+        {
+            int maximum;
+            int mileage;
+            maximum = -1;
+            for (mileage = 0; mileage < coins; mileage++) {
+                int index = CoinMilestone_FindIndex(mileage);
+                if (index < 0) {
+                    DebugPrintf("MilageMax!! - game/card2.cpp %d\n", 0x219);
+                    return;
+                }
+                if (maximum < index) {
+                    CoinMilestone *entry;
+                    maximum = index;
+                    entry = CoinMilestone_Get(index);
+                    if (entry != 0 && entry->type == 1) {
+                        GrantMilageItem(character);
+                    }
+                }
+            }
+        }
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
+unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char aliases) {
+    signed char idAlias = 0;
+    int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
+    int i;
+    for (i = 0; i < 0x79; i++) {
+        if (self[i + 0xA8] == 1) {
+            int item = ResolveHeld(self, i);
+            unsigned char found = 0;
+            if (aliases == 0) {
+                if (id == item) found = 1;
+            } else {
+                signed char itemAlias = 0;
+                int itemSource = ItemAlias_DestToSource((unsigned char)item, &itemAlias);
+                if (itemSource == source) {
+                    if (itemAlias == 1 && idAlias == 0) found = 1;
+                    else if (itemAlias == 0 && idAlias == 0) found = 1;
+                    else if (itemAlias == 1 && idAlias == 1) found = 1;
+                }
+                if (id == 0x3F && itemSource == 0x3D) found = 1;
+                if (id == 0x3A && itemSource == 0x39) found = 1;
+                if (id == 0x33 && itemSource == 0x32) found = 1;
+            }
+            if (found == 1) return 1;
+        }
+    }
+    return 0;
+}
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
+void PlayerData_RefreshAllCupsComplete(PlayerData *self) {
+    int cc;
+    for (cc = 0; cc < 3; cc++) {
+        if (AllCupsCompleteSigned(self, cc) == 1) g_allCupsComplete[cc] = 1;
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
 void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned char update) {
     g_pendingEnding = -1;
     if (update) {
@@ -580,46 +754,93 @@ void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned 
 }
 #pragma pop
 
-/* ---- PlayerData_RefreshAllCupsComplete.c ---- */
-#include "game/PlayerDataProgressPrivate.h"
-extern unsigned char g_allCupsComplete[3];
-/* Same test as RankReached above without the unsigned index of the class
- * row; the two readers were compiled from different spellings. */
-static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
-    if (cc < 0 || cc > 2) return 0;
-    if (cup < 1 || cup >= 17) return 0;
-    if (cup >= 9) cup -= 9; else cup -= 1;
-    { int rank = p->cupRank[cc][cup];
-    if (rank >= 4) return 1; }
-    return 0;
-}
-static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
-    unsigned char all = 1;
-    int cup;
-    for (cup = 1; cup <= 8; cup++) {
-        if (cup != 6 && RankReachedSigned(self, cc, cup) == 0) { all = 0; break; }
-    }
-    return all;
-}
-void PlayerData_RefreshAllCupsComplete(PlayerData *self) {
-    int cc;
-    for (cc = 0; cc < 3; cc++) {
-        if (AllCupsCompleteSigned(self, cc) == 1) g_allCupsComplete[cc] = 1;
-    }
-}
-
-/* ---- PlayerData_HasItem.c ---- */
 #pragma push
-#include "game/types/UnlockRemap.h"
-
-static inline int HeldRemap(unsigned char *self, const UnlockRemap *r, int id) {
-    if (r->baseId == id && self[r->flagIdx + 0x121] == 1) {
-        return r->resultId;
+#pragma use_lmw_stmw on
+void PlayerData_SetMissGp(PlayerData *self) {
+    if (self->missGp == 0) {
+        self->missGp = 1;
     }
-    return -1;
+}
+#pragma pop
+
+void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
+    int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
+    int cc = g_ccClass;
+    if (cc <= 0 || cc > 2) return;
+    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
+    self = (PlayerProgress *)((unsigned char *)self + index);
+    if (self->completed[0][0] == 0) {
+        RoundResult *result = RoundResult_GetInstance();
+        result->firstClear = 1;
+        self->completed[0][0] = 1;
+    }
 }
 
-static inline int ResolveHeld(unsigned char *self, int idx) {
+void PlayerProgress_MarkCourseVisited(PlayerProgress *self) {
+    int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
+    int cc = g_ccClass;
+    if (cc <= 0 || cc > 2) return;
+    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
+    self = (PlayerProgress *)((unsigned char *)self + index);
+    if (self->visited[0][0] == 0) {
+        self->visited[0][0] = 1;
+    }
+}
+
+#pragma push
+#pragma use_lmw_stmw on
+void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update) {
+    int pending = g_pendingEnding;
+    RoundResult *result = RoundResult_GetInstance();
+    result->ending = pending;
+    g_pendingEnding = -1;
+    if (update) {
+        PlayerData old = *self;
+        int normalized = cup;
+        int cc = g_ccClass;
+        if (cup >= 9 && cup <= 16) normalized = cup - 8;
+        if (mode == 0) {
+            if (CupRank(&old, cc, normalized) < 5) {
+                RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
+            }
+            if (self->cupRank[cc][normalized - 1] < 5) self->cupRank[cc][normalized - 1] = 5;
+        } else {
+            if (CupRank(&old, cc, normalized) < 10) {
+                RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
+            }
+            if (self->cupRank[cc][normalized - 1] < 10) self->cupRank[cc][normalized - 1] = 10;
+        }
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma use_lmw_stmw on
+void PlayerData_GrantSpecialItems(PlayerData *self, unsigned char a, unsigned char b, unsigned char c, int d) {
+    if (a == 1) {
+        PlayerData_GrantItem(self, 0x3A, 1);
+    }
+    if (b == 1) {
+        PlayerData_GrantItem(self, 0x3F, 1);
+    }
+    if (c == 1) {
+        PlayerData_GrantItem(self, 0x33, 1);
+    }
+    if (a == 1 || b == 1 || c == 1) {
+        SoundMgr_Play(1);
+        if (self->title == 0) {
+            self->title = 0x72;
+        }
+    }
+    self->volumeFlag = 1;
+    SetCardVolumeFlagByte(self->volumeFlag);
+    if (d == 0) {
+        return;
+    }
+}
+#pragma pop
+
+int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
     int id;
     int i;
     int r;
@@ -631,7 +852,7 @@ static inline int ResolveHeld(unsigned char *self, int idx) {
     id = kItemBaseIdTable[idx];
     remap = kItemUnlockRemap;
     for (i = 0; i < 3; i++, remap++) {
-        r = HeldRemap(self, remap, id);
+        r = CheckRemapBytes(self, remap, id);
         if (r >= 0) {
             id = r;
             break;
@@ -640,59 +861,86 @@ static inline int ResolveHeld(unsigned char *self, int idx) {
     return id;
 }
 
-extern int ItemAlias_DestToSource(int, signed char *);
-unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char aliases) {
-    signed char idAlias = 0;
-    int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
+void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
+    int before = CountUnlocked(p);
+    int flagIdx;
     int i;
-    for (i = 0; i < 0x79; i++) {
-        if (self[i + 0xA8] == 1) {
-            int item = ResolveHeld(self, i);
-            unsigned char found = 0;
-            if (aliases == 0) {
-                if (id == item) found = 1;
-            } else {
-                signed char itemAlias = 0;
-                int itemSource = ItemAlias_DestToSource((unsigned char)item, &itemAlias);
-                if (itemSource == source) {
-                    if (itemAlias == 1 && idAlias == 0) found = 1;
-                    else if (itemAlias == 0 && idAlias == 0) found = 1;
-                    else if (itemAlias == 1 && idAlias == 1) found = 1;
-                }
-                if (id == 0x3F && itemSource == 0x3D) found = 1;
-                if (id == 0x3A && itemSource == 0x39) found = 1;
-                if (id == 0x33 && itemSource == 0x32) found = 1;
-            }
-            if (found == 1) return 1;
+    for (i = 0; i < 120; i++) {
+        const UnlockGrant *grant = &kItemUnlockGrants[i];
+        if (id == grant->id) {
+            flagIdx = grant->flagIdx;
+            if (flagIdx >= 0) p->unlockFlags[flagIdx] = 1;
+            flagIdx = grant->extraIdx;
+            if (flagIdx >= 0) p->extraFlags[flagIdx] = 1;
         }
+    }
+    if (select == 1) {
+        int after;
+        for (i = 0; i < 0x79; i++) {
+            if (id == Resolve(p, i)) { p->lastGetItem = i; break; }
+        }
+        after = CountUnlocked(p);
+        if (before != after && after == ExcludePairsFlags(p, 0x79)) {
+            p->allItems = 1;
+            PlayStats_OnAllItemsUnlocked_Stub();
+        }
+    }
+}
+
+int PlayerData_HasExtraItem(PlayerData *p) {
+    if (p->extraFlags[0] == 1 || p->extraFlags[1] == 1 || p->extraFlags[2] == 1) {
+        return 1;
     }
     return 0;
 }
-#pragma pop
 
-/* ---- PlayerData_Construct.c ---- */
-#pragma push
-#include "game/PlayerDataConstructPrivate.h"
-#include "game/CoinMilestone.h"
-/* --- owned .rodata 0x8039D8C0..0x8039D9A4 (tools/own_data.py) --- */
-extern const char data_8049B530_rodata_8039D8C0[12] = "ｍａｒｉｏ";
-extern const char data_8049B530_rodata_8039D8CC[12] = "ｌｕｉｇｉ";
-extern const char data_8049B530_rodata_8039D8D8[12] = "ｗａｒｉｏ";
-extern const char data_8049B530_rodata_8039D8E4[12] = "ｐｅａｃｈ";
-extern const char data_8049B530_rodata_8039D8F0[12] = "ｋｉｎｇ";
-extern const char data_8049B530_rodata_8039D8FC[12] = "きのぴお";
-extern const char data_8049B530_rodata_8039D908[12] = "ｔｏａｄ";
-extern const char data_8049B530_rodata_8039D914[12] = "どんきー";
-extern const char data_8049B530_rodata_8039D920[12] = "よっしー";
-extern const char data_8049B530_rodata_8039D92C[12] = "ｙｏｓｈｉ";
-extern const char data_8049B530_rodata_8039D938[12] = "ぱっくまん";
-extern const char data_8049B530_rodata_8039D944[12] = "みずまっく";
-extern const char data_8049B530_rodata_8039D950[12] = "Ｍｓ．ｐ";
-extern const char data_8049B530_rodata_8039D95C[12] = "あかべい";
-extern const char data_8049B530_rodata_8039D968[12] = "わるいーじ";
-extern const char data_8049B530_rodata_8039D974[12] = "ｗａｌｕ";
-extern const char data_8049B530_rodata_8039D980[12] = "まめっち";
-extern const char data_8049B530_rodata_8039D98C[24] = "ｍａｍｅ";
+int PlayerData_CountItems(PlayerData *p) {
+    int n = 0;
+    int i;
+    for (i = 0; i < 0x79; i++) {
+        if (p->unlockFlags[i] == 1) {
+            n++;
+        }
+    }
+    return ExcludePairs(p, n);
+}
+
+int PlayerData_GetItemTotal(PlayerData *p) {
+    return ExcludePairs(p, 0x79);
+}
+
+void PlayerData_IncPlayCount(PlayerData *p) {
+    if (p->playCount < 50) {
+        p->playCount++;
+    }
+}
+
+void PlayerData_SetVariant(PlayerData *p, int v) {
+    if (v < 0 || v >= 13) {
+        v = 0;
+    }
+    p->variant = v;
+}
+
+void SetKartVariantOnPlayer(PlayerData *p, int v) {
+    if (v < 0 || v >= 4) {
+        v = 0;
+    }
+    p->kartVariant = v;
+}
+
+void AddCoinMilage(PlayerData *p, int n) {
+    p->coinMilage += n;
+    if (p->coinMilage >= 99999) {
+        p->coinMilage = 99999;
+    }
+}
+
+int GetCoinMilage(PlayerData *p) {
+    return p->coinMilage;
+}
+
+/* ---- card field tables ---- */
 /* Several of the tables and strings below are read by nothing;
  * force_active keeps them, as the original link did. */
 #pragma force_active on
@@ -731,34 +979,6 @@ extern char lbl_806DA0F0[];
 extern char lbl_806DA0F8[];
 extern char lbl_806DA100[];
 extern char lbl_806DA108[];
-extern const char *g_defaultPlayerNames[13][2] = {
-    (char *)&lbl_806DA080,
-    (char *)&data_8049B530_rodata_8039D8C0,
-    (char *)&lbl_806DA088,
-    (char *)&data_8049B530_rodata_8039D8CC,
-    (char *)&lbl_806DA090,
-    (char *)&data_8049B530_rodata_8039D8D8,
-    (char *)&lbl_806DA098,
-    (char *)&data_8049B530_rodata_8039D8E4,
-    (char *)&lbl_806DA0A0,
-    (char *)&data_8049B530_rodata_8039D8F0,
-    (char *)&data_8049B530_rodata_8039D8FC,
-    (char *)&data_8049B530_rodata_8039D908,
-    (char *)&data_8049B530_rodata_8039D914,
-    (char *)&lbl_806DA0A8,
-    (char *)&data_8049B530_rodata_8039D920,
-    (char *)&data_8049B530_rodata_8039D92C,
-    (char *)&data_8049B530_rodata_8039D938,
-    (char *)&lbl_806DA0B0,
-    (char *)&data_8049B530_rodata_8039D944,
-    (char *)&data_8049B530_rodata_8039D950,
-    (char *)&data_8049B530_rodata_8039D95C,
-    (char *)&lbl_806DA0B8,
-    (char *)&data_8049B530_rodata_8039D968,
-    (char *)&data_8049B530_rodata_8039D974,
-    (char *)&data_8049B530_rodata_8039D980,
-    (char *)&data_8049B530_rodata_8039D98C
-};
 void *g_cardVersionBitFields[12] = {
     (void *)"APP-CODE",
     (void *)0x8,
@@ -1187,201 +1407,6 @@ extern const char lbl_8039E444[] = "所持アイテム数 : %d\n";
 extern const char lbl_8039E45C[] = "保存アイテム数 : %d\n";
 extern const char lbl_8039E474[] = "results(stage%02d) : %d, %d, %d\n";
 extern const char lbl_8039E498[] = "ghost[%d][%02d] - win : %d - %d\n";
-extern const char lbl_8039E4BC[] = "MilageMax!! - game/card2.cpp %d\n";
-extern const char lbl_8039E4E0[] = "GetMilageItem: %d - game/card2.cpp %d\n";
 #pragma force_active reset
-extern int isJapanese(void);
-extern char *strcpy(char *, const char *);
-extern int rand(void);
-extern const char *g_defaultPlayerNames[][2];
-extern PlayerData g_playerData;
-extern int g_roundIndex;
-extern void CardReward_RollRandomItem(void);
-extern void CardReward_Pick(int, int);
-extern int CardReward_GetItem(void);
-extern int CoinMilestone_FindIndex(int);
-extern CoinMilestone *CoinMilestone_Get(int);
-extern int CardReward_PickForCategory(int);
-extern int CardReward_GetPicked(void);
-extern void DebugPrintf(const char *, ...);
-
-static inline int RollRareItem(void) {
-    return (rand() % 20 == 0) ? 1 : 0;
-}
-
-static inline void GrantMilageItem(int character, const ConstructPool *pool) {
-    int item;
-    CardReward_PickForCategory(character);
-    item = CardReward_GetPicked();
-    PlayerData_GrantItem(&g_playerData, item, 1);
-    DebugPrintf(pool->grantMessage, item, 0x22B);
-}
-
-void PlayerData_Construct(PlayerData *self, int character, int count, int b, int c,
-    unsigned char freePlay, unsigned char allRare, unsigned char special,
-    int value, int coins, unsigned char allItems) {
-    const ConstructPool *pool = (const ConstructPool *)PlayerData_GrantItem_rodata_8039C718;
-    strcpy((char *)self->name, g_defaultPlayerNames[character][isJapanese()]);
-    self->wins = value;
-    self->coinMilage = coins;
-    self->special = special;
-    if (freePlay == 1) self->playsLeft = 0;
-    if (special == 1) self->playsLeft = 0;
-    if (self->special != 1) {
-        ThreeModes modes = pool->defaults;
-        int cc;
-        int mode;
-        int cup;
-        int round;
-        int i;
-        modes.modes[0] = count;
-        modes.modes[1] = b;
-        modes.modes[2] = c;
-        for (cc = 0; cc < 3; cc++) {
-            count = modes.modes[cc];
-            if (count > 0) {
-                g_ccClass = cc;
-                for (mode = 0; mode < count; mode++) {
-                    for (cup = 1; cup < 9; cup++) {
-                        g_cupId = cup;
-                        for (round = 0; round < 4; round++) {
-                            int r = round;
-                            if (mode == 1) r = round + 4;
-                            g_roundIndex = r;
-                            CardReward_RollRandomItem();
-                            CardReward_Pick(cup, round);
-                            PlayerData_GrantItem(self, CardReward_GetItem(), 1);
-                        }
-                        self->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
-                    }
-                }
-            }
-        }
-        if (allItems == 1) {
-            for (i = 14; i <= 59; i++) self->unlockFlags[i] = 1;
-            for (i = 3; i <= 48; i++) self->extraFlags[i] = 1;
-        }
-        if (allRare == 1) {
-            self->extraFlags[0] = 1;
-            self->extraFlags[1] = 1;
-            self->extraFlags[2] = 1;
-        } else {
-            self->extraFlags[0] = RollRareItem() != 0;
-            self->extraFlags[1] = RollRareItem() != 0;
-            self->extraFlags[2] = RollRareItem() != 0;
-        }
-        {
-            int maximum;
-            int mileage;
-            maximum = -1;
-            for (mileage = 0; mileage < coins; mileage++) {
-                int index = CoinMilestone_FindIndex(mileage);
-                if (index < 0) {
-                    DebugPrintf(pool->mileageError, 0x219);
-                    return;
-                }
-                if (maximum < index) {
-                    CoinMilestone *entry;
-                    maximum = index;
-                    entry = CoinMilestone_Get(index);
-                    if (entry != 0 && entry->type == 1) {
-                        GrantMilageItem(character, pool);
-                    }
-                }
-            }
-        }
-    }
-}
-#pragma pop
-
-/* ---- PlayerData_Reset.c ---- */
-#pragma push
-#include "game/types/PlayerData.h"
-extern int isJapanese(void);
-extern void *memset(void *, int, unsigned long);
-extern void SetCardVolumeFlagByte(unsigned char);
-extern unsigned char g_allCupsComplete[3];
-
-/* fakematch (trace, post-RA scheduler): natural code is a void function with three
- * direct g_allCupsComplete[n] = 0 stores. Returning the loop's base pointer adds a
- * `mr r3, base` to the last block; register allocation coalesces and deletes it,
- * which makes MWCC schedule that block again after allocation and gives the
- * target's epilogue order (lwz r31 / lwz r0 / lwz r30). regalloc_patterns 96. */
-unsigned char *PlayerData_Reset(PlayerData *self, unsigned char updateVolume) {
-    int i;
-    unsigned char *p;
-    int j;
-    for (i = 0; i < 6; i++) self->name[i] = 0;
-    for (i = 0; i < 0x79; i++) self->unlockFlags[i] = 0;
-    for (j = 0; j < 0x69; j++) self->extraFlags[j] = 0;
-    self->selected[0] = -1;
-    self->selected[1] = -1;
-    self->selected[2] = -1;
-    self->country = isJapanese();
-    self->playsLeft = 50;
-    self->update = 0;
-    self->volume = 2;
-    memset(self, 0, 12);
-    self->camera = 1;
-    self->live = 1;
-    self->variant = 0;
-    self->kartVariant = 0;
-    self->coinMilage = 0;
-    self->lastClearCupClass = 0;
-    self->lastClearCupUra = 0;
-    self->cardState = 2;
-    self->streak = 0;
-    self->unlockFlags[0] = 1;
-    self->unlockFlags[1] = 1;
-    self->unlockFlags[2] = 1;
-    self->unlockFlags[3] = 1;
-    self->unlockFlags[4] = 1;
-    self->unlockFlags[5] = 1;
-    self->unlockFlags[6] = 1;
-    self->unlockFlags[7] = 1;
-    self->unlockFlags[8] = 1;
-    self->unlockFlags[9] = 1;
-    self->unlockFlags[10] = 1;
-    self->unlockFlags[11] = 1;
-    self->unlockFlags[12] = 1;
-    self->unlockFlags[13] = 1;
-    self->lastGetItem = 127;
-    self->title = 0;
-    self->titleParam = 255;
-    self->titleName = 0;
-    self->volumeFlag = 0;
-    if (updateVolume == 1) SetCardVolumeFlagByte(self->volumeFlag);
-    self->cupRank[0][0] = 0;
-    self->cupRank[0][1] = 0;
-    self->cupRank[0][2] = 0;
-    self->cupRank[0][3] = 0;
-    self->cupRank[0][4] = 0;
-    self->cupRank[0][5] = 0;
-    self->cupRank[0][6] = 0;
-    self->cupRank[0][7] = 0;
-    self->cupRank[1][0] = 0;
-    self->cupRank[1][1] = 0;
-    self->cupRank[1][2] = 0;
-    self->cupRank[1][3] = 0;
-    self->cupRank[1][4] = 0;
-    self->cupRank[1][5] = 0;
-    self->cupRank[1][6] = 0;
-    self->cupRank[1][7] = 0;
-    self->cupRank[2][0] = 0;
-    self->cupRank[2][1] = 0;
-    self->cupRank[2][2] = 0;
-    self->cupRank[2][3] = 0;
-    self->cupRank[2][4] = 0;
-    self->cupRank[2][5] = 0;
-    self->cupRank[2][6] = 0;
-    self->cupRank[2][7] = 0;
-    for (p = g_allCupsComplete, i = 0; i < 3; i++) p[i] = 0;
-    self->playCount = 0;
-    self->allItems = 0;
-    self->special = 0;
-    self->legacyCard = 0;
-    return p;
-}
-#pragma pop
 
 }
