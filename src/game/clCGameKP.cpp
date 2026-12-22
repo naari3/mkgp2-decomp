@@ -90,8 +90,6 @@ extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 extern unsigned char IsCardValid(void);
 extern unsigned char IsRaceStarted(void);
-extern void ItemEffectBus_SnapshotAndFullReset(void *);
-extern void ItemEffectBus_TickTornadoCooldown(void *);
 extern void ItemObjectManager_PerFrameUpdate(void *);
 extern void ItemObjectManager_Update(void);
 extern void LakituStart_UpdateCountdown(void *);
