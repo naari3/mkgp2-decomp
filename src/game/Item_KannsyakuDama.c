@@ -49,6 +49,77 @@ ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.043633223f, -0.20943946f, 0.0f }
 };
 
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+
+static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u14.tether = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        if (self->mode != 5) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        self->step++;
+    case 1:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    if (self->mode != 5) {
+        self->velocity.y += -0.1f;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+}
+
 void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
@@ -276,21 +347,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             self->step = 0;
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                sub->u14.tether = 0.0f;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_KannsyakuDama_TetherToKart(self, sub);
             break;
         case 4:
             se4 = self->position;
@@ -308,74 +365,13 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             self->step = 0;
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_KannsyakuDama_OrbitBack(self, sub);
             break;
         case 9:
-            switch (self->step) {
-            case 0:
-                if (cb != 5) {
-                    sub->timers[0] = 10;
-                } else {
-                    sub->timers[0] = 0;
-                }
-                self->step++;
-            case 1:
-                break;
-            }
-            if (sub->timers[0] == 0) {
-                self->sprite.alpha = self->sprite.alpha - 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                    break;
-                }
-            }
-            if (self->mode != 5) {
-                self->velocity.y += -0.1f;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
+            Item_KannsyakuDama_Fall(self, sub);
             break;
         case 5:
-            switch (self->step) {
-            case 0:
-                if (cb != 5) {
-                    sub->timers[0] = 10;
-                } else {
-                    sub->timers[0] = 0;
-                }
-                self->step++;
-            case 1:
-                break;
-            }
-            if (sub->timers[0] == 0) {
-                self->sprite.alpha = self->sprite.alpha - 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                    break;
-                }
-            }
-            if (self->mode != 5) {
-                self->velocity.y += -0.1f;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
+            Item_KannsyakuDama_Fall(self, sub);
             break;
         }
         break;
@@ -405,9 +401,6 @@ extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
 extern char lbl_80331628[];
-extern const float lbl_806D6718;
-extern const float lbl_806D6740;
-extern const float lbl_806D672C;
 
 void Item_Tick_KannsyakuDama(ItemObject *self)
 {
@@ -423,9 +416,9 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80331628, 0x10, 1);
         self->sprite.animated = 1;
-        self->sprite.alpha = lbl_806D6718;
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6718);
-        SpriteSlot_SetScale(&self->sprite, lbl_806D6718);
+        self->sprite.alpha = 0.0f;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 0.0f);
         w->child = ItemObject_AllocGabyou();
         if (w->child) {
             w->child->variant = 1;
@@ -433,7 +426,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         self->state = 1;
         self->step = 0;
     case 1:
-        Item_RenderFlyingFromKart(self, w->child, 1, lbl_806D6740, lbl_806D6718, lbl_806D672C);
+        Item_RenderFlyingFromKart(self, w->child, 1, (-0.5f), 0.0f, 0.8f);
         if (w->child) {
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, w->child->sprite.frame);
         }
