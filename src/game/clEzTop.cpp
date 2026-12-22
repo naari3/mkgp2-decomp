@@ -126,7 +126,7 @@ public:
 extern "C" {
 unsigned char g_ezTopFirstCreate = 1;
 unsigned char g_ezTopUseMenuSystem = 1;
-int DebugOverlay_RaceConfig_data_804E53B0[3] = {114, 115, 115};
+int g_ezTopDefaultItems[3] = {114, 115, 115};
 }
 
 extern "C" clEzTop *clEzTop_Create() {
@@ -143,15 +143,15 @@ clEzTop::~clEzTop() {
     g_autoAccelerate = role == 0 ? randomItem != 0 : false;
     RaceSlot_InitSlot(slot, GetDisplayBufferIndex(), character, 1, 0);
     g_characterId = character;
-    signed char firstItem = DebugOverlay_RaceConfig_data_804E53B0[0];
+    signed char firstItem = g_ezTopDefaultItems[0];
     g_itemChoiceMode = modeFlag;
     RaceSlot_SetItemSlotByte(slot, 0, firstItem);
-    signed char item = DebugOverlay_RaceConfig_data_804E53B0[1];
+    signed char item = g_ezTopDefaultItems[1];
     RaceSlot_SetItemSlotByte(slot, 1, item);
-    item = DebugOverlay_RaceConfig_data_804E53B0[2];
+    item = g_ezTopDefaultItems[2];
     RaceSlot_SetItemSlotByte(slot, 2, item);
-    g_roundItemChoices[0] = DebugOverlay_RaceConfig_data_804E53B0[0]; g_roundItemChoices[1] = DebugOverlay_RaceConfig_data_804E53B0[1];
-    g_roundItemChoices[2] = DebugOverlay_RaceConfig_data_804E53B0[2];
+    g_roundItemChoices[0] = g_ezTopDefaultItems[0]; g_roundItemChoices[1] = g_ezTopDefaultItems[1];
+    g_roundItemChoices[2] = g_ezTopDefaultItems[2];
     g_gameMode = mode; g_roundIndex = roundIndex;
     g_rendererGateFlag = gate != 0;
     SetKartVariant(kart);
@@ -174,11 +174,11 @@ int clEzTop::Update() {
             itemCount = scene->itemCount; startAnim = scene->startAnim;
             randomItem = scene->randomItem; role = scene->role;
             modeFlag = scene->modeFlag;
-            DebugOverlay_RaceConfig_data_804E53B0[0] = scene->items[0]; DebugOverlay_RaceConfig_data_804E53B0[1] = scene->items[1];
-            DebugOverlay_RaceConfig_data_804E53B0[2] = scene->items[2];
+            g_ezTopDefaultItems[0] = scene->items[0]; g_ezTopDefaultItems[1] = scene->items[1];
+            g_ezTopDefaultItems[2] = scene->items[2];
             mode = scene->mode; roundIndex = scene->roundIndex;
             gate = scene->gate; kart = scene->kart;
-            selection = scene->selection; g_humanPlayerCount = DebugOverlay_RaceConfig_data_804E53B0[0];
+            selection = scene->selection; g_humanPlayerCount = g_ezTopDefaultItems[0];
         }
         scene->Destroy();
         scene = 0;
@@ -216,8 +216,8 @@ clEzTop::clEzTop() {
         scene->variant = variant; scene->round = round; scene->character = character;
         scene->itemCount = itemCount; scene->startAnim = startAnim;
         scene->randomItem = randomItem; scene->role = role; scene->modeFlag = modeFlag;
-        scene->items[0] = DebugOverlay_RaceConfig_data_804E53B0[0]; scene->items[1] = DebugOverlay_RaceConfig_data_804E53B0[1];
-        scene->items[2] = DebugOverlay_RaceConfig_data_804E53B0[2]; scene->kart = kart; scene->selection = selection;
+        scene->items[0] = g_ezTopDefaultItems[0]; scene->items[1] = g_ezTopDefaultItems[1];
+        scene->items[2] = g_ezTopDefaultItems[2]; scene->kart = kart; scene->selection = selection;
     }
 }
 
@@ -265,14 +265,14 @@ extern const char lbl_803BEB40[10] = "INTRUSION";
 extern const char lbl_803BEB4C[16] = "ACCEL And BRAKE";
 extern const char lbl_803BEB5C[16] = "ACCEL Add BRAKE";
 extern const char lbl_803BEB6C[13] = "DOUBLE ACCEL";
-extern const char *const lbl_803BEB7C[3] = {lbl_803BEB4C, lbl_803BEB5C, lbl_803BEB6C};
-const char *DebugOverlay_RaceConfig_data_806D0064[2] = {lbl_803BEAE4, lbl_806DA600};
-const char *DebugOverlay_RaceConfig_data_806D006C[2] = {lbl_806DA638, lbl_806DA63C};
-const char *lbl_804E53C8[3] = {lbl_806DA610, lbl_806DA618, lbl_806DA620};
-const char *lbl_804E53D4[4] = {lbl_806DA628, lbl_806DA630, lbl_803BEAF0, lbl_803BEAFC};
-const char *lbl_804E53E4[12] = {lbl_806DA640, lbl_806DA648, lbl_806DA650, lbl_806DA654, lbl_806DA658, lbl_803BEB10, lbl_803BEB1C, lbl_806DA660, lbl_806DA660, lbl_806DA668, lbl_806DA670, lbl_806DA678};
-const char *lbl_804E5414[4] = {lbl_803BEB28, lbl_803BEB34, lbl_806DA608, lbl_803BEB40};
-const char *lbl_804E5424[3] = {lbl_806DA67C, lbl_806DA628, lbl_806DA680};
+extern const char *const kEzJumpTypeNames[3] = {lbl_803BEB4C, lbl_803BEB5C, lbl_803BEB6C};
+const char *kEzDirectionNames[2] = {lbl_803BEAE4, lbl_806DA600};
+const char *kEzTimeCountNames[2] = {lbl_806DA638, lbl_806DA63C};
+const char *kEzClassNames[3] = {lbl_806DA610, lbl_806DA618, lbl_806DA620};
+const char *kEzKartTypeNames[4] = {lbl_806DA628, lbl_806DA630, lbl_803BEAF0, lbl_803BEAFC};
+const char *kEzItemCategoryNames[12] = {lbl_806DA640, lbl_806DA648, lbl_806DA650, lbl_806DA654, lbl_806DA658, lbl_803BEB10, lbl_803BEB1C, lbl_806DA660, lbl_806DA660, lbl_806DA668, lbl_806DA670, lbl_806DA678};
+const char *kEzGameModeNames[4] = {lbl_803BEB28, lbl_803BEB34, lbl_806DA608, lbl_803BEB40};
+const char *kEzEnemyLevelNames[3] = {lbl_806DA67C, lbl_806DA628, lbl_806DA680};
 
 }
 
@@ -471,25 +471,25 @@ void clEzTopForText::Draw() {
     OverlayText(2, 0, self->state, lbl_806DA68C);
     OverlayText(2, 3, 0, "stage       : %02d : %s", self->cup, DebugOverlay_GetCupLabel(self->cup));
     OverlayText(2, 3, 1, "stage type  : %02d : %s", self->course, DebugOverlay_GetLongRoundLabel(self->course));
-    OverlayText(2, 3, 2, "direction   : %02d : %s", self->round, DebugOverlay_RaceConfig_data_806D0064[self->round]);
+    OverlayText(2, 3, 2, "direction   : %02d : %s", self->round, kEzDirectionNames[self->round]);
     OverlayText(2, 3, 3, "time zone   : %02d : %s", self->variant, DebugOverlay_GetDaytimeLabel(self->variant));
     OverlayText(2, 3, 4, "play chara  : %02d : %s", self->character, GetCharacterName(self->character));
-    OverlayText(2, 3, 5, "kart type   : %02d : %s", self->kart, lbl_804E53D4[self->kart]);
-    OverlayText(2, 3, 6, "game mode   : %02d : %s", self->mode, lbl_804E5414[self->mode]);
+    OverlayText(2, 3, 5, "kart type   : %02d : %s", self->kart, kEzKartTypeNames[self->kart]);
+    OverlayText(2, 3, 6, "game mode   : %02d : %s", self->mode, kEzGameModeNames[self->mode]);
     OverlayText(2, 3, 7, "enemy max   : %02d : MAX %02d", self->itemCount, 7);
-    OverlayText(2, 3, 8, "time count  : %02d : %s", self->gate, DebugOverlay_RaceConfig_data_806D006C[self->gate]);
+    OverlayText(2, 3, 8, "time count  : %02d : %s", self->gate, kEzTimeCountNames[self->gate]);
     OverlayText(2, 3, 9, "round       : %02d : Round %02d", self->roundIndex, self->roundIndex + 1);
-    OverlayText(2, 3, 10, "class       : %02d : %s", self->cc, lbl_804E53C8[self->cc]);
-    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", self->jumpMode, lbl_803BEB7C[self->jumpMode]);
-    OverlayText(2, 3, 12, "EnemyLevel  : %02d : %s\n", self->selection, lbl_804E5424[self->selection]);
+    OverlayText(2, 3, 10, "class       : %02d : %s", self->cc, kEzClassNames[self->cc]);
+    OverlayText(2, 3, 11, "jump type   : %02d : %s\n", self->jumpMode, kEzJumpTypeNames[self->jumpMode]);
+    OverlayText(2, 3, 12, "EnemyLevel  : %02d : %s\n", self->selection, kEzEnemyLevelNames[self->selection]);
     OverlayText(2, 3, 13, "Item-0      :%03d : %s : %s", self->items[0],
-                lbl_804E53E4[GetItemDataEntry_Bounded(self->items[0])->category],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(self->items[0])->category],
                 GetItemDataEntry_Bounded(self->items[0])->name);
     OverlayText(2, 3, 14, "Item-1      :%03d : %s : %s", self->items[1],
-                lbl_804E53E4[GetItemDataEntry_Bounded(self->items[1])->category],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(self->items[1])->category],
                 GetItemDataEntry_Bounded(self->items[1])->name);
     OverlayText(2, 3, 15, "Item-2      :%03d : %s : %s", self->items[2],
-                lbl_804E53E4[GetItemDataEntry_Bounded(self->items[2])->category],
+                kEzItemCategoryNames[GetItemDataEntry_Bounded(self->items[2])->category],
                 GetItemDataEntry_Bounded(self->items[2])->name);
     OverlayText(2, 3, 17, "[SELECT ITEM NAME]");
     OverlayText(2, 3, 18, "Item0 : %s", GetItemDataEntry_Bounded(self->items[0])->name);
