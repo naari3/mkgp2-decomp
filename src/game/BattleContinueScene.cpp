@@ -55,7 +55,6 @@ extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 extern int g_pcbCreditChanged;
 extern RankLog *g_rankLog;
-extern int g_localPcbRole;
 extern const float lbl_806DC038;
 extern const float lbl_806DC03C;
 extern const float lbl_806DC040;
@@ -145,6 +144,7 @@ static inline float ElapsedMs(OSTime start) {
 #include "game/PCBCheck.h"
 #include "game/RankLog.h"
 #include "game/SpriteHandle.h"
+#include "game/clGame.h"
 
 inline CourseBanner::CourseBanner() : state(3), timer(0) {
     main.mode = 2;

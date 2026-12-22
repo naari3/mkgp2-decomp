@@ -17,6 +17,7 @@ typedef struct OnchiEffect {
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/KartItem.h"
+#include "game/clGame.h"
 
 typedef struct OnchiActiveState {
     unsigned char pad0[4];
@@ -340,7 +341,6 @@ static inline void Item_BounceOffWall_ByValue(float a4, float a5, Item *a0, Vec3
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern int Item_AdvanceProjectileSimple(float, float, Item *, float *);
-extern int g_ccClass;
 
 static inline void SetLaunchGround(Item *item, State *state)
 {

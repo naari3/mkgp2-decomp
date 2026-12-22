@@ -2,7 +2,6 @@
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 extern "C" {
-extern int g_countdownPhase;
 #include "game/types/tween_set_order.h"
 void Tween_Set(clFloatCounter *,int,float,float);
 float Tween_GetValue(clFloatCounter *);
@@ -13,6 +12,7 @@ void SpriteHandle_SetRot(int,float);
 }
 #include "game/types/clRnkDisp.h"
 #include "game/SpriteHandle.h"
+#include "game/clGame.h"
 /* Where the rank sits on screen. */
 static const float sRankPos[2] = { 582.5f, 58.5f };
 

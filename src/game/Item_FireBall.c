@@ -6,6 +6,7 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
+#include "game/clGame.h"
 
 typedef struct HitFlashSrc {
     unsigned char pad00[8];
@@ -128,7 +129,6 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 extern void Effect_Cluster16_Update(unsigned char *e);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
 
-extern int g_ccClass;
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);

@@ -38,8 +38,6 @@ typedef float Mtx[3][4];
 struct KartDriver;
 
 extern "C" {
-extern int g_cupId;
-extern int g_gameMode;
 extern float g_randTable64[64];
 #pragma push
 #pragma explicit_zero_data on
@@ -661,6 +659,7 @@ extern const float kFireShowArea[];
 extern const char lbl_806DB500[];
 
 #include "game/speed_curves.h"
+#include "game/clGame.h"
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };

@@ -1,6 +1,8 @@
 #ifndef GAME_CLGAME_H
 #define GAME_CLGAME_H
 
+#include "game/types/reg_args.h"
+
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 

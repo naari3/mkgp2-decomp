@@ -26,6 +26,7 @@
 #include "game/SmoothingPrivate.h"
 
 #include "game/EnemyRunInitPrivate.h"
+#include "game/clGame.h"
 
 /* The collision header exposes the shared zero 0x806DA42C as mutable. The
  * movement and spin-out code read it through a const declaration (one load
@@ -56,8 +57,6 @@ char *PathFollower_GetWaypointAhead(void *, int);
 extern "C" {
 extern void *GetEnemyParam(void);
 extern char *GetKartTuningEntry(void *param, int cup, int round, int kart);
-extern int g_cupId;
-extern int g_roundIndex;
 void GetStartPosition(int,float *,float *,float *);
 float GetCourseStartYaw();
 }

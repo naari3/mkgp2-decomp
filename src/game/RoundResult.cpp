@@ -13,12 +13,7 @@ extern const char lbl_803F0A40[];
 extern const char lbl_803F0A58[];
 const char lbl_803F0A40[] = "clRsInfomation : _dt.\n";
 const char lbl_803F0A58[] = "clRsInfomation : _ct.\n";
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_roundIndex;
-extern int g_ccClass;
 extern int g_finalRacePosition;
-extern unsigned char g_raceEnded;
 #include "game/types/PlayerData.h"
 extern PlayerData g_playerData;
 void DebugPrintf(const char *fmt, ...);
@@ -29,6 +24,7 @@ unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 
 #define ROUNDRESULT_IMPL
 #include "game/types/RoundResult.h"
+#include "game/clGame.h"
 
 extern "C" { RoundResult *g_roundResult; int g_cc150RaceCount; }
 

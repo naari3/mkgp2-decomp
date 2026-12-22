@@ -6,6 +6,7 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
+#include "game/clGame.h"
 
 /* ItemObject_Teresa_TrackToKart_Sub (0x800E3C30): Teresa (Boo) item that
  * flies to the target kart's joint 13 and follows it. It plays its laugh
@@ -231,7 +232,6 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
  * result picks the outcome) and switches to the track-to-kart state. Wall
  * hits, landing and timeouts end it with their own end codes in mode. */
 
-extern int g_ccClass;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);

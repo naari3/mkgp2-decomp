@@ -376,6 +376,7 @@ void GabyouItem_OnImpactTick_2Eto31(ImpactItem *item, ImpactContext *context)
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/ItemEffectBus.h"
+#include "game/clGame.h"
 struct HeldEffect {
     unsigned char pad00[0x190];
     unsigned char held;
@@ -420,7 +421,6 @@ struct HeldContext {
 };
 struct HeldRadii { Vec3 entry[11]; };
 extern "C" {
-extern int g_ccClass;
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char, float);
 void SpriteSlot_SetScale(HeldSprite *, float);

@@ -7,6 +7,7 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void GetSpawnPosition(void *, float x, float y, float z);
@@ -292,7 +293,6 @@ extern int ItemAlias_HitRemapLookup(int itemId);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
-extern int g_ccClass;
 
 void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
 {

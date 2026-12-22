@@ -6,6 +6,7 @@
 #include "game/MathLib.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
@@ -24,7 +25,6 @@ extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
-extern int g_ccClass;
 
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);

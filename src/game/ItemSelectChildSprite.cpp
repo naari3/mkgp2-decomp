@@ -1,14 +1,13 @@
 #include "game/ItemSelectChildSprite.h"
 #include "game/KartChoiceOwnerPrivate.h"
+#include "game/clGame.h"
 
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
 
 extern "C" {
 int TweenI_GetValue(clCounterInterface *);
-extern unsigned char g_raceEnded;
 void SoundMgr_PlaySE(int);
 void ItemSelectChildSprite_ApplyLayout(ItemSelectChildSprite *, int);
-extern unsigned char g_roundItemChoices[3];
 int Item_GetIconSprite(int, void *);
 void ReleaseResource(int);
 extern int g_gameMode, g_cupId;

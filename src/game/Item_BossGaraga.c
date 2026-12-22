@@ -7,6 +7,7 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 typedef float Mtx44[4][4];
 
@@ -335,7 +336,6 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern float Vec3_ToYaw(void *v);
 extern const Vec g_bossGaragaHeldOffset;
 extern const Vec g_bossGaragaHeldRotation;
-extern int g_ccClass;
 
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {

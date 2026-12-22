@@ -24,8 +24,6 @@ void CardName_ReleaseTexture(void);
 void TexMgr_SetPosZ(void *tex, float x, float y, float z);
 void TexMgr_SetScale(void *tex, float sx, float sy);
 void TextRenderer_Draw(void *list, void *tex, int prio);
-extern int g_gameMode;
-extern int g_localPcbRole;
 }
 
 #include "game/ItemEffectBusPrivate.h"
@@ -77,6 +75,7 @@ static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 #include "game/types/ResCtrl.h"
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
+#include "game/clGame.h"
 
 
 /* Badge position; its empty inline dtor is the shared Vec3c_Dtor. */

@@ -5,6 +5,7 @@
 #include "game/types/Vec.h"
 #include "game/types/ChainScaleKey.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 /* ItemObject_ChainShell_BoundOrbit_Sub (0x800E5380): per-frame motion of a
  * chain shell bound to a kart. State 0 picks a hit rebound or captures the
@@ -136,7 +137,6 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
-extern int g_ccClass;
 extern float Vec3_ToYaw(const Vec *v);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);

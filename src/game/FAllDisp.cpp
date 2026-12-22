@@ -8,9 +8,9 @@
 
 #include "game/FlowScene.h"
 #include "game/SpriteHandle.h"
+#include "game/clGame.h"
 
 extern "C" {
-extern unsigned char g_finalLapCoinJumpEnabled;
 }
 
 #pragma force_active on

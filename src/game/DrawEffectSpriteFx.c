@@ -38,6 +38,7 @@
 #include "game/BootDispatcher.h"
 #include "game/ItemEffectBus.h"
 #include "game/SpriteSlot.h"
+#include "game/clGame.h"
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
  * of TwinSpriteOverlay and the chara pop joint names. */
@@ -395,8 +396,6 @@ typedef struct Carrots {
     signed char gone[3];   /* 0x44 */
     int se;                /* 0x48 */
 } Carrots;
-extern int g_gameMode;
-extern unsigned char g_namCamFlag;
 extern PlayerData g_playerData;
 extern int FaceEffect_GetNameRes(int character, int set, int alt);
 extern int SoundMgr_CountActiveSEInstances(int se);

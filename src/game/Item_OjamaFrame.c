@@ -8,6 +8,7 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern float BuildOrientationFromYaw(float a);
@@ -164,7 +165,6 @@ extern void Vec3_Add_DestFirst(void *, void *, void *);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
-extern int g_ccClass;
 
 void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 {

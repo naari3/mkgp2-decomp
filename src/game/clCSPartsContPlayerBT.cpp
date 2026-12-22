@@ -14,7 +14,6 @@
 #include "game/SpriteAnimHandle_private.h"
 
 extern "C" {
-extern int g_localPcbRole;
 unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetSceneByIndex(int slot);
 void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *s, int key, int value);
@@ -56,6 +55,7 @@ struct TeamIcon {
 
 #include "game/types/clCSPartsContPlayerBT.h"
 #include "game/SpriteHandle.h"
+#include "game/clGame.h"
 
 int clCSPartsContPlayerBT::CountFlagged() {
     int n = 0;

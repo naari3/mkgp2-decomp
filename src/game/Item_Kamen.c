@@ -8,6 +8,7 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/clGame.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
@@ -238,7 +239,6 @@ extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, vo
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double);
-extern int g_ccClass;
 
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -392,7 +392,6 @@ extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
 
 extern CameraView g_drawEffectCamera;
-extern int g_gameMode;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

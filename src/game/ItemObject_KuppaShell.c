@@ -6,6 +6,7 @@
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
+#include "game/clGame.h"
 
 /* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
  * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
@@ -13,7 +14,6 @@
  * hopping along the ground, until a kart hit, a wall stop, a fall or a
  * timeout ends the flight. */
 
-extern int g_ccClass;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);

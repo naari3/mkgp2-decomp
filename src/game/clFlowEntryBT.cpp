@@ -20,8 +20,6 @@ typedef clInputInterface InputPlayer;
 
 
 extern "C" {
-extern int g_localPcbRole;
-extern int g_gameMode;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 int g_entryBTPeerAnimIds[5] = {
@@ -57,6 +55,7 @@ void ChoicePanel_Draw(ChoicePanel *dlg);
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
 #include "game/clFlow.h"
+#include "game/clGame.h"
 
 int clFlowEntryBT::Step() {
     SetSyncTarget(0x32);

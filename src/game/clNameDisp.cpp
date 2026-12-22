@@ -24,11 +24,11 @@
 #include "game/types/HudPosition.h"
 #include "game/types/HudSelectionPosition.h"
 #include "game/SpriteHandle.h"
+#include "game/clGame.h"
 #undef clCounterInterface
 
 extern "C" {
 extern PlayerData g_playerData;
-extern int g_characterId;
 void CardName_ReleaseTexture();
 int TextRenderer_GetInstance();
 void TexMgr_SetTextureW(TextManager *, const char *, ...);

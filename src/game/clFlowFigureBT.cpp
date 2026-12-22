@@ -20,7 +20,6 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 extern unsigned char g_noCreditAtTitle;
 extern int g_pcbCreditChanged;
-extern int g_gameMode;
 int g_figureBTPeerCountFrames[5] = {
     6936, 6937, 6938, 6939, 7874
 };
@@ -39,6 +38,7 @@ void PlayStats_BeginPlaySession(void);
 #include "game/SpriteHandle.h"
 #include "game/CreditMgr.h"
 #include "game/clFlow.h"
+#include "game/clGame.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {

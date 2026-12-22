@@ -26,8 +26,6 @@
 extern "C" {
 /* The last two strings of this unit's .rodata, two counter class names, are
  * still autodata (rodata_803F1048.c): this unit does not emit them. */
-extern KartDriver *g_playerRenderObj;
-extern int g_localPcbRole;
 KartDriver *GetKartSlotKartVariant(int slot);
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
@@ -72,6 +70,7 @@ static const Vec2 sBase = { 320.0f, 118.0f };
 #include "game/types/SpriteBox.h"
 
 #include "game/types/TextManager.h"
+#include "game/clGame.h"
 /* An included header sets TEXTMANAGER_EXTERN_DTOR; here the destructor is inlined. */
 inline TextManager::~TextManager() {}
 
