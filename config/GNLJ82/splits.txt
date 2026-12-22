@@ -1803,7 +1803,7 @@ game/Item_SuperStar.c:
 	.sdata2     start:0x806D69A8 end:0x806D69C0
 
 game/autodata/sdata2_806D69C0.c:
-	.sdata2     start:0x806D69C0 end:0x806D6D28
+	.sdata2     start:0x806D69C0 end:0x806D6B38
 
 game/Item_HigeMissile.c:
 	extab       start:0x8000B994 end:0x8000B9AC
@@ -1834,6 +1834,10 @@ game/Item_NezumiBakudan.c:
 	extabindex  start:0x80024458 end:0x80024470
 	.text       start:0x80117494 end:0x80117E08
 	.rodata     start:0x803324C0 end:0x803324D8
+	.sdata2     start:0x806D6B38 end:0x806D6B70
+
+game/autodata/sdata2_806D6B70.c:
+	.sdata2     start:0x806D6B70 end:0x806D6D28
 
 game/Item_NiseMarioCoin.c:
 	extab       start:0x8000BA3C end:0x8000BA54
