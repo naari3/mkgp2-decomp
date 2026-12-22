@@ -1871,15 +1871,26 @@ game/Item_NiseMarioCoin.c:
 	.text       start:0x80117E08 end:0x80118858
 	.sdata2     start:0x806D6B70 end:0x806D6BB8
 
-game/autodata/sdata2_806D6BB8.c:
-	.sdata2     start:0x806D6BB8 end:0x806D6C28
-
 game/Item_BikuriHako.c:
-	extab       start:0x8000BA54 end:0x8000BA84
-	extabindex  start:0x80024494 end:0x800244DC
-	.text       start:0x80118858 end:0x80119F80
-	.rodata     start:0x803324D8 end:0x80332508
+	extab       start:0x8000BA54 end:0x8000BA64
+	extabindex  start:0x80024494 end:0x800244AC
+	.text       start:0x80118858 end:0x80119234
+	.rodata     start:0x803324D8 end:0x803324F0
+	.sdata2     start:0x806D6BB8 end:0x806D6BF0
+
+game/Item_Tick_Magnet.c:
+	extab       start:0x8000BA64 end:0x8000BA6C
+	extabindex  start:0x800244AC end:0x800244B8
+	.text       start:0x80119234 end:0x801193F4
+	.sdata2     start:0x806D6BF0 end:0x806D6BF8
+
+game/Item_Tick_BananaTrain.c:
+	extab       start:0x8000BA6C end:0x8000BA84
+	extabindex  start:0x800244B8 end:0x800244DC
+	.text       start:0x801193F4 end:0x80119F80
+	.rodata     start:0x803324F0 end:0x80332508
 	.data       start:0x804220C8 end:0x80422188
+	.sdata2     start:0x806D6BF8 end:0x806D6C28
 
 game/Item_OjamaFrame.c:
 	extab       start:0x8000BA84 end:0x8000BA9C
@@ -4211,9 +4222,6 @@ game/clMslDisp.cpp:
 	.sdata      start:0x806D0838 end:0x806D0840
 	.sdata2     start:0x806DBED8 end:0x806DBEE0
 
-game/autodata/sdata2_806DBEE0.c:
-	.sdata2     start:0x806DBEE0 end:0x806DBF18
-
 game/clNameDisp.cpp:
 	extab       start:0x8001D458 end:0x8001D5C0
 	extabindex  start:0x8002B214 end:0x8002B274
@@ -4221,7 +4229,7 @@ game/clNameDisp.cpp:
 	.rodata     start:0x803EF668 end:0x803EF7C0
 	.data       start:0x804EE7C8 end:0x804EE8F0
 	.sdata      start:0x806D0840 end:0x806D0860
-	.sdata2     start:0x806DBF18 end:0x806DBF28
+	.sdata2     start:0x806DBEE0 end:0x806DBF28
 
 game/clRecDisp.cpp:
 	extab       start:0x8001D5C0 end:0x8001DA34

@@ -36,95 +36,37 @@ void TexMgr_SetScale(TextManager *, float, float);
 void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
 void ReleaseResource(int);
+}
 
-/* Short labels sit in .sdata2. */
-extern const char lbl_806DBEE0[], lbl_806DBEE8[], lbl_806DBEF0[], lbl_806DBEF8[];
-extern const char lbl_806DBF00[], lbl_806DBF08[], lbl_806DBF10[];
+static const char *internationalLabels[13] = {
+    "マリオ", "ルイージ", "ワリオ", "ピーチ",
+    "クッパ", "キノピオ", "ドンキー",
+    "ヨッシー", "パックマン",
+    "ミズパック", "アカベイ",
+    "ワルイージ", "まめっち"
+};
+static const char *japaneseLabels[13] = {
+    "ＭＡＲＩＯ", "ＬＵＩＧＩ",
+    "ＷＡＲＩＯ", "ＰＥＡＣＨ",
+    "ＫＩＮＧ", "ＴＯＡＤ", "ＤＫ",
+    "ＹＯＳＨＩ", "ＰＡＣ", "Ｍｓ．Ｐ",
+    "ＲＥＤ", "ＷＡＬＵ", "ＭＡＭＥ"
+};
 
-/* .rodata 0x803EF668..: the character names (Shift-JIS), then the panel positions. */
-extern const char HudSelectionUpdate_rodata_803EF668[12] __attribute__((aligned(8))) = {
-    -125, -117, -125, 67, -127, 91, -125, 87, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF674[12] = {
-    -125, 76, -125, 109, -125, 115, -125, 73, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF680[12] = {
-    -125, 104, -125, -109, -125, 76, -127, 91, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF68C[12] = {
-    -125, -120, -125, 98, -125, 86, -127, 91, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF698[12] = {
-    -125, 112, -125, 98, -125, 78, -125, 125, -125, -109, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF6A4[12] = {
-    -125, 126, -125, 89, -125, 112, -125, 98, -125, 78, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF6B0[12] = {
-    -125, 65, -125, 74, -125, 120, -125, 67, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF6BC[12] = {
-    -125, -113, -125, -117, -125, 67, -127, 91, -125, 87, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF6C8[12] = {
-    -126, -36, -126, -33, -126, -63, -126, -65, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF6D4[12] = {
-    -126, 108, -126, 96, -126, 113, -126, 104, -126, 110, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF6E0[12] = {
-    -126, 107, -126, 116, -126, 104, -126, 102, -126, 104, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF6EC[12] = {
-    -126, 118, -126, 96, -126, 113, -126, 104, -126, 110, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF6F8[12] = {
-    -126, 111, -126, 100, -126, 96, -126, 98, -126, 103, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF704[12] = {
-    -126, 106, -126, 104, -126, 109, -126, 102, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF710[12] = {
-    -126, 115, -126, 110, -126, 96, -126, 99, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF71C[12] = {
-    -126, 120, -126, 110, -126, 114, -126, 103, -126, 104, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF728[12] = {
-    -126, 108, -126, -109, -127, 68, -126, 111, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF734[12] = {
-    -126, 118, -126, 96, -126, 107, -126, 116, 0, 0, 0, 0
-};
-extern const char HudSelectionUpdate_rodata_803EF740[12] = {
-    -126, 108, -126, 96, -126, 108, -126, 100, 0, 0, 0, 0
-};
-extern const HudPosition HudFlow20Update_rodata_803EF74C[2] = {
+/* .rodata 0x803EF668..: the character name literals of the two tables
+ * above (Shift-JIS; the short ones in .sdata2), then the panel positions. */
+extern "C" {
+extern const HudPosition g_nameDispPlatePos[2] = {
     { 20.0f, 303.6f },
     { 20.0f, 339.0f }
 };
-extern const HudSelectionPosition HudSelectionUpdate_rodata_803EF75C[4] = {
+extern const HudSelectionPosition g_nameDispTextPos[4] = {
     { 64.399994f, 303.6f },
     { 64.399994f, 339.0f },
     { 48.0f, 303.6f },
     { 48.0f, 339.0f }
 };
 }
-
-static const char *internationalLabels[13] = {
-    lbl_806DBEE0, HudSelectionUpdate_rodata_803EF668, lbl_806DBEE8, lbl_806DBEF0,
-    lbl_806DBEF8, HudSelectionUpdate_rodata_803EF674, HudSelectionUpdate_rodata_803EF680,
-    HudSelectionUpdate_rodata_803EF68C, HudSelectionUpdate_rodata_803EF698,
-    HudSelectionUpdate_rodata_803EF6A4, HudSelectionUpdate_rodata_803EF6B0,
-    HudSelectionUpdate_rodata_803EF6BC, HudSelectionUpdate_rodata_803EF6C8
-};
-static const char *japaneseLabels[13] = {
-    HudSelectionUpdate_rodata_803EF6D4, HudSelectionUpdate_rodata_803EF6E0,
-    HudSelectionUpdate_rodata_803EF6EC, HudSelectionUpdate_rodata_803EF6F8,
-    HudSelectionUpdate_rodata_803EF704, HudSelectionUpdate_rodata_803EF710, lbl_806DBF00,
-    HudSelectionUpdate_rodata_803EF71C, lbl_806DBF08, HudSelectionUpdate_rodata_803EF728,
-    lbl_806DBF10, HudSelectionUpdate_rodata_803EF734, HudSelectionUpdate_rodata_803EF740
-};
 
 /* A counter interface with ten pure virtual functions. Nothing in the
  * target uses it; its weak table (0x804EE898, slots all zero), record and
@@ -248,11 +190,11 @@ void clNoDisp::Update() {
     /* fakematch (permuter): the redundant sign-bit mask triggers a second
      * schedule of the table-address and Y-fader loads.
      * natural: index the two positions directly with index. */
-    float offset = HudFlow20Update_rodata_803EF74C[(unsigned)index & 0x7FFFFFFFu].x
+    float offset = g_nameDispPlatePos[(unsigned)index & 0x7FFFFFFFu].x
                  - slide.p->Value();
     clFloatCounter *y = scale.p;
     SpriteHandle_SetScale(sprite, y->Value(), y->Value());
-    SpriteHandle_SetPos(sprite, offset, HudFlow20Update_rodata_803EF74C[index].y);
+    SpriteHandle_SetPos(sprite, offset, g_nameDispPlatePos[index].y);
     SpriteHandle_SetActiveFlag(sprite, 1);
     SpriteHandle_RecomputeCull(sprite);
     scale.p->Step();
@@ -350,8 +292,8 @@ void clNameDisp::Update() {
         }
     }
     float value = slide.p->Value();
-    TexMgr_SetPos(text, HudSelectionUpdate_rodata_803EF75C[index].x - value,
-                HudSelectionUpdate_rodata_803EF75C[index].y);
+    TexMgr_SetPos(text, g_nameDispTextPos[index].x - value,
+                g_nameDispTextPos[index].y);
     float alpha = fade.p->Value();
     TexMgr_SetScale(text, alpha, alpha);
     TextRenderer_Draw(context, text, layer);
