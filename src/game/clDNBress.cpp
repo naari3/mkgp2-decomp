@@ -64,7 +64,6 @@ void Object_DriveAnimMatrix(clNormal3D *m);
 void clNormal3D_SetScale(clNormal3D *m, float x, int idx, float y, float z, float w);
 KartDriver *GetKartSlotKartVariant(int slot);
 void *GetPlayerCarObject(void);
-KartDriver *CarObject_GetRenderObj(void *car);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
@@ -125,6 +124,7 @@ static inline bool InRect(float x, float z, const float *r) {
 
 #pragma explicit_zero_data on
 #include "src/game/clDNBress_anim.inc"
+#include "game/auto_ONKARTHIT_block.h"
 /* After the animation tables: second in .sdata2, behind kYIA_waterfall_Names. */
 extern "C" const int lbl_806DB3E8[2] = {55, 10};
 

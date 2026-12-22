@@ -1006,7 +1006,6 @@ int hitTimer;
 float hitPenalty;
 } AIItemState;
 extern void *clEnemyParam4Player_Get(void);
-extern KartDriver *CarObject_GetRenderObj(void *car);
 extern float clEnemyParam4Player_GetBoostBonus(void *param);
 extern float clEnemyParam4Player_GetBrakePenalty(void *param);
 extern int clEnemyParam4Player_GetBonkPenaltyFrames(void *param);
@@ -1074,6 +1073,7 @@ C_REGION_END
 #pragma use_lmw_stmw on
 #include "game/types/Vec3.h"
 #include "game/clNormal3D.h"
+#include "game/auto_ONKARTHIT_block.h"
 struct AIItemController {
 char pad[0xEC];
 int itemTimer;

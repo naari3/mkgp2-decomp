@@ -4,6 +4,7 @@
 
 #include "game/types/SceneCamera.h"
 #include "game/HudPartMask.h"
+#include "game/auto_ONKARTHIT_block.h"
 
 struct VsScene {
     void *vtable;
@@ -56,7 +57,6 @@ void DrawEffect_TickAndCull(void);
 void *GetKartSlotKartVariant(int slot);
 void KartItem_TriggerStateAction(void *kart);
 void KartItem_IsAtStartSlot(void *kart);
-void KartItem_RenderPipelinedWithEffects(void *car, int flag);
 void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);
 void clDrawMan_EndFrame_NoOp(void *mgr);
