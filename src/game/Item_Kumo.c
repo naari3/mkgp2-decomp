@@ -9,8 +9,8 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
+#include "game/SpriteSlot.h"
 
-extern void JointByName_GetWorldPosition(void *, void *slot, const char *name);
 extern void Effect_ExplosionPiece_Update(void);
 extern DrawEffect *DrawEffect_SpawnDirect(void *);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -112,9 +112,6 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
 #endif
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
-extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
-extern void SpriteSlot_SetScale(void *slot, float scale);
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
@@ -444,7 +441,6 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     }
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);
@@ -679,15 +675,12 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-extern void SpriteSlot_TickAnim(void *slot);
 extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(void *e, Vec *pos, float scale, float alpha);
 extern void VfxEffect_UpdateChildVisScale_Helper(void *e, Vec *pos, float scale, float alpha);
 

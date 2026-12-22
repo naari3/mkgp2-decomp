@@ -4,6 +4,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/TaruItemDispatch25Private.h"
 #include "game/ItemTracker.h"
+#include "game/SpriteSlot.h"
 
 /* TaruItem_OnGroundDriftTick_25 (0x800E9E94): the barrel rolling loose on
  * the ground.  After an optional linger time (none for kind 5) it fades out
@@ -454,9 +455,6 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *, int);
-extern void SpriteSlot_SetJointVisibilityByName(void *, const void *, int, int);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void *KartDriver_GetKartRootMtx(void *);
 extern void Item_PrepareHitRebound(Item *, Vec3 *, Vec3 *, unsigned int *);
 extern void ItemHit_Dispatch(Item *, int, int, void *);
