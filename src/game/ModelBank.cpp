@@ -81,20 +81,7 @@ extern const char lbl_806DA7D0[];
 }
 static const char *const characterNames[13] = {lbl_806DA778,lbl_806DA780,lbl_806DA788,lbl_806DA790,lbl_806DA798,lbl_806DA7A0,lbl_806DA7A8,lbl_806DA7B0,lbl_806DA7B8,"MSPACMAN",lbl_806DA7C0,lbl_806DA7C8,lbl_806DA7D0};
 static const void *const demoModels[13] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
-static const char select_803BF9D0[] = "select_mario.dat";
-static const char select_803BF9E4[] = "select_luigi.dat";
-static const char select_803BF9F8[] = "select_wario.dat";
-static const char select_803BFA0C[] = "select_peach.dat";
-static const char select_803BFA20[] = "select_koopa.dat";
-static const char select_803BFA34[] = "select_kinopio.dat";
-static const char select_803BFA48[] = "select_donkey.dat";
-static const char select_803BFA5C[] = "select_yoshi.dat";
-static const char select_803BFA70[] = "select_pacman.dat";
-static const char select_803BFA84[] = "select_mspacman.dat";
-static const char select_803BFA98[] = "select_monster.dat";
-static const char select_803BFAAC[] = "select_waluigi.dat";
-static const char select_mametch[] = "select_mametch.dat";
-static const void *const selectModels[13] = {select_803BF9D0, select_803BF9E4, select_803BF9F8, select_803BFA0C, select_803BFA20, select_803BFA34, select_803BFA48, select_803BFA5C, select_803BFA70, select_803BFA84, select_803BFA98, select_803BFAAC, select_mametch};
+static const void *const selectModels[13] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
 #include "game/types/shared_data.h"
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
 #define destroyLog lbl_803BFB08
