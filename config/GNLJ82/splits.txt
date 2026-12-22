@@ -1080,6 +1080,7 @@ game/Terrain_FlagsToTypeId.c:
 	.text       start:0x800A51C4 end:0x800A5578
 	.rodata     start:0x80322120 end:0x80322188
 	.data       start:0x8040F100 end:0x8040F148
+	.bss        start:0x805D2B40 end:0x805D2F40
 	.sdata2     start:0x806D48B0 end:0x806D4908
 
 game/VSModeIntro.cpp:
