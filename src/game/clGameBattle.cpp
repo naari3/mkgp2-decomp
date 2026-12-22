@@ -81,7 +81,6 @@ clGameBattle::clGameBattle()
 /* ==== VSMode_Init ==== */
 /* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
 void* operator new(size_t);
-void operator delete(void*);
 
 #include "game/types/clShadow.h"
 #include "game/types/CarObject.h"

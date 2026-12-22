@@ -50,7 +50,7 @@ typedef struct TestPage {
     unsigned char ready; /* 0x5C */
     unsigned char pad5D[0x213];
     void *text; /* 0x270 */
-    void *data; /* 0x274 */
+    struct BackupData *data; /* 0x274: &g_backupData (clTestMode's constructor) */
     void *lampTester; /* 0x278 */
     CardRWStepFn tick; /* 0x27C */
     struct CardCreateState *createState; /* 0x280 */

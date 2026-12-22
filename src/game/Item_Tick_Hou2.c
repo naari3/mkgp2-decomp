@@ -1,6 +1,6 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
+#include "game/Item.h"
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_Hou2(ItemObject *self)

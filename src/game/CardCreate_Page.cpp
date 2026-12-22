@@ -7,6 +7,7 @@
 /* ==== pool (tools/data2c.py) ==== */
 #include "game/types/TestPage.h"
 #include "game/types/PlayerData.h"
+#include "game/types/BackupData.h"
 #include "game/types/PcbLinkSlot.h"
 struct ReadWritePage;
 #pragma cplusplus off
@@ -2609,14 +2610,6 @@ InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 typedef long long OSTime;
-struct ClockEntry {
-signed char hour;
-signed char min;
-};
-struct ClockSettings {
-unsigned char pad_0[0x53];
-ClockEntry day[7];
-};
 extern "C"{
 
 extern const char lbl_806D2D64[3];
@@ -2626,10 +2619,6 @@ extern const char lbl_806D2D94[4];
 extern const char lbl_806D2D98[4];
 extern const char lbl_806D2D9C[5];
 void Backup_PublishShadowCopy_Inline(void);
-}
-static inline ClockEntry *ClockSetting_Entry(TestPage *self)
-{
-return &((ClockSettings *)self->data)->day[self->cursor];
 }
 
 
@@ -2665,15 +2654,15 @@ self->next = 0;
 } else {
 if (pl->IsPressed(0x800)) {
 if (self->sub == 1) {
-if (++(((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .hour > 0x18) {
-(((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .hour = 0;
+if (++self->data->schedule[self->cursor].hour > 0x18) {
+self->data->schedule[self->cursor].hour = 0;
 }
-} else if (((((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .min += 15) >= 60) {
-(((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .min = 0;
+} else if ((self->data->schedule[self->cursor].minute += 15) >= 60) {
+self->data->schedule[self->cursor].minute = 0;
 }
 }
 if (pl->IsPressed(0x1000)) {
-if (self->sub == 1 && (((ClockEntry *)((char *)(self)->data + 0x53))[self->cursor]) .hour == 0) {
+if (self->sub == 1 && self->data->schedule[self->cursor].hour == 0) {
 self->sub = 0;
 } else {
 self->sub = (self->sub + 1) % 3;
@@ -2692,24 +2681,24 @@ DrawText(self->text, 0x2A, (i + 5) * 24, 7, 1.0f, lbl_806D2D64, days.name[i]);
 y = (i + 5) * 24;
 DrawText(self->text, 0x7E, y, 7, 1.0f, lbl_806D2D90);
 if (i != self->cursor || self->sub != 1 || self->blink <= 0x1E) {
-int h = (((ClockSettings *)(self)->data)->day[i]) .hour;
-if ((((ClockSettings *)(self)->data)->day[i]) .hour == 0) {
+int h = self->data->schedule[i].hour;
+if (self->data->schedule[i].hour == 0) {
 DrawText(self->text, 0xE0, y, 7, 1.0f, lbl_806D2D94);
 } else {
 DrawText(self->text, 0xE0, y, 4, 1.0f, lbl_806D2D98, h);
 }
 }
-if ((((ClockSettings *)(self)->data)->day[i]) .hour != 0) {
+if (self->data->schedule[i].hour != 0) {
 DrawText(self->text, 0xFC, y, 4, 1.0f, lbl_806D2D90);
 }
 if (i != self->cursor || self->sub != 2 || self->blink <= 0x1E) {
-if ((((ClockSettings *)(self)->data)->day[i]) .hour != 0) {
-DrawText(self->text, 0x10A, y, 4, 1.0f, lbl_806D2D9C, (((ClockSettings *)(self)->data)->day[i]) .min);
+if (self->data->schedule[i].hour != 0) {
+DrawText(self->text, 0x10A, y, 4, 1.0f, lbl_806D2D9C, self->data->schedule[i].minute);
 }
 }
-if ((((ClockSettings *)(self)->data)->day[i]) .hour != 0) {
-int h = (((ClockSettings *)(self)->data)->day[i]) .hour;
-int m = (((ClockSettings *)(self)->data)->day[i]) .min;
+if (self->data->schedule[i].hour != 0) {
+int h = self->data->schedule[i].hour;
+int m = self->data->schedule[i].minute;
 int startH = h;
 int startM = m - 10;
 int endH = h;
@@ -2743,11 +2732,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct CabinetSettings {
-unsigned char pad_0[0x50];
-unsigned char flagA;
-unsigned char flagB;
-};
 extern "C"{
 
 extern const char lbl_806D2D94[4];
@@ -2760,7 +2744,7 @@ void Backup_PublishShadowCopy_Inline(void);
 extern "C"int CabinetSetting_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
-CabinetSettings *cs;
+BackupData *cs;
 if (phase == 0) {
 self->cursor = 2;
 }
@@ -2774,19 +2758,19 @@ self->cursor = 0;
 }
 if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0) {
-cs = (CabinetSettings *)self->data;
-if (cs->flagA != 0) {
-cs->flagA = 0;
+cs = self->data;
+if (cs->freeCardBuy != 0) {
+cs->freeCardBuy = 0;
 } else {
-cs->flagA = 1;
+cs->freeCardBuy = 1;
 }
 }
 if (self->cursor == 1) {
-cs = (CabinetSettings *)self->data;
-if (cs->flagB != 0) {
-cs->flagB = 0;
+cs = self->data;
+if (cs->freeCardRenew != 0) {
+cs->freeCardRenew = 0;
 } else {
-cs->flagB = 1;
+cs->freeCardRenew = 1;
 }
 }
 if (self->cursor == 2) {
@@ -2799,12 +2783,12 @@ if (phase == 2) {
 TestPage_DrawItems(self, g_cabinetSettingItems, self->cursor + 2);
 if (self->text != 0) {
 DrawText(self->text, 0x16C, 0x30, 2, 1.0f, lbl_806D2DA4);
-if (((CabinetSettings *)self->data)->flagA != 0) {
+if (self->data->freeCardBuy != 0) {
 DrawText(self->text, 0x1DC, 0x60, 4, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x1DC, 0x60, 2, 1.0f, lbl_806D2D94);
 }
-if (((CabinetSettings *)self->data)->flagB != 0) {
+if (self->data->freeCardRenew != 0) {
 DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, lbl_806D2D94);
@@ -3501,27 +3485,15 @@ unsigned char Sci2Card_IsStatus2Five(void *);
 unsigned char Sci2Card_IsStatus2A(void *);
 unsigned char Sci2Card_IsStatus3Five(void *);
 }
-struct RepairBackup {
-unsigned char pad000[0x64];
-unsigned char captured;
-unsigned char pad065[7];
-int minute;
-int hour;
-int day;
-int month;
-int year;
-unsigned char pad080[0x10];
-PlayerData player;
-};
 extern "C"{
 
 
 extern PlayerData g_playerData;
 extern char lbl_806D2DBC[8];
 }
-static inline RepairBackup *Repair_GetBackup(TestPage *self)
+static inline BackupData *Repair_GetBackup(TestPage *self)
 {
-return (RepairBackup *)self->data;
+return self->data;
 }
 extern "C"int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
 {
@@ -3606,10 +3578,10 @@ Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
 DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
 }
 if (self->text != 0) {
-RepairBackup *backup = Repair_GetBackup(self);
+BackupData *backup = Repair_GetBackup(self);
 if (backup->captured == 1) {
-DrawText(self->text, 252, 96, 7, 1.0f, strings + 0x2148, backup->year,
-backup->month + 1, backup->day, backup->hour, backup->minute);
+DrawText(self->text, 252, 96, 7, 1.0f, strings + 0x2148, backup->savedAt.year,
+backup->savedAt.mon + 1, backup->savedAt.mday, backup->savedAt.hour, backup->savedAt.min);
 } else if (self->blink <= 30) {
 DrawText(self->text, 252, 96, 7, 1.0f, lbl_806D2DBC);
 }
@@ -4808,13 +4780,13 @@ self->cursor = 6;
 }
 if (pl->IsPressed(0x1000)) {
 if (self->cursor == 0) {
-if (++((unsigned char *)(self)->data) [0x2C] > 15) {
-((unsigned char *)(self)->data) [0x2C] = 0;
+if (++self->data->volume > 15) {
+self->data->volume = 0;
 }
 }
 if (self->cursor == 1) {
-if (++((unsigned char *)(self)->data) [0x2D] > 15) {
-((unsigned char *)(self)->data) [0x2D] = 0;
+if (++self->data->effectsVolume > 15) {
+self->data->effectsVolume = 0;
 }
 }
 if (self->cursor == 6) {
@@ -4834,11 +4806,11 @@ self->sub = 0;
 }
 if (pl->IsPressed(0x1000)) {
 if (self->sub != 0) {
-clSound_setSystemVolume((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
-ClSound_SetGameVolume((((unsigned char *)(self)->data) [0x2C] << 7) / 15);
-clSound_setAttractVolume((((unsigned char *)(self)->data) [0x2D] << 7) / 15);
-ClStream_SetBus0Volume(((unsigned char *)(self)->data) [0x2E]);
-ClStream_SetBus1Volume(((unsigned char *)(self)->data) [0x30]);
+clSound_setSystemVolume((self->data->volume << 7) / 15);
+ClSound_SetGameVolume((self->data->volume << 7) / 15);
+clSound_setAttractVolume((self->data->effectsVolume << 7) / 15);
+ClStream_SetBus0Volume(self->data->soundMode);
+ClStream_SetBus1Volume(self->data->soundOption);
 if (self->sub == 3) {
 ClSound_SetAttractMode(1);
 } else {
@@ -4877,15 +4849,15 @@ TestPage_DrawItems(self, g_speakerTestItems, self->cursor + 2);
 if (self->text != 0) {
 DrawText(self->text, 0x16C, 0x30, 2, 1.0f, lbl_806D2DA4);
 DrawText(self->text, 0x2A, 0x60, 7, 1.0f, lbl_806D2DC4);
-if (((unsigned char *)(self)->data) [0x2C] == 12) {
-DrawText(self->text, 0x1DC, 0x60, 2, 1.0f, lbl_806D2DCC, ((unsigned char *)(self)->data) [0x2C]);
+if (self->data->volume == 12) {
+DrawText(self->text, 0x1DC, 0x60, 2, 1.0f, lbl_806D2DCC, self->data->volume);
 } else {
-DrawText(self->text, 0x1DC, 0x60, 4, 1.0f, lbl_806D2DCC, ((unsigned char *)(self)->data) [0x2C]);
+DrawText(self->text, 0x1DC, 0x60, 4, 1.0f, lbl_806D2DCC, self->data->volume);
 }
-if (((unsigned char *)(self)->data) [0x2D] == 8) {
-DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, lbl_806D2DCC, ((unsigned char *)(self)->data) [0x2D]);
+if (self->data->effectsVolume == 8) {
+DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, lbl_806D2DCC, self->data->effectsVolume);
 } else {
-DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, lbl_806D2DCC, ((unsigned char *)(self)->data) [0x2D]);
+DrawText(self->text, 0x1DC, 0x78, 4, 1.0f, lbl_806D2DCC, self->data->effectsVolume);
 }
 DrawText(self->text, 0x2A, 0x108, 7, 1.0f, lbl_806D2DD0);
 if (self->cursor != 6 || self->timer != -1) {
@@ -5747,21 +5719,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct GameSettings {
-unsigned char pad0[0x21];
-signed char cabinet;
-signed char mode;
-unsigned char serviceEnabled;
-unsigned char serviceValue;
-unsigned char vblank;
-unsigned char option26;
-unsigned char option27;
-unsigned char pad28;
-unsigned char linkOption;
-unsigned char pad2A[0x1A];
-unsigned char flag44;
-unsigned char flag45;
-};
 extern "C"{
 
 extern const char lbl_806D2D94[4], lbl_806D2DA4[6], lbl_806D2DAC[3];
@@ -5781,7 +5738,6 @@ static inline unsigned char GameSetting_Pressed(InputPlayer *pl, int mask)
 return pl->IsPressed(mask);
 }
 typedef struct TestPage TestPage;
-typedef struct GameSettings GameSettings;
 
 #pragma cplusplus off
 C_REGION_BEGIN
@@ -5797,7 +5753,7 @@ return ((0U - value) | value) >> 31;
 int GameSetting_Page_VariantA(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
-GameSettings *cs;
+BackupData *cs;
 int joined;
 const char *strings = lbl_8030E598;
 if (phase == 0) self->cursor = 6;
@@ -5806,47 +5762,47 @@ pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (GameSetting_Pressed(pl, 0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 6) self->cursor = 0;
-if (((GameSettings *)self->data)->cabinet != 1 && self->cursor == 4) ++self->cursor;
+if (self->data->cabinet != 1 && self->cursor == 4) ++self->cursor;
 }
-if (((GameSettings *)self->data)->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
+if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
+self->data->vsBonus = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
 }
 if (GameSetting_Pressed(pl, 0x1000)) {
 if (self->cursor == 0) {
-cs = (GameSettings *)self->data;
-if (++cs->cabinet > 4) ((GameSettings *)self->data)->cabinet = 1;
+cs = self->data;
+if (++cs->cabinet > 4) self->data->cabinet = 1;
 }
 if (self->cursor == 1) {
-cs = (GameSettings *)self->data;
-cs->mode = (cs->mode + 1) % 3;
+cs = self->data;
+cs->steeringPower = (cs->steeringPower + 1) % 3;
 }
 if (self->cursor == 2) {
-cs = (GameSettings *)self->data;
-if (cs->vblank != 0) cs->vblank = 0;
-else cs->vblank = 1;
+cs = self->data;
+if (cs->camera != 0) cs->camera = 0;
+else cs->camera = 1;
 }
 if (self->cursor == 3) {
-cs = (GameSettings *)self->data;
-if (cs->option26 != 0) cs->option26 = 0;
-else cs->option26 = 1;
+cs = self->data;
+if (cs->speedKmh != 0) cs->speedKmh = 0;
+else cs->speedKmh = 1;
 }
 if (self->cursor == 4) {
-cs = (GameSettings *)self->data;
-if (cs->linkOption != 0) cs->linkOption = 0;
-else cs->linkOption = 1;
+cs = self->data;
+if (cs->vsBonus != 0) cs->vsBonus = 0;
+else cs->vsBonus = 1;
 }
 if (self->cursor == 5) {
-cs = (GameSettings *)self->data;
-if (cs->flag44 != 0) {
-if (cs->flag45 != 0) cs->flag45 = 0;
+cs = self->data;
+if (cs->itemButton2000 != 0) {
+if (cs->itemButton400 != 0) cs->itemButton400 = 0;
 else {
-cs->flag44 = 0;
-((GameSettings *)self->data)->flag45 = 1;
+cs->itemButton2000 = 0;
+self->data->itemButton400 = 1;
 }
-} else cs->flag44 = 1;
+} else cs->itemButton2000 = 1;
 }
 if (self->cursor == 6) {
-VBlankValue_Set(((GameSettings *)self->data)->vblank == 0);
+VBlankValue_Set(self->data->camera == 0);
 Backup_PublishShadowCopy_Inline();
 PcbIdToIpAndModify(0);
 self->next = 0;
@@ -5863,46 +5819,46 @@ DrawText(self->text, 0x150, 0x60, 7, 1.0f, lbl_806D2D94);
 } else {
 DrawText(self->text, 0x150, 0x60, 7, 1.0f, lbl_806D2E70, joined);
 }
-if (((GameSettings *)self->data)->cabinet == 1) {
-DrawText(self->text, 0x15e, 0x90, 2, 1.0f, lbl_806D2DCC, ((GameSettings *)self->data)->cabinet);
+if (self->data->cabinet == 1) {
+DrawText(self->text, 0x15e, 0x90, 2, 1.0f, lbl_806D2DCC, self->data->cabinet);
 } else {
-DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, ((GameSettings *)self->data)->cabinet);
+DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, self->data->cabinet);
 }
-if (((GameSettings *)self->data)->mode == 0) {
+if (self->data->steeringPower == 0) {
 DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, lbl_806D2D94);
-} else if (((GameSettings *)self->data)->mode == 1) {
+} else if (self->data->steeringPower == 1) {
 DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, strings + 0x2708);
 } else {
 DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, strings + 0x2714);
 }
-if (((GameSettings *)self->data)->vblank != 0) {
+if (self->data->camera != 0) {
 DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, lbl_806D2D94);
 }
-if (((GameSettings *)self->data)->option26 != 0) {
+if (self->data->speedKmh != 0) {
 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, lbl_806D2E78);
 } else {
 DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, lbl_806D2E80);
 }
-if (((GameSettings *)self->data)->cabinet == 1) {
+if (self->data->cabinet == 1) {
 if (self->cursor != 4 || self->blink <= 0x1E) {
 DrawText(self->text, 0x2a, 0x108, 7, 1.0f, strings + 0x2720);
 }
-if (((GameSettings *)self->data)->linkOption != 0) {
+if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x15e, 0x108, 4, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15e, 0x108, 2, 1.0f, lbl_806D2D94);
 }
 } else {
-if (((GameSettings *)self->data)->linkOption != 0) {
+if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x2a, 0x108, 3, 1.0f, strings + 0x272c);
 } else {
 DrawText(self->text, 0x2a, 0x108, 3, 1.0f, strings + 0x2748);
 }
 }
-if (((GameSettings *)self->data)->flag44 != 0) {
-if (((GameSettings *)self->data)->flag45 != 0) {
+if (self->data->itemButton2000 != 0) {
+if (self->data->itemButton400 != 0) {
 DrawText(self->text, 0x15e, 0x120, 2, 1.0f, strings + 0x2764);
 } else {
 DrawText(self->text, 0x15e, 0x120, 4, 1.0f, lbl_806D2E84);
@@ -5925,7 +5881,7 @@ return 1;
 int GameSetting_Page_VariantB(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
-GameSettings *cs;
+BackupData *cs;
 int joined;
 const char *strings = lbl_8030E598;
 if (phase == 0) self->cursor = 8;
@@ -5934,62 +5890,62 @@ pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (GameSetting_Pressed(pl, 0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 8) self->cursor = 0;
-if (((GameSettings *)self->data)->cabinet != 1 && self->cursor == 1) ++self->cursor;
-if (((GameSettings *)self->data)->serviceEnabled == 0 && self->cursor == 2) ++self->cursor;
-if (((GameSettings *)self->data)->cabinet != 1 && self->cursor == 6) ++self->cursor;
+if (self->data->cabinet != 1 && self->cursor == 1) ++self->cursor;
+if (self->data->cardRwAvailable == 0 && self->cursor == 2) ++self->cursor;
+if (self->data->cabinet != 1 && self->cursor == 6) ++self->cursor;
 }
-if (((GameSettings *)self->data)->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-((GameSettings *)self->data)->serviceEnabled = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw);
-((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
+if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
+self->data->cardRwAvailable = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw);
+self->data->vsBonus = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
 }
 if (GameSetting_Pressed(pl, 0x1000)) {
 if (self->cursor == 0) {
-cs = (GameSettings *)self->data;
-if (++cs->cabinet > 4) ((GameSettings *)self->data)->cabinet = 1;
+cs = self->data;
+if (++cs->cabinet > 4) self->data->cabinet = 1;
 }
-if (self->cursor == 1 && ((GameSettings *)self->data)->cabinet == 1) {
-cs = (GameSettings *)self->data;
-if (cs->serviceEnabled != 0) cs->serviceEnabled = 0;
-else cs->serviceEnabled = 1;
+if (self->cursor == 1 && self->data->cabinet == 1) {
+cs = self->data;
+if (cs->cardRwAvailable != 0) cs->cardRwAvailable = 0;
+else cs->cardRwAvailable = 1;
 }
 if (self->cursor == 2) {
-cs = (GameSettings *)self->data;
-if (cs->serviceValue != 0) cs->serviceValue = 0;
-else cs->serviceValue = 1;
+cs = self->data;
+if (cs->cardRw != 0) cs->cardRw = 0;
+else cs->cardRw = 1;
 }
 if (self->cursor == 3) {
-cs = (GameSettings *)self->data;
-cs->mode = (cs->mode + 1) % 3;
+cs = self->data;
+cs->steeringPower = (cs->steeringPower + 1) % 3;
 }
 if (self->cursor == 4) {
-cs = (GameSettings *)self->data;
-if (cs->vblank != 0) cs->vblank = 0;
-else cs->vblank = 1;
+cs = self->data;
+if (cs->camera != 0) cs->camera = 0;
+else cs->camera = 1;
 }
 if (self->cursor == 5) {
-cs = (GameSettings *)self->data;
-if (cs->option26 != 0) cs->option26 = 0;
-else cs->option26 = 1;
+cs = self->data;
+if (cs->speedKmh != 0) cs->speedKmh = 0;
+else cs->speedKmh = 1;
 }
 if (self->cursor == 6) {
-cs = (GameSettings *)self->data;
-if (cs->linkOption != 0) cs->linkOption = 0;
-else cs->linkOption = 1;
+cs = self->data;
+if (cs->vsBonus != 0) cs->vsBonus = 0;
+else cs->vsBonus = 1;
 }
 if (self->cursor == 7) {
-cs = (GameSettings *)self->data;
-if (cs->flag44 != 0) {
-if (cs->flag45 != 0) cs->flag45 = 0;
+cs = self->data;
+if (cs->itemButton2000 != 0) {
+if (cs->itemButton400 != 0) cs->itemButton400 = 0;
 else {
-cs->flag44 = 0;
-((GameSettings *)self->data)->flag45 = 1;
+cs->itemButton2000 = 0;
+self->data->itemButton400 = 1;
 }
-} else cs->flag44 = 1;
+} else cs->itemButton2000 = 1;
 }
 if (self->cursor == 8) {
-ServiceEnable_Set(((GameSettings *)self->data)->serviceEnabled);
-ServiceValue_Set(((GameSettings *)self->data)->serviceValue == 0);
-VBlankValue_Set(((GameSettings *)self->data)->vblank == 0);
+ServiceEnable_Set(self->data->cardRwAvailable);
+ServiceValue_Set(self->data->cardRw == 0);
+VBlankValue_Set(self->data->camera == 0);
 Backup_PublishShadowCopy_Inline();
 PcbIdToIpAndModify(0);
 self->next = 0;
@@ -6006,78 +5962,78 @@ DrawText(self->text, 0x150, 0x60, 7, 1.0f, lbl_806D2D94);
 } else {
 DrawText(self->text, 0x150, 0x60, 7, 1.0f, lbl_806D2E70, joined);
 }
-if (((GameSettings *)self->data)->cabinet == 1) {
-DrawText(self->text, 0x15e, 0x90, 2, 1.0f, lbl_806D2DCC, ((GameSettings *)self->data)->cabinet);
+if (self->data->cabinet == 1) {
+DrawText(self->text, 0x15e, 0x90, 2, 1.0f, lbl_806D2DCC, self->data->cabinet);
 } else {
-DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, ((GameSettings *)self->data)->cabinet);
+DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, self->data->cabinet);
 }
-if (((GameSettings *)self->data)->cabinet == 1) {
+if (self->data->cabinet == 1) {
 if (self->cursor != 1 || self->blink <= 0x1E) {
 DrawText(self->text, 0x2a, 0xc0, 7, 1.0f, strings + 0x2770);
 }
-if (((GameSettings *)self->data)->serviceEnabled != 0) {
+if (self->data->cardRwAvailable != 0) {
 DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, strings + 0x277c);
 } else {
 DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, strings + 0x2788);
 }
 } else {
-if (((GameSettings *)self->data)->serviceEnabled != 0) {
+if (self->data->cardRwAvailable != 0) {
 DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, strings + 0x2798);
 } else {
 DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, strings + 0x27b8);
 }
 }
-if (((GameSettings *)self->data)->serviceEnabled == 1) {
+if (self->data->cardRwAvailable == 1) {
 if (self->cursor != 2 || self->blink <= 0x1E) {
 DrawText(self->text, 0x2a, 0xd8, 7, 1.0f, strings + 0x27dc);
 }
-if (((GameSettings *)self->data)->serviceValue != 0) {
+if (self->data->cardRw != 0) {
 DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, lbl_806D2D94);
 }
 } else {
-if (((GameSettings *)self->data)->serviceValue != 0) {
+if (self->data->cardRw != 0) {
 DrawText(self->text, 0x2a, 0xd8, 3, 1.0f, strings + 0x27e8);
 } else {
 DrawText(self->text, 0x2a, 0xd8, 3, 1.0f, strings + 0x2804);
 }
 }
-if (((GameSettings *)self->data)->mode == 0) {
+if (self->data->steeringPower == 0) {
 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, lbl_806D2D94);
-} else if (((GameSettings *)self->data)->mode == 1) {
+} else if (self->data->steeringPower == 1) {
 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, strings + 0x2708);
 } else {
 DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, strings + 0x2714);
 }
-if (((GameSettings *)self->data)->vblank != 0) {
+if (self->data->camera != 0) {
 DrawText(self->text, 0x15e, 0x108, 2, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15e, 0x108, 4, 1.0f, lbl_806D2D94);
 }
-if (((GameSettings *)self->data)->option26 != 0) {
+if (self->data->speedKmh != 0) {
 DrawText(self->text, 0x15e, 0x120, 2, 1.0f, lbl_806D2E78);
 } else {
 DrawText(self->text, 0x15e, 0x120, 4, 1.0f, lbl_806D2E80);
 }
-if (((GameSettings *)self->data)->cabinet == 1) {
+if (self->data->cabinet == 1) {
 if (self->cursor != 6 || self->blink <= 0x1E) {
 DrawText(self->text, 0x2a, 0x138, 7, 1.0f, strings + 0x2720);
 }
-if (((GameSettings *)self->data)->linkOption != 0) {
+if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x15e, 0x138, 4, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15e, 0x138, 2, 1.0f, lbl_806D2D94);
 }
 } else {
-if (((GameSettings *)self->data)->linkOption != 0) {
+if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x2a, 0x138, 3, 1.0f, strings + 0x272c);
 } else {
 DrawText(self->text, 0x2a, 0x138, 3, 1.0f, strings + 0x2748);
 }
 }
-if (((GameSettings *)self->data)->flag44 != 0) {
-if (((GameSettings *)self->data)->flag45 != 0) {
+if (self->data->itemButton2000 != 0) {
+if (self->data->itemButton400 != 0) {
 DrawText(self->text, 0x15e, 0x150, 2, 1.0f, strings + 0x2764);
 } else {
 DrawText(self->text, 0x15e, 0x150, 4, 1.0f, lbl_806D2E84);
@@ -6100,7 +6056,7 @@ return 1;
 int GameSetting_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
-GameSettings *cs;
+BackupData *cs;
 int joined;
 const char *strings = lbl_8030E598;
 if (phase == 0) self->cursor = 7;
@@ -6109,55 +6065,55 @@ pl = InputMgr_GetPlayer(GetInputManager(), 0);
 if (GameSetting_Pressed(pl, 0x800)) {
 self->blink = 0x1F;
 if (++self->cursor > 7) self->cursor = 0;
-if (((GameSettings *)self->data)->cabinet != 1 && self->cursor == 5) ++self->cursor;
+if (self->data->cabinet != 1 && self->cursor == 5) ++self->cursor;
 }
-if (((GameSettings *)self->data)->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
-((GameSettings *)self->data)->serviceEnabled = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw);
-((GameSettings *)self->data)->linkOption = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
+if (self->data->cabinet != 1 && PcbSlot_IsReadyByIndex(0)) {
+self->data->cardRwAvailable = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.cardRw);
+self->data->vsBonus = GameSetting_Flag(PcbSlot_GetByIndex(0)->hdr.bytes.status.vsBonus);
 }
 if (GameSetting_Pressed(pl, 0x1000)) {
 if (self->cursor == 0) {
-cs = (GameSettings *)self->data;
-if (++cs->cabinet > 4) ((GameSettings *)self->data)->cabinet = 1;
+cs = self->data;
+if (++cs->cabinet > 4) self->data->cabinet = 1;
 }
 if (self->cursor == 1) {
-cs = (GameSettings *)self->data;
-if (cs->serviceValue != 0) cs->serviceValue = 0;
-else cs->serviceValue = 1;
+cs = self->data;
+if (cs->cardRw != 0) cs->cardRw = 0;
+else cs->cardRw = 1;
 }
 if (self->cursor == 2) {
-cs = (GameSettings *)self->data;
-cs->mode = (cs->mode + 1) % 3;
+cs = self->data;
+cs->steeringPower = (cs->steeringPower + 1) % 3;
 }
 if (self->cursor == 3) {
-cs = (GameSettings *)self->data;
-if (cs->vblank != 0) cs->vblank = 0;
-else cs->vblank = 1;
+cs = self->data;
+if (cs->camera != 0) cs->camera = 0;
+else cs->camera = 1;
 }
 if (self->cursor == 4) {
-cs = (GameSettings *)self->data;
-if (cs->option27 != 0) cs->option27 = 0;
-else cs->option27 = 1;
+cs = self->data;
+if (cs->coin != 0) cs->coin = 0;
+else cs->coin = 1;
 }
 if (self->cursor == 5) {
-cs = (GameSettings *)self->data;
-if (cs->linkOption != 0) cs->linkOption = 0;
-else cs->linkOption = 1;
+cs = self->data;
+if (cs->vsBonus != 0) cs->vsBonus = 0;
+else cs->vsBonus = 1;
 }
 if (self->cursor == 6) {
-cs = (GameSettings *)self->data;
-if (cs->flag44 != 0) {
-if (cs->flag45 != 0) cs->flag45 = 0;
+cs = self->data;
+if (cs->itemButton2000 != 0) {
+if (cs->itemButton400 != 0) cs->itemButton400 = 0;
 else {
-cs->flag44 = 0;
-((GameSettings *)self->data)->flag45 = 1;
+cs->itemButton2000 = 0;
+self->data->itemButton400 = 1;
 }
-} else cs->flag44 = 1;
+} else cs->itemButton2000 = 1;
 }
 if (self->cursor == 7) {
-ServiceEnable_Set(((GameSettings *)self->data)->serviceEnabled);
-ServiceValue_Set(((GameSettings *)self->data)->serviceValue == 0);
-VBlankValue_Set(((GameSettings *)self->data)->vblank == 0);
+ServiceEnable_Set(self->data->cardRwAvailable);
+ServiceValue_Set(self->data->cardRw == 0);
+VBlankValue_Set(self->data->camera == 0);
 Backup_PublishShadowCopy_Inline();
 PcbIdToIpAndModify(0);
 self->next = 0;
@@ -6174,62 +6130,62 @@ DrawText(self->text, 0x150, 0x60, 7, 1.0f, lbl_806D2D94);
 } else {
 DrawText(self->text, 0x150, 0x60, 7, 1.0f, lbl_806D2E70, joined);
 }
-if (((GameSettings *)self->data)->cabinet == 1) {
-DrawText(self->text, 0x15e, 0x90, 2, 1.0f, lbl_806D2DCC, ((GameSettings *)self->data)->cabinet);
+if (self->data->cabinet == 1) {
+DrawText(self->text, 0x15e, 0x90, 2, 1.0f, lbl_806D2DCC, self->data->cabinet);
 } else {
-DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, ((GameSettings *)self->data)->cabinet);
+DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, self->data->cabinet);
 }
-if (((GameSettings *)self->data)->serviceEnabled == 1) {
+if (self->data->cardRwAvailable == 1) {
 if (self->cursor != 1 || self->blink <= 0x1E) {
 DrawText(self->text, 0x2a, 0xc0, 7, 1.0f, strings + 0x27dc);
 }
-if (((GameSettings *)self->data)->serviceValue != 0) {
+if (self->data->cardRw != 0) {
 DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, lbl_806D2D94);
 }
 } else {
-if (((GameSettings *)self->data)->serviceValue != 0) {
+if (self->data->cardRw != 0) {
 DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, strings + 0x27e8);
 } else {
 DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, strings + 0x2804);
 }
 }
-if (((GameSettings *)self->data)->mode == 0) {
+if (self->data->steeringPower == 0) {
 DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, lbl_806D2D94);
-} else if (((GameSettings *)self->data)->mode == 1) {
+} else if (self->data->steeringPower == 1) {
 DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, strings + 0x2708);
 } else {
 DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, strings + 0x2714);
 }
-if (((GameSettings *)self->data)->vblank != 0) {
+if (self->data->camera != 0) {
 DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, lbl_806D2D94);
 }
-if (((GameSettings *)self->data)->option27 != 0) {
+if (self->data->coin != 0) {
 DrawText(self->text, 0x15e, 0x108, 2, 1.0f, lbl_806D2E8C);
 } else {
 DrawText(self->text, 0x15e, 0x108, 4, 1.0f, lbl_806D2E94);
 }
-if (((GameSettings *)self->data)->cabinet == 1) {
+if (self->data->cabinet == 1) {
 if (self->cursor != 5 || self->blink <= 0x1E) {
 DrawText(self->text, 0x2a, 0x120, 7, 1.0f, strings + 0x2720);
 }
-if (((GameSettings *)self->data)->linkOption != 0) {
+if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x15e, 0x120, 4, 1.0f, lbl_806D2DAC);
 } else {
 DrawText(self->text, 0x15e, 0x120, 2, 1.0f, lbl_806D2D94);
 }
 } else {
-if (((GameSettings *)self->data)->linkOption != 0) {
+if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x2a, 0x120, 3, 1.0f, strings + 0x272c);
 } else {
 DrawText(self->text, 0x2a, 0x120, 3, 1.0f, strings + 0x2748);
 }
 }
-if (((GameSettings *)self->data)->flag44 != 0) {
-if (((GameSettings *)self->data)->flag45 != 0) {
+if (self->data->itemButton2000 != 0) {
+if (self->data->itemButton400 != 0) {
 DrawText(self->text, 0x15e, 0x138, 2, 1.0f, strings + 0x2764);
 } else {
 DrawText(self->text, 0x15e, 0x138, 4, 1.0f, lbl_806D2E84);
@@ -6268,7 +6224,7 @@ if (i == selected && self->blink > 30) {
 continue;
 }
 int color = 7;
-if (i == 6 && (((unsigned char *)self->data)[0x23] == 0 || ((unsigned char *)self->data)[0x24] == 0)) {
+if (i == 6 && (self->data->cardRwAvailable == 0 || self->data->cardRw == 0)) {
 color = 8;
 }
 if (self->text != 0) {
@@ -6284,8 +6240,8 @@ int selected;
 if (mode == 1) {
 player = InputMgr_GetPlayer(GetInputManager(), 0);
 if (player->IsPressed(0x800)) {
-signed char coinA = (signed char)((unsigned char *)self->data)[0x23];
-signed char coinB = (signed char)((unsigned char *)self->data)[0x24];
+signed char rwAvailable = (signed char)self->data->cardRwAvailable;
+signed char rwOn = (signed char)self->data->cardRw;
 self->blink = 0x1F;
 if (++self->pageCursor > 10) {
 self->pageCursor = 0;
@@ -6293,10 +6249,10 @@ self->pageCursor = 0;
 if (self->variant == 2 && self->pageCursor == 4) {
 self->pageCursor = 7;
 }
-if (coinA == 0 && self->pageCursor == 4) {
+if (rwAvailable == 0 && self->pageCursor == 4) {
 self->pageCursor = 5;
 }
-if (coinB == 0 && self->pageCursor == 4) {
+if (rwOn == 0 && self->pageCursor == 4) {
 self->pageCursor = 5;
 }
 }

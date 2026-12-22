@@ -502,7 +502,6 @@ extern const float lbl_806D2380;
 extern const TerrainSegment Terrain_WallEdgeTest_rodata_802E9828;
 
 extern unsigned char Terrain_WallSegmentTest(TerrainStepper *stepper, TerrainCell *cell, TerrainSegment *seg);
-extern unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, float y, float z);
 
 static inline float Terrain_sqrtf(float x)
 {

@@ -27,7 +27,6 @@
 #include "game/ItemClassTable.h"
 #include "game/InputJumpMode.h"
 #include "game/types/size_t.h"
-void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {

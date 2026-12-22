@@ -19,7 +19,6 @@
 #include "game/types/size_t.h"
 
 extern "C" {
-extern void Draw2D_SpriteRGBA(void *obj, float x, float y, float sx, float sy, float sz, float a, int id, int flag);
 extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 }
 

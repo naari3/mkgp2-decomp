@@ -2,6 +2,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
+#include "game/Item.h"
 
 typedef struct F3 { float v[3]; } F3;
 
@@ -10,7 +11,6 @@ extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -18,8 +18,6 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern int ItemCollision_Check(ItemObject *self);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern float BuildOrientationFromYaw(float yaw);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -145,7 +143,6 @@ void Item_Tick_UniboAttached(ItemObject *self)
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern unsigned char *ItemObject_SpawnWithAlias(int kind, int alias);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 
 void Item_Tick_Unibo(ItemObject *self)
 {

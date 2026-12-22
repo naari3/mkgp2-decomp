@@ -3,6 +3,7 @@
 
 #include "game/types/PlayerData.h"
 #include "game/types/HiScoreName.h"
+#include "game/types/OSCalendarTime.h"
 
 /* Opening hours for one weekday (ServiceMode_UpdateScheduleGate). */
 typedef struct BackupScheduleSlot {
@@ -29,7 +30,7 @@ typedef struct BackupData {
     /* 0x023 */ unsigned char cardRwAvailable; /* PCB flag bit 4: the CARD R/W option can be set */
     /* 0x024 */ unsigned char cardRw; /* CARD R/W on */
     /* 0x025 */ unsigned char camera; /* CAMERA on (VBlankValue) */
-    /* 0x026 */ unsigned char b26;
+    /* 0x026 */ unsigned char speedKmh; /* GAME OPTIONS speed unit: KM/H when set, MPH when 0 (Tachometer's unit index) */
     /* 0x027 */ unsigned char coin; /* COIN */
     /* 0x028 */ unsigned char b28;
     /* 0x029 */ unsigned char vsBonus; /* VS BONUS (PCB flag bit 0) */
@@ -51,14 +52,14 @@ typedef struct BackupData {
     unsigned char pad046[2];
     /* 0x048 */ int namCamOffsetY; /* NamCam picture offsets, default 12 and -16 */
     /* 0x04C */ int namCamOffsetX;
-    /* 0x050 */ unsigned char freeVs2P;
-    /* 0x051 */ unsigned char freeVs3P;
-    /* 0x052 */ unsigned char freeVs4P;
+    /* 0x050 */ unsigned char freeCardBuy; /* CARD COST SETTING "BUY A CARD FREE"; credit slot 2 costs nothing */
+    /* 0x051 */ unsigned char freeCardRenew; /* "RENEW A CARD FREE"; credit slot 3 */
+    /* 0x052 */ unsigned char freeSlot4; /* the same for credit slot 4; no test menu line sets it */
     /* 0x053 */ BackupScheduleSlot schedule[7]; /* per weekday (ServiceMode_UpdateScheduleGate) */
     unsigned char pad061[3];
     /* 0x064 */ unsigned char captured; /* the player record below is a capture */
     unsigned char pad065[3];
-    /* 0x068 */ int savedAt[10]; /* OSCalendarTime of the capture (card.c) */
+    /* 0x068 */ OSCalendarTime savedAt; /* when the player record was captured (Backup.c) */
     /* 0x090 */ PlayerData player;
     /* 0x26C */ int printCount; /* cards written since the last cleaning, capped at 200; the boot printer check asks for cleaning at 100 */
     /* 0x270 */ unsigned char receiptTest; /* set when the printer cleaning or reset failed; boot turns the receipt test back on (g_cardReceiptTestFlag) */

@@ -2,6 +2,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/Item.h"
 
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
@@ -11,22 +12,17 @@ extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
 extern void RaceVoice_OnItemBlocked(void *kart, void *target);
 extern void RaceVoice_OnItemResult3(void *kart, void *target);
 extern void RaceVoice_OnItemResult4(void *kart, void *target);
-extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(unsigned char *e);
 extern void Vec3_Copy(void *dst, void *src);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
@@ -221,8 +217,6 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec *a, Vec *b, int c, float f);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
@@ -236,7 +230,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 #endif
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern float Mtx44_GetYawOfPosZ_Padded(void *m);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern Vec g_rarryXHeldOffset;
 extern Vec g_rarryXHeldRotation;
 

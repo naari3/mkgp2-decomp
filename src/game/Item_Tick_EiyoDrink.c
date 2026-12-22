@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/Item.h"
 
 typedef float Mtx44[4][4];
 
@@ -11,8 +12,6 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Effect_BindRes25_Init(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(Vec *out, float (*m)[4], Vec v);
 #else

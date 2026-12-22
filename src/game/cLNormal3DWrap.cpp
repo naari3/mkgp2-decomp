@@ -19,7 +19,6 @@ extern "C" {
 void *AllocArray(unsigned int size);
 void *memset(void *dst, int val, size_t n);
 void PSMTXIdentity(float m[3][4]);
-void AssocTree_FreeAll(void *tree, void *node);
 
 int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */

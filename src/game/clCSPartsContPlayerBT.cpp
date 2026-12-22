@@ -18,7 +18,6 @@ unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetSceneByIndex(int slot);
 void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *s, int key, int value);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *s, int key, int value);
-void SpriteAnim_SetFlag(Sprite *o, int loop);
 void SpriteAnim_Draw(Sprite *o);
 void Sprite_AdvanceAnim(Sprite *o, float step);
 void ReleaseResource(int res);

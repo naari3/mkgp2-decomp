@@ -10,8 +10,6 @@
 #include "game/types/GXTexObj.h"
 
 extern "C" {
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int, float);
 void *Alloc(unsigned long);
 void MemoryManager_TimedFree(void *);
 void MemoryManager_Free(void *);
@@ -80,7 +78,6 @@ void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_Tick(void *);
-void *GetInputManager();
 void InputObj_TickAndDispatch(void *);
 void StrPcb_OutputTick(void *);
 void ClSound_Update();
@@ -290,7 +287,6 @@ static const char lbl_802E9538[0x30] = "clLibrary::backupBuffer error buffer siz
 
 #ifdef __MWERKS__
 void *operator new(size_t);
-void operator delete(void *);
 #else
 inline void *operator new(size_t n) { return Alloc(n); }
 inline void operator delete(void *p) { MemoryManager_TimedFree(p); }

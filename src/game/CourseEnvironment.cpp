@@ -392,8 +392,6 @@ extern "C" void *g_courseZoneObjectLists[243] = {
 #pragma force_active reset
 
 extern "C" {
-void __assert(const char *, int, const char *);
-void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void *ResolveJointByName(void *, const char *);
 void MemoryManager_TimedFree(void *);
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
@@ -403,17 +401,14 @@ void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
-void Object_RenderJObjTree(void *, int);
 void SceneFog_Disable();
 void SceneFog_Apply();
-HSD_JObj *LinkedNode_GetField10_OrFallback(void *, HSD_JObj *);
 void TaskBucket_DrawGroup(void *, int);
 void clModelMgr_Draw(clModelMgr *);
 void *GetCourseScene3D();
 void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
 void CObj_GetEyePosition(void *, void *);
-void Object_DriveAnimMatrix(void *);
 void clNormal3D_Exec(void *);
 void ZoneVisibility_Update(void *);
 void clModelMgr_Update(clModelMgr *);
@@ -456,7 +451,6 @@ extern void *const g_specialFaceGroupsByCup[][2];
 extern int g_bboxNodeCount, g_bboxEntryCount;
 }
 void *operator new(size_t);
-void operator delete(void *);
 
 static inline int IsReverseRound() { return g_reverseRoundFlag != 0; }
 

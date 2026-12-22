@@ -184,9 +184,6 @@ static const short sRecordDigitTex[10] = {
 clCSResultChallenge *clCSResultChallenge::CheckType(clYTaskInterface *p) {
     return dynamic_cast<clCSResultChallenge *>(p);
 }
-static const char sRecordCoinModel[] = "mario_coin.dat";
-static const char sRecordKiraModel[] = "k_kira13.dat";
-static const char sRecordParamFmt[] = "Param : %d, Coin : %d\n";
 
 extern "C" void clCSResultChallenge_Load(void) {
     PreloadResource(0x16D8);
@@ -553,7 +550,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
      * "li 0" would be gone before scheduling (docs/regalloc_patterns.md,
      * HudResSet section). */
     int t;
-    DebugPrintf(sRecordParamFmt, param, coins);
+    DebugPrintf("Param : %d, Coin : %d\012", param, coins);
     idx = g_cupId - 8;
     tail.res[0].resId = 0x1D56;
     tail.res[1].resId = 0x1D57;
@@ -665,7 +662,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
 #pragma use_lmw_stmw on
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
     : clCTaskInterface(id), active(act), layer(ly), state(0), t(lbl_806D7C2C), mode(md),
-      coinModel(new clCSModel((void *)sRecordCoinModel, 0)), sparkModel(new clCSModel((void *)sRecordKiraModel, 1)),
+      coinModel(new clCSModel((void *)"mario_coin.dat", 0)), sparkModel(new clCSModel((void *)"k_kira13.dat", 1)),
       confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
     int i;
     glow = 0;

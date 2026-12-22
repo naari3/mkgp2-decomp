@@ -109,7 +109,6 @@ RainScreen *RainScreen_Dtor(RainScreen *self, short flag) {
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" {
-extern const char kRainScreenModelName[] = "rain_l.dat";
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
@@ -131,7 +130,7 @@ RainScreen::RainScreen() {
     model = 0;
     dobjs[0] = 0;
     visible = 0;
-    clNormal3D *m = new clNormal3D(kRainScreenModelName, 0);
+    clNormal3D *m = new clNormal3D("rain_l.dat", 0);
     model = m;
     if (m != 0) {
         jobj = Archive_GetRootJObj(model);

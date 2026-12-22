@@ -21,7 +21,6 @@ extern unsigned int Sci2Card_BuildPacket(Sci2Card *card, unsigned char *outBuf,
                                          int *outLen, unsigned char frameType,
                                          unsigned char subCmd, unsigned char *data,
                                          int dataLen);
-extern void *memset(void *dst, int val, unsigned int n);
 
 #pragma exceptions on
 unsigned int card_eject(Sci2Card *self) {

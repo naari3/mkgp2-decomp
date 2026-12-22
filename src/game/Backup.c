@@ -180,18 +180,18 @@ int Backup_LoadFromMemoryOrInit(void)
         g_backupData.d.cardRw = 1;
         g_backupData.d.cardRwAvailable = 1;
         g_backupData.d.coin = 1;
-        g_backupData.d.b26 = 1;
+        g_backupData.d.speedKmh = 1;
     } else if (g_backupData.d.region == 1) {
         g_backupData.d.cardRw = 1;
         g_backupData.d.cardRwAvailable = 1;
         g_backupData.d.coin = 0;
-        g_backupData.d.b26 = 1;
+        g_backupData.d.speedKmh = 1;
     } else {
         g_backupData.d.cardRw = 0;
         g_backupData.d.cardRwAvailable = 0;
         g_backupData.d.coin = 0;
         g_backupData.d.b28 = 1;
-        g_backupData.d.b26 = 0;
+        g_backupData.d.speedKmh = 0;
     }
 
     g_backupData.d.b2B = 0x60;
@@ -209,9 +209,9 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.d.itemButton400 = 1;
     g_backupData.d.namCamOffsetY = 0x0C;
     g_backupData.d.namCamOffsetX = -0x10;
-    g_backupData.d.freeVs2P = 0;
-    g_backupData.d.freeVs3P = 0;
-    g_backupData.d.freeVs4P = 0;
+    g_backupData.d.freeCardBuy = 0;
+    g_backupData.d.freeCardRenew = 0;
+    g_backupData.d.freeSlot4 = 0;
     g_backupData.d.schedule[0].hour = 0;
     g_backupData.d.schedule[0].minute = 0;
     g_backupData.d.schedule[1].hour = 0;
@@ -271,7 +271,7 @@ void card_backup(void)
 {
     OSCalendarTime calendar;
     OSTicksToCalendarTime(OSGetTime(), &calendar);
-    *(OSCalendarTime *)&g_backupData.d.savedAt = calendar;
+    g_backupData.d.savedAt = calendar;
     if (g_backupAvailable != 0 && g_backupBusy == 0) {
         BackupWriteSlot1(0, &g_backupData);
         Backup_CopyToPublished();

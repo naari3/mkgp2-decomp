@@ -10,7 +10,6 @@ void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_
 void ItemDisplay_Destroy(); void clTimerDisp_dtor(void *,int);
 void FlashFx_Destroy(); void PreviewLight_Release(); void CardName_ReleaseTexture(); void TaPassword_ClearSavedText();
 void PlayStats_TickActiveSessionSeconds();
-void __dt__11clJobRunnerFv(void *,int);
 }
 extern "C" clResult *clResult_Create() { return new clResult; }
 clResult::~clResult() {

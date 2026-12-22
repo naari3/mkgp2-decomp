@@ -36,10 +36,10 @@ int Rand_RangeIntMax(int);
 
 /* The item a flash tracks. */
 #include "game/types/HitItem.h"
+#include "game/Item.h"
 
 #define HIT_ITEM(e) ((HitItem *)(e)->target)
 
-int Item_AdvanceTrackedHomingState(HitItem *, Vec *, float);
 
 /* Target-observed field view; live Ghidra types were unavailable. */
 

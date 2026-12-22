@@ -11,6 +11,7 @@
 #include "game/types/c_region.h"
 #include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
+#include "game/Item.h"
 
 /* ---- SpriteSlot_SetScale.c ---- */
 
@@ -170,7 +171,6 @@ int JointByName_GetWorldPosition(float *out, JointByNameView *holder, char *name
  * translate by an offset scaled by 1/KartFxParam_GetConst1p5, compose with the
  * joint matrix, then apply a uniform scale. */
 
-extern float KartFxParam_GetConst1p5(void *driver);
 extern void KartDriver_GetJointMatrix4x3(void *driver, int joint, float m[4][4]);
 extern void Matrix4_Identity(float m[4][4]);
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);

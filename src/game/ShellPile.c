@@ -2,6 +2,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/ShellPileConfig.h"
 #include "game/types/Vec.h"
+#include "game/Item.h"
 
 /* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
 /* item kind 0x37 (ShellPile_data_8041EEC0) */
@@ -112,7 +113,6 @@ extern float FAbs_FloatAsDouble(float x);
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *v);
 extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);

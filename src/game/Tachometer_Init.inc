@@ -32,7 +32,7 @@ extern "C" int Tachometer_Init(void)
         return 0;
     }
     g_tachometer_isInitialized = 1;
-    TACH_IDX = g_backupData.b26;
+    TACH_IDX = g_backupData.speedKmh;
     g_tachometer_ccOffset = (g_ccClass == 0) ? 0 : 6;
     g_tachometer_coinTier = 0;
     g_tachometer_coinCount = 0;

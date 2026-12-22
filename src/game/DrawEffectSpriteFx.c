@@ -34,6 +34,7 @@
 #include "game/speed_curves.h"
 
 #include "game/types/AnimEntry.h"
+#include "game/Item.h"
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
  * of TwinSpriteOverlay and the chara pop joint names. */
@@ -176,7 +177,6 @@ static inline void Mtx44_Translate_ByValue__CharaPop12_Update(float dst[4][4], f
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern int Item_OrbitAnchorKart(ItemObject *self, float *offset, unsigned int timer, float a, float b);
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
     if (*t != 0) {
@@ -263,7 +263,6 @@ extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, in
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 extern void ItemEffectBus_ClearMask(ItemEffectBus *bus, unsigned long long mask);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-extern int KartCharacterParam_GetIdentityIndex(KartDriver *driver);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
 #define Mtx44_Translate_ByValue__CarrotItemEffect_Update(arg0_, arg1_, arg2_) { extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t); Mtx44_Translate(arg0_, arg1_, arg2_); }

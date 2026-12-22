@@ -4313,6 +4313,28 @@ Lane 1 sweeps (12-22):
   making the class names static objects did not move them. WIP copy:
   /mnt/project-files/lane3/DListUtil_literals_wip.c.
 
+## Shared-base tables still parked: clYokome and Terrain (lane 3, 2026-12-22)
+
+- clYokome (.rodata 0x803C2840..0x803C2E4C, now autodata rodata_803C2840.c +
+  clYokome.cpp with a data_order.json entry). Draw reads the job table and the
+  three format strings through one `...rodata.0` base (`addi r31, r4, base@l`,
+  then +0x4E0 / +0x568 / +0x57C / +0x590). Owning the range works part way:
+  include speed_curves.h, define `static const JobEntry sYokomeJobs[14]` with
+  plain literals, and write the formats as literals in Draw; MWCC then forms
+  the base by itself. What is left is object order. In the .o, named objects
+  (sSpeedCurves, the job strings, sYokomeJobs, the digit tables) always come
+  first and @ literals (class names, Draw's formats) after them, whatever the
+  source order: a global defined after Draw, a function-local static and a
+  local const array all landed before the class names. The target has the
+  digit tables AFTER Draw's formats (0x803C2DE8, 8-aligned), and Draw's
+  offsets are immediates, so data_order.json cannot move them. Named char
+  arrays for the formats put them before the class names instead (0x18 off).
+  Needs: a way to get the two digit tables into the literal stream, or the
+  class-name strings into the object stream.
+- Terrain.c's zero segment (rodata_802E9828.c). The source keeps a non-const
+  `static TerrainSegment` renamed onto the autodata object. `static const`
+  moves the first `lwzu` ahead of the index load; a local initialiser copies
+  with four `lwz` from `addi`. Neither matches.
 ## Fakematches at 0x801D0000 and up: natural forms retried after the type work (lane 1, 12-22)
 
 Each mark below was put back to the form its `natural:` comment names (or the
@@ -4457,6 +4479,25 @@ T = target, C = ours with every label written as a literal):
   keep the constants at the call site. Not written, since it would be an
   invented function.
 - ThinkBoxCreate: T ... 0 2.4 M 4.2 60 0.25 ..., C ... 0 60 0.25 4.2 2.4 M.
+  The 2.4/4.2/M belong to FollowBonus (inlined three times into
+  clEnemyThinkBoxGrandPrix::CalcTargetSpeed), 60/0.25 to GPCatchup. Making
+  FollowBonus a plain `static` function (not inline) defined after
+  CalcTargetSpeed gets close: MWCC still inlines all three calls, generates
+  the out-of-line copy first (the link drops it) and the pool becomes
+  0 2.4 4.2 M 60 0.25; only M versus 4.2 is left. No change to that from
+  splitting the ternary into if/else, an explicit `float value = delta`, or
+  multiplying in each arm.
+- Probe facts for this: a plain static function defined after its callers is
+  inlined at every call and also generated out of line in its own place in
+  the reverse order; its constants are created there. `static inline` or
+  `inline` keeps them at the call sites. Within one function, constants
+  assigned to a variable (and CSE'd ones) come before constants used only
+  inside expressions, nested inline calls included.
+- clDNStartDino: T opens with Hinoko::Spawn's 0.5 (SetEmberPosition's `half`)
+  and 0.7, then all of Hinoko::Update's (-0.5 0.02 0.008 0.01 0.975 0), then
+  the rest of Spawn (3 2.5 0.1 1 -0.01 0.005). Ours opens with the 0 of the
+  Hinoko constructor (defined last on purpose, see its comment) and keeps
+  Spawn together. Not tried further.
 - clDNStartDino: T 0.5 0.7 -0.5 0.02 ... 0 3 ..., C 0 0.5 0.7 3 ... (0.0 is
   created first in ours, -0.5..0.975 later).
 - clFlowGpPlease: ours opens with 1.75 0 2.125 0 (the doubles 0.5 and 3.0,
