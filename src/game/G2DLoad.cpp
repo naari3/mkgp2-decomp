@@ -82,7 +82,7 @@ struct SpriteTex801F : DrawDesc801F {
     SpriteTex801F();
     SpriteTex801F &operator=(const SpriteTex801F &o);
 };
-struct TextureEntry801F { char pad[0x30]; unsigned short width, height; char tail[0x10]; };
+struct TextureEntry801F { GXTexObj texObj; GXTlutObj tlutObj; char pad2C[4]; unsigned short width, height; char tail[0x10]; };
 struct TextureBank801F { void *p0, *palette, *p8; unsigned int count; TextureEntry801F *textures; };
 struct TextureOwner801F { TextureBank801F *bank; };
 struct TextureRect801F { float x, y, width, height; };
@@ -542,9 +542,9 @@ void GX_BeginDraw(void) {
 void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s);
 
 /* 0x801F7B74 */
-void G2DSprite_DrawAtZ(void *owner, char *self, float value) {
-    *(float *)(self + 0x10) = value;
-    G2DSprite_Draw((TextureOwner801F *)owner, (SpriteTex801F *)self);
+void G2DSprite_DrawAtZ(TextureOwner801F *owner, SpriteTex801F *self, float z) {
+    self->z = z;
+    G2DSprite_Draw(owner, self);
 }
 
 }
@@ -563,8 +563,8 @@ static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {
     if (g_g2dCachedDraw.texture != &entries[s->texIndex]) {
         g_g2dCachedDraw.texture = &entries[s->texIndex];
         PaletteEntry801F *entry = TEXGetPaletteEntry(bank->palette, s->texIndex);
-        if (!entry->tlut) GXLoadTexObj(&entries[s->texIndex], 7);
-        else { GXLoadTlut((char *)&entries[s->texIndex] + 0x20, 0); GXLoadTexObj(&entries[s->texIndex], 7); }
+        if (!entry->tlut) GXLoadTexObj(&entries[s->texIndex].texObj, 7);
+        else { GXLoadTlut(&entries[s->texIndex].tlutObj, 0); GXLoadTexObj(&entries[s->texIndex].texObj, 7); }
     }
 }
 
