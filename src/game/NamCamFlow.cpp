@@ -383,7 +383,7 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
 void clEzNamCam2::Update() {
     NamCamImage *image;
     void *pixels;
-    NamCamCapture *capture;
+    NamCamSession *capture;
     NamCamBuffers *source;
     void *sourcePixels;
     NamCamBuffers *buffer;
@@ -495,10 +495,10 @@ NamCamBuffers::NamCamBuffers() : size(0x4B000), pixels(0) {
     pixels = AllocArray(size);
 }
 
-NamCamCapture::NamCamCapture() : image(new NamCamImage), buffers(new NamCamBuffers),
+NamCamSession::NamCamSession() : image(new NamCamImage), buffers(new NamCamBuffers),
     ready(0), pixels(AllocArray(0x4B000)) { NamCam_Init(); }
 
-clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamCapture),
+clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamCamSession),
     player(whichPlayer), fade(new clIntCounter), color(0) {
     if (!GetVBlankFlag()) timer = lbl_806DA850;
     else if (VBlankValue_Get() == 1) timer = lbl_806DA850;
