@@ -1,4 +1,5 @@
 /* ---- Item_RarryX.c ---- */
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -15,10 +16,6 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
-extern void RaceVoice_OnItemBlocked(void *kart, void *target);
-extern void RaceVoice_OnItemResult3(void *kart, void *target);
-extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(unsigned char *e);

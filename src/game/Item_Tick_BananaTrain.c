@@ -1,5 +1,6 @@
 /* --- owned .data 0x804220C8..0x80422188 (tools/own_data.py) --- */
 char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 51, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 50, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 49, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+#include "game/voice/RaceVoice.h"
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -29,9 +30,6 @@ extern void Vec3_Copy(void *dst, void *src);
 extern float Vec3_HorizontalYawTo(void *from, void *to);
 extern float Vec3_Magnitude_Wrapper(Vec *v);
 extern void Vec3_Scale(float s, void *out, void *v);
-extern void RaceVoice_OnItemResult3(void *kart, void *target);
-extern void RaceVoice_OnItemBlocked(void *kart, void *target);
-extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
 extern unsigned int CourseInteractMover_Update[];
 extern unsigned int KartAttachedSpin_Update[];
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);

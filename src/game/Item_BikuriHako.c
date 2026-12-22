@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/BobItemWork.h"
 #include "game/types/Vec.h"
@@ -14,9 +15,6 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int t, int a);
 extern void Item_DecayVelocityScalar(void *, float k);
 extern int ItemCollision_Check(void *self);
 extern short ItemAlias_HitRemapLookup(int itemId);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern int Item_CheckWallCollision(void *self, void *out, void *out2);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern void ItemObject_DecrementCategoryBudget(void *);

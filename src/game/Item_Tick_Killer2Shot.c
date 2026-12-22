@@ -1,6 +1,7 @@
 /* Item class 112: the shot "killer 2" (class 111, Item_Tick_Hou2) turns into
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -23,10 +24,6 @@ extern void Vec3_Scale(float s, void *dst, void *src);
 extern void Effect_Res76_MatrixSource_Init(void);
 extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern int g_ccClass;
 

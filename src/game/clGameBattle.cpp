@@ -15,6 +15,7 @@
  * Every part uses the real symbol names (no `_pN` aliases left); the frame
  * update reads the karts and item roulettes through the VsCarObject and
  * ItemSelectView layouts. */
+#include "game/voice/RaceVoice.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/text_word.h"
 #include "game/types/LakituStart.h"
@@ -44,7 +45,6 @@ void ProcessSystemTick(const char *name);
 void RaceScene_ClearPlayerSlotPointers();
 void RaceSlot_ResetAll();
 void SetSyncTarget(int);
-void VoiceSystem_Init();
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern int g_gameMode;
 extern unsigned int g_spawnedKartCount;
@@ -201,7 +201,6 @@ KartDriver *CarObject_GetRenderObj(void *car);
 float *CarObject_GetTransformMatrix(void *car);
 void KartItem_SetShortArray34a(void*, unsigned short*);
 void KartItem_SetField358(void*, int);
-void VoiceSystem_BindKartCarObject(int, CarObject*);
 void SetPlayerCarObject(CarObject*);
 void* CourseData_GetDefaultPathKey_Safe();
 int PathManager_RegisterCarObject(PathManager*, float*, float*, float*, CarObject*, void*, int);
@@ -230,7 +229,6 @@ void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
 int* AI_GetItemList(void*, int, int, int, int);
 long long OSGetTime(void);
-void VoiceSystem_SetCheckpointsForTotalLaps(int);
 
 #pragma use_lmw_stmw on
 /* Small getters: their results are inline temps, numbered above every optimizer
@@ -511,7 +509,6 @@ extern int g_currentSceneState, g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 extern HSD_LObj *g_vsShadowLight;
 
-void VoiceSystem_Shutdown();
 void WeatherSystem_Dtor(void *, int);
 void ItemShowcase_dtor(void *, int);
 void HudManager_dtor(void *, int);
@@ -673,7 +670,6 @@ void PcbSlot_ResetScratchAreas(void);
 void CommBroadcast_ClearTable(void);
 void PlayStats_IncVsPlay(void);
 void PlayStats_IncVsPeerCount(void);
-void VoiceQueue_Clear(int a);
 void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 int GetCoinMilage(PlayerData *playerData);
@@ -685,10 +681,7 @@ void Frame_UpdatePerFrameState(void);
 void Timer_Decrement(void);
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
-void RaceVoice_PlaySyncRecvVoice(void);
 unsigned char *SyncSlot_GetHostSend(void);
-void Race_PerFrameTickAndAudio(void);
-unsigned char Live_IsConnectReady(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 unsigned char ItemShowcase_Update(void *overlay);
 void ItemShowcase_dtor(void *overlay, int flag);
@@ -726,8 +719,6 @@ float *Path_LookupCheckpointOffset(void *path, int slot, int which);
 unsigned char JObj_IsForwardDotBelowThreshold(void *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
-void RaceVoice_TickOvertakeTimer(int slot);
-void RaceVoice_ResetOvertakeCountdown(int slot);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
 void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
@@ -753,7 +744,6 @@ static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Upda
 CommRingEntry *RingBuffer_GetEntryHead(void);
 void HudManager_ShowTimeUp(void *hud);
 void WeatherSystem_OnFinish(int flag);
-void VoiceSystem_StartGoalFanfare(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);

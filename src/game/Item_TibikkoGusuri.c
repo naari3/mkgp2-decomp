@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -129,9 +130,6 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern float Vec3_ToYaw(float *v);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);

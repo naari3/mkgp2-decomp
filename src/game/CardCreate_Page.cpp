@@ -43,155 +43,10 @@ extern char lbl_806D2D34[];
 extern char lbl_806D2D38[];
 extern char lbl_806D2D40[];
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct CardRW_TestTopMenu_Page_rodata_80310118_Pool {
-    char s_000[28];
-    char s_01C[28];
-    char s_038[24];
-    char s_050[24];
-    char s_068[24];
-    char s_080[20];
-    char s_094[16];
-    char s_0A4[16];
-    char s_0B4[36];
-    char s_0D8[20];
-    char s_0EC[12];
-    char s_0F8[24];
-    char s_110[36];
-    char s_134[24];
-    char s_14C[24];
-    char s_164[24];
-    char s_17C[20];
-    char s_190[28];
-    char s_1AC[24];
-    char s_1C4[28];
-    char s_1E0[32];
-    char s_200[24];
-    char s_218[28];
-    char s_234[24];
-    char s_24C[32];
-    char s_26C[36];
-    char s_290[28];
-    char s_2AC[32];
-    char s_2CC[28];
-    char s_2E8[32];
-    char s_308[40];
-} CardRW_TestTopMenu_Page_rodata_80310118_Pool;
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct OperationTime_Page_rodata_803104C4_Pool {
-    char s_000[16];
-    char s_010[20];
-    char s_024[12];
-    char s_030[20];
-    char s_044[20];
-    char s_058[20];
-    char s_06C[20];
-    char s_080[20];
-    char s_094[20];
-    char s_0A8[20];
-    char s_0BC[20];
-    char s_0D0[20];
-    char s_0E4[20];
-    char s_0F8[20];
-    char s_10C[20];
-    char s_120[24];
-    char s_138[24];
-    char s_150[20];
-    char s_164[20];
-    char s_178[24];
-    char s_190[20];
-    char s_1A4[28];
-    char s_1C0[24];
-    char s_1D8[16];
-    char s_1E8[24];
-    char s_200[28];
-    char s_21C[28];
-    char s_238[32];
-    char s_258[28];
-    char s_274[28];
-    char s_290[24];
-    char s_2A8[28];
-    char s_2C4[36];
-    char s_2E8[36];
-    char s_30C[36];
-    char s_330[28];
-    char s_34C[24];
-    char s_364[28];
-    char s_380[16];
-    char s_390[28];
-    char s_3AC[32];
-    char s_3CC[28];
-    char s_3E8[32];
-    char s_408[20];
-    char s_41C[24];
-    char s_434[32];
-    char s_454[32];
-    char s_474[32];
-    char s_494[32];
-    char s_4B4[28];
-    char s_4D0[28];
-    char s_4EC[28];
-    char s_508[16];
-    char s_518[20];
-    char s_52C[28];
-} OperationTime_Page_rodata_803104C4_Pool;
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct CardRW_TestTopMenu_Page_rodata_80310A0C_Pool {
-    char s_000[24];
-    char s_018[12];
-    char s_024[12];
-    char s_030[16];
-    char s_040[16];
-    char s_050[28];
-    char s_06C[12];
-    char s_078[40];
-    char s_0A0[40];
-    char s_0C8[12];
-    char s_0D4[40];
-    char s_0FC[40];
-    char s_124[28];
-    char s_140[20];
-    char s_154[28];
-    char s_170[40];
-    char s_198[28];
-    char s_1B4[24];
-    char s_1CC[28];
-} CardRW_TestTopMenu_Page_rodata_80310A0C_Pool;
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct SwitchTest_Page_rodata_80310BF4_Pool {
-    char s_000[12];
-    char s_00C[24];
-    char s_024[32];
-    char s_044[28];
-    char s_060[32];
-} SwitchTest_Page_rodata_80310BF4_Pool;
 
-/* anchor pool cut into its strings and numbers by value (text, floats, small integers),
- * not from code */
-typedef struct MonitorTest_Page_rodata_80310C90_Pool {
-    char s_000[16];
-    char s_010[12];
-    char s_01C[12];
-    char s_028[12];
-    char s_034[28];
-    char s_050[28];
-    char s_06C[12];
-    char s_078[12];
-    char s_084[12];
-    char s_090[16];
-    char s_0A0[32];
-    char s_0C0[36];
-    char s_0E4[12];
-    char s_0F0[28];
-    char s_10C[28];
-} MonitorTest_Page_rodata_80310C90_Pool;
 
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
@@ -266,331 +121,6 @@ const float lbl_8030E618[264] = {
     83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
     83.333336f, 5000.0f, 83.333336f
 };
-const char lbl_8030EA38[] = "               GAME TEST        ";
-const char lbl_8030EA5C[] = "                 MENU           ";
-const char lbl_8030EA80[] = "GAME OPTIONS                    ";
-const char lbl_8030EAA4[] = "I/O TEST                        ";
-const char lbl_8030EAC8[] = "MONITOR TEST                    ";
-const char lbl_8030EAEC[] = "SOUND SETTING                   ";
-const char lbl_8030EB10[] = "CARD TEST                       ";
-const char lbl_8030EB34[] = "CARD COST SETTING               ";
-const char lbl_8030EB58[] = "CLOSE SETTING                   ";
-const char lbl_8030EB7C[] = "BOOK KEEPING                    ";
-const char lbl_8030EBA0[] = "DATA CLEAR                      ";
-const char lbl_8030EBC4[] = "OTHERS                          ";
-const char lbl_8030EBE8[] = "EXIT                            ";
-const char lbl_8030EC0C[] = "      SELECT WITH SERVICE BUTTON";
-const char lbl_8030EC30[] = "        AND PRESS TEST BUTTON   ";
-const char lbl_8030EC54[] = "              GAME OPTIONS      ";
-const char lbl_8030EC78[] = "           [DEFAULT IN      ]   ";
-const char lbl_8030EC9C[] = "              LINK :            ";
-const char lbl_8030ECC0[] = "PCB ID                          ";
-const char lbl_8030ECE4[] = "                                ";
-const char lbl_8030ED08[] = "STEERING POWER                  ";
-const char lbl_8030ED2C[] = "CAMERA                          ";
-const char lbl_8030ED50[] = "COIN                            ";
-const char lbl_8030ED74[] = "ITEM BUTTON                     ";
-const char lbl_8030ED98[] = "*DEBUG DISPLAY                   ";
-const char lbl_8030EDBC[] = "SPEEDOMETER                     ";
-const char lbl_8030EDE0[] = "               I/O TEST         ";
-const char lbl_8030EE04[] = "GO TO [I/F] INITIALIZE          ";
-const char lbl_8030EE28[] = "SWITCH TEST                     ";
-const char lbl_8030EE4C[] = "LAMP TEST                       ";
-const char lbl_8030EE70[] = "            I/F INITIALIZE      ";
-const char lbl_8030EE94[] = "         STEERING               ";
-const char lbl_8030EEB8[] = "         GAS                    ";
-const char lbl_8030EEDC[] = "         BRAKE                  ";
-const char lbl_8030EF00[] = "      KEEP HANDLEBAR CENTER AND ";
-const char lbl_8030EF24[] = "PRESS SERVICE BUTTON TO STORE THE RESULT";
-const char lbl_8030EF50[] = "              SWITCH TEST       ";
-const char lbl_8030EF74[] = "               [ON:   ]         ";
-const char lbl_8030EF98[] = "SERVICE                         ";
-const char lbl_8030EFBC[] = "TEST                            ";
-const char lbl_8030EFE0[] = "STEERING                        ";
-const char lbl_8030F004[] = "GAS                             ";
-const char lbl_8030F028[] = "BRAKE                           ";
-const char lbl_8030F04C[] = "CANCEL BUTTON                   ";
-const char lbl_8030F070[] = "      HOLD SERVICE BUTTON ON AND";
-const char lbl_8030F094[] = "          PRESS TEST BUTTON     ";
-const char lbl_8030F0B8[] = "               TO EXIT          ";
-const char lbl_8030F0DC[] = "               LAMP TEST        ";
-const char lbl_8030F100[] = "I/O TEST         ";
-const char lbl_8030F114[] = "CAMERA CHECK       ";
-const char lbl_8030F128[] = "  TAKE A PHOTO AND RELEASE:ITEM BUTTON";
-const char lbl_8030F150[] = "              MONITOR TEST      ";
-const char lbl_8030F174[] = "GRADATION PATTERN               ";
-const char lbl_8030F198[] = "CROSSHATCH PATTERN              ";
-const char lbl_8030F1BC[] = "VIEW ANGLE ADJUST               ";
-const char lbl_8030F1E0[] = "FULL WHITE                      ";
-const char lbl_8030F204[] = "             SOUND SETTING      ";
-const char lbl_8030F228[] = "          GAME    (0- 15)       ";
-const char lbl_8030F24C[] = "          ATTRACT (0- 15)       ";
-const char lbl_8030F270[] = "               CARD TEST        ";
-const char lbl_8030F294[] = "CLEANING                        ";
-const char lbl_8030F2B8[] = "READ/WRITE TEST                 ";
-const char lbl_8030F2DC[] = "CARD DISPENSER TEST             ";
-const char lbl_8030F300[] = "PRINT TEST                      ";
-const char lbl_8030F324[] = "CHECK CARD DATA                 ";
-const char lbl_8030F348[] = "TRANSFER CARD DATA              ";
-const char lbl_8030F36C[] = "RESTORE CARD DATA               ";
-const char lbl_8030F390[] = "RESTORE CARD PRINT              ";
-const char lbl_8030F3B4[] = "INITIALIZE                      ";
-const char lbl_8030F3D8[] = "RENEW                           ";
-const char lbl_8030F3FC[] = "DEBUG CARD                      ";
-const char lbl_8030F420[] = "               CLEANING         ";
-const char lbl_8030F444[] = "    RPS:                        ";
-const char lbl_8030F468[] = "CLEANING START                  ";
-const char lbl_8030F48C[] = "            READ/WRITE TEST     ";
-const char lbl_8030F4B0[] = "TEST START                      ";
-const char lbl_8030F4D4[] = "          CARD DISPENSER TEST   ";
-const char lbl_8030F4F8[] = "              PRINT TEST        ";
-const char lbl_8030F51C[] = "PRINT START                     ";
-const char lbl_8030F540[] = "            CHECK CARD DATA     ";
-const char lbl_8030F564[] = "CHECK START                     ";
-const char lbl_8030F588[] = "          TRANSFER CARD DATA    ";
-const char lbl_8030F5AC[] = "TRANSFER START                  ";
-const char lbl_8030F5D0[] = "           RESTORE CARD DATA    ";
-const char lbl_8030F5F4[] = " BACK UP DATA:                  ";
-const char lbl_8030F618[] = "RESTORE START                   ";
-const char lbl_8030F63C[] = "          RESTORE CARD PRINT    ";
-const char lbl_8030F660[] = "              INITIALIZE        ";
-const char lbl_8030F684[] = "INITIALIZE START                ";
-const char lbl_8030F6A8[] = "                 RENEW          ";
-const char lbl_8030F6CC[] = "RENEW START                     ";
-const char lbl_8030F6F0[] = "           CARD COST SETTING    ";
-const char lbl_8030F714[] = "  BUY A CARD          FREE      ";
-const char lbl_8030F738[] = "  RENEW A CARD        FREE      ";
-const char lbl_8030F75C[] = "             CLOSE SETTING      ";
-const char lbl_8030F780[] = "  CLOCK                         ";
-const char lbl_8030F7A4[] = "           BOOKKEEPING [1/7]    ";
-const char lbl_8030F7C8[] = "POWER ON TIME                   ";
-const char lbl_8030F7EC[] = "TOTAL PLAY TIME                 ";
-const char lbl_8030F810[] = "AVE. PLAY TIME                  ";
-const char lbl_8030F834[] = "PLAY/ON RATIO                   ";
-const char lbl_8030F858[] = "PLAY COUNT                      ";
-const char lbl_8030F87C[] = "TOTAL COIN                      ";
-const char lbl_8030F8A0[] = "TOTAL SERVICE                   ";
-const char lbl_8030F8C4[] = "NEXT PAGE                       ";
-const char lbl_8030F8E8[] = "           BOOKKEEPING [2/7]    ";
-const char lbl_8030F90C[] = "CARD PLAY COUNT                 ";
-const char lbl_8030F930[] = "CARD PLAY RATIO                 ";
-const char lbl_8030F954[] = "CARD OUT COUNT                  ";
-const char lbl_8030F978[] = "CARD OUT RATIO                  ";
-const char lbl_8030F99C[] = "REWRITE CARD COUNT              ";
-const char lbl_8030F9C0[] = "MODE RATIO                      ";
-const char lbl_8030F9E4[] = "GRAND PRIX   50cc               ";
-const char lbl_8030FA08[] = "GRAND PRIX  100cc               ";
-const char lbl_8030FA2C[] = "GRAND PRIX  150cc               ";
-const char lbl_8030FA50[] = "VERSUS       50cc               ";
-const char lbl_8030FA74[] = "VERSUS      100cc               ";
-const char lbl_8030FA98[] = "VERSUS      150cc               ";
-const char lbl_8030FABC[] = "TIME ATTACK 100cc               ";
-const char lbl_8030FAE0[] = "TIME ATTACK 150cc               ";
-const char lbl_8030FB04[] = "           BOOKKEEPING [3/7]    ";
-const char lbl_8030FB28[] = "           *GRAND PRIX MODE*    ";
-const char lbl_8030FB4C[] = "NO 50cc  CUP COMPLETE COUNT     ";
-const char lbl_8030FB70[] = "NO 100cc CUP COMPLETE COUNT     ";
-const char lbl_8030FB94[] = "NO 150cc CUP COMPLETE COUNT     ";
-const char lbl_8030FBB8[] = "SP 50cc  CUP COMPLETE COUNT     ";
-const char lbl_8030FBDC[] = "SP 100cc CUP COMPLETE COUNT     ";
-const char lbl_8030FC00[] = "SP 150cc CUP COMPLETE COUNT     ";
-const char lbl_8030FC24[] = "           BOOKKEEPING [4/7]    ";
-const char lbl_8030FC48[] = "             *VERSUS MODE*      ";
-const char lbl_8030FC6C[] = "CARD  PLAY RATIO                ";
-const char lbl_8030FC90[] = "COURSE RATIO  S, L, SR, LR      ";
-const char lbl_8030FCB4[] = " [YS]                           ";
-const char lbl_8030FCD8[] = " [MS]                           ";
-const char lbl_8030FCFC[] = " [SS]                           ";
-const char lbl_8030FD20[] = " [DS]                           ";
-const char lbl_8030FD44[] = " [WS]                           ";
-const char lbl_8030FD68[] = " [PS]                           ";
-const char lbl_8030FD8C[] = " [KS]                           ";
-const char lbl_8030FDB0[] = " [RS]                           ";
-const char lbl_8030FDD4[] = " [BS]                           ";
-const char lbl_8030FDF8[] = "           BOOKKEEPING [5/7]    ";
-const char lbl_8030FE1C[] = "          *TIME ATTACK MODE*    ";
-const char lbl_8030FE40[] = "           BOOKKEEPING [6/7]    ";
-const char lbl_8030FE64[] = "STAFF GHOST PLAY NUMBER  S, L, SR, LR";
-const char lbl_8030FE8C[] = "           BOOKKEEPING [7/7]    ";
-const char lbl_8030FEB0[] = "CHARACTER                       ";
-const char lbl_8030FED4[] = "CARD BUYING                     ";
-const char lbl_8030FEF8[] = "MA        LU        PE        KO";
-const char lbl_8030FF1C[] = "KP        WA        DK        YO";
-const char lbl_8030FF40[] = "PC        MS        AK        MC";
-const char lbl_8030FF64[] = "NON CARD PLAY                   ";
-const char lbl_8030FF88[] = "MA        LU        PE        BO";
-const char lbl_8030FFAC[] = "TO        WA        DK        YO";
-const char lbl_8030FFD0[] = "PC        MS        BL        MC";
-const char lbl_8030FFF4[] = "                OTHERS          ";
-const char lbl_80310018[] = "CLOCK                           ";
-const char lbl_8031003C[] = "VER                             ";
-const char lbl_80310060[] = "LANGUAGE                        ";
-/* decl: char */
-const char CardCreate_Page_rodata_80310084[36] = "              DATA CLEAR        ";
-void *const lbl_803100A8[17] = {
-    (void *)&lbl_806D2D18,
-    (void *)&lbl_806D2D1C,
-    (void *)&lbl_806D2D20,
-    (void *)&lbl_806D2D24,
-    (void *)&lbl_806D2D28,
-    (void *)&lbl_806D2D2C,
-    (void *)&lbl_806D2D30,
-    (void *)&lbl_806D2D18,
-    (void *)&lbl_806D2D1C,
-    (void *)&lbl_806D2D20,
-    (void *)&lbl_806D2D24,
-    (void *)&lbl_806D2D28,
-    (void *)&lbl_806D2D2C,
-    (void *)&lbl_806D2D30,
-    (void *)&lbl_806D2D34,
-    (void *)&lbl_806D2D38,
-    (void *)&lbl_806D2D40
-};
-const char lbl_803100EC[] = "clTestMode";
-/* text only: a string pool (strings back to back, the code points into it) */
-const char CardCreate_Page_rodata_803100F8[32] =
-    "clJobRunner" "\0"
-    "CARD R/W LINK ERROR";
-const CardRW_TestTopMenu_Page_rodata_80310118_Pool CardRW_TestTopMenu_Page_rodata_80310118 = {
-    "PLEASE PRESS TEST BUTTON",
-    "CARD R/W DATA WRITE ERROR",
-    "CARD R/W CARD JAM ERROR",
-    "CARD R/W PRINTER ERROR",
-    "CARD R/W SYSTEM ERROR",
-    "CARD R/W CARD EMPTY",
-    "ERROR : NO CARD",
-    "ERROR : IN CARD",
-    "ERROR : THIS CARD CAN NOT BE USED",
-    "PLEASE TAKE CARD",
-    "ERROR : ???",
-    "   %02d   %02d   %02d",
-    "%04d/%02d/%02d  %s  %02d:%02d:%02d",
-    "MK2100-1-NA-MPR0-A36",
-    "MK2100-4-NA-MPR0-A36",
-    "MK2100-3-NA-MPR0-A36",
-    "HI-SCORE INITIALIZE",
-    "HI-SCORE INITIALIZE?  NO",
-    "HI-SCORE INITIALIZE?",
-    "HI-SCORE INITIALIZE?  YES",
-    "HI-SCORE INITIALIZE   COMPLETE!",
-    "BOOKKEEPING INITIALIZE",
-    "BOOKKEEPING INITIALIZE?  NO",
-    "BOOKKEEPING INITIALIZE?",
-    "BOOKKEEPING INITIALIZE?  YES",
-    "BOOKKEEPING INITIALIZE   COMPLETE!",
-    "BACKUP MEMORY INITIALIZE",
-    "BACKUP MEMORY INITIALIZE?  NO",
-    "BACKUP MEMORY INITIALIZE?",
-    "BACKUP MEMORY INITIALIZE?  YES",
-    "BACKUP MEMORY INITIALIZE   COMPLETE!"
-};
-const char lbl_80310448[] = "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%";
-const char lbl_80310478[] = "%05.1f%%";
-const char lbl_80310484[] = "%06d, %06d, %06d, %06d";
-const char lbl_8031049C[] = "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%";
-const OperationTime_Page_rodata_803104C4_Pool OperationTime_Page_rodata_803104C4 = {
-    "%04dh%02dm%02ds",
-    "%2d:%02d - %2d:%02d",
-    "CARD CREATE",
-    "CHR           %s",
-    "50CC CLEAR    %s",
-    "100CC CLEAR   %s",
-    "150CC CLEAR   %s",
-    "USED          %s",
-    "GOLD          %s",
-    "LOCATION TEST %s",
-    "WINS          %d",
-    "MILAGE        %d",
-    "NORMAL ITEM   %s",
-    "STARTING CARD RENEW",
-    "PLEASE INSERT CARD",
-    "NOW LOADING CARD DATA",
-    "PLEASE WAIT A MOMENT",
-    "DATA LOAD COMPLETED",
-    "NOW WRITING DATA",
-    "CARD RENEW COMPLETED",
-    "NOW INITIALIZING",
-    "INITIALIZATION COMPLETED",
-    "STARTING CARD REPRINT",
-    "NOW PRINTING",
-    "CARD REPRINT COMPLETED",
-    "PLEASE CHECK CARD PRINTING",
-    "%04d/%02d/%02d %02d:%02d",
-    "BACKUP DATA IS NOT AVAILABLE",
-    "CARD DATA CAN NOT RESTORE",
-    "STARTING CARD DATA REPAIR",
-    "NOW WRITING CARD DATA",
-    "CARD DATA REPAIR COMPLETED",
-    "             !!!CAUTION!!!      ",
-    "       ONCE DATA TRANSFER BEGINS,",
-    "     OLD CARD DATA WILL BE DELETED",
-    "STARTING CARD DATA TRANSFER",
-    "DATA TRANSFER COMPLETED",
-    "STARTING CARD DATA CHECK",
-    "NOW CHECKING",
-    "THIS CARD IS A SPECIAL CARD",
-    "THIS CARD IS NO LONGER VALID",
-    "THIS CARD IS A GAME CARD",
-    "STARTING CARD R/W PRINT TEST",
-    "NOW EJECTING CARD",
-    "PRINT TEST COMPLETED",
-    "STARTING CARD DISPENSING TEST",
-    "CARD DISPENSER TEST COMPLETED",
-    "STARTING CARD READ-WRITE TEST",
-    "NOW WRITING AND LOADING DATA",
-    "READ-WRITE TEST COMPLETED",
-    "STARTING CARD R/W CLEANING",
-    "PLEASE INSERT CLEANING CARD",
-    "NOW CLEANING",
-    "CLEANING COMPELTED",
-    "PLEASE REMOVE CLEANING CARD"
-};
-const CardRW_TestTopMenu_Page_rodata_80310A0C_Pool CardRW_TestTopMenu_Page_rodata_80310A0C = {
-    "CARD INITIALIZE WAIT",
-    "NO SOUND",
-    "LEFT+RIGHT",
-    "SAMPLE(GAME)",
-    "SAMPLE(ATTRACT)",
-    "CAMERA IP INITIALIZE WAIT",
-    "V POSITION",
-    "                UP    DOWN    [    ]",
-    "                               % 04d",
-    "H POSITION",
-    "                LEFT  RIGHT   [    ]",
-    "V POSITION                    [    ]",
-    "                UP    DOWN",
-    "                UP",
-    "                      DOWN",
-    "H POSITION                    [    ]",
-    "                LEFT  RIGHT",
-    "                LEFT",
-    "                      RIGHT"
-};
-const SwitchTest_Page_rodata_80310BF4_Pool SwitchTest_Page_rodata_80310BF4 = {
-    "RIGHT OK",
-    "HANDLE INITIALIZE WAIT",
-    "         GO TO [SWITCH TEST]",
-    "             !!WARNING!!",
-    "         PCB INITIALIZE ERROR"
-};
-const char lbl_80310C74[] = "CAMERA CHECK (WAIT %02d)";
-const MonitorTest_Page_rodata_80310C90_Pool MonitorTest_Page_rodata_80310C90 = {
-    "CAMERA CHECK",
-    "ON [LIGHT]",
-    "ON [NORMAL]",
-    "VS BONUS",
-    "VS BONUS              ON",
-    "VS BONUS              OFF",
-    "BLUE&RED",
-    "GAME MODE",
-    "CARD GAME",
-    "NON CARD GAME",
-    "GAME MODE             CARD GAME",
-    "GAME MODE             NON CARD GAME",
-    "CARD R/W",
-    "CARD R/W              ON",
-    "CARD R/W              OFF"
-};
 extern char lbl_806D2C70[];
 extern char lbl_806D2C74[];
 extern char lbl_806D2C7C[];
@@ -658,677 +188,677 @@ static int s_cardCreateWins[16] = {
 
 
 struct MenuItem g_gameTestItems[16] = {
-    {3, 1, lbl_8030EA38},
-    {3, 2, lbl_8030EA5C},
-    {3, 4, lbl_8030EA80},
-    {3, 5, lbl_8030EAA4},
-    {3, 6, lbl_8030EAC8},
-    {3, 7, lbl_8030EAEC},
-    {3, 8, lbl_8030EB10},
-    {3, 9, lbl_8030EB34},
-    {3, 10, lbl_8030EB58},
-    {3, 11, lbl_8030EB7C},
-    {3, 12, lbl_8030EBA0},
-    {3, 13, lbl_8030EBC4},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               GAME TEST        "},
+    {3, 2, "                 MENU           "},
+    {3, 4, "GAME OPTIONS                    "},
+    {3, 5, "I/O TEST                        "},
+    {3, 6, "MONITOR TEST                    "},
+    {3, 7, "SOUND SETTING                   "},
+    {3, 8, "CARD TEST                       "},
+    {3, 9, "CARD COST SETTING               "},
+    {3, 10, "CLOSE SETTING                   "},
+    {3, 11, "BOOK KEEPING                    "},
+    {3, 12, "DATA CLEAR                      "},
+    {3, 13, "OTHERS                          "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_gameTestItemsV2[13] = {
-    {3, 1, lbl_8030EA38},
-    {3, 2, lbl_8030EA5C},
-    {3, 4, lbl_8030EA80},
-    {3, 5, lbl_8030EAA4},
-    {3, 6, lbl_8030EAC8},
-    {3, 7, lbl_8030EAEC},
-    {3, 8, lbl_8030EB7C},
-    {3, 9, lbl_8030EBA0},
-    {3, 10, lbl_8030EBC4},
-    {3, 12, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               GAME TEST        "},
+    {3, 2, "                 MENU           "},
+    {3, 4, "GAME OPTIONS                    "},
+    {3, 5, "I/O TEST                        "},
+    {3, 6, "MONITOR TEST                    "},
+    {3, 7, "SOUND SETTING                   "},
+    {3, 8, "BOOK KEEPING                    "},
+    {3, 9, "DATA CLEAR                      "},
+    {3, 10, "OTHERS                          "},
+    {3, 12, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_gameSettingItems[29] = {
-    {3, 1, lbl_8030EC54},
-    {3, 2, lbl_8030EC78},
-    {3, 4, lbl_8030EC9C},
-    {3, 6, lbl_8030ECC0},
-    {3, 8, lbl_8030ECE4},
-    {3, 9, lbl_8030ED08},
-    {3, 10, lbl_8030ED2C},
-    {3, 11, lbl_8030ED50},
-    {3, 12, lbl_8030ECE4},
-    {3, 13, lbl_8030ED74},
-    {3, 16, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "              GAME OPTIONS      "},
+    {3, 2, "           [DEFAULT IN      ]   "},
+    {3, 4, "              LINK :            "},
+    {3, 6, "PCB ID                          "},
+    {3, 8, "                                "},
+    {3, 9, "STEERING POWER                  "},
+    {3, 10, "CAMERA                          "},
+    {3, 11, "COIN                            "},
+    {3, 12, "                                "},
+    {3, 13, "ITEM BUTTON                     "},
+    {3, 16, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 1, lbl_8030EC54},
-    {3, 2, lbl_8030EC78},
-    {3, 4, lbl_8030EC9C},
-    {3, 6, lbl_8030ECC0},
-    {3, 8, lbl_8030ECE4},
-    {3, 9, lbl_8030ED08},
-    {3, 10, lbl_8030ED2C},
-    {3, 11, lbl_8030ED50},
-    {3, 12, lbl_8030ECE4},
-    {3, 13, lbl_8030ED74},
-    {2, 15, lbl_8030ED98},
-    {3, 16, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "              GAME OPTIONS      "},
+    {3, 2, "           [DEFAULT IN      ]   "},
+    {3, 4, "              LINK :            "},
+    {3, 6, "PCB ID                          "},
+    {3, 8, "                                "},
+    {3, 9, "STEERING POWER                  "},
+    {3, 10, "CAMERA                          "},
+    {3, 11, "COIN                            "},
+    {3, 12, "                                "},
+    {3, 13, "ITEM BUTTON                     "},
+    {2, 15, "*DEBUG DISPLAY                   "},
+    {3, 16, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_gameSettingItemsB[31] = {
-    {3, 1, lbl_8030EC54},
-    {3, 2, lbl_8030EC78},
-    {3, 4, lbl_8030EC9C},
-    {3, 6, lbl_8030ECC0},
-    {3, 8, lbl_8030ECE4},
-    {3, 9, lbl_8030ECE4},
-    {3, 10, lbl_8030ED08},
-    {3, 11, lbl_8030ED2C},
-    {3, 12, lbl_8030EDBC},
-    {3, 13, lbl_8030ECE4},
-    {3, 14, lbl_8030ED74},
-    {3, 16, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "              GAME OPTIONS      "},
+    {3, 2, "           [DEFAULT IN      ]   "},
+    {3, 4, "              LINK :            "},
+    {3, 6, "PCB ID                          "},
+    {3, 8, "                                "},
+    {3, 9, "                                "},
+    {3, 10, "STEERING POWER                  "},
+    {3, 11, "CAMERA                          "},
+    {3, 12, "SPEEDOMETER                     "},
+    {3, 13, "                                "},
+    {3, 14, "ITEM BUTTON                     "},
+    {3, 16, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 1, lbl_8030EC54},
-    {3, 2, lbl_8030EC78},
-    {3, 4, lbl_8030EC9C},
-    {3, 6, lbl_8030ECC0},
-    {3, 8, lbl_8030ECE4},
-    {3, 9, lbl_8030ECE4},
-    {3, 10, lbl_8030ED08},
-    {3, 11, lbl_8030ED2C},
-    {3, 12, lbl_8030EDBC},
-    {3, 13, lbl_8030ECE4},
-    {3, 14, lbl_8030ED74},
-    {2, 15, lbl_8030ED98},
-    {3, 16, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "              GAME OPTIONS      "},
+    {3, 2, "           [DEFAULT IN      ]   "},
+    {3, 4, "              LINK :            "},
+    {3, 6, "PCB ID                          "},
+    {3, 8, "                                "},
+    {3, 9, "                                "},
+    {3, 10, "STEERING POWER                  "},
+    {3, 11, "CAMERA                          "},
+    {3, 12, "SPEEDOMETER                     "},
+    {3, 13, "                                "},
+    {3, 14, "ITEM BUTTON                     "},
+    {2, 15, "*DEBUG DISPLAY                   "},
+    {3, 16, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_gameSettingItemsA[27] = {
-    {3, 1, lbl_8030EC54},
-    {3, 2, lbl_8030EC78},
-    {3, 4, lbl_8030EC9C},
-    {3, 6, lbl_8030ECC0},
-    {3, 8, lbl_8030ED08},
-    {3, 9, lbl_8030ED2C},
-    {3, 10, lbl_8030EDBC},
-    {3, 11, lbl_8030ECE4},
-    {3, 12, lbl_8030ED74},
-    {3, 16, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "              GAME OPTIONS      "},
+    {3, 2, "           [DEFAULT IN      ]   "},
+    {3, 4, "              LINK :            "},
+    {3, 6, "PCB ID                          "},
+    {3, 8, "STEERING POWER                  "},
+    {3, 9, "CAMERA                          "},
+    {3, 10, "SPEEDOMETER                     "},
+    {3, 11, "                                "},
+    {3, 12, "ITEM BUTTON                     "},
+    {3, 16, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 1, lbl_8030EC54},
-    {3, 2, lbl_8030EC78},
-    {3, 4, lbl_8030EC9C},
-    {3, 6, lbl_8030ECC0},
-    {3, 8, lbl_8030ED08},
-    {3, 9, lbl_8030ED2C},
-    {3, 10, lbl_8030EDBC},
-    {3, 11, lbl_8030ECE4},
-    {3, 12, lbl_8030ED74},
-    {2, 15, lbl_8030ED98},
-    {3, 16, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "              GAME OPTIONS      "},
+    {3, 2, "           [DEFAULT IN      ]   "},
+    {3, 4, "              LINK :            "},
+    {3, 6, "PCB ID                          "},
+    {3, 8, "STEERING POWER                  "},
+    {3, 9, "CAMERA                          "},
+    {3, 10, "SPEEDOMETER                     "},
+    {3, 11, "                                "},
+    {3, 12, "ITEM BUTTON                     "},
+    {2, 15, "*DEBUG DISPLAY                   "},
+    {3, 16, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_monitorTestItems[9] = {
-    {3, 1, lbl_8030EDE0},
-    {3, 4, lbl_8030EE04},
-    {3, 5, lbl_8030EE28},
-    {3, 6, lbl_8030EE4C},
-    {3, 7, lbl_8030ECE4},
-    {3, 9, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               I/O TEST         "},
+    {3, 4, "GO TO [I/F] INITIALIZE          "},
+    {3, 5, "SWITCH TEST                     "},
+    {3, 6, "LAMP TEST                       "},
+    {3, 7, "                                "},
+    {3, 9, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_handleInitItems[8] = {
-    {3, 1, lbl_8030EDE0},
-    {3, 2, lbl_8030EE70},
-    {3, 4, lbl_8030EE94},
-    {3, 5, lbl_8030EEB8},
-    {3, 6, lbl_8030EEDC},
-    {3, 10, lbl_8030EF00},
-    {2, 11, lbl_8030EF24},
+    {3, 1, "               I/O TEST         "},
+    {3, 2, "            I/F INITIALIZE      "},
+    {3, 4, "         STEERING               "},
+    {3, 5, "         GAS                    "},
+    {3, 6, "         BRAKE                  "},
+    {3, 10, "      KEEP HANDLEBAR CENTER AND "},
+    {2, 11, "PRESS SERVICE BUTTON TO STORE THE RESULT"},
     {0, 0, 0},
 };
 void *g_switchTestMenuItems[45] = {
     (void *)0x3,
     (void *)0x1,
-    (void *)&lbl_8030EDE0,
+    (void *)"               I/O TEST         ",
     (void *)0x3,
     (void *)0x2,
-    (void *)&lbl_8030EF50,
+    (void *)"              SWITCH TEST       ",
     (void *)0x3,
     (void *)0x3,
-    (void *)&lbl_8030EF74,
+    (void *)"               [ON:   ]         ",
     (void *)0x3,
     (void *)0x5,
-    (void *)&lbl_8030ED50,
+    (void *)"COIN                            ",
     (void *)0x3,
     (void *)0x6,
-    (void *)&lbl_8030EF98,
+    (void *)"SERVICE                         ",
     (void *)0x3,
     (void *)0x7,
-    (void *)&lbl_8030EFBC,
+    (void *)"TEST                            ",
     (void *)0x3,
     (void *)0x8,
-    (void *)&lbl_8030EFE0,
+    (void *)"STEERING                        ",
     (void *)0x3,
     (void *)0x9,
-    (void *)&lbl_8030F004,
+    (void *)"GAS                             ",
     (void *)0x3,
     (void *)0xA,
-    (void *)&lbl_8030F028,
+    (void *)"BRAKE                           ",
     (void *)0x3,
     (void *)0xB,
-    (void *)&lbl_8030ED74,
+    (void *)"ITEM BUTTON                     ",
     (void *)0x3,
     (void *)0xC,
-    (void *)&lbl_8030F04C,
+    (void *)"CANCEL BUTTON                   ",
     (void *)0x3,
     (void *)0x10,
-    (void *)&lbl_8030F070,
+    (void *)"      HOLD SERVICE BUTTON ON AND",
     (void *)0x3,
     (void *)0x11,
-    (void *)&lbl_8030F094,
+    (void *)"          PRESS TEST BUTTON     ",
     (void *)0x3,
     (void *)0x12,
-    (void *)&lbl_8030F0B8,
+    (void *)"               TO EXIT          ",
     (void *)0x0,
     (void *)0x0,
     (void *)0x0
 };
 struct MenuItem g_lampTestIndivItems[8] = {
-    {3, 1, lbl_8030EDE0},
-    {3, 2, lbl_8030F0DC},
-    {3, 5, lbl_8030ED74},
-    {3, 6, lbl_8030F04C},
-    {3, 8, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               I/O TEST         "},
+    {3, 2, "               LAMP TEST        "},
+    {3, 5, "ITEM BUTTON                     "},
+    {3, 6, "CANCEL BUTTON                   "},
+    {3, 8, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_cameraTestItems[6] = {
-    {3, 1, lbl_8030F100},
-    {3, 2, lbl_8030F114},
-    {3, 12, lbl_8030F128},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "I/O TEST         "},
+    {3, 2, "CAMERA CHECK       "},
+    {3, 12, "  TAKE A PHOTO AND RELEASE:ITEM BUTTON"},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_lampTestItems[9] = {
-    {3, 1, lbl_8030F150},
-    {3, 3, lbl_8030F174},
-    {3, 4, lbl_8030F198},
-    {3, 5, lbl_8030F1BC},
-    {3, 6, lbl_8030F1E0},
-    {3, 8, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "              MONITOR TEST      "},
+    {3, 3, "GRADATION PATTERN               "},
+    {3, 4, "CROSSHATCH PATTERN              "},
+    {3, 5, "VIEW ANGLE ADJUST               "},
+    {3, 6, "FULL WHITE                      "},
+    {3, 8, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_speakerTestItems[13] = {
-    {3, 1, lbl_8030F204},
-    {3, 2, lbl_8030EC78},
-    {3, 4, lbl_8030F228},
-    {3, 5, lbl_8030F24C},
-    {3, 6, lbl_8030ECE4},
-    {3, 7, lbl_8030ECE4},
-    {3, 8, lbl_8030ECE4},
-    {3, 9, lbl_8030ECE4},
-    {3, 11, lbl_8030ECE4},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "             SOUND SETTING      "},
+    {3, 2, "           [DEFAULT IN      ]   "},
+    {3, 4, "          GAME    (0- 15)       "},
+    {3, 5, "          ATTRACT (0- 15)       "},
+    {3, 6, "                                "},
+    {3, 7, "                                "},
+    {3, 8, "                                "},
+    {3, 9, "                                "},
+    {3, 11, "                                "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_cardRwTopItems[30] = {
-    {3, 1, lbl_8030F270},
-    {3, 3, lbl_8030F294},
-    {3, 4, lbl_8030F2B8},
-    {3, 5, lbl_8030F2DC},
-    {3, 6, lbl_8030F300},
-    {3, 7, lbl_8030F324},
-    {3, 8, lbl_8030F348},
-    {3, 9, lbl_8030F36C},
-    {3, 10, lbl_8030F390},
-    {3, 11, lbl_8030F3B4},
-    {3, 13, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 3, "CLEANING                        "},
+    {3, 4, "READ/WRITE TEST                 "},
+    {3, 5, "CARD DISPENSER TEST             "},
+    {3, 6, "PRINT TEST                      "},
+    {3, 7, "CHECK CARD DATA                 "},
+    {3, 8, "TRANSFER CARD DATA              "},
+    {3, 9, "RESTORE CARD DATA               "},
+    {3, 10, "RESTORE CARD PRINT              "},
+    {3, 11, "INITIALIZE                      "},
+    {3, 13, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 1, lbl_8030F270},
-    {3, 3, lbl_8030F294},
-    {3, 4, lbl_8030F2B8},
-    {3, 5, lbl_8030F2DC},
-    {3, 6, lbl_8030F300},
-    {3, 7, lbl_8030F324},
-    {3, 8, lbl_8030F348},
-    {3, 9, lbl_8030F36C},
-    {3, 10, lbl_8030F390},
-    {3, 11, lbl_8030F3B4},
-    {3, 12, lbl_8030F3D8},
-    {3, 13, lbl_8030F3FC},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 3, "CLEANING                        "},
+    {3, 4, "READ/WRITE TEST                 "},
+    {3, 5, "CARD DISPENSER TEST             "},
+    {3, 6, "PRINT TEST                      "},
+    {3, 7, "CHECK CARD DATA                 "},
+    {3, 8, "TRANSFER CARD DATA              "},
+    {3, 9, "RESTORE CARD DATA               "},
+    {3, 10, "RESTORE CARD PRINT              "},
+    {3, 11, "INITIALIZE                      "},
+    {3, 12, "RENEW                           "},
+    {3, 13, "DEBUG CARD                      "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_cleaningTestItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F420},
-    {3, 3, lbl_8030F444},
-    {3, 5, lbl_8030F468},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "               CLEANING         "},
+    {3, 3, "    RPS:                        "},
+    {3, 5, "CLEANING START                  "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_readWriteTestItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F48C},
-    {3, 3, lbl_8030F444},
-    {3, 5, lbl_8030F4B0},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "            READ/WRITE TEST     "},
+    {3, 3, "    RPS:                        "},
+    {3, 5, "TEST START                      "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_dispenseTestItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F4D4},
-    {3, 3, lbl_8030F444},
-    {3, 5, lbl_8030F4B0},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "          CARD DISPENSER TEST   "},
+    {3, 3, "    RPS:                        "},
+    {3, 5, "TEST START                      "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_printTestItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F4F8},
-    {3, 3, lbl_8030F444},
-    {3, 5, lbl_8030F51C},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "              PRINT TEST        "},
+    {3, 3, "    RPS:                        "},
+    {3, 5, "PRINT START                     "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_cardDataCheckItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F540},
-    {3, 3, lbl_8030F444},
-    {3, 5, lbl_8030F564},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "            CHECK CARD DATA     "},
+    {3, 3, "    RPS:                        "},
+    {3, 5, "CHECK START                     "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_cardDataTransferItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F588},
-    {3, 3, lbl_8030F444},
-    {3, 7, lbl_8030F5AC},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "          TRANSFER CARD DATA    "},
+    {3, 3, "    RPS:                        "},
+    {3, 7, "TRANSFER START                  "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_dataRepairItems[9] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F5D0},
-    {3, 3, lbl_8030F444},
-    {3, 4, lbl_8030F5F4},
-    {3, 5, lbl_8030F618},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "           RESTORE CARD DATA    "},
+    {3, 3, "    RPS:                        "},
+    {3, 4, " BACK UP DATA:                  "},
+    {3, 5, "RESTORE START                   "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_reprintItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F63C},
-    {3, 3, lbl_8030F444},
-    {3, 5, lbl_8030F618},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "          RESTORE CARD PRINT    "},
+    {3, 3, "    RPS:                        "},
+    {3, 5, "RESTORE START                   "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_cardRwInitItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F660},
-    {3, 3, lbl_8030F444},
-    {3, 5, lbl_8030F684},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "              INITIALIZE        "},
+    {3, 3, "    RPS:                        "},
+    {3, 5, "INITIALIZE START                "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_renewItems[8] = {
-    {3, 1, lbl_8030F270},
-    {3, 2, lbl_8030F6A8},
-    {3, 3, lbl_8030F444},
-    {3, 7, lbl_8030F6CC},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "               CARD TEST        "},
+    {3, 2, "                 RENEW          "},
+    {3, 3, "    RPS:                        "},
+    {3, 7, "RENEW START                     "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_cabinetSettingItems[8] = {
-    {3, 1, lbl_8030F6F0},
-    {3, 2, lbl_8030EC78},
-    {3, 4, lbl_8030F714},
-    {3, 5, lbl_8030F738},
-    {3, 15, lbl_8030EBE8},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "           CARD COST SETTING    "},
+    {3, 2, "           [DEFAULT IN      ]   "},
+    {3, 4, "  BUY A CARD          FREE      "},
+    {3, 5, "  RENEW A CARD        FREE      "},
+    {3, 15, "EXIT                            "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_clockSettingItems[5] = {
-    {3, 1, lbl_8030F75C},
-    {3, 3, lbl_8030F780},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "             CLOSE SETTING      "},
+    {3, 3, "  CLOCK                         "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_operationTimeItems[13] = {
-    {3, 0, lbl_8030F7A4},
-    {3, 2, lbl_8030F7C8},
-    {3, 3, lbl_8030F7EC},
-    {3, 4, lbl_8030F810},
-    {3, 5, lbl_8030F834},
-    {3, 6, lbl_8030F858},
-    {3, 7, lbl_8030F87C},
-    {3, 8, lbl_8030F8A0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [1/7]    "},
+    {3, 2, "POWER ON TIME                   "},
+    {3, 3, "TOTAL PLAY TIME                 "},
+    {3, 4, "AVE. PLAY TIME                  "},
+    {3, 5, "PLAY/ON RATIO                   "},
+    {3, 6, "PLAY COUNT                      "},
+    {3, 7, "TOTAL COIN                      "},
+    {3, 8, "TOTAL SERVICE                   "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_bookkeepingCardItems[20] = {
-    {3, 0, lbl_8030F8E8},
-    {3, 2, lbl_8030F90C},
-    {3, 3, lbl_8030F930},
-    {3, 4, lbl_8030F954},
-    {3, 5, lbl_8030F978},
-    {3, 6, lbl_8030F99C},
-    {2, 7, lbl_8030F9C0},
-    {3, 8, lbl_8030F9E4},
-    {3, 9, lbl_8030FA08},
-    {3, 10, lbl_8030FA2C},
-    {3, 11, lbl_8030FA50},
-    {3, 12, lbl_8030FA74},
-    {3, 13, lbl_8030FA98},
-    {3, 14, lbl_8030FABC},
-    {3, 15, lbl_8030FAE0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [2/7]    "},
+    {3, 2, "CARD PLAY COUNT                 "},
+    {3, 3, "CARD PLAY RATIO                 "},
+    {3, 4, "CARD OUT COUNT                  "},
+    {3, 5, "CARD OUT RATIO                  "},
+    {3, 6, "REWRITE CARD COUNT              "},
+    {2, 7, "MODE RATIO                      "},
+    {3, 8, "GRAND PRIX   50cc               "},
+    {3, 9, "GRAND PRIX  100cc               "},
+    {3, 10, "GRAND PRIX  150cc               "},
+    {3, 11, "VERSUS       50cc               "},
+    {3, 12, "VERSUS      100cc               "},
+    {3, 13, "VERSUS      150cc               "},
+    {3, 14, "TIME ATTACK 100cc               "},
+    {3, 15, "TIME ATTACK 150cc               "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_bookkeepingCardItemsV2[15] = {
-    {3, 0, lbl_8030F8E8},
-    {2, 2, lbl_8030F9C0},
-    {3, 3, lbl_8030F9E4},
-    {3, 4, lbl_8030FA08},
-    {3, 5, lbl_8030FA2C},
-    {3, 6, lbl_8030FA50},
-    {3, 7, lbl_8030FA74},
-    {3, 8, lbl_8030FA98},
-    {3, 9, lbl_8030FABC},
-    {3, 10, lbl_8030FAE0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [2/7]    "},
+    {2, 2, "MODE RATIO                      "},
+    {3, 3, "GRAND PRIX   50cc               "},
+    {3, 4, "GRAND PRIX  100cc               "},
+    {3, 5, "GRAND PRIX  150cc               "},
+    {3, 6, "VERSUS       50cc               "},
+    {3, 7, "VERSUS      100cc               "},
+    {3, 8, "VERSUS      150cc               "},
+    {3, 9, "TIME ATTACK 100cc               "},
+    {3, 10, "TIME ATTACK 150cc               "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_bookkeepingGpItems[15] = {
-    {3, 0, lbl_8030FB04},
-    {3, 1, lbl_8030FB28},
-    {3, 3, lbl_8030F858},
-    {3, 4, lbl_8030F930},
-    {3, 6, lbl_8030FB4C},
-    {3, 7, lbl_8030FB70},
-    {3, 8, lbl_8030FB94},
-    {3, 10, lbl_8030FBB8},
-    {3, 11, lbl_8030FBDC},
-    {3, 12, lbl_8030FC00},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [3/7]    "},
+    {3, 1, "           *GRAND PRIX MODE*    "},
+    {3, 3, "PLAY COUNT                      "},
+    {3, 4, "CARD PLAY RATIO                 "},
+    {3, 6, "NO 50cc  CUP COMPLETE COUNT     "},
+    {3, 7, "NO 100cc CUP COMPLETE COUNT     "},
+    {3, 8, "NO 150cc CUP COMPLETE COUNT     "},
+    {3, 10, "SP 50cc  CUP COMPLETE COUNT     "},
+    {3, 11, "SP 100cc CUP COMPLETE COUNT     "},
+    {3, 12, "SP 150cc CUP COMPLETE COUNT     "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_bookkeepingGpItemsV2[120] = {
-    {3, 0, lbl_8030FB04},
-    {3, 1, lbl_8030FB28},
-    {3, 3, lbl_8030F858},
-    {3, 5, lbl_8030FB4C},
-    {3, 6, lbl_8030FB70},
-    {3, 7, lbl_8030FB94},
-    {3, 9, lbl_8030FBB8},
-    {3, 10, lbl_8030FBDC},
-    {3, 11, lbl_8030FC00},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [3/7]    "},
+    {3, 1, "           *GRAND PRIX MODE*    "},
+    {3, 3, "PLAY COUNT                      "},
+    {3, 5, "NO 50cc  CUP COMPLETE COUNT     "},
+    {3, 6, "NO 100cc CUP COMPLETE COUNT     "},
+    {3, 7, "NO 150cc CUP COMPLETE COUNT     "},
+    {3, 9, "SP 50cc  CUP COMPLETE COUNT     "},
+    {3, 10, "SP 100cc CUP COMPLETE COUNT     "},
+    {3, 11, "SP 150cc CUP COMPLETE COUNT     "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 0, lbl_8030FC24},
-    {3, 1, lbl_8030FC48},
-    {3, 3, lbl_8030F858},
-    {3, 4, lbl_8030FC6C},
-    {3, 7, lbl_8030FC90},
-    {3, 8, lbl_8030FCB4},
-    {3, 9, lbl_8030FCD8},
-    {3, 10, lbl_8030FCFC},
-    {3, 11, lbl_8030FD20},
-    {3, 12, lbl_8030FD44},
-    {3, 13, lbl_8030FD68},
-    {3, 14, lbl_8030FD8C},
-    {3, 15, lbl_8030FDB0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [4/7]    "},
+    {3, 1, "             *VERSUS MODE*      "},
+    {3, 3, "PLAY COUNT                      "},
+    {3, 4, "CARD  PLAY RATIO                "},
+    {3, 7, "COURSE RATIO  S, L, SR, LR      "},
+    {3, 8, " [YS]                           "},
+    {3, 9, " [MS]                           "},
+    {3, 10, " [SS]                           "},
+    {3, 11, " [DS]                           "},
+    {3, 12, " [WS]                           "},
+    {3, 13, " [PS]                           "},
+    {3, 14, " [KS]                           "},
+    {3, 15, " [RS]                           "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 0, lbl_8030FC24},
-    {3, 1, lbl_8030FC48},
-    {3, 3, lbl_8030F858},
-    {3, 4, lbl_8030FC6C},
-    {3, 7, lbl_8030FC90},
-    {3, 8, lbl_8030FCB4},
-    {3, 9, lbl_8030FCD8},
-    {3, 10, lbl_8030FCFC},
-    {3, 11, lbl_8030FD20},
-    {3, 12, lbl_8030FD44},
-    {3, 13, lbl_8030FD68},
-    {3, 14, lbl_8030FDD4},
-    {3, 15, lbl_8030FDB0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [4/7]    "},
+    {3, 1, "             *VERSUS MODE*      "},
+    {3, 3, "PLAY COUNT                      "},
+    {3, 4, "CARD  PLAY RATIO                "},
+    {3, 7, "COURSE RATIO  S, L, SR, LR      "},
+    {3, 8, " [YS]                           "},
+    {3, 9, " [MS]                           "},
+    {3, 10, " [SS]                           "},
+    {3, 11, " [DS]                           "},
+    {3, 12, " [WS]                           "},
+    {3, 13, " [PS]                           "},
+    {3, 14, " [BS]                           "},
+    {3, 15, " [RS]                           "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 0, lbl_8030FC24},
-    {3, 1, lbl_8030FC48},
-    {3, 3, lbl_8030F858},
-    {3, 5, lbl_8030FC90},
-    {3, 6, lbl_8030FCB4},
-    {3, 7, lbl_8030FCD8},
-    {3, 8, lbl_8030FCFC},
-    {3, 9, lbl_8030FD20},
-    {3, 10, lbl_8030FD44},
-    {3, 11, lbl_8030FD68},
-    {3, 12, lbl_8030FDD4},
-    {3, 13, lbl_8030FDB0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [4/7]    "},
+    {3, 1, "             *VERSUS MODE*      "},
+    {3, 3, "PLAY COUNT                      "},
+    {3, 5, "COURSE RATIO  S, L, SR, LR      "},
+    {3, 6, " [YS]                           "},
+    {3, 7, " [MS]                           "},
+    {3, 8, " [SS]                           "},
+    {3, 9, " [DS]                           "},
+    {3, 10, " [WS]                           "},
+    {3, 11, " [PS]                           "},
+    {3, 12, " [BS]                           "},
+    {3, 13, " [RS]                           "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 0, lbl_8030FDF8},
-    {3, 1, lbl_8030FE1C},
-    {3, 3, lbl_8030F858},
-    {3, 4, lbl_8030F930},
-    {3, 6, lbl_8030FC90},
-    {3, 7, lbl_8030FCB4},
-    {3, 8, lbl_8030FCD8},
-    {3, 9, lbl_8030FCFC},
-    {3, 10, lbl_8030FD20},
-    {3, 11, lbl_8030FD44},
-    {3, 12, lbl_8030FD68},
-    {3, 13, lbl_8030FD8C},
-    {3, 14, lbl_8030FDB0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [5/7]    "},
+    {3, 1, "          *TIME ATTACK MODE*    "},
+    {3, 3, "PLAY COUNT                      "},
+    {3, 4, "CARD PLAY RATIO                 "},
+    {3, 6, "COURSE RATIO  S, L, SR, LR      "},
+    {3, 7, " [YS]                           "},
+    {3, 8, " [MS]                           "},
+    {3, 9, " [SS]                           "},
+    {3, 10, " [DS]                           "},
+    {3, 11, " [WS]                           "},
+    {3, 12, " [PS]                           "},
+    {3, 13, " [KS]                           "},
+    {3, 14, " [RS]                           "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 0, lbl_8030FDF8},
-    {3, 1, lbl_8030FE1C},
-    {3, 3, lbl_8030F858},
-    {3, 4, lbl_8030F930},
-    {3, 6, lbl_8030FC90},
-    {3, 7, lbl_8030FCB4},
-    {3, 8, lbl_8030FCD8},
-    {3, 9, lbl_8030FCFC},
-    {3, 10, lbl_8030FD20},
-    {3, 11, lbl_8030FD44},
-    {3, 12, lbl_8030FD68},
-    {3, 13, lbl_8030FDD4},
-    {3, 14, lbl_8030FDB0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [5/7]    "},
+    {3, 1, "          *TIME ATTACK MODE*    "},
+    {3, 3, "PLAY COUNT                      "},
+    {3, 4, "CARD PLAY RATIO                 "},
+    {3, 6, "COURSE RATIO  S, L, SR, LR      "},
+    {3, 7, " [YS]                           "},
+    {3, 8, " [MS]                           "},
+    {3, 9, " [SS]                           "},
+    {3, 10, " [DS]                           "},
+    {3, 11, " [WS]                           "},
+    {3, 12, " [PS]                           "},
+    {3, 13, " [BS]                           "},
+    {3, 14, " [RS]                           "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 0, lbl_8030FDF8},
-    {3, 1, lbl_8030FE1C},
-    {3, 3, lbl_8030F858},
-    {3, 5, lbl_8030FC90},
-    {3, 6, lbl_8030FCB4},
-    {3, 7, lbl_8030FCD8},
-    {3, 8, lbl_8030FCFC},
-    {3, 9, lbl_8030FD20},
-    {3, 10, lbl_8030FD44},
-    {3, 11, lbl_8030FD68},
-    {3, 12, lbl_8030FDD4},
-    {3, 13, lbl_8030FDB0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [5/7]    "},
+    {3, 1, "          *TIME ATTACK MODE*    "},
+    {3, 3, "PLAY COUNT                      "},
+    {3, 5, "COURSE RATIO  S, L, SR, LR      "},
+    {3, 6, " [YS]                           "},
+    {3, 7, " [MS]                           "},
+    {3, 8, " [SS]                           "},
+    {3, 9, " [DS]                           "},
+    {3, 10, " [WS]                           "},
+    {3, 11, " [PS]                           "},
+    {3, 12, " [BS]                           "},
+    {3, 13, " [RS]                           "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_bookkeepingStaffGhostItems[16] = {
-    {3, 0, lbl_8030FE40},
-    {3, 1, lbl_8030FE1C},
-    {3, 3, lbl_8030FE64},
-    {3, 4, lbl_8030FCB4},
-    {3, 5, lbl_8030FCD8},
-    {3, 6, lbl_8030FCFC},
-    {3, 7, lbl_8030FD20},
-    {3, 8, lbl_8030FD44},
-    {3, 9, lbl_8030FD68},
-    {3, 10, lbl_8030FD8C},
-    {3, 11, lbl_8030FDB0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [6/7]    "},
+    {3, 1, "          *TIME ATTACK MODE*    "},
+    {3, 3, "STAFF GHOST PLAY NUMBER  S, L, SR, LR"},
+    {3, 4, " [YS]                           "},
+    {3, 5, " [MS]                           "},
+    {3, 6, " [SS]                           "},
+    {3, 7, " [DS]                           "},
+    {3, 8, " [WS]                           "},
+    {3, 9, " [PS]                           "},
+    {3, 10, " [KS]                           "},
+    {3, 11, " [RS]                           "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct MenuItem g_bookkeepingStaffGhostItemsV1[58] = {
-    {3, 0, lbl_8030FE40},
-    {3, 1, lbl_8030FE1C},
-    {3, 3, lbl_8030FE64},
-    {3, 4, lbl_8030FCB4},
-    {3, 5, lbl_8030FCD8},
-    {3, 6, lbl_8030FCFC},
-    {3, 7, lbl_8030FD20},
-    {3, 8, lbl_8030FD44},
-    {3, 9, lbl_8030FD68},
-    {3, 10, lbl_8030FDD4},
-    {3, 11, lbl_8030FDB0},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 18, lbl_8030EC0C},
-    {3, 19, lbl_8030EC30},
+    {3, 0, "           BOOKKEEPING [6/7]    "},
+    {3, 1, "          *TIME ATTACK MODE*    "},
+    {3, 3, "STAFF GHOST PLAY NUMBER  S, L, SR, LR"},
+    {3, 4, " [YS]                           "},
+    {3, 5, " [MS]                           "},
+    {3, 6, " [SS]                           "},
+    {3, 7, " [DS]                           "},
+    {3, 8, " [WS]                           "},
+    {3, 9, " [PS]                           "},
+    {3, 10, " [BS]                           "},
+    {3, 11, " [RS]                           "},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 18, "      SELECT WITH SERVICE BUTTON"},
+    {3, 19, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
-    {3, 0, lbl_8030FE8C},
-    {1, 2, lbl_8030FEB0},
-    {2, 4, lbl_8030FED4},
-    {4, 5, lbl_8030FEF8},
-    {4, 6, lbl_8030FF1C},
-    {4, 7, lbl_8030FF40},
+    {3, 0, "           BOOKKEEPING [7/7]    "},
+    {1, 2, "CHARACTER                       "},
+    {2, 4, "CARD BUYING                     "},
+    {4, 5, "MA        LU        PE        KO"},
+    {4, 6, "KP        WA        DK        YO"},
+    {4, 7, "PC        MS        AK        MC"},
     {4, 8, lbl_806D2CF4},
-    {2, 9, lbl_8030FF64},
-    {4, 10, lbl_8030FEF8},
-    {4, 11, lbl_8030FF1C},
-    {4, 12, lbl_8030FF40},
+    {2, 9, "NON CARD PLAY                   "},
+    {4, 10, "MA        LU        PE        KO"},
+    {4, 11, "KP        WA        DK        YO"},
+    {4, 12, "PC        MS        AK        MC"},
     {4, 13, lbl_806D2CF4},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 19, lbl_8030F094},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
-    {3, 0, lbl_8030FE8C},
-    {1, 2, lbl_8030FEB0},
-    {2, 4, lbl_8030FED4},
-    {4, 5, lbl_8030FF88},
-    {4, 6, lbl_8030FFAC},
-    {4, 7, lbl_8030FFD0},
+    {3, 0, "           BOOKKEEPING [7/7]    "},
+    {1, 2, "CHARACTER                       "},
+    {2, 4, "CARD BUYING                     "},
+    {4, 5, "MA        LU        PE        BO"},
+    {4, 6, "TO        WA        DK        YO"},
+    {4, 7, "PC        MS        BL        MC"},
     {4, 8, lbl_806D2CF4},
-    {2, 9, lbl_8030FF64},
-    {4, 10, lbl_8030FF88},
-    {4, 11, lbl_8030FFAC},
-    {4, 12, lbl_8030FFD0},
+    {2, 9, "NON CARD PLAY                   "},
+    {4, 10, "MA        LU        PE        BO"},
+    {4, 11, "TO        WA        DK        YO"},
+    {4, 12, "PC        MS        BL        MC"},
     {4, 13, lbl_806D2CF4},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 19, lbl_8030F094},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
-    {3, 0, lbl_8030FE8C},
-    {1, 2, lbl_8030FEB0},
-    {4, 4, lbl_8030FF88},
-    {4, 5, lbl_8030FFAC},
-    {4, 6, lbl_8030FFD0},
+    {3, 0, "           BOOKKEEPING [7/7]    "},
+    {1, 2, "CHARACTER                       "},
+    {4, 4, "MA        LU        PE        BO"},
+    {4, 5, "TO        WA        DK        YO"},
+    {4, 6, "PC        MS        BL        MC"},
     {4, 7, lbl_806D2CF4},
-    {3, 16, lbl_8030F8C4},
-    {3, 17, lbl_8030EBE8},
-    {3, 19, lbl_8030F094},
+    {3, 16, "NEXT PAGE                       "},
+    {3, 17, "EXIT                            "},
+    {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
 };
 struct MenuItem g_systemInfoItems[7] = {
-    {3, 1, lbl_8030FFF4},
-    {3, 3, lbl_80310018},
-    {3, 4, lbl_8031003C},
-    {3, 6, lbl_80310060},
-    {3, 17, lbl_8030EBE8},
-    {3, 19, lbl_8030F094},
+    {3, 1, "                OTHERS          "},
+    {3, 3, "CLOCK                           "},
+    {3, 4, "VER                             "},
+    {3, 6, "LANGUAGE                        "},
+    {3, 17, "EXIT                            "},
+    {3, 19, "          PRESS TEST BUTTON     "},
     {0, 0, 0},
 };
 struct MenuItem g_backupInitItems[4] = {
-    {3, 1, CardCreate_Page_rodata_80310084},
-    {3, 17, lbl_8030EC0C},
-    {3, 18, lbl_8030EC30},
+    {3, 1, "              DATA CLEAR        "},
+    {3, 17, "      SELECT WITH SERVICE BUTTON"},
+    {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
 struct RenewStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
@@ -1481,6 +1011,24 @@ struct RenewStep g_renewSteps[16] = {
 };
 C_REGION_END
 
+/* After the menu tables: the local-initialiser templates and the RTTI
+ * names, then the code strings. */
+/* Day and model-variant names the clock and system pages copy into locals
+ * (the local initialisers' templates). */
+static const char *const kClockDayNames[7] = {
+    lbl_806D2D18, lbl_806D2D1C, lbl_806D2D20, lbl_806D2D24,
+    lbl_806D2D28, lbl_806D2D2C, lbl_806D2D30
+};
+static const char *const kSystemDayNames[7] = {
+    lbl_806D2D18, lbl_806D2D1C, lbl_806D2D20, lbl_806D2D24,
+    lbl_806D2D28, lbl_806D2D2C, lbl_806D2D30
+};
+static const char *const kSystemVariantNames[3] = {
+    lbl_806D2D34, lbl_806D2D38, lbl_806D2D40
+};
+const char lbl_803100EC[] = "clTestMode";
+const char CardCreate_Page_rodata_803100F8[] = "clJobRunner";
+
 /* ==== game/CardRW_ErrorDisplay.c (0x80066350) ==== */
 #pragma cplusplus on
 
@@ -1495,16 +1043,15 @@ extern const char lbl_806D2D58[4];
 unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
                                   unsigned char retry, unsigned char recover)
 {
-    const char *strings = lbl_8030E598;
     int error = self->error;
     if (error == 1) return 0;
     if (self->text == 0) return 1;
     if (error == 101) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D48);
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1b6c);
+            DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W LINK ERROR");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
@@ -1512,9 +1059,9 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
     if (error == 102) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D4C);
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1b9c);
+            DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W DATA WRITE ERROR");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
@@ -1522,9 +1069,9 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
     if (error == 104 || error == 100) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D50);
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1bb8);
+            DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W CARD JAM ERROR");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
@@ -1532,9 +1079,9 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
     if (error == 105) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D54);
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1bd0);
+            DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W PRINTER ERROR");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
@@ -1542,72 +1089,72 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
     if (error == 106) {
         if (draw) {
             DrawText(self->text, 84, 192, 7, 1.0f, lbl_806D2D58);
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1be8);
+            DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W SYSTEM ERROR");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
     }
     if (error == 2) {
         if (draw) {
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c00);
+            DrawText(self->text, 84, 216, 7, 1.0f, "CARD R/W CARD EMPTY");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
     }
     if (error == 6) {
         if (draw) {
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c14);
+            DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : NO CARD");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
     }
     if (error == 7) {
         if (draw) {
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c24);
+            DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : IN CARD");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
     }
     if (retry && error == 103) {
         if (draw) {
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c34);
+            DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : THIS CARD CAN NOT BE USED");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1c58);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE TAKE CARD");
             }
         }
         return 1;
     }
     if (retry && error == 5) {
         if (draw) {
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c34);
+            DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : THIS CARD CAN NOT BE USED");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1c58);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE TAKE CARD");
             }
         }
         return 1;
     }
     if (retry && recover && error == 4) {
         if (draw) {
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c34);
+            DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : THIS CARD CAN NOT BE USED");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1c58);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE TAKE CARD");
             }
         }
         return 1;
     }
     if (error == 255) {
         if (draw) {
-            DrawText(self->text, 84, 216, 7, 1.0f, strings + 0x1c6c);
+            DrawText(self->text, 84, 216, 7, 1.0f, "ERROR : ???");
             if (self->blink <= 30) {
-                DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x1b80);
+                DrawText(self->text, 84, 264, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
             }
         }
         return 1;
@@ -1616,6 +1163,11 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw,
 }
 }
 #pragma cplusplus off
+
+/* The card R/W status line of the card pages. Its pool slot comes right
+ * after CardRW_ErrorDisplay's messages, ahead of every page that prints it:
+ * the first user was probably a routine of this file that is not linked. */
+static const char sCardRwStatusFormat[] = "   %02d   %02d   %02d";
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
 C_REGION_BEGIN
@@ -1807,7 +1359,6 @@ void *BootStateStruct_Get(void);
 
 extern "C"int SystemInfo_UI(TestPage *self, int phase, int arg)
 {
-const char *pool = lbl_8030E598;
 DayNames days;
 VariantNames variants;
 OSCalendarTime t;
@@ -1820,19 +1371,19 @@ self->next = 0;
 if (phase == 2) {
 TestPage_DrawItems(self, g_systemInfoItems, 4);
 if (self->text != 0) {
-days = *(DayNames *)(pool + 0x1B2C);
-variants = *(VariantNames *)(pool + 0x1B48);
+days = *(const DayNames *)kSystemDayNames;
+variants = *(const VariantNames *)kSystemVariantNames;
 boot = BootStateStruct_Get();
 OSTicksToCalendarTime(OSGetTime(), &t);
-DrawText(self->text, 0xB6, 0x48, 7, 1.0f, pool + 0x1C90, t.year, t.mon + 1, t.mday,
+DrawText(self->text, 0xB6, 0x48, 7, 1.0f, "%04d/%02d/%02d  %s  %02d:%02d:%02d", t.year, t.mon + 1, t.mday,
 days.name[t.wday], t.hour, t.min, t.sec);
 if (boot != 0) {
 if (self->variant == 0) {
-DrawText(self->text, 0xB6, 0x60, 7, 1.0f, pool + 0x1CB4);
+DrawText(self->text, 0xB6, 0x60, 7, 1.0f, "MK2100-1-NA-MPR0-A36");
 } else if (self->variant == 1) {
-DrawText(self->text, 0xB6, 0x60, 7, 1.0f, pool + 0x1CCC);
+DrawText(self->text, 0xB6, 0x60, 7, 1.0f, "MK2100-4-NA-MPR0-A36");
 } else {
-DrawText(self->text, 0xB6, 0x60, 7, 1.0f, pool + 0x1CE4);
+DrawText(self->text, 0xB6, 0x60, 7, 1.0f, "MK2100-3-NA-MPR0-A36");
 }
 DrawText(self->text, 0xB6, 0x78, 7, 1.0f, lbl_806D2D5C, g_buildDate, g_buildTime);
 }
@@ -1861,7 +1412,6 @@ void Backup_PublishShadowCopy_Inline(void);
 
 extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg)
 {
-const char *pool = lbl_8030E598;
 InputPlayer *pl;
 if (phase == 0) {
 self->cursor = 3;
@@ -1919,71 +1469,71 @@ if (self->text != 0) {
 if (self->cursor == 0) {
 if (self->sub == 0) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x48, 7, 1.0f, pool + 0x1CFC);
+DrawText(self->text, 0x2A, 0x48, 7, 1.0f, "HI-SCORE INITIALIZE");
 }
 } else if (self->sub == 1) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x48, 7, 1.0f, pool + 0x1D10);
+DrawText(self->text, 0x2A, 0x48, 7, 1.0f, "HI-SCORE INITIALIZE?  NO");
 } else {
-DrawText(self->text, 0x2A, 0x48, 7, 1.0f, pool + 0x1D2C);
+DrawText(self->text, 0x2A, 0x48, 7, 1.0f, "HI-SCORE INITIALIZE?");
 }
 } else if (self->sub == 2) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x48, 7, 1.0f, pool + 0x1D44);
+DrawText(self->text, 0x2A, 0x48, 7, 1.0f, "HI-SCORE INITIALIZE?  YES");
 } else {
-DrawText(self->text, 0x2A, 0x48, 7, 1.0f, pool + 0x1D2C);
+DrawText(self->text, 0x2A, 0x48, 7, 1.0f, "HI-SCORE INITIALIZE?");
 }
 } else {
-DrawText(self->text, 0x2A, 0x48, 7, 1.0f, pool + 0x1D60);
+DrawText(self->text, 0x2A, 0x48, 7, 1.0f, "HI-SCORE INITIALIZE   COMPLETE!");
 }
 } else {
-DrawText(self->text, 0x2A, 0x48, 7, 1.0f, pool + 0x1CFC);
+DrawText(self->text, 0x2A, 0x48, 7, 1.0f, "HI-SCORE INITIALIZE");
 }
 if (self->cursor == 1) {
 if (self->sub == 0) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x78, 7, 1.0f, pool + 0x1D80);
+DrawText(self->text, 0x2A, 0x78, 7, 1.0f, "BOOKKEEPING INITIALIZE");
 }
 } else if (self->sub == 1) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x78, 7, 1.0f, pool + 0x1D98);
+DrawText(self->text, 0x2A, 0x78, 7, 1.0f, "BOOKKEEPING INITIALIZE?  NO");
 } else {
-DrawText(self->text, 0x2A, 0x78, 7, 1.0f, pool + 0x1DB4);
+DrawText(self->text, 0x2A, 0x78, 7, 1.0f, "BOOKKEEPING INITIALIZE?");
 }
 } else if (self->sub == 2) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x78, 7, 1.0f, pool + 0x1DCC);
+DrawText(self->text, 0x2A, 0x78, 7, 1.0f, "BOOKKEEPING INITIALIZE?  YES");
 } else {
-DrawText(self->text, 0x2A, 0x78, 7, 1.0f, pool + 0x1DB4);
+DrawText(self->text, 0x2A, 0x78, 7, 1.0f, "BOOKKEEPING INITIALIZE?");
 }
 } else {
-DrawText(self->text, 0x2A, 0x78, 7, 1.0f, pool + 0x1DEC);
+DrawText(self->text, 0x2A, 0x78, 7, 1.0f, "BOOKKEEPING INITIALIZE   COMPLETE!");
 }
 } else {
-DrawText(self->text, 0x2A, 0x78, 7, 1.0f, pool + 0x1D80);
+DrawText(self->text, 0x2A, 0x78, 7, 1.0f, "BOOKKEEPING INITIALIZE");
 }
 if (self->cursor == 2) {
 if (self->sub == 0) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, pool + 0x1E10);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "BACKUP MEMORY INITIALIZE");
 }
 } else if (self->sub == 1) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, pool + 0x1E2C);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "BACKUP MEMORY INITIALIZE?  NO");
 } else {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, pool + 0x1E4C);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "BACKUP MEMORY INITIALIZE?");
 }
 } else if (self->sub == 2) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, pool + 0x1E68);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "BACKUP MEMORY INITIALIZE?  YES");
 } else {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, pool + 0x1E4C);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "BACKUP MEMORY INITIALIZE?");
 }
 } else {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, pool + 0x1E88);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "BACKUP MEMORY INITIALIZE   COMPLETE!");
 }
 } else {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, pool + 0x1E10);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "BACKUP MEMORY INITIALIZE");
 }
 if (self->cursor == 3) {
 if (self->blink <= 0x1E) {
@@ -2066,20 +1616,20 @@ if (self->variant == 0)
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x191C), self->cursor + 12);
 else
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x19DC), self->cursor + 12);
-DrawText(self->text, 98, 120, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * b0, lbl_806D2D74 * b1, lbl_806D2D74 * b2, lbl_806D2D74 * b3);
-DrawText(self->text, 98, 144, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * b4, lbl_806D2D74 * b5, lbl_806D2D74 * b6, lbl_806D2D74 * b7);
-DrawText(self->text, 98, 168, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * b8, lbl_806D2D74 * b9, lbl_806D2D74 * b10, lbl_806D2D74 * b11);
-DrawText(self->text, 98, 192, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * b12);
-DrawText(self->text, 98, 240, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a0, lbl_806D2D74 * a1, lbl_806D2D74 * a2, lbl_806D2D74 * a3);
-DrawText(self->text, 98, 264, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a4, lbl_806D2D74 * a5, lbl_806D2D74 * a6, lbl_806D2D74 * a7);
-DrawText(self->text, 98, 288, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a8, lbl_806D2D74 * a9, lbl_806D2D74 * a10, lbl_806D2D74 * a11);
-DrawText(self->text, 98, 312, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * a12);
+DrawText(self->text, 98, 120, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * b0, lbl_806D2D74 * b1, lbl_806D2D74 * b2, lbl_806D2D74 * b3);
+DrawText(self->text, 98, 144, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * b4, lbl_806D2D74 * b5, lbl_806D2D74 * b6, lbl_806D2D74 * b7);
+DrawText(self->text, 98, 168, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * b8, lbl_806D2D74 * b9, lbl_806D2D74 * b10, lbl_806D2D74 * b11);
+DrawText(self->text, 98, 192, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * b12);
+DrawText(self->text, 98, 240, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * a0, lbl_806D2D74 * a1, lbl_806D2D74 * a2, lbl_806D2D74 * a3);
+DrawText(self->text, 98, 264, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * a4, lbl_806D2D74 * a5, lbl_806D2D74 * a6, lbl_806D2D74 * a7);
+DrawText(self->text, 98, 288, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * a8, lbl_806D2D74 * a9, lbl_806D2D74 * a10, lbl_806D2D74 * a11);
+DrawText(self->text, 98, 312, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * a12);
 } else {
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x1A9C), self->cursor + 6);
-DrawText(self->text, 98, 96, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a0, lbl_806D2D74 * a1, lbl_806D2D74 * a2, lbl_806D2D74 * a3);
-DrawText(self->text, 98, 120, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a4, lbl_806D2D74 * a5, lbl_806D2D74 * a6, lbl_806D2D74 * a7);
-DrawText(self->text, 98, 144, 7, lbl_806D2D44, lbl_80310448, lbl_806D2D74 * a8, lbl_806D2D74 * a9, lbl_806D2D74 * a10, lbl_806D2D74 * a11);
-DrawText(self->text, 98, 168, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * a12);
+DrawText(self->text, 98, 96, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * a0, lbl_806D2D74 * a1, lbl_806D2D74 * a2, lbl_806D2D74 * a3);
+DrawText(self->text, 98, 120, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * a4, lbl_806D2D74 * a5, lbl_806D2D74 * a6, lbl_806D2D74 * a7);
+DrawText(self->text, 98, 144, 7, lbl_806D2D44, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", lbl_806D2D74 * a8, lbl_806D2D74 * a9, lbl_806D2D74 * a10, lbl_806D2D74 * a11);
+DrawText(self->text, 98, 168, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * a12);
 }
 }
 return 1;
@@ -2142,21 +1692,21 @@ DrawMenu(self, g_bookkeepingStaffGhostItems);
 } else {
 DrawMenu(self, g_bookkeepingStaffGhostItemsV1);
 }
-DrawText(self->text, 126, 96, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 96, 7, lbl_806D2D44, "%06d, %06d, %06d, %06d",
 s->ta[6][0].best, s->ta[6][1].best, s->ta[6][2].best, s->ta[6][3].best);
-DrawText(self->text, 126, 120, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 120, 7, lbl_806D2D44, "%06d, %06d, %06d, %06d",
 s->ta[0][0].best, s->ta[0][1].best, s->ta[0][2].best, s->ta[0][3].best);
-DrawText(self->text, 126, 144, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 144, 7, lbl_806D2D44, "%06d, %06d, %06d, %06d",
 s->ta[7][0].best, s->ta[7][1].best, s->ta[7][2].best, s->ta[7][3].best);
-DrawText(self->text, 126, 168, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 168, 7, lbl_806D2D44, "%06d, %06d, %06d, %06d",
 s->ta[1][0].best, s->ta[1][1].best, s->ta[1][2].best, s->ta[1][3].best);
-DrawText(self->text, 126, 192, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 192, 7, lbl_806D2D44, "%06d, %06d, %06d, %06d",
 s->ta[2][0].best, s->ta[2][1].best, s->ta[2][2].best, s->ta[2][3].best);
-DrawText(self->text, 126, 216, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 216, 7, lbl_806D2D44, "%06d, %06d, %06d, %06d",
 s->ta[3][0].best, s->ta[3][1].best, s->ta[3][2].best, s->ta[3][3].best);
-DrawText(self->text, 126, 240, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 240, 7, lbl_806D2D44, "%06d, %06d, %06d, %06d",
 s->ta[4][0].best, s->ta[4][1].best, s->ta[4][2].best, s->ta[4][3].best);
-DrawText(self->text, 126, 264, 7, lbl_806D2D44, lbl_80310484,
+DrawText(self->text, 126, 264, 7, lbl_806D2D44, "%06d, %06d, %06d, %06d",
 s->ta[5][0].best, s->ta[5][1].best, s->ta[5][2].best, s->ta[5][3].best);
 }
 return 1;
@@ -2243,21 +1793,21 @@ if (self->variant == 0)
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x1520), self->cursor + 13);
 else
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x15F8), self->cursor + 13);
-DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * ratio0);
+DrawText(self->text, 420, 96, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * ratio0);
 row = 7;
 } else {
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x16D0), self->cursor + 12);
 row = 6;
 }
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_806D2D80, (int)total);
-DrawText(self->text, 126, (row)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio25, lbl_806D2D74 * ratio26, lbl_806D2D74 * ratio27, lbl_806D2D74 * ratio28);
-DrawText(self->text, 126, (row + 1)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio1, lbl_806D2D74 * ratio2, lbl_806D2D74 * ratio3, lbl_806D2D74 * ratio4);
-DrawText(self->text, 126, (row + 2)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio29, lbl_806D2D74 * ratio30, lbl_806D2D74 * ratio31, lbl_806D2D74 * ratio32);
-DrawText(self->text, 126, (row + 3)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio5, lbl_806D2D74 * ratio6, lbl_806D2D74 * ratio7, lbl_806D2D74 * ratio8);
-DrawText(self->text, 126, (row + 4)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio9, lbl_806D2D74 * ratio10, lbl_806D2D74 * ratio11, lbl_806D2D74 * ratio12);
-DrawText(self->text, 126, (row + 5)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio13, lbl_806D2D74 * ratio14, lbl_806D2D74 * ratio15, lbl_806D2D74 * ratio16);
-DrawText(self->text, 126, (row + 6)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio17, lbl_806D2D74 * ratio18, lbl_806D2D74 * ratio19, lbl_806D2D74 * ratio20);
-DrawText(self->text, 126, (row + 7)*24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio21, lbl_806D2D74 * ratio22, lbl_806D2D74 * ratio23, lbl_806D2D74 * ratio24);
+DrawText(self->text, 126, (row)*24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio25, lbl_806D2D74 * ratio26, lbl_806D2D74 * ratio27, lbl_806D2D74 * ratio28);
+DrawText(self->text, 126, (row + 1)*24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio1, lbl_806D2D74 * ratio2, lbl_806D2D74 * ratio3, lbl_806D2D74 * ratio4);
+DrawText(self->text, 126, (row + 2)*24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio29, lbl_806D2D74 * ratio30, lbl_806D2D74 * ratio31, lbl_806D2D74 * ratio32);
+DrawText(self->text, 126, (row + 3)*24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio5, lbl_806D2D74 * ratio6, lbl_806D2D74 * ratio7, lbl_806D2D74 * ratio8);
+DrawText(self->text, 126, (row + 4)*24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio9, lbl_806D2D74 * ratio10, lbl_806D2D74 * ratio11, lbl_806D2D74 * ratio12);
+DrawText(self->text, 126, (row + 5)*24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio13, lbl_806D2D74 * ratio14, lbl_806D2D74 * ratio15, lbl_806D2D74 * ratio16);
+DrawText(self->text, 126, (row + 6)*24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio17, lbl_806D2D74 * ratio18, lbl_806D2D74 * ratio19, lbl_806D2D74 * ratio20);
+DrawText(self->text, 126, (row + 7)*24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio21, lbl_806D2D74 * ratio22, lbl_806D2D74 * ratio23, lbl_806D2D74 * ratio24);
 }
 return 1;
 }
@@ -2349,21 +1899,21 @@ TestPage_DrawItems(self, (MenuItem *)(tables + 0x12A4), self->cursor + 13);
 else
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x137C), self->cursor + 13);
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_806D2D80, (int)total);
-DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * ratio0);
+DrawText(self->text, 420, 96, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * ratio0);
 row = 8;
 } else {
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x1454), self->cursor + 12);
 DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_806D2D80, total);
 row = 6;
 }
-DrawText(self->text, 126, (row) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio25, lbl_806D2D74 * ratio26, lbl_806D2D74 * ratio27, lbl_806D2D74 * ratio28);
-DrawText(self->text, 126, (row + 1) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio1, lbl_806D2D74 * ratio2, lbl_806D2D74 * ratio3, lbl_806D2D74 * ratio4);
-DrawText(self->text, 126, (row + 2) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio29, lbl_806D2D74 * ratio30, lbl_806D2D74 * ratio31, lbl_806D2D74 * ratio32);
-DrawText(self->text, 126, (row + 3) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio5, lbl_806D2D74 * ratio6, lbl_806D2D74 * ratio7, lbl_806D2D74 * ratio8);
-DrawText(self->text, 126, (row + 4) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio9, lbl_806D2D74 * ratio10, lbl_806D2D74 * ratio11, lbl_806D2D74 * ratio12);
-DrawText(self->text, 126, (row + 5) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio13, lbl_806D2D74 * ratio14, lbl_806D2D74 * ratio15, lbl_806D2D74 * ratio16);
-DrawText(self->text, 126, (row + 6) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio17, lbl_806D2D74 * ratio18, lbl_806D2D74 * ratio19, lbl_806D2D74 * ratio20);
-DrawText(self->text, 126, (row + 7) * 24, 7, lbl_806D2D44, lbl_8031049C, lbl_806D2D74 * ratio21, lbl_806D2D74 * ratio22, lbl_806D2D74 * ratio23, lbl_806D2D74 * ratio24);
+DrawText(self->text, 126, (row) * 24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio25, lbl_806D2D74 * ratio26, lbl_806D2D74 * ratio27, lbl_806D2D74 * ratio28);
+DrawText(self->text, 126, (row + 1) * 24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio1, lbl_806D2D74 * ratio2, lbl_806D2D74 * ratio3, lbl_806D2D74 * ratio4);
+DrawText(self->text, 126, (row + 2) * 24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio29, lbl_806D2D74 * ratio30, lbl_806D2D74 * ratio31, lbl_806D2D74 * ratio32);
+DrawText(self->text, 126, (row + 3) * 24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio5, lbl_806D2D74 * ratio6, lbl_806D2D74 * ratio7, lbl_806D2D74 * ratio8);
+DrawText(self->text, 126, (row + 4) * 24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio9, lbl_806D2D74 * ratio10, lbl_806D2D74 * ratio11, lbl_806D2D74 * ratio12);
+DrawText(self->text, 126, (row + 5) * 24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio13, lbl_806D2D74 * ratio14, lbl_806D2D74 * ratio15, lbl_806D2D74 * ratio16);
+DrawText(self->text, 126, (row + 6) * 24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio17, lbl_806D2D74 * ratio18, lbl_806D2D74 * ratio19, lbl_806D2D74 * ratio20);
+DrawText(self->text, 126, (row + 7) * 24, 7, lbl_806D2D44, "%05.1f%%, %05.1f%%, %05.1f%%, %05.1f%%", lbl_806D2D74 * ratio21, lbl_806D2D74 * ratio22, lbl_806D2D74 * ratio23, lbl_806D2D74 * ratio24);
 }
 return 1;
 }
@@ -2420,7 +1970,7 @@ ratio = 0.0f;
 }
 if (self->variant != 2) {
 TestPage_DrawItems(self, g_bookkeepingGpItems, self->cursor + 10);
-DrawText(self->text, 0x1A4, 0x60, 7, 1.0f, lbl_80310478, 100.0f * ratio);
+DrawText(self->text, 0x1A4, 0x60, 7, 1.0f, "%05.1f%%", 100.0f * ratio);
 row = 6;
 } else {
 TestPage_DrawItems(self, g_bookkeepingGpItemsV2, self->cursor + 9);
@@ -2488,23 +2038,23 @@ r0 = r1 = r8 = r9 = r5 = r6 = r7 = r2 = r3 = r4 = lbl_806D2D70;
 if (self->variant != 2) {
 TestPage_DrawItems(self, g_bookkeepingCardItems, self->cursor + 15);
 DrawText(self->text, 420, 48, 7, lbl_806D2D44, lbl_806D2D80, self->data->stats.cardPlays);
-DrawText(self->text, 420, 72, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r0);
+DrawText(self->text, 420, 72, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r0);
 DrawText(self->text, 420, 96, 7, lbl_806D2D44, lbl_806D2D80, self->data->stats.cardOuts);
-DrawText(self->text, 420, 120, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r1);
+DrawText(self->text, 420, 120, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r1);
 DrawText(self->text, 420, 144, 7, lbl_806D2D44, lbl_806D2D80, self->data->stats.cardRewrites);
 row = 8;
 } else {
 TestPage_DrawItems(self, g_bookkeepingCardItemsV2, self->cursor + 10);
 row = 3;
 }
-DrawText(self->text, 420, row * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r2);
-DrawText(self->text, 420, (row + 1) * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r3);
-DrawText(self->text, 420, (row + 2) * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r4);
-DrawText(self->text, 420, (row + 3) * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r5);
-DrawText(self->text, 420, (row + 4) * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r6);
-DrawText(self->text, 420, (row + 5) * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r7);
-DrawText(self->text, 420, (row + 6) * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r8);
-DrawText(self->text, 420, (row + 7) * 24, 7, lbl_806D2D44, lbl_80310478, lbl_806D2D74 * r9);
+DrawText(self->text, 420, row * 24, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r2);
+DrawText(self->text, 420, (row + 1) * 24, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r3);
+DrawText(self->text, 420, (row + 2) * 24, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r4);
+DrawText(self->text, 420, (row + 3) * 24, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r5);
+DrawText(self->text, 420, (row + 4) * 24, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r6);
+DrawText(self->text, 420, (row + 5) * 24, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r7);
+DrawText(self->text, 420, (row + 6) * 24, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r8);
+DrawText(self->text, 420, (row + 7) * 24, 7, lbl_806D2D44, "%05.1f%%", lbl_806D2D74 * r9);
 }
 return 1;
 }
@@ -2526,7 +2076,7 @@ int Bookkeeping_CardPage(TestPage *, int, int);
 }
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
-DrawText(self->text, 0x1A4, y, 7, 1.0f, (const char *)&OperationTime_Page_rodata_803104C4, secs / 3600, (secs / 60) % 60, secs % 60);
+DrawText(self->text, 0x1A4, y, 7, 1.0f, "%04dh%02dm%02ds", secs / 3600, (secs / 60) % 60, secs % 60);
 }
 
 
@@ -2576,7 +2126,7 @@ avg = 0;
 OperationTime_DrawHMS(self, 0x30, life);
 OperationTime_DrawHMS(self, 0x48, play);
 OperationTime_DrawHMS(self, 0x60, avg);
-DrawText(self->text, 0x1A4, 0x78, 7, 1.0f, lbl_80310478, 100.0f * ratio);
+DrawText(self->text, 0x1A4, 0x78, 7, 1.0f, "%05.1f%%", 100.0f * ratio);
 DrawText(self->text, 0x1A4, 0x90, 7, 1.0f, lbl_806D2D80, self->data->stats.playCount);
 DrawText(self->text, 0x1A4, 0xA8, 7, 1.0f, lbl_806D2D80, self->data->stats.coinsInserted);
 DrawText(self->text, 0x1A4, 0xC0, 7, 1.0f, lbl_806D2D80, self->data->stats.serviceCredits);
@@ -2607,7 +2157,6 @@ void Backup_PublishShadowCopy_Inline(void);
 
 extern "C"int ClockSetting_Page(TestPage *self, int phase, int arg)
 {
-const char *pool = lbl_8030E598;
 DayNames days;
 OSCalendarTime t;
 int y;
@@ -2654,7 +2203,7 @@ self->sub = (self->sub + 1) % 3;
 }
 }
 if (phase == 2) {
-days = *(DayNames *)(pool + 0x1B10);
+days = *(const DayNames *)kClockDayNames;
 TestPage_DrawItems(self, g_clockSettingItems, -1);
 if (self->text != 0) {
 for (i = 0; i < 7; i++) {
@@ -2694,14 +2243,14 @@ if (endM >= 60) {
 endM = 0;
 endH = endH + 1;
 }
-DrawText(self->text, 0x142, y, 7, 1.0f, pool + 0x1F3C, startH, startM, endH, endM);
+DrawText(self->text, 0x142, y, 7, 1.0f, "%2d:%02d - %2d:%02d", startH, startM, endH, endM);
 }
 }
 if (self->cursor != 7 || self->blink <= 0x1E) {
 DrawText(self->text, 0x2A, 0x138, 7, 1.0f, lbl_806D2D68);
 }
 OSTicksToCalendarTime(OSGetTime(), &t);
-DrawText(self->text, 0xE0, 0x48, 7, 1.0f, pool + 0x1C90, t.year, t.mon + 1, t.mday,
+DrawText(self->text, 0xE0, 0x48, 7, 1.0f, "%04d/%02d/%02d  %s  %02d:%02d:%02d", t.year, t.mon + 1, t.mday,
 days.name[t.wday], t.hour, t.min, t.sec);
 }
 }
@@ -2828,7 +2377,6 @@ int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 extern "C"int CardCreate_Page(TestPage *self, int phase, int arg)
 {
 
-const char *pool = lbl_8030E598;
 CardCreateState *st;
 InputPlayer *pl;
 unsigned char up;
@@ -2936,22 +2484,22 @@ if (phase == 2) {
 text = self->text;
 if (text != 0) {
 st = self->createState;
-DrawText(text, 0xE, 0x18, 7, lbl_806D2D44, pool + 0x1F50);
-DrawText(text, 0x1C, 0x48, 7, lbl_806D2D44, pool + 0x1F5C, s_cardCreateCharacterNames[st->character]);
-DrawText(text, 0x1C, 0x60, 7, lbl_806D2D44, pool + 0x1F70, s_cardCreateCc0Names[st->cc[0]]);
-DrawText(text, 0x1C, 0x78, 7, lbl_806D2D44, pool + 0x1F84, s_cardCreateCc1Names[st->cc[1]]);
-DrawText(text, 0x1C, 0x90, 7, lbl_806D2D44, pool + 0x1F98, s_cardCreateCc2Names[st->cc[2]]);
-DrawText(text, 0x1C, 0xA8, 7, lbl_806D2D44, pool + 0x1FAC, g_cardCreateUsedNames[st->flag[0] != 0]);
-DrawText(text, 0x1C, 0xC0, 7, lbl_806D2D44, pool + 0x1FC0, g_cardCreateGoldNames[st->flag[1] != 0]);
-DrawText(text, 0x1C, 0xD8, 7, lbl_806D2D44, pool + 0x1FD4, g_cardCreateLocTestNames[st->flag[2] != 0]);
-DrawText(text, 0x1C, 0xF0, 7, lbl_806D2D44, pool + 0x1FE8, s_cardCreateWins[st->rank]);
+DrawText(text, 0xE, 0x18, 7, lbl_806D2D44, "CARD CREATE");
+DrawText(text, 0x1C, 0x48, 7, lbl_806D2D44, "CHR           %s", s_cardCreateCharacterNames[st->character]);
+DrawText(text, 0x1C, 0x60, 7, lbl_806D2D44, "50CC CLEAR    %s", s_cardCreateCc0Names[st->cc[0]]);
+DrawText(text, 0x1C, 0x78, 7, lbl_806D2D44, "100CC CLEAR   %s", s_cardCreateCc1Names[st->cc[1]]);
+DrawText(text, 0x1C, 0x90, 7, lbl_806D2D44, "150CC CLEAR   %s", s_cardCreateCc2Names[st->cc[2]]);
+DrawText(text, 0x1C, 0xA8, 7, lbl_806D2D44, "USED          %s", g_cardCreateUsedNames[st->flag[0] != 0]);
+DrawText(text, 0x1C, 0xC0, 7, lbl_806D2D44, "GOLD          %s", g_cardCreateGoldNames[st->flag[1] != 0]);
+DrawText(text, 0x1C, 0xD8, 7, lbl_806D2D44, "LOCATION TEST %s", g_cardCreateLocTestNames[st->flag[2] != 0]);
+DrawText(text, 0x1C, 0xF0, 7, lbl_806D2D44, "WINS          %d", s_cardCreateWins[st->rank]);
 if (st->coins <= 0) {
 coins = 0;
 } else {
 coins = st->coins * 100 - 1;
 }
-DrawText(text, 0x1C, 0x108, 7, lbl_806D2D44, pool + 0x1FFC, coins);
-DrawText(text, 0x1C, 0x120, 7, lbl_806D2D44, pool + 0x2010, g_cardCreateItemModeNames[st->extra != 0]);
+DrawText(text, 0x1C, 0x108, 7, lbl_806D2D44, "MILAGE        %d", coins);
+DrawText(text, 0x1C, 0x120, 7, lbl_806D2D44, "NORMAL ITEM   %s", g_cardCreateItemModeNames[st->extra != 0]);
 DrawText(text, 0x1C, 0x138, 7, lbl_806D2D44, lbl_806D2D68);
 if (st->cursor == 10) {
 y = 0x138;
@@ -3039,7 +2587,6 @@ return 0;
 }
 extern "C"int CardRW_Renew_Page(TestPage *self, int phase, int arg)
 {
-const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -3111,35 +2658,35 @@ Renew_DrawItems(self, g_renewItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
+DrawText(self->text, 168, 72, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
 switch (self->step) {
 case 1: case 2:
-DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x2024);
+DrawText(self->text, 84, 264, 7, 1.0f, "STARTING CARD RENEW");
 if (self->blink <= 30)
-DrawText(self->text, 84, 312, 7, 1.0f, strings + 0x2038);
+DrawText(self->text, 84, 312, 7, 1.0f, "PLEASE INSERT CARD");
 break;
 case 3: case 4:
-DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x204c);
+DrawText(self->text, 84, 264, 7, 1.0f, "NOW LOADING CARD DATA");
 if (self->blink <= 30)
-DrawText(self->text, 84, 312, 7, 1.0f, strings + 0x2064);
+DrawText(self->text, 84, 312, 7, 1.0f, "PLEASE WAIT A MOMENT");
 break;
 case 5: case 6:
-DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x207c);
+DrawText(self->text, 84, 264, 7, 1.0f, "DATA LOAD COMPLETED");
 if (self->blink <= 30)
-DrawText(self->text, 84, 312, 7, 1.0f, strings + 0x1c58);
+DrawText(self->text, 84, 312, 7, 1.0f, "PLEASE TAKE CARD");
 break;
 case 7: case 8: case 9: case 10: case 11: case 12:
-DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x2090);
+DrawText(self->text, 84, 264, 7, 1.0f, "NOW WRITING DATA");
 if (self->blink <= 30)
-DrawText(self->text, 84, 288, 7, 1.0f, strings + 0x2064);
+DrawText(self->text, 84, 288, 7, 1.0f, "PLEASE WAIT A MOMENT");
 break;
 case 13: case 14:
 if (self->error == 1)
-DrawText(self->text, 84, 264, 7, 1.0f, strings + 0x20a4);
+DrawText(self->text, 84, 264, 7, 1.0f, "CARD RENEW COMPLETED");
 if (self->blink <= 30)
-DrawText(self->text, 84, 288, 7, 1.0f, strings + 0x1c58);
+DrawText(self->text, 84, 288, 7, 1.0f, "PLEASE TAKE CARD");
 break;
 }
 }
@@ -3187,7 +2734,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
 {
-const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -3251,32 +2797,32 @@ HardwareInit_DrawItems(self, g_cardRwInitItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
+DrawText(self->text, 168, 72, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
 if (self->step == 1 || self->step == 2 || self->step == 3 || self->step == 4) {
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x20bc);
+DrawText(self->text, 84, 192, 7, 1.0f, "NOW INITIALIZING");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2064);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE WAIT A MOMENT");
 } else if (self->step >= 5) {
 if (self->initError == 0) {
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x20d0);
+DrawText(self->text, 84, 192, 7, 1.0f, "INITIALIZATION COMPLETED");
 } else {
 DrawText(self->text, 84, 168, 7, 1.0f, lbl_806D2DB4, self->initError);
 if (self->initError == 1)
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1b6c);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD R/W LINK ERROR");
 if (self->initError == 2)
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1b9c);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD R/W DATA WRITE ERROR");
 if (self->initError == 3)
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1bb8);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD R/W CARD JAM ERROR");
 if (self->initError == 4)
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1bd0);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD R/W PRINTER ERROR");
 if (self->initError == 5)
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1be8);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD R/W SYSTEM ERROR");
 if (self->initError == 6)
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x1c00);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD R/W CARD EMPTY");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1b80);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE PRESS TEST BUTTON");
 }
 }
 }
@@ -3350,7 +2896,6 @@ return 0;
 }
 extern "C"int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
 {
-const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -3417,25 +2962,25 @@ Reprint_DrawItems(self, g_reprintItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
+DrawText(self->text, 168, 72, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
 switch (self->step) {
 case 1: case 2:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x20ec);
+DrawText(self->text, 84, 192, 7, 1.0f, "STARTING CARD REPRINT");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2038);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE INSERT CARD");
 break;
 case 3: case 4: case 5: case 6:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2104);
+DrawText(self->text, 84, 192, 7, 1.0f, "NOW PRINTING");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2064);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE WAIT A MOMENT");
 break;
 case 7: case 8:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2114);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD REPRINT COMPLETED");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1c58);
-DrawText(self->text, 84, 288, 7, 1.0f, strings + 0x212c);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE TAKE CARD");
+DrawText(self->text, 84, 288, 7, 1.0f, "PLEASE CHECK CARD PRINTING");
 break;
 }
 }
@@ -3480,7 +3025,6 @@ return self->data;
 }
 extern "C"int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
 {
-const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -3558,12 +3102,12 @@ Reprint_DrawItems(self, g_dataRepairItems, self->sub + 4);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
+DrawText(self->text, 168, 72, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (self->text != 0) {
 BackupData *backup = Repair_GetBackup(self);
 if (backup->captured == 1) {
-DrawText(self->text, 252, 96, 7, 1.0f, strings + 0x2148, backup->savedAt.year,
+DrawText(self->text, 252, 96, 7, 1.0f, "%04d/%02d/%02d %02d:%02d", backup->savedAt.year,
 backup->savedAt.mon + 1, backup->savedAt.mday, backup->savedAt.hour, backup->savedAt.min);
 } else if (self->blink <= 30) {
 DrawText(self->text, 252, 96, 7, 1.0f, lbl_806D2DBC);
@@ -3571,26 +3115,26 @@ DrawText(self->text, 252, 96, 7, 1.0f, lbl_806D2DBC);
 if (!CardRW_ErrorDisplay(self, 1, 1, 0)) {
 if (self->step >= 100) {
 if (self->blink <= 30)
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2164);
+DrawText(self->text, 84, 192, 7, 1.0f, "BACKUP DATA IS NOT AVAILABLE");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2184);
+DrawText(self->text, 84, 240, 7, 1.0f, "CARD DATA CAN NOT RESTORE");
 } else {
 switch (self->step) {
 case 1: case 2:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x21a0);
+DrawText(self->text, 84, 192, 7, 1.0f, "STARTING CARD DATA REPAIR");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2038);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE INSERT CARD");
 break;
 case 3: case 4: case 5: case 6:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x21bc);
+DrawText(self->text, 84, 192, 7, 1.0f, "NOW WRITING CARD DATA");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2064);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE WAIT A MOMENT");
 break;
 case 7: case 8:
 if (self->error == 1)
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x21d4);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD DATA REPAIR COMPLETED");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1c58);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE TAKE CARD");
 break;
 }
 }
@@ -3706,7 +3250,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 
 extern "C"int CardDataTransfer_UI(TestPage *self, int phase, int arg)
 {
-const char *pool = lbl_8030E598;
 InputPlayer *pl;
 if (phase == 0) {
 self->sub = 1;
@@ -3789,18 +3332,18 @@ unsigned char c;
 unsigned char b;
 unsigned char a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 0xA8, 0x48, 7, 1.0f, pool + 0x1C78, a, b, c);
+DrawText(self->text, 0xA8, 0x48, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
-DrawText(self->text, 0x2A, 0x60, 4, 1.0f, pool + 0x21F0);
-DrawText(self->text, 0x2A, 0x78, 4, 1.0f, pool + 0x2214);
-DrawText(self->text, 0x2A, 0x90, 4, 1.0f, pool + 0x2238);
+DrawText(self->text, 0x2A, 0x60, 4, 1.0f, "             !!!CAUTION!!!      ");
+DrawText(self->text, 0x2A, 0x78, 4, 1.0f, "       ONCE DATA TRANSFER BEGINS,");
+DrawText(self->text, 0x2A, 0x90, 4, 1.0f, "     OLD CARD DATA WILL BE DELETED");
 switch (self->step ) {
 case 1:
 case 2:
-DrawText(self->text, 0x54, 0x108, 7, 1.0f, pool + 0x225C);
+DrawText(self->text, 0x54, 0x108, 7, 1.0f, "STARTING CARD DATA TRANSFER");
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x54, 0x138, 7, 1.0f, pool + 0x2038);
+DrawText(self->text, 0x54, 0x138, 7, 1.0f, "PLEASE INSERT CARD");
 }
 break;
 case 3:
@@ -3809,16 +3352,16 @@ case 5:
 case 6:
 case 7:
 case 8:
-DrawText(self->text, 0x54, 0x108, 7, 1.0f, pool + 0x204C);
+DrawText(self->text, 0x54, 0x108, 7, 1.0f, "NOW LOADING CARD DATA");
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x54, 0x138, 7, 1.0f, pool + 0x2064);
+DrawText(self->text, 0x54, 0x138, 7, 1.0f, "PLEASE WAIT A MOMENT");
 }
 break;
 case 9:
 case 10:
-DrawText(self->text, 0x54, 0x108, 7, 1.0f, pool + 0x207C);
+DrawText(self->text, 0x54, 0x108, 7, 1.0f, "DATA LOAD COMPLETED");
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x54, 0x138, 7, 1.0f, pool + 0x1C58);
+DrawText(self->text, 0x54, 0x138, 7, 1.0f, "PLEASE TAKE CARD");
 }
 break;
 case 11:
@@ -3827,18 +3370,18 @@ case 13:
 case 14:
 case 15:
 case 16:
-DrawText(self->text, 0x54, 0x108, 7, 1.0f, pool + 0x2090);
+DrawText(self->text, 0x54, 0x108, 7, 1.0f, "NOW WRITING DATA");
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x54, 0x120, 7, 1.0f, pool + 0x2064);
+DrawText(self->text, 0x54, 0x120, 7, 1.0f, "PLEASE WAIT A MOMENT");
 }
 break;
 case 17:
 case 18:
 if (self->error == 1) {
-DrawText(self->text, 0x54, 0x108, 7, 1.0f, pool + 0x2278);
+DrawText(self->text, 0x54, 0x108, 7, 1.0f, "DATA TRANSFER COMPLETED");
 }
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x54, 0x120, 7, 1.0f, pool + 0x1C58);
+DrawText(self->text, 0x54, 0x120, 7, 1.0f, "PLEASE TAKE CARD");
 }
 break;
 }
@@ -3935,7 +3478,6 @@ struct CalendarImage { unsigned int words[sizeof(OSCalendarTime) / 4]; };
 struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; };
 extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg)
 {
-const char *pool = lbl_8030E598;
 InputPlayer *pl;
 if (phase == 0) {
 self->sub = 1;
@@ -4030,35 +3572,35 @@ unsigned char c;
 unsigned char b;
 unsigned char a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 0xA8, 0x48, 7, 1.0f, pool + 0x1C78, a, b, c);
+DrawText(self->text, 0xA8, 0x48, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay(self, 1, 1, 1) && self->text != 0) {
 switch (self->step ) {
 case 1:
 case 2:
-DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x2290);
+DrawText(self->text, 0x54, 0xC0, 7, 1.0f, "STARTING CARD DATA CHECK");
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x54, 0xF0, 7, 1.0f, pool + 0x2038);
+DrawText(self->text, 0x54, 0xF0, 7, 1.0f, "PLEASE INSERT CARD");
 }
 break;
 case 3:
 case 4:
-DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22AC);
+DrawText(self->text, 0x54, 0xC0, 7, 1.0f, "NOW CHECKING");
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x54, 0xF0, 7, 1.0f, pool + 0x2064);
+DrawText(self->text, 0x54, 0xF0, 7, 1.0f, "PLEASE WAIT A MOMENT");
 }
 break;
 case 5:
 case 6:
 if (g_playerData.legacyCard) {
-DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22BC);
+DrawText(self->text, 0x54, 0xC0, 7, 1.0f, "THIS CARD IS A SPECIAL CARD");
 } else if (g_playerData.update) {
-DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22D8);
+DrawText(self->text, 0x54, 0xC0, 7, 1.0f, "THIS CARD IS NO LONGER VALID");
 } else {
-DrawText(self->text, 0x54, 0xC0, 7, 1.0f, pool + 0x22F8);
+DrawText(self->text, 0x54, 0xC0, 7, 1.0f, "THIS CARD IS A GAME CARD");
 }
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x54, 0xF0, 7, 1.0f, pool + 0x1C58);
+DrawText(self->text, 0x54, 0xF0, 7, 1.0f, "PLEASE TAKE CARD");
 }
 break;
 }
@@ -4115,7 +3657,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
 {
-const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -4168,25 +3709,25 @@ Print_DrawItems(self, g_printTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
+DrawText(self->text, 168, 72, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
 switch (self->step) {
 case 1: case 2:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2314);
+DrawText(self->text, 84, 192, 7, 1.0f, "STARTING CARD R/W PRINT TEST");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2334);
+DrawText(self->text, 84, 240, 7, 1.0f, "NOW EJECTING CARD");
 break;
 case 3: case 4:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2104);
+DrawText(self->text, 84, 192, 7, 1.0f, "NOW PRINTING");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2064);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE WAIT A MOMENT");
 break;
 case 5: case 6:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2348);
+DrawText(self->text, 84, 192, 7, 1.0f, "PRINT TEST COMPLETED");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1c58);
-DrawText(self->text, 84, 288, 7, 1.0f, strings + 0x212c);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE TAKE CARD");
+DrawText(self->text, 84, 288, 7, 1.0f, "PLEASE CHECK CARD PRINTING");
 break;
 }
 }
@@ -4242,7 +3783,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
 {
-const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -4295,19 +3835,19 @@ Dispense_DrawItems(self, g_dispenseTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
+DrawText(self->text, 168, 72, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
 switch (self->step) {
 case 1: case 2:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2360);
+DrawText(self->text, 84, 192, 7, 1.0f, "STARTING CARD DISPENSING TEST");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2334);
+DrawText(self->text, 84, 240, 7, 1.0f, "NOW EJECTING CARD");
 break;
 case 3: case 4:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2380);
+DrawText(self->text, 84, 192, 7, 1.0f, "CARD DISPENSER TEST COMPLETED");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1c58);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE TAKE CARD");
 break;
 }
 }
@@ -4364,7 +3904,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
 {
-const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -4430,24 +3969,24 @@ ReadWrite_DrawItems(self, g_readWriteTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
+DrawText(self->text, 168, 72, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay((TestPage *)self, 1, 1, 0) && self->text != 0) {
 switch (self->step) {
 case 1: case 2:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x23a0);
+DrawText(self->text, 84, 192, 7, 1.0f, "STARTING CARD READ-WRITE TEST");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2334);
+DrawText(self->text, 84, 240, 7, 1.0f, "NOW EJECTING CARD");
 break;
 case 3: case 4: case 5: case 6:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x23c0);
+DrawText(self->text, 84, 192, 7, 1.0f, "NOW WRITING AND LOADING DATA");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2064);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE WAIT A MOMENT");
 break;
 case 7: case 8:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x23e0);
+DrawText(self->text, 84, 192, 7, 1.0f, "READ-WRITE TEST COMPLETED");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x1c58);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE TAKE CARD");
 break;
 }
 }
@@ -4487,7 +4026,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 extern "C"int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
 {
-const char *strings = lbl_8030E598;
 if (phase == 0) {
 self->sub = 1;
 self->step = 0;
@@ -4540,24 +4078,24 @@ Cleaning_DrawItems(self, g_cleaningTestItems, self->sub + 3);
 if (self->text != 0) {
 unsigned char c, b, a;
 Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
-DrawText(self->text, 168, 72, 7, 1.0f, strings + 0x1c78, a, b, c);
+DrawText(self->text, 168, 72, 7, 1.0f, sCardRwStatusFormat, a, b, c);
 }
 if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
 switch (self->step) {
 case 1: case 2:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x23fc);
+DrawText(self->text, 84, 192, 7, 1.0f, "STARTING CARD R/W CLEANING");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2418);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE INSERT CLEANING CARD");
 break;
 case 3: case 4:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2434);
+DrawText(self->text, 84, 192, 7, 1.0f, "NOW CLEANING");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2064);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE WAIT A MOMENT");
 break;
 case 5: case 6:
-DrawText(self->text, 84, 192, 7, 1.0f, strings + 0x2444);
+DrawText(self->text, 84, 192, 7, 1.0f, "CLEANING COMPELTED");
 if (self->blink <= 30)
-DrawText(self->text, 84, 240, 7, 1.0f, strings + 0x2458);
+DrawText(self->text, 84, 240, 7, 1.0f, "PLEASE REMOVE CLEANING CARD");
 break;
 }
 }
@@ -4660,10 +4198,10 @@ self->blink = 31;
 CardRW_ErrorDisplay(self, 1, 1, 0);
 self->blink = blink;
 if (self->blink <= 30)
-DrawText(self->text, 84, 264, 7, lbl_806D2D44, (const char *)&CardRW_TestTopMenu_Page_rodata_80310118);
+DrawText(self->text, 84, 264, 7, lbl_806D2D44, "PLEASE PRESS TEST BUTTON");
 } else if (g_printFontSent == 0) {
 if (self->blink <= 30)
-DrawText(self->text, 154, 216, 7, lbl_806D2D44, (const char *)&CardRW_TestTopMenu_Page_rodata_80310A0C);
+DrawText(self->text, 154, 216, 7, lbl_806D2D44, "CARD INITIALIZE WAIT");
 } else {
 TestPage_DrawItems((TestPage *)self, g_cardRwTopItems, self->cursor + 1);
 }
@@ -4704,7 +4242,6 @@ void ClSound_PlayBgmStream(int id, int arg);
 
 extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg)
 {
-const char *pool = lbl_8030E598;
 int streams[2] = { 5, 0 };
 InputPlayer *pl;
 if (phase == 0) {
@@ -4815,36 +4352,36 @@ DrawText(self->text, 0x2A, 0x138, 7, 1.0f, lbl_806D2DE0);
 if (self->timer != 0) {
 DrawText(self->text, 0x1DC, 0x108, 7, 1.0f, lbl_806D2DCC, self->sub);
 if (self->sub == 0) {
-DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x248C);
+DrawText(self->text, 0xB6, 0x138, 7, 1.0f, "NO SOUND");
 } else if (self->sub == 1) {
 if (self->timer > 0x78) {
 DrawText(self->text, 0xB6, 0x138, 7, 1.0f, lbl_806D2DE8);
 } else if (self->timer > 0x3C) {
 DrawText(self->text, 0xB6, 0x138, 7, 1.0f, lbl_806D2DF0);
 } else {
-DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x2498);
+DrawText(self->text, 0xB6, 0x138, 7, 1.0f, "LEFT+RIGHT");
 }
 } else if (self->sub == 2) {
-DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x24A4);
+DrawText(self->text, 0xB6, 0x138, 7, 1.0f, "SAMPLE(GAME)");
 } else {
-DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x24B4);
+DrawText(self->text, 0xB6, 0x138, 7, 1.0f, "SAMPLE(ATTRACT)");
 }
 } else if (self->blink <= 0x1E) {
 DrawText(self->text, 0x1DC, 0x108, 7, 1.0f, lbl_806D2DCC, self->sub);
 if (self->sub == 0) {
-DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x248C);
+DrawText(self->text, 0xB6, 0x138, 7, 1.0f, "NO SOUND");
 } else if (self->sub == 1) {
 if (self->timer > 0x2D) {
 DrawText(self->text, 0xB6, 0x138, 7, 1.0f, lbl_806D2DF0);
 } else if (self->timer > 0x19) {
 DrawText(self->text, 0xB6, 0x138, 7, 1.0f, lbl_806D2DE8);
 } else {
-DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x2498);
+DrawText(self->text, 0xB6, 0x138, 7, 1.0f, "LEFT+RIGHT");
 }
 } else if (self->sub == 2) {
-DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x24A4);
+DrawText(self->text, 0xB6, 0x138, 7, 1.0f, "SAMPLE(GAME)");
 } else {
-DrawText(self->text, 0xB6, 0x138, 7, 1.0f, pool + 0x24B4);
+DrawText(self->text, 0xB6, 0x138, 7, 1.0f, "SAMPLE(ATTRACT)");
 }
 }
 }
@@ -5011,7 +4548,6 @@ g_cameraTestImage = 0;
 
 extern "C"int CameraTest_Page(TestPage *self, int phase, int arg)
 {
-const char *pool = lbl_8030E598;
 CameraImage *img;
 InputPlayer *pl;
 if (phase == 0) {
@@ -5105,7 +4641,7 @@ if (++((CameraAdjust *)self->data)->adjustY > 16) {
 if (phase == 2 && self->text != 0) {
 if (!StrPcb_IsInErrorState(StrPcb_GetInstance())) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, pool + 0x24C4);
+DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, "CAMERA IP INITIALIZE WAIT");
 }
 } else {
 const char *modes[2];
@@ -5125,57 +4661,57 @@ colY = 4;
 }
 if (self->timer == -1) {
 if (self->cursor != 0) {
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x24E0);
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "V POSITION");
 } else if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x24E0);
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "V POSITION");
 }
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x24EC);
-DrawText(self->text, 0x2A, 0x150, colX, 1.0f, pool + 0x2514, -((CameraAdjust *)self->data)->adjustX );
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                UP    DOWN    [    ]");
+DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -((CameraAdjust *)self->data)->adjustX );
 if (self->cursor != 1) {
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x253C);
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION");
 } else if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x253C);
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION");
 }
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2548);
-DrawText(self->text, 0x2A, 0x168, colY, 1.0f, pool + 0x2514, ((CameraAdjust *)self->data)->adjustY );
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                LEFT  RIGHT   [    ]");
+DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", ((CameraAdjust *)self->data)->adjustY );
 if (self->cursor != 2) {
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68);
 } else if (self->blink <= 0x1E) {
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68);
 }
 } else {
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x2570);
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "V POSITION                    [    ]");
 if (self->cursor != 0) {
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x2598);
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                UP    DOWN");
 } else {
 if (self->timer != 0) {
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x25B4);
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                UP");
 } else if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x25B4);
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                UP");
 }
 if (self->timer != 1) {
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x25C8);
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                      DOWN");
 } else if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x150, 7, 1.0f, pool + 0x25C8);
+DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                      DOWN");
 }
 }
-DrawText(self->text, 0x2A, 0x150, colX, 1.0f, pool + 0x2514, -((CameraAdjust *)self->data)->adjustX );
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x25E4);
+DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -((CameraAdjust *)self->data)->adjustX );
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION                    [    ]");
 if (self->cursor != 1) {
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x260C);
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                LEFT  RIGHT");
 } else {
 if (self->timer != 0) {
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2628);
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                LEFT");
 } else if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2628);
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                LEFT");
 }
 if (self->timer != 1) {
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2640);
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                      RIGHT");
 } else if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0x168, 7, 1.0f, pool + 0x2640);
+DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                      RIGHT");
 }
 }
-DrawText(self->text, 0x2A, 0x168, colY, 1.0f, pool + 0x2514, ((CameraAdjust *)self->data)->adjustY );
+DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", ((CameraAdjust *)self->data)->adjustY );
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, lbl_806D2D68);
 }
 if (g_cameraTestImage != 0) {
@@ -5463,7 +4999,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
             }
             DrawText(self->text, 0x15E, 0xC0, 7, 1.0f, lbl_806D2DCC, steer);
             if (steer >= 0x180) {
-                DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, (const char *)&SwitchTest_Page_rodata_80310BF4);
+                DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, "RIGHT OK");
             }
             if (steer <= -0x180) {
                 DrawText(self->text, 0x1B2, 0xC0, 2, 1.0f, lbl_806D2E54);
@@ -5521,7 +5057,6 @@ int SwitchTest_Page(TestPage *, int, int);
 
 extern "C"int HandleInitialize_Page(TestPage *self, int phase, int arg)
 {
-const char *pool = lbl_8030E598;
 int steer;
 int accel;
 int brake;
@@ -5564,7 +5099,7 @@ SwitchTest_Page(self, 0, -1);
 if (phase == 2) {
 if (self->ready == 0) {
 if (self->blink <= 0x1E) {
-DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, pool + 0x2668);
+DrawText(self->text, 0x7E, 0xD8, 7, 1.0f, "HANDLE INITIALIZE WAIT");
 }
 return 1;
 }
@@ -5582,10 +5117,10 @@ db = 0;
 DrawText(self->text, 0x177, 0x60, 7, 1.0f, lbl_806D2E60, ds / 64);
 DrawText(self->text, 0x177, 0x78, 7, 1.0f, lbl_806D2E68, da / 64);
 DrawText(self->text, 0x177, 0x90, 7, 1.0f, lbl_806D2E68, db / 64);
-DrawText(self->text, 0x2A, 0x198, 4, 1.0f, pool + 0x2680);
+DrawText(self->text, 0x2A, 0x198, 4, 1.0f, "         GO TO [SWITCH TEST]");
 if (self->status == 2) {
-DrawText(self->text, 0x2A, 0x138, 4, 1.0f, pool + 0x26A0);
-DrawText(self->text, 0x2A, 0x150, 4, 1.0f, pool + 0x26BC);
+DrawText(self->text, 0x2A, 0x138, 4, 1.0f, "             !!WARNING!!");
+DrawText(self->text, 0x2A, 0x150, 4, 1.0f, "         PCB INITIALIZE ERROR");
 }
 }
 }
@@ -5647,11 +5182,11 @@ UI_PageDispatcher(self, 0);
 if (phase == 2) {
 TestPage_DrawItems(self, g_monitorTestItems, self->cursor + 1);
 if (!MonitorTest_IsSettled()) {
-DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, lbl_80310C74, g_bootCountdownFrames / 60);
+DrawText(self->text, 0x2A, 0xA8, 3, 1.0f, "CAMERA CHECK (WAIT %02d)", g_bootCountdownFrames / 60);
 } else if (self->cursor != 3) {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, (const char *)&MonitorTest_Page_rodata_80310C90);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "CAMERA CHECK");
 } else if (self->blink <= 0x1E) {
-DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, (const char *)&MonitorTest_Page_rodata_80310C90);
+DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "CAMERA CHECK");
 }
 }
 return 1;
@@ -5701,7 +5236,6 @@ int GameSetting_Page_VariantA(TestPage *self, int phase, int arg)
 InputPlayer *pl;
 BackupData *cs;
 int joined;
-const char *strings = lbl_8030E598;
 if (phase == 0) self->cursor = 6;
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -5773,9 +5307,9 @@ DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, self->data->cabinet);
 if (self->data->steeringPower == 0) {
 DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, lbl_806D2D94);
 } else if (self->data->steeringPower == 1) {
-DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, strings + 0x2708);
+DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, "ON [LIGHT]");
 } else {
-DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, strings + 0x2714);
+DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, "ON [NORMAL]");
 }
 if (self->data->camera != 0) {
 DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, lbl_806D2DAC);
@@ -5789,7 +5323,7 @@ DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, lbl_806D2E80);
 }
 if (self->data->cabinet == 1) {
 if (self->cursor != 4 || self->blink <= 0x1E) {
-DrawText(self->text, 0x2a, 0x108, 7, 1.0f, strings + 0x2720);
+DrawText(self->text, 0x2a, 0x108, 7, 1.0f, "VS BONUS");
 }
 if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x15e, 0x108, 4, 1.0f, lbl_806D2DAC);
@@ -5798,14 +5332,14 @@ DrawText(self->text, 0x15e, 0x108, 2, 1.0f, lbl_806D2D94);
 }
 } else {
 if (self->data->vsBonus != 0) {
-DrawText(self->text, 0x2a, 0x108, 3, 1.0f, strings + 0x272c);
+DrawText(self->text, 0x2a, 0x108, 3, 1.0f, "VS BONUS              ON");
 } else {
-DrawText(self->text, 0x2a, 0x108, 3, 1.0f, strings + 0x2748);
+DrawText(self->text, 0x2a, 0x108, 3, 1.0f, "VS BONUS              OFF");
 }
 }
 if (self->data->itemButton2000 != 0) {
 if (self->data->itemButton400 != 0) {
-DrawText(self->text, 0x15e, 0x120, 2, 1.0f, strings + 0x2764);
+DrawText(self->text, 0x15e, 0x120, 2, 1.0f, "BLUE&RED");
 } else {
 DrawText(self->text, 0x15e, 0x120, 4, 1.0f, lbl_806D2E84);
 }
@@ -5829,7 +5363,6 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int arg)
 InputPlayer *pl;
 BackupData *cs;
 int joined;
-const char *strings = lbl_8030E598;
 if (phase == 0) self->cursor = 8;
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -5915,23 +5448,23 @@ DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, self->data->cabinet);
 }
 if (self->data->cabinet == 1) {
 if (self->cursor != 1 || self->blink <= 0x1E) {
-DrawText(self->text, 0x2a, 0xc0, 7, 1.0f, strings + 0x2770);
+DrawText(self->text, 0x2a, 0xc0, 7, 1.0f, "GAME MODE");
 }
 if (self->data->cardRwAvailable != 0) {
-DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, strings + 0x277c);
+DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, "CARD GAME");
 } else {
-DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, strings + 0x2788);
+DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, "NON CARD GAME");
 }
 } else {
 if (self->data->cardRwAvailable != 0) {
-DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, strings + 0x2798);
+DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, "GAME MODE             CARD GAME");
 } else {
-DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, strings + 0x27b8);
+DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, "GAME MODE             NON CARD GAME");
 }
 }
 if (self->data->cardRwAvailable == 1) {
 if (self->cursor != 2 || self->blink <= 0x1E) {
-DrawText(self->text, 0x2a, 0xd8, 7, 1.0f, strings + 0x27dc);
+DrawText(self->text, 0x2a, 0xd8, 7, 1.0f, "CARD R/W");
 }
 if (self->data->cardRw != 0) {
 DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, lbl_806D2DAC);
@@ -5940,17 +5473,17 @@ DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, lbl_806D2D94);
 }
 } else {
 if (self->data->cardRw != 0) {
-DrawText(self->text, 0x2a, 0xd8, 3, 1.0f, strings + 0x27e8);
+DrawText(self->text, 0x2a, 0xd8, 3, 1.0f, "CARD R/W              ON");
 } else {
-DrawText(self->text, 0x2a, 0xd8, 3, 1.0f, strings + 0x2804);
+DrawText(self->text, 0x2a, 0xd8, 3, 1.0f, "CARD R/W              OFF");
 }
 }
 if (self->data->steeringPower == 0) {
 DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, lbl_806D2D94);
 } else if (self->data->steeringPower == 1) {
-DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, strings + 0x2708);
+DrawText(self->text, 0x15e, 0xf0, 4, 1.0f, "ON [LIGHT]");
 } else {
-DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, strings + 0x2714);
+DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, "ON [NORMAL]");
 }
 if (self->data->camera != 0) {
 DrawText(self->text, 0x15e, 0x108, 2, 1.0f, lbl_806D2DAC);
@@ -5964,7 +5497,7 @@ DrawText(self->text, 0x15e, 0x120, 4, 1.0f, lbl_806D2E80);
 }
 if (self->data->cabinet == 1) {
 if (self->cursor != 6 || self->blink <= 0x1E) {
-DrawText(self->text, 0x2a, 0x138, 7, 1.0f, strings + 0x2720);
+DrawText(self->text, 0x2a, 0x138, 7, 1.0f, "VS BONUS");
 }
 if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x15e, 0x138, 4, 1.0f, lbl_806D2DAC);
@@ -5973,14 +5506,14 @@ DrawText(self->text, 0x15e, 0x138, 2, 1.0f, lbl_806D2D94);
 }
 } else {
 if (self->data->vsBonus != 0) {
-DrawText(self->text, 0x2a, 0x138, 3, 1.0f, strings + 0x272c);
+DrawText(self->text, 0x2a, 0x138, 3, 1.0f, "VS BONUS              ON");
 } else {
-DrawText(self->text, 0x2a, 0x138, 3, 1.0f, strings + 0x2748);
+DrawText(self->text, 0x2a, 0x138, 3, 1.0f, "VS BONUS              OFF");
 }
 }
 if (self->data->itemButton2000 != 0) {
 if (self->data->itemButton400 != 0) {
-DrawText(self->text, 0x15e, 0x150, 2, 1.0f, strings + 0x2764);
+DrawText(self->text, 0x15e, 0x150, 2, 1.0f, "BLUE&RED");
 } else {
 DrawText(self->text, 0x15e, 0x150, 4, 1.0f, lbl_806D2E84);
 }
@@ -6004,7 +5537,6 @@ int GameSetting_Page(TestPage *self, int phase, int arg)
 InputPlayer *pl;
 BackupData *cs;
 int joined;
-const char *strings = lbl_8030E598;
 if (phase == 0) self->cursor = 7;
 if (phase == 1) {
 pl = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -6083,7 +5615,7 @@ DrawText(self->text, 0x15e, 0x90, 4, 1.0f, lbl_806D2DCC, self->data->cabinet);
 }
 if (self->data->cardRwAvailable == 1) {
 if (self->cursor != 1 || self->blink <= 0x1E) {
-DrawText(self->text, 0x2a, 0xc0, 7, 1.0f, strings + 0x27dc);
+DrawText(self->text, 0x2a, 0xc0, 7, 1.0f, "CARD R/W");
 }
 if (self->data->cardRw != 0) {
 DrawText(self->text, 0x15e, 0xc0, 2, 1.0f, lbl_806D2DAC);
@@ -6092,17 +5624,17 @@ DrawText(self->text, 0x15e, 0xc0, 4, 1.0f, lbl_806D2D94);
 }
 } else {
 if (self->data->cardRw != 0) {
-DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, strings + 0x27e8);
+DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, "CARD R/W              ON");
 } else {
-DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, strings + 0x2804);
+DrawText(self->text, 0x2a, 0xc0, 3, 1.0f, "CARD R/W              OFF");
 }
 }
 if (self->data->steeringPower == 0) {
 DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, lbl_806D2D94);
 } else if (self->data->steeringPower == 1) {
-DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, strings + 0x2708);
+DrawText(self->text, 0x15e, 0xd8, 4, 1.0f, "ON [LIGHT]");
 } else {
-DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, strings + 0x2714);
+DrawText(self->text, 0x15e, 0xd8, 2, 1.0f, "ON [NORMAL]");
 }
 if (self->data->camera != 0) {
 DrawText(self->text, 0x15e, 0xf0, 2, 1.0f, lbl_806D2DAC);
@@ -6116,7 +5648,7 @@ DrawText(self->text, 0x15e, 0x108, 4, 1.0f, lbl_806D2E94);
 }
 if (self->data->cabinet == 1) {
 if (self->cursor != 5 || self->blink <= 0x1E) {
-DrawText(self->text, 0x2a, 0x120, 7, 1.0f, strings + 0x2720);
+DrawText(self->text, 0x2a, 0x120, 7, 1.0f, "VS BONUS");
 }
 if (self->data->vsBonus != 0) {
 DrawText(self->text, 0x15e, 0x120, 4, 1.0f, lbl_806D2DAC);
@@ -6125,14 +5657,14 @@ DrawText(self->text, 0x15e, 0x120, 2, 1.0f, lbl_806D2D94);
 }
 } else {
 if (self->data->vsBonus != 0) {
-DrawText(self->text, 0x2a, 0x120, 3, 1.0f, strings + 0x272c);
+DrawText(self->text, 0x2a, 0x120, 3, 1.0f, "VS BONUS              ON");
 } else {
-DrawText(self->text, 0x2a, 0x120, 3, 1.0f, strings + 0x2748);
+DrawText(self->text, 0x2a, 0x120, 3, 1.0f, "VS BONUS              OFF");
 }
 }
 if (self->data->itemButton2000 != 0) {
 if (self->data->itemButton400 != 0) {
-DrawText(self->text, 0x15e, 0x138, 2, 1.0f, strings + 0x2764);
+DrawText(self->text, 0x15e, 0x138, 2, 1.0f, "BLUE&RED");
 } else {
 DrawText(self->text, 0x15e, 0x138, 4, 1.0f, lbl_806D2E84);
 }

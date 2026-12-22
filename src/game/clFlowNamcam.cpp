@@ -22,6 +22,7 @@
  *   - Update: the NamCam capture pump is an inline NamCamCapture member, which puts
  *     the namcam pointer in r30 as in the target.
  */
+#include "game/voice/RaceVoice.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 #include "game/types/InputState.h"
@@ -59,7 +60,6 @@ void NamCam_LoadImage(void *handle, void *tex, void *out);
 void NamCam_End(void);
 void NamCam_Init(void);
 void StartScreenFade(f32);
-void PlaySoundDSP(int);
 void SetSyncTarget(int);
 int GetCoinMilage(void *playerData);
 int rand(void);

@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
@@ -26,16 +27,11 @@ extern void Effect_Cluster16_Update(unsigned char *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void VfxEffect_InitVariantAndResetPos(void *e, int variant, float a, float b, float c);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void RaceVoice_OnItemMove(void *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
-extern void RaceVoice_OnItemBlocked(void *kart, void *target);
-extern void RaceVoice_OnItemResult3(void *kart, void *target);
-extern void RaceVoice_OnItemResult4(void *kart, void *target);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else

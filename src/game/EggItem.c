@@ -11,6 +11,7 @@
  * Work area sub = self->work (ItemWorkCommon; rollSeCh = SE 200 channel).
  */
 
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -57,11 +58,6 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, float *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern void RaceVoice_OnItemMove(float *pos);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
 extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, void *target);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);

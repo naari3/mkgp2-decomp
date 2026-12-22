@@ -3145,7 +3145,7 @@ game/PlayerDataCard.cpp:
 game/PlayerData_AllCupsCleared3rd.c:
 	.text       start:0x801D5C88 end:0x801D5D68
 
-game/PlayerData.c:
+game/PlayerData.cpp:
 	extab       start:0x800152F4 end:0x80015334
 	extabindex  start:0x800280D0 end:0x80028130
 	.text       start:0x801D5D68 end:0x801D7920

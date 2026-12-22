@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -24,9 +25,6 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern double sin(double);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
-extern void RaceVoice_OnItemBlocked(void *kart, void *target);
-extern void RaceVoice_OnItemResult3(void *kart, void *target);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void Effect_DustBurst4_Update(unsigned char *self);

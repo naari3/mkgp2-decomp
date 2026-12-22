@@ -1,3 +1,5 @@
+#define STRIPPED_HEADER_FUNCTION HudResultFlow_StrippedHeaderFunction
+#include "game/types/StrippedHeaderFunction.h"
 /* Deferred generation emits definitions in reverse target-address order.
  * The compiler emits the primary/secondary vtables and destructor thunk. */
 #include "game/HudFlowPrivate.h"
@@ -7,7 +9,6 @@ clSceneInterface *clCSSceneAccoladeTA_Create();
 clSceneInterface *clRsContinueTA_Create();
 void CalcEarnedCoins();
 }
-void clResultType01::Destroy() { delete this; }
 clResultType01::clResultType01() {
     CalcEarnedCoins();
     if (g_raceEnded == 1) this->state=0;

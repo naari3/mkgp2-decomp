@@ -1,5 +1,6 @@
 #include "game/types/c_region.h"
 #pragma cplusplus on
+#include "game/voice/RaceVoice.h"
 #include "game/types/clHitReaction.h"
 #include "game/types/ItemObject.h"
 #include "game/types/DrawEffect.h"
@@ -456,7 +457,6 @@ const Vec *normal);
 extern float Vec3_ToYaw(const Vec *v);
 extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
 Vec *hitPosition, Vec *normal);
-extern int Voice_TryEnqueueAnnouncerByPhase(void *driver);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect)
 {
 Vec soundPosition;

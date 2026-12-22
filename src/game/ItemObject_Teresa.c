@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/TeresaWork.h"
 #include "game/types/Vec.h"
@@ -252,15 +253,10 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void RaceVoice_OnItemMove(Vec *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);

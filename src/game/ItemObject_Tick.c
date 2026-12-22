@@ -1,4 +1,5 @@
 /* ---- ItemObject_Tick.c ---- */
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/HornWork.h"
 #include "game/types/Vec.h"
@@ -1640,7 +1641,6 @@ extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void DrawEffect_Cb_KartShadow_TwoSlot(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif

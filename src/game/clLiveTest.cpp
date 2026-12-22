@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/VoiceBrowser_private.h"
 #include "game/types/clJobRunner.h"
 
@@ -5,8 +6,6 @@
 extern "C" {
 extern DisplayContext *g_displayContext;
 void Frame_SetClearColor(int, int, int, int);
-void VoiceSystem_Init();
-int VoiceSystem_Shutdown();
 }
 struct clLiveTest : clJobRunner {
     clLiveTest() {

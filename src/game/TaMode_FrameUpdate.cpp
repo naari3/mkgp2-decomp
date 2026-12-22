@@ -5,6 +5,7 @@
  * the vtable through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
 /* These class names appear in the original RTTI string pool. */
+#include "game/voice/RaceVoice.h"
 #include "game/TaModeInitPrivate.h"
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
@@ -203,7 +204,6 @@ extern void *g_raceCamera;
 static void * &g_raceCamera = *(void * *)&::g_raceCamera;
 #endif
 
-void VoiceSystem_Shutdown(void);
 #ifdef __MWERKS__
 void SetActiveCamera(void *cam, int flag);
 #else /* this namespace declares SetActiveCamera with other types: a view of the same object */

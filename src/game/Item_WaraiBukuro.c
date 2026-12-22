@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/StickyItemWork.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -398,16 +399,11 @@ extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *po
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void RaceVoice_OnItemMove(void *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
-extern void RaceVoice_OnItemBlocked(void *kart, void *target);
-extern void RaceVoice_OnItemResult3(void *kart, void *target);
-extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 #ifdef __MWERKS__

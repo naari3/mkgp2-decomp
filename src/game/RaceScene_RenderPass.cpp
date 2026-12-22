@@ -1,5 +1,6 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
+#include "game/voice/RaceVoice.h"
 #include "game/types/KartModelFiles.h"
 #include "game/HudPartMask.h"
 #include "game/types/PlayerData.h"
@@ -171,7 +172,6 @@ void SetSyncTarget(int target);
 void ItemUse_ResetAllKartUseSlots(void);
 void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
-void VoiceSystem_Init(void);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
 int HeapStats_DumpForTag(const char *tag, int prev);
@@ -193,7 +193,6 @@ void GetStartPosition(int slot, float *x, int flag, float *y);
 float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
 void *CarObject_GetRenderObj(CarObject *car);
-void VoiceSystem_BindKartCarObject(int slot, CarObject *car);
 void SetPlayerCarObject(CarObject *car);
 float *CarObject_GetTransformMatrix(CarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
@@ -224,8 +223,6 @@ void HUD_SetTotalLaps(RaceHud *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
 int CardReward_GetItem(void);
-void VoiceSystem_SetCheckpointsForTotalLaps(int laps);
-void VoiceQueue_Clear(int flag);
 
 extern int g_currentSceneState;
 extern void *g_rankLog;
@@ -238,8 +235,6 @@ extern unsigned char g_nonFirstFinishFlag;
 extern unsigned char g_hitMessageEnabled;
 extern unsigned char g_ezTopUseMenuSystem;
 
-void Race_PerFrameTickAndAudio(void);
-unsigned char Live_IsConnectReady(void);
 unsigned char ItemShowcase_Update(void *overlay);
 void ItemShowcase_dtor(void *overlay, int flag);
 int rand(void);
@@ -258,8 +253,6 @@ void CoinJumpFlasher_Toggle(void *car);
 void RankingMgr_UpdatePositions(void *ai);
 float *Path_LookupCheckpointOffset(void *path, int a, int b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
-void RaceVoice_TickOvertakeTimer(int slot);
-void RaceVoice_ResetOvertakeCountdown(int slot);
 void CollisionMgr_Update(void *coll);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
 void Fog_UpdateFromCourseScene3D(void);
@@ -281,7 +274,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #endif
 void HudManager_ShowTimeUp(void *hud);
 void WeatherSystem_OnFinish(int flag);
-void VoiceSystem_StartGoalFanfare(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -349,7 +341,6 @@ void HSD_StateInvalidate(int mask);
 
 extern Deletable *g_courseData;
 
-void VoiceSystem_Shutdown(void);
 void AI_SystemDtor(void *p, int flag);
 void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);

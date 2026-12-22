@@ -13,6 +13,7 @@
  * Sub-state buffer sub = self->work.
  */
 
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -73,11 +74,6 @@ extern int Item_OrbitAnchorKart(void *, float *, int, float, float);
 static inline int Item_OrbitAnchorKart_Reordered(float k1, float k2, void *self, float *offset, int timer) { return Item_OrbitAnchorKart(self, offset, timer, k1, k2); }
 #define Item_OrbitAnchorKart Item_OrbitAnchorKart_Reordered
 #endif
-extern void RaceVoice_OnItemMove(float *pos);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
