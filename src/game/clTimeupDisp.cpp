@@ -26,15 +26,6 @@
 #include "game/types/clFloatCntScheduler.h"
 
 extern "C" {
-extern const float lbl_806DACD8;
-extern const float lbl_806DACDC;
-extern const float lbl_806DACE0;
-extern const float lbl_806DACE4;
-extern const float lbl_806DACE8;
-extern const float lbl_806DACEC;
-extern const float lbl_806DACF0;
-extern const float lbl_806DACF4;
-extern const float lbl_806DACF8;
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ReleaseResource(int);
 void PreloadResource(int);
@@ -72,18 +63,18 @@ inline clTimeupDisp::clTimeupDisp(int layer_, int id_) : clCTaskInterface(id_), 
 }
 
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
-    key1.Reset(new clFloatCntSchedule(11, lbl_806DACE0, lbl_806DACE4));
-    key1.p->Append(8, lbl_806DACE8);
-    key1.p->Append(7, lbl_806DACE4);
-    key1.p->Append(0x5A, lbl_806DACE4);
-    key2.Reset(new clFloatCntSchedule(11, lbl_806DACDC, lbl_806DACEC));
-    key2.p->Append(8, lbl_806DACF0);
-    key2.p->Append(7, lbl_806DACDC);
-    key2.p->Append(0x5A, lbl_806DACDC);
-    key3.Reset(new clFloatCntSchedule(11, lbl_806DACDC, lbl_806DACF4));
-    key3.p->Append(8, lbl_806DACF8);
-    key3.p->Append(7, lbl_806DACDC);
-    key3.p->Append(0x5A, lbl_806DACDC);
+    key1.Reset(new clFloatCntSchedule(11, (-5.0f), 310.0f));
+    key1.p->Append(8, 280.0f);
+    key1.p->Append(7, 310.0f);
+    key1.p->Append(0x5A, 310.0f);
+    key2.Reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
+    key2.p->Append(8, 0.8f);
+    key2.p->Append(7, 1.0f);
+    key2.p->Append(0x5A, 1.0f);
+    key3.Reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
+    key3.p->Append(8, 1.25f);
+    key3.p->Append(7, 1.0f);
+    key3.p->Append(0x5A, 1.0f);
     seq1.Reset(new clFloatCntScheduler(key1.p, false));
     seq2.Reset(new clFloatCntScheduler(key2.p, false));
     seq3.Reset(new clFloatCntScheduler(key3.p, false));
@@ -100,7 +91,7 @@ void clTimeupTime::Finish() {
 void clTimeupTime::Update() {
     ResCtrl rc;
     rc.resId = 0x2AFA;
-    rc.Show(lbl_806DACD8, seq1.p->tween.p->Value(), lbl_806DACDC);
+    rc.Show(320.0f, seq1.p->tween.p->Value(), 1.0f);
     rc.SetScaleXY(seq2.p->tween.p->Value(), seq3.p->tween.p->Value());
     SpriteHandle_DrawOnce(&rc, layer);
     seq1.p->Update();

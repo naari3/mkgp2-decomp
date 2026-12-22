@@ -3160,7 +3160,7 @@ game/clSpriteViewer.cpp:
 	.sdata2     start:0x806DA058 end:0x806DA080
 
 game/autodata/sdata2_806DA080.c:
-	.sdata2     start:0x806DA080 end:0x806DA200
+	.sdata2     start:0x806DA080 end:0x806DA120
 
 game/PlayerData_FromLegacyCard.cpp:
 	extab       start:0x800152BC end:0x800152C4
@@ -3195,6 +3195,10 @@ game/clFlowKart_Init.c:
 	.rodata     start:0x8039E508 end:0x8039E9F8
 	.data       start:0x8049BB30 end:0x8049BBE8
 	.sdata      start:0x806CFEC0 end:0x806CFED0
+	.sdata2     start:0x806DA120 end:0x806DA190
+
+game/autodata/sdata2_806DA190.c:
+	.sdata2     start:0x806DA190 end:0x806DA200
 
 game/KartInfoPanel.cpp:
 	extab       start:0x80015474 end:0x800154D0
@@ -3707,7 +3711,7 @@ game/clFlowFigureBT.cpp:
 	.sdata2     start:0x806DAC58 end:0x806DACA8
 
 game/autodata/sdata2_806DACA8.c:
-	.sdata2     start:0x806DACA8 end:0x806DAD00
+	.sdata2     start:0x806DACA8 end:0x806DACD8
 
 game/clFlowEntryBT.cpp:
 	extab       start:0x800198C8 end:0x80019950
@@ -3724,6 +3728,7 @@ game/clTimeupDisp.cpp:
 	.rodata     start:0x803C35F0 end:0x803C3670
 	.data       start:0x804ECA88 end:0x804ECB38
 	.sdata      start:0x806D0358 end:0x806D0388
+	.sdata2     start:0x806DACD8 end:0x806DAD00
 
 game/clCTaskManager.cpp:
 	extab       start:0x80019C80 end:0x80019C90
@@ -4042,7 +4047,7 @@ game/TimerDisp.cpp:
 	.sdata2     start:0x806DB760 end:0x806DB780
 
 game/autodata/sdata2_806DB780.c:
-	.sdata2     start:0x806DB780 end:0x806DB980
+	.sdata2     start:0x806DB780 end:0x806DB888
 
 game/FlowCardCheck.cpp:
 	extab       start:0x8001C3CC end:0x8001C704
@@ -4062,6 +4067,10 @@ game/clFlowItem.cpp:
 	.rodata     start:0x803DC0C0 end:0x803DC318
 	.data       start:0x804EE520 end:0x804EE55C
 	.sdata      start:0x806D0728 end:0x806D0798
+	.sdata2     start:0x806DB888 end:0x806DB970
+
+game/autodata/sdata2_806DB970.c:
+	.sdata2     start:0x806DB970 end:0x806DB980
 
 game/ItemSelectChoiceInit.cpp:
 	extab       start:0x8001C920 end:0x8001C938
