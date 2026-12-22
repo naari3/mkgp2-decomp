@@ -17,11 +17,6 @@
 
 void operator delete(void *) throw();
 extern "C" void Object_DtorWithGXSync(void *, int);
-extern "C" const float lbl_806D2FD0, lbl_806D2FDC, lbl_806D3054, lbl_806D3058;
-extern "C" {
-extern const float lbl_806D2FD4, lbl_806D2FD8, lbl_806D2FE0, lbl_806D2FE4;
-extern const float lbl_806D2FE8, lbl_806D2FEC, lbl_806D2FF0, lbl_806D2FF4;
-}
 
 extern "C" {
 void *Alloc(unsigned long);
@@ -111,11 +106,6 @@ inline TransitionEffectView *clScreenEffect::Create()
 extern "C" {
 double cos(double);
 double sin(double);
-extern const float lbl_806D3000, lbl_806D3004, lbl_806D3008, lbl_806D300C;
-extern const float lbl_806D3010, lbl_806D3014, lbl_806D3018, lbl_806D301C;
-extern const float lbl_806D3028, lbl_806D3038, lbl_806D303C, lbl_806D3040;
-extern const float lbl_806D3044, lbl_806D3048, lbl_806D304C, lbl_806D3050;
-extern const double lbl_806D3020, lbl_806D3030;
 void *GetCourseScene3D();
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 void Object_SetJObjPositionXYZ(void *, float, float, float);

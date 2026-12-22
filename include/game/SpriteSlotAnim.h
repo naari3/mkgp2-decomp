@@ -25,6 +25,11 @@ static inline float SpriteSlot_GetFrame(SpriteSlot *slot)
     return e->start + slot->frame;
 }
 
+static void SpriteSlot_ClearField14(SpriteSlot *slot)
+{
+    Object_SetField14_IfValid((struct clNormal3D *)slot->object, 0.0f);
+}
+
 static inline void SpriteSlot_SetAnimFrame(SpriteSlot *slot, signed char anim, float frame)
 {
     float t;
@@ -41,7 +46,7 @@ static inline void SpriteSlot_SetAnimFrame(SpriteSlot *slot, signed char anim, f
     slot->frame = t - g_itemDescriptorTable[slot->cls].anims[slot->anim].start;
     clNormal3D_SetScale((struct clNormal3D *)slot->object, SpriteSlot_GetFrame(slot), 0, 1.0f, 0.0f,
                         0.0f);
-    Object_SetField14_IfValid((struct clNormal3D *)slot->object, 0.0f);
+    SpriteSlot_ClearField14(slot);
 }
 
 #endif /* GAME_SPRITESLOTANIM_H */

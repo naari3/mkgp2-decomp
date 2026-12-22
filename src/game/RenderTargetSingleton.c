@@ -12,7 +12,6 @@ C_REGION_BEGIN
 
 #include "game/types/CharacterData.h"
 
-
 RenderTargetHolder *g_previewLight;
 unsigned int g_previewLightRefCount;
 #include "game/types/hsd_desc.h"
@@ -36,10 +35,6 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
     { 0, &g_previewLightDirDesc, 0x0004, 0, { 0x80, 0x80, 0x80, 0xFF },
     0, 0, 0 }, 0
 };
-extern char lbl_806D76D0[];
-extern char lbl_806D76D8[];
-extern float lbl_806D76E0;
-extern float lbl_806D76E4;
 extern char __vt__13clCSKartModel[];
 extern char __vt__18clCSModelInterface[];
 

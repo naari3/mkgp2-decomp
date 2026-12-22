@@ -83,9 +83,19 @@ def text_functions(data: bytes, en: str, shdrs, symtab_idx: int, text_idx: Optio
         )
         if st_shndx != text_idx or (st_info & 0xF) != 2:
             continue
-        out.append((st_value, st_size, read_str(data, strtab_sh[4], strtab_sh[5], st_name)))
+        name = read_str(data, strtab_sh[4], strtab_sh[5], st_name)
+        if st_info >> 4 == 0:
+            LOCAL_FUNCS.add(name)
+        out.append((st_value, st_size, name))
     out.sort()
     return out
+
+
+# Local (static) functions of the object being processed. One the target does
+# not have is the out-of-line copy of a static helper that was inlined into
+# its callers (mwld strips it): its relocations say nothing about the target's
+# names, and its offsets must not be matched against the target's.
+LOCAL_FUNCS: set = set()
 
 
 def func_relative(funcs: List[Tuple[int, int, str]], r_off: int) -> Optional[Tuple[str, int]]:
@@ -239,8 +249,10 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
         name = read_str(data, strtab_base, strtab_size, st_name)
         if not ANON_RE.match(name):
             continue
-        expected = target_relocs.get(r_off) if primary else None
         rel = func_relative(our_funcs, r_off)
+        if rel is not None and rel[0] in LOCAL_FUNCS and ("#func", rel[0]) not in target_relocs:
+            continue
+        expected = target_relocs.get(r_off) if primary else None
         if rel is not None and ("#func", rel[0]) in target_relocs:
             # the target has this function: match by position in it only
             expected = target_relocs.get(rel)  # type: ignore[arg-type]

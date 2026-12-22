@@ -14,47 +14,7 @@
 #include "game/singleton.h"
 
 /* Shared effect parameter pool, addressed from one section base. */
-/* The speed_curves.h table copy at the start of this unit's .rodata; the
- * ring and boost effects read the data after it through this base. */
-const float g_kartFxSpeedCurves[255] = {
-    1.0f, 0.699999988f, 0.899999976f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
-    1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
-    66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 83.3333359f,
-    1000.0f, 83.3333359f, 2000.0f, 83.3333359f, 3000.0f, 83.3333359f, 4000.0f,
-    83.3333359f, 5000.0f, 83.3333359f, 0.0f, 0.0f, 500.0f, 83.3333359f,
-    1000.0f, 83.3333359f, 2000.0f, 83.3333359f, 3000.0f, 83.3333359f, 4000.0f,
-    83.3333359f, 5000.0f, 83.3333359f, 0.0f, 0.0f, 500.0f, 83.3333359f,
-    1000.0f, 83.3333359f, 2000.0f, 83.3333359f, 3000.0f, 83.3333359f, 4000.0f,
-    83.3333359f, 5000.0f, 83.3333359f, 0.0f, 0.0f, 500.0f, 83.3333359f,
-    1000.0f, 83.3333359f, 2000.0f, 83.3333359f, 3000.0f, 83.3333359f, 4000.0f,
-    83.3333359f, 5000.0f, 83.3333359f, 0.0f, 0.0f, 500.0f, 83.3333359f,
-    1000.0f, 83.3333359f, 2000.0f, 83.3333359f, 3000.0f, 83.3333359f, 4000.0f,
-    83.3333359f, 5000.0f, 83.3333359f, 0.0f, 0.0f, 500.0f, 83.3333359f,
-    1000.0f, 83.3333359f, 2000.0f, 83.3333359f, 3000.0f, 83.3333359f, 4000.0f,
-    83.3333359f, 5000.0f, 83.3333359f,
-};
+#include "game/speed_curves.h"
 
 const float g_starAuraCharScales[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
 
@@ -75,75 +35,21 @@ const RayColors g_boostRayBaseColors = { {
     { 0.800000012f, 0.600000024f, 0.0f },
 } };
 
-const struct { float scales[26]; unsigned int flags[2]; float values[6]; } g_chainIndicatorParams = {
-    { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 1.0f, 1.60000002f },
-    { 1, 1 },
-    { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }
-};
+const float g_chainIndicatorScales[15] = { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 0.0f, 0.0f };
+extern const char *g_mutekiStarJointNames[3];
 
-const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 
-const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 
-const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
-const Vec g_kartTrailOffset = { 0.0f, 0.0f, 0.0f };
 
-const Vec g_boostRayOffset = { 0.0f, 0.0f, -7.0f };
 
-/* Constants of the callbacks before and after this part of the file
- * (0x800B53BC..0x800CC130 share this block). */
-const Vec g_driftSparkColors[10] = {
-    { 1.0f, 1.0f, 1.0f },
-    { 1.0f, 0.8f, 0.8f },
-    { 0.8f, 1.0f, 0.8f },
-    { 0.8f, 0.8f, 1.0f },
-    { 0.8f, 1.0f, 1.0f },
-    { 1.0f, 0.8f, 1.0f },
-    { 1.0f, 1.0f, 0.8f },
-    { 1.0f, 0.3f, 0.5f },
-    { 1.0f, 0.8f, 0.0f },
-    { 0.7f, 0.3f, 1.0f }
-};
 
-const ChargePlacement g_boostChargePlacements[11] = {
-    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { -1.5f, 2.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 0.0f, 3.5f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 1.5f, -1.5f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { -2.0f, 5.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { -1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { -1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
-    { { 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } }
-};
 
-const float g_flashOrbitParams[43] = {
-    0.3f, -0.3f, -1.0f, 1.0f, 0.0f, 2.0943947f, 4.1887894f, -0.17453289f,
-    0.0f, 0.17453289f, 0.0f, 5.0f, 4.0f, 0.0f, 5.0f, 4.0f,
-    0.0f, 3.0f, 5.0f, 0.0f, 4.0f, 4.0f, 0.0f, 3.0f,
-    3.5f, 0.0f, 3.0f, 5.0f, 0.0f, 3.0f, 3.0f, 0.0f,
-    4.0f, 3.5f, 0.0f, 5.0f, 4.0f, 0.0f, 5.0f, 4.0f,
-    0.0f, 3.0f, 4.0f
-};
 
-/* decl: DustPositions */
-const float g_dustStreamerPositions[30] = {
-    0.0f, 0.83f, 0.0f, -0.65f, -0.46f, 0.01f, -0.71f, 0.2f,
-    0.02f, -0.63f, 0.57f, 0.03f, 0.42f, 0.43f, 0.04f, 0.64f,
-    -0.09f, 0.05f, 0.63f, -0.55f, 0.06f, 1.0f, 0.3f, 0.5f,
-    1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f
-};
 
-const PhaseTable g_wheelSpawnPhases = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
 
-const char g_mutekiJointNameB[] = "muteki_muteki_b_joint";
 
-const char g_mutekiJointNameP[] = "muteki_muteki_p_joint";
 
-const char g_mutekiJointNameY[] = "muteki_muteki_y_joint";
 
 /* .data: the curves and scales of the kart effects below, then the star
  * aura joint names. */
@@ -173,11 +79,6 @@ Vec g_itemStatusScales[11] = {
     { 1.0f, 1.0f, 1.0f },
     { 1.0f, 1.0f, 1.0f },
     { 0.9f, 0.9f, 0.9f }
-};
-const char *g_mutekiStarJointNames[3] = {
-    g_mutekiJointNameB,
-    g_mutekiJointNameP,
-    g_mutekiJointNameY
 };
 
 typedef struct DrawEffectParamView {
@@ -292,7 +193,6 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
     return 1;
 }
 
-extern const float g_kartFxSpeedCurves[255];
 
 extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
 
@@ -320,7 +220,6 @@ static inline void SetPosV(void *slot, Vec v) { VfxSlot_SetPositionFromVec(slot,
 
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 
-extern const PhaseTable g_wheelSpawnPhases;
 
 extern void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
 
@@ -350,8 +249,6 @@ int Rand_RangeIntMax(int max);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
 typedef struct KartFxKart { unsigned char pad00[0x238]; int enabled; unsigned char pad23C[0xC8]; KartState *state; } KartFxKart;
-
-typedef struct Slot60Colors { unsigned char pad00[0x890]; Vec colors[3]; } Slot60Colors;
 
 extern void *g_screenEffect;
 
@@ -422,8 +319,6 @@ static inline void AdvanceTimers(DrawEffect *effect) {
 
 extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
 
-typedef struct BoostResources { unsigned char pad00[0x7A0]; Vec yaw; Vec pitch; Vec offsets[11]; } BoostResources;
-
 typedef struct BoostOffsets { Vec entries[11]; } BoostOffsets;
 
 extern float KartCharacterParam_GetBoostFxSizeFactor(void *driver);
@@ -442,7 +337,6 @@ static inline void FreeBoostChildren(DrawEffectLinks *payload) {
     }
 }
 
-extern const float g_flashOrbitParams[43];
 
 static inline void Timers(DrawEffect *effect) {
     if (effect->timers[0] != 0) --effect->timers[0];
@@ -529,7 +423,6 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
     return result;
 }
 
-extern const ChargePlacement g_boostChargePlacements[11];
 
 extern void VfxSlot_SetAnimFrame(void *slot, float frame);
 
@@ -934,7 +827,6 @@ static inline void Chain_RebuildHead(DrawEffect *self, float matrix[4][4], Vec e
     Chain_UpdateEnds(self, ends, &ends[1]);
 }
 
-extern const Vec g_smokeSparkOffset; /* {0, 0, -10} */
 
 /* KartFx_DispatchGroupE_StateByte: the kart effect controller (KartFxState)
  * spawns the smoke, chain indicator, boost spark, star and drift effects for
@@ -988,14 +880,6 @@ typedef struct RingAngles { float value[8]; } RingAngles;
 typedef struct RingColor { float value[3]; } RingColor;
 
 typedef struct RingOrder { int value[8]; } RingOrder;
-
-typedef struct RingColors { RingColor color; RingOrder order; } RingColors;
-
-typedef struct RingResources {
-    unsigned char before[0x588];
-    RingAngles angles;
-    RingColors colors;
-} RingResources;
 
 float BuildOrientationFromYaw(float);
 
@@ -1581,11 +1465,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
  */
 
 void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
-    const RingResources *resources = (const RingResources *)g_kartFxSpeedCurves;
     Vec position;
-    RingColor color;
-    RingAngles angles;
-    RingOrder order;
     float base[4][4];
     signed char kind;
     float strength = payload->strength;
@@ -1599,7 +1479,7 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
     switch (kind) {
     case 1: case 2: case 3:
         if (enabled) {
-            angles = resources->angles;
+            RingAngles angles = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
             angles.value[0] = BuildOrientationFromYaw(1.2217302f);
             angles.value[1] = BuildOrientationFromYaw((-1.2217302f));
             angles.value[2] = BuildOrientationFromYaw(2.356194f);
@@ -1608,8 +1488,9 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
             angles.value[5] = BuildOrientationFromYaw(3.92699f);
             angles.value[6] = BuildOrientationFromYaw(3.5779243f);
             angles.value[7] = BuildOrientationFromYaw(4.3633223f);
-            color = resources->colors.color;
-            order = resources->colors.order;
+            {
+            RingColor color = { 0.5f, 1.0f, 1.6f };
+            RingOrder order = { 1, 1 };
             { int i; for (i = 0; i < 2; ++i) {
                 int a = Rand_RangeInt(0, 2);
                 int b = a + Rand_RangeInt(1, 2);
@@ -1629,6 +1510,7 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
                     effect->flags[0] = i >= 2 ? 1 : 0;
                 }
             } }
+            }
         }
         break;
     case 4:
@@ -2028,6 +1910,10 @@ void KartFx_DispatchGroupE_StateByte(void *owner, KartFxState *payload,
  * spawned at a jittered point behind the kart; it fades in, follows the
  * kart with growing slack, then grows and fades out. */
 
+const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
+const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
+const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
+
 void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
 {
     float root[4][4];
@@ -2204,7 +2090,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (idx < 0) {
             c->color = 2;
         } else {
-            c->color = (int)g_chainIndicatorParams.scales[idx];
+            c->color = (int)g_chainIndicatorScales[idx];
         }
         self->state++;
     }
@@ -2917,6 +2803,8 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
  * One TU: both functions address the shared parameter pool (.rodata
  * 0x80329E20..) through one section anchor (regalloc_patterns 13). */
 
+const Vec g_kartTrailOffset = { 0.0f, 0.0f, 0.0f };
+
 void EffectVfx10_KartTrail_Tick(DrawEffect *self)
 {
     float root[4][4];
@@ -3009,6 +2897,8 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
     }
 }
+
+const Vec g_boostRayOffset = { 0.0f, 0.0f, -7.0f };
 
 void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     float offsetMatrix[4][4], root[4][4], matrix[4][4];
@@ -3334,6 +3224,33 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     if(e->timers[2]) --e->timers[2];
     if(e->timers[3]) --e->timers[3];
 }
+
+const Vec g_driftSparkColors[10] = {
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 0.8f, 0.8f },
+    { 0.8f, 1.0f, 0.8f },
+    { 0.8f, 0.8f, 1.0f },
+    { 0.8f, 1.0f, 1.0f },
+    { 1.0f, 0.8f, 1.0f },
+    { 1.0f, 1.0f, 0.8f },
+    { 1.0f, 0.3f, 0.5f },
+    { 1.0f, 0.8f, 0.0f },
+    { 0.7f, 0.3f, 1.0f }
+};
+
+const ChargePlacement g_boostChargePlacements[11] = {
+    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { -1.5f, 2.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 0.0f, 3.5f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 1.5f, -1.5f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { -2.0f, 5.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { -1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { -1.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } }
+};
 
 void KartFx_BoostChargeIconTick(DrawEffect *effect) {
     float base[4][4], local[4][4];
@@ -3748,6 +3665,8 @@ void KartFx_DriftPuffParticleTick(DrawEffect *effect) {
     Timers(effect);
 }
 
+const float g_flashOrbitParams[4] = { 0.3f, -0.3f, -1.0f, 1.0f };
+
 void KartFx_FlashOrbitTick(DrawEffect *effect) {
     Vec displacement;
     Vec *camera;
@@ -3914,7 +3833,6 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
 }
 
 void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
-    const BoostResources *resources = (const BoostResources *)g_kartFxSpeedCurves;
     int childIndex;
     DrawEffectLinks *payload = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
@@ -3959,9 +3877,21 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
     effect->rot.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(payload->driver));
     payload->param[0] = BuildOrientationFromYaw(0.13962631f + payload->param[0]);
     for (childIndex = 0; childIndex < 3; ++childIndex) {
-        Vec yaw = resources->yaw;
-        Vec pitch = resources->pitch;
-        BoostOffsets offsets = *(const BoostOffsets *)resources->offsets;
+        Vec yaw = { 0.0f, 2.0943947f, 4.1887894f };
+        Vec pitch = { -0.17453289f, 0.0f, 0.17453289f };
+        BoostOffsets offsets = { {
+            { 0.0f, 5.0f, 4.0f },
+            { 0.0f, 5.0f, 4.0f },
+            { 0.0f, 3.0f, 5.0f },
+            { 0.0f, 4.0f, 4.0f },
+            { 0.0f, 3.0f, 3.5f },
+            { 0.0f, 3.0f, 5.0f },
+            { 0.0f, 3.0f, 3.0f },
+            { 0.0f, 4.0f, 3.5f },
+            { 0.0f, 5.0f, 4.0f },
+            { 0.0f, 5.0f, 4.0f },
+            { 0.0f, 3.0f, 4.0f }
+        } };
         Vec offset;
         Vec position;
         float matrix[4][4];
@@ -4218,6 +4148,16 @@ void KartFx_DustStreamerSpawnerTick(DrawEffect *effect)
     DrawEffect_Free(effect);
 }
 
+const Vec g_dustStreamerPositions[7] = {
+    { 0.0f, 0.83f, 0.0f },
+    { -0.65f, -0.46f, 0.01f },
+    { -0.71f, 0.2f, 0.02f },
+    { -0.63f, 0.57f, 0.03f },
+    { 0.42f, 0.43f, 0.04f },
+    { 0.64f, -0.09f, 0.05f },
+    { 0.63f, -0.55f, 0.06f }
+};
+
 void KartFx_DustStreamerPieceTick(DrawEffect *effect)
 {
     DustPositions positions = *(const DustPositions *)g_dustStreamerPositions;
@@ -4318,7 +4258,6 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
 }
 
 void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
-    const Slot60Colors *resources = (const Slot60Colors *)g_kartFxSpeedCurves;
     KartState *s = ((KartFxKart *)e->driver)->state;
     int red = 0;
     int green;
@@ -4397,7 +4336,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
         if (1.0f < e->param[2]) e->param[2] = 1.0f;
         if (1.0f < e->param[3]) e->param[3] = 1.0f;
         {
-            Vec a = resources->colors[0], b = resources->colors[1], c = resources->colors[2];
+            Vec a = { 1.0f, 0.3f, 0.5f }, b = { 1.0f, 0.8f, 0.0f }, c = { 1.0f, 1.0f, 1.0f };
             GetSpawnPosition(&e->slot.color, 0.0f, 0.0f, 0.0f);
             Vec3_Lerp(&e->slot.color, a, e->slot.color, e->param[1]);
             Vec3_Lerp(&e->slot.color, b, e->slot.color, e->param[2]);
@@ -4496,6 +4435,8 @@ void KartFx_Slot4C_AuxAccelBurstTick(DrawEffect *effect) {
  * children (DrawEffect_KartWheel_TripleChildSpawn), one per rear wheel.
  * It fades in while the driver has status flag 8 or 0x10 set, spins at a
  * random rate and drives both children each frame. */
+
+const PhaseTable g_wheelSpawnPhases = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
 
 void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
 {
@@ -5026,7 +4967,9 @@ void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
 
 void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
 {
-    unsigned char *tbl = (unsigned char *)g_kartFxSpeedCurves;
+    /* The three Vecs after the drift spark colours (g_driftSparkColors[7..9]),
+     * read through the .rodata base like the original. */
+    unsigned char *tbl = (unsigned char *)sSpeedCurves;
 
     switch (self->state) {
     case 0:
@@ -5716,3 +5659,13 @@ void KartFx_MasterTick(DrawEffect *self)
         break;
     }
 }
+
+const char g_mutekiJointNameB[] = "muteki_muteki_b_joint";
+const char g_mutekiJointNameP[] = "muteki_muteki_p_joint";
+const char g_mutekiJointNameY[] = "muteki_muteki_y_joint";
+
+const char *g_mutekiStarJointNames[3] = {
+    g_mutekiJointNameB,
+    g_mutekiJointNameP,
+    g_mutekiJointNameY
+};

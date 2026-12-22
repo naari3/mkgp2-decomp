@@ -3580,6 +3580,20 @@ the HEAD compile), not only the function you are looking at.
   defined. So some function compiled before Frame_PostDrawOverlay expands
   the backup copy in code that leaves no instructions; not found.
 
+
+## Terrain.c does not get its own float pool yet (2026-12-22)
+
+`python3 -I tools/own_pool.py game/Terrain.c` fails twice over. (1) The
+sentinel fakematch in Terrain_InitHeight binds a `const volatile float &` to
+`lbl_806D2398`, which a literal cannot replace. (2) With that read written
+plainly, the compiled pool is 1e6, -1e5, 1e12, 0.0, 1.0, (pad), 2^52, 0.5,
+3.0, 2.0 (first use, function by function), but the target's is 2.0, 0.0,
+1.0, 1e6, 2^52, -1e5, 1e12, 0.5, 3.0. The 2.0 is only used by
+Terrain_StepAndResolve, the eighth function, and the first function's -1e5
+is sixth. So the target's pool is not in first-use order for this unit, or
+the functions' literals were met in another order (helpers defined in a
+header, perhaps). Both have to be explained before the pool can move.
+
 ## Lane 1 naming pass, 12-22: renames table and header pitfalls
 
 - `tools/extab_user_renames.json` still maps some real source names onto
@@ -3606,8 +3620,10 @@ the HEAD compile), not only the function you are looking at.
   `float angles[8]` template of zeros) and, after the eight
   BuildOrientationFromYaw calls, `color[3] = {0.5, 1.0, 1.6}` and
   `order[8] = {1, 1}` from base+0x5A8. Writing those locals (C89: the second
-  pair needs its own inner block) gives the template copies, but MWCC puts
-  the templates after all of the file's data (offset 0x8C0, not 0x588), so
-  the file-scope objects after 0x8032A3F4 must come from later in the source
-  or be templates themselves. Not landed; DrawEffectKartFx.c is the place to
-  try it.
+  pair needs its own inner block) gives the template copies. Templates and
+  file-scope objects land in .rodata in source order (functions too, under
+  -inline deferred), so the objects after the templates move down to just
+  before their functions. Landed in 0004ab0b4 (RingBurst, Slot5C, Slot60).
+  BurstSpawner_30Frame still reads g_driftSparkColors[7..9] through the
+  base: with `&g_driftSparkColors[7]` the compiler hoists the addresses
+  instead of keeping the section anchor in r31.

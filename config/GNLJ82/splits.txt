@@ -1397,13 +1397,14 @@ game/MathLib.c:
 	.text       start:0x800D2D24 end:0x800D6568
 	.sdata2     start:0x806D5920 end:0x806D5960
 
-game/autodata/sdata2_806D5960.c:
-	.sdata2     start:0x806D5960 end:0x806D5A80
-
 game/SpriteSlot.c:
 	extab       start:0x8000B1FC end:0x8000B2BC
 	extabindex  start:0x80023888 end:0x80023978
 	.text       start:0x800D6568 end:0x800D748C
+	.sdata2     start:0x806D5960 end:0x806D5978
+
+game/autodata/sdata2_806D5978.c:
+	.sdata2     start:0x806D5978 end:0x806D5A80
 
 game/ItemAlias.c:
 	extab       start:0x8000B2BC end:0x8000B2C4
@@ -1538,7 +1539,7 @@ game/ItemObject_Dossun.c:
 	.sdata2     start:0x806D5ED0 end:0x806D5F18
 
 game/autodata/sdata2_806D5F18.c:
-	.sdata2     start:0x806D5F18 end:0x806D6060
+	.sdata2     start:0x806D5F18 end:0x806D6010
 
 game/ItemObject_OnchiSpeaker.c:
 	extab       start:0x8000B624 end:0x8000B644
@@ -1564,6 +1565,7 @@ game/ItemObject_KuppaShell.c:
 	.text       start:0x800F17F4 end:0x800F2620
 	.rodata     start:0x8032F548 end:0x8032F580
 	.data       start:0x804216D8 end:0x804216F4
+	.sdata2     start:0x806D6010 end:0x806D6060
 
 game/HeartCompoundItem.c:
 	extab       start:0x8000B674 end:0x8000B68C
@@ -1573,15 +1575,13 @@ game/HeartCompoundItem.c:
 	.data       start:0x804216F8 end:0x80421710
 	.sdata2     start:0x806D6060 end:0x806D6088
 
-game/autodata/sdata2_806D6088.c:
-	.sdata2     start:0x806D6088 end:0x806D60B0
-
 game/GabyouItemUpdate.cpp:
 	extab       start:0x8000B68C end:0x8000B69C
 	extabindex  start:0x80023EE8 end:0x80023F00
 	.text       start:0x800F2D60 end:0x800F38F8
 	.rodata     start:0x8032F598 end:0x8032FA10
 	.data       start:0x80421710 end:0x80421738
+	.sdata2     start:0x806D6088 end:0x806D60B0
 
 game/KartImpactRingItem_Update.c:
 	extab       start:0x8000B69C end:0x8000B6A4
@@ -1590,7 +1590,7 @@ game/KartImpactRingItem_Update.c:
 	.sdata2     start:0x806D60B0 end:0x806D60D0
 
 game/autodata/sdata2_806D60D0.c:
-	.sdata2     start:0x806D60D0 end:0x806D6348
+	.sdata2     start:0x806D60D0 end:0x806D61D0
 
 game/GabyouTriple.c:
 	extab       start:0x8000B6A4 end:0x8000B6C4
@@ -1618,6 +1618,10 @@ game/BombItem_Active.c:
 	.text       start:0x800F6F54 end:0x800F7AFC
 	.rodata     start:0x8032FA48 end:0x8032FA74
 	.data       start:0x804217B0 end:0x804217D8
+	.sdata2     start:0x806D61D0 end:0x806D61F0
+
+game/autodata/sdata2_806D61F0.c:
+	.sdata2     start:0x806D61F0 end:0x806D6348
 
 game/TornadoItem.c:
 	extab       start:0x8000B70C end:0x8000B71C
@@ -2103,7 +2107,7 @@ game/CourseTables.c:
 	.sdata2     start:0x806D74C0 end:0x806D7670
 
 game/autodata/sdata2_806D7670.c:
-	.sdata2     start:0x806D7670 end:0x806D76F0
+	.sdata2     start:0x806D7670 end:0x806D76D0
 
 game/GetTextureByIdAndLang.c:
 	extab       start:0x8000D3D0 end:0x8000D3D8
@@ -2126,6 +2130,7 @@ game/KartPreview.c:
 	.data       start:0x8048EA98 end:0x8048EB18
 	.sdata      start:0x806CF650 end:0x806CF668
 	.sbss       start:0x806D1560 end:0x806D1568
+	.sdata2     start:0x806D76D0 end:0x806D76F0
 
 game/clCSPartsPedal.cpp:
 	extab       start:0x8000D630 end:0x8000D668
