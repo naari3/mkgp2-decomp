@@ -4685,3 +4685,36 @@ reference-returning accessor, an inline taking `const MsgPopupState *`, and a
 is read through `li rN, g_popupState@sda21` + 4), so two separate globals is
 not the answer either. Lead not closed: compare with a leaf function of the
 same shape in a unit compiled by the same compiler that matches naturally.
+
+## Card and backup record views, lane 2 (12-22 evening)
+
+- A typed struct assignment of PlayerData (or OSCalendarTime) copies member
+  by member. Where the target copies the record as one block of words
+  (CardDataCheck_UI, CardRW_ReadWriteTest_Page), assign through a word-image
+  struct (`struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; }`)
+  and keep the typed fields around it.
+- Bookkeeping_CardPage: `PlayStats *stats = &self->data->stats` shifts one
+  register; `BackupData *data = self->data; data->stats.x` matches.
+- PlayerData.c strings: with `-rostr` the tag literals of the .data card
+  field layout and of the .rodata tag tables land in .rodata in the target
+  order only when the .rodata tables are defined after the field layout.
+  The short tags (.sdata2 0x806DA080..0x806DA110, autodata) are also read by
+  PlayerDataCard.cpp ("LOSE", "MISS-GP"), and the player names there are
+  Shift-JIS, so own_pool.py does not take them; the two units may be one TU.
+- own_pool.py on the card units (12-22): CardPrinterChecker_Draw gives
+  `"%s" 200 308 296 | "RPS:" 156 76 | "%02x" 284 368 452` where the target
+  has `200 "%s" 308 296 | 156 76 "RPS:" | 284 "%02x" 368 452` (each call's
+  floats before its string, except 308/296). CardTaskManager_RenderOverlay
+  compiles 4 bytes longer with its floats first. Sci2Card, CardSaveData_Parser,
+  clFlowCard and CardPrintFlow declare pool labels as non-float, non-ASCII
+  objects, which the tool does not handle.
+- CardSave_Tick_CaptureAndStart: `g_backupData.captured = 1;
+  g_backupData.player = g_playerData;` with the real types does not match
+  (the hand fakematch stays).
+- CardSaveData_Parser's pool run (0x806D3440..0x806D34B0: VERSION, COUNTRY,
+  REMAIN, UPDATE, NAME, ..., MISS-GP, a two-pointer table to "ITEMPACK-1/2",
+  then "MKA", "%c", "\n") has the same tail as PlayerDataCard's
+  (0x806DA0C0..0x806DA120), and its ITEMPACK strings at 0x80317150 sit in
+  CardSaveData_Parser's .rodata but CardUnpackLegacy's tables point at them.
+  The legacy card code is probably one TU (CardSaveData_Parser +
+  CardUnpackLegacy) shaped like the current one (PlayerDataCard + PlayerData).
