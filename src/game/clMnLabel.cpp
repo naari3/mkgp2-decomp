@@ -6,7 +6,7 @@
 #include "game/FlowCountdown.h"
 #include "game/types/clMnTaskInterface.h"
 /* --- owned .rodata 0x803C0300..0x803C038A (tools/own_data.py) --- */
-extern "C" const unsigned int lbl_803C0300[22] = { 0x000008A9, 0x000008A9, 0x000008AA, 0x000008AB, 0x000008AC, 0x000008AD, 0x000008AE, 0x000008AF, 0x000008B0, 0x000008B1, 0x000008B2, 0x000008B3, 0x000008B4, 0x000008B5, 0x000008B6, 0x000008B7, 0x000008B8, 0x000008B9, 0x000008BA, 0x000008BB, 0x000008BC, 0x00001ADB };
+extern "C" const unsigned int kMnLabelResIds[22] = { 0x000008A9, 0x000008A9, 0x000008AA, 0x000008AB, 0x000008AC, 0x000008AD, 0x000008AE, 0x000008AF, 0x000008B0, 0x000008B1, 0x000008B2, 0x000008B3, 0x000008B4, 0x000008B5, 0x000008B6, 0x000008B7, 0x000008B8, 0x000008B9, 0x000008BA, 0x000008BB, 0x000008BC, 0x00001ADB };
 extern "C" {
 FlowSceneList *g_labelTasks;
 int g_labelLayer;
@@ -64,7 +64,7 @@ void clMnLabel::Update() {
         col = -0x100;
     }
     if (self->prev != self->cur) {
-        int res = lbl_803C0300[self->prev];
+        int res = kMnLabelResIds[self->prev];
         float px = 284.0f + Tween_GetValue(self->slideOut.p);
         float s = Tween_GetValue(self->scale.p);
         ResCtrl_Clear(&ctrl);
@@ -77,14 +77,14 @@ void clMnLabel::Update() {
             ctrl.SetColor(-1);
         }
         SpriteHandle_DrawOnce(&ctrl, self->layer);
-        res = lbl_803C0300[self->cur];
+        res = kMnLabelResIds[self->cur];
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(284.0f + Tween_GetValue(self->slideIn.p), 60.0f, 1.0f);
         ctrl.SetColor(col);
         SpriteHandle_DrawOnce(&ctrl, self->layer);
     } else {
-        int res = lbl_803C0300[self->cur];
+        int res = kMnLabelResIds[self->cur];
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(284.0f, 60.0f, 1.0f);
