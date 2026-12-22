@@ -5121,3 +5121,31 @@ Before landing a header change, unpack the headers
 `python3 -I tools/fetch_msl.py`), rerun configure, and check that
 `ninja -t targets all | grep clFlowCard.o` lists the unit. Draw2D.h broke
 main this way (fixed by 9498af9a3).
+
+## Literal pools outside the card code (lane 2, 12-22)
+
+- clEnemyRunInterface .sdata2 0x806DA428..0x806DA550 (not landed): the pool
+  ORDER can be matched. The target has `1.0f, 0.5, 3.0` right after
+  EnemyRun_PickRunChance's 60.0f, long before the first function that uses
+  them. Two plain `static` (not inline) helpers defined between
+  PhysicsState_RenewLine and EnemyRun_PickRunChance give exactly that:
+  `static float MovementLength(const CollisionVec &)` (the frsqrte loop) and,
+  defined after it, `static float MovementInverse(float length) { return
+  1.0f / length; }`, called as `MovementInverse(MovementLength(delta))` in
+  KartPhysics_ApplyMovementForce. Under `-inline deferred` each is still
+  compiled at its own source position (its literals are pooled there) and
+  auto-inlined into the callers; mwld strips the unused local copies. One
+  helper `1.0f / MovementLength(v)` pools 0.5/3.0 BEFORE 1.0 (the inlined
+  call's literals are created first), so the reciprocal must be its own
+  function. The globals take `float g = Tuned(1000000.0f)` with
+  `static inline float Tuned(float v) { return v; }` to stay dynamic (.sbss).
+- What blocks it is code: with literals, KartPhysics_GroundedMovement (the
+  `45.0f` clamp of the bend angle, and `savedStep != 0.0f`),
+  KartPhysics_UpdateSmoothing and the volatile stack slots of
+  ApplyMovementForce colour differently. A literal is a frontend
+  `createfloatconstant` temp, numbered before every backend temp, while the
+  old extern label was a codegen load (docs/mwcc_internals.md, "Vreg
+  numbering"). Swapping the comparison, `?:`, a local holding the limit and
+  `x >= 45.0f` change nothing. own_pool's automatic run also fails here,
+  because the old source aliased the labels through a `#define` in a shared
+  private header.
