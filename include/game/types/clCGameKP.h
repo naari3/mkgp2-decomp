@@ -50,7 +50,5 @@ struct clCGameKP : clCGame {
     float skycloudAngle;        /* 0xBC */
     clCGameKPCoin *particles;   /* 0xC0 */
     clCGameKP();
-    static clCGameKP *CheckType(clJobRunner *);
-    static clCGameCoinBase *CheckCoinType(clJobRunner *);
 };
 #endif /* GAME_TYPES_CLCGAMEKP_H */

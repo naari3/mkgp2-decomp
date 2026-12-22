@@ -4193,13 +4193,41 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
 - MR's (and KP's) coin members name float objects of the unit's pool, so
   the header compiles those classes only for their unit (`CGAMECOIN_MR`)
   until the float pools are settled.
-- clCGameKP (text_order and extab_order) is the same family but not
-  done: its tables go coin Draw, DrawRace, Draw, Update,
-  DefeatDemo_Update, coin Update, ..., Shell_UpdateState, ProcessInput,
-  destructor, coin destructor, constructor, and the text ends with coin
-  Draw, coin Update, coin destructor, ProcessInput. Reading: coin Draw is
-  never named (calls go through the base type) and is generated for the
-  table, first; ProcessInput is a function of a second included file.
+- clCGameKP (was text_order and extab_order; the text_order entry is gone).
+  It is the same family with more inline functions. Measured rules of a
+  deferred unit:
+  - A plain function is put on the stack when read; an inline function when
+    a generated function first names it. Several inline functions named by
+    one function come out behind it in reverse order of naming, each
+    followed by what it names itself. Update names ProcessInput,
+    Shell_UpdateState, the coins' Update, BossKoopa_UpdateAnim and
+    DefeatDemo_Update in that order and the tables go Update,
+    DefeatDemo_Update, coins' Update, BossKoopa_UpdateAnim,
+    KoopaFireball_Update, Shell_UpdateState, ProcessInput. So the helper
+    classes' functions are inline, and ProcessInput is an inline function of
+    another header (its .text is a section behind the coin header's).
+  - A virtual call through a base-class pointer names nothing; the inline
+    virtual is then generated last of all, for the table (dtor, Update,
+    Draw in declaration order).
+  - An inline virtual named by the table of the class written first (the
+    class action) is generated first.
+  - With the real clMenuInput (`new clMenuInput`) instead of a hand-built
+    object, the names "clMenuInput", "teSingleton<clMenuInput>",
+    "clCGameCoinBase", "clCGameKPCoin", "clACamera", "clCamera" end the
+    .rodata as in the target and both invented CheckType functions and the
+    two name arrays go.
+  - Left (extab_order entry stays, marked in the source): the target
+    generates coins' Draw, DrawRace, Draw; this form gives DrawRace, coins'
+    Draw, Draw. Tried: DrawRace inline (Draw, coins' Draw, DrawRace), Draw
+    inline, Draw last, base-typed pointer. Something generated in front of
+    DrawRace would have to name the coins' Draw; a function the link drops
+    could do that but nothing shows what it was.
+  - tools/postprocess_sdata2.py and the `@N` hand keys depend on the number
+    of anonymous objects compiled before them: a class added to a shared
+    header renumbers every unit that compiles it (MR's keys moved by 50
+    when DK's class got its `CGAMECOIN_DK` guard). After touching
+    CGameCoin.hpp rebuild and compare, and remap by (section, size) with
+    `objdump -t build/own_pool/game__<unit>.o`.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

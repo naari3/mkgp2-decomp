@@ -400,6 +400,7 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/ShotVec.h"
 inline void ShotVec::Zero() { x = y = z = 0.0f; }
 
+#define CGAMECOIN_DK
 #include "game/CGameCoin.hpp"
 #include "game/MiniGame.h"
 #include "game/ItemObjectManager.h"
