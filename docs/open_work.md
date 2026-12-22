@@ -1512,6 +1512,25 @@ Tried without result this round:
     819 is about dropped entries before kept ones in general. Next idea:
     find why our build emits an out-of-line ~ChildVector (the target has
     none in this unit's extab) and keep AddTracks from being emitted.
+    (12-22, lane 1) The original unit is imamura/MapAnim.cpp (its own
+    DebugPrintf strings say so). TaskBuckets.cpp (clMapAnimManager::Update
+    and the group walkers, which dynamic_cast to clMapAnim) was its front
+    and is joined (b8c46c5de); TaskBucket_Init.c (end of .text, no extab)
+    is probably the TaskBucket default constructor that __construct_array
+    gets, left separate. With the join the first four extab entries are
+    kept ones, and then the in-class ~clMapAnimBase with AddTracks /
+    AddAnimated `static inline` and no order entry LINKS without -sym on
+    (extab then differs in one action: AddInstances' new-clMapAnim cleanup
+    names ~ChildVector where the target names ~clMapAnimBase, and
+    ~clMapAnimBase lands at the start of .text). With -sym on (needed for
+    the header .text run) ELF_gen.c 819 is back: the weak ~ChildVector copy
+    is still generated after AddInstances and dropped. So the remaining
+    question is why the original's inline clMapAnim constructor needed no
+    ChildVector cleanup. Giving ChildVector / ChildVectorData a constructor
+    fixes that action but generates out-of-line ~ChildVector,
+    ~ChildVectorBase (and ~ChildVectorData) instead. Probably the real type
+    is std::vector<MatrixChild *> (three layers) and the MSL vector
+    constructor's exception handling is what is missing.
   - StrPcb_Lifetime_nm1: SOLVED (12-02) with ~StrPcbBuffer defined in a
     header included after StrPcb_Shutdown and -sym on. Same for
     clFlowCourse (fn_801D1684). A function whose extab entry is earlier than
