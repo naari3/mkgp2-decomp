@@ -26,6 +26,7 @@ struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/TireFX.h"
 #include "game/types/ItemUseStats.h"
 #include "game/types/KartHelper.h"
+#include "game/types/KartDriver.h"
 #pragma cplusplus reset
 
 /* ---- JObj_IsForwardDotBelowThreshold.c ---- */
@@ -870,30 +871,15 @@ float KartMovement_GetVelocityMagnitude(KartDriver *km) {
 /* ---- KartItem_IsAtStartSlot.c ---- */
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
-typedef struct KartItem KartItem;
-struct KartItem {
-    /* 0x000 */ unsigned char pad_000[0x1F0];
-    /* 0x1F0 */ long currentState;
-    /* 0x1F4 */ unsigned char pad_1F4[0x10];
-    /* 0x204 */ unsigned char flag204;
-    /* 0x205 */ unsigned char pad_205[0x43];
-    /* 0x248 */ int slot;
-    /* 0x24C */ unsigned char pad_24C[0x50];
-    /* 0x29C */ void *driver;
-    /* 0x2A0 */ unsigned char pad_2A0[0x20];
-    /* 0x2C0 */ long currentItemId;
-    /* 0x2C4 */ unsigned char pad_2C4[0x74];
-    /* 0x338 */ float velocity[3];
-};
 
 extern int g_kartStartSlot;
 extern void EffectHandle_Draw(void *);
 
-float *KartMovement_GetVelocityPtr(KartItem *kart) {
+float *KartMovement_GetVelocityPtr(KartDriver *kart) {
     return kart->velocity;
 }
 
-int KartItem_SetVec3At338(KartItem *kart, float *vec) {
+int KartItem_SetVec3At338(KartDriver *kart, float *vec) {
     if (vec == 0) {
         return 0;
     }
@@ -903,11 +889,11 @@ int KartItem_SetVec3At338(KartItem *kart, float *vec) {
     return 1;
 }
 
-int KartItem_IsAtStartSlot(KartItem *kart) {
-    if (kart->slot != g_kartStartSlot) {
+int KartItem_IsAtStartSlot(KartDriver *kart) {
+    if (kart->raceSlot != g_kartStartSlot) {
         return 0;
     }
-    EffectHandle_Draw(kart->driver);
+    EffectHandle_Draw(kart->driver_29C);
     return 1;
 }
 
@@ -3327,10 +3313,8 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
     return self;
 }
 
-/* ---- DisplayStruct_Init (0x80045B50) ---- */
-/* DisplayStruct_Init @ 0x80045B50..0x80045E20: constructor of the 0x380
- * byte kart display block that KartDriver_New_Full.c forwards to. Field
- * names are offsets until the layout is known. */
+/* ---- KartDriver::Init (0x80045B50, DisplayStruct_Init) ---- */
+/* Clears the members; both constructors below run it first. */
 #include "game/types/size_t.h"
 void *operator new(size_t size);
 
@@ -3338,230 +3322,121 @@ void *operator new(size_t size);
 #include "game/types/ISESlot.h"
 #include "sysdolphin/baselib/jobj.h"
 
-struct DisplayStruct {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    int f18;
-    int f1C;
-    int f20;
-    int words[49]; /* 0x24 */
-    int fE8;
-    int fEC;
-    int fF0;
-    int fF4;
-    int fF8;
-    int fFC;
-    int f100;
-    int f104;
-    unsigned char pad_108[0x4];
-    int f10C;
-    unsigned char pad_110[0x4];
-    int f114;
-    int f118;
-    int f11C;
-    int f120;
-    int f124;
-    int f128;
-    int f12C;
-    unsigned char pad_130[0x20];
-    int f150;
-    int f154;
-    int f158;
-    int f15C;
-    int f160;
-    int f164;
-    int f168;
-    int f16C;
-    float f170;
-    unsigned char pad_174[0x44];
-    int f1B8;
-    unsigned char pad_1BC[0x4];
-    float f1C0;
-    float f1C4;
-    float f1C8;
-    float f1CC;
-    float f1D0;
-    float f1D4;
-    float f1D8;
-    float f1DC;
-    float f1E0;
-    float f1E4;
-    int f1E8;
-    int f1EC;
-    int f1F0;
-    unsigned char pad_1F4[0x10];
-    char f204;
-    char f205;
-    unsigned char pad_206[0x12];
-    int f218;
-    unsigned char pad_21C[0x14];
-    char f230;
-    unsigned char pad_231[0x7];
-    int f238;
-    int f23C;
-    int f240;
-    char f244;
-    unsigned char pad_245[0x3];
-    int f248;
-    unsigned char pad_24C[0x50];
-    int f29C;
-    unsigned char pad_2A0[0x4];
-    int f2A4;
-    char f2A8;
-    signed char f2A9;
-    unsigned char pad_2AA[0x2];
-    int f2AC;
-    char f2B0;
-    char f2B1;
-    char f2B2;
-    char f2B3;
-    int f2B4;
-    char f2B8;
-    unsigned char pad_2B9[0x7];
-    int f2C0;
-    signed char f2C4;
-    char f2C5;
-    unsigned char pad_2C6[0x2];
-    int f2C8;
-    int f2CC;
-    char f2D0;
-    unsigned char pad_2D1[0x3];
-    float f2D4;
-    int f2D8;
-    ISESlot *slots[10]; /* 0x2DC */
-    int f304;
-    int f308;
-    unsigned char pad_30C[0x20];
-    int f32C;
-    unsigned char pad_330[0x8];
-    float f338;
-    float f33C;
-    float f340;
-    int f344;
-    char f348;
-    unsigned char pad_349[0x1];
-    short f34A;
-    unsigned char pad_34C[0xC];
-    int f358;
-    int f35C;
-    int f360;
-    int f364;
-    char f368;
-    unsigned char pad_369[0x3];
-    float f36C;
-    int f370;
-    unsigned char pad_374[0x8];
-    float f37C;
-
-    void Init();
-};
-
-void DisplayStruct::Init()
+void KartDriver::Init()
 {
     int i;
     int j;
 
-    f0 = 0;
-    f4 = 0;
-    f8 = 0;
-    fC = 0;
-    f10 = 0;
-    f14 = 0;
-    f29C = 0;
-    fE8 = 0;
-    fEC = 0;
-    fF0 = 0;
-    fF4 = 0;
-    fF8 = 0;
-    fFC = 0;
-    f100 = 0;
-    f104 = 0;
-    f10C = 0;
-    f114 = 0;
-    f118 = 0;
-    f11C = 0;
-    f120 = 0;
-    f124 = 0;
-    f128 = 0;
-    f12C = 0;
-    f158 = 0;
-    f15C = 0;
-    f160 = 0;
-    f154 = 0;
-    f164 = 0;
-    f170 = 0.0f;
-    f168 = 0;
-    f16C = 0;
-    f1B8 = 0;
-    f20 = 0;
-    f150 = 0;
-    f1C0 = 0.0f;
-    f1C4 = 0.0f;
-    f1C8 = 0.0f;
-    f1CC = 0.0f;
-    f37C = 1.0f;
-    f1D0 = 0.0f;
-    f1D4 = 0.0f;
-    f1D8 = 0.0f;
-    f1DC = 0.0f;
-    f1E0 = 0.0f;
-    f1E4 = 60.0f;
-    f1F0 = 0;
-    f204 = 1;
-    f2A4 = 0;
-    f2A8 = 0;
-    f2A9 = -1;
-    f1EC = f1F0;
-    f218 = -1;
-    f230 = 1;
-    f2B0 = 0;
-    f2B3 = 0;
-    f2B1 = 0;
-    f2B2 = 0;
-    f2B4 = 0;
-    f2B8 = 0;
-    f2C8 = -1;
-    f2C0 = -1;
-    f205 = 0;
-    f2C4 = -1;
-    f2C5 = 0;
-    f2AC = -1;
-    f240 = 0x3E7;
-    f244 = 0;
-    f23C = 0;
-    f248 = 0;
-    f238 = 0;
-    f2CC = 0;
-    f2D0 = 0;
-    f2D4 = 1.0f;
-    f2D8 = 5;
-    f338 = 0.0f;
-    f33C = 0.0f;
-    f340 = 0.0f;
-    f348 = 0;
-    f304 = 0;
-    f308 = 0;
-    f18 = 0;
-    f1C = 0;
-    f32C = 0;
-    f344 = 0;
-    f34A = 0;
-    f358 = -1;
-    f35C = 0;
-    f360 = 0;
-    f364 = 0;
-    f1E8 = -1;
-    f368 = 0;
-    f36C = 0.0f;
-    f370 = -1;
+    model = 0;
+    lodMid = 0;
+    lodFar = 0;
+    driver = 0;
+    animation = 0;
+    other = 0;
+    driver_29C = 0;
+    wheel[0] = 0;
+    wheel[1] = 0;
+    wheel[2] = 0;
+    wheel[3] = 0;
+    ground[0] = 0;
+    ground[1] = 0;
+    ground[2] = 0;
+    ground[3] = 0;
+    engine = 0;
+    mufflerL = 0;
+    mufflerR = 0;
+    handNull = 0;
+    teresa = 0;
+    info = 0;
+    head = 0;
+    fireJoint = 0;
+    headHappyJoint = 0;
+    headNormalJoint = 0;
+    headSadJoint = 0;
+    positionJoint = 0;
+    suspensionJoint = 0;
+    baseRotZ = 0.0f;
+    propellerJoint = 0;
+    wingJoint = 0;
+    wallHitTimer = 0;
+    ponytail = 0;
+    ponytailJoint = 0;
+    unk1C0 = 0.0f;
+    unk1C4 = 0.0f;
+    unk1C8 = 0.0f;
+    dt = 0.0f;
+    scale37C = 1.0f;
+    unk1D0 = 0.0f;
+    unk1D4 = 0.0f;
+    speed = 0.0f;
+    a1DC = 0.0f;
+    animFrame = 0.0f;
+    a1E4 = 60.0f;
+    currentState = 0;
+    flag204 = 1;
+    hitDir = 0;
+    face = 0;
+    unk2A9 = -1;
+    unk1EC = currentState;
+    contextSlot = -1;
+    unk230 = 1;
+    refusesItems = 0;
+    iseActive = 0;
+    noItems = 0;
+    unk2B2 = 0;
+    effectPhase = 0;
+    goalReached = 0;
+    currentISESlot = -1;
+    currentItemId = -1;
+    flag205 = 0;
+    itemKind = -1;
+    finished = 0;
+    participantIndex = -1;
+    lap = 0x3E7;
+    rankFixed = 0;
+    rank = 0;
+    raceSlot = 0;
+    visible_238 = 0;
+    coins = 0;
+    localPlayer = 0;
+    unk2D4 = 1.0f;
+    unk2D8 = 5;
+    velocity[0] = 0.0f;
+    velocity[1] = 0.0f;
+    velocity[2] = 0.0f;
+    chargeIconPending = 0;
+    itemBus = 0;
+    hitReaction = 0;
+    shadow = 0;
+    accessory = 0;
+    effectState = 0;
+    itemStats = 0;
+    raceTime[0] = 0;
+    a358 = -1;
+    fAllDisp = 0;
+    mslDisp = 0;
+    itemSelect = 0;
+    visible = -1;
+    freezeAnim = 0;
+    spinAngle = 0.0f;
+    spinFrame = -1;
     for (j = 0; j < 10; j++) {
-        slots[j] = new ISESlot();
+        seSlots[j] = new ISESlot();
     }
     for (i = 0; i < 49; i++) {
-        words[i] = 0;
+        parts[i] = 0;
     }
+}
+
+/* The two constructors (KartDriver_New_Full, KartDriver_New_Empty). The
+ * full one then builds the models and parts in KartDriver_InitFull. */
+KartDriver::KartDriver(int disp, int chara, void *start, int a, int b, int c)
+{
+    Init();
+    KartDriver_InitFull(this, disp, chara, start, a, b, c);
+}
+
+KartDriver::KartDriver()
+{
+    Init();
 }
