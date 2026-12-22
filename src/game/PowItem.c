@@ -88,28 +88,6 @@ extern void RaceVoice_OnItemBlocked(void *a, void *kart);
 extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
 
 /* --- extern decls: sdata2 float tuning bank --- */
-extern const float lbl_806D6178;
-extern const float lbl_806D617C;
-extern const float lbl_806D6180;
-extern const float lbl_806D6184;
-extern const float lbl_806D6188;
-extern const float lbl_806D618C;
-extern const float lbl_806D6190;
-extern const float lbl_806D6194;
-extern const float lbl_806D6198;
-extern const float lbl_806D619C;
-extern const float lbl_806D61A0;
-extern const float lbl_806D61A4;
-extern const float lbl_806D61A8;
-extern const float lbl_806D61AC;
-extern const float lbl_806D61B0;
-extern const float lbl_806D61B4;
-extern const float lbl_806D61B8;
-extern const float lbl_806D61BC;
-extern const float lbl_806D61C0;
-extern const float lbl_806D61C4;
-extern const float lbl_806D61C8;
-extern const float lbl_806D61CC;
 
 /* --- extern decls: large-data refs (@ha/@l pairs, asm_fn body only) --- */
 extern void EffectVfx4E_TextSplash_Tick(void);
@@ -143,6 +121,79 @@ typedef struct PowItem {
     PowWork work;
 } PowItem;
 
+static inline void PowItem_Fall(float *v, float g)
+{
+    *v = *v + g;
+}
+
+static void PowItem_SpawnHitFlash(Vec3 *pos, void *owner)
+{
+    int i;
+    HitEffect *fx;
+
+    for (i = 0; i < 8; i++) {
+        fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        if (fx != 0) {
+            Vec3_Copy(&fx->position.x, (float *)pos);
+            GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), (float *)fx->velocity);
+            Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+            Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+            fx->kind = 0;
+            fx->target = owner;
+            fx->item = 0;
+        }
+    }
+}
+
+static void PowItem_OrbitBack(Item *self, PowWork *sub)
+{
+    int code;
+
+    switch (self->subphase) {
+    case 0:
+        GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+        self->x3c = 0;
+        Vec3_Subtract_DestFirst(&sub->anchorOffset.x, &self->pos.x,
+                                &self->anchor->pos.x);
+        sub->timer = 0x1e;
+        self->subphase++;
+        break;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 3.0f);
+    code = Item_OrbitAnchorKart(0.26179934f, 0.26179934f, self, &sub->anchorOffset.x,
+                                sub->timer);
+    if (code != 0) {
+        self->visible = 0;
+        self->phase = 3;
+        self->subphase = 0;
+    }
+}
+
+static void PowItem_TetherToKart(Item *self, PowWork *sub)
+{
+    int code;
+
+    switch (self->subphase) {
+    case 0:
+        GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
+        self->x3c = 0;
+        sub->groundY = 0.0f;
+        sub->tetherScale = self->param;
+        self->subphase++;
+        break;
+    case 1:
+        break;
+    }
+    code = Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY);
+    if (code != 0) {
+        self->visible = 0;
+        self->phase = 3;
+        self->subphase = 0;
+    }
+}
+
 void PowItem_TickHitResolve(Item *self, PowWork *sub)
 {
     float groundY;
@@ -165,7 +216,7 @@ void PowItem_TickHitResolve(Item *self, PowWork *sub)
                                           KartDriver_GetKartRootMtx(sub->target));
             Vec3_Subtract_DestFirst(&sub->anchorOffset.x, &self->pos.x, (float *)&kartTrans);
             Vec3_Copy(&sub->anchorVelocity.x, &self->velocity.x);
-            GetSpawnPosition(lbl_806D6178, lbl_806D6178, lbl_806D6178, &self->velocity.x);
+            GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         }
         self->subphase++;
         break;
@@ -173,31 +224,31 @@ void PowItem_TickHitResolve(Item *self, PowWork *sub)
         break;
     }
     if (sub->timer == 0) {
-        self->scale = self->scale - lbl_806D61A4;
-        if (self->scale < lbl_806D6178) {
+        self->scale = self->scale - 0.05f;
+        if (self->scale < 0.0f) {
             self->visible = 0;
             self->phase = 3;
             self->subphase = 0;
             return;
         }
     }
-    Item_DecayVelocityScalar(self, lbl_806D6198);
+    Item_DecayVelocityScalar(self, 3.0f);
     switch (self->reason) {
     case 5:
         break;
     case 4:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D61A0);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
         break;
     case 9:
-        self->rotation.x = BuildOrientationFromYaw(lbl_806D61A0 + self->rotation.x);
+        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
         break;
     case 0:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D61A0);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.087266445f);
         break;
     }
     if (sub->target == 0) {
         if ((int)(unsigned char)self->reason != 5) {
-            self->velocity.y = self->velocity.y + lbl_806D61A8;
+            PowItem_Fall(&self->velocity.y, -0.1f);
         }
         probePos = self->pos;
         if (ItemObject_GetGroundTypeAt((float *)&probePos, &groundY, 0) != 0) {
@@ -205,7 +256,7 @@ void PowItem_TickHitResolve(Item *self, PowWork *sub)
             sub->groundY = groundY;
         }
     } else {
-        sub->anchorVelocity.y = sub->anchorVelocity.y + lbl_806D61A8;
+        PowItem_Fall(&sub->anchorVelocity.y, -0.1f);
         Vec3_Add_DestFirst(&sub->anchorOffset.x, &sub->anchorOffset.x, &sub->anchorVelocity.x);
         Mtx44_GetTranslation_RowMajor((float *)&anchorTrans,
                                       KartDriver_GetKartRootMtx(sub->target));
@@ -215,25 +266,6 @@ void PowItem_TickHitResolve(Item *self, PowWork *sub)
         self->visible = 0;
     } else {
         self->visible = 1;
-    }
-}
-
-static inline void PowItem_SpawnHitFlash(Vec3 *pos, void *owner)
-{
-    int i;
-    HitEffect *fx;
-
-    for (i = 0; i < 8; i++) {
-        fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
-        if (fx != 0) {
-            Vec3_Copy(&fx->position.x, (float *)pos);
-            GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(lbl_806D617C, lbl_806D6180), (float *)fx->velocity);
-            Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, lbl_806D6184 * Rand_RangeFloat(lbl_806D6188, lbl_806D618C));
-            Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, lbl_806D6184 * Rand_RangeFloat(lbl_806D6190, lbl_806D6194));
-            fx->kind = 0;
-            fx->target = owner;
-            fx->item = 0;
-        }
     }
 }
 
@@ -292,11 +324,11 @@ void PowItem_TickActive(Item *self, PowWork *sub)
         case 0:
             sub->matrixEnabled = 0;
             self->visible = 1;
-            self->scale = lbl_806D6178;
+            self->scale = 0.0f;
             self->step++;
             /* fall through */
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(lbl_806D61AC, lbl_806D61B0, lbl_806D61B4, self, 1);
+            GabyouItem_BuildLocalTransformFromHandJoint(1.2f, (-0.26179934f), 2.0f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver) != 0) {
                 self->visible = 0;
             } else {
@@ -307,7 +339,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                 self->visible = 1;
                 sub->command = 0;
                 sub->matrixEnabled = 1;
-                Item_InitLaunchFromKart(lbl_806D617C, lbl_806D6178, self, 0);
+                Item_InitLaunchFromKart(1.0f, 0.0f, self, 0);
                 self->subphase++;
                 self->step = 0;
                 break;
@@ -334,14 +366,14 @@ void PowItem_TickActive(Item *self, PowWork *sub)
             ItemHitRegistry_AddEntry(self, (unsigned char)self->step++);
             /* fall through */
         case 1:
-            self->velocity.y = self->velocity.y + lbl_806D61A8;
-            self->rotation.x = BuildOrientationFromYaw(lbl_806D61B8 + self->rotation.x);
+            PowItem_Fall(&self->velocity.y, -0.1f);
+            self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             break;
         case 2:
             break;
         }
-        Item_DecayVelocityScalar(self, lbl_806D6198);
+        Item_DecayVelocityScalar(self, 3.0f);
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
@@ -372,9 +404,9 @@ void PowItem_TickActive(Item *self, PowWork *sub)
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->tracking = 0;
-            self->velocity.y = lbl_806D61B4;
-            self->velocity.x = self->velocity.x * lbl_806D61BC;
-            self->velocity.z = self->velocity.z * lbl_806D61BC;
+            self->velocity.y = 2.0f;
+            self->velocity.x *= 0.5f;
+            self->velocity.z *= 0.5f;
             posB = self->pos;
             SoundMgr_PlaySE_Positional(0x8e, &posB, 0);
             owner = sub->target;
@@ -452,9 +484,9 @@ void PowItem_TickActive(Item *self, PowWork *sub)
             sub->child = (PowItem *)(long)(j = 0);
             if (self->hit == 1) {
                 Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->impulse.x);
-                self->velocity.y = lbl_806D61B4;
-                self->velocity.x = self->velocity.x * lbl_806D61C0;
-                self->velocity.z = self->velocity.z * lbl_806D61C0;
+                self->velocity.y = 2.0f;
+                self->velocity.x *= 0.2f;
+                self->velocity.z *= 0.2f;
                 posD = self->pos;
                 SoundMgr_PlaySE_Positional(0x8e, &posD, 0);
                 posE = self->pos;
@@ -462,9 +494,9 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                     fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
                     if (fx != 0) {
                         Vec3_Copy(&fx->position.x, (float *)&posE);
-                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(lbl_806D617C, lbl_806D6180), (float *)fx->velocity);
-                        Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, lbl_806D6184 * Rand_RangeFloat(lbl_806D6188, lbl_806D618C));
-                        Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, lbl_806D6184 * Rand_RangeFloat(lbl_806D6190, lbl_806D6194));
+                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), (float *)fx->velocity);
+                        Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                        Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                         fx->kind = 0;
                         fx->target = 0;
                         fx->item = 0;
@@ -482,9 +514,9 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                 if (fx != 0) {
                     Vec3_Copy(&fx->position.x, (float *)&posF);
                     if (owner == 0) {
-                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(lbl_806D617C, lbl_806D6180), (float *)fx->velocity);
-                        Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, lbl_806D6184 * Rand_RangeFloat(lbl_806D6188, lbl_806D618C));
-                        Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, lbl_806D6184 * Rand_RangeFloat(lbl_806D6190, lbl_806D6194));
+                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), (float *)fx->velocity);
+                        Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                        Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                     }
                     fx->kind = 0;
                     fx->target = 0;
@@ -498,7 +530,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
         }
         if (self->step != 4 && Item_CheckWallCollision(self, &wallNormal, 0) != 0) {
             bounce = wallNormal;
-            Item_BounceOffWall(lbl_806D61C0, lbl_806D6178, self, &bounce, 0x8e, 2);
+            Item_BounceOffWall(0.2f, 0.0f, self, &bounce, 0x8e, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity.x);
         }
         Vec3_Add_DestFirst((float *)&sum, &self->pos.x, &self->velocity.x);
@@ -506,12 +538,12 @@ void PowItem_TickActive(Item *self, PowWork *sub)
         if (ItemObject_GetGroundTypeAt((float *)&probe, &groundY, 0) != 0) {
         switch (self->step) {
         case 1:
-            if (sum.y < lbl_806D61AC * self->param + groundY) {
+            if (sum.y < 1.2f * self->param + groundY) {
                 posG = self->pos;
                 SoundMgr_PlaySE_Positional(0x8e, &posG, 0);
-                self->pos.y = lbl_806D61AC * self->param + groundY;
-                Vec3_ScaleXZ(&self->velocity.x, &self->velocity.x, lbl_806D61BC);
-                self->velocity.y = lbl_806D6178;
+                self->pos.y = 1.2f * self->param + groundY;
+                Vec3_ScaleXZ(&self->velocity.x, &self->velocity.x, 0.5f);
+                self->velocity.y = 0.0f;
                 sub->effect = DrawEffect_SpawnDirect(EffectVfx4E_TextSplash_Tick);
                 if (sub->effect != 0) {
                     Vec3_Copy(&sub->effect->position.x, &self->pos.x);
@@ -525,7 +557,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                     sub->child->work.driver = sub->driver;
                     ItemTracker_AcquireLock(sub->child);
                     ItemTracker_SetTrackPhase(sub->child, 1);
-                    sub->child->item.param = lbl_806D61C4;
+                    sub->child->item.param = 25.0f;
                 }
                 self->step = 2;
             }
@@ -537,14 +569,14 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                 DrawEffect_ItemHitOriented_Spawn(&fxPos, &fxVel, 2);
                 sub->effectTimer = 3;
             }
-            self->pos.y = lbl_806D61AC * self->param + groundY;
+            self->pos.y = 1.2f * self->param + groundY;
             if (sub->effect != 0) {
                 Vec3_Copy(&sub->effect->position.x, &self->pos.x);
             }
             posH = self->pos;
-            pitch = BuildOrientationFromYaw(lbl_806D61C8 + Item_ProbeForwardGroundPitch(&posH, self->rotation.y, lbl_806D61B4, lbl_806D61AC * self->param));
-            self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, lbl_806D61B8);
-            if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < lbl_806D6184) {
+            pitch = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(&posH, self->rotation.y, 2.0f, 1.2f * self->param));
+            self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.34906578f);
+            if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
                 self->step = 3;
             }
             break;
@@ -555,17 +587,17 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                 DrawEffect_ItemHitOriented_Spawn(&fxPos2, &fxVel2, 2);
                 sub->effectTimer = 3;
             }
-            self->pos.y = lbl_806D61AC * self->param + groundY;
+            self->pos.y = 1.2f * self->param + groundY;
             posI = self->pos;
-            self->rotation.x = BuildOrientationFromYaw(lbl_806D61C8 + Item_ProbeForwardGroundPitch(&posI, self->rotation.y, lbl_806D61B4, lbl_806D61AC * self->param));
+            self->rotation.x = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(&posI, self->rotation.y, 2.0f, 1.2f * self->param));
             if (sub->effect != 0) {
                 Vec3_Copy(&sub->effect->position.x, &self->pos.x);
             }
-            excess = Vec3_Magnitude_Wrapper(&self->velocity.x) - lbl_806D61CC;
-            if (lbl_806D6178 < excess) {
-                Vec3_Scale(excess * (lbl_806D617C / Vec3_Magnitude_Wrapper(&self->velocity.x)), &self->velocity.x, &self->velocity.x);
+            excess = Vec3_Magnitude_Wrapper(&self->velocity.x) - 0.3f;
+            if (0.0f < excess) {
+                Vec3_Scale(excess * (1.0f / Vec3_Magnitude_Wrapper(&self->velocity.x)), &self->velocity.x, &self->velocity.x);
             } else {
-                GetSpawnPosition(lbl_806D6178, lbl_806D6178, lbl_806D6178, &self->velocity.x);
+                GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
                 self->step = 4;
             }
             break;
@@ -599,13 +631,12 @@ void PowItem_TickActive(Item *self, PowWork *sub)
                 child->work.timer = child->work.timer - 1;
             }
             Vec3_Copy(&sub->child->item.pos.x, &self->pos.x);
-            sub->child->item.pos.y = sub->child->item.pos.y - lbl_806D61AC * self->param;
+            sub->child->item.pos.y = sub->child->item.pos.y - 1.2f * self->param;
         }
         break;
     }
 }
 #pragma pop
-
 
 void PowItem_Update(PowItem *pow)
 {
@@ -635,48 +666,13 @@ void PowItem_Update(PowItem *pow)
             PowItem_TickHitResolve(self, sub);
             break;
         case 3:
-            switch (self->subphase) {
-            case 0:
-                GetSpawnPosition(lbl_806D6178, lbl_806D6178, lbl_806D6178, &self->velocity.x);
-                self->x3c = 0;
-                sub->groundY = lbl_806D6178;
-                sub->tetherScale = self->param;
-                self->subphase++;
-                break;
-            case 1:
-                break;
-            }
-            code = Item_AdvanceTetherToJoint13(sub->tetherScale, lbl_806D61A0, lbl_806D61A0, self, &sub->groundY);
-            if (code != 0) {
-                self->visible = 0;
-                self->phase = 3;
-                self->subphase = 0;
-            }
+            PowItem_TetherToKart(self, sub);
             break;
         case 4:
             PowItem_TickHitResolve(self, sub);
             break;
         case 6:
-            switch (self->subphase) {
-            case 0:
-                GetSpawnPosition(lbl_806D6178, lbl_806D6178, lbl_806D6178, &self->velocity.x);
-                self->x3c = 0;
-                Vec3_Subtract_DestFirst(&sub->anchorOffset.x, &self->pos.x,
-                                        &self->anchor->pos.x);
-                sub->timer = 0x1e;
-                self->subphase++;
-                break;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, lbl_806D6198);
-            code = Item_OrbitAnchorKart(lbl_806D619C, lbl_806D619C, self, &sub->anchorOffset.x,
-                                        sub->timer);
-            if (code != 0) {
-                self->visible = 0;
-                self->phase = 3;
-                self->subphase = 0;
-            }
+            PowItem_OrbitBack(self, sub);
             break;
         case 9:
             PowItem_TickHitResolve(self, sub);
