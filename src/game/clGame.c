@@ -3999,7 +3999,7 @@ C_REGION_BEGIN
  */
 
 #include "game/BootDispatcher.h"
-extern void SpriteHandlePool_GC(void);
+#include "game/SpriteHandle.h"
 extern void Timer_Decrement(void);
 #include "game/PCBCheck.h"
 

@@ -19,7 +19,7 @@ extern InputState *g_pInputState;
 extern int g_figurePeerAnimIds[];
 #include "game/PCBCheck.h"
 #include "game/CreditMgr.h"
-void PreloadResource(int id);
+#include "game/SpriteHandle.h"
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 }
@@ -32,7 +32,6 @@ extern int AttractJoin_Poll(void *self);
 extern int g_figurePeerAnimIds[];
 
 
-extern void ReleaseResource(int id);
 
 }
 
