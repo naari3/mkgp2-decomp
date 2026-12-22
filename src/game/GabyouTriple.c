@@ -98,7 +98,6 @@ extern const float lbl_806D610C;
 extern const float lbl_806D6110;
 extern const float lbl_806D6114;
 extern const float lbl_806D6118;
-extern const Vec3 GabyouTripleChild_Update_rodata_8032FA28;
 
 extern signed char ItemObject_GetGroundTypeAt(Vec3 *pos, float *outGroundY, int mode);
 extern void *KartDriver_GetKartRootMtx(void *kart);
@@ -176,82 +175,240 @@ static inline void Mtx44_TransformVec3_ByValue(Vec3 *out, const Mtx44 m, Vec3 in
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 
-/* Extab entries in source order: TickHitResolve, TickActive, Update. */
+/* Built with -inline deferred, which emits functions in reverse: written
+ * Parent, Update, TickActive, TickHitResolve to come out in target order. */
 void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub *sub);
 void GabyouTripleChild_Update(GabyouTripleChild *self);
+void GabyouTripleChild_TickHitResolve(GabyouTripleChild *self, GabyouTripleChildSub *sub);
 
-void GabyouTripleChild_TickHitResolve(GabyouTripleChild *self, GabyouTripleChildSub *sub)
+
+/* GabyouTripleParent_Update (0x800F4914): triple-gabyou (thumbtack) item
+ * held over the kart. It shows three sprite children around a carried
+ * gabyou. When released (launch == 1) it launches three
+ * GabyouTripleChild objects in a spread and frees itself. */
+
+extern const float lbl_806D611C;
+extern const float lbl_806D6120;
+extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
+extern ItemObject *ItemObject_AllocGabyou(void);
+extern void ItemObject_NullTick(void);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
+extern void SpriteSlot_SetScale(void *slot, float s);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
+extern void SpriteSlot_TickAnim(void *slot);
+extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
+extern void Mtx_Copy(void *dst, void *src);
+#define WORK(o) ((ItemWorkCommon *)(o)->work)
+extern void *KartDriver_GetJointByIdx(void *kart, int idx);
+extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
+extern void Vec2_RotateY(void *dst, void *src, float a);
+
+void GabyouTripleParent_Update(ItemObject *self)
 {
-    Vec3 kartPos;
-    Vec3 kartPos2;
-    Vec3 pos;
-    Vec3 pos2;
-    float groundY;
+    GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
+    ItemObject *c;
+    int i;
 
-    switch (self->state_c9) {
+    switch (self->state) {
     case 0:
-        pos = self->pos;
-        ItemObject_GetGroundTypeAt(&pos, &sub->f_14, 0);
-        if (self->state_cb != 5) {
-            sub->timer_04 = 10;
-        } else {
-            sub->timer_04 = 0;
+        self->scale = lbl_806D611C;
+        self->sprite.alpha = lbl_806D60D0;
+        for (i = 0; i < 3; i++) {
+            sub->items[i] = ItemObject_AllocFromPool((void (*)())ItemObject_NullTick);
+            if (sub->items[i] != 0) {
+                SpriteSlot_InitNonLoop(&sub->items[i]->sprite, 0x49);
+                sub->items[i]->sprite.flags = 4;
+                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->items[i]->sprite, 1);
+                SpriteSlot_SetScale(&sub->items[i]->sprite, lbl_806D60D0);
+                sub->items[i]->scale = self->scale;
+            }
         }
-        if (sub->kart_9c != 0) {
-            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->kart_9c));
-            Vec3_Subtract_DestFirst(&sub->relPos_34, &self->pos, &kartPos);
-            Vec3_Copy(&sub->velCopy_40, &self->vel_b8);
-            GetSpawnPosition(&self->vel_b8, lbl_806D60D0, lbl_806D60D0, lbl_806D60D0);
+        sub->held = ItemObject_AllocGabyou();
+        if (sub->held != 0) {
+            sub->held->variant = 1;
         }
-        self->state_c9 = self->state_c9 + 1;
-        break;
+        self->state++;
     case 1:
-        break;
-    }
-    if (sub->timer_04 == 0) {
-        self->f_2c = self->f_2c - lbl_806D60E0;
-        if (self->f_2c < lbl_806D60D0) {
-            self->visible_28 = 0;
-            self->state_c8 = 3;
-            self->state_c9 = 0;
-            return;
+        Item_RenderFlyingFromKart(self, sub->held, 1, lbl_806D6120, lbl_806D60D0, lbl_806D611C);
+        if (sub->held != 0) {
+            self->sprite.frame = sub->held->sprite.frame;
         }
-    }
-    Item_DecayVelocityScalar(self, lbl_806D60D4);
-    switch (self->state_cb) {
-    case 0:
-        self->rotX_ac = BuildOrientationFromYaw(self->rotX_ac - lbl_806D60DC);
-        break;
-    case 4:
-        self->rotX_ac = BuildOrientationFromYaw(self->rotX_ac - lbl_806D60DC);
-        break;
-    case 5:
-        break;
-    case 9:
-        self->rotX_ac = BuildOrientationFromYaw(lbl_806D60DC + self->rotX_ac);
-        break;
-    }
-    if ((unsigned char)FinalLapCoinJump_CheckActiveForObject(sub->kart_9c) != 0) {
-        self->visible_28 = 0;
-    } else {
-        self->visible_28 = 1;
-    }
-    if (sub->kart_9c == 0) {
-        if (self->state_cb != 5) {
-            self->vel_b8.y = self->vel_b8.y + lbl_806D60E4;
+        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+            self->sprite.animated = 0;
+        } else {
+            self->sprite.animated = 1;
         }
-        pos2 = self->pos;
-        if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
-            self->pos.y = self->pos.y + (groundY - sub->f_14);
-            sub->f_14 = groundY;
+        for (i = 0; i < 3; i++) {
+            if (sub->items[i] != 0) {
+                sub->items[i]->sprite.animated = self->sprite.animated;
+                sub->items[i]->sprite.alpha = self->sprite.alpha;
+                Mtx_Copy(sub->items[i]->sprite.matrix, self->sprite.matrix);
+                Vec3_Copy(&sub->items[i]->position, &self->position);
+                SpriteSlot_SetAnimFrameAndApplyScale(&sub->items[i]->sprite, (signed char)(i + 1), self->sprite.frame);
+                SpriteSlot_TickAnim(&sub->items[i]->sprite);
+            }
         }
-    } else {
-        sub->velCopy_40.y = sub->velCopy_40.y + lbl_806D60E4;
-        Vec3_Add_DestFirst(&sub->relPos_34, &sub->relPos_34, &sub->velCopy_40);
-        Mtx44_GetTranslation_RowMajor(&kartPos2, KartDriver_GetKartRootMtx(sub->kart_9c));
-        Vec3_Add_DestFirst(&self->pos, &kartPos2, &sub->relPos_34);
+        if (sub->launch) {
+            if (sub->launch == 1) {
+                for (i = 0; i < 3; i++) {
+                    c = ItemObject_AllocFromPool((void (*)())GabyouTripleChild_Update);
+                    if (c != 0) {
+                        c->variant = i;
+                        WORK(c)->aliased = sub->aliased;
+                        WORK(c)->aliasKind = sub->aliasKind;
+                        Mtx44_GetTranslation_RowMajor(&c->position, KartDriver_GetJointByIdx(sub->driver, 0xC));
+                        Vec3_Copy(&WORK(c)->dir, &sub->launchDir);
+                        WORK(c)->owner = sub->owner;
+                        WORK(c)->driver = sub->driver;
+                        {
+                            /* launch yaw and speed of each shell */
+                            FloatTriple angles = { { 0.087266445f, 0.5235987f, -0.5235987f } };
+                            FloatTriple speeds = { { 0.0f, -0.087266445f, -0.26179934f } };
+
+                            Item_InitLaunchFromKart(lbl_806D60E8, speeds.v[self->variant], c, 0);
+                            Vec2_RotateY(&c->velocity, &c->velocity, angles.v[c->variant]);
+                        }
+                    }
+                }
+            }
+            for (i = 0; i < 3; i++) {
+                SpriteSlot_Container_Free(sub->items[i]);
+                sub->items[i] = 0;
+            }
+            SpriteSlot_Container_Free(sub->held);
+            sub->held = 0;
+            SpriteSlot_Container_Free(self);
+        }
+        break;
     }
 }
+
+
+
+
+/* Where a flying shell's trail ends, in its own space (after the parent's
+ * launch tables: deferred inlining emits those first). */
+static const Vec3 sTrailEnd = { 0.0f, 4.0f, 0.0f };
+
+void GabyouTripleChild_Update(GabyouTripleChild *self)
+{
+    GabyouTripleChildSub *sub;
+    Mtx44 m44;
+    Mtx44 m44b;
+    Vec3 trail;
+    Vec3 pos;
+
+    sub = &self->sub;
+    switch (self->state_c8) {
+    case 0:
+        sub->flag_90 = 1;
+        self->kind = 0x46;
+        SpriteSlot_InitNonLoop(self->slot_14, 0x49);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self->slot_14, 1);
+        sub->flag_00 = 1;
+        self->category_8c = 2;
+        self->f_8d = 0;
+        self->state_c8 = 1;
+        self->state_c9 = 0;
+        /* fall through */
+    case 1:
+        GabyouTripleChild_TickActive(self, sub);
+        break;
+    case 2:
+        switch (self->state_cb) {
+        case 0:
+            GabyouTripleChild_TickHitResolve(self, sub);
+            break;
+        case 3:
+            switch (self->state_c9) {
+            case 0:
+                GetSpawnPosition(&self->vel_b8, lbl_806D60D0, lbl_806D60D0, lbl_806D60D0);
+                self->flag_3c = 0;
+                sub->f_14 = lbl_806D60D0;
+                sub->f_18 = self->scale_c4;
+                self->state_c9 = self->state_c9 + 1;
+                break;
+            case 1:
+                break;
+            }
+            if (Item_AdvanceTetherToJoint13(sub->f_18, lbl_806D60DC, lbl_806D60DC, self, &sub->f_14) != 0) {
+                self->visible_28 = 0;
+                self->state_c8 = 3;
+                self->state_c9 = 0;
+            }
+            break;
+        case 4:
+            GabyouTripleChild_TickHitResolve(self, sub);
+            break;
+        case 6:
+            switch (self->state_c9) {
+            case 0:
+                GetSpawnPosition(&self->vel_b8, lbl_806D60D0, lbl_806D60D0, lbl_806D60D0);
+                self->flag_3c = 0;
+                Vec3_Subtract_DestFirst(&sub->relPos_34, &self->pos,
+                                        (const Vec3 *)((char *)self->owner_9c + 0xA0));
+                sub->timer_04 = 0x1E;
+                self->state_c9 = self->state_c9 + 1;
+                break;
+            case 1:
+                break;
+            }
+            Item_DecayVelocityScalar(self, lbl_806D60D4);
+            if (Item_OrbitAnchorKart(self, &sub->relPos_34, lbl_806D60D8, lbl_806D60D8,
+                                     sub->timer_04) != 0) {
+                self->visible_28 = 0;
+                self->state_c8 = 3;
+                self->state_c9 = 0;
+            }
+            break;
+        case 9:
+            GabyouTripleChild_TickHitResolve(self, sub);
+            break;
+        case 5:
+            GabyouTripleChild_TickHitResolve(self, sub);
+            break;
+        }
+        break;
+    case 3:
+        DrawEffect_Free(sub->effect_4c);
+        sub->effect_4c = 0;
+        if (self->variant == 0) {
+            ItemObject_DecrementCategoryBudget(self);
+        }
+        SpriteSlot_Container_Free(self);
+        return;
+    }
+    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel_b8);
+    if (sub->flag_00 != 0) {
+        Matrix4_Identity(m44);
+        Mtx44_Scale_Uniform(self->scale_c4, m44, m44);
+        Matrix4_PreMultiplyRotZ(self->rotZ_b4, m44, m44);
+        Matrix4_PreMultiplyRotX(self->rotX_ac, m44, m44);
+        Matrix4_PreMultiplyRotY(self->rotY_b0, m44, m44);
+        pos = self->pos;
+        Mtx44_Translate(m44, m44, &pos);
+        DbgScene_CopyMatrix3x4Transpose(self->mtx_48, m44);
+    }
+    if (sub->effect_4c != 0) {
+        trail = sTrailEnd;
+        Mtx_TransposeToMtx44(m44b, self->mtx_48);
+        Mtx44_TransformVec3(&((DrawEffectPartial *)sub->effect_4c)->trailEnd_8c, m44b, trail);
+        ((DrawEffectPartial *)sub->effect_4c)->scale_b0 = self->scale_c4;
+    }
+    if (sub->timer_04 != 0) {
+        sub->timer_04 = sub->timer_04 - 1;
+    }
+    if (sub->timer_08 != 0) {
+        sub->timer_08 = sub->timer_08 - 1;
+    }
+    if (sub->timer_0c != 0) {
+        sub->timer_0c = sub->timer_0c - 1;
+    }
+    if (sub->timer_10 != 0) {
+        sub->timer_10 = sub->timer_10 - 1;
+    }
+}
+
 
 /*
  * The empty `case 2: break;` in the state_ca switch gives the target's
@@ -461,223 +618,75 @@ void GabyouTripleChild_TickActive(GabyouTripleChild *self, GabyouTripleChildSub 
     }
 }
 
-void GabyouTripleChild_Update(GabyouTripleChild *self)
+void GabyouTripleChild_TickHitResolve(GabyouTripleChild *self, GabyouTripleChildSub *sub)
 {
-    GabyouTripleChildSub *sub;
-    Mtx44 m44;
-    Mtx44 m44b;
-    Vec3 trail;
+    Vec3 kartPos;
+    Vec3 kartPos2;
     Vec3 pos;
+    Vec3 pos2;
+    float groundY;
 
-    sub = &self->sub;
-    switch (self->state_c8) {
+    switch (self->state_c9) {
     case 0:
-        sub->flag_90 = 1;
-        self->kind = 0x46;
-        SpriteSlot_InitNonLoop(self->slot_14, 0x49);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self->slot_14, 1);
-        sub->flag_00 = 1;
-        self->category_8c = 2;
-        self->f_8d = 0;
-        self->state_c8 = 1;
-        self->state_c9 = 0;
-        /* fall through */
-    case 1:
-        GabyouTripleChild_TickActive(self, sub);
-        break;
-    case 2:
-        switch (self->state_cb) {
-        case 0:
-            GabyouTripleChild_TickHitResolve(self, sub);
-            break;
-        case 3:
-            switch (self->state_c9) {
-            case 0:
-                GetSpawnPosition(&self->vel_b8, lbl_806D60D0, lbl_806D60D0, lbl_806D60D0);
-                self->flag_3c = 0;
-                sub->f_14 = lbl_806D60D0;
-                sub->f_18 = self->scale_c4;
-                self->state_c9 = self->state_c9 + 1;
-                break;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->f_18, lbl_806D60DC, lbl_806D60DC, self, &sub->f_14) != 0) {
-                self->visible_28 = 0;
-                self->state_c8 = 3;
-                self->state_c9 = 0;
-            }
-            break;
-        case 4:
-            GabyouTripleChild_TickHitResolve(self, sub);
-            break;
-        case 6:
-            switch (self->state_c9) {
-            case 0:
-                GetSpawnPosition(&self->vel_b8, lbl_806D60D0, lbl_806D60D0, lbl_806D60D0);
-                self->flag_3c = 0;
-                Vec3_Subtract_DestFirst(&sub->relPos_34, &self->pos,
-                                        (const Vec3 *)((char *)self->owner_9c + 0xA0));
-                sub->timer_04 = 0x1E;
-                self->state_c9 = self->state_c9 + 1;
-                break;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, lbl_806D60D4);
-            if (Item_OrbitAnchorKart(self, &sub->relPos_34, lbl_806D60D8, lbl_806D60D8,
-                                     sub->timer_04) != 0) {
-                self->visible_28 = 0;
-                self->state_c8 = 3;
-                self->state_c9 = 0;
-            }
-            break;
-        case 9:
-            GabyouTripleChild_TickHitResolve(self, sub);
-            break;
-        case 5:
-            GabyouTripleChild_TickHitResolve(self, sub);
-            break;
-        }
-        break;
-    case 3:
-        DrawEffect_Free(sub->effect_4c);
-        sub->effect_4c = 0;
-        if (self->variant == 0) {
-            ItemObject_DecrementCategoryBudget(self);
-        }
-        SpriteSlot_Container_Free(self);
-        return;
-    }
-    Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel_b8);
-    if (sub->flag_00 != 0) {
-        Matrix4_Identity(m44);
-        Mtx44_Scale_Uniform(self->scale_c4, m44, m44);
-        Matrix4_PreMultiplyRotZ(self->rotZ_b4, m44, m44);
-        Matrix4_PreMultiplyRotX(self->rotX_ac, m44, m44);
-        Matrix4_PreMultiplyRotY(self->rotY_b0, m44, m44);
         pos = self->pos;
-        Mtx44_Translate(m44, m44, &pos);
-        DbgScene_CopyMatrix3x4Transpose(self->mtx_48, m44);
-    }
-    if (sub->effect_4c != 0) {
-        trail = GabyouTripleChild_Update_rodata_8032FA28;
-        Mtx_TransposeToMtx44(m44b, self->mtx_48);
-        Mtx44_TransformVec3(&((DrawEffectPartial *)sub->effect_4c)->trailEnd_8c, m44b, trail);
-        ((DrawEffectPartial *)sub->effect_4c)->scale_b0 = self->scale_c4;
-    }
-    if (sub->timer_04 != 0) {
-        sub->timer_04 = sub->timer_04 - 1;
-    }
-    if (sub->timer_08 != 0) {
-        sub->timer_08 = sub->timer_08 - 1;
-    }
-    if (sub->timer_0c != 0) {
-        sub->timer_0c = sub->timer_0c - 1;
-    }
-    if (sub->timer_10 != 0) {
-        sub->timer_10 = sub->timer_10 - 1;
-    }
-}
-
-/* GabyouTripleParent_Update (0x800F4914): triple-gabyou (thumbtack) item
- * held over the kart. It shows three sprite children around a carried
- * gabyou. When released (launch == 1) it launches three
- * GabyouTripleChild objects in a spread and frees itself. */
-
-extern FloatTriple GabyouTripleParent_Update_rodata_8032FA1C;
-extern FloatTriple GabyouTripleParent_Update_rodata_8032FA10;
-extern const float lbl_806D611C;
-extern const float lbl_806D6120;
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
-extern ItemObject *ItemObject_AllocGabyou(void);
-extern void ItemObject_NullTick(void);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void SpriteSlot_SetScale(void *slot, float s);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void SpriteSlot_TickAnim(void *slot);
-extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
-extern void Mtx_Copy(void *dst, void *src);
-#define WORK(o) ((ItemWorkCommon *)(o)->work)
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void Vec2_RotateY(void *dst, void *src, float a);
-
-void GabyouTripleParent_Update(ItemObject *self)
-{
-    GabyouTripleWork *sub = (GabyouTripleWork *)self->work;
-    ItemObject *c;
-    int i;
-
-    switch (self->state) {
-    case 0:
-        self->scale = lbl_806D611C;
-        self->sprite.alpha = lbl_806D60D0;
-        for (i = 0; i < 3; i++) {
-            sub->items[i] = ItemObject_AllocFromPool((void (*)())ItemObject_NullTick);
-            if (sub->items[i] != 0) {
-                SpriteSlot_InitNonLoop(&sub->items[i]->sprite, 0x49);
-                sub->items[i]->sprite.flags = 4;
-                SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->items[i]->sprite, 1);
-                SpriteSlot_SetScale(&sub->items[i]->sprite, lbl_806D60D0);
-                sub->items[i]->scale = self->scale;
-            }
-        }
-        sub->held = ItemObject_AllocGabyou();
-        if (sub->held != 0) {
-            sub->held->variant = 1;
-        }
-        self->state++;
-    case 1:
-        Item_RenderFlyingFromKart(self, sub->held, 1, lbl_806D6120, lbl_806D60D0, lbl_806D611C);
-        if (sub->held != 0) {
-            self->sprite.frame = sub->held->sprite.frame;
-        }
-        if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-            self->sprite.animated = 0;
+        ItemObject_GetGroundTypeAt(&pos, &sub->f_14, 0);
+        if (self->state_cb != 5) {
+            sub->timer_04 = 10;
         } else {
-            self->sprite.animated = 1;
+            sub->timer_04 = 0;
         }
-        for (i = 0; i < 3; i++) {
-            if (sub->items[i] != 0) {
-                sub->items[i]->sprite.animated = self->sprite.animated;
-                sub->items[i]->sprite.alpha = self->sprite.alpha;
-                Mtx_Copy(sub->items[i]->sprite.matrix, self->sprite.matrix);
-                Vec3_Copy(&sub->items[i]->position, &self->position);
-                SpriteSlot_SetAnimFrameAndApplyScale(&sub->items[i]->sprite, (signed char)(i + 1), self->sprite.frame);
-                SpriteSlot_TickAnim(&sub->items[i]->sprite);
-            }
+        if (sub->kart_9c != 0) {
+            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->kart_9c));
+            Vec3_Subtract_DestFirst(&sub->relPos_34, &self->pos, &kartPos);
+            Vec3_Copy(&sub->velCopy_40, &self->vel_b8);
+            GetSpawnPosition(&self->vel_b8, lbl_806D60D0, lbl_806D60D0, lbl_806D60D0);
         }
-        if (sub->launch) {
-            if (sub->launch == 1) {
-                for (i = 0; i < 3; i++) {
-                    c = ItemObject_AllocFromPool((void (*)())GabyouTripleChild_Update);
-                    if (c != 0) {
-                        FloatTriple angles;
-                        FloatTriple speeds;
-                        c->variant = i;
-                        WORK(c)->aliased = sub->aliased;
-                        WORK(c)->aliasKind = sub->aliasKind;
-                        Mtx44_GetTranslation_RowMajor(&c->position, KartDriver_GetJointByIdx(sub->driver, 0xC));
-                        Vec3_Copy(&WORK(c)->dir, &sub->launchDir);
-                        WORK(c)->owner = sub->owner;
-                        WORK(c)->driver = sub->driver;
-                        angles = GabyouTripleParent_Update_rodata_8032FA10;
-                        speeds = GabyouTripleParent_Update_rodata_8032FA1C;
-                        Item_InitLaunchFromKart(lbl_806D60E8, speeds.v[self->variant], c, 0);
-                        Vec2_RotateY(&c->velocity, &c->velocity, angles.v[c->variant]);
-                    }
-                }
-            }
-            for (i = 0; i < 3; i++) {
-                SpriteSlot_Container_Free(sub->items[i]);
-                sub->items[i] = 0;
-            }
-            SpriteSlot_Container_Free(sub->held);
-            sub->held = 0;
-            SpriteSlot_Container_Free(self);
-        }
+        self->state_c9 = self->state_c9 + 1;
+        break;
+    case 1:
         break;
     }
+    if (sub->timer_04 == 0) {
+        self->f_2c = self->f_2c - lbl_806D60E0;
+        if (self->f_2c < lbl_806D60D0) {
+            self->visible_28 = 0;
+            self->state_c8 = 3;
+            self->state_c9 = 0;
+            return;
+        }
+    }
+    Item_DecayVelocityScalar(self, lbl_806D60D4);
+    switch (self->state_cb) {
+    case 0:
+        self->rotX_ac = BuildOrientationFromYaw(self->rotX_ac - lbl_806D60DC);
+        break;
+    case 4:
+        self->rotX_ac = BuildOrientationFromYaw(self->rotX_ac - lbl_806D60DC);
+        break;
+    case 5:
+        break;
+    case 9:
+        self->rotX_ac = BuildOrientationFromYaw(lbl_806D60DC + self->rotX_ac);
+        break;
+    }
+    if ((unsigned char)FinalLapCoinJump_CheckActiveForObject(sub->kart_9c) != 0) {
+        self->visible_28 = 0;
+    } else {
+        self->visible_28 = 1;
+    }
+    if (sub->kart_9c == 0) {
+        if (self->state_cb != 5) {
+            self->vel_b8.y = self->vel_b8.y + lbl_806D60E4;
+        }
+        pos2 = self->pos;
+        if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
+            self->pos.y = self->pos.y + (groundY - sub->f_14);
+            sub->f_14 = groundY;
+        }
+    } else {
+        sub->velCopy_40.y = sub->velCopy_40.y + lbl_806D60E4;
+        Vec3_Add_DestFirst(&sub->relPos_34, &sub->relPos_34, &sub->velCopy_40);
+        Mtx44_GetTranslation_RowMajor(&kartPos2, KartDriver_GetKartRootMtx(sub->kart_9c));
+        Vec3_Add_DestFirst(&self->pos, &kartPos2, &sub->relPos_34);
+    }
 }
-
