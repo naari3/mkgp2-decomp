@@ -1490,15 +1490,13 @@ game/ItemObject_ChainShellPair.c:
 	.data       start:0x80421120 end:0x80421188
 	.sdata2     start:0x806D5CD0 end:0x806D5D20
 
-game/autodata/sdata2_806D5D20.c:
-	.sdata2     start:0x806D5D20 end:0x806D5D90
-
 game/GabyouItemHeld.cpp:
 	extab       start:0x8000B584 end:0x8000B5A4
 	extabindex  start:0x80023D5C end:0x80023D8C
 	.text       start:0x800E69E8 end:0x800E8818
 	.rodata     start:0x8032EAB0 end:0x8032EFF0
 	.data       start:0x80421188 end:0x804211B0
+	.sdata2     start:0x806D5D20 end:0x806D5D90
 
 game/BananaTriple.c:
 	extab       start:0x8000B5A4 end:0x8000B5C4

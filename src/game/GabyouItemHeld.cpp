@@ -43,9 +43,142 @@ void SoundMgr_PlaySE_Positional(int, Vec3, int);
 int KartItem_QueryEffectStateFromIse(void *);
 void ItemHit_Dispatch(void *, void *, const Vec3 *, void *);
 void *memset(void *, int, unsigned long);
-extern const float lbl_806D5D20, lbl_806D5D24, lbl_806D5D2C;
-extern const float lbl_806D5D34, lbl_806D5D38, lbl_806D5D3C;
-extern const float lbl_806D5D40, lbl_806D5D44, lbl_806D5D48, lbl_806D5D4C;
+
+extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
+struct Matrix4 { float m[4][4]; };
+struct GabyouDispatchView;
+struct GabyouDispatchContext {
+    unsigned char impactReady;
+    unsigned char pad01[3];
+    unsigned int timer, timer8, timerC, timer10;
+    float tetherAngle, tetherStep;
+    unsigned char pad1C[0x18];
+    Vec3 anchorOffset;
+    unsigned char pad40[0xC];
+    GabyouDispatchView *effect;
+    unsigned char pad50[0xC];
+    GabyouDispatchView *children[2];
+};
+struct GabyouDispatchView {
+    unsigned char pad00[8];
+    int type;
+    unsigned char pad0C[8];
+    unsigned char sprite[0x14];
+    signed char active;
+    unsigned char pad29[3];
+    float lifetime;
+    unsigned char pad30[0xC];
+    unsigned char collisionEnabled;
+    unsigned char pad3D[0xB];
+    float matrix[12];
+    unsigned char pad78[0x14];
+    unsigned char renderMode, renderFlags;
+    unsigned char pad8E[0xE];
+    GabyouDispatchView *anchor;
+    Vec3 position, rotation, velocity;
+    float scale;
+    signed char state, phase;
+    unsigned char padCA;
+    signed char kind;
+    unsigned char padCC[0x20];
+    GabyouDispatchContext context;
+};
+extern "C" {
+extern CameraView g_drawEffectCamera;
+void ItemObject_NullTick(GabyouDispatchView *);
+GabyouDispatchView *ItemObject_AllocFromPool(void (*)(GabyouDispatchView *));
+void Effect_TwoChild_Res3C_3D_Init(GabyouDispatchView *);
+void SpriteSlot_InitNonLoop(void *, int);
+void SpriteSlot_Container_Free(GabyouDispatchView *);
+#ifdef __MWERKS__
+void SpriteSlot_SetTransform(void *, Vec3, Vec3, float);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern void SpriteSlot_SetTransform(void *, Vec3 *, Vec3 *, float);
+static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec3 a1, Vec3 a2, float a3) { SpriteSlot_SetTransform(a0, &a1, &a2, a3); }
+#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
+#endif
+void SpriteSlot_TickAnim(void *);
+void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
+void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
+void Vec3_Copy(Vec3 *, const Vec3 *);
+float Vec3_Magnitude_Wrapper(Vec3 *);
+void Vec3_Scale(float, Vec3 *, const Vec3 *);
+int Item_AdvanceTetherToJoint13(float, float, float, GabyouDispatchView *, float *);
+int Item_OrbitAnchorKart(GabyouDispatchView *, Vec3 *, unsigned int, float, float);
+void ItemObject_DecrementCategoryBudget(GabyouDispatchView *);
+void JointByName_GetMatrix4x4Transposed(Matrix4 *, void *, const char *);
+void JointByName_GetLocalMatrix4x3(float *, void *, const char *);
+void JointByName_GetWorldPosition(Vec3 *, void *, const char *);
+void Matrix4_Identity(Matrix4 *);
+void Matrix4_PreMultiplyRotY(float, Matrix4 *, const Matrix4 *);
+void Matrix4_Multiply(Matrix4 *, const Matrix4 *, const Matrix4 *);
+void DbgScene_CopyMatrix3x4Transpose(float *, const Matrix4 *);
+#ifdef __MWERKS__
+void VfxEffect_UpdateTwoChildSpinAndSound_Helper(GabyouDispatchView *, Vec3, float, float);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(GabyouDispatchView *, Vec3 *, float, float);
+static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(GabyouDispatchView *a0, Vec3 a1, float a2, float a3) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(a0, &a1, a2, a3); }
+#define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
+#endif
+#ifdef __MWERKS__
+void Effect_TwoChildRotate_FromPhase150(GabyouDispatchView *, Vec3, float, float);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern void Effect_TwoChildRotate_FromPhase150(GabyouDispatchView *, Vec3 *, float, float);
+static inline void Effect_TwoChildRotate_FromPhase150_ByValue(GabyouDispatchView *a0, Vec3 a1, float a2, float a3) { Effect_TwoChildRotate_FromPhase150(a0, &a1, a2, a3); }
+#define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
+#endif
+
+static inline void Finish(GabyouDispatchView *item) {
+    item->active = 0;
+    item->state = 3;
+    item->phase = 0;
+}
+
+void Item_DecayVelocityScalar(void *, float);
+
+static void GabyouItem_OrbitBack(GabyouDispatchView *item, GabyouDispatchContext *context)
+{
+    switch (item->phase) {
+    case 0:
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        item->collisionEnabled = 0;
+        Vec3_Subtract_DestFirst(&context->anchorOffset, &item->position, &item->anchor->position);
+        context->timer = 30;
+        ++item->phase;
+        break;
+    case 1: break;
+    }
+    Item_DecayVelocityScalar(item, 1.0f);
+    if (Item_OrbitAnchorKart(item, &context->anchorOffset, context->timer, 0.26179934f, 0.26179934f)) {
+        Finish(item);
+        return;
+    }
+    switch (item->type) {
+    case 0x2E: Item_DecayVelocityScalar(item, 1.0f); break;
+    case 0x2F: Item_DecayVelocityScalar(item, 1.0f); break;
+    case 0x30: Item_DecayVelocityScalar(item, 0.6f); break;
+    case 0x31: Item_DecayVelocityScalar(item, 0.6f); break;
+    }
+}
+
+static void GabyouItem_TetherToKart(GabyouDispatchView *item, GabyouDispatchContext *context)
+{
+    switch (item->phase) {
+    case 0:
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        item->collisionEnabled = 0;
+        context->tetherAngle = 0.0f;
+        context->tetherStep = item->scale;
+        ++item->phase;
+        break;
+    case 1: break;
+    }
+    if (Item_AdvanceTetherToJoint13(context->tetherStep, 0.087266445f, 0.087266445f, item, &context->tetherAngle))
+        Finish(item);
+}
 
 void GabyouItem_OnHitFlush_2Eto31(GabyouHitItem *item, GabyouHitContext *context)
 {
@@ -76,16 +209,16 @@ void GabyouItem_OnHitFlush_2Eto31(GabyouHitItem *item, GabyouHitContext *context
                 GabyouHitEffect *effect = (GabyouHitEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (effect) {
                     Vec3_Copy(&effect->position, &item->position);
-                    GetSpawnPosition(&effect->velocity, 0.0f, 0.0f, lbl_806D5D2C * Rand_RangeFloat(lbl_806D5D34, lbl_806D5D38));
+                    GetSpawnPosition(&effect->velocity, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
                     Vec2_RotateX(&effect->velocity, &effect->velocity,
-                        lbl_806D5D3C * Rand_RangeFloat(lbl_806D5D40, lbl_806D5D20));
+                        0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
                     Vec2_RotateY(&effect->velocity, &effect->velocity,
-                        lbl_806D5D3C * Rand_RangeFloat(lbl_806D5D44, lbl_806D5D48));
+                        0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                     effect->flags[0] = 1;
                     effect->flags[1] = 1;
                     effect->flags[2] = 1;
                     effect->owner = context->driver;
-                    GetSpawnPosition(&effect->scale, lbl_806D5D4C, lbl_806D5D4C, lbl_806D5D24);
+                    GetSpawnPosition(&effect->scale, 0.5f, 0.5f, 1.0f);
                     effect->flags[3] = 1;
                 }
             }
@@ -118,8 +251,8 @@ void GabyouItem_OnHitFlush_2Eto31(GabyouHitItem *item, GabyouHitContext *context
  * Target and callees audited from disassembly; Ghidra was unavailable.
  * Ground/audio positions are copied by-value in the observed ABI. Literal
  * zero in the expiry calculation is required for the native FP web; the
- * existing shared-pool postprocessor maps it to lbl_806D5D20.
- * The 1.0f scale literal (lbl_806D5D24) fixes the counter store schedule.
+ * existing shared-pool postprocessor maps it to 0.0f.
+ * The 1.0f scale literal (1.0f) fixes the counter store schedule.
  * Native text is 816 bytes; automatic extab/extabindex are exact. */
 struct ImpactItem {
     unsigned char opaque00[8];
@@ -164,9 +297,6 @@ void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
 float BuildOrientationFromYaw(float);
 void Item_DecayVelocityScalar(void *, float);
-extern const float lbl_806D5D20, lbl_806D5D24, lbl_806D5D2C;
-extern const float lbl_806D5D50, lbl_806D5D54, lbl_806D5D58;
-extern const float lbl_806D5D5C, lbl_806D5D60;
 
 static inline void InitializeImpactScale(ImpactItem *item, ImpactContext *context, float scale)
 {
@@ -185,12 +315,12 @@ void GabyouItem_OnImpactTick_2Eto31(ImpactItem *item, ImpactContext *context)
         ItemObject_GetGroundTypeAt(item->position, &context->groundY, 0);
         if ((int)item->groundType != 5) context->delay = 10;
         else context->delay = 0;
-        if ((int)item->groundType == 5) item->velocity.y = lbl_806D5D20;
+        if ((int)item->groundType == 5) item->velocity.y = 0.0f;
         if (context->driver) {
-            GetSpawnPosition(&item->velocity, lbl_806D5D20, lbl_806D5D20, lbl_806D5D20);
+            GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
             Mtx44_GetTranslation_RowMajor(&initialTranslation, KartDriver_GetKartRootMtx(context->driver));
             Vec3_Subtract_DestFirst(&context->relativePosition, &item->position, &initialTranslation);
-            GetSpawnPosition(&context->velocity, lbl_806D5D20, lbl_806D5D50, lbl_806D5D20);
+            GetSpawnPosition(&context->velocity, 0.0f, 2.0f, 0.0f);
             SoundMgr_PlaySE_Positional(0xcb, item->position, 0);
         }
         InitializeImpactScale(item, context, 1.0f);
@@ -202,7 +332,7 @@ void GabyouItem_OnImpactTick_2Eto31(ImpactItem *item, ImpactContext *context)
     }
     if (context->delay == 0) {
         lifetime = item->lifetime;
-        decrement = lbl_806D5D54;
+        decrement = 0.05f;
         zero = 0.0f;
         item->lifetime = lifetime - decrement;
         if (item->lifetime < zero) {
@@ -213,28 +343,28 @@ void GabyouItem_OnImpactTick_2Eto31(ImpactItem *item, ImpactContext *context)
         }
     }
     if (!context->driver) {
-        if ((int)item->groundType != 5) item->velocity.y += lbl_806D5D58;
+        if ((int)item->groundType != 5) item->velocity.y += (-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &groundY, 0)) {
             item->position.y += groundY - context->groundY;
             context->groundY = groundY;
         }
     } else {
-        context->velocity.y += lbl_806D5D58;
+        context->velocity.y += (-0.1f);
         Vec3_Add_DestFirst(&context->relativePosition, &context->relativePosition, &context->velocity);
         Mtx44_GetTranslation_RowMajor(&currentTranslation, KartDriver_GetKartRootMtx(context->driver));
         Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->relativePosition);
     }
-    item->yaw = BuildOrientationFromYaw(lbl_806D5D5C + item->yaw);
+    item->yaw = BuildOrientationFromYaw((-0.052359864f) + item->yaw);
     switch ((signed char)item->groundType) {
-    case 9: item->yaw = BuildOrientationFromYaw(lbl_806D5D60 + item->yaw); break;
-    case 0: item->yaw = BuildOrientationFromYaw(item->yaw - lbl_806D5D60); break;
+    case 9: item->yaw = BuildOrientationFromYaw(0.052359864f + item->yaw); break;
+    case 0: item->yaw = BuildOrientationFromYaw(item->yaw - 0.052359864f); break;
     case 5: default: break;
     }
     switch (item->kind) {
-    case 0x2e: Item_DecayVelocityScalar(item, lbl_806D5D24); break;
-    case 0x2f: Item_DecayVelocityScalar(item, lbl_806D5D24); break;
-    case 0x30: Item_DecayVelocityScalar(item, lbl_806D5D2C); break;
-    case 0x31: Item_DecayVelocityScalar(item, lbl_806D5D2C); break;
+    case 0x2e: Item_DecayVelocityScalar(item, 1.0f); break;
+    case 0x2f: Item_DecayVelocityScalar(item, 1.0f); break;
+    case 0x30: Item_DecayVelocityScalar(item, 0.6f); break;
+    case 0x31: Item_DecayVelocityScalar(item, 0.6f); break;
     }
 }
 }
@@ -666,101 +796,6 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
 
 /* ---- GabyouItemDispatch.cpp ---- */
 /* --- owned .rodata 0x8032EAB0..0x8032EEAC (tools/own_data.py) --- */
-extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
-struct Matrix4 { float m[4][4]; };
-struct GabyouDispatchView;
-struct GabyouDispatchContext {
-    unsigned char impactReady;
-    unsigned char pad01[3];
-    unsigned int timer, timer8, timerC, timer10;
-    float tetherAngle, tetherStep;
-    unsigned char pad1C[0x18];
-    Vec3 anchorOffset;
-    unsigned char pad40[0xC];
-    GabyouDispatchView *effect;
-    unsigned char pad50[0xC];
-    GabyouDispatchView *children[2];
-};
-struct GabyouDispatchView {
-    unsigned char pad00[8];
-    int type;
-    unsigned char pad0C[8];
-    unsigned char sprite[0x14];
-    signed char active;
-    unsigned char pad29[3];
-    float lifetime;
-    unsigned char pad30[0xC];
-    unsigned char collisionEnabled;
-    unsigned char pad3D[0xB];
-    float matrix[12];
-    unsigned char pad78[0x14];
-    unsigned char renderMode, renderFlags;
-    unsigned char pad8E[0xE];
-    GabyouDispatchView *anchor;
-    Vec3 position, rotation, velocity;
-    float scale;
-    signed char state, phase;
-    unsigned char padCA;
-    signed char kind;
-    unsigned char padCC[0x20];
-    GabyouDispatchContext context;
-};
-extern "C" {
-extern CameraView g_drawEffectCamera;
-extern const float lbl_806D5D20, lbl_806D5D24, lbl_806D5D28, lbl_806D5D2C;
-extern const float lbl_806D5D30, lbl_806D5D50, lbl_806D5D88, lbl_806D5D8C;
-void ItemObject_NullTick(GabyouDispatchView *);
-GabyouDispatchView *ItemObject_AllocFromPool(void (*)(GabyouDispatchView *));
-void Effect_TwoChild_Res3C_3D_Init(GabyouDispatchView *);
-void SpriteSlot_InitNonLoop(void *, int);
-void SpriteSlot_Container_Free(GabyouDispatchView *);
-#ifdef __MWERKS__
-void SpriteSlot_SetTransform(void *, Vec3, Vec3, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(void *, Vec3 *, Vec3 *, float);
-static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec3 a1, Vec3 a2, float a3) { SpriteSlot_SetTransform(a0, &a1, &a2, a3); }
-#define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
-#endif
-void SpriteSlot_TickAnim(void *);
-void Vec3_Add_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec3_Subtract_DestFirst(Vec3 *, const Vec3 *, const Vec3 *);
-void Vec3_Copy(Vec3 *, const Vec3 *);
-float Vec3_Magnitude_Wrapper(Vec3 *);
-void Vec3_Scale(float, Vec3 *, const Vec3 *);
-int Item_AdvanceTetherToJoint13(float, float, float, GabyouDispatchView *, float *);
-int Item_OrbitAnchorKart(GabyouDispatchView *, Vec3 *, unsigned int, float, float);
-void ItemObject_DecrementCategoryBudget(GabyouDispatchView *);
-void JointByName_GetMatrix4x4Transposed(Matrix4 *, void *, const char *);
-void JointByName_GetLocalMatrix4x3(float *, void *, const char *);
-void JointByName_GetWorldPosition(Vec3 *, void *, const char *);
-void Matrix4_Identity(Matrix4 *);
-void Matrix4_PreMultiplyRotY(float, Matrix4 *, const Matrix4 *);
-void Matrix4_Multiply(Matrix4 *, const Matrix4 *, const Matrix4 *);
-void DbgScene_CopyMatrix3x4Transpose(float *, const Matrix4 *);
-#ifdef __MWERKS__
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(GabyouDispatchView *, Vec3, float, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(GabyouDispatchView *, Vec3 *, float, float);
-static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(GabyouDispatchView *a0, Vec3 a1, float a2, float a3) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(a0, &a1, a2, a3); }
-#define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
-#endif
-#ifdef __MWERKS__
-void Effect_TwoChildRotate_FromPhase150(GabyouDispatchView *, Vec3, float, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_TwoChildRotate_FromPhase150(GabyouDispatchView *, Vec3 *, float, float);
-static inline void Effect_TwoChildRotate_FromPhase150_ByValue(GabyouDispatchView *a0, Vec3 a1, float a2, float a3) { Effect_TwoChildRotate_FromPhase150(a0, &a1, a2, a3); }
-#define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
-#endif
-
-static inline void Finish(GabyouDispatchView *item) {
-    item->active = 0;
-    item->state = 3;
-    item->phase = 0;
-}
-
 void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
 {
     unsigned int ones, tens;
@@ -812,44 +847,9 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
     case 2:
         switch (item->kind) {
         case 1: GabyouItem_OnHitFlush_2Eto31((GabyouHitItem *)item, (GabyouHitContext *)context); break;
-        case 3:
-            switch (item->phase) {
-            case 0:
-                GetSpawnPosition(&item->velocity, lbl_806D5D20, lbl_806D5D20, lbl_806D5D20);
-                item->collisionEnabled = 0;
-                context->tetherAngle = 0.0f;
-                context->tetherStep = item->scale;
-                ++item->phase;
-                break;
-            case 1: break;
-            }
-            if (Item_AdvanceTetherToJoint13(context->tetherStep, lbl_806D5D30, lbl_806D5D30, item, &context->tetherAngle))
-                Finish(item);
-            break;
+        case 3: GabyouItem_TetherToKart(item, context); break;
         case 4: GabyouItem_OnHitFlush_2Eto31((GabyouHitItem *)item, (GabyouHitContext *)context); break;
-        case 6:
-            switch (item->phase) {
-            case 0:
-                GetSpawnPosition(&item->velocity, lbl_806D5D20, lbl_806D5D20, lbl_806D5D20);
-                item->collisionEnabled = 0;
-                Vec3_Subtract_DestFirst(&context->anchorOffset, &item->position, &item->anchor->position);
-                context->timer = 30;
-                ++item->phase;
-                break;
-            case 1: break;
-            }
-            Item_DecayVelocityScalar(item, lbl_806D5D24);
-            if (Item_OrbitAnchorKart(item, &context->anchorOffset, context->timer, lbl_806D5D28, lbl_806D5D28)) {
-                Finish(item);
-                break;
-            }
-            switch (item->type) {
-            case 0x2E: Item_DecayVelocityScalar(item, lbl_806D5D24); break;
-            case 0x2F: Item_DecayVelocityScalar(item, lbl_806D5D24); break;
-            case 0x30: Item_DecayVelocityScalar(item, lbl_806D5D2C); break;
-            case 0x31: Item_DecayVelocityScalar(item, lbl_806D5D2C); break;
-            }
-            break;
+        case 6: GabyouItem_OrbitBack(item, context); break;
         case 7: GabyouItem_OnHitFlush_2Eto31((GabyouHitItem *)item, (GabyouHitContext *)context); break;
         case 9: GabyouItem_OnImpactTick_2Eto31((ImpactItem *)item, (ImpactContext *)context); break;
         case 5: GabyouItem_OnImpactTick_2Eto31((ImpactItem *)item, (ImpactContext *)context); break;
@@ -908,13 +908,13 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
                     else JointByName_GetMatrix4x4Transposed(&jointMatrix, item->sprite, "item_left_time_joint");
                 }
                 Matrix4_Identity(&rotationMatrix);
-                Matrix4_PreMultiplyRotY(lbl_806D5D88, &rotationMatrix, &rotationMatrix);
+                Matrix4_PreMultiplyRotY(3.141592f, &rotationMatrix, &rotationMatrix);
                 Matrix4_Multiply(&jointMatrix, &rotationMatrix, &jointMatrix);
                 DbgScene_CopyMatrix3x4Transpose(context->children[i]->matrix, &jointMatrix);
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;
                 if ((unsigned int)(signed char)context->children[i]->sprite[9] != digit) {
-                    SpriteSlot_SetAnimFrameAndApplyScale(context->children[i]->sprite, (signed char)digit, lbl_806D5D20);
+                    SpriteSlot_SetAnimFrameAndApplyScale(context->children[i]->sprite, (signed char)digit, 0.0f);
                     if (i == 0) SoundMgr_PlaySE_Positional(0x97, item->position, 0);
                 }
                 Vec3_Copy(&context->children[i]->position, &item->position);
@@ -928,7 +928,7 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
             if (item->type == 0x2E) JointByName_GetWorldPosition(&effectPosition, item->sprite, "bom_small2_effect_joint");
             else JointByName_GetWorldPosition(&effectPosition, item->sprite, "item_null2_joint");
             if (item->active) VfxEffect_UpdateTwoChildSpinAndSound_Helper(context->effect, effectPosition, item->scale, item->lifetime);
-            else VfxEffect_UpdateTwoChildSpinAndSound_Helper(context->effect, effectPosition, item->scale, lbl_806D5D20);
+            else VfxEffect_UpdateTwoChildSpinAndSound_Helper(context->effect, effectPosition, item->scale, 0.0f);
         }
         break;
     }
@@ -947,13 +947,13 @@ void GabyouItem_Dispatch_2Eto31(GabyouDispatchView *item)
             JointByName_GetWorldPosition(&cameraEffectPosition, item->sprite, "item_center_joint");
             Vec3_Subtract_DestFirst(&cameraOffset, &cameraEffectPosition, (Vec3 *)(&g_drawEffectCamera.eye));
             float magnitude = Vec3_Magnitude_Wrapper(&cameraOffset);
-            magnitude = lbl_806D5D24 / magnitude;
-            magnitude = lbl_806D5D50 * magnitude;
+            magnitude = 1.0f / magnitude;
+            magnitude = 2.0f * magnitude;
             magnitude = item->scale * magnitude;
             Vec3_Scale(magnitude, &cameraOffset, &cameraOffset);
             Vec3_Add_DestFirst(&cameraEffectPosition, &cameraEffectPosition, &cameraOffset);
-            if (item->active) Effect_TwoChildRotate_FromPhase150(context->effect, cameraEffectPosition, lbl_806D5D8C * item->scale, item->lifetime);
-            else Effect_TwoChildRotate_FromPhase150(context->effect, cameraEffectPosition, lbl_806D5D8C * item->scale, lbl_806D5D20);
+            if (item->active) Effect_TwoChildRotate_FromPhase150(context->effect, cameraEffectPosition, 1.2f * item->scale, item->lifetime);
+            else Effect_TwoChildRotate_FromPhase150(context->effect, cameraEffectPosition, 1.2f * item->scale, 0.0f);
         }
         break;
     }
