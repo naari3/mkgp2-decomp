@@ -48,7 +48,7 @@ const char *Course_GetName(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
 unsigned char FaceEffect_IsSlotActive(int);
-const char *get_title_name(void *, int, int, int, int);
+#include "game/RankLog.h"
 int GetDisplayBufferIndex();
 short FaceEffect_GetEmblemId(int);
 int FaceEffect_GetEmblemRes(int);
