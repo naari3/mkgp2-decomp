@@ -4444,6 +4444,24 @@ literals, ours is " " Update Select(60, double) ctor(116 92 140 -2, then 346
 front but add a second and third 450, so the original shared one 450 some
 other way; 193/346/454 landing inside Select is still unexplained.
 
+Pool order survey of the own_pool "order of literals" units (12-22, lane 2;
+T = target, C = ours with every label written as a literal):
+- clFlowEntry: T 0 1 0.0165 6 320 240 1.5 3 -1, C 0 6 0.0165 1.5 3 -1 320
+  240 1. clFlowEntryBT: T 1000 0.5 6 320 240 1 0.0165 1.5 3 0 -1, C 1000 0.5
+  6 0.0165 1.5 3 0 -1 320 240 1. The constructor's fade sprite arguments
+  (320, 240, 1) are created between Draw and Update. A probe reproduces that
+  only with a plain (not inline) function holding them, defined between
+  Update and Draw: MWCC generates it in place and keeps it out of line, so
+  the original probably had such a function that the linker dropped (the
+  same finding as the clTPLLoad note above). Inline or static inline helpers
+  keep the constants at the call site. Not written, since it would be an
+  invented function.
+- ThinkBoxCreate: T ... 0 2.4 M 4.2 60 0.25 ..., C ... 0 60 0.25 4.2 2.4 M.
+- clDNStartDino: T 0.5 0.7 -0.5 0.02 ... 0 3 ..., C 0 0.5 0.7 3 ... (0.0 is
+  created first in ours, -0.5..0.975 later).
+- clFlowGpPlease: ours opens with 1.75 0 2.125 0 that the target pool does
+  not have at all (the target run starts at 0, 1, 1/30).
+
 ## Strings back to literals, lane 1 pass (12-22 evening)
 
 `python3 -I tools/string_objects.py` counts them; per unit, try every name with
