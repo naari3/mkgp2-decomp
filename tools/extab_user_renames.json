@@ -12669,5 +12669,8 @@
   },
   "src/game/Item_Kamen.c": {
     "@62": "sTargetOffset"
+  },
+  "src/sysdolphin/baselib/displayfunc.c": {
+    "@670": "zOne"
   }
 }
