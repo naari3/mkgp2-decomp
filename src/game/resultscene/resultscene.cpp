@@ -1,5 +1,17 @@
 /* ---- resultscene.cpp ---- */
 
+/* -inline deferred -sym on. ~SpriteHolder (resultscene_shared.h) and the
+ * inline half of clCSSceneEnding::clTaskInterface (types/clCSSceneEnding.h)
+ * are generated behind clCSSceneEnding::Update, which names them, and sit
+ * in their headers' .text behind this file's. The static initializer
+ * follows them: see types/StrippedHeaderFunction.h (fakematch, a stand-in
+ * for whatever the original generated last). Tried instead: the weak
+ * clSceneInterface table (its destructor is generated behind
+ * clCSSceneEnding_Create, not last). */
+#define STRIPPED_HEADER_FUNCTION resultscene_StrippedHeaderFunction
+#include "game/types/StrippedHeaderFunction.h"
+#define RESULTSCENE_INLINE_SPRITE_HOLDER
+#define CLTASKINTERFACE_INLINE
 #include "game/resultscene_shared.h"
 
 #include "game/speed_curves.h"
@@ -127,14 +139,6 @@ extern const int EndingIntroSpriteIds[6] = {
 };
 }
 
-
-SpriteHolder::~SpriteHolder() throw() {
-    Sprite_Destroy(s, 1);
-}
-
-clCSSceneEnding::clTaskInterface::~clTaskInterface() {}
-
-unsigned char clCSSceneEnding::clTaskInterface::IsFinished() { return 1; }
 
 void clCSSceneEnding::clTaskInterface::Update() {}
 

@@ -51,10 +51,20 @@ struct clCSSceneEnding : clSceneInterface {
 };
 
 struct clCSSceneEnding::clTaskInterface {
+#ifdef CLTASKINTERFACE_INLINE
+    /* The defining unit (resultscene.cpp): the destructor and IsFinished
+     * are the class body's, Update and Draw (the key function) are in the
+     * .cpp. Measured there; see docs/thread_tips.md. */
+    virtual ~clTaskInterface() {}
+    virtual void Update();
+    virtual void Draw();
+    virtual unsigned char IsFinished() { return 1; }
+#else
     virtual ~clTaskInterface();
     virtual void Update();
     virtual void Draw();
     virtual unsigned char IsFinished();
+#endif
 };
 
 /* The winner on the podium under falling confetti, then the accolade
