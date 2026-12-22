@@ -1706,7 +1706,6 @@ DATA_ALIGN4_TUS = [
     "game/PreloadEffectResources",
     "sysdolphin/baselib/mobj",
     "game/ContinueSceneTick",
-    "game/Item_KannsyakuDama",
     "game/ItemUseStats",
     "game/KartItemRender",
     "game/Item_GunyaGummi",
@@ -1743,7 +1742,9 @@ def _inject_data_align4_tus() -> None:
 
 
 # Same as DATA_ALIGN4_TUS, for TUs that also carry weak inline copies
-# (e.g. shared dtors). Dropping .comment would lose MWLD's weak flags, so
+# (e.g. shared dtors) or static helpers whose out-of-line copies MWLD must
+# strip. Dropping .comment would lose MWLD's weak flags and per-symbol
+# dead stripping, so
 # only the .data alignment inside .comment and the section header is pinned.
 DATA_ALIGN4_WEAK_TUS = [
     "game/NamCam",
@@ -1756,6 +1757,7 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/ItemViewer",
     "game/clCoinDisp",
     "game/clCardErrCheck",
+    "game/Item_KannsyakuDama",
 ]
 
 

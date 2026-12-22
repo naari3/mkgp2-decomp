@@ -1714,7 +1714,7 @@ game/Item_RarryX.c:
 	.sdata2     start:0x806D66C0 end:0x806D66E0
 
 game/autodata/sdata2_806D66E0.c:
-	.sdata2     start:0x806D66E0 end:0x806D6920
+	.sdata2     start:0x806D66E0 end:0x806D6718
 
 game/Item_Explosion.c:
 	extab       start:0x8000B864 end:0x8000B874
@@ -1726,6 +1726,10 @@ game/Item_KannsyakuDama.c:
 	extabindex  start:0x800241C4 end:0x800241E8
 	.text       start:0x80108484 end:0x801092B0
 	.data       start:0x80421B30 end:0x80421BAC
+	.sdata2     start:0x806D6718 end:0x806D6748
+
+game/autodata/sdata2_806D6748.c:
+	.sdata2     start:0x806D6748 end:0x806D6920
 
 game/Item_PetitMonster.c:
 	extab       start:0x8000B88C end:0x8000B8A4
