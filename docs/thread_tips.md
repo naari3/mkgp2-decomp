@@ -3046,6 +3046,17 @@ sits in front of the first function's own constants is a dropped function.
   routine right after ErrorDisplay prints it (the linker drops it, its
   extab entry too). Remapping the json: extab keys by owning function
   (extabindex relocations), .data objects by size and order.
+- csSceneCoinMilage.cpp owns its .sdata2 (12-22, lane 2): the pool opens
+  with 0.0, 1.0, 1/30 ahead of every literal of the scene, which no
+  function here makes first; a FAKEMATCH never-called fade start
+  (`track->Set(0.0f, 1.0f, 0.033333335f)`, defined last so -inline
+  deferred generates it first) stands in, and OWN_POOL_DROP_WEAK=1 skips
+  the weak std::sqrtf statics. clFlowBtPlease's pool (0x806D9F70) has the
+  same 0, 1, 1/30, 30, double head (its Update's fade start and timer)
+  but its Draw is generated first and our build makes clPlayerPlate's
+  1.0/0.0165 there; not landed. Stale build/GNLJ82/asm/game/*.s of
+  removed units (anon_801D286C, ranking_display, GpPleaseInit, ...) made
+  own_pool --list call these pools shared: delete them first.
 - Sci2Card.cpp owns its .sdata2 (0x806D2EB8..F8): the singleton pointer
   first, then the two doubles Sci2Port's inline constructor turns into
   bytes at run time (lfd + fctiwz), then "NONE".."Disable" as literals.
