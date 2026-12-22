@@ -36,7 +36,7 @@ void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 
-float BiribiriLand_Render_data_806CF5F0 = -20.0f;
+float g_biribiriGlowYOffset = -20.0f;
 extern void *g_screenEffect;
 extern void *g_drawManager;
 extern const float lbl_806D7320;
@@ -107,7 +107,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         Object_RenderJObjTree(obs->model[model], 7);
         if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].a.x);
-            Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].a.y + BiribiriLand_Render_data_806CF5F0);
+            Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].a.y + g_biribiriGlowYOffset);
             Object_SetJObjField40(obs->model[5], obs->obstacles[i].a.z);
             Object_SetJObjRotationY(obs->model[5], yaw);
             Object_RenderJObjTree(obs->model[5], 7);
@@ -117,7 +117,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         Object_RenderJObjTree(obs->model[model], 7);
         if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].b.x);
-            Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].b.y + BiribiriLand_Render_data_806CF5F0);
+            Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].b.y + g_biribiriGlowYOffset);
             Object_SetJObjField40(obs->model[5], obs->obstacles[i].b.z);
             Object_SetJObjRotationY(obs->model[5], yaw);
             Object_RenderJObjTree(obs->model[5], 7);

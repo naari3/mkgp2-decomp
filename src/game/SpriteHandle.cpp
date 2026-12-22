@@ -744,7 +744,6 @@ float LUT_Cosine(float);
 float LUT_Sine(float);
 signed char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *x, float *y);
-extern unsigned int SpriteHandle_rodata_80332528[];
 void *memset(void *p, int c, unsigned long n);
 void __destroy_arr(void *, void *, unsigned long, unsigned long);
 void DoublyLinkedList_Init(void *);

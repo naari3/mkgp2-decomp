@@ -1101,9 +1101,6 @@ game/VSModeIntro.cpp:
 	.sdata      start:0x806CF1B0 end:0x806CF1C0
 	.sdata2     start:0x806D4908 end:0x806D4910
 
-game/autodata/sdata2_806D4910.c:
-	.sdata2     start:0x806D4910 end:0x806D4DE8
-
 game/ItemRes_LookupDatPathByKey.c:
 	.text       start:0x800A58A0 end:0x800A59F0
 	.rodata     start:0x80322200 end:0x80324B10
@@ -1122,6 +1119,7 @@ game/RankLog.cpp:
 	.bss        start:0x805D2F40 end:0x805D3320
 	.sdata      start:0x806CF1E8 end:0x806CF238
 	.sbss       start:0x806D13D0 end:0x806D1458
+	.sdata2     start:0x806D4910 end:0x806D4DE8
 
 game/WarpDashMgr.c:
 	extab       start:0x80009E04 end:0x80009ED0
@@ -1353,7 +1351,7 @@ game/DrawEffectCoinFx.c:
 	.sdata2     start:0x806D5770 end:0x806D5850
 
 game/autodata/sdata2_806D5850.c:
-	.sdata2     start:0x806D5850 end:0x806D5920
+	.sdata2     start:0x806D5850 end:0x806D5870
 
 game/DbgMenu.cpp:
 	extab       start:0x8000AC10 end:0x8000B0BC
@@ -1362,6 +1360,7 @@ game/DbgMenu.cpp:
 	.rodata     start:0x8032D04C end:0x8032D098
 	.data       start:0x8041C990 end:0x8041CBA8
 	.sdata      start:0x806CF330 end:0x806CF3BC
+	.sdata2     start:0x806D5870 end:0x806D5920
 
 game/autodata/sdata_806CF3C0.c:
 	.sdata      start:0x806CF3C0 end:0x806CF460
@@ -1658,7 +1657,7 @@ game/HandOverItem.c:
 	.sdata2     start:0x806D63C0 end:0x806D63F8
 
 game/autodata/sdata2_806D63F8.c:
-	.sdata2     start:0x806D63F8 end:0x806D66C0
+	.sdata2     start:0x806D63F8 end:0x806D64B8
 
 game/StarItem.c:
 	extab       start:0x8000B78C end:0x8000B7B4
@@ -1678,6 +1677,10 @@ game/Item_KinokoNoKona.c:
 	extabindex  start:0x800240C8 end:0x800240E0
 	.text       start:0x80100284 end:0x80100F64
 	.data       start:0x80421868 end:0x80421890
+	.sdata2     start:0x806D64B8 end:0x806D64E8
+
+game/autodata/sdata2_806D64E8.c:
+	.sdata2     start:0x806D64E8 end:0x806D6578
 
 game/Item_SealMissile.c:
 	extab       start:0x8000B7DC end:0x8000B804
@@ -1692,6 +1695,10 @@ game/Item_KartPart.c:
 	.text       start:0x80103144 end:0x801046C4
 	.rodata     start:0x80330D10 end:0x803311D0
 	.data       start:0x804218E0 end:0x80421A28
+	.sdata2     start:0x806D6578 end:0x806D65E0
+
+game/autodata/sdata2_806D65E0.c:
+	.sdata2     start:0x806D65E0 end:0x806D66C0
 
 game/Item_WaraiBukuro.c:
 	extab       start:0x8000B814 end:0x8000B834
@@ -1713,7 +1720,7 @@ game/Item_RarryX.c:
 	.sdata2     start:0x806D66C0 end:0x806D66E0
 
 game/autodata/sdata2_806D66E0.c:
-	.sdata2     start:0x806D66E0 end:0x806D69A8
+	.sdata2     start:0x806D66E0 end:0x806D6718
 
 game/Item_Explosion.c:
 	extab       start:0x8000B864 end:0x8000B874
@@ -1725,6 +1732,10 @@ game/Item_KannsyakuDama.c:
 	extabindex  start:0x800241C4 end:0x800241E8
 	.text       start:0x80108484 end:0x801092B0
 	.data       start:0x80421B30 end:0x80421BAC
+	.sdata2     start:0x806D6718 end:0x806D6748
+
+game/autodata/sdata2_806D6748.c:
+	.sdata2     start:0x806D6748 end:0x806D6878
 
 game/Item_PetitMonster.c:
 	extab       start:0x8000B88C end:0x8000B8A4
@@ -1750,6 +1761,10 @@ game/Item_ItemFuuinMisile.c:
 	extabindex  start:0x80024290 end:0x800242B4
 	.text       start:0x8010DA90 end:0x8010EA84
 	.data       start:0x80421C78 end:0x80421CA0
+	.sdata2     start:0x806D6878 end:0x806D68C0
+
+game/autodata/sdata2_806D68C0.c:
+	.sdata2     start:0x806D68C0 end:0x806D68E0
 
 game/Item_HanakusoBakudan.c:
 	extab       start:0x8000B914 end:0x8000B92C
@@ -1763,6 +1778,7 @@ game/Item_Pooka.c:
 	.text       start:0x8010F40C end:0x8011040C
 	.rodata     start:0x80331BD8 end:0x80332038
 	.data       start:0x80421CC8 end:0x80421CF0
+	.sdata2     start:0x806D68E0 end:0x806D6920
 
 game/Item_NazoNoTamago.c:
 	extab       start:0x8000B93C end:0x8000B94C
@@ -1770,6 +1786,7 @@ game/Item_NazoNoTamago.c:
 	.text       start:0x8011040C end:0x80111124
 	.rodata     start:0x80332038 end:0x80332470
 	.data       start:0x80421CF0 end:0x80421D18
+	.sdata2     start:0x806D6920 end:0x806D6948
 
 game/Item_PrincessBird.c:
 	extab       start:0x8000B94C end:0x8000B964
@@ -1777,12 +1794,20 @@ game/Item_PrincessBird.c:
 	.text       start:0x80111124 end:0x80111D8C
 	.rodata     start:0x80332470 end:0x80332498
 	.data       start:0x80421D18 end:0x80421D40
+	.sdata2     start:0x806D6948 end:0x806D6978
 
 game/Item_BikuuriBall.c:
-	extab       start:0x8000B964 end:0x8000B97C
-	extabindex  start:0x8002432C end:0x80024350
-	.text       start:0x80111D8C end:0x8011297C
+	extab       start:0x8000B964 end:0x8000B974
+	extabindex  start:0x8002432C end:0x80024344
+	.text       start:0x80111D8C end:0x80112738
 	.data       start:0x80421D40 end:0x80421D64
+	.sdata2     start:0x806D6978 end:0x806D6998
+
+game/Item_Tick_Bero.c:
+	extab       start:0x8000B974 end:0x8000B97C
+	extabindex  start:0x80024344 end:0x80024350
+	.text       start:0x80112738 end:0x8011297C
+	.sdata2     start:0x806D6998 end:0x806D69A8
 
 game/Item_Tick_Triple.c:
 	extab       start:0x8000B97C end:0x8000B984
@@ -1797,13 +1822,14 @@ game/Item_SuperStar.c:
 	.data       start:0x80421DA0 end:0x80421DC8
 	.sdata2     start:0x806D69A8 end:0x806D69C0
 
-game/autodata/sdata2_806D69C0.c:
-	.sdata2     start:0x806D69C0 end:0x806D6D28
-
 game/Item_HigeMissile.c:
 	extab       start:0x8000B994 end:0x8000B9AC
 	extabindex  start:0x80024374 end:0x80024398
 	.text       start:0x80113114 end:0x80113F30
+	.sdata2     start:0x806D69C0 end:0x806D6A10
+
+game/autodata/sdata2_806D6A10.c:
+	.sdata2     start:0x806D6A10 end:0x806D6A68
 
 game/Item_PumpShot.c:
 	extab       start:0x8000B9AC end:0x8000B9D4
@@ -1817,6 +1843,10 @@ game/Item_UsaMimi.c:
 	extabindex  start:0x800243D4 end:0x80024404
 	.text       start:0x80115474 end:0x80116120
 	.data       start:0x80421FC0 end:0x80421FE0
+	.sdata2     start:0x806D6A68 end:0x806D6AC0
+
+game/autodata/sdata2_806D6AC0.c:
+	.sdata2     start:0x806D6AC0 end:0x806D6B38
 
 game/Item_GunyaGummi.c:
 	extab       start:0x8000B9F4 end:0x8000BA2C
@@ -1829,6 +1859,10 @@ game/Item_NezumiBakudan.c:
 	extabindex  start:0x80024458 end:0x80024470
 	.text       start:0x80117494 end:0x80117E08
 	.rodata     start:0x803324C0 end:0x803324D8
+	.sdata2     start:0x806D6B38 end:0x806D6B70
+
+game/autodata/sdata2_806D6B70.c:
+	.sdata2     start:0x806D6B70 end:0x806D6C28
 
 game/Item_NiseMarioCoin.c:
 	extab       start:0x8000BA3C end:0x8000BA54
@@ -1847,6 +1881,10 @@ game/Item_OjamaFrame.c:
 	extabindex  start:0x800244DC end:0x80024500
 	.text       start:0x80119F80 end:0x8011AD98
 	.data       start:0x80422188 end:0x804221A8
+	.sdata2     start:0x806D6C28 end:0x806D6C68
+
+game/autodata/sdata2_806D6C68.c:
+	.sdata2     start:0x806D6C68 end:0x806D6CD8
 
 game/Item_Kamen.c:
 	extab       start:0x8000BA9C end:0x8000BABC
@@ -1859,6 +1897,7 @@ game/Item_TibikkoGusuri.c:
 	extab       start:0x8000BABC end:0x8000BAD4
 	extabindex  start:0x80024530 end:0x80024554
 	.text       start:0x8011C008 end:0x8011CC34
+	.sdata2     start:0x806D6CD8 end:0x806D6D28
 
 game/Item_Unibo.c:
 	extab       start:0x8000BAD4 end:0x8000BAE4
@@ -1884,9 +1923,6 @@ game/SpriteHandle.cpp:
 	.sbss       start:0x806D14F0 end:0x806D1508
 	.sdata2     start:0x806D6D88 end:0x806D6DD8
 
-game/autodata/sdata2_806D6DD8.c:
-	.sdata2     start:0x806D6DD8 end:0x806D6E18
-
 game/autodata/rodata_803325D0.c:
 	.rodata     start:0x803325D0 end:0x80332678
 
@@ -1894,6 +1930,7 @@ game/ResourceTable_GetFlagsByte.c:
 	.text       start:0x801223E8 end:0x80122BB0
 	.rodata     start:0x80332678 end:0x80355078
 	.data       start:0x80422208 end:0x8048DAA8
+	.sdata2     start:0x806D6DD8 end:0x806D6E18
 
 game/MiniGame.c:
 	extab       start:0x8000BCDC end:0x8000BD9C
@@ -5299,9 +5336,6 @@ musyx/runtime/hardware.c:
 	.sbss       start:0x806D2058 end:0x806D2060
 	.sdata2     start:0x806DCB10 end:0x806DCB38
 
-game/autodata/sdata2_806DCB38.c:
-	.sdata2     start:0x806DCB38 end:0x806DCB88
-
 musyx/runtime/hw_aramdma.c:
 	.text       start:0x802BA730 end:0x802BB460
 	.bss        start:0x806CA608 end:0x806CAF10
@@ -5323,10 +5357,12 @@ musyx/runtime/reverb_fx.c:
 musyx/runtime/reverb.c:
 	.text       start:0x802BBAD8 end:0x802BC754
 	.data       start:0x804FB020 end:0x804FB040
+	.sdata2     start:0x806DCB38 end:0x806DCB80
 
 musyx/runtime/chorus_fx.c:
 	.text       start:0x802BC754 end:0x802BCF94
 	.data       start:0x804FB040 end:0x804FB840
+	.sdata2     start:0x806DCB80 end:0x806DCB88
 
 sysdolphin/baselib/dobj.c:
 	.text       start:0x802BCF94 end:0x802BD6A4

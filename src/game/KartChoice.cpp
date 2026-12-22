@@ -62,8 +62,8 @@ extern "C" void ChoiceChild_Draw(clFaceRank *self) {
     if (self->hidden == 1) return;
     float sy;
     float sx;
-    sx = self->scale * (1.4f * lbl_806D6DE4);
-    sy = self->scale * (1.4f * lbl_806D6DE8);
+    sx = self->scale * (1.4f * g_faceIconScaleX);
+    sy = self->scale * (1.4f * g_faceIconScaleY);
     int active = 0;
     if (self->alias != -1) {
         SpriteHandle_SetPos(self->sprites[0], self->x, self->y);

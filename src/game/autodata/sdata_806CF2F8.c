@@ -190,10 +190,10 @@ extern char g_emptyString[];
 
 unsigned int g_risingTextDuration = 0xF;
 float g_risingTextVelocityY = -25.0f;
-float RisingTextSprite_Update_data_806CF300 = 2.0f;
-float RisingTextSprite_Update_data_806CF304 = 0.4f;
-float RisingTextSprite_Update_data_806CF308 = 1.5f;
-float RisingTextSprite_Update_data_806CF30C = 15.0f;
+float g_risingTextBoostAccel = 2.0f;
+float g_risingTextAccel = 0.4f;
+float g_risingTextBoostGrowth = 1.5f;
+float g_risingTextMaxScale = 15.0f;
 unsigned char lbl_806CF310[] = "?@ABC";
 unsigned char lbl_806CF318[] = "DEFGH";
 int g_sprMng2TestResStopCount = 13;

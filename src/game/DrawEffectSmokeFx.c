@@ -189,7 +189,7 @@ typedef struct RingPair { float value[2]; } RingPair;
 
 
 /* per child: three times, three scales, three alphas (as Effect_KartJoint12) */
-DustCurve Effect_DustBurst4_Update_data_8041A398[4] = {
+DustCurve g_dustBurstCurves[4] = {
     { { 0.0f, 2.0f, 5.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f } },
     { { 2.0f, 7.0f, 11.0f, 0.0f, 1.0f, 2.0f, 0.0f, 1.0f, 0.0f } },
     { { 5.0f, 7.0f, 11.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f } },
@@ -299,7 +299,7 @@ void Effect_DustBurst4_Update(DrawEffect *self) {
         return;
     }
     for (i = 0; i < 4; ++i) {
-        UpdateChild(self, group, &delta, i, &Effect_DustBurst4_Update_data_8041A398[i],
+        UpdateChild(self, group, &delta, i, &g_dustBurstCurves[i],
                     &g_drawEffectCamera.eye);
     }
 }

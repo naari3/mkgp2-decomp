@@ -31,6 +31,95 @@ extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int f
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
+typedef struct ItemPickTable { unsigned char b[9]; } ItemPickTable;
+
+extern void SpriteSlot_InitNonLoop(void *slot, int animId);
+extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
+extern int Rand_RangeIntMax(int max);
+extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
+extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
+extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
+extern void Vec3_Copy(void *dst, void *src);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern float BuildOrientationFromYaw(float yaw);
+extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
+extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
+
+extern int g_gameMode;
+extern int g_tamagoPickCursor;
+
+static void Item_NazoNoTamago_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_NazoNoTamago_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u14.tether = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        if (self->mode != 5) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        self->step++;
+    case 1:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    if (self->mode == 9) {
+        self->velocity.y += -0.1f;
+    }
+    if (self->mode == 9) {
+        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
+    }
+    Item_DecayVelocityScalar(self, 3.0f);
+}
+
 void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec n;
@@ -203,25 +292,6 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-typedef struct ItemPickTable { unsigned char b[9]; } ItemPickTable;
-
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
-extern int Rand_RangeIntMax(int max);
-extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
-extern void Vec3_Copy(void *dst, void *src);
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern float BuildOrientationFromYaw(float yaw);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-
-extern int g_gameMode;
-extern int g_tamagoPickCursor;
-
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
     if (*t != 0) {
@@ -269,37 +339,6 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
     self->step = 0;
 }
 
-static inline void Item_TickFall(ItemObject *self, ItemWorkCommon *sub)
-{
-    switch (self->step) {
-    case 0:
-        if (self->mode != 5) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
-        self->step++;
-    case 1:
-        break;
-    }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-            return;
-        }
-    }
-    if (self->mode == 9) {
-        self->velocity.y += -0.1f;
-    }
-    if (self->mode == 9) {
-        self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
-    }
-    Item_DecayVelocityScalar(self, 3.0f);
-}
-
 void Item_Tick_NazoNoTamago(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
@@ -334,42 +373,13 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
             Item_ResolveHit(self, sub);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                sub->u14.tether = 0.0f;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_NazoNoTamago_TetherToKart(self, sub);
             break;
         case 4:
             Item_ResolveHit(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 3.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_NazoNoTamago_OrbitBack(self, sub);
             break;
         case 9:
             Item_TickFall(self, sub);

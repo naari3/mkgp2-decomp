@@ -1,8 +1,4 @@
 /* --- owned .rodata 0x80332678..0x80355078 (tools/own_data.py) --- */
-extern char lbl_806D6DEC[];
-extern char lbl_806D6DF4[];
-extern char lbl_806D6DFC[];
-extern char lbl_806D6E04[];
 const char *const kResourcePathTable[4804] = {
     "adjust.tpl",
     "at_sp_aouver.tpl",
@@ -4809,11 +4805,14 @@ const char *const kResourcePathTable[4804] = {
     "tpl2_TIME_UP.tpl",
     "tpl2_TIME_UP_a.tpl"
 };
+const char *const g_resTableExtName = "master";
+const float g_faceIconScaleX = 0.45410156f;
+const float g_faceIconScaleY = 0.4947917f;
 const void *const g_namcamPhotoPaths[4] = {
-    (void *)&lbl_806D6DEC,
-    (void *)&lbl_806D6DF4,
-    (void *)&lbl_806D6DFC,
-    (void *)&lbl_806D6E04
+    (void *)"namcam1",
+    (void *)"namcam2",
+    (void *)"namcam3",
+    (void *)"namcam4"
 };
 const char *const g_namcamPhotoNames[4] = {
     "namcam_photo1",
@@ -15881,9 +15880,6 @@ ResourceTableEntry kResourceTableExt[4] = {
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int gResTableCacheIdx;
 extern unsigned int gResTableCacheKey;
-extern const char *const lbl_806D6DE0;
-extern unsigned int lbl_806D6E0C;
-extern unsigned int lbl_806D6E10;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 
@@ -15940,7 +15936,7 @@ check_entry:
 void ResourceTable_GetScaleXY(int id, float *outX, float *outY) {
     ResourceTableEntry *entry;
     ResourceTableEntry *p;
-    float sx = *(float *)&lbl_806D6E0C;
+    float sx = 1.0f;
     float sy = sx;
     int i;
 
@@ -16020,7 +16016,7 @@ void ResourceTable_GetSizeXY(int id, float *out_x, float *out_y) {
     float x;
     float y;
 
-    x = *(float *)&lbl_806D6E0C;
+    x = 1.0f;
     y = x;
 
     if (id == (int)gResTableCacheKey) {
@@ -16060,7 +16056,7 @@ void ResourceTable_GetOffsetXY(int id, float *outX, float *outY) {
     ResourceTableEntry *entry;
     ResourceTableEntry *p;
     int i;
-    float x = *(float *)&lbl_806D6E10;
+    float x = 0.0f;
     float y = x;
 
     if (id == (int)gResTableCacheKey) {
@@ -16164,7 +16160,7 @@ const char *ResourceTable_GetName(int id) {
 
     check_entry:
         if (entry != 0) {
-            return lbl_806D6DE0;
+            return g_resTableExtName;
         }
         return 0;
     }

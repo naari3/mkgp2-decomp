@@ -36,6 +36,115 @@ extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void
 
 extern int g_ccClass;
 
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k)
+{
+    sub->u14.f += 0.3f;
+    if (5.0f < sub->u14.f) {
+        sub->u14.f = 5.0f;
+    }
+    *k = 0.9f * *k + 0.1f;
+    self->scale = *k * sub->u14.f;
+}
+
+static inline void Item_CheckOpenAnim(ItemObject *self)
+{
+    if (self->sprite.state == 1) {
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+    }
+}
+
+static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        sub->u18.f = self->scale / sub->u14.f;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+        return;
+    }
+    Item_GrowScale(self, sub, &sub->u18.f);
+    Item_CheckOpenAnim(self);
+}
+
+static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u18.f = 0.0f;
+        sub->u1C.scaleRatio = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u1C.scaleRatio, 0.087266445f, 0.087266445f, self, &sub->u18.f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+        return;
+    }
+    Item_CheckOpenAnim(self);
+}
+
+static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g2)
+{
+    float gy;
+
+    switch (self->step) {
+    case 0:
+        *g1 = self->position;
+        ItemObject_GetGroundTypeAt(g1, &sub->u18.f, 0);
+        if (self->mode != 5) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        if (self->mode == 5) {
+            self->velocity.y = 0.0f;
+        }
+        sub->u1C.scaleRatio = self->scale / sub->u14.f;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    if (self->mode != 5) {
+        self->velocity.y += -0.1f;
+    }
+    if (sub->u00.directHit != 0) {
+        *g2 = self->position;
+        if (ItemObject_GetGroundTypeAt(g2, &gy, 0)) {
+            self->position.y = self->position.y + (gy - sub->u18.f);
+            sub->u18.f = gy;
+        }
+    }
+    Item_GrowScale(self, sub, &sub->u1C.scaleRatio);
+}
+
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec g;
@@ -239,67 +348,6 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_GrowScale(ItemObject *self, ItemWorkCommon *sub, float *k)
-{
-    sub->u14.f += 0.3f;
-    if (5.0f < sub->u14.f) {
-        sub->u14.f = 5.0f;
-    }
-    *k = 0.9f * *k + 0.1f;
-    self->scale = *k * sub->u14.f;
-}
-
-static inline void Item_CheckOpenAnim(ItemObject *self)
-{
-    if (self->sprite.state == 1) {
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
-    }
-}
-
-static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g2)
-{
-    float gy;
-
-    switch (self->step) {
-    case 0:
-        *g1 = self->position;
-        ItemObject_GetGroundTypeAt(g1, &sub->u18.f, 0);
-        if (self->mode != 5) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
-        if (self->mode == 5) {
-            self->velocity.y = 0.0f;
-        }
-        sub->u1C.scaleRatio = self->scale / sub->u14.f;
-        self->step++;
-    case 1:
-        break;
-    }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-            return;
-        }
-    }
-    if (self->mode != 5) {
-        self->velocity.y += -0.1f;
-    }
-    if (sub->u00.directHit != 0) {
-        *g2 = self->position;
-        if (ItemObject_GetGroundTypeAt(g2, &gy, 0)) {
-            self->position.y = self->position.y + (gy - sub->u18.f);
-            sub->u18.f = gy;
-        }
-    }
-    Item_GrowScale(self, sub, &sub->u1C.scaleRatio);
-}
-
 void Item_Tick_Pooka(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
@@ -365,23 +413,7 @@ void Item_Tick_Pooka(ItemObject *self)
             Item_GrowScale(self, sub, &sub->u18.f);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                sub->u18.f = 0.0f;
-                sub->u1C.scaleRatio = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u1C.scaleRatio, 0.087266445f, 0.087266445f, self, &sub->u18.f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-                break;
-            }
-            Item_CheckOpenAnim(self);
+            Item_Pooka_TetherToKart(self, sub);
             break;
         case 4:
             {
@@ -402,25 +434,7 @@ void Item_Tick_Pooka(ItemObject *self)
 }
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                sub->u18.f = self->scale / sub->u14.f;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-                break;
-            }
-            Item_GrowScale(self, sub, &sub->u18.f);
-            Item_CheckOpenAnim(self);
+            Item_Pooka_OrbitBack(self, sub);
             break;
         case 7:
             {
@@ -441,10 +455,10 @@ void Item_Tick_Pooka(ItemObject *self)
 }
             break;
         case 9:
-            Item_TickFallFade(self, sub, &f9a, &f9b);
+            Item_Pooka_TickFallFade(self, sub, &f9a, &f9b);
             break;
         case 5:
-            Item_TickFallFade(self, sub, &f5a, &f5b);
+            Item_Pooka_TickFallFade(self, sub, &f5a, &f5b);
             break;
         }
         break;

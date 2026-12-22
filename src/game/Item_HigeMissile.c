@@ -22,9 +22,95 @@ extern void GetSpawnPosition(void *, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 extern void * DrawEffect_SpawnDirect(void *);
+extern void Effect_ExplosionPiece_Update(void);
 extern void Effect_Res76_MatrixSource_Init(void);
 extern void RaceVoice_OnItemMove(float *pos);
 extern int g_ccClass;
+
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern float Rand_RangeFloat(float lo, float hi);
+extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
+extern void Vec2_RotateX(void *dst, void *src, float a);
+extern void Vec2_RotateY(void *dst, void *src, float a);
+extern void Vec3_Copy(void *dst, void *src);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
+{
+    int i;
+    unsigned char *e;
+    Vec snd;
+
+    for (i = 0; i < 3; i++) {
+        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        if (e != 0) {
+            Vec3_Copy(e + 0x8C, &self->position);
+            GetSpawnPosition(e + 0xA4, 0.0f, 0.0f,
+                             0.6f * Rand_RangeFloat(0.7f, 1.3f));
+            Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+            Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e[0x190] = 1;
+            e[0x191] = 3;
+            e[0x192] = 0;
+            *(void **)(e + 0x11C) = sub->target;
+            GetSpawnPosition(e + 0x120, 0.7f, 0.7f, 0.7f);
+            e[0x193] = 1;
+        }
+    }
+    snd = self->position;
+    SoundMgr_PlaySE_Positional(0x87, &snd, 0);
+    self->sprite.animated = 0;
+    self->state = 3;
+    self->step = 0;
+}
+
+static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g2)
+{
+    float gy;
+
+    switch (self->step) {
+    case 0:
+        *g1 = self->position;
+        ItemObject_GetGroundTypeAt(g1, &sub->u14.groundY, 0);
+        self->velocity.y = 0.0f;
+        self->step++;
+    case 1:
+        break;
+    }
+    self->sprite.alpha = self->sprite.alpha - 0.1f;
+    if (self->sprite.alpha < 0.0f) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+        return;
+    }
+    *g2 = self->position;
+    if (ItemObject_GetGroundTypeAt(g2, &gy, 0)) {
+        self->position.y = self->position.y + (gy - sub->u14.groundY);
+        sub->u14.groundY = gy;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+}
+
+static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -151,14 +237,6 @@ extern void Vec2_RotateY(void *dst, void *src, float a);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
-extern const float lbl_806D69C0;
-extern const float lbl_806D69EC;
-extern const float lbl_806D69FC;
-extern const float lbl_806D6A00;
-extern const float lbl_806D69D8;
-extern const float lbl_806D69DC;
-extern const float lbl_806D69D0;
-extern const float lbl_806D6A04;
 
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -170,12 +248,12 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->child = ItemObject_AllocGabyou();
         self->sprite.animated = 1;
-        self->sprite.alpha = lbl_806D69C0;
+        self->sprite.alpha = 0.0f;
         self->subStep++;
     case 1:
         break;
     }
-    Item_RenderFlyingFromKart(self, sub->child, 1, lbl_806D69EC, lbl_806D69FC, lbl_806D6A00);
+    Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
     if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
         self->sprite.animated = 0;
     } else {
@@ -191,16 +269,16 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
             e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (e) {
                 Vec3_Copy(e + 0x8C, &self->position);
-                GetSpawnPosition(e + 0xA4, lbl_806D69C0, lbl_806D69C0, lbl_806D69EC);
-                Vec2_RotateX(e + 0xA4, e + 0xA4, lbl_806D69D0 * Rand_RangeFloat(lbl_806D69D8, lbl_806D69DC));
-                Vec2_RotateY(e + 0xA4, e + 0xA4, lbl_806D69D0 * Rand_RangeFloat(lbl_806D69D8, lbl_806D69DC));
+                GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, 1.0f);
+                Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                 e[0x191] = 1;
                 *(void **)(e + 0x11C) = sub->driver;
-                GetSpawnPosition(e + 0x120, lbl_806D69EC, lbl_806D69EC, lbl_806D69EC);
+                GetSpawnPosition(e + 0x120, 1.0f, 1.0f, 1.0f);
             }
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-        Item_InitLaunchFromKart(lbl_806D6A04, lbl_806D69C0, self, &sub->anchor);
+        Item_InitLaunchFromKart(5.0f, 0.0f, self, &sub->anchor);
         self->step++;
         self->subStep = 0;
         break;
@@ -208,7 +286,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
         sub->launch = 0;
         SpriteSlot_Container_Free(sub->child);
         sub->child = 0;
-        self->sprite.alpha = lbl_806D69C0;
+        self->sprite.alpha = 0.0f;
         self->state = 3;
         self->step = 0;
         break;
@@ -251,63 +329,6 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     if (*t != 0) {
         (*t)--;
     }
-}
-
-static inline void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
-{
-    int i;
-    unsigned char *e;
-    Vec snd;
-
-    for (i = 0; i < 3; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
-        if (e != 0) {
-            Vec3_Copy(e + 0x8C, &self->position);
-            GetSpawnPosition(e + 0xA4, 0.0f, 0.0f,
-                             0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-            Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e[0x190] = 1;
-            e[0x191] = 3;
-            e[0x192] = 0;
-            *(void **)(e + 0x11C) = sub->target;
-            GetSpawnPosition(e + 0x120, 0.7f, 0.7f, 0.7f);
-            e[0x193] = 1;
-        }
-    }
-    snd = self->position;
-    SoundMgr_PlaySE_Positional(0x87, &snd, 0);
-    self->sprite.animated = 0;
-    self->state = 3;
-    self->step = 0;
-}
-
-static inline void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g2)
-{
-    float gy;
-
-    switch (self->step) {
-    case 0:
-        *g1 = self->position;
-        ItemObject_GetGroundTypeAt(g1, &sub->u14.groundY, 0);
-        self->velocity.y = 0.0f;
-        self->step++;
-    case 1:
-        break;
-    }
-    self->sprite.alpha = self->sprite.alpha - 0.1f;
-    if (self->sprite.alpha < 0.0f) {
-        self->sprite.animated = 0;
-        self->state = 3;
-        self->step = 0;
-        return;
-    }
-    *g2 = self->position;
-    if (ItemObject_GetGroundTypeAt(g2, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.groundY);
-        sub->u14.groundY = gy;
-    }
-    Item_DecayVelocityScalar(self, 2.0f);
 }
 
 void Item_Tick_HigeMissile(ItemObject *self)
@@ -367,22 +388,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
             Item_Explode(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_HigeMissile_OrbitBack(self, sub);
             break;
         case 7:
             Item_Explode(self, sub);

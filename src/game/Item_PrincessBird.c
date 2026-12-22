@@ -18,11 +18,54 @@ extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern const float lbl_806D6948;
-extern const float lbl_806D694C;
-extern const float lbl_806D6958;
-extern const float lbl_806D695C;
-extern const float lbl_806D6950;
+
+extern void GetSpawnPosition(void *out, float x, float y, float z);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u14.tether = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.26179934f, 0.26179934f, self, &sub->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -34,8 +77,8 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6948);
-        SpriteSlot_SetScale(&self->sprite, lbl_806D694C);
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
         if (sub->target) {
             Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
             self->step = 1;
@@ -77,18 +120,18 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - lbl_806D6958;
-            if (self->sprite.alpha < lbl_806D6948) {
+            self->sprite.alpha = self->sprite.alpha - 0.05f;
+            if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
                 return;
             }
         }
-        self->velocity.y += lbl_806D695C;
+        self->velocity.y += 0.1f;
         break;
     }
-    Item_DecayVelocityScalar(self, lbl_806D6950);
+    Item_DecayVelocityScalar(self, 2.0f);
 }
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
@@ -319,7 +362,6 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-extern const float lbl_806D6954;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -352,46 +394,13 @@ void Item_Tick_PrincessBird(ItemObject *self)
             Item_PrincessBird_HitRebound(self, sub);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6948);
-                SpriteSlot_SetScale(&self->sprite, lbl_806D694C);
-                GetSpawnPosition(&self->velocity, lbl_806D6948, lbl_806D6948, lbl_806D6948);
-                self->sprite.castShadow = 0;
-                sub->u14.tether = lbl_806D6948;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, lbl_806D6954, lbl_806D6954, self, &sub->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_PrincessBird_TetherToKart(self, sub);
             break;
         case 4:
             Item_PrincessBird_HitRebound(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, lbl_806D6948);
-                SpriteSlot_SetScale(&self->sprite, lbl_806D694C);
-                GetSpawnPosition(&self->velocity, lbl_806D6948, lbl_806D6948, lbl_806D6948);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, lbl_806D6950);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], lbl_806D6954, lbl_806D6954)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_PrincessBird_OrbitBack(self, sub);
             break;
         case 7:
             Item_PrincessBird_HitRebound(self, sub);

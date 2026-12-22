@@ -44,8 +44,8 @@ void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id
 void Draw2D_Sprite(int layer, float x, float y, int id, int flag);
 float LUT_CosineDeg(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
-extern const float lbl_806D6DE4;
-extern const float lbl_806D6DE8;
+extern const float g_faceIconScaleX;
+extern const float g_faceIconScaleY;
 extern const float clCSResultChallenge_rodata_80362858[6];
 struct KartDriver *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
