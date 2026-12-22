@@ -663,7 +663,7 @@ void SyncSlot_ApplyCourseChoice(void);
 void VSMode_Init(void *self);
 void SetSyncTarget(int target);
 void DebugPrintf(const char *fmt, ...);
-void *memset(void *dst, int c, unsigned long n);
+#include "game/DrawEffectPool.h"
 unsigned char *SyncSlot_GetRecv(void);
 void Rand_SetSeedDebug(int seed);
 void ReplayRandCursor_Reset(REG_ARGS1(void *self));
