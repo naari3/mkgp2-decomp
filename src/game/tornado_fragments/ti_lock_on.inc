@@ -19,13 +19,6 @@ extern void RaceVoice_OnItemBlocked();
 extern void RaceVoice_OnItemHitKart();
 
 extern unsigned int g_ccClass;
-extern const float lbl_806D6260;
-extern const float lbl_806D6264;
-extern const float lbl_806D6274;
-extern const float lbl_806D627C;
-extern const float lbl_806D6280;
-extern const float lbl_806D6284;
-extern const float lbl_806D6288;
 
 #pragma exceptions on
 void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
@@ -53,21 +46,21 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             work->timers[0] = 300;
             work->timers[1] = 0;
             work->timers[2] = 0;
-            self->sprite.alpha = lbl_806D6264;
-            self->scale = lbl_806D627C;
+            self->sprite.alpha = 0.0f;
+            self->scale = 0.1f;
             self->subStep = self->subStep + 1;
             /* fall through */
         case 1:
-            self->velocity.y = self->velocity.y + lbl_806D6274;
+            self->velocity.y += (-0.6f);
             break;
         case 2:
-            Item_DecayVelocityScalar(self, lbl_806D6260);
-            Item_AccelClampVelocity(self, (int)g_ccClass == 0 ? lbl_806D6284 : lbl_806D6288,
-                                    (int)g_ccClass == 0 ? lbl_806D6260 : lbl_806D6280);
+            Item_DecayVelocityScalar(self, 1.0f);
+            Item_AccelClampVelocity(self, (int)g_ccClass == 0 ? 12.0f : 17.0f,
+                                    (int)g_ccClass == 0 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
-        self->sprite.alpha += lbl_806D627C;
+        self->sprite.alpha += 0.1f;
         if (1.0f < self->sprite.alpha) {
             self->sprite.alpha = 1.0f;
         }
@@ -120,16 +113,16 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            GetSpawnPosition(&self->velocity, lbl_806D6264, lbl_806D6264, lbl_806D6264);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = 2;
             self->step = 0;
             self->mode = 7;
             return;
         }
-        if (Item_AdvanceFallingDrop(self, lbl_806D6264, &landed, &groundY) != 0) {
+        if (Item_AdvanceFallingDrop(self, 0.0f, &landed, &groundY) != 0) {
             if (landed != 0 || self->subStep == 2) {
                 self->position.y = groundY;
-                self->velocity.y = lbl_806D6264;
+                self->velocity.y = 0.0f;
                 if (work->timers[1] == 0) {
                     fxVel = self->velocity;
                     fxPos = self->position;
@@ -145,7 +138,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         } else {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            GetSpawnPosition(&self->velocity, lbl_806D6264, lbl_806D6264, lbl_806D6264);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = 2;
             self->step = 0;
             self->mode = 9;

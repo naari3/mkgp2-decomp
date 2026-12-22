@@ -1,4 +1,3 @@
-extern const float lbl_806D6260;
 
 static inline void Tornado_SetBusPosition(float *v, float x, float y, float z)
 {
@@ -34,7 +33,7 @@ void Tornado_HomingChildTick(ItemObject *self)
         work->finished = 1;
     }
     Vec3_Copy(&prev.x, &self->common.anchor.x);
-    if (Item_AdvanceTrackedHomingState(work->children[0], &self->common.anchor.x, lbl_806D6260) != 0) {
+    if (Item_AdvanceTrackedHomingState(work->children[0], &self->common.anchor.x, 1.0f) != 0) {
         work->finished = 1;
     }
     Vec3_Subtract_DestFirst(&moved.x, &self->common.anchor.x, &prev.x);

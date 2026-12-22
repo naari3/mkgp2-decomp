@@ -1610,7 +1610,7 @@ game/BombItem_Active.c:
 	.sdata2     start:0x806D61D0 end:0x806D61F0
 
 game/autodata/sdata2_806D61F0.c:
-	.sdata2     start:0x806D61F0 end:0x806D6348
+	.sdata2     start:0x806D61F0 end:0x806D6260
 
 game/TornadoItem.c:
 	extab       start:0x8000B70C end:0x8000B71C
@@ -1624,6 +1624,10 @@ game/TornadoFlight.c:
 	.text       start:0x800F8FD8 end:0x800FA3D8
 	.rodata     start:0x8032FA78 end:0x8032FF0D
 	.data       start:0x804217F8 end:0x80421818
+	.sdata2     start:0x806D6260 end:0x806D62C0
+
+game/autodata/sdata2_806D62C0.c:
+	.sdata2     start:0x806D62C0 end:0x806D6348
 
 game/GabyouItem.cpp:
 	extab       start:0x8000B73C end:0x8000B75C
