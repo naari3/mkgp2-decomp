@@ -2,12 +2,12 @@
 #define GAME_NSWAKEUP_CLBUTTONCHECKER_H
 extern "C" {
 CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[3][2] = {
-    { { 212.0f, 256.0f, (const char *)CardTaskManager_RenderOverlay_rodata_803128CC, 1, 255, 255, 255, 255 },
-      { 119.0f, 240.0f, (const char *)lbl_803128E4, 1, 255, 255, 255, 255 } },
-    { { 160.0f, 300.0f, (const char *)data_803FE480_rodata_80312938, 1, 255, 255, 255, 255 },
-      { 204.0f, 300.0f, (const char *)lbl_80312958, 1, 255, 255, 255, 255 } },
-    { { 130.0f, 300.0f, (const char *)data_803FE480_rodata_8031296C, 1, 255, 255, 255, 255 },
-      { 140.0f, 300.0f, (const char *)lbl_80312994, 1, 255, 255, 255, 255 } }
+    { { 212.0f, 256.0f, (const char *)kMsgCallAttendantJa, 1, 255, 255, 255, 255 },
+      { 119.0f, 240.0f, (const char *)kMsgCallAttendant, 1, 255, 255, 255, 255 } },
+    { { 160.0f, 300.0f, (const char *)kMsgItemButtonErrorJa, 1, 255, 255, 255, 255 },
+      { 204.0f, 300.0f, (const char *)kMsgItemButtonError, 1, 255, 255, 255, 255 } },
+    { { 130.0f, 300.0f, (const char *)kMsgVsCancelButtonErrorJa, 1, 255, 255, 255, 255 },
+      { 140.0f, 300.0f, (const char *)kMsgVsCancelButtonError, 1, 255, 255, 255, 255 } }
 };
 }
 namespace nsWakeup {

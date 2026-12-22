@@ -27,18 +27,18 @@ typedef struct SurfaceSE {
 
 /* .rodata 0x802EDC70..0x802EDD54 */
 /* per-character voice base */
-const int KartItemAudio_PlaySEByItemId_rodata_802EDC70[13] = {
+const int kCharVoiceSeBase[13] = {
     0xD7, 0xEC, 0x101, 0x116, 0x12B, 0x141, 0x156, 0x16B, 0x180, 0x195, 0x1AA, 0x1C0, 0x1D5,
 };
-const int IsAudioMutedItem_rodata_802EDCA4[6] = { 0x52, 0x53, 0xA7, 0x10A, 0x2A, 0xFB };
-const SurfaceSE KartAudioChannel_PlayColorMatchSE_rodata_802EDCBC[13] = {
+const int kUnvoicedItems[6] = { 0x52, 0x53, 0xA7, 0x10A, 0x2A, 0xFB };
+const SurfaceSE kSurfaceSeTable[13] = {
     { 4, 126 }, { 2048, 119 }, { 8, 118 }, { 64, 118 },
     { 128, 118 }, { 16, 124 }, { 1, 115 }, { 2, 115 },
     { 32, 116 }, { 512, 122 }, { 256, 121 }, { 1024, 127 },
     { 0, -1 }
 };
-const Vec3 KartItemAudio_PlaySEByItemId_rodata_802EDD24 = { 0.0f, 0.0f, 0.0f };
-const Vec3 SoundVolumePan_Update_rodata_802EDD30 = { 0.0f, 0.0f, 0.0f };
+const Vec3 kKartAudioZeroPos = { 0.0f, 0.0f, 0.0f };
+const Vec3 kVolumePanZeroPos = { 0.0f, 0.0f, 0.0f };
 
 
 
@@ -108,7 +108,7 @@ void KartAudioChannel_ResetSEsAndSetFlag(KartAudioChannel *self, unsigned char f
     if (self->muted == 0) {                            \
         float *mtx = (float *)self->source;                             \
         if (mtx != 0) {                                     \
-            Vec3 pos = KartItemAudio_PlaySEByItemId_rodata_802EDD24;                        \
+            Vec3 pos = kKartAudioZeroPos;                        \
             pos.x = mtx[3];                                 \
             pos.y = mtx[7];                                 \
             pos.z = mtx[11];                                \
@@ -218,7 +218,7 @@ void SoundVolumePan_Update(KartAudioChannel *self)
             }
             if (self->source != 0) {
                 float *mtx = (float *)self->source;
-                Vec3 pos = SoundVolumePan_Update_rodata_802EDD30;
+                Vec3 pos = kVolumePanZeroPos;
                 pos.x = mtx[3];
                 pos.y = mtx[7];
                 pos.z = mtx[11];
@@ -241,7 +241,7 @@ void SoundObj_PlaySE_Direct(KartAudioChannel *self, unsigned int mask) {
     if (self->muted == 0) {
         struct SoundSource *sub = self->source;
         if (sub != 0) {
-            local = KartItemAudio_PlaySEByItemId_rodata_802EDD24;
+            local = kKartAudioZeroPos;
             local.x = sub->x;
             local.y = sub->y;
             local.z = sub->z;
@@ -312,33 +312,33 @@ void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int 
     idx0 = 12;
     idx1 = 12;
     for (i = 0; i < 13; i++) {
-        if (type0 == KartAudioChannel_PlayColorMatchSE_rodata_802EDCBC[i].ground) {
+        if (type0 == kSurfaceSeTable[i].ground) {
             idx0 = i;
             break;
         }
     }
     for (i = 0; i < 13; i++) {
-        if (type1 == KartAudioChannel_PlayColorMatchSE_rodata_802EDCBC[i].ground) {
+        if (type1 == kSurfaceSeTable[i].ground) {
             idx1 = i;
             break;
         }
     }
     idx = (idx0 < idx1) ? idx0 : idx1;
 
-    if (self->surfaceSE == KartAudioChannel_PlayColorMatchSE_rodata_802EDCBC[idx].se) {
+    if (self->surfaceSE == kSurfaceSeTable[idx].se) {
         return;
     }
     if (self->surfaceSE >= 0) {
         SoundMgr_Stop(self->surfaceSE | ((self->channel & 0xf) << 27));
     }
-    self->surfaceSE = KartAudioChannel_PlayColorMatchSE_rodata_802EDCBC[idx].se;
+    self->surfaceSE = kSurfaceSeTable[idx].se;
     se = self->surfaceSE;
     if (se >= 0) {
         SoundMgr_PlaySE(se | ((self->channel & 0xf) << 27));
         if (self->muted == 0) {
             src = self->source;
             if (src != 0) {
-                Vec3 pos = KartItemAudio_PlaySEByItemId_rodata_802EDD24;
+                Vec3 pos = kKartAudioZeroPos;
                 pos.x = src->x;
                 pos.y = src->y;
                 pos.z = src->z;
@@ -360,7 +360,7 @@ void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *self, int ground0, int 
  */
 
 static inline unsigned char KartItemAudio_IsVoicedItem(int itemId) {
-    const int *p = IsAudioMutedItem_rodata_802EDCA4;
+    const int *p = kUnvoicedItems;
     int i;
     for (i = 0; i < 6; i++, p++) {
         if (itemId == *p) {
@@ -372,13 +372,13 @@ static inline unsigned char KartItemAudio_IsVoicedItem(int itemId) {
 
 #define KIA_PLAY_VOICE(self, ofs)                                       \
     if (self->flag6 != 0) {                                           \
-        int se = KartItemAudio_PlaySEByItemId_rodata_802EDC70[self->charId] + (ofs);                    \
+        int se = kCharVoiceSeBase[self->charId] + (ofs);                    \
         isJapanese();                                                   \
         SoundMgr_PlaySE(se | ((self->channel & 0xF) << 27));            \
         if (self->muted == 0) {                                    \
             float *mtx = (float *)self->source;                                     \
             if (mtx != 0) {                                             \
-                Vec3 pos = KartItemAudio_PlaySEByItemId_rodata_802EDD24;                                \
+                Vec3 pos = kKartAudioZeroPos;                                \
                 pos.x = mtx[3];                                         \
                 pos.y = mtx[7];                                         \
                 pos.z = mtx[11];                                        \
@@ -467,7 +467,7 @@ void SoundObj_PlaySE(KartAudioChannel *self, int ofs)
     int se;
 
     if (self->flag6 != 0) {
-        se = ofs + KartItemAudio_PlaySEByItemId_rodata_802EDC70[self->charId];
+        se = ofs + kCharVoiceSeBase[self->charId];
         if (isJapanese() == 1 && self->charId == 10 && ofs == 0) {
             se = 0x1BF;
         }
@@ -475,7 +475,7 @@ void SoundObj_PlaySE(KartAudioChannel *self, int ofs)
         if (self->muted == 0) {
             float *mtx = (float *)self->source;
             if (mtx != 0) {
-                Vec3 pos = KartItemAudio_PlaySEByItemId_rodata_802EDD24;
+                Vec3 pos = kKartAudioZeroPos;
                 pos.x = mtx[3];
                 pos.y = mtx[7];
                 pos.z = mtx[11];
@@ -524,7 +524,7 @@ void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind)
     if (self->muted == 0) {
         src = self->source;
         if (src != 0) {
-            Vec3 pos = KartItemAudio_PlaySEByItemId_rodata_802EDD24;
+            Vec3 pos = kKartAudioZeroPos;
             pos.x = src->x;
             pos.y = src->y;
             pos.z = src->z;
@@ -536,7 +536,7 @@ void KartAudioChannel_PlayJumpSE(KartAudioChannel *self, int kind)
 #pragma push
 
 int IsAudioMutedItem(void *self, int id) {
-    const int *p = IsAudioMutedItem_rodata_802EDCA4;
+    const int *p = kUnvoicedItems;
     int i;
 
     for (i = 0; i < 6; i++, p++) {
@@ -562,7 +562,7 @@ int IsAudioMutedItem(void *self, int id) {
  * If self->muted == 0 and self->mtx != NULL, every played SE is
  * followed by a positional update (SoundMgr_SetPos) using the translation
  * column of the 3x4 matrix at self->mtx ([3], [7], [11]). The Vec3 is
- * initialized from the shared zero vector KartItemAudio_PlaySEByItemId_rodata_802EDD24 and then overwritten
+ * initialized from the shared zero vector kKartAudioZeroPos and then overwritten
  * component-wise (the dead struct copy is emitted by CW and kept).
  *
  * StopSE / PlayHit are sparse switches that CW lowers to a comparison tree;
@@ -579,7 +579,7 @@ int IsAudioMutedItem(void *self, int id) {
     if (self->muted == 0) {                            \
         float *mtx = (float *)self->source;                             \
         if (mtx != 0) {                                     \
-            Vec3 pos = KartItemAudio_PlaySEByItemId_rodata_802EDD24;                        \
+            Vec3 pos = kKartAudioZeroPos;                        \
             pos.x = mtx[3];                                 \
             pos.y = mtx[7];                                 \
             pos.z = mtx[11];                                \

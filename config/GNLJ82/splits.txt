@@ -3896,7 +3896,7 @@ game/clCSSceneChangeSingle.cpp:
 	.sdata2     start:0x806DB188 end:0x806DB190
 
 game/autodata/sdata2_806DB190.c:
-	.sdata2     start:0x806DB190 end:0x806DB358
+	.sdata2     start:0x806DB190 end:0x806DB320
 
 game/csSceneCoinMilage.cpp:
 	extab       start:0x8001B184 end:0x8001B7B8
@@ -3913,6 +3913,7 @@ game/clCSSceneGetRace.cpp:
 	.rodata     start:0x803C6E58 end:0x803C6E80
 	.data       start:0x804EDF08 end:0x804EDF30
 	.sdata      start:0x806D0508 end:0x806D0520
+	.sdata2     start:0x806DB320 end:0x806DB358
 
 game/clCSSceneNextRaceBT.cpp:
 	extab       start:0x8001B840 end:0x8001BA2C
@@ -4019,9 +4020,6 @@ game/EName3D.cpp:
 	.sdata      start:0x806D0630 end:0x806D0640
 	.sdata2     start:0x806DB680 end:0x806DB6DC
 
-game/autodata/sdata2_806DB6E0.c:
-	.sdata2     start:0x806DB6E0 end:0x806DB748
-
 game/FaceEffect.cpp:
 	extab       start:0x8001C1DC end:0x8001C27C
 	extabindex  start:0x8002A9D4 end:0x8002AA4C
@@ -4030,6 +4028,7 @@ game/FaceEffect.cpp:
 	.rodata     start:0x803DAF98 end:0x803DB630
 	.data       start:0x804EE248 end:0x804EE398
 	.sdata      start:0x806D0640 end:0x806D0648
+	.sdata2     start:0x806DB6E0 end:0x806DB748
 
 game/FAllDisp.cpp:
 	extab       start:0x8001C27C end:0x8001C334

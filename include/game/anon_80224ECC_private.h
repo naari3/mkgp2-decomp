@@ -21,17 +21,6 @@ extern "C" {
 extern InputState *g_pInputState;
 extern int g_gameMode;
 extern int g_roundIndex;
-extern const float lbl_806DB320;
-extern const float lbl_806DB324;
-extern const float lbl_806DB328;
-extern const float lbl_806DB32C;
-extern const float lbl_806DB330;
-extern const float lbl_806DB334;
-extern const float lbl_806DB340;
-extern const float lbl_806DB344;
-extern const float lbl_806DB348;
-extern const float lbl_806DB34C;
-extern const float lbl_806DB350;
 void DestroyRumbleController(void);
 void CreditMgr_SetActiveSlot(int slot);
 int InitRumbleController(int deviceId);

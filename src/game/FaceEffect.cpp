@@ -73,7 +73,6 @@ void Object_DriveAnimMatrix(clNormal3D *o);
 void Object_RenderJObjTree(clNormal3D *o, int mask);
 }
 
-
 #include "game/speed_curves.h"
 #include "game/shared_unused_vecs.h"
 /* Three zero floats after them; nothing reads them either. */
@@ -132,11 +131,7 @@ static RankKey sRankKeys[26] = {
     {0, 92}, {3, sRankKeys[26].value},
 };
 
-#ifdef __MWERKS__ /* two float literals of this unit, defined in its .sdata2 pool */
-extern const float kGlowOffset[2];
-#else
 extern const float kGlowOffset[2] = {0.0f, 10.0f};
-#endif
 
 #include "game/types/clFaceEffect.h"
 
