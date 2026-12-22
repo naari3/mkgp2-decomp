@@ -1406,6 +1406,18 @@ Tried without result this round:
     points to -inline deferred with the main functions written in reverse,
     not to plain -sym on. Also 11 manual extab entries keep the extab_order
     entry regardless. Not landed.
+    Original unit (12-22, n3): car.cpp. The .sdata2 pool
+    0x806D26E0..0x806D27F8 has no repeated constant and holds the string
+    "car.cpp" (lbl_806D27DC, the file name passed to the debug new), so it
+    is one unit's pool. ItemUse_Gateway.c (0x8004A0A4) reads 0.1f from it
+    (lbl_806D26E8), so it is the same unit, and CarObject_Head.c
+    (0x80049F3C) sits right before it in .text, extab and .sdata; both are
+    now joined at the top of auto_ONKARTHIT_block.c (as C, with small
+    CarObject/KartDriver/ItemEffectBus views: KartDriver.h and
+    ItemEffectBusPrivate.h declare struct tags that clash, in a C part,
+    with the classes the C++ part defines). ItemStateGuard.cpp after it
+    uses no pool constant and stays separate. The file keeps its name
+    until the order work above settles how the unit is built.
   - Scene_8014E0C4 (12-02, lane 2): without its text_order entry the
     deferred build puts the C++ member block 0x80152930..0x801576EC (names
     bridged by extab_user_renames) after fn_801578C8, every pair swapped

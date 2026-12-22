@@ -121,6 +121,12 @@
 "SceneListA_dtor"
 ],
   "src/game/auto_ONKARTHIT_block.c": [
+    "CarObject_SetReverse",
+    "CoinEvent_PlayResultSE",
+    "CoinEvent_PlayAlternatingSE",
+    "CoinEvent_PlaySE_0x13",
+    "DebugOverlay_KartPhysicsForLocalPlayer",
+    "ItemUse_Gateway",
     "KartItem_OnKartHit",
     "KartItem_PlayHitSE_DifferentVictim",
     "CarObject_OnItemHit",
