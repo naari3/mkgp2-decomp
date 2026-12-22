@@ -3504,3 +3504,20 @@ the HEAD compile), not only the function you are looking at.
   FlashFadeOverlay_Draw in CardCreate_Page.cpp) is defined as a plain global
   in the owning unit and marked ASSUMED: the user is a C region and needs a
   linkable name.
+
+## Class-name string fakematches, lane 3 (2026-12-22)
+
+- PodiumPose.c: `clCSPartsPlatform::PoolNames` is gone. With `-inline
+  deferred` and the functions in reverse text order the RTTI names (with
+  the base's "clCSPartsInerface") come before the file names the
+  constructor and Spawn pool. Renumber the unit's `@N` keys afterwards
+  (string keys by .rodata offset, then extab_renumber.py --write).
+- RaceHudResultTA.cpp (already deferred): without PrintClassNames the
+  clCSPartsAppearGhost / clCSPartsInerface / clCSPartsMsgWindow names land
+  at the end of .rodata, after DrawMessage's "Staff ghost" literals; the
+  target has them before. Making the destructor the key function (declared
+  first) changes nothing.
+- clCSScenePlayDemo.cpp (`-inline noauto`): without PrintClassName the two
+  names come out derived first ("clCSScenePlayDemo", "clSceneInterface");
+  the target has the base first. A deferred, reversed attempt was not
+  finished (the DeleteView namespace block needs splitting by hand).
