@@ -15,8 +15,8 @@ float Tween_GetValue(clFloatCounter *);
 void SpriteHandle_SetPos(int,float,float);
 void SpriteHandle_SetScale(int,float,float);
 }
-static const float LapDispUpdate_rodata_803E5CE8[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
-static const float LapDispUpdate_rodata_803E5D00[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
+static const float sLapDispBasePos[3][2] = {{530.0f,145.0f},{530.0f,145.0f},{530.0f,145.0f}};
+static const float sLapDispSpriteOffsets[3][2] = {{0.0f,0.0f},{44.0f,-14.0f},{73.0f,-4.0f}};
 #include "game/types/clLapDisp.h"
 clLapDisp::clLapDisp(int mode_, int layer_)
     : layer(layer_), state(-1), position(mode_),
@@ -102,7 +102,7 @@ void clLapDisp::Update() {
         float offset=Tween_GetValue(fade.p);
         float scale=Tween_GetValue(this->scale.p);
         for(int i=0;i<3;i++) {
-            SpriteHandle_SetPos(sprites[i],LapDispUpdate_rodata_803E5CE8[position][0]+LapDispUpdate_rodata_803E5D00[i][0]-offset,LapDispUpdate_rodata_803E5CE8[position][1]+LapDispUpdate_rodata_803E5D00[i][1]);
+            SpriteHandle_SetPos(sprites[i],sLapDispBasePos[position][0]+sLapDispSpriteOffsets[i][0]-offset,sLapDispBasePos[position][1]+sLapDispSpriteOffsets[i][1]);
             SpriteHandle_SetScale(sprites[i],scale,scale);
         }
     }
