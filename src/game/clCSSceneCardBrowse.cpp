@@ -121,12 +121,6 @@ static const int optionThresholds[17] = {
 
 extern "C" void DebugPrintf(const char *, ...);
 
-/* fakematch: retain the original final pooled class-name string; this
- * diagnostic member is stripped by the linker, like clLineManager::PrintLines. */
-void clCSSceneCardBrowse::PrintPartsInterfaceName() {
-    DebugPrintf("clCSPartsInerface");
-}
-
 static inline InputState *input_state(void)
 {
     if (g_pInputState == 0) {

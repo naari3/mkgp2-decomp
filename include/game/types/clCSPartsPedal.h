@@ -2,8 +2,10 @@
 #define GAME_TYPES_CLCSPARTSPEDAL_H
 
 /* clCSPartsPedal.cpp is the key unit: it sees the base slots inline and
- * emits the inline destructors below. A user defines CLCSPARTS_EXTERN_DTOR
- * first and sees declarations only (clCSSceneCardBrowse). */
+ * emits the inline destructors below. clCSSceneCardBrowse.cpp sees the same
+ * inline bodies (its weak base table is what leaves "clCSPartsInerface" at
+ * the end of its string pool). A user that defines CLCSPARTS_EXTERN_DTOR
+ * first sees declarations only. */
 #ifdef CLCSPARTS_EXTERN_DTOR
 #define CLCSPARTSPEDAL_DTOR ;
 #else

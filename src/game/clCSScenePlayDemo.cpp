@@ -1,3 +1,4 @@
+#define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/Scene_80164614Private.h"
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
@@ -78,10 +79,6 @@ static inline void CapTime(float limit, float &value) { if (value > limit) value
 /* The demo camera's eye and interest, handed to the effects every frame. */
 Vec g_playDemoEye;
 Vec g_playDemoInterest;
-
-/* fakematch: an uncalled diagnostic preserves the pooled base-name order,
- * following clLineManager::PrintLines. */
-void clCSScenePlayDemo::PrintClassName() { DebugPrintf("clSceneInterface"); }
 
 void clCSScenePlayDemo::Draw() {
     if (!done && loader) DemoRace_Draw(loader);

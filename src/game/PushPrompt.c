@@ -24,8 +24,6 @@ extern "C" void *__va_arg(va_list v_list, int type);
 #endif
 
 extern "C" {
-extern char __vt__17clCSPartsInerface[];
-extern char __vt__18clCSPartsMsgWindow[];
 extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void Draw2D_TextF1ScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, const char *text, ...);
