@@ -129,7 +129,7 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x1CDD);
     SpriteGroup_CreateOrInit(&anims[0], (const char *)&sResultFxGroup0Id, 0, 320.0f, 120.0f);
     SpriteGroup_CreateOrInit(&anims[2], (const char *)&sResultFxGroup2Id, 1, 302.0f, 120.0f);
-    ((SpriteRef *)anims[2])->spr->t = 0.0f;
+    ((SpriteRef *)anims[2])->spr->alpha = 0.0f;
     sprite = 0;
     PreloadResource(0x14E5);
     PreloadResource(0x1CDA);
@@ -193,7 +193,7 @@ void clCSPartsChallenge::Update() {
     case 0:
         u = t / 15.0f;
         done = (int)(128.0f * u);
-        ((SpriteRef *)anims[2])->spr->t = u;
+        ((SpriteRef *)anims[2])->spr->alpha = u;
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
