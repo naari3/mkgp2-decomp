@@ -5,6 +5,7 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/Vec3.h"
@@ -185,9 +186,7 @@ void Object_SetColorAlphaOnly(void *o, float a, int idx);
 void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
 void Object_SetJObjRotationY(void *o, float r);
 void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
-float LUT_Sin12Bit(float x);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, void *a, void *b, float r);
-float LUT_CosineDeg(float x);
 extern float g_randTable64[];
 extern float g_randTable48[];
 

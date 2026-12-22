@@ -18,6 +18,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/HomingMarker.h"
+#include "game/clFlow.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
@@ -144,7 +145,6 @@ void TitleTracker_OnAttract_Stub(struct TitleDB *db);
 unsigned char VBlankValue_Get(void);
 void Frame_SetClearColor(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
-void FlowCoinDisplay_Show(int a);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
 extern struct TitleDB *g_rankLog;
