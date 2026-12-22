@@ -220,7 +220,6 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 1.5f);
 }
 
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);

@@ -31,7 +31,6 @@ int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
-unsigned char CreditMgr_TryConfirmPlay(int slot);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
 void SetRumbleOutput(int a, int b);

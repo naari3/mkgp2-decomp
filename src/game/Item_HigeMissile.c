@@ -8,7 +8,6 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern float Vec3_ToYaw(float *v);

@@ -15,7 +15,6 @@ extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern short ItemAlias_HitRemapLookup(int id);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Effect_Res76_MatrixSource_Init(void);
 extern int ItemCollision_Check(ItemObject *self);

@@ -8,7 +8,6 @@ extern void ItemObject_SetByte18c(ItemObject *obj, int v);
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void ItemObject_WriteVec3At0x190To(void *, Vec *);
 static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec v) { ItemObject_WriteVec3At0x190To(obj, &v); }
 #define ItemObject_WriteVec3At0x190To ItemObject_WriteVec3At0x190To_ByValue
 #endif
