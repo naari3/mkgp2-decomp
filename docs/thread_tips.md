@@ -3679,3 +3679,16 @@ Lane 1 pools (12-22): SpriteSlot, KartPreview and DbgMenu own their .sdata2.
   a const object or a static that is declared (`extern`, or a tentative
   `static const V z;`) before its definition goes to .data, not .rodata; a
   plain string literal goes to .data without -rostr.
+
+Lane 1 string literals (12-22): tools/str2lit.py turns string objects back
+into literals (bytes from the DOL, Shift-JIS as UTF-8 text).
+- clCGameKP: the 36 static char arrays were literals; with -rostr they land in
+  .rodata in the order the functions use them. Anything placed "after the file
+  names" (the assumed CheckCoinType, two clMenuInput names) moves behind the
+  last function that names a file.
+- clNameDisp: label tables of literals; the short ones go to .sdata2, so the
+  unit's pool grows to cover them (autodata piece removed by hand). After the
+  change mwld packed the literals 1-aligned (0x20 short) until the unit's
+  rename entry got `"#preserve_comment": "1"`.
+- RankLog: a "" shared with a table entry decides the .sdata variables' place;
+  define them after the table so the literal is pooled there.
