@@ -161,7 +161,7 @@ void clMnSystem::OnTaskDone(int st) {
         if (st == 3) {
             clMnSystem01 *menu = static_cast<clMnSystem01 *>(dynamic_cast<clEzTopInterface *>(task));
             mode = clMnSetting_GetInstance()->mode;
-            chara = clMnSetting_GetInstance()->chara;
+            character = clMnSetting_GetInstance()->chara;
             cup = menu->cup;
             longRound = menu->longRound;
             variant = menu->variant;
@@ -283,7 +283,7 @@ void clMnSystem01::Update() {
         } else {
             int i;
             mode = clMnSetting_GetInstance()->mode;
-            chara = clMnSetting_GetInstance()->chara;
+            character = clMnSetting_GetInstance()->chara;
             cup = clMnSetting_GetInstance()->cup;
             longRound = clMnSetting_GetInstance()->longRound;
             variant = clMnSetting_GetInstance()->variant;

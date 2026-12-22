@@ -118,7 +118,7 @@ public:
     virtual void Draw();
     virtual ~clEzTop();
     clEzTopInterface *scene;
-    int cup, course, variant, round, startAnim, timer, itemCount, randomItem;
+    int cup, longRound, variant, reverse, startAnim, timer, itemCount, randomItem;
     int role, modeFlag, character, kart, menuId, mode, roundIndex, gate, selection;
     CreditHud *display;
 };
@@ -137,7 +137,7 @@ extern "C" clEzTop *clEzTop_Create() {
 clEzTop::~clEzTop() {
     CreditHud_dtor(display, 1);
     SetTimerModeEnabled(timer);
-    SetCourseParams(cup, course, variant, round);
+    SetCourseParams(cup, longRound, variant, reverse);
     int slot = VSMode_SeedRandomItemSequence(0, character, itemCount);
     g_lakituStartAnimDone = startAnim != 0;
     g_autoAccelerate = role == 0 ? randomItem != 0 : false;
@@ -169,8 +169,8 @@ int clEzTop::Update() {
     else {
         if (scene) {
             timer = scene->timer; cup = scene->cup;
-            course = scene->course; variant = scene->variant;
-            round = scene->round; character = scene->character;
+            longRound = scene->longRound; variant = scene->variant;
+            reverse = scene->reverse; character = scene->character;
             itemCount = scene->itemCount; startAnim = scene->startAnim;
             randomItem = scene->randomItem; role = scene->role;
             modeFlag = scene->modeFlag;
@@ -197,7 +197,7 @@ void clEzTop::Draw() {
 clEzTop::clEzTop() {
     scene = 0;
     DisplayBuffers_Reset();
-    cup = g_cupId; course = 0; variant = 0; round = 0; startAnim = 1; randomItem = 0;
+    cup = g_cupId; longRound = 0; variant = 0; reverse = 0; startAnim = 1; randomItem = 0;
     role = g_localPcbRole; timer = 1; itemCount = 5; character = g_characterId;
     modeFlag = 1; menuId = 43; mode = g_gameMode; roundIndex = g_roundIndex;
     gate = g_rendererGateFlag; kart = g_kartVariant;
@@ -212,8 +212,8 @@ clEzTop::clEzTop() {
     if (g_ezTopUseMenuSystem) scene = dynamic_cast<clEzTopInterface *>(clMnSystem_Create());
     else scene = dynamic_cast<clEzTopInterface *>((clSceneInterface *)new clEzTopForText);
     if (scene) {
-        scene->timer = timer; scene->cup = cup; scene->course = course;
-        scene->variant = variant; scene->round = round; scene->character = character;
+        scene->timer = timer; scene->cup = cup; scene->longRound = longRound;
+        scene->variant = variant; scene->reverse = reverse; scene->character = character;
         scene->itemCount = itemCount; scene->startAnim = startAnim;
         scene->randomItem = randomItem; scene->role = role; scene->modeFlag = modeFlag;
         scene->items[0] = g_ezTopDefaultItems[0]; scene->items[1] = g_ezTopDefaultItems[1];
@@ -222,7 +222,7 @@ clEzTop::clEzTop() {
 }
 
 clEzTopInterface::clEzTopInterface() {
-    cup = g_cupId; course = 0; variant = 0; round = 0; startAnim = 1; randomItem = 0;
+    cup = g_cupId; longRound = 0; variant = 0; reverse = 0; startAnim = 1; randomItem = 0;
     role = g_localPcbRole; timer = 1; itemCount = 5; modeFlag = 1;
     character = g_characterId; mode = g_gameMode; roundIndex = g_roundIndex;
     cc = g_ccClass; gate = g_rendererGateFlag; kart = g_kartVariant; selection = 1;
@@ -292,14 +292,14 @@ void clEzTopForText::Update() {
         break;
     case 1:
         if (pressed == 1) {
-            self->course++;
-            self->course = WrapInRange(self->course, 0, 1);
+            self->longRound++;
+            self->longRound = WrapInRange(self->longRound, 0, 1);
         }
         break;
     case 2:
         if (pressed == 1) {
-            self->round++;
-            self->round = WrapInRange(self->round, 0, 1);
+            self->reverse++;
+            self->reverse = WrapInRange(self->reverse, 0, 1);
         }
         break;
     case 3:
@@ -345,9 +345,9 @@ void clEzTopForText::Update() {
                 self->roundIndex = WrapInRange(self->roundIndex, 0, 7);
             }
             if (self->mode == 0) {
-                self->course = CupRoundTable_GetCourse(CourseTable801F(), self->cup, self->roundIndex);
+                self->longRound = CupRoundTable_GetCourse(CourseTable801F(), self->cup, self->roundIndex);
                 self->variant = CupRoundTable_GetVariant(CourseTable801F(), self->cup, self->roundIndex);
-                self->round = CupRoundTable_GetRound(CourseTable801F(), self->cup, self->roundIndex);
+                self->reverse = CupRoundTable_GetRound(CourseTable801F(), self->cup, self->roundIndex);
             }
         }
         break;
@@ -470,8 +470,8 @@ void clEzTopForText::Draw() {
     clEzTopForText *self = this;
     OverlayText(2, 0, self->state, lbl_806DA68C);
     OverlayText(2, 3, 0, "stage       : %02d : %s", self->cup, DebugOverlay_GetCupLabel(self->cup));
-    OverlayText(2, 3, 1, "stage type  : %02d : %s", self->course, DebugOverlay_GetLongRoundLabel(self->course));
-    OverlayText(2, 3, 2, "direction   : %02d : %s", self->round, kEzDirectionNames[self->round]);
+    OverlayText(2, 3, 1, "stage type  : %02d : %s", self->longRound, DebugOverlay_GetLongRoundLabel(self->longRound));
+    OverlayText(2, 3, 2, "direction   : %02d : %s", self->reverse, kEzDirectionNames[self->reverse]);
     OverlayText(2, 3, 3, "time zone   : %02d : %s", self->variant, DebugOverlay_GetDaytimeLabel(self->variant));
     OverlayText(2, 3, 4, "play chara  : %02d : %s", self->character, GetCharacterName(self->character));
     OverlayText(2, 3, 5, "kart type   : %02d : %s", self->kart, kEzKartTypeNames[self->kart]);
