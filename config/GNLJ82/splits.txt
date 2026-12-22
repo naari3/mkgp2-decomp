@@ -1658,7 +1658,7 @@ game/HandOverItem.c:
 	.sdata2     start:0x806D63C0 end:0x806D63F8
 
 game/autodata/sdata2_806D63F8.c:
-	.sdata2     start:0x806D63F8 end:0x806D64B8
+	.sdata2     start:0x806D63F8 end:0x806D6478
 
 game/StarItem.c:
 	extab       start:0x8000B78C end:0x8000B7B4
@@ -1672,6 +1672,7 @@ game/BoomerangItem.c:
 	extabindex  start:0x800240A4 end:0x800240C8
 	.text       start:0x800FEE8C end:0x80100284
 	.rodata     start:0x80330398 end:0x803307E7
+	.sdata2     start:0x806D6478 end:0x806D64B8
 
 game/Item_KinokoNoKona.c:
 	extab       start:0x8000B7CC end:0x8000B7DC
