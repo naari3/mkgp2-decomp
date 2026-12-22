@@ -2702,15 +2702,22 @@ inline clTimeupDisp ctor).
   src/game/clTimeupDisp_dtor.inc, included at its old place: its section is
   created when it is generated, after the headers', so it lands last.
   ~clTimeupInterface stays in the main file, right after the ctor.
-- Data: the target allocates names, records and tables as factory (Y, C,
-  Disp, YTM), then ~clTimeupTime (Interface base list, Time base list and
-  table, Interface table); our compilers allocate them in front-end order of
-  the definitions, which the generation order above fixes the other way
-  round. `tools/data_order.json` puts `.data`, `.rodata` and `.sdata` in the
-  target order (marked fakematch). The weak clYTaskInterface /
-  clCTaskInterface tables are renamed to __vt__16clYTaskInterface / __vt__16clCTaskInterface and
-  dropped by mwld; the unnamed std::list / alloc_ptr destructors the
-  compiler emits are unreferenced and dead-stripped.
+- Data: the target allocates names, records and tables as Disp (with Y and
+  C), YTM, then Time (Interface base list, Time base list and table) and the
+  Interface table. Solved 2026-12-22 without `tools/data_order.json`:
+  `clTimeupInterface::~clTimeupInterface()` is defined out of the class,
+  not inline, right in front of the clTimeupTime constructor. That makes it
+  clTimeupInterface's key function, so the class is queued when the
+  definition is read, before clTimeupTime (queued at ~clTimeupTime); the
+  queue is emitted last in, first out after clTimeupDisp, which gives the
+  target's tables, records and names. The unit flag is now plain
+  `-inline deferred`: the default inliner expands the destructor in
+  ~clTimeupTime as the target has it (with `noauto` it stays a call,
+  0x1C8 bytes instead of 0x1F0), and nothing else in the unit changes. The
+  weak clYTaskInterface / clCTaskInterface tables are renamed to
+  __vt__16clYTaskInterface / __vt__16clCTaskInterface and dropped by mwld;
+  the unnamed std::list / alloc_ptr destructors the compiler emits are
+  unreferenced and dead-stripped.
 - This settles the old note in `docs/thread_tips.md` (thread B, 2026-11-07)
   that called 0x8020E2D8..0x8020F220 one TU: the second
   `clYTaskManager<clCTaskInterface>` name and record belong to

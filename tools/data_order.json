@@ -41,11 +41,6 @@
       "__RTTI__12clCollPlayer"
     ]
   },
-  "src/game/clTimeupDisp.cpp": {
-    ".data": ["lbl_804ECA88", "sdata_806D0358_data_804ECA94", "__vt__12clTimeupDisp", "lbl_804ECAC0", "lbl_804ECAD4", "sdata_806D0358_data_804ECAE8", "__vt__12clTimeupTime", "__vt__17clTimeupInterface", "__vt__16clCTaskInterface", "__vt__16clYTaskInterface"],
-    ".rodata": ["lbl_803C35F0", "lbl_803C3600", "lbl_803C3614", "lbl_803C3628", "lbl_803C364C", "lbl_803C365C"],
-    ".sdata": ["__RTTI__16clYTaskInterface", "__RTTI__16clCTaskInterface", "__RTTI__12clTimeupDisp", "__RTTI__34clYTaskManager<16clCTaskInterface>", "__RTTI__17clTimeupInterface", "__RTTI__12clTimeupTime"]
-  },
   "src/game/clFlowCard.cpp": {
     "_align4": [
       "jumptable_8049A948",
