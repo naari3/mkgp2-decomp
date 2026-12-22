@@ -3845,6 +3845,21 @@ where the source needs an object (KartMovement `*(const volatile float
   - CardSaveData_Parser.c: 0x806D3440..0x806D34A4 are field-name strings
     that CardUnpackLegacy.cpp's tables take the address of (the same shape
     as PlayerDataCard), plus an 8-byte 4byte object at 0x806D349C.
+  - clYokome.cpp: the only difference is an unreferenced 4-byte zero at
+    0x806DABD4 (no label, so nothing in the target reads it; probably an
+    empty string "" from a function the linker dropped) between Draw's
+    ">"/"%2d. %s" and Tween::Set's 8.0.
+  - clMnCardT01.cpp: the prompt positions set in the constructor are pooled
+    in reverse statement order and split in two: 244/450/400 (back handle,
+    front handle) open the pool, then Update's constants and the
+    int-to-float double, then 193 (back) and 346/454 (front), then
+    Select's 60, then the rest of the ctor. Moving the four calls into
+    static inline helpers defined elsewhere changes nothing (their
+    constants stay at the call site). Same shape in CardCreditFlow,
+    ContinueScene and BattleContinueScene.
+  - clCpop.cpp: the target has two pools, 0x806DAEC0..0x806DAED8 (TextRow:
+    0, 16, 24, 0.5, 1, padded to 8) and 0x806DAED8.. (clCpop, again with 1
+    and 0), so TextRow probably was a unit of its own; not split again.
 
 
 ## Class names left in a string pool: three real causes (12-22)
