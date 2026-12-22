@@ -36,7 +36,7 @@ extern void clNormal3D_SetScale(void *, float, int, float, float, float);
 extern void Jyugemu_ReverseFlag_SetEnable(unsigned char);
 extern void Object_RenderJObjTree(void *, int);
 extern void *Archive_GetRootJObj(void *);
-extern void *GetCourseScene3D(void);
+#include "game/clGame.h"
 extern void CObj_GetEyePosition(void *, Vec3 *);
 extern void CObj_GetInterest(void *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);

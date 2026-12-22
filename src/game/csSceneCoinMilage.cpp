@@ -143,7 +143,7 @@ const void *ItemRes_LookupByKey_Thunk(int id);
 int Item_GetTier(int id);
 int Item_GetOverlayIcon(int id);
 short Item_GetIconSprite(int id, int a);
-void SetSyncTarget(int id);
+#include "game/clGame.h"
 unsigned char IsCardValid(void);
 void AddCoinsFromExtraStage(void);
 void CalcEarnedCoins(void);

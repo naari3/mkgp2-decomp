@@ -18,8 +18,7 @@ clSceneInterface *clRsContinue00_Create();
 clSceneInterface *clCSSceneChangeSingle_Create();
 clSceneInterface *clRsCard_Create();
 clSceneInterface *clCSSceneNextRaceGP_Create();
-void SetLocalPcbRole(int);
-void SetSyncTarget(int);
+#include "game/clGame.h"
 void PlayerData_RefreshAllCupsComplete(void *);
 void HSD_StateInvalidate(unsigned int);
 void FlashFx_FadeOut(ContinueSettings *);

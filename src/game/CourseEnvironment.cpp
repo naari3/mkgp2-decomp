@@ -417,7 +417,7 @@ void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
 void Occluder_FreeAll();
 void Object_DtorWithGXSync(void *, int);
-void ProcessSystemTick(int);
+#include "game/clGame.h"
 void TransparentDraw_RemoveByOwner(void *);
 extern CourseSubsystem *g_specialFaceMesh;
 void WarpDashMgr_Cleanup();
