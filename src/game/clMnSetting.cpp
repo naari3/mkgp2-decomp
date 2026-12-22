@@ -1,6 +1,7 @@
 /* clMnSetting and clMnCardInfo: original deferred card-settings unit. */
 #include "game/types/size_t.h"
 #include "game/singleton.h"
+#include "game/types/InputState.h"
 void *operator new(size_t);
 void operator delete(void *) throw();
 typedef unsigned char u8;
@@ -15,9 +16,9 @@ extern char *g_pInputState;
 
 extern "C" { clMnSetting *g_mnSetting; }
 extern "C" int MenuInput_GetDir(void) {
-    char *p;
-    p = SINGLETON_INSTANCE(g_pInputState);
-    return *(int *)(p + 0x14);
+    InputState *p;
+    p = (InputState *)SINGLETON_INSTANCE(g_pInputState);
+    return p->dir;
 }
 void clMnCardInfo::Init() {
     int i, j;
