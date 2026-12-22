@@ -12,7 +12,7 @@ extern unsigned char g_raceEnded, g_rendererGateFlag, g_finalLapBannerShown, g_l
 extern float g_raceTimeRemaining, g_bestLapTime, g_totalRaceTime;
 extern void *g_weatherSystem;
 extern const float g_attractFadeFrames;
-extern const Vec Scene_80163EF4_rodata_80369C44, Scene_80163EF4_rodata_80369C50;
+extern const Vec demoZero1, demoZero2;
 extern Vec g_playDemoEye, g_playDemoInterest;
 int BattleRoulette_TickAndGetCounter();
 void *GetRaceContextPtr();

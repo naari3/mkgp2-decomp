@@ -42,7 +42,7 @@ struct CardFrameTimer {
 #include "game/types/CardTextLine.h"
 #include "game/types/BackupData.h"
 extern "C" {
-extern void *CardTaskObject_vtable_803FE8B8[], *__vt__Q28nsWakeup15clButtonChecker[];
+extern void *__vt__Q28nsWakeup11clInterface[], *__vt__Q28nsWakeup15clButtonChecker[];
 extern CardTextLine CardTaskChecks_data_803FE480[][2];
 extern CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[][2];
 extern const void *const g_cameraCheckerTexts[64];

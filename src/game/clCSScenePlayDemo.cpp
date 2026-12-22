@@ -39,8 +39,8 @@ static const DemoEntry163 demoEntries[4] = {
 };
 #include "game/types/shared_data.h"
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
-#define demoZero1 Scene_80163EF4_rodata_80369C44
-#define demoZero2 Scene_80163EF4_rodata_80369C50
+#define demoZero1 demoZero1
+#define demoZero2 demoZero2
 #endif
 extern "C" const Vec demoZero1 = {0.0f, 0.0f, 0.0f};
 extern "C" const Vec demoZero2 = {0.0f, 0.0f, 0.0f};
@@ -266,10 +266,10 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     if ((unsigned char)IsRaceStarted() == 1) {
         Checkpoint163 *a = Path_LookupCheckpointOffset(s->paths, 0, 0);
         Checkpoint163 *b = Path_LookupCheckpointOffset(s->paths, 0, 1);
-        Vec v = Scene_80163EF4_rodata_80369C44;
+        Vec v = demoZero1;
         v.x = a->x;
         v.z = a->z;
-        Vec w = Scene_80163EF4_rodata_80369C50;
+        Vec w = demoZero2;
         w.x = b->x;
         w.z = b->z;
         if (JObj_IsForwardDotBelowThreshold(CarObject_GetRenderObj(g_carObjects[0]), &v, &w) == 1)
