@@ -872,8 +872,8 @@ void KartMovement_SetRemainingLaps(KartDriver *km, int laps) {
 /* ---- KartMovement_GetVelocityMagnitude.c ---- */
 
 #pragma exceptions on
-float KartMovement_GetVelocityMagnitude(void *km) {
-    return Vec3_Magnitude((Vec3 *)((char *)km + 0x338));
+float KartMovement_GetVelocityMagnitude(KartDriver *km) {
+    return Vec3_Magnitude((Vec3 *)km->velocity);
 }
 
 /* ---- KartItem_IsAtStartSlot.c ---- */
