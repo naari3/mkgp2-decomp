@@ -257,7 +257,7 @@ int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, flo
 /* Reset a path cursor onto the path with the given key. */
 #include "game/types/PathCursor.h"
 
-extern void *g_courseData;
+void *g_courseData;
 extern int CourseData_ResolveByKey(void *courseData, Waypoint *points);
 
 void PathCursor_ResetToPath(PathCursor *self, Waypoint *points)
@@ -291,7 +291,6 @@ void *PathCursor_Free(void *p, short should_delete) {
 /* Initialise a path cursor onto the path with the given key. */
 #include "game/types/PathCursor.h"
 
-extern void *g_courseData;
 extern int CourseData_ResolveByKey(void *courseData, Waypoint *points);
 
 PathCursor *PathCursor_InitFromPath(PathCursor *self, Waypoint *points)

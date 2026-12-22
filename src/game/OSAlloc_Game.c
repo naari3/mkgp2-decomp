@@ -313,3 +313,10 @@ void *OSAllocFromHeap(int heap, unsigned long size)
     hd->allocated = DLAddFront(hd->allocated, cell);
     return (unsigned char *)cell + HEADERSIZE;
 }
+
+/* The heap state, .sbss 0x806D1200..0x806D1210. A C unit lays its zero data
+ * out last definition first, so the definitions stand here in reverse. */
+void *ArenaEnd;
+void *ArenaStart;
+int NumHeaps;
+HeapDesc *HeapArray;

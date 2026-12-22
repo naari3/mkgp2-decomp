@@ -52,6 +52,9 @@ unsigned char Math_Segment2DIntersect(float ax, float ay, float bx, float by, fl
     return 0;
 }
 
+/* Set by SceneFlow while the attract demo runs (.sbss 0x806D1048). */
+unsigned char g_playDemoActive;
+
 /*
  * PathManager_Lookups @ 0x8003B454 - 0x8003B668 (3 fns, 1 TU bundle).
  *
