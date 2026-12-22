@@ -1,4 +1,5 @@
 /* ---- Item_BikuuriBall.c ---- */
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -13,10 +14,6 @@ extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
 
 
 

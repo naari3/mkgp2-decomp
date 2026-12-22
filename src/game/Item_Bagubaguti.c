@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -24,9 +25,6 @@ extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void KartDriver_CancelItem(ItemObject *obj);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);

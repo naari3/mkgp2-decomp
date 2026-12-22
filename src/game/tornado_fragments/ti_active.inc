@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 extern float AngleStepTowards_Shortest(float, float, float);
 extern void DrawEffect_ItemHitBurst_Spawn();
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, void *, int);
@@ -28,11 +29,6 @@ extern void Vec3_Lerp(void *, void *, void *, float);
 extern float Vec3_Magnitude_Wrapper();
 extern float Vec3_ToPitch();
 extern float Vec3_ToYaw();
-extern void RaceVoice_OnItemMove();
-extern void RaceVoice_OnItemResult4();
-extern void RaceVoice_OnItemResult3();
-extern void RaceVoice_OnItemBlocked();
-extern void RaceVoice_OnItemHitKart();
 
 extern unsigned int g_ccClass;
 

@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/DrawEffectAccess.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ChainShellWork.h"
@@ -147,17 +148,12 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void RaceVoice_OnItemMove(Vec *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int entryId, int mode);
 extern void Effect_SmokeRing3_Update(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

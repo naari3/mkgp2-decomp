@@ -6,6 +6,7 @@
  * The POW-specific work area starts at +0xEC.
  */
 
+#include "game/voice/RaceVoice.h"
 #include "game/objview/item_state_private.h"
 #include "game/types/HitEffect.h"
 #include "game/types/SpriteSlot.h"
@@ -81,10 +82,6 @@ extern float Vec3_Magnitude_Wrapper(float *v);
 extern void Vec3_Scale(float s, float *dst, float *src);
 extern void Vec3_ScaleXZ(float *dst, float *src, float s);
 extern float Vec3_ToYaw(float *v);
-extern void RaceVoice_OnItemResult4(void *a, void *kart);
-extern void RaceVoice_OnItemResult3(void *a, void *kart);
-extern void RaceVoice_OnItemBlocked(void *a, void *kart);
-extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
@@ -376,16 +373,16 @@ void PowItem_TickActive(Item *self, PowWork *sub)
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 1:
-            RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->id), 0);
+            RaceVoice_OnItemHitKart(sub->driver, (struct KartDriver *)ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->id), 0);
             /* fall through */
         case 2:
             if (hit == 2) {
-                RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(sub->driver, (struct KartDriver *)ItemTracker_GetTargetKart(self));
             }
             /* fall through */
         case 3:
             if (hit == 3) {
-                RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemResult3(sub->driver, (struct KartDriver *)ItemTracker_GetTargetKart(self));
             }
             if (self->step != 4 && hit == 3) {
                 sub->homing = 0;
@@ -417,7 +414,7 @@ void PowItem_TickActive(Item *self, PowWork *sub)
             self->reason = 0;
             return;
         case 4:
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
+            RaceVoice_OnItemResult4(sub->driver, (struct KartDriver *)ItemTracker_GetTargetKart(self));
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->tracking = 0;
@@ -437,21 +434,21 @@ void PowItem_TickActive(Item *self, PowWork *sub)
             hit2 = ItemCollision_Check(sub->child);
             switch (hit2) {
             case 1:
-                RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->id), 1);
+                RaceVoice_OnItemHitKart(sub->driver, (struct KartDriver *)ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->id), 1);
                 /* fall through */
             case 2:
                 if (hit2 == 2) {
-                    RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
+                    RaceVoice_OnItemBlocked(sub->driver, (struct KartDriver *)ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
             case 3:
                 if (hit2 == 3) {
-                    RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
+                    RaceVoice_OnItemResult3(sub->driver, (struct KartDriver *)ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
             case 4:
                 if (hit2 == 4) {
-                    RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
+                    RaceVoice_OnItemResult4(sub->driver, (struct KartDriver *)ItemTracker_GetTargetKart(self));
                 }
                 /* fall through */
             case 5:

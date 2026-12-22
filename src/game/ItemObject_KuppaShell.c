@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/KuppaShellWork.h"
 #include "game/types/Vec.h"
@@ -20,15 +21,10 @@ extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void RaceVoice_OnItemMove(void *pos);
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);

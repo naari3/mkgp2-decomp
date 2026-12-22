@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -322,10 +323,6 @@ extern void Item_AccelClampVelocity(ItemObject *self, float speedCap, float rang
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
-extern void RaceVoice_OnItemBlocked(void *kart, void *target);
-extern void RaceVoice_OnItemResult3(void *kart, void *target);
-extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -337,7 +334,6 @@ extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec *a, Vec *b, int n, float k);
-extern void RaceVoice_OnItemMove(void *pos);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern float Vec3_ToYaw(void *v);
 extern const Vec g_bossGaragaHeldOffset;

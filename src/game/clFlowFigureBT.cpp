@@ -3,6 +3,7 @@
  * start" screen, waits for a credit and picks the next sync target.
  */
 
+#include "game/voice/RaceVoice.h"
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 
@@ -34,7 +35,6 @@ unsigned char CreditMgr_AcceptorIsAbsent(void);
 unsigned char CreditMgr_TryConfirmPlay(int slot);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
-void PlaySoundDSP(int id);
 void FlowTimer_Set(float v);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);

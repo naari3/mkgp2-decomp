@@ -1,4 +1,5 @@
 /* ---- Item_PumpShot.c ---- */
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -17,9 +18,6 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern char * DrawEffect_SpawnDirect(void *);
 extern void TwinSpriteOverlay_Update(void);

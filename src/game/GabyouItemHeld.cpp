@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/speed_curves.h"
 #include "game/types/Vec3.h"
 #include "game/types/CameraView.h"
@@ -441,14 +442,9 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec3 a0, float *a1,
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 void Item_AccelClampVelocity(HeldItem *, float, float);
-void RaceVoice_OnItemMove(const Vec3 *);
 void Item_HomingScanAndSteer(HeldItem *, float *, int);
 int ItemCollision_Check(HeldItem *);
 int ItemAlias_HitRemapLookup(int);
-int RaceVoice_OnItemHitKart(KartDriver *, KartDriver *, short, int);
-void RaceVoice_OnItemBlocked(KartDriver *, KartDriver *);
-void RaceVoice_OnItemResult4(KartDriver *, KartDriver *);
-void RaceVoice_OnItemResult3(KartDriver *, KartDriver *);
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(Vec3 *, KartDriver *, Vec3, Vec3);
 #else
@@ -472,7 +468,6 @@ void Effect_TwoChild_Res8F_Update(void *);
 void ItemObject_TargetFirstHomingMatch(HeldItem *, KartDriver *);
 void ItemEffectBus_ClearMask(ItemEffectBus *, unsigned long long);
 void ItemEffectBus_OrMask(ItemEffectBus *, unsigned long long);
-int RaceVoice_SetSpeaker(KartDriver *, unsigned int, unsigned char);
 
 static inline void Recover(HeldItem *item, int kind)
 {

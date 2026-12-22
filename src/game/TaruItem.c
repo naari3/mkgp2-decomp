@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
@@ -235,11 +236,6 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
 #endif
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern void RaceVoice_OnItemMove(float *pos);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
 
 extern Vec g_taruHeldOffset;
 extern Vec g_taruHeldRotation;

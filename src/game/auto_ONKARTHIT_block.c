@@ -408,9 +408,6 @@ extern float KartMovement_GetWheelDrop(void *movement, int wheel);
 extern unsigned char KartMovement_TryJump(void *mv, float f);
 extern void KartMovement_PitchUpAndLift(void *, float, float, float);
 extern void KartMovement_SyncPrevMatrices(void *);
-extern void RaceVoice_MarkAnnounced(void *);
-extern void RaceVoice_SetRivalPair(void *, void *);
-extern void RaceVoice_SilenceEntry(int);
 extern void CollisionObject_SetBox(void *obj, void *center, void *half, float f1, float f2, float f3);
 extern void __ct__15CollisionObjectFii(void *, int, int);
 extern void __throw();
@@ -1333,6 +1330,7 @@ void CarObject_ApplyInput_AI(CarObjInputAIView *self, unsigned char active, floa
 void CarObject_ApplyInput(CarObjInputAIView *self, float in1, float in2, float in3, unsigned char active);
 C_REGION_END
 #pragma cplusplus on
+#include "game/voice/RaceVoice.h"
 struct KartItemObj;
 extern "C" void *KartItem_Dtor(KartItemObj *self, short flag);
 #pragma cplusplus off
@@ -1772,7 +1770,7 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
             if ((self->ownerDriver->itemBus->flags & 0x30000000ULL) == 0) {
                 SoundObj_PlaySE_Direct(self->soundCtrl, 0x58);
                 SoundObj_PlaySE(self->soundCtrl, 0x11);
-                RaceVoice_SetRivalPair(self->ownerDriver, victim);
+                RaceVoice_SetRivalPair((struct KartDriver *)self->ownerDriver, (struct KartDriver *)victim);
                 if (self->hitTimerC4 <= 0) {
                     void *rank;
 
@@ -3140,7 +3138,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                     }
                     self->coinCountC8 = self->ownerDriver->coins2cc;
                 }
-                RaceVoice_MarkAnnounced(self->ownerDriver);
+                RaceVoice_MarkAnnounced((KartDriver *)self->ownerDriver);
                 if ((t = g_rankLog) == 0) {
                     t = 0;
                 }
