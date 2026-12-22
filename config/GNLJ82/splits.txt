@@ -1819,7 +1819,7 @@ game/Item_SuperStar.c:
 	.sdata2     start:0x806D69A8 end:0x806D69C0
 
 game/autodata/sdata2_806D69C0.c:
-	.sdata2     start:0x806D69C0 end:0x806D6B38
+	.sdata2     start:0x806D69C0 end:0x806D6A68
 
 game/Item_HigeMissile.c:
 	extab       start:0x8000B994 end:0x8000B9AC
@@ -1838,6 +1838,10 @@ game/Item_UsaMimi.c:
 	extabindex  start:0x800243D4 end:0x80024404
 	.text       start:0x80115474 end:0x80116120
 	.data       start:0x80421FC0 end:0x80421FE0
+	.sdata2     start:0x806D6A68 end:0x806D6AC0
+
+game/autodata/sdata2_806D6AC0.c:
+	.sdata2     start:0x806D6AC0 end:0x806D6B38
 
 game/Item_GunyaGummi.c:
 	extab       start:0x8000B9F4 end:0x8000BA2C
