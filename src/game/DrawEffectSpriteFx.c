@@ -625,7 +625,7 @@ extern float g_risingTextBoostAccel;        /* 2.0 boost accel */
 extern float g_risingTextAccel;        /* 0.4 accel */
 extern float g_risingTextBoostGrowth;        /* 1.5 boost growth */
 extern float g_risingTextMaxScale;        /* 15.0 max scale */
-float RisingTextSprite_Update_bss_806D14B0;        /* growth */
+float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -807,7 +807,7 @@ void RisingTextSprite_Update(ItemObject *self)
         if ((w->timers[0]) != 0) {
             self->scale += g_risingTextBoostGrowth;
         } else {
-            self->scale += RisingTextSprite_Update_bss_806D14B0;
+            self->scale += g_risingTextGrowth;
         }
         if (g_risingTextMaxScale < self->scale) {
             self->scale = g_risingTextMaxScale;
