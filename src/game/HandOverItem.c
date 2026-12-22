@@ -3,9 +3,7 @@
 #include "game/types/HandOverWork.h"
 #include "game/types/Vec.h"
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
-extern void SpriteSlot_SetScale(void *slot, float s);
+#include "game/SpriteSlot.h"
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 #include "game/KartItem.h"
@@ -279,10 +277,8 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
 #include "game/types/Vec.h"
 #include "game/ItemObjectManager.h"
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
