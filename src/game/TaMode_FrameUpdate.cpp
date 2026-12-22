@@ -24,8 +24,6 @@ static inline int RegisterGhost(float *matrix, void *render) {
 extern "C" {
 #ifndef __MWERKS__
 /* The console compiler emits these symbols in the RTTI and message pool. */
-extern const char lbl_80321F9C[0x11] = "clGameTimeAttack";
-extern const char lbl_80321FB0[0xC] = "clGameWorld";
 #endif
 
 }
