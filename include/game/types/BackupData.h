@@ -51,9 +51,9 @@ typedef struct BackupData {
     unsigned char pad046[2];
     /* 0x048 */ int namCamOffsetY; /* NamCam picture offsets, default 12 and -16 */
     /* 0x04C */ int namCamOffsetX;
-    /* 0x050 */ unsigned char freeVs2P;
-    /* 0x051 */ unsigned char freeVs3P;
-    /* 0x052 */ unsigned char freeVs4P;
+    /* 0x050 */ unsigned char freeCardBuy; /* CARD COST SETTING "BUY A CARD FREE"; credit slot 2 costs nothing */
+    /* 0x051 */ unsigned char freeCardRenew; /* "RENEW A CARD FREE"; credit slot 3 */
+    /* 0x052 */ unsigned char freeSlot4; /* the same for credit slot 4; no test menu line sets it */
     /* 0x053 */ BackupScheduleSlot schedule[7]; /* per weekday (ServiceMode_UpdateScheduleGate) */
     unsigned char pad061[3];
     /* 0x064 */ unsigned char captured; /* the player record below is a capture */
