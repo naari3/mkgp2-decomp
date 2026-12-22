@@ -27,16 +27,16 @@ typedef struct Sci2Card {
     inline void SetState(int state)
     {
         m_state = state;
-        m_unk20 = 0;
-        m_unk24 = 120;
+        m_sendDelay = 0;
+        m_replyTimeout = 120;
     }
 
     inline void Retry(int state)
     {
         m_state = state;
         m_retry--;
-        m_unk20 = 0;
-        m_unk24 = 120;
+        m_sendDelay = 0;
+        m_replyTimeout = 120;
     }
 
     inline int SendByte(unsigned char c)
@@ -283,8 +283,8 @@ typedef struct Sci2Card {
     int m_rxLen;
     struct Sci2Port *m_port;
     int m_retry;
-    int m_unk20;
-    int m_unk24;
+    int m_sendDelay;     /* frames to wait before the next send (0 after SetState) */
+    int m_replyTimeout;  /* frames left for the reply (120 after SetState) */
 } Sci2Card;
 
 #endif /* GAME_TYPES_SCI2CARD_H */
