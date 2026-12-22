@@ -2,6 +2,7 @@
 #include "game/types/TeresaWork.h"
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/KartItem.h"
 
 /* ItemObject_Teresa_TrackToKart_Sub (0x800E3C30): Teresa (Boo) item that
  * flies to the target kart's joint 13 and follows it. It plays its laugh
@@ -25,7 +26,6 @@ extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateX(Vec *out, const Vec *in, float angle);
 extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);

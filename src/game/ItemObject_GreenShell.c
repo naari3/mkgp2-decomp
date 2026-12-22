@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/GreenShellWork.h"
 #include "game/types/Vec.h"
+#include "game/KartItem.h"
 
 /* GreenShell_State1_Held (0x800EF2DC): held and flying states of the
  * green shell items (kinds 0x3D..0x3F). Sub-state 1 holds the shell in the
@@ -30,7 +31,6 @@ extern void *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void SpriteSlot_Container_Free(void *self);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
@@ -136,7 +136,6 @@ extern void Vec3_AddNormalizedXZ(ItemObject *, void *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #endif
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);

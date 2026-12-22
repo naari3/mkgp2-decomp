@@ -4,6 +4,7 @@
 #include "game/types/Mtx44.h"
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
@@ -224,7 +225,6 @@ extern void Vec3_Copy(void *dst, void *src);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
@@ -290,7 +290,6 @@ typedef struct Mtx34 { float m[3][4]; } Mtx34;
 extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */

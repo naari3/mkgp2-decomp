@@ -3,6 +3,7 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/KartItem.h"
 typedef float Mtx44[4][4];
 
 extern void GetSpawnPosition(void *, float x, float y, float z);
@@ -22,7 +23,6 @@ extern short ItemAlias_HitRemapLookup(int id);
 extern void ItemEffectBus_OrMask(ItemEffectBus *bus, unsigned long long mask);
 extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(Mtx44 out, void *src);
 extern void Vec3_Add_DestFirst(void *out, void *a, void *b);
 extern void Vec3_Copy(void *dst, void *src);

@@ -13,6 +13,7 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/KartItem.h"
 
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
@@ -34,8 +35,6 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec 
 #endif
 extern void KartDriver_CancelItem(void *kart);
 extern void JointByName_GetLocalMatrix4x3(Mtx34 *out, void *slot, const char *name);
-extern void *KartDriver_GetKartRootMtx(void *kart);
-extern int KartMovement_GetCurrentItemId(void *kart);
 extern void Mtx_TransposeToMtx44(Mtx44 *dst, void *src);
 extern float Mtx44_GetYawOfPosZ(Mtx44 *m);
 extern float Mtx44_GetYawOfPosZ_Padded(void *m);

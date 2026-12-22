@@ -5,8 +5,8 @@
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);

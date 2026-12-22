@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 typedef struct F3 { float v[3]; } F3;
 
@@ -22,7 +23,6 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 extern float BuildOrientationFromYaw(float yaw);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);

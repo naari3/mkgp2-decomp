@@ -2,6 +2,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
+#include "game/KartItem.h"
 
 typedef struct HitFlashSrc {
     unsigned char pad00[8];
@@ -96,7 +97,6 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
@@ -472,7 +472,6 @@ extern void Vec3_AddNormalizedXZ(ItemObject *, void *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #endif
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);

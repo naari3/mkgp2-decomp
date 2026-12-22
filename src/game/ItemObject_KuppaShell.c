@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/KuppaShellWork.h"
 #include "game/types/Vec.h"
+#include "game/KartItem.h"
 
 /* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
  * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
@@ -13,7 +14,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);

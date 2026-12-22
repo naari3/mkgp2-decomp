@@ -3,6 +3,7 @@
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 /*
  * GabyouTripleChild (0x800F3B20..0x800F4914) - unit claim #67.
@@ -81,7 +82,6 @@ typedef struct DrawEffectPartial {
 } DrawEffectPartial;
 
 extern signed char ItemObject_GetGroundTypeAt(Vec3 *pos, float *outGroundY, int mode);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *, void *);
 extern void Vec3_Subtract_DestFirst(Vec3 *dst, const Vec3 *a, const Vec3 *b);
 extern void Vec3_Add_DestFirst(Vec3 *dst, const Vec3 *a, const Vec3 *b);
@@ -175,7 +175,6 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f)
 extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
 extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 
