@@ -4334,13 +4334,13 @@ game/KartAlertPanel.cpp:
 	extab       start:0x8001EBD4 end:0x8001EC90
 	extabindex  start:0x8002B838 end:0x8002B874
 	.text       start:0x802506F8 end:0x80250F34
-	.rodata     start:0x803F0AD8 end:0x803F1020
+	.rodata     start:0x803F0AD8 end:0x803F1048
 	.data       start:0x804EF0C8 end:0x804EF140
 	.sdata      start:0x806D09E8 end:0x806D09F0
 	.sdata2     start:0x806DC0A8 end:0x806DC0F8
 
-game/autodata/rodata_803F1020.c:
-	.rodata     start:0x803F1020 end:0x803F1070
+game/autodata/rodata_803F1048.c:
+	.rodata     start:0x803F1048 end:0x803F1070
 
 game/RacePopups.cpp:
 	extab       start:0x8001EC90 end:0x8001EE38

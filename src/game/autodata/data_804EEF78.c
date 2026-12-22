@@ -36,7 +36,7 @@ extern char lbl_806D08F0[];
 extern char lbl_806D08F8[];
 extern char data_804EEE60_data_806D0930[];
 extern char __RTTI__8clRsCard[];
-extern char lbl_806D0940[];
+extern char __RTTI__10clRsCardT1[];
 extern char lbl_806D0948[];
 extern char __RTTI__12clRsContinue[];
 extern char __RTTI__14clRsContinueBT[];

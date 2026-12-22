@@ -75,7 +75,7 @@ void *g_bootPcbCheckDisplay;
 int g_bootPcbCheckFrames;              /* boot check countdown, 3600 frames */
 float g_pcbSyncPhaseTimers[2];         /* seconds left: [0] phase 1 (15 s), [1] phase 5 (20 s) */
 long long g_pcbSyncPhaseStartTime;     /* OSGetTime when phase 5 began counting */
-extern BroadcastSlot PCBComm_BuildBroadcastSlot_bss_805A60C4;
+extern BroadcastSlot g_pcbBroadcastSlot;
 extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -101,7 +101,7 @@ static inline float QuantizeBroadcastInput(float value)
 
 void PCBComm_BuildBroadcastSlot(void)
 {
-    BroadcastSlot* slot = &PCBComm_BuildBroadcastSlot_bss_805A60C4;
+    BroadcastSlot* slot = &g_pcbBroadcastSlot;
     BroadcastInput* input = InputMgr_GetPlayer(GetInputManager(), 0);
     int card = 1;
     int confirmed = 1;
@@ -354,7 +354,7 @@ int PCBCheck_ProcessLinks(void)
 C_REGION_END
 #pragma cplusplus on
 unsigned char g_pcbBlockMessage[0x204];
-BroadcastSlot PCBComm_BuildBroadcastSlot_bss_805A60C4;
+BroadcastSlot g_pcbBroadcastSlot;
 unsigned char g_pcbSyncTable[0x1C];
 TCPConn *g_pcbOutgoingConns[4];
 TCPConn *g_pcbIncomingConns[4];
@@ -402,10 +402,10 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
     slot = g_pcbLinkSlots;
     output = g_ringBufferBase[0];
     status = g_pcbCardSnapshots[0];
-    localSample = (unsigned char *)&PCBComm_BuildBroadcastSlot_bss_805A60C4 + 0x2C;
+    localSample = (unsigned char *)&g_pcbBroadcastSlot + 0x2C;
     for (i = 0; i < 4; ++i, PCBCheck_NextPeer(&slot, &output, &status)) {
         if (slot->flags.byte.local == 1) {
-            memcpy(slot, &PCBComm_BuildBroadcastSlot_bss_805A60C4, 0x2C);
+            memcpy(slot, &g_pcbBroadcastSlot, 0x2C);
             memcpy(slot->samples[slot->writeIndex], localSample, 0x28);
             slot->readIndex = (slot->readIndex + 1) % 64;
             slot->writeIndex = (slot->writeIndex + 1) % 64;
@@ -524,11 +524,11 @@ int PCBComm_SendToAllPeers(void)
         if (g_pcbSyncReady == 1)
             TCPConn_EnqueueMessage(peer->primary, 5, 0x1C, g_pcbSyncTable);
         if (g_isCommHost == 1 && peer->hdr.bytes.head.role == g_localPcbRole) {
-            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, &PCBComm_BuildBroadcastSlot_bss_805A60C4);
+            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, &g_pcbBroadcastSlot);
             TCPConn_EnqueueMessage(peer->primary, 2, 0xDC, g_ringBufferBase[0]);
             TCPConn_EnqueueMessage(peer->primary, 4, 0x1C, snapshot);
         } else {
-            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, &PCBComm_BuildBroadcastSlot_bss_805A60C4);
+            TCPConn_EnqueueMessage(peer->primary, 1, 0x54, &g_pcbBroadcastSlot);
         }
         if (peer->flags.byte.blocks != 0) {
             int index = peer->flags.byte.blocks - 1;
@@ -568,7 +568,8 @@ typedef struct CommStorage {
 extern int g_localPcbRole, g_currentSceneState;
 /* Clear until the first packet is taken: the sequence number starts
  * counting from the second one. */
-u8 PCBCheckRecv_data_806CEFC8 = 1;
+/* 1: the next built packet takes the next sequence number. */
+u8 g_pcbSequenceAdvance = 1;
 /* Actual callee: no incoming arguments, r3 is a 15-bit integer. */
 extern int rand(void);
 /* Actual callee reads four pointer words through r3 and returns an integer. */
@@ -746,8 +747,8 @@ int PCBComm_ComputeSyncState(void)
             }
         } while (characterCount < 2);
     }
-    if (PCBCheckRecv_data_806CEFC8 != 0) ++out->sequence;
-    else PCBCheckRecv_data_806CEFC8 = 1;
+    if (g_pcbSequenceAdvance != 0) ++out->sequence;
+    else g_pcbSequenceAdvance = 1;
     return 1;
 }
 
@@ -2057,7 +2058,7 @@ extern "C" int PCBComm_Init(void)
     g_pcbCommEnabled = 1;
     g_pcbLinkError = 0;
     g_pcbSyncReady = 0;
-    PCBCheckRecv_data_806CEFC8 = 1;
+    g_pcbSequenceAdvance = 1;
     g_flowTitleActive = 0;
     g_confirmFlag = 0;
     g_myPcbId = myId;

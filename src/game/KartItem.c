@@ -1014,355 +1014,126 @@ C_REGION_BEGIN
  * anchor. */
 /* element type read off the values (all floats), not from code */
 #include "game/speed_curves.h"
-extern const char lbl_802EA37C[] = "mario_shadow.dat";
-extern const char lbl_802EA390[] = "luigi_shadow.dat";
-extern const char lbl_802EA3A4[] = "wario_shadow.dat";
-extern const char lbl_802EA3B8[] = "peach_shadow.dat";
-extern const char lbl_802EA3CC[] = "koopa_shadow.dat";
-extern const char lbl_802EA3E0[] = "kinopio_shadow.dat";
-extern const char lbl_802EA3F4[] = "donkey_shadow.dat";
-extern const char lbl_802EA408[] = "yoshi_shadow.dat";
-extern const char lbl_802EA41C[] = "pacman_shadow.dat";
-extern const char lbl_802EA430[] = "mspacman_shadow.dat";
-extern const char lbl_802EA444[] = "monster_shadow.dat";
-extern const char lbl_802EA458[] = "waluigi_shadow.dat";
-extern const char lbl_802EA46C[] = "mametch_shadow.dat";
-extern const char lbl_802EA480[] = "mario_sp_shadow.dat";
-extern const char lbl_802EA494[] = "luigi_sp_shadow.dat";
-extern const char lbl_802EA4A8[] = "wario_sp_shadow.dat";
-extern const char lbl_802EA4BC[] = "peach_sp_shadow.dat";
-extern const char lbl_802EA4D0[] = "koopa_sp_shadow.dat";
-extern const char lbl_802EA4E4[] = "kinopio_sp_shadow.dat";
-extern const char lbl_802EA4FC[] = "donkey_sp_shadow.dat";
-extern const char lbl_802EA514[] = "yoshi_sp_shadow.dat";
-extern const char lbl_802EA528[] = "pacman_sp_shadow.dat";
-extern const char lbl_802EA540[] = "mspacman_sp_shadow.dat";
-extern const char lbl_802EA558[] = "monster_sp_shadow.dat";
-extern const char lbl_802EA570[] = "waluigi_sp_shadow.dat";
-extern const char lbl_802EA588[] = "mametch_sp_shadow.dat";
-extern const char lbl_802EA5A0[] = "mario_b_handle.dat";
-extern const char lbl_802EA5B4[] = "mario_b_tamb_cen.dat";
-extern const char lbl_802EA5CC[] = "mario_b_tamb_l.dat";
-extern const char lbl_802EA5E0[] = "mario_b_tamb_r.dat";
-extern const char lbl_802EA5F4[] = "luigi_b_handle.dat";
-extern const char lbl_802EA608[] = "luigi_b_tamb_cen.dat";
-extern const char lbl_802EA620[] = "luigi_b_tamb_l.dat";
-extern const char lbl_802EA634[] = "luigi_b_tamb_r.dat";
-extern const char lbl_802EA648[] = "wario_b_handle.dat";
-extern const char lbl_802EA65C[] = "wario_b_tamb_cen.dat";
-extern const char lbl_802EA674[] = "wario_b_tamb_l.dat";
-extern const char lbl_802EA688[] = "wario_b_tamb_r.dat";
-extern const char lbl_802EA69C[] = "peach_b_handle.dat";
-extern const char lbl_802EA6B0[] = "peach_b_tamb_cen.dat";
-extern const char lbl_802EA6C8[] = "peach_b_tamb_l.dat";
-extern const char lbl_802EA6DC[] = "peach_b_tamb_r.dat";
-extern const char lbl_802EA6F0[] = "koopa_b_handle.dat";
-extern const char lbl_802EA704[] = "koopa_b_tamb_cen.dat";
-extern const char lbl_802EA71C[] = "koopa_b_tamb_l.dat";
-extern const char lbl_802EA730[] = "koopa_b_tamb_r.dat";
-extern const char lbl_802EA744[] = "kinopio_b_handle.dat";
-extern const char lbl_802EA75C[] = "kinopio_b_tamb_cen.dat";
-extern const char lbl_802EA774[] = "kinopio_b_tamb_l.dat";
-extern const char lbl_802EA78C[] = "kinopio_b_tamb_r.dat";
-extern const char lbl_802EA7A4[] = "donkey_b_handle.dat";
-extern const char lbl_802EA7B8[] = "donkey_b_tamb_cen.dat";
-extern const char lbl_802EA7D0[] = "donkey_b_tamb_l.dat";
-extern const char lbl_802EA7E4[] = "donkey_b_tamb_r.dat";
-extern const char lbl_802EA7F8[] = "yoshi_b_handle.dat";
-extern const char lbl_802EA80C[] = "yoshi_b_tamb_cen.dat";
-extern const char lbl_802EA824[] = "yoshi_b_tamb_l.dat";
-extern const char lbl_802EA838[] = "yoshi_b_tamb_r.dat";
-extern const char lbl_802EA84C[] = "pacman_b_handle.dat";
-extern const char lbl_802EA860[] = "pacman_b_tamb_cen.dat";
-extern const char lbl_802EA878[] = "pacman_b_tamb_l.dat";
-extern const char lbl_802EA88C[] = "pacman_b_tamb_r.dat";
-extern const char lbl_802EA8A0[] = "mspacman_b_handle.dat";
-extern const char lbl_802EA8B8[] = "mspacman_b_tamb_cen.dat";
-extern const char lbl_802EA8D0[] = "mspacman_b_tamb_l.dat";
-extern const char lbl_802EA8E8[] = "mspacman_b_tamb_r.dat";
-extern const char lbl_802EA900[] = "monster_b_handle.dat";
-extern const char lbl_802EA918[] = "monster_b_tamb_cen.dat";
-extern const char lbl_802EA930[] = "monster_b_tamb_l.dat";
-extern const char lbl_802EA948[] = "monster_b_tamb_r.dat";
-extern const char lbl_802EA960[] = "waluigi_b_handle.dat";
-extern const char lbl_802EA978[] = "waluigi_b_tamb_cen.dat";
-extern const char lbl_802EA990[] = "waluigi_b_tamb_l.dat";
-extern const char lbl_802EA9A8[] = "waluigi_b_tamb_r.dat";
-extern const char lbl_802EA9C0[] = "mametch_b_handle.dat";
-extern const char lbl_802EA9D8[] = "mametch_b_tamb_cen.dat";
-extern const char lbl_802EA9F0[] = "mametch_b_tamb_l.dat";
-extern const char lbl_802EAA08[] = "mametch_b_tamb_r.dat";
-extern const char lbl_802EAA20[] = "robo_mario_handle.dat";
-extern const char lbl_802EAA38[] = "robo_mario_item_handle.dat";
-extern const char lbl_802EAA54[] = "robo_mario_tamb_cen.dat";
-extern const char lbl_802EAA6C[] = "robo_mario_item_pa_tamb.dat";
-extern const char lbl_802EAA88[] = "robo_mario_item_goo_tamb.dat";
-extern const char lbl_802EAAA8[] = "robo_mario_tamb_l.dat";
-extern const char lbl_802EAAC0[] = "robo_mario_item_pa_tamb_l.dat";
-extern const char lbl_802EAAE0[] = "robo_mario_item_goo_tamb_l.dat";
-extern const char lbl_802EAB00[] = "robo_mario_tamb_r.dat";
-extern const char lbl_802EAB18[] = "robo_mario_item_pa_tamb_r.dat";
-extern const char lbl_802EAB38[] = "robo_mario_item_goo_tamb_r.dat";
-extern const char lbl_802EAB58[] = "robo_mario_item_attack.dat";
-extern const char lbl_802EAB74[] = "robo_mario_jump.dat";
-extern const char lbl_802EAB88[] = "robo_mario_item_jump.dat";
-extern const char lbl_802EABA4[] = "robo_mario_item_b_attack.dat";
-extern const char lbl_802EABC4[] = "robo_mario_turbo_lv1.dat";
-extern const char lbl_802EABE0[] = "robo_mario_item_turbo_lv1.dat";
-extern const char lbl_802EAC00[] = "robo_mario_hyouji_b.dat";
-extern const char lbl_802EAC18[] = "robo_mario_bone_a.dat";
-extern const char lbl_802EAC30[] = "robo_mario_bone_b.dat";
-extern const char lbl_802EAC48[] = "robo_mario_hyouji_w.dat";
-extern const char lbl_802EAC60[] = "chara_robo_mario_info_null_joint";
-extern const char lbl_802EAC84[] = "chara_robo_mario_r_hand_null_joint";
-extern const char lbl_802EACA8[] = "chara_robo_mario_hand_goo_joint";
-extern const char lbl_802EACC8[] = "chara_robo_mario_hand_pa_joint";
-/* The strings of KartDriver_InitFull, file-local so that the function reaches
- * them through the unit's .rodata anchor. The first of each run has a name
- * because other code points at it. */
-extern const char KartDriver_InitFull_rodata_802EACE8[36] = "chara_robo_mario_head_null_joint";
-/* The robot driver's joint names KartDriver_InitFull looks up. */
-const char *g_jointNameInfo = lbl_802EAC60;
-const char *g_jointNameHandNull = lbl_802EAC84;
-const char *g_jointNameHandGoo = lbl_802EACA8;
-const char *g_jointNameHandPa = lbl_802EACC8;
-const char *g_jointNameHead = KartDriver_InitFull_rodata_802EACE8;
-static const char lbl_802EAD0C[20] = "item_bazooka.dat";
-static const char lbl_802EAD20[36] = "item_bazooka_item_position_joint";
-static const char lbl_802EAD44[28] = "item_bazooka_banana_joint";
-static const char lbl_802EAD60[32] = "item_bazooka_doku_banana_joint";
-static const char lbl_802EAD80[32] = "item_bazooka_dash_kinoko_joint";
-static const char lbl_802EADA0[28] = "item_bazooka_killer_joint";
-extern const char KartDriver_InitFull_rodata_802EADBC[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
-static const char sMametchiHappyHeadJoint[32] = "hchara_mametch_haed_happy_joint";
-static const char sMametchiNormalHeadJoint[32] = "chara_mametch_haed_normal_joint";
-static const char sMametchiSadHeadJoint[32] = "chara_mametch_haed_sad_joint";
-static const char sWaluigiSuspensionJoint[32] = "waluigi_cart_Suspension_joint";
-static const char sMonsterKartPropellerJoint[32] = "monster_cart_propeller_joint";
-static const char sMonsterKartWingJoint[24] = "monster_cart_wing_joint";
-static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
-static const char sPeachPonytailJoint[28] = "chara_peach_pony_null_joint";
-static const char sPeachPonytailModel[16] = "peach_pony.dat";
-/* [32]: four more zero bytes end the unit's .rodata (0x802EAEFC); kept here so the
- * section keeps its size */
-static const char lbl_802EAEE0[32] = "chara_koopa_fire_null_joint";
-
-extern const char lbl_802EA37C[];
-extern const char lbl_802EA390[];
-extern const char lbl_802EA3A4[];
-extern const char lbl_802EA3B8[];
-extern const char lbl_802EA3CC[];
-extern const char lbl_802EA3E0[];
-extern const char lbl_802EA3F4[];
-extern const char lbl_802EA408[];
-extern const char lbl_802EA41C[];
-extern const char lbl_802EA430[];
-extern const char lbl_802EA444[];
-extern const char lbl_802EA458[];
-extern const char lbl_802EA46C[];
-extern const char lbl_802EA480[];
-extern const char lbl_802EA494[];
-extern const char lbl_802EA4A8[];
-extern const char lbl_802EA4BC[];
-extern const char lbl_802EA4D0[];
-extern const char lbl_802EA4E4[];
-extern const char lbl_802EA4FC[];
-extern const char lbl_802EA514[];
-extern const char lbl_802EA528[];
-extern const char lbl_802EA540[];
-extern const char lbl_802EA558[];
-extern const char lbl_802EA570[];
-extern const char lbl_802EA588[];
-extern const char lbl_802EA5A0[];
-extern const char lbl_802EA5B4[];
-extern const char lbl_802EA5CC[];
-extern const char lbl_802EA5E0[];
-extern const char lbl_802EA5F4[];
-extern const char lbl_802EA608[];
-extern const char lbl_802EA620[];
-extern const char lbl_802EA634[];
-extern const char lbl_802EA648[];
-extern const char lbl_802EA65C[];
-extern const char lbl_802EA674[];
-extern const char lbl_802EA688[];
-extern const char lbl_802EA69C[];
-extern const char lbl_802EA6B0[];
-extern const char lbl_802EA6C8[];
-extern const char lbl_802EA6DC[];
-extern const char lbl_802EA6F0[];
-extern const char lbl_802EA704[];
-extern const char lbl_802EA71C[];
-extern const char lbl_802EA730[];
-extern const char lbl_802EA744[];
-extern const char lbl_802EA75C[];
-extern const char lbl_802EA774[];
-extern const char lbl_802EA78C[];
-extern const char lbl_802EA7A4[];
-extern const char lbl_802EA7B8[];
-extern const char lbl_802EA7D0[];
-extern const char lbl_802EA7E4[];
-extern const char lbl_802EA7F8[];
-extern const char lbl_802EA80C[];
-extern const char lbl_802EA824[];
-extern const char lbl_802EA838[];
-extern const char lbl_802EA84C[];
-extern const char lbl_802EA860[];
-extern const char lbl_802EA878[];
-extern const char lbl_802EA88C[];
-extern const char lbl_802EA8A0[];
-extern const char lbl_802EA8B8[];
-extern const char lbl_802EA8D0[];
-extern const char lbl_802EA8E8[];
-extern const char lbl_802EA900[];
-extern const char lbl_802EA918[];
-extern const char lbl_802EA930[];
-extern const char lbl_802EA948[];
-extern const char lbl_802EA960[];
-extern const char lbl_802EA978[];
-extern const char lbl_802EA990[];
-extern const char lbl_802EA9A8[];
-extern const char lbl_802EA9C0[];
-extern const char lbl_802EA9D8[];
-extern const char lbl_802EA9F0[];
-extern const char lbl_802EAA08[];
-extern const char lbl_802EAA20[];
-extern const char lbl_802EAA38[];
-extern const char lbl_802EAA54[];
-extern const char lbl_802EAA6C[];
-extern const char lbl_802EAA88[];
-extern const char lbl_802EAAA8[];
-extern const char lbl_802EAAC0[];
-extern const char lbl_802EAAE0[];
-extern const char lbl_802EAB00[];
-extern const char lbl_802EAB18[];
-extern const char lbl_802EAB38[];
-extern const char lbl_802EAB58[];
-extern const char lbl_802EAB74[];
-extern const char lbl_802EAB88[];
-extern const char lbl_802EABA4[];
-extern const char lbl_802EABC4[];
-extern const char lbl_802EABE0[];
-extern const char lbl_802EAC00[];
-extern const char lbl_802EAC18[];
-extern const char lbl_802EAC30[];
-extern const char lbl_802EAC48[];
+/* The model file tables. Their strings are literals: the compiler places an
+ * initializer's literals in .rodata while it parses it, which is where the
+ * target has them (0x802EA37C..0x802EAC60). */
 static unsigned char KartDriver_InitFull_data_803F5928[120] = { 0x3D, 0x32, 0x4E, 0x3E, 0x6D, 0x3F, 0x33, 0x6C, 0x52, 0x50, 0x39, 0x40, 0x3A, 0x2B, 0x5D, 0x5C, 0x5B, 0x2D, 0x2C, 0x46, 0x4A, 0x08, 0x71, 0x72, 0x69, 0x5A, 0x2E, 0x2F, 0x30, 0x31, 0x74, 0x54, 0x6E, 0x73, 0x29, 0x59, 0x17, 0x1A, 0x1C, 0x1B, 0x19, 0x1D, 0x22, 0x23, 0x55, 0x5E, 0x3C, 0x24, 0x5F, 0x60, 0x02, 0x01, 0x44, 0x43, 0x26, 0x25, 0x4D, 0x15, 0x78, 0x0A, 0x56, 0x0C, 0x42, 0x1F, 0x41, 0x12, 0x6F, 0x14, 0x3B, 0x1E, 0x75, 0x0B, 0x51, 0x0D, 0x4C, 0x20, 0x38, 0x09, 0x77, 0x11, 0x7A, 0x16, 0x47, 0x03, 0x58, 0x18, 0x48, 0x10, 0x37, 0x06, 0x34, 0x13, 0x2A, 0x0E, 0x76, 0x04, 0x05, 0x61, 0x27, 0x6B, 0x28, 0x6A, 0x07, 0x79, 0x0F, 0x21, 0x4F, 0x53, 0x65, 0x4B, 0x57, 0x45, 0x70, 0x67, 0x66, 0x62, 0x68, 0x63, 0x00, 0x00 };
 static char *mario_shadow_dat[13] = {
-    (char *)&lbl_802EA37C,
-    (char *)&lbl_802EA390,
-    (char *)&lbl_802EA3A4,
-    (char *)&lbl_802EA3B8,
-    (char *)&lbl_802EA3CC,
-    (char *)&lbl_802EA3E0,
-    (char *)&lbl_802EA3F4,
-    (char *)&lbl_802EA408,
-    (char *)&lbl_802EA41C,
-    (char *)&lbl_802EA430,
-    (char *)&lbl_802EA444,
-    (char *)&lbl_802EA458,
-    (char *)&lbl_802EA46C
+    "mario_shadow.dat",
+    "luigi_shadow.dat",
+    "wario_shadow.dat",
+    "peach_shadow.dat",
+    "koopa_shadow.dat",
+    "kinopio_shadow.dat",
+    "donkey_shadow.dat",
+    "yoshi_shadow.dat",
+    "pacman_shadow.dat",
+    "mspacman_shadow.dat",
+    "monster_shadow.dat",
+    "waluigi_shadow.dat",
+    "mametch_shadow.dat"
 };
 static char *mario_sp_shadow_dat[13] = {
-    (char *)&lbl_802EA480,
-    (char *)&lbl_802EA494,
-    (char *)&lbl_802EA4A8,
-    (char *)&lbl_802EA4BC,
-    (char *)&lbl_802EA4D0,
-    (char *)&lbl_802EA4E4,
-    (char *)&lbl_802EA4FC,
-    (char *)&lbl_802EA514,
-    (char *)&lbl_802EA528,
-    (char *)&lbl_802EA540,
-    (char *)&lbl_802EA558,
-    (char *)&lbl_802EA570,
-    (char *)&lbl_802EA588
+    "mario_sp_shadow.dat",
+    "luigi_sp_shadow.dat",
+    "wario_sp_shadow.dat",
+    "peach_sp_shadow.dat",
+    "koopa_sp_shadow.dat",
+    "kinopio_sp_shadow.dat",
+    "donkey_sp_shadow.dat",
+    "yoshi_sp_shadow.dat",
+    "pacman_sp_shadow.dat",
+    "mspacman_sp_shadow.dat",
+    "monster_sp_shadow.dat",
+    "waluigi_sp_shadow.dat",
+    "mametch_sp_shadow.dat"
 };
 static char *mario_b_handle_dat[13][4] = {
-    (char *)&lbl_802EA5A0,
-    (char *)&lbl_802EA5B4,
-    (char *)&lbl_802EA5CC,
-    (char *)&lbl_802EA5E0,
-    (char *)&lbl_802EA5F4,
-    (char *)&lbl_802EA608,
-    (char *)&lbl_802EA620,
-    (char *)&lbl_802EA634,
-    (char *)&lbl_802EA648,
-    (char *)&lbl_802EA65C,
-    (char *)&lbl_802EA674,
-    (char *)&lbl_802EA688,
-    (char *)&lbl_802EA69C,
-    (char *)&lbl_802EA6B0,
-    (char *)&lbl_802EA6C8,
-    (char *)&lbl_802EA6DC,
-    (char *)&lbl_802EA6F0,
-    (char *)&lbl_802EA704,
-    (char *)&lbl_802EA71C,
-    (char *)&lbl_802EA730,
-    (char *)&lbl_802EA744,
-    (char *)&lbl_802EA75C,
-    (char *)&lbl_802EA774,
-    (char *)&lbl_802EA78C,
-    (char *)&lbl_802EA7A4,
-    (char *)&lbl_802EA7B8,
-    (char *)&lbl_802EA7D0,
-    (char *)&lbl_802EA7E4,
-    (char *)&lbl_802EA7F8,
-    (char *)&lbl_802EA80C,
-    (char *)&lbl_802EA824,
-    (char *)&lbl_802EA838,
-    (char *)&lbl_802EA84C,
-    (char *)&lbl_802EA860,
-    (char *)&lbl_802EA878,
-    (char *)&lbl_802EA88C,
-    (char *)&lbl_802EA8A0,
-    (char *)&lbl_802EA8B8,
-    (char *)&lbl_802EA8D0,
-    (char *)&lbl_802EA8E8,
-    (char *)&lbl_802EA900,
-    (char *)&lbl_802EA918,
-    (char *)&lbl_802EA930,
-    (char *)&lbl_802EA948,
-    (char *)&lbl_802EA960,
-    (char *)&lbl_802EA978,
-    (char *)&lbl_802EA990,
-    (char *)&lbl_802EA9A8,
-    (char *)&lbl_802EA9C0,
-    (char *)&lbl_802EA9D8,
-    (char *)&lbl_802EA9F0,
-    (char *)&lbl_802EAA08
+    "mario_b_handle.dat",
+    "mario_b_tamb_cen.dat",
+    "mario_b_tamb_l.dat",
+    "mario_b_tamb_r.dat",
+    "luigi_b_handle.dat",
+    "luigi_b_tamb_cen.dat",
+    "luigi_b_tamb_l.dat",
+    "luigi_b_tamb_r.dat",
+    "wario_b_handle.dat",
+    "wario_b_tamb_cen.dat",
+    "wario_b_tamb_l.dat",
+    "wario_b_tamb_r.dat",
+    "peach_b_handle.dat",
+    "peach_b_tamb_cen.dat",
+    "peach_b_tamb_l.dat",
+    "peach_b_tamb_r.dat",
+    "koopa_b_handle.dat",
+    "koopa_b_tamb_cen.dat",
+    "koopa_b_tamb_l.dat",
+    "koopa_b_tamb_r.dat",
+    "kinopio_b_handle.dat",
+    "kinopio_b_tamb_cen.dat",
+    "kinopio_b_tamb_l.dat",
+    "kinopio_b_tamb_r.dat",
+    "donkey_b_handle.dat",
+    "donkey_b_tamb_cen.dat",
+    "donkey_b_tamb_l.dat",
+    "donkey_b_tamb_r.dat",
+    "yoshi_b_handle.dat",
+    "yoshi_b_tamb_cen.dat",
+    "yoshi_b_tamb_l.dat",
+    "yoshi_b_tamb_r.dat",
+    "pacman_b_handle.dat",
+    "pacman_b_tamb_cen.dat",
+    "pacman_b_tamb_l.dat",
+    "pacman_b_tamb_r.dat",
+    "mspacman_b_handle.dat",
+    "mspacman_b_tamb_cen.dat",
+    "mspacman_b_tamb_l.dat",
+    "mspacman_b_tamb_r.dat",
+    "monster_b_handle.dat",
+    "monster_b_tamb_cen.dat",
+    "monster_b_tamb_l.dat",
+    "monster_b_tamb_r.dat",
+    "waluigi_b_handle.dat",
+    "waluigi_b_tamb_cen.dat",
+    "waluigi_b_tamb_l.dat",
+    "waluigi_b_tamb_r.dat",
+    "mametch_b_handle.dat",
+    "mametch_b_tamb_cen.dat",
+    "mametch_b_tamb_l.dat",
+    "mametch_b_tamb_r.dat"
 };
 static void *robo_mario_handle_dat[49] = {
-    (void *)&lbl_802EAA20,
-    (void *)&lbl_802EAA38,
-    (void *)&lbl_802EAA38,
+    "robo_mario_handle.dat",
+    "robo_mario_item_handle.dat",
+    "robo_mario_item_handle.dat",
     0,
     0,
-    (void *)&lbl_802EAA54,
-    (void *)&lbl_802EAA6C,
-    (void *)&lbl_802EAA88,
+    "robo_mario_tamb_cen.dat",
+    "robo_mario_item_pa_tamb.dat",
+    "robo_mario_item_goo_tamb.dat",
     0,
     0,
-    (void *)&lbl_802EAAA8,
-    (void *)&lbl_802EAAC0,
-    (void *)&lbl_802EAAE0,
+    "robo_mario_tamb_l.dat",
+    "robo_mario_item_pa_tamb_l.dat",
+    "robo_mario_item_goo_tamb_l.dat",
     0,
     0,
-    (void *)&lbl_802EAB00,
-    (void *)&lbl_802EAB18,
-    (void *)&lbl_802EAB38,
+    "robo_mario_tamb_r.dat",
+    "robo_mario_item_pa_tamb_r.dat",
+    "robo_mario_item_goo_tamb_r.dat",
     0,
     0,
     0,
     0,
     0,
-    (void *)&lbl_802EAB58,
-    (void *)&lbl_802EAB74,
-    (void *)&lbl_802EAB88,
+    "robo_mario_item_attack.dat",
+    "robo_mario_jump.dat",
+    "robo_mario_item_jump.dat",
     0,
     0,
-    (void *)&lbl_802EABA4,
-    (void *)&lbl_802EABC4,
-    (void *)&lbl_802EABE0,
+    "robo_mario_item_b_attack.dat",
+    "robo_mario_turbo_lv1.dat",
+    "robo_mario_item_turbo_lv1.dat",
     0,
     0,
     0,
@@ -1384,9 +1155,9 @@ static void *robo_mario_handle_dat[49] = {
 };
 static void *s_specialCharacterEntries[22] = {
     0,
-    (void *)&lbl_802EAC00,
-    (void *)&lbl_802EAC18,
-    (void *)&lbl_802EAC30,
+    "robo_mario_hyouji_b.dat",
+    "robo_mario_bone_a.dat",
+    "robo_mario_bone_b.dat",
     0,
     0,
     (void *)&robo_mario_handle_dat,
@@ -1395,9 +1166,9 @@ static void *s_specialCharacterEntries[22] = {
     0,
     0,
     0,
-    (void *)&lbl_802EAC48,
-    (void *)&lbl_802EAC18,
-    (void *)&lbl_802EAC30,
+    "robo_mario_hyouji_w.dat",
+    "robo_mario_bone_a.dat",
+    "robo_mario_bone_b.dat",
     0,
     0,
     (void *)&robo_mario_handle_dat,
@@ -1406,6 +1177,34 @@ static void *s_specialCharacterEntries[22] = {
     0,
     0
 };
+/* The robot driver's joint names KartDriver_InitFull looks up. */
+const char *g_jointNameInfo = "chara_robo_mario_info_null_joint";
+const char *g_jointNameHandNull = "chara_robo_mario_r_hand_null_joint";
+const char *g_jointNameHandGoo = "chara_robo_mario_hand_goo_joint";
+const char *g_jointNameHandPa = "chara_robo_mario_hand_pa_joint";
+const char *g_jointNameHead = "chara_robo_mario_head_null_joint";
+/* The strings of KartDriver_InitFull, file-local so that the function reaches
+ * them through the unit's .rodata anchor. */
+static const char lbl_802EAD0C[20] = "item_bazooka.dat";
+static const char lbl_802EAD20[36] = "item_bazooka_item_position_joint";
+static const char lbl_802EAD44[28] = "item_bazooka_banana_joint";
+static const char lbl_802EAD60[32] = "item_bazooka_doku_banana_joint";
+static const char lbl_802EAD80[32] = "item_bazooka_dash_kinoko_joint";
+static const char lbl_802EADA0[28] = "item_bazooka_killer_joint";
+extern const char KartDriver_InitFull_rodata_802EADBC[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
+static const char sMametchiHappyHeadJoint[32] = "hchara_mametch_haed_happy_joint";
+static const char sMametchiNormalHeadJoint[32] = "chara_mametch_haed_normal_joint";
+static const char sMametchiSadHeadJoint[32] = "chara_mametch_haed_sad_joint";
+static const char sWaluigiSuspensionJoint[32] = "waluigi_cart_Suspension_joint";
+static const char sMonsterKartPropellerJoint[32] = "monster_cart_propeller_joint";
+static const char sMonsterKartWingJoint[24] = "monster_cart_wing_joint";
+static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
+static const char sPeachPonytailJoint[28] = "chara_peach_pony_null_joint";
+static const char sPeachPonytailModel[16] = "peach_pony.dat";
+/* [32]: four more zero bytes end the unit's .rodata (0x802EAEFC); kept here so the
+ * section keeps its size */
+static const char lbl_802EAEE0[32] = "chara_koopa_fire_null_joint";
+
 
 /* ==== game/RenderObj_UseItem.c (0x8003f77c) ==== */
 #include "game/ItemClassTable.h"

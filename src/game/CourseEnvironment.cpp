@@ -143,7 +143,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
 #pragma force_active on
 /* ZoneObject lists; the first word of a row is its kind and variant bytes
  * and the 16-bit slot (always 0 here). */
-extern "C" void *CourseScene_Load_data_803F5CE8[243] = {
+extern "C" void *g_courseZoneObjectLists[243] = {
     (void *)TEXT_WORD(1, 0, 0, 0),
     (void *)0x0,
     (void *)0x0,
@@ -616,7 +616,7 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
 int CourseScene_Load(CourseEnvironmentView *self, int course) {
     const char *strings = "test_course_ph_pos_a_joint";
     ZoneObject *o;
-    char *tables = (char *)CourseScene_Load_data_803F5CE8;
+    char *tables = (char *)g_courseZoneObjectLists;
     CourseEnvironmentView *slotOwner;
     const char **names;
     int j;

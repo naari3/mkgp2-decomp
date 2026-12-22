@@ -209,7 +209,7 @@ extern void *g_dkJungleChallengeJointNames[];
 extern void *g_pcLandChallengeJointNames[];
 extern void *g_kpCastleChallengeJointNames[];
 
-void *RaceScene_GetPerspFovyForCup_data_80401118[3][13][3] = {
+void *g_kartModelFileNames[3][13][3] = {
     "cart_mario.dat", "cart_mario_mid.dat", "cart_mario_low.dat", "cart_luigi.dat",
     "cart_luigi_mid.dat", "cart_luigi_low.dat", "cart_wario.dat", "cart_wario_mid.dat",
     "cart_wario_low.dat", "cart_peach.dat", "cart_peach_mid.dat", "cart_peach_low.dat",
@@ -5690,7 +5690,7 @@ void *GetKartModelNameEntry(int chara, int kart)
     if (kart == 3) {
         k = 2;
     }
-    return RaceScene_GetPerspFovyForCup_data_80401118[k][chara];
+    return g_kartModelFileNames[k][chara];
 }
 
 int GetKartStartSlot(int driver)

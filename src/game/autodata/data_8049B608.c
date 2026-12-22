@@ -103,7 +103,7 @@ extern char lbl_8039DD7C[];
 extern char lbl_8039DD94[];
 extern char lbl_8039DDA0[];
 extern char lbl_806CFE88[];
-extern char data_8049B530_data_806CFE90[];
+extern char __RTTI__Q214nsFlowBtPlease13clPlayerPlate[];
 extern char lbl_806CFE98[];
 extern char __RTTI__13clFlashViewer[];
 extern char lbl_806CFEAC[];
