@@ -112,8 +112,8 @@ extern char SceneRoleTransitions_data_804EEEB0[];
 extern char sdata_806D0728_data_804EEEBC[];
 extern char sdata_806D0728_data_804EEEF0[];
 extern char sdata_806D0728_data_804EEF24[];
-extern char lbl_804EEF78[];
-extern char lbl_804EEF84[];
+extern char clRsContinue00_Update_data_804EEF78[];
+extern char clRsContinue00_Update_data_804EEF84[];
 extern char SceneRoleRender_data_804EEF98[];
 extern char sdata_806D0728_data_804EEFE4[];
 extern char BattleContinueScene_data_804EF018[];
@@ -131,11 +131,11 @@ const char *lbl_806D0978[2] = {
 /* decl: unsigned char */
 void *clRsContinue00_Update_data_806D0980[2] = {
     (void *)&lbl_803F07EC,
-    (void *)&lbl_804EEF78
+    (void *)&clRsContinue00_Update_data_804EEF78
 };
 /* decl: unsigned char */
 void *clRsContinue00_Update_data_806D0988[2] = {
     (void *)&lbl_803F07C4,
-    (void *)&lbl_804EEF84
+    (void *)&clRsContinue00_Update_data_804EEF84
 };
 
