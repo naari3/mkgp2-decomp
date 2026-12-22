@@ -47,7 +47,7 @@ extern "C" void WarpZoneVector_Insert(WarpZoneVectorStorage *s, WarpZone *positi
                                       unsigned long n, const WarpZone *value) {
     if (n != 0) {
         if (n > 0x03333333 || s->count > 0x03333333 - n)
-            throw std::length_error(lbl_803284A4);
+            throw std::length_error(g_warpVectorInsertLengthError);
         unsigned long newCount = s->count + n;
         if (newCount <= s->capacity) {
             WarpZone *end = s->data + s->count;

@@ -8,7 +8,7 @@ char *strcpy(char *, const char *);
 void *AllocArray(unsigned long);
 void *Alloc(unsigned long);
 void MemoryManager_TimedFree(void *);
-extern const char lbl_803284A4[];
+extern const char g_warpVectorInsertLengthError[];
 }
 inline void *operator new(size_t, void *p) { return p; }
 inline void operator delete(void *, void *) {}
