@@ -2,12 +2,7 @@
 #define GAME_ANON_8021BC44_PRIVATE_H
 
 /* Keyboard/vector layout from clFlowCard_Update.cpp. */
-struct KeyGroup {
-    struct { short x, y; int res; } img[2];
-    struct { short x, y; } label;
-    int x14;
-    signed char cols[4];
-};
+#include "game/types/KeyGroup.h"
 template <class T> struct KeyVecBase {
     int cap;
     int count;
