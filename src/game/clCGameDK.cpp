@@ -69,7 +69,6 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int idx, void *camera);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
@@ -404,6 +403,7 @@ inline void ShotVec::Zero() { x = y = z = 0.0f; }
 #include "game/CGameCoin.hpp"
 #include "game/MiniGame.h"
 #include "game/ItemObjectManager.h"
+#include "game/BootDispatcher.h"
 
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time

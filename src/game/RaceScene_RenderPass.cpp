@@ -68,6 +68,7 @@ extern "C" {
 #include "game/RankLog.h"
 #include "game/ItemTables.h"
 #include "game/ItemObjectManager.h"
+#include "game/BootDispatcher.h"
 
 extern "C" {
 
@@ -175,14 +176,12 @@ void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
-int HeapStats_DumpForTag(const char *tag, int prev);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int index, clShadow *cam);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void *GetCourseBgmEntry(void);
