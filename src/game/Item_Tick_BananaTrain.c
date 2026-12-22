@@ -5,6 +5,7 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
+#include "game/ItemEffectBus.h"
 typedef float Mtx44[4][4];
 
 extern void GetSpawnPosition(void *, float x, float y, float z);
@@ -21,7 +22,6 @@ extern void *ItemTracker_GetTargetKart(void *self);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void ItemEffectBus_OrMask(ItemEffectBus *bus, unsigned long long mask);
 extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
 extern void Mtx_TransposeToMtx44(Mtx44 out, void *src);

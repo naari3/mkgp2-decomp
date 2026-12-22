@@ -55,10 +55,6 @@ extern const float clEnemyHitPosture_bss_806D18F0, g_enemyDriveType5Speed, g_ene
 #include "game/types/KartDriver.h"
 
 extern "C" {
-void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, int item);
-void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, int item, int arg);
-void ItemEffectBus_ClearMask(ItemEffectBus *bus, unsigned long long mask);
-void ItemEffectBus_OrMask(ItemEffectBus *bus, unsigned long long mask);
 void TornadoEffect_ApplyItemVisual_Primary(void *effect, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *effect, int item, int on);
 
@@ -203,6 +199,7 @@ public:
 ENEMY_HIT_POSTURE(clEnemyHitJump)
 
 #include "game/SteerPtr.h"
+#include "game/ItemEffectBus.h"
 
 class SteerMgr {
 public:

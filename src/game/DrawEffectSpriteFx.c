@@ -36,6 +36,7 @@
 #include "game/types/AnimEntry.h"
 #include "game/Item.h"
 #include "game/BootDispatcher.h"
+#include "game/ItemEffectBus.h"
 
 /* .data: the carrot offsets per character, the two AnimState descriptions
  * of TwinSpriteOverlay and the chara pop joint names. */
@@ -262,7 +263,6 @@ typedef struct CarrotItemEffect {
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float frame);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int n, int visible);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
-extern void ItemEffectBus_ClearMask(ItemEffectBus *bus, unsigned long long mask);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
