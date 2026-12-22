@@ -1,3 +1,4 @@
+#include "game/clsound/ClSound.h"
 #include "game/FlowDispatcher_private.h"
 
 /* .rodata 0x802E89A0..0x802E8F38: a float table, the build stamp and the
@@ -119,7 +120,6 @@ void MemoryHeap_GetStats(void *, int *, int *, int *);
 extern void *__OSCurrHeap;
 extern const char *const lbl_806D2260;
 extern PlayerData g_playerData;
-void ClSound_DrawDebugEvents();
 void DebugOverlay_DumpPcbState();
 void DebugOverlay_KartPhysicsForLocalPlayer();
 }

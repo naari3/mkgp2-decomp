@@ -1,11 +1,10 @@
+#include "game/clsound/ClSound.h"
 #include "game/BootDispatcher.h"
 /*
  * UI sound-effect helpers @ 0x801FE150..0x801FE3BC: small SoundMgr_Play
  * wrappers used by the menu and result scenes, one unit.
  */
 
-extern void SoundMgr_Play(int id);
-extern void ClSound_Stop(int id);
 
 void UI_PlaySeToggle(int flag) {
     if (flag == 0) {

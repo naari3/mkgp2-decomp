@@ -1,5 +1,7 @@
 #ifndef CLMNSYSTEM01BATTLE_H
 #define CLMNSYSTEM01BATTLE_H
+
+#include "game/clsound/ClSound.h"
 /*
  * 0x8020B4F8..0x8020BD68: battle menu scene (menuFactory state machine that
  * spawns the card / character select sub scenes and fades the screen).
@@ -27,9 +29,6 @@ void *Alloc(unsigned long size);
 void DebugPrintf(const char *fmt, ...);
 SyncSlot *SyncSlot_GetRecv(void);
 SyncSlot *SyncSlot_GetHostSend(void);
-void ClSound_PlayBgmStream(int slot, int id);
-int ClSound_GetBgmVolume(void);
-void clStream_setVolume(int slot, int vol);
 void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
 void clMnLabelManager_Load(int arg);

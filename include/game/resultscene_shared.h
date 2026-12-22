@@ -1,6 +1,8 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
+#include "game/clsound/ClSound.h"
+
 #include "game/misc3d/Draw2D.h"
 
 #include "game/resultscene_private.h"
@@ -117,10 +119,6 @@ extern void HSD_StateInvalidate(int state);
 
 #include "game/types/clSceneInterface.h"
 
-extern "C" {
-extern unsigned char clStream_IsPlaying(int id);
-extern int clStream_stop(int id);
-}
 
 extern "C" {
 extern int g_cupId;
@@ -169,7 +167,6 @@ extern void ConfettiField_dtor(void *p, int flag);
 extern void SpriteHandle_ResetAll(void);
 }
 
-extern "C" void ClSound_Stop(int id);
 
 #include "game/types/SpriteHolder.h"
 
@@ -489,7 +486,6 @@ void ChoicePanel_Update(void *self, int step, bool confirm) ;
 }
 
 extern "C" {
-extern unsigned char SoundMgr_Play(int id);
 extern void Sprite_SetAnimTime(void *s, float time);
 extern unsigned char SpriteAnim_IsPlaying(void *s);
 extern void ConfettiField_Update(void *p);
@@ -678,9 +674,6 @@ extern void ProcessSystemTick(int);
 extern int Backup_GetRegion(void);
 extern void clCSModel_SetScreenScale(clCSModel *f, float a, float b);
 extern void clCSModel_SetPos(clCSModel *f, float x, float y, float z);
-extern void ClSound_PlayBgmStream(int ch, int n);
-extern unsigned char ClSound_GetBgmVolume(void);
-extern void clStream_setVolume(int ch, unsigned char vol);
 extern const short lbl_806D8664[4];
 }
 
@@ -848,7 +841,6 @@ extern void KartDriver_TriggerSlotC3Action(ResultDriver *d, float t);
 extern void KartDriver_TickAction_79234(ResultDriver *d, float t);
 extern void RenderObj_ItemStateMachine_Timed(ResultDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
-extern void clStream_fade(int a, int b);
 
 static inline void Slot_ResetPose(ResultKartSlot *k) {
     float s[3][4];

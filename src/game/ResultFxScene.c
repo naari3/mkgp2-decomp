@@ -13,6 +13,7 @@ C_REGION_BEGIN
  */
 C_REGION_END
 #pragma cplusplus on
+#include "game/clsound/ClSound.h"
 
 typedef float Mtx[3][4];
 struct SpritePos {
@@ -39,7 +40,6 @@ extern "C" {
 extern void clCSModel_SetRotationY(void *h, float rot);
 extern void clCSModel_SetScale(void *h, float sx, float sy, float sz);
 extern void clCSModel_SetScreenPos(void *h, float x, float y);
-extern void ClSound_FadeOut(int id, int on);
 extern unsigned char SpriteAnim_IsPlaying(void *spr);
 extern void SpriteAnim_Sample(void *spr, short id, struct SpritePos *out);
 
@@ -78,9 +78,7 @@ extern "C" {
 extern void TexMgr_SetPos(void *tm, float x, float y);
 extern void TexMgr_SetAlign(void *tm, int on);
 extern void TexMgr_ApplyAlign(void *tm);
-extern unsigned char ClSound_IsActive(int id);
 extern void SpriteAnimHandle_Flush(void *p);
-extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 }

@@ -9,6 +9,7 @@
  * factory's jump table in .data), so the functions are written from the last
  * address to the first.
  */
+#include "game/clsound/ClSound.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
 
@@ -567,7 +568,6 @@ extern void *g_rankLog[2];
 
 extern void SoundMgr_PlaySE(int);
 extern void WeatherSystem_OnFinish(int);
-extern void ClSound_StopGroup(int);
 extern unsigned char RoundCupIsCompleted(void *, int, int, int);
 extern void PlayerData_RecordCupClear(void *, int, int, int);
 extern void PlayStats_OnMissionResult_Stub(void);

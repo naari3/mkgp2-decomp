@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/voice/RaceVoice.h"
+#include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
 #include "game/HudPartMask.h"
 #include "game/types/PlayerData.h"
@@ -255,7 +256,6 @@ float *Path_LookupCheckpointOffset(void *path, int a, int b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void CollisionMgr_Update(void *coll);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
-void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void Jyugemu_Flag_Tick(void *flag);

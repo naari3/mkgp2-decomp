@@ -74,6 +74,7 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clShadow.h"
@@ -197,7 +198,6 @@ void *CarObject_GetRenderObj(void *car);
 void CarObject_HandleObstacleHit(void *car, BiribiriHitInfo *info);
 void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
-void Fog_UpdateFromCourseScene3D(void);
 void *GetInputManager(void);
 void *GetRaceContextPtr();
 void HUD_FrameUpdate(void *hud);

@@ -2,6 +2,8 @@
 #ifndef GAME_SCENE_80163EF4_PRIVATE_H
 #define GAME_SCENE_80163EF4_PRIVATE_H
 
+#include "game/clsound/ClSound.h"
+
 #include "game/Scene_80163C68Private.h"
 
 struct Checkpoint163 { int pad0; float x, y, z; };
@@ -30,7 +32,6 @@ unsigned char JObj_IsForwardDotBelowThreshold(void *, Vec *, Vec *);
 void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);
 void KartItem_UpdateShadowBillboardAndViewport(void *, clCamera *, int);
-void Fog_UpdateFromCourseScene3D();
 void PathManager_UpdateAll(void *);
 void LakituStart_UpdateCountdown(void *);
 void Jyugemu_Flag_Tick(void *);

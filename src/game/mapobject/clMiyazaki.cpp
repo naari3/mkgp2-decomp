@@ -3,6 +3,7 @@
  * existing external type views; per-TU ABI bridges keep the public symbols.
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
+#include "game/clsound/ClSound.h"
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
 #include "game/mapobject/mapobject17b_debug_private.h"
@@ -425,13 +426,7 @@ extern "C" unsigned char g_miyazakiSoundVolume;
 extern "C" unsigned short g_miyazakiSoundPitch;
 extern int g_dbgMenuX, g_dbgMenuY;
 extern Menu *g_dbgMenuTop;
-void ClSound_Stop(unsigned int);
-void SoundMgr_Play(unsigned int);
-void ClSound_SetVolume(unsigned int, unsigned char);
-void ClSound_SetPitch(unsigned int, unsigned short);
-unsigned char ClSound_GetDefaultVolume(int);
 void DbgMenu_Pop();
-void ClSound_StopAll();
 void DbgConsole_Printf(int, int, const char *, ...);
 }
 extern "C" const char *g_miyazakiVoiceMenuItems[21] = {
@@ -718,10 +713,6 @@ extern "C" unsigned int g_miyazakiStreamHandle;
 extern "C" unsigned char g_miyazakiSoundVolume;
 extern Node *g_dbgMenuTop;
 extern int g_dbgMenuX, g_dbgMenuY;
-extern void clStream_stop(int);
-extern void clStream_StopAll(void);
-extern void ClSound_PlayBgmStream(int slot, int id);
-extern void clStream_setVolume(int slot, int vol);
 extern void DbgMenu_Pop(void);
 extern void DbgConsole_Printf(int, int, const char *, ...);
 

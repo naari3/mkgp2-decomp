@@ -33,6 +33,7 @@ typedef struct RRRivalAI {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clCamera.h"
@@ -723,7 +724,6 @@ extern void CarObject_FrameUpdate(void *car, int flag);
 extern void *CarObject_GetRenderObj(void *car);
 extern void ChallengeGoalCamera_Update(void *, void *, void *);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
-extern void Fog_UpdateFromCourseScene3D();
 extern void *GetInputManager(void);
 extern void *GetRaceContextPtr();
 extern void HUD_FrameUpdate(void *);

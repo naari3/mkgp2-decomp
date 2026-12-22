@@ -1,3 +1,4 @@
+#include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/HudPartMask.h"
 extern "C" { unsigned char SoundMgr_IsActive(int); void SoundMgr_Stop(int); }
@@ -664,7 +665,6 @@ void ItemObjectManager_PerFrameUpdate(void *);
 void ItemSelectChildSprite_Update(void *, unsigned char);
 void JumpDistanceMode_HandlePhysics(clCGameDN *);
 void JumpDistanceMode_UpdateGameplay(clCGameDN *);
-void Fog_UpdateFromCourseScene3D();
 int CObj_GetInterest(void *, Vec3 *);
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_LoadIntoGX(void *, Vec3 *);

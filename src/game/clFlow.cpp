@@ -7,6 +7,7 @@
  * in tools/extab_user_renames.json); the clFlow members still read the object
  * through their part's view type.
  */
+#include "game/clsound/ClSound.h"
 #include "game/types/c_region.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clButtonLamp.h"
@@ -345,9 +346,6 @@ extern Sprite *g_flowTimerDigitSprites[3];
 extern Sprite *g_flowTimerRingSprites[4];
 extern "C" InputState *g_pInputState;
 void ReleaseResource(int id);
-unsigned char clStream_IsPlaying(int arg);
-void clStream_stop(int arg);
-void clStream_StopAll(void);
 void FlowCoinDisplay_Show(int arg);
 void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
@@ -1020,10 +1018,6 @@ return 1;
 
 /* ==== game/InitBGM.c (0x801b833c) ==== */
 extern unsigned char g_flowBgmStarted;
-extern void clStream_StopAll(void);
-extern void ClSound_PlayBgmStream(int stream, int flag);
-extern unsigned char ClSound_GetBgmVolume(void);
-extern void clStream_setVolume(int stream, unsigned char vol);
 
 int InitBGM(void) {
 if (g_flowBgmStarted != 0) {
@@ -1039,7 +1033,6 @@ return 1;
 /* ==== game/FlowTimer_Set.c (0x801b8154) ==== */
 extern signed char g_flowTimerBeepsLeft, g_flowTimerDigitStyle, g_flowTimerRingStyle, g_flowTimerSecond;
 extern float g_flowTimerShown, g_flowTimerValue;
-extern void SoundMgr_Play(int);
 
 int FlowTimer_Set(float value) {
 unsigned char crossed;
@@ -1198,38 +1191,32 @@ extern "C" void FlowCoinDisplay_Show(int player) {
 }
 
 #pragma cplusplus off
-extern void SoundMgr_Play(int);
 
 void PlaySelectChangeSE(void) {
     SoundMgr_Play(5);
 }
 
-extern void SoundMgr_Play(int);
 
 void PlayCursorMoveSE(void) {
     SoundMgr_Play(6);
 }
 
-extern void SoundMgr_Play(int);
 
 void PlayDecideSE(void) {
     SoundMgr_Play(8);
 }
 
-extern void SoundMgr_Play(int);
 
 void PlayKeyPressSE(void) {
     SoundMgr_Play(9);
 }
 
-extern void SoundMgr_Play(int);
 
 void PlayNameDecideSE(void) {
     SoundMgr_Play(8);
 }
 
 /* Plays the course-name voice for a course index. */
-void SoundMgr_Play(int id);
 
 void PlayCourseNameVoice(unsigned int course) {
     int id;

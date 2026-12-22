@@ -6,6 +6,7 @@ extern unsigned char lbl_806D7288[5];
  * 0x801313D0..0x801341E4: Suika ball minigame.
  */
 
+#include "game/clsound/ClSound.h"
 #include "game/types/Vec3.h"
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
@@ -105,7 +106,6 @@ extern void *CarObject_GetRenderObj(void *car);
 extern void ChallengeGoalCamera_Update(void *cam, void *cobj, float (*mtx)[4]);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 extern void DebugPrintf(const char *fmt, ...);
-extern void Fog_UpdateFromCourseScene3D(void);
 extern void *GetInputManager(void);
 void *GetRaceContextPtr(void);
 extern void HUD_FrameUpdate(void *hud);
@@ -129,7 +129,6 @@ extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char go
 extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern void Object_SetByte10_Return1(void *o, int v);
 extern void SetCoinCount(int n);
-extern void SoundMgr_Play(int id);
 extern void SoundMgr_PlaySE(int id);
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
 extern void TransitionEffect_Tick(void *te);
@@ -148,7 +147,6 @@ extern void clNormal3D_Exec(void *o);
 extern void WeatherSystem_Update(void *ws);
 extern unsigned char SoundMgr_IsActive(int id);
 void SoundMgr_Stop(int n);
-extern void ClSound_FadeOut(int id, int mode);
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *hud, int goal, int text, int flag);
 extern void HudManager_SetSpeedPercent(void *hud, float v);
