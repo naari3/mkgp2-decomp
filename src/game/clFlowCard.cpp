@@ -1,3 +1,4 @@
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/text_word.h"
@@ -115,7 +116,6 @@ extern char g_playerDataBackup[];
 extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
-void FlowTimer_Set(float b);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *t, int layer);
@@ -147,8 +147,6 @@ void ItemDisplay_Draw(void *d);
 void ItemDisplay_Update(void *d);
 void ItemDisplay_Start(void *d, int id);
 
-void FlowGuide_Close(void);
-void FlowGuide_Open(int id);
 void PlayerData_Reset(void *p, int a);
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
 void PlayerData_ResetForFlow(void);
@@ -300,7 +298,6 @@ int CreditMgr_GetCoinCount(int a, int b);
 int CreditMgr_GetCreditCount(int slot);
 void CreditMgr_SetActiveSlot(int slot);
 void CreditMgr_TryConfirmPlay(int slot);
-void FlowCoinDisplay_Show(int a);
 void card_save_trigger(int a);
 unsigned char CardSave_Tick(void);
 int CardRW_GetSubState(void);
@@ -479,8 +476,6 @@ void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
 void CardRegister_KickoffArm(void);
 void SetSyncTarget(int t);
-void InitBGM(void);
-void SetupBgSprites(int a);
 unsigned char IsCardValid(void);
 }
 
@@ -850,10 +845,6 @@ extern const float lbl_806D9AA8;
 extern const float lbl_806D9AAC;
 }
 
-extern "C" {
-void PlayCursorMoveSE(void);
-void PlayKeyPressSE(void);
-}
 
 struct KanaOut {
     unsigned short c;
@@ -956,7 +947,6 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #endif
 unsigned char NameCheck_CardName(const unsigned short *name);
 void UiSE_NameRejected(void);
-void PlayNameDecideSE(void);
 }
 
 extern "C" void UiSE_Backspace(void);

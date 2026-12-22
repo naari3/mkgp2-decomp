@@ -1,4 +1,5 @@
 /* clFlowClass: deferred original unit, definitions follow reverse text order. */
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
@@ -14,20 +15,12 @@ extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
 extern InputState *g_pInputState;
 extern signed char g_flowHintFade,g_flowHintVariant;
-void FlowTimer_Set(float);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void*,int);
-void FlowGuide_SetText(int);
-void FlowModeBanner_SetAnim(int);
-void PlaySelectChangeSE();
 int clFlowClass_TickConfirm(clFlowClass*);
-void FlowGuide_Close();
-unsigned char FlowGuide_IsActive();
 void SetSyncTarget(int);
-void StartScreenFade(float);
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
-void EndScreenFade(int);
 }
 static inline InputState *input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline float interpolate(float start, float end, int frame, float duration) {
@@ -39,13 +32,8 @@ static inline void SetPos(Sprite *s, float x, float y) { s->x=x; s->y=y; }
 extern "C" {
 extern InputState *g_pInputState;
 extern int g_gameMode;
-void InitBGM(void);
 void PreloadResource(int id);
-void FlowTimer_Set(float level);
 void SetSyncTarget(int target);
-int SetupBgSprites(unsigned char enable);
-int FlowGuide_Open(int value);
-void EndScreenFade(int arg);
 }
 
 clFlowClass::clFlowClass() {
@@ -116,12 +104,10 @@ extern "C" {
 extern int g_ccClass;
 extern int g_gameMode;
 
-extern void FlowTimer_Set(float level);
 
 extern unsigned char *SyncSlot_GetRecv(void);
 
 extern void ReleaseResource(int id);
-extern void EndScreenFade(int arg);
 
 }
 clFlowClass::~clFlowClass() {
@@ -394,7 +380,6 @@ extern "C" {
 extern int g_ccClass, g_gameMode;
 extern signed char g_flowHintFade;
 void SpriteHandle_Destroy(int);
-void PlayDecideSE();
 int clFlowClass_TickConfirm(clFlowClass *self) {
     AnimIds selected = {{13, 3, 8}};
     AnimIds normal = {{10, 0, 5}};

@@ -1,6 +1,8 @@
 #ifndef GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 #define GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 
+#include "game/clFlow.h"
+
 #include "game/sprite/Sprite.h"
 
 #include "game/Rumble.h"
@@ -40,8 +42,6 @@ const char *Item_GetLocalizedVariantText(int item, int kind);
 void UiSE_SelectChange(void);
 void UiSE_Decide2(void);
 void UiSE_CursorMove(void);
-void FlowTimer_Set(float b);
-void FlowTimer_UpdateDigits(void);
 void SpritePairOwner_Draw(SpritePairOwner *ind);
 void SpritePairOwner_Tick(SpritePairOwner *ind);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *ind, float x, float y);
@@ -54,10 +54,6 @@ int Item_GetOverlayIcon(int item);
 void ReleaseResource(int id);
 void PreloadResource(int id);
 void SetSyncTarget(int target);
-void InitBGM(void);
-void SetupBgSprites(int on);
-void FlowGuide_Open(int id);
-void FlowGuide_SetText(int id);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *list, TextManager *tm, int prio);
 void TexMgr_SetPos(TextManager *tm, float x, float y);
