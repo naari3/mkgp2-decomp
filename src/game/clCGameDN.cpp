@@ -78,7 +78,7 @@ int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 float GetCourseStartYaw(void);
 void CarObject_SetPosition(void *car, Vec *pos);
-struct KartDriver *CarObject_GetRenderObj(struct CarObject *car);
+struct KartDriver *CarObject_GetRenderObj(struct clCarObject *car);
 void *CarObject_GetKartMovementPtr(void *car);
 void KartMovement_EquipItem(void *obj, int item);
 void ItemSelectChildSprite_SetItem(void *obj, int item, int arg);
@@ -104,7 +104,7 @@ void SetRumbleOutput(int a, int b);
 
 #include "game/types/CourseEnvironment.h"
 #include "game/types/clShadow.h"
-struct CarObject { virtual void v0(); virtual ~CarObject(); char pad004[0x28-4]; KartMove *move; char pad02C[0xD4-0x2C]; unsigned char stepping; char tail[0x118-0xD5]; CarObject(int, int, float, float, float, int, int, int, int, int, int); };
+#include "game/types/clCarObject.h"
 static inline int GetCC() { return g_ccClass; }
 static inline int GetChara() { return g_characterId; }
 struct CtorCar { char data[0x118]; CtorCar(int, int, float, float, float, int, int, int, int, int, int); };
@@ -343,7 +343,7 @@ clCGameDN::clCGameDN() {
     SoundDriver_GetOrCreate(0);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = (CarObject *)new PlayerCar(&pos, GetChara(), GetCC());
+    car = (clCarObject *)new PlayerCar(&pos, GetChara(), GetCC());
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = CarObject_GetRenderObj(car);
@@ -471,12 +471,12 @@ struct KartPos {
 extern "C" {
 
 float *KartDriver_GetKartRootMtx(void *r);
-float *CarObject_GetTransformMatrix(CarObject *car);
-void *KartItem_GetCarObjectSoundCh(CarObject *car);
+float *CarObject_GetTransformMatrix(clCarObject *car);
+void *KartItem_GetCarObjectSoundCh(clCarObject *car);
 float TornadoEffect_GetField114(void *t);
-void CarObject_FrameUpdate(CarObject *car, int a);
-unsigned char CarObject_IsAirborne(CarObject *car);
-void CarObject_SetMatrix(CarObject *car, float *mtx);
+void CarObject_FrameUpdate(clCarObject *car, int a);
+unsigned char CarObject_IsAirborne(clCarObject *car);
+void CarObject_SetMatrix(clCarObject *car, float *mtx);
 void KartDriver_TickAction_79244(KartDriver *r, float t);
 void Object_SetField14_IfValid(void *jobj, float v);
 }
@@ -487,11 +487,11 @@ static inline float MultiplySpeed(float factor, float speed) {
     return factor * speed;
 }
 
-static inline void AddLift(CarObject *car, float lift) {
+static inline void AddLift(clCarObject *car, float lift) {
     CarObject_GetRenderObj(car)->swayPhase += lift;
 }
 
-extern "C" void JumpGauge_Update(JumpGauge *g, CarObject *car) {
+extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
     if ((g->running || g->start) && car != 0) {
         KartPos pos;
         float *m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
@@ -1020,11 +1020,11 @@ extern const XZ lbl_806DCF60, lbl_806DCF68;
 void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char NokoNokoChallenge_HandleBrakeInput(clCGameDN *self, int brake);
-void CarObject_ApplyInput(CarObject *car, float steer, float accel, float brake, unsigned char started);
+void CarObject_ApplyInput(clCarObject *car, float steer, float accel, float brake, unsigned char started);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(void *ro, int a, int b);
-void CarObject_ApplyDriftBoost(CarObject *car, int kind, float amount);
-void KartItem_UpdateShadowBillboardAndViewport(CarObject *car, void *view, int a);
+void CarObject_ApplyDriftBoost(clCarObject *car, int kind, float amount);
+void KartItem_UpdateShadowBillboardAndViewport(clCarObject *car, void *view, int a);
 float KartMovement_GetVelocityMagnitude(void *ro);
 float *KartMovement_GetVelocityPtr(void *ro);
 float Vec3_Dot(const void *a, const Vec3 *b);
@@ -1125,7 +1125,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
             self->speed = KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(self->car));
         }
         steer = 0.0f;
-        heading = self->car->move->yaw;
+        heading = ((KartMove *)self->car->movement)->yaw;
         heading = WrapAngle(heading);
         if (g_reverseRoundFlag == 0) {
             if (heading <= 175.0f) {

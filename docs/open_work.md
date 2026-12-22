@@ -82,7 +82,7 @@ byte-offset accesses and unit names are essentially done.
 | --- | --- | --- |
 | Vtables the compiler emits from a class | 425 of 425 | Done |
 | Game functions still inline asm | 0 | Done (SDK asm is original, `tools/original_asm.json`) |
-| Type names with one definition | 1495 of 1505 (10 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md`. Left (12-22): CarObject x3 = views of car.cpp's clCarObject (TaMode_FrameUpdate in namespace tadtor, CoinChallenge, clCGameDN), needs a shared clCarObject header; KeyBoard/KeyGroup/NameEntry = clFlowCard.cpp's classes, viewed in anon_8021BC44*.h with a hand vector instead of MSL's; clCounterInterface: three header variants for inline vs out-of-line dtor plus a different 10-slot class in clNameDisp; clFlowCCInterface: a signature fakematch copy; exception/logic_error/length_error: MSL copies |
+| Type names with one definition | 1495 of 1504 (9 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md`. Left (12-22): KeyBoard/KeyGroup/NameEntry = clFlowCard.cpp's classes, viewed in anon_8021BC44*.h with a hand vector instead of MSL's; clCounterInterface: three header variants for inline vs out-of-line dtor plus a different 10-slot class in clNameDisp; clFlowCCInterface: a signature fakematch copy; exception/logic_error/length_error: MSL copies |
 | Members still called `unk_` / `field_` | 10 | one struct at a time; the game ones left are write-only (GabyouSprite.field100, LauncherItemWork.unk_01C) or KartMovement physics terms (MovementInit field18/1c/23/24c/250) |
 | Accesses by byte offset | 2 | one at a time |
 | Functions with a name | 7602 of 7611 (9) | done: the 9 left are compiler `@N@` adjustor thunks, real names |
