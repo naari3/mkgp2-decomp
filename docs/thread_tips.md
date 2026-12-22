@@ -2976,7 +2976,13 @@ sits in front of the first function's own constants is a dropped function.
   local-initialiser templates of the day and variant names (three objects,
   copied with `*(const DayNames *)kSystemDayNames`; one 17-word array gave
   an extra `addi` base). After the change every `@N` of the unit moved:
-  remap the json block by (section, offset) before the build.
+  remap the json block by (section, offset) before the build. The menu
+  tables' 159 labels are literals too; the templates and the RTTI names
+  then go behind the tables. Still named: the ten strings ahead of the
+  shared float table ("50cc URA" .. "Take All", users s_cardCreateCc*Names
+  and the four .sdata option lists), because FlashFadeOverlay_Draw reads
+  its eye/up/target vectors as `lbl_8030E598 + 0x80` (the table's first
+  nine floats); that anchor has to go first.
 - CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
   CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
   debug strings off the unit's first .rodata object (+0x2228), and the
