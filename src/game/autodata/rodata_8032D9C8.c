@@ -94,7 +94,7 @@ const ItemHitRegistry_AddEntry_rodata_8032DE00_Pool g_itemHitKinds = {
     "gabyou_motion_EX_center_joint"
 };
 /* element type read off the values (all floats), not from code */
-const float g_itemTickParams[309] = {
+const float g_itemTickSpeedCurves[309] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
     66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
     66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,

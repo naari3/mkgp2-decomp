@@ -40,7 +40,7 @@ void operator delete(void *);
 #include "game/types/clGameTimeAttack.h"
 
 extern "C" {
-extern char RaceScene_rodata_803211D8[];
+extern char g_raceSceneSpeedCurves[];
 extern const float lbl_806D47DC;
 extern const float lbl_806D47E0;
 extern const float lbl_806D47EC;

@@ -247,8 +247,8 @@ extern float LUT_CosineDeg(float);
 extern int Clamp_Int(int, int, int);
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
-extern const unsigned int lbl_806D7268;
-extern const unsigned int lbl_806D726C;
+extern const unsigned int g_kpHeldButtonBit;
+extern const unsigned int g_kpAccelButtonBit;
 extern unsigned int lbl_806D7270;
 struct clCGameKP;
 void clCGameKP_DrawRace(clCGameKP *self);
@@ -2272,10 +2272,10 @@ extern "C" void CGameCoin_ProcessInput(CoinInput *s)
     s->buttons = 0;
     cmd = 0;
     if (pl->GetHeld(0x2000)) {
-        s->buttons |= lbl_806D7268;
+        s->buttons |= g_kpHeldButtonBit;
     }
     if (pl->GetAccelerator() > *(float *)&lbl_806D7270) {
-        s->buttons |= lbl_806D726C;
+        s->buttons |= g_kpAccelButtonBit;
     }
     if (s->buttons & ~s->prevButtons) {
         cmd = 1;

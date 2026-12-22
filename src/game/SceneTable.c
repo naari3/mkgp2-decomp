@@ -31,7 +31,7 @@ extern void clResult_Create(void);
 extern void clSpriteViewer_Create(void);
 extern void clYokome_Create(void);
 
-const SceneDef main_rodata_80328C94[21] = {
+const SceneDef g_sceneDefs[21] = {
     { GameMode_Title_Ctor, "Title", 0x10000 },
     { GameMode_StageSelect_Ctor, "ModeSelect", 0x10000 },
     { clEzTop_Create, "Game", 0x1000000 },

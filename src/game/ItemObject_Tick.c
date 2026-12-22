@@ -393,7 +393,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
  * the kart, faces it, and fades out once the driver's trio flag drops or
  * its 600-frame life ends. */
 
-extern const char g_itemTickParams[];
+extern const char g_itemTickSpeedCurves[];
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
@@ -416,7 +416,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
     Vec scaled;
     Vec kart;
     Vec local;
-    const char *names = g_itemTickParams;
+    const char *names = g_itemTickSpeedCurves;
 
     switch (self->state) {
     case 0:
@@ -828,7 +828,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
     Vec ofs;
     Vec rot;
     Vec v;
-    const char *names = g_itemTickParams;
+    const char *names = g_itemTickSpeedCurves;
     HandheldItemWork *sub = (HandheldItemWork *)self->work;
 
     switch (self->state) {
@@ -1250,7 +1250,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     Vec v2;
     Vec v3;
     Vec d;
-    const char *names = g_itemTickParams;
+    const char *names = g_itemTickSpeedCurves;
     PulseKey *k;
     float *out;
     int i;

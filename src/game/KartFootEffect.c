@@ -2,7 +2,7 @@
 #include "game/types/Vec.h"
 
 /* Actor is opaque in Ghidra; named accessors document the observed layout. */
-const float KartFootEffect_Tick_rodata_80329908[255] = {
+const float g_kartFootSpeedCurves[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 5e+02f, 66.66667f, 1e+03f,
     66.66667f, 2e+03f, 66.66667f, 3e+03f, 66.66667f, 4e+03f, 66.66667f, 5e+03f,
     66.66667f, 0.0f, 0.0f, 5e+02f, 66.66667f, 1e+03f, 66.66667f, 2e+03f,
@@ -43,7 +43,7 @@ static const float footKeys[5][9] = {
     {1.0f, 6.0f, 1e+01f, 0.1f, 0.6f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 8.0f, 11.0f, 0.1f, 0.87f, 1.2f, 1.0f, 1.0f, 0.0f}
 };
-const unsigned char KartFootEffect_Spawn_rodata_80329DB8[3][3][3] = {{{0x1F, 0x22, 0x00}, {0x23, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x20, 0x22, 0x00}, {0x23, 0x23, 0x00}, {0x24, 0x00, 0x00}}, {{0x21, 0x22, 0x00}, {0x23, 0x23, 0x23}, {0x24, 0x24, 0x00}}};
+const unsigned char g_kartFootResources[3][3][3] = {{{0x1F, 0x22, 0x00}, {0x23, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x20, 0x22, 0x00}, {0x23, 0x23, 0x00}, {0x24, 0x00, 0x00}}, {{0x21, 0x22, 0x00}, {0x23, 0x23, 0x23}, {0x24, 0x24, 0x00}}};
 static const unsigned char footKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x00}, {0x03, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x02}, {0x04, 0x04, 0x00}}};
 static const float footRoleScale[3] = {0.0f, 2e+01f, 1e+02f};
 static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
@@ -72,7 +72,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     if (self->driver) Mtx44_GetTranslation_RowMajor(&parent,KartDriver_GetKartRootMtx(self->driver));
     switch (self->state) {
     case 0:
-        self->slot.resource=KartFootEffect_Spawn_rodata_80329DB8[BANK][ROLE][SLOT];
+        self->slot.resource=g_kartFootResources[BANK][ROLE][SLOT];
         VfxSlot_BindResourceEx(&self->slot,(unsigned char)self->slot.resource,0);
         if (ROLE==1) self->rot.z=0.017453289f*footRoleScale[SLOT];
         self->param[0]=0.0f;
@@ -129,7 +129,7 @@ void KartFootEffect_Spawn(DrawEffect *self) {
     case 3: bank = 1; break;
     case 4: bank = 2; break;
     }
-    row = (unsigned char *)KartFootEffect_Spawn_rodata_80329DB8 + bank * 9;
+    row = (unsigned char *)g_kartFootResources + bank * 9;
     for (role = 0; role < 3; role++, row += 3) {
         cursor = row;
         for (slot = 0; slot < 3; slot++, cursor++) {

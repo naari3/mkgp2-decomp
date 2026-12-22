@@ -68,7 +68,7 @@ static const char sHeartCenterJoint[] = "heart_k_center_joint";
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
 Vec g_heartCarryRot = { 0.0f, 2.8797927f, 0.0f };
-extern int HeartCompoundItem_Update_data_806CF3C8;
+extern int g_heartCompoundAnimId;
 extern float g_heartCarryScale;
 extern float g_heartCarryPhaseStep;
 extern float g_heartCarryRollAmp;
@@ -218,7 +218,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
 
     switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(&self->sprite, HeartCompoundItem_Update_data_806CF3C8);
+        SpriteSlot_InitNonLoop(&self->sprite, g_heartCompoundAnimId);
         self->sprite.flags = 4;
         sub->fx = (unsigned char *)DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
         self->state = 1;
