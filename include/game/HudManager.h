@@ -8,12 +8,7 @@
 
 #include "game/FlowScene.h"
 
-struct HudPart {
-    virtual ~HudPart();
-    virtual void Update();
-    virtual void Draw();
-    virtual void SetDelay(int n);
-};
+#include "game/types/HudPart.h"
 
 struct HudManager {
     VHolder<FlowSceneList> list;
