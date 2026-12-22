@@ -1711,18 +1711,16 @@ game/Item_FireBall.c:
 	.sdata2     start:0x806D6650 end:0x806D66C0
 
 game/Item_RarryX.c:
-	extab       start:0x8000B84C end:0x8000B864
-	extabindex  start:0x80024188 end:0x800241AC
-	.text       start:0x80107040 end:0x80107C74
+	extab       start:0x8000B84C end:0x8000B85C
+	extabindex  start:0x80024188 end:0x800241A0
+	.text       start:0x80107040 end:0x80107B00
 	.sdata2     start:0x806D66C0 end:0x806D66E0
 
-game/autodata/sdata2_806D66E0.c:
-	.sdata2     start:0x806D66E0 end:0x806D6718
-
 game/Item_Explosion.c:
-	extab       start:0x8000B864 end:0x8000B874
-	extabindex  start:0x800241AC end:0x800241C4
-	.text       start:0x80107C74 end:0x80108484
+	extab       start:0x8000B85C end:0x8000B874
+	extabindex  start:0x800241A0 end:0x800241C4
+	.text       start:0x80107B00 end:0x80108484
+	.sdata2     start:0x806D66E0 end:0x806D6718
 
 game/Item_KannsyakuDama.c:
 	extab       start:0x8000B874 end:0x8000B88C
