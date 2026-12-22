@@ -15,12 +15,50 @@ extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern float BuildOrientationFromYaw(float a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern const float lbl_806D6888;
-extern const float lbl_806D688C;
-extern const float lbl_806D6890;
-extern const float lbl_806D6894;
-extern const float lbl_806D6878;
-extern const float lbl_806D687C;
+
+extern void GetSpawnPosition(void *out, float x, float y, float z);
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_ItemFuuinMisile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 0.6f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_ItemFuuinMisile_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u14.tether = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -48,19 +86,19 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     case 2:
         switch (self->subStep) {
         case 0:
-            sub->anchor.y = lbl_806D6888;
-            sub->anchor.x *= lbl_806D688C;
-            sub->anchor.z *= lbl_806D688C;
+            sub->anchor.y = 2.0f;
+            sub->anchor.x *= 0.1f;
+            sub->anchor.z *= 0.1f;
             sub->timers[0] = 10;
             self->subStep++;
         case 1:
             break;
         }
-        sub->anchor.y += lbl_806D6890;
+        sub->anchor.y += (-0.1f);
         Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
         if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - lbl_806D6894;
-            if (self->sprite.alpha < lbl_806D6878) {
+            self->sprite.alpha = self->sprite.alpha - 0.05f;
+            if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
@@ -71,7 +109,7 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     }
     Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
-    Item_DecayVelocityScalar(self, lbl_806D687C);
+    Item_DecayVelocityScalar(self, 0.6f);
     if (FinalLapCoinJump_CheckActiveForObject(sub->target)) {
         self->sprite.animated = 0;
     } else {
@@ -362,42 +400,13 @@ void Item_Tick_ItemFuuinMisile(ItemObject *self)
             Item_ItemFuuinMisile_HitRebound(self, sub);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                sub->u14.tether = 0.0f;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_ItemFuuinMisile_TetherToKart(self, sub);
             break;
         case 4:
             Item_TickFallFade(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 0.6f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_ItemFuuinMisile_OrbitBack(self, sub);
             break;
         case 7:
             Item_TickFallFade(self, sub);

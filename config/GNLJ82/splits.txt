@@ -1731,7 +1731,7 @@ game/Item_KannsyakuDama.c:
 	.sdata2     start:0x806D6718 end:0x806D6748
 
 game/autodata/sdata2_806D6748.c:
-	.sdata2     start:0x806D6748 end:0x806D6920
+	.sdata2     start:0x806D6748 end:0x806D6878
 
 game/Item_PetitMonster.c:
 	extab       start:0x8000B88C end:0x8000B8A4
@@ -1757,6 +1757,10 @@ game/Item_ItemFuuinMisile.c:
 	extabindex  start:0x80024290 end:0x800242B4
 	.text       start:0x8010DA90 end:0x8010EA84
 	.data       start:0x80421C78 end:0x80421CA0
+	.sdata2     start:0x806D6878 end:0x806D68C0
+
+game/autodata/sdata2_806D68C0.c:
+	.sdata2     start:0x806D68C0 end:0x806D6920
 
 game/Item_HanakusoBakudan.c:
 	extab       start:0x8000B914 end:0x8000B92C
