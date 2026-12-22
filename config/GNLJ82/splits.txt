@@ -1539,14 +1539,15 @@ game/ItemObject_Dossun.c:
 	.data       start:0x80421610 end:0x80421638
 	.sdata2     start:0x806D5ED0 end:0x806D5F18
 
-game/autodata/sdata2_806D5F18.c:
-	.sdata2     start:0x806D5F18 end:0x806D5FE0
-
 game/ItemObject_OnchiSpeaker.c:
 	extab       start:0x8000B624 end:0x8000B644
 	extabindex  start:0x80023E4C end:0x80023E7C
 	.text       start:0x800EE120 end:0x800EF2DC
 	.data       start:0x80421638 end:0x80421688
+	.sdata2     start:0x806D5F18 end:0x806D5F70
+
+game/autodata/sdata2_806D5F70.c:
+	.sdata2     start:0x806D5F70 end:0x806D5FE0
 
 game/ItemObject_GreenShell.c:
 	extab       start:0x8000B644 end:0x8000B654
