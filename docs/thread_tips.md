@@ -4080,6 +4080,27 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   the class body, the whole class inline with an inline destructor (the
   table then lands after the template's, before clMnPopup's).
 
+  Second look (12-22, with the stack model): the target needs the weak
+  template table BELOW clMnTaskManager in the queue (written after it), but
+  a weak table is queued when code first names it, on top. An explicit
+  `template class clYTaskManager<clMnTaskInterface>;` in front of the first
+  function changes nothing. The straight, non-deferred form (the answer for
+  CarBodyDamage) is out: it would write the tables as clMnTaskManager,
+  clMnPopup, clMnPopupCoin, the reverse of the target. Note for whoever
+  continues: here the dropped weak table sits between two kept tables and
+  leaves no bytes, while in clEzMenu the same situation left 12 zero bytes.
+
+- Lead for the `auto_inline off` pragmas, not followed up yet (12-22):
+  in a unit that is not deferred, a callee can only be expanded when it is
+  defined in front of its caller, so first compare the address order with
+  the source order. clCSResultChallenge.cpp: clCSResultChallenge_TickHud
+  (0xF4) lies in front of its only caller Update (0x9B0) and still is a
+  call, and it calls ChallengeResultHud_Update, which lies behind it.
+  Either the unit boundary is wrong (Load and TickHud, or TickHud up to
+  ChallengeResultHud_AnimExtra, as a unit of their own) or the function
+  has compiled-out assertions. Check the section boundaries (padding in
+  .rodata / .sdata2, extab order) before trying forms.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -4377,3 +4398,58 @@ those two. Also tried there: a float local for 1.0, `float accel = 1.0f`,
 NokoNoko result. Fix it once and four trailing autodata pools can go.
 Note: ReverseChallenge's `3.141592f` (0x40490FD8) is the program's value, not
 a typo for 3.1415927f; literal_value_audit.py confirms it.
+
+Solved (later 12-22): the idle test `a < 0.1f && brake < 0.1f` goes in a
+static inline helper (`IsIdleInput(a, brake) && IsRaceStarted()`). A float
+constant compared twice in the function's own body is CSE'd and created
+early, in source order (0.8 0.1 1); compared once, or inside an inlined
+helper, it is created at code generation, after the constants assigned to
+variables (0.8 1 0.1). The text is the same both ways. CoinChallenge and
+ReverseChallenge now own their pools. ReverseChallenge also needed its timer
+written as `float zero = 0.0f; if (zero <= RC_TIME) { RC_TIME -= ...;` to
+keep the register use the old `RCF(lbl)` loads gave.
+- clCGameDK.cpp: its floats are literals now, but the pool stays in autodata
+  for another reason. The target creates clCGameDKCoin::Draw's constants
+  (0.0174533, the int-to-float double, 10, 2, 1) right after
+  clCGameDK::Draw's 2000, and clCGameDKCoin::Update's (0.85, 5, 360, 90)
+  right after clCGameDK::Update's, before the constructor's. Ours creates
+  them in .text order (both DKCoin functions after the constructor). Small
+  probes (a virtual Draw called through a member pointer, loop-invariant
+  constants, definitions moved after the callers) all follow .text order.
+- RivalRun.c: most of the unit is still asm_fn, so the C compile creates only
+  a few of the pool's constants; it waits for the asm conversion.
+
+Probe facts about literal creation order (GC/2.6, -inline deferred):
+- A local aggregate initializer (`float h[2] = {244.0f, 450.0f};`) creates
+  its constants at parse time, before every function's code, and they are
+  not shared: a second aggregate or a later `450.0f` makes another 450.
+- A string literal in a file-scope data initializer is also created at parse
+  time, so a table's short (.sdata2) strings land where the table sits in
+  the source.
+- An int constant passed to a float parameter is created at the call, like
+  a float literal.
+
+clMnCardT01 measured with these: the target pool is " " (the empty-ish third
+line of g_noCardWarningText, so the table sat before the constructor), then
+244 450 400 (back handle x, shared y, front handle x), Update's, Select's
+int-to-float double, 193 346 454, Select's 60, then the constructor's text
+positions. With the table moved to the top and the four prompt calls using
+literals, ours is " " Update Select(60, double) ctor(116 92 140 -2, then 346
+454 400 450 193 244). Two aggregates for the handles move 244/450/400 to the
+front but add a second and third 450, so the original shared one 450 some
+other way; 193/346/454 landing inside Select is still unexplained.
+
+## Strings back to literals, lane 1 pass (12-22 evening)
+
+`python3 -I tools/string_objects.py` counts them; per unit, try every name with
+tools/str2lit.py, drop names the linker then reports undefined (another
+unit's data points at them), and add names one at a time when the whole set
+moves bytes. Units compiled without `-rostr` need the flag first (literals
+otherwise go to .data): FlowDispatcher, SceneDrawList, DrawEffectKartFx,
+ItemObject_KuppaShell, HeartCompoundItem, StarItem, BoomerangItem,
+Item_SealMissile, Item_BikuriHako, Item_Tick_BananaTrain, csAnim, Item_Kumo
+and four triforce units converted only with it. The sysdolphin baselib units
+(tobj, mobj, lobj, cobj, texp, texpdag) change other bytes under -rostr; their
+strings stay named. str2lit replaces the name everywhere, so a non-string
+array that symbols.txt tags data:string (RaceVoice's short table) breaks the
+compile; such names fall out of the greedy pass by themselves.
