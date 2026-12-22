@@ -44,7 +44,7 @@ struct MovementInit {
     void *owner;
     const KartParamSet *config;
     int speedClass;
-    float progress, driveSpeed, throttle, field18, field1c;
+    float progress, driveSpeed, throttle, brake, accelScale; /* brake, accelScale: SpeedCurve_UpdateSpeedCap */
     unsigned char capped, reverse;
     bool clamp;
     unsigned char field23;

@@ -1497,8 +1497,8 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     {
     InitVec scaled(k->velocity.x, k->velocity.y, k->velocity.z);
     Scale(scaled, 1.0f / 60.0f);
-    if (active == 1) { k->field18 = lbl_806D9798*(lbl_806D96D4-grip); k->field1c = lbl_806D96D4; }
-    else { k->field18 = lbl_806D96D0; k->field1c = lbl_806D979C; }
+    if (active == 1) { k->brake = lbl_806D9798*(lbl_806D96D4-grip); k->accelScale = lbl_806D96D4; }
+    else { k->brake = lbl_806D96D0; k->accelScale = lbl_806D979C; }
     {
         InitVec velocity = k->velocity;
         velocity.y = lbl_806D96D0;
@@ -1628,8 +1628,8 @@ inline MovementSettings::MovementSettings(int table, int curveCount, bool specia
     throttle = 0.0f;
     driveSpeed = 0.0f;
     speedClass = 0;
-    field18 = 0.0f;
-    field1c = 1.0f;
+    brake = 0.0f;
+    accelScale = 1.0f;
     capped = 1;
     reverse = 0;
 }
@@ -1706,9 +1706,9 @@ struct SpeedCurve {
     int idx;
     float speed;
     float prog;
-    float x0C;
-    float x10;
-    float x14;
+    float throttle;
+    float brake;      /* slows the kart by brake * accel per frame; any brake caps the speed */
+    float accelScale; /* scales the class acceleration */
     unsigned char capped;
     char pad19;
     unsigned char clamp;
@@ -1851,8 +1851,8 @@ void Car_Mtx44PreRotateY(Matrix44 *a, float angle) {
 }
 
 void SpeedCurve_UpdateSpeedCap(SpeedCurve *s, float v) {
-    float x0C = s->x0C;
-    if (x0C <= s->tbl[s->idx].limit && s->x10 <= 0.0f) {
+    float x0C = s->throttle;
+    if (x0C <= s->tbl[s->idx].limit && s->brake <= 0.0f) {
         s->capped = 0;
         if (v <= 0.0) {
             s->prog = 0.0f;
@@ -1866,9 +1866,9 @@ void SpeedCurve_UpdateSpeedCap(SpeedCurve *s, float v) {
         float target;
         float a;
         float maxSpeed;
-        float x10 = s->x10;
+        float x10 = s->brake;
         s->capped = 1;
-        a = s->x14 * s->tbl[s->idx].accel;
+        a = s->accelScale * s->tbl[s->idx].accel;
         maxSpeed = s->tbl[s->idx].maxSpeed;
         target = x0C * maxSpeed;
         x10 *= a;
