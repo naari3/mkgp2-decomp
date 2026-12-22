@@ -2,6 +2,7 @@
  * 0x8016B0A0..0x8016B32C: the scene's HSD fog object, kept in g_sceneFog
  * (apply/disable, start/end/type/colour setters, release, (re)create).
  */
+#include "game/SceneFog.h"
 
 typedef struct HsdFogClass {
     char pad[0x30];

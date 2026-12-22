@@ -11,6 +11,7 @@
  * anon_80214B3C.cpp and CoinChallengeInit.cpp; 2026-12-03 ScoreDisplay.cpp
  * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
  */
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
@@ -63,7 +64,6 @@ void clDrawMan_Buckets_Reset(void*);
 void clDrawMan_SetMaxClipZ(void*, float);
 void TransparentDraw_SortAndDispatch();
 void CObj_DebugVizPathFlush(void*);
-void SceneFog_Apply();
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjIfWithinRange(void*);
 void CourseEnvironment_RenderObjects_Timed(void*);

@@ -131,6 +131,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
 #pragma cplusplus reset
 
 #pragma cplusplus on
+#include "game/SceneFog.h"
 #pragma push
 #pragma use_lmw_stmw on
 #include "game/types/text_word.h"
@@ -401,8 +402,6 @@ void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
-void SceneFog_Disable();
-void SceneFog_Apply();
 void TaskBucket_DrawGroup(void *, int);
 void clModelMgr_Draw(clModelMgr *);
 void *CObj_GetViewMatrix_Cached(void *);

@@ -1,5 +1,6 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
@@ -302,7 +303,6 @@ extern void *g_drawManager;
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
-void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
 void clCamera_DebugDraw(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);

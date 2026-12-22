@@ -33,6 +33,7 @@ typedef struct RRRivalAI {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
@@ -658,7 +659,6 @@ extern void clDrawMan_Buckets_Dispatch(void *);
 extern void clDrawMan_Buckets_Reset(void *);
 extern void clDrawMan_EndFrame_NoOp(void *);
 extern void clItemBoxManager_Draw(void *);
-extern void SceneFog_Apply();
 extern void HudManager_DrawMasked(void *, unsigned int);
 extern void HudManager_DrawAll(void *);
 extern void HSD_StateInvalidate(int);

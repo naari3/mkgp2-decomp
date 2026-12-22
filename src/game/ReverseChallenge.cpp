@@ -1,4 +1,5 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
@@ -90,7 +91,6 @@ extern "C" {
 void clDrawMan_Buckets_Reset(void *);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(void *);
-void SceneFog_Apply(void);
 void KartItem_RenderPipelinedWithEffects(void *, int);
 void Object_RenderJObjIfWithinRange(void *);
 void CourseEnvironment_RenderObjects_Timed(void *);

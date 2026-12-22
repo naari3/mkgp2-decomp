@@ -1,3 +1,4 @@
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
@@ -898,7 +899,6 @@ void clDrawMan_EndFrame_NoOp(VObj *dm);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
-void SceneFog_Apply(void);
 void Object_RenderJObjIfWithinRange(void *obj);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void Subsystem36c_DispatchPass2_Timed(void *env);

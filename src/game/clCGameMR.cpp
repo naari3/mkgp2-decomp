@@ -4,6 +4,7 @@
  * 0x801313D0..0x801341E4: Suika ball minigame.
  */
 
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/Vec3.h"
@@ -88,7 +89,6 @@ extern void __assert(const char *file, int line, const char *cond);
 extern void clDrawMan_Buckets_Dispatch(void *dm);
 extern void clDrawMan_Buckets_Reset(void *dm);
 extern void clDrawMan_EndFrame_NoOp(void *dm);
-extern void SceneFog_Apply(void);
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
 extern Deletable *g_screenEffect;
