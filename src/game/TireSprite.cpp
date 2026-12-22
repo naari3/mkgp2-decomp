@@ -20,8 +20,6 @@ void *g_tireSpriteTluts[2] = { 0, 0 };
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 extern const float kEnemyFaceUVs[8] = {0.0f, 0.01f, 0.5f, 0.01f, 0.5f, 0.24f, 0.0f, 0.24f};
-extern const char lbl_803DA6A0[0x20] = "Start LoadEffect - tire sprite\n";
-extern const char lbl_803DA6C0[0x1E] = "End LoadEffect - tire sprite\n";
 
 
 void TireSprite_Load() {
@@ -33,7 +31,7 @@ void TireSprite_Load() {
     unsigned int n;
     unsigned int k;
 
-    DebugPrintf(lbl_803DA6A0);
+    DebugPrintf("Start LoadEffect - tire sprite\012");
     i = 0;
     textures = g_tireSpriteTextures;
     palettes = g_tireSpritePalettes;
@@ -65,7 +63,7 @@ void TireSprite_Load() {
             }
         }
     }
-    DebugPrintf(lbl_803DA6C0);
+    DebugPrintf("End LoadEffect - tire sprite\012");
 }
 
 
@@ -106,7 +104,7 @@ void TireSprite_Queue(TireSprite *s) {
 
 
 static inline void LoadTireSpriteResources() {
-    DebugPrintf(lbl_803DA6A0);
+    DebugPrintf("Start LoadEffect - tire sprite\012");
     void **tluts;
     const int *resources;
     TPLPalette **palettes;
@@ -138,7 +136,7 @@ static inline void LoadTireSpriteResources() {
         ++resources;
         ++tluts;
     }
-    DebugPrintf(lbl_803DA6C0);
+    DebugPrintf("End LoadEffect - tire sprite\012");
 }
 
 static inline void TirePosition(float x, float y, float z) {
