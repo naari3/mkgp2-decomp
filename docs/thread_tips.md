@@ -4162,3 +4162,22 @@ Lane 1 sweeps (12-22):
   files with `--kinds` minus push,pop.
 - HudFlow's extab_order entry (Destroy generated first, placed last) is not fixed by
   making Destroy an inline virtual: that also moves it to the start of .text.
+
+## Lane 3 naming pass, 12-22: symbols.txt blobs and the DListUtil literals
+
+- Many lane-3 units already name their tables in the source, but symbols.txt
+  still had one `lbl_`/`*_rodata_*` entry covering a string plus the tables
+  after it (dtk sized each label up to the next one). Splitting those entries
+  into the objects the built .o defines (same names, sizes, local scope) keeps
+  main.dol identical and gives the tables their names. Skip `.sdata2` pools,
+  vtables and jumptables when doing this: their .o sizes do not tile the label.
+- DListUtil (miyazakishare): turning the `lbl_80376F60` base-pointer reads into
+  literals (`OSPanic("miyazakishare.cpp", 0x103, "Unknown DLCommand \n")`,
+  `DebugPrintf("GX_VA_POS\n")`, the five zero `BoundsVec` initializers, the
+  class-name strings in `AdjustColorMObj_InitClass`) matches every function
+  (DObj_ExtendBounds needs the zero vector copied after the null check, in an
+  inner block), but the pool order comes out templates, class names, panic
+  strings, GX strings, while the DOL has the panic strings before the class
+  names. Moving the index inlines, wrapping the class init in an inline, or
+  making the class names static objects did not move them. WIP copy:
+  /mnt/project-files/lane3/DListUtil_literals_wip.c.
