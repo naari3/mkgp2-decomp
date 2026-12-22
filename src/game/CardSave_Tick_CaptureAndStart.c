@@ -5,7 +5,6 @@ C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
 extern "C" {
-#pragma use_lmw_stmw on
 #pragma pack(push, 1)
 /* PlayerData::cupRank occupies six words at 0x1BA. */
 #include "game/types/CardPackedWords.h"

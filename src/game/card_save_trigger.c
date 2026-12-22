@@ -8,7 +8,6 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 #pragma exceptions on
-#pragma use_lmw_stmw on
 extern "C" {
 #include "game/types/PlayerData.h"
 
