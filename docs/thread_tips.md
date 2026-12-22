@@ -3904,6 +3904,13 @@ means one file:
   member instead changes the constructor. The pool needs
   "#preserve_comment". own_pool.py's own key renumbering went wrong with the
   extra helper; the keys were mapped again by function (extab) and by place.
+- CardPrintFlow.cpp (not landed): the pool starts with the eight key page
+  pointers (g_nameKeys*Ptr); defined in the file above DrawError they land
+  first and the __sinit still loads them. Then the target has 1.0 before
+  DrawError's 640 / 480 / 320 / 240 although Show(320, 240, 1.0) comes after
+  SetSize(640, 480); no source reason found.
+- clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
+  (a #define alias in a shared header) were not tried.
 - The rest of the shared labels are named globals (g_hudPartMask*,
   g_faceIconScale*, g_pedalPrompt*, g_attractFadeFrames): no join from
   those.
