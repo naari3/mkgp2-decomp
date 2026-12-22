@@ -70,6 +70,100 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
+extern void BombItem_TickActive(ItemObject *, BombWork *);
+extern float BuildOrientationFromYaw(float);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *);
+extern ItemObject *ItemObject_SpawnWithAlias(int, int);
+extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
+extern void Item_DecayVelocityScalar(ItemObject *, float);
+extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
+#ifdef __MWERKS__
+extern Vec JointByName_GetWorldPosition(void *, const char *);
+#else
+/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
+static inline Vec JointByName_GetWorldPosition_ByValue(void *a0, const char *a1) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, a0, a1); return port_ret; }
+#define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
+#endif
+extern void SpriteSlot_Container_Free(ItemObject *);
+extern void SpriteSlot_InitNonLoop(void *, int);
+extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
+extern void SpriteSlot_TickAnim(void *);
+extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
+extern void Vec3_Copy(Vec *, Vec *);
+extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
+extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *, Vec *, float, float);
+
+/* Plain static helpers of BombItem_Update, inlined there: defined here, their
+ * constants open the unit's pool. */
+static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
+{
+    switch (item->step) {
+    case 0:
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        item->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&work->anchor, &item->position, &item->hitBy->position);
+        work->timers[0] = 30;
+        item->step++;
+        /* fall through */
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(item, 2.0f);
+    if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.26179933547973633f, 0.26179933547973633f)) {
+        item->sprite.animated = 0;
+        item->state = 3;
+        item->step = 0;
+    }
+}
+
+static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
+{
+    switch (item->step) {
+    case 0:
+        GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
+        item->sprite.castShadow = 0;
+        work->u14.tether = 0.0f;
+        work->u18.tetherScale = item->scale;
+        item->step++;
+        /* fall through */
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.08726644515991211f, 0.08726644515991211f, item, &work->u14.tether)) {
+        item->sprite.animated = 0;
+        item->state = 3;
+        item->step = 0;
+    }
+}
+
+static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
+{
+    switch (item->step) {
+    case 0:
+        if (item->mode != 5) work->timers[0] = 10;
+        else work->timers[0] = 0;
+        item->step++;
+        /* fall through */
+    case 1:
+        break;
+    }
+    if (work->timers[0] == 0) {
+        item->sprite.alpha -= 0.05f;
+        if (item->sprite.alpha < 0.0f) {
+            item->sprite.animated = 0;
+            item->state = 3;
+            item->step = 0;
+            return;
+        }
+    }
+    Item_DecayVelocityScalar(item, 2.0f);
+    if (item->mode == 9) {
+        item->velocity.y += -0.1f;
+        item->rotation.x = BuildOrientationFromYaw(0.08726644515991211f + item->rotation.x);
+    }
+}
+
 void BombItem_TickActive(ItemObject *self, BombWork *w)
 {
     int hit;
@@ -232,57 +326,6 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
     }
 }
 
-extern void BombItem_TickActive(ItemObject *, BombWork *);
-extern float BuildOrientationFromYaw(float);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *);
-extern ItemObject *ItemObject_SpawnWithAlias(int, int);
-extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern void Item_DecayVelocityScalar(ItemObject *, float);
-extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
-#ifdef __MWERKS__
-extern Vec JointByName_GetWorldPosition(void *, const char *);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
-static inline Vec JointByName_GetWorldPosition_ByValue(void *a0, const char *a1) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, a0, a1); return port_ret; }
-#define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
-#endif
-extern void SpriteSlot_Container_Free(ItemObject *);
-extern void SpriteSlot_InitNonLoop(void *, int);
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
-extern void SpriteSlot_TickAnim(void *);
-extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
-extern void Vec3_Copy(Vec *, Vec *);
-extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *, Vec *, float, float);
-
-static inline void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
-{
-    switch (item->step) {
-    case 0:
-        if (item->mode != 5) work->timers[0] = 10;
-        else work->timers[0] = 0;
-        item->step++;
-        /* fall through */
-    case 1:
-        break;
-    }
-    if (work->timers[0] == 0) {
-        item->sprite.alpha -= 0.05f;
-        if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = 3;
-            item->step = 0;
-            return;
-        }
-    }
-    Item_DecayVelocityScalar(item, 2.0f);
-    if (item->mode == 9) {
-        item->velocity.y += -0.1f;
-        item->rotation.x = BuildOrientationFromYaw(0.08726644515991211f + item->rotation.x);
-    }
-}
-
 void BombItem_Update(ItemObject *item)
 {
     ItemWorkCommon *work = &item->common;
@@ -320,22 +363,7 @@ void BombItem_Update(ItemObject *item)
             item->step = 0;
             break;
         case 3:
-            switch (item->step) {
-            case 0:
-                GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-                item->sprite.castShadow = 0;
-                work->u14.tether = 0.0f;
-                work->u18.tetherScale = item->scale;
-                item->step++;
-                /* fall through */
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.08726644515991211f, 0.08726644515991211f, item, &work->u14.tether)) {
-                item->sprite.animated = 0;
-                item->state = 3;
-                item->step = 0;
-            }
+            BombItem_TetherToKart(item, work);
             break;
         case 4:
             spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
@@ -351,23 +379,7 @@ void BombItem_Update(ItemObject *item)
             item->step = 0;
             break;
         case 6:
-            switch (item->step) {
-            case 0:
-                GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-                item->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&work->anchor, &item->position, &item->hitBy->position);
-                work->timers[0] = 30;
-                item->step++;
-                /* fall through */
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(item, 2.0f);
-            if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.26179933547973633f, 0.26179933547973633f)) {
-                item->sprite.animated = 0;
-                item->state = 3;
-                item->step = 0;
-            }
+            BombItem_OrbitBack(item, work);
             break;
         case 9:
             BombItem_UpdateFade(item, work);
