@@ -2606,6 +2606,11 @@ constants it already holds (0.0, 1.0) is two original units: one unit's
 pool never repeats a constant. Item_Tick_Bero (from Item_BikuuriBall.c) and
 Item_Tick_EiyoDrink (from Item_GunyaGummi.c) were split back out on this
 (12-22); the earlier joins only looked at .text/.data adjacency.
+When a label becomes a literal, MWCC folds or reorders around it where it
+could not with an extern: `0.0f * t + ...` loses the multiply, and
+`(1.0f / d) * 25.0f` loads 25 before the division. Passing the constant
+through a small `static inline` parameter keeps the target's code
+(OnchiSpeaker_Blend, BananaTrain_SetLength, 12-22).
 Tachometer (tried 12-22): the dial positions as a static helper above
 UpdateDisplaySpeed put 612/443/559/427 right, but the speed calculation
 (0.5, 1.6) either keeps 1.6 first (`if (unit != 1) v /= 1.6f; v * 0.5f`,
