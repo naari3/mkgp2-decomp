@@ -4363,3 +4363,17 @@ clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
 - An autodata file that nothing reads is dropped by the link: list its object
   under force_active in config.yml (MapAnim's tail lbl_803EEE68 and
   CardCreditFlow's <vector> texts lbl_803EF4B4).
+
+## The "1.0f before 0.1f" pool order is shared by four challenge units (12-22, lane 2)
+
+CoinChallenge.cpp's open note (the target pool has 0.8 1 0.1 while Update
+loads 0.8, 0.1, then 1.0) is not one unit's oddity: ReverseChallenge.cpp
+(0x806D4F48), RivalRun.c and clCGameDK.cpp have the same input block and the
+same 0.8 1 0.1 head in their pools. With every `RCF(lbl_806D4Fxx)` in
+ReverseChallenge.cpp written as a literal, its whole pool (0x806D4F40..
+0x806D4F90, the autodata sdata2_806D4F48.c included) comes out right except
+those two. Also tried there: a float local for 1.0, `float accel = 1.0f`,
+`!(a >= 0.1f)`, and static inline helpers holding the 0.8 branch and the
+NokoNoko result. Fix it once and four trailing autodata pools can go.
+Note: ReverseChallenge's `3.141592f` (0x40490FD8) is the program's value, not
+a typo for 3.1415927f; literal_value_audit.py confirms it.
