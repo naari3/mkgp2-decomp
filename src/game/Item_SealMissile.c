@@ -51,10 +51,9 @@ extern float Vec3_DistanceSqrt(void *a, void *b);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float FAbs_FloatAsDouble(float x);
 #ifdef __MWERKS__
-extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, void *n);
+#include "game/ItemObjectManager.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
@@ -878,7 +877,6 @@ extern void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *self);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
 #else

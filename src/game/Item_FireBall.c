@@ -96,10 +96,9 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 #ifdef __MWERKS__
-extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, void *n);
+#include "game/ItemObjectManager.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
@@ -459,7 +458,6 @@ static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *self);
 extern double sin(double);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetPositionFromVec(void *slot, Vec pos);

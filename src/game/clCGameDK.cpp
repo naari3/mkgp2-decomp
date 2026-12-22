@@ -264,7 +264,6 @@ void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
 float Vec3_Dot(NkVec *a, NkVec *b);
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_GetInterest(void *, Vec3 *);
-void ItemObjectManager_Update();
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
 #else
