@@ -5,14 +5,13 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
+#include "game/MathLib.h"
 
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int t, int a);
-extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double);
 extern double cos(double);
-extern float Vec3_HorizontalDistance(void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -169,7 +168,6 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {

@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
+#include "game/MathLib.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void *ItemObject_AllocGabyou(void);
@@ -13,22 +14,16 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float sc
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
-extern float Vec3_ToYaw(void *v);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
-extern void Vec3_Copy(void *dst, void *src);
-extern void Vec3_Scale(float s, void *dst, void *src);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w)
 {
@@ -290,13 +285,9 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *w);
-extern void Vec3_Copy(void *dst, void *src);
-extern void Vec3_Scale(float s, void *dst, void *src);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
 #else

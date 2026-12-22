@@ -5,6 +5,7 @@
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
+#include "game/MathLib.h"
 
 /* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
  * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
@@ -17,9 +18,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
@@ -43,7 +42,6 @@ extern void SoundMgr_PlaySE_WithChannel(int, Vec *, int);
 static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
 #endif
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
@@ -62,7 +60,6 @@ extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
 static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int mode) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, mode); }
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
 #endif
-extern float Vec3_ToYaw(const void *v);
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -71,8 +68,6 @@ extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-extern float FAbs_FloatAsDouble(float x);
-extern void Vec2_RotateY(void *dst, void *src, float a);
 
 static inline void KuppaShell_StopRollSE(KuppaShellWork *w)
 {
@@ -339,7 +334,6 @@ extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
 #else

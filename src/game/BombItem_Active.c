@@ -3,6 +3,7 @@
 #include "game/types/BombWork.h"
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
+#include "game/MathLib.h"
 
 /* BombItem_TickActive (0x800F6F54): held and flying states of the bomb
  * item. Sub-state 1 holds it in the character's hand until it is thrown,
@@ -41,7 +42,6 @@ extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-extern float Vec3_ToYaw(const void *v);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
 extern void Item_BounceOffWall(float x, float y, ItemObject *self, Vec n, int a, int b);
@@ -60,12 +60,10 @@ extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, int);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
-extern float BuildOrientationFromYaw(float);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 extern ItemObject *ItemObject_SpawnWithAlias(int, int);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
@@ -83,9 +81,6 @@ extern void SpriteSlot_Container_Free(ItemObject *);
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 extern void SpriteSlot_TickAnim(void *);
-extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
-extern void Vec3_Copy(Vec *, Vec *);
-extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *, Vec *, float, float);
 
 /* Plain static helpers of BombItem_Update, inlined there: defined here, their

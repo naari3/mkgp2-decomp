@@ -17,6 +17,7 @@ C_REGION_END
 #include "game/voice/RaceVoice.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
+#include "game/MathLib.h"
 
 extern "C" {
 
@@ -24,19 +25,15 @@ extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int id, int flag);
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void Effect_TwoChild_Res8F_Update(unsigned char *self);
-extern float BuildOrientationFromYaw(float yaw);
-extern float Vec3_HorizontalDistance(void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern double sin(double);
 extern double cos(double);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 }
@@ -202,13 +199,9 @@ static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(void *e, 
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
 extern void Effect_Burst_Res8F_Update(void *e);
-extern void Vec3_Copy(void *dst, void *src);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern double sin(double);
 
 static inline void ItemObject_TickTimer(unsigned int *t)

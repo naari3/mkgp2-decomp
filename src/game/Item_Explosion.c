@@ -5,20 +5,16 @@
 #include "game/Item.h"
 #include "game/KartItem.h"
 #include "game/ItemTracker.h"
+#include "game/MathLib.h"
 
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(void);
-extern void Vec3_Copy(void *dst, void *src);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
-extern void Vec3_Scale(float k, void *dst, void *src);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern double sin(double);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern short ItemAlias_HitRemapLookup(int id);

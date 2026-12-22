@@ -3,6 +3,7 @@
 #include "game/types/Vec.h"
 #include "game/ItemModelTables.h"
 #include "game/SpriteSlot.h"
+#include "game/MathLib.h"
 
 extern void cLNormal3DWrap_Slot_ResolveJoint(void* slot, void* joint);
 
@@ -136,7 +137,6 @@ void VfxSlot_Release(VfxSlot *self)
 
 extern void *g_drawManager;
 void VfxSlot_Render(VfxSlot *self);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void cLNormal3DWrap_Slot_GetOrLoadJointTransform(void *slot, Vec *out);
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);
@@ -246,7 +246,6 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
 
 extern void *cLNormal3DWrap_Mgr_AcquireSlot(void *mgr, unsigned char resource, unsigned char flag);
 extern void cLNormal3DWrap_Slot_SetAnimSpeed(void *slot, float speed);
-extern void GetSpawnPosition(float *out, float x, float y, float z);
 extern void VfxSlot_RegisterDraw(VfxSlot *self);
 
 void VfxSlot_BindResource(VfxSlot *self, int resource)
