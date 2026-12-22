@@ -91,7 +91,7 @@ byte-offset accesses and unit names are essentially done.
 | Initialised data defined by the unit that uses it | 2173449 of 2214262 bytes (98.2 %) | `tools/own_data.py`, and `.sdata2` pools below |
 | `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
 | Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
-| Units reordered after compiling (text / data) | 13 (238 functions, 82 data) | `tools/text_order.json`, `tools/data_order.json` |
+| Units reordered after compiling (text / data) | 12 (238 functions, 60 data) | `tools/text_order.json`, `tools/data_order.json` |
 | Units with a declared extab order | 16 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22 |
 | Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
 | Units still NonMatching | 0 | |
@@ -2937,18 +2937,27 @@ CardCreditFlow. Left there, with the reason:
   its storage that no unit names.
 - g_itemModelSet / g_modelBank (0x806D19B0/19B4): two units in one 8-byte
   slot. lbl_806D19B8 (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
-  Action (clCardErrCheck, deferred clMnCardErr), g_cc150RaceCount
-  (CoinMilage, KartChoiceFinish, NextRaceGP, in RoundResult's slot): more
-  than one user.
-- CardPrintFlow 0x806D1AA0..0x806D1AB8: g_cardFadeFrames is a const set by
-  an initializer (CardPrintConfig), not plain zero data.
+  Action (clCardErrCheck, deferred clMnCardErr): more than one user.
+  (g_cc150RaceCount shares RoundResult's 8-byte slot, so RoundResult.cpp
+  defines it since 12-22.)
 - NamCamFlow's delay and guard (0x806D1960): looks like a function-local
   static, but the initializer is 0 (a static init needs no guard); the
   unit is GC/1.3.2.
 - RoundResult .bss 0x80679DE8: 0x18 unnamed bytes before
   g_roundResultBuffer. The 0x20 bytes after clEnemyFace's requests
   (0x80679CC0) are read by nothing.
-- g_aiPairRecords, Read_U32 and 0x806D1920.. are ThinkBoxCreate's (lane 1).
+Done 12-22 (lane 1): car.cpp (.sbss 0x806D1080..0x806D10A0),
+Terrain_FlagsToTypeId (.bss g_terrainDebugString), clMnSystem (g_cardMode),
+ThinkBoxCreate (.bss g_aiItemSlots..Read_U32 and .sbss 0x806D1920..),
+DbgMenu.cpp (.sbss 0x806D14C0..0x806D14D0), clMiyoshiCardCreate, Rand,
+FlowDispatcher, RoundResult (.sbss), CardCreate_Page (.sbss 0x806D1100..),
+CardPrintFlow (g_cardFadeFrames is an `extern "C" const int` with a dynamic
+initialiser, set by __sinit after printConfigInit). own_zero_data.py now
+handles `extern "C" T name;`. Left: CardRegister_Session_Tick
+(g_cardRegisterWaitRw 0x806D1250: layout ok but main.dol differs once
+defined, probably anchor addressing); DbgMenu.cpp .bss 0x80638068..: the
+two PaletteSet objects (0x14 bytes each) stand 0x50 apart, so something
+unnamed sits between them.
 Done for text 0x80140000..0x801D0000 (lane 3, 12-18): clMiyazaki,
 PodiumPose, clCSSceneAttract, clCSSceneCourceAdj, clCSScenePlayDemo (its two
 .bss vectors are the demo camera's eye and interest), Rumble, SceneFog,

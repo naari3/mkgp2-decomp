@@ -3768,8 +3768,13 @@ where the source needs an object (KartMovement `*(const volatile float
   - CardCreditFlow, ContinueScene, BattleContinueScene, clMnCardT01 all
     pool the selection mark's 244, 450, 400 first and 193, 346, 454 later;
     likely one shared inline/helper of the original. Not found yet.
-  - ItemBanner.cpp: own_pool says OK but main.dol differs (13 bytes, the
-    header's bss size among them). Not landed.
+  - ItemBanner.cpp (landed 12-22): own_pool said OK but main.dol differed
+    (bss size and 12 lhz/addi words): clRubMark::Update's `unsigned char
+    alpha[2] = {0, 0}` copies a compiler-made 2-byte zero object in .sbss2
+    (lbl_806DCF70 in the target). The normal build redirects it to the
+    extern; with the unit's literals owned it was linked as an extra
+    object. Fix: give the unit `.sbss2 start:0x806DCF70 end:0x806DCF78`.
+    Check for such `{0, 0}` initializers when a landing moves bss.
   - EnmyFaceEffect.cpp (landed 12-22): Update's case 13/14 constants
     (10, -30, -0.25, 0.75, 0.025) open the pool and its case 9/10 fades
     (0.04, then 0.0333) sit after UpdSlide: plain static FadeOutSlow/
@@ -3822,6 +3827,24 @@ where the source needs an object (KartMovement `*(const volatile float
     reproduced yet. The ctor also builds the goal line from two MkVec
     calls whose constants the target pools in source order (ours: second
     call first).
+  - Tachometer.c: once lbl_806D4E68/70 are typed as the float 0 and the
+    int-to-float double (the uint externs in Tachometer_UpdateDisplaySpeed.inc
+    are unused, Init's TACH_ZERO is 0.0f) the pool differs only in order:
+    the target has RenderDigits' 0.5/1.6/612/443/559/427 before
+    UpdateDisplaySpeed's 1.08/15/0/double although UpdateDisplaySpeed comes
+    first in .text (with or without its `#pragma auto_inline off`).
+  - CardTaskManager_RenderOverlay.cpp: own_pool cannot rewrite the one-line
+    `extern "C" { ...; extern const char a[5],b[3],...; }` block (compile
+    error); split into one declaration per line it runs. Then only the
+    first entries differ: the target pools the spinner "|\-/" before the
+    612/444 and "%c" of the same call; hoisting the character into a local
+    does not change it.
+  - Sci2Card.cpp: the run opens with lbl_806D2EB8, a 4-byte `Sci2Card
+    *const` object (the singleton pointer, written through a cast), so the
+    unit needs that object defined first; own_pool only handles literals.
+  - CardSaveData_Parser.c: 0x806D3440..0x806D34A4 are field-name strings
+    that CardUnpackLegacy.cpp's tables take the address of (the same shape
+    as PlayerDataCard), plus an 8-byte 4byte object at 0x806D349C.
 
 
 ## Class names left in a string pool: three real causes (12-22)
@@ -3904,6 +3927,25 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   0x80218B28 (FlowFaderI_ctor in symbols.txt), so the counter constructors
   were not inlined everywhere; a restoration of the counter classes should
   start from that.
+- **clTimeupDisp: entry removed (12-22).** The inline base destructor
+  `virtual ~clTimeupInterface() {}` was the cause. Defined out of class and
+  not inline, in front of the clTimeupTime constructor (where the target's
+  text and extab order already had it), it is the class's key function and
+  queues clTimeupInterface before clTimeupTime; with `-inline deferred`
+  instead of `deferred,noauto` the default inliner still expands it in
+  ~clTimeupTime. Tables, records and names all come out in target order.
+  What to take from it for the other entries and for `noauto` units:
+  - a small destructor that the target shows both out of line (in the
+    middle of the unit's own functions, not after them) and expanded in a
+    derived destructor can be an ordinary non-inline function that the
+    default inliner picked up. `noauto` hid that here: with it the
+    function had to be written `inline` to be expanded, and an inline
+    destructor leaves the class without a key function.
+  - under `-sym on` a per-function diff of two objects is noisy (every
+    file's functions start at 0 in a section of their own); compare the
+    function sizes first.
+  - no compiler version gives this order with the inline destructor (1.3
+    to 2.7 all the same; 3.0a3 differs from both).
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not

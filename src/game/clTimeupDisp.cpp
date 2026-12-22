@@ -34,7 +34,7 @@ void PreloadResource(int);
 class clTimeupInterface : public clCTaskInterface {
 public:
     clTimeupInterface(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {}
-    virtual ~clTimeupInterface() {}
+    virtual ~clTimeupInterface();
 
     int layer;
 };
@@ -60,6 +60,12 @@ public:
 inline clTimeupDisp::clTimeupDisp(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), list(new clCTaskManager) {
     clCTaskManager *l = list.p;
     l->Add(new clTimeupTime(layer_, 0), 0);
+}
+
+/* Not inline: clTimeupInterface's key function, so its table, base list and
+ * record are queued here, in front of clTimeupTime's. The default inliner
+ * still expands it in ~clTimeupTime. */
+clTimeupInterface::~clTimeupInterface() {
 }
 
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
