@@ -3738,7 +3738,7 @@
   },
   "src/game/clCGameDN.cpp": {
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
-    "__ct__7CtorCarFiifffiiiiii": "CarObject_Init",
+    "__ct__9CarObjectFiifffiiUciiUc": "CarObject_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__7KartPosFv": "Vec3c_Dtor",
