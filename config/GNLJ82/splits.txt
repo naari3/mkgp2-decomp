@@ -3041,6 +3041,7 @@ game/clFlowCard.cpp:
 	.rodata     start:0x80399870 end:0x8039A5A0
 	.data       start:0x8049A890 end:0x8049AA00
 	.sdata      start:0x806CFD90 end:0x806CFDB0
+	.sbss       start:0x806D1860 end:0x806D1878
 
 game/clFlowClass.cpp:
 	extab       start:0x80013D9C end:0x80013E64

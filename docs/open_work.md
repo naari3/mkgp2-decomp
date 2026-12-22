@@ -1385,6 +1385,19 @@ Tried without result this round:
     answer. `-inline deferred` generates in reverse definition order. Left
     for a later attempt: steps as inline header functions that are too big
     to inline under the default size, without any pragma.
+    Original unit (12-22, n3): clFlowCard.cpp as split, 0x801BA9A0..
+    0x801C1F88. Its .sdata2 pool is 0x806D9988..0x806D9AF0 (now in
+    autodata/sdata2_806D9960.c): it starts on an 8-byte boundary right
+    after clFlowEntry's (which holds 1.0f again), never repeats a constant
+    (lbl_806D9AB4 is the empty string, not 0.0f), and only clFlowCard reads
+    it; clFlowClass's starts at 0x806D9AF0. The unit now also owns its
+    .sbss 0x806D1860..0x806D1878 (the four KanaMarkTables_Init pointers and
+    CardEntry's `quote` static with its guard; nothing else reads them).
+    The only file name in its data is "name_entry.hpp" (NameCheck).
+    Lead for the order work: the pool lists KanaMarkTables_Init's
+    constants (the __sinit, last in .text) first, then CardEntry_ctor's
+    float pairs, then the step Draws, which is generation order run
+    backwards from the end of the file, as -inline deferred would give.
   - auto_ONKARTHIT_block.c (12-02, n3): fits the -sym on model with six
     files: the KartItem/CarObject main run; the ItemEffect dispatchers and
     ItemEffectDesc_OnApply_* (from CarObject_HandleItemEffect, generated
