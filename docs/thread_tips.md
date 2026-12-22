@@ -3770,6 +3770,58 @@ where the source needs an object (KartMovement `*(const volatile float
     likely one shared inline/helper of the original. Not found yet.
   - ItemBanner.cpp: own_pool says OK but main.dol differs (13 bytes, the
     header's bss size among them). Not landed.
+  - EnmyFaceEffect.cpp (landed 12-22): Update's case 13/14 constants
+    (10, -30, -0.25, 0.75, 0.025) open the pool and its case 9/10 fades
+    (0.04, then 0.0333) sit after UpdSlide: plain static FadeOutSlow/
+    FadeOutFast before UpdSlide and FadeIn/RiseStep/RiseStart after it
+    (deferred: defined last = pooled first).
+  - clDNStartDino.cpp: target pools Hinoko::Update's step constants (0.5,
+    0.7, -0.5, 0.02, 0.008, 0.01, 0.975, 0) before Spawn's 3/2.5 and before
+    the Hinoko ctor's 0, then Draw's 800, then Update's -4400/0.98 before
+    SpawnFire's 0.6... A StepEmber helper at the file end plus
+    PastGateZ/ShrinkPuff between SpawnFire and Draw give the exact pool,
+    but Spawn's FPR numbers change (f2/f3 for 0.5/0.7 instead of f5/f4)
+    whenever 0.5/0.7 already exist when Spawn is generated (also with
+    Hinoko::Update simply moved last). So the original seems to create
+    0.5/0.7 inside Spawn with the step constants right after; not found.
+  - clFlowEntryBT.cpp (-inline noauto): target 1000 0.5 (Step) 6 (Draw)
+    320 240 1 0.0165 (Update)... with the constructor's fade-sprite
+    320/240/1 between Draw and Update, and the ctor's other 0 later (from
+    Update). `extern const float` objects there land right but the uses
+    still fold to new literals; `static const float[2]` arrays put the
+    values right but load through a base register. Same pattern as
+    clFlowEntry above (6 then 320/240): probably one shared idiom.
+  - TornadoItem.c (landed 12-22): the pool opens with the launch tick's
+    tether (0, 0.0873) and fade-out (0.05, -0.2, 0.1047, 1.5) constants
+    although TickActive comes first in .text. Plain static Tether and tiny
+    FadeAlpha/Fall/TipForward/Slow helpers defined ahead of TickActive
+    (tornado_fragments/ti_launch_fade.inc) pool them first; `v + (-0.2f)`
+    and `x * 0.2f` needed a float local (`gravity`, `damp`) to keep the
+    target load order.
+  - CardPrinterChecker_States.c (landed 12-22): the int-to-float double
+    sits right after the title's 28.0: the title call is a plain static
+    DrawTitle() defined first, which also put "CLEANING START" first in the
+    string pool and replaced the never-emitted PoolTitle stub.
+  - CarBodyDamage.cpp (landed 12-22): `(float)sin(0.08975979f)` folds to a
+    double constant; `float half = 0.08975979f; sin(half)` pools the float.
+    Its normal build object is reordered after compiling, so json keys are
+    renumbered from two raw compiles: tools/rename_keys_by_place.py.
+  - CardPrinterChecker_Draw.c: the target creates each call's float
+    arguments before its format string ("200" before "%s", "156 76" before
+    "RPS:", "284" before "%02x"); the compiler here makes the string first.
+    Float locals, `-str reuse`, C mode: no change. Not landed.
+  - clCGameMR.cpp (deferred; pool starts at 0x806D7278 with "clCGame",
+    run own_pool with --lo 0x806D7278): target order is Draw's -180/-200,
+    then clCGameMRCoin::Draw's constants, Update's, clCGameMRCoin::Update's,
+    then the ctor's, i.e. each Coin member right after the clCGameMR member
+    that calls it through m60, although .text keeps Draw, Update, dtor,
+    ctor, ..., Coin::Draw, Coin::Update. clDNStartDino shows the same
+    shape (Hinoko::Spawn after its caller Hinoko::Update, SpawnFire after
+    Update, the Hinoko ctor after the clDNStartDino ctor). A callee seems
+    to get its constants only after its last caller is compiled; not
+    reproduced yet. The ctor also builds the goal line from two MkVec
+    calls whose constants the target pools in source order (ours: second
+    call first).
 
 
 ## Class names left in a string pool: three real causes (12-22)

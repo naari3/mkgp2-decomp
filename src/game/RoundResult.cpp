@@ -30,7 +30,7 @@ unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 #define ROUNDRESULT_IMPL
 #include "game/types/RoundResult.h"
 
-extern "C" RoundResult *g_roundResult;
+extern "C" { RoundResult *g_roundResult; int g_cc150RaceCount; }
 
 void RoundResult::operator delete(void *) {
     memset(g_roundResultBuffer, 0, 0x24);

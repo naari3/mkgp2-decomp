@@ -470,7 +470,7 @@ inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
     DebugLog_LvIdMsg(0, 0, lbl_806D2264);
 }
 
-extern "C" FlowDispatcher *g_flowDispatcher;
+extern "C" { FlowDispatcher *g_flowDispatcher; }
 
 extern "C" FlowDispatcher *FlowDispatcher_Create(FlowEntry *table, int start) {
     if (g_flowDispatcher == 0) {

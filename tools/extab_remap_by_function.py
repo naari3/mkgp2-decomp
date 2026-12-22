@@ -42,6 +42,8 @@ d = json.load(open('tools/extab_user_renames.json'))[sys.argv[3]]
 for k, v in d.items():
     if not k.startswith('@'): continue
     v2 = v.split(':')[-1]
+    if v2 not in inv and k in inv:
+        v2 = k  # the build object still carries the compiler's @N names
     if v2 in inv:
         fn, w = inv[v2]
         # the old object names functions by their renamed names; try both
