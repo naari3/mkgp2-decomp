@@ -28,7 +28,7 @@
 #include "game/C7ItemCtorPrivate.h"
 
 extern "C" {
-float Saturate_Double(float v, float lo, float hi);
+#include "game/StrPcbDevice.h"
 unsigned char CarObject_IsAirborne(void *kart);
 unsigned char KartItem_GetCarObjectState_2bc(void *kart);
 void KartItem_SetCarObjectField2d4Float(void *kart, float v);

@@ -139,7 +139,7 @@ float SB_Radians(float degrees) {
 #include "game/types/ShadowBillboard.h"
 
 
-float Saturate_Double(float v, float lo, float hi);
+#include "game/StrPcbDevice.h"
 void Mtx34_Orthonormalize(float (*m)[4]);
 
 static inline void CopyPosition(Vec3f *dst, const Vec3f *src)
@@ -179,7 +179,6 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 
 #include "game/types/ShadowBillboardSrc.h"
 
-float Saturate_Double(float v, float lo, float hi);
 void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *scene, Vec3f *out);
 

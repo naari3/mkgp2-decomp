@@ -315,7 +315,7 @@ extern void RankLog_OnMatchEnd(void *, int, void *, void *);
 extern void RankLog_OnPlayerDefeated(void *, int);
 extern void RenderObj_ItemStateMachine_Timed(void *, void *, float, float);
 extern void RenderObj_ToggleLapSegment(void *obj, int seg);
-extern float Saturate_Double(float v, float lo, float hi);
+#include "game/StrPcbDevice.h"
 extern void SceneRender_SetViewportRect(unsigned int, float, float, float, float, float, float);
 extern void SetAnimSpin(void *);
 extern unsigned char ShadowAreaMgr_QueryPoint(void *mgr, float x, float y, float z);
@@ -333,9 +333,6 @@ extern void SoundObj_PlaySE(void *snd, int id);
 extern void SoundObj_PlaySE_Direct(void *snd, int id);
 extern void SoundVolumePan_Update(void *snd);
 extern void SpeedBoost_Apply(void *obj, int id, float v);
-extern void StrPcb_ForceRun_Neutral(void *);
-extern void *StrPcb_GetInstance(void);
-extern void StrPcb_ResetCommands_Neutral(void *, int);
 extern void StrPcb_SetCmdByte2d(void *pcb, int v);
 extern void StrPcb_SetCmdByte2e(void *pcb, int v);
 extern void StrPcb_SetCmdByte2f(void *pcb, int v);

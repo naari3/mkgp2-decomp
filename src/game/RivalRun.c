@@ -905,7 +905,7 @@ extern float KartItem_GetCurrentSpeedWithBonus(void *car);
 extern void KartItem_TryArmBoostOnLanding(void *, int);
 extern void RivalRun_RivalTactics(RRRivalAI *self);
 extern void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos);
-extern float Saturate_Double(float value, float lo, float hi);
+#include "game/StrPcbDevice.h"
 extern float Vec3_Dot(const RRVec3 *a, const RRVec3 *b);
 extern void Vec3_Normalize(const RRVec3 *v, RRVec3 *out);
 extern void Vec3_Subtract(const RRVec3 *a, const RRVec3 *b, RRVec3 *out);

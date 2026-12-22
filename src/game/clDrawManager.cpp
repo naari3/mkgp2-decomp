@@ -9,7 +9,7 @@ void operator delete[](void *);
 
 extern "C" {
 void DebugPrintf(const char *, ...);
-int Clamp_Int(int, int, int);
+#include "game/StrPcbDevice.h"
 void *GetCourseScene3D(void);
 void CObj_UnprojectPoint(void *, float, float, float, float *, float *, float *);
 }
