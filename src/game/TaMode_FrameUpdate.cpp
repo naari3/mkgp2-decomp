@@ -196,7 +196,7 @@ extern CarObject *g_taGhostCar;
 #else /* this namespace sees g_taGhostCar with another type: a view of the same object */
 static CarObject * &g_taGhostCar = *(CarObject * *)&::g_taGhostCar;
 #endif
-extern void *TaMode_FrameUpdate_bss_806D1390;
+extern void *g_taGhostFileData;
 #ifdef __MWERKS__
 extern void *g_taSound;
 #else /* this namespace sees g_taSound with another type: a view of the same object */
@@ -354,16 +354,16 @@ clGameTimeAttack::clGameTimeAttack() {
             : *(const TaGhostSource *)&tafu::taReverseRecords[cup][g_longRoundFlag];
         g_taGhostCar = new CarObject (4, ghost.character, startX, startY, GetCourseStartYaw(), 2, 3, 0, -1, 0, 0);
         float *matrix = CarObject_GetTransformMatrix(g_taGhostCar);
-        TaMode_FrameUpdate_bss_806D139C = RegisterGhost(matrix, CarObject_GetRenderObj(g_taGhostCar));
-        TaMode_FrameUpdate_data_806CF198 = 3;
-        TaMode_FrameUpdate_bss_806D1390 = DVDFile_LoadSync(ghost.file);
-        TaMode_FrameUpdate_bss_806D1388 = TaMode_FrameUpdate_bss_806D1390;
-        TaMode_FrameUpdate_bss_806D138C = ghost.size;
+        g_taGhostHandle = RegisterGhost(matrix, CarObject_GetRenderObj(g_taGhostCar));
+        g_taGhostItemUses = 3;
+        g_taGhostFileData = DVDFile_LoadSync(ghost.file);
+        g_taGhostCursor = g_taGhostFileData;
+        g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
             KartMovement_EquipItem(CarObject_GetRenderObj(g_taGhostCar), 0x17);
             ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(g_taGhostCar))->itemBus, 0x8000000000ULL);
         }
-    } else { g_taGhostCar = 0; TaMode_FrameUpdate_bss_806D1390 = 0; }
+    } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
     lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(GetKartSlotCharId(g_taKartSlot), -1));
@@ -462,9 +462,9 @@ clGameTimeAttack::~clGameTimeAttack()
     if (tadtor::g_taGhostCar != 0) {
         tadtor::g_taGhostCar->Destroy(1);
     }
-    MemoryManager_Free(tadtor::TaMode_FrameUpdate_bss_806D1390);
+    MemoryManager_Free(tadtor::g_taGhostFileData);
     tadtor::g_taGhostCar = 0;
-    tadtor::TaMode_FrameUpdate_bss_806D1390 = 0;
+    tadtor::g_taGhostFileData = 0;
     tadtor::ProcessSystemTick("OK ghost!");
     Tachometer_Destroy();
     HudManager_dtor(hud, 1);
@@ -592,27 +592,27 @@ int clGameTimeAttack::Update()
     CoinSystem_TimedUpdate();
     if (tafu::g_taGhostEnabled) {
         coins = 0;
-        if (tafu::g_taGhostFrame < tafu::TaMode_FrameUpdate_bss_806D138C) {
-            steer = ((float *)tafu::TaMode_FrameUpdate_bss_806D1388)[tafu::g_taGhostFrame * 4];
-            TaGhostFrame *frame = &tafu::TaMode_FrameUpdate_bss_806D1388[tafu::g_taGhostFrame];
+        if (tafu::g_taGhostFrame < tafu::g_taGhostFrameCount) {
+            steer = ((float *)tafu::g_taGhostCursor)[tafu::g_taGhostFrame * 4];
+            TaGhostFrame *frame = &tafu::g_taGhostCursor[tafu::g_taGhostFrame];
             accel = frame->accel;
             brake = frame->brake;
             started = frame->started;
             signed char item = frame->item;
             coins = frame->coins;
             ++tafu::g_taGhostFrame;
-            if (tafu::g_taGhostCar && tafu::TaMode_FrameUpdate_data_806CF198 > 0) {
+            if (tafu::g_taGhostCar && tafu::g_taGhostItemUses > 0) {
                 ::KartDriver *render = CarObject_GetRenderObj(tafu::g_taGhostCar);
                 if (KartMovement_GetCurrentItemId(render) != -1) {
                     if (item == 1) {
                         RenderObj_UseItem(render, 0, 0);
                         CarObject_ApplyDriftBoost(tafu::g_taGhostCar, 5, 3.0f);
-                        --tafu::TaMode_FrameUpdate_data_806CF198;
+                        --tafu::g_taGhostItemUses;
                     }
                 } else KartMovement_EquipItem(render, 0x17);
             }
         } else if (tafu::g_taGhostCar) {
-            steer = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_taGhostCar), tafu::g_taPathManager, &accel, tafu::TaMode_FrameUpdate_bss_806D139C);
+            steer = CalcSoundDirection(CarObject_GetRenderObj(tafu::g_taGhostCar), tafu::g_taPathManager, &accel, tafu::g_taGhostHandle);
             brake = 0.0f;
             started = IsRaceStarted();
         }

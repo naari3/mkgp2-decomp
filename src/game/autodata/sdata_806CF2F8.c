@@ -188,8 +188,8 @@ extern char lbl_806D7378[];
 extern char g_emptyString[];
 
 
-unsigned int RisingTextSprite_Update_data_806CF2F8 = 0xF;
-float RisingTextSprite_Update_data_806CF2FC = -25.0f;
+unsigned int g_risingTextDuration = 0xF;
+float g_risingTextVelocityY = -25.0f;
 float RisingTextSprite_Update_data_806CF300 = 2.0f;
 float RisingTextSprite_Update_data_806CF304 = 0.4f;
 float RisingTextSprite_Update_data_806CF308 = 1.5f;
