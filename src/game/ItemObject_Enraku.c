@@ -8,8 +8,8 @@
  * and leaves the flying state on a kart hit, a wall, a landing or a
  * timeout. */
 
-extern const Vec Enraku_State1_Held_rodata_8032F518;
-extern const Vec Enraku_State1_Held_rodata_8032F524;
+extern const Vec g_enrakuHeldOffset;
+extern const Vec g_enrakuHeldRotation;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Effect_SmokeCloud_Update(unsigned char *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
@@ -65,7 +65,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            Item_RenderCharacterScaledFromJoint12(self, Enraku_State1_Held_rodata_8032F518, Enraku_State1_Held_rodata_8032F524, 1, 1.2f);
+            Item_RenderCharacterScaledFromJoint12(self, g_enrakuHeldOffset, g_enrakuHeldRotation, 1, 1.2f);
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
                 self->sprite.animated = 0;
             } else {
@@ -210,7 +210,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
  * out, others tether it back to the kart or orbit the hit kart. Its smoke
  * cloud effect follows the item's "enraku_smoke" joint. */
 
-extern const char lbl_8032F530[];
+extern const char g_enrakuEffectJointName[];
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Enraku_State1_Held(ItemObject *self, EnrakuWork *w);
 extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
@@ -464,7 +464,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
     if (w->eff != 0) {
-        JointByName_GetWorldPosition(&jp, &self->sprite, lbl_8032F530);
+        JointByName_GetWorldPosition(&jp, &self->sprite, g_enrakuEffectJointName);
         Vec3_Subtract_DestFirst(&d, &jp, &self->position);
         Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper(&d), &d, &d);
         if (self->sprite.animated) {

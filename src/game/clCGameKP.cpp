@@ -227,7 +227,7 @@ void TireEffect_ResetSpin(void *o, float a, float b);
 void TornadoEffect_SetColorPairC8CC(void *o, int a, int b);
 void TransitionEffect_GetOrCreate(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
-extern int lbl_806D12BC;
+extern int g_pcbSlotMode;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 extern void HSD_CObjAddAnim(void *, void *);
@@ -247,8 +247,8 @@ extern float LUT_CosineDeg(float);
 extern int Clamp_Int(int, int, int);
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
-extern const unsigned int lbl_806D7268;
-extern const unsigned int lbl_806D726C;
+extern const unsigned int g_kpHeldButtonBit;
+extern const unsigned int g_kpAccelButtonBit;
 extern unsigned int lbl_806D7270;
 struct clCGameKP;
 void clCGameKP_DrawRace(clCGameKP *self);
@@ -1834,7 +1834,7 @@ clCGameKP::clCGameKP() {
     ProcessSystemTick(0);
     cmd = new InputCmd(0x3C);
     RankingTable_Init(GetRaceContextPtr());
-    lbl_806D12BC = 0;
+    g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
@@ -2272,10 +2272,10 @@ extern "C" void CGameCoin_ProcessInput(CoinInput *s)
     s->buttons = 0;
     cmd = 0;
     if (pl->GetHeld(0x2000)) {
-        s->buttons |= lbl_806D7268;
+        s->buttons |= g_kpHeldButtonBit;
     }
     if (pl->GetAccelerator() > *(float *)&lbl_806D7270) {
-        s->buttons |= lbl_806D726C;
+        s->buttons |= g_kpAccelButtonBit;
     }
     if (s->buttons & ~s->prevButtons) {
         cmd = 1;

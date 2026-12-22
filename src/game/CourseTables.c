@@ -23,10 +23,10 @@ typedef struct CourseTexRow {
 
 /* decl: CourseTexTables */
 /* element type read off the values (all small integers), not from code */
-const int CourseTables_rodata_8035C6B8[3] = {
+const int g_courseTablesZero[3] = {
     0, 0, 0
 };
-const Entry1C CourseTables_rodata_8035C6C4[1] = {
+const Entry1C g_itemDisplayXformDefault[1] = {
     { { 0, 0, 0, 0, 0, 0, 1065353216 } }
 };
 /* Japanese and English text of every course, cup, character and message
@@ -197,7 +197,7 @@ const char *g_langTexts[0xA0][2] = {
 /* text only: a string pool (strings back to back, the code points into it) */
 /* text only: a string pool (strings back to back, the code points into it) */
 /* text only: a string pool (strings back to back, the code points into it) */
-const CourseTexRow lbl_8035DBA0[8] = {
+const CourseTexRow g_courseTexRowsRegion0[8] = {
     { 0x1, { (void *)"巨大スイカをゴールまで運ぼう！", (void *)"距離に応じてマリオコインをゲット！", 0, 0, 0 } },
     { 0x1, { (void *)"ノコノコをハンマーで退治しよう！", (void *)"退治した数だけマリオコインをゲット！", 0, 0, 0 } },
     { 0x1, { (void *)"バック走行でゴールをめざそう！", (void *)"タイムに応じてマリオコインをゲット！", 0, 0, 0 } },
@@ -207,7 +207,7 @@ const CourseTexRow lbl_8035DBA0[8] = {
     { 0x1, { (void *)"コインをたくさんあつめよう！", (void *)"コイン5枚でマリオコイン1枚ゲット！", 0, 0, 0 } },
     { 0x1, { (void *)"ジャンプ台で勢いよくジャンプ！", (void *)"距離に応じてマリオコインをゲット！", 0, 0, 0 } }
 };
-const CourseTexRow lbl_8035DE44[8] = {
+const CourseTexRow g_courseTexRowsCard[8] = {
     { 0x3, { (void *)"Roll giant watermelon", (void *)"to the goal! Get Mario", (void *)"coin by the distance!", 0, 0 } },
     { 0x3, { (void *)"Beat down KOOPAS using", (void *)"a hammer! Get Mario", (void *)"coin by Number of KO!", 0, 0 } },
     { 0x2, { (void *)"Reach the Goal driving", (void *)"backward! Get Mario", (void *)"coin by time record.", 0, 0 } },
@@ -217,7 +217,7 @@ const CourseTexRow lbl_8035DE44[8] = {
     { 0x5, { (void *)"Collect coins!", (void *)"Get 1 Mario coin", (void *)"for 5 coins!", 0, 0 } },
     { 0x6, { (void *)"Run up and jump!", (void *)"Get Mario coin", (void *)"by the distance!", 0, 0 } }
 };
-const CourseTexRow lbl_8035E020[8] = {
+const CourseTexRow g_courseTexRowsNoCard[8] = {
     { 0x3, { (void *)"Roll the giant", (void *)"watermelon to goal", (void *)"within %d seconds!", 0, 0 } },
     { 0x3, { (void *)"Beat down %d KOOPAS", (void *)"using a hammer within", (void *)"%d seconds.", 0, 0 } },
     { 0x2, { (void *)"Reach the Goal", (void *)"driving backward ", (void *)"within %d seconds.", 0, 0 } },
@@ -227,7 +227,7 @@ const CourseTexRow lbl_8035E020[8] = {
     { 0x5, { (void *)"Collect %d coins", (void *)"within %d seconds.", (void *)g_emptyString, 0, 0 } },
     { 0x6, { (void *)"Run up and jump", (void *)"%d meters!", (void *)g_emptyString, 0, 0 } }
 };
-const int CourseTables_rodata_8035E0E0[8][2] = {
+const int g_cupModelResources[8][2] = {
     { -1, -1 },
     { -1, -1 },
     { -1, -1 },
@@ -237,7 +237,7 @@ const int CourseTables_rodata_8035E0E0[8][2] = {
     { -1, -1 },
     { -1, -1 }
 };
-const int CourseTables_rodata_8035E120[8][2][4] = {
+const int g_cupSpriteResources[8][2][4] = {
     { { 2360, 2361, 2362, -1 }, { 2363, 2364, 2365, -1 } },
     { { 2368, 2369, 2370, -1 }, { 2371, 2372, 2373, -1 } },
     { { 2376, 2377, 2378, -1 }, { 2379, 2380, 2381, -1 } },
@@ -253,7 +253,7 @@ const Entry10 g_itemClassColors[4] = {
     { { 1056964608, 1065353216, 1056964608, 1065353216 } },
     { { 1065353216, 1065353216, 1056964608, 1065353216 } }
 };
-const Entry1C CourseTables_rodata_8035E260[277] = {
+const Entry1C g_itemDisplayXforms[277] = {
     { { 0, 0, 0, 0, 0, 0, 1065353216 } },
     { { -1084647014, -1067450368, -1084647014, 0, 1124532224, 1135476736, 1061997773 } },
     { { -1084647014, -1067450368, -1084647014, 0, 1124532224, 1135476736, 1061997773 } },
@@ -545,9 +545,9 @@ extern int isJapanese(void);
 
 Entry1C *Item_GetDisplayXform(int id) {
     if (id > 0 && id < 0x115) {
-        return (Entry1C *)&CourseTables_rodata_8035E260[id];
+        return (Entry1C *)&g_itemDisplayXforms[id];
     }
-    return (Entry1C *)CourseTables_rodata_8035C6C4;
+    return (Entry1C *)g_itemDisplayXformDefault;
 }
 
 Entry10 *ItemClass_GetColor(int id) {
@@ -573,7 +573,7 @@ int Cup_GetSpriteResource(int course, int a, int b) {
     } else {
         idx = course - 1;
     }
-    return CourseTables_rodata_8035E120[idx][a][b];
+    return g_cupSpriteResources[idx][a][b];
 }
 
 int Cup_GetModelResource(int course, int a) {
@@ -589,7 +589,7 @@ int Cup_GetModelResource(int course, int a) {
     } else {
         idx = course - 1;
     }
-    return CourseTables_rodata_8035E0E0[idx][a];
+    return g_cupModelResources[idx][a];
 }
 
 int Chara_GetIconId(int id) {
@@ -623,14 +623,14 @@ void *Course_GetTexture(int course, int kind, int lang)
         idx = course - 1;
     }
     if (!g_backupData.region) {
-        row = lbl_8035DBA0;
+        row = g_courseTexRowsRegion0;
         return row[idx].tex[kind];
     }
     if (IsCardValid() == 1) {
-        row = lbl_8035DE44;
+        row = g_courseTexRowsCard;
         return row[idx].tex[kind];
     }
-    row = lbl_8035E020;
+    row = g_courseTexRowsNoCard;
     return row[idx].tex[kind];
 }
 

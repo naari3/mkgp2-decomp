@@ -189,7 +189,7 @@ extern char g_emptyString[];
 
 
 unsigned char g_bananaTripleSpriteAnims[] = "7897:";
-int HeartCompoundItem_Update_data_806CF3C8 = 70;
+int g_heartCompoundAnimId = 70;
 float g_heartCarryScale = 0.5f;
 float g_heartCarryPhaseStep = 0.043633223f;
 float g_heartCarryRollAmp = 0.17453289f;

@@ -70,7 +70,7 @@ extern void *g_raceCamera;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern int lbl_806D12BC;
+extern int g_pcbSlotMode;
 
 void DrawManager_GetOrCreate(void);
 void SetResourceLoadingFlag(int on);
@@ -658,7 +658,7 @@ clCGameDK::clCGameDK() {
     g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
-    lbl_806D12BC = 0;
+    g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, 0, &z);
     car = new PlayerCar(&x, &z, GetChara(), 0, 1);

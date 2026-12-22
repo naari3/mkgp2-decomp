@@ -57,7 +57,7 @@ extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 extern int g_reverseRoundFlag;
 extern struct WeatherSystem *g_weatherSystem;
-extern int lbl_806D12BC;
+extern int g_pcbSlotMode;
 
 void DrawManager_GetOrCreate(void);
 void SetResourceLoadingFlag(unsigned char on);
@@ -339,7 +339,7 @@ clCGameDN::clCGameDN() {
     g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
-    lbl_806D12BC = 0;
+    g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     g_kartStartSlot = GetKartStartSlot(GetDisplayBufferIndex());
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);

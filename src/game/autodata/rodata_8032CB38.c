@@ -42,7 +42,7 @@ typedef struct ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool {
 } ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool;
 
 
-const char DbgMenu_rodata_8032CB38[300] = {
+const char g_tplTestStageNames[300] = {
     116, 101, 115, 116, 95, 99, 111, 117, 114, 115, 101, 95,
     112, 104, 95, 112, 111, 115, 95, 97, 95, 106, 111, 105,
     110, 116, 0, 0, 116, 101, 115, 116, 95, 99, 111, 117,
@@ -69,7 +69,7 @@ const char DbgMenu_rodata_8032CB38[300] = {
     95, 99, 111, 117, 114, 115, 101, 95, 99, 111, 99, 111,
     110, 117, 116, 95, 106, 111, 105, 110, 116, 0, 0, 0
 };
-const JointTable TestMenuJointBrowser_Update_rodata_8032CC64[1] = {
+const JointTable g_jointBrowserTable[1] = {
     { { { "movie old", 0, 0 }, { "movie all", 1, -1 }, { "movie cut0", 1, 0 }, { "movie cut1", 1, 1 }, { "movie cut2", 1, 2 }, { "movie cut3", 1, 3 }, { "movie cut4", 1, 4 }, { "movie cut5", 1, 5 }, { "movie cut6", 1, 6 }, { "movie cut7", 1, 7 }, { "movie cut8", 1, 8 }, { "movie cut9", 1, 9 }, { "movie cut10", 1, 10 }, { "movie cut11", 1, 11 }, { "movie cut12", 1, 12 }, { "movie cut13", 1, 13 }, { "movie cut14", 1, 14 }, { "movie cut15", 1, 15 }, { "movie cut16", 1, 16 }, { "movie cut17", 1, 17 }, { "movie cut18", 1, 18 }, { "movie cut19", 1, 19 }, { "movie cut20", 1, 20 }, { "logo nintendo", 2, 0 }, { "logo bng1", 2, 1 }, { "logo namco", 2, 2 }, { "logo bng2", 2, 3 }, { "namcam old", 3, 0 }, { "namcam new", 4, 0 }, { "play 07 short", 5, 0 }, { "play 08 short", 5, 1 }, { "play 07 long", 5, 2 }, { "play 08 long", 5, 3 }, { "how to play", 6, 0 } } }
 };
 const char lbl_8032CF94[] = "00:Spr Viewer";

@@ -52,7 +52,7 @@ extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 extern void KartDriver_GrantItemIfBounded(void *kart, int item, unsigned char force);
 
 extern ItemObject g_itemObjectManager[];
-const Vec HandOverItem_HandToHandTick_rodata_8032FF50 = { 0.0f, 7.0f, 10.0f };
+const Vec g_handOverDirection = { 0.0f, 7.0f, 10.0f };
 
 static inline float LerpF(float a, float b, float t)
 {
@@ -165,7 +165,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             sub->blend = 1.0f;
         }
         sub->u14.angle = BuildOrientationFromYaw(0.034906577f + sub->u14.angle);
-        dir = HandOverItem_HandToHandTick_rodata_8032FF50;
+        dir = g_handOverDirection;
         Vec2_RotateY(&dir, &dir, 0.785398f * (float)sin(sub->u14.angle));
         Vec3_Lerp(&sub->offset, dir, sub->offset, sub->blend);
         Mtx44_TransformVec3(&self->position, m, sub->offset);

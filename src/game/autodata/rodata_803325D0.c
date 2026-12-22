@@ -15,7 +15,7 @@ typedef struct SpriteHandlePool_rodata_803325D0_Pool {
 
 
 /* decl: SpriteUVTable */
-const SpriteHandlePool_rodata_803325D0_Pool SpriteHandlePool_rodata_803325D0 = {
+const SpriteHandlePool_rodata_803325D0_Pool g_spriteUVTable = {
     { 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1 },
     "id:%d, pos:%f,%f rot:%f",
     "File = %4d : %s"

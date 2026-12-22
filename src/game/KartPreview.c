@@ -464,9 +464,9 @@ extern const float lbl_806D76EC;
 
 /* .rodata 0x803600E0..0x80360440 (TU-owned). The ctor addresses everything
  * from the section start, so the tables it reads are statics. */
-extern const int KartPreview_rodata_803600E0[4];
+extern const int g_kartPreviewAnimIds[4];
 extern const char lbl_803600F0[9];
-const int KartPreview_rodata_803600E0[4] = {0, 5, 42, 43};
+const int g_kartPreviewAnimIds[4] = {0, 5, 42, 43};
 const char lbl_803600F0[9] = "mspacman";
 #define sKPWingJoint "chara_peach_pony_null_joint"
 #define sKPWingModel "pony.dat"
@@ -712,7 +712,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         HSD_JObjSetFlagsAll(ResolveJointByName(obj8, sKPHidden19), 0x10);
 
         for (i = 0; i < 4; i++) {
-            anims14[i] = new clNormal3D(((KPCharData *)cd)->anims[KartPreview_rodata_803600E0[i]], 0);
+            anims14[i] = new clNormal3D(((KPCharData *)cd)->anims[g_kartPreviewAnimIds[i]], 0);
         }
         clNormal3D_SetScale(obj10, lbl_806D76EC, anims14[0], lbl_806D76E0, lbl_806D76E0, lbl_806D76E0);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), lbl_806D76E0, 0);

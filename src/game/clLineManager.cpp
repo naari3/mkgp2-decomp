@@ -68,7 +68,7 @@ static const char *const pathFiles[9][2][2] = {
  {{pathFile28,pathFile29},{pathFile30,pathFile31}},
 };
 /* Not const: the original keeps it in .data, and the loader copies it. */
-extern "C" { unsigned char CourseData_LoadPathTable_data_80412158[0x7C4C] = {
+extern "C" { unsigned char g_coursePathTableData[0x7C4C] = {
 #include "game/clLineManager_kp_castle_short_line.inc"
 }; }
 static const CoursePathSource pathSources[9][2][2] = {
@@ -77,7 +77,7 @@ static const CoursePathSource pathSources[9][2][2] = {
  {{{0,0x00000000},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
  {{{0,0x00000000},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
  {{{0,0x00000000},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
- {{{CourseData_LoadPathTable_data_80412158,0x00007C4C},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
+ {{{g_coursePathTableData,0x00007C4C},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
  {{{0,0x00000000},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
  {{{0,0x00000000},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},
  {{{0,0x00000000},{0,0x00000000}},{{0,0x00000000},{0,0x00000000}}},

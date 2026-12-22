@@ -14,7 +14,9 @@
 #include "game/singleton.h"
 
 /* Shared effect parameter pool, addressed from one section base. */
-const float KartFxExhaustRay_rodata_80329E20[255] = {
+/* The speed_curves.h table copy at the start of this unit's .rodata; the
+ * ring and boost effects read the data after it through this base. */
+const float g_kartFxSpeedCurves[255] = {
     1.0f, 0.699999988f, 0.899999976f, 0.0f, 0.0f, 500.0f, 66.6666718f,
     1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
     66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
@@ -54,44 +56,44 @@ const float KartFxExhaustRay_rodata_80329E20[255] = {
     83.3333359f, 5000.0f, 83.3333359f,
 };
 
-const float EffectVfx72_ItemStarAura_Tick_rodata_8032A21C[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
+const float g_starAuraCharScales[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
 
-const float lbl_8032A258[15] = { 1.5f, 1.10000002f, 1.0f, 1.0f, 1.04999995f, 1.0f, 1.12f, 0.949999988f, 1.0f, 1.10000002f, 1.0f, 2.79999995f, 1.20000005f, 0.0f, 0.0f };
+const float g_unusedCharScales[15] = { 1.5f, 1.10000002f, 1.0f, 1.0f, 1.04999995f, 1.0f, 1.12f, 0.949999988f, 1.0f, 1.10000002f, 1.0f, 2.79999995f, 1.20000005f, 0.0f, 0.0f };
 
-const float lbl_8032A294[15] = { 1.39999998f, 1.10000002f, 1.10000002f, 1.10000002f, 1.10000002f, 1.0f, 1.5f, 1.0f, 1.20000005f, 1.39999998f, 0.200000003f, 1.39999998f, 0.800000012f, 0.0f, 0.0f };
+const float g_kartTrailCharScales[15] = { 1.39999998f, 1.10000002f, 1.10000002f, 1.10000002f, 1.10000002f, 1.0f, 1.5f, 1.0f, 1.20000005f, 1.39999998f, 0.200000003f, 1.39999998f, 0.800000012f, 0.0f, 0.0f };
 
-const float lbl_8032A2D0[15] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.29999995f, 1.0f, 0.0f, 0.0f };
+const float g_boostRayCharScales[15] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.29999995f, 1.0f, 0.0f, 0.0f };
 
-const float KartFx_BurnoutChargeTick_rodata_8032A30C[15] = {
+const float g_burnoutChargeFactors[15] = {
     1.05999994f, 1.10000002f, 1.0f, 1.01999998f, 1.0f, 1.04999995f, 1.0f, 1.0f, 1.01999998f, 1.0f, 1.0f, 1.08000004f, 1.0f, 0.0f, 0.0f,
 };
 
-const Vec EffectVfx9_DriftSpark_Tick_rodata_8032A348 = { 1.0f, 0.200000003f, 0.200000003f };
+const Vec g_driftSparkColor = { 1.0f, 0.200000003f, 0.200000003f };
 
-const RayColors lbl_8032A354 = { {
+const RayColors g_boostRayBaseColors = { {
     { 1.20000005f, 0.400000006f, 0.400000006f },
     { 0.800000012f, 0.600000024f, 0.0f },
 } };
 
-const struct { float scales[26]; unsigned int flags[2]; float values[6]; } EffectItemChainIndicator_Tick_rodata_8032A36C = {
+const struct { float scales[26]; unsigned int flags[2]; float values[6]; } g_chainIndicatorParams = {
     { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.5f, 1.0f, 1.60000002f },
     { 1, 1 },
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }
 };
 
-const Vec EffectVfx6D_KartSmokeSpark_Tick_rodata_8032A3F4 = { 0.0f, 0.0f, -10.0f };
+const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 
-const Vec lbl_8032A400 = { -2.0f, 0.0f, 0.0f };
+const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 
-const Vec lbl_8032A40C = { 2.0f, 0.0f, 0.0f };
+const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
-const Vec lbl_8032A418 = { 0.0f, 0.0f, 0.0f };
+const Vec g_kartTrailOffset = { 0.0f, 0.0f, 0.0f };
 
-const Vec lbl_8032A424 = { 0.0f, 0.0f, -7.0f };
+const Vec g_boostRayOffset = { 0.0f, 0.0f, -7.0f };
 
 /* Constants of the callbacks before and after this part of the file
  * (0x800B53BC..0x800CC130 share this block). */
-const Vec KartFx_DriftSparkParticleTick_rodata_8032A430[10] = {
+const Vec g_driftSparkColors[10] = {
     { 1.0f, 1.0f, 1.0f },
     { 1.0f, 0.8f, 0.8f },
     { 0.8f, 1.0f, 0.8f },
@@ -104,7 +106,7 @@ const Vec KartFx_DriftSparkParticleTick_rodata_8032A430[10] = {
     { 0.7f, 0.3f, 1.0f }
 };
 
-const ChargePlacement KartFx_BoostChargeIconTick_rodata_8032A4A8[11] = {
+const ChargePlacement g_boostChargePlacements[11] = {
     { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
     { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
     { { -1.5f, 2.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
@@ -118,7 +120,7 @@ const ChargePlacement KartFx_BoostChargeIconTick_rodata_8032A4A8[11] = {
     { { 0.5f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } }
 };
 
-const float KartFx_FlashOrbitTick_rodata_8032A5B0[43] = {
+const float g_flashOrbitParams[43] = {
     0.3f, -0.3f, -1.0f, 1.0f, 0.0f, 2.0943947f, 4.1887894f, -0.17453289f,
     0.0f, 0.17453289f, 0.0f, 5.0f, 4.0f, 0.0f, 5.0f, 4.0f,
     0.0f, 3.0f, 5.0f, 0.0f, 4.0f, 4.0f, 0.0f, 3.0f,
@@ -128,20 +130,55 @@ const float KartFx_FlashOrbitTick_rodata_8032A5B0[43] = {
 };
 
 /* decl: DustPositions */
-const float KartFx_DustStreamerPieceTick_rodata_8032A65C[30] = {
+const float g_dustStreamerPositions[30] = {
     0.0f, 0.83f, 0.0f, -0.65f, -0.46f, 0.01f, -0.71f, 0.2f,
     0.02f, -0.63f, 0.57f, 0.03f, 0.42f, 0.43f, 0.04f, 0.64f,
     -0.09f, 0.05f, 0.63f, -0.55f, 0.06f, 1.0f, 0.3f, 0.5f,
     1.0f, 0.8f, 0.0f, 1.0f, 1.0f, 1.0f
 };
 
-const PhaseTable DrawEffect_Cb_KartWheel_DualSpawn_rodata_8032A6D4 = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
+const PhaseTable g_wheelSpawnPhases = { { 0.0f, 4.712388f, 1.570796f, 3.141592f } };
 
-const char lbl_8032A6E4[] = "muteki_muteki_b_joint";
+const char g_mutekiJointNameB[] = "muteki_muteki_b_joint";
 
-const char lbl_8032A6FC[] = "muteki_muteki_p_joint";
+const char g_mutekiJointNameP[] = "muteki_muteki_p_joint";
 
-const char lbl_8032A714[] = "muteki_muteki_y_joint";
+const char g_mutekiJointNameY[] = "muteki_muteki_y_joint";
+
+/* .data: the curves and scales of the kart effects below, then the star
+ * aura joint names. */
+HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3] = {
+    { { 0.0f, 2.0f, 4.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 2.0f, 3.0f, 4.0f }, { 0.0f, 0.5f, 1.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 4.0f, 5.5f, 7.0f }, { 1.0f, 1.5f, 2.0f }, { 1.0f, 0.5f, 0.0f } }
+};
+FlameCurve g_subFlameCurves[2] = {
+    { { 0.0f, 1.0f, 10.0f, 22.0f, 29.0f }, { 100.0f, 150.0f, 120.0f, 80.0f, 0.0f } },
+    { { 0.0f, 5.0f, 10.0f, 40.0f, 54.0f }, { 60.0f, 80.0f, 100.0f, 50.0f, 30.0f } }
+};
+Vec EffectVfx10_KartTrail_Tick_data_8041A274 = { 1.0f, 0.6f, 1.0f };
+RayColors g_boostRayColors[2] = {
+    { { { 0.5f, 1.5f, 0.5f }, { 0.0f, 0.0f, 1.0f } } },
+    { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }
+};
+Vec g_itemStatusScales[11] = {
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+    { 0.9f, 0.9f, 0.9f },
+    { 1.2f, 1.2f, 1.2f },
+    { 1.1f, 1.1f, 1.1f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.2f, 1.2f, 1.2f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+    { 0.9f, 0.9f, 0.9f }
+};
+const char *g_mutekiStarJointNames[3] = {
+    g_mutekiJointNameB,
+    g_mutekiJointNameP,
+    g_mutekiJointNameY
+};
 
 typedef struct DrawEffectParamView {
     unsigned char pad000[0xCC];
@@ -232,7 +269,6 @@ extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
 extern CameraView g_drawEffectCamera;
 
-extern const char *g_mutekiStarJointNames[3];
 
 extern int Rand_RangeIntMax(int max);
 
@@ -256,7 +292,7 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
     return 1;
 }
 
-extern const float KartFxExhaustRay_rodata_80329E20[255];
+extern const float g_kartFxSpeedCurves[255];
 
 extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
 
@@ -264,7 +300,6 @@ extern void VfxSlot_SetUVScroll(void *slot, float u, float v);
 
 extern float KartCharacterParam_GetFxSizeFactor(void *driver);
 
-extern Vec DrawEffect_Cb_KartItemStatus_Bind0C_data_8041A2B0[11];
 
 extern int Rand_RangeInt(int lo, int hi);
 
@@ -285,7 +320,7 @@ static inline void SetPosV(void *slot, Vec v) { VfxSlot_SetPositionFromVec(slot,
 
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 
-extern const PhaseTable DrawEffect_Cb_KartWheel_DualSpawn_rodata_8032A6D4;
+extern const PhaseTable g_wheelSpawnPhases;
 
 extern void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
 
@@ -407,7 +442,7 @@ static inline void FreeBoostChildren(DrawEffectLinks *payload) {
     }
 }
 
-extern const float KartFx_FlashOrbitTick_rodata_8032A5B0[43];
+extern const float g_flashOrbitParams[43];
 
 static inline void Timers(DrawEffect *effect) {
     if (effect->timers[0] != 0) --effect->timers[0];
@@ -447,7 +482,7 @@ void SoundMgr_StopSE_OrSpecial(int id, int handle);
 
 typedef struct DispatchFlames { unsigned char side[2]; } DispatchFlames;
 
-extern const DispatchFlames lbl_806DCF30;
+extern const DispatchFlames g_noDispatchFlames;
 
 extern void KartFx_HornBlastTick(DrawEffect *effect);
 
@@ -494,7 +529,7 @@ static inline unsigned char Flag(ItemEffectBus *motion, unsigned long long mask)
     return result;
 }
 
-extern const ChargePlacement KartFx_BoostChargeIconTick_rodata_8032A4A8[11];
+extern const ChargePlacement g_boostChargePlacements[11];
 
 extern void VfxSlot_SetAnimFrame(void *slot, float frame);
 
@@ -543,7 +578,6 @@ extern int g_gameMode;
 
 extern int g_cupId;
 
-extern const Vec EffectVfx10_KartTrail_Tick_data_8041A274;
 
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 
@@ -559,9 +593,8 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 
 /* ---- KartFx_BoostExhaustRayTick (0x800BD1BC): boost exhaust ray ---- */
 
-extern RayColors KartFx_BoostExhaustRayTick_data_8041A280[2];
 
-signed char KartFx_BoostExhaustRayTick_bss_806D14B8;
+signed char g_boostRayColorsInit;
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float m[4][4]);
 
@@ -659,7 +692,7 @@ static inline int KartTrail_GetCharacter(KartDriver *driver)
     return character;
 }
 
-extern const Vec EffectVfx9_DriftSpark_Tick_rodata_8032A348;
+extern const Vec g_driftSparkColor;
 
 extern float Vec3_ToPitch(const Vec *v);
 
@@ -729,7 +762,6 @@ extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #endif
 
-extern FlameCurve EffectVfx29_30_Item4SubFlame_Tick_data_8041A224[];
 
 /* A two-row window: the value row is five floats after the key row. */
 static inline void FlameCurve_Segment(float (*k)[5], float t, float *out)
@@ -902,7 +934,7 @@ static inline void Chain_RebuildHead(DrawEffect *self, float matrix[4][4], Vec e
     Chain_UpdateEnds(self, ends, &ends[1]);
 }
 
-extern const Vec EffectVfx6D_KartSmokeSpark_Tick_rodata_8032A3F4; /* {0, 0, -10} */
+extern const Vec g_smokeSparkOffset; /* {0, 0, -10} */
 
 /* KartFx_DispatchGroupE_StateByte: the kart effect controller (KartFxState)
  * spawns the smoke, chain indicator, boost spark, star and drift effects for
@@ -984,13 +1016,12 @@ typedef struct HornBlastExt {
     float timer;
 } HornBlastExt;
 
-extern HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3];
 
 extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
 extern float Vec3_PitchTo(const Vec *from, const Vec *to);
 
-extern const float EffectVfx72_ItemStarAura_Tick_rodata_8032A21C[];
+extern const float g_starAuraCharScales[];
 
 static inline float ItemStarAura_GetPitch(KartDriver *driver)
 {
@@ -1289,7 +1320,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
         GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
         self->param[0] = Rand_RangeFloat(0.8f, 1.2f);
         character = ItemStarAura_GetCharacter(self->driver);
-        self->param[1] = character < 0 ? 1.0f : EffectVfx72_ItemStarAura_Tick_rodata_8032A21C[character];
+        self->param[1] = character < 0 ? 1.0f : g_starAuraCharScales[character];
         self->scale = self->param[0] * self->param[1];
         if (self->flags[0]) {
             self->param[0] *= 1.5f;
@@ -1550,7 +1581,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
  */
 
 void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
-    const RingResources *resources = (const RingResources *)KartFxExhaustRay_rodata_80329E20;
+    const RingResources *resources = (const RingResources *)g_kartFxSpeedCurves;
     Vec position;
     RingColor color;
     RingAngles angles;
@@ -2007,7 +2038,7 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
 
     if (self->driver != 0) {
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
-        off = EffectVfx6D_KartSmokeSpark_Tick_rodata_8032A3F4;
+        off = g_smokeSparkOffset;
         Mtx44_TransformVec3(&kartPos, root, &off);
     }
 
@@ -2173,7 +2204,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (idx < 0) {
             c->color = 2;
         } else {
-            c->color = (int)EffectItemChainIndicator_Tick_rodata_8032A36C.scales[idx];
+            c->color = (int)g_chainIndicatorParams.scales[idx];
         }
         self->state++;
     }
@@ -2371,7 +2402,7 @@ void EffectVfx29_30_Item4SubFlame_Tick(DrawEffect *self)
         float height;
         int idx = self->variant;
 
-        height = FlameCurve_Evaluate(EffectVfx29_30_Item4SubFlame_Tick_data_8041A224 + idx, self->param[0]);
+        height = FlameCurve_Evaluate(g_subFlameCurves + idx, self->param[0]);
 
         height /= 100.0f;
         if (!height) {
@@ -2811,9 +2842,9 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
             self->flags[0] = 0;
         }
         if (DriftSpark_GetCharacter(self->driver) >= 0) {
-            self->slot.color.x = EffectVfx9_DriftSpark_Tick_rodata_8032A348.x;
-            self->slot.color.y = EffectVfx9_DriftSpark_Tick_rodata_8032A348.y;
-            self->slot.color.z = EffectVfx9_DriftSpark_Tick_rodata_8032A348.z;
+            self->slot.color.x = g_driftSparkColor.x;
+            self->slot.color.y = g_driftSparkColor.y;
+            self->slot.color.z = g_driftSparkColor.z;
         }
         self->param[0] = 0.0f;
         self->param[1] = 0.5f * self->scale + 0.5f;
@@ -2908,7 +2939,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         self->param[0] = 0.0f;
         self->param[1] = 0.0f;
         if (KartTrail_GetCharacter(self->driver) >= 0) {
-            const Vec *color = &EffectVfx9_DriftSpark_Tick_rodata_8032A348;
+            const Vec *color = &g_driftSparkColor;
             self->slot.color.x = color->x;
             self->slot.color.y = color->y;
             self->slot.color.z = color->z;
@@ -2916,7 +2947,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         self->state++;
         self->flags[0] = 0;
         character = KartTrail_GetCharacter(self->driver);
-        self->param[2] = character < 0 ? 1.0f : lbl_8032A294[character];
+        self->param[2] = character < 0 ? 1.0f : g_kartTrailCharScales[character];
     }
     case 1:
         break;
@@ -2964,7 +2995,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
 
     self->scale = 1.5f * self->param[2];
     if (self->slot.visible) {
-        off = lbl_8032A418;
+        off = g_kartTrailOffset;
         off.z = -8.0f * self->param[2];
         Matrix4_Copy(m, root);
         Matrix4_Identity(t);
@@ -3001,7 +3032,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     if (effect->variant != 0) {
         Mtx_TransposeToMtx44(offsetMatrix, KartDriver_GetKartRootMtx(effect->driver));
         Mtx44_GetTranslation_ColMajor(&translation, offsetMatrix);
-        offset = lbl_8032A424;
+        offset = g_boostRayOffset;
         Mtx44_TransformVec3_ByValue(&offset, offsetMatrix, offset);
         Vec3_Subtract_DestFirst(&offset, &offset, &translation);
         Vec3_Add_DestFirst(&center, &center, &offset);
@@ -3020,7 +3051,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
         Vec3_Copy(&effect->pos, &center);
         effect->param[1] = 0.0f;
         character = CharacterIndex((KartDriver *)effect->driver);
-        effect->param[2] = character < 0 ? 1.0f : lbl_8032A2D0[character];
+        effect->param[2] = character < 0 ? 1.0f : g_boostRayCharScales[character];
         Vec3_Copy(&effect->offset, &center);
         if (CharacterIndex((KartDriver *)effect->driver) >= 0) effect->flags[0] = 1;
         else effect->flags[0] = 0;
@@ -3052,12 +3083,12 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     if (effect->variant == 0) effect->slot.alpha = opacity;
     else effect->slot.alpha = opacity;
     effect->slot.alpha *= effect->param[0];
-    if (!KartFx_BoostExhaustRayTick_bss_806D14B8) {
-        KartFx_BoostExhaustRayTick_data_8041A280[1].entries[0] = lbl_8032A354.entries[0];
-        KartFx_BoostExhaustRayTick_data_8041A280[1].entries[1] = lbl_8032A354.entries[1];
-        KartFx_BoostExhaustRayTick_bss_806D14B8 = 1;
+    if (!g_boostRayColorsInit) {
+        g_boostRayColors[1].entries[0] = g_boostRayBaseColors.entries[0];
+        g_boostRayColors[1].entries[1] = g_boostRayBaseColors.entries[1];
+        g_boostRayColorsInit = 1;
     }
-    colors = &KartFx_BoostExhaustRayTick_data_8041A280[effect->flags[0]];
+    colors = &g_boostRayColors[effect->flags[0]];
     Vec3_Lerp(&effect->slot.color, colors->entries[1], colors->entries[0], effect->param[1]);
     if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
     else effect->slot.visible = 1;
@@ -3247,7 +3278,7 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     Vec3_Scale(distance, &offset, &offset);
     Vec3_Add_DestFirst(&e->pos,&world,&offset);
     character=BurnCharacter(e->driver);
-    factor=character<0 ? 1.0f : KartFx_BurnoutChargeTick_rodata_8032A30C[character];
+    factor=character<0 ? 1.0f : g_burnoutChargeFactors[character];
     scale=1.3f*KartCharacterParam_GetFxSizeFactor(e->driver);
     scale=e->param[0]*scale;
     scale=scale*factor;
@@ -3326,8 +3357,8 @@ void KartFx_BoostChargeIconTick(DrawEffect *effect) {
         case 9: effect->flags[0] = 9; break;
         case 10: effect->flags[0] = 10; break;
         }
-        Vec3_Copy(&effect->offset, &KartFx_BoostChargeIconTick_rodata_8032A4A8[effect->flags[0]].offset);
-        Vec3_Copy(&effect->origin, &KartFx_BoostChargeIconTick_rodata_8032A4A8[effect->flags[0]].scale);
+        Vec3_Copy(&effect->offset, &g_boostChargePlacements[effect->flags[0]].offset);
+        Vec3_Copy(&effect->origin, &g_boostChargePlacements[effect->flags[0]].scale);
         ++effect->state;
         break;
     case 1: break;
@@ -3385,7 +3416,7 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
                 effect->scale * Rand_RangeFloat(0.8f, 1.2f),
                 effect->scale, effect->scale);
         }
-        Vec3_Copy(&effect->slot.color, &KartFx_DriftSparkParticleTick_rodata_8032A430[Rand_RangeIntMax(31) % 7]);
+        Vec3_Copy(&effect->slot.color, &g_driftSparkColors[Rand_RangeIntMax(31) % 7]);
         ++effect->state;
     case 1:
         effect->slot.alpha += 0.2f * effect->param[0];
@@ -3457,7 +3488,7 @@ void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *mot
     }
     if (payload->landDelay) --payload->landDelay;
     if (enabled) {
-        DispatchFlames flames = lbl_806DCF30;
+        DispatchFlames flames = g_noDispatchFlames;
         if ((motion->mask & 0x20ULL) != 0) {
             switch (motion->actionMode) {
             case 0: flames.side[0] = 1; flames.side[1] = 1; break;
@@ -3724,7 +3755,7 @@ void KartFx_FlashOrbitTick(DrawEffect *effect) {
     case 0:
         VfxSlot_BindResourceEx(&effect->slot, 0x4C, 0);
         effect->param[0] = 0.0f;
-        effect->offset.x = 2.0f * KartFx_FlashOrbitTick_rodata_8032A5B0[effect->variant]
+        effect->offset.x = 2.0f * g_flashOrbitParams[effect->variant]
             + Rand_RangeFloat((-1.0f), 1.0f);
         effect->offset.y = Rand_RangeFloat((-1.0f), 1.0f) - 3.0f;
         effect->offset.z = 0.1f * Rand_RangeFloat((-1.0f), 1.0f);
@@ -3883,7 +3914,7 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
 }
 
 void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
-    const BoostResources *resources = (const BoostResources *)KartFxExhaustRay_rodata_80329E20;
+    const BoostResources *resources = (const BoostResources *)g_kartFxSpeedCurves;
     int childIndex;
     DrawEffectLinks *payload = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
@@ -4189,7 +4220,7 @@ void KartFx_DustStreamerSpawnerTick(DrawEffect *effect)
 
 void KartFx_DustStreamerPieceTick(DrawEffect *effect)
 {
-    DustPositions positions = *(const DustPositions *)KartFx_DustStreamerPieceTick_rodata_8032A65C;
+    DustPositions positions = *(const DustPositions *)g_dustStreamerPositions;
     Vec transformed;
     float scale;
     switch (effect->state) {
@@ -4287,7 +4318,7 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
 }
 
 void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
-    const Slot60Colors *resources = (const Slot60Colors *)KartFxExhaustRay_rodata_80329E20;
+    const Slot60Colors *resources = (const Slot60Colors *)g_kartFxSpeedCurves;
     KartState *s = ((KartFxKart *)e->driver)->state;
     int red = 0;
     int green;
@@ -4539,7 +4570,7 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
             } else {
                 Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(d->driver, 3));
             }
-            offs = DrawEffect_Cb_KartWheel_DualSpawn_rodata_8032A6D4;
+            offs = g_wheelSpawnPhases;
             k = 0.8f * ((1.0f + sinf(BuildOrientationFromYaw(d->angle + offs.v[i]))) / 2.0f) + 0.2f;
             if (self->slot.visible) {
                 local = wheel;
@@ -4869,8 +4900,8 @@ void DrawEffect_Cb_KartItemStatus_Bind0C(DrawEffect *self)
     }
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
     Matrix4_Identity(scale);
-    Mtx44_Scale_PerAxis(scale, scale, DrawEffect_Cb_KartItemStatus_Bind0C_data_8041A2B0[self->variant].x, DrawEffect_Cb_KartItemStatus_Bind0C_data_8041A2B0[self->variant].y,
-                        DrawEffect_Cb_KartItemStatus_Bind0C_data_8041A2B0[self->variant].z);
+    Mtx44_Scale_PerAxis(scale, scale, g_itemStatusScales[self->variant].x, g_itemStatusScales[self->variant].y,
+                        g_itemStatusScales[self->variant].z);
     Matrix4_Multiply(root, scale, root);
     DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, root);
     Mtx44_GetTranslation_RowMajor(&self->pos, self->slot.mtx);
@@ -4995,7 +5026,7 @@ void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
 
 void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
 {
-    unsigned char *tbl = (unsigned char *)KartFxExhaustRay_rodata_80329E20;
+    unsigned char *tbl = (unsigned char *)g_kartFxSpeedCurves;
 
     switch (self->state) {
     case 0:

@@ -32,7 +32,105 @@
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
 #include "game/speed_curves.h"
-const unsigned char ParticleBurst_Draw_rodata_803292B4[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
+
+#include "game/types/AnimEntry.h"
+
+/* .data: the carrot offsets per character, the two AnimState descriptions
+ * of TwinSpriteOverlay and the chara pop joint names. */
+extern const char lbl_803294EC[];
+extern const char lbl_80329500[];
+extern const char lbl_80329514[];
+extern const char lbl_80329528[];
+extern const char lbl_8032953C[];
+extern const char lbl_80329550[];
+extern const char lbl_80329564[];
+extern const char lbl_80329578[];
+extern const char lbl_8032958C[];
+extern const char lbl_803295A0[];
+extern const char lbl_803295B4[];
+extern const char lbl_803295C8[];
+extern const char lbl_803295DC[];
+extern const char data_80419FB8_rodata_803295F0[];
+Vec g_carrotEffectOffsets[13] = {
+    { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 4.5f, 0.0f },
+    { 0.0f, 2.0f, 0.0f },
+    { 0.0f, 2.5f, 0.0f },
+    { 0.0f, 1.0f, 0.0f },
+    { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 1.5f, 0.0f },
+    { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 4.0f, 0.0f },
+    { 0.0f, 4.0f, 0.0f },
+    { 0.0f, 2.0f, 0.0f },
+    { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 1.7f, -1.0f }
+};
+/* element type read off the values (all small integers), not from code */
+int g_twinOverlayAnimA_track0[5] = {
+    0, 2, 150, 210, -1
+};
+float g_twinOverlayAnimA_track8[4] = {
+    1.0f, 1.4f, 1.4f, 1.4f
+};
+float g_twinOverlayAnimA_track9[4] = {
+    1.0f, 1.4f, 2.4f, 2.4f
+};
+float g_twinOverlayAnimA_track11[4] = {
+    1.0f, 1.0f, 1.0f, 0.0f
+};
+AnimEntry g_twinOverlayAnimA[5] = {
+    { 0, { 0, 0, 0 }, &g_twinOverlayAnimA_track0 },
+    { 8, { 0, 0, 0 }, &g_twinOverlayAnimA_track8 },
+    { 9, { 0, 0, 0 }, &g_twinOverlayAnimA_track9 },
+    { 11, { 0, 0, 0 }, &g_twinOverlayAnimA_track11 },
+    { 13, { 0, 0, 0 }, 0 }
+};
+/* element type read off the values (all small integers), not from code */
+int g_twinOverlayAnimB_track0[4] = {
+    0, 7, 210, -1
+};
+float g_twinOverlayAnimB_track8[3] = {
+    0.1f, 1.0f, 1.0f
+};
+float g_twinOverlayAnimB_track9[3] = {
+    0.1f, 1.0f, 2.0f
+};
+/* element type read off the values (all small integers), not from code */
+int g_twinOverlayAnimB_track0b[4] = {
+    0, 150, 210, -1
+};
+float g_twinOverlayAnimB_track11[3] = {
+    1.0f, 1.0f, 0.0f
+};
+AnimEntry g_twinOverlayAnimB[6] = {
+    { 0, { 0, 0, 0 }, &g_twinOverlayAnimB_track0 },
+    { 8, { 0, 0, 0 }, &g_twinOverlayAnimB_track8 },
+    { 9, { 0, 0, 0 }, &g_twinOverlayAnimB_track9 },
+    { 0, { 0, 0, 0 }, &g_twinOverlayAnimB_track0b },
+    { 11, { 0, 0, 0 }, &g_twinOverlayAnimB_track11 },
+    { 13, { 0, 0, 0 }, 0 }
+};
+const char *g_charaPopJointNames[15] = {
+    lbl_803294EC,
+    lbl_80329500,
+    lbl_80329514,
+    lbl_80329528,
+    lbl_8032953C,
+    lbl_80329550,
+    lbl_80329564,
+    lbl_80329578,
+    lbl_8032958C,
+    lbl_803295A0,
+    lbl_803295B4,
+    lbl_803295C8,
+    lbl_803295DC,
+    data_80419FB8_rodata_803295F0,
+    0
+};
+
+
+const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 /* ---- VfxSpritePopup.c ---- */
 
 #pragma cplusplus on
@@ -90,7 +188,6 @@ typedef struct ItemPoolObject {
 extern ItemPoolObject *ItemObject_AllocFromPool(void (*update)(ItemPoolObject *));
 extern void CharaPop12_Update();
 extern void DrawEffect_Free(void *);
-extern const char *g_charaPopJointNames[14];
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -174,8 +271,6 @@ extern void DrawEffect_NoopUpdate(void);
 extern void *g_courseScene3D;
 extern void *g_drawManager;
 extern CameraView g_drawEffectCamera;
-extern unsigned char TwinSpriteOverlay_Update_data_8041A0E0[];
-extern unsigned char TwinSpriteOverlay_Update_data_8041A14C[];
 extern int Rand_RangeInt(int lo, int hi);
 /* ---- KartBurstShard_SpawnSet.c ---- */
 typedef struct ShardAngles { float a[6]; } ShardAngles;
@@ -201,7 +296,6 @@ typedef struct CarrotItemEffect {
     unsigned char pad100[0x188 - 0x100];
     KartDriver *driver;         /* 0x188 */
 } CarrotItemEffect;
-extern Vec CarrotItemEffect_Update_data_8041A000[];
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float frame);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int n, int visible);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
@@ -525,8 +619,8 @@ static inline float cosf(float x)
 {
     return (float)cos(x);
 }
-extern unsigned int RisingTextSprite_Update_data_806CF2F8; /* boost frames */
-extern float RisingTextSprite_Update_data_806CF2FC;        /* -25.0 start velocity */
+extern unsigned int g_risingTextDuration; /* boost frames */
+extern float g_risingTextVelocityY;        /* -25.0 start velocity */
 extern float RisingTextSprite_Update_data_806CF300;        /* 2.0 boost accel */
 extern float RisingTextSprite_Update_data_806CF304;        /* 0.4 accel */
 extern float RisingTextSprite_Update_data_806CF308;        /* 1.5 boost growth */
@@ -699,9 +793,9 @@ void RisingTextSprite_Update(ItemObject *self)
         self->sprite.flags = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         GetSpawnPosition(&self->position, 320.0f, 240.0f, 0.0f);
-        self->velocity.y = RisingTextSprite_Update_data_806CF2FC;
+        self->velocity.y = g_risingTextVelocityY;
         self->scale = 0.0f;
-        (w->timers[0]) = RisingTextSprite_Update_data_806CF2F8;
+        (w->timers[0]) = g_risingTextDuration;
         self->state = 1;
     case 1:
         if ((w->timers[0]) != 0) {
@@ -859,7 +953,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
             x = 0.0021f * (p->x - 320.0f);
             y = (-0.0021f) * (p->y - 240.0f);
             z = p->z - 1.0f;
-            c = ((const unsigned char (*)[3])ParticleBurst_Draw_rodata_803292B4)[i % 6];
+            c = ((const unsigned char (*)[3])g_particleBurstColors)[i % 6];
             r = c[0];
             g = c[1];
             b = c[2];
@@ -930,7 +1024,7 @@ void TripleBladeRing_Update(TripleBladeRing *self)
  * Per-frame pose setter: copies the kart world matrix into self->mtx,
  * stores the yaw, derives the world position, and advances the master
  * phase + sin phase + 3 staggered per-arm blade phases (wrap-normalize
- * against sdata2 limits, staggers from rodata (*(TBRVec3 *)TripleBladeRing_SetWorldYaw_rodata_803292D4)).
+ * against sdata2 limits, staggers from rodata (*(TBRVec3 *)g_tripleBladeRingStagger)).
  *
  * The constants are read directly (no named locals) and the function is
  * built with opt_common_subs off: the target's FPR homes come from the
@@ -1580,7 +1674,7 @@ void CarrotItemEffect_Update(CarrotItemEffect *self)
         Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->driver, 15));
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
-        Mtx44_Translate_ByValue__CarrotItemEffect_Update(m, m, CarrotItemEffect_Update_data_8041A000[KartCharacterParam_GetIdentityIndex(self->driver)]);
+        Mtx44_Translate_ByValue__CarrotItemEffect_Update(m, m, g_carrotEffectOffsets[KartCharacterParam_GetIdentityIndex(self->driver)]);
         Matrix4_Multiply(m, m, joint);
         DbgScene_CopyMatrix3x4Transpose(self->mtx, m);
         Mtx44_GetTranslation_RowMajor(&self->pos, self->mtx);
@@ -1600,7 +1694,7 @@ void CarrotItemEffect_Update(CarrotItemEffect *self)
     }
 }
 
-const ShardAngles KartBurstShard_SpawnSet_rodata_80329474 = {
+const ShardAngles g_burstShardAngles = {
     { -90.0f, -54.0f, -18.0f, 18.0f, 54.0f, 90.0f }
 };
 
@@ -1619,7 +1713,7 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     float *angle;
     int i;
 
-    angles = KartBurstShard_SpawnSet_rodata_80329474;
+    angles = g_burstShardAngles;
     Mtx_TransposeToMtx44(m, self->slot.mtx);
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(-pos.x, -pos.y, -pos.z, m, m);
@@ -1741,8 +1835,8 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
         VfxSlot_BindResource(&self->children[1]->slot, 0x94);
         self->children[0]->slot.visible = 0;
         self->children[1]->slot.visible = 0;
-        self->animations[0] = AnimStatePool_Alloc(TwinSpriteOverlay_Update_data_8041A0E0);
-        self->animations[1] = AnimStatePool_Alloc(TwinSpriteOverlay_Update_data_8041A14C);
+        self->animations[0] = AnimStatePool_Alloc(g_twinOverlayAnimA);
+        self->animations[1] = AnimStatePool_Alloc(g_twinOverlayAnimB);
         self->slot.draw = TwinSpriteOverlay_AddDraw;
         self->slot.drawArg = self;
         self->flags[0] = 0;

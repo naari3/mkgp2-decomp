@@ -10,5 +10,5 @@
 #include "game/types/DbgParticle.h"
 
 extern "C" {
-Particle DbgScene_bss_80618C68[500];
+Particle g_dbgParticles[500];
 }

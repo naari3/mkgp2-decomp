@@ -14,7 +14,7 @@
 
 /* NokoNoko's .rodata: the path the walkers follow, the three behaviour
  * tables (one row per step, state -1 ends a table) and the model files. */
-const Vec NokoNoko_InitEntity_rodata_80377450[21] = {
+const Vec kNokoNokoPath[21] = {
     { 0.0f, 0.0f, 0.0f },
     { 1.493047f, 0.0f, -242.65889f },
     { 4.056378f, 0.0f, -601.4776f },
@@ -37,17 +37,18 @@ const Vec NokoNoko_InitEntity_rodata_80377450[21] = {
     { -16.69406f, 0.0f, 1000.6227f },
     { -6.274629f, 0.0f, 512.3508f }
 };
-const NokoKind NokoNoko_rodata_8037754C[3] = {
+/* Rows: state, model, frames, speed, turn per frame. */
+const NokoKind kNokoKindsCircle[3] = {
     { 3, 2, 600, 0.4f, 0.010471974f },
     { 3, 2, 600, 0.4f, -0.010471974f },
     { -1, 0, 0, 0.0f, 0.0f }
 };
-const NokoKind NokoNoko_rodata_80377588[3] = {
+const NokoKind kNokoKindsWalkTurn[3] = {
     { 2, 1, 300, 0.2f, 0.0f },
     { 1, 1, 120, 0.0f, 0.026179934f },
     { -1, 0, 0, 0.0f, 0.0f }
 };
-const NokoKind NokoNoko_rodata_803775C4[4] = {
+const NokoKind kNokoKindsRunPauseTurn[4] = {
     { 3, 2, 300, 0.4f, 0.0f },
     { 0, 0, 120, 0.0f, 0.0f },
     { 1, 1, 120, 0.0f, 0.026179934f },
@@ -74,7 +75,7 @@ SpawnRow g_nokoNokoSpawnTable[16] = {
     { 0.0f, 0.0f, 0.0f, 2 }
 };
 const NokoKind *g_nokoNokoKindTables[3] = {
-    NokoNoko_rodata_8037754C, NokoNoko_rodata_80377588, NokoNoko_rodata_803775C4
+    kNokoKindsCircle, kNokoKindsWalkTurn, kNokoKindsRunPauseTurn
 };
 const char *g_nokoNokoAnimFiles[5] = {
     "nokonoko_tamb.dat", "nokonoko_work.dat", "nokonoko_run.dat", "nokonoko_damage.dat", 0
@@ -96,10 +97,6 @@ unsigned char g_nokonokoEnable;
 int g_nokonokoRandIndex;
 NokoNoko *g_nokonokoHead;
 
-/* Zero quads NokoNoko_Update copies into its probe segments (the tail of
- * the unit's .rodata). */
-const Quad NokoNoko_Update_rodata_80377664 = { 0 };
-const Quad NokoNoko_Update_rodata_80377694 = { 0 };
 extern float LookupSin(float a);
 extern float LookupCos(float a);
 extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
@@ -166,8 +163,6 @@ static void NokoNoko_Draw(NokoNoko *n) {
 }
 
 void NokoNoko_Update(NokoNoko *self) {
-    Quad from;
-    Quad to;
     Vec d;
     Vec fwd;
     Vec normal;
@@ -254,7 +249,8 @@ void NokoNoko_Update(NokoNoko *self) {
             self->model = -1;
         }
     }
-    from = NokoNoko_Update_rodata_80377664;
+    {
+    Quad from = { 0 };
     from.v[0].x = 8.5f + x0;
     from.v[0].y = y0;
     from.v[0].z = z0;
@@ -267,7 +263,8 @@ void NokoNoko_Update(NokoNoko *self) {
     from.v[3].x = x0;
     from.v[3].y = y0;
     from.v[3].z = z0 - 8.5f;
-    to = NokoNoko_Update_rodata_80377694;
+    {
+    Quad to = { 0 };
     to.v[0].x = 8.5f + self->pos.x;
     to.v[0].y = self->pos.y;
     to.v[0].z = self->pos.z;
@@ -291,6 +288,8 @@ void NokoNoko_Update(NokoNoko *self) {
             }
             hitWall = 1;
         }
+    }
+    }
     }
     if (hitWall && self->state < 4) {
         NokoNoko_TurnBack(self);
@@ -375,21 +374,21 @@ NokoNoko *NokoNoko_InitEntity(NokoNoko *self, Vec *pos) {
     self->radius = g_nokoNokoKindTables[self->kindTable][self->kindIndex].radius;
     self->frame = 0.0f;
     for (i = 0; i < 21; i++) {
-        Vec3_Subtract(NokoNoko_InitEntity_rodata_80377450, &self->pos, &d);
+        Vec3_Subtract(kNokoNokoPath, &self->pos, &d);
         dist = PSVECSquareMag(&d);
         if ((int)i == 0 || dist < bestDist) {
             best = i;
             bestDist = dist;
         }
     }
-    nearest.x = NokoNoko_InitEntity_rodata_80377450[best].x;
-    nearest.y = NokoNoko_InitEntity_rodata_80377450[best].y;
-    nearest.z = NokoNoko_InitEntity_rodata_80377450[best].z;
+    nearest.x = kNokoNokoPath[best].x;
+    nearest.y = kNokoNokoPath[best].y;
+    nearest.z = kNokoNokoPath[best].z;
     next = best + 1;
     if (next == 21) {
         next = 0;
     }
-    Vec3_Subtract(&NokoNoko_InitEntity_rodata_80377450[next], &NokoNoko_InitEntity_rodata_80377450[best], &d);
+    Vec3_Subtract(&kNokoNokoPath[next], &kNokoNokoPath[best], &d);
     Vec3_Normalize(&d, &d);
     Vec3_Subtract(&self->pos, &nearest, &rel);
     t = Vec3_Dot(&rel, &d);

@@ -1249,13 +1249,11 @@ game/AnimState.c:
 	.sdata2     start:0x806D4FC8 end:0x806D4FD8
 	.sbss2      start:0x806DCF18 end:0x806DCF30
 
-game/autodata/data_80419FB8.c:
-	.data       start:0x80419FB8 end:0x8041A340
-
 game/DrawEffectPool.cpp:
 	extab       start:0x8000A4B0 end:0x8000A528
 	extabindex  start:0x80022934 end:0x800229A0
 	.text       start:0x800AF4F8 end:0x800AFDB4
+	.data       start:0x80419FB8 end:0x8041A000
 	.sdata2     start:0x806D4FD8 end:0x806D4FF8
 
 game/VfxSlot.c:
@@ -1276,6 +1274,7 @@ game/DrawEffectSpriteFx.c:
 	extabindex  start:0x80022A6C end:0x80022C04
 	.text       start:0x800B0654 end:0x800B4C28
 	.rodata     start:0x80328EB8 end:0x80329908
+	.data       start:0x8041A000 end:0x8041A1B8
 	.sbss       start:0x806D14B0 end:0x806D14B8
 	.sdata2     start:0x806D5018 end:0x806D5168
 
@@ -1291,7 +1290,7 @@ game/DrawEffectKartFx.c:
 	extabindex  start:0x80022C1C end:0x80022F1C
 	.text       start:0x800B510C end:0x800C27D4
 	.rodata     start:0x80329E20 end:0x8032A730
-	.data       start:0x8041A340 end:0x8041A398
+	.data       start:0x8041A1B8 end:0x8041A398
 	.sbss       start:0x806D14B8 end:0x806D14C0
 	.sdata2     start:0x806D51A0 end:0x806D51BC
 
@@ -1485,7 +1484,7 @@ game/ItemObject_Tick_Kind2c_Horn.c:
 	.sdata2     start:0x806D5CB8 end:0x806D5CD0
 
 game/autodata/sdata2_806D5CD0.c:
-	.sdata2     start:0x806D5CD0 end:0x806D6060
+	.sdata2     start:0x806D5CD0 end:0x806D5DE0
 
 game/ItemObject_ChainShellPair.c:
 	extab       start:0x8000B56C end:0x8000B584
@@ -1513,12 +1512,17 @@ game/TaruItem.c:
 	extabindex  start:0x80023DBC end:0x80023DE0
 	.text       start:0x800E9E94 end:0x800EADB4
 	.data       start:0x80421598 end:0x804215C0
+	.sdata2     start:0x806D5DE0 end:0x806D5E28
 
 game/EggItem.c:
 	extab       start:0x8000B5DC end:0x8000B5F4
 	extabindex  start:0x80023DE0 end:0x80023E04
 	.text       start:0x800EADB4 end:0x800EBC00
 	.data       start:0x804215C0 end:0x804215E8
+	.sdata2     start:0x806D5E28 end:0x806D5E78
+
+game/autodata/sdata2_806D5E78.c:
+	.sdata2     start:0x806D5E78 end:0x806D5ED0
 
 game/MukadeItem.c:
 	extab       start:0x8000B5F4 end:0x8000B60C
@@ -1531,6 +1535,10 @@ game/ItemObject_Dossun.c:
 	extabindex  start:0x80023E28 end:0x80023E4C
 	.text       start:0x800ED010 end:0x800EE120
 	.data       start:0x80421610 end:0x80421638
+	.sdata2     start:0x806D5ED0 end:0x806D5F18
+
+game/autodata/sdata2_806D5F18.c:
+	.sdata2     start:0x806D5F18 end:0x806D6060
 
 game/ItemObject_OnchiSpeaker.c:
 	extab       start:0x8000B624 end:0x8000B644
@@ -3103,9 +3111,6 @@ game/clSpriteViewer.cpp:
 game/autodata/sdata2_806DA080.c:
 	.sdata2     start:0x806DA080 end:0x806DA200
 
-game/autodata/data_8049B608.c:
-	.data       start:0x8049B608 end:0x8049BB30
-
 game/PlayerData_FromLegacyCard.cpp:
 	extab       start:0x800152BC end:0x800152C4
 	extabindex  start:0x80028094 end:0x800280A0
@@ -3129,10 +3134,8 @@ game/PlayerData.c:
 	extab       start:0x80015314 end:0x80015334
 	extabindex  start:0x80028100 end:0x80028130
 	.text       start:0x801D67F4 end:0x801D7920
-	.rodata     start:0x8039D8C0 end:0x8039D9A4
-
-game/autodata/rodata_8039D9A4.c:
-	.rodata     start:0x8039D9A4 end:0x8039E508
+	.rodata     start:0x8039D8C0 end:0x8039E508
+	.data       start:0x8049B608 end:0x8049BB30
 
 game/clFlowKart_Init.c:
 	extab       start:0x80015334 end:0x80015474
@@ -4334,13 +4337,13 @@ game/KartAlertPanel.cpp:
 	extab       start:0x8001EBD4 end:0x8001EC90
 	extabindex  start:0x8002B838 end:0x8002B874
 	.text       start:0x802506F8 end:0x80250F34
-	.rodata     start:0x803F0AD8 end:0x803F1020
+	.rodata     start:0x803F0AD8 end:0x803F1048
 	.data       start:0x804EF0C8 end:0x804EF140
 	.sdata      start:0x806D09E8 end:0x806D09F0
 	.sdata2     start:0x806DC0A8 end:0x806DC0F8
 
-game/autodata/rodata_803F1020.c:
-	.rodata     start:0x803F1020 end:0x803F1070
+game/autodata/rodata_803F1048.c:
+	.rodata     start:0x803F1048 end:0x803F1070
 
 game/RacePopups.cpp:
 	extab       start:0x8001EC90 end:0x8001EE38

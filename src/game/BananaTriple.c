@@ -11,38 +11,38 @@ static const Vec sHeldOffset = { -1.5f, 2.0f, 0.0f };
 static const Vec sHeldRotation = { 0.0f, -1.7453289f, -1.7453289f };
 static const Vec sHeldOffsetKind34 = { -2.0f, 1.0f, 0.0f };
 static const Vec sHeldRotationKind34 = { -2.356194f, 0.0f, -1.570796f };
-const char lbl_8032F41C[] = "it_a_01_banana_banana_atari_joint";
-const Vec3 TaruItem_Tick_HeldAndHoming_25_rodata_8032F440[1] = {
+const char g_bananaHitJointName[] = "it_a_01_banana_banana_atari_joint";
+const Vec3 g_taruHeldOffset[1] = {
     { 1.0f, 1.5f, 0.0f }
 };
-const Vec3 TaruItem_Tick_HeldAndHoming_25_rodata_8032F44C[1] = {
+const Vec3 g_taruHeldRotation[1] = {
     { 0.0f, -0.785398f, 0.0f }
 };
-const char lbl_8032F458[] = "item_taru_joint";
-const char lbl_8032F468[] = "item_hahen_taru_joint";
-const char lbl_8032F480[] = "item_goro_egg_joint";
-const char lbl_8032F494[] = "item_goro_egg_hahen_joint";
-const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4B0[1] = {
+const char g_taruJointName[] = "item_taru_joint";
+const char g_taruShardJointName[] = "item_hahen_taru_joint";
+const char g_goroEggJointName[] = "item_goro_egg_joint";
+const char g_goroEggShardJointName[] = "item_goro_egg_hahen_joint";
+const Vec3 g_mukadeBindOffset[1] = {
     { 0.0f, 0.0f, -0.8f }
 };
-const Vec3 MukadeItem_TickHeldOrSnake_3839_rodata_8032F4BC[1] = {
+const Vec3 g_mukadeBindRotation[1] = {
     { 1.9198618f, 0.0f, 0.0f }
 };
 /* Mukade: how far above the head joint it rides, by character (11 used). */
-const float MukadeItem_Tick_HeldAndHoming_3839_rodata_8032F4C8[12] = {
+const float g_mukadeHeadHeights[12] = {
     2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f, 3.0f, 3.0f, 1.0f, 0.0f
 };
-const Vec3 OnchiSpeaker_State2_Active_rodata_8032F4F8[1] = {
+const Vec3 g_onchiSpeakerKartOffset[1] = {
     { 0.0f, 20.0f, 15.0f }
 };
-const char lbl_8032F504[] = "item_speaker2_joint";
-const Vec Enraku_State1_Held_rodata_8032F518[1] = {
+const char g_onchiSpeakerJointName[] = "item_speaker2_joint";
+const Vec g_enrakuHeldOffset[1] = {
     { 0.0f, 1.0f, 0.0f }
 };
-const Vec Enraku_State1_Held_rodata_8032F524[1] = {
+const Vec g_enrakuHeldRotation[1] = {
     { 0.0f, 0.0f, -1.570796f }
 };
-const char lbl_8032F530[] = "enmaku_effect_joint";
+const char g_enrakuEffectJointName[] = "enmaku_effect_joint";
 extern void *KartDriver_GetKartRootMtx(void *);
 extern void Mtx44_GetTranslation_RowMajor(Vec3 *, void *);
 extern void Item_PrepareHitRebound(Item *, Vec3 *, Vec3 *, unsigned int *);
@@ -709,7 +709,7 @@ void BananaTriple_Dispatch_32to36(Item *item)
     }
     SpriteSlot_TickAnim(item->sprite);
     if (item->id == 0x33) {
-        JointByName_GetWorldPosition(&position, item->sprite, (char *)lbl_8032F41C);
+        JointByName_GetWorldPosition(&position, item->sprite, (char *)g_bananaHitJointName);
         /* This dispatcher consumes the visibility flag as a signed byte. */
         if (*(signed char *)&item->visible) Effect_SparkSpray_PlaceChildren(state->effect, position, 1.5f * item->param, item->scale);
         else Effect_SparkSpray_PlaceChildren(state->effect, position, 1.5f * item->param, 0.0f);

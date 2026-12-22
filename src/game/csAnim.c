@@ -27,8 +27,8 @@ typedef struct clCSAnim clCSAnim;
 /* .sdata2 0x806D7480..0x806D74A0 (owned): this flag word, the literals of
  * clCSAnim_update (1.0f, 255.0f, the int -> float conversion constant), then the
  * second flag word, defined after that function. */
-const int lbl_806D7480 = 4;
-extern const int lbl_806D7498;
+const int kCSAnimFlagDone = 4;
+extern const int kCSAnimFlagPlaying;
 /* .rodata 0x8035C678..0x8035C6B8 (owned) */
 extern const char lbl_8035C678[] = "csAnim.cpp";
 extern const char lbl_8035C684[] = "clCSAnim::update() : ACT_JUMP    not found LABEL\n";
@@ -121,7 +121,7 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
                     }
                 }
             } else if (k->type == 4) {
-                n->flags |= lbl_806D7480;
+                n->flags |= kCSAnimFlagDone;
                 px = k->x;
                 py = k->y;
                 px += x;
@@ -146,7 +146,7 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
             }
         next:;
         }
-        n->flags |= lbl_806D7480;
+        n->flags |= kCSAnimFlagDone;
         k2 = &n->keys[n->index + 1];
         t = (float)n->frame / (float)k->count;
         {
@@ -198,7 +198,7 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
 #pragma cplusplus off
 C_REGION_BEGIN
 
-const int lbl_806D7498 = 1;
+const int kCSAnimFlagPlaying = 1;
 
 void CSAnim_ResetTrack(clCSAnim *n, int id) {
     if (id < 0 || n->id == id) {
@@ -212,7 +212,7 @@ void CSAnim_ResetTrack(clCSAnim *n, int id) {
 void CSAnim_PlayTrack(clCSAnim *n, int id) {
     if ((id < 0 || n->id == id) && n->keys && !(n->flags & 1)) {
         CSAnim_Reset(n);
-        n->flags |= lbl_806D7498;
+        n->flags |= kCSAnimFlagPlaying;
     }
     if (n->next) {
         CSAnim_PlayTrack(n->next, id);

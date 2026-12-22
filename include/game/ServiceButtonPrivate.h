@@ -22,7 +22,6 @@ extern unsigned int *g_bootTimer;
 extern ServiceMode g_bootState;
 extern ServiceVI HSD_VIData;
 extern ServiceColor g_frameClearColor;
-extern char lbl_802E9568[],lbl_802E9578[];
 void *Sci2Card_Singleton_Get();
 unsigned char Sci2Card_IsIdleOrExhausted(void *);
 void *GetInputManager();

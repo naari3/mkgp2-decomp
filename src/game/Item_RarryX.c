@@ -237,8 +237,8 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern float Mtx44_GetYawOfPosZ_Padded(void *m);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern Vec lbl_80331610;
-extern Vec lbl_8033161C;
+extern Vec g_rarryXHeldOffset;
+extern Vec g_rarryXHeldRotation;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -251,8 +251,8 @@ static inline void RenderHeld(ItemObject *self)
 {
     Vec a;
     Vec b;
-    b = lbl_8033161C;
-    a = lbl_80331610;
+    b = g_rarryXHeldRotation;
+    a = g_rarryXHeldOffset;
     Item_RenderHandheldByCharacter(self, &a, &b, 2, 0.8f);
 }
 
@@ -278,8 +278,8 @@ void Item_Tick_RarryX(ItemObject *self)
             {
                 Vec a;
                 Vec b;
-                b = lbl_8033161C;
-                a = lbl_80331610;
+                b = g_rarryXHeldRotation;
+                a = g_rarryXHeldOffset;
                 Item_RenderHandheldByCharacter(self, &a, &b, 2, 0.8f);
             }
             if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {

@@ -40,14 +40,14 @@ struct MiniGameStep {
  * last element of a table is not a constant initializer in this compiler, so
  * the 24 tables below live in .data and get their last element from the
  * static initializer. */
-extern const MiniGameStep lbl_806D6E18 = { -1, -1 };
-extern const MiniGameStep lbl_806D6E20 = { -1, -1 };
-extern const MiniGameStep lbl_806D6E28 = { -1, -1 };
-extern const MiniGameStep lbl_806D6E30 = { -1, -1 };
-#define kStepEnd0 lbl_806D6E18
-#define kStepEnd1 lbl_806D6E20
-#define kStepEnd2 lbl_806D6E28
-#define kStepEnd3 lbl_806D6E30
+extern const MiniGameStep g_miniGameStepEnd0 = { -1, -1 };
+extern const MiniGameStep g_miniGameStepEnd1 = { -1, -1 };
+extern const MiniGameStep g_miniGameStepEnd2 = { -1, -1 };
+extern const MiniGameStep g_miniGameStepEnd3 = { -1, -1 };
+#define kStepEnd0 g_miniGameStepEnd0
+#define kStepEnd1 g_miniGameStepEnd1
+#define kStepEnd2 g_miniGameStepEnd2
+#define kStepEnd3 g_miniGameStepEnd3
 
 /* Defined in .data below; the coin tables point at them. */
 extern const MiniGameStep g_miniGameCoinStepsA0[];
@@ -635,7 +635,7 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
 }
 
 /* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
-const int NokoNokoChallenge_SaveResult_rodata_80355840[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
+const int g_nokoNokoResultSounds[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
 
 void NokoNokoChallenge_SaveResult(void *param_1, int param_2, unsigned int param_3) {
     int characterId = g_characterId;
@@ -647,13 +647,13 @@ void NokoNokoChallenge_SaveResult(void *param_1, int param_2, unsigned int param
         if (g_cupId == 0xe) {
             ClSound_StopGroup(g_characterId + 9);
         }
-        SoundMgr_PlaySE(NokoNokoChallenge_SaveResult_rodata_80355840[characterId][0]);
+        SoundMgr_PlaySE(g_nokoNokoResultSounds[characterId][0]);
     } else {
         WeatherSystem_OnFinish(0);
         if (g_cupId == 0xe) {
             ClSound_StopGroup(g_characterId + 9);
         }
-        SoundMgr_PlaySE(NokoNokoChallenge_SaveResult_rodata_80355840[characterId][1]);
+        SoundMgr_PlaySE(g_nokoNokoResultSounds[characterId][1]);
     }
 }
 

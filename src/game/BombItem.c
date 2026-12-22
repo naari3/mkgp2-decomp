@@ -12,7 +12,7 @@
 #include "game/DrawEffectAccess.h"
 
 extern unsigned int Effect_KartWaveGlow_Update[];
-const Vec BombItem_DropAndSpawnExplosionTick_rodata_8032FF40 = { 0.0f, 10.0f, -10.0f };
+const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 
 extern DrawEffect *DrawEffect_SpawnDirect(void *update);
 extern void *KartDriver_GetKartRootMtx(void *driver);
@@ -58,7 +58,7 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
                 blast->common.aliased = self->common.aliased;
                 blast->common.aliasKind = self->common.aliasKind;
                 Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(self->common.driver));
-                Mtx44_TransformVec3(&blast->position, m, BombItem_DropAndSpawnExplosionTick_rodata_8032FF40);
+                Mtx44_TransformVec3(&blast->position, m, g_bombBlastOffset);
                 blast->common.owner = self->common.owner;
                 blast->common.driver = self->common.driver;
             }

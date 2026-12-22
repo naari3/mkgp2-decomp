@@ -119,8 +119,8 @@ const unsigned int lbl_806D7258 = 0x3C23D70A;
 const unsigned int lbl_806D725C = 0x42800000;
 const unsigned int lbl_806D7260 = 0x3F060A92;
 const unsigned int lbl_806D7264 = 0xC2DC0000;
-const unsigned int lbl_806D7268 = 0x1;
-const unsigned int lbl_806D726C = 0x2;
+const unsigned int g_kpHeldButtonBit = 0x1;
+const unsigned int g_kpAccelButtonBit = 0x2;
 const unsigned int lbl_806D7270[2] = {
     0x3F333333, 0x0
 };

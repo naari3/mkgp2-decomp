@@ -33,7 +33,7 @@ extern char lbl_806D46C4[];
 extern char lbl_806D4748[];
 
 
-int TaMode_FrameUpdate_data_806CF198 = 3;
+int g_taGhostItemUses = 3;
 float TaMode_FrameUpdate_data_806CF19C = 1e+04f;
 const char *GameModeBase_RTTI_806CF1A0[2] = {
     (const char *)&lbl_80321FB0, 0

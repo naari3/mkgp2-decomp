@@ -669,7 +669,7 @@ include/game/types/AnimEntry.h, read by `AnimState_InitEntries`): six tables,
 found and rewritten by `tools/port_abi/anim_tables.py`: `lbl_80422064`
 (fn_80116DD0.c), `lbl_80421E34`, `lbl_80421EE8` (fn_801152B0.c),
 `TwinSpriteOverlay_Update_data_8041A0E0` / `_8041A14C`
-(autodata/data_80419FB8.c), `DbgMenu_data_8041C8A0` (autodata/data_8041A4F8.c).
+(DrawEffectSpriteFx.c since 12-22), `DbgMenu_data_8041C8A0` (autodata/data_8041A4F8.c).
 
 `g_itemClassTable` (autodata/data_8041C9D4.c) was `void *[1390]` with words
 like `(void *)0x1050000`; it is `ItemClassRow[278]` now (function pointer,
@@ -705,7 +705,7 @@ Changed, object files unchanged unless noted:
 | receipt text and 24x24 printer bitmaps in Sci2Card_BuildRetryReceiptLine.c (72 arrays) | `unsigned int[]` | `unsigned char[]` |
 | 3 arrays and 14 single words of Shift-JIS text in autodata/sdata2_806D3060.c, sdata2_806D5658.c, sdata2_806DB6E0.c | `unk32` / `unsigned int` | `unsigned char[]` |
 | `g_courseZoneObjectLists` (CourseEnvironment.cpp) | kind/variant bytes as `(void *)0x1010000` | `(void *)TEXT_WORD(1, 1, 0, 0)` |
-| "name    : " in autodata/rodata_8039D9A4.c | raw words | `TEXT_WORD` |
+| "name    : " in PlayerData.c (ex autodata/rodata_8039D9A4.c) | raw words | `TEXT_WORD` |
 | `lbl_8041BC00` (autodata/data_8041A4F8.c), the effect model table | `char *[760]`, `mode` and `loop` as `(char *)0x1000000` | `EffectModelRow[152]`, both are bytes (2026-11-12: missed before because `byte_words.py` did not look at `char *` tables; on the PC every play-once effect, the swing of a thrown item for one, read mode 0 and never ended) |
 
 The image in KartItem_FlushRender.c held one word, 0x80606060, written as

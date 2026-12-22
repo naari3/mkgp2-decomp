@@ -24,11 +24,8 @@
 
 
 extern "C" {
-/* The last four strings of this unit's .rodata (Restart, Stop and two class
- * names) are still autodata (rodata_803F1020.c): built from literals here,
- * Stop comes out before Restart and the class names are missing. */
-extern const char lbl_803F1020[];
-extern const char KartAlertPanel_rodata_803F1034[];
+/* The last two strings of this unit's .rodata, two counter class names, are
+ * still autodata (rodata_803F1048.c): this unit does not emit them. */
 extern KartDriver *g_playerRenderObj;
 extern int g_localPcbRole;
 KartDriver *GetKartSlotKartVariant(int slot);
@@ -140,6 +137,8 @@ clRubStar::~clRubStar() {
     }
 }
 
+static void StarRestart(clRubStar *self);
+
 void clRubStar::OnItem(int id, KartDriver *k) {
     if (k) {
         KartDriver *pl = g_playerRenderObj;
@@ -153,26 +152,30 @@ void clRubStar::OnItem(int id, KartDriver *k) {
                     }
                     hold = 1;
                     Tween_Set(fader.p, 10, 0.0f, 0.0f);
-                    DebugPrintf(KartAlertPanel_rodata_803F1034);
+                    DebugPrintf("Super Star Stop\n");
                 }
                 return;
             }
         }
         if (hold == 1) {
             if (timer == 0) {
-                hold = 0;
-                kart = 0;
-                DebugPrintf(lbl_803F1020);
+                StarRestart(this);
             }
             if (pl) {
                 if (!HasFlag(pl, 0x0800000000000000ULL)) {
-                    hold = 0;
-                    kart = 0;
-                    DebugPrintf(lbl_803F1020);
+                    StarRestart(this);
                 }
             }
         }
     }
+}
+
+/* A plain static function, defined after OnItem: under -inline deferred it is
+ * generated before OnItem and its string pools in front of "Stop". */
+static void StarRestart(clRubStar *self) {
+    self->hold = 0;
+    self->kart = 0;
+    DebugPrintf("Super Star Restart\n");
 }
 
 void clRubStar::Update() {

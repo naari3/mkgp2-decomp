@@ -57,7 +57,7 @@ struct CarDeletable { virtual void v0(); virtual void Destroy(int); };
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 extern "C" {
-extern const float RaceScene_rodata_803211D8[255] = {
+extern const float g_raceSceneSpeedCurves[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
     66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
     66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
@@ -98,10 +98,6 @@ extern const float RaceScene_rodata_803211D8[255] = {
 
 extern "C" {
 
-extern const float lbl_806D47DC;
-extern const float lbl_806D47E0;
-extern const float lbl_806D47EC;
-extern const float lbl_806D47F4;
 /* Laps, time limit and lap bonus by cup, cc class and round length
  * (normal, long) (.data). */
 RaceParams kRaceParamsTable[8][3][2] = {
@@ -410,14 +406,6 @@ void SceneDrawList_Reset(void);
 void clRom_PurgeAll(void);
 void MemoryManager_TimedFree(void *p);
 }
-#ifndef __MWERKS__
-extern "C" {
-extern const float lbl_806D47DC = 0.1f;
-extern const float lbl_806D47E0 = 1000.0f;
-extern const float lbl_806D47EC = 0.0f;
-extern const float lbl_806D47F4 = 100.0f;
-}
-#endif
 
 static inline void *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
 
@@ -530,7 +518,7 @@ clGameSingle::clGameSingle()
     heap = HeapStats_DumpForTag("map manager", heap);
     g_raceRenderTarget = HSD_LObjLoadDesc(GetCourseDataPtr());
     heap = HeapStats_DumpForTag("light", heap);
-    camera = new clShadow(lbl_806D47E0, lbl_806D47DC, 0x200, 0x200, g_raceRenderTarget);
+    camera = new clShadow(1000.0f, 0.1f, 0x200, 0x200, g_raceRenderTarget);
     SetActiveCamera(0, camera);
     g_raceCamera = camera;
     heap = HeapStats_DumpForTag("clGame::shadow()", heap);
@@ -563,7 +551,7 @@ clGameSingle::clGameSingle()
                                         CarObject_GetRenderObj(g_carObjects[0]), &m[12], &m[13], &m[14]);
     }
     heap = HeapStats_DumpForTag("center", heap);
-    lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot, lbl_806D47EC, lbl_806D47EC, lbl_806D47EC);
+    lakitu = new LakituStart("jyugemu_start.dat", g_playerKartSlot, 0.0f, 0.0f, 0.0f);
     LakituStart_SetCountdownHoldFrames(lakitu, 10000);
     scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_playerKartSlot), -1)->full);
     jyugemuFlag = new JyugemuFlag(scene);
@@ -619,9 +607,9 @@ clGameSingle::clGameSingle()
         g_raceEndExitTimer = 0;
         g_rendererActivated = 0;
         g_finalRacePosition = 6;
-        g_bestLapTime = lbl_806D47EC;
-        g_currentLapTime = lbl_806D47EC;
-        g_totalRaceTime = lbl_806D47EC;
+        g_bestLapTime = 0.0f;
+        g_currentLapTime = 0.0f;
+        g_totalRaceTime = 0.0f;
         g_currentLap = 1;
         g_raceResultCode = -2;
         g_finalLapBannerShown = 0;
@@ -708,7 +696,7 @@ clGameSingle::clGameSingle()
     HUD_RegisterOverlay(hud, 0xE, 0);
     HUD_RegisterOverlay(hud, 4, 0);
     HUD_RegisterOverlay(hud, 0xD, 0);
-    HudManager_SetScale(hud, lbl_806D47F4);
+    HudManager_SetScale(hud, 100.0f);
     HUD_RegisterOverlay(hud, 8, 0);
     HUD_RegisterOverlay(hud, 9, 0);
     HUD_SetTotalLaps(hud, g_totalLaps);
