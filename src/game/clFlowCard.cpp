@@ -675,10 +675,10 @@ const unsigned short *g_defaultCharaNamesEn[13] = {
     (const unsigned short *)"ＭＡＭＥ",
 };
 }
-extern "C" const int NameEntry_Draw_rodata_80399E5C[4] = {
+extern "C" const int g_keyboardPageKeySprites[4] = {
     6421, 6413, 6415, 6414
 };
-extern "C" const int clFlowCard_rodata_80399E6C[4][3] = {
+extern "C" const int g_keyboardPageTargets[4][3] = {
     { 1, 2, 3 },
     { 0, 2, 3 },
     { 0, 1, 3 },
@@ -686,7 +686,7 @@ extern "C" const int clFlowCard_rodata_80399E6C[4][3] = {
 };
 /* decl: KeyGroup */
 /* KeyGroup of clFlowCard_Update.cpp */
-extern "C" const KeyGroup NameEntry_ctor_rodata_80399E9C[5] = {
+extern "C" const KeyGroup g_keyboardDefaultGroups[5] = {
     { { { 92, 388, 0x1909 }, { 92, 388, 0x190A } }, { 92, 388 }, 0x190D, { 0, 1, 2, 100 } },
     { { { 188, 388, 0x1909 }, { 188, 388, 0x190A } }, { 188, 388 }, 0x190F, { 3, 4, 100, 100 } },
     { { { 284, 388, 0x1909 }, { 284, 388, 0x190A } }, { 284, 388 }, 0x190E, { 5, 6, 7, 100 } },
@@ -701,9 +701,10 @@ extern "C" const char g_flowCardKeysKatakanaDakuten[120] = "　　　　　ガ�
 extern "C" const char g_flowCardKeysKatakanaHandakuten[120] = "　　　　　　　　　　　　　　　　　　　　　　　　　パピプペポ　　　　　　　　　　　　　　　　　　　　　　　　　　　　　";
 extern "C" const char g_flowCardKeysUpper[120] = "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
 extern "C" const char g_flowCardKeysLower[120] = "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ！？＆＠１２３４５６７８９０（）＜＞＾＋ー×÷＝／＼＿．・；：＊◇";
-/* element type read off the values (all small integers), not from code */
-extern "C" const int clFlowCard_Draw_rodata_8039A2E8[6] = {
-    6261, 244, 450, 6260, 400, 450
+/* The two prompt sprites Draw shows under the pedal pair. */
+extern "C" const KeyLabel g_flowCardPromptLabels[2] = {
+    { 0x1875, 244, 450 },
+    { 0x1874, 400, 450 }
 };
 
 static inline int FindCol(const KeyGroup &kg, int dir) {
@@ -905,7 +906,7 @@ static inline float CardSinF(float x) {
 static inline void DrawKeyGroup(KeyBoard &board, int g) {
     int res;
     if (g < 3) {
-        res = NameEntry_Draw_rodata_80399E5C[clFlowCard_rodata_80399E6C[board.page][g]];
+        res = g_keyboardPageKeySprites[g_keyboardPageTargets[board.page][g]];
     } else {
         res = g + 0x190D;
     }
@@ -2801,7 +2802,7 @@ void clFlowCard::Draw() {
     if (pair->show) {
         SpriteAnim_Draw(pair->a.get());
         SpriteAnim_Draw(pair->b.get());
-        KeyLabel_ShowList((const KeyLabel *)clFlowCard_Draw_rodata_8039A2E8, 2, 5);
+        KeyLabel_ShowList(g_flowCardPromptLabels, 2, 5);
     }
     if (state == 0) {
         CardRead_Draw(read);
