@@ -1,4 +1,11 @@
 #include "game/CardCreditFlowPrivate.h"
+#include "game/shared_param_table.h"
+#include "game/popup_tables.h"
+/* The head of .rodata: the tables of those shared headers (nothing here reads
+ * them), then twelve zero bytes before the RTTI names, a zero vector from yet
+ * another header in the original (clFlowCard.cpp has the same twelve bytes in
+ * front of its sSharedParamTable copy). */
+static const float sZeroVec[3] = { 0.0f, 0.0f, 0.0f };
 extern "C" {
 unsigned char g_cardRenewSaving;
 int g_cardRenewWriteStep;
@@ -9,8 +16,8 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
     state=0; subState=0; timer=1201;
     CreditMgr_SetActiveSlot(slot); CreditHud_SetActiveSlot(slot);
     prompt=new CoinCounter(slot); text=new FlowPanel; mark=new SpritePairOwner(0x74,0x4a,0x1874,0x1875,3);
-    SpritePairOwner_SetFrontPos(mark,lbl_806DBE4C,lbl_806DBE50); SpritePairOwner_SetFrontHandlePos(mark,lbl_806DBE3C,lbl_806DBE38);
-    SpritePairOwner_SetBackPos(mark,lbl_806DBE48,lbl_806DBE38); SpritePairOwner_SetBackHandlePos(mark,lbl_806DBE34,lbl_806DBE38); SpritePairOwner_Reset(mark);
+    SpritePairOwner_SetFrontPos(mark,346.0f,454.0f); SpritePairOwner_SetFrontHandlePos(mark,400.0f,450.0f);
+    SpritePairOwner_SetBackPos(mark,193.0f,450.0f); SpritePairOwner_SetBackHandlePos(mark,244.0f,450.0f); SpritePairOwner_Reset(mark);
 }
 
 clMnCardRenew::~clMnCardRenew() {
@@ -52,7 +59,7 @@ void clMnCardRenew::Select() {
     }
     if(this->timer>0) --this->timer;
     clTimerDisp *message=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
-    clTimerDisp_SetTime(message,(float)this->timer/lbl_806DBE54);
+    clTimerDisp_SetTime(message,(float)this->timer/60.0f);
     UiSE_CountdownTick(this->timer);
     if(oldCursor!=this->cursor) UiSE_SelectChange();
     if(this->timer<=0 && this->state==5) {
@@ -65,7 +72,7 @@ void clMnCardRenew::Select() {
         }
         g_cardRenewSaving=0;
         clTimerDisp *message=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
-        clTimerDisp_SetTime(message,lbl_806DBE58);
+        clTimerDisp_SetTime(message,-1.0f);
         SpritePairOwner_FadeOut(this->mark);
     }
     this->unavailable=noCredit;
@@ -135,7 +142,6 @@ void clMnCardRenew::Create() {
 }
 
 void clMnCardRenew::Update() {
-    const char *strings=CardCreditFlow_rodata_803EEF00;
     InputState *in=GetInput();
     bool pressed=in->held==1;
     int oldState=this->state;
@@ -194,15 +200,15 @@ void clMnCardRenew::Update() {
             if(!this->choice) this->choice=new ChoicePanel(0,0,5);
             SpritePairOwner_FadeIn(this->mark);
         }
-        DebugPrintf(strings+0x554,strings+0x564); break;
-    case 5: DebugPrintf(strings+0x574,strings+0x564); Select(); break;
+        DebugPrintf("%s SCN_START\n","MnCardRenew.cpp"); break;
+    case 5: DebugPrintf("%s SCN_MAIN\n","MnCardRenew.cpp"); Select(); break;
     case 6: SelectNo(); break;
     case 7: SelectYes(); break;
     case 8: if(this->prompt->done==1) this->state=5; break;
-    case 9: DebugPrintf(strings+0x584,strings+0x564); PcbLink_GetInstance()->SetLamp0(0); Eject(); break;
-    case 10: DebugPrintf(strings+0x594,strings+0x564); Create(); break;
+    case 9: DebugPrintf("%s SCN_EJECT\n","MnCardRenew.cpp"); PcbLink_GetInstance()->SetLamp0(0); Eject(); break;
+    case 10: DebugPrintf("%s SCN_CREATE\n","MnCardRenew.cpp"); Create(); break;
     case 11:
-        DebugPrintf(strings+0x5a4,strings+0x564);
+        DebugPrintf("%s SCN_FINISH\n","MnCardRenew.cpp");
         if(this->choice) ChoicePanel_Close(this->choice); this->state=12; break;
     case 12: {
         unsigned char done=0;

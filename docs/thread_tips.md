@@ -4313,3 +4313,25 @@ an inline accessor, a `switch`, and an if/else result local all give the same.
 clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
 `&tbl[0]`, `tbl + 0`, `*&tbl`, an unsized `[]` declaration and a
 `static const AILapRule *const` alias all lose the folded offset.
+
+## Shared popup tables and a unit's .rodata without its .sdata2 (12-22, lane 2)
+
+- `include/game/popup_tables.h` holds the yes/no popup tables (title sprite
+  rows, Japanese and English texts) as static consts. Five units carry a copy:
+  resultscene_nm1 (named, it reads them), CardCreditFlow (uses the header),
+  clFlowCard, clCSSceneAccoladeTA and the rodata_803EFEA0.c autodata
+  (ContinueScene); the last three still spell it out as raw data. Their short
+  texts (" ", "%d00円", "作る", "する", "しない", "Please") are literals of 8 bytes
+  or less, so they land in .sdata2.
+- A unit can now own its .rodata while its .sdata2 stays in an autodata file:
+  tools/postprocess_sdata2.py also renames the unit's local .sdata2 literals
+  that its .rodata points at, by the target's .rela.rodata at the same offset
+  (it already did this for .text). Plain float literals in the code are
+  renamed the same way, so no `extern const float lbl_...` is needed.
+- CardCreditFlow's .sdata2 order (244 450 400, magic, 193 346 454, 60 -1) did
+  not come out of literals, named statics, or int/float spellings: C++ folds a
+  `static const float` into a literal, so "named first" does not apply. Left in
+  sdata2_806DBE00.c.
+- An autodata file that nothing reads is dropped by the link: list its object
+  under force_active in config.yml (MapAnim's tail lbl_803EEE68 and
+  CardCreditFlow's <vector> texts lbl_803EF4B4).
