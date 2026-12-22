@@ -522,7 +522,6 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
 extern void *GetRaceContextPtr();
-extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);

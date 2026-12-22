@@ -22,7 +22,6 @@ extern const int g_mgTimeLimit[][3][2];
 extern unsigned char IsCardValid(void);
 void HSD_FObjForceLinearInterp(int);
 void clEnemyParam_Release();
-void SetCourseScene3D(void *);
 struct CoinTable;
 
 
@@ -562,7 +561,6 @@ extern unsigned char RoundCupIsCompleted(void *, int, int, int);
 extern void PlayerData_RecordCupClear(void *, int, int, int);
 extern void PlayStats_OnMissionResult_Stub(void);
 extern void Empty_NokoNokoHook(int, int, int);
-extern void SetSyncTarget(int);
 
 int NokoNokoChallenge_TransitionToResult(void) {
     SetSyncTarget(0x34);

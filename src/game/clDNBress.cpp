@@ -59,8 +59,6 @@ float PSVECSquareMag(Vec3f *v);
 void Object_SetColorRGBA(clNormal3D *m, int idx, float r, float g, float b, float a);
 void Object_DriveAnimMatrix(clNormal3D *m);
 void clNormal3D_SetScale(clNormal3D *m, float x, int idx, float y, float z, float w);
-KartDriver *GetKartSlotKartVariant(int slot);
-void *GetPlayerCarObject(void);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);

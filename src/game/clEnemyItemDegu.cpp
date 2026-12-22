@@ -8,7 +8,6 @@
 #include "game/types/size_t.h"
 void operator delete(void *) throw();
 extern "C" {
-void *GetRaceContextPtr();
 RaceSlot *RaceContextSlot_GetIfAlive(void *, int);
 int g_deguItemIndex;
 int GetAnimState(void *);
@@ -17,7 +16,6 @@ void *KartDriver_GetJObjRootIfReady(void *);
 float Vec3_Distance(Vec3 *, Vec3 *);
 unsigned char KartMovement_CanReceiveItem(int, int);
 unsigned char KartMovement_EquipItem(int, int);
-unsigned char IsRaceStarted();
 int KartItem_CancelAndQueueDefault(int);
 int KartItem_CancelIfNotForced(int);
 }

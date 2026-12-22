@@ -26,9 +26,6 @@ int g_figureBTPeerCountFrames[5] = {
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
-void SetSyncTarget(int target);
-void SetLocalPcbRole(int role);
-void SetTimerModeEnabled(int on);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
 }

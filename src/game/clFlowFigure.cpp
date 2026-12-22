@@ -165,7 +165,6 @@ struct AttractJoinState {
 extern "C" {
 extern unsigned char g_noCreditAtTitle;
 extern int g_pcbCreditChanged, g_gameMode;
-unsigned char CreditMgr_AcceptorIsAbsent();
 void PlayStats_IncPlayCount();
 void PlayStats_BeginPlaySession();
 void SetTimerModeEnabled(int);
