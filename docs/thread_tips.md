@@ -4738,3 +4738,13 @@ same shape in a unit compiled by the same compiler that matches naturally.
   CourseBanner constants (new CourseBanner in the ctor's initialiser list)
   come first, then the last two SpritePairOwner position calls' constants in
   reverse, before the other functions' pools; not solved.
+- PlayerData.c after the GrantItem merge (12-22): PlayerData_Construct's
+  ConstructPool view (pool + 0x1280 = the three-word {0,0,0} template,
+  + 0x1DA4/0x1DC8 = the two debug strings) tried as natural code:
+  `int modes[3] = {0, 0, 0}` gives the template, but MWCC creates it when
+  Construct is generated, so the card tables must be defined after
+  Construct; then the two DebugPrintf literals land right after the
+  template instead of at the end of .rodata. Named strings defined after
+  the tables are addressed with lis/addi, not from the anchor, when Construct
+  only sees an `extern` or tentative declaration (8 bytes longer). The C++
+  form `int modes[3] = {count, b, c}` does not compile as C. Kept the view.

@@ -1,10 +1,11 @@
 /*
- * PlayerData, 0x801D5D68..0x801D67F4: the coin mileage and counters, the
- * item grants with their message pool (.rodata 0x8039C718), and the course
- * progress marks. The PlayerData units from 0x801D4DC0 read the same pool,
- * so they are probably one file in the original; the GC/1.2.5n unit before
- * this one and PlayerData_Construct's typed view of the pool (PlayerData.c)
- * keep them apart for now.
+ * The player record file, 0x801D5D68..0x801D7920 (the original is a C++ file,
+ * "game/card2.cpp" in its debug strings; built here as C). First the coin
+ * mileage and counters, the item grants with their message pool (.rodata
+ * 0x8039C718), and the course progress marks; then the record setup,
+ * reset and the card tables. PlayerDataCard.cpp before it reads the same
+ * pools, but the GC/1.2.5n unit PlayerData_AllCupsCleared3rd sits between
+ * the two.
  */
 #include "game/types/PlayerData.h"
 
@@ -484,9 +485,9 @@ void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
 #pragma use_lmw_stmw on
 #include "game/types/text_word.h"
 /* ---- PlayerData_SetMissGp.c ---- */
-void PlayerData_SetMissGp(char *self) {
-    if (*(unsigned char *)(self + 0x19A) == 0) {
-        *(unsigned char *)(self + 0x19A) = 1;
+void PlayerData_SetMissGp(PlayerData *self) {
+    if (self->missGp == 0) {
+        self->missGp = 1;
     }
 }
 
