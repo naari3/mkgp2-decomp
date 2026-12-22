@@ -84,7 +84,7 @@ extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_8
 extern unsigned char g_roundItemChoices[3];
 extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
 extern unsigned int g_syncCupId;
-extern int lbl_806D12BC;
+extern int g_pcbSlotMode;
 extern int g_reverseRoundFlag, g_characterId, g_ccClass, g_kartVariant;
 extern int g_consecutiveWinsTier;
 extern float PCBComm_BuildBroadcastSlot_bss_806D12A8;
@@ -130,7 +130,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->display.character = (unsigned char)g_characterId;
     slot->round.round = g_syncCupId;
     slot->round.reverse = (unsigned char)g_reverseRoundFlag;
-    slot->classes.bytes.first.mode = lbl_806D12BC;
+    slot->classes.bytes.first.mode = g_pcbSlotMode;
     slot->classes.bytes.first.cc = g_ccClass;
     slot->classes.bytes.first.allCleared = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
     slot->classes.bytes.first.kart = g_kartVariant;

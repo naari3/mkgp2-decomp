@@ -1708,7 +1708,7 @@ extern unsigned int g_characterId;
 extern unsigned int g_kartStartSlot;
 extern unsigned int g_playerRenderObj;
 extern unsigned int g_totalLaps;
-extern unsigned int lbl_806D12BC;
+extern unsigned int g_pcbSlotMode;
 extern unsigned int lbl_806D73CC;
 extern unsigned int lbl_806D73D0;
 extern unsigned int lbl_806D73D8;
@@ -1813,7 +1813,7 @@ clCGameRB::clCGameRB() {
     g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
-    lbl_806D12BC = 0;
+    g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);

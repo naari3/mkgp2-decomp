@@ -681,7 +681,7 @@ void PreloadEffectResources(int id);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
 extern int g_characterId;
-extern int lbl_806D12BC;
+extern int g_pcbSlotMode;
 extern const char *g_biribiriObjFiles[];
 extern char __vt__7clCGame[];
 }
@@ -771,7 +771,7 @@ clCGamePC::clCGamePC() {
     g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
-    lbl_806D12BC = 0;
+    g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new BLPlayerCar(&pos, g_characterId);

@@ -3816,7 +3816,7 @@ unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
 void *g_playerRenderObj; /* 806D12B4 */
 int g_raceFrameCounterLo2digits; /* 806D12B8 */
-int lbl_806D12BC; /* 806D12BC */
+int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */
 unsigned char PCBComm_BuildBroadcastSlot_bss_806D12C4; /* 806D12C4 */
 signed char g_isPcbHost; /* 806D12C5 */

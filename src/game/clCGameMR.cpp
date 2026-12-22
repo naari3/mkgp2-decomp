@@ -112,7 +112,7 @@ extern Deletable *g_screenEffect;
 extern Deletable *g_drawManager;
 extern unsigned int lbl_806D7290;
 extern unsigned int lbl_806D7294;
-extern const Vec3 SuikaBall_Render_rodata_803579F4[4][2];
+extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 extern void CarObject_ApplyInput(void *car, float steer, float accel, float brake, unsigned char started);
@@ -217,7 +217,7 @@ extern const float lbl_806D72F8;
 extern const float lbl_806D7300;
 extern const float lbl_806D7304;
 extern int g_characterId;
-extern int lbl_806D12BC;
+extern int g_pcbSlotMode;
 void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
@@ -306,21 +306,21 @@ struct JointSetDesc {
 /* Three zero floats next to the table in .rodata. Nothing reads them
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
-extern "C" const char *const SuikaBall_801313D0_rodata_803575C0[20] = {
+extern "C" const char *const g_kinopioJointNames[20] = {
     "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint", "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint", "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a3_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b1_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b2_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b3_joint", "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c1_joint", "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c2_joint", "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d1_joint", "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d2_joint",
 };
-extern "C" const char *const SuikaBall_801313D0_rodata_80357708[12] = {
+extern "C" const char *const g_monteJointNames[12] = {
     "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a1_joint", "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a2_joint", "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a3_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b1_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b2_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b3_joint",
 };
-extern "C" const char *const SuikaBall_801313D0_rodata_803578D8[16] = {
+extern "C" const char *const g_poihanaJointNames[16] = {
     "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a1_joint", "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a2_joint", "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a3_joint", "MH_challenge_poihana_b_joint", "MH_challenge_poihana_set_b1_joint", "MH_challenge_poihana_c_joint", "MH_challenge_poihana_set_c1_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d1_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d2_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint",
 };
 static const JointSetDesc s_jointSets[3] = {
-    { "MH_challenge_kinopio.dat", "MH_challenge_kinopio_set.dat", SuikaBall_801313D0_rodata_803575C0, 10 },
-    { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", SuikaBall_801313D0_rodata_80357708, 6 },
-    { "MH_challenge_poihana.dat", "MH_challenge_poihana_set.dat", SuikaBall_801313D0_rodata_803578D8, 8 },
+    { "MH_challenge_kinopio.dat", "MH_challenge_kinopio_set.dat", g_kinopioJointNames, 10 },
+    { "MH_challenge_monte.dat", "MH_challenge_monte_set.dat", g_monteJointNames, 6 },
+    { "MH_challenge_poihana.dat", "MH_challenge_poihana_set.dat", g_poihanaJointNames, 8 },
 };
-extern "C" const Vec3 SuikaBall_Render_rodata_803579F4[4][2] = {
+extern "C" const Vec3 g_suikaBallFenceEdges[4][2] = {
     { { 1603.87f, 0.0f, 875.05f }, { 1659.19f, 0.0f, 958.76f } },
     { { 1166.56f, 0.0f, 949.29f }, { 1142.48f, 0.0f, 1045.98f } },
     { { 648.89f, 0.0f, 991.32f }, { 684.98f, 0.0f, 1083.0f } },
@@ -462,13 +462,13 @@ static inline void DrawCardWalls(void)
     bottom = -200.0f;
     for (i = 0; i < 4; i++) {
         GXBegin(0x80, 0, 4);
-        GXPosition3f32(SuikaBall_Render_rodata_803579F4[i][1].x, top, SuikaBall_Render_rodata_803579F4[i][1].z);
+        GXPosition3f32(g_suikaBallFenceEdges[i][1].x, top, g_suikaBallFenceEdges[i][1].z);
         GXColor1u32(0xE0202000);
-        GXPosition3f32(SuikaBall_Render_rodata_803579F4[i][0].x, top, SuikaBall_Render_rodata_803579F4[i][0].z);
+        GXPosition3f32(g_suikaBallFenceEdges[i][0].x, top, g_suikaBallFenceEdges[i][0].z);
         GXColor1u32(0xE0202000);
-        GXPosition3f32(SuikaBall_Render_rodata_803579F4[i][0].x, bottom, SuikaBall_Render_rodata_803579F4[i][0].z);
+        GXPosition3f32(g_suikaBallFenceEdges[i][0].x, bottom, g_suikaBallFenceEdges[i][0].z);
         GXColor1u32(0xE0202080);
-        GXPosition3f32(SuikaBall_Render_rodata_803579F4[i][1].x, bottom, SuikaBall_Render_rodata_803579F4[i][1].z);
+        GXPosition3f32(g_suikaBallFenceEdges[i][1].x, bottom, g_suikaBallFenceEdges[i][1].z);
         GXColor1u32(0xE0202080);
     }
     GXSetCullMode(2);
@@ -810,7 +810,7 @@ clCGameMR::clCGameMR() {
     g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
-    lbl_806D12BC = 0;
+    g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = (Destroyable *)new PlayerCar(&pos.x, &pos.z, GetChara(), 0, 0);
@@ -874,7 +874,7 @@ clCGameMR::clCGameMR() {
         }
     }
     m60 = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
-    checkpoints = new GoalLineSet(SuikaBall_Render_rodata_803579F4);
+    checkpoints = new GoalLineSet(g_suikaBallFenceEdges);
     coins = 0;
     if (g_weatherSystem == 0) {
         g_weatherSystem = new WeatherSystem(1);

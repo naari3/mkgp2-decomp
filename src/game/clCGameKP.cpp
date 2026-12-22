@@ -227,7 +227,7 @@ void TireEffect_ResetSpin(void *o, float a, float b);
 void TornadoEffect_SetColorPairC8CC(void *o, int a, int b);
 void TransitionEffect_GetOrCreate(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
-extern int lbl_806D12BC;
+extern int g_pcbSlotMode;
 extern void *lbl_803FDF28[];
 extern void *lbl_803FDF40[];
 extern void HSD_CObjAddAnim(void *, void *);
@@ -1834,7 +1834,7 @@ clCGameKP::clCGameKP() {
     ProcessSystemTick(0);
     cmd = new InputCmd(0x3C);
     RankingTable_Init(GetRaceContextPtr());
-    lbl_806D12BC = 0;
+    g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);

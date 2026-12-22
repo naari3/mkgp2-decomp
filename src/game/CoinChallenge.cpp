@@ -63,7 +63,7 @@ extern unsigned char g_coinChallengeBonusPending[8];
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
 extern void *g_raceCamera;
-extern int g_characterId, g_roundIndex, g_ccClass, lbl_806D12BC, g_courseObjectLap;
+extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObjectLap;
 
 /* Draw */
 void clDrawMan_Buckets_Reset(void*);
@@ -283,7 +283,7 @@ clCGameYI::clCGameYI() {
     lights=HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow=new clShadow(1000.0f, 0.1f, 256, 256, lights);
     SetActiveCamera(0,shadow); g_raceCamera=shadow; ProcessSystemTick(0);
-    RankingTable_Init(GetRaceContextPtr()); lbl_806D12BC=0; SoundDriver_GetOrCreate(0);
+    RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; SoundDriver_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(CarObject*)new CICar(&x,&z); car->fd=0; car->fe=0;
     {KartDriver*r=CarObject_GetRenderObj(car); r->visible_238=1;}
