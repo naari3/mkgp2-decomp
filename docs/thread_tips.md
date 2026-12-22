@@ -2982,7 +2982,11 @@ sits in front of the first function's own constants is a dropped function.
   shared float table ("50cc URA" .. "Take All", users s_cardCreateCc*Names
   and the four .sdata option lists), because FlashFadeOverlay_Draw reads
   its eye/up/target vectors as `lbl_8030E598 + 0x80` (the table's first
-  nine floats); that anchor has to go first.
+  nine floats); that anchor has to go first. Tried 12-22: the strings as
+  literals in their tables moved ahead of `#include "game/shared_unused_vecs.h"`
+  and speed_curves.h keep the pool, but FlashFadeOverlay then reads
+  sSharedUnusedVecs off its own symbol (+0, +4, ...) instead of the pool
+  base (+0x80, ...): 18 lines.
 - CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
   CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
   debug strings off the unit's first .rodata object (+0x2228), and the
