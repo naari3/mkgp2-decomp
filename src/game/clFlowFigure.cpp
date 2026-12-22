@@ -18,7 +18,7 @@ extern "C" {
 extern InputState *g_pInputState;
 extern int g_figurePeerAnimIds[];
 int CountPeersWithRole(int role);
-int CreditMgr_GetCoinCount(int a, int b);
+#include "game/CreditMgr.h"
 float PcbSyncTable_GetMyValue(void);
 void PreloadResource(int id);
 void SetLocalPcbRole(int role);
@@ -171,7 +171,6 @@ extern unsigned char g_noCreditAtTitle;
 extern int g_pcbCreditChanged, g_gameMode;
 int CountPeersWithRole(int);
 unsigned char CreditMgr_AcceptorIsAbsent();
-unsigned char CreditMgr_TryConfirmPlay(int);
 void PlayStats_IncPlayCount();
 void PlayStats_BeginPlaySession();
 void SetTimerModeEnabled(int);

@@ -210,9 +210,12 @@ def main():
             print("%s: nothing" % f)
             return
         inc = '#include "%s"' % hdr.split("include/", 1)[1]
-        out = [l for i, l in enumerate(lines) if i not in drop]
-        last = max((i for i, l in enumerate(out) if l.startswith("#include")), default=-1)
-        out.insert(last + 1, inc)
+        out = []
+        for i, l in enumerate(lines):
+            if i == min(drop) and inc not in lines:
+                out.append(inc)          # where the first local copy was: before its users
+            if i not in drop:
+                out.append(l)
         open(f, "w", encoding="utf-8").write("\n".join(out))
         print("%s: %d declarations replaced" % (f, len(drop)))
 
