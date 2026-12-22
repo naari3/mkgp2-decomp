@@ -5194,3 +5194,14 @@ main this way (fixed by 9498af9a3).
   the second argument's literals first, while the code loads the first one
   first. Named locals for the end points fix the pool and break the code
   (the constants are then loaded before operator new).
+- clEnemyThink .sdata2 0x806DA388..0x806DA3D8 (landed): the pool starts
+  `0, 0.5, 1, 10, 2` although 0.5 and 10 are first used by
+  KartController_Update, late in the text. Its velocity block (`HalfStep`)
+  and UpdateTerrainColors became plain `static` helpers defined right before
+  Respond (the last function in this reversed source), so they are compiled,
+  and pooled, right after Respond. With the literal, `dx*0.5f` and
+  `0.5f*dx` both give `fmuls f0,f2,f0`; the target's `fmuls f0,f0,f2` comes
+  from `float half=0.5f; ... dx*half` (a `const float` does not do it).
+  AI_GetYaw's `return 0.0f` became a double constant until AI_GetYaw and
+  PhysicsState_GetYaw were declared `float`, as their callers and definition
+  already were.
