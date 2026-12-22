@@ -3768,8 +3768,13 @@ where the source needs an object (KartMovement `*(const volatile float
   - CardCreditFlow, ContinueScene, BattleContinueScene, clMnCardT01 all
     pool the selection mark's 244, 450, 400 first and 193, 346, 454 later;
     likely one shared inline/helper of the original. Not found yet.
-  - ItemBanner.cpp: own_pool says OK but main.dol differs (13 bytes, the
-    header's bss size among them). Not landed.
+  - ItemBanner.cpp (landed 12-22): own_pool said OK but main.dol differed
+    (bss size and 12 lhz/addi words): clRubMark::Update's `unsigned char
+    alpha[2] = {0, 0}` copies a compiler-made 2-byte zero object in .sbss2
+    (lbl_806DCF70 in the target). The normal build redirects it to the
+    extern; with the unit's literals owned it was linked as an extra
+    object. Fix: give the unit `.sbss2 start:0x806DCF70 end:0x806DCF78`.
+    Check for such `{0, 0}` initializers when a landing moves bss.
   - EnmyFaceEffect.cpp (landed 12-22): Update's case 13/14 constants
     (10, -30, -0.25, 0.75, 0.025) open the pool and its case 9/10 fades
     (0.04, then 0.0333) sit after UpdSlide: plain static FadeOutSlow/

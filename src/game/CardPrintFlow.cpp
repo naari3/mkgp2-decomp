@@ -97,8 +97,8 @@ extern const char *const g_nameKeysHiraganaHandakutenPtr, *const g_nameKeysKatak
 extern const char *const g_nameKeysKatakanaDakutenPtr, *const g_nameKeysKatakanaHandakutenPtr;
 extern const char *const g_nameKeysUpperPtr, *const g_nameKeysLowerPtr;
 extern const int lbl_806DA848;
-extern const char *g_nameKeyLatinPageA, *g_nameKeyLatinPageB;
-extern const char *g_nameKeyLatinPageC, *g_nameKeyLatinPageD;
+const char *g_nameKeyLatinPageA, *g_nameKeyLatinPageB;
+const char *g_nameKeyLatinPageC, *g_nameKeyLatinPageD;
 extern const char *g_nameKeyPages[12];
 }
 /* g_nameKeyLatinPageA..D: four more page pointers (upper, upper, lower,
@@ -121,11 +121,10 @@ struct CardPrintConfigInit {
         g_nameKeyPages[9] = g_nameKeysLowerPtr;
         g_nameKeyPages[10] = g_nameKeysLowerPtr;
         g_nameKeyPages[11] = g_nameKeysLowerPtr;
-        /* g_cardFadeFrames is const for its readers (a dynamic const set
-         * here once). */
-        *(int *)&g_cardFadeFrames = lbl_806DA848;
     }
 };
 static CardPrintConfigInit printConfigInit;
+/* A const with a dynamic initialiser: zero data set by __sinit. */
+extern "C" const int g_cardFadeFrames = lbl_806DA848;
 /* MWCC emits __sinit after the source; retain its startup side effects. */
 #pragma force_active on
