@@ -30,12 +30,7 @@ void *operator new(size_t);
 void operator delete(void *);
 
 // The canonical JObj header leaves the transform portion opaque.
-struct JointTransform {
-    float rotation[4];
-    float scale[3];
-    float translation[3];
-    float matrix[3][4];
-};
+#include "game/types/JointTransform.h"
 static inline JointTransform *Transform(HSD_JObj *j) {
     return (JointTransform *)&j->rotate;
 }
@@ -127,12 +122,7 @@ struct clMapAnimHSD : clMapAnimBase {
         HSD_JObjReqAnim(joint, lbl_806DBDE0);
     }
 };
-struct TaskBucket {
-    void *allocation;
-    unsigned int count;
-    clMapAnimBase **start;
-    clMapAnimBase **End() { return start + count; }
-};
+#include "game/types/TaskBucket.h"
 struct TrackBinding { const char *name; const TrackSet *tracks; };
 struct ChildBinding { const char *name; const char **children; };
 struct TrackGroup {
