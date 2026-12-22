@@ -45,9 +45,8 @@ void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
 void SceneFog_Apply(void);
 void IsTimerModeEnabled(void);
-void KartItem_RenderPipelinedWithEffects(void *car, int flag);
+#include "game/auto_ONKARTHIT_block.h"
 unsigned char IsRaceStarted(void);
-void *CarObject_GetRenderObj(void *car);
 void clCamera_DebugDraw(SceneCamera *cam);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);

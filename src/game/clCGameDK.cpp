@@ -72,7 +72,7 @@ void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void SoundDriver_GetOrCreate(int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
-struct KartDriver *CarObject_GetRenderObj(void *car);
+#include "game/auto_ONKARTHIT_block.h"
 void KartMovement_EquipItem(void *obj, int item);
 void SetPlayerCarObject(void *car);
 const char **GetKartModelNameEntry(int chara, int arg);
@@ -92,7 +92,6 @@ void CObj_DebugVizPathFlush(void *scene);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
-void KartItem_RenderPipelinedWithEffects(void *car, int arg);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
 void Subsystem36c_DispatchPass2_Timed(void *env);
@@ -122,7 +121,6 @@ void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
 extern void Alloc();
-extern void CarObject_Init();
 extern void HUD_Init();
 extern void CourseEnvironment_Ctor();
 extern void WeatherSystem_Init();
@@ -236,10 +234,6 @@ void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
-void CarObject_ApplyInput(void *, float, float, float, unsigned char);
-void CarObject_FrameUpdate(void *, int);
-void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
-void KartMovement_SetSpeedScale(void *, float);
 float (*KartDriver_GetKartRootMtx(void *))[4];
 void ChallengeGoalCamera_Update(void *, void *, void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
@@ -272,9 +266,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HudManager_SetSpeed(void *, float);
-float CarObject_CalcSpeedRatio(void *);
 void HudManager_SetSpeedPercent(void *, float);
-float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
 void TransitionEffect_Tick(void *);

@@ -648,7 +648,7 @@ extern void CObj_DebugVizPathFlush(void *);
 extern void CourseEnvironment_RenderObjects_Timed(void *);
 extern void DrawEffect_TickAndCull();
 extern void ItemObjectManager_Render();
-extern void KartItem_RenderPipelinedWithEffects(void *, int);
+#include "game/auto_ONKARTHIT_block.h"
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void Subsystem36c_DispatchPass2_Timed(void *);
 extern void Subsystem36c_DispatchPass4_Timed(void *);
@@ -721,9 +721,6 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
-extern void CarObject_ApplyInput(void *car, float steer, float accel, float brake, unsigned char started);
-extern void CarObject_FrameUpdate(void *car, int flag);
-extern void *CarObject_GetRenderObj(void *car);
 extern void ChallengeGoalCamera_Update(void *, void *, void *);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 extern void *GetInputManager(void);
@@ -734,10 +731,8 @@ extern unsigned char IsRaceStarted(void);
 extern void ItemObjectManager_PerFrameUpdate(void *);
 extern void ItemObjectManager_Update();
 extern float *KartDriver_GetKartRootMtx(void *render);
-extern void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
 extern void KartMovement_ResetOnGoal(void *);
 extern void KartMovement_ResetOnTimeout(void *);
-extern void KartMovement_SetSpeedScale(void *car, float scale);
 extern void LakituStart_UpdateCountdown(void *);
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
@@ -897,10 +892,7 @@ C_REGION_BEGIN
 #else
 /* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
 #endif
-extern unsigned char CarObject_IsAirborne(void *car);
 #include "game/ItemEffectBus.h"
-extern float KartItem_GetCurrentSpeedWithBonus(void *car);
-extern void KartItem_TryArmBoostOnLanding(void *, int);
 extern void RivalRun_RivalTactics(RRRivalAI *self);
 extern void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos);
 #include "game/StrPcbDevice.h"
@@ -1213,7 +1205,6 @@ void RivalRun_UpdatePathFollower(RRPathFollower *pf, const RRVec3 *pos) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern unsigned char CarObject_ApplyDriftBoost(void *car, int kind, float amount);
 extern void *GetRaceContextPtr(void);
 extern void KartItem_CancelAndQueueDefault(void *render);
 extern void KartItem_CancelIfNotForced(void *render);
@@ -1663,8 +1654,6 @@ C_REGION_BEGIN
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern float *CarObject_GetTransformMatrix(void *car);
-extern void CarObject_SetPosition(void *car, void *pos);
 extern void *CourseData_GetDefaultPathKey_Safe(void);
 extern void CourseData_GetOrCreate(int a, int b, int c);
 extern void CourseObjectManager_Init();
