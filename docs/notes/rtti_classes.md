@@ -1510,6 +1510,12 @@ About 30 minutes, 4 compiles.
 
 ### clItemBoxManager + teSingleton (GC/2.0, 2026-12-01)
 
+> 12-22: superseded. The unit now uses the real `std::list`, builds with the
+> default compiler and plain `-inline deferred -sym on`, and the two spawn
+> table functions are `game/ItemBoxSpawn.cpp` again. See docs/thread_tips.md,
+> "std::list in clItemBoxManager". The notes below describe the hand-written
+> list.
+
 `src/game/clItemBoxManager.cpp` is the TU 0x8005F5CC..0x8005FFBC:
 `SpawnTable.c`, `clItemBox_FactoryCreate.cpp`, `clItemBoxManager.cpp`,
 `_ListDtors.cpp` and `_nm1.cpp`, merged with `tools/merge_tus.py`. It owns

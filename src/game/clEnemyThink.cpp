@@ -12,6 +12,7 @@
  * matched with; they keep their C names, which the rest of the game calls.
  */
 #include "game/types/size_t.h"
+#include "game/types/KartTuningEntry.h"
 #include "game/types/Vec3c.h"
 #include "game/types/clEnemyItemDegu.h"
 
@@ -248,7 +249,7 @@ unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
 void TornadoEffect_TriggerField140(void *),ItemEffectBus_TickTornadoCooldown(void *);
 unsigned char EnemyParam_IsDebugTextOn(void *);
 int PhysicsState_GetPath(void *),PhysicsState_GetWaypointIndex(void *);
-void OverlayText(int,int,void *,const char *,...);
+void OverlayText(int layer,int x,int y,const char *,...);
 }
 extern "C" {
 extern void *g_pathSystem;
@@ -257,8 +258,7 @@ void GetStartPosition(int, float *, float *, float *);
 int PathManager_RegisterCarObject(void *, float *, float *, float *, int, KartDriver *, int);
 void DebugPrintf(const char *, ...);
 void KartItem_SetField2ac(KartDriver *, int);
-struct AITuning { char opaque[0x2c]; int runType; };
-AITuning *GetKartTuningEntry(void *, int, int, int);
+KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
 int IsTimerModeEnabled();
 }
 extern "C" {
@@ -328,7 +328,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     KartItem_SetField2ac(driver.p, pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
-    AITuning *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
+    KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
     if (tuning->runType % 2 == 1)
         run.reset(new AIRun2(driver.p, tornado.p, kartId, pathId, characterId));
     else
@@ -514,11 +514,11 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     AI_UpdateItemEffects(self);
     ItemEffectBus_TickTornadoCooldown(bus);
     if(EnemyParam_IsDebugTextOn(GetEnemyParam())) {
-        void *pathpos=(char *)self->kartId+0x14;
+        int row=self->kartId+0x14;
         float s=PhysicsState_GetSpeed(self->run.p)/1000.0f/10.0f;
         int a=PhysicsState_GetPath(self->run.p);
         int b=PhysicsState_GetWaypointIndex(self->run.p);
-        OverlayText(1,1,pathpos,"GRID %d: speed %6.2f(km/h) line %d-%d",self->kartId,a,b,s);
+        OverlayText(1,1,row,"GRID %d: speed %6.2f(km/h) line %d-%d",self->kartId,a,b,s);
     }
 }
 

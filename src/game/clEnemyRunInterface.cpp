@@ -14,6 +14,7 @@
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
 #include "game/types/ItemEffectBusView.h"
+#include "game/types/KartTuningEntry.h"
 #include "game/types/KartDriver.h"
 #include "game/PhysicsCollisionPrivate.h"
 #include "game/PhysicsGroundPrivate.h"
@@ -56,7 +57,7 @@ char *PathFollower_GetWaypointAhead(void *, int);
 
 extern "C" {
 extern void *GetEnemyParam(void);
-extern char *GetKartTuningEntry(void *param, int cup, int round, int kart);
+extern KartTuningEntry *GetKartTuningEntry(void *param, int cup, int round, int kart);
 }
 
 class clEnemyRunInterface {
@@ -78,7 +79,7 @@ public:
     unsigned char avoidanceEnabled,avoiding;
     char reserved9E[2];
     int cooldown;
-    unsigned char grounded,colliding;
+    unsigned char grounded,spinning; /* spinning: set by PhysicsState_StartSpin */
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
     int collisionTimer,itemHitMode,unusedC8;
@@ -159,7 +160,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     turnStep=0.0f;
     avoiding=0;
     avoidanceEnabled=0;
-    colliding=0;
+    spinning=0;
     collisionTimer=0;
     grounded=1;
     collision.set(0.0f,0.0f,0.0f);
@@ -317,8 +318,8 @@ extern "C" void KartPhysics_UpdateSmoothing(SmoothingState *self) {
     targetMin=self->targetMinimumSpeed;
     int round=g_roundIndex;
     int cup=g_cupId;
-    float *tuning=(float *)GetKartTuningEntry(GetEnemyParam(),cup,round,self->kartId);
-    float step=lbl_806DA444*(lbl_806DA448*tuning[1]);
+    KartTuningEntry *tuning=GetKartTuningEntry(GetEnemyParam(),cup,round,self->kartId);
+    float step=lbl_806DA444*(lbl_806DA448*tuning->accelRate);
     float minDelta=targetMin-self->minimumSpeed;
     if(step<minDelta) self->minimumSpeed+=step;
     else if(minDelta < -step) self->minimumSpeed-=step;
@@ -1610,34 +1611,22 @@ extern "C" {
 extern void SetAnimSpin(int obj);
 extern const float lbl_806DA46C;
 
-typedef struct SpinState {
-    char pad_0[8];
-    int animObj;
-    char pad_C[0x98];
-    unsigned char enabled;
-    unsigned char spinning;
-    char pad_A6[6];
-    float spinTime;
-    float pad_B0;
-    float vel[3];
-    int hitTimer;
-} SpinState;
 
-void PhysicsState_StartSpin(SpinState *self) {
+void PhysicsState_StartSpin(clEnemyRunInterface *self) {
     unsigned char busy;
 
-    if (self->enabled) {
+    if (self->grounded) {
         busy = 0;
-        if (self->spinning || self->hitTimer > 0) {
+        if (self->spinning || self->collisionTimer > 0) {
             busy = 1;
         }
         if (!busy) {
             self->spinning = 1;
-            SetAnimSpin(self->animObj);
-            self->spinTime = lbl_806DA46C;
-            self->vel[0] = constView::lbl_806DA42C;
-            self->vel[1] = constView::lbl_806DA42C;
-            self->vel[2] = constView::lbl_806DA42C;
+            SetAnimSpin(self->ownerId);
+            self->vectorA8.y = lbl_806DA46C;
+            self->vectorB4.x = constView::lbl_806DA42C;
+            self->vectorB4.y = constView::lbl_806DA42C;
+            self->vectorB4.z = constView::lbl_806DA42C;
         }
     }
 }
@@ -1783,11 +1772,11 @@ extern "C" {
 extern int g_roundIndex;
 extern int g_cupId;
 extern void *GetEnemyParam(void);
-extern char *GetKartTuningEntry(void *, int, int, int);
+extern KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
 extern float lbl_806DA448;
 
-static inline float AccelRate(char *entry) {
-    return lbl_806DA448 * *(float *)(entry + 4);
+static inline float AccelRate(KartTuningEntry *entry) {
+    return lbl_806DA448 * entry->accelRate;
 }
 
 void PhysicsState_AccelInterpolate(clEnemyRunInterface *self, float a, float b) {
@@ -1856,7 +1845,7 @@ void PhysicsState_AddPush(clEnemyRunInterface *self, const float *v) {
 void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
 int PhysicsState_IsColliding(clEnemyRunInterface *self) {
     int result = 0;
-    if (self->colliding != 0 || self->collisionTimer > 0) {
+    if (self->spinning != 0 || self->collisionTimer > 0) {
         result = 1;
     }
     return result;
@@ -1945,7 +1934,7 @@ float clEnemyRunType1::CalcSteering(float scale) {
     float steering;
     float result;
 
-    steering = *(float *)(GetKartTuningEntry(GetEnemyParam(), cup, round, kartId) + 0x30);
+    steering = GetKartTuningEntry(GetEnemyParam(), cup, round, kartId)->steerGain;
     if (100.0f < steering) {
         steering = 100.0f;
     }
@@ -1972,7 +1961,7 @@ float clEnemyRunType2::CalcSteering(float input) {
     float gain;
     float result;
 
-    gain = *(float *)(GetKartTuningEntry(GetEnemyParam(), cup, round, kartId) + 0x30);
+    gain = GetKartTuningEntry(GetEnemyParam(), cup, round, kartId)->steerGain;
     if (100.0f < gain) {
         gain = 100.0f;
     }
