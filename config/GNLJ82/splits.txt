@@ -1032,6 +1032,7 @@ game/Rand.c:
 	.text       start:0x800A06D0 end:0x800A07B4
 	.rodata     start:0x80321178 end:0x803211C0
 	.sdata      start:0x806CF160 end:0x806CF168
+	.sbss       start:0x806D1320 end:0x806D1328
 
 game/clGameMain.cpp:
 	extab       start:0x80009780 end:0x8000981C
