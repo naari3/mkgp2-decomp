@@ -310,7 +310,7 @@ unsigned char StrPcb_GetCommErrorFlag(void *);
 void DrawLinkErrorOverlay();
 void CardTaskWelcome_DrawStatus(REG_ARGS1(void *unused));
 void CreditHud_Draw(CreditHud *);
-void SpriteHandle_DrawSingleLayer(int);
+#include "game/SpriteHandle.h"
 void Game_Shutdown();
 }
 #include "game/types/clInputInterface.h"

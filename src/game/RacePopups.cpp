@@ -7,17 +7,9 @@
 #include "game/types/Vec2.h"
 
 extern "C" {
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
-void SpriteHandle_SetActiveFlag(int sprite, int active);
-void SpriteHandle_RecomputeCull(int sprite);
-void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
-void SpriteHandle_SetPos(int sprite, float x, float y);
-void SpriteHandle_SetScale(int sprite, float sx, float sy);
+#include "game/SpriteHandle.h"
 void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 int TweenI_GetValue(clCounterInterface *fader);
-void PreloadResource(int id);
-void ReleaseResource(int id);
 }
 
 #include "game/types/clYTaskInterface.h"

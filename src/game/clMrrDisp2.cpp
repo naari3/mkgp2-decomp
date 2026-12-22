@@ -21,8 +21,7 @@ struct clMrrItemEffect {
     }
 };
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *, int);
-void ResCtrl_Clear(ResCtrl *);
+#include "game/SpriteHandle.h"
 }
 inline void MrrTweenTick(clCounterInterface *t) { t->frame++; short limit=t->duration; if(t->frame>=limit) t->frame=limit; }
 static inline unsigned int MaskColor(int value) { int mask=-256; return value | mask; }
@@ -251,7 +250,6 @@ draw:
 #include "game/types/clMrrFace.h"
 
 extern "C" {
-extern void PreloadResource(int);
 extern int g_gameMode, g_cupId, g_roundIndex;
 
 }
@@ -302,7 +300,6 @@ extern "C" const float g_itemPanelFacePartOffsets[12] = {
 };
 
 #include "game/FlowScene.h"
-extern "C" void SpriteHandle_DrawOnce(ResCtrl *, int);
 #include "game/types/clMrrCaution.h"
 
 clMrrCaution::~clMrrCaution() {}

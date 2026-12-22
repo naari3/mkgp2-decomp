@@ -96,9 +96,7 @@ double cos(double x);
 int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
 void DebugPrintf(const char *fmt, ...);
-void SpriteHandle_DrawSingleLayer(int a);
-void SpriteHandle_DrawAllLayersThunk2(void);
-void ResCtrl_Clear(ResCtrl *r);
+#include "game/SpriteHandle.h"
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
 void clCSModel_SetAlpha(clCSModel *m, float a);

@@ -112,9 +112,7 @@ extern const float lbl_806DAF24;
 extern const float lbl_806DAF28;
 #include "game/clGame.h"
 unsigned char IsCardValid(void);
-void PreloadResource(int res);
-void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-void ResCtrl_Clear(ResCtrl *ctrl);
+#include "game/SpriteHandle.h"
 }
 
 static inline unsigned int PackGray(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
