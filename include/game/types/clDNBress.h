@@ -3,7 +3,7 @@
 
 #include "game/types/pmf.h"
 #include "game/types/Vec3f.h"
-#include "game/types/Particle.h"
+#include "game/types/BressParticle.h"
 #include "game/types/clMapEffectParts.h"
 
 struct HSD_JObj;
@@ -12,7 +12,7 @@ struct clMapAnimManager;
 
 struct clDNBress;
 PMF_TYPE(SpawnFn, clDNBress, void, ());
-PMF_TYPE(UpdFn, clDNBress, void, (Particle *p));
+PMF_TYPE(UpdFn, clDNBress, void, (BressParticle *p));
 
 /* The DN course dinosaur's breath (clDNBress.cpp). */
 struct clDNBress : clMapEffectParts {
@@ -36,9 +36,9 @@ struct clDNBress : clMapEffectParts {
     Vec3f x58;
     unsigned char hidden;
     int x68;
-    Particle parts[20];
-    Particle smoke[4];
-    Particle *freeSlot;
+    BressParticle parts[20];
+    BressParticle smoke[4];
+    BressParticle *freeSlot;
     SpawnFn spawn;
     UpdFn upd;
 
@@ -47,9 +47,9 @@ struct clDNBress : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
     void Tick();
-    void UpdFire1(Particle *p);
+    void UpdFire1(BressParticle *p);
     void SpawnFire1();
-    void UpdFire2(Particle *p);
+    void UpdFire2(BressParticle *p);
     void SpawnFire2();
     void Breathe();
 };
