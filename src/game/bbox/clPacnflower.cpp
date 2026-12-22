@@ -11,9 +11,9 @@ void *AllocArray(unsigned long);
 extern "C" {
 #include "game/speed_curves.h"
 }
-extern "C" const char lbl_80377AC4[0x13] = "MRA_pacnflower.dat";
+extern "C" const char kPacnflowerModelFile[0x13] = "MRA_pacnflower.dat";
 extern "C" const Vec sPacnflowerPos[2] = {{1864.099f, -209.300003f, -4210.87012f}, {1405.80701f, -209.300003f, -3928.46997f}};
-extern "C" const char lbl_80377AF0[0xD] = "DKA_pacn.dat";
+extern "C" const char kPacnModelFile[0xD] = "DKA_pacn.dat";
 extern "C" const float sPacnflowerRot[2] = {0.0f, 3.1415927f};
 extern "C" const Vec sPacnPos[5] = {
     {41.6474991f, 125.972099f, -2110.48999f},
@@ -24,13 +24,11 @@ extern "C" const Vec sPacnPos[5] = {
 };
 extern "C" const float sPacnRot[5] = {0.620000303f, 0.0699999258f, -0.609999597f, 2.82318544f, -2.21998906f};
 /* The two model files the ctor picks from by cup (.sdata). */
-extern "C" void *g_pacnflowerModelName = (void *)lbl_80377AC4;
-extern "C" void *g_pacnModelName = (void *)lbl_80377AF0;
+extern "C" void *g_pacnflowerModelName = (void *)kPacnflowerModelFile;
+extern "C" void *g_pacnModelName = (void *)kPacnModelFile;
 
 
 extern "C" {
-extern char __vt__12clPacnflower[];
-extern char __vt__16clMapEffectParts[];
 void Object_DtorWithGXSync(void *obj, int flag);
 void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);

@@ -10,7 +10,6 @@ struct clCSScenePlayDemo : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
-    void PrintClassName();
     DemoRace *loader;
     clCSScenePlayDemo(void *desc, void *arg) {
         done = 0;

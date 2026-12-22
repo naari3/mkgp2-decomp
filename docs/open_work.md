@@ -70,23 +70,32 @@ exception tables match the original DOL. See `docs/notes/tornado-native-c26-part
 
 ## C. Source restoration (matched already; the form is not the original's)
 
-**This is where new work goes (2026-12-01).** `python3 -I tools/restoration.py`
-on 2026-12-01 15:12Z, also on the Pages site
+**This is where new work goes.** `python3 -I tools/restoration.py` on
+2026-12-22 15:10Z (lane 1), also on the Pages site
 (<https://naari3.github.io/mkgp2-decomp/restoration.html>; how each number is
 counted: `docs/notes/restoration.md`). Every change here must leave
 `main.dol` byte-identical, and must be checked on a unit that is `Matching`.
+The 12-01 table that stood here is out of date: classes, inline asm, naming,
+byte-offset accesses and unit names are essentially done.
 
-| Measure | Now | Piece size | Parallel? |
-| --- | --- | --- | --- |
-| Vtables the compiler emits from a real class | 302 of 416 (114 hand-written arrays left) | one class family per agent; recipe `docs/notes/rtti_classes.md`, list `python3 -I tools/rtti_classes.py` | Yes, one unit-claim per unit. Three n3 threads work on this now (below): read the board and the claims before picking a family, and post the family you start |
-| Game functions still inline asm | 0 | See section B | Complete |
-| Type names with one definition | 3807 of 4126 (319 names, 716 extra copies) | one type name per commit; `tools/struct_merge.py`, `tools/struct_dedup.py`, `docs/notes/struct_dedup.md` | Poorly. Each merge edits many units and a shared header; run ONE agent on this, in batches, and announce batches on the board |
-| Members still called `unk_` / `field_` | 748 | one struct per agent | Yes per struct, but a rename touches every user of the header: land quickly, small commits |
-| Accesses by byte offset | 3023 | one unit per agent (replace `*(T *)((char *)p + N)` by a typed member; must stay 100 %) | Yes, by unit, with a claim |
-| Functions with a name | 4281 of 7611 | one unit or one class per agent | Conflict-prone: every rename edits `config/GNLJ82/symbols.txt`. Batch by address range, one agent per range, rebase before each push |
-| Source units still named by address | 755 of 2048 | follows naming | Same as naming; a unit rename also edits `configure.py` and `splits.txt` |
-| Data symbols with a name | 1006 of 32426 | by owning unit | Same as naming |
-| Marked fakematches | 185 comments in 119 files of `src/` and `include/` (`python3 tools/restoration.py`, charted on the restoration page) | one function per agent: find the natural form (`docs/matching_rules.md` section 3) | Yes, by unit, with a claim |
+| Measure | Now (12-22) | What is left / how |
+| --- | --- | --- |
+| Vtables the compiler emits from a class | 425 of 425 | Done |
+| Game functions still inline asm | 0 | Done (SDK asm is original, `tools/original_asm.json`) |
+| Type names with one definition | 1521 of 1531 (10 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md` |
+| Members still called `unk_` / `field_` | 13 | one struct at a time |
+| Accesses by byte offset | 2 | one at a time |
+| Functions with a name | 7602 of 7611 (9) | done: the 9 left are compiler `@N@` adjustor thunks, real names |
+| Source units still named by address | 1 of 553 | |
+| Data symbols with a name | 7018 of 32650 | by owning unit; most of the rest are pool literals and strings that become literals |
+| Initialised data defined by the unit that uses it | 2173449 of 2214262 bytes (98.2 %) | `tools/own_data.py`, and `.sdata2` pools below |
+| `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
+| Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
+| Units reordered after compiling (text / data) | 14 (238 functions, 85 data) | `tools/text_order.json`, `tools/data_order.json` |
+| Units with a declared extab order | 16 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22 |
+| Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
+| Units still NonMatching | 0 | |
+| Data-only units | 92 | autodata pieces; they go away as their users own their data |
 
 Fakematch sweep of 2026-12-01 (n3; nothing below needs repeating until the
 sources change): removing each marked `#pragma` (alone and together), each

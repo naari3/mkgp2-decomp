@@ -139,17 +139,8 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
 extern "C"{
-extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;
-extern int g_ccClass, g_kartVariant, g_humanPlayerCount;
-extern unsigned char g_rendererGateFlag, g_lakituStartAnimDone, g_namCamFlag;
-extern unsigned char lbl_806D0050, g_ezTopUseMenuSystem, g_autoAccelerate;
-extern unsigned char g_roundItemChoices[3];
-extern int g_itemChoiceMode;
-extern volatile int g_raceCounter;
-extern char __RTTI__16clEzTopInterface[8], lbl_806D0054[8];
+extern int g_cupId, g_gameMode, g_roundIndex;
 extern PlayerData g_playerData;
-extern void *lbl_804E5444[], *lbl_804E549C[], *__vt__16clSceneInterface[], *lbl_804E54D8[];
-extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void __dt__21ItemSelectChildSpriteFv(MenuWidget *, int);
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();

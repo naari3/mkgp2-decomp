@@ -22,7 +22,6 @@ extern void ItemEffectQuake_Tick();
 extern void ItemEffectSpin_Dtor();
 extern void ItemEffectSpin_Tick();
 extern void ItemState_InitKeyframeBufferAndArm();
-extern void dtor_80052744();
 extern void __dt__Q215nsCarBodyDamage14clDamageActionFv();
 extern unsigned char data_803F7690_data_803F7820[];
 extern char lbl_806CEE10[];

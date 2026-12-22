@@ -17,9 +17,9 @@ static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
 
 extern int WrapInRange(int value, int low, int high);
 extern void DebugPrintf(const char *format, ...);
-int InputCmd_DetectGesturePattern(InputCmdView *self);
+int InputCmd_DetectGesturePattern(InputCmd *self);
 
-static void InputCmd_ClearSamples(InputCmdView *self) {
+static void InputCmd_ClearSamples(InputCmd *self) {
     int i;
     for (i = self->capacity; i-- > 0;) {
         InputCmdSampleView *sample = &self->samples[i];
@@ -31,7 +31,7 @@ static void InputCmd_ClearSamples(InputCmdView *self) {
     }
 }
 
-static int ScanDoubleAccel(InputCmdView *self)
+static int ScanDoubleAccel(InputCmd *self)
 {
     int phase = 0;
     int budget = 15;
@@ -67,7 +67,7 @@ static int ScanDoubleAccel(InputCmdView *self)
     return 0;
 }
 
-static int ScanAccelAddBrake(InputCmdView *self)
+static int ScanAccelAddBrake(InputCmd *self)
 {
     int phase = 0;
     int budget = 15;
@@ -98,7 +98,7 @@ static int ScanAccelAddBrake(InputCmdView *self)
     return 0;
 }
 
-static int ScanAccelAndBrake(InputCmdView *self)
+static int ScanAccelAndBrake(InputCmd *self)
 {
     int phase = 0;
     int budget = 15;
@@ -127,7 +127,7 @@ static int ScanAccelAndBrake(InputCmdView *self)
     return 0;
 }
 
-int InputCmd_DetectGesturePattern(InputCmdView *self)
+int InputCmd_DetectGesturePattern(InputCmd *self)
 {
     int result;
     switch (self->config) {
@@ -142,7 +142,7 @@ int InputCmd_DetectGesturePattern(InputCmdView *self)
     return result;
 }
 
-void InputCmd_TickAndDetectAndClear(InputCmdView *self) {
+void InputCmd_TickAndDetectAndClear(InputCmd *self) {
     self->detected = 0;
     if (self->cooldown > 0) {
         self->cooldown--;
@@ -155,7 +155,7 @@ void InputCmd_TickAndDetectAndClear(InputCmdView *self) {
     }
 }
 
-void InputCmd_PushSample(InputCmdView *self, int code, float x, float y, float z) {
+void InputCmd_PushSample(InputCmd *self, int code, float x, float y, float z) {
     InputCmdSampleView *sample = &self->samples[self->writeIndex];
     sample->x = x;
     sample->y = y;
@@ -182,17 +182,12 @@ InputCmdSampleView::InputCmdSampleView()
 #pragma pop
 #endif
 
-struct InputCmdLifetime : InputCmdView {
-    ~InputCmdLifetime();
-    InputCmdLifetime(int);
-};
-
-InputCmdLifetime::~InputCmdLifetime()
+InputCmd::~InputCmd()
 {
     delete[] samples;
 }
 
-InputCmdLifetime::InputCmdLifetime(int count)
+InputCmd::InputCmd(int count)
 {
     mode = 0;
     config = s_jumpMode;
@@ -205,12 +200,12 @@ InputCmdLifetime::InputCmdLifetime(int count)
 }
 
 extern "C" {
-void InputCmd_SetCooldown(InputCmdView *self, int cooldown)
+void InputCmd_SetCooldown(InputCmd *self, int cooldown)
 {
     self->cooldown = cooldown;
 }
 
-unsigned char InputCmd_GetDetectedFlag(InputCmdView *self)
+unsigned char InputCmd_GetDetectedFlag(InputCmd *self)
 {
     return self->detected;
 }

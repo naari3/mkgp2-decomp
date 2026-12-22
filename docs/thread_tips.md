@@ -3658,7 +3658,89 @@ where the source needs an object (KartMovement `*(const volatile float
   (Poll, Draw, Update, destructor, constructor, the reverse of the source).
   The target has the constructor's 320/240 between Update's 6 and its
   1.5/3, which no order of the five functions gives.
+- Lane 1, 12-22, the result-screen half:
+  - PodiumPose.c: besides the padding (needs `"#preserve_comment": "1"`),
+    lbl_806D7A88 is read through a `const volatile float` in the
+    PoseChar ctor's fakematch; as a literal the ctor schedules differently.
+    Its ctor now has the rename `__ct__8PoseCharFiiPC4Vec3P4Vec3Pf` ->
+    PoseChar_ctor (own_pool compares functions by target name).
+  - KartInfoPanel.cpp (not deferred): target 255, -1, 1, 0; the ctor uses 0
+    (x, y) before 1 (alpha) in every form that keeps its code. The ctor's
+    position and alpha block is exactly `KartInfoPanel_SetPos(this, 0, 0);
+    KartInfoPanel_SetAlpha(this, 1)` inlined (text identical), but that
+    still pools 0 first; any order that pools 1 first changes the code.
+  - clCSPartsTARanking.cpp (deferred,auto, -sym on): target 9, 16, 394;
+    394 is the inlined Cursor() in the init list, 9/16 the ctor body.
+    Defining Cursor() after the ctors, or the body as a helper, does not
+    move it.
+  - clCSResultChallenge.cpp (47 of 47 entries) and resultscene_nm1.cpp
+    are pooled in another function order altogether, i.e. the same
+    generation-order problem as their extab_order entries.
+- Lane 2, 12-22:
+  - clFlowRound.c: target pi/180 (double), 320, 388, then the slot-tile
+    tick (0.0165 640 12 15 1, int-to-float magic), then RoundTiles_SetState
+    (0 0.7 10), the decide block (1/60, -1), Draw, Update, ctor. Plain
+    static helpers between SetState and `#pragma defer_codegen off` are
+    generated in reverse order before SetState, so PlaceArrows,
+    CreateTitle (the ctor's title block), a slot-tick helper and a Decide
+    helper (before SetState) give exactly the target pool. But the
+    slot-tick code (the switch over the slot state, case 5 creates the
+    sprite) is too big to be auto-inlined into Update: no pragma of this
+    compiler changes that, and splitting case 5 out (nested helper) still
+    leaves a call. Unsolved; the fakematch pragma and comment in
+    RoundTiles_SetState can only go once the pool is owned.
+  - clFlowGpPlease.cpp: own_pool now skips MSL's weak sqrtf
+    `$localstatic` doubles at the front of .sdata2 and reads relocations
+    from every `.rela.text` (-sym on). With that, `"#preserve_comment"` and
+    the extab @N keys renumbered, everything matches but one: the target
+    pools 255 before 640/480 in clFilterNode::Draw, while the code keeps
+    SetSize/Show before the colour. Computing the alpha first pools 255
+    first but schedules the multiply earlier; a `float k = 255.0f` local is
+    folded and pooled late. Unsolved.
 
+
+## Class names left in a string pool: three real causes (12-22)
+
+The "uncalled diagnostic member that prints class names" marks hide an
+ordinary class fact. Read where the name sits in the target pool:
+
+- **A base name alone at the very end of the pool** (clCSSceneCardBrowse,
+  "clCSPartsInerface"): the unit saw the base with inline slots and an inline
+  destructor, so it emitted the weak base table (and its name) that the
+  linker later dropped. Give the unit the same view of the header (here: do
+  not define `CLCSPARTS_EXTERN_DTOR`).
+- **`clSceneInterface` before the scene's own name** (clCSScenePlayDemo):
+  `#define CLSCENEINTERFACE_WEAK_TABLE` before the header, as
+  docs/matching_rules.md already says.
+- **A class's names after another class's but before the literals of its
+  own member** (RaceHudResultTA, clCSPartsAppearGhost): in a deferred unit
+  the order at the end is [class action of the last queued key-function
+  class] [all normal functions, reverse order] [remaining class actions,
+  each followed by that class's inline members]. A member whose literals
+  follow its class's names and whose code is the last function of the unit
+  is an inline member (defined in the class body); it comes out weak at the
+  same address.
+
+Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
+(over 8 bytes, or the literal goes to .sdata) to each function and run
+`strings` on the object.
+
+## Unrolled checksum loops need no pragma (12-22)
+
+`Card_VerifyChecksum` and `PlayerData_ReadCardVersion` carried
+`#pragma ppc_unroll_factor_limit 1` / `opt_unroll_count 16` and a hand-split
+16-byte loop. The plain `for (i = 0; i < 0x45; i++) sum += *p++;` already
+gives the 16x unroll plus scalar remainder; the pragmas only fixed register
+numbers. What fixes them naturally:
+
+- a separate cursor `u8 *p;` assigned (`p = raw;`) in the statement right
+  after the call that still uses `raw` (before the call, or inside the
+  argument, gives other registers);
+- the later signature loop indexed (`table[j] != value`) instead of walking
+  an `expected` pointer.
+
+When a pragma-marked loop differs only by a register swap, try a copy of the
+pointer first.
 
 ## "Scaled index in the result register" fakematches: amnet, clCSSceneCourceAdj, amcoin (2026-12-22)
 

@@ -7,9 +7,9 @@ void MemoryManager_Free(void *);
 void Object_DtorWithGXSync(void *, int);
 void *AllocArray(unsigned long);
 }
-const char lbl_803780C8[]  = "shooting_star.dat";
-const char lbl_803780DC[] = "star_dust.dat";
-const Vec3f lbl_803780EC[12] = {
+const char kShootingStarModelFile[]  = "shooting_star.dat";
+const char kStarDustModelFile[] = "star_dust.dat";
+const Vec3f kShootingStarPoints[12] = {
     { -112.0f, -112.0f, 0.0f },
     { -188.0f, -194.0f, 0.0f },
     { -258.0f, -268.0f, 0.0f },
@@ -24,7 +24,7 @@ const Vec3f lbl_803780EC[12] = {
     { -650.0f, -724.0f, 0.0f }
 };
 
-extern "C" { const char *g_shootingStarModelName = lbl_803780C8; const char *g_starDustModelName = lbl_803780DC; }
+extern "C" { const char *g_shootingStarModelName = kShootingStarModelFile; const char *g_starDustModelName = kStarDustModelFile; }
 static inline ViewJoint *child(ViewJoint *p) { if (p == 0) return 0; return p->child; }
 static inline ViewJoint *next(ViewJoint *p) { if (p == 0) return 0; return p->next; }
 clRBShootingStar::clRBShootingStar(clNormal3D *root) {
@@ -60,7 +60,7 @@ clRBShootingStar::~clRBShootingStar() {
 
 extern "C" {
 extern float g_randTable64[], g_randTable48[];
-extern const Vec3f lbl_803780EC[12];
+extern const Vec3f kShootingStarPoints[12];
 void HSD_JObjSetupMatrixSub(ViewJoint *);
 }
 static inline float variation(clRBShootingStar *o) {
@@ -119,7 +119,7 @@ static inline void updateMatrices(clRBShootingStar *o, int &i, unsigned int &mat
                     q->alpha = 0.0f;
                     q->speed = 0.025f + 0.05f * variation(o);
                     q->maxAlpha = 0.5f + 0.5f * variation(o);
-                    PSMTXMultVec(p->matrix, &lbl_803780EC[point], &q->pos);
+                    PSMTXMultVec(p->matrix, &kShootingStarPoints[point], &q->pos);
                 }
             }
         }

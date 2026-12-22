@@ -21,7 +21,6 @@ C_REGION_END
 #pragma cplusplus on
 
 extern "C" {
-extern char __vt__13clCSPartsGoal[];
 extern void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, float r, float g, float b, float a, int id, int flag);
 extern void Draw2D_SpriteRGBA(int layer, float x, float y, float sx, float sy, float sz, float a, int id, int flag);
 extern void Draw2D_SpriteScaled(int layer, float x, float y, float sx, float sy, int id, int flag);

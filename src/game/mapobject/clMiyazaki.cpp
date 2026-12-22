@@ -31,9 +31,12 @@ unsigned int g_miyazakiStreamHandle = 0xFFFFFFFF;
 unsigned char g_miyazakiSoundVolume = 0x7F;
 unsigned short g_miyazakiSoundPitch = 0x2000;
 int g_miyazakiViewerDrawId = -1;
-float lbl_806CFB80 = 1.0f;
+/* The viewer's animation rate and frame (set on entry and model load; the
+ * code that advances them is not in this build), and whether the debug menu
+ * is up with the viewer (set on entry; on exit a 0 brings the menu back). */
+float g_miyazakiViewerFrameRate = 1.0f;
 bool g_miyazakiViewerDrawNormals = 1;
-unsigned char lbl_806CFB85 = 1;
+unsigned char g_miyazakiViewerMenuShown = 1;
 }
 
 /* The console's zero data (.sbss 0x806D15F8..0x806D1650, .bss
@@ -50,7 +53,7 @@ unsigned int g_miyazakiViewerMode;
 MapDebugCamera *g_miyazakiViewerCamera;
 float g_miyazakiViewerRoll;
 clNormal3D *g_miyazakiViewerModel;
-float lbl_806D1624;
+float g_miyazakiViewerFrame;
 int g_miyazakiViewerTool;
 int g_miyazakiViewerPopupKind;
 int g_miyazakiViewerFilter;
@@ -120,7 +123,6 @@ clMiyazaki::clMiyazaki(const char *s) {
 
 namespace view11 {
 extern "C++" {
-extern char __vt__10clMiyazaki[];
 void PcbLink_Destroy(void);
 void DbgMenu_CloseAll(void);
 void DbgConsole_Free(void);
@@ -221,7 +223,7 @@ namespace view8 {
 extern "C++" {
 extern const char lbl_80376220[];
 extern "C" const char *g_miyazakiSoundBankNames[9];
-extern "C" unsigned char g_miyazakiSoundVolume, lbl_806CFB85;
+extern "C" unsigned char g_miyazakiSoundVolume, g_miyazakiViewerMenuShown;
 extern "C" bool g_miyazakiViewerDrawNormals;
 extern "C" unsigned short g_miyazakiSoundPitch;
 extern int g_characterId;
@@ -368,10 +370,10 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
             break;
         case 3:
             g_miyazakiViewerMode=sub;
-            lbl_806D1624=1.0f;
+            g_miyazakiViewerFrame=1.0f;
             g_miyazakiViewerDrawNormals=1;
             g_miyazakiViewerTool=0;
-            lbl_806CFB85=1;
+            g_miyazakiViewerMenuShown=1;
             g_miyazakiViewerFilter=0;
             g_miyazakiAccelHeldFrames=0;
             g_miyazakiBrakeHeldFrames=0;
@@ -827,7 +829,7 @@ namespace view5 {
 extern "C++" {
 extern clCamera *g_miyazakiViewerCamera;
 extern "C" int g_miyazakiViewerDrawId;
-extern "C" float lbl_806CFB80;
+extern "C" float g_miyazakiViewerFrameRate;
 extern "C" bool g_miyazakiViewerDrawNormals;
 extern const char lbl_80376B78[];
 void GXDrawDone(void);
@@ -924,8 +926,8 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
         HSD_CObjSetInterest(cobj, &at);
         HSD_CObjSetRoll(cobj, g_miyazakiViewerRoll);
     }
-    lbl_806D1624 = 0.0f;
-    lbl_806CFB80 = 1.0f;
+    g_miyazakiViewerFrame = 0.0f;
+    g_miyazakiViewerFrameRate = 1.0f;
     g_miyazakiViewerDrawNormals = 1;
     if (g_miyazakiViewerModel->archive != 0) {
         void *arc = Archive_GetCurrent(g_miyazakiViewerModel->archive);
@@ -1225,7 +1227,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
     case 0:
         switch (selection) {
         case 9:
-            if (lbl_806CFB85) {
+            if (g_miyazakiViewerMenuShown) {
                 char filename[0x100];
                 if (MapDebugFindFile(filename, item)) MiyazakiConsole_LoadCamera(filename);
             }
@@ -1340,9 +1342,9 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
             g_miyazakiViewerCamera = 0;
         }
         SetCourseScene3D(0);
-        if (lbl_806CFB85 == 0) {
+        if (g_miyazakiViewerMenuShown == 0) {
             if (g_dbgMenuActive != 1) g_dbgMenuActive = 1;
-            lbl_806CFB85 = 1;
+            g_miyazakiViewerMenuShown = 1;
         }
         return 0;
     }

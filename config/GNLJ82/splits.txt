@@ -3248,15 +3248,10 @@ game/clButtonLamp.cpp:
 	.rodata     start:0x8039FCF0 end:0x8039FD18
 	.sbss       start:0x806D1878 end:0x806D1880
 
-game/TextRenderer_DrawEntry.c:
-	extab       start:0x800156C4 end:0x800156CC
-	extabindex  start:0x80028298 end:0x800282A4
-	.text       start:0x801DAF38 end:0x801DB278
-
 game/DisplayContext.c:
-	extab       start:0x800156CC end:0x800156EC
-	extabindex  start:0x800282A4 end:0x800282D4
-	.text       start:0x801DB278 end:0x801DB800
+	extab       start:0x800156C4 end:0x800156EC
+	extabindex  start:0x80028298 end:0x800282D4
+	.text       start:0x801DAF38 end:0x801DB800
 	.rodata     start:0x8039FD18 end:0x8039FD8C
 
 game/EnemyItemTable.c:

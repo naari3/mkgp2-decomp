@@ -88,7 +88,7 @@ inline void YIState::Update() {
     }
     CObj_GetEyePosition(GetCourseScene3D(), &pos);
     if (!g_longRoundFlag) {
-        if (InQuad((const float *)lbl_80370C78, &pos) == 1) {
+        if (InQuad(kYIShortRoundSoundQuad, &pos) == 1) {
             if (++x20 >= 0x78) {
                 x20 = 0;
             }
@@ -97,7 +97,7 @@ inline void YIState::Update() {
             }
         }
     } else {
-        if (InQuad((const float *)lbl_80370CB8, &pos) == 1) {
+        if (InQuad(kYILongLoopQuad, &pos) == 1) {
             if (!c) {
                 SoundMgr_PlaySE(0x40);
                 c = 1;
@@ -116,7 +116,7 @@ inline void YIState::Update() {
                 SoundMgr_Stop(0x40);
             }
         }
-        if (InQuad((const float *)lbl_80370C98, &pos) == 1) {
+        if (InQuad(kYILongTimerQuad, &pos) == 1) {
             x24++;
             if (x24 >= 0x168) {
                 SoundMgr_Stop(0x3F);

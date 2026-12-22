@@ -1699,7 +1699,7 @@ static inline void CreateInputState(void)
 }
 
 #include "game/types/CourseEnvironment.h"
-struct InputCmd { char data[0x30]; InputCmd(int frames); };
+#include "game/InputCmd.h"
 struct PlayerDriver : KartDriver {
     PlayerDriver(int chara, void *start) : KartDriver(GetDisplayBufferIndex(), chara, start, 0, 0, 0) {}
 };

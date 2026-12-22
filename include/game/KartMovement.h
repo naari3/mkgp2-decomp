@@ -39,6 +39,9 @@ typedef struct KartMoveParams {
     /* +0x08C */ float rearWheelRadius;
 } KartMoveParams;
 
+#ifdef __cplusplus
+struct KartAudioChannel;
+#endif
 typedef struct KartMovement {
     /* +0x000 */ void *owner;
     /* +0x004 */ KartMoveParams *config;
@@ -64,6 +67,8 @@ typedef struct KartMovement {
 #ifdef __cplusplus
     /* clCGameDN's jump-distance mode simulates on a copy (JumpDistanceMode_CopyKartMovement). */
     KartMovement(const KartMovement &src);
+    /* KartMovement_Init (car.cpp creates one per kart). */
+    KartMovement(int, void *, struct KartAudioChannel *, float, float, float);
     ~KartMovement();
 #endif
 } KartMovement;

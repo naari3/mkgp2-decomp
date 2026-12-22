@@ -205,10 +205,7 @@ void ShadowBillboard_SetVec3At0x70(ShadowBillboard *sb, const Vec3f *v)
 #include "game/singleton.h"
 
 
-typedef struct PlayCamera {
-    unsigned char pad00[0x5C];
-    void *buffer; /* 0x5C */
-} PlayCamera;
+#include "game/types/PlayCamera.h"
 
 extern void *g_screenEffect; /* camera effect singleton */
 

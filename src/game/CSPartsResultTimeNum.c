@@ -11,11 +11,11 @@ C_REGION_END
 #define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"
 
-static const CSAnimKey CSPartsResultTimeNum_rodata_80361C48[1] = {
+static const CSAnimKey kTimeNumShowKeys[1] = {
     { CSANIM_HOLD, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f }
 };
 
-static const CSAnimKey CSPartsResultTimeNum_rodata_80361C74[4] = {
+static const CSAnimKey kTimeNumBlinkKeys[4] = {
     { CSANIM_LABEL, 0, 0, 0, 0.0f, 0.0f, -1.5707964f, 1.0f, 1.0f, 1.0f, 0.5f },
     { CSANIM_TWEEN, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 20, 0, 0, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.8f },
@@ -26,8 +26,8 @@ static const CSAnimKey CSPartsResultTimeNum_rodata_80361C74[4] = {
 
 clCSPartsResultTimeNum::clCSPartsResultTimeNum(int res) {
     PreloadResource(res);
-    Add(new clCSAnim(res, 0, 0, CSPartsResultTimeNum_rodata_80361C48, 0));
-    Add(new clCSAnim(res, 3, 0, CSPartsResultTimeNum_rodata_80361C74, 0));
+    Add(new clCSAnim(res, 0, 0, kTimeNumShowKeys, 0));
+    Add(new clCSAnim(res, 3, 0, kTimeNumBlinkKeys, 0));
 }
 
 clCSPartsResultTimeNum::~clCSPartsResultTimeNum() {
