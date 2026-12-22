@@ -32,7 +32,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/GXChannel.h"
 
-#include "game/types/Particle.h"
+#include "game/types/BressParticle.h"
 
 #include "game/types/clMapEffectParts.h"
 
@@ -363,7 +363,7 @@ void clDNBress::Breathe() {
 }
 
 void clDNBress::SpawnFire2() {
-    Particle *p = freeSlot;
+    BressParticle *p = freeSlot;
     if (p == 0) {
         return;
     }
@@ -391,7 +391,7 @@ void clDNBress::SpawnFire2() {
 }
 
 #define self this
-void clDNBress::UpdFire2(Particle *p) {
+void clDNBress::UpdFire2(BressParticle *p) {
     if (p == 0) {
         return;
     }
@@ -425,7 +425,7 @@ void clDNBress::UpdFire2(Particle *p) {
 
 #define self this
 void clDNBress::SpawnFire1() {
-    Particle *p = self->freeSlot;
+    BressParticle *p = self->freeSlot;
     if (p == 0) {
         return;
     }
@@ -456,7 +456,7 @@ void clDNBress::SpawnFire1() {
 #undef self
 
 #define self this
-void clDNBress::UpdFire1(Particle *p) {
+void clDNBress::UpdFire1(BressParticle *p) {
     if (p == 0) {
         return;
     }
@@ -502,7 +502,7 @@ void clDNBress::Tick() {
         return;
     }
     for (int i = 0; i < 4; i++) {
-        Particle *p = &smoke[i];
+        BressParticle *p = &smoke[i];
         if (p->active == 1) {
             p->pos.y = p->v.y * p->speed + p->pos.y;
             p->scale += p->grow;

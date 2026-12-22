@@ -1,6 +1,6 @@
 #include "game/mapobject/mapobject.h"
 struct CourseRodata { char pad0[0x55C]; const void *normal[13]; char pad590[0x104]; const void *other[13]; char pad6c8[0x14]; char log[0x2C]; char extra[0x10]; char joint[0x1C]; char ready[4]; };
-extern "C" const CourseRodata lbl_803BF440;
+extern "C" const CourseRodata ModelBank_rodata_803BF440;
 struct ModelPair {
     int id;
     clNormal3D *obj[2];
@@ -38,7 +38,7 @@ struct ModelBank {
 };
 extern "C" ModelBank *lbl_806D19B4;
 extern "C" ModelBank *fn_801F9B64() {
-    const CourseRodata *rd = &lbl_803BF440;
+    const CourseRodata *rd = &ModelBank_rodata_803BF440;
     if (!lbl_806D19B4) lbl_806D19B4 = new ModelBank(rd);
     return lbl_806D19B4;
 }

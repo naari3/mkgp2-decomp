@@ -1,10 +1,14 @@
 /*
- * clYokome.cpp, 0x80209FA4..0x8020AA98: the job-runner singleton, clYokome
+ * clYokome.cpp, 0x80209FA4..0x8020A454: the job-runner singleton and clYokome
  * (the clJobRunner debug mode: mode select menu and per-frame timing
- * overlay), clFloatCntScheduler (game/types/clFloatCntScheduler.h), the
- * float/int tween helpers and the decimal digit helpers. One TU: the extab
- * blob follows the address order, so the definitions below run in reverse
- * address order (deferred code generation reverses them).
+ * overlay). The extab blob follows the address order, so the definitions
+ * below run in reverse address order (deferred code generation reverses
+ * them).
+ *
+ * .rodata is 0x803C2840..0x803C2DE8: the speed table, the job names and
+ * table, then (class data first under deferred generation) the names of
+ * clYokome and clJobRunner, then Draw's format strings. The scheduler and
+ * digit helpers that used to follow in this file are clFloatCntScheduler.cpp.
  */
 
 #include "game/FlowScene.h"
@@ -42,11 +46,30 @@ clSceneInterface *clItemViewer_Create(void);
 
 #include "game/types/JobEntry.h"
 
-#include "game/types/JobRodata.h"
+/* .rodata 0x803C2840, the first object of this unit: the speed table every
+ * includer of the shared header carries. Nothing here reads it; Draw
+ * addresses its strings and the job table from the start of the section. */
+#include "game/speed_curves.h"
+
+/* The mode select menu: scene type and the name it is listed under. */
+static const JobEntry g_yokomeJobs[14] = {
+    { 14, "Menu Disp" },
+    { 5, "Menu test." },
+    { 15, "Result Disp" },
+    { 6, "Item Setting" },
+    { 7, "Cup Select Viewer." },
+    { 11, "TEV Setting test." },
+    { 0, "Game parameter." },
+    { 1, "Screen Adjust." },
+    { 10, "GameFont test." },
+    { 2, "Ez title." },
+    { 3, "Particle test." },
+    { 8, "Performance test." },
+    { 12, "New sprite test." },
+    { 13, "Old sprite sample." }
+};
 
 extern "C" {
-extern const JobRodata lbl_803C2840;
-extern const JobEntry g_yokomeJobs[14];
 extern const char lbl_806DABC8[2];
 extern const char lbl_806DABCC[8];
 }
@@ -97,174 +120,6 @@ static inline clSceneInterface *CreateJob(int type) {
     }
 }
 
-/* ---- fade keyframe sequence ---- */
-
-#include "game/types/clFloatCntScheduler.h"
-#include "game/types/TweenI.h"
-
-extern "C" const float lbl_806DABD8;
-extern "C" const float lbl_806DABE8;
-extern "C" const float lbl_806DABEC;
-
-/* ---- decimal digit helpers ---- */
-
-extern "C" const float lbl_806DABF0;
-
-/* The three format strings of clYokome::Draw (read through the lbl_803C2840
- * anchor, include/game/types/JobRodata.h) and the pad to the next 8. */
-struct YokomeFormats {
-    char selectFmt[20];
-    char runFmt[20];
-    char drawFmt[20];
-    int pad;
-};
-
-/* Draw reaches these through the anchor only, so keep them from dead-stripping. */
-#pragma force_active on
-extern "C" {
-extern const YokomeFormats kYokomeFormats;
-const YokomeFormats kYokomeFormats = {
-    "Select ID Number %d",
-    "run proc  : %d(us)",
-    "draw proc : %d(us)",
-    0
-};
-const unsigned int kYokomeDigitLimits[7] = {
-    0x36EE80, 0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA
-};
-const unsigned int kYokomeDigitUnits[7] = {
-    0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA, 0x1
-};
-}
-#pragma force_active reset
-
-extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
-    unsigned int r = 0;
-    unsigned int v;
-    int i;
-
-    if ((pos | (6 - pos)) >= 0) {
-        v = lbl_806DABF0 * time;
-        if (v >= kYokomeDigitLimits[0]) {
-            if (pos & ~2) {
-                r = 9;
-            } else {
-                r = 5;
-            }
-        } else {
-            for (i = 0; i <= pos; i++) {
-                unsigned int u = kYokomeDigitLimits[i];
-                while (v >= u) {
-                    v -= u;
-                }
-            }
-            r = v / kYokomeDigitUnits[pos];
-        }
-    }
-    return r;
-}
-
-extern "C" unsigned int Fraction_GetDigit(unsigned int value, int pos) {
-    unsigned int digit = 0;
-    if ((pos & ~3) == 0) {
-        unsigned int p = 10;
-        int i;
-        for (i = 0; i < pos; i++) {
-            p = (p << 3) + (p << 1);
-        }
-        while (value >= p) {
-            value -= p;
-        }
-        digit = ((value << 3) + (value << 1)) / p;
-    }
-    return digit;
-}
-
-void clFloatCntSchedule::Append(int dur, float to) {
-    clFloatCntSchedule *tail = this;
-    clFloatCntSchedule *n = next.p;
-    while (n != 0) {
-        tail = n;
-        n = n->next.p;
-    }
-    float from = tail->to;
-    tail->next.Reset(new clFloatCntSchedule(dur, from, to));
-}
-
-void TweenI::Set(int f, int t, short d) {
-    from = f;
-    to = t;
-    duration = d;
-    frame = 0;
-    rate = ((t - f) << 16) / d;
-}
-
-extern "C" int TweenI_GetValue(TweenI *self) {
-    short n = self->duration;
-    short t = self->frame;
-    int result;
-
-    if (t <= 0) {
-        result = self->from;
-    } else if (t >= n) {
-        result = self->to;
-    } else {
-        int value = self->rate * t;
-        int step = value >> 16;
-        value = step + self->from;
-        result = value;
-    }
-    return result;
-}
-
-void Tween::Set(float f, float t, short d) {
-    from = f;
-    to = t;
-    duration = d;
-    frame = 0;
-    rate = (lbl_806DABD8 * (t - f)) / d;
-}
-
-extern "C" float Tween_GetValue(const clFloatCounter *self) {
-    int t = self->frame;
-    int n = self->duration;
-    float value;
-    if ((short)t <= 0) {
-        value = self->x;
-    } else if (t >= n) {
-        value = self->y;
-    } else {
-        float step = self->z * t;
-        step = self->x + lbl_806DABEC * step;
-        value = step;
-    }
-    return value;
-}
-
-clFloatCntScheduler::clFloatCntScheduler(clFloatCntSchedule *h, bool l)
-    : clCntSchedulerInterface(l), head(h), cur(head), tween(new Tween(lbl_806DABE8)) {
-    Load();
-}
-
-bool clFloatCntScheduler::Done() {
-    if (!loop) {
-        Tween *t = tween.p;
-        return t->Done() && cur == 0;
-    }
-    return false;
-}
-
-void clFloatCntScheduler::Update() {
-    tween.p->Step();
-    if (tween.p->Done()) {
-        if (cur != 0) {
-            Load();
-        } else if (loop) {
-            cur = head;
-            Load();
-        }
-    }
-}
 
 extern "C" clJobRunner *clYokome_Create(void) {
     return new clYokome;
@@ -304,7 +159,6 @@ int clYokome::Update() {
 }
 
 void clYokome::Draw() {
-    const JobRodata *rd = &lbl_803C2840;
     const JobEntry *e;
     int i;
     char buf[0x40];
@@ -313,9 +167,9 @@ void clYokome::Draw() {
 
     drawStart = OSGetTick();
     if (task == 0) {
-        OverlayText(1, 3, 5, rd->selectFmt, sel);
+        OverlayText(1, 3, 5, "Select ID Number %d", sel);
         OverlayText(1, 3, sel + 7, lbl_806DABC8);
-        for (i = 0, e = rd->entries; i < 14; i++, e++) {
+        for (i = 0, e = g_yokomeJobs; i < 14; i++, e++) {
             sprintf(buf, lbl_806DABCC, i, e->name);
             OverlayText(1, 5, i + 7, buf);
         }
@@ -326,8 +180,8 @@ void clYokome::Draw() {
     runUs = OSTicksToMicroseconds(updateEnd - updateStart);
     drawUs = OSTicksToMicroseconds(drawEnd - drawStart);
     DeadCounter_Set_ced48(4);
-    OverlayText(1, 5, 0x1C, rd->runFmt, runUs);
-    OverlayText(1, 5, 0x1D, rd->drawFmt, drawUs);
+    OverlayText(1, 5, 0x1C, "run proc  : %d(us)", runUs);
+    OverlayText(1, 5, 0x1D, "draw proc : %d(us)", drawUs);
     DeadCounter_Set_ced48(7);
 }
 

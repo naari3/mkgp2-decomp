@@ -45,7 +45,7 @@ void CoinCounter::Show() {
     param.a = -1;
     param.b = 0x1CFE;
     param.c = lbl_806DC020;
-    param.d = lbl_803F0848;
+    param.d = ContinueScene_rodata_803F0848;
     param.e = lbl_806DC020;
     param.f = 0;
     param.g = 0;

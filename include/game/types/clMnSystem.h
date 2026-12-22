@@ -30,8 +30,8 @@ extern int g_ccClass;
 extern unsigned char g_playConfirmed;
 extern unsigned char g_roundItemChoices[3];
 extern int g_cardMode;
-extern void *lbl_803FDF28[];
-extern void *lbl_803FDF40[];
+extern void *clMenuInput_data_803FDF28[];
+extern void *clMenuInput_vtable_803FDF40[];
 void *Alloc(unsigned long size);
 clMnSetting *clMnSetting_GetInstance(void);
 void clMnCardInfo_Reset(clMnSetting *mgr);
@@ -64,9 +64,9 @@ void clStream_setVolume(int slot, int vol);
 static inline void CreateInputState() {
     InputImpl *p = (InputImpl *)Alloc(0x28);
     if (p != 0) {
-        p->vt = lbl_803FDF28;
+        p->vt = clMenuInput_data_803FDF28;
         g_pInputState = (InputState *)p;
-        p->vt = lbl_803FDF40;
+        p->vt = clMenuInput_vtable_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;

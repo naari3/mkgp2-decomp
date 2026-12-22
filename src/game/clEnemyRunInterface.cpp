@@ -461,7 +461,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
      * gives them distinct registers across the optional rival adjustment. */
     float heading, distance;
     float oldTurn, savedStep;
-    const char *constants=lbl_803BD920;
+    const char *constants=clEnemyRunInterface_rodata_803BD920;
     if (self->steeringLock>0) --self->steeringLock;
     if (!self->enabled) return;
 
@@ -843,7 +843,7 @@ struct RivalProbeOffset {
         : x(distance * cosine), z(distance * sine) {}
 };
 extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
-    const char *constants=lbl_803BD920;
+    const char *constants=clEnemyRunInterface_rodata_803BD920;
     PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
     if(!entry || entry->node<0) return 0.0f;
     self->avoiding=0;
@@ -1253,14 +1253,14 @@ extern "C" void KartPhysics_AlignToGround(PhysicsGroundState *self, Vec3 *positi
     float fallbackPenetration = lbl_806DA428 * self->scale;
     for (int corner = 0; corner < 4; ++corner) {
         float height = 0.0f;
-        PhysicsCollisionVec *src = &lbl_803BDD28[corner];
+        PhysicsCollisionVec *src = &clEnemyRunInterface_rodata_803BDD28[corner];
         float y = src->y;
         CollisionVec scaled(src->x, y, src->z);
         ScaleGroundCorner(scaled, self->scale);
         self->corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         self->corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         self->corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
-        Vec3 query = lbl_803BDE24;
+        Vec3 query = clEnemyRunInterface_rodata_803BDE24;
         query.x = self->corners[corner].x;
         query.y = self->corners[corner].y;
         query.z = self->corners[corner].z;
@@ -1423,7 +1423,7 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
     unsigned char applied = 0;
     for (int corner = 0; corner < 4; ++corner) {
         PhysicsCollisionVec scaled;
-        const PhysicsCollisionVec &offset = lbl_803BDD28[corner];
+        const PhysicsCollisionVec &offset = clEnemyRunInterface_rodata_803BDD28[corner];
         SetScaledWallVector(scaled, offset.x, offset.y, offset.z, self->scale);
         PhysicsCollisionVec correction;
         PhysicsCollisionVec normal;
@@ -1513,7 +1513,7 @@ static inline unsigned char HasCollisionFlag(unsigned long long flags, unsigned 
 extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 {
     self->collidedKart = 0;
-    char *strings = lbl_803BD920;
+    char *strings = clEnemyRunInterface_rodata_803BD920;
     unsigned char hit = 0;
     PhysicsCollisionHit *collision = (PhysicsCollisionHit *)self->collidedObject;
     PhysicsCollisionVec direction;
@@ -1668,7 +1668,7 @@ extern int PathFollower_GetWaypointIndex(void *);
 extern void DebugPrintf(const char *, ...);
 
 /* element type read off the values (all floats), not from code */
-const float lbl_803BD920[258] = {
+const float clEnemyRunInterface_rodata_803BD920[258] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
     66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
     66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
@@ -1703,7 +1703,7 @@ const float lbl_803BD920[258] = {
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 9.6f,
     9.6f, 12.0f
 };
-const unsigned int lbl_803BDD28[12] = {
+const unsigned int clEnemyRunInterface_rodata_803BDD28[12] = {
     0x40E66667, 0x00000000, 0x4119999A, 0xC0E66667, 0x00000000, 0x4119999A,
     0x40E66667, 0x00000000, 0xC119999A, 0xC0E66667, 0x00000000, 0xC119999A,
 };
@@ -1717,7 +1717,7 @@ const int EnemyRun_BaseInit_rodata_803BDD58[51] = {
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0
 };
-const unsigned int lbl_803BDE24[9] = {
+const unsigned int clEnemyRunInterface_rodata_803BDE24[9] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000,
 };

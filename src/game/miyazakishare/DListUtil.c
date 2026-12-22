@@ -17,11 +17,11 @@
 #include "game/DListGeometryPrivate.h"
 
 /* .rodata 0x80376F60..0x80377030 */
-const char lbl_80376F60[60] = { 0 };
+const char DListUtil_rodata_80376F60[60] = { 0 };
 const char lbl_80376F9C[] = "miyazakishare.cpp";
 const char lbl_80376FB0[] = "Unknown DLCommand \n";
 const char lbl_80376FC4[] = "my class library";
-const char lbl_80376FD8[88] =
+const char AdjustColorMObj_InitClass_rodata_80376FD8[88] =
     "adjustment color mobj\0\0\0"
     "GX_VA_POS\n\0\0"
     "  GX_DIRECT is not support \n\0\0\0\0"
@@ -605,7 +605,7 @@ unsigned int g_dlistVtxSize;
 void *g_savedMObjDefaultClass;
 }
 extern "C" const char lbl_80376FC4[];
-extern "C" const char lbl_80376FD8[];
+extern "C" const char AdjustColorMObj_InitClass_rodata_80376FD8[];
 extern "C" HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 extern "C" int hsdObjIsDescendantOf(void *obj, void *info);
 extern "C" void *HSD_MObjGetDefaultClass(void);
@@ -879,7 +879,7 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec
         }
     }
 }
-extern const char lbl_80376F60[];
+extern const char DListUtil_rodata_80376F60[];
 extern void DebugPrintf(const char *, ...);
 
 #pragma cplusplus on
@@ -964,7 +964,7 @@ float LookupCos(float a) {
 }
 
 void DList_SetupVtxLayout(VtxDesc *verts) {
-    const char *messages = lbl_80376F60;
+    const char *messages = DListUtil_rodata_80376F60;
     int i;
     g_dlistVtxSize = 0;
     if (verts == 0) return;
@@ -1371,7 +1371,7 @@ advance:
 #pragma push
 #pragma use_lmw_stmw on
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
-    const char *messages=lbl_80376F60;
+    const char *messages=DListUtil_rodata_80376F60;
     BoundsVec v;
     HSD_PObj *pobj;
     unsigned int n;
@@ -1410,7 +1410,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
 #pragma push
 #pragma use_lmw_stmw on
 int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius) {
-    const char *messages=lbl_80376F60;
+    const char *messages=DListUtil_rodata_80376F60;
     BoundsVec v=*(const BoundsVec *)(messages+0x0c);
     BoundsVec lo=*(const BoundsVec *)(messages+0x18);
     BoundsVec hi=*(const BoundsVec *)(messages+0x24);
@@ -1875,7 +1875,7 @@ extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
 }
 
 extern "C" void AdjustColorMObj_InitClass(void) {
-    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, lbl_80376FC4, lbl_80376FD8, 0x54, 0x24);
+    hsdInitClassInfo(&g_adjustColorMObjClass, &hsdMObj, lbl_80376FC4, AdjustColorMObj_InitClass_rodata_80376FD8, 0x54, 0x24);
     g_adjustColorMObjClass.load = AdjustColorMObj_Load;
     g_adjustColorMObjClass.setupTev = AdjustColorMObj_SetupTev;
 }

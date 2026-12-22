@@ -10,7 +10,7 @@
 #include "game/types/clMnPedalTasks.h"
 
 extern "C" {
-extern int lbl_806D19B8;
+extern int g_cardMenuStep;
 void SetSyncTarget(int); void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); void PreloadResource(int);
 void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void CardName_ReleaseTexture();
@@ -205,7 +205,7 @@ struct clMnCard : clSceneInterface {
     VHolder<FlowSceneList> seq;
     int step;
     clMnCard() : seq(new clMnTaskManager), step(0) {
-        SetSyncTarget(9); lbl_806D19B8 = 0;
+        SetSyncTarget(9); g_cardMenuStep = 0;
         TextRenderer_GetInstance(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
         FlowSceneList *list = seq.p;
         MnTaskManager_Add(list, (clMnTaskInterface *)new clMnCardT0, 0);

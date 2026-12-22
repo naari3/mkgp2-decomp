@@ -14,7 +14,7 @@ def trace(src,env=None,keep=None):
     import shutil; shutil.rmtree(d)
     return lines,r.stdout+r.stderr
 TGT={'li':6,'b0':3,'b1':5,'b2':6,'b3':5,'role':0,'roleT':0,'host':3,'flag2v':3,'st0':4,'st1':0,'f5':0,'f5T':3,'scene':6,'word':9,'f7':4,'base':5,'lisT':3,'v23':0,'re':10,'a4':7,'a4T':8,'a8':6,'a8T':7,'ae':7,'c4':0,'ph':0,'v29':3,'s0':6,'s1':4,'s2':3,'s3':4,'s4':3,'s5':4,'s6':0,'t0':9,'t1':6,'t2':8,'t3':6}
-SYM={'g_localPcbRole':'role','g_isCommHost':'host','PCBComm_BuildBroadcastSlot_bss_806D12A0':'flag2v','lbl_806D129C':'f5','g_currentSceneState':'scene','lbl_806D12AD':'f7','g_raceEnded':'re','lbl_806D11A4':'a4','lbl_806D11A8':'a8','lbl_806D12AE':'ae','PCBComm_BuildBroadcastSlot_bss_806D12C4':'c4','g_isPcbHost':'ph'}
+SYM={'g_localPcbRole':'role','g_isCommHost':'host','PCBComm_BuildBroadcastSlot_bss_806D12A0':'flag2v','lbl_806D129C':'f5','g_currentSceneState':'scene','lbl_806D12AD':'f7','g_raceEnded':'re','lbl_806D11A4':'a4','lbl_806D11A8':'a8','clGame_bss_806D12AE':'ae','PCBComm_BuildBroadcastSlot_bss_806D12C4':'c4','g_isPcbHost':'ph'}
 def analyze(lines):
     pre=[l.split(None,4) for l in lines if l.startswith('PCODE pre ')]
     blocks={}

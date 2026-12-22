@@ -550,10 +550,10 @@ void *const lbl_803F0618[99] = {
     (void *)&lbl_806DBFE0,
     (void *)&lbl_806DBFE0
 };
-const lbl_803F07A4_Pool lbl_803F07A4 = {
+const lbl_803F07A4_Pool g_continueCreditFormats_rodata_803F07A4 = {
     "コインをあと%d枚"
 };
-const lbl_803F07B8_Pool lbl_803F07B8 = {
+const lbl_803F07B8_Pool g_continueCreditFormats_rodata_803F07B8 = {
     "あと%d00円"
 };
 const char lbl_803F07C4[] = "clMnCardT0Interface";

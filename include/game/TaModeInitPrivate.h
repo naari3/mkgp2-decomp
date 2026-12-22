@@ -52,7 +52,7 @@ extern int g_gameMode;
 extern unsigned char g_isCommHost;
 extern int g_spawnedKartCount;
 extern unsigned char g_finalLapCoinJumpEnabled;
-extern int lbl_806D1050;
+extern int g_vsPeerLap;
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;

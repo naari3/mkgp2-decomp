@@ -80,7 +80,7 @@ extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern unsigned char g_isCommHost, PCBComm_BuildBroadcastSlot_bss_806D12A0, g_cardUse;
-extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, lbl_806D12AE, g_isPcbHost;
+extern unsigned char g_raceEnded, PCBComm_BuildBroadcastSlot_bss_806D12C4, clGame_bss_806D12AE, g_isPcbHost;
 extern unsigned char g_roundItemChoices[3];
 extern int g_localPcbRole, g_battleLoadDone, g_currentSceneState;
 extern unsigned int g_syncCupId;
@@ -118,7 +118,7 @@ void PCBComm_BuildBroadcastSlot(void)
     slot->header.bytes.state.raceEnded = g_raceEnded;
     slot->header.bytes.state.entryPressed = g_pcbEntryPressed;
     slot->header.bytes.state.creditChanged = g_pcbCreditChanged;
-    slot->header.bytes.state.flag0 = lbl_806D12AE;
+    slot->header.bytes.state.flag0 = clGame_bss_806D12AE;
     slot->header.bytes.status.flag7 = g_cardUse;
     slot->header.bytes.status.card = card;
     slot->header.bytes.status.confirmed = confirmed;

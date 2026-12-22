@@ -5,47 +5,47 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char lbl_803C5A60[];
-extern char lbl_803C5AD8[];
-extern char lbl_803C5B50[];
-extern char lbl_803C5BC8[];
-extern char lbl_803C5C40[];
-extern char lbl_803C5CB8[];
-extern char lbl_803C5D30[];
-extern char lbl_803C5DA8[];
+extern char clCSSceneAccoladeTA_rodata_803C5A60[];
+extern char clCSSceneAccoladeTA_rodata_803C5AD8[];
+extern char clCSSceneAccoladeTA_rodata_803C5B50[];
+extern char clCSSceneAccoladeTA_rodata_803C5BC8[];
+extern char clCSSceneAccoladeTA_rodata_803C5C40[];
+extern char clCSSceneAccoladeTA_rodata_803C5CB8[];
+extern char clCSSceneAccoladeTA_rodata_803C5D30[];
+extern char clCSSceneAccoladeTA_rodata_803C5DA8[];
 
 
 /* decl: unsigned int */
 void *const lbl_806DB018[1] = {
-    (void *)&lbl_803C5A60
+    (void *)&clCSSceneAccoladeTA_rodata_803C5A60
 };
 /* decl: unsigned int */
 void *const lbl_806DB01C[1] = {
-    (void *)&lbl_803C5AD8
+    (void *)&clCSSceneAccoladeTA_rodata_803C5AD8
 };
 /* decl: unsigned int */
 void *const lbl_806DB020[1] = {
-    (void *)&lbl_803C5B50
+    (void *)&clCSSceneAccoladeTA_rodata_803C5B50
 };
 /* decl: unsigned int */
 void *const lbl_806DB024[1] = {
-    (void *)&lbl_803C5BC8
+    (void *)&clCSSceneAccoladeTA_rodata_803C5BC8
 };
 /* decl: unsigned int */
 void *const lbl_806DB028[1] = {
-    (void *)&lbl_803C5C40
+    (void *)&clCSSceneAccoladeTA_rodata_803C5C40
 };
 /* decl: unsigned int */
 void *const lbl_806DB02C[1] = {
-    (void *)&lbl_803C5CB8
+    (void *)&clCSSceneAccoladeTA_rodata_803C5CB8
 };
 /* decl: unsigned int */
 void *const lbl_806DB030[1] = {
-    (void *)&lbl_803C5D30
+    (void *)&clCSSceneAccoladeTA_rodata_803C5D30
 };
 /* decl: unsigned int */
 void *const lbl_806DB034[1] = {
-    (void *)&lbl_803C5DA8
+    (void *)&clCSSceneAccoladeTA_rodata_803C5DA8
 };
 /* decl: float */
 const char lbl_806DB038[] = " ";

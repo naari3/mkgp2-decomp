@@ -25,18 +25,18 @@ extern void *memset(void *dst, int val, unsigned int n);
 
 #pragma exceptions on
 unsigned int card_eject(Sci2Card *self) {
-    if (self->state != 0) {
+    if (self->m_state != 0) {
         return 0;
     }
-    if ((Sci2Card_BuildPacket(self, self->txBuf, &self->txLen,
+    if ((Sci2Card_BuildPacket(self, self->m_txBuf, &self->m_txLen,
                               2, 0x80, (unsigned char *)0, 0) & 0xFF) == 1) {
-        self->state = 1;
-        self->status1 = 0;
-        self->status2 = 0;
-        self->status3 = 0;
-        memset(self->rxBuf, 0, 0x102);
-        self->rxLen = 0;
-        self->retry = 8;
+        self->m_state = 1;
+        self->m_status[0] = 0;
+        self->m_status[1] = 0;
+        self->m_status[2] = 0;
+        memset(self->m_rxBuf, 0, 0x102);
+        self->m_rxLen = 0;
+        self->m_retry = 8;
         return 1;
     }
     return 0;

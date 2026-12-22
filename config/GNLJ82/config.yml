@@ -40,6 +40,8 @@ force_active:
 - WarpZoneVector_rodata_80328518  # src/game/autodata/rodata_803284F8.c
 - lbl_803F1048  # src/game/autodata/rodata_803F1048.c
 - lbl_803F105C  # src/game/autodata/rodata_803F1048.c
+- lbl_803EEE68  # src/game/autodata/rodata_803EEE68.c (MapAnim.cpp pool tail)
+- lbl_803EF4B4  # src/game/autodata/rodata_803EF4B4.c (CardCreditFlow.cpp pool tail)
 
 # 0x80010003 is a magic division constant (Rand15 % range), not "@etb_8000FFF8"+0xB.
 block_relocations:

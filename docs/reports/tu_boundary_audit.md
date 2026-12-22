@@ -49,7 +49,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 ### M1. 25 TUs 801EC4B0..801F0B58 (score 475.0)
 - **note: 20 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/EnemyRunType2_CalcSteering.c, game/EnemyRunType2_Init.c, game/EnemyRunType1_CalcSteering.c, game/EnemyRunType1_Init.c, game/fn_801EC698.c, game/fn_801EC6CC.c**
 - TUs: `game/EnemyRunType2_CalcSteering.c` (Matching), `game/EnemyRunType2_Init.c` (Matching), `game/EnemyRunType1_CalcSteering.c` (Matching), `game/EnemyRunType1_Init.c` (Matching), `game/fn_801EC698.c` (Matching), `game/fn_801EC6CC.c` (Matching), `game/fn_801EC700.c` (Matching), `game/PhysicsState_GetSpeed.c` (Matching), `game/PhysicsState_AccelInterpolate.c` (Matching), `game/PhysicsState.c` (Matching), `game/fn_801EC9AC.c` (Matching), `game/fn_801ECA14.c` (Matching), `game/fn_801ECAFC.c` (Matching), `game/fn_801ECB04.c` (Matching) ...
-- evidence: 25 shared objects {".sdata2": 21, ".rodata": 4}, e.g. `lbl_803BD920`, `lbl_803BDD28`, `EnemyRun_BaseInit_rodata_803BDD58`, `lbl_803BDE24`, `lbl_806DA428`, `lbl_806DA42C`
+- evidence: 25 shared objects {".sdata2": 21, ".rodata": 4}, e.g. `clEnemyRunInterface_rodata_803BD920`, `clEnemyRunInterface_rodata_803BDD28`, `EnemyRun_BaseInit_rodata_803BDD58`, `clEnemyRunInterface_rodata_803BDE24`, `lbl_806DA428`, `lbl_806DA42C`
 - not yet matching: 5: PhysicsState_KartCollisionCheck [other] 99.39%, PhysicsState_WallCollisionCheck [sched] 99.15%, KartPhysics_ApplyCollisionForce [other] 98.64%, AI_CalcRivalAvoidance [reloc] 97.26%, KartPhysics_GroundedMovement [other] 97.73%; touching the shared data: 5
   - smallest merge for `PhysicsState_KartCollisionCheck [other] 99.39%`: 25 TUs `game/EnemyRunType2_CalcSteering.c` .. `game/EnemyRun_BaseInit.cpp` (20 Matching)
 
@@ -154,7 +154,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 ### M15. 18 TUs 801D43C4..801D7610 (score 38.4)
 - **note: 17 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/card_unpack.cpp, game/fn_801D4FF4.cpp, game/card_pack.cpp, game/fn_801D5970.c, game/fn_801D5C88.c, game/GetCoinMilage.c**
 - TUs: `game/card_unpack.cpp` (Matching), `game/fn_801D4DC0.cpp` (NonMatching), `game/fn_801D4FF4.cpp` (Matching), `game/card_pack.cpp` (Matching), `game/fn_801D5970.c` (Matching), `game/fn_801D5C88.c` (Matching), `game/GetCoinMilage.c` (Matching), `game/fn_801D5F74.c` (Matching), `game/PlayerData_ResolveUnlockedIdByIndex.c` (Matching), `game/fn_801D647C.c` (Matching), `game/fn_801D6558.c` (Matching), `game/fn_801D670C.c` (Matching), `game/fn_801D676C.c` (Matching), `game/fn_801D67F4.c` (Matching) ...
-- evidence: 14 shared objects {".sdata2": 11, ".rodata": 3}, e.g. `lbl_8039C718`, `kItemBaseIdTable`, `kItemUnlockRemap`, `lbl_806DA0C0`, `lbl_806DA0C8`, `lbl_806DA0D0`
+- evidence: 14 shared objects {".sdata2": 11, ".rodata": 3}, e.g. `PlayerData_GrantItem_rodata_8039C718`, `kItemBaseIdTable`, `kItemUnlockRemap`, `lbl_806DA0C0`, `lbl_806DA0C8`, `lbl_806DA0D0`
 - not yet matching: 1: fn_801D4DC0 [sched] 96.49%; touching the shared data: 1
   - smallest merge for `fn_801D4DC0 [sched] 96.49%`: 18 TUs `game/card_unpack.cpp` .. `game/PlayerData_Construct.c` (17 Matching)
 
@@ -242,7 +242,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 ### M28. 30 TUs 80181790..801868EC (score 24.0)
 - **note: 29 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/debugdraw/DebugDraw_ScreenFill.c, game/debugdraw/DebugDraw_Quad.c, game/debugdraw/DebugDraw_Line.c, game/debugdraw/DebugDraw_Point.c, game/curveutil/Curve_QuadBezier.c, game/curveutil/Curve_SinArcPoint.c**
 - TUs: `game/debugdraw/DebugDraw_ScreenFill.c` (Matching), `game/debugdraw/DebugDraw_Quad.c` (Matching), `game/debugdraw/DebugDraw_Line.c` (Matching), `game/debugdraw/DebugDraw_Point.c` (Matching), `game/curveutil/Curve_QuadBezier.c` (Matching), `game/curveutil/Curve_SinArcPoint.c` (Matching), `game/mobjclass/AdjustColorMObj_SetupTev.c` (Matching), `game/mobjclass/AdjustColorMObj_Load.c` (Matching), `game/mobjclass/AdjustColorMObj_InitClass.c` (Matching), `game/mobjclass/JObjTree_SetAdjustColorAlpha.cpp` (Matching), `game/mobjclass/MObjDefaultClass_Restore.c` (Matching), `game/mobjclass/MObjDefaultClass_Override.c` (Matching), `game/mobjclass/fn_80182644.c` (Matching), `game/mobjclass/MObjBuffer.cpp` (Matching) ...
-- evidence: 8 shared objects {".sdata2": 5, ".rodata": 3}, e.g. `lbl_80376F60`, `lbl_80376F9C`, `lbl_80376FB0`, `lbl_806D9264`, `lbl_806D9268`, `lbl_806D927C`
+- evidence: 8 shared objects {".sdata2": 5, ".rodata": 3}, e.g. `DListUtil_rodata_80376F60`, `lbl_80376F9C`, `lbl_80376FB0`, `lbl_806D9264`, `lbl_806D9268`, `lbl_806D927C`
 - not yet matching: 1: fn_80184928 [other] 98.66%; touching the shared data: 1
   - smallest merge for `fn_80184928 [other] 98.66%`: 12 TUs `game/dlistutil/DList_SetSequentialIndices.c` .. `game/dlistutil/DList_GetWorldQuad.c` (11 Matching)
 
@@ -417,7 +417,7 @@ Every TU between the first and last user of a shared private object was one TU. 
 ### M56. 6 TUs 80218F5C..80219FF4 (score 12.0)
 - **note: 5 Matching TU(s) lose the flag until the merged TU matches fully (allowed when the function count rises, matching_rules 2.5): game/anon_80218F40_nm1.cpp, game/anon_80218F40_setpath.cpp, game/anon_80218F40_exact2.cpp, game/anon_80218F40_nm2.cpp, game/anon_80218F40_exact3.cpp**
 - TUs: `game/anon_80218F40_nm1.cpp` (Matching), `game/anon_80218F40_nm1_tail.cpp` (NonMatching), `game/anon_80218F40_setpath.cpp` (Matching), `game/anon_80218F40_exact2.cpp` (Matching), `game/anon_80218F40_nm2.cpp` (Matching), `game/anon_80218F40_exact3.cpp` (Matching)
-- evidence: 4 shared objects {".rodata": 1, ".sdata2": 3}, e.g. `lbl_803C4BF8`, `lbl_806DAF40`, `lbl_806DAF44`, `lbl_806DAF48`
+- evidence: 4 shared objects {".rodata": 1, ".sdata2": 3}, e.g. `clCrsDisp_rodata_803C4BF8`, `lbl_806DAF40`, `lbl_806DAF44`, `lbl_806DAF48`
 - not yet matching: 1: UpdateMarkers__9clCrsDispFv [reg] 99.95%; touching the shared data: 1
   - smallest merge for `UpdateMarkers__9clCrsDispFv [reg] 99.95%`: 6 TUs `game/anon_80218F40_nm1.cpp` .. `game/anon_80218F40_exact3.cpp` (5 Matching)
 

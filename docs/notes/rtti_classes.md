@@ -1239,9 +1239,9 @@ the class data only has to come last, which it does. Flags as before plus
   slot.** The old autodata array was 9 words; the vtable is 8
   (`symbols.txt` size changed to 0x20, else dtk refuses a split ending
   inside it). 0x804EDD50 starts the time-attack result unit: its first
-  object `lbl_804EDD50` is the 12-word array that `fn_8021ED1C.cpp` (the
+  object `clCSSceneAccoladeTA_data_804EDD50` is the 12-word array that `fn_8021ED1C.cpp` (the
   `.ctors` entry of that unit) fills at start-up.
-- The table `lbl_803C53C0` (values of sprite key 0x157A per icon state) is
+- The table `clCSPartsContPlayerBT_Update_rodata_803C53C0` (values of sprite key 0x157A per icon state) is
   defined in the unit; with `-rostr` it lands in front of the two names as
   in the original.
 
@@ -1824,7 +1824,7 @@ with the "clJobRunner" name), `.data` 0x804E53B0..0x804E54EC, `.sdata`
 RTTI tool misses this class because its 8-byte name sits in `.sdata2`).
 `MenuMode` was clEzTop : clJobRunner, `MenuModeBase` clEzTopInterface :
 clSceneInterface (keyless, pure Destroy/Update/Draw), `MenuScene`
-clEzTopForText. The `__dynamic_cast(..., __RTTI__16clEzTopInterface, lbl_806D0054, 0)` in
+clEzTopForText. The `__dynamic_cast(..., __RTTI__16clEzTopInterface, clSceneInterface_RTTI_806D0054, 0)` in
 clEzTop's constructor is `dynamic_cast<clEzTopInterface *>`.
 
 - The data says deferred: the dynamic_cast typeinfos (and their names) at
@@ -2099,7 +2099,7 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
   game/types/clEnemyItemInterface.h and the AIOwn destructors that of
   game/AIOwn.h, so both land after the constructor. __sinit_clEnemyThink_cpp is the real
   `__sinit_clEnemyThink_cpp` of two globals initialized from the float
-  constants (`float lbl_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
+  constants (`float clEnemyThink_bss_806D1910 = lbl_806DA3C0;`, .sbss 806D1910..1918 now
   in this unit's split); being compiler-generated it and the `this -= 12`
   thunks go to the section of the last generated function (AIOwn.h's), after
   the AIOwn destructors, as in the target.
@@ -2210,7 +2210,7 @@ address); `PrintJob` got its third virtual `Draw`. The TU now owns extab
   string-pointer tables and `KeyTable g_kanaMarkTables[4] = { 0 }` (an
   initialized aggregate stays in `.data`; the sinit fills it) are defined
   too. The CardBuy debug strings are literals again: the compiler addresses
-  them from the section base (`lbl_80399870 + 0xACC`) by itself.
+  them from the section base (`clFlowCard_rodata_80399870 + 0xACC`) by itself.
 - The MSL exception classes' local base lists, records and weak tables are
   dropped at link (the weak tables are renamed to the kept copies); only
   their names stay in `.rodata`, as in the target. So the lane 3 worry about
@@ -2317,7 +2317,7 @@ RankingCtorTables_801D286C.h are gone.
   three zero tables, six more zero words) and `autodata/rodata_8039C600.c`
   (the three names and a zero word). Nothing references them, so
   `config/GNLJ82/config.yml` lists both under `force_active` (the first use
-  of that key). The clMenuNode record is renamed `global:lbl_806CFE88` so
+  of that key). The clMenuNode record is renamed `global:clFlowBtPlease_data_806CFE88` so
   the base lists can point at it. A real inline definition would need our
   mwld to zero-fill dropped weak tables instead of removing them, and the
   records would still come out of a GC/1.3.2 compile.
@@ -2662,7 +2662,7 @@ builds the same under GC/1.3.2 and GC/2.6; the unit uses the game default.
   `__list_deleter::erase`) are renamed to the clTimeupDisp TU's
   __dt__14clCTaskManagerFv / TaskListBase_dtor / fn_8012215C / DoublyLinkedList_EraseRange and
   mwld drops them, as it drops the weak clYTaskManager table (renamed to
-  lbl_804ECAC0). Both destructors compile byte-identical to the target here.
+  clTimeupDisp_data_804ECAC0). Both destructors compile byte-identical to the target here.
 - Sort matched only with `ta`, `tb` declared first and `tb = *b` assigned
   before `ta = *a` (the same order the hand version had).
 - The header takes `clYTaskInterface::CanDraw`/`CanUpdate` from
@@ -2745,15 +2745,35 @@ order and no `extab_order`/`text_order` entry is needed.
   `~clCntSchedulerInterface` = __dt__23clCntSchedulerInterfaceFv (with its table __vt__23clCntSchedulerInterface),
   `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor,
   `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = __dt__18clFloatCntScheduleFv.
-- `.rodata`: MWCC puts the four class names after the Draw format strings and
-  the digit tables, and `clCntSchedulerInterface` before `clFloatCntScheduler`;
-  `tools/data_order.json` restores the target order (marked fakematch).
+- `.rodata`: solved 2026-12-22 without `tools/data_order.json`. These were
+  two units. `clYokome.cpp` (0x80209FA4..0x8020A454) owns .rodata
+  0x803C2840..0x803C2DE8: the shared speed table (`game/speed_curves.h`),
+  the job names and table (the old autodata file rodata_803C2840.c), the
+  names of clYokome and clJobRunner, then Draw's three format strings as
+  plain literals (Draw addressed them from the start of the section, which
+  the old `JobRodata` anchor struct imitated). `clFloatCntScheduler.cpp`
+  (0x8020A454..0x8020AA98, file name ASSUMED) owns the digit tables, the
+  scheduler names, table and records. Signs of the boundary: 4 bytes of
+  padding to an 8-byte boundary in front of the digit tables, and class
+  names in front of literals, which only the first class of a deferred unit
+  gets.
 - Tween keeps its dummy-key view: the target has no record for it in this
   TU. FadeKey became the real clFloatCntSchedule later the same day (see
   "clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp"). `Tween::Value`/`TweenI::Value` stay the extern "C"
   `Tween_GetValue`/`TweenI_GetValue` forms that matched before.
 
 ### clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp (GC/2.6, 2026-12-01, lane 3)
+
+Update 2026-12-22: the two interfaces have INLINE destructors
+(`game/types/clCntScheduleInterface.h`) and the unit does not defer code
+generation; the two real destructors are written in address order. The
+unit's copies of the interface destructors, tables and records are weak
+and are the ones the linker keeps (first unit in the link that needs
+them); clYokome's old unit, clTimeupDisp.cpp and clCpop.cpp emit copies
+that drop out. This gives the target's tables, records and names with no
+`tools/data_order.json` entry, and the text order under `-sym on`
+(this file, the interface header, VHolder.h). What follows describes the
+earlier form.
 
 `anon_801FE8B8.cpp`, `dtor_801FEA70.c` and the autodata tables 804EC1C8..0200,
 records 806D01C8..01E0 and names 803BFFD8..0020 are one TU,

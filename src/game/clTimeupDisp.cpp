@@ -14,7 +14,9 @@
  *
  * clTimeupTime's keyframes and schedulers are the real clFloatCntSchedule /
  * clFloatCntScheduler (game/types/clFloatCntScheduler.h); their key
- * functions live elsewhere, so this TU emits no tables or records for them.
+ * functions live elsewhere. The weak copies of clCntScheduleInterface's
+ * table, record and destructor that the inline constructors pull in are
+ * dropped by the linker (clFloatCntSchedule.cpp's are kept).
  */
 
 #define CLCTASKMANAGER_MEMBERS /* this unit generates Add and KillAll */

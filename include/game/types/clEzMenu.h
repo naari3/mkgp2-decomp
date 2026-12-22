@@ -57,9 +57,9 @@ void clEzMenu::Destroy() { delete this; }
 PMF_TYPE(clEzMenuMethod, clEzMenu, void, ());
 typedef clEzMenuMethod MenuMethod801F;
 extern "C" {
-extern char lbl_804E4C28[];
-extern char lbl_804E4D30[];
-extern clEzMenuMethod lbl_804E5050[], lbl_804E51A0[];
+extern char clEzMenu_data_804E4C28[];
+extern char clEzMenu_data_804E4D30[];
+extern clEzMenuMethod clEzMenu_data_804E5050[], clEzMenu_data_804E51A0[];
 void DebugHook_EzMenuDone(clEzMenu *);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int);

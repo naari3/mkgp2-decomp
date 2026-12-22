@@ -5,15 +5,7 @@
 #include "game/types/PlayerData.h"
 #include "game/singleton.h"
 
-typedef struct {
-    int pad0;
-    int pad4;
-    int anim8;
-    int animC;
-    int anim10;
-    int anim14;
-    int anim18;
-} PopupAnim;
+#include "game/types/PopupInfo.h"
 
 /* This TU owns its rodata (0x803682B0..0x80369238). Code reaches it through
  * the section anchor, which is what schedules the pool address early in the
@@ -304,16 +296,6 @@ extern const float lbl_806D87EC;
 
 void ChoicePanel_Draw(ChoicePanel *o) ;
 
-typedef struct {
-    int a;
-    int a4;
-    const char *textA;
-    const char *textB;
-    int b;
-    int b14;
-    const char *textC;
-    const char *textD;
-} PopupInfo;
 
 extern PopupInfo *g_popupInfoByLang[2];
 extern const PopupAnim g_titlePopupAnims[];

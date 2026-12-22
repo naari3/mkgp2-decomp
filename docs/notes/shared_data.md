@@ -27,7 +27,7 @@ exactly the old tokens under MWCC; every landing was checked with
 Where one merged unit sees the shared name under two types, the declaration
 that conflicts is hidden from the defining unit only outside MWCC
 (`ANON_8021F088_POOL_OWNER`, NamCamFlow_missing_private.h), or the second view
-becomes a cast of the defining table (fn_801F27B4.cpp `lbl_804E5050`).
+becomes a cast of the defining table (fn_801F27B4.cpp `clEzMenu_data_804E5050`).
 jvsio.c puts its `#define cmd ...` in front of the headers because a struct
 member is also called `cmd`.
 
@@ -43,7 +43,7 @@ member is also called `cmd`.
   `data_804EE3A8_data_806D06E4` / `_806D06EC` (RTTI records that an autodata
   table points at).
 - **String-literal pools read by name**: `lbl_803BD228` (fn_801E4544.cpp `@129`,
-  read by three units), `lbl_803BF440` (ModelBank_GetInstance.cpp's whole .rodata, read
+  read by three units), `ModelBank_rodata_803BF440` (ModelBank_GetInstance.cpp's whole .rodata, read
   by ItemModelSet_GetInstance.cpp as one `CourseRodata` struct), `sdata_806CEFE0_data_8040F0A4`
   (TaMode_FrameUpdate.cpp `@279`, pointed at by an autodata table). Giving the
   literal a name in the owner changes MWCC's pooling, so these stay until the

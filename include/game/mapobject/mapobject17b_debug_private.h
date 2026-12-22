@@ -49,7 +49,6 @@ extern int g_miyazakiViewerTool, g_miyazakiViewerPopupKind, g_miyazakiViewerFilt
 extern int g_miyazakiAccelHeldFrames, g_miyazakiBrakeHeldFrames;
 extern clPathNode *g_miyazakiPathHead, *g_miyazakiPathCurrent;
 extern Vec3f g_miyazakiViewerEye, g_miyazakiViewerDir;
-extern const char lbl_80376220[];
 extern bool g_miyazakiViewerDrawNormals;
 extern unsigned char g_miyazakiViewerMenuShown, g_dbgMenuActive;
 void *GetInputManager();

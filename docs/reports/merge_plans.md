@@ -22,7 +22,7 @@ Patches are in `docs/archive/onmoko_patches/merge/` (`git apply`).
 
 | Function | Issue | TU | Before | Fix | After | Patch |
 | --- | --- | --- | --- | --- | --- | --- |
-| fn_8020B234 (ItemShowcase ctor) | #2361 | game/anon_8020AF08_nm1.cpp | 97.54% (13 lines) | The TU owns `.rodata 0x803C2E50..0x803C3508` (new split line). The 0x6B8-byte blob `lbl_803C2E50` is really three static arrays (0x18C / 0x344 / 0x1E8 bytes) passed to the three `new ShowAnim(...)`. Defined as `static const unsigned int lbl_803C2E50[] / lbl_803C2FDC[] / lbl_803C3320[]`, they pool, giving the target's `addi r30, r5, @l` + `addi r7, r30, 0 / 0x18C / 0x4D0`. | 99.86% (6 lines: `itemId` compare is loaded into r0, target r3; pragmasweep k=2 + 100 decl orders does not fix it) | anon_8020AF08_nm1_pool.patch. Clean build `main.dol: OK` with it applied. |
+| fn_8020B234 (ItemShowcase ctor) | #2361 | game/anon_8020AF08_nm1.cpp | 97.54% (13 lines) | The TU owns `.rodata 0x803C2E50..0x803C3508` (new split line). The 0x6B8-byte blob `ItemShowcase_rodata_803C2E50` is really three static arrays (0x18C / 0x344 / 0x1E8 bytes) passed to the three `new ShowAnim(...)`. Defined as `static const unsigned int ItemShowcase_rodata_803C2E50[] / lbl_803C2FDC[] / lbl_803C3320[]`, they pool, giving the target's `addi r30, r5, @l` + `addi r7, r30, 0 / 0x18C / 0x4D0`. | 99.86% (6 lines: `itemId` compare is loaded into r0, target r3; pragmasweep k=2 + 100 decl orders does not fix it) | anon_8020AF08_nm1_pool.patch. Clean build `main.dol: OK` with it applied. |
 | ClSound_Calc3DParams (sound volume/pan from listener) | #2394 | game/clsound/fn_80192F04.c | 97.74% (9 lines) | Defining the listener vectors in the same TU as three objects, in the order `s_listenerRight` (right) / `s_listenerForward` (forward) / `s_listenerPos` (pos + w), instead of one extern `ClSoundListener` struct, gives every instruction. Only the reloc name differs (`...data.0` vs `s_listenerRight`), which goes away once the data is really in this TU. | instructions 100% | fn_80192F04_codegen_probe.patch. This is a codegen probe, not a link-ready patch: those three objects are owned by game/fog/Fog_UpdateFromCourseScene3D.c (`.data 0x80495F20..F48`). See the merge plan below. |
 | ClSound_Update3DVoice | #2439 | game/clsound/ClSound_Update3DVoice.c | 95.42% (16 diff lines) | Same probe as ClSound_Calc3DParams. | The pool part is fixed. About 10 lines are left: scheduling around the `g_soundDefs` load, and pragmasweep finds nothing. | fn_801913B0_codegen_probe.patch (probe) |
 
@@ -62,17 +62,17 @@ config/GNLJ82/splits.txt on main 8984e0a.
 | __ct__11clWCBlossomFv | #2415 | `lbl_8037D888` (.rodata) + `__vt__11clWCBlossom` (.data) | unowned | Also used by Update__11clWCBlossomFv and __dt__11clWCBlossomFv, so merge `objview/fn_8019618C.cpp + fn_80196758.c + fn_801967F0.cpp` (`.text 0x8019618C..0x80196AA0`). Own `.data 0x80495F98..` (after MapWaterEffect_Init) and `.rodata ..0x8037DA90` (before __ct__8clWCSnowFv). |
 | clFlowCourse_Init | #2203 | `clFlowCourse_data_8049B1E0` + `__vt__12clFlowCourse` | unowned (before fn_801CE800's .data at 0x8049B3C8) | These are also used by fn_801CE918, fn_801CEB78, clFlowCourse_Update and clFlowCourse. The clFlowCourse family (0x801CE800..0x801D1800) is probably one TU, like clFlowChara (07e057e). That is a large merge with several claims; do it last. |
 | clFlowTaPlease_Init | #2337 | `clFlowTaPlease_Init_rodata_8039B470` (.rodata) | unowned (between clFlowRound 0x8039B3C8 and clFlowCourse_Update 0x8039B990) | Own `.rodata 0x8039B3C8..` in clFlowTaPlease_Init (0x801CE324..0x801CE800) and define the objects in it. Single-TU fix; same recipe as clFlowCup_Init 747c96d. |
-| fn_801BF644 | #2194 | `lbl_80399E9C` (.rodata) | unowned | Only scheduling of the `lis/addi` pair differs, so this may not be a pool. If fn_801BAA88.cpp (0x801BAA88..0x801C1F88) owns the .rodata and defines it, the address may be CSE'd earlier. Low confidence. |
+| fn_801BF644 | #2194 | `NameEntry_ctor_rodata_80399E9C` (.rodata) | unowned | Only scheduling of the `lis/addi` pair differs, so this may not be a pool. If fn_801BAA88.cpp (0x801BAA88..0x801C1F88) owns the .rodata and defines it, the address may be CSE'd earlier. Low confidence. |
 | fn_8021D780 / fn_8021C070 / DrawResult__19clCSSceneAccoladeTAFf | #2206 | `lbl_803C5400` | the computed base 0x803C44C8 falls in anon_80216568's .rodata, which is probably a wrong base guess | Needs a closer look. fn_8021E0FC from the same TU is already fixed by R5's pragma patch. |
 | CourseData_LoadPathTable | #2418 | `lbl_803285C0` | WarpDashMgr_Init owns `.rodata 0x80326CB0..0x803284C0`, so the base guess looks wrong | Needs a closer look. |
-| fn_801F0ECC | #2252 | `lbl_804E4C28` (.data) | unowned | Menu801F0CC0 (0x801F0CC0..0x801F26C8) together with fn_801F27B4, which is its `__sinit` (docs/gave_up.md). Merge and own the .data from 0x804E4C28. |
+| fn_801F0ECC | #2252 | `clEzMenu_data_804E4C28` (.data) | unowned | Menu801F0CC0 (0x801F0CC0..0x801F26C8) together with fn_801F27B4, which is its `__sinit` (docs/gave_up.md). Merge and own the .data from 0x804E4C28. |
 | fn_8028D8CC | #2181 | `amnet_setup_nm_rodata_803F2798` (.rodata) | owned by triforce/amnet_nm3.c (`.rodata 0x803F2798..0x803F2880`) | amnet_nm3 (0x8028C1B8..0x8028D3E4) and amnet_nm2_rest (0x8028D8CC..) share the pool, but amnet_io (0x8028D3E4..) and amnet_nm2 sit in between. So the original amnet.c spans all of them: merge amnet_nm3 + amnet_io + amnet_nm2 + amnet_nm2_rest. |
 
 Already known before this pass:
 
 * Setup__Q29nsG2DLoad8clSpriteFv / Setup__Q29nsG2DLoad6clTileFv / G2DSprite_Draw share table `lbl_803BEDC0`. Merge
   0x801F7604..0x801F89F0 (claims #2434, #2320, #2376, #2395).
-* fn_801ECA14 uses the pool `lbl_803BD920`.
+* fn_801ECA14 uses the pool `clEnemyRunInterface_rodata_803BD920`.
 
 ## RaceHud..Scene .rodata pool (0x80362858..0x803678D8)
 

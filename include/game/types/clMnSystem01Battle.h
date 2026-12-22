@@ -21,8 +21,8 @@
 
 extern "C" {
 extern PlayerData g_playerData;
-extern void *lbl_803FDF28[];
-extern void *lbl_803FDF40[];
+extern void *clMenuInput_data_803FDF28[];
+extern void *clMenuInput_vtable_803FDF40[];
 void *Alloc(unsigned long size);
 void DebugPrintf(const char *fmt, ...);
 SyncSlot *SyncSlot_GetRecv(void);

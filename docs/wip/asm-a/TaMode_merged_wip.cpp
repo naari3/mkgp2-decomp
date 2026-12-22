@@ -733,7 +733,7 @@ TaMode::TaMode() {
     RaceSlot_ResetAll();
     g_spawnedKartCount = 1;
     int character = g_characterId;
-    lbl_806D1050 = 0;
+    g_vsPeerLap = 0;
     RaceSlot_InitSlot(0, GetDisplayBufferIndex(), character, 1, 0);
     g_finalLapCoinJumpEnabled = 0;
     ProcessSystemTick(log + 0x68c);

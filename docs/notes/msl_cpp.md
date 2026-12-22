@@ -53,7 +53,7 @@ Matched with the real headers after long hand sweeps had failed:
   list<T*> iterator, which is where the extra stack copies come from.
 - `std::vector<KeyGroup> groups(5)` + `for (int i = 0; i < groups.size(); i++)
   groups.at(i) = table[i];` (fn_801BF644).  `T()` for a POD is copied from a
-  zero .bss/.sbss object (`lbl_806792B8`), and the `int` index is what moves
+  zero .bss/.sbss object (`NameEntry_ctor_bss_806792B8`), and the `int` index is what moves
   the `mr r4, r30` copy into the loop test.
 - A ctor that `push_back`s panels into a `std::list` (clFlowGpPlease_Init):
   the hand-written `End()` sentinel caused an r0/r7 exchange; with the real
@@ -126,7 +126,7 @@ as a reference and for local experiments only.
     scheduler keeps their loads below byte stores (they may alias), and four
     functions differ by a swapped load.
   - std RTTI records, their base lists and name strings live in another TU:
-    `"extern:"` renames (`lbl_806CED60/68/70`, `lbl_803F56D0/DC`,
+    `"extern:"` renames (`STLContainer_data_806CED60/68/70`, `lbl_803F56D0/DC`,
     `lbl_802E9898..98D0`), plus `"#preserve_comment"` because globalising
     them reorders the ELF symbols (without it MWLD read the wrong alignment
     from `.comment` and the linked extabindex gained 4 bytes).

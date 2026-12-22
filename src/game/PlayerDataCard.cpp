@@ -1,7 +1,7 @@
 /*
  * The player card record, 0x801D43C4..0x801D5C88: card_unpack, the card
  * version check and PlayerData_LoadFromCard, card_pack, and the cup rank
- * and streak accessors. They print from one message pool (lbl_8039C718,
+ * and streak accessors. They print from one message pool (PlayerData_GrantItem_rodata_8039C718,
  * defined in PlayerData_GrantItem.c), so this file and the PlayerData
  * units after it are probably one file in the original;
  * PlayerData_AllCupsCleared3rd (GC/1.2.5n) sits between them.
@@ -29,7 +29,7 @@ extern u16 CardChar_ToGlyphCode(u8);
 extern u8 NameCheck_CardName(const u16 *);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
 extern void SetKartVariant(int);
-extern const char lbl_8039C718[];
+extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern void *g_rankLog;
 extern int g_characterId;
 extern u8 g_allCupsComplete[3];
@@ -76,7 +76,7 @@ static inline u8 AllCupsCleared(PlayerData *p, int cc) {
 }
 
 extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
-    const char *messages = lbl_8039C718;
+    const char *messages = PlayerData_GrantItem_rodata_8039C718;
     unsigned int country;
     unsigned int ch;
     unsigned int value;
@@ -231,14 +231,14 @@ extern "C" {
 void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 void bitpack_write_field(void *, unsigned int, const char *, int);
 void DebugPrintf(const char *, ...);
-extern const char lbl_8039C718[];
+extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern u8 g_cardVersionBitFields[];
 extern signed char lbl_806DA110[4];
 extern const char lbl_806DA114[4], lbl_806DA118[4];
 }
 #pragma pop
 extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
-    const char *const messages = lbl_8039C718;
+    const char *const messages = PlayerData_GrantItem_rodata_8039C718;
     Bitpack pack;
     unsigned int checksum;
     unsigned int value;
@@ -295,7 +295,7 @@ extern u8 g_cardHasUra;
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publish) {
-    const char *messages = lbl_8039C718;
+    const char *messages = PlayerData_GrantItem_rodata_8039C718;
     u8 result;
     int version;
     Bitpack *pack;
@@ -358,7 +358,7 @@ extern int bitpack_get_used_bytes(void *);
 extern void bitpack_write_field(void *, unsigned int, const char *, int);
 extern unsigned short wchar_to_card_char(const unsigned short *);
 extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
-extern const char lbl_8039C718[];
+extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern u8 g_cardFieldLayout[];
 extern void *g_rankLog;
 extern int g_ccClass;
@@ -390,7 +390,7 @@ static inline u8 CupCleared(PlayerData *p, int cc, int cup, int round) {
 }
 
 extern "C" int card_pack(PlayerData *self, u8 *out) {
-    const char *messages = lbl_8039C718;
+    const char *messages = PlayerData_GrantItem_rodata_8039C718;
     Bitpack pack;
     u8 buf[0x45];
     u16 title;

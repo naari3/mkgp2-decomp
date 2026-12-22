@@ -14,8 +14,8 @@ class InputOwner { public: virtual ~InputOwner(); };
 
 extern "C" {
 extern InputState *g_pInputState;
-extern void *lbl_803FDF28[];
-extern void *lbl_803FDF40[];
+extern void *clMenuInput_data_803FDF28[];
+extern void *clMenuInput_vtable_803FDF40[];
 extern unsigned char g_flowTitleActive;
 void *Alloc(unsigned long size);
 void RaceFlow_ResetState_FullColdInit(void);
@@ -33,9 +33,9 @@ static inline InputState *input_state() {
 static inline void CreateInputState() {
     InputState *p = (InputState *)Alloc(0x28);
     if (p != 0) {
-        p->vtable = lbl_803FDF28;
+        p->vtable = clMenuInput_data_803FDF28;
         g_pInputState = p;
-        p->vtable = lbl_803FDF40;
+        p->vtable = clMenuInput_vtable_803FDF40;
         p->enabled = 0;
         p->flag5 = 1;
         p->flag6 = 1;

@@ -17,8 +17,6 @@ extern PlayerData g_playerData;
 extern unsigned char g_cardRenewSaving;
 extern int g_cardRenewWriteStep; extern const int g_cardRenewFadeLength;
 extern clTimerDisp *g_flowCardFader;
-extern char CardCreditFlow_rodata_803EEF00[];
-extern const float lbl_806DBE34,lbl_806DBE38,lbl_806DBE3C,lbl_806DBE48,lbl_806DBE4C,lbl_806DBE50,lbl_806DBE54,lbl_806DBE58;
 void ChoicePanel_Draw(ChoicePanel*); void FlowPanel_Draw(FlowPanel*); void CoinCounter_Update(CoinCounter*); void SpritePairOwner_Draw(SpritePairOwner*);
 void FlowPanel_Update(FlowPanel*,int); void FlowPanel_Close(FlowPanel*); void clFlowKart_SetupTextLayout(FlowPanel*,int);
 void ChoicePanel_Close(ChoicePanel*); void ChoicePanel_Choose(ChoicePanel*,int,int); void ChoicePanel_Update(ChoicePanel*,int,bool);

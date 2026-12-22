@@ -14,7 +14,7 @@ ST=[('first.active',None,None,'1'),
 ('state.raceEnded','unsigned char','raceEnded','g_raceEnded'),
 ('state.scratch','unsigned char','scratch','lbl_806D11A4'),
 ('state.scratchNext','unsigned char','scratchNext','lbl_806D11A8'),
-('state.flag0','unsigned char','flag0','lbl_806D12AE'),
+('state.flag0','unsigned char','flag0','clGame_bss_806D12AE'),
 ('status.flag2','unsigned char','sflag2','PCBComm_BuildBroadcastSlot_bss_806D12C4'),
 ('status.host','unsigned char','shost','g_isPcbHost'),
 ('status.displayLow','unsigned char','displayLow','lbl_80598A60[0x29]')]

@@ -534,7 +534,7 @@ const char *const kBgmDspFilenameTable[42] = {
     "bgm23_stg8L.dsp", "bgm23_stg8R.dsp",
     "bgm23_stg8sL.dsp", "bgm23_stg8sR.dsp"
 };
-const lbl_8037CEC4_Pool lbl_8037CEC4 = {
+const lbl_8037CEC4_Pool ClSound_SetPosXYZ_rodata_8037CEC4 = {
     { 0.0f, 0.0f, 0.0f },
     "clStream::setSpeed( %d, %d ) is failed.\n",
     "clStream::setPan( %d, %d ) is failed.\n"
@@ -1050,7 +1050,7 @@ int ClSound_SetPosXYZ(unsigned int id, float x, float y, float z) {
     if (!ClSound_Initialized) {
         return 1;
     }
-    v = lbl_8037CEC4.origin;
+    v = ClSound_SetPosXYZ_rodata_8037CEC4.origin;
     v.x = x;
     v.y = y;
     v.z = z;

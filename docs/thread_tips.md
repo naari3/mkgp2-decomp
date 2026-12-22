@@ -1687,7 +1687,7 @@ string literal) are one file. Scratch scan: for every symbol defined in an
 autodata .rodata unit, the units whose objects have a relocation to it.
 - NamCam.c now starts at AcError_LogIfError (0x8004895C) and holds
   NamCam_LoadImage and Asset_LoadAndDecompressByType: all of them index the
-  pool at lbl_802EB4E0 (GET request template at +0, messages after).
+  pool at NamCam_rodata_802EB4E0 (GET request template at +0, messages after).
 - clRom.cpp, 0x80034A3C..0x80035220, from clRomAccessors.c,
   FileLoader_LoadBin.c, clRomOverlay.c, resource/ResourceLoading.c,
   clRomLifecycle.c and FileLoader_Open.cpp. The retry message lbl_802E9800 is
@@ -2717,7 +2717,7 @@ TornadoEffect.c, PCBCheck.c and LapBanner.c the day before: try the
 reversal there before adding another stand-in.
 
 NamCam.c, tried and not landed (the unit still reads its pool through
-`lbl_802EB4E0 + offset`): functions reversed, `-rostr`,
+`NamCam_rodata_802EB4E0 + offset`): functions reversed, `-rostr`,
 `-inline deferred,noauto` (plain `deferred` inlines
 Asset_LoadAndDecompressByType into NamCam_LoadImage, 0x10C bytes more),
 `char request[] = "GET /img.jpg HTTP/1.0\r\n\r\n";` in
@@ -3169,7 +3169,9 @@ linker removes it from .text and only the constants remain.
   clFlowBtPlease.cpp, PlayerData_GrantItem.c, clEnemyThink.cpp,
   Sci2Card_BuildRetryReceiptLine.c, RankLog_rodata.inc,
   auto_ONKARTHIT_block.c, and the autodata units rodata_802E89A0.c,
-  rodata_8032D098.c, rodata_803C2840.c (their first object).
+  rodata_8032D098.c (their first object). rodata_803C2840.c went into
+  clYokome.cpp on 12-22: an autodata file that starts with this table is
+  the head of the .rodata of the unit behind it.
 
 ## KartJointData.c: the kart joint names and animation tuning (2026-12-18)
 
@@ -3514,7 +3516,7 @@ Left, with what was found:
   string between literals can still go: define the explicit object (or
   block) right before the first function that uses it, between the
   functions whose literals come before and after it (ClSound.c's
-  `lbl_8037CF74` before `clStream_fade`, `lbl_8037D058` before
+  `clStream_fade_rodata_8037CF74` before `clStream_fade`, `ClSound_rodata_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
 
@@ -4015,6 +4017,32 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
     function sizes first.
   - no compiler version gives this order with the inline destructor (1.3
     to 2.7 all the same; 3.0a3 differs from both).
+- **clFloatCntSchedule and clYokome: entries removed (12-22).** Two causes.
+  - clFloatCntSchedule.cpp: the interface destructors are inline (new
+    header clCntScheduleInterface.h) and the unit is not deferred. Signs
+    that were there to read: the target's tables are in the exact reverse
+    of what the deferred form gave; the derived destructors contain the
+    base destructor's body although it lies behind them; and the unit
+    "owned" tables whose destructors no other unit needed to call. A weak
+    table or destructor that the linker keeps looks exactly like a strong
+    one in the image: the first unit in the link that uses an inline class
+    gets them.
+  - clYokome.cpp was two units plus an autodata file (see
+    docs/notes/rtti_classes.md). What gave it away: `Draw` read its format
+    strings from a base 0x568 bytes in front of them (the start of the
+    real unit's .rodata), there were 4 bytes of padding to an 8-byte
+    boundary in the middle of "its" .rodata, and class names stood in front
+    of string literals.
+  - under `-sym on` the per-file .text sections come in the order in which
+    each file's first function BODY is read (a template's when it is first
+    instantiated), not in include order and not in generation order: with
+    the two interfaces in separate headers, VHolder.h's section came
+    between them (clFloatCntSchedule's inline constructor instantiates
+    VHolder before the second interface is read).
+  - a new unit needs its renames moved by hand: extab_renumber.py only
+    writes the @etb/@eti keys of the new block; the function renames of the
+    old block stay behind and the link fails with undefined symbols. Move
+    the lines (text edit), then `tools/fix_at_keys.py` for both units.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not
@@ -4225,7 +4253,7 @@ Lane 1 sweeps (12-22):
   into the objects the built .o defines (same names, sizes, local scope) keeps
   main.dol identical and gives the tables their names. Skip `.sdata2` pools,
   vtables and jumptables when doing this: their .o sizes do not tile the label.
-- DListUtil (miyazakishare): turning the `lbl_80376F60` base-pointer reads into
+- DListUtil (miyazakishare): turning the `DListUtil_rodata_80376F60` base-pointer reads into
   literals (`OSPanic("miyazakishare.cpp", 0x103, "Unknown DLCommand \n")`,
   `DebugPrintf("GX_VA_POS\n")`, the five zero `BoundsVec` initializers, the
   class-name strings in `AdjustColorMObj_InitClass`) matches every function
@@ -4235,3 +4263,75 @@ Lane 1 sweeps (12-22):
   names. Moving the index inlines, wrapping the class init in an inline, or
   making the class names static objects did not move them. WIP copy:
   /mnt/project-files/lane3/DListUtil_literals_wip.c.
+
+## Fakematches at 0x801D0000 and up: natural forms retried after the type work (lane 1, 12-22)
+
+Each mark below was put back to the form its `natural:` comment names (or the
+`#else` branch), against the headers as of 3d35b0a15, and rebuilt; main.dol
+differed every time, so every mark stays. One build each, with
+`rm -f build/GNLJ82/main.dol && ninja` and the sha check.
+
+- FlowPanel.c ShowPanelIcon / SetPanelIconPosition: plain `position.y` (both).
+- clEnemyThink.cpp: all five `#ifdef __MWERKS__` blocks switched to the
+  `#else` form one at a time (rear-point loop, left-point loop, the two OR
+  row copies, the diagonal loop).
+- ThinkBoxCreate.cpp: Pair with `Read_U32[kart]` and
+  `EnemyParam_GetKartSpeedScales()[kart]` (one copy, then both copies);
+  AI_SystemDtor with indexed loops, no `empty` local and propagation on.
+- clEnemyRunInterface.cpp: groundedSetWaypoint `#else` (both ifdefs);
+  SetScaledWallVector set-then-scale; the byte `switch` as `if (...) return 1`.
+  apply_push `push = self->push` does not compile (PhysicsPlainVec vs Vec).
+  The rival rayStart form cannot be tested by a plain edit: it renumbers the
+  unit's function statics (`@1820 -> g_enemyAvoidAngle` then lands on the
+  wrong object; at_label_remap reports 0 keys because the static is renamed
+  by address, not by a renames key).
+- NamCamFlow.cpp: both label positions read directly; `UiSE_TimeVoice(self->timer)`.
+- clMnPopup.cpp MsgPopup_GetCurrent: plain read, `if (g_popupTasks)` first,
+  ternary, result local, if/else. Target keeps `li -1; blr` and a separate
+  `lwz; blr`.
+- csSceneCoinMilage.cpp: `f` assigned before the cast.
+- clDNStartDino.cpp: non-volatile reference to ember->vel.
+- ItemAliasSprite.c: `DrawPrimarySprite(this)` with `self = this`.
+- TireSprite.cpp: `s->vx[i]` etc. and the same UV pair twice.
+- clMrrDisp2.cpp: `RivalVector projection(end)` then scale in place.
+- clNameDisp.cpp: `g_nameDispPlatePos[index].x` without the mask.
+- amcoin.c `&CoinTable[tmp.coinSetting]`; amnet.c `&g_amNetTrace[n & 7]`.
+- acsocket.c: the four functions without `#pragma opt_lifetimes off` (one at
+  a time), AcceptAddressOffset `#else`.
+
+Not retried (no natural form written, or not this lane's): clEnemyParam.cpp
+(natural unknown), clDNBress.cpp (natural unknown), THPDec.c (temporary's
+name unknown), clEnemyRunInterface.cpp KartPhysics_GroundedMovement scope,
+clMnPopup.cpp clMnPopupManager_Update, amsrv.c (TU-level setting),
+PlayerData.c (lane 2), the file-level FAKEMATCH notes (clEzMenu, NamCamFlow
+zero words, clNameDisp counters, clMnPopup data order), and the marks waiting
+for the user (clMnYesNoWindow, clCSSceneAccoladeTA).
+
+Single follow-ups, same day: MsgPopup_GetCurrent compiled naturally gives
+`lwz; li r3,-1; cmplwi; beqlr; lwz; blr` (the -1 hoisted, beqlr formed);
+an inline accessor, a `switch`, and an if/else result local all give the same.
+clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
+`&tbl[0]`, `tbl + 0`, `*&tbl`, an unsized `[]` declaration and a
+`static const AILapRule *const` alias all lose the folded offset.
+
+## Shared popup tables and a unit's .rodata without its .sdata2 (12-22, lane 2)
+
+- `include/game/popup_tables.h` holds the yes/no popup tables (title sprite
+  rows, Japanese and English texts) as static consts. Five units carry a copy:
+  resultscene_nm1 (named, it reads them), CardCreditFlow (uses the header),
+  clFlowCard, clCSSceneAccoladeTA and the rodata_803EFEA0.c autodata
+  (ContinueScene); the last three still spell it out as raw data. Their short
+  texts (" ", "%d00円", "作る", "する", "しない", "Please") are literals of 8 bytes
+  or less, so they land in .sdata2.
+- A unit can now own its .rodata while its .sdata2 stays in an autodata file:
+  tools/postprocess_sdata2.py also renames the unit's local .sdata2 literals
+  that its .rodata points at, by the target's .rela.rodata at the same offset
+  (it already did this for .text). Plain float literals in the code are
+  renamed the same way, so no `extern const float lbl_...` is needed.
+- CardCreditFlow's .sdata2 order (244 450 400, magic, 193 346 454, 60 -1) did
+  not come out of literals, named statics, or int/float spellings: C++ folds a
+  `static const float` into a literal, so "named first" does not apply. Left in
+  sdata2_806DBE00.c.
+- An autodata file that nothing reads is dropped by the link: list its object
+  under force_active in config.yml (MapAnim's tail lbl_803EEE68 and
+  CardCreditFlow's <vector> texts lbl_803EF4B4).
