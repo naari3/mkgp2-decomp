@@ -43,7 +43,7 @@ float Rand_RangeFloat(float, float);
 void SoundMgr_PlaySE_Positional(int, Vec3, int);
 int KartItem_QueryEffectStateFromIse(void *);
 void ItemHit_Dispatch(void *, void *, const Vec3 *, void *);
-void *memset(void *, int, unsigned long);
+#include "game/DrawEffectPool.h"
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
 struct Matrix4 { float m[4][4]; };

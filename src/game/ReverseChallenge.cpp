@@ -189,7 +189,7 @@ extern void HudManager_ShowChallengeResult(void *hud, int won, int text, int tim
 extern void HudManager_SetSpeedPercent(void *hud, float v);
 extern void HudManager_SetKartSpeed(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float v);
-extern void *memset(void *p, int c, unsigned long n);
+#include "game/DrawEffectPool.h"
 
 extern unsigned int g_lakituStartAnimDone;
 extern unsigned int g_raceEnded;
