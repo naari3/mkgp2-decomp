@@ -57,4 +57,43 @@ int VSMode_SeedRandomItemSequence(int, int, int);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+struct KartDriver;
+extern unsigned char g_allCupsComplete[3];
+extern unsigned char g_autoAccelerate;
+extern u8 g_cardHasUra;
+extern int g_ccClass;
+extern int g_characterId;
+extern int g_consecutiveWinsTier;
+extern int g_countdownPhase;
+extern int g_courseVariantIdx;
+extern int g_cupId;
+extern int g_currentSceneState;
+extern unsigned char g_finalLapCoinJumpEnabled;
+extern int g_gameMode;
+extern unsigned char g_gameOverReturned;
+extern int g_humanPlayerCount;
+extern unsigned char g_isCommHost;
+extern int g_itemChoiceMode;
+extern int g_kartStartSlot;
+extern int g_kartVariant;
+extern unsigned char g_lakituStartAnimDone;
+extern int g_localPcbRole;
+extern int g_longRoundFlag;
+extern unsigned char g_namCamFlag;
+extern unsigned char g_nonFirstFinishFlag;
+extern int g_pcbSlotMode;
+extern unsigned char g_playConfirmed;
+extern struct KartDriver *g_playerRenderObj;
+extern void *g_raceCamera;
+extern int g_raceCounter;
+extern unsigned char g_raceEnded;
+extern unsigned char g_rendererGateFlag;
+extern int g_reverseRoundFlag;
+extern int g_roundIndex;
+extern unsigned char g_roundItemChoices[3];
+extern int g_spawnedKartCount;
+extern unsigned int g_syncCupId;
+
 #endif /* GAME_CLGAME_H */
