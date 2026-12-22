@@ -415,8 +415,6 @@ static void SetupDrivers(clFlowKart *self, int character) {
     if (self->drivers[1]) RenderObj_ItemStateMachine_Timed(self->drivers[1], 0, 0.0f, 0.0f);
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 void clFlowKart::UpdateDisplay(int kart) {
 
     int level = 0;
@@ -439,4 +437,3 @@ void clFlowKart::UpdateDisplay(int kart) {
     for (int d = 0; d < 5 - g_kartSelectStatTable[level][kart][2]; d++) Sprite_SetAnimParam(sprites[5], arr[d], -1);
     }
 }
-#pragma pop

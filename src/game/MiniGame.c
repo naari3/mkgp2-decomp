@@ -550,7 +550,6 @@ struct CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
  * objects on purpose: stores into a non-const table get a scheduling edge
  * from the stmw and the prologue comes out in another order
  * (docs/regalloc_patterns.md section 121). */
-#pragma use_lmw_stmw on
 
 /* The challenge helpers at the start of the file's .text (0x80122BB0..0x80122E80),
  * written last because of -inline deferred: the result handlers, the scene

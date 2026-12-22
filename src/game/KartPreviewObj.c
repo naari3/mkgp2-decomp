@@ -422,8 +422,6 @@ KartPreviewParts *KartPreview_dtor(KartPreviewParts *self, short flag)
 }
 
 #pragma cplusplus on
-#pragma push
-#pragma use_lmw_stmw on
 /*
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
@@ -565,7 +563,6 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
     s->scale2 = 0.0f;
     return s;
 }
-#pragma pop
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif

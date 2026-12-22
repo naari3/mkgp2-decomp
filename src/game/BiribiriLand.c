@@ -131,7 +131,6 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
 
 C_REGION_END
 #pragma exceptions on
-#pragma use_lmw_stmw on
 void clCGamePC::Draw()
 {
     clCGamePC *self = this;

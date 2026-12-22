@@ -484,8 +484,6 @@ void GabyouItem_FallRecoveryTick(GabyouItemFallView *item, GabyouFallContext *co
 }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 #define SET_REASON(n) do { item->state=2; item->phase=0; item->reason=(n); } while(0)
 #define PARTICLES(kind,angle) for(i=0;i<8;++i) { FlightEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *context)
@@ -648,7 +646,6 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
         break;
     }
 }
-#pragma pop
 
 void GabyouItem_Tick(GabyouTickView *item) {
     GabyouTickContext *context = &item->context;
@@ -694,4 +691,3 @@ void GabyouItem_Tick(GabyouTickView *item) {
     if (context->timer10 != 0) --context->timer10;
 }
 }
-

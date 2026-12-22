@@ -484,8 +484,6 @@ static inline void SetTranslation(Matrix *m, float x, float y, float z)
     m->v[12] = x; m->v[13] = y; m->v[14] = z;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 extern "C" void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
 {
     float transform[3][4];
@@ -500,7 +498,6 @@ extern "C" void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
     Mtx4x4_TransposeTo4x3(&m, transform);
     GXChannel_PushTransform(g_itemBoxDebrisChannel, transform);
 }
-#pragma pop
 
 extern "C" int clItemBoxResponder_DrawDebris(DebrisBurst *self)
 {

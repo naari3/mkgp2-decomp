@@ -73,7 +73,6 @@ extern float g_heartCarryRollAmp;
 extern float g_heartCarryBobAmp;
 
 #pragma exceptions on
-#pragma use_lmw_stmw on
 
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     Mtx44 m;
@@ -270,4 +269,3 @@ void HeartCompoundItem_Update(ItemObject *self) {
         (sub->timers[3])--;
     }
 }
-

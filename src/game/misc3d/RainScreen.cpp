@@ -106,8 +106,6 @@ RainScreen *RainScreen_Dtor(RainScreen *self, short flag) {
 }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 extern "C" {
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);

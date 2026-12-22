@@ -85,8 +85,6 @@ const char *g_nokoNokoAnimFiles[5] = {
 /* .sdata */
 float g_nokoNokoSpeedScale = 1.0f;
 
-#pragma push
-#pragma use_lmw_stmw on
 /* NokoNoko_Update (0x80187D2C): walks / turns / falls one NokoNoko, makes it
  * turn back on contact with another NokoNoko, the player or a wall, and keeps
  * it on the ground. */
@@ -682,4 +680,3 @@ extern "C" void NokoNoko_Init(float value) {
     g_nokonokoHitRadius = 0.0f;
     g_nokonokoEnable = 1;
 }
-

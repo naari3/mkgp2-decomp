@@ -75,8 +75,6 @@ static inline void Slot_TryLock(RaceContextSlot *self, int index, RaceContextSlo
     }
 }
 
-#pragma use_lmw_stmw on
-
 void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
 {
     int k;

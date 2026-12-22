@@ -47,8 +47,6 @@ extern void SpriteSlot_Container_Free(void *self);
 #define ITEM(sub, i) ((sub)->items[i])
 #define WORK(o) ((ItemWorkCommon *)(o)->work)
 
-#pragma use_lmw_stmw on
-
 static inline void BananaTrain_SetLength(void *out, void *v, float d, float len)
 {
     Vec3_Scale((1.0f / d) * len, out, v);

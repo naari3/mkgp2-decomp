@@ -83,7 +83,6 @@ sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn
 };
 
 /* ==== game/Sci2Card_BuildRetryReceiptLine.c (0x80094d80) ==== */
-#pragma use_lmw_stmw on
 extern void *Sci2Card_Singleton_Get(void);
 extern unsigned char Sci2Card_IsIdleOrExhausted(void *card);
 extern unsigned char Sci2Card_IsStatusOkNonTerm(void *card);

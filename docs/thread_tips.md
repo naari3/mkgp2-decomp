@@ -4533,6 +4533,23 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
 - A new unit that needs its strings in .rodata gets the flag, not the
   pragma.
 
+## Single `use_lmw_stmw on` / `exceptions on` pragmas became unit flags (12-22)
+
+- 49 units had exactly one `#pragma use_lmw_stmw on` (45) or, in C++
+  units, one `#pragma exceptions on` (5), often with a push/pop pair
+  around it. They now carry `-use_lmw_stmw on` / `-Cpp_exceptions on` in
+  configure.py with identical objects, also where the pragma stood in the
+  middle of a merged unit: no function ahead of it saves enough registers
+  for the setting to show.
+- Tried the same way and left as pragmas because the object changes:
+  MnPromptPair.cpp (exceptions) and PowItem.c (use_lmw_stmw).
+- Not tried: a C unit's `#pragma exceptions on` (the flag is ignored for C,
+  see ShadowTree.c and Tachometer.c above) and units with more than one
+  pragma of a kind, where sections of a merged unit really differ.
+- The test that decides: remove the lines, add the flag, rebuild the one
+  object and compare its hash. A compile error leaves the old object in
+  place and looks like a pass, so the full clean build has to follow.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

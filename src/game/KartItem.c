@@ -2964,8 +2964,6 @@ return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 
 /* ==== game/KartDriver_Init.c (0x80044578) ==== */
 
-#pragma use_lmw_stmw on
-
 #include "game/types/KartDriver.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/CharacterEntry.h"

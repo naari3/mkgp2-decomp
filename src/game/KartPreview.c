@@ -549,8 +549,6 @@ static inline void KP_SetTranslate(HSD_JObj *j, float x, float y, float z) {
 
 /* Definitions below are emitted in reverse source order. */
 
-#pragma push
-#pragma use_lmw_stmw on
 clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     char buf[0x28];
     CharacterData *cd;
@@ -697,7 +695,6 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     }
     return;
 }
-#pragma pop
 
 clCSKartModel::~clCSKartModel() {
     clCSKartModel *p = this;
@@ -870,4 +867,3 @@ extern "C" void clCSKartModel_SetAlpha(clCSKartModel *p, float a) {
         Object_SetColorAlphaOnly(p->obj24, a, 0);
     }
 }
-

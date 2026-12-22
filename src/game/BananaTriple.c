@@ -344,7 +344,6 @@ static inline void BananaTriple_SetIdleAnim(ItemObject *self)
     }
 }
 
-#pragma use_lmw_stmw on
 void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
 {
     Vec n;
@@ -706,4 +705,3 @@ void BananaTriple_Dispatch_32to36(Item *item)
     if (state->timerC) state->timerC--;
     if (state->timer10) state->timer10--;
 }
-
