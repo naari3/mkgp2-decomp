@@ -1576,15 +1576,13 @@ game/KartImpactRingItem_Update.c:
 	.text       start:0x800F38F8 end:0x800F3B20
 	.sdata2     start:0x806D60B0 end:0x806D60D0
 
-game/autodata/sdata2_806D60D0.c:
-	.sdata2     start:0x806D60D0 end:0x806D6128
-
 game/GabyouTriple.c:
 	extab       start:0x8000B6A4 end:0x8000B6C4
 	extabindex  start:0x80023F0C end:0x80023F3C
 	.text       start:0x800F3B20 end:0x800F4C28
 	.rodata     start:0x8032FA10 end:0x8032FA38
 	.data       start:0x80421738 end:0x80421760
+	.sdata2     start:0x806D60D0 end:0x806D6128
 
 game/ShellItem.c:
 	extab       start:0x8000B6C4 end:0x8000B6E4
