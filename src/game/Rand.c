@@ -34,7 +34,7 @@ unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
 
 /* ---- ReplayRandCursor.c ---- */
 #pragma push
-extern unsigned int g_replayRandCursor;
+unsigned int g_replayRandCursor;
 
 unsigned int ReplayRandCursor_Advance(void* self, unsigned int bound) {
     unsigned int result = g_replayRandCursor % bound;

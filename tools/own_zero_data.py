@@ -21,7 +21,7 @@ last and in reverse, so pass --reverse there (NamCam.c); in a file that
 switches languages, define them in the C++ region (StrPcbDevice.c).
 
 Only one-name declarations (`extern T name;`, `extern T name[N];`) are
-moved; a symbol declared with others on one line, or only in a header, is
+moved (`extern "C" T name;` becomes `extern "C" { T name; }`); a symbol declared with others on one line, or only in a header, is
 reported and left for a manual edit (define it in the unit, keep the
 header's extern).
 """
@@ -59,7 +59,11 @@ def main():
         if len(decls) > 1:
             print('%08X %s: declared differently: %s' % (addr, name, sorted(decls)))
         i0, m0 = hits[0]
-        defs.append((m0.group(1).strip() + ';' + m0.group(3)).rstrip())
+        d = m0.group(1).strip()
+        if d.startswith('"C"'):  # extern "C" T x; -> extern "C" { T x; }
+            defs.append(('extern "C" { %s; }%s' % (d[3:].strip(), m0.group(3))).rstrip())
+        else:
+            defs.append((d + ';' + m0.group(3)).rstrip())
         for i, _ in hits:
             drop.add(i)
         first = i0 if first is None else min(first, i0)

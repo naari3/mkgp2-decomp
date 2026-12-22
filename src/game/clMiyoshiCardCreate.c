@@ -57,7 +57,7 @@ void operator delete(void *);
 struct MiyoshiState;
 struct MiyoshiDisplay;
 extern "C" {
-extern MiyoshiState *g_miyoshiState;
+MiyoshiState *g_miyoshiState;
 extern MiyoshiDisplay *g_displayContext;
 void MemoryManager_TimedFree(void *);
 void *DisplayContext_Dtor(void *, short);
