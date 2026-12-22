@@ -4416,8 +4416,13 @@ keep the register use the old `RCF(lbl)` loads gave.
   them in .text order (both DKCoin functions after the constructor). Small
   probes (a virtual Draw called through a member pointer, loop-invariant
   constants, definitions moved after the callers) all follow .text order.
-- RivalRun.c: most of the unit is still asm_fn, so the C compile creates only
-  a few of the pool's constants; it waits for the asm conversion.
+- RivalRun.c (C++ in a C region, no asm left): with the literals and the
+  helper its pool comes out in the target order, but three loads (RR_Follow's
+  zero and 150, the zero in RIRival's constructor, a permuter fakematch with
+  volatile loads) are scheduled earlier as literals, so they still read the
+  autodata labels and sdata2_806D7380.c stays. Natural forms tried for the
+  RIRival block: plain copies, the copies in other orders, the test written
+  on `courseInfo->speed` directly.
 
 Probe facts about literal creation order (GC/2.6, -inline deferred):
 - A local aggregate initializer (`float h[2] = {244.0f, 450.0f};`) creates
