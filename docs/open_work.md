@@ -85,7 +85,7 @@ byte-offset accesses and unit names are essentially done.
 | Type names with one definition | 1521 of 1531 (10 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md` |
 | Members still called `unk_` / `field_` | 13 | one struct at a time |
 | Accesses by byte offset | 2 | one at a time |
-| Functions with a name | 7584 of 7611 (27) | rename where the code shows what it is |
+| Functions with a name | 7599 of 7611 (12) | 9 are compiler `@N@` thunks; left: dtor_80038E30, dtor_80052200, dtor_800524CC |
 | Source units still named by address | 1 of 553 | |
 | Data symbols with a name | 7018 of 32650 | by owning unit; most of the rest are pool literals and strings that become literals |
 | Initialised data defined by the unit that uses it | 2173449 of 2214262 bytes (98.2 %) | `tools/own_data.py`, and `.sdata2` pools below |

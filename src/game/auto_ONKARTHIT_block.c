@@ -384,7 +384,7 @@ extern void TornadoEffect_Tick(void *obj, int score);
 extern void TornadoEffect_TriggerField140(void *obj);
 extern void TornadoEffect_TriggerFlagD2WithTimer(void *);
 extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
-extern void TwoSubDtor_Pending_80064f58();
+extern void EffectSpeed_Dtor();
 extern void VisualEffectHolder_Dtor();
 extern int WarpAutoRun_GetParam(void *ctx, float *vx, float *vy, float *vz, float *yaw);
 extern void WarpAutoRun_Init();
@@ -607,20 +607,20 @@ extern unsigned int __vt__11clCarObject[];
  * [ 89] 0x800525D4 size:0xB0    global StlList_EraseRange
  * [ 90] 0x80052684 size:0xA8    global StlList_InsertBefore
  * [ 91] 0x8005272C size:0x18    global StlList_InitEmpty
- * [ 92] 0x80052744 size:0x48    global dtor_80052744 (weak teSingleton<clCollPlayer>::~teSingleton)
- * [ 93] 0x8005278C size:0x7C    global dtor_8005278C
- * [ 94] 0x80052808 size:0x54    global dtor_80052808
- * [ 95] 0x8005285C size:0x54    global dtor_8005285C
- * [ 96] 0x800528B0 size:0x7C    global dtor_800528B0
- * [ 97] 0x8005292C size:0x7C    global dtor_8005292C
- * [ 98] 0x800529A8 size:0xB0    global dtor_800529A8
- * [ 99] 0x80052A58 size:0x7C    global dtor_80052A58
- * [100] 0x80052AD4 size:0x7C    global dtor_80052AD4
- * [101] 0x80052B50 size:0x7C    global dtor_80052B50
- * [102] 0x80052BCC size:0x7C    global dtor_80052BCC
- * [103] 0x80052C48 size:0x7C    global dtor_80052C48
- * [104] 0x80052CC4 size:0x7C    global dtor_80052CC4
- * [105] 0x80052D40 size:0x7C    global dtor_80052D40
+ * [ 92] 0x80052744 size:0x48    global __dt__27teSingleton<12clCollPlayer>Fv (weak teSingleton<clCollPlayer>::~teSingleton)
+ * [ 93] 0x8005278C size:0x7C    global __dt__20AIOwn<11WarpAutoRun>Fv
+ * [ 94] 0x80052808 size:0x54    global __dt__19AIOwn<10CarState50>Fv
+ * [ 95] 0x8005285C size:0x54    global __dt__19AIOwn<10CarBlend4c>Fv
+ * [ 96] 0x800528B0 size:0x7C    global __dt__20AIOwn<11EffectSpeed>Fv
+ * [ 97] 0x8005292C size:0x7C    global __dt__23AIOwn<14EffectSteering>Fv
+ * [ 98] 0x800529A8 size:0xB0    global __dt__20AIOwn<11CarSubOwned>Fv
+ * [ 99] 0x80052A58 size:0x7C    global __dt__30AIOwn<21KartEffectFadeTransit>Fv
+ * [100] 0x80052AD4 size:0x7C    global __dt__19AIOwn<10PlayCamera>Fv
+ * [101] 0x80052B50 size:0x7C    global __dt__22AIOwn<13TornadoEffect>Fv
+ * [102] 0x80052BCC size:0x7C    global __dt__16AIOwn<8InputCmd>Fv
+ * [103] 0x80052C48 size:0x7C    global __dt__19AIOwn<10KartDriver>Fv
+ * [104] 0x80052CC4 size:0x7C    global __dt__21AIOwn<12KartMovement>Fv
+ * [105] 0x80052D40 size:0x7C    global __dt__25AIOwn<16KartAudioChannel>Fv
  * [106] 0x80052DBC size:0x164   global KartMovement_UpdateBoostVisualBlend
  */
 
@@ -1627,23 +1627,10 @@ extern "C" StlInsIter StlList_InsertBefore(StlList *l, StlInsIter &pos, const St
 #pragma cplusplus off
 C_REGION_BEGIN
 void StlList_InitEmpty(StlList *l);
-void dtor_8005278C(void);
-void *dtor_80052808(void *self, short flag);
-void *dtor_8005285C(void *self, short flag);
-void dtor_800528B0(void);
-void dtor_8005292C(void);
 C_REGION_END
 #pragma cplusplus on
-extern "C" void *dtor_800529A8(void *self, short flag) throw();
 #pragma cplusplus off
 C_REGION_BEGIN
-void dtor_80052A58(void);
-void dtor_80052AD4(void);
-void dtor_80052B50(void);
-void dtor_80052BCC(void);
-void dtor_80052C48(void);
-void dtor_80052CC4(void);
-void dtor_80052D40(void);
 void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpeedView *mv, float *outA, float *outB, int *counter);
 
 /* --- extern decls: extab symbolic refs (dtors / typeids) --- */
@@ -1665,16 +1652,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_CarObject_MainUpdate = { 0x314A0000, 0x00000504, 0x00D50010, 0x00000000, 0x0200000C, (void *)&dtor_800524CC, 0x0200001C, (void *)&Vec3c_Dtor, 0x02000028, (void *)&Vec3c_Dtor, 0x82000034, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; void *f15; unsigned int f16; void *f17; } extab_CarObjectManager_RunKartKartCollisionSweep = { 0x480A0000, 0x00000080, 0x00170040, 0x000000F4, 0x00340038, 0x000001DC, 0x00490030, 0x0000030C, 0x00040038, 0x00000338, 0x00000040, 0x00000000, 0x020000F0, (void *)&__dt__15CollisionObjectFv, 0x02000148, (void *)&__dt__15CollisionObjectFv, 0x82000084, (void *)&dtor_80052200 };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_CarObject_FrameUpdate = { 0x104A0000, 0x00000040, 0x00170010, 0x00000000, 0x82000008, (void *)&__dt__11ScopedTimerFv };
-/* extab_dtor_8005278C: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_800528B0: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_8005292C: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_80052A58: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_80052AD4: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_80052B50: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_80052BCC: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_80052C48: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_80052CC4: auto-emitted (real C++ dtor, see body) */
-/* extab_dtor_80052D40: auto-emitted (real C++ dtor, see body) */
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 #pragma section R ".extabindex_user"
@@ -1911,132 +1888,69 @@ C_REGION_END
 class clCarObject;
 class clHitReaction;
 #include "game/types/Vec3c.h"
-struct Owned8005278C {
+struct WarpAutoRun {
     char opaque[0x24];
-    Owned8005278C(bool);
-    ~Owned8005278C();
+    WarpAutoRun(bool);
+    ~WarpAutoRun();
 };
-struct Owned800528B0 {
+struct EffectSpeed {
     char opaque[0x28];
-    Owned800528B0(clCarObject *);
-    ~Owned800528B0();
+    EffectSpeed(clCarObject *);
+    ~EffectSpeed();
 };
-struct Owned8005292C {
+struct EffectSteering {
     char opaque[0x4c];
-    Owned8005292C(clCarObject *, unsigned char);
-    ~Owned8005292C();
+    EffectSteering(clCarObject *, unsigned char);
+    ~EffectSteering();
 };
-struct Owned80052A58 {
+struct KartEffectFadeTransit {
     char opaque[0x1c];
-    Owned80052A58(struct Owned80052CC4 *, TornadoEffect *, struct Owned80052AD4 *, unsigned char);
-    ~Owned80052A58();
+    KartEffectFadeTransit(struct KartMovement *, TornadoEffect *, struct PlayCamera *, unsigned char);
+    ~KartEffectFadeTransit();
 };
-struct Owned80052AD4 {
+struct PlayCamera {
     char opaque[0xd4];
-    Owned80052AD4(int, int, int, struct Owned80052CC4 *, unsigned char, int, int, float);
-    ~Owned80052AD4();
+    PlayCamera(int, int, int, struct KartMovement *, unsigned char, int, int, float);
+    ~PlayCamera();
 };
-struct Owned80052BCC {
+struct InputCmd {
     char opaque[0x30];
-    Owned80052BCC(int);
-    ~Owned80052BCC();
+    InputCmd(int);
+    ~InputCmd();
 };
-struct Owned80052CC4 {
+struct KartMovement {
     char opaque[0x324];
-    Owned80052CC4(int, void *, KartAudioChannel *, float, float, float);
-    ~Owned80052CC4();
+    KartMovement(int, void *, KartAudioChannel *, float, float, float);
+    ~KartMovement();
 };
 void *operator new(size_t);
 void operator delete(void *) throw();
 void *operator new(size_t, const char *, int);
-struct Holder8005278C {
-    Owned8005278C *p; /* 0x0 */
-    Holder8005278C(Owned8005278C *q) : p(q) {}
-    Owned8005278C *get() const { return p; }
-    ~Holder8005278C() throw();
-};
-struct Holder800528B0 {
-    Owned800528B0 *p; /* 0x0 */
-    Holder800528B0(Owned800528B0 *q) : p(q) {}
-    Owned800528B0 *get() const { return p; }
-    ~Holder800528B0() throw();
-};
-struct Holder8005292C {
-    Owned8005292C *p; /* 0x0 */
-    Holder8005292C(Owned8005292C *q) : p(q) {}
-    Owned8005292C *get() const { return p; }
-    ~Holder8005292C() throw();
-};
-struct Holder80052A58 {
-    Owned80052A58 *p; /* 0x0 */
-    Holder80052A58(Owned80052A58 *q) : p(q) {}
-    Owned80052A58 *get() const { return p; }
-    ~Holder80052A58() throw();
-};
-struct Holder80052AD4 {
-    Owned80052AD4 *p; /* 0x0 */
-    Holder80052AD4(Owned80052AD4 *q) : p(q) {}
-    Owned80052AD4 *get() const { return p; }
-    /* getter with a local: the camera argument of the fade ctor is then evaluated (loaded)
-     * before the plain .p arguments, as in the target (regalloc_patterns 91). */
-    Owned80052AD4 *getV() const { Owned80052AD4 *r = p; return r; }
-    ~Holder80052AD4() throw();
-};
-struct Holder80052B50 {
-    TornadoEffect *p; /* 0x0 */
-    Holder80052B50(TornadoEffect *q) : p(q) {}
-    TornadoEffect *get() const { return p; }
-    ~Holder80052B50() throw();
-};
-struct Holder80052BCC {
-    Owned80052BCC *p; /* 0x0 */
-    Holder80052BCC(Owned80052BCC *q) : p(q) {}
-    Owned80052BCC *get() const { return p; }
-    ~Holder80052BCC() throw();
-};
-struct Holder80052C48 {
-    KartDriver *p; /* 0x0 */
-    Holder80052C48(KartDriver *q) : p(q) {}
-    KartDriver *get() const { return p; }
-    ~Holder80052C48() throw();
-};
-struct Holder80052CC4 {
-    Owned80052CC4 *p; /* 0x0 */
-    Holder80052CC4(Owned80052CC4 *q) : p(q) {}
-    Owned80052CC4 *get() const { return p; }
-    ~Holder80052CC4() throw();
-};
-struct Holder80052D40 {
-    KartAudioChannel *p; /* 0x0 */
-    Holder80052D40(KartAudioChannel *q) : p(q) {}
-    KartAudioChannel *get() const { return p; }
-    ~Holder80052D40() throw();
-};
+#include "game/AIOwn.h"
+/* The camera argument of the fade ctor is read through a local, which
+ * loads it before the plain .p arguments, as in the target
+ * (regalloc_patterns 91). */
+inline PlayCamera *CameraArg(const AIOwn<PlayCamera> &h) {
+    PlayCamera *r = h.p;
+    return r;
+}
 struct CarSubObject {
     char opaque[0x1c];
     CarSubObject(clCarObject *);
-};
-struct CarSubObjectHolder {
-    CarSubObject *p;
-    CarSubObjectHolder(CarSubObject *q) : p(q) {}
+    ~CarSubObject();
 };
 struct CarSubOwned {
     clCarObject *owner;
-    CarSubObjectHolder sub;
+    AIOwn<CarSubObject> sub;
     int a8;
     int ac;
     int a10;
     CarSubOwned(clCarObject *o) : owner(o), sub(new CarSubObject(o)), a8(-1), ac(-1), a10(0) {}
 };
-struct CarSubHolder {
-    CarSubOwned *p;
-    CarSubHolder(CarSubOwned *q) : p(q) {}
-    ~CarSubHolder() throw();
-};
 struct CarBlend4c {
     clCarObject *owner;
-    Owned8005292C *steering;
-    Owned800528B0 *speed;
+    EffectSteering *steering;
+    EffectSpeed *speed;
     unsigned char active;
     float f10;
     int f14;
@@ -2058,22 +1972,12 @@ struct CarBlend4c {
     float f54;
     inline CarBlend4c(clCarObject *o);
 };
-struct CarBlend4cHolder {
-    CarBlend4c *p;
-    CarBlend4cHolder(CarBlend4c *q) : p(q) {}
-    ~CarBlend4cHolder() throw();
-};
 struct CarState50 {
     clCarObject *owner;
     unsigned char active;
     int f8;
     float fc;
     CarState50(clCarObject *o, unsigned char act) : owner(o), active(act), f8(-1), fc(lbl_806D26EC) {}
-};
-struct CarState50Holder {
-    CarState50 *p;
-    CarState50Holder(CarState50 *q) : p(q) {}
-    ~CarState50Holder() throw();
 };
 #include "game/types/CollisionObject.h"
 /* The two interfaces of a kart (keyed in dtor_80060024.cpp and
@@ -2119,19 +2023,19 @@ public:
     int arg1c;                          /* 0x1c */
     unsigned char isPlayer20;           /* 0x20 */
     unsigned char flag21;               /* 0x21 */
-    Holder80052D40 audio;               /* 0x24 */
-    Holder80052CC4 movement;            /* 0x28 */
-    Holder80052C48 driver;              /* 0x2c */
-    Holder80052BCC input;               /* 0x30 */
-    Holder80052B50 tornado;             /* 0x34 */
-    Holder80052AD4 camera;              /* 0x38 */
-    Holder80052A58 fade;                /* 0x3c */
-    CarSubHolder sub;                   /* 0x40 */
-    Holder8005292C steering;            /* 0x44 */
-    Holder800528B0 speed;               /* 0x48 */
-    CarBlend4cHolder blend;             /* 0x4c */
-    CarState50Holder state;             /* 0x50 */
-    Holder8005278C autoRun;             /* 0x54 */
+    AIOwn<KartAudioChannel> audio;               /* 0x24 */
+    AIOwn<KartMovement> movement;            /* 0x28 */
+    AIOwn<KartDriver> driver;              /* 0x2c */
+    AIOwn<InputCmd> input;               /* 0x30 */
+    AIOwn<TornadoEffect> tornado;             /* 0x34 */
+    AIOwn<PlayCamera> camera;              /* 0x38 */
+    AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
+    AIOwn<CarSubOwned> sub;             /* 0x40 */
+    AIOwn<EffectSteering> steering;            /* 0x44 */
+    AIOwn<EffectSpeed> speed;               /* 0x48 */
+    AIOwn<CarBlend4c> blend;            /* 0x4c */
+    AIOwn<CarState50> state;            /* 0x50 */
+    AIOwn<WarpAutoRun> autoRun;             /* 0x54 */
     CollisionObject *probe58;                  /* 0x58 */
     CollisionObject *probe5c;                  /* 0x5c */
     float matrix[12];                   /* 0x60 */
@@ -2180,7 +2084,7 @@ public:
  * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load
  * order (regalloc_patterns 91). */
 inline CarBlend4c::CarBlend4c(clCarObject *o) {
-    unsigned char act; Owned800528B0 *sp; Owned8005292C *st;
+    unsigned char act; EffectSpeed *sp; EffectSteering *st;
     st = o->steering.p; sp = o->speed.p; act = o->isPlayer20;
     owner = o; steering = st; speed = sp; active = act;
     f10 = lbl_806D26FC; f14 = 0; f1c = 0; f20 = lbl_806D26EC; f24 = lbl_806D26EC; f28 = -1; f2c = -1; f30 = 0; f34 = 0; f38 = 0;
@@ -4061,8 +3965,8 @@ void CarObject_ApplyInput(CarObjInputAIView *self, float in1, float in2, float i
 }
 
 /* KartItem_Dtor: native C++ (exceptions on). Owned pointees whose deleting
- * dtors are renamed in tools/extab_user_renames.json (__dt__13OwnedXXXXFv).
- * The owned-pointer member holders are plain (non-template) structs on
+ * dtors are renamed in tools/extab_user_renames.json (__dt__11WarpAutoRunFv,
+ * ...). The owned-pointer member holders are plain structs, not AIOwn<T>, on
  * purpose: a template instantiation makes MWCC defer KartItem_Dtor past the
  * following asm CarObject_Init, which breaks the link order. */
 C_REGION_END
@@ -4086,49 +3990,49 @@ struct KartItemOwn_Audio {
     KartAudioChannel *p;
     ~KartItemOwn_Audio() throw() { delete p; }
 };
-struct KartItemOwn_Owned80052CC4 {
-    Owned80052CC4 *p;
-    ~KartItemOwn_Owned80052CC4() throw() { delete p; }
+struct KartItemOwn_KartMovement {
+    KartMovement *p;
+    ~KartItemOwn_KartMovement() throw() { delete p; }
 };
 struct KartItemOwn_Driver {
     KartDriver *p;
     ~KartItemOwn_Driver() throw() { delete p; }
 };
-struct KartItemOwn_Owned80052BCC {
-    Owned80052BCC *p;
-    ~KartItemOwn_Owned80052BCC() throw() { delete p; }
+struct KartItemOwn_InputCmd {
+    InputCmd *p;
+    ~KartItemOwn_InputCmd() throw() { delete p; }
 };
 struct KartItemOwn_Tornado {
     TornadoEffect *p;
     ~KartItemOwn_Tornado() throw() { delete p; }
 };
-struct KartItemOwn_Owned80052AD4 {
-    Owned80052AD4 *p;
-    ~KartItemOwn_Owned80052AD4() throw() { delete p; }
+struct KartItemOwn_PlayCamera {
+    PlayCamera *p;
+    ~KartItemOwn_PlayCamera() throw() { delete p; }
 };
-struct KartItemOwn_Owned80052A58 {
-    Owned80052A58 *p;
-    ~KartItemOwn_Owned80052A58() throw() { delete p; }
+struct KartItemOwn_KartEffectFadeTransit {
+    KartEffectFadeTransit *p;
+    ~KartItemOwn_KartEffectFadeTransit() throw() { delete p; }
 };
 struct KartItemOwn_KartItemSubOwned {
     KartItemSubOwned *p;
     ~KartItemOwn_KartItemSubOwned() throw() { delete p; }
 };
-struct KartItemOwn_Owned8005292C {
-    Owned8005292C *p;
-    ~KartItemOwn_Owned8005292C() throw() { delete p; }
+struct KartItemOwn_EffectSteering {
+    EffectSteering *p;
+    ~KartItemOwn_EffectSteering() throw() { delete p; }
 };
-struct KartItemOwn_Owned800528B0 {
-    Owned800528B0 *p;
-    ~KartItemOwn_Owned800528B0() throw() { delete p; }
+struct KartItemOwn_EffectSpeed {
+    EffectSpeed *p;
+    ~KartItemOwn_EffectSpeed() throw() { delete p; }
 };
 struct KartItemOwn_KartItemPlain {
     KartItemPlain *p;
     ~KartItemOwn_KartItemPlain() throw() { delete p; }
 };
-struct KartItemOwn_Owned8005278C {
-    Owned8005278C *p;
-    ~KartItemOwn_Owned8005278C() throw() { delete p; }
+struct KartItemOwn_WarpAutoRun {
+    WarpAutoRun *p;
+    ~KartItemOwn_WarpAutoRun() throw() { delete p; }
 };
 struct KartItemListEq {
 };
@@ -4145,18 +4049,18 @@ struct KartItemObj {
     unsigned char f20;                          /* 0x20 */
     unsigned char f21;                          /* 0x21 */
     KartItemOwn_Audio audio;           /* 0x24 */
-    KartItemOwn_Owned80052CC4 car;             /* 0x28 */
+    KartItemOwn_KartMovement car;             /* 0x28 */
     KartItemOwn_Driver driver;          /* 0x2c */
-    KartItemOwn_Owned80052BCC input;           /* 0x30 */
+    KartItemOwn_InputCmd input;           /* 0x30 */
     KartItemOwn_Tornado visual;          /* 0x34 */
-    KartItemOwn_Owned80052AD4 camera;          /* 0x38 */
-    KartItemOwn_Owned80052A58 fade;            /* 0x3c */
+    KartItemOwn_PlayCamera camera;          /* 0x38 */
+    KartItemOwn_KartEffectFadeTransit fade;            /* 0x3c */
     KartItemOwn_KartItemSubOwned sub;             /* 0x40 */
-    KartItemOwn_Owned8005292C steering;        /* 0x44 */
-    KartItemOwn_Owned800528B0 pending;         /* 0x48 */
+    KartItemOwn_EffectSteering steering;        /* 0x44 */
+    KartItemOwn_EffectSpeed pending;         /* 0x48 */
     KartItemOwn_KartItemPlain plain4c;         /* 0x4c */
     KartItemOwn_KartItemPlain plain50;         /* 0x50 */
-    KartItemOwn_Owned8005278C owned54;         /* 0x54 */
+    KartItemOwn_WarpAutoRun owned54;         /* 0x54 */
     void *probe58;                              /* 0x58 */
     void *probe5c;                              /* 0x5c */
 };
@@ -4197,18 +4101,18 @@ extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 si
         }
         ((void (*)(void *, int))__dt__15CollisionObjectFv)(self->probe58, 1);
         ((void (*)(void *, int))__dt__15CollisionObjectFv)(self->probe5c, 1);
-        self->owned54.~KartItemOwn_Owned8005278C();
+        self->owned54.~KartItemOwn_WarpAutoRun();
         self->plain50.~KartItemOwn_KartItemPlain();
         self->plain4c.~KartItemOwn_KartItemPlain();
-        self->pending.~KartItemOwn_Owned800528B0();
-        self->steering.~KartItemOwn_Owned8005292C();
+        self->pending.~KartItemOwn_EffectSpeed();
+        self->steering.~KartItemOwn_EffectSteering();
         self->sub.~KartItemOwn_KartItemSubOwned();
-        self->fade.~KartItemOwn_Owned80052A58();
-        self->camera.~KartItemOwn_Owned80052AD4();
+        self->fade.~KartItemOwn_KartEffectFadeTransit();
+        self->camera.~KartItemOwn_PlayCamera();
         self->visual.~KartItemOwn_Tornado();
-        self->input.~KartItemOwn_Owned80052BCC();
+        self->input.~KartItemOwn_InputCmd();
         self->driver.~KartItemOwn_Driver();
-        self->car.~KartItemOwn_Owned80052CC4();
+        self->car.~KartItemOwn_KartMovement();
         self->audio.~KartItemOwn_Audio();
         ((void (*)(void *, int))__dt__13clHitReactionFv)(&self->warpVptr, 0);
         ((void (*)(void *, int))__dt__18clItemBoxResponderFv)(self, 0);
@@ -4232,21 +4136,21 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
       slot10(slot), character14(character), arg18(a18), arg1c(a1c), isPlayer20(isPlayer), flag21(flag),
       audio(new ((const char *)lbl_806D27DC, 0x180) KartAudioChannel(character14, isPlayer, isPlayer,
             ((int (*)(int))GetKartStartSlot)(slot10), matrix)),
-      movement(new ((const char *)lbl_806D27DC, 0x181) Owned80052CC4(slot10,
+      movement(new ((const char *)lbl_806D27DC, 0x181) KartMovement(slot10,
             ((void *(*)(int, int, int, int))GetKartParamBlock)(character14, arg18, arg1c, pathId), audio.get(), x, y, z)),
       driver(new ((const char *)lbl_806D27DC, 0x182) KartDriver(slot10, character14, matrix,
             ((int (*)(int))GetKartStartSlot)(slot10), 0, a1c)),
-      input(new ((const char *)lbl_806D27DC, 0x183) Owned80052BCC(0x3c)),
+      input(new ((const char *)lbl_806D27DC, 0x183) InputCmd(0x3c)),
       tornado(new ((const char *)lbl_806D27DC, 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character14, isPlayer20, y)),
-      camera(new ((const char *)lbl_806D27DC, 0x185) Owned80052AD4(character14, a1c,
+      camera(new ((const char *)lbl_806D27DC, 0x185) PlayCamera(character14, a1c,
             ((int (*)(int))GetKartStartSlot)(slot10), movement.get(), isPlayer, camArg, 0, z)),
-      fade(new ((const char *)lbl_806D27DC, 0x186) Owned80052A58(movement.p, tornado.p, camera.getV(), isPlayer)),
+      fade(new ((const char *)lbl_806D27DC, 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), isPlayer)),
       sub(new ((const char *)lbl_806D27DC, 0x187) CarSubOwned(this)),
-      steering(new ((const char *)lbl_806D27DC, 0x188) Owned8005292C(this, isPlayer20)),
-      speed(new ((const char *)lbl_806D27DC, 0x189) Owned800528B0(this)),
+      steering(new ((const char *)lbl_806D27DC, 0x188) EffectSteering(this, isPlayer20)),
+      speed(new ((const char *)lbl_806D27DC, 0x189) EffectSpeed(this)),
       blend(new ((const char *)lbl_806D27DC, 0x18a) CarBlend4c(this)),
       state(new ((const char *)lbl_806D27DC, 0x18c) CarState50(this, isPlayer20)),
-      autoRun(new ((const char *)lbl_806D27DC, 0x18b) Owned8005278C(autoRunMode(pathId))),
+      autoRun(new ((const char *)lbl_806D27DC, 0x18b) WarpAutoRun(autoRunMode(pathId))),
       probe58(new ((const char *)lbl_806D27DC, 0x18d) CollisionObject(-1, 0)),
       probe5c(new ((const char *)lbl_806D27DC, 0x18e) CollisionObject(-1, 0)),
       f9c(lbl_806D26EC), fa0(lbl_806D26EC), fa4(lbl_806D26EC), fa8(0), fac(lbl_806D26EC),
@@ -6263,7 +6167,7 @@ C_REGION_BEGIN
  * cleanup island `bl MemoryManager_TimedFree` after the `b` (frees the Alloc'd
  * node if the obj copy throws). Approach B cannot emit any of this; approach A
  * excluded by the 14.1 mix rule (manual-extab asm fns precede). Same class as
- * dtor_8005278C/800528B0 (exceptions-on-eh-scaffolding-unpromotable). */
+ * __dt__20AIOwn<11WarpAutoRun>Fv/800528B0 (exceptions-on-eh-scaffolding-unpromotable). */
 C_REGION_END
 inline void *operator new(size_t, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -6306,110 +6210,13 @@ void StlList_InitEmpty(StlList *l) { /* 0x8005272C size:0x18 */
 }
 #pragma exceptions reset
 
-/* 0x80052744: the weak teSingleton<clCollPlayer> destructor (dtor_80052744),
+/* 0x80052744: the weak teSingleton<clCollPlayer> destructor (__dt__27teSingleton<12clCollPlayer>Fv),
  * generated with clCollPlayer's tables and placed by tools/text_order.json. */
 
-/* dtor_8005278C: owned-pointer holder deleting dtor - real C++ retrofit
- * (2026-07-19, pragma cplusplus island). `delete p` calls the member's
- * deleting dtor (Free_IfOwnedShort) with flag 1; the DELETE-self tail and
- * the SPECIFICATION island (__unexpected) are CW dtor codegen under
- * #pragma exceptions on. Mangled names bridged via extab_user_renames:
- *   __dt__15Holder8005278CFv -> dtor_8005278C
- *   __dt__14Owned8005278CFv  -> Free_IfOwnedShort
- */
-C_REGION_END
-#pragma cplusplus on
-Holder8005278C::~Holder8005278C() throw() {
-    delete p;
-}
-C_REGION_BEGIN
-
-/* owned-pointer holder deleting dtor: free the payload at +0x0 unconditionally */
-void *dtor_80052808(void *self, short flag) { /* 0x80052808 size:0x54 */
-    if (self) {
-        MemoryManager_TimedFree(*(void **)self);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-/* same shape as dtor_80052808 (sibling owned-pointer holder dtor) */
-void *dtor_8005285C(void *self, short flag) { /* 0x8005285C size:0x54 */
-    if (self) {
-        MemoryManager_TimedFree(*(void **)self);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-C_REGION_END
-Holder800528B0::~Holder800528B0() throw() {
-    delete p;
-}
-C_REGION_BEGIN
-
-/* dtor_8005292C: EffectSteering owned-pointer holder deleting dtor. */
-C_REGION_END
-Holder8005292C::~Holder8005292C() throw() {
-    delete p;
-}
-
-struct SubHolder800529A8 {
-    void *sub; /* 0x0: KartItemSubObject */
-    ~SubHolder800529A8() throw() {
-        KartItemSubObject_Dtor(sub, 1);
-    }
-};
-struct Owned800529A8 {
-    char pad_0x0[0x4];
-    SubHolder800529A8 subHolder; /* 0x4 */
-};
-struct Holder800529A8 {
-    Owned800529A8 *p; /* 0x0 */
-};
-/* dtor_800529A8 */
-CarSubHolder::~CarSubHolder() throw() {
-    delete (Owned800529A8 *)p;
-}
-
-Holder80052A58::~Holder80052A58() throw() {
-    delete p;
-}
-C_REGION_BEGIN
-
-/* dtor_80052AD4: PlayCamera owned-pointer holder deleting dtor. */
-C_REGION_END
-Holder80052AD4::~Holder80052AD4() throw() {
-    delete p;
-}
-
-Holder80052B50::~Holder80052B50() throw() {
-    delete p;
-}
-
-Holder80052BCC::~Holder80052BCC() throw() {
-    delete p;
-}
-C_REGION_BEGIN
-
-/* dtor_80052C48: KartDriver owned-pointer holder deleting dtor. */
-C_REGION_END
-Holder80052C48::~Holder80052C48() throw() {
-    delete p;
-}
-
-Holder80052CC4::~Holder80052CC4() throw() {
-    delete p;
-}
-
-Holder80052D40::~Holder80052D40() throw() {
-    delete p;
-}
-C_REGION_BEGIN
+/* The weak AIOwn<T> destructors (include/game/AIOwn.h) come here, placed
+ * by tools/text_order.json: `delete p` calls the part's deleting dtor
+ * with flag 1; the DELETE-self tail and the SPECIFICATION island
+ * (__unexpected) are CW dtor codegen under #pragma exceptions on. */
 
 void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpeedView *mv, float *outA, float *outB, int *counter) { /* 0x80052DBC size:0x164 */
     int ticks = drv->boostTicks1b4;
