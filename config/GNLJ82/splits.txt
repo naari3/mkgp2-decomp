@@ -47,16 +47,15 @@ game/Debug.c:
 	extabindex  start:0x8001F40C end:0x8001F430
 	.text       start:0x8002CE4C end:0x8002CFB8
 
-game/VBlank.c:
-	.text       start:0x8002CFB8 end:0x8002D0B0
-
 game/BootDispatcher.cpp:
 	extab       start:0x80005720 end:0x80005880
 	extabindex  start:0x8001F430 end:0x8001F4CC
-	.text       start:0x8002D0B0 end:0x8002F9B4
+	.text       start:0x8002CFB8 end:0x8002F9B4
 	.rodata     start:0x802E8F48 end:0x802E96A8
 	.data       start:0x803F5670 end:0x803F5698
+	.bss        start:0x804FE060 end:0x805940E0
 	.sdata      start:0x806CED28 end:0x806CED38
+	.sbss       start:0x806D0F88 end:0x806D0FB0
 	.sdata2     start:0x806D2290 end:0x806D22C0
 
 game/SeqMenuScene.c:
@@ -2918,6 +2917,7 @@ game/voice/RaceVoice.c:
 	.data       start:0x80496C38 end:0x8049A204
 	.bss        start:0x80678D90 end:0x80679280
 	.sdata      start:0x806CFD10 end:0x806CFD40
+	.sbss       start:0x806D16F0 end:0x806D17F0
 	.sdata2     start:0x806D97E8 end:0x806D9848
 
 game/KartParamSets.c:

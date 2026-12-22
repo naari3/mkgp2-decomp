@@ -2791,7 +2791,10 @@ from an `auto_*` object. `python3 -I tools/zero_data_survey.py` lists the
 tools/own_zero_data.py game/<unit> <start> <end> [--write]` moves one range
 (recipe and pitfalls: docs/thread_tips.md, "Zero data to its owner").
 Done below 0x800A0000 (text): 25 units, .sbss 0x806D0FB0..0x806D1320 apart
-from BootDispatcher/VBlank, the card units and the singleton pointers.
+from the card units and the singleton pointers. BootDispatcher.cpp owns its
+.bss and .sbss since 12-22 (VBlank.c merged into it); left there:
+0x806D0FC8..0x806D0FE0 (the boot text console, used by BootDispatcher only
+but linked behind CObjLineBuffer's data, so another unit defines it).
 Open, by .sbss range: 0x806D1320..0x806D1898 (Rand, RaceScene_RenderPass,
 TaMode_FrameUpdate, RankLog and on), 0x806D18A0 and up; by .bss:
 0x805D2B10..0x80618C68 and the smaller ranges behind it. One unit per
@@ -2847,18 +2850,13 @@ PodiumPose, clCSSceneAttract, clCSSceneCourceAdj, clCSScenePlayDemo (its two
 clItemboxCheck, MapEffectFA, HomingMarker, ShadowTree, mapobject,
 DbgMenu (.bss), DListUtil, NokoNoko, BBox, TaPassword, ZProbe, ZoneTable,
 ClSound, ClStream, Sprite (.bss behind its slot manager), RaceVoice (.bss
-rank entries), clFlow (with the three continue flags at 0x806D17F0).
+rank entries; .sbss after its timers became whole OSTime values, 12-22), clFlow (with the three continue flags at 0x806D17F0).
 Left there, with the reason:
 - DbgMenu .sbss 0x806D1650..0x806D1678: g_dbgConsoleBuf is followed by 4
   bytes no unit names, then g_dbgMenuRoot on the next 8-byte boundary. In
   one object the variables come out packed, so DbgConsole (the start
   of the unit's text, "---- DbgConsole.cpp ----" in the file) was probably
   a TU of its own with an 8-byte .sbss.
-- RaceVoice .sbss 0x806D16F0..0x806D17F0: OSTime values split into
-  ...Hi / ...Lo names and `_p19` / `_p46` aliases of the same globals;
-  join them into `OSTime` first. g_raceRankingPathObject and the voice
-  stream times are also read by RaceScene_RenderPass, clGameBattle and
-  clLiveTest.
 - clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): deferred with the unit.
 
 ## Not remaining work

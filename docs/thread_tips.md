@@ -3475,3 +3475,32 @@ Left, with what was found:
   top, block-local declarations, and one shared index.
 Check the whole unit after such a change (`diff` of every function against
 the HEAD compile), not only the function you are looking at.
+
+## VBlank.c was the head of BootDispatcher.cpp; three zero-data signs (2026-12-22)
+
+- **Two units whose variables alternate in .sbss are one unit.** The bytes
+  VBlank.c used (0x806D0F8D, 0xF94..0xF99, 0xFA0) stood between variables
+  only BootDispatcher.cpp used (0xF8E, 0xF90, 0xF9C). Two units would each
+  have a contiguous block. Other signs agreed: adjacent .text, BootDispatcher
+  never called one of the accessors (it reads the bytes itself), and
+  g_frameClearColor, written by the first accessor, is BootDispatcher's
+  .sdata. The merge matched at once with BootDispatcher's flags; the small
+  leaf functions get no exception table.
+- **A dtk symbol in the middle of a buffer is not an object.**
+  `crc32_bss_8051D7C8` (0x768B8 bytes, no user) directly behind
+  g_backupBufferTexture (0x1F748): the two sizes add up to 0x96000 =
+  640 * 480 * 2, one RGB565 frame, which is what GXCopyTex writes there.
+  Check the sum against the size the code works with before defining two
+  arrays.
+- **Order of a guarded local static.** A scalar with a non-constant
+  initialiser is laid out value first, guard behind (`count$N`, `init$N+1`;
+  target: word at 0x806D0FA4, guard byte at 0xFA8). An object with a
+  constructor comes out guard first. `static int count = 0;` has no guard at
+  all, so BootStateStruct_RefreshIfDue uses an inline function that returns 0
+  (ASSUMED). symbols.txt takes the compiler's names with scope:local; the
+  numbers move when locals are added above.
+- A guarded static used by one unit but standing in another unit's .sbss
+  (g_flashUpAngle, head of BootDispatcher's data, only user
+  FlashFadeOverlay_Draw in CardCreate_Page.cpp) is defined as a plain global
+  in the owning unit and marked ASSUMED: the user is a C region and needs a
+  linkable name.
