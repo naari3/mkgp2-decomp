@@ -2,8 +2,6 @@
 #include "../src/game/mapeffect/mapfx16a_private.h"
 #include "game/types/clDKRain.h"
 
-#pragma readonly_strings on
-
 /* This TU owns its rodata pool (0x8036CF68..0x8036D540): the ctor reaches it
  * through the section anchor, which puts the pool lis ahead of the vtable
  * stores. */

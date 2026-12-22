@@ -101,5 +101,3 @@ void clMRPukupuku::Draw() {
         }
     }
 }
-
-#pragma readonly_strings on

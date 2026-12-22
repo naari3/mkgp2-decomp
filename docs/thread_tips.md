@@ -4510,6 +4510,19 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   defined after their users come in definition order. What produces a
   last-named-first order is not known.
 
+## `#pragma readonly_strings on` is the unit's -rostr (12-22)
+
+- All 17 units that carried one `#pragma readonly_strings on` now have
+  `-rostr` in configure.py instead, with identical objects. Where the
+  pragma stood did not matter: first line (RaceVoice.c, ZoneVisibility.cpp),
+  inside a push region (ShadowTree.c, Terrain_FlagsToTypeId.c, ClStream.c)
+  or as the last line of the file (clCSSceneGetRace.cpp, clMRPukupuku.cpp,
+  FlowCardCheck.cpp). The compiler places the literals when it writes the
+  object, with the setting in force at the end of the file, so a pragma at
+  the bottom was only ever a way of writing the unit setting.
+- A new unit that needs its strings in .rodata gets the flag, not the
+  pragma.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

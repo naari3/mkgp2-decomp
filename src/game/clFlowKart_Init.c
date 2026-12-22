@@ -6,7 +6,6 @@
  * Mangled symbols retain the existing link names through extab_user_renames.
  */
 #include "game/types/size_t.h"
-#pragma readonly_strings on
 #include "game/singleton.h"
 
 void* operator new(size_t);

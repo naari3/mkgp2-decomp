@@ -1381,5 +1381,3 @@ void clFlowCardCheck::Draw() {
     }
     SpritePairOwner_Draw(indicator);
 }
-
-#pragma readonly_strings on

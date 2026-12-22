@@ -12,7 +12,6 @@
  * initializers first in .rodata (SetVisibleAll4Wheels, 84_8c, 88_90), then
  * the ResolveJoints strings, and the inline assert string last. */
 #include "game/types/size_t.h"
-#pragma readonly_strings on
 
 typedef float Mtx[3][4];
 

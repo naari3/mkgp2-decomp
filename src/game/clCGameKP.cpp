@@ -1,3 +1,5 @@
+#include "game/Rumble.h"
+#include "game/clsound/ClSound.h"
 #include "game/types/text_word.h"
 #include "game/HudPartMask.h"
 #include "game/types/ZoneVolume.h"
@@ -73,7 +75,6 @@ extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
 extern float Cosf_LUT_Wrap(float);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 extern void DebugPrintf(const char *, ...);
-extern void Fog_UpdateFromCourseScene3D(void);
 int GetDisplayBufferIndex(void);
 extern void *GetInputManager(void);
 extern void *GetRaceContextPtr(void);
@@ -102,12 +103,9 @@ extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
 extern float PSVECSquareMag(Vec3 *);
 extern void RenderObj_ItemStateMachine_Timed(void *, int, float, float);
-extern void RumbleUpdate(void);
 extern void SetCoinCount(int);
 extern void SetCourseScene3D(void *);
-extern void SetRumbleMode(int, int, int);
 extern float Sinf_LUT_Wrap(float);
-extern void SoundMgr_Play(int);
 extern void SoundMgr_PlaySE(int);
 extern void SoundObj_PlaySE(void *, int);
 extern void SoundObj_PlaySE_Direct(void *, int);
@@ -125,7 +123,6 @@ extern void KartPreview_AnimShellHit(void *);
 extern void KartPreview_AnimJump(void *);
 extern void KartPreview_AnimFireballHit(void *);
 extern void KartPreview_StartPose(void *);
-extern void SetRumbleOutput(int, int);
 extern void WeatherSystem_Update(void *);
 extern unsigned char SoundMgr_IsActive(int);
 extern void SoundMgr_Stop(int);
@@ -139,7 +136,6 @@ extern void PosCache_SetPosition(void *, Vec3 *);
 extern void MarkerHandle_Reset(void *);
 extern void MarkerHandle_Arm(void *);
 extern void JObjTree_TranslateTObjs(void *, float, float);
-extern void ClSound_FadeOut(int, int);
 extern unsigned char HudManager_ResultOverlayDone(void *);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *, float);
@@ -183,7 +179,6 @@ extern void VfxSlotMgr_Shutdown(void);
 extern void VisualEffectHolder_Dtor(void *, int);
 extern void clRom_PurgeAll(void);
 extern void KartPreview_dtor(void *, int);
-extern void DestroyRumbleController(void);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
@@ -196,7 +191,6 @@ const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void InitRumbleController(int arg);
 void ItemObjectManager_Init(void);
 void KartAudioChannel_ResetSEsAndSetFlag(void *o, int flag);
 float *MiniGame_GetCourseData(void);

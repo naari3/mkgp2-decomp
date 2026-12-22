@@ -2,8 +2,6 @@
 #include "game/types/CameraView.h"
 #include "game/types/PeriodTable.h"
 
-#pragma readonly_strings on
-
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 
 extern signed char SoundMgr_CountActiveSEInstances(int se);
