@@ -4464,6 +4464,52 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   layout explains it (resultscene.cpp). Where nothing visible names it
   early (clItemBoxManager.cpp), no layout tried so far does.
 
+## Inline size limit; resultscene_nm1 and KartMovement order (12-22)
+
+- resultscene_nm1.cpp has no extab_order entry any more. Finish and the
+  whole ChoicePanel are inline functions of
+  `include/game/resultscene_gettitle_panel.h`, the two list destructors are
+  inline in the class (RESULTBUF_INLINE_DTORS), the unit has -sym on. That
+  alone gives the target tables and text except that ChoicePanel_Draw and
+  ~ChoicePanel are inlined into their single callers.
+- How to measure why something is or is not inlined: compile the unit with
+  `-pragma "inline_max_size(N)"` for a row of N and watch the callers'
+  sizes. Each inline function flips at its own N, which is its size before
+  optimisation, with everything it inlines itself counted in. A toy with
+  one more statement per step shows the default limit is 512 for GC/1.3.2,
+  2.0, 2.5, 2.6 and 2.7 (no limit in 1.2.5n and 3.0a3), about 10.6 per
+  `g += ext(v + i) * k;`, and that -O, -opt space, -sym and -inline
+  smart/level do not move it.
+- Measured in resultscene_nm1: the helpers inlined into
+  clCSPartsGetTitle::Update need N >= 359, ChoicePanel_Draw flips near 380
+  as raw member stores and near 455 written with ResCtrl's SetSize, Show
+  and SetColor (same code), ~ChoicePanel near 392. begin()/end() on
+  ResultBuf added about 20 to both, an end() built from begin() + size()
+  another 20, all with unchanged code. So the original's bodies were
+  simply larger than 512 through inline members we do not have; the unit
+  carries `inline_max_size(360)` as a marked fakematch instead of invented
+  accessor layers.
+- Function templates do not behave like this: the same functions as
+  `template <class P>` are never inlined (good) but are generated at the
+  end of the unit, after every plain function, not behind their first
+  user.
+- `-inline level=1` / `level=2` (same as `#pragma inline_depth`) also kept
+  one or both out of line but cut Update's helpers.
+- KartMovement.cpp, not solved (entry stays): after
+  KartMovement_PhysicsStep the target tables come in the reverse of the
+  order in which PhysicsStep first names the helpers, depth first
+  (SpeedCurve_UpdateSpeedCap with LookupFromProgress/CatmullRomInverse and
+  LookupFromSpeed/CatmullRom, again reversed inside UpdateSpeedCap, then
+  Car_Vec3Length, Car_Mtx44PreRotateY, Car_Vec3Normalize; the frameless
+  Car_Vec3CrossInPlace and Car_Mtx44TransformPoint have no table), then
+  Dtor, Init and ~CarTrivial, while the text is in source order by group
+  (vector, matrix, speed curve, curve). Toys: header inline functions kept
+  out of line (-inline off, dont_inline) are generated behind their user in
+  the order named, first to last, in every compiler version, deferred or
+  not, so that form gives the wrong order; functions declared inline and
+  defined after their users come in definition order. What produces a
+  last-named-first order is not known.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
