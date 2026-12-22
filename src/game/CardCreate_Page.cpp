@@ -4950,7 +4950,9 @@ void *buf;
 };
 extern "C"void FlashFadeOverlay_Draw_p26(CameraImage *img, float x0, float y0, float x1, float y1, float dx, float dy);
 extern "C"{
-extern CameraImage *g_cameraTestImage;
+void *g_testModeSprite;
+CameraImage *g_cameraTestImage;
+int g_printFontSent;
 }
 static inline void DestroyImage(void)
 {

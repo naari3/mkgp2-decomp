@@ -534,6 +534,7 @@ game/CardCreate_Page.cpp:
 	.rodata     start:0x8030E598 end:0x80310DB8
 	.data       start:0x803FBF80 end:0x803FDF28
 	.sdata      start:0x806CEF28 end:0x806CEF58
+	.sbss       start:0x806D1100 end:0x806D1110
 
 game/clMenuInput.cpp:
 	extab       start:0x800082A0 end:0x800082D8

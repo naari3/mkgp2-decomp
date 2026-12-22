@@ -3822,6 +3822,24 @@ where the source needs an object (KartMovement `*(const volatile float
     reproduced yet. The ctor also builds the goal line from two MkVec
     calls whose constants the target pools in source order (ours: second
     call first).
+  - Tachometer.c: once lbl_806D4E68/70 are typed as the float 0 and the
+    int-to-float double (the uint externs in Tachometer_UpdateDisplaySpeed.inc
+    are unused, Init's TACH_ZERO is 0.0f) the pool differs only in order:
+    the target has RenderDigits' 0.5/1.6/612/443/559/427 before
+    UpdateDisplaySpeed's 1.08/15/0/double although UpdateDisplaySpeed comes
+    first in .text (with or without its `#pragma auto_inline off`).
+  - CardTaskManager_RenderOverlay.cpp: own_pool cannot rewrite the one-line
+    `extern "C" { ...; extern const char a[5],b[3],...; }` block (compile
+    error); split into one declaration per line it runs. Then only the
+    first entries differ: the target pools the spinner "|\-/" before the
+    612/444 and "%c" of the same call; hoisting the character into a local
+    does not change it.
+  - Sci2Card.cpp: the run opens with lbl_806D2EB8, a 4-byte `Sci2Card
+    *const` object (the singleton pointer, written through a cast), so the
+    unit needs that object defined first; own_pool only handles literals.
+  - CardSaveData_Parser.c: 0x806D3440..0x806D34A4 are field-name strings
+    that CardUnpackLegacy.cpp's tables take the address of (the same shape
+    as PlayerDataCard), plus an 8-byte 4byte object at 0x806D349C.
 
 
 ## Class names left in a string pool: three real causes (12-22)
@@ -3877,6 +3895,33 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   classes give clCounterInterface, clIntCounter, clEzMenu (the reverse).
   The FlowFader rename at the top of the unit is only there because the
   header is included at the end.
+- clEzMenu, second round (12-22). What the target's tail says: text is
+  [.cpp functions][Destroy][~clIntCounter][~VHolder<clIntCounter>][sinit];
+  .data is [clEzMenu base list, table][clIntCounter base list, table][0xC
+  zero bytes = the dropped weak clCounterInterface table]; .sdata records
+  are Scene, EzMenu, Counter (dropped), IntCounter; names are EzMenu, Scene,
+  Counter, IntCounter. Measured under -sym on:
+  - the .text sections follow the order the files are first included (the
+    .cpp first), not where their functions are parsed; `__sinit` goes into
+    the section of the unit's last generated function. Hence the counter
+    header at the end today: included at the top, sinit lands right after
+    the .cpp's functions (1338 bytes differ).
+  - an out-of-class `clIntCounter::clIntCounter() {}` before the destructor
+    (dead code, the linker strips it) names the base table first and gives
+    the target's .data and .sdata with no reordering (pop order clEzMenu,
+    clIntCounter, clCounterInterface), but the names then come out
+    IntCounter before Counter, and the text order above is lost. The same
+    happens with the base destructor defined out of class with `inline`,
+    and with an out-of-class base constructor. A non-inline out-of-class
+    base destructor gives the same tables with a strong base table (wrong:
+    the target's copy is dropped).
+  - so no arrangement tried gives tables IntCounter-then-Counter together
+    with names Counter-then-IntCounter; in every measurement the names
+    follow the pop order. The entry stays whole.
+  The binary has a real out-of-line `clIntCounter::clIntCounter()` at
+  0x80218B28 (FlowFaderI_ctor in symbols.txt), so the counter constructors
+  were not inlined everywhere; a restoration of the counter classes should
+  start from that.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not
