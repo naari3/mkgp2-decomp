@@ -79,13 +79,15 @@ bool ReverbHICreate(_SND_REVHI_WORK *rev, f32 coloration, f32 time, f32 mix, f32
   return TRUE;
 }
 
+/* ReverbHIModify is stripped from the game; its pre-delay limit is 0.1 as in
+ * ReverbHICreate (a 100.0 would leave a literal in the pool, which has none). */
 bool ReverbHIModify(struct _SND_REVHI_WORK *rv, float coloration, float time, float mix,
                     float damping, float preDelay, float crosstalk) {
   u8 i; // r30
 
   if (coloration < 0.f || coloration > 1.f || time < 0.01f || time > 10.f || mix < 0.f ||
       mix > 1.f || crosstalk < 0.f || crosstalk > 1.f || damping < 0.f || damping > 1.f ||
-      preDelay < 0.f || preDelay > 100.f) {
+      preDelay < 0.f || preDelay > 0.1f) {
     return FALSE;
   }
 
@@ -118,10 +120,9 @@ bool ReverbHIModify(struct _SND_REVHI_WORK *rv, float coloration, float time, fl
 
 #ifdef __MWERKS__
 /* File-local constants are not split into this unit yet: refer to them by address. */
-#define i2fMagic lbl_806DCB68
-extern const float value0_3;
-extern const float value0_6;
-extern const double i2fMagic;
+static const double i2fMagic = 4503601774854144.0;
+static const float value0_3 = 0.3f;
+static const float value0_6 = 0.6f;
 
 /* clang-format off */
 /* TODO: Properly rework these to use input arguments and cleanup ASM */

@@ -1,4 +1,5 @@
 #include "game/ItemEffectBusPrivate.h"
+#include "game/types/KartDriver.h"
 
 /* Item-effect state and driver action dispatch. Unconverted bodies retain the original assembly. */
 
@@ -239,9 +240,9 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event);
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 
 /* --- asm function bodies (.text order = fn address order) --- */
-static inline void KartDriver_SetFlag2B1(void *driver, unsigned char on)
+static inline void KartDriver_SetNoItems(void *driver, unsigned char on)
 {
-    *((unsigned char *)driver + 0x2B1) = on;
+    ((struct KartDriver *)driver)->noItems = on;
 }
 
 static inline void ItemEffectBus_ClearMaskI(ItemEffectBus *bus, ItemEffectMask mask)
@@ -332,7 +333,7 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
         bits = lbl_806D3500.bits; break;
     case 0x1A:
     case 0x23:
-        KartDriver_SetFlag2B1(bus->driver, 0);
+        KartDriver_SetNoItems(bus->driver, 0);
         /* `|=` (bits is still 0 here), not `=`: the load goes through a temporary that
          * takes r0, so the zero above is `li r4` (regalloc_patterns 125). */
         bits |= lbl_806D3500.bits; break;

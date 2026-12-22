@@ -34,7 +34,6 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
-
 /* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
  * the data of the item units that follow (Item_FireBall.c to
  * Item_BossGaraga.c), which have no .rodata of their own. */
@@ -77,6 +76,52 @@ static inline float LerpF(float a, float b, float t)
     t = 1.0f - t;
     t = a * t + b;
     return t;
+}
+
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
+
+static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&w->offset, &self->position, &self->hitBy->position);
+        w->timers[0] = 30;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 1.0f);
+    if (Item_OrbitAnchorKart(self, &w->offset, w->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        w->u14.tether = 0.0f;
+        w->u18.tetherScale = self->scale;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
 }
 
 void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
@@ -276,11 +321,6 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
 
-extern const float lbl_806D65E0; /* 0.0 */
-extern const float lbl_806D65E4; /* 1.0 */
-extern const float lbl_806D65F4; /* 10 deg */
-extern const float lbl_806D65FC; /* 0.05 */
-extern const float lbl_806D6624; /* -0.1 */
 #ifdef __MWERKS__
 extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
@@ -300,25 +340,25 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
             w->timers[0] = 0;
         }
         if (self->mode == 5) {
-            self->velocity.y = lbl_806D65E0;
+            self->velocity.y = 0.0f;
         }
         if (w->target != 0) {
             Vec kartPos;
             Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             Vec3_Copy(&w->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, lbl_806D65E0, lbl_806D65E0, lbl_806D65E0);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, lbl_806D65E0);
-        SpriteSlot_SetScale(&self->sprite, lbl_806D65E4);
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
         self->step++;
     case 1:
         break;
     }
 
     if (w->timers[0] == 0) {
-        self->sprite.alpha -= lbl_806D65FC;
-        if (self->sprite.alpha < lbl_806D65E0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -328,7 +368,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
     if (w->target == 0) {
         float groundY;
         if (self->mode != 5) {
-            self->velocity.y += lbl_806D6624;
+            self->velocity.y += (-0.1f);
         }
         if (ItemObject_GetGroundTypeAt(*&self->position, &groundY, 0)) {
             self->position.y += groundY - w->u14.groundY;
@@ -336,23 +376,23 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
         }
     } else {
         Vec kartPos;
-        w->vel.y += lbl_806D6624;
+        w->vel.y += (-0.1f);
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->vel);
         Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(w->target));
         Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
     }
     switch (self->mode) {
     case 1:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D65F4);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     case 4:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D65F4);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     case 7:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D65F4);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     case 9:
-        self->rotation.x = BuildOrientationFromYaw(lbl_806D65F4 + self->rotation.x);
+        self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
         break;
     }
 }
@@ -563,7 +603,6 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
     }
 }
 
-
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
@@ -592,7 +631,6 @@ extern void VfxLaugh_Tick(void *, Vec *, unsigned char, float, float);
 static inline void VfxLaugh_Tick_ByValue(void *e, Vec pos, unsigned char visible, float scale, float alpha) { VfxLaugh_Tick(e, &pos, visible, scale, alpha); }
 #define VfxLaugh_Tick VfxLaugh_Tick_ByValue
 #endif
-
 
 static inline void Timer_Tick(unsigned int *t)
 {
@@ -634,46 +672,13 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                w->u14.tether = 0.0f;
-                w->u18.tetherScale = self->scale;
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_WaraiBukuro_TetherToKart(self, w);
             break;
         case 4:
             Item_WaraiBukuro_SettleOnGround(self, w);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&w->offset, &self->position, &self->hitBy->position);
-                w->timers[0] = 30;
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 1.0f);
-            if (Item_OrbitAnchorKart(self, &w->offset, w->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_WaraiBukuro_OrbitBack(self, w);
             break;
         case 7:
             Item_WaraiBukuro_SettleOnGround(self, w);

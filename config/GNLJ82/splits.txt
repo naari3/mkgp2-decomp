@@ -1697,15 +1697,16 @@ game/Item_KartPart.c:
 	.data       start:0x804218E0 end:0x80421A28
 	.sdata2     start:0x806D6578 end:0x806D65E0
 
-game/autodata/sdata2_806D65E0.c:
-	.sdata2     start:0x806D65E0 end:0x806D66C0
-
 game/Item_WaraiBukuro.c:
 	extab       start:0x8000B814 end:0x8000B834
 	extabindex  start:0x80024134 end:0x80024164
 	.text       start:0x801046C4 end:0x80105CC4
 	.rodata     start:0x803311D0 end:0x80331692
 	.data       start:0x80421A28 end:0x80421B08
+	.sdata2     start:0x806D65E0 end:0x806D6650
+
+game/autodata/sdata2_806D6650.c:
+	.sdata2     start:0x806D6650 end:0x806D66C0
 
 game/Item_FireBall.c:
 	extab       start:0x8000B834 end:0x8000B84C
@@ -1845,14 +1846,18 @@ game/Item_UsaMimi.c:
 	.data       start:0x80421FC0 end:0x80421FE0
 	.sdata2     start:0x806D6A68 end:0x806D6AC0
 
-game/autodata/sdata2_806D6AC0.c:
-	.sdata2     start:0x806D6AC0 end:0x806D6B38
-
 game/Item_GunyaGummi.c:
-	extab       start:0x8000B9F4 end:0x8000BA2C
-	extabindex  start:0x80024404 end:0x80024458
-	.text       start:0x80116120 end:0x80117494
+	extab       start:0x8000B9F4 end:0x8000BA24
+	extabindex  start:0x80024404 end:0x8002444C
+	.text       start:0x80116120 end:0x801172D8
 	.data       start:0x80421FE0 end:0x804220C4
+	.sdata2     start:0x806D6AC0 end:0x806D6B30
+
+game/Item_Tick_EiyoDrink.c:
+	extab       start:0x8000BA24 end:0x8000BA2C
+	extabindex  start:0x8002444C end:0x80024458
+	.text       start:0x801172D8 end:0x80117494
+	.sdata2     start:0x806D6B30 end:0x806D6B38
 
 game/Item_NezumiBakudan.c:
 	extab       start:0x8000BA2C end:0x8000BA3C
@@ -1861,13 +1866,14 @@ game/Item_NezumiBakudan.c:
 	.rodata     start:0x803324C0 end:0x803324D8
 	.sdata2     start:0x806D6B38 end:0x806D6B70
 
-game/autodata/sdata2_806D6B70.c:
-	.sdata2     start:0x806D6B70 end:0x806D6C28
-
 game/Item_NiseMarioCoin.c:
 	extab       start:0x8000BA3C end:0x8000BA54
 	extabindex  start:0x80024470 end:0x80024494
 	.text       start:0x80117E08 end:0x80118858
+	.sdata2     start:0x806D6B70 end:0x806D6BB8
+
+game/autodata/sdata2_806D6BB8.c:
+	.sdata2     start:0x806D6BB8 end:0x806D6C28
 
 game/Item_BikuriHako.c:
 	extab       start:0x8000BA54 end:0x8000BA84
@@ -3916,9 +3922,6 @@ game/clCSSceneNextRaceBT.cpp:
 	.sbss       start:0x806D1A78 end:0x806D1A80
 	.sdata2     start:0x806DB358 end:0x806DB3D0
 
-game/autodata/sdata2_806DB3D0.c:
-	.sdata2     start:0x806DB3D0 end:0x806DB3E8
-
 game/clCSSceneNextRaceGP.cpp:
 	extab       start:0x8001BA2C end:0x8001BA88
 	extabindex  start:0x8002A680 end:0x8002A6BC
@@ -3926,6 +3929,10 @@ game/clCSSceneNextRaceGP.cpp:
 	.rodata     start:0x803C6EA8 end:0x803C6ED0
 	.data       start:0x804EDF58 end:0x804EDF80
 	.sdata      start:0x806D0530 end:0x806D0540
+	.sdata2     start:0x806DB3D0 end:0x806DB3E0
+
+game/autodata/sdata2_806DB3E0.c:
+	.sdata2     start:0x806DB3E0 end:0x806DB3E8
 
 game/clDNBress.cpp:
 	extab       start:0x8001BA88 end:0x8001BB78
@@ -5336,9 +5343,6 @@ musyx/runtime/hardware.c:
 	.sbss       start:0x806D2058 end:0x806D2060
 	.sdata2     start:0x806DCB10 end:0x806DCB38
 
-game/autodata/sdata2_806DCB38.c:
-	.sdata2     start:0x806DCB38 end:0x806DCB88
-
 musyx/runtime/hw_aramdma.c:
 	.text       start:0x802BA730 end:0x802BB460
 	.bss        start:0x806CA608 end:0x806CAF10
@@ -5360,10 +5364,12 @@ musyx/runtime/reverb_fx.c:
 musyx/runtime/reverb.c:
 	.text       start:0x802BBAD8 end:0x802BC754
 	.data       start:0x804FB020 end:0x804FB040
+	.sdata2     start:0x806DCB38 end:0x806DCB80
 
 musyx/runtime/chorus_fx.c:
 	.text       start:0x802BC754 end:0x802BCF94
 	.data       start:0x804FB040 end:0x804FB840
+	.sdata2     start:0x806DCB80 end:0x806DCB88
 
 sysdolphin/baselib/dobj.c:
 	.text       start:0x802BCF94 end:0x802BD6A4
