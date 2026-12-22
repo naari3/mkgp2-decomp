@@ -92,33 +92,35 @@ clRsCardT1::~clRsCardT1() {
  * versus text link-order cycle with CardPrintFlowUpdate's switch table.
  */
 extern "C" {
-extern const char *const lbl_806DBF80, *const lbl_806DBF84;
-extern const char *const lbl_806DBF88, *const lbl_806DBF8C;
-extern const char *const lbl_806DBF90, *const lbl_806DBF94;
-extern const char *const lbl_806DBF98, *const lbl_806DBF9C;
+extern const char *const g_nameKeysHiraganaPtr, *const g_nameKeysHiraganaDakutenPtr;
+extern const char *const g_nameKeysHiraganaHandakutenPtr, *const g_nameKeysKatakanaPtr;
+extern const char *const g_nameKeysKatakanaDakutenPtr, *const g_nameKeysKatakanaHandakutenPtr;
+extern const char *const g_nameKeysUpperPtr, *const g_nameKeysLowerPtr;
 extern const int lbl_806DA848;
-extern const char *CardPrintConfig_bss_806D1AA0, *CardPrintConfig_bss_806D1AA4;
-extern const char *CardPrintConfig_bss_806D1AA8, *CardPrintConfig_bss_806D1AAC;
-extern const char *CardPrintConfig_data_804EED20[12];
+extern const char *g_nameKeyLatinPageA, *g_nameKeyLatinPageB;
+extern const char *g_nameKeyLatinPageC, *g_nameKeyLatinPageD;
+extern const char *g_nameKeyPages[12];
 }
+/* g_nameKeyLatinPageA..D: four more page pointers (upper, upper, lower,
+ * lower), written here and read nowhere; names are guesses. */
 struct CardPrintConfigInit {
     CardPrintConfigInit() {
-        CardPrintConfig_bss_806D1AA0 = lbl_806DBF98;
-        CardPrintConfig_bss_806D1AA4 = lbl_806DBF98;
-        CardPrintConfig_bss_806D1AA8 = lbl_806DBF9C;
-        CardPrintConfig_bss_806D1AAC = lbl_806DBF9C;
-        CardPrintConfig_data_804EED20[0] = lbl_806DBF80;
-        CardPrintConfig_data_804EED20[1] = lbl_806DBF84;
-        CardPrintConfig_data_804EED20[2] = lbl_806DBF88;
-        CardPrintConfig_data_804EED20[3] = lbl_806DBF8C;
-        CardPrintConfig_data_804EED20[4] = lbl_806DBF90;
-        CardPrintConfig_data_804EED20[5] = lbl_806DBF94;
-        CardPrintConfig_data_804EED20[6] = lbl_806DBF98;
-        CardPrintConfig_data_804EED20[7] = lbl_806DBF98;
-        CardPrintConfig_data_804EED20[8] = lbl_806DBF98;
-        CardPrintConfig_data_804EED20[9] = lbl_806DBF9C;
-        CardPrintConfig_data_804EED20[10] = lbl_806DBF9C;
-        CardPrintConfig_data_804EED20[11] = lbl_806DBF9C;
+        g_nameKeyLatinPageA = g_nameKeysUpperPtr;
+        g_nameKeyLatinPageB = g_nameKeysUpperPtr;
+        g_nameKeyLatinPageC = g_nameKeysLowerPtr;
+        g_nameKeyLatinPageD = g_nameKeysLowerPtr;
+        g_nameKeyPages[0] = g_nameKeysHiraganaPtr;
+        g_nameKeyPages[1] = g_nameKeysHiraganaDakutenPtr;
+        g_nameKeyPages[2] = g_nameKeysHiraganaHandakutenPtr;
+        g_nameKeyPages[3] = g_nameKeysKatakanaPtr;
+        g_nameKeyPages[4] = g_nameKeysKatakanaDakutenPtr;
+        g_nameKeyPages[5] = g_nameKeysKatakanaHandakutenPtr;
+        g_nameKeyPages[6] = g_nameKeysUpperPtr;
+        g_nameKeyPages[7] = g_nameKeysUpperPtr;
+        g_nameKeyPages[8] = g_nameKeysUpperPtr;
+        g_nameKeyPages[9] = g_nameKeysLowerPtr;
+        g_nameKeyPages[10] = g_nameKeysLowerPtr;
+        g_nameKeyPages[11] = g_nameKeysLowerPtr;
         /* g_cardFadeFrames is const for its readers (a dynamic const set
          * here once). */
         *(int *)&g_cardFadeFrames = lbl_806DA848;
