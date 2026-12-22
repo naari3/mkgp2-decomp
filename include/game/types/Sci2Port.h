@@ -22,9 +22,9 @@ public:
         memset(m_rxBuf, 0, m_rxSize);
         DebugPrintf(lbl_803114D0);
         DebugPrintf(lbl_803114E4, m_dataBits + 5);
-        DebugPrintf(lbl_803114F8, !m_parityOn ? lbl_806D2ED0 : (!m_parityOdd ? lbl_806D2ED8 : lbl_806D2EE0));
+        DebugPrintf(lbl_803114F8, !m_parityOn ? "NONE" : (!m_parityOdd ? "EVEN" : "ODD"));
         DebugPrintf(lbl_80311508, (m_stop2 == 0) ? 1 : 2);
-        DebugPrintf(lbl_8031151C, !m_cts ? lbl_806D2EE4 : lbl_806D2EEC);
+        DebugPrintf(lbl_8031151C, !m_cts ? "Enable" : "Disable");
         DebugPrintf(lbl_80311528, 9600);
         DebugPrintf(lbl_80311538, m_txSize);
         DebugPrintf(lbl_80311544, m_rxSize);

@@ -536,9 +536,6 @@ game/Backup.c:
 	.sbss       start:0x806D1110 end:0x806D1130
 	.sdata2     start:0x806D2EA0 end:0x806D2EB8
 
-game/autodata/sdata2_806D2EB8.c:
-	.sdata2     start:0x806D2EB8 end:0x806D2EF8
-
 game/LObjList.cpp:
 	extab       start:0x80008360 end:0x80008378
 	extabindex  start:0x800212C0 end:0x800212E4
@@ -553,6 +550,7 @@ game/Sci2Card.cpp:
 	extabindex  start:0x800212E4 end:0x8002132C
 	.text       start:0x8007660C end:0x8007723C
 	.rodata     start:0x803114D0 end:0x803115F0
+	.sdata2     start:0x806D2EB8 end:0x806D2EF8
 
 game/Sci2Card_SendCmds.c:
 	extab       start:0x800083C8 end:0x800083F0

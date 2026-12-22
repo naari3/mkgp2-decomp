@@ -18,13 +18,12 @@ int AmUart_PutByte(int ch, unsigned char c);
 int AmUart_GetRxCount(int ch, int *count);
 unsigned char AmUart_GetByte(int ch);
 
+/* Two named doubles that Sci2Port's inline constructor converts to bytes at
+ * run time (lfd + fctiwz). They are declared here without a value so that
+ * the constructor cannot fold them; the definitions follow the singleton
+ * pointer, which is their place in this file's .sdata2. */
 extern const double lbl_806D2EC0;
 extern const double lbl_806D2EC8;
-extern const char lbl_806D2ED0[5];
-extern const char lbl_806D2ED8[5];
-extern const char lbl_806D2EE0[4];
-extern const char lbl_806D2EE4[7];
-extern const char lbl_806D2EEC[8];
 
 extern const char lbl_803114D0[19] = "USE RS232C PORT#2\n";
 extern const char lbl_803114E4[17] = "  DATA BITS: %d\n";
@@ -44,6 +43,12 @@ extern const char lbl_803115D8[22] = "sci send other error\n";
 }
 
 #include "game/types/Sci2Card.h"
+
+/* The singleton pointer opens this file's .sdata2: it is const (written
+ * through a cast, see s_card below). */
+extern "C" Sci2Card *const lbl_806D2EB8 = 0;
+const double lbl_806D2EC0 = 106.921875;
+const double lbl_806D2EC8 = 0.41766357421875;
 
 extern "C" void Sci2Card_AllocAndOpenSci2(Sci2Card *card)
 {
