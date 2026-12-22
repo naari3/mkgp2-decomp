@@ -4,6 +4,7 @@
  * Text and automatic EH/index match exactly. Keep the selected radius in
  * the scale expression so it remains a temporary across the magnitude call.
  */
+#include "game/voice/RaceVoice.h"
 #include "game/types/Vec3.h"
 typedef Vec3 GabyouReturnVec;
 struct GabyouReturnMatrix { float m[16]; };
@@ -112,16 +113,11 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(FlightVec a0, float
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 void Item_AccelClampVelocity(FlightItem *,float,float);
-void RaceVoice_OnItemMove(FlightVec *);
 void Item_HomingScanAndSteer(FlightItem *,float *,int);
 void Item_DecayVelocityScalar(void *, float);
 int ItemCollision_Check(FlightItem *);
 short ItemAlias_HitRemapLookup(int);
 void *ItemTracker_GetTargetKart(FlightItem *);
-void RaceVoice_OnItemHitKart(void *,void *,int,int);
-void RaceVoice_OnItemBlocked(void *,void *);
-void RaceVoice_OnItemResult3(void *,void *);
-void RaceVoice_OnItemResult4(void *,void *);
 void ItemHit_Dispatch(FlightItem *,int,int,int);
 void ItemTracker_ReleaseLock(FlightItem *);
 void SoundMgr_PlaySE_Positional(int,FlightVec,int);
@@ -554,7 +550,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
         Item_DecayVelocityScalar(item,2.0f);
         switch(ItemCollision_Check(item)) {
         case 1: {
-            RaceVoice_OnItemHitKart(context->kart,ItemTracker_GetTargetKart(item),(short)ItemAlias_HitRemapLookup(item->alias),0);
+            RaceVoice_OnItemHitKart((KartDriver *)context->kart,(KartDriver *)(ItemTracker_GetTargetKart(item)),(short)ItemAlias_HitRemapLookup(item->alias),0);
             ItemHit_Dispatch(item,0,0,0); context->target=ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item); item->lockState=0;
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
@@ -565,17 +561,17 @@ extern "C" void GabyouItem_FlightAndLockOnTick(FlightItem *item,FlightContext *c
             SET_REASON(1); return;
         }
         case 2:
-            RaceVoice_OnItemBlocked(context->kart,ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemBlocked((KartDriver *)context->kart,(KartDriver *)(ItemTracker_GetTargetKart(item)));
             context->target=ItemTracker_GetTargetKart(item); ItemTracker_ReleaseLock(item); item->lockState=0;
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             item->velocity.y=2.0f; item->velocity.x*=0.2f; item->velocity.z*=0.2f;
             SET_REASON(1); return;
         case 3:
-            RaceVoice_OnItemResult3(context->kart,ItemTracker_GetTargetKart(item)); context->homing=0;
+            RaceVoice_OnItemResult3((KartDriver *)context->kart,(KartDriver *)(ItemTracker_GetTargetKart(item))); context->homing=0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
             item->yaw=Vec3_ToYaw(&item->velocity); ItemTracker_SetTrackPhase(item,0); context->trackTimer=5; break;
         case 4:
-            RaceVoice_OnItemResult4(context->kart,ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult4((KartDriver *)context->kart,(KartDriver *)(ItemTracker_GetTargetKart(item)));
             context->target=ItemTracker_GetTargetKart(item); ItemTracker_ReleaseLock(item); item->lockState=0;
             SET_REASON(3); return;
         case 5: ItemTracker_SetTrackPhase(item,1); break;

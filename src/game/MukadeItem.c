@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/objview/item_state_private.h"
 
 extern float AngleStepTowards_Shortest(float, float, float);
@@ -24,10 +25,6 @@ extern void Vec3_Add_DestFirst();
 extern void Vec3_Copy();
 extern void Vec3_Lerp(void *, void *, void *, float);
 extern void Vec3_Subtract_DestFirst();
-extern void RaceVoice_OnItemResult4();
-extern void RaceVoice_OnItemResult3();
-extern void RaceVoice_OnItemBlocked();
-extern void RaceVoice_OnItemHitKart();
 extern double sin(double);
 extern unsigned int Effect_KartJoint15_Res7B_Update[];
 extern const float g_mukadeHeadHeights[];
@@ -50,7 +47,6 @@ extern float KartCharacterParam_GetVfxBindHeightOffset();
 extern void KartDriver_TransformWorldToLocalY0();
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern float Vec3_ToYaw();
-extern void RaceVoice_OnItemMove();
 extern int g_ccClass;
 extern const Vec3 g_mukadeBindOffset;
 extern const Vec3 g_mukadeBindRotation;

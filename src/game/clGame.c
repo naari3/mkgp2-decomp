@@ -3829,10 +3829,12 @@ C_REGION_BEGIN
 
 C_REGION_END
 /* clGame: the race context singleton. */
-#define TESINGLETON_DTOR_SPECIALIZED
 #include "game/types/teSingleton.h"
+/* -sym on: ~teSingleton is the header's .text, behind this file's, and
+ * the static initializer follows it (types/StrippedHeaderFunction.h). */
+#define STRIPPED_HEADER_FUNCTION clGame_StrippedHeaderFunction
+#include "game/types/StrippedHeaderFunction.h"
 class clGame;
-template <> teSingleton<clGame>::~teSingleton();
 class clGame : public teSingleton<clGame> {
 public:
     clGame();
@@ -3848,7 +3850,6 @@ C_REGION_END
 /* Generated here, after RaceContext_EnsureSingleton, in the original (the
  * compiler alone would put it after the constructor); see
  * docs/notes/rtti_classes.md (clGame). */
-template <> teSingleton<clGame>::~teSingleton() {}
 template <> clGame *teSingleton<clGame>::ms_instance; /* 806D12DC */
 extern "C" {
 unsigned char g_lakituDropStarted; /* 806D12E0 */

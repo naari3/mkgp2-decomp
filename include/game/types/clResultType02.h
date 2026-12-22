@@ -4,7 +4,7 @@
 struct clResultType02 : clResultInterface {
     clResultType02();
     virtual ~clResultType02();
-    virtual void Destroy();
+    virtual void Destroy() { delete this; }
     virtual void Enter(unsigned int);
     virtual void Leave(unsigned int);
 };

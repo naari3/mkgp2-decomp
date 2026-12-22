@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/objview/item_state_private.h"
 #include "game/OnchiSpeakerFlightPrivate.h"
 #include "game/OnchiSpeakerTickPrivate.h"
@@ -325,10 +326,6 @@ extern void Item_AccelClampVelocity(Item *, float, float);
 extern int ItemCollision_Check(Item *);
 extern int ItemAlias_HitRemapLookup(int);
 extern void *ItemTracker_GetTargetKart(Item *);
-extern void RaceVoice_OnItemHitKart(void *, void *, short, int);
-extern void RaceVoice_OnItemBlocked(void *, void *);
-extern void RaceVoice_OnItemResult3(void *, void *);
-extern void RaceVoice_OnItemResult4(void *, void *);
 extern void ItemHit_Dispatch(Item *, int, int, int);
 extern void ItemTracker_ReleaseLock(Item *);
 extern void Item_ComputeYawRelativeApproach(Vec3 *, void *, Vec3 *, Vec3 *);

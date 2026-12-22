@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/types/Vec3.h"
 #include "game/types/FloatTriple.h"
 #include "game/types/GabyouTripleWork.h"
@@ -103,7 +104,6 @@ extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mo
 extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
 extern int ItemCollision_Check(void *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);
-extern void RaceVoice_OnItemHitKart(void *a, void *kart, int remapId, int flag);
 extern void Item_ComputeYawRelativeApproach(Vec3 *vel, void *kart, Vec3 *pos, Vec3 *prevVel);
 extern void ItemHit_Dispatch(void *self, int a, Vec3 *pos, int b);
 extern int Item_CheckWallCollision(void *self, Vec3 *outNormal, int mode);

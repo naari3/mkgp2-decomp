@@ -1,5 +1,7 @@
 #ifndef GAME_TA_MODE_INIT_PRIVATE_H
 #define GAME_TA_MODE_INIT_PRIVATE_H
+
+#include "game/voice/RaceVoice.h"
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 void *operator new(size_t);
@@ -102,7 +104,6 @@ void SetSyncTarget(int target);
 void ItemUse_ResetAllKartUseSlots(void);
 void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
-void VoiceSystem_Init(void);
 void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
 int HeapStats_DumpForTag(const char *tag, int prev);
@@ -126,7 +127,6 @@ float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
 void *CarObject_GetRenderObj(CarObject *car);
 void KartItem_SetShortArray34a(void *renderObj, PlayerData *playerData);
-void VoiceSystem_BindKartCarObject(int slot, CarObject *car);
 void KartItem_SetField358(void *renderObj, int displayIdx);
 void SetPlayerCarObject(CarObject *car);
 float *CarObject_GetTransformMatrix(CarObject *car);
@@ -159,8 +159,6 @@ void HUD_SetTotalLaps(RaceHud *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
 int CardReward_GetItem(void);
-void VoiceSystem_SetCheckpointsForTotalLaps(int laps);
-void VoiceQueue_Clear(int flag);
 }
 
 #include "game/ItemSelectChildSprite.h"

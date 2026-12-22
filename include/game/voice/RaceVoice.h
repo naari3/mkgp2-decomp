@@ -1,0 +1,70 @@
+#ifndef GAME_VOICE_RACEVOICE_H
+#define GAME_VOICE_RACEVOICE_H
+
+/* The race announcer and live voice system (src/game/voice/RaceVoice.c):
+ * the voice queue, the per-kart call triggers the item code reports to,
+ * and the live (network sync) voice stream. Only the functions other
+ * files call are declared here.
+ *
+ * RaceVoice.c itself does not include this header: two declarations are
+ * the callers' view, which the target shows differs from the definition.
+ *   - RaceVoice_OnItemHitKart is defined with (short item, unsigned char
+ *     mode), but every caller passes item as an int (the callers sign-extend
+ *     ItemAlias_HitRemapLookup's short result), and C++ callers pass mode as
+ *     a bool (normalised at the call).
+ *   - Live_IsConnectReady is defined returning unsigned int, but callers
+ *     test only the low byte. */
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+struct KartDriver;
+struct CarObject;
+
+/* System lifetime and per-race setup. */
+int VoiceSystem_Init(void);
+int VoiceSystem_Shutdown(void);
+int VoiceSystem_BindKartDriver(int kart, int playerType, int character, struct KartDriver *driver);
+int VoiceSystem_BindKartCarObject(int kart, struct CarObject *carObject);
+void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps);
+void VoiceSystem_CountCoinStreak(void);
+void VoiceSystem_StartGoalFanfare(void);
+int Race_PerFrameTickAndAudio(void);
+
+/* Queue and stream. */
+int VoiceQueue_Clear(int unused);
+int VoiceStream_Play(int id);
+int VoiceStream_Poll(void);
+int PlaySoundDSP(int soundId);
+unsigned char Live_IsConnectReady(void);
+void RaceVoice_LiveTestButton(void);
+int RaceVoice_PlaySyncRecvVoice(void);
+
+/* Reports from the item code: kart used, blocked or hit target. */
+int RaceVoice_OnItemUse(int kart, int item);
+void RaceVoice_OnItemMove(void *pos);
+int RaceVoice_OnItemBlocked(struct KartDriver *kart, struct KartDriver *target);
+#ifdef __cplusplus
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, int item, bool mode);
+#else
+int RaceVoice_OnItemHitKart(struct KartDriver *kart, struct KartDriver *target, int item, unsigned char mode);
+#endif
+int RaceVoice_OnItemResult3(struct KartDriver *kart, struct KartDriver *target);
+int RaceVoice_OnItemResult4(struct KartDriver *kart, struct KartDriver *target);
+
+/* Per-kart announcer state. */
+int RaceVoice_SetSpeaker(struct KartDriver *kart, int priority, unsigned char flag);
+int RaceVoice_MarkAnnounced(struct KartDriver *kart);
+int RaceVoice_SetRivalPair(struct KartDriver *a, struct KartDriver *b);
+int RaceVoice_SetEntryItemSlot(int idx, int v);
+int RaceVoice_SilenceEntry(int kart);
+int RaceVoice_ResetOvertakeCountdown(int idx);
+int RaceVoice_TickOvertakeTimer(int kart);
+int Voice_TryEnqueueAnnouncerByPhase(struct KartDriver *kart);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* GAME_VOICE_RACEVOICE_H */

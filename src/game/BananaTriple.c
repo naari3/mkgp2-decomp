@@ -229,6 +229,7 @@ C_REGION_BEGIN
  * ternary argument is normalised (neg/or/srwi) at the call. */
 C_REGION_END
 #pragma cplusplus on
+#include "game/voice/RaceVoice.h"
 
 extern "C" {
 
@@ -318,10 +319,6 @@ extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, in
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern float Vec3_ToPitch(void *v);
 extern float Vec3_ToYaw(void *v);
-extern void RaceVoice_OnItemResult4(void *kart, void *target);
-extern void RaceVoice_OnItemResult3(void *kart, void *target);
-extern void RaceVoice_OnItemBlocked(void *kart, void *target);
-extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, bool flag);
 
 extern int g_ccClass;
 /* The joints each variant shows and hides: the two banana bodies and the

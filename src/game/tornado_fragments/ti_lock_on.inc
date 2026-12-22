@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 extern void DrawEffect_ItemHitFx_Spawn();
 extern void DrawEffect_ItemHitOriented_Spawn();
 extern short ItemAlias_HitRemapLookup();
@@ -12,11 +13,6 @@ extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
 extern int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
 extern void Item_DecayVelocityScalar(void *, float);
-extern void RaceVoice_OnItemMove();
-extern void RaceVoice_OnItemResult4();
-extern void RaceVoice_OnItemResult3();
-extern void RaceVoice_OnItemBlocked();
-extern void RaceVoice_OnItemHitKart();
 
 extern unsigned int g_ccClass;
 

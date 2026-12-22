@@ -1,4 +1,5 @@
 /* ---- Item_GunyaGummi.c ---- */
+#include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/BounceItemWork.h"
 #include "game/types/Vec.h"
@@ -291,11 +292,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
 extern void Item_HomingScanAndSteer(void *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(void *self, float accel, float maxv);
 extern int ItemAlias_HitRemapLookup(int itemId);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);
-extern void RaceVoice_OnItemMove(float *pos);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 extern int g_ccClass;

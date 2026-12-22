@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver_InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #pragma cplusplus on
+#include "game/voice/RaceVoice.h"
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
 typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
@@ -726,7 +727,6 @@ void HomingMarker_Stop(void *p);
 
 unsigned char HomingMarker_IsLockedOn(void *p);
 void ISESlot_TickIfActiveNotBattle6(void *slot, KartDriver *target, KartDriver *kart);
-void RaceVoice_SetEntryItemSlot(int idx, int v);
 
 int RenderObj_CleanupItem(KartDriver *kart, void *arg)
 {
@@ -1218,7 +1218,6 @@ extern float g_kartAnimUseCat09BlendIn;
 extern float g_kartAnimUseCat09BlendOut;
 extern float g_kartAnimUseCat09Weight;
 int ISESlot_StopEffect(void *self, int idx, unsigned char value);
-int RaceVoice_OnItemUse(int kart, int item);
 /* 0x8003E41C (game/SetAnimState.c): every kart view below passes its kart. */
 void SetAnimState(void *self, int state, int param, unsigned char loop,
 float speed, float blendIn, float blendOut, float weight);
@@ -2986,7 +2985,6 @@ return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 extern "C" {
 extern int g_cupId,g_roundIndex; 
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
-int VoiceSystem_BindKartDriver(int,int,int,KartDriver*);
 extern const char *chara_mario_hand_fin_joint[];
 int HeapStats_DumpForTag(const char *,int);
 KartModelFiles *GetKartModelNameEntry(int,int);
@@ -3360,8 +3358,6 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
 #include "game/types/size_t.h"
 void *operator new(size_t size);
 
-extern "C" {
-}
 
 #include "game/types/ISESlot.h"
 

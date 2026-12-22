@@ -1,5 +1,6 @@
 extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 /* Attract-mode flow constructor. */
+#include "game/voice/RaceVoice.h"
 #include "game/os_time.h"
 
 #include "game/types/Sprite.h"
@@ -32,7 +33,6 @@ extern void SprSlot_SetPos(float x, float y);
 extern void SprSlot_Commit(void);
 
 extern void RumbleUpdate(void);
-extern void PlaySoundDSP(int id);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 extern void Sprite_Destroy(void *spr, int flag);
 

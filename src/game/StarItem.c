@@ -1,3 +1,4 @@
+#include "game/voice/RaceVoice.h"
 #include "game/objview/item_state_private.h"
 #include "game/StarItemPrivate.h"
 #include "game/speed_curves.h"
@@ -432,11 +433,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 float Vec3_HorizontalMagnitude();
 extern void Vec3_Scale(float, void *, void *);
 float Vec3_ToYaw();
-extern void RaceVoice_OnItemMove();
-extern void RaceVoice_OnItemResult4();
-extern void RaceVoice_OnItemResult3();
-extern void RaceVoice_OnItemBlocked();
-extern void RaceVoice_OnItemHitKart();
 
 /* --- extern decls: sda21-referenced data --- */
 extern int g_ccClass;

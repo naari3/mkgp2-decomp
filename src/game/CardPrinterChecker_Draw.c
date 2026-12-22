@@ -2,18 +2,13 @@
 C_REGION_BEGIN
 #include "game/types/text_word.h"
 /* --- owned .rodata 0x803134C0..0x80313648 (tools/own_data.py) --- */
-extern char lbl_806D33D8[];
-extern char lbl_806D33E0[];
-extern char lbl_806D33E8[];
-extern char lbl_806D33F0[];
-extern char lbl_806D33F8[];
 /* [error code - 1][isJapanese() == 0 ? Japanese : English][line] */
 const char *const g_printerErrorLabels[6][2][2] = {
-    { { "リーダライタの接続を確認してください", lbl_806D33D8 }, { "Please confirm card R/W connections.", lbl_806D33D8 } },
-    { { "データを正しく保存できませんでした", lbl_806D33E0 }, { "Data save failure", lbl_806D33E0 } },
-    { { "カードが詰まりました", lbl_806D33E8 }, { "Card jam.", lbl_806D33E8 } },
-    { { "データを正しくプリントできませんでした", lbl_806D33F0 }, { "Card printing has failed", lbl_806D33F0 } },
-    { { "リーダライタに異常が発生しました", lbl_806D33F8 }, { "Card writer error", lbl_806D33F8 } },
+    { { "リーダライタの接続を確認してください", "E５１" }, { "Please confirm card R/W connections.", "E５１" } },
+    { { "データを正しく保存できませんでした", "E５２" }, { "Data save failure", "E５２" } },
+    { { "カードが詰まりました", "E５３" }, { "Card jam.", "E５３" } },
+    { { "データを正しくプリントできませんでした", "E５４" }, { "Card printing has failed", "E５４" } },
+    { { "リーダライタに異常が発生しました", "E５５" }, { "Card writer error", "E５５" } },
     { { 0, 0 }, { 0, 0 } },
 };
 /*
@@ -38,9 +33,6 @@ C_REGION_END
 
 extern "C" {
 extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isJapanese][line] */
-extern const char lbl_806D3404[3]; /* "%s" */
-extern const char lbl_806D3420[5]; /* "RPS:" */
-extern const char lbl_806D342C[5]; /* "%02x" */
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
@@ -56,10 +48,10 @@ unsigned char Sci2Card_IsRetryExhausted(void *card);
 unsigned char Sci2Card_IsStatus2Two(void *card);
 unsigned char Sci2Card_IsStatus2Three(void *card);
 unsigned char Sci2Card_IsStatus2Five(void *card);
-void TexMgr_DrawText_Format_Variant4(int mode, const char *fmt, float x, float y, ...);
+void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }
 
-extern "C" void TexMgr_DrawText_Format_Variant3(int mode, const char *fmt, float x, float y, ...)
+extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...)
 {
     va_list args;
     char buf[0x200];
@@ -87,8 +79,8 @@ extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
         code--;
         x = (24 - strlen(g_printerErrorLabels[code][isJapanese()][0])) * 4 + 232;
         label = g_printerErrorLabels[code][isJapanese()][0];
-        TexMgr_DrawText_Format_Variant4(0, lbl_806D3404, x, 200.0f, label);
-        TexMgr_DrawText_Format_Variant4(0, lbl_806D3404, 308.0f, 296.0f, g_printerErrorLabels[code][isJapanese()][1]);
+        TexMgr_DrawText_Format_Variant4(0, x, 200.0f, "%s", label);
+        TexMgr_DrawText_Format_Variant4(0, 308.0f, 296.0f, "%s", g_printerErrorLabels[code][isJapanese()][1]);
     }
 }
 
@@ -113,13 +105,13 @@ extern "C" int Sci2Card_ClassifyStatusToCode(void)
 
 extern "C" void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3)
 {
-    TexMgr_DrawText_Format_Variant4(0, lbl_806D3420, 156.0f, 76.0f);
-    TexMgr_DrawText_Format_Variant4(0, lbl_806D342C, 284.0f, 76.0f, s1);
-    TexMgr_DrawText_Format_Variant4(0, lbl_806D342C, 368.0f, 76.0f, s2);
-    TexMgr_DrawText_Format_Variant4(0, lbl_806D342C, 452.0f, 76.0f, s3);
+    TexMgr_DrawText_Format_Variant4(0, 156.0f, 76.0f, "RPS:");
+    TexMgr_DrawText_Format_Variant4(0, 284.0f, 76.0f, "%02x", s1);
+    TexMgr_DrawText_Format_Variant4(0, 368.0f, 76.0f, "%02x", s2);
+    TexMgr_DrawText_Format_Variant4(0, 452.0f, 76.0f, "%02x", s3);
 }
 
-extern "C" void TexMgr_DrawText_Format_Variant4(int mode, const char *fmt, float x, float y, ...)
+extern "C" void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...)
 {
     va_list args;
     char buf[0x200];

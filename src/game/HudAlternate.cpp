@@ -1,3 +1,5 @@
+#define STRIPPED_HEADER_FUNCTION HudAlternate_StrippedHeaderFunction
+#include "game/types/StrippedHeaderFunction.h"
 /* Deferred generation: definitions are in reverse target-address order. */
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType02.h"
@@ -5,7 +7,6 @@ extern "C" {
 extern unsigned char g_continueAsBattleGuest, g_continueAfterGpClear;
 clSceneInterface *clRsContinueBT_Create();
 }
-void clResultType02::Destroy() { delete this; }
 clResultType02::clResultType02() {
     state=0;
     Enter(state);
