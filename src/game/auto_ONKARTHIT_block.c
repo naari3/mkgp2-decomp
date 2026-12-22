@@ -591,7 +591,7 @@ extern unsigned int __vt__11clCarObject[];
  * [ 73] 0x80051DD0 size:0x1C    global CarObject_GetField304Vec3
  * [ 74] 0x80051DEC size:0x36C   global CarObjectManager_RunKartKartCollisionSweep
  * [ 75] 0x80052158 size:0xA8    global CarObjectManager_Dtor (clCollPlayer::~clCollPlayer)
- * [ 76] 0x80052200 size:0x5C    global dtor_80052200
+ * [ 76] 0x80052200 size:0x5C    global Bitset_Dtor
  * [ 77] 0x8005225C size:0x2C    global Bitset_TestBit
  * [ 78] 0x80052288 size:0x48    global Bitset_SetBit
  * [ 79] 0x800522D0 size:0x1C4   global Bitset_Init
@@ -602,7 +602,7 @@ extern unsigned int __vt__11clCarObject[];
  * [ 84] 0x800524B4 size:0x8     global clCarObject_Collide
  * [ 85] 0x800524BC size:0x8     global KartItem_PlayHitSE_DifferentVictim_AdjThunk
  * [ 86] 0x800524C4 size:0x8     global KartItem_ApplyEffectToVictim_AdjThunk
- * [ 87] 0x800524CC size:0x3C    global dtor_800524CC
+ * [ 87] 0x800524CC size:0x3C    global Quat_Dtor
  * [ 88] 0x80052508 size:0xCC    global StlList_RemoveByValueField
  * [ 89] 0x800525D4 size:0xB0    global StlList_EraseRange
  * [ 90] 0x80052684 size:0xA8    global StlList_InsertBefore
@@ -1590,12 +1590,12 @@ int ItemTable_FindEntryByIdStride24(ItemCatEntry24 *tbl, int count, int itemId);
 int ItemTable_FindEntryByIdStride20(ItemCatEntry20 *tbl, int count, int itemId);
 void CarObject_GetField304Vec3(Vec3 *out, CarObjAux304View *car);
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self);
-Bitset *dtor_80052200(Bitset *self, short flag);
+Bitset *Bitset_Dtor(Bitset *self, short flag);
 unsigned char Bitset_TestBit(Bitset *self, unsigned long idx);
 void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val);
 void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *pval);
 unsigned long Bitset_MaxSize(void);
-void *dtor_800524CC(void *self, short flag);
+void *Quat_Dtor(void *self, short flag);
 void StlList_RemoveByValueField(StlList *l, StlListValRef key);
 C_REGION_END
 #pragma cplusplus on
@@ -1637,7 +1637,6 @@ void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovementSpe
 extern void __dt__11ScopedTimerFv();
 extern void Vec3c_Dtor();
 extern void __dt__Q23std9exceptionFv();
-extern void dtor_80038E30();
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
 #pragma section R ".extab_user"
@@ -1649,8 +1648,8 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&Vec3c_Dtor, 0x8200003C, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_CarObject_MainUpdate = { 0x314A0000, 0x00000504, 0x00D50010, 0x00000000, 0x0200000C, (void *)&dtor_800524CC, 0x0200001C, (void *)&Vec3c_Dtor, 0x02000028, (void *)&Vec3c_Dtor, 0x82000034, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; void *f15; unsigned int f16; void *f17; } extab_CarObjectManager_RunKartKartCollisionSweep = { 0x480A0000, 0x00000080, 0x00170040, 0x000000F4, 0x00340038, 0x000001DC, 0x00490030, 0x0000030C, 0x00040038, 0x00000338, 0x00000040, 0x00000000, 0x020000F0, (void *)&__dt__15CollisionObjectFv, 0x02000148, (void *)&__dt__15CollisionObjectFv, 0x82000084, (void *)&dtor_80052200 };
+__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_CarObject_MainUpdate = { 0x314A0000, 0x00000504, 0x00D50010, 0x00000000, 0x0200000C, (void *)&Quat_Dtor, 0x0200001C, (void *)&Vec3c_Dtor, 0x02000028, (void *)&Vec3c_Dtor, 0x82000034, (void *)&Vec3c_Dtor };
+__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; void *f15; unsigned int f16; void *f17; } extab_CarObjectManager_RunKartKartCollisionSweep = { 0x480A0000, 0x00000080, 0x00170040, 0x000000F4, 0x00340038, 0x000001DC, 0x00490030, 0x0000030C, 0x00040038, 0x00000338, 0x00000040, 0x00000000, 0x020000F0, (void *)&__dt__15CollisionObjectFv, 0x02000148, (void *)&__dt__15CollisionObjectFv, 0x82000084, (void *)&Bitset_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_CarObject_FrameUpdate = { 0x104A0000, 0x00000040, 0x00170010, 0x00000000, 0x82000008, (void *)&__dt__11ScopedTimerFv };
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
@@ -6022,7 +6021,7 @@ clCollPlayer::~clCollPlayer() {} /* 0x80052158 CarObjectManager_Dtor */
 C_REGION_BEGIN
 
 /* Bitset deleting dtor: free word buffer, then free self when flag > 0 */
-Bitset *dtor_80052200(Bitset *self, short flag) { /* 0x80052200 size:0x5C */
+Bitset *Bitset_Dtor(Bitset *self, short flag) { /* 0x80052200 size:0x5C */
     if (self) {
         if (self->data) {
             MemoryManager_TimedFree(self->data);
@@ -6087,9 +6086,9 @@ unsigned long Bitset_MaxSize(void) { /* 0x80052494 size:0x8 */
 
 /* std::list<T> written as C++ with a by-value iterator class: erase(first,last)
  * inlined into remove(); begin is end()->next of the head/tail sentinel.
- * Defined ahead of dtor_800524CC on purpose: the erase() return temporary makes
+ * Defined ahead of Quat_Dtor on purpose: the erase() return temporary makes
  * CW emit this function one slot late, so this source position yields the
- * target .text order (dtor_800524CC, remove, StlList_EraseRange); here it also
+ * target .text order (Quat_Dtor, remove, StlList_EraseRange); here it also
  * gets no auto extab, so the manual entry above stays. */
 C_REGION_END
 static inline StlEraseIter StlList_EraseInl(StlList *l, StlEraseIter first, StlEraseIter last) {
@@ -6131,7 +6130,7 @@ extern "C" void StlList_RemoveByValueField(StlList *l, StlListValRef key) { /* 0
     }
 }
 C_REGION_BEGIN
-void *dtor_800524CC(void *self, short flag) { /* 0x800524CC size:0x3C */
+void *Quat_Dtor(void *self, short flag) { /* 0x800524CC size:0x3C */
     if (self) {
         if (flag > 0) {
             MemoryManager_TimedFree(self);
