@@ -3927,6 +3927,25 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   0x80218B28 (FlowFaderI_ctor in symbols.txt), so the counter constructors
   were not inlined everywhere; a restoration of the counter classes should
   start from that.
+- **clTimeupDisp: entry removed (12-22).** The inline base destructor
+  `virtual ~clTimeupInterface() {}` was the cause. Defined out of class and
+  not inline, in front of the clTimeupTime constructor (where the target's
+  text and extab order already had it), it is the class's key function and
+  queues clTimeupInterface before clTimeupTime; with `-inline deferred`
+  instead of `deferred,noauto` the default inliner still expands it in
+  ~clTimeupTime. Tables, records and names all come out in target order.
+  What to take from it for the other entries and for `noauto` units:
+  - a small destructor that the target shows both out of line (in the
+    middle of the unit's own functions, not after them) and expanded in a
+    derived destructor can be an ordinary non-inline function that the
+    default inliner picked up. `noauto` hid that here: with it the
+    function had to be written `inline` to be expanded, and an inline
+    destructor leaves the class without a key function.
+  - under `-sym on` a per-function diff of two objects is noisy (every
+    file's functions start at 0 in a section of their own); compare the
+    function sizes first.
+  - no compiler version gives this order with the inline destructor (1.3
+    to 2.7 all the same; 3.0a3 differs from both).
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not
