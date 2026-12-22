@@ -79,7 +79,7 @@ public:
     unsigned char avoidanceEnabled,avoiding;
     char reserved9E[2];
     int cooldown;
-    unsigned char grounded,colliding;
+    unsigned char grounded,spinning; /* spinning: set by PhysicsState_StartSpin */
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
     int collisionTimer,itemHitMode,unusedC8;
@@ -160,7 +160,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     turnStep=0.0f;
     avoiding=0;
     avoidanceEnabled=0;
-    colliding=0;
+    spinning=0;
     collisionTimer=0;
     grounded=1;
     collision.set(0.0f,0.0f,0.0f);
@@ -1611,34 +1611,22 @@ extern "C" {
 extern void SetAnimSpin(int obj);
 extern const float lbl_806DA46C;
 
-typedef struct SpinState {
-    char pad_0[8];
-    int animObj;
-    char pad_C[0x98];
-    unsigned char enabled;
-    unsigned char spinning;
-    char pad_A6[6];
-    float spinTime;
-    float pad_B0;
-    float vel[3];
-    int hitTimer;
-} SpinState;
 
-void PhysicsState_StartSpin(SpinState *self) {
+void PhysicsState_StartSpin(clEnemyRunInterface *self) {
     unsigned char busy;
 
-    if (self->enabled) {
+    if (self->grounded) {
         busy = 0;
-        if (self->spinning || self->hitTimer > 0) {
+        if (self->spinning || self->collisionTimer > 0) {
             busy = 1;
         }
         if (!busy) {
             self->spinning = 1;
-            SetAnimSpin(self->animObj);
-            self->spinTime = lbl_806DA46C;
-            self->vel[0] = constView::lbl_806DA42C;
-            self->vel[1] = constView::lbl_806DA42C;
-            self->vel[2] = constView::lbl_806DA42C;
+            SetAnimSpin(self->ownerId);
+            self->vectorA8.y = lbl_806DA46C;
+            self->vectorB4.x = constView::lbl_806DA42C;
+            self->vectorB4.y = constView::lbl_806DA42C;
+            self->vectorB4.z = constView::lbl_806DA42C;
         }
     }
 }
@@ -1857,7 +1845,7 @@ void PhysicsState_AddPush(clEnemyRunInterface *self, const float *v) {
 void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
 int PhysicsState_IsColliding(clEnemyRunInterface *self) {
     int result = 0;
-    if (self->colliding != 0 || self->collisionTimer > 0) {
+    if (self->spinning != 0 || self->collisionTimer > 0) {
         result = 1;
     }
     return result;
