@@ -3041,6 +3041,15 @@ sits in front of the first function's own constants is a dropped function.
   routine right after ErrorDisplay prints it (the linker drops it, its
   extab entry too). Remapping the json: extab keys by owning function
   (extabindex relocations), .data objects by size and order.
+- Sci2Card.cpp owns its .sdata2 (0x806D2EB8..F8): the singleton pointer
+  first, then the two doubles Sci2Port's inline constructor turns into
+  bytes at run time (lfd + fctiwz), then "NONE".."Disable" as literals.
+  As literals, or as const objects whose value the constructor can see,
+  the doubles are folded into byte stores; declared `extern const double`
+  with no value ahead of the header and defined after the pointer, they
+  stay loads and land in place. After moving the split, delete the stale
+  build/GNLJ82/src/game/Sci2Card.o: postprocess_sdata2 had renamed its
+  literals to the old autodata labels (undefined at link).
 - CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
   CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
   debug strings off the unit's first .rodata object (+0x2228), and the
