@@ -30,12 +30,7 @@ void *operator new(size_t);
 void operator delete(void *);
 
 // The canonical JObj header leaves the transform portion opaque.
-struct JointTransform {
-    float rotation[4];
-    float scale[3];
-    float translation[3];
-    float matrix[3][4];
-};
+#include "game/types/JointTransform.h"
 static inline JointTransform *Transform(HSD_JObj *j) {
     return (JointTransform *)&j->rotate;
 }
