@@ -3658,6 +3658,24 @@ where the source needs an object (KartMovement `*(const volatile float
   (Poll, Draw, Update, destructor, constructor, the reverse of the source).
   The target has the constructor's 320/240 between Update's 6 and its
   1.5/3, which no order of the five functions gives.
+- Lane 1, 12-22, the result-screen half:
+  - PodiumPose.c: besides the padding (needs `"#preserve_comment": "1"`),
+    lbl_806D7A88 is read through a `const volatile float` in the
+    PoseChar ctor's fakematch; as a literal the ctor schedules differently.
+    Its ctor now has the rename `__ct__8PoseCharFiiPC4Vec3P4Vec3Pf` ->
+    PoseChar_ctor (own_pool compares functions by target name).
+  - KartInfoPanel.cpp (not deferred): target 255, -1, 1, 0; the ctor uses 0
+    (x, y) before 1 (alpha) in every form that keeps its code. The ctor's
+    position and alpha block is exactly `KartInfoPanel_SetPos(this, 0, 0);
+    KartInfoPanel_SetAlpha(this, 1)` inlined (text identical), but that
+    still pools 0 first; any order that pools 1 first changes the code.
+  - clCSPartsTARanking.cpp (deferred,auto, -sym on): target 9, 16, 394;
+    394 is the inlined Cursor() in the init list, 9/16 the ctor body.
+    Defining Cursor() after the ctors, or the body as a helper, does not
+    move it.
+  - clCSResultChallenge.cpp (47 of 47 entries) and resultscene_nm1.cpp
+    are pooled in another function order altogether, i.e. the same
+    generation-order problem as their extab_order entries.
 
 
 ## Unrolled checksum loops need no pragma (12-22)
