@@ -12664,5 +12664,8 @@
     "@112": "@eti_80021DD0",
     "@122": "@etb_800092E0",
     "@123": "@eti_80021DDC"
+  },
+  "src/game/Item_Kamen.c": {
+    "@62": "sTargetOffset"
   }
 }
