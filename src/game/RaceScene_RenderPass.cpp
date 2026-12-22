@@ -1,5 +1,6 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
@@ -272,7 +273,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HudManager_ShowTimeUp(void *hud);
-void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -300,13 +300,10 @@ void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void PlayStats_OnRace1stPlace_Stub(void);
 void CoinEvent_PlayResultSE(void *car, int pos);
-void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
-void WeatherSystem_OnLap(void);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
-void WeatherSystem_Update(void *weather);
 
 extern void *g_drawManager;
 

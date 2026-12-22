@@ -1,4 +1,5 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/HudPartMask.h"
@@ -186,7 +187,6 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 proj, Vec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-extern void WeatherSystem_Update(void *weather);
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *hud, int won, int text, int time);
 extern void HudManager_SetSpeedPercent(void *hud, float v);

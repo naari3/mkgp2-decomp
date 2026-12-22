@@ -1,4 +1,5 @@
 
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"
@@ -259,9 +260,6 @@ void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
 void Vec3_Normalize(void *in, void *out);
 unsigned char IsCardValid();
 void DebugPrintf(const char *fmt, ...);
-unsigned char SoundMgr_IsActive(int);
-void SoundMgr_Stop(int);
-void SoundMgr_PlaySE(int);
 NkSlot *KartItem_GetCurrentISESlot(void *);
 HSD_JObj *ResolveJointByName(void *model, const char *name);
 void __assert(const char *file, int line, const char *expr);
@@ -300,7 +298,6 @@ void KartMovement_ResetOnTimeout(void *);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
-void WeatherSystem_Update(void *);
 }
 
 static inline NkRender *NkGetRender(clCGameDK *self) {

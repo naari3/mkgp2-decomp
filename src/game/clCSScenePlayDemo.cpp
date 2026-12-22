@@ -331,7 +331,7 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     }
     clItemBoxManager_Update(BoxManager());
     CoinSystem_TimedUpdate();
-    if (g_weatherSystem) WeatherSystem_Update(g_weatherSystem);
+    if (g_weatherSystem) WeatherSystem_Update((WeatherSystem *)g_weatherSystem);
     if (s->time > 0.0f) s->time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;

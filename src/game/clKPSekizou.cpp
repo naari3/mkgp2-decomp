@@ -1,4 +1,5 @@
 /* clKPSekizou: placed stone statue map effect. */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
@@ -8,7 +9,6 @@
 extern "C" {
 extern int g_reverseRoundFlag;
 void DebugPrintf(const char *, ...);
-int SoundMgr_Stop(int);
 void Object_GetJObjPositionVec(void *, Vec3f *);
 unsigned char Cull_SphereVisible(Vec3f *, float);
 void Object_RenderJObjTree(void *, int);

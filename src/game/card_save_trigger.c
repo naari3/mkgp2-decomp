@@ -7,6 +7,7 @@ C_REGION_BEGIN
  */
 C_REGION_END
 #pragma cplusplus on
+#include "game/mapeffect/WeatherSystem.h"
 #pragma exceptions on
 extern "C" {
 #include "game/types/PlayerData.h"
@@ -28,7 +29,6 @@ void card_backup(void);
 void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_SendCmdCleaning(void *card);
 int rand(void);
-void SoundMgr_PlaySE(int id);
 void PlayerData_GrantSpecialItems(PlayerData *pd, unsigned char a, unsigned char b, unsigned char c, int d);
 
 static inline void CaptureSnapshot(void)

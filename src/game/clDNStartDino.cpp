@@ -1,3 +1,4 @@
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/TrackKey.h"
 #include "game/types/DinoMotionFile.h"
 #include "game/types/text_word.h"
@@ -96,8 +97,6 @@ unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *cobj, Vec3f *pos);
 unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
-int SoundMgr_SetPos(int id, Vec3f *pos);
-int SoundMgr_Stop(int id);
 }
 #pragma pop
 

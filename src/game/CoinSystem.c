@@ -1,4 +1,5 @@
 #pragma cplusplus on
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/voice/RaceVoice.h"
 #pragma push
 #pragma use_lmw_stmw on
@@ -268,9 +269,6 @@ extern Vec *KartMovement_GetVelocityPtr(KartDriver *kart);
 extern float KartMovement_GetVelocityMagnitude(KartDriver *kart);
 extern float LUT_Sin12Bit(float deg);
 extern float LUT_CosineDeg(float deg);
-extern unsigned char SoundMgr_IsActive(int se);
-extern void SoundMgr_Stop(int se);
-extern void SoundMgr_PlaySE(int se);
 extern void *GetCourseScene3D(void);
 extern void CObj_GetEyePosition(void *scene, Vec *v);
 extern void CObj_GetInterest(void *scene, Vec *v);

@@ -11,6 +11,7 @@
  * anon_80214B3C.cpp and CoinChallengeInit.cpp; 2026-12-03 ScoreDisplay.cpp
  * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
  */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"
@@ -123,7 +124,6 @@ void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
-void WeatherSystem_Update(void *);
 
 /* destructor */
 void *SetActiveCamera(int a, void *cam);

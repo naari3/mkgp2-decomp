@@ -1,3 +1,4 @@
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"
 extern "C" {
@@ -8,10 +9,8 @@ void Vec3_Normalize(const Vec3f *, Vec3f *);
 
 float Object_GetField8(clNormal3D *);
 unsigned char *SyncSlot_GetHostSend();
-void WeatherSystem_StartRace();
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 void JObj_Show(clNormal3D *, HSD_JObj *, int);
-void SoundMgr_PlaySE(int);
 void clNormal3D_Exec(clNormal3D *);
 void Object_DriveAnimMatrix(clNormal3D *);
 /* Tuning of the start sequence: the frame Lakitu lets go, the frame the

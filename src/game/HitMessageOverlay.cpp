@@ -15,6 +15,7 @@
  * file's in that order (generation: Show, FrameUpdate, Destroy,
  * ~clFloatCounter, Init, ~clCounterInterface).
  */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/LineTable.h"
 
 #include "game/types/KartDriver.h"
@@ -54,7 +55,6 @@ clFloatCounter *g_hitMessageBlinkTween;
 int g_hitMessageEmblemRes;
 int g_hitMessageScaleIndex;
 
-extern int SoundMgr_PlaySE(int se);
 extern int FaceEffect_GetNameRes(int set, int character, int alt);
 extern int FaceEffect_GetEmblemRes(int set);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int line);

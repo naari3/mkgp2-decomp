@@ -74,6 +74,7 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
 #include "game/types/ChallengeGoalCamera.h"
@@ -222,7 +223,6 @@ void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char success);
 int NokoNokoChallenge_TransitionToResult(void *self);
 int Object_SetByte10_Return1(void *o, int v);
 void SetCoinCount(int coins);
-void SoundMgr_PlaySE(int id);
 void TransitionEffect_Tick(void *te);
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
@@ -235,7 +235,6 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void WeatherSystem_Update(void *w);
 unsigned char HudManager_ResultOverlayDone(void *hud);
 void HudManager_ShowChallengeResult(void *hud, int success, int text, int time);
 void HudManager_SetSpeedPercent(void *hud, float v);
@@ -419,7 +418,7 @@ int clCGamePC::Update()
         self->resultTimer++;
     }
     if (g_weatherSystem) {
-        WeatherSystem_Update((void *)g_weatherSystem);
+        WeatherSystem_Update((WeatherSystem *)((void *)g_weatherSystem));
     }
     return -2;
 }
@@ -431,9 +430,6 @@ C_REGION_BEGIN
 void *GetCourseScene3D(void);
 float LUT_Sin12Bit(float x);
 void clNormal3D_Exec(void *o);
-void SoundMgr_SetPos(int id, Vec *pos);
-unsigned char SoundMgr_IsActive(int id);
-void SoundMgr_Stop(int id);
 float PSVECSquareMag(Vec *v);
 extern const float lbl_806D7350;
 extern const float lbl_806D7354;
