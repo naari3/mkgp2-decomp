@@ -88,6 +88,75 @@ static inline void KuppaShell_StopRollSE(KuppaShellWork *w)
     }
 }
 
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+
+/* Plain static helpers of ItemObject_Tick_Kind41_KuppaShell, inlined there:
+ * defined here, their constants open the unit's pool. */
+static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        w->tether = 0.0f;
+        w->tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
+{
+    Vec n;
+    int landed;
+    float gy;
+
+    switch (self->step) {
+    case 0:
+        if (self->mode != 5) {
+            w->timers[0] = 10;
+        } else {
+            w->timers[0] = 0;
+        }
+        self->step++;
+    case 1:
+        break;
+    }
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    self->velocity.y += -0.2f;
+    Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f, g_ccClass == 0 ? 1.0f : 2.0f);
+    self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
+    Item_DecayVelocityScalar(self, 8.0f);
+    if (Item_CheckWallCollision(self, &n, 0)) {
+        Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
+    }
+    if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy) && landed != 0) {
+        self->velocity.y *= 0.1f;
+        self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
+        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+            if (0.0f < self->rotation.z) {
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
+            } else {
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
+            }
+        }
+    }
+}
+
 void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
 {
     Vec n;
@@ -289,52 +358,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-static inline void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
-{
-    Vec n;
-    int landed;
-    float gy;
-
-    switch (self->step) {
-    case 0:
-        if (self->mode != 5) {
-            w->timers[0] = 10;
-        } else {
-            w->timers[0] = 0;
-        }
-        self->step++;
-    case 1:
-        break;
-    }
-    if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-            return;
-        }
-    }
-    self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f, g_ccClass == 0 ? 1.0f : 2.0f);
-    self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
-    Item_DecayVelocityScalar(self, 8.0f);
-    if (Item_CheckWallCollision(self, &n, 0)) {
-        Item_BounceOffWall(0.5f, 0.0f, self, n, 0, 0);
-    }
-    if (Item_AdvanceFallingDrop(self, 2.5f, &landed, &gy) && landed != 0) {
-        self->velocity.y *= 0.1f;
-        self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - gy);
-        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
-            if (0.0f < self->rotation.z) {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
-            } else {
-                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
-            }
-        }
-    }
-}
-
 static inline void Timer_Tick(unsigned int *t)
 {
     if (*t != 0) {
@@ -361,21 +384,7 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                w->tether = 0.0f;
-                w->tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            KuppaShell_TetherToKart(self, w);
             break;
         case 4:
             ShellPile_Spawn(self, w);
