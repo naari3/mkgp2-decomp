@@ -56,7 +56,7 @@ extern "C" LListImp *LListImp_Init(LListImp *l) {
 }
 
 extern "C" void LListArray8_Destroy(void) {
-    __destroy_arr(SpriteHandle_bss_80657234, (void *)LList_Delete, 0xC, 8);
+    __destroy_arr(g_spriteLists, (void *)LList_Delete, 0xC, 8);
 }
 
 extern "C" LList *LList_Delete(LList *l, short flag) {

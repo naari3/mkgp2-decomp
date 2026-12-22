@@ -452,8 +452,8 @@ struct SpriteUVTable {
 extern "C" {
 void SpriteHandle_Begin2D(unsigned char a);
 void HSD_StateInvalidate(int state);
-extern const SpriteUVTable SpriteHandlePool_rodata_803325D0;
-extern SavedGXState SpriteHandle_bss_806573A0;
+extern const SpriteUVTable g_spriteUVTable;
+extern SavedGXState g_spriteSavedGXState;
 void SpriteHandle_DrawDefault(SpriteHandle *h);
 }
 
@@ -485,7 +485,7 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     int useTex2 = 0;
     int modeChanged = 0;
     int tevChanged = 0;
-    SpriteUVTable tbl = SpriteHandlePool_rodata_803325D0;
+    SpriteUVTable tbl = g_spriteUVTable;
     int i;
     int coord;
     int map;
@@ -520,11 +520,11 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
         GXSetAlphaCompare(7, 0, 0, 7, 0);
         GXSetZCompLoc(1);
         GXSetZMode(1, 3, 1);
-        GXSetScissor(SpriteHandle_bss_806573A0.scissor[0], SpriteHandle_bss_806573A0.scissor[1], SpriteHandle_bss_806573A0.scissor[2], SpriteHandle_bss_806573A0.scissor[3]);
-        GXSetViewport(SpriteHandle_bss_806573A0.viewport[0], SpriteHandle_bss_806573A0.viewport[1], SpriteHandle_bss_806573A0.viewport[2],
-            SpriteHandle_bss_806573A0.viewport[3], SpriteHandle_bss_806573A0.viewport[4], SpriteHandle_bss_806573A0.viewport[5]);
-        GXSetProjectionv(SpriteHandle_bss_806573A0.proj);
-        GXSetCullMode(SpriteHandle_bss_806573A0.cullMode);
+        GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
+        GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2],
+            g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
+        GXSetProjectionv(g_spriteSavedGXState.proj);
+        GXSetCullMode(g_spriteSavedGXState.cullMode);
         HSD_StateInvalidate(-1);
         SpriteHandle_Begin2D(h->posMode);
     }
@@ -714,7 +714,7 @@ void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
 void GXSetViewport(float, float, float, float, float, float);
 void HSD_StateInvalidate(int);
 void SpriteHandle_DrawLayer(int type);
-extern SavedGXState SpriteHandle_bss_806573A0;
+extern SavedGXState g_spriteSavedGXState;
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
 void C_MTXOrtho(float (*)[4], float, float, float, float, float, float);
 void GXGetCullMode(int *);
@@ -724,7 +724,7 @@ void GXGetViewportv(float *);
 void GXLoadPosMtxImm(float (*)[4], unsigned int);
 void GXSetCurrentMtx(unsigned int);
 void GXSetProjection(float (*)[4], int);
-extern unsigned int SpriteHandle_bss_80657360[];
+extern unsigned int g_spriteCachedTexSlots[];
 extern SpriteHandle g_SpriteHandlePool[];
 unsigned char IsValidResourceId(int id);
 int ResourceTable_GetChainNextId(int id);
@@ -748,17 +748,17 @@ extern unsigned int SpriteHandle_rodata_80332528[];
 void *memset(void *p, int c, unsigned long n);
 void __destroy_arr(void *, void *, unsigned long, unsigned long);
 void DoublyLinkedList_Init(void *);
-extern unsigned int SpriteHandle_bss_80657234[];
+extern unsigned int g_spriteLists[];
 void __construct_array(void *, void *, void *, unsigned long, unsigned long);
 void *__register_global_object(void *, void *, void *);
-extern unsigned int SpriteHandle_bss_80657228[];
+extern unsigned int g_spriteListsDtorRecord[];
 /* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
-unsigned int SpriteHandle_bss_80657228[3];
-unsigned int SpriteHandle_bss_80657234[0x18];
-unsigned int lbl_80657294[3];
-unsigned int lbl_806572A0[0x30];
-unsigned int SpriteHandle_bss_80657360[0x10];
-SavedGXState SpriteHandle_bss_806573A0;
+unsigned int g_spriteListsDtorRecord[3];
+unsigned int g_spriteLists[0x18];
+unsigned int g_spriteListHolderDtorRecord[3];
+unsigned int g_spriteListHolder[0x30];
+unsigned int g_spriteCachedTexSlots[0x10];
+SavedGXState g_spriteSavedGXState;
 ResEntry g_spriteResSlots[600];
 int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
@@ -873,10 +873,10 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    GXSetScissor(SpriteHandle_bss_806573A0.scissor[0], SpriteHandle_bss_806573A0.scissor[1], SpriteHandle_bss_806573A0.scissor[2], SpriteHandle_bss_806573A0.scissor[3]);
-    GXSetViewport(SpriteHandle_bss_806573A0.viewport[0], SpriteHandle_bss_806573A0.viewport[1], SpriteHandle_bss_806573A0.viewport[2], SpriteHandle_bss_806573A0.viewport[3], SpriteHandle_bss_806573A0.viewport[4], SpriteHandle_bss_806573A0.viewport[5]);
-    GXSetProjectionv(SpriteHandle_bss_806573A0.proj);
-    GXSetCullMode(SpriteHandle_bss_806573A0.cullMode);
+    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
+    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
+    GXSetProjectionv(g_spriteSavedGXState.proj);
+    GXSetCullMode(g_spriteSavedGXState.cullMode);
     HSD_StateInvalidate(-1);
 }
 
@@ -897,10 +897,10 @@ extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     } else {
         GXSetZMode(0, 7, 1);
     }
-    GXGetCullMode(&SpriteHandle_bss_806573A0.cullMode);
-    GXGetProjectionv(SpriteHandle_bss_806573A0.proj);
-    GXGetViewportv(SpriteHandle_bss_806573A0.viewport);
-    GXGetScissor(&SpriteHandle_bss_806573A0.scissor[0], &SpriteHandle_bss_806573A0.scissor[1], &SpriteHandle_bss_806573A0.scissor[2], &SpriteHandle_bss_806573A0.scissor[3]);
+    GXGetCullMode(&g_spriteSavedGXState.cullMode);
+    GXGetProjectionv(g_spriteSavedGXState.proj);
+    GXGetViewportv(g_spriteSavedGXState.viewport);
+    GXGetScissor(&g_spriteSavedGXState.scissor[0], &g_spriteSavedGXState.scissor[1], &g_spriteSavedGXState.scissor[2], &g_spriteSavedGXState.scissor[3]);
     GXSetCullMode(0);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     if (!a) {
@@ -929,12 +929,12 @@ extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
     g_spriteCachedTevMode = 5;
     for (i = 0; i < 15; i++) {
-        SpriteHandle_bss_80657360[i] = 0;
+        g_spriteCachedTexSlots[i] = 0;
     }
     g_spriteCachedTexObj = 0;
     g_spriteCachedTexObj2 = 0;
     g_spriteCachedUseTex2 = 0;
-    SpriteHandle_bss_80657360[15] = 0;
+    g_spriteCachedTexSlots[15] = 0;
 }
 
 extern "C" void SpriteHandle_Destroy(int h) {
@@ -1202,10 +1202,10 @@ extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    GXSetScissor(SpriteHandle_bss_806573A0.scissor[0], SpriteHandle_bss_806573A0.scissor[1], SpriteHandle_bss_806573A0.scissor[2], SpriteHandle_bss_806573A0.scissor[3]);
-    GXSetViewport(SpriteHandle_bss_806573A0.viewport[0], SpriteHandle_bss_806573A0.viewport[1], SpriteHandle_bss_806573A0.viewport[2], SpriteHandle_bss_806573A0.viewport[3], SpriteHandle_bss_806573A0.viewport[4], SpriteHandle_bss_806573A0.viewport[5]);
-    GXSetProjectionv(SpriteHandle_bss_806573A0.proj);
-    GXSetCullMode(SpriteHandle_bss_806573A0.cullMode);
+    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
+    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
+    GXSetProjectionv(g_spriteSavedGXState.proj);
+    GXSetCullMode(g_spriteSavedGXState.cullMode);
     HSD_StateInvalidate(-1);
 }
 
@@ -1220,10 +1220,10 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     GXSetZCompLoc(1);
     GXSetZMode(1, 3, 1);
-    GXSetScissor(SpriteHandle_bss_806573A0.scissor[0], SpriteHandle_bss_806573A0.scissor[1], SpriteHandle_bss_806573A0.scissor[2], SpriteHandle_bss_806573A0.scissor[3]);
-    GXSetViewport(SpriteHandle_bss_806573A0.viewport[0], SpriteHandle_bss_806573A0.viewport[1], SpriteHandle_bss_806573A0.viewport[2], SpriteHandle_bss_806573A0.viewport[3], SpriteHandle_bss_806573A0.viewport[4], SpriteHandle_bss_806573A0.viewport[5]);
-    GXSetProjectionv(SpriteHandle_bss_806573A0.proj);
-    GXSetCullMode(SpriteHandle_bss_806573A0.cullMode);
+    GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
+    GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
+    GXSetProjectionv(g_spriteSavedGXState.proj);
+    GXSetCullMode(g_spriteSavedGXState.cullMode);
     HSD_StateInvalidate(-1);
 }
 
