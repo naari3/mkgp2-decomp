@@ -62,8 +62,8 @@ extern Scene *g_drawManager;
  * an HSD_WObjDesc for its position and an HSD_LightDesc (layouts as in
  * libs/melee/src/sysdolphin/baselib/wobj.h and lobj.h). flags 0x000D with
  * attnflags 0; the union member is the pointer to the shininess float. */
-float data_8040E780_data_806CF168 = 16.0f;
-BuiltinWObjDesc data_8040E780_data_8040E780 = {
+float g_courseLightShininess = 16.0f;
+BuiltinWObjDesc g_courseLightWObj = {
     0, { 0.0f, 1e+04f, 0.0f }, 0
 };
 BuiltinLightDesc g_courseDataInstance = {
@@ -72,9 +72,9 @@ BuiltinLightDesc g_courseDataInstance = {
     0x000D,
     0,
     { 0x7F, 0x7F, 0x7F, 0x00 },
-    &data_8040E780_data_8040E780,
+    &g_courseLightWObj,
     0,
-    (void *)&data_8040E780_data_806CF168
+    (void *)&g_courseLightShininess
 };
 int g_raceResultCode = -2;
 int g_sceneTransitionTimer = -1;

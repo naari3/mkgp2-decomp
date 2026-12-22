@@ -83,8 +83,8 @@ ScaleCurve ItemObject_Tick_Kind29_LightAttachment_data_80420ED8 = { { 1.0f, 0.73
  * (scaled by the Kinopio boost bonus) and hits drivers in range every 30
  * frames, then fades out. */
 
-extern const FloatTriple ItemObject_TickHornBlastShockwave_rodata_8032E540;
-extern const FloatTriple ItemObject_TickHornBlastShockwave_rodata_8032E54C;
+extern const FloatTriple g_hornHeldOffset;
+extern const FloatTriple g_hornHeldRotations;
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_Container_Free(void *self);
@@ -181,7 +181,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
                 }
                 break;
             }
-            Item_RenderHandheldByCharacter(self, *(const Vec *)&ItemObject_TickHornBlastShockwave_rodata_8032E540, *(const Vec *)&ItemObject_TickHornBlastShockwave_rodata_8032E54C, 0, 1.4f);
+            Item_RenderHandheldByCharacter(self, *(const Vec *)&g_hornHeldOffset, *(const Vec *)&g_hornHeldRotations, 0, 1.4f);
             break;
         case 1:
             switch (self->subStep) {
@@ -263,7 +263,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
  * child effect, and fades out. Its offset eases toward a rest point and
  * its scale pulses along a 4-segment keyframe curve. */
 
-extern Vec ItemObject_Tick_Kind29_LightAttachment_rodata_8032E534;
+extern Vec g_lightAttachmentRestOffset;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, void *driver);
@@ -349,7 +349,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         sub->u14.angle = 1.0f;
     }
     b = sub->offset;
-    a = ItemObject_Tick_Kind29_LightAttachment_rodata_8032E534;
+    a = g_lightAttachmentRestOffset;
     Vec3_Lerp(&sub->offset, &a, &b, sub->u14.angle);
     t = sub->u14.angle;
     self->rotation.x = LerpScalar(0.0f, self->rotation.x, t);
@@ -393,7 +393,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
  * the kart, faces it, and fades out once the driver's trio flag drops or
  * its 600-frame life ends. */
 
-extern const char ItemObject_Tick_rodata_8032E060[];
+extern const char g_itemTickParams[];
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
@@ -416,7 +416,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
     Vec scaled;
     Vec kart;
     Vec local;
-    const char *names = ItemObject_Tick_rodata_8032E060;
+    const char *names = g_itemTickParams;
 
     switch (self->state) {
     case 0:
@@ -828,7 +828,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
     Vec ofs;
     Vec rot;
     Vec v;
-    const char *names = ItemObject_Tick_rodata_8032E060;
+    const char *names = g_itemTickParams;
     HandheldItemWork *sub = (HandheldItemWork *)self->work;
 
     switch (self->state) {
@@ -1250,7 +1250,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     Vec v2;
     Vec v3;
     Vec d;
-    const char *names = ItemObject_Tick_rodata_8032E060;
+    const char *names = g_itemTickParams;
     PulseKey *k;
     float *out;
     int i;

@@ -77,15 +77,15 @@ const float GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8[255] = {
     83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
 };
-const Float3 Item_HomingScanAndSteer_rodata_8032DDC4[1] = {
+const Float3 g_homingProbeDistances[1] = {
     { { 15.0f, 15.0f, 50.0f } }
 };
-const Float3 Item_HomingScanAndSteer_rodata_8032DDD0[3] = {
+const Float3 g_homingTurnFactors[3] = {
     { { 0.0f, 1.0f, -1.0f } },
     { { 0.0f, 0.0f, 0.0f } },
     { { 0.0f, 0.0f, 0.0f } }
 };
-const HitVec3 Item_PropagateHitToDriversInRadius_rodata_8032DDF4[1] = {
+const HitVec3 g_hitPropagateZero[1] = {
     { 0.0f, 5.0f, 0.0f }
 };
 /* decl: ItemKindDef */
@@ -94,7 +94,7 @@ const ItemHitRegistry_AddEntry_rodata_8032DE00_Pool g_itemHitKinds = {
     "gabyou_motion_EX_center_joint"
 };
 /* element type read off the values (all floats), not from code */
-const float ItemObject_Tick_rodata_8032E060[309] = {
+const float g_itemTickParams[309] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
     66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
     66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
@@ -135,14 +135,14 @@ const float ItemObject_Tick_rodata_8032E060[309] = {
     101.0f, 150.0f, 185.0f, 200.0f, 1.0f, 2.6036f, 1.381f, 1.8801f,
     1.6317f, 1.7006f, 1.7006f, 0.8881f, 1.0f
 };
-const Vec ItemObject_Tick_Kind29_LightAttachment_rodata_8032E534[1] = {
+const Vec g_lightAttachmentRestOffset[1] = {
     { 0.0f, 15.0f, 10.0f }
 };
-const FloatTriple ItemObject_TickHornBlastShockwave_rodata_8032E540[1] = {
+const FloatTriple g_hornHeldOffset[1] = {
     { { 0.0f, 0.4f, 0.0f } }
 };
 /* decl: FloatTriple */
-const ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool ItemObject_TickHornBlastShockwave_rodata_8032E54C = {
+const ItemObject_TickHornBlastShockwave_rodata_8032E54C_Pool g_hornHeldRotations = {
     0,
     2.6179934f,
     0,

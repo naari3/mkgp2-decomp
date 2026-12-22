@@ -29,10 +29,10 @@ int SuikaBallObj_Render(void **param_1) {
 
 /* .rodata 0x80355900..0x80355978: the zero bounds Init copies and the two
  * probe sets UpdatePhysics starts from. */
-const Vec3 SuikaBallObj_Init_rodata_80355900 = { 0.0f, 0.0f, 0.0f };
-const Vec3 SuikaBallObj_Init_rodata_8035590C = { 0.0f, 0.0f, 0.0f };
-const BallProbes SuikaBallObj_UpdatePhysics_rodata_80355918 = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
-const BallProbes SuikaBallObj_UpdatePhysics_rodata_80355948 = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
+const Vec3 g_suikaBallZeroMin = { 0.0f, 0.0f, 0.0f };
+const Vec3 g_suikaBallZeroMax = { 0.0f, 0.0f, 0.0f };
+const BallProbes g_suikaBallZeroProbesOld = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
+const BallProbes g_suikaBallZeroProbesNew = { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } };
 
 #pragma use_lmw_stmw on
 void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velocity, float radius)
@@ -104,12 +104,12 @@ collision_done:
   }
  }
  PSVECAdd(&ball->position,&ball->velocity,&ball->position);
- old_points=SuikaBallObj_UpdatePhysics_rodata_80355918;
+ old_points=g_suikaBallZeroProbesOld;
  old_points.v[0].x=old_x+ball->radius; old_points.v[0].y=old_y; old_points.v[0].z=old_z;
  old_points.v[1].x=old_x-ball->radius; old_points.v[1].y=old_y; old_points.v[1].z=old_z;
  old_points.v[2].x=old_x; old_points.v[2].y=old_y; old_points.v[2].z=old_z+ball->radius;
  old_points.v[3].x=old_x; old_points.v[3].y=old_y; old_points.v[3].z=old_z-ball->radius;
- new_points=SuikaBallObj_UpdatePhysics_rodata_80355948;
+ new_points=g_suikaBallZeroProbesNew;
  new_points.v[0].x=ball->position.x+ball->radius; new_points.v[0].y=ball->position.y; new_points.v[0].z=ball->position.z;
  new_points.v[1].x=ball->position.x-ball->radius; new_points.v[1].y=ball->position.y; new_points.v[1].z=ball->position.z;
  new_points.v[2].x=ball->position.x; new_points.v[2].y=ball->position.y; new_points.v[2].z=ball->position.z+ball->radius;
@@ -198,8 +198,8 @@ extern unsigned char JObjTree_GetBounds(void *jobj, Vec3 *min, Vec3 *max);
 extern void PSMTXIdentity(float m[3][4]);
 extern void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 
-extern const Vec3 SuikaBallObj_Init_rodata_80355900;
-extern const Vec3 SuikaBallObj_Init_rodata_8035590C;
+extern const Vec3 g_suikaBallZeroMin;
+extern const Vec3 g_suikaBallZeroMax;
 }
 
 extern "C" SuikaBallObj *SuikaBallObj_Init(SuikaBallObj *self, void *res)
@@ -230,8 +230,8 @@ extern "C" SuikaBallObj *SuikaBallObj_Init(SuikaBallObj *self, void *res)
     clNormal3D *p = new clNormal3D((const char *)res, 0);
     self->obj = p;
     if (p != 0) {
-        *(W3 *)&min = *(const W3 *)&SuikaBallObj_Init_rodata_80355900;
-        *(W3 *)&max = *(const W3 *)&SuikaBallObj_Init_rodata_8035590C;
+        *(W3 *)&min = *(const W3 *)&g_suikaBallZeroMin;
+        *(W3 *)&max = *(const W3 *)&g_suikaBallZeroMax;
         if (JObjTree_GetBounds(Archive_GetRootJObj(self->obj), &min, &max)) {
             self->scale = 0.5f * (max.x - min.x);
         }

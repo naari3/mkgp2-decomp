@@ -4809,13 +4809,13 @@ const char *const kResourcePathTable[4804] = {
     "tpl2_TIME_UP.tpl",
     "tpl2_TIME_UP_a.tpl"
 };
-const void *const ResourceTable_GetFilePathPtr_rodata_80355018[4] = {
+const void *const g_namcamPhotoPaths[4] = {
     (void *)&lbl_806D6DEC,
     (void *)&lbl_806D6DF4,
     (void *)&lbl_806D6DFC,
     (void *)&lbl_806D6E04
 };
-const char *const lbl_80355068[4] = {
+const char *const g_namcamPhotoNames[4] = {
     "namcam_photo1",
     "namcam_photo2",
     "namcam_photo3",
@@ -16168,7 +16168,7 @@ const char *ResourceTable_GetName(int id) {
         }
         return 0;
     }
-    return lbl_80355068[id - 0x2b00];
+    return g_namcamPhotoNames[id - 0x2b00];
 }
 
 const char *ResourceTable_GetFilePathPtr(int id) {
@@ -16209,7 +16209,7 @@ const char *ResourceTable_GetFilePathPtr(int id) {
         }
         return 0;
     }
-    return (const char *)ResourceTable_GetFilePathPtr_rodata_80355018[id - 0x2b00];
+    return (const char *)g_namcamPhotoPaths[id - 0x2b00];
 }
 
 short ResourceTable_GetGroupKey(int id) {
