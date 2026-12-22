@@ -127,12 +127,7 @@ struct clMapAnimHSD : clMapAnimBase {
         HSD_JObjReqAnim(joint, lbl_806DBDE0);
     }
 };
-struct TaskBucket {
-    void *allocation;
-    unsigned int count;
-    clMapAnimBase **start;
-    clMapAnimBase **End() { return start + count; }
-};
+#include "game/types/TaskBucket.h"
 struct TrackBinding { const char *name; const TrackSet *tracks; };
 struct ChildBinding { const char *name; const char **children; };
 struct TrackGroup {
