@@ -2586,6 +2586,16 @@ PumpShot (jnt26 before jnt25 inside one function; named statics used
 instead), KartAlertPanel (Restart before Stop) and Tachometer (RenderDigits'
 floats before UpdateDisplaySpeed's); try the deferred recipe there next.
 
+Static helpers place their literals where they are defined (12-22):
+a plain `static` function (no `inline` keyword) that MWCC inlines into its
+only caller and then drops is still compiled at its definition, so its
+literals enter the pool there, ahead of every later function, even ahead of
+the caller's earlier literals. `static inline` does not do this (its literals
+come at the call). Sign: a run of one function's constants sits in the pool
+ahead of an earlier function's. Item_Bagubaguti: the Tick's fade case
+(2.4, 0.0, 0.1) came before Dropped's constants; moving that case into
+`static void Item_Bagubaguti_Fade(ItemObject *self)` above Dropped matched.
+
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
 The `Draw2D_Text*` / `Draw2D_WText*` family is

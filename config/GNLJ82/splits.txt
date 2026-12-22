@@ -1855,13 +1855,11 @@ game/Item_Unibo.c:
 	.rodata     start:0x80332518 end:0x80332528
 	.sdata2     start:0x806D6D28 end:0x806D6D50
 
-game/autodata/sdata2_806D6D50.c:
-	.sdata2     start:0x806D6D50 end:0x806D6D88
-
 game/Item_Bagubaguti.c:
 	extab       start:0x8000BAE4 end:0x8000BAF4
 	extabindex  start:0x8002456C end:0x80024584
 	.text       start:0x8011D118 end:0x8011D890
+	.sdata2     start:0x806D6D50 end:0x806D6D88
 
 game/SpriteHandle.cpp:
 	extab       start:0x8000BAF4 end:0x8000BCDC
