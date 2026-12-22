@@ -420,7 +420,7 @@ typedef struct RibbonPts { Vec p[8]; } RibbonPts;
 typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
 typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
-extern const float g_faceIconScaleX;
+#include "game/ResourceTable_GetFlagsByte.h"
 extern unsigned int __cvt_fp2unsigned(float f);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
