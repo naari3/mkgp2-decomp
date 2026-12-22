@@ -1461,7 +1461,7 @@ game/SoundMgr_SE.c:
 	.sdata2     start:0x806D5B98 end:0x806D5BB0
 
 game/autodata/sdata2_806D5BB0.c:
-	.sdata2     start:0x806D5BB0 end:0x806D5CB8
+	.sdata2     start:0x806D5BB0 end:0x806D5C60
 
 game/ItemObject_Tick.c:
 	extab       start:0x8000B4EC end:0x8000B54C
@@ -1474,6 +1474,7 @@ game/ItemObject_Teresa.c:
 	extabindex  start:0x80023D08 end:0x80023D2C
 	.text       start:0x800E3C30 end:0x800E4F18
 	.data       start:0x80421008 end:0x80421030
+	.sdata2     start:0x806D5C60 end:0x806D5CB8
 
 game/ItemObject_Tick_Kind2c_Horn.c:
 	extab       start:0x8000B564 end:0x8000B56C
@@ -1538,7 +1539,7 @@ game/ItemObject_Dossun.c:
 	.sdata2     start:0x806D5ED0 end:0x806D5F18
 
 game/autodata/sdata2_806D5F18.c:
-	.sdata2     start:0x806D5F18 end:0x806D6010
+	.sdata2     start:0x806D5F18 end:0x806D5FE0
 
 game/ItemObject_OnchiSpeaker.c:
 	extab       start:0x8000B624 end:0x8000B644
@@ -1557,6 +1558,7 @@ game/ItemObject_Enraku.c:
 	extabindex  start:0x80023E94 end:0x80023EAC
 	.text       start:0x800F091C end:0x800F17F4
 	.data       start:0x804216B0 end:0x804216D8
+	.sdata2     start:0x806D5FE0 end:0x806D6010
 
 game/ItemObject_KuppaShell.c:
 	extab       start:0x8000B664 end:0x8000B674

@@ -44,6 +44,113 @@ extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
+extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Scale(float s, void *out, void *in);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static inline void Enraku_KillSmoke(EnrakuWork *w)
+{
+    if (w->eff != 0) {
+        w->eff[0xC9] = 1;
+    }
+    w->eff = 0;
+}
+
+static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+        w->timers[0] = 30;
+        Enraku_KillSmoke(w);
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        w->tether = 0.0f;
+        w->tetherScale = self->scale;
+        Enraku_KillSmoke(w);
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
+{
+    unsigned char *o;
+
+    switch (self->step) {
+    case 0:
+        o = ItemObject_SpawnWithAlias(0x65, 0xFF);
+        if (o != 0) {
+            o[0x1DC] = w->shellColor;
+            *(int *)(o + 0x1E0) = w->shellTimer;
+            Vec3_Copy(o + 0xA0, &self->position);
+            Vec3_Copy(o + 0xB8, &self->velocity);
+            *(void **)(o + 0x180) = w->owner;
+            *(void **)(o + 0x184) = w->driver;
+        }
+        Enraku_KillSmoke(w);
+        self->step++;
+    case 1:
+        break;
+    }
+    Vec3_Scale(0.5f, &self->velocity, &self->velocity);
+    self->sprite.alpha -= 0.1f;
+    if (self->sprite.alpha < 0.0f) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
+{
+    switch (self->step) {
+    case 0:
+        w->timers[0] = 10;
+        Enraku_KillSmoke(w);
+        self->step++;
+    case 1:
+        break;
+    }
+    self->velocity.y += -0.1f;
+    self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+        }
+    }
+}
+
 void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
 {
     int hit;
@@ -234,14 +341,6 @@ extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name
 extern float Vec3_Magnitude_Wrapper(const Vec *v);
 extern void Effect_SmokeCloud_DriveSubslots(unsigned char *e, Vec pos, Vec dir, float alpha);
 
-static inline void Enraku_KillSmoke(EnrakuWork *w)
-{
-    if (w->eff != 0) {
-        w->eff[0xC9] = 1;
-    }
-    w->eff = 0;
-}
-
 static inline void Timer_Tick(unsigned int *t)
 {
     if (*t != 0) {
@@ -270,162 +369,25 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 0:
-            switch (self->step) {
-            case 0:
-                o = ItemObject_SpawnWithAlias(0x65, 0xFF);
-                if (o != 0) {
-                    o[0x1DC] = w->shellColor;
-                    *(int *)(o + 0x1E0) = w->shellTimer;
-                    Vec3_Copy(o + 0xA0, &self->position);
-                    Vec3_Copy(o + 0xB8, &self->velocity);
-                    *(void **)(o + 0x180) = w->owner;
-                    *(void **)(o + 0x184) = w->driver;
-                }
-                Enraku_KillSmoke(w);
-                self->step++;
-            case 1:
-                break;
-            }
-            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Enraku_SpawnAndFade(self, w);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                w->tether = 0.0f;
-                w->tetherScale = self->scale;
-                Enraku_KillSmoke(w);
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Enraku_TetherToKart(self, w);
             break;
         case 4:
-            switch (self->step) {
-            case 0:
-                o = ItemObject_SpawnWithAlias(0x65, 0xFF);
-                if (o != 0) {
-                    o[0x1DC] = w->shellColor;
-                    *(int *)(o + 0x1E0) = w->shellTimer;
-                    Vec3_Copy(o + 0xA0, &self->position);
-                    Vec3_Copy(o + 0xB8, &self->velocity);
-                    *(void **)(o + 0x180) = w->owner;
-                    *(void **)(o + 0x184) = w->driver;
-                }
-                Enraku_KillSmoke(w);
-                self->step++;
-            case 1:
-                break;
-            }
-            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Enraku_SpawnAndFade(self, w);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
-                w->timers[0] = 30;
-                Enraku_KillSmoke(w);
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Enraku_OrbitBack(self, w);
             break;
         case 7:
-            switch (self->step) {
-            case 0:
-                o = ItemObject_SpawnWithAlias(0x65, 0xFF);
-                if (o != 0) {
-                    o[0x1DC] = w->shellColor;
-                    *(int *)(o + 0x1E0) = w->shellTimer;
-                    Vec3_Copy(o + 0xA0, &self->position);
-                    Vec3_Copy(o + 0xB8, &self->velocity);
-                    *(void **)(o + 0x180) = w->owner;
-                    *(void **)(o + 0x184) = w->driver;
-                }
-                Enraku_KillSmoke(w);
-                self->step++;
-            case 1:
-                break;
-            }
-            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Enraku_SpawnAndFade(self, w);
             break;
         case 8:
-            switch (self->step) {
-            case 0:
-                o = ItemObject_SpawnWithAlias(0x65, 0xFF);
-                if (o != 0) {
-                    o[0x1DC] = w->shellColor;
-                    *(int *)(o + 0x1E0) = w->shellTimer;
-                    Vec3_Copy(o + 0xA0, &self->position);
-                    Vec3_Copy(o + 0xB8, &self->velocity);
-                    *(void **)(o + 0x180) = w->owner;
-                    *(void **)(o + 0x184) = w->driver;
-                }
-                Enraku_KillSmoke(w);
-                self->step++;
-            case 1:
-                break;
-            }
-            Vec3_Scale(0.5f, &self->velocity, &self->velocity);
-            self->sprite.alpha -= 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Enraku_SpawnAndFade(self, w);
             break;
         case 9:
-            switch (self->step) {
-            case 0:
-                w->timers[0] = 10;
-                Enraku_KillSmoke(w);
-                self->step++;
-            case 1:
-                break;
-            }
-            self->velocity.y += -0.1f;
-            self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (w->timers[0] == 0) {
-                self->sprite.alpha -= 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                }
-            }
+            Enraku_Fall(self, w);
             break;
         case 5:
             switch (self->step) {

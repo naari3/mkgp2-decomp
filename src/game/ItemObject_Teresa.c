@@ -49,6 +49,82 @@ static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
     return result;
 }
 
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+
+static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
+{
+    Vec jpos;
+    Vec se;
+    unsigned char *e;
+    int i;
+
+    JointByName_GetWorldPosition(&jpos, &self->sprite, lbl_8032E630);
+    for (i = 0; i < 6; i++) {
+        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+        if (e != 0) {
+            Vec3_Copy((Vec *)(e + 0x8C), &jpos);
+            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e[0x190] = 1;
+            e[0x191] = 2;
+            e[0x192] = 1;
+            *(void **)(e + 0x11C) = sub->target;
+            GetSpawnPosition((Vec *)(e + 0x120), 1.0f, 1.0f, 1.0f);
+            e[0x193] = 1;
+        }
+    }
+    se = self->position;
+    SoundMgr_PlaySE_Positional(0x87, &se, 0);
+    self->sprite.animated = 0;
+    self->state = 3;
+    self->step = 0;
+}
+
+static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 1.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.26179934f) != 0) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        sub->u14.groundY = 0.0f;
+        sub->tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY) != 0) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
 void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
 {
     float root[4][4];
@@ -189,6 +265,29 @@ extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
+
+static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        sub->timers[0] = 40;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 1.0f);
+    Vec3_Scale(0.9f, &self->velocity, &self->velocity);
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+        }
+    }
+}
 
 void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub)
 {
@@ -399,59 +498,6 @@ static inline void Timer_Tick(unsigned int *t)
     }
 }
 
-static inline void Teresa_Burst(ItemObject *self, TeresaWork *sub)
-{
-    Vec jpos;
-    Vec se;
-    unsigned char *e;
-    int i;
-
-    JointByName_GetWorldPosition(&jpos, &self->sprite, lbl_8032E630);
-    for (i = 0; i < 6; i++) {
-        e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
-        if (e != 0) {
-            Vec3_Copy((Vec *)(e + 0x8C), &jpos);
-            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e[0x190] = 1;
-            e[0x191] = 2;
-            e[0x192] = 1;
-            *(void **)(e + 0x11C) = sub->target;
-            GetSpawnPosition((Vec *)(e + 0x120), 1.0f, 1.0f, 1.0f);
-            e[0x193] = 1;
-        }
-    }
-    se = self->position;
-    SoundMgr_PlaySE_Positional(0x87, &se, 0);
-    self->sprite.animated = 0;
-    self->state = 3;
-    self->step = 0;
-}
-
-static inline void Teresa_Fade(ItemObject *self, TeresaWork *sub)
-{
-    switch (self->step) {
-    case 0:
-        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
-        SpriteSlot_SetScale(&self->sprite, 1.0f);
-        sub->timers[0] = 40;
-        self->step++;
-    case 1:
-        break;
-    }
-    Item_DecayVelocityScalar(self, 1.0f);
-    Vec3_Scale(0.9f, &self->velocity, &self->velocity);
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-        }
-    }
-}
-
 void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
 {
     TeresaWork *sub = (TeresaWork *)self->work;
@@ -475,46 +521,13 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
             Teresa_Burst(self, sub);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                sub->u14.groundY = 0.0f;
-                sub->tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY) != 0) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Teresa_TetherToKart(self, sub);
             break;
         case 4:
             Teresa_Burst(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 1.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.26179934f) != 0) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Teresa_OrbitBack(self, sub);
             break;
         case 7:
             Teresa_Burst(self, sub);
