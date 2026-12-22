@@ -103,6 +103,9 @@ u32 __OSGetDIConfig(void);
 
 void OSDefaultExceptionHandler(__OSException exception, OSContext* context);
 
+/* Same guard as game/types/OSCalendarTime.h, so either may come first. */
+#ifndef GAME_TYPES_OSCALENDARTIME_H
+#define GAME_TYPES_OSCALENDARTIME_H
 typedef struct OSCalendarTime {
     /* 0x00 */ int sec;
     /* 0x04 */ int min;
@@ -115,6 +118,7 @@ typedef struct OSCalendarTime {
     /* 0x20 */ int msec;
     /* 0x24 */ int usec;
 } OSCalendarTime;
+#endif
 
 #include <dolphin/dvd.h>
 typedef struct OSBootInfo_s {
