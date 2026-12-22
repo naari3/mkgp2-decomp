@@ -3151,17 +3151,11 @@ game/PlayerDataCard.cpp:
 game/PlayerData_AllCupsCleared3rd.c:
 	.text       start:0x801D5C88 end:0x801D5D68
 
-game/PlayerData_GrantItem.c:
-	extab       start:0x800152F4 end:0x80015314
-	extabindex  start:0x800280D0 end:0x80028100
-	.text       start:0x801D5D68 end:0x801D67F4
-	.rodata     start:0x8039C718 end:0x8039D8C0
-
 game/PlayerData.c:
-	extab       start:0x80015314 end:0x80015334
-	extabindex  start:0x80028100 end:0x80028130
-	.text       start:0x801D67F4 end:0x801D7920
-	.rodata     start:0x8039D8C0 end:0x8039E508
+	extab       start:0x800152F4 end:0x80015334
+	extabindex  start:0x800280D0 end:0x80028130
+	.text       start:0x801D5D68 end:0x801D7920
+	.rodata     start:0x8039C718 end:0x8039E508
 	.data       start:0x8049B608 end:0x8049BB30
 
 game/clFlowKart_Init.c:
