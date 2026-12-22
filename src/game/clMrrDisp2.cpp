@@ -252,9 +252,6 @@ draw:
 
 extern "C" {
 extern void PreloadResource(int);
-extern void *GetEnemyParam(void);
-extern int *AI_GetItemList(void *, int, int, int, int);
-extern int Item_GetResourceId(int);
 extern int g_gameMode, g_cupId, g_roundIndex;
 
 }

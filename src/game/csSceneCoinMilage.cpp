@@ -192,7 +192,6 @@ char *strcpy(char *dst, const char *src);
 void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawSingleLayer(int a);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);

@@ -114,7 +114,6 @@ void DebugPrintf(const char *fmt, ...);
 int isJapanese(void);
 void FlowTimer_Set(float b);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void SpriteAnim_Draw(Sprite *s);
 unsigned char Sprite_AdvanceAnim(Sprite *s, float step);
 void *TextRenderer_GetInstance(void);

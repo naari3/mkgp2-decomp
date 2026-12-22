@@ -143,7 +143,6 @@ void Frame_SetClearColor(int a, int b, int c, int d);
 void SetRumbleOutput(int a, int b);
 void SpriteAnim_SeekEnd(void *spr);
 void FlowCoinDisplay_Show(int a);
-extern void NamCamTexture_ctor(void *p);
 extern unsigned int g_cupId;
 extern unsigned int g_currentSceneState;
 extern struct TitleDB *g_rankLog;
@@ -182,8 +181,6 @@ void TextRenderer_Draw(void *a, void *b, int c);
 void *TextRenderer_GetInstance(void);
 void TexMgr_SetScale(void *t, float sx, float sy);
 void TexMgr_SetPos(void *t, float x, float y);
-void HSD_CObjAnim(void *cobj);
-void HSD_CObjReqAnim(void *cobj, float frame);
 extern void JObj_Hide();
 void clNormal3D_Exec(void *o);
 void CourseEnvironment_Dtor(void *p, int flag);
@@ -1004,7 +1001,6 @@ void *operator new(size_t);
 void operator delete(void *);
 
 extern "C" {
-void HSD_CObjAddAnim(void *cobj, void *anim);
 }
 
 /* clACamera: the 3D scene that plays its camera animation. */
