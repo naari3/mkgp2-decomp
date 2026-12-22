@@ -250,8 +250,6 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { Vfx
 
 typedef struct KartFxKart { unsigned char pad00[0x238]; int enabled; unsigned char pad23C[0xC8]; KartState *state; } KartFxKart;
 
-typedef struct Slot60Colors { unsigned char pad00[0x890]; Vec colors[3]; } Slot60Colors;
-
 extern void *g_screenEffect;
 
 int ShadowBillboard_SetEffectParams(void *, int, float, float, float, float);
@@ -320,8 +318,6 @@ static inline void AdvanceTimers(DrawEffect *effect) {
 }
 
 extern void KartFx_RingExplodeRayTick(DrawEffect *effect);
-
-typedef struct BoostResources { unsigned char pad00[0x7A0]; Vec yaw; Vec pitch; Vec offsets[11]; } BoostResources;
 
 typedef struct BoostOffsets { Vec entries[11]; } BoostOffsets;
 
@@ -884,14 +880,6 @@ typedef struct RingAngles { float value[8]; } RingAngles;
 typedef struct RingColor { float value[3]; } RingColor;
 
 typedef struct RingOrder { int value[8]; } RingOrder;
-
-typedef struct RingColors { RingColor color; RingOrder order; } RingColors;
-
-typedef struct RingResources {
-    unsigned char before[0x588];
-    RingAngles angles;
-    RingColors colors;
-} RingResources;
 
 float BuildOrientationFromYaw(float);
 
