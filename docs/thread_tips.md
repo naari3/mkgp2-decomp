@@ -3558,3 +3558,25 @@ the HEAD compile), not only the function you are looking at.
   the original function order or an inlined helper differs from the
   source. Whoever restores the order of those functions gets the literals
   for free.
+
+## Lane 1 naming pass, 12-22: renames table and header pitfalls
+
+- `tools/extab_user_renames.json` still maps some real source names onto
+  address labels (`"__dt__8WarpZoneFv": "dtor_800A9CC8"`, RTTI records,
+  vtables, `tierTitles$423`). Putting the real name into symbols.txt and
+  dropping the json line keeps main.dol identical in most cases. It did not
+  for the CarBodyDamage RTTI records, `__vt__11clMenuInput` and
+  `teSingleton<clCollPlayer>`'s vtable: with the real name, the link takes
+  another unit's copy. Function-local statics take `scope:local`.
+- Unnamed data in 0x800A0000..0x80140000 units is down to floats, strings,
+  asserts and those vtables (about 200 names landed). Four units carry the
+  `speed_curves.h` table as a global (`g_kartFxSpeedCurves`,
+  `g_itemTickSpeedCurves`, `g_kartFootSpeedCurves`, `g_raceSceneSpeedCurves`)
+  because their code reads later .rodata through it as a base; making those
+  `sSpeedCurves` needs the real objects behind the base first.
+- An inline member function added to a widely included header shifts the
+  `@N` label numbers of every unit that parses it, even if never called, and
+  main.dol changes (clCSSceneAccoladeTA.o via anon_8021BC44Private.h when
+  `KeyGroup::HasCol` moved into a shared `KeyGroup.h`). Header-only type
+  dedups need the same members in every copy, or a full rebuild
+  (`rm -rf build/GNLJ82/src`) to catch this.
