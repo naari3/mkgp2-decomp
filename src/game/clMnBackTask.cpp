@@ -19,10 +19,10 @@ extern const float lbl_806DA8BC;
 extern const float lbl_806DA8C0;
 /* The background files and the countdown, gauge and class tables open the
  * unit's .rodata. */
-const char *const lbl_803C0064[4] = {
+const char *const kSelectBgFiles[4] = {
     "select_bg.dat", "select_bg_150.dat", "select_bg_G.dat", "select_bg_R.dat"
 };
-const CountdownResStep lbl_803C0074[13] = {
+const CountdownResStep kHandleAnimSteps[13] = {
     { 0, 2205 },
     { 24, 2206 },
     { 28, 2207 },
@@ -37,7 +37,7 @@ const CountdownResStep lbl_803C0074[13] = {
     { 110, 2204 },
     { 116, 2205 }
 };
-const CountdownResStep lbl_803C00DC[14] = {
+const CountdownResStep kPedalAnimSteps[14] = {
     { 0, 2179 },
     { 10, 2183 },
     { 14, 2184 },
@@ -53,7 +53,7 @@ const CountdownResStep lbl_803C00DC[14] = {
     { 104, 2180 },
     { 110, 2179 }
 };
-const float lbl_803C014C[15][2] = {
+const float kCountdownLightOffsets[15][2] = {
     { -1.0f, -33.0f },
     { 13.0f, -31.0f },
     { 23.0f, -23.0f },
@@ -70,15 +70,15 @@ const float lbl_803C014C[15][2] = {
     { -25.0f, -23.0f },
     { -14.0f, -3e+01f }
 };
-const int lbl_803C01C4[15] = {
+const int kCountdownLightResIds[15] = {
     2164, 2165, 2166, 2167, 2168, 2169, 2170, 2171,
     2172, 2173, 2174, 2175, 2176, 2177, 2178
 };
-const int lbl_803C0200[10] = {
+const int kCountdownDigitResIds[10] = {
     2154, 2155, 2156, 2157, 2158, 2159, 2160, 2161,
     2162, 2163
 };
-const float lbl_803C0228[2][2] = {
+const float kCountdownDigitOffsets[2][2] = {
     { -16.0f, 2.0f },
     { 14.0f, 2.0f }
 };
@@ -161,13 +161,13 @@ inline void VHolder<clCamera>::Reset(clCamera *q) throw() {
 
 
 clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCounter(lbl_806DA880)) {
-    const char *name = lbl_803C0064[0];
+    const char *name = kSelectBgFiles[0];
     ccClass = g_ccClass;
     scene.Reset(new clCamera(name));
     lobj.Reset(new LObjList(name, 1));
     model0.Reset(new clNormal3D(name, 0));
     clNormal3D_SetScale(model0.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
-    name = lbl_803C0064[1];
+    name = kSelectBgFiles[1];
     model1.Reset(new clNormal3D(name, 1));
     clNormal3D_SetScale(model1.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
     if (ccClass != 0) {
@@ -306,7 +306,7 @@ extern "C" void clMnHandleTask_Close(clMnHandleTask *self) {
 void clMnHandleTask::Update() {
     clMnHandleTask *self = this;
     int i;
-    const CountdownResStep *e = lbl_803C0074;
+    const CountdownResStep *e = kHandleAnimSteps;
     int res = 0;
     for (i = 0; i < 13; i++, e++) {
         if (self->counter < e->threshold) {
@@ -579,10 +579,10 @@ static inline clMnTimeNumSpr *CastCountdownDigit(clMnTaskInterface *task) {
 
 #define LOOKUP_BANNER_RES()                         \
     for (i = 0; i < 14; i++) {                      \
-        if (count < lbl_803C00DC[i].threshold) {    \
+        if (count < kPedalAnimSteps[i].threshold) {    \
             break;                                  \
         }                                           \
-        res = lbl_803C00DC[i].resId;                \
+        res = kPedalAnimSteps[i].resId;                \
     }
 
 
@@ -706,10 +706,10 @@ void clMnTimeNumSpr::Update() {
     int d;
     d = Fraction_GetDigit(self->seconds, 1);
     ResCtrl_Clear(&ctrl);
-    ctrl.resId = lbl_803C0200[d];
+    ctrl.resId = kCountdownDigitResIds[d];
     {
-        float px = lbl_803C0228[0][0] * s + self->x;
-        float py = lbl_803C0228[0][1] * s + self->y;
+        float px = kCountdownDigitOffsets[0][0] * s + self->x;
+        float py = kCountdownDigitOffsets[0][1] * s + self->y;
         ctrl.Show(px, py, lbl_806DA878);
     }
     ctrl.SetScale(s);
@@ -717,10 +717,10 @@ void clMnTimeNumSpr::Update() {
     SpriteHandle_DrawOnce(&ctrl, self->layer);
     d = Fraction_GetDigit(self->seconds, 0);
     ResCtrl_Clear(&ctrl);
-    ctrl.resId = lbl_803C0200[d];
+    ctrl.resId = kCountdownDigitResIds[d];
     {
-        float px = lbl_803C0228[1][0] * s + self->x;
-        float py = lbl_803C0228[1][1] * s + self->y;
+        float px = kCountdownDigitOffsets[1][0] * s + self->x;
+        float py = kCountdownDigitOffsets[1][1] * s + self->y;
         ctrl.Show(px, py, lbl_806DA878);
     }
     ctrl.SetScale(s);
@@ -758,13 +758,13 @@ void clMnTimeLightsSpr::Update() {
     ResCtrl c[2];
     float s = Tween_GetValue(self->scale.p);
     int col = TweenI_GetValue(self->fade.p) | ~0xFF;
-    c[0].resId = lbl_803C01C4[self->index];
-    c[1].resId = lbl_803C01C4[self->index];
+    c[0].resId = kCountdownLightResIds[self->index];
+    c[1].resId = kCountdownLightResIds[self->index];
     c[1].mode = 3;
     c[0].SetScale(s);
     c[1].SetScale(s);
-    float px = s * lbl_803C014C[self->index][0] + self->x;
-    float py = s * lbl_803C014C[self->index][1] + self->y;
+    float px = s * kCountdownLightOffsets[self->index][0] + self->x;
+    float py = s * kCountdownLightOffsets[self->index][1] + self->y;
     c[0].Show(px, py, lbl_806DA878);
     c[1].Show(px, py, lbl_806DA878);
     switch (self->active) {
