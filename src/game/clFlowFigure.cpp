@@ -66,7 +66,7 @@ clFlowFigure::clFlowFigure() {
     sprites[3] = new Sprite(0x10, 0, 320.0f, 223.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprites[4] = new Sprite(0x14, 1, 57.0f, 402.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     peerCount = CountPeersWithRole(1);
-    unk10 = -1;
+    unused10 = -1;
     syncValue = PcbSyncTable_GetMyValue();
     coins = CreditMgr_GetCoinCount(0, -1);
     startTime = OSGetTime();

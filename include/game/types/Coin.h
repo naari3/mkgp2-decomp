@@ -27,7 +27,7 @@ typedef struct Coin {
     unsigned char visible; /* 0x38: set while the coin is drawn */
     unsigned char pad39[3];
     float mtx[3][4];       /* 0x3C: draw matrix */
-    int field6C;           /* 0x6C: cleared by CoinSystem_Init, not read */
+    int unused6C;           /* 0x6C: cleared by CoinSystem_Init, not read */
     CoinSpark sparks[5];   /* 0x70 */
 } Coin;
 

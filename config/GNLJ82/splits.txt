@@ -1734,7 +1734,7 @@ game/Item_KannsyakuDama.c:
 	.sdata2     start:0x806D6718 end:0x806D6748
 
 game/autodata/sdata2_806D6748.c:
-	.sdata2     start:0x806D6748 end:0x806D6800
+	.sdata2     start:0x806D6748 end:0x806D6788
 
 game/Item_PetitMonster.c:
 	extab       start:0x8000B88C end:0x8000B8A4
@@ -1743,10 +1743,23 @@ game/Item_PetitMonster.c:
 	.data       start:0x80421BB0 end:0x80421BD8
 
 game/Item_BossGaraga.c:
-	extab       start:0x8000B8A4 end:0x8000B8DC
-	extabindex  start:0x8002420C end:0x80024260
-	.text       start:0x8010A384 end:0x8010BF20
-	.data       start:0x80421BD8 end:0x80421C50
+	extab       start:0x8000B8A4 end:0x8000B8C4
+	extabindex  start:0x8002420C end:0x8002423C
+	.text       start:0x8010A384 end:0x8010B664
+	.data       start:0x80421BD8 end:0x80421C28
+	.sdata2     start:0x806D6788 end:0x806D67E0
+
+game/Item_Tick_Killer2Shot.c:
+	extab       start:0x8000B8C4 end:0x8000B8D4
+	extabindex  start:0x8002423C end:0x80024254
+	.text       start:0x8010B664 end:0x8010BEE0
+	.data       start:0x80421C28 end:0x80421C50
+	.sdata2     start:0x806D67E0 end:0x806D6800
+
+game/Item_Tick_Hou2.c:
+	extab       start:0x8000B8D4 end:0x8000B8DC
+	extabindex  start:0x80024254 end:0x80024260
+	.text       start:0x8010BEE0 end:0x8010BF20
 
 game/Item_Kumo.c:
 	extab       start:0x8000B8DC end:0x8000B8FC
@@ -1871,15 +1884,26 @@ game/Item_NiseMarioCoin.c:
 	.text       start:0x80117E08 end:0x80118858
 	.sdata2     start:0x806D6B70 end:0x806D6BB8
 
-game/autodata/sdata2_806D6BB8.c:
-	.sdata2     start:0x806D6BB8 end:0x806D6C28
-
 game/Item_BikuriHako.c:
-	extab       start:0x8000BA54 end:0x8000BA84
-	extabindex  start:0x80024494 end:0x800244DC
-	.text       start:0x80118858 end:0x80119F80
-	.rodata     start:0x803324D8 end:0x80332508
+	extab       start:0x8000BA54 end:0x8000BA64
+	extabindex  start:0x80024494 end:0x800244AC
+	.text       start:0x80118858 end:0x80119234
+	.rodata     start:0x803324D8 end:0x803324F0
+	.sdata2     start:0x806D6BB8 end:0x806D6BF0
+
+game/Item_Tick_Magnet.c:
+	extab       start:0x8000BA64 end:0x8000BA6C
+	extabindex  start:0x800244AC end:0x800244B8
+	.text       start:0x80119234 end:0x801193F4
+	.sdata2     start:0x806D6BF0 end:0x806D6BF8
+
+game/Item_Tick_BananaTrain.c:
+	extab       start:0x8000BA6C end:0x8000BA84
+	extabindex  start:0x800244B8 end:0x800244DC
+	.text       start:0x801193F4 end:0x80119F80
+	.rodata     start:0x803324F0 end:0x80332508
 	.data       start:0x804220C8 end:0x80422188
+	.sdata2     start:0x806D6BF8 end:0x806D6C28
 
 game/Item_OjamaFrame.c:
 	extab       start:0x8000BA84 end:0x8000BA9C

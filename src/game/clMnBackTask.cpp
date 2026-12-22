@@ -98,7 +98,7 @@ struct clMnHandleFont {
     virtual ~clMnHandleFont();
     void Draw();
     int layer;
-    int field08;
+    int unused08;
     float x;
     float y;
     float mul;
@@ -106,7 +106,7 @@ struct clMnHandleFont {
     VHolder<clFloatCounter> scale;
     VHolder<clIntCounter> fade;
     clMnHandleFont(int layer_)
-        : layer(layer_), field08(0), x(lbl_806DA880), y(lbl_806DA880), mul(lbl_806DA878), counter(0),
+        : layer(layer_), unused08(0), x(lbl_806DA880), y(lbl_806DA880), mul(lbl_806DA878), counter(0),
           scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         PreloadResource(0x8A2);
         Tween_Set(scale.p, 0xA, lbl_806DA894, lbl_806DA898);
@@ -804,7 +804,7 @@ void clMnTimeLightsSpr::Draw() {
 
 clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
     : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), x(lbl_806DA884), y(lbl_806DA888),
-      fade(new clIntCounter), timer(0), field28(0) {
+      fade(new clIntCounter), timer(0), unused28(0) {
     FlowSceneList *l;
     int lay;
     int i;

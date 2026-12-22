@@ -10,9 +10,9 @@ typedef struct KartSpeedCurve {
     const float *points;    /* 0x00: numPoints (x, y) pairs */
     int numPoints;          /* 0x04: always 7 */
     float maxX;             /* 0x08: always 5000 */
-    float unk0C;            /* 0x0C */
-    float unk10;            /* 0x10 */
-    float unk14;            /* 0x14 */
+    float unused0C;            /* 0x0C */
+    float unused10;            /* 0x10 */
+    float unused14;            /* 0x14 */
 } KartSpeedCurve;
 
 /* The movement parameters of one kart: by character, cc class and kart
@@ -20,24 +20,24 @@ typedef struct KartSpeedCurve {
  * names come from what KartMovement.cpp's physics step does with them; the
  * unk members are read nowhere in the game. */
 typedef struct KartParamSet {
-    float unk00;                        /* 0x00 */
+    float unused00;                        /* 0x00 */
     float gripDamping;                  /* 0x04: damping target while the tyres hold */
     float slideDamping;                 /* 0x08: damping target while the kart slides */
-    float unk0C[3];                     /* 0x0C */
+    float unused0C[3];                     /* 0x0C */
     float drag;                         /* 0x18: share of the last velocity that pushes back */
-    float unk1C[3];                     /* 0x1C */
+    float unused1C[3];                     /* 0x1C */
     float gripLimit;                    /* 0x28: force the tyres take before the kart slides */
     float minResponse;                  /* 0x2C: lowest response while sliding (times mueScale) */
     float responseRise;                 /* 0x30: step of the response towards its target */
     float responseFall;                 /* 0x34 */
     float dampingStep;                  /* 0x38: step of the damping towards its target */
-    float unk3C;                        /* 0x3C */
+    float unused3C;                        /* 0x3C */
     float responseScale;                /* 0x40 */
-    float unk44[3];                     /* 0x44 */
+    float unused44[3];                     /* 0x44 */
     float keepAhead;                    /* 0x50: velocity kept per step when it points ahead */
     float keepSideways;                 /* 0x54: ... when it points sideways */
-    float unk58;                        /* 0x58 */
-    int unk5C;                          /* 0x5C: always 1 */
+    float unused58;                        /* 0x58 */
+    int unused5C;                          /* 0x5C: always 1 */
     float carryOver;                    /* 0x60: share of the velocity carried to the next step */
     float yawThreshold;                 /* 0x64: drift angle from which the yaw is corrected */
     float yawStraightGain;              /* 0x68: correction while steering straight */

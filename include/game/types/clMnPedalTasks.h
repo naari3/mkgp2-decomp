@@ -65,7 +65,7 @@ struct clMnPedalFontRight {
     virtual ~clMnPedalFontRight();
     int type;
     int layer;
-    int field0C;
+    int unused0C;
     float x;
     float y;
     float mul;
@@ -73,7 +73,7 @@ struct clMnPedalFontRight {
     VHolder<clFloatCounter> scale;
     VHolder<clIntCounter> fade;
     clMnPedalFontRight(int type_, int layer_)
-        : layer(layer_), field0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
+        : layer(layer_), unused0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
           scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         if (type_ <= -1 || type_ >= 6) {
             type = 0;
@@ -98,7 +98,7 @@ struct clMnPedalFontLeft {
     virtual ~clMnPedalFontLeft();
     int type;
     int layer;
-    int field0C;
+    int unused0C;
     float x;
     float y;
     float mul;
@@ -106,7 +106,7 @@ struct clMnPedalFontLeft {
     VHolder<clFloatCounter> scale;
     VHolder<clIntCounter> fade;
     clMnPedalFontLeft(int type_, int layer_)
-        : layer(layer_), field0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
+        : layer(layer_), unused0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
           scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         if (type_ <= -1 || type_ >= 6) {
             type = 0;

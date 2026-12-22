@@ -73,7 +73,7 @@ struct clMnTimeSprTask : clMnTaskInterface {
     float y;
     VHolder<clIntCounter> fade;
     int timer;
-    int field28;
+    int unused28;
     clMnTimeSprTask(int layer_, int id);
     ~clMnTimeSprTask();
     virtual void Finish();

@@ -4742,6 +4742,9 @@
     "@1225": "suikaTrailName",
     "...rodata.0": "SuikaBall_Init_rodata_80357008"
   },
+  "src/game/Item_BikuriHako.c": {
+    "#preserve_comment": "1"
+  },
   "src/game/Item_Tick_BananaTrain.c": {
     "extab_fn_801193F4": "@etb_8000BA6C",
     "extabindex_fn_801193F4": "@eti_800244B8",

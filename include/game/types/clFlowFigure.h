@@ -13,7 +13,7 @@ struct clFlowFigure : clFlowProcess {
     char pad_7;
     float syncValue;
     float coins;
-    int unk10;
+    int unused10;
     char pad_14[4];
     OSTime startTime;
     Sprite *sprites[5];

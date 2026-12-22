@@ -84,7 +84,7 @@ public:
     unsigned char grounded,colliding;
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
-    int collisionTimer,itemHitMode,fieldC8;
+    int collisionTimer,itemHitMode,unusedC8;
     PhysicsCollisionVec push,collision;
     EnemyRunMatrix world;
     void *collidedObject;        /* 0x124: set by PhysicsState_SetCollidedObject */
@@ -98,7 +98,7 @@ public:
     int runChanceFrames;
     float avoidanceOffset;
     int selectedPath,previousSelectedPath;
-    float field168;
+    float unused168;
     unsigned char airborne;
     char reserved16D[3];
     PhysicsPlainVec targetPosition,velocity;
@@ -155,7 +155,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     targetMinimumSpeed=0.0f;
     wallHit=0;
     itemHitMode=0;
-    fieldC8=0;
+    unusedC8=0;
     scale=1.0f;
     slipStrength=0.0f;
     yawBias=0.0f;
@@ -210,7 +210,7 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
     avoidanceOffset=0.0f;
     selectedPath=-1;
     previousSelectedPath=-1;
-    field168=0.0f;
+    unused168=0.0f;
     airborne=0;
     currentPath=-1;
     previousPath=-1;

@@ -65,7 +65,7 @@ struct CourseEnvironmentView {
     CourseSubsystem *subsystem;
     SwitchList *objectManager;
     clMapAnimManager *zoneManager;
-    unsigned char field378;
+    unsigned char unused378;
 };
 
 /* Each external constructor is bridged to its existing unmangled symbol. */
