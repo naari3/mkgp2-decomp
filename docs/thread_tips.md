@@ -5329,3 +5329,10 @@ main this way (fixed by 9498af9a3).
   order (320/240/1 at the end); `extern "C" const` objects defined before
   Update land after the literals, and declared early but defined at the end
   they go to .sdata. Text order is Step, Draw, Update, dtor, ctor.
+- CardPrintFlow .sdata2 0x806DBF80 (not landed, 9 labels + 8 pointers): the
+  eight g_nameKeys*Ptr objects can be defined here (`extern const char *const
+  g_nameKeysXPtr = g_nameKeysX;` at the top lands them at the pool head), and
+  "E%d" lands in .sdata2 at the pool end only with `#pragma readonly_strings
+  on` (precedent: per-unit `-str reuse,readonly` in configure.py). Still
+  open: 1.0 (DrawError's Show z) must come before 640/480/320/240; a local,
+  `-inline deferred` and plain literals all give source order.
