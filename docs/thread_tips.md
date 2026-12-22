@@ -3747,7 +3747,16 @@ where the source needs an object (KartMovement `*(const volatile float
     renumber them from the own_pool object: match each key's target name
     to the section+offset in the normal build object, then read the
     compiled name at that place in build/own_pool/game__X.o (values may
-    carry a `global:` prefix).
+    carry a `global:` prefix). In a unit without `-inline deferred` a
+    plain static helper keeps its own extab entry in the object, so the
+    entries of every function after it move: match by function instead
+    (`python3 -I tools/extab_remap_by_function.py build/GNLJ82/src/game/X.o
+    build/own_pool/game__X.o src/game/X.cpp` prints old key, new key).
+  - clMnLabel.cpp (landed 12-22): the pool opens with 1.0/0.0 from
+    `Tween_Set(c, 1, 1.0f, 1.0f)` / `(c, 1, 0.0f, 0.0f)` that the code
+    reaches only later, and 0.6 sits just before 320. Plain static
+    HoldOne/HoldZero before the first function and DimBackground before
+    Finish put them there; all three are inlined and stripped.
   - clCpop.cpp: two 0.0 and two 1.0 entries; 0x806DAEC0..0x806DAED8 (0, 16,
     24, 0.5, 1, padded to 8) is read only by the TextRow functions, and
     clCpop's own pool starts at 0x806DAED8, so TextRow looks like its own
