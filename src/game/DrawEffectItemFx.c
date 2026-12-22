@@ -23,7 +23,6 @@ extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *kart);
 
 extern float KartFxParam_GetConst1p5(void *kart);
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
 extern float KartFxParam_GetConst1p5(void *driver);
 
@@ -130,25 +129,16 @@ extern float Vec3_ToPitch(const Vec *v);
 
 extern float Vec3_ToYaw(const Vec *v);
 
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 
-extern void Matrix4_Identity(float m[4][4]);
 
-extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
 /* rear-wheel joint table {2, 3} */
 
-extern void VfxSlot_BindResource(void *slot, int res);
 
-extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int on);
 
-extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
 
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
@@ -179,17 +169,13 @@ extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 
 extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 
-extern void DrawEffect_Free(void *self);
 
-DrawEffect *DrawEffect_SpawnDirect(void *callback);
 
-void Vec3_Copy(Vec *, const Vec *);
 
 int Rand_RangeIntMax(int);
 
 extern double atan2(double, double);
 
-float BuildOrientationFromYaw(float);
 
 int Rand_RangeInt(int, int);
 
@@ -219,7 +205,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float
 
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
-float Rand_RangeFloat(float, float);
 
 /* ---- Effect_KartJoint15_Res7B_Update (0x800C64A8): a column (resource
  * 0x7B) standing on the kart at the height of joint 15; it stretches
@@ -249,7 +234,6 @@ extern void Effect_Spark_Res72_Update(DrawEffect *effect);
 /* per child: three times, three scales, three alphas */
 float g_kartJointStageParams[3][9] = { 0.0f, 2.0f, 4.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 2.0f, 3.0f, 4.0f, 0.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 4.0f, 5.5f, 7.0f, 1.0f, 1.5f, 2.0f, 1.0f, 0.5f, 0.0f };
 
-extern void Mtx_TransposeToMtx44(float (*)[4], const void *);
 
 static inline float stageFraction(float start, float end, float age) {
     return (age - start) * (1.0f / (end - start));
@@ -300,7 +284,6 @@ typedef struct { const char *name[4]; } JointTable;
 
 extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *driver);
 
-extern float BuildOrientationFromYaw(float yaw);
 
 extern void Mtx_Copy(void *dst, const void *src);
 
@@ -314,14 +297,12 @@ typedef struct KartVfx4BEffect {
     float param[1];             /* 0x150 */
 } KartVfx4BEffect;
 
-extern void VfxSlot_SetScaleUniform(float scale, void *slot);
 
 static inline int Flash_AnimDone(DrawEffect *self)
 {
     return self->slot.animDone;
 }
 
-extern float BuildOrientationFromYaw(float angle);
 
 typedef struct UVScrollEffect {
     unsigned char pad000[0x14];
@@ -362,7 +343,6 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 
-extern float Rand_RangeFloat(float lo, float hi);
 
 extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *y, int flag);
 

@@ -135,7 +135,6 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
 /* ==== game/fn_801B9928.cpp (0x801b9928) ==== */
 #pragma use_lmw_stmw on
 C_REGION_END
-void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/types/MenuMode.h"
 extern "C"{
@@ -156,7 +155,6 @@ int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
-void MemoryManager_TimedFree(void *);
 void __dt__11clJobRunnerFv(void *, int);
 }
 #include "game/FlowScene.h"
@@ -351,7 +349,6 @@ unsigned char clStream_IsPlaying(int arg);
 void clStream_stop(int arg);
 void clStream_StopAll(void);
 void FlowCoinDisplay_Show(int arg);
-void PcbLink_Destroy(void);
 void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
 }
@@ -818,7 +815,6 @@ extern int g_flowGuideState;
 extern unsigned char g_flowActive;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void SpriteAnim_Preload(struct Sprite *);
-void SpriteAnim_SetFlag(struct Sprite *, int);
 void Sprite_Destroy(struct Sprite *, int);
 extern void *Alloc(unsigned long);
 extern void Sprite_InitWithAnim(void *sprite, int anim, int loop, int arg);
@@ -848,7 +844,6 @@ extern int g_flowGuideState;
 extern unsigned char g_flowActive;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void SpriteAnim_Preload(struct Sprite *);
-void SpriteAnim_SetFlag(struct Sprite *, int);
 void Sprite_Destroy(struct Sprite *, int);
 extern void *Alloc(unsigned long);
 extern void Sprite_InitWithAnim(void *sprite, int anim, int loop, int arg);
@@ -889,7 +884,6 @@ extern int g_flowCaptionKind;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
 extern short g_flowCaptionParam;
-void SpriteAnim_SetFlag(struct Sprite *, int);
 int FlowCaption_Open(int kind, unsigned char alt, short param);
 }
 int FlowCaption_Open(int kind, unsigned char alt, short param)
@@ -964,7 +958,6 @@ extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void SpriteAnim_Preload(struct Sprite *);
-void SpriteAnim_SetFlag(struct Sprite *, int);
 int FlowCaption_SetValue(short value) {
 void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
@@ -986,7 +979,6 @@ extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void SpriteAnim_Preload(struct Sprite *);
-void SpriteAnim_SetFlag(struct Sprite *, int);
 int FlowCaption_Exit(void) {
 void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
@@ -1010,7 +1002,6 @@ extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
 void Sprite_SetupAnim(struct Sprite *, int, int, int);
 void SpriteAnim_Preload(struct Sprite *);
-void SpriteAnim_SetFlag(struct Sprite *, int);
 int FlowCaption_Close(short value) {
 void *sprite = g_flowCaptionSprite;
 if (sprite == 0) {
@@ -1149,7 +1140,6 @@ extern "C" {
 extern Sprite *g_flowCoinSprite;
 extern int g_flowCoinPlayer;
 extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
-int CreditMgr_GetCoinCount(int, int);
 int CreditMgr_GetCoinsPerCredit(int);
 short *SpriteAnim_FindParam(Sprite *, short);
 void Sprite_Destroy(struct Sprite *, int);
@@ -1240,7 +1230,6 @@ void PlayNameDecideSE(void) {
 
 /* Plays the course-name voice for a course index. */
 void SoundMgr_Play(int id);
-int isJapanese(void);
 
 void PlayCourseNameVoice(unsigned int course) {
     int id;

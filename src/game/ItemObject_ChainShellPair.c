@@ -14,14 +14,11 @@ extern void Item_PrepareHitRebound(ItemObject *self, Vec *offset, Vec *vel, unsi
 extern void Vec3_AddNormalizedXZ(ItemObject *self, Vec *dst, Vec *dir);
 extern void ItemHit_Dispatch(ItemObject *self, int kind, Vec *pos, void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
-extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
 
 static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
 {
@@ -138,17 +135,11 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
 extern int g_ccClass;
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
-extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float Vec3_ToYaw(const Vec *v);
-extern float Vec3_Magnitude_Wrapper(const Vec *v);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
-extern void Vec3_Add_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
@@ -172,7 +163,6 @@ extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec 
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *normal, int se, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
@@ -483,15 +473,10 @@ extern void SpriteSlot_Container_Free(void *self);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub);
 extern void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *sub);
-extern float BuildOrientationFromYaw(float yaw);
-extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
-extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 static inline void Timer_Tick(unsigned int *t)
 {

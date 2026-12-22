@@ -9,25 +9,19 @@ extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
 extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 
-extern void Matrix4_Identity(float m[4][4]);
 
 extern double atan2(double, double);
 
-extern float BuildOrientationFromYaw(float yaw);
 
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
 extern void VfxSlot_SetAnimSpeed(void *slot, float speed);
 
-extern void VfxSlot_SetScaleUniform(float scale, void *slot);
 
-extern float BuildOrientationFromYaw(float angle);
 
 extern int Rand_RangeIntMax(int max);
 
@@ -66,7 +60,6 @@ extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 
 extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 
-extern float Rand_RangeFloat(float lo, float hi);
 
 int Rand_RangeIntMax(int max);
 

@@ -14,9 +14,6 @@
 extern unsigned int Effect_KartWaveGlow_Update[];
 const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 
-extern DrawEffect *DrawEffect_SpawnDirect(void *update);
-extern void *KartDriver_GetKartRootMtx(void *driver);
-extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 #ifdef __MWERKS__
@@ -112,7 +109,6 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Item_PropagateHitToDriversInRadius(ItemObject *self, void *kart);
 extern void Mtx_Copy(void *dst, const void *src);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void VfxSlot_TickAnim(void *slot, int step);
 extern float Vec3_HorizontalDistance(const Vec *a, const void *b);
 #ifdef __MWERKS__
@@ -123,14 +119,10 @@ extern unsigned char ItemObject_RaycastWallStub(Vec *, Vec *, Vec *, Vec *);
 static inline unsigned char ItemObject_RaycastWallStub_ByValue(Vec from, Vec to, Vec *hit, Vec *normal) { return ItemObject_RaycastWallStub(&from, &to, hit, normal); }
 #define ItemObject_RaycastWallStub ItemObject_RaycastWallStub_ByValue
 #endif
-extern void Vec3_Scale(float s, Vec *out, const Vec *in);
 extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
 extern float Vec3_ToYaw(const Vec *v);
-extern void Vec2_RotateY(Vec *out, const Vec *in, float a);
-extern float BuildOrientationFromYaw(float yaw);
 extern float FAbs_FloatAsDouble(float x);
 extern double atan2(double y, double x);
-extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
@@ -143,7 +135,6 @@ extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #endif
-extern void DbgScene_CopyMatrix3x4Transpose(void *, float src[4][4]);
 #ifdef __MWERKS__
 extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
@@ -440,7 +431,6 @@ extern void BombExplosion_InitOrDestroy(ItemObject *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void Mtx44_Scale_Uniform(float s, Mtx44 *dst, Mtx44 *src);
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t);
 extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);

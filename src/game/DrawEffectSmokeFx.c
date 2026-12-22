@@ -13,7 +13,6 @@
 
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
 extern CameraView g_drawEffectCamera;
 
@@ -88,19 +87,13 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 
-extern void Matrix4_Identity(float m[4][4]);
 
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
 /* rear-wheel joint table {2, 3} */
 
-extern void VfxSlot_BindResource(void *slot, int res);
 
-extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int on);
 
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
@@ -127,15 +120,11 @@ extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 
-extern void DrawEffect_Free(void *self);
 
-DrawEffect *DrawEffect_SpawnDirect(void *callback);
 
-void Vec3_Copy(Vec *, const Vec *);
 
 int Rand_RangeIntMax(int);
 
-float BuildOrientationFromYaw(float);
 
 extern double cos(double x);
 
@@ -232,7 +221,6 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectLinks *group, Vec *de
     }
 }
 
-float Rand_RangeFloat(float, float);
 
 float FAbs_FloatAsDouble(float);
 
@@ -240,7 +228,6 @@ extern double sin(double);
 
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 
-extern void Mtx_TransposeToMtx44(float (*)[4], const void *);
 
 void VfxSlot_SetAnimSpeed(void *slot, float speed);
 

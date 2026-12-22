@@ -176,7 +176,6 @@ extern void TCPConn_Close(TCPConn*);
 extern int TCPConn_Reset(TCPConn*);
 extern void TCPConn_Init(TCPConn*, int, int, unsigned int);
 extern int PCBCheck_StateSet(void*);
-extern void* memset(void*, int, unsigned long);
 
 static inline void PCBCheck_ClearSlotData(PcbLinkSlot* slot, int index)
 {
@@ -1155,7 +1154,6 @@ int BootNotice_CheckEnterCondition(void) {
 extern void *Alloc(int size);
 extern void DisplayContext_Init(REG_ARGS1(void *self));
 extern void SetSyncTarget(int target);
-extern void MemoryManager_TimedFree(void *);
 
 extern unsigned int g_displayContext;   // .sbss size 0x8: allocated state buffer ptr
 
@@ -1168,7 +1166,6 @@ C_REGION_END
  * it (operator delete = MemoryManager_TimedFree) if the constructor throws. */
 #include "game/types/size_t.h"
 void *operator new(size_t size);
-void operator delete(void *p);
 #include "game/types/DisplayContext.h"
 
 extern "C" int BootPCBCheck_Init(void) {
@@ -1264,7 +1261,6 @@ void *PcbSyncTable_Ptr(void)
 extern unsigned char g_isCommHost;
 extern int g_localPcbRole;
 
-extern void *memset(void *, int, unsigned long);
 
 void *SyncSlot_GetHostSend(void) {
     unsigned char *p;
@@ -1290,7 +1286,6 @@ void SyncSlot_Reset(void) {
 /* ==== CommBroadcast_ClearTable.c ==== */
 #define g_ringBufferBase ((CommEntry *)g_ringBufferBase)
 /* Clear all 64 ring-buffer entries and rewind the indices. */
-extern void *memset(void *dst, int c, unsigned long n);
 
 void CommBroadcast_ClearTable(void)
 {
@@ -1306,7 +1301,6 @@ void CommBroadcast_ClearTable(void)
 
 /* ==== PcbSlotReset.c ==== */
 
-extern void *memset(void *dest, int value, unsigned long size);
 
 static inline void ResetScratchSlot(PcbLinkSlot *slot, int index)
 {
@@ -1873,7 +1867,6 @@ int PCBComm_SendToAllPeers(void);
 int PCBCheck_RecvLinkData(u8);
 TCPConn *PcbConn_Close(TCPConn *, short);
 TCPListenState *PcbListener_Dtor(TCPListenState *, short);
-void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 }
 #include "game/types/ScopedTimer.h"

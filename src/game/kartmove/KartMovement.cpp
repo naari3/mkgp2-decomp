@@ -86,8 +86,6 @@ float KartMovement_CalcSpeedWithCoinBonus(const KartSpeedState *k, unsigned char
 
 extern const float lbl_806D96D0, lbl_806D96D4;
 extern const float lbl_806D9704, lbl_806D9708, lbl_806D970C;
-extern "C" double sin(double);
-extern "C" double cos(double);
 
 static inline void Identity(Matrix44 *a) {
     for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) a->m[i][j] = 0.0f;
@@ -412,8 +410,6 @@ struct LiftQuat {
 };
 
 extern const float lbl_806D9704;
-extern "C" double sin(double);
-extern "C" double cos(double);
 
 
 
@@ -1048,8 +1044,6 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
 
 extern const float lbl_806D96D0, lbl_806D96D4;
 extern const float lbl_806D9704, lbl_806D9708, lbl_806D970C;
-extern "C" double sin(double);
-extern "C" double cos(double);
 
 
 
@@ -1182,7 +1176,6 @@ float Car_Vec3Length(const Vec3 *);
 float Car_Vec3CrossInPlace(Vec3 *, const Vec3 *);
 void Car_Mtx44PreRotateY(Matrix44 *, float);
 void Car_Mtx44TransformPoint(const Matrix44 *, Vec3 *, const Vec3 *);
-float Saturate_Double(float, float, float);
 float LUT_Cosine(float);
 double asin(double);
 void SpeedCurve_UpdateSpeedCap(struct SpeedCurve *, float);
@@ -1568,8 +1561,6 @@ int Curve_EvalCatmullRom(CurveKey *keys, int n, float t, float *out);
 KartMovement::~KartMovement() {}
 
 extern "C" {
-extern double cos(double);
-extern double sin(double);
 extern int g_gameMode;
 #include "game/types/SuspParam.h"
 extern SuspParam g_suspParams[2];
@@ -1728,7 +1719,6 @@ float Car_Vec3CrossInPlace(Vec3 *a, const Vec3 *b) {
     return x + y + z;
 }
 
-extern double __frsqrte(double x);
 
 static inline float Car_sqrtf(float x) {
     volatile float y;
