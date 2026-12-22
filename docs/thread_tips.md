@@ -3601,18 +3601,35 @@ the HEAD compile), not only the function you are looking at.
   the backup copy in code that leaves no instructions; not found.
 
 
-## Terrain.c does not get its own float pool yet (2026-12-22)
+## Terrain.c pool, 12-22 recheck
 
-`python3 -I tools/own_pool.py game/Terrain.c` fails twice over. (1) The
-sentinel fakematch in Terrain_InitHeight binds a `const volatile float &` to
-`lbl_806D2398`, which a literal cannot replace. (2) With that read written
-plainly, the compiled pool is 1e6, -1e5, 1e12, 0.0, 1.0, (pad), 2^52, 0.5,
-3.0, 2.0 (first use, function by function), but the target's is 2.0, 0.0,
-1.0, 1e6, 2^52, -1e5, 1e12, 0.5, 3.0. The 2.0 is only used by
-Terrain_StepAndResolve, the eighth function, and the first function's -1e5
-is sixth. So the target's pool is not in first-use order for this unit, or
-the functions' literals were met in another order (helpers defined in a
-header, perhaps). Both have to be explained before the pool can move.
+Nothing new against "Terrain.c pool: order explained, ownership blocked by
+one fakematch (2026-12-18)": own_pool.py still stops at the
+`const volatile float &` sentinel, and three plain forms of that read
+(initial/x/store, x/store, store/x) all pool in first-use order.
+
+
+## own_pool.py leftovers on 12-22: what the list still holds
+
+After lane 1's pass the `--list` units all fail, so the list is a list of
+puzzles, not of mechanical work. Run on the 22 units with text
+0x80140000..0x801E0000: "order of literals" (clCSPartsTARanking,
+clCSResultChallenge, resultscene_nm1, clFlowEntry, clFlowCup,
+clFlowKart_Init, KartInfoPanel), "compiled pool is longer" (clFlowRound,
+clFlowGpPlease, FlowPanel, TextRenderer_DrawEntry, DisplayContext), a label
+that is not a float (clFlowCard, clFlowBtPlease, clButtonLamp), a literal
+where the source needs an object (KartMovement `*(const volatile float
+*)&`, PlayerDataCard, clEnemyHitPosture), text changes (clItemboxCheck),
+.ctors changes (clEnemyThink), padding (PodiumPose).
+- MnPromptPair.cpp is a false positive: the tool says OK, but its four
+  constants are the named prompt positions in the shared block at
+  0x806DA848, which sits between the clMn units' pools; dtk then reports a
+  link-order cycle. Leave them extern.
+- clFlowEntry.cpp (-inline deferred,noauto): target 0, 1, 0.0165, 6, 320,
+  240, 1.5, 3, -1; compiled 0, 6, 0.0165, 1.5, 3, -1, 320, 240, 1
+  (Poll, Draw, Update, destructor, constructor, the reverse of the source).
+  The target has the constructor's 320/240 between Update's 6 and its
+  1.5/3, which no order of the five functions gives.
 
 ## Lane 1 naming pass, 12-22: renames table and header pitfalls
 
