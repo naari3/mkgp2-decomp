@@ -4068,9 +4068,6 @@ game/clFlowItem.cpp:
 	.sdata      start:0x806D0728 end:0x806D0798
 	.sdata2     start:0x806DB888 end:0x806DB970
 
-game/autodata/sdata2_806DB970.c:
-	.sdata2     start:0x806DB970 end:0x806DB980
-
 game/ItemSelectChoiceInit.cpp:
 	extab       start:0x8001C920 end:0x8001C938
 	extabindex  start:0x8002ACBC end:0x8002ACC8
@@ -4083,7 +4080,7 @@ game/KartChoice.cpp:
 	.rodata     start:0x803DC318 end:0x803DC358
 	.data       start:0x804EE560 end:0x804EE5B0
 	.sdata      start:0x806D0798 end:0x806D07B0
-	.sdata2     start:0x806DB980 end:0x806DB9A8
+	.sdata2     start:0x806DB970 end:0x806DB9A8
 
 game/KartChoiceFinish.cpp:
 	extab       start:0x8001CA3C end:0x8001CAAC
