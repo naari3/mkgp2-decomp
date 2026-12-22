@@ -152,17 +152,17 @@ extern void *g_raceCamera;
 static void * &g_raceCamera = *(void * *)&::g_raceCamera;
 #endif
 #ifdef __MWERKS__
-extern TaGhostFrame *TaMode_FrameUpdate_bss_806D1388;
-#else /* this namespace sees TaMode_FrameUpdate_bss_806D1388 with another type: a view of the same object */
-static TaGhostFrame * &TaMode_FrameUpdate_bss_806D1388 = *(TaGhostFrame * *)&::TaMode_FrameUpdate_bss_806D1388;
+extern TaGhostFrame *g_taGhostCursor;
+#else /* this namespace sees g_taGhostCursor with another type: a view of the same object */
+static TaGhostFrame * &g_taGhostCursor = *(TaGhostFrame * *)&::g_taGhostCursor;
 #endif
 #ifdef __MWERKS__
-extern unsigned int TaMode_FrameUpdate_bss_806D138C, g_taGhostFrame;
+extern unsigned int g_taGhostFrameCount, g_taGhostFrame;
 #else /* this namespace sees them with another type: views of the same objects */
-static unsigned int &TaMode_FrameUpdate_bss_806D138C = *(unsigned int *)&::TaMode_FrameUpdate_bss_806D138C;
+static unsigned int &g_taGhostFrameCount = *(unsigned int *)&::g_taGhostFrameCount;
 static unsigned int &g_taGhostFrame = *(unsigned int *)&::g_taGhostFrame;
 #endif
-extern int TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
+extern int g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown, g_taKartSlot;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 #ifdef __MWERKS__
 extern unsigned int g_taIdleSinceHi, g_taIdleSinceLo;

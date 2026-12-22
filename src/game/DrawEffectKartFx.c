@@ -14,7 +14,9 @@
 #include "game/singleton.h"
 
 /* Shared effect parameter pool, addressed from one section base. */
-const float g_kartFxRingResources[255] = {
+/* The speed_curves.h table copy at the start of this unit's .rodata; the
+ * ring and boost effects read the data after it through this base. */
+const float g_kartFxSpeedCurves[255] = {
     1.0f, 0.699999988f, 0.899999976f, 0.0f, 0.0f, 500.0f, 66.6666718f,
     1000.0f, 66.6666718f, 2000.0f, 66.6666718f, 3000.0f, 66.6666718f, 4000.0f,
     66.6666718f, 5000.0f, 66.6666718f, 0.0f, 0.0f, 500.0f, 66.6666718f,
@@ -290,7 +292,7 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
     return 1;
 }
 
-extern const float g_kartFxRingResources[255];
+extern const float g_kartFxSpeedCurves[255];
 
 extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
 
@@ -1579,7 +1581,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
  */
 
 void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *motion, int enabled) {
-    const RingResources *resources = (const RingResources *)g_kartFxRingResources;
+    const RingResources *resources = (const RingResources *)g_kartFxSpeedCurves;
     Vec position;
     RingColor color;
     RingAngles angles;
@@ -3912,7 +3914,7 @@ void KartFx_Slot57_BoostFlameTick(DrawEffect *effect) {
 }
 
 void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
-    const BoostResources *resources = (const BoostResources *)g_kartFxRingResources;
+    const BoostResources *resources = (const BoostResources *)g_kartFxSpeedCurves;
     int childIndex;
     DrawEffectLinks *payload = (DrawEffectLinks *)&effect->target;
     switch (effect->state) {
@@ -4316,7 +4318,7 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
 }
 
 void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
-    const Slot60Colors *resources = (const Slot60Colors *)g_kartFxRingResources;
+    const Slot60Colors *resources = (const Slot60Colors *)g_kartFxSpeedCurves;
     KartState *s = ((KartFxKart *)e->driver)->state;
     int red = 0;
     int green;
@@ -5024,7 +5026,7 @@ void DrawEffect_Cb_KartTrail_Bind3E(DrawEffect *self)
 
 void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
 {
-    unsigned char *tbl = (unsigned char *)g_kartFxRingResources;
+    unsigned char *tbl = (unsigned char *)g_kartFxSpeedCurves;
 
     switch (self->state) {
     case 0:

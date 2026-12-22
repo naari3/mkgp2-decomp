@@ -1,8 +1,8 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
-extern const int ResultFx_rodata_80360498[8][2] = { 2720, 2721, 2692, 2693, 2678, 2679, 2734, 2735, 2706, 2707, 2752, 2753, 2772, 2773, 2762, 2763 };
-extern const int ResultFx_rodata_803604D8[8] = { 5286, 5284, 5283, 5287, 5285, 5288, 5290, 5289 };
+extern const int g_resultCupModelRes[8][2] = { 2720, 2721, 2692, 2693, 2678, 2679, 2734, 2735, 2706, 2707, 2752, 2753, 2772, 2773, 2762, 2763 };
+extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288, 5290, 5289 };
 /*
  * clCSPartsChallenge : clCSPartsInerface, the cup trophy part of the result
  * screen (0x8013EC58..0x8014017C). Built with -RTTI on -inline deferred: the
@@ -128,9 +128,9 @@ clCSPartsChallenge::clCSPartsChallenge() {
     anims[1] = 0;
     anims[2] = 0;
     idx = cup - 1;
-    PreloadResource(ResultFx_rodata_803604D8[idx]);
-    PreloadResource(ResultFx_rodata_80360498[idx][0]);
-    PreloadResource(ResultFx_rodata_80360498[idx][1]);
+    PreloadResource(g_resultCupSpriteRes[idx]);
+    PreloadResource(g_resultCupModelRes[idx][0]);
+    PreloadResource(g_resultCupModelRes[idx][1]);
     PreloadResource(0x14E5);
     PreloadResource(0x14F5);
     PreloadResource(0x1CDA);
@@ -168,9 +168,9 @@ clCSPartsChallenge::~clCSPartsChallenge() {
     }
     SpriteHandle_Destroy(sprite);
     int idx = cup - 1;
-    ReleaseResource(ResultFx_rodata_803604D8[idx]);
-    ReleaseResource(ResultFx_rodata_80360498[idx][0]);
-    ReleaseResource(ResultFx_rodata_80360498[idx][1]);
+    ReleaseResource(g_resultCupSpriteRes[idx]);
+    ReleaseResource(g_resultCupModelRes[idx][0]);
+    ReleaseResource(g_resultCupModelRes[idx][1]);
     ReleaseResource(0x14E5);
     ReleaseResource(0x14F5);
     ReleaseResource(0x1CDA);
@@ -240,8 +240,8 @@ void clCSPartsChallenge::Update() {
             SpriteGroup_CreateOrInit(&anims[1], (const char *)&sResultFxGroup1Id, 0, 320.0f, 240.0f);
             SoundMgr_Play(0x1A);
             int idx = cup - 1;
-            SpriteAnimParamBlock_SetAnimParamCached(anims[1], 0xA9C, ResultFx_rodata_80360498[idx][0]);
-            SpriteAnimParamBlock_SetAnimParamCached(anims[1], 0xA9D, ResultFx_rodata_80360498[idx][1]);
+            SpriteAnimParamBlock_SetAnimParamCached(anims[1], 0xA9C, g_resultCupModelRes[idx][0]);
+            SpriteAnimParamBlock_SetAnimParamCached(anims[1], 0xA9D, g_resultCupModelRes[idx][1]);
         }
         break;
     case 4:
@@ -381,7 +381,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
 
     alpha = (int)(255.0f * a);
     ResCtrl rc;
-    rc.resId = ResultFx_rodata_803604D8[cup - 1];
+    rc.resId = g_resultCupSpriteRes[cup - 1];
     rc.flag = 1;
     rc.x = 320.0f;
     rc.y = 238.0f;

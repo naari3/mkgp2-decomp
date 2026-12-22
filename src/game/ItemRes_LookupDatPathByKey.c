@@ -257,7 +257,7 @@ const ItemResPath g_itemResPaths[0xF6] = {
 {"it_t_05_reikonka.dat","it_t_05_reikonka.dat"}
 };
 /* 0xF5 ItemResKey entries + one trailing word */
-const int ItemRes_LookupDatPathByKey_rodata_80324364[0x1EB] = {
+const int g_itemResKeys[0x1EB] = {
 0,0,61,0,50,0,78,0,
 62,0,109,0,63,0,51,0,
 108,0,82,0,80,0,57,0,
@@ -327,7 +327,7 @@ static inline int ItemRes_FindKey(int key)
     int i;
 
     for (i = 0; i < 0xF5; i++) {
-        if (key == ((const ItemResKey *)ItemRes_LookupDatPathByKey_rodata_80324364)[i].key) {
+        if (key == ((const ItemResKey *)g_itemResKeys)[i].key) {
             return i;
         }
     }

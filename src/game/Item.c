@@ -555,8 +555,8 @@ Vec *hit, Vec *normal);
 extern RaceContextSlot *GetRaceContextPtr(void);
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
 extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
-extern Float3 Item_HomingScanAndSteer_rodata_8032DDC4[];
-extern Float3 Item_HomingScanAndSteer_rodata_8032DDD0[];
+extern Float3 g_homingProbeDistances[];
+extern Float3 g_homingTurnFactors[];
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, void *driver)
 {
 Vec targetPosition;
@@ -647,8 +647,8 @@ float *turnFactor;
 probeDistance = probeDistances.value;
 turnFactor = turnFactors.value;
 for (index = 0; index < 3; index++, probeDistance++, turnFactor++) {
-probeDistances = Item_HomingScanAndSteer_rodata_8032DDC4[0];
-turnFactors = Item_HomingScanAndSteer_rodata_8032DDD0[0];
+probeDistances = g_homingProbeDistances[0];
+turnFactors = g_homingTurnFactors[0];
 GetSpawnPosition(&avoidProbe, (0.0f), (0.0f),
 *probeDistance);
 Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
@@ -1079,7 +1079,7 @@ extern void ItemHit_Dispatch(ItemObject *item, signed char mode,
 Vec *position, KartDriver *driver);
 extern void ItemEffectBus_OrMask(void *effects, unsigned long long mask);
 extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
-extern const Vec Item_PropagateHitToDriversInRadius_rodata_8032DDF4;
+extern const Vec g_hitPropagateZero;
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {
 unsigned char result;
@@ -1168,7 +1168,7 @@ if (excluded != 0 && excluded == driver) {
 continue;
 }
 Mtx_TransposeToMtx44(&matrix, KartDriver_GetKartRootMtx(driver));
-position = Item_PropagateHitToDriversInRadius_rodata_8032DDF4;
+position = g_hitPropagateZero;
 origin = position;
 Mtx44_TransformVec3(&position, &matrix, &origin);
 if (Vec3_DistanceSqrt(&item->position, &position) < radius) {

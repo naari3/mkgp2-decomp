@@ -40,7 +40,7 @@ void operator delete(void *);
 #include "game/types/clGameTimeAttack.h"
 
 extern "C" {
-extern char RaceScene_rodata_803211D8[];
+extern char g_raceSceneSpeedCurves[];
 extern const float lbl_806D47DC;
 extern const float lbl_806D47E0;
 extern const float lbl_806D47EC;
@@ -167,13 +167,13 @@ void VoiceQueue_Clear(int flag);
 #include "game/ItemSelectChildSprite.h"
 struct TaGhostSource { int character; const char *file; unsigned long size; int unused; };
 extern "C" {
-extern int g_taRandSeed, g_characterId, g_taKartSlot, g_taGhostFrame, TaMode_FrameUpdate_bss_806D139C, TaMode_FrameUpdate_data_806CF198, g_taBoostItemsLeft, g_taItemUseCooldown;
+extern int g_taRandSeed, g_characterId, g_taKartSlot, g_taGhostFrame, g_taGhostHandle, g_taGhostItemUses, g_taBoostItemsLeft, g_taItemUseCooldown;
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern CarObject *g_taGhostCar;
 extern PathManager *g_taPathManager;
-extern void *TaMode_FrameUpdate_bss_806D1390, *TaMode_FrameUpdate_bss_806D1388;
+extern void *g_taGhostFileData, *g_taGhostCursor;
 extern HSD_LObj *g_taShadowLight;
-extern unsigned long TaMode_FrameUpdate_bss_806D138C;
+extern unsigned long g_taGhostFrameCount;
 extern ItemSelectChildSprite *g_taSound;
 extern float TaMode_FrameUpdate_data_806CF19C;
 extern unsigned long g_taIdleSinceHi, g_taIdleSinceLo;

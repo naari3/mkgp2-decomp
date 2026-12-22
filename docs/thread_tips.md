@@ -2603,6 +2603,12 @@ UpdateDisplaySpeed put 612/443/559/427 right, but the speed calculation
 (0.5, 1.6) either keeps 1.6 first (`if (unit != 1) v /= 1.6f; v * 0.5f`,
 text exact) or changes the else branch's schedule (if/else forms), so the
 unit still reads its pool from autodata.
+TaruItem (12-22): Dispatch's reason-3 and reason-0 cases as two static
+helpers above the first function put 0.0/0.087 and 5.0/0.26 first. Locals of
+an inlined helper are laid out after the caller's own blocks, later-declared
+higher: the rebound helper needed `Vec3 sound; Vec3 base; Vec3 velocity;` at
+its top, and the two identical "shatter" cases one shared static helper.
+`x = x + (-0.2f)` loaded the constant first where `x += -0.2f` matches.
 
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
@@ -3558,3 +3564,25 @@ the HEAD compile), not only the function you are looking at.
   the original function order or an inlined helper differs from the
   source. Whoever restores the order of those functions gets the literals
   for free.
+
+## Lane 1 naming pass, 12-22: renames table and header pitfalls
+
+- `tools/extab_user_renames.json` still maps some real source names onto
+  address labels (`"__dt__8WarpZoneFv": "dtor_800A9CC8"`, RTTI records,
+  vtables, `tierTitles$423`). Putting the real name into symbols.txt and
+  dropping the json line keeps main.dol identical in most cases. It did not
+  for the CarBodyDamage RTTI records, `__vt__11clMenuInput` and
+  `teSingleton<clCollPlayer>`'s vtable: with the real name, the link takes
+  another unit's copy. Function-local statics take `scope:local`.
+- Unnamed data in 0x800A0000..0x80140000 units is down to floats, strings,
+  asserts and those vtables (about 200 names landed). Four units carry the
+  `speed_curves.h` table as a global (`g_kartFxSpeedCurves`,
+  `g_itemTickSpeedCurves`, `g_kartFootSpeedCurves`, `g_raceSceneSpeedCurves`)
+  because their code reads later .rodata through it as a base; making those
+  `sSpeedCurves` needs the real objects behind the base first.
+- An inline member function added to a widely included header shifts the
+  `@N` label numbers of every unit that parses it, even if never called, and
+  main.dol changes (clCSSceneAccoladeTA.o via anon_8021BC44Private.h when
+  `KeyGroup::HasCol` moved into a shared `KeyGroup.h`). Header-only type
+  dedups need the same members in every copy, or a full rebuild
+  (`rm -rf build/GNLJ82/src`) to catch this.

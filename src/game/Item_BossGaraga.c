@@ -305,8 +305,8 @@ extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec *a, Vec *b, int
 extern void RaceVoice_OnItemMove(void *pos);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern float Vec3_ToYaw(void *v);
-extern const Vec lbl_80331668;
-extern const Vec lbl_80331674;
+extern const Vec g_bossGaragaHeldOffset;
+extern const Vec g_bossGaragaHeldRotation;
 extern int g_ccClass;
 
 void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
@@ -335,8 +335,8 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->scale = 0.0f;
             self->subStep++;
         case 1:
-            b = lbl_80331674;
-            a = lbl_80331668;
+            b = g_bossGaragaHeldRotation;
+            a = g_bossGaragaHeldOffset;
             Item_RenderHandheldByCharacter(self, &a, &b, 2, 1.6f);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;

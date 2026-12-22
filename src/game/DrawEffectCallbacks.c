@@ -26,11 +26,11 @@ extern int Rand_RangeInt(int lo, int hi);
 extern float FAbs_FloatAsDouble(float x);
 
 /* The three tiers share the TU's data-section base register. */
-Vec DrawEffect_KartDustRing_Update_data_8041A4D0 = { 1.0f, 1.0f, 1.0f };
+Vec g_groundTint1 = { 1.0f, 1.0f, 1.0f };
 
-Vec DrawEffect_ItemHitOriented_Spawn_data_8041A4DC = { 1.0f, 1.0f, 0.9f };
+Vec g_groundTint2 = { 1.0f, 1.0f, 0.9f };
 
-Vec DrawEffect_ItemHitOriented_Spawn_data_8041A4E8 = { 0.65f, 0.55f, 0.25f };
+Vec g_groundTint3 = { 0.65f, 0.55f, 0.25f };
 
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
@@ -201,13 +201,13 @@ void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength)
                 self->flags[3] = 2;
                 switch (ground) {
                 case 1:
-                    Vec3_Copy(&self->offset, &DrawEffect_KartDustRing_Update_data_8041A4D0);
+                    Vec3_Copy(&self->offset, &g_groundTint1);
                     break;
                 case 2:
-                    Vec3_Copy(&self->offset, &DrawEffect_ItemHitOriented_Spawn_data_8041A4DC);
+                    Vec3_Copy(&self->offset, &g_groundTint2);
                     break;
                 case 3:
-                    Vec3_Copy(&self->offset, &DrawEffect_ItemHitOriented_Spawn_data_8041A4E8);
+                    Vec3_Copy(&self->offset, &g_groundTint3);
                     break;
                 }
             }
@@ -338,10 +338,10 @@ void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind)
             }
             switch (type) {
             case 2:
-                Vec3_Copy(&e->offset, &DrawEffect_ItemHitOriented_Spawn_data_8041A4DC);
+                Vec3_Copy(&e->offset, &g_groundTint2);
                 break;
             case 3:
-                Vec3_Copy(&e->offset, &DrawEffect_ItemHitOriented_Spawn_data_8041A4E8);
+                Vec3_Copy(&e->offset, &g_groundTint3);
                 break;
             }
         }
@@ -614,13 +614,13 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         VfxSlot_BindResourceEx(&self->slot, 0x6D, 0);
         switch (self->flags[0]) {
         case 1:
-            Vec3_Copy(&self->slot.color, &DrawEffect_KartDustRing_Update_data_8041A4D0);
+            Vec3_Copy(&self->slot.color, &g_groundTint1);
             break;
         case 2:
-            Vec3_Copy(&self->slot.color, &DrawEffect_ItemHitOriented_Spawn_data_8041A4DC);
+            Vec3_Copy(&self->slot.color, &g_groundTint2);
             break;
         case 3:
-            Vec3_Copy(&self->slot.color, &DrawEffect_ItemHitOriented_Spawn_data_8041A4E8);
+            Vec3_Copy(&self->slot.color, &g_groundTint3);
             break;
         }
         self->slot.visible = 1;
