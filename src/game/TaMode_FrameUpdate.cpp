@@ -139,6 +139,7 @@ static inline void SelectTaRecord(TaRecord *&record, int reversed, int cup)
 }
 
 }
+#include "game/types/clCarObject.h"
 namespace tadtor {
 /* clGameTimeAttack::~clGameTimeAttack (0x800A38F8): deleting destructor of the time-attack mode
  * scene; the time-attack counterpart of ~clGameSingle (ghost kart, ghost
@@ -146,10 +147,6 @@ namespace tadtor {
 
 #include "game/types/Deletable.h"
 
-struct CarObject {
-    virtual void v0();
-    virtual void Destroy(int flag);
-};
 
 #include "game/types/HsdRefObj.h"
 
@@ -161,9 +158,9 @@ extern void *g_weatherSystem;
 static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
 #endif
 #ifdef __MWERKS__
-extern CarObject *g_carObjects[];
+extern clCarObject *g_carObjects[];
 #else /* this namespace sees g_carObjects with another type: a view of the same object */
-static CarObject * *const g_carObjects = (CarObject * *)::g_carObjects;
+static clCarObject * *const g_carObjects = (clCarObject * *)::g_carObjects;
 #endif
 #ifdef __MWERKS__
 extern void *g_itemSelects[];
@@ -176,9 +173,9 @@ extern void *g_taPathManager;
 static void * &g_taPathManager = *(void * *)&::g_taPathManager;
 #endif
 #ifdef __MWERKS__
-extern CarObject *g_taGhostCar;
+extern clCarObject *g_taGhostCar;
 #else /* this namespace sees g_taGhostCar with another type: a view of the same object */
-static CarObject * &g_taGhostCar = *(CarObject * *)&::g_taGhostCar;
+static clCarObject * &g_taGhostCar = *(clCarObject * *)&::g_taGhostCar;
 #endif
 extern void *g_taGhostFileData;
 #ifdef __MWERKS__
@@ -443,9 +440,7 @@ clGameTimeAttack::~clGameTimeAttack()
         tadtor::g_weatherSystem = 0;
     }
     tadtor::SetActiveCamera(0, 0);
-    if (tadtor::g_taGhostCar != 0) {
-        tadtor::g_taGhostCar->Destroy(1);
-    }
+    delete tadtor::g_taGhostCar;
     MemoryManager_Free(tadtor::g_taGhostFileData);
     tadtor::g_taGhostCar = 0;
     tadtor::g_taGhostFileData = 0;
@@ -458,9 +453,7 @@ clGameTimeAttack::~clGameTimeAttack()
     delete jyugemuReverse;
     delete lapBanner;
     delete (PathManager *)tadtor::g_taPathManager;
-    if (tadtor::g_carObjects[0] != 0) {
-        tadtor::g_carObjects[0]->Destroy(1);
-    }
+    delete tadtor::g_carObjects[0];
     if (camera != 0) {
         delete camera;
     }

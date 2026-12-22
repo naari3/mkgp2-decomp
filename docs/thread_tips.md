@@ -3783,6 +3783,22 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   is owned.
 - WarpAutoRun_Init (`scheduling 601`): chained zero stores, a zero local and
   an inline three-float setter are all 8 lines off.
+- TaPassword ShufflePacked (scaled index, same shape as amnet): an indexed
+  `g_taPasswordSwaps[schedule][n][0]` loop, the plain row pointer and a
+  `for` with the pointer in its init are all the same 10 lines off.
+- KartMovement CarMovementInit ctor (`ppc_unroll_instructions_limit 88`):
+  the constructor is `KartMovement_Init` in the target object, so compare
+  under that name (a per-function diff by the mangled name silently skips
+  it). Without the pragma the inner product loop is unrolled twice, not four
+  times (434 lines against 493). Hoisting the row of `a` into four locals,
+  one sum expression, and both together give 444 lines: still not the full
+  expansion.
+- ItemAliasSprite::Draw (`this` in r31): `DrawPrimarySprite(this)` before or
+  after a `self` copy, `this->` everywhere, and the primary draw written out
+  with Draw's own `color` are all the same register permutation (this r29,
+  first colour r31). A parameter takes the lowest saved register here, so
+  the receiver was a local of the original (an inlined loop over sprites is
+  what the mark already models).
 - NamCamFlow NamCam_TickCountdown (volatile reload of `timer`): decrement
   through an inline taking `int &` or `int *`, and post-decrement, are the
   same 90 lines off as the plain form.

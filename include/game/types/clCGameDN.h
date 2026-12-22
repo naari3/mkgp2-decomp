@@ -9,7 +9,7 @@
  * Everything is in clCGameDN.cpp, the per-frame physics, the gameplay state
  * machine and the landing prediction included. */
 
-struct CarObject;
+struct clCarObject;
 struct LakituStart;
 struct CourseEnvironment;
 struct clCamera;
@@ -81,7 +81,7 @@ struct LandingGrid {
 };
 
 struct clCGameDN : clCGame {
-    CarObject *car;
+    struct clCarObject *car;
     LakituStart *lakitu;
     CourseEnvironment *env;
     clCamera *scene;

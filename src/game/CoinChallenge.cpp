@@ -42,11 +42,7 @@ typedef clInputInterface InputPlayer;
 #include "game/types/KartDriver.h"
 #include "game/types/VObj.h"
 #include "game/types/clCamera.h"
-struct CarObject {
-    virtual void Update();
-    virtual ~CarObject();
-    unsigned char pad[0xF9]; unsigned char fd, fe; unsigned char tail[0x19];
-};
+#include "game/types/clCarObject.h"
 #include "game/types/clShadow.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/LakituStart.h"
@@ -285,7 +281,7 @@ clCGameYI::clCGameYI() {
     SetActiveCamera(0,shadow); g_raceCamera=shadow; ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; SoundDriver_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
-    car=(CarObject*)new CICar(&x,&z); car->fd=0; car->fe=0;
+    car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinSeFE=0;
     {KartDriver*r=CarObject_GetRenderObj(car); r->visible_238=1;}
     {KartDriver*r=CarObject_GetRenderObj(car); r->localPlayer=1;}
     SetPlayerCarObject(car);

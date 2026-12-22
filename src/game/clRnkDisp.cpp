@@ -3,8 +3,6 @@
 #include "game/types/clCDispInterface.h"
 extern "C" {
 extern int g_countdownPhase;
-extern const float lbl_806DBF58[2];
-extern const float lbl_806DBF60,lbl_806DBF64,lbl_806DBF68,lbl_806DBF6C,lbl_806DBF70,lbl_806DBF74,lbl_806DBF78;
 #include "game/types/tween_set_order.h"
 void Tween_Set(clFloatCounter *,int,float,float);
 float Tween_GetValue(clFloatCounter *);
@@ -19,20 +17,22 @@ void SpriteHandle_SetPos(int,float,float);
 void SpriteHandle_SetScale(int,float,float);
 void SpriteHandle_SetRot(int,float);
 
-extern const float lbl_806DBF7C;
 void PreloadResource(int);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_Destroy(int);
 }
 #include "game/types/clRnkDisp.h"
+/* Where the rank sits on screen. */
+static const float sRankPos[2] = { 582.5f, 58.5f };
+
 clRnkDisp::clRnkDisp(int layer_)
-    : layer(layer_), state(-1), position(0), offset(lbl_806DBF7C), countdown(0),
-      fade(new clFloatCounter(lbl_806DBF60)), scale(new clFloatCounter(lbl_806DBF60)),
-      rotation(new clFloatCounter(lbl_806DBF60)), alpha(new clIntCounter) {
+    : layer(layer_), state(-1), position(0), offset((-220.0f)), countdown(0),
+      fade(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)),
+      rotation(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
     PreloadResource(0xB23);
-    fade.p->Set(lbl_806DBF7C, lbl_806DBF60, 7);
-    scale.p->Set(lbl_806DBF64, lbl_806DBF64, 1);
-    rotation.p->Set(lbl_806DBF60, lbl_806DBF60, 1);
+    fade.p->Set((-220.0f), 0.0f, 7);
+    scale.p->Set(1.0f, 1.0f, 1);
+    rotation.p->Set(0.0f, 0.0f, 1);
     alpha.p->Set(0, 0, 1);
     ResCtrl res;
     res.resId = 0xB23;
@@ -59,7 +59,7 @@ void clRnkDisp::SetPosition(int newPosition) {
         p = 0;
     }
     if (position != p) {
-        Tween_Set(scale.p, 4, lbl_806DBF64, lbl_806DBF68);
+        Tween_Set(scale.p, 4, 1.0f, 1.2f);
     }
     position = p;
 }
@@ -69,13 +69,13 @@ void clRnkDisp::Update() {
     case 0:
         offset=Tween_GetValue(fade.p);
         fade.p->Step();
-        if(fade.p->Done()) { offset=lbl_806DBF60; state=1; }
+        if(fade.p->Done()) { offset=0.0f; state=1; }
         break;
     case 1:
-        if(g_countdownPhase<=2) { Tween_Set(scale.p,4,lbl_806DBF64,lbl_806DBF68); state=2; }
+        if(g_countdownPhase<=2) { Tween_Set(scale.p,4,1.0f,1.2f); state=2; }
         break;
     case 2:
-        if(scale.p->Done() && lbl_806DBF64==Tween_GetValue(scale.p)) state=3;
+        if(scale.p->Done() && 1.0f==Tween_GetValue(scale.p)) state=3;
         break;
     case 7:
         if(--countdown==0) { state=3; TweenI_Set(alpha.p,0,255,2); }
@@ -83,12 +83,12 @@ void clRnkDisp::Update() {
     case 4:
         if(scale.p->Done()) {
             state=5;
-            Tween_Set(scale.p,15,lbl_806DBF6C,lbl_806DBF70);
-            Tween_Set(rotation.p,1,lbl_806DBF60,lbl_806DBF60);
+            Tween_Set(scale.p,15,1.5f,0.95f);
+            Tween_Set(rotation.p,1,0.0f,0.0f);
         }
         break;
     case 5:
-        if(scale.p->Done()) { state=6; Tween_Set(fade.p,5,lbl_806DBF70,lbl_806DBF74); }
+        if(scale.p->Done()) { state=6; Tween_Set(fade.p,5,0.95f,0.1f); }
         break;
     case 6:
         if(scale.p->Done()) {
@@ -106,8 +106,8 @@ void clRnkDisp::Update() {
         id--;
         if(id<=0) {
             id=0; state=4;
-            Tween_Set(scale.p,15,lbl_806DBF64,lbl_806DBF6C);
-            Tween_Set(rotation.p,15,lbl_806DBF60,lbl_806DBF78);
+            Tween_Set(scale.p,15,1.0f,1.5f);
+            Tween_Set(rotation.p,15,0.0f,6.2744584f);
         }
     }
     int resource;
@@ -115,8 +115,8 @@ void clRnkDisp::Update() {
     resource=position+0xB23;
     if(resource) {
         SpriteHandle_SetCornerAlpha(sprites[1],(unsigned char)TweenI_GetValue(alpha.p));
-        float x=lbl_806DBF58[0]-offset;
-        float y=lbl_806DBF58[1];
+        float x=sRankPos[0]-offset;
+        float y=sRankPos[1];
         active=1;
         float rotationValue=Tween_GetValue(rotation.p);
         float scaleValue=Tween_GetValue(scale.p);
@@ -131,8 +131,8 @@ void clRnkDisp::Update() {
     scale.p->Step(); rotation.p->Step();
     if(scale.p->Done()) {
         float value=Tween_GetValue(scale.p);
-        if(lbl_806DBF68==value) Tween_Set(scale.p,4,lbl_806DBF68,lbl_806DBF64);
-        else if(lbl_806DBF64==value) Tween_Set(scale.p,1,lbl_806DBF64,lbl_806DBF64);
+        if(1.2f==value) Tween_Set(scale.p,4,1.2f,1.0f);
+        else if(1.0f==value) Tween_Set(scale.p,1,1.0f,1.0f);
     }
     alpha.p->Step();
     if(alpha.p->Done()) {

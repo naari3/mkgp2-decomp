@@ -548,28 +548,7 @@ struct KeyTable {
 };
 extern "C" KeyTable g_kanaMarkTables[4];
 
-/* A group of keys that light up together (0x1C). */
-struct KeyGroup {
-    struct {
-        short x;
-        short y;
-        int res;
-    } img[2];
-    struct {
-        short x;
-        short y;
-    } label;
-    int x14;
-    signed char cols[4];
-    bool HasCol(int c) {
-        for (int i = 0; i < 4; i++) {
-            if (cols[i] == c) {
-                return true;
-            }
-        }
-        return false;
-    }
-};
+#include "game/types/KeyGroup.h"
 
 /* 0x154: card name entry keyboard (main flow +0x14). */
 /* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
