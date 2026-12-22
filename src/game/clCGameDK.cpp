@@ -65,7 +65,6 @@ void SetResourceLoadingFlag(int on);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
-void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
@@ -95,7 +94,6 @@ void CObj_DebugVizPathFlush(void *scene);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
-void ItemObjectManager_Render(void);
 void KartItem_RenderPipelinedWithEffects(void *car, int arg);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
@@ -117,7 +115,6 @@ extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
-void ItemObjectManager_Reset(void);
 void MemoryManager_TimedFree(void *p);
 void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
@@ -405,6 +402,7 @@ inline void ShotVec::Zero() { x = y = z = 0.0f; }
 
 #include "game/CGameCoin.hpp"
 #include "game/MiniGame.h"
+#include "game/ItemObjectManager.h"
 
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time

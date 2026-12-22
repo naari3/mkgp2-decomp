@@ -65,6 +65,7 @@ extern "C" {
 #include "game/KartItem.h"
 #include "game/RankLog.h"
 #include "game/ItemTables.h"
+#include "game/ItemObjectManager.h"
 
 extern "C" {
 
@@ -176,7 +177,6 @@ void DMAChannelManager_Init(void);
 int HeapStats_DumpForTag(const char *tag, int prev);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
-void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
@@ -271,7 +271,6 @@ void LapBannerScene_UpdateAndDriveAnim(void *banner);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void CObj_GetEyePosition(void *scene, Vec *v);
 void CObj_GetInterest(void *scene, Vec *v);
-void ItemObjectManager_Update(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec a, Vec b);
 #else
@@ -336,7 +335,6 @@ void Subsystem36c_DispatchPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
 void CollisionMgr_Render(void *p);
 void SoundDirection_DebugDraw(void);
-void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
 void KartItem_RenderPipelinedWithEffects(void *car, int flag);
 void CoinRows_DrawTimed(void);
@@ -358,7 +356,6 @@ void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
-void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);

@@ -1,6 +1,7 @@
 #include "game/DrawEffectAccess.h"
 #include "game/types/CameraView.h"
 #include "game/VfxSlot.h"
+#include "game/ItemObjectManager.h"
 
 extern CameraView g_drawEffectCamera;
 
@@ -47,7 +48,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float
 #endif
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);

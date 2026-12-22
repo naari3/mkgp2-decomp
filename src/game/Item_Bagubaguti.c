@@ -2,6 +2,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
+#include "game/ItemObjectManager.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
@@ -32,7 +33,6 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {

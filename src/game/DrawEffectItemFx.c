@@ -175,7 +175,6 @@ extern double atan2(double, double);
 int Rand_RangeInt(int, int);
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
@@ -198,6 +197,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float
 /* The item a flash tracks. */
 #include "game/types/HitItem.h"
 #include "game/VfxSlot.h"
+#include "game/ItemObjectManager.h"
 
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
@@ -330,7 +330,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float
 #endif
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);

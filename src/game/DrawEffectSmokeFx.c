@@ -5,6 +5,7 @@
 #include "game/types/ChildOffsets.h"
 #include "game/types/DustCurve.h"
 #include "game/VfxSlot.h"
+#include "game/ItemObjectManager.h"
 
 
 
@@ -152,7 +153,6 @@ typedef struct WheelWork {
 } WheelWork;
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }

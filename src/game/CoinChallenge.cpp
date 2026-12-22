@@ -133,7 +133,6 @@ void *SetActiveCamera(int a, void *cam);
 void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
 void CoinSystem_Shutdown(void);
-void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void RankingTable_Init(void *ctx);
@@ -204,6 +203,7 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/FlowScene.h"
 #include "game/KartItem.h"
 #include "game/StrPcbDevice.h"
+#include "game/ItemObjectManager.h"
 extern "C" {
 void PreloadResource(int res);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
