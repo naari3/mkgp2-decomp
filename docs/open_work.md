@@ -95,7 +95,7 @@ byte-offset accesses and unit names are essentially done.
 | `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
 | Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
 | Units reordered after compiling (text / data) | 8 (222 functions, 97 data) | `tools/text_order.json`, `tools/data_order.json` |
-| Units with a declared extab order | 7 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22; clCGameDK and clCGameMR solved the same day (inline coin classes of CGameCoin.hpp, docs/thread_tips.md); clItemBoxManager solved with the real std::list (docs/thread_tips.md, "std::list in clItemBoxManager") |
+| Units with a declared extab order | 6 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22; clCGameDK and clCGameMR solved the same day (inline coin classes of CGameCoin.hpp, docs/thread_tips.md); clItemBoxManager solved with the real std::list (docs/thread_tips.md, "std::list in clItemBoxManager") |
 | Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
 | Units still NonMatching | 0 | |
 | Data-only units | 92 | autodata pieces; they go away as their users own their data |
@@ -1628,6 +1628,17 @@ Tried without result this round:
     ~ChildVectorBase (and ~ChildVectorData) instead. Probably the real type
     is std::vector<MatrixChild *> (three layers) and the MSL vector
     constructor's exception handling is what is missing.
+    SOLVED (12-22, n3): the child list and the 32 buckets are real
+    `std::vector`s; every function and the extab order then come out as in
+    the target with no order entry, TaskBucket_Init.c (the vector's default
+    constructor) and the autodata "pool tail" (the strings of the
+    vector's insert) are part of the unit. ELF_gen.c 819 was never about
+    dropped entries: MWLD refuses an extabindex that is not in address
+    order, and the compiler writes it in generation order, where the
+    header-section ~clMapAnimBase sits between main-file functions.
+    tools/reorder_extab.py now puts the index of an undeclared unit in
+    address order (extab untouched). docs/thread_tips.md, "ELF_gen.c 819
+    is an unsorted extabindex".
   - StrPcb_Lifetime_nm1: SOLVED (12-02) with ~StrPcbBuffer defined in a
     header included after StrPcb_Shutdown and -sym on. Same for
     clFlowCourse (fn_801D1684). A function whose extab entry is earlier than

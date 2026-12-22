@@ -3646,10 +3646,8 @@ extern "C" const void *const lbl_803EEC78[13] = {
 };
 
 // -inline deferred: functions are emitted in reverse source order.
-clMapAnimBase::~clMapAnimBase() {}
-
 clMapAnim::~clMapAnim() {
-    for (MatrixChild **it = children.start; it != children.End(); ++it)
+    for (std::vector<MatrixChild *>::iterator it = children.begin(); it != children.end(); ++it)
         delete *it;
 
 }
@@ -3736,9 +3734,9 @@ void clMapAnim::Update() {
 }
 
 void clMapAnim::Draw() {
-    if (this->children.count != 0) {
+    if (!this->children.empty()) {
         HSD_JObjClearFlagsAll(this->joint, 0x10);
-        for (MatrixChild **it = this->children.start; it != this->children.End(); ++it)
+        for (std::vector<MatrixChild *>::iterator it = this->children.begin(); it != this->children.end(); ++it)
             HSD_JObjDispAll((*it)->joint, 0, 7, 0);
         HSD_JObjSetFlagsAll(this->joint, 0x10);
     }
@@ -3794,46 +3792,16 @@ void clMapAnim::Seek(int frame) {
     SeekTrack(GetTrack(this->tracks, 8), &this->state[8], frame);
 }
 
+clMapAnimManager::clMapAnimManager() {}
+
+clMapAnimManager::~clMapAnimManager() {
+    for (int i = 0; i < 32; i++) {
+        for (TaskBucket::iterator it = buckets[i].begin(); it != buckets[i].end(); ++it) delete *it;
+        buckets[i].clear();
+    }
+}
 extern "C" {
-static void AddTracks(TaskBucket *self, const TrackGroup *entry, int group, void *model);
-static void AddAnimated(TaskBucket *self, const char **animated, int group, void *model);
-void *clMapAnimManager_Ctor(TaskBucket *self) {
-    __construct_array(self, (void *)TaskBucket_Init, (void *)TaskBucket_Dtor, 12, 32);
-    return self;
-}
-
-void *TaskBucket_Dtor(TaskBucket *self, short destroy) {
-    if (self) {
-        if (self) {
-            if (self) {
-                if (self->start) MemoryManager_TimedFree(self->start);
-            }
-        }
-        if (destroy > 0) MemoryManager_TimedFree(self);
-    }
-    return self;
-}
-
-void *clMapAnimManager_Dtor(TaskBucket *self, short destroy) {
-    TaskBucket *bucket;
-    int i;
-    clMapAnimBase **it;
-    if (self) {
-        i = 0;
-        bucket = self;
-        do {
-            for (it = bucket->start; it != bucket->End(); ++it) delete *it;
-            bucket->count = 0;
-            ++bucket;
-            ++i;
-        } while (i < 32);
-        __destroy_arr(self, (void *)TaskBucket_Dtor, 12, 32);
-        if (destroy > 0) MemoryManager_TimedFree(self);
-    }
-    return self;
-}
-
-int MapAnim_LoadCupGroup(TaskBucket *self, const char *name, int group, void *model) {
+int MapAnim_LoadCupGroup(clMapAnimManager *self, const char *name, int group, void *model) {
     const TrackGroup *groups;
     switch (g_cupId) {
     case 7: case 15: groups = (const TrackGroup *)kMapAnimGroups_YIA; break;
@@ -3844,7 +3812,10 @@ int MapAnim_LoadCupGroup(TaskBucket *self, const char *name, int group, void *mo
     return MapAnim_LoadGroup(self, name, group, model, groups);
 }
 
-int MapAnim_LoadGroup(TaskBucket *self, const char *name, int group, void *model,
+static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, void *model);
+static void AddAnimated(clMapAnimManager *self, const char **animated, int group, void *model);
+
+int MapAnim_LoadGroup(clMapAnimManager *self, const char *name, int group, void *model,
                 const TrackGroup *groups) {
     if (!name) return 0;
     if (!model) return 0;
@@ -3864,7 +3835,7 @@ int MapAnim_LoadGroup(TaskBucket *self, const char *name, int group, void *model
     return 0;
 }
 
-static void AddTracks(TaskBucket *self, const TrackGroup *entry, int group, void *model) {
+static void AddTracks(clMapAnimManager *self, const TrackGroup *entry, int group, void *model) {
     const TrackBinding *cursor;
     const TrackBinding *first;
     first = entry->tracks;
@@ -3877,17 +3848,17 @@ static void AddTracks(TaskBucket *self, const TrackGroup *entry, int group, void
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, cursor->tracks);
-        Append(&self[group], task);
+        self->buckets[group].push_back(task);
     }
 }
 
-void MapAnim_AddInstances(TaskBucket *self, const ChildBinding *binding, int group, void *model) {
+void MapAnim_AddInstances(clMapAnimManager *self, const ChildBinding *binding, int group, void *model) {
     clMapAnim *owner;
     const char **name;
     const ChildBinding *cursor;
     TaskBucket *bucket;
     if (!binding) return;
-    bucket = &self[group];
+    bucket = &self->buckets[group];
     cursor = binding;
     for (; cursor->name; ++cursor) {
         HSD_JObj *joint = ResolveJointByName(model, cursor->name);
@@ -3896,7 +3867,7 @@ void MapAnim_AddInstances(TaskBucket *self, const ChildBinding *binding, int gro
             continue;
         }
         clMapAnim *task = new clMapAnim(joint, (const TrackSet *)kTrk_None);
-        Append(bucket, task);
+        bucket->push_back(task);
         for (name = cursor->children; *name; ++name) {
             HSD_JObj *child = ResolveJointByName(model, *name);
             if (!child) {
@@ -3905,12 +3876,12 @@ void MapAnim_AddInstances(TaskBucket *self, const ChildBinding *binding, int gro
             }
             owner = task;
             MatrixChild *entry = new MatrixChild(owner->joint, child);
-            AppendChild(&owner->children, entry);
+            owner->children.push_back(entry);
         }
     }
 }
 
-static void AddAnimated(TaskBucket *self, const char **animated, int group, void *model) {
+static void AddAnimated(clMapAnimManager *self, const char **animated, int group, void *model) {
     const char **cursor;
     if (!animated) return;
     cursor = animated;
@@ -3921,43 +3892,43 @@ static void AddAnimated(TaskBucket *self, const char **animated, int group, void
             continue;
         }
         clMapAnimHSD *task = new clMapAnimHSD(joint);
-        TaskBucket *bucket = &self[group];
-        Append(bucket, task);
+        TaskBucket *bucket = &self->buckets[group];
+        bucket->push_back(task);
     }
 }
 }
 
 /* clMapAnimManager's group walkers (were TaskBuckets.cpp; generated first,
  * so defined last under -inline deferred). */
-extern "C" {
-void Update__16clMapAnimManagerFv(TaskBucket *self) {
-    clMapAnimBase **it;
-    TaskBucket *bucket = self;
+void clMapAnimManager::Update() {
+    TaskBucket::iterator it;
+    TaskBucket *bucket = buckets;
     int i = 0;
     do {
-        if (bucket->count != 0) {
-            for (it = bucket->start; it != bucket->End(); ++it) (*it)->Update();
+        if (!bucket->empty()) {
+            for (it = bucket->begin(); it != bucket->end(); ++it) (*it)->Update();
         }
         ++i;
         ++bucket;
     } while (i < 32);
 }
-int TaskBucket_UpdateGroup(TaskBucket *self, int group) {
-    TaskBucket *bucket = &self[group];
-    if (bucket->count == 0) return 0;
-    for (clMapAnimBase **it = bucket->start; it != bucket->End(); ++it) (*it)->Update();
+extern "C" {
+int TaskBucket_UpdateGroup(clMapAnimManager *self, int group) {
+    TaskBucket *bucket = &self->buckets[group];
+    if (bucket->empty()) return 0;
+    for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) (*it)->Update();
     return 1;
 }
-void TaskBucket_DrawGroup(TaskBucket *self, int group) {
-    TaskBucket *bucket = &self[group];
-    if (bucket->count != 0) {
-        for (clMapAnimBase **it = bucket->start; it != bucket->End(); ++it) (*it)->Draw();
+void TaskBucket_DrawGroup(clMapAnimManager *self, int group) {
+    TaskBucket *bucket = &self->buckets[group];
+    if (!bucket->empty()) {
+        for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) (*it)->Draw();
     }
 }
-void TaskBucket_SeekMapAnims(TaskBucket *self, int group, int value) {
-    if (group < 0 || (unsigned int)group >= self[group].count) return;
-    TaskBucket *bucket = &self[group];
-    for (clMapAnimBase **it = bucket->start; it != bucket->End(); ++it) {
+void TaskBucket_SeekMapAnims(clMapAnimManager *self, int group, int value) {
+    if (group < 0 || (unsigned int)group >= self->buckets[group].size()) return;
+    TaskBucket *bucket = &self->buckets[group];
+    for (TaskBucket::iterator it = bucket->begin(); it != bucket->end(); ++it) {
         clMapAnim *p = dynamic_cast<clMapAnim *>(*it);
         if (p) p->Seek(value);
     }

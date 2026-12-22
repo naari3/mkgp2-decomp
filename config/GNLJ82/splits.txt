@@ -4106,20 +4106,14 @@ game/autodata/sdata2_806DBDD8.c:
 game/MapAnim.cpp:
 	extab       start:0x8001CEE4 end:0x8001CF90
 	extabindex  start:0x8002AFD4 end:0x8002B094
-	.text       start:0x8023FE74 end:0x80241C08
-	.rodata     start:0x803E5D38 end:0x803EEE68
+	.text       start:0x8023FE74 end:0x80241C1C
+	.rodata     start:0x803E5D38 end:0x803EEF00
 	.data       start:0x804EE680 end:0x804EE6D8
 	.sdata      start:0x806D07D0 end:0x806D07E8
 	.sdata2     start:0x806DBDF8 end:0x806DBE00
 
 game/autodata/sdata2_806DBE00.c:
 	.sdata2     start:0x806DBE00 end:0x806DBE60
-
-game/autodata/rodata_803EEE68.c:
-	.rodata     start:0x803EEE68 end:0x803EEF00
-
-game/TaskBucket_Init.c:
-	.text       start:0x80241C08 end:0x80241C1C
 
 game/CardCreditFlow.cpp:
 	extab       start:0x8001CF90 end:0x8001D09C
