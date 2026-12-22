@@ -124,7 +124,7 @@ typedef struct KartMovement {
     /* +0x2F0 */ float mueScale;     /* mean terrain slip factor */
     /* +0x2F4 */ float spdScale;     /* mean terrain traction factor */
     /* +0x2F8 */ float gripScale;
-    /* +0x2FC */ unsigned char jumpBoost; /* car.cpp sets it on a takeoff with the boost armed and clears it on a hit; PhysicsStep then adds config->boostExtraSpeed */
+    /* +0x2FC */ unsigned char jumpBoost; /* car.cpp sets it when landed goes to 1 with the boost armed and clears it on a hit; PhysicsStep then adds config->boostExtraSpeed */
     /* +0x2FD */ unsigned char unk2FD;
     /* +0x2FE */ unsigned char atTargetSpeed;
     /* +0x300 */ float scale;
