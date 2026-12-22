@@ -2,6 +2,7 @@
  * .text 0x801C3470..0x801C53A0, .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4.
  * The original source was one C++ TU; functions use CSE'd pool bases into the
  * .data/.rodata of this TU, so they have to live together. */
+#include "game/Rumble.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
 
@@ -100,7 +101,6 @@ extern int g_gameMode;
 extern PlayerData g_playerData;
 extern void *GetInputManager(void);
 extern void InputMgr_GetPlayer(void *mgr, int idx);
-extern void SetRumbleMode(int a, int b, int c);
 extern void SetKartVariant(int v);
 extern void PlayCourseNameVoice(int chara);
 extern void FlowTimer_Set(float b);
@@ -118,7 +118,6 @@ extern unsigned char IsCardValid(void);
 extern void TexMgr_Apply(void *self);
 extern void InitBGM(void);
 extern void SetupBgSprites(int);
-extern void InitRumbleController(int);
 }
 
 #include "game/types/InputState.h"
@@ -168,7 +167,6 @@ struct CharaJoint {
 
 extern "C" {
 extern signed char g_flowHintFade, g_flowHintVariant;
-void RumbleUpdate();
 void* FileLoader_Open(const char*);
 const char** GetKartModelNameEntry(int, int);
 int FlowCaption_Open(int, unsigned char, short);
@@ -180,7 +178,6 @@ void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 int Sprite_AdvanceAnim(Sprite*, float);
 int SpriteAnim_SetFlag(Sprite*, unsigned char);
-void SetRumbleOutput(unsigned int, unsigned char);
 int FlowCaption_SetValue(short);
 void PlaySelectChangeSE();
 int SpriteAnim_IsPlaying2(Sprite*);
@@ -222,7 +219,6 @@ static inline CharaMatrix* CharaJointMatrix(CharaJoint* joint)
  * rightArrow and stats[3]. */
 
 extern "C" {
-extern void DestroyRumbleController(void);
 extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
 extern void ReleaseResource(int id);

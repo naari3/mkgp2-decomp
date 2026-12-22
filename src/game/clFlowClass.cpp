@@ -1,4 +1,5 @@
 /* clFlowClass: deferred original unit, definitions follow reverse text order. */
+#include "game/Rumble.h"
 #include "game/types/size_t.h"
 #include "game/types/clFlowClass.h"
 #include "game/types/clInputInterface.h"
@@ -12,16 +13,13 @@ extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
 extern InputState *g_pInputState;
 extern signed char g_flowHintFade,g_flowHintVariant;
-void RumbleUpdate();
 unsigned char Sprite_AdvanceAnim(Sprite*,float);
 void Sprite_SetupAnim(Sprite*,int,int,int);
 void SpriteAnim_SetFlag(Sprite*,int);
 void Sprite_Destroy(Sprite*,short);
 void FlowTimer_Set(float);
-void SetRumbleOutput(int,int);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void*,int);
-void SetRumbleMode(int,int,int);
 void FlowGuide_SetText(int);
 void FlowModeBanner_SetAnim(int);
 void PlaySelectChangeSE();
@@ -45,7 +43,6 @@ extern "C" {
 extern InputState *g_pInputState;
 extern int g_gameMode;
 void InitBGM(void);
-void InitRumbleController(int arg);
 void PreloadResource(int id);
 void FlowTimer_Set(float level);
 void SetSyncTarget(int target);
@@ -128,7 +125,6 @@ extern void FlowTimer_Set(float level);
 extern unsigned char *SyncSlot_GetRecv(void);
 
 extern void ReleaseResource(int id);
-extern void DestroyRumbleController(void);
 extern void SpriteSystem_ReleaseResources(void);
 extern void EndScreenFade(int arg);
 

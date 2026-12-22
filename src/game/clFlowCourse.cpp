@@ -1,4 +1,5 @@
 #ifdef __MWERKS__
+#include "game/Rumble.h"
 #include "libc/stddef.h"
 #else
 #include <stddef.h>
@@ -182,7 +183,6 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-void RumbleUpdate();
 #ifdef __MWERKS__
 void CourseRows_SetState(clFlowCourse *, int, int);
 void CourseRows_Advance(clFlowCourse *, int);
@@ -221,13 +221,11 @@ void ResCtrl_Clear(ResCtrl *);
 static inline void ResCtrl_Clear(ResCtrl * a0) { ((void (*)(ResCtrl *))&course_sel::ResCtrl_Clear)(a0); }
 #endif
 short GetCourseShortIdByCupAndMirror(int, int);
-void SetRumbleOutput(int, int);
 void PlaySelectChangeSE();
 void PlayDecideSE();
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 void FlowTimer_Set(float);
-void SetRumbleMode(int, int, int);
 CourseSelectEntry *GetCourseSelectEntry(int);
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
@@ -321,7 +319,6 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
 extern int g_syncCupId;
-void DestroyRumbleController();
 void FlowTimer_Set(float);
 void SetReverseRoundFlag(int);
 void FlowGuide_Close();
@@ -341,7 +338,6 @@ short GetCourseShortIdByCupAndMirror(int, int);
 int FlowGuide_Open(int);
 void InitBGM();
 int SetupBgSprites(unsigned char);
-void InitRumbleController(int);
 }
 
 static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {

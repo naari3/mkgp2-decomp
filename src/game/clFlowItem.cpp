@@ -15,6 +15,7 @@
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
+#include "game/Rumble.h"
 #include "game/types/size_t.h"
 #ifdef __MWERKS__
 #include "libc/stddef.h"
@@ -410,11 +411,6 @@ extern void ItemDisplay_Destroy(void);
 extern void clTimerDisp_Draw(clTimerDisp *wnd);
 extern void clTimerDisp_dtor(clTimerDisp *wnd, int flag);
 extern void SpriteHandle_ResetAll(void);
-extern void DestroyRumbleController(void);
-extern void SetRumbleOutput(int a, int b);
-extern void SetRumbleMode(int a, int b, int c);
-extern void RumbleUpdate(void);
-extern void InitRumbleController(int mode);
 extern void SetSyncTarget(int id);
 }
 

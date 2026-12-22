@@ -1,3 +1,4 @@
+#include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clFlowTaPlease.h"
 
@@ -18,7 +19,6 @@ void SpriteAnim_Preload(Sprite *);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *,float,float);
 void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *,float,float);
 float Course_GetRecordCursorX(int,int);
-void InitRumbleController(int);
 }
 inline C8Input *C8GetInput() { return SINGLETON_INSTANCE(g_pInputState); }
 inline C8ParamSprite::C8ParamSprite(int resource,int mode) {
@@ -40,7 +40,6 @@ void SpritePairOwner_Draw(void *);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
-void DestroyRumbleController();
 void PcbSlot_ResetScratchAreas();
 void CommBroadcast_ClearTable();
 }
@@ -345,11 +344,9 @@ clFlowTaPlease::~clFlowTaPlease() {
 }
 
 extern "C" {
-void RumbleUpdate();
 void SpriteAnim_Sample(void *, int, float *);
 void Sprite_AdvanceAnim(void *, float);
 void SpritePairOwner_Tick(void *);
-void SetRumbleOutput(int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();

@@ -15,6 +15,7 @@ extern unsigned char g_allCupsComplete[1];
  *
  * Keep fragment order equal to target extab/extabindex and .text order.
  */
+#include "game/Rumble.h"
 #include "game/types/InputState.h"
 
 #include "game/types/Sprite.h"
@@ -51,7 +52,6 @@ extern "C" {
 extern CupName g_cupNames[];
 extern InputState *g_pInputState;
 extern int g_roundIndex;
-void DestroyRumbleController(void);
 void FlowTimer_Set(float);
 void Sprite_Destroy(void *, int);
 void ReleaseResource(int);
@@ -131,7 +131,6 @@ CupName g_cupNames[9] = {
 };
 
 extern void InitBGM(void);
-extern void InitRumbleController(int);
 extern unsigned char IsCardValid(void);
 extern void PCBComm_PackAndTriggerCardSnapshot(void);
 extern void PreloadResource(int);
@@ -154,13 +153,10 @@ static inline InputState *input_state(void) {
 extern int CupTile_StateChange(clFlowCup *self, int idx, int mode);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
-extern void RumbleUpdate(void);
 extern void SetCourseParams(int course, int a, int b, int c);
-extern void SetRumbleMode(int a, int b, int c);
 extern unsigned char Sprite_AdvanceAnim(Sprite *spr, float step);
 extern void Sprite_SetAnimParam(Sprite *spr, int a, int b);
 extern void Sprite_SetupAnim(Sprite *spr, int id, int loop, int c);
-extern void SetRumbleOutput(int a, int b);
 extern void SpriteAnim_SetFlag(Sprite *spr, int v);
 extern void SpriteAnim_Preload(Sprite *spr);
 extern void PlayDecideSE(void);

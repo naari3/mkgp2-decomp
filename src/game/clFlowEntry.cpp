@@ -3,6 +3,7 @@
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.
  */
+#include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/ChoicePanel.h"
@@ -15,23 +16,23 @@ extern "C" {
 int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
 extern const float lbl_806D9968, lbl_806D996C, lbl_806D9978, lbl_806D997C;
 extern int g_gameMode, g_localPcbRole;
-void RumbleUpdate(); void card_cleaning_state_machine(); int CountPeersWithRole(int);
+void card_cleaning_state_machine(); int CountPeersWithRole(int);
 
 float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 void Sprite_SetAnimTime(void *, float); void Sprite_AdvanceAnim(void *, float);
 void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
 void ChoicePanel_dtor(ChoicePanel *, int); void ChoicePanel_Choose(ChoicePanel *, int, int);
-void ChoicePanel_Close(ChoicePanel *); void SetRumbleMode(int, int, int);
+void ChoicePanel_Close(ChoicePanel *);
 void ChoicePanel_Update(ChoicePanel *, int, int); int clFlowEntry_Poll(clFlowEntry *);
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern const float lbl_806D9960, lbl_806D9964, lbl_806D9970, lbl_806D9974, lbl_806D9980;
-int CountPeersWithRole(int); void InitRumbleController(int);
+int CountPeersWithRole(int);
 unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
 void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
-void card_send_cleaning_cmd_init(); void SetRumbleOutput(int,int); void DestroyRumbleController();
+void card_send_cleaning_cmd_init();
 void Sprite_Destroy(void *, int);
 void SpriteAnim_Draw(void *); void ChoicePanel_Draw(void *);
 }
@@ -185,7 +186,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 void SetTimerModeEnabled(int enable);
 void SetLocalPcbRole(int role);
-void SetRumbleMode(int a, int b, int c);
 }
 
 /* Update calls this and does not inline it: the unit is built with

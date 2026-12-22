@@ -1,3 +1,4 @@
+#include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/PrintErrorCaption.h"
@@ -112,7 +113,6 @@ struct SetupName {
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
 extern const int g_cardFadeFrames;
-void SetRumbleOutput(int, int);
 }
 static inline void SetInput(unsigned char enabled) {
     InputState *in = GetInput();

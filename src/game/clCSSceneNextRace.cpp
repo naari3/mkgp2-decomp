@@ -10,6 +10,7 @@
  * is why the label strings follow "clCSPartsYNWindow" in `.rodata` and the
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
  */
+#include "game/Rumble.h"
 #include "game/types/clSceneInterface.h"
 #include "game/CSParts.h"
 #include "game/DemoKartScene.h"
@@ -30,7 +31,6 @@ unsigned char clCSPartsYNWindow_TickTimer(void *);
 void clCSPartsYNWindow_SetCursor(void *, int);
 int clCSPartsYNWindow_GetCursor(void *);
 void clCSPartsYNWindow_StartSlotAnim(void *, int);
-void SetRumbleMode(int, int, int);
 void TitleStats_ResetRaceStagingState(void *);
 void RankLog_OnRoundComplete(void *);
 int isJapanese();
@@ -196,7 +196,7 @@ struct clCSSceneNextRace : clSceneInterface {
 };
 extern "C" {
 void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
-void SpriteHandle_ResetAll(); void DestroyRumbleController();
+void SpriteHandle_ResetAll();
 }
 extern "C" {
 unsigned char ServiceEnable_Get(void);
@@ -207,7 +207,6 @@ int CupRoundTable_GetCourse(void *p, int a, int b);
 int CupRoundTable_GetVariant(void *p, int a, int b);
 int CardReward_Pick(int a, int b);
 void CupRoundTable_Destroy(void);
-void InitRumbleController(int on);
 }
 
 extern "C" clCSSceneNextRace *clCSSceneNextRace_Create() { return new clCSSceneNextRace; }

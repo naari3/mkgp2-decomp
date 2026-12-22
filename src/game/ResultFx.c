@@ -11,6 +11,7 @@ extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288,
  */
 C_REGION_END
 #pragma cplusplus on
+#include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 
 typedef float Mtx[3][4];
@@ -63,7 +64,6 @@ extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 extern void SpriteHandle_RecomputeCull(int h);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *, int);
-extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern const float g_pedalPromptX, g_pedalPromptY;

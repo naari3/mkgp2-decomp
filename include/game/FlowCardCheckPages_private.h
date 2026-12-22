@@ -1,5 +1,7 @@
 #ifndef GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
 #define GAME_FLOW_CARD_CHECK_PAGES_PRIVATE_H
+
+#include "game/Rumble.h"
 #include "game/types/size_t.h"
 /* Private layouts and declarations shared by the scene-update and page TUs. */
 
@@ -34,8 +36,6 @@ int ItemUnlock_Get(int group, int slot);
 void SpriteAnim_SetFlag(Sprite *s, int flag);
 const char *Item_GetLocalizedName(int item);
 const char *Item_GetLocalizedVariantText(int item, int kind);
-void SetRumbleOutput(int a, int b);
-void SetRumbleMode(int a, int b, int c);
 void UiSE_SelectChange(void);
 void UiSE_Decide2(void);
 void UiSE_CursorMove(void);
@@ -57,7 +57,6 @@ void InitBGM(void);
 void SetupBgSprites(int on);
 void FlowGuide_Open(int id);
 void FlowGuide_SetText(int id);
-void InitRumbleController(int on);
 void SpriteAnim_Draw(Sprite *s);
 void Sprite_SetAnimTime(Sprite *s, float t);
 int Sprite_AdvanceAnim(Sprite *s, float dt);

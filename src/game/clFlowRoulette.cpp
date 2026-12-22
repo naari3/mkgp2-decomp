@@ -11,6 +11,7 @@
    defined below in reverse address order. The weak FlowChildOwner dtor
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
+#include "game/Rumble.h"
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
@@ -83,14 +84,9 @@ const char *Item_GetLocalizedAsset(int, int);
 int Item_GetIconSprite(int, unsigned char *);
 int Item_GetOverlayIcon(int);
 int Item_GetTier(int);
-int InitRumbleController(unsigned char);
-void SetRumbleMode(int, int, int);
-void RumbleUpdate(void);
 void UI_PlaySeDecide(void);
 void UI_PlaySeClSound4D();
 void UI_PlaySeToggle(int);
-void SetRumbleOutput(int, int);
-void DestroyRumbleController();
 unsigned char FlowTimer_Set(float);
 void FlowTimer_UpdateDigits(void);
 void SpriteHandle_ResetAll();

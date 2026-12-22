@@ -1,6 +1,8 @@
 #ifndef GAME_SCENE_8016234C_PRIVATE_H
 #define GAME_SCENE_8016234C_PRIVATE_H
 
+#include "game/Rumble.h"
+
 #include "game/misc3d/Draw2D.h"
 
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
@@ -28,8 +30,6 @@ ItemTransform162 *ItemClass_GetColor(int);
 int Item_GetIconSprite(int, int);
 int GetTextureByIdAndLang(int, int);
 const char *Item_GetLocalizedName(int);
-void SetRumbleOutput(int, int);
-void RumbleUpdate();
 }
 
 #endif
