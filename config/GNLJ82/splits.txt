@@ -3981,7 +3981,7 @@ game/clDNStartCamera.cpp:
 	.sdata2     start:0x806DB4E0 end:0x806DB500
 
 game/autodata/sdata2_806DB500.c:
-	.sdata2     start:0x806DB500 end:0x806DB680
+	.sdata2     start:0x806DB500 end:0x806DB5E0
 
 game/clDNStartDino.cpp:
 	extab       start:0x8001BD48 end:0x8001BE64
@@ -4011,6 +4011,7 @@ game/EnmyFaceEffect.cpp:
 	.bss        start:0x80679CE0 end:0x80679DE8
 	.sdata      start:0x806D0620 end:0x806D0630
 	.sbss       start:0x806D1A80 end:0x806D1A88
+	.sdata2     start:0x806DB5E0 end:0x806DB680
 
 game/FaceIcon_Reset.c:
 	.text       start:0x802300C8 end:0x802300CC
