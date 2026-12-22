@@ -172,8 +172,10 @@ void __dt__11clJobRunnerFv(void *, int);
 /* The flow scenes (each defined in its own unit), seen here only to be
  * created; the constructors are in those units. */
 /* The flow scenes this file creates. clFlowGpPlease is still a size-only
- * stand-in: it holds a std::list and this unit is not built with the MSL
- * C++ headers. */
+ * stand-in: it holds a std::list, and with <list> (MSL C++ headers) this
+ * unit emits std::sqrtf's weak _half/_three statics. clFlow links before
+ * every other unit that has them, so its copy would be the one kept, while
+ * the target keeps them behind it (tried 12-22: .sdata2 16 bytes long). */
 #include "game/types/clFlowTitle.h"
 #include "game/types/clFlowEntry.h"
 #include "game/types/clFlowFigure.h"

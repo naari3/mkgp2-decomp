@@ -2795,6 +2795,13 @@ from the card units and the singleton pointers. BootDispatcher.cpp owns its
 .bss and .sbss since 12-22 (VBlank.c merged into it); left there:
 0x806D0FC8..0x806D0FE0 (the boot text console, used by BootDispatcher only
 but linked behind CObjLineBuffer's data, so another unit defines it).
+Also done 12-22: PathManager, PathCursor, TornadoEffect, LObjList,
+texPalette, OSAlloc_Game. Four pointers below 0x806D1140 have no owner yet
+(lbl_806D1050, g_shadowAreaMgr, g_pInputState, g_specialFaceMesh): each is
+an 8-byte unit of its own, and none of the units whose text lies between
+the .sbss neighbours uses it, so the defining unit only holds the pointer
+(`python3 -I tools/zero_data_survey.py` shows the users; the candidates are
+the units between the neighbouring .sbss owners in text order).
 Open, by .sbss range: 0x806D1320..0x806D1898 (Rand, RaceScene_RenderPass,
 TaMode_FrameUpdate, RankLog and on), 0x806D18A0 and up; by .bss:
 0x805D2B10..0x80618C68 and the smaller ranges behind it. One unit per
