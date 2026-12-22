@@ -92,6 +92,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
+extern unsigned int TornadoEffect_bss_806D10A8;
 extern void *g_drawManager;
 extern void DrawEffect_SetByte104(void *fx, int on);
 extern void DrawEffect_SetFloat108Avg(void *fx, float l, float r);
@@ -171,7 +172,6 @@ static inline void TE_MtxMulNested(TEMtx *a, const TEMtx *b, float *t)
     TE_MtxMul(a, b, t);
 }
 
-extern unsigned int TornadoEffect_bss_806D10A8;
 
 static inline void TE_SetVisualState(TornadoEffect *e, int r, int flag)
 {
@@ -1194,3 +1194,8 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, 
 }
 #pragma exceptions reset
 #pragma cplusplus reset
+
+/* .sbss 0x806D10A8..0x806D10B0, last definition first (C unit). The draw
+ * manager pointer stands in this file's data, 4 bytes behind the counter. */
+void *g_drawManager;
+unsigned int TornadoEffect_bss_806D10A8;

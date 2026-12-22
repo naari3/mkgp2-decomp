@@ -13,7 +13,7 @@
 
 extern "C" {
 extern int g_texPaletteHeap;
-extern unsigned int g_texPaletteTotalLoadedSize;
+unsigned int g_texPaletteTotalLoadedSize;
 extern int __OSCurrHeap;
 /* 1: palette files are compressed */
 extern const unsigned char g_texPaletteCompressed;

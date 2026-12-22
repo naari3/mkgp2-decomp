@@ -6,7 +6,8 @@ void HSD_LObjAddCurrent(void*);
 void HSD_LObjRemoveAll(void*);
 void clRom_Release(void*);
 void MemoryManager_TimedFree(void*);
-extern void* g_sceneLights[2];
+/* The head of the scene's light list (.sbss 0x806D1130). */
+void *g_sceneLights;
 
 int LObjList_ApplyForCObj(LObjList* self) {
     if (!self->archive) return 0;
@@ -24,9 +25,9 @@ LObjList* LObjList_Destroy(LObjList* self, short freeMemory) {
             }
             clRom_Release(self->archive);
         }
-        if (g_sceneLights[0]) {
-            HSD_LObjRemoveAll(g_sceneLights[0]);
-            g_sceneLights[0] = 0;
+        if (g_sceneLights) {
+            HSD_LObjRemoveAll(g_sceneLights);
+            g_sceneLights = 0;
         }
         if (freeMemory > 0) MemoryManager_TimedFree(self);
     }
@@ -94,7 +95,7 @@ static inline void LoadSceneLights(LObjList* self, unsigned char chainLights) {
         } else {
             LoadSeparateLights(self);
         }
-        if (!g_sceneLights[0]) g_sceneLights[0] = HSD_LObjLoadDesc(&g_sceneDefaultLightDesc);
+        if (!g_sceneLights) g_sceneLights = HSD_LObjLoadDesc(&g_sceneDefaultLightDesc);
     }
 }
 
