@@ -26,6 +26,5 @@ struct clCGameDK : clCGame {
     int count;
     clCGameDKCoin *shots;
     clCGameDK();
-    static clCGameDK *CheckType(clJobRunner *);
 };
 #endif /* GAME_TYPES_CLCGAMEDK_H */

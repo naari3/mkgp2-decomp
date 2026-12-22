@@ -2021,9 +2021,9 @@ game/ChallengeDemoUra.cpp:
 	.sdata2     start:0x806D7008 end:0x806D7040
 
 game/clCGameDK.cpp:
-	extab       start:0x8000C444 end:0x8000C688
-	extabindex  start:0x800249BC end:0x80024A10
-	.text       start:0x801287F8 end:0x8012A5AC
+	extab       start:0x8000C444 end:0x8000C690
+	extabindex  start:0x800249BC end:0x80024A1C
+	.text       start:0x801287F8 end:0x8012A61C
 	.rodata     start:0x803561E8 end:0x80356708
 	.data       start:0x8048E318 end:0x8048E380
 	.bss        start:0x80677C58 end:0x80677C70
@@ -2032,11 +2032,6 @@ game/clCGameDK.cpp:
 
 game/autodata/sdata2_806D7048.c:
 	.sdata2     start:0x806D7048 end:0x806D70C8
-
-game/clCGameCoinBase_Dtor.c:
-	extab       start:0x8000C688 end:0x8000C690
-	extabindex  start:0x80024A10 end:0x80024A1C
-	.text       start:0x8012A5AC end:0x8012A61C
 
 game/KartPreviewObj.c:
 	extab       start:0x8000C690 end:0x8000C728
