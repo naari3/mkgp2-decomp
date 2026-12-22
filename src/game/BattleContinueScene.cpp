@@ -53,7 +53,6 @@ extern "C" {
 extern clTimerDisp *g_flowCardFader;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
-extern int g_pcbCreditChanged;
 extern RankLog *g_rankLog;
 extern const float lbl_806DC038;
 extern const float lbl_806DC03C;

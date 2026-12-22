@@ -19,7 +19,6 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 extern unsigned char g_noCreditAtTitle;
-extern int g_pcbCreditChanged;
 int g_figureBTPeerCountFrames[5] = {
     6936, 6937, 6938, 6939, 7874
 };

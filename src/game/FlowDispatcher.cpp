@@ -282,7 +282,6 @@ extern "C" FlowDispatcher *FlowDispatcher_Dtor(FlowDispatcher *self, short flag)
 #include "game/FlowDispatcher_private.h"
 #include "game/CreditHud.h"
 extern "C" {
-extern unsigned char g_pcbLinkError;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 void MetricsTable_ResetAll();
