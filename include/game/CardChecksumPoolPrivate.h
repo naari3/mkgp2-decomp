@@ -76,7 +76,7 @@ static const struct CardPoolItemLists { int special[3]; struct { const void *ite
         {&lbl_80315974, 3},
     }
 };
-SHARED_STATIC const int Items_rodata_803159B8[60] = {
+SHARED_STATIC const int g_cardSlotItems[60] = {
     57, 43, 45, 93, 92, 91, 61, 78, 50, 70,
     74, 80, 115, 113, 114, 60, 62, 108, 109, 110,
     105, 64, 8, 46, 90, 89, 116, 85, 94, 27,
@@ -84,7 +84,7 @@ SHARED_STATIC const int Items_rodata_803159B8[60] = {
     281, 282, 26, 25, 28, 82, 49, 48, 123, 127,
     129, 131, 132, 133, 134, 135, 124, 128, 126, 130
 };
-SHARED_STATIC const int Items_rodata_80315AA8[312] = {
+SHARED_STATIC const int g_ownedItemAliasRows[312] = {
     61, 0, 63, 50, 1, 51, 57, 2, 58, 61,
     3, 159, 62, 5, 162, 78, 4, 161, 108, 7,
     166, 50, 8, 160, 82, 9, 167, 80, 10, 168,
@@ -118,27 +118,27 @@ SHARED_STATIC const int Items_rodata_80315AA8[312] = {
     7, 82, 261, 121, 83, 262, 15, 84, 263, 33,
     86, 264
 };
-SHARED_STATIC const int data_803FE480_rodata_80315F88[13] = {
+SHARED_STATIC const int kVariantItems0[13] = {
     36, 36, 30, 21, 31, 22, 16, 32, 14, 14,
     40, 36, 36
 };
-SHARED_STATIC const int data_803FE480_rodata_80315FBC[13] = {
+SHARED_STATIC const int kVariantItems1[13] = {
     2, 1, 11, 10, 18, 3, 6, 9, 4, 5,
     7, 2, 2
 };
-SHARED_STATIC const int data_803FE480_rodata_80315FF0[13] = {
+SHARED_STATIC const int kVariantItems2[13] = {
     68, 67, 81, 86, 111, 88, 52, 119, 97, 97,
     121, 68, 68
 };
-SHARED_STATIC const int data_803FE480_rodata_80316024[13] = {
+SHARED_STATIC const int kVariantItems3[13] = {
     38, 37, 13, 12, 20, 24, 19, 17, 39, 39,
     15, 38, 38
 };
-SHARED_STATIC const int data_803FE480_rodata_80316058[13] = {
+SHARED_STATIC const int kVariantItems4[13] = {
     95, 96, 117, 120, 65, 71, 55, 56, 118, 118,
     106, 95, 95
 };
-SHARED_STATIC const int data_803FE480_rodata_8031608C[13] = {
+SHARED_STATIC const int kVariantItems5[13] = {
     77, 77, 76, 66, 59, 72, 42, 122, 107, 107,
     33, 77, 77,
 };
