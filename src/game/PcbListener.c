@@ -159,17 +159,13 @@ unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause)
 
 /* ---- PcbListenerLifetime.c ---- */
 #include "game/types/c_region.h"
+#include "game/types/BackupData.h"
 C_REGION_BEGIN
 /* Only the listener fields observed in the authoritative lifetime routines. */
 C_REGION_END
 #pragma cplusplus on
 extern "C" {
-struct PcbBackupView {
-    unsigned char first[4];
-    int socket;
-    unsigned char remaining[0x22];
-};
-extern PcbBackupView g_backupData;
+extern BackupData g_backupData;
 int Backup_PublishShadowCopy_Inline(void);
 }
 
@@ -217,7 +213,7 @@ inline void PcbListener::closeSocket()
 PcbListener::~PcbListener()
 {
     if (state == 5) {
-        g_backupData.socket = socket;
+        g_backupData.listenSocket = socket;
         Backup_PublishShadowCopy_Inline();
     }
     closeSocket();
@@ -237,12 +233,12 @@ PcbListener::PcbListener()
     addressFamily = 2;
     port = 5000 + portCycle;
     address = 0;
-    if (g_backupData.socket != -1) {
-        socket = g_backupData.socket;
+    if (g_backupData.listenSocket != -1) {
+        socket = g_backupData.listenSocket;
         state = 5;
         pending = 0;
         timeout = 0;
-        g_backupData.socket = -1;
+        g_backupData.listenSocket = -1;
         Backup_PublishShadowCopy_Inline();
     }
 }

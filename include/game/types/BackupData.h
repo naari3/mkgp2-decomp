@@ -19,7 +19,7 @@ typedef struct BackupScheduleSlot {
 typedef struct BackupData {
     /* 0x000 */ unsigned char version;
     unsigned char pad001[3];
-    /* 0x004 */ int id;
+    /* 0x004 */ int listenSocket; /* PcbListener's open socket, kept from its destructor to the next constructor; -1 for none */
     /* 0x008 */ int w08;
     /* 0x00C */ unsigned int coinsSeen;
     /* 0x010 */ unsigned int creditsSeen;

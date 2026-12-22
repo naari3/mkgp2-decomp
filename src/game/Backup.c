@@ -235,7 +235,7 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.d.creditsSeen = coins.serviceCredits;
     g_backupData.d.version = 0x0F;
     g_backupData.d.w08 = 0;
-    g_backupData.d.id = -1;
+    g_backupData.d.listenSocket = -1;
     g_backupData.d.time = OSGetTime();
     return 1;
 }
