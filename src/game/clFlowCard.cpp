@@ -634,25 +634,47 @@ extern "C" const CardFlowCaption g_cardFlowCaptionsEn[24] = {
     { 0, 0x1CFF, lbl_806D9988, lbl_806D9988 },
     { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
 };
-extern "C" const char clFlowCard_rodata_80399D78[12] = "ルイージ";
-extern "C" const char clFlowCard_rodata_80399D84[12] = "キノピオ";
-extern "C" const char clFlowCard_rodata_80399D90[12] = "ドンキー";
-extern "C" const char clFlowCard_rodata_80399D9C[12] = "ヨッシー";
-extern "C" const char clFlowCard_rodata_80399DA8[12] = "パックマン";
-extern "C" const char clFlowCard_rodata_80399DB4[12] = "ミズパック";
-extern "C" const char clFlowCard_rodata_80399DC0[12] = "アカベイ";
-extern "C" const char clFlowCard_rodata_80399DCC[12] = "ワルイージ";
-extern "C" const char clFlowCard_rodata_80399DD8[12] = "まめっち";
-extern "C" const char clFlowCard_rodata_80399DE4[12] = "ＭＡＲＩＯ";
-extern "C" const char clFlowCard_rodata_80399DF0[12] = "ＬＵＩＧＩ";
-extern "C" const char clFlowCard_rodata_80399DFC[12] = "ＷＡＲＩＯ";
-extern "C" const char clFlowCard_rodata_80399E08[12] = "ＰＥＡＣＨ";
-extern "C" const char clFlowCard_rodata_80399E14[12] = "ＫＩＮＧ";
-extern "C" const char clFlowCard_rodata_80399E20[12] = "ＴＯＡＤ";
-extern "C" const char clFlowCard_rodata_80399E2C[12] = "ＹＯＳＨＩ";
-extern "C" const char clFlowCard_rodata_80399E38[12] = "Ｍｓ．Ｐ";
-extern "C" const char clFlowCard_rodata_80399E44[12] = "ＷＡＬＵ";
-extern "C" const char clFlowCard_rodata_80399E50[12] = "ＭＡＭＥ";
+/* The default card names, per character: katakana for this build, then the
+ * full-width Latin ones isJapanese() picks elsewhere. */
+extern "C" {
+extern const char lbl_806D99B4[];
+extern const char lbl_806D99BC[];
+extern const char lbl_806D99C4[];
+extern const char lbl_806D99CC[];
+extern const char lbl_806D99D4[];
+extern const char lbl_806D99DC[];
+extern const char lbl_806D99E4[];
+const unsigned short *g_defaultCharaNamesJa[13] = {
+    (const unsigned short *)lbl_806D99B4,
+    (const unsigned short *)"ルイージ",
+    (const unsigned short *)lbl_806D99BC,
+    (const unsigned short *)lbl_806D99C4,
+    (const unsigned short *)lbl_806D99CC,
+    (const unsigned short *)"キノピオ",
+    (const unsigned short *)"ドンキー",
+    (const unsigned short *)"ヨッシー",
+    (const unsigned short *)"パックマン",
+    (const unsigned short *)"ミズパック",
+    (const unsigned short *)"アカベイ",
+    (const unsigned short *)"ワルイージ",
+    (const unsigned short *)"まめっち",
+};
+const unsigned short *g_defaultCharaNamesEn[13] = {
+    (const unsigned short *)"ＭＡＲＩＯ",
+    (const unsigned short *)"ＬＵＩＧＩ",
+    (const unsigned short *)"ＷＡＲＩＯ",
+    (const unsigned short *)"ＰＥＡＣＨ",
+    (const unsigned short *)"ＫＩＮＧ",
+    (const unsigned short *)"ＴＯＡＤ",
+    (const unsigned short *)lbl_806D99D4,
+    (const unsigned short *)"ＹＯＳＨＩ",
+    (const unsigned short *)lbl_806D99DC,
+    (const unsigned short *)"Ｍｓ．Ｐ",
+    (const unsigned short *)lbl_806D99E4,
+    (const unsigned short *)"ＷＡＬＵ",
+    (const unsigned short *)"ＭＡＭＥ",
+};
+}
 extern "C" const int NameEntry_Draw_rodata_80399E5C[4] = {
     6421, 6413, 6415, 6414
 };
@@ -916,43 +938,6 @@ static inline void DrawKeyGroups(KeyBoard &board) {
 
 extern "C" {
 extern int g_characterId;
-extern const char lbl_806D99B4[];
-extern const char lbl_806D99BC[];
-extern const char lbl_806D99C4[];
-extern const char lbl_806D99CC[];
-extern const char lbl_806D99D4[];
-extern const char lbl_806D99DC[];
-extern const char lbl_806D99E4[];
-const unsigned short *g_defaultCharaNamesJa[13] = {
-    (const unsigned short *)lbl_806D99B4,
-    (const unsigned short *)&clFlowCard_rodata_80399D78,
-    (const unsigned short *)lbl_806D99BC,
-    (const unsigned short *)lbl_806D99C4,
-    (const unsigned short *)lbl_806D99CC,
-    (const unsigned short *)&clFlowCard_rodata_80399D84,
-    (const unsigned short *)&clFlowCard_rodata_80399D90,
-    (const unsigned short *)&clFlowCard_rodata_80399D9C,
-    (const unsigned short *)&clFlowCard_rodata_80399DA8,
-    (const unsigned short *)&clFlowCard_rodata_80399DB4,
-    (const unsigned short *)&clFlowCard_rodata_80399DC0,
-    (const unsigned short *)&clFlowCard_rodata_80399DCC,
-    (const unsigned short *)&clFlowCard_rodata_80399DD8,
-};
-const unsigned short *g_defaultCharaNamesEn[13] = {
-    (const unsigned short *)&clFlowCard_rodata_80399DE4,
-    (const unsigned short *)&clFlowCard_rodata_80399DF0,
-    (const unsigned short *)&clFlowCard_rodata_80399DFC,
-    (const unsigned short *)&clFlowCard_rodata_80399E08,
-    (const unsigned short *)&clFlowCard_rodata_80399E14,
-    (const unsigned short *)&clFlowCard_rodata_80399E20,
-    (const unsigned short *)lbl_806D99D4,
-    (const unsigned short *)&clFlowCard_rodata_80399E2C,
-    (const unsigned short *)lbl_806D99DC,
-    (const unsigned short *)&clFlowCard_rodata_80399E38,
-    (const unsigned short *)lbl_806D99E4,
-    (const unsigned short *)&clFlowCard_rodata_80399E44,
-    (const unsigned short *)&clFlowCard_rodata_80399E50,
-};
 KeyTable g_kanaMarkTables[4] = { 0 };
 /* The game library copies 16-bit code units on every host. Keep its C symbol
  * separate from the host CRT's wchar_t overload in this C++ file. */
