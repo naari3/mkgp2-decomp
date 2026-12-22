@@ -17,7 +17,7 @@ extern CardPrinterStatePtr g_printerCheckerStates; /* State_Finished, after an e
 extern BackupData g_backupData;
 
 void DebugPrintf(const char *fmt, ...);
-void TexMgr_DrawText_Format_Variant3(int mode, const char *fmt, float x, float y, ...);
+void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...);
 
 unsigned char card_eject_state_machine(void);
 unsigned char card_cleaning_state_machine(void);
@@ -40,7 +40,7 @@ int Backup_PublishShadowCopy_Inline(void);
  * state handlers, then inlined into CardPrinterChecker_DrawErrorOverlay. */
 static void CardPrinterChecker_DrawTitle(void)
 {
-    TexMgr_DrawText_Format_Variant3(1, "CLEANING START", 236 - (isJapanese() == 1 ? 40 : 0), 28.0f);
+    TexMgr_DrawText_Format_Variant3(1, 236 - (isJapanese() == 1 ? 40 : 0), 28.0f, "CLEANING START");
 }
 
 #pragma exceptions on
@@ -136,16 +136,16 @@ void CardPrinterChecker_DrawErrorOverlay(CardPrinterChecker *self)
 
     switch (self->stage) {
     case 2:
-        TexMgr_DrawText_Format_Variant3(0, "STARTING CARD R/W CLEANING", 180.0f, 184.0f);
-        TexMgr_DrawText_Format_Variant3(0, "PLASE INSERT CLEANING CARD", (isJapanese() == 1 ? 16 : 0) + 164, 216.0f);
+        TexMgr_DrawText_Format_Variant3(0, 180.0f, 184.0f, "STARTING CARD R/W CLEANING");
+        TexMgr_DrawText_Format_Variant3(0, (isJapanese() == 1 ? 16 : 0) + 164, 216.0f, "PLASE INSERT CLEANING CARD");
         break;
     case 3:
-        TexMgr_DrawText_Format_Variant3(0, "NOW CLEANING", 260.0f, 184.0f);
-        TexMgr_DrawText_Format_Variant3(0, "PLEASE WAIT A MOMENT", 206.0f, 216.0f);
+        TexMgr_DrawText_Format_Variant3(0, 260.0f, 184.0f, "NOW CLEANING");
+        TexMgr_DrawText_Format_Variant3(0, 206.0f, 216.0f, "PLEASE WAIT A MOMENT");
         break;
     case 4:
-        TexMgr_DrawText_Format_Variant3(0, "CLEANING COMPLETE", 218.0f, 184.0f);
-        TexMgr_DrawText_Format_Variant3(0, "PLEASE REMOVE CLEANING CARD", 176.0f, 216.0f);
+        TexMgr_DrawText_Format_Variant3(0, 218.0f, 184.0f, "CLEANING COMPLETE");
+        TexMgr_DrawText_Format_Variant3(0, 176.0f, 216.0f, "PLEASE REMOVE CLEANING CARD");
         break;
     }
 }
