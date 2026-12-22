@@ -53,8 +53,8 @@ void clCSModel_SetScreenScale(void *m, float a, float b);
 void TexMgr_SetPos(void *tm, float x, float y);
 int isJapanese(void);
 struct RankSlot *RankSlot_GetByIndex(int i);
-extern const float lbl_806D6DE4;
-extern const float lbl_806D6DE8;
+extern const float g_faceIconScaleX;
+extern const float g_faceIconScaleY;
 extern int g_gameMode;
 void RumbleUpdate(void);
 void DrawScreenFill(int layer, float r, float g, float b, float a);
@@ -1203,7 +1203,7 @@ void clCSSceneAccolade::Draw()
                 float dy;
                 float yy;
 
-                SPR(0, portrait, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, lbl_806D6DE4, lbl_806D6DE8, self->portraitAlpha);
+                SPR(0, portrait, 0, sRankPortraitPos[kart][i].x, sRankPortraitPos[kart][i].y, g_faceIconScaleX, g_faceIconScaleY, self->portraitAlpha);
                 dy = 0.0f;
                 if (!FaceEffect_IsEmblemId__Fi(voice)) {
                     dy = (-7.1428576f);

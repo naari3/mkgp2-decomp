@@ -5,7 +5,7 @@
 #include "game/types/clMrrFace.h"
 extern "C" {
 extern const float g_itemPanelFacePartOffsets[12];
-extern const float lbl_806D6DE4,lbl_806D6DE8;
+extern const float g_faceIconScaleX,g_faceIconScaleY;
 void ResCtrl_Clear(ResCtrl *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void ItemPanel_DrawCaution(clMrrFace *,float,float,float);

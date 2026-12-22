@@ -142,7 +142,7 @@ void clCSResultGP::Update() {
                     sx = -0.13962634f;
                     if (slot->icon >= 0) {
                         float ix = 10.0f + x;
-                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f * lbl_806D6DE4, 0.75f * lbl_806D6DE8, slot->icon + 0x2B00, 0);
+                        Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f * g_faceIconScaleX, 0.75f * g_faceIconScaleY, slot->icon + 0x2B00, 0);
                         Draw2D_SpriteScaled(this->layer + 1, ix, 370.0f, 0.75f, 0.75f, FaceEffect_GetNameRes(slot->slot, slot->character, 0), 0);
                     }
                     Draw2D_WTextF0(this->layer + 1, -30.0f + x, 408.0f, slot->name);

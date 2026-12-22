@@ -351,7 +351,7 @@ extern "C" void ItemPanel_Draw(clMrrFace *self) {
         ResCtrl_Clear(&overlay);
         overlay.resId=self->alias;
         overlay.Show(g_itemPanelFacePartOffsets[2]*scale+x,g_itemPanelFacePartOffsets[3]*scale+y,1.0f);
-        overlay.SetScaleXY(scale*lbl_806D6DE4,scale*lbl_806D6DE8);
+        overlay.SetScaleXY(scale*g_faceIconScaleX,scale*g_faceIconScaleY);
         if (visible) SpriteHandle_DrawOnce(&overlay,layer);
     }
     if (self->texture!=-1) {
