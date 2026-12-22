@@ -3575,7 +3575,7 @@ game/clCardErrCheck.cpp:
 	.sdata2     start:0x806DA840 end:0x806DA848
 
 game/autodata/sdata2_806DA848.c:
-	.sdata2     start:0x806DA848 end:0x806DAAC8
+	.sdata2     start:0x806DA848 end:0x806DA8C8
 
 game/autodata/rodata_803BFF40.c:
 	.rodata     start:0x803BFF40 end:0x803BFF68
@@ -3618,6 +3618,10 @@ game/clMnLabel.cpp:
 	.data       start:0x804EC338 end:0x804EC370
 	.sdata      start:0x806D0238 end:0x806D0250
 	.sbss       start:0x806D19E0 end:0x806D19E8
+	.sdata2     start:0x806DA8C8 end:0x806DA910
+
+game/autodata/sdata2_806DA910.c:
+	.sdata2     start:0x806DA910 end:0x806DAAC8
 
 game/clMnPopup.cpp:
 	extab       start:0x80018974 end:0x80018C04

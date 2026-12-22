@@ -87,11 +87,11 @@ byte-offset accesses and unit names are essentially done.
 | Accesses by byte offset | 2 | one at a time |
 | Functions with a name | 7602 of 7611 (9) | done: the 9 left are compiler `@N@` adjustor thunks, real names |
 | Source units still named by address | 1 of 553 | |
-| Data symbols with a name | 7018 of 32650 | by owning unit; most of the rest are pool literals and strings that become literals |
+| Data symbols with a name | 7128 of 32650 | by owning unit; most of the rest are pool literals and strings that become literals. Below 0x80140000 (n3, 12-22) what is left is string literals, compiler-made local initialisers and RTTI base lists (`@N` in the original), `.sdata2` (lane 2), vtables whose users name them by address (clMenuInput, teSingleton<clCollPlayer>), and a few write-only globals whose use shows nothing (TornadoEffect 0x806D10A8, NamCam 0x806D1074, SceneDrawList 0x806CEF20) |
 | Initialised data defined by the unit that uses it | 2173449 of 2214262 bytes (98.2 %) | `tools/own_data.py`, and `.sdata2` pools below |
 | `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
 | Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
-| Units reordered after compiling (text / data) | 14 (238 functions, 85 data) | `tools/text_order.json`, `tools/data_order.json` |
+| Units reordered after compiling (text / data) | 13 (238 functions, 82 data) | `tools/text_order.json`, `tools/data_order.json` |
 | Units with a declared extab order | 16 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22 |
 | Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
 | Units still NonMatching | 0 | |
