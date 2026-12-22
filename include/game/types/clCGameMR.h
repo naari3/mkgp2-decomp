@@ -34,6 +34,5 @@ struct clCGameMR : clCGame {
     int coins;
     clCGameMR();
     void AddBallToCamera(void *cam);
-    void PrintTypeNames();
 };
 #endif /* GAME_TYPES_CLCGAMEMR_H */

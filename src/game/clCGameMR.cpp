@@ -565,46 +565,16 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/ShotVec.h"
 inline void ShotVec::Zero() { x = y = z = lbl_806D72B8; }
 
-#include "game/types/clCGameCoinBase.h"
-
-inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile) {
-    xC = 0;
-    x10 = 0;
-    trailCount = 5;
-    model = new clNormal3D(modelFile, 1);
-    clNormal3D_SetFlags(model, 0x40000000, 0);
-    trailModel = new clNormal3D(trailFile, 1);
-    HSD_JObjSetFlags(Archive_GetRootJObj(trailModel), 0x200);
-    for (int i = 0; i < 6; i++) {
-        shots[i].active = 0;
-        shots[i].timer = 0;
-        shots[i].rot = lbl_806D72B8;
-        shots[i].alpha = lbl_806D72B8;
-        shots[i].x4 = 0;
-        shots[i].pos.Zero();
-        shots[i].vel.Zero();
-        for (int j = 0; j < 20; j++) {
-            shots[i].trail[j].age = -1;
-        }
-    }
-    if (trailCount >= 20) {
-        trailCount = 19;
-    }
-}
+/* The coin base's constructor clears with this unit's own zero (float pool,
+ * as ShotVec::Zero above). */
+#define CGAMECOIN_ZERO lbl_806D72B8
+#define CGAMECOIN_MR
+#include "game/CGameCoin.hpp"
 
 
 
-inline clCGameCoinBase::~clCGameCoinBase() {
-    delete model;
-    delete trailModel;
-}
 
-struct clCGameMRCoin : clCGameCoinBase {
-    clCGameMRCoin(const char *modelFile, const char *trailFile) : clCGameCoinBase(modelFile, trailFile) {}
-    virtual ~clCGameMRCoin();
-    virtual void Update();
-    virtual void Draw();
-};
+
 
 struct JointSet {
     clNormal3D *a;
@@ -632,17 +602,6 @@ inline void clCGameMR::AddBallToCamera(void *cam) {
 
 
 
-static inline bool Trail_Spawn(CoinShotTrail *t, float c, float s)
-{
-    if (t->age >= 0) {
-        return false;
-    }
-    t->age = 0;
-    t->pos.x = 5.0f * LUT_Sin12Bit(360.0f * c);
-    t->pos.y = 10.0f * s;
-    t->pos.z = 5.0f * LUT_CosineDeg(360.0f * c);
-    return true;
-}
 
 
 
@@ -650,12 +609,6 @@ static inline bool Trail_Spawn(CoinShotTrail *t, float c, float s)
 
 
 
-/* Retained diagnostic from the clCGameMR conversion. */
-extern "C" const char lbl_80357AE0[], lbl_80357AF0[];
-void clCGameMR::PrintTypeNames() {
-    DebugPrintf(lbl_80357AE0);
-    DebugPrintf(lbl_80357AF0);
-}
 
 /* Deferred code generation emits these in target address order. */
 static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, float kz, float spread)
@@ -691,85 +644,8 @@ static inline void Fireworks_Launch(clCGameCoinBase *fw, Vec3 *pos, float kx, fl
     }
 }
 
-clCGameMRCoin::~clCGameMRCoin() {}
 
-void clCGameMRCoin::Update()
-{
-    CoinShotTrail *tr;
-    int i;
-    for (i = 0; i < 6; i++) {
-        CoinShot *s = &shots[i];
-        if (s->active) {
-            tr = s->trail;
-            s->pos.x += s->vel.x;
-            s->pos.y += s->vel.y;
-            s->pos.z += s->vel.z;
-            s->vel.y -= 0.1f;
-            float h = 0.0f;
-            if (Terrain_GetGroundHeightWithPenetration(&s->pos, &h, 0, 0, 10.0f) == 1 && s->pos.y < h) {
-                s->vel.y = 0.8f * -s->vel.y;
-            }
-            s->rot += 5.0f;
-            if (s->rot > 360.0f) {
-                s->rot -= 360.0f;
-            }
-            s->alpha = 1.0f - s->timer / 70.0f;
-            int j;
-            for (j = 0; j < trailCount; j++) {
-                CoinShotTrail *t = &tr[j];
-                if (t->age >= 0) {
-                    t->pos.y -= 2.0f;
-                    if (++t->age > 10) {
-                        t->age = -1;
-                    }
-                }
-            }
-            if ((s->timer & 3) == 0) {
-                for (j = 0; j < trailCount; j++) {
-                    if (Trail_Spawn(&tr[j], g_randTable64[xC], g_randTable48[x10]) == true) {
-                        tr[j].pos.x += s->pos.x;
-                        tr[j].pos.y += s->pos.y;
-                        tr[j].pos.z += s->pos.z;
-                        break;
-                    }
-                }
-                if (++xC >= 0x40) {
-                    xC = 0;
-                }
-                if (++x10 >= 0x30) {
-                    x10 = 0;
-                }
-            }
-            if (++s->timer >= 0x46) {
-                s->active = 0;
-            }
-        }
-    }
-}
 
-/* The shots still go through the ShotSet view: with shots[i] (or a CoinShot
- * pointer) the trail alpha's fsubs and lfs swap f0/f1 (99.91%). */
-void clCGameMRCoin::Draw()
-{
-    for (int i = 0; i < 6; i++) {
-        if (((ShotSet *)this)->shots[i].active) {
-            Object_SetJObjPositionVec(model, &((ShotSet *)this)->shots[i].pos);
-            Object_SetJObjRotationY(model, lbl_806D7298 * ((ShotSet *)this)->shots[i].rot);
-            Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
-            Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
-            HSD_JObj *n = LinkedNode_GetField10_OrFallback(model, 0);
-            Object_RenderJObjEx(model, n == 0 ? 0 : n->next, 7);
-            for (int j = 0; j < trailCount; j++) {
-                float f = ((ShotSet *)this)->shots[i].trail[j].age / lbl_806D729C;
-                float sc = lbl_806D72A0 - f;
-                Object_SetJObjPositionVec(trailModel, &((ShotSet *)this)->shots[i].trail[j].pos);
-                Object_SetJObjScaleXYZ(trailModel, sc, sc, sc);
-                Object_SetColorAlphaOnly(trailModel, (lbl_806D72A4 - f) * ((ShotSet *)this)->shots[i].alpha, 0);
-                Object_RenderJObjTree(trailModel, 7);
-            }
-        }
-    }
-}
 
 clCGameMR::clCGameMR() {
     Vec3 pos;

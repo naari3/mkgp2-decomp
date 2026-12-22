@@ -4148,6 +4148,50 @@ with the functions written highest address first.
   inline function uses it before its definition. Explicit instantiation of
   a template holder does not move its destructor either.
 
+## Coin classes of the challenge games live in CGameCoin.hpp (12-22)
+
+clCGameDK and clCGameMR needed `tools/extab_order.json`: their text has the
+unit's own functions first and the coin class's Draw, Update and destructor
+behind them, but the exception tables go game Draw, coin Draw, game Update,
+coin Update, game destructor, coin destructor, constructor. That is a
+deferred unit with `-sym on` whose coin class is an inline class in a header:
+
+- Generation in a deferred unit is a stack (clCSResultChallenge section
+  above). An inline member comes out right behind the first generated
+  function that names it, also through a virtual call (`shots->Draw()`
+  names clCGameDKCoin::Draw when `shots` has the derived type).
+- `-sym on` gives the header's functions a .text section of their own
+  behind the main file's, so the text is not interleaved while the tables
+  are.
+- The header is the original's: DK's shot code prints
+  `"Start to DKCoin.  %s - %d\n"` with `"CGameCoin.hpp"` and line 902.
+  include/game/CGameCoin.hpp now holds the base class with its inline
+  constructor and destructor and the DK and MR coin classes. The base
+  destructor's copy (was the one-function unit clCGameCoinBase_Dtor.c)
+  is the last function of DK's header section: DK is the first unit in
+  the link that uses the class, so its weak copies are the ones kept.
+- The class names then come out where the target has them (game class and
+  clJobRunner in front of the literals, coin base and coin class at the
+  end) without the invented CheckType / PrintTypeNames functions, once the
+  named string arrays are literals again.
+- Signs to look for elsewhere: an extab_order entry that pairs each
+  function with a member of a helper class; helper members that sit in a
+  block at the end of the text in declaration-use order; a one-function
+  unit holding a base destructor right behind the block.
+- In a non-deferred unit the same inline members are generated right
+  behind the next C++-linkage function that ends after the first naming;
+  an `extern "C"` function does not trigger it (measured on clCGameKP).
+- MR's (and KP's) coin members name float objects of the unit's pool, so
+  the header compiles those classes only for their unit (`CGAMECOIN_MR`)
+  until the float pools are settled.
+- clCGameKP (text_order and extab_order) is the same family but not
+  done: its tables go coin Draw, DrawRace, Draw, Update,
+  DefeatDemo_Update, coin Update, ..., Shell_UpdateState, ProcessInput,
+  destructor, coin destructor, constructor, and the text ends with coin
+  Draw, coin Update, coin destructor, ProcessInput. Reading: coin Draw is
+  never named (calls go through the base type) and is generated for the
+  table, first; ProcessInput is a function of a second included file.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
