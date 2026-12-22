@@ -1,12 +1,12 @@
 #include "game/types/clRsCardT1.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clRsContinue.h"
+#include "game/SpriteHandle.h"
 struct ContinueSettings { char pad[12]; float value; };
 extern "C" {
 extern ContinueSettings *g_flashFx;
 extern unsigned char g_continueChosen, g_continueAsBattleGuest, g_continueAfterGpClear;
 extern PlayerData g_playerData;
-void PreloadResource(int);
 void card_force_backup_now();
 void CardSession_AbortForService();
 void *ItemDisplay_GetOrCreate();
@@ -25,7 +25,6 @@ void PlayerData_RefreshAllCupsComplete(void *);
 void HSD_StateInvalidate(unsigned int);
 void FlashFx_FadeOut(ContinueSettings *);
 void clMnTaskManager_Kill(FlowSceneList *, int);
-void SpriteHandle_DrawOnce(ResCtrl *, int);
 }
 inline clRsContinue::clRsContinue()
     : child(0), route(5), list(new clMnTaskManager), fader(new clIntCounter)

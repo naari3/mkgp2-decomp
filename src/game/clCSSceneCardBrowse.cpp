@@ -89,6 +89,7 @@ extern unsigned int g_rankLog;
 /* ---- formerly OptionMenuDraw.cpp: the TU .rodata 0x803678D8..0x80367F68 ---- */
 // Shared curve, color and layout tables, followed by the scene text pool.
 #include "game/speed_curves.h"
+#include "game/SpriteHandle.h"
 
 /* RGB colours, three words each. */
 struct OptionColor { unsigned int r, g, b; };
@@ -199,7 +200,6 @@ static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; ret
  */
 
 extern "C" {
-extern void SpriteHandle_ResetAll(void);
 extern void PreviewModel_FreeLists(void);
 extern unsigned char clStream_IsPlaying(int);
 extern int ClSound_GetBgmVolume(void);

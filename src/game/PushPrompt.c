@@ -28,7 +28,6 @@ extern void Draw2D_SpriteScaledRGBA(void *obj, float x, float y, float sx, float
 extern void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
 extern void Draw2D_TextF1ScaledRGBA(void *obj, float x, float y, float sx, float sy, float r, float g, float b, float a, const char *text, ...);
 extern int vsprintf(char *buf, const char *fmt, va_list args);
-extern void ReleaseResource(int id);
 extern void SetRumbleMode(unsigned int ch, unsigned int mode, int duration);
 }
 
@@ -42,6 +41,7 @@ extern InputPlayer *InputMgr_GetPlayer(void *, int);
 struct clCSPartsMsgWindow;
 
 #include "game/types/clCSPartsMsgWindow.h"
+#include "game/SpriteHandle.h"
 
 #define LERP(a, b, t) ((a) + ((b) - (a)) * (t))
 

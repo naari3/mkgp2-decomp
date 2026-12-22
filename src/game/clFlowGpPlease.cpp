@@ -45,7 +45,6 @@ void KartInfoPanel_SetLayerAndSprite(void *, int);
 void KartInfoPanel_SetLayer(void *, int);
 void KartInfoPanel_SetAlpha(void *, float);
 void KartInfoPanel_Draw(void *);
-void SpriteHandle_DrawAllLayersThunk2(void);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void FlowCoinDisplay_Show(int);
 void SetTimerModeEnabled(int);
@@ -57,6 +56,7 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 #include "game/FlowGpPleaseNodes.h"
 #include "game/FlowGpPleasePayload.h"
 #include "game/FlowGpPleaseItemInfo.h"
+#include "game/SpriteHandle.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
     KartInfoPanel_SetAlpha(holder.p, tracks[0].value);

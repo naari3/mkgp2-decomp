@@ -7,11 +7,11 @@
  */
 
 #include "game/FlowScene.h"
+#include "game/SpriteHandle.h"
 
 extern "C" {
 extern unsigned char g_finalLapCoinJumpEnabled;
 void PreloadResource(int id);
-void ReleaseResource(int id);
 void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 }
 

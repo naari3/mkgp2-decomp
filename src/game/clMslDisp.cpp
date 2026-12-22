@@ -3,9 +3,9 @@
  * calls Draw in its render pass (KartItem.c). */
 #include "game/HudSprite2454Private.h"
 #include "game/types/clMslDisp.h"
+#include "game/SpriteHandle.h"
 
 extern "C" void ReleaseResource(int);
-extern "C" void PreloadResource(int);
 
 void clMslDisp::Draw() {
 }

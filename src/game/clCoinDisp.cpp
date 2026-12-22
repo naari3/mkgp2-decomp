@@ -6,13 +6,7 @@ extern int g_countdownPhase;
 extern int g_gameMode;
 void PreloadResource(int res);
 void ReleaseResource(int res);
-int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
-void SpriteHandle_Destroy(int sprite);
-void SpriteHandle_SetActiveFlag(int sprite, int active);
-void SpriteHandle_RecomputeCull(int sprite);
 void SpriteLayer_SetResource(int sprite, int res);
-void SpriteHandle_SetPos(int sprite, float x, float y);
-void SpriteHandle_SetScale(int sprite, float sx, float sy);
 int Fraction_GetDigit(int value, int digit);
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);
@@ -44,6 +38,7 @@ static const CountPos countPos[2][6] = {
 };
 
 #include "game/types/clCoinDisp.h"
+#include "game/SpriteHandle.h"
 
 /* Deferred code generation: definitions are in reverse address order. */
 clCoinDisp::clCoinDisp(int layer_)
