@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/types/Mtx44.h"
 #include "game/types/CameraView.h"
+#include "game/SpriteSlot.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern float BuildOrientationFromYaw(float a);
@@ -308,7 +309,6 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void KartShellRibbon_Update(void *e);
 extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);

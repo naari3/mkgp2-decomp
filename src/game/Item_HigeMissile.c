@@ -3,6 +3,7 @@
 #include "game/types/Vec.h"
 #include "game/types/Mtx44.h"
 #include "game/Item.h"
+#include "game/SpriteSlot.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
@@ -217,7 +218,6 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_Container_Free(void *);
 extern void Effect_ExplosionPiece_Update(void);
 extern void Vec3_Copy(void *dst, void *src);
@@ -287,7 +287,6 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
 
 typedef struct Mtx34 { float m[3][4]; } Mtx34;
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
@@ -299,7 +298,6 @@ extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern void DrawEffect_Free(void *e);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void Matrix4_Identity(Mtx44 *m);
 extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Scale_PerAxis(Mtx44 *dst, Mtx44 *src, float x, float y, float z);

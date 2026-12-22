@@ -2,11 +2,11 @@
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
+#include "game/SpriteSlot.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
@@ -65,7 +65,6 @@ typedef struct KartPartScaleKeys {
     float v[12];
 } KartPartScaleKeys;
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void DrawEffect_KartWheel_TripleChildSpawn(unsigned char *self);
 extern void Effect_ExplosionPiece_Update(unsigned char *e);
@@ -110,8 +109,6 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
-extern void SpriteSlot_TickAnim(void *slot);
-extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 #ifdef __MWERKS__
 extern void DrawEffect_KartWheel_TripleChildUpdate(void *child, Vec pos, float scale, float alpha);
 #else

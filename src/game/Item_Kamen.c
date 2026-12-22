@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/types/Mtx44.h"
 #include "game/types/CameraView.h"
+#include "game/SpriteSlot.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void *KartDriver_GetKartRootMtx(void *kart);
@@ -22,7 +23,6 @@ extern void Vec2_RotateY(void *dst, void *src, float a);
 extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec3_Copy(void *dst, void *src);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
-extern void SpriteSlot_SetScale(void *slot, float s);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void Effect_ExplosionPiece_Update(void);
@@ -377,7 +377,6 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
@@ -385,7 +384,6 @@ extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *po
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern int Rand_RangeIntMax(int max);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);

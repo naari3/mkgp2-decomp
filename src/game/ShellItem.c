@@ -16,6 +16,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/SpriteSlot.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
@@ -39,9 +40,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_Container_Free(void *self);
 extern void *ItemObject_AllocGabyou(void);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);

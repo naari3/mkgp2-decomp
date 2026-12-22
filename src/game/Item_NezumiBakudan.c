@@ -2,6 +2,7 @@
 #include "game/types/OrbitItemWork.h"
 #include "game/types/c_region.h"
 #include "game/types/Vec.h"
+#include "game/SpriteSlot.h"
 
 C_REGION_BEGIN
 /* Item_NezumiBakudan_CircleOnGround: state tick of an item that circles a fixed anchor point on
@@ -22,7 +23,6 @@ extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int id, int flag);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void Effect_TwoChild_Res8F_Update(unsigned char *self);
 extern float BuildOrientationFromYaw(float yaw);
@@ -194,15 +194,11 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 #pragma cplusplus reset
 #endif
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
-extern void SpriteSlot_TickAnim(void *slot);
-extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 #ifdef __MWERKS__
 extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *e, Vec pos, float a, float b);
 #else
@@ -220,7 +216,6 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern double sin(double);
 
 static inline void ItemObject_TickTimer(unsigned int *t)

@@ -2,6 +2,7 @@
 #include "game/types/FloatTriple.h"
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
+#include "game/SpriteSlot.h"
 
 /*
  * GabyouTripleChild (0x800F3B20..0x800F4914) - unit claim #67.
@@ -96,9 +97,7 @@ extern void ItemTracker_AcquireLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int phase);
 extern void ItemTracker_ReleaseLock(void *self);
 extern void *ItemTracker_GetTargetKart(void *self);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void SpriteSlot_Container_Free(void *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
@@ -172,10 +171,7 @@ void GabyouTripleChild_TickHitResolve(GabyouTripleChild *self, GabyouTripleChild
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 extern ItemObject *ItemObject_AllocGabyou(void);
 extern void ItemObject_NullTick(void);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void SpriteSlot_SetScale(void *slot, float s);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void SpriteSlot_TickAnim(void *slot);
 extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
 extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)

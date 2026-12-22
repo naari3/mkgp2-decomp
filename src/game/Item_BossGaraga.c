@@ -3,6 +3,7 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
 #include "game/types/CameraView.h"
+#include "game/SpriteSlot.h"
 
 typedef float Mtx44[4][4];
 
@@ -523,7 +524,6 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
@@ -531,7 +531,6 @@ extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *se
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
