@@ -145,7 +145,7 @@ extern "C" {
  * it did not know the lists' sizes here. These block-scope declarations hide
  * the bounds; how the original was written is unknown. */
 inline const Vec3f *BreathStart() { extern const Vec3f g_dnBressSpawnOrigin[]; return g_dnBressSpawnOrigin; }
-inline const Vec3f *BreathEnd() { extern const float DNBressInit_rodata_803D02B8[]; return (const Vec3f *)DNBressInit_rodata_803D02B8; }
+inline const Vec3f *BreathEnd() { extern const float g_dnBressSpawnEnd[]; return (const Vec3f *)g_dnBressSpawnEnd; }
 
 extern const int g_dnBressPhaseFrames[4][2] = {
     { 130, 60 },
@@ -153,13 +153,13 @@ extern const int g_dnBressPhaseFrames[4][2] = {
     { 60, 50 },
     { 120, 120 }
 };
-extern const float DNBress_tick_rodata_803D0260[3] = {
+extern const float g_dnBressTickColor[3] = {
     1.0f, 0.3f, 0.3f
 };
-extern const float lbl_803D026C[3] = {
+extern const float g_dnBressStartColor[3] = {
     1.0f, 1.0f, 1.0f
 };
-extern const float DNBress_breath_rodata_803D0278[10] = {
+extern const float g_dnBressTriggerRect[10] = {
     2e+03f, -4.2e+03f, 5e+03f, -2e+03f, 0.6f, 0.75f, 0.6f, 7e+01f,
     7e+01f, 7e+01f
 };
@@ -167,7 +167,7 @@ extern const Vec3f g_dnBressSpawnOrigin[2] = {
     { 3670.0f, 150.0f, -3250.0f },
     { 3880.0f, 150.0f, -2846.0f }
 };
-extern const float DNBressInit_rodata_803D02B8[10] = {
+extern const float g_dnBressSpawnEnd[10] = {
     3.75e+03f, 2.3e+02f, -2971.0f, 4049.0f, 2.3e+02f, -2.8e+03f, 3122.0f, 4412.0f,
     -3.7e+03f, -2.39e+03f
 };
@@ -310,7 +310,7 @@ void clDNBress::Breathe() {
     if ((k = g_playerRenderObj) != 0) {
         float x = KartDriver_GetKartRootMtx(k)[3];
         float z = KartDriver_GetKartRootMtx(k)[11];
-        if (InRect(x, z, DNBress_breath_rodata_803D0278) == 1) {
+        if (InRect(x, z, g_dnBressTriggerRect) == 1) {
             hidden = 0;
             if (!sePlaying) {
                 if (g_gameMode != 2) {
@@ -378,7 +378,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->speed = 0.4f * g_randTable48[randIdx] + 1.2f;
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
-    *(Vec3f*)freeSlot->c = *(const Vec3f*)lbl_803D026C;
+    *(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;
     float a = 3.141592025756836f * g_randTable48[randIdx] - 1.570796012878418f;
     freeSlot->dvx = dir.x * LUT_Cosine(a);
     freeSlot->dvz = dir.z * LUT_Sine(a);
@@ -440,7 +440,7 @@ void clDNBress::SpawnFire1() {
     self->freeSlot->speed = 0.4f * g_randTable48[self->randIdx] + 1.3f;
     self->freeSlot->grow = 0.1f * g_randTable48[self->randIdx] + 0.1f;
     self->freeSlot->active = 1;
-    *(Vec3f*)self->freeSlot->c = *(const Vec3f*)lbl_803D026C;
+    *(Vec3f*)self->freeSlot->c = *(const Vec3f*)g_dnBressStartColor;
     self->freeSlot->dvx = self->dir.x * g_randTable48[self->randIdx];
     if (++self->randIdx >= 48) {
         self->randIdx = 0;
@@ -527,9 +527,9 @@ void clDNBress::Tick() {
             p->speed = 0.5f * g_randTable48[randIdx] + 1.0f;
             p->grow = 0.1f * g_randTable48[randIdx] + 0.3f;
             p->active = 1;
-            p->c[0] = DNBress_tick_rodata_803D0260[0];
-            p->c[1] = DNBress_tick_rodata_803D0260[1];
-            p->c[2] = DNBress_tick_rodata_803D0260[2];
+            p->c[0] = g_dnBressTickColor[0];
+            p->c[1] = g_dnBressTickColor[1];
+            p->c[2] = g_dnBressTickColor[2];
             if (++randIdx >= 48) {
                 randIdx = 0;
             }
