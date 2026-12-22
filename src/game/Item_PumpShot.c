@@ -355,8 +355,7 @@ static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec pos, void 
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 extern void KartBurstShard_SpawnSet(unsigned char *fx);
 extern int KartCharacterParam_GetIdentityIndex(void *kart);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
-extern void *KartDriver_GetKartRootMtx(void *kart);
+#include "game/KartItem.h"
 extern void Matrix4_Identity(void *);
 extern void Matrix4_Multiply(void *, void *, void *);
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);

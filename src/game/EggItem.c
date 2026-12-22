@@ -47,8 +47,7 @@ extern int ItemAlias_HitRemapLookup(int itemId);
 extern int ItemCollision_Check(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
-extern float *KartDriver_GetJointByIdx(void *kart, int idx);
-extern float *KartDriver_GetKartRootMtx(void *kart);
+#include "game/KartItem.h"
 extern void Mtx44_GetTranslation_RowMajor(float *out, float *mtx);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */

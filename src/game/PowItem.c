@@ -14,7 +14,7 @@
 
 /* --- extern decls: callees referenced from C bodies --- */
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
-extern float *KartDriver_GetKartRootMtx(void *kart);
+#include "game/KartItem.h"
 extern void Mtx44_GetTranslation_RowMajor(float *out, float *mtx);
 extern void Vec3_Subtract_DestFirst(float *dst, float *a, float *b);
 extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);

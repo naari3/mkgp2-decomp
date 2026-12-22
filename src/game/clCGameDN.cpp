@@ -75,8 +75,7 @@ void RankingTable_Init(void *);
 void SoundDriver_GetOrCreate(int arg);
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
-void CarObject_SetPosition(void *car, Vec *pos);
-struct KartDriver *CarObject_GetRenderObj(struct clCarObject *car);
+#include "game/auto_ONKARTHIT_block.h"
 void *CarObject_GetKartMovementPtr(void *car);
 void KartMovement_EquipItem(void *obj, int item);
 void ItemSelectChildSprite_SetItem(void *obj, int item, int arg);
@@ -461,11 +460,7 @@ struct KartPos {
 extern "C" {
 
 float *KartDriver_GetKartRootMtx(void *r);
-float *CarObject_GetTransformMatrix(clCarObject *car);
 void *KartItem_GetCarObjectSoundCh(clCarObject *car);
-void CarObject_FrameUpdate(clCarObject *car, int a);
-unsigned char CarObject_IsAirborne(clCarObject *car);
-void CarObject_SetMatrix(clCarObject *car, float *mtx);
 void KartDriver_TickAction_79244(KartDriver *r, float t);
 void Object_SetField14_IfValid(void *jobj, float v);
 }
@@ -679,9 +674,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 unsigned char IsRaceStarted();
 
 void HudManager_SetSpeed(void *, float);
-float CarObject_CalcSpeedRatio(void *);
 void HudManager_SetSpeedPercent(void *, float);
-float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
 void TransitionEffect_Tick(void *);
@@ -906,7 +899,6 @@ void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void SceneFog_Apply(void);
-void KartItem_RenderPipelinedWithEffects(void *kart, int a);
 void Object_RenderJObjIfWithinRange(void *obj);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void Subsystem36c_DispatchPass2_Timed(void *env);
@@ -1001,11 +993,8 @@ extern const XZ lbl_806DCF60, lbl_806DCF68;
 void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char NokoNokoChallenge_HandleBrakeInput(clCGameDN *self, int brake);
-void CarObject_ApplyInput(clCarObject *car, float steer, float accel, float brake, unsigned char started);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(void *ro, int a, int b);
-void CarObject_ApplyDriftBoost(clCarObject *car, int kind, float amount);
-void KartItem_UpdateShadowBillboardAndViewport(clCarObject *car, void *view, int a);
 float KartMovement_GetVelocityMagnitude(void *ro);
 float *KartMovement_GetVelocityPtr(void *ro);
 float Vec3_Dot(const void *a, const Vec3 *b);

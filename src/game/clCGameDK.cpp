@@ -67,19 +67,13 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void ProcessSystemTick(int arg);
-void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void SoundDriver_GetOrCreate(int arg);
-void GetStartPosition(int idx, float *x, float *y, float *z);
-struct KartDriver *CarObject_GetRenderObj(void *car);
+#include "game/auto_ONKARTHIT_block.h"
 void KartMovement_EquipItem(void *obj, int item);
-void SetPlayerCarObject(void *car);
-const char **GetKartModelNameEntry(int chara, int arg);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void SetCourseScene3D(void *scene);
 void PreloadEffectResources(int id);
 void NokoNoko_Init(float speed);
 #include "game/SpriteHandle.h"
@@ -92,7 +86,6 @@ void CObj_DebugVizPathFlush(void *scene);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
-void KartItem_RenderPipelinedWithEffects(void *car, int arg);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
 void Subsystem36c_DispatchPass2_Timed(void *env);
@@ -117,13 +110,11 @@ void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void clRom_PurgeAll(void);
-void __dt__7clCGameFv(void *self, int del);
 void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
 extern void Alloc();
-extern void CarObject_Init();
 extern void HUD_Init();
 extern void CourseEnvironment_Ctor();
 extern void WeatherSystem_Init();
@@ -236,11 +227,6 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 void ItemObjectManager_PerFrameUpdate(void *);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
-unsigned char IsRaceStarted();
-void CarObject_ApplyInput(void *, float, float, float, unsigned char);
-void CarObject_FrameUpdate(void *, int);
-void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
-void KartMovement_SetSpeedScale(void *, float);
 float (*KartDriver_GetKartRootMtx(void *))[4];
 void ChallengeGoalCamera_Update(void *, void *, void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
@@ -264,7 +250,6 @@ void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
 float Vec3_Dot(NkVec *a, NkVec *b);
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_GetInterest(void *, Vec3 *);
-void ItemObjectManager_Update();
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
 #else
@@ -274,20 +259,16 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Upda
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HudManager_SetSpeed(void *, float);
-float CarObject_CalcSpeedRatio(void *);
 void HudManager_SetSpeedPercent(void *, float);
-float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
 void TransitionEffect_Tick(void *);
-int *NokoNokoChallenge_GetCoinDivisor();
 void SetCoinCount(int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 int Object_SetByte10_Return1(void *, int);
 unsigned char HudManager_ResultOverlayDone(void *);
-int NokoNokoChallenge_TransitionToResult(void *);
 }
 
 static inline NkRender *NkGetRender(clCGameDK *self) {

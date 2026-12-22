@@ -37,18 +37,17 @@ extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
 #include "game/clGame.h"
 unsigned char IsSyncReached();
-void FlowCoinDisplay_Show(int);
+#include "game/clFlow.h"
 void SyncSlot_ApplyCourseChoice();
 void CObj_LoadIntoGX(void *, const float *);
 void CObj_ApplyViewport(void *, const float *);
-void SetupBgSprites(unsigned char);
 short Course_GetPreviewAnimId(int, int, int);
 short Cup_GetPanelSpriteId(int);
 const char *Course_GetName(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();
 unsigned char FaceEffect_IsSlotActive(int);
-const char *get_title_name(void *, int, int, int, int);
+#include "game/RankLog.h"
 int GetDisplayBufferIndex();
 short FaceEffect_GetEmblemId(int);
 int FaceEffect_GetEmblemRes(int);

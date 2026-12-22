@@ -747,7 +747,7 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
 #include "game/types/KartDriver.h"
 
 extern void *GetPlayerCarObject(void *item);
-extern KartDriver *CarObject_GetRenderObj(void *car);
+#include "game/auto_ONKARTHIT_block.h"
 extern void clRubStar_OnItem(void *target, int param, void *item);
 extern void Show__9clRubDispFi(void *ise, int param);
 

@@ -26,7 +26,6 @@
 extern "C" {
 /* The last two strings of this unit's .rodata, two counter class names, are
  * still autodata (rodata_803F1048.c): this unit does not emit them. */
-KartDriver *GetKartSlotKartVariant(int slot);
 unsigned short *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int sprite);

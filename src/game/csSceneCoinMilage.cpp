@@ -86,9 +86,6 @@ struct Int5 {
 
 extern "C" {
 extern InputState *g_pInputState;
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_characterId;
 extern PlayerData g_playerData;
 extern void *g_flashFx;
 int rand(void);
@@ -136,12 +133,7 @@ void ObjGroup_SetRotation(clCSOrgKartModel *m, float x, float y, float z);
 void ObjGroup_SetScale(clCSOrgKartModel *m, float x, float y, float z);
 void clCSOrgKartModel_SetViewOffset(clCSOrgKartModel *m, float x, float y);
 int ItemUnlockGrid_FindRow(int id);
-const char *Item_GetLocalizedVariantText(int id, int idx);
-const char *Item_GetLocalizedName(int id);
-const void *ItemRes_LookupByKey_Thunk(int id);
-int Item_GetTier(int id);
-int Item_GetOverlayIcon(int id);
-short Item_GetIconSprite(int id, int a);
+#include "game/ItemTables.h"
 #include "game/clGame.h"
 unsigned char IsCardValid(void);
 void AddCoinsFromExtraStage(void);

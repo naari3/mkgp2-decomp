@@ -4569,6 +4569,88 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   body as an inline step function called from Update (if form and ternary).
   All give `li r3,-2` ahead of the compare.
 
+## Out-of-line header functions come last-named-first; KartMovement and clFlowCard (12-22)
+
+- Rule (toys /tmp-only, GC/2.6, with and without -inline deferred): an
+  inline function of an included file that is not inlined is generated
+  right behind the function that uses it. Several of them come in the
+  reverse of the order of the *statements* that name them (last statement
+  first), each followed at once by the ones it names itself. Inside one
+  expression the order is the expression's own (`a() + b()` gives a, b),
+  which is why an earlier toy looked "first to last". With -sym on each
+  file's section is created when its first function is generated (include
+  order does not matter).
+- Function templates are different: without deferred they are generated at
+  the end of the unit, after every plain function.
+- KartMovement.cpp fits this exactly. With the eleven helpers moved into
+  four headers as `inline` (vector, matrix, speed curve, curve) ahead of
+  KartMovement_PhysicsStep and -sym on, the tables come in the target
+  order: PhysicsStep, SpeedCurve_UpdateSpeedCap, LookupFromProgress,
+  Curve_EvalCatmullRomInverse, LookupFromSpeed, Curve_EvalCatmullRom,
+  Car_Vec3Length, Car_Mtx44PreRotateY, Car_Vec3Normalize, Dtor, Init,
+  ~CarTrivial. Two things are still open, so the entry stays:
+  - Inlining. As plain `inline` functions UpdateSpeedCap swallows the two
+    lookups (1336 bytes instead of 388) and PhysicsStep stops inlining
+    three of its own static helpers (4872 instead of 5240).
+    `#pragma dont_inline on` around the definitions changes nothing; left
+    on to the end of the file it gives the right helper sizes but also
+    keeps Mtx44S_Mul, the curve pieces and the constructors out of line.
+    The target never inlines one of the eleven anywhere.
+  - Section order. The target has vector, matrix, speed curve, curve, but
+    the first helper generated is UpdateSpeedCap. The vector and matrix
+    sections must already exist when PhysicsStep is generated, i.e. an
+    earlier KartMovement function used an inline function of those headers
+    whose copy the linker dropped (the entry's tail of dropped Vec3c / Quat
+    destructors points the same way).
+- clFlowCard.cpp is the same shape, at five classes. Its text is
+  clFlowCard's Draw, Update, destructor, constructor and the two KeyLabel
+  functions (the .cpp, written in the reverse order and generated last to
+  first under -inline deferred), then one block per class: CardEntry,
+  clStringNode, CardBuy, NameEntry, CoinWait, CardRead, the key vectors.
+  Its tables are a walk from clFlowCard::Draw (the five Draw functions),
+  then Update (each class's Update followed by its Tick functions in
+  reverse, e.g. CoinWait_Update, TickFinish, Finish, TickCardSave,
+  TickChoice, TickPanelOpen, ShowReceiptTest), then the destructor and
+  constructor. So the five state classes are header classes whose functions
+  are generated behind their first user; "name_entry.hpp" in
+  NameEntry::Commit's debug string names one of the headers. That the
+  symbols are global says nothing: the unit is first in the link among the
+  users. This replaces the earlier reading "not a per-class header layout".
+  Open before it can be built that way: the same inlining question, here
+  down to 32-byte functions (CoinWait_TickFinish) called once from a
+  switch and still out of line.
+- resultscene_nm1 has the question in its mildest form (two functions),
+  answered there by the marked size limit. Inlining off for the whole unit
+  is not the answer in any of the three: nm1 then loses the list and
+  holder destructors the target inlines, KartMovement the pieces above.
+
+## Marks below 0x801D0000: classes, and what was tried on 12-22
+
+- 49 marks besides the two decided ones (StrippedHeaderFunction.h and
+  resultscene_nm1's size limit): 35 shape a register choice or the order of
+  two instructions (hand or permuter forms, most with a section in
+  docs/regalloc_patterns.md), 8 are pragmas around one function
+  (opt_common_subs, opt_propagation, opt_dead_assignments x3, scheduling
+  x2, auto_inline), 5 are about a class or library form (FlowCardCheck's
+  SlideIn signature, KeyBoard's vector, clFlowCard's clear / reserve /
+  name index), 1 is the goto in clMiyoshiCardCreate.
+- None came off. Tried this round, besides clFlowRound and
+  clMiyoshiCardCreate above:
+  - clFlowCard.cpp CoinWait_TickChoice (`opt_propagation off`): without
+    the pragma the direction is loaded after the panel in every form:
+    `in->dir` as the argument, a local, the panel in a local declared
+    after it, an inline wrapper with the arguments in either order, a
+    wrapper taking the screen, an inline accessor for the direction, a
+    member call. All 4 lines off.
+  - clRipple.cpp MorphNode's constructor (`cur = n | n`): `cur = n`,
+    `cur = this`, the assignment in the for-init, ahead of or between the
+    two stack addresses: all 2 lines off (the move stays behind the
+    addresses); the loop written with an index is 38 off.
+- The register marks were not retried one by one: each records its natural
+  form and the difference it gives, and the unit-level discoveries of this
+  week (generation order, header functions, unit flags) do not bear on a
+  register choice inside one function.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -5183,7 +5265,8 @@ main this way (fixed by 9498af9a3).
   to name the deque ctor's extab entry, its extabindex entry vanished and
   extab came out 0x20 short. Use tools/at_label_remap.py (snapshot before the
   edit), or map each `@N` of the HEAD raw object to the new raw object by
-  (section, offset, size) and rename the keys as a text edit.
+  (section, offset, size) and rename the keys as a text edit
+  (tools/rename_keys_by_place.py prints that map from two raw objects).
 - clCGameMR .sdata2 0x806D7278..0x806D7300 (landed): the pool starts with
   the RTTI name "clCGame" (0x806D7278), which other units' type_info in
   autodata .sdata read, so its `@N` key becomes `global:lbl_806D7278`
@@ -5213,3 +5296,43 @@ main this way (fixed by 9498af9a3).
   out `2.4, 4.2, <double>`: the conversion's 0x43300000_80000000 is made at
   code generation, after both frontend literals, whatever form the ternary
   takes (per-branch calls, `(float)delta` in each arm, if/else). Not solved.
+- FlowPanel .sdata2 0x806DA1A8..0x806DA200 (landed): the pool starts with
+  the table strings " " and "", then the constructor's 0.9, -4, -2.3, 0.75,
+  although the constructor is generated last (deferred, last in .text).
+  `#pragma defer_codegen off` on the constructor pools them early but also
+  moves the constructor to the front of .text. What fits: four named
+  `extern "C" const float` objects (g_flowPanelTextScale, ...Advance,
+  ...AdvanceJP, ...ScaleJP), declared before the constructor and defined at
+  the END of the file. File-scope data is placed at parse time, after the
+  tables' strings; a definition visible before a use (FlowPanel_Open) folds
+  that use into a second literal.
+- DisplayContext .sdata2 0x806DA268..0x806DA290 (not landed, 4 labels): with
+  prototypes for C_MTXOrtho/GXSetViewport (the implicit declarations pass
+  doubles) the floats match, but the target pools the unsigned int-to-float
+  double, then the signed one, then 0.0f, while TextRenderer_DrawEntry uses
+  them signed, 0.0f, unsigned (code and source order alike); the compile
+  gives 0.0f first. Not solved.
+- clCpop .sdata2 0x806DAED8..0x806DAF30 (landed): with the TextRow part's
+  five constants kept as named autodata labels, the rest of the file's
+  literals pool exactly from 0x806DAED8, which supports TextRow being a unit
+  of its own. When carrying `@N` keys over from the HEAD raw object, map
+  them once only: a second pass sees the already renamed keys as unknown.
+- clButtonLamp .sdata2 0x806DA260 (not landed, 2 labels): the two lamp bits
+  are adjacent bytes (4, 8) read with `lbz ...@sda21`. Defined at the end of
+  the file as `extern "C" const unsigned char` they match the code but land
+  in .sdata; `static const` one-element arrays land in .sdata2 4-aligned; a
+  two-byte array or struct is read through a base register; `static const`
+  scalars fold and `const volatile` ones change the code.
+- clFlowEntryBT .sdata2 0x806DACA8 (not landed, 11 labels): the pool holds
+  the ctor's fade-sprite numbers 320, 240, 1 between Draw's 6 and Update's
+  0.0165, but the ctor's own 0 after Update's 3. Plain literals give source
+  order (320/240/1 at the end); `extern "C" const` objects defined before
+  Update land after the literals, and declared early but defined at the end
+  they go to .sdata. Text order is Step, Draw, Update, dtor, ctor.
+- CardPrintFlow .sdata2 0x806DBF80 (not landed, 9 labels + 8 pointers): the
+  eight g_nameKeys*Ptr objects can be defined here (`extern const char *const
+  g_nameKeysXPtr = g_nameKeysX;` at the top lands them at the pool head), and
+  "E%d" lands in .sdata2 at the pool end only with `#pragma readonly_strings
+  on` (precedent: per-unit `-str reuse,readonly` in configure.py). Still
+  open: 1.0 (DrawError's Show z) must come before 640/480/320/240; a local,
+  `-inline deferred` and plain literals all give source order.

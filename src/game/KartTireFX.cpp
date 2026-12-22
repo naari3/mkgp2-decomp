@@ -30,11 +30,7 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void HSD_JObjCheckDependAll(HSD_JObj *jobj);
 void PSMTXCopy(const Mtx src, Mtx dst);
-HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
-void Object_RenderJObjTree(clNormal3D *model, int mask);
-void JObj_Show(clNormal3D *model, HSD_JObj *jobj, int flag);
-void JObj_Hide(clNormal3D *model, HSD_JObj *jobj, int flag);
+#include "game/clNormal3D.h"
 
 float g_kartTireFxScaleByKind[13] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.75f

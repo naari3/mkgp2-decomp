@@ -64,7 +64,7 @@ extern float FAbs_FloatAsDouble(float x);
 extern void Vec2_RotateY(void *, void *, float a);
 
 #pragma exceptions on
-extern void *KartDriver_GetKartRootMtx(void *);
+#include "game/KartItem.h"
 extern void Mtx44_GetTranslation_RowMajor(void *, void *);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -216,7 +216,6 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(float *vel, void *tar
 #endif
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int flag, float scale);
-extern float *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *, void *);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -454,7 +453,6 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void *KartDriver_GetKartRootMtx(void *);
 extern void Item_PrepareHitRebound(Item *, Vec3 *, Vec3 *, unsigned int *);
 extern void ItemHit_Dispatch(Item *, int, int, void *);
 extern void ShellPile_Spawn(Item *, TaruState *);

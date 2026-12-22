@@ -138,7 +138,7 @@ extern char sdata_806CF1C0_data_8041CB28[];
 extern char sdata_806CF1C0_data_8041CB48[];
 extern char sdata_806CF1C0_data_8041CB68[];
 extern char sdata_806CF1C0_data_8041CB88[];
-extern char MiniGame_data_8048E138[];
+#include "game/MiniGame.h"
 extern char sdata_806CF1C0_data_8048E178[];
 extern char sdata_806CF1C0_data_8048E194[];
 extern char sdata_806CF1C0_data_8048E1C0[];

@@ -200,10 +200,8 @@ void CarObject_HandleObstacleHit(void *car, BiribiriHitInfo *info);
 void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void *GetInputManager(void);
-void *GetRaceContextPtr();
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-unsigned char IsRaceStarted(void);
 void ItemObjectManager_PerFrameUpdate(void *);
 BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
 void KartItem_CancelActiveEffect(void *car);
@@ -242,10 +240,8 @@ void HudManager_SetSpeed(void *hud, float v);
 void *memset(void *p, int c, unsigned long n);
 
 extern unsigned int g_weatherSystem;
-extern unsigned char g_lakituStartAnimDone;
-extern unsigned char g_raceEnded;
+#include "game/clGame.h"
 extern float g_raceTimeRemaining;
-extern unsigned char g_autoAccelerate;
 extern const float lbl_806D7324;
 extern const float lbl_806D7328;
 extern const float lbl_806D732C;
@@ -426,7 +422,6 @@ C_REGION_BEGIN
 
 
 /* === BiribiriLand_UpdateObstacles === */
-void *GetCourseScene3D(void);
 void clNormal3D_Exec(void *o);
 float PSVECSquareMag(Vec *v);
 extern const float lbl_806D7350;
@@ -521,13 +516,11 @@ C_REGION_BEGIN
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void *GetRaceContextPtr();
 extern void MemoryManager_TimedFree(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
-extern void SetActiveCamera(int, void *);
-extern void SetPlayerCarObject(void *);
+#include "game/BootDispatcher.h"
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
@@ -536,7 +529,6 @@ extern void WeatherSystem_Dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
-extern struct clShadow *g_raceCamera;
 extern unsigned int g_weatherSystem;
 extern unsigned int g_itemBoxManager;
 
@@ -649,23 +641,15 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void ProcessSystemTick(int arg);
 void SoundDriver_GetOrCreate(int arg);
-int GetDisplayBufferIndex(void);
-void GetStartPosition(int idx, float *x, float *y, float *z);
-float GetCourseStartYaw(void);
 void CarObject_SetPosition(void *car, Vec *pos);
-const char **GetKartModelNameEntry(int chara, int arg);
 void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void SetCourseScene3D(void *scene);
 void PreloadEffectResources(int id);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
-extern int g_characterId;
-extern int g_pcbSlotMode;
 extern const char *g_biribiriObjFiles[];
 extern char __vt__7clCGame[];
 }

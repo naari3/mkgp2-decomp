@@ -18,12 +18,10 @@ extern "C" {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void *GetRaceContextPtr();
 extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
-extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
@@ -31,7 +29,7 @@ extern void __dt__7clCGameFv(void *, int);
 extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
-extern clShadow *g_raceCamera;
+#include "game/clGame.h"
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern unsigned int g_screenEffect;
 extern unsigned int g_drawManager;
@@ -154,7 +152,6 @@ extern void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
-extern unsigned char IsRaceStarted(void);
 extern void ItemObjectManager_PerFrameUpdate(void *ctx);
 extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *obj))[4];
@@ -191,10 +188,7 @@ extern void HudManager_SetKartSpeed(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float v);
 #include "game/DrawEffectPool.h"
 
-extern unsigned int g_lakituStartAnimDone;
-extern unsigned int g_raceEnded;
 extern unsigned int g_raceTimeRemaining;
-extern unsigned char g_autoAccelerate;
 
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
@@ -248,26 +242,19 @@ extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
 extern void DrawManager_GetOrCreate();
 extern void *GetCourseDataPtr(void);
-extern float GetCourseStartYaw(void);
-extern int GetDisplayBufferIndex(void);
-extern const char **GetKartModelNameEntry(int chara, int arg);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();
 extern void PreloadEffectResources(int id);
-extern void ProcessSystemTick(int arg);
 extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
-extern void SetCourseScene3D(void *scene);
 extern void SoundChannels_ClearAll();
 extern void SoundDriver_GetOrCreate(int arg);
 extern void TransitionEffect_GetOrCreate();
 extern void Vec3_Normalize(void *src, void *dst);
 
 /* --- extern decls: sda21-referenced data --- */
-extern int g_characterId;
-extern int g_pcbSlotMode;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */

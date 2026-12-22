@@ -90,15 +90,10 @@ extern InputState *g_pInputState;
 extern clTimerDisp *g_flowCardFader;
 void RefillChoice_MoveCursor(RefillChoice *, int);
 void RefillChoice_Update(RefillChoice *);
-int ItemUnlock_Get(int, int);
+#include "game/ItemTables.h"
 unsigned char ItemUnlock_Contains(int);
 int ItemUnlock_FindColumn(int);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
-int Item_GetIconSprite(int, void *);
-int Item_GetOverlayIcon(int);
-int Item_GetTier(int);
-const char *Item_GetLocalizedName(int);
-const char *Item_GetLocalizedAsset(int, int);
 void SpriteAnimParamBlock_Reload(void *, int);
 void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 void SpriteGroup_CreateOrInit(void *, const void *, int, float, float);
@@ -112,7 +107,7 @@ void SpriteHandle_Destroy(unsigned int);
 void SpriteHandle_SetPos(int, float, float);
 void ReleaseResource(int);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
-int isJapanese();
+#include "game/BootDispatcher.h"
 void TexMgr_SetTexture(TextManager *, const char *, ...);
 void TexMgr_SetPos(TextManager *, float, float);
 void TexMgr_ApplyAlign(TextManager *);

@@ -24,7 +24,7 @@ extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
 extern void Effect_CompoundRing_PlaceChildren(unsigned char *ring, Mtx34 *m, float yaw, float scale, float alpha);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern double sin(double x);
-extern RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 extern void Item_DecayVelocityScalar(ItemObject *item, float k);
 #ifdef __MWERKS__
 extern void Item_RenderHandheldByCharacter(ItemObject *item, Vec ofs, Vec rot, int flag, float scale);

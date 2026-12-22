@@ -55,12 +55,10 @@ static const FKVec s_position = { 10.0f, -5.5f, 3.0f };
 struct FKDriver { unsigned char opaque[0x384]; FKDriver(int, int, float*, int, int, int); };
 
 extern "C" {
-extern unsigned int g_characterId;
+#include "game/clGame.h"
 extern InputState* g_pInputState;
 extern PlayerData g_playerData;
-extern int g_gameMode;
 extern signed char g_flowHintFade, g_flowHintVariant;
-void SetSyncTarget(int);
 unsigned char PreloadResource(int);
 int CObj_LoadIntoGX(clCamera*, const FKVec*);
 int CObj_ApplyViewport(clCamera*, const FKVec*);
@@ -75,11 +73,10 @@ unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
 void TexMgr_SetTexture(TextManager*, const char*, ...);
 void TexMgr_SetPos(TextManager*, float, float);
-int isJapanese();
+#include "game/BootDispatcher.h"
 int GetCoinMilage(PlayerData *);
 void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);
-void SetKartVariant(int);
 void PlayDecideSE();
 unsigned char IsCardValid();
 

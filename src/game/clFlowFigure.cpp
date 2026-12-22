@@ -19,9 +19,8 @@ extern InputState *g_pInputState;
 extern int g_figurePeerAnimIds[];
 #include "game/PCBCheck.h"
 #include "game/CreditMgr.h"
-void PreloadResource(int id);
-void SetLocalPcbRole(int role);
-void SetSyncTarget(int target);
+#include "game/SpriteHandle.h"
+#include "game/clGame.h"
 }
 
 extern "C" {
@@ -32,7 +31,6 @@ extern int AttractJoin_Poll(void *self);
 extern int g_figurePeerAnimIds[];
 
 
-extern void ReleaseResource(int id);
 
 }
 
@@ -166,9 +164,6 @@ extern "C" {
 extern int g_pcbCreditChanged, g_gameMode;
 void PlayStats_IncPlayCount();
 void PlayStats_BeginPlaySession();
-void SetTimerModeEnabled(int);
-void SetLocalPcbRole(int);
-void SetSyncTarget(int);
 int AttractJoin_Poll(void *figure) {
     AttractJoinState *self = (AttractJoinState *)figure;
     if (self->next != -1) return self->next;
