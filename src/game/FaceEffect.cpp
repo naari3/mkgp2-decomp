@@ -1,3 +1,4 @@
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
@@ -23,9 +24,6 @@ void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXMultVec(const Mtx m, const Vec3 *src, Vec3 *dst);
 float Sinf_LUT_Wrap(float deg);
 float Cosf_LUT_Wrap(float deg);
-unsigned char SoundMgr_IsActive(int id);
-void SoundMgr_Stop(int id);
-void SoundMgr_PlaySE(int id);
 void *GetCourseScene3D(void);
 Mtx *CObj_GetProjMatrix_Cached(void *scene);
 }

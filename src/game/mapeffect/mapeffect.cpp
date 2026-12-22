@@ -14,8 +14,6 @@
  * Mangled names are bridged in tools/extab_user_renames.json.
  */
 
-#pragma readonly_strings on
-
 
 #include "game/clsound/ClSound.h"
 #include "game/types/HSD_JObj.h"
@@ -1355,7 +1353,3 @@ extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int arg) {
 
 inline void clMapEffectDKC::Draw(int mask) {
 }
-
-
-
-

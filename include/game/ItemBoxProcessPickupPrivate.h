@@ -1,5 +1,7 @@
 #ifndef GAME_ITEMBOXPROCESSPICKUPPRIVATE_H
 #define GAME_ITEMBOXPROCESSPICKUPPRIVATE_H
+
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/ItemSelect.h"
 extern int g_gameMode, g_itemChoiceMode;
 extern unsigned char g_isCommHost;
@@ -19,6 +21,4 @@ extern void ItemSelectChildSprite_Update(void *, int);
 extern void ItemSelectChildSprite_OnItemDecided(void *);
 extern void ItemSelectChildSprite_SetItem(void *, int, int);
 extern void KartItem_PlaySE_0x09(void *);
-extern void SoundMgr_Stop(int);
-extern void SoundMgr_PlaySE(int);
 #endif

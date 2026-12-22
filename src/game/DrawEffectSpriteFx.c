@@ -7,8 +7,6 @@
 #include "game/types/DebrisResponder.h"
 #include "game/types/DebrisArray.h"
 #pragma cplusplus reset
-/* String literals belong to .rodata in this TU. */
-#pragma readonly_strings on
 
 #include "game/DrawEffectAccess.h"
 #include "game/types/DrawEffect.h"

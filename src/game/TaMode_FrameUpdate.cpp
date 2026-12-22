@@ -21,7 +21,6 @@ static inline int RegisterGhost(float *matrix, void *render) {
 /* The shared speed table opens .rodata; the ghost file names (literals in
  * the record tables below) and the loading messages follow. */
 #include "game/speed_curves.h"
-#pragma readonly_strings on
 extern "C" {
 #ifndef __MWERKS__
 /* The console compiler emits these symbols in the RTTI and message pool. */

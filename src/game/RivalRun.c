@@ -33,6 +33,7 @@ typedef struct RRRivalAI {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/LakituStart.h"
@@ -756,8 +757,6 @@ static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Up
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 extern void clItemBoxManager_Update(void *);
-extern void WeatherSystem_Update(void *);
-extern void WeatherSystem_OnFinish(int);
 extern unsigned char HudManager_ResultOverlayDone(void *hud);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *hud, float v);
@@ -882,7 +881,7 @@ int clCGameRB::Update()
     }
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     if (g_weatherSystem) {
-        WeatherSystem_Update((void *)g_weatherSystem);
+        WeatherSystem_Update((WeatherSystem *)((void *)g_weatherSystem));
     }
     return -2;
 }

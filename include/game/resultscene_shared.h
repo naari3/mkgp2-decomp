@@ -155,14 +155,25 @@ struct ResultBufMid : ResultBuf {
     ~ResultBufMid() {}
 };
 
+/* The two lists of the choice panel. RESULTBUF_INLINE_DTORS: the unit that
+ * holds the panel (resultscene_nm1.cpp) has their empty destructors inline;
+ * the other units call that copy. */
 struct ResultBuf1 : ResultBufMid {
     ResultBuf1(int n) : ResultBufMid(n) {}
+#ifdef RESULTBUF_INLINE_DTORS
+    ~ResultBuf1() {}
+#else
     ~ResultBuf1();
+#endif
 };
 
 struct ResultBuf2 : ResultBufMid {
     ResultBuf2(int n) : ResultBufMid(n) {}
+#ifdef RESULTBUF_INLINE_DTORS
+    ~ResultBuf2() {}
+#else
     ~ResultBuf2();
+#endif
 };
 
 extern "C" {

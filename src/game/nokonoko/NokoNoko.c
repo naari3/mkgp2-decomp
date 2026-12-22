@@ -3,6 +3,7 @@
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
 #pragma cplusplus on
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/NokoNoko.h"
 #pragma cplusplus reset
@@ -316,7 +317,6 @@ extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
 
 extern double atan2(double, double);
-extern void SoundMgr_PlaySE(int id);
 #ifdef __MWERKS__
 extern void DrawEffect_SpawnWithDescriptor(int kind, Vec pos);
 #else

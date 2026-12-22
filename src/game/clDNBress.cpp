@@ -1,3 +1,4 @@
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/pmf.h"
 /*
  * 0x80226954..0x802280F8: clDNBress (dnBress.cpp), the ice dinosaur's breath
@@ -63,10 +64,6 @@ void *GetPlayerCarObject(void);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
-void SoundMgr_PlaySE(int id);
-void SoundMgr_SetPos(int id, Vec3f *pos);
-void SoundMgr_SetVolumeScale(int id, float vol);
-void SoundMgr_Stop(int id);
 float LUT_Cosine(float a);
 float LUT_Sine(float a);
 void DebugPrintf(const char *fmt, ...);

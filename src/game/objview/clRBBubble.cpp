@@ -26,6 +26,7 @@ C_REGION_BEGIN
 #include "game/types/Vec3.h"
 C_REGION_END
 #pragma cplusplus on
+#include "game/mapeffect/WeatherSystem.h"
 struct HSD_JObj;
 struct HSD_MObj;
 struct HSD_CObj;
@@ -63,10 +64,6 @@ void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 float PSVECSquareMag(const Vec3 *);
 float LUT_Sin12Bit(float);
 void __assert(char *, int, char *);
-unsigned char SoundMgr_IsActive(int);
-void SoundMgr_Stop(int);
-void SoundMgr_PlaySE(int);
-void SoundMgr_SetPos(int, const Vec3 *);
 void *AllocArray(unsigned long);
 void MemoryManager_Free(void *p);
 void DebugPrintf(const char *fmt, ...);

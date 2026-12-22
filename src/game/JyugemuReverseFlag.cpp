@@ -1,6 +1,7 @@
 /* Lakitu's "reverse" warning flag. Built with -inline deferred, which emits
  * the functions in reverse source order (target: SetState, Render, Tick,
  * destructor, constructor, SetEnable). */
+#include "game/mapeffect/WeatherSystem.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MathInline.h"
 #include "game/types/Vec3.h"
@@ -21,7 +22,6 @@ void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 void Vec3_Normalize(Vec3 *, Vec3 *);
 double sin(double);
 double atan2(double, double);
-void WeatherSystem_SetReverseWarning(unsigned char);
 void Object_RenderJObjTree(void *model, int mask);
 void Object_DtorWithGXSync(void *model, int del);
 void clNormal3D_SetScale(clNormal3D *n, float a, int mode, float b, float c, float d);

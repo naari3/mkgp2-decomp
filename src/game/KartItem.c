@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver_InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #pragma cplusplus on
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/voice/RaceVoice.h"
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
@@ -315,8 +316,6 @@ int AnimState_UpdateEquipped(KartDriver *kart)
 }
 
 /* ---- SetAnimState.c ---- */
-extern int SoundMgr_PlaySE(int sound_id);
-extern int SoundMgr_SetPosXYZ(int sound_id, float x, float y, float z);
 
 typedef struct AnimStateObj {
     void *obj;
@@ -559,9 +558,7 @@ void HomingMarker_Stop(void *p);
 
 #include "game/types/ItemPick.h"
 
-int SoundMgr_PlaySE(int id);
 float *Object_GetJObjLocalMatrix(void *object);
-void SoundMgr_SetPos(int id, Vec3f *pos);
 
 int KartItem_TickEffectStage_b(KartDriver *kart)
 {
@@ -663,11 +660,7 @@ void HomingMarker_Stop(void *p);
 
 extern void ISESlot_StartCleanup(void *slot, int arg);
 void ISESlot_SetByte18c(void *slot, int value);
-unsigned char SoundMgr_IsActive(int se);
-int SoundMgr_PlaySE(int id);
 float *Object_GetJObjLocalMatrix(void *object);
-void SoundMgr_SetPos(int se, Vec3f *pos);
-void SoundMgr_Stop(int se);
 
 int KartItem_TickTrailingFx(KartDriver *kart)
 {

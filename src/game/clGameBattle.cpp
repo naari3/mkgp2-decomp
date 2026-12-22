@@ -15,6 +15,7 @@
  * Every part uses the real symbol names (no `_pN` aliases left); the frame
  * update reads the karts and item roulettes through the VsCarObject and
  * ItemSelectView layouts. */
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
@@ -690,8 +691,6 @@ void race_result_handler(void *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(void *path);
 int CountPeersWithRole(int role);
 KartDriver *CarObject_GetRenderObj(void *car);
-void WeatherSystem_StartRace(void);
-void WeatherSystem_OnFinalLap(void);
 int RaceSlot_GetDriverId(int slot);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
 void AIItemSlot_SetPosition(int slot, void *pos);
@@ -743,7 +742,6 @@ static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Upda
 #endif
 CommRingEntry *RingBuffer_GetEntryHead(void);
 void HudManager_ShowTimeUp(void *hud);
-void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -770,11 +768,9 @@ void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void CoinEvent_PlayResultSE(void *car, int pos);
 void LapBannerScene_TriggerBannerAnim(void *banner);
-void WeatherSystem_OnLap(void);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
-void WeatherSystem_Update(void *weather);
 }
 
 static inline void *VsTitleStats(void)

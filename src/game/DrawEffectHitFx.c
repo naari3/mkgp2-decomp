@@ -1,7 +1,5 @@
 #include "game/DrawEffectAccess.h"
 
-#pragma readonly_strings on
-
 typedef struct { const char *joints[3]; } StarJoints;
 
 

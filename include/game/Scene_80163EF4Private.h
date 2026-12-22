@@ -2,6 +2,8 @@
 #ifndef GAME_SCENE_80163EF4_PRIVATE_H
 #define GAME_SCENE_80163EF4_PRIVATE_H
 
+#include "game/mapeffect/WeatherSystem.h"
+
 #include "game/clsound/ClSound.h"
 
 #include "game/Scene_80163C68Private.h"
@@ -50,13 +52,9 @@ void Object_SetByte10_Return1(clCamera *, int);
 void Jyugemu_Flag_SetKartDriver(void *, void *);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
-void WeatherSystem_OnFinish(int);
-void WeatherSystem_OnFinalLap();
 void LapBannerScene_TriggerBannerAnim(void *);
-void WeatherSystem_OnLap();
 void clItemBoxManager_Update(void *);
 void CoinSystem_TimedUpdate();
-void WeatherSystem_Update(void *);
 float Saturate_Double(float, float, float);
 }
 #endif

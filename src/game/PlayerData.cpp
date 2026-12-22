@@ -9,6 +9,7 @@
  * PlayerDataCard.cpp before it reads the same pools, but the GC/1.2.5n unit
  * PlayerData_AllCupsCleared3rd sits between the two.
  */
+#include "game/clsound/ClSound.h"
 #include "game/types/PlayerData.h"
 
 extern "C" {
@@ -309,7 +310,6 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 
 
 #pragma push
-extern void SoundMgr_Play(int id);
 extern void SetCardVolumeFlagByte(unsigned char flag);
 
 #pragma pop

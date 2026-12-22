@@ -116,5 +116,3 @@ void clCSSceneGetRace::Destroy() {
 extern "C" clCSSceneGetRace *clCSSceneGetRace_Create(void) {
     return new clCSSceneGetRace;
 }
-
-#pragma readonly_strings on

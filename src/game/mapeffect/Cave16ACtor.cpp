@@ -1,8 +1,7 @@
+#include "game/mapeffect/WeatherSystem.h"
 #include "game/types/reg_args.h"
 #include "../src/game/mapeffect/mapfx16a_private.h"
 #include "game/types/clDKRain.h"
-
-#pragma readonly_strings on
 
 /* This TU owns its rodata pool (0x8036CF68..0x8036D540): the ctor reaches it
  * through the section anchor, which puts the pool lis ahead of the vtable
@@ -27,13 +26,9 @@ extern void Object_SetColorAlphaOnly(void *, float a, int);
 #endif
 extern void Object_RenderJObjTree(void *, int);
 extern void RainScreen_Draw(RainScreen *);
-extern unsigned char SoundMgr_IsActive(int);
-extern unsigned char SoundMgr_PlaySE(int);
-extern void SoundMgr_SetVolume(int, int);
 extern void *CObj_GetLineBufferPtr(void *);
 extern void RainScreen_Update(RainScreen *, void *, float *);
 extern void JObjTree_TranslateTObjs(void *, float, float);
-extern void SoundMgr_Stop(int);
 extern void Object_DtorWithGXSync(void *, int);
 extern void MemoryManager_TimedFree(void *);
 

@@ -1,4 +1,3 @@
-#pragma readonly_strings on
 /* 53 TUs merged by tools/merge_tus.py, .text 0x801a1798..0x801b70ec.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
