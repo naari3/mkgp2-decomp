@@ -541,7 +541,7 @@ extern void DrawEffect_NoopUpdate(void); /* draw-effect factory descriptor */
  * have left the screen; DrawCb queues Draw in the sorted draw list; Draw
  * emits one screen-space quad per live particle through the GX FIFO.
  */
-typedef struct Particle {
+typedef struct BurstParticle {
     float x;      /* 0x00 */
     float y;      /* 0x04 */
     float z;      /* 0x08 */
@@ -551,7 +551,7 @@ typedef struct Particle {
     float vrot;   /* 0x18 */
     signed char delay; /* 0x1C */
     signed char dead;  /* 0x1D */
-} Particle;
+} BurstParticle;
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 static inline void GXPosition3f32(float x, float y, float z) {
     GXFIFO.f32 = x;
@@ -564,9 +564,9 @@ static inline void GXColor4u8(unsigned char r, unsigned char g, unsigned char b,
     GXFIFO.u8 = b;
     GXFIFO.u8 = a;
 }
-#define PARTICLES(self) ((Particle *)(self)->target)  /* the effect keeps its particle array there */
+#define PARTICLES(self) ((BurstParticle *)(self)->target)  /* the effect keeps its particle array there */
 extern void HSD_StateInitDirect(int a, int flags);
-extern Particle *AllocArray(unsigned long size);
+extern BurstParticle *AllocArray(unsigned long size);
 extern void MemoryManager_Free(void *p);
 extern float Rand_RangeFloat(float lo, float hi);
 void ParticleBurst_Draw(DrawEffect *self);
@@ -816,7 +816,7 @@ void ParticleBurst_Update(DrawEffect *self)
     switch (self->state) {
     case 0:
         self->slot.active = 1;
-        self->target = (unsigned char *)AllocArray(36 * sizeof(Particle));
+        self->target = (unsigned char *)AllocArray(36 * sizeof(BurstParticle));
         for (i = 0; i < 36; i++) {
             late = i >= 36 / 2;
             PARTICLES(self)[i].x = 320.0f;
@@ -898,7 +898,7 @@ void ParticleBurst_DrawCb(DrawEffect *self) {
 void ParticleBurst_Draw(DrawEffect *self) {
     Mtx44 m;
     Mtx34 m34;
-    Particle *p;
+    BurstParticle *p;
     const unsigned char *c;
     float x;
     float y;
