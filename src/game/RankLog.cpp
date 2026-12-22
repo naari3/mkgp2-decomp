@@ -73,7 +73,6 @@ unsigned int g_hazardZonesTouched;
 int g_hazardPassCount;
 extern int g_technicalTitleGrade;
 extern int g_raceResult;
-extern const float lbl_806D4DD0;
 extern int g_prevRaceResult;
 extern int g_prevPrevRaceResult;
 extern int g_cupId;
@@ -88,7 +87,6 @@ extern int g_airStateFrames;
 extern int g_rankLogPrevZone;
 extern int g_rankLogStandstillFrames;
 extern int g_maxCoins;
-extern const float lbl_806D4DD4;
 
 #include "game/types/PlayerData.h"
 
@@ -101,23 +99,6 @@ extern RankEntry *RaceResult_GetRankEntry(int i);
 extern void DebugPrintf(const char *fmt, ...);
 void DetermineTitle(unsigned char arg);
 extern char *g_rankLogEmptyText;
-extern char lbl_806D4A44[4];
-char *g_rankLogEmptyText = lbl_806D4A44;
-int g_rankingPosition = -1;
-int g_raceResult = -1;
-int g_rankLogPrevAir = -1;
-int g_airStateFrames = -1;
-int g_technicalTitleGrade = -1;
-int g_playCount = -1;
-int g_titleRoundRank = -1;
-float g_titleRoundTime = -1.0f;
-int g_rankLogStandstillFrames = -1;
-int g_maxCoins = -1;
-int g_prevRaceResult = -1;
-int g_prevPrevRaceResult = -1;
-int g_rankLogPrevZone = -1;
-extern char lbl_806D4DD8[5];
-extern char lbl_806D4DE0[7];
 char g_titleTextBuf[0x200];
 extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
@@ -287,87 +268,62 @@ static TargetCup sBattleTargets[8] = {
 /* The title names: their file names are literals, right after the speed
  * table, ahead of the title table and of the functions' data. */
 extern "C" {
-extern char lbl_806D4910[];
-extern char lbl_806D4918[];
-extern char lbl_806D4920[];
-extern char lbl_806D4928[];
-extern char lbl_806D4930[];
-extern char lbl_806D4938[];
-extern char lbl_806D493C[];
-extern char lbl_806D4944[];
-extern char lbl_806D494C[];
-extern char lbl_806D4954[];
-extern char lbl_806D495C[];
-extern char lbl_806D4964[];
-extern char lbl_806D496C[];
-extern char lbl_806D4974[];
-extern char lbl_806D497C[];
-extern char lbl_806D4984[];
-extern char lbl_806D498C[];
-extern char lbl_806D4994[];
-extern char lbl_806D499C[];
-extern char lbl_806D49A4[];
-extern char lbl_806D49AC[];
-extern char lbl_806D49B4[];
-extern char lbl_806D49BC[];
-extern char lbl_806D49C4[];
-extern char lbl_806D49CC[];
-extern char lbl_806D49D4[];
-extern char lbl_806D49DC[];
-extern char lbl_806D49E4[];
-extern char lbl_806D49EC[];
-extern char lbl_806D49F4[];
-extern char lbl_806D49FC[];
-extern char lbl_806D4A04[];
-extern char lbl_806D4A0C[];
-extern char lbl_806D4A14[];
-extern char lbl_806D4A1C[];
-extern char lbl_806D4A24[];
-extern char lbl_806D4A2C[];
-extern char lbl_806D4A34[];
-extern char lbl_806D4A3C[];
 }
 TitleName g_titleNames[38] = {
-    { (char *)"ルーキー", (char *)&lbl_806D4910 },
+    { (char *)"ルーキー", (char *)"Rookie" },
     { (char *)"アタッカー", (char *)"Attacker" },
-    { (char *)"ドライバー", (char *)&lbl_806D4918 },
-    { (char *)"レーサー", (char *)&lbl_806D4920 },
-    { (char *)"リーダー", (char *)&lbl_806D4928 },
-    { (char *)&lbl_806D4930, (char *)&lbl_806D4938 },
-    { (char *)&lbl_806D493C, (char *)&lbl_806D4944 },
-    { (char *)"ファイター", (char *)&lbl_806D494C },
-    { (char *)"マスター", (char *)&lbl_806D4954 },
-    { (char *)"チャンプ", (char *)&lbl_806D495C },
-    { (char *)"イナズマ", (char *)&lbl_806D4964 },
-    { (char *)"サムライ", (char *)&lbl_806D496C },
-    { (char *)&lbl_806D4974, (char *)&lbl_806D497C },
-    { (char *)"ヒーロー", (char *)&lbl_806D4984 },
-    { (char *)"ヒロイン", (char *)&lbl_806D498C },
-    { (char *)"プリンス", (char *)&lbl_806D4994 },
+    { (char *)"ドライバー", (char *)"Driver" },
+    { (char *)"レーサー", (char *)"Racer" },
+    { (char *)"リーダー", (char *)"Leader" },
+    { (char *)"エース", (char *)"Ace" },
+    { (char *)"スター", (char *)"Star" },
+    { (char *)"ファイター", (char *)"Fighter" },
+    { (char *)"マスター", (char *)"Master" },
+    { (char *)"チャンプ", (char *)"Champ" },
+    { (char *)"イナズマ", (char *)"Thunder" },
+    { (char *)"サムライ", (char *)"Samurai" },
+    { (char *)"ナイト", (char *)"Knight" },
+    { (char *)"ヒーロー", (char *)"Hero" },
+    { (char *)"ヒロイン", (char *)"Heroine" },
+    { (char *)"プリンス", (char *)"Prince" },
     { (char *)"プリンセス", (char *)"Princess" },
-    { (char *)&lbl_806D499C, (char *)&lbl_806D49A4 },
-    { (char *)"クイーン", (char *)&lbl_806D49AC },
+    { (char *)"キング", (char *)"King" },
+    { (char *)"クイーン", (char *)"Queen" },
     { (char *)"カイザー", (char *)"Conqueror" },
-    { (char *)"マリカ名人", (char *)&lbl_806D49B4 },
-    { (char *)&lbl_806D49BC, (char *)&lbl_806D49C4 },
-    { (char *)&lbl_806D49CC, (char *)"Lone Wolf" },
-    { (char *)&lbl_806D49D4, (char *)&lbl_806D49DC },
-    { (char *)&lbl_806D49E4, (char *)&lbl_806D49EC },
-    { (char *)&lbl_806D49F4, (char *)&lbl_806D49FC },
-    { (char *)&lbl_806D4A04, (char *)"WarMachine" },
+    { (char *)"マリカ名人", (char *)"Artist" },
+    { (char *)"走り屋", (char *)"Runner" },
+    { (char *)"一匹狼", (char *)"Lone Wolf" },
+    { (char *)"\226\\\202\352\224n", (char *)"Mustang" },
+    { (char *)"黒豹", (char *)"Panther" },
+    { (char *)"勝負師", (char *)"Duelist" },
+    { (char *)"戦闘機", (char *)"WarMachine" },
     { (char *)"暴走列車", (char *)"TrainFleet" },
-    { (char *)&lbl_806D4A0C, (char *)&lbl_806D4A14 },
-    { (char *)&lbl_806D4A1C, (char *)"Lion King" },
-    { (char *)&lbl_806D4A24, (char *)"Blast King" },
-    { (char *)&lbl_806D4A2C, (char *)"Speed King" },
-    { (char *)"マリカ大王", (char *)&lbl_806D4A34 },
+    { (char *)"韋駄天", (char *)"Idaten" },
+    { (char *)"獅子王", (char *)"Lion King" },
+    { (char *)"撃墜王", (char *)"Blast King" },
+    { (char *)"爆走王", (char *)"Speed King" },
+    { (char *)"マリカ大王", (char *)"MK King" },
     { (char *)"マリカ覇王", (char *)"MK Kaiser" },
     { (char *)"マリカ帝王", (char *)"MK Emperor" },
     { (char *)"マリカ魔王", (char *)"MK Demon" },
-    { (char *)"マリカ鬼神", (char *)&lbl_806D4A3C },
+    { (char *)"マリカ鬼神", (char *)"MK Lord" },
     { (char *)"最強伝説", (char *)"Legendary" }
 };
 #include "src/game/RankLog_titles.inc"
+char *g_rankLogEmptyText = "";
+int g_rankingPosition = -1;
+int g_raceResult = -1;
+int g_rankLogPrevAir = -1;
+int g_airStateFrames = -1;
+int g_technicalTitleGrade = -1;
+int g_playCount = -1;
+int g_titleRoundRank = -1;
+float g_titleRoundTime = -1.0f;
+int g_rankLogStandstillFrames = -1;
+int g_maxCoins = -1;
+int g_prevRaceResult = -1;
+int g_prevPrevRaceResult = -1;
+int g_rankLogPrevZone = -1;
 extern TitleCheckFn g_bonusCupTitleChecks[1];
 extern TitleCheckFn g_otherModeTitleChecks[1];
 unsigned char TitleCheck_AlwaysFalse(void);
@@ -603,8 +559,6 @@ static inline int TargetScore(void)
 
 #include "game/types/KartDriver.h"
 
-extern const float lbl_806D4DC8; /* 0.0 */
-extern const float lbl_806D4DCC; /* 0.5 */
 extern unsigned char g_raceEnded;
 extern int g_rankLogPrevAir;  /* previous air state */
 extern int g_airStateFrames;  /* frames since air-state change, -1 = unset */
@@ -804,24 +758,24 @@ char *get_title_name(void *self, int title, unsigned char count, int unused, int
 
     if (title < 0 || title >= 0xBB) {
         DebugPrintf("TitleID error %d - game/ranklog.cpp Line.719\n", title);
-        return lbl_806D4A44;
+        return "";
     }
     if (name < 0 || name >= 0x26) {
         DebugPrintf("NameID error %d - game/ranklog.cpp Line.723\n", name);
-        return lbl_806D4A44;
+        return "";
     }
     tbl = RankLog_titleEntries;
     off = title * (int)sizeof(TitleEntry);
     tstr = TitleStr(title);
     switch (((const TitleEntry *)((const char *)tbl + off))->type) {
     case 0:
-        sprintf(g_titleTextBuf, lbl_806D4DD8, tstr, NameStr(name));
+        sprintf(g_titleTextBuf, "%s%s", tstr, NameStr(name));
         break;
     case 1:
         sprintf(g_titleTextBuf, tstr);
         break;
     case 2:
-        sprintf(g_titleTextBuf, lbl_806D4DE0, count, tstr, NameStr(name));
+        sprintf(g_titleTextBuf, "%d%s%s", count, tstr, NameStr(name));
         break;
     default:
         memset(g_titleTextBuf, 0, 0x200);
@@ -850,7 +804,7 @@ void RankLog_InitStartRace(void *self)
     g_undefeatedStreak = 0;
     g_defeatCount = 0;
     g_titleRoundRank = -1;
-    g_titleRoundTime = lbl_806D4DD4;
+    g_titleRoundTime = -1.0f;
     g_titleRoundCup = 0;
     g_titleRoundLong = 0;
     g_titleRoundReverse = 0;
@@ -989,7 +943,7 @@ void TitleStats_IncTotalRaces(void *self, int slot)
 void TitleStats_MarkAllCoursesClearedIfDistance(void *self, int slot, float dist)
 {
     if (IsLocalSlot(slot) == 1) {
-        if (dist >= lbl_806D4DD0) {
+        if (dist >= 5.0f) {
             g_allCoursesCleared = 1;
         }
     }
@@ -1202,7 +1156,7 @@ void RankLog_UpdatePerFrame(void)
             g_airStateFrames = 0;
         }
     }
-    if (lbl_806D4DC8 == KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(car)) && air == 0) {
+    if (0.0f == KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(car)) && air == 0) {
         g_rankLogStandstillFrames++;
         if (g_rankLogStandstillFrames > g_maxCoins) {
             g_maxCoins = g_rankLogStandstillFrames;
@@ -1224,7 +1178,7 @@ void RankLog_UpdatePerFrame(void)
     if (zones != 0) {
         int idx = ZoneTable_FindContaining(zones, &pos);
         if (idx >= 0) {
-            if (speed < lbl_806D4DCC * maxSpeed) {
+            if (speed < 0.5f * maxSpeed) {
                 g_hazardZonesTouched |= 1 << idx;
             }
         } else if (g_rankLogPrevZone >= 0 && !(g_hazardZonesTouched & (1 << g_rankLogPrevZone))) {
