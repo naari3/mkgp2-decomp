@@ -1,9 +1,9 @@
-#ifndef GAME_TYPES_PARTICLE_H
-#define GAME_TYPES_PARTICLE_H
+#ifndef GAME_TYPES_BRESSPARTICLE_H
+#define GAME_TYPES_BRESSPARTICLE_H
 
 #include "game/types/Vec3f.h"
 
-typedef struct Particle {
+typedef struct BressParticle {
     unsigned char active;
     Vec3f v;
     Vec3f pos;
@@ -16,6 +16,6 @@ typedef struct Particle {
     float dvy;
     float dvz;
     int delay;
-} Particle;
+} BressParticle;
 
-#endif /* GAME_TYPES_PARTICLE_H */
+#endif /* GAME_TYPES_BRESSPARTICLE_H */

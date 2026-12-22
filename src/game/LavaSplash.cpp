@@ -19,7 +19,8 @@ typedef float Mtx[3][4];
 
 #include "game/types/clLavaSplash.h"
 
-extern const char LavaSplash_rodata_8036E728[0x18] = {0};
+/* Six zero floats nothing reads, ahead of the resource names. */
+static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 extern "C" {
 extern float g_randTable64[64];
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);

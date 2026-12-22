@@ -39,7 +39,9 @@ struct NamCamBuffers {
         if (pixels) { MemoryManager_Free(pixels); pixels = 0; }
     }
 };
-struct NamCamCapture {
+/* The clEzNamCam2 camera session: image and buffer owners plus the pixel
+ * buffer (not the attract/photo-flow NamCamCapture in types/). */
+struct NamCamSession {
     /* These two ordinary owning wrappers intentionally have no throw spec. */
     struct ImageOwner {
         NamCamImage *p;
@@ -54,13 +56,13 @@ struct NamCamCapture {
     unsigned char ready;
     char pad09[3];
     void *pixels;
-    NamCamCapture();
-    ~NamCamCapture() { NamCam_End(); MemoryManager_Free(pixels); }
+    NamCamSession();
+    ~NamCamSession() { NamCam_End(); MemoryManager_Free(pixels); }
 };
-struct NamCamCaptureHolder {
-    NamCamCapture *p;
-    NamCamCaptureHolder(NamCamCapture *q) : p(q) {}
-    ~NamCamCaptureHolder() throw() { delete p; }
+struct NamCamSessionHolder {
+    NamCamSession *p;
+    NamCamSessionHolder(NamCamSession *q) : p(q) {}
+    ~NamCamSessionHolder() throw() { delete p; }
 };
 
 #include "game/NamCamCounters.h"
@@ -70,7 +72,7 @@ struct NamCamFlow {
     void *vptr;
     unsigned char finished;
     char pad05[3];
-    NamCamCapture *capture;
+    NamCamSession *capture;
     int player;
     clIntCounter *fade;
     int color;
@@ -102,7 +104,7 @@ struct NamCamListHolder {
 /* The camera scenes' base: capture, fade and the countdown timer. */
 class clNamcamMenuInterface : public clSceneInterface {
 public:
-    NamCamCaptureHolder capture;
+    NamCamSessionHolder capture;
     int player;
     VHolder<clIntCounter> fade;
     int color;

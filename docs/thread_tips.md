@@ -4043,6 +4043,22 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
     writes the @etb/@eti keys of the new block; the function renames of the
     old block stay behind and the link fails with undefined symbols. Move
     the lines (text edit), then `tools/fix_at_keys.py` for both units.
+- **CarBodyDamage: entry removed (12-22).** The unit is not deferred: its
+  functions are written in address order (the extab order is the address
+  order, which both forms give). clDamageAction's destructor is inline: its
+  out-of-line copy sits right behind the C7ItemOwners constructor because
+  that constructor's exception table is its first user, and the base class
+  is queued when ~clDamage (the first derived destructor) is generated,
+  between clDamage and clTornadoDamage. The straight form then had one
+  thing wrong: three pairs of 12-byte initialiser images in .rodata came
+  out in address order of their functions, the target has them reversed.
+  Images are allocated when a body is READ, so the two `Work` members and
+  `Snap` are inline functions read early (Tornado, Fly, TractorBeam); a big
+  inline member is not expanded and its copy lands behind its first caller,
+  which is where the target has both.
+  Signs to look for elsewhere: a function that directly follows its only
+  caller may be an inline member; a base destructor directly behind a
+  constructor whose members can throw is an inline one.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not
@@ -4263,3 +4279,75 @@ Lane 1 sweeps (12-22):
   names. Moving the index inlines, wrapping the class init in an inline, or
   making the class names static objects did not move them. WIP copy:
   /mnt/project-files/lane3/DListUtil_literals_wip.c.
+
+## Fakematches at 0x801D0000 and up: natural forms retried after the type work (lane 1, 12-22)
+
+Each mark below was put back to the form its `natural:` comment names (or the
+`#else` branch), against the headers as of 3d35b0a15, and rebuilt; main.dol
+differed every time, so every mark stays. One build each, with
+`rm -f build/GNLJ82/main.dol && ninja` and the sha check.
+
+- FlowPanel.c ShowPanelIcon / SetPanelIconPosition: plain `position.y` (both).
+- clEnemyThink.cpp: all five `#ifdef __MWERKS__` blocks switched to the
+  `#else` form one at a time (rear-point loop, left-point loop, the two OR
+  row copies, the diagonal loop).
+- ThinkBoxCreate.cpp: Pair with `Read_U32[kart]` and
+  `EnemyParam_GetKartSpeedScales()[kart]` (one copy, then both copies);
+  AI_SystemDtor with indexed loops, no `empty` local and propagation on.
+- clEnemyRunInterface.cpp: groundedSetWaypoint `#else` (both ifdefs);
+  SetScaledWallVector set-then-scale; the byte `switch` as `if (...) return 1`.
+  apply_push `push = self->push` does not compile (PhysicsPlainVec vs Vec).
+  The rival rayStart form cannot be tested by a plain edit: it renumbers the
+  unit's function statics (`@1820 -> g_enemyAvoidAngle` then lands on the
+  wrong object; at_label_remap reports 0 keys because the static is renamed
+  by address, not by a renames key).
+- NamCamFlow.cpp: both label positions read directly; `UiSE_TimeVoice(self->timer)`.
+- clMnPopup.cpp MsgPopup_GetCurrent: plain read, `if (g_popupTasks)` first,
+  ternary, result local, if/else. Target keeps `li -1; blr` and a separate
+  `lwz; blr`.
+- csSceneCoinMilage.cpp: `f` assigned before the cast.
+- clDNStartDino.cpp: non-volatile reference to ember->vel.
+- ItemAliasSprite.c: `DrawPrimarySprite(this)` with `self = this`.
+- TireSprite.cpp: `s->vx[i]` etc. and the same UV pair twice.
+- clMrrDisp2.cpp: `RivalVector projection(end)` then scale in place.
+- clNameDisp.cpp: `g_nameDispPlatePos[index].x` without the mask.
+- amcoin.c `&CoinTable[tmp.coinSetting]`; amnet.c `&g_amNetTrace[n & 7]`.
+- acsocket.c: the four functions without `#pragma opt_lifetimes off` (one at
+  a time), AcceptAddressOffset `#else`.
+
+Not retried (no natural form written, or not this lane's): clEnemyParam.cpp
+(natural unknown), clDNBress.cpp (natural unknown), THPDec.c (temporary's
+name unknown), clEnemyRunInterface.cpp KartPhysics_GroundedMovement scope,
+clMnPopup.cpp clMnPopupManager_Update, amsrv.c (TU-level setting),
+PlayerData.c (lane 2), the file-level FAKEMATCH notes (clEzMenu, NamCamFlow
+zero words, clNameDisp counters, clMnPopup data order), and the marks waiting
+for the user (clMnYesNoWindow, clCSSceneAccoladeTA).
+
+Single follow-ups, same day: MsgPopup_GetCurrent compiled naturally gives
+`lwz; li r3,-1; cmplwi; beqlr; lwz; blr` (the -1 hoisted, beqlr formed);
+an inline accessor, a `switch`, and an if/else result local all give the same.
+clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
+`&tbl[0]`, `tbl + 0`, `*&tbl`, an unsized `[]` declaration and a
+`static const AILapRule *const` alias all lose the folded offset.
+
+## Shared popup tables and a unit's .rodata without its .sdata2 (12-22, lane 2)
+
+- `include/game/popup_tables.h` holds the yes/no popup tables (title sprite
+  rows, Japanese and English texts) as static consts. Five units carry a copy:
+  resultscene_nm1 (named, it reads them), CardCreditFlow (uses the header),
+  clFlowCard, clCSSceneAccoladeTA and the rodata_803EFEA0.c autodata
+  (ContinueScene); the last three still spell it out as raw data. Their short
+  texts (" ", "%d00円", "作る", "する", "しない", "Please") are literals of 8 bytes
+  or less, so they land in .sdata2.
+- A unit can now own its .rodata while its .sdata2 stays in an autodata file:
+  tools/postprocess_sdata2.py also renames the unit's local .sdata2 literals
+  that its .rodata points at, by the target's .rela.rodata at the same offset
+  (it already did this for .text). Plain float literals in the code are
+  renamed the same way, so no `extern const float lbl_...` is needed.
+- CardCreditFlow's .sdata2 order (244 450 400, magic, 193 346 454, 60 -1) did
+  not come out of literals, named statics, or int/float spellings: C++ folds a
+  `static const float` into a literal, so "named first" does not apply. Left in
+  sdata2_806DBE00.c.
+- An autodata file that nothing reads is dropped by the link: list its object
+  under force_active in config.yml (MapAnim's tail lbl_803EEE68 and
+  CardCreditFlow's <vector> texts lbl_803EF4B4).
