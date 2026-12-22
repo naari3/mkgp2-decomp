@@ -62,12 +62,9 @@ extern int FaceEffect_GetEmblemRes(int set);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int line);
 extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
 #include "game/types/tween_set_order.h"
+#include "game/SpriteHandle.h"
 void Tween_Set(clFloatCounter *t, int frames, float from, float to);
 float Tween_GetValue(clFloatCounter *t);
-void ResCtrl_Clear(ResCtrl *c);
-void SpriteHandle_DrawOnce(ResCtrl *c, int layer);
-extern void PreloadResource(int id);
-extern void ReleaseResource(int);
 }
 
 extern "C" int HitMessageOverlay_Init(void)

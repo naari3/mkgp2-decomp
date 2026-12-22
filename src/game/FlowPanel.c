@@ -22,6 +22,7 @@
 #include "game/types/Vec2.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowPanelNative.h"
+#include "game/SpriteHandle.h"
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -213,7 +214,6 @@ extern "C" void FlowPanel_Update(FlowPanel *self, unsigned char pressed) {
 
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *rc, int layer);
 void SpriteAnim_Draw(void *label);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *text, int layer);

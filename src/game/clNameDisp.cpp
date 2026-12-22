@@ -23,6 +23,7 @@
 #include "game/types/clCDispInterface.h"
 #include "game/types/HudPosition.h"
 #include "game/types/HudSelectionPosition.h"
+#include "game/SpriteHandle.h"
 #undef clCounterInterface
 
 extern "C" {
@@ -34,7 +35,6 @@ void TexMgr_SetTextureW(TextManager *, const char *, ...);
 void TexMgr_SetScale(TextManager *, float, float);
 void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
-void ReleaseResource(int);
 }
 
 static const char *internationalLabels[13] = {

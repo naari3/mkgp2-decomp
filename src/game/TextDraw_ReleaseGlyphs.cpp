@@ -1,8 +1,8 @@
 /* Release the large or the normal resource of every glyph the text
  * manager holds (the list ends at 0xFFFF), then empty the list. */
 #include "game/TextDraw801F.h"
+#include "game/SpriteHandle.h"
 
-extern "C" void ReleaseResource(int);
 
 static inline void ReleaseLargeGlyph(unsigned short id) {
     CharEntry *glyph = &g_glyphTable[id];

@@ -20,7 +20,6 @@ void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *s, int key, int value);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *s, int key, int value);
 void SpriteAnim_Draw(Sprite *o);
 void Sprite_AdvanceAnim(Sprite *o, float step);
-void ReleaseResource(int res);
 int GetDisplayBufferIndex(void);
 }
 
@@ -57,6 +56,7 @@ struct TeamIcon {
 };
 
 #include "game/types/clCSPartsContPlayerBT.h"
+#include "game/SpriteHandle.h"
 
 int clCSPartsContPlayerBT::CountFlagged() {
     int n = 0;

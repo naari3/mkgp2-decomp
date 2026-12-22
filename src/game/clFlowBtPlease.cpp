@@ -32,7 +32,6 @@ extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[]
 extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
 void SpriteAnim_Draw(Sprite *);
-void SpriteHandle_DrawAllLayersThunk2(void);
 void SprSlot_ClearAll(void);
 void Sprite_AdvanceAnim(Sprite *, float);
 void SetSyncTarget(int);
@@ -61,8 +60,6 @@ void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
 void LObjList_ApplyForCObj(void *);
 void KartDriver_RenderTimed(RankingDriver *, int, int);
-void SpriteHandle_DrawOnce(ResCtrl *, int);
-void ResCtrl_Clear(ResCtrl *);
 }
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
@@ -177,6 +174,7 @@ static const char *characterNamesRoman[13] = {
 
 
 #include "game/types/c_region.h"
+#include "game/SpriteHandle.h"
 C_REGION_BEGIN
 static inline const char *RankingCharacterName(int character) {
     if (isJapanese() == 0) return characterNamesKana[character];
