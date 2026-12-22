@@ -597,6 +597,7 @@ extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale);
 extern void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *out);
 
 #pragma cplusplus on
+#include "game/miyazakishare/DListUtil.h"
 extern "C" MObjClassView hsdMObj;
 extern "C" {
 VtxAttrEntry g_dlistVtxAttrs[22];
@@ -652,11 +653,11 @@ extern "C" int MObjDefaultClass_Override(void);
 
 extern "C" void MObjDefaultClass_Restore(void);
 
-extern "C" void SetMObjFlag(HSD_MObj *mobj, unsigned char v);
+extern "C" void SetMObjFlag(HSD_MObj *mobj, int v);
 
-extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, unsigned char v);
+extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, int v);
 
-extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v);
+extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, int v);
 
 extern "C" void AdjustColorMObj_InitClass(void);
 
@@ -1845,20 +1846,20 @@ extern "C" void MObjDefaultClass_Restore(void) {
     }
 }
 
-extern "C" void SetMObjFlag(HSD_MObj *mobj, unsigned char v) {
+extern "C" void SetMObjFlag(HSD_MObj *mobj, int v) {
     if (hsdObjIsDescendantOf(mobj, &g_adjustColorMObjClass)) {
         mobj->x23 = v;
     }
 }
 
-extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, unsigned char v) {
+extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, int v) {
     HSD_DObj *dobj;
     for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = DObjGetNext(dobj)) {
         SetMObjFlag(DObjGetMObj(dobj), v);
     }
 }
 
-extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char v) {
+extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, int v) {
     if (jobj == 0) {
         return;
     }

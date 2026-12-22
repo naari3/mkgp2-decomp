@@ -1,6 +1,7 @@
 /* clWCYukinko: deferred definitions follow reverse target address order.
  * The compiler owns the class vtable, base list, RTTI and type names. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec3f.h"
@@ -45,7 +46,6 @@ HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void CObj_GetEyePosition(void *, Vec3f *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
-extern void JObjTree_TranslateTObjs(HSD_JObj *, float, float);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern void __assert(char *, int, char *);
 extern float g_randTable48[], g_randTable64[];

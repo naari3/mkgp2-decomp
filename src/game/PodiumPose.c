@@ -14,6 +14,7 @@ C_REGION_BEGIN
 #include "game/types/size_t.h"
 C_REGION_END
 #pragma cplusplus on
+#include "game/miyazakishare/DListUtil.h"
 
 typedef float Mtx[3][4];
 typedef float (*MtxPtr)[4];
@@ -118,7 +119,6 @@ extern void CObj_GetEyePosition(clCamera *cam, Vec3 *v);
 extern void CObj_GetInterest(clCamera *cam, Vec3 *v);
 extern void CObj_LoadIntoGX(clCamera *cam, Vec3 *v);
 extern void CObj_ApplyViewport(clCamera *cam, Vec3 *v);
-extern void Curve_SinArcPoint(Vec3 *a, Vec3 *b, Vec3 *c, Vec3 *out, float t);
 extern float Sinf_LUT_Wrap(float deg);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
@@ -243,8 +243,6 @@ static inline void InvWorldScale(HSD_JObj *jobj, Mtx m) {
 static const float sPoseScale[13] = {
     0.9f, 0.9f, 0.9f, 0.9f, 1.0f, 1.0f, 1.0f, 0.9f, 0.9f, 0.9f, 1.0f, 0.87f, 1.0f,
 };
-extern "C" {
-}
 static const char *const sPoseJointFmt[12] = {
     "chara_%s_1st_joint", "chara_%s_2st_joint", "chara_%s_3st_joint", "chara_%s_other_joint",
     "chara_1st_l_hand_joint", "chara_1st_r_hand_joint", "chara_2st_l_hand_joint", "chara_2st_r_hand_joint",

@@ -1,5 +1,7 @@
 #ifndef MAPFX16A_PRIVATE_H
 #define MAPFX16A_PRIVATE_H
+
+#include "game/miyazakishare/DListUtil.h"
 #include "game/mapobject/mapobject.h"
 
 struct MapPart16A {
@@ -34,7 +36,6 @@ TObj16A *HSD_MObjGetTObj(void *);
 void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
-float LUT_CosineDeg(float);
 void *GetCourseScene3D();
 void CObj_GetEyePosition(void *, Vec3f *);
 float *CObj_GetViewMatrix_Cached(void *);

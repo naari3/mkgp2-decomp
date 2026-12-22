@@ -12,6 +12,7 @@
  * 0x806D9488..0x806D94C0; the compiler emits the class names, RTTI, base
  * list and vtable.
  */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/gx_data.h"
@@ -39,14 +40,10 @@ int DList_CountVertices(MorphHandle *h);
 unsigned char DList_GetIndices(MorphHandle *h, int attr, void *out, int count);
 unsigned char DList_SetSequentialIndices(MorphHandle *h, int attr);
 void DList_SetIndices(MorphHandle *h, int attr, void *indices, int count);
-float LUT_Sin12Bit(float a);
-void SetMObjFlag(void *material, int alpha);
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-void MObjDefaultClass_Override(void);
-void MObjDefaultClass_Restore(void);
 extern int g_cupId;
 extern int g_courseVariantIdx;
 }
@@ -217,7 +214,7 @@ static inline void MorphSides(MorphNode *n, float angles[2]) {
         blend=Clamp(blend);
         alpha=Clamp(alpha);
         material=n->obj[side] ? n->obj[side]->material : 0;
-        if (material) SetMObjFlag(material,(int)(255.0f*alpha));
+        if (material) SetMObjFlag((HSD_MObj *)material,(int)(255.0f*alpha));
         MorphBlend(n,side,blend);
     }
 }

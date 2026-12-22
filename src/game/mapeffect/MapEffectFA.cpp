@@ -1,6 +1,7 @@
 /* The fairy map effect. Built with -inline deferred, which emits the
  * functions in reverse source order (target: draw, update, destructor,
  * constructor). */
+#include "game/miyazakishare/DListUtil.h"
 #include "game/EffectFA_private.h"
 
 /* The model and joint the effects share, and how many effects use them. */
@@ -146,7 +147,6 @@ MapEffectFA::~MapEffectFA() {
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
 extern const Vec3f g_magicEffectOrigin;
-float LUT_Sin12Bit(float);
 void *GetCourseScene3D();
 void CObj_GetEyePosition(void *, Vec3f *);
 unsigned char SoundMgr_PlaySE(int);
@@ -265,7 +265,6 @@ void Object_SetField8_AndDirty(clNormal3D *, float);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
-void JObjTree_SetAdjustColorAlpha(HSD_JObj *, int);
 }
 static inline unsigned char MatrixIsDirty(HSD_JObj *j) {
     if (!j) __assert("jobj.h", 0x25d, "jobj");

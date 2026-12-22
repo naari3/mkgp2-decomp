@@ -4,6 +4,7 @@
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/NokoNoko.h"
 #pragma cplusplus reset
@@ -96,8 +97,6 @@ unsigned char g_nokonokoEnable;
 int g_nokonokoRandIndex;
 NokoNoko *g_nokonokoHead;
 
-extern float LookupSin(float a);
-extern float LookupCos(float a);
 extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
 extern unsigned char Terrain_GetGroundHeight(Vec *pos, float *height, int a, int b);
 extern unsigned char Terrain_RaycastWall(Vec *from, Vec *to, Vec *hit, Vec *normal);

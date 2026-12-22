@@ -1,5 +1,7 @@
 #ifndef DNFLASH_PRIVATE_H
 #define DNFLASH_PRIVATE_H
+
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
 /*
  * 0x802280F8..0x80228FB0: clDNFlash (Dino Dino Jungle camera flashes),
@@ -49,7 +51,6 @@ void __assert(const char *file, int line, const char *cond);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
-void JObjTree_SetMObjBufferPreset(HSD_JObj *jobj, int on);
 float (*Object_GetJObjLocalMatrix(clNormal3D *m))[4];
 void Object_DtorWithGXSync(clNormal3D *m, int flag);
 void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);

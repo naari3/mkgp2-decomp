@@ -7,6 +7,7 @@
  * tools/extab_user_renames.json.
  */
 
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec3f.h"
 
 #include "game/types/HSD_JObj.h"
@@ -42,10 +43,7 @@ void __dt__6ZProbeFv(void *, int);
 void MemoryManager_TimedFree(void *);
 void *Archive_GetRootJObj(void *);
 HSD_DObj *HSD_JObjGetDObj(void *);
-void MObjDefaultClass_Override(void);
-void MObjDefaultClass_Restore(void);
 void MObj_SetRenderModeFlags(void *, unsigned int);
-void SetMObjFlag(void *, int);
 void HSD_DObjSetFlags(HSD_DObj *, int);
 void HSD_DObjClearFlags(HSD_DObj *, int);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
@@ -286,7 +284,7 @@ void clLensFlare::Draw() {
                         HSD_DObjSetFlags(dobjs[j], 1);
                     }
                 }
-                SetMObjFlag(HSD_DObjGetMObj(dobjs[i]), frame);
+                SetMObjFlag((HSD_MObj *)(HSD_DObjGetMObj(dobjs[i])), frame);
                 if (i < 2) {
                     t = 0.0f;
                 } else {

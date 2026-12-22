@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_RACEHUD_SUPPORT_H
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
+#include "game/miyazakishare/DListUtil.h"
+
 #include "game/Rumble.h"
 
 #include "game/misc3d/Draw2D.h"
@@ -40,9 +42,7 @@ extern unsigned int __dt__7ResCtrlFv[];
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
 void ReleaseResource(int id);
 int isJapanese(void);
-float LUT_Sin12Bit(float a);
 struct RankSlot *RankSlot_GetByIndex(int i);
-float LUT_CosineDeg(float a);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;

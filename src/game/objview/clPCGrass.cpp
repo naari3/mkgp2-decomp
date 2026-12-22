@@ -1,3 +1,4 @@
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/ObjViewS22_private.h"
 #include "game/types/HSD_JObj.h"
@@ -54,8 +55,6 @@ clPCGrass::~clPCGrass() {
         MemoryManager_Free(models);
     }
 }
-extern "C" float LUT_Sin12Bit(float);
-extern "C" float LUT_CosineDeg(float);
 extern "C" void __assert(char *, int, char *);
 extern "C" void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 static inline unsigned char IsDirty(HSD_JObj *j) {

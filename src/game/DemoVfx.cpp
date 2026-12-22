@@ -6,6 +6,7 @@
 
 typedef float Mtx[3][4];
 
+#include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec3f.h"
 #include "game/types/HSD_JObj.h"
 
@@ -26,14 +27,11 @@ void PSMTXMultVec(float *, Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);
 void Object_SetColorAlphaOnly(void *, float, int);
-float LookupSin(float);
-float LookupCos(float);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_TimedFree(void *);
 extern float g_randTable64[64];
 extern float g_randTable48[48];
 HSD_JObj *Archive_GetRootJObj(void *);
-void JObjTree_SetMObjBufferPreset(void *, int);
 HSD_JObj *ResolveJointByName(void *, const char *);
 }
 

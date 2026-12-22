@@ -1,5 +1,6 @@
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
 #pragma push
 #pragma use_lmw_stmw on
@@ -266,8 +267,6 @@ extern float g_randTable48[48];
 extern float *KartDriver_GetKartRootMtx(KartDriver *kart);
 extern Vec *KartMovement_GetVelocityPtr(KartDriver *kart);
 extern float KartMovement_GetVelocityMagnitude(KartDriver *kart);
-extern float LUT_Sin12Bit(float deg);
-extern float LUT_CosineDeg(float deg);
 extern void CObj_GetEyePosition(void *scene, Vec *v);
 extern void CObj_GetInterest(void *scene, Vec *v);
 extern void Vec3_Subtract(Vec *a, Vec *b, Vec *dst);
