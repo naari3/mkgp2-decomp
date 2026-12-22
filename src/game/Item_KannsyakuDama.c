@@ -5,6 +5,7 @@
 #include "game/types/ItemBendParam.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
@@ -13,17 +14,13 @@ extern float Vec3_ToYaw(void *v);
 extern void Item_BendVelocityByGroundProbe(void *vel, Vec *pos, float yaw, float speed, float pitch);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 extern void Vec2_RotateX(void *dst, void *src, float a);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern void ItemHit_Dispatch(ItemObject *self, int a, int b, int c);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void Item_ComputeBiasedTargetPos(void *dst, Vec *pos, void *target);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);

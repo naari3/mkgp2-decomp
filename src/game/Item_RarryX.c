@@ -6,14 +6,11 @@
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int timer, int flag);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void SpriteSlot_Container_Free(ItemObject *self);

@@ -4,11 +4,8 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(void);
 extern void Vec3_Copy(void *dst, void *src);

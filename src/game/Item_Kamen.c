@@ -7,6 +7,7 @@
 #include "game/types/CameraView.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
@@ -219,10 +220,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 1.5f);
 }
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);

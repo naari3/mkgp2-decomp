@@ -6,6 +6,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
@@ -14,10 +15,7 @@ extern short ItemAlias_HitRemapLookup(int id);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern float Vec3_ToYaw(void *v);
-extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern float Vec3_Magnitude_Wrapper(void *v);
 extern void Vec3_Scale(float s, void *dst, void *src);

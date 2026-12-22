@@ -2,6 +2,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/BombWork.h"
 #include "game/types/Vec.h"
+#include "game/ItemTracker.h"
 
 /* BombItem_TickActive (0x800F6F54): held and flying states of the bomb
  * item. Sub-state 1 holds it in the character's hand until it is thrown,
@@ -25,10 +26,6 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int id, int flag);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);

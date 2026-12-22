@@ -5,13 +5,12 @@
 #include "game/speed_curves.h"
 #include "game/MathLib.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
@@ -19,9 +18,7 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);

@@ -6,6 +6,7 @@
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
 #include "game/ItemEffectBus.h"
+#include "game/ItemTracker.h"
 
 typedef struct JointNames {
     char n[3][0x40];
@@ -651,16 +652,12 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
 
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec a, Vec b, int flag, float s);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern float Vec3_ToYaw(void *v);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);

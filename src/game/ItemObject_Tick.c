@@ -14,6 +14,7 @@
 #include "game/types/EffectAnchor.h"
 #include "game/types/ShellHoldWork.h"
 #include "game/types/ShellPose.h"
+#include "game/ItemTracker.h"
 
 /* Held-item and shell poses (.data 0x80420808..0x80420F28). */
 ShellPose g_shellPoses[13] = {
@@ -1634,10 +1635,6 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 
 extern const char lbl_8032E618[];
 extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void DrawEffect_Cb_KartShadow_TwoSlot(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(unsigned int itemId);

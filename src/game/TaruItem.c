@@ -3,6 +3,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/TaruItemDispatch25Private.h"
+#include "game/ItemTracker.h"
 
 /* TaruItem_OnGroundDriftTick_25 (0x800E9E94): the barrel rolling loose on
  * the ground.  After an optional linger time (none for kind 5) it fades out
@@ -204,9 +205,6 @@ static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, in
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern int ItemCollision_Check(ItemObject *self);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, Vec pos, Vec curVel);

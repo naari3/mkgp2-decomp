@@ -3,6 +3,7 @@
 #include "game/types/KuppaShellWork.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
 /* KuppaShell_State1_Held (0x800F17F4): held and flying states of the Kuppa
  * (Bowser) shell. Sub-state 1 holds it in the kart's hand until it is
@@ -16,10 +17,6 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);

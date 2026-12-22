@@ -4,11 +4,9 @@
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
+#include "game/ItemTracker.h"
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int t, int a);
 extern float BuildOrientationFromYaw(float yaw);

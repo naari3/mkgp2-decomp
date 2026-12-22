@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemObjectManager.h"
+#include "game/ItemTracker.h"
 
 /* Dossun_State2_Drop (0x800ED010): drop state of the Dossun (Thwomp)
  * item. Sub-state 0 finds the ground under the item, sub-state 1 waits
@@ -169,10 +170,6 @@ extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 #ifdef __MWERKS__

@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
 /* ItemObject_Teresa_TrackToKart_Sub (0x800E3C30): Teresa (Boo) item that
  * flies to the target kart's joint 13 and follows it. It plays its laugh
@@ -247,10 +248,6 @@ extern float Vec3_ToYaw(const Vec *v);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);

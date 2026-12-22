@@ -6,6 +6,7 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
+#include "game/ItemTracker.h"
 
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Mtx_TransposeToMtx44(float *dst, void *src);
@@ -110,10 +111,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
 
 void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)

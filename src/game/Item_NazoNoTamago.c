@@ -6,20 +6,17 @@
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
+#include "game/ItemTracker.h"
 
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);

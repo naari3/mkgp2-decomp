@@ -2,6 +2,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/EnrakuWork.h"
 #include "game/types/Vec.h"
+#include "game/ItemTracker.h"
 
 /* Enraku_State1_Held (0x800F091C): held and flying states of the Enraku
  * item. Sub-state 1 holds it on the kart's joint 12 with a smoke cloud
@@ -18,10 +19,6 @@ extern void Vec3_Copy(void *dst, void *src);
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);

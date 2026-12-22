@@ -1,18 +1,17 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/ItemTracker.h"
 
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void ItemObject_SetByte18c(ItemObject *obj, int v);
 #ifdef __MWERKS__
-extern void ItemObject_WriteVec3At0x190To(ItemObject *obj, Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void ItemObject_WriteVec3At0x190To(void *, Vec *);
 static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec v) { ItemObject_WriteVec3At0x190To(obj, &v); }
 #define ItemObject_WriteVec3At0x190To ItemObject_WriteVec3At0x190To_ByValue
 #endif
-extern void ItemObject_SetField168(ItemObject *obj, int v);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_Triple(ItemObject *self)
