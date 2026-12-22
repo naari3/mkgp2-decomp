@@ -3877,6 +3877,33 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   classes give clCounterInterface, clIntCounter, clEzMenu (the reverse).
   The FlowFader rename at the top of the unit is only there because the
   header is included at the end.
+- clEzMenu, second round (12-22). What the target's tail says: text is
+  [.cpp functions][Destroy][~clIntCounter][~VHolder<clIntCounter>][sinit];
+  .data is [clEzMenu base list, table][clIntCounter base list, table][0xC
+  zero bytes = the dropped weak clCounterInterface table]; .sdata records
+  are Scene, EzMenu, Counter (dropped), IntCounter; names are EzMenu, Scene,
+  Counter, IntCounter. Measured under -sym on:
+  - the .text sections follow the order the files are first included (the
+    .cpp first), not where their functions are parsed; `__sinit` goes into
+    the section of the unit's last generated function. Hence the counter
+    header at the end today: included at the top, sinit lands right after
+    the .cpp's functions (1338 bytes differ).
+  - an out-of-class `clIntCounter::clIntCounter() {}` before the destructor
+    (dead code, the linker strips it) names the base table first and gives
+    the target's .data and .sdata with no reordering (pop order clEzMenu,
+    clIntCounter, clCounterInterface), but the names then come out
+    IntCounter before Counter, and the text order above is lost. The same
+    happens with the base destructor defined out of class with `inline`,
+    and with an out-of-class base constructor. A non-inline out-of-class
+    base destructor gives the same tables with a strong base table (wrong:
+    the target's copy is dropped).
+  - so no arrangement tried gives tables IntCounter-then-Counter together
+    with names Counter-then-IntCounter; in every measurement the names
+    follow the pop order. The entry stays whole.
+  The binary has a real out-of-line `clIntCounter::clIntCounter()` at
+  0x80218B28 (FlowFaderI_ctor in symbols.txt), so the counter constructors
+  were not inlined everywhere; a restoration of the counter classes should
+  start from that.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not
