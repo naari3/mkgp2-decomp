@@ -11,10 +11,10 @@ extern "C" {
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 extern "C" {
-extern const int lbl_803686B8[13] = {0, 8, 12, 1, 5, 3, 6, 7, 9, 10, 2, 11, 4};
-extern const float lbl_803686EC[3] = {0.0f, 0.0f, -5.0f};
-extern const float lbl_803686F8[3] = {0.0f, 0.0f, -5.0f};
-extern const float resultscene_rodata_80368704[3][4] = {
+extern const int kResultKartOrder[13] = {0, 8, 12, 1, 5, 3, 6, 7, 9, 10, 2, 11, 4};
+extern const float kResultModelPosA[3] = {0.0f, 0.0f, -5.0f};
+extern const float kResultModelPosB[3] = {0.0f, 0.0f, -5.0f};
+extern const float kStaffRollColors[3][4] = {
     {1.0f, 0.0f, 0.0f, 1.0f},
     {1.0f, 0.5f, 0.0f, 1.0f},
     {1.0f, 1.0f, 1.0f, 1.0f},
@@ -361,7 +361,7 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
     if (y >= 300.0f) { alpha -= (y - 300.0f) / 32.0f; }
     const float *b;
     const float *g;
-    const float *r = resultscene_rodata_80368704[color];
+    const float *r = kStaffRollColors[color];
     b = r + 2;
     g = r + 1;
     for (unsigned int i = 0; i < length; ++i, ++text) {

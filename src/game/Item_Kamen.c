@@ -34,8 +34,6 @@ extern void SoundMgr_PlaySE_Positional(int se, void *, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 static const Vec sTargetOffset = { 0.0f, 20.0f, 10.0f };
-extern const double lbl_806D6C88;
-extern const double lbl_806D6C90;
 
 static inline float Item_sqrtf(float x)
 {
@@ -65,6 +63,76 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
     float m2[4][4];
     Mtx_TransposeToMtx44(m2, KartDriver_GetKartRootMtx(sub->target));
     Mtx44_TransformVec3(&self->position, m2, sub->anchor);
+}
+
+extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
+extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
+{
+    Vec g;
+
+    switch (self->step) {
+    case 0:
+        g = self->position;
+        ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
+        sub->u14.groundY = self->position.y - sub->u14.groundY;
+        self->step++;
+    case 1:
+        Item_DecayVelocityScalar(self, 2.0f);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+        }
+        break;
+    }
+}
+
+static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 2.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        self->rotation.z = 0.785398f;
+        sub->timers[0] = 10;
+        self->step++;
+    case 1:
+        self->velocity.y += -0.1f;
+        Item_DecayVelocityScalar(self, 2.0f);
+        if (sub->timers[0] == 0) {
+            self->sprite.alpha = self->sprite.alpha - 0.1f;
+            if (self->sprite.alpha < 0.0f) {
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+            }
+        }
+        break;
+    }
 }
 
 void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
@@ -345,34 +413,11 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
-{
-    switch (self->step) {
-    case 0:
-        self->rotation.z = 0.785398f;
-        sub->timers[0] = 10;
-        self->step++;
-    case 1:
-        self->velocity.y += -0.1f;
-        Item_DecayVelocityScalar(self, 2.0f);
-        if (sub->timers[0] == 0) {
-            self->sprite.alpha = self->sprite.alpha - 0.1f;
-            if (self->sprite.alpha < 0.0f) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
-        }
-        break;
-    }
-}
-
 void Item_Tick_Kamen(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
     Vec tp;
-    Vec g;
     Vec *cam;
     float pitch;
     float yaw;
@@ -456,44 +501,13 @@ void Item_Tick_Kamen(ItemObject *self)
             Item_TickSpinFall(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 2.0f);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_Kamen_OrbitBack(self, sub);
             break;
         case 7:
             Item_TickSpinFall(self, sub);
             break;
         case 5:
-            switch (self->step) {
-            case 0:
-                g = self->position;
-                ItemObject_GetGroundTypeAt(&g, &sub->u14.groundY, 0);
-                sub->u14.groundY = self->position.y - sub->u14.groundY;
-                self->step++;
-            case 1:
-                Item_DecayVelocityScalar(self, 2.0f);
-                Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY);
-                self->sprite.alpha = self->sprite.alpha - 0.1f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                }
-                break;
-            }
+            Item_Kamen_GroundFade(self, sub);
             break;
         }
         break;
@@ -519,83 +533,3 @@ void Item_Tick_Kamen(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[2]);
     ItemObject_TickTimer(&sub->timers[3]);
 }
-
-/* ---- Item_Tick_MameDrink.c ---- */
-#pragma push
-#pragma use_lmw_stmw off
-#include "game/types/ItemObject.h"
-#include "game/types/ItemWorkCommon.h"
-#include "game/types/Vec.h"
-
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void Effect_BindRes25_Init(void);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(Vec *, float *, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, float *m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
-#ifdef __MWERKS__
-extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *e, Vec pos, float scale, float yaw);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *, Vec *, float, float);
-static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float yaw) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, yaw); }
-#define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
-#endif
-extern void SpriteSlot_Container_Free(ItemObject *self);
-extern int g_mameDrinkSpriteClass;
-extern float lbl_806D6CD0;
-extern float g_mameDrinkHandHeight;
-extern float g_mameDrinkHandYaw;
-extern float g_mameDrinkHandScale;
-extern float g_mameDrinkFxHeight;
-extern float g_mameDrinkFxScale;
-
-void Item_Tick_MameDrink(ItemObject *self)
-{
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    float m[4][4];
-    Vec pos;
-
-    switch (self->state) {
-    case 0:
-        SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)g_mameDrinkSpriteClass);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->sprite.alpha = lbl_806D6CD0;
-        w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
-        self->state = 1;
-    case 1:
-        break;
-    }
-    GabyouItem_BuildLocalTransformFromHandJoint(g_mameDrinkHandHeight, g_mameDrinkHandYaw, g_mameDrinkHandScale, self, 1);
-    if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
-    if (w->fx) {
-        GetSpawnPosition(&pos, lbl_806D6CD0, g_mameDrinkFxHeight, lbl_806D6CD0);
-        Mtx_TransposeToMtx44(m, self->sprite.matrix);
-        Mtx44_TransformVec3(&pos, m, pos);
-        if (self->sprite.animated) {
-            Effect_BuildYawPitchScaleMtx_48(w->fx, pos,
-                self->scale * g_mameDrinkFxScale, self->sprite.alpha);
-        } else {
-            Effect_BuildYawPitchScaleMtx_48(w->fx, pos,
-                self->scale * g_mameDrinkFxScale, lbl_806D6CD0);
-        }
-    }
-    if (w->launch) {
-        if (w->fx) {
-            (w->fx)[0xC9] = 1;
-        }
-        w->fx = 0;
-        SpriteSlot_Container_Free(self);
-    }
-}
-#pragma pop

@@ -3554,6 +3554,18 @@ the HEAD compile), not only the function you are looking at.
   the target has the base first. A deferred, reversed attempt was not
   finished (the DeleteView namespace block needs splitting by hand).
 
+## Zero colour templates in .sbss2/.rodata, lane 3 (2026-12-22)
+
+- A load from a zero 4- or 8-byte object (`lbl_806DCFxx` in .sbss2) followed by
+  field stores is the compiler's template for a local aggregate initializer.
+  Write `GXColor c = { r, g, b, a };` (C++) or `RGBA8 c = { 0 };` plus stores (C,
+  which rejects non-constant initializers), placed where the copy happens (a
+  nested `{ }` block after an early return), and add the unit's `.sbss2` split.
+  Done: DListUtil (4 DebugDraw fns), SceneFog_SetColor.
+- clCSSceneAttract DrawColoredQuad: the same rewrite makes `-inline deferred`
+  inline the function into seven Draw methods (.text +0xFB8). Left as the
+  extern-template copy; a `#pragma dont_inline` would be an invented pragma.
+
 ## KartItem.c: 104 table strings back to literals; the function strings stay (2026-12-22)
 
 - The model file tables (`mario_shadow_dat` .. `s_specialCharacterEntries`)

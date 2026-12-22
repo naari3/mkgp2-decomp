@@ -171,6 +171,53 @@ static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out)
     }
 }
 
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u14.grow = 0.0f;
+        sub->tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
 void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
 {
     Vec kartPos;
@@ -441,6 +488,48 @@ extern float Vec3_ToYaw(void *v);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern int g_ccClass;
 
+static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
+{
+    Vec g1;
+    Vec g2;
+    float gy;
+
+    switch (self->step) {
+    case 0:
+        g1 = self->position;
+        ItemObject_GetGroundTypeAt(&g1, &sub->u14.grow, 0);
+        if (self->mode != 5) {
+            sub->timers[0] = 10;
+        } else {
+            sub->timers[0] = 0;
+        }
+        if (self->mode == 5) {
+            self->velocity.y = 0.0f;
+        }
+        self->step++;
+    case 1:
+        break;
+    }
+    if (sub->timers[0] == 0) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    if (self->mode != 5) {
+        self->velocity.y += -0.1f;
+    }
+    g2 = self->position;
+    if (ItemObject_GetGroundTypeAt(&g2, &gy, 0)) {
+        self->position.y = self->position.y + (gy - sub->u14.grow);
+        sub->u14.grow = gy;
+    }
+    Item_DecayVelocityScalar(self, 3.0f);
+}
+
 void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 {
     Vec g;
@@ -637,48 +726,6 @@ static inline void ItemObject_TickTimer(unsigned int *t)
     }
 }
 
-static inline void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
-{
-    Vec g1;
-    Vec g2;
-    float gy;
-
-    switch (self->step) {
-    case 0:
-        g1 = self->position;
-        ItemObject_GetGroundTypeAt(&g1, &sub->u14.grow, 0);
-        if (self->mode != 5) {
-            sub->timers[0] = 10;
-        } else {
-            sub->timers[0] = 0;
-        }
-        if (self->mode == 5) {
-            self->velocity.y = 0.0f;
-        }
-        self->step++;
-    case 1:
-        break;
-    }
-    if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-            return;
-        }
-    }
-    if (self->mode != 5) {
-        self->velocity.y += -0.1f;
-    }
-    g2 = self->position;
-    if (ItemObject_GetGroundTypeAt(&g2, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.grow);
-        sub->u14.grow = gy;
-    }
-    Item_DecayVelocityScalar(self, 3.0f);
-}
-
 void Item_Tick_Kumo(ItemObject *self)
 {
     CloudItemWork *sub = (CloudItemWork *)self->work;
@@ -725,23 +772,7 @@ void Item_Tick_Kumo(ItemObject *self)
             self->step = 0;
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                sub->u14.grow = 0.0f;
-                sub->tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_Kumo_TetherToKart(self, sub);
             break;
         case 4:
             Item_Kumo_Burst(self, sub);
@@ -750,24 +781,7 @@ void Item_Tick_Kumo(ItemObject *self)
             self->step = 0;
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 3.0f);
-            if (Item_OrbitAnchorKart(self, &sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_Kumo_OrbitBack(self, sub);
             break;
         case 7:
             Item_Kumo_Burst(self, sub);

@@ -41,17 +41,6 @@ extern void Vec2_RotateX(Vec3 *out, const Vec3 *in, float angle);
 extern void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle);
 extern float BuildOrientationFromYaw(float yaw);
 
-extern const float lbl_806D6654; /* 1.5f */
-extern const float lbl_806D6658; /* 0.8f */
-extern const float lbl_806D665C; /* 1.2f */
-extern const float lbl_806D6660; /* deg->rad */
-extern const float lbl_806D6664; /* -90.0f */
-extern const float lbl_806D6668; /* -30.0f */
-extern const float lbl_806D666C; /* -180.0f */
-extern const float lbl_806D6670; /* 180.0f */
-extern const float lbl_806D6674; /* 90.0f */
-extern const float lbl_806D6678; /* 270.0f */
-
 void Item_FireBall_SpawnHitFlash(HitFlashSrc *src, HitFlashTarget *target, signed char type, float yaw)
 {
     Vec3 dir;
@@ -67,20 +56,20 @@ void Item_FireBall_SpawnHitFlash(HitFlashSrc *src, HitFlashTarget *target, signe
             }
             Vec3_Copy(&e->pos, &src->pos);
             GetSpawnPosition(&dir, 0.0f, 0.0f,
-                             lbl_806D6654 * Rand_RangeFloat(lbl_806D6658, lbl_806D665C));
+                             1.5f * Rand_RangeFloat(0.8f, 1.2f));
             switch (type) {
             case 0:
             case 2:
             case 3:
             case 4:
-                Vec2_RotateX(&dir, &dir, lbl_806D6660 * Rand_RangeFloat(lbl_806D6664, lbl_806D6668));
-                Vec2_RotateY(&dir, &dir, lbl_806D6660 * Rand_RangeFloat(lbl_806D666C, lbl_806D6670));
+                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                Vec2_RotateY(&dir, &dir, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                 break;
             case 1:
             case 5:
-                Vec2_RotateX(&dir, &dir, lbl_806D6660 * Rand_RangeFloat(lbl_806D6664, lbl_806D6668));
+                Vec2_RotateX(&dir, &dir, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
                 Vec2_RotateY(&dir, &dir,
-                             BuildOrientationFromYaw(lbl_806D6660 * Rand_RangeFloat(lbl_806D6674, lbl_806D6678) + yaw));
+                             BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) + yaw));
                 break;
             case 6:
                 GetSpawnPosition(&dir, 0.0f, 0.0f, 0.0f);
@@ -155,6 +144,92 @@ extern void Effect_Cluster16_Update(unsigned char *e);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
 
 extern int g_ccClass;
+
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
+extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
+
+static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
+        w->timers[0] = 30;
+        Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 6, 0.0f);
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 1.2f);
+    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        w->u18.groundY = 0.0f;
+        w->tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
+{
+    int landed;
+    float gy;
+
+    switch (self->step) {
+    case 0:
+        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
+        if (self->mode != 5) {
+            w->timers[0] = 10;
+        } else {
+            w->timers[0] = 0;
+        }
+        self->step++;
+    case 1:
+        break;
+    }
+    if (w->timers[0] == 0) {
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    self->position.y -= self->velocity.y;
+    if (Item_AdvanceFallingDrop(self, 0.6f, &landed, &gy)) {
+        self->position.y += self->velocity.y;
+        self->position.y += gy - w->u18.groundY;
+        w->u18.groundY = gy;
+        if (self->position.y < 0.6f * self->scale + gy) {
+            self->position.y = 0.6f * self->scale + gy;
+            self->velocity.y = 4.0f;
+        }
+    } else {
+        self->position.y += self->velocity.y;
+    }
+    self->velocity.y += -0.5f;
+    Item_DecayVelocityScalar(self, 1.2f);
+}
 
 void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
 {
@@ -445,48 +520,6 @@ static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
     self->step = 0;
 }
 
-static inline void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
-{
-    int landed;
-    float gy;
-
-    switch (self->step) {
-    case 0:
-        ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
-        if (self->mode != 5) {
-            w->timers[0] = 10;
-        } else {
-            w->timers[0] = 0;
-        }
-        self->step++;
-    case 1:
-        break;
-    }
-    if (w->timers[0] == 0) {
-        self->sprite.alpha -= 0.05f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-            return;
-        }
-    }
-    self->position.y -= self->velocity.y;
-    if (Item_AdvanceFallingDrop(self, 0.6f, &landed, &gy)) {
-        self->position.y += self->velocity.y;
-        self->position.y += gy - w->u18.groundY;
-        w->u18.groundY = gy;
-        if (self->position.y < 0.6f * self->scale + gy) {
-            self->position.y = 0.6f * self->scale + gy;
-            self->velocity.y = 4.0f;
-        }
-    } else {
-        self->position.y += self->velocity.y;
-    }
-    self->velocity.y += -0.5f;
-    Item_DecayVelocityScalar(self, 1.2f);
-}
-
 static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
 {
     Vec tp;
@@ -547,43 +580,13 @@ void Item_Tick_FireBall(ItemObject *self)
             Item8010670C_Finish(self, w);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                w->u18.groundY = 0.0f;
-                w->tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_FireBall_TetherToKart(self, w);
             break;
         case 4:
             Item8010670C_Finish(self, w);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
-                w->timers[0] = 30;
-                Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 6, 0.0f);
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 1.2f);
-            if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_FireBall_OrbitBack(self, w);
             break;
         case 7:
             Item8010670C_Finish(self, w);

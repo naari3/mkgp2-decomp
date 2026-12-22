@@ -52,7 +52,7 @@ extern unsigned int lbl_806D7AEC;
 extern const float lbl_806D7AF0;
 extern unsigned int lbl_806D7AF4;
 extern const float lbl_806D7AF8;
-extern const float RankPanel_80144430_rodata_80361DCC[2][3];
+extern const float kTaRankingSlideX[2][3];
 extern const float lbl_806D7B08;
 void MemoryManager_TimedFree(void *p);
 void Sprite_Destroy(void *s, int flag);
@@ -71,7 +71,7 @@ extern const float lbl_806D7B30;
 extern const float lbl_806D7B34;
 extern const float lbl_806D7B38;
 extern const float lbl_806D7B3C;
-extern const short RankPanel_80144430_rodata_80361D60[][2];
+extern const short kTaRankingCourseAnims[][2];
 void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
 void *AllocArray(unsigned long n);
 void SharedPtr_Init(void *sp, void *p);
@@ -115,7 +115,7 @@ inline Cursor::Cursor() {
 
 /* .rodata 0x80361D60..0x80361ED0 is owned by this TU. */
 extern "C" {
-extern const short RankPanel_80144430_rodata_80361D60[8][2] = {
+extern const short kTaRankingCourseAnims[8][2] = {
     {0x1AB6, 0x1AB7}, {0x1ABA, 0x1ABB}, {0x1AC4, 0x1AC5}, {0x1AC6, 0x1AC7},
     {0x1AC8, 0x1AC9}, {0x1ACA, 0x1ACB}, {0x1AB4, 0x1AB5}, {0x1AB8, 0x1AB9},
 };
@@ -125,7 +125,7 @@ extern const short g_taRankingColumnNodes[0x26] = {
     0x1F4D, 0x1F4F, 0x1F51, 0x1F53, 0x1F55, 0x1F57, 0x1F59, 0x1F5B, 0x1F5D, 0x1F5F, 0x1F61,
     0x1CE8, 0x1CE9, 0x1CEA, 0x1CF3, 0x1CEB, 0x1CEC, 0x1CF2, 0x1CED, 0x1CEE,
 };
-extern const float RankPanel_80144430_rodata_80361DCC[2][3] = {
+extern const float kTaRankingSlideX[2][3] = {
     {960.0f, 320.0f, -320.0f},
     {1180.0f, 410.0f, -360.0f},
 };
@@ -313,7 +313,7 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
         y += lbl_806D7B18;
     }
 
-    item = new PanelIcon(lbl_806D7B1C, lbl_806D7B20, RankPanel_80144430_rodata_80361D60[g_cupId - 1][g_longRoundFlag], 5);
+    item = new PanelIcon(lbl_806D7B1C, lbl_806D7B20, kTaRankingCourseAnims[g_cupId - 1][g_longRoundFlag], 5);
     item->tracks[0].Set(0.0f, 1.0f, lbl_806D7AE0);
     self->vec.push_back(item);
 
@@ -379,7 +379,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][0], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], lbl_806D7AE0);
+                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][0], self->xs[k] + kTaRankingSlideX[row][1], lbl_806D7AE0);
                     }
                     break;
                 }
@@ -403,7 +403,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][1], self->xs[k] + RankPanel_80144430_rodata_80361DCC[row][2], lbl_806D7AE0);
+                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][1], self->xs[k] + kTaRankingSlideX[row][2], lbl_806D7AE0);
                     }
                     break;
                 }

@@ -13,7 +13,7 @@ typedef float Mtx[3][4];
 
 extern "C" {
 /* Piece colours, r, g, b, a (read as one word through ConfettiColor). */
-const unsigned int ConfettiField_rodata_80360520[6] = {
+const unsigned int kConfettiColors[6] = {
     TEXT_WORD(0xFF, 0xFF, 0xFF, 0xBF), TEXT_WORD(0xFF, 0, 0, 0xBF), TEXT_WORD(0, 0xFF, 0, 0xBF),
     TEXT_WORD(0, 0, 0xFF, 0xBF), TEXT_WORD(0xFF, 0xFF, 0, 0xBF), TEXT_WORD(0xFF, 0, 0xFF, 0xBF)
 };
@@ -95,7 +95,7 @@ void ConfettiField::Draw() {
         if (pieces[i].active) {
             PSMTXConcat(view, pieces[i].mtx, m);
             GXLoadPosMtxImm(m, 0);
-            c.rgba = ConfettiField_rodata_80360520[pieces[i].color];
+            c.rgba = kConfettiColors[pieces[i].color];
             GXBegin(0x80, 0, 4);
             GXPosition3f32(-size, -size, z);
             GXColor4u8(c.c.r, c.c.g, c.c.b, c.c.a);

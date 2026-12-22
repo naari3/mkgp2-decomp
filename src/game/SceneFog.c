@@ -89,16 +89,6 @@ typedef struct RGBA8 {
     unsigned char r, g, b, a;
 } RGBA8;
 
-extern const RGBA8 lbl_806DCF40;
-
-static inline RGBA8 RGBA8_Make(unsigned char r, unsigned char g, unsigned char b) {
-    RGBA8 c = lbl_806DCF40;
-    c.r = r;
-    c.g = g;
-    c.b = b;
-    return c;
-}
-
 static inline void Holder_SetColor(HsdFog *o, RGBA8 c) {
     if (o) {
         RGBA8 *dst = (RGBA8 *)((char *)o + 0x18);
@@ -112,7 +102,7 @@ static inline void Holder_SetColor(HsdFog *o, RGBA8 c) {
 void SceneFog_SetColor(unsigned char r, unsigned char g, unsigned char b) {
     HsdFog *o = g_sceneFog;
     if (o) {
-        RGBA8 c = lbl_806DCF40;
+        RGBA8 c = { 0 };
         c.r = r;
         c.g = g;
         c.b = b;
