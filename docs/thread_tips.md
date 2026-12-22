@@ -3580,6 +3580,20 @@ the HEAD compile), not only the function you are looking at.
   defined. So some function compiled before Frame_PostDrawOverlay expands
   the backup copy in code that leaves no instructions; not found.
 
+
+## Terrain.c does not get its own float pool yet (2026-12-22)
+
+`python3 -I tools/own_pool.py game/Terrain.c` fails twice over. (1) The
+sentinel fakematch in Terrain_InitHeight binds a `const volatile float &` to
+`lbl_806D2398`, which a literal cannot replace. (2) With that read written
+plainly, the compiled pool is 1e6, -1e5, 1e12, 0.0, 1.0, (pad), 2^52, 0.5,
+3.0, 2.0 (first use, function by function), but the target's is 2.0, 0.0,
+1.0, 1e6, 2^52, -1e5, 1e12, 0.5, 3.0. The 2.0 is only used by
+Terrain_StepAndResolve, the eighth function, and the first function's -1e5
+is sixth. So the target's pool is not in first-use order for this unit, or
+the functions' literals were met in another order (helpers defined in a
+header, perhaps). Both have to be explained before the pool can move.
+
 ## Lane 1 naming pass, 12-22: renames table and header pitfalls
 
 - `tools/extab_user_renames.json` still maps some real source names onto
