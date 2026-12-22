@@ -22,9 +22,6 @@ extern RankLog *g_rankLog;
 extern int g_raceCounter;
 extern int g_cc150RaceCount;
 extern int g_ccClass;
-extern const float lbl_806DB3D0;
-extern const float lbl_806DB3D4;
-extern const float lbl_806DB3D8;
 void FlowPanel_Update(FlowPanel *self, int pressed);
 void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
@@ -59,6 +56,11 @@ void clCSSceneNextRaceGP::Draw() {
     FlowPanel_Draw(panel);
 }
 
+static void NextRaceGP_CountFrame(float *time)
+{
+    *time += 1.0f;
+}
+
 void clCSSceneNextRaceGP::Update() {
     int pressed = GetInput()->held == 1 ? 1 : 0;
     if (done == 1) {
@@ -70,26 +72,26 @@ void clCSSceneNextRaceGP::Update() {
     }
     switch (state) {
     case 0:
-        if (time >= lbl_806DB3D4) {
-            time = lbl_806DB3D8;
+        if (time >= 30.0f) {
+            time = 0.0f;
             state = 1;
             clFlowKart_SetupTextLayout(panel, 0xD);
         }
         break;
     case 1:
         if (panel->state == 0) {
-            time = lbl_806DB3D8;
+            time = 0.0f;
             state = 2;
         }
         break;
     case 2:
-        if (time >= lbl_806DB3D4) {
-            time = lbl_806DB3D8;
+        if (time >= 30.0f) {
+            time = 0.0f;
             state = 3;
         }
         break;
     }
-    time += lbl_806DB3D0;
+    NextRaceGP_CountFrame(&time);
     FlowPanel_Update(panel, pressed);
 }
 
@@ -106,7 +108,7 @@ void clCSSceneNextRaceGP::Destroy() {
 
 inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     state = 0;
-    time = lbl_806DB3D8;
+    time = 0.0f;
     panel = 0;
     panel = new FlowPanel;
     g_raceCounter++;

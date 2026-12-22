@@ -941,6 +941,7 @@ config.libs = [
             Object(Matching, "game/Item_Tick_Triple.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_TibikkoGusuri.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Item_GunyaGummi.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/Item_Tick_EiyoDrink.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_HanakusoBakudan.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_Kumo.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/Item_ItemFuuinMisile.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -957,6 +958,7 @@ config.libs = [
             Object(Matching, "game/Item_Explosion.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/Item_Pooka.c", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/Item_Kamen.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/Item_Tick_MameDrink.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ChallengeGoalCamera.c", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on"]),
             Object(Matching, "game/ChallengeDemoShell.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr"]),
             Object(Matching, "game/ChallengeDemoObj.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr"]),
@@ -1709,7 +1711,6 @@ DATA_ALIGN4_TUS = [
     "game/ContinueSceneTick",
     "game/ItemUseStats",
     "game/KartItemRender",
-    "game/Item_GunyaGummi",
     "game/ItemObject_Tick",
 ]
 
@@ -1759,6 +1760,7 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/clCoinDisp",
     "game/clCardErrCheck",
     "game/Item_KannsyakuDama",
+    "game/Item_GunyaGummi",
 ]
 
 

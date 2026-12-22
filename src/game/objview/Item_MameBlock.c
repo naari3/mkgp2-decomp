@@ -2,7 +2,7 @@
 #include "game/types/HitEffect.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
-const float lbl_8037DD48[12] = {
+const float kMameBlockCharacterLift[12] = {
     2.5f, 3.0f, 1.5f, 2.0f, 0.5f, 2.0f, 1.0f, 2.0f,
     3.0f, 3.0f, 1.0f, 0.0f
 };
@@ -159,7 +159,7 @@ void Item_MameBlock_HitKart(Item *self, State *state) {
             if (state->lift <= zero) state->lift = zero;
         }
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
-        joint.y += self->param + (state->lift + lbl_8037DD48[KartCharacterParam_GetIdentityIndex(state->target)]);
+        joint.y += self->param + (state->lift + kMameBlockCharacterLift[KartCharacterParam_GetIdentityIndex(state->target)]);
         Vec3_Lerp(&self->pos, joint, self->pos, state->height);
         if (state->lift <= 0.0f) {
             result = KartItem_QueryEffectStateFromIse(state->target);

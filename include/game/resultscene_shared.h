@@ -19,10 +19,10 @@ typedef struct {
  * the section anchor, which is what schedules the pool address early in the
  * clStaffrollTask ctor. */
 extern "C" {
-extern const int lbl_803686B8[13];
-extern const float lbl_803686EC[3];
-extern const float lbl_803686F8[3];
-extern const float resultscene_rodata_80368704[3][4];
+extern const int kResultKartOrder[13];
+extern const float kResultModelPosA[3];
+extern const float kResultModelPosB[3];
+extern const float kStaffRollColors[3][4];
 extern const char lbl_80368734[];
 extern const char lbl_80368748[];
 extern const char lbl_8036875C[];
@@ -676,7 +676,7 @@ extern ResultMessageRecord g_resultMessageRecords[99];
 }
 
 extern "C" {
-extern const float resultscene_rodata_80368704[][4];
+extern const float kStaffRollColors[][4];
 extern void Draw2D_SpriteRGBA(int mode, float x, float y, float r, float g, float b, float alpha, int resource, int flags);
 
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
@@ -749,7 +749,7 @@ static inline void KartSlot_Init(ResultKartSlot **slot, int id, int i) {
 static inline void KartSlot_Init2(ResultKartSlot **karts, int i) {
     float t[3][4];
     ResultKartSlot *k;
-    karts[i] = new ResultKartSlot(lbl_803686B8[i]);
+    karts[i] = new ResultKartSlot(kResultKartOrder[i]);
     karts[i]->x = 30.0f * (float)i + 70.0f;
     k = karts[i];
     PSMTXTrans(t, k->x, -33.0f, -40.0f);
@@ -853,10 +853,10 @@ inline ResultFlakes::ResultFlakes() {
     a = new clCSModel((void *)"it_l_00_star.dat", 1);
     b = new clCSModel((void *)"k_kira13.dat", 1);
     clCSModel_SetScreenScale(a, 0.0f, 1.0f);
-    { const ResultVec *v = (const ResultVec *)lbl_803686EC; clCSModel_SetPos(a, lbl_803686EC[0], v->y, v->z); }
+    { const ResultVec *v = (const ResultVec *)kResultModelPosA; clCSModel_SetPos(a, kResultModelPosA[0], v->y, v->z); }
     clCSModel_SetScale(a, 0.05f, 0.05f, 0.05f);
     clCSModel_SetScreenScale(b, 0.0f, 1.0f);
-    { const ResultVec *v = (const ResultVec *)lbl_803686F8; clCSModel_SetPos(b, lbl_803686F8[0], v->y, v->z); }
+    { const ResultVec *v = (const ResultVec *)kResultModelPosB; clCSModel_SetPos(b, kResultModelPosB[0], v->y, v->z); }
     clCSModel_SetScale(b, 0.035f, 0.035f, 0.035f);
     for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }
