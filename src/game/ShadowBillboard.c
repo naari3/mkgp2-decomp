@@ -875,7 +875,6 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
 #pragma exceptions reset
 
 /* rest of the play camera .rodata: Tick's zero vector, file name */
-extern const char lbl_802EE4FC[15] = "playcamera.cpp";
 
 void ShadowBillboard_SetTargetSaturation(ShadowBillboard *sb, float value) {
     sb->targetSaturation = value;
@@ -1034,7 +1033,7 @@ clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src
                            unsigned char isPlayer, unsigned char flag18_, float yaw)
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
       src(src_), flag18(flag18_), flag19(1),
-      view((float *)MemoryManager_AllocTagged(0x40, lbl_802EE4FC, 0x8E)),
+      view((float *)MemoryManager_AllocTagged(0x40, "playcamera.cpp", 0x8E)),
       fade60(0.0f), fade64(0.0f), fadeMode(0), holdMode(0),
       targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightA4(0.0f), bumpA8(0.0f) {
     if (isPlayer == 1) {

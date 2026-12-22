@@ -675,6 +675,7 @@
     "@245": "@eti_80021758"
   },
   "src/game/ShadowBillboard.c": {
+    "@1324": "lbl_802EE4FC",
     "extab_Mtx34_Orthonormalize": "@etb_80007E8C",
     "extab_ShadowBillboard_Tick": "@etb_80007E9C",
     "extab_ShadowBillboard_StepSimple": "@etb_80007EA4",
@@ -709,10 +710,10 @@
     "@1169": "@eti_80020E40",
     "@1180": "@etb_80007EBC",
     "@1181": "@eti_80020E4C",
-    "@1324": "@etb_80007EC4",
-    "@1325": "@eti_80020E58",
-    "@1328": "@etb_80007F1C",
-    "@1329": "@eti_80020E70"
+    "@1325": "@etb_80007EC4",
+    "@1326": "@eti_80020E58",
+    "@1329": "@etb_80007F1C",
+    "@1330": "@eti_80020E70"
   },
   "src/game/CreditMgr.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
