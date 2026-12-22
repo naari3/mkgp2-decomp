@@ -1,4 +1,5 @@
 
+#include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
@@ -253,7 +254,6 @@ float (*KartDriver_GetKartRootMtx(void *))[4];
 void ChallengeGoalCamera_Update(void *, void *, void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
-void Fog_UpdateFromCourseScene3D();
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 unsigned char NokoNoko_CheckHitAndKill(NkVec *pos, NkVec *hit, float radius);

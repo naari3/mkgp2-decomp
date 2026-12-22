@@ -8,6 +8,7 @@
  * the unit emit (and the linker fold) clACamera's table, leaving its names at
  * the end of the pool as in the target. */
 #define DEMO_SCENE_INLINE_DTOR
+#include "game/clsound/ClSound.h"
 #include "game/ChallengeDemoPrivate.h"
 #include "game/types/clCGameDemo.h"
 /* .rodata 0x80355A58..0x80356070: this TU's pool. The constructor reaches
@@ -37,7 +38,6 @@ float g_demoKPEffectTexV;
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
-void SoundMgr_Play(int id);
 void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, unsigned char alpha);
 void JObjTree_TranslateTObjs(HSD_JObj *jobj, float u, float v);
 void DemoVfx_Update(DemoVfx *vfx);

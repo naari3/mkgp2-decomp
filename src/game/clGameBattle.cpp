@@ -16,6 +16,7 @@
  * update reads the karts and item roulettes through the VsCarObject and
  * ItemSelectView layouts. */
 #include "game/voice/RaceVoice.h"
+#include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
 #include "game/types/text_word.h"
 #include "game/types/LakituStart.h"
@@ -720,7 +721,6 @@ unsigned char JObj_IsForwardDotBelowThreshold(void *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
-void Fog_UpdateFromCourseScene3D(void);
 void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void __dt__11LakituStartFv(void *lakitu, int flag);

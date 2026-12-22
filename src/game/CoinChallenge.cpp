@@ -11,6 +11,7 @@
  * anon_80214B3C.cpp and CoinChallengeInit.cpp; 2026-12-03 ScoreDisplay.cpp
  * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
  */
+#include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"
 #include "game/singleton.h"
@@ -91,7 +92,6 @@ void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
 void KartMovement_SetSpeedScale(void *, float);
 KartDriver *CarObject_GetRenderObj(void *);
 void ChallengeGoalCamera_Update(void *, void *, void *);
-void Fog_UpdateFromCourseScene3D();
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 void CoinSystem_TimedUpdate();

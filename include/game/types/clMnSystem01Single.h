@@ -1,5 +1,7 @@
 #ifndef CLMNSYSTEM01SINGLE_H
 #define CLMNSYSTEM01SINGLE_H
+
+#include "game/clsound/ClSound.h"
 /*
  * 0x8020BD68..0x8020C650: grand prix menu scene (same menuFactory state
  * machine as the battle menu, plus the class / cup preselect).
@@ -29,9 +31,6 @@ void card_force_backup_now(void);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int ccClass);
 void clMnSetting_SetCup(clMnSetting *mgr, int cup);
 int clMnLabel_Select(int sel);
-void ClSound_PlayBgmStream(int slot, int id);
-int ClSound_GetBgmVolume(void);
-void clStream_setVolume(int slot, int vol);
 void clMnLabelManager_Update(void);
 void clMnLabelManager_Free(void);
 void clMnLabelManager_Load(int arg);

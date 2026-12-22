@@ -1,5 +1,7 @@
 #ifndef GAME_TYPES_CLMNSYSTEM_H
 #define GAME_TYPES_CLMNSYSTEM_H
+
+#include "game/clsound/ClSound.h"
 /*
  * 0x8020C974..0x8020D1C0: card mode root scene. Runs the card attract /
  * entry / menu tasks in turn and writes the chosen race settings back to the
@@ -54,11 +56,6 @@ clMnSystem01 *clMnSystem01_Create(void);
 void CGameCoin_ProcessInput(InputState *in);
 void SetReverseRoundFlag(int flag);
 void clRom_DumpListOverlay(void);
-unsigned char clStream_IsPlaying(int slot);
-void clStream_stop(int slot);
-void ClSound_PlayBgmStream(int slot, int id);
-int ClSound_GetBgmVolume(void);
-void clStream_setVolume(int slot, int vol);
 }
 
 static inline void CreateInputState() {

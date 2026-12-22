@@ -1,4 +1,5 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
+#include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
@@ -149,7 +150,6 @@ extern void CarObject_FrameUpdate(RCCar *car, int arg);
 extern void CarObject_HandleObstacleHit(RCCar *car, RCHitInfo *info);
 extern void ChallengeGoalCamera_Update(void *goalCam, void *cam, void *mtx);
 extern void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
-extern void Fog_UpdateFromCourseScene3D(void);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);

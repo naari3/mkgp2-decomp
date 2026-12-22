@@ -17,6 +17,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/clsound/ClSound.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/bitfields.h"
 #include "game/types/size_t.h"
@@ -153,7 +154,6 @@ void CreditMgr_SetActiveSlot(int slot);
 void clRom_PurgeAll(void);
 void ReleaseResource(int id);
 void DestroyRumbleController(void);
-void ClSound_SetAttractMode(int a);
 class clCSSceneAttract;
 clCSSceneAttract *g_attractScene;
 void InitRumbleController(int on);
@@ -199,8 +199,6 @@ void SceneDrawList_Reset(void);
 void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
 void PreviewModel_FreeLists(void);
-unsigned char clStream_IsPlaying(int slot);
-void clStream_stop(int slot);
 extern struct VObj *g_drawManager;
 void CObj_DebugVizPathFlush(void *c);
 void CourseEnvironment_RenderObjects_Timed(void *env);
@@ -226,7 +224,6 @@ void HSD_TObjClearReflectionOffset(void);
 float BuildOrientationFromYaw(float yaw);
 void CObj_GetInterest(void *cam, void *out);
 void CObj_GetEyePosition(void *cam, void *out);
-unsigned char ClSound_PlayBgmStream(int id, int a);
 unsigned char ClStream_IsActive(int h);
 int ClStream_PlayMono(void *path, int a, int b);
 void ClStream_Stop(int h);
@@ -261,7 +258,6 @@ extern void VfxSlotMgr_Update(struct VfxVec *, struct VfxVec *);
 #define VfxSlotMgr_Update(eye, target) VfxSlotMgr_Update(&(eye), &(target))
 #endif
 void __assert(char *file, int line, char *expr);
-void clStream_setVolume(int id, int vol);
 float Vec3_DistanceSqrt(void *a, void *b);
 void clCSModel_SetRotation(void *p, float x, float y, float z);
 void clCSModel_SetScale(void *p, float x, float y, float z);
@@ -751,7 +747,6 @@ void SetResourceLoadingFlag(int);
 void SetSyncTarget(int);
 void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
-void ClSound_SetAttractMode(int);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
 void CoinSystem_Init(const void *tbl, int n);

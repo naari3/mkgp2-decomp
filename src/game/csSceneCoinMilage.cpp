@@ -8,6 +8,7 @@
  * address order. Class tables, base lists and RTTI come from the compiler;
  * FadeTrack's constructor is the .text of its own header, hence last.
  */
+#include "game/clsound/ClSound.h"
 #include <vector>
 #include "game/types/PlayerData.h"
 #include <memory>
@@ -197,7 +198,6 @@ const char *Chara_GetName(int id, int lang);
 void clCSModel_SetAlpha(clCSModel *m, float a);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
-void ClSound_FadeOut(int id, int a);
 unsigned char SpriteAnim_IsPlaying(Sprite *s);
 void SpriteAnim_Sample(Sprite *s, int key, float *out);
 void SpriteAnim_Draw(Sprite *s);
@@ -249,7 +249,6 @@ const void *ItemRes_LookupByKey_Thunk(int id);
 int Item_GetTier(int id);
 int Item_GetOverlayIcon(int id);
 short Item_GetIconSprite(int id, int a);
-void SoundMgr_Play(int id);
 void SetSyncTarget(int id);
 void SetRumbleMode(int a, int b, int c);
 void RumbleUpdate(void);

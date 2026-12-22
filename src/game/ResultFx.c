@@ -11,6 +11,7 @@ extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288,
  */
 C_REGION_END
 #pragma cplusplus on
+#include "game/clsound/ClSound.h"
 
 typedef float Mtx[3][4];
 #include "game/types/Vec3f.h"
@@ -51,20 +52,13 @@ extern void TexMgr_SetScale(void *tm, float sx, float sy);
 extern void TexMgr_ApplyAlign(void *tm);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
-extern unsigned char ClSound_IsActive(int id);
-extern unsigned char clStream_IsPlaying(int id);
-extern void ClSound_PlayBgmStream(int a, int b);
-extern int ClSound_GetBgmVolume(void);
-extern void clStream_setVolume(int a, int v);
 extern void SpriteAnimParamBlock_Reload(void *p, int id);
 extern void clMnPedalSprTask_Close(void *h);
 extern void SpriteAnimHandle_Flush(void *p);
-extern void SoundMgr_Play(int id);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern void SpriteHandle_SetScale(int h, float sx, float sy);
 extern void SpriteHandle_SetCornerAlpha(int h, int a);
 extern void SpriteHandle_SetActiveFlag(int h, int f);
-extern void clStream_fade(int a, int b);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 extern void SpriteHandle_RecomputeCull(int h);
 extern void *GetInputManager(void);

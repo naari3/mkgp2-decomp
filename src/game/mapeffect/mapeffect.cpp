@@ -17,6 +17,7 @@
 #pragma readonly_strings on
 
 
+#include "game/clsound/ClSound.h"
 #include "game/types/HSD_JObj.h"
 struct clNormal3D;
 
@@ -54,7 +55,6 @@ void SoundMgr_SetVolumeScale(int id, float vol);
 unsigned char IsRaceStarted(void);
 void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *cobj, struct Vec3 *pos);
-void ClSound_SetReverb(unsigned char on);
 void JObjTranslateDObjs(HSD_JObj *joint, float u, float v);
 float LUT_Sin12Bit(float);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);

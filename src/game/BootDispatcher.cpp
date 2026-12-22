@@ -2,6 +2,7 @@
  * accessors (once VBlank.c: their bytes stand between the boot variables in
  * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
  * and BackupBuffer_InitAsTexture.c. */
+#include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
@@ -47,10 +48,6 @@ void JvsInput_SetAccelCalibration(int);
 void JvsInput_SetBrakeCalibration(int);
 void *StrPcb_GetInstance();
 void StrPcb_SetIntensityMode(void *, int);
-void ClSound_InitSoundSystem();
-void clSound_setSystemVolume(unsigned char);
-void ClSound_SetGameVolume(unsigned char);
-void clSound_setAttractVolume(unsigned char);
 void ClStream_SetBus0Volume(unsigned char);
 void ClStream_SetBus1Volume(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
@@ -79,7 +76,6 @@ void *Sci2Card_Singleton_Get();
 void Sci2Card_Tick(void *);
 void InputObj_TickAndDispatch(void *);
 void StrPcb_OutputTick(void *);
-void ClSound_Update();
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 unsigned char ServiceButton_Handler();
@@ -91,7 +87,6 @@ extern int g_currentSceneState;
 void PcbComm_Shutdown();
 void FreeMediaBuffers();
 void Sci2Card_Shutdown();
-void ClSound_Shutdown();
 void InputMgr_Shutdown();
 void StrPcb_Shutdown();
 void PlayStats_ShutdownStub();

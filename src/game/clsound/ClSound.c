@@ -4,6 +4,7 @@
 #include "game/clsound_spatial_private.h"
 #include "game/clsound_s25_private.h"
 #include "game/types/ClSoundDef.h"
+#include "game/clsound/ClSound.h"
 
 /* .rodata 0x80379100..0x8037D178: the speed curve header, the sound groups, the sound table,
  * the BGM file pairs and the stream/sound debug messages. */
@@ -578,7 +579,7 @@ int clStream_setVolume(unsigned int id, unsigned char vol) {
     return 1;
 }
 
-int clStream_IsPlaying(unsigned int id) {
+unsigned char clStream_IsPlaying(unsigned int id) {
     int i;
     if (!ClSound_Initialized) {
         return 0;
@@ -666,7 +667,7 @@ static inline unsigned char StopBgm(unsigned int id) {
     }
     return 1;
 }
-int ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
+unsigned char ClSound_PlayBgmStream(unsigned int id, unsigned int arg) {
     int i;
     const ClBgmFiles* files;
     if (!ClSound_Initialized) return 0;
@@ -992,7 +993,7 @@ int ClSound_SetVolumeScale(unsigned int id, float f) {
 
 extern float PSVECSquareMag(ClSoundVec *v);
 
-int ClSound_SetPosNearest(unsigned int id, ClSoundVec *pts, int n) {
+int ClSound_SetPosNearest(unsigned int id, const ClSoundVec *pts, int n) {
     int slot;
     int best;
     int i;
@@ -1028,7 +1029,7 @@ int ClSound_SetPosNearest(unsigned int id, ClSoundVec *pts, int n) {
     return 1;
 }
 
-int ClSound_SetPos(unsigned int id, ClSoundVec *pos) {
+int ClSound_SetPos(unsigned int id, const ClSoundVec *pos) {
     int i;
     if (!ClSound_Initialized) {
         return 1;
@@ -1074,7 +1075,7 @@ int ClSound_IsReady(unsigned int id) {
     return 1;
 }
 
-int ClSound_IsActive(unsigned int id) {
+unsigned char ClSound_IsActive(unsigned int id) {
     if (FindSlot(id) >= 0) {
         return 1;
     }
@@ -1329,7 +1330,7 @@ static inline int FindFreeSoundVoice(unsigned int index, unsigned int category, 
     return i;
 }
 
-int SoundMgr_Play(unsigned int id) {
+unsigned char SoundMgr_Play(unsigned int id) {
     int i;
     SoundBankScan bank;
     SoundEvent *queue;
@@ -1462,7 +1463,7 @@ unsigned char WeatherSystem_PickVariant(int forcedId) {
     }
 }
 
-int ClSound_GetBgmVolume(void) {
+unsigned char ClSound_GetBgmVolume(void) {
     return 90;
 }
 

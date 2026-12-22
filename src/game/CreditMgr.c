@@ -39,7 +39,6 @@ void PlayStats_IncCardOut(void);
 void PlayStats_IncRenewOrSlot4(void);
 void PlayStats_IncCardRewrite(void);
 void PlayStats_BeginPlaySession(void);
-void SoundMgr_Play(int id);
 int CreditMgr_GetCreditCount(int slot);
 
 double fmod(double x, double y);
@@ -51,6 +50,7 @@ int CreditMgr_GetCoinsPerCredit(int slot);
 #pragma exceptions on
 C_REGION_END
 #pragma cplusplus on
+#include "game/clsound/ClSound.h"
 
 /* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */
 #define RESCTRL_EXTERN_DTOR
