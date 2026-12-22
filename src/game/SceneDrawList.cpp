@@ -14,7 +14,6 @@ int g_sceneDrawListNextId;
 struct TDrawObj *g_transparentDrawHead;
 TDrawSlot g_transparentDrawSlots[32];
 unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
-extern const char lbl_8030E588[] = "scene_data";
 void* Archive_GetCurrent(void*);
 DrawArchive* HSD_ArchiveGetPublicAddress(void*, const char*);
 void TransparentDraw_InitEntry(void*, SceneDrawNode*);
@@ -29,7 +28,7 @@ static inline TDrawSlot* FindSlot() {
 }
 extern "C" int SceneDrawList_RegisterArchive(void* archive, int mode) {
     if (!archive) return -1;
-    DrawArchive* desc=HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive),lbl_8030E588);
+    DrawArchive* desc=HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive),"scene_data");
     if (!desc) return -1;
     if (!desc->roots) return -1;
     int count=0;
