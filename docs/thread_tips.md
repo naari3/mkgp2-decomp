@@ -3676,6 +3676,27 @@ where the source needs an object (KartMovement `*(const volatile float
   - clCSResultChallenge.cpp (47 of 47 entries) and resultscene_nm1.cpp
     are pooled in another function order altogether, i.e. the same
     generation-order problem as their extab_order entries.
+- Lane 2, 12-22:
+  - clFlowRound.c: target pi/180 (double), 320, 388, then the slot-tile
+    tick (0.0165 640 12 15 1, int-to-float magic), then RoundTiles_SetState
+    (0 0.7 10), the decide block (1/60, -1), Draw, Update, ctor. Plain
+    static helpers between SetState and `#pragma defer_codegen off` are
+    generated in reverse order before SetState, so PlaceArrows,
+    CreateTitle (the ctor's title block), a slot-tick helper and a Decide
+    helper (before SetState) give exactly the target pool. But the
+    slot-tick code (the switch over the slot state, case 5 creates the
+    sprite) is too big to be auto-inlined into Update: no pragma of this
+    compiler changes that, and splitting case 5 out (nested helper) still
+    leaves a call. Unsolved; the fakematch pragma and comment in
+    RoundTiles_SetState can only go once the pool is owned.
+  - clFlowGpPlease.cpp: own_pool now skips MSL's weak sqrtf
+    `$localstatic` doubles at the front of .sdata2 and reads relocations
+    from every `.rela.text` (-sym on). With that, `"#preserve_comment"` and
+    the extab @N keys renumbered, everything matches but one: the target
+    pools 255 before 640/480 in clFilterNode::Draw, while the code keeps
+    SetSize/Show before the colour. Computing the alpha first pools 255
+    first but schedules the multiply earlier; a `float k = 255.0f` local is
+    folded and pooled late. Unsolved.
 
 
 ## Class names left in a string pool: three real causes (12-22)
