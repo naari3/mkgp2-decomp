@@ -647,7 +647,6 @@ typedef ResourceSlot ResEntry;
 #include "game/types/TEXDescriptor.h"
 
 #include "game/types/SavedGXState.h"
-extern "C" void MemoryManager_TimedFree(void *p);
 
 #include "game/types/Vec3.h"
 
@@ -692,7 +691,6 @@ extern float g_spriteProfileTimes[];
 void MemoryManager_Free(void *p);
 extern int g_spriteResRefCounts[600];
 extern void Alloc();
-void MemoryManager_TimedFree(void *p);
 void DisplayBuffers_Reset(void);
 float LUT_Cosine(float);
 float LUT_Sine(float);

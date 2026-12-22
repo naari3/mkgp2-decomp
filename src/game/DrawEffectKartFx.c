@@ -151,7 +151,6 @@ extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *kart);
 
 extern float KartFxParam_GetConst1p5(void *kart);
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
 #ifdef __MWERKS__
 extern void CoinJumpFx_UpdateParticleGrid(void *fx, Vec pos, float scale, float alpha);
@@ -622,17 +621,11 @@ static inline int DriftSpark_GetCharacter(KartDriver *driver)
     return character;
 }
 
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 
-extern void Matrix4_Identity(float m[4][4]);
 
-extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
 static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 {
@@ -642,11 +635,8 @@ static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 /* rear-wheel joint table {2, 3} */
 
 
-extern void VfxSlot_BindResource(void *slot, int res);
 
-extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int on);
 
-extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
 
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
@@ -709,7 +699,6 @@ extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 
 extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst);
 
-extern void DrawEffect_Free(void *self);
 
 void EffectItemChainIndicator_Tick(DrawEffect *self);
 
@@ -860,9 +849,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *);
 
 void KartFx_BoostExhaustRayTick(DrawEffect *);
 
-DrawEffect *DrawEffect_SpawnDirect(void *callback);
 
-void Vec3_Copy(Vec *, const Vec *);
 
 int Rand_RangeIntMax(int);
 
@@ -881,7 +868,6 @@ typedef struct RingColor { float value[3]; } RingColor;
 
 typedef struct RingOrder { int value[8]; } RingOrder;
 
-float BuildOrientationFromYaw(float);
 
 int Rand_RangeInt(int, int);
 
@@ -1014,7 +1000,6 @@ extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
 #endif
 
-float Rand_RangeFloat(float, float);
 
 float FAbs_FloatAsDouble(float);
 
@@ -1025,7 +1010,6 @@ extern double sin(double);
 /* joints of the shock ring (Effect_DriftExplosion_Res7A_JointChain_Update), in order */
 extern const char lbl_8032A890[];
 
-extern void Mtx_TransposeToMtx44(float (*)[4], const void *);
 
 void VfxSlot_SetAnimSpeed(void *slot, float speed);
 

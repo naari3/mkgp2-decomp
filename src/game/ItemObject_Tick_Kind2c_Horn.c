@@ -16,6 +16,7 @@ static const FloatTriple sHornRotation = { 3.141592f, 3.141592f, 0.0f };
 static const FloatSix sBellRestScale = { { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f } };
 
 #include "game/types/ScaleKey.h"
+#include "game/Item.h"
 
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * three per horn kind (.data). */
@@ -37,21 +38,17 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f)
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void SpriteSlot_SetJointScaleByName(void *slot, const unsigned char *name, float x, float y, float z);
 extern void SpriteSlot_Container_Free(void *self);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
-extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, FloatTriple *a, FloatTriple *b, int c, float d);
 extern void *memset(void *dst, int c, unsigned long n);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
-extern void Item_PropagateHitToDriversInRadius(void *item, void *driver);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_KartTrailRes3A_Update(unsigned char *self);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
 static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out)
 {

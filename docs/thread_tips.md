@@ -4101,6 +4101,41 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   has compiled-out assertions. Check the section boundaries (padding in
   .rodata / .sdata2, extab order) before trying forms.
 
+## clCSResultChallenge: a whole deferred unit, one pragma left (12-22)
+
+The unit had `#pragma defer_codegen on`, two `.inc` files, an invented
+CheckType, three static string arrays and six `use_lmw_stmw` pragmas. All of
+that was one thing: the unit is `-inline deferred -use_lmw_stmw on -sym on`
+with the functions written highest address first.
+
+- The class names stand in front of the string literals in .rodata and
+  `Finish` (the inline virtual) is the first function generated: the class
+  is written when its key function is read, before any function.
+- Generation is a stack. Functions defined in the source are pushed when
+  read; an inline function is pushed when a generated function first names
+  it, so it comes out right behind that function (the HudResSet holder's
+  destructor behind the constructor, ResTrio's destructor and TextManager's
+  constructor behind the HudResSet constructor).
+- PtrHolder's destructor is the last function generated and is expanded in
+  the class destructor: it is a plain (not inline) function read before
+  every other function, in a file of its own (its .text is the unit's
+  last), and the unit inlines automatically. clCSSceneAccolade.cpp calls
+  the same copy.
+- A function whose .text lies at the end of the main file's (ResTrio's
+  destructor) is an inline function defined in the main file.
+- `use_lmw_stmw` pragmas around single functions can be the unit's flag:
+  with the flag on for the whole unit the other functions did not change.
+  Worth testing in the other 84 units that carry these pragmas.
+- Left: `#pragma auto_inline off` around clCSResultChallenge_TickHud.
+  Update calls it and automatic inlining expands it (1280 bytes instead of
+  1244). Tried without effect: a local, two inline helpers, an early
+  return, a switch (changes the code). With `-inline deferred,noauto`
+  everything else is right but PtrHolder's destructor is not expanded
+  (class destructor 368 instead of 456); declared `inline` it is expanded
+  but generated behind the constructor instead of last, also when an
+  inline function uses it before its definition. Explicit instantiation of
+  a template holder does not move its destructor either.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -4313,6 +4348,28 @@ Lane 1 sweeps (12-22):
   making the class names static objects did not move them. WIP copy:
   /mnt/project-files/lane3/DListUtil_literals_wip.c.
 
+## Shared-base tables still parked: clYokome and Terrain (lane 3, 2026-12-22)
+
+- clYokome (.rodata 0x803C2840..0x803C2E4C, now autodata rodata_803C2840.c +
+  clYokome.cpp with a data_order.json entry). Draw reads the job table and the
+  three format strings through one `...rodata.0` base (`addi r31, r4, base@l`,
+  then +0x4E0 / +0x568 / +0x57C / +0x590). Owning the range works part way:
+  include speed_curves.h, define `static const JobEntry sYokomeJobs[14]` with
+  plain literals, and write the formats as literals in Draw; MWCC then forms
+  the base by itself. What is left is object order. In the .o, named objects
+  (sSpeedCurves, the job strings, sYokomeJobs, the digit tables) always come
+  first and @ literals (class names, Draw's formats) after them, whatever the
+  source order: a global defined after Draw, a function-local static and a
+  local const array all landed before the class names. The target has the
+  digit tables AFTER Draw's formats (0x803C2DE8, 8-aligned), and Draw's
+  offsets are immediates, so data_order.json cannot move them. Named char
+  arrays for the formats put them before the class names instead (0x18 off).
+  Needs: a way to get the two digit tables into the literal stream, or the
+  class-name strings into the object stream.
+- Terrain.c's zero segment (rodata_802E9828.c). The source keeps a non-const
+  `static TerrainSegment` renamed onto the autodata object. `static const`
+  moves the first `lwzu` ahead of the index load; a local initialiser copies
+  with four `lwz` from `addi`. Neither matches.
 ## Fakematches at 0x801D0000 and up: natural forms retried after the type work (lane 1, 12-22)
 
 Each mark below was put back to the form its `natural:` comment names (or the
@@ -4399,6 +4456,93 @@ NokoNoko result. Fix it once and four trailing autodata pools can go.
 Note: ReverseChallenge's `3.141592f` (0x40490FD8) is the program's value, not
 a typo for 3.1415927f; literal_value_audit.py confirms it.
 
+Solved (later 12-22): the idle test `a < 0.1f && brake < 0.1f` goes in a
+static inline helper (`IsIdleInput(a, brake) && IsRaceStarted()`). A float
+constant compared twice in the function's own body is CSE'd and created
+early, in source order (0.8 0.1 1); compared once, or inside an inlined
+helper, it is created at code generation, after the constants assigned to
+variables (0.8 1 0.1). The text is the same both ways. CoinChallenge and
+ReverseChallenge now own their pools. ReverseChallenge also needed its timer
+written as `float zero = 0.0f; if (zero <= RC_TIME) { RC_TIME -= ...;` to
+keep the register use the old `RCF(lbl)` loads gave.
+- clCGameDK.cpp: its floats are literals now, but the pool stays in autodata
+  for another reason. The target creates clCGameDKCoin::Draw's constants
+  (0.0174533, the int-to-float double, 10, 2, 1) right after
+  clCGameDK::Draw's 2000, and clCGameDKCoin::Update's (0.85, 5, 360, 90)
+  right after clCGameDK::Update's, before the constructor's. Ours creates
+  them in .text order (both DKCoin functions after the constructor). Small
+  probes (a virtual Draw called through a member pointer, loop-invariant
+  constants, definitions moved after the callers) all follow .text order.
+- RivalRun.c (C++ in a C region, no asm left): with the literals and the
+  helper its pool comes out in the target order, but three loads (RR_Follow's
+  zero and 150, the zero in RIRival's constructor, a permuter fakematch with
+  volatile loads) are scheduled earlier as literals, so they still read the
+  autodata labels and sdata2_806D7380.c stays. Natural forms tried for the
+  RIRival block: plain copies, the copies in other orders, the test written
+  on `courseInfo->speed` directly.
+
+Probe facts about literal creation order (GC/2.6, -inline deferred):
+- A local aggregate initializer (`float h[2] = {244.0f, 450.0f};`) creates
+  its constants at parse time, before every function's code, and they are
+  not shared: a second aggregate or a later `450.0f` makes another 450.
+- A string literal in a file-scope data initializer is also created at parse
+  time, so a table's short (.sdata2) strings land where the table sits in
+  the source.
+- An int constant passed to a float parameter is created at the call, like
+  a float literal.
+
+clMnCardT01 measured with these: the target pool is " " (the empty-ish third
+line of g_noCardWarningText, so the table sat before the constructor), then
+244 450 400 (back handle x, shared y, front handle x), Update's, Select's
+int-to-float double, 193 346 454, Select's 60, then the constructor's text
+positions. With the table moved to the top and the four prompt calls using
+literals, ours is " " Update Select(60, double) ctor(116 92 140 -2, then 346
+454 400 450 193 244). Two aggregates for the handles move 244/450/400 to the
+front but add a second and third 450, so the original shared one 450 some
+other way; 193/346/454 landing inside Select is still unexplained.
+
+Pool order survey of the own_pool "order of literals" units (12-22, lane 2;
+T = target, C = ours with every label written as a literal):
+- clFlowEntry: T 0 1 0.0165 6 320 240 1.5 3 -1, C 0 6 0.0165 1.5 3 -1 320
+  240 1. clFlowEntryBT: T 1000 0.5 6 320 240 1 0.0165 1.5 3 0 -1, C 1000 0.5
+  6 0.0165 1.5 3 0 -1 320 240 1. The constructor's fade sprite arguments
+  (320, 240, 1) are created between Draw and Update. A probe reproduces that
+  only with a plain (not inline) function holding them, defined between
+  Update and Draw: MWCC generates it in place and keeps it out of line, so
+  the original probably had such a function that the linker dropped (the
+  same finding as the clTPLLoad note above). Inline or static inline helpers
+  keep the constants at the call site. Not written, since it would be an
+  invented function.
+- ThinkBoxCreate: T ... 0 2.4 M 4.2 60 0.25 ..., C ... 0 60 0.25 4.2 2.4 M.
+  The 2.4/4.2/M belong to FollowBonus (inlined three times into
+  clEnemyThinkBoxGrandPrix::CalcTargetSpeed), 60/0.25 to GPCatchup. Making
+  FollowBonus a plain `static` function (not inline) defined after
+  CalcTargetSpeed gets close: MWCC still inlines all three calls, generates
+  the out-of-line copy first (the link drops it) and the pool becomes
+  0 2.4 4.2 M 60 0.25; only M versus 4.2 is left. No change to that from
+  splitting the ternary into if/else, an explicit `float value = delta`, or
+  multiplying in each arm.
+- Probe facts for this: a plain static function defined after its callers is
+  inlined at every call and also generated out of line in its own place in
+  the reverse order; its constants are created there. `static inline` or
+  `inline` keeps them at the call sites. Within one function, constants
+  assigned to a variable (and CSE'd ones) come before constants used only
+  inside expressions, nested inline calls included.
+- clDNStartDino: T opens with Hinoko::Spawn's 0.5 (SetEmberPosition's `half`)
+  and 0.7, then all of Hinoko::Update's (-0.5 0.02 0.008 0.01 0.975 0), then
+  the rest of Spawn (3 2.5 0.1 1 -0.01 0.005). Ours opens with the 0 of the
+  Hinoko constructor (defined last on purpose, see its comment) and keeps
+  Spawn together. Not tried further.
+- clDNStartDino: T 0.5 0.7 -0.5 0.02 ... 0 3 ..., C 0 0.5 0.7 3 ... (0.0 is
+  created first in ours, -0.5..0.975 later).
+- clFlowGpPlease: ours opens with 1.75 0 2.125 0 (the doubles 0.5 and 3.0,
+  MSL sqrtf's weak function-local statics, which the link drops). Past them
+  the only difference is the tail: T M 255 640 480, C M 640 480 255, all from
+  clFilterNode::Draw in FlowGpPleaseNodes.h. Computing the alpha into a local
+  before `ctrl.mode = 2` gives the target order but moves the multiply up
+  (text differs). No change from: a float local holding 255, the color
+  packed by hand instead of PackRGBA, SetSize inside a static inline helper.
+
 ## Strings back to literals, lane 1 pass (12-22 evening)
 
 `python3 -I tools/string_objects.py` counts them; per unit, try every name with
@@ -4413,3 +4557,75 @@ and four triforce units converted only with it. The sysdolphin baselib units
 strings stay named. str2lit replaces the name everywhere, so a non-string
 array that symbols.txt tags data:string (RaceVoice's short table) breaks the
 compile; such names fall out of the greedy pass by themselves.
+
+## 0x801D0000+ marks by the compiler's own output (lane 1, 12-22 evening)
+
+`tools/regfix.py diag` on the natural form of each mark (all are register- or
+order-only: same opcodes). What the allocator needs, and what was ruled out:
+
+- FlowPanel_Open (ShowPanelIcon): x's load from the operator+ temp (f86)
+  must be coloured before y's (f87); both are backend temps. A named y
+  survives only as the volatile read; a plain named local, a reference
+  parameter, FKShowIconAt and a local copy are all propagated away. operator+
+  writing y first gives 63 differing lines; an aggregate initializer changes
+  the code (394 insns). Same Y-before-X family as FKTextPosition's copy ctor in
+  FlowKartPosition_private.h, so the cause is probably one type: how the
+  original FKPosition (or its operator+) was declared.
+- clEzNamCam2 ctor (NamCamFlow:194): two vregs off; the allocator would match
+  if the English and Japanese table addresses were ONE variable, or with the
+  creation order of `this->text` reload and the table address swapped. The
+  target reloads `this->text` (lwz 0x28) for every call and forms the table
+  address with `addi` before the y load while x is loaded directly. A shared
+  inline taking the table pointer gives 56 differing lines; typing the tables
+  as {x, y}[2] gives the natural result (12). Not solved.
+- NamCam_TickCountdown (NamCamFlow:311): `self` must be created later (a
+  frontend temp that should sit above the body locals); the named locals
+  time/id/number are coloured first.
+- ItemAliasSprite::Draw: `this` must be created after the first temps (r36,
+  r37...): i.e. a named receiver declared after `color` and `show`, which is
+  what the one-element loop gives. A plain `self = this` local is propagated.
+- clGetCoinLine::Layout (csSceneCoinMilage): the 0xFF scale load (f80) must be
+  created after f52 (the 1.0 load at line 1729): an earlier shared constant.
+- clMrrDisp2_CalcCenter: the z load of `end` must be created after `amount`
+  (fdivs): the projection is built after the division, from a copy taken late.
+- clNoDisp::Update (clNameDisp:190): call arguments loaded in another order
+  (the table address before `lwz r30,28(r31)`).
+- clDNStartDino Hinoko::Spawn: 9 FPRs off, no 2-step allocator edit fits
+  (the target's temp structure differs: velocityZ dies into f4, which then
+  holds vel.x). Needs the real Ember/Vec3f operations, not a spelling.
+- MsgPopup_GetCurrent: the target is the no-peephole output; `#pragma
+  peephole off` around it does nothing under -inline deferred (checked), so
+  either this function was in a TU with different settings or the read is
+  of a type the peephole pass does not merge.
+
+### Follow-up on the two leads (lane 1, 12-22 night)
+
+FKPosition family (FlowPanel.c is the only user of FKPosition,
+FlowKartPosition_private.h and FlowKartSetup_private.h):
+- FlowPanel_SetPos, texts[0]/[1] (the FKTextPosition sites): the target is
+  y-first all the way: `lfs y-offset; lfs x-offset; fadds y; fadds x; stfs
+  y`, then the by-value copy goes word by word through ONE register
+  (`lwz r0,y; stw r0; lwz r0,x; stw r0`), each load after the previous store.
+  texts[2] (FKOffset) is x-first with two registers. So two things differ at
+  those two sites: the offset is computed y first, and the copy is serialized
+  as if done through a reference (a user copy constructor reading `const &`),
+  copying y before x, as integer words.
+- A plain FKTextOffset that computes y first (no copy constructor) gets the
+  y-first arithmetic but copies with two registers and swaps f0/f1: 44 + 52
+  differing lines. So the copy constructor is real; what is unknown is a
+  natural member type that copies by lwz/stw (a 4-byte struct member, or a
+  union with an int, would).
+- ShowPanelIcon/SetPanelIconPosition (icons[0], the [0]+[9] sum that is also
+  used for icons[1] when iconMode == 2): only x/y FPRs swap. Store order y
+  before x in the inline (32/31 lines), named locals (propagated), and a
+  reference parameter do not give it.
+
+MsgPopup_GetCurrent: the target has no `beqlr` anywhere in clMnPopup and the
+natural read hoists `li r3,-1` above the compare and forms `beqlr`. A
+`volatile int cur` member, `#pragma peephole off` around the function, a
+reference-returning accessor, an inline taking `const MsgPopupState *`, and a
+`const int &` accessor all give the natural (6-line) result; only the
+`*(int *)&` cast read keeps the target. g_popupState is one object (pending
+is read through `li rN, g_popupState@sda21` + 4), so two separate globals is
+not the answer either. Lead not closed: compare with a leaf function of the
+same shape in a unit compiled by the same compiler that matches naturally.

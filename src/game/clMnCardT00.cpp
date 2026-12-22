@@ -3,7 +3,6 @@
 #include "game/types/PlayerData.h"
 #include "game/types/InputPlayer.h"
 #include "game/types/clButtonLamp.h"
-void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/FlowScene.h"
 #include "game/types/clMnSetting.h"
@@ -44,7 +43,6 @@ int CardErr_CheckEject(int code);
 clMnSetting *clMnSetting_GetInstance(void);
 void clMnCardInfo_IncCardCheckCount(clMnSetting *info);
 void clMnCardInfo_Reset(clMnSetting *info);
-void DebugPrintf(const char *fmt, ...);
 void PlayerData_ResetForFlow(void);
 void MsgPopup_Open(int id);
 void TweenI_Set(clIntCounter *f, int a, int b, int c);

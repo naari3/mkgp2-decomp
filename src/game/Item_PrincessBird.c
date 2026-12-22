@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/MathLib.h"
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
@@ -8,9 +9,7 @@ extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern void Vec3_Copy(void *dst, void *src);
 extern void EffectVfx88_DustHelix_Tick(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -19,10 +18,8 @@ extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -139,7 +136,6 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
@@ -157,7 +153,6 @@ extern void RaceVoice_OnItemBlocked(void *kart, void *target);
 extern void RaceVoice_OnItemResult3(void *kart, void *target);
 extern void RaceVoice_OnItemResult4(void *kart, void *target);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
-extern float Vec3_ToYaw(void *v);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
@@ -355,9 +350,7 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);

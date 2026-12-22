@@ -17,7 +17,6 @@
 #include "game/types/InputState.h"
 #include "game/types/SpriteNodeInfo.h"
 
-void *operator new(size_t);
 void operator delete(void *) throw();
 
 #define SPRITE_HANDLE_OUTLINE
@@ -64,7 +63,6 @@ unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void Sprite_SetAnimTime(Sprite *, float);
 float SpriteAnim_GetLength(Sprite *);
 float SpriteAnim_GetTime(Sprite *);
-void SpriteAnim_SetFlag(Sprite *, int);
 unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
 void SpriteAnim_Draw(Sprite *);
 void SpriteAnim_Preload(Sprite *);

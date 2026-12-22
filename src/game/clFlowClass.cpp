@@ -1,7 +1,5 @@
 /* clFlowClass: deferred original unit, definitions follow reverse text order. */
 #include "game/types/size_t.h"
-void *operator new(size_t);
-void operator delete(void *);
 #include "game/types/clFlowClass.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/AnimIds.h"

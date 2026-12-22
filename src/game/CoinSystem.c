@@ -720,8 +720,6 @@ static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
  */
 /* TU-local observed ownership and coin-row layouts. */
 C_REGION_END
-void *operator new(size_t);
-void operator delete(void *);
 #include "game/types/CoinSpawn.h"
 extern "C" {
 extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;

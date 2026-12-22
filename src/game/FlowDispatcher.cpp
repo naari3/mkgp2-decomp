@@ -419,13 +419,8 @@ extern "C" const char lbl_806D2264[];
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-void *operator new(size_t size);
-void operator delete(void *p);
 extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg);
-extern "C" void DebugPrintf(const char *fmt, ...);
 extern "C" void MemoryManager_TimedFree(void *);
-extern "C" unsigned long OSGetTick(void);
-extern "C" void Profiler_RecordFrame(int, float);
 
 /* --- extern decls: sda21-referenced data --- */
 

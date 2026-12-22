@@ -234,9 +234,7 @@ void clMnSystem::OnTaskDone(int st) {
 
 extern "C" {
 extern int g_localPcbRole;
-clMnSetting *clMnSetting_GetInstance(void);
 void clMnLabelManager_Draw(void);
-void SpriteHandle_DrawAllLayersThunk2(void);
 void ModelBank_Destroy(void);
 void ModelBank_GetInstance(void);
 void ItemModelSet_Destroy(void);

@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/BobItemWork.h"
 #include "game/types/Vec.h"
+#include "game/MathLib.h"
 
 extern void ItemTracker_AcquireLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int enable);
@@ -22,7 +23,6 @@ extern void SpriteSlot_Container_Free(void *self);
 extern double sin(double);
 
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub)
 {
@@ -185,14 +185,11 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void SpawnRisingTextAndBurst(void);
 extern void DebrisArray_Update(void);
-extern void Vec3_Copy(void *dst, void *src);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 
 

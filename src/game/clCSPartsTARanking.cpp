@@ -13,8 +13,6 @@ extern unsigned char lbl_806D7B0C[1];
  * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
 
-extern "C" void MemoryManager_TimedFree(void *p);
-extern "C" void Sprite_Destroy(void *s, int flag);
 
 #include "game/types/nsMenuUtil.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
@@ -54,8 +52,6 @@ extern unsigned int lbl_806D7AF4;
 extern const float lbl_806D7AF8;
 extern const float kTaRankingSlideX[2][3];
 extern const float lbl_806D7B08;
-void MemoryManager_TimedFree(void *p);
-void Sprite_Destroy(void *s, int flag);
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern void *g_rankLog;
@@ -72,9 +68,6 @@ extern const float lbl_806D7B34;
 extern const float lbl_806D7B38;
 extern const float lbl_806D7B3C;
 extern const short kTaRankingCourseAnims[][2];
-void SpriteHandle_DrawOnce(struct ResCtrl *ctrl, int layer);
-void *AllocArray(unsigned long n);
-void SharedPtr_Init(void *sp, void *p);
 void clCSPartsTARanking_Show(RankPanel *self);
 void Tween_ctor(Pair *p);
 
@@ -94,15 +87,12 @@ void Tween_ctor(Pair *p);
 }
 
 /* C++ view of the record panel for its constructors (__ct__18clCSPartsTARankingFv, __ct__18clCSPartsTARankingFiii). */
-void *operator new(size_t size);
-void operator delete(void *p);
 
 #include "game/types/Sprite.h"
 extern "C" {
 extern const float lbl_806D7B40;
 extern const float lbl_806D7B44;
 extern const short g_taRankingColumnNodes[];
-void SpriteAnim_Sample(Sprite *s, int id, struct SpriteNodeInfo *out);
 int isJapanese(void);
 }
 
@@ -191,15 +181,12 @@ int Chara_GetIconId(int chara);
 int Glyph_GetLargeResource(unsigned short part);
 int Glyph_GetNormalResource(unsigned short ch);
 int Time_GetClockDigit(int digit, float time);
-void PreloadResource(int res);
 const char *get_title_name(void *mgr, int a, int b, int chara, int c);
 void *memcpy(void *dst, const void *src, unsigned long n);
 float Course_GetRecordCursorX(int cup, int longRound);
 void SpriteAnim_SetFlag(Sprite *s, int a);
 }
 extern "C" {
-unsigned long strlen(const char *s);
-char *strcpy(char *d, const char *s);
 }
 
 using namespace std;

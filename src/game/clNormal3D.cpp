@@ -909,8 +909,6 @@ int Object_SetField8_10_14(clNormal3D *obj, float a, float b, float c)
  * the saved rotations are restored first and converted again afterwards. */
 typedef void (*AnimCallback)(void);
 extern "C" {
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int, float);
 void HSD_JObjAddAnimAll(HSD_JObj *, void *, void *, void *);
 void HSD_JObjReqAnimByFlags(HSD_JObj *, unsigned int, float);
 void HSD_AObjInitEndCallBack(void);

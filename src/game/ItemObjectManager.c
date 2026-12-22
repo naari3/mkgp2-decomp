@@ -265,8 +265,6 @@ C_REGION_END
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int slot, float value);
 void AnimStatePool_FreeAll(void);
 }
 #define SCOPEDTIMER_DIVISOR 1000000.0f
@@ -318,9 +316,7 @@ C_REGION_END
 #include "game/types/ItemObjectManager.h"
 
 void *operator new(size_t);
-void operator delete(void *);
 extern "C" {
-void *memset(void *, int, size_t);
 void AnimStatePool_ZeroInit(void);
 void ItemHitRegistry_Reset(void);
 ItemObjectManager g_itemObjectManager;

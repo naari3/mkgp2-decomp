@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/Item.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
@@ -22,12 +23,10 @@ extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern double sin(double);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
-extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
 extern void RaceVoice_OnItemHitKart(void *kart, void *target, int alias, int flag);
 extern void RaceVoice_OnItemBlocked(void *kart, void *target);
 extern void RaceVoice_OnItemResult3(void *kart, void *target);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void Effect_DustBurst4_Update(unsigned char *self);
@@ -271,7 +270,6 @@ extern void Effect_Explosion_Compound_Update(void);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
-extern void Item_PropagateHitToDriversInRadius(ItemObject *self, int a);
 
 void Item_Tick_Explosion(ItemObject *self)
 {

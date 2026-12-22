@@ -45,7 +45,6 @@ void KartInfoPanel_SetLayerAndSprite(void *, int);
 void KartInfoPanel_SetLayer(void *, int);
 void KartInfoPanel_SetAlpha(void *, float);
 void KartInfoPanel_Draw(void *);
-void SpriteHandle_DrawOnce(ResCtrl *, int);
 void SpriteHandle_DrawAllLayersThunk2(void);
 int VSMode_SeedRandomItemSequence(int, int, int);
 void FlowCoinDisplay_Show(int);

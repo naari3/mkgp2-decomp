@@ -18,8 +18,6 @@ static const Vec sClampOffset59 = { 0.0f, 1.0f, -6.0f };
 static const Vec sClampOffset = { 0.0f, 3.0f, -9.0f };
 static const JointNames sCenterJoints = { { "item_center_aka_joint", "item_center_midori_joint", "item_center_ao_joint" } };
 
-extern void *KartDriver_GetKartRootMtx(void *kart);
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);
@@ -42,14 +40,11 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern float Vec3_HorizontalYawTo(void *a, void *b);
 extern float Vec3_PitchTo(void *a, void *b);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern float Vec3_DistanceSqrt(void *a, void *b);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
-extern float BuildOrientationFromYaw(float yaw);
 extern float FAbs_FloatAsDouble(float x);
 #ifdef __MWERKS__
 extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, void *n);
@@ -67,7 +62,6 @@ extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
 static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int mode) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, mode); }
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
 #endif
-extern void Matrix4_Identity(float m[4][4]);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
@@ -80,7 +74,6 @@ extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #endif
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 extern int SoundMgr_CountActiveSEInstances(int se);
@@ -657,7 +650,6 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
 
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec a, Vec b, int flag, float s);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);

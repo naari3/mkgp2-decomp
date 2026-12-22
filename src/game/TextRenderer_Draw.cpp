@@ -1013,7 +1013,6 @@ void PreloadResource(void *res);
 }
 
 extern "C" {
-int isJapanese(void);
 
 
 /* Lays the glyphs out for the alignment: cursorX from the line width. */

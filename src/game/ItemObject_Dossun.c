@@ -18,7 +18,6 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 extern float Vec3_ToYaw(const Vec *v);
-extern float BuildOrientationFromYaw(float yaw);
 extern float FAbs_FloatAsDouble(float x);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
@@ -158,7 +157,6 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);

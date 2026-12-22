@@ -109,15 +109,9 @@ const char lbl_806DA020[] = "OFF";
 const char lbl_806DA024[] = "ON";
 const char *const lbl_806DA028 = lbl_806DA020;
 const char *const lbl_806DA02C = lbl_806DA024;
-void *GetInputManager();
-clInputInterface *InputMgr_GetPlayer(void *, int);
-void OverlayText(int, int, int, const char *, ...);
 int SpriteAnim_GetName(Sprite *);
 float SpriteAnim_GetLength(Sprite *);
 float SpriteAnim_GetTime(Sprite *);
-unsigned char SpriteAnim_IsLooping(Sprite *);
-void SpriteAnim_Draw(Sprite *);
-void SpriteHandle_DrawAllLayersThunk1();
 }
 void clFlashViewer::Draw() {
     const char *states[2];

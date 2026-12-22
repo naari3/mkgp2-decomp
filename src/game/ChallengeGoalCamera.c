@@ -89,7 +89,6 @@ void ChallengeGoalCamera_Update(ChallengeGoalCameraView *self, void *cam, float 
 #include "game/types/clACamera.h"
 #include "game/types/ChallengeGoalCamera.h"
 
-void operator delete(void *p);
 
 ChallengeGoalCamera::~ChallengeGoalCamera()
 {

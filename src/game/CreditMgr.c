@@ -366,13 +366,13 @@ int CreditMgr_GetCreditCount(int slot) {
     if (ok == 0) {
         return -1;
     }
-    if (slot == 2 && g_backupData.freeVs2P == 1) {
+    if (slot == 2 && g_backupData.freeCardBuy == 1) {
         return 0;
     }
-    if (slot == 3 && g_backupData.freeVs3P == 1) {
+    if (slot == 3 && g_backupData.freeCardRenew == 1) {
         return 0;
     }
-    if (slot == 4 && g_backupData.freeVs4P == 1) {
+    if (slot == 4 && g_backupData.freeSlot4 == 1) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
@@ -415,13 +415,13 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     if (ok == 0) {
         return -1;
     }
-    if (slot == 2 && g_backupData.freeVs2P == 1) {
+    if (slot == 2 && g_backupData.freeCardBuy == 1) {
         return 0;
     }
-    if (slot == 3 && g_backupData.freeVs3P == 1) {
+    if (slot == 3 && g_backupData.freeCardRenew == 1) {
         return 0;
     }
-    if (slot == 4 && g_backupData.freeVs4P == 1) {
+    if (slot == 4 && g_backupData.freeSlot4 == 1) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
@@ -478,17 +478,17 @@ int CreditMgr_TryConfirmPlay(int mode) {
         kind = 4;
     }
 
-    if (mode == 2 && g_backupData.freeVs2P == 1) {
+    if (mode == 2 && g_backupData.freeCardBuy == 1) {
         PlayStats_IncVs2PJoin();
         PlayStats_IncVs2PlusJoin();
         return 1;
     }
-    if (mode == 3 && g_backupData.freeVs3P == 1) {
+    if (mode == 3 && g_backupData.freeCardRenew == 1) {
         PlayStats_IncVs2PlusJoin();
         PlayStats_IncVs3PlusJoin();
         return 1;
     }
-    if (mode == 4 && g_backupData.freeVs4P == 1) {
+    if (mode == 4 && g_backupData.freeSlot4 == 1) {
         PlayStats_IncVs4PJoin();
         PlayStats_IncVs3PlusJoin();
         return 1;

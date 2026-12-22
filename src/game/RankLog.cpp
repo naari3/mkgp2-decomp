@@ -7,7 +7,6 @@
  * -inline deferred: the functions are defined in reverse address order. */
 #include "game/types/size_t.h"
 
-void *operator new(size_t);
 void operator delete(void *) throw();
 class clRankLog;
 

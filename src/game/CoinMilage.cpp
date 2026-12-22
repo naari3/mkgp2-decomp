@@ -275,7 +275,6 @@ extern int g_cc150RaceCount;
 
 int GetCoinMilage(void *playerData);
 RankSlot *RankSlot_GetByIndex(int i);
-int isJapanese(void);
 
 static inline int TimeRank(float d) {
     if (d < 0.0f) {
@@ -418,7 +417,6 @@ extern const int g_coinTicketAnimIds[10];
 
 extern int winBonus;
 
-int isJapanese(void);
 
 int CoinTicket_GetAnimId(int i) {
     return g_coinTicketAnimIds[i];

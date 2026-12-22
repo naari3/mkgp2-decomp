@@ -39,6 +39,7 @@ void Object_RenderJObjTree(void *, int);
 C_REGION_END
 #pragma cplusplus on
 #include "game/types/TornadoEffect.h"
+#include "game/Item.h"
 /* The empty destructor shared by the game's vector classes (the linked copy
  * is Vec3c_Dtor). It belongs into TEVec3 itself; the other files that
  * read the header (clCGameKP.cpp, auto_ONKARTHIT_block.c, EnemyKartParts.h,
@@ -88,7 +89,6 @@ void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
 
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);

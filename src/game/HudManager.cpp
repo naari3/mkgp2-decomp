@@ -557,8 +557,6 @@ HudManager::~HudManager() {
 /* ---- was src/game/HUD_Init.c ---- */
 /* Constructor-only observed lifetime views; no complete HUD class claimed.
  * Nontrivial owner and new expression generate the original cleanup actions. */
-void *operator new(size_t);
-void operator delete(void *);
 extern "C" {
 void DoublyLinkedList_Init(void *list);
 void *memset(void *destination, int value, unsigned long size);

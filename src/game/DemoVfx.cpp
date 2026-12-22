@@ -159,18 +159,15 @@ DemoVfx::~DemoVfx() {
 
 /* TU-owned .rodata 0x8036D920: CW addresses it through one hoisted base. */
 static const char sHinokoModel[0x10] = "ef_hinokos.dat";
-static const char sHinokoJointO[0x10] = "_hinoko_o_joint";
-static const char sHinokoJointR[0x10] = "_hinoko_r_joint";
-static const char sHinokoJointY[0x10] = "_hinoko_y_joint";
 
 DemoVfx::DemoVfx() {
     int i;
 
     model = new clNormal3D(sHinokoModel, 1);
     JObjTree_SetMObjBufferPreset(Archive_GetRootJObj(model), 1);
-    roots[0] = ResolveJointByName(model, sHinokoJointO);
-    roots[1] = ResolveJointByName(model, sHinokoJointR);
-    roots[2] = ResolveJointByName(model, sHinokoJointY);
+    roots[0] = ResolveJointByName(model, "_hinoko_o_joint");
+    roots[1] = ResolveJointByName(model, "_hinoko_r_joint");
+    roots[2] = ResolveJointByName(model, "_hinoko_y_joint");
     for (i = 0; i < 60; i++) {
         parts[i].active = 0;
         parts[i].scale = 0.01f;

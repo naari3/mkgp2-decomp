@@ -1,6 +1,8 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/Item.h"
+#include "game/MathLib.h"
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
@@ -13,14 +15,9 @@ extern void SpriteSlot_SetScale(void *slot, float s);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
-extern int ItemCollision_Check(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern void KartDriver_CancelItem(void *kart);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
-extern void Mtx_Copy(void *dst, void *src);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 static inline void ItemObject_TickTimer(unsigned int *t)

@@ -15,7 +15,6 @@ struct ViewParticle {
 extern "C" {
 void CObj_GetEyePosition(void *, Vec3f *);
 void CObj_GetInterest(void *, Vec3f *);
-void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 float LUT_Sin12Bit(float);

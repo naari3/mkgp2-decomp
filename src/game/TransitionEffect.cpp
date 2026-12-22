@@ -16,7 +16,6 @@
 #include "game/singleton.h"
 
 void operator delete(void *) throw();
-extern "C" void Object_DtorWithGXSync(void *, int);
 
 extern "C" {
 void *Alloc(unsigned long);

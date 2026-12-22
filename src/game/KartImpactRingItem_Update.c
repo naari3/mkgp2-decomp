@@ -4,6 +4,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/DrawEffectAccess.h"
+#include "game/Item.h"
 
 extern void DrawEffect_Cb_KartVfx4B_StubInit(unsigned char *e);
 extern void Matrix4_Copy(void *dst, void *src);
@@ -17,7 +18,6 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, void *m, Vec v) { Mtx44
 #endif
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, void *m);
 extern void DrawEffect_KartImpactRing_SpawnFromVfx(void *e, float m[3][4]);
-extern void Item_PropagateHitToDriversInRadius(ItemObject *self, void *kart);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void KartImpactRingItem_Update(ItemObject *self)

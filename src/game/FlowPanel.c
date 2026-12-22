@@ -75,7 +75,6 @@ FlowPanel::FlowPanel() {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void MemoryManager_TimedFree(void *);
 extern "C" void Sprite_Destroy(void *sprite, int arg);
 
 static inline void FreeBuffer(void *p) {
@@ -119,7 +118,6 @@ extern "C" void *FlowPanel_Destroy(FlowPanel *self, short flag) {
 extern "C" {
 unsigned char SpriteAnim_IsPlaying(Sprite *);
 void SpriteAnim_Release(Sprite *);
-void Sprite_SetupAnim(Sprite *, int, int, int);
 void Sprite_SetAnimTime(Sprite *, float);
 unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void UiSE_PanelClose();
@@ -360,9 +358,6 @@ static inline Vec2 operator+(const Vec2 &a, const Vec2 &b)
     return r;
 }
 extern "C" {
-int isJapanese(void);
-void TexMgr_SetPos(TextManager *tm, float x, float y);
-void TexMgr_SetScale(TextManager *tm, float x, float y);
 }
 
 extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
@@ -464,15 +459,11 @@ extern "C" unsigned char FlowPanel_Open(FlowPanel *self, const FlowPanelEntry *e
 #ifdef __MWERKS__
 #endif
 
-void *operator new(size_t size);
 void operator delete(void *p) throw();
 
 
 extern "C" {
-void Sprite_SetupAnim(Sprite *sprite, int anim, int loop, int flags);
 void Sprite_SetAnimTime(Sprite *sprite, float time);
-void TexMgr_SetTexture(TextManager *tex, const char *fmt, ...);
-void ResCtrl_Clear(struct ResCtrl *icon);
 void SpriteAnim_Release(Sprite *label);
 void UiSE_PanelClose(void);
 }
@@ -553,7 +544,6 @@ extern "C" void FlowPanel_SetPos(FlowPanel *self, float x, float y) {
 #endif
 
 
-extern "C" void TexMgr_SetTexture(TextManager *tex, const char *fmt, ...);
 
 extern "C" void FlowPanel_SetText(FlowPanel *self, const char *text, int idx) {
     TexMgr_SetTexture(self->texts[idx], text);

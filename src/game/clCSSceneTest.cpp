@@ -18,7 +18,6 @@
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 
-void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {
@@ -27,7 +26,6 @@ void clTitleDisp2_Load(void);
 void clTitleDisp2_Unload(void);
 void PreviewModel_InitLists(void);
 void PreviewModel_FreeLists(void);
-void *AllocArray(unsigned long);
 void MemoryManager_Free(void *);
 void DebugPrintf(const char *, ...);
 extern PlayerData g_playerData;

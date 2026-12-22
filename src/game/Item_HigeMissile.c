@@ -2,32 +2,25 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/types/Mtx44.h"
+#include "game/Item.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
-extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
 extern void RaceVoice_OnItemBlocked(void *driver, void *target);
 extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(void *, float x, float y, float z);
-extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 extern void * DrawEffect_SpawnDirect(void *);
 extern void Effect_ExplosionPiece_Update(void);
 extern void Effect_Res76_MatrixSource_Init(void);
 extern void RaceVoice_OnItemMove(float *pos);
 extern int g_ccClass;
 
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern void Vec2_RotateX(void *dst, void *src, float a);
@@ -225,16 +218,12 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void *ItemObject_AllocGabyou(void);
-extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void SpriteSlot_Container_Free(void *);
 extern void Effect_ExplosionPiece_Update(void);
 extern void Vec3_Copy(void *dst, void *src);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 
@@ -302,19 +291,14 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
-extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
 extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void DrawEffect_Free(void *e);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void Matrix4_Identity(Mtx44 *m);
 extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 *dst, Mtx44 *src);

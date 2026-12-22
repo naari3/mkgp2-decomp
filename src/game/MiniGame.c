@@ -12,8 +12,6 @@
 #include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
 
-void *operator new(size_t size);
-void operator delete(void *p);
 
 extern "C" {
 extern int g_courseVariantIdx;

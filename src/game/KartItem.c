@@ -198,7 +198,6 @@ extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern void Object_BindMatrixSource(void *obj, Mtx m, int flag);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void *ItemObject_SpawnWithAlias(int id, int alias);
-extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 #ifdef __MWERKS__
 extern void ItemObject_WritePositionTo(void *obj, Vec3 v);
 #else
@@ -2493,8 +2492,6 @@ C_REGION_END
 #pragma cplusplus on
 
 extern "C"{
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int slot, float ms);
 int KartDriver_Render_p26(void *driver, int mode, int context);
 }
 #define SCOPEDTIMER_DIVISOR 1000000.0f
@@ -2602,8 +2599,6 @@ float idleFrameStep;
 void * rubStar;
 };
 extern "C"{
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int, float);
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
@@ -2636,7 +2631,6 @@ void Object_SetField8_10_14(void *, float, float, float);
 void Draw__10clFAllDispFv(void *);
 void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
-void Vec3_Normalize(Vec3f *, Vec3f *);
 void Update__9clMslDispFv(void *);
 void Update__9clRubDispFv(void *);
 void clRubStar_Update(void *);
@@ -2972,8 +2966,6 @@ return 1;
 /* ==== game/RenderObj_ItemStateMachine_Timed.c (0x80044498) ==== */
 
 extern "C"{
-unsigned long OSGetTick(void);
-void Profiler_RecordFrame(int slot, float ms);
 int RenderObj_ItemStateMachine_p28(void *obj, int arg, float a, float b);
 }
 /* ScopedTimer: the class of the KartDriver_RenderTimed section (one weak destructor per unit) */
@@ -3367,7 +3359,6 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
  * names are offsets until the layout is known. */
 #include "game/types/size_t.h"
 void *operator new(size_t size);
-void operator delete(void *ptr);
 
 extern "C" {
 }

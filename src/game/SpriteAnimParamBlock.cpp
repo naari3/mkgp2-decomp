@@ -36,8 +36,6 @@ typedef struct SpriteAnimRes {
 
 extern "C" {
 
-extern void Sprite_SetAnimParam(Sprite *sprite, short oldParam, short newParam);
-extern void SpriteAnim_Release(Sprite *sprite);
 extern void SpriteAnim_Load(Sprite *sprite, int arg, int a, int b);
 
 

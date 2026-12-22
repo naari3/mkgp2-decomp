@@ -19,7 +19,6 @@ extern unsigned char g_isCommHost;
 extern int BattleRoulette_TickAndGetCounter(void);
 extern void KartItem_CancelAndQueueDefault(KartDriver *kart);
 extern void ItemSelectChildSprite_OnRouletteStart(void *hud);
-extern void ItemSelectChildSprite_SetItem(void *hud, int a, int b);
 
 static inline unsigned char ItemSelect_IsBusy(ItemSelect *self, KartDriver *kart)
 {
@@ -311,8 +310,6 @@ extern int g_itemChoiceMode;
 extern BackupData g_backupData;
 
 /* StrPcb-side helpers (renamed in Ghidra; not yet promoted in symbols.txt) */
-extern void *StrPcb_GetInstance(void);
-extern void StrPcb_ClearStatusBits(void *pcb, int mask);
 
 /* Heap / child-object helpers */
 extern void *Alloc(int size);

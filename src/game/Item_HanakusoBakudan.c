@@ -1,6 +1,7 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/Item.h"
 
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void *KartDriver_GetKartRootMtx(void *kart);
@@ -17,11 +18,7 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float *m, Vec v) { Mtx
 extern float Vec3_HorizontalMagnitude(void *v);
 extern void Vec3_ScaleXZ(void *dst, void *src, float s);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -111,21 +108,15 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 
 extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
 extern void RaceVoice_OnItemBlocked(void *driver, void *target);
 extern void RaceVoice_OnItemResult4(void *driver, void *target);
 extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
-extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 
 void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -273,9 +264,6 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);

@@ -56,6 +56,7 @@ void AnimState_SetEnabledTimers(AnimState *self, float t)
 #include "game/types/AnimVec3.h"
 #include "game/types/c_region.h"
 #include "game/types/size_t.h"
+#include "game/MathLib.h"
 
 /* AnimState (0x800AE854..0x800AF088): keyframed parameter tracks.
  * Step, Init and all owned sections match (objdiff, 2026-11-09).
@@ -64,7 +65,6 @@ void AnimState_SetEnabledTimers(AnimState *self, float t)
  * counters, preserving the original zero sharing and counter initialization.
  */
 
-extern float BuildOrientationFromYaw(float yaw);
 
 static inline void AnimState_InitCounters(AnimCounter *a, AnimCounter *b, AnimCounter *c)
 {

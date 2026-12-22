@@ -171,9 +171,6 @@ struct PcbBackupView {
 };
 extern PcbBackupView g_backupData;
 int Backup_PublishShadowCopy_Inline(void);
-int acClosesocket(int socket);
-int TCPConn_LogError(int result, int socket, const char* operation);
-void* memset(void* destination, int byte, unsigned long size);
 }
 
 struct PcbListener {

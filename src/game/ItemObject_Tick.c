@@ -104,19 +104,10 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
 extern void *memcpy(void *dst, const void *src, unsigned long n);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void Item_PropagateHitToDriversInRadius(void *item, void *driver);
 extern float KartCharacterParam_GetKinopioBoostBonus(void *driver);
-extern void *KartDriver_GetKartRootMtx(void *driver);
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
-extern void Matrix4_Identity(float m[4][4]);
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
-extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
-extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 
 static inline void Timer_Tick(unsigned int *t)
 {
@@ -403,10 +394,7 @@ extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void GetSpawnPosition(Vec *out, float x, float y, float z);
-extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
 extern float KartFxParam_GetConst1p5(void *driver);
-extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 
 void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
@@ -503,7 +491,6 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern float Vec3_HorizontalMagnitude(const Vec *v);
 extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 
 void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w)
 {
@@ -585,7 +572,6 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
  * that dips lower on the last turn. It spawns an orbit spark at the start,
  * then fades out. */
 
-extern float BuildOrientationFromYaw(float yaw);
 extern float FAbs_FloatAsDouble(float x);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float AngleStepTowards_Shortest(float current, float target, float step);
@@ -1200,7 +1186,6 @@ typedef struct {
 extern CameraView g_drawEffectCamera;
 extern void ItemObject_NullTick(ItemObject *self);
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
@@ -1214,9 +1199,6 @@ static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *e, Vec p
 #define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
 #endif
 extern void Mtx_Copy(void *dst, const void *src);
-extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
-extern float Vec3_Magnitude_Wrapper(const Vec *v);
-extern void Vec3_Scale(float s, Vec *out, const Vec *in);
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
