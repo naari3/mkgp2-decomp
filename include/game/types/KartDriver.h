@@ -57,23 +57,23 @@ struct KartDriver {
     /* 0x174 */ unsigned char showAccessory;
     /* 0x178 */ int a178;  /* the equip timer AnimState_UpdateEquipped counts down */
     /* 0x17C */ void *matrixSource;  /* also: matrix */
-    /* 0x180 */ unsigned char pad_180[0x30];
+    /* 0x180 */ float matrix[3][4];  /* RenderObj_ItemStateMachine's world matrix copy */
     /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
     /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
     /* 0x1B8 */ int wallHitTimer;
     /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
-    /* 0x1C0 */ float unk1C0;  /* 0x1C0..0x1C8 and 0x1D0/0x1D4: only KartDriver::Init touches them (0) */
-    /* 0x1C4 */ float unk1C4;
-    /* 0x1C8 */ float unk1C8;
+    /* 0x1C0 */ float steering;  /* 0x1C0..0x1F0: the animation state of RenderObj_ItemStateMachine (KartItem.c) */
+    /* 0x1C4 */ float smoothSteering;
+    /* 0x1C8 */ float turnBlend;
     /* 0x1CC */ float dt;  /* added to the item timers each tick */
-    /* 0x1D0 */ float unk1D0;
-    /* 0x1D4 */ float unk1D4;
+    /* 0x1D0 */ float blendStep;
+    /* 0x1D4 */ float stateBlend;
     /* 0x1D8 */ float speed;  /* the jump gauge scales it by its step (clCGameDN) */
-    /* 0x1DC */ float a1DC;  /* set when the equip timer runs out (AnimState_UpdateEquipped) */
+    /* 0x1DC */ float returnBlend;  /* set when the equip timer runs out (AnimState_UpdateEquipped) */
     /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by dt */
-    /* 0x1E4 */ float a1E4;  /* 60 at Init */
+    /* 0x1E4 */ float frameEnd;  /* 60 at Init; animFrame + 2 when an item stage starts */
     /* 0x1E8 */ int visible;  /* -1 at Init */
-    /* 0x1EC */ long unk1EC;  /* Init sets it from currentState (both 0) */
+    /* 0x1EC */ long previousState;
     /* 0x1F0 */ long currentState;
     /* 0x1F4 */ int slot;  /* also: eventType, id */
     /* 0x1F8 */ int chara;  /* also: characterId, chr, kind */
@@ -100,11 +100,11 @@ struct KartDriver {
     /* 0x2A0 */ float timer2A0;  /* item effect stage timer, advanced by dt */
     /* 0x2A4 */ int hitDir;
     /* 0x2A8 */ unsigned char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
-    /* 0x2A9 */ signed char unk2A9;  /* -1 at Init */
+    /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
     /* 0x2AC */ int participantIndex;
     /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartMovement_CanReceiveItem refuses every item */
     /* 0x2B1 */ unsigned char noItems;
-    /* 0x2B2 */ unsigned char unk2B2;
+    /* 0x2B2 */ unsigned char noItemsClearPending;
     /* 0x2B3 */ unsigned char iseActive;  /* the current item effect slot is running */
     /* 0x2B4 */ int effectPhase;
     /* 0x2B8 */ unsigned char goalReached;  /* clCrsDisp hides the marker of kart slot 4 while it is set */
@@ -115,8 +115,8 @@ struct KartDriver {
     /* 0x2C8 */ int currentISESlot;  /* index into seSlots, -1 when none */
     /* 0x2CC */ int coins;  /* also: section */
     /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, WeatherSystem: player */
-    /* 0x2D4 */ float unk2D4;  /* 1 at Init */
-    /* 0x2D8 */ int unk2D8;    /* 5 at Init */
+    /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: RenderObj_ItemStateMachine */
+    /* 0x2D8 */ int turnBank;    /* 5 at Init */
     /* 0x2DC */ void *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */

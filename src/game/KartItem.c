@@ -272,7 +272,7 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             ClearCurrentItem(kart);
             kart->currentState = 0;
             kart->flag204 = 1;
-            kart->a1DC = 1.2f;
+            kart->returnBlend = 1.2f;
         }
         if (kart->a178 == 30) {
             int id = 0;
@@ -473,7 +473,7 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
         kart->stageArmed = 0;
         if (kart->itemResult > 0 && --kart->itemResult == 0) {
             ClearCurrentItem(kart);
-            kart->a1E4 = 2.0f + kart->animFrame;
+            kart->frameEnd = 2.0f + kart->animFrame;
         }
     }
     if (kart->timer2A0 >= 29.0f && kart->itemResult != 0) {
@@ -532,7 +532,7 @@ int ItemHandler_Shell(KartDriver *kart)
         kart->stageArmed = 0;
         if (kart->itemResult > 0 && --kart->itemResult == 0) {
             ClearCurrentItem(kart);
-            kart->a1E4 = 2.0f + kart->animFrame;
+            kart->frameEnd = 2.0f + kart->animFrame;
         }
     }
     if (kart->timer2A0 >= 19.0f && kart->itemResult != 0) {
@@ -597,7 +597,7 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
         }
         if (kart->itemResult > 0 && --kart->itemResult == 0) {
             ClearCurrentItem(kart);
-            kart->a1E4 = 2.0f + kart->animFrame;
+            kart->frameEnd = 2.0f + kart->animFrame;
         }
     }
     if (kart->timer2A0 >= 19.0f && kart->itemResult != 0) {
@@ -3361,29 +3361,29 @@ void KartDriver::Init()
     wallHitTimer = 0;
     ponytail = 0;
     ponytailJoint = 0;
-    unk1C0 = 0.0f;
-    unk1C4 = 0.0f;
-    unk1C8 = 0.0f;
+    steering = 0.0f;
+    smoothSteering = 0.0f;
+    turnBlend = 0.0f;
     dt = 0.0f;
     scale37C = 1.0f;
-    unk1D0 = 0.0f;
-    unk1D4 = 0.0f;
+    blendStep = 0.0f;
+    stateBlend = 0.0f;
     speed = 0.0f;
-    a1DC = 0.0f;
+    returnBlend = 0.0f;
     animFrame = 0.0f;
-    a1E4 = 60.0f;
+    frameEnd = 60.0f;
     currentState = 0;
     flag204 = 1;
     hitDir = 0;
     face = 0;
-    unk2A9 = -1;
-    unk1EC = currentState;
+    lastFace = -1;
+    previousState = currentState;
     contextSlot = -1;
     unk230 = 1;
     refusesItems = 0;
     iseActive = 0;
     noItems = 0;
-    unk2B2 = 0;
+    noItemsClearPending = 0;
     effectPhase = 0;
     goalReached = 0;
     currentISESlot = -1;
@@ -3399,8 +3399,8 @@ void KartDriver::Init()
     visible_238 = 0;
     coins = 0;
     localPlayer = 0;
-    unk2D4 = 1.0f;
-    unk2D8 = 5;
+    turnTransition = 1.0f;
+    turnBank = 5;
     velocity[0] = 0.0f;
     velocity[1] = 0.0f;
     velocity[2] = 0.0f;
