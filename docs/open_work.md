@@ -95,7 +95,7 @@ byte-offset accesses and unit names are essentially done.
 | `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
 | Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
 | Units reordered after compiling (text / data) | 8 (222 functions, 97 data) | `tools/text_order.json`, `tools/data_order.json` |
-| Units with a declared extab order | 8 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22; clCGameDK and clCGameMR solved the same day (inline coin classes of CGameCoin.hpp, docs/thread_tips.md) |
+| Units with a declared extab order | 7 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22; clCGameDK and clCGameMR solved the same day (inline coin classes of CGameCoin.hpp, docs/thread_tips.md); clItemBoxManager solved with the real std::list (docs/thread_tips.md, "std::list in clItemBoxManager") |
 | Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
 | Units still NonMatching | 0 | |
 | Data-only units | 92 | autodata pieces; they go away as their users own their data |
@@ -1331,6 +1331,8 @@ Tried without result this round:
     NamCamFlow's ~clMnTaskManager).
   - clItemBoxManager: the merged `_p5` text is not in a shape to try the
     header rules yet (two weak copies of the list dtors, ~teSingleton last).
+    Solved 12-22: std::list members, a constructor that is not inline, plain
+    `-inline deferred -sym on` under the default compiler; no order entry.
   - anon_801FEBD8: solved 12-02 (n3): plain VHolder template for every
     holder but CcScene/CcLObjList, whose destructors are defined in an
     included file between clMnBackTask::Draw and ~clMnHandleFont; -sym on.

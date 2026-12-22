@@ -1631,7 +1631,7 @@ place where the source is probably shaped for the wrong compiler:
   JumpDistanceMode_CopyKartMovement.c, clTimeupDisp.cpp, clCTaskManager.cpp,
   clCGameKP.cpp, NamCamFlow.cpp, mapobject/mapobject.cpp,
   miyazakishare/DListUtil.c, objview/clWater.cpp
-- GC/2.0: STLContainer.cpp, CarBodyDamage.cpp, MathLib.c, clItemBoxManager.cpp
+- GC/2.0: STLContainer.cpp, CarBodyDamage.cpp, MathLib.c
 - GC/1.3: Cull_SphereInFrustum.cpp; GC/1.2.5n: PlayerData_AllCupsCleared3rd.c
 - The explicit GC/2.0 on SpriteSlot.c, StrPcbDevice.c and misc3d/Draw2D.cpp,
   GC/2.5 on PlayerData_RecordRoundClear.c and PtrVector_ConstructFill.cpp,
@@ -4469,7 +4469,8 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   of kept ones). The old source with only `-sym on` added links. Nothing
   new beyond the open_work notes; the question there (why the original
   needed no ChildVector cleanup) is still the one to answer.
-- clItemBoxManager.cpp (12-22, entry stays): the entry only moves
+- clItemBoxManager.cpp (12-22): solved later the same day, see "std::list in
+  clItemBoxManager". What was written before: the entry only moves
   `~teSingleton<clItemBoxManager>` to slot 5, behind the two member
   destructors that clItemBoxManager's destructor names; its .text is the
   last function of the unit and the destructor body is inlined into
@@ -4758,6 +4759,45 @@ Check for other units: a function that is called out of line in the target
 but inlined by us, in a unit whose class holds a hand-written pointer list
 (ResultBuf, PtrVec, PtrVector), is a candidate. Sizes: `vector<T*>`
 destructor 100 bytes, `at` 208, `init` 300.
+
+## std::list in clItemBoxManager; a dropped constructor places the destructors (12-22)
+
+Second unit after resultscene_nm1 where the real MSL container replaces a
+hand-written one, and its extab_order entry is gone.
+
+- The two members are `std::list<clItemBoxResponder *>` and
+  `std::list<clItemBox *>`. Written the ordinary way (`push_back`,
+  `remove`, `empty()`, iterators declared in the `for`), every function is
+  identical. `Draw_Inner` takes `end()` once into a local before the first
+  bind. Name table in `tools/extab_user_renames.json`: `__list_deleter`'s
+  constructor, `insert` and `erase` are DoublyLinkedList_Init / PushBefore /
+  EraseRange, `__list_imp::remove_if<binder2nd<equal_to>>` (what
+  `list::remove` calls) is DoublyLinkedList_RemoveByKey, the two `list<T*>`
+  destructors are ItemBoxBoxes / ItemBoxResponders.
+- The compiler version and the inline flags were compensating for the
+  hand-written list. With the real one the unit matches under the default
+  GC/2.6 with plain `-inline deferred` (GC/2.0 and `deferred,auto` before).
+  `deferred,noauto` is wrong: `remove_if` then calls `erase` (172 bytes
+  instead of 204).
+- Where the implicit member destructors are generated: right behind the
+  first function generated whose unwind table names them. A destructor
+  never does that (it inlines them), a constructor does. The target has
+  them behind `~clItemBoxManager`, in the order boxes, responders, base.
+  That is a constructor that is NOT inline, defined just ahead of the
+  destructor: the compiler inlines it into its one caller
+  (clItemBoxManager_GetOrCreate) and still writes the copy, the copy names
+  the three destructors, and the linker drops the copy as unreferenced.
+  Sign to look for: weak destructors sitting between two functions of the
+  unit with nothing visible that uses them there.
+- teSingleton's destructor needs no specialization: with `-sym on` its text
+  goes to its header's section, which is created after `<list>`'s, so it is
+  the last function of the unit although its table is written fifth.
+- A function the unit calls although every other small function is inlined
+  into its caller is not in that unit. clItemBox_FactoryCreate and
+  IsSpawnTableTerminator are `game/ItemBoxSpawn.cpp` (they cannot be the
+  head of clItemBox.cpp either: its __sinit is its last function).
+- New unit in splits.txt: run `ninja` once before `cerr.py` /
+  `extab_renumber.py` know it (build.ninja comes from the split config).
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
