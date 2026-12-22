@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver_InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #pragma cplusplus on
+#include "game/HomingMarker.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
@@ -167,8 +168,6 @@ static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
 void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 static inline void ClearCurrentItem(KartDriver *kart)
 {
@@ -220,7 +219,6 @@ static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec3 v) { It
 #endif
 extern void ItemObject_SetPair180(void *obj, int a, KartDriver *kart);
 extern void ItemObject_SetField168(void *obj, KartDriver *kart);
-extern unsigned char HomingMarker_IsLockedOn(void *p);
 #include "game/types/ItemPick.h"
 extern ItemPick *ItemEffectMgr_GetPickedSlot(void *state);
 
@@ -400,8 +398,6 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 unsigned char Input_IsItemButtonPressed(void *input);
 int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
@@ -444,8 +440,6 @@ int ItemHandler_Star(KartDriver *kart, void *input)
 void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 #include "game/types/ItemPick.h"
 
@@ -493,8 +487,6 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
 void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 #include "game/types/ItemPick.h"
 
@@ -553,8 +545,6 @@ int ItemHandler_Shell(KartDriver *kart)
 void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 #include "game/types/Vec3f.h"
 
@@ -617,8 +607,6 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
 void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 void ISESlot_SetByte18c(void *slot, int value);
 
@@ -655,8 +643,6 @@ int KartItem_TickStunStateMachine(KartDriver *kart)
 void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 #include "game/types/Vec3f.h"
 
@@ -717,10 +703,7 @@ int KartItem_TickTrailingFx(KartDriver *kart)
 void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
-unsigned char HomingMarker_IsLockedOn(void *p);
 void ISESlot_TickIfActiveNotBattle6(void *slot, KartDriver *target, KartDriver *kart);
 
 int RenderObj_CleanupItem(KartDriver *kart, void *arg)
@@ -873,7 +856,6 @@ float KartMovement_GetVelocityMagnitude(KartDriver *km) {
  * the ones some TU accesses; the size is the largest any view declared. */
 
 extern int g_kartStartSlot;
-extern void EffectHandle_Draw(void *);
 
 float *KartMovement_GetVelocityPtr(KartDriver *kart) {
     return kart->velocity;
@@ -900,7 +882,6 @@ int KartItem_IsAtStartSlot(KartDriver *kart) {
 /* ---- KartItem_TriggerStateAction.c ---- */
 #include "game/types/KartDriver.h"
 
-void HomingMarker_Update(void *state);
 
 /* The kart item side is the KartDriver itself. */
 void KartItem_TriggerStateAction(KartDriver *item) {
@@ -934,8 +915,6 @@ unsigned int GetAnimState(KartDriver *km) {
 
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 static inline void CancelCurrentItem(KartDriver *kart) {
     int slot = kart->currentISESlot;
@@ -1393,8 +1372,6 @@ void ISESlot_Deactivate(void *slot);
 unsigned char ISESlot_IsActive(void *slot);
 void ISESlot_Init(void *slot, KartDriver *kart, int a, int b, int item);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 static inline int GetItemKind(int id) {
 return ItemClass_LookupBounded(id)->category;
 }
@@ -1528,8 +1505,6 @@ return 1;
 /* ==== game/KartItem_CancelIfNotForced.c (0x800404c4) ==== */
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 
 int KartItem_CancelIfNotForced(KartDriver *kart) {
 int item;
@@ -1567,8 +1542,6 @@ extern float g_kartAnimKnockdownBlendOut;
 extern float g_kartAnimKnockdownWeight;
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
-void HomingMarker_SetTarget(void *p, int v);
-void HomingMarker_Stop(void *p);
 CharacterEntry *GetCharacterDataEntry(int id);
 void JObj_Hide(void *character, void *joint, unsigned int flags);
 void JObj_Show(void *character, void *joint, unsigned int flags);
@@ -2403,9 +2376,6 @@ void KartTireFX_AddSpinBoth(void *, float);
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(void *);
-void HomingMarker_SetTarget(void *, int);
-void HomingMarker_Start(void *);
-void HomingMarker_Stop(void *);
 unsigned char ISESlot_IsActive(void *);
 void ISESlot_FrameUpdate(void *);
 float Object_GetField8(void *);
@@ -2650,7 +2620,7 @@ if ((unsigned int)id == 0xFFFFFFFFU) {
 HomingMarker_SetTarget(obj->driver_29C, 0);
 HomingMarker_Stop(obj->driver_29C);
 } else {
-HomingMarker_SetTarget(obj->driver_29C, id);
+HomingMarker_SetTarget(obj->driver_29C, (void *)id);
 HomingMarker_Start(obj->driver_29C);
 }
 }
@@ -3069,7 +3039,6 @@ void MemoryManager_TimedFree(void *p);
 void Object_DtorWithGXSync(void *obj, int flags);
 void SceneRender_CmdA_8a9e8(void *camera, void *jobj);
 void ItemEffectBus_Dtor(void *obj, int flags);
-void __dt__12HomingMarkerFv(void *obj, int flags);
 
 extern void *g_raceCamera;
 }
