@@ -1,5 +1,7 @@
-/* The boot file, 0x8002D0B0..0x8002F9B4 (ServiceButton_Handler.cpp, Camera.c
- * and BackupBuffer_InitAsTexture.c were its first three functions). */
+/* The boot file, 0x8002CFB8..0x8002F9B4. It starts with the frame flag
+ * accessors (once VBlank.c: their bytes stand between the boot variables in
+ * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
+ * and BackupBuffer_InitAsTexture.c. */
 #include "game/types/size_t.h"
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
@@ -90,8 +92,6 @@ void AcLib_DisableCoinInput();
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
 extern int g_currentSceneState;
-extern unsigned char g_serviceButtonExtra;
-extern GXTexObj g_backupBufferTexObj;
 void PcbComm_Shutdown();
 void FreeMediaBuffers();
 void Sci2Card_Shutdown();
@@ -120,22 +120,128 @@ void SpriteHandle_DrawSingleLayer(int);
 void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();
 
-extern BootState g_bootState;
 extern BackupData g_backupData;
+
+/* The file's zero data, in address order (.bss 0x804FE060, .sbss 0x806D0F88). */
+GXTexObj g_backupBufferTexObj;
+/* One 640x480 RGB565 frame. */
+char g_backupBufferTexture[640 * 480 * 2];
+BootState g_bootState;
+
+/* ASSUMED: the up angle of the flash overlay's camera and its init guard, a
+ * function-local `static float angle = 90.0f;` like the three camera helpers
+ * of TransitionEffect.c. Its only user is FlashFadeOverlay_Draw
+ * (CardCreate_Page.cpp), but the two bytes stand at the head of this file's
+ * .sbss, so the helper was probably an inline function of a shared header and
+ * the linker kept this file's copy of its static. */
+float g_flashUpAngle;
+signed char g_flashUpAngleInit;
+unsigned char g_serviceButtonExtra;
+unsigned char g_bootStatsOverlay;
+void *g_cardTaskManager;
+unsigned char g_serviceEnable;
+unsigned char vblank_flag;
+unsigned char g_serviceLatchAux96;
+unsigned char g_serviceLatchAux97;
+unsigned char g_serviceValue;
+unsigned char g_vblankValue;
+BootTimer *g_bootTimer;
+/* 0 when the boot skips the device check ("no device check"). */
+unsigned char g_bootDeviceCheck;
+unsigned char g_memoryManagerReady;
 BootHooks g_frameHooks = { 0, 0 };
-extern unsigned char g_memoryManagerReady, g_serviceEnable, vblank_flag;
-extern unsigned char g_vblankValue, g_serviceValue, g_serviceLatchAux96, g_serviceLatchAux97;
-extern unsigned char Boot_bss_806D0FA0, g_bootStatsOverlay;
 unsigned char g_backupBufferCopyEnabled = 1;
-extern BootTimer *g_bootTimer;
 /* One frame, in seconds. */
 #define SAFE (1.0f / 60.0f)
-extern char g_backupBufferTexture[];
 extern BootVI HSD_VIData;
 BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
-extern void *g_cardTaskManager, *g_displayContext, *g_clGameInstance;
+extern void *g_displayContext, *g_clGameInstance;
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
+
+/* The frame end (Frame.c, ServiceButton_Handler) copies this colour into
+ * HSD_VIData before HSD_VICopyXFBAsync: the clear colour of the next frame. */
+void Frame_SetClearColor(unsigned char a, unsigned char b, unsigned char c, unsigned char d) {
+    g_frameClearColor.r = a;
+    g_frameClearColor.g = b;
+    g_frameClearColor.b = c;
+    g_frameClearColor.a = d;
+}
+
+unsigned char BootConfigFlag_Get(void) {
+    return g_bootDeviceCheck;
+}
+
+int ServiceLatch_CheckTriggered(void) {
+    if (g_serviceEnable == 0) {
+        return 0;
+    }
+    return g_serviceValue != 1;
+}
+
+void VBlankValue_Set(unsigned char value) {
+    if (vblank_flag != 0) {
+        g_vblankValue = value;
+    }
+}
+
+void ServiceLatchAux97_Set(unsigned char value) {
+    g_serviceLatchAux97 = value;
+}
+
+void VBlankEnable_Set(unsigned char enable) {
+    vblank_flag = enable;
+    if (enable == 0) {
+        g_vblankValue = 1;
+    }
+}
+
+unsigned char VBlankValue_Get(void) {
+    return g_vblankValue;
+}
+
+unsigned char GetVBlankFlag(void) {
+    return vblank_flag;
+}
+
+void ServiceValue_Set(unsigned char value) {
+    unsigned char v = 1;
+    if (g_serviceEnable != 0) {
+        v = value;
+    }
+    g_serviceValue = v;
+}
+
+void ServiceLatchAux96_Set(unsigned char value) {
+    g_serviceLatchAux96 = value;
+}
+
+void ServiceEnable_Set(unsigned char enable) {
+    g_serviceEnable = enable;
+    if (enable == 0) {
+        g_serviceValue = 1;
+    }
+}
+
+unsigned char ServiceValue_Get(void) {
+    return g_serviceValue;
+}
+
+unsigned char ServiceEnable_Get(void) {
+    return g_serviceEnable;
+}
+
+void *BootStateStruct_Get(void) {
+    return &g_bootState;
+}
+
+unsigned char ServiceButtonExtra_Get(void) {
+    return g_serviceButtonExtra;
+}
+
+void ServiceButtonExtra_Set(unsigned char value) {
+    g_serviceButtonExtra = value;
+}
 
 }
 
@@ -521,11 +627,11 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         g_serviceValue=1;
         vblank_flag=0;
         g_vblankValue=1;
-        Boot_bss_806D0FA0=0;
+        g_bootDeviceCheck=0;
         DebugPrintf(lbl_802E95AC);
-    } else Boot_bss_806D0FA0=1;
+    } else g_bootDeviceCheck=1;
     SpriteHandle_InitSystem();
-    if (Boot_bss_806D0FA0==1) {
+    if (g_bootDeviceCheck==1) {
         int card=1, other=1;
         if (!g_serviceEnable || g_serviceValue==1) card=0;
         if (!vblank_flag || g_vblankValue==1) other=0;
@@ -592,16 +698,17 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
 extern "C" {
 void MemoryHeap_GetStats(void *heap, int *total, int *used, int *count);
 extern void *__OSCurrHeap;
-extern int BootStateStruct_RefreshIfDue_bss_806D0FA4;
-extern signed char g_bootTimerInitialized;
 }
+
+/* ASSUMED: the initial value of the static below. The target sets the word
+ * to 0 behind an init guard, and the word stands before the guard, which is
+ * the layout of a scalar with a non-constant initialiser (an object with a
+ * constructor puts the guard first). Nothing reads the word. */
+static inline int BootRefresh_InitialCount(void) { return 0; }
 
 extern "C" void BootStateStruct_RefreshIfDue(void)
 {
-    if (!g_bootTimerInitialized) {
-        BootStateStruct_RefreshIfDue_bss_806D0FA4 = 0;
-        g_bootTimerInitialized = 1;
-    }
+    static int count = BootRefresh_InitialCount();
     if (BootState_IsDue() == 1) {
         BootTimer *timer;
         AcLib_Update();

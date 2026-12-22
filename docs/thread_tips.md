@@ -2586,6 +2586,16 @@ PumpShot (jnt26 before jnt25 inside one function; named statics used
 instead), KartAlertPanel (Restart before Stop) and Tachometer (RenderDigits'
 floats before UpdateDisplaySpeed's); try the deferred recipe there next.
 
+Static helpers place their literals where they are defined (12-22):
+a plain `static` function (no `inline` keyword) that MWCC inlines into its
+only caller and then drops is still compiled at its definition, so its
+literals enter the pool there, ahead of every later function, even ahead of
+the caller's earlier literals. `static inline` does not do this (its literals
+come at the call). Sign: a run of one function's constants sits in the pool
+ahead of an earlier function's. Item_Bagubaguti: the Tick's fade case
+(2.4, 0.0, 0.1) came before Dropped's constants; moving that case into
+`static void Item_Bagubaguti_Fade(ItemObject *self)` above Dropped matched.
+
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
 The `Draw2D_Text*` / `Draw2D_WText*` family is
@@ -3457,3 +3467,67 @@ Left, with what was found:
   `lbl_8037CF74` before `clStream_fade`, `lbl_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
+
+## clNormal3D PrepareRotations pointer call, retried (2026-12-22)
+
+- The direct call `clNormal3D_CountJObjs(self, self->root, 0)` (also as
+  `(&f)(...)`, `(*f)(...)`, or through a one-line inline) leaves
+  PrepareRotations out of line: 350 instructions in
+  Object_DriveAnimAndSkin instead of 463.
+- `#pragma auto_inline off` (or `dont_inline on`) around
+  clNormal3D_CountJObjs makes the direct call match in
+  Object_DriveAnimAndSkin, but the counter itself then loses the four
+  levels of its own recursion that the target has expanded (86
+  instructions shorter). So the counter is an inline candidate in the
+  original, and still PrepareRotations got inlined: not explained.
+- The block written straight into Object_DriveAnimAndSkin: 132 to 144
+  lines off for all six orders of `joint` / `index` / `clearIndex` at the
+  top, block-local declarations, and one shared index.
+Check the whole unit after such a change (`diff` of every function against
+the HEAD compile), not only the function you are looking at.
+
+## VBlank.c was the head of BootDispatcher.cpp; three zero-data signs (2026-12-22)
+
+- **Two units whose variables alternate in .sbss are one unit.** The bytes
+  VBlank.c used (0x806D0F8D, 0xF94..0xF99, 0xFA0) stood between variables
+  only BootDispatcher.cpp used (0xF8E, 0xF90, 0xF9C). Two units would each
+  have a contiguous block. Other signs agreed: adjacent .text, BootDispatcher
+  never called one of the accessors (it reads the bytes itself), and
+  g_frameClearColor, written by the first accessor, is BootDispatcher's
+  .sdata. The merge matched at once with BootDispatcher's flags; the small
+  leaf functions get no exception table.
+- **A dtk symbol in the middle of a buffer is not an object.**
+  `crc32_bss_8051D7C8` (0x768B8 bytes, no user) directly behind
+  g_backupBufferTexture (0x1F748): the two sizes add up to 0x96000 =
+  640 * 480 * 2, one RGB565 frame, which is what GXCopyTex writes there.
+  Check the sum against the size the code works with before defining two
+  arrays.
+- **Order of a guarded local static.** A scalar with a non-constant
+  initialiser is laid out value first, guard behind (`count$N`, `init$N+1`;
+  target: word at 0x806D0FA4, guard byte at 0xFA8). An object with a
+  constructor comes out guard first. `static int count = 0;` has no guard at
+  all, so BootStateStruct_RefreshIfDue uses an inline function that returns 0
+  (ASSUMED). symbols.txt takes the compiler's names with scope:local; the
+  numbers move when locals are added above.
+- A guarded static used by one unit but standing in another unit's .sbss
+  (g_flashUpAngle, head of BootDispatcher's data, only user
+  FlashFadeOverlay_Draw in CardCreate_Page.cpp) is defined as a plain global
+  in the owning unit and marked ASSUMED: the user is a C region and needs a
+  linkable name.
+
+## Class-name string fakematches, lane 3 (2026-12-22)
+
+- PodiumPose.c: `clCSPartsPlatform::PoolNames` is gone. With `-inline
+  deferred` and the functions in reverse text order the RTTI names (with
+  the base's "clCSPartsInerface") come before the file names the
+  constructor and Spawn pool. Renumber the unit's `@N` keys afterwards
+  (string keys by .rodata offset, then extab_renumber.py --write).
+- RaceHudResultTA.cpp (already deferred): without PrintClassNames the
+  clCSPartsAppearGhost / clCSPartsInerface / clCSPartsMsgWindow names land
+  at the end of .rodata, after DrawMessage's "Staff ghost" literals; the
+  target has them before. Making the destructor the key function (declared
+  first) changes nothing.
+- clCSScenePlayDemo.cpp (`-inline noauto`): without PrintClassName the two
+  names come out derived first ("clCSScenePlayDemo", "clSceneInterface");
+  the target has the base first. A deferred, reversed attempt was not
+  finished (the DeleteView namespace block needs splitting by hand).

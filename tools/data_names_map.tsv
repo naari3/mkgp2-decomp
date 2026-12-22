@@ -6045,7 +6045,7 @@ lbl_806D0F94	g_serviceEnable
 lbl_806D0F98	g_serviceValue
 lbl_806D0F99	g_vblankValue
 lbl_806D0F9C	g_bootTimer
-lbl_806D0FA0	Boot_bss_806D0FA0
+lbl_806D0FA0	g_bootDeviceCheck
 lbl_806D0FA4	BootStateStruct_RefreshIfDue_bss_806D0FA4
 lbl_806D0FA8	BootStateStruct_RefreshIfDue_bss_806D0FA8
 lbl_806D0FB0	sProfilerCleanup

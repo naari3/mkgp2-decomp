@@ -9,31 +9,7 @@ void SharedPtr_Init(void *, void *);
 void *Alloc(unsigned long);
 }
 
-namespace std {
-struct exception {
-    exception() {}
-    virtual ~exception();
-};
-}
-#include "game/types/ClStr.h"
-namespace std {
-struct SceneString {
-    ClStr value;
-    SceneString(const char *s) : value(AllocArray(strlen(s) + 1)) {
-        strcpy(value.ptr, s);
-    }
-    ~SceneString();
-};
-struct logic_error : exception {
-    SceneString message;
-    logic_error(const char *s) : message(s) {}
-    virtual ~logic_error();
-};
-struct length_error : logic_error {
-    length_error(const char *s) : logic_error(s) {}
-    virtual ~length_error();
-};
-}
+#include "game/types/StdLengthError.h"
 
 struct PointerTable162 {
     unsigned long capacity;

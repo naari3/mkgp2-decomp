@@ -47,16 +47,15 @@ game/Debug.c:
 	extabindex  start:0x8001F40C end:0x8001F430
 	.text       start:0x8002CE4C end:0x8002CFB8
 
-game/VBlank.c:
-	.text       start:0x8002CFB8 end:0x8002D0B0
-
 game/BootDispatcher.cpp:
 	extab       start:0x80005720 end:0x80005880
 	extabindex  start:0x8001F430 end:0x8001F4CC
-	.text       start:0x8002D0B0 end:0x8002F9B4
+	.text       start:0x8002CFB8 end:0x8002F9B4
 	.rodata     start:0x802E8F48 end:0x802E96A8
 	.data       start:0x803F5670 end:0x803F5698
+	.bss        start:0x804FE060 end:0x805940E0
 	.sdata      start:0x806CED28 end:0x806CED38
+	.sbss       start:0x806D0F88 end:0x806D0FB0
 	.sdata2     start:0x806D2290 end:0x806D22C0
 
 game/SeqMenuScene.c:
@@ -278,6 +277,7 @@ game/PathManager.cpp:
 	extab       start:0x8000605C end:0x800060C0
 	extabindex  start:0x8001FC58 end:0x8001FCD0
 	.text       start:0x8003B314 end:0x8003D2FC
+	.sbss       start:0x806D1048 end:0x806D1050
 	.sdata2     start:0x806D24E8 end:0x806D2510
 
 game/LakituStart.cpp:
@@ -314,6 +314,7 @@ game/PathCursor.c:
 	extabindex  start:0x8001FFDC end:0x80020024
 	.text       start:0x800461F0 end:0x80046960
 	.rodata     start:0x802EAF00 end:0x802EAF10
+	.sbss       start:0x806D1058 end:0x806D1060
 	.sdata2     start:0x806D2660 end:0x806D2680
 
 game/CourseEnvironment.cpp:
@@ -402,6 +403,7 @@ game/TornadoEffect.c:
 	.text       start:0x80056CB0 end:0x80058DE8
 	.rodata     start:0x802EDC30 end:0x802EDC6C
 	.data       start:0x803F9880 end:0x803F9968
+	.sbss       start:0x806D10A8 end:0x806D10B0
 	.sdata2     start:0x806D28C8 end:0x806D2940
 
 game/KartAudioChannel.c:
@@ -568,6 +570,7 @@ game/LObjList.cpp:
 	.rodata     start:0x803114C0 end:0x803114CC
 	.data       start:0x803FDF98 end:0x803FE018
 	.sdata      start:0x806CEF70 end:0x806CEF78
+	.sbss       start:0x806D1130 end:0x806D1138
 
 game/Sci2Card.cpp:
 	extab       start:0x80008378 end:0x800083C8
@@ -801,6 +804,7 @@ game/texPalette.cpp:
 	extabindex  start:0x80021DAC end:0x80021DE8
 	.text       start:0x8008E3E0 end:0x8008E9A0
 	.rodata     start:0x80312FE8 end:0x80313044
+	.sbss       start:0x806D11F8 end:0x806D1200
 	.sdata2     start:0x806D33A0 end:0x806D33A8
 
 game/autodata/sdata2_806D33A8.c:
@@ -812,6 +816,7 @@ game/OSAlloc_Game.c:
 	.text       start:0x8008E9A0 end:0x8008F074
 	.rodata     start:0x80313048 end:0x803133E0
 	.sdata      start:0x806CF010 end:0x806CF018
+	.sbss       start:0x806D1200 end:0x806D1210
 
 game/CardPrinterChecker_States.c:
 	extab       start:0x800092F0 end:0x80009310
@@ -1850,13 +1855,11 @@ game/Item_Unibo.c:
 	.rodata     start:0x80332518 end:0x80332528
 	.sdata2     start:0x806D6D28 end:0x806D6D50
 
-game/autodata/sdata2_806D6D50.c:
-	.sdata2     start:0x806D6D50 end:0x806D6D88
-
 game/Item_Bagubaguti.c:
 	extab       start:0x8000BAE4 end:0x8000BAF4
 	extabindex  start:0x8002456C end:0x80024584
 	.text       start:0x8011D118 end:0x8011D890
+	.sdata2     start:0x806D6D50 end:0x806D6D88
 
 game/SpriteHandle.cpp:
 	extab       start:0x8000BAF4 end:0x8000BCDC
@@ -2918,6 +2921,7 @@ game/voice/RaceVoice.c:
 	.data       start:0x80496C38 end:0x8049A204
 	.bss        start:0x80678D90 end:0x80679280
 	.sdata      start:0x806CFD10 end:0x806CFD40
+	.sbss       start:0x806D16F0 end:0x806D17F0
 	.sdata2     start:0x806D97E8 end:0x806D9848
 
 game/KartParamSets.c:

@@ -5982,31 +5982,7 @@ void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val) { /* 0x80
 /* The exception hierarchy and string member generate Bitset_Init's cleanup
  * actions. Read-only exception names replace the corresponding raw pool data. */
 C_REGION_END
-namespace std {
-struct exception {
-    exception() {}
-    virtual ~exception();
-};
-}
-#include "game/types/ClStr.h"
-namespace std {
-struct BitsetString {
-    ClStr value;
-    BitsetString(const char *s) : value(AllocArray(strlen(s) + 1)) {
-        strcpy(value.ptr, s);
-    }
-    ~BitsetString();
-};
-struct logic_error : exception {
-    BitsetString message;
-    logic_error(const char *s) : message(s) {}
-    virtual ~logic_error();
-};
-struct length_error : logic_error {
-    length_error(const char *s) : logic_error(s) {}
-    virtual ~length_error();
-};
-}
+#include "game/types/StdLengthError.h"
 
 /* A boolean bitset initializes every storage word to the same bit value. */
 static inline unsigned long Bitset_FillWord(unsigned char value) {
