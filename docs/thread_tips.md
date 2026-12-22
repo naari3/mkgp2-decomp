@@ -4635,6 +4635,56 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   is not the answer in any of the three: nm1 then loses the list and
   holder destructors the target inlines, KartMovement the pieces above.
 
+## What does not explain "generated behind the user, never inlined" (12-22)
+
+The header functions of resultscene_nm1 (ChoicePanel), clFlowCard (five
+state classes) and KartMovement (vector, matrix, curves) are generated
+lazily behind their first user, which only inline functions do, and yet the
+target never expands one of them, down to `CoinWait_TickFinish` (32 bytes,
+`{ CoinWait_Finish(self); }`, called once from a switch). Ruled out by toys
+(a class with Tick / Tock / Update in a header, a user in the .cpp; GC/2.6,
+`-inline deferred,noauto` and `-inline noauto`, -sym on) and by trials in
+the units:
+
+- weak or global: not visible in the image. The binding in symbols.txt is
+  ours; only one copy of a weak function survives the link, in the first
+  unit that has it, and it looks like any other function there. "Every
+  function is global" is therefore no evidence against header functions.
+- How the member is written: bodies in the class, `inline` bodies below the
+  class (callers first or callees first), declared `inline` in the class,
+  static members, free `extern "C" inline` functions: all are expanded.
+- The body coming after the first call (the header included at the end of
+  resultscene_nm1.cpp, declarations plain): still expanded under deferred.
+- virtual: in-class virtual functions do stay out of line and are weak in
+  the header's section, but the classes here have no table pointer
+  (CardRead starts with `mode` at offset 0).
+- Plain or static functions in an included file: never lazy. Deferred
+  generates them last-defined first, otherwise in place.
+- Function templates: never expanded, but generated at the end of the unit.
+- Unit settings: `-inline off` and `dont_inline on` to the end of the file
+  also stop the expansions the targets do have (list and holder
+  destructors in nm1; Mtx44S_Mul, the curve pieces and constructors in
+  KartMovement). `level=1` / `level=2` cut by depth, not by function.
+  `inline_bottom_up off` blows Update up. No `-ipa` in this compiler.
+  `dont_inline on` around the definitions or around the callers does
+  nothing.
+- Size: works only where the sizes separate (nm1's two functions at 360).
+  It cannot keep a 32-byte wrapper out.
+- A caller's total budget is real but not the answer: in the KartMovement
+  trial `inline_max_total_size(20000)` makes PhysicsStep swallow all
+  eleven helpers (10608 bytes); at the default none is expanded there, but
+  three of its own static helpers stop being expanded as well, and
+  UpdateSpeedCap (a small caller) still swallows the two lookups. Including
+  the four headers behind the static helpers gives the same result.
+
+- Members with `throw()`, with a try block, with a local that has a
+  destructor, or with a local static: all expanded.
+- Calls through a constant member pointer (`(this->*(&A::Tick))()`): the
+  members stay out of line, but they are generated at the end of the unit
+  under deferred and ahead of everything otherwise, not behind the user.
+
+Not tried: the real MSL containers in place of our reconstructions.
+
 ## Marks below 0x801D0000: classes, and what was tried on 12-22
 
 - 49 marks besides the two decided ones (StrippedHeaderFunction.h and
