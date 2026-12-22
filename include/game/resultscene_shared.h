@@ -148,6 +148,8 @@ struct ResultBuf {
         PtrVector_ConstructFill(this, count, &g_resultBufFill);
     }
     ~ResultBuf() { if (data) delete data; }
+    void **begin() { return data; }
+    void **end() { return data + b; }
 };
 
 struct ResultBufMid : ResultBuf {
@@ -155,25 +157,14 @@ struct ResultBufMid : ResultBuf {
     ~ResultBufMid() {}
 };
 
-/* The two lists of the choice panel. RESULTBUF_INLINE_DTORS: the unit that
- * holds the panel (resultscene_nm1.cpp) has their empty destructors inline;
- * the other units call that copy. */
 struct ResultBuf1 : ResultBufMid {
     ResultBuf1(int n) : ResultBufMid(n) {}
-#ifdef RESULTBUF_INLINE_DTORS
-    ~ResultBuf1() {}
-#else
     ~ResultBuf1();
-#endif
 };
 
 struct ResultBuf2 : ResultBufMid {
     ResultBuf2(int n) : ResultBufMid(n) {}
-#ifdef RESULTBUF_INLINE_DTORS
-    ~ResultBuf2() {}
-#else
     ~ResultBuf2();
-#endif
 };
 
 extern "C" {
@@ -210,8 +201,12 @@ struct PtrVec : PtrVecMid {
     ~PtrVec() {}
 };
 
+/* The unit that holds the panel (resultscene_nm1.cpp) defines the two lists
+ * as the std::vector they are; the other units see them through ResultBuf. */
+#ifndef CHOICEPANEL_SPRITE_LIST
 #define CHOICEPANEL_SPRITE_LIST ResultBuf2
 #define CHOICEPANEL_TEXT_LIST ResultBuf1
+#endif
 #define CHOICEPANEL_PART SpriteHolder
 #include "game/types/ChoicePanel.h"
 
@@ -480,7 +475,7 @@ extern void UiSE_SelectChange(void);
 static inline int Popup_CountIdle(ChoicePanel *o) {
     int cnt = 0;
     void **it;
-    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
+    for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) {
         if (!SpriteAnim_IsPlaying2((struct Sprite *)*it)) cnt++;
     }
     return cnt;

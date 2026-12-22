@@ -2035,9 +2035,10 @@ object.
   Until 99e6cd2b4 it wrote `"": ...` json keys for an object at offset 0 of
   its section; after any join still check `grep -n '"": '
   tools/extab_user_renames.json`.
-- **Abandoned:** PtrVector_ConstructFill into resultscene_nm1.cpp (the
-  "vector length error" static and the std exception RTTI name strings land
-  mid-.rodata instead of at its end). Turning clCSSceneAttract's
+- **Done 12-22 after all:** PtrVector_ConstructFill into resultscene_nm1.cpp,
+  as the implicit `__vector_pod<unsigned long>::init` of the unit's real
+  std::vector (see "Real std::vector removes the inline size knob"). The
+  hand-written copy had failed because its strings landed mid-.rodata. Turning clCSSceneAttract's
   `dtor_80157850` / `dtor_801578C8` (json: `__dt__8SprListCFv`,
   `__dt__10SceneListAFv`) into real `~SprListC` / `~SceneListA`
   definitions gives the right size (0x78, with two nested inline null
@@ -4711,6 +4712,52 @@ Not tried: the real MSL containers in place of our reconstructions.
   form and the difference it gives, and the unit-level discoveries of this
   week (generation order, header functions, unit flags) do not bear on a
   register choice inside one function.
+
+## Real std::vector removes the inline size knob; resultscene_nm1 (12-22)
+
+"Generated behind its user, yet never inlined" had no explanation in the
+language (see "What does not explain ..." above). In
+resultscene_nm1 the explanation is the container: with the hand-written
+ResultBuf the functions were smaller than in the original, so two of them
+went under the 512 inline limit and needed `inline_max_size(360)`. With the
+panel's lists as `std::vector<Sprite *>` and `std::vector<ResultPopupText *>`
+(MSL headers, `MslObject` + `*cflags_msl_cpp`) every function has the target
+size with the default limit, and the mark is gone.
+
+What it took:
+
+- `#define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>` (and the text
+  list) ahead of `resultscene_shared.h` in the one unit that holds the
+  panel; the other units keep the ResultBuf view. Loops use
+  `begin()`/`end()`, element access `at(i)`; ResultBuf got `begin()`/`end()`
+  so shared inline code compiles in both.
+- `~ChoicePanel` deletes the texts with a plain `delete *it;`. An
+  `if (*it) delete *it;` is 4 bytes longer.
+- The vector's instances are mapped per unit in
+  `tools/extab_user_renames.json`: the two `vector<...>` destructors to
+  `__dt__10ResultBuf1Fv` / `__dt__10ResultBuf2Fv`, `at` to `PtrVec_At`,
+  `init` to `PtrVector_ConstructFill`, `__nwa__FUl` to `AllocArray`,
+  `length_error`'s destructor to `ClStrPcb_Dtor`, `_RefCountedPtr`'s
+  constructor to `SharedPtr_Init`. The other weak MSL functions are dropped
+  by the linker.
+- `game/PtrVector_ConstructFill.cpp` was the vector's `init` and is now part
+  of the unit (splits, configure.py). A one-function unit that holds an MSL
+  template function right behind a unit using that container is that
+  unit's own instance.
+- `g_resultBufFill` was the `T()` default argument of the fill constructor.
+  The compiler makes that object (.sdata, 4 bytes) where it reads the first
+  function that is not inline and reaches the constructor call, here
+  `clCSPartsGetTitle::Update`. Initialised data defined later in the file
+  follows it, data defined earlier precedes it. The three group ids are
+  therefore defined behind Update (ASSUMED position).
+- After the MSL headers come in, every `@N` changes: rewrite the unit's
+  non-extab `@N` keys by section offset (readelf), then run
+  `extab_renumber.py`. `fix_at_keys.py` skips units with `extern:` keys.
+
+Check for other units: a function that is called out of line in the target
+but inlined by us, in a unit whose class holds a hand-written pointer list
+(ResultBuf, PtrVec, PtrVector), is a candidate. Sizes: `vector<T*>`
+destructor 100 bytes, `at` 208, `init` 300.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

@@ -1,29 +1,17 @@
-/* fakematch (inline size limit): the unit is compiled with
- * -pragma "inline_max_size(360)" (configure.py). The target calls
- * ChoicePanel_Draw and ~ChoicePanel out of line from their single callers
- * while it inlines the panel helpers of clCSPartsGetTitle::Update; with the
- * compiler's default limit of 512 our ChoicePanel_Draw (about 455) and
- * ~ChoicePanel (about 392) are inlined too, and any limit from 359 to 390
- * gives the target. natural: the default limit, with the original's list,
- * sprite-holder and draw-request classes, whose inline members are larger
- * before optimisation than our reconstructions and so put both functions
- * over it (each accessor layer added to ResultBuf raised the two by about
- * 20). */
+#include <vector>
+/* The choice panel's two lists are std::vector here, the unit that holds the
+ * panel's functions (game/resultscene_gettitle_panel.h). */
+struct Sprite;
+struct ResultPopupText;
+#define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>
+#define CHOICEPANEL_TEXT_LIST std::vector<ResultPopupText *>
 #define CLSCENEINTERFACE_WEAK_TABLE
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
-#define RESULTBUF_INLINE_DTORS
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"
 #include "src/game/resultscene/resultscene_gettitle_rodata.inc"
-/* .sdata: the popup texts by language (Japanese first), the null pointer
- * ResultBuf fills its vector with, and the sprite groups of the three
- * title-result animations. */
+/* .sdata: the popup texts by language (Japanese first). */
 PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
-#pragma explicit_zero_data on
-void *g_resultBufFill = 0;
-int g_titleResultGroup0Id[1] = { 155 };
-int g_titleResultGroup1Id[1] = { 153 };
-int g_titleResultGroup2Id[1] = { 200 };
 
 extern "C" {
 int has_title_changed(void) {
@@ -290,6 +278,16 @@ void clCSPartsGetTitle::Update() {
     RumbleUpdate();
     clTimerDisp_SetTime(ItemMsg_Get(), s->scale);
 }
+
+/* The sprite groups of the three title-result animations. In .sdata they
+ * follow the null pointer std::vector's fill constructor takes by default
+ * (g_resultBufFill for the units that see the lists through ResultBuf), and
+ * the compiler makes that one where it reads Update(), the first function
+ * that is not inline and builds a ChoicePanel. ASSUMED: that they are
+ * defined here; nothing else is known to put them behind it. */
+int g_titleResultGroup0Id[1] = { 155 };
+int g_titleResultGroup1Id[1] = { 153 };
+int g_titleResultGroup2Id[1] = { 200 };
 
 void clCSPartsGetTitle::Draw() {
     int i;
