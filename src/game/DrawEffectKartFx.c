@@ -5660,12 +5660,9 @@ void KartFx_MasterTick(DrawEffect *self)
     }
 }
 
-const char g_mutekiJointNameB[] = "muteki_muteki_b_joint";
-const char g_mutekiJointNameP[] = "muteki_muteki_p_joint";
-const char g_mutekiJointNameY[] = "muteki_muteki_y_joint";
 
 const char *g_mutekiStarJointNames[3] = {
-    g_mutekiJointNameB,
-    g_mutekiJointNameP,
-    g_mutekiJointNameY
+    "muteki_muteki_b_joint",
+    "muteki_muteki_p_joint",
+    "muteki_muteki_y_joint"
 };
