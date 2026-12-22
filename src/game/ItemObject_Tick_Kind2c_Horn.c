@@ -19,7 +19,7 @@ static const FloatSix sBellRestScale = { { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f } 
 
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * three per horn kind (.data). */
-ScaleKey ItemObject_Tick_Kind2c_Horn_data_80421030[2][3] = {
+ScaleKey g_hornScaleKeys[2][3] = {
     {
         { { 0.0f, 9.0f, 15.0f, -1.0f, -1.0f }, { 1.0f, 1.3f, 1.0f, 0.0f, 0.0f } },
         { { 0.0f, 4.0f, 10.0f, 15.0f, -1.0f }, { 1.0f, 2.0f, 1.0f, 1.0f, 0.0f } },
@@ -147,7 +147,7 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         scale = sBellRestScale;
         x = self->sprite.frame;
         for (n = 0; n < 2; n++) {
-            k = ItemObject_Tick_Kind2c_Horn_data_80421030[n];
+            k = g_hornScaleKeys[n];
             out = &scale.v[n * 3];
             for (i = 0; i < 3; i++) {
                 ScaleKey_Eval(&k[i], x, &out[i]);

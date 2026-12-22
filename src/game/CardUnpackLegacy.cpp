@@ -580,7 +580,7 @@ typedef struct CardPackMessages {
     char charaIdError[16];
     int terminator;
 } CardPackMessages;
-extern const CardPackMessages lbl_803175A0 = {
+extern const CardPackMessages kCardPackMessages = {
     "******** card unpack **********\n",
     "memory null\n",
     "no card data\n",
@@ -603,10 +603,10 @@ extern "C" u8 card_unpack_legacy_dispatch(LegacyCardData *dest, const void *raw,
 {
 #ifdef __MWERKS__
     /* The code addresses the messages from the start of CardSaveData_Parser's
-     * .rodata: they are lbl_803175A0, the first object of the next unit. */
+     * .rodata: they are kCardPackMessages, the first object of the next unit. */
     const char *messages = CardSaveData_Parser_rodata_80315378;
 #else
-    const char *messages = (const char *)&lbl_803175A0 - 0x2228;
+    const char *messages = (const char *)&kCardPackMessages - 0x2228;
 #endif
     u8 result;
     int version;

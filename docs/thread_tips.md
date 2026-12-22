@@ -3734,6 +3734,33 @@ where the source needs an object (KartMovement `*(const volatile float
     run 0x806DA080..0x806DA120 is one unit's: the PlayerData* units between
     0x801D4118 and 0x801D7920 look like one original file (but
     PlayerData_AllCupsCleared3rd.c builds with GC/1.2.5n). Not merged.
+  - Also landed 12-22: clTimeupDisp, clFlowItem (two `x * 0.125f` take the
+    factor from a `float k = 0.125f` local: with the literal the load order
+    of 0.125 and the int-to-float constant swaps), clRnkDisp (the screen
+    position is `static const float sRankPos[2]`: the target reads y at +4
+    from x through one base register), clCSSceneGetRace (`(int)0.0f` is
+    folded; `float alpha = 0.0f; (int)alpha` keeps the fctiwz), FaceEffect
+    (define kGlowOffset in the unit). own_pool refuses to run while a file
+    that names a run label is modified; for FaceEffect the definition went
+    in through a temporary local commit.
+  - When the extab @N keys of a unit shift (any new local or helper),
+    renumber them from the own_pool object: match each key's target name
+    to the section+offset in the normal build object, then read the
+    compiled name at that place in build/own_pool/game__X.o (values may
+    carry a `global:` prefix).
+  - clCpop.cpp: two 0.0 and two 1.0 entries; 0x806DAEC0..0x806DAED8 (0, 16,
+    24, 0.5, 1, padded to 8) is read only by the TextRow functions, and
+    clCpop's own pool starts at 0x806DAED8, so TextRow looks like its own
+    unit again despite the earlier join.
+  - ThinkBoxCreate.cpp: the target pools 2.4, the int-to-float constant,
+    4.2, then GPCatchup's 60/0.25, i.e. FollowBonus(mode 2) before
+    FollowBonus(mode 1) and before GPCatchup, against the source order of
+    CalcTargetSpeed. Splitting the ternary into branches does not change it.
+  - CardCreditFlow, ContinueScene, BattleContinueScene, clMnCardT01 all
+    pool the selection mark's 244, 450, 400 first and 193, 346, 454 later;
+    likely one shared inline/helper of the original. Not found yet.
+  - ItemBanner.cpp: own_pool says OK but main.dol differs (13 bytes, the
+    header's bss size among them). Not landed.
 
 
 ## Class names left in a string pool: three real causes (12-22)

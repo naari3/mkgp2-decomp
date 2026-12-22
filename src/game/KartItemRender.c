@@ -6,24 +6,24 @@
  * colour constants come out in source order (.sdata2 0x806D28A8..0x806D28C8). */
 /* --- owned .data 0x803F7798..0x803F984C (tools/own_data.py) --- */
 #include "game/types/hsd_desc.h"
-extern unsigned char data_803F7690_data_803F7820[];
+extern unsigned char g_kartItemFlashImage[];
 /* The flash material: a 128x128 CMPR image and its HSD descriptors. */
-BuiltinImageDesc KartItem_FlushRender_data_803F7780 = {
-    data_803F7690_data_803F7820, 128, 128, 0xE, 0, 0.0f, 0.0f
+BuiltinImageDesc g_kartItemFlashImageDesc = {
+    g_kartItemFlashImage, 128, 128, 0xE, 0, 0.0f, 0.0f
 };
-BuiltinTObjDesc KartItem_FlushRender_data_803F7798 = {
+BuiltinTObjDesc g_kartItemFlashTObjDesc = {
     0, 0, 0, 4,
     { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f }, { 0.0f, 0.0f, 0.0f },
     0, 0, 1, 1, { 0, 0 }, 0x30081, 1.0f, 1,
-    &KartItem_FlushRender_data_803F7780, 0, 0, 0
+    &g_kartItemFlashImageDesc, 0, 0, 0
 };
-BuiltinMaterial KartItem_FlushRender_data_803F77F4 = {
+BuiltinMaterial g_kartItemFlashMaterial = {
     { 0x80, 0x80, 0x80, 0xFF }, { 0xB3, 0xB3, 0xB3, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xFF }, 1.0f, 50.0f
 };
-BuiltinMObjDesc KartItem_DispatchEffectRenderByState_data_803F7808 = {
-    0, 0x201D, &KartItem_FlushRender_data_803F7798, &KartItem_FlushRender_data_803F77F4, 0, 0
+BuiltinMObjDesc g_kartItemFlashMObjDesc = {
+    0, 0x201D, &g_kartItemFlashTObjDesc, &g_kartItemFlashMaterial, 0, 0
 };
-unsigned char data_803F7690_data_803F7820[0x2000] = {
+unsigned char g_kartItemFlashImage[0x2000] = {
     0x21, 0x04, 0x00, 0x00, 0x2A, 0xBF, 0xBF, 0xBF, 0x21, 0x04, 0x00, 0x00, 0xAA, 0xFF, 0xFF, 0xFF,
     0x21, 0x04, 0x00, 0x00, 0xBF, 0xBF, 0xBF, 0xBF, 0x08, 0x41, 0x08, 0x61, 0xAA, 0xAA, 0xAA, 0xAA,
     0x21, 0x04, 0x00, 0x00, 0xAA, 0xFF, 0xFF, 0xFF, 0x20, 0xE4, 0x00, 0x00, 0xAA, 0xFF, 0xFF, 0xFF,
@@ -537,11 +537,11 @@ unsigned char data_803F7690_data_803F7820[0x2000] = {
     0x08, 0x41, 0x08, 0x61, 0xAA, 0xAA, 0xAA, 0xAA, 0x10, 0x82, 0x08, 0x41, 0xFF, 0xFF, 0xFF, 0xFF,
     0x10, 0x82, 0x08, 0x41, 0xFF, 0xFF, 0xFF, 0xFF, 0x10, 0x82, 0x08, 0x41, 0xFF, 0xFF, 0xFF, 0xBE
 };
-BuiltinMaterial KartItem_FlushRender_data_803F9820 = {
+BuiltinMaterial g_kartItemFadeMaterial = {
     { 0x80, 0x80, 0x80, 0xFF }, { 0xB3, 0xB3, 0xB3, 0xFF }, { 0xFF, 0xFF, 0xFF, 0xFF }, 0.5f, 50.0f
 };
-BuiltinMObjDesc KartItem_DispatchEffectRenderByState_data_803F9834 = {
-    0, 0x4000200D, 0, &KartItem_FlushRender_data_803F9820, 0, 0
+BuiltinMObjDesc g_kartItemFadeMObjDesc = {
+    0, 0x4000200D, 0, &g_kartItemFadeMaterial, 0, 0
 };
 /*
  * KartItem render-callback scheduling, 0x80056388..0x800566D4.
@@ -774,10 +774,10 @@ void KartItem_DispatchEffectRenderByState(KartItemRender *item)
     }
     switch (item->state128) {
     case 9:
-        HSD_MObjSetOverride(&KartItem_DispatchEffectRenderByState_data_803F7808);
+        HSD_MObjSetOverride(&g_kartItemFlashMObjDesc);
         break;
     case 10:
-        HSD_MObjSetOverride(&KartItem_DispatchEffectRenderByState_data_803F9834);
+        HSD_MObjSetOverride(&g_kartItemFadeMObjDesc);
         break;
     default:
         item->state128 = 0;
