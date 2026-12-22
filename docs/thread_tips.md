@@ -5323,3 +5323,9 @@ main this way (fixed by 9498af9a3).
   in .sdata; `static const` one-element arrays land in .sdata2 4-aligned; a
   two-byte array or struct is read through a base register; `static const`
   scalars fold and `const volatile` ones change the code.
+- clFlowEntryBT .sdata2 0x806DACA8 (not landed, 11 labels): the pool holds
+  the ctor's fade-sprite numbers 320, 240, 1 between Draw's 6 and Update's
+  0.0165, but the ctor's own 0 after Update's 3. Plain literals give source
+  order (320/240/1 at the end); `extern "C" const` objects defined before
+  Update land after the literals, and declared early but defined at the end
+  they go to .sdata. Text order is Step, Draw, Update, dtor, ctor.
