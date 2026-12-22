@@ -1,4 +1,3 @@
-/* ---- Item_BossGaraga.c ---- */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -49,6 +48,48 @@ static inline unsigned char Kart_IsFlag200(void *kart)
 
 /* State 2, mode 0: fly from the anchor to the target kart (lerped by u14),
  * then hand over to the hit; mode 1 is Item_BossGaraga_StickAndFade. */
+extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+
+static void Item_BossGaraga_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 3.0f);
+    if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void Item_BossGaraga_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        sub->u14.tether = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
 void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
 {
     Mtx44 m;
@@ -200,11 +241,6 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern float BuildOrientationFromYaw(float a);
-extern const float lbl_806D6788;
-extern const float lbl_806D679C;
-extern const float lbl_806D67BC;
-extern const float lbl_806D67AC;
-extern const float lbl_806D678C;
 
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -224,21 +260,21 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[0] = 0;
         }
         if (self->mode == 5) {
-            self->velocity.y = lbl_806D6788;
+            self->velocity.y = 0.0f;
         }
         if (sub->target) {
             Mtx44_GetTranslation_RowMajor(&kpos, KartDriver_GetKartRootMtx(sub->target));
             Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kpos);
             Vec3_Copy(&sub->vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, lbl_806D6788, lbl_806D6788, lbl_806D6788);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
         self->step++;
     case 1:
         break;
     }
     if (sub->timers[0] == 0) {
-        self->sprite.alpha = self->sprite.alpha - lbl_806D679C;
-        if (self->sprite.alpha < lbl_806D6788) {
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
+        if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
             self->step = 0;
@@ -247,7 +283,7 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     }
     if (sub->target == 0) {
         if (self->mode != 5) {
-            self->velocity.y += lbl_806D67BC;
+            self->velocity.y += (-0.1f);
         }
         pos = self->position;
         if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0)) {
@@ -255,26 +291,26 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
             sub->u14.groundY = groundY;
         }
     } else {
-        sub->vel.y += lbl_806D67BC;
+        sub->vel.y += (-0.1f);
         Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
         Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
         Vec3_Add_DestFirst(&self->position, &root, &sub->anchor);
     }
     switch (self->mode) {
     case 1:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D67AC);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     case 4:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D67AC);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     case 7:
-        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - lbl_806D67AC);
+        self->rotation.x = BuildOrientationFromYaw(self->rotation.x - 0.17453289f);
         break;
     case 9:
-        self->rotation.x = BuildOrientationFromYaw(lbl_806D67AC + self->rotation.x);
+        self->rotation.x = BuildOrientationFromYaw(0.17453289f + self->rotation.x);
         break;
     }
-    Item_DecayVelocityScalar(self, lbl_806D678C);
+    Item_DecayVelocityScalar(self, 3.0f);
 }
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
@@ -496,8 +532,6 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-extern const float lbl_806D6794;
-extern const float lbl_806D6790;
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
@@ -531,42 +565,13 @@ void Item_Tick_BossGaraga(ItemObject *self)
             Item_BossGaraga_StickAndFade(self, sub);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, lbl_806D6788, lbl_806D6788, lbl_806D6788);
-                self->sprite.castShadow = 0;
-                sub->u14.tether = lbl_806D6788;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, lbl_806D6794, lbl_806D6794, self, &sub->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_BossGaraga_TetherToKart(self, sub);
             break;
         case 4:
             Item_BossGaraga_StickAndFade(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, lbl_806D6788, lbl_806D6788, lbl_806D6788);
-                self->sprite.castShadow = 0;
-                Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, lbl_806D678C);
-            if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], lbl_806D6790, lbl_806D6790)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            Item_BossGaraga_OrbitBack(self, sub);
             break;
         case 7:
             Item_BossGaraga_StickAndFade(self, sub);
@@ -592,306 +597,4 @@ void Item_Tick_BossGaraga(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[1]);
     ItemObject_TickTimer(&sub->timers[2]);
     ItemObject_TickTimer(&sub->timers[3]);
-}
-
-/* ---- Item_Tick_Killer2Shot.c ---- */
-/* Item class 112: the shot "killer 2" (class 111, Item_Tick_Hou2) turns into
- * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
- * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
-#include "game/types/ItemObject.h"
-#include "game/types/ItemWorkCommon.h"
-#include "game/types/Vec.h"
-
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
-extern float Vec3_Magnitude_Wrapper(void *v);
-extern void Vec3_Scale(float s, void *dst, void *src);
-extern void Effect_Res76_MatrixSource_Init(void);
-extern float Vec3_ToPitch(void *v);
-extern int ItemCollision_Check(ItemObject *self);
-extern void RaceVoice_OnItemHitKart(void *driver, void *target, int remap, int flag);
-extern void RaceVoice_OnItemBlocked(void *driver, void *target);
-extern void RaceVoice_OnItemResult4(void *driver, void *target);
-extern void RaceVoice_OnItemResult3(void *driver, void *target);
-extern void GetSpawnPosition(void *, float x, float y, float z);
-extern int g_ccClass;
-
-void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
-{
-    Vec posCopy;
-    Vec localPos;
-    Vec localVel;
-    float speed;
-    float mag;
-    int collision;
-
-    switch (self->step) {
-    case 0:
-        ItemTracker_AcquireLock(self);
-        ItemTracker_SetTrackPhase(self, 1);
-        self->hitState = 0;
-        self->sprite.castShadow = 1;
-        Item_SpawnGroundExplosionAndFX(self);
-        speed = (g_ccClass == 0) ? 3e+01f : 4e+01f;
-        mag = 1.0f / Vec3_Magnitude_Wrapper(&self->velocity);
-        Vec3_Scale(mag * speed, &self->velocity, &self->velocity);
-        self->sprite.animated = 1;
-        self->sprite.alpha = 1.0f;
-        self->scale = 1.5f;
-        posCopy = self->position;
-        ItemObject_GetGroundTypeAt(&posCopy, &sub->u14.groundY, 0);
-        sub->u14.groundY = self->position.y - sub->u14.groundY;
-        sub->timers[0] = 0;
-        sub->timers[1] = 3;
-        sub->fx = DrawEffect_SpawnDirect(Effect_Res76_MatrixSource_Init);
-        self->step++;
-    case 1:
-        break;
-    }
-    self->rotation.x = Vec3_ToPitch(&self->velocity);
-    collision = ItemCollision_Check(self);
-    switch (collision) {
-    case 1:
-        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self),
-                    (short)ItemAlias_HitRemapLookup(self->kind), 0);
-    case 2:
-        if (collision == 2) {
-            RaceVoice_OnItemBlocked(sub->driver, ItemTracker_GetTargetKart(self));
-        }
-    case 4:
-        if (collision == 4) {
-            RaceVoice_OnItemResult4(sub->driver, ItemTracker_GetTargetKart(self));
-        }
-        sub->target = ItemTracker_GetTargetKart(self);
-        ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
-        if (collision == 1) {
-            sub->u00.directHit = 1;
-        } else {
-            sub->u00.directHit = 0;
-        }
-        if (collision != 4) {
-            self->state = 2;
-            self->step = 0;
-            self->mode = 0;
-            return;
-        }
-        self->state = 2;
-        self->step = 0;
-        self->mode = 3;
-        return;
-    case 3:
-        RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
-        localVel = self->velocity;
-        localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                        &localPos, &localVel);
-        self->rotation.y = Vec3_ToYaw(&self->velocity.x);
-        ItemTracker_SetTrackPhase(self, 0);
-        sub->timers[0] = 5;
-        break;
-    case 5:
-        ItemTracker_SetTrackPhase(self, 1);
-        break;
-    }
-    if (sub->timers[0] == 0) {
-        ItemTracker_SetTrackPhase(self, 1);
-    }
-    if (sub->timers[1] == 0 && (signed char)self->hitState == 0) {
-        self->hitState = 1;
-    }
-    if ((int)self->hitState == 2) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
-        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
-        self->step = 0;
-        self->mode = 4;
-        return;
-    }
-    if (Item_CheckWallCollision(self, 0, 0) != 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
-        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
-        self->step = 0;
-        self->mode = 7;
-        return;
-    }
-    if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
-        ItemTracker_ReleaseLock(self);
-        self->hitState = 0;
-        self->state = 2;
-        self->step = 0;
-        self->mode = 9;
-    }
-}
-
-extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern void Item_PrepareHitRebound(ItemObject *self, void *pos, void *vel, void *timer);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
-extern void Vec3_Copy(void *dst, void *src);
-extern void Vec3_AddNormalizedXZ(void *self, void *a, void *b);
-extern void *KartDriver_GetKartRootMtx(void *kart);
-extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern void DrawEffect_Free(void *e);
-extern void SpriteSlot_Container_Free(ItemObject *self);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-extern void SpriteSlot_TickAnim(void *slot);
-extern void JointByName_GetLocalMatrix4x3(void *out, void *slot, const char *name);
-extern void VfxEffect_UpdateChildSpinMatrix_Helper(void *e, void *m);
-extern char lbl_80331680[];
-
-
-void Item_Tick_Killer2Shot(ItemObject *self)
-{
-    ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    float m[3][4];
-    Vec pos;
-    Vec rot;
-    Vec hitVel;
-    Vec kartPos;
-    unsigned char *o;
-
-    switch (self->state) {
-    case 0:
-        self->kind = 0x70;
-        SpriteSlot_InitNonLoop(&self->sprite, 0x6B);
-        self->sprite.flags = 4;
-        self->hitPriority = 4;
-        self->hitState = 0;
-        self->state = 1;
-        self->step = 0;
-    case 1:
-        Item_Killer2Shot_Fly(self, sub);
-        break;
-    case 2:
-        switch (self->mode) {
-        case 0:
-            switch (self->step) {
-            case 0:
-                Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
-                Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
-                self->step++;
-            case 1:
-                break;
-            }
-            if (sub->timers[0] == 0) {
-                if (sub->u00.directHit != 0) {
-                    ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                }
-                o = ItemObject_SpawnWithAlias(0x64, 0xFF);
-                if (o) {
-                    Vec3_Copy(o + 0xA0, &self->position);
-                    *(int *)(o + 0x180) = (int)sub->owner;
-                    *(int *)(o + 0x184) = (int)sub->driver;
-                }
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            } else {
-                hitVel = sub->anchor;
-                Vec3_AddNormalizedXZ(self, &sub->vel, &hitVel);
-                Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
-                Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
-            }
-            break;
-        case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                sub->u14.tether = 0.0f;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
-            break;
-        case 4:
-            o = ItemObject_SpawnWithAlias(0x64, 0xFF);
-            if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
-            }
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-            break;
-        case 7:
-            o = ItemObject_SpawnWithAlias(0x64, 0xFF);
-            if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
-            }
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-            break;
-        case 9:
-            switch (self->step) {
-            case 0:
-                sub->timers[0] = 10;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (sub->timers[0] == 0) {
-                self->sprite.alpha = self->sprite.alpha - 0.05f;
-                if (self->sprite.alpha < 0.0f) {
-                    self->sprite.animated = 0;
-                    self->state = 3;
-                    self->step = 0;
-                }
-            }
-            break;
-        }
-        break;
-    case 3:
-        DrawEffect_Free(sub->fx);
-        sub->fx = 0;
-        SpriteSlot_Container_Free(self);
-        return;
-    }
-    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    rot = self->rotation;
-    pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    SpriteSlot_TickAnim(&self->sprite);
-    JointByName_GetLocalMatrix4x3(m, &self->sprite, lbl_80331680);
-    VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
-}
-
-/* ---- Item_Tick_Hou2.c ---- */
-#include "game/types/ItemObject.h"
-#include "game/types/ItemWorkCommon.h"
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(ItemObject *self);
-
-void Item_Tick_Hou2(ItemObject *self)
-{
-    ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    if (w->launch) {
-        ItemObject_DecrementCategoryBudget(self);
-        SpriteSlot_Container_Free(self);
-    }
 }
