@@ -14,12 +14,12 @@ struct CollisionObject {
     Vec contact;
     CollisionObject *next;
     int type;
-    int field2C;
+    int ownerId;
     float radius;
     Vec half;
     Vec rot;
     Vec pos;
-    CollisionObject(int type, int field2C);
+    CollisionObject(int type, int ownerId);
     ~CollisionObject();
 };
 

@@ -598,7 +598,7 @@ struct HUDInitView {
     unsigned char entries[0x5c];
     int lap;
     float timeLeft;
-    float field74;
+    float unused74;
     float lapScale;
     int style;
     HUDInitView(int);
@@ -612,7 +612,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
     lap = 0;
     timeLeft = 999.0f;
     lapScale = 0.0f;
-    field74 = 0.0f;
+    unused74 = 0.0f;
     style = -1;
     memset(entries, 0, sizeof(entries));
     if (g_cupId >= 9 && g_cupId <= 16) {

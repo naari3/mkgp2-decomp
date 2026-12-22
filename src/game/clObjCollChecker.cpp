@@ -309,10 +309,10 @@ extern "C" void CollisionObject_SetPosAndBounds(CollisionObject *o, const Vec *p
 
 CollisionObject::~CollisionObject() {}
 
-CollisionObject::CollisionObject(int type, int field2C) {
+CollisionObject::CollisionObject(int type, int ownerId) {
     next = 0;
     this->type = type;
-    this->field2C = field2C;
+    this->ownerId = ownerId;
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;

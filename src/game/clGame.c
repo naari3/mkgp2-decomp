@@ -3772,8 +3772,8 @@ typedef struct LatestResult {
 typedef struct RaceKartSlot {
     int driverId;               /* 0x00 */
     int charId;                 /* 0x04 */
-    int field8;                 /* 0x08 */
-    int fieldC;                 /* 0x0C */
+    int unused08;                 /* 0x08 */
+    int unused0C;                 /* 0x0C */
     int kartVariant;            /* 0x10 */
     unsigned char items[3];     /* 0x14 */
     unsigned char pad17;
@@ -3941,20 +3941,20 @@ clGame::clGame() {
      * natural: initialize the seven CPU slots together. */
     g_raceKartSlots[0].driverId = 6;
     RACE_SLOTS[slot].charId = 1;
-    RACE_SLOTS[slot].field8 = 1;
-    RACE_SLOTS[slot].fieldC = 0;
+    RACE_SLOTS[slot].unused08 = 1;
+    RACE_SLOTS[slot].unused0C = 0;
     RACE_SLOTS[slot].kartVariant = 0;
     for (slot = 1; slot < 7; ++slot) {
         RACE_SLOTS[slot].driverId = 6;
         RACE_SLOTS[slot].charId = slot + 1;
-        RACE_SLOTS[slot].field8 = 1;
-        RACE_SLOTS[slot].fieldC = 0;
+        RACE_SLOTS[slot].unused08 = 1;
+        RACE_SLOTS[slot].unused0C = 0;
         RACE_SLOTS[slot].kartVariant = 0;
     }
     RACE_SLOTS[7].driverId = 0;
     RACE_SLOTS[7].charId = 0;
-    RACE_SLOTS[7].field8 = 1;
-    RACE_SLOTS[7].fieldC = 0;
+    RACE_SLOTS[7].unused08 = 1;
+    RACE_SLOTS[7].unused0C = 0;
     RACE_SLOTS[7].kartVariant = 0;
     RACE_SLOTS[7].items[0] = 0x2B;
     RACE_SLOTS[7].items[1] = 0x2D;
@@ -4184,7 +4184,7 @@ static inline void SetDefaultCourseParams(void)
     for (i = 0; i < 8; ++i) {
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
-        g_raceKartSlots[i].field8 = 1;
+        g_raceKartSlots[i].unused08 = 1;
         g_raceKartSlots[i].items[0] = 0x24;
         g_raceKartSlots[i].items[1] = 0x25;
         g_raceKartSlots[i].items[2] = 0x26;
@@ -4253,7 +4253,7 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
     for (i = 0; i < 8; ++i) {
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
-        g_raceKartSlots[i].field8 = 1;
+        g_raceKartSlots[i].unused08 = 1;
         g_raceKartSlots[i].items[0] = 0x24;
         g_raceKartSlots[i].items[1] = 0x25;
         g_raceKartSlots[i].items[2] = 0x26;
@@ -5587,7 +5587,7 @@ void RaceSlot_ResetAll(void)
     for (i = 0; i < 8; i++) {
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
-        g_raceKartSlots[i].field8 = 1;
+        g_raceKartSlots[i].unused08 = 1;
         g_raceKartSlots[i].items[0] = 0x24;
         g_raceKartSlots[i].items[1] = 0x25;
         g_raceKartSlots[i].items[2] = 0x26;
@@ -5596,7 +5596,7 @@ void RaceSlot_ResetAll(void)
     }
 }
 
-int RaceSlot_InitSlot(int i, int driver, int chara, int f8, int fc)
+int RaceSlot_InitSlot(int i, int driver, int chara, int unused08, int unused0C)
 {
     if (i < 0 || i >= 8) {
         return 0;
@@ -5609,8 +5609,8 @@ int RaceSlot_InitSlot(int i, int driver, int chara, int f8, int fc)
     }
     g_raceKartSlots[i].driverId = driver;
     g_raceKartSlots[i].charId = chara;
-    g_raceKartSlots[i].field8 = f8;
-    g_raceKartSlots[i].fieldC = fc;
+    g_raceKartSlots[i].unused08 = unused08;
+    g_raceKartSlots[i].unused0C = unused0C;
     g_raceKartSlots[i].kartVariant = 0;
     return 1;
 }
@@ -6017,8 +6017,8 @@ static inline void KartSlot_Set(int i, int driver, int chr)
     }
     g_raceKartSlots[i].driverId = driver;
     g_raceKartSlots[i].charId = chr;
-    g_raceKartSlots[i].field8 = 1;
-    g_raceKartSlots[i].fieldC = 0;
+    g_raceKartSlots[i].unused08 = 1;
+    g_raceKartSlots[i].unused0C = 0;
     g_raceKartSlots[i].kartVariant = 0;
 }
 

@@ -152,7 +152,7 @@ static unsigned char TCPConn_PollConnect(TCPConn* self)
             acSetTimeOuts(self->socket, 80000, 80000, 80000);
             self->state = 6;
             self->cycleEnabled = 0;
-            self->field1C = 1;
+            self->unused1C = 1;
             self->recvRetries = -1;
             self->readPosition = 0;
             self->recvWritePosition = 0;
@@ -202,7 +202,7 @@ static unsigned char TCPConn_PollOpen(TCPConn* self)
     acSetTimeOuts(self->socket, 6000, 6000, 6000);
     self->connectPhase = 0;
     self->retry = 0;
-    self->field1C = 1;
+    self->unused1C = 1;
     self->recvRetries = -1;
     self->readPosition = 0;
     self->recvWritePosition = 0;
@@ -595,7 +595,7 @@ void TCPConn_Init(TCPConn* self, int channel, int socket, int mode)
     self->closeCount = 0;
     self->cycleEnabled = 1;
     self->active = 1;
-    self->field1C = 1;
+    self->unused1C = 1;
     self->recvRetries = -1;
     self->readPosition = 0;
     self->recvWritePosition = 0;

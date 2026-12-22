@@ -44,7 +44,7 @@ static const char *const s_jobRunnerName = "clJobRunner";
 struct clCab : clJobRunner {
     int steer;     /* 0x04 */
     int posData;   /* 0x08 */
-    int field_0c;  /* 0x0C */
+    int unused0C;  /* 0x0C */
     int steerMin;  /* 0x10 */
     int steerMax;  /* 0x14 */
     int accelMin;  /* 0x18 */
@@ -60,7 +60,7 @@ struct clCab : clJobRunner {
         posData = 0x1FF;
         steerMin = 0x7A3F;
         steerMax = 0x7A41;
-        field_0c = 1;
+        unused0C = 1;
         brake = g_jvsOperatorBits.brake;
         accel = g_jvsOperatorBits.accel;
         accelMin = accel;

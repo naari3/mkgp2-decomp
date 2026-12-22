@@ -56,9 +56,9 @@ struct PCSpin {
 
 struct PCShake {
     int timer;
-    int fieldBC;
+    int unusedBC;
     Vec3f offset;
-    PCShake() : timer(0), fieldBC(0) {
+    PCShake() : timer(0), unusedBC(0) {
         offset.x = 0.0f;
         offset.y = 0.0f;
         offset.z = 0.0f;
@@ -113,7 +113,7 @@ void SBShake_Step(SBShake *sh) {
     }
     if (SBShake_IsActive(sh) == 1) {
         sh->timer = 0;
-        sh->fieldBC = 0;
+        sh->unusedBC = 0;
         sh->offset.x = 0.0f;
         sh->offset.y = 0.0f;
         sh->offset.z = 0.0f;
@@ -375,7 +375,7 @@ void ShadowBillboard_SetField0x6CAndComputeAxis(ShadowBillboard *sb, int value) 
         sb->axis.y *= inv;
         sb->axis.z *= inv;
     }
-    sb->field94 = 0.0f;
+    sb->unused94 = 0.0f;
 }
 
 #pragma exceptions reset
@@ -998,7 +998,7 @@ struct clPlayCamera {
     PCVec3 vec70;
     PCVec3 camPos;
     PCVec3 axis;
-    float field94;
+    float unused94;
     float targetSaturation;
     float saturation;
     float introFade;

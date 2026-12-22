@@ -14,7 +14,7 @@ struct clMrrFace {
     unsigned char flip;
     int resource, alias, variant, texture;
     struct clMrrCaution *caution; /* pulsing warning over the face (ItemPanel_DrawCaution) */
-    VObject *field34;
+    VObject *unusedObject;
     struct clMrrItem *item;       /* the item the rival holds */
     clFaceEffect *mark;
     clMrrFace(KartDriver *, int);
@@ -49,7 +49,7 @@ unsigned char FaceEffect_IsEmblemId__Fi(int);
 inline clMrrFace::clMrrFace(KartDriver *render_, int layer_) :
     render(render_), layer(layer_), active(0),
     x(0.0f), y(0.0f), scale(0.4f),
-    caution(0), field34(0), item(0) {
+    caution(0), unusedObject(0), item(0) {
     mark = new clFaceEffect(render_, layer_);
     variant = render_->slot;
     if (g_gameMode == 0) {

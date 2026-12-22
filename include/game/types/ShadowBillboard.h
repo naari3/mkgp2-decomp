@@ -7,7 +7,7 @@ struct ShadowBillboardSrc;
 
 typedef struct SBShake {
     int timer;
-    int fieldBC;
+    int unusedBC;
     Vec3f offset;
 } SBShake;
 
@@ -33,7 +33,7 @@ struct ShadowBillboard {
     /* 0x070 */ Vec3f vec70;
     /* 0x07C */ Vec3f camPos;
     /* 0x088 */ Vec3f axis;
-    /* 0x094 */ float field94;
+    /* 0x094 */ float unused94;
     /* 0x098 */ float targetSaturation;
     /* 0x09C */ float saturation;
     /* 0x0A0 */ float introFade;   /* counts down 1/360 per frame; drawn while > 0 */
