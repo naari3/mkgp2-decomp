@@ -28,7 +28,6 @@ extern int g_humanPlayerCount;
 
 void ReleaseResource(int res);
 void PreloadResource(int res);
-void *ItemRes_LookupByKey_Thunk(int key);
 void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
@@ -46,6 +45,7 @@ void CSAnim_Append(ShowAnim *a, ShowAnim *next);
 #include "game/types/ItemShowcase.h"
 #include "game/SpriteHandle.h"
 #include "game/KartPreview.h"
+#include "game/ItemTables.h"
 
 ItemShowcase::~ItemShowcase() {
     if (model != 0) {
@@ -150,7 +150,6 @@ extern int g_humanPlayerCount;
 
 void ReleaseResource(int res);
 void PreloadResource(int res);
-void *ItemRes_LookupByKey_Thunk(int key);
 void Draw2D_SpriteScaledAlpha(int a, float x, float y, float sx, float sy, float alpha, int res, int b);
 ShowXform *Item_GetDisplayXform(int item);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
