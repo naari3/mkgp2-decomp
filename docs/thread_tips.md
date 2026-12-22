@@ -4055,6 +4055,14 @@ means one file:
   cloned .text section, see the extab vs .text note): one header per
   class with in-class (inline) members, compiled -inline deferred, would
   give both orders, and the pool would follow the extab list.
+  Checked the same day: that does not hold with plain functions. Every
+  function in the unit is global (none weak), so none is an out-of-line
+  inline copy, and -inline deferred generates plain functions last-defined
+  first; a per-class header would keep each class's functions together in
+  the extab list, while the list interleaves them (CardEntry_Draw,
+  CardBuy_Draw, ..., then the Updates). It reads like a call-graph walk
+  from clFlowCard's own Draw/Update/dtor/ctor. Parked: no source form
+  known that generates in that order.
 - clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
   (a #define alias in a shared header) were not tried.
 - The rest of the shared labels are named globals (g_hudPartMask*,
