@@ -1,8 +1,7 @@
 #ifndef GAME_TYPES_JOINTENTRY_H
 #define GAME_TYPES_JOINTENTRY_H
 
-/* Merged from 2 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
+/* One joint of a debug model joint table (DbgMenu.cpp, the joint table data). */
 typedef struct JointEntry JointEntry;
 struct JointEntry {
     /* 0x000 */ char name[0x10];

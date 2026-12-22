@@ -204,15 +204,7 @@ extern int g_courseVariantIdx;
 extern int g_roundIndex;
 }
 
-typedef struct JointEntry {
-    char name[0x10];
-    int a;
-    int b;
-} JointEntry;
-
-typedef struct JointTable {
-    JointEntry e[0x22];
-} JointTable;
+#include "game/types/JointTable.h"
 
 typedef struct SceneJoint {
     void *vt;
