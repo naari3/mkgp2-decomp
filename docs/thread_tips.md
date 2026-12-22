@@ -2978,6 +2978,16 @@ sits in front of the first function's own constants is a dropped function.
   off the unit's .rodata base: the ConstructPool view is gone. Under
   deferred the Reset epilogue fakematch is still needed (the void version
   swaps lwz r0 / lwz r30).
+- PlayerDataCard.cpp + PlayerData.cpp (12-22): PlayerData_LoadFromCard and
+  two more PlayerDataCard functions print their messages off
+  PlayerData's first .rodata object (0x8039C718 + offset), the same sign that
+  joined CardSaveData_Parser and CardUnpackLegacy, so card2.cpp most likely
+  starts at PlayerDataCard. The one obstacle is PlayerData_AllCupsCleared3rd
+  between them, which matches only under GC/1.2.5n: the target checks the
+  eight cupRank bytes as `lbz 442(r3)`, then six times `lbz 443(r3); addi
+  r3,r3,1`, then `lbz 443(r3)`. GC/2.6 (also C++ with -inline deferred)
+  unrolls the plain loop to `lbz 442..449(r3)` (32 of 56 lines off). A 2.6
+  form of that loop would let the three units merge.
 - CardCreate_Page.cpp code strings (12-22, lane 2): the 22 functions that
   addressed `lbl_8030E598 + off` run from CardRW_ErrorDisplay to
   SystemInfo_UI, so the order problem was not a TU boundary. All 219 offsets
