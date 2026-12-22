@@ -4263,3 +4263,46 @@ Lane 1 sweeps (12-22):
   names. Moving the index inlines, wrapping the class init in an inline, or
   making the class names static objects did not move them. WIP copy:
   /mnt/project-files/lane3/DListUtil_literals_wip.c.
+
+## Fakematches at 0x801D0000 and up: natural forms retried after the type work (lane 1, 12-22)
+
+Each mark below was put back to the form its `natural:` comment names (or the
+`#else` branch), against the headers as of 3d35b0a15, and rebuilt; main.dol
+differed every time, so every mark stays. One build each, with
+`rm -f build/GNLJ82/main.dol && ninja` and the sha check.
+
+- FlowPanel.c ShowPanelIcon / SetPanelIconPosition: plain `position.y` (both).
+- clEnemyThink.cpp: all five `#ifdef __MWERKS__` blocks switched to the
+  `#else` form one at a time (rear-point loop, left-point loop, the two OR
+  row copies, the diagonal loop).
+- ThinkBoxCreate.cpp: Pair with `Read_U32[kart]` and
+  `EnemyParam_GetKartSpeedScales()[kart]` (one copy, then both copies);
+  AI_SystemDtor with indexed loops, no `empty` local and propagation on.
+- clEnemyRunInterface.cpp: groundedSetWaypoint `#else` (both ifdefs);
+  SetScaledWallVector set-then-scale; the byte `switch` as `if (...) return 1`.
+  apply_push `push = self->push` does not compile (PhysicsPlainVec vs Vec).
+  The rival rayStart form cannot be tested by a plain edit: it renumbers the
+  unit's function statics (`@1820 -> g_enemyAvoidAngle` then lands on the
+  wrong object; at_label_remap reports 0 keys because the static is renamed
+  by address, not by a renames key).
+- NamCamFlow.cpp: both label positions read directly; `UiSE_TimeVoice(self->timer)`.
+- clMnPopup.cpp MsgPopup_GetCurrent: plain read, `if (g_popupTasks)` first,
+  ternary, result local, if/else. Target keeps `li -1; blr` and a separate
+  `lwz; blr`.
+- csSceneCoinMilage.cpp: `f` assigned before the cast.
+- clDNStartDino.cpp: non-volatile reference to ember->vel.
+- ItemAliasSprite.c: `DrawPrimarySprite(this)` with `self = this`.
+- TireSprite.cpp: `s->vx[i]` etc. and the same UV pair twice.
+- clMrrDisp2.cpp: `RivalVector projection(end)` then scale in place.
+- clNameDisp.cpp: `g_nameDispPlatePos[index].x` without the mask.
+- amcoin.c `&CoinTable[tmp.coinSetting]`; amnet.c `&g_amNetTrace[n & 7]`.
+- acsocket.c: the four functions without `#pragma opt_lifetimes off` (one at
+  a time), AcceptAddressOffset `#else`.
+
+Not retried (no natural form written, or not this lane's): clEnemyParam.cpp
+(natural unknown), clDNBress.cpp (natural unknown), THPDec.c (temporary's
+name unknown), clEnemyRunInterface.cpp KartPhysics_GroundedMovement scope,
+clMnPopup.cpp clMnPopupManager_Update, amsrv.c (TU-level setting),
+PlayerData.c (lane 2), the file-level FAKEMATCH notes (clEzMenu, NamCamFlow
+zero words, clNameDisp counters, clMnPopup data order), and the marks waiting
+for the user (clMnYesNoWindow, clCSSceneAccoladeTA).
