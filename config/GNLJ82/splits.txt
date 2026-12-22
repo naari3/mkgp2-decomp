@@ -1772,14 +1772,12 @@ game/Item_ItemFuuinMisile.c:
 	.data       start:0x80421C78 end:0x80421CA0
 	.sdata2     start:0x806D6878 end:0x806D68C0
 
-game/autodata/sdata2_806D68C0.c:
-	.sdata2     start:0x806D68C0 end:0x806D68E0
-
 game/Item_HanakusoBakudan.c:
 	extab       start:0x8000B914 end:0x8000B92C
 	extabindex  start:0x800242B4 end:0x800242D8
 	.text       start:0x8010EA84 end:0x8010F40C
 	.data       start:0x80421CA0 end:0x80421CC8
+	.sdata2     start:0x806D68C0 end:0x806D68E0
 
 game/Item_Pooka.c:
 	extab       start:0x8000B92C end:0x8000B93C
