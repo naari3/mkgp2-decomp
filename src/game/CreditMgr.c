@@ -31,13 +31,13 @@ void AmCoin_GetStats(CoinCounters *out);
 void AmCoin_GetSlots(CoinStatus *out);
 void AmCoin_GetConfig(CoinConfig *out);
 void PlayStats_IncCoinInserted(void);
-void PlayStats_IncCreditAdded(void);
+void PlayStats_IncServiceCredit(void);
 void PlayStats_PublishCoinCreditShadow(void);
-void PlayStats_IncSinglePlayJoin(void);
-void PlayStats_IncVs2PJoin(void);
-void PlayStats_IncVs2PlusJoin(void);
-void PlayStats_IncVs3PlusJoin(void);
-void PlayStats_IncVs4PJoin(void);
+void PlayStats_IncPlayCount(void);
+void PlayStats_IncCardBuy(void);
+void PlayStats_IncCardOut(void);
+void PlayStats_IncRenewOrSlot4(void);
+void PlayStats_IncCardRewrite(void);
 void PlayStats_BeginPlaySession(void);
 void SoundMgr_Play(int id);
 int CreditMgr_GetCreditCount(int slot);
@@ -283,7 +283,7 @@ void CreditMgr_PollInsertAndPlay(unsigned char silent) {
         cfg->coinsSeen++;
     }
     while (cfg->creditsSeen != cnt.serviceCredits) {
-        PlayStats_IncCreditAdded();
+        PlayStats_IncServiceCredit();
         event = 2;
         cfg->creditsSeen++;
     }
@@ -479,18 +479,18 @@ int CreditMgr_TryConfirmPlay(int mode) {
     }
 
     if (mode == 2 && g_backupData.freeCardBuy == 1) {
-        PlayStats_IncVs2PJoin();
-        PlayStats_IncVs2PlusJoin();
+        PlayStats_IncCardBuy();
+        PlayStats_IncCardOut();
         return 1;
     }
     if (mode == 3 && g_backupData.freeCardRenew == 1) {
-        PlayStats_IncVs2PlusJoin();
-        PlayStats_IncVs3PlusJoin();
+        PlayStats_IncCardOut();
+        PlayStats_IncRenewOrSlot4();
         return 1;
     }
     if (mode == 4 && g_backupData.freeSlot4 == 1) {
-        PlayStats_IncVs4PJoin();
-        PlayStats_IncVs3PlusJoin();
+        PlayStats_IncCardRewrite();
+        PlayStats_IncRenewOrSlot4();
         return 1;
     }
 
@@ -498,23 +498,23 @@ int CreditMgr_TryConfirmPlay(int mode) {
         return 0;
     }
     if (mode == 0) {
-        PlayStats_IncSinglePlayJoin();
+        PlayStats_IncPlayCount();
         PlayStats_BeginPlaySession();
     }
     if (mode == 1) {
-        PlayStats_IncSinglePlayJoin();
+        PlayStats_IncPlayCount();
     }
     if (mode == 2) {
-        PlayStats_IncVs2PJoin();
-        PlayStats_IncVs2PlusJoin();
+        PlayStats_IncCardBuy();
+        PlayStats_IncCardOut();
     }
     if (mode == 3) {
-        PlayStats_IncVs2PlusJoin();
-        PlayStats_IncVs3PlusJoin();
+        PlayStats_IncCardOut();
+        PlayStats_IncRenewOrSlot4();
     }
     if (mode == 4) {
-        PlayStats_IncVs4PJoin();
-        PlayStats_IncVs3PlusJoin();
+        PlayStats_IncCardRewrite();
+        PlayStats_IncRenewOrSlot4();
     }
     return 1;
 }

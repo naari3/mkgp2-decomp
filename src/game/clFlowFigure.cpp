@@ -185,7 +185,7 @@ void SetRumbleMode(int, int, int);
 int CountPeersWithRole(int);
 unsigned char CreditMgr_AcceptorIsAbsent();
 unsigned char CreditMgr_TryConfirmPlay(int);
-void PlayStats_IncSinglePlayJoin();
+void PlayStats_IncPlayCount();
 void PlayStats_BeginPlaySession();
 void SetTimerModeEnabled(int);
 void SetLocalPcbRole(int);
@@ -207,7 +207,7 @@ int AttractJoin_Poll(void *figure) {
         unsigned char confirmed = 0;
         if (CreditMgr_AcceptorIsAbsent()) {
             confirmed = 1;
-            PlayStats_IncSinglePlayJoin();
+            PlayStats_IncPlayCount();
             PlayStats_BeginPlaySession();
         } else if (CreditMgr_TryConfirmPlay(0)) confirmed = 1;
         if (confirmed) {

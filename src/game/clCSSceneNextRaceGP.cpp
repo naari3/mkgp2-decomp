@@ -27,7 +27,7 @@ void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
 void RankLog_OnRoundComplete(RankLog *log);
 void TitleStats_ResetRaceStagingState(RankLog *log);
-void PlayStats_IncSinglePlayJoin(void);
+void PlayStats_IncPlayCount(void);
 void FlowPanel_Draw(FlowPanel *panel);
 }
 
@@ -119,7 +119,7 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
         RankLog_OnRoundComplete(GetRankLog());
         TitleStats_ResetRaceStagingState(GetRankLog());
     }
-    PlayStats_IncSinglePlayJoin();
+    PlayStats_IncPlayCount();
 }
 
 extern "C" clCSSceneNextRaceGP *clCSSceneNextRaceGP_Create(void) {

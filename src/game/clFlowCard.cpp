@@ -153,7 +153,7 @@ void FlowGuide_Open(int id);
 void PlayerData_Reset(void *p, int a);
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
 void PlayerData_ResetForFlow(void);
-void PlayStats_IncVs4PJoin(void);
+void PlayStats_IncCardRewrite(void);
 unsigned char ServiceValue_Get(void);
 unsigned char ServiceEnable_Get(void);
 
@@ -2675,7 +2675,7 @@ extern "C" void CardEntry_TickChoice(CardEntry *self) {
         self->msg->autoClose = 0;
         self->ok = 0;
     } else if (self->panel->Choice() == 0) {
-        PlayStats_IncVs4PJoin();
+        PlayStats_IncCardRewrite();
         self->state = 2;
         self->timeLeft = lbl_806D9AB0;
         clFlowKart_SetupTextLayout(self->msg.p, 0x18);

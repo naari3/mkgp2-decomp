@@ -253,7 +253,7 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     TexMgr_ApplyAlign(text->tm());
     SetSyncTarget(0x31);
     SetLocalPcbRole(5);
-    PlayStats_IncSinglePlayJoin();
+    PlayStats_IncPlayCount();
 }
 
 void clCSSceneNextRaceBT::Destroy() {
