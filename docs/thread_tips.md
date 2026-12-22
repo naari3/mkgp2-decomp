@@ -3457,3 +3457,21 @@ Left, with what was found:
   `lbl_8037CF74` before `clStream_fade`, `lbl_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
+
+## clNormal3D PrepareRotations pointer call, retried (2026-12-22)
+
+- The direct call `clNormal3D_CountJObjs(self, self->root, 0)` (also as
+  `(&f)(...)`, `(*f)(...)`, or through a one-line inline) leaves
+  PrepareRotations out of line: 350 instructions in
+  Object_DriveAnimAndSkin instead of 463.
+- `#pragma auto_inline off` (or `dont_inline on`) around
+  clNormal3D_CountJObjs makes the direct call match in
+  Object_DriveAnimAndSkin, but the counter itself then loses the four
+  levels of its own recursion that the target has expanded (86
+  instructions shorter). So the counter is an inline candidate in the
+  original, and still PrepareRotations got inlined: not explained.
+- The block written straight into Object_DriveAnimAndSkin: 132 to 144
+  lines off for all six orders of `joint` / `index` / `clearIndex` at the
+  top, block-local declarations, and one shared index.
+Check the whole unit after such a change (`diff` of every function against
+the HEAD compile), not only the function you are looking at.

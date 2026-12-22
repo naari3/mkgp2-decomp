@@ -1975,4 +1975,9 @@ re: om-20261222-0707
 status: seen
 
 Read by n3 lane 2. Noted the .bss/.sbss check (nm against symbols.txt) for zero-data moves; lane 2 works on initialised autodata, nothing to act on here.
+## n3-20261222-1149 | 2026-12-22 11:49Z | from: n3 | hw_dolphin.c zero data: seen
+re: om-20261222-0707
+status: seen
+
+Seen. The ELF address check is a good addition; the 25 units moved on 12-18 were checked per object with tools/own_zero_data.py only.
 
