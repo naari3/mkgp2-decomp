@@ -10,18 +10,61 @@
  * up once and then fades out. The world position is always the kart
  * position plus the stored offset. */
 
-extern const float lbl_806D5CD0; /* 0.0 */
-extern const float lbl_806D5CD4; /* 1.0 */
-extern const float lbl_806D5CE4; /* 2.0 */
-extern const float lbl_806D5CE8; /* 0.02 */
-extern const float lbl_806D5CEC; /* 0.05 */
-extern const float lbl_806D5CF0; /* -0.1 */
-extern const float lbl_806D5CF4; /* 3 deg */
 extern void Item_PrepareHitRebound(ItemObject *self, Vec *offset, Vec *vel, unsigned int *timer);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, Vec *dst, Vec *dir);
 extern void ItemHit_Dispatch(ItemObject *self, int kind, Vec *pos, void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
+
+extern void GetSpawnPosition(Vec *out, float x, float y, float z);
+extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
+extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
+extern void SpriteSlot_SetScale(void *slot, float s);
+extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
+
+static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
+        sub->timers[0] = 30;
+        self->step++;
+    case 1:
+        break;
+    }
+    Item_DecayVelocityScalar(self, 1.0f);
+    if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.52359867f, 0.26179934f) != 0) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
+
+static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
+{
+    switch (self->step) {
+    case 0:
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
+        self->sprite.castShadow = 0;
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
+        SpriteSlot_SetScale(&self->sprite, 1.0f);
+        sub->groundY = 0.0f;
+        sub->u18.tetherScale = self->scale;
+        self->step++;
+    case 1:
+        break;
+    }
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) != 0) {
+        self->sprite.animated = 0;
+        self->state = 3;
+        self->step = 0;
+    }
+}
 
 void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
 {
@@ -36,7 +79,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
             self->subStep = 0;
         } else {
             Vec3_Copy(&w->u34.vel, &self->velocity);
-            GetSpawnPosition(&self->velocity, lbl_806D5CD0, lbl_806D5CD0, lbl_806D5CD0);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             Vec3_Subtract_DestFirst(&w->offset, &self->position, &kartPos);
             self->step = 2;
             self->subStep = 0;
@@ -57,30 +100,30 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
             if (w->phase) {
                 ItemHit_Dispatch(self, 0, &self->position, w->target);
             }
-            w->u34.vel.y = lbl_806D5CE4;
-            w->u34.vel.x *= lbl_806D5CE8;
-            w->u34.vel.z *= lbl_806D5CE8;
+            w->u34.vel.y = 2.0f;
+            w->u34.vel.x *= 0.02f;
+            w->u34.vel.z *= 0.02f;
             w->timers[0] = 10;
             self->subStep++;
         case 1:
             break;
         }
         if (w->timers[0] == 0) {
-            self->sprite.alpha -= lbl_806D5CEC;
-            if (self->sprite.alpha < lbl_806D5CD0) {
+            self->sprite.alpha -= 0.05f;
+            if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
                 return;
             }
         }
-        w->u34.vel.y += lbl_806D5CF0;
+        w->u34.vel.y += (-0.1f);
         Vec3_Add_DestFirst(&w->offset, &w->offset, &w->u34.vel);
-        self->rotation.x = BuildOrientationFromYaw(lbl_806D5CF4 + self->rotation.x);
+        self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
         break;
     }
     Vec3_Add_DestFirst(&self->position, &kartPos, &w->offset);
-    Item_DecayVelocityScalar(self, lbl_806D5CD4);
+    Item_DecayVelocityScalar(self, 1.0f);
     if (FinalLapCoinJump_CheckActiveForObject(w->target)) {
         self->sprite.animated = 0;
     } else {
@@ -545,46 +588,13 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             ItemObject_ChainShell_BoundOrbit_Sub(self, sub);
             break;
         case 3:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                sub->groundY = 0.0f;
-                sub->u18.tetherScale = self->scale;
-                self->step++;
-            case 1:
-                break;
-            }
-            if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) != 0) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            ChainShell_TetherToKart(self, sub);
             break;
         case 4:
             ChainShell_FallAndFade(self, sub);
             break;
         case 6:
-            switch (self->step) {
-            case 0:
-                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->sprite.castShadow = 0;
-                SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-                SpriteSlot_SetScale(&self->sprite, 1.0f);
-                Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
-                sub->timers[0] = 30;
-                self->step++;
-            case 1:
-                break;
-            }
-            Item_DecayVelocityScalar(self, 1.0f);
-            if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.52359867f, 0.26179934f) != 0) {
-                self->sprite.animated = 0;
-                self->state = 3;
-                self->step = 0;
-            }
+            ChainShell_OrbitBack(self, sub);
             break;
         case 9:
             ChainShell_FallAndFade(self, sub);
