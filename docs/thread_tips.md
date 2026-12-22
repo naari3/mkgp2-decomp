@@ -4101,6 +4101,41 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   has compiled-out assertions. Check the section boundaries (padding in
   .rodata / .sdata2, extab order) before trying forms.
 
+## clCSResultChallenge: a whole deferred unit, one pragma left (12-22)
+
+The unit had `#pragma defer_codegen on`, two `.inc` files, an invented
+CheckType, three static string arrays and six `use_lmw_stmw` pragmas. All of
+that was one thing: the unit is `-inline deferred -use_lmw_stmw on -sym on`
+with the functions written highest address first.
+
+- The class names stand in front of the string literals in .rodata and
+  `Finish` (the inline virtual) is the first function generated: the class
+  is written when its key function is read, before any function.
+- Generation is a stack. Functions defined in the source are pushed when
+  read; an inline function is pushed when a generated function first names
+  it, so it comes out right behind that function (the HudResSet holder's
+  destructor behind the constructor, ResTrio's destructor and TextManager's
+  constructor behind the HudResSet constructor).
+- PtrHolder's destructor is the last function generated and is expanded in
+  the class destructor: it is a plain (not inline) function read before
+  every other function, in a file of its own (its .text is the unit's
+  last), and the unit inlines automatically. clCSSceneAccolade.cpp calls
+  the same copy.
+- A function whose .text lies at the end of the main file's (ResTrio's
+  destructor) is an inline function defined in the main file.
+- `use_lmw_stmw` pragmas around single functions can be the unit's flag:
+  with the flag on for the whole unit the other functions did not change.
+  Worth testing in the other 84 units that carry these pragmas.
+- Left: `#pragma auto_inline off` around clCSResultChallenge_TickHud.
+  Update calls it and automatic inlining expands it (1280 bytes instead of
+  1244). Tried without effect: a local, two inline helpers, an early
+  return, a switch (changes the code). With `-inline deferred,noauto`
+  everything else is right but PtrHolder's destructor is not expanded
+  (class destructor 368 instead of 456); declared `inline` it is expanded
+  but generated behind the constructor instead of last, also when an
+  inline function uses it before its definition. Explicit instantiation of
+  a template holder does not move its destructor either.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

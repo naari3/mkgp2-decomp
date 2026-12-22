@@ -49,7 +49,7 @@ void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
 void PCBComm_SetEntryPressed(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
-void PlayStats_IncSinglePlayJoin(void);
+void PlayStats_IncPlayCount(void);
 void FlowPanel_Draw(FlowPanel *p);
 void FlowPanel_Update(FlowPanel *p, int pressed);
 void FlowPanel_Destroy(FlowPanel *p, short flag);

@@ -35,7 +35,7 @@ void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
 unsigned char CreditMgr_AcceptorIsAbsent(void);
 unsigned char CreditMgr_TryConfirmPlay(int slot);
-void PlayStats_IncSinglePlayJoin(void);
+void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
 void PlaySoundDSP(int id);
 void FlowTimer_Set(float v);
@@ -91,7 +91,7 @@ int clFlowFigureBT::Step() {
         unsigned char ok = 0;
         if (CreditMgr_AcceptorIsAbsent()) {
             ok = 1;
-            PlayStats_IncSinglePlayJoin();
+            PlayStats_IncPlayCount();
             PlayStats_BeginPlaySession();
         } else if (CreditMgr_TryConfirmPlay(0)) {
             ok = 1;

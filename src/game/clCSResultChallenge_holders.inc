@@ -1,6 +1,3 @@
-/* Included by clCSResultChallenge.cpp (-sym on): the last .text of the
- * unit. The inline holder destructor is generated right after the
- * clCSResultChallenge constructor that needs it, PtrHolder's last. */
-inline HudResHolder::~HudResHolder() throw() { delete p; }
-
+/* Included by clCSResultChallenge.cpp: the one definition of the model
+ * holder's destructor (clCSSceneAccolade.cpp calls it too). */
 PtrHolder::~PtrHolder() throw() { delete p; }

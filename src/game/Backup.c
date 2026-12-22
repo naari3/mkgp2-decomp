@@ -398,7 +398,7 @@ int Backup_ClearBookkeeping(void)
     if (g_backupBusy != 0) {
         return 0;
     }
-    memset(g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
+    memset(&g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
     PlayStats_Clear();
     OperationClockState_CommitDelta(&g_operationClock);
     OperationClockState_Reset(&g_operationClock);
@@ -463,7 +463,7 @@ void Backup_ClearAll(void)
     Backup_LoadFromMemoryOrInit();
     Backup_ClearHiScores();
     if (g_backupAvailable != 0 && g_backupBusy == 0) {
-        memset(g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
+        memset(&g_backupData.d.stats, 0, sizeof(g_backupData.d.stats));
         PlayStats_Clear();
         OperationClockState_CommitDelta(&g_operationClock);
         OperationClockState_Reset(&g_operationClock);
@@ -483,7 +483,7 @@ void OperationClock_Commit(void) {
 }
 
 unsigned int OperationClock_GetLifetimeSeconds(void) {
-    unsigned int seconds = ((PlayStats *)g_backupData.d.stats)->totalPlaySeconds;
+    unsigned int seconds = g_backupData.d.stats.totalPlaySeconds;
     OperationClockState_RefreshCurrent(&g_operationClock);
     seconds += g_operationClock.currentSeconds;
     if (seconds > 99999999U) seconds = 99999999U;

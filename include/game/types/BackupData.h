@@ -4,6 +4,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/HiScoreName.h"
 #include "game/types/OSCalendarTime.h"
+#include "game/types/PlayStats.h"
 
 /* Opening hours for one weekday (ServiceMode_UpdateScheduleGate). */
 typedef struct BackupScheduleSlot {
@@ -64,7 +65,7 @@ typedef struct BackupData {
     /* 0x26C */ int printCount; /* cards written since the last cleaning, capped at 200; the boot printer check asks for cleaning at 100 */
     /* 0x270 */ unsigned char receiptTest; /* set when the printer cleaning or reset failed; boot turns the receipt test back on (g_cardReceiptTestFlag) */
     unsigned char pad271[3];
-    /* 0x274 */ unsigned char stats[0x26C]; /* PlayStats block (PlayStats_CopyStatsBlock) */
+    /* 0x274 */ PlayStats stats; /* g_playStats as last saved (PlayStats_CopyStatsBlock) */
     /* 0x4E0 */ HiScoreName names[2][9][2][2][10];
     /* 0x31E0 */ float times[2][9][2][2][50];
 } BackupData;
