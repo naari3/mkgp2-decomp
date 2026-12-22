@@ -136,12 +136,7 @@ extern void GXInitTexObjLOD(GXTexObj *obj, unsigned int minFilt, unsigned int ma
 
 #include "game/types/TEXHeader.h"
 
-typedef struct CLUTHeader {
-    unsigned short numEntries;
-    unsigned char pad[2];
-    unsigned int format;
-    void *data;
-} CLUTHeader;
+#include "game/types/CLUTHeader.h"
 
 #include "game/types/TEXDescriptor.h"
 
