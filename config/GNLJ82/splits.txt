@@ -3102,9 +3102,6 @@ game/clSpriteViewer.cpp:
 game/autodata/sdata2_806DA080.c:
 	.sdata2     start:0x806DA080 end:0x806DA200
 
-game/autodata/data_8049B608.c:
-	.data       start:0x8049B608 end:0x8049BB30
-
 game/PlayerData_FromLegacyCard.cpp:
 	extab       start:0x800152BC end:0x800152C4
 	extabindex  start:0x80028094 end:0x800280A0
@@ -3128,10 +3125,8 @@ game/PlayerData.c:
 	extab       start:0x80015314 end:0x80015334
 	extabindex  start:0x80028100 end:0x80028130
 	.text       start:0x801D67F4 end:0x801D7920
-	.rodata     start:0x8039D8C0 end:0x8039D9A4
-
-game/autodata/rodata_8039D9A4.c:
-	.rodata     start:0x8039D9A4 end:0x8039E508
+	.rodata     start:0x8039D8C0 end:0x8039E508
+	.data       start:0x8049B608 end:0x8049BB30
 
 game/clFlowKart_Init.c:
 	extab       start:0x80015334 end:0x80015474

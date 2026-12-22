@@ -1,3 +1,4 @@
+#include "game/types/text_word.h"
 /* ---- PlayerData_SetMissGp.c ---- */
 void PlayerData_SetMissGp(char *self) {
     if (*(unsigned char *)(self + 0x19A) == 0) {
@@ -215,6 +216,587 @@ const char data_8049B530_rodata_8039D968[12] = "わるいーじ";
 const char data_8049B530_rodata_8039D974[12] = "ｗａｌｕ";
 const char data_8049B530_rodata_8039D980[12] = "まめっち";
 const char data_8049B530_rodata_8039D98C[24] = "ｍａｍｅ";
+/* The card field tags and the result tags of the card layout, the rest of
+ * the unit's .rodata (from autodata/rodata_8039D9A4.c). Several are read by
+ * nothing; force_active keeps them, as the original link did. */
+#pragma force_active on
+const char lbl_8039D9A4[] = "APP-CODE";
+const char lbl_8039D9B0[] = "CHECKSUM";
+const char lbl_8039D9BC[] = "CAMERA-TAG";
+const char lbl_8039D9C8[] = "LAST_CHARA_TAG";
+const char lbl_8039D9D8[] = "LAST_KART_TAG";
+const char lbl_8039D9E8[] = "TITLE-PARAM";
+const char lbl_8039D9F4[] = "GET-ITEM-LIST";
+const char lbl_8039DA04[] = "LAST-GET-ITEM";
+const char lbl_8039DA14[] = "COIN_MILAGE_TAG";
+const char lbl_8039DA24[] = "ITEMPACK-1";
+const char lbl_8039DA30[] = "RESULT-GP-50-MR";
+const char lbl_8039DA40[] = "RESULT-GP-50-DK";
+const char lbl_8039DA50[] = "RESULT-GP-50-WC";
+const char lbl_8039DA60[] = "RESULT-GP-50-PC";
+const char lbl_8039DA70[] = "RESULT-GP-50-KP";
+const char lbl_8039DA80[] = "RESULT-GP-50-RB";
+const char lbl_8039DA90[] = "RESULT-GP-50-YI";
+const char lbl_8039DAA0[] = "RESULT-GP-50-DN";
+const char lbl_8039DAB0[] = "RESULT-GP-100-MR";
+const char lbl_8039DAC4[] = "RESULT-GP-100-DK";
+const char lbl_8039DAD8[] = "RESULT-GP-100-WC";
+const char lbl_8039DAEC[] = "RESULT-GP-100-PC";
+const char lbl_8039DB00[] = "RESULT-GP-100-KP";
+const char lbl_8039DB14[] = "RESULT-GP-100-RB";
+const char lbl_8039DB28[] = "RESULT-GP-100-YI";
+const char lbl_8039DB3C[] = "RESULT-GP-100-DN";
+const char lbl_8039DB50[] = "RESULT-GP-150-MR";
+const char lbl_8039DB64[] = "RESULT-GP-150-DK";
+const char lbl_8039DB78[] = "RESULT-GP-150-WC";
+const char lbl_8039DB8C[] = "RESULT-GP-150-PC";
+const char lbl_8039DBA0[] = "RESULT-GP-150-KP";
+const char lbl_8039DBB4[] = "RESULT-GP-150-RB";
+const char lbl_8039DBC8[] = "RESULT-GP-150-YI";
+const char lbl_8039DBDC[] = "RESULT-GP-150-DN";
+const char lbl_8039DBF0[] = "GHOST-MR";
+const char lbl_8039DBFC[] = "GHOST-DK";
+const char lbl_8039DC08[] = "GHOST-WC";
+const char lbl_8039DC14[] = "GHOST-PC";
+const char lbl_8039DC20[] = "GHOST-KP";
+const char lbl_8039DC2C[] = "GHOST-RB";
+const char lbl_8039DC38[] = "GHOST-YI";
+const char lbl_8039DC44[] = "GHOST-DN";
+const char lbl_8039DC50[] = "WIN-GHOST-MR";
+const char lbl_8039DC60[] = "WIN-GHOST-DK";
+const char lbl_8039DC70[] = "WIN-GHOST-WC";
+const char lbl_8039DC80[] = "WIN-GHOST-PC";
+const char lbl_8039DC90[] = "WIN-GHOST-KP";
+const char lbl_8039DCA0[] = "WIN-GHOST-RB";
+const char lbl_8039DCB0[] = "WIN-GHOST-YI";
+const char lbl_8039DCC0[] = "WIN-GHOST-DN";
+const char lbl_8039DCD0[] = "PLAYCOUNT-TAG";
+const char lbl_8039DCE0[] = "TA-RECORD-TA";
+const char lbl_8039DCF0[] = "TA-RECORD-STG";
+const char lbl_8039DD00[] = "TA-RECORD-CRS";
+const char lbl_8039DD10[] = "TA-RECORD-DIR";
+const char lbl_8039DD20[] = "TITLE-PARAM2";
+const char lbl_8039DD30[] = "TA-RECORD-CLASS";
+const char lbl_8039DD40[] = "TA-RECORD-CHARA";
+const char lbl_8039DD50[] = "TA-RECORD-KART";
+const char lbl_8039DD60[] = "LAST-CLEAR-CUP-CLASS-TAG";
+const char lbl_8039DD7C[] = "LAST-CLEAR-CUP-URA-TAG";
+const char lbl_8039DD94[] = "LIVE-TAG";
+const char lbl_8039DDA0[] = "RANKIN-TAG";
+const char lbl_8039DDAC[] = "RESULT-GP-MR";
+const char lbl_8039DDBC[] = "RESULT-GP-DK";
+const char lbl_8039DDCC[] = "RESULT-GP-WC";
+const char lbl_8039DDDC[] = "RESULT-GP-PC";
+const char lbl_8039DDEC[] = "RESULT-GP-KP";
+const char lbl_8039DDFC[] = "RESULT-GP-RB";
+void *const lbl_8039DE0C[22] = {
+    (void *)&lbl_8039DDAC,
+    (void *)&lbl_8039DDBC,
+    (void *)&lbl_8039DDCC,
+    (void *)&lbl_8039DDDC,
+    (void *)&lbl_8039DDEC,
+    (void *)&lbl_8039DDFC,
+    (void *)&lbl_8039DBF0,
+    (void *)&lbl_8039DBFC,
+    (void *)&lbl_8039DC08,
+    (void *)&lbl_8039DC14,
+    (void *)&lbl_8039DC20,
+    (void *)&lbl_8039DC2C,
+    (void *)&lbl_8039DC38,
+    (void *)&lbl_8039DC44,
+    (void *)&lbl_8039DC50,
+    (void *)&lbl_8039DC60,
+    (void *)&lbl_8039DC70,
+    (void *)&lbl_8039DC80,
+    (void *)&lbl_8039DC90,
+    (void *)&lbl_8039DCA0,
+    (void *)&lbl_8039DCB0,
+    (void *)&lbl_8039DCC0
+};
+const char lbl_8039DE64[] = "ITEMPACK-2";
+const char lbl_8039DE70[] = "RESULT-CG-MR";
+const char lbl_8039DE80[] = "RESULT-CG-DK";
+const char lbl_8039DE90[] = "RESULT-CG-WC";
+const char lbl_8039DEA0[] = "RESULT-CG-PC";
+const char lbl_8039DEB0[] = "RESULT-CG-KP";
+const char lbl_8039DEC0[] = "RESULT-CG-RB";
+void *const lbl_8039DED0[6] = {
+    (void *)&lbl_8039DE70,
+    (void *)&lbl_8039DE80,
+    (void *)&lbl_8039DE90,
+    (void *)&lbl_8039DEA0,
+    (void *)&lbl_8039DEB0,
+    (void *)&lbl_8039DEC0
+};
+const char lbl_8039DEE8[] = "BATTLE-WIN-MR-TAG";
+const char lbl_8039DEFC[] = "BATTLE-LOSE-MR-TAG";
+const char lbl_8039DF10[] = "BATTLE-WIN-DK-TAG";
+const char lbl_8039DF24[] = "BATTLE-LOSE-DK-TAG";
+const char lbl_8039DF38[] = "BATTLE-WIN-WC-TAG";
+const char lbl_8039DF4C[] = "BATTLE-LOSE-WC-TAG";
+const char lbl_8039DF60[] = "BATTLE-WIN-PC-TAG";
+const char lbl_8039DF74[] = "BATTLE-LOSE-PC-TAG";
+const char lbl_8039DF88[] = "BATTLE-WIN-KP-TAG";
+const char lbl_8039DF9C[] = "BATTLE-LOSE-KP-TAG";
+const char lbl_8039DFB0[] = "BATTLE-WIN-RB-TAG";
+const char lbl_8039DFC4[] = "BATTLE-LOSE-RB-TAG";
+void *const lbl_8039DFD8[36] = {
+    (void *)&lbl_8039DEE8,
+    (void *)&lbl_8039DEFC,
+    (void *)&lbl_8039DF10,
+    (void *)&lbl_8039DF24,
+    (void *)&lbl_8039DF38,
+    (void *)&lbl_8039DF4C,
+    (void *)&lbl_8039DF60,
+    (void *)&lbl_8039DF74,
+    (void *)&lbl_8039DF88,
+    (void *)&lbl_8039DF9C,
+    (void *)&lbl_8039DFB0,
+    (void *)&lbl_8039DFC4,
+    (void *)&lbl_8039DA30,
+    (void *)&lbl_8039DA40,
+    (void *)&lbl_8039DA50,
+    (void *)&lbl_8039DA60,
+    (void *)&lbl_8039DA70,
+    (void *)&lbl_8039DA80,
+    (void *)&lbl_8039DA90,
+    (void *)&lbl_8039DAA0,
+    (void *)&lbl_8039DAB0,
+    (void *)&lbl_8039DAC4,
+    (void *)&lbl_8039DAD8,
+    (void *)&lbl_8039DAEC,
+    (void *)&lbl_8039DB00,
+    (void *)&lbl_8039DB14,
+    (void *)&lbl_8039DB28,
+    (void *)&lbl_8039DB3C,
+    (void *)&lbl_8039DB50,
+    (void *)&lbl_8039DB64,
+    (void *)&lbl_8039DB78,
+    (void *)&lbl_8039DB8C,
+    (void *)&lbl_8039DBA0,
+    (void *)&lbl_8039DBB4,
+    (void *)&lbl_8039DBC8,
+    (void *)&lbl_8039DBDC
+};
+const char lbl_8039E068[] = "bad name string\n";
+const char lbl_8039E07C[] = "checksum calc %d backup %d\n";
+const char lbl_8039E098[] = "check sum error\n";
+const char lbl_8039E0AC[] = "app code ";
+const char lbl_8039E0B8[] = "version %d\n";
+const char lbl_8039E0C4[] = "******** card unpack **********\n";
+const char lbl_8039E0E8[] = "memory null\n";
+const char lbl_8039E0F8[] = "_gamecard.unpack is failed\n";
+const char lbl_8039E114[] = "convertR2 is failed\n";
+const char lbl_8039E12C[] = "convert!!\n";
+const char lbl_8039E138[] = "no card data\n";
+const char lbl_8039E148[] = "card memory %d(byte) %d(bit) remain %d(bit)\n";
+const char lbl_8039E178[] = "******** card pack **********\n";
+const char lbl_8039E198[] = "card memory %d(byte) %d(bit)\n";
+const char lbl_8039E1B8[] = "over card memory %d\n";
+const char lbl_8039E1D0[] = "name           : ";
+const char lbl_8039E1E4[] = "volume         : %d\n";
+const char lbl_8039E1FC[] = "wins           : %d\n";
+const char lbl_8039E214[] = "lose           : %d\n";
+const char lbl_8039E22C[] = "ta_record      : %d\n";
+const char lbl_8039E244[] = "ta_recStg      : %d\n";
+const char lbl_8039E25C[] = "ta_recCrs      : %d\n";
+const char lbl_8039E274[] = "ta_recDir      : %d\n";
+const char lbl_8039E28C[] = "ta_recClass    : %d\n";
+const char lbl_8039E2A4[] = "ta_recChara    : %d\n";
+const char lbl_8039E2BC[] = "ta_recKart     : %d\n";
+const char lbl_8039E2D4[] = "play_count     : %d\n";
+const char lbl_8039E2EC[] = "used           : %d\n";
+const char lbl_8039E304[] = "update         : %d\n";
+const char lbl_8039E31C[] = "miss_gp        : %d\n";
+const char lbl_8039E334[] = "title_id       : %d\n";
+const char lbl_8039E34C[] = "title_param    : %d\n";
+const char lbl_8039E364[] = "title_name     : %d\n";
+const char lbl_8039E37C[] = "chara          : %d\n";
+const char lbl_8039E394[] = "kart           : %d\n";
+const char lbl_8039E3AC[] = "camera_use     : %d\n";
+const char lbl_8039E3C4[] = "in_flag        : %d\n";
+const char lbl_8039E3DC[] = "location       : %d\n";
+const char lbl_8039E3F4[] = "coin_milage    : %d\n";
+const char lbl_8039E40C[] = "last_get_item  : %d\n";
+const char lbl_8039E424[] = "itempack       : %d, %d, %d\n";
+const char lbl_8039E444[] = "所持アイテム数 : %d\n";
+const char lbl_8039E45C[] = "保存アイテム数 : %d\n";
+const char lbl_8039E474[] = "results(stage%02d) : %d, %d, %d\n";
+const char lbl_8039E498[] = "ghost[%d][%02d] - win : %d - %d\n";
+const char lbl_8039E4BC[] = "MilageMax!! - game/card2.cpp %d\n";
+const char lbl_8039E4E0[] = "GetMilageItem: %d - game/card2.cpp %d\n";
+
+/* .data 0x8049B608..0x8049BB30: the default player names and the card field
+ * layout PlayerDataCard.cpp reads. The tags of 8 bytes or less live in .sdata2
+ * just before PlayerDataCard's pool (autodata/sdata2_806DA080.c); the tables
+ * may belong to one unit with PlayerDataCard.cpp, but PlayerData_AllCupsCleared3rd
+ * between them is built with another compiler. */
+extern char lbl_806CFE88[];
+extern char __RTTI__Q214nsFlowBtPlease13clPlayerPlate[];
+extern char lbl_806CFE98[];
+extern char __RTTI__13clFlashViewer[];
+extern char lbl_806CFEAC[];
+extern char __RTTI__14clSpriteViewer[];
+extern char data_8049B530_data_806CFEC0[];
+extern char __RTTI__10clFlowKart[];
+extern char lbl_806CFED8[];
+extern char __RTTI__12clFlowFigure[];
+extern char __RTTI__12clAdjustment[];
+extern char lbl_806DA080[];
+extern char lbl_806DA088[];
+extern char lbl_806DA090[];
+extern char lbl_806DA098[];
+extern char lbl_806DA0A0[];
+extern char lbl_806DA0A8[];
+extern char lbl_806DA0B0[];
+extern char lbl_806DA0B8[];
+extern char lbl_806DA0C0[];
+extern char lbl_806DA0C8[];
+extern char lbl_806DA0D0[];
+extern char lbl_806DA0D8[];
+extern char lbl_806DA0E0[];
+extern char lbl_806DA0E8[];
+extern char lbl_806DA0F0[];
+extern char lbl_806DA0F8[];
+extern char lbl_806DA100[];
+extern char lbl_806DA108[];
+const char *g_defaultPlayerNames[13][2] = {
+    (char *)&lbl_806DA080,
+    (char *)&data_8049B530_rodata_8039D8C0,
+    (char *)&lbl_806DA088,
+    (char *)&data_8049B530_rodata_8039D8CC,
+    (char *)&lbl_806DA090,
+    (char *)&data_8049B530_rodata_8039D8D8,
+    (char *)&lbl_806DA098,
+    (char *)&data_8049B530_rodata_8039D8E4,
+    (char *)&lbl_806DA0A0,
+    (char *)&data_8049B530_rodata_8039D8F0,
+    (char *)&data_8049B530_rodata_8039D8FC,
+    (char *)&data_8049B530_rodata_8039D908,
+    (char *)&data_8049B530_rodata_8039D914,
+    (char *)&lbl_806DA0A8,
+    (char *)&data_8049B530_rodata_8039D920,
+    (char *)&data_8049B530_rodata_8039D92C,
+    (char *)&data_8049B530_rodata_8039D938,
+    (char *)&lbl_806DA0B0,
+    (char *)&data_8049B530_rodata_8039D944,
+    (char *)&data_8049B530_rodata_8039D950,
+    (char *)&data_8049B530_rodata_8039D95C,
+    (char *)&lbl_806DA0B8,
+    (char *)&data_8049B530_rodata_8039D968,
+    (char *)&data_8049B530_rodata_8039D974,
+    (char *)&data_8049B530_rodata_8039D980,
+    (char *)&data_8049B530_rodata_8039D98C
+};
+void *g_cardVersionBitFields[12] = {
+    (void *)&lbl_8039D9A4,
+    (void *)0x8,
+    (void *)0x3,
+    0,
+    (void *)&lbl_8039D9B0,
+    (void *)0x8,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0C0,
+    (void *)0x3,
+    (void *)0x1,
+    0
+};
+void *g_cardFieldLayout[292] = {
+    (void *)&lbl_8039D9A4,
+    (void *)0x8,
+    (void *)0x3,
+    0,
+    (void *)&lbl_8039D9B0,
+    (void *)0x8,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0C0,
+    (void *)0x3,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0C8,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039D9BC,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0D0,
+    (void *)0x6,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0D8,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0E0,
+    (void *)0x8,
+    (void *)0x5,
+    0,
+    (void *)&lbl_8039D9C8,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039D9D8,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0E8,
+    (void *)0xA,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039D9E8,
+    (void *)0x3,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0F0,
+    (void *)0x3,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA0F8,
+    (void *)0xA,
+    (void *)0x1,
+    0,
+    (void *)&lbl_806DA100,
+    (void *)0xA,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039D9F4,
+    (void *)0x1,
+    (void *)0x69,
+    0,
+    (void *)&lbl_8039DA04,
+    (void *)0x7,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DA14,
+    (void *)0x11,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DA24,
+    (void *)0x7,
+    (void *)0x3,
+    0,
+    (void *)&lbl_8039DA30,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DA40,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DA50,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DA60,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DA70,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DA80,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DA90,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DAA0,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DAB0,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DAC4,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DAD8,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DAEC,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DB00,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DB14,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DB28,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DB3C,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DB50,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DB64,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DB78,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DB8C,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DBA0,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DBB4,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DBC8,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DBDC,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DBF0,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DBFC,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC08,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC14,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC20,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC2C,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC38,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC44,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC50,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC60,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC70,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC80,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DC90,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DCA0,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DCB0,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_8039DCC0,
+    (void *)0x1,
+    (void *)0x4,
+    0,
+    (void *)&lbl_806DA108,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DCD0,
+    (void *)0x6,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DCE0,
+    (void *)0x13,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DCF0,
+    (void *)0x3,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD00,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD10,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD20,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD30,
+    (void *)0x2,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD40,
+    (void *)0x4,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD50,
+    (void *)0x2,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD60,
+    (void *)0x2,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD7C,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DD94,
+    (void *)0x1,
+    (void *)0x1,
+    0,
+    (void *)&lbl_8039DDA0,
+    (void *)0x1,
+    (void *)0x5,
+    0
+};
+#pragma force_active reset
 extern int isJapanese(void);
 extern char *strcpy(char *, const char *);
 extern int rand(void);
