@@ -3631,6 +3631,31 @@ where the source needs an object (KartMovement `*(const volatile float
   The target has the constructor's 320/240 between Update's 6 and its
   1.5/3, which no order of the five functions gives.
 
+
+## "Scaled index in the result register" fakematches: amnet, clCSSceneCourceAdj, amcoin (2026-12-22)
+
+Three markers are one shape: the target computes `index * size` into the
+register that becomes the element pointer and adds the table base from a
+scratch (`addi r3, base; mulli r8, idx, 48; add r8, r3, r8`). Every pointer
+form canonicalises to the other colouring (base in the result register).
+Tried on amnet.c TracePacket, 24 lines off each time, all identical:
+`&g_amNetTrace[n & 7]`, `(n & 7) + g_amNetTrace`, `n % 8`, `t = table; t +=
+n & 7`, a named index local, the table inside a struct (`->e[n & 7]`), a
+pointer to array of 8, and `(u8 *)table + (n & 7) * sizeof`. Indexing the
+global directly in every statement (no pointer local) is 74 off. Only the
+integer sum `i = idx * size; i += (u32)table` matches, so the original
+probably did the arithmetic on integers itself (an offset kept as a number,
+or a macro); nothing in the three units shows which.
+
+- bitpack_init (src/util/bitpack.c), same day: six `self->schema[i]` loop
+  forms (for/while, entry pointer local, a second counter `n` for the
+  index) are all 24 lines off by register numbers only: the compiler's own
+  induction variable takes r4, the dead `schema` parameter's register,
+  while the target has the byte offset in r8 next to `bits` and `i`. A
+  register above the parameters means a user variable set before the
+  parameter stores, so the byte offset was a variable of the original; the
+  marked form may simply be how it was written.
+
 ## Lane 1 naming pass, 12-22: renames table and header pitfalls
 
 - `tools/extab_user_renames.json` still maps some real source names onto
