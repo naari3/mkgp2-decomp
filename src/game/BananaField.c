@@ -101,7 +101,6 @@ const Vec g_bananaKartHalfExtents[13] = {
     { 10.0f, 10.0f, 6.0f }, { 9.0f, 10.0f, 6.0f }, { 10.0f, 10.0f, 6.0f },
     { 10.0f, 10.0f, 6.0f },
 };
-const char kBananaFieldModelName[] = "it_a_01_banana.dat";
 }
 
 struct SpawnEntry {
@@ -187,7 +186,7 @@ BananaField::BananaField(int course) {
     items = 0;
     count = 0;
     hit = 0;
-    model = new clNormal3D(kBananaFieldModelName, 1);
+    model = new clNormal3D("it_a_01_banana.dat", 1);
     Object_SetJObjScaleXYZ(model, 2.5f, 2.5f, 2.5f);
     Object_SetJObjRotationY(model, 3.141592f);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
