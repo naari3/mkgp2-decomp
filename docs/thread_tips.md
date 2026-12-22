@@ -3057,6 +3057,11 @@ sits in front of the first function's own constants is a dropped function.
   1.0/0.0165 there; not landed. Stale build/GNLJ82/asm/game/*.s of
   removed units (anon_801D286C, ranking_display, GpPleaseInit, ...) made
   own_pool --list call these pools shared: delete them first.
+  clFlowEntryBT (0x806DACA8, not landed): 320, 240, 1.0 sit between Draw's
+  6.0 and Update's literals although .text is Step, Draw, Update, dtor,
+  ctor and the ctor's Sprite(…, 320, 240, 1, 1, 0, 1) would bring 0.0
+  along; another dropped routine, left alone (11 labels are not worth a
+  FAKEMATCH).
 - Sci2Card.cpp owns its .sdata2 (0x806D2EB8..F8): the singleton pointer
   first, then the two doubles Sci2Port's inline constructor turns into
   bytes at run time (lfd + fctiwz), then "NONE".."Disable" as literals.
