@@ -4733,14 +4733,13 @@ same shape in a unit compiled by the same compiler that matches naturally.
   objects, which the tool does not handle.
 - CardSave_Tick_CaptureAndStart: `g_backupData.captured = 1;
   g_backupData.player = g_playerData;` with the real types does not match
-  (the hand fakematch stays).
-- CardSaveData_Parser's pool run (0x806D3440..0x806D34B0: VERSION, COUNTRY,
-  REMAIN, UPDATE, NAME, ..., MISS-GP, a two-pointer table to "ITEMPACK-1/2",
-  then "MKA", "%c", "\n") has the same tail as PlayerDataCard's
-  (0x806DA0C0..0x806DA120), and its ITEMPACK strings at 0x80317150 sit in
-  CardSaveData_Parser's .rodata but CardUnpackLegacy's tables point at them.
-  The legacy card code is probably one TU (CardSaveData_Parser +
-  CardUnpackLegacy) shaped like the current one (PlayerDataCard + PlayerData).
+  (the hand fakematch stays). Retried 12-22 after the card TU merges: the
+  snapshot as six struct members 311 lines off, as six bases (the
+  CardReadPlayer shape) 407, the nested members without operator= 279.
+- CardSaveData_Parser's .sdata2 (0x806D3440..0x806D34B0: VERSION, COUNTRY,
+  REMAIN, UPDATE, NAME, ..., MISS-GP, the two-pointer ITEMPACK list, "MKA",
+  "%c", "\n") is its -rostr short strings and small const objects; it has
+  the same tail as PlayerDataCard's (0x806DA0C0..0x806DA120).
 - BattleContinueScene own_pool (12-22): compiled `1000 .5 .6 0 | 640 480 320
   240 1 | 232 213 217 426 346 454 | 400 450 193 244`, target `640 480 320
   240 1 | 244 450 400 | 1000 .5 .6 0 | 232 213 217 426 346 454 193`. The
