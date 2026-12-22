@@ -6,17 +6,6 @@ extern "C" {
 #include "game/types/Remap.h"
 #include "game/types/BackupData.h"
 
-typedef struct SpriteView {
-    int pad_00;
-    int style;
-    int pad_08;
-    float x, y;          /* 0x0C */
-    float sx, sy;        /* 0x14 */
-    char pad1C[0x24 - 0x1C];
-    int resourceId;      /* 0x24: cleared with the handle */
-    void *resource;      /* 0x28: released through SpriteAnimData_Free */
-    char pad2C[0x30 - 0x2C];
-} SpriteView;
 
 #include "game/types/ResCtrl.h"
 
@@ -176,7 +165,7 @@ void Sprite_SetupAnim(SpriteAnim *s, int id, unsigned char preload, short *param
 int SpriteAnim_Release(SpriteAnim *s);
 int SpriteAnim_Preload(SpriteAnim *s);
 int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params);
-void *Sprite_Destroy(SpriteView *self, short deleteFlag);
+void *Sprite_Destroy(Sprite *self, short deleteFlag);
 SpriteAnim *Sprite_CreateWithParams(SpriteAnim *s, int id, unsigned char flag, float c0, float c1, float c2, float c3, float c4, float c5);
 SpriteAnim *SpriteAnim_Create(SpriteAnim *s, int id, unsigned char flag, float x, float y);
 SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, short *params);
@@ -307,7 +296,7 @@ static inline void SpriteAnim_DrawResources(SpriteAnim *s, SpriteAnimFrame *draw
     int first = draw->resource;
     int j;
     for (j = 0; j < n; j++) {
-        SprSlot_Create(s->data->params[first + j], (void *)s->mode, rr, gg, bb);
+        SprSlot_Create(s->data->params[first + j], (void *)s->layer, rr, gg, bb);
         SprSlot_SetUV(composed);
         SprSlot_SetColor(cr, cg, cb, newAlpha);
         SprSlot_SetColorOffset(rr, gg, bb, aa);
@@ -407,7 +396,7 @@ int SpriteAnim_IsPlaying(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
-    if (s->flag == 0 && s->time >= s->data->length) {
+    if (s->loop == 0 && s->time >= s->data->length) {
         return 0;
     }
     return 1;
@@ -450,14 +439,14 @@ unsigned char SpriteAnim_IsLooping(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
-    return s->flag;
+    return s->loop;
 }
 
 int SpriteAnim_SetFlag(SpriteAnim *s, unsigned char flag) {
     if (s->data == 0) {
         return 0;
     }
-    s->flag = flag;
+    s->loop = flag;
     return 1;
 }
 
@@ -469,7 +458,7 @@ unsigned char SpriteAnim_Sample(SpriteAnim *s, int wanted, SpriteAnimSample *out
         return 0;
     }
     return SpriteAnim_SampleTree(s, s->data->frames, 0, 0, 0, 0, wanted, out,
-                       s->c[0], s->c[1], s->c[2], s->c[3], s->c[4], s->c[5]);
+                       s->x, s->y, s->scaleX, s->scaleY, s->rot, s->alpha);
 }
 
 static inline void SpriteAnim_Rotate(float *matrix, float angle) {
@@ -497,13 +486,13 @@ int SpriteAnim_Draw(SpriteAnim *s) {
     }
     matrix[0] = 1.0f; matrix[1] = 0.0f; matrix[2] = 0.0f;
     matrix[3] = 0.0f; matrix[4] = 1.0f; matrix[5] = 0.0f;
-    x = s->c[0];
+    x = s->x;
     transform[0] = 1.0f; transform[1] = 0.0f; transform[2] = x;
-    transform[3] = 0.0f; transform[4] = 1.0f; transform[5] = s->c[1];
+    transform[3] = 0.0f; transform[4] = 1.0f; transform[5] = s->y;
     SpriteAnim_Concat(matrix, matrix, transform);
-    SpriteAnim_Rotate(matrix, s->c[4]);
-    SpriteAnim_Scale(matrix, s->c[2], s->c[3]);
-    SpriteAnim_DrawFrames(s, s->data->frames, matrix, 0, 0, 0, 0, s->c[5]);
+    SpriteAnim_Rotate(matrix, s->rot);
+    SpriteAnim_Scale(matrix, s->scaleX, s->scaleY);
+    SpriteAnim_DrawFrames(s, s->data->frames, matrix, 0, 0, 0, 0, s->alpha);
     return 1;
 }
 
@@ -511,7 +500,7 @@ int SpriteAnim_IsPlaying2(SpriteAnim *s) {
     if (s->data == 0) {
         return 0;
     }
-    if (s->flag == 0 && s->time >= s->data->length) {
+    if (s->loop == 0 && s->time >= s->data->length) {
         return 0;
     }
     return 1;
@@ -521,7 +510,7 @@ int Sprite_AdvanceAnim(SpriteAnim *s, float dt) {
     if (s->data == 0) {
         return 0;
     }
-    if (s->flag == 0) {
+    if (s->loop == 0) {
         if (s->time >= s->data->length) {
             s->time = s->data->length;
             return 0;
@@ -595,7 +584,7 @@ void Sprite_SetupAnim(SpriteAnim *s, int id, unsigned char preload, short *param
             s->data = SpriteAnimData_Load(s->name, preload, params);
             if (s->data != 0) {
                 s->time = 0.0f;
-                s->flag = 0;
+                s->loop = 0;
             }
         }
     }
@@ -636,7 +625,7 @@ int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params)
         return 0;
     }
     s->time = 0.0f;
-    s->flag = 0;
+    s->loop = 0;
     return 1;
 }
 
@@ -694,14 +683,14 @@ int g_sprSlotCount;
 int g_spriteAnimDataRefCount;
 extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
-void *Sprite_Destroy(SpriteView *self, short deleteFlag) {
+void *Sprite_Destroy(Sprite *self, short deleteFlag) {
     void *handle;
     if (self != 0) {
-        handle = self->resource;
+        handle = self->data;
         if (handle != 0) {
             SpriteAnimData_Free((SpriteAnimData *)handle);
-            self->resource = 0;
-            self->resourceId = 0;
+            self->data = 0;
+            self->name = 0;
         }
         g_liveSpriteCount = g_liveSpriteCount - 1;
         if (deleteFlag > 0) {
@@ -728,7 +717,7 @@ static inline unsigned char LoadAnim(SpriteAnim *s, int id, unsigned char preloa
         return 0;
     }
     s->time = 0.0f;
-    s->flag = 0;
+    s->loop = 0;
     return 1;
 }
 
@@ -736,14 +725,14 @@ SpriteAnim *Sprite_CreateWithParams(SpriteAnim *s, int id, unsigned char flag, f
     s->name = 0;
     s->data = 0;
     if (LoadAnim(s, id, 1, 0)) {
-        s->c[0] = c0;
-        s->c[1] = c1;
-        s->c[2] = c2;
-        s->c[3] = c3;
-        s->c[4] = c4;
-        s->c[5] = c5;
-        s->flag = flag;
-        s->mode = 4;
+        s->x = c0;
+        s->y = c1;
+        s->scaleX = c2;
+        s->scaleY = c3;
+        s->rot = c4;
+        s->alpha = c5;
+        s->loop = flag;
+        s->layer = 4;
     }
     g_liveSpriteCount++;
     return s;
@@ -753,14 +742,14 @@ SpriteAnim *SpriteAnim_Create(SpriteAnim *s, int id, unsigned char flag, float x
     s->name = 0;
     s->data = 0;
     if (LoadAnim(s, id, 1, 0)) {
-        s->c[0] = x;
-        s->c[1] = y;
-        s->c[2] = 1.0f;
-        s->c[3] = 1.0f;
-        s->c[4] = 0.0f;
-        s->c[5] = 1.0f;
-        s->flag = flag;
-        s->mode = 4;
+        s->x = x;
+        s->y = y;
+        s->scaleX = 1.0f;
+        s->scaleY = 1.0f;
+        s->rot = 0.0f;
+        s->alpha = 1.0f;
+        s->loop = flag;
+        s->layer = 4;
     }
     g_liveSpriteCount++;
     return s;
@@ -770,13 +759,13 @@ SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, sh
     s->name = 0;
     s->data = 0;
     if (LoadAnim(s, id, preload, params)) {
-        s->c[0] = 0.0f;
-        s->c[1] = 0.0f;
-        s->c[2] = 1.0f;
-        s->c[3] = 1.0f;
-        s->c[4] = 0.0f;
-        s->c[5] = 1.0f;
-        s->mode = 4;
+        s->x = 0.0f;
+        s->y = 0.0f;
+        s->scaleX = 1.0f;
+        s->scaleY = 1.0f;
+        s->rot = 0.0f;
+        s->alpha = 1.0f;
+        s->layer = 4;
     }
     g_liveSpriteCount++;
     return s;
