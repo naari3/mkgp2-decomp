@@ -6252,7 +6252,7 @@ lbl_804EC54C	YesNoButton_vtable_804EC54C
 lbl_804EC6EC	specialItems
 lbl_804EC6FC	specialRows
 lbl_804EC70C	specialCols
-lbl_804EC71C	data_804EC754_data_804EC71C
+lbl_804EC71C	g_cardRewardLateRoundItems
 lbl_804EC754	data_804EC754_data_804EC754
 lbl_804EC7D4	CardSnapshot_ResolveCommonItems_data_804EC7D4
 lbl_804EC7E8	JobRunnerMode_data_804EC7E8
