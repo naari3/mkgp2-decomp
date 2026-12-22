@@ -143,6 +143,41 @@ const char lbl_8032A6FC[] = "muteki_muteki_p_joint";
 
 const char lbl_8032A714[] = "muteki_muteki_y_joint";
 
+/* .data: the curves and scales of the kart effects below, then the star
+ * aura joint names. */
+HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3] = {
+    { { 0.0f, 2.0f, 4.0f }, { 0.0f, 1.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 2.0f, 3.0f, 4.0f }, { 0.0f, 0.5f, 1.0f }, { 1.0f, 1.0f, 1.0f } },
+    { { 4.0f, 5.5f, 7.0f }, { 1.0f, 1.5f, 2.0f }, { 1.0f, 0.5f, 0.0f } }
+};
+FlameCurve EffectVfx29_30_Item4SubFlame_Tick_data_8041A224[2] = {
+    { { 0.0f, 1.0f, 10.0f, 22.0f, 29.0f }, { 100.0f, 150.0f, 120.0f, 80.0f, 0.0f } },
+    { { 0.0f, 5.0f, 10.0f, 40.0f, 54.0f }, { 60.0f, 80.0f, 100.0f, 50.0f, 30.0f } }
+};
+Vec EffectVfx10_KartTrail_Tick_data_8041A274 = { 1.0f, 0.6f, 1.0f };
+RayColors KartFx_BoostExhaustRayTick_data_8041A280[2] = {
+    { { { 0.5f, 1.5f, 0.5f }, { 0.0f, 0.0f, 1.0f } } },
+    { { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } } }
+};
+Vec DrawEffect_Cb_KartItemStatus_Bind0C_data_8041A2B0[11] = {
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+    { 0.9f, 0.9f, 0.9f },
+    { 1.2f, 1.2f, 1.2f },
+    { 1.1f, 1.1f, 1.1f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.2f, 1.2f, 1.2f },
+    { 1.0f, 1.0f, 1.0f },
+    { 1.0f, 1.0f, 1.0f },
+    { 0.9f, 0.9f, 0.9f }
+};
+const char *g_mutekiStarJointNames[3] = {
+    lbl_8032A6E4,
+    lbl_8032A6FC,
+    lbl_8032A714
+};
+
 typedef struct DrawEffectParamView {
     unsigned char pad000[0xCC];
     int target;                 /* 0x0CC */
@@ -232,7 +267,6 @@ extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
 extern CameraView g_drawEffectCamera;
 
-extern const char *g_mutekiStarJointNames[3];
 
 extern int Rand_RangeIntMax(int max);
 
@@ -264,7 +298,6 @@ extern void VfxSlot_SetUVScroll(void *slot, float u, float v);
 
 extern float KartCharacterParam_GetFxSizeFactor(void *driver);
 
-extern Vec DrawEffect_Cb_KartItemStatus_Bind0C_data_8041A2B0[11];
 
 extern int Rand_RangeInt(int lo, int hi);
 
@@ -543,7 +576,6 @@ extern int g_gameMode;
 
 extern int g_cupId;
 
-extern const Vec EffectVfx10_KartTrail_Tick_data_8041A274;
 
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 
@@ -559,7 +591,6 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 
 /* ---- KartFx_BoostExhaustRayTick (0x800BD1BC): boost exhaust ray ---- */
 
-extern RayColors KartFx_BoostExhaustRayTick_data_8041A280[2];
 
 signed char KartFx_BoostExhaustRayTick_bss_806D14B8;
 
@@ -729,7 +760,6 @@ extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #endif
 
-extern FlameCurve EffectVfx29_30_Item4SubFlame_Tick_data_8041A224[];
 
 /* A two-row window: the value row is five floats after the key row. */
 static inline void FlameCurve_Segment(float (*k)[5], float t, float *out)
@@ -984,7 +1014,6 @@ typedef struct HornBlastExt {
     float timer;
 } HornBlastExt;
 
-extern HornBlastCurve EffectVfx55_HornBlastTrio_Tick_data_8041A1B8[3];
 
 extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 

@@ -8,7 +8,40 @@
 extern "C" {
 #include "game/DrawEffectPool.h"
 
-extern void *g_drawEffectTypeCallbacks[];  /* DrawEffect callback table by type */
+/* The update callback of each DrawEffect type, read by the spawn functions. */
+void CelebPop17_SpawnAll();
+void CharaPop12_SpawnAll();
+void DrawEffect_Cb_KartFlatBurst_Spawner();
+void DrawEffect_Cb_KartHaloPlate_Init();
+void DrawEffect_Cb_KartRotatingSparkle_Tick();
+void DrawEffect_Cb_KartSparkleSpray_Spawner();
+void DrawEffect_Cb_KartTwoPlaneRing_Tick();
+void DrawEffect_Splatter_Update();
+void KartFootEffect_Spawn();
+void KartFx_MasterTick();
+void VfxBannerSequence_Tick();
+void VfxSpritePopup_TickType0();
+void VfxSpritePopup_TickType1();
+void *g_drawEffectTypeCallbacks[18] = {
+    0,
+    (void *)KartFx_MasterTick,
+    (void *)KartFootEffect_Spawn,
+    (void *)KartFootEffect_Spawn,
+    (void *)KartFootEffect_Spawn,
+    (void *)DrawEffect_Splatter_Update,
+    (void *)DrawEffect_Cb_KartTwoPlaneRing_Tick,
+    (void *)DrawEffect_Cb_KartFlatBurst_Spawner,
+    (void *)DrawEffect_Cb_KartHaloPlate_Init,
+    (void *)DrawEffect_Cb_KartRotatingSparkle_Tick,
+    (void *)DrawEffect_Cb_KartSparkleSpray_Spawner,
+    (void *)DrawEffect_Cb_KartSparkleSpray_Spawner,
+    (void *)CharaPop12_SpawnAll,
+    (void *)CelebPop17_SpawnAll,
+    (void *)VfxBannerSequence_Tick,
+    (void *)VfxSpritePopup_TickType1,
+    (void *)VfxSpritePopup_TickType0,
+    0
+};
 void VfxSlot_Release(VfxSlot *slot);
 void VfxSlot_TickAnim(VfxSlot *slot, int visible);
 void Mtx_TransposeToMtx44(float dst[4][4], const void *src);

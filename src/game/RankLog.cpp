@@ -65,9 +65,9 @@ int g_perfectCount;
 int g_roundCount;
 int g_consecutiveWins;
 int g_hitCount;
-unsigned char RankLog_bss_806D1448;
-unsigned char RankLog_bss_806D1449;
-unsigned char RankLog_InitStartRace_bss_806D144A;
+unsigned char g_titleStagingFlag0;
+unsigned char g_titleStagingFlag1;
+unsigned char g_rankLogRaceFlag;
 int g_scoreThreshold;
 unsigned int g_hazardZonesTouched;
 int g_hazardPassCount;
@@ -79,8 +79,8 @@ extern int g_prevPrevRaceResult;
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_reverseRoundFlag;
-extern int RankLog_data_806CF204;
-extern float RankLog_data_806CF208;
+extern int g_titleRoundRank;
+extern float g_titleRoundTime;
 extern int g_playCount;
 extern int g_rankingPosition;
 extern int g_rankLogPrevAir;
@@ -109,8 +109,8 @@ int g_rankLogPrevAir = -1;
 int g_airStateFrames = -1;
 int g_technicalTitleGrade = -1;
 int g_playCount = -1;
-int RankLog_data_806CF204 = -1;
-float RankLog_data_806CF208 = -1.0f;
+int g_titleRoundRank = -1;
+float g_titleRoundTime = -1.0f;
 int g_rankLogStandstillFrames = -1;
 int g_maxCoins = -1;
 int g_prevRaceResult = -1;
@@ -368,11 +368,11 @@ TitleName g_titleNames[38] = {
     { (char *)"最強伝説", (char *)"Legendary" }
 };
 #include "src/game/RankLog_titles.inc"
-extern TitleCheckFn DetermineTitle_data_806CF220[1];
-extern TitleCheckFn DetermineTitle_data_806CF224[1];
+extern TitleCheckFn g_bonusCupTitleChecks[1];
+extern TitleCheckFn g_otherModeTitleChecks[1];
 unsigned char TitleCheck_AlwaysFalse(void);
-TitleCheckFn DetermineTitle_data_806CF220[1] = { TitleCheck_AlwaysFalse };
-TitleCheckFn DetermineTitle_data_806CF224[1] = { TitleCheck_AlwaysFalse };
+TitleCheckFn g_bonusCupTitleChecks[1] = { TitleCheck_AlwaysFalse };
+TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
 extern int g_characterId;
 extern unsigned char PlayerData_HasReachedRound(PlayerData *p, int a, int b, int c);
 extern unsigned char PlayerData_IsCupCleared150(PlayerData *p, int a, int b);
@@ -516,7 +516,7 @@ static inline int CupSlot(int cup)
     int i;
 
     for (i = 0; i < 8; i++) {
-        if (cup == TitleCheck_CupCleared_rodata_803269AC[i]) {
+        if (cup == g_cupSlotOrder[i]) {
             return i;
         }
     }
@@ -711,13 +711,13 @@ void DetermineTitle(unsigned char mode)
         return;
     }
     if (mode != 0) {
-        checks = DetermineTitle_data_806CF224;
+        checks = g_otherModeTitleChecks;
         count = 1;
     } else {
         switch (g_gameMode) {
         case 0:
             if (g_cupId >= 9) {
-                checks = DetermineTitle_data_806CF220;
+                checks = g_bonusCupTitleChecks;
                 count = 1;
             } else {
                 checks = RankLog_GpTitleChecks;
@@ -849,8 +849,8 @@ void RankLog_InitStartRace(void *self)
     g_matchCount = 0;
     g_undefeatedStreak = 0;
     g_defeatCount = 0;
-    RankLog_data_806CF204 = -1;
-    RankLog_data_806CF208 = lbl_806D4DD4;
+    g_titleRoundRank = -1;
+    g_titleRoundTime = lbl_806D4DD4;
     g_titleRoundCup = 0;
     g_titleRoundLong = 0;
     g_titleRoundReverse = 0;
@@ -871,7 +871,7 @@ void RankLog_InitStartRace(void *self)
     g_rankLogStandstillFrames = -1;
     g_maxCoins = -1;
     g_scoreThreshold = -1;
-    RankLog_InitStartRace_bss_806D144A = 0;
+    g_rankLogRaceFlag = 0;
     g_hitCount = 0;
     g_playerDataAtRaceStart = g_playerData;
 }
@@ -889,8 +889,8 @@ void RankLog_Reset(void *self)
     g_titleParam = 0;
     g_nameId = 0;
     g_rankingPosition = -1;
-    RankLog_bss_806D1448 = 0;
-    RankLog_bss_806D1449 = 0;
+    g_titleStagingFlag0 = 0;
+    g_titleStagingFlag1 = 0;
     RankLog_InitStartRace(self);
 }
 
@@ -901,8 +901,8 @@ void TitleStats_ResetRaceStagingState(void *self)
     g_titleParam = 0;
     g_nameId = 0;
     g_rankingPosition = -1;
-    RankLog_bss_806D1448 = 0;
-    RankLog_bss_806D1449 = 0;
+    g_titleStagingFlag0 = 0;
+    g_titleStagingFlag1 = 0;
     RankLog_InitStartRace(self);
 }
 
@@ -960,8 +960,8 @@ void Empty_NokoNokoHook(void)
 
 void TitleStats_CaptureRoundContext(void *self, int v, float f)
 {
-    RankLog_data_806CF204 = v;
-    RankLog_data_806CF208 = f;
+    g_titleRoundRank = v;
+    g_titleRoundTime = f;
     g_titleRoundCup = g_cupId - 1;
     g_titleRoundLong = g_longRoundFlag;
     g_titleRoundReverse = g_reverseRoundFlag;

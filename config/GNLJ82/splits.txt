@@ -1249,13 +1249,11 @@ game/AnimState.c:
 	.sdata2     start:0x806D4FC8 end:0x806D4FD8
 	.sbss2      start:0x806DCF18 end:0x806DCF30
 
-game/autodata/data_80419FB8.c:
-	.data       start:0x80419FB8 end:0x8041A340
-
 game/DrawEffectPool.cpp:
 	extab       start:0x8000A4B0 end:0x8000A528
 	extabindex  start:0x80022934 end:0x800229A0
 	.text       start:0x800AF4F8 end:0x800AFDB4
+	.data       start:0x80419FB8 end:0x8041A000
 	.sdata2     start:0x806D4FD8 end:0x806D4FF8
 
 game/VfxSlot.c:
@@ -1276,6 +1274,7 @@ game/DrawEffectSpriteFx.c:
 	extabindex  start:0x80022A6C end:0x80022C04
 	.text       start:0x800B0654 end:0x800B4C28
 	.rodata     start:0x80328EB8 end:0x80329908
+	.data       start:0x8041A000 end:0x8041A1B8
 	.sbss       start:0x806D14B0 end:0x806D14B8
 	.sdata2     start:0x806D5018 end:0x806D5168
 
@@ -1291,7 +1290,7 @@ game/DrawEffectKartFx.c:
 	extabindex  start:0x80022C1C end:0x80022F1C
 	.text       start:0x800B510C end:0x800C27D4
 	.rodata     start:0x80329E20 end:0x8032A730
-	.data       start:0x8041A340 end:0x8041A398
+	.data       start:0x8041A1B8 end:0x8041A398
 	.sbss       start:0x806D14B8 end:0x806D14C0
 	.sdata2     start:0x806D51A0 end:0x806D51BC
 

@@ -282,7 +282,7 @@ extern void Vec3_Normalize(void *src, void *dst);
 
 /* --- extern decls: sda21-referenced data --- */
 extern int g_characterId;
-extern int lbl_806D12BC;
+extern int g_pcbSlotMode;
 extern unsigned int lbl_806D4F70;
 extern unsigned int lbl_806D4F78;
 extern unsigned int lbl_806D4F7C;
@@ -378,7 +378,7 @@ clCGameWC::clCGameWC() {
     g_raceCamera = shadow;
     ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr());
-    lbl_806D12BC = 0;
+    g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetSpawnPosition(&pos, 0.0f, 0.0f, 0.0f);
     car = new RCPlayerCar(&pos, g_characterId);

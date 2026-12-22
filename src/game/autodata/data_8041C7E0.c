@@ -34,11 +34,11 @@ extern char data_8041A4F8_data_806CF324[];
 extern char lbl_806D5868[];
 
 
-int DbgMenu_data_8041C7E0[16] = {
+int g_dbgPaletteColors[16] = {
     0, 1, 2, 3, 4, 5, 6, 7,
     8, 9, 10, 11, 12, 13, 14, 15
 };
-void *DbgScene_DrawTexturedQuad_data_8041C820[16] = {
+void *g_dbgLoadedTlut[16] = {
     0,
     0,
     0,
@@ -56,7 +56,7 @@ void *DbgScene_DrawTexturedQuad_data_8041C820[16] = {
     0,
     0
 };
-int DbgScene01_SprMng2Test_InputCheck_data_8041C860[13] = {
+int g_sprMng2TestResStops[13] = {
     5305, 144, 239, 333, 423, 7885, 9189, 1014,
     5047, 5049, 1267, 7052, 5041
 };
@@ -65,13 +65,13 @@ int data_8041A4F8_data_8041C894[3] = {
     0, 29, -2
 };
 /* decl: unsigned char */
-AnimEntry DbgMenu_data_8041C8A0[4] = {
+AnimEntry g_dbgParticleResTree[4] = {
     { 0, { 0, 0, 0 }, &data_8041A4F8_data_8041C894 },
     { 8, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
     { 9, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
     { 13, { 0, 0, 0 }, 0 }
 };
-ScrollEntry TestMenuScrollList_Update_data_8041C8C0[6] = {
+ScrollEntry g_scrollListEntries[6] = {
     { 2621, 63.899994f, 239.5f, 0.0f },
     { 2622, 383.9f, 239.5f, 0.0f },
     { 2623, 147.9f, 239.5f, 0.0f },
@@ -79,7 +79,7 @@ ScrollEntry TestMenuScrollList_Update_data_8041C8C0[6] = {
     { 2650, 582.4f, 236.85f, 0.0f },
     { 2650, 419.9f, 421.5f, -1.570796f }
 };
-DbgMenuEntry DbgMenu_HandleInput_data_8041C920[14] = {
+DbgMenuEntry g_dbgSceneEntries[14] = {
     { (void *)DbgScene01_SprMng2Test_Ctor, (void *)&lbl_8032CF94 },
     { (void *)DbgScene02_MapViewer_Ctor, (void *)&lbl_8032CFA4 },
     { (void *)DbgScene03_TplTest_Ctor, (void *)&lbl_8032CFB4 },

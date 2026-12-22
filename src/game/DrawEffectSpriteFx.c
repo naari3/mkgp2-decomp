@@ -32,6 +32,104 @@
 /* .rodata 0x80328EB8..0x80329908 starts with the shared speed table; the
  * file's static tables are addressed from it. */
 #include "game/speed_curves.h"
+
+#include "game/types/AnimEntry.h"
+
+/* .data: the carrot offsets per character, the two AnimState descriptions
+ * of TwinSpriteOverlay and the chara pop joint names. */
+extern const char lbl_803294EC[];
+extern const char lbl_80329500[];
+extern const char lbl_80329514[];
+extern const char lbl_80329528[];
+extern const char lbl_8032953C[];
+extern const char lbl_80329550[];
+extern const char lbl_80329564[];
+extern const char lbl_80329578[];
+extern const char lbl_8032958C[];
+extern const char lbl_803295A0[];
+extern const char lbl_803295B4[];
+extern const char lbl_803295C8[];
+extern const char lbl_803295DC[];
+extern const char data_80419FB8_rodata_803295F0[];
+Vec CarrotItemEffect_Update_data_8041A000[13] = {
+    { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 4.5f, 0.0f },
+    { 0.0f, 2.0f, 0.0f },
+    { 0.0f, 2.5f, 0.0f },
+    { 0.0f, 1.0f, 0.0f },
+    { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 1.5f, 0.0f },
+    { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 4.0f, 0.0f },
+    { 0.0f, 4.0f, 0.0f },
+    { 0.0f, 2.0f, 0.0f },
+    { 0.0f, 3.0f, 0.0f },
+    { 0.0f, 1.7f, -1.0f }
+};
+/* element type read off the values (all small integers), not from code */
+int data_80419FB8_data_8041A09C[5] = {
+    0, 2, 150, 210, -1
+};
+float data_80419FB8_data_8041A0B0[4] = {
+    1.0f, 1.4f, 1.4f, 1.4f
+};
+float data_80419FB8_data_8041A0C0[4] = {
+    1.0f, 1.4f, 2.4f, 2.4f
+};
+float data_80419FB8_data_8041A0D0[4] = {
+    1.0f, 1.0f, 1.0f, 0.0f
+};
+AnimEntry TwinSpriteOverlay_Update_data_8041A0E0[5] = {
+    { 0, { 0, 0, 0 }, &data_80419FB8_data_8041A09C },
+    { 8, { 0, 0, 0 }, &data_80419FB8_data_8041A0B0 },
+    { 9, { 0, 0, 0 }, &data_80419FB8_data_8041A0C0 },
+    { 11, { 0, 0, 0 }, &data_80419FB8_data_8041A0D0 },
+    { 13, { 0, 0, 0 }, 0 }
+};
+/* element type read off the values (all small integers), not from code */
+int data_80419FB8_data_8041A108[4] = {
+    0, 7, 210, -1
+};
+float data_80419FB8_data_8041A118[3] = {
+    0.1f, 1.0f, 1.0f
+};
+float data_80419FB8_data_8041A124[3] = {
+    0.1f, 1.0f, 2.0f
+};
+/* element type read off the values (all small integers), not from code */
+int data_80419FB8_data_8041A130[4] = {
+    0, 150, 210, -1
+};
+float data_80419FB8_data_8041A140[3] = {
+    1.0f, 1.0f, 0.0f
+};
+AnimEntry TwinSpriteOverlay_Update_data_8041A14C[6] = {
+    { 0, { 0, 0, 0 }, &data_80419FB8_data_8041A108 },
+    { 8, { 0, 0, 0 }, &data_80419FB8_data_8041A118 },
+    { 9, { 0, 0, 0 }, &data_80419FB8_data_8041A124 },
+    { 0, { 0, 0, 0 }, &data_80419FB8_data_8041A130 },
+    { 11, { 0, 0, 0 }, &data_80419FB8_data_8041A140 },
+    { 13, { 0, 0, 0 }, 0 }
+};
+const char *g_charaPopJointNames[15] = {
+    lbl_803294EC,
+    lbl_80329500,
+    lbl_80329514,
+    lbl_80329528,
+    lbl_8032953C,
+    lbl_80329550,
+    lbl_80329564,
+    lbl_80329578,
+    lbl_8032958C,
+    lbl_803295A0,
+    lbl_803295B4,
+    lbl_803295C8,
+    lbl_803295DC,
+    data_80419FB8_rodata_803295F0,
+    0
+};
+
+
 const unsigned char ParticleBurst_Draw_rodata_803292B4[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 /* ---- VfxSpritePopup.c ---- */
 
@@ -90,7 +188,6 @@ typedef struct ItemPoolObject {
 extern ItemPoolObject *ItemObject_AllocFromPool(void (*update)(ItemPoolObject *));
 extern void CharaPop12_Update();
 extern void DrawEffect_Free(void *);
-extern const char *g_charaPopJointNames[14];
 extern void SpriteSlot_InitNonLoop(void *slot, int id);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -174,8 +271,6 @@ extern void DrawEffect_NoopUpdate(void);
 extern void *g_courseScene3D;
 extern void *g_drawManager;
 extern CameraView g_drawEffectCamera;
-extern unsigned char TwinSpriteOverlay_Update_data_8041A0E0[];
-extern unsigned char TwinSpriteOverlay_Update_data_8041A14C[];
 extern int Rand_RangeInt(int lo, int hi);
 /* ---- KartBurstShard_SpawnSet.c ---- */
 typedef struct ShardAngles { float a[6]; } ShardAngles;
@@ -201,7 +296,6 @@ typedef struct CarrotItemEffect {
     unsigned char pad100[0x188 - 0x100];
     KartDriver *driver;         /* 0x188 */
 } CarrotItemEffect;
-extern Vec CarrotItemEffect_Update_data_8041A000[];
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float frame);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int n, int visible);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);

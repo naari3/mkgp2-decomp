@@ -669,7 +669,7 @@ include/game/types/AnimEntry.h, read by `AnimState_InitEntries`): six tables,
 found and rewritten by `tools/port_abi/anim_tables.py`: `lbl_80422064`
 (fn_80116DD0.c), `lbl_80421E34`, `lbl_80421EE8` (fn_801152B0.c),
 `TwinSpriteOverlay_Update_data_8041A0E0` / `_8041A14C`
-(autodata/data_80419FB8.c), `DbgMenu_data_8041C8A0` (autodata/data_8041A4F8.c).
+(DrawEffectSpriteFx.c since 12-22), `DbgMenu_data_8041C8A0` (autodata/data_8041A4F8.c).
 
 `g_itemClassTable` (autodata/data_8041C9D4.c) was `void *[1390]` with words
 like `(void *)0x1050000`; it is `ItemClassRow[278]` now (function pointer,
