@@ -180,7 +180,7 @@ static inline void WorldToMap(clCrsDisp *h, float *ppx, float *ppz) {
     float &px = *ppx;
     float &pz = *ppz;
     const MapInfo *mi;
-    float rot = (mi = &lbl_803C4C10[CupIndex()][h->variant])->rot;
+    float rot = (mi = &kCourseMapInfo[CupIndex()][h->variant])->rot;
     float ang = 0.017453292f * rot;
     ang += h->scale;
     float rx;
@@ -429,7 +429,7 @@ const float lbl_803C4BF8[3][2] = {
     { 561.0f, 2.6e+02f },
     { 561.0f, 2.6e+02f }
 };
-const MapInfo lbl_803C4C10[9][3] = {
+const MapInfo kCourseMapInfo[9][3] = {
     {
         { -25.0f, -2.0f, 0.032f, 0.034f, 0.0f },
         { -33.0f, 25.0f, 0.025f, 0.025f, 0.0f },

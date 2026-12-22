@@ -122,17 +122,17 @@ struct YokomeFormats {
 /* Draw reaches these through the anchor only, so keep them from dead-stripping. */
 #pragma force_active on
 extern "C" {
-extern const YokomeFormats rodata_803C2DA8;
-const YokomeFormats rodata_803C2DA8 = {
+extern const YokomeFormats kYokomeFormats;
+const YokomeFormats kYokomeFormats = {
     "Select ID Number %d",
     "run proc  : %d(us)",
     "draw proc : %d(us)",
     0
 };
-const unsigned int lbl_803C2DE8[7] = {
+const unsigned int kYokomeDigitLimits[7] = {
     0x36EE80, 0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA
 };
-const unsigned int lbl_803C2E04[7] = {
+const unsigned int kYokomeDigitUnits[7] = {
     0x927C0, 0xEA60, 0x2710, 0x3E8, 0x64, 0xA, 0x1
 };
 }
@@ -145,7 +145,7 @@ extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
 
     if ((pos | (6 - pos)) >= 0) {
         v = lbl_806DABF0 * time;
-        if (v >= lbl_803C2DE8[0]) {
+        if (v >= kYokomeDigitLimits[0]) {
             if (pos & ~2) {
                 r = 9;
             } else {
@@ -153,12 +153,12 @@ extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
             }
         } else {
             for (i = 0; i <= pos; i++) {
-                unsigned int u = lbl_803C2DE8[i];
+                unsigned int u = kYokomeDigitLimits[i];
                 while (v >= u) {
                     v -= u;
                 }
             }
-            r = v / lbl_803C2E04[pos];
+            r = v / kYokomeDigitUnits[pos];
         }
     }
     return r;
