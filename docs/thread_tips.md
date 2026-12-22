@@ -5205,3 +5205,11 @@ main this way (fixed by 9498af9a3).
   AI_GetYaw's `return 0.0f` became a double constant until AI_GetYaw and
   PhysicsState_GetYaw were declared `float`, as their callers and definition
   already were.
+- ThinkBoxCreate .sdata2 0x806DA3E0..0x806DA428 (not landed): the GP target
+  speed part pools `2.4, <int-to-float double>, 4.2, 60, 0.25`. Moving
+  FollowBonus out as a plain `static` defined after
+  clEnemyThinkBoxGrandPrix::CalcTargetSpeed puts its constants ahead of
+  GPCatchup's 60/0.25 with the code unchanged, but its literals then come
+  out `2.4, 4.2, <double>`: the conversion's 0x43300000_80000000 is made at
+  code generation, after both frontend literals, whatever form the ternary
+  takes (per-branch calls, `(float)delta` in each arm, if/else). Not solved.
