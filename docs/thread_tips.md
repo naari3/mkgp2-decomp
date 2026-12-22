@@ -4306,3 +4306,10 @@ clMnPopup.cpp clMnPopupManager_Update, amsrv.c (TU-level setting),
 PlayerData.c (lane 2), the file-level FAKEMATCH notes (clEzMenu, NamCamFlow
 zero words, clNameDisp counters, clMnPopup data order), and the marks waiting
 for the user (clMnYesNoWindow, clCSSceneAccoladeTA).
+
+Single follow-ups, same day: MsgPopup_GetCurrent compiled naturally gives
+`lwz; li r3,-1; cmplwi; beqlr; lwz; blr` (the -1 hoisted, beqlr formed);
+an inline accessor, a `switch`, and an if/else result local all give the same.
+clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
+`&tbl[0]`, `tbl + 0`, `*&tbl`, an unsized `[]` declaration and a
+`static const AILapRule *const` alias all lose the folded offset.
