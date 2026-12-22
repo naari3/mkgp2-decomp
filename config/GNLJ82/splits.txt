@@ -3769,7 +3769,7 @@ game/CoinMilage.cpp:
 	.sdata2     start:0x806DAE98 end:0x806DAEC0
 
 game/autodata/sdata2_806DAEC0.c:
-	.sdata2     start:0x806DAEC0 end:0x806DAF30
+	.sdata2     start:0x806DAEC0 end:0x806DAED8
 
 game/clCpop.cpp:
 	extab       start:0x8001A53C end:0x8001A8D4
@@ -3778,6 +3778,7 @@ game/clCpop.cpp:
 	.rodata     start:0x803C4B90 end:0x803C4BF8
 	.data       start:0x804EDB90 end:0x804EDC20
 	.sdata      start:0x806D0450 end:0x806D0478
+	.sdata2     start:0x806DAED8 end:0x806DAF30
 
 game/CreditHud.cpp:
 	extab       start:0x8001A8D4 end:0x8001A940

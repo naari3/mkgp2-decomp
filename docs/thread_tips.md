@@ -5312,3 +5312,8 @@ main this way (fixed by 9498af9a3).
   double, then the signed one, then 0.0f, while TextRenderer_DrawEntry uses
   them signed, 0.0f, unsigned (code and source order alike); the compile
   gives 0.0f first. Not solved.
+- clCpop .sdata2 0x806DAED8..0x806DAF30 (landed): with the TextRow part's
+  five constants kept as named autodata labels, the rest of the file's
+  literals pool exactly from 0x806DAED8, which supports TextRow being a unit
+  of its own. When carrying `@N` keys over from the HEAD raw object, map
+  them once only: a second pass sees the already renamed keys as unknown.

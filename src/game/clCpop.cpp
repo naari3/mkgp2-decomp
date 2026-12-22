@@ -24,6 +24,10 @@ extern "C" {
 void TexMgr_SetScale(TextManager *t, float sx, float sy);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *list, TextManager *t, int layer);
+/* The TextRow part reads its own pool (.sdata2 0x806DAEC0..0x806DAED8,
+ * padded to 8, with its own 0.0 and 1.0): it looks like a unit of its own,
+ * so its constants stay in autodata while the rest of the file pools its
+ * literals from 0x806DAED8. */
 extern const float lbl_806DAEC0;
 extern const float lbl_806DAEC4;
 extern const float lbl_806DAEC8;
@@ -89,27 +93,6 @@ static inline float Advance(TextManager *t, float gap) {
 static const float sPromptPos[6] = { 320.0f, 250.0f, 275.0f, 134.0f, 387.0f, 240.0f };
 
 extern "C" {
-extern const float lbl_806DAED8;
-extern const float lbl_806DAEDC;
-extern const float lbl_806DAEE0;
-extern const float lbl_806DAEE4;
-extern const float lbl_806DAEE8;
-extern const float lbl_806DAEEC;
-extern const float lbl_806DAEF0;
-extern const float lbl_806DAEF4;
-extern const float lbl_806DAEF8;
-extern const float lbl_806DAEFC;
-extern const float lbl_806DAF00;
-extern const float lbl_806DAF04;
-extern const float lbl_806DAF08;
-extern const float lbl_806DAF0C;
-extern const float lbl_806DAF10;
-extern const float lbl_806DAF14;
-extern const float lbl_806DAF18;
-extern const float lbl_806DAF1C;
-extern const float lbl_806DAF20;
-extern const float lbl_806DAF24;
-extern const float lbl_806DAF28;
 #include "game/clGame.h"
 unsigned char IsCardValid(void);
 #include "game/SpriteHandle.h"
@@ -145,18 +128,18 @@ struct clCpopFail1 : clCTaskInterface {
 
 
 clCpopFail1::clCpopFail1(int layer_, int id_) : clCTaskInterface(id_), layer(layer_) {
-    key1.Reset(new clFloatCntSchedule(11, lbl_806DAF14, lbl_806DAF18));
-    key1.p->Append(8, lbl_806DAF1C);
-    key1.p->Append(7, lbl_806DAF18);
-    key1.p->Append(0x5A, lbl_806DAF18);
-    key2.Reset(new clFloatCntSchedule(11, lbl_806DAED8, lbl_806DAF20));
-    key2.p->Append(8, lbl_806DAF24);
-    key2.p->Append(7, lbl_806DAED8);
-    key2.p->Append(0x5A, lbl_806DAED8);
-    key3.Reset(new clFloatCntSchedule(11, lbl_806DAED8, lbl_806DAF28));
-    key3.p->Append(8, lbl_806DAEF8);
-    key3.p->Append(7, lbl_806DAED8);
-    key3.p->Append(0x5A, lbl_806DAED8);
+    key1.Reset(new clFloatCntSchedule(11, -5.0f, 310.0f));
+    key1.p->Append(8, 280.0f);
+    key1.p->Append(7, 310.0f);
+    key1.p->Append(0x5A, 310.0f);
+    key2.Reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
+    key2.p->Append(8, 0.8f);
+    key2.p->Append(7, 1.0f);
+    key2.p->Append(0x5A, 1.0f);
+    key3.Reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
+    key3.p->Append(8, 1.25f);
+    key3.p->Append(7, 1.0f);
+    key3.p->Append(0x5A, 1.0f);
     seq1.Reset(new clFloatCntScheduler(key1.p, false));
     seq2.Reset(new clFloatCntScheduler(key2.p, false));
     seq3.Reset(new clFloatCntScheduler(key3.p, false));
@@ -178,7 +161,7 @@ void clCpopFail1::Update() {
     } else {
         rc.resId = 0xCD8;
     }
-    rc.Show(lbl_806DAF10, seq1.p->tween.p->Value(), lbl_806DAED8);
+    rc.Show(320.0f, seq1.p->tween.p->Value(), 1.0f);
     rc.SetScaleXY(seq2.p->tween.p->Value(), seq3.p->tween.p->Value());
     SpriteHandle_DrawOnce(&rc, layer);
     seq1.p->Update();
@@ -226,13 +209,13 @@ clCpopSuccess::clCpopSuccess(int layer_, int id_) : clCTaskInterface(id_), layer
     scale = new clFloatCounter[5];
     alpha[0].Set(0, 0, 6);
     alpha[1].Set(0xFF, 0xFF, 6);
-    scale[0].Set(lbl_806DAF00, lbl_806DAF00, 6);
-    scale[1].Set(lbl_806DAF00, lbl_806DAF00, 6);
+    scale[0].Set(0.3f, 0.3f, 6);
+    scale[1].Set(0.3f, 0.3f, 6);
     alpha[2].Set(0, 0xFF, 12);
-    scale[2].Set(lbl_806DAF00, lbl_806DAEF4, 12);
+    scale[2].Set(0.3f, 1.1f, 12);
     alpha[3].Set(0, 0, 1);
-    scale[3].Set(lbl_806DAED8, lbl_806DAED8, 1);
-    scale[4].Set(lbl_806DAEEC, lbl_806DAEEC, 1);
+    scale[3].Set(1.0f, 1.0f, 1);
+    scale[4].Set(0.0f, 0.0f, 1);
 }
 
 clCpopSuccess::~clCpopSuccess() {
@@ -256,7 +239,7 @@ void clCpopSuccess::Intro() {
     ResCtrl rc;
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0], sPromptPos[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
     SpriteHandle_DrawOnce(&rc, layer);
     rc.mode = 3;
@@ -270,19 +253,19 @@ void clCpopSuccess::Intro() {
     rc.blendMode = 1;
     rc.blendSrc = 1;
     rc.blendDst = 1;
-    rc.Show(sPromptPos[0], sPromptPos[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(PackGray(g, g, g, 0xFF));
     SpriteHandle_DrawOnce(&rc, layer);
     alpha[2].Step();
     scale[2].Step();
     if (scale[2].Done()) {
         float v = scale[2].Value();
-        if (lbl_806DAEF4 == v) {
+        if (1.1f == v) {
             alpha[2].Set(0xFF, 0x7F, 6);
-            scale[2].Set(lbl_806DAEF4, lbl_806DAEF8, 6);
-        } else if (lbl_806DAEF8 == v) {
+            scale[2].Set(1.1f, 1.25f, 6);
+        } else if (1.25f == v) {
             alpha[2].Set(0x7F, 0, 5);
-            scale[2].Set(lbl_806DAEF8, lbl_806DAEFC, 5);
+            scale[2].Set(1.25f, 1.5f, 5);
         }
     }
     alpha[0].Step();
@@ -291,28 +274,28 @@ void clCpopSuccess::Intro() {
     scale[1].Step();
     if (scale[0].Done()) {
         float v = scale[0].Value();
-        if (lbl_806DAF00 == v) {
-            scale[0].Set(lbl_806DAF00, lbl_806DAF04, 9);
-            scale[1].Set(lbl_806DAF00, lbl_806DAF04, 9);
+        if (0.3f == v) {
+            scale[0].Set(0.3f, 0.99f, 9);
+            scale[1].Set(0.3f, 0.99f, 9);
             alpha[0].Set(0, 0xFF, 9);
-        } else if (lbl_806DAF04 == v) {
-            scale[0].Set(lbl_806DAED8, lbl_806DAF08, 3);
-            scale[1].Set(lbl_806DAED8, lbl_806DAF08, 3);
-        } else if (lbl_806DAF08 == v) {
-            scale[0].Set(lbl_806DAF08, lbl_806DAED8, 3);
-            scale[1].Set(lbl_806DAF08, lbl_806DAED8, 3);
-        } else if (lbl_806DAED8 == v) {
-            scale[0].Set(lbl_806DAED8, lbl_806DAF0C, 0x4F);
-            scale[1].Set(lbl_806DAED8, lbl_806DAF0C, 0x4F);
+        } else if (0.99f == v) {
+            scale[0].Set(1.0f, 1.08f, 3);
+            scale[1].Set(1.0f, 1.08f, 3);
+        } else if (1.08f == v) {
+            scale[0].Set(1.08f, 1.0f, 3);
+            scale[1].Set(1.08f, 1.0f, 3);
+        } else if (1.0f == v) {
+            scale[0].Set(1.0f, 1.01f, 0x4F);
+            scale[1].Set(1.0f, 1.01f, 0x4F);
             alpha[1].Set(0xFF, 0, 14);
         } else {
-            scale[0].Set(lbl_806DAED8, lbl_806DAEDC, 5);
-            scale[1].Set(lbl_806DAED8, lbl_806DAEE4, 5);
+            scale[0].Set(1.0f, 0.95f, 5);
+            scale[1].Set(1.0f, 1.15f, 5);
             alpha[1].Set(0, 0xFF, 5);
             alpha[2].Set(0, 0, 5);
-            scale[2].Set(lbl_806DAEDC, lbl_806DAEDC, 5);
-            scale[3].Set(lbl_806DAEE4, lbl_806DAEE4, 5);
-            scale[4].Set(lbl_806DAEEC, lbl_806DAEEC, 5);
+            scale[2].Set(0.95f, 0.95f, 5);
+            scale[3].Set(1.15f, 1.15f, 5);
+            scale[4].Set(0.0f, 0.0f, 5);
             state = 1;
         }
     }
@@ -326,7 +309,7 @@ void clCpopSuccess::Hold() {
     ResCtrl rc;
     rc.resId = PromptRes();
     rc.SetScaleXY(sx, sy);
-    rc.Show(sPromptPos[0], sPromptPos[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0], sPromptPos[1], 1.0f);
     rc.SetColor(a0 | 0xFFFFFF00);
     SpriteHandle_DrawOnce(&rc, layer);
     rc.mode = 3;
@@ -342,10 +325,10 @@ void clCpopSuccess::Hold() {
     rc.blendMode = 1;
     rc.blendSrc = 1;
     rc.blendDst = 1;
-    rc.Show(sPromptPos[0] + off, sPromptPos[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0] + off, sPromptPos[1], 1.0f);
     rc.SetColor(PackGray(g, g, g, 0xFF));
     SpriteHandle_DrawOnce(&rc, layer);
-    rc.Show(sPromptPos[0] - off, sPromptPos[1], lbl_806DAED8);
+    rc.Show(sPromptPos[0] - off, sPromptPos[1], 1.0f);
     SpriteHandle_DrawOnce(&rc, layer);
     alpha[0].Step();
     alpha[1].Step();
@@ -356,13 +339,13 @@ void clCpopSuccess::Hold() {
     scale[3].Step();
     scale[4].Step();
     if (scale[2].Done()) {
-        if (scale[2].Value() == lbl_806DAEDC) {
+        if (scale[2].Value() == 0.95f) {
             alpha[0].Set(0, 0, 1);
             alpha[1].Set(0, 0, 1);
             alpha[2].Set(0, 0xFF, 10);
-            scale[2].Set(lbl_806DAEDC, lbl_806DAEE0, 10);
-            scale[3].Set(lbl_806DAEE4, lbl_806DAEE8, 10);
-            scale[4].Set(lbl_806DAEEC, lbl_806DAEF0, 10);
+            scale[2].Set(0.95f, 1.8f, 10);
+            scale[3].Set(1.15f, 0.4f, 10);
+            scale[4].Set(0.0f, 106.0f, 10);
         } else {
             finishState = 1;
         }
