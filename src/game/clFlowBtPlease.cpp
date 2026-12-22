@@ -37,11 +37,10 @@ extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
 #include "game/clGame.h"
 unsigned char IsSyncReached();
-void FlowCoinDisplay_Show(int);
+#include "game/clFlow.h"
 void SyncSlot_ApplyCourseChoice();
 void CObj_LoadIntoGX(void *, const float *);
 void CObj_ApplyViewport(void *, const float *);
-void SetupBgSprites(unsigned char);
 short Course_GetPreviewAnimId(int, int, int);
 short Cup_GetPanelSpriteId(int);
 const char *Course_GetName(int, int, int);
