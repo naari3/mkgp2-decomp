@@ -25,8 +25,6 @@ extern int g_ccClass;
 void FlowPanel_Update(FlowPanel *self, int pressed);
 void FlowPanel_Destroy(FlowPanel *self, short flag);
 void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
-void RankLog_OnRoundComplete(RankLog *log);
-void TitleStats_ResetRaceStagingState(RankLog *log);
 void PlayStats_IncPlayCount(void);
 void FlowPanel_Draw(FlowPanel *panel);
 }
@@ -40,6 +38,7 @@ static inline RankLog *GetRankLog() {
 }
 
 #include "game/types/clSceneInterface.h"
+#include "game/RankLog.h"
 
 struct clCSSceneNextRaceGP : clSceneInterface {
     int state;

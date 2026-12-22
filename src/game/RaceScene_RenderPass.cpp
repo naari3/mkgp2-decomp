@@ -63,6 +63,7 @@ extern "C" {
 
 #include "game/types/clGameSingle.h"
 #include "game/KartItem.h"
+#include "game/RankLog.h"
 
 extern "C" {
 
@@ -259,7 +260,6 @@ float *Path_LookupCheckpointOffset(void *path, int a, int b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void RaceVoice_TickOvertakeTimer(int slot);
 void RaceVoice_ResetOvertakeCountdown(int slot);
-void TitleStats_AccumDistanceCounter(void *stats, int display, int reverse);
 void CollisionMgr_Update(void *coll);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
 void Fog_UpdateFromCourseScene3D(void);
@@ -310,11 +310,9 @@ void Object_SetByte10_Return1(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void PlayStats_OnRace1stPlace_Stub(void);
 void CoinEvent_PlayResultSE(void *car, int pos);
-void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
 void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void WeatherSystem_OnLap(void);
-void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
