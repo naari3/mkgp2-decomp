@@ -16,14 +16,14 @@
 
 #include "game/speed_curves.h"
 
-static const CSAnimKey lbl_803622CC[4] = {
+static const CSAnimKey kArrowRightKeys[4] = {
     { CSANIM_TWEEN, 10, 314.0f, 300.0f, 0.8f, 0.8f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 330.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
     { CSANIM_WAIT, 30, 346.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.3f },
     { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_8036237C[5] = {
+static const CSAnimKey kArrowRightLateKeys[5] = {
     { CSANIM_WAIT, 10, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 314.0f, 300.0f, 0.8f, 0.8f, 0, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 330.0f, 300.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -31,14 +31,14 @@ static const CSAnimKey lbl_8036237C[5] = {
     { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_80362458[4] = {
+static const CSAnimKey kArrowLeftKeys[4] = {
     { CSANIM_TWEEN, 10, 326.0f, 300.0f, 0.8f, 0.8f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 310.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 1.0f },
     { CSANIM_WAIT, 30, 294.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.3f },
     { CSANIM_END, 0, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f }
 };
 
-static const CSAnimKey lbl_80362508[5] = {
+static const CSAnimKey kArrowLeftLateKeys[5] = {
     { CSANIM_WAIT, 10, 0.0f, 0.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 326.0f, 300.0f, 0.8f, 0.8f, 3.1415927f, 1.0f, 1.0f, 1.0f, 0.0f },
     { CSANIM_TWEEN, 10, 310.0f, 300.0f, 1.0f, 1.0f, 3.1415927f, 1.0f, 1.0f, 1.0f, 1.0f },
@@ -49,10 +49,10 @@ static const CSAnimKey lbl_80362508[5] = {
 
 clCSPartsWindowArrow::clCSPartsWindowArrow() {
     PreloadResource(0x8CD);
-    Add(new clCSAnim(0x8CD, 0, 0, lbl_803622CC, 1));
-    Add(new clCSAnim(0x8CD, 0, 0, lbl_8036237C, 1));
-    Add(new clCSAnim(0x8CD, 0, 0, lbl_80362458, 0));
-    Add(new clCSAnim(0x8CD, 0, 0, lbl_80362508, 0));
+    Add(new clCSAnim(0x8CD, 0, 0, kArrowRightKeys, 1));
+    Add(new clCSAnim(0x8CD, 0, 0, kArrowRightLateKeys, 1));
+    Add(new clCSAnim(0x8CD, 0, 0, kArrowLeftKeys, 0));
+    Add(new clCSAnim(0x8CD, 0, 0, kArrowLeftLateKeys, 0));
 }
 
 clCSPartsWindowArrow::~clCSPartsWindowArrow() {
