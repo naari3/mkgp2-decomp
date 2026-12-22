@@ -653,7 +653,7 @@ config.libs = [
             Object(Matching, "game/Item.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TransparentDraw.c", extab_padding=b"\x00\x00"),
             Object(Matching, "game/TornadoEffect.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-rostr", "-inline deferred"]),
-            Object(Matching, "game/CarBodyDamage.cpp", mw_version="GC/2.0", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
+            Object(Matching, "game/CarBodyDamage.cpp", mw_version="GC/2.0", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),
             Object(Matching, "game/KartEffectFadeTransit.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/KartItemRender.c", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/EffectSteering.c", extab_padding=b"", extra_cflags=["-lang=c++", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),
