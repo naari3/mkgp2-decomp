@@ -167,7 +167,7 @@ extern void KartDriver_Dtor(void *, int);
 extern void MemoryManager_TimedFree(void *);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset(void);
-extern void SetActiveCamera(void *, int);
+#include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(unsigned char);
 extern void VfxSlotMgr_Shutdown(void);

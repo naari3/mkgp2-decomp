@@ -112,7 +112,7 @@ void SpriteHandle_Destroy(unsigned int);
 void SpriteHandle_SetPos(int, float, float);
 void ReleaseResource(int);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
-int isJapanese();
+#include "game/BootDispatcher.h"
 void TexMgr_SetTexture(TextManager *, const char *, ...);
 void TexMgr_SetPos(TextManager *, float, float);
 void TexMgr_ApplyAlign(TextManager *);

@@ -11,8 +11,7 @@ void card_force_backup_now();
 void CardSession_AbortForService();
 void *ItemDisplay_GetOrCreate();
 void ItemDisplay_Hide(void *);
-unsigned char ServiceEnable_Get();
-unsigned char ServiceValue_Get();
+#include "game/BootDispatcher.h"
 clSceneInterface *clCSSceneNextRaceBT_Create();
 clSceneInterface *clRsContinue00_Create();
 clSceneInterface *clCSSceneChangeSingle_Create();

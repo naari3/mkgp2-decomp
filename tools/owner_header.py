@@ -205,6 +205,8 @@ def main():
                     ps.append(" ".join(t[:-1]) if len(t) > 1 and t[-1] not in BUILTIN else p)
             return m.group(1) + "(" + ",".join(ps) + ");"
         same = (lambda a, b: a == b or lkey(a) == lkey(b)) if loose else (lambda a, b: a == b)
+        if "--any" in sys.argv:          # every local copy goes; the build decides whether its type mattered
+            same = lambda a, b: True
         drop = {i for i, n in file_scope_protos(f, lines) if n in forms and same(forms[n], key(lines[i].strip()))}
         if not drop:
             print("%s: nothing" % f)

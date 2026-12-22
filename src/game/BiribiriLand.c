@@ -524,7 +524,7 @@ extern void MemoryManager_TimedFree(void *);
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
-extern void SetActiveCamera(int, void *);
+#include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(void *);
 extern void SetResourceLoadingFlag(int);
 extern void VfxSlotMgr_Shutdown();

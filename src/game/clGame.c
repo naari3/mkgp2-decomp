@@ -3998,13 +3998,10 @@ C_REGION_BEGIN
  * The TU sits in `game` lib (CW 1.3.2).
  */
 
-extern void Frame_Begin(void);
+#include "game/BootDispatcher.h"
 extern void SpriteHandlePool_GC(void);
-extern void Frame_PostDraw_BackupBuffer(void);
 extern void Timer_Decrement(void);
 #include "game/PCBCheck.h"
-extern void Frame_PostDrawOverlay(void);
-extern void Frame_UpdatePerFrameState(void);
 
 void ProcessSystemTick(void) {
     Frame_Begin();

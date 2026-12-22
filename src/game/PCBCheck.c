@@ -1790,7 +1790,7 @@ extern void TexMgr_SetTexture(TexMgr *tex, const char *name, ...);
 extern void TexMgr_SetPos(TexMgr *tex, float x, float y);
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *list, TexMgr *tex, int flags);
-extern int isJapanese(void);
+#include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
 
 }

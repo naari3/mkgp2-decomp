@@ -96,7 +96,7 @@ extern void DebugPrintf(const char *fmt, ...);
 void DetermineTitle(unsigned char arg);
 extern char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];
-extern int isJapanese(void);
+#include "game/BootDispatcher.h"
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void *memset(void *p, int c, unsigned long n);
 extern void *Alloc(unsigned long size);

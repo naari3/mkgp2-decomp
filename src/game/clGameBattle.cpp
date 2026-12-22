@@ -184,7 +184,7 @@ void TransitionEffect_GetOrCreate();
 void CourseData_GetOrCreate(int, int, int);
 void* GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
-void SetActiveCamera(int, clShadow*);
+#include "game/BootDispatcher.h"
 void SoundChannels_ClearAll();
 void ItemObjectManager_Init();
 void CourseObjectManager_Init();
@@ -679,7 +679,6 @@ void *GetPlayerCarObject(void);
 void CoinJumpFlasher_Toggle(void *car);
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
-void Frame_UpdatePerFrameState(void);
 void Timer_Decrement(void);
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);

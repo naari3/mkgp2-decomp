@@ -74,7 +74,7 @@ unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
 void TexMgr_SetTexture(TextManager*, const char*, ...);
 void TexMgr_SetPos(TextManager*, float, float);
-int isJapanese();
+#include "game/BootDispatcher.h"
 int GetCoinMilage(PlayerData *);
 void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);

@@ -119,7 +119,7 @@ unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
 
 /* destructor */
-void *SetActiveCamera(int a, void *cam);
+#include "game/BootDispatcher.h"
 void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
 void CoinSystem_Shutdown(void);
