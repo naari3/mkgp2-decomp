@@ -198,22 +198,22 @@ const float RankLog_rodata_8032697C[12] = {
     114.416f, 140.606003f, 125.240997f, 147.334f,
     125.240997f, 114.737f, 138.826996f, 143.550003f,
 };
-const int TitleCheck_CupCleared_rodata_803269AC[8] = {
+const int g_cupSlotOrder[8] = {
     7, 1, 8, 2, 3, 4, 5, 6
 };
-const int RankLog_rodata_803269CC[18] = {
+const int g_winCountMilestones[18] = {
     1, 3, 5, 7, 10, 15, 20, 25,
     30, 35, 40, 45, 50, 60, 70, 80,
     90, 100
 };
-const int RankLog_rodata_80326A14[4] = {
+const int g_matchCountMultiples[4] = {
     100, 30, 10, 5
 };
-const int TitleCheck_NewClearedCountStep_rodata_80326A24[16] = {
+const int g_clearedCountSteps[16] = {
     0, 2, 4, 7, 9, 14, 19, 24,
     29, 34, 39, 44, 49, 54, 59, 63
 };
-const int CheckTitle_OriginalKartCoinMilage_rodata_80326A64[13][2] = {
+const int g_originalKartCoinMilage[13][2] = {
     { 30, 70 },
     { 1470, 1510 },
     { 1230, 1270 },

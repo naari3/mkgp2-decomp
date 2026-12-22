@@ -112,7 +112,7 @@ unsigned char TitleCheck_WinsMilestone(void)
         return 0;
     }
     for (i = 17; i >= 0; i--) {
-        if (wins == RankLog_rodata_803269CC[i]) {
+        if (wins == g_winCountMilestones[i]) {
             SetTitle(i + 3, 0);
             return 1;
         }
@@ -157,7 +157,7 @@ unsigned char TitleCheck_TotalPlaysMilestone(void)
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        if (total % RankLog_rodata_80326A14[i] == 0) {
+        if (total % g_matchCountMultiples[i] == 0) {
             SetTitle(i + 0x18, 0);
             return 1;
         }
@@ -203,7 +203,7 @@ unsigned char TitleCheck_NewClearedCountStep(void)
             return 0;
         }
         for (i = 0; i < 16; i++) {
-            if (na == TitleCheck_NewClearedCountStep_rodata_80326A24[i]) {
+            if (na == g_clearedCountSteps[i]) {
                 SetTitle(i + 0x2C, 0);
                 return 1;
             }
@@ -236,7 +236,7 @@ unsigned char CheckTitle_OriginalKartCoinMilage(void)
     if (g_characterId < 0 || g_characterId >= 13) {
         return 0;
     }
-    if (milage >= CheckTitle_OriginalKartCoinMilage_rodata_80326A64[g_characterId][0] && milage <= CheckTitle_OriginalKartCoinMilage_rodata_80326A64[g_characterId][1]) {
+    if (milage >= g_originalKartCoinMilage[g_characterId][0] && milage <= g_originalKartCoinMilage[g_characterId][1]) {
         SetTitle(0x3F, 0);
         return 1;
     }
