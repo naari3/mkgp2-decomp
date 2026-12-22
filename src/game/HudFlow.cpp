@@ -1,5 +1,6 @@
+#define STRIPPED_HEADER_FUNCTION HudFlow_StrippedHeaderFunction
+#include "game/types/StrippedHeaderFunction.h"
 #include "game/types/clResultType00.h"
-void clResultType00::Destroy() { delete this; }
 clResultType00::clResultType00() {
     int cup=g_cupId;
     SetTableVariant(0);

@@ -93,7 +93,7 @@ byte-offset accesses and unit names are essentially done.
 | `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
 | Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
 | Units reordered after compiling (text / data) | 8 (222 functions, 97 data) | `tools/text_order.json`, `tools/data_order.json` |
-| Units with a declared extab order | 14 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22; clCGameDK and clCGameMR solved the same day (inline coin classes of CGameCoin.hpp, docs/thread_tips.md) |
+| Units with a declared extab order | 10 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22; clCGameDK and clCGameMR solved the same day (inline coin classes of CGameCoin.hpp, docs/thread_tips.md) |
 | Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
 | Units still NonMatching | 0 | |
 | Data-only units | 92 | autodata pieces; they go away as their users own their data |
@@ -1625,6 +1625,10 @@ Tried without result this round:
     .data and its name after clStaffrollTask, as when ~clTaskInterface is
     generated last. `inline` members drop the key function but flush
     ~clTaskInterface after the clStaffrollTask ctor. Unsolved.
+  - HudFlow, HudResultFlow, HudAlternate: solved 12-22 (Destroy in the class
+    body, -sym on, and a stripped global function generated last; see
+    include/game/types/StrippedHeaderFunction.h). The 12-02 notes below and
+    above tested a static function, which MWLD keeps.
   - HudFlow, HudResultFlow, HudAlternate (12-02): Destroy (`delete this`)
     is generated first and its .text is the last but the destructor thunk.
     Destroy as an inline virtual in the class (or out of line in a header

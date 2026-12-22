@@ -4293,25 +4293,40 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   clCSSceneAttract.cpp, ContinueScene.cpp. ShadowTree.c and Tachometer.c
   keep `#pragma exceptions on`: `-Cpp_exceptions on` for the unit changes
   the object.
-- HudFlow / HudResultFlow / HudAlternate and clGame.c have the same open
-  question. With `-sym on`, Destroy written in the class body (Hud) or the
-  generic `~teSingleton` of the header (clGame.c) gives the target's extab
-  order and the function's place in .text without any order entry. What is
-  left is one item the compiler writes at the end of the unit: the `@8@`
-  destructor thunk (Hud) and `__sinit_clGame_c`. Both go to the section of
-  the function generated last (clEnemyThink.cpp shows the rule: its
-  constructor is generated last, the AIOwn destructors it names follow, and
-  `__sinit` sits behind them in AIOwn.h's section). In the target they sit
-  behind the header function, although that function is generated early
-  (first in Hud, before RaceContext_EnsureSingleton in clGame.c). No
-  compiler from 1.0 to 2.7 puts the thunk there, 3.0 does but compiles
-  Destroy differently; `-sym full`, `-g` and the dwarf settings change
-  nothing. So the original generated something from a header last that the
-  link dropped. Ruled out: clGameOver (a unit of its own in front, and only
-  these three units create one), anything named by the constructor
-  (clResultType02's names only the base constructor and its table).
-  `~clSceneInterface` (weak, kept at 0x8007D0D4) is the candidate with the
-  right properties, but nothing in these units names it or the weak table.
+- HudFlow / HudResultFlow / HudAlternate and clGame.c had one question in
+  common, and one answer (their tools/extab_order.json entries are gone).
+  With `-sym on`, Destroy written in the class body (Hud) or the generic
+  `~teSingleton` of the header (clGame.c) gives the target's extab order and
+  the function's place in .text by itself. What was left is the item the
+  compiler writes at the end of the unit: the `@8@` destructor thunk (Hud)
+  and `__sinit_clGame_c`. In the target they sit behind the header function
+  although that function is generated early.
+- The rule (toy unit, GC/2.6, `-inline deferred -sym on`): the thunk and
+  `__sinit` go into the section of the function generated last. With plain
+  `-inline auto` the `__sinit` stays in the main file's section whatever
+  was generated last. clEnemyThink.cpp shows the deferred rule in the
+  target: its constructor is generated last, the AIOwn destructors it names
+  follow, and `__sinit` sits behind them in AIOwn.h's section.
+- So the original generated something last, from an included file, that is
+  not in the image. Under deferred inlining that is the first function
+  read. include/game/types/StrippedHeaderFunction.h stands in for it (marked
+  fakematch: which function it was is not known). MWLD strips an
+  unreferenced GLOBAL function symbol by symbol and keeps an unreferenced
+  STATIC one, and it only strips at all when the object still has its
+  .comment section: clGame.c moved from DATA_ALIGN4_TUS to
+  DATA_ALIGN4_WEAK_TUS for that. A shared global name is a multiply-defined
+  error before stripping, so each unit names its own.
+- Ruled out before that: no compiler from 1.0 to 2.7 puts the thunk behind
+  Destroy (3.0 does, but compiles Destroy differently); `-sym full`, `-g`
+  and the dwarf settings change nothing; clGameOver is a unit of its own in
+  front; nothing in the Hud units names `~clSceneInterface` or its weak
+  table.
+- Trap: a link that passes while the unit's entry is still in
+  tools/extab_order.json proves nothing, the reorder step rebuilds the
+  object. Remove the entry first.
+- Section order under `-sym on` (toy unit, both inlining modes): the main
+  file's .text first, then one section per other file in the order in which
+  its first function is GENERATED (not read).
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
