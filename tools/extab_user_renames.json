@@ -6834,12 +6834,12 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "@185": "@etb_800152C4",
     "@186": "@eti_800280A0",
-    "@222": "@etb_800152CC",
-    "@223": "@eti_800280AC",
-    "@262": "@etb_800152D4",
-    "@263": "@eti_800280B8",
-    "@413": "@etb_800152EC",
-    "@414": "@eti_800280C4"
+    "@213": "@etb_800152CC",
+    "@214": "@eti_800280AC",
+    "@253": "@etb_800152D4",
+    "@254": "@eti_800280B8",
+    "@404": "@etb_800152EC",
+    "@405": "@eti_800280C4"
   },
   "src/game/KartInfoPanel.cpp": {
     "__dt__11TextManagerFv": "TextManager_Dtor",
@@ -9849,7 +9849,13 @@
     "lbl_80317414": "global:lbl_80317414",
     "lbl_80317424": "global:lbl_80317424",
     "lbl_80317434": "global:lbl_80317434",
-    "lbl_80317444": "global:lbl_80317444"
+    "lbl_80317444": "global:lbl_80317444",
+    "@110": "@etb_80009370",
+    "@111": "@eti_80021E84",
+    "@148": "@etb_80009378",
+    "@149": "@eti_80021E90",
+    "@175": "@etb_80009380",
+    "@176": "@eti_80021E9C"
   },
   "src/game/RankLog.cpp": {
     "ms_instance__23teSingleton<9clRankLog>": "g_rankLog",

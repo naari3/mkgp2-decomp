@@ -3660,6 +3660,23 @@ where the source needs an object (KartMovement `*(const volatile float
   1.5/3, which no order of the five functions gives.
 
 
+## Unrolled checksum loops need no pragma (12-22)
+
+`Card_VerifyChecksum` and `PlayerData_ReadCardVersion` carried
+`#pragma ppc_unroll_factor_limit 1` / `opt_unroll_count 16` and a hand-split
+16-byte loop. The plain `for (i = 0; i < 0x45; i++) sum += *p++;` already
+gives the 16x unroll plus scalar remainder; the pragmas only fixed register
+numbers. What fixes them naturally:
+
+- a separate cursor `u8 *p;` assigned (`p = raw;`) in the statement right
+  after the call that still uses `raw` (before the call, or inside the
+  argument, gives other registers);
+- the later signature loop indexed (`table[j] != value`) instead of walking
+  an `expected` pointer.
+
+When a pragma-marked loop differs only by a register swap, try a copy of the
+pointer first.
+
 ## "Scaled index in the result register" fakematches: amnet, clCSSceneCourceAdj, amcoin (2026-12-22)
 
 Three markers are one shape: the target computes `index * size` into the
