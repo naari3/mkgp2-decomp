@@ -43,7 +43,6 @@ void SoundMgr_Play(int id);
 int CreditMgr_GetCreditCount(int slot);
 
 double fmod(double x, double y);
-int isJapanese(void);
 
 void CreditMgr_PollInsertAndPlay(unsigned char silent);
 int CreditMgr_GetCoinCount(unsigned char noClamp);
@@ -57,6 +56,7 @@ C_REGION_END
 #define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
 #include "game/ResCtrlDtor.h"
+#include "game/BootDispatcher.h"
 
 extern "C" void ResCtrl_Clear(ResCtrl *ctrl);
 extern "C" void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);

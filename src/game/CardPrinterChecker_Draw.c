@@ -34,6 +34,7 @@ C_REGION_END
 
 #define TEXTMANAGER_EXTERN_CTOR
 #include "game/types/TextManager.h"
+#include "game/BootDispatcher.h"
 
 extern "C" {
 extern const char *const g_printerErrorLabels[][2][2]; /* status error labels [code - 1][isJapanese][line] */
@@ -45,7 +46,6 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
 extern unsigned long strlen(const char *s);
-int isJapanese(void);
 void TexMgr_SetTexture(void *self, const char *text, ...);
 void TexMgr_SetPos(void *self, float x, float y);
 void *TextRenderer_GetInstance(void);

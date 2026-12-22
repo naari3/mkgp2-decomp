@@ -117,14 +117,13 @@ extern void MemoryManager_TimedFree(void *p);
 
 extern void DebugPrintf(const char *fmt, ...);
 extern void MemoryManager_TimedFree(void *p);
-extern void Frame_PostDrawOverlay(void);
-extern void Frame_UpdatePerFrameState(void);
 
 
 /* ---- NamCam_Init.c ---- */
 /* Allocate the NAM camera receiver: a 512 KiB frame buffer followed by
  * the socket state, set up for port 80 on PCB 0's address. */
 #include "game/types/NamCam.h"
+#include "game/BootDispatcher.h"
 
 extern void *Alloc(unsigned long size);
 extern char *PcbIdToIpString(int pcb);

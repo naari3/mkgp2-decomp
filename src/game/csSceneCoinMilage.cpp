@@ -184,7 +184,6 @@ extern const float lbl_806DB310;
 extern const float lbl_806DB314;
 extern const float lbl_806DB318;
 extern const float lbl_806DB31C;
-int isJapanese(void);
 int rand(void);
 double cos(double x);
 int sprintf(char *buf, const char *fmt, ...);
@@ -623,6 +622,7 @@ struct clCSSceneCoinMilage : SceneBase {
 
 #include "game/singleton.h"
 #include "game/PCBCheck.h"
+#include "game/BootDispatcher.h"
 
 
 
