@@ -1,7 +1,7 @@
+#include "game/ChoicePanel.h"
 #include "game/types/clRsContinueTask.h"
 extern "C" {
 void SpritePairOwner_Draw(SpritePairOwner *);
-void ChoicePanel_Draw(ChoicePanel *);
 }
 void clRsContinueTask::Draw() {
     list.p->Draw();

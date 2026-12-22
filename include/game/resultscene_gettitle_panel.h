@@ -20,10 +20,9 @@
 inline void clCSPartsGetTitle::Finish() { delete this; }
 
 inline ChoicePanel::~ChoicePanel() {
-    void **it;
-    for (it = sprites.data; it != sprites.data + sprites.b; ++it) Sprite_Destroy((Sprite *)(*it), 1);
-    for (it = labels.data; it != labels.data + labels.b; ++it) {
-        if (*it) delete (char *)*it;
+    for (std::vector<Sprite *>::iterator it = sprites.begin(); it != sprites.end(); ++it) Sprite_Destroy(*it, 1);
+    for (std::vector<ResultPopupText *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) {
+        delete *jt;
     }
 }
 
@@ -50,17 +49,17 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
         }
     }
     void **it;
-    for (it = sprites.data; it != sprites.data + sprites.b; ++it) *it = 0;
-    for (it = labels.data; it != labels.data + labels.b; ++it) *it = 0;
-    *PtrVec_At(&sprites, 0) = new Sprite(
+    for (it = (void **)sprites.begin(); it != (void **)sprites.end(); ++it) *it = 0;
+    for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) *it = 0;
+    sprites.at(0) = new Sprite(
         mode == 0 ? g_titlePopupAnims[PopupInfo_Get(idxA)->a].pad0 : g_titlePopupAnims[PopupInfo_Get(idxA)->a].anim10,
         1, 0);
-    *PtrVec_At(&sprites, 1) = new Sprite(
+    sprites.at(1) = new Sprite(
         mode == 1 ? g_titlePopupAnims[PopupInfo_Get(idxB)->b].pad0 : g_titlePopupAnims[PopupInfo_Get(idxB)->b].anim10,
         1, 0);
-    Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&sprites, 0)), 0x23e7, 0x1ecd);
-    Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&sprites, 1)), 0x23e7, 0x1ecd);
-    for (it = labels.data; it != labels.data + labels.b; ++it) {
+    Sprite_SetAnimParam(sprites.at(0), 0x23e7, 0x1ecd);
+    Sprite_SetAnimParam(sprites.at(1), 0x23e7, 0x1ecd);
+    for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) {
         *it = new ResultPopupText;
         TexMgr_SetTexture(*it, lbl_806D884C);
         ((ResultPopupText *)*it)->font = 1;
@@ -69,21 +68,21 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     }
     {
         PopupInfo *info = PopupInfo_Get(idxA);
-        TexMgr_SetTexture(*PtrVec_At(&labels, 0), info->textA);
+        TexMgr_SetTexture(labels.at(0), info->textA);
     }
     {
         PopupInfo *info = PopupInfo_Get(idxA);
-        TexMgr_SetTexture(*PtrVec_At(&labels, 1), info->textB);
+        TexMgr_SetTexture(labels.at(1), info->textB);
     }
     {
         PopupInfo *info = PopupInfo_Get(idxB);
-        TexMgr_SetTexture(*PtrVec_At(&labels, 2), info->textC);
+        TexMgr_SetTexture(labels.at(2), info->textC);
     }
     {
         PopupInfo *info = PopupInfo_Get(idxB);
-        TexMgr_SetTexture(*PtrVec_At(&labels, 3), info->textD);
+        TexMgr_SetTexture(labels.at(3), info->textD);
     }
-    for (it = labels.data; it != labels.data + labels.b; ++it) TexMgr_ApplyAlign(*it);
+    for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) TexMgr_ApplyAlign(*it);
     ChoicePanel_UpdateCredits(this);
     PopupSprite_SetPos((Sprite *)frame.s, lbl_806D87D4, lbl_806D8850);
     PopupSprite_SetPos((Sprite *)cursor.s, lbl_806D87D4, lbl_806D8850);
@@ -116,13 +115,13 @@ extern "C" inline void ChoicePanel_StartConfirm(ChoicePanel *o) {
     } else {
         anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim14;
     }
-    Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 0)), anim, 1, 0);
+    Sprite_SetupAnim(o->sprites.at(0), anim, 1, 0);
     if (o->mode == 1) {
         anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].animC;
     } else {
         anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim14;
     }
-    Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 1)), anim, 1, 0);
+    Sprite_SetupAnim(o->sprites.at(1), anim, 1, 0);
     ChoicePanel_RefreshLayout(o);
     o->state = 3;
 }
@@ -131,13 +130,13 @@ extern "C" inline void ChoicePanel_TickConfirm(ChoicePanel *o) {
     if (o->active) {
         UiSE_Decide2();
         if (o->mode == 0) {
-            Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 1)), g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim18, 1, 0);
-            TexMgr_SetTexture(*PtrVec_At(&o->labels, 2), lbl_806D884C);
-            TexMgr_SetTexture(*PtrVec_At(&o->labels, 3), lbl_806D884C);
+            Sprite_SetupAnim(o->sprites.at(1), g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim18, 1, 0);
+            TexMgr_SetTexture(o->labels.at(2), lbl_806D884C);
+            TexMgr_SetTexture(o->labels.at(3), lbl_806D884C);
         } else {
-            Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 0)), g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim18, 1, 0);
-            TexMgr_SetTexture(*PtrVec_At(&o->labels, 0), lbl_806D884C);
-            TexMgr_SetTexture(*PtrVec_At(&o->labels, 1), lbl_806D884C);
+            Sprite_SetupAnim(o->sprites.at(0), g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim18, 1, 0);
+            TexMgr_SetTexture(o->labels.at(0), lbl_806D884C);
+            TexMgr_SetTexture(o->labels.at(1), lbl_806D884C);
         }
         SpriteAnim_Release((Sprite *)o->cursor.s);
         ChoicePanel_RefreshLayout(o);
@@ -148,14 +147,14 @@ extern "C" inline void ChoicePanel_TickConfirm(ChoicePanel *o) {
 extern "C" inline void ChoicePanel_TickHide(ChoicePanel *o) {
     int cnt = 0;
     void **it;
-    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
+    for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) {
         if (!SpriteAnim_IsPlaying2((Sprite *)(*it))) cnt++;
     }
     if (cnt == 2) {
         if (o->mode == 0) {
-            Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 0)), g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim8, 1, 0);
+            Sprite_SetupAnim(o->sprites.at(0), g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim8, 1, 0);
         } else {
-            Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 1)), g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim8, 1, 0);
+            Sprite_SetupAnim(o->sprites.at(1), g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim8, 1, 0);
         }
         ChoicePanel_RefreshLayout(o);
         o->fadeAlpha = 0x80;
@@ -169,21 +168,21 @@ extern "C" inline void ChoicePanel_TickHide(ChoicePanel *o) {
 extern "C" inline void ChoicePanel_RefreshLayout(ChoicePanel *o) {
     PopupSprite_SetPos(POPUP_SPR(o, 0), o->ax, o->ay);
     PopupSprite_SetPos(POPUP_SPR(o, 1), o->bx, o->by);
-    Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&o->sprites, 0)), 0x23e7, 0x1ecd);
-    Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&o->sprites, 1)), 0x23e7, 0x1ecd);
+    Sprite_SetAnimParam(o->sprites.at(0), 0x23e7, 0x1ecd);
+    Sprite_SetAnimParam(o->sprites.at(1), 0x23e7, 0x1ecd);
     {
         PopupInfo *inf = PopupInfo_Get(o->idxA);
-        Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&o->sprites, 0)), 0x1cfb, inf->a4);
+        Sprite_SetAnimParam(o->sprites.at(0), 0x1cfb, inf->a4);
     }
     {
         PopupInfo *inf = PopupInfo_Get(o->idxB);
-        Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&o->sprites, 1)), 0x1cfb, inf->b14);
+        Sprite_SetAnimParam(o->sprites.at(1), 0x1cfb, inf->b14);
     }
-    Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&o->sprites, 1)), 0x1565, 0x1566);
-    Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&o->sprites, 1)), 0x1cf5, 0x1cf6);
-    Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&o->sprites, 1)), 0x1563, 0x1564);
+    Sprite_SetAnimParam(o->sprites.at(1), 0x1565, 0x1566);
+    Sprite_SetAnimParam(o->sprites.at(1), 0x1cf5, 0x1cf6);
+    Sprite_SetAnimParam(o->sprites.at(1), 0x1563, 0x1564);
     if ((signed char)g_backupData[0x20] == 2) {
-        Sprite_SetAnimParam((Sprite *)(*PtrVec_At(&o->sprites, 0)), 0x1cfb, 0x1d01);
+        Sprite_SetAnimParam(o->sprites.at(0), 0x1cfb, 0x1d01);
     }
     if (o->mode == 0) {
         PopupSprite_SetScale(POPUP_SPR(o, 0), 1.0f);
@@ -212,14 +211,14 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
             o->credits = credits;
             if (!isJapanese()) {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                void **text = PtrVec_At(&o->labels, 0);
+                void **text = (void **)&o->labels.at(0);
                 TexMgr_SetTexture(*text, info->textA, CreditMgr_GetCreditCount(o->creditMgr));
-                TexMgr_ApplyAlign(*PtrVec_At(&o->labels, 0));
+                TexMgr_ApplyAlign(o->labels.at(0));
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                void **text = PtrVec_At(&o->labels, 1);
+                void **text = (void **)&o->labels.at(1);
                 TexMgr_SetTexture(*text, info->textB, CreditMgr_GetCreditCount(o->creditMgr));
-                TexMgr_ApplyAlign(*PtrVec_At(&o->labels, 1));
+                TexMgr_ApplyAlign(o->labels.at(1));
             }
         } else if (unavailable == 1) {
             o->creditOn = 0;
@@ -228,21 +227,21 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
             o->mode = 0;
             {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                TexMgr_SetTexture(*PtrVec_At(&o->labels, 0), info->textA);
+                TexMgr_SetTexture(o->labels.at(0), info->textA);
             }
             {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                TexMgr_SetTexture(*PtrVec_At(&o->labels, 1), info->textB);
+                TexMgr_SetTexture(o->labels.at(1), info->textB);
             }
-            TexMgr_ApplyAlign(*PtrVec_At(&o->labels, 0));
-            TexMgr_ApplyAlign(*PtrVec_At(&o->labels, 1));
+            TexMgr_ApplyAlign(o->labels.at(0));
+            TexMgr_ApplyAlign(o->labels.at(1));
             if (o->state == 0) {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 0)), g_titlePopupAnims[info->a].pad0, 1, 0);
+                Sprite_SetupAnim(o->sprites.at(0), g_titlePopupAnims[info->a].pad0, 1, 0);
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
-                Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 0)), g_titlePopupAnims[info->a].pad4, 1, 0);
-                SpriteAnim_SetFlag((Sprite *)(*PtrVec_At(&o->sprites, 0)), 1);
+                Sprite_SetupAnim(o->sprites.at(0), g_titlePopupAnims[info->a].pad4, 1, 0);
+                SpriteAnim_SetFlag(o->sprites.at(0), 1);
             }
             if (PopupInput_Peek()) {
                 InputState *input = PopupInput_Get();
@@ -264,37 +263,37 @@ extern "C" inline void ChoicePanel_PlaceTexts(ChoicePanel *o) {
         offset = lbl_806D87C4;
         scale = lbl_806D8848;
     }
-    SpriteAnim_Sample((Sprite *)(*PtrVec_At(&o->sprites, 0)), 0x23e5, (SpriteAnimSample *)pos);
-    TexMgr_SetPos(*PtrVec_At(&o->labels, 0), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
-    TexMgr_SetScale(*PtrVec_At(&o->labels, 0), pos[2] * scale, pos[3] * scale);
-    TexMgr_SetAngle(*PtrVec_At(&o->labels, 0), pos[4]);
+    SpriteAnim_Sample(o->sprites.at(0), 0x23e5, (SpriteAnimSample *)pos);
+    TexMgr_SetPos(o->labels.at(0), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
+    TexMgr_SetScale(o->labels.at(0), pos[2] * scale, pos[3] * scale);
+    TexMgr_SetAngle(o->labels.at(0), pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 0)->color;
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 0)->color = c;
     }
-    SpriteAnim_Sample((Sprite *)(*PtrVec_At(&o->sprites, 0)), 0x1ecd, (SpriteAnimSample *)pos);
-    TexMgr_SetPos(*PtrVec_At(&o->labels, 1), pos[0] + offset, pos[1]);
-    TexMgr_SetScale(*PtrVec_At(&o->labels, 1), pos[2] * scale, pos[3] * scale);
-    TexMgr_SetAngle(*PtrVec_At(&o->labels, 1), pos[4]);
+    SpriteAnim_Sample(o->sprites.at(0), 0x1ecd, (SpriteAnimSample *)pos);
+    TexMgr_SetPos(o->labels.at(1), pos[0] + offset, pos[1]);
+    TexMgr_SetScale(o->labels.at(1), pos[2] * scale, pos[3] * scale);
+    TexMgr_SetAngle(o->labels.at(1), pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 1)->color;
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 1)->color = c;
     }
-    SpriteAnim_Sample((Sprite *)(*PtrVec_At(&o->sprites, 1)), 0x23e5, (SpriteAnimSample *)pos);
-    TexMgr_SetPos(*PtrVec_At(&o->labels, 2), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
-    TexMgr_SetScale(*PtrVec_At(&o->labels, 2), pos[2] * scale, pos[3] * scale);
-    TexMgr_SetAngle(*PtrVec_At(&o->labels, 2), pos[4]);
+    SpriteAnim_Sample(o->sprites.at(1), 0x23e5, (SpriteAnimSample *)pos);
+    TexMgr_SetPos(o->labels.at(2), (12.0f + pos[0]) + offset, 12.0f + pos[1]);
+    TexMgr_SetScale(o->labels.at(2), pos[2] * scale, pos[3] * scale);
+    TexMgr_SetAngle(o->labels.at(2), pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 2)->color;
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
         POPUP_TXT(o, 2)->color = c;
     }
-    SpriteAnim_Sample((Sprite *)(*PtrVec_At(&o->sprites, 1)), 0x1ecd, (SpriteAnimSample *)pos);
-    TexMgr_SetPos(*PtrVec_At(&o->labels, 3), pos[0] + offset, pos[1]);
-    TexMgr_SetScale(*PtrVec_At(&o->labels, 3), pos[2] * scale, pos[3] * scale);
-    TexMgr_SetAngle(*PtrVec_At(&o->labels, 3), pos[4]);
+    SpriteAnim_Sample(o->sprites.at(1), 0x1ecd, (SpriteAnimSample *)pos);
+    TexMgr_SetPos(o->labels.at(3), pos[0] + offset, pos[1]);
+    TexMgr_SetScale(o->labels.at(3), pos[2] * scale, pos[3] * scale);
+    TexMgr_SetAngle(o->labels.at(3), pos[4]);
     {
         unsigned int c = POPUP_TXT(o, 3)->color;
         c = __rlwimi(c, (int)(lbl_806D87F4 * pos[8]), 0, 24, 31);
@@ -356,18 +355,18 @@ extern "C" inline void ChoicePanel_Update(void *self, int step, bool confirm) {
         int anim;
         if (o->mode == 0) anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].pad4;
         else anim = g_titlePopupAnims[PopupInfo_Get(o->idxA)->a].anim14;
-        Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 0)), anim, 1, 0);
+        Sprite_SetupAnim(o->sprites.at(0), anim, 1, 0);
         if (o->mode == 1) anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].pad4;
         else anim = g_titlePopupAnims[PopupInfo_Get(o->idxB)->b].anim14;
-        Sprite_SetupAnim((Sprite *)(*PtrVec_At(&o->sprites, 1)), anim, 1, 0);
-        SpriteAnim_SetFlag((Sprite *)(*PtrVec_At(&o->sprites, 0)), 1);
-        SpriteAnim_SetFlag((Sprite *)(*PtrVec_At(&o->sprites, 1)), 1);
+        Sprite_SetupAnim(o->sprites.at(1), anim, 1, 0);
+        SpriteAnim_SetFlag(o->sprites.at(0), 1);
+        SpriteAnim_SetFlag(o->sprites.at(1), 1);
         ((Sprite *)o->cursor.s)->rot = o->mode == 0 ? lbl_806D87C8 : lbl_806D8838;
         ChoicePanel_RefreshLayout(o);
         o->shownMode = o->mode;
     }
     void **it;
-    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) {
+    for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) {
         Sprite_AdvanceAnim((Sprite *)(*it), lbl_806D8830);
     }
     Sprite_AdvanceAnim((Sprite *)o->frame.s, lbl_806D8830);
@@ -406,11 +405,11 @@ extern "C" inline void ChoicePanel_Draw(ChoicePanel *o) {
             SpriteHandle_DrawOnce_r(&r, 4);
         }
     }
-    for (it = o->sprites.data; it != o->sprites.data + o->sprites.b; ++it) SpriteAnim_Draw((Sprite *)(*it));
+    for (it = (void **)o->sprites.begin(); it != (void **)o->sprites.end(); ++it) SpriteAnim_Draw((Sprite *)(*it));
     mgr = TextRenderer_GetInstance();
     {
         void **jt;
-        for (jt = o->labels.data; jt != o->labels.data + o->labels.b; ++jt) TextRenderer_Draw(mgr, *jt, 5);
+        for (jt = (void **)o->labels.begin(); jt != (void **)o->labels.end(); ++jt) TextRenderer_Draw(mgr, *jt, 5);
     }
     SpriteAnim_Draw((Sprite *)o->cursor.s);
 }

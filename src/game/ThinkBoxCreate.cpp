@@ -54,6 +54,7 @@ public:
 /* ==== game/fn_801EC3DC.c (0x801ec3dc) ==== */
 #pragma cplusplus off
 #include "game/types/c_region.h"
+#include "game/types/KartTuningEntry.h"
 C_REGION_BEGIN
 typedef int s32;
 s32 EnemyParam_GetStartPhaseSeconds();
@@ -189,7 +190,7 @@ void EnemyItemTable_GetAux();
 void EnemyParam_GetAux();
 int AI_GetPathId(AIKart *);
 KartDriver *KartController_GetRenderObj(void *);
-void *GetKartTuningEntry(void *, int, int, int);
+KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
 void AI_SetAvoidance(AIKart *, int);
 void AI_PickRunChance(AIKart *);
 void *CarObjects_FindByEventType(int, int *);
@@ -219,12 +220,11 @@ p->distanceSquared = lbl_806DA3F4;
 p->avoidState = 0;
 p->avoidTimer = -1;
 }
-struct SlotTuning { char pad[0x50]; int mode; };
-static inline SlotTuning *GetSlotTuning(int i) {
+static inline KartTuningEntry *GetSlotTuning(int i) {
 int cup;
 int round = g_roundIndex;
 cup = g_cupId;
-return (SlotTuning *)GetKartTuningEntry(GetEnemyParam(), cup, round, i);
+return GetKartTuningEntry(GetEnemyParam(), cup, round, i);
 }
 static inline void InitializeSlot(int i, int flag) {
 ProcessSystemTick(0);
@@ -238,8 +238,8 @@ Read_U32[i] = ctrl;
 g_aiPairRecords[i].kartId = AI_GetPathId(ctrl);
 g_aiPairRecords[i].driver = KartController_GetRenderObj(ctrl);
 if (g_gameMode == 0) {
-SlotTuning *tuning = GetSlotTuning(i);
-if (tuning->mode == 1) AI_SetAvoidance(ctrl, 0);
+KartTuningEntry *tuning = GetSlotTuning(i);
+if (tuning->avoidMode == 1) AI_SetAvoidance(ctrl, 0);
 else AI_SetAvoidance(ctrl, 1);
 } else AI_SetAvoidance(ctrl, 0);
 AI_PickRunChance(ctrl);
@@ -665,9 +665,8 @@ if (nearest >= 0) {
 FramePairRecord *p=&FramePairs()[nearest];
 int cup, round;
 round=g_roundIndex; cup=g_cupId;
-struct Tuning { char pad[0x18];float duration; };
-Tuning *t=(Tuning *)GetKartTuningGPSpeedParams(GetEnemyParam(),cup,round,nearest);
-if (p->catchupTimer == 0) p->catchupTimer=(int)(lbl_806DA40C*t->duration);
+GPSpeedParams *t=GetKartTuningGPSpeedParams(GetEnemyParam(),cup,round,nearest);
+if (p->catchupTimer == 0) p->catchupTimer=(int)(lbl_806DA40C*t->cooldown);
 p->catchupDistanceSq=distance;
 } else {
 for (int i=0;i<8;++i) {
@@ -825,7 +824,6 @@ AI_SetItemRestore(ctrl, items[ReplayRandCursor_Advance(items, count, 0)]);
 #pragma use_lmw_stmw on
 extern "C" {
 typedef struct GPOwner { AISpeedOwner common; int field10, followDistance; } GPOwner;
-typedef struct GPSpeedParams { float normalDistance, normalA, normalB, retreatDistance, retreatA, retreatB, cooldown; } GPSpeedParams;
 extern GPSpeedParams *GetKartTuningGPSpeedParams(void *, int, int, int);
 extern int abs(int);
 extern float AI_CalcItemSpeedBonus(struct AIItemState *, int, float, float);

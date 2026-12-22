@@ -1,5 +1,7 @@
 #ifndef CONTINUE_SCENE_PRIVATE_H
 #define CONTINUE_SCENE_PRIVATE_H
+
+#include "game/ChoicePanel.h"
 /*
  * Continue (insert coin) flow scene @ 0x8024D764..0x8024E338.
  *
@@ -77,9 +79,6 @@ void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
 void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
 void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
-void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
-void ChoicePanel_dtor(ChoicePanel *p, int flag);
-void ChoicePanel_Close(ChoicePanel *p);
 void TweenI_Set(clIntCounter *f, int a, int b, int c);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(ItemDisplay *d);

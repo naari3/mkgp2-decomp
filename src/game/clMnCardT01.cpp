@@ -14,7 +14,6 @@ extern const float lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7FC;
 extern const int lbl_806DA848;
 PanelSlot *PtrVec_At(void *, int);
 
-void ChoicePanel_Choose(void *, int, int); void ChoicePanel_Close(void *);
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
@@ -60,8 +59,8 @@ extern const float lbl_806DA81C, lbl_806DA800;
 extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
-void CoinCounter_Show(void *); void ChoicePanel_Choose(void *, int, int);
-void ChoicePanel_Close(void *); void clTimerDisp_SetTime(clTimerDisp *, float);
+void CoinCounter_Show(void *);
+void clTimerDisp_SetTime(clTimerDisp *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Hide(void *);
 void SpritePairOwner_FadeOut(void *); void card_save_trigger(int);
@@ -292,7 +291,7 @@ void clMnCardT01::Update() {
     SpritePairOwner_Tick(self->prompt.p);
 }
 
-extern "C" { void ChoicePanel_Draw(void *); void CoinCounter_Update(void *); void FlowPanel_Draw(void *); void SpritePairOwner_Draw(void *); }
+extern "C" { void CoinCounter_Update(void *); void FlowPanel_Draw(void *); void SpritePairOwner_Draw(void *); }
 void clMnCardT01::Draw() {
     if (detail) ChoicePanel_Draw(detail);
     if (counter) CoinCounter_Update(counter);

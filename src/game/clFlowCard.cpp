@@ -1,4 +1,5 @@
 #include "game/clFlow.h"
+#include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/text_word.h"
@@ -128,9 +129,6 @@ void TexMgr_SetTexture(void *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool press);
-void ChoicePanel_Draw(ChoicePanel *p);
-void ChoicePanel_Close(ChoicePanel *p);
-void ChoicePanel_Choose(ChoicePanel *p, int a, int b);
 void FlowPanel_SetLayer(FlowPanel *w, int a);
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 void FlowPanel_Close(FlowPanel *w);

@@ -221,8 +221,8 @@ static inline int RecordRefill(ItemSelectState *self, PlayerData *playerData,
                               const RefillChoice *choice, int &row, int &item) {
     int column = choice->column;
     row = choice->row;
-    self->slots[self->slotIndex].row = column;
-    self->slots[self->slotIndex].col = row;
+    self->slots[self->slotIndex].col = column;
+    self->slots[self->slotIndex].row = row;
     self->slots[self->slotIndex].item = RefillItem(column, row);
     int unlocked = PlayerData_ResolveUnlockedIdByIndex(playerData, self->slots[self->slotIndex].item);
     item = Item_GetIconSprite(unlocked, 0);
@@ -955,14 +955,12 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
             if (choice->selected == 0 && choice->done == 1) {
                 i = ChoiceColumn(choice);
                 row = choice->row;
-                struct SlotsView { char padding[0x15c]; int slots[3][3]; };
-                SlotsView *view = (SlotsView *)self;
-                view->slots[self->slotIndex][0] = i;
-                view->slots[self->slotIndex][1] = row;
-                view->slots[self->slotIndex][2] = GridItem(g_itemGridIds, i, row);
+                self->slots[self->slotIndex].col = i;
+                self->slots[self->slotIndex].row = row;
+                self->slots[self->slotIndex].item = GridItem(g_itemGridIds, i, row);
                 SelectChoice((RefillChoice *)self->iconArray, self->slotIndex, choiceResources);
                 int item = Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
-                    view->slots[self->slotIndex][2]), 0);
+                    self->slots[self->slotIndex].item), 0);
                 SpriteAnimParamBlock_SetAnimParamCached(self->groups[self->slotIndex + 3], 0x13b9, item);
                 Sprite *sprite = GroupSprite(self->groups[self->slotIndex + 3]);
                 sprite->x = choiceX[i];

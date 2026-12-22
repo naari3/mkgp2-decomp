@@ -20,7 +20,7 @@ struct ItemSelectState {
     TextManager *auxBuffer;
     int fadeAlpha,slotIndex,resultCode,phase;
     unsigned char doneFlag,shownFlag,pad15a[2];
-    struct Slot { int row, col, item; } slots[3];
+    struct Slot { int col, row, item; } slots[3];
     ItemSelectState();
     ~ItemSelectState();
 };

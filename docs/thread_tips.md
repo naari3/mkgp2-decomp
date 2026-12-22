@@ -2035,9 +2035,10 @@ object.
   Until 99e6cd2b4 it wrote `"": ...` json keys for an object at offset 0 of
   its section; after any join still check `grep -n '"": '
   tools/extab_user_renames.json`.
-- **Abandoned:** PtrVector_ConstructFill into resultscene_nm1.cpp (the
-  "vector length error" static and the std exception RTTI name strings land
-  mid-.rodata instead of at its end). Turning clCSSceneAttract's
+- **Done 12-22 after all:** PtrVector_ConstructFill into resultscene_nm1.cpp,
+  as the implicit `__vector_pod<unsigned long>::init` of the unit's real
+  std::vector (see "Real std::vector removes the inline size knob"). The
+  hand-written copy had failed because its strings landed mid-.rodata. Turning clCSSceneAttract's
   `dtor_80157850` / `dtor_801578C8` (json: `__dt__8SprListCFv`,
   `__dt__10SceneListAFv`) into real `~SprListC` / `~SceneListA`
   definitions gives the right size (0x78, with two nested inline null
@@ -4635,6 +4636,56 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   is not the answer in any of the three: nm1 then loses the list and
   holder destructors the target inlines, KartMovement the pieces above.
 
+## What does not explain "generated behind the user, never inlined" (12-22)
+
+The header functions of resultscene_nm1 (ChoicePanel), clFlowCard (five
+state classes) and KartMovement (vector, matrix, curves) are generated
+lazily behind their first user, which only inline functions do, and yet the
+target never expands one of them, down to `CoinWait_TickFinish` (32 bytes,
+`{ CoinWait_Finish(self); }`, called once from a switch). Ruled out by toys
+(a class with Tick / Tock / Update in a header, a user in the .cpp; GC/2.6,
+`-inline deferred,noauto` and `-inline noauto`, -sym on) and by trials in
+the units:
+
+- weak or global: not visible in the image. The binding in symbols.txt is
+  ours; only one copy of a weak function survives the link, in the first
+  unit that has it, and it looks like any other function there. "Every
+  function is global" is therefore no evidence against header functions.
+- How the member is written: bodies in the class, `inline` bodies below the
+  class (callers first or callees first), declared `inline` in the class,
+  static members, free `extern "C" inline` functions: all are expanded.
+- The body coming after the first call (the header included at the end of
+  resultscene_nm1.cpp, declarations plain): still expanded under deferred.
+- virtual: in-class virtual functions do stay out of line and are weak in
+  the header's section, but the classes here have no table pointer
+  (CardRead starts with `mode` at offset 0).
+- Plain or static functions in an included file: never lazy. Deferred
+  generates them last-defined first, otherwise in place.
+- Function templates: never expanded, but generated at the end of the unit.
+- Unit settings: `-inline off` and `dont_inline on` to the end of the file
+  also stop the expansions the targets do have (list and holder
+  destructors in nm1; Mtx44S_Mul, the curve pieces and constructors in
+  KartMovement). `level=1` / `level=2` cut by depth, not by function.
+  `inline_bottom_up off` blows Update up. No `-ipa` in this compiler.
+  `dont_inline on` around the definitions or around the callers does
+  nothing.
+- Size: works only where the sizes separate (nm1's two functions at 360).
+  It cannot keep a 32-byte wrapper out.
+- A caller's total budget is real but not the answer: in the KartMovement
+  trial `inline_max_total_size(20000)` makes PhysicsStep swallow all
+  eleven helpers (10608 bytes); at the default none is expanded there, but
+  three of its own static helpers stop being expanded as well, and
+  UpdateSpeedCap (a small caller) still swallows the two lookups. Including
+  the four headers behind the static helpers gives the same result.
+
+- Members with `throw()`, with a try block, with a local that has a
+  destructor, or with a local static: all expanded.
+- Calls through a constant member pointer (`(this->*(&A::Tick))()`): the
+  members stay out of line, but they are generated at the end of the unit
+  under deferred and ahead of everything otherwise, not behind the user.
+
+Not tried: the real MSL containers in place of our reconstructions.
+
 ## Marks below 0x801D0000: classes, and what was tried on 12-22
 
 - 49 marks besides the two decided ones (StrippedHeaderFunction.h and
@@ -4661,6 +4712,52 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
   form and the difference it gives, and the unit-level discoveries of this
   week (generation order, header functions, unit flags) do not bear on a
   register choice inside one function.
+
+## Real std::vector removes the inline size knob; resultscene_nm1 (12-22)
+
+"Generated behind its user, yet never inlined" had no explanation in the
+language (see "What does not explain ..." above). In
+resultscene_nm1 the explanation is the container: with the hand-written
+ResultBuf the functions were smaller than in the original, so two of them
+went under the 512 inline limit and needed `inline_max_size(360)`. With the
+panel's lists as `std::vector<Sprite *>` and `std::vector<ResultPopupText *>`
+(MSL headers, `MslObject` + `*cflags_msl_cpp`) every function has the target
+size with the default limit, and the mark is gone.
+
+What it took:
+
+- `#define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>` (and the text
+  list) ahead of `resultscene_shared.h` in the one unit that holds the
+  panel; the other units keep the ResultBuf view. Loops use
+  `begin()`/`end()`, element access `at(i)`; ResultBuf got `begin()`/`end()`
+  so shared inline code compiles in both.
+- `~ChoicePanel` deletes the texts with a plain `delete *it;`. An
+  `if (*it) delete *it;` is 4 bytes longer.
+- The vector's instances are mapped per unit in
+  `tools/extab_user_renames.json`: the two `vector<...>` destructors to
+  `__dt__10ResultBuf1Fv` / `__dt__10ResultBuf2Fv`, `at` to `PtrVec_At`,
+  `init` to `PtrVector_ConstructFill`, `__nwa__FUl` to `AllocArray`,
+  `length_error`'s destructor to `ClStrPcb_Dtor`, `_RefCountedPtr`'s
+  constructor to `SharedPtr_Init`. The other weak MSL functions are dropped
+  by the linker.
+- `game/PtrVector_ConstructFill.cpp` was the vector's `init` and is now part
+  of the unit (splits, configure.py). A one-function unit that holds an MSL
+  template function right behind a unit using that container is that
+  unit's own instance.
+- `g_resultBufFill` was the `T()` default argument of the fill constructor.
+  The compiler makes that object (.sdata, 4 bytes) where it reads the first
+  function that is not inline and reaches the constructor call, here
+  `clCSPartsGetTitle::Update`. Initialised data defined later in the file
+  follows it, data defined earlier precedes it. The three group ids are
+  therefore defined behind Update (ASSUMED position).
+- After the MSL headers come in, every `@N` changes: rewrite the unit's
+  non-extab `@N` keys by section offset (readelf), then run
+  `extab_renumber.py`. `fix_at_keys.py` skips units with `extern:` keys.
+
+Check for other units: a function that is called out of line in the target
+but inlined by us, in a unit whose class holds a hand-written pointer list
+(ResultBuf, PtrVec, PtrVector), is a candidate. Sizes: `vector<T*>`
+destructor 100 bytes, `at` 208, `init` 300.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
