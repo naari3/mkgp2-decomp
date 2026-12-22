@@ -2603,6 +2603,12 @@ UpdateDisplaySpeed put 612/443/559/427 right, but the speed calculation
 (0.5, 1.6) either keeps 1.6 first (`if (unit != 1) v /= 1.6f; v * 0.5f`,
 text exact) or changes the else branch's schedule (if/else forms), so the
 unit still reads its pool from autodata.
+TaruItem (12-22): Dispatch's reason-3 and reason-0 cases as two static
+helpers above the first function put 0.0/0.087 and 5.0/0.26 first. Locals of
+an inlined helper are laid out after the caller's own blocks, later-declared
+higher: the rebound helper needed `Vec3 sound; Vec3 base; Vec3 velocity;` at
+its top, and the two identical "shatter" cases one shared static helper.
+`x = x + (-0.2f)` loaded the constant first where `x += -0.2f` matches.
 
 ### Draw2D text functions: position before the format (12-18, lane 3)
 

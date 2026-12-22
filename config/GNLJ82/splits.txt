@@ -1484,7 +1484,7 @@ game/ItemObject_Tick_Kind2c_Horn.c:
 	.sdata2     start:0x806D5CB8 end:0x806D5CD0
 
 game/autodata/sdata2_806D5CD0.c:
-	.sdata2     start:0x806D5CD0 end:0x806D6060
+	.sdata2     start:0x806D5CD0 end:0x806D5DE0
 
 game/ItemObject_ChainShellPair.c:
 	extab       start:0x8000B56C end:0x8000B584
@@ -1512,6 +1512,10 @@ game/TaruItem.c:
 	extabindex  start:0x80023DBC end:0x80023DE0
 	.text       start:0x800E9E94 end:0x800EADB4
 	.data       start:0x80421598 end:0x804215C0
+	.sdata2     start:0x806D5DE0 end:0x806D5E28
+
+game/autodata/sdata2_806D5E28.c:
+	.sdata2     start:0x806D5E28 end:0x806D6060
 
 game/EggItem.c:
 	extab       start:0x8000B5DC end:0x8000B5F4
