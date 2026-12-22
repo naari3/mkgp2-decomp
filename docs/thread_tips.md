@@ -3169,7 +3169,9 @@ linker removes it from .text and only the constants remain.
   clFlowBtPlease.cpp, PlayerData_GrantItem.c, clEnemyThink.cpp,
   Sci2Card_BuildRetryReceiptLine.c, RankLog_rodata.inc,
   auto_ONKARTHIT_block.c, and the autodata units rodata_802E89A0.c,
-  rodata_8032D098.c, rodata_803C2840.c (their first object).
+  rodata_8032D098.c (their first object). rodata_803C2840.c went into
+  clYokome.cpp on 12-22: an autodata file that starts with this table is
+  the head of the .rodata of the unit behind it.
 
 ## KartJointData.c: the kart joint names and animation tuning (2026-12-18)
 
@@ -4015,6 +4017,32 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
     function sizes first.
   - no compiler version gives this order with the inline destructor (1.3
     to 2.7 all the same; 3.0a3 differs from both).
+- **clFloatCntSchedule and clYokome: entries removed (12-22).** Two causes.
+  - clFloatCntSchedule.cpp: the interface destructors are inline (new
+    header clCntScheduleInterface.h) and the unit is not deferred. Signs
+    that were there to read: the target's tables are in the exact reverse
+    of what the deferred form gave; the derived destructors contain the
+    base destructor's body although it lies behind them; and the unit
+    "owned" tables whose destructors no other unit needed to call. A weak
+    table or destructor that the linker keeps looks exactly like a strong
+    one in the image: the first unit in the link that uses an inline class
+    gets them.
+  - clYokome.cpp was two units plus an autodata file (see
+    docs/notes/rtti_classes.md). What gave it away: `Draw` read its format
+    strings from a base 0x568 bytes in front of them (the start of the
+    real unit's .rodata), there were 4 bytes of padding to an 8-byte
+    boundary in the middle of "its" .rodata, and class names stood in front
+    of string literals.
+  - under `-sym on` the per-file .text sections come in the order in which
+    each file's first function BODY is read (a template's when it is first
+    instantiated), not in include order and not in generation order: with
+    the two interfaces in separate headers, VHolder.h's section came
+    between them (clFloatCntSchedule's inline constructor instantiates
+    VHolder before the second interface is read).
+  - a new unit needs its renames moved by hand: extab_renumber.py only
+    writes the @etb/@eti keys of the new block; the function renames of the
+    old block stay behind and the link fails with undefined symbols. Move
+    the lines (text edit), then `tools/fix_at_keys.py` for both units.
 - clMnPopup (deferred,noauto; only the names clMnTaskManager and
   clYTaskManager<clMnTaskInterface> are exchanged). The target order means
   clMnTaskManager's type info was built before the template's own. Did not

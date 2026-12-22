@@ -2745,15 +2745,35 @@ order and no `extab_order`/`text_order` entry is needed.
   `~clCntSchedulerInterface` = __dt__23clCntSchedulerInterfaceFv (with its table __vt__23clCntSchedulerInterface),
   `~VHolder<Tween>` = dtor_801F4A80, `~Tween` = TweenInterp_Dtor,
   `~FlowFader` = TweenInterp_VtableTrim, `~VHolder<FadeKey>` = __dt__18clFloatCntScheduleFv.
-- `.rodata`: MWCC puts the four class names after the Draw format strings and
-  the digit tables, and `clCntSchedulerInterface` before `clFloatCntScheduler`;
-  `tools/data_order.json` restores the target order (marked fakematch).
+- `.rodata`: solved 2026-12-22 without `tools/data_order.json`. These were
+  two units. `clYokome.cpp` (0x80209FA4..0x8020A454) owns .rodata
+  0x803C2840..0x803C2DE8: the shared speed table (`game/speed_curves.h`),
+  the job names and table (the old autodata file rodata_803C2840.c), the
+  names of clYokome and clJobRunner, then Draw's three format strings as
+  plain literals (Draw addressed them from the start of the section, which
+  the old `JobRodata` anchor struct imitated). `clFloatCntScheduler.cpp`
+  (0x8020A454..0x8020AA98, file name ASSUMED) owns the digit tables, the
+  scheduler names, table and records. Signs of the boundary: 4 bytes of
+  padding to an 8-byte boundary in front of the digit tables, and class
+  names in front of literals, which only the first class of a deferred unit
+  gets.
 - Tween keeps its dummy-key view: the target has no record for it in this
   TU. FadeKey became the real clFloatCntSchedule later the same day (see
   "clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp"). `Tween::Value`/`TweenI::Value` stay the extern "C"
   `Tween_GetValue`/`TweenI_GetValue` forms that matched before.
 
 ### clFloatCntSchedule / clCntScheduleInterface in clFloatCntSchedule.cpp (GC/2.6, 2026-12-01, lane 3)
+
+Update 2026-12-22: the two interfaces have INLINE destructors
+(`game/types/clCntScheduleInterface.h`) and the unit does not defer code
+generation; the two real destructors are written in address order. The
+unit's copies of the interface destructors, tables and records are weak
+and are the ones the linker keeps (first unit in the link that needs
+them); clYokome's old unit, clTimeupDisp.cpp and clCpop.cpp emit copies
+that drop out. This gives the target's tables, records and names with no
+`tools/data_order.json` entry, and the text order under `-sym on`
+(this file, the interface header, VHolder.h). What follows describes the
+earlier form.
 
 `anon_801FE8B8.cpp`, `dtor_801FEA70.c` and the autodata tables 804EC1C8..0200,
 records 806D01C8..01E0 and names 803BFFD8..0020 are one TU,

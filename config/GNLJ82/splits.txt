@@ -3654,16 +3654,21 @@ game/CardReward.cpp:
 	.data       start:0x804EC568 end:0x804EC7E8
 	.sdata      start:0x806D02D8 end:0x806D02E8
 
-game/autodata/rodata_803C2840.c:
-	.rodata     start:0x803C2840 end:0x803C2D90
-
 game/clYokome.cpp:
-	extab       start:0x800193B4 end:0x80019460
-	extabindex  start:0x80029AC8 end:0x80029B4C
-	.text       start:0x80209FA4 end:0x8020AA98
-	.rodata     start:0x803C2D90 end:0x803C2E4C
-	.data       start:0x804EC7E8 end:0x804EC828
-	.sdata      start:0x806D02E8 end:0x806D0308
+	extab       start:0x800193B4 end:0x800193FC
+	extabindex  start:0x80029AC8 end:0x80029B04
+	.text       start:0x80209FA4 end:0x8020A454
+	.rodata     start:0x803C2840 end:0x803C2DE8
+	.data       start:0x804EC7E8 end:0x804EC808
+	.sdata      start:0x806D02E8 end:0x806D02F8
+
+game/clFloatCntScheduler.cpp:
+	extab       start:0x800193FC end:0x80019460
+	extabindex  start:0x80029B04 end:0x80029B4C
+	.text       start:0x8020A454 end:0x8020AA98
+	.rodata     start:0x803C2DE8 end:0x803C2E4C
+	.data       start:0x804EC808 end:0x804EC828
+	.sdata      start:0x806D02F8 end:0x806D0308
 
 game/ItemDisplay.cpp:
 	extab       start:0x80019460 end:0x800194B8
