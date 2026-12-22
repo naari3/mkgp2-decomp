@@ -107,6 +107,20 @@ real cause was the member (`AcSock::ready` is `volatile`). So what is left is
 one function at a time; look for a cause in a type or declaration (volatile
 or const member, parameter type) before trying statement shapes.
 
+### Fakematch marks waiting for a decision by naari3 (fakematch thread, 2026-12-22)
+
+These marks are not "a natural form is still wanted": the evidence says the
+marked form, or a reconstruction of dropped code, is what the original had.
+Nothing was unmarked; each needs a yes or no.
+
+| Mark | Evidence | Question |
+|---|---|---|
+| `bitpack_init` (src/util/bitpack.c), byte offset kept in its own variable | Six natural loop forms differ only by register numbers: the compiler's own induction variable takes r4, the target has the offset in r8 beside `bits` and `i`. A register above the parameters is a user variable, so the original had that variable. | Unmark (the form is the original)? |
+| `clLavaSplash::UnusedResources` (LavaSplash.cpp) | The pool ends with "KP_yougan_yuka.dat", "KP_yougan_taki.dat", "clLavaLake", "clLavaFalls", with no base name after them (clMapEffectParts is already pooled): two more clMapEffectParts classes stood in this file, were never constructed and were dropped whole by the linker. | Replace the print member by two reconstructed dead classes marked ASSUMED (the 12-02 dead-stripped rule), or keep the mark? Their bodies would be invented apart from the file names. |
+| `clMnYesNoWindow::PrintPoolStrings` | Seven coin prompt formats no kept function uses (dropped selector code), then four RTTI names of real inline classes (clFloatCounter, clCounterInterface, clIntCounter, clYTaskManager<clMnTaskInterface>). The names could come from the real classes; the formats cannot. | Same question; the member stays while the formats need an owner. |
+| `clMiyazaki::PrintPool` | About thirty debug menu labels ("Ending Select", "Type Select", ...) no kept function uses: a dropped debug menu. | Same question. |
+| clCSSceneAccoladeTA.cpp, two uncalled functions | "NameCheck %s\n" and the "name_entry.hpp" assert text: inline functions of name_entry.hpp that the linker dropped. | Same question. |
+
 Lane 1 fakematch pass (n3, 2026-12-03), one object build each, none landed:
 - Pool-placing uncalled members replaced by the ASSUMED dynamic_cast type
   check (matching_rules 0): a downcast places the *target* class name first,
