@@ -797,9 +797,6 @@ game/texPalette.cpp:
 	.sbss       start:0x806D11F8 end:0x806D1200
 	.sdata2     start:0x806D33A0 end:0x806D33A8
 
-game/autodata/sdata2_806D33A8.c:
-	.sdata2     start:0x806D33A8 end:0x806D34B0
-
 game/OSAlloc_Game.c:
 	extab       start:0x800092E8 end:0x800092F0
 	extabindex  start:0x80021DE8 end:0x80021DF4
@@ -813,6 +810,10 @@ game/CardPrinterChecker_States.c:
 	extabindex  start:0x80021DF4 end:0x80021E24
 	.text       start:0x8008F074 end:0x8008F4CC
 	.rodata     start:0x803133E0 end:0x803134B0
+	.sdata2     start:0x806D33A8 end:0x806D33D8
+
+game/autodata/sdata2_806D33D8.c:
+	.sdata2     start:0x806D33D8 end:0x806D34B0
 
 game/CardTaskPrintJob_IsRunning_Thunk.cpp:
 	extab       start:0x80009310 end:0x80009318
