@@ -6,49 +6,37 @@ C_REGION_BEGIN
 
 /* .rodata 0x802EE028..0x802EE320 belongs to this file (pool_audit): Draw
  * addresses its menu strings from the section start (lbl_802EE028 + 0x220..).
- * Objects used by name from .data/.sdata keep their lbl_ names. */
-extern const char lbl_806D2A54[], lbl_806D2AAC[], lbl_806D2AB4[], lbl_806D2ABC[], lbl_806D2AC4[], lbl_806D2ACC[], lbl_806D2AD4[], lbl_806D2ADC[], lbl_806D2AE4[], lbl_806D2AEC[], lbl_806D2AF4[], lbl_806D2AFC[], lbl_806D2B04[], lbl_806D2B08[], lbl_806D2B10[], lbl_806D2B18[], lbl_806D2B20[], lbl_806D2B28[], lbl_806D2B30[];
-extern const char lbl_802EE028[] = "50cc URA";
-extern const char lbl_802EE034[] = "100cc URA";
-extern const char lbl_802EE040[] = "150cc URA";
-extern const char lbl_802EE04C[] = "take RANDOM";
-extern const char lbl_802EE058[] = "take GOLD";
-extern const char lbl_802EE064[] = "LOCATION TEST";
-extern const char lbl_802EE074[] = "DONKEY KONG";
-extern const char lbl_802EE080[] = "Ms.PAC-MAN";
-extern const char lbl_802EE08C[] = "Take Standard";
-extern const char lbl_802EE09C[] = "Take All";
-extern const char *const lbl_802EE138[18] = {
-    "CMD RESET", lbl_806D2AAC, lbl_806D2AB4, lbl_806D2ABC, "GET CARD", lbl_806D2AC4, "READ CARD ONLY", "READ CARD AND DATA", "WRITE DATA", lbl_806D2ACC, lbl_806D2AD4, lbl_806D2ADC, "CLEANING", "cp::Eject", "cp::Insert", "cp::Read", "cp::Write", "cp::Print"
-};
-extern const char *const lbl_802EE1E0[20] = {
-    "MARIO KART", lbl_806D2AE4, "YAMASITA", lbl_806D2AEC, lbl_806D2AF4, "YAMAZAKI", lbl_806D2A54, lbl_806D2AFC, lbl_806D2B04, lbl_806D2B08, lbl_806D2B10, "1234567890", "ABCDEFGHIJ", "BLUE BACK", "ALPHA BLEND", lbl_806D2B18, "flying disc", lbl_806D2B20, lbl_806D2B28, lbl_806D2B30
-};
-/* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
- * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
-extern const char lbl_806D2A28[], lbl_806D2A2C[], lbl_806D2A34[], lbl_806D2A3C[], lbl_806D2A54[], lbl_806D2A5C[], lbl_806D2A64[], lbl_806D2A6C[], lbl_806D2A74[], lbl_806D2A7C[], lbl_806D2A84[], lbl_806D2A8C[], lbl_806D2A94[], lbl_806D2A9C[], lbl_806D2AA4[], lbl_806D2B38[], lbl_806D2B40[], lbl_806D2B48[], lbl_806D2B50[];
+ * The tables below are in the order their strings take in .rodata and
+ * .sdata2 (parse order). */
 extern void card_eject_init(), card_eject_state_machine(), card_send_cleaning_cmd_init(),
     card_cleaning_state_machine(), card_send_read_cmd_init_dup_unused(), card_read_state_machine(),
     Sci2Card_WriteTrackData_StartFlow(), Sci2Card_WriteTrackData_PollState();
-extern const char *sMiyCC0[3] = { lbl_806D2A28, lbl_806D2A2C, lbl_802EE028 };
-static const char *sMiyCC1[3] = { lbl_806D2A28, lbl_806D2A34, lbl_802EE034 };
-static const char *sMiyCC2[3] = { lbl_806D2A28, lbl_806D2A3C, lbl_802EE040 };
+extern const char *sMiyCC0[3] = { "Non", "50cc", "50cc URA" };
+static const char *sMiyCC1[3] = { "Non", "100cc", "100cc URA" };
+static const char *sMiyCC2[3] = { "Non", "150cc", "150cc URA" };
+const char *sMiyUsedNames[2] = { "50", "1" };
+const char *sMiyGoldNames[2] = { "take RANDOM", "take GOLD" };
+const char *sMiyLocTestNames[2] = { "MASTER", "LOCATION TEST" };
 static const char *sMiyChara[13] = {
-    lbl_806D2A54, lbl_806D2A5C, lbl_806D2A64, lbl_806D2A6C, lbl_806D2A74, lbl_806D2A7C, lbl_802EE074, lbl_806D2A84, lbl_806D2A8C, lbl_802EE080, lbl_806D2A94, lbl_806D2A9C, lbl_806D2AA4
+    "MARIO", "LUIGI", "WARIO", "PEACH", "BOWSER", "TOAD", "DONKEY KONG", "YOSHI", "PAC-MAN", "Ms.PAC-MAN", "BLINKY", "WALUIGI", "MAMETCH"
 };
+const char *sMiyItemModeNames[2] = { "Take Standard", "Take All" };
+extern const char *const lbl_802EE138[18] = {
+    "CMD RESET", "INIT", "EJECT", "ERASE", "GET CARD", "PRINT", "READ CARD ONLY", "READ CARD AND DATA", "WRITE DATA", "STATUS", "CANCEL", "SETTING", "CLEANING", "cp::Eject", "cp::Insert", "cp::Read", "cp::Write", "cp::Print"
+};
+extern const char *const lbl_802EE1E0[20] = {
+    "MARIO KART", "YAMANA", "YAMASITA", "YAMATO", "KIMURA", "YAMAZAKI", "MARIO", "PACMAN", "X68", "PANIC", "STOP", "1234567890", "ABCDEFGHIJ", "BLUE BACK", "ALPHA BLEND", "tron", "flying disc", "punch", "kick", "jump"
+};
+/* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name
+ * tables from one data base (addi rX, base, 0x24 / 0x0 / 0xC / 0x18 / 0x58). */
 int sMiyWins[16] = { 0, 4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 59, 69, 79, 89, 99 };
 struct MiyoshiCardCmd { void (*init)(); void (*poll)(); const char *name; };
 struct MiyoshiCardCmd sMiyCardCmds[4] = {
-    { card_eject_init, card_eject_state_machine, lbl_806D2B38 },
-    { card_send_cleaning_cmd_init, card_cleaning_state_machine, lbl_806D2B40 },
-    { card_send_read_cmd_init_dup_unused, card_read_state_machine, lbl_806D2B48 },
-    { Sci2Card_WriteTrackData_StartFlow, Sci2Card_WriteTrackData_PollState, lbl_806D2B50 },
+    { card_eject_init, card_eject_state_machine, "eject" },
+    { card_send_cleaning_cmd_init, card_cleaning_state_machine, "insert" },
+    { card_send_read_cmd_init_dup_unused, card_read_state_machine, "read" },
+    { Sci2Card_WriteTrackData_StartFlow, Sci2Card_WriteTrackData_PollState, "write" },
 };
-extern const char lbl_806D2A44[], lbl_806D2A48[], lbl_806D2A4C[];
-const char *sMiyUsedNames[2] = { lbl_806D2A44, lbl_806D2A48 };
-const char *sMiyGoldNames[2] = { lbl_802EE04C, lbl_802EE058 };
-const char *sMiyLocTestNames[2] = { lbl_806D2A4C, lbl_802EE064 };
-const char *sMiyItemModeNames[2] = { lbl_802EE08C, lbl_802EE09C };
 /* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */
 C_REGION_END
 #pragma cplusplus on
