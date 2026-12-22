@@ -5,23 +5,19 @@ char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97,
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/KartItem.h"
+#include "game/ItemEffectBus.h"
+#include "game/ItemTracker.h"
+#include "game/SpriteSlot.h"
 typedef float Mtx44[4][4];
 
 extern void GetSpawnPosition(void *, float x, float y, float z);
-extern void ItemTracker_AcquireLock(void *self);
-extern void ItemTracker_ReleaseLock(void *self);
-extern void ItemTracker_SetTrackPhase(void *self, int enable);
 extern void Item_DecayVelocityScalar(void *, float k);
 extern void Mtx44_TransformVec3(void *dst, Mtx44 m, Vec *v);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int ItemCollision_Check(void *self);
-extern void *ItemTracker_GetTargetKart(void *self);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void ItemEffectBus_OrMask(ItemEffectBus *bus, unsigned long long mask);
 extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
 extern void Mtx_TransposeToMtx44(Mtx44 out, void *src);
@@ -41,17 +37,12 @@ extern void Item_BendVelocityByGroundProbe(void *, Vec *, float, float, float);
 static inline void Item_BendVelocityByGroundProbe_ByValue(void *vel, Vec pos, float yaw, float a, float b) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, a, b); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
-extern void JointByName_GetLocalMatrix4x3(void *out, void *slot, char *name);
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *m);
 extern float Mtx44_GetYawOfPosZ(Mtx44 m);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void SpriteSlot_TickAnim(void *slot);
 extern float Vec3_ToYaw(void *v);
 extern float Mtx44_GetZAxisScale(Mtx44 m);
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void SpriteSlot_Container_Free(void *self);
-extern void SpriteSlot_InitNonLoop(void *slot, int id);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 
 #define ITEM(sub, i) ((sub)->items[i])
 #define WORK(o) ((ItemWorkCommon *)(o)->work)

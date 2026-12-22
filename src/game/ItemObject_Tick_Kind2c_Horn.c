@@ -17,6 +17,8 @@ static const FloatSix sBellRestScale = { { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f } 
 
 #include "game/types/ScaleKey.h"
 #include "game/Item.h"
+#include "game/ItemObjectManager.h"
+#include "game/MathLib.h"
 
 /* Scale curves of the two bell joints (frame times, -1 = unused; scales),
  * three per horn kind (.data). */
@@ -37,12 +39,10 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void SpriteSlot_SetJointScaleByName(void *slot, const unsigned char *name, float x, float y, float z);
-extern void SpriteSlot_Container_Free(void *self);
 #ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
 extern void *memset(void *dst, int c, unsigned long n);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_KartTrailRes3A_Update(unsigned char *self);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */

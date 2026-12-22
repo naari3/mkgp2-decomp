@@ -16,14 +16,9 @@ static const float footRoleScale[3] = {0.0f, 2e+01f, 1e+02f};
 static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
 #include "game/types/CameraView.h"
 #include "game/KartItem.h"
+#include "game/MathLib.h"
 extern CameraView g_drawEffectCamera;
-extern void Mtx44_GetTranslation_RowMajor(Vec *,void *);
 extern void VfxSlot_BindResourceEx(void *,unsigned int,int);
-extern void Vec3_Subtract_DestFirst(Vec *,const Vec *,const Vec *);
-extern void Vec3_Add_DestFirst(Vec *,const Vec *,const Vec *);
-extern float Vec3_DistanceSqrt(const Vec *,const Vec *);
-extern float Vec3_Magnitude_Wrapper(const Vec *);
-extern void Vec3_Scale(float, Vec *, const Vec *);
 extern void VfxSlot_SetPositionFromVec(void *,const Vec *);
 extern void VfxSlot_SetRotationZ(float, void *);
 extern void VfxSlot_SetScaleUniform(float, void *);
@@ -85,7 +80,6 @@ void KartFootEffect_Tick(DrawEffect *self) {
 }
 
 extern unsigned char *DrawEffect_SpawnDirect(void (*)(void *));
-extern void Vec3_Copy(void *, const void *);
 
 void KartFootEffect_Spawn(DrawEffect *self) {
     unsigned char *cursor, *row;

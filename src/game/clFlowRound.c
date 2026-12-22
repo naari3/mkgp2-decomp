@@ -1,3 +1,4 @@
+#include "game/Rumble.h"
 #include "game/types/bitfields.h"
 #include "game/types/PlayerData.h"
 /* clFlowRound: the round (race 1-4) select flow of a cup.
@@ -31,7 +32,6 @@ void operator delete(void *p);
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
 void InitBGM(void);
-void InitRumbleController(int);
 void PreloadResource(int id);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
@@ -85,7 +85,6 @@ extern const float lbl_806D9D64;
 void MemoryManager_TimedFree(void *);
 void Sprite_Destroy(void *, int);
 void ReleaseResource(int);
-void DestroyRumbleController(void);
 void SpriteSystem_ReleaseResources(void);
 
 /* === .data 0x8049AE70..0x8049AFD0 === */
@@ -449,15 +448,12 @@ void clFlowRound::Draw() {
 #include "game/types/CupCourseEntry.h"
 
 extern "C" {
-void RumbleUpdate(void);
 void *GetInputManager(void);
 void InputMgr_GetPlayer(void *mgr, int idx);
 unsigned char IsItemSelectAllowed(void);
 void SetCourseParams(int cup, int longRound, int variant, int reverse);
-void SetRumbleMode(int a, int b, int c);
 unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 void Sprite_Destroy(void *spr, int flag);
-void SetRumbleOutput(int a, int b);
 void PlayDecideSE(void);
 void PlaySelectChangeSE(void);
 void FlowCaption_Exit(void);

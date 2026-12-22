@@ -14,6 +14,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
@@ -48,7 +49,6 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx4
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *sub, int idx);
-extern void SpriteSlot_Container_Free(ItemObject *item);
 extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 #ifdef __MWERKS__

@@ -3,6 +3,9 @@
 #include "game/types/GreenShellWork.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
+#include "game/MathLib.h"
 
 /* GreenShell_State1_Held (0x800EF2DC): held and flying states of the
  * green shell items (kinds 0x3D..0x3F). Sub-state 1 holds the shell in the
@@ -31,26 +34,16 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void SpriteSlot_Container_Free(void *self);
-extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 extern void Effect_Cluster16_Update(unsigned char *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double x);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
@@ -74,7 +67,6 @@ extern void SoundMgr_PlaySE_WithChannel(int, Vec *, int);
 static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
 #endif
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
@@ -101,7 +93,6 @@ static inline void GreenShell_StopRollSE(GreenShellWork *w)
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Effect_SparkSprayCompound_Update(unsigned char *self);
@@ -109,21 +100,12 @@ extern void Effect_SpinBurst_Update(unsigned char *self);
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern void Vec3_Copy(void *dst, void *src);
-extern float Rand_RangeFloatMax(float max);
-extern float Rand_RangeFloat(float lo, float hi);
-extern void Vec2_RotateX(void *dst, void *src, float a);
-extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void Vec3_Scale(float s, void *out, void *in);
 #ifdef __MWERKS__
-extern void Vec3_Lerp(void *dst, Vec a, Vec b, float t);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_Lerp(void *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 #ifdef __MWERKS__
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec b);
 #else
@@ -133,7 +115,6 @@ static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #endif
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__

@@ -5,6 +5,7 @@
  * names are bridged in tools/extab_user_renames.json.
  */
 
+#include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clCSSceneCardBrowse.h"
 
@@ -37,8 +38,6 @@ void SpriteHandle_DrawSingleLayer(int i);
 void PreviewModel_RenderLayer(int i);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-void RumbleUpdate(void);
-void SetRumbleMode(int a, int b, int c);
 void SetSyncTarget(int id);
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);
@@ -194,8 +193,6 @@ extern void PreviewModel_FreeLists(void);
 extern unsigned char clStream_IsPlaying(int);
 extern int ClSound_GetBgmVolume(void);
 extern void clStream_setVolume(int, int);
-extern void SetRumbleOutput(int, int);
-extern void DestroyRumbleController(void);
 
 }
 
@@ -205,7 +202,7 @@ extern "C" {
 extern PlayerData g_playerData;
 void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
-void InitRumbleController(int); void SetRumbleOutput(int,int); void SetRumbleMode(int,int,int);
+
 void PreloadResource(int); int Item_GetIconSprite(int,int); int Item_GetOverlayIcon(int);
 unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int ClSound_GetBgmVolume();

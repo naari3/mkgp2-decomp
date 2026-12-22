@@ -1,6 +1,7 @@
 extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 /* Attract-mode flow constructor. */
 #include "game/voice/RaceVoice.h"
+#include "game/Rumble.h"
 #include "game/os_time.h"
 
 #include "game/types/Sprite.h"
@@ -17,13 +18,11 @@ extern InputState *g_pInputState;
 extern int g_figurePeerAnimIds[];
 int CountPeersWithRole(int role);
 int CreditMgr_GetCoinCount(int a, int b);
-void InitRumbleController(int arg);
 float PcbSyncTable_GetMyValue(void);
 void PreloadResource(int id);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
 void Sprite_SetAnimParam(void *sprite, short a, short b);
-void SetRumbleOutput(int a, int b);
 }
 
 extern "C" {
@@ -32,7 +31,6 @@ extern void SprSlot_Create(int id, int a, int b, int c, int d);
 extern void SprSlot_SetPos(float x, float y);
 extern void SprSlot_Commit(void);
 
-extern void RumbleUpdate(void);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
 extern void Sprite_Destroy(void *spr, int flag);
 
@@ -47,8 +45,6 @@ extern void FlowTimer_Set(float level);
 extern void Sprite_Destroy(void *sprite, int flag);
 
 extern void ReleaseResource(int id);
-extern void SetRumbleOutput(int a, int b);
-extern void DestroyRumbleController(void);
 
 }
 
@@ -181,7 +177,6 @@ struct AttractJoinState {
 extern "C" {
 extern unsigned char g_noCreditAtTitle;
 extern int g_pcbCreditChanged, g_gameMode;
-void SetRumbleMode(int, int, int);
 int CountPeersWithRole(int);
 unsigned char CreditMgr_AcceptorIsAbsent();
 unsigned char CreditMgr_TryConfirmPlay(int);

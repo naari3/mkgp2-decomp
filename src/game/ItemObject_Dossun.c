@@ -4,6 +4,8 @@
 #include "game/types/Vec.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemObjectManager.h"
+#include "game/ItemTracker.h"
+#include "game/SpriteSlot.h"
 
 /* Dossun_State2_Drop (0x800ED010): drop state of the Dossun (Thwomp)
  * item. Sub-state 0 finds the ground under the item, sub-state 1 waits
@@ -155,7 +157,6 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
  * hit registry entry is gone. A kart hit while airborne kicks the item
  * back into the drop state. */
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
@@ -169,10 +170,6 @@ extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 #ifdef __MWERKS__
@@ -483,8 +480,6 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
  * sub-state, sub-state 3 reels the item back to the kart's joint 13 before
  * it is retired. */
 
-extern void SpriteSlot_InitNonLoop(void *slot, int id);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int on);
 extern void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
 extern void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);

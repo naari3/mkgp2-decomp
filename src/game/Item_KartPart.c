@@ -5,6 +5,7 @@
 #include "game/speed_curves.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
@@ -13,8 +14,6 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 #ifdef __MWERKS__
 extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, void *n);
 #else
@@ -31,7 +30,6 @@ extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else
@@ -41,7 +39,6 @@ static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *targ
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 extern float Vec3_ToYaw(void *v);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);

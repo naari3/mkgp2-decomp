@@ -375,6 +375,7 @@ void GabyouItem_OnImpactTick_2Eto31(ImpactItem *item, ImpactContext *context)
  * 800E6F78..800E7EC4. These local views describe only observed fields. */
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
+#include "game/ItemEffectBus.h"
 struct HeldEffect {
     unsigned char pad00[0x190];
     unsigned char held;
@@ -466,8 +467,6 @@ float BuildOrientationFromYaw(float);
 float AngleStepTowards_Shortest(float, float, float);
 void Effect_TwoChild_Res8F_Update(void *);
 void ItemObject_TargetFirstHomingMatch(HeldItem *, KartDriver *);
-void ItemEffectBus_ClearMask(ItemEffectBus *, unsigned long long);
-void ItemEffectBus_OrMask(ItemEffectBus *, unsigned long long);
 
 static inline void Recover(HeldItem *item, int kind)
 {

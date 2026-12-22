@@ -4,6 +4,8 @@
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
+#include "game/MathLib.h"
 
 typedef struct HitFlashSrc {
     unsigned char pad00[8];
@@ -36,12 +38,6 @@ typedef struct HitFlashEffect {
 
 extern void Effect_HitFlash_Update(void);
 extern HitFlashEffect * DrawEffect_SpawnDirect(void *);
-extern void Vec3_Copy(void *, void *);
-extern float Rand_RangeFloat(float lo, float hi);
-extern void GetSpawnPosition(void *, float x, float y, float z);
-extern void Vec2_RotateX(Vec3 *out, const Vec3 *in, float angle);
-extern void Vec2_RotateY(Vec3 *out, const Vec3 *in, float angle);
-extern float BuildOrientationFromYaw(float yaw);
 
 void Item_FireBall_SpawnHitFlash(HitFlashSrc *src, HitFlashTarget *target, signed char type, float yaw)
 {
@@ -98,9 +94,6 @@ extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 #ifdef __MWERKS__
 extern char ItemObject_GetGroundTypeAt(Vec pos, float *y, void *n);
 #else
@@ -113,9 +106,6 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern float Vec3_ToYaw(void *v);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else
@@ -124,7 +114,6 @@ extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
@@ -143,7 +132,6 @@ extern int g_ccClass;
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
 {
@@ -469,7 +457,6 @@ static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #endif
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
@@ -485,9 +472,6 @@ static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { 
 extern void SpriteSlot_SetRotationQuat(void *slot, float x, float y, float z);
 extern void SpriteSlot_SetScaleUniform(void *slot, float s);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
-extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 static inline void Timer_Tick(unsigned int *t)

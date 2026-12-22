@@ -499,9 +499,6 @@ game/TransparentDraw.c:
 	.text       start:0x80065990 end:0x8006609C
 	.sdata2     start:0x806D2C68 end:0x806D2C70
 
-game/autodata/sdata2_806D2C70.c:
-	.sdata2     start:0x806D2C70 end:0x806D2EA0
-
 game/SceneDrawList.cpp:
 	extab       start:0x800080C8 end:0x800080F0
 	extabindex  start:0x80020FA8 end:0x80020FCC
@@ -519,6 +516,7 @@ game/CardCreate_Page.cpp:
 	.data       start:0x803FBF80 end:0x803FDF28
 	.sdata      start:0x806CEF28 end:0x806CEF58
 	.sbss       start:0x806D1100 end:0x806D1110
+	.sdata2     start:0x806D2C70 end:0x806D2EA0
 
 game/clMenuInput.cpp:
 	extab       start:0x800082A0 end:0x800082D8
@@ -538,9 +536,6 @@ game/Backup.c:
 	.sbss       start:0x806D1110 end:0x806D1130
 	.sdata2     start:0x806D2EA0 end:0x806D2EB8
 
-game/autodata/sdata2_806D2EB8.c:
-	.sdata2     start:0x806D2EB8 end:0x806D2EF8
-
 game/LObjList.cpp:
 	extab       start:0x80008360 end:0x80008378
 	extabindex  start:0x800212C0 end:0x800212E4
@@ -555,6 +550,7 @@ game/Sci2Card.cpp:
 	extabindex  start:0x800212E4 end:0x8002132C
 	.text       start:0x8007660C end:0x8007723C
 	.rodata     start:0x803114D0 end:0x803115F0
+	.sdata2     start:0x806D2EB8 end:0x806D2EF8
 
 game/Sci2Card_SendCmds.c:
 	extab       start:0x800083C8 end:0x800083F0
@@ -745,9 +741,6 @@ game/cLNormal3DWrap.cpp:
 	.sbss       start:0x806D11D8 end:0x806D11E0
 	.sdata2     start:0x806D3280 end:0x806D3290
 
-game/autodata/sdata2_806D3290.c:
-	.sdata2     start:0x806D3290 end:0x806D33A0
-
 game/AssocTree.c:
 	extab       start:0x80008FE4 end:0x80008FF4
 	extabindex  start:0x80021ADC end:0x80021AF4
@@ -760,6 +753,7 @@ game/CardTaskManager_RenderOverlay.cpp:
 	.rodata     start:0x80312850 end:0x80312FE1
 	.data       start:0x803FE480 end:0x803FE8D8
 	.sdata      start:0x806CEFE0 end:0x806CF008
+	.sdata2     start:0x806D3290 end:0x806D33A0
 
 game/autodata/data_803FE8D8.c:
 	.data       start:0x803FE8D8 end:0x803FE918

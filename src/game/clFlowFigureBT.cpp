@@ -4,6 +4,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 
@@ -24,19 +25,12 @@ int g_figureBTPeerCountFrames[5] = {
 };
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-void SetRumbleMode(int a, int b, int c);
-void RumbleUpdate(void);
-void InitRumbleController(int arg);
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
-unsigned char CreditMgr_TryConfirmPlay(int slot);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
-void FlowTimer_Set(float v);
-void SetRumbleOutput(int a, int b);
-void DestroyRumbleController(void);
 void SpriteAnim_Draw(Sprite *sprite);
 void SprSlot_Create(int id, int a, int b, int c, int d);
 void SprSlot_SetPos(float x, float y);
@@ -51,6 +45,7 @@ void Sprite_Destroy(Sprite *sprite, int del);
 #include "game/PCBCheck.h"
 #include "game/SpriteHandle.h"
 #include "game/CreditMgr.h"
+#include "game/clFlow.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {

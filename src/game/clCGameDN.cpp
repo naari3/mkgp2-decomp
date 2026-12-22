@@ -1,3 +1,4 @@
+#include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/HudPartMask.h"
@@ -92,8 +93,6 @@ float *MiniGame_GetCourseData(void);
 void clCSModel_SetScreenScale(void *obj, float a, float b);
 void clCSModel_SetScale(void *obj, float x, float y, float z);
 void clCSModel_SetPos(void *obj, float x, float y, float z);
-void InitRumbleController(int arg);
-void SetRumbleOutput(int a, int b);
 }
 
 #include "game/types/KartDriver.h"
@@ -190,6 +189,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 #include "game/types/HsdObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
+#include "game/TornadoEffect.h"
 
 
 extern "C" {
@@ -197,8 +197,6 @@ extern void *g_raceCamera;
 extern VObj *g_itemBoxManager;
 extern VObj *g_screenEffect;
 extern VObj *g_drawManager;
-void SetRumbleOutput(int a, int b);
-void DestroyRumbleController(void);
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
@@ -464,7 +462,6 @@ extern "C" {
 float *KartDriver_GetKartRootMtx(void *r);
 float *CarObject_GetTransformMatrix(clCarObject *car);
 void *KartItem_GetCarObjectSoundCh(clCarObject *car);
-float TornadoEffect_GetField114(void *t);
 void CarObject_FrameUpdate(clCarObject *car, int a);
 unsigned char CarObject_IsAirborne(clCarObject *car);
 void CarObject_SetMatrix(clCarObject *car, float *mtx);
@@ -689,7 +686,6 @@ void HudManager_SetSpeedPercent(void *, float);
 float KartItem_GetCurrentSpeedWithBonus(void *);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
-void RumbleUpdate();
 void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
 int MiniGame_GetTargetDistance();

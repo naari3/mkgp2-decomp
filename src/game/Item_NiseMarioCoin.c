@@ -14,13 +14,10 @@ C_REGION_BEGIN
 C_REGION_END
 #pragma cplusplus on
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 
 extern "C" {
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int id, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);

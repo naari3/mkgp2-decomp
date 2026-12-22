@@ -5,6 +5,8 @@
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
 #include "game/DrawEffectAccess.h"
+#include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void VfxLaughInner_Tick(unsigned char *self);
@@ -318,7 +320,6 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
  * by kind. */
 
 #ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec pos, float *outGroundY, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
@@ -396,16 +397,12 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
 extern short ItemAlias_HitRemapLookup(int id);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else
@@ -600,7 +597,6 @@ extern void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void SpriteSlot_Container_Free(void *self);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
 #else

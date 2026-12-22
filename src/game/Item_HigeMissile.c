@@ -6,11 +6,8 @@
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/ItemTracker.h"
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern float Vec3_ToYaw(float *v);

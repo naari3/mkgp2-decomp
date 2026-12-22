@@ -3020,6 +3020,36 @@ sits in front of the first function's own constants is a dropped function.
   and speed_curves.h keep the pool, but FlashFadeOverlay then reads
   sSharedUnusedVecs off its own symbol (+0, +4, ...) instead of the pool
   base (+0x80, ...): 18 lines.
+- CardCreate_Page.cpp is a `-inline deferred,noauto` file (lane 2, 12-22
+  evening). Its .sdata2 pool (0x806D2C70..0x806D2EA0) opens with the data
+  tables' strings, then MIRROR/PHOTO and the {5, 0} pair (CameraTest and
+  SpeakerTest locals), then the day and model names (ClockSetting and
+  SystemInfo locals), and only then the code literals from ErrorDisplay on.
+  Local initialiser templates are made at parse time in deferred mode and
+  the code literals at generation, so this is the parse order of a source
+  written last function first. With the functions moved to the end in
+  reverse order (prototypes left in place, each C function in its own
+  `#pragma cplusplus off` + C_REGION), the four templates are plain local
+  initialisers again, the pool is the unit's own and all 90 labels are
+  literals; the .rodata day/variant templates come before the RTTI names
+  as in the target, the clTestMode base list before the jump tables
+  (tools/data_order.json no longer lists the unit), and the named RTTI
+  copies are gone. As named file-scope copies the templates had kept the
+  pool order but SpeakerTest's copy was scheduled above `stmw`. The status
+  line "   %02d ..." still needs a FAKEMATCH: under deferred a static is
+  placed at parse time, ahead of every code literal, so a never-called
+  routine right after ErrorDisplay prints it (the linker drops it, its
+  extab entry too). Remapping the json: extab keys by owning function
+  (extabindex relocations), .data objects by size and order.
+- Sci2Card.cpp owns its .sdata2 (0x806D2EB8..F8): the singleton pointer
+  first, then the two doubles Sci2Port's inline constructor turns into
+  bytes at run time (lfd + fctiwz), then "NONE".."Disable" as literals.
+  As literals, or as const objects whose value the constructor can see,
+  the doubles are folded into byte stores; declared `extern const double`
+  with no value ahead of the header and defined after the pointer, they
+  stay loads and land in place. After moving the split, delete the stale
+  build/GNLJ82/src/game/Sci2Card.o: postprocess_sdata2 had renamed its
+  literals to the old autodata labels (undefined at link).
 - CardSaveData_Parser.c and CardUnpackLegacy.cpp were one TU (now
   CardSaveData_Parser.cpp, -rostr): card_unpack_legacy_dispatch reached its
   debug strings off the unit's first .rodata object (+0x2228), and the
@@ -4956,3 +4986,15 @@ same shape in a unit compiled by the same compiler that matches naturally.
   the tables are addressed with lis/addi, not from the anchor, when Construct
   only sees an `extern` or tentative declaration (8 bytes longer). The C++
   form `int modes[3] = {count, b, c}` does not compile as C. Kept the view.
+
+## A clean build without the MSL headers skips 10 units
+
+configure.py builds the `MslObject` units (clCSSceneAccoladeTA, clFlowCard,
+csSceneCoinMilage, clMnPopup, ...) only when `build/msl_cw25` exists; without
+it they are not compiled at all, so `rm -rf build/GNLJ82/src` plus a build
+can still give ea30f3b1 while main fails for everyone who has the headers.
+Before landing a header change, unpack the headers
+(`tar xzf /mnt/project-files/msl_cw25.tar.gz -C build`, or
+`python3 -I tools/fetch_msl.py`), rerun configure, and check that
+`ninja -t targets all | grep clFlowCard.o` lists the unit. Draw2D.h broke
+main this way (fixed by 9498af9a3).

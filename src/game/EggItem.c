@@ -16,6 +16,8 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
+#include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
 
 /* --- extern decls: callees --- */
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
@@ -42,10 +44,6 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #endif
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern int ItemCollision_Check(ItemObject *self);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
 extern float *KartDriver_GetJointByIdx(void *kart, int idx);
@@ -63,7 +61,6 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
 extern void ShellPile_Spawn(void *self, void *sub);
-extern void SpriteSlot_Container_Free(void *self);
 extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
 extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
 

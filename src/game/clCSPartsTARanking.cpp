@@ -1,3 +1,4 @@
+#include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/SpriteNodeInfo.h"
 #include "game/types/sjis_word.h"
@@ -42,7 +43,6 @@ void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteAnim_Draw(void *s);
 extern unsigned char IsCardValid(void);
 extern void Sprite_AdvanceAnim(Sprite *s, float dt);
-extern void SetRumbleOutput(int a, int b);
 extern int g_reverseRoundFlag;
 extern const float lbl_806D7AE0;
 extern const float lbl_806D7AE4;

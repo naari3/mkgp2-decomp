@@ -18,6 +18,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
+#include "game/ItemTracker.h"
 
 /* --- extern decls: callees referenced from C bodies --- */
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
@@ -53,10 +54,6 @@ extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float k1, float k2, float k3);
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern int ItemCollision_Check(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);

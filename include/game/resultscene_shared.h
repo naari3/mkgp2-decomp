@@ -1,6 +1,8 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
+#include "game/Rumble.h"
+
 #include "game/clsound/ClSound.h"
 
 #include "game/misc3d/Draw2D.h"
@@ -206,8 +208,6 @@ extern clTimerDisp *g_flowCardFader;
 extern void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
-extern void SetRumbleOutput(int a, int b);
-extern void DestroyRumbleController(void);
 extern void ReleaseResource(int id);
 }
 
@@ -500,7 +500,6 @@ extern void TexMgr_SetAlign(void *text, int mode);
 
 extern "C" {
 extern unsigned char Card_IsCardInReader(void);
-extern void InitRumbleController(int on);
 extern void PreloadResource(int id);
 extern const float lbl_806D8828, lbl_806D8858, lbl_806D885C;
 extern const float lbl_806D8860, lbl_806D8864, lbl_806D8868, lbl_806D886C, lbl_806D8870;
@@ -521,8 +520,6 @@ extern void SpritePairOwner_SetFrontHandleActive(SpritePairOwner *, int);
 }
 
 extern "C" {
-extern void SetRumbleMode(int a, int b, int c);
-extern void RumbleUpdate(void);
 extern void SpriteAnimParamBlock_Reload(void *, int);
 extern void SpriteHandle_SetCornerAlpha(void *, int);
 extern void SpritePairOwner_SetBackPos(SpritePairOwner *, float, float);

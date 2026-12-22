@@ -27,8 +27,6 @@ struct ShowAnimSet {
 extern "C" {
 extern int g_humanPlayerCount;
 
-void ReleaseResource(int res);
-void PreloadResource(int res);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
 void ItemTrio_Update(ShowShellA *s);
@@ -148,8 +146,6 @@ void operator delete(void *p) throw();
 extern "C" {
 extern int g_humanPlayerCount;
 
-void ReleaseResource(int res);
-void PreloadResource(int res);
 ShowXform *Item_GetDisplayXform(int item);
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);

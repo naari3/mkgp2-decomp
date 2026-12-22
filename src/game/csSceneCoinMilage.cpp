@@ -8,6 +8,7 @@
  * address order. Class tables, base lists and RTTI come from the compiler;
  * FadeTrack's constructor is the .text of its own header, hence last.
  */
+#include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include <vector>
 #include "game/types/PlayerData.h"
@@ -196,8 +197,6 @@ void ResCtrl_Clear(ResCtrl *r);
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
 void clCSModel_SetAlpha(clCSModel *m, float a);
-void SetRumbleOutput(int a, int b);
-void DestroyRumbleController(void);
 unsigned char SpriteAnim_IsPlaying(Sprite *s);
 void SpriteAnim_Sample(Sprite *s, int key, float *out);
 void SpriteAnim_Draw(Sprite *s);
@@ -250,9 +249,6 @@ int Item_GetTier(int id);
 int Item_GetOverlayIcon(int id);
 short Item_GetIconSprite(int id, int a);
 void SetSyncTarget(int id);
-void SetRumbleMode(int a, int b, int c);
-void RumbleUpdate(void);
-void InitRumbleController(int a);
 unsigned char IsCardValid(void);
 void AddCoinsFromExtraStage(void);
 void CalcEarnedCoins(void);

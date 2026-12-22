@@ -8,11 +8,8 @@
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
+#include "game/ItemTracker.h"
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
 extern int ItemAlias_HitRemapLookup(int itemId);
 
 

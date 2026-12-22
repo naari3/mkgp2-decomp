@@ -1,3 +1,4 @@
+#include "game/Rumble.h"
 #include "game/types/text_word.h"
 #include "game/types/PlayerData.h"
 #include "game/types/sjis_word.h"
@@ -147,8 +148,6 @@ void ItemDisplay_Draw(void *d);
 void ItemDisplay_Update(void *d);
 void ItemDisplay_Start(void *d, int id);
 
-void SetRumbleMode(int a, int b, int c);
-void SetRumbleOutput(int a, int b);
 void FlowGuide_Close(void);
 void FlowGuide_Open(int id);
 void PlayerData_Reset(void *p, int a);
@@ -478,16 +477,13 @@ extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
 void SpriteAnim_SetFlag(Sprite *s, int a);
-void RumbleUpdate(void);
 void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
-void DestroyRumbleController(void);
 void CardRegister_KickoffArm(void);
 void SetSyncTarget(int t);
 void InitBGM(void);
 void SetupBgSprites(int a);
 unsigned char IsCardValid(void);
-void InitRumbleController(int a);
 }
 
 struct NameEntry;

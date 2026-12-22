@@ -23,6 +23,7 @@
  *     the namcam pointer in r30 as in the target.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
@@ -38,7 +39,6 @@ extern InputState *g_pInputState;
 
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
-void SetRumbleMode(int, int, int);
 void GX_BeginDraw(void);
 void GXTexModeSync(void);
 int GetDisplayBufferIndex(void);
@@ -50,7 +50,6 @@ void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
 void SprSlot_Create(int, int, int, int, int);
 void SprSlot_SetPos(f32, f32);
 void SprSlot_Commit(void);
-void RumbleUpdate(void);
 u8 IsSyncReached(void);
 void ResetIOPorts(void);
 u8 GetVBlankFlag(void);
@@ -66,9 +65,6 @@ int rand(void);
 u8 IsCardValid(void);
 void *AllocArray(int);
 void MemoryManager_Free(void *p);
-void InitRumbleController(int);
-void SetRumbleOutput(int, int);
-void DestroyRumbleController(void);
 
 extern PlayerData g_playerData;
 #include "game/types/BackupData.h"

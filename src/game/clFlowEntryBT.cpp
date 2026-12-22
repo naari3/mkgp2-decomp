@@ -3,6 +3,7 @@
  * the operator open the cleaning dialog and runs the card cleaning command.
  */
 
+#include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/os_time.h"
 
@@ -38,19 +39,12 @@ extern const float lbl_806DACCC;
 extern const float lbl_806DACD0;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-void SetRumbleMode(int a, int b, int c);
-void RumbleUpdate(void);
-void InitRumbleController(int arg);
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 void SetSyncTarget(int target);
 void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
-void FlowTimer_Set(float v);
-void SetupBgSprites(int arg);
 void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);
-void SetRumbleOutput(int a, int b);
-void DestroyRumbleController(void);
 void SpriteAnim_Draw(Sprite *sprite);
 unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
 void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
@@ -66,6 +60,7 @@ void ChoicePanel_Draw(ChoicePanel *dlg);
 #include "game/types/clFlowEntryBT.h"
 #include "game/PCBCheck.h"
 #include "game/BootDispatcher.h"
+#include "game/clFlow.h"
 
 int clFlowEntryBT::Step() {
     SetSyncTarget(0x32);

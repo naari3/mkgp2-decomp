@@ -6,6 +6,7 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/KartItem.h"
+#include "game/MathLib.h"
 
 /* How each shell-type item breaks into pieces (.data 0x8041EEC0..0x80420808). */
 /* item kind 0x37 (ShellPile_data_8041EEC0) */
@@ -103,20 +104,7 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
  * piece is flung outward and tumbles while dropping, rides along with the
  * owning kart's motion, and fades out after 30 frames. */
 
-extern float Rand_RangeFloat(float lo, float hi);
-extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
-extern float Vec3_Magnitude_Wrapper(const Vec *v);
-extern float Vec3_ToYaw(const Vec *v);
-extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
-extern float FAbs_FloatAsDouble(float x);
-extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
-extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *v);
-extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
-extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 
 static inline void Timer_Tick(unsigned int *t)
@@ -231,13 +219,8 @@ void ShellPilePiece_Tick(ItemObject *self)
 
 extern int g_gameMode;
 extern void ShellPilePiece_Tick(ItemObject *self);
-extern void Matrix4_Identity(float m[4][4]);
-extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *self);
-extern void GetSpawnPosition(Vec *out, float x, float y, float z);
-extern void Vec2_RotateX(Vec *out, const Vec *in, float angle);
 
 void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
 {
