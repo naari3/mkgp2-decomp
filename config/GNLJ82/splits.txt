@@ -1397,13 +1397,14 @@ game/MathLib.c:
 	.text       start:0x800D2D24 end:0x800D6568
 	.sdata2     start:0x806D5920 end:0x806D5960
 
-game/autodata/sdata2_806D5960.c:
-	.sdata2     start:0x806D5960 end:0x806D5A80
-
 game/SpriteSlot.c:
 	extab       start:0x8000B1FC end:0x8000B2BC
 	extabindex  start:0x80023888 end:0x80023978
 	.text       start:0x800D6568 end:0x800D748C
+	.sdata2     start:0x806D5960 end:0x806D5978
+
+game/autodata/sdata2_806D5978.c:
+	.sdata2     start:0x806D5978 end:0x806D5A80
 
 game/ItemAlias.c:
 	extab       start:0x8000B2BC end:0x8000B2C4
