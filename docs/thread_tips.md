@@ -3062,6 +3062,11 @@ sits in front of the first function's own constants is a dropped function.
   ctor and the ctor's Sprite(…, 320, 240, 1, 1, 0, 1) would bring 0.0
   along; another dropped routine, left alone (11 labels are not worth a
   FAKEMATCH).
+  clFlowGpPlease (0x806D9E20, not landed): with the weak sqrtf statics
+  dropped the whole pool matches except the tail, where the target has
+  255 before 640/480, all three only in clFilterNode::Draw
+  (FlowGpPleaseNodes.h). Computing the alpha before SetSize gives the
+  pool but changes the code; SetSize(640, 480) as ints changes nothing.
 - Sci2Card.cpp owns its .sdata2 (0x806D2EB8..F8): the singleton pointer
   first, then the two doubles Sci2Port's inline constructor turns into
   bytes at run time (lfd + fctiwz), then "NONE".."Disable" as literals.
