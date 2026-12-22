@@ -4211,9 +4211,6 @@ game/clMslDisp.cpp:
 	.sdata      start:0x806D0838 end:0x806D0840
 	.sdata2     start:0x806DBED8 end:0x806DBEE0
 
-game/autodata/sdata2_806DBEE0.c:
-	.sdata2     start:0x806DBEE0 end:0x806DBF18
-
 game/clNameDisp.cpp:
 	extab       start:0x8001D458 end:0x8001D5C0
 	extabindex  start:0x8002B214 end:0x8002B274
@@ -4221,7 +4218,7 @@ game/clNameDisp.cpp:
 	.rodata     start:0x803EF668 end:0x803EF7C0
 	.data       start:0x804EE7C8 end:0x804EE8F0
 	.sdata      start:0x806D0840 end:0x806D0860
-	.sdata2     start:0x806DBF18 end:0x806DBF28
+	.sdata2     start:0x806DBEE0 end:0x806DBF28
 
 game/clRecDisp.cpp:
 	extab       start:0x8001D5C0 end:0x8001DA34
