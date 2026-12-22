@@ -18,7 +18,6 @@ int AIItemSlot_GetItemTarget(int);
 int GetAnimState(void *);
 unsigned char RenderObj_UseItem(void *, int, int);
 void *KartDriver_GetJObjRootIfReady(void *);
-void Object_GetJObjPositionVec(void *, Vec3 *);
 float Vec3_Distance(Vec3 *, Vec3 *);
 unsigned char KartMovement_CanReceiveItem(int, int);
 unsigned char KartMovement_EquipItem(int, int);
@@ -28,6 +27,7 @@ int KartItem_CancelIfNotForced(int);
 }
 static int g_deguItemCooldownSecs[10] = {6, 2, 3, 1, 5, 4, 2, 4, 1, 5};
 #include "game/types/clEnemyItemDegu.h"
+#include "game/clNormal3D.h"
 inline clEnemyItemInterface::clEnemyItemInterface(unsigned int o, int a, int b, int c) {
     kart = (KartDriver *)o; x8=a; xC=b; x10=c;
     targetId=-1; pendingItem=0; state=0; grantedItem=0; cooldown=0;

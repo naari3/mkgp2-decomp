@@ -8,10 +8,8 @@ extern "C" {
 float Jyugemu_Flag_Ctor_data_806CEFB8 = 1.0f;
 float Jyugemu_Flag_Ctor_data_806CEFBC = 120.0f;
 void __assert(const char *, int, const char *);
-HSD_JObj *Archive_GetRootJObj(void *);
 float (*KartDriver_GetKartRootMtx(void *))[4];
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-void clNormal3D_Exec(void *);
 void Object_DriveAnimMatrix(void *);
 void Object_RenderJObjTree(void *model, int mask);
 void Object_DtorWithGXSync(void *model, int del);
@@ -22,6 +20,7 @@ void clNormal3D_SetScale(clNormal3D *n, float a, int mode, float b, float c, flo
 #include "game/types/JyugemuFlag.h"
 
 #include "game/types/JointTransform.h"
+#include "game/clNormal3D.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 static inline unsigned char MatrixDirty(HSD_JObj *j) {
     unsigned int flags;
