@@ -497,13 +497,6 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
  * the three child bananas, and it retires itself after a full turn. The
  * offset radius and height blend toward kart-scaled targets as it turns. */
 
-extern const float lbl_806D5BB0; /* 0.0 */
-extern const float lbl_806D5BB8; /* 1.0 */
-extern const float lbl_806D5BC8; /* pi */
-extern const float lbl_806D5BE0; /* 3.0 */
-extern const float lbl_806D5BE4; /* 5.0 */
-extern const float lbl_806D5BF4; /* 2pi */
-extern const float lbl_806D5BF8; /* 2pi/30 */
 extern float Vec3_ToYaw(const Vec *v);
 extern unsigned char * ItemObject_AllocFromPool(void *);
 extern float KartFxParam_GetConst1p5(void *kart);
@@ -525,12 +518,12 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     case 2: /* Children have been spawned; continue the orbit below. */
         break;
     case 0:
-        w->u14.angle = lbl_806D5BF4 - Vec3_ToYaw(&w->offset);
+        w->u14.angle = 6.283184f - Vec3_ToYaw(&w->offset);
         w->angleStart = w->u14.angle;
         SoundMgr_PlaySE_Positional_ByValue(0xC3, *&self->position, 0);
         self->step++;
     case 1:
-        if (w->u14.angle < lbl_806D5BC8) {
+        if (w->u14.angle < 3.141592f) {
             int i;
             for (i = 0; i < 3; i++) {
                 unsigned char *child = (void *)ItemObject_AllocFromPool((void (*)())ItemObject_Tick_Kind28_BananaTrioChild);
@@ -544,32 +537,32 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         break;
     }
 
-    Vec2_RotateY(&w->offset, &w->offset, lbl_806D5BF8);
-    w->u14.angle -= lbl_806D5BF8;
-    if (w->u14.angle < lbl_806D5BB0) {
+    Vec2_RotateY(&w->offset, &w->offset, 0.20943946f);
+    w->u14.angle -= 0.20943946f;
+    if (w->u14.angle < 0.0f) {
         self->sprite.animated = 0;
         self->state = 3;
         self->step = 0;
         return;
     }
-    self->sprite.alpha = w->u14.angle / lbl_806D5BC8;
-    if (self->sprite.alpha < lbl_806D5BB0) {
-        self->sprite.alpha = lbl_806D5BB0;
+    self->sprite.alpha = w->u14.angle / 3.141592f;
+    if (self->sprite.alpha < 0.0f) {
+        self->sprite.alpha = 0.0f;
     }
     {
-        float span = w->angleStart - lbl_806D5BC8;
-        t = (span - (w->u14.angle - lbl_806D5BC8)) / span;
+        float span = w->angleStart - 3.141592f;
+        t = (span - (w->u14.angle - 3.141592f)) / span;
     }
     if (1.0f < t) {
         t = 1.0f;
     }
     {
-        radius = lbl_806D5BE4 * KartFxParam_GetConst1p5(w->driver);
+        radius = 5.0f * KartFxParam_GetConst1p5(w->driver);
         len = Vec3_HorizontalMagnitude(&w->offset);
-        Vec3_ScaleXZ(&w->offset, &w->offset, lbl_806D5BB8 / len);
-        u = lbl_806D5BB8 - t;
+        Vec3_ScaleXZ(&w->offset, &w->offset, 1.0f / len);
+        u = 1.0f - t;
         Vec3_ScaleXZ(&w->offset, &w->offset, radius * t + len * u);
-        radius = lbl_806D5BE0 * KartFxParam_GetConst1p5(w->driver);
+        radius = 3.0f * KartFxParam_GetConst1p5(w->driver);
         w->offset.y = radius * t + w->offset.y * u;
     }
     if (w->driver != 0) {
@@ -578,7 +571,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         Mtx44_TransformVec3_ByValue(&self->position, m, w->offset);
     }
     if (w->driver != 0) {
-        self->rotation.y = BuildOrientationFromYaw(lbl_806D5BC8 + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
+        self->rotation.y = BuildOrientationFromYaw(3.141592f + Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver)));
     }
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
         self->sprite.animated = 0;
@@ -680,14 +673,46 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
     }
 }
 
+static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
+{
+    float root[4][4];
+    Vec se;
+
+    switch (self->step) {
+    case 0:
+        sub->u14.angle = 2.0f;
+        se = self->position;
+        SoundMgr_PlaySE_Positional(0xAB, &se, 0);
+        self->step++;
+    case 1:
+        break;
+    }
+    sub->u14.angle -= 0.2f;
+    if (sub->u14.angle < 0.0f) {
+        self->sprite.alpha -= 0.1f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
+            self->state = 3;
+            self->step = 0;
+            return;
+        }
+    }
+    sub->offset.y += sub->u14.angle;
+    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
+    if (sub->driver != 0) {
+        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx44_TransformVec3_ByValue(&self->position, root, sub->offset);
+    }
+    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
+        self->sprite.animated = 0;
+    } else {
+        self->sprite.animated = 1;
+    }
+}
+
 /* ItemObject_Tick_Kind2426_FastDrop (0x800E10E8): DrawEffect tick for the
  * fast-dropping item kinds 0x24/0x26. Falls with decaying speed, follows the
  * owner kart's root matrix, and drops an orbit spark every 5 frames. */
-
-extern const float lbl_806D5BB4; /* 0.1 */
-extern const float lbl_806D5BD4; /* 2.0 */
-extern const float lbl_806D5C10; /* 20 deg */
-extern const float lbl_806D5C14; /* 0.5 */
 
 void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
 {
@@ -696,7 +721,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
 
     switch (self->step) {
     case 0:
-        work->u14.speed = lbl_806D5BD4;
+        work->u14.speed = 2.0f;
         work->timers[0] = 0x14;
         work->timers[1] = 0;
         self->step++;
@@ -705,7 +730,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
     }
 
     if (work->timers[0] == 0) {
-        self->sprite.alpha -= lbl_806D5BB4;
+        self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = 3;
@@ -714,12 +739,12 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
         }
     }
 
-    work->u14.speed -= lbl_806D5C14;
+    work->u14.speed -= 0.5f;
     if (work->u14.speed < 0.0f) {
         work->u14.speed = 0.0f;
     }
     work->offset.y += work->u14.speed;
-    self->rotation.y = BuildOrientationFromYaw(lbl_806D5C10 + self->rotation.y);
+    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
 
     if (work->driver != 0) {
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(work->driver));
@@ -781,43 +806,6 @@ extern void Effect_ApplyParentToChildPair_DcDe(unsigned char *e, float m[4][4], 
 static inline float sinf(float x)
 {
     return sin(x);
-}
-
-static inline void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
-{
-    float root[4][4];
-    Vec se;
-
-    switch (self->step) {
-    case 0:
-        sub->u14.angle = 2.0f;
-        se = self->position;
-        SoundMgr_PlaySE_Positional(0xAB, &se, 0);
-        self->step++;
-    case 1:
-        break;
-    }
-    sub->u14.angle -= 0.2f;
-    if (sub->u14.angle < 0.0f) {
-        self->sprite.alpha -= 0.1f;
-        if (self->sprite.alpha < 0.0f) {
-            self->sprite.animated = 0;
-            self->state = 3;
-            self->step = 0;
-            return;
-        }
-    }
-    sub->offset.y += sub->u14.angle;
-    self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
-    if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(sub->driver));
-        Mtx44_TransformVec3_ByValue(&self->position, root, sub->offset);
-    }
-    if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
-        self->sprite.animated = 0;
-    } else {
-        self->sprite.animated = 1;
-    }
 }
 
 void ItemObject_Tick_Dispatch24To29(ItemObject *self)

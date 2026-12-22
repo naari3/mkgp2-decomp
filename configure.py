@@ -1715,7 +1715,6 @@ DATA_ALIGN4_TUS = [
     "game/ContinueSceneTick",
     "game/ItemUseStats",
     "game/KartItemRender",
-    "game/ItemObject_Tick",
 ]
 
 
@@ -1765,6 +1764,7 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/clCardErrCheck",
     "game/Item_KannsyakuDama",
     "game/Item_GunyaGummi",
+    "game/ItemObject_Tick",
 ]
 
 
