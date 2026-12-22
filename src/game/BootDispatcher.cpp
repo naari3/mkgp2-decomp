@@ -84,7 +84,6 @@ void AcLib_DisableCoinInput();
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
 #include "game/clGame.h"
-void PcbComm_Shutdown();
 void FreeMediaBuffers();
 void Sci2Card_Shutdown();
 void InputMgr_Shutdown();
@@ -98,7 +97,6 @@ void *DVDGetFSTLocation();
 void AcSock_CloseAll();
 void AmSrv_LinkARequest106();
 void InitGlobalTimer();
-void PCBComm_Init();
 void BootPCBCheck_Init();
 void BootPCBCheck_Display();
 unsigned char BootPCBCheck_Poll();
