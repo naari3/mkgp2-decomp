@@ -34,7 +34,6 @@ void SetTimerModeEnabled(int on);
 unsigned char CreditMgr_TryConfirmPlay(int slot);
 void PlayStats_IncPlayCount(void);
 void PlayStats_BeginPlaySession(void);
-void FlowTimer_Set(float v);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
 void SpriteAnim_Draw(Sprite *sprite);
@@ -51,6 +50,7 @@ void Sprite_Destroy(Sprite *sprite, int del);
 #include "game/PCBCheck.h"
 #include "game/SpriteHandle.h"
 #include "game/CreditMgr.h"
+#include "game/clFlow.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {
