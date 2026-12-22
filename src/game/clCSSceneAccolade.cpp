@@ -295,21 +295,12 @@ static const GtVec sPumpPairRot = {0.0f, 39.5f, 1.0f};
 static inline clCSSceneGetTitle *GetTitleScene() {
     return dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
 }
-extern "C" const unsigned int lbl_80363CB8[4] = {
-    TEXT_WORD(' ', 'g', 'o', 't'), TEXT_WORD(' ', 'a', ' ', 'p'), TEXT_WORD('r', 'i', 'z', 'e'), TEXT_WORD(' ', '!', 0, 0),
-};
-extern "C" const unsigned int data_8048EEE8_rodata_80363CC8[3] = {
-    TEXT_WORD(0x97, 'D', 0x8F, 0x9F), TEXT_WORD(0x82, 0xB5, 0x82, 0xBD), 0x00000000,
-};
-extern "C" const unsigned int data_8048EEE8_rodata_80363CD4[7] = {
-    TEXT_WORD(0x82, 0xC9, 0x82, 0xCD), TEXT_WORD(0x8F, 0xDC, 0x95, 'i'), TEXT_WORD(0x82, 0xAA, 0x91, 0xA1), TEXT_WORD(0x82, 0xE7, 0x82, 0xEA), TEXT_WORD(0x82, 0xDC, 0x82, 0xB5), TEXT_WORD(0x82, 0xBD, 0x81, 'I'), 0x00000000,
-};
 /* "Winner <name> got a prize !" and its Japanese form. */
 extern "C" const char *g_accoladeWinnerText[4] = {
     "Winner ",
-    (const char *)lbl_80363CB8,
-    (const char *)data_8048EEE8_rodata_80363CC8,
-    (const char *)data_8048EEE8_rodata_80363CD4,
+    " got a prize !",
+    "\227D\217\237\202\265\202\275",
+    "\202\311\202\315\217\334\225i\202\252\221\241\202\347\202\352\202\334\202\265\202\275\201I",
 };
 #define SPR(obj, id, flag, x, y, sx, sy, a) Draw2D_SpriteScaledAlpha(obj, x, y, sx, sy, a, id, flag)
 
