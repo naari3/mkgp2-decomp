@@ -4416,8 +4416,13 @@ keep the register use the old `RCF(lbl)` loads gave.
   them in .text order (both DKCoin functions after the constructor). Small
   probes (a virtual Draw called through a member pointer, loop-invariant
   constants, definitions moved after the callers) all follow .text order.
-- RivalRun.c: most of the unit is still asm_fn, so the C compile creates only
-  a few of the pool's constants; it waits for the asm conversion.
+- RivalRun.c (C++ in a C region, no asm left): with the literals and the
+  helper its pool comes out in the target order, but three loads (RR_Follow's
+  zero and 150, the zero in RIRival's constructor, a permuter fakematch with
+  volatile loads) are scheduled earlier as literals, so they still read the
+  autodata labels and sdata2_806D7380.c stays. Natural forms tried for the
+  RIRival block: plain copies, the copies in other orders, the test written
+  on `courseInfo->speed` directly.
 
 Probe facts about literal creation order (GC/2.6, -inline deferred):
 - A local aggregate initializer (`float h[2] = {244.0f, 450.0f};`) creates
@@ -4438,6 +4443,24 @@ literals, ours is " " Update Select(60, double) ctor(116 92 140 -2, then 346
 454 400 450 193 244). Two aggregates for the handles move 244/450/400 to the
 front but add a second and third 450, so the original shared one 450 some
 other way; 193/346/454 landing inside Select is still unexplained.
+
+Pool order survey of the own_pool "order of literals" units (12-22, lane 2;
+T = target, C = ours with every label written as a literal):
+- clFlowEntry: T 0 1 0.0165 6 320 240 1.5 3 -1, C 0 6 0.0165 1.5 3 -1 320
+  240 1. clFlowEntryBT: T 1000 0.5 6 320 240 1 0.0165 1.5 3 0 -1, C 1000 0.5
+  6 0.0165 1.5 3 0 -1 320 240 1. The constructor's fade sprite arguments
+  (320, 240, 1) are created between Draw and Update. A probe reproduces that
+  only with a plain (not inline) function holding them, defined between
+  Update and Draw: MWCC generates it in place and keeps it out of line, so
+  the original probably had such a function that the linker dropped (the
+  same finding as the clTPLLoad note above). Inline or static inline helpers
+  keep the constants at the call site. Not written, since it would be an
+  invented function.
+- ThinkBoxCreate: T ... 0 2.4 M 4.2 60 0.25 ..., C ... 0 60 0.25 4.2 2.4 M.
+- clDNStartDino: T 0.5 0.7 -0.5 0.02 ... 0 3 ..., C 0 0.5 0.7 3 ... (0.0 is
+  created first in ours, -0.5..0.975 later).
+- clFlowGpPlease: ours opens with 1.75 0 2.125 0 that the target pool does
+  not have at all (the target run starts at 0, 1, 1/30).
 
 ## Strings back to literals, lane 1 pass (12-22 evening)
 
@@ -4493,3 +4516,35 @@ order-only: same opcodes). What the allocator needs, and what was ruled out:
   peephole off` around it does nothing under -inline deferred (checked), so
   either this function was in a TU with different settings or the read is
   of a type the peephole pass does not merge.
+
+### Follow-up on the two leads (lane 1, 12-22 night)
+
+FKPosition family (FlowPanel.c is the only user of FKPosition,
+FlowKartPosition_private.h and FlowKartSetup_private.h):
+- FlowPanel_SetPos, texts[0]/[1] (the FKTextPosition sites): the target is
+  y-first all the way: `lfs y-offset; lfs x-offset; fadds y; fadds x; stfs
+  y`, then the by-value copy goes word by word through ONE register
+  (`lwz r0,y; stw r0; lwz r0,x; stw r0`), each load after the previous store.
+  texts[2] (FKOffset) is x-first with two registers. So two things differ at
+  those two sites: the offset is computed y first, and the copy is serialized
+  as if done through a reference (a user copy constructor reading `const &`),
+  copying y before x, as integer words.
+- A plain FKTextOffset that computes y first (no copy constructor) gets the
+  y-first arithmetic but copies with two registers and swaps f0/f1: 44 + 52
+  differing lines. So the copy constructor is real; what is unknown is a
+  natural member type that copies by lwz/stw (a 4-byte struct member, or a
+  union with an int, would).
+- ShowPanelIcon/SetPanelIconPosition (icons[0], the [0]+[9] sum that is also
+  used for icons[1] when iconMode == 2): only x/y FPRs swap. Store order y
+  before x in the inline (32/31 lines), named locals (propagated), and a
+  reference parameter do not give it.
+
+MsgPopup_GetCurrent: the target has no `beqlr` anywhere in clMnPopup and the
+natural read hoists `li r3,-1` above the compare and forms `beqlr`. A
+`volatile int cur` member, `#pragma peephole off` around the function, a
+reference-returning accessor, an inline taking `const MsgPopupState *`, and a
+`const int &` accessor all give the natural (6-line) result; only the
+`*(int *)&` cast read keeps the target. g_popupState is one object (pending
+is read through `li rN, g_popupState@sda21` + 4), so two separate globals is
+not the answer either. Lead not closed: compare with a leaf function of the
+same shape in a unit compiled by the same compiler that matches naturally.
