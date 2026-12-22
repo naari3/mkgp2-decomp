@@ -5295,3 +5295,13 @@ main this way (fixed by 9498af9a3).
   out `2.4, 4.2, <double>`: the conversion's 0x43300000_80000000 is made at
   code generation, after both frontend literals, whatever form the ternary
   takes (per-branch calls, `(float)delta` in each arm, if/else). Not solved.
+- FlowPanel .sdata2 0x806DA1A8..0x806DA200 (landed): the pool starts with
+  the table strings " " and "", then the constructor's 0.9, -4, -2.3, 0.75,
+  although the constructor is generated last (deferred, last in .text).
+  `#pragma defer_codegen off` on the constructor pools them early but also
+  moves the constructor to the front of .text. What fits: four named
+  `extern "C" const float` objects (g_flowPanelTextScale, ...Advance,
+  ...AdvanceJP, ...ScaleJP), declared before the constructor and defined at
+  the END of the file. File-scope data is placed at parse time, after the
+  tables' strings; a definition visible before a use (FlowPanel_Open) folds
+  that use into a second literal.
