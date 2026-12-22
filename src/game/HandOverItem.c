@@ -8,7 +8,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float fra
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void *KartDriver_GetKartRootMtx(void *kart);
+#include "game/KartItem.h"
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
@@ -41,7 +41,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
 extern float KartFxParam_GetConst1p5(void *kart);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float KartCharacterParam_GetVfxBindHeightOffset(void *kart);
 extern int KartDriver_CancelItem(void *kart);

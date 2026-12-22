@@ -19,7 +19,7 @@ extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern void ItemTracker_SetTrackPhase(ItemObject *item, int phase);
 extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
-extern void * KartDriver_GetKartRootMtx(void *);
+#include "game/KartItem.h"
 extern void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, float mtx[3][4]);
 extern float BuildOrientationFromYaw(float yaw);
