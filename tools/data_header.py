@@ -62,7 +62,7 @@ def data_owners():
 
 def parse(text):
     """(name, normalized form) of a one-name extern data line, or None."""
-    t = re.sub(r"\s+", " ", text.strip())
+    t = O.builtin_types(re.sub(r"\s+", " ", text.strip()))
     m = DATA.match(t)
     if not m:
         return None

@@ -10,7 +10,7 @@ struct TextManager;
 extern "C" {
 #endif
 
-u16 CardChar_ToGlyphCode(u8);
+unsigned short CardChar_ToGlyphCode(unsigned char);
 void TexMgr_Apply(struct TextManager *);
 void TexMgr_ApplyAlign(void *tm);
 void TexMgr_SetAlign(void *tm, int on);
