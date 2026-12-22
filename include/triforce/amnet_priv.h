@@ -116,10 +116,10 @@ extern u32 amnet_nm3_bss_806D1E40;
 extern u32 g_amNetTraceSeq;
 extern void (*g_amNetIrqHandlers[5])(void);
 extern void (*g_amNetAfterSendHandlers[5])(void);
-extern const u32 amnet_setup_nm_rodata_803F2798[10];
-extern const NetHandler amnet_setup_nm_rodata_803F2828[12];
-extern const NetHandler amnet_setup_nm_rodata_803F2858[4];
-extern const NetDispatch amnet_nm3_rodata_803F2868[3];
+extern const u32 kNetSockCfgKind1[10];
+extern const NetHandler kAmSrvHandlers0000[12];
+extern const NetHandler kAmSrvHandlers0300[4];
+extern const NetDispatch kAmSrvDispatch[3];
 extern const u8 lbl_806DC930[3];
 extern const char lbl_806DC934[5];
 
@@ -263,7 +263,7 @@ static inline void FreeChan(NetChan* c) {
 
 static inline NetHandler GetHandler(u16 cmd) {
     const NetDispatch* d;
-    for (d = amnet_nm3_rodata_803F2868; d->fns != NULL; d++) {
+    for (d = kAmSrvDispatch; d->fns != NULL; d++) {
         if ((cmd & 0x7F00) == d->key) {
             u8 idx = cmd;
             if (idx < d->count) {
