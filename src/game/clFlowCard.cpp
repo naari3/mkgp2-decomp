@@ -103,9 +103,10 @@ extern const float lbl_806D9ADC;
 extern const float lbl_806D9AE0;
 extern const float lbl_806D9AE8;
 extern const float lbl_806D9AEC;
-extern const float lbl_806D9A0C[2];
-extern const float lbl_806D9A14[2];
-extern const float lbl_806D9A1C[2];
+/* CardEntry's caption layout per language: [0] English, [1] Japanese. */
+extern const float g_cardEntryCaptionScale[2];
+extern const float g_cardEntryCaptionX[2];
+extern const float g_cardEntryCaptionSpacing[2];
 extern const char lbl_806D9A44[4];
 extern char g_playerDataBackup[];
 extern PlayerData g_playerData;
@@ -2580,18 +2581,9 @@ CardEntry::CardEntry(unsigned char items)
         clTimerDisp_SetTime(GetFader(), timeLeft);
     }
     SetInput(1);
-    int xOffset;
-    int scaleOffset;
-    int spacingOffset;
-    const float *pScale;
-    const float *pX;
-    const float *pSp;
-    scaleOffset = isJapanese() * sizeof(float);
-    pScale = (const float *)((const char *)lbl_806D9A0C + scaleOffset);
-    xOffset = isJapanese() * sizeof(float);
-    pX = (const float *)((const char *)lbl_806D9A14 + xOffset);
-    spacingOffset = isJapanese() * sizeof(float);
-    pSp = (const float *)((const char *)lbl_806D9A1C + spacingOffset);
+    const float *pScale = &g_cardEntryCaptionScale[isJapanese()];
+    const float *pX = &g_cardEntryCaptionX[isJapanese()];
+    const float *pSp = &g_cardEntryCaptionSpacing[isJapanese()];
     TextNode *n;
 
     n = new TextNode(*pX, lbl_806D9ADC, GetTextureByIdAndLang(0x87, -1));

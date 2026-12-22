@@ -3975,6 +3975,17 @@ means one file:
   first and the __sinit still loads them. Then the target has 1.0 before
   DrawError's 640 / 480 / 320 / 240 although Show(320, 240, 1.0) comes after
   SetSize(640, 480); no source reason found.
+- clFlowCard.cpp (not landed, lane 2 12-22): with the eight row pointers
+  defined above the first function and the three caption tables as
+  function-local statics of the CardEntry constructor, the pool head
+  (pointers, 0.8/0.65, 340/392, -4/-2.5) comes out right, and so does the
+  error-panel block (640 .. "E%d") but the rest follows another function
+  order: the target goes on 450, 128, 176, the int-to-float double, 0.05,
+  0.025, pi, 255, 0.25, 0.0165, ..., while this source generates 1.0, -2,
+  0.0165, 193, 450, 346, 454 and the double first. The pool is a record of
+  the original generation order, which differs from this file's. The
+  kNameCheck pointers and std::sqrtf's weak statics also sit in the
+  compiled .sdata2 (the linker drops them).
 - clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
   (a #define alias in a shared header) were not tried.
 - The rest of the shared labels are named globals (g_hudPartMask*,

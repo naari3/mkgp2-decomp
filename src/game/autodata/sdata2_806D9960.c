@@ -110,13 +110,13 @@ unsigned short * const lbl_806D99FC = (unsigned short *)&clFlowCard_rodata_8039A
 unsigned short * const lbl_806D9A00 = (unsigned short *)&clFlowCard_rodata_8039A180;
 unsigned short * const lbl_806D9A04 = (unsigned short *)&clFlowCard_rodata_8039A1F8;
 unsigned short * const lbl_806D9A08 = (unsigned short *)&clFlowCard_rodata_8039A270;
-const float lbl_806D9A0C[2] = {
+const float g_cardEntryCaptionScale[2] = {
     0.8f, 0.65f
 };
-const float lbl_806D9A14[2] = {
+const float g_cardEntryCaptionX[2] = {
     3.4e+02f, 392.0f
 };
-const float lbl_806D9A1C[2] = {
+const float g_cardEntryCaptionSpacing[2] = {
     -4.0f, -2.5f
 };
 const float lbl_806D9A24 = 6.4e+02f;
