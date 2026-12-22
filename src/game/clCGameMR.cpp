@@ -36,19 +36,7 @@ struct Destroyable {
 
 #include "game/types/InputPlayer.h"
 
-struct SuikaBallObj {
-    void *archive;          /* 0x00 */
-    char pad4[0x34];
-    Vec3 pos;               /* 0x38 */
-    char pad44[0x60 - 0x44];
-    unsigned char hit;      /* 0x60 */
-    unsigned char goal;     /* 0x61 */
-    char pad62[2];
-    float x64, x68, x6C, x70, x74, x78;
-    SuikaBallObj(const char *file);
-    void SetPos(float x, float y, float z) { pos.x = x; pos.y = y; pos.z = z; }
-    void SetParams(float a, float b, float c, float d, float e, float f) { x64 = a; x68 = b; x6C = c; x70 = d; x74 = e; x78 = f; }
-};
+#include "game/types/SuikaBallObj.h"
 
 
 struct SuikaSlot {
@@ -643,8 +631,8 @@ struct JointSet {
  * Float literals in the joint-set loop keep 0.0f from being hoisted into f31.
  */
 inline void clCGameMR::AddBallToCamera(void *cam) {
-    if (cam != 0 && m3C->archive != 0) {
-        SceneRender_CmdB_8aa20(cam, Archive_GetRootJObj(m3C->archive));
+    if (cam != 0 && m3C->obj != 0) {
+        SceneRender_CmdB_8aa20(cam, Archive_GetRootJObj(m3C->obj));
     }
 }
 
