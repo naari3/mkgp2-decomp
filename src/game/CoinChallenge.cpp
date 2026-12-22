@@ -4,16 +4,12 @@
  * tables, the vtable and the RTTI of clCGameYI / clCGame / clJobRunner.
  * Flags: GC/2.6, -inline deferred (functions below are in reverse address
  * order), -RTTI on, -rostr.
- * Open: the float literals 0x806DAE20..0x806DAE58 belong to this TU too, but
- * the target pool has 1.0f before 0.1f while Update loads 0.1f first, so
- * .sdata2 is only owned up to the "clCGame" RTTI name (splits.txt).
+ * It owns its whole .sdata2 pool. The 1.0f before 0.1f order comes from
+ * IsIdleInput: a 0.1f compared twice in Update's own body is CSE'd early and
+ * created before 1.0f; inside an inline helper it is created after.
  * Merged 2026-11-09 from CoinChallengeRender.cpp, CoinChallengeUpdate.cpp,
  * anon_80214B3C.cpp and CoinChallengeInit.cpp; 2026-12-03 ScoreDisplay.cpp
  * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
- * Open (still): the pool keeps 1.0f before 0.1f in the target; with
- * 0.1f -> 0.3f in Update the order follows the loads, so Update's IR must
- * meet 1.0f before the idle test. A float local, an inline helper for the
- * test and a ternary for the NokoNoko result did not change it.
  */
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"
@@ -379,6 +375,10 @@ sprites_done:
     return;
 }
 
+static inline bool IsIdleInput(float accelerator, float brake) {
+    return accelerator < 0.1f && brake < 0.1f;
+}
+
 int clCGameYI::Update() {
     int before;
     int after;
@@ -393,7 +393,7 @@ int clCGameYI::Update() {
         else accelerator = 0.8f;
         brake = input->GetBrake();
         int holding = 0;
-        if (accelerator < 0.1f && brake < 0.1f && IsRaceStarted()) holding = 1;
+        if (IsIdleInput(accelerator, brake) && IsRaceStarted()) holding = 1;
         if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) accelerator = 1.0f;
         CarObject_ApplyInput(car, input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
