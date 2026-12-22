@@ -87,7 +87,6 @@ static const void *const selectModels[13] = {"select_mario.dat", "select_luigi.d
 #define destroyLog lbl_803BFB08
 #endif
 SHARED_STATIC const char destroyLog[] = "clCharSelTank _dt\n";
-static const char createLog[] = "clCharSelTank _ct\n";
 
 #include "game/types/ModelBank.h"
 inline ModelPair::ModelPair(int n) : id(n) {
@@ -113,7 +112,7 @@ inline ModelPair::ModelPair(int n) : id(n) {
     }
 }
 inline ModelBank::ModelBank() {
-    DebugPrintf(createLog);
+    DebugPrintf("clCharSelTank _ct\012");
     for (int i = 0; i < 13; i++) pairs[i] = new ModelPair(i);
 }
 extern "C" ModelBank *g_modelBank;

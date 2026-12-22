@@ -407,7 +407,6 @@ struct SpriteUVTable {
 extern "C" {
 void SpriteHandle_Begin2D(unsigned char a);
 void HSD_StateInvalidate(int state);
-extern const SpriteUVTable g_spriteUVTable;
 extern SavedGXState g_spriteSavedGXState;
 void SpriteHandle_DrawDefault(SpriteHandle *h);
 }
@@ -440,6 +439,7 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     int useTex2 = 0;
     int modeChanged = 0;
     int tevChanged = 0;
+    extern const SpriteUVTable g_spriteUVTable;
     SpriteUVTable tbl = g_spriteUVTable;
     int i;
     int coord;
@@ -1776,3 +1776,10 @@ __declspec(section ".ctors") static void *const __sinit_SpriteHandle_cpp_ref = (
 #pragma cplusplus reset
 #endif
 
+/* SpriteHandle_DrawDefault copies this table of texture coordinates (which
+ * corner of the texture each vertex takes, per flip mode). Defined last: its
+ * place in .rodata is after the clip tables of SpriteHandle_UpdateClipFlags. */
+extern "C" const SpriteUVTable g_spriteUVTable = { { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } } };
+/* Two debug texts after the table that nothing in the game reads. */
+extern "C" const char lbl_80332650[] = "id:%d, pos:%f,%f rot:%f";
+extern "C" const char lbl_80332668[] = "File = %4d : %s";
