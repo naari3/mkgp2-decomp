@@ -55,8 +55,6 @@ extern const float clEnemyHitPosture_bss_806D18F0, g_enemyDriveType5Speed, g_ene
 #include "game/types/KartDriver.h"
 
 extern "C" {
-void TornadoEffect_ApplyItemVisual_Primary(void *effect, int item);
-void TornadoEffect_ApplyItemVisual_Secondary(void *effect, int item, int on);
 
 extern const float kEnemyKartExtent[3] = {9.6f, 9.6f, 12.0f};
 }
@@ -200,6 +198,7 @@ ENEMY_HIT_POSTURE(clEnemyHitJump)
 
 #include "game/SteerPtr.h"
 #include "game/ItemEffectBus.h"
+#include "game/TornadoEffect.h"
 
 class SteerMgr {
 public:

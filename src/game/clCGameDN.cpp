@@ -190,6 +190,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 #include "game/types/HsdObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/BootDispatcher.h"
+#include "game/TornadoEffect.h"
 
 
 extern "C" {
@@ -464,7 +465,6 @@ extern "C" {
 float *KartDriver_GetKartRootMtx(void *r);
 float *CarObject_GetTransformMatrix(clCarObject *car);
 void *KartItem_GetCarObjectSoundCh(clCarObject *car);
-float TornadoEffect_GetField114(void *t);
 void CarObject_FrameUpdate(clCarObject *car, int a);
 unsigned char CarObject_IsAirborne(clCarObject *car);
 void CarObject_SetMatrix(clCarObject *car, float *mtx);
