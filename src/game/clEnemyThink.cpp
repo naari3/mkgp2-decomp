@@ -12,6 +12,7 @@
  * matched with; they keep their C names, which the rest of the game calls.
  */
 #include "game/types/size_t.h"
+#include "game/types/KartTuningEntry.h"
 #include "game/types/Vec3c.h"
 #include "game/types/clEnemyItemDegu.h"
 
@@ -257,8 +258,7 @@ void GetStartPosition(int, float *, float *, float *);
 int PathManager_RegisterCarObject(void *, float *, float *, float *, int, KartDriver *, int);
 void DebugPrintf(const char *, ...);
 void KartItem_SetField2ac(KartDriver *, int);
-struct AITuning { char opaque[0x2c]; int runType; };
-AITuning *GetKartTuningEntry(void *, int, int, int);
+KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
 int IsTimerModeEnabled();
 }
 extern "C" {
@@ -328,7 +328,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     KartItem_SetField2ac(driver.p, pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
-    AITuning *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
+    KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
     if (tuning->runType % 2 == 1)
         run.reset(new AIRun2(driver.p, tornado.p, kartId, pathId, characterId));
     else
