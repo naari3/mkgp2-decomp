@@ -8,8 +8,8 @@ extern const float lbl_806DBFA0, lbl_806DBFA4, lbl_806DBFA8, lbl_806DBFAC;
 extern const float lbl_806DBFB0, lbl_806DBFB4, lbl_806DBFB8, lbl_806DBFBC;
 extern const char lbl_806DBFC0[4];
 #include "game/types/PrintErrorCaption.h"
+#include "game/SpriteHandle.h"
 extern PrintErrorCaption g_printErrorCaptions[];
-void SpriteHandle_DrawOnce(ResCtrl *, int);
 const char *GetTextureByIdAndLang(int, int);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, TextManager *, int);

@@ -37,7 +37,6 @@ void PlayStats_BeginPlaySession(void);
 void PlaySoundDSP(int id);
 void FlowTimer_Set(float v);
 void PreloadResource(int id);
-void ReleaseResource(int id);
 void SetRumbleOutput(int a, int b);
 void DestroyRumbleController(void);
 void SpriteAnim_Draw(Sprite *sprite);
@@ -52,6 +51,7 @@ void Sprite_Destroy(Sprite *sprite, int del);
 
 #include "game/types/clFlowFigureBT.h"
 #include "game/PCBCheck.h"
+#include "game/SpriteHandle.h"
 
 inline void clFlowFigureBT::CheckCoins() {
     if (coins != CreditMgr_GetCoinCount(0, -1)) {

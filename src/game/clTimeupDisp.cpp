@@ -30,7 +30,6 @@
 extern "C" {
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void ReleaseResource(int);
-void PreloadResource(int);
 }
 
 class clTimeupInterface : public clCTaskInterface {
@@ -91,6 +90,7 @@ clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_)
 /* The key function, in a file of its own: under -sym on its .text section
  * is created when it is generated, after clCTaskManager.h's. */
 #include "src/game/clTimeupDisp_dtor.inc"
+#include "game/SpriteHandle.h"
 
 void clTimeupTime::Finish() {
     delete this;

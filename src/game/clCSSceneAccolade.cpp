@@ -56,7 +56,6 @@ void RumbleUpdate(void);
 void DrawScreenFill(int layer, float r, float g, float b, float a);
 void SpritePairOwner_dtor(void *p, int flag);
 extern void HSD_StateInvalidate(int n);
-extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void PreviewModel_RenderLayer(int i);
 extern void Draw2D_WTextF0Alpha(int layer, float x, float y, float alpha, const unsigned short *s, ...);
 void Draw2D_SpriteScaledAlpha(void *obj, float x, float y, float sx, float sy, float a, int id, int flag);
@@ -316,6 +315,7 @@ extern "C" const char *g_accoladeWinnerText[4] = {
 #include "game/types/ConfettiField.h"
 #include "game/types/clCSPartsChallenge.h"
 #include "game/types/clCSPartsConquer.h"
+#include "game/SpriteHandle.h"
 struct GtItemPose {
     float pos[3];
     float rot[3];

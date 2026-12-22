@@ -21,7 +21,6 @@
 void operator delete(void *) throw();
 
 extern "C" {
-void SpriteHandle_ResetAll(void);
 void clTitleDisp2_Load(void);
 void clTitleDisp2_Unload(void);
 void PreviewModel_InitLists(void);
@@ -37,7 +36,6 @@ void SetCourseParams(unsigned int, int, int, int);
 void SpriteHandle_DrawSingleLayer(int on);
 void clCSResultGP_DrawModels(void *d);
 void PreviewModel_RenderAll(void);
-void SpriteHandle_DrawAllLayersThunk2(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
 void Draw2D_TextF1(void *, float, float, const char *, ...);
@@ -92,6 +90,7 @@ void PreviewModel_Queue(clCSModel *, int);
 #include "game/types/clCSPartsTARanking.h"
 
 #include "game/types/clCSModel.h"
+#include "game/SpriteHandle.h"
 struct ParamValues { float v[7]; };
 struct ParamPair {
     int a, b;
