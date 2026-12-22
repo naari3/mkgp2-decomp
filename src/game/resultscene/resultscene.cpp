@@ -9,6 +9,7 @@
  * clSceneInterface table (its destructor is generated behind
  * clCSSceneEnding_Create, not last). */
 #define STRIPPED_HEADER_FUNCTION resultscene_StrippedHeaderFunction
+#include "game/sprite/Sprite.h"
 #include "game/types/StrippedHeaderFunction.h"
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #define CLTASKINTERFACE_INLINE
@@ -151,7 +152,7 @@ unsigned char clMessageTask::IsFinished() {
 void clMessageTask::Draw() {
     if (done != 1) {
         SpriteHandle_DrawOnce(&message, 3);
-        SpriteAnim_Draw(sprite.s);
+        SpriteAnim_Draw((Sprite *)sprite.s);
     }
 }
 
@@ -199,7 +200,7 @@ void clMessageTask::Update() {
     }
     }
     timer++;
-    Sprite_AdvanceAnim(sprite.s, 0.0165f);
+    Sprite_AdvanceAnim((Sprite *)sprite.s, 0.0165f);
 }
 
 clMessageTask::~clMessageTask() {
@@ -217,7 +218,7 @@ void clAccoladeTask::Draw() {
         ConfettiField_Draw(confetti);
         SpriteHandle_DrawOnce(&dim, 0);
         SpriteHandle_DrawOnce(&fade, 7);
-        if (stage >= 3) SpriteAnim_Draw(sprite);
+        if (stage >= 3) SpriteAnim_Draw((Sprite *)sprite);
         for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         drawPending = 0;
@@ -258,12 +259,12 @@ void clAccoladeTask::Update() {
         if (timer >= 30.0f) {
             timer = 0.0f;
             stage = 3;
-            Sprite_SetAnimTime(sprite, 0.0f);
+            Sprite_SetAnimTime((Sprite *)sprite, 0.0f);
         }
         break;
     }
     case 3:
-        if (!SpriteAnim_IsPlaying(sprite)) {
+        if (!SpriteAnim_IsPlaying((Sprite *)sprite)) {
             timer = 0.0f;
             stage = 4;
         }
@@ -290,7 +291,7 @@ void clAccoladeTask::Update() {
     timer += 1.0f;
     platform->Update();
     ConfettiField_Update(confetti);
-    if (stage >= 3) Sprite_AdvanceAnim(sprite, 0.0165f);
+    if (stage >= 3) Sprite_AdvanceAnim((Sprite *)sprite, 0.0165f);
     if (!drawPending) drawPending = 1;
 }
 
@@ -299,7 +300,7 @@ unsigned char clAccoladeTask::IsFinished() {
 }
 
 clAccoladeTask::~clAccoladeTask() {
-    Sprite_Destroy(sprite, 1);
+    Sprite_Destroy((Sprite *)sprite, 1);
     ConfettiField_dtor(confetti, 1);
     delete platform;
     SpriteHandle_ResetAll();
@@ -568,12 +569,11 @@ extern int g_ccClass;
 unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
 void clCSPartsPlatform_Spawn(void *,int,int);
 void GXDrawDone();
-void Sprite_CreateWithParams(void *,int,int,float,float,float,float,float,float);
 }
 inline ResultParamsSprite::ResultParamsSprite() {
     float size = 1.0f;
     float alpha = 0.0f;
-    Sprite_CreateWithParams(this,0x99,1,320.0f,240.0f,size,size,alpha,alpha);
+    Sprite_CreateWithParams((Sprite *)this,0x99,1,320.0f,240.0f,size,size,alpha,alpha);
 }
 inline clMessageTask::clMessageTask(int i) : idx(i), timer(0), phase(0), done(0), sprite(new ResultParamsSprite) {
     message.Show(320.0f,240.0f,1.0f);

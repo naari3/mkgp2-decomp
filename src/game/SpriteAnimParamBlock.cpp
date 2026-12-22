@@ -28,6 +28,7 @@ typedef struct SpriteAnimRes {
     short *params; /* +0x1C */
 } SpriteAnimRes;
 
+#include "game/sprite/Sprite.h"
 #include "game/types/Sprite.h"
 
 #include "game/types/SpriteAnimParamBlock.h"
@@ -36,7 +37,6 @@ typedef struct SpriteAnimRes {
 
 extern "C" {
 
-extern void SpriteAnim_Load(Sprite *sprite, int arg, int a, int b);
 
 
 void SpriteAnimParamBlock_SetKey(SpriteAnimParamBlock *block, int key, int param) {

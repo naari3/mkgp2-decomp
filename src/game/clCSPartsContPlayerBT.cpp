@@ -7,6 +7,7 @@
  * names in .rodata after clCSPartsContPlayerBT_Update_rodata_803C53C0, the typeinfos in .sdata. The base
  * clCSPartsInerface is keyed in clCSPartsPedal.cpp.
  */
+#include "game/sprite/Sprite.h"
 #include "game/CSParts.h"
 
 #define SPRITE_HANDLE_OUTLINE
@@ -18,8 +19,6 @@ unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetSceneByIndex(int slot);
 void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *s, int key, int value);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *s, int key, int value);
-void SpriteAnim_Draw(Sprite *o);
-void Sprite_AdvanceAnim(Sprite *o, float step);
 int GetDisplayBufferIndex(void);
 }
 

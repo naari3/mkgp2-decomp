@@ -15,6 +15,7 @@ extern unsigned char g_allCupsComplete[1];
  *
  * Keep fragment order equal to target extab/extabindex and .text order.
  */
+#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/InputState.h"
 
@@ -53,9 +54,7 @@ extern CupName g_cupNames[];
 extern InputState *g_pInputState;
 extern int g_roundIndex;
 void FlowTimer_Set(float);
-void Sprite_Destroy(void *, int);
 void ReleaseResource(int);
-void SpriteSystem_ReleaseResources(void);
 
 /* === extracted from auto_clFlowCup_Draw_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -64,13 +63,6 @@ void SpriteSystem_ReleaseResources(void);
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void SpriteAnim_Sample(void *spr, int id, SpriteInfo *out);
-extern void SpriteAnim_Draw(void *spr);
-extern void SprSlot_Commit(void);
-extern void SprSlot_SetColor(float r, float g, float b, float a);
-extern void SprSlot_SetScale(float sx, float sy);
-extern void SprSlot_SetPos(float x, float y);
-extern void SprSlot_Create(int id, int layer, int a, int b, int c);
 extern int isJapanese(void);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -88,7 +80,7 @@ extern CupIcon g_cupIconIds[];
 /* --- asm function bodies (.text order = fn address order) --- */
 static inline void DrawSprite(void *spr) {
     if (spr != 0) {
-        SpriteAnim_Draw(spr);
+        SpriteAnim_Draw((Sprite *)spr);
     }
 }
 
@@ -136,8 +128,6 @@ extern void PCBComm_PackAndTriggerCardSnapshot(void);
 extern void PreloadResource(int);
 extern void SetSyncTarget(int);
 extern void SetupBgSprites(int);
-extern void SpriteSystem_EnsureInit(void);
-extern int SpriteAnim_FindParam(Sprite *spr, int id);
 extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
 
 static inline InputState *input_state(void) {
@@ -154,11 +144,6 @@ extern int CupTile_StateChange(clFlowCup *self, int idx, int mode);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void SetCourseParams(int course, int a, int b, int c);
-extern unsigned char Sprite_AdvanceAnim(Sprite *spr, float step);
-extern void Sprite_SetAnimParam(Sprite *spr, int a, int b);
-extern void Sprite_SetupAnim(Sprite *spr, int id, int loop, int c);
-extern void SpriteAnim_SetFlag(Sprite *spr, int v);
-extern void SpriteAnim_Preload(Sprite *spr);
 extern void PlayDecideSE(void);
 extern void PlaySelectChangeSE(void);
 extern void FlowCaption_Open(int a, int b, int c);
@@ -808,7 +793,7 @@ void clFlowCup::Draw() {
         if (self->mode == 1) {
             SpriteInfo info;
 
-            SpriteAnim_Sample(self->slots[self->round].sprite, g_cupIconIds[self->round].sub, &info);
+            SpriteAnim_Sample(self->slots[self->round].sprite, (int)g_cupIconIds[self->round].sub, (SpriteAnimSample *)(&info));
             SprSlot_Create(0x15F4, 5, 0, 0, 0);
             SprSlot_SetPos(info.x - 40.0f, 42.0f + info.y);
             SprSlot_SetScale(0.8f, 0.8f);

@@ -7,6 +7,7 @@
  * GetCourseDataPtr() returns, the clGameMain vtable and the per-player slot
  * tables. kRaceParamsTable comes right after the vtable in .data, so it is
  * not this unit's (RaceScene_RenderPass.cpp, the next unit, defines it). */
+#include "game/sprite/Sprite.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/GameModeBase_private.h"
@@ -28,7 +29,6 @@ struct GMPlayerRecord;
 
 extern "C" {
 extern void CardRegister_Session_Tick(void);
-extern void SprSlot_ClearAll(void);
 extern void RankLog_UpdatePerFrame(void *);
 extern void *g_rankLog;
 extern int g_objCollChecker;

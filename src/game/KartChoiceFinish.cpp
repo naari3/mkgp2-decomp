@@ -1,3 +1,4 @@
+#include "game/sprite/Sprite.h"
 #include "game/singleton.h"
 #include "game/types/clButtonLamp.h"
 #include "game/SpritePairOwner.h"
@@ -11,13 +12,11 @@ extern void *g_rankLog;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 void SpriteHandle_DrawAllLayersThunk2();
-unsigned char SpriteAnim_IsPlaying(Sprite *);
 void SetKartVariant(int);
 void CardSession_Reset();
 void SpriteHandle_ResetAll();
 void ResEntry_ReleaseAll();
 void clRom_PurgeAll();
-void SpriteSystem_End(int);
 void *StrPcb_GetInstance();
 void StrPcb_WaitForState1(void *);
 void SetSyncTarget(int);

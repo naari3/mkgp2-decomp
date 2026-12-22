@@ -13,6 +13,7 @@
  * starts with " ", "" and then the constructor's four constants, ahead of
  * SetPos's, which this order does not give (docs/thread_tips.md). */
 #pragma cplusplus on
+#include "game/sprite/Sprite.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"
 #include "game/FlowKartPosition_private.h"
@@ -76,7 +77,6 @@ FlowPanel::FlowPanel() {
 
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void Sprite_Destroy(void *sprite, int arg);
 
 static inline void FreeBuffer(void *p) {
     if (p != 0) {
@@ -117,10 +117,6 @@ extern "C" void *FlowPanel_Destroy(FlowPanel *self, short flag) {
 #pragma pop
 
 extern "C" {
-unsigned char SpriteAnim_IsPlaying(Sprite *);
-void SpriteAnim_Release(Sprite *);
-void Sprite_SetAnimTime(Sprite *, float);
-unsigned char Sprite_AdvanceAnim(Sprite *, float);
 void UiSE_PanelClose();
 unsigned char FlowPanel_Open(FlowPanel *, const FlowPanelEntry *);
 }
@@ -214,7 +210,6 @@ extern "C" void FlowPanel_Update(FlowPanel *self, unsigned char pressed) {
 
 
 extern "C" {
-void SpriteAnim_Draw(void *label);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *text, int layer);
 }
@@ -357,8 +352,6 @@ static inline Vec2 operator+(const Vec2 &a, const Vec2 &b)
     r.y = a.y + b.y;
     return r;
 }
-extern "C" {
-}
 
 extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
 {
@@ -463,8 +456,6 @@ void operator delete(void *p) throw();
 
 
 extern "C" {
-void Sprite_SetAnimTime(Sprite *sprite, float time);
-void SpriteAnim_Release(Sprite *label);
 void UiSE_PanelClose(void);
 }
 

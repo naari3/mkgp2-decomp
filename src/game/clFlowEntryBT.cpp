@@ -3,6 +3,7 @@
  * the operator open the cleaning dialog and runs the card cleaning command.
  */
 
+#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/os_time.h"
@@ -45,11 +46,6 @@ void SetLocalPcbRole(int role);
 void SetTimerModeEnabled(int on);
 void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);
-void SpriteAnim_Draw(Sprite *sprite);
-unsigned char Sprite_AdvanceAnim(Sprite *sprite, float dt);
-void Sprite_SetAnimParam(Sprite *sprite, short id, short value);
-void Sprite_SetAnimTime(Sprite *sprite, float t);
-void Sprite_Destroy(Sprite *sprite, int del);
 void ChoicePanel_dtor(ChoicePanel *dlg, int del);
 void ChoicePanel_Choose(ChoicePanel *dlg, int a, int b);
 void ChoicePanel_Close(ChoicePanel *dlg);

@@ -1,14 +1,17 @@
 #ifndef GAME_TYPES_SPRITE_H
 #define GAME_TYPES_SPRITE_H
 
-/* The 0x30-byte animated 2D sprite. Constructors: Sprite_InitWithAnim
- * (anim, loop, params), SpriteAnim_Create (anim, loop, x, y) and
- * Sprite_CreateWithParams (anim, loop, x, y, scaleX, scaleY, rot, alpha);
- * the destructor is Sprite_Destroy. Same layout as SpriteAnim in the C
- * sprite code (c[0..5] = x, y, scaleX, scaleY, rot, alpha). */
+struct SpriteAnimData;
+
+/* The 0x30-byte animated 2D sprite (game/sprite/Sprite.cpp). Constructors:
+ * Sprite_InitWithAnim (anim, loop, params), SpriteAnim_Create (anim, loop,
+ * x, y) and Sprite_CreateWithParams (anim, loop, x, y, scaleX, scaleY, rot,
+ * alpha); the destructor is Sprite_Destroy. The C sprite code calls the
+ * same object SpriteAnim (game/types/SpriteAnim.h). */
 struct Sprite {
-    /* 0x00 */ int pad0;
-    /* 0x04 */ int layer;
+    /* 0x00 */ unsigned char loop;  /* the animation restarts at its end */
+    /* 0x01 */ unsigned char pad01[0x3];
+    /* 0x04 */ int layer;           /* Draw2D layer; 4 after loading */
     /* 0x08 */ float time;
     /* 0x0C */ float x;
     /* 0x10 */ float y;
@@ -16,8 +19,8 @@ struct Sprite {
     /* 0x18 */ float scaleY;
     /* 0x1C */ float rot;
     /* 0x20 */ float alpha;
-    /* 0x24 */ const char *name;
-    /* 0x28 */ void *data;
+    /* 0x24 */ const char *name;    /* animation file name */
+    /* 0x28 */ struct SpriteAnimData *data;
     /* 0x2C */ int pad2C;
 #ifdef __cplusplus
     Sprite(int anim, unsigned char loop, short *params); /* params: -1 terminated, or none */

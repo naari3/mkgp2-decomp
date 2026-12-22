@@ -1,6 +1,8 @@
 #ifndef GAME_ANON_8021BC44_TYPES_H
 #define GAME_ANON_8021BC44_TYPES_H
 
+#include "game/sprite/Sprite.h"
+
 #include "game/Rumble.h"
 
 #include "game/misc3d/Draw2D.h"
@@ -235,11 +237,6 @@ void TaPassword_ClearSavedText(void);
 const char *TaPassword_GetText(void);
 void TaPassword_Build(PlayerData *pd, int chara, int kart, int cc, int cup, int lng, int rev, int coins, int a, int b, int c, int d, float time);
 void TaPassword_Clear(void);
-unsigned char SpriteAnim_IsPlaying(Sprite *s);
-void SpriteAnim_Draw(Sprite *s);
-void SpriteAnim_Preload(Sprite *s);
-void Sprite_AdvanceAnim(Sprite *s, float step);
-void Sprite_SetupAnim(Sprite *s, int a, int b, int c);
 void NameEntry_Draw(NameEntry *n);
 void NameEntry_Update(NameEntry *n);
 short Course_GetPreviewAnimId(int cup, int round, int idx);

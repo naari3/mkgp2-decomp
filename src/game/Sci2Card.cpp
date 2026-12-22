@@ -57,8 +57,8 @@ Sci2Card::Sci2Card()
     memset(m_rxBuf, 0, 0x102);
     m_rxLen = 0;
     m_state = 0;
-    m_unk20 = 0;
-    m_unk24 = 0;
+    m_sendDelay = 0;
+    m_replyTimeout = 0;
 }
 
 /*
@@ -174,7 +174,7 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
     }
     switch (state) {
     case 1:
-        if (card->m_unk20-- > 0) {
+        if (card->m_sendDelay-- > 0) {
             return;
         }
         card->ClearRx();
@@ -195,14 +195,14 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
                 card->m_retry--;
             }
         } else {
-            if (card->m_unk24-- > 0) {
+            if (card->m_replyTimeout-- > 0) {
                 return;
             }
             card->Retry(1);
         }
         break;
     case 3:
-        if (card->m_unk20-- > 0) {
+        if (card->m_sendDelay-- > 0) {
             return;
         }
         card->ClearRx();
@@ -221,7 +221,7 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
                 card->SetState(0);
             }
         } else if (r == 1) {
-            if (card->m_unk24-- > 0) {
+            if (card->m_replyTimeout-- > 0) {
                 return;
             }
             card->Retry(3);
@@ -229,7 +229,7 @@ extern "C" void Sci2Card_Tick(Sci2Card *card)
             card->ClearRx();
             card->Retry(3);
         } else if (r == 0) {
-            if (card->m_unk24-- > 0) {
+            if (card->m_replyTimeout-- > 0) {
                 return;
             }
             card->Retry(3);

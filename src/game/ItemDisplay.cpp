@@ -5,20 +5,13 @@
  * ItemDisplay_m1.cpp, ItemDisplay_Destroy.c and ItemDisplay_GetOrCreate.c.
  */
 
+#include "game/sprite/Sprite.h"
 #include "game/ItemDisplay.h"
 
 #include "game/types/Sprite.h"
 
 extern "C" {
-void Sprite_SetupAnim(Sprite *sprite, int anim, int loop, int arg);
-void Sprite_SetAnimParam(Sprite *sprite, int id, short value);
-void Sprite_AdvanceAnim(Sprite *sprite, float dt);
-unsigned char SpriteAnim_IsPlaying(Sprite *sprite);
-void SpriteAnim_Draw(Sprite *sprite);
-int SpriteAnim_Release(Sprite *sprite);
-void SpriteAnim_Preload(Sprite *sprite);
 ItemDisplay *g_pItemDisplay;
-void Sprite_Destroy(Sprite *sprite, int flag);
 void MemoryManager_TimedFree(void *p);
 void *Alloc(int size);
 }

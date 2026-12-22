@@ -22,6 +22,7 @@
  *   - Update: the NamCam capture pump is an inline NamCamCapture member, which puts
  *     the namcam pointer in r30 as in the target.
  */
+#include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
@@ -45,11 +46,7 @@ int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int index);
 void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
 void GX_EndDraw(int);
-void SprSlot_ClearAll(void);
 void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
-void SprSlot_Create(int, int, int, int, int);
-void SprSlot_SetPos(f32, f32);
-void SprSlot_Commit(void);
 u8 IsSyncReached(void);
 void ResetIOPorts(void);
 u8 GetVBlankFlag(void);
@@ -83,15 +80,6 @@ extern const f32 FLOAT_NAMCAM_BOTTOM;
 
 #include "game/types/Sprite.h"
 
-extern "C" {
-u8 Sprite_AdvanceAnim(Sprite *spr, f32 dt);
-void Sprite_Destroy(Sprite *spr, int flag);
-void Sprite_SetAnimTime(Sprite *spr, f32 time);
-void Sprite_SetAnimParam(Sprite *spr, int, short);
-void SpriteAnim_Preload(Sprite *spr);
-void SpriteAnim_SetFlag(Sprite *spr, int);
-void SpriteAnim_Draw(Sprite *spr);
-}
 
 #include "game/types/NamCamCapture.h"
 

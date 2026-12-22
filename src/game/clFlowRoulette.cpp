@@ -11,6 +11,7 @@
    defined below in reverse address order. The weak FlowChildOwner dtor
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
+#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
@@ -60,13 +61,6 @@ void SpriteHandle_SetActiveFlag(int, int);
 void SpriteHandle_SetCornerAlpha(int, int);
 void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(int);
-unsigned char Sprite_AdvanceAnim(Sprite *, float);
-void Sprite_SetAnimTime(Sprite *, float);
-float SpriteAnim_GetLength(Sprite *);
-float SpriteAnim_GetTime(Sprite *);
-unsigned char SpriteAnim_Sample(Sprite *, int, SpriteNodeInfo *);
-void SpriteAnim_Draw(Sprite *);
-void SpriteAnim_Preload(Sprite *);
 void TextRenderer_Draw(void *, void *, int);
 void *TextRenderer_GetInstance(void);
 void ItemDisplay_Draw(void *);
@@ -516,13 +510,13 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     sprite = this->groups[slot]->sprite;
     Sprite_SetAnimTime(sprite, SpriteAnim_GetLength(sprite));
 
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, &pos);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, (SpriteAnimSample *)(&pos));
     TexMgr_SetPos(this->textures[slot][0], pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECF, &pos);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECF, (SpriteAnimSample *)(&pos));
     TexMgr_SetPos(this->textures[slot][1], pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED1, &pos);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED1, (SpriteAnimSample *)(&pos));
     TexMgr_SetPos(this->textures[slot][2], pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED3, &pos);
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED3, (SpriteAnimSample *)(&pos));
     TexMgr_SetPos(this->textures[slot][3], pos.x, pos.y);
 
     Sprite_SetAnimTime(this->groups[slot]->sprite, savedTime);

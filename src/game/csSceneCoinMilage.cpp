@@ -8,6 +8,7 @@
  * address order. Class tables, base lists and RTTI come from the compiler;
  * FadeTrack's constructor is the .text of its own header, hence last.
  */
+#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include <vector>
@@ -197,14 +198,6 @@ void ResCtrl_Clear(ResCtrl *r);
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);
 void clCSModel_SetAlpha(clCSModel *m, float a);
-unsigned char SpriteAnim_IsPlaying(Sprite *s);
-void SpriteAnim_Sample(Sprite *s, int key, float *out);
-void SpriteAnim_Draw(Sprite *s);
-void SpriteAnim_Release(Sprite *s);
-void SprSlot_ClearAll(void);
-void Sprite_AdvanceAnim(Sprite *s, float step);
-void Sprite_SetupAnim(Sprite *s, int a, int b, int c);
-void Sprite_SetAnimTime(Sprite *s, float t);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *t, int layer);
 void TexMgr_ApplyAlign(void *t);
@@ -1066,13 +1059,13 @@ void ItemWnd::ShowItem() {
         spr[1]->alpha = lbl_806DB190;
         float pos[12];
         char buf[0x40]; // SpriteAnim_Sample writes a 0x30-byte sprite node record.
-        SpriteAnim_Sample(spr[1], 0x1ECD, pos);
+        SpriteAnim_Sample(spr[1], 0x1ECD, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[3], pos[0], pos[1]);
-        SpriteAnim_Sample(spr[1], 0x1ECF, pos);
+        SpriteAnim_Sample(spr[1], 0x1ECF, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[4], pos[0], pos[1]);
-        SpriteAnim_Sample(spr[1], 0x1ED1, pos);
+        SpriteAnim_Sample(spr[1], 0x1ED1, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[5], pos[0], pos[1]);
-        SpriteAnim_Sample(spr[1], 0x1ED3, pos);
+        SpriteAnim_Sample(spr[1], 0x1ED3, (SpriteAnimSample *)pos);
         TexMgr_SetPos(&texts[6], pos[0], pos[1]);
         TexMgr_SetTexture(&texts[3], Item_GetLocalizedName(itemId));
         TexMgr_SetTexture(&texts[4], Item_GetLocalizedVariantText(itemId, 0));

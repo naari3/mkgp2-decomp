@@ -1,15 +1,13 @@
 #ifndef GAME_TYPES_CLFACEEFFECT_H
 #define GAME_TYPES_CLFACEEFFECT_H
+
+#include "game/sprite/Sprite.h"
 /* clFaceEffect (game/FaceEffect.cpp): the reaction icon (tears, sweat,
  * pencil scribble, ...) drawn on a rival's face icon. */
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/Sprite.h"
 struct clNormal3D;
-extern "C" {
-unsigned char SpriteAnim_IsPlaying(Sprite *s);
-void Sprite_SetAnimTime(Sprite *s, float t);
-}
 
 class clFaceEffect {
 public:

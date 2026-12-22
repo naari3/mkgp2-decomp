@@ -5142,7 +5142,7 @@
     "@221": "global:lbl_803EFE3C",
     "@223": "extern:g_rttiName_clYTaskInterface",
     "@224": "extern:g_rttiName_clMnTaskInterface",
-    "@225": "extern:CardSetupFlowDraw_data_804EED50",
+    "@225": "extern:g_rttiBases_clMnTaskInterface",
     "@222": "global:SceneRoleTransitions_data_804EEE84",
     "@583": "global:lbl_803EFE48",
     "@585": "global:lbl_803EFE58",

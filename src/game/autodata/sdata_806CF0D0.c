@@ -26,8 +26,8 @@ extern char sdata_806CEFE0_data_8040E4C4[];
 extern char sdata_806CEFE0_data_8040E7B0[];
 extern char sdata_806CEFE0_data_8040EA10[];
 extern char sdata_806CEFE0_data_8040F0A4[];
-extern char lbl_806D3584[];
-extern char lbl_806D358C[];
+extern char g_receiptRetryTitleJa[];
+extern char g_receiptRetryTitleEn[];
 extern char lbl_806D4748[];
 
 
@@ -45,8 +45,8 @@ int g_cardCmdRetriesLeft = 2;
 int g_receiptErrorSource = 3;
 int g_cardReceiptMode = 3;
 char *g_receiptRetryTitle[2] = {
-    (char *)&lbl_806D3584,
-    (char *)&lbl_806D358C
+    (char *)&g_receiptRetryTitleJa,
+    (char *)&g_receiptRetryTitleEn
 };
 /* element type read off the values (all small integers), not from code */
 int g_cardEjectRetriesLeft[2] = {

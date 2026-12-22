@@ -1,5 +1,6 @@
 extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 /* Attract-mode flow constructor. */
+#include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/os_time.h"
@@ -22,19 +23,11 @@ float PcbSyncTable_GetMyValue(void);
 void PreloadResource(int id);
 void SetLocalPcbRole(int role);
 void SetSyncTarget(int target);
-void Sprite_SetAnimParam(void *sprite, short a, short b);
 }
 
 extern "C" {
-extern void SpriteAnim_Draw(void *obj);
-extern void SprSlot_Create(int id, int a, int b, int c, int d);
-extern void SprSlot_SetPos(float x, float y);
-extern void SprSlot_Commit(void);
 
-extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);
-extern void Sprite_Destroy(void *spr, int flag);
 
-extern void Sprite_SetAnimTime(void *spr, float time);
 extern int CountPeersWithRole(int role);
 extern float PcbSyncTable_GetMyValue(void);
 extern void FlowTimer_Set(float timeLeft);
@@ -42,7 +35,6 @@ extern int AttractJoin_Poll(void *self);
 extern int g_figurePeerAnimIds[];
 
 extern void FlowTimer_Set(float level);
-extern void Sprite_Destroy(void *sprite, int flag);
 
 extern void ReleaseResource(int id);
 

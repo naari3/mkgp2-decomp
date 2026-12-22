@@ -1,3 +1,4 @@
+#include "game/sprite/Sprite.h"
 #include "game/types/bitfields.h"
 /* 13 TUs merged by tools/merge_tus.py, .text 0x800668fc..0x8006b32c; CardRW_ErrorDisplay
  * (0x80066350) joined in front 12-22: it reads this file's .rodata block and
@@ -66,15 +67,41 @@ typedef struct data_803FDF28_rodata_80311280_Pool {
 /* 8-aligned in the original: probably the first object of a TU */
 /* decl: FlashVectors / char */
 const char lbl_8030E598[] __attribute__((aligned(8))) = "50cc URA";
-const char lbl_8030E5A4[] = "100cc URA";
-const char lbl_8030E5B0[] = "150cc URA";
-const char lbl_8030E5BC[] = "take RANDOM";
-const char lbl_8030E5C8[] = "take GOLD";
-const char lbl_8030E5D4[] = "LOCATION TEST";
-const char lbl_8030E5E4[] = "DONKEY KONG";
-const char lbl_8030E5F0[] = "Ms.PAC-MAN";
-const char lbl_8030E5FC[] = "Take Standard";
-const char CardCreate_Page_rodata_8030E60C[] = "Take All";
+static const char * s_cardCreateCc0Names[3] = {
+    "Non",
+    "50cc",
+    (const char *)&lbl_8030E598,
+};
+static const char * s_cardCreateCc1Names[3] = {
+    "Non",
+    "100cc",
+    "100cc URA",
+};
+static const char * s_cardCreateCc2Names[3] = {
+    "Non",
+    "150cc",
+    "150cc URA",
+};
+/* Option labels of the card-create debug page (.sdata). */
+const char *g_cardCreateUsedNames[2] = { "50", "1" };
+const char *g_cardCreateGoldNames[2] = { "take RANDOM", "take GOLD" };
+const char *g_cardCreateLocTestNames[2] = { "MASTER", "LOCATION TEST" };
+static const char * s_cardCreateCharacterNames[13] = {
+    "MARIO",
+    "LUIGI",
+    "WARIO",
+    "PEACH",
+    "BOWSER",
+    "TOAD",
+    "DONKEY KONG",
+    "YOSHI",
+    "PAC-MAN",
+    "Ms.PAC-MAN",
+    "BLINKY",
+    "WALUIGI",
+    "MAMETCH",
+};
+const char *g_cardCreateItemModeNames[2] = { "Take Standard", "Take All" };
 /* element type read off the values (all floats), not from code; nothing
  * references it (force_active in config.yml) */
 const float lbl_8030E618[264] = {
@@ -112,41 +139,6 @@ const float lbl_8030E618[264] = {
     83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
     83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
     83.333336f, 5000.0f, 83.333336f
-};
-static const char * s_cardCreateCc0Names[3] = {
-    "Non",
-    "50cc",
-    (const char *)&lbl_8030E598,
-};
-static const char * s_cardCreateCc1Names[3] = {
-    "Non",
-    "100cc",
-    (const char *)&lbl_8030E5A4,
-};
-static const char * s_cardCreateCc2Names[3] = {
-    "Non",
-    "150cc",
-    (const char *)&lbl_8030E5B0,
-};
-/* Option labels of the card-create debug page (.sdata). */
-const char *g_cardCreateUsedNames[2] = { "50", "1" };
-const char *g_cardCreateGoldNames[2] = { lbl_8030E5BC, lbl_8030E5C8 };
-const char *g_cardCreateLocTestNames[2] = { "MASTER", lbl_8030E5D4 };
-const char *g_cardCreateItemModeNames[2] = { lbl_8030E5FC, CardCreate_Page_rodata_8030E60C };
-static const char * s_cardCreateCharacterNames[13] = {
-    "MARIO",
-    "LUIGI",
-    "WARIO",
-    "PEACH",
-    "BOWSER",
-    "TOAD",
-    (const char *)&lbl_8030E5E4,
-    "YOSHI",
-    "PAC-MAN",
-    (const char *)&lbl_8030E5F0,
-    "BLINKY",
-    "WALUIGI",
-    "MAMETCH",
 };
 static int s_cardCreateWins[16] = {
     (int)0x0,
@@ -1942,9 +1934,6 @@ void *StrPcb_GetInstance(void);
 unsigned char StrPcb_IsInErrorState(void *pcb);
 void Backup_PublishShadowCopy_Inline(void);
 int MonitorTest_Page(TestPage *self, int phase, int arg);
-void SprSlot_ClearAll(void);
-void Sprite_AdvanceAnim(void *sprite, float dt);
-void SpriteAnim_Draw(void *sprite);
 void SpriteHandle_DrawAllLayersThunk1(void);
 void SpriteHandlePool_GC(void);
 }
@@ -2203,9 +2192,6 @@ extern "C"{
 int UI_PageDispatcher(TestPage *, int);
 extern void DisplayContext_Flush(void *ctx);
 extern void OperationClock_Commit(void);
-extern void Sprite_Destroy(void *sprite, int flag);
-extern void SpriteSystem_End(int);
-extern void SpriteSystem_EnsureInit(void);
 extern void ReleaseResource(int resId);
 extern void DisplayContext_Dtor(void *ctx, int flag);
 extern void PcbComm_Shutdown(void);
@@ -2219,7 +2205,6 @@ extern void PreloadResource(int resId);
 extern void Backup_PublishShadowCopy_Inline(void);
 extern void *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_NeutralDefault(void *self);
-extern void SpriteSystem_Begin(void);
 
 extern BackupData g_backupData;
 extern void *g_testModeSprite;
@@ -2322,7 +2307,7 @@ g_testModeSprite = spr;
 }
 clTestMode::~clTestMode() {
 void *ctx;
-Sprite_Destroy(g_testModeSprite, 1);
+Sprite_Destroy((Sprite *)g_testModeSprite, 1);
 g_testModeSprite = 0;
 SpriteSystem_End(0);
 SpriteSystem_EnsureInit();
@@ -3384,8 +3369,8 @@ if (g_cameraTestImage != 0) {
 FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
 (float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
 SprSlot_ClearAll();
-Sprite_AdvanceAnim(g_testModeSprite, 0.0165f);
-SpriteAnim_Draw(g_testModeSprite);
+Sprite_AdvanceAnim((Sprite *)g_testModeSprite, 0.0165f);
+SpriteAnim_Draw((Sprite *)g_testModeSprite);
 SpriteHandle_DrawAllLayersThunk1();
 SpriteHandlePool_GC();
 }

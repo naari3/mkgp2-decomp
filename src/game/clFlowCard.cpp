@@ -1,3 +1,4 @@
+#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/text_word.h"
 #include "game/types/PlayerData.h"
@@ -116,8 +117,6 @@ extern PlayerData g_playerData;
 void DebugPrintf(const char *fmt, ...);
 void FlowTimer_Set(float b);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void SpriteAnim_Draw(Sprite *s);
-unsigned char Sprite_AdvanceAnim(Sprite *s, float step);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *t, int layer);
 void TexMgr_ApplyAlign(void *t);
@@ -476,7 +475,6 @@ extern "C" {
 extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
-void SpriteAnim_SetFlag(Sprite *s, int a);
 void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
 void CardRegister_KickoffArm(void);

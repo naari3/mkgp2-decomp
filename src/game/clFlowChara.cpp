@@ -2,6 +2,7 @@
  * .text 0x801C3470..0x801C53A0, .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4.
  * The original source was one C++ TU; functions use CSE'd pool bases into the
  * .data/.rodata of this TU, so they have to live together. */
+#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
@@ -23,8 +24,8 @@ extern "C" {
 extern signed char g_charaStatTable[3][13][3];
 void clNormal3D_SetScale(void*, float, int, float, float, float);
 void *ResolveJointByName(void*, const char*);
-void Sprite_Destroy(void*, int);
-void Sprite_SetAnimParam(void*, int, int);
+
+
 void *GetTextureByIdAndLang(int, int);
 void TexMgr_SetTexture(void*, void*, ...);
 void TexMgr_SetPos(struct TextManager*, float, float);
@@ -87,8 +88,8 @@ float g_tierCursorPosTable[13][2] = {
 #include "game/types/Sprite.h"
 
 extern "C" {
-void Sprite_SetupAnim(Sprite *sprite, int anim, int loop, int flags);
-void SpriteAnim_Preload(Sprite *sprite);
+
+
 }
 
 /* ------------------------------------------------------------------ */
@@ -109,7 +110,7 @@ extern void FlowTimer_Set(float b);
 /* ------------------------------------------------------------------ */
 /* 0x801C4EA8: the clFlowChara constructor. */
 extern "C" {
-extern void SpriteSystem_EnsureInit(void);
+
 extern void SetSyncTarget(int);
 extern void SetCourseParams(int, int, int, int);
 extern void PreloadResource(int);
@@ -140,11 +141,11 @@ static inline InputState *GetInput(void) {
 /* ------------------------------------------------------------------ */
 extern "C" {
 
-void SprSlot_Create(int,int,int,int,int);
-void SprSlot_SetPos(float,float);
-void SprSlot_Commit();
-void SpriteAnim_Draw(void*);
-void SpriteHandle_DrawAllLayersThunk2(); void SprSlot_ClearAll();
+
+
+
+
+void SpriteHandle_DrawAllLayersThunk2();
 void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjTree(void*,int);
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); void SpriteHandle_DrawOnce(void*,int);
@@ -176,11 +177,11 @@ void PSMTXRotRad(CharaMatrix*, int, float);
 void PSMTXTrans(CharaMatrix*, float, float, float);
 void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
-int Sprite_AdvanceAnim(Sprite*, float);
-int SpriteAnim_SetFlag(Sprite*, unsigned char);
+
+
 int FlowCaption_SetValue(short);
 void PlaySelectChangeSE();
-int SpriteAnim_IsPlaying2(Sprite*);
+
 int FlowGuide_Close();
 int FlowCaption_Decide(short);
 int FlowCaption_Close(short);
@@ -222,7 +223,7 @@ extern "C" {
 extern void Object_DtorWithGXSync(void *o, int del);
 extern void clRom_PurgeAll(void);
 extern void ReleaseResource(int id);
-extern void SpriteSystem_ReleaseResources(void);
+
 
 }
 

@@ -1,4 +1,5 @@
 #ifdef __MWERKS__
+#include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "libc/stddef.h"
 #else
@@ -102,7 +103,6 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 }
 extern "C" {
 extern int g_gameMode;
-void SpriteAnim_Draw(Sprite *s);
 void SpriteHandle_DrawOnce(void *ctrl, int layer);
 }
 #include "game/clFlowCourse_Update_private.h"
@@ -191,27 +191,22 @@ static inline void CourseRows_SetState(clFlowCourse *a0, int a1, int a2) { ((voi
 static inline void CourseRows_Advance(clFlowCourse *a0, int a1) { ((void (*)(clFlowCourse *, int))&course_rows::CourseRows_Advance)(a0, a1); }
 #endif
 #ifdef __MWERKS__
-void Sprite_SetAnimParam(Sprite *, int, short);
 #else /* this namespace declares Sprite_SetAnimParam with other types: a view of the same object */
 static inline void Sprite_SetAnimParam(Sprite * a0, int a1, short a2) { ((void (*)(Sprite *, int, short))&course_rows::Sprite_SetAnimParam)(a0, a1, a2); }
 #endif
 #ifdef __MWERKS__
-void Sprite_SetupAnim(Sprite *, int, int, int);
 #else /* this namespace declares Sprite_SetupAnim with other types: a view of the same object */
 static inline void Sprite_SetupAnim(Sprite * a0, int a1, int a2, int a3) { ((void (*)(Sprite *, int, int, int))&course_rows::Sprite_SetupAnim)(a0, a1, a2, a3); }
 #endif
 #ifdef __MWERKS__
-unsigned char Sprite_AdvanceAnim(Sprite *, float);
 #else /* this namespace declares Sprite_AdvanceAnim with other types: a view of the same object */
 static inline unsigned char Sprite_AdvanceAnim(Sprite * a0, float a1) { return (unsigned char)((unsigned char (*)(Sprite *, float))&course_rows::Sprite_AdvanceAnim)(a0, a1); }
 #endif
 #ifdef __MWERKS__
-void SpriteAnim_Preload(Sprite *);
 #else /* this namespace declares SpriteAnim_Preload with other types: a view of the same object */
 static inline void SpriteAnim_Preload(Sprite * a0) { ((void (*)(Sprite *))&course_rows::SpriteAnim_Preload)(a0); }
 #endif
 #ifdef __MWERKS__
-void SpriteAnim_SetFlag(Sprite *, int);
 #else /* this namespace declares SpriteAnim_SetFlag with other types: a view of the same object */
 static inline void SpriteAnim_SetFlag(Sprite * a0, int a1) { ((void (*)(Sprite *, int))&course_rows::SpriteAnim_SetFlag)(a0, a1); }
 #endif
@@ -322,13 +317,10 @@ extern int g_syncCupId;
 void FlowTimer_Set(float);
 void SetReverseRoundFlag(int);
 void FlowGuide_Close();
-void SpriteSystem_ReleaseResources();
-void SpriteSystem_EnsureInit();
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
 void PreloadResource(int);
 void SetSyncTarget(int);
-short *SpriteAnim_FindParam(Sprite *, int);
 #ifdef __MWERKS__
 void ResCtrl_Clear(ResCtrl *);
 #else /* declared above as ResCtrl_Clear(void *): a view of the same function */

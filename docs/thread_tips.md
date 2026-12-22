@@ -2998,6 +2998,11 @@ sits in front of the first function's own constants is a dropped function.
   r3,r3,1`, then `lbz 443(r3)`. GC/2.6 (also C++ with -inline deferred)
   unrolls the plain loop to `lbz 442..449(r3)` (32 of 56 lines off). A 2.6
   form of that loop would let the three units merge.
+  The .sdata2 pool 0x806DA080..0x806DA120 says the same: PlayerData's
+  table names (VERSION, COUNTRY, ... MISS-GP) come first and
+  PlayerDataCard's code literals ("MKA", "%c", "\n") after them, which is
+  one file's parse-then-generate order; as separate units PlayerDataCard's
+  literals would come first (own_pool: "order of literals").
 - CardCreate_Page.cpp code strings (12-22, lane 2): the 22 functions that
   addressed `lbl_8030E598 + off` run from CardRW_ErrorDisplay to
   SystemInfo_UI, so the order problem was not a TU boundary. All 219 offsets
@@ -3929,15 +3934,11 @@ where the source needs an object (KartMovement `*(const volatile float
     the target has RenderDigits' 0.5/1.6/612/443/559/427 before
     UpdateDisplaySpeed's 1.08/15/0/double although UpdateDisplaySpeed comes
     first in .text (with or without its `#pragma auto_inline off`).
-  - CardTaskManager_RenderOverlay.cpp: own_pool cannot rewrite the one-line
-    `extern "C" { ...; extern const char a[5],b[3],...; }` block (compile
-    error); split into one declaration per line it runs. Then only the
-    first entries differ: the target pools the spinner "|\-/" before the
-    612/444 and "%c" of the same call; hoisting the character into a local
-    does not change it.
-  - Sci2Card.cpp: the run opens with lbl_806D2EB8, a 4-byte `Sci2Card
-    *const` object (the singleton pointer, written through a cast), so the
-    unit needs that object defined first; own_pool only handles literals.
+  - CardTaskManager_RenderOverlay.cpp and Sci2Card.cpp: solved 12-22
+    (lane 2). The spinner "|\-/" is a function-local static (placed at
+    parse time under -inline deferred) and the run really opens at
+    0x806D3290 with the .data tables' names; Sci2Card defines its pointer
+    and two doubles by name, see the Sci2Card note further up.
   - CardSaveData_Parser.c: 0x806D3440..0x806D34A4 are field-name strings
     that CardUnpackLegacy.cpp's tables take the address of (the same shape
     as PlayerDataCard), plus an 8-byte 4byte object at 0x806D349C.
@@ -4016,6 +4017,15 @@ means one file:
   the original generation order, which differs from this file's. The
   kNameCheck pointers and std::sqrtf's weak statics also sit in the
   compiled .sdata2 (the linker drops them).
+  Lead (12-22, lane 2, not tried): tools/extab_order.json's list
+  for the unit is the generation order, and it groups by method across
+  the classes (every *_Draw first, then the Update and Tick functions,
+  the ctors near the end), while .text groups by class (clFlowCard's own
+  six, then CardEntry, CardBuy, NameEntry, CoinWait, CardRead, the
+  helpers). That is the `-sym on` picture (each file's functions in a
+  cloned .text section, see the extab vs .text note): one header per
+  class with in-class (inline) members, compiled -inline deferred, would
+  give both orders, and the pool would follow the extab list.
 - clMnBackTask (its header is read by 83 units) and clEnemyRunInterface
   (a #define alias in a shared header) were not tried.
 - The rest of the shared labels are named globals (g_hudPartMask*,
