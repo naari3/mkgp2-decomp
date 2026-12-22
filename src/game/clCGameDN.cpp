@@ -674,7 +674,6 @@ float LUT_Sine(float);
 unsigned char Terrain_RaycastWall(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
-void ItemObjectManager_Update();
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
 #else

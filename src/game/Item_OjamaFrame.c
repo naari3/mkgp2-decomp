@@ -311,7 +311,6 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 
 extern void KartShellRibbon_Update(void *e);
 extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);

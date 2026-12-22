@@ -12,7 +12,6 @@ extern int SoundMgr_PlaySE(unsigned int id);
 extern void SoundMgr_SetPos(unsigned int id, Vec3 *pos);
 extern void SoundMgr_SetPitch();
 extern unsigned char SoundMgr_IsActive();
-extern int Clamp_Int(int v, int lo, int hi);
 extern unsigned int Terrain_ApplyCup2FlagPatch(int flags);
 extern int ItemAlias_DestToSource(unsigned int itemDestId, void *aliasOut);
 extern void MemoryManager_TimedFree(void *);
