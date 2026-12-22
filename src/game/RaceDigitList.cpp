@@ -68,7 +68,6 @@ extern "C" RaceDigitIterator RaceDigitList_Insert(RaceDigitList *self,
 #pragma pop
 
 #pragma push
-#pragma exceptions off
 #include "game/RaceDigitListPrivate.h"
 
 extern "C" void DigitListBase_ctor(RaceDigitList *self) {

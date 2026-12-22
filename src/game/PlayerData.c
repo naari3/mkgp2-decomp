@@ -8,7 +8,6 @@ void PlayerData_SetMissGp(char *self) {
 
 /* ---- PlayerData_RecordRoundClear.c ---- */
 #pragma push
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #include "game/PlayerDataProgressPrivate.h"
 extern int g_pendingEnding;
@@ -127,7 +126,6 @@ void PlayerData_RefreshAllCupsComplete(PlayerData *self) {
 
 /* ---- PlayerData_HasItem.c ---- */
 #pragma push
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #include "game/types/UnlockRemap.h"
 extern int kItemBaseIdTable[];
@@ -193,7 +191,6 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
 
 /* ---- PlayerData_Construct.c ---- */
 #pragma push
-#pragma exceptions on
 #pragma use_lmw_stmw on
 #include "game/PlayerDataConstructPrivate.h"
 #include "game/CoinMilestone.h"
@@ -905,7 +902,6 @@ void PlayerData_Construct(PlayerData *self, int character, int count, int b, int
 
 /* ---- PlayerData_Reset.c ---- */
 #pragma push
-#pragma exceptions on
 #include "game/types/PlayerData.h"
 extern int isJapanese(void);
 extern void *memset(void *, int, unsigned long);

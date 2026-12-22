@@ -1750,7 +1750,6 @@ void clModelGroup::Append(clModelGroup *node) {
 }
 
 #pragma push
-#pragma use_lmw_stmw on
 
 extern "C" void clModel_ListAppend(clModel *, clModel *);
 

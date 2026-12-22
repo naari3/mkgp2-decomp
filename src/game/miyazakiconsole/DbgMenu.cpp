@@ -371,7 +371,6 @@ void Menu::Clear() {
 MenuItem::~MenuItem() {}
 
 #pragma push
-#pragma use_lmw_stmw on
 extern "C" void DbgMenu_DeleteChildren(Menu *m) {
     if (m->child != 0) {
         DbgMenu_DeleteChildren(m->child);
