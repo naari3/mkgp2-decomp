@@ -1353,7 +1353,7 @@ game/DrawEffectCoinFx.c:
 	.sdata2     start:0x806D5770 end:0x806D5850
 
 game/autodata/sdata2_806D5850.c:
-	.sdata2     start:0x806D5850 end:0x806D5920
+	.sdata2     start:0x806D5850 end:0x806D5870
 
 game/DbgMenu.cpp:
 	extab       start:0x8000AC10 end:0x8000B0BC
@@ -1362,6 +1362,7 @@ game/DbgMenu.cpp:
 	.rodata     start:0x8032D04C end:0x8032D098
 	.data       start:0x8041C990 end:0x8041CBA8
 	.sdata      start:0x806CF330 end:0x806CF3BC
+	.sdata2     start:0x806D5870 end:0x806D5920
 
 game/autodata/sdata_806CF3C0.c:
 	.sdata      start:0x806CF3C0 end:0x806CF460
@@ -1397,13 +1398,14 @@ game/MathLib.c:
 	.text       start:0x800D2D24 end:0x800D6568
 	.sdata2     start:0x806D5920 end:0x806D5960
 
-game/autodata/sdata2_806D5960.c:
-	.sdata2     start:0x806D5960 end:0x806D5A80
-
 game/SpriteSlot.c:
 	extab       start:0x8000B1FC end:0x8000B2BC
 	extabindex  start:0x80023888 end:0x80023978
 	.text       start:0x800D6568 end:0x800D748C
+	.sdata2     start:0x806D5960 end:0x806D5978
+
+game/autodata/sdata2_806D5978.c:
+	.sdata2     start:0x806D5978 end:0x806D5A80
 
 game/ItemAlias.c:
 	extab       start:0x8000B2BC end:0x8000B2C4
@@ -1712,7 +1714,7 @@ game/Item_RarryX.c:
 	.sdata2     start:0x806D66C0 end:0x806D66E0
 
 game/autodata/sdata2_806D66E0.c:
-	.sdata2     start:0x806D66E0 end:0x806D69A8
+	.sdata2     start:0x806D66E0 end:0x806D6920
 
 game/Item_Explosion.c:
 	extab       start:0x8000B864 end:0x8000B874
@@ -1769,6 +1771,10 @@ game/Item_NazoNoTamago.c:
 	.text       start:0x8011040C end:0x80111124
 	.rodata     start:0x80332038 end:0x80332470
 	.data       start:0x80421CF0 end:0x80421D18
+	.sdata2     start:0x806D6920 end:0x806D6948
+
+game/autodata/sdata2_806D6948.c:
+	.sdata2     start:0x806D6948 end:0x806D69A8
 
 game/Item_PrincessBird.c:
 	extab       start:0x8000B94C end:0x8000B964
@@ -1797,7 +1803,7 @@ game/Item_SuperStar.c:
 	.sdata2     start:0x806D69A8 end:0x806D69C0
 
 game/autodata/sdata2_806D69C0.c:
-	.sdata2     start:0x806D69C0 end:0x806D6D28
+	.sdata2     start:0x806D69C0 end:0x806D6B38
 
 game/Item_HigeMissile.c:
 	extab       start:0x8000B994 end:0x8000B9AC
@@ -1828,6 +1834,10 @@ game/Item_NezumiBakudan.c:
 	extabindex  start:0x80024458 end:0x80024470
 	.text       start:0x80117494 end:0x80117E08
 	.rodata     start:0x803324C0 end:0x803324D8
+	.sdata2     start:0x806D6B38 end:0x806D6B70
+
+game/autodata/sdata2_806D6B70.c:
+	.sdata2     start:0x806D6B70 end:0x806D6D28
 
 game/Item_NiseMarioCoin.c:
 	extab       start:0x8000BA3C end:0x8000BA54
@@ -2106,7 +2116,7 @@ game/CourseTables.c:
 	.sdata2     start:0x806D74C0 end:0x806D7670
 
 game/autodata/sdata2_806D7670.c:
-	.sdata2     start:0x806D7670 end:0x806D76F0
+	.sdata2     start:0x806D7670 end:0x806D76D0
 
 game/GetTextureByIdAndLang.c:
 	extab       start:0x8000D3D0 end:0x8000D3D8
@@ -2129,6 +2139,7 @@ game/KartPreview.c:
 	.data       start:0x8048EA98 end:0x8048EB18
 	.sdata      start:0x806CF650 end:0x806CF668
 	.sbss       start:0x806D1560 end:0x806D1568
+	.sdata2     start:0x806D76D0 end:0x806D76F0
 
 game/clCSPartsPedal.cpp:
 	extab       start:0x8000D630 end:0x8000D668

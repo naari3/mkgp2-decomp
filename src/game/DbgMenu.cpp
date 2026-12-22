@@ -175,8 +175,6 @@ extern unsigned char ItemShowcase_Update(void *p);
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
 extern int g_scrollListCount;
-extern char lbl_806D5870[4];
-extern char lbl_806D5874[4];
 extern void *__vt__8clHidaka[];
 extern void *__vt__13clHidaka_base[];
 extern void *clHidaka_test13_vtable_8041C9F4[];
@@ -202,19 +200,6 @@ extern char g_atrTestStrings[];
 extern ScrollEntry g_scrollListEntries[];
 extern float g_scrollListY;
 extern signed char g_scrollListInit;
-extern const float lbl_806D5878;
-extern const float lbl_806D587C;
-extern const float lbl_806D5880;
-extern const float lbl_806D5884;
-extern const float lbl_806D5888;
-extern const float lbl_806D588C;
-extern const float lbl_806D5890;
-extern const float lbl_806D5894;
-extern const float lbl_806D5898;
-extern const float lbl_806D589C;
-extern const float lbl_806D58A0;
-extern const float lbl_806D58A4;
-extern const float lbl_806D58A8;
 extern int g_gameMode;
 extern int g_ccClass;
 extern int g_cupId;
@@ -276,24 +261,6 @@ extern unsigned char g_dbgParticleResTree[];
 extern Particle g_dbgParticles[500];
 extern char g_dbgParticleUsed[500];
 extern void *__vt__15clHidaka_test04[];
-extern char lbl_806D58CC[8];
-extern const float lbl_806D58AC;
-extern const float lbl_806D58B0;
-extern const float lbl_806D58B4;
-extern const float lbl_806D58B8;
-extern const float lbl_806D58BC;
-extern const float lbl_806D58C0;
-extern const float lbl_806D58C4;
-extern const float lbl_806D58C8;
-extern const float lbl_806D58D4;
-extern const float lbl_806D5908;
-extern const float lbl_806D5904;
-extern const float lbl_806D58F4;
-extern const float lbl_806D58F0;
-extern const float lbl_806D58EC;
-extern const float lbl_806D58E8;
-extern const float lbl_806D58E4;
-extern const float lbl_806D58E0;
 }
 
 #include "game/types/WGPipe.h"
@@ -351,8 +318,6 @@ extern "C" {
 extern char g_tplTestStageNames[];
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
-extern char lbl_806D58F8[8];
-extern char lbl_806D5900[4];
 extern void CourseEnvironment_Dtor(void *p, int flag);
 extern void Object_DtorWithGXSync(void *p, int flag);
 extern void ItemObjectManager_Reset(void);
@@ -402,7 +367,6 @@ extern "C" {
 extern int g_sprMng2TestResStopCount;
 extern int g_sprMng2TestResStops[];
 extern void *g_dbgLoadedTlut[16];
-extern char lbl_806D5914[8];
 extern void AnimState_New(void *anim, void *src);
 }
 
@@ -890,14 +854,14 @@ static inline int TurnYawPitch(clHidaka_test02 *self)
 {
     int changed = 0;
 
-    if (lbl_806D58E8 < self->yawP || lbl_806D58E8 < self->yawN) {
-        self->yaw = BuildOrientationFromYaw(lbl_806D58E4 * self->yawP + self->yaw);
-        self->yaw = BuildOrientationFromYaw(self->yaw - lbl_806D58E4 * self->yawN);
+    if (0.1f < self->yawP || 0.1f < self->yawN) {
+        self->yaw = BuildOrientationFromYaw(0.017453289f * self->yawP + self->yaw);
+        self->yaw = BuildOrientationFromYaw(self->yaw - 0.017453289f * self->yawN);
         changed = 1;
     }
-    if (lbl_806D58E8 < self->pitchP || lbl_806D58E8 < self->pitchN) {
-        self->pitch = BuildOrientationFromYaw(lbl_806D58E4 * self->pitchP + self->pitch);
-        self->pitch = BuildOrientationFromYaw(self->pitch - lbl_806D58E4 * self->pitchN);
+    if (0.1f < self->pitchP || 0.1f < self->pitchN) {
+        self->pitch = BuildOrientationFromYaw(0.017453289f * self->pitchP + self->pitch);
+        self->pitch = BuildOrientationFromYaw(self->pitch - 0.017453289f * self->pitchN);
         changed = 1;
     }
     return changed;
@@ -905,9 +869,9 @@ static inline int TurnYawPitch(clHidaka_test02 *self)
 
 static inline int Zoom(clHidaka_test02 *self, int changed)
 {
-    if (lbl_806D58E8 < self->zoomP || lbl_806D58E8 < self->zoomN) {
-        self->dist = lbl_806D58EC * self->zoomP + self->dist;
-        self->dist = self->dist - lbl_806D58EC * self->zoomN;
+    if (0.1f < self->zoomP || 0.1f < self->zoomN) {
+        self->dist = 3.0f * self->zoomP + self->dist;
+        self->dist = self->dist - 3.0f * self->zoomN;
         changed = 1;
     }
     return changed;
@@ -936,7 +900,6 @@ static inline void QuadVtx(float x, float y, float u, float v)
     GXFIFO.f32 = u;
     GXFIFO.f32 = v;
 }
-
 
 extern "C" {
 int g_dbgSceneCount = 14;
@@ -987,10 +950,14 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     x = r->x;
     y = r->y;
     GXBegin(0x80, 0, 4);
-    QuadVtx(x, y, lbl_806D5884, lbl_806D5884);
-    QuadVtx(x + w, y, lbl_806D5880, lbl_806D5884);
-    QuadVtx(x + w, y + h, lbl_806D5880, lbl_806D5880);
-    QuadVtx(x, y + h, lbl_806D5884, lbl_806D5880);
+    {
+        float zero = 0.0f;
+        float one = 1.0f;
+        QuadVtx(x, y, zero, zero);
+        QuadVtx(x + w, y, one, zero);
+        QuadVtx(x + w, y + h, one, one);
+        QuadVtx(x, y + h, zero, one);
+    }
 }
 
 Particle::Particle()
@@ -1074,7 +1041,7 @@ unsigned char clHidaka_test00::Update()
         }
         g_dbgSprMng2TestResId = g_sprMng2TestResStops[i];
     }
-    OverlayText(2, 0, 0, lbl_806D5914, g_dbgSprMng2TestResId);
+    OverlayText(2, 0, 0, "id:%d", g_dbgSprMng2TestResId);
     if (prev != g_dbgSprMng2TestResId) {
         ReleaseResource(prev);
     }
@@ -1294,7 +1261,7 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
     }
     row = 0;
     OverlayText(2, 0, row++, STR(0x60C));
-    OverlayText(2, 0, self->sel + 1, lbl_806D5900);
+    OverlayText(2, 0, self->sel + 1, ">>");
     switch (self->cup) {
     case 0:
         OverlayText(2, 2, row++, STR(0x618));
@@ -1373,8 +1340,8 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         self->env = new MenuInputManager;
         self->scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
         GetStartPosition(0, &self->pos.x, &self->pos.y, &self->pos.z);
-        self->pos.y += lbl_806D58E0;
-        self->yaw = lbl_806D58E4 * GetCourseStartYaw();
+        self->pos.y += 20.0f;
+        self->yaw = 0.017453289f * GetCourseStartYaw();
         self->pitch = 0.0f;
         self->dist = 100.0f;
         OrbitOffset(&self->target, self, self->dist);
@@ -1402,11 +1369,11 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
     switch (self->mode) {
     case 0: {
         int changed = TurnYawPitch(self);
-        if (lbl_806D58E8 < self->zoomP || lbl_806D58E8 < self->zoomN) {
+        if (0.1f < self->zoomP || 0.1f < self->zoomN) {
             Vec3 v;
-            OrbitOffset(&v, self, lbl_806D58EC * self->zoomP);
+            OrbitOffset(&v, self, 3.0f * self->zoomP);
             Vec3_Add_DestFirst(&self->pos, &self->pos, &v);
-            OrbitOffset(&v, self, lbl_806D58F0 * self->zoomN);
+            OrbitOffset(&v, self, (-3.0f) * self->zoomN);
             Vec3_Add_DestFirst(&self->pos, &self->pos, &v);
             changed = 1;
         }
@@ -1447,7 +1414,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
     }
     case 4: {
         LerpPos(self, self->b, self->a);
-        self->t = self->t + lbl_806D58F4;
+        self->t += 0.008333334f;
         if (1.0f < self->t) {
             self->mode = self->savedMode;
             Vec3_Copy(&self->pos, &self->saved);
@@ -1477,7 +1444,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         OverlayText(2, 0, row++, STR(0x5AC));
         break;
     case 4:
-        OverlayText(2, 0, row++, lbl_806D58F8);
+        OverlayText(2, 0, row++, "test");
         break;
     }
     row++;
@@ -1704,7 +1671,7 @@ unsigned char clHidaka_test06::Update()
     if (Pad0()->IsPressed(0x400) == 1) {
         return 1;
     }
-    OverlayText(1, 0, 1, lbl_806D58CC, 0xF8);
+    OverlayText(1, 0, 1, "fwp:%d", 0xF8);
     return 0;
 }
 
@@ -1761,7 +1728,7 @@ unsigned char clHidaka_test08::Update()
             self->sel++;
         }
         self->sel = (self->sel + 0x22) % 0x22;
-        OverlayText(2, 0, 0, lbl_806D5874, t.e[self->sel].name);
+        OverlayText(2, 0, 0, "%s", t.e[self->sel].name);
         if (pad->IsPressed(1)) {
             self->view = (DbgModel *)new MenuJointView(t.e[self->sel].a, t.e[self->sel].b);
         }
@@ -2045,9 +2012,9 @@ int clHidaka::Update()
         if (pad->IsPressed(1) == 1) {
             self->sub = g_dbgSceneEntries[self->sel].ctor();
         }
-        OverlayText(2, 0, self->sel, lbl_806D5870);
+        OverlayText(2, 0, self->sel, "->");
         for (i = 0; i < g_dbgSceneCount; i++) {
-            OverlayText(2, 2, i, lbl_806D5874, g_dbgSceneEntries[i].name);
+            OverlayText(2, 2, i, "%s", g_dbgSceneEntries[i].name);
         }
     } else if (self->sub->Update()) {
         delete self->sub;
