@@ -49,7 +49,6 @@ struct SpriteInfo {
 extern "C" {
 #endif
 extern CupName g_cupNames[];
-extern const float lbl_806D9CA4;
 extern InputState *g_pInputState;
 extern int g_roundIndex;
 void DestroyRumbleController(void);
@@ -75,14 +74,6 @@ extern void SprSlot_Create(int id, int layer, int a, int b, int c);
 extern int isJapanese(void);
 
 /* --- extern decls: sda21-referenced data --- */
-extern const float lbl_806D9C88;
-extern const float lbl_806D9CA8;
-extern const float lbl_806D9CAC;
-extern const float lbl_806D9CB0;
-extern const float lbl_806D9CB4;
-extern const float lbl_806D9CB8;
-extern const float lbl_806D9CBC;
-extern const float lbl_806D9CC0;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -150,17 +141,6 @@ extern void SpriteSystem_EnsureInit(void);
 extern int SpriteAnim_FindParam(Sprite *spr, int id);
 extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
 
-extern const float lbl_806D9C78;
-extern const float lbl_806D9CE4;
-extern const float lbl_806D9CE8;
-extern const float lbl_806D9CEC;
-extern const float lbl_806D9CF0;
-extern const float lbl_806D9CF4;
-extern const float lbl_806D9CF8;
-extern const float lbl_806D9CFC;
-extern const float lbl_806D9D00;
-extern const float lbl_806D9D04;
-
 static inline InputState *input_state(void) {
     InputState *state = g_pInputState;
 
@@ -194,22 +174,6 @@ extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 extern unsigned int g_ccClass;
 extern signed char g_flowHintFade;
 extern unsigned char g_flowHintVariant;
-extern const double lbl_806D9C68;
-extern const float lbl_806D9C70;
-extern const float lbl_806D9C74;
-extern const float lbl_806D9C7C;
-extern const float lbl_806D9C80;
-extern const float lbl_806D9C90;
-extern const float lbl_806D9C94;
-extern const float lbl_806D9CA0;
-extern const float lbl_806D9CC4;
-extern const float lbl_806D9CC8;
-extern const float lbl_806D9CCC;
-extern const float lbl_806D9CD0;
-extern const float lbl_806D9CD4;
-extern const float lbl_806D9CD8;
-extern const float lbl_806D9CDC;
-extern const float lbl_806D9CE0;
 
 extern PlayerData g_playerData;
 const CupSide g_cupArrowPositions[8] = {
@@ -267,40 +231,6 @@ static inline void SetScale(Sprite *spr, float sx, float sy) {
     spr->scaleY = sy;
 }
 
-static inline void UpdateSides(clFlowCup *self) {
-    Sprite *spr;
-
-    FigureUnlocks_Refresh((struct FigureUnlocks *)self, self->round);
-    self->showArrowLeft = 0;
-    spr = self->arrowLeft;
-    if (spr != 0) {
-        SetPos(spr, g_cupArrowPositions[self->round].x0, g_cupArrowPositions[self->round].y0);
-        self->arrowLeft->rot = lbl_806D9C68 * g_cupArrowPositions[self->round].rot0;
-        SetScale(self->arrowLeft, lbl_806D9C70, lbl_806D9C70);
-        if (self->round != 0 || self->mode == 1) {
-            self->showArrowLeft = 1;
-        }
-    }
-    self->showArrowRight = 0;
-    spr = self->arrowRight;
-    if (spr != 0) {
-        { float x = g_cupArrowPositions[self->round].x1; SetPos(spr, x, g_cupArrowPositions[self->round].y1); }
-        self->arrowRight->rot = lbl_806D9C68 * g_cupArrowPositions[self->round].rot1;
-        SetScale(self->arrowRight, lbl_806D9C70, lbl_806D9C70);
-        if (self->round != 7) {
-            self->showArrowRight = 1;
-        }
-        if (self->mode == 0 && PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
-            self->showArrowRight = 1;
-        }
-        if (self->mode == 0 && self->round == 6 && self->lastCupOpen == 0) {
-            self->showArrowRight = 0;
-        }
-        if (self->mode == 1 && self->round == 6 && self->lastCupOpenSecond == 0) {
-            self->showArrowRight = 0;
-        }
-    }
-}
 
 /* === extracted from auto_clFlowCup_Dtor_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -321,6 +251,44 @@ static inline void UpdateSides(clFlowCup *self) {
  */
 
 /* --- forward decls --- */
+
+static void TurnArrow(Sprite **arrow, float deg);
+static void CreateMusic(clFlowCup *self);
+static void CountDown(clFlowCup *self);
+static void StopTimer(clFlowCup *self);
+
+static inline void UpdateSides(clFlowCup *self) {
+    Sprite *spr;
+
+    FigureUnlocks_Refresh((struct FigureUnlocks *)self, self->round);
+    self->showArrowLeft = 0;
+    spr = self->arrowLeft;
+    if (spr != 0) {
+        SetPos(spr, g_cupArrowPositions[self->round].x0, g_cupArrowPositions[self->round].y0);
+        TurnArrow(&self->arrowLeft, g_cupArrowPositions[self->round].rot0);
+        if (self->round != 0 || self->mode == 1) {
+            self->showArrowLeft = 1;
+        }
+    }
+    self->showArrowRight = 0;
+    spr = self->arrowRight;
+    if (spr != 0) {
+        { float x = g_cupArrowPositions[self->round].x1; SetPos(spr, x, g_cupArrowPositions[self->round].y1); }
+        TurnArrow(&self->arrowRight, g_cupArrowPositions[self->round].rot1);
+        if (self->round != 7) {
+            self->showArrowRight = 1;
+        }
+        if (self->mode == 0 && PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass) == 1) {
+            self->showArrowRight = 1;
+        }
+        if (self->mode == 0 && self->round == 6 && self->lastCupOpen == 0) {
+            self->showArrowRight = 0;
+        }
+        if (self->mode == 1 && self->round == 6 && self->lastCupOpenSecond == 0) {
+            self->showArrowRight = 0;
+        }
+    }
+}
 
 static inline int GetRound(clFlowCup *self) {
     int round = 0;
@@ -390,15 +358,15 @@ clFlowCup::clFlowCup() {
     message = 0;
     unlockedRounds = 0;
     showPageBack = 0;
-    pairAlpha = lbl_806D9C80;
-    timeLeft = lbl_806D9CD8;
+    pairAlpha = 0.0f;
+    timeLeft = 20.0f;
     mode = PlayerData_AllCupsCleared3rd(&g_playerData, g_ccClass);
     pageTitle = 0;
     pageCaption = 0;
     arrowLeft = 0;
     arrowRight = 0;
-    cupSlideX = lbl_806D9C80;
-    frameSlideX = lbl_806D9C80;
+    cupSlideX = 0.0f;
+    frameSlideX = 0.0f;
     labelParam = 0;
     valueParam = 0;
     lastCupOpen = 0;
@@ -421,37 +389,37 @@ clFlowCup::clFlowCup() {
     if (!IsCardValid()) {
         lastCupOpen = lastCupOpenSecond = 1;
     }
-    pairs[0].a = new Sprite(0x186, 1, lbl_806D9CE4, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].a = new Sprite(0x187, 1, lbl_806D9CC8, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].a = new Sprite(0x188, 1, lbl_806D9CEC, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].a = new Sprite(0x189, 1, lbl_806D9CF0, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[0].b = new Sprite(0x18A, 1, lbl_806D9CE4, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[1].b = new Sprite(0x18B, 1, lbl_806D9CC8, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[2].b = new Sprite(0x18C, 1, lbl_806D9CEC, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
-    pairs[3].b = new Sprite(0x18D, 1, lbl_806D9CF0, lbl_806D9CE8, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[0].a = new Sprite(0x186, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[1].a = new Sprite(0x187, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[2].a = new Sprite(0x188, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[3].a = new Sprite(0x189, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[0].b = new Sprite(0x18A, 1, 116.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[1].b = new Sprite(0x18B, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[2].b = new Sprite(0x18C, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
+    pairs[3].b = new Sprite(0x18D, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     roundState[0] = -1;
     roundState[1] = -1;
     roundState[2] = -1;
     roundState[3] = -1;
-    message = new Sprite(0x1DE, 1, lbl_806D9CF4, lbl_806D9C78, 1.0f, 1.0f, 0.0f, 0.0f);
+    message = new Sprite(0x1DE, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     labelParam = SpriteAnim_FindParam(message, 0x175B);
     valueParam = SpriteAnim_FindParam(message, 0x1EA3);
     FigureUnlocks_Refresh((struct FigureUnlocks *)this, round);
     for (int k = 0; k < 9; k++) {
         icons[k] = new Sprite(0x180, 1, 0);
         Sprite_SetAnimParam(icons[k], 0x1777, g_cupIconIds[k].label);
-        SetXY(icons[k], lbl_806D9C94 + g_cupIconIds[k].x, g_cupIconIds[k].y);
-        SetScale(icons[k], lbl_806D9C70);
+        SetXY(icons[k], 640.0f + g_cupIconIds[k].x, g_cupIconIds[k].y);
+        SetScale(icons[k], 0.7f);
     }
-    switchBack = new Sprite(0x18F, 1, lbl_806D9CF8, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
-    switchTitle = new Sprite(0x18E, 1, lbl_806D9CFC, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
-    switchCaption = new Sprite(0x1C7, 0, lbl_806D9CDC, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+    switchBack = new Sprite(0x18F, 1, 962.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchTitle = new Sprite(0x18E, 1, 960.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    switchCaption = new Sprite(0x1C7, 0, (-666.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     if (mode == 1) {
-        pageTitle = new Sprite(0x3A, 0, lbl_806D9C74, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
-        pageCaption = new Sprite(0x1C7, 0, lbl_806D9CE0, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+        pageTitle = new Sprite(0x3A, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(0x1C7, 0, (-26.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     } else {
-        pageTitle = new Sprite(0x38, 0, lbl_806D9C74, lbl_806D9D00, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
-        pageCaption = new Sprite(0xC8, 0, lbl_806D9CE0, lbl_806D9D04, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+        pageTitle = new Sprite(0x38, 0, 320.0f, 191.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+        pageCaption = new Sprite(0xC8, 0, (-26.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         Sprite_SetAnimParam(pageCaption, 0x1AD4, 0x1AE3);
     }
     if (input_state() != 0) {
@@ -461,16 +429,9 @@ clFlowCup::clFlowCup() {
         s->edge = 0;
     }
     InitBGM();
-    FlowTimer_Set(lbl_806D9CA4);
+    FlowTimer_Set((-1.0f));
     SetupBgSprites(1);
-    if (music == 0) {
-        musicState = 0;
-        musicSel = 0;
-        music = new Sprite(0x36, 0, 0);
-        Sprite_SetAnimParam(music, 0x1744, g_cupMusicIds[0]);
-        SpriteAnim_Preload(music);
-        SetXY(music, lbl_806D9C74, lbl_806D9C78);
-    }
+    CreateMusic(this);
     InitRumbleController(1);
 }
 
@@ -489,7 +450,7 @@ clFlowCup::~clFlowCup() {
         state->held = 0;
         state->edge = 0;
     }
-    FlowTimer_Set(lbl_806D9CA4);
+    FlowTimer_Set((-1.0f));
     ReleaseResource(g_cupNames[0].id1);
     ReleaseResource(g_cupNames[0].id0);
     Sprite_Destroy(self->arrowLeft, 1);
@@ -563,9 +524,9 @@ int clFlowCup::Update() {
         }
         if (self->timer == 40) {
             if (self->mode == 1) {
-                self->pageBack = new Sprite(0x18F, 1, lbl_806D9CC4, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+                self->pageBack = new Sprite(0x18F, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             } else {
-                self->pageBack = new Sprite(0x185, 1, lbl_806D9CC4, lbl_806D9CC8, lbl_806D9C88, lbl_806D9C88, lbl_806D9C80, lbl_806D9C88);
+                self->pageBack = new Sprite(0x185, 1, 322.0f, 225.0f, 1.0f, 1.0f, 0.0f, 1.0f);
             }
             self->showPageBack = 1;
         }
@@ -583,7 +544,7 @@ int clFlowCup::Update() {
             SetRumbleOutput(0, 1);
         }
         if (self->timer >= 18 && self->timer <= 30) {
-            SetPairAlpha(self, ((float)self->timer - lbl_806D9CCC) / lbl_806D9C90);
+            SetPairAlpha(self, ((float)self->timer - 18.0f) / 12.0f);
         }
         break;
     case 1: {
@@ -636,9 +597,9 @@ int clFlowCup::Update() {
         st = self->nextScene;
         switch (st) {
         case -1:
-            self->timeLeft -= lbl_806D9CA0;
+            CountDown(self);
             InputMgr_GetPlayer(GetInputManager(), 0);
-            if (input_state()->held == 1 || self->timeLeft < lbl_806D9C80) {
+            if (input_state()->held == 1 || self->timeLeft < 0.0f) {
                 SetRumbleMode(0, 1, 1);
                 if (input_state() != 0) {
                     InputState *state = input_state();
@@ -671,9 +632,7 @@ int clFlowCup::Update() {
                 if (self->round == 7) {
                     SetCourseParams(6, 0, 0, 0);
                 }
-                self->nextScene = 0x1B;
-                self->timeLeft = lbl_806D9CA4;
-                PlayDecideSE();
+                StopTimer(self);
             }
             FlowTimer_Set(self->timeLeft);
             st = self->nextScene;
@@ -718,8 +677,8 @@ int clFlowCup::Update() {
         break;
     case 3:
         if (self->timer <= 10) {
-            SetPairAlpha(self, lbl_806D9C88 - (float)self->timer / lbl_806D9CD0);
-            self->frameSlideX = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD0);
+            SetPairAlpha(self, 1.0f - (float)self->timer / 10.0f);
+            self->frameSlideX = (-640.0f) * ((float)self->timer / 10.0f);
         }
         if (self->timer >= 22 && self->music == 0) {
             return self->nextScene;
@@ -730,16 +689,16 @@ int clFlowCup::Update() {
         const CupIcon *mark;
 
         if (self->mode == 1) {
-            self->cupSlideX = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD8);
+            self->cupSlideX = (-640.0f) * ((float)self->timer / 20.0f);
         } else {
-            self->cupSlideX = lbl_806D9C94 * ((float)self->timer / lbl_806D9CD8);
+            self->cupSlideX = 640.0f * ((float)self->timer / 20.0f);
         }
         if (self->timer <= 10) {
-            self->frameSlideX = lbl_806D9CD4 * ((float)self->timer / lbl_806D9CD0);
+            self->frameSlideX = (-640.0f) * ((float)self->timer / 10.0f);
         }
         if (self->timer >= 20) {
-            self->cupSlideX = lbl_806D9C80;
-            self->frameSlideX = lbl_806D9C80;
+            self->cupSlideX = 0.0f;
+            self->frameSlideX = 0.0f;
             self->state = 1;
             self->timer = 0;
             if (self->mode == 0) {
@@ -756,44 +715,44 @@ int clFlowCup::Update() {
                 Sprite_SetupAnim(self->pageCaption, 0x1C7, 1, 0);
             }
         }
-        base = lbl_806D9C94 + self->cupSlideX;
+        base = 640.0f + self->cupSlideX;
         if (self->mode == 0) {
-            base = lbl_806D9CD4 + self->cupSlideX;
+            base = (-640.0f) + self->cupSlideX;
         }
         for (i = 0; i < 8; i++) {
             SetX(self->slots[i].sprite, self->cupSlideX + g_cupIconIds[i].x);
             SetX(self->icons[i], base + g_cupIconIds[i].x);
         }
         {
-            float x = lbl_806D9CC4 + base;
+            float x = 322.0f + base;
 
             self->switchBack->x = x;
             self->switchTitle->x = x;
         }
         if (self->timer >= 10) {
-            self->switchCaption->x = lbl_806D9C94 * ((float)(self->timer - 10) / lbl_806D9CD0) + lbl_806D9CDC;
+            self->switchCaption->x = 640.0f * ((float)(self->timer - 10) / 10.0f) + (-666.0f);
         } else {
-            self->switchCaption->x = lbl_806D9CDC;
+            self->switchCaption->x = (-666.0f);
         }
         break;
     }
     }
     if (self->pageCaption != 0) {
-        self->pageCaption->x = lbl_806D9CE0 + self->frameSlideX;
-        Sprite_AdvanceAnim(self->pageCaption, lbl_806D9C7C);
+        self->pageCaption->x = (-26.0f) + self->frameSlideX;
+        Sprite_AdvanceAnim(self->pageCaption, 0.0165f);
     }
     if (self->pageTitle != 0) {
-        self->pageTitle->x = lbl_806D9C74 + self->cupSlideX;
-        Sprite_AdvanceAnim(self->pageTitle, lbl_806D9C7C);
+        self->pageTitle->x = 320.0f + self->cupSlideX;
+        Sprite_AdvanceAnim(self->pageTitle, 0.0165f);
     }
     if (self->pageBack != 0) {
-        SetPos(self->pageBack, lbl_806D9CC4 + self->cupSlideX, lbl_806D9CC8);
-        Sprite_AdvanceAnim(self->pageBack, lbl_806D9C7C);
+        SetPos(self->pageBack, 322.0f + self->cupSlideX, 225.0f);
+        Sprite_AdvanceAnim(self->pageBack, 0.0165f);
     }
     for (i = 0; i < 9; i++) {
         FigureSlot_Tick(self, i);
     }
-    if (self->music != 0 && Sprite_AdvanceAnim(self->music, lbl_806D9C7C) == 0) {
+    if (self->music != 0 && Sprite_AdvanceAnim(self->music, 0.0165f) == 0) {
         if (self->musicState == 0) {
             self->musicState++;
             PlayCupMusic(self, self->musicSel);
@@ -806,17 +765,17 @@ int clFlowCup::Update() {
     }
     for (j = 0; j < 4; j++) {
         if (self->roundState[j] != -1) {
-            Sprite_AdvanceAnim((&self->pairs[j].a)[self->roundState[j]], lbl_806D9C7C);
+            Sprite_AdvanceAnim((&self->pairs[j].a)[self->roundState[j]], 0.0165f);
         }
     }
     if (self->message != 0) {
-        Sprite_AdvanceAnim(self->message, lbl_806D9C7C);
+        Sprite_AdvanceAnim(self->message, 0.0165f);
     }
     if (self->arrowLeft != 0) {
-        Sprite_AdvanceAnim(self->arrowLeft, lbl_806D9C7C);
+        Sprite_AdvanceAnim(self->arrowLeft, 0.0165f);
     }
     if (self->arrowRight != 0) {
-        Sprite_AdvanceAnim(self->arrowRight, lbl_806D9C7C);
+        Sprite_AdvanceAnim(self->arrowRight, 0.0165f);
     }
     return -1;
 }
@@ -855,8 +814,8 @@ void clFlowCup::Draw() {
 
             SpriteAnim_Sample(self->slots[self->round].sprite, g_cupIconIds[self->round].sub, &info);
             SprSlot_Create(0x15F4, 5, 0, 0, 0);
-            SprSlot_SetPos(info.x - lbl_806D9CA8, lbl_806D9CAC + info.y);
-            SprSlot_SetScale(lbl_806D9CB0, lbl_806D9CB0);
+            SprSlot_SetPos(info.x - 40.0f, 42.0f + info.y);
+            SprSlot_SetScale(0.8f, 0.8f);
             SprSlot_SetColor(info.r, info.g, info.b, info.a);
             SprSlot_Commit();
         }
@@ -865,20 +824,20 @@ void clFlowCup::Draw() {
         DrawSide(self);
     }
     SprSlot_Create(g_cupNames[self->round].id0, 4, 0, 0, 0);
-    SprSlot_SetPos(lbl_806D9CB4, lbl_806D9CB8);
-    SprSlot_SetColor(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->pairAlpha);
+    SprSlot_SetPos(425.0f, 338.0f);
+    SprSlot_SetColor(1.0f, 1.0f, 1.0f, self->pairAlpha);
     SprSlot_Commit();
     SprSlot_Create(g_cupNames[self->round].id1, 4, 0, 0, 0);
     if (isJapanese() == 0) {
-        SprSlot_SetPos(g_cupNames[self->round].xEn, lbl_806D9CB8);
+        SprSlot_SetPos(g_cupNames[self->round].xEn, 338.0f);
     } else {
-        SprSlot_SetPos(g_cupNames[self->round].xJp, lbl_806D9CB8);
+        SprSlot_SetPos(g_cupNames[self->round].xJp, 338.0f);
     }
-    SprSlot_SetColor(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->pairAlpha);
+    SprSlot_SetColor(1.0f, 1.0f, 1.0f, self->pairAlpha);
     SprSlot_Commit();
     SprSlot_Create(0x174C, 4, 0, 0, 0);
-    SprSlot_SetPos(lbl_806D9CBC, lbl_806D9CC0);
-    SprSlot_SetColor(lbl_806D9C88, lbl_806D9C88, lbl_806D9C88, self->pairAlpha);
+    SprSlot_SetPos(274.0f, 386.0f);
+    SprSlot_SetColor(1.0f, 1.0f, 1.0f, self->pairAlpha);
     SprSlot_Commit();
     for (j = 0; j < 4; j++) {
         if (self->roundState[j] != -1) {
@@ -904,6 +863,23 @@ void clFlowCup::Draw() {
 /* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
 #include "game/CupTileState_private.h"
 
+/* Plain static helpers: each is generated on its own (in reverse source
+ * order under -inline deferred), which is what puts their constants in the
+ * target .sdata2 order, then inlined into its caller and stripped. */
+static void StopTimer(clFlowCup *self) {
+    self->nextScene = 0x1B;
+    self->timeLeft = (-1.0f);
+    PlayDecideSE();
+}
+
+static void CountDown(clFlowCup *self) {
+    self->timeLeft -= 0.016666668f;
+}
+
+static inline float OffsetY(float d, float y) {
+    return d + y;
+}
+
 extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
     CupTileOwner *self = (CupTileOwner *)cup;
     CupTileSlot *slot = &self->slots[index];
@@ -923,8 +899,8 @@ extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
-        slot->sprite->SetScale(lbl_806D9C70);
+        slot->sprite->SetPos(g_cupIconIds[index].x, OffsetY(0.0f, g_cupIconIds[index].y));
+        slot->sprite->SetScale(0.7f);
         break;
     case 2:
         if (!slot->sprite) slot->sprite = new Sprite(384, 0, 0);
@@ -936,8 +912,8 @@ extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
-        slot->sprite->SetScale(lbl_806D9C70);
+        slot->sprite->SetPos(g_cupIconIds[index].x, OffsetY(0.0f, g_cupIconIds[index].y));
+        slot->sprite->SetScale(0.7f);
         SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     case 3:
@@ -950,8 +926,8 @@ extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C80 + g_cupIconIds[index].y);
-        slot->sprite->SetScale(lbl_806D9C70);
+        slot->sprite->SetPos(g_cupIconIds[index].x, OffsetY(0.0f, g_cupIconIds[index].y));
+        slot->sprite->SetScale(0.7f);
         break;
     case 4:
         if (!slot->sprite) slot->sprite = new Sprite(50, 0, 0);
@@ -963,8 +939,8 @@ extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
-        slot->sprite->SetScale(lbl_806D9C88);
+        slot->sprite->SetPos(g_cupIconIds[index].x, 15.0f + g_cupIconIds[index].y);
+        slot->sprite->SetScale(1.0f);
         SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     case 5:
@@ -977,8 +953,8 @@ extern "C" int CupTile_StateChange(clFlowCup *cup, int index, int state) {
         else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
         Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, lbl_806D9C84 + g_cupIconIds[index].y);
-        slot->sprite->SetScale(lbl_806D9C88);
+        slot->sprite->SetPos(g_cupIconIds[index].x, 15.0f + g_cupIconIds[index].y);
+        slot->sprite->SetScale(1.0f);
         break;
     case 6: SpriteAnim_SetFlag(slot->sprite, 0); break;
     }
@@ -996,7 +972,7 @@ static inline float InterpolateFigurePosition(float start, float delta, int tick
 extern "C" unsigned char FigureSlot_Tick(clFlowCup* self,int index) {
     CupSlot* slot=&self->slots[index];
     if(!slot->sprite) return 0;
-    if(Sprite_AdvanceAnim(slot->sprite,lbl_806D9C7C) == 1) return 1;
+    if(Sprite_AdvanceAnim(slot->sprite,0.0165f) == 1) return 1;
     switch(slot->state) {
     case 1:
         if(!slot->sprite) slot->sprite=new Sprite(0x182,0,0);
@@ -1008,8 +984,8 @@ extern "C" unsigned char FigureSlot_Tick(clFlowCup* self,int index) {
         else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
         Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
         SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x,lbl_806D9C80+g_cupIconIds[index].y);
-        slot->sprite->SetScale(lbl_806D9C70);
+        slot->sprite->SetPos(g_cupIconIds[index].x,OffsetY(0.0f,g_cupIconIds[index].y));
+        slot->sprite->SetScale(0.7f);
         SpriteAnim_SetFlag(slot->sprite,1);
         break;
     case 3:
@@ -1025,12 +1001,12 @@ extern "C" unsigned char FigureSlot_Tick(clFlowCup* self,int index) {
             else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
             Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
             SpriteAnim_Preload(slot->sprite);
-            slot->sprite->SetPos(g_cupIconIds[index].x,lbl_806D9C84+g_cupIconIds[index].y);
-            slot->sprite->SetScale(lbl_806D9C88);
+            slot->sprite->SetPos(g_cupIconIds[index].x,15.0f+g_cupIconIds[index].y);
+            slot->sprite->SetScale(1.0f);
             slot->phase++;
         } else if(slot->phase == 1) {
-            float dx=lbl_806D9C74-g_cupIconIds[index].x;
-            float dy=lbl_806D9C8C-g_cupIconIds[index].y;
+            float dx=320.0f-g_cupIconIds[index].x;
+            float dy=260.0f-g_cupIconIds[index].y;
             slot->ticks++;
             float x=InterpolateFigurePosition(g_cupIconIds[index].x,dx,slot->ticks);
             float y=InterpolateFigurePosition(g_cupIconIds[index].y,dy,slot->ticks);
@@ -1040,7 +1016,7 @@ extern "C" unsigned char FigureSlot_Tick(clFlowCup* self,int index) {
         break;
     case 6:
         slot->ticks++;
-        slot->sprite->SetPos(lbl_806D9C74-lbl_806D9C94*(float)slot->ticks/lbl_806D9C90,lbl_806D9C8C);
+        slot->sprite->SetPos(320.0f-640.0f*(float)slot->ticks/12.0f,260.0f);
         if(slot->ticks>=12) { Sprite_Destroy(slot->sprite,1); slot->state=0; slot->sprite=0; }
         return 0;
     case 2: case 4: default: break;
@@ -1105,4 +1081,21 @@ extern "C" void FigureUnlocks_Refresh(FigureUnlocks* self, int) {
             *self->value=g_figureCupLabelIds[self->cup];
         }
     }
+}
+
+/* Generated first (see StopTimer): their constants open the pool. */
+static void CreateMusic(clFlowCup *self) {
+    if (self->music == 0) {
+        self->musicState = 0;
+        self->musicSel = 0;
+        self->music = new Sprite(0x36, 0, 0);
+        Sprite_SetAnimParam(self->music, 0x1744, g_cupMusicIds[0]);
+        SpriteAnim_Preload(self->music);
+        SetXY(self->music, 320.0f, 370.0f);
+    }
+}
+
+static void TurnArrow(Sprite **arrow, float deg) {
+    (*arrow)->rot = 0.017453292519943295 * deg;
+    SetScale(*arrow, 0.7f, 0.7f);
 }

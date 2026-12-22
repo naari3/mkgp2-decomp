@@ -721,7 +721,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(HeldItem *item, HeldContext *context)
                 if (item->type == 0x31) ItemEffectBus_OrMask(bus, 0x1000000000000000ULL);
                 if (item->type == 0x30) ItemEffectBus_OrMask(bus, 0x2000000000000000ULL);
                 ItemEffectBus_OrMask(bus, 0x0800000000000000ULL);
-                bus->field4C = item->type;
+                bus->heldItemType = item->type;
                 KartDriver *effectTarget = context->target;
                 if (item->type == 0x2E || item->type == 0x2F) {
                     if (KartItem_QueryEffectStateFromIse(effectTarget) == 2)

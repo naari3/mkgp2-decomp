@@ -8,8 +8,6 @@ void operator delete(void*) throw();
 #include "game/types/clFlowCup.h"
 extern "C" {
 extern CupIcon g_cupIconIds[];
-extern const float lbl_806D9C7C,lbl_806D9C80,lbl_806D9C70,lbl_806D9C84,lbl_806D9C88;
-extern const float lbl_806D9C74,lbl_806D9C8C,lbl_806D9C90,lbl_806D9C94;
 unsigned char Sprite_AdvanceAnim(Sprite*,float);
 void Sprite_SetupAnim(Sprite*,int,int,int);
 void SpriteAnim_Preload(Sprite*);

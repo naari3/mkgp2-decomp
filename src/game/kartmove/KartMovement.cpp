@@ -1565,7 +1565,7 @@ int Curve_EvalCatmullRom(CurveKey *keys, int n, float t, float *out);
 
 #include "game/kartmove/carobject_init_private.h"
 
-CarObject::~CarObject() {}
+KartMovement::~KartMovement() {}
 
 extern "C" {
 extern double cos(double);

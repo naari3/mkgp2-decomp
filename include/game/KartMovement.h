@@ -41,6 +41,11 @@ typedef struct KartMoveParams {
 
 #ifdef __cplusplus
 struct KartAudioChannel;
+struct CarElem {
+    CarElem();
+    ~CarElem();
+    char pad[0xc];
+};
 #endif
 typedef struct KartMovement {
     /* +0x000 */ void *owner;
@@ -57,7 +62,12 @@ typedef struct KartMovement {
     /* +0x0D8 */ float matrixD8[4][4];
     /* +0x118 */ unsigned char _pad118[0x244 - 0x118];
     /* +0x244 */ unsigned char gate244;
-    /* +0x245 */ unsigned char _pad245[0x288 - 0x245];
+    /* +0x245 */ unsigned char _pad245[0x258 - 0x245];
+#ifdef __cplusplus
+    /* +0x258 */ CarElem elems[4]; /* the only members with a destructor */
+#else
+    /* +0x258 */ unsigned char elems[4][0xC];
+#endif
     /* +0x288 */ float wheelValues[4]; /* wheel heights */
     /* +0x298 */ unsigned char _pad298[0x2BD - 0x298];
     /* +0x2BD */ unsigned char airborne;
