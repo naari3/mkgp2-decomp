@@ -44,7 +44,6 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #endif
 extern int ItemAlias_HitRemapLookup(int itemId);
 extern int ItemCollision_Check(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
 extern float *KartDriver_GetJointByIdx(void *kart, int idx);

@@ -10,7 +10,6 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern int ItemAlias_HitRemapLookup(int itemId);
 
 

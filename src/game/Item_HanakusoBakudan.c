@@ -111,7 +111,6 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern int ItemAlias_HitRemapLookup(int itemId);
 
 void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)

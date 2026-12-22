@@ -7,7 +7,6 @@
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
 
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int t, int a);
 extern double sin(double);
