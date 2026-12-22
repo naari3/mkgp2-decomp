@@ -27,11 +27,10 @@ void SetSyncTarget(int target);
 extern "C" {
 
 
-extern void FlowTimer_Set(float timeLeft);
+#include "game/clFlow.h"
 extern int AttractJoin_Poll(void *self);
 extern int g_figurePeerAnimIds[];
 
-extern void FlowTimer_Set(float level);
 
 extern void ReleaseResource(int id);
 
