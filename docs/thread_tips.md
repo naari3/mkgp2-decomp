@@ -2622,6 +2622,29 @@ an inlined helper are laid out after the caller's own blocks, later-declared
 higher: the rebound helper needed `Vec3 sound; Vec3 base; Vec3 velocity;` at
 its top, and the two identical "shatter" cases one shared static helper.
 `x = x + (-0.2f)` loaded the constant first where `x += -0.2f` matches.
+More from the item units (12-22, lane 2):
+- Item dispatchers' reason-6 (orbit back, 0.26) and reason-3 (tether,
+  0.087) cases are almost always static helpers defined before the first
+  function, orbit first (BananaTriple, Gabyou*, Hanakuso, PetitMonster,
+  Pow, Shell, Star, Mukade). Repeated fade-out cases are one shared helper.
+- `x = x * 0.2f` puts the constant in the wrong fmuls operand; `x *= 0.2f`
+  matches. For `x = x + (-0.1f)`, `+=` matched in some units, in others
+  only `static inline void Fall(float *v, float g) { *v = *v + g; }` did.
+- A float literal passed to an unprototyped call (`extern void f();`) or
+  compared with a double (`FAbs_FloatAsDouble(x) < 1.57f`) or given to
+  `atan` becomes an 8-byte double in the pool. The target loads a float:
+  give the callee its full prototype under MWCC, or go through a float
+  local (`float limit = 1.570796f;`). An inline parameter does not help.
+- `0.0f + x` and `a * (1.0f - t) + 0.0f * t` fold once literal; pass the
+  0.0f through an inline parameter (StarItem_Add, StarItem_Blend).
+- Under `-inline deferred` (GabyouTriple) functions compile in reverse
+  source order, so pool-first helpers go at the END of the file.
+- A big helper called four times is not auto-inlined as a plain static
+  (TornadoItem's launch fade-out: inline_max_size, always_inline and
+  -inline deferred did not change that), so that unit is still open.
+- Item_Tick_BikuuriBallBurst was the first function of Item_Explosion, not
+  the last of Item_RarryX: Explosion's pool starts at 0x806D66E0 with its
+  40.0 after RarryX's pool pads to 8.
 
 ### Draw2D text functions: position before the format (12-18, lane 3)
 
