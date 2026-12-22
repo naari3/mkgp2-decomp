@@ -1,10 +1,10 @@
 #include "game/FlowDispatcher_private.h"
 
 /* .rodata 0x802E89A0..0x802E8F38: a float table, the build stamp and the
- * dispatcher's debug messages (read as offsets from lbl_802E89A0 and from
- * FlowDispatcher_Create_rodata_802E8DBC). */
+ * dispatcher's debug messages (read as offsets from sSpeedCurves, the copy of the
+ * speed_curves.h table, and from kFlowDebugText). */
 extern "C" {
-extern const float lbl_802E89A0[255] = {
+static const float sSpeedCurves[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
     66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
     66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
@@ -38,11 +38,11 @@ extern const float lbl_802E89A0[255] = {
     83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
 };
-extern const char lbl_802E8D9C[] = "BUILD Feb  6 2007 : 08:25:20";
+extern const char g_buildStamp[] = "BUILD Feb  6 2007 : 08:25:20";
 extern const char *const lbl_806D2260;
-const char *const lbl_806D2260 = lbl_802E8D9C;
+const char *const lbl_806D2260 = g_buildStamp;
 extern "C" const char lbl_806D2264[] = "";
-extern const char FlowDispatcher_Create_rodata_802E8DBC[380] =
+extern const char kFlowDebugText[380] =
     "application\n\0\0\0\0"
     "return main menu\n\0\0\0"
     "--- construct before ---\n\0\0\0"
@@ -68,7 +68,7 @@ extern const char FlowDispatcher_Create_rodata_802E8DBC[380] =
 
 extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
 {
-    const char *text = (const char *)lbl_802E89A0;
+    const char *text = (const char *)sSpeedCurves;
     if (self->currentIndex != -4) {
         if (self->current) {
             delete self->current;
@@ -126,7 +126,7 @@ void DebugOverlay_KartPhysicsForLocalPlayer();
 }
 extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 {
-    const char *text = (const char *)lbl_802E89A0;
+    const char *text = (const char *)sSpeedCurves;
     float frame;
     float update;
     float draw;
@@ -319,7 +319,7 @@ extern "C" clInputInterface *InputMgr_GetPlayer(void *, unsigned int);
 #include "game/types/ScopedTimer.h"
 extern "C" void MainGameLoop(FlowDispatcher *self)
 {
-    const char *text = (const char *)lbl_802E89A0;
+    const char *text = (const char *)sSpeedCurves;
     unsigned char error = 0;
     while (!error) {
         DebugOverlay_Dispatch(self);
@@ -446,7 +446,7 @@ struct SeqMenuScene {
 inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
     entries = t;
     currentIndex = s;
-    DebugPrintf(FlowDispatcher_Create_rodata_802E8DBC);
+    DebugPrintf(kFlowDebugText);
     HeapStats_DumpForTag(lbl_806D2264, 0);
     menu = (FlowObject *)new SeqMenuScene(entries);
     if (s == -4) {
@@ -466,7 +466,7 @@ inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
     frames = 0;
     cleanupTag = 0;
     HeapStats_DumpForTag(lbl_806D2264, 0);
-    DebugPrintf(FlowDispatcher_Create_rodata_802E8DBC);
+    DebugPrintf(kFlowDebugText);
     DebugLog_LvIdMsg(0, 0, lbl_806D2264);
 }
 

@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char lbl_802E8D9C[];
+extern char g_buildStamp[];
 
 
 /* 8-aligned in the original: probably the first object of a TU */

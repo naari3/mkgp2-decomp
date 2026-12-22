@@ -5,7 +5,7 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char lbl_802E8D9C[];
+extern char g_buildStamp[];
 
 
 const float lbl_806D2380 = 2.0f;
