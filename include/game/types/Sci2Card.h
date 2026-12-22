@@ -42,18 +42,18 @@ typedef struct Sci2Card {
     inline int SendByte(unsigned char c)
     {
         if (m_port->m_open == 0) {
-            DebugPrintf(lbl_803115B0);
+            DebugPrintf("no open sci\n");
             return 2;
         }
         switch (AmUart_PutByte(1, c)) {
         case 0:
             return 0;
         case 2:
-            DebugPrintf(lbl_803115C0);
+            DebugPrintf("sci send error.empty\n");
             return 1;
         case 1:
         default:
-            DebugPrintf(lbl_803115D8);
+            DebugPrintf("sci send other error\n");
             return 4;
         }
     }

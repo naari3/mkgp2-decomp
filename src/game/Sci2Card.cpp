@@ -25,28 +25,13 @@ unsigned char AmUart_GetByte(int ch);
 extern const double lbl_806D2EC0;
 extern const double lbl_806D2EC8;
 
-extern const char lbl_803114D0[19] = "USE RS232C PORT#2\n";
-extern const char lbl_803114E4[17] = "  DATA BITS: %d\n";
-extern const char lbl_803114F8[14] = "  PARITY: %s\n";
-extern const char lbl_80311508[17] = "  STOP BITS: %d\n";
-extern const char lbl_8031151C[11] = "  CTS: %s\n";
-extern const char lbl_80311528[13] = "  SPEED: %d\n";
-extern const char lbl_80311538[12] = "  SEND: %d\n";
-extern const char lbl_80311544[12] = "  RECV: %d\n";
-extern const char lbl_80311550[50] = "clTriforceSci2Device::open::acSciPortInit2 error\n";
-extern const char lbl_80311584[19] = "warning send size\n";
-extern const char lbl_80311598[11] = "sci2 open\n";
-extern const char lbl_803115A4[12] = "sci2 close\n";
-extern const char lbl_803115B0[13] = "no open sci\n";
-extern const char lbl_803115C0[22] = "sci send error.empty\n";
-extern const char lbl_803115D8[22] = "sci send other error\n";
 }
 
 #include "game/types/Sci2Card.h"
 
 /* The singleton pointer opens this file's .sdata2: it is const (written
  * through a cast, see s_card below). */
-extern "C" Sci2Card *const lbl_806D2EB8 = 0;
+extern "C" Sci2Card *const g_sci2CardInstance = 0;
 const double lbl_806D2EC0 = 106.921875;
 const double lbl_806D2EC8 = 0.41766357421875;
 
@@ -124,8 +109,8 @@ extern "C" unsigned char Sci2Card_BuildPacket(void *card, unsigned char *buf, in
 /* The singleton pointer lives in .sdata2. Declaring it const (and writing
  * through a cast) gives the load scheduling and no-reload-after-store
  * behaviour of the original code. */
-extern "C" Sci2Card *const lbl_806D2EB8;
-#define s_card (*(Sci2Card **)&lbl_806D2EB8)
+extern "C" Sci2Card *const g_sci2CardInstance;
+#define s_card (*(Sci2Card **)&g_sci2CardInstance)
 
 extern "C" void Sci2Card_Shutdown(void)
 {
