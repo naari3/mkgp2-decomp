@@ -766,42 +766,35 @@ void Spinner_SetAngle(Spinner *self, float angle)
     self->cosA = -(float)cos(self->angle);
 }
 
-typedef struct SpriteParams {
-    char pad00[0x3C];
-    float scaleX;
-    float scaleY;
-    unsigned int color[4];
-    int hasPos;
-    int x;
-    int y;
-} SpriteParams;
 
-void SpriteParams_SetScale(SpriteParams *s, float sx, float sy) {
+void SpriteParams_SetScale(SpriteTex801F *s, float sx, float sy) {
     double ax = __fabs(sx);
     double ay = __fabs(sy);
     s->scaleX = ax;
     s->scaleY = ay;
 }
 
-void SpriteParams_SetRGBA(SpriteParams *s, unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
+void SpriteParams_SetRGBA(SpriteTex801F *s, unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
     unsigned int color = (r << 24) | (g << 16) | (b << 8) | a;
-    s->color[0] = color;
-    s->color[1] = color;
-    s->color[2] = color;
-    s->color[3] = color;
+    s->colors[0] = color;
+    s->colors[1] = color;
+    s->colors[2] = color;
+    s->colors[3] = color;
 }
 
-void SpriteParams_SetColor(SpriteParams *s, unsigned int color) {
-    s->color[0] = color;
-    s->color[1] = color;
-    s->color[2] = color;
-    s->color[3] = color;
+void SpriteParams_SetColor(SpriteTex801F *s, unsigned int color) {
+    s->colors[0] = color;
+    s->colors[1] = color;
+    s->colors[2] = color;
+    s->colors[3] = color;
 }
 
-void SpriteParams_SetPos(SpriteParams *s, int x, int y) {
-    s->hasPos = 1;
-    s->x = x;
-    s->y = y;
+/* Blend mode 1 with the given GX source and destination factors (4, 1 is
+ * additive). */
+void SpriteParams_SetPos(SpriteTex801F *s, int src, int dst) {
+    s->blend = 1;
+    s->src = src;
+    s->dst = dst;
 }
 
 /* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
@@ -829,16 +822,11 @@ void SpriteTex_SetRect(SpriteTex801F *s, TextureRect801F *rect, unsigned char fl
 }
 
 /* 0x801F6C2C: the same for a sprite whose rectangle has two leading words. */
-struct TextureSprite801F {
-    DrawDesc801F desc;
-    char reserved54[0x10];
-    float textureMatrix[3][4];
-};
 struct TextureRectB801F { float reserved[2]; float x, y, width, height; };
 static inline float TextureScaleCoordinate(float coordinate, float inverseSize) {
     return coordinate * inverseSize;
 }
-extern "C" void TextureSprite_SetRect(TextureSprite801F *self, TextureRectB801F *rect,
+extern "C" void TextureSprite_SetRect(SpriteTex801F *self, TextureRectB801F *rect,
                             unsigned char flipX, unsigned char flipY) {
     float half;
     float invHeight;
@@ -850,25 +838,25 @@ extern "C" void TextureSprite_SetRect(TextureSprite801F *self, TextureRectB801F 
     float width;
     one = 1.0f;
     half = 0.5f;
-    invWidth = one / self->desc.texWidth;
-    invHeight = one / self->desc.texHeight;
+    invWidth = one / self->texWidth;
+    invHeight = one / self->texHeight;
     height = rect->height;
     y = rect->y;
     x = rect->x;
     width = rect->width;
-    self->desc.width = width;
-    self->desc.height = height;
+    self->width = width;
+    self->height = height;
     float left = TextureScaleCoordinate(half + x, invWidth);
     float right = invWidth * ((x + width) - half);
     float top = TextureScaleCoordinate(half + y, invHeight);
     float bottom = invHeight * ((y + height) - half);
-    if (flipX) { self->desc.u0 = right; self->desc.u1 = left; }
-    else { self->desc.u0 = left; self->desc.u1 = right; }
-    if (flipY) { self->desc.v1 = bottom; self->desc.v0 = top; }
-    else { self->desc.v1 = top; self->desc.v0 = bottom; }
-    PSMTXScale(self->textureMatrix, self->desc.u1 - self->desc.u0,
-               self->desc.v0 - self->desc.v1, 1.0f);
-    PSMTXTransApply(self->textureMatrix, self->textureMatrix,
-                    self->desc.u0, self->desc.v1, 0.0f);
-    GXLoadTexMtxImm(self->textureMatrix, 30, 1);
+    if (flipX) { self->u0 = right; self->u1 = left; }
+    else { self->u0 = left; self->u1 = right; }
+    if (flipY) { self->v1 = bottom; self->v0 = top; }
+    else { self->v1 = top; self->v0 = bottom; }
+    PSMTXScale(self->matrix, self->u1 - self->u0,
+               self->v0 - self->v1, 1.0f);
+    PSMTXTransApply(self->matrix, self->matrix,
+                    self->u0, self->v1, 0.0f);
+    GXLoadTexMtxImm(self->matrix, 30, 1);
 }
