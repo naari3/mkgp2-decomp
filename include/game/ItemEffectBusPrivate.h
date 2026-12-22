@@ -18,7 +18,7 @@ typedef struct ItemEffectBus {
     float position[3];
     float bonkPosition[3];
     float timer48;
-    int field4C;           /* also: the type of the held item (GabyouItemHeld) */
+    int heldItemType;      /* the held item (GabyouItemHeld); passed to the rub star while flag 0x08000000_00000000 is set (TornadoEffect) */
     int tornadoCooldown;
 #ifdef __cplusplus
     /* Copied by value where the face effects test the hit bits (*kart->itemBus). */
@@ -39,7 +39,7 @@ typedef struct ItemEffectBus {
         bonkPosition[1] = o.bonkPosition[1];
         bonkPosition[2] = o.bonkPosition[2];
         timer48 = o.timer48;
-        field4C = o.field4C;
+        heldItemType = o.heldItemType;
         tornadoCooldown = o.tornadoCooldown;
     }
     ~ItemEffectBus(); /* ItemEffectBus_Dtor */

@@ -842,7 +842,7 @@ void TornadoEffect_Tick(TornadoEffect *e)
         e->shadowAreaFrames--;
     }
     if (TE_StateHasFlag(st, 0x0800000000000000ULL) == 1) {
-        KartItem_BroadcastParamToCarAndISE(e->driver, st->field4C);
+        KartItem_BroadcastParamToCarAndISE(e->driver, st->heldItemType);
     } else {
         KartItem_BroadcastParamToCarAndISE(e->driver, -1);
     }

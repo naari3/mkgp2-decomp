@@ -82,8 +82,8 @@ byte-offset accesses and unit names are essentially done.
 | --- | --- | --- |
 | Vtables the compiler emits from a class | 425 of 425 | Done |
 | Game functions still inline asm | 0 | Done (SDK asm is original, `tools/original_asm.json`) |
-| Type names with one definition | 1521 of 1531 (10 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md` |
-| Members still called `unk_` / `field_` | 13 | one struct at a time |
+| Type names with one definition | 1495 of 1505 (10 names) | one name per commit; `tools/struct_merge.py`, `docs/notes/struct_dedup.md` |
+| Members still called `unk_` / `field_` | 10 | one struct at a time; the game ones left are write-only (GabyouSprite.field100, LauncherItemWork.unk_01C) or KartMovement physics terms (MovementInit field18/1c/23/24c/250) |
 | Accesses by byte offset | 2 | one at a time |
 | Functions with a name | 7602 of 7611 (9) | done: the 9 left are compiler `@N@` adjustor thunks, real names |
 | Source units still named by address | 1 of 553 | |
