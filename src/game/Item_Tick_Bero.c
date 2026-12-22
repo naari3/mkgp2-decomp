@@ -4,6 +4,7 @@
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_ReleaseLock(ItemObject *self);
@@ -14,7 +15,6 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 extern void *ItemTracker_GetTargetKart(ItemObject *self);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 

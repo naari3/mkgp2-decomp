@@ -3,12 +3,12 @@
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
 #include "game/MathLib.h"
+#include "game/KartItem.h"
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
@@ -328,7 +328,6 @@ extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);

@@ -416,11 +416,11 @@ extern void SetRumbleMode(int a, int b, int c);
 extern void RumbleUpdate(void);
 extern void InitRumbleController(int mode);
 extern void SetSyncTarget(int id);
-extern void InitBGM(void);
 extern void SetupBgSprites(int mode);
 }
 
 #include "game/types/clFlowItem.h"
+#include "game/clFlow.h"
 
 static inline void ItemMsg_Destroy(void) {
     if (g_flowCardFader != 0) {

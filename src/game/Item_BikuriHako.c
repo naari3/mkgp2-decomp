@@ -3,6 +3,7 @@
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void ItemTracker_AcquireLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int enable);
@@ -175,7 +176,6 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
 extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
 extern void Mtx44_Inverse_GaussJordan(Mtx44 dst, Mtx44 src);
 extern void Mtx44_TransformVec3(void *dst, Mtx44 m, Vec *v);

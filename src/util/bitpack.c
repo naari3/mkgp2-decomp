@@ -26,7 +26,7 @@
  * bitpack_write_field is C: the tag lookup and the per-bit write loop are
  * static inline helpers (the inlined helper parameters give the target's
  * register assignment: entry r3 / dest r4 / value copy r11); the 6-GPR
- * save uses stmw, hence `#pragma use_lmw_stmw on` around it.
+ * save uses stmw (the unit is built with -use_lmw_stmw on).
  *
  * bitpack_init walks the schema by byte offset: the target's offset IV
  * (r8) is live before the parameter stores, which only an explicit offset
@@ -75,7 +75,6 @@ static inline void bitpack_put_bits(BitpackEntry *entry, unsigned char *dest, in
 }
 
 /* --- C function: bitpack_write_field @ 0x80088A5C, size 0x14C --- */
-#pragma use_lmw_stmw on
 #pragma exceptions on
 int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int index) {
     int idx;

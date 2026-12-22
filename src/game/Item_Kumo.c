@@ -5,6 +5,7 @@
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/CameraView.h"
 #include "game/speed_curves.h"
+#include "game/KartItem.h"
 
 extern void JointByName_GetWorldPosition(void *, void *slot, const char *name);
 extern void GetSpawnPosition(void *out, float x, float y, float z);
@@ -456,7 +457,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable)
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);

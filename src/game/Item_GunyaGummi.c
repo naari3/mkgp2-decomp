@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/types/AnimEntry.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void GetSpawnPosition(void *, float x, float y, float z);
@@ -107,7 +108,6 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
 }
 
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);

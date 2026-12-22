@@ -22,7 +22,6 @@ extern "C" void Object_DtorWithGXSync(void *, int);
 
 struct clCGameCoinBase {
     virtual ~clCGameCoinBase();
-    static clCGameCoinBase *CheckType(clJobRunner *);
     virtual void Update()=0;
     virtual void Draw()=0;
     clNormal3D *model;

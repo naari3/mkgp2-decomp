@@ -2,6 +2,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outY, int a);
 extern void GetSpawnPosition(void *, float x, float y, float z);
@@ -80,13 +81,11 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void CarrotItemEffect_Update(void);
 extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Effect_ExplosionPiece_Update(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 extern void Vec3_Copy(void *dst, void *src);

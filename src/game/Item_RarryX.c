@@ -4,6 +4,7 @@
 #include "game/types/Vec.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
+#include "game/KartItem.h"
 
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
@@ -215,7 +216,6 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 #ifdef __MWERKS__
 #else
@@ -224,7 +224,6 @@ extern void Vec3_Lerp(void *, Vec *, Vec *, float);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern float Mtx44_GetYawOfPosZ_Padded(void *m);
 extern Vec g_rarryXHeldOffset;
 extern Vec g_rarryXHeldRotation;

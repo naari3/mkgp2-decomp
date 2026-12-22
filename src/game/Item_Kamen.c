@@ -5,9 +5,9 @@
 #include "game/types/Mtx44.h"
 #include "game/types/CameraView.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
@@ -381,7 +381,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern int Rand_RangeIntMax(int max);
 extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);

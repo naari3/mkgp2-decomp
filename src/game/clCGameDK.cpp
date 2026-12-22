@@ -196,10 +196,6 @@ static const IconPos s_iconPos[8] = {
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check retains the original RTTI-name pool order. */
 extern "C" void DebugPrintf(const char *, ...);
-clCGameDK *clCGameDK::CheckType(clJobRunner *p) { return dynamic_cast<clCGameDK *>(p); }
-static const char NkCoinStartFormat[] = "Start to DKCoin.  %s - %d\n";
-static const char NkCoinHeaderName[] = "CGameCoin.hpp";
-static const char NkCourseHeaderName[] = "item_center_joint";
 
 
 
@@ -383,9 +379,6 @@ static inline int NkShouldHoldBrake(float accel, float brake) {
 }
 
 
-static const char s_lakituFile[20] = "jyugemu_start.dat";
-static const char s_coinFile[16] = "mario_coin.dat";
-static const char s_kiraFile[16] = "k_kira13.dat";
 
 
 
@@ -415,52 +408,15 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/ShotVec.h"
 inline void ShotVec::Zero() { x = y = z = 0.0f; }
 
-#include "game/types/clCGameCoinBase.h"
+#include "game/CGameCoin.hpp"
 
 
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): parse-time
  * RTTI type check preserves the original name pool. */
-clCGameCoinBase *clCGameCoinBase::CheckType(clJobRunner *p) { return dynamic_cast<clCGameCoinBase *>(p); }
-inline clCGameCoinBase::clCGameCoinBase(const char *modelFile, const char *trailFile) {
-    xC = 0;
-    x10 = 0;
-    trailCount = 5;
-    model = new clNormal3D(modelFile, 1);
-    clNormal3D_SetFlags(model, 0x40000000, 0);
-    trailModel = new clNormal3D(trailFile, 1);
-    HSD_JObjSetFlags(Archive_GetRootJObj(trailModel), 0x200);
-    for (int i = 0; i < 6; i++) {
-        shots[i].active = 0;
-        shots[i].timer = 0;
-        shots[i].rot = 0.0f;
-        shots[i].alpha = 0.0f;
-        shots[i].x4 = 0;
-        shots[i].pos.Zero();
-        shots[i].vel.Zero();
-        for (int j = 0; j < 20; j++) {
-            shots[i].trail[j].age = -1;
-        }
-    }
-    if (trailCount >= 20) {
-        trailCount = 19;
-    }
-}
 
 
 
-inline clCGameCoinBase::~clCGameCoinBase() {
-    delete model;
-    delete trailModel;
-}
 
-struct clCGameDKCoin : clCGameCoinBase {
-    clCGameDKCoin(const char *modelFile, const char *trailFile) : clCGameCoinBase(modelFile, trailFile) {
-        Object_SetJObjScaleXYZ(model, 1.1f, 1.1f, 1.1f);
-    }
-    virtual ~clCGameDKCoin();
-    virtual void Update();
-    virtual void Draw();
-};
 
 static inline int NkFindFreeShot(clCGameCoinBase *s) {
     int idx = 0;
@@ -475,7 +431,7 @@ static inline int NkFindFreeShot(clCGameCoinBase *s) {
 
 static inline void NkFireShot(clCGameCoinBase *s, NkVec *pos, NkVec *dir) {
     if (IsCardValid()) {
-        DebugPrintf(NkCoinStartFormat, NkCoinHeaderName, 0x386);
+        DebugPrintf("Start to DKCoin.  %s - %d\n", "CGameCoin.hpp", 0x386);
         if (SoundMgr_IsActive(0xab) == 1) {
             SoundMgr_Stop(0xab);
         }
@@ -516,103 +472,14 @@ static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &
 
 
 
-static inline bool Trail_Spawn(CoinShotTrail *t, float a, float b)
-{
-    if (t->age >= 0) {
-        return false;
-    }
-    t->age = 0;
-    t->pos.x = 5.0f * LUT_Sin12Bit(360.0f * a);
-    t->pos.y = 10.0f * b;
-    t->pos.z = 5.0f * LUT_CosineDeg(360.0f * a);
-    return true;
-}
 
 
 
 
 
 
-clCGameDKCoin::~clCGameDKCoin() {}
 
-void clCGameDKCoin::Update()
-{
-    CoinShot *s;
-    CoinShotTrail *trails;
-    int i;
-    int j;
 
-    for (i = 0; i < 6; i++) {
-        s = &shots[i];
-        if (s->active) {
-            trails = s->trail;
-            s->pos.x += s->vel.x;
-            s->pos.y += s->vel.y;
-            s->pos.z += s->vel.z;
-            s->vel.y -= 0.1f;
-            float ground = 0.0f;
-            if (Terrain_GetGroundHeightWithPenetration(&s->pos, &ground, 0, 0, 10.0f) == 1 && s->pos.y < ground) {
-                s->vel.y = 0.85f * -s->vel.y;
-            }
-            s->rot += 5.0f;
-            if (s->rot > 360.0f) {
-                s->rot -= 360.0f;
-            }
-            s->alpha = 1.0f - s->timer / 90.0f;
-            for (j = 0; j < trailCount; j++) {
-                if (trails[j].age >= 0) {
-                    trails[j].pos.y -= 2.0f;
-                    if (++trails[j].age > 10) {
-                        trails[j].age = -1;
-                    }
-                }
-            }
-            if ((s->timer & 3) == 0) {
-                for (j = 0; j < trailCount; j++) {
-                    if (Trail_Spawn(&trails[j], g_randTable64[xC], g_randTable48[x10]) == 1) {
-                        trails[j].pos.x += s->pos.x;
-                        trails[j].pos.y += s->pos.y;
-                        trails[j].pos.z += s->pos.z;
-                        break;
-                    }
-                }
-                if (++xC >= 0x40) {
-                    xC = 0;
-                }
-                if (++x10 >= 0x30) {
-                    x10 = 0;
-                }
-            }
-            if (++s->timer >= 0x5a) {
-                s->active = 0;
-            }
-        }
-    }
-}
-
-/* The shots still go through the ShotSet view: with shots[i] (or a CoinShot
- * pointer) the trail alpha's fsubs and lfs swap f0/f1 (99.91%). */
-void clCGameDKCoin::Draw()
-{
-    for (int i = 0; i < 6; i++) {
-        if (((ShotSet *)this)->shots[i].active) {
-            Object_SetJObjPositionVec(model, &((ShotSet *)this)->shots[i].pos);
-            Object_SetJObjRotationY(model, 0.017453289f * ((ShotSet *)this)->shots[i].rot);
-            Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
-            Object_RenderJObjEx(model, LinkedNode_GetField10_OrFallback(model, 0), 7);
-            HSD_JObj *n = LinkedNode_GetField10_OrFallback(model, 0);
-            Object_RenderJObjEx(model, n == 0 ? 0 : n->next, 7);
-            for (int j = 0; j < trailCount; j++) {
-                float f = ((ShotSet *)this)->shots[i].trail[j].age / 10.0f;
-                float sc = 2.0f - f;
-                Object_SetJObjPositionVec(trailModel, &((ShotSet *)this)->shots[i].trail[j].pos);
-                Object_SetJObjScaleXYZ(trailModel, sc, sc, sc);
-                Object_SetColorAlphaOnly(trailModel, (1.0f - f) * ((ShotSet *)this)->shots[i].alpha, 0);
-                Object_RenderJObjTree(trailModel, 7);
-            }
-        }
-    }
-}
 
 clCGameDK::clCGameDK() {
     float x, z;
@@ -648,7 +515,7 @@ clCGameDK::clCGameDK() {
     }
     SetPlayerCarObject(car);
     KartMovement_EquipItem(CarObject_GetRenderObj(car), 6);
-    lakitu = new LakituStart(s_lakituFile, 0, 5.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 5.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     water = new clWater;
@@ -681,7 +548,7 @@ clCGameDK::clCGameDK() {
     }
     NokoNoko_Init(speed);
     icons = new IconSet(count, s_iconPos);
-    shots = new clCGameDKCoin(s_coinFile, s_kiraFile);
+    shots = new clCGameDKCoin("mario_coin.dat", "k_kira13.dat");
     if (g_weatherSystem == 0) {
         g_weatherSystem = new WeatherSystem(1);
     }
@@ -793,7 +660,7 @@ int clCGameDK::Update()
         NkSlot *slot = KartItem_GetCurrentISESlot(CarObject_GetRenderObj(car));
         NkModel *obj = slot != 0 ? slot->obj : 0;
         if (obj != 0 && obj->model != 0) {
-            HSD_JObj *joint = ResolveJointByName(obj->model, NkCourseHeaderName);
+            HSD_JObj *joint = ResolveJointByName(obj->model, "item_center_joint");
             if (joint != 0) {
                 NkSetupMatrix(joint);
                 pos.x = joint->mtx[0][3];

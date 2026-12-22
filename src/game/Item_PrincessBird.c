@@ -3,11 +3,11 @@
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int a, float f);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void EffectVfx88_DustHelix_Tick(void);
@@ -135,7 +135,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);

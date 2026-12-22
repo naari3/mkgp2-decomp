@@ -2,11 +2,11 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
@@ -253,7 +253,6 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);

@@ -1,12 +1,12 @@
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
+#include "game/KartItem.h"
 
 extern void Effect_KartOrbitSpark_Update(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 extern void Vec3_Copy(void *dst, void *src);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Mtx_TransposeToMtx44(float *dst, void *src);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(void *out, float *m, Vec v);

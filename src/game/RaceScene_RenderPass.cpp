@@ -62,6 +62,7 @@ extern "C" {
 }
 
 #include "game/types/clGameSingle.h"
+#include "game/KartItem.h"
 
 extern "C" {
 
@@ -190,9 +191,7 @@ void GetStartPosition(int slot, float *x, int flag, float *y);
 float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
 void *CarObject_GetRenderObj(CarObject *car);
-void KartItem_SetShortArray34a(void *renderObj, unsigned char *playerData);
 void VoiceSystem_BindKartCarObject(int slot, CarObject *car);
-void KartItem_SetField358(void *renderObj, int displayIdx);
 void SetPlayerCarObject(CarObject *car);
 float *CarObject_GetTransformMatrix(CarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
@@ -257,7 +256,6 @@ int GetCoinMilage(PlayerData *playerData);
 void CoinJumpFlasher_Toggle(void *car);
 void RankingMgr_UpdatePositions(void *ai);
 float *Path_LookupCheckpointOffset(void *path, int a, int b);
-unsigned char JObj_IsForwardDotBelowThreshold(void *render, Vec *a, Vec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void RaceVoice_TickOvertakeTimer(int slot);
 void RaceVoice_ResetOvertakeCountdown(int slot);
@@ -342,8 +340,6 @@ void CollisionMgr_Render(void *p);
 void SoundDirection_DebugDraw(void);
 void ItemObjectManager_Render(void);
 void DrawEffect_TickAndCull(void);
-void KartItem_TriggerStateAction(void *kart);
-void KartItem_IsAtStartSlot(void *kart);
 void KartItem_RenderPipelinedWithEffects(void *car, int flag);
 void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);

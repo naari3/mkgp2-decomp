@@ -4125,16 +4125,72 @@ with the functions written highest address first.
   destructor) is an inline function defined in the main file.
 - `use_lmw_stmw` pragmas around single functions can be the unit's flag:
   with the flag on for the whole unit the other functions did not change.
-  Worth testing in the other 84 units that carry these pragmas.
+  Measured for all 84 units that carried the pragma (compile with
+  `-use_lmw_stmw on` added, pragmas left in, compare with the target
+  object): only AssocTree.c, CardSave_Tick_CaptureAndStart.c,
+  PlayerData.c, card_save_trigger.c and util/bitpack.c are unchanged, and
+  they now have the flag instead of the pragmas. In the other 79 units
+  functions outside the pragma regions change, so there the regions are
+  real differences between functions (list: `grep -rl "pragma
+  use_lmw_stmw" src`); a region that covers exactly the functions of one
+  former file is probably a unit boundary.
 - Left: `#pragma auto_inline off` around clCSResultChallenge_TickHud.
   Update calls it and automatic inlining expands it (1280 bytes instead of
   1244). Tried without effect: a local, two inline helpers, an early
-  return, a switch (changes the code). With `-inline deferred,noauto`
+  return, a switch (changes the code), a destructor declared `inline` in
+  the class and defined without the keyword (generated lazily like any
+  inline function). Compiled-out assertions (`((void)0);`) stop the
+  inlining only from somewhere between 21 and 32 statements, far too
+  many to be believed, so the pragma stays. With `-inline deferred,noauto`
   everything else is right but PtrHolder's destructor is not expanded
   (class destructor 368 instead of 456); declared `inline` it is expanded
   but generated behind the constructor instead of last, also when an
   inline function uses it before its definition. Explicit instantiation of
   a template holder does not move its destructor either.
+
+## Coin classes of the challenge games live in CGameCoin.hpp (12-22)
+
+clCGameDK and clCGameMR needed `tools/extab_order.json`: their text has the
+unit's own functions first and the coin class's Draw, Update and destructor
+behind them, but the exception tables go game Draw, coin Draw, game Update,
+coin Update, game destructor, coin destructor, constructor. That is a
+deferred unit with `-sym on` whose coin class is an inline class in a header:
+
+- Generation in a deferred unit is a stack (clCSResultChallenge section
+  above). An inline member comes out right behind the first generated
+  function that names it, also through a virtual call (`shots->Draw()`
+  names clCGameDKCoin::Draw when `shots` has the derived type).
+- `-sym on` gives the header's functions a .text section of their own
+  behind the main file's, so the text is not interleaved while the tables
+  are.
+- The header is the original's: DK's shot code prints
+  `"Start to DKCoin.  %s - %d\n"` with `"CGameCoin.hpp"` and line 902.
+  include/game/CGameCoin.hpp now holds the base class with its inline
+  constructor and destructor and the DK and MR coin classes. The base
+  destructor's copy (was the one-function unit clCGameCoinBase_Dtor.c)
+  is the last function of DK's header section: DK is the first unit in
+  the link that uses the class, so its weak copies are the ones kept.
+- The class names then come out where the target has them (game class and
+  clJobRunner in front of the literals, coin base and coin class at the
+  end) without the invented CheckType / PrintTypeNames functions, once the
+  named string arrays are literals again.
+- Signs to look for elsewhere: an extab_order entry that pairs each
+  function with a member of a helper class; helper members that sit in a
+  block at the end of the text in declaration-use order; a one-function
+  unit holding a base destructor right behind the block.
+- In a non-deferred unit the same inline members are generated right
+  behind the next C++-linkage function that ends after the first naming;
+  an `extern "C"` function does not trigger it (measured on clCGameKP).
+- MR's (and KP's) coin members name float objects of the unit's pool, so
+  the header compiles those classes only for their unit (`CGAMECOIN_MR`)
+  until the float pools are settled.
+- clCGameKP (text_order and extab_order) is the same family but not
+  done: its tables go coin Draw, DrawRace, Draw, Update,
+  DefeatDemo_Update, coin Update, ..., Shell_UpdateState, ProcessInput,
+  destructor, coin destructor, constructor, and the text ends with coin
+  Draw, coin Update, coin destructor, ProcessInput. Reading: coin Draw is
+  never named (calls go through the base type) and is generated for the
+  table, first; ProcessInput is a function of a second included file.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -4629,3 +4685,36 @@ reference-returning accessor, an inline taking `const MsgPopupState *`, and a
 is read through `li rN, g_popupState@sda21` + 4), so two separate globals is
 not the answer either. Lead not closed: compare with a leaf function of the
 same shape in a unit compiled by the same compiler that matches naturally.
+
+## Card and backup record views, lane 2 (12-22 evening)
+
+- A typed struct assignment of PlayerData (or OSCalendarTime) copies member
+  by member. Where the target copies the record as one block of words
+  (CardDataCheck_UI, CardRW_ReadWriteTest_Page), assign through a word-image
+  struct (`struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; }`)
+  and keep the typed fields around it.
+- Bookkeeping_CardPage: `PlayStats *stats = &self->data->stats` shifts one
+  register; `BackupData *data = self->data; data->stats.x` matches.
+- PlayerData.c strings: with `-rostr` the tag literals of the .data card
+  field layout and of the .rodata tag tables land in .rodata in the target
+  order only when the .rodata tables are defined after the field layout.
+  The short tags (.sdata2 0x806DA080..0x806DA110, autodata) are also read by
+  PlayerDataCard.cpp ("LOSE", "MISS-GP"), and the player names there are
+  Shift-JIS, so own_pool.py does not take them; the two units may be one TU.
+- own_pool.py on the card units (12-22): CardPrinterChecker_Draw gives
+  `"%s" 200 308 296 | "RPS:" 156 76 | "%02x" 284 368 452` where the target
+  has `200 "%s" 308 296 | 156 76 "RPS:" | 284 "%02x" 368 452` (each call's
+  floats before its string, except 308/296). CardTaskManager_RenderOverlay
+  compiles 4 bytes longer with its floats first. Sci2Card, CardSaveData_Parser,
+  clFlowCard and CardPrintFlow declare pool labels as non-float, non-ASCII
+  objects, which the tool does not handle.
+- CardSave_Tick_CaptureAndStart: `g_backupData.captured = 1;
+  g_backupData.player = g_playerData;` with the real types does not match
+  (the hand fakematch stays).
+- CardSaveData_Parser's pool run (0x806D3440..0x806D34B0: VERSION, COUNTRY,
+  REMAIN, UPDATE, NAME, ..., MISS-GP, a two-pointer table to "ITEMPACK-1/2",
+  then "MKA", "%c", "\n") has the same tail as PlayerDataCard's
+  (0x806DA0C0..0x806DA120), and its ITEMPACK strings at 0x80317150 sit in
+  CardSaveData_Parser's .rodata but CardUnpackLegacy's tables point at them.
+  The legacy card code is probably one TU (CardSaveData_Parser +
+  CardUnpackLegacy) shaped like the current one (PlayerDataCard + PlayerData).

@@ -3,6 +3,7 @@
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
@@ -10,7 +11,6 @@ static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
@@ -85,7 +85,6 @@ extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec2_RotateY(void *dst, void *src, float a);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
 extern void Vec3_Scale(float s, void *dst, void *src);
-extern void *KartDriver_GetKartRootMtx(void *kart);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);

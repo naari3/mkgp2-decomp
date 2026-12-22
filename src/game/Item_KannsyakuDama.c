@@ -3,9 +3,9 @@
 #include "game/types/Vec.h"
 #include "game/types/ItemBendParam.h"
 #include "game/SpriteSlot.h"
+#include "game/KartItem.h"
 
 extern float KartFxParam_GetConst1p5(void *kart);
-extern void *KartDriver_GetJointByIdx(void *kart, int idx);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec *src, void *kart);
 extern float Vec3_ToYaw(void *v);

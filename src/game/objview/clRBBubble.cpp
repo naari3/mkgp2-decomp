@@ -74,20 +74,15 @@ extern float g_randTable64[64], g_randTable48[48];
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin. */
-static const char sSmallModel[18] = "bubbles_small.dat";
-static const char sMiddleModel[19] = "bubbles_middle.dat";
-static const char sLargeModel[18] = "bubbles_large.dat";
+static const char *sBubbleModels[3] = { "bubbles_small.dat", "bubbles_middle.dat", "bubbles_large.dat" };
 static const float scale[3] = {5.0f, 5.0f, 5.0f};
 static const float speed[3] = {1.6f, 1.3f, 1.0f};
 static const float frequency[3] = {20.0f, 14.0f, 10.0f};
 static const float amplitude[3] = {2.0f, 1.5f, 1.0f};
 static const float fadeStart[3] = {60.0f, 90.0f, 120.0f};
 static const float fadeEnd[3] = {90.0f, 120.0f, 150.0f};
-static const char sJointNameText[24] = "RB_road_rb_bubble_joint";
+static const char *sJointName = "RB_road_rb_bubble_joint";
 static const Vec3 origin = {0.0f, 0.0f, 0.0f};
-
-static const char *sBubbleModels[3] = { sSmallModel, sMiddleModel, sLargeModel };
-static const char *sJointName = sJointNameText;
 
 struct BubbleEmitter {
     HSD_JObj *joint;

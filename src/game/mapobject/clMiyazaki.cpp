@@ -718,7 +718,6 @@ extern "C" unsigned int g_miyazakiStreamHandle;
 extern "C" unsigned char g_miyazakiSoundVolume;
 extern Node *g_dbgMenuTop;
 extern int g_dbgMenuX, g_dbgMenuY;
-extern const char lbl_80376B88[];
 extern void clStream_stop(int);
 extern void clStream_StopAll(void);
 extern void ClSound_PlayBgmStream(int slot, int id);
@@ -765,7 +764,7 @@ int MiyazakiConsole_OnNumberMenu(int msg, int a1, int arg, int a3, int sub) {
         } else {
             ofs = 12;
         }
-        DbgConsole_Printf(x, y + ofs, lbl_80376B88, ofs);
+        DbgConsole_Printf(x, y + ofs, "Accel  : Play", ofs);
         return 0;
     case 2:
         clStream_StopAll();
@@ -788,7 +787,6 @@ extern clCamera *g_miyazakiViewerCamera;
 extern "C" int g_miyazakiViewerDrawId;
 extern "C" float g_miyazakiViewerFrameRate;
 extern "C" bool g_miyazakiViewerDrawNormals;
-extern const char lbl_80376B78[];
 void GXDrawDone(void);
 void SetCourseScene3D(clCamera *scene);
 void TransparentDraw_RemoveByOwner(int owner);
@@ -888,7 +886,7 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
     g_miyazakiViewerDrawNormals = 1;
     if (g_miyazakiViewerModel->archive != 0) {
         void *arc = Archive_GetCurrent(g_miyazakiViewerModel->archive);
-        DebugPrintf(lbl_80376B78, name);
+        DebugPrintf("%s SymbolList\n", name);
         for (int i = 0;; i++) {
             const char *s = HSD_ArchiveGetPublicName(arc, i);
             if (s == 0) {
