@@ -96,7 +96,7 @@ void ItemEffectBus_Init(ItemEffectBus *bus, void *driver)
     bus->timer24 = 0.0f;
     bus->timer28 = 0.0f;
     bus->timer48 = 0.0f;
-    bus->field4C = 0;
+    bus->heldItemType = 0;
     bus->tornadoCooldown = 0;
 }
 

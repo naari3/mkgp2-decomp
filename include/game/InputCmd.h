@@ -19,7 +19,13 @@ extern "C"
 #endif
 InputCmdSampleView *InputCmdSampleView_ctor(InputCmdSampleView *self);
 
-typedef struct InputCmdView {
+/* The input command reader of a kart (cmd.cpp; owned by clCarObject and
+ * clCGameKP). */
+typedef struct InputCmd {
+#ifdef __cplusplus
+    InputCmd(int count);
+    ~InputCmd();
+#endif
     unsigned char pad00[0x10];
     unsigned char mode;
     unsigned char pad11[3];
@@ -31,6 +37,6 @@ typedef struct InputCmdView {
     unsigned char detected;
     unsigned char pad29[3];
     int cooldown;
-} InputCmdView;
+} InputCmd;
 
 #endif

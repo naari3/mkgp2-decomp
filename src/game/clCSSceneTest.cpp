@@ -278,7 +278,7 @@ public:
         ParamValues *p;
         int next;
         int tier;
-        int fieldC;
+        int overlay;
         int icon8;
         int iconC;
         float *params;
@@ -365,10 +365,10 @@ public:
             Draw2D_TextF1(text, 100.0f, 194.0f, "ＲＺ：%f", p->v[5]);
             Draw2D_TextF1(text, 100.0f, 218.0f, "Ｓ　：%f", p->v[6]);
             tier = Item_GetTier(item);
-            fieldC = Item_GetOverlayIcon(item);
+            overlay = Item_GetOverlayIcon(item);
             if (tier < 0) icon8 = -1;
             else icon8 = tier + 0x503;
-            iconC = fieldC < 0 ? -1 : fieldC + 0x4f3;
+            iconC = overlay < 0 ? -1 : overlay + 0x4f3;
             params = ItemClass_GetColor(tier);
             Draw2D_SpriteScaledRGBA(text, 320.0f, 373.0f, 1.1f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c7, 0);
             Draw2D_SpriteRGBA(text, 114.0f, 373.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0x8c9, 0);

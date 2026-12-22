@@ -106,10 +106,13 @@ class Elf:
         return self.sh[i][8] if i >= 0 else 1
 
     def relocs(self, name):
-        i = self.index('.rela' + name)
-        if i < 0: return []
-        s = self.sh[i]
-        return [struct.unpack('>IIi', self.d[s[4] + k * 12:s[4] + k * 12 + 12]) for k in range(s[5] // 12)]
+        # under -sym on there is one .text (and .rela.text) per source file
+        out = []
+        for i, nm in enumerate(self.names):
+            if nm != '.rela' + name: continue
+            s = self.sh[i]
+            out += [struct.unpack('>IIi', self.d[s[4] + k * 12:s[4] + k * 12 + 12]) for k in range(s[5] // 12)]
+        return out
 
 
 _ALL = {}
@@ -210,6 +213,13 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
             if to is None: return 'pointer in .sdata2 to %s, which has no address in symbols.txt' % (n or 'a local')
         pool[off:off + 4] = struct.pack('>I', to + add)
     pool = bytes(pool)
+    # MSL's sqrtf keeps its constants as weak function-local statics at the
+    # front of .sdata2 (clFlowGpPlease.cpp through <list>); nothing reads
+    # them and mwld drops them, so the pool starts after them
+    sd = o.index('.sdata2'); wskip = 0
+    for n, v, shndx, info, z in sorted(o.symsz, key=lambda x: x[1]):
+        if shndx == sd and info >> 4 == 2 and v == wskip and '$localstatic' in n: wskip = v + z
+    pool = pool[wskip:]
     if len(pool) > hi - lo: return 'compiled pool is longer than the run (%#x > %#x)' % (len(pool), hi - lo)
     if pool != rd(lo, len(pool)): return 'pool bytes differ (order of literals)'
     if len(pool) < hi - lo:
@@ -228,7 +238,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     # and it places each named literal by itself: padding inside the pool (a
     # double after an odd number of floats) is closed (TaMode_FrameUpdate.cpp
     # and clSpriteViewer.cpp lost 4 bytes that way)
-    ext = sorted((v, z) for n, v, shndx, info, z in o.symsz if shndx == sd and z)
+    ext = sorted((v, z) for n, v, shndx, info, z in o.symsz if shndx == sd and z and v >= wskip)
     for (v, z), (v2, z2) in zip(ext, ext[1:]):
         if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld closes it unless the rename entry has "#preserve_comment": "1"; rerun with OWN_POOL_PADOK=1 and add that key)' % (v + z)
     # read by code, or by data: the RTTI type name (`"clFlow"`) can open the
@@ -236,7 +246,7 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     used = set(info >> 8 for sec in ('.text', '.sdata', '.data', '.rodata', '.sdata2') if o.index(sec) >= 0
                for off, info, add in o.relocs(sec))
     for i, (n, v, shndx, info) in enumerate(o.syms):
-        if shndx == sd and n and (info & 0xF) == 1 and i not in used:
+        if shndx == sd and n and (info & 0xF) == 1 and i not in used and v >= wskip:
             return 'pool entry at +%#x is read by no code (mwld would strip it)' % v
     # text, function by function (the built object may hold weak copies the
     # link drops, and its functions carry the compiler's names)
@@ -271,8 +281,8 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
         for off, (ty, (n, v, shndx, _), add) in ors.items():
             tn, tadd = trs[off][1][0], trs[off][2]
             if shndx == sd:
-                if tn not in name2addr or name2addr[tn] + tadd != lo + v + add:
-                    return 'literal at %s+%#x reads %#x, target %s' % (fn, off, lo + v + add, tn)
+                if tn not in name2addr or name2addr[tn] + tadd != lo + v + add - wskip:
+                    return 'literal at %s+%#x reads %#x, target %s' % (fn, off, lo + v + add - wskip, tn)
             elif tn in name2addr and lo <= name2addr[tn] < hi:
                 return '%s+%#x still reads %s through a symbol' % (fn, off, tn)
     return pad8
