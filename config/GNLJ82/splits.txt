@@ -1353,7 +1353,7 @@ game/DrawEffectCoinFx.c:
 	.sdata2     start:0x806D5770 end:0x806D5850
 
 game/autodata/sdata2_806D5850.c:
-	.sdata2     start:0x806D5850 end:0x806D5920
+	.sdata2     start:0x806D5850 end:0x806D5870
 
 game/DbgMenu.cpp:
 	extab       start:0x8000AC10 end:0x8000B0BC
@@ -1362,6 +1362,7 @@ game/DbgMenu.cpp:
 	.rodata     start:0x8032D04C end:0x8032D098
 	.data       start:0x8041C990 end:0x8041CBA8
 	.sdata      start:0x806CF330 end:0x806CF3BC
+	.sdata2     start:0x806D5870 end:0x806D5920
 
 game/autodata/sdata_806CF3C0.c:
 	.sdata      start:0x806CF3C0 end:0x806CF460
