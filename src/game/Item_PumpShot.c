@@ -7,10 +7,7 @@
 #include "game/types/DrawEffect.h"
 #include "game/ItemEffectBusPrivate.h"
 
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int enable);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void *ItemTracker_GetTargetKart(ItemObject *self);
+#include "game/ItemTracker.h"
 extern void Item_BendVelocityByGroundProbe(void *vel, float *pos, float yaw, float k1, float k2);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
