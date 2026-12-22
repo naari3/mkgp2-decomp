@@ -929,7 +929,7 @@ config.libs = [
             Object(Matching, "game/ResultFx.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/ConfettiField.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-i include/libc"]),
             Object(Matching, "game/ResultFxScene.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr"]),
-            Object(Matching, "game/PodiumPose.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr"]),
+            Object(Matching, "game/PodiumPose.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/CSPartsResultRank.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr", "-sym on"]),
             Object(Matching, "game/CSPartsResultStage.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/CSPartsResultTimeNum.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),

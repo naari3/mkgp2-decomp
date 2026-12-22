@@ -405,6 +405,7 @@ clCSSceneNextRace converted using existing mechanisms: own name pool at 80369684
 Source: Codex worker r8_c11_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
 
 r8_c11: clCSPartsPlatform converts in PodiumPose.c without merging the surrounding CSParts units. As already observed for r7_c13, base-list-first is not proof of deferred mode when the canonical base vtable is external: nondeferred ordinary source order preserves the existing eager PoseChar asm ctor. An approved marked uncalled diagnostic member pools RTTI names before ceremony/trpy/flower filenames. Split the existing 80360B81 padding+pointer-table symbol at 80360B84 and the resource filename pool at 80360C44/54/64; this removes synthetic R_PPC_NONE objdiff mismatches. Six sections, ten retained functions, clang and full source-linked SHA-1 exact. This is an application of existing rules and object/link evidence, not a new compiler-source trace.
+Update 2026-12-22 (lane 3): the diagnostic member is gone. PodiumPose.c is built with `-inline deferred` and its functions stand in reverse text order; the RTTI names (made when the first member function is read) then come before the file names the constructor and Spawn pool, as in KartAlertPanel.cpp. Same object bytes, full DOL exact.
 
 ## r8_c16_20261112
 Source: Codex worker r8_c16_20261112 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 0 fn / 0 B.
