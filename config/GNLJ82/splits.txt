@@ -1514,14 +1514,15 @@ game/TaruItem.c:
 	.data       start:0x80421598 end:0x804215C0
 	.sdata2     start:0x806D5DE0 end:0x806D5E28
 
-game/autodata/sdata2_806D5E28.c:
-	.sdata2     start:0x806D5E28 end:0x806D6060
-
 game/EggItem.c:
 	extab       start:0x8000B5DC end:0x8000B5F4
 	extabindex  start:0x80023DE0 end:0x80023E04
 	.text       start:0x800EADB4 end:0x800EBC00
 	.data       start:0x804215C0 end:0x804215E8
+	.sdata2     start:0x806D5E28 end:0x806D5E78
+
+game/autodata/sdata2_806D5E78.c:
+	.sdata2     start:0x806D5E78 end:0x806D5ED0
 
 game/MukadeItem.c:
 	extab       start:0x8000B5F4 end:0x8000B60C
@@ -1534,6 +1535,10 @@ game/ItemObject_Dossun.c:
 	extabindex  start:0x80023E28 end:0x80023E4C
 	.text       start:0x800ED010 end:0x800EE120
 	.data       start:0x80421610 end:0x80421638
+	.sdata2     start:0x806D5ED0 end:0x806D5F18
+
+game/autodata/sdata2_806D5F18.c:
+	.sdata2     start:0x806D5F18 end:0x806D6060
 
 game/ItemObject_OnchiSpeaker.c:
 	extab       start:0x8000B624 end:0x8000B644

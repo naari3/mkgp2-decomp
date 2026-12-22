@@ -56,19 +56,19 @@ const float g_kartFxSpeedCurves[255] = {
     83.3333359f, 5000.0f, 83.3333359f,
 };
 
-const float EffectVfx72_ItemStarAura_Tick_rodata_8032A21C[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
+const float g_starAuraCharScales[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
 
-const float lbl_8032A258[15] = { 1.5f, 1.10000002f, 1.0f, 1.0f, 1.04999995f, 1.0f, 1.12f, 0.949999988f, 1.0f, 1.10000002f, 1.0f, 2.79999995f, 1.20000005f, 0.0f, 0.0f };
+const float g_unusedCharScales[15] = { 1.5f, 1.10000002f, 1.0f, 1.0f, 1.04999995f, 1.0f, 1.12f, 0.949999988f, 1.0f, 1.10000002f, 1.0f, 2.79999995f, 1.20000005f, 0.0f, 0.0f };
 
-const float lbl_8032A294[15] = { 1.39999998f, 1.10000002f, 1.10000002f, 1.10000002f, 1.10000002f, 1.0f, 1.5f, 1.0f, 1.20000005f, 1.39999998f, 0.200000003f, 1.39999998f, 0.800000012f, 0.0f, 0.0f };
+const float g_kartTrailCharScales[15] = { 1.39999998f, 1.10000002f, 1.10000002f, 1.10000002f, 1.10000002f, 1.0f, 1.5f, 1.0f, 1.20000005f, 1.39999998f, 0.200000003f, 1.39999998f, 0.800000012f, 0.0f, 0.0f };
 
-const float lbl_8032A2D0[15] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.29999995f, 1.0f, 0.0f, 0.0f };
+const float g_boostRayCharScales[15] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.29999995f, 1.0f, 0.0f, 0.0f };
 
 const float g_burnoutChargeFactors[15] = {
     1.05999994f, 1.10000002f, 1.0f, 1.01999998f, 1.0f, 1.04999995f, 1.0f, 1.0f, 1.01999998f, 1.0f, 1.0f, 1.08000004f, 1.0f, 0.0f, 0.0f,
 };
 
-const Vec EffectVfx9_DriftSpark_Tick_rodata_8032A348 = { 1.0f, 0.200000003f, 0.200000003f };
+const Vec g_driftSparkColor = { 1.0f, 0.200000003f, 0.200000003f };
 
 const RayColors g_boostRayBaseColors = { {
     { 1.20000005f, 0.400000006f, 0.400000006f },
@@ -81,15 +81,15 @@ const struct { float scales[26]; unsigned int flags[2]; float values[6]; } g_cha
     { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }
 };
 
-const Vec EffectVfx6D_KartSmokeSpark_Tick_rodata_8032A3F4 = { 0.0f, 0.0f, -10.0f };
+const Vec g_smokeSparkOffset = { 0.0f, 0.0f, -10.0f };
 
-const Vec lbl_8032A400 = { -2.0f, 0.0f, 0.0f };
+const Vec g_unusedOffsetLeft = { -2.0f, 0.0f, 0.0f };
 
-const Vec lbl_8032A40C = { 2.0f, 0.0f, 0.0f };
+const Vec g_unusedOffsetRight = { 2.0f, 0.0f, 0.0f };
 
-const Vec lbl_8032A418 = { 0.0f, 0.0f, 0.0f };
+const Vec g_kartTrailOffset = { 0.0f, 0.0f, 0.0f };
 
-const Vec lbl_8032A424 = { 0.0f, 0.0f, -7.0f };
+const Vec g_boostRayOffset = { 0.0f, 0.0f, -7.0f };
 
 /* Constants of the callbacks before and after this part of the file
  * (0x800B53BC..0x800CC130 share this block). */
@@ -692,7 +692,7 @@ static inline int KartTrail_GetCharacter(KartDriver *driver)
     return character;
 }
 
-extern const Vec EffectVfx9_DriftSpark_Tick_rodata_8032A348;
+extern const Vec g_driftSparkColor;
 
 extern float Vec3_ToPitch(const Vec *v);
 
@@ -934,7 +934,7 @@ static inline void Chain_RebuildHead(DrawEffect *self, float matrix[4][4], Vec e
     Chain_UpdateEnds(self, ends, &ends[1]);
 }
 
-extern const Vec EffectVfx6D_KartSmokeSpark_Tick_rodata_8032A3F4; /* {0, 0, -10} */
+extern const Vec g_smokeSparkOffset; /* {0, 0, -10} */
 
 /* KartFx_DispatchGroupE_StateByte: the kart effect controller (KartFxState)
  * spawns the smoke, chain indicator, boost spark, star and drift effects for
@@ -1021,7 +1021,7 @@ extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
 extern float Vec3_PitchTo(const Vec *from, const Vec *to);
 
-extern const float EffectVfx72_ItemStarAura_Tick_rodata_8032A21C[];
+extern const float g_starAuraCharScales[];
 
 static inline float ItemStarAura_GetPitch(KartDriver *driver)
 {
@@ -1320,7 +1320,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
         GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
         self->param[0] = Rand_RangeFloat(0.8f, 1.2f);
         character = ItemStarAura_GetCharacter(self->driver);
-        self->param[1] = character < 0 ? 1.0f : EffectVfx72_ItemStarAura_Tick_rodata_8032A21C[character];
+        self->param[1] = character < 0 ? 1.0f : g_starAuraCharScales[character];
         self->scale = self->param[0] * self->param[1];
         if (self->flags[0]) {
             self->param[0] *= 1.5f;
@@ -2038,7 +2038,7 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
 
     if (self->driver != 0) {
         Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
-        off = EffectVfx6D_KartSmokeSpark_Tick_rodata_8032A3F4;
+        off = g_smokeSparkOffset;
         Mtx44_TransformVec3(&kartPos, root, &off);
     }
 
@@ -2842,9 +2842,9 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
             self->flags[0] = 0;
         }
         if (DriftSpark_GetCharacter(self->driver) >= 0) {
-            self->slot.color.x = EffectVfx9_DriftSpark_Tick_rodata_8032A348.x;
-            self->slot.color.y = EffectVfx9_DriftSpark_Tick_rodata_8032A348.y;
-            self->slot.color.z = EffectVfx9_DriftSpark_Tick_rodata_8032A348.z;
+            self->slot.color.x = g_driftSparkColor.x;
+            self->slot.color.y = g_driftSparkColor.y;
+            self->slot.color.z = g_driftSparkColor.z;
         }
         self->param[0] = 0.0f;
         self->param[1] = 0.5f * self->scale + 0.5f;
@@ -2939,7 +2939,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         self->param[0] = 0.0f;
         self->param[1] = 0.0f;
         if (KartTrail_GetCharacter(self->driver) >= 0) {
-            const Vec *color = &EffectVfx9_DriftSpark_Tick_rodata_8032A348;
+            const Vec *color = &g_driftSparkColor;
             self->slot.color.x = color->x;
             self->slot.color.y = color->y;
             self->slot.color.z = color->z;
@@ -2947,7 +2947,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         self->state++;
         self->flags[0] = 0;
         character = KartTrail_GetCharacter(self->driver);
-        self->param[2] = character < 0 ? 1.0f : lbl_8032A294[character];
+        self->param[2] = character < 0 ? 1.0f : g_kartTrailCharScales[character];
     }
     case 1:
         break;
@@ -2995,7 +2995,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
 
     self->scale = 1.5f * self->param[2];
     if (self->slot.visible) {
-        off = lbl_8032A418;
+        off = g_kartTrailOffset;
         off.z = -8.0f * self->param[2];
         Matrix4_Copy(m, root);
         Matrix4_Identity(t);
@@ -3032,7 +3032,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
     if (effect->variant != 0) {
         Mtx_TransposeToMtx44(offsetMatrix, KartDriver_GetKartRootMtx(effect->driver));
         Mtx44_GetTranslation_ColMajor(&translation, offsetMatrix);
-        offset = lbl_8032A424;
+        offset = g_boostRayOffset;
         Mtx44_TransformVec3_ByValue(&offset, offsetMatrix, offset);
         Vec3_Subtract_DestFirst(&offset, &offset, &translation);
         Vec3_Add_DestFirst(&center, &center, &offset);
@@ -3051,7 +3051,7 @@ void KartFx_BoostExhaustRayTick(DrawEffect *effect) {
         Vec3_Copy(&effect->pos, &center);
         effect->param[1] = 0.0f;
         character = CharacterIndex((KartDriver *)effect->driver);
-        effect->param[2] = character < 0 ? 1.0f : lbl_8032A2D0[character];
+        effect->param[2] = character < 0 ? 1.0f : g_boostRayCharScales[character];
         Vec3_Copy(&effect->offset, &center);
         if (CharacterIndex((KartDriver *)effect->driver) >= 0) effect->flags[0] = 1;
         else effect->flags[0] = 0;
