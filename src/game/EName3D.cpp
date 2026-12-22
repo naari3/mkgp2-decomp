@@ -12,7 +12,6 @@ void *operator new(size_t size);
 void operator delete(void *p) throw();
 
 extern "C" {
-int isJapanese(void);
 void *wcsncpy(unsigned short *dst, const unsigned short *src, unsigned long n);
 void TexMgr_SetTexture(void *tex, const char *name, ...);
 void TexMgr_SetTextureW(void *tex, const unsigned short *name, ...);
@@ -76,6 +75,7 @@ public:
 static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 
 #include "game/types/ResCtrl.h"
+#include "game/BootDispatcher.h"
 
 void SpriteHandle_DrawOnce(ResCtrl *r, int prio);
 

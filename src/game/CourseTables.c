@@ -541,7 +541,6 @@ const int g_charaIconIds[13] = {
 
 void *g_langTextFallback = (void *)g_emptyString;
 
-extern int isJapanese(void);
 
 Entry1C *Item_GetDisplayXform(int id) {
     if (id > 0 && id < 0x115) {
@@ -600,6 +599,7 @@ int Chara_GetIconId(int id) {
 }
 
 #include "game/types/BackupData.h"
+#include "game/BootDispatcher.h"
 extern BackupData g_backupData;
 extern unsigned char IsCardValid(void);
 

@@ -13,10 +13,10 @@ extern CardPrinterStatePtr g_printerStateFinished;
 extern CardPrinterStatePtr g_printerCheckerStates; /* State_Finished, after an error */
 
 #include "game/types/BackupData.h"
+#include "game/BootDispatcher.h"
 extern BackupData g_backupData;
 
 void DebugPrintf(const char *fmt, ...);
-int isJapanese(void);
 void TexMgr_DrawText_Format_Variant3(int mode, const char *fmt, float x, float y, ...);
 
 unsigned char card_eject_state_machine(void);

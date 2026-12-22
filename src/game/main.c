@@ -1,4 +1,5 @@
 #include "game/types/reg_args.h"
+#include "game/BootDispatcher.h"
 /* main @ 0x800AC894 (size 0x68)
  *
  * Top-level game lifecycle wrapper (a.k.a. RunGameMain). Called from
@@ -31,7 +32,6 @@ extern void DeadCounters_PostBootReset(void);
 extern void *FlowDispatcher_Create(void *p, int mode);
 extern void MainGameLoop(REG_ARGS1(void *scene));
 extern void FlowDispatcher_Dtor(void *scene, int flag);
-extern void Game_Shutdown(void);
 
 extern void *g_sceneDefs[];
 

@@ -1,4 +1,4 @@
-extern unsigned char ServiceLatch_CheckTriggered(void);
+#include "game/BootDispatcher.h"
 
 extern unsigned char g_registerReceiptPending;
 

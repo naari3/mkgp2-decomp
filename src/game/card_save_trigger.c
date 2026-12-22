@@ -13,6 +13,7 @@ extern "C" {
 #include "game/types/PlayerData.h"
 
 #include "game/types/BackupData.h"
+#include "game/BootDispatcher.h"
 extern PlayerData g_playerData;
 extern BackupData g_backupData;
 
@@ -23,7 +24,6 @@ extern unsigned int g_cardSaveStartTick;
 extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
 extern int g_cardSaveStep, g_cardCmdSubStep, g_receiptErrorSource;
 unsigned int OSGetTick(void);
-unsigned char ServiceLatch_CheckTriggered(void);
 unsigned char card_rw_state_machine(void);
 void card_backup(void);
 void *Sci2Card_Singleton_Get(void);

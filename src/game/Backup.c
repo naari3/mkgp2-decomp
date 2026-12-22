@@ -19,6 +19,7 @@
 /* The speed table of the shared header opens this file's .rodata
  * (0x80310DE0..0x803114C0), as in every unit that includes it. */
 #include "game/speed_curves.h"
+#include "game/BootDispatcher.h"
 
 /* Each cabinet's own address and the address of its peer. */
 PcbIpEntry g_pcbIpTable[4] = {
@@ -74,9 +75,6 @@ extern void OperationClockState_RefreshCurrent(OperationClockState *state);
 extern void OperationClockState_Reset(OperationClockState *state);
 extern void OperationClockState_StartTick(OperationClockState *state);
 extern unsigned char PcbSync_AlwaysZero_Stub(void);
-extern unsigned char ServiceValue_Get(void);
-extern void ServiceValue_Set(int);
-extern unsigned char ServiceEnable_Get(void);
 
 /* Applies the IP address of PCB `id` (0: this cabinet) to the network
  * interface. */

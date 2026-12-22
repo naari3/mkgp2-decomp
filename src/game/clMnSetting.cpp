@@ -5,14 +5,13 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 typedef unsigned char u8;
 extern "C" {
-unsigned char ServiceValue_Get(void);
-unsigned char ServiceEnable_Get(void);
 void CupRoundTable_Destroy(void);
 void JobRunner_Destroy(void);
 void wcsncpy(void *, const void *, int);
 extern char *g_pInputState;
 }
 #include "game/types/clMnSetting.h"
+#include "game/BootDispatcher.h"
 
 extern "C" { clMnSetting *g_mnSetting; }
 extern "C" int MenuInput_GetDir(void) {

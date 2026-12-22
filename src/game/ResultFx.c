@@ -51,7 +51,6 @@ extern void TexMgr_SetPos(void *tm, float x, float y);
 extern void TexMgr_SetAlign(void *tm, int on);
 extern void TexMgr_SetScale(void *tm, float sx, float sy);
 extern void TexMgr_ApplyAlign(void *tm);
-extern int isJapanese(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
 extern unsigned char ClSound_IsActive(int id);
@@ -109,6 +108,7 @@ extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 
 /* The cup trophy shown on the result screen. */
 #include "game/types/clCSPartsChallenge.h"
+#include "game/BootDispatcher.h"
 
 /* Deferred unit: the definitions run from the last function in the binary
  * (the constructor) to the first (Draw). */

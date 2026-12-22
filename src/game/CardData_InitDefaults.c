@@ -6,9 +6,9 @@
  */
 
 #include "game/types/LegacyCardData.h"
+#include "game/BootDispatcher.h"
 
 extern void *memset(void *dst, int c, unsigned long n);
-int isJapanese(void);
 void SetCardVolumeFlagByte(unsigned char v);
 
 
