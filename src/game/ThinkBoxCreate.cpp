@@ -367,7 +367,6 @@ extern "C"{
 void *GetPlayerCarBySlot(int);
 void AIItemSlot_UpdateAll();
 int AI_GetCollidedObject(void *);
-void CollisionMgr_Add(void *, int, int);
 }
 extern "C"{
 static inline void *FindLast() {
@@ -396,7 +395,7 @@ return first;
 }
 static inline void Notify(void *ctrl) {
 void *coll = g_aiCollisionMgr;
-if (coll) CollisionMgr_Add(coll, AI_GetCollidedObject(ctrl), 0);
+if (coll) ((clObjCollChecker *)coll)->Add((CollisionObject *)AI_GetCollidedObject(ctrl), 0);
 }
 static inline void UpdateKart(AISystem *self, int i) {
 void *ctrl = Read_U32[i];

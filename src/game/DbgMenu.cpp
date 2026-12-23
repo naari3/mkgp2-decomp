@@ -158,7 +158,6 @@ extern void clCSModel_SetAlpha(DbgModel *p, float t);
 extern void PreviewModel_Queue(DbgModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
 extern int Item_GetIconSprite(int item, int a);
-extern void ItemShowcase_ctor(void *p, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
