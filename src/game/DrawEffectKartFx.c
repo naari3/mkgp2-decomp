@@ -20,23 +20,85 @@
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
 
-const float g_starAuraCharScales[15] = { 1.79999995f, 1.5f, 1.0f, 1.10000002f, 1.0f, 1.10000002f, 1.29999995f, 1.0f, 1.79999995f, 1.0f, 1.0f, 1.79999995f, 1.79999995f, 0.0f, 0.0f };
-
-const float g_unusedCharScales[15] = { 1.5f, 1.10000002f, 1.0f, 1.0f, 1.04999995f, 1.0f, 1.12f, 0.949999988f, 1.0f, 1.10000002f, 1.0f, 2.79999995f, 1.20000005f, 0.0f, 0.0f };
-
-const float g_kartTrailCharScales[15] = { 1.39999998f, 1.10000002f, 1.10000002f, 1.10000002f, 1.10000002f, 1.0f, 1.5f, 1.0f, 1.20000005f, 1.39999998f, 0.200000003f, 1.39999998f, 0.800000012f, 0.0f, 0.0f };
-
-const float g_boostRayCharScales[15] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.29999995f, 1.0f, 0.0f, 0.0f };
-
-const float g_burnoutChargeFactors[15] = {
-    1.05999994f, 1.10000002f, 1.0f, 1.01999998f, 1.0f, 1.04999995f, 1.0f, 1.0f, 1.01999998f, 1.0f, 1.0f, 1.08000004f, 1.0f, 0.0f, 0.0f,
+const float g_starAuraCharScales[15] = {
+    1.8f, /* CHARA_MARIO */
+    1.5f, /* CHARA_LUIGI */
+    1.0f, /* CHARA_WARIO */
+    1.1f, /* CHARA_PEACH */
+    1.0f, /* CHARA_BOWSER */
+    1.1f, /* CHARA_TOAD */
+    1.3f, /* CHARA_DK */
+    1.0f, /* CHARA_YOSHI */
+    1.8f, /* CHARA_PACMAN */
+    1.0f, /* CHARA_MSPACMAN */
+    1.0f, /* CHARA_BLINKY */
+    1.8f, /* CHARA_WALUIGI */
+    1.8f, /* CHARA_MAMETCH */
+    0.0f,
+    0.0f
 };
 
-const Vec g_driftSparkColor = { 1.0f, 0.200000003f, 0.200000003f };
+const float g_unusedCharScales[15] = { 1.5f, 1.1f, 1.0f, 1.0f, 1.05f, 1.0f, 1.12f, 0.95f, 1.0f, 1.1f, 1.0f, 2.8f, 1.2f, 0.0f, 0.0f };
+
+const float g_kartTrailCharScales[15] = {
+    1.4f, /* CHARA_MARIO */
+    1.1f, /* CHARA_LUIGI */
+    1.1f, /* CHARA_WARIO */
+    1.1f, /* CHARA_PEACH */
+    1.1f, /* CHARA_BOWSER */
+    1.0f, /* CHARA_TOAD */
+    1.5f, /* CHARA_DK */
+    1.0f, /* CHARA_YOSHI */
+    1.2f, /* CHARA_PACMAN */
+    1.4f, /* CHARA_MSPACMAN */
+    0.2f, /* CHARA_BLINKY */
+    1.4f, /* CHARA_WALUIGI */
+    0.8f, /* CHARA_MAMETCH */
+    0.0f,
+    0.0f
+};
+
+const float g_boostRayCharScales[15] = {
+    1.0f, /* CHARA_MARIO */
+    1.0f, /* CHARA_LUIGI */
+    1.0f, /* CHARA_WARIO */
+    1.0f, /* CHARA_PEACH */
+    1.0f, /* CHARA_BOWSER */
+    1.0f, /* CHARA_TOAD */
+    1.0f, /* CHARA_DK */
+    1.0f, /* CHARA_YOSHI */
+    1.0f, /* CHARA_PACMAN */
+    1.0f, /* CHARA_MSPACMAN */
+    1.0f, /* CHARA_BLINKY */
+    1.3f, /* CHARA_WALUIGI */
+    1.0f, /* CHARA_MAMETCH */
+    0.0f,
+    0.0f
+};
+
+const float g_burnoutChargeFactors[15] = {
+    1.06f, /* CHARA_MARIO */
+    1.1f, /* CHARA_LUIGI */
+    1.0f, /* CHARA_WARIO */
+    1.02f, /* CHARA_PEACH */
+    1.0f, /* CHARA_BOWSER */
+    1.05f, /* CHARA_TOAD */
+    1.0f, /* CHARA_DK */
+    1.0f, /* CHARA_YOSHI */
+    1.02f, /* CHARA_PACMAN */
+    1.0f, /* CHARA_MSPACMAN */
+    1.0f, /* CHARA_BLINKY */
+    1.08f, /* CHARA_WALUIGI */
+    1.0f, /* CHARA_MAMETCH */
+    0.0f,
+    0.0f
+};
+
+const Vec g_driftSparkColor = { 1.0f, 0.2f, 0.2f };
 
 const RayColors g_boostRayBaseColors = { {
-    { 1.20000005f, 0.400000006f, 0.400000006f },
-    { 0.800000012f, 0.600000024f, 0.0f },
+    { 1.2f, 0.4f, 0.4f },
+    { 0.8f, 0.6f, 0.0f },
 } };
 
 const float g_chainIndicatorScales[15] = { 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 2.0f, 0.0f, 0.0f };

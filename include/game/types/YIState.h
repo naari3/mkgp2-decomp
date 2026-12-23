@@ -79,7 +79,7 @@ inline void YIState::Update() {
             introSeVolume = 1.0f;
         }
     } else if (introSeOn == 1) {
-        introSeVolume -= 0.003000000026077032f;
+        introSeVolume -= 0.003f;
         SoundMgr_SetVolumeScale(0x3E, introSeVolume);
         if (introSeVolume <= 0.0f) {
             introSeOn = 0;
@@ -109,7 +109,7 @@ inline void YIState::Update() {
                 SoundMgr_SetVolumeScale(0x40, loopSeVolume);
             }
         } else if (loopSeOn == 1) {
-            loopSeVolume -= 0.003000000026077032f;
+            loopSeVolume -= 0.003f;
             SoundMgr_SetVolumeScale(0x40, loopSeVolume);
             if (loopSeVolume <= 0.0f) {
                 loopSeOn = 0;
@@ -137,7 +137,7 @@ inline void YIState::Update() {
                 }
             }
         } else if (timedSeOn == 1) {
-            timedSeVolume -= 0.003000000026077032f;
+            timedSeVolume -= 0.003f;
             SoundMgr_SetVolumeScale(0x3F, timedSeVolume);
             if (timedSeVolume <= 0.0f) {
                 timedSeOn = 0;

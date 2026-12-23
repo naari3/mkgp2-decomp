@@ -71,52 +71,52 @@ extern const float kYILongLoopQuad[8] = {
     -6001.2f, -2236.0f, -4558.4f, -1272.3f,
 };
 static const MoveTexDesc sMoveTexMR[4] = {
-    {"MR_highway_mr_neon_a_joint", 0.0f, 0.009999999776482582f},
-    {"MR_highway_Amr_neon_n_joint", 0.0f, 0.009999999776482582f},
-    {"MR_highway_Amr_neon_r_joint", 0.0f, 0.009999999776482582f},
+    {"MR_highway_mr_neon_a_joint", 0.0f, 0.01f},
+    {"MR_highway_Amr_neon_n_joint", 0.0f, 0.01f},
+    {"MR_highway_Amr_neon_r_joint", 0.0f, 0.01f},
     {0, 0.0f, 0.0f},
 };
 static const MoveTexDesc sMoveTexWC[7] = {
-    {"WC_dcity_wc_neon_na_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_nb_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_nc_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_ra_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_rb_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_rc_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_na_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_nb_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_nc_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_ra_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_rb_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_rc_joint", 0.0f, 0.015f},
     {0, 0.0f, 0.0f},
 };
 static const MoveTexDesc sMoveTexWCC[7] = {
-    {"WC_dcity_wc_neon_na_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_nb_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_nc_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_ra_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_rb_joint", 0.0f, 0.014999999664723873f},
-    {"WC_dcity_wc_neon_rc_joint", 0.0f, 0.014999999664723873f},
+    {"WC_dcity_wc_neon_na_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_nb_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_nc_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_ra_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_rb_joint", 0.0f, 0.015f},
+    {"WC_dcity_wc_neon_rc_joint", 0.0f, 0.015f},
     {0, 0.0f, 0.0f},
 };
 static const MoveTexDesc sMoveTexKP[3] = {
-    {"KP_castle_KP_yougan_taki_joint", 0.0f, -0.0020000000949949026f},
-    {"KP_castle_KP_yougan_yuka_joint", 0.0f, -0.0010000000474974513f},
+    {"KP_castle_KP_yougan_taki_joint", 0.0f, -0.002f},
+    {"KP_castle_KP_yougan_yuka_joint", 0.0f, -0.001f},
     {0, 0.0f, 0.0f},
 };
 static const MoveTexDesc sMoveTexRB[9] = {
-    {"RB_road_rb_neon_a_joint", 0.0f, 0.009999999776482582f},
-    {"RB_road_rb_neon_b_joint", 0.0f, 0.004999999888241291f},
-    {"RB_road_rb_neon_c_joint", 0.0f, 0.009999999776482582f},
-    {"RB_road_rb_neon_d_joint", 0.0f, 0.009999999776482582f},
-    {"RB_road_rb_neon_e_joint", 0.0005000000237487257f, 0.0003000000142492354f},
-    {"RB_road_rb_hikari_joint", 0.0006000000284984708f, -0.008999999612569809f},
-    {"RB_road_rb_taki_joint", 0.0f, 0.009999999776482582f},
-    {"RB_road_rb_mizu_joint", 0.0f, 0.009999999776482582f},
+    {"RB_road_rb_neon_a_joint", 0.0f, 0.01f},
+    {"RB_road_rb_neon_b_joint", 0.0f, 0.005f},
+    {"RB_road_rb_neon_c_joint", 0.0f, 0.01f},
+    {"RB_road_rb_neon_d_joint", 0.0f, 0.01f},
+    {"RB_road_rb_neon_e_joint", 0.0005f, 0.0003f},
+    {"RB_road_rb_hikari_joint", 0.0006f, -0.009f},
+    {"RB_road_rb_taki_joint", 0.0f, 0.01f},
+    {"RB_road_rb_mizu_joint", 0.0f, 0.01f},
     {0, 0.0f, 0.0f},
 };
 static const MoveTexDesc sMoveTexYI[1] = {
     {0, 0.0f, 0.0f},
 };
 static const MoveTexDesc sMoveTexDN[4] = {
-    {"DN_stadium_neon_na_joint", 0.0f, 0.009999999776482582f},
-    {"DN_stadium_neon_normal_joint", 0.0f, 0.004999999888241291f},
-    {"DN_stadium_neon_reverse_joint", 0.0f, 0.004999999888241291f},
+    {"DN_stadium_neon_na_joint", 0.0f, 0.01f},
+    {"DN_stadium_neon_normal_joint", 0.0f, 0.005f},
+    {"DN_stadium_neon_reverse_joint", 0.0f, 0.005f},
     {0, 0.0f, 0.0f},
 };
 static const ZoneSrc sReverbMR[2] = {
@@ -1002,16 +1002,16 @@ inline void clMapEffectKP::Update() {
         }
     }
     if (skydome) {
-        skydomeYaw += 0.0008726644446142018f;
-        if (skydomeYaw >= 6.283184051513672f) {
-            skydomeYaw -= 6.283184051513672f;
+        skydomeYaw += 0.00087266444f;
+        if (skydomeYaw >= 6.283184f) {
+            skydomeYaw -= 6.283184f;
         }
         JObjSetRotationY(skydome, skydomeYaw);
     }
     if (skycloud) {
-        skycloudYaw += 0.0005817763158120215f;
-        if (skycloudYaw >= 6.283184051513672f) {
-            skycloudYaw -= 6.283184051513672f;
+        skycloudYaw += 0.0005817763f;
+        if (skycloudYaw >= 6.283184f) {
+            skycloudYaw -= 6.283184f;
         }
         JObjSetRotationY(skycloud, skycloudYaw);
     }
@@ -1020,9 +1020,9 @@ inline void clMapEffectKP::Update() {
 
         CObj_GetEyePosition(GetCourseScene3D(), &pos);
         if (zone->Contains(&pos)) {
-            zoneFog += 0.01666666753590107f;
+            zoneFog += 0.016666668f;
         } else {
-            zoneFog -= 0.01666666753590107f;
+            zoneFog -= 0.016666668f;
         }
         zoneFog = zoneFog < 0.0f ? 0.0f : (zoneFog > 1.0f ? 1.0f : zoneFog);
         if (zoneFog > 0.0f) {
@@ -1163,7 +1163,7 @@ inline void clMapEffectDN::Update() {
     if (!IsRaceStarted()) {
         if (!done) {
             SoundMgr_PlaySE(0x42);
-            SoundMgr_SetVolumeScale(0x42, 0.7300000190734863f);
+            SoundMgr_SetVolumeScale(0x42, 0.73f);
             done = 1;
         }
     } else if (done == 1) {

@@ -342,12 +342,12 @@ extern "C" void HomingTargetRef_Update(SharedRef *self) {
         }
         if (self->t >= 13.0f) {
             float t = Clamp((self->t - 13.0f) / 17.0f);
-            self->subs[3].SetRGBA(-244.0f * t + 300.0f, 0.785398185f * (1.0f - t), kColorRed);
+            self->subs[3].SetRGBA(-244.0f * t + 300.0f, 0.7853982f * (1.0f - t), kColorRed);
             self->subs[3].color[3] = Clamp((self->t - 13.0f) / 7.0f);
         }
         if (self->t >= 2.0f) {
             float t = 1.0f - Clamp((self->t - 2.0f) / 20.0f);
-            if (t > 0.0f) self->subs[4].Set(800.0f * t, 0.785398185f * t, kColorRed, t);
+            if (t > 0.0f) self->subs[4].Set(800.0f * t, 0.7853982f * t, kColorRed, t);
             else self->subs[4].on = 0;
         }
         if (++self->t >= 30.0f) { self->id = 3; self->t = 0.0f; }
@@ -374,7 +374,7 @@ extern "C" void HomingTargetRef_Update(SharedRef *self) {
         self->subs[3].on = 1;
         self->subs[3].sy = 56.0f; self->subs[3].sx = 56.0f;
         t = WrapFloat(self->t, 0.0f, 30.0f) / 30.0f;
-        self->subs[3].rot = 0.785398185f * t;
+        self->subs[3].rot = 0.7853982f * t;
         self->subs[3].color[0] = kColorRed[0]; self->subs[3].color[1] = kColorRed[1];
         self->subs[3].color[2] = kColorRed[2]; self->subs[3].color[3] = kColorRed[3];
         t = WrapFloat(self->t, 0.0f, 30.0f);

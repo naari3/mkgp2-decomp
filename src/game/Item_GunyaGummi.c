@@ -57,15 +57,15 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         sub->u14.groundY = 0.0f;
         self->step++;
     case 1:
-        self->velocity.y += -0.10000000149011612f;
-        self->rotation.x += 0.034906577318906784f;
-        if (1.570796012878418f < self->rotation.x) {
-            self->rotation.x = 1.570796012878418f;
+        self->velocity.y += -0.1f;
+        self->rotation.x += 0.034906577f;
+        if (1.570796f < self->rotation.x) {
+            self->rotation.x = 1.570796f;
         }
         pos = self->position;
         if (ItemObject_GetGroundTypeAt(&pos, &groundY, 0)) {
             if (self->position.y < groundY) {
-                self->rotation.x = 1.570796012878418f;
+                self->rotation.x = 1.570796f;
                 self->position.y = 1.0f + groundY;
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->step++;
@@ -75,11 +75,11 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         }
         break;
     case 2:
-        sub->u14.groundY += 0.30000001192092896f;
-        if (0.9900000095367432f < sub->u14.groundY) {
-            sub->u14.groundY = 0.9900000095367432f;
+        sub->u14.groundY += 0.3f;
+        if (0.99f < sub->u14.groundY) {
+            sub->u14.groundY = 0.99f;
         }
-        self->sprite.alpha = self->sprite.alpha - 0.05000000074505806f;
+        self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -88,12 +88,12 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         }
         break;
     case 3:
-        self->velocity.y += -0.10000000149011612f;
-        self->rotation.x += 0.034906577318906784f;
-        if (1.570796012878418f < self->rotation.x) {
-            self->rotation.x = 1.570796012878418f;
+        self->velocity.y += -0.1f;
+        self->rotation.x += 0.034906577f;
+        if (1.570796f < self->rotation.x) {
+            self->rotation.x = 1.570796f;
         }
-        self->sprite.alpha = self->sprite.alpha - 0.10000000149011612f;
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -154,9 +154,9 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e) {
                     Vec3_Copy(e + 0x8C, &kpos);
-                    GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, 0.6000000238418579f * Rand_RangeFloat(0.699999988079071f, 1.2999999523162842f));
-                    Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453288659453392f * Rand_RangeFloat(-60.0f, 0.0f));
-                    Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453288659453392f * Rand_RangeFloat(-180.0f, 180.0f));
+                    GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+                    Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+                    Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                     e[0x190] = 1;
                     e[0x191] = 3;
                     *(void **)(e + 0x11C) = sub->target;
@@ -171,7 +171,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
         }
         break;
     case 2:
-        self->sprite.alpha = self->sprite.alpha - 0.10000000149011612f;
+        self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;

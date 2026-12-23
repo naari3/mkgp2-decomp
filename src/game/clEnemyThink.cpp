@@ -349,10 +349,10 @@ extern "C" {
 #include "game/ItemEffectBus.h"
 static const KCVec sKartBounds = {9.6f, 9.6f, 12.0f};
 static const KCVec sKartCorners[4] = {
-    {7.20000029f, 0.0f, 9.6f},
-    {-7.20000029f, 0.0f, 9.6f},
-    {7.20000029f, 0.0f, -9.6f},
-    {-7.20000029f, 0.0f, -9.6f},
+    {7.2000003f, 0.0f, 9.6f},
+    {-7.2000003f, 0.0f, 9.6f},
+    {7.2000003f, 0.0f, -9.6f},
+    {-7.2000003f, 0.0f, -9.6f},
 };
 static const KCVec sKartCentreOffset = {0.0f, 4.8f, 2.4f};
 static const KCVec sKartAttachOffset = {0.0f, 12.0f, 0.0f};

@@ -8,7 +8,7 @@ void VfxLaugh_Tick(DrawEffect *self, const Vec *pos, signed char visible, float 
         self->slot.visible = visible;
         if (self->slot.visible) {
             int frames[3] = { 0, 1, 2 };
-            float angles[3] = { -0.523598671f, 0.0f, 0.0f };
+            float angles[3] = { -0.5235987f, 0.0f, 0.0f };
             unsigned char shown[3] = { 1, 1, 0 };
             signed char k;
             Vec p;

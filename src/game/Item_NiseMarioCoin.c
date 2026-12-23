@@ -223,17 +223,17 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
         sub->phase = 0.0f;
         self->subStep++;
     case 1:
-        GabyouItem_BuildLocalTransformFromHandJoint(7.0f, 2.6179933547973633f, 0.30000001192092896f, self, 1);
-        sub->phase += 0.004166666883975267f;
+        GabyouItem_BuildLocalTransformFromHandJoint(7.0f, 2.6179934f, 0.3f, self, 1);
+        sub->phase += 0.004166667f;
         if (1.0f <= sub->phase) {
             sub->phase = 0.0f;
         }
-        self->rotation.y = 0.20000000298023224f * (float)sin(0.017453288659453392f * (360.0f * sub->phase)) + self->rotation.y;
-        if (self->rotation.y < 6.283184051513672f) {
-            self->rotation.y += 6.283184051513672f;
+        self->rotation.y = 0.2f * (float)sin(0.017453289f * (360.0f * sub->phase)) + self->rotation.y;
+        if (self->rotation.y < 6.283184f) {
+            self->rotation.y += 6.283184f;
         }
-        if (6.283184051513672f <= self->rotation.y) {
-            self->rotation.y -= 6.283184051513672f;
+        if (6.283184f <= self->rotation.y) {
+            self->rotation.y -= 6.283184f;
         }
         Mtx_TransposeToMtx44(m1, self->sprite.matrix);
         Matrix4_Identity(m0);

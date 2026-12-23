@@ -13,17 +13,17 @@ extern "C" {
 #include "game/speed_curves.h"
 }
 extern "C" const char kPacnflowerModelFile[0x13] = "MRA_pacnflower.dat";
-extern "C" const Vec sPacnflowerPos[2] = {{1864.099f, -209.300003f, -4210.87012f}, {1405.80701f, -209.300003f, -3928.46997f}};
+extern "C" const Vec sPacnflowerPos[2] = {{1864.099f, -209.3f, -4210.87f}, {1405.807f, -209.3f, -3928.47f}};
 extern "C" const char kPacnModelFile[0xD] = "DKA_pacn.dat";
 extern "C" const float sPacnflowerRot[2] = {0.0f, 3.1415927f};
 extern "C" const Vec sPacnPos[5] = {
-    {41.6474991f, 125.972099f, -2110.48999f},
-    {342.098785f, 127.375999f, -2234.55005f},
-    {794.155518f, 123.944504f, -2113.59009f},
-    {525.346313f, -0.310600013f, -1843.51001f},
-    {205.288696f, 1.63339996f, -1755.08997f},
+    {41.6475f, 125.9721f, -2110.49f},
+    {342.0988f, 127.376f, -2234.55f},
+    {794.1555f, 123.9445f, -2113.59f},
+    {525.3463f, -0.3106f, -1843.51f},
+    {205.2887f, 1.6334f, -1755.09f},
 };
-extern "C" const float sPacnRot[5] = {0.620000303f, 0.0699999258f, -0.609999597f, 2.82318544f, -2.21998906f};
+extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8231854f, -2.219989f};
 /* The two model files the ctor picks from by cup (.sdata). */
 extern "C" void *g_pacnflowerModelName = (void *)kPacnflowerModelFile;
 extern "C" void *g_pacnModelName = (void *)kPacnModelFile;

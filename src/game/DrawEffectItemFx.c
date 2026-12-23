@@ -1061,8 +1061,8 @@ void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *self, const void *matrix
     float pulse;
 
     if (self != 0) {
-        self->rot.z = BuildOrientationFromYaw(0.17453289031982422f + self->rot.z);
-        self->param[0] = BuildOrientationFromYaw(0.5235986709594727f + self->param[0]);
+        self->rot.z = BuildOrientationFromYaw(0.17453289f + self->rot.z);
+        self->param[0] = BuildOrientationFromYaw(0.5235987f + self->param[0]);
         pulse = (float)sin(self->param[0]);
         Mtx_TransposeToMtx44(world, matrix);
         Matrix4_Identity(spin);
@@ -1506,7 +1506,7 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, const Vec *po
         int i;
         float childScale;
         Vec3_Copy(&self->pos, position);
-        group->param[0] = BuildOrientationFromYaw(0.26179933547973633f + group->param[0]);
+        group->param[0] = BuildOrientationFromYaw(0.26179934f + group->param[0]);
         childScale = 0.2f * scale;
         for (i = 0; i < 2; i++) {
             if (group->children[i] != 0) {
@@ -1524,7 +1524,7 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *self, const Vec *po
                     float pulse = (float)sin(group->param[0]);
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 } else {
-                    float pulse = (float)sin(BuildOrientationFromYaw(1.570796012878418f + group->param[0]));
+                    float pulse = (float)sin(BuildOrientationFromYaw(1.570796f + group->param[0]));
                     group->children[i]->scale *= 0.2f * pulse + 1.0f;
                 }
                 group->children[i]->slot.alpha = alpha;

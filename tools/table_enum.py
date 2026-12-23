@@ -15,6 +15,7 @@ after its first #include if it lacks one.  The data bytes do not change,
 but build and compare anyway.
 
 --row-comments puts `/* NAME */` in front of each top-level row of a table
+(a table of plain values is written one value per line, the name after it)
 indexed by an id (row i gets the PREFIX name of BASE + i, default 0) and
 leaves the numbers alone; rows with no name get no comment.
 """
@@ -105,6 +106,20 @@ def row_comments(path, table, names, base):
         sys.exit('table %s not found in %s' % (table, path))
     i = m.end(); depth = 1; row = 0; out = []; n = 0
     start = i
+    if not t[i:].lstrip().startswith('{'):
+        e = t.index('}', i)
+        elems = [x.strip() for x in re.sub(r'/\*.*?\*/', '', t[i:e], flags=re.S).split(',') if x.strip()]
+        indent = '    '
+        lines = []
+        for k, v in enumerate(elems):
+            name = names.get(base + k)
+            lines.append('%s%s,%s' % (indent, v, (' /* %s */' % name) if name else ''))
+            n += 1 if name else 0
+        lines[-1] = lines[-1].replace(',', '', 1) if lines[-1].count(',') == 1 else lines[-1][::-1].replace(',', '', 1)[::-1]
+        t = t[:start] + '\n' + '\n'.join(lines) + '\n' + t[e:]
+        open(path, 'w').write(t)
+        print('%s: %d row comments in %s' % (path, n, table))
+        return
     while depth:
         c = t[i]
         if c == '{':
