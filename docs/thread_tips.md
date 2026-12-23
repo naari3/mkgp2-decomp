@@ -5504,6 +5504,28 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   and the functions compare equal, commit, then
   `OWN_POOL_PADOK=1 tools/own_pool.py` for splits and autodata.
 
+- clDNStartDino.cpp, same reading (12-23): target pool `0.5 0.7 -0.5 0.02
+  0.008 0.01 0.975 0 | 3 2.5 0.1 1 -0.01 0.005 | 800 | -4400 0.98 | 0.6 4 ...`
+  against .text Hinoko::Spawn, Hinoko::Update, Draw, SpawnFire, Update. The
+  caller's literals come before the callee's twice, so the ember movement
+  (Hinoko::MoveEmber, last in the file), the puff movement (MovePuff) and the
+  camera test (UpdateVisible, both between SpawnFire and Draw) are ordinary
+  members again; with literals the float part of the pool is then exactly
+  the target's. Landed with the named constants still in place, because
+  Hinoko::Spawn does not match with literals yet (18 words, registers only:
+  the target gives 0.5 and 0.7 the highest FPRs f5/f4 and the three scale
+  components f3..f1, i.e. the constants were created before the scale was
+  read; with literals ours come out the other way round). Tried on the
+  literal version, all 18 to 22 words off: the volatile form as it is, the
+  plain form, sums written out in Spawn, scale locals first, `half` as a
+  local or as a parameter, the scale as three float parameters or a
+  reference, the z velocity as a local before the call. Two bounds found on
+  the way: a helper for the whole ember set-up, or an inline taking six
+  parameters, brings Spawn under 31 statements and Hinoko::Update then
+  swallows it (1076 bytes), so the original body was written out in Spawn.
+  The pool also holds "jobj.h" and "jobj" behind the floats (own_pool.py
+  writes those).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
