@@ -1479,6 +1479,12 @@ names in symbols.txt and are mapped from the std names in
 tools/extab_user_renames.json. clObjCollChecker.cpp and
 clCSScenePlayDemo.cpp are built with the MSL include path now.
 
+## SpriteHandle.cpp is C++ throughout (12-23, fable thread)
+
+`src/game/SpriteHandle.cpp` is built without `-lang=c`; its C regions
+(`C_REGION_BEGIN` / `C_REGION_END`, `#pragma cplusplus on` / `reset`) are
+plain `extern "C" { }` blocks. No symbol changed.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

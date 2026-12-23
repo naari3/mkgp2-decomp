@@ -1,13 +1,13 @@
 #include <dolphin/gx/GXEnum.h>
-#include "game/types/c_region.h"
 #include "game/clItemBoxManager.h"
-C_REGION_BEGIN
+extern "C" {
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
  * (Resource_LoadTexUV, ResEntry_Release, ResourceSlot_Load,
  * ResourceSlot_Clear), the handle pool's draw functions and the handle API.
  * One float pool (0x806D6D88..) proves the four former units are one file.
- * Most of the file is C; the parts that need classes are C++ regions.
+ * The whole file is C++ (it was kept as C with C++ regions until 12-23; it
+ * compiles to the same code as C++ throughout).
  */
 /* ---- texture UV loading ---- */
 #pragma push
@@ -163,11 +163,9 @@ extern signed char g_nextTlutName;
 /* SpriteResId_Resolve is an identity inline; ReleaseResource (below) inlines
  * this function into itself's levels and calls the stub out of line where the
  * depth runs out. */
-C_REGION_END
-#pragma cplusplus on
+}
 extern "C" inline int SpriteResId_Resolve(int x) { return x; }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 void ResEntry_Release(ResourceSlot *slot) {
     if (slot->palette && SpriteResId_Resolve(slot->id) < 0x2B00) {
@@ -278,7 +276,6 @@ void ResourceSlot_Clear(ResourceSlot *slot) {
 #pragma pop
 
 /* ---- handle pool drawing ---- */
-#include "game/types/c_region.h"
 /*
  * 0x8011DF98..0x8011EB1C: sprite handle pool. Drawing a handle runs its draw
  * callback (or the default quad), frees a one-frame handle's pool slot and
@@ -286,8 +283,7 @@ void ResourceSlot_Clear(ResourceSlot *slot) {
  * levels deep). SpriteHandle_DrawLayer draws every live handle of one type
  * under the frame profiler.
  */
-C_REGION_END
-#pragma cplusplus on
+}
 extern "C" {
 void GXBegin(int type, int vtxfmt, unsigned short nverts);
 void GXClearVtxDesc(void);
@@ -627,14 +623,10 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
         }
     }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 #undef POOL_ENTRY
 
 /* ---- handle API ---- */
-#pragma cplusplus on
 /*
  * 0x8011EB1C..0x801223E8: sprite handles (creation, per-handle setters,
  * resource preload and pool GC) and the ResCtrl resource list.
@@ -1754,10 +1746,6 @@ extern "C" LList *LListImp_Delete(LList *l, short flag) {
 #undef SH_LIST_PART
 
 __declspec(section ".ctors") static void *const __sinit_SpriteHandle_cpp_ref = (void *)__sinit_SpriteHandle_cpp;
-#pragma cplusplus reset
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
 /* SpriteHandle_DrawDefault copies this table of texture coordinates (which
  * corner of the texture each vertex takes, per flip mode). Defined last: its
