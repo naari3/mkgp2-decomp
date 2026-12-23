@@ -24,17 +24,12 @@ extern void *HSD_MemAlloc(unsigned long);
 /* Under the unit's -inline deferred the functions are generated last
  * to first: Printf, Flush, Clear, Free, Init in .text. */
 
-static inline void Clear(void) {
-    if (g_dbgConsoleBuf != 0) {
-        memset(g_dbgConsoleBuf, ' ', g_dbgConsoleCols * g_dbgConsoleRows);
-    }
-}
-
+void DbgConsole_Clear(void);
 void DbgConsole_Init(void) {
     if (g_dbgConsoleBuf == 0) {
         g_dbgConsoleBuf = (char *)HSD_MemAlloc(g_dbgConsoleCols * g_dbgConsoleRows);
     }
-    Clear();
+    DbgConsole_Clear();
 }
 
 void DbgConsole_Free(void) {

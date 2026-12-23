@@ -151,54 +151,6 @@ static inline void Mtx44_Xform(Vec3f *out, float m[4][4], Vec3f v)
     out->z = m[3][2] + (v.z * m[2][2] + (v.x * m[0][2] + v.y * m[1][2]));
 }
 
-static inline float AngleOf_PitchOfNegX(float m[4][4])
-{
-    Vec3f pos;
-    Vec3f dir;
-
-    pos.x = m[3][0];
-    pos.y = m[3][1];
-    pos.z = m[3][2];
-    dir.x = -1.0f;
-    dir.y = 0.0f;
-    dir.z = 0.0f;
-    Mtx44_Xform(&dir, m, dir);
-    Vec3_Subtract(&dir, &pos, &dir);
-    return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
-}
-
-static inline float AngleOf_YawOfPosZ_Padded(float m[4][4])
-{
-    Vec3f pos;
-    Vec3f dir;
-
-    pos.x = m[3][0];
-    pos.y = m[3][1];
-    pos.z = m[3][2];
-    dir.x = 0.0f;
-    dir.y = 0.0f;
-    dir.z = 1.0f;
-    Mtx44_Xform(&dir, m, dir);
-    Vec3_Subtract(&dir, &pos, &dir);
-    return atan2(dir.x, dir.z);
-}
-
-static inline float AngleOf_PitchOfPosZ_Padded(float m[4][4])
-{
-    Vec3f pos;
-    Vec3f dir;
-
-    pos.x = m[3][0];
-    pos.y = m[3][1];
-    pos.z = m[3][2];
-    dir.x = 0.0f;
-    dir.y = 0.0f;
-    dir.z = 1.0f;
-    Mtx44_Xform(&dir, m, dir);
-    Vec3_Subtract(&dir, &pos, &dir);
-    return atan2(-dir.y, MathInline_sqrtf(dir.x * dir.x + dir.z * dir.z));
-}
-
 typedef float Mtx[3][4];
 
 extern void PSMTXCopy(const Mtx src, Mtx dst);
@@ -784,7 +736,7 @@ float Mtx44_GetPitchOfPosZ_Padded(float src[3][4])
     float m[4][4];
 
     Mtx_TransposeToMtx44_Inline(m, src);
-    return AngleOf_PitchOfPosZ_Padded(m);
+    return Mtx44_GetPitchOfPosZ(m);
 }
 
 float Mtx44_GetYawOfPosZ_Padded(float src[3][4])
@@ -792,7 +744,7 @@ float Mtx44_GetYawOfPosZ_Padded(float src[3][4])
     float m[4][4];
 
     Mtx_TransposeToMtx44_Inline(m, src);
-    return AngleOf_YawOfPosZ_Padded(m);
+    return Mtx44_GetYawOfPosZ(m);
 }
 
 float Mtx44_GetPitchOfNegX(float src[3][4])
@@ -800,7 +752,7 @@ float Mtx44_GetPitchOfNegX(float src[3][4])
     float m[4][4];
 
     Mtx_TransposeToMtx44_Inline(m, src);
-    return AngleOf_PitchOfNegX(m);
+    return Mtx44_GetPitchOfNegX_Lean(m);
 }
 
 float FAbs_FloatAsDouble(float x)

@@ -250,37 +250,6 @@ static inline void ItemEffectBus_ClearMaskI(ItemEffectBus *bus, ItemEffectMask m
     ItemEffectBus_Commit(bus, bus->mask & ~mask);
 }
 
-static inline void ItemEffectBus_ClearBits(ItemEffectBus *bus, unsigned int flags)
-{
-    ItemEffectMask clear = 0;
-
-    if (flags & 0x1) {
-        clear |= lbl_806D34B8;
-    }
-    if (flags & 0x2) {
-        clear |= lbl_806D34C0;
-    }
-    if (flags & 0x4) {
-        clear |= lbl_806D34C8;
-    }
-    if (flags & 0x8) {
-        clear |= lbl_806D34D0;
-    }
-    if (flags & 0x10) {
-        clear |= lbl_806D34D8;
-    }
-    if (flags & 0x20) {
-        clear |= lbl_806D34E0;
-    }
-    if (flags & 0x40) {
-        clear |= lbl_806D34E8;
-    }
-    if (flags & 0x80) {
-        clear |= lbl_806D34F0;
-    }
-    ItemEffectBus_Commit(bus, bus->mask & ~clear);
-}
-
 void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
 {
     unsigned int bits = 0;
@@ -438,7 +407,7 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     default:
         return;
     }
-    ItemEffectBus_ClearBits(bus, bits);
+    ItemEffectBus_ClearByTable8(bus, bits);
 }
 
 /* === extracted from auto_ItemEffectBus_ApplyI_text_1 === */

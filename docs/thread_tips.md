@@ -5708,6 +5708,31 @@ the C++ conversion first.
   auto_ONKARTHIT_block.c's `_inl`), and any unit whose leaf functions sit
   at the end of its .text.
 
+## Inline helpers that repeat a real function of the same unit (12-23)
+
+Survey: every `static inline` in src/game whose body, with the parameter
+names normalised, equals the body of a non-static function (27 hits, 16 in
+the same unit). Each same-unit hit was tried as a call to the real function.
+
+- Match, copy removed: ItemEffectBus_ClearBits (ItemEffectBus_ClearByTable8),
+  MathLib's three AngleOf_* (the `_Padded` functions are "transpose to 4x4,
+  then Mtx44_GetPitchOfPosZ / GetYawOfPosZ / GetPitchOfNegX_Lean"),
+  Scene3D's LinePath_ApplyViewport / LinePath_LoadIntoGX (CObj_*), VfxSlot's
+  SetAnimFrame, miyazakiconsole's Clear (DbgConsole_Clear), and
+  RaceContextArray's constructor (RankingTable_Init).
+- Matches but left for lane 2 (card units): CardSM_WritePoll =
+  Sci2Card_WriteTrackData_PollState in Sci2Card_BuildRetryReceiptLine.c.
+- Do not match as a call (the copy is inlined where the real one is defined
+  later or is too large): CoinMilage FindMilestone / GetMilestone (98, 107
+  words), PCBCheck PcbSync_CountJoined (100), card CardEject_Begin /
+  CardPing_Begin (186, 197), RaceVoice SpriteVoice_Push (538+), Sprite.cpp
+  LoadAnim (1 word in three functions: worth a look).
+- Other units' functions repeated as a local inline (need a shared header):
+  JObj_GetChild / JObj_GetNext / DObj_GetNext of clRom.cpp in clKPTrap,
+  clNormal3D, clPCFruit, LensFlare; Mtx_TransposeToMtx44 in MathLib;
+  Sci2Card_PrintReceipt_StartFlow and card_force_backup_now in the card
+  units.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
