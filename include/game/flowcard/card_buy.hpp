@@ -117,13 +117,13 @@ extern "C" inline void CardBuy_TickCreate(CardBuy *self) {
         }
     } else if (CardRW_GetSubState() == 1) {
         if (self->msg->layout != 3) {
-            FlowPanel_Close(self->msg.p);
+            self->msg.p->Close();
             clFlowKart_SetupTextLayout(self->msg.p, 3);
             self->msg->autoClose = 0;
         }
     } else if (CardRW_GetSubState() == 2) {
         if (self->msg->state != 0) {
-            FlowPanel_Close(self->msg.p);
+            self->msg.p->Close();
         }
     }
 }
@@ -133,14 +133,14 @@ extern "C" inline void CardBuy_TickRewrite(CardBuy *self) {
     case 0:
     case 1:
         if (self->msg->layout != 5) {
-            FlowPanel_Close(self->msg.p);
+            self->msg.p->Close();
             clFlowKart_SetupTextLayout(self->msg.p, 5);
         }
         break;
     case 2:
     case 3:
         if (self->msg->layout != 2) {
-            FlowPanel_Close(self->msg.p);
+            self->msg.p->Close();
             clFlowKart_SetupTextLayout(self->msg.p, 2);
         }
         break;
@@ -162,7 +162,7 @@ extern "C" inline void CardBuy_TickRewrite(CardBuy *self) {
 
 extern "C" inline void CardBuy_Finish(CardBuy *self) {
     ChoicePanel_Close(self->panel.p);
-    FlowPanel_Close(self->msg.p);
+    self->msg.p->Close();
     FlowGuide_Close();
 }
 
@@ -241,7 +241,7 @@ extern "C" inline void CardBuy_Update(CardBuy *self) {
         g_flowHintFade = -1;
         return;
     }
-    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
+    self->msg.p->Update(GetInput()->held == 1);
     if (self->skip == 0) {
         if (self->state != 1) {
             ChoicePanel_Update(self->panel.p, 0, 0);
@@ -264,7 +264,7 @@ extern "C" inline void CardBuy_Draw(CardBuy *self) {
         if (self->skip == 0) {
             ChoicePanel_Draw(self->panel.p);
         }
-        FlowPanel_Draw(self->msg.p);
+        self->msg.p->Draw();
         CoinCounter_Update(self->credit.p);
     }
 }

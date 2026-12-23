@@ -5,7 +5,7 @@ struct ResCtrl;
 struct Sprite;
 struct TextManager;
 
-/* The text an open request shows (FlowPanel_Open); a request that comes in
+/* The text an open request shows (FlowPanel::Open); a request that comes in
  * while the panel is busy waits in FlowPanel::pending. */
 typedef struct FlowPanelEntry {
     int resource[2];
@@ -16,7 +16,7 @@ typedef struct FlowPanelEntry {
 
 /* The 0x68-byte message panel of the flow screens (also the coin window,
  * the card texts and the print messages): ctor FlowPanel::FlowPanel
- * (FlowPanelCtor.cpp), FlowPanel_Open / _Update / _Close / _Draw. */
+ * (FlowPanel.cpp) with its members Open, Update, Close and Draw. */
 typedef struct FlowPanel {
     /* 0x00 */ int state;  /* 0 closed, 1 opening, ..., 3 closing */
     /* 0x04 */ int layout;
@@ -37,7 +37,14 @@ typedef struct FlowPanel {
     /* 0x5C */ struct TextManager *texts[3];
 #ifdef __cplusplus
     FlowPanel();
-    ~FlowPanel(); /* FlowPanel_Destroy */
+    ~FlowPanel();
+    void Update(bool pressed);
+    void Draw();
+    unsigned char Open(const FlowPanelEntry *entry);
+    void Close();
+    void SetLayer(int v);
+    void SetPos(float x, float y);
+    void SetText(const char *text, int idx);
 #endif
 } FlowPanel;
 

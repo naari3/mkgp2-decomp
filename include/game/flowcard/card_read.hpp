@@ -18,7 +18,7 @@ inline CardRead::CardRead(unsigned char m)
     errCode = 0;
     pingFails = 0;
     msg->showBg = 1;
-    FlowPanel_SetLayer(msg.p, 5);
+    msg.p->SetLayer(5);
     if (ServiceValue_Get() || !ServiceEnable_Get()) {
         msg->autoClose = 1;
         clFlowKart_SetupTextLayout(msg.p, 6);
@@ -64,7 +64,7 @@ extern "C" inline void CardRead_TickCleaning(CardRead *self) {
             if (Sci2Card_IsCardInReader() == 1) {
                 ChoicePanel_Choose(self->panel.p, 0, 0);
                 self->state = 2;
-                FlowPanel_Close(self->msg.p);
+                self->msg.p->Close();
                 card_send_read_cmd_init();
             } else {
                 card_send_cleaning_cmd_init();
@@ -249,7 +249,7 @@ extern "C" inline unsigned char CardRead_ConsumeRetry(CardRead *self) {
     if (self->retries <= 0) {
         self->state = 8;
         if (self->msg->state != 0) {
-            FlowPanel_Close(self->msg.p);
+            self->msg.p->Close();
         }
         clFlowKart_SetupTextLayout(self->msg.p, 0x19);
         ChoicePanel_Choose(self->panel.p, 1, 0);
@@ -268,7 +268,7 @@ extern "C" inline void CardRead_TickEject(CardRead *self) {
         case 1:
             if (!CardRead_ConsumeRetry(self)) {
                 card_send_cleaning_cmd_init();
-                FlowPanel_Close(self->msg.p);
+                self->msg.p->Close();
                 self->msg->autoClose = 1;
                 self->state = 1;
                 self->timeLeft = lbl_806D9AB8;
@@ -350,7 +350,7 @@ extern "C" inline void CardRead_Update(CardRead *self) {
     if (self->skip == 0 && self->state != 1) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
+    self->msg.p->Update(GetInput()->held == 1);
     FlowTimer_Set(self->timeLeft);
 }
 
@@ -363,7 +363,7 @@ extern "C" inline void CardRead_Draw(CardRead *self) {
         DRAW_CARD_ERROR(self->errTex, self->errCode, 1)
     } else {
         ChoicePanel_Draw(self->panel.p);
-        FlowPanel_Draw(self->msg.p);
+        self->msg.p->Draw();
     }
 }
 

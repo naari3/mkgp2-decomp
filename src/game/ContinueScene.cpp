@@ -37,22 +37,22 @@ CoinCounter::CoinCounter(int s) : slot(s), timer(0), done(1), window(0) {
 
 CoinCounter::~CoinCounter() {
     if (window) {
-        FlowPanel_Destroy(window, 1);
+        delete window;
     }
 }
 
 void CoinCounter::Show() {
-    MsgParam param;
+    FlowPanelEntry param;
     timer = 0xB4;
     done = 0;
-    param.a = -1;
-    param.b = 0x1CFE;
-    param.c = lbl_806DC020;
-    param.d = ContinueScene_rodata_803F0848;
-    param.e = lbl_806DC020;
-    param.f = 0;
-    param.g = 0;
-    FlowPanel_Open(window, &param);
+    param.resource[0] = -1;
+    param.resource[1] = 0x1CFE;
+    param.text[0] = lbl_806DC020;
+    param.text[1] = ContinueScene_rodata_803F0848;
+    param.text[2] = lbl_806DC020;
+    param.mode = 0;
+    param.state = 0;
+    window->Open(&param);
 }
 
 void CoinCounter::Draw() {
@@ -60,27 +60,27 @@ void CoinCounter::Draw() {
     char buf[0x80];
     int idx;
     int credits = CreditMgr_GetCreditCount(slot);
-    FlowPanel_Update(window, GetInput()->held == 1);
+    window->Update(GetInput()->held == 1);
     if (done != 1) {
         idx = g_backupData.coin ? 1 : 0;
         if (isJapanese() == 0) {
             sprintf(buf, g_continueCreditFormats[idx], credits);
-            FlowPanel_SetText(window, buf, 1);
-            FlowPanel_SetText(window, base + 0x984, 2);
+            window->SetText(buf, 1);
+            window->SetText(base + 0x984, 2);
         } else {
             sprintf(buf, base + 0x998, credits);
-            FlowPanel_SetText(window, base + 0x768, 1);
-            FlowPanel_SetText(window, buf, 2);
+            window->SetText(base + 0x768, 1);
+            window->SetText(buf, 2);
         }
         if (credits <= 0 || window->state == 0) {
-            FlowPanel_Close(window);
+            window->Close();
             done = 1;
         }
     }
 }
 
 void CoinCounter::Update() {
-    FlowPanel_Draw(window);
+    window->Draw();
     if (done == 1) {
         return;
     }

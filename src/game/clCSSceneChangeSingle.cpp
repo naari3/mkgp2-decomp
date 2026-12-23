@@ -67,7 +67,7 @@ void clCSSceneChangeSingle::Destroy() {
 
 clCSSceneChangeSingle::~clCSSceneChangeSingle() {
     if (panel) {
-        FlowPanel_Destroy(panel, 1);
+        delete panel;
         panel = 0;
     }
     if (GetInput()) {
@@ -83,7 +83,7 @@ void clCSSceneChangeSingle::Update() {
         done = 1;
         return;
     }
-    int pressed = GetInput()->held == 1 ? 1 : 0;
+    bool pressed = GetInput()->held == 1;
     switch (state) {
     case 0:
         clFlowKart_SetupTextLayout(panel, 0xf);
@@ -102,12 +102,12 @@ void clCSSceneChangeSingle::Update() {
         break;
     }
     if (panel) {
-        FlowPanel_Update(panel, pressed);
+        panel->Update(pressed);
     }
 }
 
 void clCSSceneChangeSingle::Draw() {
     if (panel) {
-        FlowPanel_Draw(panel);
+        panel->Draw();
     }
 }

@@ -297,6 +297,13 @@ clCSModel_Exec	Exec__9clCSModelFv
 clCSModel_SetPos	SetPos__9clCSModelFfff
 clCSModel_SetRotation	SetRotation__9clCSModelFfff
 clCSModel_SetAlpha	SetAlpha__9clCSModelFf
+FlowPanel_Update	Update__9FlowPanelFb
+FlowPanel_Draw	Draw__9FlowPanelFv
+FlowPanel_Open	Open__9FlowPanelFPC14FlowPanelEntry
+FlowPanel_Close	Close__9FlowPanelFv
+FlowPanel_SetLayer	SetLayer__9FlowPanelFi
+FlowPanel_SetPos	SetPos__9FlowPanelFff
+FlowPanel_SetText	SetText__9FlowPanelFPCci
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -676,6 +683,7 @@ LampTester_Update	Update__12clAdjustmentFv
 LampTester_Draw	Draw__12clAdjustmentFv
 SuikaBallObj_Init	__ct__12SuikaBallObjFPCc
 SuikaBallObj_Dtor	__dt__12SuikaBallObjFv
+FlowPanel_Destroy	__dt__9FlowPanelFv
 ```
 
 ## Kept as they are (12-23)
