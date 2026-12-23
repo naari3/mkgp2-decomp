@@ -57,7 +57,7 @@ extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
 extern unsigned char g_coinChallengeBonusPending[8];
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
-extern void *g_raceCamera;
+extern class clShadow *g_raceCamera;
 extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObjectLap;
 
 /* Draw */
