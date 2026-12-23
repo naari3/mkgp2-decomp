@@ -70,6 +70,8 @@ clTPLLoad::~clTPLLoad() {
 
 /* ---- NamCamTexture_ctor ---- */
 #pragma cplusplus off
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 #include "game/types/NamCamTexture.h"
 
 void GXGetCullMode(int *mode);
@@ -77,7 +79,8 @@ void GXGetProjectionv(float *proj);
 void GXGetViewportv(float *viewport);
 void GXGetScissor(unsigned int *left, unsigned int *top, unsigned int *width, unsigned int *height);
 
-void NamCamTexture_ctor(NamCamTexture *self) {
+void NamCamTexture_ctor(void *self_) {
+    NamCamTexture *self = (NamCamTexture *)self_;
     self->saved = 1;
     GXGetCullMode(&self->gx.cullMode);
     GXGetProjectionv(self->gx.proj);
@@ -100,6 +103,7 @@ void NamCamTexture_Restore(NamCamTexture *s) {
         GXSetCullMode(s->gx.cullMode);
     }
 }
+C_REGION_END
 #pragma cplusplus reset
 
 /* ---- OverlayView_Setup ---- */

@@ -47,13 +47,11 @@ extern "C" void InputObj_TickAndDispatch(InputObj *input) {
 #include "game/types/size_t.h"
 void *operator new(size_t);
 void operator delete(void *);
-extern "C" void JvsInput_ResetCalibration(void);
-extern "C" void InputMgr_TeardownStub(void);
 #include "game/types/clInputJAMMA.h"
 struct InputManager {
     clInputJAMMA *input;
-    InputManager() { JvsInput_ResetCalibration(); input = new clInputJAMMA(0); }
-    ~InputManager() { delete input; InputMgr_TeardownStub(); }
+    InputManager() { clInputJAMMA::Initialize(); input = new clInputJAMMA(0); }
+    ~InputManager() { delete input; clInputJAMMA::Finalize(); }
 };
 extern "C" {
 InputManager *g_inputManager;

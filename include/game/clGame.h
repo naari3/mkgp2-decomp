@@ -62,6 +62,9 @@ int VSMode_SeedRandomItemSequence(int, int, int);
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
 struct KartDriver;
 struct RaceContextSlot;
 extern unsigned char g_allCupsComplete[3];
@@ -99,5 +102,8 @@ extern int g_roundIndex;
 extern unsigned char g_roundItemChoices[3];
 extern int g_spawnedKartCount;
 extern unsigned int g_syncCupId;
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GAME_CLGAME_H */

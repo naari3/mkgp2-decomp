@@ -26,15 +26,15 @@ void clResultType01::Enter(unsigned int state) {
             if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
             this->child=clCSSceneAccoladeTA_Create(); break;
         case RESULT_GET_TITLE:
-            FlashFx_Show(g_flashFx);
+            g_flashFx->Show();
             if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
             this->child=clCSSceneGetTitle_Create(); break;
         case RESULT_COIN_MILAGE:
-            FlashFx_Show(g_flashFx);
+            g_flashFx->Show();
             if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
             this->child=clCSSceneCoinMilage_Create(); break;
         case RESULT_CONTINUE:
-            FlashFx_Restart(g_flashFx);
+            g_flashFx->Restart();
             if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
             this->child=clRsContinueTA_Create(); break;
         case RESULT_GAME_OVER:
@@ -48,11 +48,11 @@ void clResultType01::Leave(unsigned int state) {
     if (this->child) {
         switch (state) {
         case RESULT_ACCOLADE: this->state=RESULT_COIN_MILAGE; break;
-        case RESULT_GET_TITLE: this->state=RESULT_COIN_MILAGE; FlashFx_Hide(g_flashFx); break;
-        case RESULT_COIN_MILAGE: this->state=RESULT_CONTINUE; FlashFx_Hide(g_flashFx); break;
+        case RESULT_GET_TITLE: this->state=RESULT_COIN_MILAGE; g_flashFx->Hide(); break;
+        case RESULT_COIN_MILAGE: this->state=RESULT_CONTINUE; g_flashFx->Hide(); break;
         case RESULT_CONTINUE:
             if (!g_continueChosen) this->state=RESULT_GAME_OVER; else this->state=RESULT_NONE;
-            FlashFx_FadeOut(g_flashFx); break;
+            g_flashFx->FadeOut(); break;
         case RESULT_GAME_OVER: this->state=RESULT_NONE; break;
         }
         if (this->state == RESULT_NONE && clStream_IsPlaying(BGM_SYS_SLT)) clStream_stop(BGM_SYS_SLT);

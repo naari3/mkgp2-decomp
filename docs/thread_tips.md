@@ -5708,6 +5708,31 @@ the C++ conversion first.
   auto_ONKARTHIT_block.c's `_inl`), and any unit whose leaf functions sit
   at the end of its .text.
 
+## Inline helpers that repeat a real function of the same unit (12-23)
+
+Survey: every `static inline` in src/game whose body, with the parameter
+names normalised, equals the body of a non-static function (27 hits, 16 in
+the same unit). Each same-unit hit was tried as a call to the real function.
+
+- Match, copy removed: ItemEffectBus_ClearBits (ItemEffectBus_ClearByTable8),
+  MathLib's three AngleOf_* (the `_Padded` functions are "transpose to 4x4,
+  then Mtx44_GetPitchOfPosZ / GetYawOfPosZ / GetPitchOfNegX_Lean"),
+  Scene3D's LinePath_ApplyViewport / LinePath_LoadIntoGX (CObj_*), VfxSlot's
+  SetAnimFrame, miyazakiconsole's Clear (DbgConsole_Clear), and
+  RaceContextArray's constructor (RankingTable_Init).
+- Matches but left for lane 2 (card units): CardSM_WritePoll =
+  Sci2Card_WriteTrackData_PollState in Sci2Card_BuildRetryReceiptLine.c.
+- Do not match as a call (the copy is inlined where the real one is defined
+  later or is too large): CoinMilage FindMilestone / GetMilestone (98, 107
+  words), PCBCheck PcbSync_CountJoined (100), card CardEject_Begin /
+  CardPing_Begin (186, 197), RaceVoice SpriteVoice_Push (538+), Sprite.cpp
+  LoadAnim (1 word in three functions: worth a look).
+- Other units' functions repeated as a local inline (need a shared header):
+  JObj_GetChild / JObj_GetNext / DObj_GetNext of clRom.cpp in clKPTrap,
+  clNormal3D, clPCFruit, LensFlare; Mtx_TransposeToMtx44 in MathLib;
+  Sci2Card_PrintReceipt_StartFlow and card_force_backup_now in the card
+  units.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6790,8 +6815,13 @@ Voice ids (RaceVoice file table) have names but are not applied yet.
   changes the code), extlib's GXChannel_BindInline (calling
   GXChannel_Bind itself is not auto-inlined), and the per-item
   *_OrbitBack statics (separate functions in the DOL, constants differ).
-- Not done for scope: the clMenuInput accessor (GetInput / input_state,
-  about 25 copies) is mostly in lane 3's range or pc-patched files.
+- The clMenuInput accessor (GetInput / input_state): lane 3 moved the
+  copies in clFlowCup, clFlowRound, clFlowRoulette, clFlowNamcam and
+  clCSSceneNextRace to game/MenuInput.h (MenuInput_Get). The `if (s == 0)
+  return 0; return s;` form compiles the same as SINGLETON_INSTANCE. Kept:
+  clFlowCard's GetInput (a local copy first changes the register),
+  clFlowChara (declares g_pInputState as char * and expands it by hand),
+  and the copies in shared headers and pc-patched files.
 
 ## Permuter marks: natural forms tried (lane 1, 12-23)
 
@@ -7015,3 +7045,20 @@ What the first pass did:
   than item ids (not settled; its rows mix unrelated items);
   RowLayout a/b/c and RoundResPair a/b are the resources of sprite parts
   0x19AC/0x19B0/0x19AE, whose names nothing in the game shows.
+
+## Member functions with free-function symbol names (lane 2, 12-23)
+
+- A matching main.dol does not check symbols.txt names. A free-style alias in
+  symbols.txt for a real member function comes from a `"mangled": "Alias"`
+  line in tools/extab_user_renames.json in the defining unit. To give the
+  symbol its mangled name, rename it in symbols.txt and the name tables (the
+  identity line then goes), and check with `python3 -I tools/symcheck.py NAME`
+  that main.elf has it at that address.
+- Skip an alias that a source file still defines as a free function (a
+  stand-in class's constructor mapped onto it, as in clCSSceneAttract's
+  lists), or that a C unit or a mkgp2-pc patch calls.
+- Do not rename a word that is also a unit file name with a plain text
+  replace: `src/game/RaceScene_RenderPass.cpp` is a key of the renames json.
+- A caller that read the old free function's result as a byte needs the
+  member to return `unsigned char` (KartPreview::AnimHoldShell) or `int`
+  (clEnemyItemDegu::GetItemType) as the caller compares it.

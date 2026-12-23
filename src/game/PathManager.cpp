@@ -623,37 +623,19 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
     return slot;
 }
 
-#pragma push
-#include "game/MemoryManager_Alloc.h"
-extern void PathCursor_Free(void *self, short flag);
-
-#include "game/types/PathParticipant.h"
-
-/* 0x8003D158: deleting destructor; detaches all eight karts first. */
-PathManager *PathParticipantArray_Dtor(PathManager *self, short flag)
-{
-    int i;
-
-    if (self != 0) {
-        for (i = 0; i < 8; i++) {
-            self->entries[i].node = -1;
-            self->active[i] = 0;
-        }
-        PathCursor_Free(self, -1);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
 }
-#pragma pop
+
+#include "game/types/PathManager.h"
+
+/* 0x8003D158: detaches all eight karts first. */
+PathManager::~PathManager()
+{
+    DetachAll();
 }
 
 /* PathManager_Init @ 0x8003D1F4: the path manager constructor. The path
  * manager embeds the path cursor at offset 0 (PathCursor_InitFromPath /
  * PathCursor_Free); types/PathManager.h has the layout. */
-
-#include "game/types/PathManager.h"
 
 PathManager::PathManager(void *pathKey, CarObject *car, void *driver, float *x, float *y, float *z) : cursor(0)
 {

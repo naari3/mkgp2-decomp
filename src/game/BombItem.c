@@ -99,13 +99,6 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float Mtx44_GetPitchOfPosZ(float m[4][4]);
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, float m[4][4], Vec *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Item_PropagateHitToDriversInRadius(ItemObject *self, void *kart);
 extern void Mtx_Copy(void *dst, const void *src);

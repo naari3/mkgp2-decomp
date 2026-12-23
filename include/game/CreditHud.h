@@ -8,11 +8,14 @@
  * patched through the short pointers returned by SpriteAnim_FindParam.
  */
 
+extern "C++" {
 void *operator new(size_t size);
 void operator delete(void *p) throw();
+}
 
 #include "game/types/Sprite.h"
 
+extern "C++" { /* includers may wrap this header in extern "C" */
 template <class T> struct OwnPtr {
     T *p;
     OwnPtr() {}
@@ -20,6 +23,7 @@ template <class T> struct OwnPtr {
     void operator=(T *q) { p = q; }
     ~OwnPtr() throw() { delete p; }
 };
+}
 
 struct CreditHud {
     int x0;

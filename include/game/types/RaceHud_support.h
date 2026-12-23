@@ -69,14 +69,9 @@ extern float g_totalRaceTime;
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 #ifdef NON_MATCHING
-extern "C" void ChallengeResultHud_Update(HudResSet *set);
+extern "C" void ChallengeResultHud_Update(struct HudResSet *set);
 #else
 void ChallengeResultHud_Update(struct HudResSet *o);
-#endif
-#ifdef NON_MATCHING
-extern "C" HudResSet *HudResSet_ctor(HudResSet *set, int coins, int param, int ly);
-#else
-void HudResSet_ctor(void);
 #endif
 void clCSResultGP_DrawModels(class clCSResultGP *self);
 void clCSResultGP_Load(void);

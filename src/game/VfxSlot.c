@@ -195,14 +195,6 @@ extern void cLNormal3DWrap_Slot_SetAnimFrame(void *, float);
 extern void cLNormal3DWrap_Slot_SetAnimSpeed(void *, float);
 
 /* Same guarded operation as VfxSlot_SetAnimFrame. */
-static inline void SetAnimFrame(VfxSlot *self, float frame)
-{
-    if (self->slot != 0) {
-        self->animDone = 0;
-        self->animFrame = frame;
-    }
-}
-
 void VfxSlot_TickAnim(VfxSlot *self, int update)
 {
     if (self->slot != 0) {
@@ -224,7 +216,7 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
                 }
                 break;
             case 2:
-                SetAnimFrame(self, 0.0f);
+                VfxSlot_SetAnimFrame(self, 0.0f);
                 break;
             case 1:
             default:

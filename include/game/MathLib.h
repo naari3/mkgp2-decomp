@@ -47,7 +47,12 @@ float Vec3_DistanceSqrt(const struct Vec *a, const struct Vec *b);
 float Vec3_HorizontalDistance(const struct Vec *a, const struct Vec *b);
 float Vec3_HorizontalMagnitude(const struct Vec *v);
 float Vec3_HorizontalYawTo(const struct Vec *from, const struct Vec *to);
+#ifdef __MWERKS__
 void Vec3_Lerp(void *dst, Vec a, Vec b, float t);
+#else
+/* The definition takes the structs by address; see docs/notes/port_abi.md. */
+void Vec3_Lerp(float *dst, const float *a, const float *b, float t);
+#endif
 float Vec3_Magnitude_Wrapper(const struct Vec *v);
 float Vec3_PitchTo(void *a, void *b);
 void Vec3_Scale(float scale, struct Vec *dst, const struct Vec *src);

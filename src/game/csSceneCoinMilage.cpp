@@ -88,7 +88,7 @@ struct Int5 {
 extern "C" {
 extern InputState *g_pInputState;
 extern PlayerData g_playerData;
-extern void *g_flashFx;
+#include "game/types/FlashFx.h"
 int rand(void);
 double cos(double x);
 int sprintf(char *buf, const char *fmt, ...);
@@ -127,7 +127,6 @@ int CoinMilestone_GetChara(int id);
 int CoinMilestone_GetTicket(int id);
 int CoinMilestone_FindIndex(int coins);
 MilageItem *CoinMilestone_Get(int index);
-void FlashFx_Hide(void *fx);
 void ObjGroup_SetAlpha(clCSOrgKartModel *m, float a);
 void ObjGroup_SetColor(clCSOrgKartModel *m, float r, float g, float b, float a);
 void ObjGroup_SetRotation(clCSOrgKartModel *m, float x, float y, float z);
@@ -838,7 +837,7 @@ clCSSceneCoinMilage::~clCSSceneCoinMilage() {
     delete model;
     SetInput(0);
     ItemDisplay_Destroy();
-    FlashFx_Hide(g_flashFx);
+    g_flashFx->Hide();
     SetRumbleOutput(0, 0);
     DestroyRumbleController();
 }
@@ -1481,7 +1480,7 @@ void clCSSceneCoinMilage::Update() {
             state = 8;
             done = 1;
             ItemDisplay_Stop(ItemDisplay_GetOrCreate());
-            FlashFx_Hide(g_flashFx);
+            g_flashFx->Hide();
         }
         break;
     case 8:

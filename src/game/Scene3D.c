@@ -11,6 +11,8 @@
 #pragma cplusplus on
 #include "game/types/clCamera.h"
 #pragma cplusplus reset
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 #include "game/types/Vec3.h"
 
 typedef float Matrix3x4[3][4];
@@ -169,18 +171,6 @@ extern double sin(double);
 extern double cos(double);
 extern void DebugTextOutput(int, const char *, ...);
 /* Inlined camera setters mirror CObjViewport.c's defensive wrappers. */
-static inline int LinePath_ApplyViewport(struct clCamera *self, const LinePoint *value) {
-    if (self->archive == 0) return 0;
-    HSD_CObjSetInterest(self->cobj, value);
-    return 1;
-}
-
-static inline int LinePath_LoadIntoGX(struct clCamera *self, const LinePoint *value) {
-    if (self->archive == 0) return 0;
-    HSD_CObjSetEyePosition(self->cobj, value);
-    return 1;
-}
-
 /* MSL sqrtf: three Newton refinements and a single-precision spill. */
 static inline float LinePath_sqrtf(float x) {
     volatile float y;
@@ -206,7 +196,7 @@ int CObj_LinePath_Step(struct clCamera *self, const float *matrix,
     vector.x = translation[3];
     vector.y = translation[7] + height;
     vector.z = translation[11];
-    LinePath_ApplyViewport(self, (const LinePoint *)&vector);
+    CObj_ApplyViewport(self, (const LinePoint *)&vector);
 
     if (self->mode == 1) {
         float a;
@@ -243,7 +233,7 @@ int CObj_LinePath_Step(struct clCamera *self, const float *matrix,
         vector.y = ty + translation[7];
         vector.z = tz + translation[11];
     } else C_MTXMultVec(matrix, (const LinePoint *)&vector, (LinePoint *)&vector);
-    LinePath_LoadIntoGX(self, (const LinePoint *)&vector);
+    CObj_LoadIntoGX(self, (const LinePoint *)&vector);
 
     if (self->recording == 1 && self->pointCount > 10) {
         float dz = matrix[11] - self->points[1][2];
@@ -307,8 +297,6 @@ float *CObj_GetViewMatrix_Cached(struct clCamera *self) {
     return (float *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* clCamera: 0x80030A48..0x80030D24.
  * Keep the SDK reference-counting helpers in C mode: their comparison result
  * type affects the inlined IR and the deleting destructor register allocation. */

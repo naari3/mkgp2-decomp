@@ -3,6 +3,9 @@
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 
@@ -17,6 +20,9 @@ extern "C" {
 const char *ResourceTable_GetFilePathPtr(int id);
 void ResourceTable_GetSizeXY(int id, float *x, float *y);
 
+#ifdef __cplusplus
+}
+#endif
 #ifdef __cplusplus
 }
 #endif

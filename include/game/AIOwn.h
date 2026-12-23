@@ -3,6 +3,7 @@
 /* The owning pointer of the kart parts (clCarObject in car.cpp,
  * clEnemyThink). Under -sym on the weak destructors are this header's
  * .text, after the unit's own. */
+extern "C++" { /* includers may wrap this header in extern "C" */
 void operator delete(void *) throw();
 template<class T> struct AIOwn {
     T *p;
@@ -14,4 +15,6 @@ template<class T> struct AIOwn {
         if (p != q) { delete p; p = q; }
     }
 };
+}
+
 #endif

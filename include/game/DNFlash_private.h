@@ -15,8 +15,10 @@
  * initializer, Max<float> / Min<float> follow it).
  */
 
+extern "C++" {
 void *operator new(size_t size);
 void operator delete(void *p) throw();
+}
 
 typedef float Mtx[3][4];
 

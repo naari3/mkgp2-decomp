@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* === extracted from auto_03_800AB17C_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -137,6 +139,7 @@ static int s_tachGlyph[10] = { 28, 29, 30, 31, 32, 33, 34, 35, 36, 37 };
 #include "Tachometer_UpdateDisplaySpeed.inc"
 #include "Tachometer_RenderDigits.inc"
 #include "Tachometer_Destroy.inc"
+C_REGION_END
 #include "Tachometer_Init.inc"
 
 /* Zero data, defined behind the last user: a C unit emits these last and

@@ -3,6 +3,12 @@
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern int g_cc150RaceCount;
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GAME_ROUNDRESULT_H */

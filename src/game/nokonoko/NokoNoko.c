@@ -1,13 +1,17 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* NokoNoko (the walking Koopa course objects): update, draw and init,
  * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
+C_REGION_END
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/NokoNoko.h"
 #pragma cplusplus reset
+C_REGION_BEGIN
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
 #include "game/types/NokoNoko.h"
@@ -603,6 +607,7 @@ void NokoNoko_Shutdown(void) {
 }
 
 /* ---- NokoNoko_Init ---- */
+C_REGION_END
 #pragma cplusplus on
 /* Observed allocation sizes; external constructors own unobserved fields.
  * Automatic new-expression cleanup replaces the old manual exception tables. */

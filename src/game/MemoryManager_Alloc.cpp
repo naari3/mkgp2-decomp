@@ -22,6 +22,7 @@
  * functions the linker dropped. They would stand at the top of this file.
  * They are not reconstructed; their bytes stay in the auto-generated data.
  */
+#include "libc/stddef.h"
 #include "game/types/ScopedTimer.h"
 
 extern "C" {
@@ -34,10 +35,10 @@ extern unsigned char g_memoryManagerReady;
 #include "game/OSAlloc_Game.h"
 }
 
-void *operator new(unsigned long size, char *tag);
+void *operator new(size_t size, char *tag);
 void *MemoryManager_AllocMessage(unsigned long size, char *tag);
 
-void *operator new(unsigned long size)
+void *operator new(size_t size)
 {
     ScopedTimer timer(0x13);
     char buf[0x200];
@@ -65,7 +66,7 @@ void *operator new(unsigned long size)
     return ptr;
 }
 
-void *operator new[](unsigned long size)
+void *operator new[](size_t size)
 {
     ScopedTimer timer(0x13);
     char buf[0x200];
@@ -131,7 +132,7 @@ void operator delete[](void *ptr) throw()
     OSFreeToHeap(__OSCurrHeap, ptr);
 }
 
-void *operator new(unsigned long size, char *tag)
+void *operator new(size_t size, char *tag)
 {
     ScopedTimer timer(0x13);
     char buf[0x200];

@@ -23,7 +23,7 @@ clResultInterface::~clResultInterface() {
 void clResultInterface::Update() {
     if(GetInput()) { InputState *in=g_pInputState; CGameCoin_ProcessInput(SINGLETON_INSTANCE(in)); }
     if(!this->done) {
-        FlashFx_Update(g_flashFx);
+        g_flashFx->Update();
         ItemDisplay_Update(ItemDisplay_GetOrCreate());
         if(!this->child) {
             if(this->state == RESULT_NONE) this->done=1;
@@ -43,7 +43,7 @@ void clResultInterface::Update() {
 }
 void clResultInterface::Draw() {
     if (!this->done) {
-        FlashFx_Draw(g_flashFx);
+        g_flashFx->Draw();
         if (this->child && !this->child->done) this->child->Draw();
         ItemDisplay_Draw(ItemDisplay_GetOrCreate());
         clTimerDisp *msg=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);

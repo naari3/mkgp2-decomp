@@ -191,6 +191,7 @@ extern "C" void CoinRows_DrawTimed(void)
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
+C_REGION_BEGIN
 
 /* CoinSystem_UpdateAll (0x80139898): per-frame update of the course coins.
  * First every kart in a valid slot picks up the idle coins (state 2) it is
@@ -540,6 +541,7 @@ void CoinSystem_UpdateAll(void)
     }
 }
 
+C_REGION_END
 #pragma cplusplus on
 /*
  * 0x8013A534..0x8013A5BC: timed coin system update.
@@ -562,6 +564,7 @@ extern "C" void CoinSystem_TimedUpdate(void)
 #ifdef __MWERKS__
 #pragma cplusplus reset
 #endif
+C_REGION_BEGIN
 
 /* CoinSystem_RemoveCoins (0x8013A5BC): take up to `n` coins away from
  * `owner`. Coins in state 4 that belong to the owner are counted; every coin
@@ -616,6 +619,7 @@ int CoinSystem_RemoveCoins(KartDriver *owner, int n)
     return removed;
 }
 
+C_REGION_END
 #pragma cplusplus on
 /*
  * 0x8013A6F8..0x8013A778: coin system shutdown.

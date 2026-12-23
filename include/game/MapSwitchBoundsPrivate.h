@@ -11,8 +11,10 @@ void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3 *, Vec3 *);
 float Vec3_Magnitude(Vec3 *);
 }
+extern "C++" {
 void *operator new(size_t);
 void operator delete(void *);
+}
 inline SwitchNode::SwitchNode(HSD_JObj *a,HSD_JObj *b) {
         next=0;lowDetail=0;highDetail=0;
         center.x=0.0f;center.y=0.0f;center.z=0.0f;radius=0.0f;distanceSquared=0.0f;

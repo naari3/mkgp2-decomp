@@ -83,7 +83,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->hitState = 1;
         self->sprite.castShadow = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
-        w->fx = DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
+        w->fx = DrawEffect_SpawnDirect((void *)Effect_TwoChild_Res8F_Update);
         w->timers[0] = 900;
         w->timers[1] = 0;
         w->timers[2] = 10;
@@ -318,7 +318,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         VfxEffect_UpdateTwoChildSpinAndSound_Helper(sub->fx, wp, self->scale, self->sprite.alpha);
-        o = DrawEffect_SpawnDirect(Effect_Burst_Res8F_Update);
+        o = DrawEffect_SpawnDirect((void *)Effect_Burst_Res8F_Update);
         Vec3_Copy(o + 0x8C, &wp);
         Effect_Burst_Res8F_Update(o);
     }

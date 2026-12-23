@@ -11,6 +11,7 @@
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
  */
 #include "game/clCSPartsYNWindow.h"
+#include "game/MenuInput.h"
 #include "game/Rumble.h"
 #include "game/types/clSceneInterface.h"
 #include "game/CSParts.h"
@@ -24,7 +25,6 @@
 #include "game/types/InputState.h"
 
 extern "C" {
-extern InputState *g_pInputState;
 extern void *g_rankLog;
 extern unsigned char g_continueChosen;
 unsigned char CreditMgr_TryConfirmPlay(int);
@@ -33,7 +33,6 @@ void RankLog_OnRoundComplete(void *);
 int isJapanese();
 }
 
-static inline InputState *GetInputState() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline void *TitleTracker() { return SINGLETON_INSTANCE(g_rankLog); }
 
 #define LABEL(p, slot, text, y) clCSPartsYNWindow_DrawText(p, slot, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
@@ -74,7 +73,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     unsigned char noCredits = HasNoCredits(s);
     int state = 0;
     unsigned char pressed = 0;
-    if (GetInputState()) state = GetInputState()->dir;
+    if (MenuInput_Get()) state = MenuInput_Get()->dir;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
         InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) pressed = 1;
     if (!clCSPartsYNWindow_TickTimer(s)) {

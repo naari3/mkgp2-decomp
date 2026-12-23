@@ -16,7 +16,7 @@ extern const char *g_homingMarkerTextures[2];
    table, colors, wobble offsets; the zero initializer of the screen position
    follows from HomingTarget_Update). */
 extern "C" const char *g_homingMarkerTextures[2] = { "homing_target.tpl", "target_line.tpl" };
-extern const SlotDesc kMarkerSlots[4] = {
+extern "C" const SlotDesc kMarkerSlots[4] = {
     {{1.0f, 1.0f, 78.0f, 78.0f}, 0},
     {{80.0f, 1.0f, 113.0f, 113.0f}, 0},
     {{194.0f, 1.0f, 52.0f, 52.0f}, 0},
@@ -25,7 +25,7 @@ extern const SlotDesc kMarkerSlots[4] = {
 extern const float kColorCyan[4] = {0.0f, 1.0f, 1.0f, 1.0f};
 extern const float kColorWhite[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 extern const float kColorRed[4] = {1.0f, 0.0f, 0.0f, 1.0f};
-extern const Vec2f kWobbleAmplitude[3] = {
+extern "C" const Vec2f kWobbleAmplitude[3] = {
     {5.0f, 3.0f},
     {3.0f, 5.0f},
     {4.0f, 4.0f},

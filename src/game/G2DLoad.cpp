@@ -35,8 +35,6 @@ void GXLoadTexMtxImm(const float[3][4], int, int);
 void G2DSprite_GetWrapSize(float *, float *);
 double sin(double);
 double cos(double);
-void *memcpy(void *dst, const void *src, unsigned long n);
-void *memset(void *dst, int c, unsigned long n);
 void PSMTXCopy(const float src[3][4], float dst[3][4]);
 void PSMTXIdentity(float m[3][4]);
 void GXSetBlendMode(int, int, int, int);

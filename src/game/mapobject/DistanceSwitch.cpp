@@ -35,31 +35,13 @@ void DistanceSwitchList_Update(SwitchList *self) {
 }
 }
 
-#include "game/types/DistanceSwitchNode.h"
-
-typedef struct DistanceSwitchList {
-    DistanceSwitchNode *head;
-} DistanceSwitchList;
-
-extern "C" {
-extern void MemoryManager_TimedFree(void *p);
-
-DistanceSwitchList *DistanceSwitchList_Destroy(DistanceSwitchList *self, short flag) {
-    if (self) {
-        DistanceSwitchNode *p = self->head;
-        while (p) {
-            DistanceSwitchNode *next = p->next;
-            if (p) {
-                MemoryManager_TimedFree(p);
-            }
-            p = next;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+SwitchList::~SwitchList() {
+    SwitchNode *p = head;
+    while (p) {
+        SwitchNode *next = p->next;
+        if (p) delete p;
+        p = next;
     }
-    return self;
-}
 }
 
 #include "game/MapSwitchBoundsPrivate.h"

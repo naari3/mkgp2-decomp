@@ -359,7 +359,13 @@ unsigned char Input_IsItemButtonPressed(void *input);
 int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
- * with five the state machine no longer auto-inlines this handler. */
+ * with five the state machine no longer auto-inlines this handler. The
+ * state machine is big, so its inline limit is halved to 256
+ * (tools/inltrace.py): with the assertions this handler's estimate is 257,
+ * ClearCurrentItem (162) included. Four were enough while the HomingMarker
+ * calls in ClearCurrentItem were free functions (a member call weighs one
+ * node less). The original probably had a few real statements or calls
+ * here instead. */
 #define KARTITEM_ASSERT(cond) ((void)0)
 
 int ItemHandler_Star(KartDriver *kart, void *input)
