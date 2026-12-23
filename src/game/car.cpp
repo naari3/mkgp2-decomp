@@ -220,16 +220,16 @@ extern void EffectSpeed_ApplySpeedScale(void *req, float a, float b);
 extern float EffectSpeed_TickAndGet(EffectSteering *obj);
 extern void EffectSpeed_TickTimer(SpeedInitOwner *);
 extern unsigned char EffectState_HasContent(EffectSteering *effectState);
-extern void EffectState_ReleaseAndClear(void *);
-extern void EffectSteering_InitForDelay(void *, int, float);
-extern void EffectSteering_InitForLock(void *, float, float);
-extern void EffectSteering_InitForScale(void *, float, float);
-extern void EffectSteering_InitForShake(void *, float, float, float, float);
-extern void EffectSteering_InitForSplit(void *, int, float);
-extern void EffectSteering_InitForVibrate(void *steer, float a, float b, float c);
-extern void EffectSteering_InitForVibrate_Sub(void *, float, float);
-extern void EffectSteering_InitForViscosity(void *, float, float, float, float, float, float);
-extern void EffectSteering_InitForViscosity_Uniform(void *, float, float, float);
+extern void EffectState_ReleaseAndClear(EffectSteering *);
+extern void EffectSteering_InitForDelay(EffectSteering *, int, float);
+extern void EffectSteering_InitForLock(EffectSteering *, float, float);
+extern void EffectSteering_InitForScale(EffectSteering *, float, float);
+extern void EffectSteering_InitForShake(EffectSteering *, float, float, float, float);
+extern void EffectSteering_InitForSplit(EffectSteering *, int, float);
+extern void EffectSteering_InitForVibrate(EffectSteering *steer, float a, float b, float c);
+extern void EffectSteering_InitForVibrate_Sub(EffectSteering *, float, float);
+extern void EffectSteering_InitForViscosity(EffectSteering *, float, float, float, float, float, float);
+extern void EffectSteering_InitForViscosity_Uniform(EffectSteering *, float, float, float);
 extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
 extern void *GetCourseScene3D(void);
 extern void *GetInputManager(void);
@@ -237,7 +237,7 @@ extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
 #include "game/cmd.h"
 extern void InputMgr_GetPlayer(void *, int);
-extern void InterpolationStep(void *, float, float);
+extern void InterpolationStep(SpeedInitOwner *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 extern unsigned char IsRaceStarted(void);
 #include "game/ItemEffectBus.h"
@@ -275,7 +275,7 @@ extern void KartMovement_RotateByYaw(void *mv, float yaw);
 extern void KartReaction_Front(KartDriver *);
 extern void KartReaction_Side(KartDriver *);
 extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
-extern void MediaBoard_SendAndCheck(void *);
+extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 extern void RankLog_OnHit(void *, int);
 extern void RankLog_OnMatchEnd(void *, int, void *, void *);
@@ -828,7 +828,7 @@ extern "C" {
 #endif
 float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
 unsigned char CarObject_GetDrift(clCarObject *self, float *outTime);
-void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
+void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
@@ -1319,8 +1319,8 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     ItemEffectBus *bus;
     unsigned int i;
     clCarObject *owner;
-    void *effectState;
-    void *mediaReq;
+    struct EffectSteering *effectState;
+    struct SpeedInitOwner *mediaReq;
     ItemSecondaryLane *sec2;
     ItemEffectTable *tbl;
     int id2;
@@ -1502,8 +1502,8 @@ C_REGION_BEGIN
 int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0x2F0  HandleObstacleHit__11clCarObjectFP16ObstacleHitEvent */
     unsigned int i;
     clCarObject *owner;
-    void *effectState;
-    void *mediaReq;
+    struct EffectSteering *effectState;
+    struct SpeedInitOwner *mediaReq;
     ItemEffectBus *bus;
     ItemEffectTable *tbl;
     ItemSecondaryLane *sec;
@@ -3297,8 +3297,8 @@ void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 KartItem_
 int clCarObject::CancelEffects() { /* 0x8004F340 size:0x110  CancelEffects__11clCarObjectFv */
     unsigned int i;
     clCarObject *owner;
-    void *effectState;
-    void *mediaReq;
+    struct EffectSteering *effectState;
+    struct SpeedInitOwner *mediaReq;
     ItemEffectTable *tbl;
     ItemLaneCursor *cursor;
     int itemId;
@@ -3421,8 +3421,8 @@ void clCarObject::SetRotation(float *m) const { /* 0x8004F68C size:0x24 SetRotat
 void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  OnFallOff__11clCarObjectFv */
     unsigned int i;
     clCarObject *owner;
-    void *effectState;
-    void *mediaReq;
+    struct EffectSteering *effectState;
+    struct SpeedInitOwner *mediaReq;
     ItemEffectTable *tbl;
     ItemSecondaryLane *sec;
     ItemLaneCursor *cursor;
@@ -3489,8 +3489,8 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  OnFallOff__11clCarObje
 static inline int HIE_CancelBodyA(clCarObject *self) {
     int itemId;
     ItemLaneCursor *cursor;
-    void *mediaReq;
-    void *effectState;
+    struct SpeedInitOwner *mediaReq;
+    struct EffectSteering *effectState;
     clCarObject *owner;
     unsigned int i;
     ItemEffectTable *tbl;
@@ -3537,8 +3537,8 @@ static inline int HIE_CancelA(clCarObject *self) {
 static inline int HIE_CancelBodyB(clCarObject *self) {
     unsigned int i;
     ItemEffectTable *tbl;
-    void *mediaReq;
-    void *effectState;
+    struct SpeedInitOwner *mediaReq;
+    struct EffectSteering *effectState;
     clCarObject *owner;
     ItemLaneCursor *cursor;
     int itemId;
@@ -3585,8 +3585,8 @@ static inline int HIE_CancelB(clCarObject *self) {
 static inline int HIE_CancelBodyC(clCarObject *self) {
     ItemEffectTable *tbl;
     unsigned int i;
-    void *mediaReq;
-    void *effectState;
+    struct SpeedInitOwner *mediaReq;
+    struct EffectSteering *effectState;
     clCarObject *owner;
     ItemLaneCursor *cursor;
     int itemId;
@@ -3855,8 +3855,8 @@ int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int duration) { /
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
 int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj, int duration) { /* 0x800502F0 size:0x120  OnHit__15ItemEffectTableFPC14ItemEffectDesciPvi */
     clCarObject *owner;
-    void *effectState;
-    void *mediaReq;
+    struct EffectSteering *effectState;
+    struct SpeedInitOwner *mediaReq;
     int id;
     ItemEffectLane *lane;
     mediaReq = this->speed;
@@ -3888,7 +3888,7 @@ int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj
 }
 
 
-void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
+void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, struct EffectSteering *effectState, struct SpeedInitOwner *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
     ItemEffectLaneRun *lane = (ItemEffectLaneRun *)lane_;
 
     lane->itemId = itemId;
@@ -4089,10 +4089,10 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned cha
 void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__15ItemEffectTableFv */
     clCarObject *own2;
     clCarObject *own;
-    void *est2;
-    void *est;
-    void *mreq2;
-    void *mreq;
+    struct EffectSteering *est2;
+    struct EffectSteering *est;
+    struct SpeedInitOwner *mreq2;
+    struct SpeedInitOwner *mreq;
     unsigned char kc;
     ItemLaneRunCursor *cursor;
     int id;
