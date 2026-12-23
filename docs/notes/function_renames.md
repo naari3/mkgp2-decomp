@@ -1401,6 +1401,37 @@ DigitOwner stays as a typedef of `std::auto_ptr<DigitPanel>`; FollowerCursorOwne
 GpPayloadHolder, C8PromptHolder and C8BoxHolder are gone (their members are
 `std::auto_ptr<T>`).
 
+## WarpDashMgr uses std::vector<WarpZone> (12-23, fable thread)
+
+`src/game/WarpZoneVector_Insert.cpp`, its two `.inc` files,
+`include/game/WarpZoneInsertPrivate.h`, `types/WarpZoneVectorStorage.h`,
+`types/WarpErrorString.h` and `src/game/autodata/rodata_803284F8.c` are
+removed; their code and data are now what `std::vector<WarpZone>`
+instantiates in `src/game/WarpDashMgr.cpp` (0x800A8D34..0x800AA888, .rodata
+up to 0x80328560). `WarpZoneSet` is a typedef of `std::vector<WarpZone>`
+(`zones.count` is `zones.size()`, `WarpZoneVector_Reserve/Insert` are
+`reserve`/`push_back`). The unit's message strings are literals again
+(`g_noDashIdMsg`, `g_noWarpIdMsg`, `g_warpAutoRunParamErrorMsg`,
+`g_warpVectorInsertLengthError`, `warpFmt`, `dashFmt` no longer exist as
+objects in the source). `WarpZone_GetOBBSpeed` is an ordinary function now.
+
+| old symbol | new symbol |
+|---|---|
+| `__dt__11WarpZoneSetFv` | `__dt__Q23std46vector<8WarpZone,Q23std20allocator<8WarpZone>>Fv` |
+| `WarpZoneVector_Insert` | `insert__Q23std54__vector_imp<8WarpZone,Q23std20allocator<8WarpZone>,0>FP8WarpZoneUlRC8WarpZone` |
+| `WarpZoneVector_Reserve` | `reserve__Q23std54__vector_imp<8WarpZone,Q23std20allocator<8WarpZone>,0>FUl` |
+| `__dt__21WarpZoneVectorStorageFv` | `__dt__Q23std56__vector_deleter<8WarpZone,Q23std20allocator<8WarpZone>>Fv` |
+| `WarpZoneVector_Clear` | `clear__Q23std56__vector_deleter<8WarpZone,Q23std20allocator<8WarpZone>>Fv` |
+| `WarpZoneArray_UninitFillN` | `fill_n<P8WarpZone,Ul,8WarpZone>__3stdFP8WarpZoneUlRC8WarpZone` |
+| `WarpZoneArray_CopyBackward` | `copy_backward<8WarpZone>__3stdFP8WarpZoneP8WarpZoneP8WarpZone` |
+| `WarpZoneArray_CopyBackwardImpl` | `copy_backward__Q23std30__copy_backward<8WarpZone,0,0>FP8WarpZoneP8WarpZoneP8WarpZone` |
+| `WarpZone_OperatorAssign_LinkerStub` | `__as__8WarpZoneFRC8WarpZone` |
+
+A port patch that touches the removed files has nothing to apply to; the
+host build gets the same behaviour from its own `std::vector`.
+`WarpZone::operator=` is declared (it calls itself in the image and is never
+reached); host code must not assign WarpZone objects.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

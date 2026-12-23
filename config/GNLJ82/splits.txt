@@ -1080,21 +1080,12 @@ game/RankLog.cpp:
 	.sdata2     start:0x806D4910 end:0x806D4DE8
 
 game/WarpDashMgr.cpp:
-	extab       start:0x80009E04 end:0x80009ED0
-	extabindex  start:0x800225A4 end:0x80022640
-	.text       start:0x800A8D34 end:0x800A9D84
-	.rodata     start:0x80326CB0 end:0x803284C0
+	extab       start:0x80009E04 end:0x80009F80
+	extabindex  start:0x800225A4 end:0x800226A0
+	.text       start:0x800A8D34 end:0x800AA888
+	.rodata     start:0x80326CB0 end:0x80328560
 	.sdata      start:0x806CF238 end:0x806CF240
 	.sdata2     start:0x806D4DE8 end:0x806D4E28
-
-game/WarpZoneVector_Insert.cpp:
-	extab       start:0x80009ED0 end:0x80009F80
-	extabindex  start:0x80022640 end:0x800226A0
-	.text       start:0x800A9D84 end:0x800AA888
-	.rodata     start:0x803284C0 end:0x80328518
-
-game/autodata/rodata_803284F8.c:
-	.rodata     start:0x80328518 end:0x80328560
 
 game/WarpZone_Dtor.cpp:
 	extab       start:0x80009F80 end:0x80009F88

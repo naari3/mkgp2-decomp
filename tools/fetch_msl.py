@@ -51,6 +51,51 @@ def sanitize(base):
             open(path, "wb").write(bytes(b if b < 0x80 else 0x3F for b in data))
 
 
+# Places where the MSL the game was built with differs from the CodeWarrior
+# for GameCube 2.5 copy this script fetches (the game's compiler is GC 2.6;
+# no installer of that release is available). Each entry: file under the MSL
+# tree, text that locates the function, old text, new text, and the unit whose
+# code shows the difference. Applied in place after unpacking and again by
+# configure.py, so an already fetched tree picks up new entries.
+REVISION_FIXES = [
+    # __vector_imp<T, Allocator, false>::insert(position, n, x): the grow
+    # branch reads the capacity through capacity(), like the test above it,
+    # so the compiler keeps the value it already loaded. With cap() the
+    # value is loaded again after the temporary is set up (one instruction
+    # more). Seen in std::vector<WarpZone>::insert, game/WarpDashMgr.cpp
+    # (0x800A9D84); the other seven std::vector<WarpZone> functions of that
+    # unit match the 2.5 text unchanged.
+    (
+        "MSL_C++/MSL_Common/Include/vector",
+        b"__vector_imp<T, Allocator, false>::insert(iterator position, size_type n, const value_type& x)",
+        b"size_type newcap = base::cap() != 0 ? base::cap() : 1;",
+        b"size_type newcap = capacity() != 0 ? capacity() : 1;",
+    ),
+]
+
+
+def apply_revision_fixes(base=OUT):
+    """Apply REVISION_FIXES to an unpacked tree; returns how many were new."""
+    done = 0
+    for rel, anchor, old, new in REVISION_FIXES:
+        path = os.path.join(base, *rel.split("/"))
+        if not os.path.isfile(path):
+            continue
+        data = open(path, "rb").read()
+        at = data.find(anchor)
+        if at < 0:
+            sys.exit("fetch_msl: %s: cannot find %r" % (rel, anchor[:40]))
+        pos = data.find(old, at)
+        end = data.find(new, at)
+        if pos < 0 or (0 <= end < pos):
+            if end < 0:
+                sys.exit("fetch_msl: %s: neither form of the line is present" % rel)
+            continue  # already applied
+        open(path, "wb").write(data[:pos] + new + data[pos + len(old):])
+        done += 1
+    return done
+
+
 def iso_root_files(iso, names, dest):
     """Copy root-directory files out of an ISO 9660 image (no dependencies)."""
     want = {n.upper() + ";1": n for n in names}
@@ -164,6 +209,7 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(x, "msl"), OUT)
     sanitize(OUT)
+    apply_revision_fixes(OUT)
     shutil.rmtree(WORK)
     print("ok: %d files -> %s (rerun configure.py)" % (n, OUT))
     return 0

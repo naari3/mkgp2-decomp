@@ -15,8 +15,10 @@ struct WarpZone {
     Vec3 dir;         /* 0x40 */
     float pad4C;                 /* 0x4C */
     WarpZone(const WarpNode *n);
+    WarpZone &operator=(const WarpZone &rhs);
     ~WarpZone();
 };
+
 
 inline WarpZone::~WarpZone() {}
 
