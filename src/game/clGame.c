@@ -3923,7 +3923,6 @@ extern BackupData g_backupData;
 /* fakematch (pragma): the inlined default reset needs its local `longRound`
  * kept as a variable; see SetDefaultCourseParams. */
 #pragma opt_dead_assignments off
-#define RACE_SLOTS ((RaceKartSlot *)g_raceKartSlots)
 clGame::clGame() {
     int slot;
     bool noCredit;
@@ -3946,25 +3945,25 @@ clGame::clGame() {
     /* fakematch (permuter): CW stores the first driver through the pool anchor.
      * natural: initialize the seven CPU slots together. */
     g_raceKartSlots[0].driverId = 6;
-    RACE_SLOTS[slot].charId = 1;
-    RACE_SLOTS[slot].unused08 = 1;
-    RACE_SLOTS[slot].unused0C = 0;
-    RACE_SLOTS[slot].kartVariant = 0;
+    g_raceKartSlots[slot].charId = 1;
+    g_raceKartSlots[slot].unused08 = 1;
+    g_raceKartSlots[slot].unused0C = 0;
+    g_raceKartSlots[slot].kartVariant = 0;
     for (slot = 1; slot < 7; ++slot) {
-        RACE_SLOTS[slot].driverId = 6;
-        RACE_SLOTS[slot].charId = slot + 1;
-        RACE_SLOTS[slot].unused08 = 1;
-        RACE_SLOTS[slot].unused0C = 0;
-        RACE_SLOTS[slot].kartVariant = 0;
+        g_raceKartSlots[slot].driverId = 6;
+        g_raceKartSlots[slot].charId = slot + 1;
+        g_raceKartSlots[slot].unused08 = 1;
+        g_raceKartSlots[slot].unused0C = 0;
+        g_raceKartSlots[slot].kartVariant = 0;
     }
-    RACE_SLOTS[7].driverId = 0;
-    RACE_SLOTS[7].charId = 0;
-    RACE_SLOTS[7].unused08 = 1;
-    RACE_SLOTS[7].unused0C = 0;
-    RACE_SLOTS[7].kartVariant = 0;
-    RACE_SLOTS[7].items[0] = 0x2B;
-    RACE_SLOTS[7].items[1] = 0x2D;
-    RACE_SLOTS[7].items[2] = 0x32;
+    g_raceKartSlots[7].driverId = 0;
+    g_raceKartSlots[7].charId = 0;
+    g_raceKartSlots[7].unused08 = 1;
+    g_raceKartSlots[7].unused0C = 0;
+    g_raceKartSlots[7].kartVariant = 0;
+    g_raceKartSlots[7].items[0] = 0x2B;
+    g_raceKartSlots[7].items[1] = 0x2D;
+    g_raceKartSlots[7].items[2] = 0x32;
     g_roundItemChoices[0] = 0x2B;
     g_roundItemChoices[1] = 0x2D;
     g_roundItemChoices[2] = 0x32;
@@ -3995,7 +3994,6 @@ clGame::clGame() {
 }
 
 
-#undef RACE_SLOTS
 #pragma pop
 C_REGION_BEGIN
 
@@ -4156,7 +4154,6 @@ void PlayerData_ApplyItemUnlockById(int id)
 /* ==== SetCourseParams.c ==== */
 C_REGION_END
 #pragma cplusplus on
-#define g_raceKartSlots ((RaceKartSlot *)g_raceKartSlots)
 #define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* SetCourseParams (0x8009CBFC): select cup/round/variant and reset the
  * per-race kart, lap and rank slots.
@@ -4305,7 +4302,6 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
 
 }
 
-#undef g_raceKartSlots
 #undef g_raceSlotCounters
 #pragma cplusplus off
 C_REGION_BEGIN
