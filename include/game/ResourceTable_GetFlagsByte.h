@@ -4,6 +4,7 @@
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 extern const float g_faceIconScaleX;
+extern const float g_faceIconScaleY;
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */

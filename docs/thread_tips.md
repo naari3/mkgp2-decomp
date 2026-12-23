@@ -5570,6 +5570,26 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   of pools of units that come before it in .text, and dtk refuses the link
   order (cyclic dependency): not a candidate.
 
+- clFlowBtPlease.cpp, same reading (12-23), owns 0x806D9FA8..0x806DA020: the
+  code both arms of Update end in is one ordinary function behind Update
+  (WaitSync), which puts 0 1 1/30 30 and the conversion constant in front of
+  Update's 0.0165. Its two "literals too many" were g_faceIconScaleX/Y
+  written as numbers: when a compiled pool is longer than the run, look for
+  a literal that is another unit's named constant.
+- Leads left from the same list, not done:
+  - KartInfoPanel.cpp: only `1 0` against our `0 1`, in the constructor,
+    which stores x and y (0) before the alphas (1). `alpha(1.0f)` in the
+    initializer list gives the pool order but stores it early (143 words
+    off). Something pooled 1.0f first without storing it first.
+  - Tachometer.c: target `0.5 1.6 612 443 559 427 | 1.08 15 0 conv | 200 1
+    -1`: RenderDigits' speed conversion and frame positions were compiled
+    before UpdateDisplaySpeed although RenderDigits comes after it. The unit
+    is still a C file built `-inline noauto` out of .inc parts with
+    `*(float *)&` globals; its .text order (Set..., Update, Render, Destroy,
+    Init) is a deferred C++ file written Init first, with the two pieces as
+    ordinary functions between UpdateDisplaySpeed and SetCoinCount. Restoring
+    that is a rewrite of the unit, not a reordering.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
