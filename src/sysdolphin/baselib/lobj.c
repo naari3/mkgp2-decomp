@@ -42,8 +42,6 @@ HSD_LObj* HSD_LObjGetActiveByIndex(s32 idx)
 }
 
 #include "lobj_private.h"
-#undef __FILE__
-#define __FILE__ "lobj.c"
 
 HSD_LObjInfo hsdLObj = { LObjInfoInit };
 

@@ -1,5 +1,4 @@
 #include "texp.h"
-#include "texp_inline.h"
 
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
@@ -7,10 +6,6 @@
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
 #define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#include "texp.h"
 
 #include <string.h>
 
@@ -97,40 +92,11 @@ void HSD_TExpUnref(HSD_TExp* texp, u8 sel)
     }
 }
 
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#define HSD_TExpGetType TExpGetTypeInline
-#define HSD_TExpRef TExpRefInline
-#define HSD_TExpUnref TExpUnrefInline
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
-
-#include "texp_inline.h"
-
 /* This file has its own static copy of functions the header declares extern.
  * Metrowerks accepts that; for other compilers the copy gets a name of its own. */
 #ifndef __MWERKS__
 #define HSD_TExpFree HSD_TExpFree__texp
 #endif
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpUnref
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 
 static inline void HSD_TExpFree(HSD_TExp* texp)
 {
@@ -220,32 +186,6 @@ HSD_TExp* HSD_TExpFreeList(HSD_TExp* texp_list, HSD_TExpType type, s32 all)
 
     return texp_list;
 }
-
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#define HSD_TExpGetType TExpGetTypeInline
-#define HSD_TExpRef TExpRefInline
-#define HSD_TExpUnref TExpUnrefInline
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
-
-#include "texp_inline.h"
-#undef __FILE__
-#define __FILE__ "texp.c"
 
 HSD_TExp* HSD_TExpTev(HSD_TExp** texp_list)
 {
@@ -341,33 +281,7 @@ void HSD_TExpAlphaOp(HSD_TExp* texp, GXTevOp op, GXTevBias bias,
     }
 }
 
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#define HSD_TExpGetType TExpGetTypeInline
-#define HSD_TExpRef TExpRefInline
-#define HSD_TExpUnref TExpUnrefInline
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
-
-#include "texp_inline.h"
 /* The original texp TU shares one assertion-string pool. */
-#undef HSD_TExpUnref
-#undef __FILE__
-#define __FILE__ "texp.c"
 
 void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
                                s32 idx)
@@ -557,41 +471,6 @@ void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
     HSD_TExpUnref(prev.exp, prev.sel);
 }
 
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#define HSD_TExpGetType TExpGetTypeInline
-#define HSD_TExpRef TExpRefInline
-#define HSD_TExpUnref TExpUnrefInline
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
-
-#include "texp_inline.h"
-#undef __FILE__
-#define __FILE__ "texp.c"
-
 extern void HSD_TExpColorInSub(HSD_TETev*, HSD_TEInput, HSD_TExp*, s32);
 
 void HSD_TExpColorIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
@@ -610,33 +489,7 @@ void HSD_TExpColorIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
     HSD_TExpColorInSub(tev, sel_d, exp_d, 3);
 }
 
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#define HSD_TExpGetType TExpGetTypeInline
-#define HSD_TExpRef TExpRefInline
-#define HSD_TExpUnref TExpUnrefInline
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
-
-#include "texp_inline.h"
 /* The original texp TU shares one assertion-string pool. */
-#undef HSD_TExpUnref
-#undef __FILE__
-#define __FILE__ "texp.c"
 
 void HSD_TExpAlphaInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
                                s32 idx)
@@ -738,32 +591,6 @@ void HSD_TExpAlphaInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
     HSD_TExpUnref(prev.exp, prev.sel);
 }
 
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#define HSD_TExpGetType TExpGetTypeInline
-#define HSD_TExpRef TExpRefInline
-#define HSD_TExpUnref TExpUnrefInline
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
-
-#include "texp_inline.h"
-#undef __FILE__
-#define __FILE__ "texp.c"
-
 extern void HSD_TExpAlphaInSub(HSD_TETev*, HSD_TEInput, HSD_TExp*, s32);
 
 void HSD_TExpAlphaIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
@@ -794,25 +621,6 @@ void HSD_TExpOrder(HSD_TExp* texp, HSD_TObj* tex, GXChannelID chan)
     }
     texp->tev.chan = chan;
 }
-
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
 
 int AssignColorReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
 {
@@ -993,31 +801,6 @@ int AssignAlphaKonst(HSD_TETev* tev, int idx, HSD_TExpRes* res)
     return -1;
 }
 
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#define HSD_TExpGetType TExpGetTypeInline
-#define HSD_TExpRef TExpRefInline
-#define HSD_TExpUnref TExpUnrefInline
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
-
-#include "texp_inline.h"
-#undef __FILE__
-#define __FILE__ "texp.c"
 extern int AssignColorReg(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignAlphaKonst(HSD_TETev*, int, HSD_TExpRes*);
@@ -1151,35 +934,9 @@ int TExpAssignReg(HSD_TExp* texp, HSD_TExpRes* res)
     return 0;
 }
 
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
-#undef HSD_TExpGetType
-#undef HSD_TExpRef
-#undef HSD_TExpUnref
-#define HSD_TExpGetType TExpGetTypeInline
-#define HSD_TExpRef TExpRefInline
-#define HSD_TExpUnref TExpUnrefInline
-#include "texp.h"
-
-#include <string.h>
-
-#include "class.h"
-#include "debug.h"
-#include "tev.h"
-#include "texpdag.h"
-#include "tobj.h"
-
-#include "texp_inline.h"
-#undef __FILE__
-#define __FILE__ "texp.c"
 extern int AssignColorReg(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignAlphaKonst(HSD_TETev*, int, HSD_TExpRes*);
-
 
 static inline u32 TEUndef(u8 v, u32 def)
 {
@@ -1304,11 +1061,8 @@ void TExp2TevDesc(HSD_TExp* texp, HSD_TExpTevDesc* desc,
 }
 #pragma pop
 
-
 static GXTevKColorID tevk_ids[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };
 static GXTevRegID tevreg_ids[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #pragma push
 #pragma optimization_level 3
 /* The list is walked with the parameter itself; a separate clist local
@@ -1446,13 +1200,6 @@ void HSD_TExpSetReg(HSD_TExp* texp)
 }
 #pragma pop
 #undef clist
-
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
-#undef __FILE__
-#define __FILE__ "texp.c"
 
 static inline HSD_TExpType TExpGetType(HSD_TExp* texp)
 {
