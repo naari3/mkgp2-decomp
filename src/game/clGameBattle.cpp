@@ -16,6 +16,7 @@
  * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/ItemTables.h"
 #include "game/clGameMain.h"
 #include "game/Scene3D.h"
@@ -68,7 +69,7 @@ extern unsigned char BtMode_Init_bss_806D130C;
  * system, logging each step. */
 clGameBattle::clGameBattle()
 {
-    g_gameMode = 2;
+    g_gameMode = GAMEMODE_VS;
     SetSyncTarget(0x2a);
     RaceSlot_ResetAll();
     g_spawnedKartCount = 4;
@@ -179,7 +180,6 @@ extern WeatherSystem* g_weatherSystem;
 extern PathManager* g_vsPathManager;
 extern PathManager* g_raceRankingPathObject;
 
-void ProcessSystemTick(const char*);
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
 #include "game/clRom.h"
@@ -437,14 +437,14 @@ void VSMode_Init(void* self_)
     g_battleLoadDone = 1;
     g_raceFrameCounterLo2digits = 0;
     switch (g_cupId) {
-    case 1: PreloadEffectResources(1); break;
-    case 2: PreloadEffectResources(2); break;
-    case 3: PreloadEffectResources(3); break;
-    case 4: PreloadEffectResources(4); break;
-    case 5: PreloadEffectResources(5); break;
-    case 6: PreloadEffectResources(6); break;
-    case 7: PreloadEffectResources(7); break;
-    case 8: PreloadEffectResources(8); break;
+    case CUP_MR: PreloadEffectResources(1); break;
+    case CUP_DK: PreloadEffectResources(2); break;
+    case CUP_WC: PreloadEffectResources(3); break;
+    case CUP_PC: PreloadEffectResources(4); break;
+    case CUP_KP: PreloadEffectResources(5); break;
+    case CUP_RB: PreloadEffectResources(6); break;
+    case CUP_YI: PreloadEffectResources(7); break;
+    case CUP_DN: PreloadEffectResources(8); break;
     default: break;
     }
     ProcessSystemTick("OK etc course effect file load!");
@@ -644,9 +644,7 @@ extern unsigned char g_lapChangePending;
 unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
 void VSMode_Init(void *self);
-void SetSyncTarget(int target);
 #include "game/DrawEffectPool.h"
-unsigned char *SyncSlot_GetRecv(void);
 void Rand_SetSeedDebug(int seed);
 void ReplayRandCursor_Reset(REG_ARGS1(void *self));
 void PcbSlot_ResetScratchAreas(void);
@@ -663,8 +661,6 @@ void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
-unsigned char *SyncSlot_GetHostSend(void);
-void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 #include "game/ItemShowcase.h"
 void race_result_handler(void *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(void *path);
@@ -679,11 +675,9 @@ float *AIItemSlot_GetEntry(int slot);
 short AIItemSlot_GetGrantedItem(int slot);
 signed char AIItemSlot_GetItemTarget(int slot);
 signed char AIItemSlot_GetItemUse(int slot);
-void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
-long long OSGetTime(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);
@@ -712,7 +706,6 @@ CommRingEntry *RingBuffer_GetEntryHead(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 
-int GetKartSlotCharId(int slot);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
@@ -993,7 +986,7 @@ int clGameBattle::Update()
             accel = slot->accel;
             steer = slot->steer;
             brake = slot->brake;
-            if (g_ccClass != 2) {
+            if (g_ccClass != CCCLASS_150) {
                 if (!IsRaceStarted()) {
                     s_vsIdleSince[i] = now;
                 } else if (steer < 0.1f && brake < 0.1f) {

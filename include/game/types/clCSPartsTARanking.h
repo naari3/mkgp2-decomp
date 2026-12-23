@@ -4,10 +4,11 @@
 #include "game/sprite/Sprite.h"
 
 /* The time-attack ranking panel (game/clCSPartsTARanking.cpp): 0xD0 bytes.
- * vec holds its rows (MenuNodeVector.h's std::vector stand-in), cursor the
+ * vec holds its rows, cursor the
  * highlight sprite (Cursor is defined by the .cpp). */
 #include "game/types/clCSPartsInerface.h"
-#include "game/types/MenuNodeVector.h"
+#include <vector>
+#include <memory>
 #include "game/types/SpriteAnimSample.h"
 
 namespace nsMenuUtil { struct clMenuNode; }
@@ -23,8 +24,8 @@ struct clCSPartsTARanking : clCSPartsInerface {
     int state;
     unsigned char done;
     float xs[0x26];
-    PtrVector<nsMenuUtil::clMenuNode *> vec;
-    ScopedPtr<Cursor> cursor;
+    std::vector<nsMenuUtil::clMenuNode *> vec;
+    std::auto_ptr<Cursor> cursor;
     virtual ~clCSPartsTARanking();
     virtual void Start();
     virtual void Close();

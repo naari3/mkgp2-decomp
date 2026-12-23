@@ -393,18 +393,18 @@ void clCSPartsChallenge::DrawCaption(float a) {
         s *= 0.85f;
     } else {
         switch (g_cupId) {
-        case 1:
-        case 3:
+        case CUP_MR:
+        case CUP_WC:
             TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
             TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
             TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1), MiniGame_GetTimerValue());
             break;
-        case 4:
+        case CUP_PC:
             TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
             TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1), MiniGame_GetTimerValue());
             TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
-        case 2: {
+        case CUP_DK: {
             const float *cd = MiniGame_GetCourseData();
             if (cd) {
                 n = ((const int *)cd)[1];
@@ -416,7 +416,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
             TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1), MiniGame_GetTimerValue());
             break;
         }
-        case 7: {
+        case CUP_YI: {
             const float *cd = MiniGame_GetCourseData();
             if (cd) {
                 f = cd[0];
@@ -428,7 +428,7 @@ void clCSPartsChallenge::DrawCaption(float a) {
             TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         }
-        case 8: {
+        case CUP_DN: {
             const float *cd = MiniGame_GetCourseData();
             if (cd) {
                 f = cd[0];
@@ -440,8 +440,8 @@ void clCSPartsChallenge::DrawCaption(float a) {
             TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));
             break;
         }
-        case 5:
-        case 6:
+        case CUP_KP:
+        case CUP_RB:
             TexMgr_SetTexture(&t0, Course_GetTexture(cup, 0, -1));
             TexMgr_SetTexture(&t1, Course_GetTexture(cup, 1, -1));
             TexMgr_SetTexture(&t2, Course_GetTexture(cup, 2, -1));

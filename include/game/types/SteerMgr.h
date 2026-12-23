@@ -4,7 +4,7 @@
 /* A computer kart's hit-posture manager (clEnemyHitPosture.cpp): it owns one
  * of each posture and plays the one an item hit asks for. C++ only. */
 
-#include "game/SteerPtr.h"
+#include <memory>
 
 extern "C" {
 double sin(double);
@@ -143,17 +143,17 @@ public:
     Mtx44f trans;
     clEnemyHitPostureInterface *cur;
     clEnemyHitPostureInterface *actions[11];
-    SteerPtr<clEnemyHitNormal> a0;
-    SteerPtr<clEnemyHitSmall> a1;
-    SteerPtr<clEnemyHitMedium> a2;
-    SteerPtr<clEnemyHitLarge> a3;
-    SteerPtr<clEnemyHitFuttobi> a4;
-    SteerPtr<clEnemyHitGaraga> a5;
-    SteerPtr<clEnemyHitPress> a6;
-    SteerPtr<clEnemyHitAir> a7;
-    SteerPtr<clEnemyHitSlip> a8;
-    SteerPtr<clEnemyHitTornado> a9;
-    SteerPtr<clEnemyHitJump> a10;
+    std::auto_ptr<clEnemyHitNormal> a0;
+    std::auto_ptr<clEnemyHitSmall> a1;
+    std::auto_ptr<clEnemyHitMedium> a2;
+    std::auto_ptr<clEnemyHitLarge> a3;
+    std::auto_ptr<clEnemyHitFuttobi> a4;
+    std::auto_ptr<clEnemyHitGaraga> a5;
+    std::auto_ptr<clEnemyHitPress> a6;
+    std::auto_ptr<clEnemyHitAir> a7;
+    std::auto_ptr<clEnemyHitSlip> a8;
+    std::auto_ptr<clEnemyHitTornado> a9;
+    std::auto_ptr<clEnemyHitJump> a10;
 };
 
 #endif /* GAME_TYPES_STEERMGR_H */

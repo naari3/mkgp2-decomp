@@ -117,3 +117,10 @@ include/game/auto_ONKARTHIT_block.h	include/game/car.h
   clGameBattle.cpp include "game/car.h" instead of
   "game/auto_ONKARTHIT_block.h" (and a comment names car.cpp); a port hunk
   on that line needs its context adjusted.
+- GameIds enums (12-23, lane 3): ThinkBoxCreate.cpp, clCSScenePlayDemo.cpp,
+  clFlow.cpp, clFlowItem.cpp, clFlowTitle_PollEntry.cpp and
+  objview/Item_MameBlock.c compare g_gameMode / g_ccClass / g_cupId /
+  g_characterId with GAMEMODE_/CCCLASS_/CUP_/CHARA_ names instead of numbers
+  and include "game/GameIds.h" after their first #include; a port hunk on
+  those lines needs its context adjusted. clFlow.cpp also passes
+  BGM_SYS_SLT to its clStream/ClSound calls instead of 1.

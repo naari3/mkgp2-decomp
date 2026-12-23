@@ -1,4 +1,5 @@
 #include "game/types/clInputInterface.h"
+#include "game/GameIds.h"
 typedef clInputInterface InputPlayer;
 
 extern "C" unsigned char CreditMgr_TryConfirmPlay(int);
@@ -41,7 +42,7 @@ int clFlowTitle::PollEntry() {
     if (confirmed) {
         g_playConfirmed = 1;
         if (player->IsHeld(0x400) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
-            g_gameMode = 0;
+            g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);
             this->next = 9;
         } else {

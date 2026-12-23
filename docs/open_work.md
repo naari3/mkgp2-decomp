@@ -320,6 +320,16 @@ used to force an order.
   objects (`..._rodata_80312E40`, `..._rodata_80312E9C`) hold three
   strings each that no code reads (dropped code), so they stay data, and
   with them the two strings in front.
+- **Gotos below 0x80140000 that stay** (readability pass, 12-23; the
+  goto form is the one that matches): WarpDashMgr's zone search (a
+  `zone = -1; ... break;` loop changes code), CoinSystem_Init's error exit
+  and its byte-offset row walk (a `CoinRowAt(offset)` inline changes code),
+  Terrain_WallEdgeTest's `goto tested` (an inline helper per triangle
+  returning 1 changes code; the shape still looks like an inlined
+  function, so its exact form is open), clMnCardT01's `goto purchase`
+  (the block moved under its `if` with a `return` changes code),
+  csAnim/Cull_SphereInFrustum (loop escapes, natural), DVDLoad (error
+  path). SuikaBallObj's goto went away (an `if` around the block).
 
 ## Local structs that copy a shared type (lane 2, 12-23)
 

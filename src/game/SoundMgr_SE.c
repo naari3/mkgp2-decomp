@@ -55,7 +55,6 @@ extern CameraView g_drawEffectCamera;
 extern void SoundMgr_PlaySE(u32 se);
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3(out, m, &in); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-extern void WeatherSystem_CountDuckLoopBF(int);
 extern void SoundMgr_SetVolume(u32 se, int volume);
 extern void SoundMgr_SetPan(u32 se, int pan);
 extern void SoundMgr_SetSurround(u32 se, int pan);

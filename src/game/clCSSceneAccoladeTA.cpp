@@ -24,6 +24,7 @@
  * is emitted after them as in the target.
  */
 #include "game/ItemDisplay.h"
+#include "game/GameIds.h"
 #include <vector>
 /* The panel as the class it is: std::vector lists, owning sprite slots and
  * the inline functions of game/ChoicePanelInline.h. */
@@ -160,7 +161,7 @@ void clCSSceneAccoladeTA::DrawResult(float alpha) {
                     (const char *)(GetTextureByIdAndLang(0x40, -1)));
         Draw2D_TimeRGBA(1, 0, *vx, s_rowY[1], 1.0f, 1.0f, 1.0f, alpha, best);
     }
-    if (g_ccClass != 0) {
+    if (g_ccClass != CCCLASS_50) {
         Saturate_Double((x10 - 125.0f) / 25.0f, 0.0f, 1.0f);
         if (rank == 0) {
             if (isJapanese() == 1) {

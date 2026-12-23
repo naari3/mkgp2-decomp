@@ -1,5 +1,6 @@
 /* Triforce pseudo-random seed setter. */
 #include <dolphin.h>
+#include "triforce/random.h"
 
 extern u32 g_amRandSeed;
 

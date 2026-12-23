@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/DrawEffect.h"
@@ -273,8 +274,8 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     case 1:
         break;
     }
-    maxv = g_ccClass == 0 ? 1.0f : 2.0f;
-    accel = g_ccClass == 0 ? 17.0f : 22.0f;
+    maxv = g_ccClass == CCCLASS_50 ? 1.0f : 2.0f;
+    accel = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, accel, maxv);
     Item_DecayVelocityScalar(self, 2.0f);
     state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0, Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);

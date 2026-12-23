@@ -74,14 +74,13 @@ void * g_printGlyphs[64] = { 0, (void *)&g_printGlyph01, (void *)&g_printGlyph02
 
 char *Sci2Card_GetReceiptStringEntry(int index)
 {
-return (*(char (*)[24][0xD])&g_sci2CardReceiptStrings)[index];
+    return (*(char(*)[24][0xD]) & g_sci2CardReceiptStrings)[index];
 }
 void *CardPrintJob_GetFontPagePayload(int page)
 {
-page++;
-if (page >= 0x3F) {
-return 0;
+    page++;
+    if (page >= 0x3F) {
+        return 0;
+    }
+    return g_printGlyphs[page];
 }
-return g_printGlyphs[page];
-}
-

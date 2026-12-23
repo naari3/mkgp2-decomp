@@ -6192,6 +6192,42 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   `int offset = 4; ... if (!reverse) offset = 0;`), clFlowCourse::Update
   (over a thousand lines move without its pragma).
 
+## SteerPtr was MSL's auto_ptr (12-23)
+
+The stand-in template in game/SteerPtr.h (`p`, a destructor that deletes,
+`get`, `reset`) is `std::auto_ptr` from `<memory>`: with the real template
+clEnemyHitPosture.cpp gives the same eleven 0x90-byte destructors in the
+same place of .text (under -sym on they belong to `<memory>`'s section,
+between this file's and `<deque>`'s functions, as the stand-in header's
+did). Every unit that parses SteerMgr.h has to be an MSL unit;
+ThinkBoxCreate.cpp became one with no other change.
+
+The time attack ranking panel was the same case: MenuNodeVector.h's
+PtrVector, ScopedPtr and exception classes are `std::vector<T *>` (the
+`__vector_pod<unsigned long>` specialisation: `at` 0xD0 bytes, `insert` 0x478),
+`std::auto_ptr` and `<stdexcept>`. With the real headers
+clCSPartsTARanking.cpp emits the same four out-of-line functions after its
+own (~auto_ptr 0x98, ~vector 0x64, at, ~out_of_range 0x90); the other weak
+copies (insert, ~length_error, the string's reference count) are dropped at
+link time as in clCSSceneAccoladeTA.cpp, whose key list was the model for
+the renames. A unit that declared `memcpy` itself has to include
+`<string.h>` instead once it is an MSL unit (the port has no `<cstring>` or
+`<stdexcept>` shim, and `<vector>` brings the exception classes anyway).
+
+clPlaneHitManager.cpp holds the linked copies of the vector's `insert`
+(0x478 bytes) and `reserve` (0x198), until now hand-written in
+game/FacePtrVec.h as PtrVec_InsertFill and PtrVec_Reserve. With
+`std::vector<SpecialFaceNative *>` the real templates give both, and two
+devices fall away: the destructor's `opt_strength_reduction off` (the loop
+is `for (int i = 0; i < faces.size(); i++) delete faces[i];`, an int counter
+against size(); with `unsigned int` two registers swap) and Vec3c's
+out-of-line constructor. Under -sym on the unit's own section is followed by
+one that holds the inline Vec3c() and the vector's implicit destructor, then
+`<vector>`'s section (insert, reserve), then teSingleton.h's: the target's
+order 0x8007C5DC, C5E0, C644, CABC, CC54. When a hand-written container
+helper has the size of an MSL member (0x478, 0x198, 0xD0 for `at`), try the
+real header first.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7735,6 +7771,19 @@ with `--write`, moves a key to the unit's unnamed @M at that address. On 12-23
 it moved about 300 keys over 50 units; repeat build + check until nothing is
 fixable, then run extab_renumber on the changed units. Do not move a key
 whose name is already at its address: a .sdata2 literal can change size.
+
+Merged units keep each piece's own prototypes: CardCreate_Page declared
+DrawText 33 times. `python3 -I tools/repeat_decls.py FILE...` drops a later
+file-scope prototype that repeats an earlier one (same return and parameter
+types; names, `void`, `extern "C"` ignored; #if blocks left alone). On 12-23
+it took about 300 lines out of 35 units below 0x80140000 with the dol
+unchanged. Build, check the sha and run host_check after it.
+`python3 -I tools/reindent_flat.py FILE` clang-formats only the function and
+struct bodies that were pasted flush left (ColumnLimit 0, includes not
+sorted, the file's own function brace style); run it until it prints
+"none". It changes no code, but a file with a PC port patch then fails that
+patch's hunks, so leave patched files alone (CardCreate_Page, KartItem and
+Sci2Card_BuildRetryReceiptLine were done on 12-23).
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 

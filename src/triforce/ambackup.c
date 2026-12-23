@@ -1,4 +1,5 @@
 #include <triforce/ambackup_private.h>
+#include "triforce/ambackup.h"
 
 s32 BackupWriteBytes(s32 chan, u32 mode, u8* bufIn, u32 addrIn, u32 lenIn) {
     u8* buf = bufIn;

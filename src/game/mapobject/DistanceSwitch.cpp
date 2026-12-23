@@ -2,6 +2,7 @@
  * distance (SwitchList). A unit of its own: the clModel code after it
  * (mapobject.cpp) reaches its .rodata from its own section start. */
 #include "game/mapobject/mapobject.h"
+#include "game/GameIds.h"
 
 #include "game/types/SwitchList.h"
 extern "C" {
@@ -56,10 +57,10 @@ SwitchList::SwitchList(void *root) {
         head=0;
         if (!root) return;
         switch (g_cupId) {
-        case 2:
-        case 3:
+        case CUP_DK:
+        case CUP_WC:
             break;
-        case 1:
+        case CUP_MR:
             if (g_longRoundFlag==1) {
                 AppendSwitchPair(this, ResolveJointByName(root,"MR_highway_jungle_low_joint"),
                                  ResolveJointByName(root,"MR_highway_jungle_hi_joint"));

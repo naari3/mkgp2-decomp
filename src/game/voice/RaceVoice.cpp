@@ -13,6 +13,7 @@ static float g_goalFanfareTriggerLines[512] = { 1768.47f, 537.839f, 910.367f, 45
 static float g_voiceGoalTriggerLines[384] = { 1768.47f, 537.839f, 910.367f, 450.83f, 2327.661f, -1688.69f, 1387.028f, -1583.92f, 1768.47f, 537.839f, 910.367f, 450.83f, 2004.455f, -3602.7f, 2018.97f, -4468.24f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -2499.69f, -1578.18f, -1970.73f, -2267.08f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, 579.1944f, 267.1786f, 1246.058f, 692.1575f, -614.953f, -3039.62f, 174.8001f, -3069.16f, -1718.41f, 937.3354f, -1715.02f, -283.698f, -372.723f, -5426.9f, -1293.21f, -4873.8f, 8439.728f, -6645.35f, 9035.791f, -5961.93f, -3173.68f, -1498.61f, -2889.98f, -415.478f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 232.5584f, 2564.441f, 467.9417f, 1890.747f, -40.7037f, -2174.74f, -566.872f, -2074.58f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, 3552.608f, -325.969f, 4304.057f, -314.441f, 2888.041f, -317.068f, 3629.11f, -323.818f, -1394.63f, -18747.8f, -1958.05f, -19267.4f, -926.751f, -7806.82f, -1506.46f, -7715.82f, -3079.45f, -8685.95f, -2619.22f, -9267.82f, -411.811f, -8151.07f, 435.6408f, -8133.84f, 2313.279f, -506.541f, 2089.377f, -1168.07f, 2465.689f, -8110.1f, 2437.364f, -7412.06f, 495.9469f, 371.7117f, 771.0945f, -561.351f, 3447.454f, -5925.11f, 2267.49f, -5963.47f, 2289.338f, -278.388f, 1357.019f, -439.24f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1477.977f, -1086.33f, 1569.586f, -225.64f, 2039.702f, -3493.85f, 2901.47f, -3575.89f, 1307.852f, -167.173f, 642.7135f, -160.669f, 1307.852f, -167.173f, 642.7135f, -160.669f, 81.02992f, 212.7279f, 325.296f, -183.095f, -3424.34f, -1965.88f, -3122.19f, -2780.18f, 422.1387f, -586.08f, 1156.084f, -293.059f, -442.132f, -4376.9f, -143.52f, -5104.31f, 4146.43f, -2725.37f, 3120.056f, -2971.09f, -442.132f, -4376.9f, -143.52f, -5104.31f, -3382.3f, 1047.152f, -3328.33f, -197.575f, -507.264f, -6700.62f, -1518.9f, -6342.8f, 7893.967f, -5246.43f, 8799.753f, -5160.63f, -5191.15f, -888.452f, -4037.15f, -508.203f, 1453.551f, 1651.29f, 2121.119f, 1898.849f, 595.993f, -2113.38f, 578.8952f, -1400.16f, 1696.317f, 3138.992f, 1898.459f, 2522.139f, 595.993f, -2113.38f, 578.8952f, -1400.16f, -4251.7f, 5244.699f, -4236.56f, 5916.27f, -5109.94f, -1661.52f, -5115.71f, -2404.49f, -5108.88f, 3315.92f, -5090.44f, 2727.839f, -4198.52f, -16.0238f, -4218.51f, -737.213f, -2283.92f, -18182.8f, -2666.08f, -18844.9f, -1423.65f, -10693.5f, -2111.94f, -10358.0f, -4149.32f, -9338.81f, -3734.09f, -9933.46f, -311.693f, -9998.22f, 528.7855f, -10093.0f, 3436.173f, -854.175f, 3213.157f, -1516.43f, 3971.32f, -8053.58f, 3794.392f, -7383.35f, 2745.075f, 122.4011f, 2436.26f, -817.229f, 3552.8f, -5435.13f, 2463.34f, -4980.31f, 2287.087f, -878.025f, 1340.654f, -872.309f, 1768.47f, 537.839f, 910.367f, 450.83f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 2579.75f, -1945.77f, 2842.67f, -1939.67f, 1361.465f, -1259.66f, 707.6033f, -1133.38f, 1310.126f, 681.0945f, 645.4159f, 656.3568f, -959.082f, -915.382f, -1142.53f, -456.645f, -4028.9f, -2309.89f, -4848.1f, -2601.32f, 878.6921f, -1208.36f, 1668.684f, -1202.45f, -1178.01f, -3631.78f, -613.541f, -4185.75f, 3112.141f, -1494.67f, 2122.698f, -1837.4f, -1178.01f, -3631.78f, -613.541f, -4185.75f, -5191.15f, -888.452f, -4037.15f, -508.203f, -2012.26f, -7718.03f, -1911.64f, -6662.13f, 7518.811f, -4332.61f, 8365.833f, -3857.38f, -3382.3f, 1047.152f, -3328.33f, -197.575f, 1454.335f, 925.94f, 1945.066f, 408.1282f, 2237.439f, -1122.5f, 1524.218f, -1105.68f, 3132.154f, 1820.31f, 2401.135f, 2248.334f, 582.4063f, -4297.33f, 1156.203f, -3674.28f, -3507.08f, 5742.808f, -4236.56f, 5916.27f, -5090.24f, -1038.67f, -5110.89f, -1788.98f, -4784.94f, 2519.878f, -4486.33f, 2022.656f, -4164.36f, 574.0964f, -4192.53f, 93.8864f, -2553.5f, -18130.8f, -3273.32f, -1.822e+04f, -2565.48f, -12370.9f, -3097.81f, -1.182e+04f, -5645.01f, -10269.5f, -5260.8f, -10898.3f, -265.719f, -12541.3f, -710.87f, -12282.9f, 4494.828f, -1304.81f, 4077.423f, -1862.79f, 5071.05f, -6115.7f, 4389.039f, -6132.64f, 5103.855f, -930.745f, 4275.844f, -1468.29f, 3849.692f, -4468.14f, 2717.474f, -4133.68f };
 static float g_voiceGoalLines[128] = { -201.18f, -213.533f, 183.614f, -230.03398f, 153.282f, 1636.7032f, -284.2171f, 1636.4587f, -201.18f, -213.533f, 183.614f, -230.03398f, 153.282f, 1636.7032f, -284.2171f, 1636.4587f, -260.498f, -1407.86f, 322.4785f, -1417.255f, 1083.0388f, 721.842f, 588.741f, 670.6726f, -1779.859f, -1278.534f, -1478.817f, -1522.087f, 234.432f, 1257.713f, -265.4083f, 1283.768f, -185.34f, -3026.755f, 249.0038f, -3029.839f, -409.3689f, 1324.764f, 16.5604f, 1348.2292f, -185.34f, -3026.755f, 249.0038f, -3029.839f, -409.3689f, 1324.764f, 16.5604f, 1348.2292f, -45.821f, -3568.114f, -643.736f, -3793.785f, -1006.581f, -164.576f, -992.863f, 222.0674f, -2587.469f, -2887.962f, -2846.327f, -2383.6433f, 9641.412f, -6800.125f, 10143.142f, -6793.339f, -950.045f, -528.08f, -1393.861f, -519.7816f, 365.9475f, 1892.796f, 370.2835f, 2354.19f, -950.045f, -528.08f, -1393.861f, -519.7816f, -868.1425f, 1847.723f, -1145.4685f, 2264.767f, 5277.651f, -2485.5781f, 4683.555f, -2458.715f, 5328.101f, 1951.339f, 4731.27f, 1907.893f, 5277.651f, -2485.5781f, 4683.555f, -2458.715f, 5328.101f, 1951.339f, 4731.27f, 1907.893f, -1013.743f, -5897.129f, -594.02f, -6077.016f, -1207.396f, -604.267f, -762.916f, -289.1883f, 120.396f, -6000.453f, -302.7211f, -6198.421f, 339.724f, -417.486f, -93.6626f, -75.2166f, 429.451f, -6503.396f, 783.341f, -6505.9976f, 1903.332f, -1033.349f, 2066.085f, -646.1079f, 429.451f, -6503.396f, 783.341f, -6505.9976f, 3121.5415f, -933.835f, 3228.275f, -577.0184f };
 #include "game/os_time.h"
+#include "game/GameIds.h"
 #include "game/types/clCarObject.h"
 #include "game/clstream/ClStream.h"
 #include "game/types/VoiceItemMap.h"
@@ -1014,7 +1015,7 @@ short *normal = g_characterVoices;
 short *special = g_characterModeVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -1187,7 +1188,7 @@ short *normal = g_charGoalVoices;
 short *special = g_charGoalModeVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -1199,7 +1200,7 @@ short *normal = g_characterVoices;
 short *special = g_characterModeVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -1295,7 +1296,7 @@ g_raceEntryArray[g_goalFanfarePlayerIndex].id), -2, 0, 1);
 if (g_voiceTickCounter % 3 == 0) VoiceQueue_Push(0x23B, -2, 0, 1);
 else if (g_voiceTickCounter % 3 == 1) VoiceQueue_Push(0x23C, -2, 0, 1);
 else VoiceQueue_Push(0x23D, -2, 0, 1);
-} else if (g_gameMode != 2) {
+} else if (g_gameMode != GAMEMODE_VS) {
 comparison = Race_CompareKartProgress(g_raceRankingPathObject,
 Goal_Participant(g_lastPlayerIndexCrossingCheckpoint),
 Goal_ParticipantOffset(playerOffset));
@@ -1335,7 +1336,7 @@ short *normal = g_charGoalVoices;
 short *special = g_charGoalModeVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -1425,7 +1426,7 @@ break;
 }
 }
 next = g_raceEntryArray[g_goalFanfarePlayerIndex].player + 1;
-if (g_gameMode == 0) {
+if (g_gameMode == GAMEMODE_GP) {
 if (next > 4) next = -1;
 } else if (next > 6) next = -1;
 distance = 0;
@@ -1473,7 +1474,7 @@ short *normal = g_characterVoices;
 short *special = g_characterModeVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -1729,7 +1730,7 @@ entry = &g_raceEntryArray[i];
 pushed = 0;
 if (entry->participant) {
 cond = 0;
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (entry->player >= 2 && entry->hits >= 2) cond = 1;
 } else {
 if (entry->player >= 3 && entry->hits >= 2) cond = 1;
@@ -1751,7 +1752,7 @@ return;
 }
 }
 }
-if (g_gameMode == 0) {
+if (g_gameMode == GAMEMODE_GP) {
 void *item = RaceVoice_Item(g_taMinLapPlayerIndex);
 if (item != 0 && CarObject_GetDrift(item, &timer)) {
 if (!g_voiceBoostCallPlayed && timer >= 3.0f &&
@@ -2070,7 +2071,7 @@ short voice = 0x43;
 short *normal = g_characterVoices;
 short *special = g_characterModeVoices;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -2247,7 +2248,7 @@ RaceEntry *other;
 MidRaceTrigger *trigger;
 if (g_voiceMidRaceIndex < 2 && g_currentVoiceSubId == -1 && IsRaceStarted() &&
 g_lastPlayerIndexCrossingCheckpoint != -1 && g_voiceMidRaceCheckpoint != -1) {
-if (g_gameMode == 0) {
+if (g_gameMode == GAMEMODE_GP) {
 trigger = &g_voiceMidRaceTriggers[g_voiceMidRaceCheckpoint][g_voiceMidRaceIndex];
 if (trigger->lapsLeft == g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].lapsLeft &&
 (!trigger->useLine || RaceVoice_EntryCrossedSegment_p14((g_voiceMidRaceLines + ((g_cupId - 1) * 8 + g_longRoundFlag * 4)) , &g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint]))) {
@@ -2564,7 +2565,7 @@ static inline short SelectCharacter(int character) {
 short *table = g_characterVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) voice = table[character];
+if (g_gameMode == GAMEMODE_VS) voice = table[character];
 else voice = table[character];
 }
 return voice;
@@ -2577,7 +2578,7 @@ int i;
 int gap;
 RaceEntry *entry;
 if (!g_voiceFinalLapPlayed && g_currentVoiceSubId == -1 && IsRaceStarted() && g_voiceFinalLapCheckpoint != -1) {
-if (g_gameMode == 0) {
+if (g_gameMode == GAMEMODE_GP) {
 if (g_voiceFinalLapCheckpoint == g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].lapsLeft) {
 RaceVoice_PushDirect((0x19B), 4, 0) ;
 RaceVoice_PushDirect((SelectCharacter(g_raceEntryArray[g_taMinLapPlayerIndex].character)), 4, 0) ;
@@ -2695,7 +2696,7 @@ short *normal = g_characterVoices;
 short *special = g_characterModeVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -2707,7 +2708,7 @@ void RaceVoice_TickFirstLapCall(void) {
 int count;
 int i;
 if (!g_voiceFirstLapCallDone && IsRaceStarted()) {
-if (g_gameMode == 0) {
+if (g_gameMode == GAMEMODE_GP) {
 if (RaceVoice_EntryCrossedSegment_p16(GetGoalLine() , &g_raceEntryArray[g_taMinLapPlayerIndex])) {
 if (!g_raceEntryArray[g_taMinLapPlayerIndex].silent) {
 switch (g_voiceTickCounter % 3) {
@@ -2767,7 +2768,7 @@ if (!IsRaceStarted()) {
 g_voiceOpeningTime = now;
 } else {
 if ((float)(OSTicksToMilliseconds(now - g_voiceOpeningTime)) / 1000.0f < 1.0f) return;
-if (g_gameMode == 0) {
+if (g_gameMode == GAMEMODE_GP) {
 if (g_raceEntryArray[g_taMinLapPlayerIndex].item->GetBoostLevel() == 4) {
 SpriteVoice_Push(SelectCharacter(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
 switch (g_voiceTickCounter % 3) {
@@ -2788,7 +2789,7 @@ default: SpriteVoice_Push(0x195, 0, 0, 0); break;
 }
 g_voiceOpeningCallDone = 1;
 }
-} else if (g_gameMode == 2) {
+} else if (g_gameMode == GAMEMODE_VS) {
 count = 0;
 finished = 0;
 for (i = 0; i < 8; i++) {
@@ -2878,7 +2879,7 @@ short voice = 0x43;
 short *normal = g_characterVoices;
 short *special = g_characterModeVoices;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -2982,7 +2983,7 @@ short *normal = g_characterVoices;
 short *special = g_characterModeVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -3189,7 +3190,7 @@ short *normal = g_charRaceStartVoiceTable;
 short *special = g_charRaceStartModeVoices;
 short voice = 0x43;
 if (character > -1 && character < 13) {
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 if (id >= 0 && id <= 3) voice = special[character + id * 13];
 else voice = normal[character];
 } else voice = normal[character];
@@ -3376,7 +3377,7 @@ extern void RaceVoice_PushCourseIntro(void);
 void VoiceIntro_PushRaceStart(void) {
 int cup;
 int longRound;
-if (g_gameMode == 2 && SyncSlot_GetHostSend() == 0) {
+if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) {
 return;
 }
 cup = g_cupId;
@@ -3385,10 +3386,10 @@ SpriteVoice_Push(0x280, -1, 0, 0);
 SpriteVoice_Push(0x189, -1, 0, 0);
 SpriteVoice_Push(0x280, -1, 0, 0);
 SpriteVoice_Push(longRound + (cup - 1) * 2, -1, 0, 1);
-if (g_gameMode == 0) {
+if (g_gameMode == GAMEMODE_GP) {
 VoiceIntro_PushForRaceMode();
 }
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 RaceVoice_PushCourseIntro();
 }
 }
@@ -3412,7 +3413,7 @@ short Voice_LookupCharacterLine(int course, int kart, short variant) {
         perKart = (short *)g_charGoalModeVoices;
     }
     if (course > -1 && course < 13) {
-        if (g_gameMode == 2) {
+        if (g_gameMode == GAMEMODE_VS) {
             if (kart >= 0 && kart <= 3) {
                 result = perKart[kart * 13 + course];
             } else {
@@ -3659,7 +3660,7 @@ return 0;
 }
 g_raceEntryArray[kart->raceSlot].state = 5;
 g_raceEntryArray[kart->raceSlot].driver = target;
-if (g_gameMode == 2 && SyncSlot_GetHostSend() == 0) return 1;
+if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) return 1;
 if (g_goalFanfareTriggered) return 1;
 if (target->itemBus->mask & 0x0080000000000000ULL) {
 g_bgmStateId = 0;
@@ -3804,7 +3805,7 @@ voice=RemapItemVoice(item);
 g_raceEntryArray[target->raceSlot].state=3;
 g_raceEntryArray[kart->raceSlot].state=2;
 g_raceEntryArray[kart->raceSlot].driver=(KartDriver *)target;
-if (g_gameMode==2 && !SyncSlot_GetHostSend()) return 1;
+if (g_gameMode==GAMEMODE_VS && !SyncSlot_GetHostSend()) return 1;
 if (g_goalFanfareTriggered) return 1;
 if ((int)g_bgmStateId==7 && g_itemCallAttacker==kart->raceSlot && g_itemCallTarget==target->raceSlot) {
 VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(7),1,1) ;
@@ -3949,7 +3950,7 @@ if (!g_voiceSystemInitDone) return 0;
 if (kart == 0) return 0;
 entryIndex = kart->raceSlot;
 g_raceEntryArray[entryIndex].state = 1;
-if (g_gameMode == 2 && SyncSlot_GetHostSend() == 0) return 1;
+if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) return 1;
 if (g_goalFanfareTriggered) return 1;
 if ((int)g_bgmStateId == 0x6E && g_itemCallTargetPlayer == -1 && g_itemCallTauntPlayed == 0) {
 if (entryIndex == g_itemCallAttacker) {
@@ -4168,7 +4169,7 @@ now = OSGetTime();
 g_raceEventStartTime = now;
 now = OSGetTime();
 g_lastRaceEventVoiceTime = now;
-if (g_gameMode == 2 && SyncSlot_GetHostSend() == 0) return 1;
+if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) return 1;
 player = g_raceEntryArray[kart].player;
 switch (player) {
 case 0:
@@ -4311,7 +4312,7 @@ else if (item == 0x8F) g_raceEntryArray[kart].rank = 3;
 else if (item == 0x89) g_raceEntryArray[kart].rank = 3;
 else g_raceEntryArray[kart].rank = 5;
 if (item == 0x99) RaceVoice_OnItem99Use(kart);
-if (g_gameMode == 2 && SyncSlot_GetHostSend() == 0) return 1;
+if (g_gameMode == GAMEMODE_VS && SyncSlot_GetHostSend() == 0) return 1;
 if (g_goalFanfareTriggered) return 1;
 if ((signed char)g_bgmStateId != 0) return 1;
 if (!RaceVoice_CanQueue(11)) return 1;
@@ -4670,7 +4671,7 @@ RaceEntry *array;
 if (g_voiceQueueMuted) return 1;
 array = g_raceEntryArray;
 if (!array[g_goalFanfarePlayerIndex].kart->goalReached) {
-if (g_gameMode == 2 && TickPlayerRank(&array[g_goalFanfarePlayerIndex]) != 0) {
+if (g_gameMode == GAMEMODE_VS && TickPlayerRank(&array[g_goalFanfarePlayerIndex]) != 0) {
 if (TickFindLeader(entries)->kart->goalReached) {
 g_voiceQueueMuted = 1;
 g_goalFanfareStartTime = OSGetTime();
@@ -4733,7 +4734,7 @@ g_lastPlayerIndexCrossingCheckpoint = i;
 }
 }
 }
-if (g_gameMode == 2 && g_currentVoiceSubId == -1) g_taMinLapPlayerIndex = minIndex;
+if (g_gameMode == GAMEMODE_VS && g_currentVoiceSubId == -1) g_taMinLapPlayerIndex = minIndex;
 if (g_raceRankingPathObject) {
 for (i = 0, entry = entries; i < 8; entry++, i++) {
 if (entry->id != -1 && TickPlayerRank(entry) != 0) {
@@ -4796,7 +4797,7 @@ entry->rival = 0;
 entry->announced = 0;
 }
 }
-}if (g_gameMode == 2) {
+}if (g_gameMode == GAMEMODE_VS) {
 unsigned char ready = 0;
 if (g_currentTAVoiceId != -1) {
 if (g_voicePlayCountTable[g_currentTAVoiceId].length < (float)(OSTicksToMilliseconds(OSGetTime() - g_voiceStreamTime)) / 1000.0f) ready = 1;

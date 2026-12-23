@@ -1,4 +1,5 @@
 #include <triforce/amjvs_internal.h>
+#include "triforce/amjvs.h"
 
 JvsMgr g_amJvs;
 /* MWCC emits small data in reverse order of definition. */

@@ -1,6 +1,10 @@
 /* Triforce system manager: brings up backup data, JVS, coin and the media
  * board, then runs the board link state machine once per frame. */
 #include <dolphin.h>
+#include "triforce/amexi.h"
+#include "triforce/jvsio_access.h"
+#include "triforce/amsock.h"
+#include "triforce/amnet.h"
 #include <string.h>
 
 #include "triforce/net_packet.h"
@@ -95,8 +99,6 @@ typedef struct AmBackupDesc {
 } AmBackupDesc;
 
 
-extern s32 exi_disconnect(s32 chan);
-extern s32 exi_connect2(s32 chan, s32 dev);
 extern s32 BackupWriteSlot0(s32 a, AmBackup* bk);
 extern u32 BackupRead(s32 a, AmBackup* bk);
 extern void AmBackup_Shutdown(void);
@@ -111,28 +113,6 @@ extern void AmCoin_ApplyConfigBytes(void* p, u32 cfg);
 extern void AmJvs_SetBaseOutput(void* p);
 extern void AmJvs_Shutdown(void);
 extern s32 AmJvs_Init(void);
-extern void Net_SendChannel(u8 ch);
-extern void Net_HandleIrq(u8 ch);
-extern s32 Net_WaitIrq(u8* ch);
-extern s32 NetChan_Free(u8 id);
-extern void Net_SetCallback(u32 idx, void* cb);
-extern void Net_SetSendHook(s32 (*cb)(u8));
-extern void Net_SetIrqHook(s32 (*cb)(u8));
-extern void Net_SetBase(u32 idx, u32 val);
-extern u8 Net_GetCoinSlotCount(void);
-extern s32 Net_SetupDevice(u8 id, void* arg);
-extern void Net_ResetDevice(u8 id);
-extern u8 Net_AddDevice(u8 id);
-extern u8 Net_DetectMediaBoard(void);
-extern void Net_Shutdown(void);
-extern s32 Net_Init(s32 a);
-extern s32 NetSys_GetNetSerial(char* out);
-extern s32 NetSys_GetMediaSerial(char* out);
-extern s32 NetSys_GetNetVersion(u16* a, u16* b);
-extern s32 NetSys_GetMediaVersion(u16* a, u16* b);
-extern s32 NetSys_PollIpReply(u8 id, u32* out);
-extern u8 NetSys_RequestIp(s32 mask, u32 a0);
-extern u8* Jvs_GetTxResultPtr(void);
 
 extern AmThread g_amSendThread;
 extern AmThread g_amIrqThread;
@@ -245,7 +225,7 @@ s32 AmSys_Update(void) {
         AmSys_LoadFirmware(g_amSys.mbId);
     case 2:
         firm = &g_amSys.firm;
-        if (Net_SetupDevice(g_amSys.mbId, &firm->size) != 0) {
+        if (Net_SetupDevice(g_amSys.mbId, (struct NetBlob *)&firm->size) != 0) {
             break;
         }
         g_amSys.numCoin = Net_GetCoinSlotCount();

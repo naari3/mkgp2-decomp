@@ -823,10 +823,11 @@ Changed, all byte-identical under MWCC:
   `ZoneObjectRow x[] = { { kind, variant, slot, filename, jointName }, ... }`
   (`signed char kind, variant; short slot;`). The two objects that hold both
   ZoneObject lists and the CourseZone tables that point at them
-  (`lbl_803F63F0`, `lbl_803F6FE8`) stay `void *` arrays with the header word
-  written as `(void *)TEXT_WORD(kind, variant, 0xFF, 0xFF)`; the terminator
-  word stays `0xFFFFFFFF` and the CourseZone `int` kinds stay plain numbers.
-  All of them are still writable data.
+  (ex `lbl_803F63F0`, `lbl_803F6FE8`) are split (12-23) into the
+  `ZoneObjectRow` lists, the `CourseZoneRow g_courseZones_<cup>_<length>[]`
+  tables (kind, four float corners, list pointer) and
+  `CourseObjectRow g_courseObjects_vs[]`, all in
+  src/game/CourseEnvironment_tables.inc. All of them are still writable data.
 - Shell pile configuration blocks (ex `src/game/autodata/data_8041EEC0.c`):
   now typed `ShellPilePieceDef` / `ShellPileConfig` statics in
   `src/game/ShellPile.c`, read by name, so nothing is word-packed any more.

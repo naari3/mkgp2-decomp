@@ -62,20 +62,17 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 extern ItemObject *ItemObject_SpawnWithAlias(int, int);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern void Item_DecayVelocityScalar(ItemObject *, float);
 extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 #ifdef __MWERKS__
 extern Vec JointByName_GetWorldPosition(void *, const char *);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
-static inline Vec JointByName_GetWorldPosition_ByValue(void *a0, const char *a1) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, a0, a1); return port_ret; }
+static inline Vec JointByName_GetWorldPosition_ByValue(void *holder, const char *name) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, holder, name); return port_ret; }
 #define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
 #endif
-extern void SpriteSlot_Container_Free(ItemObject *);
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 extern void SpriteSlot_TickAnim(void *);
@@ -99,7 +96,7 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.26179934f, 0.26179934f)) {
         item->sprite.animated = 0;
         item->state = ITEM_STATE_DONE;
-        item->step = 0;
+        item->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -119,7 +116,7 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
     if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, item, &work->u14.tether)) {
         item->sprite.animated = 0;
         item->state = ITEM_STATE_DONE;
-        item->step = 0;
+        item->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -139,7 +136,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
         if (item->sprite.alpha < 0.0f) {
             item->sprite.animated = 0;
             item->state = ITEM_STATE_DONE;
-            item->step = 0;
+            item->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -158,10 +155,10 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
     Vec n;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->step++;
         self->subStep = 0;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
@@ -189,7 +186,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 w->launch = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 break;
             }
             break;
@@ -242,7 +239,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 0;
             return;
         case 4:
@@ -251,7 +248,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 5:
@@ -266,12 +263,12 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
                 self->state = ITEM_STATE_REACT;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 self->mode = 4;
                 return;
             }
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 6;
             return;
         }
@@ -293,7 +290,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
                 self->state = ITEM_STATE_REACT;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 self->mode = 9;
                 return;
             }
@@ -328,7 +325,7 @@ void BombItem_Update(ItemObject *item)
         item->hitPriority = 3;
         item->hitState = 0;
         item->state = ITEM_STATE_ACTIVE;
-        item->step = 0;
+        item->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
         BombItem_TickActive(item, (BombWork *)work);
@@ -346,7 +343,7 @@ void BombItem_Update(ItemObject *item)
             }
             item->sprite.animated = 0;
             item->state = ITEM_STATE_DONE;
-            item->step = 0;
+            item->step = ITEM_STEP_SETUP;
             break;
         case 3:
             BombItem_TetherToKart(item, work);
@@ -362,7 +359,7 @@ void BombItem_Update(ItemObject *item)
             }
             item->sprite.animated = 0;
             item->state = ITEM_STATE_DONE;
-            item->step = 0;
+            item->step = ITEM_STEP_SETUP;
             break;
         case 6:
             BombItem_OrbitBack(item, work);

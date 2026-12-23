@@ -27,7 +27,7 @@ void KartImpactRingItem_Update(ItemObject *self)
             w->fx->driver = w->driver;
         }
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE: {
         float m[4][4];
         float m34[3][4];
@@ -51,7 +51,7 @@ void KartImpactRingItem_Update(ItemObject *self)
         }
         if (w->timers[0] == 0) {
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
         }
         break;
     }

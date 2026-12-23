@@ -16,6 +16,7 @@
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
 #include "game/types/clTimerDisp.h"
+#include "game/GameIds.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/ItemDisplay.h"
 #include "game/sprite/Sprite.h"
@@ -263,19 +264,19 @@ static inline int characterId() {
  int id=g_characterId; if(id<0) id=0; if(id>=13) id=0; return id;
 }
 static inline int portraitIndex() {
- if(g_characterId==0)return 0;
- else if(g_characterId==1)return 1;
- else if(g_characterId==8)return 2;
- else if(g_characterId==11)return 3;
- else if(g_characterId==3)return 4;
- else if(g_characterId==7)return 5;
- else if(g_characterId==10)return 6;
- else if(g_characterId==12)return 7;
- else if(g_characterId==9)return 8;
- else if(g_characterId==5)return 9;
- else if(g_characterId==2)return 10;
- else if(g_characterId==6)return 11;
- else if(g_characterId==4)return 12;
+ if(g_characterId==CHARA_MARIO)return 0;
+ else if(g_characterId==CHARA_LUIGI)return 1;
+ else if(g_characterId==CHARA_PACMAN)return 2;
+ else if(g_characterId==CHARA_WALUIGI)return 3;
+ else if(g_characterId==CHARA_PEACH)return 4;
+ else if(g_characterId==CHARA_YOSHI)return 5;
+ else if(g_characterId==CHARA_BLINKY)return 6;
+ else if(g_characterId==CHARA_MAMETCH)return 7;
+ else if(g_characterId==CHARA_MSPACMAN)return 8;
+ else if(g_characterId==CHARA_TOAD)return 9;
+ else if(g_characterId==CHARA_WARIO)return 10;
+ else if(g_characterId==CHARA_DK)return 11;
+ else if(g_characterId==CHARA_BOWSER)return 12;
  else return 0;
 }
 static inline unsigned int MakeCell(unsigned int resource,const float *y) {
@@ -1292,7 +1293,7 @@ int clFlowItem::Update() {
         SpriteHandle_SetCornerAlpha(this->hudSpr[3],
                                     (int)(255.0f * ((float)this->frameCounter / 40.0f)));
         if (this->frameCounter >= 0x28) {
-            if (g_gameMode == 2) {
+            if (g_gameMode == GAMEMODE_VS) {
                 this->nextSceneId = 0x27;
             } else {
                 this->nextSceneId = 0x25;

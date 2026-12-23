@@ -22,14 +22,7 @@ typedef struct TCPListenState {
     /* 0x34 */ unsigned int acceptedAddress;
     /* 0x38 */ unsigned char acceptedTail[8];
 } TCPListenState;
-extern int acClosesocket(int);
-extern int acSocket(int, int, int);
-extern int acSetTimeOuts(int, int, int, int);
-extern int acBind(int, void *, int);
-extern int acListen(int, int);
-extern int acAccept(int, void *, int *);
-extern int acPollResponse(int);
-extern int acReadResponse(int);
+#include "triforce/acsocket.h"
 extern int TCPConn_LogError(int, int, const char *);
 extern void *memset(void *, int, unsigned long);
 #endif

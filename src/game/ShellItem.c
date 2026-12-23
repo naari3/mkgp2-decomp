@@ -76,7 +76,7 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     int code;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
@@ -84,7 +84,7 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 0x1e;
         self->step = (unsigned char)self->step + 1;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -93,7 +93,7 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     if (code != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -102,21 +102,21 @@ static void ShellItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     int code;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
         sub->u14.groundY = 0.0f;
         sub->u18.f = self->scale;
         self->step = (unsigned char)self->step + 1;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     code = Item_AdvanceTetherToJoint13(sub->u18.f, 0.087266445f, 0.087266445f, self, &sub->u14.groundY);
     if (code != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -128,11 +128,11 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
 
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel.x, &sub->anchor.x, (int *)(&sub->timers[0]));
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
-    case 1:
+    case ITEM_STEP_RUN:
         hitVel = sub->anchor;
         Vec3_AddNormalizedXZ(self, &sub->vel.x, (float *)&hitVel);
         if (sub->timers[0] == 0) {
@@ -164,7 +164,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 return;
             }
         }
@@ -187,7 +187,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     Vec pos2;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         pos = self->position;
         ItemObject_GetGroundTypeAt((float *)&pos, &sub->u14.groundY, 0);
         if ((int)(unsigned char)self->mode != 5) {
@@ -200,7 +200,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         }
         self->step = (unsigned char)self->step + 1;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
@@ -208,7 +208,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -254,7 +254,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
     float dist;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (self->kind == 0x49) {
             Item_SpawnGroundExplosionAndFX(self);
             self->scale = 2.0f;
@@ -267,7 +267,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         self->step = (unsigned char)self->step + 1;
         self->subStep = 0;
         /* fallthrough */
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
@@ -301,7 +301,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 sub->child = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&sub->anchor,
@@ -379,7 +379,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 sub->u00.directHit = 0;
             }
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 0;
             return;
         case 3:
@@ -399,7 +399,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 5:
@@ -420,12 +420,12 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 sePos = self->position;
                 SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
                 self->state = ITEM_STATE_REACT;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 self->mode = 4;
                 return;
             }
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 6;
             return;
         }
@@ -436,7 +436,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             Item_BounceOffWall(0.2f, 2.0f, self, (float *)&wallVec, 0xcb, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 7;
             return;
         }
@@ -445,7 +445,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             self->sprite.castShadow = 0;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 9;
             return;
         }
@@ -455,7 +455,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 5;
         return;
     }
@@ -483,7 +483,7 @@ void ShellItem_Update(ItemObject *self)
         self->hitPriority = 2;
         self->hitState = 0;
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         ShellItem_TickActive(self, sub);
