@@ -622,12 +622,13 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
 /* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
 const int g_nokoNokoResultSounds[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
 
-void NokoNokoChallenge_SaveResult(void *param_1, int param_2, unsigned int param_3) {
+void NokoNokoChallenge_SaveResult(void *game, int coins, unsigned int won) {
     int characterId = g_characterId;
     if (IsCardValid() == 1) {
-        param_3 = ((unsigned int)(-param_2 & ~param_2)) >> 31;
+        /* With a card, any coin counts as a win: coins > 0. */
+        won = ((unsigned int)(-coins & ~coins)) >> 31;
     }
-    if ((param_3 & 0xff) == 1) {
+    if ((won & 0xff) == 1) {
         WeatherSystem_OnFinish(1);
         if (g_cupId == 0xe) {
             ClSound_StopGroup(g_characterId + 9);

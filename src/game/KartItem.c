@@ -766,7 +766,7 @@ void KartItem_SetParticipantIndex(KartDriver *obj, int value)
  * Kart rank-slot registration, 0x8003F418..0x8003F518.
  */
 
-int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *name,
+int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, void *name,
                             unsigned char b18, unsigned char b19, int icon, unsigned char b28,
                             float f20, float f24, int index);
 
@@ -843,14 +843,14 @@ void KartItem_TriggerStateAction(KartDriver *item) {
 
 /* The kart's movement side is the KartDriver itself. */
 
-unsigned int KartMovement_CanReceiveItem(KartDriver *km, unsigned char param_2) {
+unsigned int KartMovement_CanReceiveItem(KartDriver *km, unsigned char checkNoItems) {
     int state = km->currentState;
     if (state == -1) return 0;
     if (state == -1) return 0;
     if (state == 0x17) return 0;
     if (state == 0x1c) return 0;
     if (km->refusesItems == 1) return 0;
-    if ((param_2 != 0) && (km->noItems == 1)) return 0;
+    if ((checkNoItems != 0) && (km->noItems == 1)) return 0;
     return 1;
 }
 
