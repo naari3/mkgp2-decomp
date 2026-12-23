@@ -2422,12 +2422,12 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
             obj->homingMarker->SetTarget(0);
             obj->homingMarker->Start();
         } else if (ItemEffectMgr_GetPickedSlot(obj->effectState)->repeat <= 1) {
-            int id = (int)ItemEffectMgr_GetPickedSlot(obj->effectState)->kart;
-            if ((unsigned int)id == 0xFFFFFFFFU) {
+            KartDriver *target = ItemEffectMgr_GetPickedSlot(obj->effectState)->kart;
+            if (target == (KartDriver *)-1) {
                 obj->homingMarker->SetTarget(0);
                 obj->homingMarker->Stop();
             } else {
-                obj->homingMarker->SetTarget((void *)id);
+                obj->homingMarker->SetTarget(target);
                 obj->homingMarker->Start();
             }
         }
