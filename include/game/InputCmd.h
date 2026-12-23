@@ -17,7 +17,6 @@ typedef struct InputCmdSampleView {
 #ifdef __cplusplus
 extern "C"
 #endif
-InputCmdSampleView *InputCmdSampleView_ctor(InputCmdSampleView *self);
 
 /* The input command reader of a kart (cmd.cpp; owned by clCarObject and
  * clCGameKP). */
