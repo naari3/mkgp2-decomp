@@ -52,13 +52,17 @@ extern "C" inline void CoinWait_TickPanelOpen(CoinWait *self) {
 
 /* fakematch (hand): opt_propagation off keeps `dir` a local, so its load is
  * emitted before the panel load (the scheduler keeps block order for the two
- * equal-key loads). natural: no pragma, ChoicePanel_Update(self->panel.p, in->dir, press). */
+ * equal-key loads). natural: no pragma, ChoicePanel_Update(self->panel.p, in->dir, press).
+ * Tried 12-23 without the pragma: same size, the dir and panel loads swapped,
+ * also with dir through an inline getter and the panel through operator->. */
 #pragma push
 #pragma opt_propagation off
 extern "C" inline void CoinWait_TickChoice(CoinWait *self) {
     InputState *in = GetInput();
     InputMgr_GetPlayer(GetInputManager(), 0);
-    /* fakematch: the (unsigned char) cast forces the extrwi truncation. Natural code: bool press = in->held == 1; */
+    /* fakematch: the (unsigned char) cast forces the extrwi truncation (with
+     * the pragma above; without it in->Decided() gives the same code).
+     * Natural code: bool press = in->Decided(); */
     bool press = (unsigned char)(in->held == 1);
     int dir = in->dir;
     ChoicePanel_Update(self->panel.p, dir, press);

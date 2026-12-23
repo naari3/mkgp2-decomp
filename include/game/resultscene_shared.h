@@ -13,6 +13,7 @@
 
 #include "game/resultscene_private.h"
 #include "game/TexMgr.h"
+#include "game/types/BackupData.h"
 #include "game/TextRenderer.h"
 #include "game/types/PlayerData.h"
 #include "game/singleton.h"
@@ -317,7 +318,7 @@ extern const char lbl_806D884C[4];
 
 void ChoicePanel_TickConfirm(ChoicePanel *o) ;
 
-extern unsigned char g_backupData[0x2a];
+extern BackupData g_backupData;
 extern void ChoicePanel_PlaceTexts(ChoicePanel *o);
 
 static inline void PopupSprite_SetPos(Sprite *s, float x, float y) {

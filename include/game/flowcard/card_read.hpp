@@ -74,8 +74,7 @@ extern "C" inline void CardRead_TickCleaning(CardRead *self) {
     }
     InputState *in = GetInput();
     int dir = in->dir;
-    /* fakematch: the (unsigned char) cast forces the extrwi truncation. Natural code: bool press = in->held == 1; */
-    bool press = (unsigned char)(in->held == 1);
+    bool press = in->Decided();
     if (Sci2Card_IsCardInReader() == 1) {
         dir = 0;
         press = 0;

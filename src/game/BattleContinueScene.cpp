@@ -1,3 +1,4 @@
+#include "game/ChoicePanelClass.h"
 #include "game/ChoicePanel.h"
 #include "game/singleton.h"
 #include "game/types/clButtonLamp.h"
@@ -86,7 +87,6 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 void SpritePairOwner_FadeIn(SpritePairOwner *p);
 void SpritePairOwner_FadeOut(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
-void ChoicePanel_Update(ChoicePanel *p, int dir, int b);
 void **PtrVec_At(void *list, int index);
 #include "game/clFloatCntScheduler.h"
 ItemDisplay *ItemDisplay_GetOrCreate(void);
@@ -152,19 +152,7 @@ static inline void SetXY(Sprite *s, float x, float y) {
     s->y = y;
 }
 
-inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
-    ax = x0;
-    ay = y0;
-    bx = x1;
-    by = y1;
-    SetXY((Sprite *)*PtrVec_At(&sprites, 0), ax, ay);
-    SetXY((Sprite *)*PtrVec_At(&sprites, 1), bx, by);
-    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 0), ax + offs[0][0], ay + offs[0][1]);
-    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 1), ax + offs[1][0], ay + offs[1][1]);
-    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 2), bx + offs[2][0], by + offs[2][1]);
-    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 3), bx + offs[3][0], by + offs[3][1]);
-    SetXY(cursor, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
-}
+#include "game/ChoicePanelInline.h"
 
 
 
@@ -223,7 +211,7 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
     SetPcbMode(1);
     CreditMgr_SetActiveSlot(0);
     if (detail) {
-        ChoicePanel_dtor(detail, 1);
+        delete detail;
         detail = 0;
     }
     if (waiter) {

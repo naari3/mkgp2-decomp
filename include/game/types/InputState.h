@@ -15,6 +15,12 @@ typedef struct InputState {
     int held;              /* 0x18: button code, 1 = decide (FlowCardCheck also tests 3) */
     int edge;              /* 0x1C */
     int words20[2];        /* 0x20 */
+#ifdef __cplusplus
+    /* The decide button is down. ASSUMED name; the byte result is seen: the
+     * flow screens truncate the comparison before they keep it in a bool
+     * (clFlowEntry, clFlowEntryBT, clFlowCard's card and coin states). */
+    unsigned char Decided() { return held == 1; }
+#endif
 } InputState;
 
 #endif /* GAME_TYPES_INPUTSTATE_H */
